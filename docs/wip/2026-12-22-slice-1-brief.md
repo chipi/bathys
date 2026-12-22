@@ -1,0 +1,109 @@
+# Slice 1 brief: today's anomaly, on the globe, with evidence
+
+> WIP · 2026-12-22 · Draft. To be re-aligned with the operator at
+> step 4 (what to build next, what to test, which prototypes) before
+> any code. Layout updated to scope v0.4.
+> Builds on: refocus brief §13 and §17, BA-04 §13–§14, BA-03 §1.3,
+> BA-05 §8, BA-06 §3.5. The four open choices were decided by survey
+> on 2026-12-22 (regions, OceanCanvas code, licence, and Coral Reef
+> Watch raw files for a later slice).
+
+---
+
+## 1. Goal
+
+One thin path through all three layers, from NOAA's file to a pixel
+on the globe, where every number on screen opens its evidence. It
+proves the extension seams, the storage plan and the Orrery-style
+globe together, and gives the later ocean-neutral platform ADR a shape
+that has run.
+
+**Done means** a visitor opens `/`, sees the globe draped with
+yesterday's sea-temperature anomaly, scrubs back through the last 365
+days, clicks one region, reads its page with a year-long series chart,
+and opens the evidence drawer on any value to see: dataset, product
+version, variable, date, area, the NCEI file name, its sha256, and
+whether it is preliminary or final.
+
+## 2. In scope
+
+| Layer | What |
+|---|---|
+| Ingestion (the `ocean` extension) | One job kind `oisst.daily`: fetch NCEI's daily file (preliminary or final), store it unchanged with sha256, compute aggregates, render the textures. One job kind `oisst.recheck`: look back 30 days, store final files beside preliminary ones, recompute, mark superseded. One backfill command for 365 days. |
+| Storage (the `ocean` extension) | Raw files on disk. Extension-owned tables via `corpus_migrations`: `ocean_dataset`, `ocean_observation` (region or 5° cell, date, mean, min, max, mean and max anomaly, coverage, `product_state`), `ocean_evidence` (file, sha256, variable, time, area). Daily anomaly and SST textures as files. |
+| Regions | The 5° grid first (~1,700 ocean squares, stable ids), then about 100 IHO sea areas from Marine Regions in the same slice once the grid works (operator, 2026-12-22). Marine Regions terms read 2026-12-22: CC-BY; credit "Marine Regions (VLIZ), CC-BY"; they ask that the boundaries not be offered for download elsewhere, so open-data releases link to Marine Regions instead of shipping the shapes; the data "has no legal value". |
+| API (the `ocean` extension) | Read routes on the platform's app plane: dataset record, a region's daily series, one day's values for all regions, evidence by id. A static route for textures. |
+| Web app (`bathys`) | SvelteKit 2 + Svelte 5 + Three.js on Orrery's patterns: the globe with the day's texture; the time scrubber (365 days); one Atlas region page with a series chart; the evidence drawer; the freshness stamp with "preliminary" where it applies; the 2D fallback for no-WebGL visitors. English only. |
+| Stack (`stack/` in `bathys`) | A lock file pinning the platform commit; a compose stack for local runs; one stack test that runs the daily job against a recorded NCEI file and checks the API and the evidence chain. Deployment config goes to the private `chipi/infra` later, not in this slice. |
+| Docs | The ADRs in §4, the repo README and AGENTS.md. |
+
+## 3. Out of scope
+
+Coral Reef Watch, heatwave events, Pulse, Stories, the corpus, any
+LLM, 3D models, MCP, open-data releases, other languages, any
+deployment target (no server exists; sizing comes after
+requirements), and any change to the public platform repo.
+
+## 4. ADRs to write first (in `bathys`, `docs/adr/`)
+
+1. **Extension-owned ocean tables** (Place, Observation, Event,
+   evidence) via `corpus_migrations`, and how they move into the
+   platform later. This decides the proposed "extension first" rule
+   (BA-04 §13.4).
+2. **Orchestration:** the platform scheduler and job kinds, no Prefect
+   (BA-04 §14.2, OQ-07).
+3. **Raw file store and product state:** naming, sha256, preliminary
+   and final files side by side, the 30-day re-check (BA-04 §14.3.1).
+4. **Region and grid definitions:** the 5° grid, the named-sea set,
+   stable ids.
+5. **Texture rendering and serving:** format, colour scale for anomaly
+   (diverging, centred on 0, legend names the 1971–2000 baseline),
+   size, the static route.
+6. In `bathys`: **web app stack and globe** (SvelteKit, Three.js
+   pin, Orrery components reused, 2D fallback).
+
+The curated-content import rule (BA-04 §13.4) is not needed for
+slice 1 and stays proposed.
+
+## 5. What carries over from OceanCanvas
+
+Copied without history, per the earlier decision: retry and backoff,
+skip-existing backfill logic, the NetCDF processing helpers and the
+colourised image rendering. Not copied: Prefect, the ERDDAP fetch
+(slice 1 reads NCEI files, global, with `anom`), the recipe and art
+layer, the gallery. **Decided (operator, 2026-12-22):** the NCEI fetch
+and processing are written fresh; individual OceanCanvas functions are
+ported only when needed, each with a note of where it came from.
+
+## 6. Acceptance checks
+
+- The daily job run twice for the same date changes nothing the
+  second time.
+- A preliminary day, re-checked after its final file appears, shows
+  "final" with the new file's sha256, and the preliminary records
+  remain, marked superseded.
+- Every value the API returns carries an evidence id that resolves to
+  a stored file whose recomputed sha256 matches.
+- The anomaly legend names "OISST v2.1, 1971–2000 baseline".
+- The 365-day backfill finishes and its storage matches BA-04
+  §14.3.1 within a factor of two (about 0.6 GB raw, about 657,000
+  rows, 365 textures per variable); the real sizes are written back
+  into §14.3.1.
+- The globe page passes the Orrery-derived performance budget and the
+  accessibility checks of BA-05 §10; with WebGL off, the 2D fallback
+  shows the same day's image and a region list.
+- The stack test in `stack/` passes.
+
+## 7. Repos
+
+None to create. Everything lives in the public `chipi/bathys`:
+`ocean/` (the platform extension), `web/` (the SvelteKit app),
+`stack/` (lock file, compose, stack tests) and `docs/`. Deployment
+config lives in the private `chipi/infra`, added when there is a
+deployment (scope v0.4, 2026-12-22).
+
+## 8. Not covered
+
+No effort estimate yet; the platform's extension seams were read in
+code by the advisor but not exercised;  the Orrery globe component's fit for an equirectangular
+texture of this size is untested.
