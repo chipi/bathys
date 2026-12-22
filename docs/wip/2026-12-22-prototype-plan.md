@@ -26,7 +26,7 @@ first mock-up.
 - Packages install inside the prototype folder only (npm per folder, a
   Python venv per folder), never globally. A tool outside that (for
   example a terrain tiler in a container) is asked for first.
-- Test devices: the owner's iPhone (model to confirm) over the local
+- Test devices: the owner's iPhone 15 Pro over the local
   network, and desktop Chrome throttled to the BA-04 §10.2 targets
   (Galaxy A54-class CPU, 4G) for repeatable numbers.
 
@@ -69,7 +69,7 @@ tile count and MB per area and zoom. Vertical exaggeration tested at
 1×, 5× and 20×; record which makes ridges readable from the globe.
 Measured and interpolated cells (GEBCO TID grid) drawn differently.
 
-**Water:** Copernicus Marine physics cuts of the three areas, one day,
+**Water:** (waits for the owner's Copernicus account; terrain work goes first) Copernicus Marine physics cuts of the three areas, one day,
 all 50 levels (owner's Copernicus account; Licence Agreement §2.4 read
 before the first download, stop if it blocks public images). Three
 views, owner's choice:
