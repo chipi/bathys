@@ -29,3 +29,16 @@ export const PATHS = [
 
 // Whole Earth, for judging vertical exaggeration from far away.
 export const EARTH = { id: 'earth', label: 'Earth', waypoints: [{ from: [-30, 15, 20_000_000], to: [-30, 15, 0], seconds: 0 }] };
+
+// Cameras for the water views: index = area (azores, challenger, gibraltar) * 2 + (0 slice, 1 curtain).
+export const WATER_AREAS = ['azores', 'challenger', 'gibraltar'];
+export const WATER_CAMS = {
+  id: 'water', label: 'water', waypoints: [
+    { from: [-29, 34.0, 250_000], to: [-29, 37.9, -3000], seconds: 0 },
+    { from: [-29, 36.3, -1800], to: [-29, 37, -1700], seconds: 0 },
+    { from: [142.25, 9.0, 200_000], to: [142.25, 11.5, -3000], seconds: 0 },
+    { from: [142.66, 11.53, 25_000], to: [142.2, 11.33, -4000], seconds: 0, fixedFrom: true },
+    { from: [-6.0, 34.0, 150_000], to: [-6.0, 36.0, -300], seconds: 0 },
+    { from: [-6.4, 35.8, 8_000], to: [-5.8, 35.93, -200], seconds: 0, fixedFrom: true },
+  ],
+};

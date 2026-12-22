@@ -1,6 +1,7 @@
 import * as Cesium from 'cesium';
 import 'cesium/Build/Cesium/Widgets/widgets.css';
-import { PATHS, EARTH } from './paths.js';
+import { PATHS, EARTH, WATER_CAMS, WATER_AREAS } from './paths.js';
+import { initWater } from './water.js';
 
 window.CESIUM_BASE_URL = '/cesium/';
 Cesium.Ion.defaultAccessToken = '';
@@ -168,11 +169,11 @@ function enu(from, to) {
 function view(wp) {
   const k = scene.verticalExaggeration;
   const sc = (a) => (Math.abs(a) < 100_000 ? a * k : a);
-  const v = enu([wp.from[0], wp.from[1], sc(wp.from[2])], [wp.to[0], wp.to[1], sc(wp.to[2])]);
+  const v = enu([wp.from[0], wp.from[1], wp.fixedFrom ? wp.from[2] : sc(wp.from[2])], [wp.to[0], wp.to[1], sc(wp.to[2])]);
   return { destination: v.destination, orientation: { heading: v.heading, pitch: v.pitch, roll: 0 } };
 }
 let flying = false;
-function jump(pi, wi) { viewer.camera.cancelFlight(); viewer.camera.setView(view((pi < 0 ? EARTH : PATHS[pi]).waypoints[wi])); }
+function jump(pi, wi) { viewer.camera.cancelFlight(); viewer.camera.setView(view((pi === -1 ? EARTH : pi === -2 ? WATER_CAMS : PATHS[pi]).waypoints[wi])); }
 function fly(pi) {
   const wps = PATHS[pi].waypoints;
   viewer.camera.cancelFlight();
@@ -188,13 +189,41 @@ function fly(pi) {
     step();
   });
 }
-function exaggeration(k) { scene.verticalExaggeration = k; document.querySelectorAll('[data-x]').forEach((b) => b.classList.toggle('on', +b.dataset.x === k)); }
+function exaggeration(k) { scene.verticalExaggeration = k; window.__water?.rerender(); document.querySelectorAll('[data-x]').forEach((b) => b.classList.toggle('on', +b.dataset.x === k)); }
 
 const ui = document.getElementById('ui');
 { const b = document.createElement('button'); b.textContent = 'Earth'; b.onclick = () => jump(-1, 0); ui.append(b); }
 PATHS.forEach((p, i) => { const b = document.createElement('button'); b.textContent = p.label; b.onclick = () => fly(i); ui.append(b); });
 [1, 5, 20].forEach((k) => { const b = document.createElement('button'); b.textContent = `${k}x`; b.dataset.x = k; b.onclick = () => exaggeration(k); ui.append(b); });
 exaggeration(1);
+
+// ---- water views (see water.js) ----
+const waterPrims = scene.primitives.add(new Cesium.PrimitiveCollection());
+const dots = scene.primitives.add(new Cesium.PointPrimitiveCollection());
+const fmt = Cesium.MaterialAppearance.MaterialSupport.TEXTURED.vertexFormat;
+function imagePrimitive(geometry, canvas) {
+  return new Cesium.Primitive({
+    geometryInstances: new Cesium.GeometryInstance({ geometry }),
+    appearance: new Cesium.MaterialAppearance({ material: Cesium.Material.fromType('Image', { image: canvas }), translucent: true, closed: false, flat: true, materialSupport: Cesium.MaterialAppearance.MaterialSupport.TEXTURED }),
+    asynchronous: false,
+  });
+}
+const rectOf = (r, h) => new Cesium.RectangleGeometry({ rectangle: Cesium.Rectangle.fromDegrees(...r), height: h, vertexFormat: fmt, granularity: Cesium.Math.RADIANS_PER_DEGREE * 0.2 });
+const water = await initWater({
+  clear() { waterPrims.removeAll(); dots.removeAll(); },
+  sliceShow(a, canvas, rect, depth, k) { waterPrims.add(imagePrimitive(rectOf(rect, -depth * k), canvas)); },
+  volumeShow(a, slices, rect, k) { for (const s of slices) waterPrims.add(imagePrimitive(rectOf(rect, -s.depth * k), s.canvas)); },
+  curtainShow(a, canvas, line, dmax, k) {
+    const g = new Cesium.WallGeometry({ positions: Cesium.Cartesian3.fromDegreesArray([line[0][0], line[0][1], line[1][0], line[1][1]]), maximumHeights: [0, 0], minimumHeights: [-dmax * k, -dmax * k], vertexFormat: fmt, granularity: Cesium.Math.RADIANS_PER_DEGREE * 0.05 });
+    waterPrims.add(imagePrimitive(g, canvas));
+  },
+  particles(a, p, depth, k) {
+    const n = p.length / 2;
+    if (dots.length !== n) { dots.removeAll(); for (let i = 0; i < n; i++) dots.add({ position: Cesium.Cartesian3.ZERO, pixelSize: 3, color: Cesium.Color.WHITE.withAlpha(0.9) }); }
+    for (let i = 0; i < n; i++) dots.get(i).position = Cesium.Cartesian3.fromDegrees(p[i * 2], p[i * 2 + 1], -depth * k);
+  },
+  goto(area, mode) { jump(-2, WATER_AREAS.indexOf(area) * 2 + (mode === 'curtain' ? 1 : 0)); },
+}, () => scene.verticalExaggeration);
 
 const hud = document.getElementById('hud');
 let frames = 0, last = performance.now(), fps = 0;
@@ -221,5 +250,5 @@ setInterval(() => {
   const heap = s.heapMB == null ? 'heap n/a (Chrome only)' : `heap ${s.heapMB.toFixed(0)} MB`;
   hud.textContent = `${heap}   alt ${s.alt.toFixed(0)} m   floor ${s.floor == null ? '-' : s.floor.toFixed(0)} m   x${s.exaggeration}   ${fps.toFixed(0)} fps`;
 }, 500);
-window.__proto = { sea, jump, fly, exaggeration, state, viewer, resetStats: () => { dts.length = 0; } };
+window.__proto = { water, WATER_AREAS, sea, jump, fly, exaggeration, state, viewer, resetStats: () => { dts.length = 0; } };
 window.__ready = true;

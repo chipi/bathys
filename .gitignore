@@ -30,7 +30,6 @@
 *.ktx2
 *.splat
 *.ply
-data/
 raw/
 tiles/
 screens/
