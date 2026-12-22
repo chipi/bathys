@@ -7,7 +7,7 @@ window.CESIUM_BASE_URL = '/cesium/';
 Cesium.Ion.defaultAccessToken = '';
 
 const manifest = await (await fetch('/tiles/manifest.json')).json();
-const GLOBAL_MAX = manifest.global_max;
+const GLOBAL_MAX = manifest.geo_global_max ?? manifest.global_max;
 const MAXL = manifest.geo_maxlevel;
 const W = 65;
 const areas = Object.values(manifest.areas).map((a) => a.bounds);
@@ -66,6 +66,9 @@ const viewer = new Cesium.Viewer('app', {
   selectionIndicator: false, terrainProvider, msaaSamples: 1,
 });
 const scene = viewer.scene;
+// Render at device pixels (iPhone DPR 3), capped at 2 for GPU cost; Cesium defaults to CSS pixels.
+viewer.useBrowserRecommendedResolution = false;
+viewer.resolutionScale = Math.min(window.devicePixelRatio || 1, 2);
 scene.screenSpaceCameraController.enableCollisionDetection = false;
 scene.screenSpaceCameraController.minimumZoomDistance = 1;
 scene.globe.enableLighting = false;
@@ -85,50 +88,13 @@ scene.preRender.addEventListener(() => {
   scene.light.direction = Cesium.Cartesian3.normalize(d, scene.light.direction);
 });
 
-// Hypsometric tint + baked hillshade, drawn per tile from the same height tiles
-// (ElevationRamp material did not map heights to the expected colours in this build).
-const STOPS = [[-11000, [10, 26, 69]], [-8000, [22, 58, 124]], [-5000, [42, 107, 176]], [-3000, [47, 159, 191]], [-1000, [94, 207, 192]], [-100, [181, 232, 200]], [-5, [223, 240, 208]], [5, [216, 200, 142]], [150, [95, 143, 75]], [1500, [139, 122, 86]], [3000, [240, 240, 240]]];
-function tint(h) {
-  if (h <= STOPS[0][0]) return STOPS[0][1];
-  for (let i = 1; i < STOPS.length; i++) if (h <= STOPS[i][0]) {
-    const [h0, c0] = STOPS[i - 1], [h1, c1] = STOPS[i], t = (h - h0) / (h1 - h0);
-    return [c0[0] + (c1[0] - c0[0]) * t, c0[1] + (c1[1] - c0[1]) * t, c0[2] + (c1[2] - c0[2]) * t];
-  }
-  return STOPS[STOPS.length - 1][1];
-}
-class HypsoImagery {
-  constructor() {
-    this.tilingScheme = new Cesium.GeographicTilingScheme();
-    this.rectangle = this.tilingScheme.rectangle;
-    this.tileWidth = 256; this.tileHeight = 256;
-    this.minimumLevel = 0; this.maximumLevel = 17;
-    this.credit = new Cesium.Credit('GEBCO 2026 Grid');
-    this.errorEvent = new Cesium.Event();
-    this.hasAlphaChannel = false;
-    this.defaultAlpha = undefined; this.proxy = undefined; this.readyEvent = new Cesium.Event(); this.ready = true;
-  }
-  getTileCredits() { return []; }
-  pickFeatures() { return undefined; }
-  async requestImage(x, y, level) {
-    const h = await heights(x, y, level);
-    const S = this.tileWidth, c = Object.assign(document.createElement('canvas'), { width: S, height: S }), g = c.getContext('2d'), img = g.createImageData(S, S);
-    const spanM = (180 / 2 ** level) * 111000 / 64; // metres per height cell (north-south; east-west shrinks with latitude, ignored)
-    const at = (i, j) => h[Math.min(W - 1, Math.max(0, j)) * W + Math.min(W - 1, Math.max(0, i))];
-    for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) {
-      const fx = px / (S - 1) * (W - 1), fy = py / (S - 1) * (W - 1), i0 = Math.floor(fx), j0 = Math.floor(fy), tx = fx - i0, ty = fy - j0;
-      const z = at(i0, j0) * (1 - tx) * (1 - ty) + at(i0 + 1, j0) * tx * (1 - ty) + at(i0, j0 + 1) * (1 - tx) * ty + at(i0 + 1, j0 + 1) * tx * ty;
-      const dx = (at(i0 + 1, j0) - at(i0 - 1, j0)) / (2 * spanM), dy = (at(i0, j0 + 1) - at(i0, j0 - 1)) / (2 * spanM);
-      const shade = Math.min(1.5, Math.max(0.4, 1 + 1.2 * (-dx + dy) / Math.SQRT2 * 2.5)); // NW sun
-      const col = tint(z), o = (py * S + px) * 4;
-      img.data[o] = Math.min(255, col[0] * shade); img.data[o + 1] = Math.min(255, col[1] * shade); img.data[o + 2] = Math.min(255, col[2] * shade); img.data[o + 3] = 255;
-    }
-    g.putImageData(img, 0, 0);
-    return c; // a canvas element: the ImageBitmap from transferToImageBitmap() rendered wrong on the globe
-  }
-}
-const hypso = new HypsoImagery();
-window.__hyp = hypso;
-viewer.imageryLayers.addImageryProvider(hypso);
+// Colour + hillshade imagery is pre-rendered from the full-resolution GEBCO grid (data/prepare.py imagery),
+// 256 px WebP tiles in the same geographic scheme: global to IMG_G, the three areas to IMG_D.
+// (Drawing it in the browser from the 65x65 terrain heights gave visible squares.)
+const IMG_G = manifest.img_global_max ?? 8, IMG_D = manifest.img_detail_max ?? 9;
+const imgOpts = { url: '/tiles/img/{z}/{x}/{y}.webp', tilingScheme: new Cesium.GeographicTilingScheme(), tileWidth: 256, tileHeight: 256, credit: 'GEBCO 2026 Grid' };
+viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({ ...imgOpts, maximumLevel: IMG_G }));
+for (const b of areas) viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({ ...imgOpts, tilingScheme: new Cesium.GeographicTilingScheme(), minimumLevel: IMG_G + 1, maximumLevel: IMG_D, rectangle: Cesium.Rectangle.fromDegrees(...b) }));
 
 // sea surface at 0 m, translucent, seen from above and from below
 // One sphere seen from outside (back faces culled), one seen from inside (front faces culled);
@@ -250,5 +216,5 @@ setInterval(() => {
   const heap = s.heapMB == null ? 'heap n/a (Chrome only)' : `heap ${s.heapMB.toFixed(0)} MB`;
   hud.textContent = `${heap}   alt ${s.alt.toFixed(0)} m   floor ${s.floor == null ? '-' : s.floor.toFixed(0)} m   x${s.exaggeration}   ${fps.toFixed(0)} fps`;
 }, 500);
-window.__proto = { water, WATER_AREAS, sea, jump, fly, exaggeration, state, viewer, resetStats: () => { dts.length = 0; } };
+window.__proto = { look: (wp) => { viewer.camera.cancelFlight(); viewer.camera.setView(view(wp)); }, water, WATER_AREAS, sea, jump, fly, exaggeration, state, viewer, resetStats: () => { dts.length = 0; } };
 window.__ready = true;

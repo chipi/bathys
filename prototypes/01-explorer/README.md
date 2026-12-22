@@ -85,10 +85,7 @@ verified.
   unexaggerated); in Cesium the baked hillshade is weak, so relief hardly shows.
 - Cesium `ElevationRamp` material gave a near-uniform colour in this build; I
   did not find out why and replaced it with a hypsometric imagery layer
-  drawn from the same height tiles. The imagery tiles must be returned as a
-  canvas element: returning `OffscreenCanvas.transferToImageBitmap()` made
-  parts of the globe render washed-out white (found by swapping the return
-  type; cause not isolated).
+  (first drawn in the browser, now pre-rendered tiles, see the imagery fix section).
 - iPhone/Safari: the apps use `OffscreenCanvas`, `createImageBitmap` and
   `convertToBlob`; not checked on iOS.
 - `npm run dev -- --host` is configured (`server.host: true`, ports 5173 by
@@ -124,6 +121,24 @@ verified.
 - MapLibre: the custom layer (`maplibre/waterlayer.js`, about 110 lines of WebGL) draws through MapLibre's `projectTileFor3D`, so it works under globe projection and is occluded by terrain. With `centerClampedToGround` at its default the camera is pushed off the requested position when the target is under water but above the exaggerated ground (Challenger curtain: derived altitude -9,492 m against +25,000 m requested). The water shots use `http://<host>:5172/?clamp=0`, where the derived altitude was 24,813 m. Use that URL on the iPhone for the water views.
 - Cesium: slices and curtain are plain `Primitive` objects with image materials (rectangle and wall geometry); no custom shaders.
 - No provider data is in any committed file: the apps and scripts load the packed grids from `data/tiles/` at runtime.
+
+## Cesium imagery fix (blocky seafloor on iPhone)
+
+Cause, confirmed from before/after screenshots at DPR 3 (`screens/fix-cesium-*-before.png` vs `-after2.png`): the colour and hillshade imagery was drawn in the browser from the 65x65 terrain height samples of each tile. Outside the three areas that data stopped at level 6 (about 0.044 degrees per sample, roughly 10x coarser than GEBCO's 15 arc-seconds), and beyond level 9 it was an upsampled ancestor, so the squares were the height samples. MapLibre computes colour and shading from DEM tiles on the GPU and was already smooth (`fix-maplibre-*-before.png`); it was not changed.
+
+Fix: `data/prepare.py imagery 8 9` pre-renders 256 px hypsometric-tint plus hillshade WebP tiles (quality 82) from the full-resolution grid, in Cesium's geographic scheme: global levels 0-8 (level 8 is 0.0027 degrees per pixel, about GEBCO's native 0.0042), the three areas to level 9. Cesium loads them with `UrlTemplateImageryProvider` (one global layer, one per area). Terrain geometry: `data/prepare.py geo 7 8` raised the global heightmap level from 6 to 8.
+
+| Tiles, bytes (data/tiles, gitignored) | Count | MB |
+|---|---|---|
+| imagery levels 0-5 | 2,730 | 11.1 |
+| imagery level 6 | 8,192 | 28.1 |
+| imagery level 7 | 32,768 | 102.1 |
+| imagery level 8 | 131,072 | 306.6 |
+| imagery level 9 (areas only) | 354 | 1.3 |
+| terrain heightmap level 7 (new) | 32,733 | 148.5 |
+| terrain heightmap level 8 (new) | 130,972 | 513.3 |
+
+New data about 1.1 GB (`du` reports more for the imagery, 865 MB, because of file-system blocks for about 175,000 small files). Under the 3 GB line. Level 9 global imagery was not generated (about 4x level 8). Seam: where an area's level-9 imagery meets the global level-8 imagery there is a visible edge in the Mariana view (lower left of `fix-cesium-mariana1170km-after2.png`).
 
 ## Known limits of the data
 

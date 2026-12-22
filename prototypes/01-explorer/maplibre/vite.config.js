@@ -7,7 +7,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const mounts = {
   '/tiles/': path.resolve(here, '../data/tiles'),
 };
-const types = { '.png': 'image/png', '.json': 'application/json', '.js': 'text/javascript', '.css': 'text/css', '.wasm': 'application/wasm', '.xml': 'text/xml', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
+const types = { '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.js': 'text/javascript', '.css': 'text/css', '.wasm': 'application/wasm', '.xml': 'text/xml', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
 
 // Serves the generated tiles (not committed) in dev/preview.
 function mountsPlugin() {
@@ -30,4 +30,4 @@ function mountsPlugin() {
   };
 }
 
-export default defineConfig({ plugins: [mountsPlugin()], server: { host: true }, build: { target: 'esnext', chunkSizeWarningLimit: 6000 } });
+export default defineConfig({ plugins: [mountsPlugin()], server: { host: true, allowedHosts: ['.ts.net'] }, build: { target: 'esnext', chunkSizeWarningLimit: 6000 } });
