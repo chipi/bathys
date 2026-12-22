@@ -89,12 +89,13 @@ scene.preRender.addEventListener(() => {
 });
 
 // Colour + hillshade imagery is pre-rendered from the full-resolution GEBCO grid (data/prepare.py imagery),
-// 256 px WebP tiles in the same geographic scheme: global to IMG_G, the three areas to IMG_D.
+// 256 px WebP tiles in the same geographic scheme: global to IMG_G, the three areas to IMG_D. The area layers start at
+// level 0: a layer with minimumLevel > 0 makes Cesium stretch its first level over all coarser views (a visible patch).
 // (Drawing it in the browser from the 65x65 terrain heights gave visible squares.)
 const IMG_G = manifest.img_global_max ?? 8, IMG_D = manifest.img_detail_max ?? 9;
 const imgOpts = { url: '/tiles/img/{z}/{x}/{y}.webp', tilingScheme: new Cesium.GeographicTilingScheme(), tileWidth: 256, tileHeight: 256, credit: 'GEBCO 2026 Grid' };
 viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({ ...imgOpts, maximumLevel: IMG_G }));
-for (const b of areas) viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({ ...imgOpts, tilingScheme: new Cesium.GeographicTilingScheme(), minimumLevel: IMG_G + 1, maximumLevel: IMG_D, rectangle: Cesium.Rectangle.fromDegrees(...b) }));
+for (const b of areas) viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({ ...imgOpts, tilingScheme: new Cesium.GeographicTilingScheme(), maximumLevel: IMG_D, rectangle: Cesium.Rectangle.fromDegrees(...b) }));
 
 // sea surface at 0 m, translucent, seen from above and from below
 // One sphere seen from outside (back faces culled), one seen from inside (front faces culled);
@@ -119,7 +120,7 @@ seaInside.show = false;
 // Under the sea surface the sky and ground haze would paint over the surface seen from below.
 scene.preRender.addEventListener(() => {
   const under = scene.camera.positionCartographic.height < 0;
-  sea.show = !under; seaInside.show = under; scene.skyBox.show = !under;
+  sea.show = !under && scene.camera.positionCartographic.height < 2.5e6; // far away it only tinted land grey (z-fighting with coarse terrain) seaInside.show = under; scene.skyBox.show = !under;
 });
 
 function enu(from, to) {

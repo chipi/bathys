@@ -9,7 +9,7 @@
   #ui { position: fixed; z-index: 5; left: 8px; top: 8px; right: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; pointer-events: none; }
   #ui button { pointer-events: auto; background: rgba(6,24,48,.85); color: #cfe4f2; border: 1px solid #2a5a85; border-radius: 6px; padding: 8px 10px; font: inherit; }
   #ui button.on { background: #1d5c8f; }
-  #hud { position: fixed; z-index: 5; left: 8px; bottom: 44px; background: rgba(6,24,48,.7); padding: 4px 8px; border-radius: 6px; font-variant-numeric: tabular-nums; white-space: pre; }
+  #hud { position: fixed; z-index: 5; left: 8px; bottom: 62px; background: rgba(6,24,48,.7); padding: 4px 8px; border-radius: 6px; font-variant-numeric: tabular-nums; white-space: pre; }
   #water { position: fixed; z-index: 5; right: 8px; top: 56px; width: 300px; max-width: calc(100vw - 16px); background: rgba(6,24,48,.82); border-radius: 8px; padding: 6px 8px; display: flex; flex-direction: column; gap: 6px; }
   #water .row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
   #water button { background: rgba(6,24,48,.85); color: #cfe4f2; border: 1px solid #2a5a85; border-radius: 6px; padding: 6px 8px; font: inherit; }
@@ -18,14 +18,14 @@
   #wleg .bar { height: 10px; border-radius: 3px; }
   #wleg .tick { display: flex; justify-content: space-between; font-size: 11px; }
   #wcap { font-size: 11px; opacity: .9; margin-top: 2px; }
-  #credit { position: fixed; z-index: 5; right: 8px; left: 8px; bottom: 4px; text-align: right; font-size: 11px; opacity: .8; }
+  #credit { font-size: 10px !important; line-height: 1.25; position: fixed; z-index: 5; right: 8px; left: 8px; bottom: 4px; text-align: right; font-size: 11px; opacity: .8; }
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="ui"></div>
 <div id="hud"></div>
-<div id="credit">Seafloor: GEBCO 2026 Grid (doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa). Not for navigation. Generated using E.U. Copernicus Marine Service Information; DOI 10.48670/moi-00016. MapLibre GL JS.</div>
+<div id="credit">Seafloor: GEBCO 2026 Grid (doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa). Not for navigation. Land: NASA Earth Observatory, Blue Marble: Next Generation (July 2004). Generated using E.U. Copernicus Marine Service Information; DOI 10.48670/moi-00016. MapLibre GL JS.</div>
 <script type="module" src="/main.js"></script>
 </body>
 </html>
