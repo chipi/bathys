@@ -925,7 +925,7 @@ cells (assumed two-thirds; to be counted from the land mask).
 | **Raw archive** | NCEI daily files, unchanged, with sha256 | **25.6 GB** | 0.57 GB/year | Measured file size × days |
 | ERDDAP copies instead | Uncompressed `.nc` | 137.5 GB | 3 GB/year | Measured; **not used**: fetch the NCEI files, not ERDDAP subsets |
 | **Postgres, named regions** | Daily mean, min, max, mean and max anomaly, coverage per region (~100 seas, Marine Regions/IHO) | **1.7 M rows, ~0.2 GB** | ~4 MB/year | ~120 B/row with index (estimate) |
-| **Postgres, 5° grid** | The same statistics per 5° ocean cell (~2,000, measured 2,028 in prototype 02 cells) | **28 M rows, ~3.4 GB** | ~75 MB/year | Same estimate |
+| **Postgres, 5° grid** | The same statistics per 5° ocean cell (~2,000 cells; 2,028 measured in prototype 02) | **28 M rows, ~3.4 GB** | ~75 MB/year | Same estimate |
 | Postgres, 1° grid | Per 1° ocean cell (~42,000) | 695 M rows, ~83 GB | 1.8 GB/year | **Not stored in Postgres** |
 | Postgres, full grid | Per 0.25° cell | 11.5 B rows | — | **Never** |
 | **Daily textures** | One global anomaly image per day for the globe (and one SST image) | **3–10 GB** per variable | 0.07–0.2 GB/year | 0.2–0.6 MB per image, an estimate to measure in slice 1 |
