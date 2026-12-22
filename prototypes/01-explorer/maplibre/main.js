@@ -1,7 +1,9 @@
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
-import { PATHS, EARTH } from './paths.js';
+import { PATHS, EARTH, WATER_CAMS, WATER_AREAS } from './paths.js';
+import { initWater } from './water.js';
+import { WaterLayer } from './waterlayer.js';
 
 maplibregl.setWorkerUrl(workerUrl);
 const manifest = await (await fetch('/tiles/manifest.json')).json();
@@ -108,16 +110,17 @@ function camState() {
 let k = 1;
 function opts(wp) {
   const sc = (a) => (Math.abs(a) < 100_000 ? a * k : a);
-  const o = map.calculateCameraOptionsFromTo(new maplibregl.LngLat(wp.from[0], wp.from[1]), sc(wp.from[2]), new maplibregl.LngLat(wp.to[0], wp.to[1]), sc(wp.to[2]));
+  const o = map.calculateCameraOptionsFromTo(new maplibregl.LngLat(wp.from[0], wp.from[1]), (wp.fixedFrom ? wp.from[2] : sc(wp.from[2])), new maplibregl.LngLat(wp.to[0], wp.to[1]), sc(wp.to[2]));
   return o;
 }
 function exaggeration(v) {
   k = v;
   map.setTerrain({ source: 'dem', exaggeration: v });
+  window.__water?.rerender();
   document.querySelectorAll('[data-x]').forEach((b) => b.classList.toggle('on', +b.dataset.x === v));
 }
 let flying = false;
-function jump(pi, wi) { map.stop(); map.jumpTo(opts((pi < 0 ? EARTH : PATHS[pi]).waypoints[wi])); }
+function jump(pi, wi) { map.stop(); map.jumpTo(opts((pi === -1 ? EARTH : pi === -2 ? WATER_CAMS : PATHS[pi]).waypoints[wi])); }
 async function fly(pi) {
   const wps = PATHS[pi].waypoints;
   map.stop(); map.jumpTo(opts(wps[0])); flying = true;
@@ -145,6 +148,18 @@ function state() {
     heapMB: performance.memory ? performance.memory.usedJSHeapSize / 1e6 : null,
   };
 }
+// ---- water views (see water.js, waterlayer.js) ----
+const wl = new WaterLayer();
+const ensureLayer = () => { if (!map.getLayer('water')) map.addLayer(wl); };
+const water = await initWater({
+  clear() { ensureLayer(); wl.clear(); },
+  sliceShow(a, canvas, r, depth, k) { ensureLayer(); wl.addGrid(canvas, 36, 24, (s, t) => [r[0] + (r[2] - r[0]) * s, r[3] - (r[3] - r[1]) * t, -depth * k]); },
+  volumeShow(a, slices, r, k) { ensureLayer(); for (const sl of slices) wl.addGrid(sl.canvas, 12, 8, (s, t) => [r[0] + (r[2] - r[0]) * s, r[3] - (r[3] - r[1]) * t, -sl.depth * k]); },
+  curtainShow(a, canvas, line, dmax, k) { ensureLayer(); wl.addGrid(canvas, 64, 8, (s, t) => [line[0][0] + (line[1][0] - line[0][0]) * s, line[0][1] + (line[1][1] - line[0][1]) * s, -dmax * k * t]); },
+  particles(a, p, depth, k) { ensureLayer(); wl.setPoints(p, -depth * k); },
+  goto(area, mode) { jump(-2, WATER_AREAS.indexOf(area) * 2 + (mode === 'curtain' ? 1 : 0)); },
+}, () => k);
+
 const hud = document.getElementById('hud');
 setInterval(() => {
   const n = performance.now(); fps = frames / ((n - last) / 1000); frames = 0; last = n;
@@ -152,6 +167,6 @@ setInterval(() => {
   const heap = s.heapMB == null ? 'heap n/a (Chrome only)' : `heap ${s.heapMB.toFixed(0)} MB`;
   hud.textContent = `${heap}   alt ${s.alt == null ? '-' : s.alt.toFixed(0)} m   floor ${s.floor == null ? '-' : s.floor.toFixed(0)} m   x${k}   ${fps.toFixed(0)} fps`;
 }, 500);
-window.__proto = { jump, fly, exaggeration, state, map, resetStats: () => { dts.length = 0; } };
+window.__proto = { water, WATER_AREAS, wl, jump, fly, exaggeration, state, map, resetStats: () => { dts.length = 0; } };
 document.querySelector('[data-x="1"]').classList.add('on');
 map.once('load', () => { window.__ready = true; });

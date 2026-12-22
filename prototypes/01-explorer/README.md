@@ -7,8 +7,8 @@ Plan: `docs/wip/2026-12-22-prototype-plan.md` §3.1. Spec: BA-04 §19A.
 globe, and put the camera under the sea surface, between the surface and
 the floor, at the three fixed places?
 
-**Scope of this stage.** Go/no-go checks plus a global seafloor layer. Not
-done: the water column (Copernicus account not ready), the §3.1 thresholds on
+**Scope of this stage.** Go/no-go checks, a global seafloor layer and three
+water views from Copernicus Marine. Not done: the §3.1 thresholds on
 the iPhone 15 Pro and the throttled profile, the TID measured/interpolated
 drawing (skipped: the full-grid zip has no TID, only the three cuts do).
 
@@ -95,6 +95,36 @@ verified.
   default); I ran dev servers on 5171/5172 and loaded them from localhost,
   not from another device.
 
+## Water column (Copernicus Marine)
+
+**Product.** GLOBAL_ANALYSISFORECAST_PHY_001_024, DOI 10.48670/moi-00016, dataset version 202406 (from `copernicusmarine describe`):
+- `cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m`: `thetao`, potential temperature, degrees_C.
+- `cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m`: `uo`, `vo`, eastward and northward velocity, m/s.
+- 1/12 degree, daily mean, 50 depth levels from 0.49 m to 5,727.92 m. The exact level list is in `data/tiles/water/manifest.json` (gitignored; provider data is not reproduced in this repo). The model stops at 5,728 m, so the Challenger Deep floor (below 10 km) is below the data.
+- Time range in the catalogue: 2022-06-01 to 2026-12-31 (the end is forecast). The day used is **2026-12-20**.
+- Salinity not fetched.
+
+**Download.** One day, three boxes (same as the seafloor cuts), all depths, with `copernicusmarine subset`, written to `data/raw/cmems/` (gitignored). Dry-run before download: output files 0.70 + 1.38 MB (Azores), 0.17 + 0.32 MB (Challenger), 0.19 + 0.37 MB (Gibraltar) for temperature and currents; server read ("data_transfer_size") 204 + 408, 204 + 408, 54 + 109 MB = about 1.39 GB, under the 2 GB stop line. On disk: 3.2 MB (`du -sh data/raw/cmems`). `data/prepare_water.py` packs them into `data/tiles/water/<area>.bin` plus `manifest.json`: 1.6 MB total, loaded at runtime only.
+
+**Views** (panel at top right of both apps; `window.__water`; same colour scale 0 to 30 degrees C and legend in both):
+1. Slice: temperature at one of the 50 levels, slider 0-49, at its real depth times the vertical exaggeration, so seamounts and islands poke through it. 700 current particles on the slice; their motion is sped up 30,000 times.
+2. Curtain: temperature from the surface to the deepest valid model level along one fixed line per area (Azores E-W, Challenger across the trench, Gibraltar W-E; coordinates in `data/prepare_water.py`). Below the seafloor the curtain is hidden by the terrain depth test and by missing model cells, not by an explicit mask against GEBCO.
+3. Volume (experiment): 25 stacked translucent slices (every second level, alpha 0.14).
+
+**Results per view and engine** (headless chromium, software GL, 5x; screenshots `screens/<engine>-water-<area>-<mode>-x5.png`, gitignored and not for the repo; setup time per view 3.4-7 s there, not a device number):
+
+| View | CesiumJS | MapLibre |
+|---|---|---|
+| Slice + particles | works: the slice sits under island tops; particles move (positions change by 0.01-0.09 degrees in 2 s, `__water.parts()`) | works: same, 0.006-0.047 degrees in 2 s |
+| Curtain | works in all three areas | works with `?clamp=0` (below); with default centre clamping the camera is moved into the terrain in the Challenger shot |
+| Volume | partial: the stacked slices read as a hazy layer rather than a volume | partial: same look |
+
+- Curtains are thin slivers at the area scale: about 3 km of water over a 500 km Azores line, even at 5x; the curtain cameras are placed close.
+- The curtain hangs in mid-water over the Challenger Deep, because the model ends at 5,728 m.
+- MapLibre: the custom layer (`maplibre/waterlayer.js`, about 110 lines of WebGL) draws through MapLibre's `projectTileFor3D`, so it works under globe projection and is occluded by terrain. With `centerClampedToGround` at its default the camera is pushed off the requested position when the target is under water but above the exaggerated ground (Challenger curtain: derived altitude -9,492 m against +25,000 m requested). The water shots use `http://<host>:5172/?clamp=0`, where the derived altitude was 24,813 m. Use that URL on the iPhone for the water views.
+- Cesium: slices and curtain are plain `Primitive` objects with image materials (rectangle and wall geometry); no custom shaders.
+- No provider data is in any committed file: the apps and scripts load the packed grids from `data/tiles/` at runtime.
+
 ## Known limits of the data
 
 - Global layer: mercator z0-6 and geographic levels 0-6 cover the whole
@@ -116,8 +146,8 @@ Bundles (`npm run build`, then gzip):
 
 | Engine | Main JS gz | Other gz | Compare with §10.2 globe module (< 500 KB, critical 1 MB) |
 |--------|-----------|----------|----------------------------------------------------------|
-| CesiumJS | 1,128.88 kB (4,204.55 kB raw) | CSS 5.38 kB; `Workers/` 63 files 294 kB gz (tar+gzip); `Assets/` 4.6 MB, `Widgets/` 0.65 MB, `ThirdParty/` 1.1 MB raw, loaded on demand | over the critical limit |
-| MapLibre GL JS | 264.28 kB (993 kB raw) | worker 144.4 kB gz (507 kB raw), CSS 10.25 kB | about 419 kB with the worker, under 500 KB |
+| CesiumJS | 1,131.96 kB (4,212.64 kB raw; water views added 3.08 kB gz) | CSS 5.38 kB; `Workers/` 63 files 294 kB gz (tar+gzip); `Assets/` 4.6 MB, `Widgets/` 0.65 MB, `ThirdParty/` 1.1 MB raw, loaded on demand | over the critical limit |
+| MapLibre GL JS | 269.19 kB (1,005.54 kB raw; water views added 4.91 kB gz) | worker 144.4 kB gz (507 kB raw), CSS 10.25 kB | about 424 kB with the worker, under 500 KB |
 
 Tiles (`data/tiles/`, not committed; `du -sh`: 409 MB; PNG bytes below):
 
@@ -151,10 +181,12 @@ cd data && uv venv .venv && uv pip install --python .venv/bin/python numpy raste
 # put the 4 GB GEBCO zip at data/raw/global/gebco_2026_geotiff.zip and unzip the .tif files into data/raw/global/tif/
 .venv/bin/python prepare.py            # small cuts (no account), mosaic + pyramid, then tiles: about 4 min, 28 processes
 cd ../cesium   && npm install && npm run dev -- --host   # http://<lan-ip>:5173
+cd ../data && .venv/bin/python prepare_water.py   # after the copernicusmarine subsets are in raw/cmems
 cd ../maplibre && npm install && npm run dev -- --host
 npm run build                          # per app, for bundle sizes
 cd ../harness && npm install && node shoot.mjs cesium http://localhost:5173/   # screenshots -> ../screens
 node fly.mjs http://localhost:5173/   # run the animated paths once, report page errors
+node shootwater.mjs cesium http://localhost:5173/   # 9 water views at 5x; for MapLibre use http://localhost:5173/?clamp=0
 # probe.mjs / probe2.mjs / probe3.mjs / probe4.mjs: one-off debug helpers (screenshot or evaluate after a JS snippet)
 ```
 
@@ -175,13 +207,14 @@ is scaled by the same factor so it keeps its place against the floor.
   `/queue/status/<id>`, `/queue/download/<id>`): no account, no email; one
   small basket per area. This is the endpoint the web app itself calls, not a
   documented API; it can change.
+- Water: Generated using E.U. Copernicus Marine Service Information; DOI 10.48670/moi-00016 (on screen in both apps next to the GEBCO credit). Credentials stay in `~/.copernicusmarine`, not in this folder.
 - Engines: CesiumJS (Apache-2.0), MapLibre GL JS (BSD-3-Clause), Vite, puppeteer-core
   (harness only).
 
 ## Left to do
 
 0. Run both apps on the iPhone (the LAN test).
-1. Water views (needs the owner's Copernicus account): depth slice, curtain, volume.
+1. Water views: tune on the iPhone; salinity; a better volume rendering (ray-marched) if wanted.
 2. Thresholds on the iPhone 15 Pro over the LAN and on the throttled profile
    (plan §3.1 table), including the animated paths and touch input.
 3. Draw TID measured vs interpolated cells.
