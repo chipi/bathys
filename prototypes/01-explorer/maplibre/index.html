@@ -16,7 +16,10 @@
   #water button.on { background: #1d5c8f; }
   #water input[type=range] { flex: 1; }
   #wleg .bar { height: 10px; border-radius: 3px; }
-  #wleg .tick { display: flex; justify-content: space-between; font-size: 11px; }
+  #wleg .tick { position: relative; height: 30px; font-size: 11px; }
+  #wleg .tick span { position: absolute; transform: translateX(-50%); }
+  #wleg .tick span.unit { right: 0; left: auto; transform: none; top: 12px; opacity: .85; }
+  #wleg { margin-bottom: 10px; }
   #wcap { font-size: 11px; opacity: .9; margin-top: 2px; }
   #credit { font-size: 10px !important; line-height: 1.25; position: fixed; z-index: 5; right: 8px; left: 8px; bottom: 4px; text-align: right; font-size: 11px; opacity: .8; }
 </style>
@@ -25,7 +28,7 @@
 <div id="app"></div>
 <div id="ui"></div>
 <div id="hud"></div>
-<div id="credit">Seafloor: GEBCO 2026 Grid (doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa). Not for navigation. Land: NASA Earth Observatory, Blue Marble: Next Generation (July 2004). Generated using E.U. Copernicus Marine Service Information; DOI 10.48670/moi-00016. MapLibre GL JS.</div>
+<div id="credit">Seafloor: GEBCO 2026 Grid (doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa). Not for navigation. Land: NASA Earth Observatory, Blue Marble: Next Generation (July 2004). Generated using E.U. Copernicus Marine Service Information; DOI 10.48670/moi-00016, 10.48670/moi-00015. MapLibre GL JS.</div>
 <script type="module" src="/main.js"></script>
 </body>
 </html>

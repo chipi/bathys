@@ -8,6 +8,7 @@ const views = {
   challenger200km: { from: [142.2, 10.2, 200_000], to: [142.2, 11.33, -5000], fixedFrom: true },
   azores50km: { from: [-25.5, 37.2, 50_000], to: [-25.5, 37.8, 0], fixedFrom: true },
   azores20km: { from: [-25.5, 37.55, 20_000], to: [-25.5, 37.8, 0], fixedFrom: true },
+  dogger150km: { from: [2.5, 53.0, 150_000], to: [2.5, 54.5, 0], fixedFrom: true },
   gibraltar100km: { from: [-5.6, 35.2, 100_000], to: [-5.6, 36.0, 0], fixedFrom: true },
   earth: { from: [-30, 15, 20_000_000], to: [-30, 15, 0], fixedFrom: true },
   mariana1170km: { from: [145.3, 14.5, 1_170_000], to: [145.3, 14.5, 0], fixedFrom: true },
