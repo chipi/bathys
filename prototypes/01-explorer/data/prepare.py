@@ -245,5 +245,91 @@ def main():
         print(k, "tiles", sum(s["tiles"] for s in v.values()), "MB", round(sum(s["bytes"] for s in v.values()) / 1e6, 2))
 
 
+STOPS = [(-11000, (10, 26, 69)), (-8000, (22, 58, 124)), (-5000, (42, 107, 176)), (-3000, (47, 159, 191)), (-1000, (94, 207, 192)),
+         (-100, (181, 232, 200)), (-5, (223, 240, 208)), (5, (216, 200, 142)), (150, (95, 143, 75)), (1500, (139, 122, 86)), (3000, (240, 240, 240))]
+SUN_AZ, SUN_ALT, ZF = math.radians(315), math.radians(45), 2.0
+
+
+def tint(h):
+    xs = [p[0] for p in STOPS]
+    return np.stack([np.interp(h, xs, [p[1][c] for p in STOPS]) for c in range(3)], -1)
+
+
+def img_tile(job):
+    """256 px hypsometric tint + hillshade tile, geographic scheme (2x1 tiles at level 0, y from north)."""
+    L, x, y = job
+    p = OUT / "img" / str(L) / str(x) / f"{y}.webp"
+    span = 180 / 2 ** L; pix = span / 256
+    i = np.arange(258) - 0.5
+    lon = -180 + x * span + i * pix; lat = 90 - y * span - i * pix
+    LON, LAT = np.meshgrid(lon, lat)
+    h = sample(LON, LAT, pix).astype("float64")
+    dy = pix * 111320.0
+    dx = dy * np.maximum(np.cos(np.radians(LAT[1:-1, 1:-1])), 0.05)
+    dzdx = (h[1:-1, 2:] - h[1:-1, :-2]) / (2 * dx)
+    dzdy = (h[:-2, 1:-1] - h[2:, 1:-1]) / (2 * dy)
+    nx, ny, nz = -ZF * dzdx, -ZF * dzdy, np.ones_like(dzdx)
+    n = np.sqrt(nx * nx + ny * ny + 1)
+    lx, ly, lz = math.cos(SUN_ALT) * math.sin(SUN_AZ), math.cos(SUN_ALT) * math.cos(SUN_AZ), math.sin(SUN_ALT)
+    hs = (nx * lx + ny * ly + lz) / n
+    shade = np.clip(0.35 + 0.65 * hs / lz, 0.25, 1.5)[..., None]
+    rgb = np.clip(tint(h[1:-1, 1:-1]) * shade, 0, 255).astype("uint8")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(rgb, "RGB").save(p, "WEBP", quality=82, method=4)
+    return L, p.stat().st_size
+
+
+def img_jobs(gmax, dmax):
+    for L in range(0, dmax + 1):
+        nx, ny = 2 ** (L + 1), 2 ** L; span = 180 / ny
+        if L <= gmax:
+            for x in range(nx):
+                for y in range(ny):
+                    yield L, x, y
+            continue
+        seen = set()
+        for a in AREAS.values():
+            for x in range(int((a["west"] + 180) / span), int((a["east"] + 180) / span) + 1):
+                for y in range(int((90 - a["north"]) / span), int((90 - a["south"]) / span) + 1):
+                    if (x, y) not in seen and x < nx and y < ny:
+                        seen.add((x, y)); yield L, x, y
+
+
+def geo_global_jobs(lo, hi):
+    for L in range(lo, hi + 1):
+        for x in range(2 ** (L + 1)):
+            for y in range(2 ** L):
+                if not (OUT / "geo" / str(L) / str(x) / f"{y}.png").exists():
+                    yield L, x, y
+
+
+def geo_tile_rounded(job):
+    L, x, y = job
+    span = 180 / 2 ** L
+    lon = -180 + x * span + np.arange(65) / 64 * span
+    lat = 90 - y * span - np.arange(65) / 64 * span
+    LON, LAT = np.meshgrid(lon, lat)
+    return L, write(terrarium(sample(LON, LAT, span / 64), True), OUT / "geo" / str(L) / str(x) / f"{y}.png")
+
+
+def stage(name, fn, jobs):
+    from multiprocessing import Pool
+    stats = {}
+    with Pool(28) as pool:
+        for L, size in pool.imap_unordered(fn, jobs, chunksize=32):
+            s = stats.setdefault(L, dict(tiles=0, bytes=0)); s["tiles"] += 1; s["bytes"] += size
+    mf = OUT / "manifest.json"; m = json.loads(mf.read_text())
+    m.setdefault("extra_stats", {}).setdefault(name, {}).update({str(k): v for k, v in stats.items()})
+    mf.write_text(json.dumps(m, indent=1))
+    for L in sorted(stats):
+        print(name, "level", L, "tiles", stats[L]["tiles"], "MB", round(stats[L]["bytes"] / 1e6, 2), flush=True)
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "imagery":
+        g, d = int(sys.argv[2]), int(sys.argv[3])
+        stage("img", img_tile, img_jobs(g, d))
+    elif len(sys.argv) > 1 and sys.argv[1] == "geo":
+        stage("geo_global", geo_tile_rounded, geo_global_jobs(int(sys.argv[2]), int(sys.argv[3])))
+    else:
+        main()

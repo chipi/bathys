@@ -8,7 +8,7 @@ const mounts = {
   '/tiles/': path.resolve(here, '../data/tiles'),
   '/cesium/': path.resolve(here, 'node_modules/cesium/Build/Cesium'),
 };
-const types = { '.png': 'image/png', '.json': 'application/json', '.js': 'text/javascript', '.css': 'text/css', '.wasm': 'application/wasm', '.xml': 'text/xml', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
+const types = { '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.js': 'text/javascript', '.css': 'text/css', '.wasm': 'application/wasm', '.xml': 'text/xml', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
 
 // Serves generated tiles and Cesium's runtime assets in dev/preview; copies the
 // Cesium assets into dist (the generated tiles are not copied: they are not committed).
@@ -36,4 +36,4 @@ function mountsPlugin() {
   };
 }
 
-export default defineConfig({ plugins: [mountsPlugin()], server: { host: true }, build: { target: 'esnext', chunkSizeWarningLimit: 6000 } });
+export default defineConfig({ plugins: [mountsPlugin()], server: { host: true, allowedHosts: ['.ts.net'] }, build: { target: 'esnext', chunkSizeWarningLimit: 6000 } });

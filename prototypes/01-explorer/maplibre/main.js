@@ -167,6 +167,6 @@ setInterval(() => {
   const heap = s.heapMB == null ? 'heap n/a (Chrome only)' : `heap ${s.heapMB.toFixed(0)} MB`;
   hud.textContent = `${heap}   alt ${s.alt == null ? '-' : s.alt.toFixed(0)} m   floor ${s.floor == null ? '-' : s.floor.toFixed(0)} m   x${k}   ${fps.toFixed(0)} fps`;
 }, 500);
-window.__proto = { water, WATER_AREAS, wl, jump, fly, exaggeration, state, map, resetStats: () => { dts.length = 0; } };
+window.__proto = { look: (wp) => { map.stop(); map.jumpTo(opts(wp)); }, water, WATER_AREAS, wl, jump, fly, exaggeration, state, map, resetStats: () => { dts.length = 0; } };
 document.querySelector('[data-x="1"]').classList.add('on');
 map.once('load', () => { window.__ready = true; });
