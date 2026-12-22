@@ -69,16 +69,6 @@ maplibregl.addProtocol('terr', async (params) => {
   return { data: await encode(out) };
 });
 
-// Land colour tiles (NASA Blue Marble, July 2004; land-only RGBA); tiles without land do not exist, so answer with a transparent one.
-const emptyPng = await (async () => { const c = new OffscreenCanvas(1, 1); c.getContext('2d'); return (await c.convertToBlob({ type: 'image/png' })).arrayBuffer(); })();
-maplibregl.addProtocol('land', async (params) => {
-  const r = await fetch('/tiles/land/' + params.url.replace('land://', '') + '.webp');
-  return { data: r.ok ? await r.arrayBuffer() : emptyPng.slice(0) };
-});
-
-const relief = ['interpolate', ['linear'], ['elevation'],
-  -11000, '#0a1a45', -8000, '#163a7c', -5000, '#2a6bb0', -3000, '#2f9fbf', -1000, '#5ecfc0', -100, '#b5e8c8',
-  -5, '#dff0d0', 0.5, 'rgba(223,240,208,0)'];  // land is drawn from the NASA imagery layer above
 
 const demSource = { type: 'raster-dem', tiles: ['terr://{z}/{x}/{y}'], tileSize: 256, maxzoom: manifest.merc_maxzoom, encoding: 'terrarium' };
 const map = new maplibregl.Map({
@@ -90,12 +80,10 @@ const map = new maplibregl.Map({
   style: {
     version: 8,
     projection: { type: 'globe' },
-    sources: { dem: demSource, 'dem-paint': demSource, land: { type: 'raster', tiles: ['land://{z}/{x}/{y}'], tileSize: 256, maxzoom: manifest.land_maxzoom ?? 8 } },
+    sources: { dem: demSource, base: { type: 'raster', tiles: [location.origin + '/tiles/mimg/{z}/{x}/{y}.webp'], tileSize: 256, maxzoom: 8 } },
     layers: [
       { id: 'bg', type: 'background', paint: { 'background-color': '#02060f' } },
-      { id: 'relief', type: 'color-relief', source: 'dem-paint', paint: { 'color-relief-color': relief } },
-      { id: 'land', type: 'raster', source: 'land', paint: { 'raster-fade-duration': 0 } },
-      { id: 'hs', type: 'hillshade', source: 'dem-paint', paint: { 'hillshade-exaggeration': 0.25, 'hillshade-illumination-direction': 315, 'hillshade-shadow-color': '#000a1a', 'hillshade-highlight-color': '#ffffff' } },
+      { id: 'base', type: 'raster', source: 'base', paint: { 'raster-fade-duration': 0 } },
     ],
     terrain: { source: 'dem', exaggeration: 1 },
   },

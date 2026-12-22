@@ -35,5 +35,25 @@ for area, line in LINES.items():
     man["areas"][area] = dict(nlon=len(lon), nlat=len(lat), lon0=float(lon[0]), lat0=float(lat[0]),
                               dlon=float(lon[1] - lon[0]), dlat=float(lat[1] - lat[0]), depths=[round(float(d), 3) for d in t.depth.values],
                               tmin=float(np.nanmin(T)), tmax=float(np.nanmax(T)), umax=float(np.nanmax(np.hypot(U, V))), line=line)
+def grid_of(d):
+    lon = d.longitude.values; lat = d.latitude.values
+    return dict(nlon=len(lon), nlat=len(lat), lon0=float(lon[0]), lat0=float(lat[0]), dlon=float(lon[1] - lon[0]), dlat=float(lat[1] - lat[0]),
+                depths=[round(float(x), 3) for x in d.depth.values])
+
+
+# further layers on their own grids and depth levels: (file suffix, variable, dataset, scale, transform)
+man["layers"] = {
+    "salinity": dict(suffix="so", var="so", dataset="cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m", version="202406", doi="10.48670/moi-00016", scale=100, areas={}),
+    "oxygen": dict(suffix="o2", var="o2", dataset="cmems_mod_glo_bgc-bio_anfc_0.25deg_P1D-m", version="202311", doi="10.48670/moi-00015", scale=10, areas={}),
+    "chlorophyll": dict(suffix="chl", var="chl", dataset="cmems_mod_glo_bgc-pft_anfc_0.25deg_P1D-m", version="202311", doi="10.48670/moi-00015", scale=1000, log10=True, areas={}),
+}
+for lname, L in man["layers"].items():
+    for area in LINES:
+        d = xr.open_dataset(HERE / "raw/cmems" / f"{area}_{L['suffix']}.nc")
+        a = d[L["var"]].isel(time=0).values.astype("float64")
+        if L.get("log10"):
+            a = np.log10(np.maximum(a, 1e-4))
+        (OUT / f"{area}_{L['suffix']}.bin").write_bytes(np.where(np.isnan(a), -32768, np.round(a * L["scale"])).astype("<i2").tobytes())
+        L["areas"][area] = dict(grid_of(d), vmin=float(np.nanmin(a)), vmax=float(np.nanmax(a)))
 (OUT / "manifest.json").write_text(json.dumps(man, indent=1))
 print({a: (OUT / f"{a}.bin").stat().st_size for a in LINES})

@@ -245,8 +245,12 @@ def main():
         print(k, "tiles", sum(s["tiles"] for s in v.values()), "MB", round(sum(s["bytes"] for s in v.values()) / 1e6, 2))
 
 
-STOPS = [(-11000, (10, 26, 69)), (-8000, (22, 58, 124)), (-5000, (42, 107, 176)), (-3000, (47, 159, 191)), (-1000, (94, 207, 192)),
-         (-100, (181, 232, 200)), (-5, (223, 240, 208)), (5, (216, 200, 142)), (150, (95, 143, 75)), (1500, (139, 122, 86)), (3000, (240, 240, 240))]
+# Ocean depth tint, metres (negative = below sea level). The shelf (0-200 m) and slope (200-1,000 m) get their own steps:
+# turquoise to mid-blue, not near-white, so the hillshade on shallow seabed reads.
+STOPS = [(-11000, (8, 16, 50)), (-8000, (14, 34, 90)), (-6000, (20, 52, 120)), (-4000, (28, 76, 150)), (-2500, (36, 100, 172)),
+         (-1000, (44, 128, 190)), (-500, (48, 150, 200)), (-200, (52, 172, 206)), (-50, (70, 196, 208)), (-10, (110, 214, 206)), (-1, (150, 226, 204))]
+# Hillshade vertical scale per depth band: shallow seabed has gentle slopes, so it gets a larger factor.
+ZF_DEPTH = ([-11000, -3000, -1000, -200, -20, 0], [2.0, 2.0, 4.0, 7.0, 10.0, 10.0])
 LAND_HS = 0.0  # how much of the GEBCO hillshade is applied to the NASA land colour (0 = none; the topography version of the NASA image already has baked relief, a test at 0.8 added little)
 SUN_AZ, SUN_ALT, ZF = math.radians(315), math.radians(45), 2.0
 
@@ -317,62 +321,54 @@ def land_alpha(h):
     return sum(p[i: i + m.shape[0], j: j + m.shape[1]] for i in range(3) for j in range(3)) / 9.0
 
 
+def compose(LON, LAT):
+    """RGB (uint8, shape (n-2, n-2, 3)) for padded (n x n) lon/lat grids: ocean = depth tint + hillshade, land = NASA colour,
+    one pixel feather. Spacing in metres comes from the grids, so geographic and web-mercator tiles share this code."""
+    pix = abs(float(LON[1, 2] - LON[1, 0])) / 2
+    h = sample(LON, LAT, pix).astype("float64")
+    cl = np.maximum(np.cos(np.radians(LAT[1:-1, 1:-1])), 0.05)
+    dx = np.abs(LON[1:-1, 2:] - LON[1:-1, :-2]) / 2 * 111320.0 * cl
+    dy = np.abs(LAT[:-2, 1:-1] - LAT[2:, 1:-1]) / 2 * 111320.0
+    dzdx = (h[1:-1, 2:] - h[1:-1, :-2]) / (2 * dx)
+    dzdy = (h[:-2, 1:-1] - h[2:, 1:-1]) / (2 * dy)
+    zf = np.interp(h[1:-1, 1:-1], *ZF_DEPTH)
+    nx, ny = -zf * dzdx, -zf * dzdy
+    n = np.sqrt(nx * nx + ny * ny + 1)
+    lx, ly, lz = math.cos(SUN_ALT) * math.sin(SUN_AZ), math.cos(SUN_ALT) * math.cos(SUN_AZ), math.sin(SUN_ALT)
+    hs = (nx * lx + ny * ly + lz) / n
+    shade = np.clip(0.35 + 0.65 * hs / lz, 0.25, 1.6)[..., None]
+    ocean = tint(np.minimum(h[1:-1, 1:-1], -1.0)) * shade
+    a = land_alpha(h)[1:-1, 1:-1][..., None]
+    if a.max() > 0:
+        land = sample_rgb(LON[1:-1, 1:-1], LAT[1:-1, 1:-1], pix) * (1 + LAND_HS * (shade - 1))
+        ocean = ocean * (1 - a) + land * a
+    return np.clip(ocean, 0, 255).astype("uint8")
+
+
 def img_tile(job):
-    """256 px tile, geographic scheme: ocean = depth tint + hillshade from GEBCO; land = BMNG colour, feathered at the coast."""
+    """256 px tile, geographic scheme (2x1 tiles at level 0, y from north)."""
     L, x, y = job
     p = OUT / "img" / str(L) / str(x) / f"{y}.webp"
     span = 180 / 2 ** L; pix = span / 256
     i = np.arange(258) - 0.5
-    lon = -180 + x * span + i * pix; lat = 90 - y * span - i * pix
-    LON, LAT = np.meshgrid(lon, lat)
-    h = sample(LON, LAT, pix).astype("float64")
-    dy = pix * 111320.0
-    dx = dy * np.maximum(np.cos(np.radians(LAT[1:-1, 1:-1])), 0.05)
-    dzdx = (h[1:-1, 2:] - h[1:-1, :-2]) / (2 * dx)
-    dzdy = (h[:-2, 1:-1] - h[2:, 1:-1]) / (2 * dy)
-    nx, ny = -ZF * dzdx, -ZF * dzdy
-    n = np.sqrt(nx * nx + ny * ny + 1)
-    lx, ly, lz = math.cos(SUN_ALT) * math.sin(SUN_AZ), math.cos(SUN_ALT) * math.cos(SUN_AZ), math.sin(SUN_ALT)
-    hs = (nx * lx + ny * ly + lz) / n
-    shade = np.clip(0.35 + 0.65 * hs / lz, 0.25, 1.5)[..., None]
-    ocean = tint(np.minimum(h[1:-1, 1:-1], -5.0)) * shade
-    a = land_alpha(h)[1:-1, 1:-1][..., None]
-    if a.max() > 0:
-        land = sample_rgb(LON[1:-1, 1:-1], LAT[1:-1, 1:-1], pix) * (1 + LAND_HS * (shade - 1))
-        out = ocean * (1 - a) + land * a
-    else:
-        out = ocean
-    rgb = np.clip(out, 0, 255).astype("uint8")
+    LON, LAT = np.meshgrid(-180 + x * span + i * pix, 90 - y * span - i * pix)
     p.parent.mkdir(parents=True, exist_ok=True)
-    Image.fromarray(rgb, "RGB").save(p, "WEBP", quality=82, method=4)
+    Image.fromarray(compose(LON, LAT), "RGB").save(p, "WEBP", quality=82, method=4)
     return L, p.stat().st_size
 
 
-def land_tile(job):
-    """Web-mercator 256 px RGBA land-only tile for MapLibre (alpha = land mask); ocean-only tiles are not written."""
+def mimg_tile(job):
+    """256 px web-mercator tile for MapLibre, same composition as the Cesium tiles."""
     z, x, y = job
     n = 2 ** z
-    px = (np.arange(256) + 0.5) / 256
-    lon = (x + px) / n * 360 - 180
-    lat = np.array([merc_lat((y + q) / n) for q in px])
+    q = (np.arange(258) - 0.5) / 256
+    lon = (x + q) / n * 360 - 180
+    lat = np.array([merc_lat((y + t) / n) for t in q])
     LON, LAT = np.meshgrid(lon, lat)
-    pix = 360 / (256 * n)
-    h = sample(LON, LAT, pix)
-    a = land_alpha(h)
-    if a.max() <= 0:
-        return z, 0
-    rgba = np.concatenate([np.clip(sample_rgb(LON, LAT, pix), 0, 255), a[..., None] * 255], -1).astype("uint8")
-    p = OUT / "land" / str(z) / str(x) / f"{y}.webp"
+    p = OUT / "mimg" / str(z) / str(x) / f"{y}.webp"
     p.parent.mkdir(parents=True, exist_ok=True)
-    Image.fromarray(rgba, "RGBA").save(p, "WEBP", quality=85, method=4)
+    Image.fromarray(compose(LON, LAT), "RGB").save(p, "WEBP", quality=82, method=4)
     return z, p.stat().st_size
-
-
-def land_jobs(zmax):
-    for z in range(0, zmax + 1):
-        for x in range(2 ** z):
-            for y in range(2 ** z):
-                yield z, x, y
 
 
 def img_jobs(gmax, dmax):
@@ -427,8 +423,8 @@ if __name__ == "__main__":
     elif len(sys.argv) > 1 and sys.argv[1] == "imagery":
         g, d = int(sys.argv[2]), int(sys.argv[3])
         stage("img", img_tile, img_jobs(g, d))
-    elif len(sys.argv) > 1 and sys.argv[1] == "land":
-        stage("land", land_tile, land_jobs(int(sys.argv[2])))
+    elif len(sys.argv) > 1 and sys.argv[1] == "mimg":
+        stage("mimg", mimg_tile, ((z, x, y) for z in range(int(sys.argv[2]) + 1) for x in range(2 ** z) for y in range(2 ** z)))
     elif len(sys.argv) > 1 and sys.argv[1] == "geo":
         stage("geo_global", geo_tile_rounded, geo_global_jobs(int(sys.argv[2]), int(sys.argv[3])))
     else:

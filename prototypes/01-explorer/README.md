@@ -159,6 +159,33 @@ New data about 1.1 GB (`du` reports more for the imagery, 865 MB, because of fil
 - Seams and edges: in MapLibre there are dark halos at coasts (the hillshade layer shades the coastline over land) and faint tile-edge steps in the land colour. Shallow water is still pale next to the new land, as before.
 - Coastal pixels at coarse zoom mix dark ocean colour into the land colour (the pyramid averages whole pixels).
 
+## Shallow water and more water layers
+
+**Shallow ocean tint.** New depth steps (metres): shelf 0-200 m runs turquoise (150,226,204) at 1 m to (52,172,206) at 200 m, 200-1,000 m runs (52,172,206) to (44,128,190), deeper water goes to navy; nothing is near-white now. Hillshade vertical scale per depth band: 10x above 20 m, 7x at 200 m, 4x at 1,000 m, 2x below 3,000 m (it was 2x everywhere). Coast feather kept. Screenshots: `fix-cesium-{gibraltar100km,azores50km,dogger150km}-shallow-after.png` (and `fix-maplibre-...`). "Before" for Gibraltar and Azores are `fix-cesium-gibraltar100km-land-after.png` and `fix-cesium-azores50km-land-after.png` (and the MapLibre pair); there is no before for the Dogger Bank shot, because the old tiles were replaced before I took it.
+
+**MapLibre uses the same composite as Cesium.** The colour-relief, hillshade and land layers are gone; one raster layer shows web-mercator tiles made by the same `compose()` function as the Cesium tiles (`data/prepare.py mimg 8`, z0-8, 87,381 tiles, 434 MB on disk; bytes per level in MB: 0.01, 0.03, 0.1, 0.32, 1.07, 3.79, 13.38, 46.28, 155.79). That removed the dark coast halos (they came from the hillshade layer over land). Cesium imagery rebuilt with the same code (`imagery 8 9`, `du` 860 MB; per level MB: 0.02, 0.07, 0.21, 0.71, 2.49, 8.94, 31.72, 109.14, 299.52, 1.35).
+
+**New layers** (picker in the Water panel in both apps; each has slice with depth slider, curtain and volume; legend with unit, depth and date, ticks in the layer's own scale):
+- Currents: speed 0-1 m/s on a square-root colour scale, plus the particles from `uo`/`vo` (motion x30,000). Slider levels are the physics levels. Particles are dots, not flow lines.
+- Salinity `so`, dataset `cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m` (version 202406, same product and DOI 10.48670/moi-00016), 34-39 PSU.
+- Oxygen `o2`, dataset `cmems_mod_glo_bgc-bio_anfc_0.25deg_P1D-m` (version 202311), 50-300 mmol/m3.
+- Chlorophyll `chl`, dataset `cmems_mod_glo_bgc-pft_anfc_0.25deg_P1D-m` (version 202311), 0.01-3 mg/m3, log scale.
+- Biogeochemistry product GLOBAL_ANALYSISFORECAST_BGC_001_028, DOI 10.48670/moi-00015, 1/4 degree, 50 levels (the same 0.49-5,727.92 m as the physics product), daily, catalogue time range to 2026-12-31. Same day as before: **2026-12-20**, available for both.
+- On-screen credit now: "Generated using E.U. Copernicus Marine Service Information; DOI 10.48670/moi-00016, 10.48670/moi-00015."
+
+**Download sizes.** Dry-run for salinity (3 areas): output 0.70 + 0.16 + 0.19 MB, server read 204 + 204 + 54 MB. Dry-run for oxygen and chlorophyll (Azores only): output 0.09 MB each, server read 190.89 MB each; for the other areas I assumed the same upper bound without dry-running. Estimated total server read at most about 1.6 GB, under the 2 GB stop line (the actual transferred bytes were not measured). Output on disk: 4.7 MB in `data/raw/cmems`, packed 2.2 MB in `data/tiles/water`. Screenshots: `screens/<engine>-water-<layer>-<area>-<slice|curtain|volume>-x5.png`, 45 per engine.
+
+**Weak points.**
+- The 1/4 degree oxygen and chlorophyll grids are very coarse: Gibraltar has 13 x 9 cells, Challenger 11 x 9. The slices look like smooth blobs, and the curtains are a few columns wide.
+- Chlorophyll below the euphotic zone is near zero everywhere (the log scale then shows only the dark end); useful only in the top ~100 m.
+- The model's own seafloor is coarser than GEBCO, so slices and curtains have gaps near the bottom and in straits.
+- Particles are dots, not flow lines, and show currents at the slice depth only; no particles on the curtain.
+- Volume is still a stack of translucent slices, hazy rather than a true volume.
+- Some small diamond-shaped light patches appear on the seabed in the Cesium shots (visible in `cesium-water-currents-azores-slice-x5.png` and `fix-cesium-dogger150km-shallow-after.png`); I did not find the cause.
+- GEBCO is 15 arc-seconds: on broad shelves (Gulf of Cadiz, Dogger Bank) the seabed is smooth in the data, so sand waves are not resolvable; shelf edges, channels and banks now read, the flat shelf interior does not.
+- MapLibre tiles are z0-8 and overzoomed beyond that, so it is blurry at DPR 3 below about 100 km; a tile-edge colour step is visible in the Gibraltar MapLibre shot.
+- Water views are only for the three areas, one day.
+
 ## Known limits of the data
 
 - Global layer: mercator z0-6 and geographic levels 0-6 cover the whole
@@ -180,8 +207,8 @@ Bundles (`npm run build`, then gzip):
 
 | Engine | Main JS gz | Other gz | Compare with §10.2 globe module (< 500 KB, critical 1 MB) |
 |--------|-----------|----------|----------------------------------------------------------|
-| CesiumJS | 1,131.96 kB (4,212.64 kB raw; water views added 3.08 kB gz) | CSS 5.38 kB; `Workers/` 63 files 294 kB gz (tar+gzip); `Assets/` 4.6 MB, `Widgets/` 0.65 MB, `ThirdParty/` 1.1 MB raw, loaded on demand | over the critical limit |
-| MapLibre GL JS | 269.19 kB (1,005.54 kB raw; water views added 4.91 kB gz) | worker 144.4 kB gz (507 kB raw), CSS 10.25 kB | about 424 kB with the worker, under 500 KB |
+| CesiumJS | 1,132.59 kB (4,214.08 kB raw; water views, with five layers, added 3.7 kB gz in all) | CSS 5.38 kB; `Workers/` 63 files 294 kB gz (tar+gzip); `Assets/` 4.6 MB, `Widgets/` 0.65 MB, `ThirdParty/` 1.1 MB raw, loaded on demand | over the critical limit |
+| MapLibre GL JS | 269.99 kB (1,007.75 kB raw; water views, with five layers, added 5.7 kB gz in all) | worker 144.4 kB gz (507 kB raw), CSS 10.25 kB | about 424 kB with the worker, under 500 KB |
 
 Tiles (`data/tiles/`, not committed; `du -sh`: 409 MB; PNG bytes below):
 
