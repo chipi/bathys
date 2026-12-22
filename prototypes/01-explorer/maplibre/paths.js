@@ -26,3 +26,6 @@ export const PATHS = [
     ],
   },
 ];
+
+// Whole Earth, for judging vertical exaggeration from far away.
+export const EARTH = { id: 'earth', label: 'Earth', waypoints: [{ from: [-30, 15, 20_000_000], to: [-30, 15, 0], seconds: 0 }] };

@@ -28,7 +28,16 @@ const settle = async () => {
   await page.waitForFunction('window.__proto.state().tilesLoaded === true', { timeout: 90000 }).catch(() => logs.push('timeout waiting tilesLoaded'));
   await new Promise((r) => setTimeout(r, 1500));
 };
-const only = process.env.PATHS ? process.env.PATHS.split(',').map(Number) : [1, 2, 3];
+for (const k of [1, 5, 20]) {
+  await page.evaluate((k) => { window.__proto.exaggeration(k); window.__proto.jump(-1, 0); }, k);
+  await settle();
+  const st = await page.evaluate(() => window.__proto.state());
+  const file = `${engine}-earth-x${k}.png`;
+  await page.screenshot({ path: path.join(out, file) });
+  results.push({ file, path: 0, waypoint: 0, k, ...st });
+  console.log(file, JSON.stringify({ alt: Math.round(st.alt), tiles: st.tilesLoaded }));
+}
+const only = process.env.PATHS !== undefined ? process.env.PATHS.split(',').filter(Boolean).map(Number) : [1, 2, 3];
 for (let pi = 0; pi < 3; pi++) {
   if (!only.includes(pi + 1)) continue;
   for (const [wi, ks] of [[0, [1]], [1, [1, 5]], [2, [1, 5, 20]]]) {

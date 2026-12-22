@@ -1,23 +1,21 @@
 import * as Cesium from 'cesium';
 import 'cesium/Build/Cesium/Widgets/widgets.css';
-import { PATHS } from './paths.js';
+import { PATHS, EARTH } from './paths.js';
 
 window.CESIUM_BASE_URL = '/cesium/';
 Cesium.Ion.defaultAccessToken = '';
 
 const manifest = await (await fetch('/tiles/manifest.json')).json();
-const NODATA = manifest.nodata_m;
+const GLOBAL_MAX = manifest.global_max;
 const MAXL = manifest.geo_maxlevel;
 const W = 65;
 const areas = Object.values(manifest.areas).map((a) => a.bounds);
 const cache = new Map();
 
-function flat() { return new Float32Array(W * W).fill(NODATA); }
-
 function intersects(level, x, y) {
   const span = 180 / 2 ** level;
   const west = -180 + x * span, north = 90 - y * span;
-  return areas.some(([w, s, e, n]) => west < e && west + span > w && north > s && north - span < n);
+  return areas.some(([w, s, e, n]) => west <= e && west + span >= w && north >= s && north - span <= n);
 }
 
 async function loadTile(level, x, y) {
@@ -39,13 +37,14 @@ async function loadTile(level, x, y) {
   return p;
 }
 
+// Global tiles exist to GLOBAL_MAX, detailed ones to MAXL inside the three areas. Below the finest
+// tile that exists, a bilinear window of the ancestor tile is used.
 async function heights(x, y, level) {
-  if (!intersects(level, x, y)) return flat();
-  if (level <= MAXL) return (await loadTile(level, x, y)) || flat();
-  // beyond the finest generated level: bilinear window of the ancestor tile
-  const k = level - MAXL, f = 2 ** k;
-  const anc = await loadTile(MAXL, x >> k, y >> k);
-  if (!anc) return flat();
+  const have = intersects(level, x, y) ? MAXL : GLOBAL_MAX;
+  if (level <= have) return (await loadTile(level, x, y)) || new Float32Array(W * W);
+  const k = level - have, f = 2 ** k;
+  const anc = await loadTile(have, x >> k, y >> k);
+  if (!anc) return new Float32Array(W * W);
   const ox = (x % f) / f * (W - 1), oy = (y % f) / f * (W - 1), s = (W - 1) / f;
   const out = new Float32Array(W * W);
   for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) {
@@ -69,6 +68,9 @@ const scene = viewer.scene;
 scene.screenSpaceCameraController.enableCollisionDetection = false;
 scene.screenSpaceCameraController.minimumZoomDistance = 1;
 scene.globe.enableLighting = false;
+scene.globe.showGroundAtmosphere = false;
+scene.fog.enabled = false;
+scene.skyAtmosphere.show = false;
 scene.globe.depthTestAgainstTerrain = true;
 scene.globe.baseColor = Cesium.Color.fromCssColorString('#0a2a4a');
 scene.highDynamicRange = false;
@@ -108,7 +110,7 @@ class HypsoImagery {
   pickFeatures() { return undefined; }
   async requestImage(x, y, level) {
     const h = await heights(x, y, level);
-    const S = this.tileWidth, c = new OffscreenCanvas(S, S), g = c.getContext('2d'), img = g.createImageData(S, S);
+    const S = this.tileWidth, c = Object.assign(document.createElement('canvas'), { width: S, height: S }), g = c.getContext('2d'), img = g.createImageData(S, S);
     const spanM = (180 / 2 ** level) * 111000 / 64; // metres per height cell (north-south; east-west shrinks with latitude, ignored)
     const at = (i, j) => h[Math.min(W - 1, Math.max(0, j)) * W + Math.min(W - 1, Math.max(0, i))];
     for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) {
@@ -120,25 +122,37 @@ class HypsoImagery {
       img.data[o] = Math.min(255, col[0] * shade); img.data[o + 1] = Math.min(255, col[1] * shade); img.data[o + 2] = Math.min(255, col[2] * shade); img.data[o + 3] = 255;
     }
     g.putImageData(img, 0, 0);
-    return c.transferToImageBitmap();
+    return c; // a canvas element: the ImageBitmap from transferToImageBitmap() rendered wrong on the globe
   }
 }
-viewer.imageryLayers.addImageryProvider(new HypsoImagery());
+const hypso = new HypsoImagery();
+window.__hyp = hypso;
+viewer.imageryLayers.addImageryProvider(hypso);
 
 // sea surface at 0 m, translucent, seen from above and from below
-const sea = scene.primitives.add(new Cesium.Primitive({
-  geometryInstances: new Cesium.GeometryInstance({
-    geometry: new Cesium.EllipsoidGeometry({ radii: Cesium.Ellipsoid.WGS84.radii, slicePartitions: 256, stackPartitions: 128, vertexFormat: Cesium.PerInstanceColorAppearance.FLAT_VERTEX_FORMAT }),
-    attributes: { color: Cesium.ColorGeometryInstanceAttribute.fromColor(Cesium.Color.fromCssColorString('#2a7fbf').withAlpha(0.28)) },
-  }),
-  appearance: new Cesium.PerInstanceColorAppearance({ flat: true, translucent: true, closed: false }),
-  asynchronous: false,
-}));
+// One sphere seen from outside (back faces culled), one seen from inside (front faces culled);
+// a single double-sided sphere drew both and doubled the tint over half the globe.
+function seaSphere(cullFace) {
+  return scene.primitives.add(new Cesium.Primitive({
+    geometryInstances: new Cesium.GeometryInstance({
+      geometry: new Cesium.EllipsoidGeometry({ radii: Cesium.Ellipsoid.WGS84.radii, slicePartitions: 256, stackPartitions: 128, vertexFormat: Cesium.PerInstanceColorAppearance.FLAT_VERTEX_FORMAT }),
+      attributes: { color: Cesium.ColorGeometryInstanceAttribute.fromColor(Cesium.Color.fromCssColorString('#2a7fbf').withAlpha(0.28)) },
+    }),
+    appearance: new Cesium.PerInstanceColorAppearance({
+      flat: true, translucent: true,
+      renderState: { blending: Cesium.BlendingState.PRE_MULTIPLIED_ALPHA_BLEND, depthTest: { enabled: true }, depthMask: false, cull: { enabled: true, face: cullFace } },
+    }),
+    asynchronous: false,
+  }));
+}
+const sea = seaSphere(Cesium.CullFace.BACK);
+const seaInside = seaSphere(Cesium.CullFace.FRONT);
+seaInside.show = false;
 
 // Under the sea surface the sky and ground haze would paint over the surface seen from below.
 scene.preRender.addEventListener(() => {
   const under = scene.camera.positionCartographic.height < 0;
-  scene.skyAtmosphere.show = !under; scene.skyBox.show = !under; scene.globe.showGroundAtmosphere = !under;
+  sea.show = !under; seaInside.show = under; scene.skyBox.show = !under;
 });
 
 function enu(from, to) {
@@ -158,7 +172,7 @@ function view(wp) {
   return { destination: v.destination, orientation: { heading: v.heading, pitch: v.pitch, roll: 0 } };
 }
 let flying = false;
-function jump(pi, wi) { viewer.camera.cancelFlight(); viewer.camera.setView(view(PATHS[pi].waypoints[wi])); }
+function jump(pi, wi) { viewer.camera.cancelFlight(); viewer.camera.setView(view((pi < 0 ? EARTH : PATHS[pi]).waypoints[wi])); }
 function fly(pi) {
   const wps = PATHS[pi].waypoints;
   viewer.camera.cancelFlight();
@@ -177,6 +191,7 @@ function fly(pi) {
 function exaggeration(k) { scene.verticalExaggeration = k; document.querySelectorAll('[data-x]').forEach((b) => b.classList.toggle('on', +b.dataset.x === k)); }
 
 const ui = document.getElementById('ui');
+{ const b = document.createElement('button'); b.textContent = 'Earth'; b.onclick = () => jump(-1, 0); ui.append(b); }
 PATHS.forEach((p, i) => { const b = document.createElement('button'); b.textContent = p.label; b.onclick = () => fly(i); ui.append(b); });
 [1, 5, 20].forEach((k) => { const b = document.createElement('button'); b.textContent = `${k}x`; b.dataset.x = k; b.onclick = () => exaggeration(k); ui.append(b); });
 exaggeration(1);
@@ -203,7 +218,8 @@ function state() {
 setInterval(() => {
   const n = performance.now(); fps = frames / ((n - last) / 1000); frames = 0; last = n;
   const s = state();
-  hud.textContent = `alt ${s.alt.toFixed(0)} m   floor ${s.floor == null ? '-' : s.floor.toFixed(0)} m   x${s.exaggeration}   ${fps.toFixed(0)} fps`;
+  const heap = s.heapMB == null ? 'heap n/a (Chrome only)' : `heap ${s.heapMB.toFixed(0)} MB`;
+  hud.textContent = `${heap}   alt ${s.alt.toFixed(0)} m   floor ${s.floor == null ? '-' : s.floor.toFixed(0)} m   x${s.exaggeration}   ${fps.toFixed(0)} fps`;
 }, 500);
 window.__proto = { sea, jump, fly, exaggeration, state, viewer, resetStats: () => { dts.length = 0; } };
 window.__ready = true;
