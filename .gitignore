@@ -1,0 +1,41 @@
+# Bathys is a public repo: code and docs only. No provider data, derived
+# data, tiles or screenshots of other sites are committed (BA-03 §0.2).
+# A file of our own that matches below must be added on purpose with
+# `git add -f` after checking its rights.
+*.nc
+*.nc4
+*.grib
+*.grib2
+*.h5
+*.hdf
+*.zarr/
+*.tif
+*.tiff
+*.zip
+*.gz
+*.tar
+*.parquet
+*.csv
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.avif
+*.pbf
+*.mbtiles
+*.pmtiles
+*.terrain
+*.glb
+*.gltf
+*.ktx2
+*.splat
+*.ply
+data/
+raw/
+tiles/
+screens/
+.data/
+node_modules/
+dist/
+.venv/
+__pycache__/
