@@ -2,14 +2,64 @@
 
 ## BA-03 · Data / Content Catalog
 
-> v0.2 · Draft · May 2026
-> Updated: mission/vessel/habitat/fleet JSON schemas added (§5.1);
-> habitat inventory table with treatment column; DEEP data source
-> (§5.3); FIU/Aquarius data source (§5.4).
+> v0.4 · Draft · December 2026
+> What changed in v0.4 (scope v0.4, `docs/wip/2026-12-22-scope-v0.4.md`): the text corpus (old §5)
+> and the incident sources (old §4.2) are removed, and `SourceDocument` is no longer an object
+> type. Papers are cited sources only. Six ocean-specific structured sources are added, each with
+> access, licence and redistribution marked "To verify": expeditions and vessel positions (§4.4),
+> new species (§3.4), Red List status changes (§3.3) and protected-area changes (§2.1). Coral Reef
+> Watch (§1.11) is unchanged. §0.3, §9 and §10 are updated. Section numbers are stable.
+> Earlier changes (v0.3): refocused on the ocean platform; ingest mode, cadence, status,
+> redistribution and object types on every source; reference geometry split out as §2; surfaces
+> Globe, Pulse, Stories, Atlas, Science, Lab and Data.
 
 ---
 
-## 1. Geospatial & Ocean Data
+## 0. How to read this catalog
+
+"The platform" is the intelligence platform MVP the operator already runs: the public
+`podcast_scraper` repo (the name is changing). Bathys
+adds its ocean sources to the platform through an installed extension (BA-04). This catalog says
+what each source gives and what the platform must produce from it. It names no repo in any
+schema, route or identifier.
+
+### 0.1 Fields on every source
+
+| Field | Values | Meaning |
+|-------|--------|---------|
+| **Ingest mode** | platform job / platform on demand / build-time | Who fetches it and when. Platform job: a scheduled ingestion job stores raw files and derived records. Platform on demand: an extension route fetches and caches on a reader's request (long-tail lookups). Build-time: processed once when the site is built. The browser never calls a third-party API (BA-04 §4.1). |
+| **Cadence** | daily, weekly, monthly, annual, static, event-driven, on demand, or "to verify" | How often the provider publishes or changes data. |
+| **Status** | live in OceanCanvas / specced in OceanCanvas / new | **Live in OceanCanvas**: working fetch and processing code exists in the OceanCanvas pipeline, to be copied without history into the Bathys extension. **Specced in OceanCanvas**: described in OceanCanvas OC-03 or `docs/data-sources.md`, no code yet. **New**: neither; a v0.2 Bathys source with no platform ingest yet, or a candidate from the operator's notes. |
+| **Redistribution** | yes / no / to verify | May the data appear in Bathys open data releases (BA-04 §5, decision 7). Open access to read is not permission to redistribute. |
+| **Object types produced** | Observation, Place, Event, Entity | What the platform creates from the source. `Observation`, `Event` and emitted `Place` nodes do not exist in the platform yet; the `ocean` extension holds them in its own tables first (BA-04 §13.4) and platform ADRs follow from what ran. |
+| **Bathys surfaces** | Globe, Pulse, Stories, Atlas, Science, Lab, Data | Where the content appears (BA-02). |
+
+### 0.2 Rights rule
+
+Redistribution is **to verify** unless the provider's terms were read for this catalog. As of 2026-12-22 one was: NOAA Coral Reef Watch (§1.11).
+Where a "License" row appears below, it repeats what v0.2 or OceanCanvas recorded; treat it as an
+unverified note, not a grant. Every candidate source in this document is a candidate, not a
+verified grant. The licensing decision matrix is BA-06 §4. No release is built from a source until
+its redistribution field is "yes".
+
+### 0.3 MVP source rule
+
+Start with one source in each of three slots, end to end (ingest, store, enrich, show, evidence),
+before widening:
+
+| Slot | Candidate | State |
+|------|-----------|-------|
+| One temperature anomaly product with a named climatology | NOAA OISST (§1.3) | Product live in OceanCanvas (regional `sst` via ERDDAP; slice 1 needs a new global NCEI fetch). Climatology for slice 1: OISST `anom`, 1971–2000 (§10, question 10). |
+| One authoritative storm-track feed | none chosen | Candidates in §4.1 (§10, question 9). |
+| One stable ocean-region geometry set | 5° grid, then Marine Regions IHO sea areas (§2.3) | Chosen for slice 1 (operator, 2026-12-22); terms read. |
+
+---
+
+## 1. Observations (gridded and point)
+
+Observation series are stored as region aggregates and anomalies in the platform database. Full
+grids stay as raw files with checksums (BA-04 §5, decision 3). Sources with a v0.2 entry keep their
+v0.2 fields; added fields follow §0.1.
 
 ### 1.1 GEBCO
 
@@ -17,211 +67,543 @@
 |-------|--------|
 | **What it provides** | Global bathymetric grid — the seafloor elevation model underlying the entire 3D globe |
 | **Resolution** | 15 arc-second grid (~500m at the equator), 2023 release |
-| **Access** | GEBCO tile service (WMS/WMTS endpoints). Tile service preferred — avoids 15GB raw file download |
-| **License** | Open, free with attribution |
+| **Access** | Fetched by the pipeline (GEBCO grid or its WMS/WMTS service, which avoids a 15 GB download), cut into tiles and served from Bathys's own origin; the browser never calls GEBCO. OceanCanvas processes a regional NetCDF extract (450m) as static context. |
+| **License** | v0.2 note: open, free with attribution. To verify. |
 | **Characteristics** | Updated periodically. North Atlantic and Mediterranean are high resolution. South Pacific largely estimated from satellite altimetry. Uncertainty worth showing honestly in the UI. |
-| **Bathys sections** | Tab 1 (Ocean Globe), Tab 4 (Ocean Geology), Tab 5 (site depth profiles) |
+| **Ingest mode** | Build-time (tiles or static raster). Platform job only for the annual refresh. |
+| **Cadence** | Static; annual release |
+| **Status** | Live in OceanCanvas |
+| **Redistribution** | To verify |
+| **Object types produced** | None as Observation series (static layer). Depth values attach to Place objects. |
+| **Bathys surfaces** | Globe, Atlas (depth profiles), Science (Ocean Geology), Lab (site depth profiles) |
 
-### 1.2 CMEMS
+### 1.2 Copernicus Marine (CMEMS)
 
 | Field | Detail |
 |-------|--------|
 | **What it provides** | Ocean currents, sea surface temperature, salinity, chlorophyll. Multiple products at different resolutions. |
-| **Access** | WMS tile endpoints (browser-callable). WMS preferred per Decision 1 (option B). |
-| **License** | Copernicus open licence — free with registration, attribution required |
-| **Bathys sections** | Tab 1 (currents, temperature), Tab 4 (Ocean Physics, Climate) |
+| **Access** | v0.2: WMS tile endpoints (browser-callable). Copernicus Marine data services are the candidate platform feed. |
+| **License** | v0.2 note: Copernicus open licence, free with registration, attribution required. To verify. |
+| **Ingest mode** | Platform job (needs a registered account). v0.2's browser tile calls are dropped (BA-04 §4.1). |
+| **Cadence** | To verify, per product |
+| **Status** | New (not in OceanCanvas) |
+| **Redistribution** | To verify |
+| **Object types produced** | Observation |
+| **Bathys surfaces** | Globe (currents, temperature), Pulse, Science (Ocean Physics, Climate) |
 
 ### 1.3 NOAA OISST
 
 | Field | Detail |
 |-------|--------|
-| **What it provides** | Daily global sea surface temperature at 0.25° resolution. Time series back to 1981. |
-| **Access** | NOAA ERDDAP server — browser-callable REST API |
-| **License** | Public domain |
-| **Bathys sections** | Tab 1 (temperature overlay), Tab 4 (Climate, coral bleaching) |
+| **What it provides** | Daily global sea surface temperature at 0.25° resolution. Time series back to 1981. The base for temperature anomalies. |
+| **Access** | Bathys: NCEI's daily NetCDF files (`oisst-avhrr-v02r01.YYYYMMDD.nc`, with `_preliminary` files first), about 5× smaller than ERDDAP subsets and carrying `anom` (BA-04 §14.3.1). OceanCanvas reads `sst` only, cropped to a North Atlantic region, from a CoastWatch ERDDAP instance. |
+| **License** | v0.2 note: public domain. To verify. |
+| **Ingest mode** | Platform job |
+| **Cadence** | Daily. Preliminary file about 2 days after the date, replaced by a final file about 2.5 weeks after (NCEI directory, 2026-12-22) |
+| **Status** | Live in OceanCanvas |
+| **Redistribution** | To verify |
+| **Object types produced** | Observation (region aggregate and anomaly series; the anomaly needs a named climatology, §10 question 10). Anomalies feed Event candidates (marine heatwave). |
+| **Bathys surfaces** | Globe (temperature overlay), Pulse (anomalies), Science (Climate, coral bleaching) |
 
-### 1.4 WDPA
+NOAA ERDDAP also serves other products OceanCanvas lists as specced (currents, waves; §1.9).
 
-| Field | Detail |
-|-------|--------|
-| **What it provides** | 14,830+ MPAs as polygon geometries with metadata |
-| **Access** | Protected Planet API or bulk monthly GeoJSON download |
-| **License** | Open with attribution to UNEP-WCMC and IUCN |
-| **Bathys sections** | Tab 1 (MPA layer), Tab 2 (Pristine Seas), Tab 6 (conservation status) |
-
-### 1.5 MPA Atlas
-
-| Field | Detail |
-|-------|--------|
-| **What it provides** | Protection effectiveness layer on WDPA. Fully/highly/less protected classification. Blue Parks designation (34 awarded as of 2024). |
-| **Access** | mpatlas.org API |
-| **License** | Open |
-| **Bathys sections** | Tab 1 (MPA quality tier), Tab 6 |
-
-### 1.6 NASA Ocean Color
+### 1.4 NASA Ocean Colour
 
 | Field | Detail |
 |-------|--------|
 | **What it provides** | Satellite-derived chlorophyll-a concentration, SST, primary production |
 | **Access** | NASA Earthdata OPeNDAP and WMS endpoints |
-| **License** | Public domain |
-| **Bathys sections** | Tab 1 (productivity overlay), Tab 4 (Ocean Biology, Climate) |
+| **License** | v0.2 note: public domain. To verify. |
+| **Ingest mode** | Platform job |
+| **Cadence** | To verify |
+| **Status** | New. OceanCanvas specs ESA Ocean Colour CCI (§1.9), a different product. |
+| **Redistribution** | To verify |
+| **Object types produced** | Observation |
+| **Bathys surfaces** | Globe (productivity overlay), Science (Ocean Biology, Climate) |
 
-### 1.7 Argo Float Network
+### 1.5 Argo Float Network (Argo GDAC)
 
 | Field | Detail |
 |-------|--------|
-| **What it provides** | Real-time temperature and salinity profiles from ~4,000 autonomous floats. Each dives to 2,000m every 10 days. |
-| **Access** | Argo GDAC ERDDAP server — browser-callable REST API |
-| **License** | Open (30+ contributing nations) |
-| **Bathys sections** | Tab 1 (Argo overlay), Tab 4 (Ocean Technology) |
+| **What it provides** | Temperature and salinity profiles from ~4,000 autonomous floats. Each dives to 2,000m every 10 days. |
+| **Access** | Argo GDAC. OceanCanvas reads the global profile index from the Ifremer GDAC. v0.2 named the GDAC ERDDAP server. |
+| **License** | v0.2 note: open, 30+ contributing nations. To verify. |
+| **Ingest mode** | Platform job |
+| **Cadence** | About every 10 days per float |
+| **Status** | Live in OceanCanvas |
+| **Redistribution** | To verify |
+| **Object types produced** | Observation (profile points). Each float is an Entity (vessel-like instrument). |
+| **Bathys surfaces** | Globe (Argo overlay), Atlas (float pages), Science (Ocean Technology) |
+
+### 1.6 GHRSST
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Multi-sensor sea surface temperature products under a common specification (a candidate high-resolution alternative to OISST) |
+| **Ingest mode** | Platform job |
+| **Cadence** | To verify |
+| **Status** | New (candidate) |
+| **Redistribution** | To verify |
+| **Object types produced** | Observation |
+| **Bathys surfaces** | Globe, Pulse |
+
+### 1.7 Sentinel and Copernicus imagery
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Satellite imagery (optical, radar) for coasts, algal blooms and sea ice. Candidate evidence for events. |
+| **Ingest mode** | Platform job for scenes tied to an event; images are large, so store references, not copies, until rights are known |
+| **Cadence** | Event-driven |
+| **Status** | New (candidate) |
+| **Redistribution** | To verify |
+| **Object types produced** | Evidence for Event (scene reference) |
+| **Bathys surfaces** | Pulse (event evidence), Stories, Atlas |
+
+### 1.8 EMODnet Chemistry
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | European marine chemistry data (nutrients, contaminants, litter) |
+| **Ingest mode** | Platform job |
+| **Cadence** | To verify |
+| **Status** | New (candidate) |
+| **Redistribution** | To verify |
+| **Object types produced** | Observation |
+| **Bathys surfaces** | Science, Atlas (place pages), Pulse (pollution) |
+
+### 1.9 Further observation sources specced in OceanCanvas
+
+None has code in OceanCanvas. Terms of each are to verify; OC-03 records CC-BY for the ESA CCI products and the OceanCanvas site says "free, open", which is not a redistribution grant.
+
+| Source | Provides | Ingest | Cadence (per OC-03) | Object types | Surfaces |
+|--------|----------|--------|---------------------|--------------|----------|
+| NOAA Coral Reef Watch | Promoted to its own entry, §1.11 | | | | |
+| NOAA/NSIDC Sea Ice Index | Arctic and Antarctic ice extent and concentration, 25 km | Platform job | Daily | Observation | Pulse, Globe, Science |
+| ESA Sea Level CCI | Sea level anomaly grids and global mean sea level, 1993 on | Platform job | Monthly | Observation | Science, Pulse, Stories |
+| ESA SST-CCI | Gap-free SST 0.05°, 1981 on; better for long records than OISST | Platform job | About 2 weeks latency | Observation | Science, Globe |
+| ESA SSS-CCI | Sea surface salinity, 50 km, 2010 on | Platform job | Weekly | Observation | Science, Globe |
+| ESA Ocean Colour CCI | Chlorophyll-a, 4 km, 1997 on | Platform job | Monthly and daily | Observation | Science, Globe |
+| NOAA ERDDAP OSCAR / WW3 | Surface currents; waves | Platform job | 1–5 days | Observation | Globe |
+| NOAA NDBC buoys | About 1,800 stations: waves, wind, SST, pressure | Platform job | Hourly | Observation | Pulse, Globe |
+| NOAA WOA23 | Climatology of temperature, salinity, oxygen, nutrients | Platform job | Annual | Observation (climatology; a candidate for §10 question 10) | Science |
+| NOAA WOD23 | 18.6M historical profiles from 1772 | Platform job | Quarterly | Observation | Science, Stories |
+| SOCAT | Ship-based surface CO₂, 1957 on | Platform job | Annual | Observation | Science |
+| HadSST4 | UK Met Office SST anomaly record, 1850 on, 5° | Platform job | Annual | Observation | Science, Stories |
+| Open-Meteo Marine | Waves, wind, swell, point queries, 1940 on | Platform job or platform on demand | Hourly/daily | Observation | Pulse, Globe |
+
+### 1.10 Vessel activity and fisheries
+
+| Source | Provides | Access conditions | Ingest | Cadence | Status | Redistribution | Object types | Surfaces |
+|--------|----------|-------------------|--------|---------|--------|----------------|--------------|----------|
+| Global Fishing Watch | Apparent fishing effort, vessel identity, events | Access and redistribution conditions vary by dataset; to verify | Platform job | To verify | New (candidate) | To verify | Observation, Event, Entity (vessel) | Globe, Pulse, Atlas |
+| AIS vendors | Vessel positions | Often commercial or restricted; assume not redistributable until terms are read | Platform job | To verify | New (candidate) | To verify (expect no) | Observation, Entity (vessel) | Globe, Atlas |
+| FAO fisheries statistics | Catch and production statistics by country and area | To verify | Build-time or platform job | Annual (to verify) | New (candidate) | To verify | Observation | Science, Stories |
+
+### 1.11 NOAA Coral Reef Watch
+
+Checked against Coral Reef Watch's own pages on 2026-12-22 (5 km
+product page, 5 km methodology, Four-Month Outlook page, the CRW
+citation page and its 2011 citation recommendations PDF, the NOAA/NESDIS
+STAR product disclaimer).
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Daily global 5 km heat stress, Version 3.1 (released 2018-08-01): SST (CoralTemp), SST anomaly, HotSpot, Degree Heating Week (DHW), single-day and 7-day-maximum Bleaching Alert Area, 7-day SST trend, plus 365-day maximum alert and year-to-date composites. Record from 1985. The Four-Month Coral Bleaching Heat Stress Outlook, Version 5 (released 2018-03-27): 0.5° grid, built from NCEP CFSv2 ensembles (112 members for weeks 1–5, 49 for weeks 6–12, 28 for weeks 13–36), published as 60% and 90% chance maps and as probability maps per stress level. CRW labels the Outlook experimental. |
+| **Access** | NetCDF4 over HTTPS and FTP from NOAA STAR (`www.star.nesdis.noaa.gov/pub/socd/mecb/crw/data/5km/v3.1_op/nc/v1.0/daily/`; Outlook under `.../crw/data/outlook/v5/nc/v1/outlook`). Also NCEI (HTTP, FTP, THREDDS) and ERDDAP (CoastWatch West Coast `NOAA_DHW`; PacIOOS `dhw_5km`). Daily alert statistics as CSV. |
+| **License** | Public domain. CRW's citation page: "All content on this website is considered to be in the public domain and may be distributed freely." It relies on users to cite and credit the source. The NOAA/NESDIS STAR disclaimer adds: free to use "as long as credit is given to the NOAA / NESDIS Center for Satellite Applications and Research." |
+| **Ingest mode** | Platform job |
+| **Cadence** | Daily (5 km products); weekly for the Outlook, usually Tuesday afternoon US Eastern. CRW advises caution beyond 20 weeks of lead time. |
+| **Status** | Specced in OceanCanvas (OC-03; no code). Candidate second Globe layer after OISST, as its own Bleaching Alerts layer. |
+| **Redistribution** | Yes (public domain, "may be distributed freely"). Credit line: "NOAA Coral Reef Watch". Record both quotes and the access date in the dataset record (BA-06 §3.2). |
+| **Object types produced** | Observation (DHW and alert level per reef region; Outlook chance per region). Event candidates: bleaching alert at Alert Level 2 or higher. |
+| **Bathys surfaces** | Globe (heat stress overlay), Pulse (bleaching alerts; past-and-forecast stories, BA-02 §5), Science (Coral bleaching), Atlas (reef places) |
+| **Cite** | Data, in CRW's recommended form (IPY-based: author, publication date with update frequency, title with version, dates used, place, publisher, location, access date): "NOAA Coral Reef Watch. 2018, updated daily. *NOAA Coral Reef Watch Version 3.1 Daily Global 5km Satellite Coral Bleaching Degree Heating Week Product*, {dates used}. College Park, Maryland, USA: NOAA Coral Reef Watch. Data set accessed {date} at {URL}." Methods: Liu et al. 2014, *Remote Sensing* 6(11):11579; Skirving et al. 2020, *Remote Sensing*, doi:10.3390/rs12233856; climatology: Heron et al. 2015, NOAA Technical Report NESDIS 145, doi:10.7289/V59C6VBS. Outlook (CRW gives no data-citation sample; it names the papers): Liu et al. 2018, *Front. Mar. Sci.* 5:57, doi:10.3389/fmars.2018.00057; Liu et al. 2017, *Reef Encounter* 45, 32(1):39–45. |
+
+**Citation rule for Bathys.** CRW's form fits every dataset, not only
+CRW's, and Bathys adopts it for all method-block sources: author,
+publication year with update frequency, title with version, dates
+used, publisher, location or DOI, access date. An update to a series
+is not a new version; a version change goes in the title.
+
+**Thresholds (CRW methodology, table updated December 2023).** DHW
+over 4 °C-weeks "have been shown to cause significant coral
+bleaching"; over 8 °C-weeks "have caused severe bleaching and
+significant mortality". Levels from Warning up require HotSpot ≥ 1:
+
+| Level | Condition | CRW's wording |
+|-------|-----|---------------|
+| Bleaching Watch | 0 < HotSpot < 1 | – |
+| Bleaching Warning | 0 < DHW < 4 | Risk of possible bleaching |
+| Alert Level 1 | 4 ≤ DHW < 8 | Risk of reef-wide bleaching |
+| Alert Level 2 | 8 ≤ DHW < 12 | Risk of reef-wide bleaching with mortality of heat-sensitive corals |
+| Alert Level 3 | 12 ≤ DHW < 16 | Risk of multi-species mortality |
+| Alert Level 4 | 16 ≤ DHW < 20 | Risk of severe, multi-species mortality (> 50% of corals) |
+| Alert Level 5 | DHW ≥ 20 | Risk of near complete mortality (> 80% of corals) |
+
+The Outlook forecasts only up to Alert Level 2; a past-and-forecast
+story compares like with like, so it uses Alert Level 2 (DHW ≥ 8) on
+both sides. Use CRW's level names and wording, never Bathys's own.
+
+**Baseline differs from OISST.** CRW's climatology uses 1985–2012
+data re-centred to a 1985–1990 plus 1993 baseline; its anomaly is not
+comparable with OISST's `anom` (1971–2000). Bathys never puts the two
+anomalies on one scale, and every method block names the baseline
+used.
+
+Why second: it is derived from sea surface temperature, so it reuses
+the OISST pipeline's shape, and coral bleaching is the anomaly story
+most readers already understand. Reef locations for grouping come from
+the Allen Coral Atlas (§2.5) or CRW's own reef pixel mask; which one is
+to decide.
+
+**What Bathys keeps (operator, 2026-12-22).** The 5 km grid is
+7200 × 3600 cells, 25 times OISST's, with several daily products since
+1985; a full raw archive of all five products is about 0.6 TB (measured, BA-04 §14.3.2). Bathys keeps
+the raw global DHW and alert-area daily files for the full record
+(~53–81 GB, as evidence and rebuild path), and derives reef-pixel
+arrays (CRW's reef mask or the Allen Coral Atlas) and reef-region
+aggregates from them (operator, 2026-12-22; BA-04 §14.3.2). Measured 2026-12-22: DHW 4.6 MB and alert area
+0.69 MB per day; all five products ~38.9 MB per day (BA-04 §14.3.2).
 
 ---
 
-## 2. Species & Biodiversity Data
+## 2. Reference geometry
 
-### 2.1 OBIS
+Geometry becomes Place objects, held in the `ocean` extension's own tables until a platform Place kind exists (BA-04 §13.4).
+
+### 2.1 WDPA
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | ~15,000 MPAs (WDPA count, shown with its as-of date) as polygon geometries with metadata |
+| **Access** | Protected Planet API or bulk monthly GeoJSON download |
+| **License** | v0.2 note: open with attribution to UNEP-WCMC and IUCN. To verify. |
+| **Ingest mode** | Platform job (monthly bulk) |
+| **Cadence** | Monthly |
+| **Status** | New (not in OceanCanvas) |
+| **Redistribution** | To verify |
+| **Object types produced** | Place (protected area) |
+| **Bathys surfaces** | Globe (MPA layer), Atlas (MPA and Pristine Seas pages), Stories, Science (conservation) |
+
+#### Protected-area changes (new in v0.4)
+
+New or changed protected areas, compared between monthly WDPA releases, to show 30x30 progress. Terms of this use were not read.
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | New, changed or removed protected areas between two releases, with the change date (to verify what WDPA exposes) |
+| **Access** | To verify |
+| **License** | To verify |
+| **Ingest mode** | Platform job (a diff of two monthly releases; to verify) |
+| **Cadence** | Monthly (to verify) |
+| **Status** | New |
+| **Redistribution** | To verify |
+| **Object types produced** | Place (protected area, with a change record), Event (area added or changed; to verify it is derived from the data) |
+| **Bathys surfaces** | Pulse, Globe (MPA layer), Atlas, Stories |
+
+### 2.2 MPA Atlas
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Protection effectiveness layer on WDPA. Fully/highly/less protected classification. Blue Parks designation (34 awarded as of 2024). |
+| **Access** | mpatlas.org API |
+| **License** | v0.2 note: open. To verify. |
+| **Ingest mode** | Platform job |
+| **Cadence** | To verify |
+| **Status** | New |
+| **Redistribution** | To verify |
+| **Object types produced** | Place (protection-level attribute on WDPA places) |
+| **Bathys surfaces** | Globe (MPA quality tier), Atlas |
+
+### 2.3 Marine Regions and VLIZ boundaries
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Stable named ocean-region and EEZ geometries; the region set the MVP aggregates observations into |
+| **Ingest mode** | Platform job (one-time load, rare refresh) |
+| **License** | CC-BY: "Marine Regions' products have been licensed under CC-BY since Maritime Boundaries version 11 (2019)" (marineregions.org disclaimer, read 2026-12-22). Not for legal, resource-exploration or navigational use; the data "has no legal value". Users are asked to notify info@marineregions.org of use in products. |
+| **Cadence** | Static; versioned releases (to verify) |
+| **Status** | New. IHO sea areas chosen for slice 1, after the 5° grid (operator, 2026-12-22). |
+| **Redistribution** | Licence allows it with credit; Marine Regions asks, outside the licence, that the products not be offered for download elsewhere. Bathys honours the request: releases carry derived values per region and link to Marine Regions for the shapes. |
+| **Object types produced** | Place (region) |
+| **Bathys surfaces** | Globe, Pulse, Atlas |
+
+### 2.4 NOAA World Port Index
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Ports with location and characteristics |
+| **Ingest mode** | Platform job (one-time load) |
+| **Cadence** | Static; periodic revisions (to verify) |
+| **Status** | New (candidate) |
+| **Redistribution** | To verify (US government source; terms not read) |
+| **Object types produced** | Place (port) |
+| **Bathys surfaces** | Atlas, Globe |
+
+### 2.5 Allen Coral Atlas
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Mapped shallow coral reef extent and benthic and geomorphic classes |
+| **Ingest mode** | Platform job (one-time load) |
+| **Cadence** | Static; periodic releases (to verify) |
+| **Status** | New (candidate) |
+| **Redistribution** | To verify |
+| **Object types produced** | Place (reef) |
+| **Bathys surfaces** | Globe, Atlas, Pulse (bleaching context), Science |
+
+---
+
+## 3. Species and biodiversity data
+
+### 3.1 OBIS
 
 | Field | Detail |
 |-------|--------|
 | **What it provides** | 100M+ ocean species occurrence records, 160,000+ species |
-| **Access** | OBIS REST API — browser-callable, well documented |
-| **License** | CC-BY |
-| **Bathys sections** | Tab 1 (biodiversity hotspot layer), Tab 6 (species distribution maps) |
+| **Access** | OBIS REST API (v3). OceanCanvas queries it without authentication. |
+| **License** | v0.2 note: CC-BY. To verify. |
+| **Ingest mode** | Platform job (bounded queries by species, as OceanCanvas does today; by region is new); platform on demand for the long tail |
+| **Cadence** | On demand; records change continuously |
+| **Status** | Live in OceanCanvas |
+| **Redistribution** | To verify |
+| **Object types produced** | Observation (occurrence), Entity (species link) |
+| **Bathys surfaces** | Globe (biodiversity hotspot layer), Atlas (species distribution maps) |
 
-### 2.2 IUCN Red List API
+### 3.2 GBIF
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Global occurrence records, broader than OBIS; overlaps OBIS for marine taxa |
+| **Ingest mode** | Platform job |
+| **Cadence** | On demand |
+| **Status** | New (candidate) |
+| **Redistribution** | To verify (records carry per-dataset licences) |
+| **Object types produced** | Observation (occurrence) |
+| **Bathys surfaces** | Atlas, Globe |
+
+### 3.3 IUCN Red List API
 
 | Field | Detail |
 |-------|--------|
 | **What it provides** | Conservation status, population trend, threats, conservation measures |
-| **Access** | apiv3.iucnredlist.org — free API token, browser-callable |
-| **License** | Free for non-commercial use with attribution |
-| **Bathys sections** | Tab 6 (species cards), Tab 1 (threatened species overlay) |
+| **Access** | apiv3.iucnredlist.org, free API token |
+| **License** | v0.2 note: free for non-commercial use with attribution. To verify. A token and a non-commercial note both suggest redistribution is restricted; to verify. |
+| **Ingest mode** | Platform job (token must stay server-side; v0.2's browser call goes away) |
+| **Cadence** | On demand; assessments change irregularly |
+| **Status** | New |
+| **Redistribution** | To verify |
+| **Object types produced** | Entity attribute (status on species) |
+| **Bathys surfaces** | Atlas (species cards), Globe (threatened species overlay), Science |
 
-### 2.3 WoRMS
+#### Red List status changes (new in v0.4)
+
+Changes in the Red List category of marine species between assessments.
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Marine species whose Red List category changed, with the old and new category and the assessment date (to verify what the source exposes) |
+| **Access** | To verify |
+| **License** | To verify |
+| **Ingest mode** | Platform job; any token stays server-side |
+| **Cadence** | To verify (the Red List updates irregularly) |
+| **Status** | New |
+| **Redistribution** | To verify |
+| **Object types produced** | Entity attribute (status history on a species), Event (status change; to verify it is derived from the data) |
+| **Bathys surfaces** | Pulse, Atlas (species cards), Stories |
+
+### 3.4 WoRMS
 
 | Field | Detail |
 |-------|--------|
 | **What it provides** | Authoritative taxonomic register. Accepted names, synonyms, classification hierarchy. |
-| **Access** | marinespecies.org/rest — browser-callable, no key required |
-| **License** | Open, CC-BY |
-| **Bathys sections** | Tab 6 (taxonomy, species cards) |
+| **Access** | marinespecies.org/rest, no key |
+| **License** | v0.2 note: open, CC-BY. To verify. |
+| **Ingest mode** | Platform job (name resolution for every species entity) |
+| **Cadence** | On demand |
+| **Status** | New |
+| **Redistribution** | To verify |
+| **Object types produced** | Entity (species identity, synonyms) |
+| **Bathys surfaces** | Atlas |
 
-### 2.4 FishBase
+#### New species registrations (new in v0.4)
 
-| Field | Detail |
-|-------|--------|
-| **What it provides** | 35,000+ fish species — morphology, ecology, behaviour, distribution, longevity |
-| **Access** | fishbase.se/api — browser-callable |
-| **License** | Open for non-commercial use |
-| **Bathys sections** | Tab 6 (fish species), Tab 5 (species at dive sites) |
-
-### 2.5 SeaLifeBase
+Marine species newly registered in WoRMS, for a "described this month" view.
 
 | Field | Detail |
 |-------|--------|
-| **What it provides** | 90,000+ non-fish marine species — invertebrates, reptiles, mammals, seabirds |
+| **What it provides** | Newly registered accepted species names, with the registration or description date (to verify what WoRMS exposes) |
+| **Access** | To verify |
+| **License** | To verify |
+| **Ingest mode** | Platform job |
+| **Cadence** | To verify |
+| **Status** | New |
+| **Redistribution** | To verify |
+| **Object types produced** | Entity (species), Event (new species described; to verify it is derived from the data) |
+| **Bathys surfaces** | Pulse, Atlas, Stories |
+
+### 3.5 FishBase
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | 35,000+ fish species: morphology, ecology, behaviour, distribution, longevity |
+| **Access** | fishbase.se/api |
+| **License** | v0.2 note: open for non-commercial use. To verify. |
+| **Ingest mode** | Platform job or build-time |
+| **Cadence** | Static between releases (to verify) |
+| **Status** | New |
+| **Redistribution** | To verify (a non-commercial note suggests no) |
+| **Object types produced** | Entity attributes |
+| **Bathys surfaces** | Atlas (fish species; species at dive sites) |
+
+### 3.6 SeaLifeBase
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | 90,000+ non-fish marine species: invertebrates, reptiles, mammals, seabirds |
 | **Access** | Same API structure as FishBase |
-| **License** | Open for non-commercial use |
-| **Bathys sections** | Tab 6 (non-fish species) |
+| **License** | v0.2 note: open for non-commercial use. To verify. |
+| **Ingest mode** | Platform job or build-time |
+| **Cadence** | Static between releases (to verify) |
+| **Status** | New |
+| **Redistribution** | To verify |
+| **Object types produced** | Entity attributes |
+| **Bathys surfaces** | Atlas (non-fish species) |
 
 ---
 
-## 3. Photography & Visual Content
+## 4. Events and ocean activity
 
-### 3.1 Owner Photography
+Events are first-class objects with a verification status (BA-06 §3.11). Every event keeps its
+evidence: a dataset, product version, variable, time and area, or a structured feed record. News
+and agency text are not sources. The storm-track slot has no source chosen (§0.3, §10 question 9).
 
-| Field | Detail |
-|-------|--------|
-| **What it provides** | Original underwater photography by the project owner — a working underwater photographer |
-| **Access** | Direct — owner's archive |
-| **License** | Owner retains full copyright. Credit line and watermark on every image. |
-| **Pipeline note** | Image pipeline required — same approach as orrery. Optimisation, resizing, watermarking. |
-| **Bathys sections** | Tab 5 (site galleries), Tab 6 (species images), all section headers |
-
-### 3.2 Creative Commons & Open License Photography
+### 4.1 Storm tracks
 
 | Field | Detail |
 |-------|--------|
-| **What it provides** | Licensed photography where owner content does not cover |
-| **Primary sources** | Wikimedia Commons (CC-BY/CC-BY-SA), NOAA Photo Library (public domain), MBARI (educational use), Schmidt Ocean Institute (CC-BY), USGS (public domain) |
-| **License** | Varies per image. CC-BY-SA images displayed without modification per BA-06 §4. |
-| **Pipeline note** | Same pipeline as owner photography. License and attribution metadata preserved and displayed per image. |
-| **Bathys sections** | Tab 6, Tab 2, Tab 3 |
+| **What it provides** | Tropical cyclone and storm tracks and intensity, from a structured track feed |
+| **Candidates** | NOAA, NASA and Copernicus storm and climate products. One authoritative feed is needed for the MVP. |
+| **Ingest mode** | Platform job |
+| **Cadence** | Event-driven during storm seasons (to verify per feed) |
+| **Status** | New (candidate) |
+| **Redistribution** | To verify |
+| **Object types produced** | Event (storm), Place, Observation (track points) |
+| **Bathys surfaces** | Pulse, Globe, Atlas (event pages), Stories |
 
-### 3.3 Institutional Archives
+### 4.2 Incident sources
+
+Removed in v0.4. Incidents return only from an ocean-specific structured source (§10, question 11). None is chosen.
+
+### 4.3 Derived events
 
 | Field | Detail |
 |-------|--------|
-| **What it provides** | Historical and scientific photography from major ocean research institutions |
-| **Key sources** | NOAA Ocean Exploration (public domain), JAMSTEC (enquiry required), IFREMER (enquiry required), Cousteau Society (TBD), MBARI |
-| **Pipeline note** | Licensing status documented per image in Credits page. Licensing log maintained separately. |
-| **Bathys sections** | Tab 2, Tab 3, Tab 4 |
+| **What it provides** | Marine heatwaves, detected by Bathys's own method from the observation series (§1.3, §1.9) against a named climatology. Bleaching alerts are not derived here: Coral Reef Watch's published alert levels are taken as they are (§1.11) and are *confirmed* events. Candidate heatwave method: Hobday et al. (2016), the widely used marine heatwave definition; the method used is stored on every event. |
+| **Ingest mode** | Platform job (enrichment over stored Observation series) |
+| **Cadence** | Daily, following the source series |
+| **Status** | New (method to specify; the inputs are live or specced in OceanCanvas) |
+| **Redistribution** | Follows the inputs: to verify |
+| **Object types produced** | Event |
+| **Bathys surfaces** | Pulse, Globe, Atlas, Science |
+
+### 4.4 Expeditions and ocean activity (new in v0.4)
+
+Four structured sources for what research ships and expeditions are doing now. None had its terms
+read for this catalog: Access, License and Redistribution are "To verify" in every entry, and no
+URL is given until one is checked. Only structured fields (dates, positions, vessel, site, links
+out) are in scope; log and highlight text is not ingested as content.
+
+#### 4.4.1 NOAA Ocean Exploration (*Okeanos Explorer*)
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Dive logs and highlights from *Okeanos Explorer* expeditions (to verify which fields are structured) |
+| **Access** | To verify |
+| **License** | To verify |
+| **Ingest mode** | Platform job |
+| **Cadence** | Event-driven, during expeditions (to verify) |
+| **Status** | New |
+| **Redistribution** | To verify |
+| **Object types produced** | Entity (expedition, dive), Place (dive site), Observation (dive position and depth, to verify) |
+| **Bathys surfaces** | Pulse (expeditions now), Globe (vessel and dive markers), Atlas (expedition and vessel pages), Stories |
+
+#### 4.4.2 Schmidt Ocean Institute (*Falkor (too)*)
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Expedition and cruise records for *Falkor (too)*: dates, area, dives and highlights (to verify which fields are structured) |
+| **Access** | To verify |
+| **License** | To verify (§7.2 holds an unverified v0.2 note on its photography) |
+| **Ingest mode** | Platform job |
+| **Cadence** | Event-driven, during expeditions (to verify) |
+| **Status** | New |
+| **Redistribution** | To verify |
+| **Object types produced** | Entity (expedition, dive), Place (dive site) |
+| **Bathys surfaces** | Pulse, Globe, Atlas, Stories |
+
+#### 4.4.3 Ocean Exploration Trust (*Nautilus*)
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Expedition and dive records for *Nautilus* (to verify which fields are structured) |
+| **Access** | To verify |
+| **License** | To verify |
+| **Ingest mode** | Platform job |
+| **Cadence** | Event-driven, during expeditions (to verify) |
+| **Status** | New |
+| **Redistribution** | To verify |
+| **Object types produced** | Entity (expedition, dive), Place (dive site) |
+| **Bathys surfaces** | Pulse, Globe, Atlas, Stories |
+
+#### 4.4.4 Research vessel positions
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Where the major research ships are now. The provider is not chosen; AIS vendors (§1.10) and operator position pages are candidates. |
+| **Access** | To verify |
+| **License** | To verify (AIS data is often commercial or restricted) |
+| **Ingest mode** | Platform job |
+| **Cadence** | To verify |
+| **Status** | New |
+| **Redistribution** | To verify (expect no for AIS vendors) |
+| **Object types produced** | Observation (vessel position), Entity (vessel; links to the vessel records in §6.1) |
+| **Bathys surfaces** | Globe, Pulse, Atlas (vessel pages) |
 
 ---
 
-## 4. Decompression & Diving Algorithms
+## 5. Text corpus
 
-### 4.1 Bühlmann ZHL-16C
-
-| Field | Detail |
-|-------|--------|
-| **What it provides** | Primary decompression algorithm. 16 tissue compartments with published half-times and M-value coefficients for N₂ and He. |
-| **Primary source** | Bühlmann, A.A. (1984, revised 2002) *Decompression — Decompression Sickness*. Springer. Baker, E.C. (1998) *Understanding M-values*. |
-| **Access** | TypeScript module, runs entirely client-side. |
-| **License** | Algorithm public domain. Implementation is original code. |
-| **Bathys sections** | Tab 5 (Decompression Simulator) |
-
-### 4.2 VPM-B
-
-| Field | Detail |
-|-------|--------|
-| **What it provides** | Bubble nuclei model. Models microscopic gas nuclei formation rather than dissolved gas alone. |
-| **Primary sources** | Yount & Hoffman (1986); Yount (1979) |
-| **License** | Public domain. |
-| **Bathys sections** | Tab 5 (model comparison) |
-
-### 4.3 RGBM
-
-| Field | Detail |
-|-------|--------|
-| **What it provides** | Hybrid dissolved gas and bubble mechanics model. More conservative on repetitive dives. |
-| **Primary sources** | Wienke & O'Leary (2002); Wienke (1994) |
-| **License** | Public domain. |
-| **Bathys sections** | Tab 5 (model comparison) |
-
-### 4.4 Haldane 1908
-
-| Field | Detail |
-|-------|--------|
-| **What it provides** | Original 1908 Royal Navy decompression model. Educational historical comparison only. |
-| **Primary source** | Haldane, J.S. et al. (1908). *Journal of Hygiene*, 8(3), 342–443. |
-| **License** | Public domain. |
-| **Bathys sections** | Tab 5 (historical arc), Tab 4 (Physics of Diving) |
-
-### 4.5 Freediving Physiology
-
-| Field | Detail |
-|-------|--------|
-| **What it provides** | Breath-hold diving physiological model — O₂/CO₂ dynamics, shallow water blackout mechanism |
-| **Primary source** | Lindholm & Lundgren (2009). *Journal of Applied Physiology*, 106(1), 284–292. |
-| **License** | Content paraphrased and cited, not reproduced. |
-| **Bathys sections** | Tab 5 (Freediving), Tab 4 (Physics of Diving) |
+Removed in v0.4. Bathys does not ingest papers, expedition reports, news or podcasts as content.
+Papers are cited sources only (§6.6, Appendix A).
 
 ---
 
-## 5. Expedition & Historical Content
+## 6. Curated content
 
-### 5.1 Curated Expedition Database
+Hand-maintained content from v0.2. It is authored as JSON in the web repo (its source of truth)
+and an `ocean` extension import job loads it into the platform as Entity and Place objects with their
+citations (BA-04 §13.4), so Stories and the Atlas read it the same way as ingested data. Redistribution: the original writing is the project's own, so the owner decides;
+third-party facts are cited and facts themselves are not copyrightable.
+
+### 6.1 Curated Expedition Database
 
 | Field | Detail |
 |-------|--------|
-| **What it provides** | Missions, vessels, habitats, researchers, fleets. Content backbone of Tab 2 and Tab 3. |
+| **What it provides** | Missions, vessels, habitats, researchers, fleets. Content backbone of the Expeditions and Cousteau story collections and the Atlas. |
 | **Scope** | ~200 expeditions and missions, 60+ vessels and submersibles, 14 habitats, 80+ researcher profiles, 11 fleet entries |
 | **Sources** | Institutional websites, Wikipedia (verified against primary sources), published books, expedition reports |
 | **License** | Original writing. Facts are not copyrightable. Each fact cited. |
 | **Characteristics** | Manually maintained. Highest-maintenance content in Bathys. Periodic review as new expeditions occur. |
-| **Bathys sections** | Tab 2 (Expeditions), Tab 3 (Cousteau) |
+| **Ingest mode** | Build-time |
+| **Cadence** | Periodic manual review |
+| **Status** | New (curated, no OceanCanvas equivalent) |
+| **Redistribution** | Owner decision |
+| **Object types produced** | Entity (expedition, vessel, habitat, person, institution, fleet), Place |
+| **Bathys surfaces** | Atlas, Stories (Expeditions and Cousteau collections) |
+
+The three flags renamed from v0.2: `links_to_tab3` is now `in_cousteau_collection` and
+`links_to_dive_lab` is now `links_to_lab`. Nothing else in the schemas changed.
 
 #### Mission entry schema
 
@@ -245,7 +627,7 @@
   "related_missions": ["array of mission IDs"],
   "dive_sites_produced": ["array of dive site IDs"],
   "species_discovered": ["array of species IDs"],
-  "links_to_tab3": "boolean",
+  "in_cousteau_collection": "boolean",
   "photography": ["array of photography IDs"],
   "primary_sources": ["array of citation strings"]
 }
@@ -278,7 +660,7 @@
   "fleet_tags": ["array of fleet IDs"],
   "key_missions": ["array of mission IDs"],
   "significance": "string",
-  "links_to_tab3": "boolean",
+  "in_cousteau_collection": "boolean",
   "photography": ["array of photography IDs"]
 }
 ```
@@ -314,30 +696,29 @@ Habitats share most vessel fields plus additional habitat-specific fields. `moth
   "fleet_tags": ["array of fleet IDs"],
   "key_missions": ["array of mission IDs"],
   "significance": "string",
-  "links_to_tab3": "boolean",
-  "links_to_dive_lab": "boolean",
+  "in_cousteau_collection": "boolean",
+  "links_to_lab": "boolean",
   "photography": ["array of photography IDs"]
 }
 ```
-
 **Full habitat inventory:**
 
 | ID | Name | Year | Depth | Capacity | Status | Treatment |
 |----|------|------|-------|----------|--------|-----------|
-| `conshelf-i` | Conshelf I | 1962 | 10m | 2 | retired | Dedicated — Tab 3 |
-| `conshelf-ii` | Conshelf II | 1963 | 11m/27m | 7 | retired | Dedicated — Tab 3 |
-| `conshelf-iii` | Conshelf III | 1965 | 102m | 6 | retired | Dedicated — Tab 3 |
-| `sealab-i` | Sealab I | 1964 | 58m | 4 | retired | **Dedicated — Tab 2 §1** |
-| `sealab-ii` | Sealab II | 1965 | 62m | 10/team | retired | **Dedicated — Tab 2 §1** |
-| `sealab-iii` | Sealab III | 1969 | 185m (attempted) | — | lost | **Dedicated — Tab 2 §1** |
-| `tektite-i` | Tektite I | 1969 | 15m | 4 | retired | **Dedicated — Tab 2 §2** |
-| `tektite-ii` | Tektite II | 1970 | 15m | 4 | retired | **Dedicated — Tab 2 §2** |
-| `hydrolab` | Hydrolab | 1966 | 15–18m | 4 | retired | Card only |
-| `ben-franklin` | Ben Franklin mesoscaphe | 1969 | 200–600m drift | 6 | retired | Card only |
-| `aquarius` | Aquarius Reef Base | 1987 | 19m | 6 | **active** | **Dedicated — Tab 2 §3** |
-| `deep-vanguard` | DEEP Vanguard | 2025 | 20m | 4 | **active** | **Dedicated — Tab 2 §4** |
-| `proteus` | Proteus | TBD | 18m | 12 | planned | Card only (until built) |
-| `deep-sentinel` | DEEP Sentinel | 2027 (planned) | up to 225m | 8–50 | planned | **Dedicated — Tab 2 §4** |
+| `conshelf-i` | Conshelf I | 1962 | 10m | 2 | retired | Dedicated story, Cousteau collection |
+| `conshelf-ii` | Conshelf II | 1963 | 11m/27m | 7 | retired | Dedicated story, Cousteau collection |
+| `conshelf-iii` | Conshelf III | 1965 | 102m | 6 | retired | Dedicated story, Cousteau collection |
+| `sealab-i` | Sealab I | 1964 | 58m | 4 | retired | **Dedicated story, Sealab habitat section** |
+| `sealab-ii` | Sealab II | 1965 | 62m | 10/team | retired | **Dedicated story, Sealab habitat section** |
+| `sealab-iii` | Sealab III | 1969 | 185m (attempted) | — | lost | **Dedicated story, Sealab habitat section** |
+| `tektite-i` | Tektite I | 1969 | 15m | 4 | retired | **Dedicated story, Tektite habitat section** |
+| `tektite-ii` | Tektite II | 1970 | 15m | 4 | retired | **Dedicated story, Tektite habitat section** |
+| `hydrolab` | Hydrolab | 1966 | 15–18m | 4 | retired | Atlas card only |
+| `ben-franklin` | Ben Franklin mesoscaphe | 1969 | 200–600m drift | 6 | retired | Atlas card only |
+| `aquarius` | Aquarius Reef Base | 1987 | 19m | 6 | **active** | **Dedicated story, Aquarius habitat section** |
+| `deep-vanguard` | DEEP Vanguard | 2025 | 20m | 4 | **active** | **Dedicated story, DEEP habitat section** |
+| `proteus` | Proteus | TBD | 18m | 12 | planned | Atlas card only (until built) |
+| `deep-sentinel` | DEEP Sentinel | 2027 (planned) | up to 225m | 8–50 | planned | **Dedicated story, DEEP habitat section** |
 
 #### Fleet entry schema
 
@@ -365,62 +746,65 @@ Habitats share most vessel fields plus additional habitat-specific fields. `moth
 `noc-uk-fleet`, `us-navy-sealab-program`, `nasa-tektite-program`,
 `deep-program`
 
----
-
-### 5.2 Cousteau Society Archives
+### 6.2 Cousteau Society Archives
 
 | Field | Detail |
 |-------|--------|
 | **What it provides** | Calypso records, Conshelf photographs, film stills, SP-350 documentation |
-| **Access** | Enquiry required — licensing TBD |
+| **Access** | Enquiry required; licensing TBD |
 | **License** | To be negotiated |
-| **Open question** | Highest-risk content dependency. Must resolve before Tab 3 content assembly. Tracked in BA-06 §5. |
-| **Bathys sections** | Tab 3 (Cousteau) |
+| **Ingest mode** | Build-time |
+| **Status** | New |
+| **Redistribution** | No, until negotiated |
+| **Open question** | Highest-risk content dependency. Must resolve before the Cousteau collection is assembled. Tracked in BA-06 §5. |
+| **Bathys surfaces** | Stories (Cousteau collection), Atlas |
 
-### 5.3 DEEP — Vanguard and Sentinel
+### 6.3 DEEP: Vanguard and Sentinel
 
 | Field | Detail |
 |-------|--------|
 | **What it provides** | Content and imagery for Vanguard (deployed late 2025) and Sentinel (planned 2027). The most significant current development in underwater habitation. |
 | **Access** | deep.com press assets. Enquiry for higher-resolution imagery and technical documentation. |
-| **License** | Press imagery for editorial/educational use — enquiry required |
+| **License** | Press imagery for editorial/educational use; enquiry required |
 | **Key facts** | Vanguard: 12m × 7.5m, 4 crew, 7+ days, ambient pressure, moon pool, DNV classified. Sentinel: modular, 8–50 crew, up to 225m depth. |
-| **Note** | Content will evolve as program progresses. Bathys should track Sentinel milestones actively. |
-| **Bathys sections** | Tab 2 (Habitats), Tab 4 (Ocean Technology) |
+| **Note** | Content will evolve as the program progresses. Bathys should track Sentinel milestones actively. |
+| **Ingest mode** | Build-time |
+| **Status** | New |
+| **Redistribution** | No (press imagery) |
+| **Bathys surfaces** | Stories (DEEP habitat section), Atlas, Science (Ocean Technology) |
 
-### 5.4 Florida International University / Aquarius
+### 6.4 Florida International University / Aquarius
 
 | Field | Detail |
 |-------|--------|
 | **What it provides** | Content and imagery for Aquarius Reef Base, 19m depth, Florida Keys. Also used by NASA NEEMO for astronaut training. |
-| **Access** | FIU open educational resources. NOAA archives (public domain). |
-| **License** | NOAA imagery public domain. FIU material — educational use enquiry. |
-| **Bathys sections** | Tab 2 (Habitats), Tab 4 (Ocean Technology) |
+| **Access** | FIU open educational resources. NOAA archives. |
+| **License** | v0.2 note: NOAA imagery public domain; FIU material needs an educational-use enquiry. To verify. |
+| **Ingest mode** | Build-time |
+| **Status** | New |
+| **Redistribution** | To verify |
+| **Bathys surfaces** | Stories (Aquarius habitat section), Atlas, Science (Ocean Technology) |
 
----
-
-## 6. Dive Site Content
-
-### 6.1 Curated Dive Site Database
+### 6.5 Curated Dive Site Database
 
 | Field | Detail |
 |-------|--------|
 | **What it provides** | Top 100 global dive sites with location, depth profile, type, best season, species highlights, difficulty, decompression considerations |
 | **Scope** | 100 curated sites. Eastern Tropical Pacific corridor, Raja Ampat, Red Sea, Pacific wrecks, cold water, historic. |
-| **Special entries** | Conshelf II at Sha'ab Rumi (links to Tab 3), Five Deeps sites, all Pristine Seas locations |
-| **Bathys sections** | Tab 5 (World Dive Sites), Tab 1 (dive site markers) |
+| **Special entries** | Conshelf II at Sha'ab Rumi (links to the Cousteau collection), Five Deeps sites, all Pristine Seas locations |
+| **Ingest mode** | Build-time |
+| **Cadence** | Periodic manual review |
+| **Status** | New |
+| **Redistribution** | Owner decision |
+| **Object types produced** | Place (dive site), Entity links to species |
+| **Bathys surfaces** | Atlas (dive site pages; they moved out of the Lab), Globe (markers), Lab (depth profiles) |
 
----
+### 6.6 Science Reference Content
 
-## 7. Science Reference Content
+Full bibliography is maintained on the Credits page of the Data surface. DOI-linked. See Appendix A.
+Papers are cited sources only (method blocks, Science chapters, this appendix). They are never ingested as content.
 
-### 7.1–7.3 Primary Literature
-
-Full bibliography maintained in Credits page. DOI-linked. See Appendix A.
-
----
-
-## 8. Library Content
+### 6.7 Library Content
 
 | Field | Detail |
 |-------|--------|
@@ -428,31 +812,161 @@ Full bibliography maintained in Credits page. DOI-linked. See Appendix A.
 | **Access** | Static JSON, pre-built at development time |
 | **Key books** | Cousteau & Dumas — *The Silent World*; Earle — *The World Is Blue*; Ballard — *The Eternal Darkness*; Widder — *Below the Edge of Darkness*; Scales — *The Brilliant Abyss* |
 | **Key documentaries** | *The Silent World* (1956); *World Without Sun* (1964); *Blue Planet I & II*; *Mission Blue*; Ballesta Gombessa films |
-| **Bathys sections** | Credits & Library page |
+| **Ingest mode** | Build-time |
+| **Redistribution** | Owner decision (bibliographic facts) |
+| **Bathys surfaces** | Data (Credits and Library) |
 
 ---
 
-## 9. Content Summary by Tab
+## 7. Photography and visual content
 
-| Tab | Primary data sources | Secondary sources |
-|-----|---------------------|-------------------|
-| **1 — Ocean Globe** | GEBCO, CMEMS, WDPA, OBIS, NASA Ocean Color, Argo | NOAA OISST, MPA Atlas |
-| **2 — Expeditions** | Curated expedition DB, institutional archives | Wikipedia (verified), published books |
-| **3 — Cousteau** | Cousteau Society archives, curated content | IFREMER archives, published books |
-| **4 — Science** | Primary literature (all pillars), CMEMS, OBIS, IUCN | NOAA, NASA, IOC-UNESCO |
-| **5 — Dive Lab** | Bühlmann ZHL-16C, VPM-B, RGBM, curated dive site DB | DAN, FishBase |
-| **6 — Flora & Fauna** | OBIS, IUCN Red List, WoRMS, FishBase, SeaLifeBase | Owner photography, CC photography |
+Image handling is unchanged from v0.2; provenance is BA-06. Images are never part of open data
+releases unless a licence is read and allows it.
+
+### 7.1 Owner Photography
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Original underwater photography by the project owner, a working underwater photographer |
+| **Access** | Direct: owner's archive |
+| **License** | Owner retains full copyright. Credit line and watermark on every image. |
+| **Pipeline note** | Image pipeline required, same approach as orrery: optimisation, resizing, watermarking. |
+| **Ingest mode** | Build-time |
+| **Redistribution** | No (owner copyright) |
+| **Bathys surfaces** | Atlas (site galleries, species images), all surface headers |
+
+### 7.2 Creative Commons and open-licence photography
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Licensed photography where owner content does not cover |
+| **Primary sources** | Wikimedia Commons (CC-BY/CC-BY-SA), NOAA Photo Library, MBARI, Schmidt Ocean Institute, USGS. v0.2 notes: NOAA and USGS public domain, MBARI educational use, Schmidt CC-BY. To verify. |
+| **License** | Varies per image. CC-BY-SA images displayed without modification per BA-06 §4. |
+| **Pipeline note** | Same pipeline as owner photography. Licence and attribution metadata preserved and displayed per image. |
+| **Ingest mode** | Build-time |
+| **Redistribution** | To verify per image |
+| **Bathys surfaces** | Atlas, Stories |
+
+### 7.3 Institutional archives
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Historical and scientific photography from major ocean research institutions |
+| **Key sources** | NOAA Ocean Exploration, JAMSTEC (enquiry required), IFREMER (enquiry required), Cousteau Society (TBD), MBARI |
+| **Pipeline note** | Licensing status documented per image on the Credits page. Licensing log maintained separately. |
+| **Ingest mode** | Build-time |
+| **Redistribution** | To verify per image |
+| **Bathys surfaces** | Stories, Atlas, Science |
+
+### 7.4 3D models and terrain
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Real 3D models of vessels, submersibles, habitats and animals; seafloor terrain for featured sites; photogrammetric reconstructions of wrecks and reefs (BA-02 §9 "3D scenes", BA-04 §19) |
+| **Sources** | Built for Bathys from drawings, plans and photographs; owner photogrammetry processed with the owner's Recce engine (Step 0); institutional open 3D collections; openly licensed community models; high-resolution bathymetric surveys for terrain |
+| **Ingest mode** | Build-time (asset pipeline in the web repo); terrain tiles may come from the platform pipeline |
+| **Cadence** | Static per model; terrain refreshed when a better survey exists |
+| **Status** | New |
+| **Redistribution** | To verify per model; owner models "no" |
+| **Object types produced** | None in the platform; models attach to Atlas objects by id |
+| **Bathys surfaces** | Globe, Stories, Atlas, Science |
+
+---
+
+## 8. Decompression and diving algorithms
+
+Algorithms run client-side as original TypeScript, validated against published profiles. They
+produce no platform objects. Ingest mode: build-time (bundled code). Cadence: static. Status: new.
+Redistribution: the implementation is original code, so the owner decides; the published models
+are cited, not copied. The abyss repo is a reference for analysis and test vectors, not a code
+source.
+
+### 8.1 Bühlmann ZHL-16C
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Primary decompression algorithm. 16 tissue compartments with published half-times and M-value coefficients for N₂ and He. |
+| **Primary source** | Bühlmann, A.A. (1984, revised 2002) *Decompression — Decompression Sickness*. Springer. Baker, E.C. (1998) *Understanding M-values*. |
+| **Access** | TypeScript module, runs entirely client-side. |
+| **License** | v0.2 note: algorithm public domain; implementation is original code. |
+| **Bathys surfaces** | Lab (Decompression Simulator) |
+
+### 8.2 VPM-B
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Bubble nuclei model. Models microscopic gas nuclei formation rather than dissolved gas alone. |
+| **Primary sources** | Yount & Hoffman (1986); Yount (1979) |
+| **License** | v0.2 note: public domain. |
+| **Bathys surfaces** | Lab (model comparison) |
+
+### 8.3 RGBM
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Hybrid dissolved gas and bubble mechanics model. More conservative on repetitive dives. |
+| **Primary sources** | Wienke & O'Leary (2002); Wienke (1994) |
+| **License** | v0.2 note: public domain. |
+| **Bathys surfaces** | Lab (model comparison) |
+
+### 8.4 Haldane 1908
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Original 1908 Royal Navy decompression model. Educational historical comparison only. |
+| **Primary source** | Haldane, J.S. et al. (1908). *Journal of Hygiene*, 8(3), 342–443. |
+| **License** | v0.2 note: public domain. |
+| **Bathys surfaces** | Lab (historical arc), Science (Physics of Diving) |
+
+### 8.5 Freediving Physiology
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Breath-hold diving physiological model: O₂/CO₂ dynamics, shallow water blackout mechanism |
+| **Primary source** | Lindholm & Lundgren (2009). *Journal of Applied Physiology*, 106(1), 284–292. |
+| **License** | Content paraphrased and cited, not reproduced. |
+| **Bathys surfaces** | Lab (Freediving), Science (Physics of Diving) |
+
+---
+
+## 9. Content summary by surface
+
+| Surface | Primary sources | Secondary sources |
+|---------|-----------------|-------------------|
+| **Globe** | GEBCO, NOAA OISST, NOAA Coral Reef Watch (Bleaching Alerts layer), Argo, OBIS, WDPA, Copernicus Marine, NASA Ocean Colour, Marine Regions | MPA Atlas, GHRSST, Allen Coral Atlas, Global Fishing Watch, dive site markers, research vessel positions and expedition dives (§4.4, to verify) |
+| **Pulse** | NOAA OISST anomalies, detected heatwave events, Coral Reef Watch bleaching alerts, one storm-track feed (not chosen) | sea ice, Sentinel imagery, EMODnet Chemistry, Global Fishing Watch, expeditions now (§4.4), new species (§3.4), Red List and protected-area changes (§3.3, §2.1), all to verify |
+| **Stories** | Curated expedition database, Cousteau Society archives (no rights yet; §6.2, public-domain fallback), institutional archives | Expedition dive records (§4.4), DEEP and FIU content, published books, Sea Level CCI and HadSST4 for data stories. Papers appear as cited sources only. |
+| **Atlas** | Curated expedition database and dive site database, WDPA, WoRMS, OBIS, IUCN Red List, FishBase, SeaLifeBase | GBIF, Allen Coral Atlas, World Port Index, Argo floats, owner and CC photography, expedition and vessel records (§4.4) |
+| **Science** | Primary literature (all six pillars), Copernicus Marine, OBIS, IUCN, platform observation series | NOAA, NASA, IOC-UNESCO, ESA CCI products, FAO statistics, WOA23, SOCAT |
+| **Lab** | Bühlmann ZHL-16C, VPM-B, RGBM, Haldane, freediving model | Site depth profiles from the dive site database, DAN, FishBase |
+| **Data** | Dataset records and Credits (BA-06), Library content | Release manifests for each redistributable source |
+
+The Data surface lists only datasets whose redistribution field is "yes". At the time of writing
+one is: NOAA Coral Reef Watch (§1.11).
 
 ---
 
 ## 10. Open Data Questions
 
-1. **CMEMS WMS vs raw NetCDF** — option B confirmed; revisit if animation quality insufficient.
-2. **GEBCO tile service refresh** — annual. Acceptable (seafloor doesn't change).
-3. **WDPA bulk vs API** — monthly bulk download preferred. Pre-processed at build time.
-4. **Image CDN** — Cloudflare. Pipeline required. Same approach as orrery.
-5. **Cousteau Society licensing** — must resolve before Tab 3 development begins.
-6. **Species database size** — pre-build JSON for ~2,000 featured species; live OBIS API for long tail.
+From v0.2, updated:
+
+1. **CMEMS WMS vs raw NetCDF.** v0.2 chose WMS in the browser. With a platform job the question is whether to ingest raw products or keep tiles; revisit with the first Copernicus Marine product.
+2. **GEBCO refresh.** Annual. Acceptable; the seafloor does not change.
+3. **WDPA bulk vs API.** Monthly bulk download preferred, now loaded by a platform job instead of at build time.
+4. **Image CDN.** Cloudflare. Pipeline required, same approach as orrery.
+5. **Cousteau Society licensing.** Must resolve before the Cousteau collection is assembled.
+6. **Species database size.** Pre-build ~2,000 featured species; the long tail is fetched on demand by an extension route that queries OBIS and caches the result.
+
+From the refocus brief §10 (data questions):
+
+7. **Orchestration.** Prefect inside the extension, or the platform scheduler. Proposed: the platform scheduler, no Prefect (BA-04 §14.2; set back to proposed by the operator 2026-12-22). The first extension ADR decides.
+8. **Where region time series live.** Postgres, or ClickHouse later; the trigger is a benchmark.
+9. **MVP storm-track feed.** Which authoritative structured track feed fills the empty slot in §0.3.
+10. **Named climatology for anomalies.** Closed for slice 1: OISST's own `anom`, against the 1971–2000 OI.v2 climatology (read in the ERDDAP dataset metadata, 2026-12-22). Open for later: whether another baseline (WOA23, HadSST4, ESA CCI; or 1991–2020) is offered alongside, always named.
+11. **Incidents.** Removed in v0.4. They return only from an ocean-specific structured source, if one is found and chosen. None is chosen.
+12. **Rights verification.** Every redistribution field marked "to verify", including the six new sources of v0.4 (§2.1, §3.3, §3.4, §4.4), needs the provider's terms read before any open data release. Open question for the platform: whether an Observation's evidence (dataset, variable, time, area) carries the licence.
+13. **Platform changes.** The `Observation` node, emitted `Place` nodes and dataset-pointing evidence do not exist in the platform. They are not a dependency: the `ocean` extension owns them first (BA-04 §13.4); the ocean-neutral platform ADRs follow.
+14. **Decompression engine.** Whether the Lab's decompression work waits for the abyss engine's validation (§8).
 
 ---
 
@@ -472,6 +986,15 @@ Full bibliography maintained in Credits page. DOI-linked. See Appendix A.
 - Costello, M.J. et al. (2010). *PLoS ONE*, 5(8), e12110
 - Hoegh-Guldberg, O. et al. (2007). *Science*, 318(5857), 1737–1742
 
+### Figures in BA-01 (sourced 2026-12-22)
+- **71% of the surface:** NOAA Global Ocean Monitoring and Observing, "the ocean covers 71% of the Earth's surface" (globalocean.noaa.gov). Other NOAA pages round to "nearly 71%" or "more than 70 percent".
+- **About half of Earth's oxygen:** NOAA National Ocean Service, "How much oxygen comes from the ocean?": "About half of Earth's oxygen comes from the ocean; about the same amount is consumed by marine life" (oceanservice.noaa.gov/facts/ocean-oxygen.html, updated 2026-09-23). The vision's earlier "half the oxygen we breathe" overstated it: the ocean's marine life consumes about as much as it produces.
+- **More than 90% of excess heat:** IPCC (2019), *Special Report on the Ocean and Cryosphere in a Changing Climate*, Summary for Policymakers: the ocean "has taken up more than 90% of the excess heat in the climate system" since 1970 (high confidence). IPCC AR6 WG1 (2021) gives 91% for 1971–2018; the exact section of the final AR6 text is to confirm.
+- **Seafloor mapped:** Nippon Foundation-GEBCO Seabed 2030, announced 28 April 2026 (IHO): "28.7% of the world's ocean floor has now been mapped". It was 27.3% on 21 June 2025 and 6% at the project's start in 2017. The vision's earlier comparison with Mars was not sourced and was dropped.
+- **Marine species:** Appeltans, W. et al. (2012). The magnitude of global marine species diversity. *Current Biology* 22(23): 2189–2202: 0.7–1.0 million marine species estimated, about 226,000 eukaryotic species described at the time. The vision's earlier "roughly a third remain undescribed" was wrong in direction: about a quarter to a third were described.
+- **Challenger Deep visitors:** 27 people as of July 2022 (Wikipedia, "List of people who descended to Challenger Deep"); twelve people walked on the Moon (Apollo 11–17). A secondary source; replace with a primary expedition record before publication, and recount, since more dives may have followed.
+
+---
 ---
 
-*Bathys — BA-03 Data / Content Catalog · v0.2 · May 2026*
+*Bathys — BA-03 Data / Content Catalog · v0.4 · December 2026*

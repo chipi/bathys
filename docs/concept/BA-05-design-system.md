@@ -2,7 +2,18 @@
 
 ## BA-05 · Design System
 
-> v0.2 · Draft · May 2026
+> v0.4 · Draft · December 2026
+> Updated in v0.4: the machine-generated label and its
+> `--color-machine` token are removed (no model-extracted text);
+> the evidence drawer shows data and curated evidence only; the
+> verification badge is on every event (confirmed, detected or
+> retracted); MCP
+> documentation leaves the Data surface until MCP ships (later).
+> Earlier in v0.3: surfaces restructured to Globe, Pulse, Stories,
+> Atlas, Science, Lab and Data (§6); component patterns for platform
+> data added — evidence drawer, verification badge, freshness stamp,
+> time scrubber, entity page, story player (§8); framework-neutral
+> wording (the web app is SvelteKit, BA-04).
 > Visual fidelity: Drafted from textual descriptions before
 > prototypes exist. Prototype verification required before this
 > document is treated as a visual contract. Token names are locked;
@@ -17,8 +28,9 @@
 
 Bathys is the ocean rendered as a place you can think in.
 
-Not a data dashboard. Not a tourism brochure. Not a scientific
-portal. A place — with depth, atmosphere, and the feeling that
+Not a data dashboard. Not a news feed. Not a tourism brochure.
+Not a scientific portal — even though a data platform now sits
+underneath it. A place — with depth, atmosphere, and the feeling that
 what you are looking at was made by someone who has been there.
 
 Every design decision is tested against one question: does this
@@ -27,8 +39,8 @@ feel like the ocean, or does it feel like a website about the ocean?
 ### 1.2 What this means in practice
 
 **Depth is literal and visual.** The interface shifts register as
-content goes deeper. Surface-zone content is warm and turquoise.
-Reef content is rich blue-green. The mesopelagic is indigo. The
+content goes deeper. Surface-zone content is warm and turquoise,
+reefs included (Register 1). The mesopelagic is indigo. The
 abyss is near-black with bioluminescent accents.
 
 **Light behaves like water.** Caustic light patterns, soft glows,
@@ -45,6 +57,11 @@ designed monograph.
 
 **Photography is real.** The underwater images in Bathys come from
 real dives. This is visible in them.
+
+**Evidence is part of the design.** Every claim can be opened to
+its source. Live numbers say how old they are. This is not small
+print added at the end; it is designed
+in, with the same care as the illustrations (§8).
 
 ---
 
@@ -74,7 +91,7 @@ are proposals pending prototype verification.
 
 ---
 
-**Register 1 — Epipelagic (0–200m)** | Used in: Ocean Globe default, Expeditions, Dive Lab shallow.
+**Register 1 — Epipelagic (0–200m)** | Used in: Globe default, Pulse, Atlas (vessels, expeditions, people), Lab shallow.
 
 | Token | Proposed value | Purpose |
 |-------|---------------|---------|
@@ -87,7 +104,7 @@ are proposals pending prototype verification.
 
 ---
 
-**Register 2 — Mesopelagic (200–1000m)** | Used in: Science tab, Cousteau deep content.
+**Register 2 — Mesopelagic (200–1000m)** | Used in: Science, Stories (default), Cousteau deep content.
 
 | Token | Proposed value | Purpose |
 |-------|---------------|---------|
@@ -101,7 +118,7 @@ are proposals pending prototype verification.
 
 ---
 
-**Register 3 — Bathypelagic (1000–4000m)** | Used in: deep Science, deep Dive Lab.
+**Register 3 — Bathypelagic (1000–4000m)** | Used in: deep Science, deep Lab, the Data surface.
 
 | Token | Proposed value | Purpose |
 |-------|---------------|---------|
@@ -114,7 +131,7 @@ are proposals pending prototype verification.
 
 ---
 
-**Register 4 — Abyssal / Hadal (4000m+)** | Used in: deepest Science, abyssal Flora & Fauna.
+**Register 4 — Abyssal / Hadal (4000m+)** | Used in: deepest Science, abyssal species and places in the Atlas.
 
 | Token | Proposed value | Purpose |
 |-------|---------------|---------|
@@ -127,7 +144,7 @@ are proposals pending prototype verification.
 
 ---
 
-**Register 5 — Cousteau (special)** | Warmer, more analog, cinematic.
+**Register 5 — Cousteau (special)** | Warmer, more analog, cinematic. Used in: the Cousteau story collection and the Atlas pages of Cousteau-era objects (Calypso, SP-350, Conshelf).
 
 | Token | Proposed value | Purpose |
 |-------|---------------|---------|
@@ -142,7 +159,7 @@ are proposals pending prototype verification.
 
 | Token | Purpose |
 |-------|---------|
-| `--color-danger` | Error states, O₂ toxicity warning in Dive Lab |
+| `--color-danger` | Error states, O₂ toxicity warning in the Lab |
 | `--color-warning` | Caution states, approaching limits |
 | `--color-success` | Safe states, within limits |
 | `--color-iucn-lc` | IUCN Least Concern — green |
@@ -151,6 +168,13 @@ are proposals pending prototype verification.
 | `--color-iucn-en` | Endangered — orange |
 | `--color-iucn-cr` | Critically Endangered — red |
 | `--color-iucn-ex` | Extinct — grey |
+| `--color-verify-confirmed` | Event verification: confirmed by an authoritative source |
+| `--color-verify-detected` | Event verification: detected by Bathys's own method in provider data |
+| `--color-verify-retracted` | Event verification: retracted or corrected |
+| `--color-anomaly-warm` / `--color-anomaly-cool` | Diverging scale ends for temperature anomaly maps and charts; midpoint is the climatology baseline |
+
+Verification and anomaly colours always appear with a text label
+or a legend (§10.5). Hex values are set in the prototype phase.
 
 ---
 
@@ -161,7 +185,7 @@ are proposals pending prototype verification.
 | Role | Font | Weight | Size (desktop) | Usage |
 |------|------|--------|----------------|-------|
 | Display | Inter | 200 ExtraLight | 72–96px | Hero titles |
-| Headline | Inter | 300 Light | 40–56px | Tab headings |
+| Headline | Inter | 300 Light | 40–56px | Surface headings |
 | Title | Inter | 400 Regular | 28–36px | Card titles |
 | Body Large | Inter | 400 Regular | 18–20px | Lead paragraphs |
 | Body | Inter | 400 Regular | 15–16px | Standard body |
@@ -172,7 +196,7 @@ are proposals pending prototype verification.
 
 Typographic voice rules:
 - Display text is light (200–300 weight). The ocean is vast, not aggressive.
-- Data is monospaced, always. Every depth reading, pressure value, tissue percentage.
+- Data is monospaced, always. Every depth reading, pressure value, tissue percentage, temperature anomaly, date stamp and product version.
 - Labels are ALL CAPS with wide letter-spacing.
 - Body text is ragged right, never justified.
 - Line length capped at 72 characters.
@@ -227,73 +251,138 @@ depth in every composition.
 
 ### 5.2 Illustration inventory
 
-**Tab 2 — Expeditions:** Calypso cutaway; SP-350 Denise 3D profile;
-Conshelf II cross-section; Sealab II cutaway; timeline icons.
+**Stories — Cousteau collection:** Full-bleed Calypso opening;
+Conshelf II village at Sha'ab Rumi; SP-350 launch sequence;
+Cousteau portrait; The Calypso Journeys map.
 
-**Tab 3 — Cousteau:** Full-bleed Calypso opening; Conshelf II
-village at Sha'ab Rumi; SP-350 launch sequence; Cousteau portrait;
-The Calypso Journeys map.
+**Stories — habitat collections:** Sealab II cutaway; the Sealab
+II–Gemini 5 phone call panel; Tektite cylinder cutaway; Aquarius
+on the seafloor; Vanguard moon pool cross-section; all habitats
+drawn to one scale.
 
-**Tab 4 — Science:** Ocean cross-section hero (the most complex
-illustration in the project); hydrothermal vent cross-section;
-thermocline; biological pump; plate tectonics map; decompression
-physics figure; bioluminescence mechanism.
+**Atlas:** Calypso cutaway; SP-350 Denise 3D profile; Conshelf II
+cross-section; ~20 featured species illustrations; coral polyp
+diagram; vent community; timeline icons.
 
-**Tab 5 — Dive Lab:** Diver in light beam opener; 16-compartment
-tissue diagram; freediving physiology figure.
+**Science:** Ocean cross-section hero (the most complex
+illustration in the project; also the depth-zone selector in the
+Atlas); hydrothermal vent cross-section; thermocline; biological
+pump; plate tectonics map; decompression physics figure;
+bioluminescence mechanism.
 
-**Tab 6 — Flora & Fauna:** Zone cross-section (expanded from Tab
-4); ~20 featured species illustrations; coral polyp diagram;
-vent community.
+**Lab:** Diver in light beam opener; 16-compartment tissue diagram;
+freediving physiology figure.
+
+**Pulse and data stories:** No illustrations. Maps and charts carry
+these surfaces; they follow the chart rules in §8 (citation line,
+freshness stamp, anomaly scale).
+
+---
+
+### 5.3 3D models and textures
+
+Models follow the illustration principles: scientific accuracy with
+editorial warmth, internal light sources, depth in every
+composition. In addition:
+
+- **Real, not toy.** Proportions, materials and markings from
+  drawings and photographs. Wear and rust where the real object had
+  them. No low-poly stylisation for the hero objects.
+- **Water is the lighting.** Scenes are lit by depth: sunlit caustics
+  near the surface, blue-shifted and fading light below, darkness and
+  bioluminescence in the deep. Colour absorption by depth (red first)
+  is modelled, not ignored. The active depth register sets scene fog
+  and light.
+- **Cutaways are part of the language.** Vessels and habitats open
+  into labelled cutaways, matching the 2D illustration style.
+- **Scale is always shown.** A diver silhouette, a depth ruler or a
+  known object accompanies every model.
+- **Data textures are honest.** Draped data uses the same colour
+  scales as the 2D maps, carries its freshness stamp, and is never
+  smoothed beyond its real resolution.
 
 ---
 
 ## 6. Surface Descriptions
 
 > All surfaces drafted from textual descriptions. Screenshots
-> added in v0.3 after prototype phase.
+> added in v0.4 after the prototype phase.
 
 ### 6.1 Global chrome
 
 **Navigation:** Persistent horizontal bar, surface register, dark
-and minimal. Six ALL CAPS tab labels, accent-colour underline on
-active tab. Bathys wordmark left. Label-only, no icons. Does not
-shift register with content below.
+and minimal. Seven ALL CAPS labels — GLOBE · PULSE · STORIES ·
+ATLAS · SCIENCE · LAB · DATA — accent-colour underline on the
+active surface. Bathys wordmark left. Label-only, no icons. Does
+not shift register with content below. Search opens from the bar
+as a command palette (Orrery has one: `CommandPalette.svelte`).
+On mobile the labels collapse into a bottom bar of five (Globe,
+Pulse, Stories, Atlas, More).
 
 **Depth indicator:** Subtle vertical scale on right edge in
-depth-sensitive tabs. Monospaced, small, informational only.
+depth-sensitive surfaces. Monospaced, small, informational only.
 
-### 6.2 Tab 1 — Ocean Globe
+### 6.2 Globe
 
 Full-viewport Three.js globe, no chrome on initial load. Compact
-layer toggle panel bottom-left (Currents, Temperature, MPAs,
-Biodiversity, Argo, Chlorophyll, Depth Zones, Dive Sites). Side
-panel 380px from right edge on click. Minimal HUD: zoom buttons,
-reset, compass rose.
+layer toggle panel bottom-left listing the globe layers of BA-04
+§3.1 (the single list): Temperature, Anomaly, Heatwaves,
+Bleaching Alerts, Events, Argo, MPAs, Biodiversity, Currents, Chlorophyll,
+Depth Zones, Places, Dive Sites, Research Vessels. Time scrubber along the bottom edge (§8), hidden until a
+time-varying layer is on. Side panel 380px from right edge on
+click, ending in a link to the feature's Atlas page. Minimal HUD:
+zoom buttons, reset, compass rose.
 
-### 6.3 Tab 2 — Expeditions
+### 6.3 Pulse
 
-Scrubable horizontal timeline, early 1900s to present. 3D flip
-cards: front (image + name + type), back (key facts + links).
-Four sub-sections: Missions & Expeditions, Vessels & Submarines,
-Habitats, Researchers. Filter chips: Era, Ocean/Region, Type,
-Depth Range.
+The ocean now. A top strip of headline numbers (global mean
+anomaly today, area in heatwave, active bleaching alerts), each
+with its freshness stamp. Below, an anomaly map and an event list
+side by side on desktop, stacked on mobile. Every event row
+carries type, place, date, severity and a verification badge; it
+opens the event's Atlas page. Register 1. No red banners, no
+alarm styling: the tone is a calm instrument panel, consistent
+with BA-01's "not through alarm".
 
-### 6.4 Tab 3 — Cousteau
+### 6.4 Stories
 
-Full-bleed cinematic opening illustration. Six narrative layers:
-The Man, The Calypso Journeys map, Calypso vessel cutaway, SP-350
-Diving Saucer profile, Conshelf chapters (I, II, III), Legacy
-thread (Cousteau to Jean-Michel to Fabien, Ballesta parallel).
+An index of story collections (Cousteau, the habitats, the deep
+dives, data stories) as feature cards. Every card shows its date and a
+one-line source credit, not only a topic and a title. A story page is long-form
+editorial: full-bleed openers, chapters, inline charts and maps,
+citation lines throughout. A story can play as a tour with the
+story player (§8). Register 2 by default; collections may set
+their own (Cousteau uses Register 5). The Cousteau collection
+keeps its six layers: The Man, The Calypso Journeys map, Calypso
+vessel cutaway, SP-350 Diving Saucer profile, Conshelf chapters
+(I, II, III), Legacy thread.
 
-### 6.5 Tab 4 — Science
+### 6.5 Atlas
+
+Index pages per kind (places, species, vessels, habitats, fleets,
+expeditions, people, institutions, events) with filter chips
+(Era, Ocean/Region, Type, Depth Range, IUCN status) and a
+scrubable timeline for kinds that have dates. Cards: front (image
++ name + type), back (key facts + links), as in v0.2.
+
+Entity pages follow one pattern (§8). Species pages keep the v0.2
+expanded card content: hero image, common and scientific name,
+IUCN badge, depth range bar, all facts, taxonomy tree, OBIS
+occurrence map, literature citation, related species, dive sites,
+researcher cards. Gold endemic badge on endemic species. The
+depth-zone entry path uses the Science cross-section as an
+interactive selector; entering the abyssal zone shifts to
+Register 4.
+
+### 6.6 Science
 
 Ocean cross-section hero at top, interactive zone navigation.
 Six pillars via secondary nav. Every pillar opens with a 101 card.
-Custom charts below with title, explanation, citation line.
-Science Lens toggle top-right.
+Custom charts below with title, explanation, citation line and,
+where the chart is live, a freshness stamp. Science Lens toggle
+top-right.
 
-### 6.6 Tab 5 — Dive Lab
+### 6.7 Lab
 
 **Desktop simulator — three panels:**
 - Left: Dive Plan Builder (depth/time canvas, free-draw, gas cards)
@@ -305,21 +394,16 @@ Science Lens toggle top-right.
 **Mobile simulator:** Preset depth profiles via swipeable card
 picker. All three panels fully functional stacked vertically.
 
-World Dive Sites: focused map, top 100 sites, filter chips,
-site card with "Plan This Dive" loading profile into simulator.
+Dive site pages live in the Atlas; their "Plan This Dive" button
+loads the site's profile into the simulator.
 
-### 6.7 Tab 6 — Flora & Fauna
+### 6.8 Data
 
-Four entry paths: By Taxonomy, By Depth Zone, By Geography, By
-Theme. Depth zone view: cross-section illustration becomes
-interactive selector, entering abyssal zone shifts to Register 4.
-
-Collapsed species card: hero image, common name, scientific name,
-IUCN badge, depth range bar. Expanded card: hero image + all
-facts + taxonomy tree + OBIS occurrence map + literature
-citation + related species + dive sites + researcher cards.
-
-Gold endemic badge on endemic species.
+Register 3. Dataset index (name, provider, licence, redistribution,
+cadence, freshness), API documentation (MCP documentation joins it
+when MCP ships), downloads, a reuse
+kit for every chart (§8), then Credits and Library as before. Tables are real tables; data, not
+decoration.
 
 ---
 
@@ -344,20 +428,97 @@ No sepia or desaturation. Caption includes date and source.
 Species facts, vessel specs, decompression schedules.
 
 **Editorial card:** Body typography, editorial image, generous
-whitespace. Expeditions, researchers, habitat dedicated sections.
+whitespace. Stories, people, habitat collections.
 
 **Feature card:** Large Display typography, full-bleed illustration
 or image, minimal text. 101 cards, zone cards, habitat openings.
 
 **Depth indicator:** Vertical bar + marker + monospaced label.
-Consistent across Dive Lab, species cards, globe side panel.
+Consistent across the Lab, species pages, globe side panel.
 
 **Citation lines:** Caption-size, below every chart, illustration,
 data point, and image. DOI links. Not optional, not hidden.
 
 **Science Lens annotations:** Floating panel at bathypelagic
 register, thin accent-colour border, Caption-size body text,
-Lens icon, link to Tab 4. Rendered via React context, not portals.
+Lens icon, link to Science. Each surface renders its own
+annotations from shared Lens state (Orrery: `ScienceLayersPanel`,
+`LensLegend`).
+
+**Entity page:** One layout for every Atlas kind: hero (image or
+illustration, name, kind, key numbers), timeline of the object's
+events, evidence-backed facts, related objects, data panels (maps,
+series) where the object has observations. Orrery's `EntityHero`,
+`EntityCard`, `EntityList` and `entity-page.css` are the model.
+
+**Evidence drawer:** Every claim with evidence shows a small
+marker. Opening it shows the chain: claim → observation references
+(dataset, product version, variable, date, area) or, for curated
+content, the cited source (paper, report or reference, with its
+name, date and DOI) → link to the source. Slides from the right on desktop, from
+the bottom on mobile. Caption-size, data in monospace.
+
+**Verification badge:** On every event: CONFIRMED · DETECTED ·
+RETRACTED (BA-06 §3.11). Label text plus colour (§2.2), never colour
+alone. A retracted event stays visible with its badge and the
+correction.
+
+**Machine-generated label:** Removed in v0.4. Bathys publishes no
+model-written or model-extracted text.
+
+**Freshness stamp:** Every live number and chart: "as of" date
+and the product and version it came from, monospaced,
+Caption-size. A number without a stamp is a bug.
+
+**Time scrubber:** Horizontal track with year ticks, a draggable
+handle and play/pause. Used on the Globe and data stories.
+Orrery's `TimelineNavigator` and `EpochTimelineStrip` are the
+starting point. Keyboard: arrows step one unit, Page Up/Down one
+larger unit.
+
+**3D viewer:** Full-bleed canvas with orbit, zoom and a reset; a
+part list beside it on desktop, under it on mobile. Picking a part
+highlights it and opens its card. Cutaway and scale toggles. A
+"view as 2D" switch shows the illustration and the facts as text.
+Orrery's `CraftViewer` is the starting point.
+
+**Method block:** Closes every data story and Pulse chart, in a fixed
+order: What it shows · Why it matters · How it was made · Data
+robustness · Caveats · What it's not · Sources (BA-02 §5). Body
+typography for the prose, monospace for thresholds and product
+versions. Collapsed to its first two parts on mobile, with "How it
+was made" one tap away.
+
+**Robustness table:** Inside the method block. One row per criterion,
+each rated STRONG · MODERATE · WEAK with a one-line reason. Starting
+criteria: source authority, spatial coverage, time coverage, method
+validation, uncertainty stated, independence from Bathys's own
+choices. Label text plus colour, never colour alone. The ratings are
+written by a person and recorded with the story (BA-06 §3.10).
+
+**Reuse kit:** Under every chart on Stories, Pulse and Data: download
+as PNG and SVG, the data behind the chart as CSV, a suggested caption,
+alt text, and a copy-ready credit line naming Bathys and every source.
+No form, no sign-in, no email. A chart built from a source whose
+`redistribution` is not `yes` offers the image and credit but not the
+CSV (BA-06 §4.2). The image counts as display, not redistribution, only
+when it shows derived, aggregated values and the source's terms allow
+display with credit (BA-06 §4.1); otherwise the chart is not published.
+
+**Report an error:** A quiet "Spot an error?" link at the end of every
+method block, story and Atlas page. It opens a short form (what is
+wrong, optional source, optional contact) that files a correction
+candidate against the record's id through a small rate-limited POST
+route in the `ocean` extension (operator, 2026-12-22). Reports wait for review;
+accepted ones become `correction_history` entries on the record, which
+every record type carries (stories, curated entries, events; BA-06
+§3.10, §3.11), and show publicly.
+
+**Story player:** Plays a story as a tour: audio narration with
+captions, chapter markers on a progress bar, and the page moves
+to each chapter's anchor. Pause, skip, resume from where you
+left. Orrery's `AudioOverlay`, `TourAnchors` and `SiteStoryPanel`
+are the model.
 
 ---
 
@@ -367,20 +528,20 @@ Bathys is mobile-first, consistent with the orrery. Mobile is
 the primary design target. Desktop is a progressive enhancement.
 
 > See BA-04 OQ-02 (revised to mobile-first) and OQ-06 (mobile-
-> first Dive Lab design).
+> first Lab simulator design).
 
 **Mobile (< 768px) — the primary target**
 Single-column layouts. Full-width cards. Touch-friendly tap
-targets (minimum 44px). Globe fully functional via touch. Dive
+targets (minimum 44px). Globe fully functional via touch. The
 Lab uses preset-profile card picker as primary interaction.
-All six tabs fully functional at mobile width.
+All seven surfaces fully functional at mobile width.
 
 **Tablet (768–1199px) — enhancement layer**
-Globe and content scale cleanly. Dive Lab panels stack vertically.
+Globe and content scale cleanly. Lab panels stack vertically.
 Cards 2-column. Side-by-side layouts begin to appear.
 
 **Desktop (1200px+) — full enhancement**
-Three-panel Dive Lab with free-draw canvas. Globe side panel
+Three-panel Lab simulator with free-draw canvas. Globe side panel
 opens alongside globe. Card grids at 3+ columns.
 
 All CSS written mobile-first: base styles target mobile, `min-width`
@@ -391,7 +552,7 @@ breakpoints layer in enhancements. No `max-width` queries for layout.
 ## 10. Accessibility
 
 > Requirements locked at concept level. Implementation verified
-> against prototype in v0.3.
+> against prototype in v0.4.
 
 Bathys is a scientific and educational resource. Accessibility
 is part of the claim that anyone can use it.
@@ -404,7 +565,7 @@ All text meets WCAG 2.1 AA:
 - UI components and graphical objects: minimum 3:1
 
 Every depth register's token values must be audited for contrast
-before BA-05 v0.3 is locked. Mesopelagic and bathypelagic
+before BA-05 v0.4 is locked. Mesopelagic and bathypelagic
 registers are highest risk — dark backgrounds with blue text.
 Cousteau red (#FF6B35) on dark navy must be verified for small text.
 
@@ -413,7 +574,7 @@ Cousteau red (#FF6B35) on dark navy must be verified for small text.
 All interactive elements keyboard-accessible. Tab order follows
 reading order. Focus indicators visible — accent colour ring,
 minimum 2px solid. Globe navigable by keyboard (arrow keys
-rotate, +/- zoom, Escape dismisses panels). Free-draw Dive Lab
+rotate, +/- zoom, Escape dismisses panels). Free-draw Lab
 canvas is pointer-only; keyboard equivalent is the preset-profile
 mode.
 
@@ -422,23 +583,27 @@ mode.
 All images have meaningful `alt` text. Decorative images use
 `alt=""`. The globe has `role="application"` with `aria-label`
 and keyboard instructions. All charts have a visually-hidden
-text alternative. Tissue compartment bars have live `aria-valuenow`
+text alternative (for live charts, including the freshness
+stamp). Tissue compartment bars have live `aria-valuenow`
 attributes. The deco schedule is a proper `<table>` with `<th>`
 headers.
 
 ### 10.4 Reduced motion ✅ LOCKED
 
-All animations respect `prefers-reduced-motion`. Globe particle
+All animations respect `prefers-reduced-motion`. 3D scenes stop
+auto-rotation and camera flights, and the descent becomes a stepped
+sequence. Globe particle
 system switches to static directional arrows. Depth register
 transition becomes instant. Card flips become crossfades.
 
 ### 10.5 Colour independence ✅ LOCKED
 
-IUCN status, depth zones, and MPA categories use colour AND a
+IUCN status, depth zones, MPA categories, verification status and
+anomaly scales use colour AND a
 text label — never colour alone. The depth register system must
 be tested against deuteranopia and protanopia. Surface turquoise
 and Cousteau red must be specifically tested.
 
 ---
 
-*Bathys — BA-05 Design System · v0.2 · May 2026*
+*Bathys — BA-05 Design System · v0.4 · December 2026*

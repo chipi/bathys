@@ -2,65 +2,147 @@
 
 ## BA-04 · Technical Architecture
 
-> v0.2 · Draft · May 2026
-> Updated: OQ-02 and OQ-06 revised to mobile-first; browser
-> support, performance budget, project license added (§10);
-> i18n section added (§12) with 26-language target.
+> v0.4 · Draft · December 2026
+> What changed in v0.4: the scope is measured ocean data, ocean
+> objects, events detected from data, stories and 3D (scope note,
+> 2026-12-22). Removed: news, incidents taken from text, the text
+> corpus with its claim and entity extraction (§14.4), the LLM rules
+> (§17) and any dependency on a private repo. Repos: the public
+> `chipi/bathys` holds `ocean/`, `web/` and `stack/`; deployment
+> config is in the private `chipi/infra` (§1.1, §8, §13.1). MCP moves
+> to the end (§16.2). Six ocean-specific structured sources are added
+> (§14.1). Section numbers do not change; removed sections keep their
+> number. §5, §10, §11 and §12 keep their v0.2 numbers.
 
 ---
 
 ## 1. Architecture Philosophy
 
-Bathys is a UI-first project. The application is a web client
-consumes open data APIs and pre-built static assets. No
-application backend, no database, no authentication, no SSR.
-Everything runs in the browser.
+Bathys v0.2 was a static client: curated JSON built at development
+time, tile services and a few live APIs called from the browser, no
+backend and no database. v0.3 joins two things: an ocean
+intelligence platform that ingests, stores and enriches ocean data
+on a schedule, and a narrative interface on top of it. Every record
+keeps its evidence.
 
-This is a deliberate constraint, not a limitation:
-- Zero infrastructure to maintain
-- Zero server costs
-- Deployable to any static host (Cloudflare Pages, Vercel, Netlify)
-- The entire application is auditable and forkable
-- Performance is entirely in our control
+"The platform" in this document means the intelligence platform
+MVP the operator already runs: the public `podcast_scraper`
+repository. Bathys depends on that public repo only (operator,
+2026-12-22); no private package is a dependency.
+`podcast_scraper` is being renamed; this document cites that name
+only for paths and ADR numbers, and no schema, route or identifier
+in Bathys may contain it.
+
+What stays from v0.2: the interface is UI-first, the web app is
+auditable, content pages are statically prerendered, and the
+performance budget (§10.2) is a gate. What changes: data is no
+longer only a build-time artefact. The platform stores it, keeps
+the source files it came from, and serves it.
+
+### 1.1 The three layers ✅ LOCKED
+
+| Layer | Repo | Role |
+|-------|------|------|
+| Platform | `podcast_scraper` (public, to be renamed) | Pipeline, Postgres, search, scheduler and jobs, enrichment framework, operator and app APIs |
+| Ocean extension | `bathys`, folder `ocean/` (public) | Ocean ingestion, ocean job kinds, ocean enrichers and API routes, installed into the platform |
+| Web app | `bathys`, folder `web/` (public) | The SvelteKit app; the concept documents live in the same repo |
+| Stack | `bathys`, folder `stack/` (public) | Lock file pinning the platform commit, the compose stack, stack tests. No product code |
+
+Dependencies run one way. The extension imports the platform; the
+platform never imports the extension. The web app talks to the
+platform over HTTP and imports neither.
+
+Deployment configuration lives in the existing private `chipi/infra`.
+It is the only private part of Bathys.
+
+### 1.2 What is out of scope ✅ LOCKED
+
+Multi-tenancy, customer-private data, paid tiers, analyst
+watchlists and alerts, cyber, brand and finance domains, a graph
+database, Kubernetes. These come from the general intelligence
+platform notes and do not apply to Bathys.
+
+Also out of scope from v0.4 (scope note, 2026-12-22): news of any
+kind and anything derived from it; incidents extracted from news or
+agency text; a text corpus of papers, reports, news or podcasts;
+ocean podcasts; LLM claim and entity extraction and machine-made
+claims; enrichers built for text and news; any dependency on a
+private repo. Papers and reports appear only as cited sources.
 
 ---
 
 ## 2. Frontend Stack
 
+Versions below are the ones pinned by Orrery v0.9.14
+(`package.json`, 2026-12-22). Bathys pins its own at scaffold time,
+starting from these. The Node floor is Orrery's (`>=22`).
+
 ### 2.1 Core framework ✅ LOCKED
 
-| Technology | Version | Rationale |
-|-----------|---------|----------|
-| **React** | 18+ | Component model, hooks, Three.js integration via R3F. Consistent with orrery. |
-| **TypeScript** | 5+ | Type safety for decompression modules is non-negotiable. Scientific computation in untyped JS is a maintenance hazard. |
-| **Vite** | 5+ | Fast dev server, excellent Three.js/WebGL handling, static output only. |
-| **Tailwind CSS** | 3+ | Utility-first, pairs with the depth-gradient token system. |
+| Technology | Orrery pin | Rationale |
+|-----------|-----------|----------|
+| **SvelteKit** | 2.70.4 | Application framework, file-based routing, `adapter-static` prerender. Orrery ADR-012. |
+| **Svelte** | ^5.55.6 | Compile-time reactivity; no virtual DOM to reconcile against a Three.js loop (Orrery ADR-012). |
+| **TypeScript** | 6.0.3 | Type safety for decompression modules is non-negotiable. |
+| **Vite** | 8.1.7 | Dev server and build; used by SvelteKit. |
+| **@sveltejs/adapter-static** | ^3.0.10 | Static prerender for content pages. |
+| **@vite-pwa/sveltekit** | ^1.1.0 | Service worker, as in Orrery ADR-029. |
 
-Alternatives rejected: Next.js (SSR overhead, no benefit for static client-only app), Vue/Svelte (inconsistent with orrery), Vanilla JS (TypeScript required for scientific trustworthiness).
+This reverses the v0.2 React lock. Its stated reason, "consistent
+with orrery", no longer holds: Orrery moved to SvelteKit. Tailwind
+is dropped for the same reason: Orrery has no Tailwind dependency
+and styles with plain CSS files built on a token file
+(`src/lib/styles/tokens.css`), which fits the depth-gradient token
+system (§6.1).
 
-### 2.2 3D and visualisation layer ✅ LOCKED
+Alternatives rejected: React with R3F (the v0.2 choice; no longer
+consistent with Orrery, and Orrery ADR-012 records the Three.js
+reconciliation argument against it), Next.js (SSR overhead, no
+benefit for a prerendered site).
 
-| Technology | Purpose |
-|-----------|--------|
-| **Three.js** | Core 3D engine — globe, depth zone cross-sections |
-| **React Three Fiber (R3F)** | React integration for Three.js |
-| **@react-three/drei** | OrbitControls, environment maps, loaders |
-| **D3.js** | Custom scientific charts and diagrams |
-| **Recharts** | Standard statistical charts |
-| **Custom GLSL shaders** | Current particle system, depth gradient, bioluminescence |
+### 2.2 3D and visualisation layer
 
-Alternatives rejected: CesiumJS (overkill, heavy, complex licensing), Deck.gl (bundle weight), Plotly (insufficient customisation).
+| Technology | Purpose | Mark |
+|-----------|--------|------|
+| **Three.js** (Orrery pin 0.185.1) | Globe, depth-zone cross-sections. Svelte owns the shell, Three.js owns the canvas (Orrery ADR-012). | ✅ LOCKED |
+| **Custom GLSL shaders** | Current particle system, depth gradient, bioluminescence | ✅ LOCKED |
+| **MapLibre GL JS + deck.gl** | Analytical maps with a time scrubber, as in the OceanCanvas gallery (OceanCanvas ADR-009) | 🔶 PROPOSED |
+| **D3.js** | Custom scientific charts | 🔶 PROPOSED |
+
+React Three Fiber and `@react-three/drei` are dropped with React.
+Recharts is dropped (React library). Orrery's dependency list has no
+charting library, so the chart choice for the Science surface and
+the Pulse surface is decided in the prototype. D3 is carried from
+v0.2; OceanCanvas also has an ADR for Observable Plot (its
+ADR-010), which is the alternative to weigh.
+
+Whether one engine serves both the globe and the analytical maps is
+open (OQ-11).
+
+Real 3D models and textures (vessels, habitats, animals, seafloor
+sites, the descent) go through the asset pipeline in §19.
 
 ### 2.3 Build and tooling ✅ LOCKED
 
-| Tool | Purpose |
-|-----|--------|
-| **Vite** | Build tool and dev server |
-| **ESLint + Prettier** | Code quality — enforced in CI |
-| **Vitest** | Unit testing — required for decompression algorithm modules |
-| **Playwright** | E2E testing for critical UI paths |
+| Tool | Purpose | Orrery pin |
+|-----|--------|-----------|
+| **ESLint + Prettier** | Code quality, enforced in CI | ESLint ^10.7.0, Prettier ^3.9.4 |
+| **Vitest** | Unit tests; required for decompression modules | ^5.0.5 |
+| **Playwright** | E2E tests for critical UI paths | 1.64.0 |
+| **svelte-check** | Type check of Svelte files | ^4.7.7 |
 
-Decompression module unit tests are non-negotiable. Scientific computation must be verified against known published dive profiles. See Section 5.
+Decompression module unit tests are non-negotiable. Scientific
+computation must be verified against known published dive profiles.
+See §5.
+
+### 2.4 State ✅ LOCKED
+
+Zustand is dropped. State lives in Svelte 5 runes in `.svelte.ts`
+modules (Orrery has e.g. `audio-state.svelte.ts`). Global display
+modes that CSS must react to, such as the Science Lens, use the
+attribute-on-`<html>` pattern of Orrery ADR-055 (it also keeps the
+state SSR-safe under static prerender). The state shapes of v0.2
+(§7.2) carry over as module interfaces.
 
 ---
 
@@ -68,28 +150,43 @@ Decompression module unit tests are non-negotiable. Scientific computation must 
 
 ### 3.1 Globe engine ✅ LOCKED
 
-Three.js sphere geometry with GEBCO bathymetric tile service as texture layer. OrbitControls for drag, zoom, tilt. Auto-rotation on load, stops on first interaction.
+Three.js sphere geometry with a bathymetric texture. Orbit controls
+for drag, zoom, tilt. Auto-rotation on load, stops on first
+interaction. The globe module is lazy-loaded (§7.3).
 
 ```
 GlobeScene
   ├── EarthSphere (Three.js SphereGeometry)
-  │     ├── BathymetricLayer (GEBCO WMS tiles)
+  │     ├── BathymetricLayer (GEBCO tiles cut by the pipeline, served from Bathys)
   │     ├── AtmosphereShader (custom GLSL)
   │     └── DepthGradientMaterial (custom GLSL)
-  ├── LayerManager
-  │     ├── CurrentFlowLayer (CMEMS particle system)
-  │     ├── TemperatureLayer (NOAA/CMEMS WMS overlay)
-  │     ├── MPALayer (WDPA GeoJSON polygons)
-  │     ├── BiodiversityLayer (OBIS hotspot markers)
-  │     ├── ArgoLayer (live float positions)
-  │     ├── ChlorophyllLayer (NASA WMS overlay)
-  │     ├── DepthZoneLayer (epipelagic/meso/bathy/abyssal/hadal)
-  │     └── DiveSiteLayer (curated site markers)
+  ├── LayerManager            — every layer reads the platform
+  │     ├── AnomalyLayer      (daily temperature anomaly, time scrubber)
+  │     ├── EventLayer        (storm tracks)
+  │     ├── ArgoLayer         (float positions)
+  │     ├── MPALayer          (protected-area polygons)
+  │     ├── BiodiversityLayer (species occurrence hotspots)
+  │     ├── CurrentFlowLayer  (particle system, carried from v0.2)
+  │     ├── DepthZoneLayer    (epipelagic/meso/bathy/abyssal/hadal)
+  │     └── PlaceLayer        (sites, vents, trenches, regions)
   └── InteractionManager
         ├── MarkerRaycaster
         ├── PolygonRaycaster
-        └── SidePanelController
+        └── EntityPageNavigator   (every feature opens its Atlas page)
 ```
+
+This list is the single list of globe layers; BA-02 §3 and BA-05
+§6.2 describe the same set. Layers not shown in the tree, all read
+from the platform: SeaTemperatureLayer (daily SST wash),
+ChlorophyllLayer (NASA ocean colour, BA-03 §1; after the MVP
+sources), HeatwaveLayer (marine heatwaves from OISST, 1971–2000
+baseline), BleachingAlertLayer (NOAA Coral Reef Watch alert levels,
+its own 1985–1990 + 1993 baseline), DiveSiteLayer (Atlas dive sites), VesselLayer (research vessel
+positions; 🔶 PROPOSED, its source is to verify, OQ-32).
+Heatwaves and bleaching alerts are separate layers with separate
+legends because their baselines differ (operator, 2026-12-22; BA-03
+§1.11). A layer ships when its source has a
+platform job.
 
 ### 3.2 Bathymetric depth gradient ✅ LOCKED
 
@@ -104,58 +201,95 @@ GlobeScene
 
 ### 3.3 Ocean current particle system ✅ LOCKED (approach)
 
-1. CMEMS WMS tiles provide current vector field as u/v components
+1. A current vector field as u/v components (v0.2: CMEMS WMS tiles)
 2. Custom GLSL vertex shader advances particle positions each frame
 3. Particles have lifetime — fade in, travel, fade out
-4. Gulf Stream, Humboldt, Antarctic Circumpolar, Indonesian Throughflow immediately legible
+4. Gulf Stream, Humboldt, Antarctic Circumpolar, Indonesian
+   Throughflow immediately legible
 
-Data fidelity resolved by prototype (OQ-01, resolved in Section 11).
+CMEMS is not among the platform's MVP sources (§14.1). The layer
+loads its vector field from a platform job (the browser never calls
+CMEMS directly, §4.1). Data fidelity is decided by prototype
+(OQ-01).
 
-### 3.4 MPA polygon layer ✅ LOCKED
+### 3.4 Map engine for analytical views 🔶 PROPOSED
 
-1. WDPA monthly GeoJSON bulk download, processed at build time
-2. Simplified polygon geometries (Douglas-Peucker algorithm)
-3. Pre-tiled as static GeoJSON files by geographic region
-4. Three.js loads relevant tile(s) as user zooms and pans
-5. Colour-coded by IUCN category
-6. MPA Atlas effectiveness layer as opacity modifier
+The globe is the entry experience. Views that need precise spatial
+comparison and a time scrubber (anomaly maps, event density) use
+MapLibre with deck.gl layers, as the OceanCanvas gallery does with a
+0.25° grid (OceanCanvas ADR-009). A prototype decides whether one
+engine can serve both (OQ-11).
+
+### 3.5 Protected-area polygon layer ✅ LOCKED
+
+1. Protected-area geometry (WDPA) is ingested by the platform as
+   `Place` records with geometry (§13.4), not processed in the web
+   build.
+2. The pipeline simplifies polygons (Douglas-Peucker) and publishes
+   region tiles; the simplification tolerance is a tuning parameter
+   (OQ-05).
+3. The web app loads the tiles for the viewport as the user zooms
+   and pans.
+4. Colour-coded by IUCN category; the MPA Atlas effectiveness layer
+   is an opacity modifier.
+
+Whether WDPA geometry may appear in an open dataset release is "to
+verify" (BA-03); the web app may show it regardless of that answer
+only if the provider's display terms allow it, which is also to
+verify.
 
 ---
 
 ## 4. Data Layer Architecture
 
-### 4.1 Data strategy ✅ LOCKED
+### 4.1 Data tiers ✅ LOCKED
 
 | Tier | Content | Access pattern |
 |------|---------|----------------|
-| **Static JSON** | Curated content — expeditions, vessels, habitats, researchers, species, dive sites, fleet entries | Pre-built at development time. No API call at runtime. |
-| **Tile services** | GEBCO bathymetry, CMEMS currents and temperature, NASA chlorophyll, WDPA polygons (pre-tiled) | Loaded on demand as user navigates. |
-| **Live APIs** | OBIS occurrence maps, IUCN Red List status, WoRMS taxonomy, Argo float positions | Called at runtime. Cached in sessionStorage. |
+| **Prerendered content** | Stories, Atlas pages, Science, glossary, curated entities | Built at deploy time from curated JSON and a snapshot JSON exported from the platform (like `datasets.json`), so CI does not need a running platform. No API call at runtime. |
+| **Platform API** | Today's anomalies, events, region time series, catalogue search over Atlas objects, evidence | Live calls from the browser to the platform's read plane (§16). |
+| **Tiles and images** | Bathymetry, anomaly and sea-ice rasters, protected-area tiles | Rendered by the platform pipeline (§14.3); loaded on demand. |
+| **Platform jobs for reference APIs** | IUCN Red List status, WoRMS taxonomy (browser calls in v0.2) | Fetched by platform jobs (BA-03 §3.3, §3.4); the IUCN token stays server-side. The browser reads them through the platform API. |
+
+Orrery's ADR-016 forbids any runtime fetch from a third party. Bathys
+relaxes that rule to one exception: the browser calls its own
+platform origin. No third-party API is called from the browser.
+Whether sessionStorage use is allowed follows the project's privacy
+position (OQ-18).
 
 ### 4.2 Species data architecture ✅ LOCKED
 
 ```
 SpeciesCard component
-  ├── StaticData (from pre-built JSON, instant)
-  ├── ConservationStatus (IUCN API, cached 24h)
-  ├── TaxonomyTree (WoRMS API, cached 24h)
-  └── OccurrenceMap (OBIS API, loaded on card open)
+  ├── StaticData (curated entity, prerendered, instant)
+  ├── Occurrences (platform API: occurrence counts and map)
+  ├── ConservationStatus (platform API; IUCN fetched by a platform job)
+  └── TaxonomyTree (platform API; WoRMS fetched by a platform job)
 ```
+
+v0.2 loaded OBIS occurrences from the browser. OBIS occurrences are
+now an ingested source (OceanCanvas already fetches them daily,
+§14.1), so the card reads them from the platform.
 
 ### 4.3 Image pipeline ✅ LOCKED
 
-Build-time pipeline (same approach as orrery):
+Build-time pipeline (same approach as Orrery):
 1. Source images ingested from owner archive and licensed sources
 2. Metadata extracted (photographer, license, source URL, date)
 3. Resized to 400/800/1200/2400px, converted to WebP with JPEG fallback
 4. Watermark applied to owner photography
 5. Content-addressed filenames for cache-busting
 6. Metadata JSON written — maps image IDs to paths and credit lines
-7. Credits page auto-generated from metadata JSON
+7. Credits page generated from metadata JSON (§9)
 
 ---
 
 ## 5. Decompression Engine Architecture
+
+The engine is client-side TypeScript and does not depend on the
+platform. Abyss (the operator's private dive app, Swift) is a reference for analysis
+and test vectors; its code does not transfer, and its engine is
+flagged unvalidated (OQ-13).
 
 ### 5.1 Module structure ✅ LOCKED
 
@@ -250,15 +384,17 @@ CSS custom property token system. Active register set at section level, cascades
 
 Full token specification in BA-05.
 
-Tab-to-register mapping:
-| Tab | Depth register |
-|-----|---------------|
-| Ocean Globe | surface → abyssal (dynamic, follows zoom depth) |
-| Expeditions | reef |
-| Cousteau | reef → mesopelagic |
-| Science | mesopelagic |
-| Dive Lab | reef → bathypelagic (follows dive profile) |
-| Flora & Fauna | surface → abyssal (follows depth zone filter) |
+Surface-to-register mapping (v0.2 mapped tabs; the surfaces are
+defined in BA-02):
+
+| Surface | Depth register | Mark |
+|---------|---------------|------|
+| Globe `/` | surface → abyssal (dynamic, follows zoom depth) | ✅ LOCKED (carried from Tab 1) |
+| Stories `/stories` | epipelagic → mesopelagic (carried from Cousteau) | 🔶 PROPOSED |
+| Atlas `/atlas/{kind}/{id}` | follows the object's depth zone (carried from Tab 6 filter) | 🔶 PROPOSED |
+| Science `/science` | mesopelagic | ✅ LOCKED (carried) |
+| Lab `/lab` | epipelagic → bathypelagic (follows dive profile) | ✅ LOCKED (carried) |
+| Pulse `/pulse`, Data `/data` | set in BA-05 | 🔶 PROPOSED |
 
 ### 6.2 Typography ✅ LOCKED
 
@@ -275,27 +411,41 @@ Tab-to-register mapping:
 
 ### 7.1 Routing ✅ LOCKED
 
+The six fixed tabs give way to surfaces built on the platform's
+objects (brief decision, 2026-12-22). BA-02 defines each surface.
+
 ```
-/                   → Ocean Globe (Tab 1)
-/expeditions        → Expeditions (Tab 2)
-/cousteau           → Cousteau (Tab 3)
-/science            → Science (Tab 4)
-/dive-lab           → Dive Lab (Tab 5)
-/flora-fauna        → Flora & Fauna (Tab 6)
+/                      → Globe
+/pulse                 → Pulse (ocean today and this year; events)
+/stories               → Stories
+/atlas/{kind}/{id}     → Atlas (one page per object)
+/science               → Science
+/lab                   → Lab (decompression simulator, physics)
+/data                  → Data (open data, API, Credits, Library; MCP last, §16.2)
 ```
 
-Deep linking: `/expeditions/vessel/calypso`, `/dive-lab/sites/malpelo`,
-`/flora-fauna/species/architeuthis-dux` etc.
+Atlas kinds: place, species, vessel, habitat, fleet, expedition,
+person, institution, event. Deep links carry over as Atlas paths:
+`/atlas/vessel/calypso`, `/atlas/place/malpelo`,
+`/atlas/species/architeuthis-dux`. Atlas ids for objects that exist
+in the platform are the platform's stable ids, so a link survives a
+re-ingest.
+
+Content routes (stories, Atlas pages for curated entities, Science)
+are prerendered. Routes that depend on data that changes (Pulse,
+event pages, search) fetch from the platform API at runtime.
 
 ### 7.2 State management ✅ LOCKED
 
-Zustand. Simple, bounded state shape. No Redux ceremony.
+State uses Svelte runes (§2.4). The shapes below carry over from
+v0.2 as module interfaces, with `activeTab` replaced by the route.
 
 ```typescript
 interface GlobeState {
   activeLayer: LayerType[];
   viewportDepth: number;
   selectedFeature: Feature | null;
+  timeCursor: Date;          // the scrubber, 1981 to today
 }
 interface DecoState {
   divePlan: DivePlan;
@@ -306,7 +456,6 @@ interface DecoState {
 }
 interface UIState {
   activeScienceLens: boolean;
-  activeTab: TabId;
   depthRegister: DepthRegister;
 }
 ```
@@ -317,27 +466,44 @@ interface UIState {
 |---------|----------|
 | Globe initial load | Progressive tile loading, coarse-first |
 | Current particle system | GPU-side, configurable particle count, reduced on mobile |
-| 14,830 MPA polygons | Pre-simplified, pre-tiled, loaded by viewport only |
+| ~15,000 MPA polygons | Pre-simplified, pre-tiled, loaded by viewport only |
 | Species images | WebP with JPEG fallback, responsive sizes, lazy loading |
-| Three.js bundle | Dynamic import — globe loaded only when Tab 1 is active |
-| D3 chart renders | Canvas-based D3 for large datasets, SVG for small |
+| Three.js bundle | Dynamic import — globe loaded only on routes that show it |
+| Charts | Canvas-based for large datasets, SVG for small |
+| Platform calls | Never block first paint; each panel shows prerendered content first and fills from the API |
+| Platform unavailable | Prerendered surfaces still work; live panels show a stated "data unavailable" state |
 
 ---
 
-## 8. Deployment Architecture ✅ LOCKED
+## 8. Deployment Architecture 🔶 PROPOSED
+
+v0.2 locked a static deployment on Cloudflare Pages. That no longer
+holds: the web app needs the platform behind it.
 
 | Component | Platform |
 |-----------|----------|
-| Static application | Cloudflare Pages |
-| Image CDN | Cloudflare CDN |
-| Pre-tiled WDPA GeoJSON | Cloudflare Pages static assets |
-| Pre-built species JSON | Cloudflare Pages static assets |
+| Web app | A container serving the `adapter-static` bundle with nginx (Orrery ADR-063) |
+| Platform and extension | Platform containers with the `ocean` extension installed, one Postgres |
+| Stack definition | One compose stack; the host is sized after requirements (§14.3.1) |
+| Release | `stack/` in `chipi/bathys`: a lock file pinning the platform commit, the compose stack, stack tests (§13.1) |
+| Deployment config | The existing private `chipi/infra` |
+| Optional edge | The static build and image assets may additionally ship to a CDN |
 
-CI/CD: GitHub Actions. Vitest decompression module tests are a blocking deployment gate.
+CI/CD: GitHub Actions. Vitest decompression module tests remain a
+blocking deployment gate; the mobile Lighthouse score (§10.2)
+remains the gating performance metric. The stack tests in
+`stack/` gate a release.
+
+`chipi/bathys` is to be made public (operator decision, 2026-12-22): its code, docs and
+ADRs are open. Open data is also published through the platform's
+API and dataset releases (§16). Only the deployment config in
+`chipi/infra` is private.
 
 ---
 
 ## 9. Credits & Attribution Architecture ✅ LOCKED
+
+Curated attribution stays as structured JSON in the web repo:
 
 ```
 /src/data/credits/
@@ -348,7 +514,16 @@ CI/CD: GitHub Actions. Vitest decompression module tests are a blocking deployme
   └── people.json
 ```
 
-All attribution data in structured JSON. Credits and Library pages render from these files automatically. Full schema in BA-06.
+New in v0.3: the Credits and Library pages also render from the
+platform. Datasets and their rights are platform records; cited papers and
+reports are curated entries in `papers.json`, never ingested
+content. The web build reads the platform records and merges them
+with the curated JSON, curated entries winning on a conflict. A platform record that
+lacks a rights statement renders as "rights to verify", never as
+open. Full schema in BA-06, including evidence and provenance.
+
+Orrery's pattern is the model: a licence allowlist checked in the
+build (Orrery ADR-047, `scripts/license-allowlist.ts`).
 
 ---
 
@@ -368,7 +543,7 @@ Bathys requires WebGL 2.0. Binding requirement for Three.js globe.
 | Mobile Safari (iOS) | iOS 15+ |
 | Samsung Internet | 14+ |
 
-WebGL 2.0-incapable browsers receive a clear "browser not supported" message and prompt to upgrade. No 2D canvas fallback — the 3D globe is core to Bathys.
+WebGL 2.0-incapable browsers get the 2D equivalent of every scene (BA-02 §9, BA-05 §10): `/` shows a static globe image, the layer list as text and links into Pulse, Stories and the Atlas, with a note that the 3D globe needs WebGL 2.0. Every other surface works without WebGL.
 
 ### 10.2 Performance budget ✅ LOCKED
 
@@ -387,7 +562,11 @@ Mobile is the primary performance target. Desktop is secondary.
 
 Target device: mid-range Android (Samsung Galaxy A54-class) and iPhone SE 3rd gen. Mobile Lighthouse score is the gating CI metric.
 
-### 10.3 Project license ✅ LOCKED
+These numbers were set for the React build and have not been
+measured on a SvelteKit build; the first scaffold re-baselines
+them.
+
+### 10.3 Project license ✅ LOCKED (carried)
 
 Codebase: **MIT License**. Covers `src/`, `scripts/`, `docs/`.
 
@@ -395,90 +574,109 @@ Does NOT cover: owner photography (all rights reserved), institutional photograp
 
 `LICENSE` at repo root for code. `CONTENT-LICENSE.md` at repo root explaining the content licensing separately, pointing to Credits page for per-asset detail. Full provenance system in BA-06.
 
+`chipi/bathys` is to be public under MIT for code (operator,
+2026-12-22); CONTENT-LICENSE.md is still to write (OQ-19). Dataset
+releases carry their own licence per source (§16.3).
+
 ---
 
-## 11. Open Questions — All Resolved
+## 11. Open Questions
+
+Open as of 2026-12-22. Nothing here is locked.
+
+### 11.1 Open (v0.4)
+
+| ID | Question | Decided by |
+|----|----------|-----------|
+| OQ-07 | Prefect or the platform scheduler. Proposed: platform scheduler, no Prefect (§14.2); set back to proposed by the operator 2026-12-22. | First `ocean` extension ADR |
+| OQ-08 | Region time series in Postgres, or ClickHouse or a lake query engine later (§13.4). | A benchmark against the trigger set in the same ADR |
+| OQ-09 | Which storm-track feed for the MVP (§14.1). The incident-source half of this question was removed in v0.4; see OQ-27. | BA-03 source review, rights read first |
+| OQ-10 | **Closed for slice 1:** OISST's `anom` variable, against the 1971–2000 OI.v2 SST climatology (ERDDAP `ncdcOisst21Agg_LonPM180` metadata, read 2026-12-22). Still open for later sources: whether another baseline (e.g. 1991–2020) is offered alongside. | Later observation ADR |
+| OQ-11 | One globe engine or two: Three.js and MapLibre with deck.gl (§3.4). | Prototype |
+| OQ-12 | ~~Which ocean podcasts and news sources enter the corpus~~ Removed in v0.4: no news, no podcasts, no text corpus. | — |
+| OQ-13 | Whether the Lab's decompression work waits for Abyss's engine validation (§5). | Operator, after the validation status is known |
+| OQ-14 | How species, vessels and expeditions map onto platform kinds: subtypes of `Topic`, or new kinds (§13.4). | The platform ADR for Observation and Place |
+| OQ-15 | **Deferred (operator, 2026-12-22): who may call the API is decided later.** How the open read plane treats anonymous callers. The platform's public-API ADR (ADR-116) lists "anonymous plus rate-limited, or authenticated" per read surface as an open sub-decision (§16.1). | Platform ADR, operator |
+| OQ-16 | **Deferred to the end (operator, 2026-12-22).** MCP waits until the platform's MCP server and tools move to the public platform. Open: whether Bathys registers its tools through the registration seam proposed for extensions (§16.2). | Operator, after the platform RFC |
+| OQ-17 | **Deferred with OQ-16.** Who may call MCP, and whether anonymous access is allowed for an open-data audience. The platform's server auth would get a verifier hook (§16.2). | Operator, with the MCP design |
+| OQ-18 | Whether the web app may use sessionStorage or cookies, given Orrery's rule of no localStorage or sessionStorage (stated in Orrery ADR-055's context); v0.2 cached API responses in sessionStorage. | BA-01 audience and privacy position |
+| OQ-19 | Whether the code is published: decided 2026-12-22, `chipi/bathys` is to be made public (private until the switch); there is no `bathys-integration` repo. Open before the switch: the research notes that name private repo internals (`docs/research/`). Open: the text of CONTENT-LICENSE.md (§10.3). | Operator |
+| OQ-20 | The format and cadence of dataset releases (§16.3). | After the first source with `redistribution: yes` exists |
+| OQ-21 to OQ-24 | 3D asset questions (§19.5). | Prototype |
+| OQ-25 | ~~The language set~~ Closed 2026-12-22: English until stable, then the orrery's 14 locales (§12.1). | — |
+| OQ-26 | Storage for OISST calculated (§14.3.1): ~35–50 GB for the full record, ~1 GB/year; slice 1 backfills 365 days. Open: the other sources' rows. No target server yet: the environment is sized after the solution and requirements exist (operator, 2026-12-22). | Each source's slice; sizing after requirements |
+| OQ-27 | Incidents (spills, pollution, closures) from an ocean-specific structured source: open. No source is chosen and none is planned (scope note, 2026-12-22). | Operator, later |
+| OQ-28 | Expeditions (§14.1): which of NOAA Ocean Exploration, Schmidt Ocean Institute and Ocean Exploration Trust publish dive logs and highlights in a machine-readable form, and their access, licence and redistribution terms. | BA-03 source review, rights read first |
+| OQ-29 | New species from WoRMS: how "described this month" is listed (a date field or a feed), and the access and licence terms. | BA-03 source review |
+| OQ-30 | IUCN Red List changes: how a status change is detected between assessments, and the token, licence and redistribution terms. | BA-03 source review |
+| OQ-31 | WDPA changes: how new or changed protected areas are detected between releases, and the licence and redistribution terms (see also OQ-05). | BA-03 source review |
+| OQ-32 | Research vessel positions: which feed, its licence, its update cadence, and whether positions may be redistributed. | BA-03 source review |
+
+One v0.2 item is closed: whether the intelligence layer can stay
+private while Bathys is public. Bathys is to be public and depends only on
+the public platform (operator, 2026-12-22). Nothing outside the
+public platform is used. Enrichers built for text and news are out
+of scope. The MCP server and tools move into the public platform
+first, and Bathys uses them only after that (§16.2).
+
+### 11.2 Carried from v0.2
 
 **OQ-01 — CMEMS WMS vs raw NetCDF**
-✅ RESOLVED — Try WMS tiles first (option B). Switch to raw NetCDF client-side if animation quality insufficient. Globe prototype decides.
+Revised. The platform job fetches the current field and renders it to a texture or vector tiles for the particle system; the browser does not read CMEMS. Prototype decides the format. CMEMS is not an MVP platform source (§14.1).
 
 **OQ-02 — Mobile performance**
-✅ REVISED TO MOBILE-FIRST — Bathys is mobile-first, consistent with the orrery. Mobile is the primary design and performance target. Desktop is a progressive enhancement. Globe particle count scales to device capability. Touch gestures are the primary interaction model.
+✅ RESOLVED (mobile-first) — Bathys is mobile-first, consistent with the orrery. Mobile is the primary design and performance target. Desktop is a progressive enhancement. Globe particle count scales to device capability. Touch gestures are the primary interaction model.
 
 **OQ-03 — Cousteau Society image licensing**
-✅ RESOLVED — Ship Tab 3 with public domain fallback. Send formal request once project is demonstrable.
+Carried. Cousteau is now a story collection under Stories (BA-02); ship with a public domain fallback and send the formal request once the project is demonstrable.
 
 **OQ-04 — Science Lens implementation**
-✅ RESOLVED — Context-based system. Each tab component subscribes to Lens state and renders its own annotations.
+🔶 REVISED — v0.2 chose a React context. In the SvelteKit stack the Lens is global state on `<html>` (Orrery ADR-055); each surface reads it and renders its own annotations.
 
 **OQ-05 — WDPA polygon simplification tolerance**
-✅ RESOLVED — Calibrated visually during prototype phase as build-time tuning parameter.
+Carried. Calibrated visually during the prototype phase as a pipeline tuning parameter (§3.5).
 
 **OQ-06 — Decompression simulator UI on mobile**
-✅ REVISED TO MOBILE-FIRST — Mobile layout is the primary design target. Three panels stack vertically. Preset-profile card picker is the canonical mobile interaction. Desktop free-draw canvas is a progressive enhancement. Both are first-class experiences designed independently.
+✅ RESOLVED (mobile-first) — Mobile layout is the primary design target. Three panels stack vertically. Preset-profile card picker is the canonical mobile interaction. Desktop free-draw canvas is a progressive enhancement. Both are first-class experiences designed independently.
 
 ---
 
 ## 12. Internationalisation (i18n) ✅ LOCKED
 
-### 12.1 Language targets
+### 12.1 Language targets ✅ LOCKED (operator, 2026-12-22)
 
-Bathys supports 26 languages. Base 14 from the orrery; 12 new additions with explicit ocean rationale.
+**English only until Bathys is stable; then the orrery's set.** The
+set is exactly what the orrery's `messages/` folder holds (checked
+2026-12-22), 14 locales:
 
-**Base 14 — carried from orrery (confirm from orrery i18n docs):**
+`ar`, `de`, `en-US`, `es`, `fr`, `hi`, `it`, `ja`, `ko`, `nl`,
+`pt-BR`, `ru`, `sr-Cyrl`, `zh-CN`
 
-| Language | Locale |
-|----------|--------|
-| English | `en` |
-| Spanish | `es` |
-| French | `fr` |
-| German | `de` |
-| Italian | `it` |
-| Portuguese | `pt` |
-| Dutch | `nl` |
-| Russian | `ru` |
-| Chinese Simplified | `zh-CN` |
-| Chinese Traditional | `zh-TW` |
-| Japanese | `ja` |
-| Korean | `ko` |
-| Arabic | `ar` |
-| Polish | `pl` |
-
-**New additions — 12 languages with ocean rationale:**
-
-| Language | Locale | Ocean rationale |
-|----------|--------|----------------|
-| Danish | `da` | Nordic ocean nation, North Sea and Baltic |
-| Norwegian (Bokmål) | `nb` | Norwegian Sea, world-leading marine management |
-| Swedish | `sv` | Baltic and North Sea, completes the Scandinavian set |
-| Icelandic | `is` | Entire national identity around the ocean; geothermal vent connections |
-| Indonesian | `id` | Heart of the Coral Triangle; Indonesian Throughflow |
-| Malay | `ms` | Coral Triangle nation; South China Sea |
-| Filipino / Tagalog | `tl` | Centre of the Coral Triangle; Tubbataha Reef; 7,600 islands |
-| Vietnamese | `vi` | Long South China Sea coastline; growing marine science |
-| Thai | `th` | Major global dive destination — Similan Islands, Richelieu Rock |
-| Hindi | `hi` | Third-largest EEZ; NIO and INCOIS; the Indian Ocean is named after India |
-| Greek | `el` | The project name *Bathys* is Greek; longest EU coastline |
-| Swahili | `sw` | East African coast, Indian Ocean; Asha de Vos's research community |
-
-**Not included:** Finnish.
-**Total: 26 languages.**
+v0.2's 26-language plan, with its ocean-rationale additions and
+tiers, is withdrawn. Adding languages beyond the orrery's set is a
+later decision. RTL (Arabic) is still built in from day one (§12.4),
+so the switch from English to the full set needs no layout work.
+This closes OQ-25.
 
 ### 12.2 i18n framework ✅ LOCKED
 
-**Paraglide-js** (Inlang ecosystem) — consistent with the orrery.
-Same toolchain: `project.inlang` + `messages/` folder structure.
-React integration: `@inlang/paraglide-react` adapter.
+**Paraglide-js** (Inlang ecosystem) — consistent with the orrery
+(`@inlang/paraglide-js` ^2.21.0 there). Same toolchain:
+`project.inlang` + `messages/` folder structure. The React adapter
+is gone: Paraglide 2 compiles through its Vite plugin
+(`paraglideVitePlugin`, as in Orrery's `vite.config.ts`) and
+Orrery keeps one shared options file for the plugin and the CLI
+compile step (`scripts/paraglide-options.mjs`). Bathys copies that
+arrangement.
 
-### 12.3 Translation file structure ✅ LOCKED
+### 12.3 Translation file structure ✅ LOCKED (structure), 🔶 PROPOSED (file list)
 
 ```
 messages/
-  en.json  es.json  fr.json  de.json  it.json  pt.json
-  nl.json  ru.json  zh-CN.json  zh-TW.json  ja.json  ko.json
-  ar.json  pl.json  da.json  nb.json  sv.json  is.json
-  id.json  ms.json  tl.json  vi.json  th.json  hi.json
-  el.json  sw.json
+  en-US.json                       — the only file until Bathys is stable
+  ar.json  de.json  es.json  fr.json  hi.json  it.json  ja.json
+  ko.json  nl.json  pt-BR.json  ru.json  sr-Cyrl.json  zh-CN.json
+                                   — added together, the orrery's set
 
 project.inlang/settings.json
 ```
@@ -489,13 +687,11 @@ English is the source language. All others translate from English.
 
 | Script family | Languages | Key requirement |
 |--------------|-----------|----------------|
-| Latin | en, es, fr, de, it, pt, nl, pl, da, nb, sv, is, id, ms, tl, vi, sw | Standard. Icelandic uses ð and þ — font must cover. |
-| Cyrillic | ru | Ensure full Cyrillic range in font. |
+| Latin | en-US, es, fr, de, it, nl, pt-BR | Standard. |
+| Cyrillic | ru, sr-Cyrl | Full Cyrillic range in the font, including Serbian forms. |
 | Arabic | ar | **RTL layout required.** Full page layout mirrors. |
-| CJK | zh-CN, zh-TW, ja, ko | CJK-compatible font stack. Different line break rules. |
+| CJK | zh-CN, ja, ko | CJK-compatible font stack. Different line break rules. |
 | Devanagari | hi | Requires Devanagari font support. |
-| Thai | th | Unique script, no word separators. Thai-capable font. |
-| Greek | el | Standard rendering. |
 
 **RTL must be built in from day one** using CSS logical properties throughout:
 `margin-inline-start`, `padding-inline-end`, `inset-inline-start`, `border-inline-start`, `text-align: start`.
@@ -508,18 +704,479 @@ English is the source language. All others translate from English.
 
 **Translate with care:** Depth zone names (use oceanographic standard per language). Decompression terminology (use diving federation standard per language). The name *Bathys* is not translated.
 
-### 12.6 Translation completeness policy ✅ LOCKED
+### 12.6 Translation completeness policy 🔶 PROPOSED
 
-Languages below 80% completeness show a banner: *“This language translation is in progress. Some content appears in English.”*
-
-**Tier 1 — complete before launch:** en, es, fr, de, pt, id, ms, tl, ja, zh-CN
-
-**Tier 2 — within 3 months:** it, nl, ru, ko, ar, zh-TW, vi, th, hi
-
-**Tier 3 — within 6 months:** pl, da, nb, sv, el, sw, is
-
-Coral Triangle languages (Filipino, Indonesian, Malay) are deliberately in Tier 1 because Bathys's most featured content is their home.
+None while Bathys is English only. When the orrery's set is added,
+Bathys copies the orrery's own completeness rules rather than v0.2's
+tiers.
 
 ---
 
-*Bathys — BA-04 Technical Architecture · v0.2 · May 2026*
+## 13. Three Layers, Repo Layout and the Platform Data Model
+
+### 13.1 Repositories ✅ LOCKED (operator, 2026-12-22)
+
+| Repo | Holds |
+|------|-------|
+| `chipi/bathys` (public) | Concept documents and ADRs (`docs/`), the platform extension (`ocean/`, a Python package registered as a platform extension), the SvelteKit web app (`web/`), and `stack/`: a lock file pinning the platform commit, the compose stack and the stack tests |
+| `chipi/infra` (private, existing) | Deployment configuration. The only private part |
+
+The folder names `ocean/`, `web/` and `stack/` are 🔶 PROPOSED.
+Bathys depends on the public platform only. There is no
+`bathys-integration` repo and no `bathys-ocean` repo. The `stack/`
+pattern (a lock file, the compose stack, stack tests, no product
+code) is the one the platform's own deployments use.
+
+`chipi/oceancanvas` stays as it is (the art project). Its
+ingestion code is copied without history into the `ocean` extension as the
+start of the ingestion layer.
+
+### 13.2 How the extension plugs in ✅ LOCKED
+
+A package registers in the `podcast_scraper.extensions`
+entry-point group and exposes one `EXTENSION` object (ADR-168).
+The `ocean` extension does this through the same entry point.
+An extension may carry: routers per serve plane, lifecycle and
+server hooks, scheduled-job kinds, CLI subcommands, sign-in
+providers, groupings, share-card extras and cache stats (ADR-168),
+and since later ADRs corpus migrations (ADR-174) and a settings model (ADR-182). With
+no extension installed the platform runs on its own, so Bathys
+changes nothing for a platform without it.
+
+Platform changes that Bathys needs (§13.5) are written as
+ocean-neutral PRs and ADRs in `podcast_scraper`: they describe
+observations, places and datasets and do not name Bathys.
+
+### 13.3 What the platform already stores
+
+From `podcast_scraper` ontology v3 (`docs/architecture/corpus/ontology-v3.md`)
+and ADR-169. Ontology v3 is **Proposed**, not accepted.
+
+- Postgres 18 is the source of truth (ADR-169).
+- Node kinds Bathys may reuse: `Person`, `Organization`, `Object`,
+  `Topic`.
+- `Place` is declared as a kind name and is **not emitted** in v3.
+- No `Observation` or `Event` kind exists in the files read for
+  this document.
+
+The platform also stores a text corpus. Bathys does not use it and
+ingests no text as content (§14.4).
+
+### 13.4 Ocean objects on the platform 🔶 PROPOSED
+
+| Bathys object | Platform representation | State today |
+|---------------|------------------------|-------------|
+| **Entity** (person, institution, vessel, species, habitat, expedition) | `Person`, `Organization`, `Topic` or `Object` where they fit. Species, vessels, habitats and expeditions have no named platform kind. | Partly exists. OQ-14. |
+| **Place** (region, site, MPA, vent, trench) | Extension-owned table with geometry and an identifier scheme, via `corpus_migrations` (ADR-174). | Platform `Place` declared, not emitted. Platform kind later (see below). |
+| **Observation** (a measured value for a variable, at a time, over an area) | Extension-owned table: dataset, product version, variable, time, area, value or aggregate, via `corpus_migrations` (ADR-174). | Does not exist in the platform. Platform kind later (see below). |
+| **Event** (storm track, marine heatwave, bleaching alert), detected from data or taken from a structured feed | Extension-owned table: type, period, place, source, `verification_status` (confirmed, detected, retracted; BA-06 §3.11), links to evidence, via `corpus_migrations` (ADR-174). | Does not exist in the platform. Platform kind later (see below). |
+| **Cited source** (a paper or report cited in a method block, the Library, Appendix A) | Curated entry in `papers.json` in the web repo (§9). A reference with a DOI or URL, never ingested as content. | Exists as curated JSON. |
+
+**Extension first, platform later** 🔶 PROPOSED (from the advisor review; operator set back to proposed, 2026-12-22). The `ocean` extension owns
+the Place, Observation, Event and their evidence tables through
+`Extension.corpus_migrations` (ADR-174, Accepted and in code), so no
+Bathys slice waits on review of a public platform ADR. Once a shape
+has run in production, it is written up as an ocean-neutral platform
+ADR and moved into the platform if the platform wants it.
+
+**Curated entities** 🔶 PROPOSED (from the advisor review; operator set back to proposed, 2026-12-22). Curated content (expeditions,
+vessels, habitats, fleets, people, species, dive sites; BA-03 §6) is
+authored as JSON in the web repo, which is its source of truth. The
+`ocean` extension import job loads it into the platform (platform kinds
+where they fit, extension tables otherwise) so Atlas timelines and
+related objects can join curated objects to platform events and
+observations. The web app reads platform ids. BA-03 §6 and BA-06 §2
+describe the same split.
+
+Rules for the mapping:
+
+- Ids of objects that exist in the platform are the platform's
+  ids. A Bathys-only identifier scheme is added only for objects
+  the platform has no kind for, and never contains the platform's
+  repo name.
+- Every Observation and Event has at least one evidence record
+  (§13.5). A record without evidence is not shown.
+- Region-level observation series are stored in Postgres.
+  Full-resolution grids are not (§14.3). If region time-series
+  queries outgrow Postgres, ClickHouse or a lake query engine is
+  added (OQ-08); no graph database is added (§1.2).
+
+### 13.5 Evidence types ✅ LOCKED (the rule), 🔶 PROPOSED (the shapes)
+
+The rule: every Observation and every Event has at least one
+evidence record, and a record without evidence is not shown.
+Curated content and stories cite their sources (BA-06). Two locator
+shapes serve data.
+
+| Evidence type | Locator | Used for | State |
+|---------------|---------|----------|-------|
+| **Observation** | Dataset, product version, variable, time and area | Measured values, anomalies, trends, and the heatwaves derived from them | New. Extension-owned first; platform ADR later. |
+| **Record** | A structured source record: provider, record id, retrieval time, checksum of the raw file | Events and places taken from a structured feed (a storm-track feed, a protected-area list, an expedition log, a species or Red List register, vessel positions) | New. Extension-owned first; platform ADR later. |
+
+An evidence record also carries the retrieval time and a checksum
+of the stored raw source (§14.3), so a displayed number can be
+traced back to the file it came from.
+
+The observation and record locators start in the `ocean` extension's own
+evidence tables (§13.4, "extension first"). Platform changes follow
+from what ran, as ocean-neutral PRs with an ADR to `podcast_scraper`,
+in this order: evidence locators for observations and records; an
+`Observation` kind; emitted `Place` nodes; an `Event` kind.
+
+---
+
+## 14. Ingestion and Orchestration
+
+### 14.1 Sources and the MVP rule 🔶 PROPOSED
+
+Working code exists in OceanCanvas (`pipeline`, Python and Prefect)
+for four sources: NOAA OISST (daily since 1981, 0.25°), Argo floats
+and OBIS occurrences are fetched; GEBCO bathymetry is read from a
+hand-placed subset file (`data/gebco/gebco_subset.nc`), not fetched. Fifteen more sources are
+specified in OceanCanvas's OC-03 and `docs/data-sources.md`.
+
+Start narrow, end to end, before widening (BA-03 carries the full
+catalog and its per-source fields):
+
+1. one temperature anomaly product with a named climatology
+   (OQ-10; closed for slice 1: OISST `anom`, 1971–2000);
+2. one authoritative storm-track feed (OQ-09);
+3. one stable ocean-region geometry set.
+
+Every source records its ingest mode (platform job, platform on
+demand, build-time), cadence, status (live in OceanCanvas, specced,
+new), redistribution (yes, no, to verify) and the object types it
+produces (Observation, Place, Event, Entity).
+Redistribution is "to verify" until the provider's terms are read;
+it is never inferred.
+
+Six ocean-specific structured sources join the catalog in v0.4. All
+are public. BA-03 has an entry for each; access, licence and
+redistribution stay "to verify" unless BA-03 records that the terms
+were read.
+
+| Source | Gives | Open question |
+|--------|-------|---------------|
+| Expeditions: NOAA Ocean Exploration (*Okeanos Explorer*), Schmidt Ocean Institute (*Falkor (too)*), Ocean Exploration Trust (*Nautilus*) | Dive logs and highlights | OQ-28 |
+| WoRMS new species | Species described this month | OQ-29 |
+| IUCN Red List changes | Status changes for marine species | OQ-30 |
+| WDPA changes | New or changed protected areas (30x30 progress) | OQ-31 |
+| NOAA Coral Reef Watch | Bleaching alerts and outlooks; storage in §14.3.2 | none new |
+| Research vessel positions | Where the major research ships are now | OQ-32 |
+
+### 14.2 Orchestration 🔶 PROPOSED (from the advisor review; operator set back to proposed, 2026-12-22)
+
+Ingestion jobs run on the platform scheduler as extension job kinds
+(`Extension.job_kinds`, ADR-168; `src/podcast_scraper/extensions.py`).
+**No Prefect.** OceanCanvas chose Prefect for a six-task daily flow
+(its ADR-001), which brings a Prefect server with its own database.
+Bathys keeps one orchestrator and one database: the OceanCanvas task
+functions are lifted out of their Prefect decorators and run as job
+kinds. The first `ocean` extension ADR decides (OQ-07).
+
+Every job:
+
+- is idempotent on re-run for the same source and period;
+- writes the raw file first, then derived records;
+- records a run, its source versions and its outcome where the
+  platform's job and run records can see them (§18).
+
+### 14.3 Storage layers ✅ LOCKED (raw files, Postgres), 🔶 PROPOSED (grids)
+
+| Layer | Content | Rule |
+|-------|---------|------|
+| Raw sources | NetCDF, JSON, HTML as fetched | Immutable, checksummed, on disk or object storage. Everything can be rebuilt from them. (OceanCanvas ADR-004: raw files are regenerable and not in git.) |
+| Postgres | Entities, events, evidence, region-level observation series, aggregates and anomalies | Source of truth (ADR-169). |
+| Rendered rasters and tiles | Map images and tiles derived from grids | Rebuilt from raw sources; served to the web app by an `ocean` extension static route on the app plane (object storage later if volume needs it). |
+
+Full-resolution grids stay as files. The pipeline stores raw grids,
+derives region aggregates and anomalies into Postgres, and renders
+tiles or images for the web app. This replaces OceanCanvas's
+"no database" decision (its ADR-005) for the Bathys deployment: the
+platform's Postgres holds application data, and the raw files remain
+the rebuild path.
+
+#### 14.3.1 Storage calculation: sea surface temperature (first source)
+
+Calculated 2026-12-22 for OISST v2.1, the first source (brief §13).
+Measured: one global day from NCEI's archive
+(`oisst-avhrr-v02r01.YYYYMMDD.nc`) is **1.55 MB** (1,547,778 bytes;
+compressed NetCDF-4 with `sst`, `anom`, `err`, `ice`). The same day
+from ERDDAP as `.nc` (`sst` and `anom` only, global) is **8.3 MB**,
+uncompressed. The record runs from 1981-09-01: **16,549 days** to
+2026-12-22. Grid: 1440 × 720 = 1,036,800 cells, about 695,000 ocean
+cells (assumed two-thirds; to be counted from the land mask).
+
+| Store | What | Size, 1981 to 2026 | Growth | Basis |
+|-------|------|--------------------|--------|-------|
+| **Raw archive** | NCEI daily files, unchanged, with sha256 | **25.6 GB** | 0.57 GB/year | Measured file size × days |
+| ERDDAP copies instead | Uncompressed `.nc` | 137.5 GB | 3 GB/year | Measured; **not used**: fetch the NCEI files, not ERDDAP subsets |
+| **Postgres, named regions** | Daily mean, min, max, mean and max anomaly, coverage per region (~100 seas, Marine Regions/IHO) | **1.7 M rows, ~0.2 GB** | ~4 MB/year | ~120 B/row with index (estimate) |
+| **Postgres, 5° grid** | The same statistics per 5° ocean cell (~1,700 cells) | **28 M rows, ~3.4 GB** | ~75 MB/year | Same estimate |
+| Postgres, 1° grid | Per 1° ocean cell (~42,000) | 695 M rows, ~83 GB | 1.8 GB/year | **Not stored in Postgres** |
+| Postgres, full grid | Per 0.25° cell | 11.5 B rows | — | **Never** |
+| **Daily textures** | One global anomaly image per day for the globe (and one SST image) | **3–10 GB** per variable | 0.07–0.2 GB/year | 0.2–0.6 MB per image, an estimate to measure in slice 1 |
+| Analysis cube (later) | `anom` as int16 (0.01 °C steps), ocean cells, chunked (Zarr or Parquet), read with DuckDB | ~23 GB raw, ~12 GB compressed | ~0.25 GB/year | Computed; only if finer-than-5° series are needed |
+
+**Recommendation** 🔶 PROPOSED
+
+1. Keep the **NCEI native daily files** as the raw store (25.6 GB for
+   the full record). They are the rebuild path and the evidence: each
+   observation's evidence names the file and its sha256.
+2. Put **named regions and the 5° grid** in Postgres (~3.6 GB). That
+   serves the Atlas region pages, Pulse numbers and region time
+   series. Finer than 5° stays out of Postgres.
+3. Render **one anomaly texture and one SST texture per day**, stored
+   as files and served by the `ocean` extension static route (6–20 GB for
+   both variables).
+4. Add the compressed **analysis cube** only when a feature needs
+   point-level or 1° series; until then the raw files answer those
+   questions in batch.
+
+Total for the full record: **about 35–50 GB**, growing about
+1 GB a year. There is no target server yet (operator, 2026-12-22):
+the environment is sized once the solution and its requirements
+exist, from these storage rows.
+
+**Slice 1 backfill window:** the last 365 days (~0.6 GB raw, ~657,000
+Postgres rows for the 5° grid and regions (~1,800 rows a day), about
+80 MB, and 365 textures per variable).
+The full 1981 backfill runs once slice 1 works, as a background job
+with OceanCanvas's skip-existing and backoff logic (`backfill.py`,
+`tasks/fetch.py`). The fetch itself is new code: OceanCanvas reads
+`sst` only, cropped to a North Atlantic processing region, from
+ERDDAP; slice 1 reads global `sst` and `anom` from NCEI's files. What
+carries over is retry and backoff, processing and rendering.
+
+**Preliminary and final files (checked 2026-12-22).** NCEI first posts
+a day as `oisst-avhrr-v02r01.YYYYMMDD_preliminary.nc` and later
+replaces it with the final `oisst-avhrr-v02r01.YYYYMMDD.nc`. On
+2026-12-22 the December directory held final files for the 1st to the
+5th and preliminary files for the 6th to the 20th: about a two-day lag
+for preliminary data and about two and a half weeks for final. So:
+
+- each raw file is stored under its own name with its sha256; a
+  preliminary file is never overwritten, the final file is stored
+  beside it;
+- every observation and evidence record carries `product_state`
+  (`preliminary` or `final`) and names the file it came from;
+- a daily job re-checks the last 30 days and, when a final file
+  appears, recomputes that day's aggregates and textures and marks
+  the preliminary records superseded;
+- Pulse and the Globe show "preliminary" on any number from a
+  preliminary file (BA-05 freshness stamp).
+
+#### 14.3.2 Storage calculation: NOAA Coral Reef Watch (second source)
+
+Measured 2026-12-22: one day (2026-12-20) of each Version 3.1 5 km
+daily product, downloaded from NOAA STAR. The newest day (2026-12-21)
+was not yet posted at 08:00 UTC; files appear about 14:30 UTC the
+next day.
+
+| Product (file) | One day, 2026 | Notes |
+|----------------|---------------|-------|
+| DHW (`ct5km_dhw_v3.1_YYYYMMDD.nc`) | 4,595,209 B (4.6 MB) | 1.4 MB in 1985, 4.0 MB in 2005 (listing sizes): files grow with the stress they record |
+| Bleaching Alert Area (`ct5km_baa_…`) | 687,002 B (0.69 MB) | |
+| HotSpot (`ct5km_hs_…`) | 11,500,989 B (11.5 MB) | |
+| SST anomaly (`ct5km_ssta_…`) | 11,114,491 B (11.1 MB) | |
+| SST (`coraltemp_v3.1_…`) | ~11 MB | listing size, not downloaded |
+| **All five** | **~38.9 MB/day** | |
+
+The DHW record starts 1985-03-25: **15,246 days** to 2026-12-20.
+
+| Option | Size | Basis |
+|--------|------|-------|
+| All five products, full record | ~590 GB | 38.9 MB × 15,246; upper bound (older files are smaller) |
+| DHW + alert area, full record, raw files | **~53–81 GB** | 3.5–5.3 MB/day × 15,246 |
+| All five, last 90 days (global texture window) | ~3.5 GB | 38.9 MB × 90 |
+| DHW + alert area, last 90 days | ~0.5 GB | 5.3 MB × 90 |
+| Reef-pixel series, full record | not yet known | needs the reef pixel count from CRW's mask or the Allen Coral Atlas |
+
+The earlier "over 2 TB" guess (brief §17) was too high: the full
+record of all five products is about 0.6 TB, and the two products the
+Bleaching Alerts layer needs are under 0.1 TB.
+
+**Layout (operator decision 2026-12-22, applied)** 🔶 PROPOSED shapes:
+
+1. Reef pixels, full record, for DHW and alert level, stored as
+   compressed arrays (one file per year or per region), **not one
+   Postgres row per pixel per day**: even 20,000 reef pixels over
+   15,246 days would be about 300 M rows.
+2. Postgres holds per-reef-region daily aggregates (max DHW, highest
+   alert level, share of pixels at each level), like OISST's regions.
+3. The full raw DHW and alert-area daily files (~53–81 GB) are kept
+   as the rebuild path and evidence, as OISST's are (operator,
+   2026-12-22). The Globe texture is rendered from them. HotSpot,
+   SST anomaly and CoralTemp SST files are not kept.
+
+**Not calculated yet:** Argo profiles, OBIS occurrences, protected-area
+geometry, expedition logs, new-species and Red List changes, vessel
+positions, 3D assets and backups. Each gets a row here
+when its slice starts. Postgres row sizes and texture sizes above are
+estimates until slice 1 measures them.
+
+### 14.4 Text corpus ⏸ REMOVED in v0.4
+
+Removed in v0.4. Bathys ingests no papers, reports, news or podcasts
+as content. Papers and reports appear only as cited sources (§9,
+§13.4). The number stays so references hold.
+
+---
+
+## 15. Enrichment
+
+The `ocean` extension adds the ocean enrichers through the platform's
+enrichment framework (ADR-168 decision 5): heatwave detection
+and region aggregates, all computed from
+observation series.
+
+Derivations from numbers (anomalies, aggregates, heatwave
+detection) are computed by code with the climatology and method
+recorded on the record. They do not use an LLM. 🔶 PROPOSED.
+
+---
+
+## 16. Public API, MCP and Dataset Releases
+
+### 16.1 App API ✅ LOCKED (surface), 🔶 PROPOSED (access rules)
+
+The web app and open-data callers read through the platform's
+public, read-only plane. ADR-116 splits the backend by privilege:
+the internet-facing `public-api` serves read `/api/*` and
+`/api/app/*` with no Docker socket and no provider keys, and can
+only enqueue privileged jobs; pipeline execution sits behind an
+internal-only `control-api`. Bathys uses `public-api` for reads
+only. The `ocean` extension mounts its routes on the platform's serve
+planes through the extension (§13.2).
+
+For graph-shaped reads the platform has a proposed graph API
+(ADR-183, Proposed): a structured query and named presets, all
+returning one `graph-slice/1` shape. Bathys does not depend on it
+until it is accepted.
+
+Open: whether reads are anonymous and rate-limited, or require a
+session (OQ-15). The open-data audience needs anonymous reads for
+at least the documented endpoints.
+
+### 16.2 MCP server ⏸ DEFERRED to the end (operator, 2026-12-22)
+
+MCP comes last and is in no slice until the platform's MCP server
+and tools move to the public platform. The platform maintainers
+assessed that move on 2026-12-22: doable, medium to large, RFC
+first. The server's auth would get a verifier hook, and tools a
+registration seam an extension can use. Bathys then designs its own
+tools on that seam. The Orrery MCP server (64 physics tools, Orrery
+ADR-094) is an example of the pattern (OQ-16). Who may call it is
+decided with it (OQ-17).
+
+### 16.3 Dataset releases 🔶 PROPOSED
+
+Periodic dataset releases are built only from sources whose
+redistribution is "yes" (§14.1). Each release carries, per source:
+the licence, the attribution line, the product and version, the
+retrieval date and a checksum. Open access is not permission to
+redistribute. A source marked "no" or "to verify" is excluded and
+listed as excluded. The format and cadence are open (OQ-20).
+
+---
+
+## 17. LLM Enrichment Rules ⏸ REMOVED in v0.4
+
+Removed in v0.4. No LLM feature is in scope: no claim or entity
+extraction, no machine-made claims, no machine summaries or
+translations. If a later slice wants one, it gets its own decision
+and ADR first. Two rules hold without it: numbers come from data by
+code (§15), and a correction is shown, not silently replaced
+(BA-06). The number stays so references hold.
+
+---
+
+## 18. Observability 🔶 PROPOSED
+
+Deployment observability (metrics, logs, traces, errors and alerts
+for the running stack) is set up with the deployment in `chipi/infra`,
+not here. This section covers what Bathys itself must provide.
+
+| Concern | Tool | Source |
+|---------|------|--------|
+| Web app errors | Sentry SDK, errors only, env-var-gated, no committed DSN, `sendDefaultPii: false` | Orrery ADR-067 (the staging parts are retired, per its own header) |
+| Web app analytics | Self-hosted Umami, env-var-gated, no session replay | Orrery ADR-081, ADR-093 |
+| Deploy and ingestion health | The platform's job and run records | Platform |
+
+Additions for ingestion: each job run records its source, period,
+records written and outcome, and a missed or failed run on the
+Pulse surface's sources is visible to the operator before it is
+visible to readers. The web app shows each live panel's data
+freshness (retrieval time of its newest source).
+
+---
+
+## 19. 3D Models and Textures 🔶 PROPOSED
+
+Bathys is graphically intense by design (BA-01, BA-02 §9 "3D
+scenes"). This is where it departs from the orrery: the orrery builds
+its 3D craft from code (Orrery ADR-040: a code-built diagrammatic ISS
+from Three.js primitives, "no Node-side GLTF export", with NASA GLB
+references kept for a later swap) and delivers raster assets as WebP
+(Orrery ADR-079). Bathys needs real models, so it needs a pipeline
+the orrery does not have.
+
+### 19.1 Formats
+
+| Asset | Format | Note |
+|-------|--------|------|
+| Models | glTF 2.0 binary (`.glb`) | One file per object, named parts so a viewer can pick them (`userData` ids, as in Orrery ADR-041) |
+| Geometry compression | Meshopt or Draco | Chosen in the prototype by decode cost on the target phones |
+| Model textures | KTX2 (Basis Universal) | GPU-compressed; WebP fallback |
+| Data textures | Tiles or images rendered by the platform pipeline (§14.3) | Temperature, anomaly, chlorophyll, sea ice; one per date and variable |
+| Terrain | Height tiles from bathymetry | GEBCO globally; higher-resolution surveys for featured sites |
+| Reconstructions | Mesh or Gaussian splat from photogrammetry | Owner's dives; see §19.3 |
+
+### 19.2 Levels of detail and budgets
+
+Every model ships in at least two levels of detail: a light one that
+loads with the page and a full one fetched on interaction. Scenes
+load lazily, per route, like the globe module.
+
+| Budget (proposed, mobile first) | Light LOD | Full LOD |
+|------|-----------|----------|
+| One model, compressed | ≤ 1 MB | ≤ 8 MB |
+| One scene, total on first view | ≤ 3 MB | — |
+| Texture size | 1K | 2K (4K desktop only) |
+
+The numbers are starting proposals, to be measured on the §10.2
+target devices before they are locked.
+
+### 19.3 Sources of models
+
+| Source | Status |
+|--------|--------|
+| Built for Bathys (modelled from drawings, plans and photographs) | Main path for vessels and habitats |
+| Owner photogrammetry of wrecks and reefs, processed by the owner's Recce engine (`chipi/recce`, Step 0, 5 of 12 prototypes proven) | Candidate; depends on Recce maturity |
+| Institutional open 3D (agency and museum collections) | Candidate; rights to verify per model (BA-03) |
+| Openly licensed community models | Candidate; licence per model (BA-06) |
+| Procedural, from code (the orrery's way) | Fallback and for diagrammatic views (cutaways, scale lineups) |
+
+No model enters the build without a provenance record (BA-06).
+
+### 19.4 Pipeline
+
+`scripts/models/` in the web repo: validate the provenance record,
+optimise (`gltf-transform`: weld, simplify, compress), generate LODs,
+convert textures to KTX2, content-hash file names, write a manifest
+the scenes read. Runs in CI like the image pipeline; a model over
+budget fails the build. `gltf-transform` is a new dependency and needs
+approval when the pipeline is built.
+
+### 19.5 Open questions
+
+- OQ-21: Meshopt or Draco (decode cost on the target phones).
+- OQ-22: Which featured sites get high-resolution terrain, and from
+  which surveys.
+- OQ-23: Whether Gaussian splats are rendered in the browser, or
+  reconstructions are delivered as meshes only.
+- OQ-24: Budget for commissioned or hand-built models.
+
+---
+
+*Bathys — BA-04 Technical Architecture · v0.4 · December 2026*

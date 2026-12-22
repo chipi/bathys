@@ -1,0 +1,33 @@
+# Research notes
+
+Findings gathered while refocusing the concept package on the platform
+(December 2026). Each note records what was read, how, and what was not
+checked. The concept documents (`docs/concept/`) hold the decisions;
+these notes hold the evidence behind them. The decision record is
+`docs/wip/2026-12-22-refocus-brief.md`.
+
+| Note | What it covers | Used in |
+|---|---|---|
+| [2026-12-22-project-inventory.md](2026-12-22-project-inventory.md) | What this repo held before the refocus | BA-00 |
+| [2026-12-22-orrery.md](2026-12-22-orrery.md) | Orrery: what it became, its storytelling mechanics, what is reusable | BA-02, BA-04, BA-05 |
+| [2026-12-22-close-listening.md](2026-12-22-close-listening.md) | The platform: how it is extended, its evolution, data model, what Bathys reuses | BA-04, brief |
+| [2026-12-22-fintel.md](2026-12-22-fintel.md) | fintel is a finance concept package, not the platform | Context only: ruled out as the platform |
+| [2026-12-22-oceancanvas-abyss.md](2026-12-22-oceancanvas-abyss.md) | OceanCanvas (ingestion source) and Abyss (ideas only) | BA-03, BA-04 |
+| [2026-12-22-advisor-review-v0.3.md](2026-12-22-advisor-review-v0.3.md) | Fable advisor review of v0.3 and the first slice | brief §13–14 |
+| [2026-12-22-advisor-review-session.md](2026-12-22-advisor-review-session.md) | Second Fable review: all work of the session | brief §17 |
+| [2026-12-22-oisst-storage.md](2026-12-22-oisst-storage.md) | Measured OISST file sizes behind the storage calculation | BA-04 §14.3.1 |
+| [2026-12-22-ocean-data-bank.md](2026-12-22-ocean-data-bank.md) | Oceanographic x Kanaloa's Ocean Data Bank as inspiration | BA-02, BA-05, BA-06 |
+| [2026-12-22-noaa-coral-reef-watch.md](2026-12-22-noaa-coral-reef-watch.md) | Coral Reef Watch products, thresholds, terms, citation form, literature | BA-03 §1.11, BA-06 §3.10 |
+
+Repo analyses were made by subagents reading code and docs; none of the
+repos was built or run. Their reports are kept as written, so they
+predate later decisions; where they and the concept documents differ,
+the concept documents win. All notes predate scope v0.4
+(`docs/wip/2026-12-22-scope-v0.4.md`): where a note and scope v0.4
+differ, scope v0.4 wins (no news, no text corpus, no private
+dependencies, one public repo).
+
+The platform analysis (`2026-12-22-close-listening.md`) was trimmed
+for publication on 2026-12-22: private repo internals, paths and
+production numbers removed. Before `bathys` goes public, check the
+other notes for the same (BA-04 OQ-19).

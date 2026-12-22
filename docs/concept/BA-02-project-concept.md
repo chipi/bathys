@@ -2,144 +2,373 @@
 
 ## BA-02 · Project Concept
 
-> v0.2 · Draft · May 2026
-> Updated: mission card template and vessel card template added;
-> fleet entries and fleet concept introduced; habitats added as
-> fifth vessel type with four dedicated sections (Sealab, Tektite,
-> Aquarius, DEEP); Cousteau tab expanded to six layers.
+> v0.4 · Draft · December 2026
+> What changed in v0.4: scope is narrower and clearer. Bathys is
+> Orrery for the ocean (educational, 3D, stories) on top of a platform
+> that holds ocean data with evidence. News, incidents taken from
+> text, the text corpus, ocean podcasts and machine-made claims are
+> out. Pulse shows only events detected from data, plus a "this month
+> in the ocean" strip fed by six structured ocean sources (section 4,
+> section 6). MCP comes later, not on day one. Papers are cited
+> sources, never ingested content.
+>
+> v0.3: refocused on the ocean intelligence platform. The six
+> fixed tabs become seven surfaces (Globe, Pulse, Stories, Atlas,
+> Science, Lab, Data) built on the platform's objects. Pulse, data
+> stories, entity pages with timelines and evidence, the evidence
+> drawer, search, the Globe time scrubber and open data are new. All
+> v0.2 editorial content is kept and re-homed: Cousteau and the four
+> habitat sections become story collections, their objects and the
+> dive sites move to the Atlas, the Dive Lab becomes the Lab. Story
+> mechanics (audio tour, story arcs with phases, essays, site
+> stories) added. User journeys rewritten; "What Bathys is not"
+> extended.
 
 ---
 
 ## 1. What Bathys Is
 
-Bathys is an interactive learning laboratory for the ocean — a
-single web application combining a real-data 3D globe, a
-scientifically rigorous decompression simulator, a global
-expedition and vessel catalog, a Cousteau heritage archive, a
-full marine science center, and a species library.
+Bathys is Orrery for the ocean: an interactive learning laboratory,
+educational the way the orrery is, graphically intense, built in 3D
+with real models and textures, and telling stories. Underneath, a
+platform holds the ocean's data, and every number stays tied to its
+source. It joins two things:
 
-Built on the same philosophy as the orrery that preceded it.
-See BA-01 (Vision) for the full statement of why Bathys exists
-and who it is for. This document describes what it is and how
-it works.
+1. **The platform as its core.** The platform ingests, stores and
+   enriches ocean data on a schedule: observations (temperature,
+   floats, species occurrences), reference geometry (protected areas,
+   regions), and events detected from the data (heatwaves, bleaching
+   alerts, storm tracks from a structured track feed). Every record
+   keeps its evidence. "The platform" is the public platform Bathys
+   builds on; BA-04 describes how Bathys sits on it.
+2. **A narrative interface on top, built in 3D.** A real-data 3D globe,
+   explorable 3D models of vessels, submersibles, habitats and
+   animals, a descent through the water column, seafloor sites built
+   from bathymetry, guided
+   tours, timelines, story arcs, entity pages, a scientifically
+   rigorous decompression simulator, a marine science center and a
+   species library. It tells stories with the platform's data instead
+   of with hand-maintained content alone.
+
+Built on the same philosophy as the orrery that preceded it. See BA-01
+(Vision) for why Bathys exists and who it is for. This document
+describes what it is and how it works.
+
+**Public first, data open.** The audiences are the four of BA-01: the three of v0.2 —
+curious non-specialist, the diver, the student or researcher. The data
+underneath is also open to researchers and developers through an API
+and dataset releases (section 9). An MCP server comes later. Bathys
+has no analyst workspace, no accounts for private data and no paid
+tiers.
+
+**What Bathys covers.** Three kinds of content, all from the same
+platform:
+
+- **Ocean change over time:** daily sea surface temperature and
+  anomalies since 1981, marine heatwaves, bleaching alerts, sea ice,
+  sea level.
+- **Events detected from data:** marine heatwaves, bleaching alerts
+  and storm tracks, each with its evidence.
+- **Ocean objects:** species, places, expeditions, vessels, habitats,
+  fleets, people and dive sites, curated by hand and kept current by
+  six structured ocean sources (section 6).
+
+Papers and reports appear only as cited sources: in the Library, in
+method blocks, in Science chapters and in Appendix A. Bathys does not
+ingest them as content. It has no news, no text corpus and no
+podcasts.
+
+The curated content of v0.2 (expeditions, vessels, habitats, Cousteau,
+science, species, dive sites) stays. It is now the editorial layer that
+gives the data meaning.
 
 ---
 
 ## 2. How Bathys Is Organised
 
-Six primary tabs, two supporting pages (Credits and Library).
+Seven surfaces, replacing the six fixed tabs of v0.2. Each is built on
+the platform's objects: places, species, vessels, expeditions, people,
+events and stories.
 
-| Tab | Name | Core idea |
-|-----|------|-----------|
-| 1 | **Ocean Globe** | The entry point. The whole planet, real data, every ocean layer toggleable. |
-| 2 | **Expeditions** | The history of going underwater. Missions, vessels, habitats, researchers. |
-| 3 | **Cousteau** | Dedicated memorial — Calypso, Conshelf, Diving Saucer, the legacy. |
-| 4 | **Science** | Full marine science center — six pillars, custom charts, interactive diagrams. |
-| 5 | **Dive Lab** | The physics of diving, decompression simulator, top 100 dive sites. |
-| 6 | **Flora & Fauna** | The species library — from phytoplankton to blue whales. |
+| Surface | Route | Core idea |
+|---------|-------|-----------|
+| **Globe** | `/` | The entry point. Real bathymetry, layers fed by the platform, a time scrubber from 1981 to today. Every feature opens its entity page. |
+| **Pulse** | `/pulse` | The ocean today and this year: anomalies, heatwaves, bleaching alerts, storms, each with its evidence, plus a "this month in the ocean" strip. |
+| **Stories** | `/stories` | Narratives built on data and curated content: guided and audio tours, expedition arcs, timelines, essays, data stories. |
+| **Atlas** | `/atlas/{kind}/{id}` | One page per object: places, species, vessels, habitats, fleets, expeditions, people, institutions, events. Timeline, evidence, related objects, data panels. |
+| **Science** | `/science` | The six pillars, now with live charts from the platform. |
+| **Lab** | `/lab` | Interactive instruments: decompression simulator, freediving model, physics explorers. |
+| **Data** | `/data` | Open data: datasets with rights, API, downloads. Credits and Library. MCP comes later. |
 
-**The depth-gradient visual system** runs through every tab.
-The interface shifts colour register as content goes deeper.
-Full specification in BA-05.
+### Where the v0.2 content went
 
-**The Science Lens** is a toggleable overlay available in every
-tab. Scientific annotations appear in context. Science does not
-live only in Tab 4 — it permeates everything.
+| v0.2 | Now |
+|------|-----|
+| Tab 1 Ocean Globe | Globe (section 3) |
+| Tab 2 Expeditions: mission cards, vessel cards, fleet entries, researcher cards, expedition timeline | Atlas objects (section 6); the timeline becomes a view of the Atlas expedition index; expedition arcs become stories (section 5) |
+| Tab 2 Underwater Habitats: four dedicated sections | Story collection "Habitats" under Stories (section 5); habitat objects in the Atlas |
+| Tab 3 Cousteau: six layers | Story collection "Cousteau" under Stories (section 5); Calypso, SP-350, Conshelf stations and the people in the Atlas |
+| Tab 4 Science | Science (section 7) |
+| Tab 5 Dive Lab: physics, simulator, freediving | Lab (section 8) |
+| Tab 5 World Dive Sites | Atlas places of kind dive site (section 6); "Plan This Dive" links into the Lab |
+| Tab 6 Flora & Fauna | Atlas species objects and their browse paths (section 6) |
+| Credits, Library | Data (section 9) |
+
+**The depth-gradient visual system** runs through every surface. The
+interface shifts colour register as content goes deeper. Full
+specification in BA-05.
+
+**The Science Lens** is a toggleable overlay available on every
+surface. Scientific annotations appear in context. Science does not
+live only on `/science`: it permeates everything.
 
 ---
 
-## 3. Tab 1 — Ocean Globe
+## 3. Globe
 
-The front door of Bathys. Full-viewport Three.js globe, slowly
-auto-rotating. Bathymetric depth gradient immediately visible —
-continental shelves in warm turquoise, mid-ocean in deep blue,
-the great trenches as dark scars.
+The front door of Bathys. Full-viewport 3D globe, slowly
+auto-rotating. Bathymetric depth gradient immediately visible,
+continental shelves in warm turquoise, mid-ocean in deep blue, the
+great trenches as dark scars.
 
 No chrome on initial load. The planet fills the screen.
+
+**The time scrubber.** A scrubber along the bottom edge runs from 1981
+to today. Move it and every time-aware layer follows: the sea surface
+temperature wash, anomalies, heatwave and bleaching extents, sea ice,
+events. Play it to watch a year pass in seconds. Stories use the same
+scrubber (section 5), so a story and the Globe always agree on what
+time it is. Layers without data for the chosen date say so instead of
+showing the nearest date.
 
 **Layer system** (compact floating panel, bottom-left):
 
 - **Ocean Currents** — GPU particle system driven by CMEMS data. Gulf Stream, Humboldt, Antarctic Circumpolar, Indonesian Throughflow all legible on hover.
-- **Sea Temperature** — NOAA sea surface temperature colour wash.
+- **Sea Temperature** — sea surface temperature colour wash, from the platform's daily series.
+- **Temperature Anomaly** — the difference from a named climatology, daily since 1981. The layer always shows which climatology it uses.
+- **Marine Heatwaves** — regions in a marine heatwave, from the platform's OISST series (1971–2000 baseline).
+- **Bleaching Alerts** — NOAA Coral Reef Watch alert levels over reefs, with CRW's own baseline and wording. A separate layer from heatwaves because the two baselines differ.
 - **Chlorophyll** — NASA satellite phytoplankton density. The North Atlantic spring bloom. The unexpectedly blue tropics.
 - **Depth Zones** — five ocean depth zones as coloured bands.
-- **Marine Protected Areas** — complete WDPA dataset, 14,830+ polygons, colour-coded by IUCN category. 30x30 progress counter.
+- **Marine Protected Areas** — complete WDPA dataset, ~15,000 polygons (WDPA count, shown with its as-of date), colour-coded by IUCN category. 30x30 progress counter.
 - **Biodiversity Hotspots** — Raja Ampat / Coral Triangle, Eastern Tropical Pacific corridor, Red Sea, Coral Sea, Azores.
-- **Argo Floats** — live positions of ~4,000 autonomous floats.
-- **Dive Sites** — top 100 sites from the Dive Lab.
+- **Argo Floats** — positions of ~4,000 autonomous floats, from the platform's ingestion.
+- **Events** — storms and other data-detected Pulse items, with their verification badge (section 4).
+- **Dive Sites** — top 100 sites from the Atlas.
+- **Places** — regions, vents, trenches and seamounts from the Atlas.
+- **Research Vessels** — where the major research ships are now, each opening its Atlas page (🔶 PROPOSED, BA-04 §3.1).
 
-Clicking any marker or polygon opens a side panel (380px from
-right edge) with a feature card and links into the relevant tab.
+The single list of layers is BA-04 §3.1; a layer ships when its source has a platform job.
 
----
-
-## 4. Tab 2 — Expeditions
-
-The history of going underwater. Globally representative —
-deliberately correcting the US-centric bias of most ocean
-exploration history.
-
-**The timeline** — horizontal, scrubable, 1930s to present.
-Key events as sized dots.
-
-**Four sub-sections:** Missions & Expeditions, Vessels &
-Submarines, Habitats, Researchers.
+Clicking any marker or polygon opens a side panel (380px from right
+edge) with a feature card. The card links to the object's Atlas page,
+where its timeline, evidence and data live.
 
 ---
 
-### Missions & Expeditions
+## 4. Pulse
 
-Each entry is a structured mission card answering:
+The ocean today and this year. Pulse answers "what is happening in the
+ocean right now, and is it unusual?"
 
-- *The question* — what scientific or exploratory question motivated this mission
-- *Who* — lead researchers, institution, vessels deployed
-- *When* — date range, phase structure for multi-phase programs
-- *Where* — region, depth, geographic scope
-- *What happened* — key events narrative, including failures
-- *What changed* — the specific discovery or outcome. Why this mission matters.
-- *Status* — Complete / Active / Ongoing program
-- *Links* — vessels, researchers, dive sites, species discovered
+**Today's anomalies.** A map and ranked list of the regions furthest
+from their climatology today, each with a small chart of the last year
+against the baseline.
 
-Featured entries: bathysphere dives (1930–34), Calypso expeditions,
-Project Tektite, Titanic discovery, DEEPSEA CHALLENGER, Five Deeps,
-Pristine Seas missions, current Schmidt and OceanX expeditions.
+**Heatwaves and bleaching alerts.** Regions in an active marine
+heatwave, with start date, duration and category, and coral regions
+under a bleaching alert.
+
+**Storms.** Active and recent storm tracks, from a structured track
+feed.
+
+**Incidents.** Removed in v0.4. Bathys no longer extracts incidents
+(spills, pollution, closures) from news or agency text. If incidents
+return, it is only from an ocean-specific structured source, decided
+later (open question).
+
+**This month in the ocean.** A strip of recent changes from six
+structured ocean sources (the sources and their terms are in BA-03):
+
+- **Expeditions now at sea** and their latest dives, from NOAA Ocean
+  Exploration, Schmidt Ocean Institute and Ocean Exploration Trust.
+- **New species** registered in WoRMS ("described this month").
+- **Red List changes:** IUCN Red List status changes for marine
+  species.
+- **New protected areas:** new or changed protected areas in WDPA.
+- **Research vessels now:** where the major research ships are.
+
+The sixth source, NOAA Coral Reef Watch, feeds the bleaching alerts
+and outlooks above. Each strip item links to its Atlas page.
+
+**Evidence on every item.** Each event opens its evidence: the
+observation behind a heatwave or alert (dataset, product version,
+variable, time, area), or the feed record behind a storm or a strip
+item.
+
+**Verification states.** Every event carries one of three badges
+(operator, 2026-12-22; BA-06 §3.11):
+
+| Badge | Meaning |
+|-------|---------|
+| **Confirmed** | An authority publishes the event itself, such as a storm in a track feed or a Coral Reef Watch alert level. |
+| **Detected** | Bathys's own method found it in provider data, such as a marine heatwave in the OISST series. It also shows its method block. |
+| **Retracted** | The event was withdrawn, by the authority or because its input data was revised. It stays visible, marked, with the correction. |
+
+The v0.3 *Reported* and *Disputed* states are removed: they weighed
+text sources against each other, and Pulse no longer reads text.
+
+**What Pulse is not.** It shows. It does not send notifications, and it
+is not a monitoring service. Each item shows when it was last updated
+and by which source, so a reader can judge how fresh it is.
+
+Each event is an Atlas object with its own page and timeline; Pulse
+is a feed of them. Which storm-track feed feeds Pulse is decided in
+BA-03; the MVP starts with one temperature anomaly product and one
+storm-track feed.
 
 ---
 
-### Vessels & Submarines
+## 5. Stories
 
-Five categories of vessel cards. Fleet entries as a special
-wider card type providing institutional context.
+Narratives written by people, built on the platform's data and on
+curated content. Every story cites its evidence and works in the depth-gradient register of
+its subject.
 
-**Vessel card template fields:**
-- Type (Research vessel / HOV / ROV / AUV / Habitat)
-- Builder, operator, commission/active dates
-- Technical specs (length, displacement, depth rating, endurance)
-- Deployment method
-- Mother ship → deployed vehicle relationship (visual diagram)
-- Fleet membership (link to Fleet entry)
-- Key missions (3–5, linked)
-- Current status
-- Significance — what this vessel contributed that no other could
+### How stories work
 
-**Research vessels** (tagged to their fleets):
-Calypso · RV Atlantis · RV Falkor · RV Petrel · RRS Discovery ·
-RRS James Cook · RV Sonne · RV Meteor · RV Polarstern ·
-Marion Dufresne · Akademik Mstislav Keldysh · Xuelong 2 ·
-RV Kairei · RV Kaimei
+Bathys has five story forms. They share one mechanism: a story is an
+ordered list of beats, and each beat can drive the interface. The
+mechanics follow those proven in the orrery, adapted to the ocean.
 
-**Manned submersibles:**
-Bathysphere · Trieste · SP-350 Denise (Tab 3 link) · Alvin ·
-Mir-1 and Mir-2 · Nautile · Shinkai 6500 · Limiting Factor ·
-DEEPSEA CHALLENGER · Fendouzhe · Deep Sea Warrior
+**Audio tours.** A tour is an ordered list of narrated episodes, played
+one after another. Each episode carries timed stages: at a given
+second of the narration the interface acts, for example flashing a
+panel, scrolling to an element, showing a caption cue, zooming or
+rotating the Globe, or navigating to another page. Stages point at
+stable named hooks in the interface, not at styling classes, so a
+redesign does not break a tour. A stage that finds no target does
+nothing and the episode plays on. The listener can pause, skip, or take
+the controls at any moment. Candidate tours: *The Curator Tour* of
+Bathys, a Cousteau tour, a habitats tour.
 
-**ROVs and AUVs:**
-Jason and Medea · Hercules and Argus · SuBastian · Kaiko ·
-VICTOR 6000 · Sentry · Nereid Under Ice
+**Story arcs with phases.** An arc follows one expedition, dive or
+event through time on a scrubber, with a narrated banner for the
+current phase. A phase is a named stretch of the arc, such as
+Descent, Bottom, Ascent for a deep dive, or Setup, Occupation, Return
+for a habitat mission. Phase markers show every event of the arc; each
+marker jumps the arc to that moment and can link to the Science chapter
+that explains it. The arc opens on a briefing card (what you are about
+to follow), and the user can skip to the outcome. Each event in an
+arc has a stable id, a stated time precision (second, minute, hour or
+day) and a source. Text is keyed to the id, never to a time, so a
+corrected time never breaks a translation or a link. Where a time is
+reconstructed or only known to the day, the arc says so.
 
----
+**Essays.** Long-form illustrated pieces, read in sequence as one
+spiral narrative. Each essay links out to the objects it mentions and
+to the Science chapters behind its claims.
 
-### Underwater Habitats
+**Site stories.** A short narrated piece attached to one place in the
+Atlas, such as a reef, a wreck or a vent field. It opens from the
+place's page and from its marker on the Globe, and it uses the same
+beat mechanism: the Globe flies to the site, the time scrubber moves to
+the story's date, the evidence drawer opens at the supporting source.
+
+**Data stories.** A narrative where the data is the plot. Example: *The
+North Atlantic in 2023*, a year of the basin's temperature told as a
+story. The Globe scrubber runs from January to December; phases mark
+the spring bloom, the onset of the marine heatwave, its peak, and its
+end; each phase narrates what the chart shows and links to the events
+and Atlas objects around it. The story is written by a person. The data
+that draws it comes from the platform, and the story shows its
+evidence like any other claim. A data story can be rebuilt for another
+year or basin, but the narration is rewritten, not generated.
+
+**Every data story and every Pulse chart ends in a method block** with
+the same seven parts, in this order: *What it shows*, *Why it matters*,
+*How it was made*, *Data robustness*, *Caveats*, *What it's not*,
+*Sources*. "How it was made" states each threshold as a number (for
+example "8 or more degree heating weeks") and says which groupings and
+names are Bathys's own and which are the provider's. "What it's not"
+names the claims the chart does not make. Sources carry the product,
+version, date range and issue date. The block is the human-readable
+face of the evidence the drawer shows; it never replaces it. (Pattern
+taken from Oceanographic and Kanaloa's Ocean Data Bank, reviewed
+2026-12-22.)
+
+**Past and forecast.** A data-story format for Pulse: what is forecast
+next, set against who was hit before. Example: *The reefs burnt
+before*, NOAA Coral Reef Watch's four-month bleaching outlook over the
+reefs that reached Alert Level 2 (DHW ≥ 8) in 2023–2025 (BA-03 §1.11). The
+forecast and the record are drawn from different products and the
+story labels which is which.
+
+### Story collections
+
+The curated v0.2 content lives here as collections. Each collection is
+a set of stories whose objects (vessels, habitats, places, people) are
+Atlas pages the stories link to.
+
+#### Collection: Cousteau
+
+The emotional centre of Bathys. A dedicated memorial and illustrated
+celebration. Its own visual register (Register 5): warmer, with
+Cousteau red (#FF6B35) and calypso gold accents.
+
+Told as a six-layer collection. Each layer is an essay with its own
+illustrations; the objects in it are Atlas pages: Calypso, the SP-350
+Denise, Conshelf I, II and III, and the people. *Calypso Journeys* is
+also a story arc on a world map, with a timeline.
+
+**Six layers**
+
+**The Man** — Flowing editorial biography. Born 1910 Saintonge.
+The 1936 car accident that turned him toward swimming. The
+Aqua-Lung co-invented with Gagnan in 1943. Calypso purchased
+for one franc per year from Loël Guinness in 1950. Palme d'Or
+at Cannes in 1956. His evolution from exploiter to conservationist.
+
+**Calypso — The Ship** — Full illustrated cutaway. Converted
+Royal Navy minesweeper J826. Annotated hotspot labels: bow
+observation chamber, main deck crane (SP-350), laboratory,
+helicopter deck, crew quarters, dive deck. Calypso sunk in
+Singapore January 1996. Her final fate noted honestly.
+
+**The SP-350 Diving Saucer** — Full illustrated profile of the
+Denise. Diameter 2.85m. Depth rating 350m. Crew of two on
+mattresses. Water jet propulsion (squid principle). Mercury
+ballast. Over 1,500 dives. The operational relationship between
+Calypso and the saucer described and illustrated as a sequence.
+The later Sea Fleas (500m, one-person) as direct descendants.
+
+**The Conshelf Stations** — Three chapters:
+
+*Conshelf I (1962, Marseille)* — 5m × 2.5m cylinder, 10m depth,
+Albert Falco and Claude Wesly, 7 days. First proof of extended
+subsea habitation.
+
+*Conshelf II (1963, Sha'ab Rumi, Red Sea)* — The centrepiece.
+Starfish House at 11m, deeper station at 27m, saucer garage.
+Five oceanauts for a month. A parrot as atmospheric canary.
+*World Without Sun* won Academy Award for Best Documentary 1964.
+Conshelf II structures still exist on the reef today, diveable.
+The Atlas dive-site page links here.
+
+*Conshelf III (1965, Cap Ferrat)* — Six oceanauts at 102m for
+three weeks. Industrial tasks on a mock oil rig. Philippe
+Cousteau among crew. After this, Cousteau turned toward
+conservation.
+
+**The Calypso Journeys** — Illustrated world map, nautical chart
+aesthetic. Voyage lines animate as user scrolls. Clickable
+waypoints open journey cards. Timeline below. 1951 Red Sea
+through 1994 final expeditions.
+
+**The Legacy Thread** — Cousteau → Jean-Michel → Fabien (building
+Proteus). Ballesta on a parallel line as cultural heir.
+
+#### Collection: Underwater Habitats
 
 Not vehicles — places. The parallel to the orrery's space stations
 concept is exact: permanent human presence in a hostile environment,
@@ -147,12 +376,13 @@ sustained by life support, enabling science only possible by being
 there. NASA has used underwater habitats as space analogues since
 1969 — the connection is operational, not metaphorical.
 
-Four habitats receive **dedicated sections** equivalent to the
-orrery's space station treatment. Remaining habitats are standard
-cards. Conshelf habitats (dedicated in Tab 3) are cross-referenced
-here only.
-
----
+Four habitats receive **dedicated sections**, told as story arcs in
+this collection, equivalent to the orrery's space station treatment.
+The remaining habitats are standard Atlas cards (section 6). The
+Conshelf habitats are dedicated in the Cousteau collection and
+cross-referenced here only. The habitats timeline, from Conshelf I to
+Sentinel, is a story in its own right: all habitats at the same scale,
+on one depth axis, with Sealab III's "never reached" marker.
 
 **DEDICATED SECTION 1 — Sealab I, II, and III**
 
@@ -177,7 +407,7 @@ and habitat and to find aquanauts in simulated emergencies.
 Diver Berry Cannon died during the attempt to fix a helium leak
 before the aquanauts could enter. He was 33. The program was
 cancelled. 185m remained the deepest habitat attempt in history
-for fifty-six years. DEEP Sentinel plans to exceed it in 2027.
+for more than half a century. DEEP Sentinel plans to exceed it in 2027.
 
 *Illustrated content:* Cutaway of Sealab II; the phone call moment
 as an illustrated panel; Tuffy; depth timeline against Conshelf III
@@ -247,10 +477,15 @@ depth comparison chart tracking all habitats from Tektite to Sentinel.
 
 **DEDICATED SECTION 4 — DEEP: Vanguard and Sentinel**
 
-*The fifty-six year gap*
-From Sealab III in 1969 to Vanguard in 2025: no new underwater
-habitat was built. For more than half a century, living underwater
-was a historical curiosity rather than an active program.
+*The long pause*
+After the habitat boom of the 1960s ended with Sealab III in 1969,
+new habitats became rare. Aquarius, placed in 1987, was the last new
+one for nearly forty years; it kept living underwater alive as a
+working station while nothing new was built. Vanguard in 2025 ends
+that pause. And no habitat has gone deeper than the 185m Sealab III
+attempted — a mark Sentinel plans to pass. (Dates and the "last new
+habitat" claim to be checked against primary sources before
+publication, BA-06 §6.)
 
 *Vanguard — in the water now*
 12m × 7.5m, crew of four, a week or more. Unveiled in Miami,
@@ -298,15 +533,137 @@ moon pool cross-section; vertical depth profile with Sealab III's
 
 ---
 
-**Card-only habitats:**
-- *Ben Franklin mesoscaphe (1969)* — Piccard fils, 30 days drifting the Gulf Stream. Card only.
-- *Hydrolab (1966–1985)* — 19 years, 700+ scientists. Scientific workhorse. Card only.
-- *Proteus (planned)* — Fabien Cousteau, Yves Béhar, Curaçao. Card only until built.
-- *Conshelf I, II, III* — dedicated sections in Tab 3. Cross-reference cards here.
+#### Collection: Expeditions
+
+The history of going underwater, globally representative —
+deliberately correcting the US-centric bias of most ocean exploration
+history.
+
+**The timeline** — horizontal, scrubable, 1930s to present. Key events
+as sized dots. It is a view of the Atlas expedition index: each dot
+opens its expedition's page, and an expedition with a story arc offers
+to play it. The same expedition dots appear on the Globe scrubber.
+
+Featured expedition arcs: bathysphere dives (1930–34), Calypso
+expeditions, Project Tektite, Titanic discovery, DEEPSEA CHALLENGER,
+Five Deeps, Pristine Seas missions, current Schmidt and OceanX
+expeditions. Each is a mission card in the Atlas; the featured ones
+also get a story arc with phases.
 
 ---
 
-**Fleet entries** are a special wider card type in the vessel grid.
+## 6. Atlas
+
+One page per object, at `/atlas/{kind}/{id}`. The kinds: **places**
+(regions, dive sites, MPAs, vents, trenches), **species**, **vessels**,
+**habitats**, **fleets**, **expeditions**, **people**, **institutions**
+and **events**. The Globe, Pulse, Stories and search all open Atlas
+pages; the Atlas is where an object's facts live once.
+
+### Anatomy of an entity page
+
+Every page has the same bones, so a reader who has learned one has
+learned all:
+
+- **Card** — the curated fields for its kind (templates below).
+- **Timeline** — what happened to or at this object, in order: a
+  vessel's missions, a place's expeditions and protected-area changes,
+  a person's career, a species' recorded occurrences by year.
+- **Data panels** — live charts from the platform where the object has
+  data: a region's temperature series against its climatology, a
+  species' occurrence map, a protected area's size and status.
+- **Evidence** — every claim on the page opens the evidence drawer
+  (section 9): the dataset, version, variable, time and area for an
+  observation, or the source record for a curated or feed-fed field.
+- **Related objects** — vessels to expeditions to people to places to
+  species, linked both ways.
+- **Stories** — the stories that feature this object.
+
+Where a curated field and a structured source disagree, the page shows
+both with their sources.
+
+### How the six ocean sources feed entity pages
+
+The six structured sources (BA-03 holds access and terms) keep the
+Atlas current:
+
+- **Expeditions** get live dive logs and highlights from NOAA Ocean
+  Exploration, Schmidt Ocean Institute and Ocean Exploration Trust,
+  while the expedition is at sea.
+- **Species** get a "described" date from WoRMS and a Red List status
+  history from IUCN.
+- **Places** that are protected areas get their WDPA changes on the
+  timeline, such as a new or changed area.
+- **Vessels** get their current position from the research vessel
+  position source.
+- **Reefs and coral regions** get Coral Reef Watch alerts and outlooks
+  in their data panels.
+
+Curated fields stay curated. A source adds timeline entries and data
+panels; it does not overwrite a card.
+
+### Expeditions (missions and expeditions)
+
+Each entry is a structured mission card answering:
+
+- *The question* — what scientific or exploratory question motivated this mission
+- *Who* — lead researchers, institution, vessels deployed
+- *When* — date range, phase structure for multi-phase programs
+- *Where* — region, depth, geographic scope
+- *What happened* — key events narrative, including failures
+- *What changed* — the specific discovery or outcome. Why this mission matters.
+- *Status* — Complete / Active / Ongoing program
+- *Links* — vessels, researchers, dive sites, species discovered
+
+Featured entries: bathysphere dives (1930–34), Calypso expeditions,
+Project Tektite, Titanic discovery, DEEPSEA CHALLENGER, Five Deeps,
+Pristine Seas missions, current Schmidt and OceanX expeditions.
+
+### Vessels and submarines
+
+Five categories of vessel cards. Fleet entries as a special
+wider card type providing institutional context.
+
+**Vessel card template fields:**
+- Type (Research vessel / HOV / ROV / AUV / Habitat)
+- Builder, operator, commission/active dates
+- Technical specs (length, displacement, depth rating, endurance)
+- Deployment method
+- Mother ship → deployed vehicle relationship (visual diagram)
+- Fleet membership (link to Fleet entry)
+- Key missions (3–5, linked)
+- Current status
+- Significance — what this vessel contributed that no other could
+
+**Research vessels** (tagged to their fleets):
+Calypso · RV Atlantis · RV Falkor · RV Petrel · RRS Discovery ·
+RRS James Cook · RV Sonne · RV Meteor · RV Polarstern ·
+Marion Dufresne · Akademik Mstislav Keldysh · Xuelong 2 ·
+RV Kairei · RV Kaimei
+
+**Manned submersibles:**
+Bathysphere · Trieste · SP-350 Denise (Cousteau collection link) · Alvin ·
+Mir-1 and Mir-2 · Nautile · Shinkai 6500 · Limiting Factor ·
+DEEPSEA CHALLENGER · Fendouzhe · Deep Sea Warrior
+
+**ROVs and AUVs:**
+Jason and Medea · Hercules and Argus · SuBastian · Kaiko ·
+VICTOR 6000 · Sentry · Nereid Under Ice
+
+### Habitats (Atlas objects)
+
+Habitats are places, and have their own page kind. The four with
+dedicated story arcs (Sealab, Tektite, Aquarius, DEEP) link to them
+from their pages. Card-only habitats:
+
+- *Ben Franklin mesoscaphe (1969)* — Piccard fils, 30 days drifting the Gulf Stream. Card only.
+- *Hydrolab (1966–1985)* — 19 years, 700+ scientists. Scientific workhorse. Card only.
+- *Proteus (planned)* — Fabien Cousteau, Yves Béhar, Curaçao. Card only until built.
+- *Conshelf I, II, III* — dedicated stories in the Cousteau collection. Cross-reference cards here.
+
+### Fleets
+
+**Fleet entries** are a special wider card type among the vessel pages.
 They explain the institutional program and link to all member
 vessels. Not a navigation level — an index card providing context.
 
@@ -324,81 +681,76 @@ vessels. Not a navigation level — an index card providing context.
 *NASA Tektite Program* — Tektite I, Tektite II.
 *DEEP Program* — Vanguard, Sentinel.
 
----
-
-### Researchers & Explorers
+### People (researchers and explorers)
 
 Globally representative roster. Each entry is an editorial card:
 portrait, biography, key expeditions, notable discoveries,
 links to related vessel and expedition cards.
 
-*Pioneers:* Hans Hass (Austria) · Jacques-Yves Cousteau (France, links to Tab 3) · Don Walsh (USA) · Jacques Piccard (Switzerland) · Robert Ballard (USA)
+*Pioneers:* Hans Hass (Austria) · Jacques-Yves Cousteau (France, links to the Cousteau collection) · Don Walsh (USA) · Jacques Piccard (Switzerland) · Robert Ballard (USA)
 
 *Active scientists:* Sylvia Earle (USA) · Antje Boetius (Germany) · Enric Sala (Spain) · Laurent Ballesta (France) · Asha de Vos (Sri Lanka) · Edith Widder (USA) · Jon Copley (UK) · Mensun Bound (UK) · Victor Vescovo (USA) · Anatoly Sagalevitch (Russia) · Pinxian Wang (China)
 
 *Engineers:* Ron Allum (Australia) · James Cameron (Canada)
 
----
+### Species
 
-## 5. Tab 3 — Cousteau
+The species library. Four entry paths: By Taxonomy, By Depth Zone,
+By Geography, By Theme. Entering a depth zone shifts the interface
+to the corresponding depth register.
 
-The emotional centre of Bathys. A dedicated memorial and illustrated
-celebration. Its own visual register (Register 5): warmer, with
-Cousteau red (#FF6B35) and calypso gold accents.
+Data backbone: OBIS, IUCN Red List, WoRMS, FishBase, SeaLifeBase.
+Every species card cites its sources.
 
-### Six layers
+Each species page adds a live occurrence map and a count of records by
+year from the platform's biodiversity ingestion, the date the species
+was described (WoRMS) and its Red List status history (IUCN).
 
-**The Man** — Flowing editorial biography. Born 1910 Saintonge.
-The 1936 car accident that turned him toward swimming. The
-Aqua-Lung co-invented with Gagnan in 1943. Calypso purchased
-for one franc per year from Loël Guinness in 1950. Palme d'Or
-at Cannes in 1956. His evolution from exploiter to conservationist.
+**Six content sections:**
 
-**Calypso — The Ship** — Full illustrated cutaway. Converted
-Royal Navy minesweeper J826. Annotated hotspot labels: bow
-observation chamber, main deck crane (SP-350), laboratory,
-helicopter deck, crew quarters, dive deck. Calypso sunk in
-Singapore January 1996. Her final fate noted honestly.
+**Marine Plants & Microbes** — Phytoplankton (50% of Earth's O₂), diatoms/dinoflagellates/coccolithophores, seagrass, kelp forests (*Macrocystis pyrifera*, 30cm/day), mangroves.
 
-**The SP-350 Diving Saucer** — Full illustrated profile of the
-Denise. Diameter 2.85m. Depth rating 350m. Crew of two on
-mattresses. Water jet propulsion (squid principle). Mercury
-ballast. Over 1,500 dives. The operational relationship between
-Calypso and the saucer described and illustrated as a sequence.
-The later Sea Fleas (500m, one-person) as direct descendants.
+**Invertebrates** — Corals (animal, not plant; bleaching mechanism), cephalopods (*Architeuthis dux* filmed alive by JAMSTEC 2004), immortal jellyfish *Turritopsis dohrnii*, echinoderms, crustaceans, glass sponges (potentially thousands of years old).
 
-**The Conshelf Stations** — Three chapters:
+**Fish** — Sharks (500+ species; 37% threatened; IUCN breakdown; corridor sites as refuge). Blobfish properly explained — a normal deep fish, only collapses at surface. *Mola mola* — heaviest bony fish, up to 2.3 tonnes.
 
-*Conshelf I (1962, Marseille)* — 5m × 2.5m cylinder, 10m depth,
-Albert Falco and Claude Wesly, 7 days. First proof of extended
-subsea habitation.
+**Marine Mammals** — Blue whale (largest animal ever, 30m, 190t). Asha de Vos connection: northern Indian Ocean population doesn't migrate. Sperm whale (2km+ depth, 90-minute breath-hold, giant squid in darkness). Vaquita (fewer than 10 remaining).
 
-*Conshelf II (1963, Sha'ab Rumi, Red Sea)* — The centrepiece.
-Starfish House at 11m, deeper station at 27m, saucer garage.
-Five oceanauts for a month. A parrot as atmospheric canary.
-*World Without Sun* won Academy Award for Best Documentary 1964.
-Conshelf II structures still exist on the reef today, diveable.
-Dive Lab card links here.
+**Marine Reptiles & Birds** — Seven sea turtle species (magnetic navigation). Galápagos marine iguana (only aquatic lizard). Wandering albatross (3.5m wingspan).
 
-*Conshelf III (1965, Cap Ferrat)* — Six oceanauts at 102m for
-three weeks. Industrial tasks on a mock oil rig. Philippe
-Cousteau among crew. After this, Cousteau turned toward
-conservation.
+**Deep Sea & Extremophiles** — Hydrothermal vents (discovered 1977, Alvin). Chemosynthesis. Tube worms, yeti crabs, vent shrimp. Each known vent field mapped with discovery date and expedition. Hadal species. PCB concentrations in Challenger Deep amphipods.
 
-**The Calypso Journeys** — Illustrated world map, nautical chart
-aesthetic. Voyage lines animate as user scrolls. Clickable
-waypoints open journey cards. Timeline below. 1951 Red Sea
-through 1994 final expeditions.
+**The endemism thread** — Gold endemic badge on endemic species. Counter per biodiversity hotspot. 18.2% endemism in Galápagos.
 
-**The Legacy Thread** — Cousteau → Jean-Michel → Fabien (building
-Proteus). Ballesta on a parallel line as cultural heir.
+### Dive sites
+
+Top 100 sites are Atlas places of kind dive site. Filter by type. Each
+page carries the site's depth and decompression information, its
+history, and a **Plan This Dive** button that loads the
+site's depth profile into the Lab simulator.
+
+Featured: Eastern Tropical Pacific corridor (Galápagos, Cocos,
+Malpelo, Revillagigedo) · Sha'ab Rumi/Conshelf II (links to the
+Cousteau collection) · Raja Ampat · Tubbataha · Thistlegorm · Chuuk
+Lagoon · USAT Liberty · The Yongala · Poor Knights · Monterey Bay.
+
+### Search
+
+Search covers every Atlas object (species, places, expeditions,
+vessels, habitats, fleets, people, dive sites), the stories and the
+Science chapters (operator, 2026-12-22). Results group by object kind.
+It is a catalogue search, opened from a command palette as in Orrery;
+there is no text corpus behind it.
 
 ---
 
-## 6. Tab 4 — Science
+## 7. Science
 
-The knowledge engine of Bathys. The Science Lens pulls from Tab 4
-content and annotates every other tab.
+The knowledge engine of Bathys. The Science Lens pulls from Science
+content and annotates every other surface. Its pillars now carry live
+charts from the platform: the climate pillar charts the real
+temperature series, coral bleaching events and sea level, not only
+diagrams.
 
 Opens with the ocean cross-section hero illustration — the most
 complex graphic in the project. Full water column, all zones,
@@ -418,13 +770,20 @@ organisms at correct depths, interactive zone navigation.
 
 **6 — Ocean Technology** — 101 card + tool spectrum diagram (all technology types by depth), multibeam sonar animation, Argo float cycle, eDNA technology.
 
+Each live chart names its dataset and shows its evidence like any
+other claim, and links to the Atlas objects it concerns.
+
 ---
 
-## 7. Tab 5 — Dive Lab
+## 8. Lab
 
-The most technically unique tab in Bathys. The decompression
+The most technically unique surface in Bathys. The decompression
 simulator does not exist anywhere as a free, beautiful, educational
 tool. Explicitly not a dive planning tool.
+
+The Lab is the v0.2 Dive Lab, minus the dive sites, which are now in
+the Atlas. A site's "Plan This Dive" button opens the simulator with
+that site's profile.
 
 **Section 1 — Physics of Diving** — Nitrogen narcosis (Martini effect), oxygen toxicity window (interactive chart updating with gas mix selection), pressure, light, sound, thermal effects in diver-specific context.
 
@@ -439,58 +798,111 @@ Mobile: preset depth profiles via swipeable card picker. All three panels fully 
 
 Freediving module: O₂ depletion and CO₂ accumulation during breath-hold. Shallow water blackout mechanism with live O₂ curve simulation.
 
-**Section 3 — World Dive Sites** — Top 100 sites. Filter by type. "Plan This Dive" button loads site's depth profile into simulator.
-
-Featured: Eastern Tropical Pacific corridor (Galápagos, Cocos, Malpelo, Revillagigedo) · Sha'ab Rumi/Conshelf II (links to Tab 3) · Raja Ampat · Tubbataha · Thistlegorm · Chuuk Lagoon · USAT Liberty · The Yongala · Poor Knights · Monterey Bay.
-
 ---
 
-## 8. Tab 6 — Flora & Fauna
+## 9. Data and Cross-Cutting Systems
 
-The species library. Four entry paths: By Taxonomy, By Depth Zone,
-By Geography, By Theme. Entering a depth zone shifts the interface
-to the corresponding depth register.
+### Data (`/data`)
 
-Data backbone: OBIS, IUCN Red List, WoRMS, FishBase, SeaLifeBase.
-Every species card cites its sources.
+The platform's data, open. The page lists:
 
-**Six content sections:**
+- **Datasets** — each with its source, licence, version, coverage and
+  whether it may be redistributed. Rights are shown as "to verify"
+  until the provider's terms are read; they are never assumed.
+- **API** — the platform's read-only public API: objects, events,
+  observation series, search, evidence.
+- **MCP server** — comes later, after the platform's MCP server and
+  tools are public. It is not part of any early release.
+- **Downloads** — periodic dataset releases, built only from sources
+  whose terms permit redistribution. Open access to a source is not
+  permission to redistribute it.
+- **Credits** — data-driven page. Every institution, dataset,
+  photograph, algorithm, and paper traceable. See BA-06 for the full
+  provenance system.
+- **Library** — curated reading room. Organised by Bathys surface.
 
-**Marine Plants & Microbes** — Phytoplankton (50% of Earth's O₂), diatoms/dinoflagellates/coccolithophores, seagrass, kelp forests (*Macrocystis pyrifera*, 30cm/day), mangroves.
+### Cross-cutting
 
-**Invertebrates** — Corals (animal, not plant; bleaching mechanism), cephalopods (*Architeuthis dux* filmed alive by JAMSTEC 2004), immortal jellyfish *Turritopsis dohrnii*, echinoderms, crustaceans, glass sponges (potentially thousands of years old).
+**Evidence drawer** — every claim in Bathys opens it. For a claim from
+data: dataset, product version, variable, time and area. For curated
+content and stories: the cited source. For an event: its source and
+its verification state (section 4). Bathys
+makes no machine-made claims, so there is no machine-generated label.
 
-**Fish** — Sharks (500+ species; 37% threatened; IUCN breakdown; corridor sites as refuge). Blobfish properly explained — a normal deep fish, only collapses at surface. *Mola mola* — heaviest bony fish, up to 2.3 tonnes.
+**Science Lens** — a toggleable overlay. Each surface renders its own
+annotations as floating panels in the bathypelagic register, and links
+to `/science` for the full explanation.
 
-**Marine Mammals** — Blue whale (largest animal ever, 30m, 190t). Asha de Vos connection: northern Indian Ocean population doesn't migrate. Sperm whale (2km+ depth, 90-minute breath-hold, giant squid in darkness). Vaquita (fewer than 10 remaining).
+**Depth register transitions** — Section-level CSS attribute, 1200ms
+transition. The effect is a descent, not a page change.
 
-**Marine Reptiles & Birds** — Seven sea turtle species (magnetic navigation). Galápagos marine iguana (only aquatic lizard). Wandering albatross (3.5m wingspan).
+**Time scrubber** — one control, shared by the Globe and data stories
+(section 3).
 
-**Deep Sea & Extremophiles** — Hydrothermal vents (discovered 1977, Alvin). Chemosynthesis. Tube worms, yeti crabs, vent shrimp. Each known vent field mapped with discovery date and expedition. Hadal species. PCB concentrations in Challenger Deep amphipods.
+**Search** — one search across objects, stories and Science chapters (section 6).
 
-**The endemism thread** — Gold endemic badge on endemic species. Counter per biodiversity hotspot. 18.2% endemism in Galápagos.
+**Audio tour** — the narrated tour mechanism of section 5, available
+from any surface.
 
----
+**Corrections** — a correction or retraction updates the record and
+stays visible, instead of being replaced silently.
 
-## 9. Cross-Cutting Systems
+### 3D scenes
 
-**Science Lens** — React context. Each tab subscribes and renders its own annotations. Floating panels in bathypelagic register. Links to Tab 4 for full explanation.
+Bathys is built in three dimensions, the way the orrery is, and goes
+further: where the orrery builds most of its models from code,
+Bathys uses real 3D models and textures. Each scene teaches
+something and links to the objects it shows.
 
-**Depth register transitions** — Section-level CSS attribute, 1200ms transition. The effect is a descent, not a page change.
+| Scene | Where | What it shows |
+|-------|-------|---------------|
+| **The globe** | Globe | Bathymetry as relief, data textures draped on the sphere (temperature, anomaly, chlorophyll, sea ice), current particles. |
+| **The descent** | Stories, Science, Atlas (depth zones) | A continuous dive from the surface to the hadal zone. Light fades by depth, pressure and temperature read out, animals appear at their real depths, the depth register shifts as you sink. The Science cross-section becomes a place you move through. |
+| **Vessel and habitat viewers** | Atlas pages, story collections | Explorable models of Calypso, the SP-350, Trieste, Alvin, Shinkai 6500, Limiting Factor, Conshelf II, Sealab II, Aquarius, Vanguard: rotate, cut away, pick a part to read about it (the orrery's ISS explorer is the model). Mother ship and deployed vehicle shown together. |
+| **Seafloor sites** | Atlas places, stories | Terrain from high-resolution bathymetry for trenches, vent fields, seamounts, reefs and wrecks, with the expedition tracks and dive sites placed on it. |
+| **Species models** | Atlas species pages | Featured animals in 3D at true relative scale, beside a diver for size; a scale lineup from plankton to blue whale. |
+| **Site reconstructions** | Atlas dive sites | Photogrammetry of wrecks and reefs from the owner's own dives, where captures exist. |
+| **Data in 3D** | Pulse, data stories | A year of anomalies as a time-lapse on the globe; Argo profiles as vertical columns; a storm's track over the warm water that fed it. |
 
-**Credits** — Data-driven page from JSON. Every institution, dataset, photograph, algorithm, and paper traceable. See BA-06 for the full provenance system.
-
-**Library** — Curated reading room. Organised by Bathys section.
+Every model and texture carries a provenance record (BA-06) and a
+size budget (BA-04 §19). Every scene has a 2D, text and keyboard
+equivalent (BA-05 §10).
 
 ---
 
 ## 10. User Journeys
 
-**The curious non-specialist** — Globe → Gulf Stream current → Galápagos hotspot → Flora & Fauna shark section → Sala/Pristine Seas in Tab 2 → Cousteau biography.
+**The curious non-specialist** — Globe, scrub back to 1998 and watch
+the Pacific warm in an El Niño year → tap the Gulf Stream current →
+Galápagos hotspot → the Atlas species page for a shark, with its
+occurrence map → Pulse: a marine heatwave in progress and its
+evidence, then "this month in the ocean" and an expedition now at sea
+with its latest dive → the data story *The North Atlantic in 2023* →
+Enric Sala's Atlas page and the Pristine Seas expedition → the
+Cousteau collection, starting with *The Man*.
 
-**The diver** — Dive Lab → Thistlegorm 32m/45min profile → tissue bars recognisable from dive computer → Bühlmann vs VPM-B comparison → nitrox 32 bottom time extension → oxygen toxicity curve explained visually → Cocos Island "Plan This Dive".
+**The diver** — Atlas: Thistlegorm → its depth and decompression
+information and history → Plan This Dive → Lab: the 32m/45min
+profile, tissue bars recognisable from a dive computer → Bühlmann vs
+VPM-B comparison → nitrox 32 bottom time extension → oxygen toxicity
+curve explained visually. Then Cocos Island, where the page's
+temperature panel shows what the water has been doing this month.
 
-**The student or researcher** — Tab 4 Science → Bühlmann coefficient table in source code (Credits link) → DOI to Bühlmann 2002 → 1977 Alvin expedition in Tab 2 → *Riftia pachyptila* OBIS occurrence data → MBARI credited with data license. Considers the project citable.
+**The student or researcher** — Science, climate pillar → the live
+sea-surface-temperature chart, named dataset and climatology in the
+evidence drawer → Bühlmann coefficient table in source code (Data:
+Credits link) → DOI to Bühlmann 2002 → the 1977 Alvin expedition's
+Atlas page and its story arc → *Riftia pachyptila* occurrence data →
+MBARI credited with data licence. Considers the project citable.
+
+**The developer or researcher using open data** — Data → picks the
+sea surface temperature anomaly dataset, reads its licence and
+redistribution status → downloads the release for a basin → queries
+the API for the same region's daily series and the events recorded in
+it → opens the evidence behind a bleaching alert → cites the dataset
+version, and never has to scrape the site. An MCP server for AI
+assistants comes later. Whether any of this needs an account is
+decided later (BA-04 OQ-15, OQ-17).
 
 ---
 
@@ -501,10 +913,14 @@ Every species card cites its sources.
 | **Dive planning software** | Does not save dive plans, does not connect to dive computers. It is the science behind the dive, not the operational tool. |
 | **Conservation campaign** | Presents conservation data honestly. Does not advocate for a specific position. The 30x30 progress bar is a fact, not a call to action. |
 | **Species identification app** | Does not support photo identification, field notes, or dive logging. |
-| **Encyclopaedia** | ~2,000 species in full cards, not 200,000. Coverage is curated. Long tail via OBIS and FishBase APIs. |
+| **Encyclopaedia** | ~2,000 species in full cards, not 200,000. Coverage is curated. Long tail fetched on demand through the platform from OBIS and FishBase. |
 | **Academic journal** | Cites primary literature and uses real data. Not peer-reviewed. Credits page distinguishes data sources, literature, and curated content. |
 | **Tourism site** | Lists top 100 dive sites with honest depth and decompression information. Does not promote operators, liveaboards, or travel products. |
+| **Alerting service** | Pulse shows what is happening and when it was last updated. It sends no notifications and makes no promise of timeliness. Do not use it for safety decisions at sea or on the water. |
+| **News site** | Bathys does not publish breaking news, does not write headlines, and does not rank events by attention. |
+| **News or literature aggregator** | Bathys does not collect, index or summarise news, papers, reports or podcasts. Papers are cited as sources only. |
+| **Commercial intelligence product** | No workspaces, watchlists, private data or paid tiers. The data is open and the evidence is public. |
 
 ---
 
-*Bathys — BA-02 Project Concept · v0.2 · May 2026*
+*Bathys — BA-02 Project Concept · v0.4 · December 2026*
