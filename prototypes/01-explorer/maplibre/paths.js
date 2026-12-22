@@ -1,0 +1,28 @@
+// Same three paths in both engines (plan 3.1). Each waypoint: camera position
+// [lon, lat, altitude m above sea level, negative = under water] and the point it looks at.
+export const PATHS = [
+  {
+    id: 'azores', label: '1 Mid-Atlantic Ridge',
+    waypoints: [
+      { from: [-29, 37, 12_000_000], to: [-29, 37, 0], seconds: 0 },
+      { from: [-29.35, 36.05, 50_000], to: [-29.0, 36.3, -3400], seconds: 5 },
+      { from: [-29.0, 36.3, -2000], to: [-28.9, 36.37, -3400], seconds: 6 },
+    ],
+  },
+  {
+    id: 'challenger', label: '2 Challenger Deep',
+    waypoints: [
+      { from: [142.2, 11.3, 12_000_000], to: [142.2, 11.3, 0], seconds: 0 },
+      { from: [141.75, 11.05, 50_000], to: [142.2, 11.33, -10000], seconds: 5 },
+      { from: [142.0, 11.25, -9400], to: [142.3, 11.37, -10900], seconds: 6 },
+    ],
+  },
+  {
+    id: 'gibraltar', label: '3 Strait of Gibraltar',
+    waypoints: [
+      { from: [-5.75, 36, 12_000_000], to: [-5.75, 36, 0], seconds: 0 },
+      { from: [-6.3, 35.8, 30_000], to: [-5.9, 35.9, -350], seconds: 5 },
+      { from: [-6.1, 35.85, -150], to: [-5.97, 35.89, -400], seconds: 6 },
+    ],
+  },
+];
