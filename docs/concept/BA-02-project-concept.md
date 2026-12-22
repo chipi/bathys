@@ -41,10 +41,11 @@ source. It joins two things:
    alerts, storm tracks from a structured track feed). Every record
    keeps its evidence. "The platform" is the public platform Bathys
    builds on; BA-04 describes how Bathys sits on it.
-2. **A narrative interface on top, built in 3D.** A real-data 3D globe,
-   explorable 3D models of vessels, submersibles, habitats and
-   animals, a descent through the water column, seafloor sites built
-   from bathymetry, guided
+2. **A narrative interface on top, built in 3D.** A real-data 3D globe
+   you can go down into: the seafloor and water explorer, with the
+   terrain from bathymetry and temperature and currents at every
+   depth; later, detailed models of chosen sites, wrecks, vessels and
+   animals; guided
    tours, timelines, story arcs, entity pages, a scientifically
    rigorous decompression simulator, a marine science center and a
    species library. It tells stories with the platform's data instead
@@ -132,6 +133,14 @@ continental shelves in warm turquoise, mid-ocean in deep blue, the
 great trenches as dark scars.
 
 No chrome on initial load. The planet fills the screen.
+
+**Going under.** Zoom in and the camera passes below the sea surface
+into the seafloor and water explorer: fly along the Mid-Atlantic
+Ridge, down the Mariana Trench, through the Strait of Gibraltar.
+Terrain comes from GEBCO; temperature and currents at any depth from
+Copernicus Marine, shown as a depth slice, a vertical cross-section,
+or a 3D volume if the prototype shows it works. A depth scale and the
+relief exaggeration in use stay on screen (BA-04 §19A, BA-05 §5.3).
 
 **The time scrubber.** A scrubber along the bottom edge runs from 1981
 to today. Move it and every time-aware layer follows: the sea surface
@@ -856,12 +865,13 @@ something and links to the objects it shows.
 
 | Scene | Where | What it shows |
 |-------|-------|---------------|
+| **Seafloor and water explorer** | Globe | The main 3D (owner, 2026-12-22): zoom from the globe below the sea surface and fly over ridges, valleys, trenches and shelves (GEBCO), with temperature and currents at any depth (Copernicus Marine) as a depth slice, a vertical curtain, or a 3D volume if prototype 01 shows it works. Measured and estimated seafloor look different; the vertical exaggeration in use is shown. BA-04 §19A. |
 | **The globe** | Globe | Bathymetry as relief, data textures draped on the sphere (temperature, anomaly, chlorophyll, sea ice), current particles. |
 | **The descent** | Stories, Science, Atlas (depth zones) | A continuous dive from the surface to the hadal zone. Light fades by depth, pressure and temperature read out, animals appear at their real depths, the depth register shifts as you sink. The Science cross-section becomes a place you move through. |
-| **Vessel and habitat viewers** | Atlas pages, story collections | Explorable models of Calypso, the SP-350, Trieste, Alvin, Shinkai 6500, Limiting Factor, Conshelf II, Sealab II, Aquarius, Vanguard: rotate, cut away, pick a part to read about it (the orrery's ISS explorer is the model). Mother ship and deployed vehicle shown together. |
-| **Seafloor sites** | Atlas places, stories | Terrain from high-resolution bathymetry for trenches, vent fields, seamounts, reefs and wrecks, with the expedition tracks and dive sites placed on it. |
-| **Species models** | Atlas species pages | Featured animals in 3D at true relative scale, beside a diver for size; a scale lineup from plankton to blue whale. |
-| **Site reconstructions** | Atlas dive sites | Photogrammetry of wrecks and reefs from the owner's own dives, where captures exist. |
+| **Vessel and habitat viewers** (later) | Atlas pages, story collections | Explorable models of Calypso, the SP-350, Trieste, Alvin, Shinkai 6500, Limiting Factor, Conshelf II, Sealab II, Aquarius, Vanguard: rotate, cut away, pick a part to read about it (the orrery's ISS explorer is the model). Mother ship and deployed vehicle shown together. |
+| **Seafloor sites** (later, first enrichment) | Atlas places, stories | Detailed terrain from high-resolution bathymetry for trenches, vent fields, seamounts, reefs and wrecks, with the expedition tracks and dive sites placed on it. |
+| **Species models** (later, after sites and wrecks; not in the first mock-up) | Atlas species pages | Featured animals in 3D at true relative scale, beside a diver for size; a scale lineup from plankton to blue whale. |
+| **Site reconstructions** (later) | Atlas dive sites | Photogrammetry of wrecks and reefs from the owner's own dives, where captures exist. |
 | **Data in 3D** | Pulse, data stories | A year of anomalies as a time-lapse on the globe; Argo profiles as vertical columns; a storm's track over the warm water that fed it. |
 
 Every model and texture carries a provenance record (BA-06) and a

@@ -1,7 +1,8 @@
 # Prototype plan and mock-up approach
 
-> Working note · 2026-12-22 · Decisions taken with the owner by survey.
-> Supersedes the "next step" part of the slice-1 brief.
+> Working note · 2026-12-22 · Decisions taken with the owner by survey,
+> reviewed by the advisor the same day. Slice 1 follows these prototypes
+> (scope v0.4 §7).
 
 ## 1. What 3D means in Bathys
 
@@ -9,68 +10,127 @@
 whole planet, like a map of the world above the sea, but below it. You
 zoom from the globe down into the sea and see ridges, valleys, trenches
 and shelves, with the water's temperature and currents above them, at
-every depth.
+every depth (BA-04 §19A).
 
-Detailed 3D models (wrecks, chosen sites, models the owner points to)
-come later, as enrichment of chosen locations on top of the base
-explorer, and are added to the mock-up at the end, after the basics are
-locked. Animal models are parked.
+Later, chosen locations get richer, in this order: sites and wrecks
+(detailed terrain, models the owner points to), then vessels and
+habitats, then animals. Detailed locations and models are added to the
+mock-up at the end, after the basics are locked; animals are not in the
+first mock-up.
 
-## 2. Prototypes
+## 2. Ground rules
 
-Each lives in `prototypes/NN-name/` in this repo, with a README stating
-the question, what was measured and the verdict. Packages install inside
-the prototype folder only (npm per folder, a Python venv per folder),
-never globally. Test device: the owner's phone over the network, plus
-desktop Chrome with a mid-range phone CPU and network profile for
-repeatable numbers.
+- Each prototype lives in `prototypes/NN-name/` with a README: the
+  question, the thresholds set before building, what was measured, the
+  verdict. Throwaway code, kept as evidence for ADRs.
+- Packages install inside the prototype folder only (npm per folder, a
+  Python venv per folder), never globally. A tool outside that (for
+  example a terrain tiler in a container) is asked for first.
+- Test devices: the owner's iPhone (model to confirm) over the local
+  network, and desktop Chrome throttled to the BA-04 §10.2 targets
+  (Galaxy A54-class CPU, 4G) for repeatable numbers.
 
-| # | Prototype | Question it answers | Order |
-|---|-----------|---------------------|-------|
-| 01 | Seafloor and water explorer | CesiumJS or MapLibre (BA-04 OQ-11); can a phone show GEBCO terrain with temperature and currents at depth? | First |
-| 02 | Data on the platform | Can a Bathys extension fetch one day of ocean data into the platform and serve it from one API route? | First |
+## 3. Prototypes
+
+| # | Prototype | Question | Order |
+|---|-----------|----------|-------|
+| 01 | Seafloor and water explorer | CesiumJS or MapLibre GL JS (BA-04 OQ-11, OQ-33); can a phone show GEBCO terrain with Copernicus temperature and currents at depth? | First |
+| 02 | Data on the platform | Can a Bathys extension fetch one day of NOAA OISST (slice 1's data) into the platform and serve it from one API route? | First |
 | 03 | Dive transition | Does the surface-to-abyss colour shift (BA-05 §4.4) carry the feel? | After the moodboard |
 
-Prototype 01 details:
+### 3.1 Prototype 01
 
-- **Engines:** the same scene built in CesiumJS and in MapLibre, measured
-  on the phone (frame rate, load time, memory, how far the camera can go
-  under the surface).
-- **Seafloor:** GEBCO 2026 grid, 15 arc-seconds. Public domain; credit
-  required (citation with DOI 10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa);
-  must not be used for navigation or safety at sea; must not imply GEBCO
-  endorsement. Full grid 7 GB uncompressed; the prototype uses the three
-  areas below, cut with the GEBCO download app.
-- **Water column:** Copernicus Marine Global Analysis and Forecast
-  (GLOBAL_ANALYSISFORECAST_PHY_001_024): 1/12°, 50 depth levels to
-  5,500 m, temperature, salinity and currents, daily, 10-day forecast,
-  two-year rolling window. Needs a free account, which the owner
-  creates. **The licence is not yet read**: the licence page did not load
-  on 2026-12-22. The help centre gives the credit "Generated using E.U.
-  Copernicus Marine Service Information" plus product DOIs, and defers
-  to the Licence Agreement §2.4. Read §2.4 before the first download;
-  stop if it blocks public tiles or images.
-- **Places:** Mid-Atlantic Ridge (Azores), Mariana Trench, Mediterranean
-  (Adriatic, Hellenic Trench, Gibraltar).
+**Go/no-go checks first** (about an hour per engine, before any data
+work). Each is unverified until run:
 
-## 3. Moodboard
+- MapLibre: terrain renders under globe projection; the camera can sit
+  below sea level, between the surface and a seafloor at −4,000 m; the
+  camera does not clamp to the terrain in a way that blocks this.
+- CesiumJS: runs with no Cesium ion token and no ion assets (self-hosted
+  terrain only); the camera can go below the surface (collision off,
+  translucent globe surface). Cesium ion's own terms are read only if ion
+  turns out to be needed.
+
+An engine that fails its checks drops out, and the owner is told.
+
+**Camera paths** (fixed, the same in both engines):
+
+1. Globe to the Mid-Atlantic Ridge rift valley near the Azores, down to
+   2,000 m along the ridge flank.
+2. Globe to the Challenger Deep, down to the floor, looking along the
+   trench axis.
+3. Globe to the Strait of Gibraltar sill, where Atlantic and
+   Mediterranean water meet in layers.
+
+**Seafloor:** GEBCO 2026 cuts of the three areas (download app), tiled
+per engine: quantized-mesh for CesiumJS, terrain-RGB or Terrarium for
+MapLibre. The tiling tool is chosen and asked for before use. Record
+tile count and MB per area and zoom. Vertical exaggeration tested at
+1×, 5× and 20×; record which makes ridges readable from the globe.
+Measured and interpolated cells (GEBCO TID grid) drawn differently.
+
+**Water:** Copernicus Marine physics cuts of the three areas, one day,
+all 50 levels (owner's Copernicus account; Licence Agreement §2.4 read
+before the first download, stop if it blocks public images). Three
+views, owner's choice:
+
+1. Depth slice: temperature at one depth with current particles, a
+   slider from surface to 5,500 m.
+2. Vertical curtain: temperature from surface to seafloor along a line
+   (for example across the ridge).
+3. True 3D volume: experimental; may fail on a phone, and that is a
+   valid result.
+
+Record MB per cut and compare with the estimate in BA-03 §1.2.
+
+**Thresholds** (set now, from BA-04 §10.2):
+
+| Measure | Pass |
+|---------|------|
+| First interactive globe | < 3 s on the throttled profile |
+| Frame rate during each camera path | median ≥ 30 fps, no frame over 100 ms |
+| Peak JS heap | < 300 MB |
+| Engine bundle, gzipped | Recorded against the §10.2 globe-module row (< 500 KB, critical 1 MB); over it means the owner re-baselines or the engine drops |
+| Depth slice and curtain | Run within the frame-rate threshold on the iPhone |
+| 3D volume | Recorded only; no pass needed |
+
+**Verdict:** the engine that passes every threshold on both devices; if
+both pass, the smaller bundle, unless the owner prefers the other after
+seeing both. If neither passes, report and stop.
+
+### 3.2 Prototype 02
+
+One day of OISST fetched by a job of a minimal `ocean` extension,
+stored with its evidence, served from one read route of the platform.
+Pass: the route returns the day's values for one region with the
+dataset, version and retrieval time attached. Copernicus is not part of
+02; it is not an MVP platform source yet (BA-04 §3.3, §14.1).
+
+### 3.3 Prototype 03
+
+After the moodboard. A scroll from surface to abyss with the BA-05
+registers shifting; judged by the owner on feel, with the reduced-motion
+version checked (BA-05 §10.4).
+
+## 4. Moodboard
 
 I gather 15 to 20 references: ocean data sites, 3D science sites, scroll
 stories and nature documentary titles. Each gets a screenshot and one
 line on what to take from it. The owner marks keep or drop. The kept set
 drives the look: tokens, type, motion and texture.
 
-## 4. Mock-up of V1
+## 5. Mock-up of V1
 
-A clickable HTML mock-up in `web/mockup/` of every surface (Globe, Pulse,
-Stories, Atlas, Science, Lab, Data) with real sample data, built on the
-tokens agreed after the moodboard. Before building it, we agree in this
-order: references, visual feel, UX approach, tokens. It becomes the
-reference for the real app.
+A clickable HTML mock-up in `web/mockup/` of every surface (Globe,
+Pulse, Stories, Atlas, Science, Lab, Data) with real sample data, built
+on the tokens agreed after the moodboard. Before building it, we agree
+in this order: references, visual feel, UX approach, tokens. It becomes
+the reference for the real app.
 
-## 5. Order
+## 6. Order
 
-1. In parallel: moodboard (owner reacts while I build), prototype 01,
-   prototype 02.
+1. In parallel: moodboard (the owner reacts while I build), prototype
+   01, prototype 02.
 2. After the moodboard: prototype 03, then tokens and the mock-up.
 3. At the end: detailed locations and 3D models in the mock-up.
+4. Then slice 1, in the engine prototype 01 picked.
