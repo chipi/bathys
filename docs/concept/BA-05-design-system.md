@@ -281,6 +281,10 @@ freshness stamp, anomaly scale).
 
 ### 5.3 3D models and textures
 
+> Owner decision, 2026-12-22: the base 3D is the seafloor and water
+> explorer; detailed models come later for chosen locations. The rules
+> below apply to both.
+
 Models follow the illustration principles: scientific accuracy with
 editorial warmth, internal light sources, depth in every
 composition. In addition:

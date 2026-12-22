@@ -1113,6 +1113,13 @@ freshness (retrieval time of its newest source).
 
 ## 19. 3D Models and Textures 🔶 PROPOSED
 
+> Owner decision, 2026-12-22: 3D in Bathys is first the seafloor and
+> water explorer: GEBCO terrain for the whole ocean, with temperature
+> and currents at depth, zoomable from the globe down into the sea.
+> Models of wrecks and chosen sites come later, as enrichment of chosen
+> locations; animal models are parked. See
+> `docs/wip/2026-12-22-prototype-plan.md`.
+
 Bathys is graphically intense by design (BA-01, BA-02 §9 "3D
 scenes"). This is where it departs from the orrery: the orrery builds
 its 3D craft from code (Orrery ADR-040: a code-built diagrammatic ISS
