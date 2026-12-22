@@ -247,6 +247,7 @@ def main():
 
 STOPS = [(-11000, (10, 26, 69)), (-8000, (22, 58, 124)), (-5000, (42, 107, 176)), (-3000, (47, 159, 191)), (-1000, (94, 207, 192)),
          (-100, (181, 232, 200)), (-5, (223, 240, 208)), (5, (216, 200, 142)), (150, (95, 143, 75)), (1500, (139, 122, 86)), (3000, (240, 240, 240))]
+LAND_HS = 0.0  # how much of the GEBCO hillshade is applied to the NASA land colour (0 = none; the topography version of the NASA image already has baked relief, a test at 0.8 added little)
 SUN_AZ, SUN_ALT, ZF = math.radians(315), math.radians(45), 2.0
 
 
@@ -255,8 +256,69 @@ def tint(h):
     return np.stack([np.interp(h, xs, [p[1][c] for p in STOPS]) for c in range(3)], -1)
 
 
+BMNG = RAW / "bmng"
+BM_TILES = {"A1": (0, 0), "B1": (0, 21600), "C1": (0, 43200), "D1": (0, 64800),
+            "A2": (21600, 0), "B2": (21600, 21600), "C2": (21600, 43200), "D2": (21600, 64800)}  # (row0, col0), 90x90 degrees each
+_B = {}
+
+
+def build_bmng():
+    """NASA Blue Marble Next Generation, topography, July 2004: 8 JPEGs (21600 px = 90 degrees each, 15 arc-seconds,
+    the same grid as GEBCO) -> uint8 RGB mosaic raw/bmng/pyr/f1.npy plus area-mean pyramid f2..f64."""
+    pyr = BMNG / "pyr"; pyr.mkdir(exist_ok=True)
+    full = pyr / "f1.npy"
+    if not full.exists():
+        Image.MAX_IMAGE_PIXELS = None
+        g = np.lib.format.open_memmap(pyr / "f1.tmp.npy", mode="w+", dtype="uint8", shape=(43200, 86400, 3))
+        for name, (r0, c0) in BM_TILES.items():
+            g[r0: r0 + 21600, c0: c0 + 21600] = np.asarray(Image.open(BMNG / f"world.topo.200407.{name}.jpg").convert("RGB"))
+            print("bmng mosaic", name, flush=True)
+        g.flush(); del g
+        (pyr / "f1.tmp.npy").rename(full)
+    prev = np.load(full, mmap_mode="r")
+    for f in FACTORS[1:]:
+        out = pyr / f"f{f}.npy"
+        if not out.exists():
+            h, w = prev.shape[0] // 2, prev.shape[1] // 2
+            m = np.lib.format.open_memmap(pyr / "tmp.npy", mode="w+", dtype="uint8", shape=(h, w, 3))
+            for r in range(0, h, 512):
+                blk = np.asarray(prev[r * 2: min(h, r + 512) * 2], dtype="float32")
+                m[r: r + blk.shape[0] // 2] = blk.reshape(blk.shape[0] // 2, 2, w, 2, 3).mean(axis=(1, 3)).round().astype("uint8")
+            m.flush(); del m
+            (pyr / "tmp.npy").rename(out); print("bmng pyramid", f, flush=True)
+        prev = np.load(out, mmap_mode="r")
+
+
+def sample_rgb(lon, lat, pix_deg):
+    f = 1
+    for c in FACTORS:
+        if CELL * c <= pix_deg:
+            f = c
+    if f not in _B:
+        _B[f] = np.load(BMNG / "pyr" / f"f{f}.npy", mmap_mode="r")
+    g = _B[f]; h, w = g.shape[:2]; step = CELL * f
+    ss = max(1, math.ceil(pix_deg / (CELL * f) / 1.5)) if f == FACTORS[-1] else 1
+    acc = np.zeros(lon.shape + (3,), "float64")
+    for i in range(ss):
+        for j in range(ss):
+            o = ((i + 0.5) / ss - 0.5) * pix_deg, ((j + 0.5) / ss - 0.5) * pix_deg
+            fx = ((lon + o[0] + 180) / step - 0.5) % w
+            fy = np.clip((90 - (lat + o[1])) / step - 0.5, 0, h - 1.001)
+            x0 = fx.astype(int); y0 = fy.astype(int); tx = (fx - x0)[..., None]; ty = (fy - y0)[..., None]; x1 = (x0 + 1) % w
+            lo = y0.min(); hi = y0.max() + 2
+            blk = np.asarray(g[lo:hi], dtype="float32"); y0r = y0 - lo
+            acc += (blk[y0r, x0] * (1 - tx) * (1 - ty) + blk[y0r, x1] * tx * (1 - ty) + blk[y0r + 1, x0] * (1 - tx) * ty + blk[y0r + 1, x1] * tx * ty)
+    return acc / (ss * ss)
+
+
+def land_alpha(h):
+    """land = GEBCO elevation above 0 m (same 15 arc-second grid as the imagery); a 3x3 box blur gives a 1 pixel feather."""
+    m = (h > 0).astype("float32"); p = np.pad(m, 1, mode="edge")
+    return sum(p[i: i + m.shape[0], j: j + m.shape[1]] for i in range(3) for j in range(3)) / 9.0
+
+
 def img_tile(job):
-    """256 px hypsometric tint + hillshade tile, geographic scheme (2x1 tiles at level 0, y from north)."""
+    """256 px tile, geographic scheme: ocean = depth tint + hillshade from GEBCO; land = BMNG colour, feathered at the coast."""
     L, x, y = job
     p = OUT / "img" / str(L) / str(x) / f"{y}.webp"
     span = 180 / 2 ** L; pix = span / 256
@@ -268,15 +330,49 @@ def img_tile(job):
     dx = dy * np.maximum(np.cos(np.radians(LAT[1:-1, 1:-1])), 0.05)
     dzdx = (h[1:-1, 2:] - h[1:-1, :-2]) / (2 * dx)
     dzdy = (h[:-2, 1:-1] - h[2:, 1:-1]) / (2 * dy)
-    nx, ny, nz = -ZF * dzdx, -ZF * dzdy, np.ones_like(dzdx)
+    nx, ny = -ZF * dzdx, -ZF * dzdy
     n = np.sqrt(nx * nx + ny * ny + 1)
     lx, ly, lz = math.cos(SUN_ALT) * math.sin(SUN_AZ), math.cos(SUN_ALT) * math.cos(SUN_AZ), math.sin(SUN_ALT)
     hs = (nx * lx + ny * ly + lz) / n
     shade = np.clip(0.35 + 0.65 * hs / lz, 0.25, 1.5)[..., None]
-    rgb = np.clip(tint(h[1:-1, 1:-1]) * shade, 0, 255).astype("uint8")
+    ocean = tint(np.minimum(h[1:-1, 1:-1], -5.0)) * shade
+    a = land_alpha(h)[1:-1, 1:-1][..., None]
+    if a.max() > 0:
+        land = sample_rgb(LON[1:-1, 1:-1], LAT[1:-1, 1:-1], pix) * (1 + LAND_HS * (shade - 1))
+        out = ocean * (1 - a) + land * a
+    else:
+        out = ocean
+    rgb = np.clip(out, 0, 255).astype("uint8")
     p.parent.mkdir(parents=True, exist_ok=True)
     Image.fromarray(rgb, "RGB").save(p, "WEBP", quality=82, method=4)
     return L, p.stat().st_size
+
+
+def land_tile(job):
+    """Web-mercator 256 px RGBA land-only tile for MapLibre (alpha = land mask); ocean-only tiles are not written."""
+    z, x, y = job
+    n = 2 ** z
+    px = (np.arange(256) + 0.5) / 256
+    lon = (x + px) / n * 360 - 180
+    lat = np.array([merc_lat((y + q) / n) for q in px])
+    LON, LAT = np.meshgrid(lon, lat)
+    pix = 360 / (256 * n)
+    h = sample(LON, LAT, pix)
+    a = land_alpha(h)
+    if a.max() <= 0:
+        return z, 0
+    rgba = np.concatenate([np.clip(sample_rgb(LON, LAT, pix), 0, 255), a[..., None] * 255], -1).astype("uint8")
+    p = OUT / "land" / str(z) / str(x) / f"{y}.webp"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(rgba, "RGBA").save(p, "WEBP", quality=85, method=4)
+    return z, p.stat().st_size
+
+
+def land_jobs(zmax):
+    for z in range(0, zmax + 1):
+        for x in range(2 ** z):
+            for y in range(2 ** z):
+                yield z, x, y
 
 
 def img_jobs(gmax, dmax):
@@ -326,9 +422,13 @@ def stage(name, fn, jobs):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "imagery":
+    if len(sys.argv) > 1 and sys.argv[1] == "bmng":
+        build_bmng()
+    elif len(sys.argv) > 1 and sys.argv[1] == "imagery":
         g, d = int(sys.argv[2]), int(sys.argv[3])
         stage("img", img_tile, img_jobs(g, d))
+    elif len(sys.argv) > 1 and sys.argv[1] == "land":
+        stage("land", land_tile, land_jobs(int(sys.argv[2])))
     elif len(sys.argv) > 1 and sys.argv[1] == "geo":
         stage("geo_global", geo_tile_rounded, geo_global_jobs(int(sys.argv[2]), int(sys.argv[3])))
     else:

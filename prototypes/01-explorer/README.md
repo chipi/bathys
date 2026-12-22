@@ -140,6 +140,25 @@ Fix: `data/prepare.py imagery 8 9` pre-renders 256 px hypsometric-tint plus hill
 
 New data about 1.1 GB (`du` reports more for the imagery, 865 MB, because of file-system blocks for about 175,000 small files). Under the 3 GB line. Level 9 global imagery was not generated (about 4x level 8). Seam: where an area's level-9 imagery meets the global level-8 imagery there is a visible edge in the Mariana view (lower left of `fix-cesium-mariana1170km-after2.png`).
 
+## Land from NASA Blue Marble (replaces the green/brown height tint)
+
+**Source and terms.** NASA Blue Marble: Next Generation, topography version, **July 2004** (chosen: northern summer, little snow cover in the temperate north; it is one of twelve 2004 months), 500 m per pixel, from `science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/`. Eight 21,600 px JPEGs, 354 MB, in `data/raw/bmng/` (gitignored); with its mosaic and pyramid the folder is 15 GB. Terms read on 2026-12-22: the NASA page says "Anyone using or republishing Blue Marble: Next Generation please credit "NASA Earth Observatory."" and NASA's media guidelines say its imagery is generally not subject to copyright in the United States, with NASA acknowledged as the source and no implied endorsement. Nothing there forbids this use. Credit on screen in both apps: "Land: NASA Earth Observatory, Blue Marble: Next Generation (July 2004)."
+
+**Compositing** (`data/prepare.py bmng`, `imagery 8 9`, `land 8`): land = GEBCO elevation above 0 m (GEBCO and Blue Marble are both 15 arc-second grids, so no coast mask beyond GEBCO's own was needed); the mask gets a 3x3 box blur, about one pixel of feather. Land takes the Blue Marble colour; ocean keeps the depth tint plus hillshade. The topography version already carries baked relief, so no GEBCO hillshade is added on land (`LAND_HS = 0`; a test at 0.8 changed little). The same code makes every Cesium level.
+
+- Cesium: `data/tiles/img/{z}/{x}/{y}.webp`, global 0-8, areas to 9. Bytes per level (MB): 0.03, 0.07, 0.24, 0.79, 2.73, 9.63, 33.68, 114.63, 310.67 (level 8), 1.29 (level 9, areas only); `du` 864 MB.
+- MapLibre: land-only RGBA web-mercator tiles `data/tiles/land/{z}/{x}/{y}.webp`, z0-8, tiles with no land are not written: 42,241 files, about 158 MB of data (`du` 253 MB), as a raster layer between the ocean colour-relief and the hillshade. The ocean colour-relief now fades out above sea level.
+- Level 9 seam fixed: the area layers had `minimumLevel` 9, and Cesium stretches a layer's first level over all coarser views, which made the sharp rectangle. The area layers now start at level 0.
+- A bug found on the way: the translucent sea sphere tinted the land grey from far away (z-fighting with the coarse terrain); it is now hidden above 2,500 km.
+
+**How the land looks** (screenshots `fix-*-land-before.png`, `-land-after.png`, DPR 3):
+- 1,170 km (Mariana) and whole Earth: good; the globe reads as a satellite picture. Tropical islands come out very dark green.
+- 100 km (Gibraltar): good, both coasts and mountains read as real land.
+- 50 km (Azores): soft but acceptable; the island is a smooth dark green blob with little relief.
+- 20 km (`fix-cesium-azores20km-land-after.png`): breaks down; at DPR 3 one 500 m source pixel covers more than 30 screen pixels, so the island is a blur with no detail. Below about 50 km altitude the land is soft, below about 20 km it has no usable detail.
+- Seams and edges: in MapLibre there are dark halos at coasts (the hillshade layer shades the coastline over land) and faint tile-edge steps in the land colour. Shallow water is still pale next to the new land, as before.
+- Coastal pixels at coarse zoom mix dark ocean colour into the land colour (the pyramid averages whole pixels).
+
 ## Known limits of the data
 
 - Global layer: mercator z0-6 and geographic levels 0-6 cover the whole
@@ -223,6 +242,7 @@ is scaled by the same factor so it keeps its place against the floor.
   small basket per area. This is the endpoint the web app itself calls, not a
   documented API; it can change.
 - Water: Generated using E.U. Copernicus Marine Service Information; DOI 10.48670/moi-00016 (on screen in both apps next to the GEBCO credit). Credentials stay in `~/.copernicusmarine`, not in this folder.
+- Land imagery: NASA Earth Observatory, Blue Marble: Next Generation, July 2004 (credit wording as requested by NASA). Not redistributed; tiles are derived, gitignored and loaded at runtime.
 - Engines: CesiumJS (Apache-2.0), MapLibre GL JS (BSD-3-Clause), Vite, puppeteer-core
   (harness only).
 
