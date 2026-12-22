@@ -267,7 +267,7 @@ chart rests on.
 contract (ontology v3, "The evidence contract") requires `item_id`,
 `document_ref`, `variant` and a character range on every span, and the
 ontology declares no observation node. The `ocean` extension therefore stores these
-records in its own tables through `corpus_migrations` (ADR-174), and
+records in its own tables through `Extension.database` (a `DbModule` with its own Alembic history, ADR-172; proven by prototype 02), and
 this schema is a PROPOSED design, not a platform contract (BA-04
 §13.4, "extension first"). Once it has run, an ocean-neutral platform
 ADR proposes an `Observation` kind and evidence by dataset, variable,

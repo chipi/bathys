@@ -1,0 +1,46 @@
+"""Bathys prototype 02: a minimal ``ocean`` platform extension (ADR-168)."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Sequence
+
+from podcast_scraper.extensions import CliCommand, DbModule, Extension, RouterMount
+
+
+def _routers() -> Sequence[RouterMount]:
+    from .routes import router
+
+    return [RouterMount(router=router, plane="app")]
+
+
+def _database() -> DbModule:
+    from .tables import metadata
+
+    return DbModule(
+        name="ocean",
+        scripts=Path(__file__).parent / "db",
+        metadata=metadata,
+        planes=("player",),
+    )
+
+
+def _job_kinds() -> dict:
+    from . import jobs
+
+    return {jobs.JOB_KIND: jobs.run_daily}
+
+
+def _cli() -> dict:
+    from . import jobs
+
+    return {"oisst-fetch": CliCommand(parse=jobs.parse, run=jobs.run_cli)}
+
+
+EXTENSION = Extension(
+    name="ocean",
+    routers=_routers,
+    database=_database(),
+    job_kinds=_job_kinds(),
+    cli_commands=_cli(),
+)
