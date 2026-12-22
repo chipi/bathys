@@ -3,6 +3,10 @@
 > WIP · 2026-12-22 · Draft. To be re-aligned with the operator at
 > step 4 (what to build next, what to test, which prototypes) before
 > any code. Layout updated to scope v0.4.
+> **Updated 2026-12-22:** slice 1 follows the prototypes
+> (`docs/wip/2026-12-22-prototype-plan.md`). Its globe is built in
+> the engine prototype 01 picks (BA-04 OQ-11), not necessarily
+> Three.js; prototype 02 proves the data side on OISST first.
 > Builds on: refocus brief §13 and §17, BA-04 §13–§14, BA-03 §1.3,
 > BA-05 §8, BA-06 §3.5. The four open choices were decided by survey
 > on 2026-12-22 (regions, OceanCanvas code, licence, and Coral Reef

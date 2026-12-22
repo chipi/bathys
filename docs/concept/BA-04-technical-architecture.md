@@ -104,7 +104,8 @@ benefit for a prerendered site).
 
 | Technology | Purpose | Mark |
 |-----------|--------|------|
-| **Three.js** (Orrery pin 0.185.1) | Globe, depth-zone cross-sections. Svelte owns the shell, Three.js owns the canvas (Orrery ADR-012). | ✅ LOCKED |
+| **Globe and explorer engine**: CesiumJS or MapLibre GL JS | The globe and the seafloor and water explorer. Prototype 01 decides (OQ-11). Svelte owns the shell, the engine owns the canvas (Orrery ADR-012). | 🔶 PROPOSED |
+| **Three.js** (Orrery pin 0.185.1) | Was LOCKED for the globe; unlocked (owner, 2026-12-22) in favour of an engine built for terrain. Candidate for smaller scenes (depth-zone cross-sections, the dive transition, later models). | 🔶 PROPOSED |
 | **Custom GLSL shaders** | Current particle system, depth gradient, bioluminescence | ✅ LOCKED |
 | **MapLibre GL JS + deck.gl** | Analytical maps with a time scrubber, as in the OceanCanvas gallery (OceanCanvas ADR-009) | 🔶 PROPOSED |
 | **D3.js** | Custom scientific charts | 🔶 PROPOSED |
@@ -116,11 +117,11 @@ the Pulse surface is decided in the prototype. D3 is carried from
 v0.2; OceanCanvas also has an ADR for Observable Plot (its
 ADR-010), which is the alternative to weigh.
 
-Whether one engine serves both the globe and the analytical maps is
-open (OQ-11).
+Which engine renders the globe and the explorer is open (OQ-11).
 
-Real 3D models and textures (vessels, habitats, animals, seafloor
-sites, the descent) go through the asset pipeline in §19.
+The seafloor and water explorer is built from data tiles (§19A).
+Real 3D models (wrecks and chosen sites later; vessels, habitats and
+animals after) go through the asset pipeline in §19.1 to §19.5.
 
 ### 2.3 Build and tooling ✅ LOCKED
 
@@ -148,15 +149,21 @@ state SSR-safe under static prerender). The state shapes of v0.2
 
 ## 3. Globe Architecture
 
-### 3.1 Globe engine ✅ LOCKED
+### 3.1 Globe engine 🔶 PROPOSED
 
-Three.js sphere geometry with a bathymetric texture. Orbit controls
+> Unlocked (owner, 2026-12-22): the globe is also the way into the
+> seafloor and water explorer (§19A), so the engine must stream
+> terrain and let the camera go below the sea surface. Prototype 01
+> compares CesiumJS and MapLibre GL JS (OQ-11). The tree below
+> describes the layers, whichever engine renders them.
+
+A globe with GEBCO terrain and a bathymetric texture. Orbit controls
 for drag, zoom, tilt. Auto-rotation on load, stops on first
 interaction. The globe module is lazy-loaded (§7.3).
 
 ```
 GlobeScene
-  ├── EarthSphere (Three.js SphereGeometry)
+  ├── EarthSphere (engine per OQ-11)
   │     ├── BathymetricLayer (GEBCO tiles cut by the pipeline, served from Bathys)
   │     ├── AtmosphereShader (custom GLSL)
   │     └── DepthGradientMaterial (custom GLSL)
@@ -468,7 +475,7 @@ interface UIState {
 | Current particle system | GPU-side, configurable particle count, reduced on mobile |
 | ~15,000 MPA polygons | Pre-simplified, pre-tiled, loaded by viewport only |
 | Species images | WebP with JPEG fallback, responsive sizes, lazy loading |
-| Three.js bundle | Dynamic import — globe loaded only on routes that show it |
+| Globe engine bundle | Dynamic import: the engine loads only on routes that show the globe or the explorer |
 | Charts | Canvas-based for large datasets, SVG for small |
 | Platform calls | Never block first paint; each panel shows prerendered content first and fills from the API |
 | Platform unavailable | Prerendered surfaces still work; live panels show a stated "data unavailable" state |
@@ -531,7 +538,7 @@ build (Orrery ADR-047, `scripts/license-allowlist.ts`).
 
 ### 10.1 Browser support matrix ✅ LOCKED
 
-Bathys requires WebGL 2.0. Binding requirement for Three.js globe.
+Bathys requires WebGL 2.0, for the globe and the explorer.
 
 | Browser | Minimum version |
 |---------|----------------|
@@ -561,6 +568,10 @@ Mobile is the primary performance target. Desktop is secondary.
 | Decompression calculation | < 100ms per update | < 100ms | 500ms |
 
 Target device: mid-range Android (Samsung Galaxy A54-class) and iPhone SE 3rd gen. Mobile Lighthouse score is the gating CI metric.
+
+The globe module row was set for Three.js. Prototype 01 records each
+candidate engine's gzipped bundle; if the winning engine cannot meet
+it, the owner re-baselines this row; it is not silently exceeded.
 
 These numbers were set for the React build and have not been
 measured on a SvelteKit build; the first scaffold re-baselines
@@ -592,7 +603,7 @@ Open as of 2026-12-22. Nothing here is locked.
 | OQ-08 | Region time series in Postgres, or ClickHouse or a lake query engine later (§13.4). | A benchmark against the trigger set in the same ADR |
 | OQ-09 | Which storm-track feed for the MVP (§14.1). The incident-source half of this question was removed in v0.4; see OQ-27. | BA-03 source review, rights read first |
 | OQ-10 | **Closed for slice 1:** OISST's `anom` variable, against the 1971–2000 OI.v2 SST climatology (ERDDAP `ncdcOisst21Agg_LonPM180` metadata, read 2026-12-22). Still open for later sources: whether another baseline (e.g. 1991–2020) is offered alongside. | Later observation ADR |
-| OQ-11 | One globe engine or two: Three.js and MapLibre with deck.gl (§3.4). | Prototype |
+| OQ-11 | Which engine renders the globe and the seafloor and water explorer: CesiumJS or MapLibre GL JS (Three.js unlocked (owner, 2026-12-22)). MapLibre with deck.gl for 2D analytical maps stays a separate question (§3.4). | Prototype 01 (`docs/wip/2026-12-22-prototype-plan.md`) |
 | OQ-12 | ~~Which ocean podcasts and news sources enter the corpus~~ Removed in v0.4: no news, no podcasts, no text corpus. | — |
 | OQ-13 | Whether the Lab's decompression work waits for Abyss's engine validation (§5). | Operator, after the validation status is known |
 | OQ-14 | How species, vessels and expeditions map onto platform kinds: subtypes of `Topic`, or new kinds (§13.4). | The platform ADR for Observation and Place |
@@ -603,6 +614,7 @@ Open as of 2026-12-22. Nothing here is locked.
 | OQ-19 | Whether the code is published: decided 2026-12-22, `chipi/bathys` is to be made public (private until the switch); there is no `bathys-integration` repo. Open before the switch: the research notes that name private repo internals (`docs/research/`). Open: the text of CONTENT-LICENSE.md (§10.3). | Operator |
 | OQ-20 | The format and cadence of dataset releases (§16.3). | After the first source with `redistribution: yes` exists |
 | OQ-21 to OQ-24 | 3D asset questions (§19.5). | Prototype |
+| OQ-33 | Terrain tile format and pipeline, follows OQ-11 (§19.5). | Prototype 01 |
 | OQ-25 | ~~The language set~~ Closed 2026-12-22: English until stable, then the orrery's 14 locales (§12.1). | — |
 | OQ-26 | Storage for OISST calculated (§14.3.1): ~35–50 GB for the full record, ~1 GB/year; slice 1 backfills 365 days. Open: the other sources' rows. No target server yet: the environment is sized after the solution and requirements exist (operator, 2026-12-22). | Each source's slice; sizing after requirements |
 | OQ-27 | Incidents (spills, pollution, closures) from an ocean-specific structured source: open. No source is chosen and none is planned (scope note, 2026-12-22). | Operator, later |
@@ -718,10 +730,11 @@ tiers.
 
 | Repo | Holds |
 |------|-------|
-| `chipi/bathys` (public) | Concept documents and ADRs (`docs/`), the platform extension (`ocean/`, a Python package registered as a platform extension), the SvelteKit web app (`web/`), and `stack/`: a lock file pinning the platform commit, the compose stack and the stack tests |
+| `chipi/bathys` (public) | Concept documents and ADRs (`docs/`), the platform extension (`ocean/`, a Python package registered as a platform extension), the SvelteKit web app (`web/`, with the clickable mock-up in `web/mockup/`), `stack/` (a lock file pinning the platform commit, the compose stack and the stack tests), and `prototypes/` (throwaway prototypes kept as evidence for decisions, (owner, 2026-12-22)) |
 | `chipi/infra` (private, existing) | Deployment configuration. The only private part |
 
-The folder names `ocean/`, `web/` and `stack/` are 🔶 PROPOSED.
+The folder names `ocean/`, `web/`, `stack/`, `prototypes/` and
+`web/mockup/` are 🔶 PROPOSED.
 Bathys depends on the public platform only. There is no
 `bathys-integration` repo and no `bathys-ocean` repo. The `stack/`
 pattern (a lock file, the compose stack, stack tests, no product
@@ -1117,8 +1130,9 @@ freshness (retrieval time of its newest source).
 > water explorer: GEBCO terrain for the whole ocean, with temperature
 > and currents at depth, zoomable from the globe down into the sea.
 > Models of wrecks and chosen sites come later, as enrichment of chosen
-> locations; animal models are parked. See
-> `docs/wip/2026-12-22-prototype-plan.md`.
+> locations; animal models after those, not in the first mock-up.
+> See `docs/wip/2026-12-22-prototype-plan.md`. §19A covers the
+> explorer; §19.1 to §19.5 cover the models (later).
 
 Bathys is graphically intense by design (BA-01, BA-02 §9 "3D
 scenes"). This is where it departs from the orrery: the orrery builds
@@ -1127,6 +1141,18 @@ from Three.js primitives, "no Node-side GLTF export", with NASA GLB
 references kept for a later swap) and delivers raster assets as WebP
 (Orrery ADR-079). Bathys needs real models, so it needs a pipeline
 the orrery does not have.
+
+### 19A Seafloor and water explorer 🔶 PROPOSED
+
+| Part | Proposal | Decided by |
+|------|----------|------------|
+| Engine | CesiumJS or MapLibre GL JS (OQ-11) | Prototype 01 |
+| Seafloor | GEBCO grid (BA-03 §1.1), cut into terrain tiles by a platform job and served from Bathys's origin | — |
+| Terrain tile format | Quantized-mesh (CesiumJS) or terrain-RGB/Terrarium (MapLibre); follows the engine (OQ-33) | Prototype 01 |
+| Measured vs estimated | GEBCO's TID grid marks cells as measured or interpolated; the explorer shows the difference | Prototype 01, BA-05 §5.3 |
+| Vertical exaggeration | Needed: a 4 km ridge is invisible at true scale on the globe. Tested at 1×, 5× and 20×; the factor in use is always shown | Prototype 01, BA-05 §5.3 |
+| Water column | Copernicus Marine physics (BA-03 §1.2): temperature, salinity, currents on 50 levels. Shown three ways in the prototype: a depth slice with a slider and current particles; a vertical curtain (cross-section) along a line; a true 3D volume as an experiment (owner, 2026-12-22) | Prototype 01 |
+| Budgets | Tile MB per view, water-cut MB per place, engine bundle (§10.2): measured in prototype 01, then proposed here | Prototype 01 |
 
 ### 19.1 Formats
 
@@ -1183,6 +1209,9 @@ approval when the pipeline is built.
 - OQ-23: Whether Gaussian splats are rendered in the browser, or
   reconstructions are delivered as meshes only.
 - OQ-24: Budget for commissioned or hand-built models.
+- OQ-33: Terrain tile format and pipeline (quantized-mesh or
+  terrain-RGB), follows OQ-11. The tiling tool is a new dependency
+  and needs approval.
 
 ---
 

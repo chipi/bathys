@@ -65,15 +65,15 @@ v0.2 fields; added fields follow §0.1.
 
 | Field | Detail |
 |-------|--------|
-| **What it provides** | Global bathymetric grid — the seafloor elevation model underlying the entire 3D globe |
-| **Resolution** | 15 arc-second grid (~500m at the equator), 2023 release |
-| **Access** | Fetched by the pipeline (GEBCO grid or its WMS/WMTS service, which avoids a 15 GB download), cut into tiles and served from Bathys's own origin; the browser never calls GEBCO. OceanCanvas processes a regional NetCDF extract (450m) as static context. |
-| **License** | v0.2 note: open, free with attribution. To verify. |
-| **Characteristics** | Updated periodically. North Atlantic and Mediterranean are high resolution. South Pacific largely estimated from satellite altimetry. Uncertainty worth showing honestly in the UI. |
+| **What it provides** | Global bathymetric grid: the seafloor of the 3D seafloor and water explorer (BA-04 §19), from the globe down to the seabed |
+| **Resolution** | 15 arc-second grid (~460 m at the equator). Current release: GEBCO_2026 Grid (gebco.net gridded bathymetry page, read 2026-12-22), netCDF or GeoTIFF, 4 GB zipped, 7 GB uncompressed; also as eight 90° × 90° tiles or a user-defined area from the GEBCO download app. A Type Identifier (TID) grid (94 MB zipped) records per cell whether depth is measured or interpolated. |
+| **Access** | Fetched by the pipeline (the grid as netCDF or GeoTIFF, 7 GB, or an area cut from the GEBCO download app; GEBCO's WMS returns images only, not heights), cut into terrain tiles and served from Bathys's own origin; the browser never calls GEBCO. OceanCanvas processes a regional NetCDF extract (450m) as static context. |
+| **License** | Verified 2026-12-22 (gebco.net terms of use): public domain, free of charge; may be copied, published, adapted and commercially exploited, including inside other products. Conditions: acknowledge the source (citation with the release DOI; GEBCO_2026: doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa); do not imply GEBCO, IHO or IOC endorsement; do not misrepresent the grid; **not to be used for navigation or safety at sea**; provided as is. Map tiles and terrain meshes are not named, but adapted products are allowed. |
+| **Characteristics** | Annual release. Grid spacing is not measured resolution: 28.7% of the seafloor is directly measured (Seabed 2030, April 2026; Appendix A); the rest is interpolated or estimated from satellite altimetry. The TID grid lets the UI show which terrain is measured and which is estimated. |
 | **Ingest mode** | Build-time (tiles or static raster). Platform job only for the annual refresh. |
 | **Cadence** | Static; annual release |
-| **Status** | Live in OceanCanvas |
-| **Redistribution** | To verify |
+| **Status** | Live in OceanCanvas (regional extract); global terrain tiles are new |
+| **Redistribution** | Yes, with the citation and the no-navigation notice (terms above) |
 | **Object types produced** | None as Observation series (static layer). Depth values attach to Place objects. |
 | **Bathys surfaces** | Globe, Atlas (depth profiles), Science (Ocean Geology), Lab (site depth profiles) |
 
@@ -81,15 +81,17 @@ v0.2 fields; added fields follow §0.1.
 
 | Field | Detail |
 |-------|--------|
-| **What it provides** | Ocean currents, sea surface temperature, salinity, chlorophyll. Multiple products at different resolutions. |
-| **Access** | v0.2: WMS tile endpoints (browser-callable). Copernicus Marine data services are the candidate platform feed. |
-| **License** | v0.2 note: Copernicus open licence, free with registration, attribution required. To verify. |
-| **Ingest mode** | Platform job (needs a registered account). v0.2's browser tile calls are dropped (BA-04 §4.1). |
-| **Cadence** | To verify, per product |
+| **What it provides** | The water column: temperature, salinity and currents at depth, for the 3D explorer (owner decision 2026-12-22). Also sea level, mixed-layer depth, sea ice; other products cover chlorophyll. |
+| **Product chosen** | Global Ocean Physics Analysis and Forecast, `GLOBAL_ANALYSISFORECAST_PHY_001_024` (checked 2026-12-22): 1/12° (~9 km) grid, 50 depth levels from the surface to 5,500 m; potential temperature, salinity, eastward and northward currents; updated daily at 12:00 UTC with a 10-day forecast (product page, read 2026-12-22). The page is inconsistent on history: its overview says "a two full year's time series sliding window", its temporal extent says 1 Nov 2020 to 1 Jan 2027. To check in the data itself. Older years come from a separate reanalysis product (not yet checked). |
+| **Alternative considered** | HYCOM ESPC-D-V02 (US Navy, 1/12°, from 2024-08-10, OPeNDAP/THREDDS, public release, no account; hycom.org/dataserver, read 2026-12-22). Not chosen: labelled a "demonstration product" with no guarantee of availability. |
+| **Access** | The Copernicus Marine data services (the official toolbox or its subsetting API), from a platform job with a registered account. Only the cut needed (area, depths, variables, day) is fetched. Estimate, to measure: the global field is 4320 × 2041 cells × 50 levels × 4 variables in float32, about 7 GB a day uncompressed; a 10° × 10° cut is about 12 MB a day, the Mediterranean about 70 MB. v0.2's browser WMS calls are dropped (BA-04 §4.1). |
+| **License** | Free account required (the owner creates it). **The Licence Agreement is not yet read**: its page did not load on 2026-12-22. The help centre gives the credit for derived work as "Generated using E.U. Copernicus Marine Service Information" plus the product DOIs, the source line for redistributed data as "Source: European Union, Copernicus Marine Service Information or Data (year), ©Mercator Ocean", and defers to the Licence Agreement §2.4. Read §2.4 before the first download; stop if it blocks public images or tiles. |
+| **Ingest mode** | Platform job (needs a registered account) |
+| **Cadence** | Daily, with a 10-day forecast |
 | **Status** | New (not in OceanCanvas) |
-| **Redistribution** | To verify |
+| **Redistribution** | To verify (Licence Agreement §2.4) |
 | **Object types produced** | Observation |
-| **Bathys surfaces** | Globe (currents, temperature), Pulse, Science (Ocean Physics, Climate) |
+| **Bathys surfaces** | Globe (including the seafloor and water explorer: temperature and currents at depth), Pulse, Science (Ocean Physics, Climate) |
 
 ### 1.3 NOAA OISST
 
@@ -862,7 +864,7 @@ releases unless a licence is read and allows it.
 
 | Field | Detail |
 |-------|--------|
-| **What it provides** | Real 3D models of vessels, submersibles, habitats and animals; seafloor terrain for featured sites; photogrammetric reconstructions of wrecks and reefs (BA-02 §9 "3D scenes", BA-04 §19) |
+| **What it provides** | Later enrichment of chosen locations (owner decision 2026-12-22): wrecks, detailed site models the owner points to, higher-resolution terrain for featured sites, photogrammetric reconstructions. Vessel, submersible and habitat models follow; animal models after sites and wrecks, not in the first mock-up. The base 3D is GEBCO terrain plus Copernicus water (§1.1, §1.2). |
 | **Sources** | Built for Bathys from drawings, plans and photographs; owner photogrammetry processed with the owner's Recce engine (Step 0); institutional open 3D collections; openly licensed community models; high-resolution bathymetric surveys for terrain |
 | **Ingest mode** | Build-time (asset pipeline in the web repo); terrain tiles may come from the platform pipeline |
 | **Cadence** | Static per model; terrain refreshed when a better survey exists |
@@ -950,8 +952,8 @@ one is: NOAA Coral Reef Watch (§1.11).
 
 From v0.2, updated:
 
-1. **CMEMS WMS vs raw NetCDF.** v0.2 chose WMS in the browser. With a platform job the question is whether to ingest raw products or keep tiles; revisit with the first Copernicus Marine product.
-2. **GEBCO refresh.** Annual. Acceptable; the seafloor does not change.
+1. **Copernicus water column: what to keep.** The daily 3D field (50 levels, 1/12°) is fetched as cuts by a platform job. Open: which depths, areas and days are stored, which are rendered to tiles, and what a forecast frame looks like. Prototype 01 measures it (`docs/wip/2026-12-22-prototype-plan.md`). The Licence Agreement §2.4 is read first.
+2. **GEBCO refresh and terrain tiles.** Annual release. Open: the tile format (quantized-mesh for CesiumJS, terrain-RGB for MapLibre) follows the engine choice in prototype 01.
 3. **WDPA bulk vs API.** Monthly bulk download preferred, now loaded by a platform job instead of at build time.
 4. **Image CDN.** Cloudflare. Pipeline required, same approach as orrery.
 5. **Cousteau Society licensing.** Must resolve before the Cousteau collection is assembled.
@@ -982,7 +984,8 @@ From the refocus brief §10 (data questions):
 - Lindholm, P. & Lundgren, C.E.G. (2009). *Journal of Applied Physiology*, 106(1), 284–292. doi:10.1152/japplphysiol.90991.2008
 
 ### Ocean Science
-- GEBCO Compilation Group (2023). *GEBCO 2023 Grid*. doi:10.5285/f98b053b-0cbc-6c23-e053-6c86abc0af7b
+- GEBCO Compilation Group (2026). *GEBCO 2026 Grid*. doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa (current release; the terrain source)
+- GEBCO Compilation Group (2023). *GEBCO 2023 Grid*. doi:10.5285/f98b053b-0cbc-6c23-e053-6c86abc0af7b (cited in v0.2)
 - Costello, M.J. et al. (2010). *PLoS ONE*, 5(8), e12110
 - Hoegh-Guldberg, O. et al. (2007). *Science*, 318(5857), 1737–1742
 

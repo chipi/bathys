@@ -282,8 +282,22 @@ freshness stamp, anomaly scale).
 ### 5.3 3D models and textures
 
 > Owner decision, 2026-12-22: the base 3D is the seafloor and water
-> explorer; detailed models come later for chosen locations. The rules
-> below apply to both.
+> explorer; detailed models come later for chosen locations.
+
+Rules for the explorer:
+
+- **Exaggeration is shown.** Relief needs vertical exaggeration to be
+  readable; the factor in use (for example "Relief ×5") is always in
+  the HUD, and 1× is one tap away.
+- **Estimated seafloor looks estimated.** Cells GEBCO marks as
+  interpolated or satellite-derived are drawn visibly different from
+  measured ones (prototype 01 tests how), with a legend.
+- **Depth is always readable.** A depth scale and the camera's depth
+  stay on screen below the surface.
+- **Water data keeps its colour scale.** Temperature at depth uses the
+  same scales as the 2D maps, with the depth and date named.
+
+Rules for models (later):
 
 Models follow the illustration principles: scientific accuracy with
 editorial warmth, internal light sources, depth in every
@@ -328,7 +342,11 @@ depth-sensitive surfaces. Monospaced, small, informational only.
 
 ### 6.2 Globe
 
-Full-viewport Three.js globe, no chrome on initial load. Compact
+Full-viewport globe, no chrome on initial load (engine per BA-04
+OQ-11). Zooming in past the coast takes the camera below the sea
+surface into the seafloor and water explorer (BA-04 §19A): the depth
+scale and the relief factor appear, and the water layers gain a depth
+slider. Compact
 layer toggle panel bottom-left listing the globe layers of BA-04
 §3.1 (the single list): Temperature, Anomaly, Heatwaves,
 Bleaching Alerts, Events, Argo, MPAs, Biodiversity, Currents, Chlorophyll,
