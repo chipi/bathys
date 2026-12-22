@@ -1,32 +1,70 @@
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
-import { PATHS } from './paths.js';
+import { PATHS, EARTH } from './paths.js';
 
 maplibregl.setWorkerUrl(workerUrl);
 const manifest = await (await fetch('/tiles/manifest.json')).json();
-const NODATA = manifest.nodata_m;
-const areas = Object.values(manifest.areas).map((a) => a.bounds);
 
-// Terrarium flat tile (NODATA_M) for tiles outside the three cuts, so the server sees no 404 storm.
-const flatBlob = await (async () => {
-  const c = new OffscreenCanvas(256, 256), g = c.getContext('2d'), v = NODATA + 32768;
-  g.fillStyle = `rgb(${Math.floor(v / 256)},${Math.floor(v % 256)},0)`; g.fillRect(0, 0, 256, 256);
-  return c.convertToBlob({ type: 'image/png' });
-})();
-const flatBuf = await flatBlob.arrayBuffer();
+const GLOBAL_MAX = manifest.global_max;
+const areas = Object.values(manifest.areas).map((a) => a.bounds);
+const cache = new Map();
+
 function tileBounds(z, x, y) {
   const n = 2 ** z, lon = (i) => (i / n) * 360 - 180, lat = (j) => (Math.atan(Math.sinh(Math.PI * (1 - 2 * j / n))) * 180) / Math.PI;
   return [lon(x), lat(y + 1), lon(x + 1), lat(y)];
 }
+function inArea(z, x, y) {
+  const [w, s, e, n] = tileBounds(z, x, y);
+  return areas.some(([aw, as, ae, an]) => w <= ae && e >= aw && s <= an && n >= as);
+}
+function decode(rgba) {
+  const out = new Float32Array(256 * 256);
+  for (let i = 0; i < out.length; i++) out[i] = rgba[i * 4] * 256 + rgba[i * 4 + 1] + rgba[i * 4 + 2] / 256 - 32768;
+  return out;
+}
+async function loadHeights(z, x, y) {
+  const key = `${z}/${x}/${y}`;
+  if (!cache.has(key)) cache.set(key, (async () => {
+    const r = await fetch(`/tiles/terrarium/${key}.png`);
+    if (!r.ok) return null;
+    const bmp = await createImageBitmap(await r.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+    const c = new OffscreenCanvas(256, 256), g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(bmp, 0, 0);
+    return decode(g.getImageData(0, 0, 256, 256).data);
+  })());
+  return cache.get(key);
+}
+function encode(h) {
+  const c = new OffscreenCanvas(256, 256), g = c.getContext('2d'), img = g.createImageData(256, 256);
+  for (let i = 0; i < h.length; i++) {
+    const v = Math.min(65535.99, Math.max(0, h[i] + 32768));
+    img.data[i * 4] = Math.floor(v / 256); img.data[i * 4 + 1] = Math.floor(v % 256); img.data[i * 4 + 2] = Math.floor((v - Math.floor(v)) * 256); img.data[i * 4 + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  return c.convertToBlob({ type: 'image/png' }).then((b) => b.arrayBuffer());
+}
+// Global tiles to GLOBAL_MAX everywhere; finer tiles only inside the three areas. Elsewhere a finer
+// request is answered from the ancestor tile (decoded, bilinear, re-encoded: Terrarium bytes cannot be
+// interpolated as colours).
 maplibregl.addProtocol('terr', async (params) => {
   const [z, x, y] = params.url.replace('terr://', '').split('/').map(Number);
-  const [w, s, e, n] = tileBounds(z, x, y);
-  if (areas.some(([aw, as, ae, an]) => w < ae && e > aw && s < an && n > as)) {
+  const have = inArea(z, x, y) ? manifest.merc_maxzoom : GLOBAL_MAX;
+  if (z <= have) {
     const r = await fetch(`/tiles/terrarium/${z}/${x}/${y}.png`);
     if (r.ok) return { data: await r.arrayBuffer() };
+    return { data: await encode(new Float32Array(256 * 256)) };
   }
-  return { data: flatBuf.slice(0) };
+  const k = z - have, f = 2 ** k;
+  const anc = await loadHeights(have, x >> k, y >> k);
+  if (!anc) return { data: await encode(new Float32Array(256 * 256)) };
+  const ox = ((x % f) / f) * 255, oy = ((y % f) / f) * 255, s = 255 / f, out = new Float32Array(256 * 256);
+  for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) {
+    const fx = ox + (i / 255) * s, fy = oy + (j / 255) * s;
+    const x0 = Math.min(Math.floor(fx), 254), y0 = Math.min(Math.floor(fy), 254), tx = fx - x0, ty = fy - y0;
+    out[j * 256 + i] = anc[y0 * 256 + x0] * (1 - tx) * (1 - ty) + anc[y0 * 256 + x0 + 1] * tx * (1 - ty) + anc[(y0 + 1) * 256 + x0] * (1 - tx) * ty + anc[(y0 + 1) * 256 + x0 + 1] * tx * ty;
+  }
+  return { data: await encode(out) };
 });
 
 const relief = ['interpolate', ['linear'], ['elevation'],
@@ -79,7 +117,7 @@ function exaggeration(v) {
   document.querySelectorAll('[data-x]').forEach((b) => b.classList.toggle('on', +b.dataset.x === v));
 }
 let flying = false;
-function jump(pi, wi) { map.stop(); map.jumpTo(opts(PATHS[pi].waypoints[wi])); }
+function jump(pi, wi) { map.stop(); map.jumpTo(opts((pi < 0 ? EARTH : PATHS[pi]).waypoints[wi])); }
 async function fly(pi) {
   const wps = PATHS[pi].waypoints;
   map.stop(); map.jumpTo(opts(wps[0])); flying = true;
@@ -90,6 +128,7 @@ async function fly(pi) {
 }
 
 const ui = document.getElementById('ui');
+{ const b = document.createElement('button'); b.textContent = 'Earth'; b.onclick = () => jump(-1, 0); ui.append(b); }
 PATHS.forEach((p, i) => { const b = document.createElement('button'); b.textContent = p.label; b.onclick = () => fly(i); ui.append(b); });
 [1, 5, 20].forEach((v) => { const b = document.createElement('button'); b.textContent = `${v}x`; b.dataset.x = v; b.onclick = () => exaggeration(v); ui.append(b); });
 
@@ -110,7 +149,8 @@ const hud = document.getElementById('hud');
 setInterval(() => {
   const n = performance.now(); fps = frames / ((n - last) / 1000); frames = 0; last = n;
   const s = state();
-  hud.textContent = `alt ${s.alt == null ? '-' : s.alt.toFixed(0)} m   floor ${s.floor == null ? '-' : s.floor.toFixed(0)} m   x${k}   ${fps.toFixed(0)} fps`;
+  const heap = s.heapMB == null ? 'heap n/a (Chrome only)' : `heap ${s.heapMB.toFixed(0)} MB`;
+  hud.textContent = `${heap}   alt ${s.alt == null ? '-' : s.alt.toFixed(0)} m   floor ${s.floor == null ? '-' : s.floor.toFixed(0)} m   x${k}   ${fps.toFixed(0)} fps`;
 }, 500);
 window.__proto = { jump, fly, exaggeration, state, map, resetStats: () => { dts.length = 0; } };
 document.querySelector('[data-x="1"]').classList.add('on');

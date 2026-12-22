@@ -1,5 +1,12 @@
-"""Fetch GEBCO 2026 cuts for the three prototype areas (no account) and write
-Terrarium PNG tiles for both engines.
+"""Write Terrarium PNG tiles for both engines from the full GEBCO 2026 grid.
+
+  1. raw/global/tif/*.tif (8 GeoTIFFs, from the 4 GB GEBCO zip) -> raw/global/pyr/: full-res int16
+     mosaic plus area-mean pyramid (factors 2..64, float32).
+  2. Global tiles at coarse zoom (mercator z0-6, geographic levels 0-6), sampled from the pyramid.
+  3. The three detailed areas (Azores, Challenger Deep, Gibraltar) at z7-9 / levels 7-9, from the
+     full-res grid, so there are no cliffs at their edges.
+  The three small cuts fetched from the GEBCO download app (no account) are the same data;
+  they are kept in raw/<area>/ for their TID (measured/interpolated) grids and as a cross-check.
 
   tiles/terrarium/{z}/{x}/{y}.png   web-mercator XYZ, 256 px  (MapLibre)
   tiles/geo/{z}/{x}/{y}.png         geographic scheme, 65x65  (CesiumJS heightmap)
@@ -19,15 +26,12 @@ HERE = Path(__file__).parent
 RAW = HERE / "raw"
 OUT = HERE / "tiles"
 API = "https://download.gebco.net/api"
-NODATA_M = -3000.0  # drawn where no cut exists, below the sea-surface plane
 
 AREAS = {
     "azores": dict(west=-32.0, east=-26.0, south=36.0, north=40.0),
     "challenger": dict(west=141.0, east=143.5, south=10.5, north=12.5),
     "gibraltar": dict(west=-7.5, east=-4.5, south=35.0, north=37.0),
 }
-MERC_ZOOMS = range(0, 10)
-GEO_LEVELS = range(0, 10)
 
 
 def http(url, data=None):
@@ -57,43 +61,82 @@ def fetch(name, a):
     return d
 
 
-class Cut:
-    def __init__(self, tif):
-        with rasterio.open(tif) as ds:
-            self.z = ds.read(1).astype("float32")
-            t = ds.transform
-            self.x0, self.dx = t.c, t.a  # pixel-edge origin
-            self.y0, self.dy = t.f, t.e  # dy negative
-            self.h, self.w = self.z.shape
-        self.west, self.east = self.x0, self.x0 + self.dx * self.w
-        self.north, self.south = self.y0, self.y0 + self.dy * self.h
-
-    def sample(self, lon, lat):
-        """Bilinear on pixel centres; returns (values, inside mask)."""
-        fx = (lon - self.x0) / self.dx - 0.5
-        fy = (lat - self.y0) / self.dy - 0.5
-        inside = (fx >= 0) & (fx <= self.w - 1) & (fy >= 0) & (fy <= self.h - 1)
-        fxc = np.clip(fx, 0, self.w - 1.001)
-        fyc = np.clip(fy, 0, self.h - 1.001)
-        x0 = fxc.astype(int); y0 = fyc.astype(int)
-        tx = fxc - x0; ty = fyc - y0
-        z = self.z
-        v = (z[y0, x0] * (1 - tx) * (1 - ty) + z[y0, x0 + 1] * tx * (1 - ty)
-             + z[y0 + 1, x0] * (1 - tx) * ty + z[y0 + 1, x0 + 1] * tx * ty)
-        return v, inside
+GLOBAL_MAX = 6          # mercator zoom / geographic level covered everywhere
+DETAIL_MAX = 9          # finest level, only inside the three areas
+GDIR = RAW / "global"
+CELL = 15 / 3600        # degrees per GEBCO cell
+FACTORS = [1, 2, 4, 8, 16, 32, 64]
 
 
-def height(cuts, lon, lat):
-    out = np.full(lon.shape, NODATA_M, dtype="float32")
-    hit = np.zeros(lon.shape, bool)
-    for c in cuts:
-        v, ins = c.sample(lon, lat)
-        m = ins & ~hit
-        out[m] = v[m]; hit |= m
-    return out, hit
+def build_pyramid():
+    pyr = GDIR / "pyr"
+    pyr.mkdir(exist_ok=True)
+    full = pyr / "f1.npy"
+    if not full.exists():
+        g = np.lib.format.open_memmap(full.with_suffix(".tmp.npy"), mode="w+", dtype="int16", shape=(43200, 86400))
+        for t in sorted((GDIR / "tif").glob("*.tif")):
+            n, s_, w, e = t.name.split("_")[2:6]
+            row0 = int((90 - float(n[1:])) * 240); col0 = int((float(w[1:]) + 180) * 240)
+            with rasterio.open(t) as ds:
+                assert ds.shape == (21600, 21600), ds.shape
+                for r in range(0, 21600, 2160):
+                    g[row0 + r: row0 + r + 2160, col0: col0 + 21600] = ds.read(1, window=((r, r + 2160), (0, 21600)))
+            print("mosaic", t.name, flush=True)
+        g.flush(); del g
+        full.with_suffix(".tmp.npy").rename(full)
+    prev = np.load(full, mmap_mode="r")
+    for f in FACTORS[1:]:
+        out = pyr / f"f{f}.npy"
+        if out.exists():
+            prev = np.load(out, mmap_mode="r"); continue
+        h, w = prev.shape[0] // 2, prev.shape[1] // 2
+        m = np.lib.format.open_memmap(out.with_suffix(".tmp.npy"), mode="w+", dtype="float32", shape=(h, w))
+        for r in range(0, h, 1024):
+            blk = np.asarray(prev[r * 2: min(h, r + 1024) * 2], dtype="float32")
+            m[r: r + blk.shape[0] // 2] = blk.reshape(blk.shape[0] // 2, 2, w, 2).mean(axis=(1, 3))
+        m.flush(); del m
+        out.with_suffix(".tmp.npy").rename(out)
+        prev = np.load(out, mmap_mode="r")
+        print("pyramid", f, flush=True)
 
 
-def terrarium(h):
+_G = {}
+
+
+def grid(f):
+    if f not in _G:
+        _G[f] = np.load(GDIR / "pyr" / f"f{f}.npy", mmap_mode="r")
+    return _G[f]
+
+
+def sample(lon, lat, pix_deg):
+    """Bilinear sample of the area-mean pyramid; level chosen so a cell is not larger than a pixel.
+    Longitude wraps, latitude clamps. Above the coarsest level, supersample."""
+    f = 1
+    for c in FACTORS:
+        if CELL * c <= pix_deg:
+            f = c
+    ss = max(1, math.ceil(pix_deg / (CELL * f) / 1.5)) if f == FACTORS[-1] else 1
+    g = grid(f); h, w = g.shape; step = CELL * f
+    acc = np.zeros(lon.shape, "float64")
+    for i in range(ss):
+        for j in range(ss):
+            o = ((i + 0.5) / ss - 0.5) * pix_deg, ((j + 0.5) / ss - 0.5) * pix_deg
+            fx = ((lon + o[0] + 180) / step - 0.5) % w
+            fy = np.clip((90 - (lat + o[1])) / step - 0.5, 0, h - 1.001)
+            x0 = fx.astype(int); y0 = fy.astype(int); tx = fx - x0; ty = fy - y0; x1 = (x0 + 1) % w
+            idx_y = np.unique(np.concatenate([y0.ravel(), (y0 + 1).ravel()]))
+            lo, hi = idx_y.min(), idx_y.max() + 1
+            blk = np.asarray(g[lo:hi], dtype="float32")
+            y0r = y0 - lo
+            acc += (blk[y0r, x0] * (1 - tx) * (1 - ty) + blk[y0r, x1] * tx * (1 - ty)
+                    + blk[y0r + 1, x0] * (1 - tx) * ty + blk[y0r + 1, x1] * tx * ty)
+    return (acc / (ss * ss)).astype("float32")
+
+
+def terrarium(h, whole_metres):
+    if whole_metres:
+        h = np.round(h)
     v = np.clip(h + 32768.0, 0, 65535.99)
     r = np.floor(v / 256); g = np.floor(v % 256); b = np.floor((v - np.floor(v)) * 256)
     return Image.fromarray(np.stack([r, g, b], -1).astype("uint8"), "RGB")
@@ -105,65 +148,98 @@ def merc_lat(y_norm):
 
 def write(img, path):
     path.parent.mkdir(parents=True, exist_ok=True)
-    img.save(path, optimize=True)
+    img.save(path, compress_level=6)
     return path.stat().st_size
 
 
-def main():
-    skip = "--skip-fetch" in sys.argv
-    RAW.mkdir(exist_ok=True)
-    cuts, info = [], {}
-    for n, a in AREAS.items():
-        d = fetch(n, a) if not skip or not list((RAW / n).glob("*.tif")) else RAW / n
-        tif = next(p for p in d.glob("*.tif") if "tid" not in p.name.lower())
-        c = Cut(tif); cuts.append(c)
-        info[n] = dict(bounds=[a["west"], a["south"], a["east"], a["north"]], file=str(tif.relative_to(HERE)),
-                       shape=[c.h, c.w], min_m=float(c.z.min()), max_m=float(c.z.max()),
-                       raw_bytes=sum(p.stat().st_size for p in d.glob("*.tif")))
-    stats = {"terrarium": {}, "geo": {}}
-    # web-mercator XYZ
-    for z in MERC_ZOOMS:
-        n = 2 ** z; cnt = 0; size = 0
+def merc_tile(job):
+    z, x, y = job
+    p = OUT / "terrarium" / str(z) / str(x) / f"{y}.png"
+    n = 2 ** z
+    px = (np.arange(256) + 0.5) / 256
+    lon = (x + px) / n * 360 - 180
+    lat = np.array([merc_lat((y + q) / n) for q in px])
+    LON, LAT = np.meshgrid(lon, lat)
+    h = sample(LON, LAT, 360 / (256 * n))
+    return z, write(terrarium(h, z <= GLOBAL_MAX), p)
+
+
+def geo_tile(job):
+    L, x, y = job
+    p = OUT / "geo" / str(L) / str(x) / f"{y}.png"
+    span = 180 / 2 ** L
+    lon = -180 + x * span + np.arange(65) / 64 * span
+    lat = 90 - y * span - np.arange(65) / 64 * span
+    LON, LAT = np.meshgrid(lon, lat)
+    h = sample(LON, LAT, span / 64)
+    return L, write(terrarium(h, L <= GLOBAL_MAX), p)
+
+
+def merc_jobs():
+    for z in range(0, DETAIL_MAX + 1):
+        n = 2 ** z
+        if z <= GLOBAL_MAX:
+            for x in range(n):
+                for y in range(n):
+                    yield z, x, y
+            continue
+        seen = set()
         for a in AREAS.values():
-            x0 = int((a["west"] + 180) / 360 * n); x1 = int((a["east"] + 180) / 360 * n)
             def ty(lat):
                 s = math.sin(math.radians(lat)); return int((0.5 - math.log((1 + s) / (1 - s)) / (4 * math.pi)) * n)
-            for x in range(max(x0, 0), min(x1, n - 1) + 1):
-                for y in range(max(ty(a["north"]), 0), min(ty(a["south"]), n - 1) + 1):
-                    p = OUT / "terrarium" / str(z) / str(x) / f"{y}.png"
-                    if p.exists():
-                        continue
-                    px = (np.arange(256) + 0.5) / 256
-                    lon = (x + px) / n * 360 - 180
-                    lat = np.array([merc_lat((y + q) / n) for q in px])
-                    LON, LAT = np.meshgrid(lon, lat)
-                    h, hit = height(cuts, LON, LAT)
-                    if not hit.any():
-                        continue
-                    size += write(terrarium(h), p); cnt += 1
-        stats["terrarium"][z] = dict(tiles=cnt, bytes=size)
-    # geographic (Cesium GeographicTilingScheme: 2x1 at level 0, x from west, y from north)
-    for L in GEO_LEVELS:
-        nx, ny = 2 ** (L + 1), 2 ** L; span = 180 / ny; cnt = 0; size = 0
+            for x in range(int((a["west"] + 180) / 360 * n), int((a["east"] + 180) / 360 * n) + 1):
+                for y in range(ty(a["north"]), ty(a["south"]) + 1):
+                    if (x, y) not in seen:
+                        seen.add((x, y)); yield z, x, y
+
+
+def geo_jobs():
+    for L in range(0, DETAIL_MAX + 1):
+        nx, ny = 2 ** (L + 1), 2 ** L; span = 180 / ny
+        if L <= GLOBAL_MAX:
+            for x in range(nx):
+                for y in range(ny):
+                    yield L, x, y
+            continue
+        seen = set()
         for a in AREAS.values():
             for x in range(int((a["west"] + 180) / span), int((a["east"] + 180) / span) + 1):
                 for y in range(int((90 - a["north"]) / span), int((90 - a["south"]) / span) + 1):
-                    if x >= nx or y >= ny:
-                        continue
-                    p = OUT / "geo" / str(L) / str(x) / f"{y}.png"
-                    if p.exists():
-                        continue
-                    west = -180 + x * span; north = 90 - y * span
-                    lon = west + np.arange(65) / 64 * span
-                    lat = north - np.arange(65) / 64 * span
-                    LON, LAT = np.meshgrid(lon, lat)
-                    h, hit = height(cuts, LON, LAT)
-                    if not hit.any():
-                        continue
-                    size += write(terrarium(h), p); cnt += 1
-        stats["geo"][L] = dict(tiles=cnt, bytes=size)
+                    if (x, y) not in seen and x < nx and y < ny:
+                        seen.add((x, y)); yield L, x, y
+
+
+def main():
+    from multiprocessing import Pool
+    RAW.mkdir(exist_ok=True)
+    info = {}
+    for n, a in AREAS.items():
+        d = RAW / n
+        if not list(d.glob("*.tif")):
+            d = fetch(n, a)
+        tif = next(p for p in d.glob("*.tif") if "tid" not in p.name.lower())
+        with rasterio.open(tif) as ds:
+            z = ds.read(1)
+        info[n] = dict(bounds=[a["west"], a["south"], a["east"], a["north"]], file=str(tif.relative_to(HERE)),
+                       shape=list(z.shape), min_m=float(z.min()), max_m=float(z.max()),
+                       raw_bytes=sum(p.stat().st_size for p in d.glob("*.tif")))
+    build_pyramid()
+    # cross-check: a cut and the global grid are the same release
+    with rasterio.open(next(p for p in (RAW / "challenger").glob("*.tif") if "tid" not in p.name.lower())) as ds:
+        cut = ds.read(1)
+    g = grid(1)
+    sub = np.asarray(g[int((90 - 12.5) * 240): int((90 - 12.5) * 240) + cut.shape[0], int((141 + 180) * 240): int((141 + 180) * 240) + cut.shape[1]])
+    print("cut vs global, challenger: max abs diff", int(np.abs(sub.astype("int32") - cut).max()))
+    if OUT.exists():
+        import shutil; shutil.rmtree(OUT)
+    stats = {"terrarium": {}, "geo": {}}
+    with Pool(28) as pool:
+        for key, fn, jobs in (("terrarium", merc_tile, merc_jobs()), ("geo", geo_tile, geo_jobs())):
+            for z, size in pool.imap_unordered(fn, jobs, chunksize=16):
+                s = stats[key].setdefault(z, dict(tiles=0, bytes=0)); s["tiles"] += 1; s["bytes"] += size
+            print(key, "done", flush=True)
     (OUT / "manifest.json").write_text(json.dumps(dict(
-        areas=info, nodata_m=NODATA_M, merc_maxzoom=max(MERC_ZOOMS), geo_maxlevel=max(GEO_LEVELS), stats=stats,
+        areas=info, global_max=GLOBAL_MAX, detail_max=DETAIL_MAX, merc_maxzoom=DETAIL_MAX, geo_maxlevel=DETAIL_MAX, stats=stats,
         credit="GEBCO Compilation Group (2026) GEBCO 2026 Grid (doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa). Not for navigation."), indent=1))
     for k, v in stats.items():
         print(k, "tiles", sum(s["tiles"] for s in v.values()), "MB", round(sum(s["bytes"] for s in v.values()) / 1e6, 2))

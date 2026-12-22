@@ -7,9 +7,10 @@ Plan: `docs/wip/2026-12-22-prototype-plan.md` §3.1. Spec: BA-04 §19A.
 globe, and put the camera under the sea surface, between the surface and
 the floor, at the three fixed places?
 
-**Scope of this stage.** Go/no-go checks only. Not done: the water column
-(Copernicus account not ready), the §3.1 thresholds on the iPhone 15 Pro
-and the throttled profile, the TID measured/interpolated drawing.
+**Scope of this stage.** Go/no-go checks plus a global seafloor layer. Not
+done: the water column (Copernicus account not ready), the §3.1 thresholds on
+the iPhone 15 Pro and the throttled profile, the TID measured/interpolated
+drawing (skipped: the full-grid zip has no TID, only the three cuts do).
 
 ## Results of the go/no-go checks
 
@@ -29,7 +30,7 @@ regenerate with the harness); raw numbers: `screens/<engine>-results.json`.
 | Camera between surface and floor, Azores ridge | PASS | `alt -2000, floor -3494` (`cesium-p1-w2-x1.png`) |
 | Camera between surface and floor, Challenger Deep | PASS | `alt -9400, floor -9884` (`cesium-p2-w2-x1.png`) |
 | Camera between surface and floor, Gibraltar | PASS | `alt -150, floor -337` (`cesium-p3-w2-x1.png`) |
-| Sea surface seen from below | PASS, with a fix | A translucent ellipsoid at 0 m is drawn from both sides, but the sky atmosphere painted over it; the app now hides sky, sky box and ground haze when the camera height is below 0 |
+| Sea surface seen from below | PASS, with a fix | Two translucent spheres at 0 m (one culled for outside, one for inside, switched on camera height < 0). The sky atmosphere and ground haze are switched off always, and the star sky box when under water, because they painted over the surface seen from below |
 
 ### MapLibre GL JS 6.23.1 (the plan said "latest v5"; v6 is current)
 
@@ -69,27 +70,43 @@ verified.
 
 ## Not verified
 
-- The animated `fly` (button) path was never run in either engine; only
-  instant `jump` to each waypoint, screenshots after tiles loaded.
+- Screenshots use instant `jump` to each waypoint, after tiles loaded. The
+  animated `fly()` ran once per path in each engine (`harness/fly.mjs`):
+  `path 1: fly() resolved after 11108 ms, final alt -2000 floor -3494 flying=false`
+  ... `errors: 0 []` (Cesium); `errors: 0 []` (MapLibre, final alts -1972,
+  -8910, +51). It shows no page error; it does not show the motion looked right.
 - No touch, drag, pinch or wheel input was tested; nothing on the iPhone.
 - Frame rate, first-interactive time, heap: not measured (software GL).
   `results.json` holds `medianFrameMs` and `heapMB` from SwiftShader; do not
   read them as thresholds.
-- Which exaggeration (1x, 5x, 20x) makes ridges readable from the globe: not
-  judged, because the globe has relief only inside the three cuts (below).
+- Which exaggeration (1x, 5x, 20x) makes ridges readable from the globe: the
+  whole-Earth shots exist (`screens/*-earth-x{1,5,20}.png`) for the owner to
+  judge; I have not. In MapLibre, 20x shows only at the limb (colour is
+  unexaggerated); in Cesium the baked hillshade is weak, so relief hardly shows.
 - Cesium `ElevationRamp` material gave a near-uniform colour in this build; I
   did not find out why and replaced it with a hypsometric imagery layer
-  drawn from the same height tiles.
+  drawn from the same height tiles. The imagery tiles must be returned as a
+  canvas element: returning `OffscreenCanvas.transferToImageBitmap()` made
+  parts of the globe render washed-out white (found by swapping the return
+  type; cause not isolated).
+- iPhone/Safari: the apps use `OffscreenCanvas`, `createImageBitmap` and
+  `convertToBlob`; not checked on iOS.
 - `npm run dev -- --host` is configured (`server.host: true`, ports 5173 by
   default); I ran dev servers on 5171/5172 and loaded them from localhost,
   not from another device.
 
 ## Known limits of the data
 
-- Only three cuts exist. Everywhere else the terrain is a flat -3000 m plane
-  (`NODATA_M`), so from the globe you see three patches on blue. There is a
-  cliff at each cut edge. A global overview needs a coarse global grid.
-- Heights between cut edge tiles and flat fill are not blended.
+- Global layer: mercator z0-6 and geographic levels 0-6 cover the whole
+  Earth from the full GEBCO 2026 grid (area-mean pyramid, so ridges survive
+  downsampling). At z0-6 heights are rounded to whole metres (smaller PNGs).
+  Land is included. Detailed tiles z7-9 / levels 7-9 exist only inside the three
+  area boxes; elsewhere the apps overzoom the z6 tile (bilinear on decoded
+  heights), so zooming in away from the three places gets blurry.
+- The three cuts from the download app are the same data as the global grid
+  (`cut vs global, challenger: max abs diff 0`); detailed tiles are cut from
+  the full-resolution global grid, so there is no cliff at the area edges.
+  The cuts stay in `data/raw/<area>/` for their TID grids.
 - Cesium uses heightmaps from PNG, not quantized-mesh (the tiling tool for
   quantized-mesh is a new dependency, asked for before use, BA-04 OQ-33).
 
@@ -99,32 +116,54 @@ Bundles (`npm run build`, then gzip):
 
 | Engine | Main JS gz | Other gz | Compare with §10.2 globe module (< 500 KB, critical 1 MB) |
 |--------|-----------|----------|----------------------------------------------------------|
-| CesiumJS | 1,128.67 kB (4,204 kB raw) | CSS 5.38 kB; `Workers/` 63 files 294 kB gz (tar+gzip); `Assets/` 4.6 MB, `Widgets/` 0.65 MB, `ThirdParty/` 1.1 MB raw, loaded on demand | over the critical limit |
-| MapLibre GL JS | 263.73 kB (992 kB raw) | worker 144.4 kB gz (507 kB raw), CSS 10.25 kB | about 408 kB with the worker, under 500 KB |
+| CesiumJS | 1,128.88 kB (4,204.55 kB raw) | CSS 5.38 kB; `Workers/` 63 files 294 kB gz (tar+gzip); `Assets/` 4.6 MB, `Widgets/` 0.65 MB, `ThirdParty/` 1.1 MB raw, loaded on demand | over the critical limit |
+| MapLibre GL JS | 264.28 kB (993 kB raw) | worker 144.4 kB gz (507 kB raw), CSS 10.25 kB | about 419 kB with the worker, under 500 KB |
 
-Data (`data/`, not committed): raw GEBCO GeoTIFF 7.1 MB for the three cuts plus TID
-and docs (azores 4.17 MB, challenger 0.88 MB, gibraltar 1.06 MB, bathymetry
-GeoTIFF only); generated tiles 21 MB: Terrarium XYZ 256 px z0-9, 206 tiles, 16.1 MB
-(z9: 125 tiles, 11.8 MB; z8: 40, 3.2 MB); Cesium geographic 65x65 levels 0-9, 527
-tiles, 3.7 MB (level 9: 354 tiles, 2.7 MB). Per-zoom numbers are in
-`data/tiles/manifest.json`. Finest GEBCO cell is 15 arc-seconds (about 460 m).
+Tiles (`data/tiles/`, not committed; `du -sh`: 409 MB; PNG bytes below):
+
+| Zoom / level | Terrarium (MapLibre) tiles, MB | Cesium geographic 65x65 tiles, MB |
+|---|---|---|
+| 0 | 1, 0.1 | 2, 0.02 |
+| 1 | 4, 0.37 | 8, 0.06 |
+| 2 | 16, 1.36 | 32, 0.22 |
+| 3 | 64, 4.99 | 128, 0.81 |
+| 4 | 256, 17.98 | 512, 3.06 |
+| 5 | 1,024, 63.38 | 2,048, 11.41 |
+| 6 | 4,096, 217.55 | 8,192, 41.72 |
+| 7 (areas only) | 17, 2.57 | 35, 0.36 |
+| 8 (areas only) | 40, 5.75 | 100, 0.99 |
+| 9 (areas only) | 125, 16.78 | 354, 3.37 |
+| Total | 5,643 tiles, 330.8 MB | 11,411 tiles, 62.0 MB |
+
+The global part alone is 393 MB over both engines, above the 100-300 MB aim:
+z6 Terrarium is 217.6 MB. Stopping the global layer at z5 would give about
+104 MB for both (88 + 16), at the cost of a blurrier globe near the surface.
+A phone fetches only visible tiles; the 393 MB is disk, not download.
+
+Raw data (not committed): GEBCO 2026 zip 4.24 GB, unzipped GeoTIFFs 7.0 GB,
+mosaic and pyramid 12 GB (`data/raw/global/pyr`), small cuts 7.1 MB. Finest
+GEBCO cell is 15 arc-seconds (about 460 m).
 
 ## How to run
 
 ```
 cd data && uv venv .venv && uv pip install --python .venv/bin/python numpy rasterio pillow
-.venv/bin/python prepare.py            # fetch GEBCO cuts (no account) + write tiles, about 30 s
+# put the 4 GB GEBCO zip at data/raw/global/gebco_2026_geotiff.zip and unzip the .tif files into data/raw/global/tif/
+.venv/bin/python prepare.py            # small cuts (no account), mosaic + pyramid, then tiles: about 4 min, 28 processes
 cd ../cesium   && npm install && npm run dev -- --host   # http://<lan-ip>:5173
 cd ../maplibre && npm install && npm run dev -- --host
 npm run build                          # per app, for bundle sizes
 cd ../harness && npm install && node shoot.mjs cesium http://localhost:5173/   # screenshots -> ../screens
+node fly.mjs http://localhost:5173/   # run the animated paths once, report page errors
+# probe.mjs / probe2.mjs / probe3.mjs / probe4.mjs: one-off debug helpers (screenshot or evaluate after a JS snippet)
 ```
 
 Both apps: three camera buttons (paths from the plan), 1x/5x/20x exaggeration,
 HUD with camera altitude, floor and fps. Under exaggeration the camera altitude
 is scaled by the same factor so it keeps its place against the floor.
-`window.__proto` exposes `jump(path, waypoint)`, `fly(path)` and `state()` for the
-harness. Camera paths live in `paths.js` (duplicated per app).
+`window.__proto` exposes `jump(path, waypoint)` (path -1 = whole Earth), `fly(path)` and
+`state()` for the harness. The HUD shows JS heap and fps; heap needs Chrome
+(`performance.memory`), so on iPhone Safari it shows fps only. Camera paths live in `paths.js` (duplicated per app).
 
 ## Data sources and credit
 
@@ -141,12 +180,12 @@ harness. Camera paths live in `paths.js` (duplicated per app).
 
 ## Left to do
 
+0. Run both apps on the iPhone (the LAN test).
 1. Water views (needs the owner's Copernicus account): depth slice, curtain, volume.
 2. Thresholds on the iPhone 15 Pro over the LAN and on the throttled profile
    (plan §3.1 table), including the animated paths and touch input.
 3. Draw TID measured vs interpolated cells.
-4. Decide on a global coarse grid so ridges can be judged from the globe, then
-   choose the exaggeration (1x/5x/20x).
+4. Choose the exaggeration (1x/5x/20x) from the whole-Earth shots.
 5. If MapLibre is kept: resolve the camera being lifted above sea level at
    Gibraltar (path 3), and add a sea-surface layer.
 6. Quantized-mesh for CesiumJS, only if Cesium stays in the race (needs approval
