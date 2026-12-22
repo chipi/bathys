@@ -34,8 +34,8 @@ whether it is preliminary or final.
 | Layer | What |
 |---|---|
 | Ingestion (the `ocean` extension) | One job kind `oisst.daily`: fetch NCEI's daily file (preliminary or final), store it unchanged with sha256, compute aggregates, render the textures. One job kind `oisst.recheck`: look back 30 days, store final files beside preliminary ones, recompute, mark superseded. One backfill command for 365 days. |
-| Storage (the `ocean` extension) | Raw files on disk. Extension-owned tables via `corpus_migrations`: `ocean_dataset`, `ocean_observation` (region or 5° cell, date, mean, min, max, mean and max anomaly, coverage, `product_state`), `ocean_evidence` (file, sha256, variable, time, area). Daily anomaly and SST textures as files. |
-| Regions | The 5° grid first (~1,700 ocean squares, stable ids), then about 100 IHO sea areas from Marine Regions in the same slice once the grid works (operator, 2026-12-22). Marine Regions terms read 2026-12-22: CC-BY; credit "Marine Regions (VLIZ), CC-BY"; they ask that the boundaries not be offered for download elsewhere, so open-data releases link to Marine Regions instead of shipping the shapes; the data "has no legal value". |
+| Storage (the `ocean` extension) | Raw files on disk. Extension-owned tables via `Extension.database` (a `DbModule` with its own Alembic history, ADR-172; proven by prototype 02): `ocean_dataset`, `ocean_observation` (region or 5° cell, date, mean, min, max, mean and max anomaly, coverage, `product_state`), `ocean_evidence` (file, sha256, variable, time, area). Daily anomaly and SST textures as files. |
+| Regions | The 5° grid first (~2,000 ocean squares (2,028 with data on 2026-12-20, sea-ice cells included; prototype 02), stable ids), then about 100 IHO sea areas from Marine Regions in the same slice once the grid works (operator, 2026-12-22). Marine Regions terms read 2026-12-22: CC-BY; credit "Marine Regions (VLIZ), CC-BY"; they ask that the boundaries not be offered for download elsewhere, so open-data releases link to Marine Regions instead of shipping the shapes; the data "has no legal value". |
 | API (the `ocean` extension) | Read routes on the platform's app plane: dataset record, a region's daily series, one day's values for all regions, evidence by id. A static route for textures. |
 | Web app (`bathys`) | SvelteKit 2 + Svelte 5 + Three.js on Orrery's patterns: the globe with the day's texture; the time scrubber (365 days); one Atlas region page with a series chart; the evidence drawer; the freshness stamp with "preliminary" where it applies; the 2D fallback for no-WebGL visitors. English only. |
 | Stack (`stack/` in `bathys`) | A lock file pinning the platform commit; a compose stack for local runs; one stack test that runs the daily job against a recorded NCEI file and checks the API and the evidence chain. Deployment config goes to the private `chipi/infra` later, not in this slice. |
@@ -51,7 +51,7 @@ requirements), and any change to the public platform repo.
 ## 4. ADRs to write first (in `bathys`, `docs/adr/`)
 
 1. **Extension-owned ocean tables** (Place, Observation, Event,
-   evidence) via `corpus_migrations`, and how they move into the
+   evidence) via `Extension.database` (a `DbModule` with its own Alembic history, ADR-172; proven by prototype 02), and how they move into the
    platform later. This decides the proposed "extension first" rule
    (BA-04 §13.4).
 2. **Orchestration:** the platform scheduler and job kinds, no Prefect

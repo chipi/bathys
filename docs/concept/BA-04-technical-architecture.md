@@ -780,14 +780,14 @@ ingests no text as content (§14.4).
 | Bathys object | Platform representation | State today |
 |---------------|------------------------|-------------|
 | **Entity** (person, institution, vessel, species, habitat, expedition) | `Person`, `Organization`, `Topic` or `Object` where they fit. Species, vessels, habitats and expeditions have no named platform kind. | Partly exists. OQ-14. |
-| **Place** (region, site, MPA, vent, trench) | Extension-owned table with geometry and an identifier scheme, via `corpus_migrations` (ADR-174). | Platform `Place` declared, not emitted. Platform kind later (see below). |
-| **Observation** (a measured value for a variable, at a time, over an area) | Extension-owned table: dataset, product version, variable, time, area, value or aggregate, via `corpus_migrations` (ADR-174). | Does not exist in the platform. Platform kind later (see below). |
-| **Event** (storm track, marine heatwave, bleaching alert), detected from data or taken from a structured feed | Extension-owned table: type, period, place, source, `verification_status` (confirmed, detected, retracted; BA-06 §3.11), links to evidence, via `corpus_migrations` (ADR-174). | Does not exist in the platform. Platform kind later (see below). |
+| **Place** (region, site, MPA, vent, trench) | Extension-owned table with geometry and an identifier scheme, via `Extension.database` (a `DbModule` with its own Alembic history, ADR-172; proven by prototype 02). | Platform `Place` declared, not emitted. Platform kind later (see below). |
+| **Observation** (a measured value for a variable, at a time, over an area) | Extension-owned table: dataset, product version, variable, time, area, value or aggregate, via `Extension.database` (a `DbModule` with its own Alembic history, ADR-172; proven by prototype 02). | Does not exist in the platform. Platform kind later (see below). |
+| **Event** (storm track, marine heatwave, bleaching alert), detected from data or taken from a structured feed | Extension-owned table: type, period, place, source, `verification_status` (confirmed, detected, retracted; BA-06 §3.11), links to evidence, via `Extension.database` (a `DbModule` with its own Alembic history, ADR-172; proven by prototype 02). | Does not exist in the platform. Platform kind later (see below). |
 | **Cited source** (a paper or report cited in a method block, the Library, Appendix A) | Curated entry in `papers.json` in the web repo (§9). A reference with a DOI or URL, never ingested as content. | Exists as curated JSON. |
 
 **Extension first, platform later** 🔶 PROPOSED (from the advisor review; operator set back to proposed, 2026-12-22). The `ocean` extension owns
 the Place, Observation, Event and their evidence tables through
-`Extension.corpus_migrations` (ADR-174, Accepted and in code), so no
+`Extension.database` (a `DbModule` with its own Alembic history, ADR-172; proven by prototype 02), so no
 Bathys slice waits on review of a public platform ADR. Once a shape
 has run in production, it is written up as an ocean-neutral platform
 ADR and moved into the platform if the platform wants it.
@@ -925,7 +925,7 @@ cells (assumed two-thirds; to be counted from the land mask).
 | **Raw archive** | NCEI daily files, unchanged, with sha256 | **25.6 GB** | 0.57 GB/year | Measured file size × days |
 | ERDDAP copies instead | Uncompressed `.nc` | 137.5 GB | 3 GB/year | Measured; **not used**: fetch the NCEI files, not ERDDAP subsets |
 | **Postgres, named regions** | Daily mean, min, max, mean and max anomaly, coverage per region (~100 seas, Marine Regions/IHO) | **1.7 M rows, ~0.2 GB** | ~4 MB/year | ~120 B/row with index (estimate) |
-| **Postgres, 5° grid** | The same statistics per 5° ocean cell (~1,700 cells) | **28 M rows, ~3.4 GB** | ~75 MB/year | Same estimate |
+| **Postgres, 5° grid** | The same statistics per 5° ocean cell (~2,000, measured 2,028 in prototype 02 cells) | **28 M rows, ~3.4 GB** | ~75 MB/year | Same estimate |
 | Postgres, 1° grid | Per 1° ocean cell (~42,000) | 695 M rows, ~83 GB | 1.8 GB/year | **Not stored in Postgres** |
 | Postgres, full grid | Per 0.25° cell | 11.5 B rows | — | **Never** |
 | **Daily textures** | One global anomaly image per day for the globe (and one SST image) | **3–10 GB** per variable | 0.07–0.2 GB/year | 0.2–0.6 MB per image, an estimate to measure in slice 1 |
