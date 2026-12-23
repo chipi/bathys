@@ -48,12 +48,14 @@ def lut_for(name):
 
 
 def s2_resampled(L, x, y, LON, LAT):
-    """Sentinel-2 RGB (float) at the tile's pixel points, bilinear from the 3 x 3 neighbouring EOX tiles; None without a tile."""
+    """(Sentinel-2 RGB float, presence 0..1) at the tile's pixel points, bilinear from the 3 x 3 neighbouring EOX tiles (wrapping at
+    180 degrees); presence is 0 inside EOX's gap fill (gap_free). None without a tile."""
     own = EOXDIR / str(L) / str(x) / f"{y}.jpg"
     if not own.exists():
         return None
     img = np.asarray(Image.open(own).convert("RGB"), dtype="float32")
-    mos = np.pad(img, ((N, N), (N, N), (0, 0)), mode="edge")
+    mos = np.pad(img, ((N, N), (N, N), (0, 0)), mode="edge")   # a neighbour that was never fetched repeats the edge, as before
+    absent = np.zeros(mos.shape[:2], bool)
     for dy in (-1, 0, 1):
         for dx in (-1, 0, 1):
             if dx == 0 and dy == 0:
@@ -61,19 +63,41 @@ def s2_resampled(L, x, y, LON, LAT):
             q = EOXDIR / str(L) / str((x + dx) % 2 ** (L + 1)) / f"{y + dy}.jpg"   # wraps at 180 degrees, like eox_tile
             if q.exists():
                 mos[(dy + 1) * N:(dy + 2) * N, (dx + 1) * N:(dx + 2) * N] = np.asarray(Image.open(q).convert("RGB"), dtype="float32")
+            elif q.with_suffix(".empty").exists():
+                absent[(dy + 1) * N:(dy + 2) * N, (dx + 1) * N:(dx + 2) * N] = True   # EOX answered "no data" here
     span = 180 / 2 ** L; ps = span / N
     u = (LON - (-180 + x * span)) / ps - 0.5 + N
     v = ((90 - y * span) - LAT) / ps - 0.5 + N
-    return np.stack([map_coordinates(mos[..., c], [v, u], order=1, mode="nearest") for c in range(3)], -1)
+    rgb = np.stack([map_coordinates(mos[..., c], [v, u], order=1, mode="nearest") for c in range(3)], -1)
+    have = gap_free(mos) * ~absent
+    if have.min() < 1:   # fade Sentinel-2 out over GAP_FADE_PX before EOX's no-data, instead of a hard edge between it and Blue Marble
+        have = np.clip(distance_transform_edt(have > 0.5) / GAP_FADE_PX, 0, 1).astype("float32")
+    present = map_coordinates(have, [v, u], order=1, mode="nearest")
+    return rgb, present
 
 
-def s2_present(s2):
-    """0..1 per pixel: 0 where the Sentinel-2 colour is pure white (all channels 250 or more), 1 below 240. EOX fills places its
-    2016 mosaic does not cover with white, not with its no-data answer: near 180 degrees (Taveuni) and on the Gulf of Suez coast.
-    Taken as land colour, that white became flat green after the tone curve. Such pixels fall back to Blue Marble. The mask
-    reaches 3 pixels past the white, so the JPEG-blurred fringe at its edge (grey, about 180) is not used either."""
-    from scipy.ndimage import minimum_filter
-    return minimum_filter(np.clip((250.0 - s2.min(axis=-1)) / 10.0, 0.0, 1.0), size=7, mode="nearest")
+GAP_MIN_PX = 1500    # EOX gap fill: bright connected areas at least this large on the 768 x 768 mosaic (small: at level 9 the gap is a few thousand pixels) ...
+GAP_PURE = 0.75      # ... of which at least this share is exactly 255
+GAP_FADE_PX = 24     # Sentinel-2 fades to Blue Marble over this many EOX pixels before a gap or a no-data neighbour
+
+
+def gap_free(mos):
+    """0/1 on the raw 3 x 3 EOX mosaic (float, 768 x 768): 0 inside EOX's gap fill. EOX fills places its 2016 mosaic does not cover
+    with near-white JPEG instead of its no-data answer (a 10-13 km strip at 180 degrees through Taveuni; much of Cocos Island).
+    The signature: a connected area of bright pixels (every channel 250 or more) of at least GAP_MIN_PX, of which at least
+    GAP_PURE are exactly 255. Measured 2026-12-24: the gaps are 46,000-65,000 bright pixels, over 90 % of them 255 (JPEG noise
+    turns the rest into 250-254, which is why exactly-255 alone split them); overexposed desert in the Red Sea box makes bright
+    areas up to about 22,000 pixels with about 44 % at 255. The mask reaches 6 pixels past the area, so the JPEG-blurred fringe at
+    its edge (a grey 182 at a tile edge) is not used either."""
+    from scipy.ndimage import label, binary_dilation
+    bright = (mos >= 249.5).all(axis=-1)
+    lab, n = label(bright)
+    if n == 0:
+        return np.ones(mos.shape[:2], "float32")
+    sizes = np.bincount(lab.ravel())
+    pure = np.bincount(lab.ravel(), weights=(mos >= 254.5).all(axis=-1).ravel()) / np.maximum(sizes, 1)
+    is_gap = (sizes >= GAP_MIN_PX) & (pure >= GAP_PURE); is_gap[0] = False
+    return (~binary_dilation(is_gap[lab], iterations=6)).astype("float32")
 
 
 def apply_lut(rgb, LON, LAT, L):
@@ -171,9 +195,10 @@ def compose2(L, x, y):
         land = sample_rgb(LI, TI, pix)
         wgt = P.s2_weight(LI, TI, L)
         if wgt.max() > 0:
-            s2 = s2_resampled(L, x, y, LI, TI)
-            if s2 is not None:
-                wgt = wgt * s2_present(s2)
+            got = s2_resampled(L, x, y, LI, TI)
+            if got is not None:
+                s2, present = got
+                wgt = wgt * present
                 s2 = apply_lut(s2, LI, TI, L)
                 land = land * (1 - wgt[..., None]) + s2 * wgt[..., None]
         ocean = ocean * (1 - a) + land * a
@@ -276,10 +301,11 @@ def build_luts(only=None):
             (LON, LAT), pix = tile_points(L, x, y)
             LI, TI = LON[1:-1, 1:-1], LAT[1:-1, 1:-1]
             a = OSM.land_fraction(float(LI[0, 0]) - pix / 2, float(TI[0, 0]) + pix / 2, pix, N)
-            s2 = s2_resampled(L, x, y, LI, TI)
-            if a is None or s2 is None:
+            got = s2_resampled(L, x, y, LI, TI)
+            if a is None or got is None:
                 continue
-            m = (a > 0.99) & (LI >= w) & (LI <= e) & (TI >= s_) & (TI <= n) & (s2_present(s2) > 0.99)
+            s2, present = got
+            m = (a > 0.99) & (LI >= w) & (LI <= e) & (TI >= s_) & (TI <= n) & (present > 0.99)
             if not m.any():
                 continue
             S.append(s2[m]); B.append(sample_rgb(LI, TI, pix)[m])
