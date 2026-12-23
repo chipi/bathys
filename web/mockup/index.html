@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-f="lumen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bathys mockup: Home</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="flavors.css">
+<script type="module" src="mockup.js"></script>
+</head>
+<body class="p-home">
+<div data-site-header></div>
+<main>
+
+<section class="h-hero" data-reg="1">
+  <div class="caustics" aria-hidden="true" data-only="openwater"></div>
+  <div class="h-globe">
+    <img src="img/globe.png" alt="The globe centred on the Atlantic, with the seafloor's relief: the Mid-Atlantic Ridge runs down the middle" width="2048" height="2048">
+    <a class="g-pin k-place" href="place.html" style="left:52.6%;top:38.6%"><span>Lucky Strike · 1,700 m</span></a>
+    <a class="g-pin k-vessel" href="vessels.html" style="left:45%;top:29%"><span>Vessel on station</span></a>
+    <a class="g-pin k-exp lab-l" href="pulse.html" style="left:38%;top:43%"><span>Heatwave · Sargasso Sea</span></a>
+  </div>
+  <div class="h-intro">
+    <h1>The whole ocean, from the surface to the seabed.</h1>
+    <p class="h-line">Bathys is an orrery for the ocean: a platform for its live and historic data, its places, species and expeditions, with the source of every number.</p>
+    <form class="h-search" role="search" action="explore.html">
+      <label for="q" class="vh">Search places, species, vessels and data</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="q" name="q" type="search" placeholder="A place, a species, a vessel, a dataset">
+      <button class="btn primary" type="submit">Open the globe</button>
+    </form>
+    <p class="h-try">Try <a class="chip k-place" href="place.html">Mid-Atlantic Ridge</a> <a class="chip k-species" href="species.html">scalloped hammerhead</a> <a class="chip k-vessel" href="vessels.html">JOIDES Resolution</a></p>
+  </div>
+</section>
+
+<section class="h-today" data-reg="1" aria-labelledby="today-h" data-reveal>
+  <p class="today-lead">Bathys follows the whole ocean, from the surface to the seabed. This is it today, against its 1971–2000 average.</p>
+  <div class="sec-head">
+    <h2 id="today-h">The ocean today</h2>
+    <a href="pulse.html">Open Pulse</a>
+  </div>
+  <ul class="figures">
+    <li><span class="label">Sea surface, against 1971–2000</span><span class="fig num">+0.6 °C</span><span class="sample">sample</span><button class="ev" type="button" aria-label="Evidence for the sea surface anomaly" data-claim="Global mean sea surface temperature is 0.6 °C above its 1971–2000 average." data-obs="NOAA OISST v2.1 · sst anomaly · 2026-12-22 · 60°S–60°N, area-weighted" data-src="NOAA NCEI, OISST v2.1 (NOAA CDR Use Agreement: no restrictions on use)"></button><span class="stamp">as of 22 Dec 2026 · OISST v2.1</span></li>
+    <li><span class="label">Ocean area in marine heatwave</span><span class="fig num">21 %</span><span class="sample">sample</span><span class="stamp">as of 22 Dec 2026 · Bathys detection on OISST</span></li>
+    <li><span class="label">Arctic sea ice extent</span><span class="fig num">11.2 M km²</span><span class="sample">sample</span><span class="stamp">as of 21 Dec 2026 · NSIDC Sea Ice Index</span></li>
+  </ul>
+  <div class="h-record">
+    <svg class="record" data-points="180" data-seed="11" role="img" aria-label="Sample line: daily global sea surface temperature anomaly, 1981 to today, rising"></svg>
+    <div class="axis"><span>1981</span><span>1990</span><span>2000</span><span>2010</span><span>2020</span><span>today</span></div>
+  </div>
+</section>
+
+<section class="h-down" aria-labelledby="down-h" data-reveal>
+  <h2 id="down-h">Go down</h2>
+  <ol class="zones">
+    <li data-reg="1"><a href="science.html#sunlit"><span class="z-name">Sunlit</span><span class="z-d num">0–200 m</span><span class="z-what">Most of the light and most of the life you know</span></a></li>
+    <li data-reg="2"><a href="science.html#twilight"><span class="z-name">Twilight</span><span class="z-d num">200–1,000 m</span><span class="z-what">Lanternfish rise every night to feed</span></a></li>
+    <li data-reg="3"><a href="science.html#midnight"><span class="z-name">Midnight</span><span class="z-d num">1,000–4,000 m</span><span class="z-what">The only light is made by animals</span></a></li>
+    <li data-reg="4"><a href="science.html#abyss"><span class="z-name">Abyss and trenches</span><span class="z-d num">4,000–10,935 m</span><span class="z-what">Plains of soft sediment, then the trenches</span></a></li>
+  </ol>
+</section>
+
+<section class="h-changed" aria-labelledby="changed-h" data-reveal>
+  <div class="sec-head"><h2 id="changed-h">Changed in the data</h2><span class="sample">sample</span></div>
+  <ul class="feed">
+    <li><span class="feed-t mono">06:00 UTC</span><span class="feed-w">OISST daily grid for 22 Dec 2026 ingested; 2,028 regional cells updated</span><span class="badge b-confirmed">confirmed</span></li>
+    <li><span class="feed-t mono">yesterday</span><span class="feed-w"><a href="event.html">Marine heatwave detected</a> in the <a class="chip k-place" href="place.html">Sargasso Sea</a>, day 14</span><span class="badge b-detected">detected</span></li>
+    <li><span class="feed-t mono">20 Dec</span><span class="feed-w"><a href="event.html">Bleaching alert</a> near the <a class="chip k-place" href="place.html">Great Barrier Reef</a> corrected after review</span><span class="badge b-retracted"><span>retracted</span></span></li>
+  </ul>
+</section>
+
+<section class="h-continue" aria-labelledby="cont-h" data-reveal>
+  <h2 id="cont-h">Continue</h2>
+  <ul class="rows">
+    <li><a href="stories.html"><span class="r-kind label">Story</span><span class="r-title">Where the hammerheads gather</span><span class="r-meta">5 chapters · 14 sources</span></a></li>
+    <li><a href="species.html"><span class="r-kind label">Species</span><span class="r-title">Scalloped hammerhead, <i>Sphyrna lewini</i></span><span class="r-meta"><span class="iucn">Critically Endangered</span> · 0–275 m</span></a></li>
+    <li><a href="vessels.html"><span class="r-kind label">Vessel</span><span class="r-title">JOIDES Resolution</span><span class="r-meta">ocean drilling, 1985–2024</span></a></li>
+    <li><a href="sources.html"><span class="r-kind label">Data</span><span class="r-title">Every source, with its licence and credit</span><span class="r-meta">24 sources</span></a></li>
+  </ul>
+</section>
+
+</main>
+<div data-site-footer></div>
+</body>
+</html>

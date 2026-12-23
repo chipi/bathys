@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-f="lumen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bathys mockup: Sources and credits</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="flavors.css">
+<script type="module" src="mockup.js"></script>
+</head>
+<body class="p-sources">
+<div data-site-header></div>
+<main class="sources" data-reg="3">
+  <header class="src-head">
+    <h1>Sources and credits</h1>
+    <p>Every dataset Bathys shows, who made it, under which licence, and where to get it from its provider. Bathys shows and credits; it never redistributes.</p>
+  </header>
+
+  <div class="table-scroll">
+    <table class="data src-table">
+      <thead><tr><th>Source</th><th>Provider</th><th>Licence</th><th>Cadence</th><th>Freshness</th><th>Get it</th></tr></thead>
+      <tbody>
+        <tr><td>OISST v2.1</td><td>NOAA NCEI</td><td>NOAA CDR Use Agreement: no restrictions</td><td class="mono">daily</td><td class="mono">22 Dec 2026</td><td><a href="sources.html">provider</a></td></tr>
+        <tr><td>GEBCO 2025 grid</td><td>GEBCO Compilation Group</td><td><span class="flag">to verify</span></td><td class="mono">yearly</td><td class="mono">2025</td><td><a href="sources.html">provider</a></td></tr>
+        <tr><td>OBIS occurrences</td><td>OBIS</td><td>CC BY 4.0 for most datasets, others per dataset</td><td class="mono">weekly</td><td class="mono">18 Dec 2026</td><td><a href="sources.html">provider</a></td></tr>
+        <tr><td>WoRMS</td><td>WoRMS editorial board</td><td>Text CC BY; images CC BY-NC-SA</td><td class="mono">weekly</td><td class="mono">20 Dec 2026</td><td><a href="sources.html">provider</a></td></tr>
+        <tr><td>Argo floats</td><td>Argo GDAC</td><td>Freely available, acknowledgement requested</td><td class="mono">daily</td><td class="mono">22 Dec 2026</td><td><a href="sources.html">provider</a></td></tr>
+        <tr><td>Protected areas</td><td>UNEP-WCMC, WDPA</td><td>Bespoke terms: shown, not redistributed</td><td class="mono">monthly</td><td class="mono">Dec 2026</td><td><a href="sources.html">provider</a></td></tr>
+        <tr><td>Sea Ice Index</td><td>NSIDC</td><td><span class="flag">to verify</span></td><td class="mono">daily</td><td class="mono">21 Dec 2026</td><td><a href="sources.html">provider</a></td></tr>
+        <tr><td>IBTrACS storms</td><td>NOAA NCEI</td><td><span class="flag">terms unclear</span></td><td class="mono">weekly</td><td class="mono">19 Dec 2026</td><td><a href="sources.html">provider</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="stamp">Freshness dates <span class="sample">sample</span> · licences from the rights check of 23 Dec 2026</p>
+
+  <section class="kit" aria-labelledby="kit-h">
+    <h2 id="kit-h">Reuse a chart</h2>
+    <p>Every chart comes with its image, a caption, alt text and a citation. No data is handed out; the citation points to the provider.</p>
+    <div class="kit-row">
+      <figure class="kit-fig"><svg class="record" data-points="120" data-seed="11" role="img" aria-label="Sample chart: global anomaly since 1981"></svg><figcaption class="stamp">Global sea surface anomaly, 1981–2026</figcaption></figure>
+      <dl class="facts kit-facts">
+        <div><dt>Citation</dt><dd class="mono">Bathys (2026). Global sea surface anomaly. Data: NOAA OISST v2.1.</dd></div>
+        <div><dt>Image</dt><dd><a href="sources.html">PNG</a> · <a href="sources.html">SVG</a></dd></div>
+        <div><dt>Credit</dt><dd>Chart CC BY 4.0 Bathys · data NOAA NCEI</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="report-sec" id="report" aria-labelledby="rep-h">
+    <h2 id="rep-h">Spot an error?</h2>
+    <form class="report-form">
+      <label>What is wrong<textarea rows="3" placeholder="The page, the number, what you think it should be"></textarea></label>
+      <label>Source, if you have one<input type="text" placeholder="A link or a reference"></label>
+      <button class="btn primary" type="button">Send the report</button>
+    </form>
+    <p class="stamp">Reports are reviewed; accepted ones show as corrections on the record.</p>
+  </section>
+</main>
+<div data-site-footer></div>
+</body>
+</html>

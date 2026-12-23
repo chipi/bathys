@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-f="lumen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bathys mockup: Science</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="flavors.css">
+<script type="module" src="mockup.js"></script>
+</head>
+<body class="p-science">
+<div data-site-header></div>
+<main class="atlas" data-reg="2">
+  <header class="ai-head">
+    <h1>Science</h1>
+    <p class="ai-sub">How the ocean works, zone by zone, with the data behind each chart.</p>
+  </header>
+
+  <section class="xs" aria-labelledby="xs-h">
+    <h2 id="xs-h" class="vh">The ocean in section</h2>
+    <div class="xs-col" role="list">
+      <a role="listitem" id="sunlit" class="xs-z xs-1" href="#light"><span class="xs-n">Sunlit</span><span class="xs-d mono">0–200 m</span><span class="xs-w">Light enough to photosynthesise; most life you know</span></a>
+      <a role="listitem" id="twilight" class="xs-z xs-2" href="#light"><span class="xs-n">Twilight</span><span class="xs-d mono">200–1,000 m</span><span class="xs-w">Blue light fades out; animals rise each night to feed</span></a>
+      <a role="listitem" id="midnight" class="xs-z xs-3" href="#light"><span class="xs-n">Midnight</span><span class="xs-d mono">1,000–4,000 m</span><span class="xs-w">No sunlight; most light is made by animals</span></a>
+      <a role="listitem" id="abyss" class="xs-z xs-4" href="#light"><span class="xs-n">Abyss and trenches</span><span class="xs-d mono">4,000–10,935 m</span><span class="xs-w">Near freezing, crushing pressure, soft sediment plains</span></a>
+    </div>
+    <p class="stamp">Zone depths are conventional bands; real boundaries move with light and season.</p>
+  </section>
+
+  <nav class="pillars" aria-label="Pillars">
+    <a href="#light" aria-current="true">Light</a><a href="#light">Pressure</a><a href="#light">Temperature</a><a href="#light">Currents</a><a href="#light">Chemistry</a><a href="#light">Life</a>
+  </nav>
+
+  <section class="sc-101" id="light" aria-labelledby="l-h">
+    <div class="sc-text">
+      <h2 id="l-h">Light, 101</h2>
+      <p>Water absorbs sunlight colour by colour. Red is gone within the first few metres, then orange and yellow; by 100 m only blue and some green are left, and below about 1,000 m there is no sunlight at all.</p>
+      <p>That is why the sea looks blue, why a diver's red mask turns grey at depth, and why many deep animals are red: in the dark they are invisible.</p>
+      <p><a href="lab.html">Try it in the Lab</a></p>
+    </div>
+    <figure class="sc-chart">
+      <div class="absorb" role="img" aria-label="Depth to which each colour of sunlight reaches: red about 5 m, orange 15 m, yellow 30 m, green 50 m, blue past 100 m">
+        <span style="--c:#ff5a4a;--d:5%">red</span><span style="--c:#ff9a3c;--d:15%">orange</span><span style="--c:#ffd84a;--d:30%">yellow</span><span style="--c:#5ef2a0;--d:50%">green</span><span style="--c:#3fa0ff;--d:100%">blue</span>
+      </div>
+      <div class="axis"><span>0 m</span><span>50 m</span><span>100 m</span></div>
+      <figcaption class="stamp">Approximate penetration in clear open ocean <span class="sample">sample</span> · source to cite</figcaption>
+    </figure>
+  </section>
+</main>
+<div data-site-footer></div>
+</body>
+</html>

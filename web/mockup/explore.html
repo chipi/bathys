@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-f="lumen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bathys mockup: Globe</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="flavors.css">
+<script type="module" src="mockup.js"></script>
+</head>
+<body class="p-globe">
+<div data-site-header></div>
+<main class="globe-app" data-reg="1">
+  <div class="caustics" aria-hidden="true" data-only="openwater"></div>
+  <div class="g-stage" role="application" aria-label="Globe. Arrow keys rotate, plus and minus zoom, Escape closes panels.">
+    <div class="graticule" aria-hidden="true" data-only="notebook"></div>
+    <div class="g-wrap">
+      <img src="img/globe.png" alt="The globe centred on the Atlantic, showing seafloor depth" width="2048" height="2048">
+      <button class="g-pin k-place is-on" type="button" style="left:52.6%;top:38.6%" aria-pressed="true" aria-controls="g-panel"><span>Lucky Strike</span></button>
+      <button class="g-pin k-vessel" type="button" aria-pressed="false" style="left:45%;top:29%"><span>JOIDES Resolution <span class="sample">sample</span></span></button>
+      <button class="g-pin k-exp" type="button" aria-pressed="false" style="left:38%;top:43%"><span>Heatwave, day 14</span></button>
+      <svg class="g-track" viewBox="0 0 100 100" aria-hidden="true"><path d="M45 29 C 47 33, 50 36, 52.6 38.6"/></svg>
+    </div>
+  </div>
+
+  <div class="hud hud-top">
+    <span class="hud-alt mono">11,800 km <span class="hud-long">· above the surface</span></span>
+    <a class="btn hud-dive" href="science.html#sunlit">Go below the surface
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
+  </div>
+
+  <div class="hud hud-ctl" aria-label="View controls">
+    <button type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>
+    <button type="button" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+    <button type="button" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2-5M5 4v4h4"/></svg></button>
+    <button type="button" aria-label="North up"><svg viewBox="0 0 24 24"><path d="M12 3l3 9-3-2-3 2 3-9Zm0 18v-6"/></svg></button>
+    <span class="hud-relief mono">Relief ×5 · <button type="button" class="link-btn">1×</button></span>
+  </div>
+
+  <section class="g-layers" aria-labelledby="layers-h">
+    <h2 id="layers-h">Layers</h2>
+    <details class="lg" open>
+      <summary><span>Now</span><span class="lg-n mono">3 on</span></summary>
+      <ul>
+        <li><label><input type="checkbox" checked><span>Temperature</span><span class="l-src mono">OISST</span></label></li>
+        <li><label><input type="checkbox" checked><span>Anomaly</span><span class="l-src mono">OISST</span></label></li>
+        <li><label><input type="checkbox"><span>Heatwaves</span><span class="l-src mono">Bathys / OISST</span></label></li>
+        <li><label><input type="checkbox"><span>Bleaching alerts</span><span class="l-src mono">to verify</span></label></li>
+        <li><label><input type="checkbox"><span>Currents</span><span class="l-src mono">to verify</span></label></li>
+        <li><label><input type="checkbox" checked><span>Events</span><span class="l-src mono">Bathys</span></label></li>
+      </ul>
+    </details>
+    <details class="lg">
+      <summary><span>Life</span><span class="lg-n mono">0 on</span></summary>
+      <ul>
+        <li><label><input type="checkbox"><span>Biodiversity</span><span class="l-src mono">OBIS</span></label></li>
+        <li><label><input type="checkbox"><span>Chlorophyll</span><span class="l-src mono">NASA Ocean Colour</span></label></li>
+        <li><label><input type="checkbox"><span>Protected areas</span><span class="l-src mono">WDPA, view only</span></label></li>
+      </ul>
+    </details>
+    <details class="lg">
+      <summary><span>Seafloor and places</span><span class="lg-n mono">1 on</span></summary>
+      <ul>
+        <li><label><input type="checkbox"><span>Depth zones</span><span class="l-src mono">GEBCO</span></label></li>
+        <li><label><input type="checkbox" checked><span>Places</span><span class="l-src mono">Bathys Atlas</span></label></li>
+        <li><label><input type="checkbox"><span>Dive sites</span><span class="l-src mono">Bathys Atlas</span></label></li>
+      </ul>
+    </details>
+    <details class="lg">
+      <summary><span>Vessels and instruments</span><span class="lg-n mono">1 on</span></summary>
+      <ul>
+        <li><label><input type="checkbox" checked><span>Research vessels</span><span class="l-src mono">to verify</span></label></li>
+        <li><label><input type="checkbox"><span>Argo floats</span><span class="l-src mono">Argo GDAC</span></label></li>
+      </ul>
+    </details>
+    <div class="legend">
+      <span class="legend-t">Anomaly, °C, against 1971–2000</span>
+      <span class="legend-bar" aria-hidden="true"></span>
+      <span class="legend-ticks mono"><span>−2</span><span>0</span><span>+2</span></span>
+    </div>
+  </section>
+
+  <aside class="g-panel" id="g-panel" aria-labelledby="feat-h">
+    <button class="g-close" type="button" aria-label="Close the panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="feat-h">Lucky Strike</h2>
+    <p class="meta label">Place · hydrothermal vent field</p>
+    <p>Black smokers on a volcano inside the rift valley of the Mid-Atlantic Ridge, south-west of the Azores. Mussels, shrimp and microbes here live on the chemistry of the vents, not on sunlight.</p>
+    <dl class="facts">
+      <div><dt>Position</dt><dd class="mono">37°17′ N 32°16′ W</dd></div>
+      <div><dt>Depth</dt><dd class="mono">≈ 1,700 m <button class="ev" type="button" aria-label="Evidence for the depth" data-claim="The vent field lies at about 1,700 m." data-obs="GEBCO 2025 grid · cell 37.29N 32.27W · measured" data-src="GEBCO Compilation Group (2025), GEBCO 2025 Grid"></button></dd></div>
+      <div><dt>Found</dt><dd class="mono">1992</dd></div>
+      <div><dt>Anomaly today</dt><dd class="mono">+0.4 °C <span class="sample">sample</span><span class="stamp">as of 22 Dec 2026 · OISST v2.1</span></dd></div>
+    </dl>
+    <p><a class="btn primary" href="place.html">Open the Atlas page</a></p>
+  </aside>
+
+  <p class="g-hint" hidden>Choose a point on the globe to open it.</p>
+  <div class="g-time">
+    <button class="play" type="button" aria-label="Play the record from 1981"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+    <div class="scrub">
+      <label for="t" class="scrub-d mono">22 December 2026</label>
+      <input id="t" type="range" min="1981" max="2026" value="2026" step="1">
+      <div class="scrub-ticks mono" aria-hidden="true"><span>1981</span><span>1990</span><span>2000</span><span>2010</span><span>2020</span><span>today</span></div>
+    </div>
+    <div class="scrub-ranges" role="group" aria-label="Range">
+      <button type="button">1 y</button><button type="button">10 y</button><button type="button" aria-pressed="true">All</button>
+    </div>
+  </div>
+</main>
+</body>
+</html>

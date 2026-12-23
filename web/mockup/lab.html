@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-f="lumen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bathys mockup: Lab</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="flavors.css">
+<script type="module" src="mockup.js"></script>
+</head>
+<body class="p-lab">
+<div data-site-header></div>
+<main class="atlas" data-reg="1">
+  <header class="ai-head">
+    <h1>Lab</h1>
+    <p class="ai-sub">Instruments to try. Move the depth and watch what the water does.</p>
+  </header>
+
+  <div class="lab-grid">
+    <section class="lab-tool" aria-labelledby="lt1">
+      <h2 id="lt1">Light at depth</h2>
+      <label class="lab-l" for="d1">Depth <output id="o1" class="mono">10 m</output></label>
+      <input id="d1" type="range" min="0" max="120" value="10" step="1">
+      <div class="lab-swatches" id="sw" aria-live="polite">
+        <span data-r="5" style="--c:#ff5a4a">red</span><span data-r="15" style="--c:#ff9a3c">orange</span><span data-r="30" style="--c:#ffd84a">yellow</span><span data-r="50" style="--c:#5ef2a0">green</span><span data-r="110" style="--c:#3fa0ff">blue</span>
+      </div>
+      <p class="stamp">Colours reaching this depth in clear open water <span class="sample">sample</span></p>
+    </section>
+
+    <section class="lab-tool" aria-labelledby="lt2">
+      <h2 id="lt2">Pressure at depth</h2>
+      <label class="lab-l" for="d2">Depth <output id="o2" class="mono">10 m</output></label>
+      <input id="d2" type="range" min="0" max="11000" value="10" step="10">
+      <p class="lab-big mono" id="p2" aria-live="polite">2 bar</p>
+      <p class="stamp">About 1 bar for every 10 m of seawater, plus 1 bar of air at the surface</p>
+    </section>
+
+    <section class="lab-tool lab-later" aria-labelledby="lt3">
+      <h2 id="lt3">Dive profile</h2>
+      <p>The decompression simulator comes after its engine is validated: a wrong dive table is a safety risk.</p>
+      <p class="stamp">Planned · not a dive-planning tool</p>
+    </section>
+  </div>
+</main>
+<div data-site-footer></div>
+<script>
+  const d1 = document.getElementById("d1"), o1 = document.getElementById("o1");
+  const upd1 = () => { o1.textContent = d1.value + " m"; document.querySelectorAll("#sw span").forEach((s) => s.classList.toggle("gone", Number(d1.value) > Number(s.dataset.r))); };
+  d1.addEventListener("input", upd1); upd1();
+  const d2 = document.getElementById("d2"), o2 = document.getElementById("o2"), p2 = document.getElementById("p2");
+  const upd2 = () => { const m = Number(d2.value); o2.textContent = m.toLocaleString("en") + " m"; p2.textContent = (1 + m / 10).toLocaleString("en", { maximumFractionDigits: 0 }) + " bar"; };
+  d2.addEventListener("input", upd2); upd2();
+</script>
+</body>
+</html>

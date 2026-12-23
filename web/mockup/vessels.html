@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-f="lumen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bathys mockup: Research vessels</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="flavors.css">
+<script type="module" src="mockup.js"></script>
+</head>
+<body class="p-vessels">
+<div data-site-header></div>
+<main class="vessels" data-reg="1">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="species.html">Atlas</a> / <span aria-current="page">Vessels</span></nav>
+  <header class="v-head">
+    <h1>Research vessels</h1>
+    <p>The ships that measure the ocean, past and present. <span class="sample">sample list</span></p>
+    <div class="seg" role="group" aria-label="Filter"><button type="button" aria-pressed="true">All</button><button type="button">At sea now</button><button type="button">Historic</button><button type="button">Submersibles</button></div>
+  </header>
+
+  <div class="v-grid">
+    <section class="v-list" aria-label="Vessels">
+      <div class="table-scroll">
+        <table class="data">
+          <thead><tr><th>Vessel</th><th>Kind</th><th>Years</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr class="is-on"><td><a class="chip k-vessel" href="vessels.html">JOIDES Resolution</a></td><td>Drill ship</td><td class="mono">1985–2024</td><td>Retired</td></tr>
+            <tr><td><a class="chip k-vessel" href="vessels.html">HMS Challenger</a></td><td>Survey ship</td><td class="mono">1872–1876</td><td>Historic</td></tr>
+            <tr><td><a class="chip k-vessel" href="vessels.html">Calypso</a></td><td>Research ship</td><td class="mono">1950–1996</td><td>Historic</td></tr>
+            <tr><td><a class="chip k-vessel" href="vessels.html">Alvin</a></td><td>Submersible</td><td class="mono">1964–</td><td>Active</td></tr>
+            <tr><td><a class="chip k-vessel" href="vessels.html">Vessel on station</a></td><td>Research ship</td><td class="mono">—</td><td>At sea <span class="sample">sample</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <article class="v-detail" aria-labelledby="v-h">
+      <figure class="v-fig">
+        <img src="img/vessel.png" alt="A white research vessel at sea with an A-frame crane at the stern and a yellow ROV on deck" width="2496" height="1664" loading="lazy">
+        <figcaption>Illustration generated for this mockup, not the ship itself</figcaption>
+      </figure>
+      <h2 id="v-h">JOIDES Resolution</h2>
+      <p class="label">Vessel · drill ship</p>
+      <p>For almost four decades the drill ship recovered cores of the seafloor and the rock beneath it, the record of the ocean's past climate.</p>
+      <dl class="facts">
+        <div><dt>Operated</dt><dd class="mono">1985–2024</dd></div>
+        <div><dt>Programme</dt><dd>Ocean drilling programmes (ODP, IODP)</dd></div>
+        <div><dt>Length</dt><dd class="mono">143 m <span class="sample">sample</span></dd></div>
+        <div><dt>Cores</dt><dd>Seafloor sediment and crust from every ocean</dd></div>
+      </dl>
+      <h3>Track</h3>
+      <figure class="v-track">
+        <img src="img/globe.png" alt="Globe with the vessel's expedition track" width="2048" height="2048" loading="lazy">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 40 C 40 45, 46 55, 52 60 S 64 70, 70 66"/></svg>
+        <figcaption class="stamp">Expedition track <span class="sample">sample</span></figcaption>
+      </figure>
+      <p class="report"><a href="sources.html#report">Spot an error?</a></p>
+    </article>
+  </div>
+</main>
+<div data-site-footer></div>
+</body>
+</html>

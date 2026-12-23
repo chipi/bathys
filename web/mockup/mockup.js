@@ -1,0 +1,230 @@
+const FLAVORS = [
+  { id: "lumen", name: "Bioluminescent Atlas" },
+  { id: "notebook", name: "Field Notebook" },
+  { id: "openwater", name: "Open Water Light" },
+];
+
+const PAGES = [
+  { href: "index.html", name: "Home" },
+  { href: "explore.html", name: "Globe" },
+  { href: "pulse.html", name: "Pulse" },
+  { href: "event.html", name: "Event" },
+  { href: "stories-index.html", name: "Stories" },
+  { href: "stories.html", name: "Story" },
+  { href: "atlas.html", name: "Atlas" },
+  { href: "place.html", name: "Place" },
+  { href: "species.html", name: "Species" },
+  { href: "vessels.html", name: "Vessels" },
+  { href: "science.html", name: "Science" },
+  { href: "lab.html", name: "Lab" },
+  { href: "sources.html", name: "Data" },
+];
+
+const NAV = [
+  { href: "explore.html", name: "Globe" },
+  { href: "pulse.html", name: "Pulse", also: ["event.html"] },
+  { href: "stories-index.html", name: "Stories", also: ["stories.html"] },
+  { href: "atlas.html", name: "Atlas", also: ["species.html", "vessels.html", "place.html"] },
+  { href: "science.html", name: "Science" },
+  { href: "lab.html", name: "Lab" },
+  { href: "sources.html", name: "Data" },
+];
+
+const BOTTOM = [
+  { href: "explore.html", name: "Globe", icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18" },
+  { href: "pulse.html", name: "Pulse", also: ["event.html"], icon: "M3 12h4l2-5 4 10 2-5h6" },
+  { href: "stories-index.html", name: "Stories", also: ["stories.html"], icon: "M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4V4Zm4 5h6M9 13h6" },
+  { href: "atlas.html", name: "Atlas", also: ["species.html", "vessels.html", "place.html"], icon: "M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2V6Zm5-2v14m6-12v14" },
+  { href: "sources.html", name: "More", also: ["science.html", "lab.html"], icon: "M5 12h.01M12 12h.01M19 12h.01" },
+];
+
+const params = new URLSearchParams(location.search);
+const current = FLAVORS.some((f) => f.id === params.get("f")) ? params.get("f") : "lumen";
+document.documentElement.dataset.f = current;
+
+const here = location.pathname.split("/").pop() || "index.html";
+
+function withFlavor(href, flavor = current) {
+  const [path, hash] = href.split("#");
+  return `${path}?f=${flavor}${hash ? "#" + hash : ""}`;
+}
+
+function el(tag, attrs = {}, children = []) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "text") node.textContent = v;
+    else if (k === "html") node.innerHTML = v;
+    else node.setAttribute(k, v);
+  }
+  for (const c of children) node.append(c);
+  return node;
+}
+
+function isHere(item) {
+  return item.href === here || (item.also || []).includes(here);
+}
+
+function compareBar() {
+  const bar = el("div", { class: "mk-bar", role: "region", "aria-label": "Mockup: compare flavors" });
+  const flavors = el("div", { class: "mk-group" }, [el("span", { class: "mk-label", text: "Flavor" })]);
+  FLAVORS.forEach((f, i) => {
+    const a = el("a", { href: withFlavor(here + location.hash, f.id), class: "mk-chip", text: `${i + 1} ${f.name}` });
+    if (f.id === current) a.setAttribute("aria-current", "true");
+    flavors.append(a);
+  });
+  const pages = el("div", { class: "mk-group mk-pages" }, [el("span", { class: "mk-label", text: "Page" })]);
+  for (const p of PAGES) {
+    const a = el("a", { href: withFlavor(p.href), class: "mk-page", text: p.name });
+    if (p.href === here) a.setAttribute("aria-current", "page");
+    pages.append(a);
+  }
+  bar.append(pages);
+  return bar;
+}
+
+function siteHeader() {
+  const header = el("header", { class: "site-header" });
+  header.append(el("a", { href: withFlavor("index.html"), class: "wordmark", text: "bathys" }));
+  const nav = el("nav", { class: "site-nav", "aria-label": "Main" });
+  const list = el("ul");
+  for (const n of NAV) {
+    const a = el("a", { href: withFlavor(n.href), text: n.name });
+    if (isHere(n)) a.setAttribute("aria-current", "page");
+    list.append(el("li", {}, [a]));
+  }
+  nav.append(list);
+  const search = el("button", { class: "search", type: "button", "aria-label": "Search Bathys" });
+  search.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="search-hint">Search</span>';
+  header.append(nav, search);
+  return header;
+}
+
+function bottomBar() {
+  const nav = el("nav", { class: "bottom-bar", "aria-label": "Main, mobile" });
+  for (const b of BOTTOM) {
+    const a = el("a", { href: withFlavor(b.href) });
+    a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${b.icon}"/></svg><span>${b.name}</span>`;
+    if (isHere(b)) a.setAttribute("aria-current", "page");
+    nav.append(a);
+  }
+  return nav;
+}
+
+function siteFooter() {
+  const f = el("footer", { class: "site-footer" });
+  f.innerHTML = `
+    <p class="footer-line">Bathys follows the ocean from the surface to the seabed, with the source of every number.</p>
+    <p class="footer-small">Text and illustrations CC BY 4.0 · code MIT · provider data stays with its providers: <a href="${withFlavor("sources.html")}">sources and credits</a> · <a href="${withFlavor("sources.html")}#report">Spot an error?</a></p>
+    <p class="footer-small">Mockup. Figures marked <span class="sample">sample</span> are placeholders, not measurements; illustrations are generated stand-ins.</p>`;
+  return f;
+}
+
+function series(n, seed, drift) {
+  let x = seed;
+  const rand = () => ((x = (x * 9301 + 49297) % 233280) / 233280);
+  const out = [];
+  let v = -0.3;
+  for (let i = 0; i < n; i++) {
+    v += (rand() - 0.5) * 0.2 + Math.sin(i / 7) * 0.012;
+    v *= 0.95;
+    out.push(v + i * drift);
+  }
+  return out;
+}
+
+function drawRecord(svg) {
+  const w = 600, h = Number(svg.dataset.h || 140), pad = 8;
+  const n = Number(svg.dataset.points || 150);
+  const data = series(n, Number(svg.dataset.seed || 7), Number(svg.dataset.drift || 0.0065));
+  const min = Math.min(...data, -0.7), max = Math.max(...data, 1.1);
+  const y = (v) => h - pad - ((v - min) / (max - min)) * (h - pad * 2);
+  const x = (i) => (i / (n - 1)) * w;
+  const line = data.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.setAttribute("preserveAspectRatio", "none");
+  svg.innerHTML = `<line class="rec-base" x1="0" x2="${w}" y1="${y(0)}" y2="${y(0)}"/>
+    <path class="rec-area" d="${line}L${w},${h}L0,${h}Z"/>
+    <path class="rec-line" d="${line}"/>
+    <circle class="rec-now" cx="${x(n - 1)}" cy="${y(data[n - 1])}" r="4"/>`;
+}
+
+function evidence() {
+  const drawer = el("aside", { class: "drawer", id: "drawer", "aria-label": "Evidence", hidden: "" });
+  drawer.innerHTML = `<div class="drawer-in">
+    <button type="button" class="drawer-close" aria-label="Close evidence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 class="drawer-title">Evidence</h2>
+    <ol class="chain">
+      <li><span class="chain-k">Claim</span><span class="chain-v" data-claim></span></li>
+      <li><span class="chain-k">Observation</span><span class="chain-v mono" data-obs></span></li>
+      <li><span class="chain-k">Source</span><span class="chain-v" data-src></span></li>
+    </ol>
+    <p class="drawer-note">Every claim on Bathys opens to its source like this. <span class="sample">sample</span></p>
+  </div>`;
+  document.body.append(drawer);
+  const open = (btn) => {
+    drawer.querySelector("[data-claim]").textContent = btn.dataset.claim || "";
+    drawer.querySelector("[data-obs]").textContent = btn.dataset.obs || "";
+    drawer.querySelector("[data-src]").textContent = btn.dataset.src || "";
+    drawer.hidden = false;
+    requestAnimationFrame(() => drawer.classList.add("open"));
+    drawer.querySelector(".drawer-close").focus();
+  };
+  const close = () => { drawer.classList.remove("open"); setTimeout(() => (drawer.hidden = true), 300); };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".ev");
+    if (b) { e.preventDefault(); open(b); }
+    if (e.target.closest(".drawer-close")) close();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !drawer.hidden) close(); });
+}
+
+function reveal() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    for (const en of entries) if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll("[data-reveal]").forEach((n) => { n.classList.add("pre"); io.observe(n); });
+}
+
+function init() {
+  document.body.prepend(compareBar());
+  const slot = document.querySelector("[data-site-header]");
+  if (slot) slot.replaceWith(siteHeader());
+  const fslot = document.querySelector("[data-site-footer]");
+  if (fslot) fslot.replaceWith(siteFooter());
+  document.body.append(bottomBar());
+  document.querySelectorAll("a[href]").forEach((a) => {
+    const href = a.getAttribute("href");
+    if (/^[a-z]+\.html(#.*)?$/.test(href)) a.setAttribute("href", withFlavor(href));
+  });
+  document.querySelectorAll("svg.record").forEach(drawRecord);
+  evidence();
+  reveal();
+  const panel = document.getElementById("g-panel");
+  const hint = document.querySelector(".g-hint");
+  document.querySelectorAll(".g-pin[aria-pressed]").forEach((pin) => {
+    pin.addEventListener("click", () => {
+      document.querySelectorAll(".g-pin[aria-pressed]").forEach((p) => { p.classList.remove("is-on"); p.setAttribute("aria-pressed", "false"); });
+      pin.classList.add("is-on"); pin.setAttribute("aria-pressed", "true");
+      if (panel) panel.hidden = pin.getAttribute("aria-controls") !== "g-panel";
+      if (hint) { hint.hidden = !panel || !panel.hidden; hint.textContent = panel && panel.hidden ? "This point's page is not in the mockup." : ""; }
+    });
+  });
+  const close = document.querySelector(".g-close");
+  if (close && panel) close.addEventListener("click", () => {
+    panel.hidden = true;
+    document.querySelectorAll(".g-pin[aria-pressed]").forEach((p) => { p.classList.remove("is-on"); p.setAttribute("aria-pressed", "false"); });
+    if (hint) { hint.hidden = false; hint.textContent = "Choose a point on the globe to open it."; }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.target.closest("input, textarea, select")) return;
+    const i = FLAVORS.findIndex((f) => f.id === current);
+    let next = null;
+    if (e.key === "]") next = FLAVORS[(i + 1) % FLAVORS.length];
+    if (e.key === "[") next = FLAVORS[(i + FLAVORS.length - 1) % FLAVORS.length];
+    if (/^[1-3]$/.test(e.key)) next = FLAVORS[Number(e.key) - 1];
+    if (next) location.href = withFlavor(here + location.hash, next.id);
+  });
+}
+
+init();

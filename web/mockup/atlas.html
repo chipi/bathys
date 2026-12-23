@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-f="lumen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bathys mockup: Atlas</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="flavors.css">
+<script type="module" src="mockup.js"></script>
+</head>
+<body class="p-atlasindex">
+<div data-site-header></div>
+<main class="atlas" data-reg="1">
+  <header class="ai-head">
+    <h1>Atlas</h1>
+    <p class="ai-sub">Every place, species, vessel, expedition and person in Bathys, each with its sources. <span class="sample">sample counts</span></p>
+  </header>
+
+  <nav class="kinds" aria-label="Kinds">
+    <a href="atlas.html" aria-current="page"><span class="chip k-place">Places</span><span class="mono">412</span></a>
+    <a href="species.html"><span class="chip k-species">Species</span><span class="mono">1,960</span></a>
+    <a href="vessels.html"><span class="chip k-vessel">Vessels</span><span class="mono">86</span></a>
+    <a href="atlas.html"><span class="chip k-exp">Expeditions</span><span class="mono">240</span></a>
+    <a href="atlas.html"><span class="chip k-vessel">People</span><span class="mono">130</span></a>
+    <a href="event.html"><span class="chip k-exp">Events</span><span class="mono">12 open</span></a>
+  </nav>
+
+  <div class="ai-tools">
+    <div class="seg" role="group" aria-label="Ocean"><button type="button" aria-pressed="true">All oceans</button><button type="button">Atlantic</button><button type="button">Pacific</button><button type="button">Indian</button><button type="button">Southern</button><button type="button">Arctic</button></div>
+    <div class="seg" role="group" aria-label="Depth"><button type="button" aria-pressed="true">Any depth</button><button type="button">Sunlit</button><button type="button">Twilight</button><button type="button">Midnight</button><button type="button">Abyss</button></div>
+  </div>
+
+  <div class="views seg" role="group" aria-label="View">
+    <button type="button" aria-pressed="true" data-view="depth">By depth</button><button type="button" aria-pressed="false" data-view="table">Table</button>
+  </div>
+
+  <figure class="descent" data-pane="depth" aria-label="Places placed at their depth, from the surface to the trenches">
+    <ol class="dz-bands" aria-hidden="true">
+      <li style="--h:12%"><span>Sunlit · 0–200 m</span></li>
+      <li style="--h:18%"><span>Twilight · 200–1,000 m</span></li>
+      <li style="--h:32%"><span>Midnight · 1,000–4,000 m</span></li>
+      <li style="--h:16%"><span>Abyss · 4,000–6,000 m</span></li>
+      <li style="--h:22%"><span>Trenches · 6,000–10,935 m</span></li>
+    </ol>
+    <ol class="dz-places"><li class="dz-p" style="--y:3.5%"><a class="chip k-place" href="place.html">Sargasso Sea</a><span class="mono">surface</span></li><li class="dz-p" style="--y:7%"><a class="chip k-place" href="place.html">Great Barrier Reef</a><span class="mono">0–100 m</span></li><li class="dz-p" style="--y:10%"><a class="chip k-place" href="place.html">Cocos Island</a><span class="mono">0–400 m</span></li><li class="dz-p" style="--y:21%"><a class="chip k-place" href="place.html">Strait of Gibraltar</a><span class="mono">300–900 m</span></li><li class="dz-p" style="--y:36%"><a class="chip k-place" href="place.html">Lucky Strike</a><span class="mono">1,700 m</span></li><li class="dz-p" style="--y:44%"><a class="chip k-place" href="place.html">Mid-Atlantic Ridge, Azores segment</a><span class="mono">800–3,000 m</span></li><li class="dz-p" style="--y:98%"><a class="chip k-place" href="place.html">Challenger Deep</a><span class="mono">10,935 m</span></li></ol>
+    <figcaption class="stamp">Depth scale stretched near the surface so shallow places stay readable</figcaption>
+  </figure>
+
+  <div class="table-scroll" data-pane="table" hidden>
+    <table class="data ai-table">
+      <thead><tr><th>Place</th><th>Kind</th><th>Ocean</th><th>Depth</th><th>Records</th></tr></thead>
+      <tbody>
+        <tr><td><a class="chip k-place" href="place.html">Lucky Strike</a></td><td>Hydrothermal vent field</td><td>North Atlantic</td><td class="mono">1,700 m</td><td class="mono">318</td></tr>
+        <tr><td><a class="chip k-place" href="place.html">Mid-Atlantic Ridge, Azores segment</a></td><td>Ridge</td><td>North Atlantic</td><td class="mono">800–3,000 m</td><td class="mono">2,140</td></tr>
+        <tr><td><a class="chip k-place" href="place.html">Challenger Deep</a></td><td>Trench</td><td>Pacific</td><td class="mono">10,935 m</td><td class="mono">41</td></tr>
+        <tr><td><a class="chip k-place" href="place.html">Sargasso Sea</a></td><td>Sea</td><td>North Atlantic</td><td class="mono">surface</td><td class="mono">5,602</td></tr>
+        <tr><td><a class="chip k-place" href="place.html">Cocos Island</a></td><td>Island and seamounts</td><td>Pacific</td><td class="mono">0–400 m</td><td class="mono">1,288</td></tr>
+        <tr><td><a class="chip k-place" href="place.html">Great Barrier Reef</a></td><td>Reef system</td><td>Pacific</td><td class="mono">0–100 m</td><td class="mono">48,120</td></tr>
+        <tr><td><a class="chip k-place" href="place.html">Strait of Gibraltar</a></td><td>Strait</td><td>Atlantic–Mediterranean</td><td class="mono">300–900 m</td><td class="mono">904</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="stamp">Records: OBIS occurrences inside each place <span class="sample">sample</span></p>
+
+  <section class="ai-time" aria-labelledby="ait-h">
+    <h2 id="ait-h">Expeditions over time</h2>
+    <svg class="record" data-points="140" data-seed="23" data-drift="0.004" role="img" aria-label="Sample line: number of recorded expeditions per year since 1872, rising after 1950"></svg>
+    <div class="axis"><span>1872</span><span>1900</span><span>1950</span><span>2000</span><span>today</span></div>
+  </section>
+</main>
+<script>
+  document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-view]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    document.querySelectorAll("[data-pane]").forEach((p) => { p.hidden = p.dataset.pane !== b.dataset.view; });
+  }));
+</script>
+<div data-site-footer></div>
+</body>
+</html>

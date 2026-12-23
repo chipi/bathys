@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-f="lumen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bathys mockup: Marine heatwave, Sargasso Sea</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="flavors.css">
+<script type="module" src="mockup.js"></script>
+</head>
+<body class="p-atlas p-event">
+<div data-site-header></div>
+<main class="atlas" data-reg="1">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="pulse.html">Pulse</a> / <a href="pulse.html">Events</a> / <span aria-current="page">Marine heatwave, Sargasso Sea</span></nav>
+
+  <header class="ev-head">
+    <h1>Marine heatwave, Sargasso Sea</h1>
+    <p class="a-latin"><span class="a-auth">Event · day 14 · category 2</span> <span class="badge b-detected">detected</span></p>
+    <ul class="a-keys">
+      <li><span class="label">Since</span><span class="a-k mono">9 Dec 2026</span></li>
+      <li><span class="label">Peak anomaly</span><span class="a-k mono">+2.3 °C</span><button class="ev" type="button" aria-label="Evidence for the peak" data-claim="The heatwave peaked 2.3 °C above its seasonal average." data-obs="NOAA OISST v2.1 · sst anomaly · 2026-12-19 · box 25–32°N 55–70°W" data-src="NOAA NCEI, OISST v2.1"></button></li>
+      <li><span class="label">Area</span><span class="a-k mono">410,000 km²</span></li>
+      <li><span class="label">Status</span><span class="a-k">Detected by Bathys, not yet confirmed</span></li>
+    </ul>
+    <p class="stamp">All figures <span class="sample">sample</span> · as of 22 Dec 2026 · OISST v2.1</p>
+  </header>
+
+  <div class="a-body">
+    <div class="a-main">
+      <section class="a-sec" aria-labelledby="days-h">
+        <h2 id="days-h">Day by day</h2>
+        <svg class="record" data-points="60" data-seed="31" data-drift="0.02" role="img" aria-label="Sample line: daily anomaly over the event's area, rising past the threshold on 9 December"></svg>
+        <div class="axis"><span>20 Nov</span><span>1 Dec</span><span>9 Dec</span><span>today</span></div>
+        <p class="stamp">Dashed line: the 90th-percentile threshold for these days of the year, 1982–2011 <span class="sample">sample</span></p>
+      </section>
+
+      <details class="method" open>
+        <summary>How it was detected</summary>
+        <dl>
+          <dt>What it shows</dt><dd>Sea surface temperature above the seasonal 90th percentile for five days or more over a connected area.</dd>
+          <dt>How it was made</dt><dd>Daily OISST v2.1 cells against a 1982–2011 climatology, the standard marine heatwave definition.</dd>
+          <dt>What it's not</dt><dd>Not a forecast, and not yet confirmed by an independent source.</dd>
+        </dl>
+      </details>
+    </div>
+
+    <aside class="a-side">
+      <section class="a-panel">
+        <h2 class="label">Verification</h2>
+        <ol class="timeline">
+          <li><span class="t-y mono">14 Dec</span><span>Detected by Bathys <span class="badge b-detected">detected</span></span></li>
+          <li><span class="t-y mono">—</span><span>Awaiting an authoritative source</span></li>
+        </ol>
+      </section>
+      <section class="a-panel">
+        <h2 class="label">Corrections</h2>
+        <p class="stamp">None for this event. Corrections stay visible on the record.</p>
+      </section>
+      <section class="a-panel">
+        <h2 class="label">Related</h2>
+        <ul class="rel">
+          <li><a class="chip k-place" href="place.html">Sargasso Sea</a></li>
+          <li><a class="chip k-exp" href="pulse.html">All open events</a></li>
+          <li><a class="chip k-exp" href="explore.html">On the globe</a></li>
+        </ul>
+      </section>
+      <p class="report"><a href="sources.html#report">Spot an error?</a></p>
+    </aside>
+  </div>
+</main>
+<div data-site-footer></div>
+</body>
+</html>

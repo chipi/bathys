@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-f="lumen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bathys mockup: Pulse</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="flavors.css">
+<script type="module" src="mockup.js"></script>
+</head>
+<body class="p-pulse">
+<div data-site-header></div>
+<main class="pulse" data-reg="1">
+  <header class="pl-head">
+    <h1>Pulse</h1>
+    <p class="pl-sub">The ocean now, set in its record since 1981. <span class="sample">sample</span></p>
+  </header>
+
+  <section class="pl-orbit" aria-labelledby="map-h">
+    <div class="sec-head"><h2 id="map-h">Sea surface anomaly</h2>
+      <div class="seg" role="group" aria-label="Range"><button type="button" aria-pressed="true">Today</button><button type="button">30 d</button><button type="button">1 y</button><button type="button">Since 1981</button></div></div>
+    <div class="orbit">
+      <ul class="orbit-figs orbit-l">
+        <li class="of of-1"><span class="label">Global mean anomaly</span><span class="fig num">+0.61 °C</span><span class="delta num">+0.04 on last week</span><span class="stamp">as of 22 Dec 2026 · OISST v2.1</span></li>
+        <li class="of of-2"><span class="label">Area in marine heatwave</span><span class="fig num">21 %</span><span class="delta num">+2 pts on last week</span><span class="stamp">as of 22 Dec 2026 · Bathys detection</span></li>
+      </ul>
+      <figure class="orbit-globe">
+        <div class="anom">
+          <img src="img/globe.png" alt="Globe with sea surface temperature anomaly: warmer than usual in the western North Atlantic and the tropics" width="2048" height="2048">
+          <span class="anom-warm" style="left:30%;top:36%;width:28%;height:20%"></span>
+          <span class="anom-warm" style="left:48%;top:52%;width:20%;height:16%"></span>
+          <span class="anom-cool" style="left:60%;top:24%;width:16%;height:12%"></span>
+        </div>
+        <div class="legend"><span class="legend-t">°C against 1971–2000</span><span class="legend-bar" aria-hidden="true"></span><span class="legend-ticks mono"><span>−2</span><span>0</span><span>+2</span></span></div>
+        <figcaption class="stamp">NOAA OISST v2.1 · 22 Dec 2026 · 0.25° grid <span class="sample">sample</span></figcaption>
+      </figure>
+      <ul class="orbit-figs orbit-r">
+        <li class="of of-3"><span class="label">Bleaching alerts active</span><span class="fig num">37</span><span class="delta num">−5 on last week</span><span class="stamp">as of 21 Dec 2026 · source to verify</span></li>
+        <li class="of of-4"><span class="label">Arctic sea ice</span><span class="fig num">11.2 M km²</span><span class="delta num">−0.4 on 1991–2020</span><span class="stamp">as of 21 Dec 2026 · NSIDC</span></li>
+      </ul>
+    </div>
+  </section>
+  <div class="pl-grid">
+
+    <section class="pl-events" aria-labelledby="ev-h">
+      <div class="sec-head"><h2 id="ev-h">Events</h2><span class="stamp">12 open</span></div>
+      <div class="table-scroll">
+        <table class="data">
+          <thead><tr><th>Event</th><th>Place</th><th>Since</th><th>Severity</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><a href="event.html">Marine heatwave</a></td><td><a class="chip k-place" href="place.html">Sargasso Sea</a></td><td class="mono">9 Dec</td><td class="mono">category 2</td><td><span class="badge b-detected">detected</span></td></tr>
+            <tr><td><a href="event.html">Marine heatwave</a></td><td><a class="chip k-place" href="place.html">Gulf of Guinea</a></td><td class="mono">28 Nov</td><td class="mono">category 1</td><td><span class="badge b-confirmed">confirmed</span></td></tr>
+            <tr><td><a href="event.html">Coral bleaching alert</a></td><td><a class="chip k-place" href="place.html">Coral Sea</a></td><td class="mono">15 Dec</td><td class="mono">alert 1</td><td><span class="badge b-confirmed">confirmed</span></td></tr>
+            <tr><td><a href="event.html">Coral bleaching alert</a></td><td><a class="chip k-place" href="place.html">Great Barrier Reef</a></td><td class="mono">12 Dec</td><td class="mono">—</td><td><span class="badge b-retracted"><span>retracted</span></span></td></tr>
+            <tr><td><a href="event.html">Tropical cyclone</a></td><td><a class="chip k-place" href="place.html">South Indian Ocean</a></td><td class="mono">20 Dec</td><td class="mono">category 3</td><td><span class="badge b-confirmed">confirmed</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="stamp">All events <span class="sample">sample</span> · storms from IBTrACS (terms unclear)</p>
+    </section>
+  </div>
+
+  <section class="pl-month" aria-labelledby="mo-h">
+    <h2 id="mo-h">This month in the ocean</h2>
+    <svg class="record" data-points="160" data-seed="5" role="img" aria-label="Sample line: global anomaly over 2026, ending at its yearly high"></svg>
+    <div class="axis"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span><span>today</span></div>
+  </section>
+
+  <details class="method">
+    <summary>How this is made <span class="sum-teaser">What it shows, how it was made, how robust it is</span></summary>
+    <dl>
+      <dt>What it shows</dt><dd>Daily sea surface temperature against the 1971–2000 average, and the events detected or confirmed in it.</dd>
+      <dt>Why it matters</dt><dd>Sustained warm water drives heatwaves and coral bleaching.</dd>
+      <dt>How it was made</dt><dd>Area-weighted mean of OISST v2.1 over 60°S–60°N; heatwaves by a 90th-percentile threshold held five days or more.</dd>
+      <dt>Data robustness</dt><dd><table class="robust"><tr><td>Source authority</td><td class="r-strong">STRONG</td><td>NOAA climate data record</td></tr><tr><td>Spatial coverage</td><td class="r-strong">STRONG</td><td>Global, 0.25°</td></tr><tr><td>Uncertainty stated</td><td class="r-mod">MODERATE</td><td>Provider error field not yet shown</td></tr></table></dd>
+    </dl>
+  </details>
+</main>
+<div data-site-footer></div>
+</body>
+</html>
