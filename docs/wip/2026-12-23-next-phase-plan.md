@@ -163,3 +163,10 @@ Answered 2026-12-23:
 
 A, B and C can run in parallel once D's must-haves are done. The `web/`
 shell waits for the tokens (A) and the orchestration ADR (B).
+
+## 7. Decided along the way
+
+- 2026-12-23: the EOX Sentinel-2 2016 tiles fetched for the four regions are
+  kept for the prototype as they are (owner). Before any production use,
+  EOX is asked about bulk fetching for self-hosting, or the regional
+  product is bought.
