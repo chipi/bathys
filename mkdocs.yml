@@ -1,0 +1,89 @@
+site_name: Bathys
+site_description: Bathys, an ocean learning lab on a public data platform. Concept, decisions, plans and research.
+site_url: https://chipi.github.io/bathys/
+repo_url: https://github.com/chipi/bathys
+repo_name: chipi/bathys
+edit_uri: edit/main/docs/
+docs_dir: docs
+site_dir: .build/site
+strict: true
+nav:
+  - Home: index.md
+  - Concept:
+      - concept/index.md
+      - "BA-00 Introduction": concept/BA-00-introduction.md
+      - "BA-01 Vision": concept/BA-01-vision.md
+      - "BA-02 Project concept": concept/BA-02-project-concept.md
+      - "BA-03 Data catalog": concept/BA-03-data-catalog.md
+      - "BA-04 Technical architecture": concept/BA-04-technical-architecture.md
+      - "BA-05 Design system": concept/BA-05-design-system.md
+      - "BA-06 Provenance": concept/BA-06-provenance.md
+  - Decisions (ADRs):
+      - adr/index.md
+      - "ADR-001 Globe engine: CesiumJS": adr/ADR-001-globe-engine-cesiumjs.md
+  - Prototypes: prototypes.md
+  - Work in progress:
+      - wip/index.md
+      - "Next phase plan": wip/2026-12-23-next-phase-plan.md
+      - "Platform data types: requirements": wip/2026-12-23-platform-data-types-requirements.md
+      - "Engine bake-off": wip/2026-12-23-engine-bake-off.md
+      - "Prototype plan": wip/2026-12-22-prototype-plan.md
+      - "Slice 1 brief": wip/2026-12-22-slice-1-brief.md
+      - "Scope v0.4": wip/2026-12-22-scope-v0.4.md
+      - "Refocus brief (v0.3)": wip/2026-12-22-refocus-brief.md
+  - Research:
+      - research/README.md
+      - "CesiumJS best practices": research/2026-12-23-cesium-best-practices.md
+      - "NOAA Coral Reef Watch": research/2026-12-22-noaa-coral-reef-watch.md
+      - "OISST storage": research/2026-12-22-oisst-storage.md
+      - "Ocean Data Bank": research/2026-12-22-ocean-data-bank.md
+      - "Orrery": research/2026-12-22-orrery.md
+      - "The platform Bathys builds on": research/2026-12-22-close-listening.md
+      - "OceanCanvas and Abyss": research/2026-12-22-oceancanvas-abyss.md
+      - "fintel (ruled out)": research/2026-12-22-fintel.md
+      - "Project inventory": research/2026-12-22-project-inventory.md
+      - "Advisor review: session": research/2026-12-22-advisor-review-session.md
+      - "Advisor review: v0.3": research/2026-12-22-advisor-review-v0.3.md
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: blue grey
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - scheme: slate
+      primary: blue grey
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.indexes
+    - navigation.sections
+    - content.code.copy
+    - toc.integrate
+    - search.highlight
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - tables
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - toc:
+      permalink: true
+plugins:
+  - search
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/chipi/bathys
+      name: GitHub

@@ -75,6 +75,7 @@ Phases, inferred from ADR dates and commit messages:
 ## 4. What Bathys reuses, and what it does not
 
 **Reused:**
+
 - the scheduler and job kinds, for ingestion jobs;
 - `corpus_migrations` (ADR-174), for Bathys's own ocean tables;
 - the extension entry point and serve planes, for Bathys's API routes;
@@ -87,6 +88,7 @@ insight and quote extraction, grounding of quotes), news, the LLM
 providers, the corpus search.
 
 **Caveats for ocean data:**
+
 - Ocean data is numeric and spatial. Evidence has to be a dataset, a
   variable, a time and an area, not a character span; Bathys keeps
   that in its own tables first.
