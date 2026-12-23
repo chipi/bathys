@@ -79,7 +79,7 @@ ROR ids. Its keyword counts include non-marine hits and miss names in other lang
 | Mission | Exploration expedition | NOAA EX2605 Cook Islands; Nautilus NA169 |
 | Mission | Scientific drilling | IODP expeditions |
 | Mission | Programme | GO-SHIP, Argo, OceanSITES, Ocean Decade Actions |
-| Organization | Research institute or university | WHOI (ROR 03zbnzt98); Scripps; IOW Warnemünde |
+| Organization | Research institute or university | WHOI (ROR 03zbnzt98, Wikidata Q1404053, from its ROR record); Scripps; IOW Warnemünde |
 | Organization | Government agency | NOAA, Ifremer, JAMSTEC |
 | Organization | Network or programme | POGO (58 members); Ocean Decade partners |
 | Organization | Data and coordination centre | national oceanographic data centres, OBIS nodes, Decade Collaborative Centres |
