@@ -12,22 +12,22 @@
 <div data-site-header></div>
 <main class="globe-app" data-reg="1">
   <div class="caustics" aria-hidden="true" data-only="openwater"></div>
-  <div class="g-stage" role="application" aria-label="Globe. Arrow keys rotate, plus and minus zoom, Escape closes panels.">
+  <div class="g-stage" role="application" aria-label="Globe. Plus and minus zoom, Escape closes the panel.">
     <div class="graticule" aria-hidden="true" data-only="notebook"></div>
     <div class="g-wrap">
-      <img src="img/globe-real.png" alt="The globe centred on the Atlantic, showing seafloor depth" width="2048" height="2048">
+      <img src="img/globe-real.png" alt="The globe centred on the Atlantic, showing seafloor depth" width="1477" height="1477">
       <button class="g-pin k-place is-on" type="button" style="left:55%;top:38.7%" aria-pressed="true" aria-controls="g-panel"><span>Lucky Strike</span></button>
       <button class="g-pin k-vessel" type="button" aria-pressed="false" style="left:50%;top:29%"><span>JOIDES Resolution <span class="sample">sample</span></span></button>
-      <button class="g-pin k-exp" type="button" aria-pressed="false" style="left:33.9%;top:46.8%"><span>Heatwave, day 14</span></button>
+      <button class="g-pin k-exp" type="button" aria-pressed="false" style="left:33.9%;top:46.8%"><span>Heatwave, day 14 <span class="sample">sample</span></span></button>
       <svg class="g-track" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 29 C 51.5 33, 53.5 36, 55 38.7"/></svg>
-    <p class="stamp g-credit">Our render · seafloor GEBCO 2026 · land NASA Blue Marble, Sentinel-2 · coast © OpenStreetMap</p>
+    <p class="stamp g-credit">Our render · GEBCO 2026, NASA Blue Marble, Sentinel-2 · © OpenStreetMap contributors</p>
     </div>
   </div>
 
   <div class="hud hud-top">
-    <span class="hud-alt mono">11,800 km <span class="hud-long">· above the surface</span></span>
-    <a class="btn hud-dive" href="science.html#sunlit">Go below the surface
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
+    <span class="hud-alt mono" aria-live="polite">11,800 km <span class="hud-long">· above the surface</span></span>
+    <button type="button" class="btn hud-dive" aria-pressed="false">Go below the surface
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></button>
   </div>
 
   <div class="hud hud-ctl" aria-label="View controls">
@@ -74,7 +74,7 @@
         <li><label><input type="checkbox"><span>Argo floats</span><span class="l-src mono">Argo GDAC</span></label></li>
       </ul>
     </details>
-    <div class="legend">
+    <div class="legend" hidden>
       <span class="legend-t">Anomaly, °C, against 1971–2000</span>
       <span class="legend-bar" aria-hidden="true"></span>
       <span class="legend-ticks mono"><span>−2</span><span>0</span><span>+2</span></span>
@@ -88,7 +88,7 @@
     <p>Black smokers on a volcano inside the rift valley of the Mid-Atlantic Ridge, south-west of the Azores. Mussels, shrimp and microbes here live on the chemistry of the vents, not on sunlight.</p>
     <dl class="facts">
       <div><dt>Position</dt><dd class="mono">37°17′ N 32°16′ W</dd></div>
-      <div><dt>Depth</dt><dd class="mono">≈ 1,700 m <button class="ev" type="button" aria-label="Evidence for the depth" data-claim="The vent field lies at about 1,700 m." data-obs="GEBCO 2025 grid · cell 37.29N 32.27W · measured" data-src="GEBCO Compilation Group (2025), GEBCO 2025 Grid"></button></dd></div>
+      <div><dt>Depth</dt><dd class="mono">≈ 1,700 m <button class="ev" type="button" aria-label="Evidence for the depth" data-claim="The vent field lies at about 1,700 m." data-obs="GEBCO 2026 grid · cell 37.29N 32.27W · measured" data-src="GEBCO Compilation Group (2026), GEBCO 2026 Grid"></button></dd></div>
       <div><dt>Found</dt><dd class="mono">1992</dd></div>
       <div><dt>Anomaly today</dt><dd class="mono">+0.4 °C <span class="sample">sample</span><span class="stamp">as of 22 Dec 2026 · OISST v2.1</span></dd></div>
     </dl>

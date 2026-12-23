@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-f="lumen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bathys mockup: Organizations</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="flavors.css">
+<script type="module" src="mockup.js"></script>
+</head>
+<body class="p-vessels">
+<div data-site-header></div>
+<main class="vessels" data-reg="1">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="atlas.html">Atlas</a> / <span aria-current="page">Organizations</span></nav>
+  <header class="v-head">
+    <h1>Organizations</h1>
+    <p>Who studies the ocean: the United Nations bodies that coordinate it, the national agencies, the institutes and universities, the foundations, and the networks that join them. Each one links to the assets it runs and the missions it leads. <span class="sample">sample list</span></p>
+    <div class="seg" role="group" aria-label="Kind of organization">
+      <button type="button" aria-pressed="true" data-filter="all">All</button>
+      <button type="button" aria-pressed="false" data-filter="un">Intergovernmental</button>
+      <button type="button" aria-pressed="false" data-filter="gov">Government</button>
+      <button type="button" aria-pressed="false" data-filter="inst">Institutes and universities</button>
+      <button type="button" aria-pressed="false" data-filter="fdn">Foundations</button>
+      <button type="button" aria-pressed="false" data-filter="net">Networks</button>
+    </div>
+  </header>
+
+  <div class="v-grid">
+    <section class="v-list" aria-label="Organizations">
+      <div class="table-scroll">
+        <table class="data">
+          <thead><tr><th>Organization</th><th>Kind</th><th>Based in</th><th>Runs</th></tr></thead>
+          <tbody>
+            <tr data-kind="un"><td><a class="chip k-vessel" href="organizations.html">IOC-UNESCO</a></td><td>Intergovernmental</td><td>Paris</td><td><a href="missions.html">UN Ocean Decade</a>; co-manages the GEBCO seafloor grid</td></tr>
+            <tr data-kind="gov"><td><a class="chip k-vessel" href="organizations.html">NOAA</a></td><td>Government agency</td><td>United States</td><td>Okeanos Explorer; <a href="missions.html">ocean exploration expeditions</a></td></tr>
+            <tr data-kind="gov"><td><a class="chip k-vessel" href="organizations.html">Ifremer</a></td><td>Government institute</td><td>France</td><td><a href="vessels.html">Nautile</a>, Pourquoi Pas?</td></tr>
+            <tr data-kind="gov"><td><a class="chip k-vessel" href="organizations.html">JAMSTEC</a></td><td>Government agency</td><td>Japan</td><td><a href="vessels.html">Chikyu</a>, <a href="vessels.html">Shinkai 6500</a></td></tr>
+            <tr class="is-on" data-kind="inst"><td><a class="chip k-vessel" href="organizations.html">WHOI</a></td><td>Research institute</td><td>United States</td><td><a href="vessels.html">Alvin</a>, <a href="vessels.html">Jason</a>, <a href="vessels.html">Sentry</a>, <a href="vessels.html">RV Atlantis</a></td></tr>
+            <tr data-kind="inst"><td><a class="chip k-vessel" href="organizations.html">Texas A&amp;M University</a></td><td>University</td><td>United States</td><td><a href="vessels.html">JOIDES Resolution</a>, to 2024</td></tr>
+            <tr data-kind="fdn"><td><a class="chip k-vessel" href="organizations.html">Schmidt Ocean Institute</a></td><td>Foundation</td><td>United States</td><td>RV Falkor (too), SuBastian</td></tr>
+            <tr data-kind="fdn"><td><a class="chip k-vessel" href="organizations.html">Ocean Exploration Trust</a></td><td>Non-profit</td><td>United States</td><td>E/V Nautilus</td></tr>
+            <tr data-kind="net"><td><a class="chip k-vessel" href="organizations.html">POGO</a></td><td>Network</td><td>58 members in 34 countries</td><td>Partnership for Observation of the Global Ocean</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="stamp">Where the list comes from: ROR, the open registry of research organizations (CC0, about 150,000 entries, ocean ones found by name and Wikidata class), and Wikidata (CC0). The IOC's OceanExpert directory carries a non-commercial licence and is not used. Every licence to verify before use.</p>
+    </section>
+
+    <article class="v-detail" aria-labelledby="o-h">
+      <h2 id="o-h">Woods Hole Oceanographic Institution</h2>
+      <p class="label">Organization · research institute</p>
+      <p>An independent research institute on Cape Cod, founded in 1930. It runs the crewed submersible Alvin, the robots Jason and Sentry, and the research ship Atlantis, which the US Navy owns.</p>
+      <dl class="facts">
+        <div><dt>Founded</dt><dd class="mono">1930</dd></div>
+        <div><dt>Based in</dt><dd>Woods Hole, Massachusetts, United States</dd></div>
+        <div><dt>Assets</dt><dd><a href="vessels.html">Alvin</a>, <a href="vessels.html">Jason</a>, <a href="vessels.html">Sentry</a>, <a href="vessels.html">RV Atlantis</a></dd></div>
+        <div><dt>Missions</dt><dd><a href="missions.html">Alvin dives, cruises of Atlantis</a> <span class="sample">sample</span></dd></div>
+        <div><dt>Identifiers</dt><dd class="mono">ROR 03zbnzt98 · Wikidata Q1404053</dd></div>
+      </dl>
+      <p class="report"><a href="sources.html#report">Spot an error?</a></p>
+    </article>
+  </div>
+</main>
+<div data-site-footer></div>
+<script>
+  document.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    document.querySelectorAll("tbody tr[data-kind]").forEach((r) => { r.hidden = b.dataset.filter !== "all" && r.dataset.kind !== b.dataset.filter; });
+  }));
+</script>
+</body>
+</html>

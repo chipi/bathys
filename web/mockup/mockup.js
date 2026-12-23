@@ -14,7 +14,9 @@ const PAGES = [
   { href: "atlas.html", name: "Atlas" },
   { href: "place.html", name: "Place" },
   { href: "species.html", name: "Species" },
-  { href: "vessels.html", name: "Vessels" },
+  { href: "vessels.html", name: "Assets" },
+  { href: "missions.html", name: "Missions" },
+  { href: "organizations.html", name: "Orgs" },
   { href: "science.html", name: "Science" },
   { href: "lab.html", name: "Lab" },
   { href: "sources.html", name: "Data" },
@@ -24,7 +26,7 @@ const NAV = [
   { href: "explore.html", name: "Globe" },
   { href: "pulse.html", name: "Pulse", also: ["event.html"] },
   { href: "stories-index.html", name: "Stories", also: ["stories.html"] },
-  { href: "atlas.html", name: "Atlas", also: ["species.html", "vessels.html", "place.html"] },
+  { href: "atlas.html", name: "Atlas", also: ["species.html", "vessels.html", "place.html", "missions.html", "organizations.html"] },
   { href: "science.html", name: "Science" },
   { href: "lab.html", name: "Lab" },
   { href: "sources.html", name: "Data" },
@@ -34,7 +36,7 @@ const BOTTOM = [
   { href: "explore.html", name: "Globe", icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18" },
   { href: "pulse.html", name: "Pulse", also: ["event.html"], icon: "M3 12h4l2-5 4 10 2-5h6" },
   { href: "stories-index.html", name: "Stories", also: ["stories.html"], icon: "M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4V4Zm4 5h6M9 13h6" },
-  { href: "atlas.html", name: "Atlas", also: ["species.html", "vessels.html", "place.html"], icon: "M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2V6Zm5-2v14m6-12v14" },
+  { href: "atlas.html", name: "Atlas", also: ["species.html", "vessels.html", "place.html", "missions.html", "organizations.html"], icon: "M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2V6Zm5-2v14m6-12v14" },
   { href: "sources.html", name: "More", also: ["science.html", "lab.html"], icon: "M5 12h.01M12 12h.01M19 12h.01" },
 ];
 
@@ -115,7 +117,7 @@ function siteFooter() {
   f.innerHTML = `
     <p class="footer-line">Bathys follows the ocean from the surface to the seabed, with the source of every number.</p>
     <p class="footer-small">Text and illustrations CC BY 4.0 · code MIT · provider data stays with its providers: <a href="${withFlavor("sources.html")}">sources and credits</a> · <a href="${withFlavor("sources.html")}#report">Spot an error?</a></p>
-    <p class="footer-small">Mockup. Figures marked <span class="sample">sample</span> are placeholders, not measurements; illustrations are generated stand-ins.</p>`;
+    <p class="footer-small">Mockup. Figures marked <span class="sample">sample</span> are placeholders, not measurements; the globe is our render of open data; other illustrations are generated stand-ins.</p>`;
   return f;
 }
 
@@ -206,12 +208,18 @@ function earthFilter() {
 // prototypes/01-explorer/harness/mockup_states.cjs). Only what the prototype draws is shown; a layer it does not draw at the
 // current height says so instead of showing a picture.
 const GLOBE_STATES = [
-  { alt: "11,800 km", where: "above the surface" },
-  { alt: "700 km", where: "the Azores", img: "img/globe-azores.png", cap: "The Azores from 700 km. Our render: seafloor GEBCO 2026, land NASA Blue Marble and Sentinel-2." },
-  { alt: "30 km", where: "Pico and Faial", img: "img/globe-pico.png", cap: "Pico and Faial from 30 km. Our render: seafloor EMODnet 2024, land Sentinel-2." },
+  { alt: "11,800 km", where: "above the surface", relief: 1 },
+  { alt: "700 km", where: "the Azores", relief: 1, img: "img/globe-azores.png", short: "The Azores from 700 km",
+    cap: "The Azores from 700 km. Our render: seafloor EMODnet 2024 and GEBCO 2026, land NASA Blue Marble and Sentinel-2." },
+  { alt: "30 km", where: "Pico and Faial", relief: 1, img: "img/globe-pico.png", short: "Pico and Faial from 30 km",
+    cap: "Pico and Faial from 30 km. Our render: seafloor EMODnet 2024, land Sentinel-2." },
 ];
-const UNDER = { alt: "1,800 m", where: "below the surface", img: "img/globe-under.png", cap: "1,800 m down, south-west of the Azores. Our render of the GEBCO seafloor; the water is not drawn yet." };
-const TEMP = { img: "img/globe-temp.png", cap: "Temperature at 454 m, 20 Dec 2026, Azores box, 1/12° grid, relief ×5. Generated using E.U. Copernicus Marine Service Information.", legend: "0 °C → 30 °C" };
+const UNDER = { alt: "1,800 m", where: "below the surface", relief: 1, img: "img/globe-under.png", short: "The seafloor seen from 1,800 m down",
+  cap: "1,800 m down, south-west of the Azores. Our render of the EMODnet 2024 seafloor; the water is not drawn yet." };
+const TEMP = { relief: 5, img: "img/globe-temp.png", short: "Temperature slice at 454 m over the Azores",
+  cap: "Temperature at 454 m, 20 Dec 2026, Azores box, 1/12° grid, relief ×5. Generated using E.U. Copernicus Marine Service Information.", legend: "0 °C → 30 °C" };
+// Switches whose data the page shows as pins, not as a drawn layer: they need no "not drawn" note.
+const PIN_LAYERS = ["Events", "Places", "Research vessels"];
 
 function globeStates() {
   const stage = document.querySelector(".g-stage");
@@ -223,11 +231,11 @@ function globeStates() {
   stage.append(view);
   const alt = document.querySelector(".hud-alt");
   const dive = document.querySelector(".hud-dive");
-  const tempLabel = [...document.querySelectorAll(".g-layers label")].find((l) => /^\s*Temperature/.test(l.textContent));
-  const temp = tempLabel?.querySelector("input");
-  const note = document.createElement("p");
-  note.className = "g-note"; note.hidden = true;
-  tempLabel?.after(note);
+  const relief = document.querySelector(".hud-relief");
+  const labels = [...document.querySelectorAll(".g-layers label")];
+  const notes = new Map(labels.map((l) => { const n = document.createElement("p"); n.className = "g-note"; n.hidden = true; l.after(n); return [l, n]; }));
+  const name = (l) => l.querySelector("span").textContent.trim();
+  const temp = labels.find((l) => name(l) === "Temperature")?.querySelector("input");
   let i = 0, under = false;
 
   function render() {
@@ -239,22 +247,36 @@ function globeStates() {
     if (pic.img) {
       const img = view.querySelector("img") || view.insertBefore(document.createElement("img"), view.firstChild);   // created on first use: no empty img
       img.src = pic.img;
-      img.alt = pic.cap;
+      img.alt = pic.short;
       view.querySelector("figcaption").textContent = pic.cap + (pic.legend ? " Scale " + pic.legend + "." : "");
     }
-    note.hidden = !(temp && temp.checked && !showTemp);
-    note.textContent = under ? "Not drawn below the surface yet." : i === 0 ? "Not drawn at this height yet; zoom in once for the Azores box."
-      : i === 2 ? "Not drawn at 30 km yet; zoom out once for the Azores box." : "";
-    if (note.textContent === "") note.hidden = true;
+    for (const [l, n] of notes) {
+      const on = l.querySelector("input").checked, nm = name(l);
+      let text = "";
+      if (on && nm === "Temperature" && !showTemp) {
+        text = under ? "Not drawn below the surface yet." : i === 0 ? "Not drawn at this height yet; zoom in once for the Azores box." : "Not drawn at 30 km yet; zoom out once for the Azores box.";
+      } else if (on && nm !== "Temperature" && !PIN_LAYERS.includes(nm)) {
+        text = "Not drawn in the prototype yet.";
+      }
+      n.textContent = text; n.hidden = !text;
+    }
     if (alt) alt.innerHTML = `${s.alt} <span class="hud-long">· ${s.where}</span>`;
-    if (dive) { dive.firstChild.textContent = under ? "Back to the surface " : "Go below the surface "; dive.classList.toggle("is-up", under); }
+    if (relief && relief.firstChild) relief.firstChild.textContent = `Relief ×${pic.relief} · `;
+    if (dive) { dive.firstChild.textContent = under ? "Back to the surface " : "Go below the surface "; dive.classList.toggle("is-up", under); dive.setAttribute("aria-pressed", String(under)); }
   }
+  const zoom = (d) => { under = false; i = Math.max(0, Math.min(i + d, GLOBE_STATES.length - 1)); render(); };
   const btn = (label) => document.querySelector(`.hud-ctl button[aria-label="${label}"]`);
-  btn("Zoom in")?.addEventListener("click", () => { under = false; i = Math.min(i + 1, GLOBE_STATES.length - 1); render(); });
-  btn("Zoom out")?.addEventListener("click", () => { under = false; i = Math.max(i - 1, 0); render(); });
+  btn("Zoom in")?.addEventListener("click", () => zoom(1));
+  btn("Zoom out")?.addEventListener("click", () => zoom(-1));
   btn("Reset view")?.addEventListener("click", () => { under = false; i = 0; render(); });
-  dive?.addEventListener("click", (e) => { e.preventDefault(); under = !under; render(); });
-  temp?.addEventListener("change", render);
+  dive?.addEventListener("click", () => { under = !under; render(); });
+  labels.forEach((l) => l.querySelector("input").addEventListener("change", render));
+  document.addEventListener("keydown", (e) => {
+    if (e.target.closest("input, textarea, select")) return;
+    if (e.key === "+" || e.key === "=") zoom(1);
+    if (e.key === "-") zoom(-1);
+    if (e.key === "Escape") document.querySelector(".g-close")?.click();
+  });
   render();
 }
 

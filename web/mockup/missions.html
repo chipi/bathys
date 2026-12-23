@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-f="lumen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bathys mockup: Missions</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="flavors.css">
+<script type="module" src="mockup.js"></script>
+</head>
+<body class="p-vessels">
+<div data-site-header></div>
+<main class="vessels" data-reg="2">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="atlas.html">Atlas</a> / <span aria-current="page">Missions</span></nav>
+  <header class="v-head">
+    <h1>Missions</h1>
+    <p>What the machines were sent to do: expeditions and dives, research cruises, and the long programmes that keep instruments in the water for decades. Each mission links to its assets and to who ran it. <span class="sample">sample list</span></p>
+    <div class="seg" role="group" aria-label="Kind of mission">
+      <button type="button" aria-pressed="true" data-filter="all">All</button>
+      <button type="button" aria-pressed="false" data-filter="exp">Expeditions and dives</button>
+      <button type="button" aria-pressed="false" data-filter="cruise">Cruises</button>
+      <button type="button" aria-pressed="false" data-filter="prog">Programmes</button>
+    </div>
+  </header>
+
+  <div class="v-grid">
+    <section class="v-list" aria-label="Missions">
+      <div class="table-scroll">
+        <table class="data">
+          <thead><tr><th>Mission</th><th>Kind</th><th>Assets</th><th>Run by</th><th>When</th></tr></thead>
+          <tbody>
+            <tr class="is-on" data-kind="exp"><td><a class="chip k-exp" href="missions.html">Challenger expedition</a></td><td>Expedition</td><td><a href="vessels.html">HMS Challenger</a></td><td>Royal Society, Royal Navy</td><td class="mono">1872–1876</td></tr>
+            <tr data-kind="exp"><td><a class="chip k-exp" href="missions.html">Trieste to the Challenger Deep</a></td><td>Crewed dive</td><td>Trieste</td><td>US Navy</td><td class="mono">23 Jan 1960</td></tr>
+            <tr data-kind="exp"><td><a class="chip k-exp" href="missions.html">DEEPSEA CHALLENGE</a></td><td>Crewed dive</td><td>DEEPSEA CHALLENGER</td><td>James Cameron, National Geographic</td><td class="mono">26 Mar 2012</td></tr>
+            <tr data-kind="exp"><td><a class="chip k-exp" href="missions.html">EX2605 Cook Islands ROV exploration</a></td><td>Expedition</td><td>Okeanos Explorer</td><td><a href="organizations.html">NOAA Ocean Exploration</a></td><td class="mono">2026 <span class="sample">sample</span></td></tr>
+            <tr data-kind="cruise"><td><a class="chip k-exp" href="missions.html">HX293, GLOBEC long-term observation</a></td><td>Cruise</td><td>RV Alpha Helix</td><td>University of Alaska Fairbanks</td><td class="mono">1–9 Dec 2004</td></tr>
+            <tr data-kind="prog"><td><a class="chip k-exp" href="missions.html">Ocean drilling (ODP, IODP)</a></td><td>Programme</td><td><a href="vessels.html">JOIDES Resolution</a>, <a href="vessels.html">Chikyu</a></td><td>International partners</td><td class="mono">1985–2024</td></tr>
+            <tr data-kind="prog"><td><a class="chip k-exp" href="missions.html">Argo</a></td><td>Programme</td><td><a href="vessels.html">About 4,000 profiling floats</a></td><td>Argo partners in more than 30 nations</td><td class="mono">2000–</td></tr>
+            <tr data-kind="prog"><td><a class="chip k-exp" href="missions.html">GO-SHIP</a></td><td>Programme</td><td>Research ships on repeat sections</td><td>International partners</td><td class="mono">2007–</td></tr>
+            <tr data-kind="prog"><td><a class="chip k-exp" href="missions.html">UN Ocean Decade</a></td><td>Programme</td><td>Hundreds of endorsed actions <span class="sample">sample</span></td><td><a href="organizations.html">IOC-UNESCO</a> coordinates</td><td class="mono">2021–2030</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="stamp">Where the list comes from: the R2R cruise catalogue (10,360 cruises), SeaDataNet and ICES cruise reports, NOAA Ocean Exploration's expedition list; the Ocean Decade's own lists could not be read automatically. Every licence to verify before use.</p>
+    </section>
+
+    <article class="v-detail" aria-labelledby="m-h">
+      <h2 id="m-h">Challenger expedition</h2>
+      <p class="label">Mission · expedition</p>
+      <p>The first expedition to study the whole ocean. Over three and a half years HMS Challenger sounded the depths, sampled the water and dredged the seabed, and in 1875 measured 8,184 m in the Mariana Trench, near the place later named after the ship.</p>
+      <dl class="facts">
+        <div><dt>When</dt><dd class="mono">21 Dec 1872 – 24 May 1876</dd></div>
+        <div><dt>Assets</dt><dd><a href="vessels.html">HMS Challenger</a></dd></div>
+        <div><dt>Run by</dt><dd>Royal Society, with the Royal Navy</dd></div>
+        <div><dt>Distance</dt><dd class="mono">about 127,600 km</dd></div>
+        <div><dt>Deepest sounding</dt><dd class="mono">8,184 m, Mariana Trench, 1875</dd></div>
+        <div><dt>Places</dt><dd><a href="atlas.html">Challenger Deep</a></dd></div>
+      </dl>
+      <p class="report"><a href="sources.html#report">Spot an error?</a></p>
+    </article>
+  </div>
+</main>
+<div data-site-footer></div>
+<script>
+  document.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    document.querySelectorAll("tbody tr[data-kind]").forEach((r) => { r.hidden = b.dataset.filter !== "all" && r.dataset.kind !== b.dataset.filter; });
+  }));
+</script>
+</body>
+</html>
