@@ -108,6 +108,13 @@ on with the parts that do not depend on it.
 - Critique round 3, scored against rounds 1 (26/40) and 2 (27/40). Its
   findings that change direction or content are listed for the owner,
   not applied.
+- Done 2026-12-24: round 3 scored 26/40 (trend 26, 27, 26, with two new
+  catalogue pages and the real globe in scope), 26 findings. Its two
+  assessments ran isolated; the detector's 60 low-contrast flags are
+  false (every visible text measures 6.5:1 or more). The polish pass
+  fixed F1, F3, F4, F5, F7, F8, F9, F25 and F26; screenshot round 4 has
+  15 pages and 8 Globe states with no problems. The rest is C11 to C13
+  and the open findings in the snapshot.
 
 ### P5. Close
 
@@ -139,3 +146,6 @@ Filled in during the run.
 | C8 | The UN Ocean Decade | A programme among missions (drafted); a coordinating organization; a frame whose endorsed actions are missions | Open |
 | C9 | Habitats, and what counts as an asset | Habitats among assets (drafted) or a place kind (BA-02); whether satellites, drifters, tagged animals and cabled observatories are assets | Open |
 | C10 | A single crewed dive (Trieste, 1960) | A mission of its own (drafted); an event within an expedition | Open |
+| C11 | Home on a phone (critique F2) | The ocean today first, as the owner chose on 2026-12-23 (kept); the headline and search first, as the critique asks | Open; the owner's choice stands |
+| C12 | Going below the surface (F6) | The flat seabed render with an honest caption (now); a depth-banded water column with the seabed at its base until the water is drawn | Open |
+| C13 | The working pages (critique question 1) | Tables, as now; views to look into (the depth-ordered Atlas, layers on the globe) | Open |
