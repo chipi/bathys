@@ -80,6 +80,10 @@ to be refined in the RFC):
   can ask for them (ADR-177 decision 8), and items link to places and
   events in the knowledge graph.
 
+Owner, 2026-12-23: go for the RFC; places and events are in search and the
+graph from the first release, values are reached through them. Requirements:
+`docs/wip/2026-12-23-platform-data-types-requirements.md`.
+
 Path:
 
 1. Bathys writes these requirements with examples from prototypes 01
