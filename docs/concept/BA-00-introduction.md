@@ -42,10 +42,14 @@ expeditions, vessels, habitats, fleets, people, dive sites); events
 detected from the data (marine heatwaves, bleaching alerts, storm
 tracks from a structured track feed); stories and data stories
 written by people; 3D; papers and reports only as cited sources.
-Six ocean-specific structured sources are new in v0.4: live
+Six ocean-specific structured sources are in scope in v0.4: live
 expeditions, new species in WoRMS, IUCN Red List status changes,
 new or changed protected areas in WDPA, NOAA Coral Reef Watch
-alerts and outlooks, and research vessel positions (BA-03).
+alerts and outlooks, and research vessel positions. Five are new
+in v0.4; Coral Reef Watch was already in the catalog (BA-03).
+The records from expeditions, WoRMS, the Red List and WDPA are
+structured: their short text is searchable, with no platform text
+stages and no model (owner decision D1, 2026-12-23).
 
 **Out of scope.** News of any kind and events or incidents derived
 from it. A text corpus: papers, expedition reports, news and
@@ -87,7 +91,7 @@ listed where they arise and carried into Phase 2.
 |----------|-----------|
 | **PRD set** | Product Requirements Documents come after. |
 | **RFC set** | Open questions are listed here; each becomes an RFC in Phase 2 if it needs one. |
-| **ADR set** | Technical decisions described here; formal ADRs come in Phase 2, in `bathys`, the `ocean` extension or the platform repo. |
+| **ADR set** | Technical decisions described here; ADRs now exist in `docs/adr/` (ADR-001 chose CesiumJS); further ADRs come in Phase 2, in `bathys`, the `ocean` extension or the platform repo. |
 | **Design spec** | BA-05 establishes the visual language. Per-surface UXS documents come in Phase 2. |
 | **Build plan** | This package defines what is being built, not when or how. |
 
@@ -131,9 +135,16 @@ listed where they arise and carried into Phase 2.
 | BA-05 Design System | v0.4 | Machine-generated label and news items removed; evidence drawer limited to data and curated evidence |
 | BA-06 Provenance & Content Pipeline | v0.4 | Provenance for data, curated content and stories; no extracted claims |
 
-All documents are reviewed again after the Step 0 prototype
-phase. BA-05 in particular requires verification against
-prototype screenshots.
+The Step 0 prototypes 01 (the 3D explorer) and 02 (platform data)
+have run, and the documents were reviewed again on 2026-12-23
+(this package review). The owner decided three points that day:
+D1, structured records with no platform text stages for expedition
+updates, WoRMS species, Red List and WDPA changes; D2, slice 1 is
+data first, with the web globe after the design tokens and the 3D
+explorer with Copernicus water as slice 2; D3, build on the current
+platform extension group name `podcast_scraper.extensions` and adapt
+in one commit when the platform's rename lands. BA-05 still requires
+verification against the clickable mock-up (not yet built).
 
 ---
 
@@ -145,7 +156,7 @@ prototype screenshots.
 | Credits and Library pages | Part of the Data surface PRD |
 | Locked decisions in BA-04 | ADRs — accepted from day one |
 | Proposed decisions and open questions in BA-04 §11 | RFCs, or ADRs after a prototype decides |
-| Ocean objects (Observation, Place, Event, dataset evidence) | the `ocean` extension tables first; ocean-neutral ADRs and PRs in the platform repo once they have run |
+| Ocean objects (Observation, Place, Event, dataset evidence) | An RFC on non-text content types in the platform repo (requested 2026-12-23), with the `ocean` extension tables as the bridge until it lands; ocean-neutral ADRs follow |
 | Visual token vocabulary in BA-05 | Carried unchanged into UXS documents |
 | Surface descriptions and component patterns in BA-05 | One UXS per surface, verified against prototypes |
 | Glossary in BA-00 | Canonical term reference for all Phase 2 authors |
@@ -158,15 +169,15 @@ prototype screenshots.
 
 ## 6. The Repositories
 
-`chipi/bathys` is to be made public and is the code repo (operator
-decision, 2026-12-22; it is private until the switch): concept docs, research notes, the ocean extension, the
+`chipi/bathys` is public and is the code repo (operator
+decision, 2026-12-22; public since 2026-12-22): concept docs, research notes, the ocean extension, the
 web app and the stack in one tree. It depends only on the public
 platform. There is no `bathys-ocean` repo, no `bathys-integration`
 repo, and no dependency on any private package.
 
 | Repository | What it holds |
 |-----------|---------------|
-| `chipi/bathys` (to be made public) | This concept package (`docs/concept/`), research notes (`docs/research/`), the ocean extension (`ocean/`: ingestion jobs, Bathys's own enrichers such as heatwave detection and region aggregates, API routes), the web app (`web/`) and `stack/` (lock file pinning the platform commit, the compose stack, stack tests) |
+| `chipi/bathys` (public) | This concept package (`docs/concept/`), working notes (`docs/wip/`), research notes (`docs/research/`), ADRs (`docs/adr/`), throwaway prototypes kept as evidence (`prototypes/`), the ocean extension (`ocean/`: ingestion jobs, Bathys's own enrichers such as heatwave detection and region aggregates, API routes), the web app (`web/`) with the clickable mock-up (`web/mockup/`), and `stack/` (lock file pinning the platform commit, the compose stack, stack tests). Today only `docs/` and `prototypes/` exist; `ocean/`, `web/` and `stack/` are 🔶 PROPOSED folder names (BA-04 §13.1) |
 | `chipi/infra` (private, existing) | Deployment config, as for Close Listening. The only private part |
 | `chipi/podcast_scraper` (platform, public, to be renamed) | The platform Bathys builds on |
 
@@ -192,6 +203,9 @@ against. See also: climatology, marine heatwave.
 The Bathys surface with one page per object: places, species,
 vessels, habitats, fleets, expeditions, people, institutions,
 events. Each page has a timeline, evidence and related objects.
+
+**Artefact**
+A file that belongs to an item: a raw provider file (NetCDF, GeoTIFF) or a rendered output such as a tile or texture. It has a checksum and is not a text body. See BA-06 §3.12.
 
 **Abyssal zone**
 The ocean depth zone from 4,000m to 6,000m. Vast flat plains,
@@ -339,6 +353,9 @@ Conshelf I (Marseille, 1962), Conshelf II (Sha'ab Rumi, 1963),
 Conshelf III (Cap Ferrat, 1965). Featured in the Cousteau story
 collection.
 
+**Content type**
+A kind of item the platform knows how to store and process. The `ocean` extension registers ocean content types: structured records, curated entries and stories, and data items (observations, places, events). A type names its transports, its stages and its own fields (platform ADR-177, ADR-181).
+
 **Coral Triangle**
 Tropical Indo-Pacific region covering Indonesia, Malaysia,
 Philippines, Papua New Guinea, Timor-Leste, Solomon Islands.
@@ -405,6 +422,9 @@ cited source for curated content. See BA-05 §8.
 A package that adds content types, jobs, routes, enrichers or
 tools to the platform without changing it (platform ADR-168).
 The `ocean` extension is Bathys's extension.
+
+**Explorer (seafloor and water explorer)**
+The main 3D view of Bathys: the camera passes below the sea surface and flies over the seafloor, with temperature and currents at depth shown as a slice, a cross-section or a volume. Built in CesiumJS (ADR-001). Slice 2 (BA-04 §19A).
 
 **Eastern Tropical Pacific corridor**
 The ecological network linking Galápagos (Ecuador), Cocos
@@ -789,6 +809,9 @@ A theoretical model of a body tissue with a specific rate of
 gas uptake and release. Bühlmann ZHL-16C uses 16 compartments
 with half-times from 4 to 635 minutes. Shown as vertical bars
 in the Bathys decompression simulator.
+
+**Transport**
+The part of a platform content type that brings items in: a fetcher or reader that returns a record or a file reference, with its metadata. Each source in BA-03 has one (platform ADR-177). Bathys's transports are registered by the `ocean` extension.
 
 **Trimix**
 Oxygen, helium, and nitrogen breathing gas mixture. Used in

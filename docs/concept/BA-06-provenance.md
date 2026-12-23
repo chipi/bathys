@@ -52,7 +52,7 @@ drawer honest.
 
 ## 2. Content Categories and Where Records Live
 
-Eight categories of content enter Bathys. The first five are unchanged
+Ten record types enter Bathys (model and data story method records included). The first five are unchanged
 from v0.2 and stay as files in the web app (`web/` in the public
 `chipi/bathys` repo). Dataset entries (v0.2's scientific datasets) move
 to the platform. Observation evidence is new in v0.3; event records replace claims in v0.4
@@ -68,6 +68,10 @@ and live in the platform's database.
 | **Dataset catalogue entries** | Medium (~20 sources, more as BA-03 widens) | platform (authoritative); web repo `datasets.json` is generated from it | Attribution and redistribution terms vary |
 | **Observation evidence** | One per series and processing version | platform | A number with no product version or processing version |
 | **Event records** | Low to medium (heatwaves, bleaching alerts, storm tracks) | platform | An event with no input data or no stated method |
+| **3D model and texture records** | Low to medium (§3.9) | web repo, `models.json` | A model with no source or licence |
+| **Data story method records** | Low (one per data story and Pulse chart, §3.10) | web repo, with the story | A story with no stated method |
+
+Two more record shapes are proposed in v0.4: the artefact record (§3.12) and the provenance of composite tiles (§3.13). Both are 🔶 PROPOSED.
 
 **Which lives where, and why.** Asset provenance (images, algorithms,
 institutions, people, papers, library) is curated by hand at build time,
@@ -197,6 +201,8 @@ is generated from it for the Credits page.
   "license_url": "string | null",
   "attribution_required": "boolean",
   "attribution_text": "string",
+  "doi": "string | null — the dataset's DOI, when it has one",
+  "citation_text": "string | null — the provider's recommended citation, with the access date",
   "version_or_date": "string",
   "refresh_cadence": "BA-03 §0.1 cadence values, e.g. hourly | daily | weekly | monthly | quarterly | annual | event-driven | on-demand | static",
   "ingest_mode": "platform-job | platform-on-demand | build-time",
@@ -209,7 +215,8 @@ is generated from it for the Credits page.
 }
 ```
 
-`redistribution` is "to-verify" until a person has read the provider's
+`doi` and `citation_text` let the Credits page and the evidence drawer produce a citation for any value (requirement R4 in
+`docs/wip/2026-12-23-platform-data-types-requirements.md`). `redistribution` is "to-verify" until a person has read the provider's
 terms and recorded the clause in `redistribution_basis`. It is never
 inferred from the licence name. `ingest_mode` and `redistribution` are
 the BA-03 v0.3 catalogue fields.
@@ -269,9 +276,10 @@ contract (ontology v3, "The evidence contract") requires `item_id`,
 ontology declares no observation node. The `ocean` extension therefore stores these
 records in its own tables through `Extension.database` (a `DbModule` with its own Alembic history, ADR-172; proven by prototype 02), and
 this schema is a PROPOSED design, not a platform contract (BA-04
-§13.4, "extension first"). Once it has run, an ocean-neutral platform
-ADR proposes an `Observation` kind and evidence by dataset, variable,
-time and area.
+§13.4, "extension first"). The platform RFC on non-text content types
+(requested 2026-12-23) comes first, with the extension tables as the
+bridge; an ocean-neutral platform ADR then proposes an `Observation` kind and
+evidence by dataset, variable, time and area.
 
 ```json
 {
@@ -434,6 +442,53 @@ It also holds `verification_status`, shown as a badge on every event
 `verification_status` and `correction_history` are not in the platform's
 contracts. The `ocean` extension defines them first and proposes them to
 the platform if the pattern generalises (BA-04 §13.4).
+
+### 3.12 Artefact record (the `ocean` extension tables; platform kind later) 🔶 PROPOSED
+
+An artefact is a file that belongs to an item: a raw provider file
+(NetCDF, GeoTIFF) or a rendered output (a tile or texture). It is not a
+text body. This is requirement R5 in
+`docs/wip/2026-12-23-platform-data-types-requirements.md`.
+
+```json
+{
+  "id": "string",
+  "item_id": "string — the observation, place or event it belongs to",
+  "kind": "raw | rendered",
+  "path": "string — where the file is stored",
+  "media_type": "string — e.g. application/x-netcdf, image/webp",
+  "size_bytes": "integer",
+  "sha256": "string — checksum of the stored bytes",
+  "retention_class": "keep-forever | keep-while-current | rebuildable",
+  "derived_from": ["array of artefact IDs, empty for a raw file"]
+}
+```
+
+Deleting an item's derived outputs leaves its raw artefact. The raw
+`raw_file` block in §3.5 points at an artefact.
+
+### 3.13 Provenance of composite tiles 🔶 PROPOSED
+
+One rendered tile can blend several sources. Prototype 01's land and sea
+tiles blend GEBCO, EMODnet Bathymetry, NASA Blue Marble, Sentinel-2
+cloudless 2016 (EOX) and OpenStreetMap land polygons. A composite tile has
+one artefact record (§3.12) of kind `rendered`, whose `derived_from` is
+not enough on its own. It also carries a list of its input datasets
+(dataset records, §3.2), each with its credit line and conditions:
+
+- the OpenStreetMap polygons are ODbL: the credit "© OpenStreetMap
+  contributors" shows, only rasterized tiles are served, and the polygons
+  or any vector derivative are not published (BA-03 §1.14);
+- the Sentinel-2 cloudless 2016 imagery by EOX is CC BY 4.0, with its own
+  credit line. EOX asks that the raw tiles are not redistributed as a
+  standalone dataset, and composites only are served. EOX is asked
+  before production use (BA-03 §1.13);
+- the other inputs carry their own credit lines (BA-03 §1.1, §1.12,
+  §1.13).
+
+The composite is shown only with the credits of every input. Where one
+input's terms limit redistribution (BA-03 §0.1), the composite is served on the
+site but excluded from open-data releases (§4.2).
 
 ## 4. The Licensing Decision Matrix
 
@@ -797,7 +852,7 @@ the method version, verification status and any corrections.
 | Cousteau Society licensing — all Section 5 items | High | Before the Cousteau story collection is assembled |
 | Film stills from The Silent World (Les Requïns Associés) | High | Before the Cousteau story collection is assembled |
 | Film stills from World Without Sun | High | Before the Cousteau story collection is assembled |
-| Platform ADR for observation evidence (`Observation` kind, evidence by dataset, variable, time and area), written from the `ocean` extension tables once they have run | Medium | After the first slice ships |
+| Platform RFC on non-text content types, scheduled 2026-12-23, then an ADR for observation evidence (`Observation` kind, evidence by dataset, variable, time and area), with the `ocean` extension tables as the bridge | Medium | The RFC is scheduled now; the ADR follows what ran |
 | Redistribution terms for each MVP source (temperature anomaly product, storm-track feed, region geometry) and for the six new structured sources (BA-03 §4.4) | High | Before the first dataset release |
 | Where event verification status and correction history live (§3.11): extension tables or a platform change | Medium | First `ocean` extension ADR |
 | Is `datasets.json` exported from the platform (PROPOSED) or kept hand-curated | Medium | Before the Data surface is built |

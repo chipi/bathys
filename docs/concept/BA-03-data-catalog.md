@@ -8,7 +8,7 @@
 > type. Papers are cited sources only. Six ocean-specific structured sources are added, each with
 > access, licence and redistribution marked "To verify": expeditions and vessel positions (§4.4),
 > new species (§3.4), Red List status changes (§3.3) and protected-area changes (§2.1). Coral Reef
-> Watch (§1.11) is unchanged. §0.3, §9 and §10 are updated. Section numbers are stable.
+> Watch (§1.11) is the sixth source of scope v0.4; it was already specced and is unchanged here, so five entries are new. §0.3, §9 and §10 are updated. Section numbers are stable.
 > Earlier changes (v0.3): refocused on the ocean platform; ingest mode, cadence, status,
 > redistribution and object types on every source; reference geometry split out as §2; surfaces
 > Globe, Pulse, Stories, Atlas, Science, Lab and Data.
@@ -70,7 +70,7 @@ v0.2 fields; added fields follow §0.1.
 | **Access** | Fetched by the pipeline (the grid as netCDF or GeoTIFF, 7 GB, or an area cut from the GEBCO download app; GEBCO's WMS returns images only, not heights), cut into terrain tiles and served from Bathys's own origin; the browser never calls GEBCO. OceanCanvas processes a regional NetCDF extract (450m) as static context. |
 | **License** | Verified 2026-12-22 (gebco.net terms of use): public domain, free of charge; may be copied, published, adapted and commercially exploited, including inside other products. Conditions: acknowledge the source (citation with the release DOI; GEBCO_2026: doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa); do not imply GEBCO, IHO or IOC endorsement; do not misrepresent the grid; **not to be used for navigation or safety at sea**; provided as is. Map tiles and terrain meshes are not named, but adapted products are allowed. |
 | **Characteristics** | Annual release. Grid spacing is not measured resolution: 28.7% of the seafloor is directly measured (Seabed 2030, April 2026; Appendix A); the rest is interpolated or estimated from satellite altimetry. The TID grid lets the UI show which terrain is measured and which is estimated. |
-| **Ingest mode** | Build-time (tiles or static raster). Platform job only for the annual refresh. |
+| **Ingest mode** | Prototype 01: build-time (scripts cut the tiles). V1: a platform job (BA-04 §19A: terrain tiles are cut by a platform job and served from Bathys's origin), including the annual refresh. |
 | **Cadence** | Static; annual release |
 | **Status** | Live in OceanCanvas (regional extract); global terrain tiles are new |
 | **Redistribution** | Yes, with the citation and the no-navigation notice (terms above) |
@@ -100,7 +100,7 @@ v0.2 fields; added fields follow §0.1.
 |-------|--------|
 | **What it provides** | Daily global sea surface temperature at 0.25° resolution. Time series back to 1981. The base for temperature anomalies. |
 | **Access** | Bathys: NCEI's daily NetCDF files (`oisst-avhrr-v02r01.YYYYMMDD.nc`, with `_preliminary` files first), about 5× smaller than ERDDAP subsets and carrying `anom` (BA-04 §14.3.1). OceanCanvas reads `sst` only, cropped to a North Atlantic region, from a CoastWatch ERDDAP instance. |
-| **License** | v0.2 note: public domain. To verify. |
+| **License** | v0.2 note: public domain. To verify. This is a slice-1 blocker: the NCEI terms are read and recorded before the daily job is built (`docs/wip/2026-12-22-slice-1-brief.md` §4). |
 | **Ingest mode** | Platform job |
 | **Cadence** | Daily. Preliminary file about 2 days after the date, replaced by a final file about 2.5 weeks after (NCEI directory, 2026-12-22) |
 | **Status** | Live in OceanCanvas |
@@ -116,7 +116,7 @@ NOAA ERDDAP also serves other products OceanCanvas lists as specced (currents, w
 |-------|--------|
 | **What it provides** | Satellite-derived chlorophyll-a concentration, SST, primary production |
 | **Access** | NASA Earthdata OPeNDAP and WMS endpoints |
-| **License** | v0.2 note: public domain. To verify. |
+| **License** | v0.2 note: public domain. To verify. This is a slice-1 blocker: the NCEI terms are read and recorded before the daily job is built (`docs/wip/2026-12-22-slice-1-brief.md` §4). |
 | **Ingest mode** | Platform job |
 | **Cadence** | To verify |
 | **Status** | New. OceanCanvas specs ESA Ocean Colour CCI (§1.9), a different product. |
@@ -379,7 +379,7 @@ New or changed protected areas, compared between monthly WDPA releases, to show 
 | **License** | CC-BY: "Marine Regions' products have been licensed under CC-BY since Maritime Boundaries version 11 (2019)" (marineregions.org disclaimer, read 2026-12-22). Not for legal, resource-exploration or navigational use; the data "has no legal value". Users are asked to notify <info@marineregions.org> of use in products. |
 | **Cadence** | Static; versioned releases (to verify) |
 | **Status** | New. IHO sea areas chosen for slice 1, after the 5° grid (operator, 2026-12-22). |
-| **Redistribution** | Licence allows it with credit; Marine Regions asks, outside the licence, that the products not be offered for download elsewhere. Bathys honours the request: releases carry derived values per region and link to Marine Regions for the shapes. |
+| **Redistribution** | CC-BY: yes for derived values, with credit. No for the shapes: Marine Regions asks, outside the licence, that the products not be offered for download elsewhere, and Bathys honours the request. Releases carry derived values per region and link to Marine Regions for the shapes. |
 | **Object types produced** | Place (region) |
 | **Bathys surfaces** | Globe, Pulse, Atlas |
 
@@ -1021,8 +1021,9 @@ From the refocus brief §10 (data questions):
 4. **Named climatology for anomalies.** Closed for slice 1: OISST's own `anom`, against the 1971–2000 OI.v2 climatology (read in the ERDDAP dataset metadata, 2026-12-22). Open for later: whether another baseline (WOA23, HadSST4, ESA CCI; or 1991–2020) is offered alongside, always named.
 5. **Incidents.** Removed in v0.4. They return only from an ocean-specific structured source, if one is found and chosen. None is chosen.
 6. **Rights verification.** Every redistribution field marked "to verify", including the six new sources of v0.4 (§2.1, §3.3, §3.4, §4.4), needs the provider's terms read before any open data release. Open question for the platform: whether an Observation's evidence (dataset, variable, time, area) carries the licence.
-7. **Platform changes.** The `Observation` node, emitted `Place` nodes and dataset-pointing evidence do not exist in the platform. They are not a dependency: the `ocean` extension owns them first (BA-04 §13.4); the ocean-neutral platform ADRs follow.
+7. **Platform changes.** The `Observation` node, emitted `Place` nodes and dataset-pointing evidence do not exist in the platform. They are not a dependency: the `ocean` extension owns them first (BA-04 §13.4). A platform RFC on non-text content types (requested 2026-12-23) comes next, then the ocean-neutral ADRs.
 8. **Decompression engine.** Whether the Lab's decompression work waits for the abyss engine's validation (§8).
+9. **Added 2026-12-23, tracked in BA-04 §11.1:** area-weighted region means (OQ-36), a Darwin Core mapping for OBIS and GBIF occurrences (OQ-38) and uncertainty fields for OISST and GHRSST (OQ-40). Structured records from the expedition, WoRMS, Red List and WDPA sources carry short searchable text only, with no platform text stages (owner decision D1, 2026-12-23).
 
 ---
 
