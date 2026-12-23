@@ -8,7 +8,6 @@ import { createTiers, TIERS } from '../shared/tier.js';
 import { Trails } from './trails.js';
 import { volumePrimitive } from './volume.js';
 import { hasWebGL2, showFallback } from './fallback.js';
-import { FX_NAMES, parseFx, writeFx, attachFx, waterAppearance, mipmapWater, FX_TIER } from './fx.js';
 
 window.CESIUM_BASE_URL = '/cesium/';
 Cesium.Ion.defaultAccessToken = '';
@@ -16,8 +15,7 @@ Cesium.Ion.defaultAccessToken = '';
 const W = 65;
 const params = new URLSearchParams(location.search);
 // Detail regions (data/regions.py): imagery to imgMax, terrain heights to terrainMax, inside the box [west, east, south, north].
-let manifest, GLOBAL_MAX, regions, IMG_G, s2Boxes, cart = null;
-const fxSet = parseFx();
+let manifest, GLOBAL_MAX, regions, IMG_G, s2Boxes;
 const cache = new Map();
 
 // finest terrain level that exists for the tile: the regions' terrainMax where the tile overlaps a box, else the global level
@@ -89,7 +87,7 @@ async function heights(x, y, level) {
 }
 
 // The scene-bound state is rebuilt by build(): at start and after a lost WebGL context (M2).
-let viewer, scene, sea = null, seaView = null, landFlat, waterPrims, trails, health, water, tiers, fx = null, craftLayers = [], craftGlobal = null;
+let viewer, scene, sea = null, seaView = null, landFlat, waterPrims, trails, health, water, tiers;
 let prevH = null;
 let flying = false, recovering = false, recoveries = 0, totalFrames = 0, floorClamp = params.get('clamp') !== '0';
 const dts = [];
@@ -150,8 +148,6 @@ function build() {
   // Under the sea surface the sky and ground haze would paint over the surface seen from below.
   scene.preRender.addEventListener(() => {
     updateSea();
-    fx.update();
-    mipmapWater(fx.seaMaterial, scene);
     scene.skyBox.show = scene.camera.positionCartographic.height >= 0;
   });
 
@@ -187,44 +183,20 @@ function build() {
     }
   });
 
-  fx = attachFx(scene, { set: fxSet, clarity: Number(params.get('clarity') ?? 0.01), debug: Number(params.get('fxdebug') ?? 0) });
-  setCraft(fxSet.has('craft'));
   waterPrims = scene.primitives.add(new Cesium.PrimitiveCollection());
   trails = scene.primitives.add(new Trails(scene));
 
   scene.postRender.addEventListener(() => {
     const n = performance.now(), dt = n - lastT; dts.push(dt); lastT = n; totalFrames++;
     if (dts.length > 2000) dts.shift();
-    if (!(fx && fx.animationOnly(n))) tiers?.frame(dt, n);
+    tiers?.frame(dt, n);
   });
   health = trackHealth(scene.canvas);
   // an error thrown in the frame that meets a lost context (before its event arrives) is part of the loss, not a render bug
   scene.renderError.addEventListener((s, err) => { if (!recovering && !scene.canvas.getContext('webgl2')?.isContextLost()) health.onError(err?.message ?? err); else if (!recovering) onContextLost(); });
   scene.canvas.addEventListener('webglcontextlost', onContextLost);
   scene.canvas.addEventListener('webglcontextrestored', onContextRestored);
-  if (tiers) applyTier(TIERS[tiers.tier], tiers.tier);
-}
-
-// Map craft (data/prepare_cart.py): cartographic seabed imagery. Stack: old global layer, craft global layer (levels 0-8, every tile),
-// the old region layers (they hide the craft global layer inside their boxes, so the other four regions keep their old finest detail),
-// then a craft layer per focus region (levels 0 up to the region's finest; a layer with minimumLevel > 0 stretches its first level over
-// coarser views), then the muted-land overlay. The region tiles above `contextMax` exist only in the focus boxes; a missing tile answers
-// 404 and the coarser one stays.
-function setCraft(on) {
-  if (!viewer) return;
-  for (const l of craftLayers) viewer.imageryLayers.remove(l, true);
-  craftLayers = []; craftGlobal = null;
-  if (!on || !cart) { scene.requestRender(); return; }
-  const base = { url: '/tiles/imgc/{z}/{x}/{y}.webp', tileWidth: 256, tileHeight: 256, credit: 'GEBCO 2026 Grid' };
-  const at = () => viewer.imageryLayers.indexOf(landFlat);
-  craftGlobal = viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({ ...base, tilingScheme: new Cesium.GeographicTilingScheme(), maximumLevel: cart.globalMax }), 1);
-  craftLayers.push(craftGlobal);
-  for (const f of cart.focus) {
-    const r = regions.find((q) => q.name === f.region); if (!r) continue;
-    const [w, e, s, n] = r.box;
-    craftLayers.push(viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({ ...base, tilingScheme: new Cesium.GeographicTilingScheme(), maximumLevel: r.imgMax, rectangle: Cesium.Rectangle.fromDegrees(w, s, e, n) }), at()));
-  }
-  scene.requestRender();
+  if (tiers) applyTier(TIERS[tiers.tier]);
 }
 
 // S3: the view from below the seabed. 'tint' blends the seabed to a dark blue with distance so the underside is not black or
@@ -243,11 +215,9 @@ function applyUnderground(v) {
   scene.requestRender();
 }
 
-function applyTier(t, idx) {
+function applyTier(t) {
   viewer.resolutionScale = Math.min(window.devicePixelRatio || 1, t.dprCap);
   scene.globe.maximumScreenSpaceError = t.mse;
-  fx?.apply(idx ?? 2, (window.devicePixelRatio || 1) * viewer.resolutionScale);
-  if (seaView && fx) seaView.rev = -1;
   quality.particles = t.particles; quality.steps = t.steps;
   scene.requestRender();
   water?.rerender();
@@ -304,50 +274,19 @@ function buildSea(v) {
   if (wrap(v.east) < wrap(v.west) || v.east - v.west >= Cesium.Math.TWO_PI) { rectangle.west = -Math.PI; rectangle.east = Math.PI; }
   const gran = Math.max((rectangle.east - rectangle.west) / 160, Cesium.Math.RADIANS_PER_DEGREE * 0.02);
   if (sea) scene.primitives.remove(sea);
-  const widthM = (rectangle.east - rectangle.west) * Math.cos(Math.min(Math.abs((rectangle.north + rectangle.south) / 2), 1.4)) * 6378137;
-  const water = wantWater(widthM);
-  if (water) {
-    // sea fx: the built-in Water material (see fx.js). Normals need the full vertex format; there is no per-instance colour.
-    const wa = waterAppearance(widthM, fx.tier.seaFps);
-    fx.seaMaterial = wa.material;
-    sea = scene.primitives.add(new Cesium.Primitive({
-      geometryInstances: new Cesium.GeometryInstance({ geometry: new Cesium.RectangleGeometry({ rectangle, height: 0, granularity: gran, vertexFormat: Cesium.MaterialAppearance.MaterialSupport.ALL.vertexFormat }) }),
-      appearance: wa.appearance, asynchronous: false,
-    }));
-  } else if (fxSet.has('hero')) {
-    // with the ground atmosphere on, the globe fades into haze with distance and a constant-colour sheet would show its far edge:
-    // same colour and blend as the flat sheet below, faded out between 25 and 90 km from the eye
-    fx.seaMaterial = null;
-    const material = new Cesium.Material({ translucent: true, fabric: { type: 'BathysSeaFade', uniforms: { color: SEA_COLOR.clone() }, source: `
-      czm_material czm_getMaterial(czm_materialInput m) {
-        czm_material mat = czm_getDefaultMaterial(m);
-        float f = 1.0 - smoothstep(25000.0, 90000.0, length(m.positionToEyeEC));
-        mat.diffuse = color.rgb * f; mat.alpha = color.a * f; return mat;
-      }` } });
-    const appearance = new Cesium.MaterialAppearance({ material, translucent: true, flat: true, closed: false, materialSupport: Cesium.MaterialAppearance.MaterialSupport.BASIC,
-      renderState: { blending: Cesium.BlendingState.PRE_MULTIPLIED_ALPHA_BLEND, depthTest: { enabled: true }, depthMask: false, cull: { enabled: false } } });
-    sea = scene.primitives.add(new Cesium.Primitive({
-      geometryInstances: new Cesium.GeometryInstance({ geometry: new Cesium.RectangleGeometry({ rectangle, height: 0, granularity: gran, vertexFormat: Cesium.MaterialAppearance.MaterialSupport.BASIC.vertexFormat }) }),
-      appearance, asynchronous: false,
-    }));
-  } else {
-    fx.seaMaterial = null;
-    sea = scene.primitives.add(new Cesium.Primitive({
-      geometryInstances: new Cesium.GeometryInstance({
-        geometry: new Cesium.RectangleGeometry({ rectangle, height: 0, granularity: gran, vertexFormat: Cesium.PerInstanceColorAppearance.FLAT_VERTEX_FORMAT }),
-        attributes: { color: Cesium.ColorGeometryInstanceAttribute.fromColor(SEA_COLOR) },
-      }),
-      appearance: new Cesium.PerInstanceColorAppearance({
-        flat: true, translucent: true,
-        renderState: { blending: Cesium.BlendingState.PRE_MULTIPLIED_ALPHA_BLEND, depthTest: { enabled: true }, depthMask: false, cull: { enabled: false } },
-      }),
-      asynchronous: false,
-    }));
-  }
-  seaView = { rect: rectangle, h: Math.max(Math.abs(scene.camera.positionCartographic.height), 1), water };
+  sea = scene.primitives.add(new Cesium.Primitive({
+    geometryInstances: new Cesium.GeometryInstance({
+      geometry: new Cesium.RectangleGeometry({ rectangle, height: 0, granularity: gran, vertexFormat: Cesium.PerInstanceColorAppearance.FLAT_VERTEX_FORMAT }),
+      attributes: { color: Cesium.ColorGeometryInstanceAttribute.fromColor(SEA_COLOR) },
+    }),
+    appearance: new Cesium.PerInstanceColorAppearance({
+      flat: true, translucent: true,
+      renderState: { blending: Cesium.BlendingState.PRE_MULTIPLIED_ALPHA_BLEND, depthTest: { enabled: true }, depthMask: false, cull: { enabled: false } },
+    }),
+    asynchronous: false,
+  }));
+  seaView = { rect: rectangle, h: Math.max(Math.abs(scene.camera.positionCartographic.height), 1) };
 }
-// Water material only above the sea, with a sheet under about 3 degrees wide (float precision of st * frequency; beyond that the waves are sub-pixel anyway) and on a tier that animates
-function wantWater(widthM) { return fxSet.has('sea') && fx.tier.seaFps > 0 && scene.camera.positionCartographic.height >= 0 && widthM < 330_000; }
 // rebuilt when the camera leaves the middle of the padded rectangle or the altitude changes by a third
 function updateSea() {
   const c = scene.camera.positionCartographic, h = Math.max(Math.abs(c.height), 1);
@@ -359,11 +298,8 @@ function updateSea() {
   if (sea) sea.show = true;
   if (seaView) {
     const r = seaView.rect, w = r.east - r.west, ht = r.north - r.south, hr = Math.abs(h - seaView.h) / Math.max(seaView.h, 1);
-    // the sheet is kept while the whole view rectangle still lies inside it; the earlier test (camera in the middle 40 % of the sheet)
-    // never held at a low angle, where the camera sits at the near edge of the view rectangle, and rebuilt the sheet in every frame
-    const near = vr.west > r.west && vr.east < r.east && vr.south > r.south && vr.north < r.north;
-    const widthM = w * Math.cos(Math.min(Math.abs((r.north + r.south) / 2), 1.4)) * 6378137;
-    if (near && hr < 0.34 && (vr.east - vr.west) < w * 0.8 + 1e-9 && seaView.water === wantWater(widthM) && seaView.rev !== -1) return;
+    const near = c.longitude > r.west + w * 0.3 && c.longitude < r.east - w * 0.3 && c.latitude > r.south + ht * 0.3 && c.latitude < r.north - ht * 0.3;
+    if (near && hr < 0.34 && (vr.east - vr.west) < w * 0.8 + 1e-9) return;
   }
   buildSea(seaRect(vr));
 }
@@ -435,7 +371,6 @@ function state() {
     floor: floor ?? null, tilesLoaded: scene.globe.tilesLoaded, exaggeration: scene.verticalExaggeration, flying,
     medianFrameMs: sorted.length ? sorted[sorted.length >> 1] : null, maxFrameMs: sorted.length ? sorted[sorted.length - 1] : null,
     heapMB: performance.memory ? performance.memory.usedJSHeapSize / 1e6 : null, contextLost: health.contextLost, renderErrors: health.errors,
-    fx: [...fxSet], hdr: scene.highDynamicRange, animTicks: fx?.animTicks ?? 0, waterSea: !!fx?.seaMaterial,
     frames: totalFrames, recoveries, recovering, tier: tiers.tier, tierName: TIERS[tiers.tier].name, clamp: floorClamp,
   };
 }
@@ -447,7 +382,6 @@ async function boot() {
   IMG_G = manifest.img_global_max ?? 8;
   s2Boxes = regions.filter((r) => r.s2).map((r) => r.box);
 
-  try { const r = await fetch('/tiles/imgc/cart.json'); cart = r.ok ? await r.json() : null; } catch { cart = null; }
   tiers = createTiers(applyTier);
   build();
   tiers.start();
@@ -457,24 +391,6 @@ async function boot() {
   PATHS.forEach((p, i) => { const b = document.createElement('button'); b.textContent = p.label; b.onclick = () => fly(i); ui.append(b); });
   [1, 5, 20].forEach((k) => { const b = document.createElement('button'); b.textContent = `${k}x`; b.dataset.x = k; b.onclick = () => exaggeration(k); ui.append(b); });
   exaggeration(1);
-  {
-    // experiment toggles (fx.js): the URL keeps the state, nothing is stored in the browser
-    const row = document.createElement('span'); row.id = 'fxrow'; row.style.cssText = 'display:contents';
-    FX_NAMES.forEach((n) => {
-      const b = document.createElement('button'); b.textContent = `fx ${n}`; b.dataset.fx = n; b.classList.toggle('on', fxSet.has(n));
-      if (n === 'craft' && !cart) { b.disabled = true; b.title = 'tiles/imgc not rendered'; }
-      b.onclick = () => {
-        if (fxSet.has(n)) fxSet.delete(n); else fxSet.add(n);
-        b.classList.toggle('on', fxSet.has(n)); writeFx(fxSet);
-        if (n === 'craft') setCraft(fxSet.has('craft'));
-        fx.apply(tiers.tier, (window.devicePixelRatio || 1) * viewer.resolutionScale);
-        if (n === 'sea' && seaView) seaView.rev = -1;
-        scene.requestRender();
-      };
-      row.append(b);
-    });
-    ui.append(row);
-  }
 
   // ---- water views (see shared/water.js) ----
   // The adapter reads `scene`, `waterPrims` and `trails` when it is called, so it keeps working after build() ran again.
@@ -516,19 +432,13 @@ async function boot() {
   initRec({ container: ui, paths: PATHS, fly, resetStats, state });
   window.__proto = {
     Cesium, look: (wp) => { prevH = null; viewer.camera.cancelFlight(); viewer.camera.setView(view(wp)); }, water, WATER_AREAS, jump, fly, exaggeration, state, resetStats, tiers, applyUnderground,
-    get sea() { return sea; }, get fx() { return fx; }, fxSet, setCraft, FX_TIER, get viewer() { return viewer; }, get scene() { return scene; }, get health() { return health; },
+    get sea() { return sea; }, get viewer() { return viewer; }, get scene() { return scene; }, get health() { return health; },
     setClamp: (on) => { floorClamp = on; }, waterPrimCount: () => waterPrims.length, trailsShown: () => trails.show && trails.command != null,
     samplerInfo: () => {
       const ctx = scene.context, ss = Object.values(ctx.cache.imageryLayerMipmapSamplers || {});
       return { maxAnisotropyGPU: ctx.maximumTextureFilterAnisotropy, mipmapSamplers: ss.map((s) => ({ min: s.minificationFilter, mag: s.magnificationFilter, anisotropy: s.maximumAnisotropy })), maxTexture: Cesium.ContextLimits.maximumTextureSize };
     },
   };
-  // Animation timer for the sea (fx.animate): wakes at the animation rate only while the water sheet is shown, otherwise twice a second.
-  (function animLoop() {
-    let wait = 500;
-    if (fx && !recovering) { fx.animate(performance.now()); wait = fx.seaMaterial && fx.tier.seaFps > 0 ? 1000 / fx.tier.seaFps : 500; }
-    setTimeout(animLoop, wait);
-  })();
   window.__ready = true;
 }
 
