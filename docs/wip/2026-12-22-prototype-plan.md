@@ -26,6 +26,11 @@ first mock-up.
 - Packages install inside the prototype folder only (npm per folder, a
   Python venv per folder), never globally. A tool outside that (for
   example a terrain tiler in a container) is asked for first.
+- Bathys is for everyone (owner, 2026-12-23): every result must hold on
+  all current smartphones and browsers (iOS Safari, Android Chrome on
+  mid-range devices, Samsung Internet, Firefox, desktop Safari, Chrome,
+  Edge), not only the owner's phone. The owner's iPhone 15 Pro is one
+  test device among several.
 - Test devices: the owner's iPhone 15 Pro over the local
   network, and desktop Chrome throttled to the BA-04 §10.2 targets
   (Galaxy A54-class CPU, 4G) for repeatable numbers.
