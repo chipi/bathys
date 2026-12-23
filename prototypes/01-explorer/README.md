@@ -335,6 +335,91 @@ The patch changes nothing in `fly()` and at most about 40 m in a gesture; `cente
 (keep clamp off by default): it is a 495 KB patch of a minified line for a gain I could not show, and it adds an install step. The right-button pitch drags in the same script
 gave unusable altitudes in all four setups (pitch past 90 degrees, where the derived altitude is not valid), so pitch gestures are not compared.
 
+## Sharper coast, seabed and land (2026-12-23)
+
+The owner found the Cesium result rough: stair-stepped coasts (cut from the 15 arc-second GEBCO land mask), flat cyan shallows and soft
+land (500 m Blue Marble). Three source upgrades, Cesium only (MapLibre is dropped, ADR-001). All source data and every derived tile is
+in gitignored paths (`data/raw/`, `data/tiles/`); the new scripts are `data/regions.py`, `prepare_osm.py`, `prepare_emodnet.py`,
+`prepare_eox.py`, plus new stages in `prepare.py` (`upg-terrain`, `upg-imagery <lo>-<hi>`, `upg-landrel`, `manifest`). Regions (boxes, finest
+levels) are in `data/regions.py` and reach the app through `tiles/manifest.json` (`regions`). The MapLibre-only tiles were deleted by the
+owner; the `mimg`/Terrarium code in `prepare.py` is left in place and not run.
+
+| Region | Box (W, E, S, N) | EMODnet / GEBCO | Sentinel-2 | Finest imagery / terrain level |
+|---|---|---|---|---|
+| adriatic | 12.5, 20.0, 40.0, 46.0 | EMODnet | yes | 13 / 11 |
+| azores | -32.0, -24.8, 36.0, 40.0 | EMODnet | yes | 13 / 11 |
+| gibraltar | -7.5, -4.4, 35.0, 37.2 | EMODnet | yes | 13 / 11 |
+| dogger | 1.0, 5.0, 53.0, 56.0 | EMODnet | no | 11 / 11 |
+| mariana | 143.8, 146.4, 12.9, 20.7 | GEBCO | yes | 13 / 9 |
+| challenger | 141.0, 143.5, 10.5, 12.5 | GEBCO | no | 9 / 9 |
+
+Levels 9-11 exist for every tile in a box; level 12 only for tiles that touch land; level 13 only for land tiles within 3 tiles (about 7 km)
+of a coast tile. A missing tile answers 404 and Cesium keeps the coarser one.
+
+### 1. Coastline: OpenStreetMap land polygons
+
+- Source: `https://osmdata.openstreetmap.de/download/land-polygons-split-4326.zip` (934,585,611 bytes, 880,031 polygons, data date 2026-12-22T08:00:00Z).
+- Licence (osmdata.openstreetmap.de/info/license.html, read 2026-12-23): "Data for download on this site is derived from OpenStreetMap data and Copyright OpenStreetMap contributors. As required by this license all files containing data directly based on the original OpenStreetMap data are available under the same license as the original OpenStreetMap data, the Open Database License (ODbL)." Mentioning the site is welcome, not required. Credit on screen: "Coast: (c) OpenStreetMap contributors (ODbL)", linked to openstreetmap.org/copyright.
+- How we comply: we use the polygons only as an input to rasterize imagery tiles (a produced work). No coastline vector data is in the repo or in the tiles; the shapefile and the 5-degree cache (`data/raw/osm_land/`) are gitignored and never served. The rasterized land fraction is baked into pixels of the WebP tiles, which carry the credit. We do not publish the polygons or any derived database. If the polygons or a derivative were ever published (for example vector tiles), that derived database would have to be offered under ODbL (share-alike) with the same credit; that has not been done.
+- Method: `prepare_osm.land_fraction()` rasterizes the polygons at 4x4 supersampling per pixel (17 coverage levels) for each tile at its own pixel size, from geographic level 7 (0.0055 degrees, finer than GEBCO's cell) up. Levels 0-6 keep the GEBCO TID mask (pixels are larger than a GEBCO cell). GEBCO TID is still used for the measured/interpolated seabed tint in the three original GEBCO areas.
+- Side effect, checked: the TID mask drew polders as seabed; OSM does not (the Netherlands view was not re-shot, so this is untested visually).
+
+### 2. Seabed: EMODnet Bathymetry DTM 2024
+
+- Source: EMODnet Digital Bathymetry (DTM 2024), 1/16 arc-minute (0.0010417 degrees, about 115 m), ERDDAP griddap `bathymetry_dtm_2024` (variable `elevation`, lat 15..90 N, lon -36..43 E, 72,000 x 75,840 cells). The portal page (emodnet.ec.europa.eu/en/bathymetry) lists 2024 as the current release. Fetched in 233 chunks of 2.5 x 2.5 degrees, 2 requests at a time: the Mediterranean (-6..36.5 E, 30..46.5 N), North Sea, Channel and Celtic Sea (-12..10 E, 48..62 N), Iberia and Biscay (-20..-5.5 E, 34..48 N), Azores and the ridge (-32..-20 E, 36..40.5 N); 5,378 MB transferred (1,456 square degrees).
+- Licence (emodnet.ec.europa.eu/en/terms-use-emodnet-online-services-data-and-data-products, read 2026-12-23): "Unless indicated otherwise, data products created by EMODnet are owned by the EU and therefore licensed under Creative Commons CC-BY 4.0." Acknowledgement text for a product: "This data product was created by EMODnet (https://emodnet.ec.europa.eu/en/), and is owned by the EU and licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) license." Citation (portal page): EMODnet Bathymetry Consortium (2024), EMODnet Digital Bathymetry (DTM 2024), doi:10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1. All of this is in the on-screen credit. The ERDDAP metadata says the grid "should not be used for navigation or any purpose relating to safety at sea" (same warning as GEBCO).
+- Vertical datum: the DTM is referenced to LAT, GEBCO to mean sea level; the difference (metres in tidal seas) is not corrected. It is only visible in the 0-10 m tint steps.
+- Method: `prepare_emodnet.py` keeps a sparse float32 mosaic (`raw/emodnet/f1.npy`, 21 GB apparent, 7.0 GB on disk with the pyramid) and an area-mean pyramid (f2..f16, with valid fractions). The DTM has no value on land (550 million NaN cells in the chunks); those cells are treated as missing and GEBCO stays in charge there. The blend weight is 0 at the edge of the fetched coverage and 1 about 16 km inside (`w16.npy`), so there is no seam where EMODnet ends. `prepare.elev()` feeds the imagery hillshade and depth tint and the terrain heightmaps. EMODnet's cell edges coincide with GEBCO's (4 x 4 EMODnet cells per GEBCO cell).
+- Shading: the hillshade of tiles from this pipeline uses heights clipped at 0 m, so the coast shades as a beach and not as the slope of the land behind it.
+
+### 3. Land: EOX Sentinel-2 cloudless 2016
+
+- Terms read from EOX (cloudless.eox.at/documentation/faq.html and the WMTS capabilities at tiles.maps.eox.at/wmts/1.0.0/WMTSCapabilities.xml, 2026-12-23). Layer `s2cloudless` (EPSG:4326, TileMatrixSet `WGS84`) abstract: "Sentinel-2 cloudless layer for 2016 by EOX ... (Contains modified Copernicus Sentinel data 2016) released under Creative Commons Attribution 4.0 International License." FAQ: "the 2016 vintage is published under the CC BY 4.0 license. You may use this data as an embedded basemap in commercial mobile apps, B2B portals, video templates, and websites, provided you: Comply with the required attribution. Accept that the free public tile endpoint offers no uptime Service Level Agreement (SLA). Do not resell or redistribute the raw source tiles as a standalone GIS dataset. Accept that a Fair Use Policy applies." and "2016 Layer: Commercial apps may access the free 2016 endpoint under CC BY 4.0, provided traffic is reasonable." and "cache tiles on your own CDN or device, and spread out your requests rather than sending large batches all at once". Later vintages (2018+) are CC BY-NC-SA 4.0 or paid; none was used. Attribution (required): "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)"; on screen.
+- Harvesting: the terms do not forbid caching, they ask for reasonable traffic spread over time, and EOX publishes no numeric limit ("Fair Use Policy applies", not defined). Judgement, not an explicit permission for bulk: we fetched 49,241 tiles (619 MB) from the four regions over about 2.5 hours, 3 requests in flight with a pause after each (about 10 tiles/s), identifying as `bathys-prototype`, only tiles that touch land (OSM polygons), no retries storm (one failure, a PNG "no data" answer, handled). The raw JPEGs stay in `data/raw/eox/` and are never served; the app serves only our composites (land from EOX blended with Blue Marble, sea from bathymetry, WebP). If EOX objects to this volume, the fix is their paid regional Exploitation Starter (from 1,500 EUR) or a rate cut; before production use, ask `cloudless@eox.at`.
+- Method: the EOX `WGS84` matrix is the same 256 px geographic grid as Cesium's, so a tile is pixel-aligned with ours at the same level and needs no resampling. The land colour is Blue Marble blended into Sentinel-2 with a weight that is 0 at the region box edge and 1 at 0.25 degrees inside (smoothstep), so the join to the Blue Marble outside is soft. Levels 6-13 are fetched. The flat muted-land overlay (`landrel`, fades in below 35 km) would wash out the new detail, so `cesium/main.js` fades it out inside the Sentinel-2 boxes; its alpha now also comes from the OSM polygons (levels 7-8).
+
+### Numbers
+
+Downloaded: OSM 934.6 MB + EMODnet 5,378 MB + EOX 619 MB (second run; 632 MB on disk in total) = about 6.9 GB, under the 10 GB stop line. New tiles (files newer than the run stamp; `data/tiles` is 1.8 GB apparent in total):
+
+| Level | Imagery tiles | MB | Terrain tiles | MB | Muted-land overlay tiles | MB |
+|---|---|---|---|---|---|---|
+| 6 | 36 | 0.3 | | | | |
+| 7 | 4,945 | 32.9 | | | 10,288 | 37.6 |
+| 8 | 13,039 | 69.1 | 3,081 | 28.6 | 36,816 | 117.0 |
+| 9 | 1,100 | 6.6 | 1,100 | 9.9 | | |
+| 10 | 3,211 | 19.3 | 3,179 | 26.1 | | |
+| 11 | 12,438 | 63.3 | 12,381 | 94.0 | | |
+| 12 | 17,088 | 140.9 | | | | |
+| 13 | 26,525 | 155.5 | | | | |
+| Total | 78,382 | 487.9 | 19,741 | 158.5 | 47,104 | 154.6 |
+
+801 MB of new tiles in all, against the 15 GB stop line. At levels 7 and 8 only tiles that the OSM coast crosses or that EMODnet or Sentinel-2 touches were rewritten (the rest are unchanged). Average tile: 8.2 KB at level 12, 5.9 KB at level 13 (WebP quality 82). Tile MB fetched for one cold jump to each view (headless Chromium, DPR 3, 430 x 700, cache off; `harness/shootupg.mjs`; production build on 5181 for "after", dev server 5171 for "before"):
+
+| View | Before MB (files) | After MB (files) |
+|---|---|---|
+| Dalmatian coast, 270 km | 0.47 (60) | 0.80 (89) |
+| Dalmatian coast, 50 km | 0.19 (29) | 0.56 (57) |
+| Gibraltar, 100 km | 0.62 (73) | 0.73 (73) |
+| Azores, 50 km | 0.66 (106) | 0.83 (122) |
+| Dogger Bank, 150 km | 0.49 (106) | 0.66 (135) |
+
+These count tile files only (not the 4 MB script or the Cesium assets). Every view stays under 1 MB of tiles; no 404 occurred.
+
+Screenshots (gitignored, `screens/upg-<view>-before.png` and `-after.png`, DPR 3): `dalmatia270km`, `dalmatia50km`, `gibraltar100km`, `azores50km`, `dogger150km`; extra close-up `upg-split8km-after.png`; byte counts in `upg-bytes-before.json` and `upg-bytes-after.json`.
+
+### What is still weak
+
+- Close to the sea (below about 10 km) the seabed is blocky: imagery stops at level 11 for sea tiles (EMODnet is 115 m), the heightmap at level 11, and Cesium magnifies them (`upg-split8km-after.png`). Land there is crisp.
+- Shallow water colour is the same turquoise ramp as before; EMODnet adds relief, not new colour range. At 270 km the Adriatic shelf still reads cyan.
+- A vertical seam in the Gibraltar 100 km view (`upg-gibraltar100km-mid.png` and `-after.png`): not reproduced top-down at 30 km, no missing tile (0 x 404). Cause not isolated; it looks like a terrain level-of-detail step under oblique drape.
+- The 270 km and 100 km views at a few levels show Sentinel-2 mosaic tone steps between EOX scene seams.
+- Sentinel-2 2016 is a 10 m, 2016 snapshot (some coast has changed), tone-mapped and sharpened by EOX, so its colours differ from Blue Marble; the 0.25 degree feather hides, not removes, that.
+- Only the regions in the table have EMODnet and Sentinel-2; everywhere else the land and the seabed are as before, and the GEBCO coast above level 6 comes from OSM only at levels 7 and above.
+- Heights from EMODnet are LAT-referenced (see above); the interpolated/measured tint still comes from GEBCO TID only in the three original GEBCO areas, and it does not know EMODnet's own interpolation flag.
+- Not tested: iPhone, Android, Firefox, Safari. WebP and no WebGL extension beyond what Cesium already used; the new code is plain tile requests.
+- Credit text is long (seven lines at 9 px on a phone); the HUD moves up with it.
+
 ## Known limits of the data
 
 - Global layer: mercator z0-6 and geographic levels 0-6 cover the whole
@@ -393,6 +478,10 @@ cd data && uv venv .venv && uv pip install --python .venv/bin/python numpy raste
 .venv/bin/python prepare.py            # small cuts (no account), mosaic + pyramid, then tiles: about 4 min, 8 processes
 .venv/bin/python prepare.py landmask   # TID land mask pyramid
 .venv/bin/python prepare.py imagery 8 9 && .venv/bin/python prepare.py landrel   # Cesium imagery, muted-land overlay
+# sharper sources (see "Sharper coast, seabed and land"): uv pip install --python .venv/bin/python shapely pyogrio scipy
+.venv/bin/python prepare_osm.py build && .venv/bin/python prepare_emodnet.py fetch && .venv/bin/python prepare_emodnet.py pyramid
+.venv/bin/python prepare_eox.py plan && .venv/bin/python prepare_eox.py fetch
+.venv/bin/python prepare.py upg-terrain && .venv/bin/python prepare.py upg-imagery 0-13 && .venv/bin/python prepare.py upg-landrel && .venv/bin/python prepare.py manifest
 cd ../cesium   && npm install && npm run dev -- --host   # http://<lan-ip>:5173
 cd ../data && .venv/bin/python prepare_water.py   # after the copernicusmarine subsets are in raw/cmems
 cd ../maplibre && npm install && npm run dev -- --host
@@ -423,6 +512,9 @@ is scaled by the same factor so it keeps its place against the floor.
   documented API; it can change.
 - Water: Generated using E.U. Copernicus Marine Service Information; DOI 10.48670/moi-00016 (on screen in both apps next to the GEBCO credit). Credentials stay in `~/.copernicusmarine`, not in this folder.
 - Land imagery: NASA Earth Observatory, Blue Marble: Next Generation, July 2004 (credit wording as requested by NASA). Not redistributed; tiles are derived, gitignored and loaded at runtime.
+- Land detail in four regions: EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), CC BY 4.0.
+- Coast: (c) OpenStreetMap contributors, ODbL (land polygons from osmdata.openstreetmap.de); used only to rasterize tiles, no coastline data is stored in the repo.
+- European seabed: EMODnet Bathymetry Consortium (2024), EMODnet Digital Bathymetry (DTM 2024), doi:10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1; created by EMODnet, owned by the EU, CC BY 4.0.
 - Engines: CesiumJS (Apache-2.0), MapLibre GL JS (BSD-3-Clause), Vite, puppeteer-core
   (harness only).
 
