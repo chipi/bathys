@@ -557,3 +557,6 @@ tr.is-on td { background: var(--row-on, transparent); }
 .descent::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(42% - 21px); width: 1px; background: linear-gradient(rgba(63, 208, 224, 0.6), rgba(63, 208, 224, 0.05)); }
 @media (max-width: 640px) { .dz-places { left: 30%; } .descent::after { left: calc(30% - 21px); } .dz-bands span { font-size: 11px; left: 10px; max-width: 26%; } .descent { height: 640px; } }
 [data-f="lumen"] .kinds a[aria-current] { background: radial-gradient(120% 140% at 20% 50%, rgba(63, 208, 224, 0.28), rgba(63, 208, 224, 0.08) 70%); }
+
+/* Credit for the real globe render (provider terms: GEBCO, NASA, OSM); sits under the disc, inside the globe's own box. */
+.g-credit { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; text-align: center; font-size: 0.68rem; line-height: 1.3; opacity: 0.75; pointer-events: none; }
