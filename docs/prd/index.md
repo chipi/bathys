@@ -26,4 +26,4 @@ written yet. The order follows the surfaces, not a build order.
 | PRD-004 | Atlas | Not started |
 | PRD-005 | Science | Not started |
 | PRD-006 | Lab | Not started |
-| PRD-007 | Data | Not started |
+| PRD-007 | Sources and credits | Not started |

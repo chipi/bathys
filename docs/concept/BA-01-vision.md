@@ -5,10 +5,11 @@
 > v0.4 · Draft · December 2026
 > Updated: scope narrowed to the ocean. No news, no incidents taken
 > from text, no text corpus; events come from measured data. MCP is
-> deferred to the end. Earlier in v0.3: Bathys runs on a platform that
+> deferred to the end. Open-data audience reworded: Bathys is not an
+> API hub (owner, 2026-12-23). Earlier in v0.3: Bathys runs on a platform that
 > holds ocean data under a narrative interface built the way the orrery
-> was, with the living ocean, evidence behind every claim, and open
-> data. Written before prototypes.
+> was, with the living ocean, evidence behind every claim, and credited
+> sources. Written before prototypes.
 
 ---
 
@@ -68,7 +69,7 @@ Bathys has four audiences, each real and each distinct:
 
 **The student and researcher.** Someone doing marine biology or oceanography who wants a reference that is both scientifically rigorous and genuinely navigable. Every claim cited, every dataset sourced, every algorithm traceable to primary literature. The Credits and Library pages are a serious academic resource, not an afterthought.
 
-**The developer and data user.** Someone who wants the record itself, not only the story. Bathys publishes what it is allowed to publish: an open API and dataset releases with their licences and citations. Tools that AI assistants can call (MCP) come later, after the platform's MCP server moves to the public platform. Only data whose terms permit redistribution goes out; everything else stays inside the stories, credited.
+**The person who wants to know where the numbers come from.** Someone who wants the record itself, not only the story. Bathys is not an API hub and redistributes no provider data (owner, 2026-12-23): the Sources and credits page lists each source, its licence, its credit line and a link to the provider's own download. Charts and pages can be cited and shared; raw data comes from the providers. Tools that AI assistants can call (MCP) come later and explain, with citations and links; they do not hand out data.
 
 ---
 
@@ -110,7 +111,7 @@ Someone who has never dived in their life watches the animated thermohaline conv
 
 A reader hears about a marine heatwave in the Mediterranean, opens Bathys, and finds it on the globe — with the temperature record behind it, the last ten years of heatwaves in the same sea, and the bleaching alerts that followed.
 
-A developer builds a classroom tool on the Bathys API, and every number it shows still carries its source.
+A teacher cites a Bathys chart in a lesson, follows its source link to the provider's own download, and every number still carries its source.
 
 Jacques Cousteau's granddaughter, if she ever sees it, recognises the spirit that drove Calypso.
 

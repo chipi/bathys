@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.2 · 2026-12-23  
+> **Status** · v0.3 · 2026-12-23  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, ADR-001
 
@@ -105,10 +105,13 @@ both. The rule is locked; the shapes are proposed (BA-04 §13.5, BA-06
 
 ### read-api
 
-The web app and open-data callers read through the platform's public,
-read-only plane, with the `ocean` routes mounted on it. Locked as a
-surface (BA-04 §16.1). The OpenAPI contract and pagination are open
-(RFC-002); who may call it is deferred until the API exists (OQ-15).
+The internal contract between the platform and Bathys's own pages
+(owner, 2026-12-23: Bathys is not an API hub, so no public data API).
+The web app reads through the platform's read-only plane, with the
+`ocean` routes mounted on it. Locked as a surface (BA-04 §16.1). The
+OpenAPI contract and pagination, as an internal contract, are open
+(RFC-002). Who may call it is closed: only Bathys's own pages (OQ-15,
+BA-04 §21.4).
 
 ### curated-json
 
@@ -201,9 +204,11 @@ BA-04 §4.1, §20).
 
 ### rights-never-inferred
 
-Redistribution is "to verify" until the provider's terms are read. An
-open dataset release contains only sources whose redistribution is
-"yes". (BA-03 §0.2; BA-04 §16.3.)
+Redistribution, which now records what Bathys may show and the credit
+it must give, is "to verify" until the provider's terms are read.
+Bathys shows a source only where the field allows it. It redistributes
+no provider data: no downloads, no public data API, no dataset
+releases (owner, 2026-12-23). (BA-03 §0.2; BA-04 §16.)
 
 ### webgl2-with-fallback
 
@@ -271,11 +276,10 @@ marked as such.
 | RFC | Title | Status | Closes into | Closing slice | Questions |
 |---|---|---|---|---|---|
 | RFC-001 | Orchestration of scheduled extension jobs: process shape and run record | Not started | ADR (pending) | Slice 1 | OQ-07 |
-| RFC-002 | Read API contract: OpenAPI description and pagination | Not started | ADR (pending) | Slice 1 | OQ-39 |
+| RFC-002 | Internal API contract for Bathys's own pages: OpenAPI description and pagination | Not started | ADR (pending) | Slice 1 | OQ-39 |
 | RFC-003 | Observation uncertainty: storing and showing error fields | Not started | ADR (pending) | The first slice that stores uncertainty (provisional) | OQ-40 |
 | RFC-004 | Content model: kinds, relation vocabulary, the species long tail, and where verification status and correction history live | Not started | ADRs (pending) | The content-model stream, after slice 1 (provisional) | OQ-14, OQ-43, OQ-46, OQ-50 |
-| RFC-005 | Dataset releases: format and cadence | Not started | ADR (pending) | The first release slice (not yet planned) | OQ-20 |
-| RFC-006 | MCP tools and access for the `ocean` extension | Not started | ADRs (pending) | The last slice, after the platform's MCP move (not yet planned) | OQ-16, OQ-17 |
+| RFC-006 | MCP: explain, not export. Tools and access for the `ocean` extension | Not started | ADRs (pending) | The last slice, after the platform's MCP move (not yet planned) | OQ-16, OQ-17 |
 
 ### Questions closed by a slice or a test
 
@@ -327,6 +331,11 @@ row here; their numbers are assigned in the platform repository.
 
 ## Changelog
 
+- v0.3 · 2026-12-23 · Owner decision: Bathys is not an API hub. RFC-005
+  (dataset releases) is removed; RFC-002 is re-scoped to the internal
+  API contract for Bathys's own pages; RFC-006 becomes "MCP: explain,
+  not export". The "read-api" component and the "rights-never-inferred"
+  constraint are reworded.
 - v0.2 · 2026-12-23 · After the owner's walk-through of the open
   questions: the "no-browser-storage" constraint, the image-delivery and
   licence stack rows, and the table of questions closed by a slice or

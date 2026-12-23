@@ -16,6 +16,8 @@
 > `docs/wip/2026-12-22-refocus-brief.md`.
 > Phase 1 close (2026-12-23): the audit of §4 ran, the glossary is
 > complete, open questions are in BA-04 §21. Status: §4.
+> Owner decision, 2026-12-23: Bathys is not an API hub. It redistributes
+> no provider data; the API is internal and MCP explains, not exports.
 
 ---
 
@@ -173,8 +175,9 @@ The owner went through the 57 open questions of BA-04 §21 on
 | Outcome | Count | Where |
 |---------|-------|-------|
 | Decided and moved to BA-04 §21.4, with the decision applied in BA-02 to BA-06 and the slice-1 brief | 23 | 19 owner decisions and 4 measure questions (OQ-08, OQ-35, OQ-36, OQ-37) |
-| Assigned a closing point: 12 to the planned RFCs (RFC-001 to RFC-006 and the platform RFC) and 18 to a slice or test | 30 | BA-04 §21.1 and §21.3, "Closes at" column; `docs/adr/BA_TA.md` §map |
-| Still open | 4 | OQ-15 (deferred until the API exists); OQ-61 (a main open item: both options revisited before production); OQ-47 and OQ-52 (rights check in progress 2026-12-23; results in `docs/research/2026-12-23-rights-check.md`) |
+| Assigned a closing point: 11 to the planned RFCs (RFC-001 to RFC-004, RFC-006 and the platform RFC) and 18 to a slice or test (12 and 30 at the walk-through; OQ-20 was removed afterward with RFC-005) | 29 | BA-04 §21.1 and §21.3, "Closes at" column; `docs/adr/BA_TA.md` §map |
+| Closed or removed after the walk-through (owner, 2026-12-23: Bathys is not an API hub) | 2 | OQ-15 (only Bathys's own pages call the API) and OQ-20 (no dataset releases); BA-04 §21.4 |
+| Still open | 3 | OQ-61 (a main open item: both options revisited before production); OQ-47 and OQ-52 (a first rights check ran 2026-12-23; unread sources stay open; results in `docs/research/2026-12-23-rights-check.md`) |
 
 Three decisions touch earlier text and are worth knowing: the web app
 uses no browser storage at all (OQ-18); Bathys's own text, stories and
@@ -553,8 +556,10 @@ A story form where the data is the plot. Written by a person,
 drawn from platform data, closed by a method block (BA-02 §5).
 
 **Data (surface)**
-The Bathys surface for open data: datasets with rights, the API,
-downloads, Credits and Library (BA-02 §9).
+The Bathys surface at `/data`, named "Sources and credits" (owner,
+2026-12-23): each source with its licence, credit line and a link to
+the provider's own download, then Credits and Library (BA-02 §9). It
+serves no data.
 
 **Dataset**
 A source product Bathys ingests, such as OISST v2.1, with its
@@ -562,8 +567,8 @@ platform record: version, coverage, licence and redistribution
 (BA-06 §3.2).
 
 **Dataset release**
-A periodic download built only from sources whose redistribution
-is "yes" (BA-04 §16.3).
+Removed (owner, 2026-12-23). Bathys offers no dataset downloads; it is
+not an API hub (BA-04 §16).
 
 **DCS (Decompression Sickness)**
 Gas bubbles in tissues and blood from ascending too rapidly.
@@ -857,7 +862,8 @@ source for Bathys.
 An open protocol through which AI assistants call tools. The
 platform runs an MCP server; Bathys adds ocean tools to it only
 after that server and its tools move to the public platform. MCP
-comes last and is out of every early slice.
+comes last and is out of every early slice. Bathys's MCP explains, with
+citations and links; it does not export data (owner, 2026-12-23).
 
 **Mesopelagic zone**
 The ocean depth zone 200m–1,000m. The twilight zone. The deep
@@ -1037,9 +1043,9 @@ The immutable, checksummed raw files as fetched (NetCDF, JSON,
 HTML). Everything derived can be rebuilt from it (BA-04 §14.3).
 
 **Redistribution**
-Whether a source's terms let Bathys republish its data in a
-release: yes, no, or to verify. Never inferred (BA-03 §0.2, BA-06
-§4.2).
+What a source's terms let Bathys show, and the credit it must give:
+yes, conditional, no, or to verify. Bathys redistributes nothing
+(owner, 2026-12-23). Never inferred (BA-03 §0.2, BA-06 §4.2).
 
 **Region**
 A named sea area (Marine Regions, IHO) or a cell of the 5° grid,
@@ -1049,8 +1055,9 @@ for which the platform stores daily aggregates (BA-04 §14.3.1).
 See: depth register.
 
 **Reuse kit**
-The set under every chart: PNG and SVG, the data as CSV where
-allowed, a caption, alt text and a credit line (BA-05 §8).
+The set under every chart: PNG and SVG, a caption, alt text, a
+citation, a link and a credit line (BA-05 §8). It offers no data
+(owner, 2026-12-23).
 
 **RFC (Request for Comments)**
 A Phase 2 document type. Explores an open technical question with

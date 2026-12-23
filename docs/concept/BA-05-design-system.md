@@ -9,6 +9,9 @@
 > verification badge is on every event (confirmed, detected or
 > retracted); MCP
 > documentation leaves the Data surface until MCP ships (later).
+> Owner decision, 2026-12-23: Bathys is not an API hub. The Data
+> surface becomes Sources and credits (§6.8) and the reuse kit offers
+> citations, chart images and links, not data (§8).
 > Earlier in v0.3: surfaces restructured to Globe, Pulse, Stories,
 > Atlas, Science, Lab and Data (§6); component patterns for platform
 > data added — evidence drawer, verification badge, freshness stamp,
@@ -434,13 +437,14 @@ picker. All three panels fully functional stacked vertically.
 Dive site pages live in the Atlas; their "Plan This Dive" button
 loads the site's profile into the simulator.
 
-### 6.8 Data
+### 6.8 Sources and credits (`/data`)
 
-Register 3. Dataset index (name, provider, licence, redistribution,
-cadence, freshness), API documentation (MCP documentation joins it
-when MCP ships), downloads, a reuse
-kit for every chart (§8), then Credits and Library as before. Tables are real tables; data, not
-decoration.
+Register 3. Source index (name, provider, licence, credit line,
+cadence, freshness, and a link to the provider's own download), then
+Credits and Library as before (owner, 2026-12-23: Bathys is not an
+API hub, so there is no API documentation and no downloads here; MCP
+documentation joins the page when MCP ships). Each chart on the page
+has its reuse kit (§8). Tables are real tables; data, not decoration.
 
 ---
 
@@ -538,14 +542,7 @@ validation, uncertainty stated, independence from Bathys's own
 choices. Label text plus colour, never colour alone. The ratings are
 written by a person and recorded with the story (BA-06 §3.10).
 
-**Reuse kit:** Under every chart on Stories, Pulse and Data: download
-as PNG and SVG, the data behind the chart as CSV, a suggested caption,
-alt text, and a copy-ready credit line naming Bathys and every source.
-No form, no sign-in, no email. A chart built from a source whose
-`redistribution` is not `yes` offers the image and credit but not the
-CSV (BA-06 §4.2). The image counts as display, not redistribution, only
-when it shows derived, aggregated values and the source's terms allow
-display with credit (BA-06 §4.1); otherwise the chart is not published.
+**Reuse kit (owner, 2026-12-23):** Under every chart on Stories, Pulse and Sources and credits: the chart image as PNG and SVG, a suggested caption, alt text, a citation, a link to the chart's page and a copy-ready credit line naming Bathys and every source. It offers no data: no CSV and no data files. The source link takes the reader to the provider's own download. No form, no sign-in, no email. The image counts as display, not redistribution, only when it shows derived, aggregated values and the source's terms allow display with credit (BA-06 §4.1); otherwise the chart is not published.
 
 **Report an error:** A quiet "Spot an error?" link at the end of every
 method block, story and Atlas page. It opens a short form (what is

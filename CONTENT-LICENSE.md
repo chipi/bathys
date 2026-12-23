@@ -24,11 +24,11 @@ The code is under the MIT licence in [`LICENSE`](LICENSE).
 ## Material that keeps its own licence
 
 - **Provider data.** Each dataset keeps the licence of its provider.
-  Bathys shows data under those terms and publishes it in open data
-  releases only where the provider's terms allow redistribution. The
-  sources and their terms are in the [data
+  Bathys shows data under those terms, with the credit each provider
+  requires, and redistributes none of it: no downloads and no public
+  data API. The sources and their terms are in the [data
   catalog](docs/concept/BA-03-data-catalog.md); "to verify" means the
-  terms have not been read yet and nothing is redistributed.
+  terms have not been read yet and the data is not shown.
 - **Photographs from others.** Each image keeps its own licence, shown
   in its caption and on the Credits page. Photographs under CC BY-SA
   keep that licence, and Bathys shows them unmodified: it does not

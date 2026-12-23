@@ -50,8 +50,8 @@ first data type) or **later**.
 | R8 | **Places and events in search and the graph** (owner, 2026-12-23). Places and events are searchable and are graph nodes from the first release; values are not indexed, reached through their place or event | Searching "Mariana Trench" returns the place; a text item that mentions it links to the place node; a value is reachable from the place, not from search | blocker |
 | R9 | **Area and time queries.** Read a type's values by place or bounding box and a time range, efficiently | 365 days × 2,000 cells for one variable returns a place's series in under 200 ms on the dev database (target, to measure) | blocker |
 | R10 | **Geometry on places.** Places carry geometry (point, polygon, grid cell) with a stable id scheme | A cell id and an IHO area resolve to geometry; point-in-polygon finds the cell for a coordinate | later (the 5° grid needs no geometry engine) |
-| R11 | **Data types in shared reads by request.** Catalog and API reads take a type filter (ADR-177 decision 8 extended) | A read with `type=observation_series` lists data items; the default reads are unchanged | later |
-| R12 | **Licence per dataset.** A dataset record carries licence, credit text and redistribution yes/no, and evidence points to it | An open-data export refuses a dataset whose redistribution is no | later |
+| R11 | **Data types in shared reads by request.** Catalog and API reads take a type filter (ADR-177 decision 8 extended). The reads serve Bathys's own pages; Bathys offers no public data API (owner, 2026-12-23) | A read with `type=observation_series` lists data items; the default reads are unchanged | later |
+| R12 | **Licence per dataset, for display and credit** (owner, 2026-12-23). A dataset record carries licence, credit text and whether Bathys may show it (yes, conditional, no, to verify), and evidence points to it. It governs what is shown, not what is exported: Bathys redistributes no provider data | A page or chart refuses to render a dataset whose show field is no or to verify; the credit line comes from the record | later |
 
 ## 4. What the evidence must let a reader do (R4)
 
@@ -120,3 +120,8 @@ first"), shaped to move onto the RFC's mechanism without changing ids.
 
 - 2026-12-23: the platform maintainers scheduled the RFC inside batch 4; the
   draft comes to Bathys for review.
+- 2026-12-23 (owner): Bathys is not an API hub and redistributes no
+  provider data. R11 now serves Bathys's own pages, and R12 is the
+  licence per dataset for display and credit, not for export. The
+  earlier wording, an open-data export that refuses a dataset whose
+  redistribution is no, is dropped.
