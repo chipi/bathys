@@ -381,16 +381,67 @@ def interp_frac(LON, LAT):
     return out
 
 
-def compose(LON, LAT):
+# ---- sharper sources (EMODnet DTM, OSM land polygons, EOX Sentinel-2 cloudless 2016) ------------------------------------------------
+import prepare_osm as OSM
+import prepare_emodnet as EM
+from regions import REGIONS, S2_FEATHER
+
+OSM_MAX_PIX = 0.0057            # degrees per pixel: the OSM land mask is used from geographic level 7 (0.0055) up
+EOXDIR = RAW / "eox"
+_EMOD = (EM.ED / "w16.npy").exists()
+
+
+def elev(LON, LAT, pix):
+    """GEBCO heights, blended into the EMODnet DTM 2024 where it is fetched (weight 0 at the coverage edge, 1 about 16 km inside)."""
+    h = sample(LON, LAT, pix)
+    if _EMOD and pix <= 16 * EM.RES:
+        w = EM.weight(LON, LAT)
+        if w.max() > 0:
+            he, v = EM.sample(LON, LAT, pix)
+            w = w * np.minimum(v, 1.0)          # no DTM value (land) keeps GEBCO
+            h = h * (1 - w) + he * w
+    return h
+
+
+def s2_weight(LON, LAT, level):
+    """0..1: how much of the Sentinel-2 colour to use, from 0 at the edge of a region with s2_max to 1 S2_FEATHER degrees inside."""
+    wgt = np.zeros(LON.shape, "float32")
+    for r in REGIONS.values():
+        if r["s2_max"] is None or level > r["s2_max"]:
+            continue
+        w, e, s_, n = r["box"]
+        d = np.minimum(np.minimum(LON - w, e - LON), np.minimum(LAT - s_, n - LAT)) / S2_FEATHER
+        t = np.clip(d, 0, 1)
+        wgt = np.maximum(wgt, t * t * (3 - 2 * t))
+    return wgt
+
+
+def s2_colour(tile, LON, LAT):
+    """(rgb float (n, n, 3), weight (n, n)) for a geographic tile with a fetched EOX tile (same grid, same level), else None."""
+    L, x, y = tile
+    p = EOXDIR / str(L) / str(x) / f"{y}.jpg"
+    if not p.exists():
+        return None
+    wgt = s2_weight(LON, LAT, L)
+    if wgt.max() <= 0:
+        return None
+    return np.asarray(Image.open(p).convert("RGB"), dtype="float32"), wgt
+
+
+def compose(LON, LAT, tile=None):
     """RGB (uint8, shape (n-2, n-2, 3)) for padded (n x n) lon/lat grids: ocean = depth tint + hillshade, land = NASA colour,
-    one pixel feather. Spacing in metres comes from the grids, so geographic and web-mercator tiles share this code."""
+    one pixel feather. Spacing in metres comes from the grids, so geographic and web-mercator tiles share this code.
+    tile=(level, x, y) (geographic scheme only) switches on the sharper sources: EMODnet depths blended into the GEBCO ones, the
+    OpenStreetMap land polygons as the land mask from level 7 up, and EOX Sentinel-2 cloudless 2016 in the land colour inside the
+    regions of regions.py."""
     pix = abs(float(LON[1, 2] - LON[1, 0])) / 2
-    h = sample(LON, LAT, pix).astype("float64")
+    h = (sample(LON, LAT, pix) if tile is None else elev(LON, LAT, pix)).astype("float64")
+    hsrc = h if tile is None else np.minimum(h, 0.0)   # the coast shades as a beach, not as the land slope behind it
     cl = np.maximum(np.cos(np.radians(LAT[1:-1, 1:-1])), 0.05)
     dx = np.abs(LON[1:-1, 2:] - LON[1:-1, :-2]) / 2 * 111320.0 * cl
     dy = np.abs(LAT[:-2, 1:-1] - LAT[2:, 1:-1]) / 2 * 111320.0
-    dzdx = (h[1:-1, 2:] - h[1:-1, :-2]) / (2 * dx)
-    dzdy = (h[:-2, 1:-1] - h[2:, 1:-1]) / (2 * dy)
+    dzdx = (hsrc[1:-1, 2:] - hsrc[1:-1, :-2]) / (2 * dx)
+    dzdy = (hsrc[:-2, 1:-1] - hsrc[2:, 1:-1]) / (2 * dy)
     zf = np.interp(h[1:-1, 1:-1], *ZF_DEPTH)
     nx, ny = -zf * dzdx, -zf * dzdy
     n = np.sqrt(nx * nx + ny * ny + 1)
@@ -405,9 +456,18 @@ def compose(LON, LAT):
             ocean = ocean + (grey[..., None] - ocean) * (INTERP_DESAT * fr)
     # land = GEBCO TID 0 (land fraction of the cell, so the coast feathers by itself), not h > 0: polders, the Caspian shore
     # and the Dead Sea are land below sea level
-    a = (sample(LON[1:-1, 1:-1], LAT[1:-1, 1:-1], pix, "tid") / 255.0)[..., None]
+    if tile is not None and pix <= OSM_MAX_PIX:
+        n = LON.shape[1] - 2
+        a = OSM.land_fraction(float(LON[1, 1]) - pix / 2, float(LAT[1, 1]) + pix / 2, pix, n)
+        a = (np.zeros((n, n), "float32") if a is None else a)[..., None]
+    else:
+        a = (sample(LON[1:-1, 1:-1], LAT[1:-1, 1:-1], pix, "tid") / 255.0)[..., None]
     if a.max() > 0:
         land = sample_rgb(LON[1:-1, 1:-1], LAT[1:-1, 1:-1], pix) * (1 + LAND_HS * (shade - 1))
+        if tile is not None:
+            sentinel = s2_colour(tile, LON[1:-1, 1:-1], LAT[1:-1, 1:-1])
+            if sentinel is not None:
+                land = land * (1 - sentinel[1][..., None]) + sentinel[0] * sentinel[1][..., None]
         ocean = ocean * (1 - a) + land * a
     return np.clip(ocean, 0, 255).astype("uint8")
 
@@ -429,6 +489,32 @@ def landrel_tile(job):
     if a.max() <= 0:
         return L, 0
     h = sample(LON, LAT, pix).astype("float64")
+    cl = np.maximum(np.cos(np.radians(LAT[1:-1, 1:-1])), 0.05)
+    dx = np.abs(LON[1:-1, 2:] - LON[1:-1, :-2]) / 2 * 111320.0 * cl
+    dy = np.abs(LAT[:-2, 1:-1] - LAT[2:, 1:-1]) / 2 * 111320.0
+    nx = -2.0 * (h[1:-1, 2:] - h[1:-1, :-2]) / (2 * dx); ny = -2.0 * (h[:-2, 1:-1] - h[2:, 1:-1]) / (2 * dy)
+    n = np.sqrt(nx * nx + ny * ny + 1)
+    lx, ly, lz = math.cos(SUN_ALT) * math.sin(SUN_AZ), math.cos(SUN_ALT) * math.cos(SUN_AZ), math.sin(SUN_ALT)
+    shade = np.clip(0.35 + 0.65 * ((nx * lx + ny * ly + lz) / n) / lz, 0.4, 1.4)[..., None]
+    rgba = np.concatenate([np.clip(LAND_FLAT * shade, 0, 255), a[..., None] * 255], -1).round().astype("uint8")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(rgba, "RGBA").save(p, "WEBP", quality=82, method=4)
+    return L, p.stat().st_size
+
+
+def landrel_tile2(job):
+    """landrel_tile with the OSM land polygons as the alpha (levels 7-8) and the EMODnet-blended heights for the relief."""
+    L, x, y = job
+    p = OUT / "landrel" / str(L) / str(x) / f"{y}.webp"
+    if _fresh(p):
+        return L, p.stat().st_size
+    (LON, LAT), pix = _tile_grid(L, x, y)
+    a = OSM.land_fraction(float(LON[1, 1]) - pix / 2, float(LAT[1, 1]) + pix / 2, pix)
+    if a is None:
+        if p.exists():
+            p.unlink()
+        return L, 0
+    h = elev(LON, LAT, pix).astype("float64")
     cl = np.maximum(np.cos(np.radians(LAT[1:-1, 1:-1])), 0.05)
     dx = np.abs(LON[1:-1, 2:] - LON[1:-1, :-2]) / 2 * 111320.0 * cl
     dy = np.abs(LAT[:-2, 1:-1] - LAT[2:, 1:-1]) / 2 * 111320.0
@@ -481,6 +567,105 @@ def mimg_tile(job):
     p.parent.mkdir(parents=True, exist_ok=True)
     Image.fromarray(compose(LON, LAT), "RGB").save(p, "WEBP", quality=82, method=4)
     return z, p.stat().st_size
+
+
+# ---- the upgrade render: levels 6-8 where a source changes the tile, regional levels up to the finest of regions.py ----
+STAMP = OUT / "upg_stamp"      # tiles newer than this were written by the current run (resume)
+
+
+def _fresh(p):
+    return p.exists() and STAMP.exists() and p.stat().st_mtime > STAMP.stat().st_mtime
+
+
+def _tile_grid(L, x, y):
+    span = 180 / 2 ** L; pix = span / 256
+    i = np.arange(258) - 0.5
+    return np.meshgrid(-180 + x * span + i * pix, 90 - y * span - i * pix), pix
+
+
+def img_tile2(job):
+    """Geographic imagery tile with the new sources. At levels 7-8 outside the regions a tile is only rewritten when the OSM coast
+    crosses it or EMODnet covers it; an all-sea or all-land tile without EMODnet keeps its existing file."""
+    L, x, y, force = job
+    p = OUT / "img" / str(L) / str(x) / f"{y}.webp"
+    if _fresh(p):
+        return L, p.stat().st_size
+    (LON, LAT), pix = _tile_grid(L, x, y)
+    if not force:
+        inner = (LON[1:-1, 1:-1], LAT[1:-1, 1:-1])
+        w = EM.weight(*inner) if _EMOD else None
+        needs = (w is not None and w.max() > 0) or s2_weight(*inner, L).max() > 0
+        if not needs:
+            a = OSM.land_fraction(float(LON[1, 1]) - pix / 2, float(LAT[1, 1]) + pix / 2, pix)
+            if a is None or a.min() >= 1:
+                return L, (p.stat().st_size if p.exists() else 0)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(compose(LON, LAT, (L, x, y)), "RGB").save(p, "WEBP", quality=82, method=4)
+    return L, p.stat().st_size
+
+
+def geo_tile2(job):
+    L, x, y = job
+    p = OUT / "geo" / str(L) / str(x) / f"{y}.png"
+    if _fresh(p):
+        return L, p.stat().st_size
+    span = 180 / 2 ** L
+    lon = -180 + x * span + np.arange(65) / 64 * span
+    lat = 90 - y * span - np.arange(65) / 64 * span
+    LON, LAT = np.meshgrid(lon, lat)
+    return L, write(terrarium(elev(LON, LAT, span / 64), False), p)
+
+
+def _box_tiles(L, box):
+    w, e, s_, n = box; span = 180 / 2 ** L
+    for x in range(int((w + 180) / span), min(int((e + 180) / span), 2 ** (L + 1) - 1) + 1):
+        for y in range(int((90 - n) / span), min(int((90 - s_) / span), 2 ** L - 1) + 1):
+            yield x, y
+
+
+def upg_img_jobs():
+    import json as _j
+    plan = {tuple(t) for t in _j.loads((EOXDIR / "plan.json").read_text())}
+    seen = set()
+    def emit(L, x, y, force):
+        if (L, x, y) not in seen:
+            seen.add((L, x, y)); return (L, x, y, force)
+    for L in (7, 8):                        # global, filtered inside img_tile2
+        for x in range(2 ** (L + 1)):
+            for y in range(2 ** L):
+                yield emit(L, x, y, False)
+    for r in REGIONS.values():
+        if r["s2_max"] is not None:
+            for x, y in _box_tiles(6, r["box"]):
+                j = emit(6, x, y, True)
+                if j: yield j
+        for L in range(7, r["sea_max"] + 1):
+            for x, y in _box_tiles(L, r["box"]):
+                j = emit(L, x, y, True)
+                if j: yield j
+        if r["s2_max"] is not None:
+            for L in range(r["sea_max"] + 1, r["s2_max"] + 1):
+                for x, y in _box_tiles(L, r["box"]):
+                    if (L, x, y) in plan:
+                        j = emit(L, x, y, True)
+                        if j: yield j
+
+
+def upg_geo_jobs():
+    w16 = np.load(EM.ED / "w16.npy", mmap_mode="r")
+    L = 8; span = 180 / 2 ** L
+    for x in range(2 ** (L + 1)):
+        for y in range(2 ** L):
+            c0 = int((-180 + x * span + 36) / (16 * EM.RES)); c1 = int((-180 + (x + 1) * span + 36) / (16 * EM.RES)) + 1
+            r0 = int(y * span / (16 * EM.RES)); r1 = int((y + 1) * span / (16 * EM.RES)) + 1
+            if c1 > 0 and c0 < w16.shape[1] and r0 < w16.shape[0] and np.asarray(w16[r0: min(r1, w16.shape[0]), max(c0, 0): min(c1, w16.shape[1])]).max() > 0:
+                yield L, x, y
+    seen = set()
+    for r in REGIONS.values():
+        for L in range(9, r["terrain_max"] + 1):
+            for x, y in _box_tiles(L, r["box"]):
+                if (L, x, y) not in seen:
+                    seen.add((L, x, y)); yield L, x, y
 
 
 def img_jobs(gmax, dmax):
@@ -537,6 +722,21 @@ if __name__ == "__main__":
     elif len(sys.argv) > 1 and sys.argv[1] == "imagery":
         g, d = int(sys.argv[2]), int(sys.argv[3])
         stage("img", img_tile, img_jobs(g, d))
+    elif len(sys.argv) > 1 and sys.argv[1] == "upg-imagery":
+        if not STAMP.exists() or "--new" in sys.argv:
+            STAMP.write_text(str(time.time()))
+        lo, hi = (int(v) for v in next((a for a in sys.argv[2:] if a[0].isdigit()), "0-99").split("-"))
+        stage("img_upg", img_tile2, (j for j in upg_img_jobs() if j and lo <= j[0] <= hi))
+    elif len(sys.argv) > 1 and sys.argv[1] == "upg-terrain":
+        stage("geo_upg", geo_tile2, upg_geo_jobs())
+    elif len(sys.argv) > 1 and sys.argv[1] == "upg-landrel":
+        stage("landrel_upg", landrel_tile2, landrel_jobs(7, 8))
+    elif len(sys.argv) > 1 and sys.argv[1] == "manifest":
+        mf = OUT / "manifest.json"; m = json.loads(mf.read_text())
+        m["regions"] = [dict(name=n, box=list(r["box"]), imgMax=r["s2_max"] or r["sea_max"], terrainMax=r["terrain_max"], s2=r["s2_max"] is not None)
+                        for n, r in REGIONS.items()]
+        m["geo_global_max"] = 8; m["img_global_max"] = 8
+        mf.write_text(json.dumps(m, indent=1))
     elif len(sys.argv) > 1 and sys.argv[1] == "landrel":
         stage("landrel", landrel_tile, landrel_jobs(LAND_REL_MIN, LAND_REL_MAX))
     elif len(sys.argv) > 1 and sys.argv[1] == "mimg":
