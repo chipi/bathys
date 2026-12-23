@@ -189,7 +189,7 @@ New data about 1.1 GB (`du` reports more for the imagery, 865 MB, because of fil
 ## Review fixes (2026-12-22 and 23)
 
 Findings of the advisor review (item ids A1.. C), Cesium, shared code and data. MapLibre-specific changes and numbers are in
-**`maplibre/README-section.md`** (written by the MapLibre agent; not duplicated here). Screenshots are in `screens/` (gitignored);
+the **MapLibre** section below. Screenshots are in `screens/` (gitignored);
 "before" files carry `-before`, "after" files `-after`. Evidence lines are command output from this session.
 
 **Shared code** (`shared/`, imported by both apps): `water.js`, `paths.js`, `rec.js` (Rec button), `health.js` (WebGL context losses and
@@ -203,14 +203,14 @@ render errors for the HUD). `maplibre/water.js` and `maplibre/paths.js` are one-
 | A7 altitude scaling | done | `sc = a => a < 0 ? a * k : a` in `cesium/main.js` (above-water altitudes are no longer scaled) |
 | B1 1/4 degree layers | done | nearest-neighbour cells by default, checkbox "smooth 1/4 degree" for the old look; `case-cesium-oxygen-gibraltar-slice-after.png` shows the cells |
 | B2 chlorophyll depth | done | slider, curtain and volume stop at 200 m; the caption says why |
-| B3 flow-line trails | done in Cesium (not in MapLibre yet, see its section) | `cesium/trails.js`: one instanced draw call of screen-space quads (2.2 px, fading tail), 14 samples per particle; `case-cesium-oxygen-gibraltar-slice-after.png` (white strokes). Curtain particles use `wo`; `case-cesium-currents-azores-curtain-after.png` was spoiled by a page reload and is not re-taken, so curtain particles are **not verified visually** (the case runs without errors: `errors 0`) |
-| B4 volume | done in Cesium (ray-marched), MapLibre separately | `cesium/volume.js`: material on the back faces of a box; 72 steps per pixel along the ray, 48 layers (spaced in sqrt of depth) packed into one atlas texture, trilinear, cells without data are transparent; `case-cesium-temperature-{azores,challenger}-volume-after.png`, `case-cesium-salinity-gibraltar-volume-after.png`, no shader errors. Weak: at near-horizontal views the volume turns opaque within the top layers, so it reads as a flat coloured sheet; opacity (`tau`) is untuned; the ray does not stop at terrain in front of the camera |
+| B3 flow-line trails | done in both (MapLibre: see its section) | `cesium/trails.js`: one instanced draw call of screen-space quads (2.2 px, fading tail), 14 samples per particle; `case-cesium-oxygen-gibraltar-slice-after.png` (white strokes). Curtain particles use `wo`; `case-cesium-currents-azores-curtain-after.png` was spoiled by a page reload and is not re-taken, so curtain particles are **not verified visually** (the case runs without errors: `errors 0`) |
+| B4 volume | done in both (ray-marched; MapLibre: see its section) | `cesium/volume.js`: material on the back faces of a box; 72 steps per pixel along the ray, 48 layers (spaced in sqrt of depth) packed into one atlas texture, trilinear, cells without data are transparent; `case-cesium-temperature-{azores,challenger}-volume-after.png`, `case-cesium-salinity-gibraltar-volume-after.png`, no shader errors. Weak: at near-horizontal views the volume turns opaque within the top layers, so it reads as a flat coloured sheet; opacity (`tau`) is untuned; the ray does not stop at terrain in front of the camera |
 | B8 curtain bottom | done | values are held to the lower interface of the deepest valid level; nothing is extrapolated sideways |
 | B9 land fade | done in Cesium | `data/prepare.py landrel`: RGBA overlay (flat colour with GEBCO hillshade, alpha = land fraction), levels 6-8, 50,518 tiles, 288 MB; the layer fades in between 35 km and 15 km altitude (max 0.88). `fix-cesium-shallowGibraltar-after.png` (3 km altitude) |
 | B10 CesiumWidget | done, small gain | `main.js` gz 1,118,722 -> 1,047,250 bytes (-6.4%), CSS 5,386 -> 632 bytes (`gzip -c dist/assets/*.js \| wc -c`). Importing from `@cesium/engine` instead of `cesium` gave 1,047,602 bytes (no gain; also it is not a declared dependency), so it was reverted. Cesium's engine is most of the 4 MB and does not tree-shake further |
 | requestRenderMode | done | on; the flights, particles and slider all redraw (Rec run below: 17-19 ms median per frame at DPR 1 in software GL during a flight). Not verified on a phone for battery |
 | scratch objects | done | no per-particle allocations in `sample()` and in the trail write |
-| B11 Rec button + throttled profile | done | `shared/rec.js` + `harness/profile.mjs`, numbers below. MapLibre still has to call `initRec` (see its section) |
+| B11 Rec button + throttled profile | done | `shared/rec.js` + `harness/profile.mjs`, numbers below. MapLibre calls `initRec` too |
 | C TID measured vs interpolated | done in the three areas | `compose()` desaturates TID 40-47 seabed (60 %) inside the area boxes at levels 7-9 only (elsewhere the flag is not meaningful: most of the open ocean is TID 40+); `fix-cesium-azoresTid20km-after.png` shows muted blocks; legend line behind the "Legend" button |
 | C land mask by TID 0 | **partly** | the global TID grid (CEDA `.../gebco_2026/type_identifier_grid/geotiff/gebco_2026_tid_geotiff.zip`, 96 MB) is the mask now, with a feathered coast. **It does not fix the Netherlands polders**: in a 20x20 cell window at Haarlemmermeer GEBCO's TID is 0 for 68 cells and 44 for 329 cells, so below-sea-level polders are mostly not TID 0 and are still drawn with the shallow seabed colour (`fix-cesium-netherlands150km-after.png` still shows turquoise speckle over Flevoland and Holland). Over a 3-6 E, 50.8-53.6 N window TID 0 and h>0 differ in 17,806 cells (land at or below 0 m) and 343 cells (h>0, not TID 0); the Caspian and Dead Sea windows differ in a few hundred cells. A fix needs another land source (not done) |
 | ZF_DEPTH legend | done | one legend line (hillshade scale 2x deep to 10x at the coast) behind the "Legend" button |
@@ -245,6 +245,93 @@ adapter members documented at the top of `shared/water.js`, and `window.__ready`
 
 **Imagery re-render.** `python prepare.py landmask` (TID pyramid), `imagery 8 9`, `landrel`; pool size 8 (`WORKERS`), tiles already
 rendered after the mask are skipped. Cesium imagery is 877 MB (levels 0-9).
+
+## MapLibre
+
+All numbers: headless chromium, SwiftShader (software GL), so frame times say nothing about a phone. Altitudes are
+derived from the camera state (MapLibre v6 has no camera readout); the formula agreed with the library's own camera
+altitude to 0.4 m in a debug run at the Gibraltar waypoint (derived -72.4 m, library -72.8 m).
+
+**Camera below sea level (A4).** `maplibre/patches/maplibre-gl+6.23.1.patch` (patch-package, applied by `npm install` through
+the `postinstall` script) makes the library's terrain lift skip cameras whose altitude is below 0. `?stock=1` switches
+the patch off at run time (`globalThis.__mlStockCamera`). The other half of the cause was `centerClampedToGround`
+(public option): with it on, a look-at point under the floor lifts the camera, so it is now off by default (`?clamp=1`
+turns it on).
+
+| Gibraltar path, final waypoint, request -150 m | Derived altitude |
+|---|---|
+| before (clamp on, stock library) | +51 m |
+| clamp on, patched | +64 m (the clamp, not the library) |
+| clamp off, stock library, first jump | -72 m (lifted by parent-tile terrain) |
+| clamp off, patched (new default) | -162 m (the option solver's own result; nothing lifts it) |
+
+The three animated paths now end at -2009, -9496 and -162 m (requests -2000, -9400, -150; before: -1972, -8910, +51).
+`flyTo` and `easeTo` ignore the `elevation` option, so `fly()` lerps every camera field itself and jumps each frame.
+Cost of the patch: +51 bytes raw, +23 bytes gzipped in the app bundle (the patch file is 495 KB because the library ships as one minified line).
+Looking up (pitch above 90) draws no terrain at all in this library, with or without the patch (`ml-azoresUnder-stock.png`).
+
+**Sea surface.** `SeaLayer` in `waterlayer.js`: a translucent plane at 0 m, re-meshed around the camera (128 x 128 cells,
+at most 0.2 degrees across, chord sag about 10 m), bluer and a little stronger from below. Dropped by terrain.
+
+**Real metres (A3, A7).** The HUD uses the shared `hudReal`; exaggeration scales negative altitudes only.
+`state()` keeps the raw numbers and adds `altReal` and `floorReal`.
+
+**Imagery and DEM parity (A6, B6).** `data/prepare_mimg.py` writes 512 px web-mercator imagery z0-8 (`tiles/mimg512`,
+the same `compose()` as Cesium; z8 at 512 px is 0.00275 degrees per pixel, Cesium's level 8) and the global z7 DEM
+(0.011 degrees per sample, Cesium's heightmap level 8). The map renders at `min(devicePixelRatio, 2)`.
+`terr://` runs in `demworker.js`: tiles finer than the data are resampled from the ancestor with a one pixel halo
+from the neighbouring tiles (no seams) and re-encoded in the worker, not on the main thread.
+
+| New tiles (gitignored) | Files | Size |
+|---|---|---|
+| `tiles/mimg512` z0-8 | 87,381 | 601 MB of data, 782 MB on disk (`du`) |
+| `tiles/terrarium/7` (global) | 16,384 | 692 MB of data |
+
+The superseded 256 px `tiles/mimg` (434 MB) was deleted.
+
+**Land fade (B9).** A `color-relief` layer over land (DEM above 0 m) fades in a flat muted colour from 35 km altitude to
+15 km, 0.88 at most, smoothstep: the same numbers as `cesium/main.js`. Difference: Cesium's flat colour carries GEBCO
+relief, this one is flat, and its coast follows the 0.011 degree DEM.
+
+**Currents trails, volume (B3, B4).** Trails are GL_LINES drawn from the shared ring buffer (14 samples, faded);
+point size is multiplied by the pixel ratio. The volume is a WebGL2 3D texture (the shared atlas, 48 layers in sqrt(depth))
+ray-marched in a fragment shader (72 steps, jittered, front to back), from outside (depth-tested) and from inside the box.
+The old stacked-slice order problem is gone because there are no slices. Limits: the ray is straight in volume
+coordinates, which bends away from the true straight line over several degrees of globe; the march has not been timed on a phone.
+
+**Rec (B11).** The shared `initRec`. Local run (software GL, three paths): median frame 0.2-1.8 s, 5-14 tiles per path.
+
+**Bundle** (`vite build`, gzipped): app 270,699 bytes with the patch, 270,676 without; library worker 143,986; CSS 10,104; DEM worker 1,129.
+A clean `npm ci` in a scratch copy applied the patch (one `__mlStockCamera` hit in the installed library) and built a byte-identical bundle.
+
+**Weak spots.** Camera altitude is derived with a mercator formula, so far-out globe views are approximate (a 78 km view read
+475 m lower than requested). No near-plane hole protection under water (a cliff can clip). Volume and trails untested on iOS.
+
+**Throttled profile** (`nice -n 19 node harness/profile.mjs maplibre http://localhost:5182/ 4`: production build on `vite preview`, CPU x4, 4G,
+430x800 at DPR 3, software GL (SwiftShader); first interactive 5.8 s, peak JS heap 91 MB, context losses 0, page errors none):
+
+| Path | median ms | max ms | tiles | KB | flight s |
+|---|---|---|---|---|---|
+| 1 Mid-Atlantic Ridge | 42.6 | 950.2 | 7 | 63 | 11.3 |
+| 2 Challenger Deep | 49.2 | 1075.1 | 16 | 151 | 11.7 |
+| 3 Strait of Gibraltar | 65.0 | 502.2 | 10 | 112 | 11.2 |
+
+The tile and KB columns undercount for MapLibre: they come from the page's resource-timing observer, and MapLibre (and the DEM worker) fetch tiles in workers, which it does not see.
+Not a phone number; no GPU.
+
+**Patch decision (evidence).** `?stock=1` (library as released) against the patched default, clamp off and clamp on, three `fly()` paths and a scripted mouse
+sequence at the Gibraltar waypoint (5 wheel zoom-ins, a pan, 3 zoom-outs; derived real altitude in m after each step):
+
+| Setup | fly() final altitudes | gesture: start, zoom-ins, zoom-outs |
+|---|---|---|
+| patched, clamp off (default) | -2009, -9496, -162 | -150; -201 -242 -275 -301 -321; -301 -275 -242 |
+| stock, clamp off | -2009, -9496, -162 | -150; -201 -242 -275 -274 -300; -274 -242 -200 |
+| patched, clamp on | -1972, -8910, +51 | +64; +11 -33 -76 -128 -170; -130 -80 -16 |
+| stock, clamp on | -1972, -8910, +51 | +64; +11 -33 -78 -130 -171; -132 -82 -19 |
+
+The patch changes nothing in `fly()` and at most about 40 m in a gesture; `centerClampedToGround` is what matters (+51 against -162). Recommendation: **drop the patch**
+(keep clamp off by default): it is a 495 KB patch of a minified line for a gain I could not show, and it adds an install step. The right-button pitch drags in the same script
+gave unusable altitudes in all four setups (pitch past 90 degrees, where the derived altitude is not valid), so pitch gestures are not compared.
 
 ## Known limits of the data
 
