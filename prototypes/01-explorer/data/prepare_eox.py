@@ -53,6 +53,7 @@ def plan():
     ED.mkdir(parents=True, exist_ok=True)
     allt = sorted({tuple(t) for v in out.values() for l in v.values() for t in l})
     (ED / "plan.json").write_text(json.dumps(allt))
+    (ED / "plan_by_region.json").write_text(json.dumps({n: sorted({tuple(t) for l in v.values() for t in l}) for n, v in out.items()}))
     print("unique tiles", len(allt))
 
 
@@ -81,9 +82,14 @@ def one(t):
     return 0, 0
 
 
-def fetch():
+def fetch(only=None):
+    """only: region names; fetch just their tiles (plan_by_region.json), so regions already on disk are not requested again."""
     from concurrent.futures import ThreadPoolExecutor
-    allt = [tuple(t) for t in json.loads((ED / "plan.json").read_text())]
+    if only is None:
+        allt = [tuple(t) for t in json.loads((ED / "plan.json").read_text())]
+    else:
+        by = json.loads((ED / "plan_by_region.json").read_text())
+        allt = sorted({tuple(t) for n in only for t in by[n]})
     allt.sort()
     tot = n = 0; t0 = time.time()
     with ThreadPoolExecutor(3) as ex:
@@ -95,4 +101,10 @@ def fetch():
 
 
 if __name__ == "__main__":
-    {"plan": plan, "fetch": fetch}[sys.argv[1]]()
+    only = next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--only=")), None)
+    if only is not None and not set(only) <= set(REGIONS):
+        sys.exit(f"--only: unknown region(s) {sorted(set(only) - set(REGIONS))}")
+    if sys.argv[1] == "fetch":
+        fetch(only)
+    else:
+        {"plan": plan}[sys.argv[1]]()

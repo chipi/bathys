@@ -386,7 +386,7 @@ def interp_frac(LON, LAT):
 # ---- sharper sources (EMODnet DTM, OSM land polygons, EOX Sentinel-2 cloudless 2016) ------------------------------------------------
 import prepare_osm as OSM
 import prepare_emodnet as EM
-from regions import REGIONS, S2_FEATHER, S2_MATCH_ZONE
+from regions import REGIONS, S2_FEATHER, S2_MATCH_ZONE, edge_distance
 
 OSM_MAX_PIX = 0.0057            # degrees per pixel: the OSM land mask is used from geographic level 7 (0.0055) up
 EOXDIR = RAW / "eox"
@@ -437,8 +437,7 @@ def s2_weight(LON, LAT, level):
     for r in REGIONS.values():
         if r["s2_max"] is None or level > r["s2_max"]:
             continue
-        w, e, s_, n = r["box"]
-        d = np.minimum(np.minimum(LON - w, e - LON), np.minimum(LAT - s_, n - LAT)) / S2_FEATHER
+        d = edge_distance(LON, LAT, r["box"]) / S2_FEATHER
         t = np.clip(d, 0, 1)
         wgt = np.maximum(wgt, t * t * (3 - 2 * t))
     return wgt
@@ -499,8 +498,7 @@ def s2_colour(tile, LON, LAT):
     for name, r in REGIONS.items():
         if r["s2_max"] is None or L > r["s2_max"]:
             continue
-        w, e, s_, nn = r["box"]
-        d = np.minimum(np.minimum(LON - w, e - LON), np.minimum(LAT - s_, nn - LAT))
+        d = edge_distance(LON, LAT, r["box"])
         wr = _smooth(d / S2_FEATHER).astype("float32")
         if wr.max() <= 0:
             continue
@@ -915,6 +913,13 @@ if __name__ == "__main__":
         stage("geo_q", geo_tile2, q_geo_jobs())
     elif len(sys.argv) > 1 and sys.argv[1] == "upg-terrain":
         stage("geo_upg", geo_tile2, upg_geo_jobs())
+    elif len(sys.argv) > 1 and sys.argv[1] == "region-terrain":
+        # Heightmap levels 9..terrain_max inside the named regions only; the global levels and the other regions stay as they are.
+        only = next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--only=")), None)
+        if not only or not set(only) <= set(REGIONS):
+            sys.exit(f"region-terrain needs --only=<region,...> from {sorted(REGIONS)}")
+        stage("geo_region", geo_tile2, ((L, x, y) for n in only for L in range(9, REGIONS[n]["terrain_max"] + 1)
+                                        for x, y in _box_tiles(L, REGIONS[n]["box"])))
     elif len(sys.argv) > 1 and sys.argv[1] == "upg-landrel":
         stage("landrel_upg", landrel_tile2, landrel_jobs(7, 8))
     elif len(sys.argv) > 1 and sys.argv[1] == "manifest":
