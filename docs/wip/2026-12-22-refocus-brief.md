@@ -80,6 +80,8 @@ These replace the v0.2 "no backend" decisions. Mark each **✅ LOCKED** or **�
 6. **Globe and maps** 🔶 PROPOSED: Three.js globe (Orrery's approach) for the entry experience;
    MapLibre + deck.gl (OceanCanvas's approach) for analytical maps with time scrubbing. Prototype
    decides whether one engine can serve both.
+   **Superseded 2026-12-23:** CesiumJS is the engine for the globe and the explorer, Three.js and
+   MapLibre are not used for the globe (BA-04 §3.1, ADR-001). 2D analytical maps are open: BA-04 OQ-34.
 7. **Open data surfaces** ✅ LOCKED: the platform's app API (read-only public plane), the MCP server
    with ocean tools, and periodic dataset releases built only from sources whose terms permit
    redistribution.
@@ -158,7 +160,7 @@ do not apply to Bathys.
 2. Region time series in Postgres, or ClickHouse later (benchmark trigger).
 3. Which storm-track feed and which incident source for the MVP.
 4. ~~Which named climatology for anomalies~~ Closed for slice 1 (2026-12-22): OISST `anom`, 1971–2000 (§15). Open for later sources.
-5. One globe engine or two (Three.js and MapLibre/deck.gl).
+5. One globe engine or two (Three.js and MapLibre/deck.gl). Closed 2026-12-23: CesiumJS (ADR-001); 2D maps are BA-04 OQ-34.
 6. Which ocean podcasts and news sources enter the corpus, and their rights.
 7. Whether the Lab's decompression work waits for Abyss's engine validation.
 8. ~~Private intelligence layer vs public Bathys repos~~ Resolved 2026-12-22: the Bathys repos are
@@ -208,8 +210,8 @@ OISST, one day plus a short backfill → a `bathys-ocean` job kind on the platfo
 NetCDF stored with sha256 → region aggregates (Marine Regions or a fixed coarse grid) and one global
 equirectangular anomaly image per day (OceanCanvas already renders colourised images) →
 extension-owned Observation and evidence tables (`corpus_migrations`, ADR-174) → one extension
-route on the app plane plus a static texture route → SvelteKit app: an Orrery-pattern Three.js
-globe draped with the day's texture, the time scrubber over the backfilled range, one Atlas region
+route on the app plane plus a static texture route → SvelteKit app: a CesiumJS (ADR-001; was an
+Orrery-pattern Three.js globe) globe draped with the day's texture, the time scrubber over the backfilled range, one Atlas region
 page with a series chart, the evidence drawer (dataset, version, variable, time, area, sha256) and
 a freshness stamp. English only. No LLM, no corpus, no 3D models, no MCP.
 

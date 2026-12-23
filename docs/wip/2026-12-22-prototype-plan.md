@@ -31,19 +31,31 @@ first mock-up.
   mid-range devices, Samsung Internet, Firefox, desktop Safari, Chrome,
   Edge), not only the owner's phone. The owner's iPhone 15 Pro is one
   test device among several.
-- Test devices: the owner's iPhone 15 Pro over the local
-  network, and desktop Chrome throttled to the BA-04 §10.2 targets
-  (Galaxy A54-class CPU, 4G) for repeatable numbers.
+- Gating device: mid-range Android, Galaxy A54 class, in Chrome (BA-04
+  §10.2). Test matrix: iPhone 15 Pro (Safari), an older iPhone, mid-range
+  Android in Chrome and Samsung Internet, Firefox, and desktop Safari,
+  Chrome and Edge. No Android handset is at hand yet (owner, 2026-12-23):
+  desktop Chrome throttled to the §10.2 targets (Galaxy A54-class CPU,
+  4G) stands in for repeatable numbers, and the iPhone over the local
+  network is the real-device check.
 
 ## 3. Prototypes
 
 | # | Prototype | Question | Order |
 |---|-----------|----------|-------|
-| 01 | Seafloor and water explorer | CesiumJS or MapLibre GL JS (BA-04 OQ-11, OQ-33); can a phone show GEBCO terrain with Copernicus temperature and currents at depth? | First |
+| 01 | Seafloor and water explorer | Was: CesiumJS or MapLibre GL JS (decided: CesiumJS, ADR-001; BA-04 OQ-11 closed). Still open: terrain tile format (OQ-33). Can a phone show seafloor terrain with Copernicus temperature and currents at depth? | First |
 | 02 | Data on the platform | Can a Bathys extension fetch one day of NOAA OISST (slice 1's data) into the platform and serve it from one API route? | First |
 | 03 | Dive transition | Does the surface-to-abyss colour shift (BA-05 §4.4) carry the feel? | After the moodboard |
 
 ### 3.1 Prototype 01
+
+> Status 2026-12-23: the owner chose CesiumJS and dropped MapLibre
+> (ADR-001) after using both apps on an iPhone and a laptop, before the
+> full protocol below ran. The MapLibre checks, the "both engines"
+> thresholds and the engine verdict are kept as the plan, not as results.
+> OQ-11 is closed. OQ-33 (terrain tile format) stays open: prototype 01
+> used Terrarium heightmaps; the V1 candidates are quantized-mesh or
+> in-browser meshing, decided by a V1 spike (BA-04 §19.5).
 
 **Go/no-go checks first** (about an hour per engine, before any data
 work). Each is unverified until run:
@@ -69,7 +81,8 @@ An engine that fails its checks drops out, and the owner is told.
 
 **Seafloor:** GEBCO 2026 cuts of the three areas (download app), tiled
 per engine: quantized-mesh for CesiumJS, terrain-RGB or Terrarium for
-MapLibre. The tiling tool is chosen and asked for before use. Record
+MapLibre (prototype 01 built Terrarium 65x65 heightmaps for CesiumJS;
+see OQ-33). The tiling tool is chosen and asked for before use. Record
 tile count and MB per area and zoom. Vertical exaggeration tested at
 1×, 5× and 20×; record which makes ridges readable from the globe.
 Measured and interpolated cells (GEBCO TID grid) drawn differently.
@@ -81,7 +94,7 @@ day: derived images and tiles allowed with the §2.4 credit and DOI
 views, owner's choice:
 
 1. Depth slice: temperature at one depth with current particles, a
-   slider from surface to 5,500 m.
+   slider from the surface to the deepest model level (5,727.92 m).
 2. Vertical curtain: temperature from surface to seafloor along a line
    (for example across the ridge).
 3. True 3D volume: experimental; may fail on a phone, and that is a
@@ -96,13 +109,18 @@ Record MB per cut and compare with the estimate in BA-03 §1.2.
 | First interactive globe | < 3 s on the throttled profile |
 | Frame rate during each camera path | median ≥ 30 fps, no frame over 100 ms |
 | Peak JS heap | < 300 MB |
-| Engine bundle, gzipped | Recorded against the §10.2 globe-module row (< 500 KB, critical 1 MB); over it means the owner re-baselines or the engine drops |
-| Depth slice and curtain | Run within the frame-rate threshold on the iPhone |
+| Engine bundle, gzipped | Recorded against the §10.2 globe-module row (first set < 500 KB; the owner re-baselined it to 1.5 MB for CesiumJS, 2026-12-23) |
+| Depth slice and curtain | Run within the frame-rate threshold on the gating device and the iPhone |
 | 3D volume | Recorded only; no pass needed |
 
-**Verdict:** the engine that passes every threshold on both devices; if
-both pass, the smaller bundle, unless the owner prefers the other after
-seeing both. If neither passes, report and stop.
+**Verdict (as planned):** the engine that passes every threshold on the
+test devices; if both pass, the smaller bundle, unless the owner prefers
+the other after seeing both. If neither passes, report and stop.
+
+**Verdict (as it happened, 2026-12-23):** CesiumJS, chosen by the owner
+before the full protocol ran (ADR-001; `2026-12-23-engine-bake-off.md`
+§5). The thresholds above are still to be measured on the gating device
+and the matrix, for CesiumJS only. Open: that measurement.
 
 ### 3.2 Prototype 02
 
@@ -139,4 +157,4 @@ the reference for the real app.
    01, prototype 02.
 2. After the moodboard: prototype 03, then tokens and the mock-up.
 3. At the end: detailed locations and 3D models in the mock-up.
-4. Then slice 1, in the engine prototype 01 picked.
+4. Then slice 1, in CesiumJS (ADR-001).

@@ -107,7 +107,7 @@ benefit for a prerendered site).
 | **Globe and explorer engine**: CesiumJS (ADR-001, 2026-12-23) | The globe and the seafloor and water explorer. Chosen by the owner after prototype 01; no Cesium ion. Svelte owns the shell, the engine owns the canvas (Orrery ADR-012). | ✅ LOCKED |
 | **Three.js** (Orrery pin 0.185.1) | Was LOCKED for the globe; unlocked (owner, 2026-12-22) in favour of an engine built for terrain. Candidate for smaller scenes (depth-zone cross-sections, the dive transition, later models). | 🔶 PROPOSED |
 | **Custom GLSL shaders** | Current particle system, depth gradient, bioluminescence | ✅ LOCKED |
-| **MapLibre GL JS + deck.gl** | Analytical maps with a time scrubber, as in the OceanCanvas gallery (OceanCanvas ADR-009) | 🔶 PROPOSED |
+| **MapLibre GL JS + deck.gl** | One candidate for 2D analytical maps with a time scrubber, as in the OceanCanvas gallery (OceanCanvas ADR-009). Dropped from the explorer (ADR-001); for 2D maps it is one option in OQ-34 | 🔶 PROPOSED (OQ-34) |
 | **D3.js** | Custom scientific charts | 🔶 PROPOSED |
 
 React Three Fiber and `@react-three/drei` are dropped with React.
@@ -163,10 +163,10 @@ interaction. The globe module is lazy-loaded (§7.3).
 
 ```
 GlobeScene
-  ├── EarthSphere (engine per OQ-11)
+  ├── CesiumJS globe (ADR-001)
   │     ├── BathymetricLayer (GEBCO tiles cut by the pipeline, served from Bathys)
-  │     ├── AtmosphereShader (custom GLSL)
-  │     └── DepthGradientMaterial (custom GLSL)
+  │     ├── AtmosphereShader (custom GLSL) 🔶 to be decided in the mock-up
+  │     └── DepthGradientMaterial (custom GLSL) 🔶 to be decided in the mock-up
   ├── LayerManager            — every layer reads the platform
   │     ├── AnomalyLayer      (daily temperature anomaly, time scrubber)
   │     ├── EventLayer        (storm tracks)
@@ -185,8 +185,8 @@ GlobeScene
 This list is the single list of globe layers; BA-02 §3 and BA-05
 §6.2 describe the same set. Layers not shown in the tree, all read
 from the platform: SeaTemperatureLayer (daily SST wash),
-ChlorophyllLayer (NASA ocean colour, BA-03 §1; after the MVP
-sources), HeatwaveLayer (marine heatwaves from OISST, 1971–2000
+ChlorophyllLayer (Copernicus BGC, as in prototype 01, or NASA ocean
+colour; BA-03 §1.2 and §1; after the MVP sources; open: which one), HeatwaveLayer (marine heatwaves from OISST, 1971–2000
 baseline), BleachingAlertLayer (NOAA Coral Reef Watch alert levels,
 its own 1985–1990 + 1993 baseline), DiveSiteLayer (Atlas dive sites), VesselLayer (research vessel
 positions; 🔶 PROPOSED, its source is to verify, OQ-32).
@@ -195,7 +195,10 @@ legends because their baselines differ (operator, 2026-12-22; BA-03
 §1.11). A layer ships when its source has a
 platform job.
 
-### 3.2 Bathymetric depth gradient ✅ LOCKED
+### 3.2 Bathymetric depth gradient 🔶 PROPOSED
+
+The colours below are a starting point. They stay 🔶 PROPOSED until
+design tokens exist, after the moodboard (BA-05 §4).
 
 | Depth | Colour |
 |-------|--------|
@@ -204,28 +207,36 @@ platform job.
 | 1000–4000m (bathypelagic) | Deep indigo — #023E8A to #03045E |
 | 4000–6000m (abyssal) | Near-black blue — #03045E to #010018 |
 | 6000m+ (hadal) | True black — #010018 to #000000 |
-| Land | Desaturated dark — minimal, ocean is the focus |
+| Land | Satellite imagery, fading to a muted tone below 35 km so the sea stays the subject |
 
-### 3.3 Ocean current particle system ✅ LOCKED (approach)
+### 3.3 Ocean current particle system 🔶 PROPOSED (rewritten from prototype 01)
 
-1. A current vector field as u/v components (v0.2: CMEMS WMS tiles)
-2. Custom GLSL vertex shader advances particle positions each frame
-3. Particles have lifetime — fade in, travel, fade out
+The approach below is what prototype 01 built. It is not locked until
+the V1 spike (§19A).
+
+1. The current field is packed Copernicus u/v grids (BA-03 §1.2),
+   cut by the pipeline for one depth level and one day.
+2. A CPU ring buffer advances the particle positions each frame; the
+   particles are drawn as instanced trails in CesiumJS.
+3. Particles have a lifetime: fade in, travel, fade out.
 4. Gulf Stream, Humboldt, Antarctic Circumpolar, Indonesian
-   Throughflow immediately legible
+   Throughflow immediately legible.
 
+The v0.2 plan (CMEMS WMS tiles and a GLSL vertex shader) is dropped.
 CMEMS is not among the platform's MVP sources (§14.1). The layer
-loads its vector field from a platform job (the browser never calls
-CMEMS directly, §4.1). Data fidelity is decided by prototype
-(OQ-01).
+loads its grids from a platform job (the browser never calls CMEMS
+directly, §4.1). Data fidelity is decided by prototype (OQ-01). Open:
+whether a GPU path is needed on low-end phones.
 
 ### 3.4 Map engine for analytical views 🔶 PROPOSED
 
 The globe is the entry experience. Views that need precise spatial
-comparison and a time scrubber (anomaly maps, event density) use
-MapLibre with deck.gl layers, as the OceanCanvas gallery does with a
-0.25° grid (OceanCanvas ADR-009). A prototype decides whether one
-engine can serve both (OQ-11).
+comparison and a time scrubber (anomaly maps, event density) may need
+a 2D map. OQ-11 closed on the globe and explorer engine only
+(ADR-001, CesiumJS); it did not decide the 2D analytical maps. That is
+OQ-34: CesiumJS 2D or Columbus mode, MapLibre GL JS with deck.gl (as
+the OceanCanvas gallery does with a 0.25° grid, OceanCanvas ADR-009),
+or no 2D map in V1. The mock-up decides.
 
 ### 3.5 Protected-area polygon layer ✅ LOCKED
 
@@ -550,6 +561,11 @@ Bathys requires WebGL 2.0, for the globe and the explorer.
 | Mobile Safari (iOS) | iOS 15+ |
 | Samsung Internet | 14+ |
 
+Open (OQ-35): CesiumJS 1.148 ships an ES2022 build. Whether Safari 15
+and Chrome 88 parse it is not checked. Either the build is transpiled
+for these floors, or the floors rise after a check. The table stands
+until then.
+
 WebGL 2.0-incapable browsers get the 2D equivalent of every scene (BA-02 §9, BA-05 §10): `/` shows a static globe image, the layer list as text and links into Pulse, Stories and the Atlas, with a note that the 3D globe needs WebGL 2.0. Every other surface works without WebGL.
 
 ### 10.2 Performance budget ✅ LOCKED
@@ -563,19 +579,29 @@ Mobile is the primary performance target. Desktop is secondary.
 | Globe initial render | < 3s (mid-range mobile) | < 2s | 5s |
 | Lighthouse performance | ≥ 80 (mobile) | ≥ 85 | 70 |
 | JS bundle (initial, gzipped) | < 150KB | < 150KB | 300KB |
-| Globe module (lazy-loaded) | < 500KB (MapLibre) / < 1.5MB (CesiumJS) | same | 1MB (MapLibre) / 1.5MB (CesiumJS); owner, 2026-12-23 |
+| Globe module (lazy-loaded) | < 1.5MB (CesiumJS; owner, 2026-12-23) | same | 1.5MB |
 | Image load (hero, above fold) | < 1.5s on 4G | < 1s | 3s |
 | Decompression calculation | < 100ms per update | < 100ms | 500ms |
 
-Target device: mid-range Android (Samsung Galaxy A54-class) and iPhone SE 3rd gen. Mobile Lighthouse score is the gating CI metric.
+Bathys is for everyone (owner, 2026-12-23): every result holds on all
+current phones and browsers.
 
-The globe module row was set for Three.js. Prototype 01 records each
-candidate engine's gzipped bundle; if the winning engine cannot meet
-it, the owner re-baselines this row; it is not silently exceeded.
-Re-baselined by the owner on 2026-12-23: if CesiumJS is chosen, its
-globe module (main JS, workers and assets fetched by the globe, gzipped)
-may be up to 1.5 MB, lazy-loaded on globe routes only; shrinking it stays
-a goal.
+- **Gating device:** mid-range Android, Samsung Galaxy A54 class, in
+  Chrome. A budget row that fails here fails.
+- **Test matrix:** iPhone 15 Pro (Safari), an older iPhone (Safari),
+  mid-range Android in Chrome and in Samsung Internet, Firefox, and on
+  desktop Safari, Chrome and Edge.
+
+Mobile Lighthouse score is the gating CI metric. Open: which older
+iPhone and which Android handset are used for the first pass; no
+Android handset is at hand yet, so the throttled desktop Chrome
+profile stands in until one is.
+
+The globe module row was first set for Three.js (< 500 KB). The owner
+re-baselined it on 2026-12-23 for CesiumJS: the globe module (main JS,
+workers and assets fetched by the globe, gzipped) may be up to 1.5 MB,
+lazy-loaded on globe routes only. Shrinking it stays a goal. The row
+is not silently exceeded.
 
 These numbers were set for the React build and have not been
 measured on a SvelteKit build; the first scaffold re-baselines
@@ -607,7 +633,7 @@ Open as of 2026-12-22. Nothing here is locked.
 | OQ-08 | Region time series in Postgres, or ClickHouse or a lake query engine later (§13.4). | A benchmark against the trigger set in the same ADR |
 | OQ-09 | Which storm-track feed for the MVP (§14.1). The incident-source half of this question was removed in v0.4; see OQ-27. | BA-03 source review, rights read first |
 | OQ-10 | **Closed for slice 1:** OISST's `anom` variable, against the 1971–2000 OI.v2 SST climatology (ERDDAP `ncdcOisst21Agg_LonPM180` metadata, read 2026-12-22). Still open for later sources: whether another baseline (e.g. 1991–2020) is offered alongside. | Later observation ADR |
-| OQ-11 | **Closed 2026-12-23: CesiumJS (ADR-001).** Was: which engine renders the globe and the seafloor and water explorer: CesiumJS or MapLibre GL JS (Three.js unlocked (owner, 2026-12-22)). MapLibre with deck.gl for 2D analytical maps stays a separate question (§3.4). | Prototype 01 (`docs/wip/2026-12-22-prototype-plan.md`) |
+| OQ-11 | **Closed 2026-12-23: CesiumJS (ADR-001).** Was: which engine renders the globe and the seafloor and water explorer: CesiumJS or MapLibre GL JS (Three.js unlocked (owner, 2026-12-22)). MapLibre is dropped from the explorer. The 2D analytical maps are a separate question: OQ-34 (§3.4). | Prototype 01 (`docs/wip/2026-12-22-prototype-plan.md`) |
 | OQ-12 | ~~Which ocean podcasts and news sources enter the corpus~~ Removed in v0.4: no news, no podcasts, no text corpus. | — |
 | OQ-13 | Whether the Lab's decompression work waits for Abyss's engine validation (§5). | Operator, after the validation status is known |
 | OQ-14 | How species, vessels and expeditions map onto platform kinds: subtypes of `Topic`, or new kinds (§13.4). | The platform ADR for Observation and Place |
@@ -618,7 +644,9 @@ Open as of 2026-12-22. Nothing here is locked.
 | OQ-19 | Whether the code is published: decided 2026-12-22, `chipi/bathys` is to be made public (private until the switch); there is no `bathys-integration` repo. Open before the switch: the research notes that name private repo internals (`docs/research/`). Open: the text of CONTENT-LICENSE.md (§10.3). | Operator |
 | OQ-20 | The format and cadence of dataset releases (§16.3). | After the first source with `redistribution: yes` exists |
 | OQ-21 to OQ-24 | 3D asset questions (§19.5). | Prototype |
-| OQ-33 | Terrain tile format and pipeline, follows OQ-11 (§19.5). | Prototype 01 |
+| OQ-33 | Terrain tile format and pipeline (§19.5). Prototype 01 used Terrarium 65x65 heightmap PNGs through `CustomHeightmapTerrainProvider`. V1 candidates: quantized-mesh (needs a tiler, a new dependency to approve) or in-browser meshing (cesium-martini). Still open: the engine is chosen (ADR-001), the format is not. | A V1 spike |
+| OQ-34 | 2D analytical maps: CesiumJS 2D or Columbus mode, MapLibre GL JS with deck.gl, or none in V1 (§3.4). | The mock-up |
+| OQ-35 | Whether Safari 15 and Chrome 88 (the §10.1 floors) parse Cesium 1.148's ES2022 build. Either transpile the build, or raise the floor after checking which browsers fail (§10.1). | A browser check in the V1 spike |
 | OQ-25 | ~~The language set~~ Closed 2026-12-22: English until stable, then the orrery's 14 locales (§12.1). | — |
 | OQ-26 | Storage for OISST calculated (§14.3.1): ~35–50 GB for the full record, ~1 GB/year; slice 1 backfills 365 days. Open: the other sources' rows. No target server yet: the environment is sized after the solution and requirements exist (operator, 2026-12-22). | Each source's slice; sizing after requirements |
 | OQ-27 | Incidents (spills, pollution, closures) from an ocean-specific structured source: open. No source is chosen and none is planned (scope note, 2026-12-22). | Operator, later |
@@ -898,6 +926,21 @@ Every job:
 - records a run, its source versions and its outcome where the
   platform's job and run records can see them (§18).
 
+Prototype 02 found two gaps in the platform's seams (read from code,
+not tested on a deployment shape):
+
+- The cron scheduler starts only with `--enable-jobs-api`, which also
+  mounts the privileged jobs routes. A public deployment forces that
+  flag off, so a scheduled extension job cannot run inside the public
+  app-only process.
+- A job runner gets `(name, corpus_root, app)` only: no run record, no
+  retry, no status. A failure shows only in the log.
+
+The orchestration ADR must decide the process shape (a separate worker
+process, or a platform change) and the run record. The platform RFC
+requirement is R7 in
+`docs/wip/2026-12-23-platform-data-types-requirements.md`.
+
 ### 14.3 Storage layers ✅ LOCKED (raw files, Postgres), 🔶 PROPOSED (grids)
 
 | Layer | Content | Rule |
@@ -1151,12 +1194,22 @@ the orrery does not have.
 | Part | Proposal | Decided by |
 |------|----------|------------|
 | Engine | CesiumJS (ADR-001) | Decided 2026-12-23 |
-| Seafloor | GEBCO grid (BA-03 §1.1), cut into terrain tiles by a platform job and served from Bathys's origin | — |
-| Terrain tile format | Quantized-mesh (CesiumJS) or terrain-RGB/Terrarium (MapLibre); follows the engine (OQ-33) | Prototype 01 |
+| Seafloor | GEBCO grid (BA-03 §1.1) for the globe; EMODnet Bathymetry DTM 2024 (BA-03 §1.12) where it is finer (prototype 01: Adriatic, Azores, Gibraltar, Dogger). Cut into terrain tiles by a platform job and served from Bathys's origin | — |
+| Terrain tile format | Prototype 01 used Terrarium 65x65 heightmap PNGs through `CustomHeightmapTerrainProvider`. V1 candidates: quantized-mesh (needs a tiler, a new dependency to approve) or in-browser meshing (cesium-martini) (OQ-33) | A V1 spike |
 | Measured vs estimated | GEBCO's TID grid marks cells as measured or interpolated; the explorer shows the difference | Prototype 01, BA-05 §5.3 |
 | Vertical exaggeration | Needed: a 4 km ridge is invisible at true scale on the globe. Tested at 1×, 5× and 20×; the factor in use is always shown | Prototype 01, BA-05 §5.3 |
 | Water column | Copernicus Marine physics (BA-03 §1.2): temperature, salinity, currents on 50 levels. Shown three ways in the prototype: a depth slice with a slider and current particles; a vertical curtain (cross-section) along a line; a true 3D volume as an experiment (owner, 2026-12-22) | Prototype 01 |
 | Budgets | Tile MB per view, water-cut MB per place, engine bundle (§10.2): measured in prototype 01, then proposed here | Prototype 01 |
+
+Data are content types too (owner, 2026-12-23; PROPOSED). The
+observations, places and events behind the explorer are registered on
+the platform as content types, not kept as a Bathys exception; the
+platform evolves to hold items that have no body text. The proposal is
+in `docs/wip/2026-12-23-next-phase-plan.md` §2 and §2.1; the platform
+requirements are in
+`docs/wip/2026-12-23-platform-data-types-requirements.md`. Open: the
+platform RFC decides ids, fields and reads. Data tiles for the explorer
+stay files on the §14.3 rendered-tile path.
 
 ### 19.1 Formats
 
@@ -1213,9 +1266,13 @@ approval when the pipeline is built.
 - OQ-23: Whether Gaussian splats are rendered in the browser, or
   reconstructions are delivered as meshes only.
 - OQ-24: Budget for commissioned or hand-built models.
-- OQ-33: Terrain tile format and pipeline (quantized-mesh or
-  terrain-RGB), follows OQ-11. The tiling tool is a new dependency
-  and needs approval.
+- OQ-33: Terrain tile format and pipeline. Prototype 01 used Terrarium
+  65x65 heightmap PNGs through `CustomHeightmapTerrainProvider`. V1
+  candidates: quantized-mesh (needs a tiler, a new dependency that
+  needs approval) or in-browser meshing (cesium-martini). A V1 spike
+  decides.
+- OQ-34: 2D analytical maps (§3.4).
+- OQ-35: Safari 15 and Chrome 88 against Cesium's ES2022 build (§10.1).
 
 ---
 
