@@ -84,8 +84,9 @@ requirements), and any change to the public platform repo.
    and final files side by side, the 30-day re-check (BA-04 §14.3.1).
 4. **Region and grid definitions:** the 5° grid, the named-sea set,
    stable ids, and how a region's mean is computed: area-weighted
-   (cos-latitude), with land and invalid pixels excluded. Prototype 02
-   used a plain mean (BA-04 OQ-36).
+   (cos-latitude), ocean pixels only, with land and invalid pixels
+   excluded (owner, 2026-12-23, BA-04 OQ-36). Prototype 02 used a plain
+   mean; this ADR records the measured difference against it.
 5. **Texture rendering and serving:** format, colour scale for anomaly
    (diverging, centred on 0, legend names the 1971–2000 baseline),
    size, the static route.
@@ -127,7 +128,9 @@ ported only when needed, each with a note of where it came from.
   shows the same day's image and a region list.
 - The stack test in `stack/` passes.
 - A rebuild from the raw files alone restores the tables and the
-  evidence, and the checksums match (recovery test; BA-04 OQ-37).
+  evidence, and the checksums match: delete the derived data, rebuild
+  from the stored raw files, compare checksums and values. This is a
+  slice-1 acceptance check (owner, 2026-12-23, BA-04 OQ-37).
 - The extension registers under the current group name
   `podcast_scraper.extensions` (D3); the rename is one commit later.
 

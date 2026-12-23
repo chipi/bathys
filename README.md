@@ -73,7 +73,9 @@ how to fetch and build them.
 
 ## Licence
 
-The code and documents in this repository are under the MIT licence; see
-`LICENSE`. Data from providers keeps its own licence and credit, recorded
-in the [data catalog](docs/concept/BA-03-data-catalog.md). No provider
-data is stored in this repository.
+The code is under the MIT licence; see `LICENSE`. Bathys's own text,
+stories and illustrations, including these documents, are under CC BY
+4.0; see [`CONTENT-LICENSE.md`](CONTENT-LICENSE.md). Data from providers
+keeps its own licence and credit, recorded in the [data
+catalog](docs/concept/BA-03-data-catalog.md). No provider data is stored
+in this repository.

@@ -159,11 +159,28 @@ items that wait on the mock-up and on shipping.
 |----------------|--------|--------|
 | All documents (BA-00 to BA-06) exist and are internally consistent | Done | Seven documents. BA-06 is a seventh document that the owner chose to keep; the six-document shape does not apply to it. The audit below ran across all seven |
 | The glossary covers every domain term used across the package | Done | 55 terms added (§7), one entry renamed. Proper nouns (vessels, people, institutions) are Atlas content and are not all glossed |
-| BA-04 has a consolidated "Open questions for Phase 2" section at the end | Done | BA-04 §21: 57 open questions, each with context, decider and kind; 5 closed ones listed |
+| BA-04 has a consolidated "Open questions for Phase 2" section at the end | Done | BA-04 §21: 57 open questions, each with context, decider and kind. After the walk-through of 2026-12-23 (below): 23 decided, 30 assigned, 4 open |
 | Every locked decision in BA-04 has a rationale and alternatives considered | Done | BA-04 §20. Eight locked sections and three table rows had neither and were set back to 🔶 PROPOSED |
 | Every surface in BA-02 has a section in BA-05 with screenshots | Partial | All seven surfaces have a BA-05 section (§6.2 to §6.8). There are no screenshots: they wait for the clickable mock-up, which does not exist yet |
 | The audit ran and its findings are resolved | Done | Audit 2026-12-23 below. What remains is listed there |
 | PDFs generated as the final ship artefacts | Not done, by design | PDFs are generated once, when the package ships, after the mock-up screenshots are in |
+
+### Open questions walk-through 2026-12-23
+
+The owner went through the 57 open questions of BA-04 §21 on
+2026-12-23. The results:
+
+| Outcome | Count | Where |
+|---------|-------|-------|
+| Decided and moved to BA-04 §21.4, with the decision applied in BA-02 to BA-06 and the slice-1 brief | 23 | 19 owner decisions and 4 measure questions (OQ-08, OQ-35, OQ-36, OQ-37) |
+| Assigned a closing point: 12 to the planned RFCs (RFC-001 to RFC-006 and the platform RFC) and 18 to a slice or test | 30 | BA-04 §21.1 and §21.3, "Closes at" column; `docs/adr/BA_TA.md` §map |
+| Still open | 4 | OQ-15 (deferred until the API exists); OQ-61 (a main open item: both options revisited before production); OQ-47 and OQ-52 (rights check in progress 2026-12-23; results in `docs/research/2026-12-23-rights-check.md`) |
+
+Three decisions touch earlier text and are worth knowing: the web app
+uses no browser storage at all (OQ-18); Bathys's own text, stories and
+illustrations are CC BY 4.0 while code stays MIT (OQ-19); and sea ice
+and sea level become Globe layers (OQ-62), so the layer list holds
+sixteen.
 
 ### Audit 2026-12-23
 
@@ -211,7 +228,7 @@ documents point to it.
   BA-05 §3 said everything waits for the tokens. All now say
   🔶 PROPOSED until the moodboard.
 - Browser floors: BA-04 §10.1 locked them while OQ-35 says they are
-  unchecked. Set back to proposed.
+  unchecked. Set back to proposed. (OQ-35 was decided on 2026-12-23: the floors rise.)
 - Wrong cross-references: BA-03 pointed to "BA-04 §5, decision 3 and
   7" (§5 is the decompression engine); now §14.3 and §16.3. BA-04
   §3.2 pointed to BA-05 §4 for the moodboard (§4 is motion); now
@@ -231,7 +248,7 @@ documents point to it.
 
 **Found and recorded, not decided.** Sea ice and sea level appear in
 BA-02 and BA-03 for the Globe but have no layer in BA-04 §3.1:
-OQ-62.
+OQ-62 (decided 2026-12-23: both are Globe layers).
 
 **What remains**
 
@@ -805,7 +822,7 @@ simulator, the freediving model, physics explorers (BA-02 §8).
 **Layer (globe layer)**
 One toggleable data layer on the Globe, such as temperature
 anomaly or marine heatwaves. BA-04 §3.1 holds the single list of
-fourteen.
+sixteen.
 
 **Library**
 The curated reading room on the Data surface, organised by surface

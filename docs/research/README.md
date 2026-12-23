@@ -19,6 +19,7 @@ these notes hold the evidence behind them. The decision record is
 | [2026-12-22-ocean-data-bank.md](2026-12-22-ocean-data-bank.md) | Oceanographic x Kanaloa's Ocean Data Bank as inspiration | BA-02, BA-05, BA-06 |
 | [2026-12-22-noaa-coral-reef-watch.md](2026-12-22-noaa-coral-reef-watch.md) | Coral Reef Watch products, thresholds, terms, citation form, literature | BA-03 §1.11, BA-06 §3.10 |
 | [2026-12-23-cesium-best-practices.md](2026-12-23-cesium-best-practices.md) | CesiumJS 1.148 practice for Bathys: bundle, mobile, context loss, camera below the sea, test matrix | BA-04 §10, §19A; ADR-001 |
+| [2026-12-23-ocean-incident-sources.md](2026-12-23-ocean-incident-sources.md) | Structured, authoritative feeds of ocean incidents (spills, pollution, closures, bloom alerts), ranked, with licences; no source covers the world cleanly | BA-03 §4.2; BA-04 §21.4 (OQ-27) |
 
 Repo analyses were made by subagents reading code and docs; none of the
 repos was built or run. Their reports are kept as written, so they
@@ -38,4 +39,6 @@ The platform analysis (`2026-12-22-close-listening.md`) was trimmed
 for publication on 2026-12-22: private repo internals, paths and
 production numbers removed. `bathys` has been public since 2026-12-22,
 so a new note is checked for private internals, paths and production
-numbers before it is committed (BA-04 OQ-19).
+numbers before it is committed (BA-04 §10.3).
+
+- [Rights check, 2026-12-23](2026-12-23-rights-check.md): the terms of every source marked "to verify", with quotes, verdicts and the list flagged for the owner.

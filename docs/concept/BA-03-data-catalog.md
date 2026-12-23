@@ -49,8 +49,8 @@ before widening:
 
 | Slot | Candidate | State |
 |------|-----------|-------|
-| One temperature anomaly product with a named climatology | NOAA OISST (§1.3) | Product live in OceanCanvas (regional `sst` via ERDDAP; slice 1 needs a new global NCEI fetch). Climatology for slice 1: OISST `anom`, 1971–2000 (§10, question 10). |
-| One authoritative storm-track feed | none chosen | Candidates in §4.1 (§10, question 9). |
+| One temperature anomaly product with a named climatology | NOAA OISST (§1.3) | Product live in OceanCanvas (regional `sst` via ERDDAP; slice 1 needs a new global NCEI fetch). Climatology: OISST `anom`, 1971–2000, the one baseline in V1, always named; a second baseline is a later decision (owner, 2026-12-23). |
+| One authoritative storm-track feed | NOAA IBTrACS (§4.1) | Chosen (owner, 2026-12-23); terms to read before use. |
 | One stable ocean-region geometry set | 5° grid, then Marine Regions IHO sea areas (§2.3) | Chosen for slice 1 (operator, 2026-12-22); terms read. |
 
 ---
@@ -81,9 +81,9 @@ v0.2 fields; added fields follow §0.1.
 
 | Field | Detail |
 |-------|--------|
-| **What it provides** | The water column: temperature, salinity and currents at depth, for the 3D explorer (owner decision 2026-12-22). Also sea level, mixed-layer depth, sea ice; other products cover chlorophyll. |
+| **What it provides** | The water column: temperature, salinity and currents at depth, for the 3D explorer (owner decision 2026-12-22). Also sea level (the sea-level anomaly is a Globe layer with the time scrubber; owner, 2026-12-23), mixed-layer depth, sea ice; other products cover chlorophyll. |
 | **Product chosen** | Global Ocean Physics Analysis and Forecast, `GLOBAL_ANALYSISFORECAST_PHY_001_024` (checked 2026-12-22): 1/12° (~9 km) grid, 50 depth levels from 0.49 m to 5,727.92 m (measured with the toolbox's `describe` in prototype 01, 2026-12-22; the Challenger Deep floor is below the data); potential temperature, salinity, eastward and northward currents; updated daily at 12:00 UTC with a 10-day forecast (product page, read 2026-12-22). The page is inconsistent on history: its overview says "a two full year's time series sliding window", its temporal extent says 1 Nov 2020 to 1 Jan 2027. To check in the data itself. Older years come from a separate reanalysis product (not yet checked). |
-| **Biogeochemistry product** | Global Ocean Biogeochemistry Analysis and Forecast, `GLOBAL_ANALYSISFORECAST_BGC_001_028`, DOI 10.48670/moi-00015 (prototype 01, 2026-12-23): 1/4° grid, the same 50 levels (0.49 to 5,727.92 m), daily, catalogue time range to 2026-12-31. Oxygen (`o2`) and chlorophyll (`chl`) were used in the prototype. The grid is coarse: a few columns wide at the three prototype areas. Chlorophyll is near zero below about 100 m. It is also the candidate source for the ChlorophyllLayer (BA-04 §3.1), against NASA Ocean Colour (§1.4); open: which one. Same service licence and §2.4 credit as the physics product, with its own DOI. |
+| **Biogeochemistry product** | Global Ocean Biogeochemistry Analysis and Forecast, `GLOBAL_ANALYSISFORECAST_BGC_001_028`, DOI 10.48670/moi-00015 (prototype 01, 2026-12-23): 1/4° grid, the same 50 levels (0.49 to 5,727.92 m), daily, catalogue time range to 2026-12-31. Oxygen (`o2`) and chlorophyll (`chl`) were used in the prototype. The grid is coarse: a few columns wide at the three prototype areas. Chlorophyll is near zero below about 100 m. Decided (owner, 2026-12-23): it is the source of chlorophyll at depth in the explorer, labelled as a model; surface chlorophyll on the Globe comes from NASA Ocean Colour (§1.4; BA-04 §3.1). Same service licence and §2.4 credit as the physics product, with its own DOI. |
 | **Alternative considered** | HYCOM ESPC-D-V02 (US Navy, 1/12°, from 2024-08-10, OPeNDAP/THREDDS, public release, no account; hycom.org/dataserver, read 2026-12-22). Not chosen: labelled a "demonstration product" with no guarantee of availability. |
 | **Access** | The Copernicus Marine data services (the official toolbox or its subsetting API), from a platform job with a registered account. Only the cut needed (area, depths, variables, day) is fetched. Estimate, to measure: the global field is 4320 × 2041 cells × 50 levels × 4 variables in float32, about 7 GB a day uncompressed; a 10° × 10° cut is about 12 MB a day, the Mediterranean about 70 MB. v0.2's browser WMS calls are dropped (BA-04 §4.1). |
 | **License** | Read 2026-12-22 on marine.copernicus.eu/user-corner/service-commitments-and-licence (rendered in a browser). Free account (created by the owner 2026-12-22). §2.1 free of charge; §2.2 worldwide, non-exclusive, royalty-free, perpetual licence to (b) "modify, adapt, develop, create and distribute Value Added Products or Derivative Work ... for any purpose" and (c) "redistribute, disseminate any Copernicus Marine Service Product in their original form via any media". §2.4: credits "clearly visible on the home page of the Licensee's website or at least on the page allowing to access to the products": derived work and pictures "Generated using E.U. Copernicus Marine Service Information" plus DOIs; redistributed data "E.U. Copernicus Marine Service Information" plus DOIs; publications "This study has been conducted using E.U. Copernicus Marine Service Information" plus DOIs. §2.6: keep records of use, available on request, passed on to descending licences. §3.1: rights stay with the EU. Product DOI (physics): 10.48670/moi-00016. |
@@ -114,9 +114,9 @@ NOAA ERDDAP also serves other products OceanCanvas lists as specced (currents, w
 
 | Field | Detail |
 |-------|--------|
-| **What it provides** | Satellite-derived chlorophyll-a concentration, SST, primary production |
+| **What it provides** | Satellite-derived chlorophyll-a concentration, SST, primary production. Decided (owner, 2026-12-23): the source of surface chlorophyll on the Globe, an observation; Copernicus biogeochemistry (§1.2) supplies chlorophyll at depth, labelled as a model |
 | **Access** | NASA Earthdata OPeNDAP and WMS endpoints |
-| **License** | v0.2 note: public domain. To verify. This is a slice-1 blocker: the NCEI terms are read and recorded before the daily job is built (`docs/wip/2026-12-22-slice-1-brief.md` §4). |
+| **License** | v0.2 note: public domain. To verify; the terms are read in the rights check of 2026-12-23. |
 | **Ingest mode** | Platform job |
 | **Cadence** | To verify |
 | **Status** | New. OceanCanvas specs ESA Ocean Colour CCI (§1.9), a different product. |
@@ -181,7 +181,7 @@ None has code in OceanCanvas. Terms of each are to verify; OC-03 records CC-BY f
 | Source | Provides | Ingest | Cadence (per OC-03) | Object types | Surfaces |
 |--------|----------|--------|---------------------|--------------|----------|
 | NOAA Coral Reef Watch | Promoted to its own entry, §1.11 | | | | |
-| NOAA/NSIDC Sea Ice Index | Arctic and Antarctic ice extent and concentration, 25 km | Platform job | Daily | Observation | Pulse, Globe, Science |
+| NOAA/NSIDC Sea Ice Index | Arctic and Antarctic ice extent and concentration, 25 km. A Globe layer with the time scrubber (owner, 2026-12-23) | Platform job | Daily | Observation | Pulse, Globe, Science |
 | ESA Sea Level CCI | Sea level anomaly grids and global mean sea level, 1993 on | Platform job | Monthly | Observation | Science, Pulse, Stories |
 | ESA SST-CCI | Gap-free SST 0.05°, 1981 on; better for long records than OISST | Platform job | About 2 weeks latency | Observation | Science, Globe |
 | ESA SSS-CCI | Sea surface salinity, 50 km, 2010 on | Platform job | Weekly | Observation | Science, Globe |
@@ -417,6 +417,7 @@ New or changed protected areas, compared between monthly WDPA releases, to show 
 |-------|--------|
 | **What it provides** | 100M+ ocean species occurrence records, 160,000+ species |
 | **Access** | OBIS REST API (v3). OceanCanvas queries it without authentication. |
+| **Record standard** | Occurrence records are stored and exported in Darwin Core, matching OBIS and GBIF (owner, 2026-12-23). |
 | **License** | v0.2 note: CC-BY. To verify. |
 | **Ingest mode** | Platform job (bounded queries by species, as OceanCanvas does today; by region is new); platform on demand for the long tail |
 | **Cadence** | On demand; records change continuously |
@@ -531,24 +532,26 @@ Marine species newly registered in WoRMS, for a "described this month" view.
 
 Events are first-class objects with a verification status (BA-06 §3.11). Every event keeps its
 evidence: a dataset, product version, variable, time and area, or a structured feed record. News
-and agency text are not sources. The storm-track slot has no source chosen (§0.3, §10 question 9).
+and agency text are not sources. The storm-track slot is filled by NOAA IBTrACS (§0.3, §4.1).
 
-### 4.1 Storm tracks
+### 4.1 Storm tracks: NOAA IBTrACS
 
 | Field | Detail |
 |-------|--------|
-| **What it provides** | Tropical cyclone and storm tracks and intensity, from a structured track feed |
-| **Candidates** | NOAA, NASA and Copernicus storm and climate products. One authoritative feed is needed for the MVP. |
+| **What it provides** | Tropical cyclone best tracks and intensity from NOAA's International Best Track Archive for Climate Stewardship (IBTrACS) |
+| **Decision** | The storm-track feed of the MVP (owner, 2026-12-23, OQ-09). Its terms are to read before use |
+| **Access** | To verify (the files and formats NOAA NCEI publishes) |
+| **License** | To read in the rights check of 2026-12-23 |
 | **Ingest mode** | Platform job |
-| **Cadence** | Event-driven during storm seasons (to verify per feed) |
-| **Status** | New (candidate) |
+| **Cadence** | To verify |
+| **Status** | New |
 | **Redistribution** | To verify |
 | **Object types produced** | Event (storm), Place, Observation (track points) |
 | **Bathys surfaces** | Pulse, Globe, Atlas (event pages), Stories |
 
 ### 4.2 Incident sources
 
-Removed in v0.4. Incidents return only from an ocean-specific structured source (§10, question 11). None is chosen.
+Removed in v0.4, and out of V1 (owner, 2026-12-23, OQ-27). No source covers the world cleanly, and regional sources would mislead on a global globe. A one-pass search recorded the candidates in `docs/research/2026-12-23-ocean-incident-sources.md`: NOAA IncidentNews (US spills, public domain), HELCOM detected spills (Baltic), EMSA CleanSeaNet (European satellite detections, unvalidated) and SkyTruth Cerulean (global, no licence confirmed). Incidents are revisited if SkyTruth publishes terms.
 
 ### 4.3 Derived events
 
@@ -885,10 +888,10 @@ releases unless a licence is read and allows it.
 |-------|--------|
 | **What it provides** | Original underwater photography by the project owner, a working underwater photographer |
 | **Access** | Direct: owner's archive |
-| **License** | Owner retains full copyright. Credit line and watermark on every image. |
-| **Pipeline note** | Image pipeline required, same approach as orrery: optimisation, resizing, watermarking. |
+| **License** | The owner holds the copyright and licenses the photographs CC BY 4.0 with the rest of Bathys's content (owner, 2026-12-23). A credit line in the caption and the image metadata on every image; no watermark. |
+| **Pipeline note** | Image pipeline required, same approach as orrery: optimisation, resizing, served through Cloudflare (BA-04 §4.3). |
 | **Ingest mode** | Build-time |
-| **Redistribution** | No (owner copyright) |
+| **Redistribution** | Yes, under CC BY 4.0 (owner, 2026-12-23), with the credit line |
 | **Bathys surfaces** | Atlas (site galleries, species images), all surface headers |
 
 ### 7.2 Creative Commons and open-licence photography
@@ -897,7 +900,7 @@ releases unless a licence is read and allows it.
 |-------|--------|
 | **What it provides** | Licensed photography where owner content does not cover |
 | **Primary sources** | Wikimedia Commons (CC-BY/CC-BY-SA), NOAA Photo Library, MBARI, Schmidt Ocean Institute, USGS. v0.2 notes: NOAA and USGS public domain, MBARI educational use, Schmidt CC-BY. To verify. |
-| **License** | Varies per image. CC-BY-SA images displayed without modification per BA-06 §4. |
+| **License** | Varies per image. CC-BY-SA images are shown unmodified, never colour-graded; the depth tint applies only to Bathys's own and public-domain images (owner, 2026-12-23; BA-06 §4). |
 | **Pipeline note** | Same pipeline as owner photography. Licence and attribution metadata preserved and displayed per image. |
 | **Ingest mode** | Build-time |
 | **Redistribution** | To verify per image |
@@ -918,8 +921,8 @@ releases unless a licence is read and allows it.
 
 | Field | Detail |
 |-------|--------|
-| **What it provides** | Later enrichment of chosen locations (owner decision 2026-12-22): wrecks, detailed site models the owner points to, higher-resolution terrain for featured sites, photogrammetric reconstructions. Vessel, submersible and habitat models follow; animal models after sites and wrecks, not in the first mock-up. The base 3D is GEBCO terrain (with EMODnet Bathymetry where finer) plus Copernicus water (§1.1, §1.12, §1.2). |
-| **Sources** | Built for Bathys from drawings, plans and photographs; owner photogrammetry processed with the owner's Recce engine (Step 0); institutional open 3D collections; openly licensed community models; high-resolution bathymetric surveys for terrain |
+| **What it provides** | Later enrichment of chosen locations (owner decision 2026-12-22): wrecks, detailed site models the owner points to, higher-resolution terrain for 20 to 40 featured places across the world's oceans (owner, 2026-12-23; BA-02 §9), photogrammetric reconstructions. Vessel, submersible and habitat models follow; animal models after sites and wrecks, not in the first mock-up. The base 3D is GEBCO terrain (with EMODnet Bathymetry where finer) plus Copernicus water (§1.1, §1.12, §1.2). |
+| **Sources** | Free and openly licensed models and the owner's own photogrammetry only until V1 ships (owner, 2026-12-23). Built for Bathys from drawings, plans and photographs; owner photogrammetry processed with the owner's Recce engine (Step 0); institutional open 3D collections; openly licensed community models; high-resolution bathymetric surveys for terrain |
 | **Ingest mode** | Build-time (asset pipeline in the web repo); terrain tiles may come from the platform pipeline |
 | **Cadence** | Static per model; terrain refreshed when a better survey exists |
 | **Status** | New |
@@ -990,7 +993,7 @@ source.
 | Surface | Primary sources | Secondary sources |
 |---------|-----------------|-------------------|
 | **Globe** | GEBCO, EMODnet Bathymetry (§1.12), land imagery (§1.13) and OSM land polygons (§1.14, build-time only), NOAA OISST, NOAA Coral Reef Watch (Bleaching Alerts layer), Argo, OBIS, WDPA, Copernicus Marine (physics and BGC), NASA Ocean Colour, Marine Regions | MPA Atlas, GHRSST, Allen Coral Atlas, Global Fishing Watch, dive site markers, research vessel positions and expedition dives (§4.4, to verify) |
-| **Pulse** | NOAA OISST anomalies, detected heatwave events, Coral Reef Watch bleaching alerts, one storm-track feed (not chosen) | sea ice, Sentinel imagery, EMODnet Chemistry, Global Fishing Watch, expeditions now (§4.4), new species (§3.4), Red List and protected-area changes (§3.3, §2.1), all to verify |
+| **Pulse** | NOAA OISST anomalies, detected heatwave events, Coral Reef Watch bleaching alerts, NOAA IBTrACS storm tracks | sea ice, Sentinel imagery, EMODnet Chemistry, Global Fishing Watch, expeditions now (§4.4), new species (§3.4), Red List and protected-area changes (§3.3, §2.1), all to verify |
 | **Stories** | Curated expedition database, Cousteau Society archives (no rights yet; §6.2, public-domain fallback), institutional archives | Expedition dive records (§4.4), DEEP and FIU content, published books, Sea Level CCI and HadSST4 for data stories. Papers appear as cited sources only. |
 | **Atlas** | Curated expedition database and dive site database, WDPA, WoRMS, OBIS, IUCN Red List, FishBase, SeaLifeBase | GBIF, Allen Coral Atlas, World Port Index, Argo floats, owner and CC photography, expedition and vessel records (§4.4) |
 | **Science** | Primary literature (all six pillars), Copernicus Marine, OBIS, IUCN, platform observation series | NOAA, NASA, IOC-UNESCO, ESA CCI products, FAO statistics, WOA23, SOCAT |
@@ -1010,18 +1013,18 @@ context and decider. One line each, with where it lives:
 - Copernicus water column, what to keep: OQ-44.
 - GEBCO refresh and terrain tile format: OQ-33.
 - WDPA bulk download or API (a monthly bulk download is preferred), and how changes are detected: OQ-31.
-- Image CDN: OQ-45.
-- Cousteau Society licensing: OQ-03.
+- Image CDN (decided 2026-12-23: Cloudflare): OQ-45.
+- Cousteau Society licensing (decided 2026-12-23: public-domain first): OQ-03.
 - Species database size and the on-demand long tail: OQ-46.
 - Orchestration, Prefect or the platform scheduler: OQ-07.
-- Where region time series live: OQ-08.
-- The MVP storm-track feed: OQ-09.
-- The named climatology for anomalies (closed for slice 1): OQ-10.
-- Incidents (removed in v0.4): OQ-27.
+- Where region time series live (decided 2026-12-23: Postgres): OQ-08.
+- The MVP storm-track feed (decided 2026-12-23: NOAA IBTrACS): OQ-09.
+- The named climatology for anomalies (decided 2026-12-23: one baseline, 1971–2000): OQ-10.
+- Incidents (out of V1, 2026-12-23): OQ-27.
 - Rights verification for every source marked "to verify", and whether an Observation's evidence carries the licence: OQ-47, OQ-48.
 - Platform changes for non-text content types: OQ-49.
-- Whether the Lab waits for the abyss engine's validation: OQ-13.
-- Area-weighted region means, a Darwin Core mapping and uncertainty fields: OQ-36, OQ-38, OQ-40.
+- Whether the Lab waits for the abyss engine's validation (decided 2026-12-23: it waits): OQ-13.
+- Area-weighted region means and a Darwin Core mapping (decided 2026-12-23): OQ-36, OQ-38. Uncertainty fields: OQ-40.
 - Source reviews for expeditions, new species, Red List changes, protected-area changes and vessel positions: OQ-28 to OQ-32.
 - Structured records from the expedition, WoRMS, Red List and WDPA sources carry short searchable text only, with no platform text stages (owner decision D1, 2026-12-23).
 

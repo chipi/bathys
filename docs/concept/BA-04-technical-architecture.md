@@ -73,6 +73,11 @@ ocean podcasts; LLM claim and entity extraction and machine-made
 claims; enrichers built for text and news; any dependency on a
 private repo. Papers and reports appear only as cited sources.
 
+Also out of V1 (owner, 2026-12-23): a community layer of SDKs,
+contributed content and moderation. Only the "Spot an error?" route
+exists (BA-05 §8). After V1, example notebooks on the open API and
+datasets may follow; user-contributed content stays out.
+
 ---
 
 ## 2. Frontend Stack
@@ -173,7 +178,7 @@ GlobeScene
   │     └── DepthGradientMaterial (custom GLSL) 🔶 to be decided in the mock-up
   ├── LayerManager            — every layer reads the platform
   │     ├── AnomalyLayer      (daily temperature anomaly, time scrubber)
-  │     ├── EventLayer        (storm tracks)
+  │     ├── EventLayer        (storm tracks from NOAA IBTrACS; terms to read)
   │     ├── ArgoLayer         (float positions)
   │     ├── MPALayer          (protected-area polygons)
   │     ├── BiodiversityLayer (species occurrence hotspots)
@@ -189,8 +194,12 @@ GlobeScene
 This list is the single list of globe layers; BA-02 §3 and BA-05
 §6.2 describe the same set. Layers not shown in the tree, all read
 from the platform: SeaTemperatureLayer (daily SST wash),
-ChlorophyllLayer (Copernicus BGC, as in prototype 01, or NASA ocean
-colour; BA-03 §1.2 and §1; after the MVP sources; open: which one), HeatwaveLayer (marine heatwaves from OISST, 1971–2000
+ChlorophyllLayer (NASA ocean colour, observed, for the surface;
+Copernicus biogeochemistry for chlorophyll at depth in the explorer,
+labelled as a model; owner, 2026-12-23; BA-03 §1.2, §1.4; after the
+MVP sources), SeaIceLayer (NSIDC sea-ice extent, with the time
+scrubber; BA-03 §1.9), SeaLevelLayer (Copernicus sea-level anomaly,
+with the time scrubber; BA-03 §1.2), HeatwaveLayer (marine heatwaves from OISST, 1971–2000
 baseline), BleachingAlertLayer (NOAA Coral Reef Watch alert levels,
 its own 1985–1990 + 1993 baseline), DiveSiteLayer (Atlas dive sites), VesselLayer (research vessel
 positions; 🔶 PROPOSED, its source is to verify, OQ-32).
@@ -198,6 +207,9 @@ Heatwaves and bleaching alerts are separate layers with separate
 legends because their baselines differ (operator, 2026-12-22; BA-03
 §1.11). A layer ships when its source has a
 platform job.
+
+Sea ice and sea level are Globe layers, not only charts in Pulse and
+Science (owner, 2026-12-23, OQ-62). The list holds sixteen layers.
 
 ### 3.2 Bathymetric depth gradient 🔶 PROPOSED
 
@@ -268,7 +280,7 @@ verify.
 
 | Tier | Content | Access pattern |
 |------|---------|----------------|
-| **Prerendered content** | Stories, Atlas pages, Science, glossary, curated entities | Built at deploy time from curated JSON and a snapshot JSON exported from the platform (like `datasets.json`), so CI does not need a running platform. No API call at runtime. |
+| **Prerendered content** | Stories, Atlas pages, Science, glossary, curated entities | Built at deploy time from curated JSON and a snapshot JSON exported from the platform (like `datasets.json`, which is generated from the platform's dataset records; owner, 2026-12-23, OQ-51), so CI does not need a running platform. No API call at runtime. |
 | **Platform API** | Today's anomalies, events, region time series, catalogue search over Atlas objects, evidence | Live calls from the browser to the platform's read plane (§16). |
 | **Tiles and images** | Bathymetry, anomaly and sea-ice rasters, protected-area tiles | Rendered by the platform pipeline (§14.3); loaded on demand. |
 | **Platform jobs for reference APIs** | IUCN Red List status, WoRMS taxonomy (browser calls in v0.2) | Fetched by platform jobs (BA-03 §3.3, §3.4); the IUCN token stays server-side. The browser reads them through the platform API. |
@@ -276,8 +288,10 @@ verify.
 Orrery's ADR-016 forbids any runtime fetch from a third party. Bathys
 relaxes that rule to one exception: the browser calls its own
 platform origin. No third-party API is called from the browser.
-Whether sessionStorage use is allowed follows the project's privacy
-position (OQ-18).
+The web app uses no browser storage at all, as Orrery does: no
+cookies, no localStorage, no sessionStorage (✅ LOCKED, owner,
+2026-12-23, OQ-18). The quality tier is detected again on each visit.
+Rationale and alternatives are in §20.
 
 ### 4.2 Species data architecture ✅ LOCKED
 
@@ -291,16 +305,23 @@ SpeciesCard component
 
 v0.2 loaded OBIS occurrences from the browser. OBIS occurrences are
 now an ingested source (OceanCanvas already fetches them daily,
-§14.1), so the card reads them from the platform.
+§14.1), so the card reads them from the platform. Occurrence records
+are stored and exported in Darwin Core, the vocabulary OBIS and GBIF
+use (owner, 2026-12-23, OQ-38).
 
 ### 4.3 Image pipeline 🔶 PROPOSED
+
+Cloudflare is the image CDN, as for Orrery (owner, 2026-12-23, OQ-45):
+the pipeline produces sized WebP and AVIF files and Cloudflare serves
+them. The section stays proposed until its alternatives are recorded
+(§20).
 
 Build-time pipeline (same approach as Orrery):
 
 1. Source images ingested from owner archive and licensed sources
 2. Metadata extracted (photographer, license, source URL, date)
-3. Resized to 400/800/1200/2400px, converted to WebP with JPEG fallback
-4. Watermark applied to owner photography
+3. Resized to 400/800/1200/2400px, converted to WebP and AVIF with JPEG fallback
+4. No watermark on any image; the credit line travels in the caption and the image metadata (owner, 2026-12-23, OQ-54)
 5. Content-addressed filenames for cache-busting
 6. Metadata JSON written — maps image IDs to paths and credit lines
 7. Credits page generated from metadata JSON (§9)
@@ -312,7 +333,9 @@ Build-time pipeline (same approach as Orrery):
 The engine is client-side TypeScript and does not depend on the
 platform. Abyss (the operator's private dive app, Swift) is a reference for analysis
 and test vectors; its code does not transfer, and its engine is
-flagged unvalidated (OQ-13).
+flagged unvalidated. The Lab's decompression simulator waits for the
+validation of that engine; the Lab ships its other tools first (owner,
+2026-12-23, OQ-13).
 
 ### 5.1 Module structure ✅ LOCKED
 
@@ -520,6 +543,10 @@ blocking deployment gate; the mobile Lighthouse score (§10.2)
 remains the gating performance metric. The stack tests in
 `stack/` gate a release.
 
+Backup and restore testing is defined in the private infrastructure
+repository at the first deployment. This repository records only that
+a restore test passed, and when (owner, 2026-12-23, OQ-42).
+
 `chipi/bathys` is public (operator decision 2026-12-22; public since 2026-12-22): its code, docs and
 ADRs are open. Open data is also published through the platform's
 API and dataset releases (§16). Only the deployment config in the
@@ -571,10 +598,13 @@ Bathys requires WebGL 2.0, for the globe and the explorer.
 | Mobile Safari (iOS) | iOS 15+ |
 | Samsung Internet | 14+ |
 
-Open (OQ-35): CesiumJS 1.148 ships an ES2022 build. Whether Safari 15
-and Chrome 88 parse it is not checked. Either the build is transpiled
-for these floors, or the floors rise after a check. The table stands
-until then.
+Decided (owner, 2026-12-23, OQ-35): CesiumJS 1.148 ships an ES2022
+build, so the floors rise to browsers from about the last three years,
+for example Safari 16.4+ and Chrome 110+. The build is not transpiled
+for older browsers; they get the static fallback below. The exact
+floors are checked against Cesium's build before the table is
+rewritten, so the table above still shows the earlier floors and the
+section stays 🔶 PROPOSED until then.
 
 WebGL 2.0-incapable browsers get the 2D equivalent of every scene (BA-02 §9, BA-05 §10): `/` shows a static globe image, the layer list as text and links into Pulse, Stories and the Atlas, with a note that the 3D globe needs WebGL 2.0. Every other surface works without WebGL.
 
@@ -602,10 +632,11 @@ current phones and browsers.
   mid-range Android in Chrome and in Samsung Internet, Firefox, and on
   desktop Safari, Chrome and Edge.
 
-Mobile Lighthouse score is the gating CI metric. Open: which older
-iPhone and which Android handset are used for the first pass; no
-Android handset is at hand yet, so the throttled desktop Chrome
-profile stands in until one is.
+Mobile Lighthouse score is the gating CI metric. The owner's iPhone
+15 Pro is the real device. Until the first real app build, throttled
+desktop Chrome stands in for the rest; at that build a paid
+device-cloud session covers an older iPhone and a mid-range Android
+(owner, 2026-12-23, OQ-56).
 
 The globe module row was first set for Three.js (< 500 KB). The owner
 re-baselined it on 2026-12-23 for CesiumJS: the globe module (main JS,
@@ -617,17 +648,22 @@ These numbers were set for the React build and have not been
 measured on a SvelteKit build; the first scaffold re-baselines
 them.
 
-### 10.3 Project license 🔶 PROPOSED (carried; the LICENSE file exists)
+### 10.3 Project license 🔶 PROPOSED (the content licence is decided; the code licence waits for its rationale)
 
-Codebase: **MIT License**. Covers `src/`, `scripts/`, `docs/`.
+Codebase: **MIT License**. Covers the code and tooling: `ocean/`, `web/`, `stack/`, `scripts/` and `src/`.
 
-Does NOT cover: owner photography (all rights reserved), institutional photography (per institution terms), CC-licensed photography (per image terms), scientific data (per dataset terms).
+Content: Bathys's own text, stories and illustrations, including the
+documentation under `docs/`, are **CC BY 4.0** (owner, 2026-12-23,
+OQ-19). The owner's own photographs are licensed
+the same way (OQ-54), each with its credit line.
 
-`LICENSE` at repo root for code. `CONTENT-LICENSE.md` at repo root explaining the content licensing separately, pointing to Credits page for per-asset detail. Full provenance system in BA-06.
+Neither licence covers: institutional photography (per institution terms), CC-licensed photography from others (per image terms; CC-BY-SA images keep their licence and are shown unmodified), scientific data (per dataset terms).
+
+`LICENSE` at repo root for code. [`CONTENT-LICENSE.md`](https://github.com/chipi/bathys/blob/main/CONTENT-LICENSE.md) at repo root explains the content licensing separately and points to the Credits page for per-asset detail. Full provenance system in BA-06.
 
 `chipi/bathys` is public under MIT for code (operator,
-2026-12-22); CONTENT-LICENSE.md is still to write (OQ-19). Dataset
-releases carry their own licence per source (§16.3).
+2026-12-22). Dataset releases carry their own licence per source
+(§16.3).
 
 ---
 
@@ -798,9 +834,10 @@ Rules for the mapping:
 - Every Observation and Event has at least one evidence record
   (§13.5). A record without evidence is not shown.
 - Region-level observation series are stored in Postgres.
-  Full-resolution grids are not (§14.3). If region time-series
-  queries outgrow Postgres, ClickHouse or a lake query engine is
-  added (OQ-08); no graph database is added (§1.2).
+  Full-resolution grids are not (§14.3). Postgres stays until a
+  benchmark shows region reads over the RFC targets at real volume;
+  only then are ClickHouse or a lake query engine considered (owner,
+  2026-12-23, OQ-08). No graph database is added (§1.2).
 
 ### 13.5 Evidence types ✅ LOCKED (the rule), 🔶 PROPOSED (the shapes)
 
@@ -840,8 +877,11 @@ Start narrow, end to end, before widening (BA-03 carries the full
 catalog and its per-source fields):
 
 1. one temperature anomaly product with a named climatology
-   (OQ-10; closed for slice 1: OISST `anom`, 1971–2000);
-2. one authoritative storm-track feed (OQ-09);
+   (OISST `anom`, 1971–2000; V1 offers this one baseline, always
+   named; a second baseline is a later decision; owner, 2026-12-23,
+   OQ-10);
+2. one authoritative storm-track feed: NOAA IBTrACS (owner,
+   2026-12-23, OQ-09; its terms are read before use, BA-03 §4.1);
 3. one stable ocean-region geometry set.
 
 Every source records its ingest mode (platform job, platform on
@@ -902,7 +942,7 @@ requirement is R7 in
 | Layer | Content | Rule |
 |-------|---------|------|
 | Raw sources | NetCDF, JSON, HTML as fetched | Immutable, checksummed, on disk or object storage. Everything can be rebuilt from them. (OceanCanvas ADR-004: raw files are regenerable and not in git.) |
-| Postgres | Entities, events, evidence, region-level observation series, aggregates and anomalies | Source of truth (ADR-169). |
+| Postgres | Entities, events, evidence, region-level observation series, aggregates and anomalies. Region means are area-weighted (cosine of latitude), ocean pixels only (owner, 2026-12-23, OQ-36) | Source of truth (ADR-169). |
 | Rendered rasters and tiles | Map images and tiles derived from grids | Rebuilt from raw sources; served to the web app by an `ocean` extension static route on the app plane (object storage later if volume needs it). |
 
 Full-resolution grids stay as files. The pipeline stores raw grids,
@@ -1212,6 +1252,10 @@ target devices before they are locked.
 | Openly licensed community models | Candidate; licence per model (BA-06) |
 | Procedural, from code (the orrery's way) | Fallback and for diagrammatic views (cutaways, scale lineups) |
 
+Budget (owner, 2026-12-23, OQ-24): free and openly licensed models and
+the owner's own photogrammetry only, until V1 ships. A commissioned
+model gets a per-model quote when a story needs one.
+
 No model enters the build without a provenance record (BA-06).
 
 ### 19.4 Pipeline
@@ -1225,9 +1269,9 @@ approval when the pipeline is built.
 
 ### 19.5 Open questions
 
-The 3D asset questions (OQ-21 to OQ-24), the terrain tile format
-(OQ-33), 2D maps (OQ-34) and the browser floors (OQ-35) are listed in
-§21.
+The open 3D asset questions (OQ-21, OQ-23), the terrain tile format
+(OQ-33) and 2D maps (OQ-34) are listed in §21. High-resolution terrain
+for 20 to 40 featured places (OQ-22) is decided in BA-02 §9.
 
 ---
 
@@ -1243,14 +1287,17 @@ a row, the ADR carries the record from then on.
 | Section | Decision | Rationale | Alternatives considered |
 |---------|----------|-----------|-------------------------|
 | §1.1 | Three layers (platform, `ocean` extension, web app) plus `stack/`; dependencies run one way | The platform runs unchanged with no extension installed (§13.2). One public repo depends on the public platform only (operator, 2026-12-22; §13.1) | Three separate private repos for web, extension and integration (the v0.3 layout, dropped 2026-12-22). A dependency on a private package (withdrawn, scope note) |
-| §1.2 | Out of scope: multi-tenancy, private data, paid tiers, watchlists, a graph database, Kubernetes; and from v0.4 news, a text corpus, extracted claims | Bathys is public first with open data and no accounts for private data (BA-02 §1). The v0.4 exclusions follow the owner's scope note of 2026-12-22 | The v0.3 scope with news, incidents from text and a corpus: withdrawn, because it came from survey options and not from the owner (scope note) |
+| §1.2 | Out of scope: multi-tenancy, private data, paid tiers, watchlists, a graph database, Kubernetes; from v0.4 news, a text corpus, extracted claims; and from V1 a community layer (SDKs, contributions, moderation) | Bathys is public first with open data and no accounts for private data (BA-02 §1). The v0.4 exclusions follow the owner's scope note of 2026-12-22 | The v0.3 scope with news, incidents from text and a corpus: withdrawn, because it came from survey options and not from the owner (scope note). A community layer in V1 (owner, 2026-12-23, OQ-41): only "Spot an error?" ships; example notebooks on the open API follow after V1 |
 | §2.1 | SvelteKit 2, Svelte 5, TypeScript, Vite, `adapter-static`, PWA plugin | Orrery moved to SvelteKit, so "consistent with orrery" now points there. Compile-time reactivity has no virtual DOM to reconcile against a 3D loop (Orrery ADR-012). Static prerender suits content pages | React with R3F (the v0.2 lock). Next.js (SSR overhead, no gain for a prerendered site). Tailwind (dropped with React; plain CSS on a token file) |
 | §2.4, §7.2 | State in Svelte runes; display modes as an attribute on `<html>`; v0.2 state shapes kept as module interfaces | The pattern is Orrery's (ADR-055) and keeps state SSR-safe under static prerender. The route replaces `activeTab` (§7.1) | Zustand (v0.2; a React library). Tab state (replaced by routes) |
 | §3.1 | CesiumJS renders the globe and the explorer | ADR-001: the camera goes below the sea natively, the later 3D models have a main path, and the owner used both prototypes | MapLibre GL JS (dropped from the explorer). Three.js (unlocked 2026-12-22 for an engine built for terrain, §2.2) |
+| §3.1 | Sea ice (NSIDC extent) and sea level (Copernicus anomaly) are Globe layers with the time scrubber (owner, 2026-12-23, OQ-62) | BA-02 §3 already has the scrubber move sea ice, and the sources are in the catalogue (BA-03 §1.2, §1.9). A layer ships when its source has a platform job | Charts and textures in Pulse and Science only, with no Globe layer |
+| §3.1 | Chlorophyll: NASA ocean colour for the surface, Copernicus biogeochemistry for depth in the explorer, labelled as a model (owner, 2026-12-23, OQ-55) | The satellite product is an observation of the surface; the Copernicus product is a model that also gives values at depth, and prototype 01 used it | Copernicus biogeochemistry alone (the prototype's source). NASA ocean colour alone, which has no depth |
 | §3.5 | Protected-area geometry is ingested by the platform as `Place` records, simplified and tiled by the pipeline, loaded by viewport | About 15,000 polygons need pre-simplified, pre-tiled, viewport-only loading (§7.3). The platform owns ingestion, so the web build does not | Processing WDPA in the web build (the v0.2 approach, replaced by a platform job; BA-03 §10) |
 | §4.1 | Four data tiers; the browser calls its own platform origin and no third-party API | Orrery's ADR-016 forbids runtime third-party fetches; Bathys relaxes it to one exception because Pulse and search need live data. Tokens such as the IUCN token stay server-side. CI needs no running platform | Browser calls to IUCN, WoRMS and OBIS (v0.2). Orrery's strict no-runtime-fetch rule (relaxed, as stated) |
+| §4.1 | The web app uses no browser storage: no cookies, no localStorage, no sessionStorage; the quality tier is detected again on each visit (owner, 2026-12-23, OQ-18) | The owner chose to follow Orrery, which uses none (Orrery ADR-055). A browser-side tier is cheap to detect again each visit | sessionStorage or cookies, which v0.2 used to cache API responses |
 | §4.2 | The species card reads occurrences, status and taxonomy from the platform | OBIS occurrences are now an ingested source, and IUCN and WoRMS are fetched by platform jobs (§4.1) | The browser loading OBIS directly (v0.2) |
-| §5.1 | The decompression engine is client-side TypeScript, independent of the platform | The engine does not depend on the platform (§5); the simulator is stateless by design and saves no dive plan (§5.3, BA-01) | Reusing Abyss's Swift engine: its code does not transfer and the engine is flagged unvalidated (§5, OQ-13) |
+| §5.1 | The decompression engine is client-side TypeScript, independent of the platform | The engine does not depend on the platform (§5); the simulator is stateless by design and saves no dive plan (§5.3, BA-01). The Lab's decompression simulator waits for the validation of the Abyss engine; the other Lab tools ship first (owner, 2026-12-23, OQ-13) | Reusing Abyss's Swift engine: its code does not transfer and the engine is flagged unvalidated (§5). Shipping the simulator before that validation |
 | §5.2 | ZHL-16C by the Haldane equation with M-value ceilings, validated against published profiles | It is a published algorithm (Bühlmann 2002). Any deviation from Baker (1998) and PADI Technical Diving outputs fails the suite | None: a specification, not a choice. VPM-B, RGBM and Haldane 1908 are separate modules beside it (§5.1) |
 | §5.3 | Gas definitions and limits as tabled | Standard gas definitions; the table states the 1.4 ppO₂ limit that sets MOD | None: a specification, not a choice |
 | §7.1 | Seven surface routes; Atlas ids are the platform's stable ids | The surfaces are built on the platform's objects (brief decision, 2026-12-22). A stable id keeps a link alive after a re-ingest | The six fixed tabs of v0.2 |
@@ -1261,7 +1308,7 @@ a row, the ADR carries the record from then on.
 | §13.1 | One public `chipi/bathys` repo; deployment config in the private infrastructure repository | Operator, 2026-12-22. Bathys depends on the public platform only. The `stack/` pattern is the one the platform's own deployments use | The v0.3 layout of three private repos (web, extension, integration) |
 | §13.2 | The `ocean` extension registers through the platform's extension entry point (ADR-168) | With no extension the platform runs on its own, so Bathys changes nothing for a platform without it | Writing the ocean kinds into the platform first: slice 1 would wait on platform changes that are not accepted (advisor review of v0.3, `docs/research/2026-12-22-advisor-review-v0.3.md`; §13.4 "extension first") |
 | §13.5 | Every Observation and Event has at least one evidence record; a record without evidence is not shown | A number must trace to its source (BA-06 §1). Measurements need a locator of dataset, version, variable, time and area, not a character range | The platform's text-span evidence only (grounding by character range): it does not fit a measured value (refocus brief §3) |
-| §14.3 | Raw files are immutable and checksummed; Postgres is the source of truth for entities, events, evidence and region series | Everything can be rebuilt from the raw files (OceanCanvas ADR-004). Postgres is the platform's source of truth (ADR-169) | OceanCanvas's "no database" decision (its ADR-005), replaced for Bathys. A graph database (§1.2). ClickHouse or a lake query engine, only if region queries outgrow Postgres (OQ-08) |
+| §14.3 | Raw files are immutable and checksummed; Postgres is the source of truth for entities, events, evidence and region series | Everything can be rebuilt from the raw files (OceanCanvas ADR-004). Postgres is the platform's source of truth (ADR-169) | OceanCanvas's "no database" decision (its ADR-005), replaced for Bathys. A graph database (§1.2). ClickHouse or a lake query engine, considered only when a benchmark shows region reads over the RFC targets at real volume (owner, 2026-12-23, OQ-08) |
 | §16.1 | The web app and open-data callers read through the platform's public, read-only plane | ADR-116 splits `public-api` (reads; no Docker socket, no provider keys) from `control-api`; Bathys uses `public-api` for reads only | The platform's proposed graph API (ADR-183): no dependency until it is accepted |
 
 **Set back to 🔶 PROPOSED on 2026-12-23** because the document gave no
@@ -1271,11 +1318,11 @@ an ADR) before it is locked again:
 | Section | Was locked | Missing |
 |---------|-----------|---------|
 | §2.3 Build and tooling | ESLint, Prettier, Vitest, Playwright, svelte-check | Alternatives. The pins are Orrery's. The rule that decompression modules have unit tests against published profiles stands as a constraint (§5.2) |
-| §4.3 Image pipeline | Build-time image pipeline "as in Orrery" | Alternatives |
+| §4.3 Image pipeline | Build-time image pipeline "as in Orrery", Cloudflare as the image CDN (owner, 2026-12-23, OQ-45) | Alternatives. The owner's answer names none |
 | §6.1 table | Surface-to-register mapping for Globe, Science and Lab | Reason; the register system itself is 🔶 PROPOSED (§6.1) |
 | §7.3 Performance strategy | The mitigation table | Alternatives; the table already carries a 🔶 PROPOSED row |
-| §10.1 Browser support | The version floors | Both: the floors are unchecked against Cesium's ES2022 build (OQ-35) |
-| §10.3 Project license | MIT for code | Rationale and alternatives. The `LICENSE` file exists; only the recorded reason is missing |
+| §10.1 Browser support | The version floors | The exact numbers. The direction is decided (owner, 2026-12-23, OQ-35): raise the floors to about the last three years of browsers and give older ones the static fallback, with no transpiling. The numbers are checked against Cesium's build |
+| §10.3 Project license | MIT for code; CC BY 4.0 for Bathys's own content (owner, 2026-12-23, OQ-19) | Rationale and alternatives for MIT. The `LICENSE` file and `CONTENT-LICENSE.md` exist; the recorded reason for the code licence and the content-licence alternatives are missing |
 | §12.2 i18n framework | Paraglide-js | Alternatives |
 | §12.3 Translation file structure | The `messages/` layout | Alternatives |
 | §12.5 Scientific content translation | What is and is not translated | Rationale and alternatives |
@@ -1284,8 +1331,9 @@ an ADR) before it is locked again:
 
 ## 21. Open Questions for Phase 2
 
-Open as of 2026-12-23. Nothing here is locked. This is the one list of
-open questions for the whole package (BA-00 to BA-06); other
+Status as of 2026-12-23, after the owner's walk-through of the list
+(BA-00 §4). Nothing in §21.1 to §21.3 is locked. This is the one list
+of open questions for the whole package (BA-00 to BA-06); other
 documents point here. Each question carries its context, its decider
 and its kind:
 
@@ -1298,87 +1346,96 @@ and its kind:
 - **Prototype/measure:** a build or a measurement answers it. An ADR
   records the result.
 
+Every question still open in §21.1 and §21.3 has a "Closes at" entry:
+the RFC, slice or test that settles it. The RFC numbers are those of
+`docs/adr/BA_TA.md` §map. The slices are slice 1 (the data path) and
+slice 2 (the 3D explorer with Copernicus water). A closing point
+marked "mock-up" is the clickable mock-up in `web/mockup/`.
+
 ### 21.1 Likely RFC
 
-| ID | Question and context | Decider | Raised in |
-|----|---------------------|---------|-----------|
-| OQ-07 | Orchestration. Ingestion jobs run on the platform scheduler as extension job kinds, with no Prefect (§14.2, proposed; set back to proposed by the operator 2026-12-22). Prototype 02 found two gaps: the cron scheduler starts only with the jobs API flag that a public deployment forces off, and a job runner gets no run record. Open: the process shape (a separate worker, or a platform change) and the run record | An RFC, then the first `ocean` extension ADR | §14.2, BA-03 §10 |
-| OQ-14 | How species, vessels, habitats and expeditions map onto platform kinds: subtypes of `Topic`, or new kinds (§13.4) | The content-model RFC and the platform ADR for Observation and Place (after OQ-49) | §13.4 |
-| OQ-16 | MCP, deferred to the end (operator, 2026-12-22). MCP waits until the platform's MCP server and tools move to the public platform. Open: whether Bathys registers its tools through the registration seam proposed for extensions (§16.2) | Operator, after the platform RFC | §16.2 |
-| OQ-17 | Deferred with OQ-16: who may call MCP, and whether anonymous access is allowed for an open-data audience. The platform's server auth would get a verifier hook (§16.2) | Operator, with the MCP design | §16.2, BA-02 §10 |
-| OQ-20 | The format and cadence of dataset releases (§16.3) | An RFC, after the first source with `redistribution: yes` exists | §16.3, BA-03 §9 |
-| OQ-39 | An OpenAPI contract and pagination for the read routes (§16.1) | The slice-1 API RFC and ADR | §16.1 |
-| OQ-40 | Uncertainty: whether OISST's `err` variable and GHRSST's uncertainty fields are stored and shown, and how (BA-05 §8) | An RFC, then the observation ADR | BA-03 §1 |
-| OQ-43 | A relationship vocabulary for the Atlas "related objects" and the knowledge graph: which relations exist, and their names and directions | The content-model RFC | BA-02 §6 |
-| OQ-46 | The species long tail. BA-03 plans about 2,000 pre-built species cards and the rest fetched on demand by an extension route that queries OBIS and caches the result. Open: whether that route is the design, and how such items are stored and what evidence they carry | The content-model RFC | BA-03 §10, BA-02 §11 |
-| OQ-48 | Whether an Observation's evidence (dataset, variable, time, area) carries the licence of its source | The platform RFC on non-text content types (OQ-49) | BA-03 §10 |
-| OQ-49 | The platform RFC on non-text content types, requested 2026-12-23: ids, fields, reads and search for items with no body text, and the evidence locators of §13.5. The requirements are in `docs/wip/2026-12-23-platform-data-types-requirements.md`. The extension tables are the bridge until it lands | The platform maintainers, with the owner. The RFC lives in the platform repo | §13.4, §19A, BA-06 §11 |
-| OQ-50 | Where event verification status and correction history live: extension tables, or a platform change (BA-06 §3.11) | The first `ocean` extension ADR, with OQ-49 | BA-06 §11 |
+| ID | Question and context | Decider | Closes at | Raised in |
+|----|---------------------|---------|-----------|-----------|
+| OQ-07 | Orchestration. Ingestion jobs run on the platform scheduler as extension job kinds, with no Prefect (§14.2, proposed; set back to proposed by the operator 2026-12-22). Prototype 02 found two gaps: the cron scheduler starts only with the jobs API flag that a public deployment forces off, and a job runner gets no run record. Open: the process shape (a separate worker, or a platform change) and the run record | An RFC, then the first `ocean` extension ADR | RFC-001 | §14.2, BA-03 §10 |
+| OQ-14 | How species, vessels, habitats and expeditions map onto platform kinds: subtypes of `Topic`, or new kinds (§13.4) | The content-model RFC and the platform ADR for Observation and Place (after OQ-49) | RFC-004, with the platform RFC (OQ-49) | §13.4 |
+| OQ-16 | MCP, deferred to the end (operator, 2026-12-22). MCP waits until the platform's MCP server and tools move to the public platform. Open: whether Bathys registers its tools through the registration seam proposed for extensions (§16.2) | Operator, after the platform RFC | RFC-006 | §16.2 |
+| OQ-17 | Deferred with OQ-16: who may call MCP, and whether anonymous access is allowed for an open-data audience. The platform's server auth would get a verifier hook (§16.2) | Operator, with the MCP design | RFC-006 | §16.2, BA-02 §10 |
+| OQ-20 | The format and cadence of dataset releases (§16.3) | An RFC, after the first source with `redistribution: yes` exists | RFC-005 | §16.3, BA-03 §9 |
+| OQ-39 | An OpenAPI contract and pagination for the read routes (§16.1) | The slice-1 API RFC and ADR | RFC-002 | §16.1 |
+| OQ-40 | Uncertainty: whether OISST's `err` variable and GHRSST's uncertainty fields are stored and shown, and how (BA-05 §8) | An RFC, then the observation ADR | RFC-003 | BA-03 §1 |
+| OQ-43 | A relationship vocabulary for the Atlas "related objects" and the knowledge graph: which relations exist, and their names and directions | The content-model RFC | RFC-004 | BA-02 §6 |
+| OQ-46 | The species long tail. BA-03 plans about 2,000 pre-built species cards and the rest fetched on demand by an extension route that queries OBIS and caches the result. Open: whether that route is the design, and how such items are stored and what evidence they carry | The content-model RFC | RFC-004 | BA-03 §10, BA-02 §11 |
+| OQ-48 | Whether an Observation's evidence (dataset, variable, time, area) carries the licence of its source | The platform RFC on non-text content types (OQ-49) | The platform RFC on non-text content types (external) | BA-03 §10 |
+| OQ-49 | The platform RFC on non-text content types, requested 2026-12-23: ids, fields, reads and search for items with no body text, and the evidence locators of §13.5. The requirements are in `docs/wip/2026-12-23-platform-data-types-requirements.md`. The extension tables are the bridge until it lands | The platform maintainers, with the owner. The RFC lives in the platform repo | The platform RFC on non-text content types (external) | §13.4, §19A, BA-06 §11 |
+| OQ-50 | Where event verification status and correction history live: extension tables, or a platform change (BA-06 §3.11) | The first `ocean` extension ADR, with OQ-49 | RFC-004, with the platform RFC (OQ-49) | BA-06 §11 |
 
 ### 21.2 Owner decision
 
-| ID | Question and context | Decider | Raised in |
-|----|---------------------|---------|-----------|
-| OQ-03 | Cousteau Society image licensing, and the film stills of *The Silent World* (Les Requins Associés) and *World Without Sun*, which have separate rights. The highest content risk (BA-06 §5). Ship with the public-domain fallback, and send the formal request once the project can be shown | Owner, before the Cousteau collection is assembled | BA-06 §5, BA-03 §6.2 |
-| OQ-09 | Which storm-track feed fills the MVP slot (§14.1). The incident half of this question was removed in v0.4; see OQ-27 | Owner, after the BA-03 source review, rights read first | §14.1, BA-03 §0.3 |
-| OQ-10 | Closed for slice 1: OISST's `anom` against the 1971–2000 OI.v2 climatology (ERDDAP metadata read 2026-12-22). Open for later sources: whether another baseline (WOA23, HadSST4, ESA CCI, or 1991–2020) is offered alongside, always named | Owner, in a later observation ADR | BA-03 §10 |
-| OQ-13 | Whether the Lab's decompression work waits for the validation of Abyss's engine (§5) | Operator, after the validation status is known | §5, BA-03 §10 |
-| OQ-15 | Deferred (operator, 2026-12-22): who may call the API. Whether the open read plane treats anonymous callers as rate-limited or requires a session. The platform's ADR-116 lists this as an open sub-decision per read surface (§16.1). The open-data audience needs anonymous reads for at least the documented endpoints | Operator, later | §16.1, BA-02 §10 |
-| OQ-18 | Whether the web app may use sessionStorage or cookies, given Orrery's rule of no localStorage or sessionStorage (Orrery ADR-055); v0.2 cached API responses in sessionStorage | Owner, from the BA-01 audience and privacy position | §4.1 |
-| OQ-19 | The code has been public since 2026-12-22; the research notes were scrubbed of private repo internals (done). To do: write `CONTENT-LICENSE.md` (§10.3) | Operator | §10.3 |
-| OQ-22 | Which featured sites get high-resolution terrain, and from which surveys | Owner | §19.5 |
-| OQ-24 | The budget for commissioned or hand-built 3D models | Owner | §19.5 |
-| OQ-27 | Incidents (spills, pollution, closures) from an ocean-specific structured source. No source is chosen and none is planned (scope note, 2026-12-22) | Operator, later | BA-00 §1, BA-02 §4 |
-| OQ-38 | A Darwin Core mapping for OBIS and GBIF occurrences, so species records use a standard vocabulary | Owner, in the first species or occurrence source ADR | BA-03 §10 |
-| OQ-41 | A community layer (SDKs, notebooks, contributions, moderation): in or out of scope. Today only the "Spot an error?" route exists | Operator, later | BA-05 §8 |
-| OQ-42 | Backup and restore testing for the stack. The procedure lives in the private infrastructure repository; this repo keeps only a pointer and the test result | Operator, when a deployment exists | §8 |
-| OQ-45 | The image CDN. Cloudflare is the working assumption; the pipeline is required, with the same approach as Orrery (§4.3) | Owner, before the image pipeline is built | BA-03 §10 |
-| OQ-47 | Rights verification: every redistribution field marked "to verify" needs the provider's terms read. This covers the MVP sources (temperature anomaly product, storm-track feed, region geometry) and the six structured sources of v0.4 (BA-03 §2.1, §3.3, §3.4, §4.4). High priority | Owner, before the first dataset release | BA-03 §10, BA-06 §11 |
-| OQ-51 | Whether `datasets.json` is exported from the platform (proposed) or kept hand-curated | Owner, before the Data surface is built | BA-06 §2 |
-| OQ-52 | The terms of the JAMSTEC image library and the IFREMER media library | Owner, before vessel and Ifremer expedition imagery enters the Atlas | BA-06 §11 |
-| OQ-53 | The constraint that CC-BY-SA photography is shown without modification, set against colour grading to the depth register (BA-05 §7) | Owner, before the image pipeline runs | BA-06 §11 |
-| OQ-54 | The owner photography watermark design and the website URL it links to | Owner, before the image pipeline is built | BA-06 §11 |
-| OQ-55 | The chlorophyll layer source: Copernicus Marine biogeochemistry, as in prototype 01, or NASA Ocean Colour (§3.1; BA-03 §1.2, §1.4). After the MVP sources | Owner | §3.1 |
-| OQ-56 | The test devices for the first pass: which older iPhone and which Android handset (§10.2). No Android handset is at hand; the throttled desktop Chrome profile stands in until one is | Owner | §10.2 |
-| OQ-61 | Sentinel-2 cloudless land imagery by EOX: the prototype keeps the fetched tiles; before production use, ask EOX about bulk fetching for self-hosting, or buy the regional product (BA-03 §1.13) | Owner, before any production use | BA-03 §1.13 |
-| OQ-62 | Sea ice and sea level on the Globe. BA-02 §3 says the time scrubber moves sea ice, and BA-03 lists the NSIDC Sea Ice Index (§1.9) for the Globe, Pulse and Science, but the single list of fourteen layers (§3.1) has no sea-ice layer and no sea-level layer. Open: whether either becomes a Globe layer or stays a Pulse and Science chart and texture. Found by the Phase 1 audit | Owner | BA-00 §4 audit |
+Four questions stay open. The owner decided the others on 2026-12-23;
+they are in §21.4.
+
+| ID | Question and context | Decider | Status | Raised in |
+|----|---------------------|---------|--------|-----------|
+| OQ-15 | Who may call the API. Whether the open read plane treats anonymous callers as rate-limited or requires a session. The platform's ADR-116 lists this as an open sub-decision per read surface (§16.1). The open-data audience needs anonymous reads for at least the documented endpoints | Owner | Deferred (owner, 2026-12-23): decided when the API exists | §16.1, BA-02 §10 |
+| OQ-47 | Rights verification: every redistribution field marked "to verify" needs the provider's terms read. This covers the MVP sources (temperature anomaly product, storm-track feed, region geometry) and the six structured sources of v0.4 (BA-03 §2.1, §3.3, §3.4, §4.4). High priority | Owner | Rights check in progress, 2026-12-23: all sources at once. Non-commercial or unclear terms are flagged to the owner. Results land in `docs/research/2026-12-23-rights-check.md` | BA-03 §10, BA-06 §11 |
+| OQ-52 | The terms of the JAMSTEC image library and the IFREMER media library. Only images whose terms allow it are used, each credited | Owner | Rights check in progress, 2026-12-23: part of the same check. Results land in `docs/research/2026-12-23-rights-check.md` | BA-06 §11 |
+| OQ-61 | Sentinel-2 cloudless land imagery by EOX: the prototype keeps the fetched tiles. Two options: ask EOX about bulk fetching for self-hosting, or process Copernicus Sentinel-2 ourselves or buy the regional product (BA-03 §1.13) | Owner | Main open item (owner, 2026-12-23): both options are revisited before production | BA-03 §1.13 |
 
 ### 21.3 Prototype/measure
 
-| ID | Question and context | Decider | Raised in |
-|----|---------------------|---------|-----------|
-| OQ-01 | CMEMS format (revised). The platform job fetches the current field and renders it to a texture or vector tiles for the particle system; the browser does not read CMEMS. Copernicus Marine is the slice-2 source (D2) | A prototype in slice 2 | §3.3, §14.1 |
-| OQ-04 | Science Lens implementation (revised). In the SvelteKit stack the Lens is global state on `<html>` (Orrery ADR-055); each surface reads it and renders its own annotations | The mock-up | BA-05 §8 |
-| OQ-05 | WDPA polygon simplification tolerance: a pipeline tuning parameter, calibrated visually (§3.5) | The prototype phase | §3.5 |
-| OQ-08 | Region time series in Postgres, or ClickHouse or a lake query engine later (§13.4) | A benchmark against the trigger set, in the same ADR | §13.4 |
-| OQ-21 | Meshopt or Draco for geometry compression: decode cost on the target phones (§19.1) | A prototype on the §10.2 devices | §19.1 |
-| OQ-23 | Whether Gaussian splats are rendered in the browser, or reconstructions are delivered as meshes only | A prototype | §19.3 |
-| OQ-26 | Storage for OISST is calculated (§14.3.1): about 35–50 GB for the full record, about 1 GB a year; slice 1 backfills 365 days. Open: the other sources' rows. No target server yet: the environment is sized after the solution and requirements exist (operator, 2026-12-22) | Each source's slice; sizing after the requirements | §14.3 |
-| OQ-28 | Expeditions: which of NOAA Ocean Exploration, Schmidt Ocean Institute and Ocean Exploration Trust publish dive logs and highlights in a machine-readable form, and their access, licence and redistribution terms | The BA-03 source review, rights read first | §14.1 |
-| OQ-29 | New species from WoRMS: how "described this month" is listed (a date field or a feed), and the access and licence terms | The BA-03 source review | §14.1 |
-| OQ-30 | IUCN Red List changes: how a status change is detected between assessments, and the token, licence and redistribution terms | The BA-03 source review | §14.1 |
-| OQ-31 | WDPA changes: how new or changed protected areas are detected between releases, and the licence and redistribution terms. A monthly bulk download is preferred over the API (BA-03 §10); see also OQ-05 | The BA-03 source review | §14.1 |
-| OQ-32 | Research vessel positions: which feed, its licence, its update cadence, and whether positions may be redistributed | The BA-03 source review | §14.1, §3.1 |
-| OQ-33 | Terrain tile format and pipeline. Prototype 01 used Terrarium 65x65 heightmap PNGs through `CustomHeightmapTerrainProvider`. V1 candidates: quantized-mesh (needs a tiler, a new dependency to approve) or in-browser meshing (cesium-martini). The engine is chosen (ADR-001); the format is not | A V1 spike | §19A, ADR-001 |
-| OQ-34 | 2D analytical maps: CesiumJS 2D or Columbus mode, MapLibre GL JS with deck.gl, or none in V1 (§3.4) | The mock-up | §3.4 |
-| OQ-35 | Whether Safari 15 and Chrome 88 (the §10.1 floors) parse Cesium 1.148's ES2022 build. Either transpile the build, or raise the floor after checking which browsers fail | A browser check in the V1 spike | §10.1 |
-| OQ-36 | Area-weighted region means: weight each cell by the cosine of its latitude and leave out land and invalid pixels. Prototype 02 used a plain mean, which over-weights the poles | The slice-1 regions ADR, after measuring the difference | slice-1 brief §4 |
-| OQ-37 | A rebuild-from-raw recovery test as a slice-1 acceptance check: delete the derived tables and textures, rebuild from the stored raw files, compare checksums and values | The slice-1 brief (§6) and the raw-store ADR | slice-1 brief §6 |
-| OQ-44 | Copernicus water column: what to keep. The daily 3D field (50 levels, 1/12°) is fetched as cuts by a platform job. Open: which depths, areas and days are stored, which are rendered to tiles, and what a forecast frame looks like. The licence was read 2026-12-22 and allows this, with credit | Prototype 01 measurements, then a slice-2 ADR | BA-03 §10 |
-| OQ-57 | Whether a GPU path for the current particles is needed on low-end phones; prototype 01 built them on the CPU (§3.3) | A phone test on the gating device | §3.3, §7.3 |
-| OQ-58 | Mock-up decisions: the atmosphere shader and the depth-gradient material (§3.1), and the Globe HUD list (zoom buttons, reset, compass, relief factor, depth scale; BA-05 §6.2) | The mock-up | §3.1, BA-05 §6.2 |
-| OQ-59 | Phone behaviour of the explorer: pinching through to under water by hand, and how measured versus estimated seafloor reads on a phone. The bake-off gate has not run on a phone | A device test | BA-05 §5.3, §6.2 |
-| OQ-60 | The contrast audit of every depth register (mesopelagic and bathypelagic are the highest risk; Cousteau red on navy for small text) and the colour-vision tests (BA-05 §10.1, §10.5) | After the tokens exist | BA-05 §10 |
+| ID | Question and context | Decider | Closes at | Raised in |
+|----|---------------------|---------|-----------|-----------|
+| OQ-01 | CMEMS format (revised). The platform job fetches the current field and renders it to a texture or vector tiles for the particle system; the browser does not read CMEMS. Copernicus Marine is the slice-2 source (D2) | A prototype in slice 2 | Slice 2 | §3.3, §14.1 |
+| OQ-04 | Science Lens implementation (revised). In the SvelteKit stack the Lens is global state on `<html>` (Orrery ADR-055); each surface reads it and renders its own annotations | The mock-up | The mock-up | BA-05 §8 |
+| OQ-05 | WDPA polygon simplification tolerance: a pipeline tuning parameter, calibrated visually (§3.5) | The prototype phase | The source review at the protected-area slice (with OQ-31) | §3.5 |
+| OQ-21 | Meshopt or Draco for geometry compression: decode cost on the target phones (§19.1) | A prototype on the §10.2 devices | The V1 terrain spike | §19.1 |
+| OQ-23 | Whether Gaussian splats are rendered in the browser, or reconstructions are delivered as meshes only | A prototype | The V1 terrain spike | §19.3 |
+| OQ-26 | Storage for OISST is calculated (§14.3.1): about 35–50 GB for the full record, about 1 GB a year; slice 1 backfills 365 days. Open: the other sources' rows. No target server yet: the environment is sized after the solution and requirements exist (operator, 2026-12-22) | Each source's slice; sizing after the requirements | Slice 1 for OISST; each other source at its own slice | §14.3 |
+| OQ-28 | Expeditions: which of NOAA Ocean Exploration, Schmidt Ocean Institute and Ocean Exploration Trust publish dive logs and highlights in a machine-readable form, and their access, licence and redistribution terms | The BA-03 source review, rights read first | The source review at the expeditions slice | §14.1 |
+| OQ-29 | New species from WoRMS: how "described this month" is listed (a date field or a feed), and the access and licence terms | The BA-03 source review | The source review at the WoRMS slice | §14.1 |
+| OQ-30 | IUCN Red List changes: how a status change is detected between assessments, and the token, licence and redistribution terms | The BA-03 source review | The source review at the IUCN slice | §14.1 |
+| OQ-31 | WDPA changes: how new or changed protected areas are detected between releases, and the licence and redistribution terms. A monthly bulk download is preferred over the API (BA-03 §10); see also OQ-05 | The BA-03 source review | The source review at the protected-area slice | §14.1 |
+| OQ-32 | Research vessel positions: which feed, its licence, its update cadence, and whether positions may be redistributed | The BA-03 source review | The source review at the vessels slice | §14.1, §3.1 |
+| OQ-33 | Terrain tile format and pipeline. Prototype 01 used Terrarium 65x65 heightmap PNGs through `CustomHeightmapTerrainProvider`. V1 candidates: quantized-mesh (needs a tiler, a new dependency to approve) or in-browser meshing (cesium-martini). The engine is chosen (ADR-001); the format is not | A V1 spike | The V1 terrain spike | §19A, ADR-001 |
+| OQ-34 | 2D analytical maps: CesiumJS 2D or Columbus mode, MapLibre GL JS with deck.gl, or none in V1 (§3.4) | The mock-up | The mock-up | §3.4 |
+| OQ-44 | Copernicus water column: what to keep. The daily 3D field (50 levels, 1/12°) is fetched as cuts by a platform job. Open: which depths, areas and days are stored, which are rendered to tiles, and what a forecast frame looks like. The licence was read 2026-12-22 and allows this, with credit | Prototype 01 measurements, then a slice-2 ADR | Slice 2 | BA-03 §10 |
+| OQ-57 | Whether a GPU path for the current particles is needed on low-end phones; prototype 01 built them on the CPU (§3.3) | A phone test on the gating device | Device tests at the first app build | §3.3, §7.3 |
+| OQ-58 | Mock-up decisions: the atmosphere shader and the depth-gradient material (§3.1), and the Globe HUD list (zoom buttons, reset, compass, relief factor, depth scale; BA-05 §6.2) | The mock-up | The mock-up | §3.1, BA-05 §6.2 |
+| OQ-59 | Phone behaviour of the explorer: pinching through to under water by hand, and how measured versus estimated seafloor reads on a phone. The bake-off gate has not run on a phone | A device test | Device tests at the first app build | BA-05 §5.3, §6.2 |
+| OQ-60 | The contrast audit of every depth register (mesopelagic and bathypelagic are the highest risk; Cousteau red on navy for small text) and the colour-vision tests (BA-05 §10.1, §10.5) | After the tokens exist | The contrast audit after the tokens exist | BA-05 §10 |
 
 ### 21.4 Closed or removed
 
 | ID | What happened |
 |----|---------------|
 | OQ-02 | Resolved: mobile-first. Mobile is the primary design and performance target; desktop is a progressive enhancement; the particle count scales to the device; touch is the primary interaction |
+| OQ-03 | Decided (owner, 2026-12-23): public-domain and openly licensed Cousteau material first; the formal request to the Cousteau Society follows once Bathys can be shown; no film stills until rights are granted. BA-06 §5 |
 | OQ-06 | Resolved: mobile-first Lab simulator. Three panels stack vertically; the preset-profile card picker is the canonical mobile interaction; the desktop free-draw canvas is an enhancement |
+| OQ-08 | Decided (owner, 2026-12-23): Postgres holds region time series until a benchmark shows reads over the RFC targets at real volume. §13.4, §14.3, §20 |
+| OQ-09 | Decided (owner, 2026-12-23): NOAA IBTrACS is the storm-track feed; its terms are read before use. BA-03 §4.1, BA-04 §14.1 |
+| OQ-10 | Decided (owner, 2026-12-23): one baseline in V1, 1971–2000 (OISST `anom`), always named; a second baseline is a later decision. §14.1, BA-03 §1.3 |
 | OQ-11 | Closed 2026-12-23: CesiumJS renders the globe and the explorer (ADR-001). MapLibre is dropped from the explorer; the 2D analytical maps are OQ-34 |
 | OQ-12 | Removed in v0.4: no news, no podcasts, no text corpus |
+| OQ-13 | Decided (owner, 2026-12-23): the Lab's decompression simulator waits for the validation of Abyss's engine; the other Lab tools ship first. §5 |
+| OQ-18 | Decided (owner, 2026-12-23, ✅ LOCKED): no browser storage at all, like Orrery. §4.1, §20 |
+| OQ-19 | Decided (owner, 2026-12-23): Bathys's own text, stories and illustrations are CC BY 4.0; code stays MIT; provider data keeps its own licences. §10.3, [`CONTENT-LICENSE.md`](https://github.com/chipi/bathys/blob/main/CONTENT-LICENSE.md) |
+| OQ-22 | Decided (owner, 2026-12-23): 20 to 40 featured places across the world's oceans get high-resolution terrain from public surveys where licences allow. The candidate list is content work still to draft. BA-02 §9, BA-03 §7.4 |
+| OQ-24 | Decided (owner, 2026-12-23): free and openly licensed 3D models and the owner's own photogrammetry only until V1 ships; a commissioned model gets a per-model quote. §19.3 |
 | OQ-25 | Closed 2026-12-22: English until stable, then the orrery's 14 locales (§12.1) |
+| OQ-27 | Decided (owner, 2026-12-23): incidents stay out of V1, because no source covers the world cleanly and regional patches would mislead on a global globe. Candidates are recorded in `docs/research/2026-12-23-ocean-incident-sources.md`; revisit if SkyTruth publishes terms. BA-03 §4.2 |
+| OQ-35 | Decided (owner, 2026-12-23): the browser floors rise to about the last three years of browsers; older browsers get the static fallback; no transpiling. The exact floors are checked against Cesium's build. §10.1 |
+| OQ-36 | Decided (owner, 2026-12-23): regional means are area-weighted by the cosine of latitude, ocean pixels only; the regions ADR records the measured difference against a plain mean. §14.3, slice-1 brief §4 |
+| OQ-37 | Decided (owner, 2026-12-23): a rebuild-from-raw test is a slice-1 acceptance check. Slice-1 brief §6 |
+| OQ-38 | Decided (owner, 2026-12-23): Darwin Core for species occurrence records, stored and exported, matching OBIS and GBIF. §4.2, BA-03 §3.1 |
+| OQ-41 | Decided (owner, 2026-12-23): no community layer in V1, only "Spot an error?"; example notebooks on the open API and datasets may follow after V1; no user-contributed content. §1.2, §20 |
+| OQ-42 | Decided (owner, 2026-12-23): backup and restore testing is defined in the private infrastructure repository at the first deployment; this repo records only that a restore test passed, and when. §8 |
+| OQ-45 | Decided (owner, 2026-12-23): Cloudflare is the image CDN, as for Orrery, serving sized WebP and AVIF from the image pipeline. §4.3 |
+| OQ-51 | Decided (owner, 2026-12-23): `datasets.json` is generated from the platform's dataset records. §4.1, §9, BA-06 §2 |
+| OQ-53 | Decided (owner, 2026-12-23): CC-BY-SA photos are shown unmodified, never colour-graded; the depth tint applies only to Bathys's own and public-domain images. BA-05 §7, BA-06 §4.1 |
+| OQ-54 | Decided (owner, 2026-12-23): no watermark on the owner's photos; a credit line in the caption and the metadata; they are CC BY 4.0 with the rest of the content. §4.3, BA-05 §7, BA-06 §4.1 |
+| OQ-55 | Decided (owner, 2026-12-23): NASA ocean colour for surface chlorophyll on the Globe; Copernicus biogeochemistry for chlorophyll at depth in the explorer, labelled as a model. §3.1, BA-03 §1.2, §1.4 |
+| OQ-56 | Decided (owner, 2026-12-23): a paid device-cloud session at the first real app build covers an older iPhone and a mid-range Android; throttled desktop Chrome until then; the owner's iPhone 15 Pro is the real device. §10.2 |
+| OQ-62 | Decided (owner, 2026-12-23): sea-ice extent (NSIDC) and sea-level anomaly (Copernicus) are Globe layers with the time scrubber. §3.1, BA-02 §3 |
 
 One v0.2 item is also closed: whether the intelligence layer can stay
 private while Bathys is public. Bathys is public and depends only on
