@@ -5,7 +5,6 @@
 //   node harness/mockup_globe.cjs <app url> <out.png> <lon> <lat> <altitude m> [name:lon:lat ...]
 //   e.g. node harness/mockup_globe.cjs 'http://127.0.0.1:5173/?tier=2' globe-real.png -38 27 12000000 lucky:-32.28:37.29
 const { chromium } = require("../../../node_modules/@playwright/test");
-const sharp = null; // cropping is done in the page with a canvas, so no image library is needed here
 const fs = require("fs");
 
 const [url, out, lon, lat, alt, ...pins] = process.argv.slice(2);
@@ -40,7 +39,7 @@ const SIZE = 2048;
     return { rPx, cx: centre.x, cy: centre.y, w: canvas.clientWidth, h: canvas.clientHeight, pins: pinsOut };
   }, pins.map((s) => { const [n, lo, la] = s.split(":"); return [n, +lo, +la]; }));
 
-  // Crop a square around the disc so the disc is 88.8 % of the width, then scale to 2048.
+  // Crop a square around the disc so the disc is 88.8 % of the width (about 1,477 px at this altitude; not rescaled).
   const side = Math.round((2 * geo.rPx) / 0.888);
   const x0 = Math.round(geo.cx - side / 2), y0 = Math.round(geo.cy - side / 2);
   const shot = await p.screenshot({ clip: { x: Math.max(0, x0), y: Math.max(0, y0), width: Math.min(side, SIZE), height: Math.min(side, SIZE) } });

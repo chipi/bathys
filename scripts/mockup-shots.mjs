@@ -100,6 +100,40 @@ for (const page of pages) {
   report.pages.push(entry);
 }
 
+// The Globe page's states (zoom, Temperature, dive) are only reachable by clicking, so each round also captures them.
+const states = [
+  ["zoom1", ['.hud-ctl button[aria-label="Zoom in"]']],
+  ["zoom1-notemp", ['.hud-ctl button[aria-label="Zoom in"]', '.g-layers label:has-text("Temperature") input']],
+  ["zoom2", ['.hud-ctl button[aria-label="Zoom in"]', '.hud-ctl button[aria-label="Zoom in"]']],
+  ["under", [".hud-dive"]],
+];
+const globe = report.pages.find((p) => p.slug === "explore");
+if (globe) {
+  for (const vp of viewports) {
+    for (const [name, clicks] of states) {
+      const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: vp.deviceScaleFactor,
+        isMobile: vp.isMobile, hasTouch: vp.isMobile, reducedMotion: "reduce" });
+      const tab = await context.newPage();
+      const errs = [];
+      tab.on("pageerror", (e) => errs.push(e.message));
+      try {
+        await tab.goto(`${base}/explore.html?f=${flavor}`, { waitUntil: "networkidle", timeout: 30000 });
+        for (const c of clicks) await tab.click(c);
+        await tab.waitForTimeout(300);
+        const file = `explore-${vp.id}-${name}.png`;
+        await tab.screenshot({ path: join(out, file), animations: "disabled" });
+        globe.shots.push(file);
+      } catch (error) {
+        errs.push(error.message.split("\n")[0]);
+      }
+      errs.forEach((e) => globe.problems.push({ viewport: vp.id, kind: `state ${name}`, text: e }));
+      console.log(`${errs.length ? "FAIL" : "OK  "} explore ${vp.id} ${name}`);
+      if (errs.length) failed += 1;
+      await context.close();
+    }
+  }
+}
+
 await browser.close();
 writeFileSync(join(out, "report.json"), JSON.stringify(report, null, 2));
 const problems = report.pages.reduce((n, p) => n + p.problems.length, 0);
