@@ -30,7 +30,7 @@ schema, route or identifier.
 | **Ingest mode** | platform job / platform on demand / build-time | Who fetches it and when. Platform job: a scheduled ingestion job stores raw files and derived records. Platform on demand: an extension route fetches and caches on a reader's request (long-tail lookups). Build-time: processed once when the site is built. The browser never calls a third-party API (BA-04 §4.1). |
 | **Cadence** | daily, weekly, monthly, annual, static, event-driven, on demand, or "to verify" | How often the provider publishes or changes data. |
 | **Status** | live in OceanCanvas / specced in OceanCanvas / new | **Live in OceanCanvas**: working fetch and processing code exists in the OceanCanvas pipeline, to be copied without history into the Bathys extension. **Specced in OceanCanvas**: described in OceanCanvas OC-03 or `docs/data-sources.md`, no code yet. **New**: neither; a v0.2 Bathys source with no platform ingest yet, or a candidate from the operator's notes. |
-| **Redistribution** | yes / no / to verify | May the data appear in Bathys open data releases (BA-04 §5, decision 7). Open access to read is not permission to redistribute. |
+| **Redistribution** | yes / no / to verify | May the data appear in Bathys open data releases (BA-04 §16.3). Open access to read is not permission to redistribute. |
 | **Object types produced** | Observation, Place, Event, Entity | What the platform creates from the source. `Observation`, `Event` and emitted `Place` nodes do not exist in the platform yet; the `ocean` extension holds them in its own tables first (BA-04 §13.4) and platform ADRs follow from what ran. |
 | **Bathys surfaces** | Globe, Pulse, Stories, Atlas, Science, Lab, Data | Where the content appears (BA-02). |
 
@@ -58,7 +58,7 @@ before widening:
 ## 1. Observations (gridded and point)
 
 Observation series are stored as region aggregates and anomalies in the platform database. Full
-grids stay as raw files with checksums (BA-04 §5, decision 3). Sources with a v0.2 entry keep their
+grids stay as raw files with checksums (BA-04 §14.3). Sources with a v0.2 entry keep their
 v0.2 fields; added fields follow §0.1.
 
 ### 1.1 GEBCO
@@ -660,7 +660,7 @@ third-party facts are cited and facts themselves are not copyrightable.
 The three flags renamed from v0.2: `links_to_tab3` is now `in_cousteau_collection` and
 `links_to_dive_lab` is now `links_to_lab`. Nothing else in the schemas changed.
 
-#### Mission entry schema
+#### Expedition entry schema (the `mission` records)
 
 ```json
 {
@@ -1004,26 +1004,26 @@ these are: GEBCO (§1.1), Copernicus Marine (§1.2), NOAA Coral Reef Watch (§1.
 
 ## 10. Open Data Questions
 
-From v0.2, updated:
+Every open question of this catalog is listed in BA-04 §21 with its
+context and decider. One line each, with where it lives:
 
-1. **Copernicus water column: what to keep.** The daily 3D field (50 levels, 1/12°) is fetched as cuts by a platform job. Open: which depths, areas and days are stored, which are rendered to tiles, and what a forecast frame looks like. Prototype 01 measures it (`docs/wip/2026-12-22-prototype-plan.md`). The licence was read 2026-12-22 and allows this, with credit (§1.2).
-2. **GEBCO refresh and terrain tiles.** Annual release. The engine is CesiumJS (ADR-001). Open: the tile format. Prototype 01 used Terrarium 65x65 heightmap PNGs through `CustomHeightmapTerrainProvider`; the V1 candidates are quantized-mesh (needs a tiler, a new dependency to approve) or in-browser meshing (cesium-martini), decided by a V1 spike (BA-04 OQ-33).
-3. **WDPA bulk vs API.** Monthly bulk download preferred, now loaded by a platform job instead of at build time.
-4. **Image CDN.** Cloudflare. Pipeline required, same approach as orrery.
-5. **Cousteau Society licensing.** Must resolve before the Cousteau collection is assembled.
-6. **Species database size.** Pre-build ~2,000 featured species; the long tail is fetched on demand by an extension route that queries OBIS and caches the result.
-
-From the refocus brief §10 (data questions):
-
-1. **Orchestration.** Prefect inside the extension, or the platform scheduler. Proposed: the platform scheduler, no Prefect (BA-04 §14.2; set back to proposed by the operator 2026-12-22). The first extension ADR decides.
-2. **Where region time series live.** Postgres, or ClickHouse later; the trigger is a benchmark.
-3. **MVP storm-track feed.** Which authoritative structured track feed fills the empty slot in §0.3.
-4. **Named climatology for anomalies.** Closed for slice 1: OISST's own `anom`, against the 1971–2000 OI.v2 climatology (read in the ERDDAP dataset metadata, 2026-12-22). Open for later: whether another baseline (WOA23, HadSST4, ESA CCI; or 1991–2020) is offered alongside, always named.
-5. **Incidents.** Removed in v0.4. They return only from an ocean-specific structured source, if one is found and chosen. None is chosen.
-6. **Rights verification.** Every redistribution field marked "to verify", including the six new sources of v0.4 (§2.1, §3.3, §3.4, §4.4), needs the provider's terms read before any open data release. Open question for the platform: whether an Observation's evidence (dataset, variable, time, area) carries the licence.
-7. **Platform changes.** The `Observation` node, emitted `Place` nodes and dataset-pointing evidence do not exist in the platform. They are not a dependency: the `ocean` extension owns them first (BA-04 §13.4). A platform RFC on non-text content types (requested 2026-12-23) comes next, then the ocean-neutral ADRs.
-8. **Decompression engine.** Whether the Lab's decompression work waits for the abyss engine's validation (§8).
-9. **Added 2026-12-23, tracked in BA-04 §11.1:** area-weighted region means (OQ-36), a Darwin Core mapping for OBIS and GBIF occurrences (OQ-38) and uncertainty fields for OISST and GHRSST (OQ-40). Structured records from the expedition, WoRMS, Red List and WDPA sources carry short searchable text only, with no platform text stages (owner decision D1, 2026-12-23).
+- Copernicus water column, what to keep: OQ-44.
+- GEBCO refresh and terrain tile format: OQ-33.
+- WDPA bulk download or API (a monthly bulk download is preferred), and how changes are detected: OQ-31.
+- Image CDN: OQ-45.
+- Cousteau Society licensing: OQ-03.
+- Species database size and the on-demand long tail: OQ-46.
+- Orchestration, Prefect or the platform scheduler: OQ-07.
+- Where region time series live: OQ-08.
+- The MVP storm-track feed: OQ-09.
+- The named climatology for anomalies (closed for slice 1): OQ-10.
+- Incidents (removed in v0.4): OQ-27.
+- Rights verification for every source marked "to verify", and whether an Observation's evidence carries the licence: OQ-47, OQ-48.
+- Platform changes for non-text content types: OQ-49.
+- Whether the Lab waits for the abyss engine's validation: OQ-13.
+- Area-weighted region means, a Darwin Core mapping and uncertainty fields: OQ-36, OQ-38, OQ-40.
+- Source reviews for expeditions, new species, Red List changes, protected-area changes and vessel positions: OQ-28 to OQ-32.
+- Structured records from the expedition, WoRMS, Red List and WDPA sources carry short searchable text only, with no platform text stages (owner decision D1, 2026-12-23).
 
 ---
 

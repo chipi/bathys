@@ -120,7 +120,7 @@ decided; the licences are in order; and nothing is left running.
 | M4 | Data upgrade frozen | OSM coast, EMODnet seabed and Sentinel-2 land committed as scripts; sizes and before/after recorded; no new regions |
 | M5 | Licences and credits | All on screen and in the README: GEBCO, NASA, Copernicus (both DOIs), © OpenStreetMap contributors (ODbL), EMODnet (CC BY 4.0, DOI), Sentinel-2 cloudless 2016 by EOX (CC BY 4.0); the CesiumJS licence notice. The ODbL reading and EOX's bulk-download terms are checked against the source pages |
 | M6 | Verdicts written | README verdict section; plan §3.1 outcome; ADR-001 follow-ups |
-| M7 | Servers and Tailscale links closed | Dev and preview servers stopped; serve entries 8446 to 8448 off |
+| M7 | Test servers closed | Dev and preview servers stopped; temporary test links removed |
 | M8 | Doc sweep (§4) and one PR | Done |
 
 Should, if M1 shows a need or there is half a day: quality tiers with a

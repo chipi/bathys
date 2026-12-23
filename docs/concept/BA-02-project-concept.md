@@ -15,7 +15,7 @@
 > v0.3: refocused on the ocean intelligence platform. The six
 > fixed tabs become seven surfaces (Globe, Pulse, Stories, Atlas,
 > Science, Lab, Data) built on the platform's objects. Pulse, data
-> stories, entity pages with timelines and evidence, the evidence
+> stories, Atlas pages with timelines and evidence, the evidence
 > drawer, search, the Globe time scrubber and open data are new. All
 > v0.2 editorial content is kept and re-homed: Cousteau and the four
 > habitat sections become story collections, their objects and the
@@ -47,7 +47,7 @@ source. It joins two things:
    terrain from bathymetry and temperature and currents at every
    depth; later, detailed models of chosen sites, wrecks, vessels and
    animals; guided
-   tours, timelines, story arcs, entity pages, a scientifically
+   tours, timelines, story arcs, Atlas pages, a scientifically
    rigorous decompression simulator, a marine science center and a
    species library. It tells stories with the platform's data instead
    of with hand-maintained content alone.
@@ -94,7 +94,7 @@ events and stories.
 
 | Surface | Route | Core idea |
 |---------|-------|-----------|
-| **Globe** | `/` | The entry point. Real bathymetry, layers fed by the platform, a time scrubber from 1981 to today. Every feature opens its entity page. |
+| **Globe** | `/` | The entry point. Real bathymetry, layers fed by the platform, a time scrubber from 1981 to today. Every feature opens its Atlas page. |
 | **Pulse** | `/pulse` | The ocean today and this year: anomalies, heatwaves, bleaching alerts, storms, each with its evidence, plus a "this month in the ocean" strip. |
 | **Stories** | `/stories` | Narratives built on data and curated content: guided and audio tours, expedition arcs, timelines, essays, data stories. |
 | **Atlas** | `/atlas/{kind}/{id}` | One page per object: places, species, vessels, habitats, fleets, expeditions, people, institutions, events. Timeline, evidence, related objects, data panels. |
@@ -219,7 +219,7 @@ observation behind a heatwave or alert (dataset, product version,
 variable, time, area), or the feed record behind a storm or a strip
 item.
 
-**Verification states.** Every event carries one of three badges
+**Verification status.** Every event carries one of three badges
 (operator, 2026-12-22; BA-06 §3.11):
 
 | Badge | Meaning |
@@ -560,7 +560,7 @@ to play it. The same expedition dots appear on the Globe scrubber.
 Featured expedition arcs: bathysphere dives (1930–34), Calypso
 expeditions, Project Tektite, Titanic discovery, DEEPSEA CHALLENGER,
 Five Deeps, Pristine Seas missions, current Schmidt and OceanX
-expeditions. Each is a mission card in the Atlas; the featured ones
+expeditions. Each is an expedition card in the Atlas; the featured ones
 also get a story arc with phases.
 
 ---
@@ -573,7 +573,7 @@ One page per object, at `/atlas/{kind}/{id}`. The kinds: **places**
 and **events**. The Globe, Pulse, Stories and search all open Atlas
 pages; the Atlas is where an object's facts live once.
 
-### Anatomy of an entity page
+### Anatomy of an Atlas page
 
 Every page has the same bones, so a reader who has learned one has
 learned all:
@@ -595,7 +595,7 @@ learned all:
 Where a curated field and a structured source disagree, the page shows
 both with their sources.
 
-### How the six ocean sources feed entity pages
+### How the six ocean sources feed Atlas pages
 
 The six structured sources (BA-03 holds access and terms) keep the
 Atlas current:
@@ -617,7 +617,7 @@ panels; it does not overwrite a card.
 
 ### Expeditions (missions and expeditions)
 
-Each entry is a structured mission card answering:
+Each entry is a structured expedition card answering:
 
 - *The question* — what scientific or exploratory question motivated this mission
 - *Who* — lead researchers, institution, vessels deployed
@@ -845,7 +845,7 @@ The platform's data, open. The page lists:
 **Evidence drawer** — every claim in Bathys opens it. For a claim from
 data: dataset, product version, variable, time and area. For curated
 content and stories: the cited source. For an event: its source and
-its verification state (section 4). Bathys
+its verification status (section 4). Bathys
 makes no machine-made claims, so there is no machine-generated label.
 
 **Science Lens** — a toggleable overlay. Each surface renders its own

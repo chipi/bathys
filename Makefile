@@ -4,14 +4,15 @@
 DOCS_VENV := .venv-docs
 MKDOCS := $(DOCS_VENV)/bin/mkdocs
 
-.PHONY: help docs-install docs-build docs-serve lint-markdown docs-check
+.PHONY: help docs-install docs-build docs-serve lint-markdown docs-checklist docs-check
 
 help:
 	@echo "make docs-install   Create $(DOCS_VENV) and install the docs toolchain"
 	@echo "make docs-build     Build the site strictly into .build/site"
 	@echo "make docs-serve     Serve the site locally with live reload"
-	@echo "make lint-markdown  Lint docs/ with .markdownlint.json"
-	@echo "make docs-check     Lint and strict build (what CI runs)"
+	@echo "make lint-markdown  Lint docs/, README.md and AGENTS.md with .markdownlint.json"
+	@echo "make docs-checklist Run scripts/docs_check.sh (gating sentences, anchors, indexes, voice)"
+	@echo "make docs-check     Lint, checklist and strict build (what CI runs)"
 
 $(MKDOCS):
 	python3 -m venv $(DOCS_VENV)
@@ -26,6 +27,9 @@ docs-serve: $(MKDOCS)
 	NO_MKDOCS_2_WARNING=1 $(MKDOCS) serve
 
 lint-markdown:
-	env -u NODE_OPTIONS markdownlint --config .markdownlint.json 'docs/**/*.md'
+	env -u NODE_OPTIONS markdownlint --config .markdownlint.json 'docs/**/*.md' README.md AGENTS.md
 
-docs-check: lint-markdown docs-build
+docs-checklist:
+	bash scripts/docs_check.sh
+
+docs-check: lint-markdown docs-checklist docs-build

@@ -50,7 +50,7 @@ whether it is preliminary or final.
 | Regions | The 5° grid first (~2,000 ocean squares (2,028 with data on 2026-12-20, sea-ice cells included; prototype 02), stable ids), then about 100 IHO sea areas from Marine Regions in the same slice once the grid works (operator, 2026-12-22). Marine Regions terms read 2026-12-22: CC-BY; credit "Marine Regions (VLIZ), CC-BY"; they ask that the boundaries not be offered for download elsewhere, so open-data releases link to Marine Regions instead of shipping the shapes; the data "has no legal value". |
 | API (the `ocean` extension) | Read routes on the platform's app plane: dataset record, a region's daily series, one day's values for all regions, evidence by id. A static route for textures. |
 | Web app (`bathys`) | SvelteKit 2 + Svelte 5 + CesiumJS (ADR-001) on Orrery's app patterns: the globe with the day's anomaly as a Cesium imagery layer; the time scrubber (365 days); one Atlas region page with a series chart; the evidence drawer; the freshness stamp with "preliminary" where it applies; the 2D fallback for no-WebGL visitors. English only. |
-| Stack (`stack/` in `bathys`) | A lock file pinning the platform commit; a compose stack for local runs; one stack test that runs the daily job against a recorded NCEI file and checks the API and the evidence chain. Deployment config goes to the private `chipi/infra` later, not in this slice. |
+| Stack (`stack/` in `bathys`) | A lock file pinning the platform commit; a compose stack for local runs; one stack test that runs the daily job against a recorded NCEI file and checks the API and the evidence chain. Deployment config goes to the private the private infrastructure repository later, not in this slice. |
 | Docs | The ADRs in §4, the repo README and AGENTS.md. |
 
 ## 3. Out of scope
@@ -136,7 +136,7 @@ ported only when needed, each with a note of where it came from.
 None to create. Everything lives in the public `chipi/bathys`:
 `ocean/` (the platform extension), `web/` (the SvelteKit app),
 `stack/` (lock file, compose, stack tests) and `docs/`. Deployment
-config lives in the private `chipi/infra`, added when there is a
+config lives in the private the private infrastructure repository, added when there is a
 deployment (scope v0.4, 2026-12-22).
 
 ## 8. Not covered

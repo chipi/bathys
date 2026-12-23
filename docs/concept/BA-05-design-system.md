@@ -12,14 +12,15 @@
 > Earlier in v0.3: surfaces restructured to Globe, Pulse, Stories,
 > Atlas, Science, Lab and Data (§6); component patterns for platform
 > data added — evidence drawer, verification badge, freshness stamp,
-> time scrubber, entity page, story player (§8); framework-neutral
+> time scrubber, Atlas page, story player (§8); framework-neutral
 > wording (the web app is SvelteKit, BA-04).
 > Visual fidelity: Drafted from textual descriptions. Prototype 01
 > (the 3D explorer) has run but is not a visual contract: its look is
 > untuned. Verification against the clickable mock-up is required before
 > this document is treated as a visual contract. The tokens wait on the
-> moodboard (§3). Token names are locked;
-> hex values are starting proposals subject to revision.
+> moodboard (§3). Token names and hex values are
+> 🔶 PROPOSED; the names carry into the UXS documents unchanged unless
+> the moodboard changes them.
 > Updated: mobile-first responsive (§9), accessibility section (§10).
 
 ---
@@ -73,8 +74,8 @@ in, with the same care as the illustrations (§8).
 
 Six depth registers, each a complete palette, applied at the
 section level. All components inherit from the active register
-via CSS custom properties. Token names are locked. Hex values
-are proposals pending prototype verification.
+via CSS custom properties. Token names and hex values are 🔶
+PROPOSED until the moodboard and the mock-up settle them.
 
 ---
 
@@ -400,7 +401,7 @@ expeditions, people, institutions, events) with filter chips
 scrubable timeline for kinds that have dates. Cards: front (image,
 name and type), back (key facts + links), as in v0.2.
 
-Entity pages follow one pattern (§8). Species pages keep the v0.2
+Atlas pages follow one pattern (§8). Species pages keep the v0.2
 expanded card content: hero image, common and scientific name,
 IUCN badge, depth range bar, all facts, taxonomy tree, OBIS
 occurrence map, literature citation, related species, dive sites,
@@ -481,7 +482,7 @@ Lens icon, link to Science. Each surface renders its own
 annotations from shared Lens state (Orrery: `ScienceLayersPanel`,
 `LensLegend`).
 
-**Entity page:** One layout for every Atlas kind: hero (image or
+**Atlas page:** One layout for every Atlas kind: hero (image or
 illustration, name, kind, key numbers), timeline of the object's
 events, evidence-backed facts, related objects, data panels (maps,
 series) where the object has observations. Orrery's `EntityHero`,

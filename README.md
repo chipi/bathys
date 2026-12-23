@@ -1,0 +1,79 @@
+# Bathys
+
+Bathys is an interactive learning laboratory for the ocean: a globe you
+can dive into, from the sunlit surface to the floor of the Challenger
+Deep, with real data, stories and an atlas of the places, species,
+vessels and expeditions that shape what we know about the sea. Think of
+an orrery for the ocean.
+
+It is built as an extension of a public data platform, so every number it
+shows traces back to its dataset, version, variable, time and area, or to
+the paper it cites. Open data is published through an API and dataset
+releases, only where a provider's terms allow it.
+
+The site is at <https://chipi.github.io/bathys/>.
+
+## Status
+
+Concept package v0.4 is written and its audit is closed. Two prototypes
+have run: a CesiumJS seafloor and water explorer (decision in
+[ADR-001](docs/adr/ADR-001-globe-engine-cesiumjs.md)) and a proof that an
+extension can fetch a day of ocean data into the platform. The product
+code (`ocean/`, `web/`, `stack/`) is not started. The definition documents
+(PRDs, RFCs, UXS) are being set up; none is written yet.
+
+## The documentation tree
+
+Everything lives under `docs/`. The concept package is the founding
+narrative; the definition documents are organised in three planes.
+
+| Folder | What it holds |
+|---|---|
+| `docs/concept/` | The concept package BA-00 to BA-06: introduction and glossary, vision, project concept (seven surfaces), data catalog, technical architecture with the open questions, design system, provenance |
+| `docs/prd/` | Product plane: the product reference `BA_PA.md` (audiences, promises, principles), the PRD template and index. One PRD per user-facing surface |
+| `docs/uxs/` | UX plane: the UX reference `BA_IA.md` (surfaces, navigation, URL structure, shell regions, shared tokens), the UXS template and index. One UXS per surface |
+| `docs/rfc/` | Tech plane, moving tier: open technical questions, the RFC template and index |
+| `docs/adr/` | Tech plane, settled tier: locked decisions, the technical reference `BA_TA.md` (components, contracts, constraints, stack, the RFC and ADR state board), the ADR template and index |
+| `docs/wip/` | Working notes: plans and briefs that are still moving |
+| `docs/research/` | The evidence behind the decisions |
+| `docs/prototypes.md` | What each prototype asked and found |
+
+`AGENTS.md` states the conventions for writing and changing these
+documents: what gets a PRD, an RFC, an ADR or a UXS, the voice, and how
+documents are kept consistent with each other.
+
+## Build the documentation
+
+The site is built with MkDocs Material. From the repository root:
+
+```bash
+make docs-install   # create .venv-docs and install the toolchain
+make docs-check     # lint Markdown, run the document checklist, build strictly
+make docs-serve     # serve the site locally with live reload
+```
+
+`make docs-check` is what CI runs on every pull request. It needs Python
+3 and `markdownlint` (`npm install -g markdownlint-cli`). The checklist
+is `scripts/docs_check.sh`; run it alone with `make docs-checklist`.
+Pushes to `main` publish the site to GitHub Pages.
+
+## Prototypes
+
+`prototypes/` holds throwaway code kept as evidence for decisions, not
+product code. Each prototype has its own README with the question, what
+was measured and the verdict.
+
+| Prototype | Question |
+|---|---|
+| `prototypes/01-explorer/` | Which engine, and can a phone show the seafloor with temperature and currents at depth? |
+| `prototypes/02-platform-data/` | Can a Bathys extension fetch one day of ocean data into the platform and serve it? |
+
+Provider data and generated tiles are never committed. Each README says
+how to fetch and build them.
+
+## Licence
+
+The code and documents in this repository are under the MIT licence; see
+`LICENSE`. Data from providers keeps its own licence and credit, recorded
+in the [data catalog](docs/concept/BA-03-data-catalog.md). No provider
+data is stored in this repository.
