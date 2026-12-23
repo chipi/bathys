@@ -219,7 +219,7 @@ function globeStates() {
   if (!wrap) return;
   const view = document.createElement("figure");
   view.className = "g-view"; view.hidden = true;
-  view.innerHTML = '<img alt=""><figcaption class="stamp"></figcaption>';
+  view.innerHTML = '<figcaption class="stamp"></figcaption>';
   stage.append(view);
   const alt = document.querySelector(".hud-alt");
   const dive = document.querySelector(".hud-dive");
@@ -237,8 +237,9 @@ function globeStates() {
     wrap.hidden = !!pic.img;
     view.hidden = !pic.img;
     if (pic.img) {
-      view.querySelector("img").src = pic.img;
-      view.querySelector("img").alt = pic.cap;
+      const img = view.querySelector("img") || view.insertBefore(document.createElement("img"), view.firstChild);   // created on first use: no empty img
+      img.src = pic.img;
+      img.alt = pic.cap;
       view.querySelector("figcaption").textContent = pic.cap + (pic.legend ? " Scale " + pic.legend + "." : "");
     }
     note.hidden = !(temp && temp.checked && !showTemp);
