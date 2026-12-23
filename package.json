@@ -1,0 +1,13 @@
+{
+  "name": "bathys",
+  "private": true,
+  "description": "Dev tooling only: Playwright for screenshots of the static mockup in web/mockup/.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "mockup-shots": "node scripts/mockup-shots.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}
