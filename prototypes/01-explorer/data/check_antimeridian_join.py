@@ -2,8 +2,7 @@
 
 At 180 degrees the last pixel column of the easternmost tile and the first column of the westernmost tile are the same points
 (edge-aligned tiles). Renders both at Taveuni's latitude at levels 11-13 and exits 1 if the two columns differ by more than LIMIT
-on average, or if the Sentinel-2 weight is below 1 at 180 degrees on Taveuni (a box edge there faded the land to the blurrier
-NASA image, the soft band). With --old it uses the box-edge handling from before the fix, to show the check fails on it.
+on average. With --old it uses the box-edge handling from before the fix, to show the check fails on it.
 
   .venv/bin/python check_antimeridian_join.py [--old]
 """
@@ -31,6 +30,7 @@ for L in (11, 12, 13):
     d = float(np.abs(east - west).mean())
     worst = max(worst, d)
     print(f"L{L} y{y}: mean |east edge - west edge| {d:.1f}")
-w180 = float(P.s2_weight(np.array([[179.999, -179.999]]), np.array([[LAT, LAT]]), 12).min())
-print(f"worst {worst:.1f} (limit {LIMIT}); Sentinel-2 weight at 180 degrees on Taveuni {w180:.2f} (need 1.00)")
-sys.exit(1 if worst > LIMIT or w180 < 0.999 else 0)
+print(f"worst {worst:.1f} (limit {LIMIT})")
+print("note: EOX has no Sentinel-2 in a 10-13 km strip at 180 degrees here, so both edges are Blue Marble; the join is checked, the land")
+print("      colour there is not Sentinel-2 (see check_gap_mask.py)")
+sys.exit(1 if worst > LIMIT else 0)

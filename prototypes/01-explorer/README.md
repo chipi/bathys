@@ -775,24 +775,43 @@ NEW=1 bash data/render_regions.sh <regions>                                     
 `--only=<regions>` is accepted by `prepare_eox.py fetch`, `prepare_q10.py luts` and `render`, and the new `prepare.py region-terrain`.
 A plain `prepare.py` (no stage) still deletes `tiles/` before rebuilding; `data/build_raw.sh` builds the raw pyramids without it.
 
-**Antimeridian.** Three faults, each with a check that fails before its fix:
+**Antimeridian.** Three faults, each with a check:
 
 | Fault | Cause | Fix | Check |
 |---|---|---|---|
-| Light line along 180 degrees at levels 7-8 (Taveuni) | `prepare_osm.geoms()` skipped OSM cells past +-180, so an edge pixel counted half its land | cells wrap, polygons shifted by 360 | `check_seam.py`: edge step +21.8 before, +5.5 after (limit 6) |
-| Soft band on land at 180 degrees, levels 9-13 | both Fiji boxes faded Sentinel-2 out at their 180 degree edge | `regions.edge_distance()` ignores box edges on +-180; `fiji_e` borrows `fiji_w`'s tone curve (`lut="fiji_w"`) | `check_antimeridian_join.py --old` fails (S2 weight 0.00 at 180), plain passes (1.00) |
-| Colour step at the 180 degree join | `s2_resampled` did not wrap its neighbour tiles; and EOX fills mosaic gaps with white JPEG (Taveuni at 180, Gulf of Suez coast), which the tone curve turned flat green | neighbours wrap; `s2_present()` gives white pixels (and 3 px of their JPEG fringe) no Sentinel-2 weight, in the render and in the curve fit | same check: join difference 23.1 before, 0.0 after (limit 4) |
+| Light line along 180 degrees at levels 7-8 (Taveuni) | `prepare_osm.geoms()` skipped OSM cells past +-180, so an edge pixel counted half its land | cells wrap, polygons shifted by 360 | `check_seam.py`: edge step +21.8 before; after, the worst row is between 3.8 and 5.8 depending on the run's other fixes (limit 6), a thin margin on one level-8 row |
+| Sentinel-2 faded out at 180 degrees (box edge) | both Fiji boxes faded Sentinel-2 out at their 180 degree edge | `regions.edge_distance()` ignores box edges on +-180; `fiji_e` borrows `fiji_w`'s tone curve (`lut="fiji_w"`) | none of its own: EOX has no Sentinel-2 in a 10-13 km strip at 180 degrees at Taveuni's latitude anyway (next row), so there the land is Blue Marble on both sides |
+| Colour step at the 180 degree join | `s2_resampled` did not wrap its neighbour tiles; EOX fills places its 2016 mosaic does not cover with pure white JPEG, which the tone curve turned flat green; one side of 180 had Sentinel-2 to the line and the other none | neighbours wrap; `gap_free()` masks bright connected areas (every channel 250 or more) of at least 1,500 pixels of which at least 75 % are exactly 255 (plus 6 px of JPEG fringe), and neighbours EOX answered "no data" for; Sentinel-2 fades to Blue Marble over 24 px before them | `check_antimeridian_join.py`: join difference 23.1 before, 0.0 after (limit 4); `check_gap_mask.py`: the white part of four gap tiles (levels 9 and 12, both sides of 180) is masked (Sentinel-2 kept 0.00 to 0.01) and two overexposed desert tiles in the Red Sea box keep all of it (1.00) |
 
-The white pixels had skewed Fiji's tone curve: its edge bias fell from +12.4 to +2.6 once they were left out. Not fixed: a faint pale
-line in the sea just north of Taveuni at 180 degrees (`screens/places-r4/fiji-close.png`), in the seabed shading or the heightmaps.
+The mask took three tries, each caught by a check or a screenshot. The first was a colour threshold (all channels 250 or more). The P1 review found it also removed real
+overexposed desert in the Red Sea box (it kept 0.57 and 0.80 of two tiles), and that the "gap on the Gulf of Suez coast" it was
+written for does not exist: desert there reaches 255 only in areas up to about 4,200 pixels, the gaps measure 40,000 to 61,000. The second
+counted only exactly-255 areas of 15,000 pixels or more, which missed the gap at level 9 (fewer, larger pixels) and where JPEG
+noise breaks the white into 250-254: Taveuni's land east of 180 came out flat grey (`screens/places-r5`). The third rule above uses
+brightness, purity and a small size, and `screens/places-r8/fiji-close.png` shows Taveuni green throughout. The
+white pixels had also skewed Fiji's tone curve: its edge bias fell from +12.4 to +2.6 once they were left out. **Cocos Island** is
+mostly gap fill in EOX (about 35 % of its land at level 12), so the island is mostly Blue Marble.
 
-**The Vis coast spots** (owner's fix D). EMODnet's 115 m land cells reach past the OSM coast; shaded as flat 0 m squares they drew a
+Not fixed: a faint pale line in the sea just north of Taveuni at 180 degrees (`screens/places-r4/fiji-close.png`). The tiles join
+there (renderer join 0.04-0.06 at levels 9-11), so the review's reading is the app: each region is its own imagery layer clipped to
+its box (`cesium/main.js`), and where `fiji_w` and `fiji_e` meet at 180 a sub-pixel gap shows the lighter global layer beneath.
+Tried and reverted: one layer for the pair with a rectangle crossing 180 (west > east); with it Cesium drew wrong imagery on
+Taveuni, so the cause of the line is still open. Faint grey tints also remain on the small islands just north of Taveuni.
+
+**The Vis coast spots** (owner's fix D). EMODnet's 115 m land cells reach past the OSM coast; shaded as flat 0 m squares they draw a
 ring of dark-and-light dimples just offshore. `prepare_q10.sea_filled()` gives those cells the depth of the nearest sea cell, for the
 sea shading only and only where EMODnet is the source; the heightmaps are not touched. On the same renderer it cuts the speckle within
-300 m of the coast by 14 % (8.81 to 7.56). `check_coast_spots.py`, which compares against the earlier tiles, reports -29 % against its
--30 % target and fails; that comparison also carries the Sentinel-2 difference, so it overstates D. Smoothing lone near-shore shoals
-as well cuts the speckle to 6.87 but also smooths real rocks: an owner's choice, not applied. The four EMODnet regions are re-rendered
-once their Sentinel-2 tiles are on this machine, so the re-render keeps the sharp land.
+300 m of the coast by 14 % (8.81 to 7.56). **D is in the code but on no tile yet:** the four EMODnet regions are re-rendered once
+their Sentinel-2 tiles are on this machine, so the re-render keeps the sharp land. D applies only where the tile pixel is finer than
+EMODnet's cell (levels 10 and up), so level 9 keeps the spots and the change shows as a pop between levels 9 and 10; GEBCO regions
+never get it, though the mechanism is the same there at 463 m. Smoothing lone near-shore shoals as well cuts the speckle to 6.87 but
+also smooths real rocks. Both are the owner's choices (plan C1, C4). `check_coast_spots.py` compares a new render with an older
+WebP tile from another renderer and fails at -29 % against its -30 % target; it is not a sound measure of D, and replacing it is a
+change to a check, left for the owner.
+
+**Stamps.** `NEW=1` rewrites the global `tiles/q10_stamp`, so a later full `prepare_q10.py render` without `--only` re-renders every
+tile older than that run. `region-terrain` uses `tiles/upg_stamp` and has no `--new`, so a terrain change inside a region needs that
+stamp touched first. The whole x = 0 and x = max columns at levels 7-8 were rewritten by `fix_antimeridian.py`.
 
 ## Known limits of the data
 
