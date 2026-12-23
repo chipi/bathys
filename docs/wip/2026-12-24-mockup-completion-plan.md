@@ -104,3 +104,8 @@ on with the parts that do not depend on it.
 ## 5. Choices for the owner
 
 Filled in during the run.
+
+| # | Choice | Options | State |
+|---|---|---|---|
+| C1 | Vis coast: smooth lone near-shore shoals as well as fix D | D only (applied); D plus smoothing single-cell shoals shallower than 40 m, which cuts the coast speckle further (6.87 against 7.56) but also smooths real rocks | Open; D only is applied |
+| C2 | Red Sea in detail | The northern box (Sinai, Hurghada, the Gulf of Aqaba), rendered; the whole sea, about ten times the Sentinel-2 tiles | Open; the northern box is rendered |

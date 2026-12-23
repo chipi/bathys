@@ -22,6 +22,7 @@ these notes hold the evidence behind them. The decision record is
 | [2026-12-23-ocean-incident-sources.md](2026-12-23-ocean-incident-sources.md) | Structured, authoritative feeds of ocean incidents (spills, pollution, closures, bloom alerts), ranked, with licences; no source covers the world cleanly | BA-03 §4.2; BA-04 §21.4 (OQ-27) |
 | [2026-12-23-rights-check.md](2026-12-23-rights-check.md) | What each provider's terms say for the sources and image libraries marked "to verify" in BA-03; flags non-commercial, share-alike and unclear terms | BA-03 §0.2 and per-source entries; BA-04 §21.2 (OQ-47, OQ-52) |
 | [2026-12-23-why-other-globes-look-better.md](2026-12-23-why-other-globes-look-better.md) | Why other globes look better than prototype 01, techniques ranked by gain over cost, and the visual experiments to run | Prototype 01 follow-up; BA-04 §3.1, §19A |
+| [2026-12-24-atlas-catalogue-registries.md](2026-12-24-atlas-catalogue-registries.md) | Public registries for research assets, missions and organizations: endpoints, measured counts, licences as read, how they link | Mockup completion plan P3; BA-02 §6 (pending the owner) |
 
 Repo analyses were made by subagents reading code and docs; none of the
 repos was built or run. Their reports are kept as written, so they
