@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Illustration: a stylised seafloor profile with shaded relief under a blue water column">
+  <defs>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fd8d0"/><stop offset="0.25" stop-color="#2f9bd0"/><stop offset="0.6" stop-color="#1f5f9f"/><stop offset="1" stop-color="#0a2347"/>
+    </linearGradient>
+    <linearGradient id="f" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b5f7a"/><stop offset="1" stop-color="#101d33"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#w)"/>
+  <path d="M0 70 Q200 55 400 70 T800 65" fill="none" stroke="#e8fbff" stroke-opacity="0.55" stroke-width="2"/>
+  <path d="M0 330 C90 320 140 380 230 372 C320 364 340 270 430 262 C520 254 560 340 650 350 C720 358 770 320 800 312 L800 450 L0 450 Z" fill="url(#f)"/>
+  <path d="M430 262 C520 254 560 340 650 350 C720 358 770 320 800 312" fill="none" stroke="#9fd0e8" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M230 372 C320 364 340 270 430 262" fill="none" stroke="#0a1426" stroke-opacity="0.55" stroke-width="3"/>
+</svg>

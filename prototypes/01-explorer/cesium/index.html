@@ -24,11 +24,16 @@
   #credit a { color: inherit; }
   #credit { font-size: 9px !important; line-height: 1.25; position: fixed; z-index: 5; right: 8px; left: 8px; bottom: 4px; text-align: right; font-size: 11px; opacity: .8; }
   #legend { position: fixed; z-index: 6; left: 8px; bottom: 100px; width: min(420px, calc(100vw - 32px)); font-size: 12px; line-height: 1.3; background: rgba(6,24,48,.9); padding: 8px 10px; border-radius: 8px; display: none; }
+  #fallback { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; text-align: center; background: #02060f; }
+  #fallback[hidden] { display: none; }
+  #fallback img { width: min(560px, 100%); border-radius: 10px; }
+  #fallback p { margin: 0; max-width: 34em; line-height: 1.4; }
   .cesium-viewer-bottom, .cesium-widget-credits { display: none !important; }
 </style>
 </head>
 <body>
 <div id="app"></div>
+<div id="fallback" hidden><img src="/fallback.svg" alt="Stylised seafloor profile under a blue water column"><p><b>Bathys needs WebGL 2 for the 3D seafloor view.</b></p><p data-why></p><p>Try a current version of Chrome, Edge, Firefox or Safari on a device with hardware graphics, or reload the page.</p></div>
 <div id="ui"></div>
 <div id="hud"></div>
 <div id="legend" onclick="this.style.display='none'">Seabed shading is stretched: the light-and-shade vertical scale is 2x in the deep sea and rises to 10x at the coast, so shallow relief looks steeper than it is. In the three detailed areas a muted seabed colour = interpolated (no sounding there, GEBCO TID 40-47), full colour = measured or other source. Land and coast: OpenStreetMap land polygons.</div>

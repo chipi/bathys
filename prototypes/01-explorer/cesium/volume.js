@@ -64,19 +64,20 @@ czm_material czm_getMaterial(czm_materialInput materialInput)
 }`;
 
 // vol: the object from volumeAtlas(); k: vertical exaggeration; tau: optical depth of a straight look down through the whole volume
-export function volumePrimitive(vol, k, tau = 2.2) {
+// steps: ray-march samples per pixel (a quality tier knob)
+export function volumePrimitive(vol, k, tau = 2.2, steps = 72) {
   const [w, s, e, n] = vol.rect.map(Cesium.Math.toRadians);
   const material = new Cesium.Material({
     translucent: true,
     fabric: {
-      type: 'BathysVolume',
+      type: `BathysVolume${steps}`,
       uniforms: {
         atlas: Cesium.Material.DefaultImageId,
         rect: new Cesium.Cartesian4(w, s, e, n),
         dims: new Cesium.Cartesian4(vol.w, vol.h, vol.cols, vol.rows),
         vp: new Cesium.Cartesian4(vol.nz, vol.dmax, k, tau),
       },
-      source: SOURCE,
+      source: SOURCE.replace('const int N = 72;', `const int N = ${Math.max(8, Math.round(steps))};`),
     },
   });
   material.uniforms.atlas = vol.canvas;  // not in the fabric: Material deep-clones its fabric, and a canvas cannot be cloned

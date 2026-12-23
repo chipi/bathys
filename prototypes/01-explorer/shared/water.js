@@ -86,6 +86,8 @@ export function sampleNearest(a, arr, scale, li, lon, lat) {
 }
 // Display options. cells: draw 1/4 degree layers as the cells they are (BA-05: never smooth beyond the real resolution).
 export const opts = { smooth: false };
+// quality tier knobs (shared/tier.js): particle count scale, ray-march steps (read by the Cesium volume)
+export const quality = { particles: 1, steps: 72 };
 const isCoarse = (a) => a.dlon > 0.2;
 
 // Real metres for a HUD. The scene stretches heights about sea level by k, and cameras below sea level are placed at
@@ -288,7 +290,7 @@ export async function initWater(adapter, getK) {
       adapter.sliceShow(p, levelCanvas(f, L, state.li), f.g.rect, depth, k);
       q('#wcap').textContent = `${L.label} (${L.unit}) at ${depth.toFixed(0)} m, ${date}${run}, ${state.area}, ${grid}. Lines: currents at that depth (motion x${SPEEDUP}). x${k} vertical.${cap}`;
       if (state.particles) {
-        parts = new Particles(p, 700, nearest(p.depths, depth)); last = performance.now();
+        parts = new Particles(p, Math.max(50, Math.round(700 * quality.particles)), nearest(p.depths, depth)); last = performance.now();
         const tick = (n) => { parts.step(Math.min(0.1, (n - last) / 1000)); last = n; adapter.particles(p, parts.p, depth, k, parts.trail); raf = requestAnimationFrame(tick); };
         raf = requestAnimationFrame(tick);
       }
@@ -298,7 +300,7 @@ export async function initWater(adapter, getK) {
       const vp = state.particles && p.W && adapter.curtainParticles;
       q('#wcap').textContent = `${L.label} (${L.unit}) along the ${state.area} line, surface to ${dmax.toFixed(0)} m, ${date}${run}, ${grid}. Gaps: no model data.${vp ? ` Lines: drift along the plane with the vertical velocity wo (motion x${SPEEDUP}).` : ''} x${k} vertical.${cap}`;
       if (vp) {
-        parts = new CurtainParticles(p, p.line, dmax, 500); last = performance.now();
+        parts = new CurtainParticles(p, p.line, dmax, Math.max(40, Math.round(500 * quality.particles))); last = performance.now();
         const tick = (n) => { parts.step(Math.min(0.1, (n - last) / 1000)); last = n; adapter.curtainParticles(p, parts.p, k, parts.trail); raf = requestAnimationFrame(tick); };
         raf = requestAnimationFrame(tick);
       }

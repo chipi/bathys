@@ -165,7 +165,7 @@ def sample(lon, lat, pix_deg, kind="elev"):
             o = ((i + 0.5) / ss - 0.5) * pix_deg, ((j + 0.5) / ss - 0.5) * pix_deg
             fx = ((lon + o[0] + 180) / step - 0.5) % w
             fy = np.clip((90 - (lat + o[1])) / step - 0.5, 0, h - 1.001)
-            x0 = fx.astype(int); y0 = fy.astype(int); tx = fx - x0; ty = fy - y0; x1 = (x0 + 1) % w
+            x0 = np.minimum(fx.astype(int), w - 1); y0 = fy.astype(int); tx = fx - x0; ty = fy - y0; x1 = (x0 + 1) % w   # fx can round up to w at the antimeridian
             idx_y = np.unique(np.concatenate([y0.ravel(), (y0 + 1).ravel()]))
             lo, hi = idx_y.min(), idx_y.max() + 1
             blk = np.asarray(g[lo:hi], dtype="float32")
@@ -286,12 +286,14 @@ def main():
         print(k, "tiles", sum(s["tiles"] for s in v.values()), "MB", round(sum(s["bytes"] for s in v.values()) / 1e6, 2))
 
 
-# Ocean depth tint, metres (negative = below sea level). The shelf (0-200 m) and slope (200-1,000 m) get their own steps:
-# turquoise to mid-blue, not near-white, so the hillshade on shallow seabed reads.
+# Ocean depth tint, metres (negative = below sea level). The shelf gets three distinct tones, not one cyan: 0-20 m pale aqua
+# to cyan, 20-50 m cyan to azure, 50-200 m azure to cobalt; below 200 m a slow darkening (the stops from -1,000 m down are monotone
+# so the slope never reads lighter than the shelf). Shallow relief is carried by the hillshade (ZF_DEPTH).
 STOPS = [(-11000, (8, 16, 50)), (-8000, (14, 34, 90)), (-6000, (20, 52, 120)), (-4000, (28, 76, 150)), (-2500, (36, 100, 172)),
-         (-1000, (44, 128, 190)), (-500, (48, 150, 200)), (-200, (52, 172, 206)), (-50, (70, 196, 208)), (-10, (110, 214, 206)), (-1, (150, 226, 204))]
+         (-1000, (36, 104, 180)), (-500, (38, 110, 186)), (-200, (40, 118, 194)), (-100, (46, 138, 204)), (-50, (54, 158, 210)),
+         (-35, (64, 176, 210)), (-20, (86, 198, 206)), (-10, (122, 212, 200)), (-5, (150, 222, 200)), (-1, (184, 230, 204))]
 # Hillshade vertical scale per depth band: shallow seabed has gentle slopes, so it gets a larger factor.
-ZF_DEPTH = ([-11000, -3000, -1000, -200, -20, 0], [2.0, 2.0, 4.0, 7.0, 10.0, 10.0])
+ZF_DEPTH = ([-11000, -3000, -1000, -200, -20, 0], [2.0, 2.0, 4.0, 8.0, 12.0, 12.0])
 LAND_HS = 0.0  # how much of the GEBCO hillshade is applied to the NASA land colour (0 = none; the topography version of the NASA image already has baked relief, a test at 0.8 added little)
 SUN_AZ, SUN_ALT, ZF = math.radians(315), math.radians(45), 2.0
 
@@ -384,7 +386,7 @@ def interp_frac(LON, LAT):
 # ---- sharper sources (EMODnet DTM, OSM land polygons, EOX Sentinel-2 cloudless 2016) ------------------------------------------------
 import prepare_osm as OSM
 import prepare_emodnet as EM
-from regions import REGIONS, S2_FEATHER
+from regions import REGIONS, S2_FEATHER, S2_MATCH_ZONE
 
 OSM_MAX_PIX = 0.0057            # degrees per pixel: the OSM land mask is used from geographic level 7 (0.0055) up
 EOXDIR = RAW / "eox"
@@ -403,6 +405,32 @@ def elev(LON, LAT, pix):
     return h
 
 
+SMOOTH_FROM = 0.75      # heights are interpolated bicubically when a pixel is smaller than this fraction of the source cell
+SMOOTH_MIN_PIX = 0.0020  # ... and only at the detail levels (9 and finer), so the coarse global tiles do not change
+
+
+def elev_s(LON, LAT, pix):
+    """elev(), but where the pixels are much smaller than the source cells (EMODnet 115 m cells, GEBCO 460 m cells) the heights are
+    a cubic B-spline through the source cell values, not bilinear. Bilinear gives a constant slope inside each cell, so the
+    hillshade shows the cell grid as facets; the spline keeps the shading smooth, and it is still computed from the real
+    source resolution: the lattice is the source's own cell centres, and no detail finer than a cell is added.
+    The lattice is anchored at absolute cell centres, so neighbouring tiles agree."""
+    em = _EMOD and EM.weight(LON, LAT).max() > 0
+    s_ = EM.RES if em else CELL
+    if pix > SMOOTH_FROM * s_ or pix > SMOOTH_MIN_PIX:
+        return elev(LON, LAT, pix)
+    from scipy.ndimage import map_coordinates
+    pad = 3
+    k0 = math.floor((LON.min() + 180) / s_) - pad; k1 = math.ceil((LON.max() + 180) / s_) + pad
+    j0 = math.floor((90 - LAT.max()) / s_) - pad; j1 = math.ceil((90 - LAT.min()) / s_) + pad
+    lon = -180 + (np.arange(k0, k1 + 1) + 0.5) * s_
+    lat = 90 - (np.arange(j0, j1 + 1) + 0.5) * s_
+    LL, TT = np.meshgrid(lon, lat)
+    hl = elev(LL, TT, s_).astype("float64")
+    fx = (LON + 180) / s_ - 0.5 - k0; fy = (90 - LAT) / s_ - 0.5 - j0
+    return map_coordinates(hl, [fy, fx], order=3, mode="nearest").astype("float32")
+
+
 def s2_weight(LON, LAT, level):
     """0..1: how much of the Sentinel-2 colour to use, from 0 at the edge of a region with s2_max to 1 S2_FEATHER degrees inside."""
     wgt = np.zeros(LON.shape, "float32")
@@ -416,16 +444,77 @@ def s2_weight(LON, LAT, level):
     return wgt
 
 
+def _smooth(t):
+    t = np.clip(t, 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def eox_tile(L, x, y, pad=0):
+    """EOX Sentinel-2 tile as float RGB (256 + 2 pad square), the pad ring taken from the neighbouring EOX tiles (edge-replicated
+    where one is missing), so a tile that is rendered with a one pixel ring sees the same colours its neighbour sees."""
+    def load(xx, yy):
+        p = EOXDIR / str(L) / str((xx) % (2 ** (L + 1))) / f"{yy}.jpg"
+        return np.asarray(Image.open(p).convert("RGB"), dtype="float32") if p.exists() and 0 <= yy < 2 ** L else None
+    c = load(x, y)
+    if c is None or pad == 0:
+        return c
+    out = np.pad(c, ((pad, pad), (pad, pad), (0, 0)), mode="edge")
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            if dx == 0 and dy == 0:
+                continue
+            n = load(x + dx, y + dy)
+            if n is None:
+                continue
+            ys = slice(0, pad) if dy < 0 else slice(pad + 256, 256 + 2 * pad) if dy > 0 else slice(pad, pad + 256)
+            xs = slice(0, pad) if dx < 0 else slice(pad + 256, 256 + 2 * pad) if dx > 0 else slice(pad, pad + 256)
+            ny = slice(256 - pad, 256) if dy < 0 else slice(0, pad) if dy > 0 else slice(0, 256)
+            nx = slice(256 - pad, 256) if dx < 0 else slice(0, pad) if dx > 0 else slice(0, 256)
+            out[ys, xs] = n[ny, nx]
+    return out
+
+
+S2MATCH = RAW / "s2match.json"
+_M = {}
+
+
+def s2_lut(name):
+    """per channel (S2 quantiles, Blue Marble quantiles) of a region, from `prepare.py s2match`; None if not built."""
+    if not _M:
+        _M["all"] = json.loads(S2MATCH.read_text()) if S2MATCH.exists() else {}
+    return _M["all"].get(name)
+
+
 def s2_colour(tile, LON, LAT):
-    """(rgb float (n, n, 3), weight (n, n)) for a geographic tile with a fetched EOX tile (same grid, same level), else None."""
+    """(rgb float (n, n, 3), weight (n, n)) for a geographic tile with a fetched EOX tile (same grid, same level), else None.
+    Near a region's box edge the Sentinel-2 colour is histogram-matched (per channel, quantile mapping) to Blue Marble, the
+    correction fading out over S2_MATCH_ZONE degrees, so the feathered join to the NASA image does not show as a tone change."""
     L, x, y = tile
-    p = EOXDIR / str(L) / str(x) / f"{y}.jpg"
-    if not p.exists():
+    n = LON.shape[1]
+    pad = (n - 256) // 2
+    rgb = eox_tile(L, x, y, pad)
+    if rgb is None:
         return None
-    wgt = s2_weight(LON, LAT, L)
+    out = rgb.copy(); wgt = np.zeros(LON.shape, "float32")
+    for name, r in REGIONS.items():
+        if r["s2_max"] is None or L > r["s2_max"]:
+            continue
+        w, e, s_, nn = r["box"]
+        d = np.minimum(np.minimum(LON - w, e - LON), np.minimum(LAT - s_, nn - LAT))
+        wr = _smooth(d / S2_FEATHER).astype("float32")
+        if wr.max() <= 0:
+            continue
+        lut = s2_lut(name)
+        adj = rgb
+        if lut is not None:
+            k = (1 - _smooth(d / S2_MATCH_ZONE))[..., None]
+            matched = np.stack([np.interp(rgb[..., c], lut["s2"][c], lut["bm"][c]) for c in range(3)], -1)
+            adj = rgb * (1 - k) + matched * k
+        sel = (wr > wgt)[..., None]
+        out = np.where(sel, adj, out); wgt = np.maximum(wgt, wr)
     if wgt.max() <= 0:
         return None
-    return np.asarray(Image.open(p).convert("RGB"), dtype="float32"), wgt
+    return out, wgt
 
 
 def compose(LON, LAT, tile=None):
@@ -435,7 +524,7 @@ def compose(LON, LAT, tile=None):
     OpenStreetMap land polygons as the land mask from level 7 up, and EOX Sentinel-2 cloudless 2016 in the land colour inside the
     regions of regions.py."""
     pix = abs(float(LON[1, 2] - LON[1, 0])) / 2
-    h = (sample(LON, LAT, pix) if tile is None else elev(LON, LAT, pix)).astype("float64")
+    h = (sample(LON, LAT, pix) if tile is None else elev_s(LON, LAT, pix)).astype("float64")
     hsrc = h if tile is None else np.minimum(h, 0.0)   # the coast shades as a beach, not as the land slope behind it
     cl = np.maximum(np.cos(np.radians(LAT[1:-1, 1:-1])), 0.05)
     dx = np.abs(LON[1:-1, 2:] - LON[1:-1, :-2]) / 2 * 111320.0 * cl
@@ -451,6 +540,9 @@ def compose(LON, LAT, tile=None):
     ocean = tint(np.minimum(h[1:-1, 1:-1], -1.0)) * shade
     if pix <= INTERP_MAX_PIX:
         fr = interp_frac(LON[1:-1, 1:-1], LAT[1:-1, 1:-1])[..., None]
+        if tile is not None and _EMOD and fr.max() > 0:
+            # the GEBCO flag describes GEBCO's gaps between survey swaths; where the EMODnet DTM is the height source it does not
+            fr = fr * (1 - EM.weight(LON[1:-1, 1:-1], LAT[1:-1, 1:-1])[..., None])
         if fr.max() > 0:
             grey = ocean @ np.array([0.299, 0.587, 0.114])
             ocean = ocean + (grey[..., None] - ocean) * (INTERP_DESAT * fr)
@@ -600,7 +692,7 @@ def img_tile2(job):
             if a is None or a.min() >= 1:
                 return L, (p.stat().st_size if p.exists() else 0)
     p.parent.mkdir(parents=True, exist_ok=True)
-    Image.fromarray(compose(LON, LAT, (L, x, y)), "RGB").save(p, "WEBP", quality=82, method=4)
+    Image.fromarray(compose_tile(L, x, y), "RGB").save(p, "WEBP", quality=82, method=4)
     return L, p.stat().st_size
 
 
@@ -613,7 +705,7 @@ def geo_tile2(job):
     lon = -180 + x * span + np.arange(65) / 64 * span
     lat = 90 - y * span - np.arange(65) / 64 * span
     LON, LAT = np.meshgrid(lon, lat)
-    return L, write(terrarium(elev(LON, LAT, span / 64), False), p)
+    return L, write(terrarium(elev_s(LON, LAT, span / 64), False), p)
 
 
 def _box_tiles(L, box):
@@ -701,6 +793,89 @@ def geo_tile_rounded(job):
     return L, write(terrarium(sample(LON, LAT, span / 64), True), OUT / "geo" / str(L) / str(x) / f"{y}.png")
 
 
+def compose_tile(L, x, y):
+    """RGB tile (256, 256, 3 uint8), geographic scheme, composed on a grid with a one pixel ring around the tile. Cesium samples
+    each imagery tile on its own with the texture clamped at the edge, so two neighbouring tiles that end in different texels show a
+    step at the shared edge (magnified, or mip-mapped when minified). Both tiles set their edge texel to the mean of the two texels
+    either side of the edge (a corner texel to the mean of four): neighbours agree on the edge, the step is gone."""
+    span = 180 / 2 ** L; pix = span / 256
+    i = np.arange(260) - 1.5
+    LON, LAT = np.meshgrid(-180 + x * span + i * pix, 90 - y * span - i * pix)
+    f = compose(LON, LAT, (L, x, y)).astype("float32")      # (258, 258, 3); index 0 and 257 are the ring
+    o = f[1:-1, 1:-1].copy()
+    o[1:-1, 0] = 0.5 * (f[2:-2, 1] + f[2:-2, 0]); o[1:-1, -1] = 0.5 * (f[2:-2, -2] + f[2:-2, -1])
+    o[0, 1:-1] = 0.5 * (f[1, 2:-2] + f[0, 2:-2]); o[-1, 1:-1] = 0.5 * (f[-2, 2:-2] + f[-1, 2:-2])
+    o[0, 0] = f[:2, :2].mean((0, 1)); o[0, -1] = f[:2, -2:].mean((0, 1)); o[-1, 0] = f[-2:, :2].mean((0, 1)); o[-1, -1] = f[-2:, -2:].mean((0, 1))
+    return np.clip(o.round(), 0, 255).astype("uint8")
+
+
+def shelf(L, x, y):
+    """True if the tile may hold seabed shallower than about 2.8 km (the stops of the depth tint that changed), from the 16-cell pyramid."""
+    span = 180 / 2 ** L; step = CELL * 16; g = grid(16)
+    c0 = int(x * span / step); c1 = int((x + 1) * span / step); r0 = int(y * span / step); r1 = int((y + 1) * span / step)
+    w = np.asarray(g[r0: min(r1 + 1, g.shape[0]), c0: min(c1 + 1, g.shape[1])])
+    return bool(w.min() < 0 and w.max() > -2800)
+
+
+def q_img_jobs():
+    """Every imagery tile whose look changed in the 10 km round: levels 0-6 (the depth tint), levels 7-8 where there is shelf or
+    slope (the tint) or the old rules say so, and the regions' levels 7 to their finest (smooth heights, the edge texels, the
+    Sentinel-2 match, the new sea levels)."""
+    seen = set()
+    for L in range(0, 7):
+        for x in range(2 ** (L + 1)):
+            for y in range(2 ** L):
+                seen.add((L, x, y)); yield L, x, y, True
+    for j in upg_img_jobs():
+        if j is None or (j[0], j[1], j[2]) in seen:
+            continue
+        L, x, y, force = j
+        if not force and shelf(L, x, y):
+            force = True
+        seen.add((L, x, y)); yield L, x, y, force
+
+
+def q_geo_jobs():
+    """Heightmap tiles that change or are new: the finest region level (bicubic heights)."""
+    seen = set()
+    for r in REGIONS.values():
+        em = r["box"] and _EMOD and (r["box"][0] > -36 and r["box"][1] < 43 and r["box"][2] > 15)
+        for L in ((r["terrain_max"],) if em else (r["terrain_max"] - 1, r["terrain_max"])):
+            if L < 9:
+                continue
+            for x, y in _box_tiles(L, r["box"]):
+                if (L, x, y) not in seen:
+                    seen.add((L, x, y)); yield L, x, y
+
+
+def build_s2match():
+    """Per region: quantiles (0..100 %) of the Sentinel-2 and Blue Marble land colour at level 7 over the region's land
+    (pixels at least 0.05 degrees inside the box, OSM land fraction >= 0.99). s2_colour() maps S2 onto the Blue Marble histogram."""
+    out = {}
+    for name, r in REGIONS.items():
+        if r["s2_max"] is None:
+            continue
+        w, e, s_, n = r["box"]; S = []; B = []
+        for x, y in _box_tiles(7, r["box"]):
+            p = EOXDIR / "7" / str(x) / f"{y}.jpg"
+            if not p.exists():
+                continue
+            (LON, LAT), pix = _tile_grid(7, x, y)
+            lo, la = LON[1:-1, 1:-1], LAT[1:-1, 1:-1]
+            a = OSM.land_fraction(float(LON[1, 1]) - pix / 2, float(LAT[1, 1]) + pix / 2, pix)
+            if a is None:
+                continue
+            m = (lo >= w + 0.05) & (lo <= e - 0.05) & (la >= s_ + 0.05) & (la <= n - 0.05) & (a >= 0.99)
+            if not m.any():
+                continue
+            S.append(np.asarray(Image.open(p).convert("RGB"), dtype="float32")[m]); B.append(sample_rgb(lo, la, pix)[m])
+        S = np.concatenate(S); B = np.concatenate(B); qs = np.linspace(0, 100, 101)
+        out[name] = dict(n=int(len(S)), s2=[np.percentile(S[:, c], qs).tolist() for c in range(3)], bm=[np.percentile(B[:, c], qs).tolist() for c in range(3)],
+                         mean_s2=S.mean(0).round(1).tolist(), mean_bm=B.mean(0).round(1).tolist())
+        print(name, "land px", len(S), "mean S2", out[name]["mean_s2"], "mean Blue Marble", out[name]["mean_bm"], flush=True)
+    S2MATCH.write_text(json.dumps(out))
+
+
 def stage(name, fn, jobs):
     from multiprocessing import Pool
     stats = {}
@@ -727,6 +902,17 @@ if __name__ == "__main__":
             STAMP.write_text(str(time.time()))
         lo, hi = (int(v) for v in next((a for a in sys.argv[2:] if a[0].isdigit()), "0-99").split("-"))
         stage("img_upg", img_tile2, (j for j in upg_img_jobs() if j and lo <= j[0] <= hi))
+    elif len(sys.argv) > 1 and sys.argv[1] == "s2match":
+        build_s2match()
+    elif len(sys.argv) > 1 and sys.argv[1] == "q-imagery":
+        if not STAMP.exists() or "--new" in sys.argv:
+            STAMP.write_text(str(time.time()))
+        lo, hi = (int(v) for v in next((a for a in sys.argv[2:] if a[0].isdigit()), "0-99").split("-"))
+        stage("img_q", img_tile2, (j for j in q_img_jobs() if lo <= j[0] <= hi))
+    elif len(sys.argv) > 1 and sys.argv[1] == "q-terrain":
+        if not STAMP.exists() or "--new" in sys.argv:
+            STAMP.write_text(str(time.time()))
+        stage("geo_q", geo_tile2, q_geo_jobs())
     elif len(sys.argv) > 1 and sys.argv[1] == "upg-terrain":
         stage("geo_upg", geo_tile2, upg_geo_jobs())
     elif len(sys.argv) > 1 and sys.argv[1] == "upg-landrel":
