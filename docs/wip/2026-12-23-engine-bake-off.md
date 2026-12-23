@@ -23,7 +23,7 @@
 | G3 | iOS Safari stability | No reload or context loss in a 10-minute script; peak JS heap < 300 MB where measurable |
 | G4 | First interactive globe, throttled | < 3 s median of 3 |
 | G5 | Licence | Only our own hosts; no Cesium ion; no non-commercial data |
-| G6 | Globe module size (§10.2) | < 500 KB target, 1 MB critical. Cesium is over the critical line (main JS 1.05 MB gz, more with workers): the owner re-baselines §10.2 or Cesium drops. Decided before the phone tests |
+| G6 | Globe module size (§10.2) | < 500 KB target, 1 MB critical. Cesium is over the critical line (main JS 1.05 MB gz, more with workers): the owner re-baselines §10.2 or Cesium drops. **Decided 2026-12-23: the owner raised the CesiumJS limit to 1.5 MB** |
 
 ## 2. Scores (only if both pass; 1 to 5, weights sum to 100)
 
@@ -66,3 +66,8 @@ still want MapLibre. Flips to MapLibre if the owner declines the bundle
 re-baseline, Cesium fails the phone gates while MapLibre passes, MapLibre
 goes under water without patching its minified build, or the owner's
 Visual and Feel scores both favour MapLibre by a point or more.
+
+## 5. Owner
+
+- 2026-12-23: also leans slightly towards CesiumJS; raised the CesiumJS
+  globe-module limit to 1.5 MB (BA-04 §10.2). The phone tests still decide.
