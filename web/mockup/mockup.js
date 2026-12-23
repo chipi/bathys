@@ -186,7 +186,24 @@ function reveal() {
   document.querySelectorAll("[data-reveal]").forEach((n) => { n.classList.add("pre"); io.observe(n); });
 }
 
+// The earth as seen from orbit on a clear day (owner, 2026-12-23, option G):
+// green pulled toward red turns the stand-in's teal sea blue and its green land
+// olive, and blue pushed away from red deepens the sea without tinting sand or
+// ice. A CSS filter alone cannot do both, so the pages reference this by id.
+function earthFilter() {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("width", "0");
+  svg.setAttribute("height", "0");
+  svg.setAttribute("aria-hidden", "true");
+  svg.style.position = "absolute";
+  svg.innerHTML = '<filter id="earth-clear" color-interpolation-filters="sRGB">' +
+    '<feColorMatrix type="matrix" values="1 0 0 0 0  0.4 0.6 0 0 0  -0.3 0 1.3 0 0  0 0 0 1 0"/></filter>';
+  return svg;
+}
+
 function init() {
+  document.body.prepend(earthFilter());
   document.body.prepend(compareBar());
   const slot = document.querySelector("[data-site-header]");
   if (slot) slot.replaceWith(siteHeader());
