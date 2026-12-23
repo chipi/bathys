@@ -18,8 +18,21 @@ nav:
       - "BA-04 Technical architecture": concept/BA-04-technical-architecture.md
       - "BA-05 Design system": concept/BA-05-design-system.md
       - "BA-06 Provenance": concept/BA-06-provenance.md
+  - Product (PRDs):
+      - prd/index.md
+      - "BA_PA Product reference": prd/BA_PA.md
+      - "PRD template": prd/PRD_TEMPLATE.md
+  - UX (UXS):
+      - uxs/index.md
+      - "BA_IA UX reference": uxs/BA_IA.md
+      - "UXS template": uxs/UXS_TEMPLATE.md
+  - Open questions (RFCs):
+      - rfc/index.md
+      - "RFC template": rfc/RFC_TEMPLATE.md
   - Decisions (ADRs):
       - adr/index.md
+      - "BA_TA Technical reference": adr/BA_TA.md
+      - "ADR template": adr/ADR_TEMPLATE.md
       - "ADR-001 Globe engine: CesiumJS": adr/ADR-001-globe-engine-cesiumjs.md
   - Prototypes: prototypes.md
   - Work in progress:

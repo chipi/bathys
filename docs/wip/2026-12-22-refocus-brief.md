@@ -5,7 +5,7 @@ disagrees with this brief is wrong until the brief changes.
 
 > **Superseded in part by scope v0.4** (`docs/wip/2026-12-22-scope-v0.4.md`, §18 below). Where they
 > differ, scope v0.4 wins: no news, no text corpus, no incidents from news, no Close Listening
-> enrichers or private dependencies; one public `chipi/bathys` repo; deployment in `chipi/infra`;
+> enrichers or private dependencies; one public `chipi/bathys` repo; deployment in the private infrastructure repository;
 > MCP last. Sections 1–17 are kept as the record of how the decisions were reached.
 
 ## 1. What changed
@@ -41,7 +41,7 @@ Never write the name into a schema, route or identifier.
 | Content scope | **All three** from the ocean knowledge base: ocean change over time (daily temperature and anomalies since 1981, marine heatwaves, bleaching alerts, sea ice, sea level); events and incidents (storms, spills, pollution, closures) with evidence and verification status; a text corpus enriched into the knowledge graph. |
 | Information architecture | **Restructure.** The six fixed tabs give way to an architecture built on the platform's objects (places, species, vessels, expeditions, people, events, stories). The v0.2 content is kept and re-homed, not dropped. |
 | Platform base | **The platform** (public `podcast_scraper`, to be renamed, plus the Close Listening intelligence layer). Bathys adds to it through an installed extension, the same way the private intelligence package does (podcast_scraper ADR-168). |
-| Repo layout | Close Listening's layout: `chipi/bathys` (concept docs and the web app), `chipi/bathys-ocean` (the platform extension), `chipi/bathys-integration` (lock file pinning each repo, compose stack, stack tests). All **private** (operator, 2026-12-22; `chipi/bathys` switched from public to private the same day), so Bathys may depend on the private the private intelligence package. Open data is published through the platform's API, MCP and dataset releases, not through repo visibility. |
+| Repo layout | Close Listening's layout: `chipi/bathys` (concept docs and the web app), a separate repository (not created) (the platform extension), a separate repository (not created) (lock file pinning each repo, compose stack, stack tests). All **private** (operator, 2026-12-22; `chipi/bathys` switched from public to private the same day), so Bathys may depend on the private the private intelligence package. Open data is published through the platform's API, MCP and dataset releases, not through repo visibility. |
 | OceanCanvas | Its ingestion code is **copied without history** into `bathys-ocean` as the start of the ingestion layer. `chipi/oceancanvas` stays as it is (the art project). |
 | Platform changes | Ocean needs that the platform lacks go to **`podcast_scraper` itself, as PRs with an ADR**: an `Observation` node, emitted `Place` nodes, and evidence that points at a dataset, variable, time and area instead of a character range. |
 
@@ -54,7 +54,7 @@ Never write the name into a schema, route or identifier.
 | Ocean ingestion | `oceancanvas/main/pipeline` (Python, Prefect) | Working daily fetch and processing of NOAA OISST (daily since 1981, 0.25°), Argo floats and OBIS occurrences; GEBCO bathymetry is read from a hand-placed subset file (`data/gebco/gebco_subset.nc`), not fetched; 15 more sources specced in its OC-03 and `docs/data-sources.md` |
 | Map and time UI | `oceancanvas/main/gallery` | React, deck.gl and MapLibre gallery with a timeline scrubber |
 | Narrative UI | `chipi/orrery`, 3,876 commits, v0.9.14 | SvelteKit 2 + Svelte 5 + TypeScript, static prerender; Three.js scenes; Paraglide i18n in 14 locales with RTL; audio curator tour; mission arc timeline with narrated phases (events keyed by id, ADR-107); essays and site stories; Science Lens; entity list/card/hero pattern; credits, library and provenance pipeline with a licence allowlist; Capacitor native builds; Umami and GlitchTip |
-| Release and ops | the private integration repo, `chipi/infra` | Lock file of repo commits, release manifests of image digests, compose stack on a VPS, VictoriaMetrics/Logs/Traces, Langfuse, GlitchTip, a GPU host for local models |
+| Release and ops | the private integration repo, the private infrastructure repository | Lock file of repo commits, release manifests of image digests, compose stack on a VPS, VictoriaMetrics/Logs/Traces, Langfuse, GlitchTip, a GPU host for local models |
 | Dive physics | Abyss, the operator's private dive app (Swift, iOS) | Decompression, gas and exposure logic and encyclopedia content; engine flagged unvalidated. Ideas and content transfer, code does not. |
 
 ## 5. Architecture decisions for BA-04 (v0.3)
@@ -304,7 +304,7 @@ Also decided (operator, 2026-12-22): there is no target server yet. The environm
 the solution and its requirements exist; storage rows in BA-04 §14.3.1 feed that sizing.
 
 **Remaining review items, decided by survey (2026-12-22):** reefs use Register 1, the "reef blue-green"
-sentence is dropped (BA-05 §1.2); Recce is named as `chipi/recce` (BA-04 §19); BA-01's figures are
+sentence is dropped (BA-05 §1.2); Recce is named as the owner's photogrammetry engine (BA-04 §19); BA-01's figures are
 sourced now (BA-03 Appendix A, "Figures in BA-01"; three were corrected: oxygen, species described,
 the Mars comparison dropped); NOAA Coral Reef Watch measured (BA-04 §14.3.2: DHW 4.6 MB/day, alert
 area 0.69 MB/day, all five products ~38.9 MB/day, ~0.6 TB full record, not 2 TB); next step is a
@@ -329,9 +329,9 @@ Decided in conversation; the full rules are in `docs/wip/2026-12-22-scope-v0.4.m
   Schmidt Ocean Institute, Ocean Exploration Trust), new WoRMS species, IUCN Red List changes, WDPA
   changes, Coral Reef Watch alerts and outlooks, research vessel positions.
 - **Repos:** `chipi/bathys` is to be made public again (operator decision, 2026-12-22) and is the code repo: `docs/`, `ocean/`, `web/`, `stack/`.
-  No `bathys-ocean`, no `bathys-integration`. Deployment config in the private `chipi/infra`, as
+  No `bathys-ocean`, no `bathys-integration`. Deployment config in the private the private infrastructure repository, as
   Close Listening's; that is the only private part. `docs/research/` stays and is public.
-  `chipi/bathys-notes` (created by mistake) is to be deleted by the operator.
+  a separate repository (not created) (created by mistake) is to be deleted by the operator.
 - **Dependency:** the public platform only. Nothing from the private intelligence package.
 - **MCP:** last. The platform maintainers (the `public` session) assessed moving Common's MCP server
   and tools to the public platform: doable, medium to large; 7 tool modules move as they are, most

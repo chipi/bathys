@@ -82,7 +82,7 @@ so the platform stores them next to the data they describe, and the web
 app reads them through the platform API. The build-time credit JSON files
 in the web repo and the platform records are two halves of one Credits
 page: `datasets.json` is not hand-edited in v0.3, it is exported from the
-platform's dataset records (PROPOSED; see §11).
+platform's dataset records (PROPOSED; see OQ-51 in BA-04 §21).
 
 "The platform" is the intelligence platform Bathys builds on: the public
 `podcast_scraper` repo (the name is changing). Ocean record types are added by the `ocean` extension. No schema, route or identifier below carries the repo name.
@@ -538,7 +538,7 @@ record (§3.2) decides the second.
 | Calypso deck and interior photography | TBD | Enquiry not yet sent |
 | Conshelf II photographs — Sha'ab Rumi | TBD | Enquiry not yet sent |
 | SP-350 Denise operational imagery | TBD | Enquiry not yet sent |
-| Film stills from The Silent World | Separate rights | Les Requïns Associés — different pathway |
+| Film stills from The Silent World | Separate rights | Les Requins Associés — different pathway |
 | Film stills from World Without Sun | Separate rights | Different pathway |
 | Cousteau portrait photography | TBD | Enquiry not yet sent |
 
@@ -847,21 +847,18 @@ the method version, verification status and any corrections.
 
 ## 11. Open Provenance Questions
 
-| Question | Priority | When to resolve |
-|----------|----------|-----------------|
-| Cousteau Society licensing — all Section 5 items | High | Before the Cousteau story collection is assembled |
-| Film stills from The Silent World (Les Requïns Associés) | High | Before the Cousteau story collection is assembled |
-| Film stills from World Without Sun | High | Before the Cousteau story collection is assembled |
-| Platform RFC on non-text content types, scheduled 2026-12-23, then an ADR for observation evidence (`Observation` kind, evidence by dataset, variable, time and area), with the `ocean` extension tables as the bridge | Medium | The RFC is scheduled now; the ADR follows what ran |
-| Redistribution terms for each MVP source (temperature anomaly product, storm-track feed, region geometry) and for the six new structured sources (BA-03 §4.4) | High | Before the first dataset release |
-| Where event verification status and correction history live (§3.11): extension tables or a platform change | Medium | First `ocean` extension ADR |
-| Is `datasets.json` exported from the platform (PROPOSED) or kept hand-curated | Medium | Before the Data surface is built |
-| Which named climatology anomalies use (brief §10, item 4). Closed for slice 1: OISST `anom`, 1971–2000 | Low | Later sources |
-| JAMSTEC image library terms | Medium | Before vessel imagery in the Atlas |
-| IFREMER media library terms | Medium | Before Ifremer expedition imagery in the Atlas |
-| CC-BY-SA colour-register grading constraint | Low | Before image pipeline runs |
-| Owner photography watermark design | Medium | Before image pipeline builds |
-| Owner photography website URL for watermark link | Medium | Before image pipeline builds |
+Every open provenance question is listed in BA-04 §21 with its
+context, priority and decider. One line each:
+
+- Cousteau Society licensing, all §5 items, and the film stills of *The Silent World* and *World Without Sun* (high priority, before the Cousteau collection is assembled): OQ-03.
+- The platform RFC on non-text content types, then an ADR for observation evidence, with the `ocean` extension tables as the bridge: OQ-49.
+- Redistribution terms for each MVP source and for the six new structured sources (high priority, before the first dataset release): OQ-47.
+- Where event verification status and correction history live (§3.11): OQ-50.
+- Whether `datasets.json` is exported from the platform or kept hand-curated: OQ-51.
+- Which named climatology anomalies use (closed for slice 1: OISST `anom`, 1971–2000): OQ-10.
+- JAMSTEC and IFREMER image library terms: OQ-52.
+- The CC-BY-SA colour-register grading constraint: OQ-53.
+- Owner photography watermark design and link URL: OQ-54.
 
 ---
 

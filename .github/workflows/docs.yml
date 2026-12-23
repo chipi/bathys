@@ -1,8 +1,9 @@
 name: Docs
 
-# Builds the documentation site with MkDocs (strict) and lints the Markdown
-# on every pull request and push; publishes the site to GitHub Pages on
-# pushes to main. Site: https://chipi.github.io/bathys/
+# Lints the Markdown, runs the document checklist (scripts/docs_check.sh) and
+# builds the site with MkDocs (strict) on every pull request and push;
+# publishes the site to GitHub Pages on pushes to main. The same three steps
+# run locally with `make docs-check`. Site: https://chipi.github.io/bathys/
 
 on:
   push:
@@ -11,6 +12,10 @@ on:
       - 'docs/**'
       - 'mkdocs.yml'
       - '.markdownlint.json'
+      - 'scripts/docs_check.sh'
+      - 'README.md'
+      - 'AGENTS.md'
+      - 'Makefile'
       - '.github/workflows/docs.yml'
   pull_request:
     branches: [main]
@@ -18,6 +23,10 @@ on:
       - 'docs/**'
       - 'mkdocs.yml'
       - '.markdownlint.json'
+      - 'scripts/docs_check.sh'
+      - 'README.md'
+      - 'AGENTS.md'
+      - 'Makefile'
       - '.github/workflows/docs.yml'
   workflow_dispatch:
 
@@ -48,7 +57,10 @@ jobs:
       - name: Lint Markdown
         run: |
           npm install -g markdownlint-cli@0.50.0
-          markdownlint --config .markdownlint.json 'docs/**/*.md'
+          markdownlint --config .markdownlint.json 'docs/**/*.md' README.md AGENTS.md
+
+      - name: Check the documents (gating sentences, anchors, indexes, voice)
+        run: bash scripts/docs_check.sh
 
       - name: Build the site (strict)
         env:

@@ -36,5 +36,6 @@ phone plus a test matrix of phones and browsers.
 
 The platform analysis (`2026-12-22-close-listening.md`) was trimmed
 for publication on 2026-12-22: private repo internals, paths and
-production numbers removed. Before `bathys` goes public, check the
-other notes for the same (BA-04 OQ-19).
+production numbers removed. `bathys` has been public since 2026-12-22,
+so a new note is checked for private internals, paths and production
+numbers before it is committed (BA-04 OQ-19).
