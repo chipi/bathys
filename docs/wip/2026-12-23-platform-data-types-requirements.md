@@ -84,3 +84,34 @@ app-plane route (`prototypes/02-platform-data/README.md`).
 
 The `ocean` extension keeps its own tables (BA-04 §13.4, "extension
 first"), shaped to move onto the RFC's mechanism without changing ids.
+
+## 7. Clarifications for the RFC (2026-12-23, answering the platform's questions)
+
+1. **Place and event identity (R8).** Bathys needs both behaviours: a
+   place owns its values and geometry (an item), and text items that
+   mention it resolve to it (an entity in the graph, ADR-185). Bathys's
+   proposal: a place or event is an item of a data type **and** has one
+   linked entity, created with it, so mention resolution and graph
+   queries work unchanged. The RFC may choose a different shape if it
+   gives both.
+2. **Natural key for supersession (R6).** Observation: (provider,
+   dataset id, variable, place id, period start, period length). Product
+   state (preliminary to final) and a provider reprocessing (a new
+   dataset version) both supersede within the same key; the dataset
+   version and product state live on the evidence, not in the key. Place:
+   (scheme, code), for example (`grid5`, `+10-030`) or (`iho`, `26`).
+   Event: (detector or authority, event kind, place id, start date).
+3. **Evidence area in the first release (R4 vs R10).** A place id (a
+   grid cell or a named area) or a lon/lat bounding box. Arbitrary
+   geometry waits for R10.
+4. **R9 query shapes, on a dev database holding one variable for 365 days
+   over ~2,000 cells (~730,000 value rows plus evidence):**
+   - (a) one place's daily series for 365 days: under 200 ms;
+   - (b) one day's values for all places: under 200 ms;
+   - (c) one bounding box (e.g. 30°×30°, ~36 cells) for 30 days: under
+     200 ms.
+   Targets to measure, not yet measured.
+5. **"A file reference" (R2).** A file the transport has already fetched
+   and stored, returned as an artefact (R5) with its checksum. The
+   transport owns fetching, retries and checksums, as the OISST job did in
+   prototype 02. The platform does not fetch URLs for data types.
