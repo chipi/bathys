@@ -140,7 +140,10 @@ into the seafloor and water explorer: fly along the Mid-Atlantic
 Ridge, down the Mariana Trench, through the Strait of Gibraltar.
 Terrain comes from GEBCO; temperature and currents at any depth from
 Copernicus Marine, shown as a depth slice, a vertical cross-section,
-or a 3D volume if the prototype shows it works. A depth scale and the
+or a 3D volume. Prototype 01 ran all three: the volume is ray-marched
+but only partly works (at flat viewing angles it reads as an opaque
+sheet, and its look is untuned), so it stays an experiment. This
+explorer is slice 2 (owner decision D2, 2026-12-23). A depth scale and the
 relief exaggeration in use stay on screen (BA-04 §19A, BA-05 §5.3).
 
 **The time scrubber.** A scrubber along the bottom edge runs from 1981
@@ -153,7 +156,7 @@ showing the nearest date.
 
 **Layer system** (compact floating panel, bottom-left):
 
-- **Ocean Currents** — GPU particle system driven by CMEMS data. Gulf Stream, Humboldt, Antarctic Circumpolar, Indonesian Throughflow all legible on hover.
+- **Ocean Currents** — particle trails driven by Copernicus Marine data (prototype 01: a CPU ring buffer; whether a GPU path is needed is open, BA-04 §3.3). Gulf Stream, Humboldt, Antarctic Circumpolar, Indonesian Throughflow all legible on hover.
 - **Sea Temperature** — sea surface temperature colour wash, from the platform's daily series.
 - **Temperature Anomaly** — the difference from a named climatology, daily since 1981. The layer always shows which climatology it uses.
 - **Marine Heatwaves** — regions in a marine heatwave, from the platform's OISST series (1971–2000 baseline).
@@ -751,7 +754,11 @@ Search covers every Atlas object (species, places, expeditions,
 vessels, habitats, fleets, people, dive sites), the stories and the
 Science chapters (operator, 2026-12-22). Results group by object kind.
 It is a catalogue search, opened from a command palette as in Orrery;
-there is no text corpus behind it.
+there is no text corpus behind it. Places and events are in the
+platform's search and graph from the first release (requirements R8 in
+`docs/wip/2026-12-23-platform-data-types-requirements.md`); their
+measured values are reached through them, not indexed. How search is
+built is decided by the platform RFC on non-text content types.
 
 ---
 
@@ -869,7 +876,7 @@ something and links to the objects it shows.
 
 | Scene | Where | What it shows |
 |-------|-------|---------------|
-| **Seafloor and water explorer** | Globe | The main 3D (owner, 2026-12-22): zoom from the globe below the sea surface and fly over ridges, valleys, trenches and shelves (GEBCO), with temperature and currents at any depth (Copernicus Marine) as a depth slice, a vertical curtain, or a 3D volume if prototype 01 shows it works. Measured and estimated seafloor look different; the vertical exaggeration in use is shown. BA-04 §19A. |
+| **Seafloor and water explorer** | Globe | The main 3D (owner, 2026-12-22): zoom from the globe below the sea surface and fly over ridges, valleys, trenches and shelves (GEBCO), with temperature and currents at any depth (Copernicus Marine) as a depth slice, a vertical curtain, or a 3D volume (prototype 01: ray-marched, partial, look untuned). Measured and estimated seafloor look different; the vertical exaggeration in use is shown. BA-04 §19A. |
 | **The globe** | Globe | Bathymetry as relief, data textures draped on the sphere (temperature, anomaly, chlorophyll, sea ice), current particles. |
 | **The descent** | Stories, Science, Atlas (depth zones) | A continuous dive from the surface to the hadal zone. Light fades by depth, pressure and temperature read out, animals appear at their real depths, the depth register shifts as you sink. The Science cross-section becomes a place you move through. |
 | **Vessel and habitat viewers** (later) | Atlas pages, story collections | Explorable models of Calypso, the SP-350, Trieste, Alvin, Shinkai 6500, Limiting Factor, Conshelf II, Sealab II, Aquarius, Vanguard: rotate, cut away, pick a part to read about it (the orrery's ISS explorer is the model). Mother ship and deployed vehicle shown together. |

@@ -2,7 +2,8 @@
 
 > Working note · 2026-12-23 · Draft for the owner's review. Built from the
 > close-out review of the same day. Nothing here is decided until the owner
-> answers the questions in §5.
+> answers the questions in §5. Owner decisions D1 to D3 of 2026-12-23 are
+> applied in §2 and §6.
 
 ## 1. The idea this plan serves
 
@@ -21,17 +22,28 @@ below is a part of that.
 
 ## 2. Proposed split: what is a content type, what is data
 
-**Platform content types**, registered by the `ocean` extension. These are
-items with text that go through the platform's stages (enrichment, the
-knowledge graph, search) and can be cited:
+**Platform content types**, registered by the `ocean` extension. Two groups,
+by how their text is treated (owner decision D1, 2026-12-23):
 
-| Content type | Transport (how items arrive) | Fields of its own (ADR-181) |
-|---|---|---|
-| `expedition_update` | NOAA Ocean Exploration, Schmidt Ocean, Ocean Exploration Trust cruise and dive pages | vessel, cruise id, dive number, position, depth |
-| `species_record` | WoRMS new registrations; IUCN Red List status changes | AphiaID, rank, status, previous status |
-| `protected_area_change` | WDPA monthly release diff | WDPA id, change kind, area |
-| `atlas_entry` | curated JSON in this repo (a "curated" transport) | per kind: vessel, habitat, expedition, dive site, person |
-| `story` | written by people, in this repo | method block, robustness, reuse kit |
+- **Structured records, no platform text stages.** Expedition updates, new
+  species (WoRMS), Red List status changes and protected-area changes. They
+  go through ingest, validate and derive only: no enrichment, no model.
+  Their short text (a cruise summary, a species description) is stored and
+  searchable, and each item links to places and species in the graph.
+- **Curated and written items.** `atlas_entry` and `story` are written by
+  people in this repo; they can be cited.
+
+| Content type | Transport (how items arrive) | Fields of its own (ADR-181) | Text treatment |
+|---|---|---|---|
+| `expedition_update` | NOAA Ocean Exploration, Schmidt Ocean, Ocean Exploration Trust cruise and dive pages | vessel, cruise id, dive number, position, depth | structured, searchable text, no enrichment |
+| `species_record` | WoRMS new registrations; IUCN Red List status changes | AphiaID, rank, status, previous status | structured, searchable text, no enrichment |
+| `protected_area_change` | WDPA monthly release diff | WDPA id, change kind, area | structured, searchable text, no enrichment |
+| `atlas_entry` | curated JSON in this repo (a "curated" transport) | per kind: vessel, habitat, expedition, dive site, person | written by people |
+| `story` | written by people, in this repo | method block, robustness, reuse kit | written by people |
+
+This settles a contradiction in the earlier draft of this section, which
+sent these records through enrichment. Scope v0.4 §3, BA-03 §4.4 and BA-04
+§15 and §17 already said no model-extracted text; they stand.
 
 **Ocean data as content types too** (owner, 2026-12-23). Measurements,
 places and events are also registered as content types, so everything goes
@@ -151,14 +163,20 @@ Answered 2026-12-23:
 2. Close the 3D part after one phone pass (M1).
 3. The data upgrade keeps what is fetched; the region list is cut to it.
 4. The MapLibre-only tiles and the probe scripts are deleted.
+5. D1: expedition updates, new species, Red List changes and protected-area
+   changes are structured records, text-searchable, with no platform text
+   stages (§2).
+6. D2: slice 1 is data first; the web globe comes after the tokens (§6).
+7. D3: build on the current extension group name `podcast_scraper.extensions`
+   and adapt in one commit when the platform's rename lands.
 
 ## 6. Streams after the close-out, and what blocks what
 
 | Stream | First step | Blocked by |
 |---|---|---|
 | A. Look and feel, then the mock-up | Moodboard picks, then visual direction, UX approach, tokens; then prototype 03 (dive transition); then the clickable mock-up of the seven surfaces in `web/mockup/`, with Cesium screenshots for the Globe | The owner's moodboard picks |
-| B. Slice 1: data path | ADRs for the extension's tables, orchestration (process shape and run record), raw store, regions, textures as a Cesium imagery layer; then `ocean/` from prototype 02's code, `stack/`, a 365-day backfill | Nothing |
-| C. Content model | An RFC: the content types and transports in §2, their fields, ids, stage profiles, viewer cards; then the first transport (expeditions or WoRMS) and the first curated `atlas_entry` items | The owner's answer to Q1; reads the platform's ADR-177 and ADR-181 and the news type (RFC-134) as the model |
+| B. Slice 1: data path (data first, D2) | ADRs for the extension's tables, orchestration (process shape and run record), raw store, regions; then `ocean/` from prototype 02's code (extension, daily job, API), `stack/`, a 365-day backfill. The web globe follows once the tokens exist; the 3D explorer with Copernicus water is slice 2 | Nothing for the data part; the web part waits for A |
+| C. Content model | An RFC: the content types and transports in §2, their fields, ids, stage profiles (no text stages for the structured records, D1), viewer cards; then the first transport (expeditions or WoRMS) and the first curated `atlas_entry` items | The owner's answer to Q1; reads the platform's ADR-177 and ADR-181 and the news type (RFC-134) as the model |
 | D. 3D close-out | §3 | Nothing; runs first |
 
 A, B and C can run in parallel once D's must-haves are done. The `web/`

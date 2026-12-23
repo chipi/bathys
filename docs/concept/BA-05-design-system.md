@@ -14,9 +14,11 @@
 > data added — evidence drawer, verification badge, freshness stamp,
 > time scrubber, entity page, story player (§8); framework-neutral
 > wording (the web app is SvelteKit, BA-04).
-> Visual fidelity: Drafted from textual descriptions before
-> prototypes exist. Prototype verification required before this
-> document is treated as a visual contract. Token names are locked;
+> Visual fidelity: Drafted from textual descriptions. Prototype 01
+> (the 3D explorer) has run but is not a visual contract: its look is
+> untuned. Verification against the clickable mock-up is required before
+> this document is treated as a visual contract. The tokens wait on the
+> moodboard (§3). Token names are locked;
 > hex values are starting proposals subject to revision.
 > Updated: mobile-first responsive (§9), accessibility section (§10).
 
@@ -180,7 +182,7 @@ or a legend (§10.5). Hex values are set in the prototype phase.
 
 ## 3. Typography
 
-> Final font selection confirmed in prototype visual testing.
+> 🔶 PROPOSED until the tokens exist. Final font selection is made after the moodboard, then confirmed in the mock-up.
 
 | Role | Font | Weight | Size (desktop) | Usage |
 |------|------|--------|----------------|-------|
@@ -328,7 +330,8 @@ composition. In addition:
 ## 6. Surface Descriptions
 
 > All surfaces drafted from textual descriptions. Screenshots
-> added in v0.4 after the prototype phase.
+> are added after the clickable mock-up exists, not after the prototype
+> phase.
 
 ### 6.1 Global chrome
 
@@ -584,8 +587,8 @@ breakpoints layer in enhancements. No `max-width` queries for layout.
 
 ## 10. Accessibility
 
-> Requirements locked at concept level. Implementation verified
-> against prototype in v0.4.
+> Requirements locked at concept level. Implementation is verified
+> against the mock-up. The contrast audit of every register is pending.
 
 Bathys is a scientific and educational resource. Accessibility
 is part of the claim that anyone can use it.
@@ -599,7 +602,7 @@ All text meets WCAG 2.1 AA:
 - UI components and graphical objects: minimum 3:1
 
 Every depth register's token values must be audited for contrast
-before BA-05 v0.4 is locked. Mesopelagic and bathypelagic
+before the tokens are set (the audit is pending). Mesopelagic and bathypelagic
 registers are highest risk — dark backgrounds with blue text.
 Cousteau red (#FF6B35) on dark navy must be verified for small text.
 

@@ -7,6 +7,14 @@
 > (`docs/wip/2026-12-22-prototype-plan.md`). Its globe is built in
 > CesiumJS (ADR-001, 2026-12-23), not Three.js; prototype 02 proves the
 > data side on OISST first.
+> **Updated 2026-12-23 (owner decisions D2 and D3):** slice 1 is data first.
+> It delivers the ocean extension, the daily job and the API. The web globe
+> follows once the design tokens exist (they wait on the moodboard). The 3D
+> explorer with Copernicus water becomes slice 2. Slice 1 builds on the
+> current platform extension group name `podcast_scraper.extensions`; it
+> adapts in one commit when the platform's rename lands. Sections below that
+> describe the globe, the scrubber or the evidence drawer in the web app
+> describe the target, built after the tokens (slice 1b).
 > Builds on: refocus brief §13 and §17, BA-04 §13–§14, BA-03 §1.3,
 > BA-05 §8, BA-06 §3.5. The four open choices were decided by survey
 > on 2026-12-22 (regions, OceanCanvas code, licence, and Coral Reef
@@ -15,6 +23,10 @@
 ---
 
 ## 1. Goal
+
+Data first (D2): slice 1 ends when the daily job, the stored evidence and
+the read API work and pass the acceptance checks in §6. The web part below
+is the same slice's second half, built after the tokens.
 
 One thin path through all three layers, from NOAA's file to a pixel
 on the globe, where every number on screen opens its evidence. It
@@ -43,6 +55,10 @@ whether it is preliminary or final.
 
 ## 3. Out of scope
 
+The web globe, scrubber, region page and evidence drawer are not built
+until the design tokens exist (D2); the 3D explorer with Copernicus water
+is slice 2.
+
 Coral Reef Watch, heatwave events, Pulse, Stories, the corpus, any
 LLM, 3D models, MCP, open-data releases, other languages, any
 deployment target (no server exists; sizing comes after
@@ -50,6 +66,9 @@ requirements), and any change to the public platform repo.
 
 ## 4. ADRs to write first (in `bathys`, `docs/adr/`)
 
+0. **Blocker to clear first: the OISST licence.** BA-03 §1.3 still marks
+   OISST's licence and redistribution "to verify". Slice 1 does not start
+   building the job until the NCEI terms are read and recorded.
 1. **Extension-owned ocean tables** (Place, Observation, Event,
    evidence) via `Extension.database` (a `DbModule` with its own Alembic history, ADR-172; proven by prototype 02), and how they move into the
    platform later. This decides the proposed "extension first" rule
@@ -64,7 +83,9 @@ requirements), and any change to the public platform repo.
 3. **Raw file store and product state:** naming, sha256, preliminary
    and final files side by side, the 30-day re-check (BA-04 §14.3.1).
 4. **Region and grid definitions:** the 5° grid, the named-sea set,
-   stable ids.
+   stable ids, and how a region's mean is computed: area-weighted
+   (cos-latitude), with land and invalid pixels excluded. Prototype 02
+   used a plain mean (BA-04 OQ-36).
 5. **Texture rendering and serving:** format, colour scale for anomaly
    (diverging, centred on 0, legend names the 1971–2000 baseline),
    size, the static route.
@@ -105,6 +126,10 @@ ported only when needed, each with a note of where it came from.
   accessibility checks of BA-05 §10; with WebGL off, the 2D fallback
   shows the same day's image and a region list.
 - The stack test in `stack/` passes.
+- A rebuild from the raw files alone restores the tables and the
+  evidence, and the checksums match (recovery test; BA-04 OQ-37).
+- The extension registers under the current group name
+  `podcast_scraper.extensions` (D3); the rename is one commit later.
 
 ## 7. Repos
 
