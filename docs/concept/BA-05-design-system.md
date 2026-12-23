@@ -291,7 +291,10 @@ Rules for the explorer:
   the HUD, and 1× is one tap away.
 - **Estimated seafloor looks estimated.** Cells GEBCO marks as
   interpolated or satellite-derived are drawn visibly different from
-  measured ones (prototype 01 tests how), with a legend.
+  measured ones, with a legend. This holds at explorer zoom levels
+  (the three prototype areas); it does not hold in the global view,
+  where cells are smaller than a pixel. Open: how the difference reads
+  on a phone (to verify on device).
 - **Depth is always readable.** A depth scale and the camera's depth
   stay on screen below the surface.
 - **Water data keeps its colour scale.** Temperature at depth uses the
@@ -342,18 +345,24 @@ depth-sensitive surfaces. Monospaced, small, informational only.
 
 ### 6.2 Globe
 
-Full-viewport globe, no chrome on initial load (engine per BA-04
-OQ-11). Zooming in past the coast takes the camera below the sea
-surface into the seafloor and water explorer (BA-04 §19A): the depth
-scale and the relief factor appear, and the water layers gain a depth
-slider. Compact
+Full-viewport globe, no chrome on initial load (CesiumJS, ADR-001).
+Zooming in past the coast takes the camera below the sea surface into
+the seafloor and water explorer (BA-04 §19A). Pinching through to under water by hand is **to
+verify on device**: the bake-off gate for it has not run on a phone
+(`docs/wip/2026-12-23-engine-bake-off.md`). Under water the water
+layers gain a depth slider. Compact
 layer toggle panel bottom-left listing the globe layers of BA-04
 §3.1 (the single list): Temperature, Anomaly, Heatwaves,
 Bleaching Alerts, Events, Argo, MPAs, Biodiversity, Currents, Chlorophyll,
 Depth Zones, Places, Dive Sites, Research Vessels. Time scrubber along the bottom edge (§8), hidden until a
 time-varying layer is on. Side panel 380px from right edge on
-click, ending in a link to the feature's Atlas page. Minimal HUD:
-zoom buttons, reset, compass rose.
+click, ending in a link to the feature's Atlas page. One HUD list
+(🔶 PROPOSED, to settle in the mock-up): zoom buttons, reset, compass
+rose; and, under water, the §5.3 items: the relief factor in use
+(for example "Relief ×5", with 1× one tap away), the depth scale and
+the camera's depth, the legend for the layer on screen and for measured
+versus estimated seafloor, and real metres (the depth and the scale
+shown in metres, not in exaggerated units).
 
 ### 6.3 Pulse
 

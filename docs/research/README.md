@@ -18,14 +18,21 @@ these notes hold the evidence behind them. The decision record is
 | [2026-12-22-oisst-storage.md](2026-12-22-oisst-storage.md) | Measured OISST file sizes behind the storage calculation | BA-04 §14.3.1 |
 | [2026-12-22-ocean-data-bank.md](2026-12-22-ocean-data-bank.md) | Oceanographic x Kanaloa's Ocean Data Bank as inspiration | BA-02, BA-05, BA-06 |
 | [2026-12-22-noaa-coral-reef-watch.md](2026-12-22-noaa-coral-reef-watch.md) | Coral Reef Watch products, thresholds, terms, citation form, literature | BA-03 §1.11, BA-06 §3.10 |
+| [2026-12-23-cesium-best-practices.md](2026-12-23-cesium-best-practices.md) | CesiumJS 1.148 practice for Bathys: bundle, mobile, context loss, camera below the sea, test matrix | BA-04 §10, §19A; ADR-001 |
 
 Repo analyses were made by subagents reading code and docs; none of the
 repos was built or run. Their reports are kept as written, so they
 predate later decisions; where they and the concept documents differ,
-the concept documents win. All notes predate scope v0.4
-(`docs/wip/2026-12-22-scope-v0.4.md`): where a note and scope v0.4
+the concept documents win. All notes dated 2026-12-22 predate scope v0.4
+(`docs/wip/2026-12-22-scope-v0.4.md`): where such a note and scope v0.4
 differ, scope v0.4 wins (no news, no text corpus, no private
-dependencies, one public repo).
+dependencies, one public repo). The CesiumJS note (2026-12-23) was
+written after scope v0.4 and after the engine decision (ADR-001).
+
+The target is all devices (owner, 2026-12-23). The CesiumJS note's
+line 6 says "target phone iPhone 15 Pro"; that note is kept as written,
+and the device plan in BA-04 §10.2 wins: a gating mid-range Android
+phone plus a test matrix of phones and browsers.
 
 The platform analysis (`2026-12-22-close-listening.md`) was trimmed
 for publication on 2026-12-22: private repo internals, paths and

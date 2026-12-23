@@ -1,7 +1,8 @@
 # Engine bake-off: CesiumJS vs MapLibre GL JS
 
 > Working note · 2026-12-23 · Designed by the advisor review, adopted by
-> the owner. Decides BA-04 OQ-11 and OQ-33; the result is written as an ADR.
+> the owner. Planned to decide BA-04 OQ-11 and OQ-33. The owner closed OQ-11 first
+> (ADR-001, §5); OQ-33 stays open.
 
 ## 0. Pre-conditions
 
@@ -73,3 +74,6 @@ Visual and Feel scores both favour MapLibre by a point or more.
   globe-module limit to 1.5 MB (BA-04 §10.2). The phone tests still decide.
 - 2026-12-23: **decided: CesiumJS; MapLibre dropped** (ADR-001), after
   using both on the iPhone and a laptop, before the full protocol ran.
+  The elimination gates and the scorecard above did not run in full, so
+  this note is a plan, not a result. OQ-11 is closed; OQ-33 (terrain tile
+  format) stays open for a V1 spike. 2D analytical maps are OQ-34.

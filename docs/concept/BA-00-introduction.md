@@ -33,8 +33,8 @@ something that feels like it came from a major institution.
 Bathys applies that model to the ocean.
 
 **What Bathys is (v0.4).** The orrery for the ocean: educational,
-graphically rich, built in 3D with real models and textures, and
-telling stories. Underneath, a platform holds the ocean data and
+graphically rich, built in 3D (first the seafloor and water explorer,
+later real models of chosen places), and telling stories. Underneath, a platform holds the ocean data and
 keeps every number tied to its source.
 
 **In scope.** Measured ocean data; ocean objects (species, places,
@@ -68,8 +68,8 @@ observations and events from structured sources on a schedule and
 keeps every number tied to its evidence. The interface on top tells
 stories with that record, the way the orrery tells the story of
 spaceflight: the ocean's orrery, educational and graphically
-intense, built in 3D with real models and textures (BA-02 §9,
-BA-04 §19). The two halves — the orrery of the ocean and the ocean
+intense, built in 3D: first the seafloor and water explorer, later
+real models of chosen places (BA-02 §9, BA-04 §19). The two halves — the orrery of the ocean and the ocean
 data platform — carry equal weight. The six tabs became seven
 surfaces: Globe, Pulse, Stories, Atlas, Science, Lab and Data. No
 v0.2 content was dropped; it was re-homed (BA-02).

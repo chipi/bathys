@@ -36,7 +36,7 @@ schema, route or identifier.
 
 ### 0.2 Rights rule
 
-Redistribution is **to verify** unless the provider's terms were read for this catalog. As of 2026-12-22 one was: NOAA Coral Reef Watch (§1.11).
+Redistribution is **to verify** unless the provider's terms were read for this catalog. As of 2026-12-23 the terms were read for: GEBCO (§1.1), Copernicus Marine (§1.2), NOAA Coral Reef Watch (§1.11), EMODnet Bathymetry (§1.12), the land imagery (§1.13), the OpenStreetMap land polygons (§1.14) and Marine Regions (§2.3). Of these, GEBCO, Copernicus Marine and Coral Reef Watch are "yes"; §1.12 to §1.14 carry their own conditions.
 Where a "License" row appears below, it repeats what v0.2 or OceanCanvas recorded; treat it as an
 unverified note, not a grant. Every candidate source in this document is a candidate, not a
 verified grant. The licensing decision matrix is BA-06 §4. No release is built from a source until
@@ -82,10 +82,11 @@ v0.2 fields; added fields follow §0.1.
 | Field | Detail |
 |-------|--------|
 | **What it provides** | The water column: temperature, salinity and currents at depth, for the 3D explorer (owner decision 2026-12-22). Also sea level, mixed-layer depth, sea ice; other products cover chlorophyll. |
-| **Product chosen** | Global Ocean Physics Analysis and Forecast, `GLOBAL_ANALYSISFORECAST_PHY_001_024` (checked 2026-12-22): 1/12° (~9 km) grid, 50 depth levels from the surface to 5,500 m; potential temperature, salinity, eastward and northward currents; updated daily at 12:00 UTC with a 10-day forecast (product page, read 2026-12-22). The page is inconsistent on history: its overview says "a two full year's time series sliding window", its temporal extent says 1 Nov 2020 to 1 Jan 2027. To check in the data itself. Older years come from a separate reanalysis product (not yet checked). |
+| **Product chosen** | Global Ocean Physics Analysis and Forecast, `GLOBAL_ANALYSISFORECAST_PHY_001_024` (checked 2026-12-22): 1/12° (~9 km) grid, 50 depth levels from 0.49 m to 5,727.92 m (measured with the toolbox's `describe` in prototype 01, 2026-12-22; the Challenger Deep floor is below the data); potential temperature, salinity, eastward and northward currents; updated daily at 12:00 UTC with a 10-day forecast (product page, read 2026-12-22). The page is inconsistent on history: its overview says "a two full year's time series sliding window", its temporal extent says 1 Nov 2020 to 1 Jan 2027. To check in the data itself. Older years come from a separate reanalysis product (not yet checked). |
+| **Biogeochemistry product** | Global Ocean Biogeochemistry Analysis and Forecast, `GLOBAL_ANALYSISFORECAST_BGC_001_028`, DOI 10.48670/moi-00015 (prototype 01, 2026-12-23): 1/4° grid, the same 50 levels (0.49 to 5,727.92 m), daily, catalogue time range to 2026-12-31. Oxygen (`o2`) and chlorophyll (`chl`) were used in the prototype. The grid is coarse: a few columns wide at the three prototype areas. Chlorophyll is near zero below about 100 m. It is also the candidate source for the ChlorophyllLayer (BA-04 §3.1), against NASA Ocean Colour (§1.4); open: which one. Same service licence and §2.4 credit as the physics product, with its own DOI. |
 | **Alternative considered** | HYCOM ESPC-D-V02 (US Navy, 1/12°, from 2024-08-10, OPeNDAP/THREDDS, public release, no account; hycom.org/dataserver, read 2026-12-22). Not chosen: labelled a "demonstration product" with no guarantee of availability. |
 | **Access** | The Copernicus Marine data services (the official toolbox or its subsetting API), from a platform job with a registered account. Only the cut needed (area, depths, variables, day) is fetched. Estimate, to measure: the global field is 4320 × 2041 cells × 50 levels × 4 variables in float32, about 7 GB a day uncompressed; a 10° × 10° cut is about 12 MB a day, the Mediterranean about 70 MB. v0.2's browser WMS calls are dropped (BA-04 §4.1). |
-| **License** | Read 2026-12-22 on marine.copernicus.eu/user-corner/service-commitments-and-licence (rendered in a browser). Free account (created by the owner 2026-12-22). §2.1 free of charge; §2.2 worldwide, non-exclusive, royalty-free, perpetual licence to (b) "modify, adapt, develop, create and distribute Value Added Products or Derivative Work ... for any purpose" and (c) "redistribute, disseminate any Copernicus Marine Service Product in their original form via any media". §2.4: credits "clearly visible on the home page of the Licensee's website or at least on the page allowing to access to the products": derived work and pictures "Generated using E.U. Copernicus Marine Service Information" plus DOIs; redistributed data "E.U. Copernicus Marine Service Information" plus DOIs; publications "This study has been conducted using E.U. Copernicus Marine Service Information" plus DOIs. §2.6: keep records of use, available on request, passed on to descending licences. §3.1: rights stay with the EU. Product DOI: 10.48670/moi-00016. |
+| **License** | Read 2026-12-22 on marine.copernicus.eu/user-corner/service-commitments-and-licence (rendered in a browser). Free account (created by the owner 2026-12-22). §2.1 free of charge; §2.2 worldwide, non-exclusive, royalty-free, perpetual licence to (b) "modify, adapt, develop, create and distribute Value Added Products or Derivative Work ... for any purpose" and (c) "redistribute, disseminate any Copernicus Marine Service Product in their original form via any media". §2.4: credits "clearly visible on the home page of the Licensee's website or at least on the page allowing to access to the products": derived work and pictures "Generated using E.U. Copernicus Marine Service Information" plus DOIs; redistributed data "E.U. Copernicus Marine Service Information" plus DOIs; publications "This study has been conducted using E.U. Copernicus Marine Service Information" plus DOIs. §2.6: keep records of use, available on request, passed on to descending licences. §3.1: rights stay with the EU. Product DOI (physics): 10.48670/moi-00016. |
 | **Ingest mode** | Platform job (needs a registered account) |
 | **Cadence** | Daily, with a 10-day forecast |
 | **Status** | New (not in OceanCanvas) |
@@ -266,6 +267,58 @@ the raw global DHW and alert-area daily files for the full record
 arrays (CRW's reef mask or the Allen Coral Atlas) and reef-region
 aggregates from them (operator, 2026-12-22; BA-04 §14.3.2). Measured 2026-12-22: DHW 4.6 MB and alert area
 0.69 MB per day; all five products ~38.9 MB per day (BA-04 §14.3.2).
+
+### 1.12 EMODnet Bathymetry
+
+New in prototype 01 (2026-12-23). Terms read 2026-12-23 on the EMODnet
+terms-of-use page and the Bathymetry portal page.
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Seabed height at 1/16 arc-minute (about 115 m) for European seas: DTM 2024. Finer than GEBCO (about 460 m) where it exists. Prototype 01 used the Mediterranean, the North Sea, Channel and Celtic Sea, Iberia and Biscay, and the Azores and the ridge; GEBCO stays in charge elsewhere and on land. |
+| **Access** | ERDDAP griddap dataset `bathymetry_dtm_2024` (variable `elevation`). Fetched in chunks at build time; the browser never calls EMODnet. |
+| **License** | CC BY 4.0 ("data products created by EMODnet are owned by the EU and therefore licensed under Creative Commons CC-BY 4.0"). Credit: "This data product was created by EMODnet (https://emodnet.ec.europa.eu/en/), and is owned by the EU and licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) license." Citation: EMODnet Bathymetry Consortium (2024), EMODnet Digital Bathymetry (DTM 2024), doi:10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1. **Not to be used for navigation or safety at sea** (ERDDAP metadata). |
+| **Characteristics** | Referenced to the lowest astronomical tide; GEBCO to mean sea level. The difference is not corrected in the prototype; it shows only in the 0 to 10 m tint steps. |
+| **Ingest mode** | Build-time |
+| **Cadence** | Static; periodic releases |
+| **Status** | New |
+| **Redistribution** | Yes, with the credit, the DOI and the no-navigation notice (CC BY 4.0). Derived tiles are allowed. |
+| **Object types produced** | None (static layer) |
+| **Bathys surfaces** | Globe (seafloor and water explorer) |
+
+### 1.13 Land imagery (NASA Blue Marble and EOX Sentinel-2 cloudless)
+
+New in prototype 01 (2026-12-23). The prototype blends two sources
+into one land layer: Blue Marble everywhere, Sentinel-2 in four regions.
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | Satellite colour for land. **NASA Blue Marble: Next Generation**, topography version, July 2004, 500 m per pixel. **EOX Sentinel-2 cloudless 2016** (layer `s2cloudless`), finer, used in four prototype regions (Adriatic, Azores, Gibraltar, Mariana). |
+| **Access** | Blue Marble: eight JPEG files from NASA Earth Observatory, downloaded once. Sentinel-2: tiles from EOX's public WMTS endpoint, fetched once at build time, only tiles that touch land, at a slow rate (about 10 tiles a second; 49,241 tiles, 619 MB in the second run). Raw tiles are never served; only the composites. |
+| **License** | Blue Marble: NASA's page asks "please credit NASA Earth Observatory"; NASA's media guidelines say its imagery is generally not subject to copyright in the United States, with NASA acknowledged and no implied endorsement (read 2026-12-22). Sentinel-2 2016: CC BY 4.0; credit "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)". EOX asks that the raw tiles are not resold or redistributed as a standalone dataset, and a Fair Use Policy applies (read 2026-12-23). Later EOX vintages (2018 on) are non-commercial or paid and are not used. |
+| **Ingest mode** | Build-time |
+| **Cadence** | Static |
+| **Status** | New |
+| **Redistribution** | Blue Marble: yes, with the credit "NASA Earth Observatory". Sentinel-2 2016: composites only, never the raw tiles; **prototype only: ask EOX (`cloudless@eox.at`) before production use**. Open: whether the volume fetched for the prototype is acceptable to EOX. |
+| **Object types produced** | None (static layer) |
+| **Bathys surfaces** | Globe (seafloor and water explorer) |
+
+### 1.14 OpenStreetMap land polygons
+
+New in prototype 01 (2026-12-23). Terms read 2026-12-23 on the
+osmdata.openstreetmap.de licence page.
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | The coastline. Used only to rasterize the land fraction of each imagery tile. |
+| **Access** | `land-polygons-split-4326.zip` from osmdata.openstreetmap.de (880,031 polygons; data date 2026-12-22). Downloaded once at build time. |
+| **License** | ODbL; "Copyright OpenStreetMap contributors". Credit on screen: "© OpenStreetMap contributors", linked to openstreetmap.org/copyright. Files based directly on the data stay under ODbL. |
+| **Ingest mode** | Build-time |
+| **Cadence** | Updated on the provider's schedule; the prototype used one snapshot |
+| **Status** | New |
+| **Redistribution** | The polygons and any vector derivative are **not** published. Only the rasterized tiles, which carry the credit, are served. Publishing the polygons, or vector tiles from them, would need the ODbL share-alike terms and the same credit; that has not been done. |
+| **Object types produced** | None |
+| **Bathys surfaces** | Globe (seafloor and water explorer) |
 
 ---
 
@@ -864,7 +917,7 @@ releases unless a licence is read and allows it.
 
 | Field | Detail |
 |-------|--------|
-| **What it provides** | Later enrichment of chosen locations (owner decision 2026-12-22): wrecks, detailed site models the owner points to, higher-resolution terrain for featured sites, photogrammetric reconstructions. Vessel, submersible and habitat models follow; animal models after sites and wrecks, not in the first mock-up. The base 3D is GEBCO terrain plus Copernicus water (§1.1, §1.2). |
+| **What it provides** | Later enrichment of chosen locations (owner decision 2026-12-22): wrecks, detailed site models the owner points to, higher-resolution terrain for featured sites, photogrammetric reconstructions. Vessel, submersible and habitat models follow; animal models after sites and wrecks, not in the first mock-up. The base 3D is GEBCO terrain (with EMODnet Bathymetry where finer) plus Copernicus water (§1.1, §1.12, §1.2). |
 | **Sources** | Built for Bathys from drawings, plans and photographs; owner photogrammetry processed with the owner's Recce engine (Step 0); institutional open 3D collections; openly licensed community models; high-resolution bathymetric surveys for terrain |
 | **Ingest mode** | Build-time (asset pipeline in the web repo); terrain tiles may come from the platform pipeline |
 | **Cadence** | Static per model; terrain refreshed when a better survey exists |
@@ -935,7 +988,7 @@ source.
 
 | Surface | Primary sources | Secondary sources |
 |---------|-----------------|-------------------|
-| **Globe** | GEBCO, NOAA OISST, NOAA Coral Reef Watch (Bleaching Alerts layer), Argo, OBIS, WDPA, Copernicus Marine, NASA Ocean Colour, Marine Regions | MPA Atlas, GHRSST, Allen Coral Atlas, Global Fishing Watch, dive site markers, research vessel positions and expedition dives (§4.4, to verify) |
+| **Globe** | GEBCO, EMODnet Bathymetry (§1.12), land imagery (§1.13) and OSM land polygons (§1.14, build-time only), NOAA OISST, NOAA Coral Reef Watch (Bleaching Alerts layer), Argo, OBIS, WDPA, Copernicus Marine (physics and BGC), NASA Ocean Colour, Marine Regions | MPA Atlas, GHRSST, Allen Coral Atlas, Global Fishing Watch, dive site markers, research vessel positions and expedition dives (§4.4, to verify) |
 | **Pulse** | NOAA OISST anomalies, detected heatwave events, Coral Reef Watch bleaching alerts, one storm-track feed (not chosen) | sea ice, Sentinel imagery, EMODnet Chemistry, Global Fishing Watch, expeditions now (§4.4), new species (§3.4), Red List and protected-area changes (§3.3, §2.1), all to verify |
 | **Stories** | Curated expedition database, Cousteau Society archives (no rights yet; §6.2, public-domain fallback), institutional archives | Expedition dive records (§4.4), DEEP and FIU content, published books, Sea Level CCI and HadSST4 for data stories. Papers appear as cited sources only. |
 | **Atlas** | Curated expedition database and dive site database, WDPA, WoRMS, OBIS, IUCN Red List, FishBase, SeaLifeBase | GBIF, Allen Coral Atlas, World Port Index, Argo floats, owner and CC photography, expedition and vessel records (§4.4) |
@@ -944,7 +997,7 @@ source.
 | **Data** | Dataset records and Credits (BA-06), Library content | Release manifests for each redistributable source |
 
 The Data surface lists only datasets whose redistribution field is "yes". At the time of writing
-one is: NOAA Coral Reef Watch (§1.11).
+these are: GEBCO (§1.1), Copernicus Marine (§1.2), NOAA Coral Reef Watch (§1.11), EMODnet Bathymetry (§1.12) and Blue Marble (§1.13). The Data surface needs a release process before any of them is listed (BA-04 §16.3, OQ-20).
 
 ---
 
@@ -953,7 +1006,7 @@ one is: NOAA Coral Reef Watch (§1.11).
 From v0.2, updated:
 
 1. **Copernicus water column: what to keep.** The daily 3D field (50 levels, 1/12°) is fetched as cuts by a platform job. Open: which depths, areas and days are stored, which are rendered to tiles, and what a forecast frame looks like. Prototype 01 measures it (`docs/wip/2026-12-22-prototype-plan.md`). The licence was read 2026-12-22 and allows this, with credit (§1.2).
-2. **GEBCO refresh and terrain tiles.** Annual release. Open: the tile format (quantized-mesh for CesiumJS, terrain-RGB for MapLibre) follows the engine choice in prototype 01.
+2. **GEBCO refresh and terrain tiles.** Annual release. The engine is CesiumJS (ADR-001). Open: the tile format. Prototype 01 used Terrarium 65x65 heightmap PNGs through `CustomHeightmapTerrainProvider`; the V1 candidates are quantized-mesh (needs a tiler, a new dependency to approve) or in-browser meshing (cesium-martini), decided by a V1 spike (BA-04 OQ-33).
 3. **WDPA bulk vs API.** Monthly bulk download preferred, now loaded by a platform job instead of at build time.
 4. **Image CDN.** Cloudflare. Pipeline required, same approach as orrery.
 5. **Cousteau Society licensing.** Must resolve before the Cousteau collection is assembled.

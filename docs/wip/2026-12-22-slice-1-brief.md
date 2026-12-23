@@ -5,8 +5,8 @@
 > any code. Layout updated to scope v0.4.
 > **Updated 2026-12-22:** slice 1 follows the prototypes
 > (`docs/wip/2026-12-22-prototype-plan.md`). Its globe is built in
-> the engine prototype 01 picks (BA-04 OQ-11), not necessarily
-> Three.js; prototype 02 proves the data side on OISST first.
+> CesiumJS (ADR-001, 2026-12-23), not Three.js; prototype 02 proves the
+> data side on OISST first.
 > Builds on: refocus brief §13 and §17, BA-04 §13–§14, BA-03 §1.3,
 > BA-05 §8, BA-06 §3.5. The four open choices were decided by survey
 > on 2026-12-22 (regions, OceanCanvas code, licence, and Coral Reef
@@ -18,7 +18,7 @@
 
 One thin path through all three layers, from NOAA's file to a pixel
 on the globe, where every number on screen opens its evidence. It
-proves the extension seams, the storage plan and the Orrery-style
+proves the extension seams, the storage plan and the CesiumJS
 globe together, and gives the later ocean-neutral platform ADR a shape
 that has run.
 
@@ -37,7 +37,7 @@ whether it is preliminary or final.
 | Storage (the `ocean` extension) | Raw files on disk. Extension-owned tables via `Extension.database` (a `DbModule` with its own Alembic history, ADR-172; proven by prototype 02): `ocean_dataset`, `ocean_observation` (region or 5° cell, date, mean, min, max, mean and max anomaly, coverage, `product_state`), `ocean_evidence` (file, sha256, variable, time, area). Daily anomaly and SST textures as files. |
 | Regions | The 5° grid first (~2,000 ocean squares (2,028 with data on 2026-12-20, sea-ice cells included; prototype 02), stable ids), then about 100 IHO sea areas from Marine Regions in the same slice once the grid works (operator, 2026-12-22). Marine Regions terms read 2026-12-22: CC-BY; credit "Marine Regions (VLIZ), CC-BY"; they ask that the boundaries not be offered for download elsewhere, so open-data releases link to Marine Regions instead of shipping the shapes; the data "has no legal value". |
 | API (the `ocean` extension) | Read routes on the platform's app plane: dataset record, a region's daily series, one day's values for all regions, evidence by id. A static route for textures. |
-| Web app (`bathys`) | SvelteKit 2 + Svelte 5 + Three.js on Orrery's patterns: the globe with the day's texture; the time scrubber (365 days); one Atlas region page with a series chart; the evidence drawer; the freshness stamp with "preliminary" where it applies; the 2D fallback for no-WebGL visitors. English only. |
+| Web app (`bathys`) | SvelteKit 2 + Svelte 5 + CesiumJS (ADR-001) on Orrery's app patterns: the globe with the day's anomaly as a Cesium imagery layer; the time scrubber (365 days); one Atlas region page with a series chart; the evidence drawer; the freshness stamp with "preliminary" where it applies; the 2D fallback for no-WebGL visitors. English only. |
 | Stack (`stack/` in `bathys`) | A lock file pinning the platform commit; a compose stack for local runs; one stack test that runs the daily job against a recorded NCEI file and checks the API and the evidence chain. Deployment config goes to the private `chipi/infra` later, not in this slice. |
 | Docs | The ADRs in §4, the repo README and AGENTS.md. |
 
@@ -55,7 +55,12 @@ requirements), and any change to the public platform repo.
    platform later. This decides the proposed "extension first" rule
    (BA-04 §13.4).
 2. **Orchestration:** the platform scheduler and job kinds, no Prefect
-   (BA-04 §14.2, OQ-07).
+   (BA-04 §14.2, OQ-07). Prototype 02 found that scheduled jobs start
+   only with `--enable-jobs-api`, which a public deployment forces off,
+   and that the job runner has no run record (BA-04 §14.2). This ADR
+   must decide the process shape and the run record. Platform RFC
+   requirement: R7 in
+   `docs/wip/2026-12-23-platform-data-types-requirements.md`.
 3. **Raw file store and product state:** naming, sha256, preliminary
    and final files side by side, the 30-day re-check (BA-04 §14.3.1).
 4. **Region and grid definitions:** the 5° grid, the named-sea set,
@@ -63,8 +68,9 @@ requirements), and any change to the public platform repo.
 5. **Texture rendering and serving:** format, colour scale for anomaly
    (diverging, centred on 0, legend names the 1971–2000 baseline),
    size, the static route.
-6. In `bathys`: **web app stack and globe** (SvelteKit, Three.js
-   pin, Orrery components reused, 2D fallback).
+6. In `bathys`: **web app stack and globe** (SvelteKit, CesiumJS pin
+   per ADR-001, Orrery components reused where they are not
+   Three.js-bound, 2D fallback).
 
 The curated-content import rule (BA-04 §13.4) is not needed for
 slice 1 and stays proposed.
@@ -93,7 +99,9 @@ ported only when needed, each with a note of where it came from.
   §14.3.1 within a factor of two (about 0.6 GB raw, about 657,000
   rows, 365 textures per variable); the real sizes are written back
   into §14.3.1.
-- The globe page passes the Orrery-derived performance budget and the
+- The globe page passes the BA-04 §10.2 budget as re-baselined (globe
+  module up to 1.5 MB gzipped, gating device a mid-range Android phone)
+  and the
   accessibility checks of BA-05 §10; with WebGL off, the 2D fallback
   shows the same day's image and a region list.
 - The stack test in `stack/` passes.
@@ -109,5 +117,6 @@ deployment (scope v0.4, 2026-12-22).
 ## 8. Not covered
 
 No effort estimate yet; the platform's extension seams were read in
-code by the advisor but not exercised;  the Orrery globe component's fit for an equirectangular
-texture of this size is untested.
+code by the advisor but not exercised;  how the daily anomaly texture is draped as a Cesium imagery layer
+(size, projection, tile or single image) is untested; prototype 01 used
+pre-rendered tiles in Cesium's geographic scheme.

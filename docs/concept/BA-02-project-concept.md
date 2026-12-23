@@ -29,8 +29,9 @@
 ## 1. What Bathys Is
 
 Bathys is Orrery for the ocean: an interactive learning laboratory,
-educational the way the orrery is, graphically intense, built in 3D
-with real models and textures, and telling stories. Underneath, a
+educational the way the orrery is, graphically intense, built in 3D:
+first the seafloor and water explorer, later real models of chosen
+places, and telling stories. Underneath, a
 platform holds the ocean's data, and every number stays tied to its
 source. It joins two things:
 
@@ -860,7 +861,8 @@ stays visible, instead of being replaced silently.
 
 Bathys is built in three dimensions, the way the orrery is, and goes
 further: where the orrery builds most of its models from code,
-Bathys uses real 3D models and textures. Each scene teaches
+Bathys starts with the seafloor and water explorer and adds real 3D
+models and textures of chosen places later. Each scene teaches
 something and links to the objects it shows.
 
 | Scene | Where | What it shows |
