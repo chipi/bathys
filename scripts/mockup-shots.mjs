@@ -103,7 +103,7 @@ for (const page of pages) {
 // The Globe page's states (zoom, Temperature, dive) are only reachable by clicking, so each round also captures them.
 const states = [
   ["zoom1", ['.hud-ctl button[aria-label="Zoom in"]']],
-  ["zoom1-notemp", ['.hud-ctl button[aria-label="Zoom in"]', '.g-layers label:has-text("Temperature") input']],
+  ["zoom1-temp", ['.hud-ctl button[aria-label="Zoom in"]', '.g-layers label:has-text("Temperature") input']],
   ["zoom2", ['.hud-ctl button[aria-label="Zoom in"]', '.hud-ctl button[aria-label="Zoom in"]']],
   ["under", [".hud-dive"]],
 ];
