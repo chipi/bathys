@@ -195,6 +195,7 @@ or a legend (§10.5). Hex values are set in the prototype phase.
 | Caption | Inter | 400 Regular | 12px | Image credits, footnotes |
 
 Typographic voice rules:
+
 - Display text is light (200–300 weight). The ocean is vast, not aggressive.
 - Data is monospaced, always. Every depth reading, pressure value, tissue percentage, temperature anomaly, date stamp and product version.
 - Labels are ALL CAPS with wide letter-spacing.
@@ -393,8 +394,8 @@ vessel cutaway, SP-350 Diving Saucer profile, Conshelf chapters
 Index pages per kind (places, species, vessels, habitats, fleets,
 expeditions, people, institutions, events) with filter chips
 (Era, Ocean/Region, Type, Depth Range, IUCN status) and a
-scrubable timeline for kinds that have dates. Cards: front (image
-+ name + type), back (key facts + links), as in v0.2.
+scrubable timeline for kinds that have dates. Cards: front (image,
+name and type), back (key facts + links), as in v0.2.
 
 Entity pages follow one pattern (§8). Species pages keep the v0.2
 expanded card content: hero image, common and scientific name,
@@ -416,6 +417,7 @@ top-right.
 ### 6.7 Lab
 
 **Desktop simulator — three panels:**
+
 - Left: Dive Plan Builder (depth/time canvas, free-draw, gas cards)
 - Centre: 16 Tissue Compartment bars (Bühlmann compartments,
   real-time fill, ceiling depth shown large)
@@ -591,6 +593,7 @@ is part of the claim that anyone can use it.
 ### 10.1 Contrast ✅ LOCKED
 
 All text meets WCAG 2.1 AA:
+
 - Normal text (< 18px): minimum 4.5:1
 - Large text (≥ 18px or ≥ 14px bold): minimum 3:1
 - UI components and graphical objects: minimum 3:1

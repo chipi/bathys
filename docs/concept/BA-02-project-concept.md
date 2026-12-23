@@ -635,6 +635,7 @@ Five categories of vessel cards. Fleet entries as a special
 wider card type providing institutional context.
 
 **Vessel card template fields:**
+
 - Type (Research vessel / HOV / ROV / AUV / Habitat)
 - Builder, operator, commission/active dates
 - Technical specs (length, displacement, depth rating, endurance)
@@ -800,6 +801,7 @@ that site's profile.
 **Section 2 — Decompression Simulator**
 
 Desktop: three-panel canvas.
+
 - Left: Dive Plan Builder (drag-to-draw depth/time profile, gas cards dragged to depth ranges)
 - Centre: 16 Tissue Compartment bars (Bühlmann compartments, real-time fill, ceiling shown)
 - Right: Deco Schedule (updates real-time, model selector: ZHL-16C / VPM-B / RGBM / Haldane 1908)

@@ -26,36 +26,36 @@ Scope read: `git diff 3adb788..HEAD` (BA-00..BA-06, brief), all 10 files in `doc
 
 ### Should-fix
 
-5. **Row-count error in the storage calc.** `BA-04:929` "~75,000 Postgres rows" for the 365-day backfill. 1,800 rows/day × 365 ≈ 657,000 rows (~80 MB). "75" is the 5° grid's MB/year growth mislabelled. Everything else checks: 1,547,778 × 16,549 = 25.61 GB; 1981-09-01→2026-12-22 inclusive = 16,549 days; 1.65M / 28.1M / 695M rows; 137.5 GB ERDDAP; 23 GB cube.
+1. **Row-count error in the storage calc.** `BA-04:929` "~75,000 Postgres rows" for the 365-day backfill. 1,800 rows/day × 365 ≈ 657,000 rows (~80 MB). "75" is the 5° grid's MB/year growth mislabelled. Everything else checks: 1,547,778 × 16,549 = 25.61 GB; 1981-09-01→2026-12-22 inclusive = 16,549 days; 1.65M / 28.1M / 695M rows; 137.5 GB ERDDAP; 23 GB cube.
 
-6. **OceanCanvas reuse overstated for slice 1.** `oceancanvas: pipeline/src/oceancanvas/tasks/fetch.py:27-31` fetches `sst` only, cropped to a processing region, from ERDDAP. Slice 1 needs global `anom` from NCEI: the fetch task is new code; what carries over is retry/backoff, processing and render. `BA-03:102` "Live in OceanCanvas" and BA-04 §14.1/§14.3.1 should say so. Also OBIS in OceanCanvas is per-species (`tasks/obis.py:29-36`), not "by region" (`BA-03:339`).
+2. **OceanCanvas reuse overstated for slice 1.** `oceancanvas: pipeline/src/oceancanvas/tasks/fetch.py:27-31` fetches `sst` only, cropped to a processing region, from ERDDAP. Slice 1 needs global `anom` from NCEI: the fetch task is new code; what carries over is retry/backoff, processing and render. `BA-03:102` "Live in OceanCanvas" and BA-04 §14.1/§14.3.1 should say so. Also OBIS in OceanCanvas is per-species (`tasks/obis.py:29-36`), not "by region" (`BA-03:339`).
 
-7. **OISST preliminary files (not verified; I believe).** NCEI posts a preliminary daily file replaced by a final one about two weeks later. If true, "immutable raw file + sha256" and "idempotent re-run" (BA-04 §14.2, §14.3) need a product-state field and a re-fetch rule, and BA-06 §3.5 needs `product_state`. Verify on the NCEI directory listing before writing the fetch job.
+3. **OISST preliminary files (not verified; I believe).** NCEI posts a preliminary daily file replaced by a final one about two weeks later. If true, "immutable raw file + sha256" and "idempotent re-run" (BA-04 §14.2, §14.3) need a product-state field and a re-fetch rule, and BA-06 §3.5 needs `product_state`. Verify on the NCEI directory listing before writing the fetch job.
 
-8. **"Spot an error?" has no write path and no home for most corrections.** `docs/concept/BA-05-design-system.md:503-507` files a correction against a record id, but BA-04 §16.1 says Bathys reads only from `public-api`, and `correction_history` exists only on the machine-made Claim record (`BA-06:406`, `machine_made: true`), while the link sits on stories, method blocks and curated Atlas pages (web-repo JSON). Fix: name the endpoint (a `bathys-ocean` POST route on the app plane, rate-limited, or mailto) and add `correction_history` to §3.10 and curated entries.
+4. **"Spot an error?" has no write path and no home for most corrections.** `docs/concept/BA-05-design-system.md:503-507` files a correction against a record id, but BA-04 §16.1 says Bathys reads only from `public-api`, and `correction_history` exists only on the machine-made Claim record (`BA-06:406`, `machine_made: true`), while the link sits on stories, method blocks and curated Atlas pages (web-repo JSON). Fix: name the endpoint (a `bathys-ocean` POST route on the app plane, rate-limited, or mailto) and add `correction_history` to §3.10 and curated entries.
 
-9. `BA-06:198` `refresh_cadence` enum lacks weekly (CRW Outlook), hourly (NDBC), quarterly (WOD), event-driven, on demand used in BA-03. Widen or point at BA-03 §0.1.
+5. `BA-06:198` `refresh_cadence` enum lacks weekly (CRW Outlook), hourly (NDBC), quarterly (WOD), event-driven, on demand used in BA-03. Widen or point at BA-03 §0.1.
 
-10. `BA-06:907` climatology question still open; closed for slice 1.
+6. `BA-06:907` climatology question still open; closed for slice 1.
 
-11. **CRW storage is the slice-2 risk.** 5 km grid = 7200 × 3600 = 25.9M cells/day, 25× OISST; ~15,300 days since 1985; five daily products. At even 10 MB/day/product compressed (unmeasured) the full raw archive exceeds 2 TB vs OISST's 25.6 GB. Before CRW is "second Globe layer" (`BA-03:215`), choose the subset (reef-pixel mask, daily alert CSV stats, regional virtual stations, or a recent window) and measure one file. Also: CRW is missing from the BA-03 §9 Globe row (`:835`, only Pulse secondary), and its Status should be "Specced in OceanCanvas" per the §0.1 enum.
+7. **CRW storage is the slice-2 risk.** 5 km grid = 7200 × 3600 = 25.9M cells/day, 25× OISST; ~15,300 days since 1985; five daily products. At even 10 MB/day/product compressed (unmeasured) the full raw archive exceeds 2 TB vs OISST's 25.6 GB. Before CRW is "second Globe layer" (`BA-03:215`), choose the subset (reef-pixel mask, daily alert CSV stats, regional virtual stations, or a recent window) and measure one file. Also: CRW is missing from the BA-03 §9 Globe row (`:835`, only Pulse secondary), and its Status should be "Specced in OceanCanvas" per the §0.1 enum.
 
-12. **One merged layer, two baselines.** "Marine Heatwaves and Bleaching Alerts" (`BA-02:136`, `BA-04:168`, `BA-05:326`) combines OISST-derived heatwaves (1971–2000) and CRW alerts (1985–1990+1993) while `BA-03:246-250` forbids one scale. Fix: two layers, or categorical only with both baselines in the legend.
+8. **One merged layer, two baselines.** "Marine Heatwaves and Bleaching Alerts" (`BA-02:136`, `BA-04:168`, `BA-05:326`) combines OISST-derived heatwaves (1971–2000) and CRW alerts (1985–1990+1993) while `BA-03:246-250` forbids one scale. Fix: two layers, or categorical only with both baselines in the legend.
 
-13. `docs/concept/BA-02-project-concept.md:851` "Never needs an account" asserts an outcome OQ-15/OQ-17 defer. Soften.
+9. `docs/concept/BA-02-project-concept.md:851` "Never needs an account" asserts an outcome OQ-15/OQ-17 defer. Soften.
 
-14. GEBCO reads as runtime third-party tiles: `BA-03:69` "GEBCO tile service (WMS/WMTS) preferred", `BA-04:146` "GEBCO tiles". State tiles are cut by the pipeline/build and served from Bathys's origin.
+10. GEBCO reads as runtime third-party tiles: `BA-03:69` "GEBCO tile service (WMS/WMTS) preferred", `BA-04:146` "GEBCO tiles". State tiles are cut by the pipeline/build and served from Bathys's origin.
 
 ### Consider
 
-15. `BA-03:244` "use CRW's wording, never Bathys's own", but `BA-02:267` and `BA-06:491` use "severe heat stress" (Ocean Data Bank's phrase). Use "Alert Level 2 (DHW ≥ 8)".
-16. `BA-03:230-234`: preface "each with HotSpot ≥ 1" is false for the Bleaching Watch row, which also sits under a "DHW" column header.
-17. `BA-02:374` "fifty-six years… Sentinel 2027": 1969+56 = 2025.
-18. `BA-04:575` OQ-10 keeps the old question text after "Closed for slice 1".
-19. `BA-04:1128` `a local path` is a local path; name the repo.
-20. Research notes: no secrets, emails, IPs or personal names found. `docs/research/2026-12-22-noaa-coral-reef-watch.md:108` sample citation path (`pub/sod/…/v3.1/`) differs from `:67` (`pub/socd/…/v3.1_op/`); say the sample is 2020's. `docs/research/README.md:14` says fintel "Used in: brief"; the brief never mentions fintel. The close-listening note carries prod corpus metrics and private internals: fine while private, so add "scrub docs/research" to OQ-19. Orrery note calls Orrery "no-backend" then lists lab-api and MCP servers.
-21. `BA-05:37` "Reef content is rich blue-green": no reef register exists.
-22. Reuse kit offers PNG/SVG from non-redistributable sources (`BA-05:499-501`) while §4.2 says derived values inherit the strictest redistribution; state why a rendered chart counts as display.
+ 1. `BA-03:244` "use CRW's wording, never Bathys's own", but `BA-02:267` and `BA-06:491` use "severe heat stress" (Ocean Data Bank's phrase). Use "Alert Level 2 (DHW ≥ 8)".
+ 2. `BA-03:230-234`: preface "each with HotSpot ≥ 1" is false for the Bleaching Watch row, which also sits under a "DHW" column header.
+ 3. `BA-02:374` "fifty-six years… Sentinel 2027": 1969+56 = 2025.
+ 4. `BA-04:575` OQ-10 keeps the old question text after "Closed for slice 1".
+ 5. `BA-04:1128` `a local path` is a local path; name the repo.
+ 6. Research notes: no secrets, emails, IPs or personal names found. `docs/research/2026-12-22-noaa-coral-reef-watch.md:108` sample citation path (`pub/sod/…/v3.1/`) differs from `:67` (`pub/socd/…/v3.1_op/`); say the sample is 2020's. `docs/research/README.md:14` says fintel "Used in: brief"; the brief never mentions fintel. The close-listening note carries prod corpus metrics and private internals: fine while private, so add "scrub docs/research" to OQ-19. Orrery note calls Orrery "no-backend" then lists lab-api and MCP servers.
+ 7. `BA-05:37` "Reef content is rich blue-green": no reef register exists.
+ 8. Reuse kit offers PNG/SVG from non-redistributable sources (`BA-05:499-501`) while §4.2 says derived values inherit the strictest redistribution; state why a rendered chart counts as display.
 
 ### OISST recommendation and CRW-as-second-layer
 

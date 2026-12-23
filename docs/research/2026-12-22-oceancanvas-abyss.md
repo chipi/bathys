@@ -10,6 +10,7 @@
 **OceanCanvas: strong overlap with Bathys. Abyss: little overlap.**
 
 ## chipi/oceancanvas
+
 - **Purpose:** "Generative ocean art that the data performs daily." A daily 06:00 UTC pipeline fetches open ocean data and renders it through authored YAML "recipes". It accumulates one PNG per recipe per day, and some recipes run back to 1981 (README.md).
 - **Stack:**
   - `pipeline/` is Python with Prefect, in 6 tasks: discover, fetch, process, payload, render, manifest. It uses dlt for REST ingestion, xarray/NetCDF, and Puppeteer + p5.js for rendering (`sketches/`: field, particles, scatter, composite, coastline).
@@ -45,6 +46,7 @@ and dive-physics encyclopedia content: ideas and content transfer, its
 Swift code does not. Details of the private repo are not published.
 
 ## Not covered
+
 - I did not read the full concept, ADR or PRD files beyond the README, `data-sources.md` and directory listings.
 - I did not build or run either repo, and I did not check test or CI state.
 - I did not inspect the Bathys concept docs, so the overlap claims are inferred from your tab list.

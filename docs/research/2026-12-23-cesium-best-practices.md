@@ -232,11 +232,11 @@ What can be emulated or automated:
 
 ### V1
 
-6. **Move terrain to quantized-mesh** or spike `cesium-martini`: gains normals, adaptive triangles and no per-tile callback. Check the licence of each tool first (CTB reports no standard licence to GitHub; tin-terrain is MIT but archived; pydelatin MIT; martini ISC) (section 2).
-7. **Lazy-load Cesium** with a dynamic import on the explorer route in SvelteKit, pin the exact Cesium version, set `CESIUM_BASE_URL` with `define` and copy assets as in the Cesium blog, and state in the budget whether workers and assets count toward the 1.5 MB (section 5).
-8. **WebGL 2 gate and static fallback**; catch widget construction errors; feature-gate the volume on `EXT_color_buffer_float` and 3D-texture limits; plan Android for 8192 textures (section 9).
-9. **Spike the buffer primitives** (`BufferPolylineCollection` plus batch `setPositions`, 1.140 to 1.146) against the private-API trails for 5,000 segments on a mid-range phone; keep the custom path until it matches (section 4).
-10. **Touch and camera pass:** device-test pinch, tilt and inertia; clamp the camera above the seabed in `preRender` (collision is off); judge `flyTo` motion on a phone; check imagery anisotropy and merge area imagery layers into the global pyramid where possible (sections 3, 6).
+1. **Move terrain to quantized-mesh** or spike `cesium-martini`: gains normals, adaptive triangles and no per-tile callback. Check the licence of each tool first (CTB reports no standard licence to GitHub; tin-terrain is MIT but archived; pydelatin MIT; martini ISC) (section 2).
+2. **Lazy-load Cesium** with a dynamic import on the explorer route in SvelteKit, pin the exact Cesium version, set `CESIUM_BASE_URL` with `define` and copy assets as in the Cesium blog, and state in the budget whether workers and assets count toward the 1.5 MB (section 5).
+3. **WebGL 2 gate and static fallback**; catch widget construction errors; feature-gate the volume on `EXT_color_buffer_float` and 3D-texture limits; plan Android for 8192 textures (section 9).
+4. **Spike the buffer primitives** (`BufferPolylineCollection` plus batch `setPositions`, 1.140 to 1.146) against the private-API trails for 5,000 segments on a mid-range phone; keep the custom path until it matches (section 4).
+5. **Touch and camera pass:** device-test pinch, tilt and inertia; clamp the camera above the seabed in `preRender` (collision is off); judge `flyTo` motion on a phone; check imagery anisotropy and merge area imagery layers into the global pyramid where possible (sections 3, 6).
 
 Also: ship a licences page (Apache-2.0 notice, third-party notices, data credits) (section 7).
 

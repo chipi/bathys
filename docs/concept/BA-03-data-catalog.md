@@ -277,7 +277,7 @@ terms-of-use page and the Bathymetry portal page.
 |-------|--------|
 | **What it provides** | Seabed height at 1/16 arc-minute (about 115 m) for European seas: DTM 2024. Finer than GEBCO (about 460 m) where it exists. Prototype 01 used the Mediterranean, the North Sea, Channel and Celtic Sea, Iberia and Biscay, and the Azores and the ridge; GEBCO stays in charge elsewhere and on land. |
 | **Access** | ERDDAP griddap dataset `bathymetry_dtm_2024` (variable `elevation`). Fetched in chunks at build time; the browser never calls EMODnet. |
-| **License** | CC BY 4.0 ("data products created by EMODnet are owned by the EU and therefore licensed under Creative Commons CC-BY 4.0"). Credit: "This data product was created by EMODnet (https://emodnet.ec.europa.eu/en/), and is owned by the EU and licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) license." Citation: EMODnet Bathymetry Consortium (2024), EMODnet Digital Bathymetry (DTM 2024), doi:10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1. **Not to be used for navigation or safety at sea** (ERDDAP metadata). |
+| **License** | CC BY 4.0 ("data products created by EMODnet are owned by the EU and therefore licensed under Creative Commons CC-BY 4.0"). Credit: "This data product was created by EMODnet (<https://emodnet.ec.europa.eu/en/>), and is owned by the EU and licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) license." Citation: EMODnet Bathymetry Consortium (2024), EMODnet Digital Bathymetry (DTM 2024), doi:10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1. **Not to be used for navigation or safety at sea** (ERDDAP metadata). |
 | **Characteristics** | Referenced to the lowest astronomical tide; GEBCO to mean sea level. The difference is not corrected in the prototype; it shows only in the 0 to 10 m tint steps. |
 | **Ingest mode** | Build-time |
 | **Cadence** | Static; periodic releases |
@@ -295,7 +295,7 @@ into one land layer: Blue Marble everywhere, Sentinel-2 in four regions.
 |-------|--------|
 | **What it provides** | Satellite colour for land. **NASA Blue Marble: Next Generation**, topography version, July 2004, 500 m per pixel. **EOX Sentinel-2 cloudless 2016** (layer `s2cloudless`), finer, used in four prototype regions (Adriatic, Azores, Gibraltar, Mariana). |
 | **Access** | Blue Marble: eight JPEG files from NASA Earth Observatory, downloaded once. Sentinel-2: tiles from EOX's public WMTS endpoint, fetched once at build time, only tiles that touch land, at a slow rate (about 10 tiles a second; 49,241 tiles, 619 MB in the second run). Raw tiles are never served; only the composites. |
-| **License** | Blue Marble: NASA's page asks "please credit NASA Earth Observatory"; NASA's media guidelines say its imagery is generally not subject to copyright in the United States, with NASA acknowledged and no implied endorsement (read 2026-12-22). Sentinel-2 2016: CC BY 4.0; credit "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)". EOX asks that the raw tiles are not resold or redistributed as a standalone dataset, and a Fair Use Policy applies (read 2026-12-23). Later EOX vintages (2018 on) are non-commercial or paid and are not used. |
+| **License** | Blue Marble: NASA's page asks "please credit NASA Earth Observatory"; NASA's media guidelines say its imagery is generally not subject to copyright in the United States, with NASA acknowledged and no implied endorsement (read 2026-12-22). Sentinel-2 2016: CC BY 4.0; credit "EOxCloudless <https://cloudless.eox.at> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)". EOX asks that the raw tiles are not resold or redistributed as a standalone dataset, and a Fair Use Policy applies (read 2026-12-23). Later EOX vintages (2018 on) are non-commercial or paid and are not used. |
 | **Ingest mode** | Build-time |
 | **Cadence** | Static |
 | **Status** | New |
@@ -376,7 +376,7 @@ New or changed protected areas, compared between monthly WDPA releases, to show 
 |-------|--------|
 | **What it provides** | Stable named ocean-region and EEZ geometries; the region set the MVP aggregates observations into |
 | **Ingest mode** | Platform job (one-time load, rare refresh) |
-| **License** | CC-BY: "Marine Regions' products have been licensed under CC-BY since Maritime Boundaries version 11 (2019)" (marineregions.org disclaimer, read 2026-12-22). Not for legal, resource-exploration or navigational use; the data "has no legal value". Users are asked to notify info@marineregions.org of use in products. |
+| **License** | CC-BY: "Marine Regions' products have been licensed under CC-BY since Maritime Boundaries version 11 (2019)" (marineregions.org disclaimer, read 2026-12-22). Not for legal, resource-exploration or navigational use; the data "has no legal value". Users are asked to notify <info@marineregions.org> of use in products. |
 | **Cadence** | Static; versioned releases (to verify) |
 | **Status** | New. IHO sea areas chosen for slice 1, after the 5° grid (operator, 2026-12-22). |
 | **Redistribution** | Licence allows it with credit; Marine Regions asks, outside the licence, that the products not be offered for download elsewhere. Bathys honours the request: releases carry derived values per region and link to Marine Regions for the shapes. |
@@ -756,6 +756,7 @@ Habitats share most vessel fields plus additional habitat-specific fields. `moth
   "photography": ["array of photography IDs"]
 }
 ```
+
 **Full habitat inventory:**
 
 | ID | Name | Year | Depth | Capacity | Status | Treatment |
@@ -1014,20 +1015,21 @@ From v0.2, updated:
 
 From the refocus brief §10 (data questions):
 
-7. **Orchestration.** Prefect inside the extension, or the platform scheduler. Proposed: the platform scheduler, no Prefect (BA-04 §14.2; set back to proposed by the operator 2026-12-22). The first extension ADR decides.
-8. **Where region time series live.** Postgres, or ClickHouse later; the trigger is a benchmark.
-9. **MVP storm-track feed.** Which authoritative structured track feed fills the empty slot in §0.3.
-10. **Named climatology for anomalies.** Closed for slice 1: OISST's own `anom`, against the 1971–2000 OI.v2 climatology (read in the ERDDAP dataset metadata, 2026-12-22). Open for later: whether another baseline (WOA23, HadSST4, ESA CCI; or 1991–2020) is offered alongside, always named.
-11. **Incidents.** Removed in v0.4. They return only from an ocean-specific structured source, if one is found and chosen. None is chosen.
-12. **Rights verification.** Every redistribution field marked "to verify", including the six new sources of v0.4 (§2.1, §3.3, §3.4, §4.4), needs the provider's terms read before any open data release. Open question for the platform: whether an Observation's evidence (dataset, variable, time, area) carries the licence.
-13. **Platform changes.** The `Observation` node, emitted `Place` nodes and dataset-pointing evidence do not exist in the platform. They are not a dependency: the `ocean` extension owns them first (BA-04 §13.4); the ocean-neutral platform ADRs follow.
-14. **Decompression engine.** Whether the Lab's decompression work waits for the abyss engine's validation (§8).
+1. **Orchestration.** Prefect inside the extension, or the platform scheduler. Proposed: the platform scheduler, no Prefect (BA-04 §14.2; set back to proposed by the operator 2026-12-22). The first extension ADR decides.
+2. **Where region time series live.** Postgres, or ClickHouse later; the trigger is a benchmark.
+3. **MVP storm-track feed.** Which authoritative structured track feed fills the empty slot in §0.3.
+4. **Named climatology for anomalies.** Closed for slice 1: OISST's own `anom`, against the 1971–2000 OI.v2 climatology (read in the ERDDAP dataset metadata, 2026-12-22). Open for later: whether another baseline (WOA23, HadSST4, ESA CCI; or 1991–2020) is offered alongside, always named.
+5. **Incidents.** Removed in v0.4. They return only from an ocean-specific structured source, if one is found and chosen. None is chosen.
+6. **Rights verification.** Every redistribution field marked "to verify", including the six new sources of v0.4 (§2.1, §3.3, §3.4, §4.4), needs the provider's terms read before any open data release. Open question for the platform: whether an Observation's evidence (dataset, variable, time, area) carries the licence.
+7. **Platform changes.** The `Observation` node, emitted `Place` nodes and dataset-pointing evidence do not exist in the platform. They are not a dependency: the `ocean` extension owns them first (BA-04 §13.4); the ocean-neutral platform ADRs follow.
+8. **Decompression engine.** Whether the Lab's decompression work waits for the abyss engine's validation (§8).
 
 ---
 
 ## Appendix A — Primary Literature
 
 ### Decompression Science
+
 - Bühlmann, A.A. (1984, revised 2002). *Decompression — Decompression Sickness*. Springer. ISBN 3-540-42979-5
 - Yount, D.E. & Hoffman, D.C. (1986). On the use of a bubble formation model to calculate diving tables. *Aviation, Space & Environmental Medicine*, 57(2), 149–156
 - Yount, D.E. (1979). Skins of varying permeability. *Journal of the Acoustical Society of America*, 65(6), 1430–1439
@@ -1037,12 +1039,14 @@ From the refocus brief §10 (data questions):
 - Lindholm, P. & Lundgren, C.E.G. (2009). *Journal of Applied Physiology*, 106(1), 284–292. doi:10.1152/japplphysiol.90991.2008
 
 ### Ocean Science
+
 - GEBCO Compilation Group (2026). *GEBCO 2026 Grid*. doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa (current release; the terrain source)
 - GEBCO Compilation Group (2023). *GEBCO 2023 Grid*. doi:10.5285/f98b053b-0cbc-6c23-e053-6c86abc0af7b (cited in v0.2)
 - Costello, M.J. et al. (2010). *PLoS ONE*, 5(8), e12110
 - Hoegh-Guldberg, O. et al. (2007). *Science*, 318(5857), 1737–1742
 
 ### Figures in BA-01 (sourced 2026-12-22)
+
 - **71% of the surface:** NOAA Global Ocean Monitoring and Observing, "the ocean covers 71% of the Earth's surface" (globalocean.noaa.gov). Other NOAA pages round to "nearly 71%" or "more than 70 percent".
 - **About half of Earth's oxygen:** NOAA National Ocean Service, "How much oxygen comes from the ocean?": "About half of Earth's oxygen comes from the ocean; about the same amount is consumed by marine life" (oceanservice.noaa.gov/facts/ocean-oxygen.html, updated 2026-09-23). The vision's earlier "half the oxygen we breathe" overstated it: the ocean's marine life consumes about as much as it produces.
 - **More than 90% of excess heat:** IPCC (2019), *Special Report on the Ocean and Cryosphere in a Changing Climate*, Summary for Policymakers: the ocean "has taken up more than 90% of the excess heat in the climate system" since 1970 (high confidence). IPCC AR6 WG1 (2021) gives 91% for 1971–2018; the exact section of the final AR6 text is to confirm.

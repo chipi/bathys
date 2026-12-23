@@ -161,7 +161,7 @@ A globe with GEBCO terrain and a bathymetric texture. Orbit controls
 for drag, zoom, tilt. Auto-rotation on load, stops on first
 interaction. The globe module is lazy-loaded (§7.3).
 
-```
+```text
 GlobeScene
   ├── CesiumJS globe (ADR-001)
   │     ├── BathymetricLayer (GEBCO tiles cut by the pipeline, served from Bathys)
@@ -277,7 +277,7 @@ position (OQ-18).
 
 ### 4.2 Species data architecture ✅ LOCKED
 
-```
+```text
 SpeciesCard component
   ├── StaticData (curated entity, prerendered, instant)
   ├── Occurrences (platform API: occurrence counts and map)
@@ -292,6 +292,7 @@ now an ingested source (OceanCanvas already fetches them daily,
 ### 4.3 Image pipeline ✅ LOCKED
 
 Build-time pipeline (same approach as Orrery):
+
 1. Source images ingested from owner archive and licensed sources
 2. Metadata extracted (photographer, license, source URL, date)
 3. Resized to 400/800/1200/2400px, converted to WebP with JPEG fallback
@@ -311,7 +312,7 @@ flagged unvalidated (OQ-13).
 
 ### 5.1 Module structure ✅ LOCKED
 
-```
+```text
 /src/deco/
   ├── constants/
   │     ├── buhlmann-zh16c.ts    — ZHL-16C coefficients (cited to Bühlmann 2002)
@@ -432,7 +433,7 @@ defined in BA-02):
 The six fixed tabs give way to surfaces built on the platform's
 objects (brief decision, 2026-12-22). BA-02 defines each surface.
 
-```
+```text
 /                      → Globe
 /pulse                 → Pulse (ocean today and this year; events)
 /stories               → Stories
@@ -523,7 +524,7 @@ API and dataset releases (§16). Only the deployment config in
 
 Curated attribution stays as structured JSON in the web repo:
 
-```
+```text
 /src/data/credits/
   ├── institutions.json
   ├── papers.json
@@ -715,7 +716,7 @@ arrangement.
 
 ### 12.3 Translation file structure ✅ LOCKED (structure), 🔶 PROPOSED (file list)
 
-```
+```text
 messages/
   en-US.json                       — the only file until Bathys is stable
   ar.json  de.json  es.json  fr.json  hi.json  it.json  ja.json

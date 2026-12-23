@@ -1,0 +1,15 @@
+# Work in progress
+
+Working notes: plans, briefs and requirements that are still moving. When a
+note's decisions settle, they move into the concept documents or an ADR, and
+the note says so at its top.
+
+| Note | What it is |
+|---|---|
+| [Next phase plan](2026-12-23-next-phase-plan.md) | Close the 3D prototype, then four streams on the platform |
+| [Platform data types: requirements](2026-12-23-platform-data-types-requirements.md) | What the platform needs for non-text content types; input to a platform RFC |
+| [Engine bake-off](2026-12-23-engine-bake-off.md) | How CesiumJS and MapLibre were to be compared |
+| [Prototype plan](2026-12-22-prototype-plan.md) | The prototypes, the moodboard and the mock-up approach |
+| [Slice 1 brief](2026-12-22-slice-1-brief.md) | Today's ocean anomaly on the globe, with evidence |
+| [Scope v0.4](2026-12-22-scope-v0.4.md) | What Bathys is and is not |
+| [Refocus brief (v0.3)](2026-12-22-refocus-brief.md) | The refocus onto the platform; superseded in part by scope v0.4 |

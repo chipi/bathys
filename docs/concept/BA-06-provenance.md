@@ -488,6 +488,7 @@ record (§3.2) decides the second.
 | Cousteau portrait photography | TBD | Enquiry not yet sent |
 
 **Action plan:**
+
 1. Build the Cousteau story collection (Stories surface) with public domain fallback content first
 2. Draft formal request: educational, non-commercial, full attribution
 3. Send to cousteau.org and Ocean Futures Society in parallel
@@ -495,6 +496,7 @@ record (§3.2) decides the second.
 5. If declined: document decision, maintain fallback permanently
 
 **Fallback content if licensing fails:**
+
 - Wikimedia Commons historical Cousteau photographs (CC-BY or public domain)
 - NOAA archival Conshelf II photographs (public domain)
 - Own illustrations (Calypso cutaway, SP-350 profile) are original work — fully clear
@@ -504,9 +506,9 @@ record (§3.2) decides the second.
 
 ## 6. The Content Audit Checklists
 
-### For every image:
+### For every image
 
-```
+```text
 □ Source URL documented and reachable
 □ Photographer name confirmed (not "unknown")
 □ License confirmed directly from source, not inferred
@@ -523,9 +525,9 @@ record (§3.2) decides the second.
 □ Image ID unique in photography.json
 ```
 
-### For every dataset:
+### For every dataset
 
-```
+```text
 □ Dataset name and provider confirmed
 □ Access URL working and documented
 □ License confirmed from provider's own documentation
@@ -538,9 +540,9 @@ record (§3.2) decides the second.
 □ Version or date of the product recorded
 ```
 
-### For every algorithm:
+### For every algorithm
 
-```
+```text
 □ Primary source paper cited with DOI
 □ Coefficient tables cited to specific pages in source
 □ Implementation file exists in /src/deco/
@@ -549,9 +551,9 @@ record (§3.2) decides the second.
 □ Test validation source documented in algorithm record
 ```
 
-### For every curated text entry:
+### For every curated text entry
 
-```
+```text
 □ Every specific claim traceable to a source
 □ Source cited inline or in a notes field
 □ Text is original writing — not copied from Wikipedia
@@ -559,9 +561,9 @@ record (§3.2) decides the second.
 □ No image used without a corresponding photography record
 ```
 
-### For every observation evidence record:
+### For every observation evidence record
 
-```
+```text
 □ Dataset record exists and is approved
 □ Product version taken from the provider, not assumed
 □ Variable name and unit match the provider's metadata
@@ -573,13 +575,13 @@ record (§3.2) decides the second.
 □ The value can be rebuilt from the raw file by the recorded processing version
 ```
 
-### For every source document:
+### For every source document
 
 Removed in v0.4.
 
-### For every 3D model:
+### For every 3D model
 
-```
+```text
 □ Subject is an Atlas object id
 □ Licence confirmed from the source, not inferred
 □ If modifications not permitted, no optimisation beyond lossless
@@ -590,9 +592,9 @@ Removed in v0.4.
 □ credit_line composed; model shows it in its viewer
 ```
 
-### For every data story and Pulse chart:
+### For every data story and Pulse chart
 
-```
+```text
 □ Method record (§3.10) complete: all seven parts present
 □ Every threshold stated as a number, marked provider or bathys
 □ "What it's not" names at least one claim the chart does not make
@@ -602,9 +604,9 @@ Removed in v0.4.
 □ "Spot an error?" link present
 ```
 
-### For every event:
+### For every event
 
-```
+```text
 □ Detected: method and method version recorded, and derived_from lists
   every observation evidence record used
 □ Confirmed: a record evidence names the provider, record id, retrieval
@@ -626,7 +628,7 @@ extended) and pipeline gates in the platform and the `ocean` extension.
 Provenance validation CI gate runs before the build. Assets with
 `audit_status: pending` or `audit_status: rejected` are excluded.
 
-```
+```text
 scripts/pipeline/
   ├── images.ts         — image processing pipeline
   ├── validate.ts       — provenance validation (CI gate)
@@ -692,7 +694,7 @@ warning.
 
 ## 8. Folder Structure
 
-```
+```text
 docs/provenance/
   ├── README.md              — summary + quick-start
   ├── AUDIT-LOG.md           — running log of audit decisions
@@ -738,6 +740,7 @@ content is hand-written in Svelte components. Adding an asset and
 updating its record is the only step.
 
 **Sections generated:**
+
 - **Institutions** — cards sorted by country then name
 - **Photography** — searchable/filterable gallery by license type
 - **Datasets** — table with provider, license, refresh cadence, redistribution, product version
