@@ -30,18 +30,22 @@ surface serves the ones it is for (`docs/prd/BA_PA.md` §audiences).
 
 ## Product Purpose
 
-Bathys is an orrery for the ocean: an educational site built in three
+Bathys is an orrery for the ocean: a platform, not a website (owner,
+2026-12-23). It is an ocean data platform plus more: built in three
 dimensions, where you begin with the whole planet, go below the surface into
-the seafloor and water, and follow stories, places, species and expeditions,
-with real data behind every number. Success is a visitor who goes deeper than
-they meant to and leaves knowing where each fact comes from.
+the seafloor and water, work with the ocean's live and historic data, and
+follow stories, places, species and expeditions, with real data behind every
+number. Most surfaces are working screens (Globe, Pulse, Atlas, Data); Stories
+and Science are read; Home is the platform's front screen. Success is a
+visitor who goes deeper than they meant to and leaves knowing where each fact
+comes from.
 
 ## Positioning
 
 Evidence on every claim, a way down from the globe to the seabed, and the ocean
 today set in a record that starts in 1981, all on open data that is shown and
-credited, never redistributed. It is not an API hub, a data portal, a news
-site or a dive planner.
+credited, never redistributed. It is a data platform you work in, not an
+API hub or a download portal, a news site or a dive planner.
 
 ## Operating Context
 
