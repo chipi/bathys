@@ -107,7 +107,7 @@ first"), shaped to move onto the RFC's mechanism without changing ids.
    grid cell or a named area) or a lon/lat bounding box. Arbitrary
    geometry waits for R10.
 4. **R9 query shapes, on a dev database holding one variable for 365 days
-   over ~2,000 cells (~730,000 value rows plus evidence):**
+   over 2,028 cells (~740,000 value rows plus evidence):**
    - (a) one place's daily series for 365 days: under 200 ms;
    - (b) one day's values for all places: under 200 ms;
    - (c) one bounding box (e.g. 30°×30°, ~36 cells) for 30 days: under
