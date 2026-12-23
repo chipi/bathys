@@ -185,9 +185,11 @@ What state is shared across surfaces and what survives a visit.
 - The Globe state holds the active layers, the viewport depth, the
   selected feature and the time cursor (BA-04 §7.2).
 - The Lab is stateless by design: it saves no dive plan.
-- The story player resumes from where the listener left.
-- Whether any state persists between visits (sessionStorage or
-  cookies) is open: OQ-18 in BA-04 §21.
+- The story player resumes from where the listener left within the
+  visit.
+- Nothing persists between visits: no cookies, no localStorage, no
+  sessionStorage (owner, 2026-12-23; BA-04 §4.1). The quality tier is
+  detected again on each visit.
 
 ## entry-points
 

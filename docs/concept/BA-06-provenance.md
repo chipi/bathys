@@ -60,7 +60,7 @@ and live in the platform's database.
 
 | Category | Volume | Record lives in | Primary risk |
 |----------|--------|-----------------|-|
-| **Owner photography** | Medium (~100–300 images) | web repo, `photography.json` | Watermark and credit line required |
+| **Owner photography** | Medium (~100–300 images) | web repo, `photography.json` | A credit line in caption and metadata on every image; no watermark (owner, 2026-12-23) |
 | **Creative Commons photography** | High (~500–1000 images) | web repo, `photography.json` | SA licences restrict derivatives |
 | **Institutional photography** | Low (~50–100 images) | web repo, `photography.json` | Cousteau Society TBD |
 | **Algorithm implementations** | Low (~4 algorithms) | web repo, `algorithms.json` | Must cite source paper in code |
@@ -81,8 +81,8 @@ provenance are produced by ingestion and enrichment jobs on a schedule,
 so the platform stores them next to the data they describe, and the web
 app reads them through the platform API. The build-time credit JSON files
 in the web repo and the platform records are two halves of one Credits
-page: `datasets.json` is not hand-edited in v0.3, it is exported from the
-platform's dataset records (PROPOSED; see OQ-51 in BA-04 §21).
+page: `datasets.json` is not hand-edited in v0.3, it is generated from the
+platform's dataset records (owner, 2026-12-23; OQ-51 in BA-04 §21.4).
 
 "The platform" is the intelligence platform Bathys builds on: the public
 `podcast_scraper` repo (the name is changing). Ocean record types are added by the `ocean` extension. No schema, route or identifier below carries the repo name.
@@ -115,7 +115,6 @@ Every image has exactly one record in `/src/data/credits/photography.json`.
   "commercial_use_permitted": "boolean",
   "modifications_permitted": "boolean",
   "credit_line": "string — exact credit line for the UI",
-  "watermark_required": "boolean",
   "surfaces_used": ["array of surface IDs: globe | pulse | stories | atlas | science | lab | data"],
   "audit_status": "pending | approved | rejected",
   "audit_notes": "string | null",
@@ -138,14 +137,13 @@ Every image has exactly one record in `/src/data/credits/photography.json`.
   "date_taken": "2023-03",
   "date_obtained": "2026-05-14",
   "license": "owner",
-  "license_url": null,
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "source_page_url": "owner-archive",
   "attribution_required": true,
   "share_alike_required": false,
-  "commercial_use_permitted": false,
-  "modifications_permitted": false,
+  "commercial_use_permitted": true,
+  "modifications_permitted": true,
   "credit_line": "© [Owner name] — [Owner website]",
-  "watermark_required": true,
   "surfaces_used": ["atlas", "lab"],
   "audit_status": "approved",
   "audit_notes": null,
@@ -175,7 +173,6 @@ Every image has exactly one record in `/src/data/credits/photography.json`.
   "commercial_use_permitted": true,
   "modifications_permitted": true,
   "credit_line": "MBARI — CC BY 4.0",
-  "watermark_required": false,
   "surfaces_used": ["atlas"],
   "audit_status": "approved",
   "audit_notes": null,
@@ -496,7 +493,7 @@ site but excluded from open-data releases (§4.2).
 
 | License | Attribution | Commercial use | Modifications | Share-alike | Bathys verdict |
 |---------|------------|----------------|---------------|-------------|----------------|
-| **Owner** | Yes — credit + watermark | No | No | No | ✅ Admitted |
+| **Owner** | Yes — credit line in caption and metadata; no watermark. CC BY 4.0 (owner, 2026-12-23) | Yes | Yes | No | ✅ Admitted |
 | **CC0** | No (recommended) | Yes | Yes | No | ✅ Admitted freely |
 | **Public domain** | No (recommended) | Yes | Yes | No | ✅ Admitted freely |
 | **CC-BY** | Yes | Yes | Yes | No | ✅ Admitted |
@@ -507,7 +504,7 @@ site but excluded from open-data releases (§4.2).
 | **Institutional educational** | Yes — per terms | No | Per terms | Per terms | ⚠️ Only after written confirmation |
 | **TBD** | — | — | — | — | ❌ Not admitted until resolved |
 
-**CC-BY-SA special note:** Displaying a CC-BY-SA image in Bathys does not make Bathys CC-BY-SA. The share-alike obligation applies to derivative works. Standard display is acceptable. Colour-register grading constitutes a modification — do not apply it to CC-BY-SA images. Apply colour grading only to owner and CC-BY images.
+**CC-BY-SA special note (decided, owner, 2026-12-23, OQ-53):** CC-BY-SA photos are shown unmodified, never colour-graded. Displaying one in Bathys does not make Bathys CC-BY-SA; the share-alike obligation applies to derivative works. Colour-register grading (tinting to the depth colours) would make a derivative that must also be CC-BY-SA, so it is not applied. The depth tint applies only to Bathys's own and public-domain images (and CC-BY images, whose terms allow it).
 
 ### 4.2 Redistribution and open data releases (new in v0.3)
 
@@ -544,9 +541,13 @@ record (§3.2) decides the second.
 
 **Action plan:**
 
+Decided (owner, 2026-12-23, OQ-03): public-domain and openly licensed
+Cousteau material first; the formal request goes to the Cousteau Society
+once Bathys can be shown; no film stills until rights are granted.
+
 1. Build the Cousteau story collection (Stories surface) with public domain fallback content first
 2. Draft formal request: educational, non-commercial, full attribution
-3. Send to cousteau.org and Ocean Futures Society in parallel
+3. Send to cousteau.org and Ocean Futures Society in parallel, once Bathys can be shown
 4. If approved: replace fallback images, update photography records
 5. If declined: document decision, maintain fallback permanently
 
@@ -574,7 +575,7 @@ record (§3.2) decides the second.
 □ commercial_use_permitted correctly set (Bathys = non-commercial)
 □ modifications_permitted correctly set
 □ If modifications not permitted, image used unmodified
-□ If owner photography: watermark applied, credit links to website
+□ If owner photography: credit line in caption and metadata, linking to the website; no watermark
 □ surfaces_used populated with every surface where image appears
 □ Image processed through build pipeline (resized, WebP converted)
 □ Image ID unique in photography.json
@@ -697,13 +698,14 @@ For each image with `audit_status: approved`:
 
 1. **Validate** — confirm source file exists, record complete
 2. **Resize** — four responsive variants: 400px, 800px, 1200px, 2400px
-3. **Convert** — WebP primary, JPEG fallback
+3. **Convert** — WebP and AVIF, JPEG fallback
 4. **Compress** — quality 85 WebP, 80 JPEG
-5. **Watermark** — owner photography only. Small semi-transparent mark,
-   bottom-right. Links to owner photography website in the UI.
+5. **Credit** — write the credit line into the caption data and the
+   image metadata. No watermark on any image (owner, 2026-12-23);
+   owner photography links to the owner's website in the UI.
 6. **Hash** — content-addressed filename: `{id}-{size}-{hash}.webp`
 7. **Write metadata** — update record with processed filenames
-8. **Output** — write to CDN output directory
+8. **Output** — write to the CDN output directory; Cloudflare serves it (BA-04 §4.3)
 
 #### Provenance validation checks
 
@@ -850,15 +852,12 @@ the method version, verification status and any corrections.
 Every open provenance question is listed in BA-04 §21 with its
 context, priority and decider. One line each:
 
-- Cousteau Society licensing, all §5 items, and the film stills of *The Silent World* and *World Without Sun* (high priority, before the Cousteau collection is assembled): OQ-03.
+- Cousteau Society licensing, all §5 items, and the film stills of *The Silent World* and *World Without Sun*: decided 2026-12-23 (public-domain first, ask once Bathys can be shown); the open items stay tracked in §5. OQ-03.
 - The platform RFC on non-text content types, then an ADR for observation evidence, with the `ocean` extension tables as the bridge: OQ-49.
-- Redistribution terms for each MVP source and for the six new structured sources (high priority, before the first dataset release): OQ-47.
+- Redistribution terms for each MVP source and for the six new structured sources (high priority, before the first dataset release): OQ-47. The rights check is in progress (2026-12-23); results land in `docs/research/2026-12-23-rights-check.md`.
 - Where event verification status and correction history live (§3.11): OQ-50.
-- Whether `datasets.json` is exported from the platform or kept hand-curated: OQ-51.
-- Which named climatology anomalies use (closed for slice 1: OISST `anom`, 1971–2000): OQ-10.
-- JAMSTEC and IFREMER image library terms: OQ-52.
-- The CC-BY-SA colour-register grading constraint: OQ-53.
-- Owner photography watermark design and link URL: OQ-54.
+- JAMSTEC and IFREMER image library terms: OQ-52, part of the same rights check. Only images whose terms allow it are used, each credited.
+- Decided 2026-12-23 (BA-04 §21.4): `datasets.json` is generated from the platform (OQ-51); one climatology baseline, OISST `anom` 1971–2000 (OQ-10); CC-BY-SA photos shown unmodified (OQ-53); no watermark, credit line instead (OQ-54).
 
 ---
 

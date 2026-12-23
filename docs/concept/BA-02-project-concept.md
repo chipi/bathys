@@ -161,12 +161,14 @@ showing the nearest date.
 - **Temperature Anomaly** — the difference from a named climatology, daily since 1981. The layer always shows which climatology it uses.
 - **Marine Heatwaves** — regions in a marine heatwave, from the platform's OISST series (1971–2000 baseline).
 - **Bleaching Alerts** — NOAA Coral Reef Watch alert levels over reefs, with CRW's own baseline and wording. A separate layer from heatwaves because the two baselines differ.
-- **Chlorophyll** — NASA satellite phytoplankton density. The North Atlantic spring bloom. The unexpectedly blue tropics.
+- **Chlorophyll** — NASA satellite phytoplankton density at the surface. The North Atlantic spring bloom. The unexpectedly blue tropics. In the explorer, chlorophyll at depth comes from Copernicus Marine and is labelled as a model (owner, 2026-12-23).
+- **Sea Ice** — Arctic and Antarctic ice extent from the NSIDC Sea Ice Index, with the time scrubber (owner, 2026-12-23).
+- **Sea Level** — the sea-level anomaly from Copernicus Marine, with the time scrubber (owner, 2026-12-23).
 - **Depth Zones** — five ocean depth zones as coloured bands.
 - **Marine Protected Areas** — complete WDPA dataset, ~15,000 polygons (WDPA count, shown with its as-of date), colour-coded by IUCN category. 30x30 progress counter.
 - **Biodiversity Hotspots** — Raja Ampat / Coral Triangle, Eastern Tropical Pacific corridor, Red Sea, Coral Sea, Azores.
 - **Argo Floats** — positions of ~4,000 autonomous floats, from the platform's ingestion.
-- **Events** — storms and other data-detected Pulse items, with their verification badge (section 4).
+- **Events** — storms (from NOAA IBTrACS, terms to read) and other data-detected Pulse items, with their verification badge (section 4).
 - **Dive Sites** — top 100 sites from the Atlas.
 - **Places** — regions, vents, trenches and seamounts from the Atlas.
 - **Research Vessels** — where the major research ships are now, each opening its Atlas page (🔶 PROPOSED, BA-04 §3.1).
@@ -193,12 +195,15 @@ heatwave, with start date, duration and category, and coral regions
 under a bleaching alert.
 
 **Storms.** Active and recent storm tracks, from a structured track
-feed.
+feed: NOAA IBTrACS (owner, 2026-12-23; its terms are read before use).
 
 **Incidents.** Removed in v0.4. Bathys no longer extracts incidents
-(spills, pollution, closures) from news or agency text. If incidents
-return, it is only from an ocean-specific structured source, decided
-later (open question).
+(spills, pollution, closures) from news or agency text. Incidents
+stay out of V1 (owner, 2026-12-23): no source covers the world
+cleanly, and regional patches would mislead on a global globe. The
+candidates are recorded in
+`docs/research/2026-12-23-ocean-incident-sources.md`. If incidents
+return, it is only from an ocean-specific structured source.
 
 **This month in the ocean.** A strip of recent changes from six
 structured ocean sources (the sources and their terms are in BA-03):
@@ -236,9 +241,8 @@ is not a monitoring service. Each item shows when it was last updated
 and by which source, so a reader can judge how fresh it is.
 
 Each event is an Atlas object with its own page and timeline; Pulse
-is a feed of them. Which storm-track feed feeds Pulse is decided in
-BA-03; the MVP starts with one temperature anomaly product and one
-storm-track feed.
+is a feed of them. Pulse's storm tracks come from NOAA IBTrACS (BA-03 §4.1); the MVP
+starts with one temperature anomaly product and one storm-track feed.
 
 ---
 
@@ -877,13 +881,24 @@ something and links to the objects it shows.
 | Scene | Where | What it shows |
 |-------|-------|---------------|
 | **Seafloor and water explorer** | Globe | The main 3D (owner, 2026-12-22): zoom from the globe below the sea surface and fly over ridges, valleys, trenches and shelves (GEBCO), with temperature and currents at any depth (Copernicus Marine) as a depth slice, a vertical curtain, or a 3D volume (prototype 01: ray-marched, partial, look untuned). Measured and estimated seafloor look different; the vertical exaggeration in use is shown. BA-04 §19A. |
-| **The globe** | Globe | Bathymetry as relief, data textures draped on the sphere (temperature, anomaly, chlorophyll, sea ice), current particles. |
+| **The globe** | Globe | Bathymetry as relief, data textures draped on the sphere (temperature, anomaly, chlorophyll, sea ice, sea level), current particles. |
 | **The descent** | Stories, Science, Atlas (depth zones) | A continuous dive from the surface to the hadal zone. Light fades by depth, pressure and temperature read out, animals appear at their real depths, the depth register shifts as you sink. The Science cross-section becomes a place you move through. |
 | **Vessel and habitat viewers** (later) | Atlas pages, story collections | Explorable models of Calypso, the SP-350, Trieste, Alvin, Shinkai 6500, Limiting Factor, Conshelf II, Sealab II, Aquarius, Vanguard: rotate, cut away, pick a part to read about it (the orrery's ISS explorer is the model). Mother ship and deployed vehicle shown together. |
 | **Seafloor sites** (later, first enrichment) | Atlas places, stories | Detailed terrain from high-resolution bathymetry for trenches, vent fields, seamounts, reefs and wrecks, with the expedition tracks and dive sites placed on it. |
 | **Species models** (later, after sites and wrecks; not in the first mock-up) | Atlas species pages | Featured animals in 3D at true relative scale, beside a diver for size; a scale lineup from plankton to blue whale. |
 | **Site reconstructions** (later) | Atlas dive sites | Photogrammetry of wrecks and reefs from the owner's own dives, where captures exist. |
 | **Data in 3D** | Pulse, data stories | A year of anomalies as a time-lapse on the globe; Argo profiles as vertical columns; a storm's track over the warm water that fed it. |
+
+**Featured places** (owner, 2026-12-23). High-resolution terrain beyond
+GEBCO and EMODnet goes to 20 to 40 featured places across the world's
+oceans, each famous for something: a trench, a ridge, a vent field, a
+wreck, a reef. Each place uses a public survey where its licence allows
+it (BA-06). The candidate list is content work still to draft; no
+place is chosen yet.
+
+Until V1 ships, 3D models are free and openly licensed ones and the
+owner's own photogrammetry; a commissioned model gets a per-model
+quote when a story needs one (owner, 2026-12-23).
 
 Every model and texture carries a provenance record (BA-06) and a
 size budget (BA-04 §19). Every scene has a 2D, text and keyboard

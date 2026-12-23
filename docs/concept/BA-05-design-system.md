@@ -447,12 +447,17 @@ decoration.
 ## 7. Photography Treatment
 
 **Owner photography:** Full quality, subtle depth-register colour
-harmony, visible credit line linking to photography website,
-subtle watermark. Colour grading permitted.
+harmony, a visible credit line linking to the photography website, in
+the caption and the image metadata. No watermark (owner, 2026-12-23).
+Colour grading permitted. The photographs are CC BY 4.0 with the rest
+of Bathys's content (`CONTENT-LICENSE.md`).
 
 **Institutional / CC photography:** Caption always present
 (photographer / institution / license). No meaning-changing
-crops. CC-BY-SA images displayed without modification.
+crops. CC-BY-SA images are shown unmodified, never colour-graded: a
+tint would make a derivative that must also be CC-BY-SA. The depth
+tint applies only to Bathys's own and public-domain images (owner,
+2026-12-23).
 
 **Historical / archival photography:** Subtle film grain texture.
 No sepia or desaturation. Caption includes date and source.

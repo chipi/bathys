@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.1 · 2026-12-23  
+> **Status** · v0.2 · 2026-12-23  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, ADR-001
 
@@ -55,7 +55,7 @@ terrain tile format is open (OQ-33).
 Client-side TypeScript modules in the web app (ZHL-16C, VPM-B, RGBM,
 Haldane 1908), independent of the platform, stateless, validated
 against published profiles. Locked (BA-04 §5). Whether it waits for the
-validation of the reference engine is open (OQ-13).
+validation of the reference engine gates the Lab's decompression simulator; the other Lab tools ship first (owner, 2026-12-23, OQ-13).
 
 ### raw-store
 
@@ -108,7 +108,7 @@ both. The rule is locked; the shapes are proposed (BA-04 §13.5, BA-06
 The web app and open-data callers read through the platform's public,
 read-only plane, with the `ocean` routes mounted on it. Locked as a
 surface (BA-04 §16.1). The OpenAPI contract and pagination are open
-(RFC-002); who may call it is open (OQ-15).
+(RFC-002); who may call it is deferred until the API exists (OQ-15).
 
 ### curated-json
 
@@ -119,9 +119,9 @@ platform records on a conflict. Locked (BA-04 §9; BA-06 §3).
 
 ### dataset-snapshot
 
-`datasets.json`, exported from the platform's dataset records at build
-time so CI needs no running platform. Proposed (BA-04 §4.1, §9);
-whether it is exported or hand-curated is open (OQ-51).
+`datasets.json`, generated from the platform's dataset records at build
+time so CI needs no running platform. Decided (owner, 2026-12-23,
+OQ-51; BA-04 §4.1, §9).
 
 ### texture-route
 
@@ -193,6 +193,12 @@ records its run. (BA-04 §14.2.)
 The browser calls its own platform origin and no third-party API.
 Provider tokens stay server-side. (BA-04 §4.1.)
 
+### no-browser-storage
+
+The web app uses no cookies, no localStorage and no sessionStorage. The
+quality tier is detected again on each visit. Locked (owner, 2026-12-23;
+BA-04 §4.1, §20).
+
 ### rights-never-inferred
 
 Redistribution is "to verify" until the provider's terms are read. An
@@ -240,6 +246,8 @@ starting from the Orrery pins in BA-04 §2.
 | Internationalisation | Paraglide-js | Proposed | BA-04 §12.2 |
 | 2D analytical maps | Open: CesiumJS 2D, MapLibre with deck.gl, or none | Open | OQ-34 |
 | Charts | Open: D3 or Observable Plot, decided in the prototype | Open | BA-04 §2.2 |
+| Image delivery | Build-time image pipeline, sized WebP and AVIF, served through Cloudflare | Proposed (CDN chosen by the owner, 2026-12-23) | BA-04 §4.3 |
+| Licences | Code MIT; Bathys's own text, stories and illustrations CC BY 4.0 | Proposed (content licence chosen by the owner, 2026-12-23) | BA-04 §10.3, `CONTENT-LICENSE.md` |
 | Documentation | MkDocs Material, strict build, GitHub Pages | In place | `docs/requirements.txt` |
 
 ## map
@@ -269,6 +277,24 @@ marked as such.
 | RFC-005 | Dataset releases: format and cadence | Not started | ADR (pending) | The first release slice (not yet planned) | OQ-20 |
 | RFC-006 | MCP tools and access for the `ocean` extension | Not started | ADRs (pending) | The last slice, after the platform's MCP move (not yet planned) | OQ-16, OQ-17 |
 
+### Questions closed by a slice or a test
+
+The questions of BA-04 §21.3 that a build or a measurement settles,
+and the two that wait on the platform's own RFC. Each has a closing
+point; an ADR then records the result. The slices are as above; the mock-up is the
+clickable mock-up in `web/mockup/`.
+
+| Closing point | Questions |
+|---|---|
+| The mock-up | OQ-04 (Science Lens), OQ-34 (2D analytical maps), OQ-58 (atmosphere shader, depth-gradient material, Globe HUD) |
+| Slice 1 | OQ-26 for OISST (storage), measured against BA-04 §14.3.1 |
+| Slice 2 | OQ-01 (Copernicus current field format), OQ-44 (what to keep of the water column) |
+| The V1 terrain spike | OQ-33 (terrain tile format), OQ-21 (Meshopt or Draco), OQ-23 (Gaussian splats) |
+| Device tests at the first app build | OQ-57 (GPU particles), OQ-59 (phone behaviour of the explorer) |
+| The source review at each source's slice | OQ-28 to OQ-32 (expeditions, WoRMS, IUCN, WDPA, vessels), OQ-05 (WDPA tolerance), OQ-26 for the other sources |
+| After the design tokens exist | OQ-60 (contrast audit and colour-vision tests) |
+| An external dependency | OQ-48 and OQ-49 (the platform RFC on non-text content types) |
+
 ### ADRs
 
 | ADR | Title | Status |
@@ -284,7 +310,7 @@ written.
 |---|---|
 | Extension-owned ocean tables | The Place, Observation, Event and evidence tables via the extension database, and how they move to the platform later (BA-04 §13.4) |
 | Raw file store and product state | File naming, checksums, preliminary and final files side by side, the 30-day re-check (BA-04 §14.3.1) |
-| Region and grid definitions | The 5° grid, the named-sea set, stable ids, area-weighted means (OQ-36) |
+| Region and grid definitions | The 5° grid, the named-sea set, stable ids, area-weighted means with ocean pixels only (owner, 2026-12-23, OQ-36), and the measured difference against a plain mean |
 | Texture rendering and serving | Format, the diverging colour scale, size and the static route |
 | Web app stack and globe | SvelteKit and CesiumJS set-up, reuse of Orrery components, the 2D fallback |
 
@@ -301,6 +327,11 @@ row here; their numbers are assigned in the platform repository.
 
 ## Changelog
 
+- v0.2 · 2026-12-23 · After the owner's walk-through of the open
+  questions: the "no-browser-storage" constraint, the image-delivery and
+  licence stack rows, and the table of questions closed by a slice or
+  a test. The RFC backlog is unchanged; every §21.1 question names its
+  RFC.
 - v0.1 · 2026-12-23 · Created from BA-04. Components, contracts,
   constraints and stack drafted from the concept package; ADR-001 is
   the only accepted ADR; the initial RFC backlog is derived from the
