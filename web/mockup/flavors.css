@@ -570,3 +570,11 @@ tr.is-on td { background: var(--row-on, transparent); }
 .hud-dive.is-up svg { transform: rotate(180deg); }
 /* Catalogue pages: a wide table scrolls inside its own box instead of widening the page on a phone. */
 .v-grid > * { min-width: 0; }
+
+/* Round 3 polish (critique 2026-12-24). */
+[data-f="lumen"] { --bar-bg: rgba(5, 11, 20, 0.97); }
+[data-f="lumen"] .bottom-bar { backdrop-filter: blur(12px); }
+@media (max-width: 699px) { .table-scroll { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); } }
+.g-layers { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); padding-bottom: 32px; }
+.g-credit { font-size: 0.75rem; opacity: 0.92; }
+.data td, .v-head p { text-wrap: pretty; }

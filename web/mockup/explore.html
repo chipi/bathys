@@ -18,9 +18,9 @@
       <img src="img/globe-real.png" alt="The globe centred on the Atlantic, showing seafloor depth" width="1477" height="1477">
       <button class="g-pin k-place is-on" type="button" style="left:55%;top:38.7%" aria-pressed="true" aria-controls="g-panel"><span>Lucky Strike</span></button>
       <button class="g-pin k-vessel" type="button" aria-pressed="false" style="left:50%;top:29%"><span>JOIDES Resolution <span class="sample">sample</span></span></button>
-      <button class="g-pin k-exp" type="button" aria-pressed="false" style="left:33.9%;top:46.8%"><span>Heatwave, day 14 <span class="sample">sample</span></span></button>
+      <button class="g-pin k-exp" type="button" aria-pressed="false" style="left:33.9%;top:46.8%"><span>Heatwave, day 14</span></button>
       <svg class="g-track" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 29 C 51.5 33, 53.5 36, 55 38.7"/></svg>
-    <p class="stamp g-credit">Our render · GEBCO 2026, NASA Blue Marble, Sentinel-2 · © OpenStreetMap contributors</p>
+    <p class="stamp g-credit">Vessel and heatwave markers: sample positions · Our render · GEBCO 2026, NASA Blue Marble, Sentinel-2 · © OpenStreetMap contributors</p>
     </div>
   </div>
 
@@ -31,20 +31,20 @@
   </div>
 
   <div class="hud hud-ctl" aria-label="View controls">
-    <button type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>
-    <button type="button" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
-    <button type="button" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2-5M5 4v4h4"/></svg></button>
-    <button type="button" aria-label="North up"><svg viewBox="0 0 24 24"><path d="M12 3l3 9-3-2-3 2 3-9Zm0 18v-6"/></svg></button>
+    <button type="button" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>
+    <button type="button" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+    <button type="button" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2-5M5 4v4h4"/></svg></button>
+    <button type="button" aria-label="North up" title="North up"><svg viewBox="0 0 24 24"><path d="M12 3l3 9-3-2-3 2 3-9Zm0 18v-6"/></svg></button>
     <span class="hud-relief mono">Relief ×5 · <button type="button" class="link-btn">1×</button></span>
   </div>
 
   <section class="g-layers" aria-labelledby="layers-h">
     <h2 id="layers-h">Layers</h2>
     <details class="lg" open>
-      <summary><span>Now</span><span class="lg-n mono">3 on</span></summary>
+      <summary><span>Now</span><span class="lg-n mono">1 on</span></summary>
       <ul>
-        <li><label><input type="checkbox" checked><span>Temperature</span><span class="l-src mono">OISST</span></label></li>
-        <li><label><input type="checkbox" checked><span>Anomaly</span><span class="l-src mono">OISST</span></label></li>
+        <li><label><input type="checkbox"><span>Temperature</span><span class="l-src mono">OISST</span></label></li>
+        <li><label><input type="checkbox"><span>Anomaly</span><span class="l-src mono">OISST</span></label></li>
         <li><label><input type="checkbox"><span>Heatwaves</span><span class="l-src mono">Bathys / OISST</span></label></li>
         <li><label><input type="checkbox"><span>Bleaching alerts</span><span class="l-src mono">to verify</span></label></li>
         <li><label><input type="checkbox"><span>Currents</span><span class="l-src mono">to verify</span></label></li>

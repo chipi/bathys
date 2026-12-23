@@ -261,15 +261,20 @@ function globeStates() {
       n.textContent = text; n.hidden = !text;
     }
     if (alt) alt.innerHTML = `${s.alt} <span class="hud-long">· ${s.where}</span>`;
-    if (relief && relief.firstChild) relief.firstChild.textContent = `Relief ×${pic.relief} · `;
+    if (relief && relief.firstChild) {
+      relief.firstChild.textContent = `Relief ×${pic.relief} · `;
+      const t = relief.querySelector("button");
+      if (t) { t.textContent = pic.relief === 1 ? "5×" : "1×"; t.title = `Show relief ×${pic.relief === 1 ? 5 : 1} (not drawn in the mockup)`; }
+    }
     if (dive) { dive.firstChild.textContent = under ? "Back to the surface " : "Go below the surface "; dive.classList.toggle("is-up", under); dive.setAttribute("aria-pressed", String(under)); }
   }
-  const zoom = (d) => { under = false; i = Math.max(0, Math.min(i + d, GLOBE_STATES.length - 1)); render(); };
+  const leave = () => document.querySelector(".g-close")?.click();   // the selected place's panel does not describe a zoomed view
+  const zoom = (d) => { under = false; i = Math.max(0, Math.min(i + d, GLOBE_STATES.length - 1)); if (i > 0) leave(); render(); };
   const btn = (label) => document.querySelector(`.hud-ctl button[aria-label="${label}"]`);
   btn("Zoom in")?.addEventListener("click", () => zoom(1));
   btn("Zoom out")?.addEventListener("click", () => zoom(-1));
   btn("Reset view")?.addEventListener("click", () => { under = false; i = 0; render(); });
-  dive?.addEventListener("click", () => { under = !under; render(); });
+  dive?.addEventListener("click", () => { under = !under; if (under) leave(); render(); });
   labels.forEach((l) => l.querySelector("input").addEventListener("change", render));
   document.addEventListener("keydown", (e) => {
     if (e.target.closest("input, textarea, select")) return;
