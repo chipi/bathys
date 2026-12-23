@@ -12,6 +12,11 @@
 > section 6). MCP comes later, not on day one. Papers are cited
 > sources, never ingested content.
 >
+> Owner decision, 2026-12-23: Bathys is not an API hub. It redistributes
+> no provider data: no public data API, no dataset downloads. The Data
+> surface becomes "Sources and credits"; the reuse kit offers citations,
+> chart images and links, not data.
+>
 > v0.3: refocused on the ocean intelligence platform. The six
 > fixed tabs become seven surfaces (Globe, Pulse, Stories, Atlas,
 > Science, Lab, Data) built on the platform's objects. Pulse, data
@@ -56,11 +61,12 @@ Built on the same philosophy as the orrery that preceded it. See BA-01
 (Vision) for why Bathys exists and who it is for. This document
 describes what it is and how it works.
 
-**Public first, data open.** The audiences are the four of BA-01: the three of v0.2 —
-curious non-specialist, the diver, the student or researcher. The data
-underneath is also open to researchers and developers through an API
-and dataset releases (section 9). An MCP server comes later. Bathys
-has no analyst workspace, no accounts for private data and no paid
+**Public first, sources open (owner, 2026-12-23).** The audiences are the four of BA-01: the three of v0.2 —
+curious non-specialist, the diver, the student or researcher. Bathys
+does not redistribute provider data. It shows where every number comes
+from and links to the provider's own download (section 9). An MCP
+server comes later and explains, with citations and links; it does not
+export data. Bathys has no analyst workspace, no accounts for private data and no paid
 tiers.
 
 **What Bathys covers.** Three kinds of content, all from the same
@@ -100,7 +106,7 @@ events and stories.
 | **Atlas** | `/atlas/{kind}/{id}` | One page per object: places, species, vessels, habitats, fleets, expeditions, people, institutions, events. Timeline, evidence, related objects, data panels. |
 | **Science** | `/science` | The six pillars, now with live charts from the platform. |
 | **Lab** | `/lab` | Interactive instruments: decompression simulator, freediving model, physics explorers. |
-| **Data** | `/data` | Open data: datasets with rights, API, downloads. Credits and Library. MCP comes later. |
+| **Sources and credits** | `/data` | Where this comes from: each source, its licence, its credit line and a link to the provider's own download. Credits and Library. No data downloads and no public data API (owner, 2026-12-23). |
 
 ### Where the v0.2 content went
 
@@ -114,7 +120,7 @@ events and stories.
 | Tab 5 Dive Lab: physics, simulator, freediving | Lab (section 8) |
 | Tab 5 World Dive Sites | Atlas places of kind dive site (section 6); "Plan This Dive" links into the Lab |
 | Tab 6 Flora & Fauna | Atlas species objects and their browse paths (section 6) |
-| Credits, Library | Data (section 9) |
+| Credits, Library | Sources and credits (section 9) |
 
 **The depth-gradient visual system** runs through every surface. The
 interface shifts colour register as content goes deeper. Full
@@ -825,20 +831,23 @@ Freediving module: O₂ depletion and CO₂ accumulation during breath-hold. Sha
 
 ## 9. Data and Cross-Cutting Systems
 
-### Data (`/data`)
+### Sources and credits (`/data`)
 
-The platform's data, open. The page lists:
+Where the numbers come from (owner, 2026-12-23). Bathys is not an API
+hub: it redistributes no provider data, offers no dataset downloads and
+no public data API. The page lists:
 
-- **Datasets** — each with its source, licence, version, coverage and
-  whether it may be redistributed. Rights are shown as "to verify"
-  until the provider's terms are read; they are never assumed.
-- **API** — the platform's read-only public API: objects, events,
-  observation series, search, evidence.
-- **MCP server** — comes later, after the platform's MCP server and
-  tools are public. It is not part of any early release.
-- **Downloads** — periodic dataset releases, built only from sources
-  whose terms permit redistribution. Open access to a source is not
-  permission to redistribute it.
+- **Sources** — each dataset with its provider, licence, version,
+  coverage, the credit line it requires, and a link to the provider's
+  own download. Rights are shown as "to verify" until the provider's
+  terms are read; they are never assumed. The list is generated from
+  the platform's dataset records (`datasets.json`).
+- **Citing and sharing** — charts and pages can be cited and shared.
+  The reuse kit under each chart (BA-05 section 8) offers a citation,
+  the chart image and a link, not the data behind it.
+- **MCP server** — comes later. It answers questions about stories,
+  places and results with citations and links. It does not hand out
+  provider data in bulk, and it is not part of any early release.
 - **Credits** — data-driven page. Every institution, dataset,
   photograph, algorithm, and paper traceable. See BA-06 for the full
   provenance system.
@@ -926,19 +935,19 @@ temperature panel shows what the water has been doing this month.
 
 **The student or researcher** — Science, climate pillar → the live
 sea-surface-temperature chart, named dataset and climatology in the
-evidence drawer → Bühlmann coefficient table in source code (Data:
+evidence drawer → Bühlmann coefficient table in source code (Sources and credits:
 Credits link) → DOI to Bühlmann 2002 → the 1977 Alvin expedition's
 Atlas page and its story arc → *Riftia pachyptila* occurrence data →
 MBARI credited with data licence. Considers the project citable.
 
-**The developer or researcher using open data** — Data → picks the
-sea surface temperature anomaly dataset, reads its licence and
-redistribution status → downloads the release for a basin → queries
-the API for the same region's daily series and the events recorded in
-it → opens the evidence behind a bleaching alert → cites the dataset
-version, and never has to scrape the site. An MCP server for AI
-assistants comes later. Whether any of this needs an account is
-decided later (BA-04 OQ-15, OQ-17).
+**The person who wants to know where the numbers come from** (owner, 2026-12-23) —
+Sources and credits → finds the sea surface temperature anomaly
+dataset, reads its licence and the credit it requires → follows the
+link to the provider's own download → opens the evidence behind a
+bleaching alert on a Pulse chart → cites the chart and the dataset
+version from the reuse kit. Bathys serves no raw data, so there is
+nothing to scrape; the provider is the source. An MCP server for AI
+assistants comes later and explains with citations (BA-04 section 16).
 
 ---
 
@@ -955,7 +964,8 @@ decided later (BA-04 OQ-15, OQ-17).
 | **Alerting service** | Pulse shows what is happening and when it was last updated. It sends no notifications and makes no promise of timeliness. Do not use it for safety decisions at sea or on the water. |
 | **News site** | Bathys does not publish breaking news, does not write headlines, and does not rank events by attention. |
 | **News or literature aggregator** | Bathys does not collect, index or summarise news, papers, reports or podcasts. Papers are cited as sources only. |
-| **Commercial intelligence product** | No workspaces, watchlists, private data or paid tiers. The data is open and the evidence is public. |
+| **Commercial intelligence product** | No workspaces, watchlists, private data or paid tiers. The evidence is public. |
+| **API hub or data portal** | Bathys redistributes no provider data and offers no public data API or dataset downloads. Providers stay the source; Bathys links to them (owner, 2026-12-23). |
 
 ---
 

@@ -8,8 +8,8 @@ an orrery for the ocean.
 
 It is built as an extension of a public data platform, so every number it
 shows traces back to its dataset, version, variable, time and area, or to
-the paper it cites. Open data is published through an API and dataset
-releases, only where a provider's terms allow it.
+the paper it cites. Bathys is not an API hub: it redistributes no provider data, and each
+source page links to the provider's own download.
 
 The site is at <https://chipi.github.io/bathys/>.
 

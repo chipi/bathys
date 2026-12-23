@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.1 · 2026-12-23  
+> **Status** · v0.2 · 2026-12-23  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System  
 > **Visual fidelity** · Drafted from textual descriptions. The clickable mock-up does not exist yet; nothing here is a verified visual contract. Shared tokens are proposals pending the moodboard.
@@ -15,7 +15,7 @@ document first.
 ## overview
 
 Bathys has seven surfaces under one shell: Globe, Pulse, Stories, Atlas,
-Science, Lab and Data. They replace the six fixed tabs of the first
+Science, Lab and Sources and credits (route `/data`; the surface was called Data before 2026-12-23). They replace the six fixed tabs of the first
 concept. Each surface is built on the platform's objects (places,
 species, vessels, expeditions, people, events and stories). The Atlas is
 where an object's facts live once; the Globe, Pulse, Stories and search
@@ -91,9 +91,11 @@ picker as the primary mobile interaction.
 
 ### data
 
-Open data: a dataset index with licence and redistribution columns, API
-documentation, downloads, a reuse kit for every chart, then Credits and
-Library. Tables are real tables.
+Sources and credits (owner, 2026-12-23: Bathys is not an API hub): a
+source index with licence and credit-line columns and a link to each
+provider's own download, a reuse kit for every chart (citation, chart
+image and link, no data), then Credits and Library. There is no API
+documentation and there are no downloads. Tables are real tables.
 
 ## topbar-patterns
 
@@ -150,7 +152,7 @@ The routes of BA-04 §7.1.
 | `/atlas/{kind}/{id}` | Atlas | Prerendered for curated objects; runtime for events and other changing data |
 | `/science` | Science | Prerendered; live charts fill from the platform |
 | `/lab` | Lab | Prerendered; the decompression engine runs client-side with no platform dependency |
-| `/data` | Data | Prerendered; dataset records exported at build time |
+| `/data` | Sources and credits | Prerendered; dataset records exported at build time |
 
 Atlas kinds: place, species, vessel, habitat, fleet, expedition,
 person, institution, event. An id that exists in the platform is the
@@ -202,7 +204,7 @@ How a visitor arrives, taken from the four journeys of BA-02 §10.
 | A search result | An Atlas page, story or Science chapter | The same |
 | A Pulse event or a "this month" item | The event's or object's Atlas page | The evidence drawer |
 | A "Plan This Dive" button | Lab with the site's profile | Compare models, change gas |
-| The Data page | `/data` | A dataset, its licence, a download or the API |
+| The Sources and credits page | `/data` | A source, its licence, its credit and a link to the provider's download |
 
 ## surface-map
 
@@ -284,6 +286,7 @@ collection UXS, which uses Register 5.
 
 ## Changelog
 
+- v0.2 · 2026-12-23 · Owner decision: Bathys is not an API hub. The Data surface becomes Sources and credits: no API documentation and no downloads.
 - v0.1 · 2026-12-23 · Created from BA-02 and BA-05. Drafted from text;
   to be verified against the mock-up. Tokens are proposals pending the
   moodboard.

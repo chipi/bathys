@@ -13,6 +13,9 @@
 > and no machine-made claims. `correction_history` and event
 > verification status are kept and now live in §3.11. Section numbers
 > are stable.
+> Owner decision, 2026-12-23: Bathys is not an API hub and redistributes
+> no provider data. The `redistribution` field now says what may be
+> shown and the credit required; dataset releases are removed (§4.2).
 > Earlier changes (v0.3): platform-held observation evidence, event
 > verification status, redistribution rules for open data, visible
 > corrections. `tabs_used` is now `surfaces_used` (BA-02 §6 ids).
@@ -42,11 +45,13 @@ drawer honest.
    records block admission.
 3. The record is the source of truth. The Credits page and the evidence
    drawer render from it. If something appears there, its record exists.
-   If no record exists, the item is not in the build or the API.
+   If no record exists, the item is not in the build or the app API.
 4. Corrections are visible. A correction or retraction is recorded and
    shown wherever the record appears (§3.11).
-5. Open access is not permission to redistribute. What enters an open
-   data release is decided by the record's redistribution field (§4.2).
+5. Open access is not permission to show. What Bathys may show, and
+   the credit it must give, is decided by the record's redistribution
+   field (§4.2). Bathys redistributes no provider data (owner,
+   2026-12-23).
 
 ---
 
@@ -203,8 +208,8 @@ is generated from it for the Credits page.
   "version_or_date": "string",
   "refresh_cadence": "BA-03 §0.1 cadence values, e.g. hourly | daily | weekly | monthly | quarterly | annual | event-driven | on-demand | static",
   "ingest_mode": "platform-job | platform-on-demand | build-time",
-  "redistribution": "yes | no | to-verify",
-  "redistribution_basis": "string | null — the clause or page that was read; null while to-verify",
+  "redistribution": "yes | conditional | no | to-verify",
+  "redistribution_basis": "string | null — the clause or page that was read, with the credit required; null while to-verify",
   "bathys_usage": "string",
   "surfaces_used": ["array of surface IDs"],
   "audit_status": "pending | approved",
@@ -216,7 +221,9 @@ is generated from it for the Credits page.
 `docs/wip/2026-12-23-platform-data-types-requirements.md`). `redistribution` is "to-verify" until a person has read the provider's
 terms and recorded the clause in `redistribution_basis`. It is never
 inferred from the licence name. `ingest_mode` and `redistribution` are
-the BA-03 v0.3 catalogue fields.
+the BA-03 catalogue fields. Since 2026-12-23 `redistribution` records
+what may be shown and the credit required, not what may be exported
+(owner, 2026-12-23).
 
 ### 3.3 Algorithm record schema (web repo)
 
@@ -484,8 +491,8 @@ not enough on its own. It also carries a list of its input datasets
   §1.13).
 
 The composite is shown only with the credits of every input. Where one
-input's terms limit redistribution (BA-03 §0.1), the composite is served on the
-site but excluded from open-data releases (§4.2).
+input's terms limit what may be shown (BA-03 §0.1), the composite carries
+the strictest input's conditions, or is not shown (§4.2).
 
 ## 4. The Licensing Decision Matrix
 
@@ -506,25 +513,33 @@ site but excluded from open-data releases (§4.2).
 
 **CC-BY-SA special note (decided, owner, 2026-12-23, OQ-53):** CC-BY-SA photos are shown unmodified, never colour-graded. Displaying one in Bathys does not make Bathys CC-BY-SA; the share-alike obligation applies to derivative works. Colour-register grading (tinting to the depth colours) would make a derivative that must also be CC-BY-SA, so it is not applied. The depth tint applies only to Bathys's own and public-domain images (and CC-BY images, whose terms allow it).
 
-### 4.2 Redistribution and open data releases (new in v0.3)
+### 4.2 Showing and crediting (changed 2026-12-23)
 
-Displaying a source on the site and publishing it in a dataset release
-are different permissions. The `redistribution` field on the dataset
-record (§3.2) decides the second.
+Bathys is not an API hub (owner, 2026-12-23). It redistributes no
+provider data: no dataset releases, no downloads, no public data API.
+The `redistribution` field on the dataset record (§3.2) keeps its
+name and now says what Bathys may SHOW (on a page, a chart or the
+globe) and the credit it must give.
 
-| `redistribution` | Meaning | Open-data release |
-|------------------|---------|-------------------|
-| **yes** | The provider's terms were read and permit redistribution; the clause is in `redistribution_basis` | May be included, with the attribution the terms require |
-| **no** | The terms forbid it, or the source is kept for analysis only | Excluded. Metadata and a link out may still be served |
-| **to-verify** | Terms not yet read | Excluded, same as **no**, until resolved |
+| `redistribution` | Meaning | Showing |
+|------------------|---------|---------|
+| **yes** | The provider's terms were read and permit showing; the clause and the credit are in `redistribution_basis` | May be shown, with the credit the terms require |
+| **conditional** | The terms permit showing under conditions (non-commercial, share-alike, per dataset, per image), recorded in `redistribution_basis` | Shown only while every condition holds; otherwise not shown |
+| **no** | The terms forbid showing, or the source is kept for analysis only | Not shown. A link to the provider may still be given |
+| **to-verify** | Terms not yet read | Not shown, same as **no**, until resolved |
 
 - "Open access", "free to download" and "publicly available" do not make
   a source `yes`.
 - A derived value (a regional anomaly series) takes the most restrictive
   `redistribution` of the datasets it derives from.
 - Share-alike and non-commercial terms are recorded in
-  `redistribution_basis`; a release that cannot honour them excludes the
-  source.
+  `redistribution_basis`; where Bathys cannot honour them, it does not
+  show the source.
+- The Sources and credits page lists each source with its licence, its
+  credit and a link to the provider's own download. It serves no data.
+- Protected-area shapes (WDPA) are shown on the globe only; Schmidt
+  Ocean Institute material is link only (owner, 2026-12-23; BA-03
+  §2.1, §4.4.2).
 
 ---
 
@@ -656,7 +671,7 @@ Removed in v0.4.
 □ "What it's not" names at least one claim the chart does not make
 □ Robustness rows written and reviewed by a person
 □ Every source names product, version and date range or issue date
-□ Reuse kit offers CSV only if every source's redistribution is yes
+□ Reuse kit offers a citation, the chart image and a link, never data
 □ "Spot an error?" link present
 ```
 
@@ -739,9 +754,9 @@ warning.
 
 | Gate | Fails when | Runs |
 |------|------------|------|
-| **No event without evidence** | An event shown on any surface or returned by the public API has neither observation evidence nor record evidence; or is *detected* without a method version; or is *confirmed* without a record evidence naming the provider | Before publish; in API read path; stack test |
+| **No event without evidence** | An event shown on any surface or returned by the app API has neither observation evidence nor record evidence; or is *detected* without a method version; or is *confirmed* without a record evidence naming the provider | Before publish; in API read path; stack test |
 | **Evidence resolves** | An event or chart points at a missing observation evidence record, or at a file whose recomputed sha256 differs | Nightly and before release |
-| **No open-data release with `no` or `to-verify`** | A dataset release includes any dataset record whose `redistribution` is `no` or `to-verify`, or a derived series from one | Release build |
+| **No source shown against its rights** | A page, chart or layer shows a dataset record whose `redistribution` is `no` or `to-verify`, or a derived series from one | Build-time gate |
 | **Event status is set** | An event shown on Pulse has no `verification_status`, or *confirmed* without an authoritative provider named | Before publish |
 | **Corrections are visible** | A record's `correction_history` has an entry the UI does not render | Stack test |
 | **Method block complete** | A published data story or Pulse chart has no method record, or one missing a part, an unmarked threshold or an unversioned source | Build-time gate |
@@ -757,7 +772,7 @@ docs/provenance/
   ├── AUDIT-LOG.md           — running log of audit decisions
   ├── COUSTEAU-TRACKER.md    — Cousteau Society licensing log
   ├── LICENSE-DECISIONS.md   — non-obvious license decisions
-  ├── REDISTRIBUTION.md      — per-source redistribution decisions and the clause read
+  ├── REDISTRIBUTION.md      — per-source show-and-credit decisions and the clause read
   └── SOURCES.md             — master list of all content sources
 
 src/data/credits/            (web repo, hand-curated)
@@ -800,7 +815,7 @@ updating its record is the only step.
 
 - **Institutions** — cards sorted by country then name
 - **Photography** — searchable/filterable gallery by license type
-- **Datasets** — table with provider, license, refresh cadence, redistribution, product version
+- **Datasets** — table with provider, license, refresh cadence, credit, product version
 - **Algorithms** — citation with DOI, link to implementation file
 - **Academic papers** — full bibliography with DOIs, grouped by surface
 - **Researchers & Explorers** — formal acknowledgment of people documented
@@ -854,9 +869,9 @@ context, priority and decider. One line each:
 
 - Cousteau Society licensing, all §5 items, and the film stills of *The Silent World* and *World Without Sun*: decided 2026-12-23 (public-domain first, ask once Bathys can be shown); the open items stay tracked in §5. OQ-03.
 - The platform RFC on non-text content types, then an ADR for observation evidence, with the `ocean` extension tables as the bridge: OQ-49.
-- Redistribution terms for each MVP source and for the six new structured sources (high priority, before the first dataset release): OQ-47. The rights check is in progress (2026-12-23); results land in `docs/research/2026-12-23-rights-check.md`.
+- Redistribution terms for each MVP source and for the six new structured sources (high priority, before the first source is shown): OQ-47. A first rights check ran on 2026-12-23; results are in `docs/research/2026-12-23-rights-check.md` and BA-03, and unread sources stay "to verify".
 - Where event verification status and correction history live (§3.11): OQ-50.
-- JAMSTEC and IFREMER image library terms: OQ-52, part of the same rights check. Only images whose terms allow it are used, each credited.
+- JAMSTEC and IFREMER image library terms: OQ-52, read in the 2026-12-23 rights check (IFREMER per image; JAMSTEC image terms not yet opened). Only images whose terms allow it are used, each credited.
 - Decided 2026-12-23 (BA-04 §21.4): `datasets.json` is generated from the platform (OQ-51); one climatology baseline, OISST `anom` 1971–2000 (OQ-10); CC-BY-SA photos shown unmodified (OQ-53); no watermark, credit line instead (OQ-54).
 
 ---

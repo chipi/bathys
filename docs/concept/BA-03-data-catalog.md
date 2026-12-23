@@ -9,6 +9,7 @@
 > access, licence and redistribution marked "To verify": expeditions and vessel positions (§4.4),
 > new species (§3.4), Red List status changes (§3.3) and protected-area changes (§2.1). Coral Reef
 > Watch (§1.11) is the sixth source of scope v0.4; it was already specced and is unchanged here, so five entries are new. §0.3, §9 and §10 are updated. Section numbers are stable.
+> Owner decision, 2026-12-23: Bathys is not an API hub and redistributes no provider data. The Redistribution field now records what may be SHOWN and the credit required; §0.1, §0.2, §9 and §10 are updated, and the rights check of 2026-12-23 (`docs/research/2026-12-23-rights-check.md`) is applied to every source it verified.
 > Earlier changes (v0.3): refocused on the ocean platform; ingest mode, cadence, status,
 > redistribution and object types on every source; reference geometry split out as §2; surfaces
 > Globe, Pulse, Stories, Atlas, Science, Lab and Data.
@@ -30,17 +31,16 @@ schema, route or identifier.
 | **Ingest mode** | platform job / platform on demand / build-time | Who fetches it and when. Platform job: a scheduled ingestion job stores raw files and derived records. Platform on demand: an extension route fetches and caches on a reader's request (long-tail lookups). Build-time: processed once when the site is built. The browser never calls a third-party API (BA-04 §4.1). |
 | **Cadence** | daily, weekly, monthly, annual, static, event-driven, on demand, or "to verify" | How often the provider publishes or changes data. |
 | **Status** | live in OceanCanvas / specced in OceanCanvas / new | **Live in OceanCanvas**: working fetch and processing code exists in the OceanCanvas pipeline, to be copied without history into the Bathys extension. **Specced in OceanCanvas**: described in OceanCanvas OC-03 or `docs/data-sources.md`, no code yet. **New**: neither; a v0.2 Bathys source with no platform ingest yet, or a candidate from the operator's notes. |
-| **Redistribution** | yes / no / to verify | May the data appear in Bathys open data releases (BA-04 §16.3). Open access to read is not permission to redistribute. |
+| **Redistribution** | yes / conditional / no / to verify, with the credit line | What Bathys may SHOW (on a page, a chart or the globe) and the credit it must give (owner, 2026-12-23). Bathys redistributes no provider data: no downloads and no public data API (BA-04 §16). The field name is kept for continuity. Open access to read is not permission to show. |
 | **Object types produced** | Observation, Place, Event, Entity | What the platform creates from the source. `Observation`, `Event` and emitted `Place` nodes do not exist in the platform yet; the `ocean` extension holds them in its own tables first (BA-04 §13.4) and platform ADRs follow from what ran. |
 | **Bathys surfaces** | Globe, Pulse, Stories, Atlas, Science, Lab, Data | Where the content appears (BA-02). |
 
 ### 0.2 Rights rule
 
-Redistribution is **to verify** unless the provider's terms were read for this catalog. As of 2026-12-23 the terms were read for: GEBCO (§1.1), Copernicus Marine (§1.2), NOAA Coral Reef Watch (§1.11), EMODnet Bathymetry (§1.12), the land imagery (§1.13), the OpenStreetMap land polygons (§1.14) and Marine Regions (§2.3). Of these, GEBCO, Copernicus Marine and Coral Reef Watch are "yes"; §1.12 to §1.14 carry their own conditions.
+The Redistribution field (what may be shown, and the credit) is **to verify** unless the provider's terms were read for this catalog. As of 2026-12-23 the terms were read for: GEBCO (§1.1), Copernicus Marine (§1.2), NOAA Coral Reef Watch (§1.11), EMODnet Bathymetry (§1.12), the land imagery (§1.13), the OpenStreetMap land polygons (§1.14) and Marine Regions (§2.3). The rights check of 2026-12-23 (`docs/research/2026-12-23-rights-check.md`) added NOAA OISST, IBTrACS, Argo, Sentinel imagery, ESA CCI, WOA23 and WOD23, HadSST4, Global Fishing Watch, FAO, WDPA, MPA Atlas, OBIS, WoRMS, NASA, USGS and Schmidt Ocean Institute imagery, IFREMER and JAMSTEC. It could not read NASA Ocean Colour, GHRSST (dataset terms), EMODnet Chemistry, NSIDC, NOAA OSCAR and WW3, NDBC, SOCAT, Open-Meteo, the NGA World Port Index, Allen Coral Atlas, GBIF, IUCN Red List, FishBase, SeaLifeBase, NOAA Ocean Exploration, Ocean Exploration Trust, MBARI, Wikimedia Commons, the NOAA Photo Library, AIS vendors and research vessel positions; those stay "to verify". Quotes below come only from text the check extracted from the provider's page ("Raw" in that note); other findings are paraphrased.
 Where a "License" row appears below, it repeats what v0.2 or OceanCanvas recorded; treat it as an
 unverified note, not a grant. Every candidate source in this document is a candidate, not a
-verified grant. The licensing decision matrix is BA-06 §4. No release is built from a source until
-its redistribution field is "yes".
+verified grant. The licensing decision matrix is BA-06 §4. Bathys shows a source only where its redistribution field allows it, with the credit the field names (owner, 2026-12-23).
 
 ### 0.3 MVP source rule
 
@@ -73,7 +73,7 @@ v0.2 fields; added fields follow §0.1.
 | **Ingest mode** | Prototype 01: build-time (scripts cut the tiles). V1: a platform job (BA-04 §19A: terrain tiles are cut by a platform job and served from Bathys's origin), including the annual refresh. |
 | **Cadence** | Static; annual release |
 | **Status** | Live in OceanCanvas (regional extract); global terrain tiles are new |
-| **Redistribution** | Yes, with the citation and the no-navigation notice (terms above) |
+| **Redistribution** | Show: yes, with the citation and the no-navigation notice (terms above) |
 | **Object types produced** | None as Observation series (static layer). Depth values attach to Place objects. |
 | **Bathys surfaces** | Globe, Atlas (depth profiles), Science (Ocean Geology), Lab (site depth profiles) |
 
@@ -90,7 +90,7 @@ v0.2 fields; added fields follow §0.1.
 | **Ingest mode** | Platform job (needs a registered account) |
 | **Cadence** | Daily, with a 10-day forecast |
 | **Status** | New (not in OceanCanvas) |
-| **Redistribution** | Yes, with the §2.4 credit and DOI; derived images and tiles allowed (§2.2b) |
+| **Redistribution** | Show: yes, with the §2.4 credit and DOI; derived images and tiles may be shown (§2.2b) |
 | **Object types produced** | Observation |
 | **Bathys surfaces** | Globe (including the seafloor and water explorer: temperature and currents at depth), Pulse, Science (Ocean Physics, Climate) |
 
@@ -100,11 +100,11 @@ v0.2 fields; added fields follow §0.1.
 |-------|--------|
 | **What it provides** | Daily global sea surface temperature at 0.25° resolution. Time series back to 1981. The base for temperature anomalies. |
 | **Access** | Bathys: NCEI's daily NetCDF files (`oisst-avhrr-v02r01.YYYYMMDD.nc`, with `_preliminary` files first), about 5× smaller than ERDDAP subsets and carrying `anom` (BA-04 §14.3.1). OceanCanvas reads `sst` only, cropped to a North Atlantic region, from a CoastWatch ERDDAP instance. |
-| **License** | v0.2 note: public domain. To verify. This is a slice-1 blocker: the NCEI terms are read and recorded before the daily job is built (`docs/wip/2026-12-22-slice-1-brief.md` §4). |
+| **License** | Read 2026-12-23: NOAA CDR Program Use Agreement. "the CDR data sets are non-proprietary, publicly available, and no restrictions are placed upon their use." Slice-1 blocker cleared (`docs/wip/2026-12-22-slice-1-brief.md` §4). |
 | **Ingest mode** | Platform job |
 | **Cadence** | Daily. Preliminary file about 2 days after the date, replaced by a final file about 2.5 weeks after (NCEI directory, 2026-12-22) |
 | **Status** | Live in OceanCanvas |
-| **Redistribution** | To verify |
+| **Redistribution** | Show: yes, commercial use too. Credit: the NOAA CDR acknowledgement ("The OISST CDR used in this study was acquired from NOAA's National Climatic Data Center") and the dataset citation, Reynolds, Banzon and NOAA CDR Program (2008), doi:10.7289/V5SQ8XB5, with the access date. |
 | **Object types produced** | Observation (region aggregate and anomaly series; the anomaly needs a named climatology, §10 question 10). Anomalies feed Event candidates (marine heatwave). |
 | **Bathys surfaces** | Globe (temperature overlay), Pulse (anomalies), Science (Climate, coral bleaching) |
 
@@ -116,7 +116,7 @@ NOAA ERDDAP also serves other products OceanCanvas lists as specced (currents, w
 |-------|--------|
 | **What it provides** | Satellite-derived chlorophyll-a concentration, SST, primary production. Decided (owner, 2026-12-23): the source of surface chlorophyll on the Globe, an observation; Copernicus biogeochemistry (§1.2) supplies chlorophyll at depth, labelled as a model |
 | **Access** | NASA Earthdata OPeNDAP and WMS endpoints |
-| **License** | v0.2 note: public domain. To verify; the terms are read in the rights check of 2026-12-23. |
+| **License** | v0.2 note: public domain. To verify. The rights check of 2026-12-23 could not read the terms (the Earthdata page returned 403); no terms are assumed. |
 | **Ingest mode** | Platform job |
 | **Cadence** | To verify |
 | **Status** | New. OceanCanvas specs ESA Ocean Colour CCI (§1.9), a different product. |
@@ -130,11 +130,11 @@ NOAA ERDDAP also serves other products OceanCanvas lists as specced (currents, w
 |-------|--------|
 | **What it provides** | Temperature and salinity profiles from ~4,000 autonomous floats. Each dives to 2,000m every 10 days. |
 | **Access** | Argo GDAC. OceanCanvas reads the global profile index from the Ifremer GDAC. v0.2 named the GDAC ERDDAP server. |
-| **License** | v0.2 note: open, 30+ contributing nations. To verify. |
+| **License** | v0.2 note: open, 30+ contributing nations. Read 2026-12-23 (Argo data policy, paraphrased): data are freely available without restriction, with an acknowledgement requested. Commercial use is not addressed. |
 | **Ingest mode** | Platform job |
 | **Cadence** | About every 10 days per float |
 | **Status** | Live in OceanCanvas |
-| **Redistribution** | To verify |
+| **Redistribution** | Show: yes (no restriction stated), with the Argo acknowledgement ("These data were collected and made freely available by the International Argo Program" and its continuation on the Argo page) and the Argo DOI, 10.17882/42182. Commercial use not addressed: to verify if it matters. |
 | **Object types produced** | Observation (profile points). Each float is an Entity (vessel-like instrument). |
 | **Bathys surfaces** | Globe (Argo overlay), Atlas (float pages), Science (Ocean Technology) |
 
@@ -146,7 +146,7 @@ NOAA ERDDAP also serves other products OceanCanvas lists as specced (currents, w
 | **Ingest mode** | Platform job |
 | **Cadence** | To verify |
 | **Status** | New (candidate) |
-| **Redistribution** | To verify |
+| **Redistribution** | To verify. Only the GHRSST website terms were read (2026-12-23); the dataset licence was not found. Each product, for example from PO.DAAC or CMEMS, carries its own licence. |
 | **Object types produced** | Observation |
 | **Bathys surfaces** | Globe, Pulse |
 
@@ -155,10 +155,11 @@ NOAA ERDDAP also serves other products OceanCanvas lists as specced (currents, w
 | Field | Detail |
 |-------|--------|
 | **What it provides** | Satellite imagery (optical, radar) for coasts, algal blooms and sea ice. Candidate evidence for events. |
+| **License** | Read 2026-12-23: Copernicus Sentinel Data legal notice. Users have "free, full and open access" to Copernicus Sentinel data, covering reproduction, distribution, adaptation and combination with other data. No commercial limit is set. |
 | **Ingest mode** | Platform job for scenes tied to an event; images are large, so store references, not copies, until rights are known |
 | **Cadence** | Event-driven |
 | **Status** | New (candidate) |
-| **Redistribution** | To verify |
+| **Redistribution** | Show: yes. Credit: "Copernicus Sentinel data [Year]"; when adapted, "Contains modified Copernicus Sentinel data [Year]". |
 | **Object types produced** | Evidence for Event (scene reference) |
 | **Bathys surfaces** | Pulse (event evidence), Stories, Atlas |
 
@@ -167,6 +168,7 @@ NOAA ERDDAP also serves other products OceanCanvas lists as specced (currents, w
 | Field | Detail |
 |-------|--------|
 | **What it provides** | European marine chemistry data (nutrients, contaminants, litter) |
+| **License** | To verify. The rights check of 2026-12-23 could not read the terms (the EMODnet pages returned 403 or 404). |
 | **Ingest mode** | Platform job |
 | **Cadence** | To verify |
 | **Status** | New (candidate) |
@@ -194,13 +196,21 @@ None has code in OceanCanvas. Terms of each are to verify; OC-03 records CC-BY f
 | HadSST4 | UK Met Office SST anomaly record, 1850 on, 5° | Platform job | Annual | Observation | Science, Stories |
 | Open-Meteo Marine | Waves, wind, swell, point queries, 1940 on | Platform job or platform on demand | Hourly/daily | Observation | Pulse, Globe |
 
+Rights read 2026-12-23 (`docs/research/2026-12-23-rights-check.md`). The Redistribution column says what may be shown and the credit required. Sources not listed here (NSIDC Sea Ice Index, NOAA ERDDAP OSCAR and WW3, NDBC, SOCAT, Open-Meteo Marine) could not be read and stay "to verify".
+
+| Source | License | Redistribution (show, and credit) |
+|--------|---------|-----------------------------------|
+| ESA CCI products | CCI Data Policy: "CCI data shall be made freely available without any restrictions on use." The OC-03 note "CC-BY" is not what the policy says | Show: yes, unless a third-party licence prevents onward distribution; check each product's own licence. Credit: "Data from ESA Climate Change Initiative <ECV> project, <acronym>, are provided via the <data provider name>." |
+| NOAA WOA23 and WOD23 | WOD page: "available for public use without restriction"; WOA is free of charge | Show: yes. Credit: "World Ocean Atlas 2023. NOAA National Centers for Environmental Information." |
+| HadSST4 | Open Government Licence v3, Crown copyright | Show: yes, with the Met Office acknowledgement line: "(c) British Crown Copyright, Met Office [year of first publication], provided under an Open Government Licence" and the data citation |
+
 ### 1.10 Vessel activity and fisheries
 
 | Source | Provides | Access conditions | Ingest | Cadence | Status | Redistribution | Object types | Surfaces |
 |--------|----------|-------------------|--------|---------|--------|----------------|--------------|----------|
-| Global Fishing Watch | Apparent fishing effort, vessel identity, events | Access and redistribution conditions vary by dataset; to verify | Platform job | To verify | New (candidate) | To verify | Observation, Event, Entity (vessel) | Globe, Pulse, Atlas |
-| AIS vendors | Vessel positions | Often commercial or restricted; assume not redistributable until terms are read | Platform job | To verify | New (candidate) | To verify (expect no) | Observation, Entity (vessel) | Globe, Atlas |
-| FAO fisheries statistics | Catch and production statistics by country and area | To verify | Build-time or platform job | Annual (to verify) | New (candidate) | To verify | Observation | Science, Stories |
+| Global Fishing Watch | Apparent fishing effort, vessel identity, events | CC BY-NC 4.0 for site content and data products (read 2026-12-23): "for Non-Commercial use only"; code is Apache 2.0. APIs need a token | Platform job | To verify | New (candidate) | Show: conditional, non-commercial only, with attribution and the GFW citation format. Flagged to the owner | Observation, Event, Entity (vessel) | Globe, Pulse, Atlas |
+| AIS vendors | Vessel positions | Often commercial or restricted; no provider named, nothing read; assume not showable until terms are read | Platform job | To verify | New (candidate) | To verify (expect no) | Observation, Entity (vessel) | Globe, Atlas |
+| FAO fisheries statistics | Catch and production statistics by country and area | CC BY 4.0 plus additional terms (read 2026-12-23): datasets "shall not be used for or in conjunction with the promotion of a commercial enterprise"; third-party series need the original provider's consent | Build-time or platform job | Annual (to verify) | New (candidate) | Show: yes, with the credit "FAO. [YYYY]. [Database: dataset]. [Accessed on ...]. [URL] Licence: CC-BY-4.0." Third-party series excluded; the commercial-promotion clause is the owner's call | Observation | Science, Stories |
 
 ### 1.11 NOAA Coral Reef Watch
 
@@ -217,7 +227,7 @@ STAR product disclaimer).
 | **Ingest mode** | Platform job |
 | **Cadence** | Daily (5 km products); weekly for the Outlook, usually Tuesday afternoon US Eastern. CRW advises caution beyond 20 weeks of lead time. |
 | **Status** | Specced in OceanCanvas (OC-03; no code). Candidate second Globe layer after OISST, as its own Bleaching Alerts layer. |
-| **Redistribution** | Yes (public domain, "may be distributed freely"). Credit line: "NOAA Coral Reef Watch". Record both quotes and the access date in the dataset record (BA-06 §3.2). |
+| **Redistribution** | Show: yes (public domain, "may be distributed freely"). Credit line: "NOAA Coral Reef Watch". Record both quotes and the access date in the dataset record (BA-06 §3.2). |
 | **Object types produced** | Observation (DHW and alert level per reef region; Outlook chance per region). Event candidates: bleaching alert at Alert Level 2 or higher. |
 | **Bathys surfaces** | Globe (heat stress overlay), Pulse (bleaching alerts; past-and-forecast stories, BA-02 §5), Science (Coral bleaching), Atlas (reef places) |
 | **Cite** | Data, in CRW's recommended form (IPY-based: author, publication date with update frequency, title with version, dates used, place, publisher, location, access date): "NOAA Coral Reef Watch. 2018, updated daily. *NOAA Coral Reef Watch Version 3.1 Daily Global 5km Satellite Coral Bleaching Degree Heating Week Product*, {dates used}. College Park, Maryland, USA: NOAA Coral Reef Watch. Data set accessed {date} at {URL}." Methods: Liu et al. 2014, *Remote Sensing* 6(11):11579; Skirving et al. 2020, *Remote Sensing*, doi:10.3390/rs12233856; climatology: Heron et al. 2015, NOAA Technical Report NESDIS 145, doi:10.7289/V59C6VBS. Outlook (CRW gives no data-citation sample; it names the papers): Liu et al. 2018, *Front. Mar. Sci.* 5:57, doi:10.3389/fmars.2018.00057; Liu et al. 2017, *Reef Encounter* 45, 32(1):39–45. |
@@ -282,7 +292,7 @@ terms-of-use page and the Bathymetry portal page.
 | **Ingest mode** | Build-time |
 | **Cadence** | Static; periodic releases |
 | **Status** | New |
-| **Redistribution** | Yes, with the credit, the DOI and the no-navigation notice (CC BY 4.0). Derived tiles are allowed. |
+| **Redistribution** | Show: yes, with the credit, the DOI and the no-navigation notice (CC BY 4.0). Derived tiles may be shown. |
 | **Object types produced** | None (static layer) |
 | **Bathys surfaces** | Globe (seafloor and water explorer) |
 
@@ -299,7 +309,7 @@ into one land layer: Blue Marble everywhere, Sentinel-2 in four regions.
 | **Ingest mode** | Build-time |
 | **Cadence** | Static |
 | **Status** | New |
-| **Redistribution** | Blue Marble: yes, with the credit "NASA Earth Observatory". Sentinel-2 2016: composites only, never the raw tiles; **prototype only: ask EOX (`cloudless@eox.at`) before production use**. Open: whether the volume fetched for the prototype is acceptable to EOX. |
+| **Redistribution** | Blue Marble: show, yes, with the credit "NASA Earth Observatory" (NASA's guidelines, read 2026-12-23: content "generally are not subject to copyright in the United States"; "NASA should be acknowledged as the source"). Sentinel-2 2016: composites only, never the raw tiles; **prototype only: ask EOX (`cloudless@eox.at`) before production use**. Open: whether the volume fetched for the prototype is acceptable to EOX. |
 | **Object types produced** | None (static layer) |
 | **Bathys surfaces** | Globe (seafloor and water explorer) |
 
@@ -316,7 +326,7 @@ osmdata.openstreetmap.de licence page.
 | **Ingest mode** | Build-time |
 | **Cadence** | Updated on the provider's schedule; the prototype used one snapshot |
 | **Status** | New |
-| **Redistribution** | The polygons and any vector derivative are **not** published. Only the rasterized tiles, which carry the credit, are served. Publishing the polygons, or vector tiles from them, would need the ODbL share-alike terms and the same credit; that has not been done. |
+| **Redistribution** | Show: only the rasterized tiles, which carry the credit. The polygons and any vector derivative are **not** published. Publishing the polygons, or vector tiles from them, would need the ODbL share-alike terms and the same credit; that has not been done. |
 | **Object types produced** | None |
 | **Bathys surfaces** | Globe (seafloor and water explorer) |
 
@@ -332,11 +342,11 @@ Geometry becomes Place objects, held in the `ocean` extension's own tables until
 |-------|--------|
 | **What it provides** | ~15,000 MPAs (WDPA count, shown with its as-of date) as polygon geometries with metadata |
 | **Access** | Protected Planet API or bulk monthly GeoJSON download |
-| **License** | v0.2 note: open with attribution to UNEP-WCMC and IUCN. To verify. |
+| **License** | v0.2 note "open with attribution" is wrong. Read 2026-12-23 (UNEP-WCMC terms, paraphrased): commercial use needs prior written permission; the data may not be redistributed or sub-licensed, including inside derivative works; publishing is allowed only while the data are not downloadable and the attribution is clearly visible. |
 | **Ingest mode** | Platform job (monthly bulk) |
 | **Cadence** | Monthly |
 | **Status** | New (not in OceanCanvas) |
-| **Redistribution** | To verify |
+| **Redistribution** | Show on the globe only, never in downloads, an API or datasets (owner, 2026-12-23). Credit: UNEP-WCMC and IUCN (year), Protected Planet, in the form on the Protected Planet legal page. Commercial use: no, without written permission; the owner may ask UNEP-WCMC later. |
 | **Object types produced** | Place (protected area) |
 | **Bathys surfaces** | Globe (MPA layer), Atlas (MPA and Pristine Seas pages), Stories, Science (conservation) |
 
@@ -352,7 +362,7 @@ New or changed protected areas, compared between monthly WDPA releases, to show 
 | **Ingest mode** | Platform job (a diff of two monthly releases; to verify) |
 | **Cadence** | Monthly (to verify) |
 | **Status** | New |
-| **Redistribution** | To verify |
+| **Redistribution** | Show only, never redistribute (owner, 2026-12-23); the same WDPA terms apply, so the changes are shown as facts with the credit above. Terms of this specific use are to verify. |
 | **Object types produced** | Place (protected area, with a change record), Event (area added or changed; to verify it is derived from the data) |
 | **Bathys surfaces** | Pulse, Globe (MPA layer), Atlas, Stories |
 
@@ -362,11 +372,11 @@ New or changed protected areas, compared between monthly WDPA releases, to show 
 |-------|--------|
 | **What it provides** | Protection effectiveness layer on WDPA. Fully/highly/less protected classification. Blue Parks designation (34 awarded as of 2024). |
 | **Access** | mpatlas.org API |
-| **License** | v0.2 note: open. To verify. |
+| **License** | v0.2 note: open. Not supported (rights check, 2026-12-23): the provider says its data is "intended for non-commercial use" and may be shared for commercial purposes on request. The full Data Use and Terms page was not found. |
 | **Ingest mode** | Platform job |
 | **Cadence** | To verify |
 | **Status** | New |
-| **Redistribution** | To verify |
+| **Redistribution** | To verify; assume not showable until the Data Use and Terms are read. Non-commercial only. Flagged to the owner. |
 | **Object types produced** | Place (protection-level attribute on WDPA places) |
 | **Bathys surfaces** | Globe (MPA quality tier), Atlas |
 
@@ -417,12 +427,12 @@ New or changed protected areas, compared between monthly WDPA releases, to show 
 |-------|--------|
 | **What it provides** | 100M+ ocean species occurrence records, 160,000+ species |
 | **Access** | OBIS REST API (v3). OceanCanvas queries it without authentication. |
-| **Record standard** | Occurrence records are stored and exported in Darwin Core, matching OBIS and GBIF (owner, 2026-12-23). |
-| **License** | v0.2 note: CC-BY. To verify. |
+| **Record standard** | Occurrence records are stored in Darwin Core, matching OBIS and GBIF (owner, 2026-12-23). The export half of that decision is dropped: Bathys exports no data (owner, 2026-12-23). |
+| **License** | CC BY 4.0 for most datasets (read 2026-12-23): "Most OBIS data are available under a Creative Commons Attribution (CC BY 4.0) License"; some datasets are CC BY-NC, CC BY-NC-ND or CC BY-SA. The ingest stores each dataset's licence. |
 | **Ingest mode** | Platform job (bounded queries by species, as OceanCanvas does today; by region is new); platform on demand for the long tail |
 | **Cadence** | On demand; records change continuously |
 | **Status** | Live in OceanCanvas |
-| **Redistribution** | To verify |
+| **Redistribution** | Show: conditional, per dataset. CC BY with credit; CC BY-SA shown unmodified; CC BY-NC and CC BY-NC-ND flagged and not shown while Bathys may be commercial. Credit: "Users must cite the original data sources and the OBIS database." |
 | **Object types produced** | Observation (occurrence), Entity (species link) |
 | **Bathys surfaces** | Globe (biodiversity hotspot layer), Atlas (species distribution maps) |
 
@@ -431,6 +441,7 @@ New or changed protected areas, compared between monthly WDPA releases, to show 
 | Field | Detail |
 |-------|--------|
 | **What it provides** | Global occurrence records, broader than OBIS; overlaps OBIS for marine taxa |
+| **License** | To verify. The rights check of 2026-12-23 could not read the terms (the site blocked the request). |
 | **Ingest mode** | Platform job |
 | **Cadence** | On demand |
 | **Status** | New (candidate) |
@@ -474,11 +485,11 @@ Changes in the Red List category of marine species between assessments.
 |-------|--------|
 | **What it provides** | Authoritative taxonomic register. Accepted names, synonyms, classification hierarchy. |
 | **Access** | marinespecies.org/rest, no key |
-| **License** | v0.2 note: open, CC-BY. To verify. |
+| **License** | Read 2026-12-23 (WoRMS terms of use): "The text on the WoRMS pages is open-access under the terms of the Creative Commons Attribution License (CC-BY)." "Images are by default open-access under the terms of the CC BY-NC-SA license, unless stated otherwise." |
 | **Ingest mode** | Platform job (name resolution for every species entity) |
 | **Cadence** | On demand |
 | **Status** | New |
-| **Redistribution** | To verify |
+| **Redistribution** | Show: names and taxonomic records yes, with credit "as requested on the WoRMS webpages"; WoRMS images only in non-commercial, share-alike, unmodified use. "Re-distribution of the entire database is not permitted, unless by prior written agreement", which Bathys does not do. Flagged. |
 | **Object types produced** | Entity (species identity, synonyms) |
 | **Bathys surfaces** | Atlas |
 
@@ -541,11 +552,11 @@ and agency text are not sources. The storm-track slot is filled by NOAA IBTrACS 
 | **What it provides** | Tropical cyclone best tracks and intensity from NOAA's International Best Track Archive for Climate Stewardship (IBTrACS) |
 | **Decision** | The storm-track feed of the MVP (owner, 2026-12-23, OQ-09). Its terms are to read before use |
 | **Access** | To verify (the files and formats NOAA NCEI publishes) |
-| **License** | To read in the rights check of 2026-12-23 |
+| **License** | Read 2026-12-23: no licence named. The usage policy follows the World Data Center for Meteorology and uses WMO Resolution 40 as the guide for commercial use; Resolution 40 was not read, so the terms are unclear. |
 | **Ingest mode** | Platform job |
 | **Cadence** | To verify |
 | **Status** | New |
-| **Redistribution** | To verify |
+| **Redistribution** | To verify (unclear). Credit: cite Knapp et al. (2010), BAMS 91, 363-376, doi:10.1175/2009BAMS2755.1, and the dataset, NCEI, DOI:10.7289/V5NK3BZP, with the access date. The owner reads Resolution 40 or writes to NCEI before commercial use. |
 | **Object types produced** | Event (storm), Place, Observation (track points) |
 | **Bathys surfaces** | Pulse, Globe, Atlas (event pages), Stories |
 
@@ -578,7 +589,7 @@ out) are in scope; log and highlight text is not ingested as content.
 |-------|--------|
 | **What it provides** | Dive logs and highlights from *Okeanos Explorer* expeditions (to verify which fields are structured) |
 | **Access** | To verify |
-| **License** | To verify |
+| **License** | To verify. The rights check of 2026-12-23 found only a site disclaimer on authorship, endorsement and links, with no reuse statement. |
 | **Ingest mode** | Platform job |
 | **Cadence** | Event-driven, during expeditions (to verify) |
 | **Status** | New |
@@ -592,11 +603,11 @@ out) are in scope; log and highlight text is not ingested as content.
 |-------|--------|
 | **What it provides** | Expedition and cruise records for *Falkor (too)*: dates, area, dives and highlights (to verify which fields are structured) |
 | **Access** | To verify |
-| **License** | To verify (§7.2 holds an unverified v0.2 note on its photography) |
+| **License** | Read 2026-12-23 (terms of service, paraphrased): Schmidt Ocean Institute owns its photos, images and videos; they may not be used commercially, edited or republished without prior written consent. The v0.2 "CC-BY" note is not supported. |
 | **Ingest mode** | Platform job |
 | **Cadence** | Event-driven, during expeditions (to verify) |
 | **Status** | New |
-| **Redistribution** | To verify |
+| **Redistribution** | Link only (owner, 2026-12-23): expeditions appear as short facts (dates, area, vessel) with links to Schmidt's pages. No copied text or images. Bathys asks Schmidt for permission when the expedition pages are built. |
 | **Object types produced** | Entity (expedition, dive), Place (dive site) |
 | **Bathys surfaces** | Pulse, Globe, Atlas, Stories |
 
@@ -879,8 +890,7 @@ Papers are cited sources only (method blocks, Science chapters, this appendix). 
 
 ## 7. Photography and visual content
 
-Image handling is unchanged from v0.2; provenance is BA-06. Images are never part of open data
-releases unless a licence is read and allows it.
+Image handling is unchanged from v0.2; provenance is BA-06. Bathys shows an image only where its licence is read and allows it, with the credit the licence requires; it offers no image downloads of other people's work.
 
 ### 7.1 Owner Photography
 
@@ -891,7 +901,7 @@ releases unless a licence is read and allows it.
 | **License** | The owner holds the copyright and licenses the photographs CC BY 4.0 with the rest of Bathys's content (owner, 2026-12-23). A credit line in the caption and the image metadata on every image; no watermark. |
 | **Pipeline note** | Image pipeline required, same approach as orrery: optimisation, resizing, served through Cloudflare (BA-04 §4.3). |
 | **Ingest mode** | Build-time |
-| **Redistribution** | Yes, under CC BY 4.0 (owner, 2026-12-23), with the credit line |
+| **Redistribution** | Show: yes, under CC BY 4.0 (owner, 2026-12-23), with the credit line |
 | **Bathys surfaces** | Atlas (site galleries, species images), all surface headers |
 
 ### 7.2 Creative Commons and open-licence photography
@@ -899,11 +909,11 @@ releases unless a licence is read and allows it.
 | Field | Detail |
 |-------|--------|
 | **What it provides** | Licensed photography where owner content does not cover |
-| **Primary sources** | Wikimedia Commons (CC-BY/CC-BY-SA), NOAA Photo Library, MBARI, Schmidt Ocean Institute, USGS. v0.2 notes: NOAA and USGS public domain, MBARI educational use, Schmidt CC-BY. To verify. |
+| **Primary sources** | Wikimedia Commons (CC-BY/CC-BY-SA), NOAA Photo Library, MBARI, Schmidt Ocean Institute, USGS. v0.2 notes: NOAA and USGS public domain, MBARI educational use, Schmidt CC-BY. Rights check 2026-12-23: NASA and USGS read, Schmidt's "CC-BY" is wrong (§4.4.2), and Wikimedia Commons, MBARI and the NOAA Photo Library could not be read and stay to verify. |
 | **License** | Varies per image. CC-BY-SA images are shown unmodified, never colour-graded; the depth tint applies only to Bathys's own and public-domain images (owner, 2026-12-23; BA-06 §4). |
 | **Pipeline note** | Same pipeline as owner photography. Licence and attribution metadata preserved and displayed per image. |
 | **Ingest mode** | Build-time |
-| **Redistribution** | To verify per image |
+| **Redistribution** | Show, per image, with its licence recorded: NASA, yes with the credit (guidelines, read 2026-12-23: NASA content "generally are not subject to copyright in the United States"; "NASA should be acknowledged as the source"), the commercial-use subsection is not read; USGS, per image ("not all information, illustrations, or photographs on our site are" in the public domain), credit USGS; Schmidt Ocean Institute, not shown, link only (§4.4.2); Wikimedia Commons, MBARI, NOAA Photo Library: to verify |
 | **Bathys surfaces** | Atlas, Stories |
 
 ### 7.3 Institutional archives
@@ -911,10 +921,11 @@ releases unless a licence is read and allows it.
 | Field | Detail |
 |-------|--------|
 | **What it provides** | Historical and scientific photography from major ocean research institutions |
-| **Key sources** | NOAA Ocean Exploration, JAMSTEC (enquiry required), IFREMER (enquiry required), Cousteau Society (TBD), MBARI |
+| **Key sources** | NOAA Ocean Exploration (reuse terms to verify), JAMSTEC, IFREMER, Cousteau Society (TBD), MBARI (to verify) |
+| **License** | IFREMER Oceanotheque, read 2026-12-23 (terms, in French): licence is chosen per image under Creative Commons; of 6,100 images, CC-BY 5,038, CC-BY-NC-SA 851, CC-BY-NC-ND 141, CC0 39, CC-BY-NC 26, undefined 5. "Le systeme de licences applique a l'ensemble des Images est par principe le systeme Creative Commons." JAMSTEC data policy, read 2026-12-23: data and samples, including images, are "free of charge for scientific and educational uses in principle"; industrial use is charged. JAMSTEC's J-EDI image terms were not opened. |
 | **Pipeline note** | Licensing status documented per image on the Credits page. Licensing log maintained separately. |
 | **Ingest mode** | Build-time |
-| **Redistribution** | To verify per image |
+| **Redistribution** | IFREMER: show CC-BY and CC0 images (about 5,077 of 6,100) with the mandatory credit form "Nom / prenom / date / titre de l'Image / Ifremer / Licence"; CC-BY-NC-SA, -NC-ND and -NC images are not shown while Bathys may be commercial; undefined images need a written answer from `image@ifremer.fr` first; the pipeline refuses images with no recorded licence. JAMSTEC: not shown until the image terms are read or JAMSTEC grants permission in writing (OQ-52). Others: to verify per image |
 | **Bathys surfaces** | Stories, Atlas, Science |
 
 ### 7.4 3D models and terrain
@@ -926,7 +937,7 @@ releases unless a licence is read and allows it.
 | **Ingest mode** | Build-time (asset pipeline in the web repo); terrain tiles may come from the platform pipeline |
 | **Cadence** | Static per model; terrain refreshed when a better survey exists |
 | **Status** | New |
-| **Redistribution** | To verify per model; owner models "no" |
+| **Redistribution** | Show: to verify per model, with its credit; owner models shown under the owner's terms |
 | **Object types produced** | None in the platform; models attach to Atlas objects by id |
 | **Bathys surfaces** | Globe, Stories, Atlas, Science |
 
@@ -998,10 +1009,9 @@ source.
 | **Atlas** | Curated expedition database and dive site database, WDPA, WoRMS, OBIS, IUCN Red List, FishBase, SeaLifeBase | GBIF, Allen Coral Atlas, World Port Index, Argo floats, owner and CC photography, expedition and vessel records (§4.4) |
 | **Science** | Primary literature (all six pillars), Copernicus Marine, OBIS, IUCN, platform observation series | NOAA, NASA, IOC-UNESCO, ESA CCI products, FAO statistics, WOA23, SOCAT |
 | **Lab** | Bühlmann ZHL-16C, VPM-B, RGBM, Haldane, freediving model | Site depth profiles from the dive site database, DAN, FishBase |
-| **Data** | Dataset records and Credits (BA-06), Library content | Release manifests for each redistributable source |
+| **Sources and credits** (`/data`) | Dataset records and Credits (BA-06), Library content | The source list, generated from the dataset records (`datasets.json`) |
 
-The Data surface lists only datasets whose redistribution field is "yes". At the time of writing
-these are: GEBCO (§1.1), Copernicus Marine (§1.2), NOAA Coral Reef Watch (§1.11), EMODnet Bathymetry (§1.12) and Blue Marble (§1.13). The Data surface needs a release process before any of them is listed (BA-04 §16.3, OQ-20).
+The Sources and credits surface (`/data`) lists every dataset with its provider, licence, credit line and a link to the provider's own download (owner, 2026-12-23). It serves no data: Bathys is not an API hub. Whether a source may be shown on a page, a chart or the globe is its Redistribution field. At the time of writing, sources read and showable are: GEBCO (§1.1), Copernicus Marine (§1.2), NOAA OISST (§1.3), NOAA Coral Reef Watch (§1.11), EMODnet Bathymetry (§1.12) and Blue Marble (§1.13), among those in §0.2.
 
 ---
 
@@ -1021,7 +1031,8 @@ context and decider. One line each, with where it lives:
 - The MVP storm-track feed (decided 2026-12-23: NOAA IBTrACS): OQ-09.
 - The named climatology for anomalies (decided 2026-12-23: one baseline, 1971–2000): OQ-10.
 - Incidents (out of V1, 2026-12-23): OQ-27.
-- Rights verification for every source marked "to verify", and whether an Observation's evidence carries the licence: OQ-47, OQ-48.
+- Rights verification for every source marked "to verify" (a first pass ran 2026-12-23), and whether an Observation's evidence carries the licence: OQ-47, OQ-48.
+- Who may call the API (closed 2026-12-23: only Bathys's own pages) and dataset releases (removed): OQ-15, OQ-20, BA-04 §21.4.
 - Platform changes for non-text content types: OQ-49.
 - Whether the Lab waits for the abyss engine's validation (decided 2026-12-23: it waits): OQ-13.
 - Area-weighted region means and a Darwin Core mapping (decided 2026-12-23): OQ-36, OQ-38. Uncertainty fields: OQ-40.

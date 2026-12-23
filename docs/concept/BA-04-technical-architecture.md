@@ -17,6 +17,11 @@
 > its context, decider and kind; every ✅ LOCKED decision has its
 > rationale and alternatives in §20; locked decisions that lacked
 > either were set back to 🔶 PROPOSED (listed at the end of §20).
+> Owner decision, 2026-12-23: Bathys is not an API hub. No public data
+> API and no dataset downloads; the API is the internal contract for
+> Bathys's own pages; MCP explains and does not export. §1.2, §3.5,
+> §4.1, §4.2, §7.1, §8, §10.3, §16, §20 and §21 are updated; §16.3 is
+> removed and keeps its number.
 
 ---
 
@@ -75,8 +80,10 @@ private repo. Papers and reports appear only as cited sources.
 
 Also out of V1 (owner, 2026-12-23): a community layer of SDKs,
 contributed content and moderation. Only the "Spot an error?" route
-exists (BA-05 §8). After V1, example notebooks on the open API and
-datasets may follow; user-contributed content stays out.
+exists (BA-05 §8). User-contributed content stays out. Example
+notebooks on an open API and datasets, planned in the earlier
+decision on OQ-41, are dropped: Bathys offers no public data API and
+no datasets (owner, 2026-12-23).
 
 ---
 
@@ -267,10 +274,11 @@ or no 2D map in V1. The mock-up decides.
 4. Colour-coded by IUCN category; the MPA Atlas effectiveness layer
    is an opacity modifier.
 
-Whether WDPA geometry may appear in an open dataset release is "to
-verify" (BA-03); the web app may show it regardless of that answer
-only if the provider's display terms allow it, which is also to
-verify.
+WDPA geometry is shown on the globe only, never in downloads, an API
+or datasets, with the credit the provider requires (owner,
+2026-12-23; BA-03 §2.1). Its terms bar redistribution and
+sub-licensing, so the tiles carry the credit and offer no way to
+fetch the shapes as data.
 
 ---
 
@@ -281,7 +289,7 @@ verify.
 | Tier | Content | Access pattern |
 |------|---------|----------------|
 | **Prerendered content** | Stories, Atlas pages, Science, glossary, curated entities | Built at deploy time from curated JSON and a snapshot JSON exported from the platform (like `datasets.json`, which is generated from the platform's dataset records; owner, 2026-12-23, OQ-51), so CI does not need a running platform. No API call at runtime. |
-| **Platform API** | Today's anomalies, events, region time series, catalogue search over Atlas objects, evidence | Live calls from the browser to the platform's read plane (§16). |
+| **Platform API** | Today's anomalies, events, region time series, catalogue search over Atlas objects, evidence | Live calls from Bathys's own pages to the platform's read plane (§16). The API is the internal contract for those pages, not a public data service (owner, 2026-12-23). |
 | **Tiles and images** | Bathymetry, anomaly and sea-ice rasters, protected-area tiles | Rendered by the platform pipeline (§14.3); loaded on demand. |
 | **Platform jobs for reference APIs** | IUCN Red List status, WoRMS taxonomy (browser calls in v0.2) | Fetched by platform jobs (BA-03 §3.3, §3.4); the IUCN token stays server-side. The browser reads them through the platform API. |
 
@@ -306,8 +314,9 @@ SpeciesCard component
 v0.2 loaded OBIS occurrences from the browser. OBIS occurrences are
 now an ingested source (OceanCanvas already fetches them daily,
 §14.1), so the card reads them from the platform. Occurrence records
-are stored and exported in Darwin Core, the vocabulary OBIS and GBIF
-use (owner, 2026-12-23, OQ-38).
+are stored in Darwin Core, the vocabulary OBIS and GBIF use (owner,
+2026-12-23, OQ-38). The export half of that decision is dropped:
+Bathys exports no data (owner, 2026-12-23).
 
 ### 4.3 Image pipeline 🔶 PROPOSED
 
@@ -470,7 +479,7 @@ objects (brief decision, 2026-12-22). BA-02 defines each surface.
 /atlas/{kind}/{id}     → Atlas (one page per object)
 /science               → Science
 /lab                   → Lab (decompression simulator, physics)
-/data                  → Data (open data, API, Credits, Library; MCP last, §16.2)
+/data                  → Sources and credits (sources, licences, links to providers, Credits, Library; MCP last, §16.2)
 ```
 
 Atlas kinds: place, species, vessel, habitat, fleet, expedition,
@@ -548,9 +557,9 @@ repository at the first deployment. This repository records only that
 a restore test passed, and when (owner, 2026-12-23, OQ-42).
 
 `chipi/bathys` is public (operator decision 2026-12-22; public since 2026-12-22): its code, docs and
-ADRs are open. Open data is also published through the platform's
-API and dataset releases (§16). Only the deployment config in the
-private infrastructure repository is private.
+ADRs are open. Bathys publishes no provider data through an API or
+dataset releases (owner, 2026-12-23; §16). Only the deployment config
+in the private infrastructure repository is private.
 
 ---
 
@@ -662,8 +671,8 @@ Neither licence covers: institutional photography (per institution terms), CC-li
 `LICENSE` at repo root for code. [`CONTENT-LICENSE.md`](https://github.com/chipi/bathys/blob/main/CONTENT-LICENSE.md) at repo root explains the content licensing separately and points to the Credits page for per-asset detail. Full provenance system in BA-06.
 
 `chipi/bathys` is public under MIT for code (operator,
-2026-12-22). Dataset releases carry their own licence per source
-(§16.3).
+2026-12-22). Provider data keeps its own licence per source and is
+not redistributed by Bathys (owner, 2026-12-23; BA-03 §0.2).
 
 ---
 
@@ -886,7 +895,8 @@ catalog and its per-source fields):
 
 Every source records its ingest mode (platform job, platform on
 demand, build-time), cadence, status (live in OceanCanvas, specced,
-new), redistribution (yes, no, to verify) and the object types it
+new), redistribution (what may be shown and the credit: yes,
+conditional, no, to verify; owner, 2026-12-23) and the object types it
 produces (Observation, Place, Event, Entity).
 Redistribution is "to verify" until the provider's terms are read;
 it is never inferred.
@@ -1098,27 +1108,35 @@ D1, 2026-12-23). 🔶 PROPOSED until the content-model RFC.
 
 ---
 
-## 16. Public API, MCP and Dataset Releases
+## 16. App API and MCP
+
+Bathys is not an API hub (owner, 2026-12-23). It redistributes no
+provider data: there is no public data API and there are no dataset
+downloads. Providers stay the source, and the Sources and credits
+page links to each provider's own download (BA-02 §9). The reasons
+and the alternatives the owner rejected are in §20.
 
 ### 16.1 App API ✅ LOCKED (surface), 🔶 PROPOSED (access rules)
 
-The web app and open-data callers read through the platform's
-public, read-only plane. ADR-116 splits the backend by privilege:
-the internet-facing `public-api` serves read `/api/*` and
-`/api/app/*` with no Docker socket and no provider keys, and can
-only enqueue privileged jobs; pipeline execution sits behind an
-internal-only `control-api`. Bathys uses `public-api` for reads
-only. The `ocean` extension mounts its routes on the platform's serve
-planes through the extension (§13.2).
+The API is the internal contract between the platform and Bathys's
+own pages (owner, 2026-12-23). It is not documented or supported for
+other callers. The web app reads through the platform's read-only
+plane. ADR-116 splits the backend by privilege: the internet-facing
+`public-api` serves read `/api/*` and `/api/app/*` with no Docker
+socket and no provider keys, and can only enqueue privileged jobs;
+pipeline execution sits behind an internal-only `control-api`. Bathys
+uses `public-api` for reads only. The `ocean` extension mounts its
+routes on the platform's serve planes through the extension (§13.2).
 
 For graph-shaped reads the platform has a proposed graph API
 (ADR-183, Proposed): a structured query and named presets, all
 returning one `graph-slice/1` shape. Bathys does not depend on it
 until it is accepted.
 
-Open: whether reads are anonymous and rate-limited, or require a
-session (OQ-15). The open-data audience needs anonymous reads for
-at least the documented endpoints.
+Who may call the API is closed (OQ-15, §21.4): only Bathys's own
+pages. Routes that serve third-party series carry no promise to
+outside callers; the contract (RFC-002) covers what the pages need,
+with pagination and versioning for Bathys's own use.
 
 ### 16.2 MCP server ⏸ DEFERRED to the end (operator, 2026-12-22)
 
@@ -1128,17 +1146,18 @@ assessed that move on 2026-12-22: doable, medium to large, RFC
 first. The server's auth would get a verifier hook, and tools a
 registration seam an extension can use. Bathys then designs its own
 tools on that seam. The Orrery MCP server (64 physics tools, Orrery
-ADR-094) is an example of the pattern (OQ-16). Who may call it is
-decided with it (OQ-17).
+ADR-094) is an example of the pattern (OQ-16).
 
-### 16.3 Dataset releases 🔶 PROPOSED
+MCP explains; it does not export (owner, 2026-12-23). Its tools
+answer questions about stories, places and results with citations
+and links to the provider. They do not hand out provider data in
+bulk. Who may call it is decided with it (OQ-17), within that rule.
 
-Periodic dataset releases are built only from sources whose
-redistribution is "yes" (§14.1). Each release carries, per source:
-the licence, the attribution line, the product and version, the
-retrieval date and a checksum. Open access is not permission to
-redistribute. A source marked "no" or "to verify" is excluded and
-listed as excluded. The format and cadence are open (OQ-20).
+### 16.3 Dataset releases ⏸ REMOVED (owner, 2026-12-23)
+
+Periodic dataset releases are not built. They would have made Bathys
+a redistributor, with a licence check on every source and every
+version. The section keeps its number; OQ-20 is closed (§21.4).
 
 ---
 
@@ -1287,7 +1306,7 @@ a row, the ADR carries the record from then on.
 | Section | Decision | Rationale | Alternatives considered |
 |---------|----------|-----------|-------------------------|
 | §1.1 | Three layers (platform, `ocean` extension, web app) plus `stack/`; dependencies run one way | The platform runs unchanged with no extension installed (§13.2). One public repo depends on the public platform only (operator, 2026-12-22; §13.1) | Three separate private repos for web, extension and integration (the v0.3 layout, dropped 2026-12-22). A dependency on a private package (withdrawn, scope note) |
-| §1.2 | Out of scope: multi-tenancy, private data, paid tiers, watchlists, a graph database, Kubernetes; from v0.4 news, a text corpus, extracted claims; and from V1 a community layer (SDKs, contributions, moderation) | Bathys is public first with open data and no accounts for private data (BA-02 §1). The v0.4 exclusions follow the owner's scope note of 2026-12-22 | The v0.3 scope with news, incidents from text and a corpus: withdrawn, because it came from survey options and not from the owner (scope note). A community layer in V1 (owner, 2026-12-23, OQ-41): only "Spot an error?" ships; example notebooks on the open API follow after V1 |
+| §1.2 | Out of scope: multi-tenancy, private data, paid tiers, watchlists, a graph database, Kubernetes; from v0.4 news, a text corpus, extracted claims; and from V1 a community layer (SDKs, contributions, moderation) | Bathys is public first, shows its sources and has no accounts for private data (BA-02 §1). The v0.4 exclusions follow the owner's scope note of 2026-12-22 | The v0.3 scope with news, incidents from text and a corpus: withdrawn, because it came from survey options and not from the owner (scope note). A community layer in V1 (owner, 2026-12-23, OQ-41): only "Spot an error?" ships; the example notebooks once planned on an open API are dropped with the API (§16) |
 | §2.1 | SvelteKit 2, Svelte 5, TypeScript, Vite, `adapter-static`, PWA plugin | Orrery moved to SvelteKit, so "consistent with orrery" now points there. Compile-time reactivity has no virtual DOM to reconcile against a 3D loop (Orrery ADR-012). Static prerender suits content pages | React with R3F (the v0.2 lock). Next.js (SSR overhead, no gain for a prerendered site). Tailwind (dropped with React; plain CSS on a token file) |
 | §2.4, §7.2 | State in Svelte runes; display modes as an attribute on `<html>`; v0.2 state shapes kept as module interfaces | The pattern is Orrery's (ADR-055) and keeps state SSR-safe under static prerender. The route replaces `activeTab` (§7.1) | Zustand (v0.2; a React library). Tab state (replaced by routes) |
 | §3.1 | CesiumJS renders the globe and the explorer | ADR-001: the camera goes below the sea natively, the later 3D models have a main path, and the owner used both prototypes | MapLibre GL JS (dropped from the explorer). Three.js (unlocked 2026-12-22 for an engine built for terrain, §2.2) |
@@ -1309,7 +1328,8 @@ a row, the ADR carries the record from then on.
 | §13.2 | The `ocean` extension registers through the platform's extension entry point (ADR-168) | With no extension the platform runs on its own, so Bathys changes nothing for a platform without it | Writing the ocean kinds into the platform first: slice 1 would wait on platform changes that are not accepted (advisor review of v0.3, `docs/research/2026-12-22-advisor-review-v0.3.md`; §13.4 "extension first") |
 | §13.5 | Every Observation and Event has at least one evidence record; a record without evidence is not shown | A number must trace to its source (BA-06 §1). Measurements need a locator of dataset, version, variable, time and area, not a character range | The platform's text-span evidence only (grounding by character range): it does not fit a measured value (refocus brief §3) |
 | §14.3 | Raw files are immutable and checksummed; Postgres is the source of truth for entities, events, evidence and region series | Everything can be rebuilt from the raw files (OceanCanvas ADR-004). Postgres is the platform's source of truth (ADR-169) | OceanCanvas's "no database" decision (its ADR-005), replaced for Bathys. A graph database (§1.2). ClickHouse or a lake query engine, considered only when a benchmark shows region reads over the RFC targets at real volume (owner, 2026-12-23, OQ-08) |
-| §16.1 | The web app and open-data callers read through the platform's public, read-only plane | ADR-116 splits `public-api` (reads; no Docker socket, no provider keys) from `control-api`; Bathys uses `public-api` for reads only | The platform's proposed graph API (ADR-183): no dependency until it is accepted |
+| §16.1 | The web app reads through the platform's public, read-only plane; the API is the internal contract for Bathys's own pages | ADR-116 splits `public-api` (reads; no Docker socket, no provider keys) from `control-api`; Bathys uses `public-api` for reads only | The platform's proposed graph API (ADR-183): no dependency until it is accepted |
+| §16 | Bathys is not an API hub: no public data API, no dataset downloads, MCP explains and does not export; the Sources and credits page links to the providers (owner, 2026-12-23) | Providers stay the source, so every number can be traced to the party that owns it. Redistribution needs a licence check per source and per version, and several sources bar it (WDPA, Schmidt Ocean Institute, Global Fishing Watch, WoRMS images). Without redistribution the licence rules are simple: show with credit, never hand out | Our own derived numbers as small CSVs (rejected: even derived series inherit each input's terms and need a release process). A small public read API for our results (rejected: it creates support and licence duties for little use, and the pages already show the results) |
 
 **Set back to 🔶 PROPOSED on 2026-12-23** because the document gave no
 rationale or no alternatives. Each needs its reason from the owner (or
@@ -1358,10 +1378,9 @@ marked "mock-up" is the clickable mock-up in `web/mockup/`.
 |----|---------------------|---------|-----------|-----------|
 | OQ-07 | Orchestration. Ingestion jobs run on the platform scheduler as extension job kinds, with no Prefect (§14.2, proposed; set back to proposed by the operator 2026-12-22). Prototype 02 found two gaps: the cron scheduler starts only with the jobs API flag that a public deployment forces off, and a job runner gets no run record. Open: the process shape (a separate worker, or a platform change) and the run record | An RFC, then the first `ocean` extension ADR | RFC-001 | §14.2, BA-03 §10 |
 | OQ-14 | How species, vessels, habitats and expeditions map onto platform kinds: subtypes of `Topic`, or new kinds (§13.4) | The content-model RFC and the platform ADR for Observation and Place (after OQ-49) | RFC-004, with the platform RFC (OQ-49) | §13.4 |
-| OQ-16 | MCP, deferred to the end (operator, 2026-12-22). MCP waits until the platform's MCP server and tools move to the public platform. Open: whether Bathys registers its tools through the registration seam proposed for extensions (§16.2) | Operator, after the platform RFC | RFC-006 | §16.2 |
-| OQ-17 | Deferred with OQ-16: who may call MCP, and whether anonymous access is allowed for an open-data audience. The platform's server auth would get a verifier hook (§16.2) | Operator, with the MCP design | RFC-006 | §16.2, BA-02 §10 |
-| OQ-20 | The format and cadence of dataset releases (§16.3) | An RFC, after the first source with `redistribution: yes` exists | RFC-005 | §16.3, BA-03 §9 |
-| OQ-39 | An OpenAPI contract and pagination for the read routes (§16.1) | The slice-1 API RFC and ADR | RFC-002 | §16.1 |
+| OQ-16 | MCP: explain, not export (owner, 2026-12-23). MCP is deferred to the end (operator, 2026-12-22) and waits until the platform's MCP server and tools move to the public platform. Its tools answer questions about stories, places and results with citations and links; they do not hand out provider data in bulk. Open: whether Bathys registers its tools through the registration seam proposed for extensions (§16.2), and which tools | Operator, after the platform RFC | RFC-006 | §16.2 |
+| OQ-17 | Deferred with OQ-16: who may call MCP, and whether anonymous access is allowed. With no open-data audience (owner, 2026-12-23), the question is about load and abuse, not about data access. The platform's server auth would get a verifier hook (§16.2) | Operator, with the MCP design | RFC-006 | §16.2, BA-02 §9 |
+| OQ-39 | An OpenAPI contract and pagination for the read routes, as the internal contract for Bathys's own pages (§16.1; owner, 2026-12-23) | The slice-1 API RFC and ADR | RFC-002 | §16.1 |
 | OQ-40 | Uncertainty: whether OISST's `err` variable and GHRSST's uncertainty fields are stored and shown, and how (BA-05 §8) | An RFC, then the observation ADR | RFC-003 | BA-03 §1 |
 | OQ-43 | A relationship vocabulary for the Atlas "related objects" and the knowledge graph: which relations exist, and their names and directions | The content-model RFC | RFC-004 | BA-02 §6 |
 | OQ-46 | The species long tail. BA-03 plans about 2,000 pre-built species cards and the rest fetched on demand by an extension route that queries OBIS and caches the result. Open: whether that route is the design, and how such items are stored and what evidence they carry | The content-model RFC | RFC-004 | BA-03 §10, BA-02 §11 |
@@ -1371,14 +1390,13 @@ marked "mock-up" is the clickable mock-up in `web/mockup/`.
 
 ### 21.2 Owner decision
 
-Four questions stay open. The owner decided the others on 2026-12-23;
+Three questions stay open. The owner decided the others on 2026-12-23;
 they are in §21.4.
 
 | ID | Question and context | Decider | Status | Raised in |
 |----|---------------------|---------|--------|-----------|
-| OQ-15 | Who may call the API. Whether the open read plane treats anonymous callers as rate-limited or requires a session. The platform's ADR-116 lists this as an open sub-decision per read surface (§16.1). The open-data audience needs anonymous reads for at least the documented endpoints | Owner | Deferred (owner, 2026-12-23): decided when the API exists | §16.1, BA-02 §10 |
-| OQ-47 | Rights verification: every redistribution field marked "to verify" needs the provider's terms read. This covers the MVP sources (temperature anomaly product, storm-track feed, region geometry) and the six structured sources of v0.4 (BA-03 §2.1, §3.3, §3.4, §4.4). High priority | Owner | Rights check in progress, 2026-12-23: all sources at once. Non-commercial or unclear terms are flagged to the owner. Results land in `docs/research/2026-12-23-rights-check.md` | BA-03 §10, BA-06 §11 |
-| OQ-52 | The terms of the JAMSTEC image library and the IFREMER media library. Only images whose terms allow it are used, each credited | Owner | Rights check in progress, 2026-12-23: part of the same check. Results land in `docs/research/2026-12-23-rights-check.md` | BA-06 §11 |
+| OQ-47 | Rights verification: every redistribution field (what may be shown, and the credit) marked "to verify" needs the provider's terms read. This covers the MVP sources (temperature anomaly product, storm-track feed, region geometry) and the six structured sources of v0.4 (BA-03 §2.1, §3.3, §3.4, §4.4). High priority | Owner | First pass done 2026-12-23: sources it could read are updated in BA-03; those it could not read stay "to verify" and need a normal browser session or a letter to the provider. Non-commercial or unclear terms are flagged to the owner. Results in `docs/research/2026-12-23-rights-check.md` | BA-03 §10, BA-06 §11 |
+| OQ-52 | The terms of the JAMSTEC image library and the IFREMER media library. Only images whose terms allow it are used, each credited | Owner | First pass done 2026-12-23: IFREMER is per image (CC-BY and CC0 usable); JAMSTEC's image terms could not be opened, so its images are not used yet. Results in `docs/research/2026-12-23-rights-check.md` | BA-06 §11 |
 | OQ-61 | Sentinel-2 cloudless land imagery by EOX: the prototype keeps the fetched tiles. Two options: ask EOX about bulk fetching for self-hosting, or process Copernicus Sentinel-2 ourselves or buy the regional product (BA-03 §1.13) | Owner | Main open item (owner, 2026-12-23): both options are revisited before production | BA-03 §1.13 |
 
 ### 21.3 Prototype/measure
@@ -1391,11 +1409,11 @@ they are in §21.4.
 | OQ-21 | Meshopt or Draco for geometry compression: decode cost on the target phones (§19.1) | A prototype on the §10.2 devices | The V1 terrain spike | §19.1 |
 | OQ-23 | Whether Gaussian splats are rendered in the browser, or reconstructions are delivered as meshes only | A prototype | The V1 terrain spike | §19.3 |
 | OQ-26 | Storage for OISST is calculated (§14.3.1): about 35–50 GB for the full record, about 1 GB a year; slice 1 backfills 365 days. Open: the other sources' rows. No target server yet: the environment is sized after the solution and requirements exist (operator, 2026-12-22) | Each source's slice; sizing after the requirements | Slice 1 for OISST; each other source at its own slice | §14.3 |
-| OQ-28 | Expeditions: which of NOAA Ocean Exploration, Schmidt Ocean Institute and Ocean Exploration Trust publish dive logs and highlights in a machine-readable form, and their access, licence and redistribution terms | The BA-03 source review, rights read first | The source review at the expeditions slice | §14.1 |
+| OQ-28 | Expeditions: which of NOAA Ocean Exploration, Schmidt Ocean Institute and Ocean Exploration Trust publish dive logs and highlights in a machine-readable form, and their access and licence terms (Schmidt Ocean Institute is link only, owner, 2026-12-23) | The BA-03 source review, rights read first | The source review at the expeditions slice | §14.1 |
 | OQ-29 | New species from WoRMS: how "described this month" is listed (a date field or a feed), and the access and licence terms | The BA-03 source review | The source review at the WoRMS slice | §14.1 |
 | OQ-30 | IUCN Red List changes: how a status change is detected between assessments, and the token, licence and redistribution terms | The BA-03 source review | The source review at the IUCN slice | §14.1 |
-| OQ-31 | WDPA changes: how new or changed protected areas are detected between releases, and the licence and redistribution terms. A monthly bulk download is preferred over the API (BA-03 §10); see also OQ-05 | The BA-03 source review | The source review at the protected-area slice | §14.1 |
-| OQ-32 | Research vessel positions: which feed, its licence, its update cadence, and whether positions may be redistributed | The BA-03 source review | The source review at the vessels slice | §14.1, §3.1 |
+| OQ-31 | WDPA changes: how new or changed protected areas are detected between releases. The terms are read (2026-12-23): show only, never redistribute. A monthly bulk download is preferred over the API (BA-03 §10); see also OQ-05 | The BA-03 source review | The source review at the protected-area slice | §14.1 |
+| OQ-32 | Research vessel positions: which feed, its licence, its update cadence, and whether positions may be shown | The BA-03 source review | The source review at the vessels slice | §14.1, §3.1 |
 | OQ-33 | Terrain tile format and pipeline. Prototype 01 used Terrarium 65x65 heightmap PNGs through `CustomHeightmapTerrainProvider`. V1 candidates: quantized-mesh (needs a tiler, a new dependency to approve) or in-browser meshing (cesium-martini). The engine is chosen (ADR-001); the format is not | A V1 spike | The V1 terrain spike | §19A, ADR-001 |
 | OQ-34 | 2D analytical maps: CesiumJS 2D or Columbus mode, MapLibre GL JS with deck.gl, or none in V1 (§3.4) | The mock-up | The mock-up | §3.4 |
 | OQ-44 | Copernicus water column: what to keep. The daily 3D field (50 levels, 1/12°) is fetched as cuts by a platform job. Open: which depths, areas and days are stored, which are rendered to tiles, and what a forecast frame looks like. The licence was read 2026-12-22 and allows this, with credit | Prototype 01 measurements, then a slice-2 ADR | Slice 2 | BA-03 §10 |
@@ -1417,8 +1435,10 @@ they are in §21.4.
 | OQ-11 | Closed 2026-12-23: CesiumJS renders the globe and the explorer (ADR-001). MapLibre is dropped from the explorer; the 2D analytical maps are OQ-34 |
 | OQ-12 | Removed in v0.4: no news, no podcasts, no text corpus |
 | OQ-13 | Decided (owner, 2026-12-23): the Lab's decompression simulator waits for the validation of Abyss's engine; the other Lab tools ship first. §5 |
+| OQ-15 | Closed (owner, 2026-12-23): only Bathys's own pages call the API, which is an internal contract; no public data API, so no anonymous-caller policy. §16.1, §20 |
 | OQ-18 | Decided (owner, 2026-12-23, ✅ LOCKED): no browser storage at all, like Orrery. §4.1, §20 |
 | OQ-19 | Decided (owner, 2026-12-23): Bathys's own text, stories and illustrations are CC BY 4.0; code stays MIT; provider data keeps its own licences. §10.3, [`CONTENT-LICENSE.md`](https://github.com/chipi/bathys/blob/main/CONTENT-LICENSE.md) |
+| OQ-20 | Removed (owner, 2026-12-23): no dataset releases; Bathys is not an API hub, so RFC-005 is not written. §16.3, §20 |
 | OQ-22 | Decided (owner, 2026-12-23): 20 to 40 featured places across the world's oceans get high-resolution terrain from public surveys where licences allow. The candidate list is content work still to draft. BA-02 §9, BA-03 §7.4 |
 | OQ-24 | Decided (owner, 2026-12-23): free and openly licensed 3D models and the owner's own photogrammetry only until V1 ships; a commissioned model gets a per-model quote. §19.3 |
 | OQ-25 | Closed 2026-12-22: English until stable, then the orrery's 14 locales (§12.1) |
@@ -1426,8 +1446,8 @@ they are in §21.4.
 | OQ-35 | Decided (owner, 2026-12-23): the browser floors rise to about the last three years of browsers; older browsers get the static fallback; no transpiling. The exact floors are checked against Cesium's build. §10.1 |
 | OQ-36 | Decided (owner, 2026-12-23): regional means are area-weighted by the cosine of latitude, ocean pixels only; the regions ADR records the measured difference against a plain mean. §14.3, slice-1 brief §4 |
 | OQ-37 | Decided (owner, 2026-12-23): a rebuild-from-raw test is a slice-1 acceptance check. Slice-1 brief §6 |
-| OQ-38 | Decided (owner, 2026-12-23): Darwin Core for species occurrence records, stored and exported, matching OBIS and GBIF. §4.2, BA-03 §3.1 |
-| OQ-41 | Decided (owner, 2026-12-23): no community layer in V1, only "Spot an error?"; example notebooks on the open API and datasets may follow after V1; no user-contributed content. §1.2, §20 |
+| OQ-38 | Decided (owner, 2026-12-23): Darwin Core for species occurrence records, stored, matching OBIS and GBIF. The export half is dropped with the data API (owner, 2026-12-23). §4.2, BA-03 §3.1 |
+| OQ-41 | Decided (owner, 2026-12-23): no community layer in V1, only "Spot an error?"; no user-contributed content. The example notebooks once planned on an open API and datasets are dropped (owner, 2026-12-23: Bathys is not an API hub). §1.2, §20 |
 | OQ-42 | Decided (owner, 2026-12-23): backup and restore testing is defined in the private infrastructure repository at the first deployment; this repo records only that a restore test passed, and when. §8 |
 | OQ-45 | Decided (owner, 2026-12-23): Cloudflare is the image CDN, as for Orrery, serving sized WebP and AVIF from the image pipeline. §4.3 |
 | OQ-51 | Decided (owner, 2026-12-23): `datasets.json` is generated from the platform's dataset records. §4.1, §9, BA-06 §2 |

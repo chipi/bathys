@@ -1,6 +1,6 @@
 # BA_PA — Product reference
 
-> **Status** · v0.1 · 2026-12-23  
+> **Status** · v0.2 · 2026-12-23  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-01 Vision, BA-02 Project Concept
 
@@ -16,8 +16,9 @@ Each item below is a heading. Its name is the last part of its anchor.
 ## audiences
 
 Four audiences, each real and each distinct (BA-01 "Who Bathys is
-for"). The data underneath is open to the fourth. Bathys has no
-analyst workspace, no accounts for private data and no paid tiers
+for"). The fourth wants to know where the numbers come from; Bathys
+points them to the providers and redistributes no data (owner,
+2026-12-23). Bathys has no analyst workspace, no accounts for private data and no paid tiers
 (BA-02 §1).
 
 ### curious-non-specialist
@@ -45,11 +46,11 @@ Library pages are a serious academic resource for them.
 
 ### developer-data-user
 
-Someone who wants the record itself, not only the story. Bathys
-publishes what it is allowed to publish: an open API and dataset
-releases with their licences and citations. Only data whose terms
-permit redistribution goes out; everything else stays inside the
-stories, credited.
+Someone who wants to know where the numbers come from (owner,
+2026-12-23; the anchor keeps its earlier name). Bathys is not an API
+hub: it lists each source, its licence, its credit line and a link to
+the provider's own download. Charts and pages can be cited and shared;
+raw data comes from the providers.
 
 ## promises
 
@@ -93,11 +94,13 @@ the United States. Ocean science is not anonymous. (BA-01
 
 ### open-data-with-terms
 
-What Bathys may publish, it publishes: an API and dataset releases,
-each carrying its licence, attribution line, version and checksum. A
-source whose terms are not read or do not allow it is excluded and
-listed as excluded. (BA-01 "The developer and data user"; BA-04
-§16.3.)
+Bathys shows where every number comes from (owner, 2026-12-23; the
+anchor keeps its earlier name). It redistributes no provider data: no
+public API and no dataset downloads. Each source is listed with its
+licence, credit line and a link to the provider's own download. A
+source whose terms are not read or do not allow showing it is not
+shown. (BA-01 "The person who wants to know where the numbers come
+from"; BA-04 §16.)
 
 ### works-for-everyone
 
@@ -159,6 +162,7 @@ preliminary data as preliminary and estimated seafloor as estimated.
 
 ## Changelog
 
+- v0.2 · 2026-12-23 · Owner decision: Bathys is not an API hub. The fourth audience and the open-data promise are reworded.
 - v0.1 · 2026-12-23 · Created from BA-01 and BA-02. Audiences,
   promises and principles are drafted from the concept package; no PRD
   exists yet to test them against.

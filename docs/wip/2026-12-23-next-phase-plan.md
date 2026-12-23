@@ -3,7 +3,9 @@
 > Working note · 2026-12-23 · Draft for the owner's review. Built from the
 > close-out review of the same day. Nothing here is decided until the owner
 > answers the questions in §5. Owner decisions D1 to D3 of 2026-12-23 are
-> applied in §2 and §6.
+> applied in §2 and §6. Owner decision of the same day: Bathys is not an
+> API hub; it offers no public data API and no dataset downloads, and the
+> API in the slices below is the internal contract for Bathys's own pages.
 
 ## 1. The idea this plan serves
 
@@ -37,9 +39,9 @@ by how their text is treated (owner decision D1, 2026-12-23):
 |---|---|---|---|
 | `expedition_update` | NOAA Ocean Exploration, Schmidt Ocean, Ocean Exploration Trust cruise and dive pages | vessel, cruise id, dive number, position, depth | structured, searchable text, no enrichment |
 | `species_record` | WoRMS new registrations; IUCN Red List status changes | AphiaID, rank, status, previous status | structured, searchable text, no enrichment |
-| `protected_area_change` | WDPA monthly release diff | WDPA id, change kind, area | structured, searchable text, no enrichment |
+| `protected_area_change` | WDPA monthly release diff (shown only, never redistributed; owner, 2026-12-23) | WDPA id, change kind, area | structured, searchable text, no enrichment |
 | `atlas_entry` | curated JSON in this repo (a "curated" transport) | per kind: vessel, habitat, expedition, dive site, person | written by people |
-| `story` | written by people, in this repo | method block, robustness, reuse kit | written by people |
+| `story` | written by people, in this repo | method block, robustness, reuse kit (citation, chart image and link, no data) | written by people |
 
 This settles a contradiction in the earlier draft of this section, which
 sent these records through enrichment. Scope v0.4 §3, BA-03 §4.4 and BA-04
@@ -175,7 +177,7 @@ Answered 2026-12-23:
 | Stream | First step | Blocked by |
 |---|---|---|
 | A. Look and feel, then the mock-up | Moodboard picks, then visual direction, UX approach, tokens; then prototype 03 (dive transition); then the clickable mock-up of the seven surfaces in `web/mockup/`, with Cesium screenshots for the Globe | The owner's moodboard picks |
-| B. Slice 1: data path (data first, D2) | ADRs for the extension's tables, orchestration (process shape and run record), raw store, regions; then `ocean/` from prototype 02's code (extension, daily job, API), `stack/`, a 365-day backfill. The web globe follows once the tokens exist; the 3D explorer with Copernicus water is slice 2 | Nothing for the data part; the web part waits for A |
+| B. Slice 1: data path (data first, D2) | ADRs for the extension's tables, orchestration (process shape and run record), raw store, regions; then `ocean/` from prototype 02's code (extension, daily job, internal API for Bathys's own pages), `stack/`, a 365-day backfill. The web globe follows once the tokens exist; the 3D explorer with Copernicus water is slice 2 | Nothing for the data part; the web part waits for A |
 | C. Content model | An RFC: the content types and transports in §2, their fields, ids, stage profiles (no text stages for the structured records, D1), viewer cards; then the first transport (expeditions or WoRMS) and the first curated `atlas_entry` items | The owner's answer to Q1; reads the platform's ADR-177 and ADR-181 and the news type (RFC-134) as the model |
 | D. 3D close-out | §3 | Nothing; runs first |
 

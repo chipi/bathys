@@ -8,7 +8,7 @@
 > CesiumJS (ADR-001, 2026-12-23), not Three.js; prototype 02 proves the
 > data side on OISST first.
 > **Updated 2026-12-23 (owner decisions D2 and D3):** slice 1 is data first.
-> It delivers the ocean extension, the daily job and the API. The web globe
+> It delivers the ocean extension, the daily job and the API (the internal contract for Bathys's own pages; Bathys is not an API hub, owner, 2026-12-23). The web globe
 > follows once the design tokens exist (they wait on the moodboard). The 3D
 > explorer with Copernicus water becomes slice 2. Slice 1 builds on the
 > current platform extension group name `podcast_scraper.extensions`; it
@@ -47,8 +47,8 @@ whether it is preliminary or final.
 |---|---|
 | Ingestion (the `ocean` extension) | One job kind `oisst.daily`: fetch NCEI's daily file (preliminary or final), store it unchanged with sha256, compute aggregates, render the textures. One job kind `oisst.recheck`: look back 30 days, store final files beside preliminary ones, recompute, mark superseded. One backfill command for 365 days. |
 | Storage (the `ocean` extension) | Raw files on disk. Extension-owned tables via `Extension.database` (a `DbModule` with its own Alembic history, ADR-172; proven by prototype 02): `ocean_dataset`, `ocean_observation` (region or 5° cell, date, mean, min, max, mean and max anomaly, coverage, `product_state`), `ocean_evidence` (file, sha256, variable, time, area). Daily anomaly and SST textures as files. |
-| Regions | The 5° grid first (~2,000 ocean squares (2,028 with data on 2026-12-20, sea-ice cells included; prototype 02), stable ids), then about 100 IHO sea areas from Marine Regions in the same slice once the grid works (operator, 2026-12-22). Marine Regions terms read 2026-12-22: CC-BY; credit "Marine Regions (VLIZ), CC-BY"; they ask that the boundaries not be offered for download elsewhere, so open-data releases link to Marine Regions instead of shipping the shapes; the data "has no legal value". |
-| API (the `ocean` extension) | Read routes on the platform's app plane: dataset record, a region's daily series, one day's values for all regions, evidence by id. A static route for textures. |
+| Regions | The 5° grid first (~2,000 ocean squares (2,028 with data on 2026-12-20, sea-ice cells included; prototype 02), stable ids), then about 100 IHO sea areas from Marine Regions in the same slice once the grid works (operator, 2026-12-22). Marine Regions terms read 2026-12-22: CC-BY; credit "Marine Regions (VLIZ), CC-BY"; they ask that the boundaries not be offered for download elsewhere, so Bathys links to Marine Regions instead of serving the shapes for download (Bathys offers no data downloads, owner, 2026-12-23); the data "has no legal value". |
+| API (the `ocean` extension) | Read routes on the platform's app plane, an internal contract for Bathys's own pages and not a public data API (owner, 2026-12-23): dataset record, a region's daily series, one day's values for all regions, evidence by id. A static route for textures. |
 | Web app (`bathys`) | SvelteKit 2 + Svelte 5 + CesiumJS (ADR-001) on Orrery's app patterns: the globe with the day's anomaly as a Cesium imagery layer; the time scrubber (365 days); one Atlas region page with a series chart; the evidence drawer; the freshness stamp with "preliminary" where it applies; the 2D fallback for no-WebGL visitors. English only. |
 | Stack (`stack/` in `bathys`) | A lock file pinning the platform commit; a compose stack for local runs; one stack test that runs the daily job against a recorded NCEI file and checks the API and the evidence chain. Deployment config goes to the private the private infrastructure repository later, not in this slice. |
 | Docs | The ADRs in §4, the repo README and AGENTS.md. |
@@ -60,15 +60,16 @@ until the design tokens exist (D2); the 3D explorer with Copernicus water
 is slice 2.
 
 Coral Reef Watch, heatwave events, Pulse, Stories, the corpus, any
-LLM, 3D models, MCP, open-data releases, other languages, any
+LLM, 3D models, MCP, any public data API or dataset download (not planned: owner, 2026-12-23), other languages, any
 deployment target (no server exists; sizing comes after
 requirements), and any change to the public platform repo.
 
 ## 4. ADRs to write first (in `bathys`, `docs/adr/`)
 
-0. **Blocker to clear first: the OISST licence.** BA-03 §1.3 still marks
-   OISST's licence and redistribution "to verify". Slice 1 does not start
-   building the job until the NCEI terms are read and recorded.
+0. **Blocker cleared: the OISST licence.** The NCEI terms were read on
+   2026-12-23 (`docs/research/2026-12-23-rights-check.md`): no
+   restrictions on use, with the NOAA CDR acknowledgement and dataset
+   citation as the credit. BA-03 §1.3 records it. The job may be built.
 1. **Extension-owned ocean tables** (Place, Observation, Event,
    evidence) via `Extension.database` (a `DbModule` with its own Alembic history, ADR-172; proven by prototype 02), and how they move into the
    platform later. This decides the proposed "extension first" rule
@@ -114,7 +115,7 @@ ported only when needed, each with a note of where it came from.
 - A preliminary day, re-checked after its final file appears, shows
   "final" with the new file's sha256, and the preliminary records
   remain, marked superseded.
-- Every value the API returns carries an evidence id that resolves to
+- Every value the internal API returns carries an evidence id that resolves to
   a stored file whose recomputed sha256 matches.
 - The anomaly legend names "OISST v2.1, 1971–2000 baseline".
 - The 365-day backfill finishes and its storage matches BA-04
