@@ -202,6 +202,61 @@ function earthFilter() {
   return svg;
 }
 
+// Globe page: the zoom buttons, "Go below the surface" and the Temperature layer show real renders of prototype 01 (img/, from
+// prototypes/01-explorer/harness/mockup_states.cjs). Only what the prototype draws is shown; a layer it does not draw at the
+// current height says so instead of showing a picture.
+const GLOBE_STATES = [
+  { alt: "11,800 km", where: "above the surface" },
+  { alt: "700 km", where: "the Azores", img: "img/globe-azores.png", cap: "The Azores from 700 km. Our render: seafloor GEBCO 2026, land NASA Blue Marble and Sentinel-2." },
+  { alt: "30 km", where: "Pico and Faial", img: "img/globe-pico.png", cap: "Pico and Faial from 30 km. Our render: seafloor EMODnet 2024, land Sentinel-2." },
+];
+const UNDER = { alt: "1,800 m", where: "below the surface", img: "img/globe-under.png", cap: "1,800 m down, south-west of the Azores. Our render of the GEBCO seafloor; the water is not drawn yet." };
+const TEMP = { img: "img/globe-temp.png", cap: "Temperature at 454 m, 20 Dec 2026, Azores box, 1/12° grid, relief ×5. Generated using E.U. Copernicus Marine Service Information.", legend: "0 °C → 30 °C" };
+
+function globeStates() {
+  const stage = document.querySelector(".g-stage");
+  const wrap = stage && stage.querySelector(".g-wrap");
+  if (!wrap) return;
+  const view = document.createElement("figure");
+  view.className = "g-view"; view.hidden = true;
+  view.innerHTML = '<img alt=""><figcaption class="stamp"></figcaption>';
+  stage.append(view);
+  const alt = document.querySelector(".hud-alt");
+  const dive = document.querySelector(".hud-dive");
+  const tempLabel = [...document.querySelectorAll(".g-layers label")].find((l) => /^\s*Temperature/.test(l.textContent));
+  const temp = tempLabel?.querySelector("input");
+  const note = document.createElement("p");
+  note.className = "g-note"; note.hidden = true;
+  tempLabel?.after(note);
+  let i = 0, under = false;
+
+  function render() {
+    const s = under ? UNDER : GLOBE_STATES[i];
+    const showTemp = !under && i === 1 && temp && temp.checked;
+    const pic = showTemp ? TEMP : s;
+    wrap.hidden = !!pic.img;
+    view.hidden = !pic.img;
+    if (pic.img) {
+      view.querySelector("img").src = pic.img;
+      view.querySelector("img").alt = pic.cap;
+      view.querySelector("figcaption").textContent = pic.cap + (pic.legend ? " Scale " + pic.legend + "." : "");
+    }
+    note.hidden = !(temp && temp.checked && !showTemp);
+    note.textContent = under ? "Not drawn below the surface yet." : i === 0 ? "Not drawn at this height yet; zoom in once for the Azores box."
+      : i === 2 ? "Not drawn at 30 km yet; zoom out once for the Azores box." : "";
+    if (note.textContent === "") note.hidden = true;
+    if (alt) alt.innerHTML = `${s.alt} <span class="hud-long">· ${s.where}</span>`;
+    if (dive) { dive.firstChild.textContent = under ? "Back to the surface " : "Go below the surface "; dive.classList.toggle("is-up", under); }
+  }
+  const btn = (label) => document.querySelector(`.hud-ctl button[aria-label="${label}"]`);
+  btn("Zoom in")?.addEventListener("click", () => { under = false; i = Math.min(i + 1, GLOBE_STATES.length - 1); render(); });
+  btn("Zoom out")?.addEventListener("click", () => { under = false; i = Math.max(i - 1, 0); render(); });
+  btn("Reset view")?.addEventListener("click", () => { under = false; i = 0; render(); });
+  dive?.addEventListener("click", (e) => { e.preventDefault(); under = !under; render(); });
+  temp?.addEventListener("change", render);
+  render();
+}
+
 function init() {
   document.body.prepend(earthFilter());
   document.body.prepend(compareBar());
@@ -217,6 +272,7 @@ function init() {
   document.querySelectorAll("svg.record").forEach(drawRecord);
   evidence();
   reveal();
+  globeStates();
   const panel = document.getElementById("g-panel");
   const hint = document.querySelector(".g-hint");
   document.querySelectorAll(".g-pin[aria-pressed]").forEach((pin) => {
