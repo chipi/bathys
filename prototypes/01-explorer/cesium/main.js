@@ -1,7 +1,11 @@
 import * as Cesium from 'cesium';
-import 'cesium/Build/Cesium/Widgets/widgets.css';
-import { PATHS, EARTH, WATER_CAMS, WATER_AREAS } from './paths.js';
-import { initWater } from './water.js';
+import 'cesium/Build/Cesium/Widgets/CesiumWidget/CesiumWidget.css';
+import { PATHS, EARTH, WATER_CAMS, WATER_AREAS } from '../shared/paths.js';
+import { initWater, hudReal } from '../shared/water.js';
+import { initRec } from '../shared/rec.js';
+import { trackHealth } from '../shared/health.js';
+import { Trails } from './trails.js';
+import { volumePrimitive } from './volume.js';
 
 window.CESIUM_BASE_URL = '/cesium/';
 Cesium.Ion.defaultAccessToken = '';
@@ -60,14 +64,15 @@ const terrainProvider = new Cesium.CustomHeightmapTerrainProvider({
   callback: heights, width: W, height: W, tilingScheme: new Cesium.GeographicTilingScheme(),
 });
 
-const viewer = new Cesium.Viewer('app', {
-  baseLayer: false, baseLayerPicker: false, geocoder: false, homeButton: false, sceneModePicker: false,
-  navigationHelpButton: false, animation: false, timeline: false, fullscreenButton: false, infoBox: false,
-  selectionIndicator: false, terrainProvider, msaaSamples: 1,
+// CesiumWidget (the globe alone) instead of Viewer: no toolbar, timeline, geocoder or info box code in the bundle.
+// requestRenderMode: a frame is drawn only when something changed (camera, tiles, animation), which saves battery;
+// everything that animates calls scene.requestRender() (the particle trails do it on every write).
+const viewer = new Cesium.CesiumWidget('app', {
+  baseLayer: false, terrainProvider, msaaSamples: 1, requestRenderMode: true, maximumRenderTimeChange: Infinity,
+  useBrowserRecommendedResolution: false,
 });
 const scene = viewer.scene;
 // Render at device pixels (iPhone DPR 3), capped at 2 for GPU cost; Cesium defaults to CSS pixels.
-viewer.useBrowserRecommendedResolution = false;
 viewer.resolutionScale = Math.min(window.devicePixelRatio || 1, 2);
 scene.screenSpaceCameraController.enableCollisionDetection = false;
 scene.screenSpaceCameraController.minimumZoomDistance = 1;
@@ -97,30 +102,69 @@ const imgOpts = { url: '/tiles/img/{z}/{x}/{y}.webp', tilingScheme: new Cesium.G
 viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({ ...imgOpts, maximumLevel: IMG_G }));
 for (const b of areas) viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({ ...imgOpts, tilingScheme: new Cesium.GeographicTilingScheme(), maximumLevel: IMG_D, rectangle: Cesium.Rectangle.fromDegrees(...b) }));
 
-// sea surface at 0 m, translucent, seen from above and from below
-// One sphere seen from outside (back faces culled), one seen from inside (front faces culled);
-// a single double-sided sphere drew both and doubled the tint over half the globe.
-function seaSphere(cullFace) {
-  return scene.primitives.add(new Cesium.Primitive({
+// Sea surface at 0 m: a thin translucent rectangle that follows the view, tessellated finely (0.02 degrees = 0.1 m chord sag
+// close up, 0.09 degrees = 2 m at most, which is as coarse as it gets: the view rectangle is limited to 14 degrees, about 1,500 km
+// altitude, and the sea is not drawn from further away). The earlier whole-globe sphere had 1.4 degree facets whose chords
+// sagged up to 960 m below sea level, so shallow seabed poked through as diamonds; a coarse plane would tint low land in dots.
+const SEA_COLOR = Cesium.Color.fromCssColorString('#2a7fbf').withAlpha(0.28);
+let sea = null, seaView = null;
+function seaRect(r) {
+  const west = r.west, east = r.east < r.west ? r.east + Cesium.Math.TWO_PI : r.east;
+  const padx = (east - west) * 0.5, pady = (r.north - r.south) * 0.5;
+  return { west: west - padx, east: east + padx, south: Math.max(r.south - pady, -Cesium.Math.PI_OVER_TWO + 1e-3), north: Math.min(r.north + pady, Cesium.Math.PI_OVER_TWO - 1e-3) };
+}
+function buildSea(v) {
+  const wrap = (x) => (x > Math.PI ? x - Cesium.Math.TWO_PI : x);
+  const rectangle = new Cesium.Rectangle(Math.max(wrap(v.west), -Math.PI), v.south, Math.min(wrap(v.east), Math.PI), v.north);
+  if (wrap(v.east) < wrap(v.west) || v.east - v.west >= Cesium.Math.TWO_PI) { rectangle.west = -Math.PI; rectangle.east = Math.PI; }
+  const gran = Math.max((rectangle.east - rectangle.west) / 160, Cesium.Math.RADIANS_PER_DEGREE * 0.02);
+  if (sea) scene.primitives.remove(sea);
+  sea = scene.primitives.add(new Cesium.Primitive({
     geometryInstances: new Cesium.GeometryInstance({
-      geometry: new Cesium.EllipsoidGeometry({ radii: Cesium.Ellipsoid.WGS84.radii, slicePartitions: 256, stackPartitions: 128, vertexFormat: Cesium.PerInstanceColorAppearance.FLAT_VERTEX_FORMAT }),
-      attributes: { color: Cesium.ColorGeometryInstanceAttribute.fromColor(Cesium.Color.fromCssColorString('#2a7fbf').withAlpha(0.28)) },
+      geometry: new Cesium.RectangleGeometry({ rectangle, height: 0, granularity: gran, vertexFormat: Cesium.PerInstanceColorAppearance.FLAT_VERTEX_FORMAT }),
+      attributes: { color: Cesium.ColorGeometryInstanceAttribute.fromColor(SEA_COLOR) },
     }),
     appearance: new Cesium.PerInstanceColorAppearance({
       flat: true, translucent: true,
-      renderState: { blending: Cesium.BlendingState.PRE_MULTIPLIED_ALPHA_BLEND, depthTest: { enabled: true }, depthMask: false, cull: { enabled: true, face: cullFace } },
+      renderState: { blending: Cesium.BlendingState.PRE_MULTIPLIED_ALPHA_BLEND, depthTest: { enabled: true }, depthMask: false, cull: { enabled: false } },
     }),
     asynchronous: false,
   }));
+  seaView = { rect: rectangle, h: Math.max(Math.abs(scene.camera.positionCartographic.height), 1) };
 }
-const sea = seaSphere(Cesium.CullFace.BACK);
-const seaInside = seaSphere(Cesium.CullFace.FRONT);
-seaInside.show = false;
+// rebuilt when the camera leaves the middle of the padded rectangle or the altitude changes by a third
+function updateSea() {
+  const c = scene.camera.positionCartographic, h = Math.max(Math.abs(c.height), 1);
+  // under water there is no horizon: the surface overhead is drawn for 1.5 degrees around the camera
+  const d = Cesium.Math.toRadians(0.75);
+  const vr = (c.height < 0 ? new Cesium.Rectangle(c.longitude - d, c.latitude - d, c.longitude + d, c.latitude + d) : scene.camera.computeViewRectangle(scene.globe.ellipsoid))
+    ?? new Cesium.Rectangle(-Math.PI, -Cesium.Math.PI_OVER_TWO, Math.PI, Cesium.Math.PI_OVER_TWO);
+  if (vr.east - vr.west > Cesium.Math.toRadians(14) || vr.east < vr.west) { if (sea) sea.show = false; return; }
+  if (sea) sea.show = true;
+  if (seaView) {
+    const r = seaView.rect, w = r.east - r.west, ht = r.north - r.south, hr = Math.abs(h - seaView.h) / Math.max(seaView.h, 1);
+    const near = c.longitude > r.west + w * 0.3 && c.longitude < r.east - w * 0.3 && c.latitude > r.south + ht * 0.3 && c.latitude < r.north - ht * 0.3;
+    if (near && hr < 0.34 && (vr.east - vr.west) < w * 0.8 + 1e-9) return;
+  }
+  buildSea(seaRect(vr));
+}
 
 // Under the sea surface the sky and ground haze would paint over the surface seen from below.
 scene.preRender.addEventListener(() => {
-  const under = scene.camera.positionCartographic.height < 0;
-  sea.show = !under && scene.camera.positionCartographic.height < 2.5e6; // far away it only tinted land grey (z-fighting with coarse terrain) seaInside.show = under; scene.skyBox.show = !under;
+  updateSea();
+  scene.skyBox.show = scene.camera.positionCartographic.height >= 0;
+});
+
+// Close to land the 500 m NASA image gets blurry, so below about 30 km it fades toward a flat muted colour with GEBCO relief
+// (tiles/landrel, written by data/prepare.py landrel; alpha = land fraction from GEBCO TID, so only land is covered).
+const landFlat = viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({
+  url: '/tiles/landrel/{z}/{x}/{y}.webp', tilingScheme: new Cesium.GeographicTilingScheme(), tileWidth: 256, tileHeight: 256,
+  minimumLevel: 6, maximumLevel: 8, hasAlphaChannel: true, credit: 'GEBCO 2026 Grid',
+}));
+landFlat.show = false;
+scene.preRender.addEventListener(() => {
+  const alt = scene.camera.positionCartographic.height, t = Cesium.Math.clamp((35_000 - alt) / 20_000, 0, 1);
+  landFlat.alpha = 0.88 * t * t * (3 - 2 * t); landFlat.show = landFlat.alpha > 0.005;
 });
 
 function enu(from, to) {
@@ -135,7 +179,7 @@ function enu(from, to) {
 // relative to the (exaggerated) floor only if its altitude is scaled as well.
 function view(wp) {
   const k = scene.verticalExaggeration;
-  const sc = (a) => (Math.abs(a) < 100_000 ? a * k : a);
+  const sc = (a) => (a < 0 ? a * k : a);
   const v = enu([wp.from[0], wp.from[1], wp.fixedFrom ? wp.from[2] : sc(wp.from[2])], [wp.to[0], wp.to[1], sc(wp.to[2])]);
   return { destination: v.destination, orientation: { heading: v.heading, pitch: v.pitch, roll: 0 } };
 }
@@ -156,7 +200,7 @@ function fly(pi) {
     step();
   });
 }
-function exaggeration(k) { scene.verticalExaggeration = k; window.__water?.rerender(); document.querySelectorAll('[data-x]').forEach((b) => b.classList.toggle('on', +b.dataset.x === k)); }
+function exaggeration(k) { scene.verticalExaggeration = k; scene.requestRender(); window.__water?.rerender(); document.querySelectorAll('[data-x]').forEach((b) => b.classList.toggle('on', +b.dataset.x === k)); }
 
 const ui = document.getElementById('ui');
 { const b = document.createElement('button'); b.textContent = 'Earth'; b.onclick = () => jump(-1, 0); ui.append(b); }
@@ -164,9 +208,9 @@ PATHS.forEach((p, i) => { const b = document.createElement('button'); b.textCont
 [1, 5, 20].forEach((k) => { const b = document.createElement('button'); b.textContent = `${k}x`; b.dataset.x = k; b.onclick = () => exaggeration(k); ui.append(b); });
 exaggeration(1);
 
-// ---- water views (see water.js) ----
+// ---- water views (see shared/water.js) ----
 const waterPrims = scene.primitives.add(new Cesium.PrimitiveCollection());
-const dots = scene.primitives.add(new Cesium.PointPrimitiveCollection());
+const trails = scene.primitives.add(new Trails(scene));
 const fmt = Cesium.MaterialAppearance.MaterialSupport.TEXTURED.vertexFormat;
 function imagePrimitive(geometry, canvas) {
   return new Cesium.Primitive({
@@ -176,19 +220,21 @@ function imagePrimitive(geometry, canvas) {
   });
 }
 const rectOf = (r, h) => new Cesium.RectangleGeometry({ rectangle: Cesium.Rectangle.fromDegrees(...r), height: h, vertexFormat: fmt, granularity: Cesium.Math.RADIANS_PER_DEGREE * 0.2 });
+function trailsFor(area, trail) {
+  if (trails.n !== trail.n || trails.len !== trail.len || trails.areaId !== area.id) { trails.setup(trail.n, trail.len, [(area.rect[0] + area.rect[2]) / 2, (area.rect[1] + area.rect[3]) / 2]); trails.areaId = area.id; }
+  trails.show = true;
+}
 const water = await initWater({
-  clear() { waterPrims.removeAll(); dots.removeAll(); },
-  sliceShow(a, canvas, rect, depth, k) { waterPrims.add(imagePrimitive(rectOf(rect, -depth * k), canvas)); },
-  volumeShow(a, slices, rect, k) { for (const s of slices) waterPrims.add(imagePrimitive(rectOf(rect, -s.depth * k), s.canvas)); },
+  volumeKind: 'raymarch',
+  clear() { waterPrims.removeAll(); trails.show = false; scene.requestRender(); },
+  sliceShow(a, canvas, rect, depth, k) { waterPrims.add(imagePrimitive(rectOf(rect, -depth * k), canvas)); scene.requestRender(); },
+  volumeShow(a, slices, rect, k, vol) { waterPrims.add(volumePrimitive(vol, k)); scene.requestRender(); },
   curtainShow(a, canvas, line, dmax, k) {
     const g = new Cesium.WallGeometry({ positions: Cesium.Cartesian3.fromDegreesArray([line[0][0], line[0][1], line[1][0], line[1][1]]), maximumHeights: [0, 0], minimumHeights: [-dmax * k, -dmax * k], vertexFormat: fmt, granularity: Cesium.Math.RADIANS_PER_DEGREE * 0.05 });
-    waterPrims.add(imagePrimitive(g, canvas));
+    waterPrims.add(imagePrimitive(g, canvas)); scene.requestRender();
   },
-  particles(a, p, depth, k) {
-    const n = p.length / 2;
-    if (dots.length !== n) { dots.removeAll(); for (let i = 0; i < n; i++) dots.add({ position: Cesium.Cartesian3.ZERO, pixelSize: 3, color: Cesium.Color.WHITE.withAlpha(0.9) }); }
-    for (let i = 0; i < n; i++) dots.get(i).position = Cesium.Cartesian3.fromDegrees(p[i * 2], p[i * 2 + 1], -depth * k);
-  },
+  particles(a, p, depth, k, trail) { trailsFor(a, trail); trails.write(trail, k, depth); },
+  curtainParticles(a, p, k, trail) { trailsFor(a, trail); trails.write(trail, k); },
   goto(area, mode) { jump(-2, WATER_AREAS.indexOf(area) * 2 + (mode === 'curtain' ? 1 : 0)); },
 }, () => scene.verticalExaggeration);
 
@@ -200,22 +246,29 @@ scene.postRender.addEventListener(() => {
   const n = performance.now(); dts.push(n - lastT); lastT = n; frames++;
   if (dts.length > 2000) dts.shift();
 });
+const health = trackHealth(scene.canvas);
+scene.renderError.addEventListener((s, err) => health.onError(err?.message ?? err));
+const camC = new Cesium.Cartographic();
 function state() {
-  const c = Cesium.Cartographic.fromCartesian(viewer.camera.positionWC);
+  const c = Cesium.Cartographic.fromCartesian(viewer.camera.positionWC, scene.globe.ellipsoid, camC);
   const floor = scene.globe.getHeight(c);
   const sorted = [...dts].sort((a, b) => a - b);
   return {
     engine: 'cesium', lon: Cesium.Math.toDegrees(c.longitude), lat: Cesium.Math.toDegrees(c.latitude), alt: c.height,
     floor: floor ?? null, tilesLoaded: scene.globe.tilesLoaded, exaggeration: scene.verticalExaggeration, flying,
     medianFrameMs: sorted.length ? sorted[sorted.length >> 1] : null, maxFrameMs: sorted.length ? sorted[sorted.length - 1] : null,
-    heapMB: performance.memory ? performance.memory.usedJSHeapSize / 1e6 : null,
+    heapMB: performance.memory ? performance.memory.usedJSHeapSize / 1e6 : null, contextLost: health.contextLost, renderErrors: health.errors,
   };
 }
 setInterval(() => {
   const n = performance.now(); fps = frames / ((n - last) / 1000); frames = 0; last = n;
-  const s = state();
+  const s = state(), r = hudReal(s.alt, s.floor, s.exaggeration);
   const heap = s.heapMB == null ? 'heap n/a (Chrome only)' : `heap ${s.heapMB.toFixed(0)} MB`;
-  hud.textContent = `${heap}   alt ${s.alt.toFixed(0)} m   floor ${s.floor == null ? '-' : s.floor.toFixed(0)} m   x${s.exaggeration}   ${fps.toFixed(0)} fps`;
+  hud.textContent = `${heap}   alt ${r.alt.toFixed(0)} m   floor ${r.floor == null ? '-' : r.floor.toFixed(0)} m (real)   x${s.exaggeration}   ${fps.toFixed(0)} fps   ${health.text()}`;
 }, 500);
-window.__proto = { look: (wp) => { viewer.camera.cancelFlight(); viewer.camera.setView(view(wp)); }, water, WATER_AREAS, sea, jump, fly, exaggeration, state, viewer, resetStats: () => { dts.length = 0; } };
+// resetStats clears the frame history; in request-render mode a frame is only drawn when something changed
+const resetStats = () => { dts.length = 0; lastT = performance.now(); scene.requestRender(); };
+{ const b = document.createElement('button'); b.textContent = 'Legend'; b.onclick = () => { const l = document.getElementById('legend'); l.style.display = l.style.display === 'block' ? 'none' : 'block'; }; ui.append(b); }
+initRec({ container: ui, paths: PATHS, fly, resetStats, state });
+window.__proto = { look: (wp) => { viewer.camera.cancelFlight(); viewer.camera.setView(view(wp)); }, water, WATER_AREAS, get sea() { return sea; }, jump, fly, exaggeration, state, viewer, resetStats };
 window.__ready = true;

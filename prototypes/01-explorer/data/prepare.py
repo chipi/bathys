@@ -7,6 +7,10 @@
      full-res grid, so there are no cliffs at their edges.
   The three small cuts fetched from the GEBCO download app (no account) are the same data;
   they are kept in raw/<area>/ for their TID (measured/interpolated) grids and as a cross-check.
+  4. `python prepare.py landmask`: the global GEBCO TID grid (CEDA, gebco_2026_tid_geotiff.zip, 94 MB, unzipped into
+     raw/global_tid/tif/) -> land mask pyramid (TID 0 = land). compose() uses it instead of h > 0. Inside the three areas the
+     cuts' TID marks interpolated seabed (TID 40-47), which is desaturated (INTERP_DESAT).
+  5. `python prepare.py imagery 8 9` (colour + hillshade WebP, geographic) and `python prepare.py landrel` (muted land overlay).
 
   tiles/terrarium/{z}/{x}/{y}.png   web-mercator XYZ, 256 px  (MapLibre)
   tiles/geo/{z}/{x}/{y}.png         geographic scheme, 65x65  (CesiumJS heightmap)
@@ -61,9 +65,11 @@ def fetch(name, a):
     return d
 
 
+WORKERS = 8            # shared machine: pool size for the long stages
 GLOBAL_MAX = 6          # mercator zoom / geographic level covered everywhere
 DETAIL_MAX = 9          # finest level, only inside the three areas
 GDIR = RAW / "global"
+TIDDIR = RAW / "global_tid"   # GEBCO type-identifier grid (TID); pyr/ holds the land fraction (TID 0), uint8 0..255
 CELL = 15 / 3600        # degrees per GEBCO cell
 FACTORS = [1, 2, 4, 8, 16, 32, 64]
 
@@ -100,16 +106,51 @@ def build_pyramid():
         print("pyramid", f, flush=True)
 
 
+def build_landmask():
+    """GEBCO TID 0 = land. raw/global_tid/tif/*.tif (CEDA: .../gebco_2026/type_identifier_grid/geotiff/) -> raw/global_tid/pyr/f1.npy
+    (uint8, 255 = land) plus area-mean pyramid f2..f64 (the land fraction of a coarser cell). Unlike h > 0 this keeps
+    land below sea level (polders, Caspian shore, Dead Sea) land."""
+    pyr = TIDDIR / "pyr"
+    pyr.mkdir(exist_ok=True)
+    full = pyr / "f1.npy"
+    if not full.exists():
+        g = np.lib.format.open_memmap(full.with_suffix(".tmp.npy"), mode="w+", dtype="uint8", shape=(43200, 86400))
+        for t in sorted((TIDDIR / "tif").glob("*.tif")):
+            n, s_, w, e = t.name.split("_")[3:7]
+            row0 = int((90 - float(n[1:])) * 240); col0 = int((float(w[1:]) + 180) * 240)
+            with rasterio.open(t) as ds:
+                assert ds.shape == (21600, 21600), ds.shape
+                for r in range(0, 21600, 2160):
+                    g[row0 + r: row0 + r + 2160, col0: col0 + 21600] = (ds.read(1, window=((r, r + 2160), (0, 21600))) == 0) * 255
+            print("landmask", t.name, flush=True)
+        g.flush(); del g
+        full.with_suffix(".tmp.npy").rename(full)
+    prev = np.load(full, mmap_mode="r")
+    for f in FACTORS[1:]:
+        out = pyr / f"f{f}.npy"
+        if out.exists():
+            prev = np.load(out, mmap_mode="r"); continue
+        h, w = prev.shape[0] // 2, prev.shape[1] // 2
+        m = np.lib.format.open_memmap(out.with_suffix(".tmp.npy"), mode="w+", dtype="uint8", shape=(h, w))
+        for r in range(0, h, 1024):
+            blk = np.asarray(prev[r * 2: min(h, r + 1024) * 2], dtype="float32")
+            m[r: r + blk.shape[0] // 2] = blk.reshape(blk.shape[0] // 2, 2, w, 2).mean(axis=(1, 3)).round().astype("uint8")
+        m.flush(); del m
+        out.with_suffix(".tmp.npy").rename(out)
+        prev = np.load(out, mmap_mode="r")
+        print("landmask pyramid", f, flush=True)
+
+
 _G = {}
 
 
-def grid(f):
-    if f not in _G:
-        _G[f] = np.load(GDIR / "pyr" / f"f{f}.npy", mmap_mode="r")
-    return _G[f]
+def grid(f, kind="elev"):
+    if (kind, f) not in _G:
+        _G[(kind, f)] = np.load((GDIR if kind == "elev" else TIDDIR) / "pyr" / f"f{f}.npy", mmap_mode="r")
+    return _G[(kind, f)]
 
 
-def sample(lon, lat, pix_deg):
+def sample(lon, lat, pix_deg, kind="elev"):
     """Bilinear sample of the area-mean pyramid; level chosen so a cell is not larger than a pixel.
     Longitude wraps, latitude clamps. Above the coarsest level, supersample."""
     f = 1
@@ -117,7 +158,7 @@ def sample(lon, lat, pix_deg):
         if CELL * c <= pix_deg:
             f = c
     ss = max(1, math.ceil(pix_deg / (CELL * f) / 1.5)) if f == FACTORS[-1] else 1
-    g = grid(f); h, w = g.shape; step = CELL * f
+    g = grid(f, kind); h, w = g.shape; step = CELL * f
     acc = np.zeros(lon.shape, "float64")
     for i in range(ss):
         for j in range(ss):
@@ -233,7 +274,7 @@ def main():
     if OUT.exists():
         import shutil; shutil.rmtree(OUT)
     stats = {"terrarium": {}, "geo": {}}
-    with Pool(28) as pool:
+    with Pool(WORKERS) as pool:
         for key, fn, jobs in (("terrarium", merc_tile, merc_jobs()), ("geo", geo_tile, geo_jobs())):
             for z, size in pool.imap_unordered(fn, jobs, chunksize=16):
                 s = stats[key].setdefault(z, dict(tiles=0, bytes=0)); s["tiles"] += 1; s["bytes"] += size
@@ -315,10 +356,29 @@ def sample_rgb(lon, lat, pix_deg):
     return acc / (ss * ss)
 
 
-def land_alpha(h):
-    """land = GEBCO elevation above 0 m (same 15 arc-second grid as the imagery); a 3x3 box blur gives a 1 pixel feather."""
-    m = (h > 0).astype("float32"); p = np.pad(m, 1, mode="edge")
-    return sum(p[i: i + m.shape[0], j: j + m.shape[1]] for i in range(3) for j in range(3)) / 9.0
+INTERP_DESAT = 0.6   # how much colour the seabed loses where GEBCO has no sounding (TID 40-47, interpolated)
+INTERP_MAX_PIX = 0.0056  # degrees: the flag is only meaningful at the detailed area levels (7-9), and only inside the areas
+_T = {}
+
+
+def interp_frac(LON, LAT):
+    """Fraction (0..1) of interpolated (TID 40-47) seabed at each point, inside the three detailed areas; 0 elsewhere.
+    From the per-area GEBCO cuts (raw/<area>/*tid*.tif, same 15 arc-second grid), bilinear."""
+    out = np.zeros(LON.shape, "float32")
+    for n, a in AREAS.items():
+        if n not in _T:
+            f = next(p for p in (RAW / n).glob("*tid*.tif"))
+            with rasterio.open(f) as ds:
+                _T[n] = ((ds.read(1) >= 40) & (ds.read(1) <= 47)).astype("float32")
+        t = _T[n]; h, w = t.shape
+        inside = (LON >= a["west"]) & (LON <= a["east"]) & (LAT >= a["south"]) & (LAT <= a["north"])
+        if not inside.any():
+            continue
+        fx = np.clip((LON - a["west"]) / CELL - 0.5, 0, w - 1.001); fy = np.clip((a["north"] - LAT) / CELL - 0.5, 0, h - 1.001)
+        x0 = fx.astype(int); y0 = fy.astype(int); tx = fx - x0; ty = fy - y0
+        v = t[y0, x0] * (1 - tx) * (1 - ty) + t[y0, x0 + 1] * tx * (1 - ty) + t[y0 + 1, x0] * (1 - tx) * ty + t[y0 + 1, x0 + 1] * tx * ty
+        out = np.where(inside, v, out)
+    return out
 
 
 def compose(LON, LAT):
@@ -338,17 +398,69 @@ def compose(LON, LAT):
     hs = (nx * lx + ny * ly + lz) / n
     shade = np.clip(0.35 + 0.65 * hs / lz, 0.25, 1.6)[..., None]
     ocean = tint(np.minimum(h[1:-1, 1:-1], -1.0)) * shade
-    a = land_alpha(h)[1:-1, 1:-1][..., None]
+    if pix <= INTERP_MAX_PIX:
+        fr = interp_frac(LON[1:-1, 1:-1], LAT[1:-1, 1:-1])[..., None]
+        if fr.max() > 0:
+            grey = ocean @ np.array([0.299, 0.587, 0.114])
+            ocean = ocean + (grey[..., None] - ocean) * (INTERP_DESAT * fr)
+    # land = GEBCO TID 0 (land fraction of the cell, so the coast feathers by itself), not h > 0: polders, the Caspian shore
+    # and the Dead Sea are land below sea level
+    a = (sample(LON[1:-1, 1:-1], LAT[1:-1, 1:-1], pix, "tid") / 255.0)[..., None]
     if a.max() > 0:
         land = sample_rgb(LON[1:-1, 1:-1], LAT[1:-1, 1:-1], pix) * (1 + LAND_HS * (shade - 1))
         ocean = ocean * (1 - a) + land * a
     return np.clip(ocean, 0, 255).astype("uint8")
 
 
+LAND_FLAT = np.array([128.0, 130.0, 118.0])   # muted land colour for close views (see landrel_tile)
+LAND_REL_MIN, LAND_REL_MAX = 6, 8             # geographic levels written for the muted-land overlay
+
+
+def landrel_tile(job):
+    """RGBA 256 px tile, geographic scheme: a flat muted land colour with GEBCO hillshade, alpha = land fraction (GEBCO TID 0).
+    CesiumJS fades this layer in below about 30 km altitude, so close to land the 500 m NASA image gives way to a flat colour
+    plus relief instead of a blurry photo. Tiles without land are not written."""
+    L, x, y = job
+    p = OUT / "landrel" / str(L) / str(x) / f"{y}.webp"
+    span = 180 / 2 ** L; pix = span / 256
+    i = np.arange(258) - 0.5
+    LON, LAT = np.meshgrid(-180 + x * span + i * pix, 90 - y * span - i * pix)
+    a = sample(LON[1:-1, 1:-1], LAT[1:-1, 1:-1], pix, "tid") / 255.0
+    if a.max() <= 0:
+        return L, 0
+    h = sample(LON, LAT, pix).astype("float64")
+    cl = np.maximum(np.cos(np.radians(LAT[1:-1, 1:-1])), 0.05)
+    dx = np.abs(LON[1:-1, 2:] - LON[1:-1, :-2]) / 2 * 111320.0 * cl
+    dy = np.abs(LAT[:-2, 1:-1] - LAT[2:, 1:-1]) / 2 * 111320.0
+    nx = -2.0 * (h[1:-1, 2:] - h[1:-1, :-2]) / (2 * dx); ny = -2.0 * (h[:-2, 1:-1] - h[2:, 1:-1]) / (2 * dy)
+    n = np.sqrt(nx * nx + ny * ny + 1)
+    lx, ly, lz = math.cos(SUN_ALT) * math.sin(SUN_AZ), math.cos(SUN_ALT) * math.cos(SUN_AZ), math.sin(SUN_ALT)
+    shade = np.clip(0.35 + 0.65 * ((nx * lx + ny * ly + lz) / n) / lz, 0.4, 1.4)[..., None]
+    rgba = np.concatenate([np.clip(LAND_FLAT * shade, 0, 255), a[..., None] * 255], -1).round().astype("uint8")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(rgba, "RGBA").save(p, "WEBP", quality=82, method=4)
+    return L, p.stat().st_size
+
+
+def landrel_jobs(lo, hi):
+    """tiles whose area has any land, from the coarsest land-fraction level (a 0.13 degree cell)"""
+    g = grid(32, "tid")
+    for L in range(lo, hi + 1):
+        span = 180 / 2 ** L
+        for x in range(2 ** (L + 1)):
+            for y in range(2 ** L):
+                c0 = int((x * span) / (CELL * 32)); c1 = int(((x + 1) * span) / (CELL * 32)) + 1
+                r0 = int((y * span) / (CELL * 32)); r1 = int(((y + 1) * span) / (CELL * 32)) + 1
+                if g[r0: min(r1, g.shape[0]), c0: min(c1, g.shape[1])].max() > 0:
+                    yield L, x, y
+
+
 def img_tile(job):
     """256 px tile, geographic scheme (2x1 tiles at level 0, y from north)."""
     L, x, y = job
     p = OUT / "img" / str(L) / str(x) / f"{y}.webp"
+    if p.exists() and p.stat().st_mtime > (TIDDIR / "pyr" / "f64.npy").stat().st_mtime:  # already rendered with the TID mask
+        return L, p.stat().st_size
     span = 180 / 2 ** L; pix = span / 256
     i = np.arange(258) - 0.5
     LON, LAT = np.meshgrid(-180 + x * span + i * pix, 90 - y * span - i * pix)
@@ -407,7 +519,7 @@ def geo_tile_rounded(job):
 def stage(name, fn, jobs):
     from multiprocessing import Pool
     stats = {}
-    with Pool(28) as pool:
+    with Pool(WORKERS) as pool:
         for L, size in pool.imap_unordered(fn, jobs, chunksize=32):
             s = stats.setdefault(L, dict(tiles=0, bytes=0)); s["tiles"] += 1; s["bytes"] += size
     mf = OUT / "manifest.json"; m = json.loads(mf.read_text())
@@ -420,9 +532,13 @@ def stage(name, fn, jobs):
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "bmng":
         build_bmng()
+    elif len(sys.argv) > 1 and sys.argv[1] == "landmask":
+        build_landmask()
     elif len(sys.argv) > 1 and sys.argv[1] == "imagery":
         g, d = int(sys.argv[2]), int(sys.argv[3])
         stage("img", img_tile, img_jobs(g, d))
+    elif len(sys.argv) > 1 and sys.argv[1] == "landrel":
+        stage("landrel", landrel_tile, landrel_jobs(LAND_REL_MIN, LAND_REL_MAX))
     elif len(sys.argv) > 1 and sys.argv[1] == "mimg":
         stage("mimg", mimg_tile, ((z, x, y) for z in range(int(sys.argv[2]) + 1) for x in range(2 ** z) for y in range(2 ** z)))
     elif len(sys.argv) > 1 and sys.argv[1] == "geo":
