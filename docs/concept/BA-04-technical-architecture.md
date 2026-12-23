@@ -563,7 +563,7 @@ Mobile is the primary performance target. Desktop is secondary.
 | Globe initial render | < 3s (mid-range mobile) | < 2s | 5s |
 | Lighthouse performance | ≥ 80 (mobile) | ≥ 85 | 70 |
 | JS bundle (initial, gzipped) | < 150KB | < 150KB | 300KB |
-| Globe module (lazy-loaded) | < 500KB | < 500KB | 1MB |
+| Globe module (lazy-loaded) | < 500KB (MapLibre) / < 1.5MB (CesiumJS) | same | 1MB (MapLibre) / 1.5MB (CesiumJS); owner, 2026-12-23 |
 | Image load (hero, above fold) | < 1.5s on 4G | < 1s | 3s |
 | Decompression calculation | < 100ms per update | < 100ms | 500ms |
 
@@ -572,6 +572,10 @@ Target device: mid-range Android (Samsung Galaxy A54-class) and iPhone SE 3rd ge
 The globe module row was set for Three.js. Prototype 01 records each
 candidate engine's gzipped bundle; if the winning engine cannot meet
 it, the owner re-baselines this row; it is not silently exceeded.
+Re-baselined by the owner on 2026-12-23: if CesiumJS is chosen, its
+globe module (main JS, workers and assets fetched by the globe, gzipped)
+may be up to 1.5 MB, lazy-loaded on globe routes only; shrinking it stays
+a goal.
 
 These numbers were set for the React build and have not been
 measured on a SvelteKit build; the first scaffold re-baselines
