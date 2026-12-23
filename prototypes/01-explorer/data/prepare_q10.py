@@ -19,7 +19,7 @@ What changes against compose() in prepare.py (which stays for the old stages):
 import json, math, sys, time
 import numpy as np
 from PIL import Image
-from scipy.ndimage import map_coordinates, binary_dilation
+from scipy.ndimage import map_coordinates, binary_dilation, distance_transform_edt
 
 import prepare as P
 from prepare import OUT, RAW, EOXDIR, OSM, EM, REGIONS, sample, sample_rgb, tint, ZF_DEPTH, SUN_AZ, SUN_ALT, CELL
@@ -58,7 +58,7 @@ def s2_resampled(L, x, y, LON, LAT):
         for dx in (-1, 0, 1):
             if dx == 0 and dy == 0:
                 continue
-            q = EOXDIR / str(L) / str(x + dx) / f"{y + dy}.jpg"
+            q = EOXDIR / str(L) / str((x + dx) % 2 ** (L + 1)) / f"{y + dy}.jpg"   # wraps at 180 degrees, like eox_tile
             if q.exists():
                 mos[(dy + 1) * N:(dy + 2) * N, (dx + 1) * N:(dx + 2) * N] = np.asarray(Image.open(q).convert("RGB"), dtype="float32")
     span = 180 / 2 ** L; ps = span / N
@@ -67,12 +67,21 @@ def s2_resampled(L, x, y, LON, LAT):
     return np.stack([map_coordinates(mos[..., c], [v, u], order=1, mode="nearest") for c in range(3)], -1)
 
 
+def s2_present(s2):
+    """0..1 per pixel: 0 where the Sentinel-2 colour is pure white (all channels 250 or more), 1 below 240. EOX fills places its
+    2016 mosaic does not cover with white, not with its no-data answer: near 180 degrees (Taveuni) and on the Gulf of Suez coast.
+    Taken as land colour, that white became flat green after the tone curve. Such pixels fall back to Blue Marble. The mask
+    reaches 3 pixels past the white, so the JPEG-blurred fringe at its edge (grey, about 180) is not used either."""
+    from scipy.ndimage import minimum_filter
+    return minimum_filter(np.clip((250.0 - s2.min(axis=-1)) / 10.0, 0.0, 1.0), size=7, mode="nearest")
+
+
 def apply_lut(rgb, LON, LAT, L):
     out = rgb.copy()
     for name, r in REGIONS.items():
         if r["s2_max"] is None or L > r["s2_max"]:
             continue
-        lut = lut_for(name)
+        lut = lut_for(r.get("lut", name))
         if lut is None:
             continue
         w, e, s_, n = r["box"]
@@ -101,6 +110,19 @@ def hillshade(hsrc, hdepth, dx, dy):
     return np.clip(0.35 + 0.65 * ((nx * lx + ny * ly + lz) / n) / lz, 0.25, 1.6)
 
 
+def sea_filled(H):
+    """Sea shading only (owner's choice D, 2026-12-23): EMODnet cells at or above 0 m take the depth of the nearest sea cell.
+    EMODnet's 115 m land cells reach past the finer OSM coast, and shaded as flat 0 m squares they drew a ring of dark-and-light
+    dimples just offshore (the Vis coast). Land itself is drawn from OSM, Blue Marble and Sentinel-2 over this, and the terrain
+    heights (prepare.elev in geo_tile2) are not touched. The cost: within about one cell of the coast the sea depth is carried
+    over from the nearest measured cell, not measured there."""
+    land = H >= 0
+    if not land.any() or land.all():
+        return H
+    _, (iy, ix) = distance_transform_edt(land, return_indices=True)
+    return np.where(land, np.minimum(H[iy, ix], -0.5), H)
+
+
 def sea_fields(LON, LAT, pix):
     """(depth, shade) at the 256 x 256 interior points. depth is h clipped at 0 (land does not enter the sea colour)."""
     inner = (LON[1:-1, 1:-1], LAT[1:-1, 1:-1])
@@ -116,6 +138,8 @@ def sea_fields(LON, LAT, pix):
     r0 = int(math.floor((90 - LAT.max()) / c - 0.5)) - 3; r1 = int(math.ceil((90 - LAT.min()) / c - 0.5)) + 3
     LC, TC = np.meshgrid(-180 + (np.arange(k0, k1 + 1) + 0.5) * c, 90 - (np.arange(r0, r1 + 1) + 0.5) * c)
     Hc = P.elev(LC, TC, c * 1.000001).astype("float64")
+    if c == EM.RES:
+        Hc = sea_filled(Hc)
     Hs = np.minimum(Hc, 0.0)
     cl = np.maximum(np.cos(np.radians(TC[1:-1, 1:-1])), 0.05)
     S = hillshade(Hs, Hc[1:-1, 1:-1], c * 111320.0 * cl, c * 111320.0)
@@ -149,6 +173,7 @@ def compose2(L, x, y):
         if wgt.max() > 0:
             s2 = s2_resampled(L, x, y, LI, TI)
             if s2 is not None:
+                wgt = wgt * s2_present(s2)
                 s2 = apply_lut(s2, LI, TI, L)
                 land = land * (1 - wgt[..., None]) + s2 * wgt[..., None]
         ocean = ocean * (1 - a) + land * a
@@ -203,12 +228,13 @@ def sea_band13(name, r):
             yield x, y
 
 
-def jobs(lo, hi):
+def jobs(lo, hi, only=None):
+    """only: region names; when given, the global levels and every other region are left as they are on disk."""
     seen = set()
     def emit(L, x, y, force):
         if lo <= L <= hi and (L, x, y) not in seen:
             seen.add((L, x, y)); return (L, x, y, force)
-    for L in range(0, 9):
+    for L in range(0, 9) if only is None else ():
         glob_force = L <= 6
         for x in range(2 ** (L + 1)):
             for y in range(2 ** L):
@@ -216,6 +242,8 @@ def jobs(lo, hi):
                 if j: yield j
     plan = {tuple(t) for t in json.loads((EOXDIR / "plan.json").read_text())}
     for name, r in REGIONS.items():
+        if only is not None and name not in only:
+            continue
         for L in range(7, r["sea_max"] + 1):
             for x, y in box_tiles(L, r["box"]):
                 j = emit(L, x, y, True)
@@ -232,12 +260,12 @@ def jobs(lo, hi):
                     if j: yield j
 
 
-def build_luts():
+def build_luts(only=None):
     """Per Sentinel-2 region: quantile map of EOX land colours onto Blue Marble's, from level-8 land pixels (about BM's 500 m).
     Prints mean |S2 - BM| per channel over the whole region and over the 0-0.25 degree band inside the box edge, before and after."""
     plan8 = [t for t in json.loads((EOXDIR / "plan.json").read_text()) if t[0] == 8]
     for name, r in REGIONS.items():
-        if r["s2_max"] is None:
+        if r["s2_max"] is None or (only is not None and name not in only) or "lut" in r:   # a region with "lut" borrows another's
             continue
         w, e, s_, n = r["box"]
         S, B, D = [], [], []
@@ -251,7 +279,7 @@ def build_luts():
             s2 = s2_resampled(L, x, y, LI, TI)
             if a is None or s2 is None:
                 continue
-            m = (a > 0.99) & (LI >= w) & (LI <= e) & (TI >= s_) & (TI <= n)
+            m = (a > 0.99) & (LI >= w) & (LI <= e) & (TI >= s_) & (TI <= n) & (s2_present(s2) > 0.99)
             if not m.any():
                 continue
             S.append(s2[m]); B.append(sample_rgb(LI, TI, pix)[m])
@@ -276,12 +304,15 @@ def build_luts():
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "luts":
-        build_luts()
+        build_luts(next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--only=")), None))
     elif cmd == "render":
         lo, hi = (int(v) for v in (sys.argv[2] if len(sys.argv) > 2 and sys.argv[2][0].isdigit() else "0-13").split("-"))
+        only = next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--only=")), None)
+        if only is not None and not set(only) <= set(REGIONS):
+            sys.exit(f"--only: unknown region(s) {sorted(set(only) - set(REGIONS))}")
         if not STAMP.exists() or "--new" in sys.argv:
             STAMP.write_text(str(time.time()))
-        P.stage("img_q10", render, jobs(lo, hi))
+        P.stage("img_q10", render, jobs(lo, hi, only))
     elif cmd == "manifest":
         mf = OUT / "manifest.json"; m = json.loads(mf.read_text())
         m["regions"] = [dict(name=n, box=list(r["box"]), imgMax=r["s2_max"] or r["sea_max"], terrainMax=r["terrain_max"], s2=r["s2_max"] is not None)

@@ -50,17 +50,21 @@ def _cell(r, c):
 
 
 def geoms(west, south, east, north):
-    """polygons intersecting the box (list, may contain duplicates from neighbouring cells)"""
+    """polygons intersecting the box (list, may contain duplicates from neighbouring cells). Longitude wraps: a box that reaches
+    past +-180 degrees gets the polygons from the other side, shifted by 360, so a pixel straddling the antimeridian counts all
+    of its land (before, it counted only its own side's: the light line through Taveuni)."""
     import shapely
     out = []
-    box = shapely.box(west, south, east, north)
+    nc = int(360 / CELL)
     for r in range(int(np.floor((90 - north) / CELL)), int(np.floor((90 - south) / CELL)) + 1):
+        if not 0 <= r < int(180 / CELL):
+            continue
         for c in range(int(np.floor((west + 180) / CELL)), int(np.floor((east + 180) / CELL)) + 1):
-            if not (0 <= c < int(360 / CELL) and 0 <= r < int(180 / CELL)):
-                continue
-            t = _cell(r, c)
+            shift = 360.0 * (c // nc)
+            t = _cell(r, c % nc)
             if t is not None:
-                out.append(t[0][t[1].query(box, predicate="intersects")])
+                hit = t[0][t[1].query(shapely.box(west - shift, south, east - shift, north), predicate="intersects")]
+                out.append(shapely.transform(hit, lambda xy: xy + (shift, 0.0)) if shift else hit)
     return np.concatenate(out) if out else np.empty(0, dtype=object)
 
 
