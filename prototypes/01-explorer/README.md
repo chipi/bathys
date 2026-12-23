@@ -252,6 +252,8 @@ All numbers: headless chromium, SwiftShader (software GL), so frame times say no
 derived from the camera state (MapLibre v6 has no camera readout); the formula agreed with the library's own camera
 altitude to 0.4 m in a debug run at the Gibraltar waypoint (derived -72.4 m, library -72.8 m).
 
+> **Update 2026-12-23: the patch is removed.** The measurements below showed it changed nothing in `fly()` and at most ~40 m in a scripted zoom; `centerClampedToGround: false` is what lets the camera go under. Stock maplibre-gl 6.23.1 reaches -2009 / -9496 / -162 m on the three fly paths (`harness/fly.mjs`, 0 errors). The text below is kept as the evidence.
+
 **Camera below sea level (A4).** `maplibre/patches/maplibre-gl+6.23.1.patch` (patch-package, applied by `npm install` through
 the `postinstall` script) makes the library's terrain lift skip cameras whose altitude is below 0. `?stock=1` switches
 the patch off at run time (`globalThis.__mlStockCamera`). The other half of the cause was `centerClampedToGround`
