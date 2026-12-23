@@ -10,6 +10,11 @@ const views = {
   azores20km: { from: [-25.5, 37.55, 20_000], to: [-25.5, 37.8, 0], fixedFrom: true },
   dogger150km: { from: [2.5, 53.0, 150_000], to: [2.5, 54.5, 0], fixedFrom: true },
   gibraltar100km: { from: [-5.6, 35.2, 100_000], to: [-5.6, 36.0, 0], fixedFrom: true },
+  netherlands150km: { from: [4.7, 50.2, 150_000], to: [4.7, 52.2, 0], fixedFrom: true },
+  azoresTid20km: { from: [-29.0, 37.3, 25_000], to: [-29.0, 38.0, -3000], fixedFrom: true },
+  underAzores: { from: [-29.0, 36.3, -1800], to: [-29.0, 37, 0], fixedFrom: false },
+  shallowGibraltar: { from: [-5.9, 35.7, 3_000], to: [-5.9, 36.0, 0], fixedFrom: true },
+  underLookUp: { from: [-29.0, 36.3, -1800], to: [-29.0, 36.3, 0], fixedFrom: false },
   earth: { from: [-30, 15, 20_000_000], to: [-30, 15, 0], fixedFrom: true },
   mariana1170km: { from: [145.3, 14.5, 1_170_000], to: [145.3, 14.5, 0], fixedFrom: true },
 };

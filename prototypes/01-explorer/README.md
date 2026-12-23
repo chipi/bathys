@@ -9,8 +9,9 @@ the floor, at the three fixed places?
 
 **Scope of this stage.** Go/no-go checks, a global seafloor layer and three
 water views from Copernicus Marine. Not done: the §3.1 thresholds on
-the iPhone 15 Pro and the throttled profile, the TID measured/interpolated
-drawing (skipped: the full-grid zip has no TID, only the three cuts do).
+the iPhone 15 Pro. A throttled profile exists (see "Review fixes"); the TID
+measured/interpolated drawing is done in the three areas (the global TID grid
+is now downloaded from CEDA).
 
 ## Results of the go/no-go checks
 
@@ -99,7 +100,8 @@ verified.
 - `cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m`: `uo`, `vo`, eastward and northward velocity, m/s.
 - 1/12 degree, daily mean, 50 depth levels from 0.49 m to 5,727.92 m. The exact level list is in `data/tiles/water/manifest.json` (gitignored; provider data is not reproduced in this repo). The model stops at 5,728 m, so the Challenger Deep floor (below 10 km) is below the data.
 - Time range in the catalogue: 2022-06-01 to 2026-12-31 (the end is forecast). The day used is **2026-12-20**.
-- Salinity not fetched.
+- Salinity, oxygen and chlorophyll were added later (below). Vertical velocity `wo` (`cmems_mod_glo_phy-wcur_anfc_0.083deg_P1D-m`, same grid, 1.2-6.8 mm/s at most in the three boxes) is packed as a fourth variable (x1e6, up positive) in `<area>.bin`; the manifest says `vertical: true`.
+- Analysis or forecast: `describe` has no flag, only the time axis, which ends 2026-12-31 (9 days after the run). 2026-12-20 is two days before the run day, so it is labelled "analysis" in the captions and the manifest (`run`). That label is inferred from the date, not read from the catalogue.
 
 **Download.** One day, three boxes (same as the seafloor cuts), all depths, with `copernicusmarine subset`, written to `data/raw/cmems/` (gitignored). Dry-run before download: output files 0.70 + 1.38 MB (Azores), 0.17 + 0.32 MB (Challenger), 0.19 + 0.37 MB (Gibraltar) for temperature and currents; server read ("data_transfer_size") 204 + 408, 204 + 408, 54 + 109 MB = about 1.39 GB, under the 2 GB stop line. On disk: 3.2 MB (`du -sh data/raw/cmems`). `data/prepare_water.py` packs them into `data/tiles/water/<area>.bin` plus `manifest.json`: 1.6 MB total, loaded at runtime only.
 
@@ -179,12 +181,70 @@ New data about 1.1 GB (`du` reports more for the imagery, 865 MB, because of fil
 - The 1/4 degree oxygen and chlorophyll grids are very coarse: Gibraltar has 13 x 9 cells, Challenger 11 x 9. The slices look like smooth blobs, and the curtains are a few columns wide.
 - Chlorophyll below the euphotic zone is near zero everywhere (the log scale then shows only the dark end); useful only in the top ~100 m.
 - The model's own seafloor is coarser than GEBCO, so slices and curtains have gaps near the bottom and in straits.
-- Particles are dots, not flow lines, and show currents at the slice depth only; no particles on the curtain.
-- Volume is still a stack of translucent slices, hazy rather than a true volume.
-- Some small diamond-shaped light patches appear on the seabed in the Cesium shots (visible in `cesium-water-currents-azores-slice-x5.png` and `fix-cesium-dogger150km-shallow-after.png`); I did not find the cause.
+- (Fixed later, see "Review fixes": flow-line trails, particles on the curtain, a ray-marched volume in Cesium, and the diamond patches, which came from the sea sphere's 1.4 degree facets.)
 - GEBCO is 15 arc-seconds: on broad shelves (Gulf of Cadiz, Dogger Bank) the seabed is smooth in the data, so sand waves are not resolvable; shelf edges, channels and banks now read, the flat shelf interior does not.
 - MapLibre tiles are z0-8 and overzoomed beyond that, so it is blurry at DPR 3 below about 100 km; a tile-edge colour step is visible in the Gibraltar MapLibre shot.
 - Water views are only for the three areas, one day.
+
+## Review fixes (2026-12-22 and 23)
+
+Findings of the advisor review (item ids A1.. C), Cesium, shared code and data. MapLibre-specific changes and numbers are in
+**`maplibre/README-section.md`** (written by the MapLibre agent; not duplicated here). Screenshots are in `screens/` (gitignored);
+"before" files carry `-before`, "after" files `-after`. Evidence lines are command output from this session.
+
+**Shared code** (`shared/`, imported by both apps): `water.js`, `paths.js`, `rec.js` (Rec button), `health.js` (WebGL context losses and
+render errors for the HUD). `maplibre/water.js` and `maplibre/paths.js` are one-line re-exports.
+
+| Item | Status | Evidence |
+|---|---|---|
+| A1 sea surface and sky under water | done | `harness/check.mjs`: above sea `{"seaShow":true,"skyBoxShow":true}`, at -1800 m `{"seaShow":true,"skyBoxShow":false}` (before the fix `seaShow` was false there); `fix-cesium-underLookUp-after.png` shows the blue surface overhead |
+| A2 diamond patches | done | the 256x128 sea sphere (1.4 degree facets, up to ~960 m chord sag) is replaced by a rectangle that follows the view: 0.02 degree tessellation close up (0.1 m sag), at most 0.09 degrees (2 m), hidden when the view is wider than 14 degrees (about 1,500 km altitude); `fix-cesium-azores50km-after.png`. No before shot of a diamond area exists, so "gone" rests on the cause, not on a side-by-side |
+| A3 HUD in real metres | done | `hudReal()` in `shared/water.js`; at x5: raw floor -16,132 m, HUD "floor -3226 m (real)"; under water raw alt -9,000 m, HUD "alt -1800 m" (`check.mjs` output). `state()` keeps the raw values |
+| A7 altitude scaling | done | `sc = a => a < 0 ? a * k : a` in `cesium/main.js` (above-water altitudes are no longer scaled) |
+| B1 1/4 degree layers | done | nearest-neighbour cells by default, checkbox "smooth 1/4 degree" for the old look; `case-cesium-oxygen-gibraltar-slice-after.png` shows the cells |
+| B2 chlorophyll depth | done | slider, curtain and volume stop at 200 m; the caption says why |
+| B3 flow-line trails | done in Cesium (not in MapLibre yet, see its section) | `cesium/trails.js`: one instanced draw call of screen-space quads (2.2 px, fading tail), 14 samples per particle; `case-cesium-oxygen-gibraltar-slice-after.png` (white strokes). Curtain particles use `wo`; `case-cesium-currents-azores-curtain-after.png` was spoiled by a page reload and is not re-taken, so curtain particles are **not verified visually** (the case runs without errors: `errors 0`) |
+| B4 volume | done in Cesium (ray-marched), MapLibre separately | `cesium/volume.js`: material on the back faces of a box; 72 steps per pixel along the ray, 48 layers (spaced in sqrt of depth) packed into one atlas texture, trilinear, cells without data are transparent; `case-cesium-temperature-{azores,challenger}-volume-after.png`, `case-cesium-salinity-gibraltar-volume-after.png`, no shader errors. Weak: at near-horizontal views the volume turns opaque within the top layers, so it reads as a flat coloured sheet; opacity (`tau`) is untuned; the ray does not stop at terrain in front of the camera |
+| B8 curtain bottom | done | values are held to the lower interface of the deepest valid level; nothing is extrapolated sideways |
+| B9 land fade | done in Cesium | `data/prepare.py landrel`: RGBA overlay (flat colour with GEBCO hillshade, alpha = land fraction), levels 6-8, 50,518 tiles, 288 MB; the layer fades in between 35 km and 15 km altitude (max 0.88). `fix-cesium-shallowGibraltar-after.png` (3 km altitude) |
+| B10 CesiumWidget | done, small gain | `main.js` gz 1,118,722 -> 1,047,250 bytes (-6.4%), CSS 5,386 -> 632 bytes (`gzip -c dist/assets/*.js \| wc -c`). Importing from `@cesium/engine` instead of `cesium` gave 1,047,602 bytes (no gain; also it is not a declared dependency), so it was reverted. Cesium's engine is most of the 4 MB and does not tree-shake further |
+| requestRenderMode | done | on; the flights, particles and slider all redraw (Rec run below: 17-19 ms median per frame at DPR 1 in software GL during a flight). Not verified on a phone for battery |
+| scratch objects | done | no per-particle allocations in `sample()` and in the trail write |
+| B11 Rec button + throttled profile | done | `shared/rec.js` + `harness/profile.mjs`, numbers below. MapLibre still has to call `initRec` (see its section) |
+| C TID measured vs interpolated | done in the three areas | `compose()` desaturates TID 40-47 seabed (60 %) inside the area boxes at levels 7-9 only (elsewhere the flag is not meaningful: most of the open ocean is TID 40+); `fix-cesium-azoresTid20km-after.png` shows muted blocks; legend line behind the "Legend" button |
+| C land mask by TID 0 | **partly** | the global TID grid (CEDA `.../gebco_2026/type_identifier_grid/geotiff/gebco_2026_tid_geotiff.zip`, 96 MB) is the mask now, with a feathered coast. **It does not fix the Netherlands polders**: in a 20x20 cell window at Haarlemmermeer GEBCO's TID is 0 for 68 cells and 44 for 329 cells, so below-sea-level polders are mostly not TID 0 and are still drawn with the shallow seabed colour (`fix-cesium-netherlands150km-after.png` still shows turquoise speckle over Flevoland and Holland). Over a 3-6 E, 50.8-53.6 N window TID 0 and h>0 differ in 17,806 cells (land at or below 0 m) and 343 cells (h>0, not TID 0); the Caspian and Dead Sea windows differ in a few hundred cells. A fix needs another land source (not done) |
+| ZF_DEPTH legend | done | one legend line (hillshade scale 2x deep to 10x at the coast) behind the "Legend" button |
+| Captions: analysis or forecast | done | see the water section: "(analysis)" is inferred from the date, `describe` has no flag |
+| prepare_water.py | done | date read from the data, grid assertions, unused fields removed, `wo` added; reruns clean (`{'azores': 1430800, ...}`) |
+| A5 tiles/land | done | `data/tiles/land/` deleted (42,241 files); `du -sh data/tiles` now says 4.0 GB (it includes the MapLibre agent's tiles and the new 288 MB landrel overlay) |
+
+**Rec button and profile.** `shared/rec.js` runs every `fly()` path with the frame statistics reset before each, records the frame
+statistics the moment the flight resolves (so idle time under request-render mode does not inflate the maximum), counts tile
+requests (`/tiles/` resource timing) and times the wait for the tiles after the flight. `harness/profile.mjs` applies the CPU
+slowdown (4x), 4G (9 Mbit/s, 170 ms) and no cache before navigation, uses the production build (`npm run build`, `npx vite
+preview --host --port 5181`), and measures first interactive (navigation start to the first `tilesLoaded === true`), peak JS
+heap (every 500 ms), the Rec table, WebGL context losses and render errors. Software GL only (no GPU in this shell: renderer
+"SwiftShader"), so the frame times are CPU-bound and say nothing about an iPhone GPU.
+
+Cesium, production build, CPU x4, 4G, DPR 3 viewport, software GL (`node profile.mjs cesium http://localhost:5181/ 4`):
+first interactive 7.2 s, peak heap 113 MB, context losses 0, render errors 0.
+
+| Path | Median ms | Max ms | Tile files | KB | Flight s | Settle after flight |
+|---|---|---|---|---|---|---|
+| 1 Mid-Atlantic Ridge | 278.1 | 833.4 | 729 | 2,008 | 11.3 | not settled in 20 s |
+| 2 Challenger Deep | 270.5 | 425.3 | 897 | 2,837 | 11.4 | not settled in 20 s |
+| 3 Strait of Gibraltar | 277.7 | 545.0 | 767 | 2,091 | 11.9 | not settled in 20 s |
+
+Without throttling (dev server, DPR 1, same software GL): median 17-19 ms, max 66-94 ms. The throttled numbers are 15x worse, which
+shows how CPU-bound the software renderer is; do not read them as phone numbers. "Not settled" means `globe.tilesLoaded` stayed false
+for 20 s after the last waypoint (the heightmap tiles at level 9 are being fetched and decoded on the throttled main thread).
+MapLibre's numbers: see its section. What the MapLibre side has to wire: `initRec` from `shared/rec.js` (same arguments as in
+`cesium/main.js`, `state()` needs `medianFrameMs`, `maxFrameMs`, `tilesLoaded`, `flying`, and a `resetStats()`), `trackHealth(map.getCanvas())`
+from `shared/health.js` with `map.on('error', e => health.onError(e.error?.message))` and `health.text()` in the HUD, the `volumeKind`/`trail`
+adapter members documented at the top of `shared/water.js`, and `window.__ready`, `window.__proto.state()`, `window.__rec` for `profile.mjs`.
+
+**Imagery re-render.** `python prepare.py landmask` (TID pyramid), `imagery 8 9`, `landrel`; pool size 8 (`WORKERS`), tiles already
+rendered after the mask are skipped. Cesium imagery is 877 MB (levels 0-9).
 
 ## Known limits of the data
 
@@ -207,7 +267,7 @@ Bundles (`npm run build`, then gzip):
 
 | Engine | Main JS gz | Other gz | Compare with §10.2 globe module (< 500 KB, critical 1 MB) |
 |--------|-----------|----------|----------------------------------------------------------|
-| CesiumJS | 1,132.59 kB (4,214.08 kB raw; water views, with five layers, added 3.7 kB gz in all) | CSS 5.38 kB; `Workers/` 63 files 294 kB gz (tar+gzip); `Assets/` 4.6 MB, `Widgets/` 0.65 MB, `ThirdParty/` 1.1 MB raw, loaded on demand | over the critical limit |
+| CesiumJS | 1,047.25 kB after the review fixes (3,972.79 kB raw; it was 1,118.72 kB gz before, see "Review fixes") | CSS 0.63 kB; `Workers/` 63 files 294 kB gz (tar+gzip); `Assets/` 4.6 MB, `Widgets/` 0.65 MB, `ThirdParty/` 1.1 MB raw, loaded on demand | over the critical limit |
 | MapLibre GL JS | 269.99 kB (1,007.75 kB raw; water views, with five layers, added 5.7 kB gz in all) | worker 144.4 kB gz (507 kB raw), CSS 10.25 kB | about 424 kB with the worker, under 500 KB |
 
 Tiles (`data/tiles/`, not committed; `du -sh`: 409 MB; PNG bytes below):
@@ -240,13 +300,17 @@ GEBCO cell is 15 arc-seconds (about 460 m).
 ```
 cd data && uv venv .venv && uv pip install --python .venv/bin/python numpy rasterio pillow
 # put the 4 GB GEBCO zip at data/raw/global/gebco_2026_geotiff.zip and unzip the .tif files into data/raw/global/tif/
-.venv/bin/python prepare.py            # small cuts (no account), mosaic + pyramid, then tiles: about 4 min, 28 processes
+# the global TID grid (land mask): unzip gebco_2026_tid_geotiff.zip from CEDA (.../gebco_2026/type_identifier_grid/geotiff/) into data/raw/global_tid/tif/
+.venv/bin/python prepare.py            # small cuts (no account), mosaic + pyramid, then tiles: about 4 min, 8 processes
+.venv/bin/python prepare.py landmask   # TID land mask pyramid
+.venv/bin/python prepare.py imagery 8 9 && .venv/bin/python prepare.py landrel   # Cesium imagery, muted-land overlay
 cd ../cesium   && npm install && npm run dev -- --host   # http://<lan-ip>:5173
 cd ../data && .venv/bin/python prepare_water.py   # after the copernicusmarine subsets are in raw/cmems
 cd ../maplibre && npm install && npm run dev -- --host
 npm run build                          # per app, for bundle sizes
 cd ../harness && npm install && node shoot.mjs cesium http://localhost:5173/   # screenshots -> ../screens
-node fly.mjs http://localhost:5173/   # run the animated paths once, report page errors
+node fly.mjs http://localhost:5173/   # run the animated paths once, report page errors and frame times
+node profile.mjs cesium http://localhost:5181/ 4   # throttled run on the production build (vite preview), first interactive, peak heap, Rec table
 node shootwater.mjs cesium http://localhost:5173/   # 9 water views at 5x; for MapLibre use http://localhost:5173/?clamp=0
 # probe.mjs / probe2.mjs / probe3.mjs / probe4.mjs: one-off debug helpers (screenshot or evaluate after a JS snippet)
 ```
@@ -256,7 +320,7 @@ HUD with camera altitude, floor and fps. Under exaggeration the camera altitude
 is scaled by the same factor so it keeps its place against the floor.
 `window.__proto` exposes `jump(path, waypoint)` (path -1 = whole Earth), `fly(path)` and
 `state()` for the harness. The HUD shows JS heap and fps; heap needs Chrome
-(`performance.memory`), so on iPhone Safari it shows fps only. Camera paths live in `paths.js` (duplicated per app).
+(`performance.memory`), so on iPhone Safari it shows fps only. Camera paths live in `shared/paths.js` (one copy; `maplibre/paths.js` re-exports it).
 
 ## Data sources and credit
 
@@ -276,10 +340,10 @@ is scaled by the same factor so it keeps its place against the floor.
 ## Left to do
 
 0. Run both apps on the iPhone (the LAN test).
-1. Water views: tune on the iPhone; salinity; a better volume rendering (ray-marched) if wanted.
+1. Water views: tune on the iPhone (the Cesium volume's opacity in particular).
 2. Thresholds on the iPhone 15 Pro over the LAN and on the throttled profile
    (plan §3.1 table), including the animated paths and touch input.
-3. Draw TID measured vs interpolated cells.
+3. (Done in the three areas, see "Review fixes".)
 4. Choose the exaggeration (1x/5x/20x) from the whole-Earth shots.
 5. If MapLibre is kept: resolve the camera being lifted above sea level at
    Gibraltar (path 3), and add a sea-surface layer.
