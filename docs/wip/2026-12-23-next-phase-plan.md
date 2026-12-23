@@ -98,7 +98,7 @@ decided; the licences are in order; and nothing is left running.
 
 | # | Item | Done when |
 |---|------|-----------|
-| M1 | One phone pass: the owner's iPhone 15 Pro (Safari) and one mid-range Android (Chrome, plus Samsung Internet if at hand) | Rec tables for the three paths and for slice and curtain, with device, OS and browser named, in the README; touch gestures marked PASS or FAIL. Capped at one day |
+| M1 | One phone pass: the owner's iPhone 15 Pro (Safari). No Android device is at hand (owner, 2026-12-23): Android is covered by the throttled desktop Chrome profile with an Android viewport and marked "not measured on a real Android" until a device or a device cloud is available | Rec tables for the three paths and for slice and curtain, with device, OS and browser named, in the README; touch gestures marked PASS or FAIL. Capped at one day |
 | M2 | Context-loss recovery | Losing and restoring the WebGL context rebuilds the scene; the harness test ends with no errors |
 | M3 | WebGL 2 check and construction guard | No WebGL 2, or a failed start, shows a static fallback, not a blank page |
 | M4 | Data upgrade frozen | OSM coast, EMODnet seabed and Sentinel-2 land committed as scripts; sizes and before/after recorded; no new regions |

@@ -12,15 +12,21 @@ Cesium.Ion.defaultAccessToken = '';
 
 const manifest = await (await fetch('/tiles/manifest.json')).json();
 const GLOBAL_MAX = manifest.geo_global_max ?? manifest.global_max;
-const MAXL = manifest.geo_maxlevel;
 const W = 65;
-const areas = Object.values(manifest.areas).map((a) => a.bounds);
+// Detail regions (data/regions.py): imagery to imgMax, terrain heights to terrainMax, inside the box [west, east, south, north].
+const regions = manifest.regions;
 const cache = new Map();
 
-function intersects(level, x, y) {
+// finest terrain level that exists for the tile: the regions' terrainMax where the tile overlaps a box, else the global level
+function maxLevelFor(level, x, y) {
   const span = 180 / 2 ** level;
   const west = -180 + x * span, north = 90 - y * span;
-  return areas.some(([w, s, e, n]) => west <= e && west + span >= w && north >= s && north - span <= n);
+  let m = GLOBAL_MAX;
+  for (const r of regions) {
+    const [w, e, s, n] = r.box;
+    if (west < e && west + span > w && north > s && north - span < n) m = Math.max(m, r.terrainMax);
+  }
+  return m;
 }
 
 async function loadTile(level, x, y) {
@@ -42,10 +48,10 @@ async function loadTile(level, x, y) {
   return p;
 }
 
-// Global tiles exist to GLOBAL_MAX, detailed ones to MAXL inside the three areas. Below the finest
+// Global tiles exist to GLOBAL_MAX, detailed ones to the region's terrainMax. Below the finest
 // tile that exists, a bilinear window of the ancestor tile is used.
 async function heights(x, y, level) {
-  const have = intersects(level, x, y) ? MAXL : GLOBAL_MAX;
+  const have = maxLevelFor(level, x, y);
   if (level <= have) return (await loadTile(level, x, y)) || new Float32Array(W * W);
   const k = level - have, f = 2 ** k;
   const anc = await loadTile(have, x >> k, y >> k);
@@ -94,13 +100,17 @@ scene.preRender.addEventListener(() => {
 });
 
 // Colour + hillshade imagery is pre-rendered from the full-resolution GEBCO grid (data/prepare.py imagery),
-// 256 px WebP tiles in the same geographic scheme: global to IMG_G, the three areas to IMG_D. The area layers start at
+// 256 px WebP tiles in the same geographic scheme: global to IMG_G, each detail region to its imgMax. The region layers start at
 // level 0: a layer with minimumLevel > 0 makes Cesium stretch its first level over all coarser views (a visible patch).
 // (Drawing it in the browser from the 65x65 terrain heights gave visible squares.)
-const IMG_G = manifest.img_global_max ?? 8, IMG_D = manifest.img_detail_max ?? 9;
+// Tiles that do not exist (sea tiles above the regions' sea level, land-free tiles) answer 404; Cesium then keeps the coarser tile.
+const IMG_G = manifest.img_global_max ?? 8;
 const imgOpts = { url: '/tiles/img/{z}/{x}/{y}.webp', tilingScheme: new Cesium.GeographicTilingScheme(), tileWidth: 256, tileHeight: 256, credit: 'GEBCO 2026 Grid' };
 viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({ ...imgOpts, maximumLevel: IMG_G }));
-for (const b of areas) viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({ ...imgOpts, tilingScheme: new Cesium.GeographicTilingScheme(), maximumLevel: IMG_D, rectangle: Cesium.Rectangle.fromDegrees(...b) }));
+for (const r of regions) {
+  const [w, e, s, n] = r.box;
+  viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({ ...imgOpts, tilingScheme: new Cesium.GeographicTilingScheme(), maximumLevel: r.imgMax, rectangle: Cesium.Rectangle.fromDegrees(w, s, e, n) }));
+}
 
 // Sea surface at 0 m: a thin translucent rectangle that follows the view, tessellated finely (0.02 degrees = 0.1 m chord sag
 // close up, 0.09 degrees = 2 m at most, which is as coarse as it gets: the view rectangle is limited to 14 degrees, about 1,500 km
@@ -162,9 +172,18 @@ const landFlat = viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateI
   minimumLevel: 6, maximumLevel: 8, hasAlphaChannel: true, credit: 'GEBCO 2026 Grid',
 }));
 landFlat.show = false;
+// Inside a Sentinel-2 region (10 m land imagery) the flat colour is not wanted: it fades out over 0.25 degrees inside the box edge.
+const s2Boxes = regions.filter((r) => r.s2).map((r) => r.box);
+function s2Inside(lon, lat) {
+  let d = -1;
+  for (const [w, e, s, n] of s2Boxes) d = Math.max(d, Math.min(lon - w, e - lon, lat - s, n - lat));
+  const t = Cesium.Math.clamp(d / 0.25, 0, 1);
+  return t * t * (3 - 2 * t);
+}
 scene.preRender.addEventListener(() => {
-  const alt = scene.camera.positionCartographic.height, t = Cesium.Math.clamp((35_000 - alt) / 20_000, 0, 1);
-  landFlat.alpha = 0.88 * t * t * (3 - 2 * t); landFlat.show = landFlat.alpha > 0.005;
+  const c = scene.camera.positionCartographic, alt = c.height, t = Cesium.Math.clamp((35_000 - alt) / 20_000, 0, 1);
+  landFlat.alpha = 0.88 * t * t * (3 - 2 * t) * (1 - s2Inside(Cesium.Math.toDegrees(c.longitude), Cesium.Math.toDegrees(c.latitude)));
+  landFlat.show = landFlat.alpha > 0.005;
 });
 
 function enu(from, to) {
