@@ -69,8 +69,9 @@ site is stable.
 
 The name is Bathys. Rejected by the owner: the masculine, military look of
 pro data dashboards ("not standard panels"). References studied in
-`docs/research/2026-12-23-design-language-study.md`; no visual direction is
-chosen yet.
+`docs/research/2026-12-23-design-language-study.md`. The visual direction is
+the Bioluminescent Atlas, chosen by the owner on 2026-12-23 ("option 1 is the
+way to go"); its contract is `.impeccable/surfaces/web-mockup-index-html.md`.
 
 ## Evidence on Hand
 
