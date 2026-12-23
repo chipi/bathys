@@ -104,7 +104,7 @@ benefit for a prerendered site).
 
 | Technology | Purpose | Mark |
 |-----------|--------|------|
-| **Globe and explorer engine**: CesiumJS or MapLibre GL JS | The globe and the seafloor and water explorer. Prototype 01 decides (OQ-11). Svelte owns the shell, the engine owns the canvas (Orrery ADR-012). | 🔶 PROPOSED |
+| **Globe and explorer engine**: CesiumJS (ADR-001, 2026-12-23) | The globe and the seafloor and water explorer. Chosen by the owner after prototype 01; no Cesium ion. Svelte owns the shell, the engine owns the canvas (Orrery ADR-012). | ✅ LOCKED |
 | **Three.js** (Orrery pin 0.185.1) | Was LOCKED for the globe; unlocked (owner, 2026-12-22) in favour of an engine built for terrain. Candidate for smaller scenes (depth-zone cross-sections, the dive transition, later models). | 🔶 PROPOSED |
 | **Custom GLSL shaders** | Current particle system, depth gradient, bioluminescence | ✅ LOCKED |
 | **MapLibre GL JS + deck.gl** | Analytical maps with a time scrubber, as in the OceanCanvas gallery (OceanCanvas ADR-009) | 🔶 PROPOSED |
@@ -117,7 +117,7 @@ the Pulse surface is decided in the prototype. D3 is carried from
 v0.2; OceanCanvas also has an ADR for Observable Plot (its
 ADR-010), which is the alternative to weigh.
 
-Which engine renders the globe and the explorer is open (OQ-11).
+CesiumJS renders the globe and the explorer (ADR-001).
 
 The seafloor and water explorer is built from data tiles (§19A).
 Real 3D models (wrecks and chosen sites later; vessels, habitats and
@@ -149,13 +149,13 @@ state SSR-safe under static prerender). The state shapes of v0.2
 
 ## 3. Globe Architecture
 
-### 3.1 Globe engine 🔶 PROPOSED
+### 3.1 Globe engine ✅ LOCKED (ADR-001)
 
 > Unlocked (owner, 2026-12-22): the globe is also the way into the
 > seafloor and water explorer (§19A), so the engine must stream
 > terrain and let the camera go below the sea surface. Prototype 01
-> compares CesiumJS and MapLibre GL JS (OQ-11). The tree below
-> describes the layers, whichever engine renders them.
+> compared CesiumJS and MapLibre GL JS; CesiumJS was chosen
+> (ADR-001, 2026-12-23).
 
 A globe with GEBCO terrain and a bathymetric texture. Orbit controls
 for drag, zoom, tilt. Auto-rotation on load, stops on first
@@ -607,7 +607,7 @@ Open as of 2026-12-22. Nothing here is locked.
 | OQ-08 | Region time series in Postgres, or ClickHouse or a lake query engine later (§13.4). | A benchmark against the trigger set in the same ADR |
 | OQ-09 | Which storm-track feed for the MVP (§14.1). The incident-source half of this question was removed in v0.4; see OQ-27. | BA-03 source review, rights read first |
 | OQ-10 | **Closed for slice 1:** OISST's `anom` variable, against the 1971–2000 OI.v2 SST climatology (ERDDAP `ncdcOisst21Agg_LonPM180` metadata, read 2026-12-22). Still open for later sources: whether another baseline (e.g. 1991–2020) is offered alongside. | Later observation ADR |
-| OQ-11 | Which engine renders the globe and the seafloor and water explorer: CesiumJS or MapLibre GL JS (Three.js unlocked (owner, 2026-12-22)). MapLibre with deck.gl for 2D analytical maps stays a separate question (§3.4). | Prototype 01 (`docs/wip/2026-12-22-prototype-plan.md`) |
+| OQ-11 | **Closed 2026-12-23: CesiumJS (ADR-001).** Was: which engine renders the globe and the seafloor and water explorer: CesiumJS or MapLibre GL JS (Three.js unlocked (owner, 2026-12-22)). MapLibre with deck.gl for 2D analytical maps stays a separate question (§3.4). | Prototype 01 (`docs/wip/2026-12-22-prototype-plan.md`) |
 | OQ-12 | ~~Which ocean podcasts and news sources enter the corpus~~ Removed in v0.4: no news, no podcasts, no text corpus. | — |
 | OQ-13 | Whether the Lab's decompression work waits for Abyss's engine validation (§5). | Operator, after the validation status is known |
 | OQ-14 | How species, vessels and expeditions map onto platform kinds: subtypes of `Topic`, or new kinds (§13.4). | The platform ADR for Observation and Place |
@@ -1150,7 +1150,7 @@ the orrery does not have.
 
 | Part | Proposal | Decided by |
 |------|----------|------------|
-| Engine | CesiumJS or MapLibre GL JS (OQ-11) | Prototype 01 |
+| Engine | CesiumJS (ADR-001) | Decided 2026-12-23 |
 | Seafloor | GEBCO grid (BA-03 §1.1), cut into terrain tiles by a platform job and served from Bathys's origin | — |
 | Terrain tile format | Quantized-mesh (CesiumJS) or terrain-RGB/Terrarium (MapLibre); follows the engine (OQ-33) | Prototype 01 |
 | Measured vs estimated | GEBCO's TID grid marks cells as measured or interpolated; the explorer shows the difference | Prototype 01, BA-05 §5.3 |

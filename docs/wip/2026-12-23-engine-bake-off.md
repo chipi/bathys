@@ -71,3 +71,5 @@ Visual and Feel scores both favour MapLibre by a point or more.
 
 - 2026-12-23: also leans slightly towards CesiumJS; raised the CesiumJS
   globe-module limit to 1.5 MB (BA-04 §10.2). The phone tests still decide.
+- 2026-12-23: **decided: CesiumJS; MapLibre dropped** (ADR-001), after
+  using both on the iPhone and a laptop, before the full protocol ran.
