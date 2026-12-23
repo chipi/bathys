@@ -420,6 +420,122 @@ Screenshots (gitignored, `screens/upg-<view>-before.png` and `-after.png`, DPR 3
 - Not tested: iPhone, Android, Firefox, Safari. WebP and no WebGL extension beyond what Cesium already used; the new code is plain tile requests.
 - Credit text is long (seven lines at 9 px on a phone); the HUD moves up with it.
 
+## 10 km quality and close-out (2026-12-23)
+
+Goal from the owner: "get to 10 km down and make it look great from there". Cesium only. Phone limits assumed throughout: 8,192 px
+maximum texture, 4G, no WebGL extension without a fallback. Everything below was measured headless (Chromium, SwiftShader software GL,
+430 x 700 CSS px, DPR 3 and 2, `?tier=2` pinned); nothing was run on a phone, Android, Firefox or Safari (**not verified** there).
+Screenshots are in `screens/` (gitignored): `q10-<view>-dpr<3|2>-<before|after>.png`, byte counts in `screens/q10-bytes-*.json`, made by
+`harness/shootq10.mjs`. Views: Dalmatian coast at Split from 10, 8 and 3 km (`split10km`, `split8km`, `split3km`), `gibraltar10km`,
+`azores10km`, `dalmatiaUnder30m` (camera at -30 m in the channel between Brac and Hvar, floor -81 m), `gibraltar100km` (the seam) and
+`azores50km` (the streaks).
+
+### Status
+
+| Item | Status | Evidence |
+|---|---|---|
+| 1 sharp sea at 10 km | done for the four EMODnet regions and Mariana/Challenger; **not verified on a phone** | before/after `q10-split10km-*`, `-split8km-*`, `-split3km-*`, `-gibraltar10km-*`, `-azores10km-*`; the stair-step blocks in the sea are gone; see below |
+| 2 shallow ramp | done | three bands 0-20, 20-50, 50-200 m; `q10-split10km-dpr2-after.png` against `-before.png`; levels 0-8 re-rendered where the shelf shows |
+| 3 Gibraltar seam | cause found, fixed | tile edges, see below; column-step ratio at the seam 1.65 before, no peak after (1.27, same as the rest of the row) |
+| 4 Azores streaks | cause found, fixed | grey desaturation of GEBCO's "interpolated" flag over EMODnet heights, see below |
+| 5 Sentinel-2 / Blue Marble colour | done | per-region tone curves; numbers below |
+| 6 LAT to mean sea level | **not done: the dataset has no offset**; documented, 16 km feather kept | ERDDAP metadata, see below |
+| M2 context-loss recovery | done | `harness/check.mjs`: 14 PASS lines for slice and volume mode, ends with errors 0 and 16-21 frames drawn |
+| M3 WebGL 2 check and guard | done | `harness/fallbackcheck.mjs` PASS (WebGL disabled, and the manifest request failing); `screens/q10-fallback-nowebgl.png`, `q10-fallback-failedstart.png` |
+| S1 quality tiers | done | `harness/tiercheck.mjs` PASS; the tier is **not** saved (owner decision OQ-18: no browser storage), it is detected on every visit |
+| S2 floor clamp | done | `check.mjs`: without the clamp the scripted zoom ends 11,000 m below the floor, with it 3.0 m above |
+| S3 underground colour | done, small effect | see below; pair `screens/q10-underground-black.png` / `-tint.png` |
+
+### 1. Sea at 10 km
+
+At 10 km on a phone (60 degree horizontal field, DPR 2) a screen pixel is about 13 m at the nadir; Cesium asks for terrain level 13
+(geometric error 19 m) and imagery level 12-13. Before, sea tiles stopped at level 11 (38 m pixel, 152 m height sample) and were
+magnified with straight bilinear filtering, which gave flat blocks with hard creases.
+- **Imagery.** New renderer `data/prepare_q10.py` (`render`, `luts`, `manifest`; reruns with `.venv/bin/python prepare_q10.py render 0-13`). Sea imagery now covers the whole box to level 12 in the four EMODnet regions (Adriatic, Azores, Gibraltar, Dogger Bank), to level 11 in Mariana and Challenger, and level 13 in the sea within 3 tiles (about 7 km) of the Sentinel-2 land tiles. Where a tile pixel is finer than the source (EMODnet 115 m, GEBCO 463 m, i.e. from level 10 / level 7), the heights are read on the source lattice, the hillshade is computed there with central differences at the source's own spacing, and both are upsampled with a cubic spline (`scipy.ndimage.map_coordinates`, order 3). Land is clipped to 0 before the spline so a cliff does not ring into the sea colour. The relief is the source's; nothing is invented.
+- **Terrain.** Heightmap files stay at level 11 (level 9 in Mariana and Challenger). Beyond that the app now upsamples the ancestor tile with a Catmull-Rom (bicubic) filter instead of bilinear (`heights()` in `cesium/main.js`); the curve passes through the samples, so neighbouring virtual tiles agree on shared edges. This costs no disk. Not done: heightmaps at level 12 (would be 152 m to 76 m, finer than EMODnet's 115 m); the visible blocks were the interpolation, not the sample spacing.
+- **Texture filtering.** Read from `ImageryLayer.js` and confirmed live (`window.__proto.samplerInfo()` in `check.mjs`): magnification LINEAR, minification LINEAR_MIPMAP_LINEAR, `maximumAnisotropy` = the GPU's maximum (16 in this run). The sampler is not bicubic and Cesium has no switch for that, which is why smoothness comes from the baked tiles.
+- **Largest texture the app makes:** 256 px imagery tiles; the water atlas is 511 x 343 px (7 x 7 layers of 73 x 49). Nothing comes near 8,192.
+
+Tile MB for one cold load of the view (cache off, fresh page, DPR 3 / DPR 2; includes files that answered 404):
+
+| View | Before MB (files, 404) DPR 3 | After MB (files, 404) DPR 3 | Before / after MB DPR 2 |
+|---|---|---|---|
+| Split 10 km | 1.03 (109, 3) | 0.98 (109, 0) | 1.03 / 0.98 |
+| Split 8 km | 1.04 (107, 3) | 0.97 (107, 0) | 1.02 / 0.94 |
+| Split 3 km | 1.18 (119, 3) | 1.09 (119, 0) | 1.14 / 1.09 |
+| Gibraltar 10 km | 1.12 (116, 4) | 1.03 (116, 0) | 1.12 / 1.03 |
+| Azores 10 km | 0.99 (112, 3) | 0.92 (112, 0) | 0.99 / 0.92 |
+| Under water -30 m (Brac channel) | 2.47 (275, 11) | 2.31 (272, 0) | 2.04 / 2.31 |
+| Gibraltar 100 km | 0.97 (99, 0) | 0.90 (99, 0) | 0.97 / 0.90 |
+| Azores 50 km | 1.05 (148, 0) | 1.04 (148, 0) | 1.05 / 1.04 |
+
+Every view is about 1 MB of tiles, so 10 km is no heavier on 4G than 100 km (no new download time budget measured on a throttled link in this round).
+
+Disk written this round (files newer than the run stamp, `data/tiles/img`; no new source downloads, so nothing counts against the 10 GB stop line; `du -sh data/tiles` 3.0 GB, 2.9 GB before):
+
+| Level | Tiles written | MB |
+|---|---|---|
+| 0-5 | 2,730 | 11.7 |
+| 6 | 8,192 | 29.8 |
+| 7 | 19,142 | 62.0 |
+| 8 | 68,278 | 163.3 |
+| 9 | 1,100 | 5.7 |
+| 10 | 4,049 | 17.8 |
+| 11 | 15,777 | 53.7 |
+| 12 | 48,831 | 152.2 |
+| 13 (land plus the sea band) | 34,655 | 136.0 |
+| Total | 202,754 | about 632 |
+
+Level 12 was 17,088 land tiles (140.9 MB) and is now 48,831; level 13 was 26,525 (155.5 MB) and is now 34,655. About 0.6 GB written, 20 minutes at 8 workers, nice 19.
+
+### 2. Shallow shelf ramp
+
+`STOPS` in `data/prepare.py`: 0-20 m pale aqua (184,230,204) to turquoise (86,198,206), 20-50 m to azure (54,158,210), 50-200 m to cobalt (40,118,194), darkening monotonically below 200 m; hillshade vertical scale 8x at 200 m and 12x at 20 m and shallower (was 7x and 10x). The three bands read as three tones in `q10-split10km-dpr2-after.png`; the sea no longer reads as one cyan sheet. Re-rendered: all levels 0-6, and at levels 7-8 every tile with seabed above -4,000 m, a coast, EMODnet coverage or Sentinel-2.
+
+### 3. The Gibraltar seam
+
+Cause: Cesium clamps each imagery tile's texture to its edge and magnifies it, so the border pixel of one tile is shown flat for a pixel and then steps to the border pixel of the next tile; our tiles had pixel centres half a pixel inside the edge, so neighbouring border pixels were two different samples. The step is the normal pixel-to-pixel difference, but it is a hard line at every tile edge. It was only visible at x = -5.625 degrees (a level-5 tile edge, so also an edge at every finer level) because the Sentinel-2 land there is sharp. Evidence: (a) `screens/q10-gibraltar100km-dpr3-before.png` shows it at x = 605-609 px; (b) it persists with terrain flattened (`verticalExaggeration` 0), with the global layer off and with the Gibraltar layer off, so it is not geometry and not one layer; (c) the tile files hold the same colours across the edge as the raw EOX tiles (mean step 11.3 against 8.4 inside the tile) and the overlay layer was not shown at 100 km; (d) a simulation with 3.2x bilinear magnification of the two real tiles gave a maximum step of 10.3 with per-tile clamping and 3.2 with continuous sampling (median 2.5), the same ratio as on screen. Fix: tiles in `prepare_q10.py` are edge-aligned, pixel i at west + i * span / 255, so the border pixels of neighbours are the same point; Sentinel-2 is resampled from the 3 x 3 neighbouring EOX tiles. After: step across the tile edge 3.8 against 3.7/4.6 inside (level 8), column jump at the seam 3.1-3.3 against a row median of 2.6 (before 6.3-9.2 against 5.6). Content moves by at most half a pixel. Levels 7-8 tiles that were not re-rendered (land far from any region, deep sea) keep the old alignment; seams there are not checked.
+
+### 4. The Azores streaks
+
+Cause: the grey parallelograms at about -26.1 to -26.4 E, 38.8 to 39.7 N are the 60 % desaturation that `compose()` applies where GEBCO's type grid says "interpolated" (TID 40-47), inside the original Azores box (east edge -26.0 E). The sounding-track pattern of that flag draws as streaks, and it had no meaning once the heights come from EMODnet. Evidence: the mask from `interp_frac` and the grey in tile 9/437/144 coincide shape for shape (compared as images during the session, the picture was not kept); in the 50 km view the streaks stay when the global layer or the Azores layer is switched off alone and when the sea surface is removed. Fix: the desaturation is multiplied by (1 - EMODnet weight). After: tile 9/437/144 has saturation mean 132.6, standard deviation 5.5, 10th percentile 128; no grey in `q10-azores50km-dpr3-after.png`. It still applies in Challenger and Mariana (GEBCO only). EMODnet's own `interpolation_flag` is not used.
+
+### 5. Sentinel-2 against Blue Marble
+
+`prepare_q10.py luts` fits a per-region, per-channel quantile map from the Sentinel-2 land colours onto Blue Marble's (level-8 land pixels, OSM land only; `raw/eox/lut_<region>.npy`, gitignored) and `compose2()` applies it before the feather. Mean of S2 / Blue Marble over region land (R,G,B), before then after the map:
+
+| Region | S2 mean before | Blue Marble | S2 mean after | Signed bias S2 - BM in the 0.25 degree edge band before / after | Mean abs difference in that band before / after |
+|---|---|---|---|---|---|
+| Adriatic | 50 65 52 | 57 63 29 | 57 63 29 | -4.6 4.5 25.5 / 2.5 2.1 2.3 | 15.8 / 9.7 |
+| Gibraltar | 120 105 78 | 102 89 52 | 102 89 52 | 20.5 16.3 23.8 / 0.3 -0.9 -2.8 | 23.6 / 11.0 |
+| Azores | 57 78 62 | 39 54 17 | 39 54 17 | 28.4 31.9 50.2 / 9.8 10.2 5.0 | 37.0 / 10.6 (161 pixels only) |
+| Mariana | 84 101 86 | 44 58 22 | 44 58 22 | 11.5 30.1 46.8 / -0.8 6.7 -1.2 | 29.7 / 6.9 (19 pixels only) |
+
+The map also lowers the standard deviation of Sentinel-2 where it was higher than Blue Marble's (Gibraltar red 45 to 30), so the 10 m land is calmer than EOX's own rendering. The residual difference is real land-cover difference (July 2004 against the 2016 mosaic). The Azores and Mariana curves rest on a few thousand land pixels. Not checked by eye at the box edge in all four regions.
+
+### 6. EMODnet depth reference
+
+The ERDDAP dataset `bathymetry_dtm_2024` has the variables `elevation`, `value_count`, `cdi_index`, `interpolation_flag`, `elevation_max`, `elevation_min`, `stdev`; `elevation` is "Elevation relative to Lowest Astronomical Tide datum" and no LAT-to-MSL surface is offered. Not corrected; the 16 km feather between EMODnet and GEBCO stays. The difference (metres in tidal seas, centimetres in the Mediterranean) only matters in the 0-10 m steps.
+
+### Close-out code
+
+- **M2.** `cesium/main.js` builds the widget in `build()`. On `webglcontextlost` it keeps the context restorable (preventDefault), stops the render loop and the particle writes; on `webglcontextrestored` (or after 4 s without it) it destroys the widget, builds a new one, restores camera, exaggeration and tier, and calls `water.rerender()` so trails and volume are rebuilt. A render error thrown in the frame that meets the loss is not counted. `harness/check.mjs` (`node check.mjs http://127.0.0.1:5171/ --norec`): `loseContext()` then `restoreContext()` in slice mode (trails) and volume mode both gave `recoveries` +1 by "restored", camera moved 0.00 m, primitives 1 to 1, render errors 0, a frame drawn afterwards. Not tested: a real device context loss, loss during a flight, a context that never comes back (the fallback path for a failed rebuild is coded, not exercised).
+- **M3.** `cesium/fallback.js`, markup `#fallback` in `index.html`, image `cesium/public/fallback.svg`: no WebGL 2, or any exception while booting, shows the image and a line of text. Tested with Chromium `--disable-gpu --disable-3d-apis` and with the manifest request answered 500.
+- **S1.** `shared/tier.js`, three tiers (low / medium / high): resolution cap 1 / 1.5 / 2 x CSS pixel, `maximumScreenSpaceError` 6 / 3 / 2, particle scale 0.4 / 0.7 / 1, ray-march steps 32 / 48 / 72. Start tier from `MAX_TEXTURE_SIZE` (below 16,384 caps at medium, below 4,096 at low), the renderer name when `WEBGL_debug_renderer_info` exists (software renderers start at low), cores, memory and pixel count; a drop of one tier when the median of the last 2 s of drawn frames is above 33 ms (gaps over 500 ms count as idle); the "Q:" button cycles by hand; `?tier=n` pins one. No browser storage (OQ-18), so the choice is not remembered. `tiercheck.mjs`: software GL starts at low; a hand-set high dropped to low with medians of 77 ms; knobs applied. The thresholds (33 ms, the tier rows) are untuned on any real phone. Because the harness machine is software GL, every run without `?tier=` ends at low.
+- **S2.** Preventing descent only: a frame in which the camera went down and ended less than 3 m above `globe.getHeight` is put back at floor + 3 m. Jumps, flights' first frame and the restore reset the check: a first version lifted the camera to 6 m when a coarse tile still said "island" over the Brac channel at load. `?clamp=0` or `__proto.setClamp(false)` turns it off. Not tested with a real pinch or touch inertia.
+- **S3.** `globe.undergroundColor` with `undergroundColorAlphaByDistance` (30 m: 15 %, 3 km: 97 %, colour #06223f), switchable with `?ug=black|tint|off`. In the one view tried (camera 220 m under the Azores seabed looking up, clamp off) the pair `q10-underground-black.png` and `-tint.png` differ only slightly: `tint` is darker and calmer, `black` is Cesium's default. Kept `tint`. With the clamp on the camera cannot get there, so for users this changes nothing yet.
+
+### What is still weak
+
+- Open sea beyond the regions and everywhere outside them is unchanged: at 10 km there the tiles are level 8 at best.
+- The DTM itself has data artefacts: survey-track lines and rectangular patches (visible in the Split sea) are now drawn sharper and smoother, not removed.
+- Small harbours in the OSM polygons show as grey-blue patches (`q10-split10km-dpr2-after.png`, at the quay) where the polygon and the EOX photo disagree.
+- The deep sea next to the regions is only as sharp as GEBCO (463 m); Mariana and Challenger have no level 12.
+- Sentinel-2 detail is calmer after the tone map; some may prefer EOX's contrast.
+- The Gibraltar seam fix is checked by numbers and one screenshot pair; other tile edges were not each checked.
+- Phone, Android, Firefox and Safari: not verified. Frame times here are software GL.
+- `prepare.py` also holds `elev_s`, `compose_tile`, `eox_tile`, `build_s2match` and the stages `s2match`, `q-imagery`, `q-terrain` from a parallel attempt that was stopped; they are not used and are superseded by `prepare_q10.py`. Its `data/raw/s2match.json` is unused.
+
 ## Known limits of the data
 
 - Global layer: mercator z0-6 and geographic levels 0-6 cover the whole
@@ -481,7 +597,8 @@ cd data && uv venv .venv && uv pip install --python .venv/bin/python numpy raste
 # sharper sources (see "Sharper coast, seabed and land"): uv pip install --python .venv/bin/python shapely pyogrio scipy
 .venv/bin/python prepare_osm.py build && .venv/bin/python prepare_emodnet.py fetch && .venv/bin/python prepare_emodnet.py pyramid
 .venv/bin/python prepare_eox.py plan && .venv/bin/python prepare_eox.py fetch
-.venv/bin/python prepare.py upg-terrain && .venv/bin/python prepare.py upg-imagery 0-13 && .venv/bin/python prepare.py upg-landrel && .venv/bin/python prepare.py manifest
+.venv/bin/python prepare.py upg-terrain && .venv/bin/python prepare.py upg-landrel
+# 10 km round (replaces `upg-imagery`): .venv/bin/python prepare_q10.py luts && .venv/bin/python prepare_q10.py render 0-13 --new && .venv/bin/python prepare_q10.py manifest
 cd ../cesium   && npm install && npm run dev -- --host   # http://<lan-ip>:5173
 cd ../data && .venv/bin/python prepare_water.py   # after the copernicusmarine subsets are in raw/cmems
 cd ../maplibre && npm install && npm run dev -- --host
