@@ -4,12 +4,12 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { PATHS, EARTH, WATER_CAMS, WATER_AREAS } from './paths.js';
 import { initWater, hudReal } from './water.js';
 import { initRec } from '../shared/rec.js';
+import { trackHealth } from '../shared/health.js';
 import { WaterLayer, SeaLayer } from './waterlayer.js';
 
 const qs = new URLSearchParams(location.search);
-// The shipped maplibre-gl is patched (patches/maplibre-gl+6.23.1.patch) so the camera may sit below sea level near
-// land. ?stock=1 turns the patch off at run time (the library then behaves as released).
-if (qs.get('stock') === '1') globalThis.__mlStockCamera = true;
+// Stock maplibre-gl: centerClampedToGround off is what lets the camera sit below sea level; a library patch
+// was tried and changed nothing measurable (README, MapLibre section).
 
 maplibregl.setWorkerUrl(workerUrl);
 const manifest = await (await fetch('/tiles/manifest.json')).json();
@@ -61,6 +61,8 @@ const map = new maplibregl.Map({
   },
 });
 map.touchPitch?.enable?.();
+const health = trackHealth(map.getCanvas());
+map.on('error', (e) => health.onError(e.error?.message));
 window.__map = map;
 
 // MapLibre v6 exposes no camera-position readout, so altitude is derived from the
@@ -141,7 +143,7 @@ function state() {
     engine: 'maplibre', ...s, floor: floorAt ?? null, tilesLoaded: map.loaded() && map.areTilesLoaded(), exaggeration: k, flying,
     // real metres (A3): the scene metres above, divided by the exaggeration where it was applied
     altReal: hudReal(s.alt, floorAt, k).alt, floorReal: hudReal(s.alt, floorAt, k).floor,
-    centerFloor: map.queryTerrainElevation(map.getCenter()) ?? null, ...stats(), landFade: fadeNow,
+    centerFloor: map.queryTerrainElevation(map.getCenter()) ?? null, ...stats(), landFade: fadeNow, contextLost: health.contextLost, renderErrors: health.errors,
     heapMB: performance.memory ? performance.memory.usedJSHeapSize / 1e6 : null,
   };
 }
@@ -171,7 +173,7 @@ setInterval(() => {
   const n = performance.now(); fps = frames / ((n - last) / 1000); frames = 0; last = n;
   const s = state();
   const heap = s.heapMB == null ? 'heap n/a (Chrome only)' : `heap ${s.heapMB.toFixed(0)} MB`;
-  hud.textContent = `${heap}   alt ${fmtM(s.altReal)} m   floor ${fmtM(s.floorReal)} m   x${k}   ${fps.toFixed(0)} fps`;
+  hud.textContent = `${heap}   alt ${fmtM(s.altReal)} m   floor ${fmtM(s.floorReal)} m   x${k}   ${fps.toFixed(0)} fps   ${health.text()}`;
 }, 500);
 window.__proto = { look: (wp) => { map.stop(); map.jumpTo(opts(wp)); }, water, WATER_AREAS, wl, sea, jump, fly, exaggeration, state, map, resetStats };
 document.querySelector('[data-x="1"]').classList.add('on');
