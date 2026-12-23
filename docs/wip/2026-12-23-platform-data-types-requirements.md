@@ -69,11 +69,11 @@ first data type) or **later**.
 | # | Friction | Where |
 |---|----------|-------|
 | F1 | Extension tables are `Extension.database` (`DbModule`, ADR-172), not `corpus_migrations`; Bathys's docs had it wrong (fixed) | `extensions.py:153`, `extensions.py:236` |
-| F2 | The entry point must name the `Extension` object (`module:EXTENSION`); ADR-168 §3 says it names a module | `extensions.py:305` |
+| F2 | The entry point must name the `Extension` object (`module:EXTENSION`); ADR-168 §3 says it names a module | `extensions.py:305`  Fixed in ADR-168's text (platform `05cfcae29`, batch-4) |
 | F3 | No evidence or dataset registry; the extension keeps its own `ocean_evidence` table | (absence) |
 | F4 | The cron scheduler starts only with `--enable-jobs-api`, which mounts the privileged `/api/jobs` routes; a public deployment forces it off, so a scheduled extension job cannot run in the public app-only process | `server/app.py:929`, `server/app.py:844` |
 | F5 | A job runner receives only `(name, corpus_root, app)`: no run record, retry or status | `extensions.py:71` |
-| F6 | Schema placement applies only to SQLAlchemy Core tables (`schema_translate_map`); raw `text()` SQL is not translated | `db/engines.py:84` |
+| F6 | Schema placement applies only to SQLAlchemy Core tables (`schema_translate_map`); raw `text()` SQL is not translated | `db/engines.py:84`  Now a documented contract, ADR-172 decision 4 (platform `05cfcae29`) |
 | F7 | Install: `create_app` needs `python-multipart`; a `git+file://` install failed ("could not fetch ... from promisor remote") | install, not a seam |
 
 Prototype 02 passed despite these: one OISST day fetched by an extension job,
@@ -115,3 +115,8 @@ first"), shaped to move onto the RFC's mechanism without changing ids.
    and stored, returned as an artefact (R5) with its checksum. The
    transport owns fetching, retries and checksums, as the OISST job did in
    prototype 02. The platform does not fetch URLs for data types.
+
+## 8. Status
+
+- 2026-12-23: the platform maintainers scheduled the RFC inside batch 4; the
+  draft comes to Bathys for review.
