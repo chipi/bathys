@@ -44,3 +44,4 @@ so a new note is checked for private internals, paths and production
 numbers before it is committed (BA-04 §10.3).
 
 - [Rights check, 2026-12-23](2026-12-23-rights-check.md): the terms of every source marked "to verify", with quotes, verdicts and the list flagged for the owner.
+- [RFC-141 review, 2026-12-23](2026-12-23-rfc-141-review.md): Bathys's review of the platform RFC on non-text content types; accept with changes, 14 change requests.

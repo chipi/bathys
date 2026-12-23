@@ -28,7 +28,7 @@ a type's own fields in its own module table keyed by the item.
 
 | Type | One item is | Volume |
 |---|---|---|
-| Observation series | one dataset × variable × place × day, e.g. NOAA OISST anomaly for a 5° cell on 2026-12-20 | ~2,000 cells a day per variable (prototype 02 measured 2,028); ~657,000 rows a year per variable |
+| Observation series | one dataset × variable × day (file grain, owner 2026-12-23), e.g. NOAA OISST anomaly on 2026-12-20; the cell values are rows in the type's own table | 365 items a year per variable; 2,028 cell rows a day (measured in prototype 02), about 740,000 value rows a year per variable |
 | Place | a 5° grid cell, an IHO sea area, a site (trench, vent, reef), with geometry | thousands, slow-changing |
 | Event | a marine heatwave or bleaching alert over a place and a period, detected by Bathys or confirmed by an authority | tens to hundreds a year |
 | Artefact | a raw provider file (NetCDF, GeoTIFF) or a rendered tile | thousands a day |
@@ -94,8 +94,10 @@ first"), shaped to move onto the RFC's mechanism without changing ids.
    linked entity, created with it, so mention resolution and graph
    queries work unchanged. The RFC may choose a different shape if it
    gives both.
-2. **Natural key for supersession (R6).** Observation: (provider,
-   dataset id, variable, place id, period start, period length). Product
+2. **Natural key for supersession (R6).** Observation item: (provider,
+   dataset id, variable, period start, period length); its cell values are
+   keyed by place id inside the type's table (file grain, owner
+   2026-12-23). Product
    state (preliminary to final) and a provider reprocessing (a new
    dataset version) both supersede within the same key; the dataset
    version and product state live on the evidence, not in the key. Place:
@@ -125,3 +127,7 @@ first"), shaped to move onto the RFC's mechanism without changing ids.
   licence per dataset for display and credit, not for export. The
   earlier wording, an open-data export that refuses a dataset whose
   redistribution is no, is dropped.
+- 2026-12-23: Bathys reviewed the platform's RFC-141: accept with changes
+  (`docs/research/2026-12-23-rfc-141-review.md`). The observation item is
+  now one per dataset × variable × day, with cell values as rows in the
+  type's table (owner).
