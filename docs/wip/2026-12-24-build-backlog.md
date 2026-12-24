@@ -155,8 +155,24 @@ prototype work adds these facts and questions:
 - **Translation** happens at build time with the glossary as fixed terms (§8).
 - **Deployment** configuration lives outside this repository. The documents say only where the boundary is.
 
+## 12. The build plan starts with the architecture
+
+When the mockup closes, the build plan opens with these, in this order (owner, 2026-12-24), before any slice is
+planned:
+
+1. **What goes into the platform and what stays outside it**: which of TA's components (the platform, the `ocean`
+   extension, the web app, the globe engine, the raw store, rendered assets) owns each capability the mockup shows.
+2. **The data layer**: sources, ingestion and scheduled jobs, the raw store, tiles, records, provenance (RFC-007), and
+   the curated-not-bulk rule.
+3. **Modularity and extension**: how a new source, layer, Atlas kind or place of interest is added without changing
+   the core.
+4. **The tools to build**: the tile pipeline, provenance and the link checker, the tour pipeline, the review and
+   screenshot checks.
+5. **Then the plan**: slices in order, each with its gate.
+
 ## Changelog
 
+- 2026-12-24: §12, the build plan starts with the architecture (owner).
 - 2026-12-24: The owner decided that large sources are curated, not loaded whole; NOAA's ocean facts and lessons are taken whole.
 - 2026-12-24: The owner decided two items: non-commercial records are shown; offshore reefs get Sentinel-2.
 - 2026-12-24: Added §10, the final review, and §11, architecture, platform integration and deployment.
