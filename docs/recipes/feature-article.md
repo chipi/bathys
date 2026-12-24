@@ -11,10 +11,11 @@ article matches the six that exist and every fact in it has a source.
 |---|---|---|
 | 1. Research | A note with facts, months, places, datasets, photos, corrections | `docs/research/` |
 | 2. Place record | Facts, route, phases, notes, sources | `web/mockup/places-data.js` |
-| 3. Photos | Files and one credit record each | `web/mockup/img/places/`, `credits.json` |
+| 3. Photos | The owner's photos first, then house graphics; one credit record each | `web/mockup/img/places/`, `credits.json` |
 | 4. Map | A regional render and the projected route points | `web/mockup/data/route-maps.json` |
 | 5. Drawing | One sketch brief, then the graphic | `web/mockup/feature.js`, later the house graphics |
-| 6. Text | Kicker, title, dek, body blocks | `web/mockup/articles-data.js` |
+| 6. Text | Kicker, title, dek, about 2,000 words of body blocks | `web/mockup/articles-data.js` |
+| 6a. Scientific review | A marked-up review, every mark resolved | with the research note |
 | 7. Checks | Provenance, links, screenshots | `scripts/mockup_provenance.py`, `make mockup-shots` |
 
 ## Steps
@@ -51,9 +52,14 @@ A subject that does not migrate is not called a migration. The Southern Resident
 
 ### 3. Photos
 
-Read the author and the licence from the source's own record, not from a search result. Save one credit record per
-file: title, author, licence, source page. Then look at every photo. A caption baked into the image is cropped off,
-and a duplicate scene is dropped. A label on an annotated photo says only what the photo's own description supports.
+Ask the owner first: "Do you have good photos of this subject?" The owner's own photographs come before any other
+picture, and the article waits for the answer. Where the owner has none, fill with house graphics (the house graphics
+recipe), and only then with openly licensed photos.
+
+For a photo that is not the owner's, read the author and the licence from the source's own record, not from a search
+result. Save one credit record per file: title, author, licence, source page. Then look at every photo. A caption
+baked into the image is cropped off, and a duplicate scene is dropped. If a picture and its description disagree,
+reject it. A label on an annotated photo says only what the photo's own description supports.
 
 ### 4. The map
 
@@ -70,12 +76,24 @@ the finished picture.
 ### 6. The text
 
 - Kicker: kind and region. Title: three or four words. Dek: one sentence that carries the whole story.
-- Open on a scene, then say plainly what the subject is, then the map.
-- 450 to 600 words in six to eight paragraphs, two or three section heads, at most one quotation, taken word for
-  word from a source and attributed.
+- Open on a scene, then say plainly what the subject is.
+- About 2,000 words (1,800 to 2,400), in five to seven sections. The research note has to be deep enough to carry
+  that length; if it is not, research more before writing, and do not pad.
+- No two pictures in the text column sit next to each other: at least three paragraphs, about 300 words, between
+  them. Count the figures first, then write to fill the spaces between them.
+- At most two quotations, each taken word for word from a source and attributed.
 - Use only facts from the research note. Where sources disagree, say so; do not pick one.
 - Say what is not known. An inferred leg is called inferred in the text and on the map.
-- The byline says the text is drafted with AI from cited sources and reviewed (ADR-002).
+- The page's one intro line is "Bathys Atlas · <subject>". That the text is drafted with AI is said in the sources
+  block at the foot of the page (ADR-002).
+
+### 6a. Scientific review
+
+A reviewer who did not write the text reads it against the research note and the sources, sentence by sentence, and
+marks each claim supported, unsupported, overstated or wrong, with the source line that settles it. The reviewer also
+checks numbers and units, that single-source facts are not stated as settled, and that every picture and label shows
+what the text says it shows. The article is not finished until every mark other than "supported" is resolved, by a
+source or by a cut. The review is kept with the research note.
 
 ### 7. Wire it in
 
