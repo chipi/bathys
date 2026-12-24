@@ -196,7 +196,7 @@ the rule in `AGENTS.md`; each is then "verified against prototype".
 | Kind | Documents | State |
 |---|---|---|
 | PRD | PRD-001 Globe, 002 Pulse, 003 Stories, 004 Atlas, 005 Science, 006 Lab, 007 Sources and credits | None written |
-| UXS | UXS-001 feature article (written); the catalogue card and panel; Globe with its side panel; Pulse; Stories and the tour player; Science; Lab; Data, Credits, Colophon and Library; the shell, top bar and search | One of nine written |
+| UXS | UXS-001 feature article (written); UXS-002 the catalogue card and panel (written); Globe with its side panel; Pulse; Stories and the tour player; Science; Lab; Data, Credits, Colophon and Library; the shell, top bar and search | Two of nine written |
 | RFC | RFC-001 jobs and run record; 002 the pages' API; 003 uncertainty; 004 content model, with the static and dynamic split of §3; 006 MCP (deferred); 007 to 010 (drafts to finish); new: tiles, their format and where they are served; search over imported content; translation at build time | Four drafted, the rest not started |
 | ADR | What is already decided and not yet written down: static pages built from authored files with an import into extension tables; curated content written in the web repository; extension tables first; one card-and-panel pattern for the Atlas; the picture-selection rule; the house illustration styles; the article length and its scientific review; the accent and tokens | Two written (ADR-001, ADR-002) |
 
