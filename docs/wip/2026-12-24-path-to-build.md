@@ -324,9 +324,9 @@ and lives outside this repository.
 | 1. Which player | The sister product's repository called player: "really API and a lot of things as we would build here". It is the model for the back end and brings the toolchain Bathys needs anyway: make targets, GitHub CI and more |
 | 2. Search in V1 | Platform search from the start, "since we have it already". Two independent readings of the platform (§3.4) find that its search indexes only its two existing content types, so this needs a platform change, or the player's way of doing it; to be confirmed by a run |
 | 3. The import mechanism | Both: extension tables and platform content types, each where it fits. By the same readings, extension tables work today and a new content type needs a platform change |
-| 4. Species in V1 | To be defined together; options and a recommendation are owed |
-| 5. Facts marked "to verify" | Explanation asked for; open |
-| 6. The letter to EOX | Not now. The owner asked what the problem is; §7.1 says what is and is not open |
+| 4. Species in V1 | Curated cards only: a card for each species that an article, place or story names, written and reviewed by the recipe. No on-demand long tail and no bulk cards in V1 |
+| 5. Facts marked "to verify" | Refused: an entry goes live in V1 only when every fact in it has a source. The entries flagged in the mock-up get a verification pass before they carry over |
+| 6. The letter to EOX | Not now; the licence allows the use, and the note is a courtesy that can go with the other letters |
 | 7. No accounts: the edge forwards only the `ocean` routes | Correct |
 
 How the work runs (owner, 2026-12-24):
@@ -376,6 +376,8 @@ written. What it found, and where this version answers it:
   document set added as tracks 6 and 7 with §4.1; the tiles analysed in §7.1.
 - 2026-12-24: the owner's answers to the questions of §7.2 and the way of
   working recorded.
+- 2026-12-24: the owner's answers on species (curated only), unverified
+  facts (refused in V1) and the EOX letter (not now) recorded in §7.2.
 - 2026-12-24: a sister project's reading of the platform added to §3.4, with
   what it means for search and for content types.
 - 2026-12-24: the owner chose option B for the tiles, with a delivery network
