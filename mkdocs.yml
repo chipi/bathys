@@ -44,6 +44,7 @@ nav:
       - recipes/index.md
       - "Feature article": recipes/feature-article.md
       - "House graphics": recipes/house-graphics.md
+      - "Catalogue entry": recipes/catalogue-entry.md
   - Prototypes: prototypes.md
   - Work in progress:
       - wip/index.md
