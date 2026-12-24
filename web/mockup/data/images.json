@@ -1,0 +1,443 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-24T10:45:29+00:00",
+ "generator": "scripts/mockup_provenance.py",
+ "entries": [
+  {
+   "id": "asset-okeanos-explorer",
+   "path": "img/assets/okeanos-explorer.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:NOAAS Okeanos Explorer (R 337) departs San Juan Puerto Rico 9 April 2015.png",
+   "author": "NOAA Office of Ocean Exploration and Research, Exploring Puerto Rico’s Seamounts, Trenches, and Troughs / https://oceanexplorer.noaa.gov/okeanos/explorations/ex1502/logs/apr10/media/ex.html",
+   "source_url": "https://commons.wikimedia.org/wiki/File:NOAAS_Okeanos_Explorer_(R_337)_departs_San_Juan_Puerto_Rico_9_April_2015.png",
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-nautilus",
+   "path": "img/assets/nautilus.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:NautilusP1160574.jpg",
+   "author": "Edibobb / Own work",
+   "source_url": "https://commons.wikimedia.org/wiki/File:NautilusP1160574.jpg",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-falkor-too",
+   "path": "img/assets/falkor-too.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Falkor (too) vessel.jpg",
+   "author": "Embajada de EEUU en Argentina / https://www.flickr.com/photos/embajadaeeuubuenosaires/54813943060/",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Falkor_(too)_vessel.jpg",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-oceanxplorer",
+   "path": "img/assets/oceanxplorer.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Oceanxplorer1 (ship, 2010) IMO 9533373, Port of Rotterdam.JPG",
+   "author": "Alf van Beem / Own work",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Oceanxplorer1_(ship,_2010)_IMO_9533373,_Port_of_Rotterdam.JPG",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-joides-resolution",
+   "path": "img/assets/joides-resolution.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:JOIDES Resolution, Fremantle, 2015 (01).JPG",
+   "author": "Bahnfrend / Own work",
+   "source_url": "https://commons.wikimedia.org/wiki/File:JOIDES_Resolution,_Fremantle,_2015_(01).JPG",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-chikyu",
+   "path": "img/assets/chikyu.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Chikyu (ship, 2002) 20120929.jpg",
+   "author": "Batholith / Own work",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Chikyu_(ship,_2002)_20120929.jpg",
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-atlantis",
+   "path": "img/assets/atlantis.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Research Vessel Atlantis.jpg",
+   "author": "Nsandel at English Wikipedia / Self-photographed",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Research_Vessel_Atlantis.jpg",
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-hms-challenger",
+   "path": "img/assets/hms-challenger.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:HMS Challenger (1858).jpg",
+   "author": "Unidentified engraver / The Report of the Scientific Results of the Exploring Voyage of HMS Challenger during the years 1873–1876",
+   "source_url": "https://commons.wikimedia.org/wiki/File:HMS_Challenger_(1858).jpg",
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-trieste",
+   "path": "img/assets/trieste.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Bathyscaphe Trieste.jpg",
+   "author": "Unknown authorUnknown author / Retrieved from NH 96801 U.S. Navy Bathyscaphe Trieste (1958-1963), Art collection, U.S. Naval History and Heritage Command website. Released by the U.S. Navy El",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Bathyscaphe_Trieste.jpg",
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-deepsea-challenger",
+   "path": "img/assets/deepsea-challenger.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Deepsea Challenger - Cité de la Mer-7935.jpg",
+   "author": "Raimond Spekking / Own work",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Deepsea_Challenger_-_Cit%C3%A9_de_la_Mer-7935.jpg",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-alvin",
+   "path": "img/assets/alvin.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Expl1874 - Flickr - NOAA Photo Library.jpg",
+   "author": "Gavin Eppard, WHOI. Credit: Expedition to the Deep Slope/NOAA/OER. / NOAA Photo Library: expl1874",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Expl1874_-_Flickr_-_NOAA_Photo_Library.jpg",
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-nautile",
+   "path": "img/assets/nautile.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Nautile - Contrôle du sous-marin en semi-immersion (Ifremer 00378-48947 - 1469).jpg",
+   "author": "Olivier Dugornay / Ifremer",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Nautile_-_Contr%C3%B4le_du_sous-marin_en_semi-immersion_(Ifremer_00378-48947_-_1469).jpg",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-shinkai-6500",
+   "path": "img/assets/shinkai-6500.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Shinkai 6500 in maintenance.jpg",
+   "author": "PhantomII.Rider / Own work",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Shinkai_6500_in_maintenance.jpg",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-jason",
+   "path": "img/assets/jason.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:ROV Jason launch (OOI 230).jpg",
+   "author": "Ocean Observatories Initiative / ROV Jason launch",
+   "source_url": "https://commons.wikimedia.org/wiki/File:ROV_Jason_launch_(OOI_230).jpg",
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-argo-float",
+   "path": "img/assets/argo-float.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Argo float Aranda.jpg",
+   "author": "Antti Leppänen / Own work",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Argo_float_Aranda.jpg",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-aquarius",
+   "path": "img/assets/aquarius.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Aquarius external.jpg",
+   "author": "NASA / http://spaceflight.nasa.gov/gallery/images/behindthescenes/training/html/jsc2006e40961.html",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Aquarius_external.jpg",
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "owner-p01",
+   "path": "img/p01.jpg",
+   "source": "owner",
+   "source_type": "owner",
+   "title": "p01.jpg",
+   "author": "Marko Dragoljevic",
+   "source_url": "https://markodragoljevic.com",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": [
+    "resized for the web"
+   ],
+   "used_on": [
+    {
+     "page": "stories.html",
+     "title": "Where the hammerheads gather"
+    }
+   ]
+  },
+  {
+   "id": "owner-p02",
+   "path": "img/p02.jpg",
+   "source": "owner",
+   "source_type": "owner",
+   "title": "p02.jpg",
+   "author": "Marko Dragoljevic",
+   "source_url": "https://markodragoljevic.com",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": [
+    "resized for the web"
+   ],
+   "used_on": [
+    {
+     "page": "species.html",
+     "title": "Scalloped hammerhead"
+    }
+   ]
+  },
+  {
+   "id": "owner-p03",
+   "path": "img/p03.jpg",
+   "source": "owner",
+   "source_type": "owner",
+   "title": "p03.jpg",
+   "author": "Marko Dragoljevic",
+   "source_url": "https://markodragoljevic.com",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": [
+    "resized for the web"
+   ],
+   "used_on": [
+    {
+     "page": "science.html",
+     "title": "Science"
+    }
+   ]
+  },
+  {
+   "id": "owner-p11",
+   "path": "img/p11.jpg",
+   "source": "owner",
+   "source_type": "owner",
+   "title": "p11.jpg",
+   "author": "Marko Dragoljevic",
+   "source_url": "https://markodragoljevic.com",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": [
+    "resized for the web"
+   ],
+   "used_on": [
+    {
+     "page": "science.html",
+     "title": "Science"
+    }
+   ]
+  },
+  {
+   "id": "owner-13",
+   "path": "img/site/wrecks/13.jpg",
+   "source": "owner",
+   "source_type": "owner",
+   "title": "13.jpg",
+   "author": "Marko Dragoljevic",
+   "source_url": "https://markodragoljevic.com",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": [
+    "resized for the web"
+   ],
+   "used_on": [
+    {
+     "page": "science.html",
+     "title": "Science"
+    }
+   ]
+  }
+ ]
+}

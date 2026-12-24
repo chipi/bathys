@@ -1,0 +1,105 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-24T10:45:29+00:00",
+ "generator": "scripts/mockup_provenance.py",
+ "entries": [
+  {
+   "id": "owner",
+   "name": "Marko Dragoljevic",
+   "kind": "photographer",
+   "url": "https://markodragoljevic.com",
+   "licence": "CC BY 4.0, credit by name, no watermark (BA-06 §4.1)"
+  },
+  {
+   "id": "commons",
+   "name": "Wikimedia Commons",
+   "kind": "archive",
+   "url": "https://commons.wikimedia.org",
+   "licence": "Per file: public domain, CC0, CC BY or CC BY-SA, read from the Commons API"
+  },
+  {
+   "id": "noaa",
+   "name": "NOAA",
+   "kind": "agency",
+   "url": "https://www.noaa.gov",
+   "licence": "US government works are public domain unless noted"
+  },
+  {
+   "id": "oet",
+   "name": "Ocean Exploration Trust",
+   "kind": "operator",
+   "url": "https://nautiluslive.org",
+   "licence": "All rights reserved: linked, not copied"
+  },
+  {
+   "id": "soi",
+   "name": "Schmidt Ocean Institute",
+   "kind": "operator",
+   "url": "https://schmidtocean.org",
+   "licence": "Footage CC BY-NC-SA 4.0 after an intake form: linked"
+  },
+  {
+   "id": "oceanx",
+   "name": "OceanX",
+   "kind": "operator",
+   "url": "https://oceanx.org",
+   "licence": "Personal non-commercial viewing only: linked, not copied"
+  },
+  {
+   "id": "markodragoljevic",
+   "name": "markodragoljevic.com",
+   "kind": "photographer",
+   "url": "https://markodragoljevic.com",
+   "licence": "The owner's site"
+  },
+  {
+   "id": "whoi",
+   "name": "Woods Hole Oceanographic Institution",
+   "kind": "operator",
+   "url": "https://www.whoi.edu",
+   "licence": "Linked, not copied"
+  },
+  {
+   "id": "jamstec",
+   "name": "JAMSTEC",
+   "kind": "operator",
+   "url": "https://www.jamstec.go.jp/e/",
+   "licence": "Linked, not copied"
+  },
+  {
+   "id": "ifremer",
+   "name": "Ifremer",
+   "kind": "operator",
+   "url": "https://www.ifremer.fr/en",
+   "licence": "Linked, not copied"
+  },
+  {
+   "id": "iodp",
+   "name": "International Ocean Discovery Program",
+   "kind": "operator",
+   "url": "https://www.iodp.org",
+   "licence": "Linked, not copied"
+  },
+  {
+   "id": "argo",
+   "name": "Argo",
+   "kind": "programme",
+   "url": "https://argo.ucsd.edu",
+   "licence": "Argo data are free; acknowledgement requested"
+  },
+  {
+   "id": "fiu",
+   "name": "Florida International University",
+   "kind": "operator",
+   "url": "https://aquarius.fiu.edu",
+   "licence": "Linked, not copied"
+  },
+  {
+   "id": "other",
+   "name": "Other",
+   "kind": "unclassified",
+   "url": "",
+   "licence": "To classify"
+  }
+ ]
+}

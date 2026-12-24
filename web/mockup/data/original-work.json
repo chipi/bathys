@@ -1,0 +1,301 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-24T10:45:29+00:00",
+ "generator": "scripts/mockup_provenance.py",
+ "entries": [
+  {
+   "section": "Renders",
+   "item": "The globe",
+   "what": "The Earth seen from space, ocean first",
+   "made": "Our render in prototype 01 (CesiumJS): GEBCO 2026, NASA Blue Marble, Sentinel-2 cloudless by EOX, © OpenStreetMap contributors",
+   "used_on": [
+    {
+     "page": "explore.html",
+     "title": "Globe"
+    },
+    {
+     "page": "index.html",
+     "title": "Home"
+    },
+    {
+     "page": "place.html",
+     "title": "Lucky Strike"
+    },
+    {
+     "page": "pulse.html",
+     "title": "Pulse"
+    },
+    {
+     "page": "species.html",
+     "title": "Scalloped hammerhead"
+    }
+   ]
+  },
+  {
+   "section": "Renders",
+   "item": "Zoomed views of the Azores",
+   "what": "The islands and the seafloor from 700 km and 30 km",
+   "made": "Our renders: EMODnet DTM 2024, GEBCO 2026, Sentinel-2",
+   "used_on": [
+    {
+     "page": "science.html",
+     "title": "Science"
+    },
+    {
+     "page": "science.html",
+     "title": "Science"
+    }
+   ]
+  },
+  {
+   "section": "Renders",
+   "item": "Temperature at 454 m",
+   "what": "A slice of the ocean model over the Azores",
+   "made": "Our render: Copernicus Marine model, 20 Dec 2026",
+   "used_on": [
+    {
+     "page": "science.html",
+     "title": "Science"
+    }
+   ]
+  },
+  {
+   "section": "Renders",
+   "item": "Map uses pictures",
+   "what": "Fourteen views of seafloor and water with callouts",
+   "made": "Our renders and profiles (harness/usecases.cjs, data/sections.py); data credited on each picture",
+   "used_on": []
+  },
+  {
+   "section": "Profiles and charts",
+   "item": "The water column",
+   "what": "Temperature from the surface to the seabed under the viewer",
+   "made": "Our drawing from the Copernicus Marine model and GEBCO (data/water_column.py)",
+   "used_on": [
+    {
+     "page": "explore.html",
+     "title": "Globe"
+    }
+   ]
+  },
+  {
+   "section": "Profiles and charts",
+   "item": "Argo float against the model",
+   "what": "One float's profile beside the model's",
+   "made": "Our chart from Argo data (free, acknowledged) and Copernicus Marine (data/argo_vs_model.py)",
+   "used_on": []
+  },
+  {
+   "section": "Diagrams",
+   "item": "Science diagrams",
+   "what": "Argo's ten-day cycle, the bleaching scale, the depth zones",
+   "made": "Drawn for Bathys in SVG",
+   "used_on": [
+    {
+     "page": "index.html",
+     "title": "Home"
+    }
+   ]
+  },
+  {
+   "section": "Diagrams",
+   "item": "A research cruise in a block of ocean",
+   "what": "Ship track, multibeam swath, ROV on its cable",
+   "made": "Drawn for Bathys in SVG, after magazine block cutaways; not to scale",
+   "used_on": []
+  },
+  {
+   "section": "Diagrams",
+   "item": "Depth ladder and timelines",
+   "what": "Assets at their depth, missions through time",
+   "made": "Drawn by the pages from their own data",
+   "used_on": [
+    {
+     "page": "atlas.html",
+     "title": "Atlas"
+    },
+    {
+     "page": "index.html",
+     "title": "Home"
+    },
+    {
+     "page": "missions.html",
+     "title": "Missions"
+    },
+    {
+     "page": "organizations.html",
+     "title": "Organizations"
+    },
+    {
+     "page": "place.html",
+     "title": "Lucky Strike"
+    },
+    {
+     "page": "science.html",
+     "title": "Science"
+    },
+    {
+     "page": "ships.html",
+     "title": "Research ships"
+    },
+    {
+     "page": "atlas.html",
+     "title": "Atlas"
+    },
+    {
+     "page": "missions.html",
+     "title": "Missions"
+    },
+    {
+     "page": "organizations.html",
+     "title": "Organizations"
+    },
+    {
+     "page": "science.html",
+     "title": "Science"
+    },
+    {
+     "page": "ships.html",
+     "title": "Research ships"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Stand-in pictures",
+   "what": "The early globe, seafloor, cutaway and ship pictures",
+   "made": "Generated with an image model for the mockup, marked as stand-ins on the page; the tool was not recorded",
+   "used_on": [
+    {
+     "page": "science.html",
+     "title": "Science"
+    }
+   ]
+  },
+  {
+   "section": "Writing",
+   "item": "The pages' text",
+   "what": "Headings, Science articles, catalogue entries, captions",
+   "made": "Drafted with a language model (Claude) and reviewed by the owner (ADR-002); facts cite their sources, unverified ones say so",
+   "used_on": [
+    {
+     "page": "atlas.html",
+     "title": "Atlas"
+    },
+    {
+     "page": "event.html",
+     "title": "Marine heatwave, Sargasso Sea"
+    },
+    {
+     "page": "explore.html",
+     "title": "Globe"
+    },
+    {
+     "page": "index.html",
+     "title": "Home"
+    },
+    {
+     "page": "lab.html",
+     "title": "Lab"
+    },
+    {
+     "page": "missions.html",
+     "title": "Missions"
+    },
+    {
+     "page": "organizations.html",
+     "title": "Organizations"
+    },
+    {
+     "page": "place.html",
+     "title": "Lucky Strike"
+    },
+    {
+     "page": "pulse.html",
+     "title": "Pulse"
+    },
+    {
+     "page": "science.html",
+     "title": "Science"
+    },
+    {
+     "page": "ships.html",
+     "title": "Research ships"
+    },
+    {
+     "page": "sources.html",
+     "title": "Sources and credits"
+    },
+    {
+     "page": "species.html",
+     "title": "Scalloped hammerhead"
+    },
+    {
+     "page": "stories-index.html",
+     "title": "Stories"
+    },
+    {
+     "page": "stories.html",
+     "title": "Where the hammerheads gather"
+    },
+    {
+     "page": "uses.html",
+     "title": "Map uses"
+    },
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "section": "Fonts",
+   "item": "Figtree",
+   "what": "Typeface",
+   "made": "SIL Open Font License 1.1; self-hosted (fonts/figtree-var.woff2)",
+   "used_on": []
+  },
+  {
+   "section": "Fonts",
+   "item": "JetBrains Mono",
+   "what": "Typeface",
+   "made": "SIL Open Font License 1.1; self-hosted (fonts/jbmono-var.woff2)",
+   "used_on": []
+  },
+  {
+   "section": "Fonts",
+   "item": "Bodoni Moda",
+   "what": "Typeface",
+   "made": "SIL Open Font License 1.1; self-hosted (fonts/bodoni-italic-var.woff2)",
+   "used_on": []
+  },
+  {
+   "section": "Fonts",
+   "item": "Source Serif 4",
+   "what": "Typeface",
+   "made": "SIL Open Font License 1.1; self-hosted (fonts/sourceserif-var.woff2)",
+   "used_on": []
+  },
+  {
+   "section": "Fonts",
+   "item": "Nunito",
+   "what": "Typeface",
+   "made": "SIL Open Font License 1.1; self-hosted (fonts/nunito-var.woff2)",
+   "used_on": []
+  },
+  {
+   "section": "Code",
+   "item": "The mockup",
+   "what": "HTML, CSS and JavaScript, no libraries",
+   "made": "MIT licence",
+   "used_on": []
+  },
+  {
+   "section": "Code",
+   "item": "Prototype 01",
+   "what": "The 3D globe and seafloor explorer",
+   "made": "MIT licence; uses CesiumJS (Apache 2.0)",
+   "used_on": []
+  }
+ ]
+}

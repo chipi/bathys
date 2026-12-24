@@ -1,0 +1,320 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-24T10:45:29+00:00",
+ "generator": "scripts/mockup_provenance.py",
+ "entries": [
+  {
+   "url": "https://argo.ucsd.edu/",
+   "label": "Argo",
+   "host": "argo.ucsd.edu",
+   "source": "argo",
+   "kind": "programme",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=argo-float",
+     "title": "Research assets: argo-float"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.euro-argo.eu/",
+   "label": "Euro-Argo",
+   "host": "www.euro-argo.eu",
+   "source": "argo",
+   "kind": "programme",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=argo-float",
+     "title": "Research assets: argo-float"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://aquarius.fiu.edu/",
+   "label": "Aquarius Reef Base, FIU",
+   "host": "aquarius.fiu.edu",
+   "source": "fiu",
+   "kind": "operator",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=aquarius",
+     "title": "Research assets: aquarius"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.ifremer.fr/en",
+   "label": "Ifremer",
+   "host": "www.ifremer.fr",
+   "source": "ifremer",
+   "kind": "operator",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=nautile",
+     "title": "Research assets: nautile"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.iodp.org/",
+   "label": "IODP",
+   "host": "www.iodp.org",
+   "source": "iodp",
+   "kind": "operator",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=joides-resolution",
+     "title": "Research assets: joides-resolution"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.jamstec.go.jp/e/",
+   "label": "JAMSTEC",
+   "host": "www.jamstec.go.jp",
+   "source": "jamstec",
+   "kind": "operator",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=chikyu",
+     "title": "Research assets: chikyu"
+    },
+    {
+     "page": "vessels.html?id=shinkai-6500",
+     "title": "Research assets: shinkai-6500"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://markodragoljevic.com",
+   "label": "markodragoljevic.com",
+   "host": "markodragoljevic.com",
+   "source": "markodragoljevic",
+   "kind": "photographer",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "science.html",
+     "title": "Science"
+    },
+    {
+     "page": "species.html",
+     "title": "Scalloped hammerhead"
+    },
+    {
+     "page": "stories.html",
+     "title": "Where the hammerheads gather"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://oceanexplorer.noaa.gov/livestreams/",
+   "label": "Live dives",
+   "host": "oceanexplorer.noaa.gov",
+   "source": "noaa",
+   "kind": "operator",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=okeanos-explorer",
+     "title": "Research assets: okeanos-explorer"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://oceanexplorer.noaa.gov/okeanos/about/",
+   "label": "NOAA Ocean Exploration: Okeanos Explorer",
+   "host": "oceanexplorer.noaa.gov",
+   "source": "noaa",
+   "kind": "operator",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=okeanos-explorer",
+     "title": "Research assets: okeanos-explorer"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.omao.noaa.gov/mo/ships/okeanos-explorer",
+   "label": "NOAA fleet page",
+   "host": "www.omao.noaa.gov",
+   "source": "noaa",
+   "kind": "agency",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=okeanos-explorer",
+     "title": "Research assets: okeanos-explorer"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://oceanx.org/missions",
+   "label": "Missions",
+   "host": "oceanx.org",
+   "source": "oceanx",
+   "kind": "operator",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=oceanxplorer",
+     "title": "Research assets: oceanxplorer"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://oceanx.org/oceanxplorer",
+   "label": "OceanX: OceanXplorer",
+   "host": "oceanx.org",
+   "source": "oceanx",
+   "kind": "operator",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=oceanxplorer",
+     "title": "Research assets: oceanxplorer"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://nautiluslive.org/expedition-index",
+   "label": "Expedition index",
+   "host": "nautiluslive.org",
+   "source": "oet",
+   "kind": "operator",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=nautilus",
+     "title": "Research assets: nautilus"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://nautiluslive.org/tech/ev-nautilus",
+   "label": "Ocean Exploration Trust: E/V Nautilus",
+   "host": "nautiluslive.org",
+   "source": "oet",
+   "kind": "operator",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=nautilus",
+     "title": "Research assets: nautilus"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://schmidtocean.org/cruises/",
+   "label": "Cruises",
+   "host": "schmidtocean.org",
+   "source": "soi",
+   "kind": "operator",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=falkor-too",
+     "title": "Research assets: falkor-too"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://schmidtocean.org/falkortoo_specifications/",
+   "label": "Schmidt Ocean Institute: Falkor (too) specifications",
+   "host": "schmidtocean.org",
+   "source": "soi",
+   "kind": "operator",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=falkor-too",
+     "title": "Research assets: falkor-too"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.whoi.edu/",
+   "label": "WHOI",
+   "host": "www.whoi.edu",
+   "source": "whoi",
+   "kind": "operator",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=atlantis",
+     "title": "Research assets: atlantis"
+    },
+    {
+     "page": "vessels.html?id=alvin",
+     "title": "Research assets: alvin"
+    },
+    {
+     "page": "vessels.html?id=jason",
+     "title": "Research assets: jason"
+    },
+    {
+     "page": "vessels.html?id=sentry",
+     "title": "Research assets: sentry"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  }
+ ]
+}

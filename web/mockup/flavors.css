@@ -820,3 +820,22 @@ body.cat-open { overflow: hidden; }
 .cat-panel { grid-template-columns: minmax(0, 1fr); }
 .cat-panel > *, .cat-panel section > * { min-width: 0; }
 .cp-fig figcaption, .cat-panel p { overflow-wrap: anywhere; }
+
+/* Credits, Colophon, Library (RFC-007). */
+.pv-sum { max-width: 70ch; color: #cfe3ea; }
+.pv-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 28px; }
+.pv-toc a { padding: 6px 10px; border: 1px solid var(--rule); border-radius: 999px; text-decoration: none; color: var(--ink); font-size: 0.85rem; }
+.pv-toc a span { font: 0.75rem var(--mono-font); color: var(--muted); margin-left: 4px; }
+.pv-src { margin-bottom: 36px; scroll-margin-top: 90px; }
+.pv-src header { display: grid; gap: 4px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 12px; }
+.pv-src h2 { margin: 0; font-size: 1.4rem; }
+.pv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.pv-list li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.pv-list li.pv-img { grid-template-columns: 96px minmax(0, 1fr); }
+.pv-list img { width: 96px; height: 64px; object-fit: cover; border-radius: 8px; }
+.pv-list li > div { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.pv-used { font-size: 0.82rem; color: var(--muted); }
+.pv-out { font-weight: 600; }
+.cp-out { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cp-out li { display: grid; gap: 2px; }
+.footer-prov a { margin: 0 2px; }

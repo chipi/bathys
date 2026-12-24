@@ -22,6 +22,9 @@ const PAGES = [
   { href: "uses.html", name: "Map uses" },
   { href: "lab.html", name: "Lab" },
   { href: "sources.html", name: "Data" },
+  { href: "credits.html", name: "Credits" },
+  { href: "colophon.html", name: "Colophon" },
+  { href: "library.html", name: "Library" },
 ];
 
 const NAV = [
@@ -120,6 +123,7 @@ function siteFooter() {
   f.innerHTML = `
     <p class="footer-line">Bathys follows the ocean from the surface to the seabed, with the source of every number.</p>
     <p class="footer-small">Text and illustrations CC BY 4.0 · code MIT · provider data stays with its providers: <a href="${withFlavor("sources.html")}">sources and credits</a> · <a href="${withFlavor("sources.html")}#report">Spot an error?</a></p>
+    <p class="footer-small footer-prov"><a href="${withFlavor("credits.html")}">Credits</a> · <a href="${withFlavor("colophon.html")}">Colophon</a> · <a href="${withFlavor("library.html")}">Library</a></p>
     <p class="footer-small">Mockup. Figures marked <span class="sample">sample</span> are placeholders, not measurements; the globe is our render of open data; other illustrations are generated stand-ins.</p>`;
   return f;
 }
