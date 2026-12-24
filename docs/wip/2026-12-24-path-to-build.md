@@ -237,7 +237,7 @@ and backed up is a deployment matter to settle before the build.
 | 3. Extension tables first, without waiting for the platform's decision on non-text content types? | Yes |
 | 4. The first slices | No thin slices: "we do all we know in one go" |
 | 5. What V1 leaves out | Nothing: all of it is in. It grows after V1 |
-| 6. The tiles: where they are served from, and the licence | Options and a recommendation asked for; they are in §7.1 |
+| 6. The tiles: where they are served from, and the licence | Served as static files beside the site, same origin, with a content delivery network in front as on Orrery (§7.1). The licence letter is open (§7.2) |
 
 The owner also asked for the design round to be finished, for every PRD, RFC,
 ADR and UXS to be written as part of the package (§4.1), and for one more
@@ -256,29 +256,6 @@ What the review changes in these answers:
 - Question 6 was two questions. The licence is OQ-61, already recorded.
   Where tiles are served is deployment, bound by one rule that is in this
   repository: the same origin.
-
-### 7.2 Open after the review
-
-1. **Which player.** The note reads "Player is closest to this" as the sister
-   product's player. RFC-008 also has "the player", the tour player. One line
-   from the owner settles it.
-2. **Search in V1.** A static index for curated content, built with the site,
-   as the mock-up does; platform search for places and events later, when the
-   platform has it. Recommended.
-3. **The import mechanism.** Extension tables only (this note), or platform
-   content types with a curated transport (the next phase plan, §2, and the
-   owner's answer of 2026-12-23, "data as content types too"). The two
-   readings differ; RFC-004 names the fork and the spike tests it.
-4. **Species in V1.** How many curated cards, and whether the on-demand long
-   tail is in.
-5. **Facts marked "to verify".** RFC-007 fails the build on a verified fact
-   with no source. Whether V1 shows unverified facts or refuses them sizes
-   the carry-over.
-6. **The letter to EOX**, and the other open licences (backlog §7): send now?
-7. **No accounts on a platform that has them.** The public posture serves
-   account routes. The proposal is that Bathys's edge forwards only the
-   `ocean` routes. How those routes behave with no sign-in provider is not
-   verified.
 
 ### 7.1 The tiles: options and a recommendation
 
@@ -304,7 +281,9 @@ Blue Marble carry credit requirements only.
 | C. Object storage with a delivery network | The tiles are uploaded to a bucket and served from the network's edge | Fast everywhere; the host carries no tile traffic | A new service, account and cost; deployment gains a step; on another address it breaks the own-origin rule unless an ADR changes it |
 | D. One archive per layer | Each layer packed into a single file read by byte range | A handful of files to deploy; any static host serves them | A new reader in the globe code and a new tool in the pipeline; an RFC of its own |
 
-**Recommendation.** Option B for V1: the tiles as static files beside the
+**Decided (owner, 2026-12-24): option B for V1, with a content delivery
+network in front of the origin, as Orrery has.** The recommendation that
+led to it: option B for V1: the tiles as static files beside the
 site, under a versioned path, with cache headers that let a delivery network
 be added in front when traffic asks for it. Keep the pipeline's output as
 plain files, as the prototype has them. Write the choice as an RFC with its
@@ -317,6 +296,29 @@ Copernicus Sentinel-2 ourselves, both already recorded in BA-04 (OQ-61).
 Not verified for this section: prices and limits of any hosting service;
 the size of the host's disk and bandwidth, which is deployment configuration
 and lives outside this repository.
+
+### 7.2 Open after the review
+
+1. **Which player.** The note reads "Player is closest to this" as the sister
+   product's player. RFC-008 also has "the player", the tour player. One line
+   from the owner settles it.
+2. **Search in V1.** A static index for curated content, built with the site,
+   as the mock-up does; platform search for places and events later, when the
+   platform has it. Recommended.
+3. **The import mechanism.** Extension tables only (this note), or platform
+   content types with a curated transport (the next phase plan, §2, and the
+   owner's answer of 2026-12-23, "data as content types too"). The two
+   readings differ; RFC-004 names the fork and the spike tests it.
+4. **Species in V1.** How many curated cards, and whether the on-demand long
+   tail is in.
+5. **Facts marked "to verify".** RFC-007 fails the build on a verified fact
+   with no source. Whether V1 shows unverified facts or refuses them sizes
+   the carry-over.
+6. **The letter to EOX**, and the other open licences (backlog §7): send now?
+7. **No accounts on a platform that has them.** The public posture serves
+   account routes. The proposal is that Bathys's edge forwards only the
+   `ocean` routes. How those routes behave with no sign-in provider is not
+   verified.
 
 ## 8. Not covered
 
@@ -357,6 +359,8 @@ written. What it found, and where this version answers it:
   architecture, the finished concept package and the scope lock.
 - 2026-12-24: the owner's answers recorded in §7; the design round and the
   document set added as tracks 6 and 7 with §4.1; the tiles analysed in §7.1.
+- 2026-12-24: the owner chose option B for the tiles, with a delivery network
+  in front as on Orrery (§7.1).
 - 2026-12-24: revised after the advisor review. §3 rewritten (what is locked,
   the reader's view by part, the import rules, the platform today); track 0
   and the spike added; §5 gains what lives outside the repository; §7 gains
