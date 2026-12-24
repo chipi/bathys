@@ -12,6 +12,10 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D2 | Which page answers the root address? | "Home at /, Globe at /globe" | IA §url-structure, BA-02 §2, BA-04 §7.1 |
 | D3 | What is an Atlas entry's own address? | "Own page per entry, shown as the panel": every entry has `/atlas/{kind}/{id}`, prerendered; on its catalogue it opens as the panel; the separate full page for a place folds into the panel and the feature article, which is at `/atlas/{kind}/{id}/story` | IA §url-structure |
 | D4 | What is the Lab in V1? | "What the mockup shows": the decompression simulator and dive planning come after V1 | ADR-011, IA §surfaces/lab, PA §audiences |
+| D5 | Science in V1 | "Mockup plus the Science Lens": the chapters and glossary as the mock-up has them, and the Lens, a way from any surface into the science behind what is shown. The Lens is not drawn in the mock-up yet and is drawn there before its visual contract is written; the six pillars come after V1 | PRD-005, UXS-007, IA §navigation (wave 2 and 3) |
+| D6 | Do people and events get catalogues in V1? | "Neither in V1": events live on Pulse and their own page; people are named inside entries and articles. Both kinds stay reserved | PRD-002, PRD-004, RFC-004 (wave 2) |
+| D7 | How does V1 search work? | "Static index in V1, platform search after" | TA §components/search-index; RFC-012 (wave 2) |
+| D8 | How do the Globe's data layers reach the browser? | "Everything from routes": the daily maps and the record layers all come from the extension's routes. One conflict stands and is not settled by this answer: BA-04 §3.5 (locked) says protected-area shapes never pass through an API, for their licence | TA §contracts/route-table open points; RFC-002, RFC-011, RFC-014 (wave 2) |
 
 ## Already said by the owner, found when the writers asked
 
@@ -29,11 +33,7 @@ Gathered from the four findings files of wave 1 (`docs/wip/findings/`); asked ne
 
 | # | Question | What waits on it |
 |---|---|---|
-| O1 | Science in V1: the mock-up's Science page, or also the Science Lens and the six pillars of the concept package? | PRD-005, UXS-007 |
-| O2 | Do people and events get catalogues like the other Atlas kinds in V1? | PRD-002, PRD-004, UXS-005, RFC-004 |
-| O3 | Search: may the extension wrap the platform's search in a route of its own, or is a static index enough for V1 with platform search after? | RFC-012, UXS-003, a platform issue |
-| O4 | Record layers on the Globe (floats, sightings, wrecks, vents, protected areas): routes, or files and tiles? | Five routes and tables, RFC-002, RFC-011, RFC-014, UXS-004 |
-| O5 | The daily map layers and the water column: rendered files, or drawn from routes? | RFC-011, RFC-014, RFC-015, PRD-001, PRD-002 |
+| O13 | Protected-area shapes: D8 puts every layer behind a route; BA-04 §3.5 (locked) keeps these shapes out of any API for their licence | RFC-014, RFC-011; a route and a table |
 | O6 | Where does "Spot an error?" send its report? | PRD-007; whether the site has any write path |
 | O7 | On a phone, how are Science and the Lab reached? | UXS-003 |
 | O8 | Is one source enough for a fact, and is Wikipedia one? Are mock-up items that stay "sample" dropped from V1? | ADR-011, RFC-004 |
@@ -44,4 +44,5 @@ Gathered from the four findings files of wave 1 (`docs/wip/findings/`); asked ne
 
 ## Changelog
 
+- 2026-12-24 · D5 to D8 answered; one new open point, the protected-area shapes (with D8).
 - 2026-12-24 · Created with the first four answers.
