@@ -50,7 +50,7 @@ light or dark setting; it is the Atlas's reading mode.
 | `--muted-p` | `#6b6355` | Stamps, axis labels |
 | `--rule-p` | `#d6ccb8` | Hairlines |
 | `--hl` | `#b8862b` | Drop cap, section labels, the rule over the fact band |
-| `--sk-route` | `#8a4fb8` | This article's subject in a shared figure |
+| `--sk-route` | `#8a4fb8` | The subject's line in a sketch |
 | marker yellow | `#f7d154` | Kicker, numbered markers |
 | detail red | `#c0392b` | The locator's detail box |
 
@@ -97,7 +97,7 @@ in the mono family, upper case, letter-spaced 0.1em to 0.22em; map place names i
 | Locator | A pale two-tone globe (blue water, cream land) with a soft shadow, a red box on the mapped area and the word DETAIL. |
 | Calendar | Twelve month columns with hairlines. One row per phase: a coloured band over its months, its name inside in mono capitals, a pointed end when the phase is travel. A vertical marker on the chosen month. On the phone the bands carry no text; the legend names them. |
 | Annotated photo | Labels in mono capitals with one line of text, a thin white leader and a yellow dot on the subject. |
-| To scale | Flat silhouettes on one ruler with a diver, smallest at the top; this article's subject in `--sk-route`. |
+| To scale | House-style flat silhouettes (slate `#2b3440`) on one ruler with a diver, smallest at the top; this article's subject at full strength, the others at 42 percent. |
 
 ## Component states
 
@@ -106,7 +106,7 @@ Static appearance per state. No timing and no transitions.
 | State | Appearance |
 |-------|------------|
 | Default | As in Layout. The calendar marks the current month when the subject has a record for it, otherwise the first month that has one. |
-| Hover | Links underline. A silhouette in the scale figure darkens. Photos show a zoom-in cursor. |
+| Hover | Links underline. A silhouette in the scale figure comes to full strength. Photos show a zoom-in cursor. |
 | Active | The chosen month is underlined in the month row; its band is at full strength with an ink outline; places with no record that month are greyed on the map. |
 | Focus | A 2px outline in the ink colour on paper, in white on the opening photo. |
 | Disabled | A month with no published record is chosen like any other; its line reads "No published record for this month." Nothing is hidden. |
@@ -136,4 +136,4 @@ Static appearance per state. No timing and no transitions.
 ## Changelog
 
 - v0.1 · 2026-12-24 · Written from the mock-up after the owner's review of the map, calendar, locator, callouts and
-  the composition under the map. The scale silhouettes and the plates are placeholders until the house graphics exist.
+  the composition under the map. The scale silhouettes are house graphics; the plates do not exist yet.
