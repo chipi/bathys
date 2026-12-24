@@ -14,6 +14,8 @@ made today. An illustration of an animal is a claim about that animal, so each o
 | Ink and wash | Large explanatory plates | Chosen (owner, 2026-12-24) |
 | Gouache | Not used | Set aside (owner, 2026-12-24): its colour changes with each animal, so plates do not read as a set |
 | Ink and wash diagram | A scene that explains a mechanism, one or two panels, labels set by the page | First one made (owner asked, 2026-12-24) |
+| Blueprint | Story drawings of machines and dives: pale cyan and white line with a soft wash on deep navy, like a 1960 engineering diagram | Liked by the owner in a first test (2026-12-24) |
+| Logbook | Story drawings of historical voyages: graphite and sepia ink with a light indigo and ochre wash on aged paper | Liked by the owner in a first test (2026-12-24) |
 | Engraving | Not used | Set aside (owner, 2026-12-24) |
 
 All styles share one ground: flat cream paper `#f4efe4`, no text, no labels, no border, no shadow, no water. Labels
@@ -41,6 +43,13 @@ Style sentences:
   tonal shapes, crisp clean vector-like edges, like the scale silhouettes in a science magazine infographic."
 - **Ink and wash:** "Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey for the body
   and a soft pale teal for highlights, in the manner of a modern editorial natural-history plate."
+- **Blueprint:** "A technical expedition illustration in the style of a mid-century engineering cutaway and naval
+  blueprint: fine white and pale cyan ink lines with soft cyan wash shading on a deep navy-blue ground, precise and
+  calm, like a diagram from a 1960 science magazine." Its ground is navy, not cream: it sits on the dark catalogue
+  panel.
+- **Logbook:** "An expedition logbook illustration: loose confident graphite pencil and sepia ink sketch with a light
+  wash of indigo and warm ochre on aged cream paper, like a field drawing made by a ship's artist, with visible
+  pencil construction lines."
 - **Gouache:** "Scientific field-guide illustration. Delicate gouache and watercolour over pencil, muted natural
   colours."
 
