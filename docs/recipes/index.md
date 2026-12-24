@@ -9,6 +9,7 @@ page; the skills in `.claude/skills/` are thin pointers to these recipes.
 | [Feature article](feature-article.md) | Writing an Atlas feature article: research, route, photos, map, drawing, text, checks |
 | [Catalogue entry](catalogue-entry.md) | Adding a research asset, a mission or an organization to the one card-and-panel pattern |
 | [House graphics](house-graphics.md) | Making an illustration in the house style with an image model, and recording how it was made |
+| [Picking pictures](picking-pictures.md) | Choosing a hero picture and a gallery: candidates, scores from a local vision model, the bar, the record |
 
-Still to write, each when the job is first done in the mock-up: adding images, adding a
+Still to write, each when the job is first done in the mock-up: adding images in bulk, adding a
 place of interest, writing a research note.

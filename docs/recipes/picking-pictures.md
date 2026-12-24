@@ -1,0 +1,160 @@
+# Picking pictures
+
+## Why this exists
+
+A card's main picture is the first thing a reader sees, and the first openly licensed picture found is rarely
+the best one. The first catalogue entries took the first picture and several were weak: a crane filling the frame
+with the submersible small beneath it, a faded snapshot with a city behind the ship, an upright drawing cut off
+by a wide frame, an organization wearing the photo of something it runs. This recipe is the flow that replaces
+"the first one found": collect several, judge each against the same list, pick the hero, fill a small gallery,
+and write down why. It applies to every catalogue entry and to the photographs in a feature article.
+
+Rights come first and are a separate question: a picture that fails the licence check is never a candidate.
+
+## Quick reference
+
+| Rule | Value |
+|---|---|
+| Ask the owner for photos | first, before any search |
+| Candidates per entry | six or more where they exist, from more than one source |
+| Scale | 1 to 5, each level with a description and examples |
+| Bar for a hero | a final score of 4 or 5 |
+| Hero | the highest score among pictures that show the thing itself |
+| Gallery | two or three items at least, five at most, the hero included; one may be a video |
+| Nothing reaches the bar | our own drawing of the thing, or the drawing of its kind |
+| Scoring | a local vision model; no paid service |
+| Record | score and reason beside the credit; rejected pictures with the reason |
+
+## Steps
+
+### 1. Ask, then collect
+
+Ask the owner whether they have photographs of the subject. Then search: the operator's own media pages, public
+agencies, Wikimedia Commons. Keep every candidate whose licence is read and allows our use, with its author,
+licence and page address. Download each into a folder outside the repository. A candidate under 600 pixels on its
+short side stays out.
+
+### 2. Score each candidate
+
+```bash
+python3 scripts/score_images.py --subject "Alvin" --kind "crewed submersible" --out scores.json candidates/*.jpg
+```
+
+The script sends each picture to a local vision model and prints one line per picture, best first. The endpoint
+is set in the environment (`BATHYS_VISION_URL`, and `BATHYS_VISION_KEY` or `BATHYS_VISION_KEY_CMD`); it is the
+owner's own model and nothing is sent to a paid service.
+
+The prompt works in two parts, in this order.
+
+**Facts first.** The model states what is in the frame before it judges: the medium (photo, engraving, drawing,
+render, diagram); one sentence on what the picture shows; the role of the subject (main, shares the frame,
+minor, absent); the largest competing thing; the share of the frame the subject covers; the setting (in its
+element, launch or recovery, docked, indoors); technical quality and impact from 1 to 5; whether the subject
+survives a 16:9 crop; and the focal point.
+
+**Then one mark from 1 to 5 with a one-sentence explanation.** Every level of the scale has a description and
+examples in the prompt, and the model is told that most pictures are a 3 and a 5 is rare.
+
+| Score | Meaning | In the prompt | From our own catalogue |
+|---|---|---|---|
+| 5 | Outstanding. The subject is the whole point of the frame, in its element, sharp and striking | A submersible lit against dark water, filling half the frame; a research ship under way, close, in good light | Alvin under water; Nautile with a diver beside it; Jason breaking the surface in spray |
+| 4 | Good. Clearly the subject, large and sharp, in an ordinary view or setting | A ship alongside a quay, filling the frame, in clear light | Falkor (too) at the quay; Trieste on its crane, black and white; Aquarius on the seabed in blue haze |
+| 3 | Usable. Recognisable, but something weakens it | A submersible in a workshop; a ship small on the horizon; an 1870s engraving of a ship | Shinkai 6500 in its hall; the engraving of HMS Challenger; Calypso, faded, with a city behind her |
+| 2 | Weak. Something else dominates and the subject is secondary | A crane with a small vehicle hanging from it; a deck full of people; cables with part of an instrument | The diving saucer under an orange crane; Deep Discoverer under its crane; RV Lulu, where the deck crew and Alvin fill the frame |
+| 1 | Unusable. The subject is absent or not recognisable, or it is a diagram, a logo, a map or text | | none in the first fifty |
+
+The explanation names what helps and what weakens the picture, in the model's words: "The vehicle is clearly
+visible and sharp, but the large crane dominates the frame and occupies more space than the subject."
+
+**Limits.** The script lowers the mark where the facts require it, and prints the limit that applied:
+
+| Fact | Final score at most |
+|---|---|
+| The subject is absent, or the picture is a diagram | 1 |
+| The subject is a minor part of the frame, or covers under a tenth of it | 2 |
+| The subject shares the frame with something as prominent | 3 |
+| Indoors: a hall, a workshop, a museum | 3 |
+| An engraving, a drawing or a render | 3 |
+| Low technical quality (2 or less) | 3 |
+| Under 600 pixels on the short side | 3 |
+| Part of the subject is lost in a wide crop | 4 |
+
+The score is evidence. A person looks at the top three before choosing, and overrules the model when it is
+wrong; the override and its reason go in the record.
+
+#### What the first fifty pictures taught
+
+The scale was worked out on the fifty hero pictures the catalogue had on 24 December 2026.
+
+- **A bare mark from 1 to 10 is useless.** Asked only for a score, the local model gave 9 or 10 to 28 of 50
+  pictures, and gave the same picture 6, 7 and 8 on three cards.
+- **Facts before the mark, and a scale with examples, fix that.** With this prompt the fifty spread as 5 at
+  score 5, 21 at 4, 19 at 3 and 5 at 2.
+- **Do not add the facts up into a score.** A first version did. The local model overstates the share of the
+  frame (0.6 where a second model said 0.4) and the quality, so the sum came out about a point high. The
+  model's own anchored mark is steadier; the facts serve as limits.
+- **A second model agrees.** A small general model given the same prompt, one picture at a time, gave the same
+  final score on 16 of 26 pictures and within one point on 25. The one wide gap was an instrument on a deck
+  beside a coil of rope: 4 from the local model, 2 from the other. A person decides those.
+- **A model that reads many pictures in one sitting mixes them up.** The first comparison had one agent read 25
+  pictures and then answer; some answers described the wrong picture. Score one picture per request.
+- **The model does not see a borrowed picture.** An organization wearing the photograph of one thing it runs
+  scored 5. That rule is checked by comparing records, not by the model.
+
+### 3. Pick the hero
+
+The hero is the highest final score, at 4 or 5, among pictures that show the thing itself: the ship, the vehicle, the
+habitat, the place of the expedition. It is not a press event, a building, a model in a museum or a portrait of
+a person. For a mission, the hero shows the mission's own moment or its main machine at that time. For an
+organization, the hero is its own: its building, its fleet together, its people at work. An organization never
+borrows the hero of one thing it runs, because two cards then look the same.
+
+A drawing, an engraving or a render scores 3 at most, below the bar on purpose. It is the hero only when the
+thing no longer exists, was never photographed under a free licence, or is not built yet; the caption says
+which, and the record says no photograph reached the bar.
+
+### 4. Fill the gallery
+
+Two or three items at least, five at most, the hero included. Each item adds something the others do not: in
+use, a detail, the inside, on its support ship, then and now. Two views of the same angle count as one. At most
+one item is a video, chosen by hand: it has a poster picture, a credit and a licence like any other item, and
+its player loads only when the reader chooses it. An entry with one good picture has a gallery of one; the gap
+is noted for the owner's photographs, not filled with weak pictures.
+
+### 5. When nothing reaches the bar
+
+Use our own drawing of the thing, made by the [house graphics](house-graphics.md) recipe and checked against
+references, or the stand-in drawing of its kind. A weak photograph is not better than a good drawing. The entry
+keeps a note of what was looked for, so the search is not repeated blind.
+
+### 6. Record the choice
+
+In `web/mockup/img/assets/credits.json`, beside the credit of each picture in use: `score` (the final score),
+`model_score`, `subject` (the model's sentence), `focal` (two numbers from 0 to 1), `picked` ("hero" or
+"gallery") and `why` (one line, the person's). Rejected candidates go in `rejected`, a list on the entry's hero
+record: the page address, the score and the reason. A picture the owner flags as bad goes there too, with the
+owner's reason, and stays out.
+
+The focal point sets the crop: the page positions the picture so that point stays in view at 16:9, 4:3 and 1:1.
+
+## Verification
+
+- Every entry's hero has a final score of 4 or 5, or is a drawing with a caption that says why.
+- No two cards in one catalogue show the same hero.
+- Every gallery has at most five items and at most one video.
+- Open the entry at 1440 and 390 pixels wide: the subject is inside the frame in the hero, the card and the
+  thumbnail.
+- `python3 scripts/mockup_provenance.py` lists every picture with its credit and licence.
+
+## Troubleshooting
+
+- **The model marks everything 4 or 5.** Read its factual answers; the limits exist for this. If a class of
+  weak picture still passes, add an example to the scale or a limit in `scripts/score_images.py`, re-score the
+  example pictures in the table above, and say so in the commit.
+- **Two cards give the same picture different marks.** The subject text differs. Score a picture for the entry
+  it is a candidate for, with that entry's name and kind.
+- **The model misnames the subject.** It judges the picture, not the identity: a ship is a ship. Identity comes
+  from the source page, never from the model.
+- **The best picture is all rights reserved.** It is not a candidate. Note it for the owner's permission round.
+- **`BATHYS_VISION_URL is not set`.** The local model's address is not in the environment. Without the model,
+  mark by eye against the scale above and record `model_score` as empty.
