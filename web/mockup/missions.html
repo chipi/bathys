@@ -25,7 +25,12 @@
 
   <div class="v-grid">
     <section class="v-list" aria-label="Missions">
-      <div class="table-scroll">
+      <div class="views seg" role="group" aria-label="View"><button type="button" aria-pressed="true" data-view="table">Table</button><button type="button" aria-pressed="false" data-view="time">Timeline</button></div>
+      <figure class="timeline" data-pane="time" hidden aria-label="Missions on a timeline from 1850 to 2030">
+        <ol><li style="--a:12.22%;--b:2.22%"><span class="tl-name">Challenger expedition <i>1872–1876</i></span><span class="tl-track"><span class="tl-bar"></span></span></li><li style="--a:61.11%;--b:0.60%"><span class="tl-name">Trieste to the Challenger Deep <i>1960</i></span><span class="tl-track"><span class="tl-bar"></span></span></li><li style="--a:65.56%;--b:32.22%"><span class="tl-name">Scientific ocean drilling <i>1968–</i></span><span class="tl-track"><span class="tl-bar"></span></span></li><li style="--a:83.33%;--b:14.44%"><span class="tl-name">Argo <i>2000–</i></span><span class="tl-track"><span class="tl-bar"></span></span></li><li style="--a:85.56%;--b:0.60%"><span class="tl-name">HX293, GLOBEC <i>2004</i></span><span class="tl-track"><span class="tl-bar"></span></span></li><li style="--a:87.22%;--b:10.56%"><span class="tl-name">GO-SHIP <i>2007–</i></span><span class="tl-track"><span class="tl-bar"></span></span></li><li style="--a:90.00%;--b:0.60%"><span class="tl-name">DEEPSEA CHALLENGE <i>2012</i></span><span class="tl-track"><span class="tl-bar"></span></span></li><li style="--a:95.00%;--b:5.00%"><span class="tl-name">UN Ocean Decade <i>2021–2030</i></span><span class="tl-track"><span class="tl-bar"></span></span></li><li style="--a:97.78%;--b:0.60%"><span class="tl-name">EX2605 Cook Islands <i>2026</i></span><span class="tl-track"><span class="tl-bar"></span></span></li></ol><div class="tl-axis"><span></span><span class="tl-track"><span class="tl-tick" style="--a:0.00%">1850</span><span class="tl-tick" style="--a:27.78%">1900</span><span class="tl-tick" style="--a:55.56%">1950</span><span class="tl-tick" style="--a:83.33%">2000</span><span class="tl-tick" style="--a:100.00%">2030</span></span></div>
+        <figcaption class="stamp">Programmes still running reach today; the UN Ocean Decade runs to 2030. OceanSITES is not placed: its start is to verify.</figcaption>
+      </figure>
+      <div class="table-scroll" data-pane="table">
         <table class="data">
           <thead><tr><th>Mission</th><th>Kind</th><th>Assets</th><th>Run by</th><th>When</th></tr></thead>
           <tbody>
@@ -36,6 +41,7 @@
             <tr data-kind="cruise"><td><a class="chip k-exp" href="missions.html">HX293, GLOBEC long-term observation</a></td><td>Cruise</td><td>RV Alpha Helix</td><td>University of Alaska Fairbanks</td><td class="mono">Dec 2004 <span class="sample">sample</span></td></tr>
             <tr data-kind="prog"><td><a class="chip k-exp" href="missions.html">Scientific ocean drilling (DSDP, ODP, IODP)</a></td><td>Programme</td><td><a href="vessels.html">JOIDES Resolution</a>, <a href="vessels.html">Chikyu</a></td><td>International partners</td><td class="mono">1968–</td></tr>
             <tr data-kind="prog"><td><a class="chip k-exp" href="missions.html">Argo</a></td><td>Programme</td><td><a href="vessels.html">About 4,000 profiling floats</a></td><td>Argo partners in more than 30 nations</td><td class="mono">2000–</td></tr>
+            <tr data-kind="prog"><td><a class="chip k-exp" href="missions.html">OceanSITES</a></td><td>Programme</td><td>Time-series moorings</td><td>Many operators; the OceanSITES network</td><td class="mono">— <span class="sample">to verify</span></td></tr>
             <tr data-kind="prog"><td><a class="chip k-exp" href="missions.html">GO-SHIP</a></td><td>Programme</td><td>Research ships on repeat sections</td><td>International partners</td><td class="mono">2007–</td></tr>
             <tr data-kind="prog"><td><a class="chip k-exp" href="missions.html">UN Ocean Decade</a></td><td>Programme</td><td>Hundreds of endorsed actions <span class="sample">sample</span></td><td><a href="organizations.html">IOC-UNESCO</a> coordinates</td><td class="mono">2021–2030</td></tr>
           </tbody>
@@ -65,6 +71,12 @@
   document.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     document.querySelectorAll("tbody tr[data-kind]").forEach((r) => { r.hidden = b.dataset.filter !== "all" && r.dataset.kind !== b.dataset.filter; });
+  }));
+</script>
+<script>
+  document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-view]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    document.querySelectorAll("[data-pane]").forEach((p) => { p.hidden = p.dataset.pane !== b.dataset.view; });
   }));
 </script>
 </body>
