@@ -26,6 +26,7 @@ nav:
       - uxs/index.md
       - "BA_IA UX reference": uxs/BA_IA.md
       - "UXS template": uxs/UXS_TEMPLATE.md
+      - "UXS-001 Atlas feature article": uxs/UXS-001-atlas-feature-article.md
   - Open questions (RFCs):
       - rfc/index.md
       - "RFC-007 Provenance and credits": rfc/RFC-007-provenance-manifests-and-credits.md
@@ -39,6 +40,10 @@ nav:
       - "ADR template": adr/ADR_TEMPLATE.md
       - "ADR-001 Globe engine: CesiumJS": adr/ADR-001-globe-engine-cesiumjs.md
       - "ADR-002 Translation and drafted text": adr/ADR-002-machine-translation-and-drafted-text.md
+  - Recipes:
+      - recipes/index.md
+      - "Feature article": recipes/feature-article.md
+      - "House graphics": recipes/house-graphics.md
   - Prototypes: prototypes.md
   - Work in progress:
       - wip/index.md

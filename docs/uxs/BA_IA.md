@@ -37,7 +37,7 @@ register is the default; BA-05 §2.1 defines the registers.
 | globe | `/` | Register 1 (epipelagic), shifting with camera depth | PRD-001 | none yet |
 | pulse | `/pulse` | Register 1 | PRD-002 | none yet |
 | stories | `/stories` | Register 2 (mesopelagic); a collection may set its own | PRD-003 | none yet |
-| atlas | `/atlas/{kind}/{id}` | Follows the object's depth zone | PRD-004 | none yet |
+| atlas | `/atlas/{kind}/{id}` | Follows the object's depth zone | PRD-004 | UXS-001 (the feature article) |
 | science | `/science` | Register 2, deeper for deep content | PRD-005 | none yet |
 | lab | `/lab` | Register 1 shallow to Register 3 deep, following the dive profile | PRD-006 | none yet |
 | data | `/data` | Register 3 | PRD-007 | none yet |
@@ -73,7 +73,9 @@ and citation lines. A story can play as a tour in the story player.
 Index pages per kind with filter chips and a scrubbable timeline for
 kinds that have dates, and one page per object. Every Atlas page has the
 same bones: card, timeline, data panels, evidence, related objects and
-stories.
+stories. An object with a story to tell, such as a migration, a wreck or a
+reef, also carries a feature article: a magazine piece on paper with a
+photo, a map, a drawing and its sources (UXS-001).
 
 ### science
 
@@ -218,7 +220,7 @@ added.
 | globe | every other surface; atlas (feature card) | entry point; stories (a story flies the Globe) | PRD-001 | none |
 | pulse | atlas (events and "this month" items) | globe (Events layer) | PRD-002 | none |
 | stories | atlas (objects), science (chapters), globe (site stories) | globe, atlas ("stories that feature this object"), search | PRD-003 | none |
-| atlas | atlas (related objects), stories, lab ("Plan This Dive") | globe, pulse, stories, search | PRD-004 | none |
+| atlas | atlas (related objects), stories, lab ("Plan This Dive") | globe, pulse, stories, search | PRD-004 | UXS-001 |
 | science | atlas (objects a chart concerns) | every surface (Science Lens), stories (essays) | PRD-005 | none |
 | lab | science (Science Lens) | atlas ("Plan This Dive") | PRD-006 | none |
 | data | none inside the app | the global bar | PRD-007 | none |
@@ -287,6 +289,7 @@ collection UXS, which uses Register 5.
 
 ## Changelog
 
+- v0.4 · 2026-12-24 · UXS-001 (the Atlas feature article) added to `surfaces` and `surface-map`.
 - v0.3 · 2026-12-24 · Owner decision (mockup plan C5 to C10): the Atlas kinds are place, species, asset, mission, organization, person, event; asset, mission and organization replace vessel, habitat, fleet, expedition and institution.
 - v0.2 · 2026-12-23 · Owner decision: Bathys is not an API hub. The Data surface becomes Sources and credits: no API documentation and no downloads.
 - v0.1 · 2026-12-23 · Created from BA-02 and BA-05. Drafted from text;
