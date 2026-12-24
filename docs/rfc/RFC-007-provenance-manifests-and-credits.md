@@ -1,11 +1,11 @@
 # RFC-007 — Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages
 
-> **Status** · Draft v0.3
-> **TA anchor** · TA §components/curated-json · TA §components/rendered-assets · TA §constraints/rights-never-inferred · TA §constraints/no-provider-data-in-repo · TA §constraints/no-machine-made-text
-> **Related** · BA-06 (the provenance principle and record shapes), BA-04 §10.3, RFC-004 (verification status), the mockup's Research assets catalogue (`web/mockup/vessels.html`)
+> **Status** · Draft v0.4
+> **TA anchor** · TA §contracts/curated-files · TA §contracts/curated-json · TA §contracts/dataset-snapshot · TA §components/rendered-assets · TA §constraints/every-fact-has-a-source · TA §constraints/rights-never-inferred · TA §constraints/no-provider-data-in-repo · TA §constraints/no-machine-made-text
+> **Related** · BA-06 (the provenance principle and record shapes), BA-04 §10.3, ADR-004, ADR-007, ADR-008, PRD-007, RFC-004 (verification status), the mock-up's Credits, Colophon and Library pages
 > **Closes into** · ADR-NNN (pending): provenance manifests and the build gate; ADR-NNN (pending): the Credits and Colophon pages
-> **Closing slice** · The first slice that ships an Atlas page with a reused image (provisional)
-> **Why this is an RFC** · BA-06 says nothing is shown without a complete provenance record, but how the records are produced, checked and shown is open: generated from upstream metadata or written by hand, which licences pass, how a non-commercial record can be shown, and what fails the build.
+> **Closing slice** · The part of the build that makes it (not yet named)
+> **Why this is an RFC** · BA-06 says nothing is shown without a complete provenance record, but how the records are produced, checked and shown is open: generated from upstream metadata or written by hand, which licences pass, how a non-commercial record is marked and taken out again, and what fails the build.
 
 ## The question
 
@@ -14,8 +14,8 @@ exactly one provenance record before it is used, and rights are read,
 never inferred. It describes record shapes per category. It does not
 settle the machinery. The catalogue pages now being drawn (Research
 assets, then missions and organizations) bring in photographs, facts
-and outbound links by the hundred, and the Globe and the Map uses page
-bring renders that Bathys makes itself. Each needs to reach a public
+and outbound links by the hundred, and the Globe and the feature
+articles bring renders that Bathys makes itself. Each needs to reach a public
 page that says where it came from, under what licence, and what was
 changed.
 
@@ -25,8 +25,9 @@ licence allowlist that fails closed; credits generated from upstream
 metadata rather than typed; a Credits page for reused material and a
 Colophon for its own work, both in the footer. Bathys reuses those
 concepts. It is a different project, with a different stack and two
-differences that matter: the owner shows CC BY-NC records (owner,
-2026-12-24), which Orrery refuses, and Bathys renders much of its
+differences that matter: Bathys shows pictures, models and records
+licensed for non-commercial use (owner, 2026-12-24), which Orrery
+refuses, and Bathys renders much of its
 imagery itself from provider data it may not redistribute.
 
 The question is how Bathys produces, checks and publishes provenance,
@@ -58,10 +59,10 @@ in terms the real build can implement in whatever language it uses.
 3. A licence passes only if it is on a written allowlist with a rationale;
    anything else fails closed, with a reviewed, scoped, expiring waiver as
    the only exception.
-4. Display-only rights (CC BY-NC records, WDPA boundaries, EOX imagery as
-   tiles) are a first-class case, not a waiver.
+4. Display-only rights (CC BY-NC pictures, models and records, WDPA
+   boundaries, EOX imagery as tiles) are a first-class case, not a waiver.
 5. Bathys's own work (renders, diagrams, illustrations, writing, code) is
-   listed on a Colophon with how each was made, including any generator.
+   listed on a Colophon with how each was made.
 6. The rules are written so the real build, in any language, implements
    the same checks.
 
@@ -73,11 +74,15 @@ in terms the real build can implement in whatever language it uses.
   (TA §constraints/no-provider-data-in-repo): manifests hold metadata
   (titles, authors, licences, URLs), never the provider's data. Images
   that are provider data are fetched at build time, not committed.
-- **No machine-made text** (TA §constraints/no-machine-made-text): the
-  Colophon names generated illustrations as such; published writing is
-  the owner's or a contributor's, and says so.
+- **No claims from a model** (TA §constraints/no-machine-made-text):
+  drafted and translated text is allowed (ADR-002), and each records how
+  it was made, in its provenance record and on the Colophon.
+- **Every fact has a source** (TA §constraints/every-fact-has-a-source):
+  one source of any kind is enough, Wikipedia included; a primary source
+  is preferred; nothing added to the mock-up is dropped, so an item still
+  unsourced is given a source (owner, 2026-12-24).
 - **Curated JSON in the web repo is the source of truth for asset
-  provenance** (TA §components/curated-json, BA-06 §2); dataset,
+  provenance** (TA §contracts/curated-json, BA-06 §2); dataset,
   observation and event provenance live in the platform.
 - **Owner photography**: credit line in caption and metadata, no
   watermark, CC BY 4.0 with the rest of the content (BA-06 §4.1, OQ-54).
@@ -87,38 +92,54 @@ in terms the real build can implement in whatever language it uses.
 
 ### 1. One manifest per content type
 
+What a person writes is the picture credit record, the graphics record
+and the sources on an entry, with the fields of
+TA §contracts/curated-files. The manifests below are what the build makes
+from them and from the pages, for the Credits, Colophon and Library
+pages to draw. In the mock-up, `scripts/mockup_provenance.py` writes
+four of them (images, original work, links, sources) and the three pages
+read nothing else.
+
 Each manifest is a JSON file with a header (`schema_version`,
 `generated_at`, `generator`, `commit`) and an `entries` array, validated
 against a JSON Schema kept next to it.
 
 | Manifest | One entry per | Lives in | Fed by |
 |---|---|---|---|
-| `images.json` | shipped image file, crops bundled by upstream id | web repo | the fetcher, from upstream metadata |
+| `images.json` | shipped image file, crops bundled by upstream id | web repo | the picture credit records, which the fetcher fills from upstream metadata |
 | `texts.json` | reused or paraphrased text, and each cited fact | web repo | hand-written entries, checked |
 | `links.json` | outbound link shown on a page, listed on the Library page | web repo | the page data, classified by host, checked offline |
-| `records.json` | a record set shown on a map (OBIS, Argo, wrecks) | web repo, generated from the platform | the platform's dataset records |
+| `records.json` | a record set shown on a map (OBIS, Argo, wrecks) | web repo, generated | the dataset snapshot |
 | `sources.json` | a source masthead: name, kind, URL, licence summary, optional logo | web repo | hand-written |
 | `original-work.json` | a piece of Bathys's own work | web repo | the build scripts that make it |
+| `audio.json` | a narrated episode (RFC-008) | web repo | the audio build |
 | `waivers.json` | a reviewed exception | web repo | hand-written, reviewed |
 
-An image entry carries: `id`, `path`, `source_type` (commons, agency
-archive, owner, direct, derived), `title`, `author`, `source`,
-`source_url`, `image_url`, `licence`, `licence_url`,
-`licence_rationale`, `display_only` (true when the licence allows showing
-but not reuse by others, see §3), `modifications` (re-encoded, cropped
-to 16:10, never colour-graded for CC BY-SA), `used_on` (pages and Atlas
-ids), `fetched_at`, and the upstream id that bundles crops (`commons_pageid`,
-`nasa_id`). A text entry carries `location` (page and field), `relationship`
-(original, paraphrased, quoted, translated), `snippet`, `source_url`,
-`publisher`, `licence`, and for a fact, its `verification` status
-(verified or to verify, shared with RFC-004).
+An image entry carries what its picture credit record holds
+(TA §contracts/curated-files) and what the build adds: `source_type`
+(commons, agency archive, owner, direct, derived), `licence_rationale`,
+`display_only` (true when the licence allows showing but not reuse by
+others, see §3), `non_commercial` (§3), `modifications` (re-encoded,
+cropped to a ratio, never colour-graded for CC BY-SA), `used_on` (pages
+and Atlas ids), `fetched_at`, and the upstream id that bundles crops. A
+text entry carries `location` (page and field), `relationship` (original,
+paraphrased, quoted, translated), `snippet`, `source_url`, `publisher`,
+`licence`, and for a fact, its `verification` status (shared with
+RFC-004).
 
-### 2. A source ladder
+Dataset credits are not typed. The snapshot of each data product and
+record set is exported from the platform at build time
+(TA §contracts/dataset-snapshot; ADR-003), and the Sources and credits
+page and `records.json` take title, licence and credit line from it.
 
-Images are sought in a fixed order: the operator's own public-domain or
-openly licensed archive (NOAA Ocean Exploration, NOAA Photo Library),
-then institutional archives, then Wikimedia Commons, then the owner's
-photographs. Each entry records `source_type`, so a drift toward one
+### 2. Where pictures come from
+
+The owner is asked for photographs before any search (ADR-007). Then
+several candidates are collected, from more than one source: the
+operator's own public-domain or openly licensed archive (NOAA Ocean
+Exploration, NOAA Photo Library), institutional archives and Wikimedia
+Commons. The score of ADR-007 chooses among them, not the order they
+were found in. Each entry records `source_type`, so a drift toward one
 source shows in the counts. Sources whose terms forbid reuse are listed
 as excluded with the reason (OceanX: personal use only; Ocean Exploration
 Trust: all rights reserved), and their pages are linked, not copied.
@@ -131,14 +152,30 @@ licence URL, a rationale, `attribution_required`, `share_alike`, and
 
 - **Reuse**: public domain (US government works, PD-old, CC0), CC BY 1.0
   to 4.0, CC BY-SA 1.0 to 4.0 (shown unmodified), the owner's CC BY 4.0.
-- **Display**: CC BY-NC (OBIS and iNaturalist records; owner, 2026-12-24),
-  WDPA boundaries (shown, not redistributed), EOX Sentinel-2 cloudless
-  as part of our tiles. A display entry is shown with its licence named
-  and never offered for download or in a reuse kit.
+- **Display**: licences for non-commercial use only, for pictures, models
+  and records (owner, 2026-12-24); NOAA Ocean Exploration's published
+  photogrammetry models, which state no licence, on the owner's decision
+  that they are usable for this non-commercial work, credited to their
+  creators, until NOAA is asked (BA-04 §19); WDPA boundaries, drawn into
+  map tiles and never passed on as shapes (owner, 2026-12-24); EOX
+  Sentinel-2 cloudless as part of our tiles. A display entry is shown
+  with its licence on the credit line and never offered for download or
+  in a reuse kit.
 - **Refused**: no-derivatives licences for anything Bathys crops or tiles,
   "all rights reserved", "courtesy of" without a licence, and any string
   the normaliser cannot map. Refusal is by omission: what is not on the
   list fails.
+
+**The non-commercial mark.** Bathys carries no advertising and charges
+nothing. Every picture, model and record set shown under a
+non-commercial term is recorded as such, so that all of them can be
+removed in one pass if Bathys ever takes money (owner, 2026-12-24). The
+mark is derived from the licence id, or set by hand where the basis is a
+decision and not a licence. The licence stands on the credit line under
+the picture, in the gallery and on Credits. One command lists every
+marked item and where it is used, and one build switch leaves them all
+out; an entry that loses its hero falls back to its next picture at the
+bar (ADR-007).
 
 A waiver (`waivers.json`) names the licence, a scope (one path or a
 folder), a justification, a reviewer and an expiry. Extending the
@@ -164,10 +201,15 @@ The build fails when:
 - two entries name the same file, or two files are the same image
   (perceptual hash);
 - a link's host cannot be classified to a source in `sources.json`;
-- an Atlas fact marked verified has no text entry with a source URL.
+- an entry has a fact with no source (TA §constraints/every-fact-has-a-source).
+  The failure names the entry, and it is mended with a source, not by
+  dropping what was added to the mock-up;
+- a served provenance record of a drawing names the image model or tool
+  (§6).
 
 Each run writes a diff report (credits added, removed, changed) for the
-reviewer. The same checks run before a push and in CI.
+reviewer, and lists the facts whose only source is an encyclopedia, where
+a primary source is preferred. The same checks run before a push and in CI.
 
 ### 6. Credits, Colophon, Sources and credits
 
@@ -180,21 +222,29 @@ reviewer. The same checks run before a push and in CI.
   endorsement; trademarks belong to their owners.
 - **Colophon** (footer, `/colophon`): Bathys's own work, by section:
   renders of the globe and the seafloor (with the data each uses), maps
-  and profiles, diagrams, illustrations (generated ones named as
-  generated, with the tool), the owner's photographs, writing (by whom),
-  code and fonts (with their licences, from a dependency bill of
-  materials).
+  and profiles, diagrams, illustrations, the owner's photographs, writing
+  (by whom), code and fonts (with their licences, from a dependency bill
+  of materials).
 - **Sources and credits** (`/data`, IA §surfaces): stays the page for
   data sources: each dataset with its licence, credit and a link to the
-  provider's own download.
+  provider's own download. It carries no error-report link or form in V1
+  (owner, 2026-12-24).
+
+**What is said of a generated drawing** (owner, 2026-12-24; ADR-008). A
+caption says "Bathys illustration" and what it was checked against, never
+that it is generated. The Colophon says once, by section, that these
+pictures are generated with an image model, without naming a product. The
+provenance record the site serves names neither the image model nor the
+tool; the house graphics runbook does.
 
 ### 7. Image variants
 
-Every image enters as an original slot (`NN.jpg`, 01 is the hero) and is
-served as derived variants named beside it, so a variant is found by its
-name alone: `NN.{ratio}.{width}.{format}`, for example
-`01.4x3.640.avif`. The pipeline makes a variant only for a placement
-that uses it (Orrery made 4:3 and 16:9 crops and retired them unused):
+Every image is a file named by its picture id
+(TA §contracts/curated-files) and is served as derived variants named
+beside it, so a variant is found by its name alone:
+`{id}.{ratio}.{width}.{format}`, for example `alvin.4x3.640.avif`. The
+pipeline makes a variant only for a placement that uses it (Orrery made
+4:3 and 16:9 crops and retired them unused):
 
 | Placement | Ratio | Widths | Where |
 |---|---|---|---|
@@ -208,9 +258,8 @@ that uses it (Orrery made 4:3 and 16:9 crops and retired them unused):
 Each variant is AVIF and WebP with a JPEG fallback, chosen by the page
 with `srcset` and `sizes`, so a phone fetches the 400 px card and a
 desktop the 800 px one. The crop is the largest window of the ratio
-around a focal point, kept in a sidecar file per image (a curator sets
-it; a vision model may propose it, as in Orrery, but the curator
-approves). Every byte written as an image goes through one encoder,
+around the `focal` point of the picture's credit record, which the
+scoring model proposes and a person approves (ADR-007). Every byte written as an image goes through one encoder,
 never trusted as fetched. Variants are recorded in the image entry's
 `modifications` (cropped to a ratio, resized, re-encoded) and bundled
 under the original on the Credits page. CC BY-SA images are cropped and
@@ -221,12 +270,15 @@ the build when the images a first screen loads exceed it on a phone.
 
 Clicking any image opens the gallery of its entry: the image at full
 size with its credit line (title, author, licence, what was changed),
-a counter ("3 of 8"), a thumbnail strip, arrows and swipe to move,
+a counter ("3 of 5"), a thumbnail strip, arrows and swipe to move,
 pinch and double-tap to zoom, Esc or a swipe down to close, focus kept
-inside while it is open, motion cut under reduced motion. The gallery
-has its own address (`?id=alvin&img=3`) so an image can be shared, and
-the next image is preloaded. Orrery's viewer shows one image and its
-credit and closes on a click; the rest is new in Bathys.
+inside while it is open, motion cut under reduced motion. A gallery holds
+five items at most, one of them at most a video (ADR-007); a video has a
+poster, a credit and a licence like a picture, and its player loads when
+the reader chooses it. The open picture is in the address of the
+catalogue or entry (IA §url-structure: `/atlas/asset/alvin?img=3`) so it
+can be shared, and the next image is preloaded. Orrery's viewer shows one
+image and its credit and closes on a click; the rest is new in Bathys.
 
 ### 9. The Library: every link we send people to
 
@@ -242,7 +294,8 @@ agency, mission site, data provider, publisher, encyclopedia, community),
 
 - **Operator first**: the first link on an entry is its operator's own
   page; where the operator publishes in its own language, that link is
-  added too. No entry has an encyclopedia as its only link.
+  added too. A primary source is preferred; where an encyclopedia is the
+  only source there is, it stands (owner, 2026-12-24).
 - **Under every link** a short credit: source, language, last checked.
 - **Normalised**: tracking parameters and mobile prefixes are stripped
   before a link is stored.
@@ -274,8 +327,8 @@ badge. The no-endorsement line covers every logo shown.
   record sets have different keys and checks, and one schema would make
   every field optional, which defeats the gate.
 - **Refuse non-commercial licences outright, as Orrery does.** Set aside
-  by the owner's decision to show CC BY-NC records (2026-12-24). The
-  display scope keeps them out of anything offered for reuse.
+  by the owner's decision to show them, marked and recorded (2026-12-24).
+  The display scope keeps them out of anything offered for reuse.
 - **Credits on each card only, no Credits page.** Set aside: a card can
   carry one line, not the licence, the changes and the other places an
   image is used; and the Credits page is the public bill of materials a
@@ -292,6 +345,8 @@ badge. The no-endorsement line covers every logo shown.
 - Staging and approval add a step before any image ships.
 - Display-only entries make the reuse kit and any download logic check
   the scope of every item they include.
+- Taking the non-commercial items out in one pass leaves some entries
+  with a weaker picture or none.
 - Perceptual-hash checks cost build time; they run on changed images only.
 
 ## Open questions
@@ -304,19 +359,25 @@ badge. The no-endorsement line covers every logo shown.
    verification status and correction history).
 3. Where the review page for staged images lives (a dev-only route, as
    in Orrery, or a pull-request comment).
-4. Whether `/credits` and `/colophon` are surfaces in IA §surfaces or
-   footer pages outside the seven surfaces.
-5. Whether CC BY-NC display is compatible with any future commercial use
-   of Bathys (the owner has not planned one).
+4. Whether a non-commercial licence that also forbids derivatives may be
+   shown uncropped. Until it is answered, §3 refuses it for anything
+   Bathys crops.
+5. Whether videos licensed for non-commercial use are shown, as pictures
+   and models are.
+6. Whether a served drawing record may carry the written brief, the job
+   id and the name of who checked it, and whether the Colophon names the
+   language model that drafted text.
 
 ## Closing evidence
 
-At the gate of the first slice that ships an Atlas page with a reused
-image: the manifests and schemas exist; the build fails on a planted
-image with no record, a planted NC image in a reuse kit, and a planted
-unknown licence; `/credits` and `/colophon` render from the manifests;
-the diff report shows the slice's additions. The mockup's version of
-both pages (below) is the visual reference, not the evidence.
+At the gate of the part of the build that makes it (not yet named): the
+manifests and schemas exist; the build fails on a planted image with no
+record, a planted NC image in a reuse kit, a planted unknown licence, a
+planted fact with no source and a planted model name in a served drawing
+record; the removal pass lists a planted NC picture and builds without
+it; `/credits` and `/colophon` render from the manifests; the diff report
+shows the additions. The mock-up's version of both pages (below) is the
+visual reference, not the evidence.
 
 ## How this closes
 
@@ -330,13 +391,16 @@ both pages (below) is the visual reference, not the evidence.
 ## Links
 
 - BA-06 Provenance and content pipeline; BA-04 §10.3 (licences)
+- ADR-007 (how a picture is chosen), ADR-008 (house styles), PRD-007
 - RFC-004 (content model: verification status, correction history)
 - Orrery: ADR-046 (image sourcing), ADR-047 (provenance), ADR-051 (link
   provenance), `scripts/license-allowlist.ts`, `scripts/IMAGE-PIPELINE.md`
-- The mockup: `web/mockup/vessels.html`, `credits.html`, `colophon.html`
+- The mock-up: `web/mockup/vessels.html`, `credits.html`,
+  `colophon.html`, `library.html`; `scripts/mockup_provenance.py`
 
 ## Changelog
 
+- v0.4 · 2026-12-24 · Brought to the owner's decisions and the revised references: non-commercial pictures and models shown, marked and removable in one pass; the served drawing record names no image model or tool; one source of any kind is enough and nothing is dropped; no error report in V1; authored record fields cited from TA §contracts/curated-files; dataset credits from the build-time snapshot; picture names, focal point and gallery address as ADR-007 and IA have them; an audio manifest listed.
 - v0.3 · 2026-12-24 · The Library (§9): every outbound link registered, operator first, checked offline, listed on a footer page, after Orrery's ADR-051 and `/library`, at the owner's request.
 - v0.2 · 2026-12-24 · Image variants (§7) and the gallery (§8) added after a study of Orrery's image pipeline, which makes only a 1:1 variant and has a minimal viewer.
 - v0.1 · 2026-12-24 · Drafted from the owner's request to carry Orrery's

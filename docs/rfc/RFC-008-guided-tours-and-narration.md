@@ -1,11 +1,11 @@
 # RFC-008 — Guided tours: narrated episodes that drive the interface
 
-> **Status** · Draft v0.2
-> **TA anchor** · TA §components/web-app · TA §constraints/no-browser-storage · TA §constraints/no-machine-made-text · TA §constraints/rtl-from-day-one
-> **Related** · BA-02 §5 (audio tours), BA-05 §8 (story player), RFC-007 (provenance manifests), the mockup's Stories and Globe pages
+> **Status** · Draft v0.3
+> **TA anchor** · TA §components/web-app · TA §contracts/curated-files · TA §constraints/no-browser-storage · TA §constraints/own-origin-only · TA §constraints/no-machine-made-text · TA §constraints/rtl-from-day-one
+> **Related** · BA-02 §5 (audio tours), BA-05 §8 (story player), PRD-003, ADR-002, ADR-003, ADR-004, ADR-012, RFC-007 (provenance manifests), IA §url-structure, the mock-up's Stories pages and Globe tour
 > **Closes into** · ADR-NNN (pending): the episode and stage format and the player; ADR-NNN (pending): who writes and who voices the narration
-> **Closing slice** · The first slice that ships a narrated episode (provisional)
-> **Why this is an RFC** · BA-02 fixes what a tour is; how episodes are stored, timed and played on a phone, how a listener resumes without browser storage, and who writes and voices the narration are open, and the last one collides with a locked constraint.
+> **Closing slice** · The part of the build that makes it (not yet named)
+> **Why this is an RFC** · BA-02 fixes what a tour is; how episodes are stored, timed and played on a phone, how a listener resumes without browser storage, and whether the narration is a recorded voice are open.
 
 ## The question
 
@@ -25,17 +25,28 @@ labelled as such.
 
 Bathys takes the concepts and changes three things. It may not store
 anything in the browser (TA §constraints/no-browser-storage), so resume
-cannot use a cookie. It has a locked constraint against machine-made
-text (TA §constraints/no-machine-made-text), so machine-drafted scripts
-and machine translation need a decision. And it is a mobile app later,
-so lock-screen controls, background audio and offline playback matter
-from the start. The question is the format, the player, and the
-production rules that satisfy all three.
+cannot use a cookie. Its drafted scripts and translations are allowed
+only as disclosed text, reviewed by the owner, with no claim taken from a
+model (ADR-002). And it is a mobile app later, so lock-screen controls,
+background audio and offline playback matter from the start. The question
+is the format, the player, and the production rules that satisfy all
+three.
+
+**What the mock-up shows.** "Take the tour" on the Globe starts the
+Curator Tour: six episodes (the Thistlegorm, Lucky Strike, Gibraltar,
+Cocos Island, the hammerhead corridor, the Challenger Deep), each a few
+caption lines on a fixed clock, with one stage that turns the Globe and
+opens that stop. The player has previous, play and next, a scrubber,
+captions, a transcript in the player, a compact form and stop. There is no
+recorded voice: a Voice button has the browser read the captions. The
+position is in the address, and a shared address opens paused. The
+Stories pages draw an index, one story with chapters, and a player under
+the story that does not yet run.
 
 ## Use cases
 
-- A first-time visitor presses "Take the tour" on Home and is walked
-  through the Globe, Pulse, a place and a story in about ten minutes.
+- A first-time visitor presses "Take the tour" on the Globe, and the
+  planet turns and opens six stops while captions say what they are.
 - A diver on a phone listens to the Thistlegorm site story with the
   screen locked, and the next episode starts on its own.
 - A reader opens a shared link that starts the Gibraltar outflow
@@ -64,8 +75,10 @@ production rules that satisfy all three.
 
 - **No browser storage** (TA §constraints/no-browser-storage): no
   cookie, no localStorage. Locked by the owner.
-- **No machine-made text** (TA §constraints/no-machine-made-text): no
-  machine summaries or translations. Locked; a change needs an ADR.
+- **No claims from a model** (TA §constraints/no-machine-made-text):
+  scripts may be drafted and translated, disclosed and reviewed by the
+  owner (ADR-002); numbers come from data by code and every claim is
+  backed by a record or a cited source.
 - **Own origin only** (TA §constraints/own-origin-only): audio and
   captions are files served from Bathys's origin; text-to-speech runs
   at build time, never from the browser.
@@ -75,7 +88,17 @@ production rules that satisfy all three.
 
 ## Proposed approach
 
-### 1. Episodes, tours and stages
+### 1. Stories
+
+A story is authored files in the web repository, reviewed by commit,
+prerendered and served from Bathys's own origin with no route (ADR-003,
+ADR-004); its fields and a collection's are in
+TA §contracts/curated-files. A story's address is `/stories/{id}`
+(IA §url-structure, proposed). A story and a tour are two things: the
+story is read, the tour drives the Globe. What the player under a story
+plays, and whether its position has an address, is open.
+
+### 2. Episodes, tours and stages
 
 An **episode** is one narrated piece, tied to a page or an Atlas object,
 playable alone. Its files, named by a content hash so a change makes a
@@ -93,8 +116,10 @@ new file and an unchanged one is never regenerated:
 - `stages.json`: the stages, timed against the captions.
 
 A **tour** is an ordered list of episode ids with a title and a
-summary. Candidate tours from BA-02: *The Curator Tour* of Bathys, a
-habitats tour, a Cousteau tour.
+summary. The mock-up draws one, *The Curator Tour* of Bathys; BA-02 also
+names a habitats tour and a Cousteau tour. What TA §contracts/curated-files
+holds of a tour (its episodes' highlight, title and caption lines) is
+what the mock-up's data has; the files above are what this RFC adds.
 
 A **stage** is `{ at, action, hook, params, note }`: `at` in seconds
 from the start of the audio (decimals allowed), `hook` a name from the
@@ -105,7 +130,7 @@ page's `data-tour` attributes. The vocabulary:
 | `cue` | shows a short directive line ("Look at the warm band on the surface") |
 | `flash` | pulses one hooked element |
 | `scroll` | scrolls a hooked element into view |
-| `open` | opens an Atlas entry in its side panel (`id`) |
+| `open` | opens a place's card or panel on the Globe (`id`) |
 | `fly` | moves the Globe camera (`lon`, `lat`, `alt`, `heading`, `seconds`) |
 | `layer` | turns a Globe layer on or off |
 | `dive` | goes below the surface to a depth, or back up |
@@ -119,15 +144,20 @@ next episode. A stage whose hook is missing does nothing (BA-02). A test
 fails the build when a stage names a hook that no page declares, when
 stages are out of order, or when a stage lies past the audio's end.
 
-### 2. The player
+The mock-up's tour uses `open` with a turn of the Globe and nothing
+else. `navigate` has no drawing, and IA §url-structure carries a tour's
+position on the Globe only, so whether a tour leaves the Globe is open.
 
-- **Desktop**: a 360 px panel at the inline end of the page, beside the
-  scene, never covering the Globe's centre.
-- **Phone**: a bottom sheet (about 60 % of the height, expandable),
-  collapsing to a pill (title, play, episode N of M, time) that sits
-  above the tab bar with the safe-area inset.
+### 3. The player
+
+- **Desktop**: a 360 px panel at the bottom, at the inline end, beside
+  the scene (IA §shell-regions), never covering the Globe's centre.
+- **Phone**: a bottom sheet above the phone bar with the safe-area inset,
+  at most about half the height, collapsing to a small bar (play, episode
+  N of M) that leaves the planet in view.
 - **Controls**: play and pause, previous and next episode, a scrubber,
-  speed (0.75 to 1.5), captions on or off, transcript, stop the tour.
+  captions on or off, transcript, the small form, stop the tour; a speed
+  control (0.75 to 1.5) is proposed and not drawn.
   While a tour drives the page, the page says so and offers "take the
   controls", which pauses the tour.
 - **Lock screen and background**: the Media Session API carries title,
@@ -141,42 +171,45 @@ stages are out of order, or when a stage lies past the audio's end.
 - **No autoplay**: a tour starts with a press. A shared link opens the
   player paused at its time, with one press to play.
 
-### 3. Resume and sharing without storage
+### 4. Resume and sharing without storage
 
-The player keeps its state in the address as it plays:
-`?tour=curator&ep=gibraltar-outflow&t=100`. A bookmark, a reload or a
+The player keeps its state in the address as it plays
+(IA §url-structure): `/globe?tour=curator&ep=gibraltar&t=100`. A bookmark, a reload or a
 shared link resumes there; nothing is written to the browser. The
 mobile app may keep the position in its own app storage; that is the
 app's, not the web's, and is a separate decision.
 
-### 4. Who writes and who voices
+### 5. Who writes and who voices
 
 - **Scripts**: drafted with a language model or written by a person, in
   English first, and reviewed by the owner (ADR-002); the authorship is
-  recorded and shown. A text-to-speech voice reads them, disclosed.
+  recorded and shown: the player says "Script drafted with AI, reviewed
+  by the owner". Where there is recorded audio, a text-to-speech voice
+  reads the script, disclosed.
 - **Voices**: a provider-neutral interface with a voices map per
   locale; the provider, voice and model are recorded per episode;
   a cost ledger with a soft and a hard monthly cap stops generation
   before an overrun.
-- **Languages**: English only until the site is stable (BA-04 §12), then
-  the fourteen locales, Serbian in Cyrillic, translated through the
-  owner's own translation service with the glossary as fixed terms and
-  no paid translation (ADR-002). Voices follow the same rule: the owner's
+- **Languages**: V1 is public in English; the other thirteen locales
+  follow once it is stable, Serbian in Cyrillic, translated at build time
+  through the owner's own translation service with the glossary as fixed
+  terms and no paid translation (ADR-002, ADR-012). Voices follow the same rule: the owner's
   own or free providers first, no new spend without the owner's go.
 
-### 5. Transcripts and provenance
+### 6. Transcripts and provenance
 
-Every episode has a transcript page under Stories, with its sources
-and its authorship. The audio manifest (RFC-007) records per episode:
+Every episode has a transcript, shown in the player, with its sources and
+its authorship. A transcript page of its own is not drawn and has no
+address in IA §url-structure. The audio manifest (RFC-007) records per episode:
 `id`, `locale`, `authorship` (written by, reviewed by), `provider`,
 `voice`, `model`, the files and their hashes, `duration`, `chars`,
 `generated_at`. The player's footer names the voice provider and the
 script's author; the Colophon lists every episode.
 
-### 6. Offline and the app
+### 7. Offline and the app
 
-Hash-named files are cached for good by the service worker and the
-app; a tour can be downloaded before a dive trip. Audio is AAC first
+Hash-named files are cached for good. Downloading a tour before a dive
+trip is not in V1 (PRD-003) and belongs with the app. Audio is AAC first
 for iOS and Android, MP3 as the fallback.
 
 ## Alternatives considered
@@ -192,8 +225,9 @@ for iOS and Android, MP3 as the fallback.
   stage timing reliable.
 - **A cookie for resume, as in Orrery.** Ruled out by the owner's lock
   on browser storage; the address does the same work and is shareable.
-- **Machine-drafted scripts, disclosed, as in Orrery.** Ruled out unless
-  the owner changes the no-machine-made-text constraint by ADR.
+- **Scripts written only by a person.** Set aside: ADR-002 allows a
+  script drafted with a language model, reviewed by the owner and
+  disclosed.
 
 ## Trade-offs
 
@@ -202,28 +236,30 @@ for iOS and Android, MP3 as the fallback.
   without the address; that is the price of no storage.
 - Lock-screen control and background audio need testing on real
   iPhones and Androids (BA-04 §21, OQ-56).
-- Person-written scripts are slower to produce than drafted ones.
+- A drafted script waits for the owner's review before it ships.
 
 ## Open questions
 
-1. Answered by ADR-002: scripts and captions are translated through the
-   owner's own service with the glossary.
-2. Answered by ADR-002: scripts may be drafted with a language model,
-   reviewed by the owner, and disclosed.
-3. Which voice provider, and whether one voice per register (tour, site
+1. Whether V1 ships a recorded voice, or captions that the reader's
+   browser reads, as drawn. A browser's voice may be a network service of
+   the browser's maker, which would send the caption off Bathys's origin;
+   not tested.
+2. Which voice provider, and whether one voice per register (tour, site
    story, data story) as Orrery has personas.
-4. Whether tour start, completion and drop-off are measured (the
-   analytics RFC).
-5. Where the "Take the tour" entry sits on a phone, where the tab bar is
-   already full.
+3. Whether tour start, completion and drop-off are measured (RFC-009).
+4. Where the "Take the tour" entry sits on a phone and on Home; the
+   mock-up puts it at the top of the Globe.
+5. Whether a tour may leave the Globe, and what address it then carries.
+6. What the player under a story plays.
 
 ## Closing evidence
 
-At the gate of the first slice that ships a narrated episode: one
-episode with script, audio, aligned captions, transcript and stages;
-the build fails on a missing hook and on an out-of-order stage; the
-episode plays on the owner's iPhone with the screen locked and resumes
-from a shared link at its time; captions turn on under reduced motion.
+At the gate of the part of the build that makes it (not yet named): one
+episode with script, captions, transcript and stages, and audio with
+aligned captions if V1 ships a voice; the build fails on a missing hook
+and on an out-of-order stage; the episode plays on the owner's iPhone,
+with the screen locked where there is audio, and resumes from a shared
+link at its time; captions are on under reduced motion.
 
 ## How this closes
 
@@ -234,13 +270,16 @@ from a shared link at its time; captions turn on under reduced motion.
 
 ## Links
 
-- BA-02 §5 (audio tours), BA-05 §8 (story player)
+- BA-02 §5 (audio tours), BA-05 §8 (story player), PRD-003, ADR-002
+- The mock-up: `web/mockup/stories-index.html`, `stories.html`,
+  `tour.js`
 - RFC-007 (provenance manifests)
 - Orrery: PRD-016, RFC-019, ADR-075, `src/lib/audio-tour.ts`,
   `content/episodes/README.md`, `docs/guides/audio-pipeline-setup.md`
 
 ## Changelog
 
+- v0.3 · 2026-12-24 · Checked against the mock-up and PRD-003: what the mock-up shows written in; stories as files on the own origin and the tour's address on the Globe; drafted scripts no longer treated as ruled out; V1 in English; no offline download in V1; recorded voice, a tour leaving the Globe and the story player listed as open.
 - v0.2 · 2026-12-24 · Open questions 1 and 2 answered by ADR-002 (the owner: machine translation through the owner's service and AI-drafted scripts are allowed; no new spend).
 - v0.1 · 2026-12-24 · Drafted from the owner's request to bring Orrery's
   guided tours to Bathys, after a study of Orrery's tours.

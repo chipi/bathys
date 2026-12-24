@@ -1,0 +1,160 @@
+# UXS-005 — Pulse and an event's page
+
+> **Status** · Draft v0.1 · 2026-12-24  
+> **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/pulse.html`, `event.html`, `mockup.js`,
+> `base.css`, `flavors.css`)  
+> **IA anchor** · IA §surfaces/pulse · IA §url-structure · IA §shell-regions · IA §shared-tokens  
+> **Related PRD** · PRD-002  
+> **Related ADRs** · ADR-002, ADR-011  
+> **Related RFC** · RFC-001 (daily jobs and their run record), RFC-014 (sources, not yet written)
+
+## Why this UXS exists
+
+A number about the ocean is only useful with its date, its source and its status beside it. This contract fixes where
+those sit, so that no figure or event on Pulse is ever shown bare.
+
+## Principles
+
+- A calm instrument panel: large light figures, much room, no red banners and nothing that blinks.
+- Every figure carries "as of" and a source directly under it.
+- A status is a word in a badge. Colour repeats it and never replaces it.
+- A retraction stays where the original stood, marked.
+- How it was made is on the same page as what it says.
+
+## Scope
+
+In scope · the Pulse page (head, anomaly globe with four figures and a range control, events table, the month's chart,
+method block) and one event's page (head, day-by-day chart, method, verification, corrections, related), on desktop
+and phone.  
+Non-goals · the top bar, phone bar and footer (UXS-003); the evidence drawer (the shell's, IA §shell-regions); the
+Atlas entry panel (UXS-002); Home's "ocean today" (UXS-010); how anything is computed or detected.  
+Boundary note · Behaviour rules belong in an RFC, not here. When figures refresh, how an event is detected, confirmed
+and retracted, and what a range shows belong to RFC-001 and RFC-014.
+
+Not drawn yet, so not specified: what the range control shows for 30 days, a year and the whole record; an event page
+for a confirmed or a retracted event, or for a bleaching alert or a cyclone; a filled corrections box; a list of past
+or all events; the strip of expeditions, species and other news that BA-02 §4 names.
+
+Science Lens · the head of the anomaly section, each of the four figures, the chart titles and the method block leave
+room for one annotation of the Lens beside their text. UXS-003 draws it.
+
+## Theme
+
+Dark only. Both pages share one ground: `#061626` at the top through `#050b14` to `#030913`, fixed behind the page,
+with a faint amber glow at the upper right and a faint green one at the lower left.
+
+## Tokens
+
+### Inherited from IA
+
+`--accent`, `--ink`, `--muted`, `--rule`, `--link`, `--gutter`, `--radius-ctl`, `--ok`, `--warn`, `--chart`,
+`--chart-fill`, `--cool`, `--mid`, `--warm`, `--c-place`, `--c-exp`, and the display, text, name, label and mono
+families of IA §shared-tokens/type-tokens.
+
+### Defined here
+
+| Token | Value | Purpose |
+|---|---|---|
+| label text | `#7fa2b2` | Upper-case labels over figures and panels |
+| event figure | `#bdf6e6` | The key figures on an event's page (pale aqua; whether it stands is open) |
+| row light | `linear-gradient(90deg, rgba(242, 184, 75, 0.1), transparent 80%)` | Under a pointed-at event row |
+| panel light | amber radial glow at `rgba(242, 184, 75, 0.06)` | A side panel on the event page |
+| scale stops | `--cool`, `#8fb8d8`, `--mid`, `#f0a47a`, `--warm` | The anomaly legend |
+
+## Layout
+
+```text
+Pulse, 900px and up (page up to 1240px)
+┌────────────────────────────────────────────────────────────┐
+│ Pulse                                                      │
+│ The ocean now, set in its record since 1981.               │
+│ Sea surface anomaly              (Today 30 d 1 y 1981)     │
+│   figure 1        ______________         figure 3          │
+│                 /                \                         │
+│                |  anomaly globe   |                        │
+│   figure 2      \ ______________ /       figure 4          │
+│                   legend · caption                         │
+│ Events                                            12 open  │
+│ EVENT       PLACE        SINCE   SEVERITY   STATUS         │
+│ …                                                          │
+│ This month in the ocean   ─ chart ─                        │
+│ ▸ How this is made                                         │
+└────────────────────────────────────────────────────────────┘
+
+An event, 960px and up
+┌───────────────────────────────────────────┬────────────────┐
+│ Pulse / Events / name                     │                │
+│ Name                                      │                │
+│ Event · day · category   [status]         │                │
+│ SINCE   PEAK (i)   AREA   STATUS          │                │
+│ stamp                                     │                │
+├───────────────────────────────────────────┤ Verification   │
+│ Day by day ─ chart ─                      │ Corrections    │
+│ ▾ How it was detected                     │ Related        │
+└───────────────────────────────────────────┴────────────────┘
+```
+
+| Region | Rule |
+|---|---|
+| Head | Title in the display family, `clamp(2.3rem, 5vw, 3.6rem)`; one line in `--muted` under it. |
+| Section head | Heading `clamp(1.35rem, 2.6vw, 1.9rem)` at the left; a control or a stamp at the right on the same baseline. |
+| Range control | Four pills, 36px high, 0.8rem, hairline border and `--muted` text. |
+| Orbit | From 900px: three columns, the globe in the middle (320 to 420px), 32px apart, vertically centred. The left pair of figures is right-aligned. The upper figure of each side rises and the lower drops by 30% of its height, so the four sit around the disc. Below 900px: the globe first, then the four figures two to a row. |
+| Figure | Label; the value at `clamp(2rem, 4vw, 2.8rem)`, in the display family at weight 300 with tabular numerals; the change in mono 0.82rem `--muted`; the stamp "as of date · source" in mono 13px `--muted`. |
+| Anomaly globe | The render clipped to a circle, warm and cool washes over it at 75% opacity with soft edges, an amber halo around it. Under it the legend (title naming the baseline, 8px bar, three ticks) and a caption with product, day, grid and the render's credit, each at most 320px wide and centred. |
+| Events table | Columns Event, Place, Since, Severity, Status. Headings in capitals 0.7rem `--muted` over a stronger rule; rows 0.9rem over hairlines. The event is a link; the place is a linked name in italic with its kind dot; date and severity in mono; status a badge. A retracted row keeps its place, its badge in `--muted` with the word struck through. |
+| Events, below 641px | No column headings. Each event is a two-line block over a hairline with the badge at the right across both lines, fully visible; date and severity in `--muted` 0.85rem. |
+| Month chart | Heading 1.4rem, then a full-width chart 120px high: line in `--chart`, fill in `--chart-fill`, a dashed zero line, a dot on the last day; month names in mono 12px under it. |
+| Method block | A rule, then a summary row at least 44px with a chevron and, on Pulse, a teaser in `--muted`. Open: term in bold, text in `--muted`, and on Pulse a ruled table of robustness with STRONG in `--ok`, MODERATE in `--warn`, WEAK in `--muted`, each as a word. Closed on Pulse, open on an event. |
+| Badge | A pill in mono capitals 12px with a glow dot, tinted by its own colour: detected `--warn`, confirmed `--ok`, retracted `--muted`. |
+| Event breadcrumb | 0.85rem `--muted`: Pulse / Events / the event. |
+| Event head | Name `clamp(2.2rem, 5vw, 3.6rem)`; kind, day and category in `--muted` beside the badge; four key figures in a wrapping row, label over value at 1.35rem in the event figure colour, with an evidence marker under a sourced one; then the stamp. |
+| Event body | From 960px two columns, 1.7 to 1, 56px apart; one column below. |
+| Day by day | Heading 1.4rem, the 120px chart with the threshold as a dashed line across it, dates under it, and a stamp that says what the dashed line is and against which years. |
+| Verification | A ruled list, date then text, date in mono `--muted` in a column 4.5rem wide; a step not yet reached has a dash for a date. |
+| Corrections | A sentence in the stamp style; "None for this event" when there is nothing. |
+| Related | Linked names with kind dots, one per line: the place, all open events, the event on the Globe. |
+
+## Component states
+
+Static appearance per state. No timing and no transitions.
+
+| State | Appearance |
+|-------|------------|
+| Default | As in Layout. "Today" is the chosen range; Pulse's method block is closed. |
+| Hover | A link turns `--accent`. An events row takes the row light. A linked name's underline takes its kind's colour. An evidence marker fills with `--accent`. |
+| Active | The chosen range pill has `--ink` text and border. An open method block's chevron points up. |
+| Focus | A 2px outline in `--accent`, offset 3px, on links, pills, summaries and evidence markers. |
+| Disabled | No control is drawn disabled. |
+| Loading | Not drawn. |
+| Empty | Corrections reads "None for this event. Corrections stay visible on the record." A verification step not yet reached reads "Awaiting an authoritative source". A day with no open events is not drawn. |
+| Error | Not drawn: a missing figure, a failed globe or chart, an address that names no event. |
+
+## Accessibility
+
+- `--ink`, `--muted` and the label text are above 6:1 on the page ground.
+- Status is a word in every badge; the retracted word is struck through as well as greyed.
+- The table is a table with column headings; on a phone, where the headings are not shown, each value still says what
+  it is to a screen reader.
+- The anomaly globe and each chart have a text alternative that states what they show and their direction.
+- The range pills are a group with a pressed state. Pills, links in the table and evidence markers are at least 44px
+  to touch on a phone.
+- No horizontal page scroll at 390px.
+
+## Acceptance criteria
+
+- [ ] All four figures have a value, a change, an "as of" date and a source, at every width.
+- [ ] The legend and every anomaly or threshold states its baseline years.
+- [ ] A retracted event stays in the table with its badge.
+- [ ] At 390px every badge is fully visible and the four figures sit two to a row under the globe.
+- [ ] The dashed line on the event chart is the threshold its stamp describes.
+- [ ] The evidence marker on a figure opens claim, observation and source.
+- [ ] No "sample" mark and no "Spot an error?" link is on either page.
+- [ ] No turquoise is used.
+- [ ] No console errors, and no horizontal scroll at 390px.
+- [ ] Each of the eight states above that is drawn matches the mock-up.
+
+## Changelog
+
+- v0.1 · 2026-12-24 · Written from the mock-up. The pages, scripts and stylesheets were read as code and not opened
+  in a browser. Loading and error states are not drawn.

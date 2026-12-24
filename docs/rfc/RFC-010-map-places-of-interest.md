@@ -1,21 +1,21 @@
 # RFC-010 — Places of interest on the Globe: pins, tiers, cards and the way down
 
-> **Status** · Draft v0.3
-> **TA anchor** · TA §components/globe-engine · TA §components/atlas-id · TA §components/rendered-assets · TA §constraints/performance-gate
-> **Related** · BA-02 §9, 3D scenes (models at places of interest, owner, 2026-12-24), ADR-001 (CesiumJS), RFC-007 (provenance, variants), RFC-008 (tours), RFC-004 (content model), the mockup's Globe, Atlas and Map uses pages, prototype 01
+> **Status** · Draft v0.4
+> **TA anchor** · TA §components/globe-engine · TA §components/tile-set · TA §components/rendered-assets · TA §contracts/route-table · TA §contracts/curated-files · TA §contracts/atlas-id · TA §constraints/performance-gate · TA §constraints/webgl2-with-fallback
+> **Related** · PRD-001, BA-02 §9 and BA-04 §19 (models at places of interest, owner, 2026-12-24), ADR-001 (CesiumJS), ADR-006, ADR-010, ADR-011, IA §url-structure, RFC-004 (content model), RFC-007 (provenance, variants), RFC-008 (tours), the mock-up's Home, Globe and Atlas pages, prototype 01
 > **Closes into** · ADR-NNN (pending): the place-of-interest record and its tiers; ADR-NNN (pending): 3D models and tracks on the Globe
-> **Closing slice** · The first slice that puts Atlas places on the Globe (provisional)
+> **Closing slice** · The part of the build that makes it (not yet named)
 > **Why this is an RFC** · The owner wants the Globe's layers to carry clickable places that open a card and let the visitor zoom down to more detail (a wreck model, a reef, a migration path); which records, which tiers, which imagery at each, and what a phone can carry are open.
 
 ## The question
 
-The Globe shows layers (events, life, seafloor and places, vessels and
-instruments) but its places are labels, not doors. The owner wants each
-layer to carry places worth stopping at: a wreck, a reef, a vent field,
+The Globe, at `/globe` (Home, at `/`, has its own smaller globe), shows
+layers (highlights, now, life, seafloor and places, vessels and
+instruments). The owner wants each layer to carry places worth stopping
+at: a wreck, a reef, a vent field,
 a seamount where hammerheads school, the corridor blue whales follow, a
-heatwave's footprint. Clicking one shows a card; the card opens the
-entry's side panel with its own shareable address (the catalogue
-template); zooming in brings more detail, down to a model of the wreck
+heatwave's footprint. Clicking one shows a card or a side panel that
+ends in the way to the entry's own page in the Atlas; zooming in brings more detail, down to a model of the wreck
 or the reef; and every panel links to the Science chapter that explains
 what is seen.
 
@@ -29,6 +29,19 @@ for phones. Bathys has a different engine (CesiumJS, ADR-001), real
 terrain and tiles of its own, and ocean subjects that move (animals,
 ships, floats). The question is the record, the tiers and the budgets.
 
+What the mock-up draws today:
+
+- a Highlights layer with ten stops, each opening a **card** (kind, name,
+  two facts, what is in hand, one link, "Go deeper");
+- one **side panel**, for Lucky Strike (a paragraph, position, depth, year
+  found, today's sea surface anomaly, "Open the Atlas page"), reachable
+  only with Highlights switched off;
+- a layer panel in which only the Highlights switch draws, and on Home a smaller
+  globe with three pins that link to other pages.
+
+It does not draw a panel for any other place, what a highlight's card
+leads to inside the Globe, tiers, tracks with stops or models.
+
 ## Use cases
 
 - A diver taps the pin on the Strait of Gubal, sees the Thistlegorm's
@@ -37,8 +50,10 @@ ships, floats). The question is the record, the tiers and the budgets.
 - A student turns on Life, sees the Cocos–Galápagos corridor drawn as
   tracks of tagged hammerheads, taps a stop, and reads the Science
   chapter on seamounts.
-- A visitor shares the address of the Lucky Strike panel; the link opens
-  the Globe there with the panel open.
+- A visitor shares a highlight's Globe address
+  (`/globe?hero={id}`, IA §url-structure); the link opens the Globe there
+  with the card open. The address of the Lucky Strike entry,
+  `/atlas/place/{id}`, opens the entry.
 - A phone on a slow connection shows the pins and cards but not the
   models.
 - A visitor turns on Organizations and sees where WHOI, JAMSTEC, Ifremer
@@ -52,7 +67,8 @@ ships, floats). The question is the record, the tiers and the budgets.
 2. Detail that grows with zoom, chosen by size on screen, capped per
    place.
 3. Every tier names its source, its resolution and its uncertainty.
-4. A card on tap, the side panel on "more", a shareable address for both.
+4. A card or panel on tap, the entry's own page one step further, and an
+   address for what is open.
 5. A phone budget the Globe never exceeds.
 
 ## Constraints
@@ -60,8 +76,21 @@ ships, floats). The question is the record, the tiers and the budgets.
 - **CesiumJS** (ADR-001), with the prototype's terrain and imagery tiles.
 - **Performance gate** (TA §constraints/performance-gate): the Globe holds
   its frame rate on the reference phone.
-- **Atlas ids** (TA §components/atlas-id): a place's address is its Atlas
-  address; the Globe adds the camera.
+- **Atlas ids** (TA §contracts/atlas-id): a place on the Globe is keyed by
+  the id its Atlas address carries. Every entry has its own page,
+  `/atlas/{kind}/{id}`, shown on its catalogue as the panel, and its
+  article at `/atlas/{kind}/{id}/story`; the separate full page for a
+  place folds into the panel and the article (owner, 2026-12-24).
+- **Data layers come from routes** (owner, 2026-12-24;
+  TA §contracts/route-table). The daily maps are picture tiles the route
+  answers with, and the value under the pointer is a second call.
+  Protected-area outlines are drawn into tiles and the shapes never reach
+  the browser; a route names the area under a click. Every record layer
+  is capped by window and count (RFC-002), so a wide view draws less than
+  is held.
+- **The ground is static tiles** on Bathys's own origin (ADR-010).
+- **Without WebGL 2** every scene has a 2D equivalent
+  (TA §constraints/webgl2-with-fallback).
 - **Provenance** (RFC-007): every tile, model and track has a record.
 
 ## Proposed approach
@@ -69,20 +98,14 @@ ships, floats). The question is the record, the tiers and the budgets.
 ### 1. The record
 
 A place of interest is an Atlas entry (place, research asset, mission,
-species, event) plus a map sidecar, joined by id, so the Atlas record is
-untouched and an entry without a sidecar is not on the map.
-
-| Field | Meaning |
-|---|---|
-| `id`, `kind`, `layer` | the Atlas id, the Atlas kind, the Globe layer that shows it |
-| `geometry` | a point, a footprint polygon (a reef, a protected area, a heatwave), or a track |
-| `depth_m` | depth of the place, so a pin sits on the seabed, not the surface; empty for a place on land |
-| `on_land` | true for a place on land (an organization's headquarters, a port, a station ashore); its pin sits on the ground |
-| `tier_max` | the deepest tier this place offers (0 to 3) |
-| `tiers` | per tier: what is drawn, its source, resolution and uncertainty |
-| `stops` | for a track: points with stable ids, labels and dates |
-| `science` | the Science chapters it links to |
-| `card` | the short facts shown on tap |
+species, event) plus what the map needs, joined by id, so an entry with
+nothing for the map is not on it. The authored fields are in
+TA §contracts/curated-files and what reaches a row in
+TA §contracts/curated-import and §contracts/data-dictionary. Beyond
+those, the Globe needs to know which layer shows the entry, the deepest
+tier it offers and what each tier draws from, the stops of a track,
+whether it stands on land, the facts of its card and which entries are
+highlights. Where these are written is for TA to say.
 
 ### 2. Tiers, by size on screen
 
@@ -105,7 +128,9 @@ need to: the prototype's terrain is already at true scale to level 13.
 ### 3. Places on land
 
 An organization in the Atlas has its headquarters on the map, in an
-Organizations layer: a pin on land at the address it publishes, tinted
+Organizations layer (not in the mock-up's layer panel, which shows one
+organization among the highlights): a pin on land at the address it
+publishes, tinted
 with the organization's colour (the catalogue's operator colours). These
 are the first places of interest that are not in the ocean; home ports,
 field stations and ground stations may follow. A land place reaches tier
@@ -117,8 +142,8 @@ one, recorded with its source (RFC-007).
 ### 4. Tracks
 
 A track is a line with stops: a tagged animal's path, a ship's cruise, a
-float's drift. Each stop has an id that is part of the address
-(`…?stop=2026-12-21`). Tracks are drawn as lines on the sea surface or
+float's drift. Each stop has an id that can be part of the address
+(`…?stop=2026-12-21`, proposed; IA §url-structure does not list it). Tracks are drawn as lines on the sea surface or
 at their depth, tinted by layer; a track may be played back in time
 with the time scrubber. Animal tracks come from tagging datasets whose
 licence allows showing (RFC-007, display scope); where only a published
@@ -126,23 +151,35 @@ map exists, the track is drawn as a corridor, said to be approximate.
 
 ### 5. Card, panel, Science
 
-- **Card** on tap: name, kind and layer chips, two or three facts, one
-  photo, "More" and "Zoom in".
-- **Side panel** on "More": the catalogue template's panel (Overview,
-  Gallery, Story, Learn), at the entry's Atlas address with the Globe's
-  camera in the query, so the shared link opens the Globe there with the
-  panel open.
-- **Learn** lists the Science chapters the place links to; every Science
-  chapter lists the places that show it. Links both ways are checked by
-  the build.
+- **Card**, for a highlight, as the mock-up draws it: the kind, the name,
+  two facts, a line on what is in hand, one link, and "Go deeper", which
+  turns on the whole layer and flies there. It has no photograph.
+- **Side panel**, for a place pinned on the Globe (IA §shell-regions: at
+  the right, 380 px; in the page flow below 900 px). Proposed: what the
+  Lucky Strike panel holds (a short paragraph, position, depth, when
+  found, what the sea surface above is doing today), each value opening
+  to its evidence, then one photograph with its credit, and the link to
+  `/atlas/{kind}/{id}`. Today's values come from the route for a place
+  (TA §contracts/route-table); the rest comes from the entry's files. It
+  is not the catalogue's panel (UXS-002) and has no tabs.
+- **To draw first.** Only one such panel is in the mock-up. The panel for
+  other places and kinds, its empty and unavailable states, how it sits
+  with the card and its phone form are drawn in the mock-up before
+  UXS-004, its visual contract, is final.
+- **Science.** The panel and the entry lead to the Science chapters the
+  place links to, through the Science Lens (in V1, not yet drawn), and a
+  chapter lists the places that show it. The build checks links both
+  ways.
 - **Source card** at tier 2 and 3: the imagery's source, resolution and
   product, and the position's uncertainty in metres.
 
 ### 6. Phone budgets
 
-- A quality chip (auto, low, high) in the address; low by default when
-  the phone asks to save data or to reduce motion. Low keeps tier 0 and
-  1 and the cards, and loads tier 2 and 3 only on a press.
+- The quality tier is detected on each visit and never stored
+  (TA §constraints/no-browser-storage); a chip (auto, low, high) may
+  change it. Low is the default when the phone asks to save data or to
+  reduce motion: it keeps tier 0 and 1 and the cards, and loads tier 2
+  and 3 only on a press.
 - Models are 3D Tiles or glTF within a size cap per model; a model over
   the cap is offered as "Load the model (~8 MB)".
 - The places within view are loaded from a small index per region, not
@@ -155,8 +192,9 @@ one place for each kind of wonder, spread across the oceans, each in its
 kind's colour, so the first look shows the range of what Bathys holds.
 Each hero is a door: its card offers "Go deeper", which turns on its
 full layer (all hammerhead records, every reef, every wreck) and flies
-there. The Curator Tour (RFC-008) visits the heroes in order. The first
-set, with what is in hand on 2026-12-24:
+there. The Curator Tour (RFC-008) visits six of them. A card's address is
+`/globe?hero={id}`. The set the mock-up draws, with what is in hand on
+2026-12-24:
 
 | Hero | Kind | In hand | Tier it reaches now |
 |---|---|---|---|
@@ -179,7 +217,9 @@ show its tier honestly says so on its card.
 
 Every tile, model, 360 view and track has a record in RFC-007's
 manifests; a model's survey and its licence are on the Credits page;
-our own renders are on the Colophon.
+our own renders are on the Colophon. A model or picture licensed for
+non-commercial use is shown, marked on its credit line and recorded for
+removal (RFC-007).
 
 ## Alternatives considered
 
@@ -206,10 +246,10 @@ our own renders are on the Colophon.
 
 ## Open questions
 
-1. Proposed in §7: heroes on a mixed opening map. Open: the owner's
-   choice of the first set, and whether the owner's own places are heroes
-   or a layer of their own.
-2. Where wreck and reef models come from, and under which licences.
+1. Whether the owner's own places are highlights or a layer of their own.
+2. Where wreck and reef models come from, and under which licences. The
+   owner wants them from the start (BA-04 §19); PRD-001 leaves models to
+   walk around out of V1. Which tier 2 and 3 parts V1 holds is open.
 3. Which tagging datasets may be shown for hammerheads and blue whales.
 4. Whether a tour stage can set a tier (`dive` already enters tier 3).
 5. Whether the time scrubber plays tracks on the Globe or only in the
@@ -217,15 +257,19 @@ our own renders are on the Colophon.
 6. Which other places on land belong on the map (home ports, field
    stations, ground stations), and whether a line joins an organization
    to its fleet's positions.
+7. What address an open panel has when its place is not a highlight, and
+   whether a link from an entry can open the Globe at it.
+8. Whether the pins of curated places come from a route, as the data
+   layers do, or from the site's files.
 
 ## Closing evidence
 
-At the gate of the first slice with Atlas places on the Globe: three
-places across two layers reach tier 2, one reaches tier 3; the phone
-holds the performance gate with ten places above tier 0; a shared
-address opens the Globe at the place with its panel; the build fails on
-a place with no provenance for its tiles or a Science link that does
-not exist.
+At the gate of the part of the build that makes it (not yet named): the
+side panel is drawn in the mock-up; three places across two layers reach
+tier 2, one reaches tier 3; the phone holds the performance gate with ten
+places above tier 0; a highlight's shared address opens the Globe with
+its card; the build fails on a place with no provenance for its tiles or
+a Science link that does not exist.
 
 ## How this closes
 
@@ -234,13 +278,15 @@ not exist.
 
 ## Links
 
-- ADR-001 (CesiumJS); RFC-004, RFC-007, RFC-008
+- ADR-001 (CesiumJS), ADR-010 (tiles); PRD-001; RFC-004, RFC-007, RFC-008
+- The mock-up: `web/mockup/explore.html`, `heroes.js`, `index.html`
 - Orrery: PRD-014 (surface hotspots), RFC-017, ADR-061 (sites as
   rectangles), ADR-062 (the flat patch), ADR-073 (texture LOD),
   ADR-074 (panoramas)
 
 ## Changelog
 
+- v0.4 · 2026-12-24 · Brought to the owner's decisions and the revised references: Home at `/` and the Globe at `/globe`; every entry its own page, the full place page folded away; data layers from routes, daily maps as picture tiles, protected areas drawn into tiles, record layers capped; the record's fields cited from TA; the card as drawn and the side panel as a proposal still to be drawn.
 - v0.3 · 2026-12-24 · §7, the first places: heroes on a mixed Highlights layer as the entry point, at the owner's suggestion.
 - v0.2 · 2026-12-24 · Places on land (§3): organizations' headquarters in an Organizations layer, at the owner's request.
 - v0.1 · 2026-12-24 · Drafted from the owner's request for clickable
