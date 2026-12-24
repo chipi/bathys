@@ -25,8 +25,11 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D15 | Protected-area outlines | "Drawn into tiles; exception to routes": the browser never receives the shapes; a route gives the name and category of the area under a click. The one exception to D8; closes O13 | TA route 14; RFC-011, RFC-014 |
 | D16 | Are pictures licensed for non-commercial use shown? | "Shown, marked, each recorded": shown with the licence on the credit line, each listed so they can be removed in one pass if Bathys ever takes money | RFC-007; BA-03, BA-06; PRD-007 |
 | D17 | What opens when something on the Globe is pressed? | "Small card, then the Atlas panel": a press opens a small card on the globe (name, one line, one picture); its button opens the same panel the Atlas uses, over the Globe. The Globe's separate side panel goes away. Closes O20 | TA only so far. Not yet drawn in the mock-up and not yet in UXS-004, RFC-010, PRD-001 or IA, which still describe the side panel |
-| D18 | Does a guided tour ship with a voice in V1? | In the owner's words: "Skip for v1". My reading, to confirm: no voice in V1; the tour runs on its captions. The other reading is that guided tours themselves wait until after V1 | RFC-008, UXS-006, PRD-003 |
+| D18 | Guided tours in V1 | First answer, in the owner's words: "Skip for v1". Asked again for its exact meaning: "No guided tours in V1". Guided tours wait until after V1 altogether; stories in V1 are the written stories; the tour player comes out of the mock-up and the V1 documents. Closes O41 | RFC-008, UXS-006, PRD-003, the mock-up (not yet) |
 | D19 | Things the mock-up shows that have no source, and layers whose terms are unread | "Find sources; ship each when it has one": nothing is dropped from the plan; each goes live only when its source is real and its terms are read, and is absent until then, never shown with sample data. Closes O21 and O22 | RFC-014, PRD-001, PRD-002 |
+| D20 | The order of the one build | "Static part first, then data": part 1 is the site built from files (Home, the Atlas with its five catalogues, feature articles, Science with the Lens, the Lab, Sources, search); part 2 is the platform side (jobs, tables, routes, Pulse and events); part 3 is the Globe on the real engine with its layers. One V1 and one release; each RFC closes at its part. Closes O94 | The definition set §4; TA `map` (not yet) |
+| D21 | The ADRs of this pass that later answers overtook | "Correct in place, this once": ADR-003 to ADR-012 are drafts of the definition pass and are corrected directly, each with a Changelog line. The append-only rule applies from the sign-off of the set | ADR-003, 006, 010, 011, 012 (not yet) |
+| D22 | Private repository details that reached this repository's history | "Leave the history": the file names and commit id stay in the earlier versions; no rewrite | none |
 
 ## Already said by the owner, found when the writers asked
 
@@ -67,7 +70,6 @@ same thing. Grouped by what they hold up; asked in this order.
 | # | Question | What waits on it |
 |---|---|---|
 | O40 | How many stories does V1 ship, and which? The mock-up counts 18 and writes part of one | PRD-003, UXS-006, the writing plan |
-| O41 | Does a guided tour ship with a recorded voice, or are captions read by the visitor's browser? Does the story player stay with only a play button? May a tour leave the Globe? | RFC-008, UXS-006 |
 | O42 | Should a story look like a feature article, or stay a different thing? | UXS-006, UXS-001 |
 
 ### Atlas and content
@@ -115,11 +117,11 @@ same thing. Grouped by what they hold up; asked in this order.
 | O91 | Jobs: our own worker now, or build the platform's data jobs first? May the platform pin name a commit not yet on its main branch? | RFC-001, RFC-016 |
 | O92 | May the spike install the web framework and what the extension needs, in a folder of its own? Which development dependencies are approved for the first scaffold? | RFC-017, RFC-016 |
 | O93 | Git tracks none of the mock-up's pictures. May our drawings be committed, and other people's be fetched at build time? | RFC-015, RFC-007 |
-| O94 | The named parts of the one build | The closing part of most RFCs; proposed with the build plan |
 | O95 | The second sea imagery set (956 MB): ship it, replace the older one, or leave it out? | RFC-011 |
 
 ## Changelog
 
+- 2026-12-24 · D18 settled (no guided tours in V1); D20 to D22 answered after the independent review.
 - 2026-12-24 · D17's "written into" corrected: the row named three places where it was not written (found by the independent review).
 - 2026-12-24 · D17 to D19 answered.
 - 2026-12-24 · The open list rebuilt from the findings of waves 2 and 3: 38 questions in eight groups (the commit message said 37).
