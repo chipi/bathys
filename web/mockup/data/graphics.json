@@ -212,7 +212,7 @@
   "style": "ink and wash",
   "name": "Killer whale",
   "sci": "Orcinus orca",
-  "look": "A tall dorsal fin, a white eye patch and a grey saddle behind the fin, which is how each whale is told apart.",
+  "look": "A white eye patch and a grey saddle behind the dorsal fin. The shape of the saddle and the nicks in the fin are how each whale is told apart.",
   "tool": "image model",
   "model": "nano_banana_3",
   "job_id": "9f5a4d3f-6d0f-474f-9028-026a4283dc80",
@@ -413,10 +413,10 @@
     0,
     0,
     "Winter, the outer coast",
-    "K and L pods range south along the open coast, still after Chinook"
+    "K and L pods range south along the open coast, mostly after Chinook"
    ]
   ],
-  "note": "After Hanson et al. 2021. Schematic, not to scale.",
+  "note": "After Hanson et al. 2021 for winter and the earlier studies it cites for summer. Schematic, not to scale.",
   "reference": {
    "file": "Orcinus orca NOAA 2.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Orcinus_orca_NOAA_2.jpg",

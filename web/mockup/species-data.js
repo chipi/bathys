@@ -39,7 +39,7 @@
     species("orca", "Killer whale", "whale", "Whale", "southern-residents", "orca",
       ["The Southern Residents are fish-eaters, and above all eaters of Chinook salmon. Each whale is known by the shape of its dorsal fin and the grey saddle patch behind it.",
         "They have a home range that shifts with the salmon runs, from the inland waters of Washington and British Columbia out along the open coast."],
-      [...fact("southern-residents", "Whales", "Southern Residents"), ...fact("southern-residents", "Coast diet"), ...fact("southern-residents", "Pods"), ...fact("southern-residents", "Status")]),
+      [...fact("southern-residents", "Whales", "Southern Residents"), ...fact("southern-residents", "Diet"), ...fact("southern-residents", "Pods"), ...fact("southern-residents", "Status")]),
     species("scalloped-hammerhead", "Scalloped hammerhead", "shark", "Shark", "galapagos-hammerheads", "hammer",
       ["All nine hammerheads are known by their flattened heads. The scalloped hammerhead is named for the notches along the front edge of its own.",
         "By day adults school in hundreds over a few seamounts and island slopes; at night they hunt alone."],
