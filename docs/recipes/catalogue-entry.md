@@ -70,11 +70,14 @@ is the most prominent of its kind first (the curated-not-bulk rule in the build 
 - A fact not read on a source is left out or the record carries `v: false`. An invented stand-in carries
   `sample: true`.
 
-### 3. The photo
+### 3. The pictures
 
-Ask the owner first. Otherwise one openly licensed photo, with a record in `web/mockup/img/assets/credits.json`
-keyed by the entry's id (`file`, `title`, `author_or_credit`, `licence`, `source_page_url`). An entry with no photo
-shows a drawing of its kind, or borrows a named asset's photo with that photo's credit.
+Follow [Picking pictures](picking-pictures.md): ask the owner first, collect several candidates, score each with
+the local vision model, pick the hero from those at 4 or 5, on its scale of 1 to 5, that show the thing itself, and fill a gallery of
+two to five items, one of which may be a video. Each picture in use has a record in
+`web/mockup/img/assets/credits.json` keyed by the entry's id (`file`, `title`, `author_or_credit`, `licence`,
+`source_page_url`, and the score fields that recipe names). An entry with no picture at the bar shows our own
+drawing of the thing or the drawing of its kind. An organization does not borrow the hero of something it runs.
 
 ### 4. Look at it
 
