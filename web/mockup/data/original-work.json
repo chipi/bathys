@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T20:00:37+00:00",
+ "generated_at": "2026-12-24T20:10:32+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -607,7 +607,7 @@
    "section": "Generated illustrations",
    "item": "Plate: iguana",
    "what": "An ink and wash plate of the animal",
-   "made": "Generated with an image model from a written brief, 2026-12-24; cream ground removed, cropped to the animal, resized to 1800 px wide. Check (Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)): Blunt square snout, knobbed crown dusted pale, crest tallest on the neck with pale tips, loose throat skin, sprawled legs with long hooked claws, tail about as long as the body: match the photographs. The tail reads as round more than flattened in this view. Brief: Scientific illustration of a single adult male Galápagos marine iguana in exact side profile, ink and watercolour wash, with the anatomy from the research note's paragraph for the illustrator; cream ground, no text.",
+   "made": "Generated with an image model from a written brief, 2026-12-24; cream ground removed, specks removed, cropped to the animal, resized to 1800 px wide. Check (Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)): Redrawn after review with a longer tail. Blunt square snout, knobbed pale crown, crest tallest on the neck, throat folds, clawed sprawled legs: match the photographs. The tail is now longer than head and body; it still reads only slightly deeper than round. Brief: Scientific illustration of a single adult male Galápagos marine iguana in exact side profile, ink and watercolour wash, with the anatomy from the research note's paragraph for the illustrator; cream ground, no text.",
    "used_on": [
     {
      "page": "migration.html",
@@ -619,7 +619,7 @@
    "section": "Generated illustrations",
    "item": "Scale silhouette: iguana",
    "what": "A flat silhouette for the \"to scale\" figure",
-   "made": "Generated with an image model from a written brief, 2026-12-24; cream ground removed, cropped to the animal, resized to 1200 px wide. Check (Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)): Blunt head, crest, clawed sprawled legs and long tail: match. Three legs are visible, not four. Brief: Elegant flat silhouette of a single marine iguana in exact side profile, slate, with a blunt head, a crest of spines, sprawled clawed legs and a long tail; cream ground, no text.",
+   "made": "Generated with an image model from a written brief, 2026-12-24; cream ground removed, cropped to the animal, resized to 1200 px wide. Check (Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)): Redrawn after review with a longer tail. Blunt head, crest, clawed legs: match. The tail is about one and a half times the head and body. Brief: Elegant flat silhouette of a single marine iguana in exact side profile, slate, with a blunt head, a crest of spines, sprawled clawed legs and a long tail; cream ground, no text.",
    "used_on": [
     {
      "page": "migration.html",
@@ -631,7 +631,7 @@
    "section": "Generated illustrations",
    "item": "Diagram: marine-iguanas",
    "what": "An explanatory diagram",
-   "made": "Generated with an image model from a written brief, 2026-12-24; trimmed to the drawing, resized to 2200 px wide. Check (Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)): Basking group on rock, small grazers at the water's edge, a large animal clinging and feeding under water and one swimming with legs folded: match the description in the study. The swimmer's legs are partly spread. Brief: An explanatory natural-history diagram in ink and watercolour wash: a cross-section of a lava shore with iguanas basking above the waterline, small ones grazing seaweed on the rock bared at low tide, and a large one feeding under water with another swimming down; no text.",
+   "made": "Generated with an image model from a written brief, 2026-12-24; trimmed to the drawing, resized to 2200 px wide. Check (Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)): Redrawn after review. Basking group, small grazers at the water's edge, a large animal feeding head down under water, and a swimmer with its body in a curve and its legs held back: match the descriptions. The swimmer's hind legs still show a little. Brief: An explanatory natural-history diagram in ink and watercolour wash: a cross-section of a lava shore with iguanas basking above the waterline, small ones grazing seaweed on the rock bared at low tide, and a large one feeding under water with another swimming down; no text.",
    "used_on": [
     {
      "page": "migration.html",
