@@ -957,3 +957,16 @@ body.gal-open { overflow: hidden; }
 .cp-beats p { margin: 0; }
 .cp-story-art { margin: 0; display: grid; gap: 6px; }
 .cp-story-art img { width: 100%; border-radius: 12px; display: block; }
+
+/* Catalogue panel: missions as their own tab; the operator chip is a link */
+.cp-orglink { text-decoration: none; cursor: pointer; }
+.cp-orglink:hover { filter: brightness(1.2); }
+.cp-n { font: 600 0.62rem var(--mono-font); padding: 1px 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); margin-left: 4px; }
+.cp-mlist { display: grid; gap: 10px; }
+.cp-mrow { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; text-decoration: none; color: var(--ink); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.cp-mrow img, .cp-mrow .cp-asset-art { width: 96px; height: 72px; object-fit: cover; display: grid; place-items: center; background: rgba(255, 255, 255, 0.04); color: var(--muted); }
+.cp-mrow span { display: grid; gap: 2px; padding: 8px 10px 8px 0; min-width: 0; }
+.cp-mrow b { font-family: var(--display-font); font-weight: 400; font-size: 1.05rem; }
+.cp-mrow em { font: normal 0.66rem var(--mono-font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.cp-mrow i { font-style: normal; font-size: 0.85rem; color: #cfe3ea; }
+.cp-mrow-plain { grid-template-columns: minmax(0, 1fr); padding-left: 12px; }

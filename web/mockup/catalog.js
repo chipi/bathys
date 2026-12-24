@@ -79,34 +79,37 @@ function open(id, push = true) {
   const a = A.find((x) => x.id === id);
   if (!a) return;
   const p = $(".cat-panel"), c = credits[a.pic || a.id] || {};
-  const tiles = a.specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+  const specs = [...(a.depth != null && !a.specs.some(([k]) => /rated|depth|sounding/i.test(k)) ? [["Depth", `${depthTxt(a)}${a.depthNote ? " " + a.depthNote : ""}${a.dived ? " (a single dive)" : ""}`]] : []), ...a.specs, ...(a.runBy ? [["Run by", a.runBy]] : [])];
+  const tiles = specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
   const g = a.depth == null ? "" : `<div class="cp-gauge"><span class="cpg-bar"><i style="--y:${Math.sqrt(a.depth / 11000) * 100}%"></i></span><span class="cpg-txt"><b>${depthTxt(a)}</b> ${esc(a.depthNote || "")}${a.dived ? " (a single dive)" : ""}${verify(a)}</span></div>`;
   const mine = C.self ? MISSIONS.filter((m) => m.org === a.id || (m.orgs || []).includes(a.id)) : [];
   // Cross-links by id: the missions that list this asset, the ship it rides on, and what it carries.
   const chip = (x, note) => { const cr = credits[x.id]; return `<a class="cp-asset" href="vessels.html?id=${x.id}">${cr && cr.file ? `<img src="img/assets/${esc(cr.file)}" alt="" loading="lazy">` : `<span class="cp-asset-art">${icon(x.kind)}</span>`}<b>${esc(x.name)}</b><span>${esc(note || x.type)}</span></a>`; };
   const isAsset = ASSETS.includes(a), flown = isAsset ? MISSIONS.filter((m) => (m.assets || []).includes(a.id)) : [];
   const host = isAsset && a.aboard ? ASSETS.find((x) => x.id === a.aboard) : null, carried = isAsset ? ASSETS.filter((x) => x.aboard === a.id) : [];
-  const ms = [...flown.map((m) => `<a class="cp-link k-mission" href="missions.html?id=${m.id}">${esc(m.name)}</a>`), ...(a.missions || []).filter((m) => !flown.some((f) => f.name === m)).map((m) => `<a class="cp-link k-mission" href="missions.html">${esc(m)}</a>`), ...mine.map((m) => `<a class="cp-link k-mission" href="missions.html?id=${m.id}">${esc(m.name)}</a>`)].join("");
+  const mrow = (m) => { const cr = credits[m.pic]; return `<a class="cp-mrow" href="missions.html?id=${m.id}">${cr && cr.file ? `<img src="img/assets/${esc(cr.file)}" alt="" loading="lazy">` : `<span class="cp-asset-art">${icon(m.kind)}</span>`}<span><b>${esc(m.name)}</b><em>${esc(m.type)} · ${esc(m.years)}</em><i>${esc(m.curio)}</i></span></a>`; };
+  const linked = [...flown, ...mine], loose = (a.missions || []).filter((m) => !linked.some((f) => f.name === m));
+  const ms = linked.map(mrow).join("") + loose.map((m) => `<div class="cp-mrow cp-mrow-plain"><span><b>${esc(m)}</b><em>No entry in the catalogue yet</em></span></div>`).join("");
+  const nMs = linked.length + loose.length;
   // Assets as photo chips: a mission's own list, or everything an organization runs.
   const fleet = (C.self ? ASSETS.filter((x) => x.org === a.id) : (a.assets || []).map((i) => ASSETS.find((x) => x.id === i)).filter(Boolean));
   const fl = fleet.map((x) => { const cr = credits[x.id]; return `<a class="cp-asset" href="vessels.html?id=${x.id}">${cr && cr.file ? `<img src="img/assets/${esc(cr.file)}" alt="" loading="lazy">` : `<span class="cp-asset-art">${icon(x.kind)}</span>`}<b>${esc(x.name)}</b><span>${esc(x.type)}</span></a>`; }).join("") + (a.assetsNote ? `<p class="stamp">${esc(a.assetsNote)}</p>` : "");
   p.innerHTML = `<div class="cp-head" style="--org:${O[a.org].color}">
-      <span class="cat-chips">${orgChip(a)}<span class="cat-status s-${a.status}">${STATUS[a.status]}</span><span class="cat-kind">${esc(a.type)}</span></span>
+      <span class="cat-chips">${C.self ? orgChip(a) : `<a class="cat-org cp-orglink" href="organizations.html?id=${a.org}" style="--org:${O[a.org].color}" title="${esc(O[a.org].name)}">${esc(O[a.org].short || O[a.org].name)}</a>`}<span class="cat-status s-${a.status}">${STATUS[a.status]}</span><span class="cat-kind">${esc(a.type)}</span></span>
       <button type="button" class="cp-close" aria-label="Close">×</button>
       <h2>${esc(a.name)}</h2><p class="cp-curio">${esc(a.curio)}${verify(a)}${a.sample ? ' <span class="sample">sample</span>' : ""}</p>
       <div class="cp-actions"><button type="button" class="cp-share">Copy link</button><span class="cp-url mono">${esc(location.pathname.split("/").pop())}?id=${a.id}</span></div>
     </div>
     <figure class="cp-fig">${pic(a, "cp-img")}<figcaption class="stamp">${c.file ? `${esc(c.author_or_credit || "")} · ${esc(c.licence || "")}` : "No openly licensed photo yet: a drawing stands in"}</figcaption></figure>
-    <div class="cp-tabs" role="tablist"><button role="tab" aria-selected="true" data-t="ov">Overview</button>${a.story ? '<button role="tab" aria-selected="false" data-t="story">Story</button>' : ""}<button role="tab" aria-selected="false" data-t="pics">Pictures and data</button><button role="tab" aria-selected="false" data-t="src">Sources</button></div>
-    <section data-tab="ov"><p class="cp-lede">${esc(a.lede)}</p><dl class="cp-specs">${tiles}</dl>${g}
-      ${C.self ? "" : `<h3>Run by</h3><div class="cp-links"><a class="cp-link" href="organizations.html?id=${a.org}" style="--org:${O[a.org].color}">${esc(a.runBy || O[a.org].name)}</a></div>`}
+    <div class="cp-tabs" role="tablist"><button role="tab" aria-selected="true" data-t="ov">Overview</button>${a.story ? '<button role="tab" aria-selected="false" data-t="story">Story</button>' : ""}${nMs ? `<button role="tab" aria-selected="false" data-t="ms">Missions <span class="cp-n">${nMs}</span></button>` : ""}<button role="tab" aria-selected="false" data-t="pics">Pictures and data</button><button role="tab" aria-selected="false" data-t="src">Sources</button></div>
+    <section data-tab="ov"><p class="cp-lede">${esc(a.lede)}</p><dl class="cp-specs">${tiles}</dl>
       ${fl ? `<h3>${C.self ? "Runs" : "Assets"}</h3><div class="cp-fleet">${fl}</div>` : ""}
       ${host ? `<h3>Aboard</h3><div class="cp-fleet">${chip(host, a.aboardNote || "its support ship")}</div>` : ""}
       ${carried.length ? `<h3>Carries</h3><div class="cp-fleet">${carried.map((x) => chip(x)).join("")}</div>` : ""}
-      ${ms ? `<h3>Missions</h3><div class="cp-links">${ms}</div>` : ""}
       ${a.track ? `<h3>Where it has been</h3><img class="cp-track" src="img/globe-real.png" alt="The globe with a sample cruise track"><p class="stamp">Track: sample · Our render</p>` : ""}</section>
     ${a.story ? `<section data-tab="story" hidden>${a.story.art ? `<figure class="cp-story-art"><img src="${esc(a.story.art[0])}" alt="${esc(a.story.art[1])}" loading="lazy"><figcaption class="stamp">${esc(a.story.art[2])}</figcaption></figure>` : ""}
       <ol class="cp-beats">${a.story.beats.map(([w, t, x]) => `<li><span class="mono">${esc(w)}</span><b>${esc(t)}</b><p>${esc(x)}</p></li>`).join("")}</ol>${a.story.note ? `<p class="stamp">${esc(a.story.note)}</p>` : ""}</section>` : ""}
+    ${nMs ? `<section data-tab="ms" hidden><div class="cp-mlist">${ms}</div></section>` : ""}
     <section data-tab="pics" hidden><p>${c.file ? `Photo: ${esc(c.title || "")}, ${esc(c.author_or_credit || "")}, ${esc(c.licence || "")}. <a href="${esc(c.source_page_url || "#")}">Source</a>` : "No photo whose licence allows reuse was found yet."}</p></section>
     <section data-tab="src" hidden>${(a.links || []).length ? `<h3>Go to the original</h3><ul class="cp-out">${a.links.map(([l, u, k]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer external" hreflang="en">${esc(l)} ↗</a><span class="stamp">${esc(new URL(u).host)} · ${esc(k)} · en</span></li>`).join("")}</ul>` : ""}<p>${a.v ? "Facts read on the operator's own pages and the NERC platform register; see the research note on research ships." : "Facts as commonly published; each still to check against the operator's page."}</p><p><a href="library.html">Every link we point to</a> · <a href="credits.html">Credits</a> · <a href="sources.html">Spot an error?</a></p></section>`;
   p.hidden = false; $(".cat-scrim").hidden = false; document.body.classList.add("cat-open");
