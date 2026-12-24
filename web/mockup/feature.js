@@ -9,6 +9,7 @@
   try { credits = await (await fetch("img/places/credits.json")).json(); } catch {}
   try { RM = await (await fetch("data/route-maps.json")).json(); } catch {}
   try { HV = await (await fetch("data/heroes-views.json")).json(); } catch {}
+  let GR = null; try { GR = await (await fetch("data/graphics.json")).json(); } catch {}
   const cr = (k) => credits[k] || {};
   const credit = (k) => { const c = cr(k); return c.author_or_credit ? `${esc(c.author_or_credit)} · ${esc(c.licence)} · <a href="${esc(c.source_page_url)}" target="_blank" rel="noopener noreferrer external">Wikimedia Commons ↗</a>` : ""; };
   document.title = `Bathys mockup: ${A.title}`;
@@ -98,33 +99,28 @@
       <rect x="${bx0}" y="${by0}" width="${bx1 - bx0}" height="${by1 - by0}" class="loc-box"/><text x="${lx}" y="${by0 + 4}" text-anchor="${la}" class="loc-lab">DETAIL</text></svg></div>`;
   }
 
-  // To scale: the six animals and a diver on one ruler; this article's animal in colour, the others link to their articles.
-  const SIL = {
-    whale: "M0 0 C8 -9 30 -11 60 -8 C75 -6 86 -3 92 -1 L100 -6 L97 0 L100 6 L92 1 C80 5 50 9 25 8 C12 7 3 4 0 0 Z",
-    hump: "M0 0 C8 -11 30 -13 58 -9 C75 -6 86 -3 92 -1 L100 -7 L97 0 L100 7 L92 1 C80 6 50 11 25 10 C12 8 3 4 0 0 Z M24 8 L38 30 L31 8 Z",
-    orca: "M0 0 C6 -10 30 -12 55 -9 C72 -7 86 -3 92 -1 L100 -7 L97 0 L100 7 L92 1 C75 6 45 11 20 9 C8 7 2 4 0 0 Z M42 -10 L48 -34 L56 -9 Z",
-    shark: "M5 0 C15 -6 40 -8 65 -4 L85 -2 L100 -16 L94 0 L100 9 L85 2 C60 6 30 7 5 1 Z M0 -9 L7 -9 L7 9 L0 9 Z M33 -6 L41 -24 L48 -5 Z",
-    fish: "M0 0 C10 -10 50 -12 80 -4 L100 -11 L95 0 L100 11 L80 4 C50 12 10 10 0 0 Z",
-  };
-  const SIZES = { "sardine-run": "fish", "blue-whales": "whale", "gray-whales": "whale", "southern-residents": "orca", "galapagos-hammerheads": "shark", "humpbacks-polynesia": "hump" };
+  // To scale: the six animals and a diver on one ruler, as house-style silhouettes (data/graphics.json holds how each
+  // was made and checked). This article's animal is at full strength; the others are paler and link to their articles.
+  const SIZES = { "sardine-run": "sardine", "blue-whales": "blue", "gray-whales": "gray", "southern-residents": "orca", "galapagos-hammerheads": "hammer", "humpbacks-polynesia": "humpback" };
   function scale() {
-    const rows = ids.map((k) => [k, window.PLACES[k].size]).filter(([, z]) => z).sort((a, b) => a[1][0] - b[1][0]);
-    const max = Math.max(...rows.map(([, z]) => z[0])), W = 980, L = 200, px = (W - L - 20) / max, gap = 14;
-    let y = 30, out = "";
-    for (const [k, [len, v, name]] of rows) {
-      const hgt = Math.max(len * px * 0.3, 8), me = k === id;
-      out += `<a href="migration.html?id=${k}"${me ? ' aria-current="page"' : ""}><text class="sc-n${me ? " me" : ""}" x="0" y="${y + hgt / 2 + 4}">${esc(name)}</text><text class="sc-l" x="${L - 12}" y="${y + hgt / 2 + 4}" text-anchor="end">${len < 1 ? `${Math.round(len * 100)} cm` : `${len} m`}${v ? " *" : ""}</text>
-        <path class="sc-s${me ? " me" : ""}" transform="translate(${L} ${y + hgt / 2}) scale(${len * px / 100} ${len * px / 100})" d="${SIL[SIZES[k]]}"/></a>`;
+    if (!GR) return "";
+    const rows = ids.map((k) => [k, window.PLACES[k].size, GR[SIZES[k]]]).filter(([, z, g]) => z && g).sort((a, b) => a[1][0] - b[1][0]);
+    const max = Math.max(...rows.map(([, z]) => z[0])), W = 980, L = 250, px = (W - L - 20) / max, gap = 18;
+    let y = 24, out = "";
+    for (const [k, [len, v, name], g] of rows) {
+      const wpx = len * px, hgt = Math.max(wpx / g.aspect, 16), me = k === id;
+      out += `<a href="migration.html?id=${k}"${me ? ' aria-current="page"' : ""}><text class="sc-n${me ? " me" : ""}" x="0" y="${y + hgt / 2 + 5}">${esc(name)}</text><text class="sc-l" x="${L - 14}" y="${y + hgt / 2 + 4}" text-anchor="end">${len < 1 ? `${Math.round(len * 100)} cm` : `${len} m`}${v ? " *" : ""}</text>
+        <image class="sc-i${me ? " me" : ""}" href="${g.file}" x="${L}" y="${y + hgt / 2 - wpx / g.aspect / 2}" width="${wpx}" height="${wpx / g.aspect}"/></a>`;
       y += hgt + gap;
     }
     const dh = 1.8 * px;
-    out += `<g transform="translate(${L + 1.8 * px * 0.5 + 40 * px * 0} ${y + dh})"><circle cx="0" cy="${-dh * 0.92}" r="${dh * 0.08}" class="sc-d"/><path class="sc-d" d="M${-dh * 0.1} ${-dh * 0.82} L${dh * 0.1} ${-dh * 0.82} L${dh * 0.13} ${-dh * 0.4} L${dh * 0.07} ${-dh * 0.4} L${dh * 0.07} 0 L${dh * 0.01} 0 L0 ${-dh * 0.35} L${-dh * 0.01} 0 L${-dh * 0.07} 0 L${-dh * 0.07} ${-dh * 0.4} L${-dh * 0.13} ${-dh * 0.4} Z"/></g>
-      <text class="sc-n" x="0" y="${y + dh - 4}">A diver</text><text class="sc-l" x="${L - 12}" y="${y + dh - 4}" text-anchor="end">1.8 m</text>`;
+    out += `<g transform="translate(${L + dh * 0.14} ${y + dh})"><circle cx="0" cy="${-dh * 0.92}" r="${dh * 0.08}" class="sc-d"/><path class="sc-d" d="M${-dh * 0.1} ${-dh * 0.82} L${dh * 0.1} ${-dh * 0.82} L${dh * 0.13} ${-dh * 0.4} L${dh * 0.07} ${-dh * 0.4} L${dh * 0.07} 0 L${dh * 0.01} 0 L0 ${-dh * 0.35} L${-dh * 0.01} 0 L${-dh * 0.07} 0 L${-dh * 0.07} ${-dh * 0.4} L${-dh * 0.13} ${-dh * 0.4} Z"/></g>
+      <text class="sc-n" x="0" y="${y + dh - 4}">A diver</text><text class="sc-l" x="${L - 14}" y="${y + dh - 4}" text-anchor="end">1.8 m</text>`;
     y += dh + 26;
     const ticks = [0, 5, 10, 15, 20, 25, 30].filter((t) => t <= max);
     out += `<path class="sc-r" d="M${L} ${y} L${L + max * px} ${y}"/>${ticks.map((t) => `<path class="sc-r" d="M${L + t * px} ${y} L${L + t * px} ${y + 6}"/><text class="sc-l" x="${L + t * px}" y="${y + 20}" text-anchor="middle">${t} m</text>`).join("")}`;
-    return `<figure class="ft-fig ft-wide ft-scale"><p class="ft-label">To scale</p><svg class="sk" viewBox="0 0 ${W} ${y + 30}" role="img" aria-label="The six animals of the journeys and a diver drawn to one scale">${out}</svg>
-      <figcaption>Largest adults. Blue whale: NOAA; scalloped hammerhead: adults in Nalesso et al. 2019. * As commonly published, to verify.<span class="stamp">Silhouettes drawn for Bathys</span></figcaption></figure>`;
+    return `<figure class="ft-fig ft-wide ft-scale"><p class="ft-label">To scale</p><svg class="sk" viewBox="0 0 ${W} ${y + 30}" role="img" aria-label="The six animals of the journeys and a diver drawn to one scale, from a 20 cm sardine to a 33.5 m blue whale">${out}</svg>
+      <figcaption>Largest adults, by length. Blue whale: NOAA; scalloped hammerhead: adults in Nalesso et al. 2019. * As commonly published, to verify.<span class="stamp">Illustrations generated for Bathys (Higgsfield), each checked against a reference drawing or photograph · <a href="colophon.html">how they were made</a></span></figcaption></figure>`;
   }
 
   // A photo with labels and leader lines laid over it, in the photo's own coordinates (percent of width and height).

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T12:12:16+00:00",
+ "generated_at": "2026-12-24T13:32:34+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -184,6 +184,78 @@
    "item": "Field sketches for the journeys",
    "what": "The sardines' cool band, the bloom calendar, a year by salmon, day and night at Wolf, feast and fast, the gray whale count",
    "made": "Drawn for Bathys in SVG from the cited studies; schematic, not to scale",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Scale silhouette: humpback",
+   "what": "A flat silhouette for the \"to scale\" figure",
+   "made": "Generated with Higgsfield (nano_banana_3, job 918f3aed-7d17-4b3a-b045-3d5bcd9cebb8, 2026-12-24); cream ground removed, cropped to the animal, resized to 1200 px wide. Checked against Megaptera novaeangliae NOAA.jpg (Public domain): Long knobbly pectoral fin, head tubercles, small dorsal fin on a hump: match. The fluke is turned toward the viewer. Prompt: Elegant flat silhouette of a single adult humpback whale (Megaptera novaeangliae) in exact side profile, swimming left, whole animal in frame with clear margin. One solid dark slate colour (#2b3440) with only two or three subtle tonal shapes for the throat grooves and the pale pectoral fin, crisp clean vector-like edges, like the scale silhouettes in a science magazine infographic. Anatomically accurate outline: very long knobbly pectoral fin about one third of body length, small dorsal fin on a hump two thirds back, tubercles on the head, broad notched tail fluke. Plain flat cream background (#f4efe4). No text, no labels, no border, no shadow, no water.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Scale silhouette: blue",
+   "what": "A flat silhouette for the \"to scale\" figure",
+   "made": "Generated with Higgsfield (nano_banana_3, job 2d122743-dc0f-4047-ab1e-e49fa6a44c4a, 2026-12-24); cream ground removed, cropped to the animal, resized to 1200 px wide. Checked against Balaenoptera musculus NOAA.jpg (Public domain): Slender body, tiny dorsal fin far back, short pectoral fin: match. The fluke is turned toward the viewer. Prompt: Elegant flat silhouette of a single adult blue whale (Balaenoptera musculus) in exact side profile, swimming left, whole animal in frame with clear margin. One solid dark slate colour (#2b3440) with only two or three subtle tonal shapes for the throat grooves, crisp clean vector-like edges, like the scale silhouettes in a science magazine infographic. Anatomically accurate outline: very long slender streamlined body, broad flat U-shaped head, tiny dorsal fin set far back near the tail, short slim pointed pectoral fin, wide tail fluke. Plain flat cream background (#f4efe4). No text, no labels, no border, no shadow, no water.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Scale silhouette: gray",
+   "what": "A flat silhouette for the \"to scale\" figure",
+   "made": "Generated with Higgsfield (nano_banana_3, job bd87beef-b428-4f46-bca3-8b688e8de360, 2026-12-24); cream ground removed, cropped to the animal, resized to 1200 px wide. Checked against Eschrichtius robustus NOAA.jpg (Public domain): No dorsal fin, a hump and knuckles, arched head, mottling: match. The body is deeper than in the reference. Prompt: Elegant flat silhouette of a single adult gray whale (Eschrichtius robustus) in exact side profile, swimming left, whole animal in frame with clear margin. One solid dark slate colour (#2b3440) with only two or three subtle tonal shapes for mottled barnacle patches on the head and back, crisp clean vector-like edges, like the scale silhouettes in a science magazine infographic. Anatomically accurate outline: robust body, narrow arched head, no dorsal fin but a low hump followed by a row of small knuckles along the rear back, short paddle-shaped pectoral fin, broad notched tail fluke. Plain flat cream background (#f4efe4). No text, no labels, no border, no shadow, no water.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Scale silhouette: orca",
+   "what": "A flat silhouette for the \"to scale\" figure",
+   "made": "Generated with Higgsfield (nano_banana_3, job 6b5d19b6-6811-4251-a3d1-2d7d9486d28f, 2026-12-24); cream ground removed, cropped to the animal, resized to 1200 px wide. Checked against Orcinus orca NOAA 2.jpg (Public domain): Tall dorsal fin, eye patch, saddle patch, white belly and flank patch: match. The dorsal fin leans back more than an adult male's; the belly is an outline. Prompt: Elegant flat silhouette of a single adult male killer whale, orca (Orcinus orca), in exact side profile, swimming left, whole animal in frame with clear margin. Solid dark slate colour (#2b3440) with the cream background showing through for the white eye patch, the white lower jaw and belly, and a pale grey saddle patch behind the dorsal fin, crisp clean vector-like edges, like the scale silhouettes in a science magazine infographic. Anatomically accurate outline: very tall straight triangular dorsal fin, large rounded paddle-shaped pectoral fin, blunt rounded head, notched tail fluke. Plain flat cream background (#f4efe4). No text, no labels, no border, no shadow, no water.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Scale silhouette: hammer",
+   "what": "A flat silhouette for the \"to scale\" figure",
+   "made": "Generated with Higgsfield (nano_banana_3, job 224afc57-deee-4533-8fa2-24fc0e033a7c, 2026-12-24); cream ground removed, cropped to the animal, resized to 1200 px wide. Checked against Scalloped hammerhead (Duane Raver).png (Public domain): Tall first dorsal fin, small second dorsal fin, pelvic and anal fins, long upper tail lobe, five gill slits, the hammer visible: match. The head is turned toward the viewer on purpose. Prompt: Elegant flat silhouette of a single adult scalloped hammerhead shark (Sphyrna lewini) in side profile swimming left, with the head turned slightly toward the viewer so the wide flat hammer-shaped head is clearly visible as a broad blade with an eye at its near tip, whole animal in frame with clear margin. One solid dark slate colour (#2b3440) with only two or three subtle tonal shapes for the five gill slits and a paler belly, crisp clean vector-like edges, like the scale silhouettes in a science magazine infographic. Anatomically accurate outline: tall pointed first dorsal fin above the pectoral fins, one small second dorsal fin near the tail, long sickle-shaped pectoral fin, one pelvic fin, one small anal fin, tail with a very long upper lobe and a short lower lobe. Plain flat cream background (#f4efe4). No text, no labels, no border, no shadow, no water.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Scale silhouette: sardine",
+   "what": "A flat silhouette for the \"to scale\" figure",
+   "made": "Generated with Higgsfield (nano_banana_3, job 0ca57cc7-7b3b-4080-92d6-09d02cc598ac, 2026-12-24); cream ground removed, cropped to the animal, resized to 1200 px wide. Checked against Pacific sardine (Sardinops sagax) 01.jpg (CC BY 2.5): One dorsal fin at mid-body, forked tail, a row of spots, slender body: match. The reference is a photograph of a shoal, not a plate, so fin detail is weakly checked; the dorsal fin may be too tall. Prompt: Flat infographic silhouette of one small sardine (Sardinops sagax, Clupeidae, herring family), exact lateral view facing left, the whole fish centred with wide margins. Solid dark slate (#2b3440) shape with a slightly lighter slate lower half, a curved gill-cover line and a single row of seven small dark dots along the side. Clean smooth vector edges. Outline: elongated torpedo-shaped body about five times as long as deep, pointed snout, big eye, one small triangular dorsal fin exactly at mid-body with a short base, tiny pelvic fin below it, small anal fin far back, narrow tail stalk, deeply forked tail with two equal pointed lobes. No tall fins, no finlets, no shark features. Plain flat cream background (#f4efe4). No text, no labels, no border, no shadow, no water.",
    "used_on": [
     {
      "page": "migration.html",

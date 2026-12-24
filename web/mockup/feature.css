@@ -216,3 +216,9 @@
   .ft-mtext { grid-area: mtext; }
   .ft-notes-map { grid-area: notes; }
 }
+
+/* Scale figure with house-style silhouettes */
+.ft-scale .sc-i { opacity: 0.42; }
+.ft-scale .sc-i.me, .ft-scale a:hover .sc-i, .ft-scale a:focus-visible .sc-i { opacity: 1; }
+.ft-scale .sc-n.me { fill: var(--ink-p); }
+.ft-scale figcaption a { color: inherit; }
