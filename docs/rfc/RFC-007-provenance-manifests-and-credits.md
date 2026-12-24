@@ -1,6 +1,6 @@
 # RFC-007 — Provenance manifests, the licence allowlist, and the Credits and Colophon pages
 
-> **Status** · Draft v0.1
+> **Status** · Draft v0.2
 > **TA anchor** · TA §components/curated-json · TA §components/rendered-assets · TA §constraints/rights-never-inferred · TA §constraints/no-provider-data-in-repo · TA §constraints/no-machine-made-text
 > **Related** · BA-06 (the provenance principle and record shapes), BA-04 §10.3, RFC-004 (verification status), the mockup's Research assets catalogue (`web/mockup/vessels.html`)
 > **Closes into** · ADR-NNN (pending): provenance manifests and the build gate; ADR-NNN (pending): the Credits and Colophon pages
@@ -187,7 +187,47 @@ reviewer. The same checks run before a push and in CI.
   data sources: each dataset with its licence, credit and a link to the
   provider's own download.
 
-### 7. Logos
+### 7. Image variants
+
+Every image enters as an original slot (`NN.jpg`, 01 is the hero) and is
+served as derived variants named beside it, so a variant is found by its
+name alone: `NN.{ratio}.{width}.{format}`, for example
+`01.4x3.640.avif`. The pipeline makes a variant only for a placement
+that uses it (Orrery made 4:3 and 16:9 crops and retired them unused):
+
+| Placement | Ratio | Widths | Where |
+|---|---|---|---|
+| Card | 16:10 | 400, 800 | Atlas cards, Map uses |
+| Panel hero | 16:10 | 640, 1280 | the side panel |
+| Tile | 3:2 | 320, 640 | the kind tiles |
+| Thumbnail | 1:1 | 160, 320 | the gallery strip, Credits |
+| Full | original | 1600, 2400 | the gallery |
+| Share card | 1.91:1 | 1200 | the link preview |
+
+Each variant is AVIF and WebP with a JPEG fallback, chosen by the page
+with `srcset` and `sizes`, so a phone fetches the 400 px card and a
+desktop the 800 px one. The crop is the largest window of the ratio
+around a focal point, kept in a sidecar file per image (a curator sets
+it; a vision model may propose it, as in Orrery, but the curator
+approves). Every byte written as an image goes through one encoder,
+never trusted as fetched. Variants are recorded in the image entry's
+`modifications` (cropped to a ratio, resized, re-encoded) and bundled
+under the original on the Credits page. CC BY-SA images are cropped and
+resized only, never colour-graded (OQ-53). A size budget per page fails
+the build when the images a first screen loads exceed it on a phone.
+
+### 8. The gallery
+
+Clicking any image opens the gallery of its entry: the image at full
+size with its credit line (title, author, licence, what was changed),
+a counter ("3 of 8"), a thumbnail strip, arrows and swipe to move,
+pinch and double-tap to zoom, Esc or a swipe down to close, focus kept
+inside while it is open, motion cut under reduced motion. The gallery
+has its own address (`?id=alvin&img=3`) so an image can be shared, and
+the next image is preloaded. Orrery's viewer shows one image and its
+credit and closes on a click; the rest is new in Bathys.
+
+### 9. Logos
 
 An operator's logo is shown only when its use is recorded in
 `sources.json` with a basis (public domain, a published usage policy, or
@@ -267,5 +307,6 @@ both pages (below) is the visual reference, not the evidence.
 
 ## Changelog
 
+- v0.2 · 2026-12-24 · Image variants (§7) and the gallery (§8) added after a study of Orrery's image pipeline, which makes only a 1:1 variant and has a minimal viewer.
 - v0.1 · 2026-12-24 · Drafted from the owner's request to carry Orrery's
   provenance concepts into Bathys and to spec them before the real build.
