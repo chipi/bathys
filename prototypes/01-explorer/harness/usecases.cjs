@@ -19,7 +19,7 @@ const waterAt = (layer, mode, area, from, to, depth = null, x = 5) => async (p) 
 }, [layer, mode, area, from, to, depth, x]);
 // Named points per view, projected to screen at the rendered ground height (callouts on the mockup page).
 const PINS = {
-  "thistlegorm-abu-nuhas": [["SS Thistlegorm", 33.92, 27.8133], ["Abu Nuhas reef", 33.927, 27.577], ["Shadwan Island", 34.0, 27.48]],
+  "thistlegorm-abu-nuhas": [["SS Thistlegorm", 33.92, 27.81417], ["Abu Nuhas wrecks", 33.92556, 27.58139], ["Shadwan Island", 34.0, 27.48]],
   "ras-mohammed": [["Shark and Yolanda reefs", 34.258, 27.732]],
   "cocos-seamounts": [["Cocos Island", -87.06, 5.53]],
   "pico-summit-to-seafloor": [["Pico summit, 2,351 m", -28.3994, 38.4686], ["Faial", -28.70, 38.58], ["São Jorge", -28.08, 38.65]],
@@ -68,6 +68,19 @@ const states = {
       });
     }, PINS[name] || []);
     fs.writeFileSync(path.join(outDir, name + ".json"), JSON.stringify(pins));
+    // Records to draw as dots (e.g. OBIS occurrences), if a <name>.points.json of [lon, lat, kind] sits in the out dir.
+    const pf = path.join(outDir, name + ".points.json");
+    if (fs.existsSync(pf)) {
+      const dots = await p.evaluate((list) => {
+        const { Cesium, viewer } = window.__proto, scene = viewer.scene;
+        return list.map(([lo, la, k]) => {
+          const h = scene.globe.getHeight(Cesium.Cartographic.fromDegrees(lo, la)) ?? 0;
+          const c = Cesium.SceneTransforms.worldToWindowCoordinates(scene, Cesium.Cartesian3.fromDegrees(lo, la, h));
+          return c ? [Math.round(c.x), Math.round(c.y), k] : null;
+        }).filter(Boolean);
+      }, JSON.parse(fs.readFileSync(pf, "utf8")));
+      fs.writeFileSync(path.join(outDir, name + ".dots.json"), JSON.stringify(dots));
+    }
     console.log(JSON.stringify({ name, tilesLoaded: loaded, errors, pins }));
     await p.close();
   }

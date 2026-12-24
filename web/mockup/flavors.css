@@ -693,3 +693,6 @@ tr.is-on td { background: var(--row-on, transparent); }
   .co-u b { top: -44px; }
   .co-d b { top: 30px; }
 }
+.uc-pic > img.uc-dots { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; pointer-events: none; }
+.uc-pic.uc-chart { max-width: 720px; }
+.uc-pic.uc-chart > img { aspect-ratio: 720 / 560; object-fit: contain; }

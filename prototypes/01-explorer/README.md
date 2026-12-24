@@ -940,3 +940,17 @@ python3 harness/make_uses.py                                                    
 
 The profiles take water values from the Copernicus Marine fields in `data/tiles/water` and cut sea and land by the GEBCO
 2026 grid of each area in `data/raw/<area>`. The model's own seabed is 1/12 degree steps, so GEBCO draws the seafloor.
+
+### Small islands: no craters, no black land (2026-12-24)
+
+Big Brother (Red Sea) drew as a crater with a black sliver in it. Two causes, both fixed and guarded by `data/check_islands.py`:
+
+- **Height.** EMODnet has no value on land, and there the heights fell back to GEBCO, whose 460 m cells see the island as
+  sea at about -200 m: a hole inside a ring of EMODnet reef. Land without an EMODnet value now keeps GEBCO only at or above
+  0 m (`prepare.elev`).
+- **Colour.** Sentinel-2 has no tile that far offshore, so the island's land colour came from Blue Marble, whose 500 m
+  pixels there are sea, nearly black. Land colour that Blue Marble gives as water now takes the nearest Blue Marble land
+  colour in the tile, or a plain dry-land tone (`prepare_q10.no_water`); snow and ice keep their colour.
+
+Only the Red Sea region is re-rendered with both fixes (`FORCE=1 bash render_regions.sh red_sea_n`; `FORCE=1` rewrites a
+region's tiles even when they are newer than the stamps). The other regions take them on their next render.
