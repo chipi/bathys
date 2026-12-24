@@ -77,8 +77,8 @@ platform:
   sea level.
 - **Events detected from data:** marine heatwaves, bleaching alerts
   and storm tracks, each with its evidence.
-- **Ocean objects:** species, places, expeditions, vessels, habitats,
-  fleets, people and dive sites, curated by hand and kept current by
+- **Ocean objects:** species, places, research assets, missions,
+  organizations, people and dive sites, curated by hand and kept current by
   six structured ocean sources (section 6).
 
 Papers and reports appear only as cited sources: in the Library, in
@@ -103,7 +103,7 @@ events and stories.
 | **Globe** | `/` | The entry point. Real bathymetry, layers fed by the platform, a time scrubber from 1981 to today. Every feature opens its Atlas page. |
 | **Pulse** | `/pulse` | The ocean today and this year: anomalies, heatwaves, bleaching alerts, storms, each with its evidence, plus a "this month in the ocean" strip. |
 | **Stories** | `/stories` | Narratives built on data and curated content: guided and audio tours, expedition arcs, timelines, essays, data stories. |
-| **Atlas** | `/atlas/{kind}/{id}` | One page per object: places, species, vessels, habitats, fleets, expeditions, people, institutions, events. Timeline, evidence, related objects, data panels. |
+| **Atlas** | `/atlas/{kind}/{id}` | One page per object: places, species, research assets (ships, submersibles, robots, floats, habitats), missions (expeditions, cruises, programmes), organizations, people, events. Timeline, evidence, related objects, data panels. |
 | **Science** | `/science` | The six pillars, now with live charts from the platform. |
 | **Lab** | `/lab` | Interactive instruments: decompression simulator, freediving model, physics explorers. |
 | **Sources and credits** | `/data` | Where this comes from: each source, its licence, its credit line and a link to the provider's own download. Credits and Library. No data downloads and no public data API (owner, 2026-12-23). |
@@ -330,7 +330,7 @@ story labels which is which.
 ### Story collections
 
 The curated v0.2 content lives here as collections. Each collection is
-a set of stories whose objects (vessels, habitats, places, people) are
+a set of stories whose objects (research assets, places, people) are
 Atlas pages the stories link to.
 
 #### Collection: Cousteau
@@ -760,8 +760,8 @@ Lagoon · USAT Liberty · The Yongala · Poor Knights · Monterey Bay.
 
 ### Search
 
-Search covers every Atlas object (species, places, expeditions,
-vessels, habitats, fleets, people, dive sites), the stories and the
+Search covers every Atlas object (species, places, research assets,
+missions, organizations, people, dive sites), the stories and the
 Science chapters (operator, 2026-12-22). Results group by object kind.
 It is a catalogue search, opened from a command palette as in Orrery;
 there is no text corpus behind it. Places and events are in the

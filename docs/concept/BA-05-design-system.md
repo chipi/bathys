@@ -398,8 +398,8 @@ vessel cutaway, SP-350 Diving Saucer profile, Conshelf chapters
 
 ### 6.5 Atlas
 
-Index pages per kind (places, species, vessels, habitats, fleets,
-expeditions, people, institutions, events) with filter chips
+Index pages per kind (places, species, research assets, missions,
+organizations, people, events) with filter chips
 (Era, Ocean/Region, Type, Depth Range, IUCN status) and a
 scrubable timeline for kinds that have dates. Cards: front (image,
 name and type), back (key facts + links), as in v0.2.

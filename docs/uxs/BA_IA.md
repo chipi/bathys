@@ -154,10 +154,11 @@ The routes of BA-04 §7.1.
 | `/lab` | Lab | Prerendered; the decompression engine runs client-side with no platform dependency |
 | `/data` | Sources and credits | Prerendered; dataset records exported at build time |
 
-Atlas kinds: place, species, vessel, habitat, fleet, expedition,
-person, institution, event. An id that exists in the platform is the
-platform's stable id, so a link survives a re-ingest. Deep links carry
-over as Atlas paths, for example `/atlas/vessel/calypso`.
+Atlas kinds: place, species, asset, mission, organization, person,
+event (BA-00 §7; the owner's C5, 2026-12-24). An id that exists in the
+platform is the platform's stable id, so a link survives a re-ingest.
+Deep links carry over as Atlas paths, for example
+`/atlas/asset/calypso`.
 
 ## shell-regions
 
@@ -286,6 +287,7 @@ collection UXS, which uses Register 5.
 
 ## Changelog
 
+- v0.3 · 2026-12-24 · Owner decision (mockup plan C5 to C10): the Atlas kinds are place, species, asset, mission, organization, person, event; asset, mission and organization replace vessel, habitat, fleet, expedition and institution.
 - v0.2 · 2026-12-23 · Owner decision: Bathys is not an API hub. The Data surface becomes Sources and credits: no API documentation and no downloads.
 - v0.1 · 2026-12-23 · Created from BA-02 and BA-05. Drafted from text;
   to be verified against the mock-up. Tokens are proposals pending the
