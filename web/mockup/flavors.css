@@ -817,3 +817,6 @@ body.cat-open { overflow: hidden; }
 .cat-panel { z-index: 1001; }
 .cat-scrim { z-index: 1000; }
 .cat-art.cp-img, .cat-art.ct-img { display: grid; place-items: center; }
+.cat-panel { grid-template-columns: minmax(0, 1fr); }
+.cat-panel > *, .cat-panel section > * { min-width: 0; }
+.cp-fig figcaption, .cat-panel p { overflow-wrap: anywhere; }
