@@ -759,5 +759,45 @@
   },
   "check": "A stand-in for entries with no photo; shows a kind, and its caption says so.",
   "checked_by": "Claude, by eye; the owner's review is pending"
+ },
+ "story-conshelf": {
+  "file": "story-conshelf.jpg",
+  "aspect": "16:9",
+  "style": "blueprint",
+  "tool": "image model",
+  "model": "nano_banana_3",
+  "job_id": "1558d643-03c6-40a3-a930-fcdb26e8d16e",
+  "date": "2026-12-24",
+  "prompt": "House blueprint style sentence, then the scene as described in the habitats research note (Conshelf Two village; Vanguard habitat without lettering).",
+  "modifications": [
+   "resized to 1600 px wide"
+  ],
+  "reference": {
+   "file": "the visual descriptions in the habitats research note",
+   "url": "",
+   "licence": ""
+  },
+  "check": "Not yet checked by a reviewer.",
+  "checked_by": "Claude, by eye against the written descriptions; review pending"
+ },
+ "draw-vanguard": {
+  "file": "vanguard.jpg",
+  "aspect": "16:9",
+  "style": "blueprint",
+  "tool": "image model",
+  "model": "nano_banana_3",
+  "job_id": "c9814c80-a0da-4f5d-a91e-6ca2f7113e05",
+  "date": "2026-12-24",
+  "prompt": "House blueprint style sentence, then the scene as described in the habitats research note (Conshelf Two village; Vanguard habitat without lettering).",
+  "modifications": [
+   "resized to 1600 px wide"
+  ],
+  "reference": {
+   "file": "the visual descriptions in the habitats research note",
+   "url": "",
+   "licence": ""
+  },
+  "check": "Not yet checked by a reviewer.",
+  "checked_by": "Claude, by eye against the written descriptions; review pending"
  }
 }

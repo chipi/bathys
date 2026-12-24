@@ -1030,3 +1030,5 @@ html[data-f="lumen"] { background: #050b14; }
   .cp-n { padding: 0 4px; margin-left: 2px; font-size: 0.58rem; }
   .cp-fig .cp-img { aspect-ratio: 16 / 9; object-fit: cover; }
 }
+
+.s-unverified, .s-commissioning { color: #ffd166; }

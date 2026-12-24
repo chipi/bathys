@@ -188,5 +188,54 @@
   "author_or_credit": "Courtesy of NOAA/Institute for Exploration/University of Rhode Island (NOAA/IFE/URI).",
   "licence": "Public domain",
   "source_page_url": "https://commons.wikimedia.org/wiki/File:Titanic_wreck_bow.jpg"
+ },
+ "calypso": {
+  "file": "calypso.jpg",
+  "title": "File:Jacques Cousteau's Calypso (5317586951).jpg",
+  "author_or_credit": "Steve Moses",
+  "licence": "CC BY 2.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Jacques_Cousteau%27s_Calypso_(5317586951).jpg"
+ },
+ "sp-350": {
+  "file": "sp-350.jpg",
+  "title": "File:Flying-saucer.jpg",
+  "author_or_credit": "U. S. Navy",
+  "licence": "Public domain",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Flying-saucer.jpg"
+ },
+ "starfish-house": {
+  "file": "starfish-house.jpg",
+  "title": "File:Conshelf II - Starfish (Wiki).jpg",
+  "author_or_credit": "Martin Henke",
+  "licence": "CC BY-SA 4.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Conshelf_II_-_Starfish_(Wiki).jpg"
+ },
+ "saucer-hangar": {
+  "file": "saucer-hangar.jpg",
+  "title": "File:Precontinent II - Frontansicht.jpg",
+  "author_or_credit": "Wikiumex",
+  "licence": "CC BY-SA 4.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Precontinent_II_-_Frontansicht.jpg"
+ },
+ "deep-cabin": {
+  "file": "deep-cabin.jpg",
+  "title": "File:Conshelf II - Deep Lab (Wiki).jpg",
+  "author_or_credit": "Martin Henke",
+  "licence": "CC BY-SA 4.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Conshelf_II_-_Deep_Lab_(Wiki).jpg"
+ },
+ "conshelf-shed": {
+  "file": "conshelf-shed.jpg",
+  "title": "File:Precontinent II - Geräteschuppen.jpg",
+  "author_or_credit": "Wikiumex",
+  "licence": "CC BY-SA 4.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Precontinent_II_-_Ger%C3%A4teschuppen.jpg"
+ },
+ "vanguard": {
+  "file": "vanguard.jpg",
+  "title": "Vanguard, a drawing",
+  "author_or_credit": "Bathys illustration, drawn from published descriptions; not a photograph",
+  "licence": "CC BY 4.0",
+  "source_page_url": ""
  }
 }

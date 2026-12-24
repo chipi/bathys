@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T16:24:29+00:00",
+ "generated_at": "2026-12-24T16:29:40+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -453,6 +453,153 @@
    "author": "Courtesy of NOAA/Institute for Exploration/University of Rhode Island (NOAA/IFE/URI).",
    "source_url": "https://commons.wikimedia.org/wiki/File:Titanic_wreck_bow.jpg",
    "licence": "Public domain",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-calypso",
+   "path": "img/assets/calypso.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Jacques Cousteau's Calypso (5317586951).jpg",
+   "author": "Steve Moses",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Jacques_Cousteau%27s_Calypso_(5317586951).jpg",
+   "licence": "CC BY 2.0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-sp-350",
+   "path": "img/assets/sp-350.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Flying-saucer.jpg",
+   "author": "U. S. Navy",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Flying-saucer.jpg",
+   "licence": "Public domain",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-starfish-house",
+   "path": "img/assets/starfish-house.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Conshelf II - Starfish (Wiki).jpg",
+   "author": "Martin Henke",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Conshelf_II_-_Starfish_(Wiki).jpg",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-saucer-hangar",
+   "path": "img/assets/saucer-hangar.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Precontinent II - Frontansicht.jpg",
+   "author": "Wikiumex",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Precontinent_II_-_Frontansicht.jpg",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-deep-cabin",
+   "path": "img/assets/deep-cabin.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Conshelf II - Deep Lab (Wiki).jpg",
+   "author": "Martin Henke",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Conshelf_II_-_Deep_Lab_(Wiki).jpg",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-conshelf-shed",
+   "path": "img/assets/conshelf-shed.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Precontinent II - Geräteschuppen.jpg",
+   "author": "Wikiumex",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Precontinent_II_-_Ger%C3%A4teschuppen.jpg",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-vanguard",
+   "path": "img/assets/vanguard.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "Vanguard, a drawing",
+   "author": "Bathys illustration, drawn from published descriptions; not a photograph",
+   "source_url": "",
+   "licence": "CC BY 4.0",
    "licence_url": "",
    "modifications": [
     "downloaded at 1280 px wide",

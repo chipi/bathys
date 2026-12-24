@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T16:24:29+00:00",
+ "generated_at": "2026-12-24T16:29:40+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -564,6 +564,30 @@
    "item": "Stand-in for a kind: org",
    "what": "A drawing of a kind of entry, shown where an entry has no photo",
    "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1200 px. Check (none: a kind, not a particular thing): A stand-in for entries with no photo; shows a kind, and its caption says so. Brief: House blueprint style sentence, then: a generic marine institute, drawn as an anonymous type, centred, no text.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Story drawing: conshelf",
+   "what": "A drawing for a mission's story",
+   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1600 px wide. Check (the visual descriptions in the habitats research note): Not yet checked by a reviewer. Brief: House blueprint style sentence, then the scene as described in the habitats research note (Conshelf Two village; Vanguard habitat without lettering).",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Story drawing: draw-vanguard",
+   "what": "A drawing for a mission's story",
+   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1600 px wide. Check (the visual descriptions in the habitats research note): Not yet checked by a reviewer. Brief: House blueprint style sentence, then the scene as described in the habitats research note (Conshelf Two village; Vanguard habitat without lettering).",
    "used_on": [
     {
      "page": "migration.html",

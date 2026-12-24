@@ -6,7 +6,7 @@ const C = window.CATALOG || { items: window.ASSETS, kinds: window.KINDS, noun: "
 const A = C.items, O = window.ORGS, K = C.kinds, ASSETS = window.ASSETS || [], MISSIONS = window.MISSIONS || [];
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const STATUS = { active: "Active", retired: "Retired", historic: "Historic", running: "Running", complete: "Completed", unverified: "Status to verify" };
+const STATUS = { active: "Active", retired: "Retired", historic: "Historic", running: "Running", complete: "Completed", unverified: "Status to verify", commissioning: "Installed, not yet lived in" };
 const KIND_ICON = {
   ship: '<path d="M6 30h36l-5 8H11z M14 30V20h14v10 M18 20v-6h6v6 M32 30v-6l6-2"/>',
   hov: '<circle cx="24" cy="24" r="10"/><path d="M14 24h-6 M34 24h6 M24 34v6"/><circle cx="24" cy="24" r="3"/>',
