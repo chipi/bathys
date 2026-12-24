@@ -1,0 +1,178 @@
+# UXS-010 — Home and the Atlas index
+
+> **Status** · Draft v0.1 · 2026-12-24  
+> **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/index.html`, `atlas.html`, `mockup.js`,
+> `base.css`, `flavors.css`)  
+> **IA anchor** · IA §surfaces/home · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
+> **Related PRD** · PRD-001, PRD-004  
+> **Related ADRs** · ADR-011  
+> **Related RFC** · RFC-012 (search), RFC-015 (the web application), RFC-001 (daily jobs and their run record)
+
+## Why this UXS exists
+
+Two pages exist to send a reader somewhere else: Home, at `/`, into the whole of Bathys, and the Atlas index, at
+`/atlas`, into its entries. This contract fixes what each shows first and how each way onward looks.
+
+## Principles
+
+- One invitation per screen: the planet on Home, the kinds in the Atlas.
+- Depth is drawn as depth: zones and places go down the page.
+- A figure about today carries its date and its source.
+- A photograph or a globe does the inviting; text only names it.
+
+## Scope
+
+In scope · Home (globe with three pins, headline, search field, the ocean today, the four zones, what changed in the
+data, entries to continue with) and the Atlas index (head, kind row, journeys, filters, the view by depth and the
+table, expeditions over time), on desktop and phone.  
+Non-goals · the top bar, bottom bar, footer, search dialog, evidence drawer and Science Lens (UXS-003); the Globe at
+`/globe` (UXS-004); the five catalogues and the entry panel (UXS-002).  
+Boundary note · Behaviour rules belong in an RFC, not here. What the Home field does with its words belongs to
+RFC-012; when figures refresh, to RFC-001; how the filters and views work and how sections appear on scrolling, to
+RFC-015.
+
+Not drawn, so not specified: the Atlas index filtered to an ocean or a depth, or with no place matching; a late or
+missing figure on Home; a catalogue of people or of events, which V1 does not have (owner, 2026-12-24).
+
+A figure, chart or column with no real source yet is absent until it has one (owner, 2026-12-24). The mock-up's
+"sample" marks are not part of the product.
+
+## Theme
+
+Dark only. Home's ground is `--bg`, with a ground of its own behind each block. The Atlas index uses the fixed ground
+of the Atlas: `#061626` through `#050b14` to `#030913`, with a faint amber glow at the upper right and a faint green
+one at the lower left.
+
+## Tokens
+
+### Inherited from IA
+
+`--bg`, `--accent`, `--ink`, `--muted`, `--rule`, `--link`, `--field`, `--btn-bg`, `--btn-ink`, `--gutter`,
+`--radius-ctl`, `--ok`, `--warn`, `--chart`, `--chart-fill`, `--c-place`, `--c-species`, `--c-vessel`, `--c-exp`,
+`--iucn-cr`, the register grounds, and the display, text, name, label and mono families of IA §shared-tokens.
+
+### Defined here
+
+| Token | Value | Purpose |
+|---|---|---|
+| hero ground | `radial-gradient(70% 80% at 72% 50%, #0d3248, #061626 55%, #050b14)` | Behind Home's first block |
+| globe halo | amber radial glow, 22% fading to none | Around Home's globe |
+| label text | `#7fa2b2` | Upper-case labels over figures |
+| zone washes | amber 16%, blue 12%, green 7%, violet 7%, each fading to the right | Over the four Home zones |
+| depth bands | `#0d4a66` through `#0b3550`, `#08213a`, `#040f1f`, `#020812` to `#000` | The five bands of the view by depth |
+| depth line | amber, 60% fading to 5%, 1px | The line the places hang on |
+| pill ground | `rgba(230, 244, 247, 0.04)` | A kind that is not current |
+| pill current | amber radial wash, 28% to 8% | The current kind |
+
+## Layout
+
+```text
+Home, 960px and up
+┌──────────────────────────────┬─────────────────────────────┐
+│ headline                     │        (globe, 3 pins)      │
+│ one or two lines             │                             │
+│ [⌕ a place, a species … (Open the globe)]                  │
+│ Try  · · ·                   │        render credit        │
+├──────────────────────────────┴─────────────────────────────┤
+│ The ocean today                                 Open Pulse │
+│ figure        figure        figure                         │
+│ ───── daily anomaly since 1981 ─────                       │
+│ Go down       Sunlit / Twilight / Midnight / Abyss         │
+│ Changed in the data     time · what · status               │
+│ Continue                kind · title · meta                │
+└────────────────────────────────────────────────────────────┘
+
+Home, 640px and below          Atlas index
+┌──────────────────────┐       ┌──────────────────────────────┐
+│ one line on Bathys   │       │ Atlas + one line             │
+│ The ocean today      │       │ (kind)(kind)(kind)(kind) …   │
+│ fig   fig   fig      │       │ Journeys  [▣][▣][▣][▣][▣] …  │
+│ chart                │       │ (All oceans …) (Any depth …) │
+│ headline, search     │       │ (By depth)(Table)            │
+│ (globe, 260px)       │       │ ┌ bands with places ───────┐ │
+│ Go down …            │       │ └──────────────────────────┘ │
+└──────────────────────┘       │ Expeditions over time ─chart─│
+                               └──────────────────────────────┘
+```
+
+### Home
+
+| Region | Rule |
+|---|---|
+| Blocks | Each the full width, padding `clamp(44px, 7vw, 88px)` by `--gutter`, content centred up to 1240px. |
+| First block | At least `min(86vh, 860px)` high on the hero ground. From 960px two columns, text left and globe right (1 to 1.05); below, one column with the globe above the text. At 640px and below the text comes first, then the globe, and the block is as high as its content. |
+| Globe | Our render clipped to a circle, square, up to 620px, inside the halo; 260px wide at 640px and below. Under it the render's credit, centred, 0.75rem. |
+| Pins | Three: a place, a vessel, an event. A glowing dot of 26px, white at the heart and the kind's colour around it, swelling slowly, with its name always shown beside it in the name family, 0.95rem; a pin near the left of the disc carries its name to its left. |
+| Headline | Display family, weight 300, `clamp(2.6rem, 6.4vw, 5rem)`, at most 14 characters wide. |
+| Line | `--muted`, `clamp(1.05rem, 1.6vw, 1.25rem)`, at most 46 characters wide. |
+| Search field | A pill up to 560px on `--field` with a hairline border: a magnifier, a borderless field at least 44px high with a placeholder, and the primary button "Open the globe". At 520px and below it wraps, radius 18px, the button full width. |
+| "Try" row | "Try" in `--muted` 0.9rem, then three linked names with kind dots, wrapping. |
+| Ocean today | On register 1, less tall than the other blocks: padding `clamp(22px, 3.5vw, 40px)`. Heading `clamp(1.15rem, 2vw, 1.4rem)` with "Open Pulse" at the right. Up to three figures in columns at least 220px wide: label, value in the mono family at weight 200, `clamp(1.5rem, 2.6vw, 2rem)`, an evidence marker where there is a claim, and the stamp "as of date · source". Under them a chart 56px high (line in `--chart`, fill, dashed zero line, a dot today) with years in mono 12px. |
+| Ocean today, 640px and below | The first block of the page. One line in `--ink` 1.05rem above the heading; the figures three to a row, labels 11px, values 1.25rem, each still with its date and source. |
+| Go down | Heading `clamp(1.35rem, 2.6vw, 1.9rem)`. Four rows with 16px corners, 6px apart, padding 18px, each on its register ground under its wash: zone name in the display family at 1.35rem, depth, one line. From 760px columns of 13rem, 11rem and the rest; below, the line under the other two. |
+| Changed in the data | Rows over hairlines: time in `--muted` mono 0.85rem (7rem column), what happened with its links, a status badge. Below 760px the badge sits under the text. |
+| Continue | Rows over hairlines: the kind as a label (8rem), the title in the display family at 1.2rem, a `--muted` 0.9rem note. Below 760px the three stack. |
+
+### Atlas index
+
+| Region | Rule |
+|---|---|
+| Page | Up to 1240px, padding by `--gutter`, 72px below. |
+| Head | "Atlas" in the display family, `clamp(2.3rem, 5vw, 3.6rem)`; one line in `--muted`, at most 60 characters wide, naming what the Atlas holds. |
+| Kind row | Pills at least 44px high, padding 10px 16px, 8px apart, wrapping: a kind's name with its dot, and its count in `--muted` mono 0.85rem. Places, Species, Research assets, Missions, Organizations, then Migrations, which leads down the page to the journeys. These are pills, not the picture tiles of a catalogue (UXS-002). |
+| Journeys | Heading 1.6rem. Cards at least 170px wide filling the row, 14px apart: a photograph at 4:3, radius 8px; the region in mono capitals 0.66rem `--muted`; the title in the name family, weight 500, 1.15rem. |
+| Filters | Two groups of small pills, 36px high, 0.8rem, hairline border, `--muted`: All oceans, Atlantic, Pacific, Indian, Southern, Arctic; and Any depth, Sunlit, Twilight, Midnight, Abyss. |
+| View switch | "By depth" and "Table", the same pills. |
+| By depth | A block 720px high with 18px corners in five bands, sized 12, 18, 32, 16 and 22%: Sunlit, Twilight, Midnight, Abyss, Trenches, each named at its top left in mono 12px. Places hang on the depth line at their depth, 42% from the left: an amber dot, the linked name in the name family, the depth in `--muted` mono. A stamp says that the scale is stretched near the surface. At 640px and below, 640px high and the line at 30%. |
+| Table | Columns Place, Kind, Ocean, Depth, Records: capital headings over a stronger rule, rows 0.9rem over hairlines, figures in mono. A table wider than a phone scrolls inside itself and fades at its right edge. |
+| Under both views | A stamp saying what "Records" counts. |
+| Expeditions over time | Heading 1.4rem, a chart 120px high across the page, years in mono 12px. |
+
+## Component states
+
+Static appearance per state. No timing and no transitions.
+
+| State | Appearance |
+|-------|------------|
+| Default | As in Layout. "All oceans", "Any depth" and "By depth" are chosen. |
+| Hover | A link turns `--accent`. A Home zone takes a faint green ground. A table row takes an amber light from the left. A linked name's underline takes its kind's colour. The primary button turns `--ink`. |
+| Active | A chosen pill has `--ink` text and border. The current kind has the pill current wash. |
+| Focus | A 2px `--accent` outline, offset 3px, on pins, links, pills and cards. The Home field shows focus by an `--accent` border on its pill. |
+| Disabled | No control is drawn disabled. |
+| Loading | A journey's photograph holds its 4:3 place in the row until it arrives. Nothing else is drawn. |
+| Empty | Not drawn. |
+| Error | Not drawn. |
+
+## Accessibility
+
+- `--ink`, `--muted` and the label text are above 5:1 on every ground of both pages, except `--muted` on the top of the
+  first depth band, which is 4.4:1; text there takes `#d3e7ee`.
+- Home has one first-level heading, and at every width the reading order is the order on screen.
+- Each pin is a link whose name says what it is; the globe and the chart have a text alternative.
+- The journey photographs are decoration beside their titles.
+- The filters and the view switch are groups with a pressed state.
+- Pins, pills, the evidence marker and every row are at least 44px to touch on a phone, though the mock-up draws the
+  filter pills at 36px and the marker at 24px.
+- The view by depth is a list of places with their depths to a screen reader, and the table holds the same places.
+- Under reduced motion the pins do not swell and every block is shown from the start.
+- No horizontal page scroll at 390px.
+
+## Acceptance criteria
+
+- [ ] Home answers `/` and every figure on it has an "as of" date and a source, at every width.
+- [ ] On a phone the ocean today is the first block.
+- [ ] No "sample" mark is on either page, and no figure or chart without a source.
+- [ ] The Atlas index offers no catalogue of people or of events.
+- [ ] Every kind's pill leads to that kind, and its count is the number of entries behind it.
+- [ ] The stamp under the view by depth is visible.
+- [ ] Each place in the view by depth has one dot.
+- [ ] The zones on Home and on Science carry the same names and depths.
+- [ ] No turquoise is used.
+- [ ] No console errors, and no horizontal scroll at 390px.
+- [ ] Each drawn state above matches the mock-up.
+
+## Changelog
+
+- v0.1 · 2026-12-24 · Written from the mock-up. The pages, script and stylesheets were read as code and not opened in
+  a browser. Empty and error states are not drawn. The contract departs from the mock-up where a decision does: no
+  people or event pills, no sample marks, dates and sources kept on a phone.

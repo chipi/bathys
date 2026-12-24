@@ -1,0 +1,185 @@
+# UXS-003 — The shell and the Science Lens
+
+> **Status** · Draft v0.1 · 2026-12-24  
+> **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/mockup.js`, `base.css`, `flavors.css`,
+> read on the pages of `web/mockup/`)  
+> **IA anchor** · IA §topbar-patterns/global-bar · IA §topbar-patterns/mobile-bottom-bar · IA §shell-regions ·
+> IA §navigation · IA §state-persistence · IA §shared-tokens  
+> **Related PRD** · PRD-005 (the Science Lens), PRD-007 (the footer's pages)  
+> **Related ADRs** · ADR-002, ADR-011, ADR-012  
+> **Related RFC** · RFC-012 (search), RFC-013 (language), RFC-015 (the web application)
+
+## Why this UXS exists
+
+Every page is read inside the same frame, and the Science Lens lays a second reading over any of them. This contract
+fixes both once, so that no surface draws its own bar, its own search or its own way into the science.
+
+## Principles
+
+- The frame is quiet: dark bars, hairlines, one amber sign of where the reader is.
+- Nothing in the frame changes colour with depth. Only the page ground does.
+- A phone reaches everything a wide screen reaches.
+- The Lens adds to a page and takes nothing away: the page stays where it is, and one note stands beside it.
+
+## Scope
+
+In scope · the top bar (wordmark, seven surface labels, Lens button, search button, language button), the phone's
+bottom bar and its "More" sheet, the search dialog, the language menu, the evidence drawer and its marker, the footer,
+and the Science Lens: its button, its marks and its note panel.  
+Non-goals · anything inside a page; the Globe's controls (UXS-004); the Atlas entry panel and the gallery (UXS-002);
+how Science looks when a reader arrives from a Lens note (UXS-007). The strip at the top of each mock-up page that
+lists pages and design flavours (classes `mk-`) is a review aid and is not part of the product.  
+Boundary note · Behaviour rules belong in an RFC, not here. What search holds, how it matches and ranks, what it does
+while loading and its keys belong to RFC-012; what the language button does and where the language lives, to RFC-013;
+how the shell is built, to RFC-015. Which things on a page the Lens marks, and in what order, has no RFC yet.
+
+Not drawn, so not specified: a skip link; a loading or failed search; search on the full screen of a phone; an
+annotation of the Lens inside a panel, a dialog or a chart; a depth indicator on the right edge (BA-05 §6.1).
+
+After V1 · the language button and menu. V1 is public in English (owner, 2026-12-24). They are specified as drawn and
+are not on a V1 page.
+
+## Theme
+
+Dark only.
+
+## Tokens
+
+### Inherited from IA
+
+`--bg`, `--ink`, `--muted`, `--rule`, `--accent`, `--link`, `--bar-bg`, `--drawer-bg`, `--gutter`, `--radius-ctl`,
+and the display, text, label, mono and mark uses of the families in IA §shared-tokens/type-tokens.
+
+### Defined here
+
+| Token | Value | Purpose |
+|---|---|---|
+| sheet ground | `#0c1826` | The "More" sheet and the Lens note panel |
+| on accent | `#1a1206` | Text on an amber fill: the pressed Lens button, a mark's number |
+| note text | `#d7e3ea` | The sentences in the Lens note |
+| pick light | `rgba(242, 184, 75, 0.10)` | A search result or language under the pointer or selected |
+| search scrim | `rgba(2, 6, 12, 0.72)` with a 4px blur | Over the page behind the search dialog |
+| lift shadow | `0 18px 50px rgba(0, 0, 0, 0.55)` | Under the Lens note; the sheet and menu carry lighter ones |
+| bar blur | `blur(12px)` | Behind the bottom bar |
+
+The wordmark is "bathys" in the display family at weight 300, 1.45rem, letter-spaced 0.06em, in `--ink`.
+
+## Layout
+
+```text
+900px and up
+┌──────────────────────────────────────────────────────────────────────┐
+│ bathys  GLOBE PULSE STORIES ATLAS SCIENCE LAB DATA   (◎ Lens) (⌕ Search) │  top bar
+├──────────────────────────────────────────────────────────────────────┤
+│ page                                              ┌──────────────────┤
+│                  a marked term ⌷1⌷                │ ◎ SCIENCE LENS × │
+│                                                   │ 1 of 3 on this…  │
+│                                                   │ Term             │  note panel
+│                                                   │ two sentences    │
+│                                                   │ Read the chapter │
+│                                                   │ [← Prev][Next →] │
+├───────────────────────────────────────────────────└──────────────────┤
+│ footer                                                               │
+└──────────────────────────────────────────────────────────────────────┘
+
+Below 900px
+┌──────────────────────────────┐      "More" open
+│ bathys            ◎   ⌕      │      ┌──────────────────────────────┐
+│ page                         │      │ page                         │
+│ ┌──── note panel ──────────┐ │      │ ┌ Science ─────────────────┐ │
+│ └──────────────────────────┘ │      │ │ Lab                      │ │
+├──────────────────────────────┤      │ └ Sources and credits ─────┘ │
+│ Globe Pulse Stories Atlas More│      │ Globe Pulse Stories Atlas More│
+└──────────────────────────────┘      └──────────────────────────────┘
+```
+
+| Region | Rule |
+|---|---|
+| Top bar | At least 60px high, padding 10px by `--gutter`, 24px between parts, `--bar-bg` over a bottom hairline. It scrolls away with the page. Order from the left: wordmark, labels, Lens, search, language (after V1). |
+| Surface labels | From 900px only. GLOBE, PULSE, STORIES, ATLAS, SCIENCE, LAB, DATA in the label family, upper case, 0.76rem, weight 600, letter-spaced 0.12em, `--muted`, 22px apart, each with a 2px underline that is transparent until current. |
+| Lens button | A pill at least 44px high and wide: a target sign (two circles and four ticks, 18px) and the word "Lens", 0.85rem `--muted`, hairline border. Below 900px the sign alone, without border. |
+| Search button | A pill at least 44px high: a magnifier and "Search", `--muted`, hairline border, at least 200px wide from 900px. Below 900px the magnifier alone, without border. |
+| Language button (after V1) | A pill with the current language's short code in the mono family, 0.78rem, `--ink`, hairline border. |
+| Language menu (after V1) | 250px wide, under the button's right edge, radius 14px, `--drawer-bg`, a shadow. Fourteen languages, each in its own name, two to a row; the current one in `--accent`. |
+| Bottom bar | Below 900px only, fixed to the bottom above the device's safe area, five equal columns, `--bar-bg` with the bar blur and a top hairline. Each item is at least 56px high: a 22px line icon over its name (Globe, Pulse, Stories, Atlas, More), 0.72rem, weight 600, `--muted`. The page leaves 64px below itself for it. |
+| "More" sheet | Fixed just above the bottom bar, 8px from each side, radius 14px, sheet ground, hairline border, a shadow upward, no scrim. Three rows at least 56px high, a name in bold `--ink` over a line in `--muted` 0.82rem: Science, "Chapters and the glossary"; Lab, "Light and pressure, by hand"; Sources and credits, "Where every number and picture comes from". |
+| Search dialog | Centred, `min(680px, viewport - 32px)` wide and at most `min(78vh, 720px)` high, radius 16px, `--drawer-bg`, hairline border, over the search scrim. Top: a borderless field at 1.1rem with a small "Esc" key sign, over a hairline. Middle: the results, scrolling. Bottom: a line of help over a hairline. |
+| Search results | Grouped by kind. A group's name in capitals, 0.72rem, letter-spaced 0.08em, `--muted`. A result is two lines, name over a `--muted` 0.82rem description, radius 10px; a name of an Atlas kind carries its kind dot. Group order in the mock-up: Places, Migration, Species, Research assets, Missions and events, Organizations, Science, Data sources, Glossary, Pages. |
+| Evidence marker | A 24px circle with an `--accent` border and an "i", beside the value it explains. |
+| Evidence drawer | From 900px the right edge, 420px wide, full height; below, the bottom edge, at most 70% of the screen high. `--drawer-bg`, one hairline on its open side, a shadow, no scrim, a 44px close button. Title "Evidence", then Claim, Observation (mono 0.82rem) and Source as three steps on a vertical hairline, each with an amber dot. |
+| Footer | On every page but the Globe. A top hairline, padding 48px by `--gutter`, `--muted` 0.86rem. First a line in the display family, `--ink`, 1.2rem, at most 42 characters wide: "Bathys follows the ocean from the surface to the seabed, with the source of every number." Then "Text and illustrations CC BY 4.0 · code MIT · provider data stays with its providers: sources and credits", then "Credits · Colophon · Library". Lines at most 72 characters wide. |
+
+The footer carries no "Spot an error?" link: the report link is not in V1 (owner, 2026-12-24). The mock-up's closing
+sentence about sample figures is not part of the product.
+
+### The Science Lens
+
+The Lens is in V1 (owner, 2026-12-24). Whether it is on is carried in the address and follows the links the reader
+takes; nothing is stored (IA §state-persistence).
+
+| Region | Rule |
+|---|---|
+| Button on | Filled with `--accent`, sign and word in the on-accent colour. Below 900px the filled shape is a circle. |
+| Mark | A marked thing keeps its own look and gains a 1px dashed `--accent` outline, 3px off it, radius 3px, the help pointer, and after it a numbered tag: an amber pill at least 16px across, the number in the mono family, bold, 10px, on accent. One subject is marked once on a page. |
+| Current mark | The same, with the outline solid and 2px. |
+| Note panel | Fixed 20px from the right and bottom, `min(360px, viewport - 32px)` wide, radius 14px, sheet ground, a 1px `--accent` border and the lift shadow, padding 16px 18px 14px. Below 900px it spans the screen 12px from each side and stands 68px above the bottom edge and the safe area, over the bottom bar. |
+| Note head | The sign and "Science Lens" in mono capitals 0.7rem `--accent`; a 32px square close button at the right. |
+| Note body | "n of N on this page" (mono 0.72rem, `--muted`, the first number bold in `--ink`); the term in the display family, weight 500, 1.3rem; two sentences from the glossary at 0.92rem in the note text colour; one link in `--accent` 0.9rem, "Read the chapter: name" or "In the glossary", with an arrow. |
+| Note foot | "Previous" and "Next", two equal buttons 40px high, radius 8px, mono 0.72rem, hairline border. |
+| Nothing to mark | The head, "Nothing on this page has a note yet." and a link "Open Science". No count and no foot. |
+| On Science | No marks. The head and "You are in Science. The Lens marks, on every other page, what these chapters explain." |
+
+The sentences of a note are the glossary's own. A note never carries text written for it alone.
+
+## Component states
+
+Static appearance per state. No timing and no transitions.
+
+| State | Appearance |
+|-------|------------|
+| Default | The bar with no label current on Home, the current surface's label in `--ink` with an `--accent` underline elsewhere. The bottom bar's current item in `--accent`; "More" is current on Science, Lab, Sources and credits, Credits, Colophon and Library. Sheet, dialog, menu, drawer closed. Lens off. |
+| Hover | A surface label turns `--ink`. The search button's text and border turn `--ink`. A search result and a language take the pick light. A link turns `--accent`. The evidence marker fills with `--accent`. The Lens button does not change. |
+| Active | The current label and item as above. "More" is `--accent` while its sheet is open, and the current page's name in the sheet is `--accent`. The Lens button is filled. The current mark has a solid outline. The selected search result has the pick light. |
+| Focus | A 2px `--accent` outline, offset 3px, on every link and button of the shell. The search field shows its caret and no outline. A language under the keyboard also takes the pick light. |
+| Disabled | "Previous" on the first note and "Next" on the last are at 35% opacity with the ordinary pointer. |
+| Loading | Not drawn. |
+| Empty | Search with no query shows one line in `--muted` suggesting things to try; with no match, one line saying that nothing matches the query, quoted. A page with nothing to mark shows the note of "Nothing to mark". |
+| Error | Not drawn. |
+
+## Accessibility
+
+- `--ink` and `--muted` are above 8:1 on the bar and the sheet; on accent is above 10:1 on `--accent`.
+- The bar and the bottom bar are navigation landmarks with different names; the current page is marked for a screen
+  reader as well as by colour and underline.
+- The labels, the bottom bar, the sheet and the dialog are reached by keyboard. The sheet, menu, dialog and drawer
+  close on Escape and give focus back to what opened them.
+- "More" and the language button say whether they are open; the Lens button says whether it is pressed.
+- The search dialog is modal and labelled; its results are a list with one selected option.
+- The bottom bar's items, the sheet's rows, the Lens button and the search button are at least 44px to touch. Every
+  other control of the shell and the Lens reaches 44px as well, though the mock-up draws the language button, the
+  note's close button and the foot buttons smaller.
+- A mark is reachable and can be opened by keyboard, its number is spoken with its term, and a change of note is
+  announced. The mock-up does none of this.
+- No horizontal page scroll at 390px or at 900px.
+- Under reduced motion nothing in the shell moves.
+
+## Acceptance criteria
+
+- [ ] Every page has the same top bar; below 900px it also has the bottom bar, and at 900px and up it does not.
+- [ ] The current surface is marked in the top bar and in the bottom bar.
+- [ ] On a phone, Science, Lab, and Sources and credits are each two presses away.
+- [ ] A V1 page shows no language button.
+- [ ] The footer is on every page but the Globe, with no report link and no sample sentence.
+- [ ] With the Lens on, every mark has a number and the note names the same number.
+- [ ] A page with nothing to mark says so in the note.
+- [ ] A link that is followed with the Lens on opens with the Lens on.
+- [ ] A mark changes no element's position, and a marked link or control can still be used.
+- [ ] Search lists no page that the product does not have.
+- [ ] No turquoise is used, and there are no console errors.
+- [ ] Each drawn state above matches the mock-up.
+
+## Changelog
+
+- v0.1 · 2026-12-24 · Written from the mock-up. The script and stylesheets were read as code and not opened in a
+  browser. Loading and error states are not drawn. Two acceptance lines (marks moving nothing and blocking nothing)
+  and two accessibility lines ask more than the mock-up does.

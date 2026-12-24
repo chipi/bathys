@@ -35,9 +35,14 @@ nav:
       - "UXS template": uxs/UXS_TEMPLATE.md
       - "UXS-001 Atlas feature article": uxs/UXS-001-atlas-feature-article.md
       - "UXS-002 Atlas catalogue": uxs/UXS-002-atlas-catalogue.md
+      - "UXS-003 The shell": uxs/UXS-003-shell.md
       - "UXS-004 Globe": uxs/UXS-004-globe.md
       - "UXS-005 Pulse": uxs/UXS-005-pulse.md
       - "UXS-006 Stories": uxs/UXS-006-stories.md
+      - "UXS-007 Science": uxs/UXS-007-science.md
+      - "UXS-008 Lab": uxs/UXS-008-lab.md
+      - "UXS-009 Sources, Credits, Colophon, Library": uxs/UXS-009-sources-credits-colophon-library.md
+      - "UXS-010 Home and the Atlas index": uxs/UXS-010-home-and-atlas-index.md
   - Open questions (RFCs):
       - rfc/index.md
       - "RFC-007 Provenance and credits": rfc/RFC-007-provenance-manifests-and-credits.md
@@ -98,6 +103,9 @@ nav:
       - "Findings: RFC-003, 006, 013, 016, 018": wip/findings/w3-rfc-d.md
       - "Findings: RFC-007 to 010": wip/findings/w3-rfc-e.md
       - "Findings: UXS-004 to 006": wip/findings/w3-uxs-a.md
+      - "Findings: UXS-003, 007, 010": wip/findings/w3-uxs-b.md
+      - "Findings: UXS-008, 009": wip/findings/w3-uxs-c.md
+      - "Findings: the revision of TA": wip/findings/r1-ta.md
       - "Build backlog": wip/2026-12-24-build-backlog.md
       - "Mockup completion plan": wip/2026-12-24-mockup-completion-plan.md
       - "Next phase plan": wip/2026-12-23-next-phase-plan.md

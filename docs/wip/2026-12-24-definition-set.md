@@ -1,6 +1,6 @@
 # The definition set: every document, written in one pass
 
-**Date:** 2026-12-24. **Status:** wave 1 running.
+**Date:** 2026-12-24. **Status:** all three waves written; TA revised once from the findings; the independent review and the revision of the other documents are next.
 
 The owner's instruction (2026-12-24): write all the documents at once, from the general to the specific. The
 references first, then every PRD, every RFC, the ADRs and the visual contracts, with the specific API derived in the
@@ -157,4 +157,5 @@ RFC-005 is not used.
 
 ## Changelog
 
+- 2026-12-24 · The three waves are written: 46 per-item documents (7 PRDs, 17 RFCs, 12 ADRs, 10 visual contracts) and the three references, by 16 writers; TA revised to v0.6 from 75 proposed changes. The owner answered 19 questions on the way; 35 are open in the [register](2026-12-24-owner-decisions.md).
 - 2026-12-24 · Created on the owner's instruction, after asking a sister project how it wrote its set.

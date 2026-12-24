@@ -1,10 +1,11 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.5 · 2026-12-24  
+> **Status** · v0.6 · 2026-12-24  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
-> [path to build](../wip/2026-12-24-path-to-build.md), ADR-001 to ADR-012,
-> the mock-up in `web/mockup/`, prototype 02
+> [path to build](../wip/2026-12-24-path-to-build.md), the
+> [owner's decisions](../wip/2026-12-24-owner-decisions.md), ADR-001 to
+> ADR-012, the draft RFCs, the mock-up in `web/mockup/`, prototype 02
 
 TA holds what is true about the architecture: the components, the data
 shapes between them, the non-negotiable constraints, the locked stack
@@ -19,14 +20,16 @@ Status words:
 | Word | Meaning |
 |---|---|
 | Locked | An accepted ADR, or a decision the owner locked |
-| Proposed | Written here or in the concept package, no ADR yet |
+| Proposed | Written here, in the concept package or in an RFC (named), no ADR yet |
 | Open | Not decided |
 | In place | Exists in the repository |
 
 Claims about the platform's code cite a file and line of the public
 platform repository at commit `d518d9317`, or say "not verified".
 Nothing has been run for this version. V1 is everything the mock-up
-shows, built in one pass (owner, 2026-12-24).
+shows, built in one pass (owner, 2026-12-24). D1 to D19 are the answered
+rows of the [owner's decisions](../wip/2026-12-24-owner-decisions.md);
+O-numbers are its open rows.
 
 ## components
 
@@ -82,6 +85,14 @@ A prerendered page shows its authored content without any route. A panel
 that cannot reach its route says the data is unavailable (BA-04 §7.3,
 Proposed).
 
+| Address or behaviour | Rule |
+|---|---|
+| `/` and `/globe` | Home answers the root address; the Globe is at `/globe` (D2) |
+| `/atlas/{kind}/{id}` | Every Atlas entry is a prerendered page of its own, shown as the panel (D3). A heatwave or other event comes from data, so how its page is rendered is open (O31) |
+| `/atlas/{kind}/{id}/story` | The entry's feature article (D3) |
+| A press on the Globe | Opens a small card (name, one line, one picture) whose button opens the same panel the Atlas uses, over the Globe. There is no separate side panel (D17) |
+| Science Lens | In V1 (D5): a way from any surface into the science behind what is shown |
+
 ### globe-engine
 
 CesiumJS renders the globe and the seafloor and water explorer, with no
@@ -93,52 +104,73 @@ terrain tile format is open (RFC-011).
 The Globe's ground: imagery, heights and land relief as static files
 under a versioned path on the site's own origin, served by the web
 server with long-lived cache headers, with a content delivery network in
-front. Locked (owner, 2026-12-24; ADR-010). No extension route serves
-tiles. A batch pipeline, carried from prototype 01, cuts them from the
-raw store. Format, path scheme and cache rules: RFC-011.
+front. Locked (owner, 2026-12-24; ADR-010). No extension route serves the
+ground. Protected-area outlines are drawn into static tiles too, and the
+shapes never reach the browser (D15). The prototype's four tile folders
+hold 945,985 files (753,911 without the second sea imagery set; counted
+in [RFC-011](../rfc/RFC-011-tiles.md) §9). A batch pipeline, carried from
+prototype 01, cuts the ground from the raw store. Proposed (RFC-011): the
+formats, the path scheme `/tiles/{set}/{version}/{z}/{x}/{y}`, the cache
+rules and §contracts/tile-manifest.
 
 ### rendered-assets
 
 Every other file Bathys renders from data or draws: renders, route maps,
 illustrations, sized picture variants. They are static files with a
-provenance record. Open: whether a daily map layer (temperature,
-anomaly) or a water-column cut is a rendered file or is drawn in the
-browser from a route, and how a file written after the site is built
-reaches the origin (RFC-011, RFC-015).
+provenance record.
+
+The daily maps (temperature, anomaly) are picture tiles that the daily
+job renders and a route serves (D14; §contracts/route-table, routes 3
+and 18 to 20). Proposed (RFC-011): the job also writes one compact value
+grid per variable and day, and it writes both to a directory that the
+public server mounts read-only. Open: the water-column and current views
+(O24), and how any other file written after the site is built reaches the
+origin (RFC-015).
 
 ### search-index
 
 A static index of the curated content, built with the site: name, one
 line, address and kind per entry, including glossary terms and data
-sources. It needs no route. Proposed (path to build §3.2; RFC-012).
+sources. It needs no route. Locked: V1 search is this static index (D7).
+Proposed (RFC-012): each record also carries `aliases` (a scientific
+name, an acronym, a former name); one file per locale, named with a
+content hash and fetched when search is first used.
 
-Decided (owner, 2026-12-24): V1 search is this static index. Platform
-search over places and events that come from data follows when the
-platform can index an extension's content; by two readings of the
-platform (path to build §3.4, not verified here) it cannot today.
+Platform search over places and events that come from data follows when
+the platform can index an extension's content. By a reading of the
+platform, not run, it indexes podcast items, news items and storylines
+(`search/two_tier_rows.py:254-262`, `:661-665`, `:433`) and has no way in
+for an extension's own records. An extension's route can call the
+platform's search (`server/app.py:315-316`, `search/capability.py:34`).
 
 ### translation-step
 
-A build-time step that translates authored text into fourteen locales
-through the owner's own translation service, with the glossary as fixed
-terms; Serbian in Cyrillic. No translation runs at page view and no
-translated prose enters the database. Locked (ADR-002, ADR-012). Open
-(RFC-013): what is translated when, fallback, and data-derived labels
-such as region and event names.
+A step that translates authored text into fourteen locales through the
+owner's own translation service, with the glossary as fixed terms;
+Serbian in Cyrillic. No translation runs at page view and no translated
+prose enters the database. Locked (ADR-002, ADR-012). V1 goes public in
+English; the other thirteen follow once it is stable (D1). Proposed
+(RFC-013): the command runs before the build on the author's machine, its
+output is committed and the build calls no service; each unit is recorded
+as in §contracts/translated-unit; which fields of a kind are text is
+stated in the kind's descriptor. Open: locale addresses (O81), and the
+names of seas and animals (O82).
 
 ### decompression-engine
 
 Client-side TypeScript modules in the web app (ZHL-16C, VPM-B, RGBM,
 Haldane 1908), independent of the platform, stateless, validated
 against published profiles. Locked (BA-04 §5). The decompression
-simulator waits for the validation of the reference engine (owner,
-2026-12-23, OQ-13). It is one of the Lab engines.
+simulator and dive planning come after V1 (D4), and the simulator waits
+for the validation of the reference engine (owner, 2026-12-23, OQ-13). It
+is one of the Lab engines.
 
 ### lab-engines
 
 The Lab's tools run in the browser from constants in the code and call
-no route: light at depth, pressure at depth, and later the
-decompression simulator. How each is tested: RFC-018.
+no route: light at depth and pressure at depth in V1, and after V1 the
+decompression simulator (D4). Constants: §contracts/sourced-constants.
+How each tool is tested: RFC-018.
 
 ### raw-store
 
@@ -151,7 +183,7 @@ data is committed to the repository.
 `stack/`: a lock file pinning the platform commit, the compose stack and
 the stack tests. No product code. Proposed folder (BA-04 §13.1). It does
 not exist yet. The public edge forwards only the extension's routes of
-the platform (owner, 2026-12-24).
+the platform (owner, 2026-12-24; §constraints/no-accounts).
 
 ### docs-site
 
@@ -184,6 +216,9 @@ both. The rule is locked; the shapes are proposed (BA-04 §13.5, BA-06
 
 A route returns the evidence inline, once per response, and each value
 points to it by `evidence_id`. There is no separate evidence route.
+Proposed (RFC-002): one evidence record may serve every record taken from
+one raw file; `provider_record_id` is then null and the record's own `id`
+names it at the provider.
 
 `Evidence` in the route table means:
 
@@ -211,19 +246,44 @@ The web app reads through the platform's app plane, where the `ocean`
 routes mount under `/api/app/ocean` (`server/app.py:303-323`;
 `extensions.py:49`). On that plane an extension's router mounts with no
 authorisation gate added (`server/app.py:315-316`). Locked as a surface
-(BA-04 §16.1). Conventions, errors, paging, caching headers and
-versioning are open (RFC-002). Today only Bathys's own pages call it;
-whether anyone else may is decided later (OQ-15).
+(BA-04 §16.1). Errors, caching headers and versioning are open
+(RFC-002). Today only Bathys's own pages call it; whether anyone else may
+is decided later (OQ-15).
+
+The routes cannot be made private: what a page can fetch, a script can
+fetch. The limits are by design (D13): no cross-origin access; every
+route capped by window and count; no route returns everything; data whose
+licence forbids passing it on is never returned raw; answers are cached;
+a limit per address at the edge. There is no token and no bot challenge
+in V1.
 
 ### route-table
 
 Every route of the `ocean` extension that a page calls. Proposed: the
 paths and shapes follow the mock-up and RFC-002 may rename them. All are
 `GET`, under `/api/app/ocean`, and called at run time from the browser.
-No page needs a route at build time. A part of a page that is served
-from files has no route: articles, Science, glossary, Atlas card text,
-pictures and links between curated entries, species cards, stories and
-tours, organizations, the Lab, Credits, Colophon and Library.
+No page needs a route at build time. Every Globe data layer comes from a
+route, except that protected-area outlines are static tiles (D8, D14,
+D15). A part of a page that is served from files has no route: articles,
+Science, glossary, Atlas card text, pictures and links between curated
+entries, species cards, stories and tours, organizations, the Lab,
+Credits, Colophon and Library.
+
+Rules for every route:
+
+- `bbox` is `west,south,east,north` in decimal degrees; west and south are
+  inclusive, east and north exclusive; west greater than east crosses the
+  antimeridian. `zoom` is the Globe's integer zoom level. A day is
+  `YYYY-MM-DD` in UTC, a datetime RFC 3339 with `Z`; `from` and `to` are
+  inclusive days.
+- No route pages and none returns everything. Each answer is bounded by a
+  window and a count; a limit has a default and a maximum fixed in code,
+  and a larger value is a 422 (D13; RFC-002).
+- Routes 4, 10 to 13, 15 and 16 say that the cap cut the list with
+  `truncated`.
+- A record or value of a dataset whose `show` is `no` or `to_verify` is
+  never returned (§constraints/rights-never-inferred).
+- A picture carries no evidence; the route that describes it (3) does.
 
 Type notation: `?` means nullable, `[]` a list. A response that carries
 values also carries `evidence: Evidence[]`
@@ -235,21 +295,24 @@ Cache column: how often the answer can change. Headers are RFC-002's.
 |---|---|---|---|---|
 | 1 | `/today` | Pulse headline figures; home, "The ocean today" | `ocean_region_value`, `ocean_event` | daily |
 | 2 | `/series/{series_id}` | Home record since 1981; Pulse, "This month in the ocean" | `ocean_region_value` | daily |
-| 3 | `/oisst/{day}` | Pulse anomaly map; Globe temperature and anomaly layers, time scrubber | `ocean_observation` | when a day is written or superseded |
+| 3 | `/maps/{variable}/{day}` | Pulse anomaly map; Globe temperature and anomaly layers, time scrubber | `ocean_map_day` | when a day is written or superseded |
 | 4 | `/events` | Pulse events table; Globe events, heatwave and bleaching layers; home pin | `ocean_event`, `ocean_region` | daily |
 | 5 | `/events/{event_id}` | Event page | `ocean_event`, `ocean_event_day`, `ocean_event_status`, `ocean_correction` | daily |
 | 6 | `/changes` | Home, "Changed in the data" | `ocean_run`, `ocean_event_status`, `ocean_correction` | daily |
-| 7 | `/places/{place_id}/today` | Place page, "Here today"; Globe side panel | `ocean_curated_record`, `ocean_observation`, `ocean_protected_area`, `ocean_event` | daily |
-| 8 | `/places/{place_id}/timeline` | Place page timeline | `ocean_event`, `ocean_curated_relation` | daily |
-| 9 | `/places/records` | Place page record count; Atlas index, "Records" column | `ocean_sighting`, `ocean_curated_record` | weekly |
+| 7 | `/places/{place_id}/today` | A place's entry, "Here today" | `ocean_curated_record`, `ocean_observation`, `ocean_protected_area`, `ocean_event` | daily |
+| 8 | `/places/{place_id}/timeline` | A place's timeline | `ocean_event`, `ocean_curated_relation` | daily |
+| 9 | `/places/records` | Place record count; Atlas index, "Records" column | `ocean_sighting`, `ocean_curated_record` | weekly |
 | 10 | `/layers/floats` | Globe Argo floats layer | `ocean_float` | daily |
 | 11 | `/layers/sightings` | Globe biodiversity layer | `ocean_sighting` | weekly |
-| 12 | `/layers/wrecks` | Globe wreck records | `ocean_wreck` | on refresh |
-| 13 | `/layers/vents` | Globe vent records | `ocean_vent` | on refresh |
-| 14 | `/layers/protected-areas` | Globe protected areas layer | `ocean_protected_area` | monthly |
-| 15 | `/layers/vessels` | Globe research vessels layer; home vessel pin | `ocean_vessel_position` | open (no source) |
-| 16 | `/assets/{asset_id}/track` | Asset panel, "Where it has been" | `ocean_vessel_position` | open (no source) |
+| 12 | `/layers/wrecks` | Globe wreck records; no layer in the mock-up (O23) | `ocean_wreck` | on refresh |
+| 13 | `/layers/vents` | Globe vent records; no layer in the mock-up (O23) | `ocean_vent` | on refresh |
+| 14 | `/protected-areas/at` | A press on the Globe's protected-areas layer | `ocean_protected_area` | monthly |
+| 15 | `/layers/vessels` | Globe research vessels layer; home vessel pin | `ocean_vessel_position` | absent from V1 until a source (D19) |
+| 16 | `/assets/{asset_id}/track` | Asset panel, "Where it has been" | `ocean_vessel_position` | absent from V1 until a source (D19) |
 | 17 | `/release` | The deploy check that site and rows come from one commit | `ocean_import` | on import |
+| 18 | `/maps/{variable}/{day}/{rev}/{z}/{x}/{y}.png` | The Globe engine: daily map tiles | rendered files | never under one `rev` |
+| 19 | `/maps/{variable}/{day}/value` | The value under the cursor | rendered grid, `ocean_map_day` | when a day is written or superseded |
+| 20 | `/maps/{variable}` | Time scrubber: which days exist | `ocean_map_day` | daily |
 
 #### Response shapes
 
@@ -257,43 +320,52 @@ Cache column: how often the answer can change. Headers are RFC-002's.
 |---|---|---|
 | 1 | none | `figures[]`: `key` (`sst_anomaly`, `heatwave_area_share`, `bleaching_alerts`, `arctic_ice_extent`) string, `value` number, `unit` string, `delta` number?, `delta_basis` (`week` or `climatology`)?, `as_of` date, `dataset_id` string, `evidence_id` int[]; `events_open` int |
 | 2 | path `series_id` (`sst_anomaly_global`); `from` date?, `to` date? | `series_id` string, `variable` string, `unit` string, `climatology` string, `points[]`: `day` date, `value` number, `product_state` string?, `evidence_id` int |
-| 3 | path `day` date; `cell` string? or `lat_min`, `lat_max`, `lon_min`, `lon_max` int? | `date` date, `cell_deg` int, `count` int, `cells[]`: `cell_id` string, `lat0` int, `lon0` int, `sst_mean` number, `anom_mean` number?, `n_valid` int, `coverage` number, `evidence_id` int |
-| 4 | `status` (`open` or `all`)?, `kind`?, `day` date? | `count` int, `events[]`: `id` string, `kind` (`marine_heatwave`, `bleaching_alert`, `tropical_cyclone`), `region_id` string, `region_name` string, `place_id` string?, `lon` number, `lat` number, `since` date, `until` date?, `day_count` int, `severity_level` int?, `status` (`detected`, `confirmed`, `retracted`), `evidence_id` int[] |
+| 3 | path `variable` (`sst`, `anom`), `day` date | `variable` string, `day` date, `rev` string, `unit` string, `climatology` string?, `product_state` string?, `max_zoom` int, `scale[]`: `value` number, `colour` string; `evidence_id` int |
+| 4 | `status` (`open` or `all`)?, `kind`?, `day` date? | `count` int, `truncated` bool, `events[]`: `id` string, `kind` (`marine_heatwave`, `bleaching_alert`, `tropical_cyclone`), `region_id` string, `region_name` string, `place_id` string?, `lon` number, `lat` number, `since` date, `until` date?, `day_count` int, `severity_level` int?, `status` (`detected`, `confirmed`, `retracted`), `evidence_id` int[] |
 | 5 | path `event_id` | the fields of one row of 4, plus `peak_anomaly` number?, `peak_day` date?, `area_km2` number?, `as_of` date, `method_version` string, `climatology` string?, `days[]`: `day` date, `anomaly` number, `threshold` number; `verification[]`: `at` date, `status` string, `source` string?; `corrections[]`: `at` date, `field` string, `old` string, `new` string, `reason` string |
 | 6 | `limit` int? | `changes[]`: `at` datetime, `kind` (`ingest`, `event_detected`, `correction`), `dataset_id` string?, `count` int?, `event_id` string?, `region_name` string?, `status` string? |
 | 7 | path `place_id` | `as_of` date, `surface_anomaly` number?, `surface_evidence_id` int?, `bottom_temperature` number?, `bottom_evidence_id` int?, `protected` bool?, `protected_evidence_id` int?, `event_ids` string[] |
 | 8 | path `place_id` | `entries[]`: `day` date, `kind` (`event`, `mission`), `ref_id` string, `evidence_id` int? |
 | 9 | `place_id`? (all places when absent) | `places[]`: `place_id` string, `records` int, `as_of` date, `evidence_id` int[] |
-| 10 | `bbox` string? | `floats[]`: `platform_id` string, `profiled_at` datetime, `lon` number, `lat` number, `max_depth_m` number?, `evidence_id` int |
-| 11 | `bbox` string?, `species_id` string? | `sightings[]`: `id` string, `species_id` string?, `scientific_name` string, `lon` number, `lat` number, `depth_m` number?, `observed_on` date?, `evidence_id` int |
-| 12 | `bbox` string? | `wrecks[]`: `id` string, `name` string?, `lon` number, `lat` number, `depth_m` number?, `position_precision` string, `evidence_id` int |
-| 13 | `bbox` string? | `vents[]`: `id` string, `name` string?, `lon` number, `lat` number, `depth_m` number?, `evidence_id` int |
-| 14 | `bbox` string, `zoom` int | `areas[]`: `id` string, `name` string, `iucn_category` string?, `geometry` GeoJSON, `evidence_id` int |
-| 15 | `bbox` string? | `vessels[]`: `asset_id` string, `lon` number, `lat` number, `at` datetime, `evidence_id` int |
-| 16 | path `asset_id`; `from` date?, `to` date? | `asset_id` string, `points[]`: `at` datetime, `lon` number, `lat` number, `evidence_id` int |
+| 10 | `bbox` string?, `zoom` int? | `floats[]`: `platform_id` string, `profiled_at` datetime, `lon` number, `lat` number, `max_depth_m` number?, `evidence_id` int; `truncated` bool; `cells[]` |
+| 11 | `bbox` string?, `zoom` int?, `species_id` string? | `sightings[]`: `id` string, `species_id` string?, `scientific_name` string, `lon` number, `lat` number, `depth_m` number?, `observed_on` date?, `evidence_id` int; `truncated` bool; `cells[]` |
+| 12 | `bbox` string?, `zoom` int? | `wrecks[]`: `id` string, `name` string?, `lon` number, `lat` number, `depth_m` number?, `position_precision` string, `evidence_id` int; `truncated` bool; `cells[]` |
+| 13 | `bbox` string?, `zoom` int? | `vents[]`: `id` string, `name` string?, `lon` number, `lat` number, `depth_m` number?, `evidence_id` int; `truncated` bool; `cells[]` |
+| 14 | `lat` number, `lon` number (both required) | `areas[]`: `id` string, `name` string, `iucn_category` string?, `evidence_id` int. No geometry |
+| 15 | `bbox` string?, `zoom` int? | `vessels[]`: `asset_id` string, `lon` number, `lat` number, `at` datetime, `evidence_id` int; `truncated` bool; `cells[]` |
+| 16 | path `asset_id`; `from` date?, `to` date? | `asset_id` string, `points[]`: `at` datetime, `lon` number, `lat` number, `evidence_id` int; `truncated` bool |
 | 17 | none | `commit` string, `imported_at` datetime, `counts[]`: `kind` string, `records` int |
+| 18 | path `variable`, `day`, `rev`, `z`, `x`, `y` | `image/png`; 404 outside levels 0 to `max_zoom` or for an unknown `rev` |
+| 19 | path `variable`, `day`; `lat` number, `lon` number | `value` number?, `unit` string, `cell_lat` number, `cell_lon` number, `product_state` string?, `evidence_id` int |
+| 20 | path `variable` | `first_day` date, `last_day` date, `missing[]` date |
+
+For routes 10 to 13 and 15, proposed (RFC-002): below a zoom that
+measurement sets, `cells[]` is given in place of the records, each
+`lat0` number, `lon0` number, `cell_deg` number, `count` int,
+`evidence_id` int[].
 
 #### Open points of the routes
 
 | Routes | Open |
 |---|---|
-| 3 | The mock-up captions the map at 0.25°; the tables hold 5° cells. What the ranges "30 d", "1 y" and "Since 1981" draw is not defined |
-| 4, 5 | The heatwave baseline: the event page shows 1982–2011, the glossary and BA-04 §3.1 say 1971–2000 |
-| 7 | No source is chosen for bottom-water temperature |
+| 2 | What the ranges "30 d", "1 y" and "Since 1981" draw, and which days V1 holds (O25). RFC-002 has a call without `from` and `to` answer the whole series, which D13's cap has to bound |
+| 2, 5, 7, 19 | Whether a provider's error estimate is returned (O34) |
+| 4, 5 | The heatwave baseline: the event page shows 1982–2011, the glossary and BA-04 §3.1 say 1971–2000 (O30). Heatwaves and bleaching carry a point only; whether a layer draws extents is RFC-014's |
+| 7 | No source is chosen for bottom-water temperature; the value is absent until one is (D19) |
 | 8 | The mock-up's timeline entries are authored sentences. Rows hold no prose, so the text of a `mission` entry comes from its file; whether authored entries live in the place file instead is open |
-| 14 | BA-04 §3.5 (locked) serves protected areas as region tiles and offers no way to fetch the shapes as data. This route does. Open until squared (RFC-011, RFC-014) |
+| 12, 13 | Whether wreck and vent record layers are in V1 (O23); their sources are RFC-014's |
+| 14 | Whether drawing the areas into tiles and answering point lookups is within the provider's terms (O73) |
 | 15, 16 | No position feed or track source is read (OQ-32) |
-| 2, 12, 13 | Sources for global series, wrecks and vents are RFC-014's |
 
 Shown in the mock-up and without a route:
 
-- "Spot an error?" sends a report. It ships in V1 (OQ-41); where it
-  goes is open.
 - The currents, chlorophyll and water-column views on the Globe. Every
-  Globe layer comes from a route (owner, 2026-12-24); their routes are
-  added here once RFC-014 names the sources.
+  Globe layer comes from a route (D8); theirs are added here once the
+  sources and the places, depths and days are chosen (RFC-014, O24).
 - The "Expeditions over time" chart on the Atlas index: no source is
-  named.
+  named, so it is absent from V1 until one is (D19).
+
+V1 has no error-report path (D9): no "Spot an error?" route exists.
 
 ### data-dictionary
 
@@ -303,28 +375,31 @@ The extension's tables. Proposed, except that `ocean_evidence` and
 named with the module prefix and no schema, and are reached through
 SQLAlchemy Core only (`extensions.py:153-170`). Columns follow the
 platform's RFC-141 shapes where it has one, so rows can move without
-changing ids (ADR-005). "New" jobs are named by RFC-001 and RFC-014.
+changing ids (ADR-005). Job names other than `oisst.daily` are proposed
+(RFC-014). Which plane's schema holds the tables is open: the default is
+both planes (`extensions.py:171`), and prototype 02 names one.
 
 | Table | Holds | Written by | Read by routes |
 |---|---|---|---|
 | `ocean_evidence` | Where each value came from | every job | every route with values |
 | `ocean_dataset` | One row per data product or record set, with its rights | operator command; a job adds the row | all, for credit; the export |
-| `ocean_observation` | Daily values per 5° cell | `oisst.daily` | 3, 7 |
-| `ocean_region` | Named seas, reef regions, global and Arctic areas | region load (new) | 4, 5 |
-| `ocean_region_value` | Daily series per region | aggregation jobs (new) | 1, 2 |
-| `ocean_event` | Heatwaves, bleaching alerts, storms | detection and feed jobs (new) | 1, 4, 5, 7, 8 |
-| `ocean_event_day` | An event day by day | detection jobs (new) | 5 |
+| `ocean_observation` | Daily values per 5° cell | `oisst.daily` | 7, and the aggregation job |
+| `ocean_map_day` | One row per rendered map day | `oisst.daily` | 3, 19, 20 |
+| `ocean_region` | Named seas, reef regions, global and Arctic areas | `regions.load` | 4, 5 |
+| `ocean_region_value` | Daily series per region | `oisst.aggregate`, `crw.daily`, `seaice.daily` | 1, 2 |
+| `ocean_event` | Heatwaves, bleaching alerts, storms | `heatwave.detect`, `crw.daily`, `ibtracs.update` | 1, 4, 5, 7, 8 |
+| `ocean_event_day` | An event day by day | `heatwave.detect` | 5 |
 | `ocean_event_status` | Verification history | jobs, operator | 5, 6 |
 | `ocean_correction` | Corrections shown on a record | operator | 5, 6 |
 | `ocean_curated_record` | Keys of curated records | import command | 7, 9 |
 | `ocean_curated_relation` | Links between records by id | import command | 8 |
 | `ocean_import` | One row per import run | import command | 17 |
-| `ocean_float` | Argo float positions and profile times | floats job (new) | 10 |
-| `ocean_sighting` | Species occurrence records, in Darwin Core terms | occurrences job (new) | 9, 11 |
-| `ocean_wreck` | Wreck records from a data source | records job (new) | 12 |
-| `ocean_vent` | Vent records from a data source | records job (new) | 13 |
-| `ocean_protected_area` | Protected-area outlines | records job (new) | 7, 14 |
-| `ocean_vessel_position` | Research vessel positions and tracks | positions job (new) | 15, 16 |
+| `ocean_float` | Argo float positions and profile times | `argo.index` | 10 |
+| `ocean_sighting` | Species occurrence records, in Darwin Core terms | `obis.occurrences` | 9, 11 |
+| `ocean_wreck` | Wreck records from a data source | `wrecks.load` | 12 |
+| `ocean_vent` | Vent records from a data source | `vents.load` | 13 |
+| `ocean_protected_area` | Protected-area outlines | `wdpa.monthly` | 7, 14, and the job that draws the tiles |
+| `ocean_vessel_position` | Research vessel positions and tracks | `vessel.positions` | 15, 16 |
 | `ocean_run` | Run records, until the platform's exist | every job | 6 |
 
 #### Columns
@@ -335,25 +410,28 @@ A key is in bold. `evidence_id` always refers to `ocean_evidence.id`.
 |---|---|
 | `ocean_evidence` | **`id`** (int). Carried: `dataset_id`, `dataset_version`, `dataset_doi`, `variables` (text, comma list), `obs_date` (date), `file_name`, `source_url`, `product_state`, `retrieved_at` (timestamptz), `size_bytes` (bigint), `sha256`; unique on `file_name`, `sha256`. Added: `kind` (`observation` or `record`), `provider_record_id` (text?), `period_start`, `period_end` (date?), `bbox` (area?), `method_version`, `climatology` (text?), `supersedes_id` (int?). `obs_date`, `dataset_doi` and `variables` become nullable for record evidence |
 | `ocean_dataset` | **`provider`, `dataset_id`** (text), `title`, `doi`, `landing_url`, `licence`, `licence_url`, `credit_text`, `show` (`yes`, `conditional`, `no`, `to_verify`; default `to_verify`), `show_basis`, `cadence` (text) |
-| `ocean_observation` | **`obs_date`** (date), **`cell_id`** (text, south-west corner, `+10-030`), `lat0`, `lon0` (smallint), `sst_mean` (float), `anom_mean` (float?), `n_valid` (int), `coverage` (float), `evidence_id` (int). All carried. BA-04 §14.3.1 also lists minimum, maximum and maximum anomaly |
+| `ocean_observation` | **`obs_date`** (date), **`cell_id`** (text, south-west corner, `+10-030`), `lat0`, `lon0` (smallint), `sst_mean` (float), `anom_mean` (float?), `n_valid` (int), `coverage` (float), `evidence_id` (int). All carried. BA-04 §14.3.1 also lists minimum, maximum and maximum anomaly. Proposed (RFC-003): `err_mean` (float?); the evidence `variables` then names `err` |
+| `ocean_map_day` | **`variable`** (text), **`day`** (date), `rev` (text), `unit` (text), `climatology` (text?), `product_state` (text?), `palette_version` (text), `max_zoom` (int), `rendered_at` (timestamptz), `evidence_id` |
 | `ocean_region` | **`region_id`** (text), `scheme`, `code`, `name` (provider's name), `geometry`, `evidence_id` |
-| `ocean_region_value` | **`region_id`**, **`day`** (date), **`variable`** (text), **`evidence_id`**, `mean`, `min`, `max` (float?), `anom_mean`, `anom_max` (float?), `coverage` (float?), `is_current` (bool) |
+| `ocean_region_value` | **`region_id`**, **`day`** (date), **`variable`** (text), **`evidence_id`**, `mean`, `min`, `max` (float?), `anom_mean`, `anom_max` (float?), `coverage` (float?), `is_current` (bool). Proposed (RFC-003): `err_mean` (float?) |
 | `ocean_event` | **`event_id`** (text: authority, kind, region, start), `kind`, `region_id`, `started_on`, `ended_on` (date?), `severity_level` (smallint?), `status`, `peak_anomaly` (float?), `peak_on` (date?), `area_km2` (float?), `lon`, `lat`, `method_version`, `climatology` (text?), `evidence_id` |
-| `ocean_event_day` | **`event_id`**, **`day`**, `anomaly`, `threshold` (float), `evidence_id` |
+| `ocean_event_day` | **`event_id`**, **`day`**, `anomaly`, `threshold` (float), `evidence_id`. Proposed (RFC-003): `err_mean` (float?) |
 | `ocean_event_status` | **`id`**, `event_id`, `at` (timestamptz), `status`, `source` (text?), `evidence_id` (int?) |
 | `ocean_correction` | **`id`**, `subject_kind`, `subject_id` (text), `at` (timestamptz), `field`, `old`, `new`, `reason` (text) |
-| `ocean_curated_record` | **`kind`**, **`id`** (the file's slug), `subkind` (text), `lon`, `lat` (float?), `geometry` (?), `depth_m` (float?), `position_precision` (text?), `date_start`, `date_end` (date?), `record_hash` (text), `import_id` (int) |
-| `ocean_curated_relation` | **`from_kind`, `from_id`, `relation`, `to_kind`, `to_id`** (text) |
+| `ocean_curated_record` | **`kind`**, **`id`** (the file's slug), `subkind` (text), `lon`, `lat` (float?), `geometry` (?), `depth_m` (float?), `position_precision` (text?), `date_start`, `date_end` (date?), `record_hash` (text), `import_id` (int). Proposed (RFC-004): `external_id` (text?), to match a provider's record |
+| `ocean_curated_relation` | **`from_kind`, `from_id`, `relation`, `to_kind`, `to_id`** (text). Proposed (RFC-004): `on` (date?); `to_kind` may be `region`, which is where the `place_id` of routes 4, 5 and 7 comes from |
 | `ocean_import` | **`id`** (int), `commit` (text), `imported_at` (timestamptz), `status`, `counts` (json) |
 | `ocean_float` | **`platform_id`** (text), **`profiled_at`** (timestamptz), `lon`, `lat`, `max_depth_m`, `evidence_id` |
 | `ocean_sighting` | **`id`** (provider's occurrence id), `scientific_name`, `species_id` (text?, curated id), `lon`, `lat`, `depth_m` (?), `observed_on` (date?), `evidence_id` |
 | `ocean_wreck`, `ocean_vent` | **`id`** (text), `name` (text?), `lon`, `lat`, `depth_m` (?), `position_precision` (wrecks), `evidence_id` |
 | `ocean_protected_area` | **`id`** (provider's id), `name`, `iucn_category` (text?), `geometry`, `evidence_id` |
 | `ocean_vessel_position` | **`asset_id`** (curated id), **`at`** (timestamptz), `lon`, `lat`, `evidence_id` |
-| `ocean_run` | **`id`**, `job`, `scheduled_for` (timestamptz), `attempt` (int), `started_at`, `finished_at`, `status`, `source_period` (text), `records_written` (int), `error` (text?) |
+| `ocean_run` | **`id`**, `job`, `scheduled_for` (timestamptz), `attempt` (int), `started_at`, `finished_at`, `status` (`running`, `succeeded`, `failed`, `stale`), `source_period` (text), `records_written` (int), `error` (text?). Unique on `job`, `scheduled_for`, `attempt`, `source_period` (RFC-001) |
 
-No report table exists for "Spot an error?" until its destination is
-decided. Geometry type (and whether a spatial database extension is
+V1 has no report table (D9). Proposed (RFC-014): the licence of each
+contributing OBIS dataset is stored, as a column of `ocean_sighting` or as
+one `ocean_dataset` row per dataset, so non-commercial records can be
+marked and removed (D16). Geometry type (and whether a spatial database extension is
 needed) is open (RFC-004, RFC-010).
 
 ### curated-import
@@ -373,7 +451,12 @@ stay in files.
 5. One commit for both: the site build and the import run from the same
    commit, and route 17 reports which.
 6. One id authority: the file's slug is the key and the address. Open
-   against §contracts/atlas-id.
+   against §contracts/atlas-id (O52).
+
+Proposed (RFC-004): the importer is a command of the extension
+(`cli_commands`, `extensions.py:220`); it reconciles in one transaction,
+compares `record_hash` with a hash of the file's canonical form and rolls
+back on a mismatch.
 
 ### curated-json
 
@@ -386,7 +469,10 @@ records on a conflict. Locked (BA-04 §9; BA-06 §3; ADR-004).
 One entry per kind of authored file, with the fields the mock-up's data
 has today. "Required" means every record of that kind in the mock-up has
 it; the schema files, their names and formats are RFC-004's. Every entry
-is shown only when every fact in it has a source (ADR-011).
+is shown only when every fact in it has a source (ADR-011). The tables
+below list the mock-up's fields; where §contracts/curated-files "The entry
+as a file" proposes another shape, that is the shape proposed for the
+build.
 
 #### Catalogue entries
 
@@ -398,11 +484,49 @@ is shown only when every fact in it has a source (ADR-011).
 | Place (`places-data.js`) | `kind` (`wreck`, `reef`, `seamount`, `migration`, `range`, `vent`, `deep`, `water`, `now`, `instrument`, `ashore`; `ridge` and `sea` in the catalogue only), `name`, `where`, `photo` [path, caption, credit], `curio`, `lede`, `facts` [label, value], `sources` [label, url], `science`, `related` | `why`, `at`, `data`, `sensitive`, `tiers`, `model`, `fleet` [], `dives` [year, name, text, asset id], `heat`, `spark`, `chart`, `dots`, `column`, `photoKey`, `sample`; for a route: `route`, `phases`, `callouts`, `mapLabels`, `size`, `months`, `pts`, `labels`, `segs` | the record's key is its id; `fleet` and `dives` to assets |
 | Species (`species-data.js`) | `id`, `name`, `kind` (`fish`, `shark`, `whale`, `reptile`), `type`, `v`, `curio`, `lede`, `about` [], `specs`, `gallery`, `articles` [id, title], `links` | none | `articles` to feature articles |
 
-`v` marks an entry whose facts are verified. V1 ships no entry without
-sources, so `v` is a gate of the build, not a label on a page.
+`v` marks an entry whose facts are verified. It is a gate of the build,
+not a label on a page. One source of any kind is enough and a primary
+source is preferred; nothing in the mock-up is dropped, so a missing
+source fails the build (D11).
 
 Species are curated cards only: one for each species an article, place
 or story names (owner, 2026-12-24). There is no on-demand long tail.
+
+#### The entry as a file
+
+Proposed (RFC-004 §2 to §5). One JSON file per entry, in a folder per kind,
+named by its `id`. A record is named by `(kind, id)`; an id is unique
+within its kind only.
+
+| Field, every kind | Shape |
+|---|---|
+| `sources` | list of `{id, label, url, kind}` |
+| Facts, replacing `specs` and `facts` | list of `{key, label, value, sources[]}`; only the `key` is referenced |
+| `checked`, replacing `v` | `{on, by}` |
+| `aliases` | string[] |
+| `corrections` | optional list of `{at, field, reason}`; whether a reader sees them is open (O53) |
+| `relations` | list of `{relation, to_kind, to_id, on?, note?}`, stored on one side and derived on the other |
+
+| Kind | Added | Dropped, and replaced by relations or derived |
+|---|---|---|
+| Place | `position {lon, lat, precision}` or `geometry` (required), `depth_m` | `at` (a pin key of the mock globe), `related`, `science`, `fleet`, `dives` |
+| Species | `scientific_name` (required), optional register identifier | none |
+| Asset | optional external identifier | `missions` (derived from the mission's side; a name with no entry is a fact), `org`, `aboard` |
+| Organization | `colour`, optional `position` with its source | `org` |
+
+Each kind has one descriptor, a data file: its name, sub-kinds, schema,
+the facts its card shows, its tabs, which fields are translatable text and
+which the import reads. One vocabulary file names each relation, the kinds
+it joins and whether it is imported. Open: whether every operator is an
+organization entry (O51); whether a heatwave, a float and an institute are
+places (O50); whether a mission names its places by a relation or by a
+`places[]` field (§contracts/open-points).
+
+#### The Globe's authored fields
+
+Proposed (RFC-010). A `highlights` file: `id`, the Atlas `kind` and `id`,
+layer, the card's one line and picture (D17), one link. A map block on an
+entry: layer, `tier_max`, track stops, `on_land`.
 
 #### Editorial content
 
@@ -410,16 +534,28 @@ or story names (owner, 2026-12-24). There is no on-demand long tail.
 |---|---|---|
 | Feature article (`articles-data.js`) | `kicker`, `title`, `hero` (picture id), `dek`, `body` of blocks: `scale`, `p`, `h`, `fig`, `afig`, `quote`, `plate`, `sketch`, `map`, `season`, `chart` | Keyed by its place id; facts, route and sources come from the place entry. Length and review: ADR-009 |
 | Story (`stories.html`, `stories-index.html`) | title, dek, date, cover with credit, chapters with text and links, sources; a collection has title, one line, credit | No data file in the mock-up |
-| Tour (`tour.js`) | episodes: hero id, title, caption lines | The episode, stage and audio files are RFC-008's |
+| Tour (`tour.js`) | episodes: hero id (a highlight's `id`), title, caption lines | The episode, stage and audio files are RFC-008's |
 | Science chapter (`science.html`) | group, `id`, title, text, figure with caption, links, source line | No data file in the mock-up |
 | Glossary term (`mockup.js`) | `id`, `t` (term), `d` (definition), `s` (see also) | BA-00 §7 is canonical |
+
+Proposed (RFC-013): every article and chapter block has a stable `id`.
 
 #### Records about pictures and graphics
 
 | Record (mock-up source) | Required | Optional |
 |---|---|---|
-| Picture credit (`img/assets/credits.json`, `img/places/credits.json`), keyed by picture id | `file`, `title`, `author_or_credit`, `licence`, `source_page_url` | `licence_url`, `image_url`, `caption`, `subject`, `focal` [x, y], `score`, `model_score`, `picked`, `why`, `rejected` [page, score, reason] (ADR-007) |
-| Graphics (`data/graphics.json`), keyed by graphic id | `file`, `aspect`, `style`, `tool`, `model`, `job_id`, `date`, `prompt`, `modifications`, `reference` (file, url, licence), `check`, `checked_by` | `name`, `sci`, `look`, `labels`, `note`, `length_m` (ADR-008) |
+| Picture credit (`img/assets/credits.json`, `img/places/credits.json`), keyed by picture id | `file`, `title`, `author_or_credit`, `licence`, `licence_id` (normalised), `source_page_url`; `licence_url` where the licence asks attribution | `licence_url` otherwise, `non_commercial` (set by hand where the basis is a decision; else derived from `licence_id`), `image_url`, `caption`, `description`, `subject`, `focal` [x, y], `score`, `model_score`, `picked`, `why`, `reason`, `rejected` [page, score, reason] (ADR-007) |
+| Video, on an entry | `title`, `credit`, `licence`, `licence_id`, `source`, `embed`, `poster` | `non_commercial` |
+| 3D model (no file in the mock-up) | `id`, `file`, `title`, `author_or_credit`, `licence`, `licence_id`, `licence_basis`, `source_page_url` | `licence_url`, `non_commercial` |
+| Graphics, served (`data/graphics.json`), keyed by graphic id | `file`, `aspect`, `style`, `tool` (names no product), `date`, `prompt`, `modifications`, `reference` (file, url, licence), `check`, `checked_by` | `name`, `sci`, `look`, `labels`, `note`, `length_m` (ADR-008) |
+| Graphics, not served (`docs/recipes/house-graphics-records.json`), keyed by graphic id | `model`, `job_id` | none |
+
+`licence_id`, `non_commercial` and the model record carry D16: a picture or
+model under a non-commercial licence is shown, marked on its credit line
+and recorded so all can be removed in one pass. The served record of a
+drawing never carries the image model or job id (D12); whether it keeps the
+brief and the checker's line is open (O71). The mock-up's records do not
+yet have `licence_id`, and 18 place pictures have no `licence_url`.
 
 The Credits, Colophon and Library pages read generated manifests
 (`images`, `links`, `sources`, `original-work`); their shapes are
@@ -433,15 +569,35 @@ for each data product and record set, `provider`, `dataset_id`, `title`,
 `landing_url` and the newest retrieval date. Decided that it is
 generated, not edited (owner, 2026-12-23, OQ-51; BA-04 §4.1, §9). The
 platform has no dataset records yet, so it is exported from
-`ocean_dataset`. Open: the Sources page shows freshness, which a
-build-time file holds only as of the build (RFC-007).
+`ocean_dataset`. Proposed (RFC-016): the export is committed to the
+repository. Open: the Sources page shows freshness, which a build-time file
+holds only as of the build (RFC-007).
 
 ### texture-route
 
-No route serves tiles or rendered textures. They are static files under
-a versioned path on the site's origin (§components/tile-set; ADR-010,
-which replaces the extension static route of BA-04 §14.3). Open: daily
-layers (§components/rendered-assets).
+Ground tiles and protected-area tiles are static files under a versioned
+path on the site's origin, with no route (§components/tile-set; ADR-010,
+which replaces the extension static route of BA-04 §14.3; D15). The daily
+map tiles are served by route 18 (D14), under an address that carries a
+revision, so a tile under one `rev` never changes (RFC-011, Proposed).
+
+### tile-manifest
+
+Proposed (RFC-011). One file at a fixed address that the Globe reads at run
+time. Per tile set: `name`, `version`, `format`, `min_zoom`, `max_zoom`,
+`regions[]` (rectangle, `max_zoom`), `datasets[]` (`dataset_id`,
+`release`, `credit_text`, `licence`, input `sha256`), `built_at`, `commit`.
+
+### translated-unit
+
+Proposed (RFC-013). Per translated unit: `locale`, unit key, hash of the
+English source, term-file version, how it was made, tool, whether reviewed.
+A unit whose hash differs from its English is stale and is not shown.
+
+### sourced-constants
+
+Proposed (RFC-018). Each constant the Lab uses sits beside its citation,
+and Science and the Lab read one set.
 
 ### atlas-id
 
@@ -450,10 +606,45 @@ id; a Bathys-only scheme is added only for objects the platform has no
 kind for and never contains the platform's repo name. Locked (BA-04
 §7.1, §13.4 rules). Curated records are keyed by their file's slug
 (§contracts/curated-import, rule 6). The two agree while the platform
-has no kind for a curated record. Which wins when it gains one is open.
+has no kind for a curated record. Which wins when it gains one is open
+(O52).
 
 Atlas kinds: place, species, asset, mission, organization, person, event
-(owner, 2026-12-24).
+(owner, 2026-12-24). Person and event are reserved kinds with no catalogue
+in V1 (D6): people are named inside entries and articles; events are on
+Pulse and their own page.
+
+### open-points
+
+Questions that change a contract and are not decided. An O-number is a row
+of the owner's decisions; the others are not in that register.
+
+| Question | Register |
+|---|---|
+| Wreck and vent layers, and wreck and reef models, in V1 | O23 |
+| Which places, depths and days of currents, chlorophyll and the water column | O24 |
+| Which days the time control offers | O25 |
+| The heatwave baseline | O30 |
+| An event's page as a shell filled in the browser | O31 |
+| "This month in the ocean": one chart or a six-source strip (routes and jobs follow) | O32 |
+| Whether a page says data is late, which needs cadence from a route | O33 |
+| The provider's error estimate in routes | O34 |
+| A heatwave, a float and an institute as places | O50 |
+| Every operator as an organization entry | O51 |
+| The Bathys address when the platform gives an object its own id | O52 |
+| Corrections shown on a curated entry | O53 |
+| Non-commercial videos, and pictures that may not be cropped | O70 |
+| The brief and checker's line in a served drawing record | O71 |
+| Search words sent to analytics | O72 |
+| Protected-area tiles and point lookups within the provider's terms | O73 |
+| Addresses per locale (RFC-013 proposes `/{locale}/...`) | O81 |
+| Translation of sea and animal names | O82 |
+| Our own job worker or the platform's data jobs first | O91 |
+| A mission's places: relation `visited` (RFC-004) or a `places[]` field (findings on RFC-002 and RFC-017) | not listed |
+| Which plane's schema holds the `ocean` tables | not listed |
+| Whether counts of Bathys's own runs and events need evidence (`events_open`, `changes[].count`) | not listed |
+| What the condition is for a source whose `show` is `conditional` | not listed |
+| Whether the pins of curated places, depth zones and dive sites come from files or routes (D8 names data layers) | not listed |
 
 ## constraints
 
@@ -475,13 +666,19 @@ repository or package, and no private data in this repository.
 
 Bathys has no accounts and no sign-in; everything is open. The public
 edge forwards only the `ocean` routes of the platform. (Owner,
-2026-12-24; ADR-003.)
+2026-12-24; ADR-003.) Proposed: it forwards `GET` under
+`/api/app/ocean/` and no health, version or schema address (RFC-002), and
+on a line of its own the analytics collector, which accepts writes and is
+limited per address and request size (RFC-009).
 
 ### every-fact-has-a-source
 
-An entry is shown only when every fact in it has a source. A fact marked
-"to verify" or "sample" keeps its entry out of the build. (Owner,
-2026-12-24; ADR-011.)
+An entry is shown only when every fact in it has a source. One source of
+any kind is enough, a primary source preferred. Nothing in the mock-up is
+dropped, so a fact with no source, or marked "to verify" or "sample",
+fails the build until it has one. A layer or figure with no source, or
+with unread terms, is absent from V1 and never shown with sample data; it
+stays in the plan. (Owner, 2026-12-24, D11 and D19; ADR-011.)
 
 ### no-provider-data-in-repo
 
@@ -511,6 +708,8 @@ D1, 2026-12-23.) The import of curated keys stores no text
 
 A value without a stored evidence record, retrieval time and raw-file
 checksum is not shown and not served. (BA-04 §13.5, §14.3; BA-06 §1.)
+Proposed (RFC-011): the depth the engine reads from a heightmap takes its
+source from the tile manifest.
 
 ### raw-files-immutable
 
@@ -529,8 +728,9 @@ records its run. (BA-04 §14.2.)
 The browser calls its own origin and no third party: pages, routes,
 tiles and analytics all answer there, and the delivery network sits in
 front of that origin without changing an address. Provider tokens stay
-server-side. (BA-04 §4.1; ADR-003, ADR-010.) Open: the mock-up's video
-tab would load a third-party player on a press.
+server-side. (BA-04 §4.1; ADR-003, ADR-010.) One exception: a video in a
+gallery plays in an embedded player, which loads when the reader chooses
+it (owner, 2026-12-24).
 
 ### no-browser-storage
 
@@ -543,7 +743,9 @@ BA-04 §4.1, §20).
 A source's `show` value and credit are "to verify" until the provider's
 terms are read. Bathys shows a source only where the field allows it. It
 redistributes no provider data: no downloads, no public data API, no
-dataset releases (owner, 2026-12-23). (BA-03 §0.2; BA-04 §16.)
+dataset releases (owner, 2026-12-23). (BA-03 §0.2; BA-04 §16.) Pictures,
+models and records licensed for non-commercial use are shown, marked and
+recorded so they can be removed in one pass (D16; BA-04 OQ-47).
 
 ### webgl2-with-fallback
 
@@ -565,9 +767,9 @@ a deviation fails the suite. (BA-04 §5.2.)
 ### rtl-from-day-one
 
 Layout uses CSS logical properties so right-to-left languages need no
-layout work later (BA-04 §12.4). Fourteen locales are translated at
-build time (ADR-012). Open: whether V1 goes public in English only
-first (BA-04 §12.1).
+layout work later (BA-04 §12.4). Fourteen locales are translated
+(ADR-012). V1 goes public in English; the other thirteen follow once it is
+stable (D1; BA-04 §12.1).
 
 ## stack
 
@@ -586,10 +788,12 @@ BA-04 §2.
 | Data store | Tables the `ocean` extension owns, in the platform's Postgres; platform content types where each fits, once they exist | Locked | ADR-005 |
 | Platform language | Python extension on the platform | Locked | BA-04 §13.2 |
 | Tiles | Static files on the site's origin behind a delivery network | Locked | ADR-010 |
+| Daily maps | Picture tiles rendered by the daily job and served by a route | Locked | D14 |
+| Protected areas | Static tiles; the shapes never reach the browser | Locked | D15 |
 | Scheduling | The platform scheduler, no Prefect; the worker process is open | Proposed | RFC-001 |
 | Raw data layout | Raw provider files, region aggregates in Postgres | Locked (raw, Postgres); Proposed (grids) | BA-04 §14.3 |
 | Web server | nginx serving the static build and the tiles | Proposed | BA-04 §8 |
-| Search | Static index built with the site; platform search open | Proposed | RFC-012 |
+| Search | Static index built with the site; platform search after V1 | Locked (V1) | D7; RFC-012 |
 | Translation | The owner's translation service at build time, fourteen locales | Locked | ADR-012 |
 | Internationalisation library | Paraglide-js | Proposed | BA-04 §12.2 |
 | Tooling | ESLint, Prettier, Vitest, Playwright, svelte-check | Proposed | BA-04 §2.3 |
@@ -617,7 +821,7 @@ gate produces its evidence. RFC-005 is not used.
 
 | RFC | Title | Status | Closes into | Closing slice | Questions |
 |---|---|---|---|---|---|
-| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.1 | ADR (pending) | The part that builds it (not yet named) | OQ-07 |
+| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.1 | ADR (pending) | The spike (RFC-017) | OQ-07 |
 | RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.1 | ADR (pending) | The part that builds it (not yet named) | OQ-39 |
 | RFC-003 | Observation uncertainty: stored and shown | Draft v0.1 | ADR (pending) | The part that builds it (not yet named) | OQ-40 |
 | RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.1 | ADRs (pending) | The spike (RFC-017), its first closing evidence | OQ-14, OQ-43, OQ-50 |
@@ -633,7 +837,7 @@ gate produces its evidence. RFC-005 is not used.
 | RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.1 | ADR (pending) | The part that builds it (not yet named) | none |
 | RFC-016 | Development and operations | Draft v0.1 | ADR (pending) | The part that builds it (not yet named) | none |
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Draft v0.1 | ADR (pending) | The spike itself | none |
-| RFC-018 | The Lab's engines: what runs in the browser and how it is tested | Draft v0.1 | ADR (pending) | The part that builds it (not yet named) | OQ-13 |
+| RFC-018 | The Lab's engines: what runs in the browser and how it is tested | Draft v0.1 | ADR (pending) | The part that builds it (not yet named) | OQ-13 (decided) |
 
 ### Questions closed by a part of the build or a test
 
@@ -677,12 +881,23 @@ RFC row here.
 |---|---|---|---|
 | Platform RFC-141, non-text content types: datasets, evidence, artefacts, items, places and events | Accepted 2026-12-23, not built. Extension tables are the bridge (ADR-005). Requirements: `docs/wip/2026-12-23-platform-data-types-requirements.md` | Moving `ocean` tables onto the platform | OQ-48, OQ-49 |
 | Platform RFC-141 phase 1a: data jobs, the worker process and run records | Not built | Every scheduled job, or an interim way to run them (RFC-001) | OQ-07 |
-| Platform search over an extension's items | Not available (path to build §3.4; not verified here) | RFC-012 | none |
+| Platform search over an extension's own records | Not available: the platform indexes podcast items, news items and storylines (`search/two_tier_rows.py:254-262`, `:661-665`, `:433`); an extension's route can call search (`search/capability.py:34`). Read, not run (RFC-012) | Search after V1 | none |
 | Platform rename, which changes the extension group name | Not landed | One commit in the extension when it lands (D3) | none |
-| The platform's MCP server and tools in the public platform | Not verified | RFC-006 | OQ-16 |
+| The platform's MCP server and tools in the public platform | Not there: the platform's proposal for the move has status Draft (`docs/rfc/RFC-140-mcp-server-in-the-platform.md:3`) | RFC-006 | OQ-16 |
 
 ## Changelog
 
+- v0.6 · 2026-12-24 · The reference takes the owner's decisions D1 to
+  D19 and the changes the draft RFCs ask for. Routes: 3 is now the daily
+  map frame and 14 a point lookup with no geometry; 18 to 20 serve map
+  tiles, the value under the cursor and the days held; rules for
+  parameters, caps and rights. Data: `ocean_map_day`, run statuses, job
+  names. New contracts: tile manifest, translated unit, sourced constants,
+  open points; proposed file shape of an entry; records for video, 3D
+  model and drawing. Constraints: a missing source fails the build, the
+  embedded video player, non-commercial marking, English first. RFC-001
+  closes at the spike. Items marked "Proposed" with an RFC are not
+  decided.
 - v0.5 · 2026-12-24 · The reference is brought to the decisions of
   2026-12-23 and 2026-12-24. Added: the tile set, search index,
   translation step and Lab engines; the route table, data dictionary,
