@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T16:29:40+00:00",
+ "generated_at": "2026-12-24T16:38:51+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -575,7 +575,7 @@
    "section": "Generated illustrations",
    "item": "Story drawing: conshelf",
    "what": "A drawing for a mission's story",
-   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1600 px wide. Check (the visual descriptions in the habitats research note): Not yet checked by a reviewer. Brief: House blueprint style sentence, then the scene as described in the habitats research note (Conshelf Two village; Vanguard habitat without lettering).",
+   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1600 px wide. Check (the visual descriptions in the habitats research note): Redrawn after review. The hangar stands on three legs with the saucer rising beneath it; the saucer is a plain disc with ports low on its front and no fin; the house has four arms, few windows, legs with pads and a barred ladder. Still loose: the dome's underside reads as a rim more than a wide open mouth, the saucer seems to rest on a post, and the house's colour and the layout of the village are not established. Brief: House blueprint style sentence, then the scene as described in the habitats research note (Conshelf Two village; Vanguard habitat without lettering).",
    "used_on": [
     {
      "page": "migration.html",
@@ -587,7 +587,7 @@
    "section": "Generated illustrations",
    "item": "Story drawing: draw-vanguard",
    "what": "A drawing for a mission's story",
-   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1600 px wide. Check (the visual descriptions in the habitats research note): Not yet checked by a reviewer. Brief: House blueprint style sentence, then the scene as described in the habitats research note (Conshelf Two village; Vanguard habitat without lettering).",
+   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1600 px wide. Check (the visual descriptions in the habitats research note): Redrawn after review. A tall foundation, the capsule in a strut frame with its port on the flank, a closed wet porch at one end entered from below by a ladder, gas bottles, an umbilical to a platform buoy. Still loose: the frame is a plain lattice, not the real diagonal pattern, and the diver stations on the deck are not shown. Drawn from descriptions of DEEP's photographs, which are not reproduced. Brief: House blueprint style sentence, then the scene as described in the habitats research note (Conshelf Two village; Vanguard habitat without lettering).",
    "used_on": [
     {
      "page": "migration.html",

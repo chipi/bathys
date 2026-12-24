@@ -88,10 +88,10 @@ function open(id, push = true) {
   // One row of three tiles, the same three for every asset: depth, built, in service. The rest go to the data tab.
   const tile = ([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`;
   const depthTile = a.depth != null ? [["Depth", `${depthTxt(a)}${a.depthNote ? " " + a.depthNote : ""}`]] : [];
-  const yrs = String(a.years || ""), service = /^\d{4}–$/.test(yrs) ? `since ${yrs.slice(0, 4)}` : yrs;
+  const yrs = String(a.years || ""), service = a.service || (/^\d{4}–$/.test(yrs) ? `since ${yrs.slice(0, 4)}` : yrs);
   const dup = /^(rated|depth|deepest|deepest sounding|in service|in water|years|owner|operator|run by|built)$/i;
   const std = ASSETS.includes(a)
-    ? [...depthTile, ...a.specs.filter(([k]) => /^built$/i.test(k)), ...(service ? [["In service", `${service}${O[a.org].short || O[a.org].name ? " · " + (O[a.org].short || O[a.org].name) : ""}`]] : [])]
+    ? [...depthTile, ...a.specs.filter(([k]) => /^built$/i.test(k)), ...(service ? [[a.serviceLabel || "In service", `${service}${O[a.org].short || O[a.org].name ? " · " + (O[a.org].short || O[a.org].name) : ""}`]] : [])]
     : a.specs.slice(0, 3);
   const rest = ASSETS.includes(a) ? a.specs.filter(([k]) => !dup.test(k)) : a.specs.slice(3).concat(a.runBy ? [["Run by", a.runBy]] : []);
   const top = std.concat(rest).slice(0, 3), more = std.concat(rest).slice(3);
