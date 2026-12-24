@@ -78,7 +78,16 @@ The Science page has four chapters and a glossary of 40 terms from BA-00 §7.
 | Copernicus Marine fields for more areas (Cocos, the Red Sea, the Great Barrier Reef) | Water layers, profiles | Copernicus Marine licence |
 | Wreck positions for the Giannis D and the Kimon M | The Gubal story | No reliable source found |
 
+- **NOAA Ocean Exploration photogrammetry**: 15 wreck models (USS Yorktown, Akagi, Kaga, USS Baltimore,
+  midget submarines and others) published as Cesium 3D Tiles, the format the Globe reads; candidates for the model tier
+  of places of interest (RFC-010). See the research note on NOAA Ocean Exploration. Its REST API (132 expeditions,
+  4,781 multimedia items, 84 ocean facts) can feed Missions, credits and Science.
+
 ## 7. Research before building
+
+- **NOAA's 3D models**: no licence is stated on the model pages, three carry partner credits (Ocean Exploration Trust,
+  a contractor), no coordinates are given and native files are by request. Ask NOAA Ocean Exploration's archaeology
+  team before using or mirroring any tileset.
 
 - **Non-commercial records.** 36 of the 38 Cocos sightings are CC BY-NC (iNaturalist). Decided: the site shows them, with
   the licence named per record set (owner, 2026-12-24).
