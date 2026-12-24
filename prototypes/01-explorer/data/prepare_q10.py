@@ -137,7 +137,7 @@ def hillshade(hsrc, hdepth, dx, dy):
 
 
 def sea_filled(H):
-    """Sea shading only (owner's choice D, 2026-12-23): EMODnet cells at or above 0 m take the depth of the nearest sea cell.
+    """Sea shading only (owner's choice D, 2026-12-23; at every level and over GEBCO too, C4, 2026-12-24): EMODnet cells at or above 0 m take the depth of the nearest sea cell.
     EMODnet's 115 m land cells reach past the finer OSM coast, and shaded as flat 0 m squares they drew a ring of dark-and-light
     dimples just offshore (the Vis coast). Land itself is drawn from OSM, Blue Marble and Sentinel-2 over this, and the terrain
     heights (prepare.elev in geo_tile2) are not touched. The cost: within about one cell of the coast the sea depth is carried
@@ -154,7 +154,7 @@ def sea_fields(LON, LAT, pix):
     inner = (LON[1:-1, 1:-1], LAT[1:-1, 1:-1])
     c = source_pitch(LON, LAT, pix)
     if c is None:
-        h = P.elev(LON, LAT, pix).astype("float64")
+        h = sea_filled(P.elev(LON, LAT, pix).astype("float64"))   # D at every level (owner's C4, 2026-12-24)
         cl = np.maximum(np.cos(np.radians(LAT[1:-1, 1:-1])), 0.05)
         dx = np.abs(LON[1:-1, 2:] - LON[1:-1, :-2]) / 2 * 111320.0 * cl
         dy = np.abs(LAT[:-2, 1:-1] - LAT[2:, 1:-1]) / 2 * 111320.0
@@ -164,8 +164,7 @@ def sea_fields(LON, LAT, pix):
     r0 = int(math.floor((90 - LAT.max()) / c - 0.5)) - 3; r1 = int(math.ceil((90 - LAT.min()) / c - 0.5)) + 3
     LC, TC = np.meshgrid(-180 + (np.arange(k0, k1 + 1) + 0.5) * c, 90 - (np.arange(r0, r1 + 1) + 0.5) * c)
     Hc = P.elev(LC, TC, c * 1.000001).astype("float64")
-    if c == EM.RES:
-        Hc = sea_filled(Hc)
+    Hc = sea_filled(Hc)     # EMODnet and GEBCO alike (owner's C4, 2026-12-24)
     Hs = np.minimum(Hc, 0.0)
     cl = np.maximum(np.cos(np.radians(TC[1:-1, 1:-1])), 0.05)
     S = hillshade(Hs, Hc[1:-1, 1:-1], c * 111320.0 * cl, c * 111320.0)
