@@ -50,8 +50,12 @@ is the most prominent of its kind first (the curated-not-bulk rule in the build 
   organization's own entry uses its `ORGS` key as both `id` and `org`.
 - The panel has no "Run by" section: the operator is the first chip in its head and links to the organization.
   Missions have their own tab, one row per mission, when an entry has any.
-- An expedition or a dive carries a story: six to ten dated beats and one drawing in the story style (house
-  graphics recipe). A programme does not.
+- An expedition or a dive carries a story (owner, 2026-12-24): six to eight dated beats, 300 to 400 words in all,
+  each beat a time or date, a title of about four words and two or three sentences, with one or two drawings in a
+  story style (house graphics recipe). It is researched and sourced like an article and gets the same scientific
+  review. A programme does not carry a story.
+- Missions are chosen, not loaded (owner, 2026-12-24): there are thousands, and the catalogue takes a few that are
+  good stories and differ from each other in era, ocean, machine and purpose. More are added when the first ones work.
 - Links between entries are by id: a mission lists its assets, and an organization's panel finds every asset and
   mission that names it. Nothing is listed twice.
 - A fact not read on a source is left out or the record carries `v: false`. An invented stand-in carries
