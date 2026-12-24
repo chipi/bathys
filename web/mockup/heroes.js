@@ -76,7 +76,7 @@
     V = await (await fetch("data/heroes-views.json")).json();
     const sides = document.createElement("div"); sides.className = "seg hl-sides"; sides.setAttribute("role", "group"); sides.setAttribute("aria-label", "Side of the globe");
     sides.innerHTML = Object.entries(V.views).map(([k, v]) => `<button type="button" data-side="${k}" aria-pressed="false">${esc(v.name.split(" and ")[0])}</button>`).join("");
-    document.querySelector(".hud-top").append(sides);
+    document.querySelector(".g-stage").append(sides);
     sides.addEventListener("click", (e) => { const b = e.target.closest("[data-side]"); if (!b) return; view = b.dataset.side; closeHero(); draw(); });
     layer.addEventListener("click", (e) => { const b = e.target.closest("[data-hero]"); if (b) openHero(b.dataset.hero); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !card.hidden) closeHero(); });
