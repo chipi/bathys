@@ -578,3 +578,20 @@ tr.is-on td { background: var(--row-on, transparent); }
 .g-layers { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); padding-bottom: 32px; }
 .g-credit { font-size: 0.75rem; opacity: 0.92; }
 .data td, .v-head p { text-wrap: pretty; }
+
+/* Science chapters (orrery-style sections of short illustrated articles). */
+.chapters { margin-top: 72px; display: grid; gap: 18px; }
+.chapters > h2 { font-size: 1.8rem; margin: 0; }
+.ch-index { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 0.95rem; }
+.ch { margin-top: 28px; display: grid; gap: 10px; }
+.ch-title { font-family: var(--display-font); font-size: 1.45rem; margin: 0; }
+.ch-intro { color: var(--muted); margin: 0 0 6px; max-width: 62ch; }
+.ch-list { display: grid; gap: 28px; }
+.ch-art { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 22px; align-items: start; }
+.ch-art:not(:has(.ch-fig)) { grid-template-columns: minmax(0, 1fr); }
+.ch-fig { margin: 0; display: grid; gap: 6px; }
+.ch-fig img, .ch-fig svg { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; display: block; }
+.ch-text h3 { font-size: 1.15rem; margin: 0 0 6px; }
+.ch-text p { margin: 0 0 8px; max-width: 66ch; }
+.ch-links { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+@media (max-width: 699px) { .ch-art { grid-template-columns: minmax(0, 1fr); } }
