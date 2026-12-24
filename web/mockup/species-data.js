@@ -50,13 +50,18 @@
       ["An adult humpback is about 15 metres long and weighs up to 40 tonnes; females are slightly larger than males.",
         "The scientific name, Megaptera, means big-winged, and the wings are the pectoral fins, which can reach 25 to 30 percent of the animal's length."],
       [["Adult", "about 15 m, up to 40 t"], ...fact("humpbacks-polynesia", "Status"), ["Calf at birth", "4 to 5 m"], ...fact("humpbacks-polynesia", "Oceania whales"), ["Food", "Antarctic krill"]]),
+    species("marine-iguana", "Marine iguana", "reptile", "Lizard", "marine-iguanas", "iguana",
+      ["A marine iguana is a heavy, long-bodied lizard with a short, blunt head, a crest of spines down its back and a tail flattened from side to side. Of about 7,850 kinds of lizard alive today, this is the only one that feeds in the sea.",
+        "Eating seaweed means swallowing salt, and the iguana has large glands that take it out of the blood. The salt leaves through the nostrils in sneeze-like bursts and dries white on the head."],
+      [...fact("marine-iguanas", "Lives"), ...fact("marine-iguanas", "Eats"), ...fact("marine-iguanas", "Dives"), ...fact("marine-iguanas", "Largest males"), ...fact("marine-iguanas", "Status"), ...fact("marine-iguanas", "Numbers"), ["Scientific name", "Amblyrhynchus cristatus"]]),
   ];
   credits["scalloped-hammerhead-owner"] = { file: "../p02.jpg", caption: "A scalloped hammerhead turns towards the camera", author_or_credit: "Photo © Marko Dragoljevic", licence: "CC BY 4.0", source_page_url: "https://markodragoljevic.com" };
-  window.SPECIES_KINDS = { fish: { name: "Fish", one: "fish" }, shark: { name: "Sharks", one: "shark" }, whale: { name: "Whales", one: "whale" } };
+  window.SPECIES_KINDS = { fish: { name: "Fish", one: "fish" }, shark: { name: "Sharks", one: "shark" }, whale: { name: "Whales", one: "whale" }, reptile: { name: "Reptiles", one: "reptile" } };
   window.SPECIES_CREDITS = credits;
   window.SPECIES_ICONS = {
     fish: '<path d="M6 24c8-12 22-12 30 0-8 12-22 12-30 0z M36 24l8-7v14z"/><circle cx="14" cy="22" r="2"/>',
     shark: '<path d="M4 28c10-10 24-10 34-2l6-8v18l-6-6c-10 8-24 8-34-2z M20 20l6-10 4 11"/>',
     whale: '<path d="M6 26c0-14 30-14 30 0l8-10v8l-8 6c-6 10-30 10-30-4z"/><circle cx="14" cy="26" r="2"/>',
+    reptile: '<path d="M4 30c4-8 14-10 22-8l6-6 4 2-4 6c6 1 10 4 12 8-8-3-16-2-22 0l-4 6-3-1 2-6c-5 0-9 1-13-1z"/><circle cx="32" cy="20" r="1.5"/>',
   };
 })();

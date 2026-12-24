@@ -5,7 +5,7 @@
 Every kind of thing in the Atlas except a feature article uses one pattern (owner, 2026-12-24): a page of cards with
 kind tiles on top, and a side panel that opens on a card and has its own address. On a phone the panel is the whole
 screen, so one entry is one screen. One pattern is cheaper to keep and easier to learn. This recipe adds an entry to
-any catalogue built on it: research assets, missions, organizations.
+any catalogue built on it: research assets, missions, organizations, places, species.
 
 ## Quick reference
 
@@ -13,11 +13,22 @@ any catalogue built on it: research assets, missions, organizations.
 |---|---|---|---|
 | Research assets | `web/mockup/vessels.html` | `assets-data.js` (`ASSETS`) | ship, hov, rov, auv, habitat |
 | Missions | `web/mockup/missions.html` | `missions-data.js` (`MISSIONS`) | exp, cruise, prog |
-| Organizations | `web/mockup/organizations.html` | `orgs-data.js` (`ORG_ITEMS`) | igo, gov, inst, found, net |
+| Organizations | `web/mockup/organizations.html` | `orgs-data.js` (`ORG_ITEMS`) | igo, gov, inst, found, net, co |
+| Places | `web/mockup/places.html` | `atlas-places-data.js` (`PLACE_ITEMS`), built from `places-data.js` | the kinds of `PLACE_KINDS`, plus ridge and sea |
+| Species | `web/mockup/species.html` | `species-data.js` (`SPECIES_ITEMS`) | fish, shark, whale, reptile |
 
-All three are drawn by `web/mockup/catalog.js`. A page chooses its catalogue by setting `window.CATALOG`
-(`items`, `kinds`, `noun`, `depth`, `self`, `icons`) before that script; a new catalogue is a new data file and a
-page copied from `missions.html`, with no change to the template.
+All five are drawn by `web/mockup/catalog.js`. A page chooses its catalogue by setting `window.CATALOG`
+(`items`, `kinds`, `noun`, `depth`, `self`, `icons`, and where needed `credits`, `noStand`, `sourceNote`,
+`unverifiedNote`) before that script; a new catalogue is a new data file and a page copied from `missions.html`, with
+no change to the template.
+
+Places and Species are derived, not written twice. A place's card is built at load time from its record in
+`places-data.js`, so a new place is a new record there (the [feature article](feature-article.md) recipe describes
+it) and the card follows. A species entry is one `species(…)` call in `species-data.js`: it names the place record it
+reads its curio, sources and photograph from, takes figures from that record by their label with `fact(place,
+"Label")`, and shows our plate (`img/graphics/plate-<name>.png`) as its picture. A label that is renamed in the place
+record drops its row from the species card without an error, so after editing a record's `facts`, open the species
+entry.
 
 ## Steps
 
@@ -48,8 +59,10 @@ is the most prominent of its kind first (the curated-not-bulk rule in the build 
   pic: "<asset id>", sample: true }
 ```
 
-- `org` must be a key of `ORGS` in `assets-data.js`; add the organization there with a colour if it is new. An
-  organization's own entry uses its `ORGS` key as both `id` and `org`.
+- `org`, when given, must be a key of `ORGS` in `assets-data.js`; add the organization there with a colour if it is
+  new. An organization's own entry uses its `ORGS` key as both `id` and `org`. Places and species have no operator
+  and leave `org`, `status` and `years` out.
+- `articles: [["<article id>", "Its title"]]` adds a "Read" block that links to a feature article.
 - The panel shows one row of three tiles. For an asset they are always depth, built and in service (with the
   operator); every other figure goes to the table in the Data tab. There is no owner.
 - `about: ["paragraph", …]` is the overview: three or four paragraphs, sourced. Without it the short `lede` shows.
@@ -106,7 +119,9 @@ A clean run of the second says 0 problems; it does not open an entry's panel, so
 
 ## Troubleshooting
 
-- **The page is empty.** `org` is not a key of `ORGS`, and the template stops at the first card it cannot colour.
+- **The page is empty.** An `org` is given that is not a key of `ORGS`, and the template stops at the first card it
+  cannot colour.
+- **A species card lost a figure.** The label it asks for was renamed in the place record; see Quick reference.
 - **A value wraps badly on the card.** Put a shorter spec first; the card shows the first two.
 - **An organization's panel shows nothing under "Runs".** No asset has it as `org`. That is correct for a network or
   a coordinating body.
