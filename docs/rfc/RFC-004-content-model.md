@@ -1,0 +1,361 @@
+# RFC-004 — The content model: kinds, relations, file schemas, the import, and how a kind is added
+
+> **Status** · Draft v0.1  
+> **TA anchor** · TA §components/ocean-extension · TA §components/web-app · TA §contracts/curated-files · TA §contracts/curated-import · TA §contracts/data-dictionary · TA §contracts/atlas-id · TA §constraints/every-fact-has-a-source  
+> **Related** · [ADR-003](../adr/ADR-003-prerendered-pages-own-origin-no-accounts.md), [ADR-004](../adr/ADR-004-curated-content-as-files.md), [ADR-005](../adr/ADR-005-extension-owned-tables.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-011](../adr/ADR-011-v1-scope.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-010](RFC-010-map-places-of-interest.md), RFC-014 (sources), RFC-017 (the spike), [the catalogue runbook](../recipes/catalogue-entry.md)  
+> **Closes into** · ADR (pending): kinds, relations and file schemas; ADR (pending): the import of keys  
+> **Closing slice** · The spike (RFC-017), for the first closing evidence  
+> **Why this is an RFC** · The owner has decided that curated content is files and that its keys go into the extension's tables; how a file is checked, how entries relate, which mechanism imports the keys and how a kind is added have real alternatives.
+
+## The question
+
+The mock-up holds its records in script files that grew one page at a time.
+It shows what the content is and also how it breaks: the same object is
+written twice, a link is a name or a page address, and a figure is found by
+its label. The build needs one model of an entry that a person can write by
+hand, that a machine can check before a page is published, and whose keys a
+table can hold without becoming a second copy.
+
+The question is that model: the kinds and the relations between them, the
+schema of each file, the way keys reach the extension's tables, the
+authority over ids, the place of verification status and correction history,
+and the steps that add an entry, a kind or a relation.
+
+The shapes of the files and tables are written once, in
+[TA §contracts](../adr/BA_TA.md). This RFC cites them. Where it needs a
+field or a column that TA lacks, the change is listed in the pass's findings
+and made in TA.
+
+## Use cases
+
+- A writer adds a research asset and links it to its organization and a
+  mission. The build refuses the entry until every fact has a source and
+  every link resolves.
+- A writer renames a label. No other entry changes and nothing disappears.
+- A place's page shows its missions and events, joined by rows that hold
+  only keys.
+- A later release adds a kind with its own catalogue.
+- A heatwave record is corrected, and the reader sees what changed.
+
+## Goals
+
+1. One file per entry, one schema per kind, checked at build time.
+2. The known faults of the mock-up's data cannot be written.
+3. Keys reach the tables under the six rules of TA §contracts/curated-import.
+4. A new entry needs no code. A new kind and a new relation need no change
+   to the import, the catalogue template or the tables.
+5. Every fact traces to a source (ADR-011).
+
+## Constraints
+
+- Curated content is files in the web repository, reviewed by commit
+  (ADR-004); TA §contracts/curated-json locks JSON.
+- An entry is shown only when every fact in it has a source (TA
+  §constraints/every-fact-has-a-source).
+- The six import rules of TA §contracts/curated-import.
+- Rows hold keys and no prose; no translated text enters the database (TA
+  §components/translation-step).
+- A new dependency needs the owner's approval.
+
+## Proposed approach
+
+### 1. Kinds
+
+| Atlas kind | Catalogue in V1 | State |
+|---|---|---|
+| place, species, asset, mission, organization | Yes | Written as files |
+| person, event | No (owner, 2026-12-24) | Reserved names. People are named inside entries and articles. Events are data, shown on Pulse and their own page |
+
+Species in V1 are curated cards only, which closes OQ-46 for V1 (ADR-011).
+A journey is a place. An event is never a curated place: the mock-up's
+heatwave place record is a sample of an event and has no file.
+
+Each kind has sub-kinds (ship, habitat, wreck and so on); TA
+§contracts/curated-files lists them. An id is unique within its kind, not
+across kinds: the mock-up uses `whoi` for an organization and a place, and
+`argo` for a mission and a place. A record is therefore always named by
+`(kind, id)`.
+
+OQ-14, how species, research assets and missions map onto platform kinds,
+gets this answer for V1: they are not mapped. Their keys live in extension
+tables (ADR-005). The mapping is made when the platform builds its design for
+non-text content.
+
+### 2. Files and layout
+
+One JSON file per entry, in a folder per kind, with the file name equal to
+the id. The build compares the two. Each kind also has one **descriptor**, a
+data file that states:
+
+- the kind's name, its sub-kinds with their labels and icons;
+- its schema file;
+- which two facts the card shows and which tabs the panel has, each named
+  by key;
+- which file fields are the keys the import reads (position, dates, depth,
+  external identifiers), and nothing else.
+
+Folder names are settled with the first files.
+
+### 3. The check at build time
+
+The proposal is one JSON Schema per kind, over a shared schema for what every
+entry has, followed by a cross-file check that a schema cannot express.
+
+The shared part of an entry:
+
+- **Sources.** A list in the file, each with its own short id, label, address
+  and kind.
+- **Facts.** Objects with a stable `key`, a display `label`, a `value` and
+  the ids of the sources that support it. The label is free to change; only
+  the key is referenced.
+- **Verification.** When the entry was checked and by whom. This replaces
+  the mock-up's `v` flag, which a script can set without any check:
+  `species-data.js` sets `v: true` on every species it builds, and
+  `atlas-places-data.js` derives it from the absence of a `sample` mark.
+- **Relations.** One list, described in §4.
+
+Prose (the lede, the overview, a story's beats) is sourced by the entry's
+source list and reviewed by a person. A schema cannot tell whether a
+sentence is supported.
+
+The cross-file check fails the build when:
+
+- a file name and its `id` differ, or an id repeats within a kind;
+- a relation names a record that does not exist, or a pair of kinds the
+  relation does not allow;
+- a fact has no source, or a source id that the file does not list;
+- a reference to a fact key does not resolve;
+- a picture id has no credit record (RFC-007);
+- an entry is marked unverified or sample.
+
+The validator is a library in the web toolchain and needs the owner's
+approval as a new dependency. The import does not validate a second time: it
+runs from the same commit (rule 5) and fails when a key its descriptor names
+is missing.
+
+The mock-up's faults, and what rules each out:
+
+| Fault in the mock-up | What rules it out |
+|---|---|
+| Two lists of organizations: `ORGS` in `assets-data.js` has 26 keys, `ORG_ITEMS` in `orgs-data.js` has 19 entries. Seven keys have no entry | One organization file holds its colour, short name and facts. An operator is a relation to that file; a relation to a missing file fails |
+| Two record sets for places: `places-data.js` and the list `atlas-places-data.js` builds from it, plus five places named there with no record | One file per place. The catalogue is read from the files. A place with no file does not exist |
+| A species card reads a place's figure by its label and drops the row without an error when the label is renamed | Facts have keys. A species owns its figures or references `(place, key)`, and a missing key fails |
+| An operator given as a key into a second list | As the first row |
+| An asset lists missions by name: 19 names, 6 of which match a mission | A mission lists its assets; the asset's side is derived. A name with no entry is a fact of the asset, shown as text |
+| A link written as a mock-up page address (`?place=cocos`, `vessels.html?id=argo-float`) | Relations name `(kind, id)`; addresses are made by the build |
+
+### 4. Relations
+
+Each entry has one list of relations. A relation is stored on one side, in
+one direction, and the build derives the other side. Nothing is written
+twice.
+
+| Relation | From, to | Extra | Seen in the mock-up as | Imported |
+|---|---|---|---|---|
+| `operated_by` | asset to organization | | `asset.org` | Yes |
+| `run_by` | mission to organization | wording shown instead of the name | `mission.org`, `mission.orgs`, `runBy` | Yes |
+| `used` | mission to asset | | `mission.assets` | Yes |
+| `carried_by` | asset to asset | note | `aboard`, `aboardNote` | Yes |
+| `dived_at` | asset to place | date | `place.dives` | Yes |
+| `visited` | mission to place | date | not in the data; route 8 of TA needs it | Yes |
+| `lives_at` | species to place | | the place a species card reads | Yes |
+| `about` | feature article to place or species | | the article keyed by its place id; `species.articles` | No |
+| `explained_by` | any entry to a Science chapter | | `place.science` | No |
+| `see_also` | any entry to any entry or page | link text | `place.related` | No |
+
+`partnered` organizations, where `mission.orgs` means something other than
+running the mission, are not distinguished by the data and are not given a
+relation of their own.
+
+The vocabulary is one data file: for each relation its name, the kinds it
+joins, its two display phrases (one per direction) and whether it is
+imported. A relation is imported when a query reads it. This is the answer
+this RFC proposes to OQ-43.
+
+A `mission.pic` or `organization.pic` is a choice of picture, not a relation.
+
+### 5. The import of keys
+
+The mechanism proposed is a command of the extension, registered through
+`cli_commands` (`extensions.py:220`; the platform's command line dispatches
+it, `cli.py:3295-3299`). Prototype 02 ran one of its extension commands this
+way. It takes the content folder of a checkout and writes
+`ocean_curated_record`, `ocean_curated_relation` and `ocean_import`.
+
+Platform references are read at commit `d518d9317`, with paths relative to
+the platform's package; none of the import behaviour has been run.
+
+How it meets the six rules:
+
+1. **One direction.** It only reads files.
+2. **Keys, not prose.** It reads only the fields a descriptor names.
+3. **Full reconcile.** In one transaction it replaces the curated rows with
+   what the files hold, so a deleted file has no row afterwards.
+4. **Verifies.** Before committing, it compares the count per kind with the
+   files and the stored `record_hash` of each record with a hash of the
+   file's canonical form, and rolls back on a mismatch.
+5. **One commit.** It records the commit it ran from in `ocean_import`,
+   which route 17 reports.
+6. **One id authority.** See §6.
+
+It reads no kind by name. A new kind reaches it through its descriptor, and a
+new relation through the vocabulary.
+
+### 6. The id authority
+
+Two statements stand and do not yet agree. Rule 6 of TA
+§contracts/curated-import makes the file's slug the key and the address. TA
+§contracts/atlas-id gives a platform object the platform's stable id. They
+agree while the platform has no kind for a curated record, which is the case
+in V1. This RFC states the options and leaves the choice open.
+
+| Option | What it means when the platform gains a kind | Cost |
+|---|---|---|
+| A. The slug stays the key and address | The file gains an optional platform id, held as a mapping | The atlas-id rule narrows to objects Bathys does not author |
+| B. The platform id replaces the slug | Keys, relations and addresses change; old addresses redirect | A link migration, and ids the writer does not choose |
+| C. The platform takes the slug as the record's natural key | One id in both places | Depends on the platform's design, which is not built; not verified |
+
+ADR-005 states that the later move changes no identifier. Options A and C
+keep that; B does not.
+
+### 7. Verification status and correction history (OQ-50)
+
+- **Events** keep them in extension tables: `ocean_event_status` and
+  `ocean_correction`, which TA §contracts/data-dictionary holds. No platform
+  change is needed.
+- **Curated entries** keep them in the file. The verification block is part
+  of the entry, and the commit history records every change. A correction a
+  reader should see is a dated item in the entry, with its reason. It is
+  prose, so it stays out of the rows.
+
+An entry that loses a source is not shown: the build fails on it, and the
+writer removes the fact or the entry.
+
+### 8. Modularity
+
+**A new entry.** Write one file in the kind's folder, with its sources and
+relations; add its pictures and their credit records; run the build's check;
+commit. The next deployment builds the page, adds it to the catalogue and
+the search index and imports its keys. No code changes.
+
+**A new kind.** Add its folder, its schema and its descriptor, and add to
+the vocabulary the relations that join it. Record the kind in BA-00, IA and
+TA. The catalogue page, the entry page at `/atlas/{kind}/{id}`, the check,
+the search index and the import read the descriptor, so none of them
+changes, and `ocean_curated_record` needs no migration.
+
+**A new relation.** Add one item to the vocabulary and use it in files. No
+code and no migration, unless a page or a route is to read it in a new way.
+
+What does need code: a panel behaviour that no tab or tile expresses (ADR-006
+names this cost); a new query and its route (RFC-002); a key that
+`ocean_curated_record` has no column for.
+
+## Alternatives considered
+
+**The schema language**
+
+- **TypeScript types with a runtime validator.** Set aside because the
+  descriptor and the import are read by Python too, and a schema written as
+  code is readable by one side only.
+- **Python models that generate the schema.** Set aside because authored
+  files and their check belong to the web build, which then depends on the
+  Python package to build a page (TA §components/web-app: the web app imports
+  neither the platform nor the extension).
+- **No schema, a hand-written check.** Set aside because each kind then
+  needs code, which defeats adding a kind as data.
+
+**The layout**
+
+- **One file per kind, as the mock-up has.** Set aside because every entry's
+  change then touches one long file, and a file name cannot be the id.
+
+**Relations**
+
+- **A field per relation on each kind, as the mock-up has.** Set aside
+  because each new relation changes a schema, a template and the import.
+
+**The import mechanism**
+
+- **The platform's importer seam** (`DbModule.importers`,
+  `extensions.py:175`, run by `db import --from-files`). Set aside on a
+  reading: it moves a file store into rows at a cut-over. Its contract is an
+  idempotent insert with a verification (`db/importers/__init__.py:37-50`),
+  not a reconcile with deletions; the command runs the platform's own
+  importers first unless one is named (`db/importers/__init__.py:53-72`), and
+  it exits with a failure on any file under the folder that no importer
+  claims (`db/cli_handlers.py:253-300`). A content tree fits it only by
+  claiming every file.
+- **The platform's content types.** An extension can register one
+  (`extensions.py:253`). Set aside because the corpus writer refuses a
+  document of a type it has no version policy for, and names two
+  (`db/corpus_writer.py:806`, `:818-821`), and because these items are text
+  documents that run through a pipeline, while rows of keys are not.
+- **An import when the server starts** (`server_started`). Set aside because
+  a failed import then surfaces in a running site, and several processes
+  would import at once.
+- **No import; the routes read the files.** Set aside because the owner
+  decided on tables, and a join with data needs rows.
+
+## Trade-offs
+
+- One source list per entry and source ids per fact are more work to write
+  than the mock-up's link list, and every entry has to be converted.
+- The import replaces all curated rows each time. At a few hundred records
+  this is cheap; at many thousands it may not be.
+- A generic catalogue template limits what one kind can do differently.
+- The check proves that a fact names a source, not that the source says it.
+
+## Open questions
+
+1. Which id wins when the platform gains a kind (§6).
+2. Whether one source is enough for a fact, and whether an encyclopedia page
+   counts as one (O8 in the owner's register).
+3. Whether a reader sees a correction history on a curated entry, or only
+   the date it was checked.
+4. What an operator is when it is a partnership rather than an organization
+   (`intl`, `argo` in the mock-up).
+5. Where a place's position, footprint or track comes from: the mock-up's
+   place records hold no coordinates, only a pin key for the mock globe.
+   RFC-010 owns the Globe's record; this model has to hold it.
+6. Whether an organization ashore is a place entry as well, or the
+   organization's own file with a position (RFC-010 §3 puts organizations on
+   the Globe).
+7. Whether geometry needs a spatial database extension (RFC-010).
+
+## Closing evidence
+
+At the spike (RFC-017), with missions and assets carried end to end:
+
+- the 11 missions and 32 assets of the mock-up as files that pass the
+  schemas and the cross-file check, with the number of facts that had no
+  source;
+- a build that fails on each of: a missing source, a relation to no file, a
+  renamed fact key;
+- the import run twice with the same rows; a deleted file gone from the rows;
+  an altered row detected by the verification;
+- the commit of the build and of the rows reported as the same by route 17;
+- one read route joining a mission to stored data, and its page calling it;
+- one relation added to the vocabulary with no change to code.
+
+The spike does not exercise places, so position and geometry stay unproven
+until the part of the build that makes them (not yet named).
+
+## How this closes
+
+- ADR: the kinds, the relation vocabulary, the file layout, the schemas and
+  the cross-file check (OQ-14, OQ-43).
+- ADR: the import command and its verification.
+- ADR, with OQ-49: verification status and correction history (OQ-50).
+- The id authority closes into an ADR of its own if it is still open then.
+
+## Links
+
+- [TA §contracts](../adr/BA_TA.md)
+- [BA-04 §13.4 and §21](../concept/BA-04-technical-architecture.md)
+- [Path to the build §3.3 and §4.2](../wip/2026-12-24-path-to-build.md)
+- [Review of the platform's RFC-141](../research/2026-12-23-rfc-141-review.md)
+
+## Changelog
+
+- v0.1 · 2026-12-24 · First draft, in the definition pass.
