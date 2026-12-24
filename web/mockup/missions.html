@@ -10,74 +10,38 @@
 </head>
 <body class="p-vessels">
 <div data-site-header></div>
-<main class="vessels" data-reg="2">
+<main class="vessels cat" data-reg="1">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="atlas.html">Atlas</a> / <span aria-current="page">Missions</span></nav>
-  <header class="v-head">
+  <header class="cat-head">
     <h1>Missions</h1>
-    <p>What the machines were sent to do: expeditions and dives, research cruises, and the long programmes that keep instruments in the water for decades. Each mission links to its assets and to who ran it. <span class="sample">sample list</span></p>
-    <div class="seg" role="group" aria-label="Kind of mission">
-      <button type="button" aria-pressed="true" data-filter="all">All</button>
-      <button type="button" aria-pressed="false" data-filter="exp">Expeditions and dives</button>
-      <button type="button" aria-pressed="false" data-filter="cruise">Cruises</button>
-      <button type="button" aria-pressed="false" data-filter="prog">Programmes</button>
-    </div>
+    <p>What the machines were sent to do: expeditions and dives, research cruises, and the long programmes that keep instruments in the water for decades. <span class="sample">sample list</span></p>
   </header>
 
-  <div class="v-grid">
-    <section class="v-list" aria-label="Missions">
-      <div class="views seg" role="group" aria-label="View"><button type="button" aria-pressed="true" data-view="table">Table</button><button type="button" aria-pressed="false" data-view="time">Timeline</button></div>
-      <figure class="timeline" data-pane="time" hidden aria-label="Missions on a timeline from 1850 to 2030">
-        <ol><li style="--a:12.22%;--b:2.22%"><span class="tl-name">Challenger expedition <i>1872–1876</i></span><span class="tl-track"><span class="tl-bar"></span></span></li><li style="--a:61.11%;--b:0.60%"><span class="tl-name">Trieste to the Challenger Deep <i>1960</i></span><span class="tl-track"><span class="tl-bar"></span></span></li><li style="--a:65.56%;--b:32.22%"><span class="tl-name">Scientific ocean drilling <i>1968–</i></span><span class="tl-track"><span class="tl-bar"></span></span></li><li style="--a:83.33%;--b:14.44%"><span class="tl-name">Argo <i>2000–</i></span><span class="tl-track"><span class="tl-bar"></span></span></li><li style="--a:85.56%;--b:0.60%"><span class="tl-name">HX293, GLOBEC <i>2004</i></span><span class="tl-track"><span class="tl-bar"></span></span></li><li style="--a:87.22%;--b:10.56%"><span class="tl-name">GO-SHIP <i>2007–</i></span><span class="tl-track"><span class="tl-bar"></span></span></li><li style="--a:90.00%;--b:0.60%"><span class="tl-name">DEEPSEA CHALLENGE <i>2012</i></span><span class="tl-track"><span class="tl-bar"></span></span></li><li style="--a:95.00%;--b:5.00%"><span class="tl-name">UN Ocean Decade <i>2021–2030</i></span><span class="tl-track"><span class="tl-bar"></span></span></li><li style="--a:97.78%;--b:0.60%"><span class="tl-name">EX2605 Cook Islands <i>2026</i></span><span class="tl-track"><span class="tl-bar"></span></span></li></ol><div class="tl-axis"><span></span><span class="tl-track"><span class="tl-tick" style="--a:0.00%">1850</span><span class="tl-tick" style="--a:27.78%">1900</span><span class="tl-tick" style="--a:55.56%">1950</span><span class="tl-tick" style="--a:83.33%">2000</span><span class="tl-tick" style="--a:100.00%">2030</span></span></div>
-        <figcaption class="stamp">Programmes still running reach today; the UN Ocean Decade runs to 2030. OceanSITES is not placed: its start is to verify.</figcaption>
-      </figure>
-      <div class="table-scroll" data-pane="table">
-        <table class="data">
-          <thead><tr><th>Mission</th><th>Kind</th><th>Assets</th><th>Run by</th><th>When</th></tr></thead>
-          <tbody>
-            <tr class="is-on" data-kind="exp"><td><a class="chip k-exp" href="missions.html">Challenger expedition</a></td><td>Expedition</td><td><a href="vessels.html">HMS Challenger</a></td><td>Royal Society, Royal Navy</td><td class="mono">1872–1876</td></tr>
-            <tr data-kind="exp"><td><a class="chip k-exp" href="missions.html">Trieste to the Challenger Deep</a></td><td>Crewed dive</td><td><a href="vessels.html">Trieste</a></td><td>US Navy</td><td class="mono">23 Jan 1960</td></tr>
-            <tr data-kind="exp"><td><a class="chip k-exp" href="missions.html">DEEPSEA CHALLENGE</a></td><td>Crewed dive</td><td><a href="vessels.html">DEEPSEA CHALLENGER</a></td><td>James Cameron, National Geographic</td><td class="mono">26 Mar 2012</td></tr>
-            <tr data-kind="exp"><td><a class="chip k-exp" href="missions.html">EX2605 Cook Islands ROV exploration</a></td><td>Expedition</td><td>Okeanos Explorer</td><td><a href="organizations.html">NOAA Ocean Exploration</a></td><td class="mono">2026 <span class="sample">sample</span></td></tr>
-            <tr data-kind="cruise"><td><a class="chip k-exp" href="missions.html">HX293, GLOBEC long-term observation</a></td><td>Cruise</td><td>RV Alpha Helix</td><td>University of Alaska Fairbanks</td><td class="mono">Dec 2004 <span class="sample">sample</span></td></tr>
-            <tr data-kind="prog"><td><a class="chip k-exp" href="missions.html">Scientific ocean drilling (DSDP, ODP, IODP)</a></td><td>Programme</td><td><a href="vessels.html">JOIDES Resolution</a>, <a href="vessels.html">Chikyu</a></td><td>International partners</td><td class="mono">1968–</td></tr>
-            <tr data-kind="prog"><td><a class="chip k-exp" href="missions.html">Argo</a></td><td>Programme</td><td><a href="vessels.html">About 4,000 profiling floats</a></td><td>Argo partners in more than 30 nations</td><td class="mono">2000–</td></tr>
-            <tr data-kind="prog"><td><a class="chip k-exp" href="missions.html">OceanSITES</a></td><td>Programme</td><td>Time-series moorings</td><td>Many operators; the OceanSITES network</td><td class="mono">— <span class="sample">to verify</span></td></tr>
-            <tr data-kind="prog"><td><a class="chip k-exp" href="missions.html">GO-SHIP</a></td><td>Programme</td><td>Research ships on repeat sections</td><td>International partners</td><td class="mono">2007–</td></tr>
-            <tr data-kind="prog"><td><a class="chip k-exp" href="missions.html">UN Ocean Decade</a></td><td>Programme</td><td>Hundreds of endorsed actions <span class="sample">sample</span></td><td><a href="organizations.html">IOC-UNESCO</a> coordinates</td><td class="mono">2021–2030</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="stamp">Where the list comes from: the R2R cruise catalogue (10,360 cruises), SeaDataNet and ICES cruise reports, NOAA Ocean Exploration's expedition list; the Ocean Decade's own lists could not be read automatically. Every licence to verify before use.</p>
-    </section>
+  <nav class="cat-tiles" aria-label="Kind"></nav>
 
-    <article class="v-detail" aria-labelledby="m-h">
-      <h2 id="m-h">Challenger expedition</h2>
-      <p class="label">Mission · expedition</p>
-      <p>The first expedition to study the whole ocean. Over three and a half years HMS Challenger sounded the depths, sampled the water and dredged the seabed, and in 1875 measured 8,184 m in the Mariana Trench, near the place later named after the ship.</p>
-      <dl class="facts">
-        <div><dt>When</dt><dd class="mono">21 Dec 1872 – 24 May 1876</dd></div>
-        <div><dt>Assets</dt><dd><a href="vessels.html">HMS Challenger</a></dd></div>
-        <div><dt>Run by</dt><dd>Royal Society, with the Royal Navy</dd></div>
-        <div><dt>Distance</dt><dd class="mono">about 127,600 km</dd></div>
-        <div><dt>Deepest sounding</dt><dd class="mono">8,184 m, Mariana Trench, 1875</dd></div>
-        <div><dt>Places</dt><dd><a href="atlas.html">Challenger Deep</a></dd></div>
-      </dl>
-      <p class="report"><a href="sources.html#report">Spot an error?</a></p>
-    </article>
+  <div class="cat-bar">
+    <p class="cat-count"><b>0</b> <span>missions</span></p>
+    <div class="seg" role="group" aria-label="View"><button type="button" aria-pressed="true" data-view="grid">Cards</button><button type="button" aria-pressed="false" data-view="list">List</button><button type="button" aria-pressed="false" data-view="depth">By depth</button></div>
   </div>
+
+  <div class="cat-grid" data-pane="grid"></div>
+  <div class="table-scroll cat-list" data-pane="list" hidden>
+    <table class="data"><thead><tr><th>Mission</th><th>Kind</th><th>Run by</th><th>Years</th><th>Depth</th><th>Status</th></tr></thead><tbody></tbody></table>
+  </div>
+  <figure class="cat-depth" data-pane="depth" hidden aria-label="Research assets placed at their working depth, from the surface to the deepest trench">
+    <div class="dl-col"></div>
+    <figcaption class="stamp">Square-root depth scale, so the shallow end has room. Rated depths, or the depth reached on one famous dive. Items marked to verify are as commonly published.</figcaption>
+  </figure>
+
+  <p class="stamp cat-src">Where the list comes from: the R2R cruise catalogue (10,360 cruises), SeaDataNet and ICES cruise reports, NOAA Ocean Exploration's expedition list. Every licence to verify before use.</p>
 </main>
+<div class="cat-scrim" hidden></div>
+<aside class="cat-panel" hidden aria-label="Mission"></aside>
 <div data-site-footer></div>
-<script>
-  document.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    document.querySelectorAll("tbody tr[data-kind]").forEach((r) => { r.hidden = b.dataset.filter !== "all" && r.dataset.kind !== b.dataset.filter; });
-  }));
-</script>
-<script>
-  document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll("[data-view]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    document.querySelectorAll("[data-pane]").forEach((p) => { p.hidden = p.dataset.pane !== b.dataset.view; });
-  }));
-</script>
+<script src="assets-data.js"></script>
+<script src="missions-data.js"></script>
+<script>window.CATALOG = { items: window.MISSIONS, kinds: window.MISSION_KINDS, noun: "missions", depth: false, icons: { exp: '<path d="M24 6v36 M24 8l14 6-14 6"/><path d="M10 42h28"/>', cruise: '<path d="M6 30h36l-5 8H11z M14 30V20h14v10"/><path d="M4 42c4-3 8-3 12 0s8 3 12 0 8-3 12 0"/>', prog: '<circle cx="24" cy="24" r="16"/><path d="M8 24h32 M24 8c-7 6-7 26 0 32 M24 8c7 6 7 26 0 32"/>' } };</script>
+<script src="gallery.js"></script>
+<script src="catalog.js"></script>
 </body>
 </html>

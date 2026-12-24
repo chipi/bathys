@@ -939,3 +939,11 @@ body.gal-open { overflow: hidden; }
 .aj-row img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
 .aj-row span { font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .aj-row b { font-family: "Bodoni Moda", Georgia, serif; font-style: italic; font-weight: 500; font-size: 1.15rem; }
+
+/* Catalogue panel: assets as photo chips (a mission's assets, an organization's fleet) */
+.cp-fleet { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.cp-asset { display: grid; gap: 4px; text-decoration: none; color: var(--ink); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; padding-bottom: 8px; }
+.cp-asset img, .cp-asset-art { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: grid; place-items: center; background: rgba(255, 255, 255, 0.04); color: var(--muted); }
+.cp-asset-art svg { width: 40%; }
+.cp-asset b { padding: 0 8px; font-size: 0.88rem; }
+.cp-asset span:not(.cp-asset-art) { padding: 0 8px; font: 0.66rem var(--mono-font); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }

@@ -15,6 +15,13 @@ window.ORGS = {
   cameron: { name: "James Cameron, National Geographic", short: "Cameron", color: "#ffd24a" },
   coriolis: { name: "Coriolis, France", short: "Coriolis", color: "#7ee08a" },
   fiu: { name: "Florida International University", short: "FIU", color: "#f78fb3" },
+  rs: { name: "Royal Society", color: "#d9c27a" },
+  uaf: { name: "University of Alaska Fairbanks", short: "UAF", color: "#9bd1ff" },
+  intl: { name: "International partners", short: "International", color: "#b9a6ff" },
+  argo: { name: "Argo partners", short: "Argo", color: "#7ee08a" },
+  ioc: { name: "IOC-UNESCO", color: "#6fb7ff" },
+  oceanops: { name: "OceanOPS", color: "#8fe0c8" },
+  pogo: { name: "POGO", color: "#e0b48f" },
 };
 
 window.KINDS = {

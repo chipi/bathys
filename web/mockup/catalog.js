@@ -1,9 +1,12 @@
 // Catalogue template (mockup): kind tiles, cards, list and depth views, and a side panel with a direct link (?id=).
 // Draws Research assets from assets-data.js; the same template is meant for missions and organizations.
-const A = window.ASSETS, O = window.ORGS, K = window.KINDS;
+// One template, three catalogues: a page sets window.CATALOG = { items, kinds, noun, depth, self, icons } before this
+// script; without it the template draws Research assets.
+const C = window.CATALOG || { items: window.ASSETS, kinds: window.KINDS, noun: "research assets", depth: true };
+const A = C.items, O = window.ORGS, K = C.kinds, ASSETS = window.ASSETS || [], MISSIONS = window.MISSIONS || [];
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const STATUS = { active: "Active", retired: "Retired", historic: "Historic" };
+const STATUS = { active: "Active", retired: "Retired", historic: "Historic", running: "Running", complete: "Completed" };
 const KIND_ICON = {
   ship: '<path d="M6 30h36l-5 8H11z M14 30V20h14v10 M18 20v-6h6v6 M32 30v-6l6-2"/>',
   hov: '<circle cx="24" cy="24" r="10"/><path d="M14 24h-6 M34 24h6 M24 34v6"/><circle cx="24" cy="24" r="3"/>',
@@ -11,10 +14,11 @@ const KIND_ICON = {
   auv: '<path d="M8 24c0-4 6-7 16-7s16 3 16 7-6 7-16 7-16-3-16-7z M40 24l5-4v8z"/>',
   habitat: '<path d="M8 32h32 M12 32V22a12 6 0 0 1 24 0v10 M18 32v6 M30 32v6"/><circle cx="20" cy="24" r="2"/><circle cx="28" cy="24" r="2"/>',
 };
+Object.assign(KIND_ICON, C.icons || {});
 let credits = {};
 const icon = (k) => `<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${KIND_ICON[k] || ""}</svg>`;
 const pic = (a, cls) => {
-  const c = credits[a.id];
+  const c = credits[a.pic || a.id];
   return c && c.file
     ? `<img class="${cls}" src="img/assets/${esc(c.file)}" alt="${esc(a.name)}" loading="lazy">`
     : `<div class="${cls} cat-art" style="--org:${O[a.org].color}">${icon(a.kind)}</div>`;
@@ -30,7 +34,7 @@ function card(a) {
     <span class="cat-body">
       <span class="cat-title"><b>${esc(a.name)}</b><em>${esc(a.years)}</em></span>
       <span class="cat-chips">${orgChip(a)}<span class="cat-status s-${a.status}">${STATUS[a.status]}</span><span class="cat-kind">${esc(a.type)}</span></span>
-      <span class="cat-figs"><span><i>Depth</i>${depthTxt(a)}</span>${fig}</span>
+      <span class="cat-figs">${a.depth != null ? `<span><i>Depth</i>${depthTxt(a)}</span>` : ""}${fig}</span>
       <span class="cat-curio">${esc(a.curio)}</span>
     </span>
   </button>`;
@@ -55,7 +59,7 @@ function filter(k) {
   let n = 0;
   document.querySelectorAll("[data-kind]").forEach((el) => { const on = k === "all" || el.dataset.kind === k; el.hidden = !on; if (on && el.classList.contains("cat-card")) n++; });
   $(".cat-count b").textContent = n;
-  $(".cat-count span").textContent = k === "all" ? "research assets" : K[k].name.toLowerCase();
+  $(".cat-count span").textContent = k === "all" ? C.noun : K[k].name.toLowerCase();
 }
 
 function listView() {
@@ -63,6 +67,7 @@ function listView() {
 }
 
 function depthView() {
+  if (!C.depth) { document.querySelector('[data-view="depth"]')?.remove(); document.querySelector(".cat-depth")?.remove(); document.querySelectorAll(".cat-list th, .cat-list td").forEach((x) => { if (x.cellIndex === 4) x.remove(); }); return; }
   const y = (d) => Math.sqrt(d / 11000) * 100;
   const ticks = [0, 200, 1000, 4000, 11000].map((d) => `<span class="dl-tick" style="--y:${y(d)}%">${d.toLocaleString("en-US")} m</span>`).join("");
   const marks = A.filter((a) => a.depth != null).map((a) => `<button type="button" class="dl-mark" data-open="${a.id}" data-kind="${a.kind}" style="--y:${y(a.depth)}%;--org:${O[a.org].color}" title="${esc(a.name)}, ${depthTxt(a)} ${esc(a.depthNote || "")}"><i></i><span>${esc(a.name)}</span></button>`).join("");
@@ -73,20 +78,25 @@ function depthView() {
 function open(id, push = true) {
   const a = A.find((x) => x.id === id);
   if (!a) return;
-  const p = $(".cat-panel"), c = credits[a.id] || {};
+  const p = $(".cat-panel"), c = credits[a.pic || a.id] || {};
   const tiles = a.specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
   const g = a.depth == null ? "" : `<div class="cp-gauge"><span class="cpg-bar"><i style="--y:${Math.sqrt(a.depth / 11000) * 100}%"></i></span><span class="cpg-txt"><b>${depthTxt(a)}</b> ${esc(a.depthNote || "")}${a.dived ? " (a single dive)" : ""}${verify(a)}</span></div>`;
-  const ms = a.missions.map((m) => `<a class="cp-link k-mission" href="missions.html">${esc(m)}</a>`).join("");
+  const mine = C.self ? MISSIONS.filter((m) => m.org === a.id || (m.orgs || []).includes(a.id)) : [];
+  const ms = [...(a.missions || []).map((m) => `<a class="cp-link k-mission" href="missions.html">${esc(m)}</a>`), ...mine.map((m) => `<a class="cp-link k-mission" href="missions.html?id=${m.id}">${esc(m.name)}</a>`)].join("");
+  // Assets as photo chips: a mission's own list, or everything an organization runs.
+  const fleet = (C.self ? ASSETS.filter((x) => x.org === a.id) : (a.assets || []).map((i) => ASSETS.find((x) => x.id === i)).filter(Boolean));
+  const fl = fleet.map((x) => { const cr = credits[x.id]; return `<a class="cp-asset" href="vessels.html?id=${x.id}">${cr && cr.file ? `<img src="img/assets/${esc(cr.file)}" alt="" loading="lazy">` : `<span class="cp-asset-art">${icon(x.kind)}</span>`}<b>${esc(x.name)}</b><span>${esc(x.type)}</span></a>`; }).join("") + (a.assetsNote ? `<p class="stamp">${esc(a.assetsNote)}</p>` : "");
   p.innerHTML = `<div class="cp-head" style="--org:${O[a.org].color}">
       <span class="cat-chips">${orgChip(a)}<span class="cat-status s-${a.status}">${STATUS[a.status]}</span><span class="cat-kind">${esc(a.type)}</span></span>
       <button type="button" class="cp-close" aria-label="Close">×</button>
-      <h2>${esc(a.name)}</h2><p class="cp-curio">${esc(a.curio)}${verify(a)}</p>
+      <h2>${esc(a.name)}</h2><p class="cp-curio">${esc(a.curio)}${verify(a)}${a.sample ? ' <span class="sample">sample</span>' : ""}</p>
       <div class="cp-actions"><button type="button" class="cp-share">Copy link</button><span class="cp-url mono">${esc(location.pathname.split("/").pop())}?id=${a.id}</span></div>
     </div>
     <figure class="cp-fig">${pic(a, "cp-img")}<figcaption class="stamp">${c.file ? `${esc(c.author_or_credit || "")} · ${esc(c.licence || "")}` : "No openly licensed photo yet: a drawing stands in"}</figcaption></figure>
     <div class="cp-tabs" role="tablist"><button role="tab" aria-selected="true" data-t="ov">Overview</button><button role="tab" aria-selected="false" data-t="pics">Pictures and data</button><button role="tab" aria-selected="false" data-t="src">Sources</button></div>
     <section data-tab="ov"><p class="cp-lede">${esc(a.lede)}</p><dl class="cp-specs">${tiles}</dl>${g}
-      <h3>Run by</h3><div class="cp-links"><a class="cp-link" href="organizations.html" style="--org:${O[a.org].color}">${esc(O[a.org].name)}</a></div>
+      ${C.self ? "" : `<h3>Run by</h3><div class="cp-links"><a class="cp-link" href="organizations.html?id=${a.org}" style="--org:${O[a.org].color}">${esc(a.runBy || O[a.org].name)}</a></div>`}
+      ${fl ? `<h3>${C.self ? "Runs" : "Assets"}</h3><div class="cp-fleet">${fl}</div>` : ""}
       ${ms ? `<h3>Missions</h3><div class="cp-links">${ms}</div>` : ""}
       ${a.track ? `<h3>Where it has been</h3><img class="cp-track" src="img/globe-real.png" alt="The globe with a sample cruise track"><p class="stamp">Track: sample · Our render</p>` : ""}</section>
     <section data-tab="pics" hidden><p>${c.file ? `Photo: ${esc(c.title || "")}, ${esc(c.author_or_credit || "")}, ${esc(c.licence || "")}. <a href="${esc(c.source_page_url || "#")}">Source</a>` : "No photo whose licence allows reuse was found yet."}</p></section>
