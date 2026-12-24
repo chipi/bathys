@@ -3,7 +3,7 @@
 // with one source, "sample" a made-up value. Route points are approximate corridors drawn from published descriptions.
 window.PLACE_KINDS = {
   wreck: { label: "Wreck", color: "#ffb86b" },
-  reef: { label: "Reef", color: "#5ef2c0" },
+  reef: { label: "Reef", color: "#8fd17a" },
   seamount: { label: "Sharks at a seamount", color: "#4da3ff" },
   migration: { label: "Migration", color: "#c792ea" },
   range: { label: "Home range", color: "#c792ea" },
@@ -12,7 +12,7 @@ window.PLACE_KINDS = {
   water: { label: "Two seas meeting", color: "#f7d154" },
   now: { label: "The ocean now", color: "#ff9f7a" },
   instrument: { label: "An instrument at work", color: "#7ee08a" },
-  ashore: { label: "An organization ashore", color: "#3fd0e0" },
+  ashore: { label: "An organization ashore", color: "#f2b84b" },
 };
 const OWNER = "Photo © Marko Dragoljevic · markodragoljevic.com";
 const M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
