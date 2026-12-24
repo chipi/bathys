@@ -283,6 +283,7 @@ marked as such.
 | RFC-007 | Provenance manifests, the licence allowlist, and the Credits and Colophon pages | Draft v0.2 | ADRs (pending) | The first slice that ships an Atlas page with a reused image (provisional) | none (from the owner, 2026-12-24) |
 | RFC-008 | Guided tours: narrated episodes that drive the interface | Draft v0.1 | ADRs (pending) | The first slice that ships a narrated episode (provisional) | none (from the owner, 2026-12-24) |
 | RFC-009 | Usage analytics: cookieless, on our own origin, with a typed event list | Draft v0.1 | ADR (pending) | The first slice deployed to a public address (provisional) | none (from the owner, 2026-12-24) |
+| RFC-010 | Places of interest on the Globe: pins, tiers, cards and the way down | Draft v0.1 | ADRs (pending) | The first slice that puts Atlas places on the Globe (provisional) | none (from the owner, 2026-12-24) |
 
 ### Questions closed by a slice or a test
 
@@ -334,7 +335,7 @@ row here; their numbers are assigned in the platform repository.
 
 ## Changelog
 
-- v0.4 · 2026-12-24 · RFC-007 (provenance manifests, licence allowlist, Credits and Colophon) RFC-008 (guided tours) and RFC-009 (usage analytics) added to `map`.
+- v0.4 · 2026-12-24 · RFC-007 (provenance manifests, licence allowlist, Credits and Colophon) RFC-008 (guided tours) RFC-009 (usage analytics) and RFC-010 (places of interest on the Globe) added to `map`.
 - v0.3 · 2026-12-23 · Owner decision: Bathys is not an API hub. RFC-005
   (dataset releases) is removed; RFC-002 is re-scoped to the internal
   API contract for Bathys's own pages; RFC-006 becomes "MCP: explain,
