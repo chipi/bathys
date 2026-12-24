@@ -981,3 +981,14 @@ imagery, in three batches each under two hours (`FORCE=1 bash render_regions.sh 
 The mockup's Globe page shows, below the surface, the water column under the viewer (owner's choice C12, 2026-12-24):
 `data/water_column.py -29.0 36.3 1800 ../../web/mockup/img/uc/globe-column.svg` draws the model's temperature from the
 surface to the GEBCO seabed at that point.
+
+### A NOAA wreck model on our seafloor (2026-12-24)
+
+`harness/wreck_model.cjs` loads NOAA Ocean Exploration's photogrammetry model of USS Muskallunge (SS-262), published as
+Cesium 3D Tiles on Construkted Reality, straight into the prototype, with no conversion. It sets the model on the seafloor
+at the position in NOAA's EX2103 dive 11 summary (39.71468° N, 71.71521° W; the summary marks the dive as restricted
+underwater cultural heritage but prints the fix). The tileset has an identity transform, local metres around its own
+origin, so it is placed on an east-north-up frame at that point, on the seafloor height the globe draws (−609 m on GEBCO;
+NOAA gives 635 m). It is the deepest tier of a place of interest (RFC-010), shown working. Interim use for this
+non-commercial work, credited "NOAA Ocean Exploration" (owner, 2026-12-24). Of NOAA's 15 models only this one has a
+position from NOAA itself; five are withheld to protect the wrecks (docs/research, NOAA Ocean Exploration note).
