@@ -23,5 +23,8 @@ realigned when the mock-up arrives.
 |---|---|---|
 | [UXS-001](UXS-001-atlas-feature-article.md) | atlas: the feature article | Verified against prototype |
 | [UXS-002](UXS-002-atlas-catalogue.md) | atlas: the catalogue card and panel | Verified against prototype |
+| [UXS-004](UXS-004-globe.md) | globe: the Globe and explorer | Verified against prototype |
+| [UXS-005](UXS-005-pulse.md) | pulse: Pulse and an event's page | Verified against prototype |
+| [UXS-006](UXS-006-stories.md) | stories: the index and the tour player | Verified against prototype |
 
 The other surfaces have no UXS yet; they are listed in the [surface map](BA_IA.md#surface-map).

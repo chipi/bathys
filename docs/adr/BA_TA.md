@@ -619,21 +619,21 @@ gate produces its evidence. RFC-005 is not used.
 |---|---|---|---|---|---|
 | RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.1 | ADR (pending) | The part that builds it (not yet named) | OQ-07 |
 | RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.1 | ADR (pending) | The part that builds it (not yet named) | OQ-39 |
-| RFC-003 | Observation uncertainty: stored and shown | Planned, wave 3 | ADR (pending) | The part that builds it (not yet named) | OQ-40 |
+| RFC-003 | Observation uncertainty: stored and shown | Draft v0.1 | ADR (pending) | The part that builds it (not yet named) | OQ-40 |
 | RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.1 | ADRs (pending) | The spike (RFC-017), its first closing evidence | OQ-14, OQ-43, OQ-50 |
-| RFC-006 | MCP: explain, not export (deferred) | Planned, wave 3 | ADRs (pending) | The part that builds it (not yet named) | OQ-16, OQ-17 |
-| RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.3 | ADRs (pending) | The part that builds it (not yet named) | none |
-| RFC-008 | Guided tours and narration | Draft v0.2 | ADRs (pending) | The part that builds it (not yet named) | none |
-| RFC-009 | Usage analytics | Draft v0.1 | ADR (pending) | The part that builds it (not yet named) | none |
-| RFC-010 | Places of interest on the Globe, with the side panel | Draft v0.3 | ADRs (pending) | The part that builds it (not yet named) | none |
+| RFC-006 | MCP: explain, not export (deferred) | Draft v0.1 | ADRs (pending) | The part that builds it (not yet named) | OQ-16, OQ-17 |
+| RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.4 | ADRs (pending) | The part that builds it (not yet named) | none |
+| RFC-008 | Guided tours and narration | Draft v0.3 | ADRs (pending) | The part that builds it (not yet named) | none |
+| RFC-009 | Usage analytics | Draft v0.2 | ADR (pending) | The part that builds it (not yet named) | none |
+| RFC-010 | Places of interest on the Globe, with the side panel | Draft v0.4 | ADRs (pending) | The part that builds it (not yet named) | none |
 | RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Planned, wave 2 | ADR (pending) | The part that builds it (not yet named) | OQ-33 |
 | RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.1 | ADR (pending) | The part that builds it (not yet named) | none |
-| RFC-013 | Translation at build time | Planned, wave 3 | ADR (pending) | The part that builds it (not yet named) | none |
+| RFC-013 | Translation at build time | Draft v0.1 | ADR (pending) | The part that builds it (not yet named) | none |
 | RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Planned, wave 2 | ADR (pending) | The part that builds it (not yet named) | OQ-26, OQ-28 to OQ-32, OQ-47 |
 | RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Planned, wave 2 | ADR (pending) | The part that builds it (not yet named) | none |
-| RFC-016 | Development and operations | Planned, wave 3 | ADR (pending) | The part that builds it (not yet named) | none |
+| RFC-016 | Development and operations | Draft v0.1 | ADR (pending) | The part that builds it (not yet named) | none |
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Draft v0.1 | ADR (pending) | The spike itself | none |
-| RFC-018 | The Lab's engines: what runs in the browser and how it is tested | Planned, wave 3 | ADR (pending) | The part that builds it (not yet named) | OQ-13 |
+| RFC-018 | The Lab's engines: what runs in the browser and how it is tested | Draft v0.1 | ADR (pending) | The part that builds it (not yet named) | OQ-13 |
 
 ### Questions closed by a part of the build or a test
 

@@ -1,10 +1,10 @@
 # RFC-009 — Usage analytics: cookieless, on our own origin, with a typed event list
 
-> **Status** · Draft v0.1
-> **TA anchor** · TA §components/web-app · TA §constraints/own-origin-only · TA §constraints/no-browser-storage
-> **Related** · RFC-007 (Credits, the gallery), RFC-008 (guided tours), the mockup's catalogue, Globe and Map uses pages
+> **Status** · Draft v0.2
+> **TA anchor** · TA §components/web-app · TA §components/stack-folder · TA §constraints/own-origin-only · TA §constraints/no-browser-storage · TA §constraints/no-accounts · TA §stack
+> **Related** · ADR-003, RFC-002 (limits and what the edge forwards), RFC-007 (Credits, the gallery), RFC-008 (guided tours), PRD-007, the mock-up's catalogue and Globe pages
 > **Closes into** · ADR-NNN (pending): the analytics tool, its hosting and the event list
-> **Closing slice** · The first slice deployed to a public address (provisional)
+> **Closing slice** · The part of the build that makes it (not yet named)
 > **Why this is an RFC** · The owner wants Umami, as in Orrery; Orrery loads it from Umami's cloud, which Bathys's own-origin constraint rules out, so hosting, the event list and what is never collected are open.
 
 ## The question
@@ -48,6 +48,13 @@ and what Bathys never collects.
 - **Own origin only** (TA §constraints/own-origin-only).
 - **No browser storage** (TA §constraints/no-browser-storage). Umami's
   tracker sets no cookie; Bathys turns off any optional storage it offers.
+  Whether the tracker also reads localStorage, and whether it can be
+  stopped from doing so, is not verified.
+- **No accounts** (ADR-003): there is no user id and no event ties a
+  visit to a person.
+- **Its own line at the edge.** The edge forwards only the `ocean` routes
+  of the platform (TA §constraints/no-accounts). Analytics is another
+  service and another line of the edge's list (RFC-002).
 - **Public repository**: no host names, website ids or tokens in the repo
   (AGENTS.md, public-safe content); they come from deployment configuration.
 
@@ -62,6 +69,12 @@ address live in deployment configuration, outside this repository. The
 script is added only when the page is served from the production
 address; development, previews, tests and forks send nothing.
 
+The collector is the one address on the site that accepts writes from
+anyone, and it cannot be private. It is limited by design as the routes
+are (owner, 2026-12-24; RFC-002): no cross-origin access, a limit per
+address at the edge and a cap on the size of a request. A determined
+sender can still forge counts.
+
 ### 2. The event list
 
 One list of names, kebab-case `noun-verb`, typed so an unknown name is a
@@ -72,9 +85,8 @@ to 40 characters.
 |---|---|---|
 | `app-load` | `build` | each page load in production |
 | `route-enter`, `route-exit` | `route`, `from`, `dwell_ms` | page changes |
-| `entry-open` | `kind`, `id`, `from` (card, pin, search, link, tour) | a side panel opens |
+| `entry-open` | `kind`, `id`, `from` (card, pin, search, link, tour) | a side panel opens, or an entry's page is reached directly |
 | `panel-tab` | `kind`, `id`, `tab` | a tab in a panel |
-| `share-copy` | `kind`, `id` | Copy link |
 | `gallery-open` | `kind`, `id`, `index` | an image opens in the gallery |
 | `filter-change` | `surface`, `filter`, `value` | tiles, chips |
 | `view-change` | `surface`, `view` (cards, list, depth, timeline) | view switches |
@@ -83,8 +95,13 @@ to 40 characters.
 | `zoom-tier` | `tier`, `region` | the Globe crosses a tier |
 | `dive` | `depth` | going below the surface |
 | `tour-start`, `tour-progress`, `tour-end` | `tour`, `episode`, `at`, `reason` (finished, stopped, left) | tours |
-| `locale-switch` | `from`, `to` | the language picker |
+| `locale-switch` | `from`, `to` | the language picker, once a second language is public |
 | `external-link` | `host` | a link leaves Bathys |
+
+The panel has no copy-link button (UXS-002), so sharing has no event: a
+shared address is seen only when someone arrives on it. The route is
+recorded as the address without its query (IA §url-structure carries the
+open picture, highlight and tour position there).
 
 ### 3. What is never collected
 
@@ -118,14 +135,21 @@ says what is measured and why, in a short paragraph.
    collector, and how it marks itself (an `app` property).
 2. Whether `zoom-tier` and `layer-toggle` are sampled, to keep volume low.
 3. The proxy path name, and whether it must avoid common block lists.
+4. Whether the search query is sent at all. Search runs in the browser
+   against the static index, so this event is the only way the words
+   leave the device, and a visitor may type something personal.
+5. Whether the tool's server-side visit identifier, which as understood
+   here is derived from address and browser string (not verified), is
+   within "no fingerprint".
 
 ## Closing evidence
 
-At the gate of the first public slice: the script loads from Bathys's
-origin only on the production address; a planted unknown event name
-fails the build; a page load sets no cookie and writes nothing to
-storage (checked in a browser test); the owner sees `entry-open` and
-`tour-end` in the dashboard.
+At the gate of the part of the build that makes it (not yet named): the
+script loads from Bathys's origin only on the production address; a
+planted unknown event name fails the build; a page load sets no cookie
+and neither writes to nor reads from browser storage (checked in a
+browser test); a cross-origin request to the collector is refused; the
+owner sees `entry-open` and `tour-end` in the dashboard.
 
 ## How this closes
 
@@ -135,9 +159,10 @@ storage (checked in a browser test); the owner sees `entry-open` and
 ## Links
 
 - Orrery: `src/lib/analytics.ts`, README "Privacy", ADR-067
-- RFC-007, RFC-008
+- ADR-003; RFC-002, RFC-007, RFC-008
 
 ## Changelog
 
+- v0.2 · 2026-12-24 · Checked against ADR-003, the no-storage constraint, the edge's forwarding rule and the limits-by-design decision: the collector's own edge line and limits; no accounts; the copy-link event removed with the button; queries stripped from the route; open questions on the search query and the visit identifier.
 - v0.1 · 2026-12-24 · Drafted from the owner's wish to use Umami as in
   Orrery, after a study of Orrery's analytics.

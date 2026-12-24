@@ -35,6 +35,9 @@ nav:
       - "UXS template": uxs/UXS_TEMPLATE.md
       - "UXS-001 Atlas feature article": uxs/UXS-001-atlas-feature-article.md
       - "UXS-002 Atlas catalogue": uxs/UXS-002-atlas-catalogue.md
+      - "UXS-004 Globe": uxs/UXS-004-globe.md
+      - "UXS-005 Pulse": uxs/UXS-005-pulse.md
+      - "UXS-006 Stories": uxs/UXS-006-stories.md
   - Open questions (RFCs):
       - rfc/index.md
       - "RFC-007 Provenance and credits": rfc/RFC-007-provenance-manifests-and-credits.md
@@ -43,9 +46,14 @@ nav:
       - "RFC-010 Places of interest": rfc/RFC-010-map-places-of-interest.md
       - "RFC-001 Scheduled jobs and the run record": rfc/RFC-001-scheduled-jobs-and-run-record.md
       - "RFC-002 The pages' API conventions": rfc/RFC-002-pages-api-conventions.md
+      - "RFC-003 Observation uncertainty": rfc/RFC-003-observation-uncertainty.md
       - "RFC-004 The content model": rfc/RFC-004-content-model.md
+      - "RFC-006 MCP (deferred)": rfc/RFC-006-mcp.md
       - "RFC-012 Search": rfc/RFC-012-search.md
+      - "RFC-013 Translation at build time": rfc/RFC-013-translation-at-build-time.md
+      - "RFC-016 Development and operations": rfc/RFC-016-development-and-operations.md
       - "RFC-017 The spike": rfc/RFC-017-the-spike.md
+      - "RFC-018 The Lab's engines": rfc/RFC-018-lab-engines.md
       - "RFC template": rfc/RFC_TEMPLATE.md
   - Decisions (ADRs):
       - adr/index.md
@@ -83,6 +91,9 @@ nav:
       - "Findings: PRD-005 to 007": wip/findings/w2-prd-b.md
       - "Findings: RFC-001, 002, 017": wip/findings/w2-rfc-a.md
       - "Findings: RFC-004, 012": wip/findings/w2-rfc-b.md
+      - "Findings: RFC-003, 006, 013, 016, 018": wip/findings/w3-rfc-d.md
+      - "Findings: RFC-007 to 010": wip/findings/w3-rfc-e.md
+      - "Findings: UXS-004 to 006": wip/findings/w3-uxs-a.md
       - "Build backlog": wip/2026-12-24-build-backlog.md
       - "Mockup completion plan": wip/2026-12-24-mockup-completion-plan.md
       - "Next phase plan": wip/2026-12-23-next-phase-plan.md

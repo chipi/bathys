@@ -1,0 +1,162 @@
+# RFC-018 — The Lab's engines: what runs in the browser and how it is tested
+
+> **Status** · Draft v0.1  
+> **TA anchor** · TA §components/lab-engines · TA §components/decompression-engine · TA §constraints/decompression-tests · TA §constraints/every-fact-has-a-source  
+> **Related** · [ADR-011](../adr/ADR-011-v1-scope.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [PRD-006](../prd/PRD-006-lab.md), RFC-015 (the web application), UXS-008 (Lab)  
+> **Closes into** · ADR (pending)  
+> **Closing slice** · The part of the build that makes the Lab (not yet named)  
+> **Why this is an RFC** · Each instrument can follow a rule of thumb, a published table or a physical model, and the choice decides what the Lab may claim and what a test can prove.
+
+## The question
+
+The Lab in V1 is what the mock-up shows (decision D4): a slider for light at
+depth, a slider for pressure at depth and a card saying the decompression
+simulator is planned. The decompression simulator and dive planning come after
+V1, and the Lab is never a dive-planning tool.
+
+What `web/mockup/lab.html` computes today:
+
+| Instrument | Input | Rule in the mock-up |
+|---|---|---|
+| Light at depth | 0 to 120 m, step 1 | A colour disappears below a fixed depth: red 5 m, orange 15 m, yellow 30 m, green 50 m, blue 110 m. Marked "sample", no source |
+| Pressure at depth | 0 to 11,000 m, step 10 | `1 + depth / 10` bar, shown with no decimals. No source |
+
+The question is what each rule should be in the build, where its numbers come
+from, how a test holds them, and what the later engine must prove.
+
+## Use cases
+
+- A student quotes a figure from the Lab and asks where it comes from.
+- A reader goes from the light lesson on Science to the slider.
+- A diver must find nothing that reads as advice about a dive.
+
+## Goals
+
+1. Every number an instrument shows traces to a named source (ADR-011).
+2. The Lab and Science never give two answers to one question.
+3. A test fails when a formula or a constant changes.
+4. The instruments work with no platform and no route.
+
+## Constraints
+
+- The Lab's tools run in the browser from constants in the code and call no
+  route (TA §components/lab-engines).
+- Nothing is saved (TA §constraints/no-browser-storage).
+- Decompression modules are tested against published dive profiles, and a
+  deviation fails the suite (TA §constraints/decompression-tests).
+
+## Proposed approach
+
+### 1. Pure functions, constants with their source
+
+Each instrument is a pure TypeScript function of depth in the web app, apart
+from its page. Each constant sits beside its citation, and the page shows that
+citation. The light figure on Science and the Lab slider read the same
+constants.
+
+### 2. Light: a sourced table of depths
+
+V1 keeps the mock-up's behaviour, a depth per colour, with each depth taken
+from a source for clear open water and the condition stated on the card. The
+source is not chosen. Before it is, "gone" needs a meaning: the share of
+surface light that is left. If no source gives such depths, the alternative is
+a model of exponential loss per wavelength from published coefficients, which
+states that share itself. Which published coefficients is open.
+
+The science texts and the slider must first agree (see this pass's findings):
+Science says that by 100 m some green is left, and the Lab removes green below
+50 m.
+
+### 3. Pressure: the rule of thumb, labelled
+
+V1 keeps `1 + depth / 10`, shown as absolute pressure and as "about", with the
+card saying that it includes the air above and ignores that seawater grows
+denser with depth. A published depth-to-pressure formula for seawater is the
+reference a test compares it with; the candidate, the UNESCO algorithm of
+1983, was not read for this RFC. If the difference at 11,000 m is more than the
+card's "about" can carry, the instrument uses the published formula and the
+card states the simple rule as a memory aid.
+
+### 4. Units, ranges and display
+
+Metres and bar only, as the mock-up has them. The ranges and steps are those
+above. Numbers are formatted for the page's language (ADR-012); the mock-up
+fixes English. Colour is never the only sign: each swatch carries its name.
+
+### 5. Tests
+
+- A table of reference points in a data file, each with its source and the
+  tolerance allowed, read by the unit tests.
+- The ends of each range and each threshold, on both sides of it.
+- A test that Science and the Lab read one set of constants.
+- A browser test that moves each slider by keyboard and reads the result.
+
+### 6. What the later decompression engine must prove
+
+It is after V1 and waits for the validation of the reference engine (owner,
+2026-12-23; OQ-13). Before it is shown:
+
+1. Its test profiles come from published material (BA-04 §5.2 names Baker 1998
+   and PADI technical diving materials), each with its assumptions written out:
+   gas, gradient factors, water density, surface pressure, ascent and descent
+   rates, stop steps and rounding.
+2. Each profile has a stated tolerance, chosen before the run.
+3. A model with no published outputs to compare with does not ship. Whether
+   VPM-B and RGBM have them has not been checked.
+4. Someone other than its author reviews the constants against the originals.
+5. Inputs outside the validated range are refused, not extrapolated.
+6. The page says on every view that it is not a dive-planning tool, offers no
+   export of a schedule and saves nothing.
+
+## Alternatives considered
+
+- **A physical model of light from the start,** with a spectrum drawn over
+  depth. Set aside for V1: the mock-up shows five colours and one threshold
+  each, and V1 is what the mock-up shows. It remains the fallback of section 2.
+- **A full seawater equation of state for pressure,** with temperature and
+  salinity. Set aside: the card has one input, and inventing a water column to
+  feed it adds assumptions a reader cannot see.
+- **Keeping the figures marked "sample".** Set aside: V1 shows no unsourced
+  fact (ADR-011), and the owner drops nothing that was added to the mock-up
+  (decision D11), so each figure gets a source.
+- **Computing on a route.** Set aside: the Lab depends on no live data.
+
+## Trade-offs
+
+- The pressure figure is a simplification and says so.
+- A depth per colour suggests a sharp edge where light fades gradually.
+- A tolerance is a judgement; the test proves agreement within it, not truth.
+
+## Open questions
+
+1. The source of the colour depths, and what "gone" means.
+2. Whether blue ends at 110 m, as the slider has it, or is "past 100 m", as
+   Science says.
+3. The published pressure reference and the tolerance.
+4. Does the pressure card round at shallow depths? With steps of 10 m every
+   value is whole; a finer step would not be.
+
+## Closing evidence
+
+At the part of the build that makes the Lab: the sources chosen and quoted; the
+reference table with each point's source; the tests green and red when a
+constant is changed by one; the computed difference between the simple rule and
+the published formula across the range.
+
+The engine's evidence is not part of this closing. It gets its own RFC when the
+reference engine is validated.
+
+## How this closes
+
+- ADR: the Lab's instruments, their formulas, sources and tests.
+- The engine's proof obligations of section 6 go into that later RFC.
+
+## Links
+
+- [TA §components/lab-engines](../adr/BA_TA.md)
+- [BA-04 §5](../concept/BA-04-technical-architecture.md),
+  [BA-03 §8](../concept/BA-03-data-catalog.md)
+
+## Changelog
+
+- v0.1 · 2026-12-24 · First draft, in the definition pass.
