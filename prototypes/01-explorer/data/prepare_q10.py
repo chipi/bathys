@@ -16,7 +16,7 @@ What changes against compose() in prepare.py (which stays for the old stages):
   - The GEBCO TID desaturation of interpolated seabed is faded out where EMODnet is the height source (its flag says nothing about
     EMODnet's cells): those grey parallelograms were the streaks in the Azores 50 km view.
 """
-import json, math, sys, time
+import json, math, os, sys, time
 import numpy as np
 from PIL import Image
 from scipy.ndimage import map_coordinates, binary_dilation, distance_transform_edt
@@ -30,7 +30,8 @@ LUTS = {}
 
 
 def fresh(p):
-    return p.exists() and STAMP.exists() and p.stat().st_mtime > STAMP.stat().st_mtime
+    """Written by the current run; BATHYS_FORCE=1 (render_regions.sh with FORCE=1) rewrites the named regions after a fix."""
+    return p.exists() and STAMP.exists() and p.stat().st_mtime > STAMP.stat().st_mtime and os.environ.get("BATHYS_FORCE") != "1"
 
 
 def tile_points(L, x, y):
@@ -173,6 +174,24 @@ def sea_fields(LON, LAT, pix):
     return np.minimum(h, 0.0), s[..., None]
 
 
+BARE = np.array([150.0, 136.0, 112.0])   # a plain dry-land tone, for land with no land colour anywhere in its tile
+
+
+def no_water(bm):
+    """Blue Marble colour for OSM land, without its water. Blue Marble's 500 m pixels miss small islands and the edge of every
+    coast, so OSM land there took the sea's dark blue: Big Brother (Red Sea), which Sentinel-2 does not cover, drew black.
+    Water pixels (blue above red, or near black: the deep sea there is almost black) take the colour of the nearest Blue Marble
+    land pixel in the tile, or BARE if there is none."""
+    tot = bm.sum(-1)
+    water = ((bm[..., 2] > bm[..., 0] + 4) & (tot < 360)) | (tot < 60)     # tot < 360 keeps snow and ice, also bluish, as land
+    if not water.any():
+        return bm
+    if water.all():
+        return np.broadcast_to(BARE, bm.shape).copy()
+    _, (iy, ix) = distance_transform_edt(water, return_indices=True)
+    return bm[iy, ix]
+
+
 def compose2(L, x, y):
     (LON, LAT), pix = tile_points(L, x, y)
     LI, TI = LON[1:-1, 1:-1], LAT[1:-1, 1:-1]
@@ -192,7 +211,7 @@ def compose2(L, x, y):
     else:
         a = (sample(LI, TI, pix, "tid") / 255.0)[..., None]
     if a.max() > 0:
-        land = sample_rgb(LI, TI, pix)
+        land = no_water(sample_rgb(LI, TI, pix))
         wgt = P.s2_weight(LI, TI, L)
         if wgt.max() > 0:
             got = s2_resampled(L, x, y, LI, TI)

@@ -20,7 +20,7 @@ GEBCO download app API (https://download.gebco.net/api/*) is public: POST a bask
 poll status, GET the zip. GEBCO Compilation Group (2026). GEBCO 2026 Grid.
 doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa. Not for navigation.
 """
-import io, json, math, sys, time, urllib.request, zipfile
+import io, json, math, os, sys, time, urllib.request, zipfile
 from pathlib import Path
 import numpy as np
 import rasterio
@@ -394,14 +394,16 @@ _EMOD = (EM.ED / "w16.npy").exists()
 
 
 def elev(LON, LAT, pix):
-    """GEBCO heights, blended into the EMODnet DTM 2024 where it is fetched (weight 0 at the coverage edge, 1 about 16 km inside)."""
+    """GEBCO heights, blended into the EMODnet DTM 2024 where it is fetched (weight 0 at the coverage edge, 1 about 16 km inside).
+    Where the DTM has no value it is land, and GEBCO stays in charge there, but not below sea level: an island smaller than a
+    GEBCO cell (Big Brother, Red Sea) is sea in GEBCO, and its depth drew the island as a crater inside its reef."""
     h = sample(LON, LAT, pix)
     if _EMOD and pix <= 16 * EM.RES:
         w = EM.weight(LON, LAT)
         if w.max() > 0:
             he, v = EM.sample(LON, LAT, pix)
-            w = w * np.minimum(v, 1.0)          # no DTM value (land) keeps GEBCO
-            h = h * (1 - w) + he * w
+            v = np.minimum(v, 1.0)
+            h = h * (1 - w) + w * (he * v + np.maximum(h, 0.0) * (1 - v))
     return h
 
 
@@ -697,7 +699,7 @@ def img_tile2(job):
 def geo_tile2(job):
     L, x, y = job
     p = OUT / "geo" / str(L) / str(x) / f"{y}.png"
-    if _fresh(p):
+    if _fresh(p) and os.environ.get("BATHYS_FORCE") != "1":
         return L, p.stat().st_size
     span = 180 / 2 ** L
     lon = -180 + x * span + np.arange(65) / 64 * span
@@ -918,6 +920,8 @@ if __name__ == "__main__":
         only = next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--only=")), None)
         if not only or not set(only) <= set(REGIONS):
             sys.exit(f"region-terrain needs --only=<region,...> from {sorted(REGIONS)}")
+        if "--force" in sys.argv:     # rewrite these regions' heightmaps even when newer than the stamp (a fix to elev())
+            os.environ["BATHYS_FORCE"] = "1"
         stage("geo_region", geo_tile2, ((L, x, y) for n in only for L in range(9, REGIONS[n]["terrain_max"] + 1)
                                         for x, y in _box_tiles(L, REGIONS[n]["box"])))
     elif len(sys.argv) > 1 and sys.argv[1] == "upg-landrel":

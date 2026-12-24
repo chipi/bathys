@@ -20,6 +20,18 @@ def callouts(items):
 def fig(img, alt, credit, items, extra=""):
     return f'<figure class="uc-fig"><div class="uc-pic"><img src="img/uc/{img}" alt="{E(alt)}" loading="lazy">{callouts(items)}{extra}</div><figcaption class="stamp">{credit}</figcaption></figure>'
 
+def dots_svg(name):
+    """An SVG overlay (kept with the renders, out of git) of records projected by the harness: amber = seen, cyan ring = eDNA."""
+    f = UC / f"{name}.dots.json"
+    if not f.exists():
+        return ""
+    d = json.loads(f.read_text())
+    marks = "".join(f'<circle cx="{x}" cy="{y}" r="7" fill="none" stroke="#5ef2c0" stroke-width="2.5"/>' if k == "edna" else
+                    f'<circle cx="{x}" cy="{y}" r="6" fill="#ffb86b" stroke="#050b14" stroke-width="1.5"/>' for x, y, k in d)
+    (UC / f"{name}.dots.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">{marks}</svg>')
+    return f'<img class="uc-dots" src="img/uc/{name}.dots.svg" alt="">'
+
+
 def section_fig(name, alt, items):
     m = json.loads((UC / f"{name}.json").read_text())
     dt = [d for d in (100, 200, 250, 500, 1000, 2000, 3000, 4000) if d < m["dmax"]]
@@ -57,13 +69,13 @@ BLOCK_CO = [dict(n="Ship track", t="The cruise's path, from its navigation file"
 CASES = [
  ("Seafloor", [
   dict(id="wreck", t="Plan a wreck dive", aud=["diver"], img=fig("thistlegorm-abu-nuhas.png", "The Strait of Gubal from the south: the Sinai coast at the top, reefs and the shelf in pale blue, deeper water dark", "Our render · EMODnet DTM 2024 seafloor, Sentinel-2 cloudless land and reef, © OpenStreetMap contributors coast · no vertical exaggeration",
-       [dict(p, t={"SS Thistlegorm": "Sunk 6 October 1941, about 30 m", "Abu Nuhas reef": "Four wrecks on its north side", "Shadwan Island": ""}[p["n"]]) for p in pins("thistlegorm-abu-nuhas")]),
+       [dict(p, t={"SS Thistlegorm": "Sunk 6 October 1941, about 30 m", "Abu Nuhas wrecks": "Carnatic (1869) and Chrisoula K (1981), 600 m apart", "Shadwan Island": ""}[p["n"]]) for p in pins("thistlegorm-abu-nuhas")]),
        what="The shelf, the reefs and the wrecks as one picture: where a site sits, how deep the water is around it, and what lies between it and the next.",
-       have="Seafloor at EMODnet detail; reef and land from Sentinel-2; the coastline", need="Wreck and dive-site positions with depths (a curated list; the Thistlegorm's position is public)", where="Place page; Globe"),
+       have="Seafloor at EMODnet detail; reef and land from Sentinel-2; the coastline; wreck positions for the Thistlegorm and the Carnatic (Wikipedia) and the Chrisoula K (one dive blog)", need="Positions of the Giannis D and the Kimon M (no reliable source found); depths from one dive authority, not dive sites that disagree", where="Place page; Globe"),
   dict(id="reef", t="See a reef wall from above and below", aud=["diver", "curious"], img=fig("ras-mohammed.png", "Ras Mohammed: the tip of Sinai, the pale reef flat, and the dark drop-off into deep water", "Our render · EMODnet DTM 2024, Sentinel-2 cloudless · no vertical exaggeration", [dict(p, t="Where the reef flat drops into deep water") for p in pins("ras-mohammed")]),
        what="The edge where a shallow reef flat falls into hundreds of metres of water, which is why the fish gather there.", have="Seafloor; reef colour from Sentinel-2", need="Coral Reef Watch heat stress over the reef; the national park boundary (WDPA terms allow showing, not redistributing)", where="Place page; Pulse (bleaching)"),
-  dict(id="seamount", t="Why hammerheads gather here", aud=["curious", "diver"], img=fig("cocos-seamounts.png", "Cocos Island and the seamounts around it rising from the deep Pacific floor", "Our render · GEBCO 2026, Sentinel-2 cloudless · seafloor exaggerated 3 times", [dict(p, t="Seamounts all around, where the schools gather by day") for p in pins("cocos-seamounts")]),
-       what="An island is only the top of a mountain range under the sea. Its seamounts are where the schools of hammerheads gather by day.", have="Seafloor; island from Sentinel-2", need="OBIS records of scalloped hammerheads; model temperature for a Cocos box (in hand for three other areas)", where="Species page; Place page"),
+  dict(id="seamount", t="Why hammerheads gather here", aud=["curious", "diver"], img=fig("cocos-seamounts.png", "Cocos Island and the seamounts around it, with dots where scalloped hammerheads were recorded", "Our render · GEBCO 2026, Sentinel-2 cloudless · seafloor exaggerated 3 times · 103 OBIS records of Sphyrna lewini: amber, 38 sightings (iNaturalist, CC BY-NC and CC BY; Isla del Coco checklist, CC0); cyan rings, 65 eDNA detections (UNESCO eDNA Expeditions, CC0)", [dict(p, t="Seamounts all around, where the schools gather by day") for p in pins("cocos-seamounts")], dots_svg("cocos-seamounts")),
+       what="An island is only the top of a mountain range under the sea. Its seamounts are where the schools of hammerheads gather by day.", have="Seafloor; island from Sentinel-2; 103 OBIS records of scalloped hammerheads (CC0, CC BY, CC BY-NC by dataset)", need="Whether CC BY-NC records may be shown on the site; model temperature for a Cocos box (in hand for three other areas)", where="Species page; Place page"),
   dict(id="summit", t="From summit to seafloor", aud=["curious", "student"], img=fig("pico-summit-to-seafloor.png", "Pico, Faial and São Jorge, with the seafloor around them in blue", "Our render · EMODnet DTM 2024 and GEBCO 2026, Sentinel-2 cloudless · relief exaggerated 2 times", [dict(p, t="", v="d" if p["n"] == "São Jorge" else None) for p in pins("pico-summit-to-seafloor")]),
        what="Land and seafloor as one surface: a volcano that is mostly under water, and the channels between the islands.", have="Everything: land relief, seafloor, island imagery", need="Nothing for the picture; a height-and-depth readout under the cursor", where="Globe; Science"),
   dict(id="archipelago", t="The shallows of an archipelago", aud=["diver"], img=fig("raja-ampat.png", "Raja Ampat: green islands, pale shallow reefs and channels of deep blue water", "Our render · GEBCO 2026, Sentinel-2 cloudless · no vertical exaggeration", [dict(p, t="") for p in pins("raja-ampat")]),
@@ -90,7 +102,8 @@ CASES = [
  ("People and instruments", [
   dict(id="cruise", t="Follow a research cruise", aud=["curious", "student"], img=f'{BLOCK}{callouts(BLOCK_CO)}</div><figcaption class="stamp">Drawing: Bathys, after the block cutaways of magazine infographics; not to scale</figcaption></figure>',
        what="A ship's real track laid on our seafloor, with the strip it mapped and where its robot dived.", have="Seafloor; the Research ships page", need="Cruise tracks (R2R navigation for Nautilus and Falkor (too); R2R calls its products evaluation-only, terms to read); dive positions", where="Ships; Missions; Globe"),
-  dict(id="argo", t="A float's profile beside the model", aud=["student", "dev"], img="", what="Where an Argo float surfaced, and its temperature profile drawn over the model's for the same day.", have="Model temperature", need="Argo profiles (Argo GDAC, free with acknowledgement)", where="Explorer; Science (Argo)"),
+  dict(id="argo", t="A float's profile beside the model", aud=["student", "dev"], img='<figure class="uc-fig"><div class="uc-pic uc-chart"><img src="img/uc/argo-vs-model.svg" alt="Temperature against depth at 37.0 degrees north, 28.85 degrees west: the Argo float and the model lie almost on top of each other, about 19 degrees at the surface, 12 at 500 m and 4 at 2,000 m" loading="lazy"></div><figcaption class="stamp">Argo float 3902586, cycle 97, 21 December 2026, 37.02°N 28.85°W, real-time data not yet quality-controlled, via Argovis · These data were collected and made freely available by the International Argo Program and the national programs that contribute to it (argo.ucsd.edu, ocean-ops.org) · Model: Generated using E.U. Copernicus Marine Service Information, analysis of 20 December 2026, the nearest 1/12° cell</figcaption></figure>',
+         what="A float measured the water off the Azores on 21 December; the model's profile at the same place is within about 0.6 °C of it from the surface to 2,000 m. Measurement and model, side by side, is how a visitor learns to trust both.", have="Model temperature; three Argo profiles from float 3902586 near 37°N (free, acknowledgement requested)", need="Delayed-mode, quality-controlled profiles (this one is real-time); the floats near any place the visitor picks", where="Explorer; Science (Argo)"),
   dict(id="reuse", t="Take the numbers with you", aud=["dev"], img="", what="Every picture on this page comes from a grid: the profile's values, its source and licence, as a file.", have="The grids behind each picture", need="A reuse kit per picture (values, source, licence, citation)", where="Data; Lab"),
  ]),
 ]
