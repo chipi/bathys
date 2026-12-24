@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T18:07:41+00:00",
+ "generated_at": "2026-12-24T18:22:36+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -377,6 +377,74 @@
    "status": 200
   },
   {
+   "url": "http://www.darwinfoundation.org/en/news/all-news-stories/from-the-galapagos-to-panama-and-back-satellite-tracking-reveals-round-trip-migration-by-pregnant-scalloped-hammerhead-shark-to-coastal-birthing-grounds/",
+   "label": "Charles Darwin Foundation: Cassiopeia's round trip",
+   "host": "www.darwinfoundation.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1111/con4.70099",
+   "label": "Salinas-de-León et al. 2026, Conservation Letters",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1242/jeb.032615",
+   "label": "McComb et al. 2009, vision",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1242/jeb.205.23.3609",
+   "label": "Kajiura and Holland 2002, electroreception",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://doi.org/10.1371/journal.pone.0213741",
    "label": "Nalesso et al. 2019, PLoS ONE",
    "host": "doi.org",
@@ -564,6 +632,23 @@
    "status": 200
   },
   {
+   "url": "https://news.mongabay.com/2023/04/colombia-scientists-explore-remote-seamounts-to-protect-hammerhead-sharks/",
+   "label": "Mongabay: Malpelo, April 2023",
+   "host": "news.mongabay.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://news.uq.edu.au/2011-04-15-humpback-whales-spread-songs-across-pacific",
    "label": "University of Queensland, 2011: songs spread across the Pacific",
    "host": "news.uq.edu.au",
@@ -579,6 +664,23 @@
    ],
    "last_checked": "2026-12-24",
    "status": 200
+  },
+  {
+   "url": "https://newsroom.wcs.org/News-Releases/articleType/ArticleView/articleId/26032/",
+   "label": "WCS: the Appendix I listing, March 2026",
+   "host": "newsroom.wcs.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
   },
   {
    "url": "https://obis.org/",
@@ -615,6 +717,23 @@
    "status": 200
   },
   {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4867720/",
+   "label": "Salinas-de-León et al. 2016, PeerJ",
+   "host": "pmc.ncbi.nlm.nih.gov",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6431148/",
    "label": "Abrahms et al. 2019, PNAS",
    "host": "pmc.ncbi.nlm.nih.gov",
@@ -647,6 +766,40 @@
    ],
    "last_checked": "2026-12-24",
    "status": 200
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9797937/",
+   "label": "Harned et al. 2022, genetics of the schools",
+   "host": "pmc.ncbi.nlm.nih.gov",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://pulitzercenter.org/stories/galapagos-wildlife-haven-enough-protect-rare-scalloped-hammerhead-shark",
+   "label": "Pulitzer Center, June 2026",
+   "host": "pulitzercenter.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
   },
   {
    "url": "https://research-repository.st-andrews.ac.uk/bitstream/10023/6222/1/Garland_et_al._2013_Southern_Ocean_humpback_song.pdf",
@@ -734,6 +887,23 @@
    "status": 200
   },
   {
+   "url": "https://www.cms.int/sites/default/files/document/2025-11/cms_cop15_doc.30.2.14_listing-proposal-scalloped-hammerhead-shark_e.docx",
+   "label": "Ecuador's proposal to the Convention on Migratory Species, 2025",
+   "host": "www.cms.int",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://www.darwinfoundation.org/en/news/blog/cold-currents-big-predators-the-seasonal-pulse-of-predatory-fish-and-sharks-in-the-northern-galapagos-islands-of-darwin-and-wolf/",
    "label": "Charles Darwin Foundation: cold currents, big predators",
    "host": "www.darwinfoundation.org",
@@ -749,6 +919,23 @@
    ],
    "last_checked": "2026-12-24",
    "status": 200
+  },
+  {
+   "url": "https://www.eurekalert.org/news-releases/1155259",
+   "label": "EurekAlert: the 2026 tagging study",
+   "host": "www.eurekalert.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
   },
   {
    "url": "https://www.frontiersin.org/articles/10.3389/fmars.2022.1036860/full",
