@@ -191,22 +191,6 @@ function reveal() {
   document.querySelectorAll("[data-reveal]").forEach((n) => { n.classList.add("pre"); io.observe(n); });
 }
 
-// The earth as seen from orbit on a clear day (owner, 2026-12-23, option G):
-// green pulled toward red turns the stand-in's teal sea blue and its green land
-// olive, and blue pushed away from red deepens the sea without tinting sand or
-// ice. A CSS filter alone cannot do both, so the pages reference this by id.
-function earthFilter() {
-  const ns = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("width", "0");
-  svg.setAttribute("height", "0");
-  svg.setAttribute("aria-hidden", "true");
-  svg.style.position = "absolute";
-  svg.innerHTML = '<filter id="earth-clear" color-interpolation-filters="sRGB">' +
-    '<feColorMatrix type="matrix" values="1 0 0 0 0  0.4 0.6 0 0 0  -0.3 0 1.3 0 0  0 0 0 1 0"/></filter>';
-  return svg;
-}
-
 // Globe page: the zoom buttons, "Go below the surface" and the Temperature layer show real renders of prototype 01 (img/, from
 // prototypes/01-explorer/harness/mockup_states.cjs). Only what the prototype draws is shown; a layer it does not draw at the
 // current height says so instead of showing a picture.
@@ -217,8 +201,8 @@ const GLOBE_STATES = [
   { alt: "30 km", where: "Pico and Faial", relief: 1, img: "img/globe-pico.png", short: "Pico and Faial from 30 km",
     cap: "Pico and Faial from 30 km. Our render: seafloor EMODnet 2024, land Sentinel-2." },
 ];
-const UNDER = { alt: "1,800 m", where: "below the surface", relief: 1, img: "img/globe-under.png", short: "The seafloor seen from 1,800 m down",
-  cap: "1,800 m down, south-west of the Azores. Our render of the EMODnet 2024 seafloor; the water is not drawn yet." };
+const UNDER = { alt: "1,800 m", where: "below the surface", relief: 1, img: "img/uc/globe-column.svg", short: "The water column under you, 1,800 m down",
+  cap: "1,800 m down, south-west of the Azores (29.0° W, 36.3° N): temperature from the surface to the seabed, 19.4 °C at the top, 4.0 °C where you are, seabed at 3,494 m. Model analysis of 20 Dec 2026, 44 levels; seabed GEBCO 2026. Generated using E.U. Copernicus Marine Service Information." };
 const TEMP = { relief: 5, img: "img/globe-temp.png", short: "Temperature slice at 454 m over the Azores",
   cap: "Temperature at 454 m, 20 Dec 2026, Azores box, 1/12° grid, relief ×5. Generated using E.U. Copernicus Marine Service Information.", legend: "0 °C → 30 °C" };
 // Switches whose data the page shows as pins, not as a drawn layer: they need no "not drawn" note.
@@ -358,7 +342,7 @@ const SEARCH = [
       ["RV Atlantis", "Research ship, WHOI", "vessels.html"], ["HMS Challenger", "Survey ship, 1858–1921", "vessels.html"], ["Trieste", "Bathyscaphe, 1953–1966", "vessels.html"],
       ["DEEPSEA CHALLENGER", "Crewed submersible, 2012", "vessels.html"], ["Alvin", "Crewed submersible, WHOI", "vessels.html"], ["Nautile", "Crewed submersible, Ifremer", "vessels.html"],
       ["Shinkai 6500", "Crewed submersible, JAMSTEC", "vessels.html"], ["Jason", "Remotely operated vehicle, WHOI", "vessels.html"], ["Sentry", "Autonomous underwater vehicle, WHOI", "vessels.html"],
-      ["Argo floats", "Profiling floats, about 4,000 at sea", "vessels.html"], ["Aquarius Reef Base", "Underwater habitat", "vessels.html"]].map(([n, d, h]) => ({ n, d, h, k: "Research assets", c: "k-vessel" })),
+      ["Argo float 3902586", "Profiling float, Coriolis", "vessels.html"], ["Aquarius Reef Base", "Underwater habitat", "vessels.html"]].map(([n, d, h]) => ({ n, d, h, k: "Research assets", c: "k-vessel" })),
   ...[["Challenger expedition", "1872–1876", "missions.html"], ["Trieste to the Challenger Deep", "Crewed dive, 1960", "missions.html"], ["DEEPSEA CHALLENGE", "Crewed dive, 2012", "missions.html"],
       ["EX2605 Cook Islands", "Okeanos Explorer, 2026", "ships.html#okeanos"], ["Scientific ocean drilling", "DSDP, ODP, IODP", "missions.html"], ["Argo", "Programme, 2000–", "missions.html"],
       ["GO-SHIP", "Programme, 2007–", "missions.html"], ["UN Ocean Decade", "Programme, 2021–2030", "missions.html"], ["Marine heatwave, Sargasso Sea", "Event, detected by Bathys", "event.html"]].map(([n, d, h]) => ({ n, d, h, k: "Missions and events", c: "k-exp" })),
@@ -427,7 +411,6 @@ function searchDialog() {
 }
 
 function init() {
-  document.body.prepend(earthFilter());
   document.body.prepend(compareBar());
   const slot = document.querySelector("[data-site-header]");
   if (slot) slot.replaceWith(siteHeader());
