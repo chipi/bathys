@@ -5,41 +5,137 @@
   const ids = Object.keys(window.ARTICLES);
   const id = ids.includes(new URL(location.href).searchParams.get("id")) ? new URL(location.href).searchParams.get("id") : ids[0];
   const A = window.ARTICLES[id], P = window.PLACES[id], M = window.MONTHS;
-  let credits = {}, RM = null;
+  let credits = {}, RM = null, HV = null;
   try { credits = await (await fetch("img/places/credits.json")).json(); } catch {}
   try { RM = await (await fetch("data/route-maps.json")).json(); } catch {}
+  try { HV = await (await fetch("data/heroes-views.json")).json(); } catch {}
   const cr = (k) => credits[k] || {};
   const credit = (k) => { const c = cr(k); return c.author_or_credit ? `${esc(c.author_or_credit)} · ${esc(c.licence)} · <a href="${esc(c.source_page_url)}" target="_blank" rel="noopener noreferrer external">Wikimedia Commons ↗</a>` : ""; };
   document.title = `Bathys mockup: ${A.title}`;
-  const photos = [A.hero, ...A.body.filter((b) => b[0] === "fig").map((b) => b[1])];
+  const photos = [...new Set([A.hero, ...A.body.filter((b) => b[0] === "fig" || b[0] === "afig").map((b) => b[1])])];
 
-  // The route on our globe, rendered for this region with the route's places projected on it, framed 16:9 around the route.
+  // The route on our globe, rendered for this region with the route's places projected on it. Editorial map conventions:
+  // the line coloured by phase of the year, direction marks, months on the places, spaced names on sea and land, numbered
+  // callouts with leader lines, a locator globe, and a season bar under the map that lights the places for a month.
+  const phaseOf = (months) => (P.phases || []).find((ph) => months.some((m) => ph[2].includes(m)));
+  function segPhase(a, b) {
+    const ma = P.pts[a] || [], mb = P.pts[b] || [], common = ma.filter((m) => mb.includes(m));
+    return phaseOf(common.length ? common.slice(-1) : mb.length ? [mb[0]] : ma);
+  }
   function map() {
     const R = RM && RM[P.route]; if (!R) return "";
-    const key = (i) => String(i), pos = R.pos, used = new Set(P.segs.flatMap((s) => [s[0], s[1]]));
-    const xy = [...used].filter((i) => pos[key(i)]).map((i) => pos[key(i)]);
+    const pos = R.pos, used = new Set(P.segs.flatMap((s) => [s[0], s[1]]));
+    const xy = [...used].filter((i) => pos[i]).map((i) => pos[i]);
     let x0 = Math.min(...xy.map((p) => p[0])), x1 = Math.max(...xy.map((p) => p[0])), y0 = Math.min(...xy.map((p) => p[1])), y1 = Math.max(...xy.map((p) => p[1]));
-    let w = Math.max((x1 - x0) * 1.45, 40), h = Math.max((y1 - y0) * 1.3, 22);
+    let w = Math.max((x1 - x0) * 1.6, 44), h = Math.max((y1 - y0) * 1.35, 24);
     const ar = Math.min(16 / 9, Math.max(0.8, w / h));   // tall routes get a taller frame
     if (w / h > ar) h = w / ar; else w = h * ar;
     if (w > 100) { h = h * 100 / w; w = 100; }
     if (h > 100) { w = w * 100 / h; h = 100; }
-    let vx = Math.min(Math.max((x0 + x1) / 2 - w / 2, 0), 100 - w), vy = Math.min(Math.max((y0 + y1) / 2 - h / 2, 0), 100 - h);
-    const fs = w * 0.021, r = w * 0.0075;
-    let s = `<svg viewBox="${vx} ${vy} ${w} ${h}" role="img" aria-label="Map: the route of ${esc(P.name)} on the globe"><image href="${R.img}" x="0" y="0" width="100" height="100" preserveAspectRatio="none"/>`;
-    for (const [a, b, d] of P.segs) { const pa = pos[key(a)], pb = pos[key(b)]; if (pa && pb) s += `<path class="rt${d ? " d" : ""}" vector-effect="non-scaling-stroke" d="M${pa[0]} ${pa[1]} L${pb[0]} ${pb[1]}"/>`; }
+    const vx = Math.min(Math.max((x0 + x1) / 2 - w / 2, 0), 100 - w), vy = Math.min(Math.max((y0 + y1) / 2 - h / 2, 0), 100 - h);
+    const fs = w * 0.019, r = w * 0.0075, F = (p) => [((p[0] - vx) / w * 100).toFixed(2), ((p[1] - vy) / h * 100).toFixed(2)];
+    let s = `<svg viewBox="${vx} ${vy} ${w} ${h}" role="img" aria-label="Map: the route of ${esc(P.name)}, coloured by season"><image href="${R.img}" x="0" y="0" width="100" height="100" preserveAspectRatio="none"/>`;
+    for (const [x, y, t, k] of P.mapLabels || []) s += `<text class="ml ml-${k}" x="${x}" y="${y}" style="font-size:${fs * (k === "sea" ? 1.15 : 0.95)}px;letter-spacing:${fs * 0.55}px" text-anchor="middle">${esc(t)}</text>`;
+    for (const [a, b, d] of P.segs) {
+      const pa = pos[a], pb = pos[b]; if (!pa || !pb) continue;
+      const ph = segPhase(a, b), col = ph ? ph[1] : "#f0c4ff";
+      s += `<path class="rt${d ? " d" : ""}" style="stroke:${col}" vector-effect="non-scaling-stroke" d="M${pa[0]} ${pa[1]} L${pb[0]} ${pb[1]}"/>`;
+      const mx = (pa[0] + pb[0]) / 2, my = (pa[1] + pb[1]) / 2, ang = Math.atan2(pb[1] - pa[1], pb[0] - pa[0]) * 180 / Math.PI, c = r * 1.6;
+      if (Math.hypot(pb[0] - pa[0], pb[1] - pa[1]) > c * 6) s += `<path class="chev" style="fill:${col}" transform="translate(${mx} ${my}) rotate(${ang})" d="M${c} 0 L${-c} ${-c} L${-c * 0.4} 0 L${-c} ${c} Z"/>`;
+    }
     const placed = [];
     [...used].forEach((i) => {
-      const p = pos[key(i)]; if (!p) return;
+      const p = pos[i]; if (!p) return;
       s += `<circle class="pt" data-i="${i}" cx="${p[0]}" cy="${p[1]}" r="${r}" vector-effect="non-scaling-stroke"/>`;
-      if (placed.some((q) => Math.abs(q[1] - p[1]) < fs * 1.3 && Math.abs(q[0] - p[0]) < w * 0.3)) return;
+      if (placed.some((q) => Math.abs(q[1] - p[1]) < fs * 2.4 && Math.abs(q[0] - p[0]) < w * 0.3)) return;
       placed.push(p);
-      const left = p[0] > vx + w * 0.7;
-      s += `<text x="${p[0] + (left ? -r * 2 : r * 2)}" y="${p[1] + fs * 0.35}" style="font-size:${fs}px;stroke-width:${fs * 0.22}px" text-anchor="${left ? "end" : "start"}">${esc(P.labels[i])}</text>`;
+      const left = p[0] > vx + w * 0.62, mo = (P.pts[i] || []).map((m) => M[m - 1]), when = mo.length > 2 ? `${mo[0]}–${mo[mo.length - 1]}` : mo.join(", ");
+      s += `<text class="pl" x="${p[0] + (left ? -r * 2.2 : r * 2.2)}" y="${p[1] - fs * 0.1}" style="font-size:${fs}px;stroke-width:${fs * 0.22}px" text-anchor="${left ? "end" : "start"}">${esc(P.labels[i])}</text>`;
+      if (when) s += `<text class="pm" x="${p[0] + (left ? -r * 2.2 : r * 2.2)}" y="${p[1] + fs * 0.95}" style="font-size:${fs * 0.72}px;stroke-width:${fs * 0.18}px" text-anchor="${left ? "end" : "start"}">${esc(when)}</text>`;
+    });
+    const co = (P.callouts || []).filter(([i]) => pos[i]);
+    co.forEach(([i, , , dx, dy], k) => {
+      const p = pos[i], bx = p[0] + dx / 100 * w, by = p[1] + dy / 100 * h;
+      void bx; void by;
+      s += `<circle class="cn" cx="${p[0]}" cy="${p[1]}" r="${r * 2.4}"/><text class="cnt" x="${p[0]}" y="${p[1] + fs * 0.36}" style="font-size:${fs}px" text-anchor="middle">${k + 1}</text>`;
     });
     s += `</svg>`;
-    return `<figure class="ft-fig ft-wide"><div class="ft-map" style="aspect-ratio:${(w / h).toFixed(3)};width:min(100%, calc(80vh * ${(w / h).toFixed(3)}))">${s}<p class="ft-map-key"><span><i></i>published places</span><span><i class="d"></i>inferred or detected at both ends</span></p></div>
-      <figcaption>${esc(P.where)}. The route joins places named in published studies; it is an approximate corridor, not a track.<span class="stamp">Our globe render (GEBCO; Sentinel-2 cloudless by EOX) · route from the sources below</span></figcaption></figure>`;
+    // Callouts sit on the map, left-aligned, and always inside the frame: near an edge they open towards the middle.
+    const boxes = co.map(([i, t, x, dx, dy], k) => {
+      const p = pos[i]; let [l, tp] = F([p[0] + dx / 100 * w, p[1] + dy / 100 * h]).map(Number);
+      let side = dx < 0 ? "l" : "r";
+      if (side === "r" && l > 76) side = "l"; if (side === "l" && l < 24) side = "r";
+      tp = Math.min(Math.max(tp, 9), 91);
+      return `<div class="ft-co co-${side}" style="left:${l}%;top:${tp}%"><b><span>${k + 1}</span>${esc(t)}</b>${esc(x)}</div>`; }).join("");
+    const loc = locator();
+    const legend = (P.phases || []).map(([n, c]) => `<span><i style="border-color:${c}"></i>${esc(n)}</span>`).join("");
+    // Each phase as one or two bands (a phase that runs over New Year is split), its name inside; travel phases end in an arrow.
+    const runs = (ms) => { const o = [], set = new Set(ms); for (let m = 1; m <= 12; m++) if (set.has(m) && !set.has(m - 1)) { let e = m; while (set.has(e + 1)) e++; o.push([m, e]); } return o; };
+    const bar = (P.phases || []).map(([n, c, ms]) => { const travel = /north|south|run|return|crossing/i.test(n);
+      return `<div class="sb-row">${runs(ms).map(([a, b], k) => `<span class="sb-band${travel ? " go" : ""}" style="--c:${c};grid-column:${a} / ${b + 1}">${k === 0 ? esc(n) : ""}</span>`).join("")}</div>`; }).join("");
+    return `<figure class="ft-fig ft-wide ft-mapfig"><div class="ft-mapcol" style="width:min(100%, calc(80vh * ${(w / h).toFixed(3)}))"><div class="ft-map" style="aspect-ratio:${(w / h).toFixed(3)}">${s}</div>
+      <div class="ft-under">${loc}<div class="ft-key"><div class="ft-legend">${legend}<span><i class="d"></i>inferred, or detected at both ends</span></div>
+        <div class="ft-sbar" aria-label="Where they are, month by month"><p class="ft-label">The year on the move</p><div class="ft-months" role="group" aria-label="Month">${M.map((m, k) => `<button type="button" data-m="${k + 1}" aria-pressed="false">${m}</button>`).join("")}</div><div class="sb-rows">${bar}<i class="sb-now" aria-hidden="true"></i></div></div>
+        <p class="ft-mtext" aria-live="polite"></p>
+        <ol class="ft-notes-map">${co.map(([, t, x], k) => `<li><span class="nm-n">${k + 1}</span><b>${esc(t)}</b>${esc(x)}</li>`).join("")}</ol></div></div>
+      <figcaption>${esc(P.where)}. The route joins places named in published studies; it is an approximate corridor, not a track.<span class="stamp">Our globe render (GEBCO; Sentinel-2 cloudless by EOX) · route from the sources below</span></figcaption></div></figure>`;
+  }
+  // A small globe in the map's corner, with a box where the map is (the side of our highlights render that shows the route).
+  function locator() {
+    if (!HV) return "";
+    const k = (i) => `r_${P.route}_${i}`;
+    const score = (v) => { const q = P.pts.map((_, i) => HV.pos[v][k(i)]).filter(Boolean); if (!q.length) return -1e9;
+      const cx = q.reduce((t, p) => t + p[0], 0) / q.length, cy = q.reduce((t, p) => t + p[1], 0) / q.length;
+      return q.length / P.pts.length * 100 - Math.hypot(cx - 50, cy - 50); };   // most of the route, nearest the centre
+    const side = Object.keys(HV.pos).sort((a, b) => score(b) - score(a))[0];
+    const q = P.pts.map((_, i) => HV.pos[side][k(i)]).filter(Boolean);
+    const bx0 = Math.min(...q.map((p) => p[0])) - 3, bx1 = Math.max(...q.map((p) => p[0])) + 3, by0 = Math.min(...q.map((p) => p[1])) - 3, by1 = Math.max(...q.map((p) => p[1])) + 3;
+    const lx = bx1 + 3 > 82 ? bx0 - 3 : bx1 + 3, la = bx1 + 3 > 82 ? "end" : "start";
+    return `<div class="ft-loc" aria-hidden="true"><svg viewBox="-6 -2 112 112"><defs><clipPath id="lc"><circle cx="50" cy="50" r="44.4"/></clipPath><filter id="pale" color-interpolation-filters="sRGB"><feColorMatrix type="luminanceToAlpha" result="l"/><feColorMatrix in="SourceGraphic" type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0"/>
+        <feComponentTransfer><feFuncR type="discrete" tableValues="0.80 0.80 0.91 0.91 0.93 0.95"/><feFuncG type="discrete" tableValues="0.87 0.87 0.86 0.86 0.89 0.93"/><feFuncB type="discrete" tableValues="0.92 0.92 0.74 0.74 0.78 0.90"/></feComponentTransfer></filter>
+      <radialGradient id="lg" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0.18"/></radialGradient></defs>
+      <ellipse cx="50" cy="103" rx="30" ry="3.5" class="loc-sh"/><image href="${HV.views[side].img}" x="0" y="0" width="100" height="100" clip-path="url(#lc)" filter="url(#pale)" class="loc-img"/><circle cx="50" cy="50" r="44.4" fill="url(#lg)"/><circle cx="50" cy="50" r="44.4" class="loc-rim"/>
+      <rect x="${bx0}" y="${by0}" width="${bx1 - bx0}" height="${by1 - by0}" class="loc-box"/><text x="${lx}" y="${by0 + 4}" text-anchor="${la}" class="loc-lab">DETAIL</text></svg></div>`;
+  }
+
+  // To scale: the six animals and a diver on one ruler; this article's animal in colour, the others link to their articles.
+  const SIL = {
+    whale: "M0 0 C8 -9 30 -11 60 -8 C75 -6 86 -3 92 -1 L100 -6 L97 0 L100 6 L92 1 C80 5 50 9 25 8 C12 7 3 4 0 0 Z",
+    hump: "M0 0 C8 -11 30 -13 58 -9 C75 -6 86 -3 92 -1 L100 -7 L97 0 L100 7 L92 1 C80 6 50 11 25 10 C12 8 3 4 0 0 Z M24 8 L38 30 L31 8 Z",
+    orca: "M0 0 C6 -10 30 -12 55 -9 C72 -7 86 -3 92 -1 L100 -7 L97 0 L100 7 L92 1 C75 6 45 11 20 9 C8 7 2 4 0 0 Z M42 -10 L48 -34 L56 -9 Z",
+    shark: "M5 0 C15 -6 40 -8 65 -4 L85 -2 L100 -16 L94 0 L100 9 L85 2 C60 6 30 7 5 1 Z M0 -9 L7 -9 L7 9 L0 9 Z M33 -6 L41 -24 L48 -5 Z",
+    fish: "M0 0 C10 -10 50 -12 80 -4 L100 -11 L95 0 L100 11 L80 4 C50 12 10 10 0 0 Z",
+  };
+  const SIZES = { "sardine-run": "fish", "blue-whales": "whale", "gray-whales": "whale", "southern-residents": "orca", "galapagos-hammerheads": "shark", "humpbacks-polynesia": "hump" };
+  function scale() {
+    const rows = ids.map((k) => [k, window.PLACES[k].size]).filter(([, z]) => z).sort((a, b) => a[1][0] - b[1][0]);
+    const max = Math.max(...rows.map(([, z]) => z[0])), W = 980, L = 200, px = (W - L - 20) / max, gap = 14;
+    let y = 30, out = "";
+    for (const [k, [len, v, name]] of rows) {
+      const hgt = Math.max(len * px * 0.3, 8), me = k === id;
+      out += `<a href="migration.html?id=${k}"${me ? ' aria-current="page"' : ""}><text class="sc-n${me ? " me" : ""}" x="0" y="${y + hgt / 2 + 4}">${esc(name)}</text><text class="sc-l" x="${L - 12}" y="${y + hgt / 2 + 4}" text-anchor="end">${len < 1 ? `${Math.round(len * 100)} cm` : `${len} m`}${v ? " *" : ""}</text>
+        <path class="sc-s${me ? " me" : ""}" transform="translate(${L} ${y + hgt / 2}) scale(${len * px / 100} ${len * px / 100})" d="${SIL[SIZES[k]]}"/></a>`;
+      y += hgt + gap;
+    }
+    const dh = 1.8 * px;
+    out += `<g transform="translate(${L + 1.8 * px * 0.5 + 40 * px * 0} ${y + dh})"><circle cx="0" cy="${-dh * 0.92}" r="${dh * 0.08}" class="sc-d"/><path class="sc-d" d="M${-dh * 0.1} ${-dh * 0.82} L${dh * 0.1} ${-dh * 0.82} L${dh * 0.13} ${-dh * 0.4} L${dh * 0.07} ${-dh * 0.4} L${dh * 0.07} 0 L${dh * 0.01} 0 L0 ${-dh * 0.35} L${-dh * 0.01} 0 L${-dh * 0.07} 0 L${-dh * 0.07} ${-dh * 0.4} L${-dh * 0.13} ${-dh * 0.4} Z"/></g>
+      <text class="sc-n" x="0" y="${y + dh - 4}">A diver</text><text class="sc-l" x="${L - 12}" y="${y + dh - 4}" text-anchor="end">1.8 m</text>`;
+    y += dh + 26;
+    const ticks = [0, 5, 10, 15, 20, 25, 30].filter((t) => t <= max);
+    out += `<path class="sc-r" d="M${L} ${y} L${L + max * px} ${y}"/>${ticks.map((t) => `<path class="sc-r" d="M${L + t * px} ${y} L${L + t * px} ${y + 6}"/><text class="sc-l" x="${L + t * px}" y="${y + 20}" text-anchor="middle">${t} m</text>`).join("")}`;
+    return `<figure class="ft-fig ft-wide ft-scale"><p class="ft-label">To scale</p><svg class="sk" viewBox="0 0 ${W} ${y + 30}" role="img" aria-label="The six animals of the journeys and a diver drawn to one scale">${out}</svg>
+      <figcaption>Largest adults. Blue whale: NOAA; scalloped hammerhead: adults in Nalesso et al. 2019. * As commonly published, to verify.<span class="stamp">Silhouettes drawn for Bathys</span></figcaption></figure>`;
+  }
+
+  // A photo with labels and leader lines laid over it, in the photo's own coordinates (percent of width and height).
+  function afig(key, cap, notes) {
+    const ov = notes.map(([x, y, t, d, side]) => {
+      const lx = side === "l" ? x - 14 : x + 14;
+      return `<line x1="${x}" y1="${y}" x2="${lx}" y2="${y - 8}" vector-effect="non-scaling-stroke"/><circle cx="${x}" cy="${y}" r="0.7"/>`;
+    }).join("");
+    const labels = notes.map(([x, y, t, d, side]) => `<div class="an an-${side}" style="left:${side === "l" ? x - 14 : x + 14}%;top:${y - 8}%"><b>${esc(t)}</b>${esc(d)}</div>`).join("");
+    return `<figure class="ft-fig ft-wide ft-afig"><div class="af"><img src="img/places/${esc(key)}.jpg" alt="${esc(cap)}" loading="lazy" data-ph="${esc(key)}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${ov}</svg>${labels}</div>
+      <figcaption>${esc(cap)}<span class="stamp">${credit(key)}</span></figcaption></figure>`;
   }
 
   // Field sketches, one per movement, drawn for Bathys from the cited descriptions.
@@ -139,17 +235,14 @@
     },
   };
 
-  function season() {
-    const now = new Date().getMonth() + 1;
-    return `<section class="ft-season" aria-label="Where they are, month by month"><h2>Month by month</h2>
-      <div class="ft-months" role="group" aria-label="Month">${M.map((m, k) => `<button type="button" data-m="${k + 1}" class="${P.months[k + 1] ? "on" : ""}" aria-pressed="${k + 1 === now}">${m}</button>`).join("")}</div>
-      <p class="ft-mtext" aria-live="polite"></p></section>`;
-  }
+  const season = () => "";   // the season bar now sits under the map
 
-  const blocks = A.body.map(([t, a, b]) => {
+  const blocks = A.body.map(([t, a, b, c]) => {
+    if (t === "scale") return scale();
+    if (t === "afig") return afig(a, b, c);
     if (t === "p") return `<p>${esc(a)}</p>`;
-    if (t === "h") return `<h2>${esc(a)}</h2>`;
-    if (t === "quote") return `<blockquote class="ft-quote">${esc(a)}<cite>${esc(b)}</cite></blockquote>`;
+    if (t === "h") return `<h2><span class="ft-label">${esc(P.name)}</span>${esc(a)}</h2>`;
+    if (t === "quote") return `<blockquote class="ft-quote ft-wide"><p>“${esc(a)}”</p><cite>${esc(b)}</cite></blockquote>`;
     if (t === "fig") return `<figure class="ft-fig"><img src="img/places/${esc(a)}.jpg" alt="${esc(b)}" loading="lazy" data-ph="${esc(a)}"><figcaption>${esc(b)}<span class="stamp">${credit(a)}</span></figcaption></figure>`;
     if (t === "map") return map();
     if (t === "sketch") return SK[id] ? `<figure class="ft-fig ft-wide ft-sketch">${SK[id]()}</figure>` : "";
@@ -180,7 +273,9 @@
   // The season strip lights the places on the map for the chosen month.
   const pick = (m) => {
     document.querySelectorAll(".ft-months button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.m === m)));
-    const t = document.querySelector(".ft-mtext"); if (t) t.textContent = `${M[m - 1]}: ${P.months[m] || "no published record for this month"}`;
+    const t = document.querySelector(".ft-mtext"); if (t) t.innerHTML = `<b>${M[m - 1]}</b> ${esc(P.months[m] || "No published record for this month.")}`;
+    const nowEl = document.querySelector(".sb-now"); if (nowEl) nowEl.style.left = `calc(${(m - 0.5) / 12 * 100}% - 1px)`;
+    document.querySelectorAll(".sb-band").forEach((b) => { const [a, e] = b.style.gridColumn.split("/").map((x) => parseInt(x, 10)); b.classList.toggle("lit", m >= a && m < e); });
     document.querySelectorAll(".ft-map .pt").forEach((c) => c.classList.toggle("off", !(P.pts[+c.dataset.i] || []).includes(m)));
   };
   document.querySelectorAll(".ft-months button").forEach((b) => b.addEventListener("click", () => pick(+b.dataset.m)));

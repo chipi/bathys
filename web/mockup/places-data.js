@@ -19,6 +19,10 @@ const M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
 window.PLACES = {
   // ---- Migrations: a route (points by index into the globe's projected route pins r_<key>_<i>), a season strip, an article.
   "sardine-run": {
+    phases: [["Gathering", "#c9a25a", [4, 5]], ["The run north", "#e07a4a", [5, 6, 7]], ["Return offshore", "#8a7fb0", [8]]],
+    callouts: [[4, "The gateway", "The shelf narrows and the warm current comes close.", 9, 14], [6, "Durban", "The usual northern end of the run, mid-June to mid-July.", 2, 34]],
+    mapLabels: [[72, 70, "Indian Ocean", "sea"], [22, 30, "South Africa", "land"], [62, 88, "Agulhas Current", "current"]],
+    size: [0.2, "verify", "Sardine"],
     kind: "migration", name: "The sardine run", where: "Eastern Cape to KwaZulu-Natal, South Africa", route: "sardine",
     photo: ["img/places/sardine.jpg", "Common dolphins feeding on sardines, South Africa, July 2022", "Borut Furlan · CC BY-SA 4.0"],
     curio: "Shoals up to 7 km long draw dolphins, sharks, gannets and whales along the coast.", curioNote: "single",
@@ -33,6 +37,10 @@ window.PLACES = {
     data: "No tracking dataset exists; OBIS and GBIF hold point records only. The route is drawn from published descriptions.",
   },
   "blue-whales": {
+    phases: [["Winter: feeding, calving", "#5f9fc9", [12, 1, 2, 3]], ["North", "#c9a25a", [4, 5]], ["Summer feeding", "#3b8a6b", [6, 7, 8, 9, 10]], ["South", "#e07a4a", [11]]],
+    callouts: [[0, "Costa Rica Dome", "Cold water rises near the surface: a winter feeding ground in the tropics.", -34, -16], [3, "Tagging ground", "Most of the 159 tags were set here in late summer.", 10, 8]],
+    mapLabels: [[22, 62, "Pacific Ocean", "sea"], [62, 28, "North America", "land"]],
+    size: [33.5, "", "Blue whale"],
     kind: "migration", name: "Blue whales of the eastern North Pacific", where: "California to the Costa Rica Dome", route: "blue",
     photo: ["img/places/blue.jpg", "A blue whale surfacing off California, 2016", "Myriamdc · CC BY-SA 4.0"],
     curio: "The largest animals that ever lived feed off California in late summer, then winter at a dome of cold water off Central America.",
@@ -47,6 +55,10 @@ window.PLACES = {
     data: "Satellite-tag tracks are published on Movebank (DOI 10.5441/001/1.5ph88fk2, CC0 per its DataCite record): a real track can replace this corridor.",
   },
   "gray-whales": {
+    phases: [["Arctic feeding", "#3b8a6b", [6, 7, 8, 9, 10]], ["South", "#e07a4a", [11, 12, 1]], ["Calving lagoons", "#5f9fc9", [1, 2, 3]], ["North", "#c9a25a", [3, 4, 5]]],
+    callouts: [[5, "Counted from shore", "NOAA counts the southbound whales here, December to February.", -40, 6], [9, "The lagoons", "Calves are born from early January to mid-February.", -36, 10]],
+    mapLabels: [[30, 62, "Pacific Ocean", "sea"], [72, 30, "North America", "land"], [22, 14, "Bering Sea", "sea"]],
+    size: [15, "verify", "Gray whale"],
     kind: "migration", name: "Gray whales, Arctic to Baja", where: "Bering and Chukchi Seas to the lagoons of Baja California", route: "gray",
     photo: ["img/places/gray.jpg", "A gray whale spy-hopping in Laguna San Ignacio, 2010", "Joe McKenna · CC BY 2.0"],
     curio: "One tagged whale, Maria, swam 11,387 km in 149 days from Baja to the Bering Sea.",
@@ -61,6 +73,10 @@ window.PLACES = {
     data: "No open track file found; Maria's path is published as a figure. NOAA's two pages give 10,000–14,000 and 12,000 miles for the round trip.",
   },
   "southern-residents": {
+    phases: [["Inland: Chinook", "#3b8a6b", [4, 5, 6, 7, 8, 9]], ["Puget Sound: chum, coho", "#c9a25a", [10, 11, 12]], ["Outer coast (K and L)", "#5f9fc9", [1, 2, 3]]],
+    callouts: [[0, "Haro Strait", "Summer: every whale photographed and counted.", 12, -6], [6, "Point Reyes", "Southern limit of the tagged K and L pods.", 12, 4]],
+    mapLabels: [[22, 55, "Pacific Ocean", "sea"], [72, 40, "Washington, Oregon, California", "land"]],
+    size: [9.8, "verify", "Killer whale"],
     kind: "range", name: "The Southern Resident orcas", where: "The Salish Sea, Washington and British Columbia", route: "orca",
     photo: ["img/places/orca.jpg", "J16 breaching near San Juan Island, with J26", "NOAA Fisheries · public domain"],
     curio: "Seventy-six whales in three families, each known by name and photographed every year.",
@@ -75,6 +91,10 @@ window.PLACES = {
     data: "NOAA sighting datasets state no licence and the Center for Whale Research's pages are all rights reserved: ask before showing sightings. The winter range is drawn from tag results.",
   },
   "galapagos-hammerheads": {
+    phases: [["At Darwin and Wolf", "#3b8a6b", [6, 7, 8, 9, 10, 11, 12, 1, 2]], ["Crossings between islands", "#e07a4a", [3, 4, 5]]],
+    callouts: [[1, "Wolf, south-east corner", "The daytime schools gather in the current.", 8, 10], [4, "Cocos Island", "5 of 210 sharks tagged in the Galápagos were heard here.", 8, -16]],
+    mapLabels: [[40, 80, "Pacific Ocean", "sea"], [16, 74, "Galápagos", "land"]],
+    size: [2.5, "", "Scalloped hammerhead"],
     kind: "migration", name: "Hammerheads of the Galápagos", where: "Darwin and Wolf, with links to Cocos and Malpelo", route: "hammer",
     photo: ["img/places/hammer.jpg", "A school of scalloped hammerheads, Galápagos, 2008", "Anthony Patterson · CC BY 2.0"],
     curio: "Schools by day off Wolf's south-east corner; alone in open water at night.",
@@ -89,6 +109,10 @@ window.PLACES = {
     data: "MigraMar's detections are shared by request only, so the corridor is drawn between islands, detected at both ends. Sources disagree on the peak month: we say seasonal pulse.",
   },
   "humpbacks-polynesia": {
+    phases: [["Antarctic feeding", "#5f9fc9", [1, 2, 3]], ["North (inferred)", "#c9a25a", [4, 5, 6]], ["Breeding and calving", "#e07a4a", [7, 8, 9, 10]], ["South", "#8a7fb0", [11, 12]]],
+    callouts: [[0, "Moorea and Tahiti", "83 percent of sightings within 2 km of the shore.", 10, -4], [5, "The leg we cannot draw", "No track from French Polynesia has been published.", 8, 0]],
+    mapLabels: [[24, 45, "South Pacific", "sea"], [70, 70, "Southern Ocean", "sea"]],
+    size: [18, "verify", "Humpback whale"],
     kind: "migration", name: "Humpbacks of French Polynesia", where: "Antarctica to the Society and Austral Islands", route: "humpback",
     photo: ["img/places/humpback.jpg", "A humpback calf playing in Cook's Bay, Moorea, September 2016", "Fanny Martre · CC BY-SA 4.0"],
     curio: "83 percent of the whales sighted in French Polynesia were within 2 km of the shore.",

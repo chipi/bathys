@@ -26,7 +26,7 @@
 .ft-fig figcaption { font: 400 0.92rem/1.45 "Source Serif 4", Georgia, serif; color: var(--ink-p); }
 .ft-fig figcaption .stamp { display: block; font-size: 0.68rem; color: var(--muted-p); margin-top: 2px; }
 .ft-wide { width: min(1160px, 100vw - 2 * var(--gutter)); margin-inline: calc((100% - min(1160px, 100vw - 2 * var(--gutter))) / 2); }
-.ft-quote { margin: 18px 0; padding: 0 0 0 22px; border-left: 3px solid var(--hl); font: italic 400 1.5rem/1.35 "Source Serif 4", Georgia, serif; }
+.ft-quote { font: italic 400 1.5rem/1.35 "Source Serif 4", Georgia, serif; }
 .ft-quote cite { display: block; margin-top: 8px; font: normal 600 0.72rem var(--mono-font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-p); }
 
 .ft-map { position: relative; aspect-ratio: 16 / 9; margin-inline: auto; overflow: hidden; background: #020810 no-repeat; border-radius: 2px; }
@@ -87,3 +87,116 @@
   .ft-glance dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ft-months button { font-size: 0.6rem; padding: 8px 0; }
 }
+
+/* Editorial map conventions (after magazine cartography): phase-coloured route, direction marks, spaced sea and land
+   names, numbered callouts with leader lines, a locator globe, a season bar under the map. */
+.ft-map .rt { stroke-width: 3.5; }
+.ft-map .chev { stroke: rgba(2, 8, 16, 0.6); stroke-width: 0.15; }
+.ft-map .ml { fill: rgba(255, 255, 255, 0.72); font-family: "Source Serif 4", Georgia, serif; font-style: italic; text-transform: uppercase; paint-order: normal; stroke: none; }
+.ft-map .ml-land { fill: rgba(255, 244, 220, 0.82); font-style: normal; font-family: "Figtree", system-ui, sans-serif; font-weight: 600; }
+.ft-map .ml-current { fill: rgba(255, 196, 150, 0.85); }
+.ft-map .pm { fill: #ffe2a8; font-family: var(--mono-font); font-weight: 600; }
+.ft-map .lead { stroke: #fff; stroke-width: 1; fill: none; }
+.ft-map .cn { fill: #f7d154; stroke: #14110a; stroke-width: 0.15; }
+.ft-map .cnt { fill: #14110a; stroke: none; font-family: var(--mono-font); font-weight: 700; }
+.ft-co { position: absolute; width: min(220px, 34%); transform: translateY(-50%); background: rgba(244, 239, 228, 0.94); color: var(--ink-p); padding: 8px 10px; font: 0.8rem/1.35 "Figtree", system-ui, sans-serif; border-left: 3px solid #f7d154; }
+.ft-co.co-l { transform: translate(-100%, -50%); }
+.ft-co b { display: block; font-weight: 700; }
+.ft-loc { position: absolute; top: 12px; left: 12px; width: clamp(70px, 13%, 130px); aspect-ratio: 1; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5)); }
+.ft-loc svg { width: 100%; height: 100%; }
+.ft-loc .loc-box { fill: none; stroke: #f7d154; stroke-width: 2; }
+.ft-map-key { display: none; }
+.ft-under { display: grid; gap: 10px; margin-top: 10px; }
+.ft-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 600 0.74rem "Figtree", system-ui, sans-serif; color: var(--ink-p); }
+.ft-legend i { display: inline-block; width: 26px; border-top: 4px solid #f0c4ff; vertical-align: middle; margin-right: 6px; }
+.ft-legend i.d { border-top: 4px dotted var(--muted-p); }
+.ft-sbar { display: grid; gap: 3px; }
+.sb-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; position: relative; }
+.sb-row b { position: absolute; left: 0; top: -1px; font: 600 0.62rem var(--mono-font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-p); pointer-events: none; display: none; }
+.ft-sbar .sb-row { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.ft-mtext { margin: 0; font: italic 1rem "Source Serif 4", Georgia, serif; }
+.ft-mtext b { font: 700 0.72rem var(--mono-font); letter-spacing: 0.1em; text-transform: uppercase; font-style: normal; margin-right: 6px; }
+.ft-co-list { display: none; margin: 0; padding-left: 20px; font: 0.9rem/1.45 "Figtree", system-ui, sans-serif; }
+.ft-label { display: block; font: 700 0.66rem var(--mono-font); letter-spacing: 0.22em; text-transform: uppercase; color: var(--hl); margin-bottom: 6px; font-style: normal; }
+.ft-quote { border: 0; padding: 20px 0; margin-block: 20px; text-align: center; border-top: 1px solid var(--rule-p); border-bottom: 1px solid var(--rule-p); }
+.ft-quote p { margin: 0 auto; max-width: 22ch; font: italic 500 clamp(1.8rem, 4vw, 3rem)/1.15 "Bodoni Moda", Georgia, serif; }
+.ft-quote cite { margin-top: 14px; letter-spacing: 0.22em; }
+.ft-scale svg { width: 100%; height: auto; }
+.ft-scale .sc-s { fill: #b7ad9b; transition: fill 0.15s; }
+.ft-scale .sc-s.me { fill: var(--sk-route); }
+.ft-scale a:hover .sc-s { fill: #8f8573; }
+.ft-scale .sc-n { font: italic 600 15px "Source Serif 4", Georgia, serif; fill: var(--ink-p); }
+.ft-scale .sc-n.me { fill: var(--sk-route); }
+.ft-scale .sc-l { font: 600 11px var(--mono-font); fill: var(--muted-p); font-style: normal; }
+.ft-scale .sc-d { fill: var(--ink-p); }
+.ft-scale .sc-r { stroke: var(--muted-p); stroke-width: 1; fill: none; }
+.af { position: relative; }
+.af img { width: 100%; display: block; }
+.af svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.af line { stroke: #fff; stroke-width: 1.2; }
+.af circle { fill: #f7d154; }
+.an { position: absolute; width: min(240px, 30%); transform: translateY(-100%); color: #fff; font: 0.82rem/1.35 "Figtree", system-ui, sans-serif; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 12px rgba(0, 0, 0, 0.6); padding-bottom: 4px; border-bottom: 1px solid #fff; }
+.an.an-l { transform: translate(-100%, -100%); text-align: right; }
+.an b { display: block; font: 700 0.7rem var(--mono-font); letter-spacing: 0.14em; text-transform: uppercase; color: #f7d154; }
+@media (max-width: 699px) {
+  .ft-co { display: none; }
+  .ft-co-list { display: grid; gap: 4px; }
+  .an { font-size: 0.7rem; width: 40%; }
+  .ft-loc { width: 64px; }
+}
+.ft-body { grid-template-columns: minmax(0, 1fr); } .ft-body > * { min-width: 0; }
+
+/* Locator: a framed paper card, clear of the picture behind it. */
+.ft-loc { top: 14px; left: 14px; width: clamp(120px, 17%, 190px); aspect-ratio: auto; padding: 10px 10px 8px; background: var(--paper); border: 1px solid var(--rule-p); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); filter: none; display: grid; gap: 4px; }
+.ft-loc svg { width: 100%; height: auto; aspect-ratio: 1; }
+.ft-loc .loc-rim { fill: none; stroke: var(--rule-p); stroke-width: 1.2; }
+.ft-loc .loc-box { stroke: #c0392b; stroke-width: 2.5; }
+.ft-loc-t { font: 700 0.6rem var(--mono-font); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted-p); }
+.ft-loc-n { font: italic 0.78rem "Source Serif 4", Georgia, serif; color: var(--ink-p); text-align: center; }
+
+/* The year on the move: phase bands across the months, a marker for the chosen month. */
+.ft-sbar { gap: 6px; background: var(--paper-2); padding: 14px 16px 16px; }
+.ft-sbar .ft-label { margin: 0 0 2px; }
+.ft-months { gap: 0; border-bottom: 1px solid var(--rule-p); }
+.ft-months button { background: none; padding: 4px 0 6px; font: 600 0.68rem var(--mono-font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-p); border-left: 1px solid var(--rule-p); }
+.ft-months button:first-child { border-left: 0; }
+.ft-months button.on { background: none; }
+.ft-months button[aria-pressed="true"] { background: none; color: var(--ink-p); text-decoration: underline 2px; text-underline-offset: 4px; }
+.sb-rows { position: relative; display: grid; gap: 5px; padding-top: 4px; background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 12 - 1px), var(--rule-p) calc(100% / 12 - 1px) calc(100% / 12)); }
+.sb-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); min-height: 24px; }
+.sb-row .sb-band { grid-row: 1; height: 24px; display: flex; align-items: center; padding: 0 10px; background: var(--c); color: #fff; font: 700 0.66rem var(--mono-font); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 3px; opacity: 0.72; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+.sb-band.go { clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); padding-right: 16px; border-radius: 3px 0 0 3px; }
+.sb-band.lit { opacity: 1; box-shadow: 0 0 0 2px var(--ink-p) inset; }
+.sb-now { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink-p); pointer-events: none; transition: left 0.2s; }
+.sb-now::before { content: ""; position: absolute; top: -5px; left: -4px; border: 5px solid transparent; border-top-color: var(--ink-p); }
+@media (max-width: 699px) { .sb-band { font-size: 0.54rem; padding: 0 4px; letter-spacing: 0.02em; } .ft-months button { font-size: 0.56rem; letter-spacing: 0; } .ft-loc { width: 96px; padding: 6px; } .ft-loc-n { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sb-now { transition: none; } }
+.ft-map .ft-loc svg { position: static; inset: auto; }
+
+/* One column for the map figure: map, legend, calendar and caption share the map's width. */
+.ft-mapcol { margin-inline: auto; display: grid; gap: 0; }
+.ft-mapcol .ft-map { width: 100%; }
+.ft-mapcol figcaption { margin-top: 10px; }
+/* Callouts on the map itself: light type on the imagery, a thin rule, left-aligned, no box. */
+.ft-co { width: min(210px, 30%); background: none; padding: 2px 0 2px 10px; border-left: 2px solid #f7d154; color: #fff; text-align: left; font: 500 0.8rem/1.35 "Figtree", system-ui, sans-serif; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.7); transform: translate(8px, -50%); }
+.ft-co.co-l { transform: translate(calc(-100% - 8px), -50%); }
+.ft-co b { display: flex; align-items: baseline; gap: 6px; margin-bottom: 2px; font: 700 0.68rem var(--mono-font); letter-spacing: 0.12em; text-transform: uppercase; color: #f7d154; }
+.ft-co b span { color: #fff; }
+
+/* The locator and the map's notes live on the paper under the map, never on the imagery (magazine convention). */
+.ft-under { display: grid; grid-template-columns: clamp(110px, 18%, 170px) minmax(0, 1fr); gap: 18px 26px; align-items: start; margin-top: 16px; }
+.ft-key { display: grid; gap: 12px; min-width: 0; }
+.ft-map .ft-loc, .ft-loc { position: static; width: 100%; padding: 0; background: none; border: 0; box-shadow: none; display: block; }
+.ft-loc svg { width: 100%; height: auto; display: block; overflow: visible; }
+
+.ft-loc .loc-rim { fill: none; stroke: #9c927f; stroke-width: 0.6; }
+.ft-loc .loc-sh { fill: rgba(60, 50, 30, 0.16); }
+.ft-loc .loc-box { fill: rgba(192, 57, 43, 0.12); stroke: #c0392b; stroke-width: 1.6; }
+.ft-loc .loc-lab { font: 700 5.2px var(--mono-font); letter-spacing: 0.6px; fill: #c0392b; }
+.ft-notes-map { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px 24px; font: 0.9rem/1.45 "Figtree", system-ui, sans-serif; color: var(--ink-p); }
+.ft-notes-map li { display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: 10px; }
+.ft-notes-map .nm-n { grid-row: span 2; width: 24px; height: 24px; border-radius: 50%; background: #f7d154; color: #14110a; display: grid; place-items: center; font: 700 0.75rem var(--mono-font); box-shadow: 0 0 0 1.5px #14110a inset; }
+.ft-notes-map b { font: 700 0.7rem var(--mono-font); letter-spacing: 0.12em; text-transform: uppercase; }
+.ft-co-list { display: none !important; }
+@media (max-width: 699px) { .ft-under { grid-template-columns: 1fr; } .ft-under .ft-loc { width: 120px; } }
+@media (max-width: 699px) { .sb-row .sb-band { font-size: 0; padding: 0; } }
