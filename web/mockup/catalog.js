@@ -79,8 +79,18 @@ function open(id, push = true) {
   const a = A.find((x) => x.id === id);
   if (!a) return;
   const p = $(".cat-panel"), c = credits[a.pic || a.id] || {};
-  const specs = [...(a.depth != null && !a.specs.some(([k]) => /rated|depth|sounding/i.test(k)) ? [["Depth", `${depthTxt(a)}${a.depthNote ? " " + a.depthNote : ""}${a.dived ? " (a single dive)" : ""}`]] : []), ...a.specs, ...(a.runBy ? [["Run by", a.runBy]] : [])];
-  const tiles = specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+  // One row of three tiles, the same three for every asset: depth, built, in service. The rest go to the data tab.
+  const tile = ([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`;
+  const depthTile = a.depth != null ? [["Depth", `${depthTxt(a)}${a.depthNote ? " " + a.depthNote : ""}`]] : [];
+  const yrs = String(a.years || ""), service = /^\d{4}–$/.test(yrs) ? `since ${yrs.slice(0, 4)}` : yrs;
+  const dup = /^(rated|depth|deepest|deepest sounding|in service|in water|years|owner|operator|run by|built)$/i;
+  const std = ASSETS.includes(a)
+    ? [...depthTile, ...a.specs.filter(([k]) => /^built$/i.test(k)), ...(service ? [["In service", `${service}${O[a.org].short || O[a.org].name ? " · " + (O[a.org].short || O[a.org].name) : ""}`]] : [])]
+    : a.specs.slice(0, 3);
+  const rest = ASSETS.includes(a) ? a.specs.filter(([k]) => !dup.test(k)) : a.specs.slice(3).concat(a.runBy ? [["Run by", a.runBy]] : []);
+  const top = std.concat(rest).slice(0, 3), more = std.concat(rest).slice(3);
+  const tiles = top.map(tile).join("");
+  const about = (a.about || [a.lede]).map((p) => `<p class="cp-lede">${esc(p)}</p>`).join("");
   const g = a.depth == null ? "" : `<div class="cp-gauge"><span class="cpg-bar"><i style="--y:${Math.sqrt(a.depth / 11000) * 100}%"></i></span><span class="cpg-txt"><b>${depthTxt(a)}</b> ${esc(a.depthNote || "")}${a.dived ? " (a single dive)" : ""}${verify(a)}</span></div>`;
   const mine = C.self ? MISSIONS.filter((m) => m.org === a.id || (m.orgs || []).includes(a.id)) : [];
   // Cross-links by id: the missions that list this asset, the ship it rides on, and what it carries.
@@ -98,11 +108,10 @@ function open(id, push = true) {
       <span class="cat-chips">${C.self ? orgChip(a) : `<a class="cat-org cp-orglink" href="organizations.html?id=${a.org}" style="--org:${O[a.org].color}" title="${esc(O[a.org].name)}">${esc(O[a.org].short || O[a.org].name)}</a>`}<span class="cat-status s-${a.status}">${STATUS[a.status]}</span><span class="cat-kind">${esc(a.type)}</span></span>
       <button type="button" class="cp-close" aria-label="Close">×</button>
       <h2>${esc(a.name)}</h2><p class="cp-curio">${esc(a.curio)}${verify(a)}${a.sample ? ' <span class="sample">sample</span>' : ""}</p>
-      <div class="cp-actions"><button type="button" class="cp-share">Copy link</button><span class="cp-url mono">${esc(location.pathname.split("/").pop())}?id=${a.id}</span></div>
     </div>
     <figure class="cp-fig">${pic(a, "cp-img")}<figcaption class="stamp">${c.file ? `${esc(c.author_or_credit || "")} · ${esc(c.licence || "")}` : "No openly licensed photo yet: a drawing stands in"}</figcaption></figure>
     <div class="cp-tabs" role="tablist"><button role="tab" aria-selected="true" data-t="ov">Overview</button>${a.story ? '<button role="tab" aria-selected="false" data-t="story">Story</button>' : ""}${nMs ? `<button role="tab" aria-selected="false" data-t="ms">Missions <span class="cp-n">${nMs}</span></button>` : ""}<button role="tab" aria-selected="false" data-t="pics">Pictures and data</button><button role="tab" aria-selected="false" data-t="src">Sources</button></div>
-    <section data-tab="ov"><p class="cp-lede">${esc(a.lede)}</p><dl class="cp-specs">${tiles}</dl>
+    <section data-tab="ov"><dl class="cp-specs">${tiles}</dl>${about}
       ${fl ? `<h3>${C.self ? "Runs" : "Assets"}</h3><div class="cp-fleet">${fl}</div>` : ""}
       ${host ? `<h3>Aboard</h3><div class="cp-fleet">${chip(host, a.aboardNote || "its support ship")}</div>` : ""}
       ${carried.length ? `<h3>Carries</h3><div class="cp-fleet">${carried.map((x) => chip(x)).join("")}</div>` : ""}
@@ -110,7 +119,7 @@ function open(id, push = true) {
     ${a.story ? `<section data-tab="story" hidden>${a.story.art ? `<figure class="cp-story-art"><img src="${esc(a.story.art[0])}" alt="${esc(a.story.art[1])}" loading="lazy"><figcaption class="stamp">${esc(a.story.art[2])}</figcaption></figure>` : ""}
       <ol class="cp-beats">${a.story.beats.map(([w, t, x]) => `<li><span class="mono">${esc(w)}</span><b>${esc(t)}</b><p>${esc(x)}</p></li>`).join("")}</ol>${a.story.note ? `<p class="stamp">${esc(a.story.note)}</p>` : ""}</section>` : ""}
     ${nMs ? `<section data-tab="ms" hidden><div class="cp-mlist">${ms}</div></section>` : ""}
-    <section data-tab="pics" hidden><p>${c.file ? `Photo: ${esc(c.title || "")}, ${esc(c.author_or_credit || "")}, ${esc(c.licence || "")}. <a href="${esc(c.source_page_url || "#")}">Source</a>` : "No photo whose licence allows reuse was found yet."}</p></section>
+    <section data-tab="pics" hidden>${more.length ? `<h3>All figures</h3><table class="cp-table"><tbody>${std.concat(rest).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>` : ""}<p>${c.file ? `Photo: ${esc(c.title || "")}, ${esc(c.author_or_credit || "")}, ${esc(c.licence || "")}. <a href="${esc(c.source_page_url || "#")}">Source</a>` : "No photo whose licence allows reuse was found yet."}</p></section>
     <section data-tab="src" hidden>${(a.links || []).length ? `<h3>Go to the original</h3><ul class="cp-out">${a.links.map(([l, u, k]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer external" hreflang="en">${esc(l)} ↗</a><span class="stamp">${esc(new URL(u).host)} · ${esc(k)} · en</span></li>`).join("")}</ul>` : ""}<p>${a.v ? "Facts read on the operator's own pages and the NERC platform register; see the research note on research ships." : "Facts as commonly published; each still to check against the operator's page."}</p><p><a href="library.html">Every link we point to</a> · <a href="credits.html">Credits</a> · <a href="sources.html">Spot an error?</a></p></section>`;
   p.hidden = false; $(".cat-scrim").hidden = false; document.body.classList.add("cat-open");
   const ph = p.querySelector(".cp-fig .cp-img");
@@ -120,9 +129,6 @@ function open(id, push = true) {
     ph.addEventListener("click", go); ph.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
   }
   p.querySelector(".cp-close").addEventListener("click", close);
-  p.querySelector(".cp-share").addEventListener("click", (e) => {
-    const u = location.href; navigator.clipboard?.writeText(u).then(() => { e.target.textContent = "Link copied"; }, () => { e.target.textContent = u; });
-  });
   p.querySelectorAll("[data-t]").forEach((b) => b.addEventListener("click", () => {
     p.querySelectorAll("[data-t]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
     p.querySelectorAll("[data-tab]").forEach((s) => { s.hidden = s.dataset.tab !== b.dataset.t; });

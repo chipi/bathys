@@ -970,3 +970,11 @@ body.gal-open { overflow: hidden; }
 .cp-mrow em { font: normal 0.66rem var(--mono-font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .cp-mrow i { font-style: normal; font-size: 0.85rem; color: #cfe3ea; }
 .cp-mrow-plain { grid-template-columns: minmax(0, 1fr); padding-left: 12px; }
+
+/* Catalogue panel: one row of tiles, a longer overview, the full figures in the data tab */
+.cp-specs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cp-lede + .cp-lede { margin-top: -2px; }
+.cp-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.cp-table th { text-align: left; font: 0.66rem var(--mono-font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 8px 12px 8px 0; width: 38%; vertical-align: top; }
+.cp-table td { padding: 8px 0; font-family: var(--mono-font); }
+.cp-table tr + tr { border-top: 1px solid var(--rule); }
