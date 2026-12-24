@@ -24,6 +24,9 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D14 | How do the daily maps come from the routes, given that the fine grid is about 90 MB a day as data? | "Routes answer images": the route returns the day's map as picture tiles at full detail, rendered by the daily job and cached; the value under the cursor comes from a second small call. Refines D8 | TA §contracts/route-table; RFC-002, RFC-011, RFC-014 |
 | D15 | Protected-area outlines | "Drawn into tiles; exception to routes": the browser never receives the shapes; a route gives the name and category of the area under a click. The one exception to D8; closes O13 | TA route 14; RFC-011, RFC-014 |
 | D16 | Are pictures licensed for non-commercial use shown? | "Shown, marked, each recorded": shown with the licence on the credit line, each listed so they can be removed in one pass if Bathys ever takes money | RFC-007; BA-03, BA-06; PRD-007 |
+| D17 | What opens when something on the Globe is pressed? | "Small card, then the Atlas panel": a press opens a small card on the globe (name, one line, one picture); its button opens the same panel the Atlas uses, over the Globe. The Globe's separate side panel goes away. Closes O20 | UXS-004, RFC-010, the mock-up |
+| D18 | Does a guided tour ship with a voice in V1? | In the owner's words: "Skip for v1". My reading, to confirm: no voice in V1; the tour runs on its captions. The other reading is that guided tours themselves wait until after V1 | RFC-008, UXS-006, PRD-003 |
+| D19 | Things the mock-up shows that have no source, and layers whose terms are unread | "Find sources; ship each when it has one": nothing is dropped from the plan; each goes live only when its source is real and its terms are read, and is absent until then, never shown with sample data. Closes O21 and O22 | RFC-014, PRD-001, PRD-002 |
 
 ## Already said by the owner, found when the writers asked
 
@@ -44,9 +47,6 @@ same thing. Grouped by what they hold up; asked in this order.
 
 | # | Question | What waits on it |
 |---|---|---|
-| O20 | What opens when something on the Globe is pressed: the small card, the side panel, or the Atlas panel? The mock-up and RFC-010 give three paths | UXS-004, RFC-010 |
-| O21 | Which Globe layers must show data in V1: every switch the mock-up lists, or only those whose source terms are read? Bleaching, currents, storms and vessel positions are "to verify" | RFC-014, RFC-011, PRD-001, PRD-002 |
-| O22 | Things the mock-up shows that have no source: bottom-water temperature, vessel positions and tracks, the "Expeditions over time" chart; sea ice has unread terms. D11 says drop nothing | RFC-014, routes 7, 15, 16 |
 | O23 | Wreck and vent record layers, and wreck and reef 3D models: in V1? The Globe mock-up has neither; BA-04 says the owner wants models from the start | RFC-010, RFC-011, routes 12 and 13 |
 | O24 | Currents, chlorophyll and the water column: which places, depths and days must V1 show? | RFC-011, RFC-014 |
 | O25 | The time control: only the days V1 has data for, or the record since 1981 loaded before release? | RFC-001, RFC-014 |
@@ -120,7 +120,8 @@ same thing. Grouped by what they hold up; asked in this order.
 
 ## Changelog
 
-- 2026-12-24 · The open list rebuilt from the findings of waves 2 and 3: 37 questions in eight groups.
+- 2026-12-24 · D17 to D19 answered.
+- 2026-12-24 · The open list rebuilt from the findings of waves 2 and 3: 38 questions in eight groups (the commit message said 37).
 - 2026-12-24 · D9 to D16 answered. Open: the named parts of the build (proposed with the build plan) and the heatwave baseline (to research).
 - 2026-12-24 · D5 to D8 answered; one new open point, the protected-area shapes (with D8).
 - 2026-12-24 · Created with the first four answers.
