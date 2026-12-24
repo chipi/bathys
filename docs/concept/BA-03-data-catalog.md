@@ -432,7 +432,7 @@ New or changed protected areas, compared between monthly WDPA releases, to show 
 | **Ingest mode** | Platform job (bounded queries by species, as OceanCanvas does today; by region is new); platform on demand for the long tail |
 | **Cadence** | On demand; records change continuously |
 | **Status** | Live in OceanCanvas |
-| **Redistribution** | Show: conditional, per dataset. CC BY with credit; CC BY-SA shown unmodified; CC BY-NC and CC BY-NC-ND flagged and not shown while Bathys may be commercial. Credit: "Users must cite the original data sources and the OBIS database." |
+| **Redistribution** | Show: conditional, per dataset. CC BY with credit; CC BY-SA shown unmodified; CC BY-NC and CC BY-NC-ND shown, marked on the credit line, and each recorded so they can be removed in one pass if Bathys ever takes money (owner, 2026-12-24, D16). Credit: "Users must cite the original data sources and the OBIS database." |
 | **Object types produced** | Observation (occurrence), Entity (species link) |
 | **Bathys surfaces** | Globe (biodiversity hotspot layer), Atlas (species distribution maps) |
 
@@ -925,7 +925,7 @@ Image handling is unchanged from v0.2; provenance is BA-06. Bathys shows an imag
 | **License** | IFREMER Oceanotheque, read 2026-12-23 (terms, in French): licence is chosen per image under Creative Commons; of 6,100 images, CC-BY 5,038, CC-BY-NC-SA 851, CC-BY-NC-ND 141, CC0 39, CC-BY-NC 26, undefined 5. "Le systeme de licences applique a l'ensemble des Images est par principe le systeme Creative Commons." JAMSTEC data policy, read 2026-12-23: data and samples, including images, are "free of charge for scientific and educational uses in principle"; industrial use is charged. JAMSTEC's J-EDI image terms were not opened. |
 | **Pipeline note** | Licensing status documented per image on the Credits page. Licensing log maintained separately. |
 | **Ingest mode** | Build-time |
-| **Redistribution** | IFREMER: show CC-BY and CC0 images (about 5,077 of 6,100) with the mandatory credit form "Nom / prenom / date / titre de l'Image / Ifremer / Licence"; CC-BY-NC-SA, -NC-ND and -NC images are not shown while Bathys may be commercial; undefined images need a written answer from `image@ifremer.fr` first; the pipeline refuses images with no recorded licence. JAMSTEC: not shown until the image terms are read or JAMSTEC grants permission in writing (OQ-52). Others: to verify per image |
+| **Redistribution** | IFREMER: show CC-BY and CC0 images (about 5,077 of 6,100) with the mandatory credit form "Nom / prenom / date / titre de l'Image / Ifremer / Licence"; CC-BY-NC-SA, -NC-ND and -NC images are shown, marked and recorded for removal in one pass (owner, 2026-12-24, D16; whether a licence that forbids cropping allows our crop is open, O70); undefined images need a written answer from `image@ifremer.fr` first; the pipeline refuses images with no recorded licence. JAMSTEC: not shown until the image terms are read or JAMSTEC grants permission in writing (OQ-52). Others: to verify per image |
 | **Bathys surfaces** | Stories, Atlas, Science |
 
 ### 7.4 3D models and terrain

@@ -89,8 +89,7 @@ entries it has.
 
 ## Open threads
 
-- The drawing of a place's "Here today", timeline and record count on the panel is in progress; the mock-up still
-  holds them only on the separate page for one place, which folds into the panel and the feature article. Where that
+- A place's "Here today", timeline and record count are drawn on the panel for one place. Where the old place
   page's seafloor profile and the animals of the vents go is not decided (open, not in the register).
 - Where the evidence marker sits on an entry is not drawn.
 - Open: whether a heatwave, a float and an institute are places, which the mock-up's places catalogue holds (O50).

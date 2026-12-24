@@ -78,12 +78,23 @@ A picture that has not passed this check is a placeholder and is marked as one.
 
 ### 4. Record how it was made
 
-One record per image, in the image's credit record (RFC-007): the tool, the model, the full prompt, the job id, the
-date, who checked it and against which reference. The record is kept for our own use.
+One record per image, in two places under the same graphic id (D12, "Strip from the served file, keep in the
+runbook"; the shapes are in TA §contracts/curated-files and RFC-007):
 
-What the reader sees (owner, 2026-12-24): a page never says an illustration is generated and never names the tool.
-A caption says "Bathys illustration" and what it was checked against. The Colophon, the page for our own work, lists
-the pictures by section and says there that they are generated with an image model, without naming a product.
+| Where | Served to readers | Holds |
+|---|---|---|
+| `web/mockup/data/graphics.json` | Yes | `file`, `aspect`, `style`, `tool` (the words "image model"), `date`, `prompt` (the full brief), `modifications`, `reference` (file, url, licence), `check`, `checked_by`, and where the drawing needs them `name`, `sci`, `look`, `labels`, `note`, `length_m` |
+| `docs/recipes/house-graphics-records.json` | No | `model`, `job_id` |
+
+The served file names no model, tool product or job. A new drawing gets both records. Whether the served record keeps
+the brief and the checker's line is open (O71). D-numbers and O-numbers are rows of the
+[owner's decisions](../wip/2026-12-24-owner-decisions.md).
+
+What the reader sees (owner, 2026-12-24;
+[ADR-008](../adr/ADR-008-house-illustration-styles.md)): a page never says an illustration is generated and never
+names the tool. A caption says "Bathys illustration" and what it was checked against. "Generated" is said once, on
+the Colophon, the page for our own work: it lists the pictures by section and says there that they are generated with
+an image model, without naming a product.
 
 ### 5. Place it
 
@@ -92,7 +103,8 @@ figure with a caption and its record.
 
 ## Verification
 
-- The record exists and holds the prompt and the job id.
+- `web/mockup/data/graphics.json` has a record with the prompt and no model, product name or job id.
+- `docs/recipes/house-graphics-records.json` has the model and job id under the same graphic id.
 - The reference check is written down, with the reference named.
 - The image has the cream ground and no text in it.
 - The figure reads at phone width.

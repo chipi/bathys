@@ -1,6 +1,6 @@
 # UXS-009 — Sources and credits, Credits, Colophon and Library
 
-> **Status** · Draft v0.1 · 2026-12-24  
+> **Status** · Draft v0.2 · 2026-12-25  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/sources.html`, `credits.html`,
 > `colophon.html`, `library.html`, `prov.js`, `mockup.js`, `base.css`, `flavors.css`, and the records in `data/`)  
 > **IA anchor** · IA §surfaces/data · IA §url-structure · IA §shell-regions · IA §shared-tokens  
@@ -36,15 +36,18 @@ is RFC-014 content.
 Decided, and part of this contract:
 
 - Bathys is not an API hub: no API documentation and no data downloads (owner, 2026-12-23).
-- No error-report link and no form on any of the four (owner, 2026-12-24).
+- No error-report link and no form on any of the four (D9).
 - That pictures are generated is said once, on the Colophon, for the section, without naming a product (ADR-008).
 - Drafted text is disclosed on the Colophon (ADR-002). The first release is in English.
-- A picture licensed for non-commercial use is shown with that licence named on its credit line.
-- One source of any kind is enough for a fact, and a primary source is preferred.
+- A picture licensed for non-commercial use is shown with that licence named on its credit line, and each is recorded
+  (D16).
+- One source of any kind is enough for a fact, and a primary source is preferred (D11).
 
 Not drawn, so not specified: texts, datasets, models and video on Credits; a mark on a source beyond its name; owner's
 photographs and maps as Colophon sections; a list of corrections; a reading room; search or filtering on any of the
-four pages.
+four pages. No picture in the mock-up's records carries a non-commercial licence, so that credit line is not drawn.
+Open: whether the Library is the link audit, a reading room or both, and what Credits lists beyond pictures (O64);
+whether the Colophon prints a brief per drawing (O71).
 
 ## Theme
 
@@ -144,9 +147,9 @@ A row stands in the table only for a source whose terms are read.
 | Region | Rule |
 |---|---|
 | Summary | Everything Bathys makes itself, and how, with links to Credits and the Library. |
-| Sections | Renders, Profiles and charts, Diagrams, Illustrations, Writing, Fonts, Code, in that order, then What we measure. |
+| Sections | Renders, Profiles and charts, Diagrams, Generated illustrations, Writing, Fonts, Code, in that order, then What we measure. |
 | Item | No thumbnail: the name in bold, what it is, how it was made in the stamp style, and "On" with up to eight pages as links, then "and n more pages". |
-| Illustrations | One sentence under the heading says that these pictures are generated with an image model, naming no product. An item gives its name, what it shows, what it was checked against and where it is used. It prints no brief, no tool, no model and no production note, and no item repeats that it is generated. |
+| Illustrations | One sentence under the heading says that these pictures are generated with an image model, naming no product. An item gives its name, what it shows, what it was checked against and where it is used. It names no tool and no model, and no item repeats that it is generated. Whether an item prints its written brief is open (O71). |
 | Writing | Says that text is drafted with a language model and reviewed by the owner, and that facts cite their sources. |
 | What we measure | A heading and one paragraph in `--ink`: page views and a few actions, counted without cookies, without storing anything in the browser and without personal data, on Bathys's own address. It has its contents pill like any section. |
 
@@ -194,7 +197,7 @@ Static appearance per state. No timing and no transitions.
 - [ ] No page offers data to download, API documentation, or an error-report link or form.
 - [ ] Every image on Credits has a title, an author, a licence, what was changed and every page it is used on.
 - [ ] A non-commercial picture shows its licence by name.
-- [ ] The Colophon says once that the illustrations are generated, names no product and prints no brief.
+- [ ] The Colophon says once that the illustrations are generated and names no product.
 - [ ] Every contents pill matches a section and every section, "What we measure" included, has a pill.
 - [ ] Every Library item shows its host and the date it was checked or says that it was not.
 - [ ] No turquoise is used.
@@ -203,6 +206,9 @@ Static appearance per state. No timing and no transitions.
 
 ## Changelog
 
+- v0.2 · 2026-12-25 · Checked against the decisions and the mock-up as it is: D9, D11 and D16 cited; the Colophon's
+  section named as drawn; the printed brief, stated as settled in v0.1, is open (O71), and so is O64. The pages,
+  scripts, records and stylesheets were read as code and not opened in a browser.
 - v0.1 · 2026-12-24 · Written from the mock-up and the owner's decisions. The pages, scripts, records and stylesheets
   were read as code and not opened in a browser. Where a decision differs from the mock-up (the Colophon's
   illustrations, unread sources in the table, "sample" marks), the decision is written here.

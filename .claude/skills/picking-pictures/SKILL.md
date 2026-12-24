@@ -11,13 +11,15 @@ The order that matters:
 
 1. Ask the owner for photographs before any search.
 2. Collect six or more licensed candidates where they exist; a picture whose licence is not read is not a candidate.
+   One licensed for non-commercial use is a candidate: shown, marked on its credit line and recorded.
 3. Score them, one entry at a time, with that entry's name and kind:
    `python3 scripts/score_images.py --subject "<name>" --kind "<kind>" --out scores.json <files>`.
    It needs `BATHYS_VISION_URL` (the owner's local model). Never send pictures to a paid service for scoring.
 4. Read the result: the final score from 1 to 5, the model's sentence, and any limit that applied.
 5. Look at the top three yourself. The hero is the highest final score at 4 or 5 that shows the thing itself.
 6. Gallery: two to five items, the hero included, at most one video, each adding something different.
-7. Nothing at the bar: our own drawing or the kind's drawing, never a weak photo.
+7. Nothing at the bar: a photograph at 3 of the real thing stays (the recipe's rule, not yet confirmed by the
+   owner); at 2 or below, our own drawing or the kind's drawing.
 8. Record score, the model's mark, its sentence, the focal point and your reason in `credits.json`; list the
    rejected ones with reasons.
 

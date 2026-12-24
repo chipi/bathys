@@ -78,7 +78,7 @@ story in V1 has only its telling to do so.
 - The featured story is filed under "Deep dives", which is none of the four collections.
 - Whether the Cousteau collection's archive material has rights that allow showing it.
 - Whether a story turns the Globe and moves its time scrubber as it is read (BA-02 §5); no screen shows it.
-- UXS-006 is the visual contract of the index; RFC-008, the guided tours, waits until after V1.
+- UXS-006 is the visual contract of the index and the written story; RFC-008, the guided tours, waits until after V1.
 
 ## Links
 

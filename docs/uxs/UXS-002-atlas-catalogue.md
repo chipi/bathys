@@ -1,12 +1,13 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.1 · 2026-12-24  
+> **Status** · Draft v0.2 · 2026-12-25  
 > **Visual fidelity** · Verified against prototype (the mock-up: `vessels.html`, `missions.html`,
-> `organizations.html`, `places.html`, `species.html` in `web/mockup/`)  
+> `organizations.html`, `places.html`, `species.html`, with `catalog.js` and `flavors.css` in `web/mockup/`)  
 > **IA anchor** · IA §surfaces/atlas · IA §url-structure · IA §topbar-patterns/global-bar · IA §shared-tokens  
 > **Related PRD** · PRD-004  
 > **Related ADRs** · ADR-002  
-> **Related RFC** · RFC-007 (credits and image variants), RFC-010 (places of interest and tracks)
+> **Related RFC** · RFC-007 (credits and image variants), RFC-010 (places of interest and tracks), RFC-015 (the web
+> application)
 
 ## Why this UXS exists
 
@@ -27,11 +28,18 @@ ship, a mission, an institute, a reef and a whale recognisably the same object.
 ## Scope
 
 In scope · the catalogue page (head, kind tiles, count, grid of cards) and the entry panel (head, picture, tabs and
-their contents), on desktop and phone, for research assets, missions, organizations, places and species.  
-Non-goals · the feature article (UXS-001); the Atlas index page; the Globe's own panel for a place; how an entry is
-researched and its pictures chosen (the catalogue entry and picking pictures recipes).  
-Boundary note · Behaviour rules belong in an RFC, not here. How the panel opens and closes, what a thumbnail does to
-the picture, when a video's player loads and how the address changes are RFC-007 content and the pages' own code.
+their contents, the blocks that arrive at run time), on desktop and phone, for research assets, missions,
+organizations, places and species. The same panel opens over the Globe (D17).  
+Non-goals · the feature article (UXS-001); the Atlas index page (UXS-010); the Globe and its card (UXS-004); the
+Lens's button, marks and note (UXS-003); how an entry is researched and its pictures chosen (the catalogue entry and
+picking pictures recipes).  
+Boundary note · Behaviour rules belong in an RFC, not here. What a thumbnail does to the picture and when a video's
+player loads are RFC-007 content; how the panel opens and closes, how the address changes, when the run-time blocks
+are fetched and when they count as unavailable are RFC-015 content; what a place record holds is RFC-010's. The
+routes are in TA §contracts/route-table.
+
+Not in V1 until it has a real source, so not specified: the "Where it has been" picture the mock-up draws with a
+sample track (D19). Not drawn: a timeline that is loading or unavailable.
 
 ## Theme
 
@@ -96,17 +104,21 @@ counts and every reference line in the mono family, upper case where they are la
 | Count | The number in ink at 1.4rem, the noun in mono capitals beside it. |
 | Grid | Cards at least 260px wide filling the row, 16px apart. |
 | Card | A picture at 16:10, cropped on its recorded focal point; then the name with its years at the right; chips for the operator, where there is one, and the status; a row of figures over a hairline (three for assets, two elsewhere); the curio line. Corner radius 14px, one hairline border. |
-| Stand-in picture | An entry with no picture at the bar shows the blueprint drawing of its kind, with a caption in the panel saying it is a typical one and not the entry itself. Places and species never show one. |
+| Stand-in picture | An entry with no picture at the bar shows the blueprint drawing of its kind, with a caption in the panel saying it is a typical one and not the entry itself. Places and species never show one: a place with no picture shows a line icon on a tint of its colour, captioned "No picture yet". |
 | Panel | Fixed to the right edge, full height, 520px wide or the viewport if narrower, scrolling inside itself, over a scrim. Below 600px it is the whole screen with no left border. |
+| Panel over the Globe | The same panel, at the same place and size, with the same scrim, over the Globe and its bars (UXS-004). |
+| Lens in the panel | With the Science Lens on, what Science explains is marked inside an open panel, before anything on the page behind it (UXS-003). |
 | Panel head | Chips first: the operator, linking to its own entry, then the kind and the status. Then the name, the curio line, and a square close button at the top right. No copy-link button and no "Run by" section. |
 | Panel picture | One picture at 16:10 (16:9 below 560px), radius 12px, with its credit line under it in the reference style. |
-| Tabs | One row, never wrapping: Overview, Story, Missions, Pictures, Data, Sources. Story and Missions exist only when the entry has one; Pictures carries its count. The chosen tab is in the accent with a 2px underline. Below 560px the labels tighten to fit six, each at least 44px high, and the row fades at its right edge if it still overflows. |
-| Overview | One row of exactly three tiles (for an asset: depth, built, in service), then the overview paragraphs, then links to related entries as tinted pills, then a "Read" block when a feature article exists. |
+| Tabs | One row, never wrapping: Overview, Story, Missions, Timeline, Pictures, Data, Sources. Story, Missions and Timeline exist only when the entry has one; Missions and Pictures carry a count. The chosen tab is in the accent with a 2px underline. Below 560px the labels tighten, each at least 44px high, and the row scrolls sideways and fades at its right edge when they do not fit. |
+| Overview | One row of exactly three tiles (for an asset: depth, built, in service), then the overview paragraphs, then "Here today" where the entry has one, then a "Read" block with tinted links when a feature article exists, then the linked assets as photo cards at least 140px wide, under their own heading. |
+| Here today | A heading in the panel's small capitals (mono 0.7rem weight 600 `--muted`), then one ruled box, 10px corners and a hairline border. A row is two columns, 0.8 to 1.2, 12px apart, padding 10px by 12px, a hairline between rows: the label in mono capitals 0.66rem `--muted`, and the value in mono 0.95rem with its stamp, "as of date · source", under it at 0.68rem. The last row counts the records nearby; with none it reads "none yet" and says why. A value whose source's terms are not read has no row (D19). |
 | Story | For an expedition or a dive: one drawing in a story style with its caption, then six to eight dated beats, each a date in mono, a short title and two or three sentences. |
 | Missions | One row per mission, when an entry has any. |
 | Pictures | Thumbnails only: the entry's own, then those of what it links to, then videos marked with a play sign. Five items at most. |
+| Timeline | Dated lines on a 2px rule, each with an amber 10px dot: the date in mono capitals `--muted`, one sentence under it, 2px apart. A stamp at the foot, in the reference style, says where the lines come from. |
 | Data | A table of every figure, label left and value right. |
-| Sources | The pages the facts were read on, as links, then a note on how they were read. |
+| Sources | The pages the facts were read on, as links, then a note on how they were read, then links to the Library and Credits. There is no error-report link (D9). |
 | Reference style | Every credit, caption source and note on sources is one style wherever it sits: mono, 0.72rem, `--muted`, breaking anywhere. |
 
 ## Component states
@@ -119,13 +131,14 @@ Static appearance per state. No timing and no transitions.
 | Hover | A card rises 2px and its border takes `--org`. A tile's picture brightens. Links underline. |
 | Active | The chosen tile has an accent border. The card whose panel is open has a border and a 1px ring in `--org`. The chosen tab is in the accent with its underline. The chosen thumbnail is outlined. |
 | Focus | A 2px outline in the accent, offset 3px, on every tile, card, tab, link and the close button. A focused card also takes the hover appearance. |
-| Disabled | No control is shown disabled: a tile for a kind with no entry, and a Story or Missions tab with nothing behind it, are absent. |
-| Loading | A picture holds its 16:10 box on the card ground until it arrives. A video shows its poster until the reader chooses it. |
-| Empty | A filter cannot be empty, because a tile exists only for a kind with entries. An entry with no pictures keeps its Pictures tab, which reads "No openly licensed picture yet." One with no source links shows only the note on how its facts were read. |
-| Error | A picture that fails leaves its box and its credit line. An address that names no entry shows the catalogue with no panel. |
+| Disabled | No control is shown disabled: a tile for a kind with no entry, and a Story, Missions or Timeline tab with nothing behind it, are absent. |
+| Loading | A picture holds its 16:10 box on the card ground until it arrives. A video shows its poster until the reader chooses it. In "Here today" each row keeps its label and shows, for its value, a bar 14px high and 60% wide with 4px corners in `rgba(255, 255, 255, 0.08)`; the record row is absent until it arrives. Over the Globe the scrim stands alone until the panel is drawn. |
+| Empty | A filter cannot be empty, because a tile exists only for a kind with entries. An entry with no pictures keeps its Pictures tab, which reads "No openly licensed picture yet." One with no source links shows only the note on how its facts were read. An entry with nothing measured at run time has no "Here today" block; a record count with nothing to count reads "none yet". |
+| Error | A picture that fails leaves its box and its credit line. An address that names no entry shows the catalogue with no panel. When the run-time values cannot be had, "Here today" keeps its heading over one box with a dashed hairline, 10px corners, padding 12px, in `--muted` 0.9rem: "Today's values are not available right now. The rest of this entry does not depend on them." The record row is absent. |
 
-A status says what is true today and takes one of four colours. An entry not yet checked against a source is not
-shown in the first release (owner, 2026-12-24); the mock-up's "to verify" mark has no place in the product.
+A status says what is true today and takes one of four colours. Every fact shown has a source: one of any kind is
+enough, nothing in the mock-up is dropped, and a missing source fails the build (D11). The mock-up's "to verify" and
+"sample" marks have no place in the product.
 
 ## Accessibility
 
@@ -141,6 +154,13 @@ shown in the first release (owner, 2026-12-24); the mock-up's "to verify" mark h
 
 - [ ] The page ground is dark to the bottom edge at every width.
 - [ ] A tile exists for every kind that has an entry and for no other; "All" shows four pictures.
+- [ ] "Here today" shows a date and a source under every value, and has its loading and unavailable states.
+- [ ] No row and no dated line reads "sample" or "to verify".
+- [ ] A Timeline tab exists only for an entry with dated lines.
+- [ ] Over the Globe the panel has the place, size and contents it has on its catalogue, and everything it opens can be
+  seen.
+- [ ] With the Lens on, an open panel carries its marks and their note can be read.
+- [ ] No panel carries an error-report link.
 - [ ] No two cards on a page show the same picture.
 - [ ] The panel's first row of figures is exactly three tiles on one row.
 - [ ] The operator appears once in a panel, as the first chip.
@@ -153,6 +173,9 @@ shown in the first release (owner, 2026-12-24); the mock-up's "to verify" mark h
 
 ## Changelog
 
+- v0.2 · 2026-12-25 · Realigned to the redrawn mock-up: "Here today" with its loading and unavailable states; the
+  Timeline tab; the panel over the Globe (D17); the Lens inside an open panel (D5); no error-report link (D9); a source
+  for every fact (D11); unsourced values absent (D19). The pages were read as code and not opened in a browser.
 - v0.1 · 2026-12-24 · Written from the mock-up after the owner's reviews of the card, the panel, its tabs, the
   tiles, the stand-in drawings and the phone layout. Not yet checked in the mock-up: that the open panel holds focus
   and returns it; that no two cards share a picture on the Organizations page, where ten entries still borrow one.

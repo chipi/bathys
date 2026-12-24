@@ -9,7 +9,11 @@ by a wide frame, an organization wearing the photo of something it runs. This re
 "the first one found": collect several, judge each against the same list, pick the hero, fill a small gallery,
 and write down why. It applies to every catalogue entry and to the photographs in a feature article.
 
-Rights come first and are a separate question: a picture that fails the licence check is never a candidate.
+Rights come first and are a separate question: a picture that fails the licence check is never a candidate. A
+picture licensed for non-commercial use is a candidate: it is shown, marked on its credit line and recorded, so that
+all can be removed in one pass if Bathys ever takes money (D16, "Shown, marked, each recorded"). Whether a picture
+whose licence also forbids cropping is shown, and whether non-commercial videos are, is open (O70). D-numbers and
+O-numbers are rows of the [owner's decisions](../wip/2026-12-24-owner-decisions.md).
 
 ## Quick reference
 
@@ -18,10 +22,10 @@ Rights come first and are a separate question: a picture that fails the licence 
 | Ask the owner for photos | first, before any search |
 | Candidates per entry | six or more where they exist, from more than one source |
 | Scale | 1 to 5, each level with a description and examples |
-| Bar for a hero | a final score of 4 or 5 |
+| Bar for a hero | a final score of 4 or 5; a photograph at 3 of the real thing stays (step 5) |
 | Hero | the highest score among pictures that show the thing itself |
 | Gallery | two or three items at least, five at most, the hero included; one may be a video |
-| Nothing reaches the bar | our own drawing of the thing, or the drawing of its kind |
+| Nothing reaches the bar | a photograph at 3 of the real thing stays; at 2 or below, our drawing of the thing or of its kind |
 | Scoring | a local vision model; no paid service |
 | Record | score and reason beside the credit; rejected pictures with the reason |
 
@@ -113,8 +117,8 @@ organization, the hero is its own: its building, its fleet together, its people 
 borrows the hero of one thing it runs, because two cards then look the same.
 
 A drawing, an engraving or a render scores 3 at most, below the bar on purpose. It is the hero only when the
-thing no longer exists, was never photographed under a free licence, or is not built yet; the caption says
-which, and the record says no photograph reached the bar.
+thing no longer exists, was never photographed under a free licence or is not built yet, or when every photograph
+found is at 2 or below (step 5); the caption says which, and the record says no photograph reached the bar.
 
 ### 4. Fill the gallery
 
@@ -132,6 +136,9 @@ drawing of the thing, made by the [house graphics](house-graphics.md) recipe and
 references, or the stand-in drawing of its kind. A weak photograph is not better than a good drawing. The entry
 keeps a note of what was looked for, so the search is not repeated blind.
 
+The rule that a photograph at 3 stays is this recipe's own, not a decision of the owner's: it awaits the owner's
+confirmation ([ADR-007](../adr/ADR-007-how-a-picture-is-chosen.md)).
+
 ### 6. Record the choice
 
 In `web/mockup/img/assets/credits.json`, beside the credit of each picture in use: `score` (the final score),
@@ -140,11 +147,17 @@ In `web/mockup/img/assets/credits.json`, beside the credit of each picture in us
 record: the page address, the score and the reason. A picture the owner flags as bad goes there too, with the
 owner's reason, and stays out.
 
+A picture licensed for non-commercial use keeps that licence in `licence`, which the page prints on the credit line,
+and its record is the list the removal pass reads (D16). The build's fields for it are `licence_id` and
+`non_commercial` (TA §contracts/curated-files); the mock-up's records do not carry them yet.
+
 The focal point sets the crop: the page positions the picture so that point stays in view at 16:9, 4:3 and 1:1.
 
 ## Verification
 
-- Every entry's hero has a final score of 4 or 5, or is a drawing with a caption that says why.
+- Every entry's hero has a final score of 4 or 5, or is a photograph at 3 of the real thing on an entry listed for
+  the owner's photographs, or is a drawing with a caption that says why.
+- Every picture licensed for non-commercial use shows that licence on its credit line.
 - No two cards in one catalogue show the same hero.
 - Every gallery has at most five items and at most one video.
 - Open the entry at 1440 and 390 pixels wide: the subject is inside the frame in the hero, the card and the

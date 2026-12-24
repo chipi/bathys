@@ -480,7 +480,7 @@ whitespace. Stories, people, habitat collections.
 or image, minimal text. 101 cards, zone cards, habitat openings.
 
 **Depth indicator:** Vertical bar + marker + monospaced label.
-Consistent across the Lab, species pages, globe side panel.
+Consistent across the Lab, species pages and the Atlas panel.
 
 **Citation lines:** Caption-size, below every chart, illustration,
 data point, and image. DOI links. Not optional, not hidden.
@@ -544,7 +544,7 @@ written by a person and recorded with the story (BA-06 §3.10).
 
 **Reuse kit (owner, 2026-12-23):** Under every chart on Stories, Pulse and Sources and credits: the chart image as PNG and SVG, a suggested caption, alt text, a citation, a link to the chart's page and a copy-ready credit line naming Bathys and every source. It offers no data: no CSV and no data files. The source link takes the reader to the provider's own download. No form, no sign-in, no email. The image counts as display, not redistribution, only when it shows derived, aggregated values and the source's terms allow display with credit (BA-06 §4.1); otherwise the chart is not published.
 
-**Report an error:** A quiet "Spot an error?" link at the end of every
+**Report an error (not in V1; owner, 2026-12-24, D9):** A quiet "Spot an error?" link at the end of every
 method block, story and Atlas page. It opens a short form (what is
 wrong, optional source, optional contact) that files a correction
 candidate against the record's id through a small rate-limited POST
@@ -580,8 +580,8 @@ Globe and content scale cleanly. Lab panels stack vertically.
 Cards 2-column. Side-by-side layouts begin to appear.
 
 **Desktop (1200px+) — full enhancement**
-Three-panel Lab simulator with free-draw canvas. Globe side panel
-opens alongside globe. Card grids at 3+ columns.
+Three-panel Lab simulator with free-draw canvas (after V1, D4). On the
+Globe a small card opens the Atlas panel (D17). Card grids at 3+ columns.
 
 All CSS written mobile-first: base styles target mobile, `min-width`
 breakpoints layer in enhancements. No `max-width` queries for layout.

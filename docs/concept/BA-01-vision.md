@@ -65,7 +65,7 @@ Bathys has four audiences, each real and each distinct:
 
 **The curious non-specialist.** Someone who watched a Blue Planet episode and wanted to go deeper. Someone who dives recreationally and wants to understand what they are seeing. Someone who came across coral bleaching or deep-sea mining and wanted the full picture. Bathys meets them at the globe and takes them as far as they want to go.
 
-**The diver.** Recreational, technical, freediver. The Lab gives them a decompression simulator built on real published algorithms — Bühlmann ZHL-16, VPM-B, RGBM — that explains the physics of what is happening in their tissues on every dive. The world's top 100 dive sites, mapped, with galleries and species lists. The physics of light, pressure, sound, and gas at depth explained with the specificity a diver needs. This is not a dive planning tool — it is the science behind the dive, made beautiful.
+**The diver.** Recreational, technical, freediver. After V1 (owner, 2026-12-24, D4), the Lab gives them a decompression simulator built on real published algorithms — Bühlmann ZHL-16, VPM-B, RGBM — that explains the physics of what is happening in their tissues on every dive. The world's top 100 dive sites, mapped, with galleries and species lists. The physics of light, pressure, sound, and gas at depth explained with the specificity a diver needs. This is not a dive planning tool — it is the science behind the dive, made beautiful.
 
 **The student and researcher.** Someone doing marine biology or oceanography who wants a reference that is both scientifically rigorous and genuinely navigable. Every claim cited, every dataset sourced, every algorithm traceable to primary literature. The Credits and Library pages are a serious academic resource, not an afterthought.
 
@@ -99,7 +99,7 @@ The typography is clean and editorial. The illustrations are custom, not stock. 
 
 ## What success looks like
 
-A technical diver runs the decompression simulator and recognises the Bühlmann compartment curves from their own dive computer.
+After V1, a technical diver runs the decompression simulator and recognises the Bühlmann compartment curves from their own dive computer.
 
 A marine biology student uses the species pages in the Atlas as a reference and finds the citations accurate and the OBIS data current.
 

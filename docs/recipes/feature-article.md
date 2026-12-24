@@ -36,7 +36,10 @@ section of `mkdocs.yml`. Ask for the same fields every time:
 - Two or three quotations, word for word from a page that was opened.
 - Corrections to the brief. The premise is often partly wrong; say what is right.
 
-Mark every fact: read (the page was opened), snippet (a search result only), single (one source). A fact measured on
+One source of any kind is enough for a fact, a primary source preferred, and an article with a fact that has no
+source is not finished (D11; D-numbers are rows of the
+[owner's decisions](../wip/2026-12-24-owner-decisions.md)). Mark every fact: read (the page was opened), snippet (a
+search result only), single (one source). A fact measured on
 another population or place is labelled as such. A 2,000-word article needs a deep note; the first six needed a
 second research pass.
 
@@ -52,7 +55,7 @@ One record per subject in `web/mockup/places-data.js`. The same id is the key in
   photo: ["img/places/<key>.jpg", "what it shows", "author · licence"],
   curio: "one curious sentence.", curioNote: "single",   // curioNote only when one source
   facts: [["Label", "value"], …],       // six, for the margin
-  size: [18, "verify", "Humpback whale"],        // length in metres; "verify" when not from a read source
+  size: [18, "verify", "Humpback whale"],        // length in metres; "verify" until it has a source
   months: { 1: "where they are in January", … }, // only months with a published record
   labels: ["Place 0", "Place 1", …],    // one per route point, in the order of the map's points
   pts: [[7, 8, 9], [6, 7], …],          // for each point, the months the subject is there
@@ -76,7 +79,8 @@ A subject that does not migrate is not called a migration. The Southern Resident
 
 Ask the owner first: "Do you have good photos of this subject?" The owner's own photographs come before any other
 picture, and the article waits for the answer. Where the owner has none, fill with house graphics (the house graphics
-recipe), and only then with openly licensed photos.
+recipe), and only then with openly licensed photos. A photo licensed for non-commercial use is shown, marked on its
+credit line and recorded (D16).
 
 For a photo that is not the owner's, choose it by [Picking pictures](picking-pictures.md): several candidates, each
 scored from 1 to 5, the opening photo at 4 or 5. Read the author and the licence from the source's own record, not from a search
@@ -148,6 +152,8 @@ what the text says it shows. The article is not finished until every mark other 
 source or by a cut. The review is kept with the research note.
 
 ### 7. Wire it in
+
+In the product the article's address is `/atlas/{kind}/{id}/story` (D3); the mock-up's is `migration.html?id=<id>`.
 
 - `web/mockup/atlas.html`: a card in the Journeys row, and the Migrations count.
 - `web/mockup/mockup.js`: a line in the search index.

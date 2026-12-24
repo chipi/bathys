@@ -56,9 +56,7 @@ Negative:
 
 - What the hero is when nothing reaches 4. The recipe keeps a photograph at
   3 of the real thing as the hero, and at 2 or below our drawing replaces it.
-  This is a reading of the recipe, to be confirmed by the owner, not a
-  decision; the recipe's own verification list allows only a 4, a 5 or a
-  drawing.
+  This is the recipe's rule, to be confirmed by the owner, not a decision.
 - Whether a picture whose licence also forbids cropping is shown (open: O70).
 - Whether two items are a minimum for a gallery. The recipe aims at two and
   lets an entry with one good picture have one.

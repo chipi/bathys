@@ -1,6 +1,6 @@
 # UXS-008 — Lab
 
-> **Status** · Draft v0.1 · 2026-12-24  
+> **Status** · Draft v0.2 · 2026-12-25  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/lab.html`, `mockup.js`, `base.css`,
 > `flavors.css`)  
 > **IA anchor** · IA §surfaces/lab · IA §url-structure · IA §shell-regions · IA §shared-tokens  
@@ -32,7 +32,8 @@ the first release; how any figure is computed.
 Boundary note · Behaviour rules belong in an RFC, not here. The formulas, the constants, their sources, the ranges and
 steps of the sliders and their tests are RFC-018 content.
 
-The first release of the Lab is what the mock-up shows (owner, 2026-12-24). It is never a dive-planning tool.
+The first release of the Lab is what the mock-up shows (D4). It is never a dive-planning tool. On a phone it is reached
+through "More" (D10, UXS-003). Open: whether two sliders keep a place of their own in the bar (O61).
 
 Not drawn, so not specified: how a card names the source of its figures; a way from the Lab back to Science.
 
@@ -140,5 +141,7 @@ Static appearance per state. No timing and no transitions.
 
 ## Changelog
 
+- v0.2 · 2026-12-25 · Checked against the decisions and the mock-up as it is: D4 and D10 cited, O61 named. The visual
+  contract is unchanged. The page, scripts and stylesheets were read as code and not opened in a browser.
 - v0.1 · 2026-12-24 · Written from the mock-up. The page, scripts and stylesheets were read as code and not opened in
   a browser.

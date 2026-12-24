@@ -11,7 +11,7 @@ any catalogue built on it: research assets, missions, organizations, places, spe
 
 | Catalogue | Page | Data | Kinds |
 |---|---|---|---|
-| Research assets | `web/mockup/vessels.html` | `assets-data.js` (`ASSETS`) | ship, hov, rov, auv, habitat |
+| Research assets | `web/mockup/vessels.html` | `assets-data.js` (`ASSETS`) | ship, hov, rov, auv, habitat, tow |
 | Missions | `web/mockup/missions.html` | `missions-data.js` (`MISSIONS`) | exp, cruise, prog |
 | Organizations | `web/mockup/organizations.html` | `orgs-data.js` (`ORG_ITEMS`) | igo, gov, inst, found, net, co |
 | Places | `web/mockup/places.html` | `atlas-places-data.js` (`PLACE_ITEMS`), built from `places-data.js` | the kinds of `PLACE_KINDS`, plus ridge and sea |
@@ -37,12 +37,17 @@ entry.
 Take entries from the lists already chosen; the catalogue grows when the real build needs it, not before. An entry
 is the most prominent of its kind first (the curated-not-bulk rule in the build backlog).
 
+Every fact in an entry has a source. One source of any kind is enough, a primary source preferred (D11, "One of any
+kind. Primary preferred. Don't drop anything we added to mockup"). An entry with a fact that has no source is not
+finished: the product's build fails on it (TA §constraints/every-fact-has-a-source). D-numbers and O-numbers are rows
+of the [owner's decisions](../wip/2026-12-24-owner-decisions.md).
+
 ### 2. Write the record
 
 ```js
 { id: "kebab-case-id", name: "…", kind: "<a kind of this catalogue>", type: "what a reader would call it",
   org: "<a key of ORGS>", status: "active",      // active, retired, historic, running, complete, commissioning, unverified
-  years: "1964–", v: true,                        // v: every fact was read on a named source; false shows "to verify"
+  years: "1964–", v: true,                        // v: every fact was read on a named source; false shows "to verify", unfinished
   curio: "one curious sentence.", lede: "two sentences on what it is.",
   specs: [["Label", "value"], …],                 // three to six; the first two show on the card
   links: [["Label", "https://…", "operator"]],    // the operator's own pages; they feed the Library
@@ -91,17 +96,50 @@ is the most prominent of its kind first (the curated-not-bulk rule in the build 
   good stories and differ from each other in era, ocean, machine and purpose. More are added when the first ones work.
 - Links between entries are by id: a mission lists its assets, and an organization's panel finds every asset and
   mission that names it. Nothing is listed twice.
-- A fact not read on a source is left out or the record carries `v: false`. An invented stand-in carries
-  `sample: true`.
+- A new fact with no source read is not written. A fact already in the mock-up is not dropped: it is given a source,
+  and until then the record carries `v: false`. An invented stand-in carries `sample: true`. An entry that carries
+  either mark is not finished (D11).
+- The panel has no "Spot an error?" link; V1 has no error report (D9).
+
+#### Blocks filled from data
+
+The panel has three blocks whose content a route answers at run time in the product (TA §contracts/route-table,
+routes 7 to 9). The mock-up sets them by hand, on one place only, at the end of `web/mockup/atlas-places-data.js`,
+and `web/mockup/catalog.js` draws them:
+
+| Field | Shape | Where the panel shows it |
+|---|---|---|
+| `today` | rows of `[label, value, stamp, mark]`; `mark` is optional, and `"sample"` prints a sample mark | "Here today" in Overview |
+| `records` | one `[label, value, stamp]` | the last row of "Here today", so it needs `today` |
+| `timeline` | rows of `[year, text, mark]`; `mark` is optional | the Timeline tab |
+
+A new entry writes none of them. A row whose source is not read is absent, and nothing with sample data ships (D19).
+Add `?state=loading` or `?state=down` to the entry's address to see the block waiting and unavailable.
+
+#### An entry that opens over the Globe
+
+A press on a highlight opens a card, and its button opens the entry's own panel over the Globe; there is no separate
+side panel (D17). The panel is the entry's catalogue page shown in a frame, so the entry needs nothing of its own for
+it. The highlight needs, in `web/mockup/heroes.js` and its data:
+
+- a catalogue entry to point at (a place, a research asset or an organization);
+- a record in `HEROES`: `name`, `kind`, `color`, `facts` (the first is the card's one line), `more`, `deeper`;
+- a line in `ENTRY`: the entry's address (`places.html?id=<id>`, `vessels.html?id=<id>` or
+  `organizations.html?id=<id>`) and the card's picture;
+- a pin position in `web/mockup/data/heroes-views.json`.
+
+An event has a page and no panel (D6), so its `ENTRY` line is `[null, null]` and the card's button opens the page.
 
 ### 3. The pictures
 
 Follow [Picking pictures](picking-pictures.md): ask the owner first, collect several candidates, score each with
 the local vision model, pick the hero from those at 4 or 5, on its scale of 1 to 5, that show the thing itself, and fill a gallery of
-two to five items, one of which may be a video. Each picture in use has a record in
+two to five items, one of which may be a video. A picture licensed for non-commercial use is shown, marked on its
+credit line and recorded (D16). Each picture in use has a record in
 `web/mockup/img/assets/credits.json` keyed by the entry's id (`file`, `title`, `author_or_credit`, `licence`,
-`source_page_url`, and the score fields that recipe names). An entry with no picture at the bar shows our own
-drawing of the thing or the drawing of its kind. An organization does not borrow the hero of something it runs.
+`source_page_url`, and the score fields that recipe names). With nothing at the bar, a photograph at 3 of the real
+thing stays; at 2 or below, the entry shows our own drawing of the thing or the drawing of its kind (that recipe's
+rule, not yet confirmed by the owner). An organization does not borrow the hero of something it runs.
 
 ### 4. Look at it
 

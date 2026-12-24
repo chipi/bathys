@@ -120,8 +120,8 @@ articles.
 Every entry has a page of its own, shown as that panel (D3); there is no
 separate full page for a place. The mock-up still holds a full page for
 Lucky Strike, which folds into the panel and the feature article. A
-place's "Here today", timeline and record count belong to its panel; the
-panel's drawing of them is not in the mock-up yet. The mock-up also has a
+place's "Here today", timeline and record count belong to its panel, and
+the mock-up draws them there for that one place. The mock-up also has a
 page for one event and one on four research ships.
 
 ### science
