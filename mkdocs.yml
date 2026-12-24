@@ -49,6 +49,7 @@ nav:
   - Prototypes: prototypes.md
   - Work in progress:
       - wip/index.md
+      - "Path to the build": wip/2026-12-24-path-to-build.md
       - "Build backlog": wip/2026-12-24-build-backlog.md
       - "Mockup completion plan": wip/2026-12-24-mockup-completion-plan.md
       - "Next phase plan": wip/2026-12-23-next-phase-plan.md
