@@ -12,11 +12,11 @@
 <div data-site-header></div>
 <main class="globe-app" data-reg="1">
   <div class="caustics" aria-hidden="true" data-only="openwater"></div>
-  <div class="g-stage" role="application" aria-label="Globe. Plus and minus zoom, Escape closes the panel.">
+  <div class="g-stage" role="application" aria-label="Globe. Plus and minus zoom, Escape closes the card.">
     <div class="graticule" aria-hidden="true" data-only="notebook"></div>
     <div class="g-wrap">
       <img src="img/globe-real.png" alt="The globe centred on the Atlantic, showing seafloor depth" width="1477" height="1477">
-      <button class="g-pin k-place is-on" type="button" style="left:55%;top:38.7%" aria-pressed="true" aria-controls="g-panel"><span>Lucky Strike</span></button>
+      <button class="g-pin k-place" type="button" style="left:55%;top:38.7%" aria-pressed="false" data-hero="lucky"><span>Lucky Strike</span></button>
       <button class="g-pin k-vessel" type="button" aria-pressed="false" style="left:50%;top:29%"><span>JOIDES Resolution <span class="sample">sample</span></span></button>
       <button class="g-pin k-exp" type="button" aria-pressed="false" style="left:33.9%;top:46.8%"><span>Heatwave, day 14</span></button>
       <svg class="g-track" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 29 C 51.5 33, 53.5 36, 55 38.7"/></svg>
@@ -87,19 +87,6 @@
     </div>
   </section>
 
-  <aside class="g-panel" id="g-panel" aria-labelledby="feat-h">
-    <button class="g-close" type="button" aria-label="Close the panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <h2 id="feat-h">Lucky Strike</h2>
-    <p class="meta label">Place · hydrothermal vent field</p>
-    <p>Black smokers on a volcano inside the rift valley of the Mid-Atlantic Ridge, south-west of the Azores. Mussels, shrimp and microbes here live on the chemistry of the vents, not on sunlight.</p>
-    <dl class="facts">
-      <div><dt>Position</dt><dd class="mono">37°17′ N 32°16′ W</dd></div>
-      <div><dt>Depth</dt><dd class="mono">≈ 1,700 m <button class="ev" type="button" aria-label="Evidence for the depth" data-claim="The vent field lies at about 1,700 m." data-obs="GEBCO 2026 grid · cell 37.29N 32.27W · measured" data-src="GEBCO Compilation Group (2026), GEBCO 2026 Grid"></button></dd></div>
-      <div><dt>Found</dt><dd class="mono">1992</dd></div>
-      <div><dt>Anomaly today</dt><dd class="mono">+0.4 °C <span class="sample">sample</span><span class="stamp">as of 22 Dec 2026 · OISST v2.1</span></dd></div>
-    </dl>
-    <p><a class="btn primary" href="place.html">Open the Atlas page</a></p>
-  </aside>
 
   <p class="g-hint" hidden>Choose a point on the globe to open it.</p>
   <div class="g-time">
@@ -115,6 +102,5 @@
   </div>
 </main>
 <script src="heroes.js"></script>
-<script src="tour.js"></script>
 </body>
 </html>

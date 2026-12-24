@@ -455,19 +455,23 @@ function scienceLens() {
   document.body.append(panel);
   let notes = [], cur = 0;
   const scan = () => {
-    document.querySelectorAll(".lens-mark").forEach((x) => { x.classList.remove("lens-mark", "is-cur"); x.removeAttribute("data-lens-n"); });
+    unmark();
     notes = [];
     if (here === "science.html") return;
-    const root = document.querySelector("main") || document.body;
-    const cands = [...root.querySelectorAll("h1,h2,h3,h4,th,dt,label,summary,button,b,i,span,a,li")].filter((x) => !x.children.length && x.offsetParent && x.textContent.trim().length > 2 && x.textContent.trim().length < 64);
+    // The page, and an entry's panel when one is open.
+    const roots = [document.querySelector(".cat-panel:not([hidden])"), document.querySelector("main") || document.body].filter(Boolean);
+    const cands = roots.flatMap((root) => [...root.querySelectorAll("h1,h2,h3,h4,th,dt,label,summary,button,b,i,span,a,li")]).filter((x) => !x.children.length && x.offsetParent && !x.closest(".lens-panel") && x.textContent.trim().length > 2 && x.textContent.trim().length < 64);
     for (const [re, gid, ch, chName] of LENS) {
       const hit = cands.find((x) => re.test(x.textContent) && !x.classList.contains("lens-mark"));
       const g = GLOSSARY.find((y) => y.id === gid);
       if (!hit || !g) continue;
-      hit.classList.add("lens-mark"); hit.dataset.lensN = String(notes.length + 1);
-      notes.push({ hit, g, ch, chName });
+      // The mark is an outline; the number beside it is its own control, so a marked link or button still does its job.
+      const badge = el("span", { class: "lens-badge", role: "button", tabindex: "0", "aria-label": `Science note ${notes.length + 1}: ${g.t}`, text: String(notes.length + 1) });
+      hit.classList.add("lens-mark"); hit.append(badge);
+      notes.push({ hit, g, ch, chName, badge });
     }
   };
+  const unmark = () => { document.querySelectorAll(".lens-badge").forEach((b) => b.remove()); document.querySelectorAll(".lens-mark").forEach((x) => x.classList.remove("lens-mark", "is-cur")); };
   const show = () => {
     panel.hidden = !lensOn; document.documentElement.dataset.lens = lensOn ? "on" : "off"; btn.setAttribute("aria-pressed", String(lensOn));
     if (!lensOn) return;
@@ -490,10 +494,14 @@ function scienceLens() {
     const u = new URL(location.href); if (on) u.searchParams.set("lens", "on"); else u.searchParams.delete("lens"); history.replaceState(null, "", u);
     document.querySelectorAll("a[href]").forEach((a) => { const h = a.getAttribute("href"); if (/^[a-z-]+\.html\?f=/.test(h)) a.setAttribute("href", on ? (h.includes("lens=on") ? h : h.replace(/(\?f=[a-z]+)/, "$1&lens=on")) : h.replace("&lens=on", "")); });
     if (on) scan(); show();
-    if (!on) document.querySelectorAll(".lens-mark").forEach((x) => x.classList.remove("lens-mark", "is-cur"));
+    if (!on) unmark();
   };
   btn.addEventListener("click", () => toggle(!lensOn));
-  document.addEventListener("click", (e) => { const mk = e.target.closest(".lens-mark"); if (!mk || !lensOn) return; const k = notes.findIndex((x) => x.hit === mk); if (k < 0) return; e.preventDefault(); e.stopPropagation(); cur = k; show(); }, true);
+  const pick = (e) => { const b = e.target.closest && e.target.closest(".lens-badge"); if (!b || !lensOn) return; if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return; const k = notes.findIndex((x) => x.badge === b); if (k < 0) return; e.preventDefault(); e.stopPropagation(); cur = k; show(); };
+  document.addEventListener("click", pick, true); document.addEventListener("keydown", pick, true);
+  // An entry's panel opens and closes after load; look again when it does.
+  const cp = document.querySelector(".cat-panel");
+  if (cp) new MutationObserver((ms) => { if (lensOn && ms.some((x) => ![...x.addedNodes, ...x.removedNodes].some((n) => n.classList && n.classList.contains("lens-badge")) || x.type === "attributes")) { clearTimeout(cp._t); cp._t = setTimeout(() => { scan(); show(); }, 120); } }).observe(cp, { attributes: true, attributeFilter: ["hidden"], childList: true });
   // Catalogue cards and panels are drawn after load; look again once they are there.
   if (lensOn) { scan(); show(); setTimeout(() => { scan(); show(); }, 700); } else document.documentElement.dataset.lens = "off";
 }

@@ -1047,8 +1047,9 @@ html[data-f="lumen"] { background: #050b14; }
 .lens-btn[aria-pressed="true"] { color: #1a1206; background: var(--accent); border-color: var(--accent); }
 .lens-btn + .search { margin-left: 0; }
 @media (max-width: 899px) { .lens-hint { display: none; } .lens-btn { border: 0; padding: 0 4px; } .lens-btn[aria-pressed="true"] { border-radius: 50%; } }
-html[data-lens="on"] .lens-mark { outline: 1px dashed var(--accent); outline-offset: 3px; border-radius: 3px; cursor: help; position: relative; }
-html[data-lens="on"] .lens-mark::after { content: attr(data-lens-n); display: inline-grid; place-items: center; min-width: 16px; height: 16px; margin-left: 6px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: #1a1206; font: 700 10px/1 var(--mono-font); letter-spacing: 0; text-transform: none; vertical-align: 2px; }
+html[data-lens="on"] .lens-mark { outline: 1px dashed var(--accent); outline-offset: 3px; border-radius: 3px; }
+.lens-badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-left: 6px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: #1a1206; font: 700 10px/1 var(--mono-font); letter-spacing: 0; text-transform: none; vertical-align: 2px; cursor: help; position: relative; }
+.lens-badge::before { content: ""; position: absolute; inset: -13px; }
 html[data-lens="on"] .lens-mark.is-cur { outline-style: solid; outline-width: 2px; }
 .lens-panel { position: fixed; right: 20px; bottom: 20px; z-index: 140; width: min(360px, calc(100vw - 32px)); display: grid; gap: 8px; padding: 16px 18px 14px; background: #0c1826; border: 1px solid var(--accent); border-radius: 14px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55); color: var(--ink); }
 .lens-panel[hidden] { display: none; }
@@ -1074,3 +1075,22 @@ html[data-lens="on"] .lens-mark.is-cur { outline-style: solid; outline-width: 2p
 .more-sheet a span { font-size: 0.82rem; color: var(--muted); }
 .more-sheet a[aria-current] b { color: var(--accent); }
 @media (min-width: 900px) { .more-sheet { display: none; } }
+
+/* The Globe's card (D17): one picture, the kind, the name, one line, one button. */
+.hl-card { padding: 0 0 16px; overflow: hidden; }
+.hl-card > :not(.hl-pic):not(.hl-x) { margin-left: 18px; margin-right: 18px; }
+.hl-card .hl-pic { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.hl-card .hl-kind { margin-top: 14px; }
+.hl-card:not(:has(.hl-pic)) .hl-kind { margin-top: 18px; }
+.hl-card .hl-x { position: absolute; top: 8px; right: 8px; z-index: 1; background: rgba(5, 11, 20, 0.7); }
+.hl-line { margin: 0; color: #d7e3ea; font-size: 0.95rem; }
+.hl-acts { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
+.hl-deeper { background: none; border: 0; padding: 0; color: var(--muted); font: inherit; font-size: 0.85rem; text-decoration: underline; cursor: pointer; }
+/* The Atlas panel over the Globe: the entry's own panel, in the same place and size as on its catalogue. */
+.g-atlas { position: fixed; inset: 0; z-index: 1000; }
+.g-atlas-scrim { position: absolute; inset: 0; background: rgba(2, 6, 12, 0.55); }
+.g-atlas iframe { visibility: hidden; position: absolute; top: 0; right: 0; bottom: 0; width: min(520px, 100vw); height: 100%; border: 0; border-left: 1px solid var(--rule); box-shadow: -20px 0 50px rgba(0, 0, 0, 0.5); background: #071322; }
+@media (max-width: 599px) { .g-atlas iframe { width: 100vw; border-left: 0; } }
+html.embed body > :not(.cat-panel) { display: none !important; }
+html.embed .cat-panel { width: 100vw; border-left: 0; box-shadow: none; }
+.g-atlas.is-ready iframe { visibility: visible; }

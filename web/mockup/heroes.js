@@ -13,6 +13,15 @@
     argo: { name: "Argo float 3902586", kind: "An instrument at work", color: "#7ee08a", facts: ["Surfaced 21 December 2026, off the Azores", "Its profile matches the model within 0.6 °C"], now: "Three real profiles of December. Tier 2.", more: ["vessels.html?id=argo-float", "The float's card"], deeper: "Vessels and instruments" },
     whoi: { name: "WHOI, Cape Cod", kind: "An organization ashore", color: "#f2b84b", facts: ["Runs Alvin, Jason, Sentry and RV Atlantis", "Woods Hole, Massachusetts"], now: "Its fleet in the catalogue. Tier 1 (a place on land).", more: ["organizations.html", "Organizations"], deeper: "Organizations" },
   };
+  // Each highlight is an Atlas entry (D17): the card shows its picture and one line, and its button opens the entry's
+  // own panel over the Globe. An event has a page of its own, not a panel (D6).
+  const ENTRY = {
+    thistlegorm: ["places.html?id=thistlegorm", "img/site/wrecks/13.jpg"], ribbon: ["places.html?id=ribbon", "img/uc/hero-ribbon.png"],
+    cocos: ["places.html?id=cocos", "img/p03.jpg"], corridor: ["places.html?id=galapagos-hammerheads", "img/places/hammer.jpg"],
+    lucky: ["places.html?id=lucky", "img/uc/lucky-strike.png"], challenger: ["places.html?id=challenger", "img/uc/challenger-deep.png"],
+    gibraltar: ["places.html?id=gibraltar", "img/uc/section-gibraltar-salinity.png"], heatwave: [null, null],
+    argo: ["vessels.html?id=argo-float", "img/assets/argo-float.jpg"], whoi: ["organizations.html?id=whoi", null],
+  };
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   let V = null, view = "atlantic", on = true;
   const wrap = document.querySelector(".g-wrap"), img = wrap.querySelector("img"), orig = { src: img.src, alt: img.alt };
@@ -51,18 +60,33 @@
   }
   addEventListener("resize", () => on && declutter());
 
+  // The entry's own panel, over the Globe: the catalogue page in a frame that shows only its panel.
+  function openAtlas(entry) {
+    closeAtlas();
+    const wrap = document.createElement("div"); wrap.className = "g-atlas";
+    wrap.innerHTML = `<div class="g-atlas-scrim"></div><iframe title="Atlas entry" src="${esc(entry)}&embed=1&f=lumen"></iframe>`;
+    document.body.append(wrap); document.body.classList.add("cat-open");
+    wrap.querySelector(".g-atlas-scrim").addEventListener("click", closeAtlas);
+  }
+  function closeAtlas() { document.querySelector(".g-atlas")?.remove(); document.body.classList.remove("cat-open"); card.querySelector(".hl-open")?.focus(); }
+  // The frame stays unseen until the entry's panel is drawn in it, so the catalogue page never flashes.
+  addEventListener("message", (e) => { if (e.data === "atlas-close") closeAtlas(); if (e.data === "atlas-ready") document.querySelector(".g-atlas")?.classList.add("is-ready"); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.querySelector(".g-atlas")) closeAtlas(); });
+  document.addEventListener("click", (e) => { const p = e.target.closest(".g-pin[data-hero]"); if (p) openHero(p.dataset.hero); });
+
   function openHero(id, push = true) {
-    const old = document.getElementById("g-panel"); if (old) old.hidden = true;
     const h = HEROES[id]; if (!h) return;
+    const [entry, pic] = ENTRY[id] || [];
     card.innerHTML = `<button type="button" class="hl-x" aria-label="Close">×</button>
-      <p class="hl-kind" style="--c:${h.color}"><i></i>${esc(h.kind)}${h.sample ? ' <span class="sample">sample</span>' : ""}</p>
-      <h3>${esc(h.name)}</h3><ul>${h.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
-      <p class="hl-now stamp">${esc(h.now)}</p>
-      <div class="hl-acts"><a class="btn" href="${esc(h.more[0])}">${esc(h.more[1])}</a><button type="button" class="btn hl-deeper">Go deeper: ${esc(h.deeper)}</button></div>
-      <p class="hl-deep-note stamp" hidden>In the real Globe this turns on the whole ${esc(h.deeper)} layer and flies there.</p>`;
+      ${pic ? `<img class="hl-pic" src="${esc(pic)}" alt="" loading="lazy">` : ""}
+      <p class="hl-kind" style="--c:${h.color}"><i></i>${esc(h.kind)}</p>
+      <h3>${esc(h.name)}</h3><p class="hl-line">${esc(h.facts[0])}</p>
+      <div class="hl-acts">${entry ? `<button type="button" class="btn primary hl-open">Open in the Atlas</button>` : `<a class="btn primary" href="event.html">Open the event</a>`}<button type="button" class="hl-deeper">Show all: ${esc(h.deeper)}</button></div>
+      <p class="hl-deep-note stamp" hidden>In the real Globe this turns on the whole ${esc(h.deeper)} layer.</p>`;
     card.hidden = false;
     card.querySelector(".hl-x").addEventListener("click", closeHero);
     card.querySelector(".hl-deeper").addEventListener("click", () => { card.querySelector(".hl-deep-note").hidden = false; });
+    card.querySelector(".hl-open")?.addEventListener("click", () => openAtlas(entry));
     layer.querySelectorAll(".hl-pin").forEach((p) => p.setAttribute("aria-pressed", String(p.dataset.hero === id)));
     if (push) { const u = new URL(location.href); u.searchParams.set("hero", id); history.replaceState(null, "", u); }
     card.querySelector(".hl-x").focus();

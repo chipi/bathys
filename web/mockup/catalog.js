@@ -170,6 +170,7 @@ function open(id, push = true) {
   }));
   document.querySelectorAll(".cat-card").forEach((x) => x.classList.toggle("is-sel", x.dataset.id === id));
   if (push) { const u = new URL(location.href); u.searchParams.set("id", id); history.replaceState(null, "", u); }
+  if (EMBED) parent.postMessage("atlas-ready", "*");
   p.querySelector(".cp-close").focus();
 }
 function galleryItems() {
@@ -184,7 +185,10 @@ function openGallery(id, n) {
   window.Gallery.open(list, k, { onClose: () => $(".cat-panel .cp-close")?.focus() });
 }
 
+const EMBED = new URLSearchParams(location.search).get("embed") === "1";
+if (EMBED) { document.documentElement.classList.add("embed"); const b = document.createElement("base"); b.target = "_top"; document.head.append(b); }
 function close() {
+  if (EMBED) { parent.postMessage("atlas-close", "*"); return; }
   $(".cat-panel").hidden = true; $(".cat-scrim").hidden = true; document.body.classList.remove("cat-open");
   const u = new URL(location.href); u.searchParams.delete("id"); history.replaceState(null, "", u);
   document.querySelectorAll(".cat-card.is-sel").forEach((x) => { x.classList.remove("is-sel"); x.focus(); });
