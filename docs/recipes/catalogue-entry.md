@@ -36,8 +36,11 @@ is the most prominent of its kind first (the curated-not-bulk rule in the build 
   specs: [["Label", "value"], …],                 // three to six; the first two show on the card
   links: [["Label", "https://…", "operator"]],    // the operator's own pages; they feed the Library
   // research assets only
-  depth: 6500, depthNote: "rated", missions: ["…"],
+  depth: 6500, depthNote: "rated",              // shown as a spec tile unless a spec already gives it
+  aboard: "<id of the ship it rides on>",       // the ship's panel lists it under "Carries" by itself
+  missions: ["a mission with no entry yet"],
   // missions only
+  story: { beats: [["when", "Four-word title", "One or two sentences."], …], art: ["img/…", "what it shows", "credit"] },
   assets: ["<asset id>", …], runBy: "wording when ORGS' name is not enough", orgs: ["<second org>"],
   // any entry with no photo of its own
   pic: "<asset id whose photo stands in>", sample: true }
@@ -45,6 +48,10 @@ is the most prominent of its kind first (the curated-not-bulk rule in the build 
 
 - `org` must be a key of `ORGS` in `assets-data.js`; add the organization there with a colour if it is new. An
   organization's own entry uses its `ORGS` key as both `id` and `org`.
+- The panel has no "Run by" section: the operator is the first chip in its head and links to the organization.
+  Missions have their own tab, one row per mission, when an entry has any.
+- An expedition or a dive carries a story: six to ten dated beats and one drawing in the story style (house
+  graphics recipe). A programme does not.
 - Links between entries are by id: a mission lists its assets, and an organization's panel finds every asset and
   mission that names it. Nothing is listed twice.
 - A fact not read on a source is left out or the record carries `v: false`. An invented stand-in carries
