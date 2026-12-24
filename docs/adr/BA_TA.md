@@ -282,7 +282,7 @@ marked as such.
 | RFC-003 | Observation uncertainty: storing and showing error fields | Not started | ADR (pending) | The first slice that stores uncertainty (provisional) | OQ-40 |
 | RFC-004 | Content model: kinds, relation vocabulary, the species long tail, and where verification status and correction history live | Not started | ADRs (pending) | The content-model stream, after slice 1 (provisional) | OQ-14, OQ-43, OQ-46, OQ-50 |
 | RFC-006 | MCP: explain, not export. Tools and access for the `ocean` extension | Not started | ADRs (pending) | The last slice, after the platform's MCP move (not yet planned) | OQ-16, OQ-17 |
-| RFC-007 | Provenance manifests, the licence allowlist, and the Credits and Colophon pages | Draft v0.2 | ADRs (pending) | The first slice that ships an Atlas page with a reused image (provisional) | none (from the owner, 2026-12-24) |
+| RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.3 | ADRs (pending) | The first slice that ships an Atlas page with a reused image (provisional) | none (from the owner, 2026-12-24) |
 | RFC-008 | Guided tours: narrated episodes that drive the interface | Draft v0.2 | ADRs (pending) | The first slice that ships a narrated episode (provisional) | none (from the owner, 2026-12-24) |
 | RFC-009 | Usage analytics: cookieless, on our own origin, with a typed event list | Draft v0.1 | ADR (pending) | The first slice deployed to a public address (provisional) | none (from the owner, 2026-12-24) |
 | RFC-010 | Places of interest on the Globe: pins, tiers, cards and the way down | Draft v0.2 | ADRs (pending) | The first slice that puts Atlas places on the Globe (provisional) | none (from the owner, 2026-12-24) |
