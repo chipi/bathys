@@ -132,20 +132,20 @@ on with the parts that do not depend on it.
 
 ## 5. Choices for the owner
 
-Filled in during the run.
+Filled in during the run. All thirteen were decided by the owner on 2026-12-24.
 
 | # | Choice | Options | State |
 |---|---|---|---|
-| C1 | Vis coast: smooth lone near-shore shoals as well as fix D | D only (applied); D plus smoothing single-cell shoals shallower than 40 m, which cuts the coast speckle further (6.87 against 7.56) but also smooths real rocks | Open; D only is applied |
-| C2 | Red Sea in detail | The northern box (Sinai, Hurghada, the Gulf of Aqaba), rendered; the whole sea, about ten times the Sentinel-2 tiles | Open; the northern box is rendered |
-| C3 | Colour of the real globe in the pages | Your G filter, kept on the real render (applied; its sea turns a vivid blue, because G was tuned on the greyer stand-in); the real render as drawn, which reads most like a clear day from space; G's colour without its dimming | Open; G is applied |
-| C4 | Fix D at every level | D from level 10 only (applied; level 9 keeps the spots, so they pop away when zooming in); D at all levels and in the GEBCO regions too | Open |
-| C5 | The Atlas kinds and their names | The draft's three (research assets, missions, organizations); BA-02's five (vessels, habitats, fleets, expeditions, institutions), whose names the glossary already fixes | Open; the draft uses the three |
-| C6 | A fleet (Argo's floats, an institute's ships) | A row among assets (drafted); an organization; its own kind, as BA-02 has it | Open |
-| C7 | A programme (Argo, GO-SHIP, ocean drilling) | A mission (drafted); an organization | Open |
-| C8 | The UN Ocean Decade | A programme among missions (drafted); a coordinating organization; a frame whose endorsed actions are missions | Open |
-| C9 | Habitats, and what counts as an asset | Habitats among assets (drafted) or a place kind (BA-02); whether satellites, drifters, tagged animals and cabled observatories are assets | Open |
-| C10 | A single crewed dive (Trieste, 1960) | A mission of its own (drafted); an event within an expedition | Open |
-| C11 | Home on a phone (critique F2) | The ocean today first, as the owner chose on 2026-12-23 (kept); the headline and search first, as the critique asks | Open; the owner's choice stands |
-| C12 | Going below the surface (F6) | The flat seabed render with an honest caption (now); a depth-banded water column with the seabed at its base until the water is drawn | Open |
-| C13 | The working pages (critique question 1) | Tables, as now; views to look into (the depth-ordered Atlas, layers on the globe) | Open |
+| C1 | Vis coast: smooth lone near-shore shoals as well as fix D | D only (applied); D plus smoothing single-cell shoals shallower than 40 m, which cuts the coast speckle further (6.87 against 7.56) but also smooths real rocks | Decided (owner, 2026-12-24): D only, no smoothing; the island fixes of 24 December reduced the Vis dimples further |
+| C2 | Red Sea in detail | The northern box (Sinai, Hurghada, the Gulf of Aqaba), rendered; the whole sea, about ten times the Sentinel-2 tiles | Decided (owner, 2026-12-24): the northern box |
+| C3 | Colour of the real globe in the pages | Your G filter, kept on the real render (applied; its sea turns a vivid blue, because G was tuned on the greyer stand-in); the real render as drawn, which reads most like a clear day from space; G's colour without its dimming | Decided (owner, 2026-12-24): the real render as drawn, without G |
+| C4 | Fix D at every level | D from level 10 only (applied; level 9 keeps the spots, so they pop away when zooming in); D at all levels and in the GEBCO regions too | Decided (owner, 2026-12-24): D at all levels |
+| C5 | The Atlas kinds and their names | The draft's three (research assets, missions, organizations); BA-02's five (vessels, habitats, fleets, expeditions, institutions), whose names the glossary already fixes | Decided (owner, 2026-12-24): the three (research assets, missions, organizations); BA-00 and BA-02 follow |
+| C6 | A fleet (Argo's floats, an institute's ships) | A row among assets (drafted); an organization; its own kind, as BA-02 has it | Decided (owner, 2026-12-24): not a kind; a list on its organization's page |
+| C7 | A programme (Argo, GO-SHIP, ocean drilling) | A mission (drafted); an organization | Decided (owner, 2026-12-24): a mission, with child missions |
+| C8 | The UN Ocean Decade | A programme among missions (drafted); a coordinating organization; a frame whose endorsed actions are missions | Decided (owner, 2026-12-24): a programme, so a mission, whose endorsed actions are child missions |
+| C9 | Habitats, and what counts as an asset | Habitats among assets (drafted) or a place kind (BA-02); whether satellites, drifters, tagged animals and cabled observatories are assets | Decided (owner, 2026-12-24): an underwater habitat is an asset, a stationary one carrying instruments, like a ship that stays put. Assets carry instruments: ships, submersibles, robots, floats, satellites, observatories, habitats. Tagged animals are observations, not assets |
+| C10 | A single crewed dive (Trieste, 1960) | A mission of its own (drafted); an event within an expedition | Decided (owner, 2026-12-24): a mission of its own when it is notable in itself; otherwise an event within its mission |
+| C11 | Home on a phone (critique F2) | The ocean today first, as the owner chose on 2026-12-23 (kept); the headline and search first, as the critique asks | Decided (owner, 2026-12-24): the ocean today first; search is in the header on every page |
+| C12 | Going below the surface (F6) | The flat seabed render with an honest caption (now); a depth-banded water column with the seabed at its base until the water is drawn | Decided (owner, 2026-12-24): the water column drawn from real model data (temperature by depth) |
+| C13 | The working pages (critique question 1) | Tables, as now; views to look into (the depth-ordered Atlas, layers on the globe) | Decided (owner, 2026-12-24): both; the table by default, one view per page to switch to |
