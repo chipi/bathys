@@ -48,6 +48,7 @@ nav:
   - Research:
       - research/README.md
       - "Atlas catalogue registries": research/2026-12-24-atlas-catalogue-registries.md
+      - "Research ships": research/2026-12-24-research-ships.md
       - "CesiumJS best practices": research/2026-12-23-cesium-best-practices.md
       - "Rights check": research/2026-12-23-rights-check.md
       - "RFC-141 review": research/2026-12-23-rfc-141-review.md
