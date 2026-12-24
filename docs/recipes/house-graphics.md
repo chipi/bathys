@@ -1,0 +1,90 @@
+# House graphics
+
+## Why this exists
+
+Bathys draws its own illustrations: the animals, the scale figures, later the cutaways. They are made with an image
+model (Higgsfield) from a written brief, in a small set of fixed styles, so that a page made next year matches a page
+made today. An illustration of an animal is a claim about that animal, so each one is checked before it is used.
+
+## Quick reference
+
+| Style | Use | Status |
+|---|---|---|
+| Flat silhouette | Small figures that show size: the "to scale" row | Chosen (owner, 2026-12-24) |
+| Ink and wash | Large explanatory plates | One of two candidates |
+| Gouache | Large explanatory plates | One of two candidates |
+| Engraving | Not used | Set aside (owner, 2026-12-24) |
+
+All styles share one ground: flat cream paper `#f4efe4`, no text, no labels, no border, no shadow, no water. Labels
+and scale are added by the page, never by the model.
+
+## Steps
+
+### 1. Write the brief
+
+One subject per image. A brief has four parts, in this order:
+
+1. **Subject and view.** Common name, scientific name, "single adult", the view ("exact side profile, swimming
+   left"), "whole animal in frame with clear margin".
+2. **Style.** One of the style sentences below, unchanged.
+3. **Anatomy.** The features that tell this species from its neighbours, read from a field guide or a species page:
+   fin shapes and positions, proportions, markings.
+4. **Ground.** The shared ground sentence.
+
+Style sentences:
+
+- **Flat silhouette:** "Elegant flat silhouette. One solid dark slate colour (#2b3440) with only two or three subtle
+  tonal shapes, crisp clean vector-like edges, like the scale silhouettes in a science magazine infographic."
+- **Ink and wash:** "Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey for the body
+  and a soft pale teal for highlights, in the manner of a modern editorial natural-history plate."
+- **Gouache:** "Scientific field-guide illustration. Delicate gouache and watercolour over pencil, muted natural
+  colours."
+
+Ground sentence: "Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no
+water."
+
+### 2. Quote, then generate
+
+Ask for the cost of the whole batch before submitting it. The first runs cost under one credit an image at 16:9.
+Submit independent subjects as one batch and keep each job's id.
+
+### 3. Check against a reference
+
+Put the result beside a photograph or a field-guide plate of the species and check, feature by feature, what the
+brief's anatomy part lists. Reject and regenerate on any miss. From the first runs:
+
+- A sardine came back with a shark's dorsal fin. Rejected.
+- A hammerhead in exact side profile hides the hammer and reads as any shark. A silhouette of it needs a
+  three-quarter or top view.
+- Both plate styles drew the hammerhead with fins near the tail that still need counting against a reference.
+- Whale flukes are often turned to face the viewer. In a true profile the fluke is a thin line; decide per figure
+  whether the turned fluke is acceptable and say so in the record.
+
+A picture that has not passed this check is a placeholder and is marked as one.
+
+### 4. Record how it was made
+
+One record per image, in the image's credit record (RFC-007): the tool, the model, the full prompt, the job id, the
+date, who checked it and against which reference. The Credits page lists it under generated illustrations; the page
+that shows it says "Illustration generated for Bathys".
+
+### 5. Place it
+
+The page scales a silhouette to its length on the ruler and adds the name and the number. A plate sits in a wide
+figure with a caption and its record.
+
+## Verification
+
+- The record exists and holds the prompt and the job id.
+- The reference check is written down, with the reference named.
+- The image has the cream ground and no text in it.
+- The figure reads at phone width.
+
+## Troubleshooting
+
+- **"Daily generation limit" on submission.** The account's plan sets a daily cap that is separate from credits.
+  Wait for the reset or change the plan; do not resubmit in a loop. Jobs accepted before the refusal still run.
+- **The ground is not flat cream.** Say the hex value and "plain flat"; a paper texture creeps in otherwise. A
+  texture that remains is removed when the image is cut out.
+- **The model adds a label or a signature.** Regenerate. Do not paint it out.
+- **Two images of one set differ in colour.** Use the style sentence unchanged, with the hex value in it.

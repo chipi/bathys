@@ -1,0 +1,19 @@
+---
+name: house-graphics
+description: Make a Bathys illustration (an animal plate, a scale silhouette, a cutaway) in the house style with Higgsfield, check it against a reference and record how it was made. Use when asked to "make a graphic", "draw the whale", "generate the silhouettes", "redo the sketch in our style", or to change the house style.
+---
+
+# house-graphics
+
+Follow `docs/recipes/house-graphics.md`; it holds the style sentences, the ground sentence and the record to keep.
+
+In short:
+
+1. Write the brief in four parts: subject and view, the style sentence unchanged, the anatomy that tells the species
+   apart, the ground sentence.
+2. Quote the batch's cost and tell the owner before generating. Generation spends the owner's credits.
+3. Check each result against a named photograph or field-guide plate, feature by feature. A miss is regenerated,
+   not retouched. An unchecked image is a placeholder and is marked as one.
+4. Record the tool, model, full prompt, job id, date and the reference used, in the image's credit record.
+
+A refusal such as a daily limit is reported with its exact text; it is not retried in a loop.

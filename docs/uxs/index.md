@@ -15,10 +15,12 @@ verified against a prototype.
 To add a UXS, copy the template to `docs/uxs/UXS-NNN-slug.md`, add a row
 below and update the surface map in BA_IA. A UXS drafted before the
 clickable mock-up exists says so in its Visual fidelity field and is
-realigned when the mock-up arrives. The mock-up does not exist yet, so
-no UXS is drafted.
+realigned when the mock-up arrives.
 
 ## UXS documents
 
-None yet. One per surface is expected once the mock-up exists; the
-surfaces are listed in the [surface map](BA_IA.md#surface-map).
+| UXS | Surface | Visual fidelity |
+|---|---|---|
+| [UXS-001](UXS-001-atlas-feature-article.md) | atlas: the feature article | Verified against prototype |
+
+The other surfaces have no UXS yet; they are listed in the [surface map](BA_IA.md#surface-map).
