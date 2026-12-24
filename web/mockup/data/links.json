@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T18:22:36+00:00",
+ "generated_at": "2026-12-24T18:32:22+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -615,6 +615,74 @@
    "status": 200
   },
   {
+   "url": "https://mg.co.za/the-green-guardian/2026-08-19-sardine-deaths-high-levels-of-pilchard-herpesvirus-found-in-south-african-fish/",
+   "label": "Mail & Guardian, 19 August 2026: the die-off",
+   "host": "mg.co.za",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://mg.co.za/the-green-guardian/2026-09-11-sardine-fishery-faces-possible-restrictions-as-phv-mortality-spreads/",
+   "label": "Mail & Guardian, 11 September 2026: the die-off spreads",
+   "host": "mg.co.za",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://mg.co.za/the-green-guardian/2026-11-04-sardine-fishing-in-south-africa-on-hold-after-mass-mortality-linked-to-virus/",
+   "label": "Mail & Guardian, 4 November 2026: fishing on hold",
+   "host": "mg.co.za",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://mpaforum.org.za/wp-content/uploads/2016/08/DwesaC-Abundance-and-Distrib-of-Avian-and-marine-mammel-predators-ODonoghue-et-al-2010.pdf",
+   "label": "O'Donoghue et al. 2010, predators of the run in 2005",
+   "host": "mpaforum.org.za",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://news.griffith.edu.au/?p=84982",
    "label": "Griffith University, 2025: feast and fast",
    "host": "news.griffith.edu.au",
@@ -669,6 +737,193 @@
    "url": "https://newsroom.wcs.org/News-Releases/articleType/ArticleView/articleId/26032/",
    "label": "WCS: the Appendix I listing, March 2026",
    "host": "newsroom.wcs.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://nisc.com/products/abstracts/14976/x",
+   "label": "Aerial surveys 1988–2005 (abstract)",
+   "host": "nisc.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://nisc.com/products/abstracts/14977/x",
+   "label": "Sharks Board sightings 1997–2007 (abstract)",
+   "host": "nisc.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://nisc.com/products/abstracts/14978/x",
+   "label": "van der Lingen et al. 2010, biology of run fish (abstract)",
+   "host": "nisc.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://nisc.com/products/abstracts/14979/x",
+   "label": "Connell 2010, 21 years of eggs at Park Rynie (abstract)",
+   "host": "nisc.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://nisc.com/products/abstracts/14980/x",
+   "label": "Coetzee et al. 2010, the 2005 acoustic survey (abstract)",
+   "host": "nisc.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://nisc.com/products/abstracts/14982/x",
+   "label": "Dudley and Cliff 2010, sharks and the nets (abstract)",
+   "host": "nisc.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://nisc.com/products/abstracts/14983/x",
+   "label": "Dicken 2010, boat tourism (abstract)",
+   "host": "nisc.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://nisc.com/products/abstracts/14984/x",
+   "label": "Hutchings et al. 2010, nitrogen (abstract)",
+   "host": "nisc.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://nisc.com/products/abstracts/14985/x",
+   "label": "Shore angling in run months (abstract)",
+   "host": "nisc.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://nisc.com/products/abstracts/14986/x",
+   "label": "Myeza et al. 2010, the south coast community (abstract)",
+   "host": "nisc.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://nisc.com/products/abstracts/14987/x",
+   "label": "Roberts et al. 2010, currents and eddies (abstract)",
+   "host": "nisc.com",
    "source": "other",
    "kind": "unclassified",
    "tier": "core",
@@ -870,6 +1125,23 @@
    "status": 200
   },
   {
+   "url": "https://www.bbc.com/future/article/20240520-how-south-africas-sardine-run-is-changing",
+   "label": "BBC Future, May 2024",
+   "host": "www.bbc.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://www.cetaces.org/wp-content/uploads/2009/07/Gannier04_Megaptere.pdf",
    "label": "Gannier 2004, Aquatic Mammals: the survey of French Polynesia",
    "host": "www.cetaces.org",
@@ -887,9 +1159,43 @@
    "status": 200
   },
   {
+   "url": "https://www.citizen.co.za/zululand-observer/news-headlines/local-news/2026/06/22/kzn-sardine-run-in-limbo-amid-warmer-water-conditions/",
+   "label": "Zululand Observer, 22 June 2026",
+   "host": "www.citizen.co.za",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://www.cms.int/sites/default/files/document/2025-11/cms_cop15_doc.30.2.14_listing-proposal-scalloped-hammerhead-shark_e.docx",
    "label": "Ecuador's proposal to the Convention on Migratory Species, 2025",
    "host": "www.cms.int",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://www.coastkzn.co.za/wp-content/uploads/2024/12/KZNSOCR_Section_8.6_1.pdf",
+   "label": "Fennessy 2022, commercial fishing, State of the Coast KwaZulu-Natal",
+   "host": "www.coastkzn.co.za",
    "source": "other",
    "kind": "unclassified",
    "tier": "core",
@@ -1006,6 +1312,23 @@
    "status": 200
   },
   {
+   "url": "https://www.gov.za/news/media-statements/forestry-fisheries-and-environment-reports-sardine-deaths-12-nov-2026",
+   "label": "Department of Forestry, Fisheries and the Environment, 12 November 2026",
+   "host": "www.gov.za",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://www.hawaii.edu/news/2024/12/17/humpback-whale-mother-calf/",
    "label": "University of Hawaii, 2024: mothers and calves",
    "host": "www.hawaii.edu",
@@ -1091,6 +1414,23 @@
    "status": 200
   },
   {
+   "url": "https://www.sabcnews.com/sabcnews/2026-sardine-run-kicks-off-on-kzn-south-coast/",
+   "label": "SABC News: the 2026 run begins",
+   "host": "www.sabcnews.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://www.sanbi.org/animal-of-the-week/south-african-sardine/",
    "label": "SANBI: South African sardine",
    "host": "www.sanbi.org",
@@ -1140,6 +1480,23 @@
    ],
    "last_checked": "2026-12-24",
    "status": 200
+  },
+  {
+   "url": "https://www.vliz.be/imisdocs/publications/ocrd/368250.pdf",
+   "label": "Teske et al. 2021, Science Advances",
+   "host": "www.vliz.be",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
   },
   {
    "url": "https://www.whaleresearch.com/orca-population",

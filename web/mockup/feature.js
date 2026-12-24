@@ -148,7 +148,7 @@
         ${shark(shelf - 30, 160, 0.9)}${shark(shelf - 70, 150, 0.7, true)}
       </g>`;
       return `<svg class="sk" viewBox="0 0 800 400" role="img" aria-label="Sketch: two cross-sections of the coast. On most of the coast a wide shelf holds a band of cool water where the sardines travel, with the warm Agulhas Current offshore. At Waterfall Bluff the shelf is narrow and the current comes close.">
-        ${panel(10, 230, "Most of the coast: a wide shelf")}${panel(420, 110, "Waterfall Bluff: the gateway")}
+        ${panel(10, 230, "Where the shelf is wider")}${panel(420, 110, "Waterfall Bluff: the gateway")}
         <text x="56" y="222">cool coastal band,</text><text x="56" y="242">below about 21 °C</text>
         <text x="335" y="50" text-anchor="middle">Agulhas Current,</text><text x="335" y="68" text-anchor="middle">warm, flowing south-west</text>
         <text x="20" y="378">sardines, gannets diving, sharks and dolphins following</text>
