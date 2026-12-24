@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T15:10:10+00:00",
+ "generated_at": "2026-12-24T15:23:36+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -119,14 +119,6 @@
      "title": "Home"
     },
     {
-     "page": "missions.html",
-     "title": "Missions"
-    },
-    {
-     "page": "organizations.html",
-     "title": "Organizations"
-    },
-    {
      "page": "place.html",
      "title": "Lucky Strike"
     },
@@ -141,14 +133,6 @@
     {
      "page": "atlas.html",
      "title": "Atlas"
-    },
-    {
-     "page": "missions.html",
-     "title": "Missions"
-    },
-    {
-     "page": "organizations.html",
-     "title": "Organizations"
     },
     {
      "page": "science.html",

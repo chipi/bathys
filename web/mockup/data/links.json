@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T15:10:10+00:00",
+ "generated_at": "2026-12-24T15:23:36+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -176,6 +176,23 @@
    "url": "https://oceanexplorer.noaa.gov/photogrammetry/muskallunge/",
    "label": "NOAA Ocean Exploration: USS Muskallunge model",
    "host": "oceanexplorer.noaa.gov",
+   "source": "noaa",
+   "kind": "agency",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://swfsc-publications.fisheries.noaa.gov/publications/CR/2009/2009Cla.pdf",
+   "label": "Clapham et al. 2009, Marine Fisheries Review: Soviet catches",
+   "host": "swfsc-publications.fisheries.noaa.gov",
    "source": "noaa",
    "kind": "agency",
    "tier": "core",
@@ -581,6 +598,40 @@
    "status": 200
   },
   {
+   "url": "https://news.griffith.edu.au/?p=84982",
+   "label": "Griffith University, 2025: feast and fast",
+   "host": "news.griffith.edu.au",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://news.uq.edu.au/2011-04-15-humpback-whales-spread-songs-across-pacific",
+   "label": "University of Queensland, 2011: songs spread across the Pacific",
+   "host": "news.uq.edu.au",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
    "url": "https://obis.org/",
    "label": "OBIS",
    "host": "obis.org",
@@ -600,23 +651,6 @@
   {
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3873083/",
    "label": "Hearn et al. 2010, Marine Biology",
-   "host": "pmc.ncbi.nlm.nih.gov",
-   "source": "other",
-   "kind": "unclassified",
-   "tier": "core",
-   "language": "en",
-   "pages": [
-    {
-     "page": "migration.html",
-     "title": "Atlas feature articles"
-    }
-   ],
-   "last_checked": "2026-12-24",
-   "status": 200
-  },
-  {
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4680621/",
-   "label": "Garrigue et al. 2015, Royal Society Open Science",
    "host": "pmc.ncbi.nlm.nih.gov",
    "source": "other",
    "kind": "unclassified",
@@ -666,6 +700,23 @@
    "status": 200
   },
   {
+   "url": "https://research-repository.st-andrews.ac.uk/bitstream/10023/6222/1/Garland_et_al._2013_Southern_Ocean_humpback_song.pdf",
+   "label": "Garland et al. 2013: song in the Southern Ocean",
+   "host": "research-repository.st-andrews.ac.uk",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
    "url": "https://sentinels.copernicus.eu/",
    "label": "Copernicus Sentinel-2",
    "host": "sentinels.copernicus.eu",
@@ -700,9 +751,60 @@
    "status": 200
   },
   {
+   "url": "https://www.antarctica.gov.au/about-antarctica/animals/whales/humpback-whale/",
+   "label": "Australian Antarctic Program: humpback whale",
+   "host": "www.antarctica.gov.au",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.cetaces.org/wp-content/uploads/2009/07/Gannier04_Megaptere.pdf",
+   "label": "Gannier 2004, Aquatic Mammals: the survey of French Polynesia",
+   "host": "www.cetaces.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
    "url": "https://www.darwinfoundation.org/en/news/blog/cold-currents-big-predators-the-seasonal-pulse-of-predatory-fish-and-sharks-in-the-northern-galapagos-islands-of-darwin-and-wolf/",
    "label": "Charles Darwin Foundation: cold currents, big predators",
    "host": "www.darwinfoundation.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.frontiersin.org/articles/10.3389/fmars.2022.1036860/full",
+   "label": "Bierlich et al. 2022, Frontiers in Marine Science: body condition",
+   "host": "www.frontiersin.org",
    "source": "other",
    "kind": "unclassified",
    "tier": "core",
@@ -768,9 +870,77 @@
    "status": 200
   },
   {
-   "url": "https://www.marinemammalhabitat.org/factsheets/society-archipelago/",
-   "label": "IMMA factsheet: Society Archipelago",
-   "host": "www.marinemammalhabitat.org",
+   "url": "https://www.hawaii.edu/news/2024/12/17/humpback-whale-mother-calf/",
+   "label": "University of Hawaii, 2024: mothers and calves",
+   "host": "www.hawaii.edu",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.marinemammals.gov.au/site/assets/files/1071/constantine-et-al_-2014-marine-biology-antarctic-feeding-ground.pdf",
+   "label": "Constantine et al. 2014, Marine Biology",
+   "host": "www.marinemammals.gov.au",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.marinemammals.gov.au/site/assets/files/1071/hauser-et-al-2010-satellite-movements-cook-islands-humpbacks.pdf",
+   "label": "Hauser et al. 2010: Cook Islands satellite tracks",
+   "host": "www.marinemammals.gov.au",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.marinemammals.gov.au/site/assets/files/1071/horton-2011-biol-letters-humpback-migrations.pdf",
+   "label": "Horton et al. 2011, Biology Letters: straight-line migration",
+   "host": "www.marinemammals.gov.au",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.nationalgeographic.com/environment/article/humpback-whales-face-a-major-setback-from-climate-change",
+   "label": "National Geographic, 2022: breeding grounds and warming",
+   "host": "www.nationalgeographic.com",
    "source": "other",
    "kind": "unclassified",
    "tier": "core",
@@ -805,6 +975,23 @@
    "url": "https://www.seaturtlestatus.org/articles/2008/1/29/pacific-leatherback-sets-long-distance-record",
    "label": "State of the World's Sea Turtles: long-distance record",
    "host": "www.seaturtlestatus.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.service-public.pf/diren/wp-content/uploads/sites/17/2025/05/MMM_2025.pdf",
+   "label": "Direction de l'environnement, 2025: rules for approaching whales",
+   "host": "www.service-public.pf",
    "source": "other",
    "kind": "unclassified",
    "tier": "core",
@@ -881,10 +1068,6 @@
     {
      "page": "vessels.html?id=atlantis",
      "title": "Research assets: atlantis"
-    },
-    {
-     "page": "vessels.html?id=alvin",
-     "title": "Research assets: alvin"
     },
     {
      "page": "vessels.html?id=jason",
