@@ -21,8 +21,9 @@ NLAT, NLON = 72000, 75840
 RES = 15 / 14400            # degrees per cell (1/16 arc-minute)
 LON0, LAT1 = -36.0, 90.0    # outer edges of the first column and first (northern) row
 CH = 2400                   # cells per chunk side (2.5 degrees, a multiple of 16)
-# (west, east, south, north) boxes: Mediterranean, North Sea + Channel + Celtic Sea, Iberia + Biscay, Azores and the ridge to the west
-BOXES = [(-6.0, 36.5, 30.0, 46.5), (-12.0, 10.0, 48.0, 62.0), (-20.0, -5.5, 34.0, 48.0), (-32.0, -20.0, 36.0, 40.5)]
+# (west, east, south, north) boxes: Mediterranean, North Sea + Channel + Celtic Sea, Iberia + Biscay, Azores and the ridge to the west,
+# and the northern Red Sea (Sinai, the Gulf of Aqaba, Hurghada to the Brothers; the DTM has values there, checked 2026-12-24)
+BOXES = [(-6.0, 36.5, 30.0, 46.5), (-12.0, 10.0, 48.0, 62.0), (-20.0, -5.5, 34.0, 48.0), (-32.0, -20.0, 36.0, 40.5), (32.5, 36.2, 26.0, 30.0)]
 
 
 def chunks():
