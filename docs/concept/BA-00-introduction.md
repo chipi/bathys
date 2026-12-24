@@ -43,7 +43,7 @@ later real models of chosen places), and telling stories. Underneath, a platform
 keeps every number tied to its source.
 
 **In scope.** Measured ocean data; ocean objects (species, places,
-expeditions, vessels, habitats, fleets, people, dive sites); events
+research assets, missions, organizations, people, dive sites); events
 detected from the data (marine heatwaves, bleaching alerts, storm
 tracks from a structured track feed); stories and data stories
 written by people; 3D; papers and reports only as cited sources.
@@ -365,17 +365,19 @@ A file that belongs to an item: a raw provider file (NetCDF, GeoTIFF) or a rende
 
 **Atlas**
 The Bathys surface with one page per object: places, species,
-vessels, habitats, fleets, expeditions, people, institutions,
-events. Each page has a timeline, evidence and related objects.
+research assets, missions, organizations, people, events. Each page
+has a timeline, evidence and related objects.
 
 **Atlas kind**
-One of the nine categories of Atlas object: place, species,
-vessel, habitat, fleet, expedition, person, institution, event. It
-is the `{kind}` in the route `/atlas/{kind}/{id}`.
+One of the seven categories of Atlas object: place, species, asset
+(research asset), mission, organization, person, event. It is the
+`{kind}` in the route `/atlas/{kind}/{id}`. The owner set the three
+middle kinds on 2026-12-24 (mockup plan, C5 to C10); they replace
+vessel, habitat, fleet, expedition and institution.
 
 **Atlas object**
-Anything that has a page in the Atlas: a place, species, vessel,
-habitat, fleet, expedition, person, institution or event. One name
+Anything that has a page in the Atlas: a place, species, research
+asset, mission, organization, person or event. One name
 for the thing; its page is an Atlas page and its category is its
 Atlas kind. BA-04 §13.4 calls the curated, non-data kinds
 entities.
@@ -543,7 +545,7 @@ records (BA-06 §9).
 
 **Curated content**
 Entries written and kept by people as JSON in the web repo:
-expeditions, vessels, habitats, fleets, people, species cards,
+missions, research assets, organizations, people, species cards,
 dive sites and Science text (BA-03 §6). Each item is a curated
 entry.
 
@@ -640,8 +642,8 @@ Shown with a gold badge on Atlas species pages.
 
 **Entity**
 A data-model term (BA-04 §13.4): an Atlas object that is a person,
-institution, vessel, species, habitat or expedition, as opposed to
-a place, observation or event. Pages are not called entity pages;
+organization, research asset, species or mission, as opposed to a
+place, observation or event. Pages are not called entity pages;
 they are Atlas pages.
 
 **Epipelagic zone**
@@ -882,6 +884,13 @@ Soviet/Russian manned deep-sea submersibles. Depth rating 6,000m.
 Dived to the Titanic, Bismarck, under Arctic ice. Mother ship:
 Akademik Mstislav Keldysh.
 
+**Mission**
+An Atlas kind: what instruments were sent to do. An expedition, a
+cruise, a single dive that is notable on its own, or a programme
+(Argo, GO-SHIP, ocean drilling, the UN Ocean Decade) whose parts are
+child missions. Each links to its research assets and to who ran
+it. A dive within a cruise is an event of that mission.
+
 **Mobile-first**
 A design and development approach where the mobile experience
 is designed and built first, and desktop is a progressive
@@ -891,9 +900,9 @@ single-column. Performance targets use mobile as the primary
 metric. See BA-04 §21.4 (OQ-02), BA-05 §9.
 
 **Mock-up**
-The clickable mock-up of the seven surfaces, planned in
-`web/mockup/`. BA-05 is verified against it. It does not exist
-yet.
+The clickable mock-up of the surfaces in `web/mockup/`, 17 pages on
+24 December 2026, with its review rounds on the progress page.
+BA-05 is verified against it.
 
 **Moodboard**
 The set of visual-direction picks that comes before the design
@@ -946,6 +955,12 @@ art. Its ingestion code is the starting point of the `ocean` extension.
 **OISST**
 NOAA's Optimum Interpolation Sea Surface Temperature: daily,
 global, 0.25° resolution, since 1981. Live in OceanCanvas.
+
+**Organization**
+An Atlas kind: an agency, institute, university, foundation,
+company or network that runs research assets or missions. A fleet
+is the list of assets on its organization's page, not a kind of its
+own.
 
 **Orrery**
 The owner's earlier project: a SvelteKit app that tells the story
@@ -1053,6 +1068,14 @@ for which the platform stores daily aggregates (BA-04 §14.3.1).
 
 **Register**
 See: depth register.
+
+**Research asset**
+An Atlas kind (route `asset`): a thing that carries instruments into
+or onto the ocean, whether it moves or not: a ship, a crewed
+submersible, a remotely operated or autonomous vehicle, a float, a
+satellite, an observatory, an underwater habitat. A habitat is a
+stationary asset, like a ship that stays put (owner, 2026-12-24). A
+tagged animal is an observation of a species, not an asset.
 
 **Reuse kit**
 The set under every chart: PNG and SVG, a caption, alt text, a

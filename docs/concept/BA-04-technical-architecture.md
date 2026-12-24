@@ -482,9 +482,9 @@ objects (brief decision, 2026-12-22). BA-02 defines each surface.
 /data                  → Sources and credits (sources, licences, links to providers, Credits, Library; MCP last, §16.2)
 ```
 
-Atlas kinds: place, species, vessel, habitat, fleet, expedition,
-person, institution, event. Deep links carry over as Atlas paths:
-`/atlas/vessel/calypso`, `/atlas/place/malpelo`,
+Atlas kinds: place, species, asset, mission, organization, person,
+event (BA-00 §7, the owner's C5 of 2026-12-24). Deep links carry over
+as Atlas paths: `/atlas/asset/calypso`, `/atlas/place/malpelo`,
 `/atlas/species/architeuthis-dux`. Atlas ids for objects that exist
 in the platform are the platform's stable ids, so a link survives a
 re-ingest.
@@ -811,7 +811,7 @@ ingests no text as content (§14.4).
 
 | Bathys object | Platform representation | State today |
 |---------------|------------------------|-------------|
-| **Entity** (person, institution, vessel, species, habitat, expedition) | `Person`, `Organization`, `Topic` or `Object` where they fit. Species, vessels, habitats and expeditions have no named platform kind. | Partly exists. OQ-14. |
+| **Entity** (person, organization, research asset, species, mission) | `Person`, `Organization`, `Topic` or `Object` where they fit. Species, research assets and missions have no named platform kind. | Partly exists. OQ-14. |
 | **Place** (region, site, MPA, vent, trench) | Extension-owned table with geometry and an identifier scheme, via `Extension.database` (a `DbModule` with its own Alembic history, ADR-172; proven by prototype 02). | Platform `Place` declared, not emitted. Platform kind later (see below). |
 | **Observation** (a measured value for a variable, at a time, over an area) | Extension-owned table: dataset, product version, variable, time, area, value or aggregate, via `Extension.database` (a `DbModule` with its own Alembic history, ADR-172; proven by prototype 02). | Does not exist in the platform. Platform kind later (see below). |
 | **Event** (storm track, marine heatwave, bleaching alert), detected from data or taken from a structured feed | Extension-owned table: type, period, place, source, `verification_status` (confirmed, detected, retracted; BA-06 §3.11), links to evidence, via `Extension.database` (a `DbModule` with its own Alembic history, ADR-172; proven by prototype 02). | Does not exist in the platform. Platform kind later (see below). |
@@ -825,8 +825,8 @@ Bathys slice waits on a platform decision. The platform RFC on non-text content 
 has run, it moves onto the RFC's mechanism without changing ids, and
 the platform takes it as an ocean-neutral ADR if it wants it.
 
-**Curated entities** 🔶 PROPOSED (from the advisor review; operator set back to proposed, 2026-12-22). Curated content (expeditions,
-vessels, habitats, fleets, people, species, dive sites; BA-03 §6) is
+**Curated entities** 🔶 PROPOSED (from the advisor review; operator set back to proposed, 2026-12-22). Curated content (missions,
+research assets, organizations, people, species, dive sites; BA-03 §6) is
 authored as JSON in the web repo, which is its source of truth. The
 `ocean` extension import job loads it into the platform (platform kinds
 where they fit, extension tables otherwise) so Atlas timelines and
@@ -1377,7 +1377,7 @@ marked "mock-up" is the clickable mock-up in `web/mockup/`.
 | ID | Question and context | Decider | Closes at | Raised in |
 |----|---------------------|---------|-----------|-----------|
 | OQ-07 | Orchestration. Ingestion jobs run on the platform scheduler as extension job kinds, with no Prefect (§14.2, proposed; set back to proposed by the operator 2026-12-22). Prototype 02 found two gaps: the cron scheduler starts only with the jobs API flag that a public deployment forces off, and a job runner gets no run record. Open: the process shape (a separate worker, or a platform change) and the run record | An RFC, then the first `ocean` extension ADR | RFC-001 | §14.2, BA-03 §10 |
-| OQ-14 | How species, vessels, habitats and expeditions map onto platform kinds: subtypes of `Topic`, or new kinds (§13.4) | The content-model RFC and the platform ADR for Observation and Place (after OQ-49) | RFC-004, with the platform RFC (OQ-49) | §13.4 |
+| OQ-14 | How species, research assets and missions map onto platform kinds: subtypes of `Topic`, or new kinds (§13.4) | The content-model RFC and the platform ADR for Observation and Place (after OQ-49) | RFC-004, with the platform RFC (OQ-49) | §13.4 |
 | OQ-16 | MCP: explain, not export (owner, 2026-12-23). MCP is deferred to the end (operator, 2026-12-22) and waits until the platform's MCP server and tools move to the public platform. Its tools answer questions about stories, places and results with citations and links; they do not hand out provider data in bulk. Open: whether Bathys registers its tools through the registration seam proposed for extensions (§16.2), and which tools | Operator, after the platform RFC | RFC-006 | §16.2 |
 | OQ-17 | Deferred with OQ-16: who may call MCP, and whether anonymous access is allowed. With no open-data audience (owner, 2026-12-23), the question is about load and abuse, not about data access. The platform's server auth would get a verifier hook (§16.2) | Operator, with the MCP design | RFC-006 | §16.2, BA-02 §9 |
 | OQ-39 | An OpenAPI contract and pagination for the read routes, as the internal contract for Bathys's own pages (§16.1; owner, 2026-12-23) | The slice-1 API RFC and ADR | RFC-002 | §16.1 |

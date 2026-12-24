@@ -668,7 +668,7 @@ third-party facts are cited and facts themselves are not copyrightable.
 | **Cadence** | Periodic manual review |
 | **Status** | New (curated, no OceanCanvas equivalent) |
 | **Redistribution** | Owner decision |
-| **Object types produced** | Entity (expedition, vessel, habitat, person, institution, fleet), Place |
+| **Object types produced** | Entity (mission, research asset, person, organization; a fleet is a list on its organization), Place |
 | **Bathys surfaces** | Atlas, Stories (Expeditions and Cousteau collections) |
 
 The three flags renamed from v0.2: `links_to_tab3` is now `in_cousteau_collection` and
