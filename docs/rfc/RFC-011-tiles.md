@@ -1,0 +1,327 @@
+# RFC-011 — Tiles: format, pipeline, versioned paths, cache rules
+
+> **Status** · Draft v0.1  
+> **TA anchor** · TA §components/tile-set · TA §components/rendered-assets · TA §contracts/texture-route · TA §contracts/route-table · TA §constraints/own-origin-only · TA §constraints/performance-gate  
+> **Related** · [ADR-001](../adr/ADR-001-globe-engine-cesiumjs.md), [ADR-010](../adr/ADR-010-static-tiles-on-own-origin.md), [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-014](RFC-014-sources.md), [RFC-015](RFC-015-web-application.md)  
+> **Closes into** · ADR (pending)  
+> **Closing slice** · The part of the build that makes the tiles (not yet named)  
+> **Why this is an RFC** · Where the tiles live is decided, but their formats, how a new set replaces an old one, how a value under the cursor is read from a picture and what a phone can carry each have real alternatives.
+
+## The question
+
+The Globe draws three kinds of tiles, and they differ in how often they
+change and in what their rights allow.
+
+| Tiles | Change | Decided | Delivered as |
+|---|---|---|---|
+| Ground: imagery, heights, land relief | When a source releases | Static files beside the site, same origin, versioned path, delivery network in front (ADR-010) | Files |
+| Daily maps: temperature, anomaly | Every day, and again when a day turns final | Picture tiles from a route, rendered by the daily job (owner decision D14) | A route |
+| Protected-area outlines | Monthly | Drawn into tiles; the shapes never reach the browser (owner decision D15) | Files, proposed |
+
+The question is the format and scheme of each, the pipeline that builds
+them, how a path carries a version and how a rebuild reaches readers, the
+cache rules, how the value under the cursor is answered, and what has to
+be measured before any of it is fixed.
+
+## Use cases
+
+- A phone on a slow link opens the Globe and dives at the Azores ridge.
+- A reader drags the time scrubber across a month of anomaly maps.
+- A reader taps the sea and reads the temperature there, with its source.
+- A reader taps inside a marine protected area and reads its name.
+- The seafloor grid gets its yearly release while readers hold the site
+  open.
+
+## Goals
+
+1. The engine reads the tiles with no conversion in the browser beyond
+   what prototype 01 does.
+2. A rebuild reaches readers without mixing old and new tiles, and can be
+   taken back.
+3. A tile address that has been served never changes its content.
+4. A value read under the cursor carries its evidence.
+5. A deployment's size is known before it is attempted.
+
+## Constraints
+
+- One origin (TA §constraints/own-origin-only).
+- A value without evidence is not shown
+  (TA §constraints/every-number-has-evidence).
+- No tiles or provider data in the repository
+  (TA §constraints/no-provider-data-in-repo).
+- A source is shown only as its terms allow
+  (TA §constraints/rights-never-inferred). Protected-area data is shown,
+  never passed on (BA-03 §2.1).
+- No Cesium ion (ADR-001). The gating device is a mid-range Android phone
+  (TA §constraints/performance-gate).
+
+## Proposed approach
+
+### 1. One scheme
+
+All three use the engine's geographic scheme: two tiles at level 0, then
+four per tile, addressed `{z}/{x}/{y}`. Prototype 01 uses it for every
+layer, and the land imagery's source grid is the same, so those tiles are
+not resampled (`prototypes/01-explorer/README.md`, "Sharper coast, seabed
+and land").
+
+### 2. Ground
+
+The proposal keeps the prototype's formats for V1.
+
+| Set | Format | Levels in the prototype |
+|---|---|---|
+| Heights | 65 x 65 PNG heightmaps, Terrarium-encoded, read by `CustomHeightmapTerrainProvider` | Global to 8; regions to 11, or 9 where only GEBCO exists |
+| Imagery | 256 px WebP, quality 82, pixels aligned to tile edges | Global to 8; regions to 11 to 13 |
+| Land relief | 256 px WebP with alpha | 6 to 8 |
+
+Regions are rectangles with a finer maximum level. The app adds one
+imagery layer per region, clipped to it, and upsamples heights beyond the
+finest level with a bicubic filter.
+
+ADR-001 names quantized-mesh as the candidate for V1. This RFC does not
+propose it, because the prototype's heightmaps work, the tiler is a new
+dependency, and no measurement shows the heightmaps failing on a phone. A
+failed budget in section 8 is what reopens it (OQ-33).
+
+The prototype's tile folder also holds a second sea imagery set from the
+map-craft experiment, 956 MB. Whether it ships is open (question 1). The
+[path to build](../wip/2026-12-24-path-to-build.md) §7.1 lists 0.96 GB of
+"finer imagery" in its 4.9 GB, which matches this folder's size.
+
+### 3. Daily maps
+
+**Levels.** OISST is 1,440 x 720 cells. Level 2 of the scheme is 2,048 x
+1,024 pixels, the first finer than the data, so levels 0 to 2 are full
+detail: 42 tiles for one variable and one day. The engine magnifies
+beyond that. Cells are drawn as cells, nearest neighbour, as the
+prototype's quarter-degree layers are: smoothing draws detail the data
+does not have.
+
+**Format.** A lossless picture with land transparent. PNG with a palette
+is the first choice, measured against lossless WebP. The picture carries
+colour only, never values.
+
+**Rendering.** The daily job renders a day's tiles after it stores the
+day's cells, and renders them again when the final file replaces the
+preliminary one (RFC-001, RFC-014). The route reads what the job wrote;
+it renders nothing on request.
+
+**Revision in the address.** A day's content changes once, from
+preliminary to final, and after any correction. The tile address carries
+a revision derived from the source file's checksum and the colour scale's
+version. A tile under a revision never changes.
+
+**The frame call.** A picture cannot carry evidence. Before asking for
+tiles, the page asks for the day's frame: revision, product state, unit,
+climatology, colour scale and evidence. The legend is drawn from that
+answer, so the colours and their numbers come from one place. A third
+call lists which days exist, so the scrubber does not ask for missing
+ones.
+
+**Where the files are.** The worker writes them to a directory that the
+public server mounts read-only. That shared volume is deployment
+configuration.
+
+**The Pulse map.** Pulse shows a globe picture and does not load the
+engine for it (RFC-015). How that picture is made from the day's map is
+open (question 4).
+
+### 4. The value under the cursor
+
+The daily job writes, beside the tiles, one compact grid per variable and
+day: 16-bit integers at full resolution. The value call reads one cell of
+it. The page rounds a position to the cell's centre before asking, so two
+taps in one cell are one cache entry. The answer carries the value, the
+cell, the product state and the evidence (D14: "a second small call").
+
+Uncompressed, a grid is 2,073,600 bytes per variable and day, about 1.5
+GB for two variables over 365 days. Over the whole record it would be
+about 69 GB, more than the 25.6 GB raw archive (BA-04 §14.3.1), so grids
+kept for a long record need compression in blocks. That is measured with
+the first backfill.
+
+The depth under the cursor is different: the engine reads it from the
+heightmap it already holds. Its source is named by the ground's manifest
+(section 5), not by a route.
+
+### 5. Versioned paths and a rebuild
+
+Each ground set has its own version: `/tiles/{set}/{version}/{z}/{x}/{y}`,
+where the version is the build date and a short hash of the set's file
+list. A new land-relief set does not invalidate the imagery.
+
+A manifest at one fixed address lists, per set: version, format, levels,
+region rectangles, and the source datasets with their release, credit,
+licence and the checksum of the raw input. The Globe reads it at run
+time, so a tile rebuild needs no site build.
+
+A rebuild is deployed in this order:
+
+1. Write the new version's directory beside the current one. Files that
+   did not change are linked, not copied.
+2. Check it: file counts against the manifest, a sample of checksums, and
+   the prototype's checks for seams, islands and the antimeridian.
+3. Replace the manifest.
+4. Keep the previous version until no open page can still ask for it.
+   Removing it is an operator's step.
+
+Taking a rebuild back is replacing the manifest again.
+
+### 6. The pipeline
+
+The ground is built by a command run by hand on a build machine, not by
+the scheduled worker: it runs for hours, holds tens of gigabytes and runs
+when a source releases. It reads only the raw store (TA
+§components/raw-store).
+
+| Input | Used for | Read in prototype 01 |
+|---|---|---|
+| GEBCO 2026 grid and its type grid | Heights, sea imagery, measured or interpolated | 4.24 GB zipped, 7.0 GB of GeoTIFF |
+| EMODnet DTM 2024 | Finer heights in European seas | 5,378 MB downloaded |
+| NASA Blue Marble | Land colour | Eight files |
+| EOX Sentinel-2 cloudless 2016 | Land colour in the regions | Fetched tile by tile at a slow rate |
+| OpenStreetMap land polygons | The coast | 934.6 MB downloaded |
+
+The fetched EOX tiles are kept in the raw store: a rebuild does not ask
+the provider again. The steps are the prototype's scripts, made into one
+command with the region list as data. Their Python libraries are new
+dependencies and need approval.
+
+### 7. Protected areas
+
+The monthly job (RFC-014) draws the outlines and fills, coloured by IUCN
+category, into transparent 256 px tiles in the same scheme, under a
+version of their own with a fixed manifest entry. They are static files:
+D15 makes this layer the exception to routes. The engine shows the
+provider's credit while the layer is on.
+
+The finest level is a choice with a rights side. At level 8 a pixel is
+about 300 m at the equator. A finer level draws the boundary more
+exactly, and so hands more of the shape to anyone who saves the tiles.
+The proposal is level 8, magnified beyond, confirmed by eye (OQ-05).
+
+A click asks a route for the name and category of the areas at that
+point (D15). Route 14 as TA has it returns shapes and has to change.
+
+### 8. Cache rules
+
+| Address | `Cache-Control` |
+|---|---|
+| Versioned ground and protected-area tiles | `public, max-age=31536000, immutable` |
+| Daily map tiles under a revision | The same |
+| The tile manifest | `no-cache`: revalidated on every use |
+| Frame, days and value calls | RFC-002's classes |
+| A tile that does not exist | `no-store` |
+
+The delivery network is told to cache these paths. Its configuration is
+deployment and lives outside this repository.
+
+### 9. What must be measured
+
+| Measure | On what | Why |
+|---|---|---|
+| First view of the Globe: time, requests, bytes | The gating phone, throttled to a slow mobile link | BA-04 §10.2 asks under 3 s, critical 5 s |
+| Bytes and requests per dive at a region and at open sea | The same | The prototype's views were about 1 MB of tiles, on software rendering |
+| Memory and frame time with 29 region layers | The same | One layer per region is untested on a phone |
+| Heightmap decode time and terrain load | The same | The test that would reopen quantized-mesh |
+| Deployment size: bytes, files, time to copy, disk after a second version | A deployment-shaped host | ADR-010 leaves it to this RFC |
+| Share of tile requests the delivery network answers | The same | The host carries the rest |
+| Bytes and render time of one day's map tiles and grid | The first backfill | Storage is an estimate today |
+| Time to scrub 30 days | The gating phone | The scrubber asks for a frame and tiles per step |
+
+A count from the prototype's working copy (2026-12-24) sets the scale of
+the deployment question:
+
+| Folder | Files | On disk |
+|---|---|---|
+| Heights | 196,058 | 1.3 GB |
+| Imagery | 507,685 | 2.7 GB |
+| Craft sea imagery | 192,074 | 956 MB |
+| Land relief | 50,168 | 280 MB |
+
+## Alternatives considered
+
+- **Quantized-mesh terrain.** Smaller and the engine's native mesh. Set
+  aside for now: it needs a tiler that is not approved, and nothing
+  measured asks for it.
+- **Meshing in the browser from the heightmaps (cesium-martini).** A new
+  dependency and new CPU work on the phone, for a gain not shown.
+- **One archive per layer, read by byte range.** It turns most of a
+  million files into a handful. Set aside by ADR-010 (a new reader and a
+  new tool). The file count above is the evidence that could reopen it,
+  with a new ADR.
+- **One version for the whole ground.** Simpler. Set aside: any change
+  empties every reader's and the network's cache.
+- **A hash per tile file, with an index.** The finest invalidation. Set
+  aside: the browser would need an index of hundreds of thousands of
+  entries.
+- **Rendering daily tiles when a reader asks.** No backfill of pictures.
+  Set aside: D14 has the daily job render them, and the public server
+  would need the grids and the rendering libraries.
+- **One whole-world picture per day in place of tiles.** Fewer files. Set
+  aside: D14 says tiles, and a phone looking at one sea downloads the
+  world.
+- **Values packed into the tile's colours, read in the browser.** No
+  second call. Set aside: D14 has the value come from a second call, and
+  the colour scale would be tied to the encoding.
+- **Protected areas as a route that serves tiles.** One way of serving
+  maps. Set aside: D15 words the layer as the exception to routes, and the
+  tiles change monthly.
+
+## Trade-offs
+
+- Daily map tiles pass through application workers, which ADR-010 set
+  aside for the ground. They are few per view and cached for good.
+- Old days keep their tiles and grids on disk: at two variables, 84 tiles
+  a day, about 1.4 million files over the whole record.
+- Heightmaps carry less shape per byte than a mesh.
+- A protected area's edge is as coarse as the finest tile, and anyone can
+  still trace it from the pictures. A click route asked often enough
+  traces it too; a rate limit only slows that.
+
+## Open questions
+
+1. Does the craft sea imagery ship, replace the older sea imagery, or
+   stay in the prototype?
+2. Is the Sentinel-2 imagery fetched for the prototype the one production
+   uses, or is it processed or bought again (OQ-61)?
+3. Which days does the scrubber offer, and what do its "1 y", "10 y" and
+   "All" ranges draw when the backfill holds one year?
+4. How is the Pulse globe picture made: rendered by the daily job, drawn
+   in the browser from the level 0 tiles, or drawn by the engine?
+5. Is "Depth zones" a tile set, or drawn by the engine from the heights?
+6. The currents, chlorophyll and water-column views have no tiles here
+   until RFC-014's question on them is answered.
+7. How long is a superseded ground version kept?
+8. EMODnet heights refer to the lowest astronomical tide and GEBCO to
+   mean sea level. Does the depth readout say which?
+
+## Closing evidence
+
+From the part of the build that makes the tiles: the measurements of
+section 9 on the gating phone and on a deployment-shaped host; one ground
+rebuild deployed and taken back; one day's map tiles replaced by its
+final file under a new revision; and a check that no response anywhere
+carries a protected-area shape. The spike
+([RFC-017](RFC-017-the-spike.md)) produces none of it.
+
+## How this closes
+
+- ADR: tile formats, scheme, versioned paths, manifest and cache rules
+  (closes OQ-33).
+- ADR: daily map tiles, revisions and the value call.
+- TA §components/tile-set, §components/rendered-assets,
+  §contracts/texture-route and §map change in the same commit.
+
+## Links
+
+- [TA](../adr/BA_TA.md), [ADR-010](../adr/ADR-010-static-tiles-on-own-origin.md)
+- [Path to build](../wip/2026-12-24-path-to-build.md) §7.1
+- BA-03 §1.1, §1.3, §1.12 to §1.14, §2.1; BA-04 §3.5, §10.2, §14.3;
+  OQ-05, OQ-33, OQ-61
+- `prototypes/01-explorer/README.md`
+
+## Changelog
+
+- v0.1 · 2026-12-24 · First draft, after owner decisions D14 and D15.
