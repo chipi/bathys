@@ -27,7 +27,7 @@ from the open questions marked "likely RFC" in BA-04 §21.1.
 | [RFC-007](RFC-007-provenance-manifests-and-credits.md) | Provenance manifests, the licence allowlist, and the Credits and Colophon pages | Draft v0.2 |
 | [RFC-008](RFC-008-guided-tours-and-narration.md) | Guided tours: narrated episodes that drive the interface | Draft v0.1 |
 | [RFC-009](RFC-009-usage-analytics.md) | Usage analytics: cookieless, on our own origin, with a typed event list | Draft v0.1 |
-| [RFC-010](RFC-010-map-places-of-interest.md) | Places of interest on the Globe: pins, tiers, cards and the way down | Draft v0.1 |
+| [RFC-010](RFC-010-map-places-of-interest.md) | Places of interest on the Globe: pins, tiers, cards and the way down | Draft v0.2 |
 
 The platform's own RFC on non-text content types is written in the
 platform repository; it is listed as an external dependency in the

@@ -1,6 +1,6 @@
 # RFC-010 — Places of interest on the Globe: pins, tiers, cards and the way down
 
-> **Status** · Draft v0.1
+> **Status** · Draft v0.2
 > **TA anchor** · TA §components/globe-engine · TA §components/atlas-id · TA §components/rendered-assets · TA §constraints/performance-gate
 > **Related** · ADR-001 (CesiumJS), RFC-007 (provenance, variants), RFC-008 (tours), RFC-004 (content model), the mockup's Globe, Atlas and Map uses pages, prototype 01
 > **Closes into** · ADR-NNN (pending): the place-of-interest record and its tiers; ADR-NNN (pending): 3D models and tracks on the Globe
@@ -41,6 +41,9 @@ ships, floats). The question is the record, the tiers and the budgets.
   the Globe there with the panel open.
 - A phone on a slow connection shows the pins and cards but not the
   models.
+- A visitor turns on Organizations and sees where WHOI, JAMSTEC, Ifremer
+  and NOAA are based; tapping WHOI's pin on Cape Cod opens its card, with
+  its fleet and the places its missions went.
 
 ## Goals
 
@@ -73,7 +76,8 @@ untouched and an entry without a sidecar is not on the map.
 |---|---|
 | `id`, `kind`, `layer` | the Atlas id, the Atlas kind, the Globe layer that shows it |
 | `geometry` | a point, a footprint polygon (a reef, a protected area, a heatwave), or a track |
-| `depth_m` | depth of the place, so a pin sits on the seabed, not the surface |
+| `depth_m` | depth of the place, so a pin sits on the seabed, not the surface; empty for a place on land |
+| `on_land` | true for a place on land (an organization's headquarters, a port, a station ashore); its pin sits on the ground |
 | `tier_max` | the deepest tier this place offers (0 to 3) |
 | `tiers` | per tier: what is drawn, its source, resolution and uncertainty |
 | `stops` | for a track: points with stable ids, labels and dates |
@@ -98,7 +102,19 @@ dense region does not exhaust the phone. Tier 3 is entered by a button
 Where Orrery hands off to a flat 2D patch at true scale, Bathys does not
 need to: the prototype's terrain is already at true scale to level 13.
 
-### 3. Tracks
+### 3. Places on land
+
+An organization in the Atlas has its headquarters on the map, in an
+Organizations layer: a pin on land at the address it publishes, tinted
+with the organization's colour (the catalogue's operator colours). These
+are the first places of interest that are not in the ocean; home ports,
+field stations and ground stations may follow. A land place reaches tier
+1 at most (its pin and label); its card shows the organization's fleet
+and links to the places its missions went, so the map can be read from
+an institution outward. The address is the organization's own published
+one, recorded with its source (RFC-007).
+
+### 4. Tracks
 
 A track is a line with stops: a tagged animal's path, a ship's cruise, a
 float's drift. Each stop has an id that is part of the address
@@ -108,7 +124,7 @@ with the time scrubber. Animal tracks come from tagging datasets whose
 licence allows showing (RFC-007, display scope); where only a published
 map exists, the track is drawn as a corridor, said to be approximate.
 
-### 4. Card, panel, Science
+### 5. Card, panel, Science
 
 - **Card** on tap: name, kind and layer chips, two or three facts, one
   photo, "More" and "Zoom in".
@@ -122,7 +138,7 @@ map exists, the track is drawn as a corridor, said to be approximate.
 - **Source card** at tier 2 and 3: the imagery's source, resolution and
   product, and the position's uncertainty in metres.
 
-### 5. Phone budgets
+### 6. Phone budgets
 
 - A quality chip (auto, low, high) in the address; low by default when
   the phone asks to save data or to reduce motion. Low keeps tier 0 and
@@ -132,7 +148,7 @@ map exists, the track is drawn as a corridor, said to be approximate.
 - The places within view are loaded from a small index per region, not
   all at start.
 
-### 6. Provenance
+### 7. Provenance
 
 Every tile, model, 360 view and track has a record in RFC-007's
 manifests; a model's survey and its licence are on the Credits page;
@@ -170,6 +186,9 @@ our own renders are on the Colophon.
 4. Whether a tour stage can set a tier (`dive` already enters tier 3).
 5. Whether the time scrubber plays tracks on the Globe or only in the
    panel.
+6. Which other places on land belong on the map (home ports, field
+   stations, ground stations), and whether a line joins an organization
+   to its fleet's positions.
 
 ## Closing evidence
 
@@ -194,5 +213,6 @@ not exist.
 
 ## Changelog
 
+- v0.2 · 2026-12-24 · Places on land (§3): organizations' headquarters in an Organizations layer, at the owner's request.
 - v0.1 · 2026-12-24 · Drafted from the owner's request for clickable
   places on the Globe, after a study of Orrery's Moon and Mars hotspots.
