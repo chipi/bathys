@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T20:33:32+00:00",
+ "generated_at": "2026-12-24T22:19:39+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -655,7 +655,7 @@
    "section": "Writing",
    "item": "The pages' text",
    "what": "Headings, Science articles, catalogue entries, captions",
-   "made": "Drafted with a language model (Claude) and reviewed by the owner (ADR-002); facts cite their sources, unverified ones say so",
+   "made": "Drafted with a language model and reviewed by the owner (ADR-002); facts cite their sources, unverified ones say so",
    "used_on": [
     {
      "page": "atlas.html",

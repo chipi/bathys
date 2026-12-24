@@ -1040,3 +1040,37 @@ html[data-f="lumen"] { background: #050b14; }
 .p-places .cat-figs, .p-species .cat-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 /* Their tiles hold words more often than numbers; on a phone three in a row need smaller type. */
 @media (max-width: 599px) { .p-places .cp-specs dd, .p-species .cp-specs dd { font-size: 0.8rem; } }
+
+/* The Science Lens: a toggle in the bar, marks on what Science explains, and one note beside the page. */
+.lens-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; min-width: 44px; justify-content: center; padding: 0 12px; margin-left: auto; background: none; border: 1px solid var(--rule); border-radius: var(--radius-ctl, 999px); color: var(--muted); font: inherit; font-size: 0.85rem; cursor: pointer; }
+.lens-btn svg, .lens-k svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+.lens-btn[aria-pressed="true"] { color: #1a1206; background: var(--accent); border-color: var(--accent); }
+.lens-btn + .search { margin-left: 0; }
+@media (max-width: 899px) { .lens-hint { display: none; } .lens-btn { border: 0; padding: 0 4px; } .lens-btn[aria-pressed="true"] { border-radius: 50%; } }
+html[data-lens="on"] .lens-mark { outline: 1px dashed var(--accent); outline-offset: 3px; border-radius: 3px; cursor: help; position: relative; }
+html[data-lens="on"] .lens-mark::after { content: attr(data-lens-n); display: inline-grid; place-items: center; min-width: 16px; height: 16px; margin-left: 6px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: #1a1206; font: 700 10px/1 var(--mono-font); letter-spacing: 0; text-transform: none; vertical-align: 2px; }
+html[data-lens="on"] .lens-mark.is-cur { outline-style: solid; outline-width: 2px; }
+.lens-panel { position: fixed; right: 20px; bottom: 20px; z-index: 140; width: min(360px, calc(100vw - 32px)); display: grid; gap: 8px; padding: 16px 18px 14px; background: #0c1826; border: 1px solid var(--accent); border-radius: 14px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55); color: var(--ink); }
+.lens-panel[hidden] { display: none; }
+.lens-panel p, .lens-panel h2 { margin: 0; }
+.lens-k { display: flex; align-items: center; gap: 8px; font: 600 0.7rem var(--mono-font); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.lens-x { margin-left: auto; width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--rule); background: transparent; color: var(--ink); font-size: 1.1rem; cursor: pointer; }
+.lens-n { font: 0.72rem var(--mono-font); color: var(--muted); } .lens-n b { color: var(--ink); }
+.lens-t { font-family: var(--display-font); font-weight: 500; font-size: 1.3rem; line-height: 1.15; }
+.lens-d { font-size: 0.92rem; line-height: 1.5; color: #d7e3ea; }
+.lens-go a { color: var(--accent); font-size: 0.9rem; }
+.lens-nav { display: flex; gap: 8px; margin-top: 4px !important; }
+.lens-nav button { flex: 1; min-height: 40px; border-radius: 8px; border: 1px solid var(--rule); background: transparent; color: var(--ink); font: 600 0.72rem var(--mono-font); letter-spacing: 0.04em; cursor: pointer; }
+.lens-nav button:disabled { opacity: 0.35; cursor: default; }
+@media (max-width: 899px) { .lens-panel { left: 12px; right: 12px; width: auto; bottom: calc(68px + env(safe-area-inset-bottom)); } }
+
+/* The phone bar's "More": a short sheet above the bar. */
+.bottom-bar button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 0 6px; min-height: 56px; background: none; border: 0; color: var(--muted); font: inherit; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; cursor: pointer; }
+.bottom-bar button[aria-current], .bottom-bar button[aria-expanded="true"] { color: var(--accent); }
+.more-sheet { position: fixed; left: 8px; right: 8px; bottom: calc(64px + env(safe-area-inset-bottom)); z-index: 151; padding: 6px; background: #0c1826; border: 1px solid var(--rule); border-radius: 14px; box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5); }
+.more-sheet[hidden] { display: none; }
+.more-sheet ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.more-sheet a { display: grid; gap: 2px; padding: 12px 14px; min-height: 56px; border-radius: 10px; text-decoration: none; color: var(--ink); }
+.more-sheet a span { font-size: 0.82rem; color: var(--muted); }
+.more-sheet a[aria-current] b { color: var(--accent); }
+@media (min-width: 900px) { .more-sheet { display: none; } }

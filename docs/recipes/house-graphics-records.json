@@ -1,0 +1,158 @@
+{
+ "humpback": {
+  "model": "nano_banana_3",
+  "job_id": "918f3aed-7d17-4b3a-b045-3d5bcd9cebb8"
+ },
+ "blue": {
+  "model": "nano_banana_3",
+  "job_id": "2d122743-dc0f-4047-ab1e-e49fa6a44c4a"
+ },
+ "gray": {
+  "model": "nano_banana_3",
+  "job_id": "bd87beef-b428-4f46-bca3-8b688e8de360"
+ },
+ "orca": {
+  "model": "nano_banana_3",
+  "job_id": "6b5d19b6-6811-4251-a3d1-2d7d9486d28f"
+ },
+ "hammer": {
+  "model": "nano_banana_3",
+  "job_id": "224afc57-deee-4533-8fa2-24fc0e033a7c"
+ },
+ "sardine": {
+  "model": "nano_banana_3",
+  "job_id": "0ca57cc7-7b3b-4080-92d6-09d02cc598ac"
+ },
+ "plate-humpback": {
+  "model": "nano_banana_3",
+  "job_id": "601b837f-9004-41c9-ae38-db5fb51bed58"
+ },
+ "plate-blue": {
+  "model": "nano_banana_3",
+  "job_id": "0830d175-d699-43e0-a7a5-a482a65e03fa"
+ },
+ "plate-gray": {
+  "model": "nano_banana_3",
+  "job_id": "a7e6189d-ff65-4d3f-90a9-b6cfcd071426"
+ },
+ "plate-orca": {
+  "model": "nano_banana_3",
+  "job_id": "9f5a4d3f-6d0f-474f-9028-026a4283dc80"
+ },
+ "plate-hammer": {
+  "model": "nano_banana_3",
+  "job_id": "bc43ef26-7fb0-4836-937d-329b8640dcf9"
+ },
+ "plate-sardine": {
+  "model": "nano_banana_3",
+  "job_id": "9add3a55-3ace-4da6-9e3a-0a32d9bba5e3"
+ },
+ "sketch-humpbacks-polynesia": {
+  "model": "nano_banana_3",
+  "job_id": "60bb65af-f9d3-433a-ab4c-14d0e918185c"
+ },
+ "sketch-sardine-run": {
+  "model": "nano_banana_3",
+  "job_id": "0c5f7ead-4050-4def-89ea-6e99ec5e987d"
+ },
+ "sketch-galapagos-hammerheads": {
+  "model": "nano_banana_3",
+  "job_id": "8764be23-cb2d-4f45-b750-dede920e1bf2"
+ },
+ "sketch-southern-residents": {
+  "model": "nano_banana_3",
+  "job_id": "9ef2484d-807d-4435-a2a7-47b63e2a058b"
+ },
+ "sketch-blue-whales": {
+  "model": "nano_banana_3",
+  "job_id": "45ab321f-c352-42d3-af49-7020599e2a26"
+ },
+ "diver": {
+  "model": "nano_banana_3",
+  "job_id": "b8c86404-5c6f-4791-9ee6-9757901b8205"
+ },
+ "story-trieste": {
+  "model": "nano_banana_3",
+  "job_id": "51e03963-4707-43a3-8560-dfa0de0f4aa3"
+ },
+ "story-challenger": {
+  "model": "nano_banana_3",
+  "job_id": "4a3b2189-0c5b-4e8a-8973-1bda9771da80"
+ },
+ "story-deepsea": {
+  "model": "nano_banana_3",
+  "job_id": "cbdff359-914d-4788-9a34-becae781e0d6"
+ },
+ "story-vents": {
+  "model": "nano_banana_3",
+  "job_id": "747bccb9-1aa8-4338-b18c-6263197f426e"
+ },
+ "story-titanic": {
+  "model": "nano_banana_3",
+  "job_id": "5b0b90f9-1369-4fbb-a906-0b18a54730e5"
+ },
+ "story-ex2605": {
+  "model": "nano_banana_3",
+  "job_id": "8f70bae5-5703-4de8-a16e-5712866e2e57"
+ },
+ "kind-ship": {
+  "model": "nano_banana_3",
+  "job_id": "4a0314aa-0aa6-4d2c-bcc5-09115a50853c"
+ },
+ "kind-hov": {
+  "model": "nano_banana_3",
+  "job_id": "5e151953-7399-4df7-ac72-68e0f3f41d18"
+ },
+ "kind-rov": {
+  "model": "nano_banana_3",
+  "job_id": "cb2de13a-ed34-4b02-a453-d4bebaf3c0f1"
+ },
+ "kind-auv": {
+  "model": "nano_banana_3",
+  "job_id": "8cf0f68e-66d1-407c-9374-05d434ae255c"
+ },
+ "kind-habitat": {
+  "model": "nano_banana_3",
+  "job_id": "55f9c9ce-2fdd-4711-9880-3ad556b1175e"
+ },
+ "kind-tow": {
+  "model": "nano_banana_3",
+  "job_id": "77e55a3f-093b-412d-9088-ac0bca935c86"
+ },
+ "kind-exp": {
+  "model": "nano_banana_3",
+  "job_id": "0519269c-6205-43d7-9a07-2e301dd0b572"
+ },
+ "kind-prog": {
+  "model": "nano_banana_3",
+  "job_id": "7e14fcd6-4f30-44a9-afe9-e8bc25be9535"
+ },
+ "kind-org": {
+  "model": "nano_banana_3",
+  "job_id": "6b8315d0-f953-485e-a799-cd381f00a49f"
+ },
+ "story-conshelf": {
+  "model": "nano_banana_3",
+  "job_id": "37796272-cbf0-45ed-9383-414eb3ee6de3"
+ },
+ "draw-vanguard": {
+  "model": "nano_banana_3",
+  "job_id": "a6660b51-abbc-4629-af12-f96d407c0fbb"
+ },
+ "draw-lulu": {
+  "model": "nano_banana_3",
+  "job_id": "e451ac98-d540-4822-8cde-6ef07c52a917"
+ },
+ "plate-iguana": {
+  "model": "nano_banana_3",
+  "job_id": "57c68702-931e-4953-9d55-099845914308"
+ },
+ "iguana": {
+  "model": "nano_banana_3",
+  "job_id": "12693557-cd8f-4ae9-9536-01a15053b326"
+ },
+ "sketch-marine-iguanas": {
+  "model": "nano_banana_3",
+  "job_id": "352e18cf-426f-42ee-8ff5-412e60a25e35"
+ }
+}

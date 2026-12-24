@@ -4,8 +4,6 @@
   "aspect": 2.871,
   "style": "flat silhouette",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "918f3aed-7d17-4b3a-b045-3d5bcd9cebb8",
   "date": "2026-12-24",
   "prompt": "Elegant flat silhouette of a single adult humpback whale (Megaptera novaeangliae) in exact side profile, swimming left, whole animal in frame with clear margin. One solid dark slate colour (#2b3440) with only two or three subtle tonal shapes for the throat grooves and the pale pectoral fin, crisp clean vector-like edges, like the scale silhouettes in a science magazine infographic. Anatomically accurate outline: very long knobbly pectoral fin about one third of body length, small dorsal fin on a hump two thirds back, tubercles on the head, broad notched tail fluke. Plain flat cream background (#f4efe4). No text, no labels, no border, no shadow, no water.",
   "modifications": [
@@ -26,8 +24,6 @@
   "aspect": 5.24,
   "style": "flat silhouette",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "2d122743-dc0f-4047-ab1e-e49fa6a44c4a",
   "date": "2026-12-24",
   "prompt": "Elegant flat silhouette of a single adult blue whale (Balaenoptera musculus) in exact side profile, swimming left, whole animal in frame with clear margin. One solid dark slate colour (#2b3440) with only two or three subtle tonal shapes for the throat grooves, crisp clean vector-like edges, like the scale silhouettes in a science magazine infographic. Anatomically accurate outline: very long slender streamlined body, broad flat U-shaped head, tiny dorsal fin set far back near the tail, short slim pointed pectoral fin, wide tail fluke. Plain flat cream background (#f4efe4). No text, no labels, no border, no shadow, no water.",
   "modifications": [
@@ -48,8 +44,6 @@
   "aspect": 3.692,
   "style": "flat silhouette",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "bd87beef-b428-4f46-bca3-8b688e8de360",
   "date": "2026-12-24",
   "prompt": "Elegant flat silhouette of a single adult gray whale (Eschrichtius robustus) in exact side profile, swimming left, whole animal in frame with clear margin. One solid dark slate colour (#2b3440) with only two or three subtle tonal shapes for mottled barnacle patches on the head and back, crisp clean vector-like edges, like the scale silhouettes in a science magazine infographic. Anatomically accurate outline: robust body, narrow arched head, no dorsal fin but a low hump followed by a row of small knuckles along the rear back, short paddle-shaped pectoral fin, broad notched tail fluke. Plain flat cream background (#f4efe4). No text, no labels, no border, no shadow, no water.",
   "modifications": [
@@ -70,8 +64,6 @@
   "aspect": 1.92,
   "style": "flat silhouette",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "6b5d19b6-6811-4251-a3d1-2d7d9486d28f",
   "date": "2026-12-24",
   "prompt": "Elegant flat silhouette of a single adult male killer whale, orca (Orcinus orca), in exact side profile, swimming left, whole animal in frame with clear margin. Solid dark slate colour (#2b3440) with the cream background showing through for the white eye patch, the white lower jaw and belly, and a pale grey saddle patch behind the dorsal fin, crisp clean vector-like edges, like the scale silhouettes in a science magazine infographic. Anatomically accurate outline: very tall straight triangular dorsal fin, large rounded paddle-shaped pectoral fin, blunt rounded head, notched tail fluke. Plain flat cream background (#f4efe4). No text, no labels, no border, no shadow, no water.",
   "modifications": [
@@ -92,8 +84,6 @@
   "aspect": 2.575,
   "style": "flat silhouette",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "224afc57-deee-4533-8fa2-24fc0e033a7c",
   "date": "2026-12-24",
   "prompt": "Elegant flat silhouette of a single adult scalloped hammerhead shark (Sphyrna lewini) in side profile swimming left, with the head turned slightly toward the viewer so the wide flat hammer-shaped head is clearly visible as a broad blade with an eye at its near tip, whole animal in frame with clear margin. One solid dark slate colour (#2b3440) with only two or three subtle tonal shapes for the five gill slits and a paler belly, crisp clean vector-like edges, like the scale silhouettes in a science magazine infographic. Anatomically accurate outline: tall pointed first dorsal fin above the pectoral fins, one small second dorsal fin near the tail, long sickle-shaped pectoral fin, one pelvic fin, one small anal fin, tail with a very long upper lobe and a short lower lobe. Plain flat cream background (#f4efe4). No text, no labels, no border, no shadow, no water.",
   "modifications": [
@@ -114,8 +104,6 @@
   "aspect": 3.217,
   "style": "flat silhouette",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "0ca57cc7-7b3b-4080-92d6-09d02cc598ac",
   "date": "2026-12-24",
   "prompt": "Flat infographic silhouette of one small sardine (Sardinops sagax, Clupeidae, herring family), exact lateral view facing left, the whole fish centred with wide margins. Solid dark slate (#2b3440) shape with a slightly lighter slate lower half, a curved gill-cover line and a single row of seven small dark dots along the side. Clean smooth vector edges. Outline: elongated torpedo-shaped body about five times as long as deep, pointed snout, big eye, one small triangular dorsal fin exactly at mid-body with a short base, tiny pelvic fin below it, small anal fin far back, narrow tail stalk, deeply forked tail with two equal pointed lobes. No tall fins, no finlets, no shark features. Plain flat cream background (#f4efe4). No text, no labels, no border, no shadow, no water.",
   "modifications": [
@@ -139,8 +127,6 @@
   "sci": "Megaptera novaeangliae",
   "look": "Pectoral fins up to 30 percent of the body's length, knobs on the head, a small dorsal fin on a hump.",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "601b837f-9004-41c9-ae38-db5fb51bed58",
   "date": "2026-12-24",
   "prompt": "Scientific illustration of a single adult humpback whale (Megaptera novaeangliae) in exact side profile, swimming left, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey for the body and a soft pale teal for highlights, in the manner of a modern editorial natural-history plate. Anatomically accurate: very long knobbly pectoral fin about one third of body length, small dorsal fin on a hump two thirds back, throat grooves, tubercles on the head, broad notched tail fluke. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
   "modifications": [
@@ -164,8 +150,6 @@
   "sci": "Balaenoptera musculus",
   "look": "A long, slender, mottled body with a tiny dorsal fin far back near the tail.",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "0830d175-d699-43e0-a7a5-a482a65e03fa",
   "date": "2026-12-24",
   "prompt": "Scientific illustration of a single adult blue whale (Balaenoptera musculus) in exact side profile, swimming left, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey for the body and a soft pale teal for highlights, in the manner of a modern editorial natural-history plate. Anatomically accurate: very long slender streamlined body, broad flat U-shaped head with a single ridge, mottled blue-grey skin with pale blotches, long throat grooves reaching the navel, tiny dorsal fin set far back near the tail, short slim pointed pectoral fin, wide tail fluke. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
   "modifications": [
@@ -189,8 +173,6 @@
   "sci": "Eschrichtius robustus",
   "look": "No dorsal fin: a low hump and a row of knuckles, and skin crusted with barnacles.",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "a7e6189d-ff65-4d3f-90a9-b6cfcd071426",
   "date": "2026-12-24",
   "prompt": "Scientific illustration of a single adult gray whale (Eschrichtius robustus) in exact side profile, swimming left, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey for the body and a soft pale teal for highlights, in the manner of a modern editorial natural-history plate. Anatomically accurate: robust body, narrow arched head, slate-grey skin heavily mottled with pale patches and clusters of barnacles on the head and back, no dorsal fin but a low hump followed by a row of small knuckles along the rear back, two to five short throat creases, short paddle-shaped pectoral fin, broad notched tail fluke. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
   "modifications": [
@@ -214,8 +196,6 @@
   "sci": "Orcinus orca",
   "look": "A white eye patch and a grey saddle behind the dorsal fin. The shape of the saddle and the nicks in the fin are how each whale is told apart.",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "9f5a4d3f-6d0f-474f-9028-026a4283dc80",
   "date": "2026-12-24",
   "prompt": "Scientific illustration of a single adult male killer whale, orca (Orcinus orca), in exact side profile, swimming left, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-black for the body and a soft pale teal for highlights, white eye patch, white lower jaw and belly, pale grey saddle patch behind the dorsal fin, in the manner of a modern editorial natural-history plate. Anatomically accurate: very tall straight triangular dorsal fin, large rounded paddle-shaped pectoral fin, blunt rounded head. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
   "modifications": [
@@ -239,8 +219,6 @@
   "sci": "Sphyrna lewini",
   "look": "A wide, flat head with a scalloped front edge and an eye at each tip.",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "bc43ef26-7fb0-4836-937d-329b8640dcf9",
   "date": "2026-12-24",
   "prompt": "Scientific illustration of a single adult scalloped hammerhead shark (Sphyrna lewini) in side profile swimming left, with the head turned slightly toward the viewer so the wide flat hammer-shaped head is clearly visible, mouth closed, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey for the body and a soft pale teal for highlights, pale belly, in the manner of a modern editorial natural-history plate. Anatomically accurate, with exactly these fins and no others: one tall pointed first dorsal fin above the pectoral fins, one small second dorsal fin near the tail, a pair of long sickle-shaped pectoral fins, a pair of small pelvic fins, one small anal fin below the second dorsal fin, and a tail with a very long upper lobe and a short lower lobe. Five gill slits. The front edge of the head is arched with a central notch and scalloped indentations, an eye at each tip. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
   "modifications": [
@@ -264,8 +242,6 @@
   "sci": "Sardinops sagax",
   "look": "A slender silver fish with a row of dark spots along its side.",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "9add3a55-3ace-4da6-9e3a-0a32d9bba5e3",
   "date": "2026-12-24",
   "prompt": "Scientific illustration of a single sardine, the pilchard Sardinops sagax (Clupeidae, herring family), exact lateral view facing left, the whole fish in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey along the back and a soft pale teal-silver on the flanks and belly, in the manner of a modern editorial natural-history plate. Anatomically accurate: elongated torpedo-shaped body about five times as long as deep, pointed snout, large eye, gill cover with fine radiating ridges, small scales, a single row of small dark spots along the upper flank, ONE small soft-rayed dorsal fin with a short base exactly at mid-body, no second dorsal fin, no finlets, small pectoral fin low behind the gill cover, tiny pelvic fin below the dorsal fin, small anal fin far back, narrow tail stalk, deeply forked tail with two equal pointed lobes. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
   "modifications": [
@@ -286,8 +262,6 @@
   "aspect": 2.431,
   "style": "ink and wash diagram",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "60bb65af-f9d3-433a-ab4c-14d0e918185c",
   "date": "2026-12-24",
   "prompt": "A two-panel explanatory natural-history illustration, side by side with a clear empty gap of cream paper between the panels, in one consistent style: fine dark ink line drawing with a restrained two-colour wash of deep ocean blue-grey and soft pale teal, with a few small accents of warm coral-orange, in the manner of a modern editorial magazine science plate. LEFT PANEL, Antarctic summer feeding: an underwater cross-section of cold sea with the jagged white edge of pack ice floating at the surface in the upper left; one adult humpback whale (Megaptera novaeangliae, long knobbly pectoral fins, tubercles on the head, small dorsal fin on a hump) seen from the side swimming left with its mouth open and throat grooves expanded, lunging into a dense swarm of tiny coral-orange krill that fills the water around its head. RIGHT PANEL, tropical winter breeding: an underwater cross-section of calm, clear, shallow pale-teal lagoon water with a steep green volcanic island and a small sun above the surface line; one adult female humpback whale resting just under the surface, seen from the side, with a small calf about one third of her length swimming close above her back; no krill and no other animals. Both panels are drawn at the same scale, with soft irregular watercolour edges fading into plain flat cream paper (#f4efe4). Absolutely no text, no letters, no numbers, no labels, no arrows, no frames, no border.",
   "modifications": [
@@ -322,8 +296,6 @@
   "aspect": 2.431,
   "style": "ink and wash diagram",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "0c5f7ead-4050-4def-89ea-6e99ec5e987d",
   "date": "2026-12-24",
   "prompt": "A two-panel explanatory natural-history illustration, side by side with a clear empty gap of cream paper between the panels, in one consistent style: fine dark ink line drawing with a restrained two-colour wash of deep ocean blue-grey and soft pale teal, with a few small accents of warm coral-orange, in the manner of a modern editorial magazine science plate. Both panels are underwater cross-sections of a coast cut at right angles to the shore, with green coastal hills and a beach on the LEFT edge and open sea to the right. LEFT PANEL, a wide continental shelf: the seabed slopes gently for a long way before dropping off; a broad band of cool pale-teal water lies against the shore, filled with a long dense silver shoal of small sardines swimming toward the viewer, with a few common dolphins and two sharks following and gannets plunging from the sky; far offshore beyond the shelf edge the water is tinted warm coral-orange for a warm current. RIGHT PANEL, a narrow shelf under a steep rocky bluff: the seabed drops steeply close to shore; the cool pale-teal band is squeezed into a thin strip against the rocks with the sardine shoal packed tight in it, and the warm coral-orange water presses in close. Soft irregular watercolour edges fading into plain flat cream paper (#f4efe4). Absolutely no text, no letters, no numbers, no labels, no arrows, no frames, no border.",
   "modifications": [
@@ -358,8 +330,6 @@
   "aspect": 2.431,
   "style": "ink and wash diagram",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "8764be23-cb2d-4f45-b750-dede920e1bf2",
   "date": "2026-12-24",
   "prompt": "A two-panel explanatory natural-history illustration, side by side with a clear empty gap of cream paper between the panels, in one consistent style: fine dark ink line drawing with a restrained two-colour wash of deep ocean blue-grey and soft pale teal, in the manner of a modern editorial magazine science plate. Both panels show the same steep underwater rock wall of a small volcanic island rising on the left side, in underwater cross-section. LEFT PANEL, day: sunlit pale-teal water with rays of light from the surface; a dense school of about forty scalloped hammerhead sharks (Sphyrna lewini, wide flat hammer-shaped heads, tall first dorsal fins) hanging close together beside the rock wall, all facing the same way into the current, with a few small reef fish near the rock. RIGHT PANEL, night: dark deep blue-grey open water with a pale crescent moon above the surface line and the island only a faint silhouette; just five hammerhead sharks, each alone and far apart, swimming away in different directions into the open sea. Soft irregular watercolour edges fading into plain flat cream paper (#f4efe4). Absolutely no text, no letters, no numbers, no labels, no arrows, no frames, no border.",
   "modifications": [
@@ -394,8 +364,6 @@
   "aspect": 2.431,
   "style": "ink and wash diagram",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "9ef2484d-807d-4435-a2a7-47b63e2a058b",
   "date": "2026-12-24",
   "prompt": "A two-panel explanatory natural-history illustration, side by side with a clear empty gap of cream paper between the panels, in one consistent style: fine dark ink line drawing with a restrained two-colour wash of deep ocean blue-grey and soft pale teal, with small accents of warm coral-orange, in the manner of a modern editorial magazine science plate. LEFT PANEL, summer in sheltered inland waters: an underwater cross-section of a calm strait with forested rocky islands and conifer trees above the surface line; a family group of four killer whales (Orcinus orca, black with white eye patches and grey saddle patches, one adult male with a very tall straight dorsal fin, two females with shorter curved fins, one calf) swimming together and chasing a few large silvery Chinook salmon. RIGHT PANEL, winter on the open coast: an underwater cross-section of rough grey open ocean with a distant low coastline and a wide river mouth, rain clouds above; the same four killer whales travelling in a line through darker water, with a small scattered group of salmon ahead of them. Soft irregular watercolour edges fading into plain flat cream paper (#f4efe4). Absolutely no text, no letters, no numbers, no labels, no arrows, no frames, no border.",
   "modifications": [
@@ -430,8 +398,6 @@
   "aspect": 2.431,
   "style": "ink and wash diagram",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "45ab321f-c352-42d3-af49-7020599e2a26",
   "date": "2026-12-24",
   "prompt": "A single wide explanatory natural-history illustration: an underwater cross-section of the open tropical ocean showing an upwelling dome, in fine dark ink line drawing with a restrained two-colour wash of deep ocean blue-grey and soft pale teal, with small accents of warm coral-orange, in the manner of a modern editorial magazine science plate. A thin layer of warm pale-teal surface water lies over cold deep blue-grey water; in the centre the boundary between them bulges upward into a broad smooth dome that almost reaches the surface. Where the dome nears the surface the water is filled with a dense cloud of tiny coral-orange krill. Two adult blue whales (Balaenoptera musculus: very long slender mottled blue-grey bodies, tiny dorsal fins set far back, broad flat heads) seen from the side, one lunging open-mouthed with expanded throat pleats into the krill, the other approaching. Calm sea surface and open sky above, no land. Soft irregular watercolour edges fading into plain flat cream paper (#f4efe4). Absolutely no text, no letters, no numbers, no labels, no arrows, no frames, no border.",
   "modifications": [
@@ -461,8 +427,6 @@
   "length_m": 2.2,
   "style": "flat silhouette",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "b8c86404-5c6f-4791-9ee6-9757901b8205",
   "date": "2026-12-24",
   "prompt": "Elegant flat silhouette of a single scuba diver swimming horizontally in exact side profile, facing left, body stretched out level, legs extended behind with long fins, arms relaxed along the body, wearing a mask, a regulator, a buoyancy vest and one air tank on the back, whole figure in frame with clear margin. One solid dark slate colour (#2b3440) with only two or three subtle tonal shapes for the tank, the mask and the fins, crisp clean vector-like edges, like the scale silhouettes in a science magazine infographic. Realistic adult proportions. No bubbles. Plain flat cream background (#f4efe4). No text, no labels, no border, no shadow, no water.",
   "modifications": [
@@ -483,8 +447,6 @@
   "aspect": 1.778,
   "style": "blueprint",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "51e03963-4707-43a3-8560-dfa0de0f4aa3",
   "date": "2026-12-24",
   "prompt": "A technical expedition illustration in the style of a mid-century engineering cutaway and naval blueprint: fine white and pale cyan ink lines with soft cyan wash shading on a deep navy-blue ground, precise and calm, like a diagram from a 1960 science magazine. Subject: the bathyscaphe Trieste descending into a deep ocean trench in 1960. The vessel is a long horizontal cylindrical float hull, about 18 metres long, with a small conning tower on top and a small thick steel crew sphere with one tiny round window hanging under the middle of the hull, and two ballast hoppers underneath. It is small in the frame, sinking nose-level through dark water between steep trench walls that fall away below, with a faint beam from its lamp, a few drifting particles, and the surface far above shown only as a pale band at the very top. Strong sense of depth and scale. No text, no letters, no numbers, no labels, no arrows, no frame.",
   "modifications": [
@@ -503,8 +465,6 @@
   "aspect": 1.778,
   "style": "logbook",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "4a3b2189-0c5b-4e8a-8973-1bda9771da80",
   "date": "2026-12-24",
   "prompt": "An expedition logbook illustration: loose confident graphite pencil and sepia ink sketch with a light wash of indigo and warm ochre on aged cream paper, like a field drawing made by a ship's artist, with visible pencil construction lines. Subject: HMS Challenger, a Royal Navy wooden steam-assisted corvette of the 1870s, taking a deep-sea sounding in the open Pacific on a calm morning in 1875. The ship is seen from the side, lying stopped head to wind: a long low dark wooden hull with a row of square ports, a sharp curved bow with a long bowsprit, three tall masts with square yards and ALL SAILS FURLED tight on the yards, a dense web of rigging, and one thin dark funnel between the fore and main masts trailing a little smoke. The sounding line is rove through a block hanging from the end of the main yard (the lowest yard on the middle mast), high above the deck, and from that yard-arm it drops straight down past the ship's side into the sea. The lower two thirds of the picture is a cutaway of deep indigo water in which the line descends very far to a small weighted rod near a pale seabed at the bottom edge, to show the great depth. A white ensign at the stern. No platform on the hull, no other ships, no land. No text, no handwriting, no letters, no numbers, no labels, no arrows, no frame.",
   "modifications": [
@@ -523,8 +483,6 @@
   "aspect": 1.778,
   "style": "blueprint",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "cbdff359-914d-4788-9a34-becae781e0d6",
   "date": "2026-12-24",
   "prompt": "A technical expedition illustration in the style of a mid-century engineering cutaway and naval blueprint: fine white and pale cyan ink lines with soft cyan wash shading on a deep navy-blue ground, precise and calm, like a diagram from a science magazine. The vehicle alone is coloured: its whole body is bright lime green. Subject: the one-person submersible DEEPSEA CHALLENGER arriving on the floor of a deep ocean trench in 2012. The vehicle is a tall upright slab-sided column about 7 metres high that descends vertically like a torpedo standing on end, rounded at the top with a small clear cap holding beacons, a small stabiliser fin near the top, a large clear panel on its upper side showing rows of battery modules, thrusters on its side, a tall panel of bright lamps, and at the very bottom a small steel crew sphere with one round viewport, with a jointed manipulator arm reaching out and down toward the seabed and a thin boom carrying a small light and camera beside it. It hovers upright a little above a flat, pale, featureless silt plain like fresh snow, its lamps casting a cone of light downward, a faint veil of silt rippling below, and darkness all around. Small in the frame, strong sense of depth and emptiness. No text, no letters, no numbers, no labels, no arrows, no frame.",
   "modifications": [
@@ -543,8 +501,6 @@
   "aspect": 1.778,
   "style": "blueprint",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "747bccb9-1aa8-4338-b18c-6263197f426e",
   "date": "2026-12-24",
   "prompt": "Blueprint style sentence of the house-graphics recipe, then: Alvin, 1977, over a hydrothermal vent with clams, mussels and tube worms. The full brief is in the session record of 2026-12-24.",
   "modifications": [
@@ -563,8 +519,6 @@
   "aspect": 1.778,
   "style": "blueprint",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "5b0b90f9-1369-4fbb-a906-0b18a54730e5",
   "date": "2026-12-24",
   "prompt": "Blueprint style sentence of the house-graphics recipe, then: a research ship towing an open-frame camera sled on a cable above a ship's boiler on the seabed. The full brief is in the session record of 2026-12-24.",
   "modifications": [
@@ -583,8 +537,6 @@
   "aspect": 1.778,
   "style": "blueprint",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "8f70bae5-5703-4de8-a16e-5712866e2e57",
   "date": "2026-12-24",
   "prompt": "Blueprint style sentence of the house-graphics recipe, then: the robot Deep Discoverer picking up a shark tooth among nodules, the camera sled Seirios above. The full brief is in the session record of 2026-12-24.",
   "modifications": [
@@ -603,8 +555,6 @@
   "aspect": "16:9",
   "style": "blueprint",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "4a0314aa-0aa6-4d2c-bcc5-09115a50853c",
   "date": "2026-12-24",
   "prompt": "House blueprint style sentence, then: a generic research ship, drawn as an anonymous type, centred, no text.",
   "modifications": [
@@ -621,8 +571,6 @@
   "aspect": "16:9",
   "style": "blueprint",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "5e151953-7399-4df7-ac72-68e0f3f41d18",
   "date": "2026-12-24",
   "prompt": "House blueprint style sentence, then: a generic crewed submersible, drawn as an anonymous type, centred, no text.",
   "modifications": [
@@ -639,8 +587,6 @@
   "aspect": "16:9",
   "style": "blueprint",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "cb2de13a-ed34-4b02-a453-d4bebaf3c0f1",
   "date": "2026-12-24",
   "prompt": "House blueprint style sentence, then: a generic robot on a cable, drawn as an anonymous type, centred, no text.",
   "modifications": [
@@ -657,8 +603,6 @@
   "aspect": "16:9",
   "style": "blueprint",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "8cf0f68e-66d1-407c-9374-05d434ae255c",
   "date": "2026-12-24",
   "prompt": "House blueprint style sentence, then: a generic free-swimming robot, drawn as an anonymous type, centred, no text.",
   "modifications": [
@@ -675,8 +619,6 @@
   "aspect": "16:9",
   "style": "blueprint",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "55f9c9ce-2fdd-4711-9880-3ad556b1175e",
   "date": "2026-12-24",
   "prompt": "House blueprint style sentence, then: a generic underwater habitat, drawn as an anonymous type, centred, no text.",
   "modifications": [
@@ -693,8 +635,6 @@
   "aspect": "16:9",
   "style": "blueprint",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "77e55a3f-093b-412d-9088-ac0bca935c86",
   "date": "2026-12-24",
   "prompt": "House blueprint style sentence, then: a generic towed camera sled, drawn as an anonymous type, centred, no text.",
   "modifications": [
@@ -711,8 +651,6 @@
   "aspect": "16:9",
   "style": "blueprint",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "0519269c-6205-43d7-9a07-2e301dd0b572",
   "date": "2026-12-24",
   "prompt": "House blueprint style sentence, then: a chart table for an expedition, drawn as an anonymous type, centred, no text.",
   "modifications": [
@@ -729,8 +667,6 @@
   "aspect": "16:9",
   "style": "blueprint",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "7e14fcd6-4f30-44a9-afe9-e8bc25be9535",
   "date": "2026-12-24",
   "prompt": "House blueprint style sentence, then: a globe of observing points for a programme, drawn as an anonymous type, centred, no text.",
   "modifications": [
@@ -747,8 +683,6 @@
   "aspect": "16:9",
   "style": "blueprint",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "6b8315d0-f953-485e-a799-cd381f00a49f",
   "date": "2026-12-24",
   "prompt": "House blueprint style sentence, then: a generic marine institute, drawn as an anonymous type, centred, no text.",
   "modifications": [
@@ -765,8 +699,6 @@
   "aspect": "16:9",
   "style": "blueprint",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "37796272-cbf0-45ed-9383-414eb3ee6de3",
   "date": "2026-12-24",
   "prompt": "House blueprint style sentence, then the scene as described in the habitats research note (Conshelf Two village; Vanguard habitat without lettering).",
   "modifications": [
@@ -785,8 +717,6 @@
   "aspect": "16:9",
   "style": "blueprint",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "a6660b51-abbc-4629-af12-f96d407c0fbb",
   "date": "2026-12-24",
   "prompt": "House blueprint style sentence, then the scene as described in the habitats research note (Conshelf Two village; Vanguard habitat without lettering).",
   "modifications": [
@@ -805,8 +735,6 @@
   "aspect": "16:9",
   "style": "blueprint",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "e451ac98-d540-4822-8cde-6ef07c52a917",
   "date": "2026-12-24",
   "prompt": "House blueprint style sentence, then: a 1960s research catamaran about 32 m long on two cylindrical steel pontoons joined by a deck on arches, a small wheelhouse aft on one side, a small crane, and a small white submersible on a cradle in the open well between the pontoons; no name, no text.",
   "modifications": [
@@ -828,8 +756,6 @@
   "sci": "Amblyrhynchus cristatus",
   "look": "A blunt, armoured head, a crest of spines and a long tail flattened from side to side.",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "57c68702-931e-4953-9d55-099845914308",
   "date": "2026-12-24",
   "prompt": "Scientific illustration of a single adult male Galápagos marine iguana in exact side profile, ink and watercolour wash, with the anatomy from the research note's paragraph for the illustrator; cream ground, no text.",
   "modifications": [
@@ -851,8 +777,6 @@
   "aspect": 4.396,
   "style": "flat silhouette",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "12693557-cd8f-4ae9-9536-01a15053b326",
   "date": "2026-12-24",
   "prompt": "Elegant flat silhouette of a single marine iguana in exact side profile, slate, with a blunt head, a crest of spines, sprawled clawed legs and a long tail; cream ground, no text.",
   "modifications": [
@@ -873,8 +797,6 @@
   "aspect": 1.814,
   "style": "ink and wash diagram",
   "tool": "image model",
-  "model": "nano_banana_3",
-  "job_id": "352e18cf-426f-42ee-8ff5-412e60a25e35",
   "date": "2026-12-24",
   "prompt": "An explanatory natural-history diagram in ink and watercolour wash: a cross-section of a lava shore with iguanas basking above the waterline, small ones grazing seaweed on the rock bared at low tide, and a large one feeding under water with another swimming down; no text.",
   "modifications": [

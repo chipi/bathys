@@ -98,7 +98,7 @@ def original_work():
             f"Generated with an image model from a written brief, {g['date']}; {', '.join(g['modifications'])}. Check ({g['reference']['file']}): {g['check']} Brief: {g['prompt']}",
             [{"page": "migration.html", "title": "Atlas feature articles"}]) for k, g in json.loads((M / "data" / "graphics.json").read_text()).items()],
         w("Generated illustrations", "Stand-in pictures", "The early globe, seafloor, cutaway and ship pictures", "Generated with an image model for the mockup, marked as stand-ins on the page; the tool was not recorded", used_on("img/vessel.png") + used_on("img/globe.png") + used_on("img/floor.png") + used_on("img/cutaway.png")),
-        w("Writing", "The pages' text", "Headings, Science articles, catalogue entries, captions", "Drafted with a language model (Claude) and reviewed by the owner (ADR-002); facts cite their sources, unverified ones say so", [{"page": p, "title": TITLES[p]} for p in PAGES]),
+        w("Writing", "The pages' text", "Headings, Science articles, catalogue entries, captions", "Drafted with a language model and reviewed by the owner (ADR-002); facts cite their sources, unverified ones say so", [{"page": p, "title": TITLES[p]} for p in PAGES]),
     ]
     for fam, file in (("Figtree", "figtree-var.woff2"), ("JetBrains Mono", "jbmono-var.woff2"), ("Bodoni Moda", "bodoni-italic-var.woff2"),
                       ("Source Serif 4", "sourceserif-var.woff2"), ("Nunito", "nunito-var.woff2")):

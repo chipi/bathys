@@ -44,18 +44,22 @@ const BOTTOM = [
   { href: "pulse.html", name: "Pulse", also: ["event.html"], icon: "M3 12h4l2-5 4 10 2-5h6" },
   { href: "stories-index.html", name: "Stories", also: ["stories.html"], icon: "M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4V4Zm4 5h6M9 13h6" },
   { href: "atlas.html", name: "Atlas", also: ["species.html", "vessels.html", "place.html", "places.html", "missions.html", "organizations.html", "ships.html"], icon: "M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2V6Zm5-2v14m6-12v14" },
-  { href: "sources.html", name: "More", also: ["science.html", "lab.html"], icon: "M5 12h.01M12 12h.01M19 12h.01" },
+  { more: [["science.html", "Science", "Chapters and the glossary"], ["lab.html", "Lab", "Light and pressure, by hand"], ["sources.html", "Sources and credits", "Where every number and picture comes from"]],
+    name: "More", also: ["science.html", "lab.html", "sources.html", "credits.html", "colophon.html", "library.html"], icon: "M5 12h.01M12 12h.01M19 12h.01" },
 ];
 
 const params = new URLSearchParams(location.search);
 const current = FLAVORS.some((f) => f.id === params.get("f")) ? params.get("f") : "lumen";
 document.documentElement.dataset.f = current;
 
+// The Science Lens is carried in the address, never stored: a link keeps it on, a reload keeps it on.
+let lensOn = params.get("lens") === "on";
+
 const here = location.pathname.split("/").pop() || "index.html";
 
 function withFlavor(href, flavor = current) {
   const [path, hash] = href.split("#");
-  return `${path}?f=${flavor}${hash ? "#" + hash : ""}`;
+  return `${path}?f=${flavor}${lensOn ? "&lens=on" : ""}${hash ? "#" + hash : ""}`;
 }
 
 function el(tag, attrs = {}, children = []) {
@@ -104,7 +108,9 @@ function siteHeader() {
   nav.append(list);
   const search = el("button", { class: "search", type: "button", "aria-label": "Search Bathys" });
   search.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="search-hint">Search</span>';
-  header.append(nav, search);
+  const lens = el("button", { class: "lens-btn", type: "button", "aria-pressed": String(lensOn), "aria-label": "Science Lens: the science behind what is on this page" });
+  lens.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg><span class="lens-hint">Lens</span>';
+  header.append(nav, lens, search);
   langPicker(header);
   return header;
 }
@@ -112,10 +118,25 @@ function siteHeader() {
 function bottomBar() {
   const nav = el("nav", { class: "bottom-bar", "aria-label": "Main, mobile" });
   for (const b of BOTTOM) {
-    const a = el("a", { href: withFlavor(b.href) });
+    const a = b.more ? el("button", { type: "button", "aria-haspopup": "true", "aria-expanded": "false" }) : el("a", { href: withFlavor(b.href) });
     a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${b.icon}"/></svg><span>${b.name}</span>`;
-    if (isHere(b)) a.setAttribute("aria-current", "page");
+    if (b.more ? b.also.includes(here) : isHere(b)) a.setAttribute("aria-current", "page");
     nav.append(a);
+    if (b.more) {
+      const sheet = el("div", { class: "more-sheet", hidden: "" });
+      const ul = el("ul", { role: "list" });
+      for (const [href, name, what] of b.more) {
+        const l = el("a", { href: withFlavor(href) }, [el("b", { text: name }), el("span", { text: what })]);
+        if (href === here) l.setAttribute("aria-current", "page");
+        ul.append(el("li", {}, [l]));
+      }
+      sheet.append(ul);
+      const set = (open) => { sheet.hidden = !open; a.setAttribute("aria-expanded", String(open)); };
+      a.addEventListener("click", () => { set(sheet.hidden); if (!sheet.hidden) sheet.querySelector("a").focus(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) { set(false); a.focus(); } });
+      document.addEventListener("click", (e) => { if (!sheet.hidden && !sheet.contains(e.target) && !a.contains(e.target)) set(false); });
+      document.body.append(sheet);
+    }
   }
   return nav;
 }
@@ -417,6 +438,66 @@ function searchDialog() {
   });
 }
 
+// The Science Lens: with it on, the things on a page that Science explains are marked, and a note beside the page says
+// what each is and links to its chapter. The notes are the glossary's own sentences; nothing is written twice.
+const LENS = [
+  [/anomal/i, "gl-anomaly", "sst", "Sea surface temperature"], [/heatwave/i, "gl-marine-heatwave", "heatwaves", "Marine heatwaves"],
+  [/bleaching/i, "gl-bleaching-alert", "bleaching", "Bleaching"], [/baseline|climatolog/i, "gl-climatology", "sst", "Sea surface temperature"],
+  [/\bargo\b|floats?\b/i, "gl-argo-program", "argo", "Argo"], [/bathymetry|seafloor/i, "gl-bathymetry", "mapping", "Mapping the seafloor"],
+  [/\bvents?\b/i, "gl-hydrothermal-vent", "vents", "Vents"], [/protected area/i, "gl-mpa", null, null], [/sightings|biodiversity/i, "gl-obis", null, null],
+  [/robots? on a cable|\bROV\b/i, "gl-rov", "ships", "Research ships"], [/free robots?|\bAUV\b/i, "gl-auv", "ships", "Research ships"],
+  [/crewed submersible|\bHOV\b/i, "gl-hov", "ships", "Research ships"], [/sunlit|twilight|midnight|depth zone/i, "gl-depth-zone", "light", "Light, 101"],
+  [/thermocline/i, "gl-thermocline", "below", "Below the surface"], [/red list|\bIUCN\b/i, "gl-iucn-red-list", null, null],
+];
+function scienceLens() {
+  const btn = document.querySelector(".lens-btn"); if (!btn) return;
+  const panel = el("aside", { class: "lens-panel", hidden: "", "aria-label": "Science Lens" });
+  document.body.append(panel);
+  let notes = [], cur = 0;
+  const scan = () => {
+    document.querySelectorAll(".lens-mark").forEach((x) => { x.classList.remove("lens-mark", "is-cur"); x.removeAttribute("data-lens-n"); });
+    notes = [];
+    if (here === "science.html") return;
+    const root = document.querySelector("main") || document.body;
+    const cands = [...root.querySelectorAll("h1,h2,h3,h4,th,dt,label,summary,button,b,i,span,a,li")].filter((x) => !x.children.length && x.offsetParent && x.textContent.trim().length > 2 && x.textContent.trim().length < 64);
+    for (const [re, gid, ch, chName] of LENS) {
+      const hit = cands.find((x) => re.test(x.textContent) && !x.classList.contains("lens-mark"));
+      const g = GLOSSARY.find((y) => y.id === gid);
+      if (!hit || !g) continue;
+      hit.classList.add("lens-mark"); hit.dataset.lensN = String(notes.length + 1);
+      notes.push({ hit, g, ch, chName });
+    }
+  };
+  const show = () => {
+    panel.hidden = !lensOn; document.documentElement.dataset.lens = lensOn ? "on" : "off"; btn.setAttribute("aria-pressed", String(lensOn));
+    if (!lensOn) return;
+    const head = `<p class="lens-k"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg>Science Lens<button type="button" class="lens-x" aria-label="Turn the Lens off">×</button></p>`;
+    if (!notes.length) {
+      panel.innerHTML = head + (here === "science.html" ? `<p class="lens-d">You are in Science. The Lens marks, on every other page, what these chapters explain.</p>` : `<p class="lens-d">Nothing on this page has a note yet.</p><p class="lens-go"><a href="${withFlavor("science.html")}">Open Science →</a></p>`);
+    } else {
+      cur = Math.max(0, Math.min(cur, notes.length - 1)); const n = notes[cur];
+      notes.forEach((x, k) => x.hit.classList.toggle("is-cur", k === cur));
+      const two = n.g.d.split(/(?<=\.)\s+/).slice(0, 2).join(" ");
+      panel.innerHTML = head + `<p class="lens-n"><b>${cur + 1}</b> of ${notes.length} on this page</p><h2 class="lens-t">${n.g.t}</h2><p class="lens-d">${two}</p>
+        <p class="lens-go"><a href="${withFlavor("science.html#" + (n.ch || n.g.id))}">${n.ch ? "Read the chapter: " + n.chName : "In the glossary"} →</a></p>
+        <p class="lens-nav"><button type="button" data-lens-step="-1" ${cur ? "" : "disabled"}>← Previous</button><button type="button" data-lens-step="1" ${cur < notes.length - 1 ? "" : "disabled"}>Next →</button></p>`;
+    }
+    panel.querySelector(".lens-x").addEventListener("click", () => toggle(false));
+    panel.querySelectorAll("[data-lens-step]").forEach((b) => b.addEventListener("click", () => { cur += Number(b.dataset.lensStep); show(); notes[cur].hit.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }));
+  };
+  const toggle = (on) => {
+    lensOn = on;
+    const u = new URL(location.href); if (on) u.searchParams.set("lens", "on"); else u.searchParams.delete("lens"); history.replaceState(null, "", u);
+    document.querySelectorAll("a[href]").forEach((a) => { const h = a.getAttribute("href"); if (/^[a-z-]+\.html\?f=/.test(h)) a.setAttribute("href", on ? (h.includes("lens=on") ? h : h.replace(/(\?f=[a-z]+)/, "$1&lens=on")) : h.replace("&lens=on", "")); });
+    if (on) scan(); show();
+    if (!on) document.querySelectorAll(".lens-mark").forEach((x) => x.classList.remove("lens-mark", "is-cur"));
+  };
+  btn.addEventListener("click", () => toggle(!lensOn));
+  document.addEventListener("click", (e) => { const mk = e.target.closest(".lens-mark"); if (!mk || !lensOn) return; const k = notes.findIndex((x) => x.hit === mk); if (k < 0) return; e.preventDefault(); e.stopPropagation(); cur = k; show(); }, true);
+  // Catalogue cards and panels are drawn after load; look again once they are there.
+  if (lensOn) { scan(); show(); setTimeout(() => { scan(); show(); }, 700); } else document.documentElement.dataset.lens = "off";
+}
+
 function init() {
   document.body.prepend(compareBar());
   const slot = document.querySelector("[data-site-header]");
@@ -434,6 +515,7 @@ function init() {
   globeStates();
   searchDialog();
   glossary();
+  scienceLens();
   const panel = document.getElementById("g-panel");
   const hint = document.querySelector(".g-hint");
   document.querySelectorAll(".g-pin[aria-pressed]").forEach((pin) => {
