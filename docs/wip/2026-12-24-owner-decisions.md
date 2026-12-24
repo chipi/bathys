@@ -30,6 +30,9 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D20 | The order of the one build | "Static part first, then data": part 1 is the site built from files (Home, the Atlas with its five catalogues, feature articles, Science with the Lens, the Lab, Sources, search); part 2 is the platform side (jobs, tables, routes, Pulse and events); part 3 is the Globe on the real engine with its layers. One V1 and one release; each RFC closes at its part. Closes O94 | The definition set §4; TA `map`; ADR-011; every RFC's closing slice |
 | D21 | The ADRs of this pass that later answers overtook | "Correct in place, this once": ADR-003 to ADR-012 are drafts of the definition pass and are corrected directly, each with a Changelog line. The append-only rule applies from the sign-off of the set | ADR-003 to ADR-012, each with a Changelog line |
 | D22 | Private repository details that reached this repository's history | "Leave the history": the file names and commit id stay in the earlier versions; no rewrite | none |
+| D23 | May the spike install the web framework and what the extension needs? | "Yes, as the start of the real app": they are installed where the real web app and the extension will live, so the spike's code is the first commit of part 1 and not a throwaway. The stack is the sister project Orrery's (SvelteKit with its static adapter). Closes O92 | RFC-017, RFC-016, RFC-015 (not yet) |
+| D24 | Where do pictures live for the real build? | "Ours committed, others fetched before the build": our own drawings, renders and the owner's photographs are committed after their rights are checked; other people's pictures are fetched by a separate command from their recorded source, checked against a stored checksum, and kept beside the repository. Closes O93 | TA §constraints/hermetic-build, RFC-015, RFC-007 (not yet) |
+| D25 | May the player's toolchain files be copied into this public repository? | "Copy what is generic": files with nothing product-specific (lint and format configuration, a generic CI skeleton) are copied; anything that names the player's services or infrastructure is rewritten. Closes O90 | RFC-016 (not yet) |
 
 ## Already said by the owner, found when the writers asked
 
@@ -76,7 +79,7 @@ same thing. Grouped by what they hold up; asked in this order.
 
 | # | Question | What waits on it |
 |---|---|---|
-| O50 | Are a heatwave, a float and an institute places? The places catalogue holds all three; or do they live only as an event, an asset and an organization | RFC-004, PRD-004 |
+| O50 | Are a heatwave, a float and an institute places? Asked 2026-12-25; the owner set it aside, in his words: "Lets ignore heatwaves and floats for now". Not decided; the institute was not answered | RFC-004, PRD-004 |
 | O51 | Must every operator be an organization entry with sources? Seven operator keys have none, and two are partnerships | RFC-004 |
 | O52 | When the platform gives an object its own id, does the Bathys address stay? | RFC-004, TA §contracts/atlas-id |
 | O53 | Does a reader see what was corrected on an entry, or only when it was checked? | RFC-004, RFC-007 |
@@ -113,14 +116,12 @@ same thing. Grouped by what they hold up; asked in this order.
 
 | # | Question | What waits on it |
 |---|---|---|
-| O90 | The sister product's player is not public. May its make targets and CI files be copied into this public repository, or are they rewritten? | RFC-016 |
 | O91 | Jobs: our own worker now, or build the platform's data jobs first? May the platform pin name a commit not yet on its main branch? | RFC-001, RFC-016 |
-| O92 | May the spike install the web framework and what the extension needs, in a folder of its own? Which development dependencies are approved for the first scaffold? | RFC-017, RFC-016 |
-| O93 | Git tracks none of the mock-up's pictures. May our drawings be committed, and other people's be fetched at build time? | RFC-015, RFC-007 |
 | O95 | The second sea imagery set (956 MB): ship it, replace the older one, or leave it out? | RFC-011 |
 
 ## Changelog
 
+- 2026-12-25 · D23 to D25 answered; O50 set aside by the owner.
 - 2026-12-25 · The "written into" cells brought up to date after the second revision.
 - 2026-12-24 · D18 settled (no guided tours in V1); D20 to D22 answered after the independent review.
 - 2026-12-24 · D17's "written into" corrected: the row named three places where it was not written (found by the independent review).
