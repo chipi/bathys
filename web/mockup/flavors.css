@@ -1010,3 +1010,23 @@ body.gal-open { overflow: hidden; }
 /* The dark flavour never shows a white page: the root carries the ground colour under any fixed gradient, so a long
    page, an overscroll or a full-page capture stays dark. */
 html[data-f="lumen"] { background: #050b14; }
+
+/* The "All" tile: four pictures in a square */
+.ct-mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1px; }
+.ct-mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 0; }
+
+/* The "All" tile reads over its pictures */
+.cat-tile .ct-mosaic { opacity: 0.45; } .cat-tile:hover .ct-mosaic, .cat-tile.is-on .ct-mosaic { opacity: 0.6; }
+
+/* The tab row never cuts a tab off: labels stay on one line, and on a phone they tighten so six tabs fit;
+   if they still do not fit, the row scrolls sideways and fades at the right edge. */
+/* a scrolling box in the panel's grid gets a zero-height row unless the rows are sized to their content */
+.cat-panel { grid-auto-rows: max-content; }
+.cp-tabs { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; } .cp-tabs::-webkit-scrollbar { display: none; }
+.cp-tabs button { white-space: nowrap; flex: none; }
+@media (max-width: 560px) {
+  .cp-tabs { gap: 0; justify-content: space-between; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); padding-right: 12px; }
+  .cp-tabs button { font-size: 0.66rem; letter-spacing: 0.02em; padding: 10px 5px; min-height: 44px; }
+  .cp-n { padding: 0 4px; margin-left: 2px; font-size: 0.58rem; }
+  .cp-fig .cp-img { aspect-ratio: 16 / 9; object-fit: cover; }
+}

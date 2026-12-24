@@ -597,5 +597,167 @@
   },
   "check": "Redrawn after review. A white foam block over an open frame with two arms; an open tubular camera sled above on its cable; a seabed densely covered with nodules and one small dark tooth: matches the descriptions.",
   "checked_by": "Claude, by eye against the written descriptions after an independent review; not against reference photographs; the owner's review is pending"
+ },
+ "kind-ship": {
+  "file": "kind-ship.jpg",
+  "aspect": "16:9",
+  "style": "blueprint",
+  "tool": "image model",
+  "model": "nano_banana_3",
+  "job_id": "4a0314aa-0aa6-4d2c-bcc5-09115a50853c",
+  "date": "2026-12-24",
+  "prompt": "House blueprint style sentence, then: a generic research ship, drawn as an anonymous type, centred, no text.",
+  "modifications": [
+   "resized to 1200 px"
+  ],
+  "reference": {
+   "file": "none: a kind, not a particular thing"
+  },
+  "check": "A stand-in for entries with no photo; shows a kind, and its caption says so.",
+  "checked_by": "Claude, by eye; the owner's review is pending"
+ },
+ "kind-hov": {
+  "file": "kind-hov.jpg",
+  "aspect": "16:9",
+  "style": "blueprint",
+  "tool": "image model",
+  "model": "nano_banana_3",
+  "job_id": "5e151953-7399-4df7-ac72-68e0f3f41d18",
+  "date": "2026-12-24",
+  "prompt": "House blueprint style sentence, then: a generic crewed submersible, drawn as an anonymous type, centred, no text.",
+  "modifications": [
+   "resized to 1200 px"
+  ],
+  "reference": {
+   "file": "none: a kind, not a particular thing"
+  },
+  "check": "A stand-in for entries with no photo; shows a kind, and its caption says so.",
+  "checked_by": "Claude, by eye; the owner's review is pending"
+ },
+ "kind-rov": {
+  "file": "kind-rov.jpg",
+  "aspect": "16:9",
+  "style": "blueprint",
+  "tool": "image model",
+  "model": "nano_banana_3",
+  "job_id": "cb2de13a-ed34-4b02-a453-d4bebaf3c0f1",
+  "date": "2026-12-24",
+  "prompt": "House blueprint style sentence, then: a generic robot on a cable, drawn as an anonymous type, centred, no text.",
+  "modifications": [
+   "resized to 1200 px"
+  ],
+  "reference": {
+   "file": "none: a kind, not a particular thing"
+  },
+  "check": "A stand-in for entries with no photo; shows a kind, and its caption says so.",
+  "checked_by": "Claude, by eye; the owner's review is pending"
+ },
+ "kind-auv": {
+  "file": "kind-auv.jpg",
+  "aspect": "16:9",
+  "style": "blueprint",
+  "tool": "image model",
+  "model": "nano_banana_3",
+  "job_id": "8cf0f68e-66d1-407c-9374-05d434ae255c",
+  "date": "2026-12-24",
+  "prompt": "House blueprint style sentence, then: a generic free-swimming robot, drawn as an anonymous type, centred, no text.",
+  "modifications": [
+   "resized to 1200 px"
+  ],
+  "reference": {
+   "file": "none: a kind, not a particular thing"
+  },
+  "check": "A stand-in for entries with no photo; shows a kind, and its caption says so.",
+  "checked_by": "Claude, by eye; the owner's review is pending"
+ },
+ "kind-habitat": {
+  "file": "kind-habitat.jpg",
+  "aspect": "16:9",
+  "style": "blueprint",
+  "tool": "image model",
+  "model": "nano_banana_3",
+  "job_id": "55f9c9ce-2fdd-4711-9880-3ad556b1175e",
+  "date": "2026-12-24",
+  "prompt": "House blueprint style sentence, then: a generic underwater habitat, drawn as an anonymous type, centred, no text.",
+  "modifications": [
+   "resized to 1200 px"
+  ],
+  "reference": {
+   "file": "none: a kind, not a particular thing"
+  },
+  "check": "A stand-in for entries with no photo; shows a kind, and its caption says so.",
+  "checked_by": "Claude, by eye; the owner's review is pending"
+ },
+ "kind-tow": {
+  "file": "kind-tow.jpg",
+  "aspect": "16:9",
+  "style": "blueprint",
+  "tool": "image model",
+  "model": "nano_banana_3",
+  "job_id": "77e55a3f-093b-412d-9088-ac0bca935c86",
+  "date": "2026-12-24",
+  "prompt": "House blueprint style sentence, then: a generic towed camera sled, drawn as an anonymous type, centred, no text.",
+  "modifications": [
+   "resized to 1200 px"
+  ],
+  "reference": {
+   "file": "none: a kind, not a particular thing"
+  },
+  "check": "A stand-in for entries with no photo; shows a kind, and its caption says so.",
+  "checked_by": "Claude, by eye; the owner's review is pending"
+ },
+ "kind-exp": {
+  "file": "kind-exp.jpg",
+  "aspect": "16:9",
+  "style": "blueprint",
+  "tool": "image model",
+  "model": "nano_banana_3",
+  "job_id": "0519269c-6205-43d7-9a07-2e301dd0b572",
+  "date": "2026-12-24",
+  "prompt": "House blueprint style sentence, then: a chart table for an expedition, drawn as an anonymous type, centred, no text.",
+  "modifications": [
+   "resized to 1200 px"
+  ],
+  "reference": {
+   "file": "none: a kind, not a particular thing"
+  },
+  "check": "A stand-in for entries with no photo; shows a kind, and its caption says so.",
+  "checked_by": "Claude, by eye; the owner's review is pending"
+ },
+ "kind-prog": {
+  "file": "kind-prog.jpg",
+  "aspect": "16:9",
+  "style": "blueprint",
+  "tool": "image model",
+  "model": "nano_banana_3",
+  "job_id": "7e14fcd6-4f30-44a9-afe9-e8bc25be9535",
+  "date": "2026-12-24",
+  "prompt": "House blueprint style sentence, then: a globe of observing points for a programme, drawn as an anonymous type, centred, no text.",
+  "modifications": [
+   "resized to 1200 px"
+  ],
+  "reference": {
+   "file": "none: a kind, not a particular thing"
+  },
+  "check": "A stand-in for entries with no photo; shows a kind, and its caption says so.",
+  "checked_by": "Claude, by eye; the owner's review is pending"
+ },
+ "kind-org": {
+  "file": "kind-org.jpg",
+  "aspect": "16:9",
+  "style": "blueprint",
+  "tool": "image model",
+  "model": "nano_banana_3",
+  "job_id": "6b8315d0-f953-485e-a799-cd381f00a49f",
+  "date": "2026-12-24",
+  "prompt": "House blueprint style sentence, then: a generic marine institute, drawn as an anonymous type, centred, no text.",
+  "modifications": [
+   "resized to 1200 px"
+  ],
+  "reference": {
+   "file": "none: a kind, not a particular thing"
+  },
+  "check": "A stand-in for entries with no photo; shows a kind, and its caption says so.",
+  "checked_by": "Claude, by eye; the owner's review is pending"
  }
 }

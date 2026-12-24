@@ -17,12 +17,14 @@ const KIND_ICON = {
 };
 Object.assign(KIND_ICON, C.icons || {});
 let credits = {};
+// An entry with no openly licensed photo shows a drawing of its kind, never of the thing itself.
+const STAND = { ship: "ship", hov: "hov", rov: "rov", auv: "auv", habitat: "habitat", tow: "tow", exp: "exp", cruise: "exp", prog: "prog" };
 const icon = (k) => `<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${KIND_ICON[k] || ""}</svg>`;
 const pic = (a, cls) => {
   const c = credits[a.pic || a.id];
   return c && c.file
     ? `<img class="${cls}" src="img/assets/${esc(c.file)}" alt="${esc(a.name)}" loading="lazy">`
-    : `<div class="${cls} cat-art" style="--org:${O[a.org].color}">${icon(a.kind)}</div>`;
+    : `<img class="${cls} cat-stand" src="img/graphics/kind-${STAND[a.kind] || "org"}.jpg" alt="A drawing of a typical ${esc((K[a.kind] || {}).one || "entry").toLowerCase()}; no photo of ${esc(a.name)} yet" loading="lazy">`;
 };
 const orgChip = (a) => `<span class="cat-org" style="--org:${O[a.org].color}">${esc(O[a.org].short || O[a.org].name)}</span>`;
 const verify = (a) => (a.v ? "" : ' <span class="sample">to verify</span>');
@@ -43,8 +45,11 @@ function card(a) {
 
 function tiles() {
   const box = $(".cat-tiles");
-  const all = `<button type="button" class="cat-tile is-on" data-k="all"><span class="ct-name">All</span><span class="ct-n">${A.length}</span></button>`;
-  box.innerHTML = all + Object.entries(K).map(([k, v]) => {
+  // "All" shows four pictures, one from each of the first kinds that has one; a kind with no entries gets no tile.
+  const withPic = (a) => credits[a.pic || a.id] && credits[a.pic || a.id].file;
+  const four = Object.keys(K).map((k) => A.find((a) => a.kind === k && withPic(a))).filter(Boolean).concat(A.filter(withPic)).filter((a, i, l) => l.findIndex((b) => (b.pic || b.id) === (a.pic || a.id)) === i).slice(0, 4);
+  const all = `<button type="button" class="cat-tile is-on" data-k="all">${four.length ? `<span class="ct-img ct-mosaic">${four.map((a) => `<img src="img/assets/${esc(credits[a.pic || a.id].file)}" alt="" loading="lazy">`).join("")}</span>` : ""}<span class="ct-name">All</span><span class="ct-n">${A.length}</span></button>`;
+  box.innerHTML = all + Object.entries(K).filter(([k]) => A.some((a) => a.kind === k)).map(([k, v]) => {
     const items = A.filter((a) => a.kind === k);
     const lead = items.find((a) => credits[a.id] && credits[a.id].file) || items[0];
     const dots = items.map((a) => `<i style="background:${O[a.org].color}"></i>`).join("");
@@ -115,7 +120,7 @@ function open(id, push = true) {
       <button type="button" class="cp-close" aria-label="Close">×</button>
       <h2>${esc(a.name)}</h2><p class="cp-curio">${esc(a.curio)}${verify(a)}${a.sample ? ' <span class="sample">sample</span>' : ""}</p>
     </div>
-    <figure class="cp-fig">${pic(a, "cp-img")}<figcaption class="stamp">${c.file ? `${esc(c.author_or_credit || "")} · ${esc(c.licence || "")}` : "No openly licensed photo yet: a drawing stands in"}</figcaption></figure>
+    <figure class="cp-fig">${pic(a, "cp-img")}<figcaption class="stamp">${c.file ? `${esc(c.author_or_credit || "")} · ${esc(c.licence || "")}` : `Bathys illustration · a typical ${esc((K[a.kind] || {}).one || "entry").toLowerCase()}, not ${esc(a.name)} · no openly licensed photo yet`}</figcaption></figure>
     <div class="cp-tabs" role="tablist"><button role="tab" aria-selected="true" data-t="ov">Overview</button>${a.story ? '<button role="tab" aria-selected="false" data-t="story">Story</button>' : ""}${nMs ? `<button role="tab" aria-selected="false" data-t="ms">Missions <span class="cp-n">${nMs}</span></button>` : ""}<button role="tab" aria-selected="false" data-t="pics">Pictures${pix.length ? ` <span class="cp-n">${pix.length}</span>` : ""}</button><button role="tab" aria-selected="false" data-t="data">Data</button><button role="tab" aria-selected="false" data-t="src">Sources</button></div>
     <section data-tab="ov"><dl class="cp-specs">${tiles}</dl>${about}
       ${fl ? `<h3>${C.self ? "Runs" : "Assets"}</h3><div class="cp-fleet">${fl}</div>` : ""}

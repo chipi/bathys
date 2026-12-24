@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T16:07:39+00:00",
+ "generated_at": "2026-12-24T16:24:29+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -456,6 +456,114 @@
    "item": "Story drawing: ex2605",
    "what": "A drawing for a mission's story",
    "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1600 px wide. Check (the vessel descriptions in the expedition research note): Redrawn after review. A white foam block over an open frame with two arms; an open tubular camera sled above on its cable; a seabed densely covered with nodules and one small dark tooth: matches the descriptions. Brief: Blueprint style sentence of the house-graphics recipe, then: the robot Deep Discoverer picking up a shark tooth among nodules, the camera sled Seirios above. The full brief is in the session record of 2026-12-24.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Stand-in for a kind: ship",
+   "what": "A drawing of a kind of entry, shown where an entry has no photo",
+   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1200 px. Check (none: a kind, not a particular thing): A stand-in for entries with no photo; shows a kind, and its caption says so. Brief: House blueprint style sentence, then: a generic research ship, drawn as an anonymous type, centred, no text.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Stand-in for a kind: hov",
+   "what": "A drawing of a kind of entry, shown where an entry has no photo",
+   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1200 px. Check (none: a kind, not a particular thing): A stand-in for entries with no photo; shows a kind, and its caption says so. Brief: House blueprint style sentence, then: a generic crewed submersible, drawn as an anonymous type, centred, no text.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Stand-in for a kind: rov",
+   "what": "A drawing of a kind of entry, shown where an entry has no photo",
+   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1200 px. Check (none: a kind, not a particular thing): A stand-in for entries with no photo; shows a kind, and its caption says so. Brief: House blueprint style sentence, then: a generic robot on a cable, drawn as an anonymous type, centred, no text.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Stand-in for a kind: auv",
+   "what": "A drawing of a kind of entry, shown where an entry has no photo",
+   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1200 px. Check (none: a kind, not a particular thing): A stand-in for entries with no photo; shows a kind, and its caption says so. Brief: House blueprint style sentence, then: a generic free-swimming robot, drawn as an anonymous type, centred, no text.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Stand-in for a kind: habitat",
+   "what": "A drawing of a kind of entry, shown where an entry has no photo",
+   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1200 px. Check (none: a kind, not a particular thing): A stand-in for entries with no photo; shows a kind, and its caption says so. Brief: House blueprint style sentence, then: a generic underwater habitat, drawn as an anonymous type, centred, no text.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Stand-in for a kind: tow",
+   "what": "A drawing of a kind of entry, shown where an entry has no photo",
+   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1200 px. Check (none: a kind, not a particular thing): A stand-in for entries with no photo; shows a kind, and its caption says so. Brief: House blueprint style sentence, then: a generic towed camera sled, drawn as an anonymous type, centred, no text.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Stand-in for a kind: exp",
+   "what": "A drawing of a kind of entry, shown where an entry has no photo",
+   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1200 px. Check (none: a kind, not a particular thing): A stand-in for entries with no photo; shows a kind, and its caption says so. Brief: House blueprint style sentence, then: a chart table for an expedition, drawn as an anonymous type, centred, no text.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Stand-in for a kind: prog",
+   "what": "A drawing of a kind of entry, shown where an entry has no photo",
+   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1200 px. Check (none: a kind, not a particular thing): A stand-in for entries with no photo; shows a kind, and its caption says so. Brief: House blueprint style sentence, then: a globe of observing points for a programme, drawn as an anonymous type, centred, no text.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Stand-in for a kind: org",
+   "what": "A drawing of a kind of entry, shown where an entry has no photo",
+   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1200 px. Check (none: a kind, not a particular thing): A stand-in for entries with no photo; shows a kind, and its caption says so. Brief: House blueprint style sentence, then: a generic marine institute, drawn as an anonymous type, centred, no text.",
    "used_on": [
     {
      "page": "migration.html",
