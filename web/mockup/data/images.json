@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T18:03:17+00:00",
+ "generated_at": "2026-12-24T18:07:41+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -491,9 +491,9 @@
    "path": "img/assets/sp-350.jpg",
    "source": "commons",
    "source_type": "commons",
-   "title": "File:Flying-saucer.jpg",
-   "author": "U. S. Navy",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Flying-saucer.jpg",
+   "title": "File:Het duikschot Denise wordt voorgesteld in de haven van Marseille, asset l2QDRC8EqUAtZ93qJKw6ohdO.tif",
+   "author": "Unknown author, 1959",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Het_duikschot_Denise_wordt_voorgesteld_in_de_haven_van_Marseille,_asset_l2QDRC8EqUAtZ93qJKw6ohdO.tif",
    "licence": "Public domain",
    "licence_url": "",
    "modifications": [
@@ -621,6 +621,111 @@
    "author": "NOAA",
    "source_url": "https://commons.wikimedia.org/wiki/File:Alvin_(DSV-2)_aboard_support_ship_Lulu_1971.jpg",
    "licence": "Public domain",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-sp-350-crane",
+   "path": "img/assets/sp-350-crane.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Flying-saucer.jpg",
+   "author": "U. S. Navy",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Flying-saucer.jpg",
+   "licence": "Public domain",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-sp-350-1976",
+   "path": "img/assets/sp-350-1976.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Soucoupe Plongeante.jpg",
+   "author": "Office of the Oceanographer of the Navy",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Soucoupe_Plongeante.jpg",
+   "licence": "Public domain",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-scripps",
+   "path": "img/assets/scripps.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:2024 rvrobertgordonsproul marfac.jpg",
+   "author": "Wünderbrot",
+   "source_url": "https://commons.wikimedia.org/wiki/File:2024_rvrobertgordonsproul_marfac.jpg",
+   "licence": "CC0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-jamstec",
+   "path": "img/assets/jamstec.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:JAMSTEC Deep Sea ROV kaikou7000.jpg",
+   "author": "nattou",
+   "source_url": "https://commons.wikimedia.org/wiki/File:JAMSTEC_Deep_Sea_ROV_kaikou7000.jpg",
+   "licence": "Public domain",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-osu",
+   "path": "img/assets/osu.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Hatfield Marine Science Center, Newport, 2022.jpg",
+   "author": "Rickymouser45",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Hatfield_Marine_Science_Center,_Newport,_2022.jpg",
+   "licence": "CC BY-SA 4.0",
    "licence_url": "",
    "modifications": [
     "downloaded at 1280 px wide",

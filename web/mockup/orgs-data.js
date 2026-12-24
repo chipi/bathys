@@ -19,7 +19,7 @@ window.ORG_ITEMS = [
   { id: "ifremer", org: "ifremer", name: "Ifremer", kind: "gov", type: "Government institute", status: "active", years: "", v: false, pic: "nautile",
     curio: "Runs Nautile, a crewed submersible rated to 6,000 m.", lede: "France's national institute for ocean science.",
     specs: [["Based in", "France"], ["Kind", "Government institute"]], links: [["Ifremer", "https://www.ifremer.fr/en", "operator"]] },
-  { id: "jamstec", org: "jamstec", name: "JAMSTEC", kind: "gov", type: "Government agency", status: "active", years: "", v: false, pic: "shinkai-6500",
+  { id: "jamstec", org: "jamstec", name: "JAMSTEC", kind: "gov", type: "Government agency", status: "active", years: "", v: false,
     curio: "Runs the drilling ship Chikyu and the submersible Shinkai 6500.", lede: "Japan's agency for marine-earth science and technology.",
     specs: [["Based in", "Japan"], ["Kind", "Government agency"]], links: [["JAMSTEC", "https://www.jamstec.go.jp/e/", "operator"]] },
   { id: "tamu", org: "tamu", name: "Texas A&M University", kind: "inst", type: "University", status: "active", years: "", v: false, pic: "joides-resolution",

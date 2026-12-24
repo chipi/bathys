@@ -402,10 +402,26 @@
  },
  "sp-350": {
   "file": "sp-350.jpg",
-  "title": "File:Flying-saucer.jpg",
-  "author_or_credit": "U. S. Navy",
+  "title": "File:Het duikschot Denise wordt voorgesteld in de haven van Marseille, asset l2QDRC8EqUAtZ93qJKw6ohdO.tif",
+  "author_or_credit": "Unknown author, 1959",
   "licence": "Public domain",
-  "source_page_url": "https://commons.wikimedia.org/wiki/File:Flying-saucer.jpg"
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Het_duikschot_Denise_wordt_voorgesteld_in_de_haven_van_Marseille,_asset_l2QDRC8EqUAtZ93qJKw6ohdO.tif",
+  "score": 3.0,
+  "model_score": 3,
+  "subject": "A crowd of people gathered around the SP-350 Denise diving saucer on a dock.",
+  "focal": [
+   0.5,
+   0.5
+  ],
+  "picked": "hero",
+  "why": "The saucer fills the frame on the day it was shown in Marseille, July 1959, and the file is large. Marked 3: black and white with a crowd around it. No candidate reached 4; a photograph at 3 of the real thing stays, and the entry is listed for the owner's photographs.",
+  "rejected": [
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:J._Picard-et-SP-350-1964.jpg",
+    "score": 2.0,
+    "reason": "Indoors with a person working on it, and under 600 px."
+   }
+  ]
  },
  "starfish-house": {
   "file": "starfish-house.jpg",
@@ -453,5 +469,82 @@
   "model_score": 2,
   "picked": "gallery",
   "why": "Shows the deck and Alvin in its cradle; the ship herself is not the subject, so it is not the hero."
+ },
+ "sp-350-crane": {
+  "file": "sp-350-crane.jpg",
+  "title": "File:Flying-saucer.jpg",
+  "author_or_credit": "U. S. Navy",
+  "licence": "Public domain",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Flying-saucer.jpg",
+  "caption": "The saucer lifted by a crane",
+  "score": 3.0,
+  "model_score": 3,
+  "picked": "gallery",
+  "why": "Shows it in colour going into the water, but the crane dominates the frame."
+ },
+ "sp-350-1976": {
+  "file": "sp-350-1976.jpg",
+  "title": "File:Soucoupe Plongeante.jpg",
+  "author_or_credit": "Office of the Oceanographer of the Navy",
+  "licence": "Public domain",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Soucoupe_Plongeante.jpg",
+  "score": 3.0,
+  "model_score": 3,
+  "subject": "A black and white photograph of the SP-350 Denise submersible being handled by people in the water.",
+  "focal": [
+   0.5,
+   0.5
+  ],
+  "picked": "gallery",
+  "why": "The clearest view of its shape, lamps and ports; only 452 px high, so not the hero.",
+  "caption": "The saucer at the surface, about 1976"
+ },
+ "scripps": {
+  "file": "scripps.jpg",
+  "title": "File:2024 rvrobertgordonsproul marfac.jpg",
+  "author_or_credit": "Wünderbrot",
+  "licence": "CC0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:2024_rvrobertgordonsproul_marfac.jpg",
+  "score": 4.0,
+  "model_score": 4,
+  "subject": "The research vessel Robert Gordon Sproul docked at a pier.",
+  "focal": [
+   0.5,
+   0.5
+  ],
+  "picked": "hero",
+  "why": "Scripps's own research ship Robert Gordon Sproul at its marine facility, per the file's description; large and sharp. Not another card's picture."
+ },
+ "jamstec": {
+  "file": "jamstec.jpg",
+  "title": "File:JAMSTEC Deep Sea ROV kaikou7000.jpg",
+  "author_or_credit": "nattou",
+  "licence": "Public domain",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:JAMSTEC_Deep_Sea_ROV_kaikou7000.jpg",
+  "score": 4.0,
+  "model_score": 4,
+  "subject": "A large yellow and blue submersible named 'KAIKO' is being held by a blue crane structure.",
+  "focal": [
+   0.45,
+   0.55
+  ],
+  "picked": "hero",
+  "why": "JAMSTEC's deep robot Kaiko in its launcher, per the file's description. Replaces the Shinkai 6500 picture borrowed from that card."
+ },
+ "osu": {
+  "file": "osu.jpg",
+  "title": "File:Hatfield Marine Science Center, Newport, 2022.jpg",
+  "author_or_credit": "Rickymouser45",
+  "licence": "CC BY-SA 4.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Hatfield_Marine_Science_Center,_Newport,_2022.jpg",
+  "score": 3.0,
+  "model_score": 3,
+  "subject": "A sign for the Oregon State University Hatfield Marine Science Center in front of the research building.",
+  "focal": [
+   0.45,
+   0.5
+  ],
+  "picked": "hero",
+  "why": "The Hatfield Marine Science Center's building and sign. Marked 3: the sign takes much of the frame. No candidate of the institute itself reached 4."
  }
 }
