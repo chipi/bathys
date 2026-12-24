@@ -30,6 +30,7 @@ nav:
       - rfc/index.md
       - "RFC-007 Provenance and credits": rfc/RFC-007-provenance-manifests-and-credits.md
       - "RFC-008 Guided tours": rfc/RFC-008-guided-tours-and-narration.md
+      - "RFC-009 Usage analytics": rfc/RFC-009-usage-analytics.md
       - "RFC template": rfc/RFC_TEMPLATE.md
   - Decisions (ADRs):
       - adr/index.md
