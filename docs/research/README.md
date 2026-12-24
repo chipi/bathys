@@ -24,6 +24,7 @@ these notes hold the evidence behind them. The decision record is
 | [2026-12-23-why-other-globes-look-better.md](2026-12-23-why-other-globes-look-better.md) | Why other globes look better than prototype 01, techniques ranked by gain over cost, and the visual experiments to run | Prototype 01 follow-up; BA-04 §3.1, §19A |
 | [2026-12-24-atlas-catalogue-registries.md](2026-12-24-atlas-catalogue-registries.md) | Public registries for research assets, missions and organizations: endpoints, measured counts, licences as read, how they link | Mockup completion plan P3; BA-02 §6 (pending the owner) |
 | [2026-12-24-research-ships.md](2026-12-24-research-ships.md) | Okeanos Explorer, Nautilus, Falkor (too) and OceanXplorer: identity, systems, missions, data and image terms as read | Mockup Research ships page |
+| [2026-12-24-noaa-ocean-exploration.md](2026-12-24-noaa-ocean-exploration.md) | NOAA Ocean Exploration's 15 photogrammetry wreck models (Cesium 3D Tiles), its open REST API and other resources, with licence notes | RFC-010 model tier, Missions, Science |
 
 Repo analyses were made by subagents reading code and docs; none of the
 repos was built or run. Their reports are kept as written, so they
