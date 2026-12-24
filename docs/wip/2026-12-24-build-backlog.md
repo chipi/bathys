@@ -80,8 +80,12 @@ The Science page has four chapters and a glossary of 40 terms from BA-00 §7.
 
 - **NOAA Ocean Exploration photogrammetry**: 15 wreck models (USS Yorktown, Akagi, Kaga, USS Baltimore,
   midget submarines and others) published as Cesium 3D Tiles, the format the Globe reads; candidates for the model tier
-  of places of interest (RFC-010). See the research note on NOAA Ocean Exploration. Its REST API (132 expeditions,
-  4,781 multimedia items, 84 ocean facts) can feed Missions, credits and Science.
+  of places of interest (RFC-010). See the research note on NOAA Ocean Exploration. From its REST API, Bathys takes
+  the 84 ocean facts and the lessons whole; expeditions and multimedia are picked one by one, the most prominent
+  first, and the set grows over time (owner, 2026-12-24).
+- **Curated, not bulk** (owner, 2026-12-24): a large open source (NOAA Ocean Exploration, and the like found later) is a
+  pool to pick from, not a feed to load whole. Bathys starts with the most prominent items and widens over time, as
+  Orrery did with its missions and fleet.
 
 ## 7. Research before building
 
@@ -152,6 +156,7 @@ prototype work adds these facts and questions:
 
 ## Changelog
 
+- 2026-12-24: The owner decided that large sources are curated, not loaded whole; NOAA's ocean facts and lessons are taken whole.
 - 2026-12-24: The owner decided two items: non-commercial records are shown; offshore reefs get Sentinel-2.
 - 2026-12-24: Added §10, the final review, and §11, architecture, platform integration and deployment.
 - 2026-12-24: First version, collected from the mockup work of 23 and 24 December.
