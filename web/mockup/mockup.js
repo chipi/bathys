@@ -19,6 +19,7 @@ const PAGES = [
   { href: "missions.html", name: "Missions" },
   { href: "organizations.html", name: "Organizations" },
   { href: "science.html", name: "Science" },
+  { href: "uses.html", name: "Map uses" },
   { href: "lab.html", name: "Lab" },
   { href: "sources.html", name: "Data" },
 ];
