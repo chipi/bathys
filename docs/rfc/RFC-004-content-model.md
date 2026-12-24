@@ -1,10 +1,10 @@
 # RFC-004 — The content model: kinds, relations, file schemas, the import, and how a kind is added
 
-> **Status** · Draft v0.1  
+> **Status** · Draft v0.2  
 > **TA anchor** · TA §components/ocean-extension · TA §components/web-app · TA §contracts/curated-files · TA §contracts/curated-import · TA §contracts/data-dictionary · TA §contracts/atlas-id · TA §constraints/every-fact-has-a-source  
 > **Related** · [ADR-003](../adr/ADR-003-prerendered-pages-own-origin-no-accounts.md), [ADR-004](../adr/ADR-004-curated-content-as-files.md), [ADR-005](../adr/ADR-005-extension-owned-tables.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-011](../adr/ADR-011-v1-scope.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-010](RFC-010-map-places-of-interest.md), RFC-014 (sources), RFC-017 (the spike), [the catalogue runbook](../recipes/catalogue-entry.md)  
 > **Closes into** · ADR (pending): kinds, relations and file schemas; ADR (pending): the import of keys  
-> **Closing slice** · The spike (RFC-017), for the first closing evidence  
+> **Closing slice** · The spike (RFC-017), then Part 1, the static site  
 > **Why this is an RFC** · The owner has decided that curated content is files and that its keys go into the extension's tables; how a file is checked, how entries relate, which mechanism imports the keys and how a kind is added have real alternatives.
 
 ## The question
@@ -50,7 +50,9 @@ and made in TA.
 
 - Curated content is files in the web repository, reviewed by commit
   (ADR-004); TA §contracts/curated-json locks JSON.
-- An entry is shown only when every fact in it has a source (TA
+- An entry is shown only when every fact in it has a source. One source of
+  any kind is enough, a primary source preferred, and nothing added to the
+  mock-up is dropped, so a missing source fails the build (D11; TA
   §constraints/every-fact-has-a-source).
 - The six import rules of TA §contracts/curated-import.
 - Rows hold keys and no prose; no translated text enters the database (TA
@@ -64,11 +66,15 @@ and made in TA.
 | Atlas kind | Catalogue in V1 | State |
 |---|---|---|
 | place, species, asset, mission, organization | Yes | Written as files |
-| person, event | No (owner, 2026-12-24) | Reserved names. People are named inside entries and articles. Events are data, shown on Pulse and their own page |
+| person, event | No (D6) | Reserved names. People are named inside entries and articles. Events are data, shown on Pulse and their own page |
 
 Species in V1 are curated cards only, which closes OQ-46 for V1 (ADR-011).
-A journey is a place. An event is never a curated place: the mock-up's
-heatwave place record is a sample of an event and has no file.
+A journey is a place. This RFC proposes that an event is never a curated
+place, so the mock-up's heatwave place record, a sample of an event, gets no
+file. That conflicts with [RFC-010](RFC-010-map-places-of-interest.md) §7,
+which makes a marine heatwave a highlight keyed by an Atlas entry, and with
+D11, under which nothing added to the mock-up is dropped. Whether a heatwave,
+a float and an institute are places is open: O50.
 
 Each kind has sub-kinds (ship, habitat, wreck and so on); TA
 §contracts/curated-files lists them. An id is unique within its kind, not
@@ -123,7 +129,7 @@ The cross-file check fails the build when:
 - a file name and its `id` differ, or an id repeats within a kind;
 - a relation names a record that does not exist, or a pair of kinds the
   relation does not allow;
-- a fact has no source, or a source id that the file does not list;
+- a fact has no source, or a source id that the file does not list (D11);
 - a reference to a fact key does not resolve;
 - a picture id has no credit record (RFC-007);
 - an entry is marked unverified or sample.
@@ -162,6 +168,13 @@ twice.
 | `about` | feature article to place or species | | the article keyed by its place id; `species.articles` | No |
 | `explained_by` | any entry to a Science chapter | | `place.science` | No |
 | `see_also` | any entry to any entry or page | link text | `place.related` | No |
+
+A mission's places are this relation, `visited`, and not a `places[]` field
+on the mission. A relation is stored once, on one side, with the other
+derived; a field would be a second form of link beside the one list, and
+`visited` carries a date that a list of ids cannot. The pass's findings on
+RFC-002 and RFC-017 propose the field, and TA §contracts/open-points lists
+the choice as open.
 
 `partnered` organizations, where `mission.orgs` means something other than
 running the mission, are not distinguished by the data and are not given a
@@ -228,8 +241,8 @@ keep that; B does not.
   reader should see is a dated item in the entry, with its reason. It is
   prose, so it stays out of the rows.
 
-An entry that loses a source is not shown: the build fails on it, and the
-writer removes the fact or the entry.
+An entry that loses a source fails the build, and the writer finds it another
+source: nothing added to the mock-up is dropped (D11).
 
 ### 8. Modularity
 
@@ -308,13 +321,12 @@ names this cost); a new query and its route (RFC-002); a key that
 
 ## Open questions
 
-1. Which id wins when the platform gains a kind (§6).
-2. Whether one source is enough for a fact, and whether an encyclopedia page
-   counts as one (O8 in the owner's register).
+1. Which id wins when the platform gains a kind (§6). Open: O52.
+2. Whether a heatwave, a float and an institute are places. Open: O50.
 3. Whether a reader sees a correction history on a curated entry, or only
-   the date it was checked.
-4. What an operator is when it is a partnership rather than an organization
-   (`intl`, `argo` in the mock-up).
+   the date it was checked. Open: O53.
+4. Whether every operator is an organization entry, and what an operator is
+   when it is a partnership (`intl`, `argo` in the mock-up). Open: O51.
 5. Where a place's position, footprint or track comes from: the mock-up's
    place records hold no coordinates, only a pin key for the mock globe.
    RFC-010 owns the Globe's record; this model has to hold it.
@@ -324,6 +336,10 @@ names this cost); a new query and its route (RFC-002); a key that
 7. Whether geometry needs a spatial database extension (RFC-010).
 
 ## Closing evidence
+
+From the spike this RFC needs one thing above the rest: the missions and
+assets carried with `sources` per fact (TA §contracts/curated-files), so that
+a missing source fails the build. RFC-017 step 2 tests this.
 
 At the spike (RFC-017), with missions and assets carried end to end:
 
@@ -339,7 +355,9 @@ At the spike (RFC-017), with missions and assets carried end to end:
 - one relation added to the vocabulary with no change to code.
 
 The spike does not exercise places, so position and geometry stay unproven
-until the part of the build that makes them (not yet named).
+until the gate of part 1, the static site, which builds the Atlas with its
+five catalogues: every entry of the mock-up passes the check there, with a
+source for every fact.
 
 ## How this closes
 
@@ -358,4 +376,5 @@ until the part of the build that makes them (not yet named).
 
 ## Changelog
 
+- v0.2 · 2026-12-24 · A missing source fails the build and nothing is dropped (D11); person and event cited (D6); a mission's places are the relation `visited`; events as places marked open (O50); open questions cite O50 to O53; what the spike must test; closing slices named (D20).
 - v0.1 · 2026-12-24 · First draft, in the definition pass.

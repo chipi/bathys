@@ -1,11 +1,15 @@
 # RFC-008 — Guided tours: narrated episodes that drive the interface
 
-> **Status** · Draft v0.3
+> **Status** · Draft v0.4
 > **TA anchor** · TA §components/web-app · TA §contracts/curated-files · TA §constraints/no-browser-storage · TA §constraints/own-origin-only · TA §constraints/no-machine-made-text · TA §constraints/rtl-from-day-one
 > **Related** · BA-02 §5 (audio tours), BA-05 §8 (story player), PRD-003, ADR-002, ADR-003, ADR-004, ADR-012, RFC-007 (provenance manifests), IA §url-structure, the mock-up's Stories pages and Globe tour
 > **Closes into** · ADR-NNN (pending): the episode and stage format and the player; ADR-NNN (pending): who writes and who voices the narration
-> **Closing slice** · The part of the build that makes it (not yet named)
+> **Closing slice** · After V1
 > **Why this is an RFC** · BA-02 fixes what a tour is; how episodes are stored, timed and played on a phone, how a listener resumes without browser storage, and whether the narration is a recorded voice are open.
+
+**Guided tours are not in V1** (D18: "No guided tours in V1"). V1 ships no
+tour, no narration, no voice and no transcript; its stories are the written
+stories. What follows is the design as drafted, kept for the part after V1.
 
 ## The question
 
@@ -32,16 +36,17 @@ background audio and offline playback matter from the start. The question
 is the format, the player, and the production rules that satisfy all
 three.
 
-**What the mock-up shows.** "Take the tour" on the Globe starts the
-Curator Tour: six episodes (the Thistlegorm, Lucky Strike, Gibraltar,
+**What the mock-up showed when this was drafted.** The tour player comes out
+of the mock-up and the V1 documents (D18). "Take the tour" on the Globe
+started the Curator Tour: six episodes (the Thistlegorm, Lucky Strike, Gibraltar,
 Cocos Island, the hammerhead corridor, the Challenger Deep), each a few
 caption lines on a fixed clock, with one stage that turns the Globe and
-opens that stop. The player has previous, play and next, a scrubber,
-captions, a transcript in the player, a compact form and stop. There is no
-recorded voice: a Voice button has the browser read the captions. The
-position is in the address, and a shared address opens paused. The
-Stories pages draw an index, one story with chapters, and a player under
-the story that does not yet run.
+opens that stop. The player had previous, play and next, a scrubber,
+captions, a transcript in the player, a compact form and stop. There was no
+recorded voice: a Voice button had the browser read the captions. The
+position was in the address, and a shared address opened paused. The
+Stories pages drew an index, one story with chapters, and a player under
+the story that did not run.
 
 ## Use cases
 
@@ -144,7 +149,7 @@ next episode. A stage whose hook is missing does nothing (BA-02). A test
 fails the build when a stage names a hook that no page declares, when
 stages are out of order, or when a stage lies past the audio's end.
 
-The mock-up's tour uses `open` with a turn of the Globe and nothing
+The drafted tour used `open` with a turn of the Globe and nothing
 else. `navigate` has no drawing, and IA §url-structure carries a tour's
 position on the Globe only, so whether a tour leaves the Globe is open.
 
@@ -190,8 +195,8 @@ app's, not the web's, and is a separate decision.
   locale; the provider, voice and model are recorded per episode;
   a cost ledger with a soft and a hard monthly cap stops generation
   before an overrun.
-- **Languages**: V1 is public in English; the other thirteen locales
-  follow once it is stable, Serbian in Cyrillic, translated at build time
+- **Languages**: English first (D1); the other thirteen locales
+  follow, Serbian in Cyrillic, translated
   through the owner's own translation service with the glossary as fixed
   terms and no paid translation (ADR-002, ADR-012). Voices follow the same rule: the owner's
   own or free providers first, no new spend without the owner's go.
@@ -209,7 +214,7 @@ script's author; the Colophon lists every episode.
 ### 7. Offline and the app
 
 Hash-named files are cached for good. Downloading a tour before a dive
-trip is not in V1 (PRD-003) and belongs with the app. Audio is AAC first
+trip belongs with the app. Audio is AAC first
 for iOS and Android, MP3 as the fallback.
 
 ## Alternatives considered
@@ -240,8 +245,8 @@ for iOS and Android, MP3 as the fallback.
 
 ## Open questions
 
-1. Whether V1 ships a recorded voice, or captions that the reader's
-   browser reads, as drawn. A browser's voice may be a network service of
+1. Whether a tour ships a recorded voice, or captions that the reader's
+   browser reads, as first drawn. A browser's voice may be a network service of
    the browser's maker, which would send the caption off Bathys's origin;
    not tested.
 2. Which voice provider, and whether one voice per register (tour, site
@@ -254,9 +259,9 @@ for iOS and Android, MP3 as the fallback.
 
 ## Closing evidence
 
-At the gate of the part of the build that makes it (not yet named): one
+After V1, at the gate of the part that takes tours up: one
 episode with script, captions, transcript and stages, and audio with
-aligned captions if V1 ships a voice; the build fails on a missing hook
+aligned captions if the tour has a voice; the build fails on a missing hook
 and on an out-of-order stage; the episode plays on the owner's iPhone,
 with the screen locked where there is audio, and resumes from a shared
 link at its time; captions are on under reduced motion.
@@ -279,6 +284,7 @@ link at its time; captions are on under reduced motion.
 
 ## Changelog
 
+- v0.4 · 2026-12-24 · Guided tours are not in V1 (D18): stated at the top, the closing slice set to after V1, and the mock-up's player described in the past.
 - v0.3 · 2026-12-24 · Checked against the mock-up and PRD-003: what the mock-up shows written in; stories as files on the own origin and the tour's address on the Globe; drafted scripts no longer treated as ruled out; V1 in English; no offline download in V1; recorded voice, a tour leaving the Globe and the story player listed as open.
 - v0.2 · 2026-12-24 · Open questions 1 and 2 answered by ADR-002 (the owner: machine translation through the owner's service and AI-drafted scripts are allowed; no new spend).
 - v0.1 · 2026-12-24 · Drafted from the owner's request to bring Orrery's

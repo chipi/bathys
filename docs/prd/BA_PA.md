@@ -1,6 +1,6 @@
 # BA_PA — Product reference
 
-> **Status** · v0.3 · 2026-12-24  
+> **Status** · v0.4 · 2026-12-25  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-01 Vision, BA-02 Project Concept, the owner's decisions of 2026-12-23 and 2026-12-24, ADR-002,
 > the mock-up (`web/mockup/`)
@@ -14,9 +14,12 @@ principle, amend this document first.
 
 Each item below is a heading. Its name is the last part of its anchor.
 
-The first release is V1: everything the mock-up shows, built in one
-pass (owner, 2026-12-24). Where this document names something the
-mock-up does not show, it says so.
+The first release is V1: what the mock-up shows, one release built in
+three parts (owner, 2026-12-24; D20). It goes public in English (D1),
+without guided tours (D18). Where this document names something the
+mock-up does not show, it says so. D-numbers are answered rows of the
+[owner's decisions](../wip/2026-12-24-owner-decisions.md); O-numbers are
+its open rows.
 
 ## audiences
 
@@ -39,7 +42,7 @@ the dive made beautiful: the physics of light, pressure, sound and gas,
 and the wrecks, reefs and animals they dive among. Bathys is not a dive
 planning tool and never says it is. BA-02 adds a decompression
 simulator on published algorithms and the top 100 dive sites; the
-mock-up shows neither, and both come after V1 (owner, 2026-12-24).
+mock-up shows neither, and both come after V1 (D4).
 
 ### student-researcher
 
@@ -73,9 +76,13 @@ evidence"; BA-06 §1.)
 ### only-sourced-entries
 
 **An Atlas entry is on the site only when every fact in it has a
-source.** An entry with an unverified fact is not shown; nothing is
-published with a "to verify" mark (owner, 2026-12-24). The mock-up's
-"to verify" and "sample" marks belong to the mock-up.
+source.** One source of any kind is enough, Wikipedia included, and a
+primary source is preferred where one exists (D11). A fact without a
+source stops the site from being built: the entry is not dropped, it is
+given its source. Nothing is published with a "to verify" mark. The
+mock-up's "to verify" and "sample" marks belong to the mock-up. A figure,
+layer or chart with no real source yet is absent until it has one, and
+never stands in with sample data (D19).
 
 ### a-way-down
 
@@ -96,18 +103,21 @@ BA-02 §4.)
 ### science-you-can-check
 
 **What Bathys calculates, you can check, and what it gets wrong, you can
-see corrected.** A method is stated with its thresholds, a correction or
-retraction stays visible, and any page takes a report of an error. A
-decompression calculation runs published algorithms and appears only
-once its engine is validated. (BA-01 "Science is primary"; BA-06 §1;
-the mock-up's Lab and Sources pages.)
+see corrected.** A method is stated with its thresholds, and a
+correction or retraction of an event stays visible. Whether an Atlas
+entry shows what was corrected on it is open (O53). V1 has no way to
+report an error from a page (D9). A decompression calculation runs
+published algorithms and appears only once its engine is validated, after
+V1 (D4). (BA-01 "Science is primary"; BA-06 §1; the mock-up's Lab and
+event pages.)
 
 ### exploration-has-people
 
 **Behind the exploration you can find who did it, with what, from many
 countries.** The history of going underwater is told through the people,
 vessels, instruments, missions and organizations that made it possible.
-Ocean science is not anonymous. (BA-01 "Exploration is human" and "The
+People are named inside entries and articles; V1 has no catalogue of them
+(D6). Ocean science is not anonymous. (BA-01 "Exploration is human" and "The
 ocean is global"; BA-02 §5.)
 
 ### open-data-with-terms
@@ -116,8 +126,11 @@ ocean is global"; BA-02 §5.)
 and where to get it.** Bathys shows where every number comes from
 (owner, 2026-12-23; the anchor keeps its earlier name) and
 redistributes no provider data: no public API and no dataset downloads.
-A source whose terms are not read or do not allow showing it is not
-shown. (BA-01 "The person who wants to know where the numbers come
+The routes its own pages read are limited by design and are not offered
+to others (D13): they cannot be made private, so what they limit is how
+much anyone gets and how fast. A source whose terms are not read or do
+not allow showing it is not shown, and what it would have fed is absent
+until then (D19). (BA-01 "The person who wants to know where the numbers come
 from"; BA-04 §16.)
 
 ### open-to-everyone
@@ -137,11 +150,14 @@ from a model. (ADR-002.)
 
 ### in-your-language
 
-**Bathys reads in fourteen languages:** English, Spanish, French,
-German, Brazilian Portuguese, Italian, Dutch, Serbian in Cyrillic,
-Simplified Chinese, Japanese, Korean, Hindi, Arabic and Russian, with
-Arabic right to left. English is the source and comes first; the others
-follow once the site is stable (BA-04 §12; owner, 2026-12-24).
+**Bathys reads in English first, and in thirteen more languages once it
+is stable:** Spanish, French, German, Brazilian Portuguese, Italian,
+Dutch, Serbian in Cyrillic, Simplified Chinese, Japanese, Korean, Hindi,
+Arabic and Russian, with Arabic right to left. English is the source, and
+V1 is public in English (BA-04 §12; D1). Whether V1 shows a language
+picker is open (O80), and so are the addresses of the other languages and
+what "stable" means (O81) and what of the scientific text a reader of a
+language checks first (O82).
 
 ### works-for-everyone
 
@@ -189,9 +205,12 @@ BA-05 §6.3.)
 ### rights-are-never-assumed
 
 Open access to read is not permission to redistribute. A rights
-statement that is missing is "rights to verify", never open. A
-non-commercial record is shown with its licence named (owner,
-2026-12-24). (BA-06 §1, §4.2; BA-04 §9.)
+statement that is missing is "rights to verify", never open. A picture,
+model or record licensed for non-commercial use is shown, marked with its
+licence and recorded, so that all of them can be removed in one pass if
+Bathys ever takes money (D16). Whether that covers videos, and pictures
+whose licence also forbids cropping, is open (O70). (BA-06 §1, §4.2;
+BA-04 §9.)
 
 ### no-machine-made-claims
 
@@ -210,12 +229,16 @@ feels where they are. The shift is a descent, not a page change.
 
 Bathys says what it is not: not dive planning software, not an
 encyclopaedia, not an academic journal, not news. It marks
-preliminary data as preliminary and estimated seafloor as estimated,
-and a control with nothing to draw says so instead of showing a
-stand-in. (BA-02 §11; BA-04 §14.3.1; BA-05 §5.3; the mock-up's Globe.)
+preliminary data as preliminary and estimated seafloor as estimated. A
+control with nothing to draw at a place or a depth says so, a layer with
+no source at all is absent (D19), and neither shows a stand-in. (BA-02 §11; BA-04 §14.3.1; BA-05 §5.3; the mock-up's Globe.)
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · Brought to the owner's decisions: English first (D1); the simulator after V1 (D4); people without
+  a catalogue (D6); no error report (D9); one source of any kind, primary preferred, and nothing dropped (D11); the
+  routes limited by design and not offered to others (D13); non-commercial material shown, marked and recorded (D16);
+  no guided tours (D18); unsourced things absent (D19); one release in three parts (D20). Anchors unchanged.
 - v0.3 · 2026-12-24 · Owner decisions written in: only sourced entries, curated not bulk, species as curated cards,
   fourteen languages, drafted and translated text disclosed (ADR-002), V1 is what the mock-up shows. New promises
   only-sourced-entries, open-to-everyone, drafting-is-disclosed and in-your-language; new principle curated-not-bulk;

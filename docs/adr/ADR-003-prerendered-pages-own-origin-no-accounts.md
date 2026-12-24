@@ -22,6 +22,23 @@ Bathys's own origin. The browser calls no third-party API. There are no
 accounts: everything is open, and the edge forwards only the routes that the
 `ocean` extension adds.
 
+- **Addresses.** "Home at /, Globe at /globe" (D2). Each Atlas entry has a
+  page of its own, which [ADR-006](ADR-006-one-card-and-panel-pattern.md)
+  decides (D3).
+- **The Globe's data layers** come from those routes, "Everything from
+  routes" (D8). Protected-area outlines are the exception (D15,
+  [ADR-010](ADR-010-static-tiles-on-own-origin.md)).
+- **The API is limited by design** and cannot be made private: what a page
+  can fetch, a script can fetch. There is no cross-origin access, every route
+  is capped by window and count, no route returns everything, data whose
+  licence forbids passing it on is never returned raw, answers are cached,
+  and there is a limit per address at the edge. There is no token and no bot
+  challenge in V1 ("Limits by design", D13).
+- **One exception to the one-origin rule.** A video in a gallery plays in an
+  embedded player, which loads when the reader chooses it. The owner's words:
+  "In the gallery there might be videos as well that we would play with the
+  embedded player."
+
 ## Rationale
 
 A page that waits for an API to have content gives link previews and search
@@ -56,11 +73,11 @@ Negative:
 
 ## Not decided here
 
-- How platform search reaches the reader. It is wanted in V1, and it is not
-  an `ocean` route (RFC-012).
-- What the health and version routes do at the edge.
-- Whether an embedded video player from another site is an exception to the
-  one-origin rule.
+- How platform search reaches the reader. It comes after V1, which searches
+  a static index (D7, RFC-012).
+- What the health and version routes do at the edge, and the line for an
+  analytics collector (RFC-002, RFC-009).
+- How an event's page is rendered, since events come from data (open: O31).
 - Edits made outside the repository, the species long tail (out of V1,
   ADR-011) and build time are the recorded reasons to revisit prerendering.
 
@@ -69,3 +86,9 @@ Negative:
 `web/` is the prerendered app. The routes it calls are listed once, in TA
 §contracts. How the edge is configured is deployment and lives outside this
 repository.
+
+## Changelog
+
+- 2026-12-24 · Corrected in place (D21): the root and Globe addresses (D2),
+  the Globe's layers from routes (D8, D15), the API's limits (D13) and the
+  embedded video player are added; search after V1 (D7); O31 named.

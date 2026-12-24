@@ -1,10 +1,10 @@
 # RFC-003 — Observation uncertainty: stored and shown
 
-> **Status** · Draft v0.1  
+> **Status** · Draft v0.2  
 > **TA anchor** · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/evidence-record · TA §constraints/every-number-has-evidence · TA §constraints/raw-files-immutable  
 > **Related** · [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-017](RFC-017-the-spike.md), RFC-014 (sources), PRD-002 (Pulse), UXS-005 (Pulse and an event's page)  
 > **Closes into** · ADR (pending), the observation ADR  
-> **Closing slice** · The part of the build that makes the data jobs and Pulse (not yet named)  
+> **Closing slice** · Part 2, the data side  
 > **Why this is an RFC** · A provider's error field can be dropped, stored or printed beside a figure, and the error of an average over cells has no single obvious formula.
 
 ## The question
@@ -78,8 +78,9 @@ belongs to. For OISST that is `err`, from the file already fetched. The field
 is nullable: null means none was published or loaded, and is never zero.
 
 The tables are those of TA §contracts/data-dictionary: the daily cells, the
-region series and the event days need the field. The columns are listed as a
-proposed change in this pass's findings and are written in TA.
+region series and the event days need the field. TA carries the column,
+`err_mean`, on the three tables `ocean_observation`, `ocean_region_value` and
+`ocean_event_day` as proposed by this RFC.
 
 ### 2. Aggregate by the mean of the errors, and name it
 
@@ -139,7 +140,8 @@ Showing the number in the evidence panel is more than the mock-up draws
 ## Open questions
 
 1. Does V1 show the error number in the evidence panel, or only store it and
-   keep the mock-up's words?
+   keep the mock-up's words, and do the routes return it, the value under the
+   cursor included (TA route 19)? Open: O34.
 2. What `err` is exactly, its units and its behaviour over sea ice: to be read
    from the file and the provider's documentation before anything is printed.
 3. Whether the global and large-region figures show the bound at all, or only
@@ -150,13 +152,13 @@ Showing the number in the evidence panel is more than the mock-up draws
 
 ## Closing evidence
 
-At the part of the build that makes the data jobs: the attributes of `err`
+At the gate of part 2, the data side, for the jobs: the attributes of `err`
 quoted from a fetched file; the field stored for one year of days with its
 null count; a rebuild from raw files giving the same values; and the measured
 size of the bound beside the figures for a global, a regional and a cell
 value, so that question 3 is answered on numbers.
 
-At the part that makes Pulse and the event page: the evidence panel with and
+At the same gate, for Pulse and the event page: the evidence panel with and
 without an error, checked against the stored row by a test.
 
 ## How this closes
@@ -173,4 +175,5 @@ without an error, checked against the stored row by a test.
 
 ## Changelog
 
+- v0.2 · 2026-12-24 · Closing slice named: part 2, the data side (D20). The columns are cited from TA; showing the number is marked open (O34).
 - v0.1 · 2026-12-24 · First draft, in the definition pass.

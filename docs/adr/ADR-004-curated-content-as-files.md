@@ -60,3 +60,8 @@ Negative:
 The mock-up holds its records as script files under `web/mockup/`. Its
 article texts and catalogue records become the first schema-checked content
 files of the build.
+
+## Changelog
+
+- 2026-12-24 · Checked against D1 to D22 (D21); nothing in the decision
+  changes.

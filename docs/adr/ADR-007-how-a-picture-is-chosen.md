@@ -16,7 +16,9 @@ replaces it, worked out on the fifty heroes the catalogue then had.
 ## Decision
 
 Rights come first: a picture that fails the licence check is never a
-candidate. The owner is asked for photographs before any search. Several
+candidate. A picture licensed for non-commercial use can be one: it is shown
+with the licence on its credit line and listed, so that all can be removed in
+one pass if Bathys ever takes money ("Shown, marked, each recorded", D16). The owner is asked for photographs before any search. Several
 candidates are collected, six or more where they exist, from more than one
 source. Each is scored from 1 to 5, every level described with examples, by
 a vision model the owner runs locally, not by a paid service. The hero is
@@ -53,8 +55,11 @@ Negative:
 ## Not decided here
 
 - What the hero is when nothing reaches 4. The recipe keeps a photograph at
-  3 of the real thing, and its own verification list allows only a 4, a 5 or
-  a drawing.
+  3 of the real thing as the hero, and at 2 or below our drawing replaces it.
+  This is a reading of the recipe, to be confirmed by the owner, not a
+  decision; the recipe's own verification list allows only a 4, a 5 or a
+  drawing.
+- Whether a picture whose licence also forbids cropping is shown (open: O70).
 - Whether two items are a minimum for a gallery. The recipe aims at two and
   lets an entry with one good picture have one.
 
@@ -63,3 +68,9 @@ Negative:
 `scripts/score_images.py` scores candidates; the endpoint of the model is
 set in the environment. The mock-up records each choice in
 `web/mockup/img/assets/credits.json`; the build's form is RFC-007's.
+
+## Changelog
+
+- 2026-12-24 · Corrected in place (D21): non-commercial pictures are shown,
+  marked and recorded (D16); the rule for a photograph at 3 is marked as a
+  reading to confirm; O70 named.

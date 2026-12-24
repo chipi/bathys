@@ -1,10 +1,10 @@
 # RFC-011 — Tiles: format, pipeline, versioned paths, cache rules
 
-> **Status** · Draft v0.1  
+> **Status** · Draft v0.2  
 > **TA anchor** · TA §components/tile-set · TA §components/rendered-assets · TA §contracts/texture-route · TA §contracts/route-table · TA §constraints/own-origin-only · TA §constraints/performance-gate  
 > **Related** · [ADR-001](../adr/ADR-001-globe-engine-cesiumjs.md), [ADR-010](../adr/ADR-010-static-tiles-on-own-origin.md), [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-014](RFC-014-sources.md), [RFC-015](RFC-015-web-application.md)  
 > **Closes into** · ADR (pending)  
-> **Closing slice** · The part of the build that makes the tiles (not yet named)  
+> **Closing slice** · Part 2, the data side, for the daily maps; Part 3, the Globe, for the ground and protected-area tiles  
 > **Why this is an RFC** · Where the tiles live is decided, but their formats, how a new set replaces an old one, how a value under the cursor is read from a picture and what a phone can carry each have real alternatives.
 
 ## The question
@@ -12,11 +12,15 @@
 The Globe draws three kinds of tiles, and they differ in how often they
 change and in what their rights allow.
 
-| Tiles | Change | Decided | Delivered as |
-|---|---|---|---|
-| Ground: imagery, heights, land relief | When a source releases | Static files beside the site, same origin, versioned path, delivery network in front (ADR-010) | Files |
-| Daily maps: temperature, anomaly | Every day, and again when a day turns final | Picture tiles from a route, rendered by the daily job (owner decision D14) | A route |
-| Protected-area outlines | Monthly | Drawn into tiles; the shapes never reach the browser (owner decision D15) | Files, proposed |
+| Tiles | Change | Delivered as | Decided | Closes at |
+|---|---|---|---|---|
+| Ground: imagery, heights, land relief | When a source releases | Static files beside the site, same origin, versioned path, delivery network in front | ADR-010 | Part 3 |
+| Daily maps: temperature, anomaly | Every day, and again when a day turns final | Picture tiles from a route (route 18), rendered by the daily job | D14 | Part 2 |
+| Protected-area outlines | Monthly | Static files; the shapes never reach the browser | D15 | Part 3 |
+
+D-numbers and O-numbers are rows of the
+[owner's decisions](../wip/2026-12-24-owner-decisions.md); route numbers
+are those of TA §contracts/route-table.
 
 The question is the format and scheme of each, the pipeline that builds
 them, how a path carries a version and how a rebuild reaches readers, the
@@ -85,7 +89,7 @@ dependency, and no measurement shows the heightmaps failing on a phone. A
 failed budget in section 8 is what reopens it (OQ-33).
 
 The prototype's tile folder also holds a second sea imagery set from the
-map-craft experiment, 956 MB. Whether it ships is open (question 1). The
+map-craft experiment, 956 MB. Whether it ships is open (O95). The
 [path to build](../wip/2026-12-24-path-to-build.md) §7.1 lists 0.96 GB of
 "finer imagery" in its 4.9 GB, which matches this folder's size.
 
@@ -104,19 +108,23 @@ colour only, never values.
 
 **Rendering.** The daily job renders a day's tiles after it stores the
 day's cells, and renders them again when the final file replaces the
-preliminary one (RFC-001, RFC-014). The route reads what the job wrote;
-it renders nothing on request.
+preliminary one (RFC-001, RFC-014). Route 18 answers with what the job
+wrote; nothing is rendered on request.
 
 **Revision in the address.** A day's content changes once, from
 preliminary to final, and after any correction. The tile address carries
 a revision derived from the source file's checksum and the colour scale's
 version. A tile under a revision never changes.
 
+A page, or a shared cache, that holds the older frame still asks for the
+older revision. Its tiles and globe picture are kept at least as long as
+that frame can be served from a cache ([RFC-002](RFC-002-pages-api-conventions.md) §6).
+
 **The frame call.** A picture cannot carry evidence. Before asking for
-tiles, the page asks for the day's frame: revision, product state, unit,
-climatology, colour scale and evidence. The legend is drawn from that
-answer, so the colours and their numbers come from one place. A third
-call lists which days exist, so the scrubber does not ask for missing
+tiles, the page asks route 3 for the day's frame: revision, product state,
+unit, climatology, colour scale and evidence. The legend is drawn from
+that answer, so the colours and their numbers come from one place. Route
+20 lists which days exist, so the scrubber does not ask for missing
 ones.
 
 **Where the files are.** The worker writes them to a directory that the
@@ -124,16 +132,20 @@ public server mounts read-only. That shared volume is deployment
 configuration.
 
 **The Pulse map.** Pulse shows a globe picture and does not load the
-engine for it (RFC-015). How that picture is made from the day's map is
-open (question 4).
+engine for it (RFC-015). The proposal, carried in
+TA §components/rendered-assets: the daily job renders it from the day's map
+over the ground, and route 22 serves it under the same revision as the
+tiles.
 
 ### 4. The value under the cursor
 
 The daily job writes, beside the tiles, one compact grid per variable and
-day: 16-bit integers at full resolution. The value call reads one cell of
-it. The page rounds a position to the cell's centre before asking, so two
+day: 16-bit integers at full resolution. The value call, route 19, reads
+one cell of it. The page rounds a position to the cell's centre before asking, so two
 taps in one cell are one cache entry. The answer carries the value, the
 cell, the product state and the evidence (D14: "a second small call").
+Route 7 takes a place's surface anomaly from the same grid, so the panel
+and the cursor agree (proposed in TA §contracts/route-table).
 
 Uncompressed, a grid is 2,073,600 bytes per variable and day, about 1.5
 GB for two variables over 365 days. Over the whole record it would be
@@ -201,15 +213,16 @@ about 300 m at the equator. A finer level draws the boundary more
 exactly, and so hands more of the shape to anyone who saves the tiles.
 The proposal is level 8, magnified beyond, confirmed by eye (OQ-05).
 
-A click asks a route for the name and category of the areas at that
-point (D15). Route 14 as TA has it returns shapes and has to change.
+A click asks route 14 for the name and category of the areas at that
+point, and no geometry (D15). Whether drawing the areas into tiles and
+answering point lookups is within the provider's terms is open (O73).
 
 ### 8. Cache rules
 
 | Address | `Cache-Control` |
 |---|---|
 | Versioned ground and protected-area tiles | `public, max-age=31536000, immutable` |
-| Daily map tiles under a revision | The same |
+| Daily map tiles and the globe picture under a revision | The same |
 | The tile manifest | `no-cache`: revalidated on every use |
 | Frame, days and value calls | RFC-002's classes |
 | A tile that does not exist | `no-store` |
@@ -231,7 +244,8 @@ deployment and lives outside this repository.
 | Time to scrub 30 days | The gating phone | The scrubber asks for a frame and tiles per step |
 
 A count from the prototype's working copy (2026-12-24) sets the scale of
-the deployment question:
+the deployment question. ADR-010 first gave a figure of about 100,000 small
+files, older than this count, and is corrected in place to it (D21):
 
 | Folder | Files | On disk |
 |---|---|---|
@@ -283,28 +297,35 @@ the deployment question:
 ## Open questions
 
 1. Does the craft sea imagery ship, replace the older sea imagery, or
-   stay in the prototype?
+   stay in the prototype? (open: O95)
 2. Is the Sentinel-2 imagery fetched for the prototype the one production
    uses, or is it processed or bought again (OQ-61)?
 3. Which days does the scrubber offer, and what do its "1 y", "10 y" and
-   "All" ranges draw when the backfill holds one year?
-4. How is the Pulse globe picture made: rendered by the daily job, drawn
-   in the browser from the level 0 tiles, or drawn by the engine?
+   "All" ranges draw when the backfill holds one year? (open: O25)
+4. Is the Pulse globe picture, rendered by the daily job, good enough at
+   one size for a phone and a desktop?
 5. Is "Depth zones" a tile set, or drawn by the engine from the heights?
 6. The currents, chlorophyll and water-column views have no tiles here
-   until RFC-014's question on them is answered.
+   until RFC-014's question on them is answered (open: O24).
 7. How long is a superseded ground version kept?
 8. EMODnet heights refer to the lowest astronomical tide and GEBCO to
    mean sea level. Does the depth readout say which?
 
 ## Closing evidence
 
-From the part of the build that makes the tiles: the measurements of
-section 9 on the gating phone and on a deployment-shaped host; one ground
-rebuild deployed and taken back; one day's map tiles replaced by its
-final file under a new revision; and a check that no response anywhere
-carries a protected-area shape. The spike
-([RFC-017](RFC-017-the-spike.md)) produces none of it.
+From the spike ([RFC-017](RFC-017-the-spike.md), step 9), the first run of
+the daily path: 30 days of tiles and value grids written, served through
+routes 3 and 18 to 20, and a 30-day scrub timed without the engine.
+
+From Part 2, which closes the daily maps: the bytes and render time of a
+day's map tiles and grid at the first backfill, and one day's tiles
+replaced by its final file under a new revision.
+
+From Part 3, which closes the ground and protected-area tiles: the
+measurements of section 9 on the gating phone and on a deployment-shaped
+host, the 30-day scrub among them; one ground rebuild deployed and taken
+back; and a check that no response anywhere carries a protected-area
+shape.
 
 ## How this closes
 
@@ -324,4 +345,9 @@ carries a protected-area shape. The spike
 
 ## Changelog
 
+- v0.2 · 2026-12-24 · One table of the three kinds of tiles (ADR-010, D14,
+  D15); route numbers named and the note that route 14 returns shapes
+  removed; the older revision's tiles are kept; ADR-010's corrected file
+  count noted (D21); the second imagery set is O95; closes at Part 2
+  and Part 3 (D20).
 - v0.1 · 2026-12-24 · First draft, after owner decisions D14 and D15.

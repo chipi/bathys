@@ -17,7 +17,9 @@ owner (ADR-002).
 ## Decision
 
 A feature article is about 2,000 words, 1,800 to 2,400, in five to seven
-sections. Before it is published, a reviewer who did not write it reads it
+sections. The length is a target that the recipe sets. Asked for a length,
+the owner answered: "You tell me what's a good amount of words to have."
+Reading it as a target and not a floor the owner fixed is a reading. Before it is published, a reviewer who did not write it reads it
 against the research note and the sources, sentence by sentence, and marks
 each claim supported, unsupported, overstated or wrong, with the source line
 that settles it. The article is not finished until every mark other than
@@ -62,3 +64,9 @@ Negative:
 
 Research notes and reviews live in `docs/research/`. Step 6a of the recipe is
 the review.
+
+## Changelog
+
+- 2026-12-24 · Corrected in place (D21): the length is stated as the
+  recipe's target, with the owner's words and the reading marked as one. No
+  D-numbered answer changes this ADR.

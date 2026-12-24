@@ -1,10 +1,10 @@
 # RFC-018 — The Lab's engines: what runs in the browser and how it is tested
 
-> **Status** · Draft v0.1  
+> **Status** · Draft v0.2  
 > **TA anchor** · TA §components/lab-engines · TA §components/decompression-engine · TA §constraints/decompression-tests · TA §constraints/every-fact-has-a-source  
 > **Related** · [ADR-011](../adr/ADR-011-v1-scope.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [PRD-006](../prd/PRD-006-lab.md), RFC-015 (the web application), UXS-008 (Lab)  
 > **Closes into** · ADR (pending)  
-> **Closing slice** · The part of the build that makes the Lab (not yet named)  
+> **Closing slice** · Part 1, the static site  
 > **Why this is an RFC** · Each instrument can follow a rule of thumb, a published table or a physical model, and the choice decides what the Lab may claim and what a test can prove.
 
 ## The question
@@ -63,9 +63,17 @@ surface light that is left. If no source gives such depths, the alternative is
 a model of exponential loss per wavelength from published coefficients, which
 states that share itself. Which published coefficients is open.
 
-The science texts and the slider must first agree (see this pass's findings):
-Science says that by 100 m some green is left, and the Lab removes green below
-50 m.
+The mock-up gives two answers on green, and the fact is settled at a source
+before the engine's reference table is written:
+
+| Where | What it says |
+|---|---|
+| `web/mockup/science.html`, the text | "by 100 m only blue and some green are left" |
+| `web/mockup/science.html`, the figure's description | "green 50 m, blue past 100 m" |
+| `web/mockup/lab.html` | green disappears below 50 m, blue below 110 m |
+
+So the Science text keeps green to 100 m, and the Lab and the Science figure
+end it at 50 m.
 
 ### 3. Pressure: the rule of thumb, labelled
 
@@ -118,7 +126,8 @@ It is after V1 and waits for the validation of the reference engine (owner,
   feed it adds assumptions a reader cannot see.
 - **Keeping the figures marked "sample".** Set aside: V1 shows no unsourced
   fact (ADR-011), and the owner drops nothing that was added to the mock-up
-  (decision D11), so each figure gets a source.
+  (decision D11), so each figure gets a source, and a missing one fails the
+  build.
 - **Computing on a route.** Set aside: the Lab depends on no live data.
 
 ## Trade-offs
@@ -129,7 +138,8 @@ It is after V1 and waits for the validation of the reference engine (owner,
 
 ## Open questions
 
-1. The source of the colour depths, and what "gone" means.
+1. The source of the colour depths, what "gone" means, and whether green
+   reaches 50 m or 100 m.
 2. Whether blue ends at 110 m, as the slider has it, or is "past 100 m", as
    Science says.
 3. The published pressure reference and the tolerance.
@@ -138,7 +148,7 @@ It is after V1 and waits for the validation of the reference engine (owner,
 
 ## Closing evidence
 
-At the part of the build that makes the Lab: the sources chosen and quoted; the
+At the gate of part 1, the static site: the sources chosen and quoted; the
 reference table with each point's source; the tests green and red when a
 constant is changed by one; the computed difference between the simple rule and
 the published formula across the range.
@@ -159,4 +169,5 @@ reference engine is validated.
 
 ## Changelog
 
+- v0.2 · 2026-12-24 · Closing slice named: part 1, the static site (D20). The disagreement on green light stated with both figures as the mock-up has them; a missing source fails the build (D11).
 - v0.1 · 2026-12-24 · First draft, in the definition pass.

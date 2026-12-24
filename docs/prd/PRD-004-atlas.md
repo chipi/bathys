@@ -1,7 +1,8 @@
 # PRD-004 — Atlas
 
-> **Status** · Draft v0.1 · 2026-12-24  
-> **Sources** · BA-02 §6, ADR-006, ADR-009, ADR-011, UXS-001, UXS-002, the mock-up (`web/mockup/atlas.html`, the five catalogues, `migration.html`, `place.html`)  
+> **Status** · Draft v0.2 · 2026-12-25  
+> **Sources** · BA-02 §6, ADR-006, ADR-009, ADR-011, UXS-001, UXS-002, the owner's decisions D3, D5, D6, D11, D16,
+> D17, D19, the mock-up (`web/mockup/atlas.html`, the five catalogues, `migration.html`, `place.html`)  
 > **Audiences** · curious-non-specialist, diver, student-researcher (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher)  
 > **Promises** · only-sourced-entries, evidence-on-every-claim, exploration-has-people (PA §promises/only-sourced-entries, PA §promises/evidence-on-every-claim, PA §promises/exploration-has-people)  
 > **Principles** · curated-not-bulk, rights-are-never-assumed, science-is-primary (PA §principles/curated-not-bulk, PA §principles/rights-are-never-assumed, PA §principles/science-is-primary)  
@@ -22,8 +23,8 @@ cannot tell which parts to believe.
 ## The experience
 
 The Atlas opens on an index: a tile for each kind with its count, a row of journeys with their photographs, filters by
-ocean and by depth, and the places laid out either down a depth scale from the surface to the trenches or as a table,
-with the expeditions over time beneath.
+ocean and by depth, and the places laid out either down a depth scale from the surface to the trenches or as a table.
+A chart of expeditions over time takes its place beneath them once it has a source, and is absent until then.
 
 Under it are five catalogues: research assets, missions, organizations, places and species. They work the same way. A
 row of picture tiles narrows the list by kind. Each card shows a picture, a name, what it is, two or three figures and
@@ -35,10 +36,17 @@ starts with the name and the picture, then tabs. **Overview** gives three figure
 belongs with it: the ship a submersible rides on, what a ship carries, the machines of a mission, the fleet of an
 institute. **Story**, for an expedition or a dive, tells it in dated beats under one drawing. **Missions** lists where
 it went. **Pictures** holds at most five, each with author and licence, one of which may be a video that loads only
-when chosen. **Data** is every figure in a table. **Sources** links to the pages the facts were read on.
+when chosen. A picture licensed for non-commercial use is shown, with that licence on its credit line. **Data** is
+every figure in a table. **Sources** links to the pages the facts were read on.
 
-Every entry has its own address. Amir sends the Trieste to a friend, who lands on the same content. An entry is in the
-Atlas only when every fact in it has a source, so a reader meets no "to be confirmed". Where Bathys has no licensed
+A place's panel carries more, because a place has a present and a past. "Here today" says what the sea surface above
+it is doing and whether it lies in a protected area, each with its date; a timeline gives what has happened there, the
+events and the missions; and a count says how many records the place holds. A value with no source yet is not there.
+
+Every entry has its own page at its own address, and that page is the panel: beside the list when it is opened from a
+catalogue, over the planet when it is opened from the Globe. Amir sends the Trieste to a friend, who lands on the same
+content. An entry is in the Atlas only when every fact in it has a source, so a reader meets no "to be confirmed". One
+source is enough, of any kind, and a primary one is preferred where it exists. Where Bathys has no licensed
 photograph of a machine, it shows its own drawing of that kind and says it is not the thing itself.
 
 Some subjects have more to tell than a panel holds. The sardine run, the gray whales and the marine iguanas each have
@@ -48,8 +56,8 @@ and the animal drawn to scale beside a diver. A solid line is a published place;
 runs about two thousand words with diagrams, quotations and photographs, and ends with its sources and more journeys.
 
 Species are cards for the animals that an article, a place or a story names, written and reviewed one by one. People
-appear by name inside entries and articles. The Science Lens, the way from an entry to the science behind it, is part
-of V1 and is not drawn yet.
+appear by name inside entries and articles. With the Science Lens on, words that Science explains are marked, on a
+page and inside an open entry, and each mark leads to its chapter.
 
 ## Why now
 
@@ -66,11 +74,11 @@ of its own.
 
 ## Out of scope
 
-- A catalogue of people or of events.
+- A catalogue of people or of events. Events live on Pulse and on their own pages.
 - Completeness. There is no long tail of species and no bulk import of vessels or missions.
 - Identifying an animal from a photograph, dive logs and field notes.
 - Editing, comments and contributions from visitors.
-- Dive planning and "Plan This Dive".
+- Dive planning and "Plan This Dive". They come after V1.
 
 ## The sharpest threat
 
@@ -81,15 +89,18 @@ entries it has.
 
 ## Open threads
 
-- The places catalogue of the mock-up holds a heatwave, a float and an institute; whether they stay places or live only
-  as an event, a research asset and an organization.
-- Whether one source is enough for a fact, and whether Wikipedia counts (register O8).
-- Whether non-commercial pictures are shown (register O10).
-- Where the timeline, the platform's data panels and the evidence marker sit on an entry; BA-02 §6 names them and no
-  panel draws them. The separate full page for a place draws a timeline and a profile; it folds into the panel and the
-  article.
+- The drawing of a place's "Here today", timeline and record count on the panel is in progress; the mock-up still
+  holds them only on the separate page for one place, which folds into the panel and the feature article. Where that
+  page's seafloor profile and the animals of the vents go is not decided (open, not in the register).
+- Where the evidence marker sits on an entry is not drawn.
+- Open: whether a heatwave, a float and an institute are places, which the mock-up's places catalogue holds (O50).
+- Open: whether every operator must be an organization entry (O51), and whether an entry's address stays when the
+  platform gives the object an id of its own (O52).
+- Open: whether a reader sees what was corrected on an entry, or only when it was checked (O53).
+- Open: whether non-commercial videos are shown, and pictures whose licence also forbids cropping (O70).
 - Whether people join the Atlas after V1.
-- RFC-004 covers kinds and links; UXS-010 draws the Atlas index.
+- RFC-004 covers kinds and links; UXS-002 is the visual contract of the catalogues and the panel, UXS-010 of the
+  Atlas index.
 
 ## Links
 
@@ -99,3 +110,10 @@ entries it has.
 - [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md) · [ADR-007](../adr/ADR-007-how-a-picture-is-chosen.md) ·
   [ADR-009](../adr/ADR-009-feature-article-length-and-review.md) · [ADR-011](../adr/ADR-011-v1-scope.md)
 - [Catalogue entry](../recipes/catalogue-entry.md) · [Feature article](../recipes/feature-article.md)
+
+## Changelog
+
+- v0.2 · 2026-12-25 · Every entry's own page is the panel, also over the Globe (D3, D17); a place's "Here today",
+  timeline and record count are part of its entry; the expeditions chart waits for a source (D19); one source is enough
+  (D11); non-commercial pictures shown and marked (D16); the Science Lens as drawn (D5).
+- v0.1 · 2026-12-24 · Created.
