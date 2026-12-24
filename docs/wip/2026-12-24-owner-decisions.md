@@ -24,7 +24,7 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D14 | How do the daily maps come from the routes, given that the fine grid is about 90 MB a day as data? | "Routes answer images": the route returns the day's map as picture tiles at full detail, rendered by the daily job and cached; the value under the cursor comes from a second small call. Refines D8 | TA §contracts/route-table; RFC-002, RFC-011, RFC-014 |
 | D15 | Protected-area outlines | "Drawn into tiles; exception to routes": the browser never receives the shapes; a route gives the name and category of the area under a click. The one exception to D8; closes O13 | TA route 14; RFC-011, RFC-014 |
 | D16 | Are pictures licensed for non-commercial use shown? | "Shown, marked, each recorded": shown with the licence on the credit line, each listed so they can be removed in one pass if Bathys ever takes money | RFC-007; BA-03, BA-06; PRD-007 |
-| D17 | What opens when something on the Globe is pressed? | "Small card, then the Atlas panel": a press opens a small card on the globe (name, one line, one picture); its button opens the same panel the Atlas uses, over the Globe. The Globe's separate side panel goes away. Closes O20 | UXS-004, RFC-010, the mock-up |
+| D17 | What opens when something on the Globe is pressed? | "Small card, then the Atlas panel": a press opens a small card on the globe (name, one line, one picture); its button opens the same panel the Atlas uses, over the Globe. The Globe's separate side panel goes away. Closes O20 | TA only so far. Not yet drawn in the mock-up and not yet in UXS-004, RFC-010, PRD-001 or IA, which still describe the side panel |
 | D18 | Does a guided tour ship with a voice in V1? | In the owner's words: "Skip for v1". My reading, to confirm: no voice in V1; the tour runs on its captions. The other reading is that guided tours themselves wait until after V1 | RFC-008, UXS-006, PRD-003 |
 | D19 | Things the mock-up shows that have no source, and layers whose terms are unread | "Find sources; ship each when it has one": nothing is dropped from the plan; each goes live only when its source is real and its terms are read, and is absent until then, never shown with sample data. Closes O21 and O22 | RFC-014, PRD-001, PRD-002 |
 
@@ -120,6 +120,7 @@ same thing. Grouped by what they hold up; asked in this order.
 
 ## Changelog
 
+- 2026-12-24 · D17's "written into" corrected: the row named three places where it was not written (found by the independent review).
 - 2026-12-24 · D17 to D19 answered.
 - 2026-12-24 · The open list rebuilt from the findings of waves 2 and 3: 38 questions in eight groups (the commit message said 37).
 - 2026-12-24 · D9 to D16 answered. Open: the named parts of the build (proposed with the build plan) and the heatwave baseline (to research).

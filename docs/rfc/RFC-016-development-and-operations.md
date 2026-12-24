@@ -25,8 +25,9 @@ The player is not a public dependency. TA §constraints/public-only allows none
 on it, so what carries over is practice, read and written afresh here, never a
 checkout that the build, the tests or CI needs.
 
-Claims about the two repositories below are readings, not runs: the platform
-at commit `d518d9317`, the player at commit `bb0ff3e3`.
+Claims about the platform below are readings, not runs, at its commit
+`d518d9317`. The sister product's player is not public; what is said of it here
+is its practice in general terms, with no file, line or commit.
 
 ## Use cases
 
@@ -89,36 +90,33 @@ The names are those of BA-04 §13.1, where they are proposed.
 
 The platform and the player give the pattern. The platform has `format-check`,
 `lint`, `test-db-up`, `ci-fast` and `ci` (`Makefile:315`, `:319`, `:1553`,
-`:2302`, `:2264`). The player has `format-check`, `lint`, `test`, `docs` and an
-agent-facing docs index with a check (`Makefile:6-33`), and keeps its app
-targets in an included file (`app.mk`).
+`:2302`, `:2264`). The player has the same kinds of target and keeps its
+application targets in a file of their own.
 
 A target is added with the code it checks, not before.
 
 ### 3. CI
 
 One workflow per gate, filtered by path, on GitHub-hosted runners: a public
-repository does not put a contributor's code on the owner's machines. Each
+repository does not put a contributor's code on self-hosted machines. Each
 workflow calls the make target and nothing else. Tool versions are pinned. A
 secret scan runs on every pull request (the platform has one,
 `.github/workflows/secret-scan.yml`).
 
 The player's test workflow splits Python tests, browser tests, unit tests,
-Lighthouse, docs and lint into jobs (`.github/workflows/test.yml:46`, `:213`,
-`:421`, `:482`, `:544`, `:566`) with a Postgres service (`:52`). That split
-carries over; its runners do not.
+Lighthouse, docs and lint into jobs, with a Postgres service. That split
+carries over.
 
 ### 4. The local environment
 
 1. The platform checked out beside this repository, on Bathys's branch, with a
-   variable naming its path. The player does the same
-   (`app.mk:4`; `web/platform-root.mjs:19`).
+   variable naming its path, as the player does.
 2. A virtual environment with the platform and `ocean/` installed, so the
    extension loads through its entry point.
 3. A Postgres 18 container of its own, then the platform's `db upgrade`
    (`src/podcast_scraper/db/cli_handlers.py:102`), as prototype 02 ran it.
 4. The platform's server, and the web app's dev server forwarding `/api` to it,
-   as the player's does (`app.mk:64-70`).
+   as the player's does.
 5. Jobs run by command. The platform's scheduler needs a flag that a public
    deployment forces off (RFC-001).
 
@@ -132,10 +130,9 @@ stack test and a release build from that commit. Moving it is a commit of its
 own that runs every gate. Local work may point at another checkout, and a gate
 says which commit it ran against.
 
-A release pin is a commit on the platform's main branch: by a reading of the
-player, the platform publishes images from main only
-(`.github/workflows/images.yml:6-9`). The player holds its pin in a one-line
-file that its workflows read (`.github/workflows/test.yml:112`).
+A release pin is a commit on the platform's main branch, since the platform
+publishes its images from main only (not verified here). The player holds its
+pin in a one-line file that its workflows read.
 
 ### 6. A change to the platform
 
@@ -180,8 +177,8 @@ edge. Configuration of any real deployment lives outside this repository.
   needs may not be in a release.
 - **One `ci` target and no parts.** Set aside because a document change would
   wait on browsers and a database.
-- **Run CI on the owner's own machines,** as the player does. Set aside for a
-  public repository, where a pull request runs code from anyone.
+- **Run CI on self-hosted machines.** Set aside for a public repository, where
+  a pull request runs code from anyone.
 
 ## Trade-offs
 

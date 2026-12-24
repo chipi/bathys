@@ -48,6 +48,7 @@ these notes hold the evidence behind them. The decision record is
 | [2026-12-24-verification-organizations.md](2026-12-24-verification-organizations.md) | Every claim of the 19 flagged organization entries, with the page that supports it | Mockup catalogue entries |
 | [2026-12-24-verification-research-assets.md](2026-12-24-verification-research-assets.md) | Every claim of the 15 flagged ships, submersibles and habitats, with the page that supports it | Mockup catalogue entries |
 | [2026-12-24-verification-missions.md](2026-12-24-verification-missions.md) | Every claim of the 7 flagged missions and their stories, with the page that supports it | Mockup catalogue entries |
+| [2026-12-24-advisor-review-definition-set.md](2026-12-24-advisor-review-definition-set.md) | The independent review of the whole definition set: twelve serious findings, six platform claims checked against code, an order of repair | The revision of the definition set |
 
 Repo analyses were made by subagents reading code and docs; none of the
 repos was built or run. Their reports are kept as written, so they
