@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T10:45:29+00:00",
+ "generated_at": "2026-12-24T12:12:16+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -336,6 +336,259 @@
     {
      "page": "vessels.html",
      "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "place-sardine",
+   "path": "img/places/sardine.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "Sardine run in South Africa 2022",
+   "author": "Borut Furlan",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Sardine_run_in_South_Africa_2022.jpg",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 or 1600 px wide"
+   ],
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    },
+    {
+     "page": "atlas.html",
+     "title": "Atlas"
+    }
+   ]
+  },
+  {
+   "id": "place-blue",
+   "path": "img/places/blue.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "Blue whale 2016-1",
+   "author": "Myriamdc",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Blue_whale_2016-1.jpg",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 or 1600 px wide"
+   ],
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    },
+    {
+     "page": "atlas.html",
+     "title": "Atlas"
+    }
+   ]
+  },
+  {
+   "id": "place-gray",
+   "path": "img/places/gray.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "Big Spy Hop, Laguna San Ignacio",
+   "author": "Joe McKenna from San Diego, California",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Big_Spy_Hop,_Laguna_San_Ignacio.jpg",
+   "licence": "CC BY 2.0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 or 1600 px wide"
+   ],
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    },
+    {
+     "page": "atlas.html",
+     "title": "Atlas"
+    }
+   ]
+  },
+  {
+   "id": "place-orca",
+   "path": "img/places/orca.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "SRKW breaching",
+   "author": "NOAA Fisheries",
+   "source_url": "https://commons.wikimedia.org/wiki/File:SRKW_breaching.jpg",
+   "licence": "Public domain",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 or 1600 px wide"
+   ],
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    },
+    {
+     "page": "atlas.html",
+     "title": "Atlas"
+    }
+   ]
+  },
+  {
+   "id": "place-hammer",
+   "path": "img/places/hammer.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "Sphyrna lewini galapagos 2",
+   "author": "Anthony Patterson from Cork, Ireland",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Sphyrna_lewini_galapagos_2.jpg",
+   "licence": "CC BY 2.0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 or 1600 px wide"
+   ],
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    },
+    {
+     "page": "atlas.html",
+     "title": "Atlas"
+    }
+   ]
+  },
+  {
+   "id": "place-humpback",
+   "path": "img/places/humpback.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "Baleine baie de Cook à Moorea",
+   "author": "Fanny MARTRE",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Baleine_baie_de_Cook_%C3%A0_Moorea.jpg",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 or 1600 px wide"
+   ],
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    },
+    {
+     "page": "atlas.html",
+     "title": "Atlas"
+    },
+    {
+     "page": "science.html",
+     "title": "Science"
+    }
+   ]
+  },
+  {
+   "id": "place-sardine-2",
+   "path": "img/places/sardine-2.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "Sardine Shoal Amanzimtoti 23 07 2010",
+   "author": "Purves, M.",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Sardine_Shoal_Amanzimtoti_23_07_2010.JPG",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 or 1600 px wide"
+   ],
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "id": "place-gray-2",
+   "path": "img/places/gray-2.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "Anim1723 - Flickr - NOAA Photo Library",
+   "author": "Dr. Steven Swartz, NOAA/NMFS/OPR.",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Anim1723_-_Flickr_-_NOAA_Photo_Library.jpg",
+   "licence": "Public domain",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 or 1600 px wide"
+   ],
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "id": "place-gray-3",
+   "path": "img/places/gray-3.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "Eschrichtius robustus 01",
+   "author": "Merrill Gosho, NOAA",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Eschrichtius_robustus_01.jpg",
+   "licence": "Public domain",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 or 1600 px wide"
+   ],
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "id": "place-orca-2",
+   "path": "img/places/orca-2.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "Post0055 - Flickr - NOAA Photo Library",
+   "author": "NOAA Photo Library",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Post0055_-_Flickr_-_NOAA_Photo_Library.jpg",
+   "licence": "Public domain",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 or 1600 px wide",
+    "burned-in caption cropped off"
+   ],
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    },
+    {
+     "page": "science.html",
+     "title": "Science"
+    }
+   ]
+  },
+  {
+   "id": "place-hammer-2",
+   "path": "img/places/hammer-2.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "Scalloped hammerhead cocos",
+   "author": "Barry Peters`",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead_cocos.jpg",
+   "licence": "CC BY 2.0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 or 1600 px wide"
+   ],
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
     }
    ]
   },

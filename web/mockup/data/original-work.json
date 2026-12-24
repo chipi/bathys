@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T10:45:29+00:00",
+ "generated_at": "2026-12-24T12:12:16+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -161,6 +161,37 @@
    ]
   },
   {
+   "section": "Renders",
+   "item": "Route maps",
+   "what": "Six regional views of the globe with a migration route on each",
+   "made": "Our renders in prototype 01 (harness/mockup_globe.cjs): GEBCO 2026, Sentinel-2 cloudless by EOX; routes drawn from the cited studies",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Renders",
+   "item": "A NOAA wreck model on our seafloor",
+   "what": "USS Muskallunge in prototype 01",
+   "made": "Our render of NOAA Ocean Exploration's photogrammetry model (Cesium 3D Tiles), interim non-commercial use (owner, 2026-12-24)",
+   "used_on": []
+  },
+  {
+   "section": "Diagrams",
+   "item": "Field sketches for the journeys",
+   "what": "The sardines' cool band, the bloom calendar, a year by salmon, day and night at Wolf, feast and fast, the gray whale count",
+   "made": "Drawn for Bathys in SVG from the cited studies; schematic, not to scale",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
    "section": "Generated illustrations",
    "item": "Stand-in pictures",
    "what": "The early globe, seafloor, cutaway and ship pictures",
@@ -183,6 +214,14 @@
      "title": "Atlas"
     },
     {
+     "page": "colophon.html",
+     "title": "Colophon"
+    },
+    {
+     "page": "credits.html",
+     "title": "Credits"
+    },
+    {
      "page": "event.html",
      "title": "Marine heatwave, Sargasso Sea"
     },
@@ -197,6 +236,14 @@
     {
      "page": "lab.html",
      "title": "Lab"
+    },
+    {
+     "page": "library.html",
+     "title": "Library"
+    },
+    {
+     "page": "migration.html",
+     "title": "Atlas feature"
     },
     {
      "page": "missions.html",

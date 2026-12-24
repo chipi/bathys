@@ -1,0 +1,89 @@
+/* Atlas feature articles: a dark full-bleed opening, then a paper reading surface with wide figures, field sketches and a
+   fact box. The paper is the reading mode of the Atlas; the globe stays dark. */
+.ft {
+  --paper: #f4efe4; --paper-2: #ebe4d4; --ink-p: #1d1b17; --muted-p: #6b6355; --rule-p: #d6ccb8; --hl: #b8862b;
+  --sk-ink: #2b2925; --sk-cool: #5f9fc9; --sk-warm: #e08a4a; --sk-life: #3b8a6b; --sk-route: #8a4fb8;
+  display: block; padding: 0; max-width: none;
+}
+.ft-open { position: relative; min-height: min(86vh, 820px); display: grid; align-items: end; color: #fff; overflow: hidden; background: #020810; }
+.ft-open img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ft-open::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2, 8, 16, 0) 35%, rgba(2, 8, 16, 0.86) 100%); }
+.ft-open-t { position: relative; z-index: 1; padding: 0 var(--gutter) clamp(28px, 6vh, 64px); max-width: 900px; display: grid; gap: 14px; }
+.ft-kicker { justify-self: start; font: 700 0.72rem var(--mono-font); letter-spacing: 0.16em; text-transform: uppercase; padding: 6px 10px; background: #f7d154; color: #14110a; }
+.ft-open h1 { font-family: "Bodoni Moda", Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(2.8rem, 8vw, 6rem); line-height: 0.95; letter-spacing: -0.01em; }
+.ft-dek { margin: 0; font: 400 clamp(1.1rem, 2.2vw, 1.45rem)/1.4 "Source Serif 4", Georgia, serif; max-width: 40ch; color: #e9eef2; }
+.ft-credit { position: absolute; z-index: 1; right: var(--gutter); bottom: 10px; font-size: 0.68rem; color: rgba(255, 255, 255, 0.7); }
+.ft-credit a { color: inherit; }
+
+.ft-paper { background: var(--paper); color: var(--ink-p); padding: clamp(32px, 6vw, 72px) var(--gutter) 64px; }
+.ft-body { max-width: 680px; margin: 0 auto; font: 400 1.16rem/1.7 "Source Serif 4", Georgia, serif; display: grid; gap: 22px; min-width: 0; }
+.ft-body p { margin: 0; }
+.ft-byline + p::first-letter { float: left; font: italic 500 4.6rem/0.82 "Bodoni Moda", Georgia, serif; padding: 6px 10px 0 0; color: var(--hl); }
+.ft-byline { font: 600 0.72rem var(--mono-font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-p); border-bottom: 1px solid var(--rule-p); padding-bottom: 14px; }
+.ft-body h2 { font-family: "Bodoni Moda", Georgia, serif; font-style: italic; font-weight: 500; font-size: 1.9rem; margin-top: 14px; color: var(--ink-p); }
+.ft-fig { margin: 8px 0; display: grid; gap: 8px; }
+.ft-fig img { width: 100%; display: block; cursor: zoom-in; }
+.ft-fig figcaption { font: 400 0.92rem/1.45 "Source Serif 4", Georgia, serif; color: var(--ink-p); }
+.ft-fig figcaption .stamp { display: block; font-size: 0.68rem; color: var(--muted-p); margin-top: 2px; }
+.ft-wide { width: min(1160px, 100vw - 2 * var(--gutter)); margin-inline: calc((100% - min(1160px, 100vw - 2 * var(--gutter))) / 2); }
+.ft-quote { margin: 18px 0; padding: 0 0 0 22px; border-left: 3px solid var(--hl); font: italic 400 1.5rem/1.35 "Source Serif 4", Georgia, serif; }
+.ft-quote cite { display: block; margin-top: 8px; font: normal 600 0.72rem var(--mono-font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-p); }
+
+.ft-map { position: relative; aspect-ratio: 16 / 9; margin-inline: auto; overflow: hidden; background: #020810 no-repeat; border-radius: 2px; }
+.ft-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ft-map .rt { fill: none; stroke: #f0c4ff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ft-map .rt.d { stroke-dasharray: 2 7; }
+.ft-map .pt { fill: #c792ea; stroke: #0b0710; stroke-width: 2; }
+.ft-map .pt.off { fill: #574766; }
+.ft-map text { fill: #fff; font-family: "Figtree", system-ui, sans-serif; font-weight: 600; paint-order: stroke; stroke: rgba(2, 8, 16, 0.85); stroke-linejoin: round; }
+.ft-map-key { position: absolute; left: 12px; bottom: 10px; display: flex; gap: 14px; font: 0.7rem var(--mono-font); color: #e9eef2; background: rgba(2, 8, 16, 0.6); padding: 6px 10px; }
+.ft-map-key i { display: inline-block; width: 22px; border-top: 3px solid #f0c4ff; vertical-align: middle; margin-right: 6px; }
+.ft-map-key i.d { border-top-style: dotted; }
+
+.ft-sketch { background: var(--paper-2); padding: 18px; }
+.ft-sketch svg { width: 100%; height: auto; display: block; }
+.sk text { font: italic 15px "Source Serif 4", Georgia, serif; fill: var(--sk-ink); }
+.sk .lab { font: 600 11px var(--mono-font); letter-spacing: 0.08em; text-transform: uppercase; font-style: normal; fill: var(--muted-p); }
+.sk .ink { fill: none; stroke: var(--sk-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sk .thin { stroke-width: 1.2; }
+
+.ft-season { display: grid; gap: 10px; }
+.ft-months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; }
+.ft-months button { border: 0; padding: 10px 0 8px; font: 600 0.7rem var(--mono-font); color: var(--muted-p); background: var(--paper-2); cursor: pointer; }
+.ft-months button.on { background: color-mix(in srgb, var(--sk-route) 30%, var(--paper-2)); color: var(--ink-p); }
+.ft-months button[aria-pressed="true"] { background: var(--sk-route); color: #fff; }
+.ft-season p { margin: 0; font-style: italic; min-height: 1.7em; }
+
+.ft-chart svg { width: 100%; height: auto; }
+
+.ft-aside { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; font: 400 0.95rem/1.5 "Figtree", system-ui, sans-serif; margin-top: 16px; }
+.ft-glance { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px 28px; border-top: 4px solid var(--hl); border-bottom: 1px solid var(--rule-p); padding: 16px 0; font-family: "Figtree", system-ui, sans-serif; }
+.ft-glance dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 20px; }
+.ft-glance dt { font: 0.62rem var(--mono-font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-p); }
+.ft-glance dd { margin: 2px 0 0; font: 600 1rem/1.3 "Figtree", system-ui, sans-serif; }
+.ft-box { border-top: 4px solid var(--hl); background: var(--paper-2); padding: 16px 18px; display: grid; gap: 12px; }
+.ft-box h3 { font: 700 0.72rem var(--mono-font); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-p); }
+.ft-box dl { margin: 0; display: grid; gap: 10px; }
+.ft-box dt { font: 0.64rem var(--mono-font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-p); }
+.ft-box dd { margin: 2px 0 0; font: 600 1.02rem "Figtree", system-ui, sans-serif; }
+.ft-btn { display: block; text-align: center; padding: 12px; background: var(--ink-p); color: var(--paper); text-decoration: none; font: 700 0.75rem var(--mono-font); letter-spacing: 0.1em; text-transform: uppercase; }
+.ft-aside a:not(.ft-btn) { color: var(--ink-p); }
+.ft-aside ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+
+.ft-notes { max-width: 1160px; margin: 48px auto 0; border-top: 1px solid var(--rule-p); padding-top: 24px; display: grid; gap: 12px; font: 0.9rem/1.5 "Figtree", system-ui, sans-serif; color: var(--ink-p); }
+.ft-notes h3 { font: 700 0.72rem var(--mono-font); letter-spacing: 0.12em; text-transform: uppercase; }
+.ft-notes ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.ft-notes a { color: var(--ink-p); overflow-wrap: anywhere; }
+.ft-more { max-width: 1160px; margin: 40px auto 0; display: grid; gap: 14px; }
+.ft-more h3 { font: 700 0.72rem var(--mono-font); letter-spacing: 0.12em; text-transform: uppercase; }
+.ft-more-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 14px; }
+.ft-more a { display: grid; gap: 8px; text-decoration: none; color: var(--ink-p); }
+.ft-more img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.ft-more b { font: italic 500 1.2rem "Bodoni Moda", Georgia, serif; }
+.ft-more span { font: 0.66rem var(--mono-font); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-p); }
+
+@media (max-width: 999px) {
+  .ft-glance { grid-template-columns: minmax(0, 1fr); }
+  .ft-glance dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ft-months button { font-size: 0.6rem; padding: 8px 0; }
+}

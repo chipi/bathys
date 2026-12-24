@@ -930,3 +930,12 @@ body.gal-open { overflow: hidden; }
 }
 .g-stage > .hl-sides { top: 64px; bottom: auto; }
 @media (max-width: 699px) { .g-stage > .hl-sides { top: auto; bottom: 8px; } }
+
+/* Atlas: journeys (feature articles) */
+.ai-journeys { display: grid; gap: 14px; margin: 8px 0 24px; }
+.ai-journeys h2 { font-size: 1.6rem; }
+.aj-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 14px; }
+.aj-row a { display: grid; gap: 6px; text-decoration: none; color: var(--ink); }
+.aj-row img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.aj-row span { font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.aj-row b { font-family: "Bodoni Moda", Georgia, serif; font-style: italic; font-weight: 500; font-size: 1.15rem; }

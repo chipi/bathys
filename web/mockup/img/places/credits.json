@@ -1,0 +1,84 @@
+{
+ "sardine": {
+  "file": "sardine.jpg",
+  "title": "Sardine run in South Africa 2022",
+  "author_or_credit": "Borut Furlan",
+  "licence": "CC BY-SA 4.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Sardine_run_in_South_Africa_2022.jpg"
+ },
+ "blue": {
+  "file": "blue.jpg",
+  "title": "Blue whale 2016-1",
+  "author_or_credit": "Myriamdc",
+  "licence": "CC BY-SA 4.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Blue_whale_2016-1.jpg"
+ },
+ "gray": {
+  "file": "gray.jpg",
+  "title": "Big Spy Hop, Laguna San Ignacio",
+  "author_or_credit": "Joe McKenna from San Diego, California",
+  "licence": "CC BY 2.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Big_Spy_Hop,_Laguna_San_Ignacio.jpg"
+ },
+ "orca": {
+  "file": "orca.jpg",
+  "title": "SRKW breaching",
+  "author_or_credit": "NOAA Fisheries",
+  "licence": "Public domain",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:SRKW_breaching.jpg"
+ },
+ "hammer": {
+  "file": "hammer.jpg",
+  "title": "Sphyrna lewini galapagos 2",
+  "author_or_credit": "Anthony Patterson from Cork, Ireland",
+  "licence": "CC BY 2.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Sphyrna_lewini_galapagos_2.jpg"
+ },
+ "humpback": {
+  "file": "humpback.jpg",
+  "title": "Baleine baie de Cook à Moorea",
+  "author_or_credit": "Fanny MARTRE",
+  "licence": "CC BY-SA 4.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Baleine_baie_de_Cook_%C3%A0_Moorea.jpg"
+ },
+ "sardine-2": {
+  "file": "sardine-2.jpg",
+  "title": "Sardine Shoal Amanzimtoti 23 07 2010",
+  "description": "An attempt at netting a sardine shoal (Sardinops sagax) at Amanzimtoti",
+  "author_or_credit": "Purves, M.",
+  "licence": "CC BY-SA 3.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Sardine_Shoal_Amanzimtoti_23_07_2010.JPG"
+ },
+ "gray-2": {
+  "file": "gray-2.jpg",
+  "title": "Anim1723 - Flickr - NOAA Photo Library",
+  "description": "Gray whale breaching in a lagoon on the coast of Mexico.",
+  "author_or_credit": "Dr. Steven Swartz, NOAA/NMFS/OPR.",
+  "licence": "Public domain",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Anim1723_-_Flickr_-_NOAA_Photo_Library.jpg"
+ },
+ "gray-3": {
+  "file": "gray-3.jpg",
+  "title": "Eschrichtius robustus 01",
+  "description": "Gray whale (Eschrichtius robustus) breaching.",
+  "author_or_credit": "Merrill Gosho, NOAA",
+  "licence": "Public domain",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Eschrichtius_robustus_01.jpg"
+ },
+ "orca-2": {
+  "file": "orca-2.jpg",
+  "title": "Post0055 - Flickr - NOAA Photo Library",
+  "description": "Southern Resident killer whales suffered a significant population decline in the late 1990s and are now listed as endangered under the U.S. Endangered Species Act. Killer whales are exposed to disturb",
+  "author_or_credit": "NOAA Photo Library",
+  "licence": "Public domain",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Post0055_-_Flickr_-_NOAA_Photo_Library.jpg"
+ },
+ "hammer-2": {
+  "file": "hammer-2.jpg",
+  "title": "Scalloped hammerhead cocos",
+  "description": "Scalloped hammerheads (Sphyrna lewini) off Cocos Island, Costa Rica.",
+  "author_or_credit": "Barry Peters`",
+  "licence": "CC BY 2.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead_cocos.jpg"
+ }
+}

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T10:45:29+00:00",
+ "generated_at": "2026-12-24T12:12:16+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -15,6 +15,10 @@
     {
      "page": "vessels.html?id=argo-float",
      "title": "Research assets: argo-float"
+    },
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
     }
    ],
    "last_checked": "2026-12-24",
@@ -169,6 +173,108 @@
    "status": 200
   },
   {
+   "url": "https://oceanexplorer.noaa.gov/photogrammetry/muskallunge/",
+   "label": "NOAA Ocean Exploration: USS Muskallunge model",
+   "host": "oceanexplorer.noaa.gov",
+   "source": "noaa",
+   "kind": "agency",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.fisheries.noaa.gov/species/blue-whale",
+   "label": "NOAA Fisheries: blue whale",
+   "host": "www.fisheries.noaa.gov",
+   "source": "noaa",
+   "kind": "agency",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.fisheries.noaa.gov/species/gray-whale",
+   "label": "NOAA Fisheries: gray whale",
+   "host": "www.fisheries.noaa.gov",
+   "source": "noaa",
+   "kind": "agency",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.fisheries.noaa.gov/west-coast/endangered-species-conservation/southern-resident-killer-whale-orcinus-orca",
+   "label": "NOAA Fisheries: Southern Resident killer whale",
+   "host": "www.fisheries.noaa.gov",
+   "source": "noaa",
+   "kind": "agency",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.fisheries.noaa.gov/west-coast/science-data/gray-whale-population-abundance",
+   "label": "NOAA: gray whale population abundance",
+   "host": "www.fisheries.noaa.gov",
+   "source": "noaa",
+   "kind": "agency",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.ncei.noaa.gov/products/optimum-interpolation-sst",
+   "label": "NOAA OISST",
+   "host": "www.ncei.noaa.gov",
+   "source": "noaa",
+   "kind": "agency",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
    "url": "https://www.omao.noaa.gov/mo/ships/okeanos-explorer",
    "label": "NOAA fleet page",
    "host": "www.omao.noaa.gov",
@@ -254,6 +360,380 @@
    "status": 200
   },
   {
+   "url": "https://doi.org/10.1371/journal.pone.0213741",
+   "label": "Nalesso et al. 2019, PLoS ONE",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://doi.org/10.1371/journal.pone.0247031",
+   "label": "Hanson et al. 2021, PLoS ONE (CC0)",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://doi.org/10.17159/sajs.2019/5887",
+   "label": "Fitchett et al. 2019, South African Journal of Science (CC BY 4.0)",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://doi.org/10.2989/1814232X.2010.519451",
+   "label": "Fréon et al. 2010, African Journal of Marine Science",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 403
+  },
+  {
+   "url": "https://doi.org/10.3354/esr00239",
+   "label": "Bailey et al. 2009, Endangered Species Research",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://doi.org/10.3389/fmars.2021.619290",
+   "label": "Urban et al. 2021, Frontiers in Marine Science (CC BY 4.0)",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://emodnet.ec.europa.eu/en/bathymetry",
+   "label": "Our seafloor: EMODnet bathymetry",
+   "host": "emodnet.ec.europa.eu",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://marine.copernicus.eu/",
+   "label": "Copernicus Marine Service",
+   "host": "marine.copernicus.eu",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://obis.org/",
+   "label": "OBIS",
+   "host": "obis.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3873083/",
+   "label": "Hearn et al. 2010, Marine Biology",
+   "host": "pmc.ncbi.nlm.nih.gov",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4680621/",
+   "label": "Garrigue et al. 2015, Royal Society Open Science",
+   "host": "pmc.ncbi.nlm.nih.gov",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6431148/",
+   "label": "Abrahms et al. 2019, PNAS",
+   "host": "pmc.ncbi.nlm.nih.gov",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9187089/",
+   "label": "Cerutti-Pereyra et al. 2022, PLoS ONE",
+   "host": "pmc.ncbi.nlm.nih.gov",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://sentinels.copernicus.eu/",
+   "label": "Copernicus Sentinel-2",
+   "host": "sentinels.copernicus.eu",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://shark.co.za/sardine-run/",
+   "label": "KZN Sharks Board: the sardine run",
+   "host": "shark.co.za",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.darwinfoundation.org/en/news/blog/cold-currents-big-predators-the-seasonal-pulse-of-predatory-fish-and-sharks-in-the-northern-galapagos-islands-of-darwin-and-wolf/",
+   "label": "Charles Darwin Foundation: cold currents, big predators",
+   "host": "www.darwinfoundation.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2022.944918/full",
+   "label": "Blevins et al. 2022, Frontiers in Marine Science",
+   "host": "www.frontiersin.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2023.997491/full",
+   "label": "Seyboth et al. 2023, Frontiers in Marine Science",
+   "host": "www.frontiersin.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.gebco.net/",
+   "label": "GEBCO",
+   "host": "www.gebco.net",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.marinemammalhabitat.org/factsheets/society-archipelago/",
+   "label": "IMMA factsheet: Society Archipelago",
+   "host": "www.marinemammalhabitat.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.sanbi.org/animal-of-the-week/south-african-sardine/",
+   "label": "SANBI: South African sardine",
+   "host": "www.sanbi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.whaleresearch.com/orca-population",
+   "label": "Center for Whale Research: population",
+   "host": "www.whaleresearch.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
    "url": "https://schmidtocean.org/cruises/",
    "label": "Cruises",
    "host": "schmidtocean.org",
@@ -311,6 +791,10 @@
     {
      "page": "vessels.html?id=sentry",
      "title": "Research assets: sentry"
+    },
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
     }
    ],
    "last_checked": "2026-12-24",
