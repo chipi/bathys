@@ -1,0 +1,208 @@
+# UXS-009 — Sources and credits, Credits, Colophon and Library
+
+> **Status** · Draft v0.1 · 2026-12-24  
+> **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/sources.html`, `credits.html`,
+> `colophon.html`, `library.html`, `prov.js`, `mockup.js`, `base.css`, `flavors.css`, and the records in `data/`)  
+> **IA anchor** · IA §surfaces/data · IA §url-structure · IA §shell-regions · IA §shared-tokens  
+> **Related PRD** · PRD-007  
+> **Related ADRs** · ADR-002, ADR-008, ADR-011  
+> **Related RFC** · RFC-007 (provenance records, licences and these pages), RFC-014 (sources and their freshness),
+> RFC-009 (what is measured)
+
+## Why this UXS exists
+
+Four pages say where everything on Bathys comes from. This contract fixes how they look, so that a dataset, a
+photograph, a drawing and a link each stand beside who made them and on what terms.
+
+## Principles
+
+- A name, a licence and a way to the original stand together.
+- Plain lists and one table. These pages are read for one line, so nothing competes with the line.
+- A long page opens with its count and its contents.
+- What is Bathys's own is kept apart from what is reused.
+- A thing whose terms are unread is absent, not listed with a warning.
+
+## Scope
+
+In scope · Sources and credits (`/data`), Credits (`/credits`), Colophon (`/colophon`) and Library (`/library`), on
+desktop and phone.  
+Non-goals · the top bar, search, the Science Lens, the phone bar and footer (UXS-003); the evidence drawer (the
+shell's, IA §shell-regions); credit lines under pictures elsewhere (UXS-001, UXS-002); how records are made,
+validated and served.  
+Boundary note · Behaviour rules belong in an RFC, not here. The records behind these pages, the licence allowlist, the
+non-commercial mark, the link checker and the served provenance record are RFC-007 content; where freshness comes from
+is RFC-014 content.
+
+Decided, and part of this contract:
+
+- Bathys is not an API hub: no API documentation and no data downloads (owner, 2026-12-23).
+- No error-report link and no form on any of the four (owner, 2026-12-24).
+- That pictures are generated is said once, on the Colophon, for the section, without naming a product (ADR-008).
+- Drafted text is disclosed on the Colophon (ADR-002). The first release is in English.
+- A picture licensed for non-commercial use is shown with that licence named on its credit line.
+- One source of any kind is enough for a fact, and a primary source is preferred.
+
+Not drawn, so not specified: texts, datasets, models and video on Credits; a mark on a source beyond its name; owner's
+photographs and maps as Colophon sections; a list of corrections; a reading room; search or filtering on any of the
+four pages.
+
+## Theme
+
+Dark only. Sources and credits has its own ground: `#040e1b` at the top through `#030913` to `#010309`, fixed behind
+the page, with a faint amber glow at the upper right. Credits, Colophon and Library stand on the ground of Pulse and
+the Atlas: `#061626` through `#050b14` to `#030913`, with an amber and a green glow.
+
+## Tokens
+
+### Inherited from IA
+
+`--accent`, `--ink`, `--muted`, `--rule`, `--link`, `--warn`, `--chart`, `--chart-fill`, `--gutter`, and the display,
+text, label and mono families of IA §shared-tokens/type-tokens.
+
+### Defined here
+
+| Token | Value | Purpose |
+|---|---|---|
+| table hairline | `rgba(230, 244, 247, 0.08)` | Between table rows and between fact rows |
+| table head rule | `rgba(230, 244, 247, 0.3)` | Under the column headings |
+| row light | `linear-gradient(90deg, rgba(242, 184, 75, 0.1), transparent 80%)` | Under a pointed-at table row |
+| panel light | amber radial glow at `rgba(242, 184, 75, 0.06)` from the upper right | Behind "Reuse a chart" |
+| summary ink | `#cfe3ea` | The opening line of Credits, Colophon and Library |
+
+The accent is amber. No turquoise appears anywhere in the interface (owner, 2026-12-24).
+
+## Layout
+
+All four pages are centred, up to 1240px, with `--gutter` at each side and 72px at the foot.
+
+### Sources and credits
+
+```text
+┌────────────────────────────────────────────────────────────────┐
+│ Sources and credits                                            │
+│ every dataset, who made it, its licence, where to get it       │
+│ SOURCE   PROVIDER   LICENCE   CADENCE   FRESHNESS   GET IT     │
+│ ────────────────────────────────────────────────────────────── │
+│ name     …          …         daily     date        provider   │
+│ licences read on …                                             │
+│ Reuse a chart                                                  │
+│ ┌──── chart ─────────────┐   Citation   …                      │
+│ │ caption                │   Image      PNG · SVG              │
+│ └────────────────────────┘   Credit     …                      │
+└────────────────────────────────────────────────────────────────┘
+```
+
+| Region | Rule |
+|---|---|
+| Head | 34px above, 24px below, at most 70 characters wide. Title in the display family, `clamp(2.3rem, 5vw, 3.6rem)`, 12px under it; the sentence in `--muted`. |
+| Source table | Six columns: Source, Provider, Licence, Cadence, Freshness, Get it. Headings in capitals 0.7rem weight 600 `--muted`, letter-spaced 0.1em, on one line each, over the table head rule. Cells 0.9rem, 11px above and below, aligned to the top, over the table hairline. The source name is weight 600 and does not wrap. Cadence and freshness are mono. "Get it" is a link to the provider. |
+| Table on a narrow screen | The table keeps its six columns and scrolls sideways inside itself. Below 700px its right edge fades over 36px. |
+| Table stamp | One line in the stamp style under the table, saying when the licences were read. No "sample" mark. |
+| Reuse a chart | 56px below the table, on the panel light. Heading 1.5rem, one sentence in `--muted` at most 64 characters wide, then 18px and the kit. |
+| Kit | Two equal columns from 900px, one below; 28px apart. Left, the chart 120px high (line in `--chart`, fill in `--chart-fill`, a dashed zero line in `--muted`, a dot on the last day) with its caption in the stamp style. Right, three fact rows. |
+| Fact row | Label in `--muted` 0.86rem in a column of 38% and at least 7rem, value beside it; 9px above and below, a table hairline over each. Citation is mono. Image offers the chart as PNG and SVG. Credit names the chart's licence and the data's provider. No row offers data. |
+
+A row stands in the table only for a source whose terms are read.
+
+### Credits, Colophon and Library: the shared frame
+
+```text
+┌────────────────────────────────────────────────────────────────┐
+│ Title                                                          │
+│ one line on what the page holds                                │
+│ 60 images from 2 sources. … does not imply endorsement …       │
+│ (Source A 56) (Source B 4)                                     │
+│ Source A                                                       │
+│ licence · host ↗                                               │
+│ ────────────────────────────────────────────────────────────── │
+│ ▉▉▉  title                                                     │
+│ ▉▉▉  author                                                    │
+│      licence · original ↗ · changed: …                         │
+│      Used on …                                                 │
+└────────────────────────────────────────────────────────────────┘
+```
+
+| Region | Rule |
+|---|---|
+| Head | Title in the display family at 2rem, weight 300, with no space above it; one line in `--muted` 6px under it, at most 62 characters wide. |
+| Summary | Summary ink, at most 70 characters wide; the counts in bold. |
+| Contents | A wrapping row of pills, 8px apart, 18px above and 28px below: a section's name in `--ink` 0.85rem and its count in mono 0.75rem `--muted`, a 1px `--rule` border, fully rounded, at least 44px to touch. One pill for every section on the page. |
+| Section | A heading at 1.4rem, an optional stamp under it, a `--rule` hairline with 8px above and 12px below; 36px between sections. A pill's target stops 90px below the top of the window. |
+| List | No bullets; 14px between items. Inside an item the lines are 3px apart and long addresses and names break anywhere. |
+
+### Credits
+
+| Region | Rule |
+|---|---|
+| Summary | The number of images and of sources, then: use of an agency's or institution's imagery does not imply its endorsement; trademarks belong to their owners. |
+| Section | One per source. Its stamp: the source's licence terms, then its host as a link marked ↗. |
+| Item | A thumbnail 96 by 64px, cropped to fill, radius 8px, 14px left of the text: the title in bold, the author, a stamp with the licence (a link where it has an address), "original ↗" and "changed:" with what was done, then "Used on" and every page as a link, 0.82rem `--muted`. |
+| Non-commercial | The licence name in the stamp says it. No badge and no other colour. |
+
+### Colophon
+
+| Region | Rule |
+|---|---|
+| Summary | Everything Bathys makes itself, and how, with links to Credits and the Library. |
+| Sections | Renders, Profiles and charts, Diagrams, Illustrations, Writing, Fonts, Code, in that order, then What we measure. |
+| Item | No thumbnail: the name in bold, what it is, how it was made in the stamp style, and "On" with up to eight pages as links, then "and n more pages". |
+| Illustrations | One sentence under the heading says that these pictures are generated with an image model, naming no product. An item gives its name, what it shows, what it was checked against and where it is used. It prints no brief, no tool, no model and no production note, and no item repeats that it is generated. |
+| Writing | Says that text is drafted with a language model and reviewed by the owner, and that facts cite their sources. |
+| What we measure | A heading and one paragraph in `--ink`: page views and a few actions, counted without cookies, without storing anything in the browser and without personal data, on Bathys's own address. It has its contents pill like any section. |
+
+### Library
+
+| Region | Rule |
+|---|---|
+| Summary | The number of links and of sources, then: links go to the original wherever possible, the operator's own page first, and each is shown with the date it was last checked. |
+| Section | One per source. Its stamp: the kind of source. |
+| Item | The link's label in weight 600, marked ↗; a stamp with host, tier, language and "checked {date}, answered {status}" or "not checked yet"; then "From" and the pages it stands on. No thumbnail. |
+
+## Component states
+
+Static appearance per state. No timing and no transitions.
+
+| State | Appearance |
+|-------|------------|
+| Default | As in Layout. Every section is open and every item is listed. |
+| Hover | A link turns `--accent`. A table row takes the row light. |
+| Active | No control holds a chosen state. A contents pill jumps to its section and keeps its appearance. |
+| Focus | A 2px outline in `--accent`, offset 3px, on every link and pill. |
+| Disabled | No control is drawn disabled. |
+| Loading | On Credits, Colophon and Library the head stands alone and the space under it is empty until the records arrive. Sources and credits has no loading look. |
+| Empty | A section exists only when it has an item. An item with no page lists none; a licence with no address is plain text; an unchecked link reads "not checked yet". A page with no records at all is not drawn. |
+| Error | Credits, Colophon and Library keep the head and replace the rest with one line in body text: "The records could not be read:" and the reason. A thumbnail that fails leaves its text. |
+
+## Accessibility
+
+- `--ink`, `--muted`, `--link` and summary ink are above 8:1 on the page grounds.
+- The source table is a table with column headings; where it scrolls, it can be scrolled by keyboard.
+- Each "provider", "original ↗", "PNG" and "SVG" link says to a screen reader which source, picture or chart it is for.
+- A link that leaves Bathys carries the ↗ mark and says that it leaves.
+- The contents row is a navigation region named "Contents"; each section has a heading under the page's one title.
+- A thumbnail beside its title is decorative and has an empty text alternative; the chart has one that says what it
+  shows.
+- Contents pills, table links and chart links are at least 44px to touch on a phone.
+- Status in the Library is given in words and figures, never by colour.
+- No horizontal page scroll at 390px; only the table scrolls inside itself.
+
+## Acceptance criteria
+
+- [ ] Every dataset in the table has a provider, a licence, a cadence, a freshness date and a link that leaves for the
+      provider.
+- [ ] No row carries "to verify", "terms unclear" or a "sample" mark.
+- [ ] No page offers data to download, API documentation, or an error-report link or form.
+- [ ] Every image on Credits has a title, an author, a licence, what was changed and every page it is used on.
+- [ ] A non-commercial picture shows its licence by name.
+- [ ] The Colophon says once that the illustrations are generated, names no product and prints no brief.
+- [ ] Every contents pill matches a section and every section, "What we measure" included, has a pill.
+- [ ] Every Library item shows its host and the date it was checked or says that it was not.
+- [ ] No turquoise is used.
+- [ ] No console errors, and no horizontal page scroll at 390px.
+- [ ] Each of the eight states above matches the mock-up.
+
+## Changelog
+
+- v0.1 · 2026-12-24 · Written from the mock-up and the owner's decisions. The pages, scripts, records and stylesheets
+  were read as code and not opened in a browser. Where a decision differs from the mock-up (the Colophon's
+  illustrations, unread sources in the table, "sample" marks), the decision is written here.
