@@ -60,9 +60,8 @@ The Science page has four chapters and a glossary of 40 terms from BA-00 §7.
   Reef Watch heat stress, Argo float positions.
 - The two island fixes of 24 December (heights and land colour, `prepare.elev` and `prepare_q10.no_water`) re-rendered
   in every region, not only the Red Sea.
-- Offshore reefs (the Great Barrier Reef's outer reefs, Tubbataha) are drawn from GEBCO depth: Sentinel-2 is fetched only
-  for tiles that touch land. Fetching it for reef tiles too would show the coral itself; the size and EOX's terms set
-  the cost.
+- Offshore reefs: Sentinel-2 is fetched for reef tiles too (owner, 2026-12-24), tiles with seafloor shallower than
+  25 m in the 17 reef regions, and drawn over shallow sea where the image itself looks shallow.
 - The 3D water cross-section reads as a thin ribbon from every camera tried; the flat profile replaces it until a better
   view exists.
 
@@ -81,7 +80,8 @@ The Science page has four chapters and a glossary of 40 terms from BA-00 §7.
 
 ## 7. Research before building
 
-- **Non-commercial records.** 36 of the 38 Cocos sightings are CC BY-NC (iNaturalist). Can the site show them?
+- **Non-commercial records.** 36 of the 38 Cocos sightings are CC BY-NC (iNaturalist). Decided: the site shows them, with
+  the licence named per record set (owner, 2026-12-24).
 - **Seafloor licences:**
   - BATNAS (Indonesia): licence not found.
   - The Great Barrier Reef 30 m model: CC BY 4.0, but an Australian Hydrographic Service notice forbids copying without
@@ -143,5 +143,6 @@ prototype work adds these facts and questions:
 
 ## Changelog
 
+- 2026-12-24: The owner decided two items: non-commercial records are shown; offshore reefs get Sentinel-2.
 - 2026-12-24: Added §10, the final review, and §11, architecture, platform integration and deployment.
 - 2026-12-24: First version, collected from the mockup work of 23 and 24 December.

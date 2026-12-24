@@ -40,7 +40,24 @@ def tiles_for(r, L):
                 coast[y - y0, x - x0] = bool(shapely.intersects(shapely.boundary(g), shapely.box(*b)).any())
     if r["s2_band"] and L == r["s2_max"]:
         land &= binary_dilation(coast, iterations=r["s2_band"])
+    if r.get("reef"):
+        land |= shallow(x0, y0, W, H, span)
     return [(L, int(x0 + i), int(y0 + j)) for j, i in zip(*np.nonzero(land))]
+
+
+def shallow(x0, y0, W, H, span, k=6):
+    """Tiles (H x W, from x0, y0) with GEBCO seafloor shallower than REEF_DEPTH at any of k x k points inside: the reef tiles."""
+    import prepare as P
+    from regions import REEF_DEPTH
+    out = np.zeros((H, W), bool)
+    f = (np.arange(k) + 0.5) / k
+    for j in range(H):
+        lon = -180 + (x0 + np.arange(W)[:, None] + f[None, :]) * span
+        lat = 90 - (y0 + j + f) * span
+        LON, LAT = np.meshgrid(lon.ravel(), lat)
+        h = P.sample(LON, LAT, span / k).reshape(k, W, k)
+        out[j] = ((h < 0) & (h > -REEF_DEPTH)).any(axis=(0, 2))
+    return out
 
 
 def plan():

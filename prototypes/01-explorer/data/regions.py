@@ -41,6 +41,14 @@ REGIONS = {
     "revillagigedo": dict(box=(-112.9, -110.6, 18.2, 19.4), sea_max=11, s2_max=13, s2_band=3, terrain_max=9),
     "guadalupe": dict(box=(-118.5, -118.1, 28.8, 29.3), sea_max=11, s2_max=13, s2_band=3, terrain_max=9),
 }
+
+# Coral-reef regions (owner, 2026-12-24): Sentinel-2 is also fetched for tiles with seafloor shallower than REEF_DEPTH (GEBCO), and
+# drawn over that shallow sea, so the reefs show as photographed, not only as depth. Deep water keeps the bathymetry colours.
+REEF_DEPTH = 25.0
+REEFS = ("raja_ampat", "red_sea_n", "fiji_w", "fiji_e", "great_barrier_reef", "ningaloo", "komodo", "bunaken_lembeh", "wakatobi",
+         "alor", "banda", "tubbataha", "anilao_verde", "sipadan", "kimbe_bay", "milne_bay", "cabo_pulmo")
+for _n in REEFS:
+    REGIONS[_n]["reef"] = True
 S2_MATCH_ZONE = 0.6   # degrees: the Sentinel-2 colour is matched to Blue Marble at the box edge and the correction fades out over this distance
 S2_FEATHER = 0.2   # degrees: the Sentinel-2 weight ramps from 0 at the box edge to 1 this far inside
 
