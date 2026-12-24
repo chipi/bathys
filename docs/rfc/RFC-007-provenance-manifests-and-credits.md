@@ -1,6 +1,6 @@
-# RFC-007 — Provenance manifests, the licence allowlist, and the Credits and Colophon pages
+# RFC-007 — Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages
 
-> **Status** · Draft v0.2
+> **Status** · Draft v0.3
 > **TA anchor** · TA §components/curated-json · TA §components/rendered-assets · TA §constraints/rights-never-inferred · TA §constraints/no-provider-data-in-repo · TA §constraints/no-machine-made-text
 > **Related** · BA-06 (the provenance principle and record shapes), BA-04 §10.3, RFC-004 (verification status), the mockup's Research assets catalogue (`web/mockup/vessels.html`)
 > **Closes into** · ADR-NNN (pending): provenance manifests and the build gate; ADR-NNN (pending): the Credits and Colophon pages
@@ -95,7 +95,7 @@ against a JSON Schema kept next to it.
 |---|---|---|---|
 | `images.json` | shipped image file, crops bundled by upstream id | web repo | the fetcher, from upstream metadata |
 | `texts.json` | reused or paraphrased text, and each cited fact | web repo | hand-written entries, checked |
-| `links.json` | outbound link shown on a page | web repo | the page data, classified by host |
+| `links.json` | outbound link shown on a page, listed on the Library page | web repo | the page data, classified by host, checked offline |
 | `records.json` | a record set shown on a map (OBIS, Argo, wrecks) | web repo, generated from the platform | the platform's dataset records |
 | `sources.json` | a source masthead: name, kind, URL, licence summary, optional logo | web repo | hand-written |
 | `original-work.json` | a piece of Bathys's own work | web repo | the build scripts that make it |
@@ -171,6 +171,7 @@ reviewer. The same checks run before a push and in CI.
 
 ### 6. Credits, Colophon, Sources and credits
 
+- **Library** (footer, `/library`): every outbound link, by source (§9).
 - **Credits** (footer, `/credits`): reused material, grouped by source,
   each source with its masthead and licence summary, then its images
   (thumbnail, title, author, licence, what was changed, where it is
@@ -227,7 +228,35 @@ has its own address (`?id=alvin&img=3`) so an image can be shared, and
 the next image is preloaded. Orrery's viewer shows one image and its
 credit and closes on a click; the rest is new in Bathys.
 
-### 9. Logos
+### 9. The Library: every link we send people to
+
+Bathys points readers to the original as much as it can: the operator's
+own page for a ship, the agency's page for NOAA, the dataset's landing
+page, the paper. Every outbound link shown anywhere is an entry in
+`links.json` and is listed on a public **Library** page in the footer,
+next to Credits, grouped by source, newest checked first. A link entry
+carries `id`, `entry` (the Atlas id or page it appears on), `url`,
+`label`, `source` (a masthead in `sources.json`), `kind` (operator,
+agency, mission site, data provider, publisher, encyclopedia, community),
+`tier` (intro, core, deep), `language` and `last_checked`.
+
+- **Operator first**: the first link on an entry is its operator's own
+  page; where the operator publishes in its own language, that link is
+  added too. No entry has an encyclopedia as its only link.
+- **Under every link** a short credit: source, language, last checked.
+- **Normalised**: tracking parameters and mobile prefixes are stripped
+  before a link is stored.
+- **Checked offline**: a link checker probes every link outside the build,
+  records redirects, certificate errors and slow answers, and writes a
+  report; an intro or core link that answered with an error fails the
+  build, a deep link warns. The build itself makes no network calls.
+- Links open in a new tab, marked as leaving Bathys, with
+  `rel="noopener noreferrer external"` and the link's language.
+
+This follows Orrery's ADR-051 (outbound link stewardship) and its
+`/library` page.
+
+### 10. Logos
 
 An operator's logo is shown only when its use is recorded in
 `sources.json` with a basis (public domain, a published usage policy, or
@@ -293,7 +322,8 @@ both pages (below) is the visual reference, not the evidence.
 
 - ADR: provenance manifests, schemas, the allowlist with reuse and
   display scopes, and the build gate.
-- ADR: the Credits and Colophon pages and their place in the IA.
+- ADR: the Credits, Colophon and Library pages and their place in the IA.
+- ADR: link stewardship (operator first, the link checker, the Library).
 - BA-06 is updated to point at the manifests for the record shapes it
   describes.
 
@@ -307,6 +337,7 @@ both pages (below) is the visual reference, not the evidence.
 
 ## Changelog
 
+- v0.3 · 2026-12-24 · The Library (§9): every outbound link registered, operator first, checked offline, listed on a footer page, after Orrery's ADR-051 and `/library`, at the owner's request.
 - v0.2 · 2026-12-24 · Image variants (§7) and the gallery (§8) added after a study of Orrery's image pipeline, which makes only a 1:1 variant and has a minimal viewer.
 - v0.1 · 2026-12-24 · Drafted from the owner's request to carry Orrery's
   provenance concepts into Bathys and to spec them before the real build.
