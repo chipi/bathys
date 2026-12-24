@@ -112,10 +112,10 @@ A static index of the curated content, built with the site: name, one
 line, address and kind per entry, including glossary terms and data
 sources. It needs no route. Proposed (path to build §3.2; RFC-012).
 
-Open (RFC-012): search over places and events that come from data. The
-owner asks for platform search from the start (2026-12-24); by two
-readings of the platform (path to build §3.4, not verified here) its
-search does not index an extension's tables.
+Decided (owner, 2026-12-24): V1 search is this static index. Platform
+search over places and events that come from data follows when the
+platform can index an extension's content; by two readings of the
+platform (path to build §3.4, not verified here) it cannot today.
 
 ### translation-step
 
@@ -289,8 +289,9 @@ Shown in the mock-up and without a route:
 
 - "Spot an error?" sends a report. It ships in V1 (OQ-41); where it
   goes is open.
-- The currents, chlorophyll and water-column views on the Globe: file or
-  route is open (§components/rendered-assets).
+- The currents, chlorophyll and water-column views on the Globe. Every
+  Globe layer comes from a route (owner, 2026-12-24); their routes are
+  added here once RFC-014 names the sources.
 - The "Expeditions over time" chart on the Atlas index: no source is
   named.
 

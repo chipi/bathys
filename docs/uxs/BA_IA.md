@@ -30,8 +30,8 @@ opens to its source). The design is dark throughout, with one paper
 reading surface in the feature article (UXS-001), an amber accent and no
 turquoise (owner, 2026-12-24). It is mobile first.
 
-The Science Lens of BA-02 is not in the mock-up. Whether V1 holds it is
-open.
+The Science Lens of BA-02 is in V1 (owner, 2026-12-24). It is not in the
+mock-up yet and is drawn there before its visual contract is written.
 
 ## surfaces
 
