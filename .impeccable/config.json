@@ -1,3 +1,21 @@
 {
-  "buildPath": "comp"
+  "buildPath": "comp",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "web/mockup/missions.html",
+          "web/mockup/organizations.html",
+          "web/mockup/ships.html",
+          "web/mockup/vessels.html"
+        ],
+        "createdAt": "2026-12-24T15:47:55.267Z",
+        "reason": "owner 2026-12-24: measured in the rendered page at 17.5:1 (heading) and 9.1:1 (secondary text) on the dark theme; the detector reads the HTML without the theme"
+      }
+    ]
+  }
 }
