@@ -106,7 +106,8 @@ function open(id, push = true) {
   // Pictures: this entry's photo, then the photos of what it is linked to, each with its credit; a click opens it large.
   const shot = (x, note) => { const cr = credits[x.pic || x.id]; return cr && cr.file ? [{ src: "img/assets/" + cr.file, alt: x.name, title: note ? `${x.name} (${note})` : x.name, author: cr.author_or_credit, licence: cr.licence, source_url: cr.source_page_url }] : []; };
   const pix = [...shot(a), ...(host ? shot(host, "its support ship") : []), ...carried.flatMap((x) => shot(x, "carried aboard")), ...fleet.filter((x) => (x.pic || x.id) !== (a.pic || a.id)).flatMap((x) => shot(x))]
-    .filter((v, k, all) => all.findIndex((w) => w.src === v.src) === k);
+    .filter((v, k, all) => all.findIndex((w) => w.src === v.src) === k)
+    .concat((a.videos || []).map((v) => ({ video: true, embed: v.embed || "", src: v.poster ? "img/assets/" + v.poster : (credits[a.pic || a.id] || {}).file ? "img/assets/" + credits[a.pic || a.id].file : "", alt: v.title, title: v.title, author: v.credit, licence: v.licence, source_url: v.source, sample: !!v.sample })));
   const fl = fleet.map((x) => { const cr = credits[x.id]; return `<a class="cp-asset" href="vessels.html?id=${x.id}">${cr && cr.file ? `<img src="img/assets/${esc(cr.file)}" alt="" loading="lazy">` : `<span class="cp-asset-art">${icon(x.kind)}</span>`}<b>${esc(x.name)}</b><span>${esc(x.type)}</span></a>`; }).join("") + (a.assetsNote ? `<p class="stamp">${esc(a.assetsNote)}</p>` : "");
   p.innerHTML = `<div class="cp-head" style="--org:${O[a.org].color}">
       <span class="cat-chips">${C.self ? orgChip(a) : `<a class="cat-org cp-orglink" href="organizations.html?id=${a.org}" style="--org:${O[a.org].color}" title="${esc(O[a.org].name)}">${esc(O[a.org].short || O[a.org].name)}</a>`}<span class="cat-status s-${a.status}">${STATUS[a.status]}</span><span class="cat-kind">${esc(a.type)}</span></span>
@@ -123,18 +124,29 @@ function open(id, push = true) {
     ${a.story ? `<section data-tab="story" hidden>${a.story.art ? `<figure class="cp-story-art"><img src="${esc(a.story.art[0])}" alt="${esc(a.story.art[1])}" loading="lazy"><figcaption class="stamp">${esc(a.story.art[2])}</figcaption></figure>` : ""}
       <ol class="cp-beats">${a.story.beats.map(([w, t, x]) => `<li><span class="mono">${esc(w)}</span><b>${esc(t)}</b><p>${esc(x)}</p></li>`).join("")}</ol>${a.story.note ? `<p class="stamp">${esc(a.story.note)}</p>` : ""}</section>` : ""}
     ${nMs ? `<section data-tab="ms" hidden><div class="cp-mlist">${ms}</div></section>` : ""}
-    <section data-tab="pics" hidden>${pix.length ? `<div class="cp-gal">${pix.map((x, k) => `<figure><button type="button" data-pix="${k}" aria-label="Open ${esc(x.title)} large"><img src="${esc(x.src)}" alt="${esc(x.alt)}" loading="lazy"></button><figcaption class="stamp cp-ref"><b>${esc(x.title)}</b> ${esc(x.author || "")} · ${esc(x.licence || "")}${x.source_url ? ` · <a href="${esc(x.source_url)}" target="_blank" rel="noopener noreferrer external">source ↗</a>` : ""}</figcaption></figure>`).join("")}</div>` : `<p class="stamp cp-ref">No openly licensed picture yet.</p>`}</section>
+    <section data-tab="pics" hidden>${pix.length ? `<div class="cp-gal">${pix.map((x, k) => `<button type="button" data-pix="${k}" class="${x.video ? "is-video" : ""}" aria-current="${k === 0}" aria-label="${x.video ? "Play" : "Show"} ${esc(x.title)}"><img src="${esc(x.src)}" alt="" loading="lazy">${x.video ? '<span class="cp-play" aria-hidden="true">▶</span>' : ""}</button>`).join("")}</div>` : `<p class="stamp cp-ref">No openly licensed picture yet.</p>`}</section>
     <section data-tab="data" hidden><table class="cp-table"><tbody>${std.concat(rest).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></section>
     <section data-tab="src" hidden>${(a.links || []).length ? `<h3>Go to the original</h3><ul class="cp-out">${a.links.map(([l, u, k]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer external" hreflang="en">${esc(l)} ↗</a><span class="stamp">${esc(new URL(u).host)} · ${esc(k)} · en</span></li>`).join("")}</ul>` : ""}<p class="stamp cp-ref">${a.v ? "Facts read on the operator's own pages and the NERC platform register; see the research note on research ships." : "Facts as commonly published; each still to check against the operator's page."}</p><p class="stamp cp-ref"><a href="library.html">Every link we point to</a> · <a href="credits.html">Credits</a> · <a href="sources.html">Spot an error?</a></p></section>`;
   p.hidden = false; $(".cat-scrim").hidden = false; document.body.classList.add("cat-open");
-  const ph = p.querySelector(".cp-fig .cp-img");
-  if (ph && ph.tagName === "IMG") {
-    ph.classList.add("cp-zoomable"); ph.tabIndex = 0; ph.setAttribute("role", "button"); ph.setAttribute("aria-label", "Open the gallery");
-    const go = () => openGallery(a.id);
+  // The hero is the gallery's current picture: a thumbnail in the Pictures tab puts its picture there, with its
+  // credit; a click on the hero opens it large.
+  let cur = 0;
+  const ph = p.querySelector(".cp-fig .cp-img"), cap = p.querySelector(".cp-fig figcaption");
+  const fig = p.querySelector(".cp-fig");
+  const show = (k) => { cur = k; const x = pix[k];
+    // A video plays in the hero's place. Its player is loaded only now, on the reader's click, from the privacy-enhanced
+    // address; a sample has no video behind it yet.
+    fig.querySelector(".cp-video")?.remove(); ph.hidden = !!x.video;
+    if (x.video) ph.insertAdjacentHTML("afterend", x.embed ? `<div class="cp-video"><iframe src="${esc(x.embed)}" title="${esc(x.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` : `<div class="cp-video cp-video-empty"><span class="cp-play" aria-hidden="true">▶</span><p>The video plays here.<br><span class="sample">sample</span> No video has been chosen for this entry yet.</p></div>`);
+    ph.src = x.src; ph.alt = x.alt; cap.textContent = `${x.title !== a.name ? x.title + " · " : ""}${x.author || ""} · ${x.licence || ""}`;
+    p.querySelectorAll("[data-pix]").forEach((b) => b.setAttribute("aria-current", String(+b.dataset.pix === k))); };
+  if (ph && ph.tagName === "IMG" && pix.length) {
+    ph.classList.add("cp-zoomable"); ph.tabIndex = 0; ph.setAttribute("role", "button"); ph.setAttribute("aria-label", "Open the picture large");
+    const go = () => window.Gallery.open(pix, cur, { onClose: () => ph.focus() });
     ph.addEventListener("click", go); ph.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
   }
   p.querySelector(".cp-close").addEventListener("click", close);
-  p.querySelectorAll("[data-pix]").forEach((b) => b.addEventListener("click", () => window.Gallery.open(pix, +b.dataset.pix, { onClose: () => b.focus() })));
+  p.querySelectorAll("[data-pix]").forEach((b) => b.addEventListener("click", () => { show(+b.dataset.pix); p.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }));
   p.querySelectorAll("[data-t]").forEach((b) => b.addEventListener("click", () => {
     p.querySelectorAll("[data-t]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
     p.querySelectorAll("[data-tab]").forEach((s) => { s.hidden = s.dataset.tab !== b.dataset.t; });

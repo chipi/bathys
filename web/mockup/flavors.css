@@ -990,3 +990,19 @@ body.gal-open { overflow: hidden; }
 .cp-gal button { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 10px; overflow: hidden; display: block; }
 .cp-gal img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
 .cp-gal b { color: var(--ink); font-weight: 600; }
+
+/* Pictures tab: thumbnails only; the chosen one shows in the hero above */
+.cp-gal { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cp-gal button { border-radius: 8px; outline: 2px solid transparent; outline-offset: 2px; cursor: pointer; }
+.cp-gal button[aria-current="true"] { outline-color: var(--accent); }
+.cp-gal img { aspect-ratio: 4 / 3; }
+
+/* Gallery videos: a play mark on the thumbnail; the player takes the hero's place */
+.cp-gal button { position: relative; }
+.cp-play { position: absolute; inset: 0; margin: auto; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(5, 11, 20, 0.72); color: #fff; font-size: 1rem; padding-left: 3px; border: 1px solid rgba(255, 255, 255, 0.6); }
+.cp-video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
+.cp-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.cp-video-empty { display: grid; place-items: center; text-align: center; background: #0b1626; color: var(--muted); }
+.cp-video-empty .cp-play { position: static; margin: 0 auto 8px; }
+.cp-video-empty p { margin: 0; font-size: 0.85rem; padding: 56px 16px 0; position: absolute; inset: 50% 0 auto; }
+.cp-fig .cp-img[hidden] { display: none; }

@@ -477,5 +477,65 @@
   },
   "check": "A diver 1.8 m tall with fins is drawn as 2.2 m from mask to fin tip; the fin length is an assumption.",
   "checked_by": "Claude; the owner's review is pending"
+ },
+ "story-trieste": {
+  "file": "img/graphics/story-trieste.jpg",
+  "aspect": 1.778,
+  "style": "blueprint",
+  "tool": "Higgsfield",
+  "model": "nano_banana_3",
+  "job_id": "51e03963-4707-43a3-8560-dfa0de0f4aa3",
+  "date": "2026-12-24",
+  "prompt": "A technical expedition illustration in the style of a mid-century engineering cutaway and naval blueprint: fine white and pale cyan ink lines with soft cyan wash shading on a deep navy-blue ground, precise and calm, like a diagram from a 1960 science magazine. Subject: the bathyscaphe Trieste descending into a deep ocean trench in 1960. The vessel is a long horizontal cylindrical float hull, about 18 metres long, with a small conning tower on top and a small thick steel crew sphere with one tiny round window hanging under the middle of the hull, and two ballast hoppers underneath. It is small in the frame, sinking nose-level through dark water between steep trench walls that fall away below, with a faint beam from its lamp, a few drifting particles, and the surface far above shown only as a pale band at the very top. Strong sense of depth and scale. No text, no letters, no numbers, no labels, no arrows, no frame.",
+  "modifications": [
+   "resized to 1600 px wide"
+  ],
+  "reference": {
+   "file": "the vessel description in the expedition research note",
+   "url": "",
+   "licence": ""
+  },
+  "check": "A long float with a conning tower and a small sphere beneath: matches. The entrance tube, the two cone-shaped hoppers and the lettering are not shown clearly. The trench is drawn as a narrow canyon; the real trench is far wider than it is deep.",
+  "checked_by": "Claude, by eye against the written description; not yet against the reference photographs; the owner's review is pending"
+ },
+ "story-challenger": {
+  "file": "img/graphics/story-challenger.jpg",
+  "aspect": 1.778,
+  "style": "logbook",
+  "tool": "Higgsfield",
+  "model": "nano_banana_3",
+  "job_id": "a34f94a2-75d3-4f38-aaab-ed83a09fb793",
+  "date": "2026-12-24",
+  "prompt": "An expedition logbook illustration: loose confident graphite pencil and sepia ink sketch with a light wash of indigo and warm ochre on aged cream paper, like a field drawing made by a ship's artist, with visible pencil construction lines. Subject: HMS Challenger, a Royal Navy wooden steam-assisted corvette of the 1870s, taking a deep-sea sounding in the open Pacific on a calm morning in 1875. The ship is seen from the side, lying stopped head to wind: a long low dark wooden hull with a row of square ports, a sharp curved bow with a long bowsprit, three tall masts with square yards and ALL SAILS FURLED tight on the yards, a dense web of rigging, and one thin dark funnel between the fore and main masts trailing a little smoke. From a small platform on her side amidships a thin sounding line runs straight down into the sea, and the lower two thirds of the picture is a cutaway of deep indigo water in which the line descends very far to a small weighted rod near a pale seabed at the bottom edge, to show the great depth. A white ensign at the stern. No other ships, no land. No text, no handwriting, no letters, no numbers, no labels, no arrows, no frame.",
+  "modifications": [
+   "resized to 1600 px wide"
+  ],
+  "reference": {
+   "file": "the vessel description in the expedition research note",
+   "url": "",
+   "licence": ""
+  },
+  "check": "Three masts, sails furled, one funnel between fore and main masts, a line to a weight near the bottom: matches. The depth is far out of scale: 8,184 m is about 130 ship-lengths.",
+  "checked_by": "Claude, by eye against the written description; not yet against the reference photographs; the owner's review is pending"
+ },
+ "story-deepsea": {
+  "file": "img/graphics/story-deepsea.jpg",
+  "aspect": 1.778,
+  "style": "blueprint",
+  "tool": "Higgsfield",
+  "model": "nano_banana_3",
+  "job_id": "93438b1c-0ffc-4d4a-b7ec-9287da039749",
+  "date": "2026-12-24",
+  "prompt": "A technical expedition illustration in the style of a mid-century engineering cutaway and naval blueprint: fine white and pale cyan ink lines with soft cyan wash shading on a deep navy-blue ground, precise and calm, like a diagram from a science magazine, with one restrained accent of lime green on the vehicle. Subject: the one-person submersible DEEPSEA CHALLENGER arriving on the floor of a deep ocean trench in 2012. The vehicle is a tall upright slab-sided column about 7 metres high that descends vertically like a torpedo standing on end, rounded at the top with a small clear cap holding beacons, a small stabiliser fin near the top, a large clear panel on its upper side showing rows of battery modules, thrusters on its side, a tall panel of bright lamps, and at the very bottom a small steel crew sphere with one round viewport, with a thin boom carrying a light and camera reaching out beside it. It hovers upright a little above a flat, pale, featureless silt plain like fresh snow, its lamps casting a cone of light downward, a faint veil of silt rippling below, and darkness all around. Small in the frame, strong sense of depth and emptiness. No text, no letters, no numbers, no labels, no arrows, no frame.",
+  "modifications": [
+   "resized to 1600 px wide"
+  ],
+  "reference": {
+   "file": "the vessel description in the expedition research note",
+   "url": "",
+   "licence": ""
+  },
+  "check": "An upright column with a lamp panel, battery modules, a sphere low down and a boom, over a flat pale plain: matches the description. The real vehicle is bright green all over; here green is one accent, by the style.",
+  "checked_by": "Claude, by eye against the written description; not yet against the reference photographs; the owner's review is pending"
  }
 }

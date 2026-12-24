@@ -34,7 +34,7 @@ window.KINDS = {
 
 // depth: deepest working depth in m (rated, or reached for a single dive: dived: true)
 window.ASSETS = [
-  { id: "okeanos-explorer", links: [["NOAA Ocean Exploration: Okeanos Explorer", "https://oceanexplorer.noaa.gov/okeanos/about/", "operator"], ["NOAA fleet page", "https://www.omao.noaa.gov/mo/ships/okeanos-explorer", "agency"], ["Live dives", "https://oceanexplorer.noaa.gov/livestreams/", "operator"]], name: "Okeanos Explorer", kind: "ship", type: "Exploration ship", org: "noaa", status: "active", years: "2008–", v: true,
+  { id: "okeanos-explorer", videos: [{ title: "A dive, as streamed", credit: "NOAA Ocean Exploration", licence: "public domain (as its media kit states for portal video)", source: "https://oceanexplorer.noaa.gov/livestreams/", sample: true }], links: [["NOAA Ocean Exploration: Okeanos Explorer", "https://oceanexplorer.noaa.gov/okeanos/about/", "operator"], ["NOAA fleet page", "https://www.omao.noaa.gov/mo/ships/okeanos-explorer", "agency"], ["Live dives", "https://oceanexplorer.noaa.gov/livestreams/", "operator"]], name: "Okeanos Explorer", kind: "ship", type: "Exploration ship", org: "noaa", status: "active", years: "2008–", v: true,
     curio: "Built for the Navy to listen for submarines; now streams its dives live to anyone",
     lede: "America's ship for exploring the unknown ocean, recommissioned by NOAA in 2008. Its ROV Deep Discoverer works to 6,000 m while scientists ashore direct the dive over a satellite link.",
     about: ["Okeanos Explorer is the United States' ship for exploring parts of the ocean nobody has seen. It does not carry out a fixed research programme: it goes where the maps are blank, surveys the seafloor, and sends a robot down to look.",

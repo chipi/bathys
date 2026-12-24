@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T15:23:36+00:00",
+ "generated_at": "2026-12-24T15:42:37+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -133,40 +133,6 @@
     {
      "page": "stories.html",
      "title": "Where the hammerheads gather"
-    }
-   ],
-   "last_checked": "2026-12-24",
-   "status": 200
-  },
-  {
-   "url": "https://oceanexplorer.noaa.gov/livestreams/",
-   "label": "Live dives",
-   "host": "oceanexplorer.noaa.gov",
-   "source": "noaa",
-   "kind": "operator",
-   "tier": "intro",
-   "language": "en",
-   "pages": [
-    {
-     "page": "vessels.html?id=okeanos-explorer",
-     "title": "Research assets: okeanos-explorer"
-    }
-   ],
-   "last_checked": "2026-12-24",
-   "status": 200
-  },
-  {
-   "url": "https://oceanexplorer.noaa.gov/okeanos/about/",
-   "label": "NOAA Ocean Exploration: Okeanos Explorer",
-   "host": "oceanexplorer.noaa.gov",
-   "source": "noaa",
-   "kind": "operator",
-   "tier": "intro",
-   "language": "en",
-   "pages": [
-    {
-     "page": "vessels.html?id=okeanos-explorer",
-     "title": "Research assets: okeanos-explorer"
     }
    ],
    "last_checked": "2026-12-24",
@@ -337,23 +303,6 @@
     {
      "page": "migration.html",
      "title": "Atlas feature articles"
-    }
-   ],
-   "last_checked": "2026-12-24",
-   "status": 200
-  },
-  {
-   "url": "https://www.omao.noaa.gov/mo/ships/okeanos-explorer",
-   "label": "NOAA fleet page",
-   "host": "www.omao.noaa.gov",
-   "source": "noaa",
-   "kind": "agency",
-   "tier": "intro",
-   "language": "en",
-   "pages": [
-    {
-     "page": "vessels.html?id=okeanos-explorer",
-     "title": "Research assets: okeanos-explorer"
     }
    ],
    "last_checked": "2026-12-24",
