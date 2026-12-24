@@ -200,3 +200,19 @@
 .ft-co-list { display: none !important; }
 @media (max-width: 699px) { .ft-under { grid-template-columns: 1fr; } .ft-under .ft-loc { width: 120px; } }
 @media (max-width: 699px) { .sb-row .sb-band { font-size: 0; padding: 0; } }
+
+/* Composition under the map. Desktop: the locator with the numbered notes beneath it on the left, the legend and the
+   calendar on the right. Phone: the locator sits beside the legend, then the calendar and the notes take the full width. */
+.ft-under { grid-template-columns: clamp(200px, 25%, 270px) minmax(0, 1fr); }
+.ft-side { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.ft-side .ft-loc { width: min(100%, 170px); }
+.ft-side .ft-notes-map { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 699px) {
+  .ft-under { grid-template-columns: 92px minmax(0, 1fr); grid-template-areas: "loc legend" "sbar sbar" "mtext mtext" "notes notes"; gap: 12px 14px; align-items: center; }
+  .ft-side, .ft-key { display: contents; }
+  .ft-under .ft-loc { grid-area: loc; width: 92px; }
+  .ft-legend { grid-area: legend; }
+  .ft-sbar { grid-area: sbar; }
+  .ft-mtext { grid-area: mtext; }
+  .ft-notes-map { grid-area: notes; }
+}

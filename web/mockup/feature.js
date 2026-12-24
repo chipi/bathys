@@ -74,10 +74,10 @@
     const bar = (P.phases || []).map(([n, c, ms]) => { const travel = /north|south|run|return|crossing/i.test(n);
       return `<div class="sb-row">${runs(ms).map(([a, b], k) => `<span class="sb-band${travel ? " go" : ""}" style="--c:${c};grid-column:${a} / ${b + 1}">${k === 0 ? esc(n) : ""}</span>`).join("")}</div>`; }).join("");
     return `<figure class="ft-fig ft-wide ft-mapfig"><div class="ft-mapcol" style="width:min(100%, calc(80vh * ${(w / h).toFixed(3)}))"><div class="ft-map" style="aspect-ratio:${(w / h).toFixed(3)}">${s}</div>
-      <div class="ft-under">${loc}<div class="ft-key"><div class="ft-legend">${legend}<span><i class="d"></i>inferred, or detected at both ends</span></div>
+      <div class="ft-under"><div class="ft-side">${loc}<ol class="ft-notes-map">${co.map(([, t, x], k) => `<li><span class="nm-n">${k + 1}</span><b>${esc(t)}</b>${esc(x)}</li>`).join("")}</ol></div><div class="ft-key"><div class="ft-legend">${legend}<span><i class="d"></i>inferred, or detected at both ends</span></div>
         <div class="ft-sbar" aria-label="Where they are, month by month"><p class="ft-label">The year on the move</p><div class="ft-months" role="group" aria-label="Month">${M.map((m, k) => `<button type="button" data-m="${k + 1}" aria-pressed="false">${m}</button>`).join("")}</div><div class="sb-rows">${bar}<i class="sb-now" aria-hidden="true"></i></div></div>
         <p class="ft-mtext" aria-live="polite"></p>
-        <ol class="ft-notes-map">${co.map(([, t, x], k) => `<li><span class="nm-n">${k + 1}</span><b>${esc(t)}</b>${esc(x)}</li>`).join("")}</ol></div></div>
+        </div></div>
       <figcaption>${esc(P.where)}. The route joins places named in published studies; it is an approximate corridor, not a track.<span class="stamp">Our globe render (GEBCO; Sentinel-2 cloudless by EOX) · route from the sources below</span></figcaption></div></figure>`;
   }
   // A small globe in the map's corner, with a box where the map is (the side of our highlights render that shows the route).
