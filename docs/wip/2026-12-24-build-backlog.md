@@ -104,6 +104,41 @@ The Science page has four chapters and a glossary of 40 terms from BA-00 §7.
 - A faint pale line at 180° near Taveuni, Fiji.
 - `make mockup-shots` and the progress page are the record of each round; critique round 4 follows the owner's review.
 
+## 10. Toward the final review
+
+The owner reviews everything together once the prototypes and documents meet in the mockup. The review covers:
+
+- **Prototype 01, the 3D explorer:** its close-out items M1 to M8 in the
+  [next phase plan](2026-12-23-next-phase-plan.md#3-close-out-of-the-3d-explorer-prototype-01), and the 29 regions
+  rendered by 24 December.
+- **Prototype 02, platform data:** its verdict against stream B of the next phase plan.
+- **The mockup in `web/mockup/`:** 17 pages, critique rounds 1 to 3 and the rounds on the progress page; the owner's
+  choices C1 to C13.
+- **The documents:** the concept package, PA, IA and TA, ADR-001, and the PRDs, RFCs and UXS documents the review shows
+  are missing.
+
+## 11. Architecture, platform integration and deployment: what the prototypes add
+
+The streams that settle these are B (data path) and C (content model) in the
+[next phase plan](2026-12-23-next-phase-plan.md#6-streams-after-the-close-out-and-what-blocks-what). The mockup and
+prototype work adds these facts and questions:
+
+- **Tile volume.** The served tiles are 4.9 GB for the global globe and 29 regions: imagery 2.4 GB, heights 1.3 GB,
+  the craft imagery 0.96 GB, land relief 0.28 GB, water 2.7 MB. The raw inputs behind them are 65 GB and stay on the
+  build machine. The Great Barrier Reef alone is 55,000 image tiles at level 13.
+- **Static tiles.** Every tile is a file on a geographic grid (WebP imagery, Terrarium PNG heights), so any static host
+  or CDN serves them. Whether we may serve them is the licence question in §7.
+- **The pipeline is a batch job.** Python and NumPy, resumable per tile, stamped, with a lock per output, and one machine
+  ran it. In the platform it becomes scheduled jobs with a run record. Refresh cadence: GEBCO yearly, Sentinel-2 never
+  (the 2016 cloudless image), Copernicus Marine and OISST daily, Argo daily, OBIS weekly.
+- **Records layers** (OBIS, Argo, wrecks, vents, protected areas) are small, change often, and carry a licence per
+  record set. They belong in the platform's data, not in the tiles.
+- **Search** in the mockup is a static index of its pages. The real search runs over the platform's content and the
+  Atlas, and needs one result shape for places, species, assets, missions, organizations, Science and sources.
+- **Translation** happens at build time with the glossary as fixed terms (§8).
+- **Deployment** configuration lives outside this repository. The documents say only where the boundary is.
+
 ## Changelog
 
+- 2026-12-24: Added §10, the final review, and §11, architecture, platform integration and deployment.
 - 2026-12-24: First version, collected from the mockup work of 23 and 24 December.
