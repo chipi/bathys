@@ -1163,10 +1163,9 @@ version. The section keeps its number; OQ-20 is closed (§21.4).
 
 ## 17. LLM Enrichment Rules ⏸ REMOVED in v0.4
 
-Removed in v0.4. No LLM feature is in scope: no claim or entity
-extraction, no machine-made claims, no machine summaries or
-translations. If a later slice wants one, it gets its own decision
-and ADR first. Two rules hold without it: numbers come from data by
+Removed in v0.4. No claim or entity extraction and no machine-made
+claims. Machine translation and drafted text are allowed and disclosed
+(ADR-002, owner, 2026-12-24). Two rules hold without it: numbers come from data by
 code (§15), and a correction is shown, not silently replaced
 (BA-06). The number stays so references hold.
 

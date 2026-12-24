@@ -1,6 +1,6 @@
 # RFC-008 — Guided tours: narrated episodes that drive the interface
 
-> **Status** · Draft v0.1
+> **Status** · Draft v0.2
 > **TA anchor** · TA §components/web-app · TA §constraints/no-browser-storage · TA §constraints/no-machine-made-text · TA §constraints/rtl-from-day-one
 > **Related** · BA-02 §5 (audio tours), BA-05 §8 (story player), RFC-007 (provenance manifests), the mockup's Stories and Globe pages
 > **Closes into** · ADR-NNN (pending): the episode and stage format and the player; ADR-NNN (pending): who writes and who voices the narration
@@ -151,18 +151,18 @@ app's, not the web's, and is a separate decision.
 
 ### 4. Who writes and who voices
 
-- **Scripts**: written by a person (the owner or a named contributor),
-  in English first. A text-to-speech voice reads the person's script;
-  a synthetic voice is not machine-made text, and is disclosed.
+- **Scripts**: drafted with a language model or written by a person, in
+  English first, and reviewed by the owner (ADR-002); the authorship is
+  recorded and shown. A text-to-speech voice reads them, disclosed.
 - **Voices**: a provider-neutral interface with a voices map per
   locale; the provider, voice and model are recorded per episode;
   a cost ledger with a soft and a hard monthly cap stops generation
   before an overrun.
 - **Languages**: English only until the site is stable (BA-04 §12), then
-  the fourteen locales, Serbian in Cyrillic. Whether scripts are
-  translated by the owner's translation service, with the glossary as
-  fixed terms and a reader's review, is open question 1: it needs the
-  owner's decision against the no-machine-made-text constraint.
+  the fourteen locales, Serbian in Cyrillic, translated through the
+  owner's own translation service with the glossary as fixed terms and
+  no paid translation (ADR-002). Voices follow the same rule: the owner's
+  own or free providers first, no new spend without the owner's go.
 
 ### 5. Transcripts and provenance
 
@@ -206,12 +206,10 @@ for iOS and Android, MP3 as the fallback.
 
 ## Open questions
 
-1. Translation of scripts and captions: the owner's local translation
-   service with the glossary and a reader's review, which needs an ADR
-   that changes the no-machine-made-text constraint for translation, or
-   human translators.
-2. Whether a language model may draft a script that a person then
-   rewrites (as Orrery's "human-edited draft"), and how that is disclosed.
+1. Answered by ADR-002: scripts and captions are translated through the
+   owner's own service with the glossary.
+2. Answered by ADR-002: scripts may be drafted with a language model,
+   reviewed by the owner, and disclosed.
 3. Which voice provider, and whether one voice per register (tour, site
    story, data story) as Orrery has personas.
 4. Whether tour start, completion and drop-off are measured (the
@@ -231,9 +229,8 @@ from a shared link at its time; captions turn on under reduced motion.
 
 - ADR: the episode, stage and tour format, the player and the address
   resume.
-- ADR: authorship and voices, including the owner's decision on
-  translation and drafted scripts (open questions 1 and 2), which may
-  supersede part of TA §constraints/no-machine-made-text.
+- ADR: authorship and voices (translation and drafting are settled by
+  ADR-002).
 
 ## Links
 
@@ -244,5 +241,6 @@ from a shared link at its time; captions turn on under reduced motion.
 
 ## Changelog
 
+- v0.2 · 2026-12-24 · Open questions 1 and 2 answered by ADR-002 (the owner: machine translation through the owner's service and AI-drafted scripts are allowed; no new spend).
 - v0.1 · 2026-12-24 · Drafted from the owner's request to bring Orrery's
   guided tours to Bathys, after a study of Orrery's tours.
