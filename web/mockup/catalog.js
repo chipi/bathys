@@ -92,6 +92,12 @@ function open(id, push = true) {
     <section data-tab="pics" hidden><p>${c.file ? `Photo: ${esc(c.title || "")}, ${esc(c.author_or_credit || "")}, ${esc(c.licence || "")}. <a href="${esc(c.source_page_url || "#")}">Source</a>` : "No photo whose licence allows reuse was found yet."}</p></section>
     <section data-tab="src" hidden>${(a.links || []).length ? `<h3>Go to the original</h3><ul class="cp-out">${a.links.map(([l, u, k]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer external" hreflang="en">${esc(l)} ↗</a><span class="stamp">${esc(new URL(u).host)} · ${esc(k)} · en</span></li>`).join("")}</ul>` : ""}<p>${a.v ? "Facts read on the operator's own pages and the NERC platform register; see the research note on research ships." : "Facts as commonly published; each still to check against the operator's page."}</p><p><a href="library.html">Every link we point to</a> · <a href="credits.html">Credits</a> · <a href="sources.html">Spot an error?</a></p></section>`;
   p.hidden = false; $(".cat-scrim").hidden = false; document.body.classList.add("cat-open");
+  const ph = p.querySelector(".cp-fig .cp-img");
+  if (ph && ph.tagName === "IMG") {
+    ph.classList.add("cp-zoomable"); ph.tabIndex = 0; ph.setAttribute("role", "button"); ph.setAttribute("aria-label", "Open the gallery");
+    const go = () => openGallery(a.id);
+    ph.addEventListener("click", go); ph.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  }
   p.querySelector(".cp-close").addEventListener("click", close);
   p.querySelector(".cp-share").addEventListener("click", (e) => {
     const u = location.href; navigator.clipboard?.writeText(u).then(() => { e.target.textContent = "Link copied"; }, () => { e.target.textContent = u; });
@@ -104,6 +110,18 @@ function open(id, push = true) {
   if (push) { const u = new URL(location.href); u.searchParams.set("id", id); history.replaceState(null, "", u); }
   p.querySelector(".cp-close").focus();
 }
+function galleryItems() {
+  return A.filter((x) => credits[x.id] && credits[x.id].file).map((x) => {
+    const c = credits[x.id];
+    return { id: x.id, src: "img/assets/" + c.file, alt: x.name, title: x.name, author: c.author_or_credit, licence: c.licence, source_url: c.source_page_url };
+  });
+}
+function openGallery(id, n) {
+  const list = galleryItems();
+  const k = n != null ? n : Math.max(0, list.findIndex((x) => x.id === id));
+  window.Gallery.open(list, k, { onClose: () => $(".cat-panel .cp-close")?.focus() });
+}
+
 function close() {
   $(".cat-panel").hidden = true; $(".cat-scrim").hidden = true; document.body.classList.remove("cat-open");
   const u = new URL(location.href); u.searchParams.delete("id"); history.replaceState(null, "", u);
@@ -119,12 +137,13 @@ async function init() {
     if (c) { e.preventDefault(); open(c.dataset.id || c.dataset.open); }
   });
   $(".cat-scrim").addEventListener("click", close);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$(".cat-panel").hidden) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$(".cat-panel").hidden && !document.body.classList.contains("gal-open")) close(); });
   document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll("[data-view]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     document.querySelectorAll("[data-pane]").forEach((p) => { p.hidden = p.dataset.pane !== b.dataset.view; });
   }));
-  const id = new URL(location.href).searchParams.get("id");
+  const q = new URL(location.href).searchParams, id = q.get("id"), img = parseInt(q.get("img") || "", 10);
   if (id) open(id, false);
+  if (img > 0) openGallery(id, img - 1);
 }
 init();
