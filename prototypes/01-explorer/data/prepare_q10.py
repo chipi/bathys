@@ -23,6 +23,7 @@ from scipy.ndimage import map_coordinates, binary_dilation, distance_transform_e
 
 import prepare as P
 from prepare import OUT, RAW, EOXDIR, OSM, EM, REGIONS, sample, sample_rgb, tint, ZF_DEPTH, SUN_AZ, SUN_ALT, CELL
+from regions import REEF_DEPTH, S2_FEATHER, edge_distance
 
 N = 256
 STAMP = OUT / "q10_stamp"
@@ -192,6 +193,17 @@ def no_water(bm):
     return bm[iy, ix]
 
 
+def reef_weight(LON, LAT, L):
+    """0..1: Sentinel-2 over shallow sea, in the reef regions only (regions.REEFS), feathered at the box edge like s2_weight."""
+    wgt = np.zeros(LON.shape, "float32")
+    for r in REGIONS.values():
+        if not r.get("reef") or r["s2_max"] is None or L > r["s2_max"]:
+            continue
+        t = np.clip(edge_distance(LON, LAT, r["box"]) / S2_FEATHER, 0, 1)
+        wgt = np.maximum(wgt, t * t * (3 - 2 * t))
+    return wgt
+
+
 def compose2(L, x, y):
     (LON, LAT), pix = tile_points(L, x, y)
     LI, TI = LON[1:-1, 1:-1], LAT[1:-1, 1:-1]
@@ -205,6 +217,19 @@ def compose2(L, x, y):
         if fr.max() > 0:
             grey = ocean @ np.array([0.299, 0.587, 0.114])
             ocean = ocean + (grey[..., None] - ocean) * (P.INTERP_DESAT * fr)
+    got = None
+    rw = reef_weight(LI, TI, L)
+    if rw.max() > 0:
+        got = s2_resampled(L, x, y, LI, TI)
+        if got is not None:
+            # Reefs: Sentinel-2 over shallow sea, full at 5 m and gone at REEF_DEPTH, as photographed (no land tone curve). Only
+            # where Sentinel-2 itself looks shallow (bright): where GEBCO's coarse cells see a shoal that the image shows as deep
+            # water, the dark image would paint a blot, so the bathymetry colour stays.
+            fade = np.clip((depth + REEF_DEPTH) / (REEF_DEPTH - 5.0), 0, 1)
+            lum = got[0] @ np.array([0.299, 0.587, 0.114])
+            bright = np.clip((lum - 45.0) / 45.0, 0, 1)
+            w = (rw * got[1] * fade * bright)[..., None]
+            ocean = ocean * (1 - w) + got[0] * w
     if pix <= P.OSM_MAX_PIX:
         a = OSM.land_fraction(float(LI[0, 0]) - pix / 2, float(TI[0, 0]) + pix / 2, pix, N)
         a = (np.zeros((N, N), "float32") if a is None else a)[..., None]
@@ -214,7 +239,7 @@ def compose2(L, x, y):
         land = no_water(sample_rgb(LI, TI, pix))
         wgt = P.s2_weight(LI, TI, L)
         if wgt.max() > 0:
-            got = s2_resampled(L, x, y, LI, TI)
+            got = got or s2_resampled(L, x, y, LI, TI)
             if got is not None:
                 s2, present = got
                 wgt = wgt * present
