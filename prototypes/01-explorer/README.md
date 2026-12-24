@@ -952,8 +952,7 @@ Big Brother (Red Sea) drew as a crater with a black sliver in it. Two causes, bo
   pixels there are sea, nearly black. Land colour that Blue Marble gives as water now takes the nearest Blue Marble land
   colour in the tile, or a plain dry-land tone (`prepare_q10.no_water`); snow and ice keep their colour.
 
-Only the Red Sea region is re-rendered with both fixes (`FORCE=1 bash render_regions.sh red_sea_n`; `FORCE=1` rewrites a
-region's tiles even when they are newer than the stamps). The other regions take them on their next render.
+All regions are re-rendered with both fixes (`FORCE=1` rewrites a region's tiles even when they are newer than the stamps).
 
 ### Australian reefs and fifteen Coral Triangle and Mexican Pacific sites (2026-12-24)
 
@@ -970,8 +969,14 @@ Seventeen regions are added to `data/regions.py` and rendered.
 Tubbataha is an atoll with no level-8 pixel that is all land, so it has no Sentinel-2 tone curve, and its few land pixels
 keep the colours as fetched. `build_luts` now skips such a region instead of failing.
 
-Sentinel-2 is fetched only for tiles that touch land. Offshore reefs (the Great Barrier Reef's outer and ribbon reefs,
-Tubbataha's lagoon) are drawn from GEBCO depth, as pale shapes, not as photographs of the coral.
+Offshore reefs are photographed too (owner, 2026-12-24). In the 17 reef regions (`regions.REEFS`), Sentinel-2 is also
+fetched for tiles whose GEBCO seafloor is shallower than 25 m (41,287 more tiles). It is drawn over shallow sea only:
+fully at 5 m, fading out by 25 m, and only where the image itself is bright. Where GEBCO sees a shoal that the image
+shows as deep water, the depth colour stays. The ribbon reefs, Tubbataha's rim and Wakatobi's reef flats now show as
+photographed.
+
+All 29 regions were re-rendered on 24 December with the island fixes, D at every level (the owner's C4) and the reef
+imagery, in three batches each under two hours (`FORCE=1 bash render_regions.sh …`).
 
 The mockup's Globe page shows, below the surface, the water column under the viewer (owner's choice C12, 2026-12-24):
 `data/water_column.py -29.0 36.3 1800 ../../web/mockup/img/uc/globe-column.svg` draws the model's temperature from the
