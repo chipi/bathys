@@ -1,19 +1,19 @@
 # RFC-012 — Search: a static index in V1, and what platform search needs after it
 
-> **Status** · Draft v0.1  
+> **Status** · Draft v0.2  
 > **TA anchor** · TA §components/search-index · TA §components/web-app · TA §components/translation-step · TA §constraints/own-origin-only · TA §constraints/no-browser-storage  
 > **Related** · [ADR-003](../adr/ADR-003-prerendered-pages-own-origin-no-accounts.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), RFC-004 (the content model), RFC-013 (translation), RFC-015 (the web application), BA-04 §7.1  
 > **Closes into** · ADR (pending): the static search index  
-> **Closing slice** · The part of the build that makes it (not yet named)  
+> **Closing slice** · Part 1, the static site  
 > **Why this is an RFC** · The owner has decided that V1 searches a static index; what the index holds, how it is loaded and ranked, how it carries languages and what platform search needs afterwards have alternatives.
 
 ## The question
 
 Search is one dialog over everything, opened from the bar (IA §navigation).
 The owner decided how V1 finds things: "Static index in V1, platform search
-after" (2026-12-24). The index is built with the site and needs no route.
-Platform search over places and events that come from data follows when the
-platform can index an extension's content.
+after" (D7). The index is built with the site and needs no route.
+Platform search over places and events that come from data is after V1, when
+the platform can index an extension's content.
 
 The mock-up's dialog, in `mockup.js`, searches a list written into the
 script. It matches the typed text as one substring of name, line and kind
@@ -204,7 +204,8 @@ the index on the public server. Its cost there is not measured.
 
 ## Open questions
 
-1. Whether a visitor expects a word from inside an article to find it.
+1. Whether a visitor expects a word from inside an article to find it, or
+   search by name is enough for V1. Open: O54.
 2. What the search field on the Home page does with a typed query: the
    mock-up's form opens the Globe.
 3. Latin-to-Cyrillic matching for Serbian.
@@ -216,7 +217,7 @@ the index on the public server. Its cost there is not measured.
 
 ## Closing evidence
 
-At the part of the build that makes the index (not yet named):
+At the gate of part 1, the static site:
 
 - the index generated from the content files, with its size per locale,
   compressed, for the V1 content;
@@ -227,8 +228,8 @@ At the part of the build that makes the index (not yet named):
 - a build that fails when an entry shown on the site is missing from the
   index, or the reverse.
 
-The platform requirement closes separately, when the platform can index an
-extension's records and one place or event is found by a run.
+The platform requirement closes separately, after V1, when the platform can
+index an extension's records and one place or event is found by a run.
 
 ## How this closes
 
@@ -244,4 +245,5 @@ extension's records and one place or event is found by a run.
 
 ## Changelog
 
+- v0.2 · 2026-12-24 · Closing slice named: part 1, the static site (D20). The path to platform search stated as after V1 (D7); name-only search marked open (O54).
 - v0.1 · 2026-12-24 · First draft, in the definition pass.

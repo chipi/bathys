@@ -106,6 +106,10 @@ nav:
       - "Findings: UXS-003, 007, 010": wip/findings/w3-uxs-b.md
       - "Findings: UXS-008, 009": wip/findings/w3-uxs-c.md
       - "Findings: the revision of TA": wip/findings/r1-ta.md
+      - "Findings: revision 2, TA and RFC-014": wip/findings/r2-ta.md
+      - "Findings: revision 2, IA, PA, PRDs": wip/findings/r2-ia-prd.md
+      - "Findings: revision 2, seven RFCs": wip/findings/r2-rfc-a.md
+      - "Findings: revision 2, ADRs and nine RFCs": wip/findings/r2-adr-rfc-b.md
       - "Build backlog": wip/2026-12-24-build-backlog.md
       - "Mockup completion plan": wip/2026-12-24-mockup-completion-plan.md
       - "Next phase plan": wip/2026-12-23-next-phase-plan.md

@@ -1,10 +1,10 @@
 # RFC-001 — Scheduled jobs of the extension and their run record
 
-> **Status** · Draft v0.1  
+> **Status** · Draft v0.2  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/data-dictionary · TA §constraints/idempotent-jobs · TA §constraints/raw-files-immutable  
 > **Related** · [RFC-017](RFC-017-the-spike.md) (the spike), [RFC-002](RFC-002-pages-api-conventions.md) (the pages' API), RFC-014 (sources), ADR-005  
 > **Closes into** · ADR (pending)  
-> **Closing slice** · [RFC-017](RFC-017-the-spike.md), the spike  
+> **Closing slice** · The spike (RFC-017), then Part 2, the data side  
 > **Why this is an RFC** · The platform does not run a scheduled extension job in a public deployment, and there are several ways to run one, each with a different cost and a different road to the platform's own worker.
 
 ## The question
@@ -34,6 +34,9 @@ prototype 02 have run.
 | The scheduler is built only when the jobs API is on | `server/app.py:1032` |
 | A public deployment forces the jobs API off | `server/app.py:929-934` |
 | `SchedulerService` is a class of its own, given a corpus root, a schedule file and a spawn callback | `server/scheduler.py:277`, `:287` |
+| It reads its schedule from the `scheduled_jobs:` key of the operator configuration file it is handed; a missing file or key gives no jobs, and a malformed list registers none | `server/scheduler.py:3`, `:154-155`, `:163-168`, `:359-363` |
+| A schedule entry has a `name`, a `cron`, `enabled` and a `kind`; the kind is one of the platform's or one an installed extension declares | `server/scheduler.py:61-85` |
+| The spawn callback is called with the entry's name, the corpus root, the configuration file and the kind, not the slot it fires for | `server/scheduler.py:567` |
 | Each trigger coalesces missed fires, allows one instance at a time and has one hour of misfire grace | `server/scheduler.py:437-439` |
 | A runner that raises is logged and counted; nothing retries it | `server/scheduler.py:555-570` |
 | An extension adds CLI subcommands, dispatched by name | `extensions.py:195`, `:220`; `cli.py:3297` |
@@ -44,10 +47,9 @@ prototype 02 have run.
 Prototype 02 ran a real cron fire of an extension job inside the platform
 server with the jobs API flag on.
 
-The sister product's player met the same wall and runs its scheduled work
-from a small process of its own, without the platform's scheduler and
-without a run record. The lesson Bathys takes from it: one registry
-serves every way of starting a job, so two lists cannot drift apart.
+The sister product's player also runs its scheduled work from a process
+of its own. The practice Bathys takes from it: one registry serves every
+way of starting a job, so two lists cannot drift apart.
 
 ## Use cases
 
@@ -90,6 +92,14 @@ opens no port. It builds the platform's `SchedulerService` with a spawn
 callback that runs `ocean` job kinds and ignores every other kind, and it
 waits.
 
+The readings shape that callback. The schedule is whatever the handed file
+lists under `scheduled_jobs:`, so the choice of where the schedule lives
+is the choice of which file the worker passes (question 2). A runner takes
+the entry's name, the corpus root and the server application
+(`extensions.py:70-71`). The worker has no application and passes none, so
+no `ocean` runner may depend on it. The callback is told no slot, so the
+wrapper works out the `scheduled_for` of the run record itself.
+
 This takes from the platform what it already has (cron triggers, one
 instance per job, misfire grace, the report of a slot that never fired)
 and matches the process RFC-141 §7 describes. It needs no platform
@@ -104,6 +114,7 @@ The worker needs:
   (`db/engines.py:181-195`);
 - a writable corpus root, where the scheduler keeps its state file
   (`server/scheduler.py:226`);
+- a configuration file with the `scheduled_jobs:` list;
 - the raw store (TA §components/raw-store);
 - `apscheduler`, which the platform's API image installs
   (`docker/api/Dockerfile:70`);
@@ -111,6 +122,10 @@ The worker needs:
   need.
 
 One worker runs. A second one fires every job twice.
+
+The daily temperature job also writes the day's map tiles and value grid to
+a directory that the public server mounts read-only
+([RFC-011](RFC-011-tiles.md) §3; D14).
 
 ### 2. One registry, and a job defined by the gap
 
@@ -187,8 +202,8 @@ the operator before it reaches readers; the alert is what keeps that.
   `job_kinds` unchanged. Set aside: it brings a whole API, the operator
   routes and the pipeline's job queue to a process that needs a clock,
   and still gives no run record.
-- **A plain interval loop calling the job functions, as the sister
-  product's player does.** The smallest thing that works, with no
+- **A plain interval loop calling the job functions.** The smallest thing
+  that works, with no
   dependency on the scheduler class. Set aside, not firmly: Bathys's jobs
   have different cadences, which cron expresses and an interval loop
   rebuilds by hand. It is the fallback if the spike shows the scheduler
@@ -215,16 +230,16 @@ the operator before it reaches readers; the alert is what keeps that.
 - The worker and the public server share a database role and the plane's
   tables; narrowing the public server to read-only is deployment's work
   and is not verified possible.
-- If daily layers become files (TA §components/rendered-assets), the
-  worker also writes where the web server reads. RFC-011 and RFC-015
-  settle that.
+- The worker also writes files the public server reads, the daily map
+  tiles and value grids (D14; TA §components/rendered-assets), so the two
+  share a directory. RFC-011 settles it.
 
 ## Open questions
 
 1. Does Bathys offer to build the platform's data jobs (RFC-141 phase 1a)
-   itself, or wait for them?
-2. Where does the schedule live: a file in this repository that the
-   worker reads, or deployment configuration?
+   itself, or wait for them? (open: O91)
+2. Which configuration file does the worker pass to the scheduler: one in
+   this repository, or one in deployment configuration?
 3. The daily chain (fetch, region aggregates, detection) has an order. Is
    it one job with steps, or separate jobs that each read what is stored?
 4. `ocean_observation` has one row per day and cell, so a final file
@@ -232,10 +247,12 @@ the operator before it reaches readers; the alert is what keeps that.
    superseded values needed too?
 5. Does a panel say "late" when its value is older than the source's
    cadence, or is the date enough? A "late" note needs the cadence in a
-   route, which none returns.
+   route, which none returns (open: O33).
 6. How long are run records kept?
 
 ## Closing evidence
+
+This RFC gets its first evidence at the spike and closes at Part 2.
 
 Produced by the spike ([RFC-017](RFC-017-the-spike.md), step 7):
 
@@ -246,6 +263,11 @@ Produced by the spike ([RFC-017](RFC-017-the-spike.md), step 7):
   next attempt number;
 - a killed worker's row becomes `stale` at the next start;
 - a second run of the same period leaves every row count unchanged.
+
+Produced by Part 2: the other jobs of
+[RFC-014](RFC-014-sources.md) run by the same worker and wrapper, each
+leaving a run record and changing nothing on a second run for the same
+period.
 
 The platform's state at that time is also evidence: whether RFC-141 phase
 1a is built by then.
@@ -264,5 +286,9 @@ idempotence rules. TA §components/ocean-extension, §stack (the
 
 ## Changelog
 
+- v0.2 · 2026-12-24 · Two readings added: the scheduler takes its schedule
+  from the configuration file it is handed, and what the callback and a job
+  runner receive. Daily map files (D14). Open questions carry their register
+  numbers. Closes at Part 2 after the spike (D20).
 - v0.1 · 2026-12-24 · First draft, from readings of the platform and of
-  how the sister product's player schedules its job.
+  how the sister product schedules its work.

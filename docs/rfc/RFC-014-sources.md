@@ -1,10 +1,10 @@
 # RFC-014 — Sources: each dataset, what is fetched, how often, into which table
 
-> **Status** · Draft v0.1  
+> **Status** · Draft v0.2  
 > **TA anchor** · TA §components/ocean-extension · TA §components/raw-store · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/dataset-snapshot · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-011](RFC-011-tiles.md), [RFC-017](RFC-017-the-spike.md), [ADR-011](../adr/ADR-011-v1-scope.md)  
 > **Closes into** · ADR (pending)  
-> **Closing slice** · The part of the build that makes each source's job (not yet named)  
+> **Closing slice** · Part 2, the data side  
 > **Why this is an RFC** · The mock-up shows figures and layers whose sources are not chosen, whose terms are unread or whose method the record cannot support, and each has more than one honest answer.
 
 ## The question
@@ -34,6 +34,8 @@ exist.
 3. Every job idempotent, raw file first
    (TA §constraints/idempotent-jobs).
 4. Every method names the baseline it uses.
+5. The marine heatwave method written down once, because it is the one place
+   Bathys makes its own claim about the ocean.
 
 ## Constraints
 
@@ -43,6 +45,9 @@ exist.
   (TA §constraints/every-number-has-evidence).
 - Nothing added to the mock-up is dropped; an unsourced item is given a
   source (owner decision D11).
+- A dataset with no source, or with unread terms, is absent from V1 until its
+  terms are read, is never shown with sample data, and stays in the plan
+  (D19).
 - Every Globe data layer comes from a route (D8); daily maps are picture
   tiles (D14); protected areas are tiles (D15).
 - One anomaly baseline in V1, 1971–2000, always named (owner, 2026-12-23,
@@ -53,33 +58,34 @@ exist.
 ### The sources
 
 Job names are proposals; `oisst.daily` is the one that exists, in
-prototype 02. "Route" numbers are those of TA §contracts/route-table.
-"Rights" repeats BA-03.
+prototype 02. "Table" names are those of TA §contracts/data-dictionary and
+"Route" numbers those of TA §contracts/route-table, where a number marked
+"waiting" is in the list "Waiting for a source". "Rights" repeats BA-03.
 
-| Dataset | Fetched from | How often | Job | Table | Route | Rights as BA-03 records them | Real data in V1 |
+| Dataset | Fetched from | How often | Job | Table (TA §contracts/data-dictionary) | Route (TA §contracts/route-table) | Rights as BA-03 records them | In V1 |
 |---|---|---|---|---|---|---|---|
-| Sea surface temperature, NOAA OISST v2.1 | NCEI daily NetCDF files | Daily; preliminary after about 2 days, final after about 2.5 weeks | `oisst.daily`, then `oisst.aggregate` | `ocean_observation`, `ocean_region_value` | 1, 2, 3, 7; map tiles (RFC-011) | Show: yes, with the NOAA CDR credit | Yes |
-| Marine heatwaves, derived from OISST | Nothing fetched | Daily | `heatwave.detect` | `ocean_event`, `ocean_event_day`, `ocean_event_status` | 1, 4, 5, 7, 8 | "Follows the inputs: to verify" (§4.3); the one input is read and showable | Yes, once the baseline is settled and the baseline years are stored |
-| Bleaching heat stress, NOAA Coral Reef Watch 5 km v3.1 | NOAA STAR NetCDF files | Daily | `crw.daily` | `ocean_region_value`, `ocean_event` | 1, 4, 5 | Show: yes, "NOAA Coral Reef Watch" | Yes, once reef regions are chosen |
-| Tropical cyclones, NOAA IBTrACS | NCEI files; access to verify | To verify; the mock-up says weekly | `ibtracs.update` | `ocean_event` | 4, 5 | To verify (terms unclear) | No, until the terms are read |
-| Arctic sea ice extent, NSIDC Sea Ice Index | To verify | Daily | `seaice.daily` | `ocean_region_value` | 1 | To verify | No, until the terms are read |
-| Named seas, Marine Regions IHO sea areas | One load of the provider's file | Rarely | `regions.load` | `ocean_region` | 4, 5 (names) | Derived values with credit; the shapes are not offered | Yes |
+| Sea surface temperature, NOAA OISST v2.1 | NCEI daily NetCDF files | Daily; preliminary after about 2 days, final after about 2.5 weeks | `oisst.daily`, then `oisst.aggregate` | `ocean_observation`, `ocean_region_value`, `ocean_map_day` | 1, 2, 3, 7, 18 to 22 | Show: yes, with the NOAA CDR credit | Yes |
+| Marine heatwaves, derived from OISST | Nothing fetched | Daily | `heatwave.climatology` once, then `heatwave.detect` | `ocean_climatology`, `ocean_detection_day`, `ocean_event`, `ocean_event_day`, `ocean_event_status`, `ocean_region_value` | 1, 4, 5, 6, 7, 8 | "Follows the inputs: to verify" (§4.3); the one input is read and showable | Yes, once the method's open numbers are settled and the baseline years are stored |
+| Bleaching heat stress, NOAA Coral Reef Watch 5 km v3.1 | NOAA STAR NetCDF files | Daily | `crw.daily` | `ocean_region_value`, `ocean_event` | 1, 4, 5, 6 | Show: yes, "NOAA Coral Reef Watch" | Yes, once reef regions are chosen |
+| Tropical cyclones, NOAA IBTrACS | NCEI files; access to verify | To verify; the mock-up says weekly | `ibtracs.update` | `ocean_event` | 4, 5 | To verify (terms unclear) | Absent until the terms are read (D19) |
+| Arctic sea ice extent, NSIDC Sea Ice Index | To verify | Daily | `seaice.daily` | `ocean_region_value` | 1 | To verify | Absent until the terms are read (D19) |
+| Named seas, Marine Regions IHO sea areas | One load of the provider's file | Rarely | `regions.load` | `ocean_region` | 4, 5, 6 (names) | Derived values with credit; the shapes are not offered | Yes |
 | Argo float positions | Global profile index, Ifremer GDAC | Daily | `argo.index` | `ocean_float` | 10 | Show: yes, with the acknowledgement and DOI | Yes |
-| Species occurrences, OBIS | OBIS API v3 | Weekly in the mock-up; "on demand" in BA-03 | `obis.occurrences` | `ocean_sighting` | 9, 11 | Conditional, per dataset. Non-commercial records are shown with the licence named (owner, 2026-12-24, BA-04 OQ-47) | Yes, licence stored per dataset |
+| Species occurrences, OBIS | OBIS API v3 | Weekly in the mock-up; "on demand" in BA-03 | `obis.occurrences` | `ocean_sighting`, `ocean_place_record` | 9, 11 | Conditional, per dataset. Non-commercial records are shown with the licence named (D16; BA-04 OQ-47) | Yes, licence stored per dataset |
 | Species names, WoRMS | WoRMS REST, when a card is written | On edit | None in V1 | None; names live in the species files | None | Names: yes with credit. Images: non-commercial, share-alike | Yes, as a cited source |
-| Protected areas, WDPA | Monthly bulk download | Monthly | `wdpa.monthly` | `ocean_protected_area`, then tiles | 7, 14; tiles (RFC-011) | Shown on the globe only, never redistributed; no commercial use without written permission | Yes |
-| Water temperature, salinity and currents at depth, Copernicus Marine physics | Copernicus Marine toolbox, registered account | Daily | `cmems.physics` | None | None | Show: yes, with the credit and DOI | Rights yes; the way to the page is open |
-| Chlorophyll and oxygen at depth, Copernicus Marine biogeochemistry | The same | Daily | `cmems.bgc` | None | None | Show: yes, with the credit and DOI | Rights yes; open |
-| Surface chlorophyll, NASA Ocean Colour | NASA Earthdata | To verify | `colour.daily` | None | None | To verify | No, until the terms are read |
+| Protected areas, WDPA | Monthly bulk download | Monthly | `wdpa.monthly` | `ocean_protected_area`, then tiles | 7, 14; tiles (RFC-011) | Shown on the globe only, never redistributed; no commercial use without written permission | Yes; whether tiles and point lookups are within the terms is O73 |
+| Water temperature, salinity and currents at depth, Copernicus Marine physics | Copernicus Marine toolbox, registered account | Daily | `cmems.physics` | None yet | None yet | Show: yes, with the credit and DOI | Rights yes; the way to the page is open (O24) |
+| Chlorophyll and oxygen at depth, Copernicus Marine biogeochemistry | The same | Daily | `cmems.bgc` | None yet | None yet | Show: yes, with the credit and DOI | Rights yes; open (O24) |
+| Surface chlorophyll, NASA Ocean Colour | NASA Earthdata | To verify | `colour.daily` | None yet | None yet | To verify | Absent until the terms are read (D19) |
 | Seafloor, GEBCO 2026 grid | Provider download | Yearly release | Tile build | None | Static tiles | Show: yes, with citation and no-navigation notice | Yes |
 | European seabed, EMODnet DTM 2024 | ERDDAP, at build | Periodic releases | Tile build | None | Static tiles | Show: yes, CC BY 4.0 | Yes |
 | Land colour, NASA Blue Marble | Provider files, once | Static | Tile build | None | Static tiles | Show: yes, "NASA Earth Observatory" | Yes |
 | Land colour, EOX Sentinel-2 cloudless 2016 | EOX tile service, once | Static | Tile build | None | Static tiles | Composites only, CC BY 4.0; BA-03 says ask EOX before production use | Yes, with OQ-61 open |
 | Coast, OpenStreetMap land polygons | Provider download | As used | Tile build | None | Static tiles | ODbL; only rasterised tiles are shown | Yes |
-| Research vessel positions and tracks | Not chosen | To verify | `vessel.positions` | `ocean_vessel_position` | 15, 16 | To verify | No source |
-| Wreck records | Not chosen | On refresh | `wrecks.load` | `ocean_wreck` | 12 | None read | No source |
-| Vent records | Not chosen; the InterRidge database is a candidate ([backlog](../wip/2026-12-24-build-backlog.md) §7) | On refresh | `vents.load` | `ocean_vent` | 13 | Licence to read | No source |
-| Bottom-water temperature | Not chosen | Unknown | None | None | 7 | None read | No source |
+| Research vessel positions and tracks | Not chosen | To verify | None until a record is read | None yet | 15, 16 (waiting) | To verify | Absent until a source (D19) |
+| Wreck records | Not chosen | On refresh | None until a record is read | None yet | 12 (waiting) | None read | Absent until a source (D19); in V1 at all is O23 |
+| Vent records | Not chosen; the InterRidge database is a candidate ([backlog](../wip/2026-12-24-build-backlog.md) §7) | On refresh | None until a record is read | None yet | 13 (waiting) | Licence to read | Absent until a source (D19); in V1 at all is O23 |
+| Bottom-water temperature | Not chosen | Unknown | None | None | 7 (the field is left out) | None read | Absent until a source (D19) |
 
 Sources that a page names and a job does not fetch (pictures, curated
 missions and places, articles, their citations) are files and belong to
@@ -88,7 +94,8 @@ RFC-004 and RFC-007.
 ### What each job writes first
 
 Every job stores its raw file with a checksum, then its rows with an
-evidence record, then anything rendered (RFC-001). A job registers its
+evidence record (TA §contracts/evidence-record), then anything rendered
+(RFC-001). A job registers its
 dataset in `ocean_dataset` with `show` at `to_verify`; only the operator
 command changes it. A route answers nothing from a dataset that is not
 allowed (RFC-002).
@@ -101,8 +108,14 @@ writes an area-weighted mean over 60°S to 60°N, the band the mock-up's
 method block names, under a region of its own. "Since 1981" needs the
 full backfill; the first backfill is 365 days (BA-04 §14.3.1). Until the
 record is loaded, route 2 returns what is stored and the chart's axis
-starts where the data does. The share of ocean area in heatwave is the
-same job's figure over the day's detections.
+starts where the data does. A window as long as "Since 1981" is answered
+with stored monthly values (TA §contracts/route-table; RFC-002). The share of ocean area in heatwave
+is the detection job's figure, written to the same table (see the method
+below).
+
+The "Freshness" column of the Sources page is, per dataset, the newest
+retrieval time among its evidence records, served by route 21. A source that
+no job fetches shows the date its card or file records.
 
 ### The heatwave baseline
 
@@ -116,7 +129,7 @@ the same kind of question for each product.
 | Heatwave threshold | The 90th percentile of daily values for each cell and day of year, computed by Bathys from the daily record | **Not supported**: the record begins on 1981-09-01, so nearly eleven of the thirty years do not exist | Supported: the first thirty complete calendar years of the record |
 | Bleaching alerts | Coral Reef Watch's published levels | Not Bathys's choice: CRW's own baseline | The same |
 
-The proposal:
+The proposal, which is open as O30:
 
 - heatwaves are detected against **1982–2011**, from the OISST record;
 - the event's peak anomaly and its day-by-day line use the same years as
@@ -128,17 +141,96 @@ The reason is the data: a percentile cannot be computed over years the
 record does not hold. The cost is that an event's page and the anomaly
 map give different numbers for the same water. It also puts a second
 baseline into V1, which the owner's decision of 2026-12-23 (OQ-10) leaves
-for later, so the owner has to amend that decision. A heatwave job needs
+for later, so settling O30 this way amends that decision. A heatwave job needs
 the 1982–2011 daily files before its first detection, about 17 GB at the
 measured file size.
 
 The event record already carries its method version and climatology, so a
 later change of baseline is a new method version, not a silent rewrite.
 
+### The heatwave method
+
+A proposal; the alternatives are in the section below. It follows the marine
+heatwave definition the concept package names as its candidate, Hobday et al.
+(2016) (BA-03 §4.3): water above a percentile threshold for its place and
+day of year, for a minimum number of days. The paper was not read for this
+version. The pages ask for more than the point definition: a connected area,
+a box, an area in km², a share of the ocean, a category, and a day-by-day
+line with a threshold that starts before the event does.
+
+**Grid.** Detection runs on each ocean cell of the 0.25° OISST grid, 1,440 by
+720 cells of which about 695,000 are ocean (BA-04 §14.3.1, an assumption to
+count from the land mask). The 5° cells of `ocean_observation` are not used:
+a mean over 5° hides the warm water the method looks for, and gives no usable
+area or box.
+
+**Climatology and threshold.** For each cell and day of year, the mean and the
+90th percentile of the daily values of 1982 to 2011 (O30). They are computed
+once per method version by `heatwave.climatology`, kept as grid files and
+registered in `ocean_climatology` (TA §contracts/data-dictionary). At two
+16-bit values for each of 695,000 cells and 366 days they are about 1 GB
+before compression. The definition's day window, smoothing and treatment of
+29 February are taken from the paper before the job is written.
+
+**A cell in heatwave.** A cell is in heatwave from its first day above the
+threshold, once it has stayed above for five days (the event page's method
+block). Because a day qualifies only afterwards, each run recomputes the last
+days, so an event starts before the day it is detected. Whether a short gap
+joins two runs is the paper's rule, to be read.
+
+**From cells to an event.** On each day, cells in heatwave that touch by an
+edge or a corner, across the antimeridian too, form one area. An area below a
+minimum size is not an event; the size is open and is set from measured days.
+
+**Identity from day to day.** An area continues the event whose cells of the
+day before it shares.
+
+- No shared cell: a new event.
+- Two events join: the one that started first keeps its id (the larger area
+  on a tie). The others end, and point to it with `merged_into`.
+- One event splits: the part sharing most area keeps the id. Each other part
+  is a new event with `split_from`.
+- No area shares a cell with an event: the event ends.
+
+An id is assigned once and never computed again: `mhw`, the start day and a
+sequence number, as `mhw-20261209-01`. A run over a final file that replaces
+a preliminary one matches events by shared cells first, so addresses hold. An
+event that the final data does not support takes the status `retracted`.
+`ocean_detection_day` keeps each day's state and label grids, so a rerun
+gives the same result.
+
+**Figures of an event** (routes 4 and 5).
+
+- Area: the sum of the areas of its cells on the day.
+- Box: the bounds of those cells, returned in the evidence record's `bbox`.
+- Evidence: the event's own record names the input file of the peak day and
+  carries the box, the period, the method version and the climatology; each
+  day of `days[]` points to the record of its own file.
+- Point: the cell of the event nearest the centre of its area.
+- `days[]`: the area-weighted mean over the day's cells of the anomaly
+  against 1982 to 2011, and of the threshold on the same scale. The lead-in
+  days before the start use the first day's cells, and carry `in_event`
+  false. Their number is fixed in code.
+- Peak: the day with the highest of those means.
+- Category: the mock-up prints "category 2". The scale is not stated in any
+  document here; which published scale is used is open.
+
+**Share of the ocean** (route 1). The area of all cells in heatwave on the
+day, small areas included, divided by the ocean area, written to
+`ocean_region_value`. Proposed over 60°S to 60°N, the band of the global
+series; the figure names its band.
+
+**Name and region.** An event is named for the region of TA
+§contracts/curated-import's region list that holds the largest share of its
+area on its first day, and keeps that name; the other regions it touches are
+`other_region_ids`. The region is not part of the id. The list is that of
+the Marine Regions IHO sea areas. The mock-up's "Sargasso Sea" may not be one
+of them (not checked); whether Bathys draws a region list of its own is open.
+
 ### Sources the mock-up names and TA has no way to serve
 
-Each is open. Since nothing shown in the mock-up is dropped (D11), "leave
-it out" is the owner's choice, not this RFC's.
+Each is absent from V1 until it has a source with terms that are read, and
+stays in the plan (D19).
 
 **Bottom-water temperature** (a place's "Here today").
 
@@ -152,11 +244,12 @@ it out" is the owner's choice, not this RFC's.
 **Wrecks and vents** (routes 12 and 13). The mock-up's Globe has no wreck
 layer and no vent layer: its wrecks and vents are curated places.
 
-- V1 shows them as places, from files, and the two routes and tables wait.
+- V1 shows them as places, from files, and the two routes wait (TA
+  §contracts/route-table, "Waiting for a source").
 - A records source is chosen and its terms read, and a layer is added to
   the mock-up first. The build backlog §5 names both layers.
 
-**Research vessel positions and tracks** (routes 15 and 16).
+**Research vessel positions and tracks** (routes 15 and 16, waiting).
 
 - Past cruise navigation from an archive (the backlog names R2R, which
   calls its products evaluation-only, and NOAA NCEI for *Okeanos
@@ -166,7 +259,7 @@ layer and no vent layer: its wrecks and vents are curated places.
 - A position stated as of a date from a public report, curated.
 
 **Currents, chlorophyll and the water column.** D8 says from routes; TA
-has none.
+§contracts/route-table has none yet.
 
 - Picture tiles and a value call, as for the daily maps (RFC-011). It
   suits surface chlorophyll; it does not draw moving particles.
@@ -178,8 +271,8 @@ has none.
 
 Which areas, depths and days are kept is BA-04 OQ-44.
 
-**Expeditions over time** (the Atlas index). No source is named. Either
-it counts the missions in Bathys's catalogue and says so, or a source of
+**Expeditions over time** (the Atlas index). No source is named, so the
+chart is absent from V1 until one is (D19). Either it counts the missions in Bathys's catalogue and says so, or a source of
 expeditions since 1872 is found.
 
 ### Shown by neither
@@ -190,6 +283,20 @@ two agree.
 
 ## Alternatives considered
 
+- **One series per named region against a regional percentile.** One event
+  per region, cheap, and it fits a key made of region and start. Set aside:
+  it gives no connected area, box, km² or share of the ocean, which the pages
+  show, and a warm patch inside a large sea disappears into the mean.
+- **Detection on the 5° cells the tables hold.** No new store. Set aside: the
+  threshold would be of a mean over a large area, and the areas would be
+  blocks.
+- **Areas connected through space and time at once**, computed over the whole
+  record. Merges and splits need no rules. Set aside: each new day can change
+  the ids of past events, and an event has an address.
+- **Threshold grids as rows in Postgres.** One store. Set aside: BA-04
+  §14.3.1 keeps the full grid out of Postgres.
+- **A name from every region an event touches.** Nothing is left out. Set
+  aside: the name changes as the event moves.
 - **Feeds taken as they are by the browser.** No jobs. Set aside: the
   browser calls its own origin only (ADR-003), and a value needs stored
   evidence.
@@ -212,39 +319,47 @@ two agree.
 
 ## Trade-offs
 
-- Four things the mock-up draws have no source, and V1 shows them empty,
-  relabelled or not at all until one is found.
+- What the mock-up draws without a source is absent from V1 until one is
+  found (D19).
+- Detection per cell needs a threshold store and each day's grids, and its
+  identity rules are Bathys's own, not the definition's.
 - A full backfill before the first heatwave.
 - Two baselines to explain.
 - Each provider is a job that breaks when the provider changes.
 
 ## Open questions
 
-1. The baseline amendment above.
+1. The baseline amendment above (O30).
 2. Reef regions for bleaching: Coral Reef Watch's reef mask, or the Allen
    Coral Atlas, whose terms are to verify?
 3. Bottom-water temperature: which option?
-4. Do wreck and vent layers belong to V1?
+4. Do wreck and vent layers belong to V1 (O23)?
 5. Which vessel source, and may a past track stand where the mock-up says
    "where it has been"?
 6. Which way do currents, chlorophyll and the water column reach the
-   page?
+   page, for which places, depths and days (O24)?
 7. A heatwave has a point in route 4. Do heatwave and bleaching layers
    draw extents, and from what geometry?
 8. Who reads IBTrACS's Resolution 40, NSIDC's and NASA Ocean Colour's
    terms, and by when in the build?
+9. The heatwave method's open numbers and choices: the smallest area that is
+   an event, the lead-in's length, the category scale, the definition's
+   window and gap rules, the band of the share figure, and the region list.
+10. Which days V1 holds (O25), and whether "This month in the ocean" is one
+    chart or a strip of six sources (O32)?
 
 ## Closing evidence
 
 From the spike ([RFC-017](RFC-017-the-spike.md), step 7): `oisst.daily`
 storing a day with its evidence under a worker.
 
-From the part of the build that makes each job: a real period stored and
-served for every row marked "Yes"; a second run that changes nothing; the
+From Part 2, the data side: a real period stored and served for every row
+marked "Yes"; a second run that changes nothing; the
 rights of every dataset recorded with what was read and when; the measured
 size of each source's storage (BA-04 §14.3.1, OQ-26); and a heatwave
 detected over stored baseline years and compared, by eye and by dates,
-with a published account of the same event.
+with a published account of the same event, with the measured number of
+events a day at several minimum areas and the measured size of the grids.
 
 ## How this closes
 
@@ -263,5 +378,12 @@ with a published account of the same event.
 
 ## Changelog
 
+- v0.2 · 2026-12-24 · The heatwave method is written, with its alternatives:
+  detection per 0.25° cell, connected areas, identity, figures, naming; its
+  tables are in TA §contracts/data-dictionary. A dataset with no source or
+  unread terms is absent from V1 until then (D19). Wreck, vent and vessel
+  records point to TA's waiting list; freshness comes from route 21; D16 is
+  cited for non-commercial records. Closing slice: Part 2, the data side
+  (D20).
 - v0.1 · 2026-12-24 · First draft, from the mock-up's Sources, Pulse,
   Globe and event pages and BA-03.

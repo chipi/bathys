@@ -1,10 +1,10 @@
 # RFC-015 — The web application: prerendering, routing, the shell, the globe's loading
 
-> **Status** · Draft v0.1  
-> **TA anchor** · TA §components/web-app · TA §components/globe-engine · TA §components/search-index · TA §contracts/curated-files · TA §contracts/route-table · TA §constraints/no-browser-storage · TA §constraints/performance-gate · TA §stack  
+> **Status** · Draft v0.2  
+> **TA anchor** · TA §components/web-app · TA §components/science-lens · TA §constraints/hermetic-build · TA §components/globe-engine · TA §components/search-index · TA §contracts/curated-files · TA §contracts/route-table · TA §constraints/no-browser-storage · TA §constraints/performance-gate · TA §stack  
 > **Related** · [ADR-003](../adr/ADR-003-prerendered-pages-own-origin-no-accounts.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [RFC-002](RFC-002-pages-api-conventions.md), RFC-004 (content model), [RFC-011](RFC-011-tiles.md), [RFC-012](RFC-012-search.md), [RFC-017](RFC-017-the-spike.md)  
 > **Closes into** · ADR (pending)  
-> **Closing slice** · [RFC-017](RFC-017-the-spike.md), the spike, then the part of the build that makes the web app (not yet named)  
+> **Closing slice** · The spike (RFC-017) for build time and routing, then Part 1, the static site  
 > **Why this is an RFC** · One address has to be both a page and a panel, some entries do not exist at build time, and a phone budget has to hold with a large 3D engine on one of the pages.
 
 ## The question
@@ -15,6 +15,8 @@ call own-origin routes for what changes (ADR-003). The addresses are
 decided: Home at `/`, the Globe at `/globe` (owner decision D2), every
 Atlas entry a page of its own shown as the panel on its catalogue, its
 feature article at `/atlas/{kind}/{id}/story` (D3). V1 is in English (D1).
+D-numbers and O-numbers are rows of the
+[owner's decisions](../wip/2026-12-24-owner-decisions.md).
 
 Open: how files become pages, how one entry is both, what the address
 holds when the browser stores nothing, how a panel behaves before its
@@ -73,7 +75,8 @@ fails the build.
 | `/atlas/{kind}/{id}` | One file | The entry's data blocks |
 | `/atlas/{kind}/{id}/story` | The article file and the entry | None |
 | `/atlas/event/{id}` | One shell for all events | The whole event |
-| `/science`, `/lab`, `/data`, `/credits`, `/colophon`, `/library` | Files and `datasets.json` | None |
+| `/science`, `/lab`, `/credits`, `/colophon`, `/library` | Files and `datasets.json` | None |
+| `/data` | Files and `datasets.json` | Freshness per dataset (route 21) |
 
 ### 2. One entry, page and panel
 
@@ -95,6 +98,10 @@ would grow with the square of a kind's size.
 
 A feature article is a page of its own outside the panel layout.
 
+On the Globe, a press opens a small card whose button opens the same panel,
+over the Globe; there is no separate side panel (D17). What the address
+holds while that panel is open is not decided.
+
 ### 3. Events
 
 An event is an Atlas kind and a row in the database, not a file. It cannot
@@ -104,20 +111,39 @@ one prerendered shell that the web server answers for every address under
 shared link's preview is generic, an unknown id answers 200 with "no such
 event", and nothing reads without scripts. This falls short of D3's
 "every entry is prerendered" and ADR-003's reason for prerendering, and
-the owner should see it (question 1).
+the owner should see it (question 1, open: O31).
+
+The platform has a seam for link previews of entries that have no file: an
+extension contributes share cards (`extensions.py:215`), the server
+answers card images without sign-in under `/og/` and adds preview tags to
+the pages it serves itself (`server/app.py:295-298`, `:1053-1057`, paths
+under `src/podcast_scraper/` in the platform repository at commit
+`d518d9317`). It is a possible answer for events. How it works, and
+whether it fits a site served by a separate web server, is not verified.
 
 ### 4. What the address holds
 
-The table of IA §url-structure is the whole list: the path names the thing,
-and `img`, `hero`, `tour`, `ep` and `t` name what is open. Science uses
-fragments. Parameters are read once the page is in the browser, since a
-prerendered file is the same for every query. Filters, view, layers, zoom
+The path names the thing. In V1 the query holds what IA §url-structure
+lists: `img` and `hero` for what is open, and `lens=on` for the Science
+Lens. `tour`, `ep` and `t` belong to the tour player, and V1 has none
+(D18). Science uses fragments. Parameters are read once the page is in the
+browser, since a prerendered file is the same for every query. Filters, view, layers, zoom
 and time are not in the address and reset on reload, as IA has it. The
 quality tier is detected on each visit. A value read from the address that
 matches nothing is ignored.
 
-RFC-010 also puts the camera, a track stop and a quality chip in the
-address. IA has none of them. One of the two changes (question 4).
+The Lens is in V1 on every surface (D5) and is drawn in the mock-up
+(`web/mockup/mockup.js`, function `scienceLens`): switched on, it stays on
+along the links that are followed. A prerendered page reads `lens=on` once
+it is in the browser. TA §components/science-lens holds what the Lens is:
+what is marked comes from a vocabulary file, where the mock-up hard-codes
+a list of patterns. Whether marks are matched in the browser or resolved
+at build, which does not reach the blocks filled from routes, is open
+(question 11), as is what the Lens shows on a page with nothing to mark
+(O60).
+
+RFC-010 gives each track stop an id that can be part of the address. IA has
+no such query (question 4).
 
 ### 5. Panels that call routes
 
@@ -153,7 +179,9 @@ output under a versioned path, as the prototype's build copies them. The
 terrain, imagery and layers come from RFC-011 and the routes.
 
 Home and Pulse show a globe as a picture, and a place page a locator
-picture, so none of them loads the engine. A browser without WebGL 2 gets
+picture, so none of them loads the engine. TA §components/rendered-assets
+proposes that Pulse's picture comes from route 22 and that Home's is a
+file of the site. A browser without WebGL 2 gets
 a 2D equivalent (TA §constraints/webgl2-with-fallback); the mock-up draws
 none.
 
@@ -166,11 +194,25 @@ cap.
 
 One root layout holds the global bar, the phone bar below 900 px with its
 "More" sheet (D10), the footer (not on the Globe), the search dialog over
-the static index (RFC-012), the evidence drawer and the gallery (IA
-§shell-regions). The depth register is set by the page as an attribute on
-the root element.
+the static index (RFC-012), the evidence drawer, the gallery (IA
+§shell-regions) and the Science Lens's panel (D5). The depth register is
+set by the page as an attribute on the root element.
 
-### 8. Pictures
+### 8. Pictures, and a build that calls nothing
+
+**The build of a commit makes no network call and gives the same output
+each time** (TA §constraints/hermetic-build;
+[RFC-007](RFC-007-provenance-manifests-and-credits.md) §5 and
+[RFC-013](RFC-013-translation-at-build-time.md) §3). What the build needs
+from elsewhere is brought by a command run before it:
+
+- pictures, by a fetch command;
+- translations, by the translation command, once there are any (RFC-013);
+- `datasets.json`, by the extension's export command
+  (TA §components/ocean-extension). It reads the platform's `ocean` tables
+  and is run before the build by whoever updates the credits, not by the
+  build. Its output is committed (proposed, RFC-016), and the build reads
+  the committed file.
 
 The repository ignores picture files, and of the mock-up's pictures it
 tracks none: only their credit records. A build from a clean checkout has
@@ -178,13 +220,17 @@ no pictures. The proposal:
 
 - our own drawings and renders that are safe to publish are added on
   purpose, after their rights are checked;
-- other people's pictures are fetched at build time from the address in
-  their credit record, checked against a stored checksum and cached, as
-  RFC-007 has it for provider files;
+- other people's pictures are fetched, by a separate command run before the
+  build, from the address in their credit record and checked against a
+  stored checksum. Its output is committed or stored beside the repository;
+  which of the two is open (O93). A picture that a record names and that is
+  missing or differs fails the build;
 - renders that hold provider-derived values come from the tile and render
-  pipeline, not from the repository;
+  pipeline, never from the repository, and are in place before the build;
 - sized WebP and AVIF variants are made in the build (BA-04 §4.3). The
-  library that does it is a new dependency and needs approval.
+  library that does it is a new dependency and needs approval. Its version
+  is pinned, and whether it gives the same bytes on each run is checked,
+  not assumed.
 
 ### 9. Build time
 
@@ -192,9 +238,9 @@ Pages grow with entries, stories and articles, multiplied by languages:
 one in V1, fourteen later, unless untranslated pages are not repeated.
 Picture variants grow with pictures, not languages, and are cached by
 content so an unchanged picture is not processed again. Nothing is
-measured. The spike builds 43, 602 and 2,000 pages
-([RFC-017](RFC-017-the-spike.md), step 4); the build then records the time
-and size of every run.
+measured. The spike builds 43 and 2,000 pages
+([RFC-017](RFC-017-the-spike.md), step 4; a page per locale is after V1,
+D1); the build then records the time and size of every run.
 
 ### 10. From Orrery
 
@@ -221,9 +267,10 @@ position (no browser storage), and its 3D code.
 | `*-data.js` | One file per entry (RFC-004) |
 | Stories and Science written into HTML | Extracted into files; no data file exists for them |
 | `articles-data.js` and `feature.js` | Article files, and one component per block type |
+| The tour player | Not built: guided tours are after V1 (D18) |
 | `base.css`, the chosen flavour in `flavors.css`, `feature.css` | Tokens of IA §shared-tokens and each surface's styles |
 | The flavour switcher, the page switcher, `?f=` | Removed |
-| The language menu and its localStorage | No storage; whether the menu shows in V1 is open |
+| The language menu and its localStorage | No storage; whether the menu shows in V1 is open (O80) |
 | Fonts | Self-hosted files, carried over |
 | Credit records, `data/graphics.json`, route maps | Files with a provenance record (RFC-007) |
 
@@ -260,33 +307,44 @@ position (no browser storage), and its 3D code.
 ## Open questions
 
 1. May event pages be a client-rendered shell, or must they be prerendered
-   and previewable?
+   and previewable? (open: O31)
 2. Should opening a panel add a history entry on a phone, so that back
    closes it?
 3. Which design flavour is the product's? IA takes the dark one for its
    tokens and says flavours are not part of the product.
-4. Camera, track stop and quality chip in the address, or not?
-5. Does V1 show the language menu with one language in it, or none?
+4. Does a track stop get a place in the address?
+5. Does V1 show the language menu with one language in it, or none? (open:
+   O80)
 6. Do fourteen languages multiply every page, or are untranslated pages
-   served in English from one address?
+   served in English from one address? (open: O81, for the addresses)
 7. Where do the research-ships page and the person kind go (IA
    §url-structure, D6)?
 8. Is there a build time above which the plan changes?
 9. Which page does the Lighthouse gate measure, and does `/globe` have a
    budget of its own?
+10. Are our drawings committed, and are other people's pictures committed or
+    kept beside the repository? (open: O93)
+11. Are the Science Lens's marks matched in the browser, or resolved at
+    build time?
+12. What is the address of the Atlas panel opened over the Globe (D17)?
 
 ## Closing evidence
 
-From the spike (RFC-017, steps 3, 4 and 6): two prerendered pages that
+From the spike (RFC-017, steps 3, 4, 6 and 13): two prerendered pages that
 read with scripts off and the platform stopped; the build times and sizes;
 a page that calls a route, makes no call to another host and says "data
-unavailable" when the platform stops.
+unavailable" when the platform stops; and the event shell loaded with
+scripts on and off.
 
-From the part of the build that makes the web app: the panel and page from
-one component on every kind; an event address opened cold; the engine
-absent from every page but `/globe`, by a check on the output; the engine
-under its cap; Lighthouse on the gating phone; and a build from a clean
-checkout with its pictures.
+From Part 1: the panel and page from one component on every kind; `lens=on`
+kept across followed links; no page but `/globe` carrying the engine, by a
+check on the output; and a build from a clean checkout, after the commands
+of section 8, that makes no network call, holds its pictures and gives the
+same output twice.
+
+Two checks need later parts: an event address opened cold (Part 2), and the
+engine under its cap with Lighthouse on the gating phone (Part 3). They do
+not hold this RFC open.
 
 ## How this closes
 
@@ -302,4 +360,9 @@ checkout with its pictures.
 
 ## Changelog
 
+- v0.2 · 2026-12-24 · The build is hermetic and pictures are fetched by a
+  command before it (O93); one account of `datasets.json`; `lens=on` in the
+  address and the Lens in the shell (D5); no tour player (D18); the panel
+  over the Globe (D17); the share-card seam noted under O31; D1, D2, D3;
+  closes at the spike and Part 1 (D20).
 - v0.1 · 2026-12-24 · First draft.

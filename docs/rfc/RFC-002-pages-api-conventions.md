@@ -1,10 +1,10 @@
 # RFC-002 — The pages' API: conventions, errors, paging, caching, versioning
 
-> **Status** · Draft v0.1  
+> **Status** · Draft v0.2  
 > **TA anchor** · TA §contracts/read-api · TA §contracts/route-table · TA §contracts/evidence-record · TA §constraints/rights-never-inferred · TA §constraints/own-origin-only  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-017](RFC-017-the-spike.md), RFC-011 (tiles), RFC-014 (sources), RFC-015 (the web application), ADR-003, PA §promises/open-data-with-terms  
 > **Closes into** · ADR (pending)  
-> **Closing slice** · The part of the build that makes the routes (not yet named)  
+> **Closing slice** · Part 2, the data side  
 > **Why this is an RFC** · Every route that a page calls needs the same rules for caching, size, errors and access, and several of the choices trade load against freshness or openness against reach.
 
 ## The question
@@ -16,8 +16,12 @@ evidence travels, how the contract is checked, what the public edge
 forwards and who can call what it forwards (OQ-39).
 
 The owner decided that every Globe layer, the daily maps included, comes
-from a route (2026-12-24). That makes payload size and caching part of
-the contract, not a later tuning.
+from a route (D8). The daily maps come as picture tiles with a separate
+call for the value under the cursor (D14). Protected-area outlines are the
+one exception: they are static tiles (D15). That makes payload size and
+caching part of the contract, not a later tuning. D-numbers and O-numbers
+are rows of the
+[owner's decisions](../wip/2026-12-24-owner-decisions.md).
 
 Paths to platform code below are relative to `src/podcast_scraper/` in
 the platform repository at commit `d518d9317`. They are readings, not
@@ -85,46 +89,73 @@ error codes of Bathys's own are needed.
   states.
 - `zoom` is the Globe's integer zoom level.
 - A day is `YYYY-MM-DD` in UTC. A datetime is RFC 3339 with `Z`.
-- `from` and `to` are days, both inclusive. Without them a route answers
-  its whole series.
+- `from` and `to` are days, both inclusive. A call without them gets the
+  route's default window, never the whole record (D13; section 4).
 - A limit has a default and a maximum fixed in code; a larger value is a
   422.
 
 ### 4. Bounds and paging
 
-No route pages. Each answer is bounded by its own shape: one day, one
-series, one place, a limit, or an area with a cap. Cursors make a
+No route pages and none returns everything: each answer is bounded by a
+window and a count (D13; TA §contracts/route-table). Cursors make a
 collection easy to walk to the end, which is what a page never needs and
 a copier always does.
 
-The record layers (routes 10 to 14, and 15) need two things that the
-reference does not give them: a cap with a flag that says the answer is
-cut, and, at a low zoom, counts per cell in place of records. A Globe
-that shows the whole Earth draws density, not a million points. Both are
-gaps in TA §contracts.
+| Answer | Bound |
+|---|---|
+| A series (route 2) | A window of days, with the default and the cap below |
+| Events and record layers (route 4 and the layer routes of TA) | A row cap, and `truncated` when the cap cut the list; for a layer at a low zoom, counts per cell in place of records |
+| A list with a `limit` (route 6) | A default and a maximum fixed in code |
+| A map day (routes 3, 18, 19) | One day, one tile or one cell |
+| One event or one place (routes 5, 7, 8) | The thing asked for, and a count fixed in code on every list in it |
+| Record counts of places (route 9) | The ids the caller names, or every curated place up to a count fixed in code; the list is never longer than the curated places |
+| Days held (route 20) | First and last day, and the missing days of a window of at most 366 days, by default the last |
+| Dataset freshness (route 21) | One row per dataset that may be shown |
 
-### 5. Daily maps from a route: size
+The series is the case that needs numbers. The values are proposals:
 
-Route 3 answers 5 degree cells, 2,028 for a full day (prototype 02). The
-sizes below are calculated from a full day of synthetic values in that
-route's shape, without the evidence block; nothing is measured.
+- without `from` and `to`, the answer is the 365 days that end at the
+  newest day held;
+- one value a day is given for a window of at most 366 days, one leap
+  year;
+- a longer window is answered with one value for each calendar month, and
+  the answer says which step it has. The record begins in 1981, so the
+  longest such answer is under 600 values. This draws the "Since 1981"
+  range of the mock-up with one call;
+- the monthly values are written by the job that writes the daily ones,
+  with their own evidence records, because a value without stored evidence
+  is not served. The route computes nothing.
 
-| Grid | Cells | JSON | gzip |
-|---|---|---|---|
-| 5 degrees | 2,028 | about 260 KB | about 40 KB |
-| 1 degree | about 42,000 | about 5 MB | under 1 MB (scaled) |
-| 0.25 degree | about 695,000 | about 90 MB | about 14 MB (scaled) |
+TA §contracts/route-table and §contracts/data-dictionary carry the step,
+the stored monthly values and the window of route 20, marked as proposals
+of this RFC.
 
-So a JSON route carries the 5 degree map and no finer one. The mock-up
-captions the Pulse map at 0.25 degree and BA-04 §14.3.1 recommends a
-daily texture as a static file. A finer map needs one of: a route that
-answers a packed or image form, which the reference does not list, or a
-file, which the owner's decision does not allow. This is open
-(question 1).
+A layer that shows the whole Earth draws density, not a million points.
+The cap and the cells are what make that so.
+
+### 5. Daily maps: picture tiles and a value
+
+The map does not travel as data. At the fine grid it is about 90 MB a day
+(D14), so the route answers pictures:
+
+- route 3 is the day's frame: the revision, the unit, the product state,
+  the colour scale and the evidence, because a picture carries none;
+- route 18 serves the picture tiles of that revision, which the daily job
+  rendered;
+- route 19 answers the value under the cursor, one cell at a time;
+- route 20 says which days exist;
+- route 22 serves the globe picture of Pulse for a revision (proposed in
+  TA §components/rendered-assets).
+
+One variable and one day are 42 tiles
+([RFC-011](RFC-011-tiles.md) §3). Their size in bytes and the latency of
+the calls are not measured; the spike measures them
+([RFC-017](RFC-017-the-spike.md), step 9).
 
 The platform installs no compression middleware (`server/app.py`,
 searched for `GZip`, none found). The web server or the delivery network
-compresses, and the spike checks that it does.
+compresses the JSON answers, and the spike checks that it does. A PNG tile
+is already compressed.
 
 ### 6. Cache headers
 
@@ -135,16 +166,25 @@ numbers are proposals to be measured.
 
 | Answer | Routes | Browser `max-age` | Shared `s-maxage` |
 |---|---|---|---|
-| Changes daily | 1, 2, 4 to 8, 10, 15, 16 | 5 min | 15 min |
-| A map day that can still change | 3, preliminary or younger than 30 days | 5 min | 15 min |
-| A final map day | 3, otherwise | 1 day | 7 days |
-| Weekly, monthly or on refresh | 9, 11 to 14 | 1 hour | 1 day |
+| Changes daily | 1, 2, 4 to 8, 10, 20, 21 | 5 min | 15 min |
+| A frame or value of a day that can still change | 3 and 19, preliminary or younger than 30 days | 5 min | 15 min |
+| A frame or value of a final day | 3 and 19, otherwise | 1 day | 7 days |
+| A picture under its revision | 18, 22 | 1 year, `immutable` | 1 year |
+| Weekly or monthly | 9, 11, 14 | 1 hour | 1 day |
 | The release check | 17 | `no-store` | `no-store` |
 | Errors | all | `no-store` | `no-store` |
 
-A final day is not `immutable`: its address has no version, and a
-correction reaches it. `stale-while-revalidate` covers the daily classes,
-so a reader never waits on a refresh. A retraction or correction is
+A route that waits for a source (TA §contracts/route-table) gets its class
+when its shape is written.
+
+A picture's address holds its revision, so it never changes. A page or a
+shared cache that still holds an older frame asks for the older revision's
+pictures, so those are kept at least as long as that frame can be served
+from a cache ([RFC-011](RFC-011-tiles.md) §3).
+
+The frame and the value of a final day are not `immutable`: their
+addresses have no revision, and a correction reaches them.
+`stale-while-revalidate` covers the daily classes, so a reader never waits on a refresh. A retraction or correction is
 visible within the shared lifetime; a purge on write is a delivery
 network matter and is not assumed.
 
@@ -238,43 +278,57 @@ route that never holds the data ends the matter. So:
 
 - a record or value whose dataset is `no` or `to_verify` is not returned,
   whatever the request;
-- derived figures (regional means, 5 degree cells, detections) are
+- derived figures (regional means, detections, record counts) are
   returned in place of source rows wherever a page draws no more than
   that;
 - record layers return the fields a pin and its card draw, not the
   provider's record;
-- protected-area outlines are the hardest case: BA-04 §3.5 (locked)
-  offers no way to fetch the shapes as data, and route 14 does. Open
-  (question 2);
-- non-commercial record sets travel with their licence named (BA-04
-  OQ-47); whether a route may carry them at all is for their terms, which
-  RFC-014 reads.
+- the shapes of protected areas are never sent: they are drawn into
+  static tiles, and route 14 gives the name and category of the area at a
+  point, with no geometry (D15). Whether that is within the provider's
+  terms is open (O73);
+- non-commercial records are shown, marked and recorded so that they can
+  be removed in one pass (D16; TA §constraints/rights-never-inferred), and
+  travel with their licence named. What a provider's own terms allow is
+  read by RFC-014.
 
-### The proposed default
+### What is decided (D13)
 
-1. The edge forwards `GET` under `/api/app/ocean/` only, and sends no
-   cross-origin headers.
-2. Every area route has a row cap; the whole-world answer of a record
-   layer is counts per cell.
-3. A route's rights check reads the dataset's `show` field.
-4. Shared caching as in section 6.
-5. A rate and burst limit per address at the edge, set from measurement.
-6. No token, no bot challenge, no `Origin` or `Referer` check in V1.
+The limits are by design:
 
-The boundary: items 2 to 4 are code in this repository. Items 1 and 5 are
-configuration of the web server and the delivery network, which is
-deployment and lives outside this repository. This repository states that
-they exist and tests what it can against a local edge.
+1. No cross-origin access.
+2. Every route is capped by window and count.
+3. No route returns everything.
+4. Data whose licence forbids passing it on is never returned raw.
+5. Answers are cached.
+6. A limit per address at the edge.
+7. No token and no bot challenge in V1.
+
+This RFC adds how: the edge forwards `GET` under `/api/app/ocean/` only
+and sends no cross-origin headers; the caps of section 4; a rights check
+that reads the dataset's `show` field; the cache classes of section 6; and
+a rate and burst limit per address set from measurement. It proposes no
+`Origin` or `Referer` check.
+
+Items 2 to 5 are code in this repository. Items 1 and 6 are configuration
+of the web server and the delivery network, which is deployment and lives
+outside this repository. This repository states that they exist and tests
+what it can against a local edge.
 
 ### What must be measured
 
 - Requests per minute of an honest session: opening the Globe, turning
-  layers on, dragging the time scrubber. The limit sits well above it.
+  layers on, dragging the time scrubber, and the mock-up's "Play the
+  record from 1981", which asks for a frame and tiles at every step. The
+  limit sits above it.
 - The time to copy each layer in full at that limit. This is the number
   that says what the limit is worth.
 - The share of requests the shared cache answers.
 - That a disallowed dataset returns nothing from every route that could
   carry it.
+- How much of a protected area's outline repeated point lookups give away
+  at that limit; the tiles give it away too
+  ([RFC-011](RFC-011-tiles.md), Trade-offs).
 
 ## Alternatives considered
 
@@ -285,7 +339,14 @@ they exist and tests what it can against a local edge.
   harder than bounding named routes.
 - **Files written by the jobs in place of routes.** Cheap to serve and
   impossible to overload. Set aside by the owner's decision that every
-  layer comes from a route (2026-12-24).
+  layer comes from a route (D8); the one exception is the protected-area
+  tiles (D15).
+- **The daily map as data cells from route 3.** The page would colour the
+  cells itself and read values without a second call. Set aside by D14: a
+  fine grid is too large to send as data.
+- **A long series refused, and fetched by the page a year at a time.** It
+  keeps one step in the contract. Set aside: one chart then takes about 45
+  calls.
 - **Cursor paging on every list.** Set aside: no page walks a list to its
   end, and it is a tool for copying.
 - **Types written by hand in the web app.** Set aside: two descriptions
@@ -298,34 +359,40 @@ they exist and tests what it can against a local edge.
 - A retraction can stay visible for the shared lifetime.
 - Caps and cells make the record layers coarser than the data held.
 - Without a token or challenge, a patient script copies what the routes
-  return. The proposal accepts that and narrows what they return.
+  return. D13 accepts that, and the routes narrow what they return.
+- A series longer than a year loses its days. A script still collects
+  them a year at a time, at the edge's limit.
 - A test that reads tables from a Markdown reference breaks when the
   table's layout changes.
 
 ## Open questions
 
-1. Maps finer than 5 degrees: a route answering a packed or image form,
-   or no finer map in V1?
-2. Protected-area outlines: a route, or tiles as BA-04 §3.5 has it?
-3. How far does the owner want to go on access: the proposed default;
-   the default plus bot rules at the delivery network; plus a token; or
-   record layers as counts only, so that there is nothing worth copying?
-4. Who may call the routes beyond Bathys's pages is still to be decided
+1. The numbers: the series window, the row caps, the zoom below which
+   cells replace records, and the limit per address. The series values of
+   section 4 are proposals and the rest waits for measurement.
+2. Does a monthly series over the whole record count as a route that
+   returns everything (D13)? This RFC reads it as a coarser answer and not
+   the data held.
+3. Which days V1 holds, and so what the long ranges draw (open: O25).
+4. Whether a provider's error estimate is returned (open: O34).
+5. Whether drawing protected areas into tiles and answering point lookups
+   is within the provider's terms (open: O73).
+6. Who may call the routes beyond Bathys's pages is still to be decided
    (OQ-15). This proposal offers no one else support.
-5. Are types for the web app generated from the schema? That needs a new
-   development dependency.
+7. Are types for the web app generated from the schema? That needs a new
+   development dependency (open: O92).
 
 ## Closing evidence
 
 From the spike ([RFC-017](RFC-017-the-spike.md), steps 8 and 9): the
 routes that answer in the public posture, the cross-origin and
-compression headers as sent, the measured size and latency of a full day
-from route 3, and a schema generated and compared.
+compression headers as sent, routes 3, 18, 19 and 20 served for stored
+days with their sizes and latencies, a timed 30-day scrub with its request
+count, and a schema generated and compared.
 
-From the part of the build that makes the routes: the contract test green
-for every route; size and latency per route on the gating phone over a
-slow link; the measurements under "What must be measured"; and the
-owner's answer to question 3.
+From Part 2: the contract test green for every route; size and latency
+per route on the gating phone over a slow link; and the measurements under
+"What must be measured".
 
 ## How this closes
 
@@ -343,5 +410,10 @@ owner's answer to question 3.
 
 ## Changelog
 
+- v0.2 · 2026-12-24 · Daily maps are picture tiles with a value call (D14;
+  routes 3 and 18 to 20); every route capped, with a default window and cap
+  for the series, and no route returns everything (D13); the access
+  section states D13 as decided; protected areas as tiles (D8, D15);
+  non-commercial records (D16). Closes at Part 2.
 - v0.1 · 2026-12-24 · First draft, with "Who may call the routes" on the
   owner's question.

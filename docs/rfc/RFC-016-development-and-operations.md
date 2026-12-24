@@ -1,10 +1,10 @@
 # RFC-016 — Development and operations: layout, gates, local environment and the platform pin
 
-> **Status** · Draft v0.1  
+> **Status** · Draft v0.2  
 > **TA anchor** · TA §components/stack-folder · TA §components/ocean-extension · TA §components/web-app · TA §constraints/public-only · TA §constraints/one-way-dependency · TA §stack  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-004](RFC-004-content-model.md), [RFC-017](RFC-017-the-spike.md), RFC-015 (the web application), ADR-003, [path to build](../wip/2026-12-24-path-to-build.md) §7.2  
 > **Closes into** · ADR (pending)  
-> **Closing slice** · The spike (RFC-017)  
+> **Closing slice** · The spike (RFC-017), then Part 1, the static site  
 > **Why this is an RFC** · The owner has set how the work runs; the layout, the gates, the way the platform is pinned and what counts as done have real alternatives.
 
 ## The question
@@ -83,7 +83,7 @@ The names are those of BA-04 §13.1, where they are proposed.
 | `docs-check` | Documents, as today | Nothing new |
 | `ocean-check` | Format, lint, types and tests of the extension, including an upgrade from an empty database | A throwaway Postgres (`test-db-up`, `test-db-down`) |
 | `web-check` | Lint, type check, unit tests including the Lab's (RFC-018), production build | No platform |
-| `content-check` | Schemas and cross-file checks (RFC-004), provenance and credits (RFC-007), translation staleness (RFC-013) | No platform |
+| `content-check` | Schemas and cross-file checks, a missing source among them (RFC-004), provenance and credits (RFC-007); translation staleness (RFC-013) once a second language is built, after V1 | No platform |
 | `stack-test` | The pinned platform with the extension, the built site and a browser | A container engine |
 | `lighthouse` | The mobile performance gate on the production build | A browser |
 | `ci` | All of the above | |
@@ -144,17 +144,32 @@ pin in a one-line file that its workflows read.
 
 Bathys carries no patch of its own on a release.
 
-### 7. Done
+### 7. The parts of the build, and done
+
+V1 is one release built in three parts (D20). The spike runs before them.
+
+| Part | Holds | Platform needed |
+|---|---|---|
+| 1, the static site | Home, the Atlas with its five catalogues, feature articles, Science with the Lens, the Lab, Sources, search | No |
+| 2, the data side | Jobs, tables, routes, Pulse and events | Yes |
+| 3, the Globe | The real engine with its layers and its places | Yes, for the layers |
+
+Which RFCs close at which part is proposed in the
+[definition set](../wip/2026-12-24-definition-set.md) §4.
 
 A part of the build is done when:
 
 - its gates pass here and in CI on the pushed commit;
+- the RFCs whose closing slice it is have their evidence;
 - each behaviour has a test that failed without it;
 - it has run against the real thing it touches, with the command and its
   output recorded;
 - TA and the code agree, and an RFC it settles is closed;
 - a page it adds matches the mock-up on a phone and a desktop;
-- every picture, number and text it shows has its source.
+- every picture, number and text it shows has its source, and what has no
+  source yet is absent, never sample (D19).
+
+A part that is done is not released on its own: there is one V1 release.
 
 ### 8. Where deployment begins
 
@@ -190,11 +205,12 @@ edge. Configuration of any real deployment lives outside this repository.
 ## Open questions
 
 1. May make targets, workflows and configuration of the player be copied into
-   this public repository, or are they to be rewritten?
+   this public repository, or are they to be rewritten? Open: O90.
 2. What the branches of the two repositories are called and how long they live.
 3. May the pin name a commit that is not yet on the platform's main, during
-   development?
+   development? Open: O91.
 4. Which new development dependencies are approved (TA §stack, "Tooling").
+   Open: O92.
 5. What the sister project's experience changes here. It has not been asked.
 6. Are stack tests run on every pull request or before a release only?
 7. Where `datasets.json` is committed, so that CI needs no running platform
@@ -206,9 +222,10 @@ From the spike (steps 0, 1 and 7): the pinned commit; commands and time from a
 clean checkout to a healthy server with the extension loaded; every manual
 fix.
 
-Then, at the first part of the build with code in `ocean/` and `web/`: each
-target green locally and in CI on one commit, with their run times; a
-deliberately broken test turning its workflow red; a pin moved by one commit.
+Then, at the gate of part 1, the static site: the `web` and content targets
+green locally and in CI on one commit, with their run times; a deliberately
+broken test turning its workflow red; a pin moved by one commit. The targets
+that need the platform are shown green on real code at part 2.
 
 ## How this closes
 
@@ -222,4 +239,5 @@ deliberately broken test turning its workflow red; a pin moved by one commit.
 
 ## Changelog
 
+- v0.2 · 2026-12-24 · The three parts of the build and what done means for a part (D20); unsourced things absent (D19), a missing source fails the content check (D11); closing slices named; O90 to O92 cited.
 - v0.1 · 2026-12-24 · First draft, in the definition pass.

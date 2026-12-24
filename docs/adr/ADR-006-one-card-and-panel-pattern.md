@@ -16,9 +16,23 @@ except a feature article uses one pattern.
 ## Decision
 
 Every Atlas kind is shown with one pattern: a page of cards under a row of
-kind tiles, and a side panel that opens on a card and has its own address.
-On a phone the open panel is the whole screen, so one entry is one screen.
-The feature article is the only exception. The visual contracts are
+kind tiles, and a side panel that opens on a card. On a phone the open panel
+is the whole screen, so one entry is one screen. The feature article is the
+only exception.
+
+- **Every entry has a page of its own,** `/atlas/{kind}/{id}`, shown on its
+  catalogue as the panel ("Own page per entry, shown as the panel", D3). The
+  separate full page for a place folds into the panel and the feature
+  article, which is at `/atlas/{kind}/{id}/story`.
+- **The Globe uses the same panel.** A press opens a small card on the globe
+  (name, one line, one picture), whose button opens the panel over the Globe.
+  There is no separate side panel ("Small card, then the Atlas panel", D17).
+- **Five kinds have a catalogue in V1:** place, species, asset, mission and
+  organization. Person and event are reserved kinds with none ("Neither in
+  V1", D6): events live on Pulse and their own page, and people are named
+  inside entries and articles.
+
+The visual contracts are
 [UXS-002](../uxs/UXS-002-atlas-catalogue.md) for the pattern and
 [UXS-001](../uxs/UXS-001-atlas-feature-article.md) for the article.
 
@@ -33,6 +47,9 @@ institute, a reef and a whale stay recognisably the same kind of object.
   by the card pattern.
 - A layout for each kind, as places and species had: more templates to keep
   and more to learn.
+- A full page for a place beside its panel: folded into the panel and the
+  article (D3).
+- A side panel of the Globe's own: replaced by the Atlas panel (D17).
 
 ## Consequences
 
@@ -48,14 +65,22 @@ Negative:
 
 ## Not decided here
 
-- The address of an entry in the build. IA §url-structure has one page per
-  object, `/atlas/{kind}/{id}`; the mock-up opens a panel on a catalogue
-  page at `?id=`.
-- The person and event kinds: the mock-up has no catalogue for either.
-- The Globe's side panel for a place (RFC-010).
+- The address while the panel is open over the Globe (RFC-010).
+- Whether a heatwave, a float and an institute are places (open: O50).
+- How an event's page is rendered (open: O31).
+- The tabs that carry the live blocks of the mock-up's place page ("Here
+  today", the timeline) once that page folds into the panel and the article.
+  TA §contracts/route-table, routes 7 to 9, proposes the panel.
 
 ## Implementation notes
 
 In the mock-up one script, `web/mockup/catalog.js`, draws the five
-catalogues. The [catalogue entry recipe](../recipes/catalogue-entry.md)
+catalogues, at `?id=` addresses that the build replaces with one page per
+entry; `web/mockup/heroes.js` draws the Globe's card. The [catalogue entry recipe](../recipes/catalogue-entry.md)
 describes the record.
+
+## Changelog
+
+- 2026-12-24 · Corrected in place (D21): every entry its own page shown as
+  the panel (D3), the Globe's card and the Atlas panel in place of a side
+  panel (D17), no person or event catalogue (D6).

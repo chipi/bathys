@@ -1,10 +1,10 @@
 # RFC-017 — The spike: one kind end to end, with measured results
 
-> **Status** · Draft v0.1  
-> **TA anchor** · TA §components/ocean-extension · TA §components/web-app · TA §components/search-index · TA §contracts/curated-import · TA §contracts/route-table  
-> **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), RFC-004 (content model), RFC-012 (search), RFC-015 (the web application), ADR-005, ADR-011  
+> **Status** · Draft v0.2  
+> **TA anchor** · TA §components/ocean-extension · TA §components/web-app · TA §components/rendered-assets · TA §contracts/curated-import · TA §contracts/route-table · TA §contracts/data-dictionary  
+> **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-004](RFC-004-content-model.md), [RFC-011](RFC-011-tiles.md), [RFC-015](RFC-015-web-application.md), RFC-016 (development and operations), ADR-005, ADR-011  
 > **Closes into** · ADR (pending)  
-> **Closing slice** · The spike itself  
+> **Closing slice** · The spike (RFC-017)  
 > **Why this is an RFC** · The definition set rests on readings of the platform's code, and which of them to test, how far to carry one kind and what counts as passing are choices with real alternatives.
 
 ## The question
@@ -15,9 +15,12 @@ and the build is read and not run. A sister project that wrote its
 definition on readings found blocking facts in the code afterwards.
 
 The question is what the smallest run is that turns the readings that
-matter into facts: one that goes from a curated file to a page that calls
-a route, and that also answers what RFC-001, RFC-002, RFC-004 and RFC-012
-cannot answer on paper.
+matter into facts. It goes from a curated file to a page that calls a
+route. It also goes down the riskiest path of V1: a job, derived rows,
+tiles written to a shared directory, routes that serve them and a page
+that is a shell. It answers what RFC-001, RFC-002, RFC-004, RFC-011 and
+RFC-015 cannot answer on paper. D-numbers and O-numbers below are rows of
+the [owner's decisions](../wip/2026-12-24-owner-decisions.md).
 
 ## Use cases
 
@@ -25,14 +28,18 @@ cannot answer on paper.
 - The owner wants to know whether a platform change stands between the
   build and V1.
 - The build needs to know how long a full prerender takes before it
-  commits to every entry in fourteen languages.
+  commits to prerendering every entry.
+- The build needs to know that a day of the map gets from a provider file
+  to a tile a browser can ask for.
 
 ## Goals
 
 1. One kind carried end to end: file, page, row, route, page.
-2. Each claim the other documents rest on is run, and passes or fails.
-3. Every result is a count, a time, a size, a status code or a file.
-4. Nothing shared is touched and no production code is written.
+2. A thin data slice carried end to end: provider file, rows, tiles,
+   routes.
+3. Each claim the other documents rest on is run, and passes or fails.
+4. Every result is a count, a time, a size, a status code or a file.
+5. Nothing shared is touched and no production code is written.
 
 ## Constraints
 
@@ -40,8 +47,8 @@ cannot answer on paper.
   processes the spike starts and stops itself.
 - No change to the platform. A missing seam is a result, written down,
   and not patched.
-- No new dependency without approval. What SvelteKit and the extension
-  need is named and approved before step 1.
+- No new dependency without approval. What SvelteKit, the extension and
+  the tile rendering need is named and approved before step 1 (open: O92).
 - No provider data is committed (TA
   §constraints/no-provider-data-in-repo).
 - The code lives in a folder of its own under `prototypes/` and is
@@ -68,17 +75,22 @@ package installed through its entry point, taken from prototype 02.
 ### Step 2: the files
 
 The 11 missions and 32 assets of the mock-up become data files, each kind
-checked by a schema with the fields of TA §contracts/curated-files.
+checked by a schema with the shape TA §contracts/curated-files proposes
+for an entry, its sources per fact included. The rule that every fact has
+a source (ADR-011; D11) is tested here, as
+[RFC-004](RFC-004-content-model.md) asks of the spike. The check for it
+can be switched off, because the mock-up's facts are not yet sourced one
+by one.
 
 - **Measure:** files converted; schema errors; links by id resolved (the
   mock-up's missions name assets 25 times, and its assets name missions
   by title); organization ids that do not resolve; fields that need a
-  hand-written value (dates, positions).
-- **Exit:** 43 records validate with 0 unresolved ids; a deliberately
-  broken record makes the check exit non-zero.
-
-The rule that every fact has a source (ADR-011) is not tested: the
-curated shapes have no source per fact.
+  hand-written value (dates, positions); facts with no source.
+- **Exit:** with the source check off, 43 records validate with 0
+  unresolved ids; with it on, it names every fact with no source and their
+  count is recorded; a missing source, a relation to no file and a renamed
+  fact key, each planted alone, make the check exit non-zero; one relation
+  added to the vocabulary validates with no change to code.
 
 ### Step 3: two prerendered pages
 
@@ -92,13 +104,14 @@ SvelteKit with the static adapter, with the platform stopped.
 
 ### Step 4: build time at scale
 
-Prerender the 43 entries, then the same 43 once per locale (602 pages,
-with copied text), then 2,000 synthetic entries.
+Prerender the 43 entries, then 2,000 synthetic entries. V1 is in English
+(D1), so the run with one copy of each page per locale, part of this step
+in v0.1, is after V1.
 
 - **Measure:** wall time, peak memory and output size for each run, on a
   named machine type.
-- **Exit:** the three runs finish, and their numbers are in the results
-  table. No pass mark is set: no budget for build time is decided.
+- **Exit:** both runs finish, and their numbers are in the results table.
+  No pass mark is set: no budget for build time is decided.
 
 ### Step 5: the import
 
@@ -158,33 +171,82 @@ that forwards only the `ocean` routes.
 - **Exit:** through the web server only `ocean` routes answer 200; no
   cross-origin header leaves it; a response over 10 KB is compressed.
 
-### Step 9: size and schema (for RFC-002)
+### Step 9: the data slice (for RFC-002 and RFC-011)
 
-- **Measure:** bytes, compressed bytes and latency (50th and 95th
-  percentile of 50 calls) of route 3 for a full day; the schema generated
-  from the code.
-- **Exit:** the numbers are recorded; the schema's paths, parameters and
-  field names for the routes served match TA §contracts, or every
-  difference is listed.
+Store 30 days of the sea surface temperature product with the job of step
+7, the shortest run that makes a 30-day scrub. For each day the job also
+renders the picture tiles and writes the value grid to a directory that
+the public server mounts read-only. The server, in the posture of step 8,
+serves routes 3, 18, 19 and 20.
 
-### Step 10: what the platform's search can index (for RFC-012)
+- **Measure:** render time per day; files and bytes of one day's tiles and
+  grid; size, compressed size and latency (50th and 95th percentile of 50
+  calls) of routes 3, 18 and 19; a 30-day scrub, timed from a script that
+  asks for the frame and the tiles of one view day after day, with empty
+  caches and again with full ones, and its request count; the schema
+  generated from the code.
+- **Exit:** route 20 lists the days stored, and a day removed on purpose
+  is listed as missing; each frame carries its evidence; all 42 tiles of
+  one variable and day answer 200 as PNG; a level above the frame's
+  `max_zoom` and an unknown revision answer 404; route 19 gives the value
+  grid's value for the cell, with evidence; rendering an unchanged day
+  again gives the same revision and the same bytes; changed source bytes
+  give a new revision; the public server cannot write to the directory;
+  the schema's paths, parameters and field names for the routes served
+  match TA §contracts, or every difference is listed.
 
-With the extension's rows present, build the platform's search index and
-search for the names of the 43 entries, first on a full local server,
-then in the public posture.
+No pass mark is set for a time. The scrub is timed without the engine, so
+it says nothing about drawing on a phone.
 
-- **Measure:** hits per name; the status of the search route in each
-  posture; which extension seam, if any, put a row into the index.
-- **Exit:** a count of names found out of 43 and the two status codes.
+### Step 10: platform search (after V1)
 
-Two readings say that an extension's own tables do not enter the index
-and that search is not mounted on the public plane. The public app mounts
-none of the operator routes, search among them
-(`src/podcast_scraper/server/app.py:268-300`). One hook gives the index
-builder rows of text from an extension, under the storyline type
-(`src/podcast_scraper/search/groupings.py:109`,
-`search/two_tier_indexer.py:484`); whether the build that runs uses it,
-and whether using it for Bathys is sound, are what this step records.
+Not run. V1 searches a static index, and platform search over an
+extension's records follows V1 (D7). The number is kept so that references
+to the other steps hold; [RFC-012](RFC-012-search.md) carries the
+question.
+
+### Step 11: one point-in-polygon lookup
+
+A polygon drawn by hand, no provider data, is stored, and the extension
+looks up one point inside it and one outside, the shape of route 14. It is
+done as TA §contracts/data-dictionary proposes: GeoJSON with its bounds,
+tested in the extension's code, with no spatial database extension.
+
+- **Measure:** the time of the lookup; whether the platform's database
+  image carries a spatial extension, should code not be enough (not
+  verified).
+- **Exit:** the inside point returns the polygon's name and category and
+  no geometry; the outside point returns an empty list; both work with no
+  database extension. If they do not, the row fails and says what was
+  missing.
+
+### Step 12: the database plane
+
+The platform keeps one schema per plane, and an extension's tables go into
+both by default (`src/podcast_scraper/extensions.py:171`); prototype 02
+names one.
+
+- **Measure:** the schema or schemas the `ocean` tables land in after the
+  migration; the plane the worker and the public server each open; the
+  planes on which the extension's migration history is checked at start
+  (`db/engines.py:181-195`, under `src/podcast_scraper/`, read at
+  `295eed6da`, not run).
+- **Exit:** the three are named in the results, and a row the worker wrote
+  is returned by a route of the public server.
+
+### Step 13: the event page's shell
+
+The one prerendered shell of [RFC-015](RFC-015-web-application.md) §3,
+answered by the local web server for an address under `/atlas/event/`, fed
+by route 5 from the synthetic event row of step 6. Whether V1 may ship an
+event page this way is open (O31).
+
+- **Measure:** the status for a known and an unknown id; what the HTML
+  holds before any script runs, the preview tags included; the page with
+  scripts on and with scripts off.
+- **Exit:** with scripts on, a known id shows the row's values and an
+  unknown id says "no such event"; with scripts off, what is readable is
+  recorded; both addresses answer 200.
 
 ### Results
 
@@ -192,21 +254,24 @@ and whether using it for Bathys is sound, are what this step records.
 |---|---|---|---|
 | 0 | Platform commit pinned | | |
 | 1 | Time to healthy; manual fixes | | |
-| 2 | Records valid; unresolved ids; hand-filled fields | | |
+| 2 | Records valid; unresolved ids; facts with no source; planted faults | | |
 | 3 | Build time; text in HTML | | |
-| 4 | 43, 602 and 2,000 pages: time, memory, size | | |
+| 4 | 43 and 2,000 pages: time, memory, size | | |
 | 5 | Rows; second run; delete; tamper | | |
 | 6 | Route 8 and 17; hosts called; platform stopped | | |
 | 7 | Six runs of the job table | | |
 | 8 | Routes answered; headers; compression | | |
-| 9 | Route 3 size and latency; schema differences | | |
-| 10 | Names found of 43; search status codes | | |
+| 9 | 30 days stored; routes 3, 18, 19, 20; 30-day scrub; schema differences | | |
+| 10 | After V1, not run | | |
+| 11 | Point lookup; time; no database extension | | |
+| 12 | Plane; rows read by the public server | | |
+| 13 | Event shell: statuses; scripts on and off | | |
 
 ## Alternatives considered
 
-- **No spike; find out during the build.** Set aside: the build is one
-  pass (ADR-011), so a blocking fact found late has no earlier slice to
-  have caught it.
+- **No spike; find out during the build.** Set aside: V1 is one release
+  in three parts, the static part first (D20), so a blocking fact on the
+  data side would be found only at Part 2.
 - **Extend prototype 02 only, without pages.** Set aside: it leaves the
   import, the prerender and the page's call unrun, which is most of what
   is new.
@@ -215,7 +280,11 @@ and whether using it for Bathys is sound, are what this step records.
 - **Carry a data kind (events) instead of missions and assets.** It would
   test more of the job side. Set aside: it needs detection and sources
   that are not chosen. The mock-up's missions and assets exist, and the
-  path to build names them.
+  path to build names them. The data side is tested by the thin slice of
+  step 9 instead.
+- **Missions and assets only, as v0.1 had it.** Shorter. Set aside: it
+  carries the kinds with no data behind them and leaves the job, the
+  tiles, their routes and the shell page unrun.
 - **Build the spike as the first part of the real application.** Set
   aside: code written to find something out is not written to be kept,
   and the file shapes are not fixed until RFC-004.
@@ -223,16 +292,20 @@ and whether using it for Bathys is sound, are what this step records.
 ## Trade-offs
 
 - The route step joins on a relation and an event that the spike writes
-  itself; it proves the path and not the data.
-- Sources other than OISST are not touched.
+  itself; it proves the path and not the data. A relation is RFC-004's
+  form; a `places[]` field on a mission is the other one TA leaves open.
+- Sources other than OISST are not touched, and no event is detected.
+- The spike needs rendering libraries and 30 days of files, which v0.1
+  did not.
 - Nothing runs on a phone or on deployment hardware.
 
 ## Open questions
 
 1. Which platform commit does the spike pin, given that the readings are
    on a batch branch?
-2. Who approves the dependencies it needs, and on which list do they go?
-3. Is there a build time above which prerendering every language is
+2. May the spike install what it needs, in a folder of its own, and on
+   which list do the dependencies go? (open: O92)
+3. Is there a build time above which prerendering every entry is
    reconsidered (ADR-003 names build time as a reason to revisit)?
 
 ## Closing evidence
@@ -244,17 +317,24 @@ A failed row is evidence too: it names the document that changes.
 
 An ADR records what the run established and what it changed: the seams
 Bathys relies on, and any platform change to be proposed. The results
-also close or revise [RFC-001](RFC-001-scheduled-jobs-and-run-record.md)
-and give [RFC-002](RFC-002-pages-api-conventions.md), RFC-004 and RFC-012
-their first evidence.
+also give [RFC-001](RFC-001-scheduled-jobs-and-run-record.md),
+[RFC-002](RFC-002-pages-api-conventions.md), RFC-004, RFC-011, RFC-015
+and RFC-016 their first evidence.
 
 ## Links
 
 - [TA](../adr/BA_TA.md)
 - [RFC-001](RFC-001-scheduled-jobs-and-run-record.md),
-  [RFC-002](RFC-002-pages-api-conventions.md)
+  [RFC-002](RFC-002-pages-api-conventions.md),
+  [RFC-004](RFC-004-content-model.md), [RFC-011](RFC-011-tiles.md),
+  [RFC-015](RFC-015-web-application.md)
 
 ## Changelog
 
+- v0.2 · 2026-12-24 · A thin data slice added (step 9, D14), with a point
+  lookup, the database plane and the event shell (steps 11 to 13); the
+  source per fact is tested in step 2 (D11); the run per locale (D1) and
+  platform search (D7) are after V1; the old route 3 measurement is
+  replaced; O31 and O92 named; three parts (D20).
 - v0.1 · 2026-12-24 · First draft, from path to build §4.2 and the checks
   the other documents need.

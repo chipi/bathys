@@ -1,7 +1,7 @@
 # PRD-006 — Lab
 
-> **Status** · Draft v0.1 · 2026-12-24  
-> **Sources** · BA-02 §8; the mock-up (`web/mockup/lab.html`); the owner's decision D4 of 2026-12-24; ADR-011  
+> **Status** · Draft v0.2 · 2026-12-25  
+> **Sources** · BA-02 §8; the mock-up (`web/mockup/lab.html`); the owner's decisions D4, D10, D11, D19; ADR-011  
 > **Audiences** · curious-non-specialist, diver, student-researcher (PA §audiences)  
 > **Promises** · science-you-can-check, works-for-everyone, open-to-everyone (PA §promises)  
 > **Principles** · science-is-primary, depth-is-literal, honest-about-limits (PA §principles)  
@@ -38,7 +38,9 @@ rule it uses: about 1 bar for every 10 m of seawater, plus 1 bar of air at the s
 engine is validated, because a wrong dive table is a safety risk, and it says "Planned · not a dive-planning
 tool". The visitor learns what is missing and why.
 
-A visitor arrives from the top bar, or from "Try it in the Lab" at the end of the light lesson on Science. Both
+A visitor arrives from the top bar, or from "Try it in the Lab" at the end of the light lesson on Science. On a
+phone she presses "More" at the foot of the screen, and a short sheet offers Science, the Lab, and Sources and
+credits, each with a line on what it holds. Both
 sliders work by touch, mouse or keyboard. Nothing is signed into and nothing is saved: the next visit starts
 where the first did.
 
@@ -79,10 +81,9 @@ instruments would then belong inside the Science articles they illustrate.
 ## Open threads
 
 - The sources for the colour depths and the pressure rule.
+- Open: whether the Lab keeps its own place in the bar with two sliders (O61).
 - What the Lab says about the dive profile when the simulator's date is unknown.
-- The way from the Lab back to Science, which the mock-up does not draw.
-- What the Science Lens shows on the Lab; the Lens has no screens yet.
-- How a phone reaches the Lab: the bottom bar has no way to it.
+- The way from the Lab back to Science, which the mock-up does not draw apart from the Science Lens.
 - RFC-018, the Lab's engines; UXS-008, the Lab.
 
 ## Links
@@ -90,3 +91,9 @@ instruments would then belong inside the Science articles they illustrate.
 - [PA](BA_PA.md), [IA §surfaces/lab](../uxs/BA_IA.md)
 - [ADR-011](../adr/ADR-011-v1-scope.md)
 - [PRD-005](PRD-005-science.md), [PRD-007](PRD-007-sources-and-credits.md)
+
+## Changelog
+
+- v0.2 · 2026-12-25 · A phone reaches the Lab through "More" (D10); the simulator and dive planning after V1 (D4); the
+  place of the Lab in the bar named as open (O61).
+- v0.1 · 2026-12-24 · Created.

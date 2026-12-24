@@ -50,7 +50,8 @@ Negative:
 - The shape follows a design that no code implements yet, and the built
   form can differ from the text.
 - The platform's search does not index an extension's own tables; by the
-  same readings it needs a platform change.
+  same readings it needs a platform change. V1 does not depend on it: it
+  searches a static index, and platform search follows (D7).
 
 The statements about the platform's code are readings, not runs, and no
 file and line is cited for them here: they are not verified.
@@ -66,3 +67,8 @@ file and line is cited for them here: they are not verified.
 
 The `ocean/` package declares its tables through the platform's extension
 database seam. RFC-017 (the spike) is where the readings become facts.
+
+## Changelog
+
+- 2026-12-24 · Checked against D1 to D22 (D21): the platform search
+  consequence now says it is after V1 (D7). The decision is unchanged.

@@ -1,10 +1,10 @@
 # RFC-009 — Usage analytics: cookieless, on our own origin, with a typed event list
 
-> **Status** · Draft v0.2
+> **Status** · Draft v0.3
 > **TA anchor** · TA §components/web-app · TA §components/stack-folder · TA §constraints/own-origin-only · TA §constraints/no-browser-storage · TA §constraints/no-accounts · TA §stack
-> **Related** · ADR-003, RFC-002 (limits and what the edge forwards), RFC-007 (Credits, the gallery), RFC-008 (guided tours), PRD-007, the mock-up's catalogue and Globe pages
+> **Related** · ADR-003, RFC-002 (limits and what the edge forwards), RFC-007 (Credits, the gallery), RFC-008 (guided tours, after V1), PRD-007, the mock-up's catalogue and Globe pages
 > **Closes into** · ADR-NNN (pending): the analytics tool, its hosting and the event list
-> **Closing slice** · The part of the build that makes it (not yet named)
+> **Closing slice** · Part 1, the static site
 > **Why this is an RFC** · The owner wants Umami, as in Orrery; Orrery loads it from Umami's cloud, which Bathys's own-origin constraint rules out, so hosting, the event list and what is never collected are open.
 
 ## The question
@@ -20,18 +20,16 @@ personal data.
 
 Bathys wants the same, with two differences. The browser may call only
 Bathys's own origin (TA §constraints/own-origin-only), so the script and
-its collector cannot be Umami's cloud. And the catalogue, the map and
-the tours bring questions Orrery does not measure: which side panels
-are opened from a pin, a card, search or a link; which links are shared;
-where a tour is abandoned. The question is the hosting, the event list,
-and what Bathys never collects.
+its collector cannot be Umami's cloud. And the catalogue and the map
+bring questions Orrery does not measure: which panels are opened from a
+pin, a card, search or a link, and which links are shared. The question
+is the hosting, the event list, and what Bathys never collects.
 
 ## Use cases
 
 - The owner wants to know which Atlas entries are opened, and from where.
 - The owner wants to know whether visitors reach the seafloor (zoom tiers)
   and which layers they turn on.
-- The owner wants to know where tours are abandoned.
 - A visitor wants to be sure nothing personal is collected.
 
 ## Goals
@@ -40,7 +38,7 @@ and what Bathys never collects.
 2. Served from Bathys's own origin.
 3. One typed event list shared by the web app and the mobile app.
 4. Measures discovery (which entry, from where), depth of exploration
-   (zoom tier, layers), sharing and tours.
+   (zoom tier, layers) and sharing.
 5. Silent everywhere except the production address.
 
 ## Constraints
@@ -85,7 +83,7 @@ to 40 characters.
 |---|---|---|
 | `app-load` | `build` | each page load in production |
 | `route-enter`, `route-exit` | `route`, `from`, `dwell_ms` | page changes |
-| `entry-open` | `kind`, `id`, `from` (card, pin, search, link, tour) | a side panel opens, or an entry's page is reached directly |
+| `entry-open` | `kind`, `id`, `from` (card, pin, search, link) | the Atlas panel opens, on a catalogue or over the Globe, or an entry's page is reached directly |
 | `panel-tab` | `kind`, `id`, `tab` | a tab in a panel |
 | `gallery-open` | `kind`, `id`, `index` | an image opens in the gallery |
 | `filter-change` | `surface`, `filter`, `value` | tiles, chips |
@@ -94,9 +92,12 @@ to 40 characters.
 | `layer-toggle` | `layer`, `on` | the Globe's layers |
 | `zoom-tier` | `tier`, `region` | the Globe crosses a tier |
 | `dive` | `depth` | going below the surface |
-| `tour-start`, `tour-progress`, `tour-end` | `tour`, `episode`, `at`, `reason` (finished, stopped, left) | tours |
 | `locale-switch` | `from`, `to` | the language picker, once a second language is public |
 | `external-link` | `host` | a link leaves Bathys |
+
+Guided tours are not in V1 (D18), so V1's list has no tour events; RFC-008
+keeps the design they would measure. The `zoom-tier`, `layer-toggle` and
+`dive` events arrive with the Globe, in part 3 of the build.
 
 The panel has no copy-link button (UXS-002), so sharing has no event: a
 shared address is seen only when someone arrives on it. The route is
@@ -107,14 +108,15 @@ open picture, highlight and tour position there).
 
 No cookies, no browser storage, no personal data, no IP addresses
 stored, no fingerprint, no full URLs with query strings beyond the
-route and an entry id, no free text but the capped query. The Colophon
+route and an entry id, no free text but the capped query, and whether that
+query is sent is open (O72). The Colophon
 says what is measured and why, in a short paragraph.
 
 ## Alternatives considered
 
 - **Umami's cloud, as in Orrery.** Ruled out by the own-origin constraint.
 - **No analytics.** Set aside: the owner wants to know which entries and
-  tours work; without it the catalogue grows blind.
+  layers work; without it the catalogue grows blind.
 - **A heavier tool (Matomo, Plausible) or the platform's own metrics.**
   Set aside for now: Umami is what the owner already runs and knows;
   the platform's metrics measure jobs, not visitors.
@@ -137,19 +139,19 @@ says what is measured and why, in a short paragraph.
 3. The proxy path name, and whether it must avoid common block lists.
 4. Whether the search query is sent at all. Search runs in the browser
    against the static index, so this event is the only way the words
-   leave the device, and a visitor may type something personal.
+   leave the device, and a visitor may type something personal. Open: O72.
 5. Whether the tool's server-side visit identifier, which as understood
    here is derived from address and browser string (not verified), is
    within "no fingerprint".
 
 ## Closing evidence
 
-At the gate of the part of the build that makes it (not yet named): the
+At the gate of part 1, the static site: the
 script loads from Bathys's origin only on the production address; a
 planted unknown event name fails the build; a page load sets no cookie
 and neither writes to nor reads from browser storage (checked in a
 browser test); a cross-origin request to the collector is refused; the
-owner sees `entry-open` and `tour-end` in the dashboard.
+owner sees `entry-open` and `search` in the dashboard.
 
 ## How this closes
 
@@ -159,10 +161,11 @@ owner sees `entry-open` and `tour-end` in the dashboard.
 ## Links
 
 - Orrery: `src/lib/analytics.ts`, README "Privacy", ADR-067
-- ADR-003; RFC-002, RFC-007, RFC-008
+- ADR-003; RFC-002, RFC-007, RFC-008 (after V1)
 
 ## Changelog
 
+- v0.3 · 2026-12-24 · Closing slice named: part 1, the static site (D20). Tour events and tour evidence removed from V1 (D18); the panel that `entry-open` counts is the Atlas panel (D17); sending search words marked open (O72).
 - v0.2 · 2026-12-24 · Checked against ADR-003, the no-storage constraint, the edge's forwarding rule and the limits-by-design decision: the collector's own edge line and limits; no accounts; the copy-link event removed with the button; queries stripped from the route; open questions on the search query and the visit identifier.
 - v0.1 · 2026-12-24 · Drafted from the owner's wish to use Umami as in
   Orrery, after a study of Orrery's analytics.

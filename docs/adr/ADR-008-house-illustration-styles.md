@@ -17,11 +17,16 @@ the page for our own work says it.
 
 House graphics use a small set of fixed styles. The owner chose the flat
 silhouette for small figures that show size and ink and wash for large
-plates, and set aside gouache and engraving. For story drawings the owner
-liked blueprint (machines and dives) and logbook (historical voyages) in a
-first test. A page's caption says "Bathys illustration" and what it was
+plates ("D as you recommended", ink and wash), and set aside gouache and
+engraving. For story drawings the styles are blueprint (machines and dives)
+and logbook (historical voyages): "I love the whole concept of a blueprint
+and logbook, like a bit of old school."
+ A page's caption says "Bathys illustration" and what it was
 checked against. That the pictures are generated is said on the Colophon, by
-section, without naming a product. The owner's own photographs come first.
+section, without naming a product. The record of a drawing that the site
+serves does not name the image model or tool; the runbook does ("Strip from
+the served file, keep in the runbook", D12). The owner's own photographs come
+first.
 An illustration is checked against a reference before it is used.
 
 ## Rationale
@@ -53,12 +58,19 @@ Negative:
 
 - The ink and wash diagram style: the owner asked for the first one, and no
   choice is recorded.
-- Whether blueprint and logbook are final.
 - The rights in the generated output: the terms have not been read.
-- What the published record of a picture may hold about the model.
+- Whether the served record keeps the brief and the checker's line, and
+  whether the Colophon prints a brief per drawing (open: O71).
 
 ## Implementation notes
 
 The [house graphics recipe](../recipes/house-graphics.md) holds the style and
 ground sentences. UXS-001 states the caption rule. Each picture has a record
-with its brief, date and check.
+with its brief, date and check; the served and unserved records are in TA
+§contracts/curated-files.
+
+## Changelog
+
+- 2026-12-24 · Corrected in place (D21): the served record names no model or
+  tool (D12); blueprint and logbook recorded in the owner's words; O71
+  named.

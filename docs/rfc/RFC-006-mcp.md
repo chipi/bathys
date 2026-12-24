@@ -1,10 +1,10 @@
 # RFC-006 — MCP: explain, not export (deferred)
 
-> **Status** · Draft v0.1  
+> **Status** · Draft v0.2  
 > **TA anchor** · TA §contracts/read-api · TA §constraints/rights-never-inferred · TA §constraints/no-accounts · TA §map  
 > **Related** · [RFC-002](RFC-002-pages-api-conventions.md), [ADR-011](../adr/ADR-011-v1-scope.md), PA §promises/open-data-with-terms  
 > **Closes into** · ADR (pending)  
-> **Closing slice** · None in V1; a part after V1 (not yet named)  
+> **Closing slice** · After V1  
 > **Why this is an RFC** · Which tools an assistant gets, what they may return and who may call them have real alternatives, none of which can be settled yet.
 
 ## The question
@@ -18,7 +18,8 @@ including without sign-in (OQ-17).
 ## Why it waits
 
 - V1 is what the mock-up shows, and the mock-up shows no MCP
-  ([ADR-011](../adr/ADR-011-v1-scope.md); BA-04 §16.2). It is outside V1.
+  ([ADR-011](../adr/ADR-011-v1-scope.md); BA-04 §16.2). It is outside V1 and
+  outside the three parts of the build (D20).
 - MCP comes after the platform's server and tools move into the public
   platform (operator, 2026-12-22). The platform's proposal for that move, its
   RFC-140, has the status Draft at commit `d518d9317`: the server is not in
@@ -99,4 +100,5 @@ built content, with a test that no tool returns more than its route does.
 
 ## Changelog
 
+- v0.2 · 2026-12-24 · Closing slice named: after V1, outside the three parts (D20).
 - v0.1 · 2026-12-24 · First draft, deferred.

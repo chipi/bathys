@@ -1,7 +1,8 @@
 # PRD-001 — Globe
 
-> **Status** · Draft v0.1 · 2026-12-24  
-> **Sources** · BA-02 §3, ADR-011, the mock-up (`web/mockup/explore.html`, the globe on `index.html`)  
+> **Status** · Draft v0.2 · 2026-12-25  
+> **Sources** · BA-02 §3, ADR-011, the owner's decisions D2, D8, D14, D15, D17 to D20, the mock-up
+> (`web/mockup/explore.html`, the globe on `index.html`)  
 > **Audiences** · curious-non-specialist, diver, student-researcher (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher)  
 > **Promises** · a-way-down, the-ocean-today, evidence-on-every-claim (PA §promises/a-way-down, PA §promises/the-ocean-today, PA §promises/evidence-on-every-claim)  
 > **Principles** · depth-is-literal, honest-about-limits, wonder-not-alarm (PA §principles/depth-is-literal, PA §principles/honest-about-limits, PA §principles/wonder-not-alarm)  
@@ -9,8 +10,8 @@
 
 Nadia has a free quarter of an hour and no question. The Atlantic fills her screen, the Mid-Atlantic Ridge running
 down the middle of it like a seam. A handful of points glow on the water, each with a name. One says Lucky Strike.
-She presses it, and a card says that black smokers stand 1,700 m down, south-west of the Azores, and that the animals
-around them live without sunlight. She did not know she wanted to know that. Now she wants to see it.
+She presses it, and a small card opens: a picture, the name, and one line that says black smokers stand 1,700 m down.
+She did not know she wanted to know that. Now she wants to see it.
 
 ## The problem
 
@@ -27,10 +28,11 @@ footer below it. It opens with the highlights on: one of each kind of wonder, am
 reef, the hammerheads of Cocos Island, the Challenger Deep, the Strait of Gibraltar, a marine heatwave, a float at
 work and an institute ashore. Buttons turn the planet to the Atlantic, the Americas or the Indo-Pacific.
 
-Pressing a highlight opens a card: what kind of thing it is, its name, two facts, a way to read more and a way to go
-deeper into everything of its kind. Pressing a place opens a side panel with a short paragraph, its position, its
-depth, when it was found and what the sea surface above it is doing today. The depth opens to the grid it was read
-from. The panel ends in the way to the place's Atlas page.
+Pressing anything on the planet opens the same small card: a picture, what kind of thing it is, its name and one line.
+One button on it opens the entry itself, the very panel the Atlas shows, over the Globe, with the planet still behind
+it: the text, the pictures, every figure and the sources. A place's panel also says what is happening above it today,
+what has happened there and how many records it holds. Closing it leaves her where she was. An event, which has a
+page of its own, is opened there instead. There is no second, shorter description of anything.
 
 Nadia zooms. From 700 km the Azores stand up out of the seafloor; from 30 km she is looking at Pico and Faial. The
 screen always says how high she is and how much the relief is exaggerated, and offers the true scale. Then she presses
@@ -41,29 +43,32 @@ says which day, which product and which seafloor grid she is looking at.
 A panel of layers sits beside the planet, in five groups: highlights; the ocean now (temperature, anomaly,
 heatwaves, bleaching alerts, currents, events); life (biodiversity, chlorophyll, protected areas); the seafloor and
 places (depth zones, places, dive sites); and vessels and instruments (research vessels, floats). Each switch names
-where its data comes from. A switch with nothing to draw at this height, or below the water, says so in words and
-draws nothing in its place.
+where its data comes from. A layer joins the panel only when its source is real and its terms are read; until then it
+is absent, never drawn from sample data. A switch with nothing to draw at this height, or below the water, says so in
+words and draws nothing in its place.
+
+What changes from day to day, the maps of the ocean and the things reported on it, is read from Bathys as she looks.
+A day's map arrives as a picture, and the value under her cursor is read from the data behind it. A protected area is
+part of the drawn map: pressing it gives its name and category, and its outline is never handed over.
 
 Along the bottom runs time: a scrubber from 1981 to today, a play button, and a choice of one year, ten years or the
 whole record. The date stands above the handle, so the planet in front of her is always a planet on a stated day.
 
-A reader who would rather be shown presses "Take the tour", and the Globe turns and opens its stops by itself while
-captions say what they are (see [PRD-003](PRD-003-stories.md)).
-
-On Home, the front screen, a smaller globe with a place, a vessel and an event on it is the way in. On a phone, the
-Globe is the first button of the bar at the bottom of the screen. Where a fact on screen has science behind it, the
-Science Lens leads there; it is part of V1 and is not drawn yet.
+Home, the front screen, has a smaller globe with a few things marked on it, and it is one way here; the Globe has an
+address of its own. On a phone, the Globe is the first button of the bar at the bottom of the screen. Where a word on
+screen has science behind it, the Science Lens, turned on, marks it and says what it means.
 
 ## Why now
 
 Everything else in Bathys is about somewhere. Pulse's events, the Atlas's places and vessels and the stories' routes
-all need one planet on which "where" means the same thing. V1 is the whole mock-up, built in one pass, and the Globe
-is the surface that shows the parts belong together. Built in three dimensions from the start, it lets a visitor go
+all need one planet on which "where" means the same thing. V1 is one release, and the Globe on its full engine is the
+last part of it to be built: it is the surface that shows the other parts belong together. Built in three dimensions from the start, it lets a visitor go
 under the surface, which is what separates it from a map with pins.
 
 ## Success looks like
 
-- Someone arrives with no search in mind, presses a highlight and ends on an Atlas entry they had never heard of.
+- Someone arrives with no search in mind, presses a highlight and ends in the panel of an Atlas entry they had never
+  heard of, with the planet still behind it.
 - A diver takes the view below the surface and reads the temperature at depth with its date, then looks up the site
   they know.
 - A student turns on a layer, moves the time scrubber, and names the date and the source of what they saw without
@@ -75,8 +80,8 @@ under the surface, which is what separates it from a map with pins.
 - The article about a thing. The Globe shows where it is and hands over to the Atlas
   ([PRD-004](PRD-004-atlas.md)).
 - The list of events, their verification and their record. Those are Pulse ([PRD-002](PRD-002-pulse.md)).
-- Dive planning, decompression and "Plan This Dive". They are not in the mock-up.
-- Models of wrecks, vessels and animals to walk around.
+- Guided tours. They come after V1.
+- Dive planning, decompression and "Plan This Dive". They come after V1.
 - Drawing regions, saving views, accounts of any kind.
 - Downloading what is drawn. Bathys links to each provider.
 
@@ -85,18 +90,23 @@ under the surface, which is what separates it from a map with pins.
 The Globe assumes that the ocean's interest can be found from above. Much of it is below the surface and small: a
 wreck, a vent, an animal. If a visitor looking at the planet sees dark water with a few dots, and the descent reaches
 only a few chosen places, the Globe is a handsome menu rather than a way down, and the promise that the whole ocean
-starts here does not hold.
+starts here does not hold. Every layer that waits for its source leaves that planet emptier.
 
 ## Open threads
 
+- The panel over the Globe on a phone covers the whole screen, as it does in the Atlas; whether enough of the planet
+  stays with the reader there is untested. The open panel has no address of its own (open, not in the register).
+- Open: whether drawing protected areas into the map and naming them on a press is within their provider's terms (O73).
+- Open: wreck and vent record layers, and wreck and reef models, in V1 (O23).
+- Open: which places, depths and days currents, chlorophyll and the water below the surface must show (O24).
+- Open: how far back the time control reaches in V1 (O25).
+- Open: six buttons for the sides of the planet or three, and whether a phone hides the source under each switch (O26).
 - Whether sea ice and sea level layers, which BA-02 §3 names and the mock-up does not draw, join the layer panel.
-- How protected-area shapes reach the Globe under their licence (open with the owner).
 - Which dive sites the dive sites layer holds; the concept's list of a hundred is not drawn.
-- Whether a layer whose source terms are not yet read ships or is left out.
 - How a browser without three-dimensional graphics gets the Globe in two dimensions (PA
   §promises/works-for-everyone); no screen is drawn.
-- Which places carry models, and how far a zoom goes (RFC-010).
-- UXS-004 draws the Globe and its side panel; RFC-015 covers how it loads.
+- How far a zoom goes (RFC-010).
+- UXS-004 is the Globe's visual contract; RFC-015 covers how it loads.
 
 ## Links
 
@@ -105,3 +115,10 @@ starts here does not hold.
 - [ADR-001](../adr/ADR-001-globe-engine-cesiumjs.md) · [ADR-010](../adr/ADR-010-static-tiles-on-own-origin.md) ·
   [ADR-011](../adr/ADR-011-v1-scope.md)
 - [RFC-010](../rfc/RFC-010-map-places-of-interest.md)
+
+## Changelog
+
+- v0.2 · 2026-12-25 · The card and the Atlas panel in place of the side panel (D17); Home at its own address (D2);
+  unsourced layers absent (D19); daily maps, layers and protected areas as decided (D8, D14, D15); no guided tour
+  (D18); one release in parts (D20); the Science Lens as drawn (D5).
+- v0.1 · 2026-12-24 · Created.

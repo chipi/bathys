@@ -1,8 +1,8 @@
 # PRD-005 — Science
 
-> **Status** · Draft v0.1 · 2026-12-24  
-> **Sources** · BA-02 §2, §7, §9; the mock-up (`web/mockup/science.html`); the owner's decision D5 of 2026-12-24;
-> ADR-002, ADR-011  
+> **Status** · Draft v0.2 · 2026-12-25  
+> **Sources** · BA-02 §2, §7, §9; the mock-up (`web/mockup/science.html`, the Lens in `mockup.js`); the owner's
+> decisions D5, D10, D19; ADR-002, ADR-011  
 > **Audiences** · curious-non-specialist, diver, student-researcher (PA §audiences)  
 > **Promises** · a-way-down, evidence-on-every-claim, drafting-is-disclosed (PA §promises)  
 > **Principles** · science-is-primary, depth-is-literal, evidence-is-part-of-the-design (PA §principles)  
@@ -48,18 +48,23 @@ steps, goes straight to the bleaching alerts.
 Each term has its own place on the page and turns up in search, so "thermocline" typed anywhere on the site
 lands on its definition.
 
-**The way back in.** Science is reached from the things it explains. A feature article about a journey carries a
+**The way back in.** On a phone, Science is under "More" at the foot of the screen, with the Lab and the sources.
+Science is also reached from the things it explains. A feature article about a journey carries a
 box headed "The science" that leads to the chapter behind it: the sardines to why animals migrate, the
 hammerheads to hammerheads.
 
-**The Science Lens.** The Lens carries that idea to every surface. A reader looking at something turns the Lens
-on and the science behind what is shown appears beside it, in place, with a way through to the full explanation
-on Science. It is a layer the reader chooses, and it goes away again. The concept package describes it as an
-overlay on which each surface renders its own annotations (BA-02 §2, §9).
+**The Science Lens.** The Lens carries that idea to every surface. Its button stands in the top bar, a target sign on
+a phone. He turns it on over the page he is reading, and the things on it that Science explains take a dashed outline
+and a number: "anomaly", "heatwave", "vent". One note stands at the side of the screen, above the bottom bar on a
+phone. It says which note of how many this is, gives the term and two sentences from the glossary, and leads to the
+chapter, or to the glossary where no chapter covers it. He steps through the notes with Previous and Next, or presses
+a number to go to its note; the marked link or button still does what it always did. An open entry is marked like the
+page around it.
 
-**The Lens has no screens yet.** The mock-up does not draw it. Nothing here says where its switch sits, what an
-annotation looks like, how it behaves on a phone, what each surface annotates or what it shows where there is
-nothing to say. These are drawn in the mock-up before the visual contract is written.
+The Lens stays on as he follows links, and an address copied with it on opens with it on. Nothing is stored. On
+Science itself it marks nothing and says that it marks, on other pages, what these chapters explain. On a page where
+nothing is explained it says that nothing has a note yet and offers Science. Its sentences are the glossary's own:
+nothing is written twice. It is a layer the reader chooses, and it goes away again.
 
 ## Why now
 
@@ -92,17 +97,20 @@ was made, and no claim or number about the ocean comes from a model (ADR-002).
 
 The Lens assumes that what is on a screen has an explanation waiting for it. If thirteen articles and a glossary
 speak to only a few of the things Bathys shows, the reader turns the Lens on, finds nothing about the ship or
-the wreck in front of them, and does not turn it on again. Science then stays what it is without the Lens, one
+the wreck in front of them, and does not turn it on again. The mock-up's Lens knows fifteen subjects. Science then stays what it is without the Lens, one
 page among seven, and the idea that science runs through the whole site is not true.
 
 ## Open threads
 
-- The Lens: draw it in the mock-up, then UXS-007 or a UXS of its own.
-- The row of six words under the section (Light, Pressure, Temperature, Currents, Chemistry, Life) leads only to
-  Light in the mock-up; what the other five open is undecided.
-- The climatology baseline named for the anomaly and for heatwaves is under research.
-- How a phone reaches Science: the bottom bar has no way to it.
-- UXS-007, Science: a chapter and the glossary.
+- Open: what the Lens shows where there is no chapter; today the note says that nothing has a note yet (O60).
+- The panel opened over the Globe does not carry the Lens in the mock-up.
+- The mock-up marks the first words on a page that match each subject, which can mark a filter or a heading that only
+  says the word. TA §components/science-lens proposes a list of terms the site keeps; no RFC carries it, and whether the
+  marks are found as the page is read or set when it is built is open there.
+- Open: the row of six words under the section (Light, Pressure, Temperature, Currents, Chemistry, Life) leads only to
+  Light in the mock-up; what the other five open, or whether the row goes, is undecided (O62).
+- Open: the baseline for heatwaves against the anomaly's (O30).
+- UXS-003 is the visual contract of the Lens, UXS-007 of a chapter and the glossary.
 
 ## Links
 
@@ -110,3 +118,9 @@ page among seven, and the idea that science runs through the whole site is not t
 - [ADR-002](../adr/ADR-002-machine-translation-and-drafted-text.md),
   [ADR-011](../adr/ADR-011-v1-scope.md)
 - [PRD-006](PRD-006-lab.md), [PRD-007](PRD-007-sources-and-credits.md)
+
+## Changelog
+
+- v0.2 · 2026-12-25 · The Science Lens described as the mock-up draws it, with `lens=on` following links (D5); its
+  faults and unsettled points under "Open threads"; the phone's way to Science through "More" (D10).
+- v0.1 · 2026-12-24 · Created.

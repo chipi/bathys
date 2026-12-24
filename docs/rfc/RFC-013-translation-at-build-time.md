@@ -1,18 +1,20 @@
 # RFC-013 — Translation at build time: what is translated, when, and how a page falls back
 
-> **Status** · Draft v0.1  
+> **Status** · Draft v0.2  
 > **TA anchor** · TA §components/translation-step · TA §components/web-app · TA §components/search-index · TA §constraints/rtl-from-day-one · TA §constraints/no-browser-storage  
 > **Related** · [ADR-002](../adr/ADR-002-machine-translation-and-drafted-text.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [ADR-009](../adr/ADR-009-feature-article-length-and-review.md), [RFC-004](RFC-004-content-model.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-012](RFC-012-search.md), [RFC-017](RFC-017-the-spike.md), RFC-015 (the web application), PA §promises/in-your-language  
 > **Closes into** · ADR (pending)  
-> **Closing slice** · The spike (RFC-017) for build time; the rest at the part of the build that adds the thirteen languages (not yet named)  
+> **Closing slice** · After V1  
 > **Why this is an RFC** · The languages and the service are decided; what is translated, how a stale translation is caught, what a reader sees without one, where the language lives and who checks scientific text are not.
 
 ## The question
 
-Fourteen languages are translated from English at build time by the owner's
-own translation service, with the glossary as fixed terms and no new spending
+Fourteen languages are translated from English by the owner's own
+translation service, with the glossary as fixed terms and no new spending
 ([ADR-012](../adr/ADR-012-fourteen-languages.md), ADR-002). V1 goes public in
-English; the other thirteen follow once it is stable (decision D1).
+English; the other thirteen follow once it is stable (D1). This RFC is
+therefore after V1. D-numbers and O-numbers are rows of the
+[owner's decisions](../wip/2026-12-24-owner-decisions.md).
 
 The text is not one thing. Interface labels, catalogue entries, long articles,
 glossary definitions, captions, labels drawn over pictures and words composed
@@ -35,7 +37,8 @@ Arabic, its direction. It translates nothing, and it keeps the choice in
 
 1. No translated text states something its current English does not.
 2. A missing translation never leaves a hole or a broken page.
-3. Adding V1's thirteen languages needs content work and no rework of pages.
+3. Adding the thirteen languages after V1 needs content work and no rework
+   of pages.
 4. A reader can tell that a text was translated by a machine.
 
 ## Constraints
@@ -55,7 +58,7 @@ Arabic, its direction. It translates nothing, and it keeps the choice in
 |---|---|
 | Interface strings, including labels for data values (event kind, status, sub-kinds, figure names) | One message |
 | Curated entries: lede, overview, fact labels and fact text, captions, alt text | One field |
-| Feature articles, Science chapters, stories, tour captions | One block |
+| Feature articles, Science chapters, stories; tour captions once guided tours exist (D18) | One block |
 | Glossary | One term with its definition |
 | Words drawn over pictures and in diagrams (map labels, annotations) | One label, held as data and not baked into the image |
 
@@ -72,7 +75,7 @@ Which fields of an entry are text is stated once, in the kind's description
 (RFC-004), so a new field cannot be forgotten by the translation step.
 
 Geographic names and the common names of animals have established forms in
-many languages. Whether they are translated is open (question 1).
+many languages. Whether they are translated is open (question 1, O82).
 
 A sentence composed from data ("Marine heatwave" and a region's name) is
 composed from a translated pattern with the name inserted. Free text written
@@ -88,9 +91,25 @@ Whether the service accepts fixed terms in the form needed is not verified.
 
 ### 3. When it runs, and how a change invalidates
 
-Translation is a command run on the author's machine, and its output is
-committed. The build reads files and calls no service, so CI needs no access
-to it and every build of a commit is the same.
+Translation is a command run on the author's machine before the build, and
+its output is committed. The build reads files and calls no service, so CI
+needs no access to it.
+
+This is one case of TA §constraints/hermetic-build, stated too in
+[RFC-015](RFC-015-web-application.md) §8 and
+[RFC-007](RFC-007-provenance-manifests-and-credits.md) §5: **the build of a
+commit makes no network call and gives the same output each time.** What it
+needs from elsewhere is brought by a command run before it: translations by
+this one, pictures by a fetch command, and `datasets.json` by the
+extension's export command (TA §components/ocean-extension). That command
+reads the platform's `ocean` tables and is run before the build by whoever
+updates the credits, not by the build. Its output is committed (proposed,
+RFC-016), and the build reads the committed file.
+
+ADR-012 first said the thirteen are translated "at build time". Its wording
+is corrected in place to "before the build, by a command, its output
+committed" (D21), and it marks that timing as this RFC's proposal and not
+yet the owner's word.
 
 Each translated unit records the hash of its English source, the version of
 the term file, how it was made and with what, and whether it was reviewed
@@ -115,8 +134,8 @@ than one in English with a notice.
 
 ### 5. Where the language lives
 
-The address carries it: English stays at today's addresses, and each other
-language has a prefix, `/{locale}/...`. Each is a prerendered page with `lang`,
+Proposed (open: O81). The address carries it: English stays at today's
+addresses, and each other language has a prefix, `/{locale}/...`. Each is a prerendered page with `lang`,
 `dir` and links to its alternates. Choosing a language in the picker goes to
 the same page under the other prefix, and internal links keep the prefix. The
 site does not redirect on the browser's language; it may offer a link.
@@ -148,9 +167,10 @@ review (ADR-009) does not cover its translations.
 ### 8. Build time
 
 Prerendered pages multiply by fourteen, and the search index has one file per
-language (RFC-012). Step 4 of the spike measures 602 pages with copied text
-(RFC-017). The translation run itself is also measured: units, time, and the
-time of a run after a small English change.
+language (RFC-012). The spike does not build a page per locale (D1;
+RFC-017, step 4), so build time and output size are measured when the
+languages are added. The translation run itself is also measured: units,
+time, and the time of a run after a small English change.
 
 ## Alternatives considered
 
@@ -176,29 +196,29 @@ time of a run after a small English change.
 - A small edit to an article makes its thirteen translations show English
   until the next run.
 - Mixed-language catalogue pages will occur.
-- A committed output stretches "at build time" (ADR-012): the text is ready
-  before the build, not made by it.
+- The text is ready before the build, not made by it, so a change to the
+  English needs a translation run and a commit before its languages catch
+  up.
 
 ## Open questions
 
-1. Are geographic names and common names of animals translated?
+1. Are geographic names and common names of animals translated? (open: O82)
 2. Is a quotation shown with a marked translation beside the original?
 3. Who reviews each language, and may a language ship with no human reader?
-4. Does V1 show the picker while English is the only language?
+   (open: O82, for scientific text)
+4. Does V1 show the picker while English is the only language? (open: O80)
 5. Is the text of a correction translated, and if so where does it live, given
    that no translated prose enters the database?
-6. What "stable" means, the gate for the thirteen (ADR-012).
+6. What "stable" means, the gate for the thirteen, and whether they get
+   their own addresses (open: O81).
 
 ## Closing evidence
 
-From the spike: build time, memory and output size for the pages copied per
-language.
-
-From the part that adds the languages: one article, ten entries and the
-glossary translated into Serbian, Arabic and Japanese with the term files; a
-list of the check failures; a changed English number that turns its unit back
-to English; Arabic pages reviewed on a phone; the full build and translation
-times.
+After V1, from the work that adds the languages: one article, ten entries and
+the glossary translated into Serbian, Arabic and Japanese with the term
+files; a list of the check failures; a changed English number that turns its
+unit back to English; Arabic pages reviewed on a phone; the build time, memory
+and output size for the pages copied per language; and the translation times.
 
 ## How this closes
 
@@ -214,4 +234,8 @@ times.
 
 ## Changelog
 
+- v0.2 · 2026-12-24 · After V1 (D1, D20). Translation runs before the build
+  and ADR-012's wording is corrected to say so (D21); the hermetic
+  build and the one account of `datasets.json` are cited; open questions
+  carry O80 to O82; tour captions wait for tours (D18).
 - v0.1 · 2026-12-24 · First draft, in the definition pass.
