@@ -1,12 +1,45 @@
 {
  "okeanos-explorer": {
   "file": "okeanos-explorer.jpg",
-  "source_page_url": "https://commons.wikimedia.org/wiki/File:NOAAS_Okeanos_Explorer_(R_337)_departs_San_Juan_Puerto_Rico_9_April_2015.png",
-  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/57/NOAAS_Okeanos_Explorer_%28R_337%29_departs_San_Juan_Puerto_Rico_9_April_2015.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "title": "File:NOAA R337 Okeanos Explorer.jpg",
+  "author_or_credit": "unlisted NOAA employee",
   "licence": "Public domain",
-  "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-  "author_or_credit": "NOAA Office of Ocean Exploration and Research, Exploring Puerto Rico’s Seamounts, Trenches, and Troughs / https://oceanexplorer.noaa.gov/okeanos/explorations/ex1502/logs/apr10/media/ex.html",
-  "title": "File:NOAAS Okeanos Explorer (R 337) departs San Juan Puerto Rico 9 April 2015.png"
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:NOAA_R337_Okeanos_Explorer.jpg",
+  "score": 4.0,
+  "model_score": 4,
+  "subject": "A side profile of the NOAA ship Okeanos Explorer floating on calm blue water.",
+  "focal": [
+   0.5,
+   0.5
+  ],
+  "picked": "hero",
+  "why": "The whole ship close and sharp on open water with her name and number readable; replaces a picture where she sat small in the lower frame (3).",
+  "rejected": [
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:NOAAS_Okeanos_Explorer_(R_337)_departs_San_Juan_Puerto_Rico_9_April_2015.png",
+    "reason": "the earlier hero"
+   },
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:NOAA_R_337_Okeanos_Explorer_Baltimore_2014_01.JPG",
+    "score": 4.0,
+    "reason": "The ship is the clear subject, large and sharp, though the urban background is prominent."
+   },
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:NOAA_R_337_Okeanos_Explorer_Baltimore_2014_02.JPG",
+    "score": 4.0,
+    "reason": "The ship is the clear subject, large and sharp, though the dock and people in the foreground slightly distract from a pure sea shot."
+   },
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:Deep_Discoverer_on_NOAA_Ship_Okeanos_Explorer.jpg",
+    "score": 2.0,
+    "reason": "The ship is only partially visible as the focus is on the deck equipment and the crane, making the vessel secondary to the activity."
+   },
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:Puerto_Rico_%E2%80%94_San_Juan_%E2%80%94_Cafecultura.JPG",
+    "score": 1.0,
+    "reason": "The ship is completely absent from the image, which shows a building instead."
+   }
+  ]
  },
  "nautilus": {
   "file": "nautilus.jpg",
@@ -215,17 +248,67 @@
  },
  "lulu": {
   "file": "lulu.jpg",
-  "title": "File:Alvin (DSV-2) aboard support ship Lulu 1971.jpg",
-  "author_or_credit": "NOAA",
-  "licence": "Public domain",
-  "source_page_url": "https://commons.wikimedia.org/wiki/File:Alvin_(DSV-2)_aboard_support_ship_Lulu_1971.jpg"
+  "title": "RV Lulu, a drawing",
+  "author_or_credit": "Bathys illustration, drawn from descriptions and the 1971 photograph; not a photograph",
+  "licence": "CC BY 4.0",
+  "source_page_url": "",
+  "score": 3.0,
+  "model_score": null,
+  "picked": "hero",
+  "focal": [
+   0.5,
+   0.5
+  ],
+  "why": "No openly licensed photograph shows the ship as its subject: 14 candidates scored 2 or less. A drawing is held at 3 by rule.",
+  "rejected": [
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:Alvin_(DSV-2)_aboard_support_ship_Lulu_1971.jpg",
+    "score": 2.0,
+    "reason": "The ship is the background; the submersible and the people on deck are the subject. Kept in the gallery."
+   }
+  ]
  },
  "knorr": {
   "file": "knorr.jpg",
-  "title": "File:RV Knorr-port side (2012 Woods Hole).jpg",
-  "author_or_credit": "Masur",
-  "licence": "CC0",
-  "source_page_url": "https://commons.wikimedia.org/wiki/File:RV_Knorr-port_side_(2012_Woods_Hole).jpg"
+  "title": "File:RV «Knorr» outside Greenland 2011.jpg",
+  "author_or_credit": "Sindre Skrede",
+  "licence": "CC BY-SA 3.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:RV_%C2%ABKnorr%C2%BB_outside_Greenland_2011.jpg",
+  "score": 5.0,
+  "model_score": 5,
+  "subject": "The research ship RV Knorr sailing on the ocean under a cloudy blue sky.",
+  "focal": [
+   0.5,
+   0.6
+  ],
+  "picked": "hero",
+  "why": "At sea off Greenland, the whole ship in profile under a striking sky; replaces a small file of her at a quay (3). The size limit was first applied to the preview by mistake; the original is 5093 px wide.",
+  "rejected": [
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:RV_Knorr-port_side_(2012_Woods_Hole).jpg",
+    "reason": "the earlier hero"
+   },
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:130712-N-PO203-042_(9292106425).jpg",
+    "score": 4.0,
+    "reason": "The ship is the clear subject, sharp and well-lit, though the setting is a standard dockside view."
+   },
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:130712-N-PO203-134_(9292103817).jpg",
+    "score": 4.0,
+    "reason": "The ship is the clear subject, large and sharp in the frame, though the high angle and docked setting make it a standard record shot."
+   },
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:Knorr_(11125209526).jpg",
+    "score": 4.0,
+    "reason": "The ship is the clear subject, sharp and well-lit, though the presence of the building on the left slightly limits the composition."
+   },
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:RV_Knorr.jpg",
+    "score": 4.0,
+    "reason": "The ship is the clear subject, sharp and well-lit, though the setting is a standard dockside view."
+   }
+  ]
  },
  "le-suroit": {
   "file": "le-suroit.jpg",
@@ -358,5 +441,17 @@
   "author_or_credit": "Bathys illustration, drawn from published descriptions; not a photograph",
   "licence": "CC BY 4.0",
   "source_page_url": ""
+ },
+ "lulu-1971": {
+  "file": "lulu-1971.jpg",
+  "title": "File:Alvin (DSV-2) aboard support ship Lulu 1971.jpg",
+  "author_or_credit": "NOAA",
+  "licence": "Public domain",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Alvin_(DSV-2)_aboard_support_ship_Lulu_1971.jpg",
+  "caption": "Alvin on Lulu's deck, 1971",
+  "score": 2.0,
+  "model_score": 2,
+  "picked": "gallery",
+  "why": "Shows the deck and Alvin in its cradle; the ship herself is not the subject, so it is not the hero."
  }
 }

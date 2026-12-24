@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T17:46:49+00:00",
+ "generated_at": "2026-12-24T18:03:17+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -8,11 +8,11 @@
    "path": "img/assets/okeanos-explorer.jpg",
    "source": "commons",
    "source_type": "commons",
-   "title": "File:NOAAS Okeanos Explorer (R 337) departs San Juan Puerto Rico 9 April 2015.png",
-   "author": "NOAA Office of Ocean Exploration and Research, Exploring Puerto Rico’s Seamounts, Trenches, and Troughs / https://oceanexplorer.noaa.gov/okeanos/explorations/ex1502/logs/apr10/media/ex.html",
-   "source_url": "https://commons.wikimedia.org/wiki/File:NOAAS_Okeanos_Explorer_(R_337)_departs_San_Juan_Puerto_Rico_9_April_2015.png",
+   "title": "File:NOAA R337 Okeanos Explorer.jpg",
+   "author": "unlisted NOAA employee",
+   "source_url": "https://commons.wikimedia.org/wiki/File:NOAA_R337_Okeanos_Explorer.jpg",
    "licence": "Public domain",
-   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "licence_url": "",
    "modifications": [
     "downloaded at 1280 px wide",
     "cropped to 16:10 by the page"
@@ -344,10 +344,10 @@
    "path": "img/assets/lulu.jpg",
    "source": "commons",
    "source_type": "commons",
-   "title": "File:Alvin (DSV-2) aboard support ship Lulu 1971.jpg",
-   "author": "NOAA",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Alvin_(DSV-2)_aboard_support_ship_Lulu_1971.jpg",
-   "licence": "Public domain",
+   "title": "RV Lulu, a drawing",
+   "author": "Bathys illustration, drawn from descriptions and the 1971 photograph; not a photograph",
+   "source_url": "",
+   "licence": "CC BY 4.0",
    "licence_url": "",
    "modifications": [
     "downloaded at 1280 px wide",
@@ -365,10 +365,10 @@
    "path": "img/assets/knorr.jpg",
    "source": "commons",
    "source_type": "commons",
-   "title": "File:RV Knorr-port side (2012 Woods Hole).jpg",
-   "author": "Masur",
-   "source_url": "https://commons.wikimedia.org/wiki/File:RV_Knorr-port_side_(2012_Woods_Hole).jpg",
-   "licence": "CC0",
+   "title": "File:RV «Knorr» outside Greenland 2011.jpg",
+   "author": "Sindre Skrede",
+   "source_url": "https://commons.wikimedia.org/wiki/File:RV_%C2%ABKnorr%C2%BB_outside_Greenland_2011.jpg",
+   "licence": "CC BY-SA 3.0",
    "licence_url": "",
    "modifications": [
     "downloaded at 1280 px wide",
@@ -600,6 +600,27 @@
    "author": "Bathys illustration, drawn from published descriptions; not a photograph",
    "source_url": "",
    "licence": "CC BY 4.0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-lulu-1971",
+   "path": "img/assets/lulu-1971.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Alvin (DSV-2) aboard support ship Lulu 1971.jpg",
+   "author": "NOAA",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Alvin_(DSV-2)_aboard_support_ship_Lulu_1971.jpg",
+   "licence": "Public domain",
    "licence_url": "",
    "modifications": [
     "downloaded at 1280 px wide",

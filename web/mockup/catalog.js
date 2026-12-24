@@ -20,10 +20,12 @@ let credits = {};
 // An entry with no openly licensed photo shows a drawing of its kind, never of the thing itself.
 const STAND = { ship: "ship", hov: "hov", rov: "rov", auv: "auv", habitat: "habitat", tow: "tow", exp: "exp", cruise: "exp", prog: "prog" };
 const icon = (k) => `<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${KIND_ICON[k] || ""}</svg>`;
+// The focal point recorded with a picture keeps its subject in view when the frame crops it.
+const focal = (c) => Array.isArray(c.focal) && c.focal[0] != null ? ` style="object-position:${Math.round(c.focal[0] * 100)}% ${Math.round(c.focal[1] * 100)}%"` : "";
 const pic = (a, cls) => {
   const c = credits[a.pic || a.id];
   return c && c.file
-    ? `<img class="${cls}" src="img/assets/${esc(c.file)}" alt="${esc(a.name)}" loading="lazy">`
+    ? `<img class="${cls}" src="img/assets/${esc(c.file)}" alt="${esc(a.name)}" loading="lazy"${focal(c)}>`
     : `<img class="${cls} cat-stand" src="img/graphics/kind-${STAND[a.kind] || "org"}.jpg" alt="A drawing of a typical ${esc((K[a.kind] || {}).one || "entry").toLowerCase()}; no photo of ${esc(a.name)} yet" loading="lazy">`;
 };
 const orgChip = (a) => `<span class="cat-org" style="--org:${O[a.org].color}">${esc(O[a.org].short || O[a.org].name)}</span>`;
@@ -111,8 +113,10 @@ function open(id, push = true) {
   const fleet = (C.self ? ASSETS.filter((x) => x.org === a.id) : (a.assets || []).map((i) => ASSETS.find((x) => x.id === i)).filter(Boolean));
   // Pictures: this entry's photo, then the photos of what it is linked to, each with its credit; a click opens it large.
   const shot = (x, note) => { const cr = credits[x.pic || x.id]; return cr && cr.file ? [{ src: "img/assets/" + cr.file, alt: x.name, title: note ? `${x.name} (${note})` : x.name, author: cr.author_or_credit, licence: cr.licence, source_url: cr.source_page_url }] : []; };
-  const pix = [...shot(a), ...(host ? shot(host, "its support ship") : []), ...carried.flatMap((x) => shot(x, "carried aboard")), ...fleet.filter((x) => (x.pic || x.id) !== (a.pic || a.id)).flatMap((x) => shot(x))]
-    .filter((v, k, all) => all.findIndex((w) => w.src === v.src) === k)
+  // The entry's own further pictures (its `gallery` names credit records), then what it is linked to. Five items at most, a video included.
+  const own = (a.gallery || []).map((k) => credits[k]).filter((cr) => cr && cr.file).map((cr) => ({ src: "img/assets/" + cr.file, alt: cr.caption || a.name, title: cr.caption || a.name, author: cr.author_or_credit, licence: cr.licence, source_url: cr.source_page_url }));
+  const pix = [...shot(a), ...own, ...(host ? shot(host, "its support ship") : []), ...carried.flatMap((x) => shot(x, "carried aboard")), ...fleet.filter((x) => (x.pic || x.id) !== (a.pic || a.id)).flatMap((x) => shot(x))]
+    .filter((v, k, all) => all.findIndex((w) => w.src === v.src) === k).slice(0, (a.videos || []).length ? 4 : 5)
     .concat((a.videos || []).map((v) => ({ video: true, embed: v.embed || "", src: v.poster ? "img/assets/" + v.poster : (credits[a.pic || a.id] || {}).file ? "img/assets/" + credits[a.pic || a.id].file : "", alt: v.title, title: v.title, author: v.credit, licence: v.licence, source_url: v.source, sample: !!v.sample })));
   const fl = fleet.map((x) => { const cr = credits[x.id]; return `<a class="cp-asset" href="vessels.html?id=${x.id}">${cr && cr.file ? `<img src="img/assets/${esc(cr.file)}" alt="" loading="lazy">` : `<span class="cp-asset-art">${icon(x.kind)}</span>`}<b>${esc(x.name)}</b><span>${esc(x.type)}</span></a>`; }).join("") + (a.assetsNote ? `<p class="stamp">${esc(a.assetsNote)}</p>` : "");
   p.innerHTML = `<div class="cp-head" style="--org:${O[a.org].color}">

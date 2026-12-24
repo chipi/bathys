@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T17:46:49+00:00",
+ "generated_at": "2026-12-24T18:03:17+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -588,6 +588,18 @@
    "item": "Story drawing: draw-vanguard",
    "what": "A drawing for a mission's story",
    "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1600 px wide. Check (the visual descriptions in the habitats research note): Redrawn after review. A tall foundation, the capsule in a strut frame with its port on the flank, a closed wet porch at one end entered from below by a ladder, gas bottles, an umbilical to a platform buoy. Still loose: the frame is a plain lattice, not the real diagonal pattern, and the diver stations on the deck are not shown. Drawn from descriptions of DEEP's photographs, which are not reproduced. Brief: House blueprint style sentence, then the scene as described in the habitats research note (Conshelf Two village; Vanguard habitat without lettering).",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Story drawing: draw-lulu",
+   "what": "A drawing for a mission's story",
+   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1600 px wide. Check (Alvin (DSV-2) aboard support ship Lulu 1971, NOAA, and WHOI's description of Lulu): Two pontoons, a deck on arches and Alvin in the well match the descriptions. The wheelhouse, crane and proportions are plausible, not verified against a photograph of the whole ship. Brief: House blueprint style sentence, then: a 1960s research catamaran about 32 m long on two cylindrical steel pontoons joined by a deck on arches, a small wheelhouse aft on one side, a small crane, and a small white submersible on a cradle in the open well between the pontoons; no name, no text.",
    "used_on": [
     {
      "page": "migration.html",

@@ -32,7 +32,10 @@ Rights come first and are a separate question: a picture that fails the licence 
 Ask the owner whether they have photographs of the subject. Then search: the operator's own media pages, public
 agencies, Wikimedia Commons. Keep every candidate whose licence is read and allows our use, with its author,
 licence and page address. Download each into a folder outside the repository. A candidate under 600 pixels on its
-short side stays out.
+short side stays out; the size is the original's, not the preview's.
+
+A source's search is often refused when it is busy. The categories of a picture already in use are a steadier
+way in: list the files of each category the current picture belongs to.
 
 ### 2. Score each candidate
 
@@ -123,7 +126,9 @@ is noted for the owner's photographs, not filled with weak pictures.
 
 ### 5. When nothing reaches the bar
 
-Use our own drawing of the thing, made by the [house graphics](house-graphics.md) recipe and checked against
+A photograph at 3 that shows the real thing (in a museum, in a hall) stays as the hero, and the entry is listed
+for the owner's photographs. At 2 or below, where the thing is not the subject of any picture found, use our own
+drawing of the thing, made by the [house graphics](house-graphics.md) recipe and checked against
 references, or the stand-in drawing of its kind. A weak photograph is not better than a good drawing. The entry
 keeps a note of what was looked for, so the search is not repeated blind.
 
@@ -148,6 +153,8 @@ The focal point sets the crop: the page positions the picture so that point stay
 
 ## Troubleshooting
 
+- **A strong picture comes back at 3 with "under 600 px".** The size limit was applied to a small preview.
+  Score with the original's width and height.
 - **The model marks everything 4 or 5.** Read its factual answers; the limits exist for this. If a class of
   weak picture still passes, add an example to the scale or a limit in `scripts/score_images.py`, re-score the
   example pictures in the table above, and say so in the commit.
