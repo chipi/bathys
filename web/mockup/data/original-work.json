@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T15:57:13+00:00",
+ "generated_at": "2026-12-24T16:07:39+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -431,7 +431,7 @@
    "section": "Generated illustrations",
    "item": "Story drawing: vents",
    "what": "A drawing for a mission's story",
-   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1600 px wide. Check (the vessel descriptions in the expedition research note): Not yet checked against the descriptions or reference photographs. Brief: Blueprint style sentence of the house-graphics recipe, then: Alvin, 1977, over a hydrothermal vent with clams, mussels and tube worms. The full brief is in the session record of 2026-12-24.",
+   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1600 px wide. Check (the vessel descriptions in the expedition research note): Redrawn after review. Alvin from outside, closed hull, a sail, one arm and a basket; warm water as shimmer from cracks in pillow lava, no chimney; many large clams, a few small red-tipped tube worms, crabs: matches the 1977 descriptions. Alvin's exact 1977 fittings are not verified. Brief: Blueprint style sentence of the house-graphics recipe, then: Alvin, 1977, over a hydrothermal vent with clams, mussels and tube worms. The full brief is in the session record of 2026-12-24.",
    "used_on": [
     {
      "page": "migration.html",
@@ -443,7 +443,7 @@
    "section": "Generated illustrations",
    "item": "Story drawing: titanic",
    "what": "A drawing for a mission's story",
-   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1600 px wide. Check (the vessel descriptions in the expedition research note): Not yet checked against the descriptions or reference photographs. Brief: Blueprint style sentence of the house-graphics recipe, then: a research ship towing an open-frame camera sled on a cable above a ship's boiler on the seabed. The full brief is in the session record of 2026-12-24.",
+   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1600 px wide. Check (the vessel descriptions in the expedition research note): An independent review judged it usable as a schematic. The sled is drawn too close to the bottom (Argo flew 15 to 30 m up) and its frame and tow point are not Argo's; the ship is generic, not Knorr as she looked in 1985. The caption says it is a schematic. Brief: Blueprint style sentence of the house-graphics recipe, then: a research ship towing an open-frame camera sled on a cable above a ship's boiler on the seabed. The full brief is in the session record of 2026-12-24.",
    "used_on": [
     {
      "page": "migration.html",
@@ -455,7 +455,7 @@
    "section": "Generated illustrations",
    "item": "Story drawing: ex2605",
    "what": "A drawing for a mission's story",
-   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1600 px wide. Check (the vessel descriptions in the expedition research note): Not yet checked against the descriptions or reference photographs. Brief: Blueprint style sentence of the house-graphics recipe, then: the robot Deep Discoverer picking up a shark tooth among nodules, the camera sled Seirios above. The full brief is in the session record of 2026-12-24.",
+   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1600 px wide. Check (the vessel descriptions in the expedition research note): Redrawn after review. A white foam block over an open frame with two arms; an open tubular camera sled above on its cable; a seabed densely covered with nodules and one small dark tooth: matches the descriptions. Brief: Blueprint style sentence of the house-graphics recipe, then: the robot Deep Discoverer picking up a shark tooth among nodules, the camera sled Seirios above. The full brief is in the session record of 2026-12-24.",
    "used_on": [
     {
      "page": "migration.html",

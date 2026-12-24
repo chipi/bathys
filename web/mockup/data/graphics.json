@@ -544,7 +544,7 @@
   "style": "blueprint",
   "tool": "image model",
   "model": "nano_banana_3",
-  "job_id": "b313dcac-5bcd-4f37-8dfc-343318d26f80",
+  "job_id": "747bccb9-1aa8-4338-b18c-6263197f426e",
   "date": "2026-12-24",
   "prompt": "Blueprint style sentence of the house-graphics recipe, then: Alvin, 1977, over a hydrothermal vent with clams, mussels and tube worms. The full brief is in the session record of 2026-12-24.",
   "modifications": [
@@ -555,8 +555,8 @@
    "url": "",
    "licence": ""
   },
-  "check": "Not yet checked against the descriptions or reference photographs.",
-  "checked_by": "nobody yet; an independent review is requested"
+  "check": "Redrawn after review. Alvin from outside, closed hull, a sail, one arm and a basket; warm water as shimmer from cracks in pillow lava, no chimney; many large clams, a few small red-tipped tube worms, crabs: matches the 1977 descriptions. Alvin's exact 1977 fittings are not verified.",
+  "checked_by": "Claude, by eye against the written descriptions after an independent review; not against reference photographs; the owner's review is pending"
  },
  "story-titanic": {
   "file": "img/graphics/story-titanic.jpg",
@@ -575,8 +575,8 @@
    "url": "",
    "licence": ""
   },
-  "check": "Not yet checked against the descriptions or reference photographs.",
-  "checked_by": "nobody yet; an independent review is requested"
+  "check": "An independent review judged it usable as a schematic. The sled is drawn too close to the bottom (Argo flew 15 to 30 m up) and its frame and tow point are not Argo's; the ship is generic, not Knorr as she looked in 1985. The caption says it is a schematic.",
+  "checked_by": "Claude, by eye against the written descriptions after an independent review; not against reference photographs; the owner's review is pending"
  },
  "story-ex2605": {
   "file": "img/graphics/story-ex2605.jpg",
@@ -584,7 +584,7 @@
   "style": "blueprint",
   "tool": "image model",
   "model": "nano_banana_3",
-  "job_id": "f0e6d6e4-45e6-462a-8a79-5a044a497eb4",
+  "job_id": "8f70bae5-5703-4de8-a16e-5712866e2e57",
   "date": "2026-12-24",
   "prompt": "Blueprint style sentence of the house-graphics recipe, then: the robot Deep Discoverer picking up a shark tooth among nodules, the camera sled Seirios above. The full brief is in the session record of 2026-12-24.",
   "modifications": [
@@ -595,7 +595,7 @@
    "url": "",
    "licence": ""
   },
-  "check": "Not yet checked against the descriptions or reference photographs.",
-  "checked_by": "nobody yet; an independent review is requested"
+  "check": "Redrawn after review. A white foam block over an open frame with two arms; an open tubular camera sled above on its cable; a seabed densely covered with nodules and one small dark tooth: matches the descriptions.",
+  "checked_by": "Claude, by eye against the written descriptions after an independent review; not against reference photographs; the owner's review is pending"
  }
 }
