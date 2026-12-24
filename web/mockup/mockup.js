@@ -125,7 +125,7 @@ function siteFooter() {
     <p class="footer-line">Bathys follows the ocean from the surface to the seabed, with the source of every number.</p>
     <p class="footer-small">Text and illustrations CC BY 4.0 · code MIT · provider data stays with its providers: <a href="${withFlavor("sources.html")}">sources and credits</a> · <a href="${withFlavor("sources.html")}#report">Spot an error?</a></p>
     <p class="footer-small footer-prov"><a href="${withFlavor("credits.html")}">Credits</a> · <a href="${withFlavor("colophon.html")}">Colophon</a> · <a href="${withFlavor("library.html")}">Library</a></p>
-    <p class="footer-small">Mockup. Figures marked <span class="sample">sample</span> are placeholders, not measurements; the globe is our render of open data; other illustrations are generated stand-ins.</p>`;
+    <p class="footer-small">Mockup. Figures marked <span class="sample">sample</span> are placeholders, not measurements; the globe is our render of open data; other illustrations are stand-ins.</p>`;
   return f;
 }
 

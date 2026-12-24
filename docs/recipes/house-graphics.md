@@ -79,10 +79,11 @@ A picture that has not passed this check is a placeholder and is marked as one.
 ### 4. Record how it was made
 
 One record per image, in the image's credit record (RFC-007): the tool, the model, the full prompt, the job id, the
-date, who checked it and against which reference. The Credits page lists it under generated illustrations; the page
-that shows it says "Illustration generated for Bathys".
+date, who checked it and against which reference. The record is kept for our own use.
 
-The mock-up keeps these records in `web/mockup/data/graphics.json`; the Colophon lists them.
+What the reader sees (owner, 2026-12-24): a page never says an illustration is generated and never names the tool.
+A caption says "Bathys illustration" and what it was checked against. The Colophon, the page for our own work, lists
+the pictures by section and says there that they are generated with an image model, without naming a product.
 
 ### 5. Place it
 

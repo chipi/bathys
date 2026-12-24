@@ -115,7 +115,7 @@
         <path class="sc-r" d="M0 ${ry} L${aw} ${ry}"/>${ticks.map((t) => `<path class="sc-r" d="M${t * px} ${ry} L${t * px} ${ry + 5}"/>`).join("")}
         <text class="sc-l" x="0" y="${ry + 20}">0</text><text class="sc-l" x="${Math.max(aw, 60)}" y="${ry + 20}" text-anchor="end">${fmt(len)}${v ? " *" : ""}</text>
         <image href="${dv.file}" x="0" y="${dy}" width="${dw}" height="${dh}"/><text class="sc-l" x="0" y="${dy + dh + 18}">A diver, 1.8 m tall</text></svg>
-      <figcaption>${esc(name)}, ${fmt(len)}.${v ? " * As commonly published, to verify." : ""}<span class="stamp">Illustrations generated for Bathys (Higgsfield) · <a href="colophon.html">how they were made</a></span></figcaption></figure>`;
+      <figcaption>${esc(name)}, ${fmt(len)}.${v ? " * As commonly published, to verify." : ""}<span class="stamp">Bathys illustration · <a href="colophon.html">how they were made</a></span></figcaption></figure>`;
   }
 
   // A photo with labels and leader lines laid over it, in the photo's own coordinates (percent of width and height).
@@ -249,7 +249,7 @@
     if (t === "plate") return "";   // the plate opens the margin
     if (t === "plate!") { const g = GR && GR["plate-" + SIZES[id]]; if (!g) return "";
       return `<figure class="ft-fig ft-margin ft-plate"><img src="${g.file}" alt="Illustration of a ${esc(g.name.toLowerCase())} seen from the side" loading="lazy" style="aspect-ratio:${g.aspect}">
-        <figcaption><span class="pl-name">${esc(g.name)}</span><i>${esc(g.sci)}</i><span class="pl-look">${esc(g.look)}</span><span class="stamp">Illustration generated for Bathys (Higgsfield), checked against ${esc(g.reference.file.replace(/\.[a-z]+$/i, ""))} · <a href="colophon.html">how it was made</a></span></figcaption></figure>`; }
+        <figcaption><span class="pl-name">${esc(g.name)}</span><i>${esc(g.sci)}</i><span class="pl-look">${esc(g.look)}</span><span class="stamp">Bathys illustration, checked against ${esc(g.reference.file.replace(/\.[a-z]+$/i, ""))} · <a href="colophon.html">how it was made</a></span></figcaption></figure>`; }
     if (t === "afig") return afig(a, b, c);
     if (t === "p") { const first = !seenP; seenP = true; return `<p${first ? ' class="ft-first"' : ""}>${esc(a)}</p>`; }
     if (t === "h") return `<h2><span class="ft-label">${esc(P.name)}</span>${esc(a)}</h2>`;
@@ -258,7 +258,7 @@
     if (t === "map") return "";   // the map opens the article, above the text
     if (t === "sketch" && GR && GR["sketch-" + id]) { const g = GR["sketch-" + id];
       return `<figure class="ft-fig ft-wide ft-gsketch"><div class="gs"><img src="${g.file}" alt="${esc(g.labels.map((l) => l[2] + ": " + l[3]).join(". "))}" loading="lazy" style="aspect-ratio:${g.aspect}">${g.labels.map(([, , t1, t2]) => `<div class="gs-l"${g.labels.length === 1 ? ' style="grid-column:1 / -1"' : ""}><b>${esc(t1)}</b>${esc(t2)}</div>`).join("")}</div>
-        <figcaption>${esc(g.note)}<span class="stamp">Illustration generated for Bathys (Higgsfield), checked against ${esc(g.reference.file.replace(/\.[a-z]+$/i, ""))} · <a href="colophon.html">how it was made</a></span></figcaption></figure>`; }
+        <figcaption>${esc(g.note)}<span class="stamp">Bathys illustration, checked against ${esc(g.reference.file.replace(/\.[a-z]+$/i, ""))} · <a href="colophon.html">how it was made</a></span></figcaption></figure>`; }
     if (t === "sketch") return SK[id] ? `<figure class="ft-fig ft-wide ft-sketch">${SK[id]()}</figure>` : "";
     if (t === "chart") return CH[id] ? `<figure class="ft-fig ft-chart">${CH[id]()}</figure>` : "";
     if (t === "season") return season();

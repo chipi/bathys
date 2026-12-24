@@ -92,14 +92,14 @@ in the mono family, upper case, letter-spaced 0.1em to 0.22em; map place names i
 | Margin column, in order | The plate with its label; six facts in two columns; the link to the globe; the map with its key; the scale figure. Nothing else. |
 | Text column | One intro line in mono capitals, "Bathys Atlas · subject", never wrapping. Body in Source Serif 4 at 1.3rem. The first paragraph opens on a raised italic initial in `--hl`. |
 | Figures in the text column | Each takes the full column width: a diagram, a photo, an annotated photo, a chart, a pull quote. No two sit next to each other; at least three paragraphs separate them. |
-| Plate | One ink and wash illustration of the subject on the paper, with no ground of its own. Under it, centred: the common name in mono capitals, the scientific name in display italic, one line on what to look for, and a stamp saying it is generated and what it was checked against. |
+| Plate | One ink and wash illustration of the subject on the paper, with no ground of its own. Under it, centred: the common name in mono capitals, the scientific name in display italic, one line on what to look for, and a stamp reading "Bathys illustration" with what it was checked against. That it is generated is said on the Colophon, not here. |
 | Map | The route's bounding box with margin, between 0.8 and 1.25 wide to high, north up, at the margin's width. |
 | On the map | The route coloured by phase, direction marks, place dots and names, letter-spaced sea and land names, numbered yellow markers. No months, no boxes, no legend, no locator. |
 | Under the map | The locator (84px) beside the legend; then the calendar, the chosen month's line, the numbered notes and the caption, each at the margin's width. |
 | Locator | A pale two-tone globe (blue water, cream land) with a soft shadow, a red box on the mapped area and the word DETAIL. |
 | Calendar | Twelve month columns with hairlines. One row per phase: a coloured band over its months, a pointed end when the phase is travel, no text in the band (the legend names it). A vertical marker on the chosen month. |
 | To scale | The subject's flat silhouette (slate `#2b3440`) and a diver 1.8m tall on one ruler, with the length at the ruler's end. No other animals. |
-| Diagram | A generated ink and wash picture with no text in it; the page sets a mono label and one italic line above each scene, and a caption under it says what is not to scale. |
+| Diagram | An ink and wash picture with no text in it; the page sets a mono label and one italic line above each scene, and a caption under it says what is not to scale. |
 | Annotated photo | Labels in mono capitals with one line of text, a thin white leader and a yellow dot on the subject. |
 | Below 1000px | One column: the margin's items in their order, then the text. |
 
