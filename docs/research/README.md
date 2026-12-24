@@ -26,6 +26,7 @@ these notes hold the evidence behind them. The decision record is
 | [2026-12-24-research-ships.md](2026-12-24-research-ships.md) | Okeanos Explorer, Nautilus, Falkor (too) and OceanXplorer: identity, systems, missions, data and image terms as read | Mockup Research ships page |
 | [2026-12-24-pacific-leatherback.md](2026-12-24-pacific-leatherback.md) | Western Pacific leatherbacks between Papua and California: tracks, months, places, photos, corrections | Mockup Atlas feature article |
 | [2026-12-24-noaa-ocean-exploration.md](2026-12-24-noaa-ocean-exploration.md) | NOAA Ocean Exploration's 15 photogrammetry wreck models (Cesium 3D Tiles), its open REST API and other resources, with licence notes | RFC-010 model tier, Missions, Science |
+| [2026-12-24-3d-models-of-places.md](2026-12-24-3d-models-of-places.md) | Survey-based 3D models of wrecks, reefs and vents that exist, with licence, format and position for each, and a shortlist of ten | RFC-010 model tier |
 
 Repo analyses were made by subagents reading code and docs; none of the
 repos was built or run. Their reports are kept as written, so they
