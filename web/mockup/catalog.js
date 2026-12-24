@@ -19,26 +19,30 @@ Object.assign(KIND_ICON, C.icons || {});
 let credits = {};
 // An entry with no openly licensed photo shows a drawing of its kind, never of the thing itself.
 const STAND = { ship: "ship", hov: "hov", rov: "rov", auv: "auv", habitat: "habitat", tow: "tow", exp: "exp", cruise: "exp", prog: "prog" };
+// Places and species have no operator: `org` is optional, and an item without one takes a neutral colour and no chip.
+const colorOf = (a) => (a.org ? O[a.org].color : "#9db3bf");
+const statusChip = (a) => (a.status ? `<span class="cat-status s-${a.status}">${STATUS[a.status]}</span>` : "");
 const icon = (k) => `<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${KIND_ICON[k] || ""}</svg>`;
 // The focal point recorded with a picture keeps its subject in view when the frame crops it.
 const focal = (c) => Array.isArray(c.focal) && c.focal[0] != null ? ` style="object-position:${Math.round(c.focal[0] * 100)}% ${Math.round(c.focal[1] * 100)}%"` : "";
 const pic = (a, cls) => {
   const c = credits[a.pic || a.id];
+  if (C.noStand && !(c && c.file)) return `<span class="cat-art ${cls}" style="--org:${colorOf(a)}" role="img" aria-label="No picture of ${esc(a.name)} yet">${icon(a.kind)}</span>`;
   return c && c.file
     ? `<img class="${cls}" src="img/assets/${esc(c.file)}" alt="${esc(a.name)}" loading="lazy"${focal(c)}>`
     : `<img class="${cls} cat-stand" src="img/graphics/kind-${STAND[a.kind] || "org"}.jpg" alt="A drawing of a typical ${esc((K[a.kind] || {}).one || "entry").toLowerCase()}; no photo of ${esc(a.name)} yet" loading="lazy">`;
 };
-const orgChip = (a) => `<span class="cat-org" style="--org:${O[a.org].color}">${esc(O[a.org].short || O[a.org].name)}</span>`;
+const orgChip = (a) => (a.org ? `<span class="cat-org" style="--org:${O[a.org].color}">${esc(O[a.org].short || O[a.org].name)}</span>` : "");
 const verify = (a) => (a.v ? "" : ' <span class="sample">to verify</span>');
 const depthTxt = (a) => (a.depth == null ? "—" : `${a.depth.toLocaleString("en-US")} m`);
 
 function card(a) {
   const fig = a.specs.slice(0, 2).map(([k, v]) => `<span><i>${esc(k)}</i>${esc(v)}</span>`).join("");
-  return `<button type="button" class="cat-card" data-id="${a.id}" data-kind="${a.kind}" style="--org:${O[a.org].color}">
+  return `<button type="button" class="cat-card" data-id="${a.id}" data-kind="${a.kind}" style="--org:${colorOf(a)}">
     ${pic(a, "cat-img")}
     <span class="cat-body">
-      <span class="cat-title"><b>${esc(a.name)}</b><em>${esc(a.years)}</em></span>
-      <span class="cat-chips">${orgChip(a)}<span class="cat-status s-${a.status}">${STATUS[a.status]}</span><span class="cat-kind">${esc(a.type)}</span></span>
+      <span class="cat-title"><b>${esc(a.name)}</b><em>${esc(a.years || "")}</em></span>
+      <span class="cat-chips">${orgChip(a)}${statusChip(a)}<span class="cat-kind">${esc(a.type)}</span></span>
       <span class="cat-figs">${a.depth != null ? `<span><i>Depth</i>${depthTxt(a)}</span>` : ""}${fig}</span>
       <span class="cat-curio">${esc(a.curio)}</span>
     </span>
@@ -54,7 +58,7 @@ function tiles() {
   box.innerHTML = all + Object.entries(K).filter(([k]) => A.some((a) => a.kind === k)).map(([k, v]) => {
     const items = A.filter((a) => a.kind === k);
     const lead = items.find((a) => credits[a.id] && credits[a.id].file) || items[0];
-    const dots = items.map((a) => `<i style="background:${O[a.org].color}"></i>`).join("");
+    const dots = items.map((a) => `<i style="background:${colorOf(a)}"></i>`).join("");
     return `<button type="button" class="cat-tile" data-k="${k}">${pic(lead, "ct-img")}<span class="ct-name">${esc(v.name)}</span><span class="ct-n">${items.length}<span class="ct-dots">${dots}</span></span></button>`;
   }).join("");
   box.querySelectorAll(".cat-tile").forEach((b) => b.addEventListener("click", () => {
@@ -71,6 +75,7 @@ function filter(k) {
 }
 
 function listView() {
+  if (!$(".cat-list tbody")) return;
   $(".cat-list tbody").innerHTML = A.map((a) => `<tr data-kind="${a.kind}"><td><a href="?id=${a.id}" data-open="${a.id}">${esc(a.name)}</a></td><td>${esc(a.type)}</td><td>${orgChip(a)}</td><td class="mono">${esc(a.years)}</td><td class="mono">${depthTxt(a)}</td><td><span class="cat-status s-${a.status}">${STATUS[a.status]}</span></td></tr>`).join("");
 }
 
@@ -78,7 +83,7 @@ function depthView() {
   if (!C.depth) { document.querySelector('[data-view="depth"]')?.remove(); document.querySelector(".cat-depth")?.remove(); document.querySelectorAll(".cat-list th, .cat-list td").forEach((x) => { if (x.cellIndex === 4) x.remove(); }); return; }
   const y = (d) => Math.sqrt(d / 11000) * 100;
   const ticks = [0, 200, 1000, 4000, 11000].map((d) => `<span class="dl-tick" style="--y:${y(d)}%">${d.toLocaleString("en-US")} m</span>`).join("");
-  const marks = A.filter((a) => a.depth != null).map((a) => `<button type="button" class="dl-mark" data-open="${a.id}" data-kind="${a.kind}" style="--y:${y(a.depth)}%;--org:${O[a.org].color}" title="${esc(a.name)}, ${depthTxt(a)} ${esc(a.depthNote || "")}"><i></i><span>${esc(a.name)}</span></button>`).join("");
+  const marks = A.filter((a) => a.depth != null).map((a) => `<button type="button" class="dl-mark" data-open="${a.id}" data-kind="${a.kind}" style="--y:${y(a.depth)}%;--org:${colorOf(a)}" title="${esc(a.name)}, ${depthTxt(a)} ${esc(a.depthNote || "")}"><i></i><span>${esc(a.name)}</span></button>`).join("");
   $(".cat-depth .dl-col").innerHTML = ticks + marks;
 }
 
@@ -119,14 +124,16 @@ function open(id, push = true) {
     .filter((v, k, all) => all.findIndex((w) => w.src === v.src) === k).slice(0, (a.videos || []).length ? 4 : 5)
     .concat((a.videos || []).map((v) => ({ video: true, embed: v.embed || "", src: v.poster ? "img/assets/" + v.poster : (credits[a.pic || a.id] || {}).file ? "img/assets/" + credits[a.pic || a.id].file : "", alt: v.title, title: v.title, author: v.credit, licence: v.licence, source_url: v.source, sample: !!v.sample })));
   const fl = fleet.map((x) => { const cr = credits[x.id]; return `<a class="cp-asset" href="vessels.html?id=${x.id}">${cr && cr.file ? `<img src="img/assets/${esc(cr.file)}" alt="" loading="lazy">` : `<span class="cp-asset-art">${icon(x.kind)}</span>`}<b>${esc(x.name)}</b><span>${esc(x.type)}</span></a>`; }).join("") + (a.assetsNote ? `<p class="stamp">${esc(a.assetsNote)}</p>` : "");
-  p.innerHTML = `<div class="cp-head" style="--org:${O[a.org].color}">
-      <span class="cat-chips">${C.self ? orgChip(a) : `<a class="cat-org cp-orglink" href="organizations.html?id=${a.org}" style="--org:${O[a.org].color}" title="${esc(O[a.org].name)}">${esc(O[a.org].short || O[a.org].name)}</a>`}<span class="cat-status s-${a.status}">${STATUS[a.status]}</span><span class="cat-kind">${esc(a.type)}</span></span>
+  const reads = (a.articles || []).map(([i, t]) => `<a class="cp-link" href="migration.html?id=${esc(i)}">Feature article: ${esc(t)} →</a>`).join("");
+  p.innerHTML = `<div class="cp-head" style="--org:${colorOf(a)}">
+      <span class="cat-chips">${C.self || !a.org ? orgChip(a) : `<a class="cat-org cp-orglink" href="organizations.html?id=${a.org}" style="--org:${O[a.org].color}" title="${esc(O[a.org].name)}">${esc(O[a.org].short || O[a.org].name)}</a>`}${statusChip(a)}<span class="cat-kind">${esc(a.type)}</span></span>
       <button type="button" class="cp-close" aria-label="Close">×</button>
       <h2>${esc(a.name)}</h2><p class="cp-curio">${esc(a.curio)}${verify(a)}${a.sample ? ' <span class="sample">sample</span>' : ""}</p>
     </div>
-    <figure class="cp-fig">${pic(a, "cp-img")}<figcaption class="stamp">${c.file ? `${esc(c.author_or_credit || "")} · ${esc(c.licence || "")}` : `Bathys illustration · a typical ${esc((K[a.kind] || {}).one || "entry").toLowerCase()}, not ${esc(a.name)} · no openly licensed photo yet`}</figcaption></figure>
+    <figure class="cp-fig">${pic(a, "cp-img")}<figcaption class="stamp">${c.file ? `${esc(c.author_or_credit || "")} · ${esc(c.licence || "")}` : C.noStand ? "No picture yet" : `Bathys illustration · a typical ${esc((K[a.kind] || {}).one || "entry").toLowerCase()}, not ${esc(a.name)} · no openly licensed photo yet`}</figcaption></figure>
     <div class="cp-tabs" role="tablist"><button role="tab" aria-selected="true" data-t="ov">Overview</button>${a.story ? '<button role="tab" aria-selected="false" data-t="story">Story</button>' : ""}${nMs ? `<button role="tab" aria-selected="false" data-t="ms">Missions <span class="cp-n">${nMs}</span></button>` : ""}<button role="tab" aria-selected="false" data-t="pics">Pictures${pix.length ? ` <span class="cp-n">${pix.length}</span>` : ""}</button><button role="tab" aria-selected="false" data-t="data">Data</button><button role="tab" aria-selected="false" data-t="src">Sources</button></div>
     <section data-tab="ov"><dl class="cp-specs">${tiles}</dl>${about}
+      ${reads ? `<h3>Read</h3><div class="cp-links">${reads}</div>` : ""}
       ${fl ? `<h3>${C.self ? "Runs" : "Assets"}</h3><div class="cp-fleet">${fl}</div>` : ""}
       ${host ? `<h3>Aboard</h3><div class="cp-fleet">${chip(host, a.aboardNote || "its support ship")}</div>` : ""}
       ${carried.length ? `<h3>Carries</h3><div class="cp-fleet">${carried.map((x) => chip(x)).join("")}</div>` : ""}
@@ -136,7 +143,7 @@ function open(id, push = true) {
     ${nMs ? `<section data-tab="ms" hidden><div class="cp-mlist">${ms}</div></section>` : ""}
     <section data-tab="pics" hidden>${pix.length ? `<div class="cp-gal">${pix.map((x, k) => `<button type="button" data-pix="${k}" class="${x.video ? "is-video" : ""}" aria-current="${k === 0}" aria-label="${x.video ? "Play" : "Show"} ${esc(x.title)}"><img src="${esc(x.src)}" alt="" loading="lazy">${x.video ? '<span class="cp-play" aria-hidden="true">▶</span>' : ""}</button>`).join("")}</div>` : `<p class="stamp cp-ref">No openly licensed picture yet.</p>`}</section>
     <section data-tab="data" hidden><table class="cp-table"><tbody>${std.concat(rest).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></section>
-    <section data-tab="src" hidden>${(a.links || []).length ? `<h3>Go to the original</h3><ul class="cp-out">${a.links.map(([l, u, k]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer external" hreflang="en">${esc(l)} ↗</a><span class="stamp">${esc(new URL(u).host)} · ${esc(k)} · en</span></li>`).join("")}</ul>` : ""}<p class="stamp cp-ref">${a.v ? "Facts read on the operator's own pages and the NERC platform register; see the research note on research ships." : "Facts as commonly published; each still to check against the operator's page."}</p><p class="stamp cp-ref"><a href="library.html">Every link we point to</a> · <a href="credits.html">Credits</a> · <a href="sources.html">Spot an error?</a></p></section>`;
+    <section data-tab="src" hidden>${(a.links || []).length ? `<h3>Go to the original</h3><ul class="cp-out">${a.links.map(([l, u, k]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer external" hreflang="en">${esc(l)} ↗</a><span class="stamp">${esc(new URL(u).host)} · ${esc(k)} · en</span></li>`).join("")}</ul>` : ""}<p class="stamp cp-ref">${a.v ? C.sourceNote || "Facts read on the operator's own pages and the NERC platform register; see the research note on research ships." : C.unverifiedNote || "Facts as commonly published; each still to check against the operator's page."}</p><p class="stamp cp-ref"><a href="library.html">Every link we point to</a> · <a href="credits.html">Credits</a> · <a href="sources.html">Spot an error?</a></p></section>`;
   p.hidden = false; $(".cat-scrim").hidden = false; document.body.classList.add("cat-open");
   // The hero is the gallery's current picture: a thumbnail in the Pictures tab puts its picture there, with its
   // credit; a click on the hero opens it large.
@@ -185,6 +192,7 @@ function close() {
 
 async function init() {
   try { credits = await (await fetch("img/assets/credits.json")).json(); } catch { credits = {}; }
+  Object.assign(credits, C.credits || {});
   $(".cat-grid").innerHTML = A.map(card).join("");
   tiles(); listView(); depthView(); filter("all");
   document.addEventListener("click", (e) => {

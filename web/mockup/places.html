@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" data-f="lumen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bathys mockup: Places</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="flavors.css">
+<script type="module" src="mockup.js"></script>
+</head>
+<body class="p-vessels p-places">
+<div data-site-header></div>
+<main class="vessels cat" data-reg="1">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="atlas.html">Atlas</a> / <span aria-current="page">Places</span></nav>
+  <header class="cat-head">
+    <h1>Places</h1>
+    <p>Where things happen in the ocean: wrecks, reefs, vent fields, the routes animals travel, and the water itself. <span class="sample">sample list</span></p>
+  </header>
+
+  <nav class="cat-tiles" aria-label="Kind"></nav>
+
+  <div class="cat-bar">
+    <p class="cat-count"><b>0</b> <span>places</span></p>
+  </div>
+
+  <div class="cat-grid" data-pane="grid"></div>
+
+  <p class="stamp cat-src">Where the list comes from: the place records behind the Globe and the feature articles, and the places the Atlas index names.</p>
+</main>
+<div class="cat-scrim" hidden></div>
+<aside class="cat-panel" hidden aria-label="Place"></aside>
+<div data-site-footer></div>
+<script src="places-data.js"></script>
+<script src="articles-data.js"></script>
+<script src="atlas-places-data.js"></script>
+<script>window.CATALOG = { items: window.PLACE_ITEMS, kinds: window.PLACE_ITEM_KINDS, noun: "places", depth: false, noStand: true, credits: window.PLACE_CREDITS, icons: window.PLACE_ICONS, sourceNote: "Facts copied from the mockup's place record; its sources are the ones listed here.", unverifiedNote: "Not checked: a sample, or a place only named elsewhere in the mockup." };</script>
+<script src="gallery.js"></script>
+<script src="catalog.js"></script>
+</body>
+</html>

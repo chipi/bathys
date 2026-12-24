@@ -1032,3 +1032,11 @@ html[data-f="lumen"] { background: #050b14; }
 }
 
 .s-unverified, .s-commissioning { color: #ffd166; }
+
+/* Places and Species catalogues: a plate is dark ink on cream paper and is shown whole. */
+.p-species img[src*="graphics/plate-"] { object-fit: contain; background: #f4efe4; }
+.cat-panel .cat-art.cp-img { border-radius: 12px; }
+/* Neither has a depth figure, so their two card figures share the whole width. */
+.p-places .cat-figs, .p-species .cat-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Their tiles hold words more often than numbers; on a phone three in a row need smaller type. */
+@media (max-width: 599px) { .p-places .cp-specs dd, .p-species .cp-specs dd { font-size: 0.8rem; } }
