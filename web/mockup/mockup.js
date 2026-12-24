@@ -210,7 +210,7 @@ const UNDER = { alt: "1,800 m", where: "below the surface", relief: 1, img: "img
 const TEMP = { relief: 5, img: "img/globe-temp.png", short: "Temperature slice at 454 m over the Azores",
   cap: "Temperature at 454 m, 20 Dec 2026, Azores box, 1/12° grid, relief ×5. Generated using E.U. Copernicus Marine Service Information.", legend: "0 °C → 30 °C" };
 // Switches whose data the page shows as pins, not as a drawn layer: they need no "not drawn" note.
-const PIN_LAYERS = ["Events", "Places", "Research vessels"];
+const PIN_LAYERS = ["Events", "Places", "Research vessels", "A wreck, a reef, sharks, a migration, a vent, the deepest place, two seas, the ocean now, an instrument, an organization"];
 
 function globeStates() {
   const stage = document.querySelector(".g-stage");

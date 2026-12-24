@@ -1,0 +1,88 @@
+{
+ "views": {
+  "atlantic": {
+   "name": "Atlantic",
+   "img": "img/uc/heroes-atlantic.png"
+  },
+  "americas": {
+   "name": "Americas and the Pacific",
+   "img": "img/uc/heroes-americas.png"
+  },
+  "indopacific": {
+   "name": "Indian Ocean and the western Pacific",
+   "img": "img/uc/heroes-indopacific.png"
+  }
+ },
+ "pos": {
+  "atlantic": {
+   "thistlegorm": [
+    91.4,
+    35.6
+   ],
+   "cocos": [
+    8.8,
+    59
+   ],
+   "darwinwolf": [
+    7.7,
+    60.3
+   ],
+   "lucky": [
+    52.4,
+    36.7
+   ],
+   "gibraltar": [
+    74,
+    36
+   ],
+   "heatwave": [
+    27.8,
+    41.6
+   ],
+   "argo": [
+    55.4,
+    36.9
+   ],
+   "whoi": [
+    24.4,
+    30
+   ]
+  },
+  "americas": {
+   "cocos": [
+    58.7,
+    57
+   ],
+   "darwinwolf": [
+    53.3,
+    61.3
+   ],
+   "lucky": [
+    85.5,
+    24.3
+   ],
+   "heatwave": [
+    78.3,
+    29.6
+   ],
+   "argo": [
+    86,
+    24.5
+   ],
+   "whoi": [
+    67.9,
+    20.9
+   ]
+  },
+  "indopacific": {
+   "ribbon": [
+    78.4,
+    69.8
+   ],
+   "challenger": [
+    77.3,
+    42.8
+   ]
+  }
+ }
+}

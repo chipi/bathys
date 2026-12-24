@@ -860,3 +860,34 @@ body.cat-open { overflow: hidden; }
 .cp-zoomable { cursor: zoom-in; }
 body.gal-open { overflow: hidden; }
 @media (max-width: 599px) { .gal-nav { display: none; } }
+
+/* Highlights on the Globe (RFC-010 §7). */
+.g-wrap.hl-on > .g-pin, .g-wrap.hl-on > .g-track { display: none; }
+.hl-layer { position: absolute; inset: 0; pointer-events: none; }
+.hl-layer[hidden] { display: none; }
+.hl-corr { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hl-corr path { fill: none; stroke: #c792ea; stroke-width: 0.5; stroke-dasharray: 1.2 0.9; vector-effect: non-scaling-stroke; stroke-width: 2.5px; }
+.hl-pin { position: absolute; left: var(--x); transform: translate(-50%, -50%); display: flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; pointer-events: auto; font: 600 0.78rem var(--text-font); }
+.hl-pin i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); border: 2px solid #050b14; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85); flex: 0 0 auto; }
+.hl-pin span { padding: 3px 7px; border-radius: 6px; background: rgba(5, 11, 20, 0.78); white-space: nowrap; }
+.hl-pin.hl-r { transform: translate(-7px, -50%); }
+.hl-pin.hl-l { transform: translate(calc(-100% + 7px), -50%); flex-direction: row-reverse; }
+.hl-pin[aria-pressed="true"] i { width: 18px; height: 18px; }
+.hl-pin[aria-pressed="true"] span { background: var(--c); color: #050b14; }
+.hl-sides { margin-left: 8px; }
+.hl-sides[hidden] { display: none; }
+.hl-card { position: absolute; z-index: 20; left: 16px; bottom: 120px; width: min(360px, calc(100% - 32px)); padding: 16px 18px; border: 1px solid var(--rule); border-radius: 14px; background: #071322; display: grid; gap: 8px; }
+.hl-card[hidden] { display: none; }
+.hl-card h3 { margin: 0; font-family: var(--display-font); font-weight: 400; font-size: 1.5rem; padding-right: 36px; }
+.hl-card ul { margin: 0; padding-left: 18px; display: grid; gap: 2px; }
+.hl-kind { margin: 0; display: flex; align-items: center; gap: 8px; font: 600 0.7rem var(--mono-font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--c); }
+.hl-kind i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.hl-x { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--rule); background: transparent; color: var(--ink); font-size: 1.2rem; cursor: pointer; }
+.hl-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.hl-now, .hl-deep-note { margin: 0; }
+@media (max-width: 699px) { .hl-pin span { display: none; } .hl-pin[aria-pressed="true"] span { display: inline; } .hl-card { left: 8px; right: 8px; width: auto; bottom: 80px; } }
+
+.hl-pin.hl-quiet span { display: none; }
+.hl-pin.hl-quiet:hover span, .hl-pin.hl-quiet:focus-visible span, .hl-pin.hl-quiet[aria-pressed="true"] span { display: inline; position: relative; z-index: 2; }
+@media (max-width: 699px) { .hl-sides { margin: 0; flex-wrap: wrap; max-width: 100%; } .hl-sides button { padding: 6px 10px; font-size: 0.8rem; } }
+@media (max-width: 699px) { .g-stage, .orbit-globe, .pl-orbit .method { overflow: hidden; } }

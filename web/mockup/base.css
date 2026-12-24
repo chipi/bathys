@@ -132,3 +132,5 @@ table.data td { padding: 11px 14px 11px 0; border-bottom: 1px solid var(--rule);
 .pre { opacity: 0; transform: translateY(14px); filter: blur(4px); transition: opacity 1.2s cubic-bezier(0, 0, 0.6, 1), transform 1.2s cubic-bezier(0, 0, 0.6, 1), filter 1.2s cubic-bezier(0, 0, 0.6, 1); }
 .pre.in { opacity: 1; transform: none; filter: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.mk-bar { max-width: 100%; box-sizing: border-box; }
+.mk-group { min-width: 0; max-width: 100%; }
