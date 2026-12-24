@@ -231,13 +231,14 @@
   };
   const CH = {
     "gray-whales": () => {
-      const rows = [["2016", 25000, 30000], ["2022/23", 13300, 16000], ["2024/25", 11700, 14200], ["2025/26", 15930, 20530]];
-      const X = (n) => 110 + n / 36000 * 560;
-      return `<svg class="sk" viewBox="0 0 800 260" role="img" aria-label="Chart: estimated eastern North Pacific gray whales. 2016: 25,000 to 30,000. 2022 to 2023: 13,300 to 16,000. 2024 to 2025: 11,700 to 14,200. 2025 to 2026: 15,930 to 20,530.">
-        <text class="lab" x="10" y="20">Estimated gray whales, eastern North Pacific (range)</text>
-        ${[0, 10000, 20000, 30000].map((n) => `<path class="ink thin" d="M${X(n)} 36 L${X(n)} 222" opacity="0.25"/><text class="lab" x="${X(n)}" y="242" text-anchor="middle">${n.toLocaleString("en")}</text>`).join("")}
-        ${rows.map(([y, a, b], k) => `<text x="130" y="${66 + k * 46}" text-anchor="end">${y}</text><rect x="${X(a)}" y="${50 + k * 46}" width="${X(b) - X(a)}" height="22" fill="${k === 3 ? "var(--sk-route)" : "var(--sk-cool)"}"/><text class="lab" x="${X(b) + 8}" y="${66 + k * 46}">${a.toLocaleString("en")}–${b.toLocaleString("en")}</text>`).join("")}
-        <text class="lab" x="790" y="258" text-anchor="end">NOAA Fisheries; Lang, Eguchi and Weller 2026</text></svg>`;
+      // NOAA's estimates, season by season (95% range). The seasons without a count are left out, not interpolated.
+      const rows = [["2015/16", 24890, 29760], ["2019/20", 18350, 21940], ["2021/22", 15850, 19180], ["2022/23", 13300, 16020], ["2023/24", 17770, 21510], ["2024/25", 11690, 14190], ["2025/26", 15930, 20530]];
+      const X = (n) => 110 + n / 36000 * 560, H = 50 + rows.length * 34 + 26;
+      return `<svg class="sk" viewBox="0 0 800 ${H + 40}" role="img" aria-label="Chart: estimated eastern North Pacific gray whales, 95 percent range, by season. ${rows.map(([y, lo, hi]) => `${y}: ${lo.toLocaleString("en")} to ${hi.toLocaleString("en")}`).join(". ")}.">
+        <text class="lab" x="10" y="20">Estimated gray whales, eastern North Pacific (95% range, seasons with a count)</text>
+        ${[0, 10000, 20000, 30000].map((n) => `<path class="ink thin" d="M${X(n)} 36 L${X(n)} ${H}" opacity="0.25"/><text class="lab" x="${X(n)}" y="${H + 18}" text-anchor="middle">${n.toLocaleString("en")}</text>`).join("")}
+        ${rows.map(([y, lo, hi], k) => `<text x="130" y="${64 + k * 34}" text-anchor="end">${y}</text><rect x="${X(lo)}" y="${50 + k * 34}" width="${X(hi) - X(lo)}" height="18" fill="${k === rows.length - 1 ? "var(--sk-route)" : "var(--sk-cool)"}"/><text class="lab" x="${X(hi) + 8}" y="${64 + k * 34}">${lo.toLocaleString("en")}–${hi.toLocaleString("en")}</text>`).join("")}
+        <text class="lab" x="790" y="${H + 36}" text-anchor="end">NOAA Fisheries abundance memos; seasons unevenly spaced</text></svg>`;
     },
   };
 
