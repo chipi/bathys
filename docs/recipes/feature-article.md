@@ -78,7 +78,8 @@ Ask the owner first: "Do you have good photos of this subject?" The owner's own 
 picture, and the article waits for the answer. Where the owner has none, fill with house graphics (the house graphics
 recipe), and only then with openly licensed photos.
 
-For a photo that is not the owner's, read the author and the licence from the source's own record, not from a search
+For a photo that is not the owner's, choose it by [Picking pictures](picking-pictures.md): several candidates, each
+scored from 1 to 5, the opening photo at 4 or 5. Read the author and the licence from the source's own record, not from a search
 result. Save one credit record per file: title, author, licence, source page. Then look at every photo. A caption
 baked into the image is cropped off, and a duplicate scene is dropped. If a picture and its description disagree,
 reject it. A label on an annotated photo says only what the photo's own description supports.
