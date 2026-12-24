@@ -141,6 +141,19 @@ RFC-005 is not used.
 | UXS-009 | N | 3 | Sources, Credits, Colophon, Library |
 | UXS-010 | N | 3 | Home and the Atlas index |
 
+### The parts of the build
+
+The owner's order (D20, 2026-12-24): one V1 and one release, built in three parts. An RFC closes at the part that
+produces its evidence. The assignment of each RFC to a part is the coordinating session's proposal.
+
+| Part | Holds | RFCs that close at it |
+|---|---|---|
+| The spike | One kind end to end, before the parts | RFC-017 itself; first evidence for RFC-001, RFC-004, RFC-015, RFC-016 |
+| Part 1, the static site | Home, the Atlas with its five catalogues, feature articles, Science with the Lens, the Lab, Sources, search | RFC-004, RFC-007, RFC-009, RFC-012, RFC-015, RFC-016, RFC-018 |
+| Part 2, the data side | Jobs, tables, routes, Pulse and events | RFC-001, RFC-002, RFC-003, RFC-014; the daily maps of RFC-011 |
+| Part 3, the Globe | The real engine with its layers and its places | RFC-010; the ground and protected-area tiles of RFC-011 |
+| After V1 | Guided tours (D18), the other thirteen languages (D1), MCP | RFC-008, RFC-013, RFC-006 |
+
 ## 5. After the waves
 
 1. The findings register, with the owner's decisions first.
@@ -157,5 +170,6 @@ RFC-005 is not used.
 
 ## Changelog
 
+- 2026-12-24 · The parts of the build added, from the owner's order after the independent review.
 - 2026-12-24 · The three waves are written: 46 per-item documents (7 PRDs, 17 RFCs, 12 ADRs, 10 visual contracts) and the three references, by 16 writers; TA revised to v0.6 from 75 proposed changes. The owner answered 19 questions on the way; 35 are open in the [register](2026-12-24-owner-decisions.md).
 - 2026-12-24 · Created on the owner's instruction, after asking a sister project how it wrote its set.
