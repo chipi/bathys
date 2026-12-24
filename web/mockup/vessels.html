@@ -10,93 +10,35 @@
 </head>
 <body class="p-vessels">
 <div data-site-header></div>
-<main class="vessels" data-reg="1">
+<main class="vessels cat" data-reg="1">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="atlas.html">Atlas</a> / <span aria-current="page">Research assets</span></nav>
-  <header class="v-head">
+  <header class="cat-head">
     <h1>Research assets</h1>
-    <p>The machines that measure the ocean: ships, submersibles, robots, floats and the stations on the seabed. Each one links to the organization that runs it and the missions it served. <span class="sample">sample list</span></p>
-    <div class="seg" role="group" aria-label="Kind of asset">
-      <button type="button" aria-pressed="true" data-filter="all">All</button>
-      <button type="button" aria-pressed="false" data-filter="ship">Ships</button>
-      <button type="button" aria-pressed="false" data-filter="hov">Crewed submersibles</button>
-      <button type="button" aria-pressed="false" data-filter="robot">Uncrewed vehicles</button>
-      <button type="button" aria-pressed="false" data-filter="auto">Autonomous platforms</button>
-      <button type="button" aria-pressed="false" data-filter="fixed">Fixed observation</button>
-      <button type="button" aria-pressed="false" data-filter="habitat">Habitats</button>
-    </div>
+    <p>The machines that carry instruments into the ocean, from ships at the surface to submersibles in the deepest trench. <span class="sample">sample list</span></p>
   </header>
 
-  <div class="v-grid">
-    <section class="v-list" aria-label="Research assets">
-      <div class="views seg" role="group" aria-label="View"><button type="button" aria-pressed="true" data-view="table">Table</button><button type="button" aria-pressed="false" data-view="depth">By depth</button></div>
-      <figure class="ladder" data-pane="depth" hidden aria-label="Research assets placed at their working depth, from the surface to the deepest trench">
-        <div class="ld-col"><div class="ld-in"><span class="ld-tick" style="--y:0.0%">0 m</span><span class="ld-tick" style="--y:13.5%">200 m</span><span class="ld-tick" style="--y:30.2%">1,000 m</span><span class="ld-tick" style="--y:60.3%">4,000 m</span><span class="ld-tick" style="--y:100.0%">11,000 m</span><ol><li style="--y:0.0%"><b>Surface to 19 m</b><span>the ships at the surface: JOIDES Resolution, Chikyu, Atlantis, Okeanos Explorer, Nautilus, Falkor (too), OceanXplorer; Aquarius Reef Base, the underwater habitat, at 19 m</span></li><li style="--y:42.6%"><b>2,000 m</b><span>an Argo float's deepest point each cycle</span></li><li style="--y:73.9%"><b>6,000 to 6,500 m</b><span>rated depths: Nautile and the robot Sentry 6,000 m; Alvin, Shinkai 6500 and the robot Jason 6,500 m</span></li><li style="--y:99.6%"><b>10,916 m</b><span>the Challenger Deep, reached by Trieste (1960) and DEEPSEA CHALLENGER (2012)</span></li></ol></div></div>
-        <figcaption class="stamp">Depth on a square-root scale, so the shallow end has room. Ratings and dives as commonly published <span class="sample">to verify</span></figcaption>
-      </figure>
-      <div class="table-scroll" data-pane="table">
-        <table class="data">
-          <thead><tr><th>Asset</th><th>Kind</th><th>Run by</th><th>Years</th><th>Status</th></tr></thead>
-          <tbody>
-            <tr class="is-on" data-kind="ship"><td><a class="chip k-vessel" href="vessels.html">JOIDES Resolution</a></td><td>Drill ship</td><td><a href="organizations.html">Texas A&amp;M University</a></td><td class="mono">1985–2024</td><td>Retired</td></tr>
-            <tr data-kind="ship"><td><a class="chip k-vessel" href="vessels.html">Chikyu</a></td><td>Drill ship</td><td><a href="organizations.html">JAMSTEC</a></td><td class="mono">2005–</td><td>Active</td></tr>
-            <tr data-kind="ship"><td><a class="chip k-vessel" href="vessels.html">RV Atlantis</a></td><td>Research ship</td><td><a href="organizations.html">WHOI</a></td><td class="mono">1997–</td><td>Active</td></tr>
-            <tr data-kind="ship"><td><a class="chip k-vessel" href="ships.html#okeanos">Okeanos Explorer</a></td><td>Exploration ship</td><td><a href="organizations.html">NOAA</a></td><td class="mono">2008–</td><td>Active</td></tr>
-            <tr data-kind="ship"><td><a class="chip k-vessel" href="ships.html#nautilus">E/V Nautilus</a></td><td>Exploration vessel</td><td><a href="organizations.html">Ocean Exploration Trust</a></td><td class="mono">2009–</td><td>Active</td></tr>
-            <tr data-kind="ship"><td><a class="chip k-vessel" href="ships.html#falkor">Falkor (too)</a></td><td>Research vessel</td><td><a href="organizations.html">Schmidt Ocean Institute</a></td><td class="mono">2023–</td><td>Active</td></tr>
-            <tr data-kind="ship"><td><a class="chip k-vessel" href="ships.html#oceanx">OceanXplorer</a></td><td>Exploration and media ship</td><td>OceanX</td><td class="mono">2020–</td><td>Active</td></tr>
-            <tr data-kind="ship"><td><a class="chip k-vessel" href="vessels.html">HMS Challenger</a></td><td>Survey ship</td><td>Royal Navy</td><td class="mono">1858–1921</td><td>Historic</td></tr>
-            <tr data-kind="hov"><td><a class="chip k-vessel" href="vessels.html">Trieste</a></td><td>Bathyscaphe</td><td>US Navy, from 1958</td><td class="mono">1953–1966</td><td>Historic</td></tr>
-            <tr data-kind="hov"><td><a class="chip k-vessel" href="vessels.html">DEEPSEA CHALLENGER</a></td><td>Crewed submersible</td><td><a href="organizations.html">WHOI</a>, since 2013</td><td class="mono">2012</td><td>Retired</td></tr>
-            <tr data-kind="hov"><td><a class="chip k-vessel" href="vessels.html">Alvin</a></td><td>Crewed submersible</td><td><a href="organizations.html">WHOI</a></td><td class="mono">1964–</td><td>Active</td></tr>
-            <tr data-kind="hov"><td><a class="chip k-vessel" href="vessels.html">Nautile</a></td><td>Crewed submersible</td><td><a href="organizations.html">Ifremer</a></td><td class="mono">1984–</td><td>Active</td></tr>
-            <tr data-kind="hov"><td><a class="chip k-vessel" href="vessels.html">Shinkai 6500</a></td><td>Crewed submersible</td><td><a href="organizations.html">JAMSTEC</a></td><td class="mono">1990–</td><td>Active</td></tr>
-            <tr data-kind="robot"><td><a class="chip k-vessel" href="vessels.html">Jason</a></td><td>Remotely operated vehicle</td><td><a href="organizations.html">WHOI</a></td><td class="mono">1988–</td><td>Active</td></tr>
-            <tr data-kind="robot"><td><a class="chip k-vessel" href="vessels.html">Sentry</a></td><td>Autonomous underwater vehicle</td><td><a href="organizations.html">WHOI</a></td><td class="mono">2010–</td><td>Active</td></tr>
-            <tr data-kind="auto"><td><a class="chip k-vessel" href="uses.html#argo">Argo float 3902586</a></td><td>Profiling float (ARVOR), one of about 4,000</td><td>Coriolis, France; in <a href="missions.html">Argo</a></td><td class="mono">to 2026</td><td>Active</td></tr>
-            <tr data-kind="habitat"><td><a class="chip k-vessel" href="vessels.html">Aquarius Reef Base</a></td><td>Underwater habitat</td><td>Florida International University, since 2013</td><td class="mono">1987–</td><td>Active</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="stamp">Where the list comes from: ICES platform codes (CC BY 4.0), OceanOPS, the R2R vessel registry, Wikidata (CC0); every licence to verify before use.</p>
-    </section>
+  <nav class="cat-tiles" aria-label="Kind of asset"></nav>
 
-    <article class="v-detail" aria-labelledby="v-h">
-      <figure class="v-fig">
-        <img src="img/vessel.png" alt="A white research vessel at sea with an A-frame crane at the stern and a yellow ROV on deck" width="2496" height="1664" loading="lazy">
-        <figcaption>Illustration generated for this mockup, not the ship itself</figcaption>
-      </figure>
-      <h2 id="v-h">JOIDES Resolution</h2>
-      <p class="label">Research asset · drill ship</p>
-      <p>For almost four decades the drill ship recovered cores of the seafloor and the rock beneath it, the record of the ocean's past climate.</p>
-      <dl class="facts">
-        <div><dt>Operated</dt><dd class="mono">1985–2024</dd></div>
-        <div><dt>Run by</dt><dd><a href="organizations.html">Texas A&amp;M University</a>, for the ocean drilling programmes</dd></div>
-        <div><dt>Missions</dt><dd><a href="missions.html">Ocean Drilling Program and IODP expeditions</a></dd></div>
-        <div><dt>Length</dt><dd class="mono">143 m</dd></div>
-        <div><dt>Identifiers</dt><dd class="mono">IMO 7423081 · ICES 54JR</dd></div>
-      </dl>
-      <h3>Track</h3>
-      <figure class="v-track">
-        <img src="img/globe-real.png" alt="Globe with the vessel's expedition track" width="1477" height="1477" loading="lazy">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 40 C 40 45, 46 55, 52 60 S 64 70, 70 66"/></svg>
-        <figcaption class="stamp">Expedition track <span class="sample">sample</span> · Our render · GEBCO 2026, NASA Blue Marble, Sentinel-2 · © OpenStreetMap contributors</figcaption>
-      </figure>
-      <p class="report"><a href="sources.html#report">Spot an error?</a></p>
-    </article>
+  <div class="cat-bar">
+    <p class="cat-count"><b>0</b> <span>research assets</span></p>
+    <div class="seg" role="group" aria-label="View"><button type="button" aria-pressed="true" data-view="grid">Cards</button><button type="button" aria-pressed="false" data-view="list">List</button><button type="button" aria-pressed="false" data-view="depth">By depth</button></div>
   </div>
+
+  <div class="cat-grid" data-pane="grid"></div>
+  <div class="table-scroll cat-list" data-pane="list" hidden>
+    <table class="data"><thead><tr><th>Asset</th><th>Kind</th><th>Run by</th><th>Years</th><th>Depth</th><th>Status</th></tr></thead><tbody></tbody></table>
+  </div>
+  <figure class="cat-depth" data-pane="depth" hidden aria-label="Research assets placed at their working depth, from the surface to the deepest trench">
+    <div class="dl-col"></div>
+    <figcaption class="stamp">Square-root depth scale, so the shallow end has room. Rated depths, or the depth reached on one famous dive. Items marked to verify are as commonly published.</figcaption>
+  </figure>
+
+  <p class="stamp cat-src">Where the list comes from: ICES platform codes (CC BY 4.0), OceanOPS, the R2R vessel registry, Wikidata (CC0); every licence to verify before use. Photos: each credited with its licence.</p>
 </main>
+<div class="cat-scrim" hidden></div>
+<aside class="cat-panel" hidden aria-label="Research asset"></aside>
 <div data-site-footer></div>
-<script>
-  document.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    document.querySelectorAll("tbody tr[data-kind]").forEach((r) => { r.hidden = b.dataset.filter !== "all" && r.dataset.kind !== b.dataset.filter; });
-  }));
-</script>
-<script>
-  document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll("[data-view]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    document.querySelectorAll("[data-pane]").forEach((p) => { p.hidden = p.dataset.pane !== b.dataset.view; });
-  }));
-</script>
+<script src="assets-data.js"></script>
+<script src="catalog.js"></script>
 </body>
 </html>
