@@ -99,6 +99,7 @@ function siteHeader() {
   const search = el("button", { class: "search", type: "button", "aria-label": "Search Bathys" });
   search.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="search-hint">Search</span>';
   header.append(nav, search);
+  langPicker(header);
   return header;
 }
 
@@ -286,6 +287,144 @@ function globeStates() {
   render();
 }
 
+// Glossary on Science: ocean terms from the canonical glossary (docs/concept/BA-00-introduction.md §7), internal notes removed.
+const GLOSSARY = [{"id": "gl-abyssal-plain", "t": "Abyssal plain", "d": "The flat, sediment-covered floor of the deep ocean at 4,000–6,000m. Covers more of the Earth's surface than any other environment.", "s": ""}, {"id": "gl-abyssal-zone", "t": "Abyssal zone", "d": "The ocean depth zone from 4,000m to 6,000m. Vast flat plains, very low temperature, very high pressure, no sunlight. Home to sea cucumbers, brittle stars, and marine snow.", "s": "depth zone, hadal zone, marine snow"}, {"id": "gl-anomaly", "t": "Anomaly (temperature)", "d": "The difference between a measured value and its long-term average for the same place and day of year (the climatology). Bathys always names the climatology an anomaly is measured against.", "s": "climatology, marine heatwave"}, {"id": "gl-argo-program", "t": "Argo program", "d": "Approximately 4,000 autonomous profiling floats distributed across the global ocean. Each dives to 2,000m, collects temperature and salinity profiles, surfaces to transmit data via satellite, repeats every 10 days. 30+ contributing nations.", "s": ""}, {"id": "gl-auv", "t": "AUV (Autonomous Underwater Vehicle)", "d": "An unmanned underwater vehicle following a pre-programmed mission. Examples: Sentry (WHOI), Autosub (NOC). Contrast with ROV, HOV.", "s": ""}, {"id": "gl-baseline", "t": "Baseline", "d": "The reference a value is compared with, always named where it is shown. Heatwaves use the 1971–2000 OISST baseline. Coral Reef Watch bleaching alerts use CRW's own.", "s": "climatology"}, {"id": "gl-bathymetry", "t": "Bathymetry", "d": "The measurement of ocean depth and mapping of the seafloor. Bathymetric data in Bathys comes from GEBCO.", "s": ""}, {"id": "gl-bathypelagic-zone", "t": "Bathypelagic zone", "d": "The ocean depth zone from 1,000m to 4,000m. The midnight zone. No sunlight. Bioluminescence is the primary light source. Anglerfish, dragonfish, giant squid.", "s": "depth zone"}, {"id": "gl-biological-pump", "t": "Biological pump", "d": "The process by which carbon transfers from the ocean surface to the deep ocean via sinking organic matter. One of the most important climate-regulating mechanisms on Earth.", "s": ""}, {"id": "gl-bioluminescence", "t": "Bioluminescence", "d": "The production and emission of light by living organisms via a luciferin/luciferase chemical reaction. Present in approximately 76% of deep-sea organisms.", "s": ""}, {"id": "gl-bleaching-alert", "t": "Bleaching alert", "d": "A NOAA Coral Reef Watch alert level over a reef, derived from degree heating weeks.", "s": ""}, {"id": "gl-chemosynthesis", "t": "Chemosynthesis", "d": "Biological production of organic compounds using chemical energy rather than light. The basis of life at hydrothermal vents and cold seeps. Discovered 1977 when Alvin found hydrothermal vents.", "s": ""}, {"id": "gl-climatology", "t": "Climatology", "d": "A long-term average (typically 30 years) of an ocean variable for each place and day of year. The baseline for anomalies.", "s": ""}, {"id": "gl-cmems", "t": "CMEMS (Copernicus Marine Environment Monitoring Service)", "d": "European ocean data service providing currents, temperature, salinity, chlorophyll, sea level.", "s": ""}, {"id": "gl-cold-seep", "t": "Cold seep", "d": "Seafloor environment where hydrocarbon-rich fluid seeps through sediment, supporting chemosynthetic communities. Parallel ecosystem to hydrothermal vents.", "s": ""}, {"id": "gl-coral-triangle", "t": "Coral Triangle", "d": "Tropical Indo-Pacific region covering Indonesia, Malaysia, Philippines, Papua New Guinea, Timor-Leste, Solomon Islands. Over 75% of all known coral species and 3,000+ fish species. The most biodiverse marine region on Earth.", "s": ""}, {"id": "gl-depth-zone", "t": "Depth zone", "d": "One of five standard ocean depth classifications: epipelagic, mesopelagic, bathypelagic, abyssal, hadal. See individual entries.", "s": ""}, {"id": "gl-dhw", "t": "DHW (degree heating weeks)", "d": "Coral Reef Watch's accumulated heat-stress measure for a reef.", "s": ""}, {"id": "gl-edna", "t": "eDNA (Environmental DNA)", "d": "Genetic material from environmental samples — water, sediment, air — rather than directly from organisms. Reveals every species present in an area without capturing any. Revolutionising marine biodiversity surveys. Science (Ocean Technology), Atlas (species).", "s": ""}, {"id": "gl-endemic", "t": "Endemic", "d": "A species found naturally only in one specific location. The Galápagos Marine Reserve has 18.2% endemic marine species. Shown with a gold badge on Atlas species pages.", "s": ""}, {"id": "gl-epipelagic-zone", "t": "Epipelagic zone", "d": "The ocean depth zone 0–200m. The sunlit zone. Where almost all marine photosynthesis occurs. Home to coral reefs, most commercial fish, and the phytoplankton producing half of Earth's oxygen.", "s": ""}, {"id": "gl-gebco", "t": "GEBCO (General Bathymetric Chart of the Oceans)", "d": "The international authority for ocean bathymetric mapping. Produces the global seafloor elevation model at 15 arc-second resolution. Data backbone of the Bathys globe.", "s": ""}, {"id": "gl-hadal-zone", "t": "Hadal zone", "d": "The ocean depth zone below 6,000m. Found only in ocean trenches. Extreme pressure, cold, total darkness. Amphipods, snailfish, foraminifera, xenophyophores. Named from *bathys* — the same Greek root as the project name.", "s": ""}, {"id": "gl-hov", "t": "HOV (Human-Occupied Vehicle)", "d": "A manned submarine for deep sea research. Examples: Alvin, Nautile, Shinkai 6500, Limiting Factor, Fendouzhe.", "s": ""}, {"id": "gl-hydrothermal-vent", "t": "Hydrothermal vent", "d": "A seafloor fissure from which geothermally heated water emerges. Black smokers (sulfide-rich, up to 400°C) and white smokers. Home to chemosynthetic ecosystems — life without sunlight. Discovered 1977 by Alvin. Science, Atlas (places and species).", "s": ""}, {"id": "gl-iucn-red-list", "t": "IUCN Red List", "d": "Global assessment of species conservation status. Categories from Least Concern through Extinct. Used in every Bathys species card.", "s": ""}, {"id": "gl-marine-heatwave", "t": "Marine heatwave", "d": "A period when ocean temperature stays unusually warm for its place and season for several days or more. Bathys states the definition it uses when it labels one.", "s": ""}, {"id": "gl-marine-snow", "t": "Marine snow", "d": "The continuous shower of mostly organic material falling from upper ocean to deep seafloor. Primary food source for deep-sea benthic communities. A major vector of the biological pump.", "s": ""}, {"id": "gl-mesopelagic-zone", "t": "Mesopelagic zone", "d": "The ocean depth zone 200m–1,000m. The twilight zone. The deep scattering layer — billions of organisms migrating vertically each day. The least understood and most ecologically important zone for carbon cycling.", "s": ""}, {"id": "gl-mpa", "t": "MPA (Marine Protected Area)", "d": "A geographically defined marine space managed for conservation. ~15,000 MPAs (WDPA count, shown with its as-of date) globally, covering approximately 8% of the ocean. Target: 30% by 2030.", "s": ""}, {"id": "gl-obis", "t": "OBIS (Ocean Biodiversity Information System)", "d": "Primary global database for marine species occurrence records. 100M+ records, 160,000+ species. Used in Bathys species cards for occurrence distribution maps.", "s": ""}, {"id": "gl-oisst", "t": "OISST", "d": "NOAA's Optimum Interpolation Sea Surface Temperature: daily, global, 0.25° resolution, since 1981. Live in OceanCanvas.", "s": ""}, {"id": "gl-pelagic", "t": "Pelagic", "d": "Of or relating to the open ocean water column. The pelagic zones — epipelagic through hadal — are the primary depth classification system used in Bathys.", "s": ""}, {"id": "gl-phytoplankton", "t": "Phytoplankton", "d": "Microscopic photosynthetic ocean surface organisms. Approximately 50% of Earth's oxygen production. Base of almost all marine food webs. Visualised in Bathys via NASA satellite chlorophyll.", "s": ""}, {"id": "gl-rov", "t": "ROV (Remotely Operated Vehicle)", "d": "An unmanned underwater vehicle tethered to a surface ship. Primary tool for deep-sea exploration and sampling. Examples: Jason (WHOI), Hercules (OET), SuBastian (Schmidt), VICTOR 6000 (Ifremer).", "s": ""}, {"id": "gl-sofar-channel", "t": "SOFAR channel", "d": "A layer at approximately 600–900m depth where sound speed reaches a minimum. Sound waves refract into this channel and travel thousands of kilometres. Exploited by whales to communicate across ocean basins.", "s": ""}, {"id": "gl-thermocline", "t": "Thermocline", "d": "A layer where temperature decreases rapidly with depth. Acoustic and thermal barrier. Used by submarines for concealment.", "s": ""}, {"id": "gl-thermohaline-circulation", "t": "Thermohaline circulation", "d": "The global ocean circulation system driven by temperature and salinity differences. Also called the ocean conveyor belt or AMOC. Regulates climate across the entire planet.", "s": ""}, {"id": "gl-worms", "t": "WoRMS (World Register of Marine Species)", "d": "Authoritative taxonomic register for all marine species. Maintained at the Flanders Marine Institute.", "s": ""}, {"id": "gl-xenophyophore", "t": "Xenophyophore", "d": "A single-celled organism (foraminifera) found in the deep sea, reaching up to 20cm diameter — the largest single-celled organisms on Earth. Found at abyssal and hadal depths.", "s": ""}];
+
+// The 14 languages of the real build, as in the orrery (Serbian in Cyrillic). The mockup stays in English: choosing one sets the
+// page's lang and direction so layout (right-to-left Arabic) can be judged; the text is translated in the real build.
+const LOCALES = [["en-US", "English", "EN"], ["es", "Español", "ES"], ["fr", "Français", "FR"], ["de", "Deutsch", "DE"], ["pt-BR", "Português", "PT"],
+  ["it", "Italiano", "IT"], ["nl", "Nederlands", "NL"], ["sr-Cyrl", "Српски", "СР"], ["zh-CN", "简体中文", "ZH"], ["ja", "日本語", "JA"], ["ko", "한국어", "KO"],
+  ["hi", "हिन्दी", "HI"], ["ar", "العربية", "AR"], ["ru", "Русский", "RU"]];
+
+function langPicker(header) {
+  let cur = "en-US";
+  try { cur = localStorage.getItem("bathys-lang") || cur; } catch {}
+  const wrap = el("div", { class: "lang" });
+  const btn = el("button", { type: "button", class: "lang-btn", "aria-haspopup": "true", "aria-expanded": "false", "aria-label": "Language" });
+  const menu = el("div", { class: "lang-menu", hidden: "" });
+  menu.append(el("p", { class: "lang-note", text: "The mockup is in English; the real build is translated into all fourteen." }));
+  const list = el("ul", { role: "list" });
+  const apply = (code) => {
+    const l = LOCALES.find((x) => x[0] === code) || LOCALES[0];
+    btn.textContent = l[2];
+    document.documentElement.lang = l[0];
+    document.documentElement.dir = l[0] === "ar" ? "rtl" : "ltr";
+    list.querySelectorAll("button").forEach((b) => b.setAttribute("aria-current", String(b.dataset.lang === l[0])));
+  };
+  for (const [code, name] of LOCALES) {
+    const b = el("button", { type: "button", "data-lang": code, lang: code, text: name });
+    b.addEventListener("click", () => { try { localStorage.setItem("bathys-lang", code); } catch {} apply(code); close(); btn.focus(); });
+    list.append(el("li", {}, [b]));
+  }
+  menu.append(list);
+  const close = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); };
+  btn.addEventListener("click", () => { const open = menu.hidden; menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); if (open) list.querySelector('[aria-current="true"]')?.focus(); });
+  document.addEventListener("click", (e) => { if (!wrap.contains(e.target)) close(); });
+  menu.addEventListener("keydown", (e) => { if (e.key === "Escape") { close(); btn.focus(); } });
+  wrap.append(btn, menu);
+  header.append(wrap);
+  apply(cur);
+}
+
+function glossary() {
+  const host = document.querySelector("[data-glossary]");
+  if (!host) return;
+  const sorted = [...GLOSSARY].sort((a, b) => a.t.localeCompare(b.t));
+  const letters = [...new Set(sorted.map((g) => g.t[0].toUpperCase()))];
+  const idx = el("nav", { class: "gl-index", "aria-label": "Glossary letters" });
+  for (const L of letters) idx.append(el("a", { href: "#gl-" + L, text: L }));
+  host.append(idx);
+  for (const L of letters) {
+    host.append(el("h3", { class: "gl-letter", id: "gl-" + L, text: L }));
+    const dl = el("dl", { class: "gl-list" });
+    for (const g of sorted.filter((x) => x.t[0].toUpperCase() === L)) {
+      const dd = el("dd", { text: g.d });
+      if (g.s) dd.append(el("span", { class: "gl-see", text: " See also: " + g.s + "." }));
+      dl.append(el("div", { id: g.id }, [el("dt", { text: g.t }), dd]));
+    }
+    host.append(dl);
+  }
+}
+
+// Global search (mockup): a static index of what the mockup's pages hold, grouped by kind. The real build searches the platform.
+const SEARCH = [
+  ...[["Lucky Strike", "Hydrothermal vent field, Mid-Atlantic Ridge, 1,700 m", "place.html"], ["Mid-Atlantic Ridge, Azores segment", "Ridge, North Atlantic", "atlas.html"],
+      ["Challenger Deep", "Trench, Pacific, 10,935 m", "atlas.html"], ["Sargasso Sea", "Sea, North Atlantic", "atlas.html"], ["Cocos Island", "Island and seamounts, Pacific", "atlas.html"],
+      ["Great Barrier Reef", "Reef system, Pacific", "atlas.html"], ["Strait of Gibraltar", "Strait, Atlantic and Mediterranean", "atlas.html"]].map(([n, d, h]) => ({ n, d, h, k: "Places", c: "k-place" })),
+  ...[["Scalloped hammerhead", "Sphyrna lewini · Critically Endangered", "species.html"], ["Oceanic manta", "Mobula birostris · Endangered", "science.html#mantas"]].map(([n, d, h]) => ({ n, d, h, k: "Species", c: "k-species" })),
+  ...[["Okeanos Explorer", "NOAA exploration ship", "ships.html#okeanos"], ["E/V Nautilus", "Ocean Exploration Trust", "ships.html#nautilus"], ["Falkor (too)", "Schmidt Ocean Institute", "ships.html#falkor"],
+      ["OceanXplorer", "OceanX", "ships.html#oceanx"], ["JOIDES Resolution", "Drill ship, 1985–2024", "vessels.html"], ["Chikyu", "Drill ship, JAMSTEC", "vessels.html"],
+      ["RV Atlantis", "Research ship, WHOI", "vessels.html"], ["HMS Challenger", "Survey ship, 1858–1921", "vessels.html"], ["Trieste", "Bathyscaphe, 1953–1966", "vessels.html"],
+      ["DEEPSEA CHALLENGER", "Crewed submersible, 2012", "vessels.html"], ["Alvin", "Crewed submersible, WHOI", "vessels.html"], ["Nautile", "Crewed submersible, Ifremer", "vessels.html"],
+      ["Shinkai 6500", "Crewed submersible, JAMSTEC", "vessels.html"], ["Jason", "Remotely operated vehicle, WHOI", "vessels.html"], ["Sentry", "Autonomous underwater vehicle, WHOI", "vessels.html"],
+      ["Argo floats", "Profiling floats, about 4,000 at sea", "vessels.html"], ["Aquarius Reef Base", "Underwater habitat", "vessels.html"]].map(([n, d, h]) => ({ n, d, h, k: "Research assets", c: "k-vessel" })),
+  ...[["Challenger expedition", "1872–1876", "missions.html"], ["Trieste to the Challenger Deep", "Crewed dive, 1960", "missions.html"], ["DEEPSEA CHALLENGE", "Crewed dive, 2012", "missions.html"],
+      ["EX2605 Cook Islands", "Okeanos Explorer, 2026", "ships.html#okeanos"], ["Scientific ocean drilling", "DSDP, ODP, IODP", "missions.html"], ["Argo", "Programme, 2000–", "missions.html"],
+      ["GO-SHIP", "Programme, 2007–", "missions.html"], ["UN Ocean Decade", "Programme, 2021–2030", "missions.html"], ["Marine heatwave, Sargasso Sea", "Event, detected by Bathys", "event.html"]].map(([n, d, h]) => ({ n, d, h, k: "Missions and events", c: "k-exp" })),
+  ...[["IOC-UNESCO", "Intergovernmental", "organizations.html"], ["NOAA", "Government agency, United States", "organizations.html"], ["Ifremer", "Government institute, France", "organizations.html"],
+      ["JAMSTEC", "Government agency, Japan", "organizations.html"], ["Woods Hole Oceanographic Institution", "WHOI · research institute", "organizations.html"],
+      ["Schmidt Ocean Institute", "Foundation", "organizations.html"], ["Ocean Exploration Trust", "Non-profit", "organizations.html"], ["OceanX", "Exploration and media", "ships.html#oceanx"],
+      ["POGO", "Network, 58 members", "organizations.html"]].map(([n, d, h]) => ({ n, d, h, k: "Organizations", c: "k-vessel" })),
+  ...[["Light, 101", "Science · layers", "science.html#light"], ["How the seafloor is mapped", "Science · the seafloor", "science.html#mapping"], ["Ridges and hydrothermal vents", "Science · the seafloor", "science.html#vents"],
+      ["Wrecks as reefs", "Science · the seafloor", "science.html#wrecks"], ["Sea surface temperature and the anomaly", "Science · ocean heat", "science.html#sst"], ["Marine heatwaves", "Science · ocean heat", "science.html#heatwaves"],
+      ["Coral bleaching", "Science · ocean heat", "science.html#bleaching"], ["Temperature below the surface", "Science · ocean heat", "science.html#below"], ["Argo floats, how they work", "Science · watching the ocean", "science.html#argo"],
+      ["Research ships and their robots", "Science · watching the ocean", "science.html#ships"], ["Hammerheads", "Science · life", "science.html#hammerheads"], ["Mantas", "Science · life", "science.html#mantas"]].map(([n, d, h]) => ({ n, d, h, k: "Science", c: "k-place" })),
+  ...[["OISST v2.1", "NOAA NCEI · sea surface temperature", "sources.html"], ["GEBCO 2026 grid", "Seafloor depth", "sources.html"], ["EMODnet bathymetry", "European and Red Sea seafloor", "sources.html"],
+      ["OBIS occurrences", "Species records", "sources.html"], ["WoRMS", "Species names", "sources.html"], ["Copernicus Marine", "Ocean model", "sources.html"], ["Coral Reef Watch", "Heat stress on reefs", "sources.html"],
+      ["Sea Ice Index", "NSIDC", "sources.html"], ["Protected areas (WDPA)", "UNEP-WCMC", "sources.html"]].map(([n, d, h]) => ({ n, d, h, k: "Data sources", c: "k-species" })),
+  ...GLOSSARY.map((g) => ({ n: g.t, d: g.d.split(". ")[0], h: "science.html#" + g.id, k: "Glossary", c: "" })),
+  ...PAGES.map((pg) => ({ n: pg.name, d: "Page", h: pg.href, k: "Pages", c: "" })),
+];
+
+function searchDialog() {
+  const dlg = el("dialog", { class: "gsearch", "aria-label": "Search Bathys" });
+  dlg.innerHTML = '<form method="dialog" class="gs-box" role="search"><label class="vh" for="gs-q">Search Bathys</label>' +
+    '<input id="gs-q" type="search" autocomplete="off" placeholder="A place, a species, a ship, a mission, a source"><kbd class="gs-esc">Esc</kbd></form>' +
+    '<div class="gs-results" role="listbox" aria-label="Results"></div><p class="gs-foot stamp">Mockup index of what these pages hold. ↑↓ to move, Enter to open.</p>';
+  document.body.append(dlg);
+  const q = dlg.querySelector("#gs-q"), out = dlg.querySelector(".gs-results");
+  let hits = [], at = 0;
+  const norm = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  function run() {
+    const t = norm(q.value.trim());
+    hits = t ? SEARCH.filter((r) => norm(r.n + " " + r.d + " " + r.k).includes(t)) : SEARCH.filter((r) => r.k !== "Pages").slice(0, 0);
+    at = 0;
+    out.replaceChildren();
+    if (!t) { out.append(el("p", { class: "gs-empty", text: "Try Lucky Strike, hammerhead, Nautilus, heatwave, GEBCO." })); return; }
+    if (!hits.length) { out.append(el("p", { class: "gs-empty", text: `Nothing in the mockup matches "${q.value.trim()}".` })); return; }
+    let i = 0;
+    for (const kind of [...new Set(hits.map((h) => h.k))]) {
+      out.append(el("h3", { class: "gs-kind", text: kind }));
+      for (const r of hits.filter((h) => h.k === kind)) {
+        const a = el("a", { href: withFlavor(r.h.split("#")[0]) + (r.h.includes("#") ? "#" + r.h.split("#")[1] : ""), class: "gs-hit", role: "option", id: "gs-" + i, "data-i": String(i) });
+        a.innerHTML = `<span class="gs-n ${r.c ? "chip " + r.c : ""}"></span><span class="gs-d"></span>`;
+        a.querySelector(".gs-n").textContent = r.n; a.querySelector(".gs-d").textContent = r.d;
+        out.append(a); i++;
+      }
+    }
+    mark();
+  }
+  function mark() {
+    out.querySelectorAll(".gs-hit").forEach((a) => a.setAttribute("aria-selected", String(+a.dataset.i === at)));
+    const cur = out.querySelector(`#gs-${at}`);
+    if (cur) { q.setAttribute("aria-activedescendant", cur.id); cur.scrollIntoView({ block: "nearest" }); }
+  }
+  q.addEventListener("input", run);
+  q.addEventListener("keydown", (e) => {
+    const n = out.querySelectorAll(".gs-hit").length;
+    if (e.key === "ArrowDown" && n) { e.preventDefault(); at = (at + 1) % n; mark(); }
+    if (e.key === "ArrowUp" && n) { e.preventDefault(); at = (at - 1 + n) % n; mark(); }
+    if (e.key === "Enter" && n) { e.preventDefault(); out.querySelector(`#gs-${at}`).click(); }
+  });
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  const open = () => { if (!dlg.open) { dlg.showModal(); q.select(); run(); } };
+  document.querySelectorAll(".site-header .search").forEach((b) => b.addEventListener("click", open));
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); open(); }
+    if (e.key === "/" && !e.target.closest("input, textarea, select")) { e.preventDefault(); open(); }
+  });
+}
+
 function init() {
   document.body.prepend(earthFilter());
   document.body.prepend(compareBar());
@@ -302,6 +441,8 @@ function init() {
   evidence();
   reveal();
   globeStates();
+  searchDialog();
+  glossary();
   const panel = document.getElementById("g-panel");
   const hint = document.querySelector(".g-hint");
   document.querySelectorAll(".g-pin[aria-pressed]").forEach((pin) => {
