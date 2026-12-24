@@ -8,6 +8,7 @@ the note says so at its top.
 |---|---|
 | [Path to the build](2026-12-24-path-to-build.md) | The outcome, the architecture as it looks now, the tracks to a locked scope, and the owner's decisions |
 | [The definition set](2026-12-24-definition-set.md) | Every document of the package with its number and wave, and the rules each writer follows |
+| [The owner's decisions during the definition pass](2026-12-24-owner-decisions.md) | Each question the writing raised, the answer, and what is still open |
 | [Build backlog](2026-12-24-build-backlog.md) | What the mockup taught us to build or research: stories, Lab, Science, data, licences |
 | [Mockup completion plan](2026-12-24-mockup-completion-plan.md) | Real globe, catalogue and critique: the overnight run's phases |
 | [Next phase plan](2026-12-23-next-phase-plan.md) | Close the 3D prototype, then four streams on the platform |

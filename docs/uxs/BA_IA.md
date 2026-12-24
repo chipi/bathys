@@ -1,9 +1,10 @@
 # BA_IA — UX reference
 
-> **Status** · v0.6 · 2026-12-24  
+> **Status** · v0.7 · 2026-12-24  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
-> **Sources** · BA-02 Project Concept, BA-05 Design System  
-> **Visual fidelity** · Drafted from textual descriptions. The clickable mock-up does not exist yet; nothing here is a verified visual contract. Shared tokens are proposals pending the moodboard.
+> **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
+> **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
+> A line that says "open", "proposed" or "not in the mock-up" is not verified.
 
 IA holds what is true about the shape of Bathys across every UXS: which
 surfaces exist, how they connect, where persistent chrome lives, and the
@@ -15,154 +16,206 @@ document first.
 ## overview
 
 Bathys has seven surfaces under one shell: Globe, Pulse, Stories, Atlas,
-Science, Lab and Sources and credits (route `/data`; the surface was called Data before 2026-12-23). They replace the six fixed tabs of the first
-concept. Each surface is built on the platform's objects (places,
-species, vessels, expeditions, people, events and stories). The Atlas is
-where an object's facts live once; the Globe, Pulse, Stories and search
-all open Atlas pages.
+Science, Lab, and Sources and credits (labelled "Data" in the bar, at
+`/data`). In front of them stands Home, the platform's front screen,
+reached by the wordmark and not one of the seven. Three footer pages,
+Credits, Colophon and Library, belong to Sources and credits.
 
-Three things run through every surface: the depth register (the colour
-palette shifts as content goes deeper), the Science Lens (a toggleable
-overlay of scientific annotations) and the evidence drawer (every claim
-opens to its source). The design is mobile first: base styles target
-mobile and `min-width` breakpoints add enhancements.
+The Atlas is where an object's facts live once. The Globe, Pulse,
+Stories and search all open Atlas entries.
+
+Two things run through every surface: the depth register (the page
+ground darkens as content goes deeper) and the evidence drawer (a claim
+opens to its source). The design is dark throughout, with one paper
+reading surface in the feature article (UXS-001), an amber accent and no
+turquoise (owner, 2026-12-24). It is mobile first.
+
+The Science Lens of BA-02 is not in the mock-up. Whether V1 holds it is
+open.
 
 ## surfaces
 
-One entry per surface. The anchor is `IA §surfaces/<name>`. The depth
-register is the default; BA-05 §2.1 defines the registers.
+One entry per surface. The anchor is `IA §surfaces/<name>`. The register
+is the one the mock-up's page carries.
 
-| Surface | Route | Default register | PRD | UXS |
+| Surface | Route | Register | PRD | UXS |
 |---|---|---|---|---|
-| globe | `/` | Register 1 (epipelagic), shifting with camera depth | PRD-001 | none yet |
-| pulse | `/pulse` | Register 1 | PRD-002 | none yet |
-| stories | `/stories` | Register 2 (mesopelagic); a collection may set its own | PRD-003 | none yet |
-| atlas | `/atlas/{kind}/{id}` | Follows the object's depth zone | PRD-004 | UXS-001 (the feature article) |
-| science | `/science` | Register 2, deeper for deep content | PRD-005 | none yet |
-| lab | `/lab` | Register 1 shallow to Register 3 deep, following the dive profile | PRD-006 | none yet |
-| data | `/data` | Register 3 | PRD-007 | none yet |
+| globe | `/globe` | 1 | PRD-001 | UXS-004 (planned, wave 3) |
+| pulse | `/pulse` | 1 | PRD-002 | UXS-005 (planned, wave 3) |
+| stories | `/stories` | 2 | PRD-003 | UXS-006 (planned, wave 3) |
+| atlas | `/atlas` and below | 1; 3 on a deep place's page | PRD-004 | UXS-001, UXS-002, UXS-010 (planned, wave 3) |
+| science | `/science` | 2 | PRD-005 | UXS-007 (planned, wave 3) |
+| lab | `/lab` | 1 | PRD-006 | UXS-008 (planned, wave 3) |
+| data | `/data` | 3 | PRD-007 | UXS-009 (planned, wave 3) |
+
+The shell (bar, phone bar, search, language, footer) is UXS-003
+(planned, wave 3).
+
+### home
+
+The front screen, not one of the seven surfaces. A globe with points for
+a place, a vessel and an event beside one line of purpose and a search
+field; then the ocean today with its freshness stamps, the four depth
+zones, what changed in the data, and entries to continue with. On a
+phone the ocean today comes first (owner, 2026-12-24). Its visual
+contract is UXS-010 (planned, wave 3). Its address is open, because the
+Globe holds `/`.
 
 ### globe
 
-The front door. A full-viewport 3D globe, slowly rotating, with no
-chrome on first load. Zooming past the coast takes the camera below the
-sea surface into the seafloor and water explorer. A compact layer panel
-sits bottom-left, the time scrubber along the bottom edge (hidden until a
-time-varying layer is on), and clicking a feature opens a side panel
-380px from the right edge that ends in a link to the feature's Atlas
-page. The single list of globe layers is BA-04 §3.1.
+A full-viewport globe under the top bar. A highlights point or a pin
+opens a side panel that ends in a link to the Atlas entry. "Go below the
+surface" takes the view into the water. A layer panel, view controls
+(zoom, reset, north up, relief), a time scrubber from 1981 to today and
+a "Take the tour" button stand around it. The layers are grouped as
+Highlights, Now, Life, Seafloor and places, and Vessels and instruments;
+the single list of layers is BA-04 §3.1. A switch with nothing to draw
+says so. The Globe has no footer.
 
 ### pulse
 
-The ocean now. A top strip of headline numbers, each with its freshness
-stamp; below, an anomaly map and an event list side by side on desktop,
-stacked on mobile. Every event row carries type, place, date, severity
-and a verification badge, and opens the event's Atlas page. A "this
-month in the ocean" strip holds recent changes from the structured
-sources. The tone is a calm instrument panel.
+The ocean now. The sea surface anomaly on a globe with four headline
+figures around it, each with its change and freshness stamp; a range
+control from today to the whole record; a table of events (event, place,
+since, severity, verification badge); "this month in the ocean"; and a
+method block. An event opens its own page. The tone is a calm instrument
+panel.
 
 ### stories
 
-An index of story collections as feature cards (Cousteau, habitats, deep
-dives, data stories), each with its date and a one-line source credit. A
-story page is long-form editorial with chapters, inline charts and maps
-and citation lines. A story can play as a tour in the story player.
+An index with one featured story and a card per collection (Cousteau,
+Living under the sea, The deep, Data stories), each with its story count
+and source credit. A story page is long-form, with chapters, linked
+Atlas objects, charts with citation lines and a story player.
 
 ### atlas
 
-Index pages per kind with filter chips and a scrubbable timeline for
-kinds that have dates, and one page per object. Every Atlas page has the
-same bones: card, timeline, data panels, evidence, related objects and
-stories. Every kind uses one pattern (owner, 2026-12-24): kind tiles, a
-grid of cards, and a side panel with its own address that covers the
-whole screen on a phone, so one entry is one screen (UXS-002). An object with a story to tell, such as a migration, a wreck or a
-reef, also carries a feature article: a magazine piece on paper with a
-photo, a map, a drawing and its sources (UXS-001).
+The Atlas index is the surface's first page, not a surface of its own:
+kind tiles with counts, the journeys (the feature articles about animal
+movements), ocean and depth filters, a view by depth or as a table, and
+expeditions over time. Under it, one catalogue page per kind uses one
+pattern (owner, 2026-12-24): kind tiles, a grid of cards, and a side
+panel with its own address that covers the whole screen on a phone
+(UXS-002). An object with a story to tell also carries a feature article
+(UXS-001). Catalogue pages exist for places, species, research assets,
+missions and organizations; the mock-up has none for people or events.
+
+The mock-up also has a full page for one place (Lucky Strike), one for
+one event, and one on four research ships. Which of the place page and
+the place panel is the product's place entry is open.
 
 ### science
 
-An ocean cross-section hero with interactive zone navigation, six
-pillars as secondary navigation, and a 101 card opening each pillar.
-Charts carry a title, an explanation, a citation line and, where live, a
-freshness stamp.
+An ocean cross-section with four depth zones, a row of pillars (Light,
+Pressure, Temperature, Currents, Chemistry, Life), a 101 section,
+chapters (the seafloor, ocean heat, watching the ocean, life) and a
+glossary with a letter index. BA-02 names six other pillars; which set
+holds is open.
 
 ### lab
 
-Interactive instruments. The decompression simulator is three panels on
-desktop (plan builder, sixteen tissue compartment bars, deco schedule)
-and the same three panels stacked on mobile, with a preset-profile card
-picker as the primary mobile interaction.
+Instruments on sliders: light at depth and pressure at depth. A dive
+profile is shown as planned: the decompression simulator comes after V1
+(owner, 2026-12-24). It is not a dive-planning tool.
 
 ### data
 
 Sources and credits (owner, 2026-12-23: Bathys is not an API hub): a
-source index with licence and credit-line columns and a link to each
-provider's own download, a reuse kit for every chart (citation, chart
-image and link, no data), then Credits and Library. There is no API
-documentation and there are no downloads. Tables are real tables.
+source table (provider, licence, cadence, freshness, a link to the
+provider), a reuse kit for a chart (citation, image, credit line, no
+data) and the "Spot an error?" form. There is no API documentation and
+there are no downloads.
+
+The footer pages stand beside it: **Credits** (every reused image and
+text, with author, licence and where it is used), **Colophon** (what
+Bathys makes itself and how, and what it measures) and **Library**
+(every outbound link and when it was last checked).
 
 ## topbar-patterns
 
-Drafted from text and unverified: the mock-up confirms or replaces
-each pattern. Whether Bathys has a persistent global bar at all is
-decided there; surface navigation may turn out to be contextual chrome.
-
 ### global-bar
 
-A persistent horizontal bar, dark and minimal, in the surface register.
-Seven all-caps labels, GLOBE, PULSE, STORIES, ATLAS, SCIENCE, LAB, DATA,
-label only with no icons, an accent-colour underline on the active
-surface, and the Bathys wordmark at left. It does not shift register
-with the content below. Search opens from the bar as a command palette.
+A dark bar at the top of every page: the wordmark "bathys" at left,
+which opens Home; from 900px up, seven upper-case labels (GLOBE, PULSE,
+STORIES, ATLAS, SCIENCE, LAB, DATA) with an accent underline on the
+current surface; a search button; and a language button showing the
+current language's short code. It does not shift register with the
+content and it scrolls away with the page. Below 900px the labels leave
+the bar, and search is an icon.
 
 ### mobile-bottom-bar
 
-On mobile the labels collapse into a bottom bar of five: Globe, Pulse,
-Stories, Atlas, More.
+Below 900px a fixed bar of five, each an icon over its label: Globe,
+Pulse, Stories, Atlas, More. More opens Sources and credits and is
+marked current on Science and Lab. It opens no menu, so the bar gives no
+way to Science or Lab; how a phone reaches them is open.
 
-### globe-no-chrome
+### globe-chrome
 
-On the Globe's first load there is no chrome: the planet fills the
-screen (BA-02 §3, BA-05 §6.2). The mock-up settles when chrome appears.
+The Globe carries the global bar and its own controls from the first
+load. BA-02 §3 and BA-05 §6.2 describe a first load with no chrome; the
+mock-up has none of that.
 
 ## navigation
 
 How surfaces connect.
 
-- The Globe is the entry point. Every other surface is reachable from
-  it.
-- Every feature on the Globe, every Pulse item, every search result and
-  every object named in a story opens its Atlas page. Atlas pages link
-  to related objects both ways.
-- A dive site's Atlas page has a "Plan This Dive" button that loads the
-  site's profile into the Lab simulator.
-- Search is one command palette across Atlas objects, stories and
-  Science chapters, grouped by kind. It is a catalogue search; there is
-  no text corpus behind it.
-- The Science Lens toggle is on every surface and links to `/science`
-  for the full explanation.
-- A story can fly the Globe to a place and move the time scrubber; the
-  Globe and the story always agree on what time it is.
+- The Globe is the entry point. Every other surface is reachable from it
+  through the bar; on a phone see §topbar-patterns/mobile-bottom-bar.
+- A Globe point, a Pulse event, a search result and an object named in a
+  story or article open the Atlas entry or event page for that thing.
+  Entries link to the entries they belong with, by name.
+- Search is one dialog over everything, opened from the bar, with
+  Command or Control K, or with `/`. Results are grouped by kind: places,
+  journeys, species, research assets, missions and events, organizations,
+  Science, data sources, glossary and pages. It is a catalogue search;
+  there is no text corpus behind it.
+- A claim with a marker opens the evidence drawer: claim, observation,
+  source.
+- A tour moves the Globe and pauses when the visitor takes the controls.
+- A dive site's entry has a "Plan This Dive" button into the Lab
+  (BA-02 §6). Neither the button nor the simulator is in the mock-up.
+- A story flies the Globe to a place and moves the time scrubber, so the
+  two agree on the time (BA-02 §3, §5). The mock-up does not show it.
 
 ## url-structure
 
-The routes of BA-04 §7.1.
+One address per thing. "Locked" is BA-04 §7.1; "proposed" is not yet
+decided; "open" has no address yet. The mock-up's `?f=` chooses between
+design flavours and is not part of the product.
 
-| Route | Surface | Rendering |
-|---|---|---|
-| `/` | Globe | Shell prerendered; panels fill from the platform API (BA-04 §7.3) |
-| `/pulse` | Pulse | Runtime fetch from the platform |
-| `/stories` | Stories | Prerendered |
-| `/atlas/{kind}/{id}` | Atlas | Prerendered for curated objects; runtime for events and other changing data |
-| `/science` | Science | Prerendered; live charts fill from the platform |
-| `/lab` | Lab | Prerendered; the decompression engine runs client-side with no platform dependency |
-| `/data` | Sources and credits | Prerendered; dataset records exported at build time |
+| Page | Address | Mock-up | Status |
+|---|---|---|---|
+| Home | `/` | `index.html` | Decided (owner, 2026-12-24) |
+| Globe | `/globe` | `explore.html` | Decided (owner, 2026-12-24); amends BA-04 §7.1 |
+| Pulse | `/pulse` | `pulse.html` | Locked |
+| Stories index | `/stories` | `stories-index.html` | Locked |
+| A story | `/stories/{id}` | `stories.html` | Proposed |
+| Atlas index | `/atlas` | `atlas.html` | Proposed |
+| Catalogue of a kind | `/atlas/{kind}` | `places.html`, `species.html`, `vessels.html`, `missions.html`, `organizations.html` | Proposed |
+| An Atlas entry | `/atlas/{kind}/{id}` | `vessels.html?id=alvin`, `place.html`, `event.html` | Locked. Each entry is a page of its own, prerendered; on its catalogue it opens as the panel, and reached directly it shows the same content. The mock-up's separate full page for a place folds into the panel and the feature article (owner, 2026-12-24) |
+| A feature article | `/atlas/{kind}/{id}/story` | `migration.html?id=sardine-run` | Decided (owner, 2026-12-24) |
+| Science | `/science`, with `#` for a chapter or term | `science.html#vents` | Locked; fragments as built |
+| Lab | `/lab` | `lab.html` | Locked |
+| Sources and credits | `/data` | `sources.html` | Locked |
+| Credits, Colophon, Library | `/credits`, `/colophon`, `/library` | `credits.html`, `colophon.html`, `library.html` | Proposed (RFC-007) |
+| Research ships | open | `ships.html#falkor` | Open |
 
 Atlas kinds: place, species, asset, mission, organization, person,
-event (BA-00 §7; the owner's C5, 2026-12-24). An id that exists in the
-platform is the platform's stable id, so a link survives a re-ingest.
-Deep links carry over as Atlas paths, for example
-`/atlas/asset/calypso`.
+event (BA-00 §7; owner, 2026-12-24). An id that exists in the platform
+is the platform's stable id, so a link survives a re-ingest. A journey
+is a place entry, not a kind.
+
+State carried in a query on those addresses:
+
+| Query | Meaning | Where |
+|---|---|---|
+| `img={n}` | The gallery is open at picture n | A catalogue or entry address (RFC-007) |
+| `hero={id}` | A highlight is open | The Globe |
+| `tour={id}&ep={id}&t={seconds}` | A tour's position; it reopens paused | The Globe (RFC-008) |
+
+The mock-up's `?id=` stands for the path segment `{id}`: the product
+address of `vessels.html?id=alvin` is `/atlas/asset/alvin`.
 
 ## shell-regions
 
@@ -170,127 +223,199 @@ The persistent regions of the shell, and where each sits.
 
 | Region | Placement | Notes |
 |---|---|---|
-| Global bar | Top (desktop), bottom (mobile) | See topbar-patterns |
-| Layer panel | Bottom-left, Globe only | Compact, floating |
-| Time scrubber | Bottom edge | Shared by the Globe and data stories |
-| Side panel | 380px from the right edge, Globe | Feature card ending in an Atlas link |
-| Evidence drawer | Slides from the right (desktop), from the bottom (mobile) | Caption-size, data in monospace |
-| Depth indicator | Right edge, depth-sensitive surfaces | Vertical scale, monospaced, informational |
-| Command palette | Opened from the global bar | Search |
-| Science Lens panel | Floating, bathypelagic register | Each surface renders its own annotations |
-| Story player | Over a story page | Chapter markers and a progress bar |
+| Global bar | Top | Every page |
+| Phone bar | Fixed to the bottom, below 900px | Five items |
+| Footer | End of the page | One line on Bathys, the licences, Sources and credits, "Spot an error?", Credits, Colophon, Library. Not on the Globe |
+| Search dialog | Over the page | §navigation |
+| Language menu | Under the language button | The fourteen languages, each in its own name |
+| Evidence drawer | From the right, 420px wide, from 900px up; from the bottom below | Claim, observation, source |
+| Entry panel | Right edge, 520px; the whole screen below 600px | Atlas catalogues (UXS-002) |
+| Globe side panel | Right, 380px; in the page flow below 900px | Ends in the Atlas link |
+| Layer panel | Left, 270px; in the page flow below 900px | Globe only |
+| View controls | Top of the Globe | Altitude, go below the surface, zoom, reset, north up, relief |
+| Time scrubber | Bottom edge of the Globe; in the page flow below 900px | 1981 to today, with 1 y, 10 y and All ranges |
+| Tour player | Bottom right; above the phone bar on a phone | Captions, episodes, transcript |
+| Story player | Under a story | Play, chapter marks, progress and time |
+| Gallery | Over the page | Opens a picture large, with its credit |
+
+The mock-up has no depth indicator on the right edge and no Science Lens
+panel, both of which BA-05 §6.1 and §8 name.
 
 ## state-persistence
 
 What state is shared across surfaces and what survives a visit.
 
+- Nothing is stored in the browser: no cookies, no localStorage, no
+  sessionStorage (TA §constraints/no-browser-storage; owner, 2026-12-23).
+  State that must survive a reload or a share lives in the address
+  (§url-structure).
+- The open Atlas entry, the open gallery picture, a Globe highlight and a
+  tour's position are in the address. The address is replaced, not added
+  to history, as each changes.
+- Catalogue filter, view and panel tab, Globe layers, zoom and time are
+  not in the address and reset on reload.
+- The depth register follows the page; it is not user state.
 - The time cursor is one state, shared by the Globe and data stories.
-- The active depth register follows the route and the content; it is not
-  user state.
-- The Science Lens is global display state, held as an attribute on
-  the root element so CSS reacts to it.
-- The Globe state holds the active layers, the viewport depth, the
-  selected feature and the time cursor (BA-04 §7.2).
-- The Lab is stateless by design: it saves no dive plan.
-- The story player resumes from where the listener left within the
-  visit.
-- Nothing persists between visits: no cookies, no localStorage, no
-  sessionStorage (owner, 2026-12-23; BA-04 §4.1). The quality tier is
-  detected again on each visit.
+- The Lab saves nothing.
+- V1 is public in English, so it has no language choice to keep (owner,
+  2026-12-24). The mock-up keeps the choice in localStorage, which the
+  constraint rules out; whether the language becomes part of the address
+  when the other thirteen arrive is open.
+- The quality tier is detected again on each visit.
 
 ## entry-points
 
-How a visitor arrives, taken from the four journeys of BA-02 §10.
+How a visitor arrives.
 
 | Entry | Lands on | Typical next step |
 |---|---|---|
-| The site root | Globe | A layer, a time scrub, a feature, its Atlas page |
-| A shared Atlas link | An Atlas page | Related objects, the story that features it, the Globe |
-| A search result | An Atlas page, story or Science chapter | The same |
-| A Pulse event or a "this month" item | The event's or object's Atlas page | The evidence drawer |
-| A "Plan This Dive" button | Lab with the site's profile | Compare models, change gas |
-| The Sources and credits page | `/data` | A source, its licence, its credit and a link to the provider's download |
+| The wordmark | Home | Search, the Globe, the ocean today |
+| The site root | Globe | A highlight, a layer, the descent, an Atlas entry |
+| A shared Atlas address | The entry, its panel open over the catalogue | Linked entries, its feature article |
+| A shared picture or tour address | The picture, or the tour paused at its place | Play, or close and look around |
+| A search result | An entry, article, Science chapter, source or term | The same |
+| A Pulse event | The event's page | The evidence drawer, the place, the Globe |
+| The Sources and credits page | `/data` | A source and its provider |
 
 ## surface-map
 
-Which surface links to which, as the concept documents describe them,
-and which document defines each. Update this table when a PRD or UXS is
-added.
+Which surface links to which, and which documents define each. Update
+this table when a PRD or UXS is added. UXS-003, the shell, applies to
+every row.
 
 | Surface | Links out to | Linked from | PRD | UXS |
 |---|---|---|---|---|
-| globe | every other surface; atlas (feature card) | entry point; stories (a story flies the Globe) | PRD-001 | none |
-| pulse | atlas (events and "this month" items) | globe (Events layer) | PRD-002 | none |
-| stories | atlas (objects), science (chapters), globe (site stories) | globe, atlas ("stories that feature this object"), search | PRD-003 | none |
-| atlas | atlas (related objects), stories, lab ("Plan This Dive") | globe, pulse, stories, search | PRD-004 | UXS-001, UXS-002 |
-| science | atlas (objects a chart concerns) | every surface (Science Lens), stories (essays) | PRD-005 | none |
-| lab | science (Science Lens) | atlas ("Plan This Dive") | PRD-006 | none |
-| data | none inside the app | the global bar | PRD-007 | none |
+| globe | atlas (side panel) | the bar, home, pulse (event page), science | PRD-001 | UXS-004 (planned, wave 3) |
+| pulse | atlas (events, places) | the bar, home, science | PRD-002 | UXS-005 (planned, wave 3) |
+| stories | atlas (places, species) | the bar, home | PRD-003 | UXS-006 (planned, wave 3) |
+| atlas | globe, pulse, data ("Spot an error?"), atlas (linked entries, articles) | every surface but lab, and search | PRD-004 | UXS-001, UXS-002, UXS-010 (planned, wave 3) |
+| science | atlas, globe, pulse, lab | the bar, home | PRD-005 | UXS-007 (planned, wave 3) |
+| lab | none | the bar, science | PRD-006 | UXS-008 (planned, wave 3) |
+| data | providers | the bar, the footer, home, entries ("Spot an error?") | PRD-007 | UXS-009 (planned, wave 3) |
+
+Home's visual contract is UXS-010 (planned, wave 3).
 
 ## shared-tokens
 
-The token vocabulary all surfaces inherit. **Every token here is a
-proposal pending the moodboard.** The names are carried from BA-05 and
-become the vocabulary of the UXS documents unless the moodboard changes
-them; the values stay in BA-05 §2 and §3 until they are fixed, then move
-here. A token belongs here only if no second surface would want a
-different value; a surface-specific token is defined in its own UXS.
+The tokens more than one surface uses with one value, as the mock-up's
+chosen flavour sets them (`base.css`, `flavors.css`, the block
+`[data-f="lumen"]`). A surface-specific token is defined in its own UXS.
+
+### colour-tokens
+
+| Token | Value | Purpose |
+|---|---|---|
+| `--bg` | `#050b14` | Page ground |
+| `--ink` | `#e6f4f7` | Text |
+| `--muted` | `#9db3bf` | Secondary text, stamps, labels |
+| `--rule` | `rgba(230, 244, 247, 0.12)` | Hairlines and borders |
+| `--accent` | `#f2b84b` | Interactive and current elements, focus |
+| `--link` | `#f6d999` | Links in text |
+| `--bar-bg` | `rgba(5, 11, 20, 0.97)` | Global bar and phone bar |
+| `--drawer-bg` | `#071624` | Evidence drawer |
+| `--ui-bg` | `rgba(7, 22, 36, 0.78)` | Panels floating over the globe |
+| `--ui-blur` | `blur(10px)` | Behind `--ui-bg` |
+| `--field` | `rgba(230, 244, 247, 0.04)` | Form fields |
+| `--btn-bg` / `--btn-ink` | `#f2b84b` / `#03131c` | The primary button |
+| `--chart` | `#8fd17a` | A chart's data line |
+| `--chart-fill` | `rgba(143, 209, 122, 0.07)` | Under the line |
 
 ### depth-register-tokens
 
-Each depth register (BA-05 §2.1, Register 0 to 5) defines the same set
-by name; the value differs by register.
+A register changes the page ground and nothing else: text, accent and
+the other tokens hold at every depth.
 
-| Token | Purpose |
-|---|---|
-| `--color-bg-primary` | Main background |
-| `--color-bg-secondary` | Card and panel background |
-| `--color-text-primary` | Body text |
-| `--color-text-secondary` | Secondary text |
-| `--color-accent` | Interactive elements |
-| `--color-surface` | Frosted card and panel fill (Register 0) |
-| `--glow-color` | Glow effects |
-| `--biolum-color` | Bioluminescence, none in the shallow registers |
-| `--biolum-secondary` | Second bioluminescence colour (Register 4) |
+| Register | Ground | Where |
+|---|---|---|
+| 1 | `#061626` | Globe, Pulse, Atlas, Lab |
+| 2 | `#040e1b` | Stories, Science |
+| 3 | `#030913` | Sources and credits, a deep place |
+| 4 | `#000000` | The abyss zone |
+
+Registers 0 (surface) and 5 (Cousteau) of BA-05 §2.1 are not in the
+mock-up. Whether the Cousteau collection gets a register of its own is
+open.
 
 ### semantic-tokens
 
-| Token | Purpose |
-|---|---|
-| `--color-danger` | Error states, oxygen toxicity warning |
-| `--color-warning` | Approaching limits |
-| `--color-success` | Within limits |
-| `--color-iucn-lc`, `--color-iucn-nt`, `--color-iucn-vu`, `--color-iucn-en`, `--color-iucn-cr`, `--color-iucn-ex` | IUCN status, always with a text label |
-| `--color-verify-confirmed`, `--color-verify-detected`, `--color-verify-retracted` | Event verification status, always with a text label |
-| `--color-anomaly-warm`, `--color-anomaly-cool` | Ends of the diverging anomaly scale; the midpoint is the climatology baseline |
+| Token | Value | Purpose |
+|---|---|---|
+| `--ok` | `#8fd17a` | Confirmed; a strong rating |
+| `--warn` | `#ffb86b` | Detected; a moderate rating; "to verify" in the mock-up |
+| `--muted` | `#9db3bf` | Retracted, struck through; a weak rating |
+| `--iucn-cr` | `#ff8a94` | Critically Endangered |
+| `--cool` / `--mid` / `--warm` | `#3a6fd8` / `#0b2a3a` / `#ff7a5a` | The diverging anomaly scale |
+| `--c-place` | `#f2b84b` | Kind dot: places |
+| `--c-species` | `#8fd17a` | Kind dot: species |
+| `--c-vessel` | `#ffb86b` | Kind dot: research assets, organizations, people |
+| `--c-exp` | `#d86bff` | Kind dot: missions, events, journeys |
+
+A status, a kind and a scale always carry a word or a legend, never
+colour alone. The other IUCN categories and a danger colour have no
+value yet.
 
 ### type-tokens
 
-Roles, not values (BA-05 §3): display, headline, title, body large,
-body, label, data, data large, caption. Display, body and label use one
-sans family; data uses a monospace family. Fonts are chosen after the
-moodboard.
+| Token | Value | Purpose |
+|---|---|---|
+| `--display-font` | Figtree, weight 300, tracking -0.02em | Headings |
+| `--text-font` | Figtree | Body |
+| `--label-font` | Figtree, upper case, letter-spaced | Labels and bar items |
+| `--name-font` | Bodoni Moda italic | Names of places, species and linked objects |
+| `--mono-font` | JetBrains Mono, tabular figures | Data, depths, dates, stamps |
+
+The feature article adds a serif for reading (UXS-001). Fonts are served
+by Bathys. The fonts for Arabic, Devanagari and Chinese, Japanese and
+Korean are open.
 
 ### motion-tokens
 
-Easing names: ocean ease in, ocean ease out, float, drift. Duration
-names: instant, fast, medium, slow, drift, current (BA-05 §4.2, §4.3).
-Motion values are tokens; the behaviour they animate belongs in RFCs.
+| Use | Value |
+|---|---|
+| Panel and drawer opening | 300ms, `cubic-bezier(0, 0, 0.2, 1)` (ocean ease in) |
+| A section emerging as it is scrolled to | 1200ms, `cubic-bezier(0, 0, 0.6, 1)` (drift) |
+
+Under reduced motion every animation and transition is off. The other
+names of BA-05 §4 stay there until a surface uses them. The behaviour
+motion drives belongs in RFCs.
 
 ### layout-tokens
 
-Breakpoints: below 768px mobile, 768 to 1199px tablet, 1200px and
-above desktop, written mobile first with `min-width` only. Minimum tap
-target 44px. Line length capped at 72 characters. Contrast: WCAG 2.1 AA
-(BA-05 §10.1).
+| Token | Value |
+|---|---|
+| `--gutter` | `clamp(16px, 4vw, 40px)` |
+| Shell breakpoint | 900px: below it the phone bar, above it the top labels |
+| `--radius-ctl` | 999px: buttons, chips, badges |
+| Tap target | 44px minimum |
+
+Written mobile first. Other breakpoints, panel widths and corner radii
+differ by surface and are each UXS's own. Line length is capped at 72
+characters; contrast is WCAG 2.1 AA (BA-05 §10.1).
+
+### what-the-mock-up-replaced
+
+| BA-05 | Now |
+|---|---|
+| Six registers, each a full palette (§2.1), light aqua at Register 0 | Four dark grounds; one set of colours above them |
+| Accent `#00B4D8`, `#48CAE4`, `#0096C7` | `--accent` `#f2b84b`; no turquoise |
+| Text `#CAF0F8`, `#90E0EF` | `--ink` `#e6f4f7`, `--muted` `#9db3bf` |
+| Grounds `#023E8A`, `#03045E`, `#010018` | `#061626`, `#040e1b`, `#030913` |
+| `--color-*` token names | The names in the tables above |
+| Inter for all text, weight 200 display (§3) | Figtree, Bodoni Moda for names, weight 300 |
+| Breakpoints 768px and 1200px (§9) | The shell switches at 900px |
+| Glow and bioluminescence tokens | No shared token; glows are each surface's own |
 
 ### surface-specific
 
-Not shared. `--cousteau-red` and `--calypso-gold` belong to the Cousteau
-collection UXS, which uses Register 5.
+Not shared: the paper tokens of the feature article (UXS-001), the
+catalogue's grounds, status colours and operator colour (UXS-002), and
+the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.7 · 2026-12-24 · Rewritten against the mock-up: Home and the footer pages, the bars as built, the address of
+  every page type, shell regions, state in the address, and the chosen flavour's token values in place of the
+  proposals. `globe-no-chrome` becomes `globe-chrome`. PRD and UXS numbers follow the definition set.
 - v0.6 · 2026-12-24 · UXS-002 (the Atlas catalogue card and panel) added to `surfaces` and `surface-map`.
 - v0.5 · 2026-12-24 · Owner decision: every Atlas kind uses the one card-and-panel pattern; only feature articles differ.
 - v0.4 · 2026-12-24 · UXS-001 (the Atlas feature article) added to `surfaces` and `surface-map`.

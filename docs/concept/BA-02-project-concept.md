@@ -2,7 +2,13 @@
 
 ## BA-02 · Project Concept
 
-> v0.4 · Draft · December 2026
+> v0.5 · Draft · December 2026
+> What changed in v0.5 (2026-12-24): the owner's decisions of
+> 2026-12-23 and 2026-12-24 and the finished mock-up are written in:
+> V1 is everything in the mock-up, the Atlas has seven kinds and one
+> card-and-panel pattern, species are curated cards, there are no
+> accounts. See the Changelog.
+>
 > What changed in v0.4: scope is narrower and clearer. Bathys is
 > Orrery for the ocean (educational, 3D, stories) on top of a platform
 > that holds ocean data with evidence. News, incidents taken from
@@ -61,13 +67,21 @@ Built on the same philosophy as the orrery that preceded it. See BA-01
 (Vision) for why Bathys exists and who it is for. This document
 describes what it is and how it works.
 
-**Public first, sources open (owner, 2026-12-23).** The audiences are the four of BA-01: the three of v0.2 —
-curious non-specialist, the diver, the student or researcher. Bathys
+**Public first, sources open (owner, 2026-12-23).** The audiences are the four of BA-01: the three of v0.2
+(curious non-specialist, the diver, the student or researcher) and the
+person who wants to know where the numbers come from. Bathys
 does not redistribute provider data. It shows where every number comes
 from and links to the provider's own download (section 9). An MCP
 server comes later and explains, with citations and links; it does not
-export data. Bathys has no analyst workspace, no accounts for private data and no paid
-tiers.
+export data. Bathys has no analyst workspace, no accounts and no paid
+tiers: everything is open (owner, 2026-12-24).
+
+**V1 (owner, 2026-12-24).** The first release is everything the mock-up
+in `web/mockup/` shows, built in one pass. This amends decision D2,
+which planned two slices. An entry is shown only when every fact in it
+has a source, and species are curated cards only (ADR-011). Bathys
+grows after V1. Where this document and the mock-up differ on what a screen shows,
+the mock-up is the reference.
 
 **What Bathys covers.** Three kinds of content, all from the same
 platform:
@@ -95,25 +109,32 @@ gives the data meaning.
 ## 2. How Bathys Is Organised
 
 Seven surfaces, replacing the six fixed tabs of v0.2. Each is built on
-the platform's objects: places, species, vessels, expeditions, people,
-events and stories.
+Bathys's objects: places, species, research assets, missions,
+organizations, people, events and stories. Pages are prerendered from
+files authored in the web repository; what changes daily is read from
+the `ocean` extension's routes, on the site's own origin (owner,
+2026-12-24; ADR-003; BA-04 §4.1).
 
 | Surface | Route | Core idea |
 |---------|-------|-----------|
-| **Globe** | `/` | The entry point. Real bathymetry, layers fed by the platform, a time scrubber from 1981 to today. Every feature opens its Atlas page. |
+| **Globe** | `/globe` | The first surface. Real bathymetry, layers fed by the platform, a time scrubber from 1981 to today. Every feature opens its Atlas page. |
 | **Pulse** | `/pulse` | The ocean today and this year: anomalies, heatwaves, bleaching alerts, storms, each with its evidence, plus a "this month in the ocean" strip. |
-| **Stories** | `/stories` | Narratives built on data and curated content: guided and audio tours, expedition arcs, timelines, essays, data stories. |
-| **Atlas** | `/atlas/{kind}/{id}` | One page per object: places, species, research assets (ships, submersibles, robots, floats, habitats), missions (expeditions, cruises, programmes), organizations, people, events. Timeline, evidence, related objects, data panels. |
+| **Stories** | `/stories` | Narratives built on data and curated content: guided tours, expedition arcs, timelines, essays, data stories. |
+| **Atlas** | `/atlas/{kind}/{id}` | One address per object: places, species, research assets (ships, submersibles, robots, floats, habitats), missions (expeditions, cruises, programmes), organizations, people, events. A card and panel, or a feature article where there is a story to tell. |
 | **Science** | `/science` | The six pillars, now with live charts from the platform. |
 | **Lab** | `/lab` | Interactive instruments: decompression simulator, freediving model, physics explorers. |
 | **Sources and credits** | `/data` | Where this comes from: each source, its licence, its credit line and a link to the provider's own download. Credits and Library. No data downloads and no public data API (owner, 2026-12-23). |
+
+The mock-up also has a Home page, with the ocean today first and search
+in the header of every page (owner, 2026-12-24, mockup plan C11).
+Home answers `/` and the Globe is at `/globe` (owner, 2026-12-24).
 
 ### Where the v0.2 content went
 
 | v0.2 | Now |
 |------|-----|
 | Tab 1 Ocean Globe | Globe (section 3) |
-| Tab 2 Expeditions: mission cards, vessel cards, fleet entries, researcher cards, expedition timeline | Atlas objects (section 6); the timeline becomes a view of the Atlas expedition index; expedition arcs become stories (section 5) |
+| Tab 2 Expeditions: mission cards, vessel cards, fleet entries, researcher cards, expedition timeline | Atlas objects (section 6); the timeline becomes a view of the Atlas mission catalogue; expedition arcs become stories (section 5) |
 | Tab 2 Underwater Habitats: four dedicated sections | Story collection "Habitats" under Stories (section 5); habitat objects in the Atlas |
 | Tab 3 Cousteau: six layers | Story collection "Cousteau" under Stories (section 5); Calypso, SP-350, Conshelf stations and the people in the Atlas |
 | Tab 4 Science | Science (section 7) |
@@ -148,8 +169,9 @@ Terrain comes from GEBCO; temperature and currents at any depth from
 Copernicus Marine, shown as a depth slice, a vertical cross-section,
 or a 3D volume. Prototype 01 ran all three: the volume is ray-marched
 but only partly works (at flat viewing angles it reads as an opaque
-sheet, and its look is untuned), so it stays an experiment. This
-explorer is slice 2 (owner decision D2, 2026-12-23). A depth scale and the
+sheet, and its look is untuned), so it stays an experiment. The
+explorer is part of V1 (owner, 2026-12-24, amending D2, which made it
+slice 2). A depth scale and the
 relief exaggeration in use stay on screen (BA-04 §19A, BA-05 §5.3).
 
 **The time scrubber.** A scrubber along the bottom edge runs from 1981
@@ -180,6 +202,11 @@ showing the nearest date.
 - **Research Vessels** — where the major research ships are now, each opening its Atlas page (🔶 PROPOSED, BA-04 §3.1).
 
 The single list of layers is BA-04 §3.1; a layer ships when its source has a platform job.
+
+**Places of interest** (owner, 2026-12-24). The layers carry places
+worth stopping at, such as a wreck, a reef or a vent field: a tap opens
+a card and zooming in brings more detail, down to a model. Which
+records and tiers carry this is open (RFC-010).
 
 Clicking any marker or polygon opens a side panel (380px from right
 edge) with a feature card. The card links to the object's Atlas page,
@@ -247,14 +274,15 @@ is not a monitoring service. Each item shows when it was last updated
 and by which source, so a reader can judge how fresh it is.
 
 Each event is an Atlas object with its own page and timeline; Pulse
-is a feed of them. Pulse's storm tracks come from NOAA IBTrACS (BA-03 §4.1); the MVP
-starts with one temperature anomaly product and one storm-track feed.
+is a feed of them. Pulse's storm tracks come from NOAA IBTrACS (BA-03 §4.1); the first
+temperature anomaly product is OISST (BA-03 §0.3).
 
 ---
 
 ## 5. Stories
 
-Narratives written by people, built on the platform's data and on
+Narratives written by people, or drafted with a language model and
+reviewed by the owner (ADR-002), built on the platform's data and on
 curated content. Every story cites its evidence and works in the depth-gradient register of
 its subject.
 
@@ -264,8 +292,8 @@ Bathys has five story forms. They share one mechanism: a story is an
 ordered list of beats, and each beat can drive the interface. The
 mechanics follow those proven in the orrery, adapted to the ocean.
 
-**Audio tours.** A tour is an ordered list of narrated episodes, played
-one after another. Each episode carries timed stages: at a given
+**Guided tours** (also called audio tours). A tour is an ordered list of
+narrated episodes, played one after another (RFC-008). Each episode carries timed stages: at a given
 second of the narration the interface acts, for example flashing a
 panel, scrolling to an element, showing a caption cue, zooming or
 rotating the Globe, or navigating to another page. Stages point at
@@ -303,10 +331,12 @@ North Atlantic in 2023*, a year of the basin's temperature told as a
 story. The Globe scrubber runs from January to December; phases mark
 the spring bloom, the onset of the marine heatwave, its peak, and its
 end; each phase narrates what the chart shows and links to the events
-and Atlas objects around it. The story is written by a person. The data
+and Atlas objects around it. The story is written by a person, or
+drafted and reviewed (ADR-002). The data
 that draws it comes from the platform, and the story shows its
 evidence like any other claim. A data story can be rebuilt for another
-year or basin, but the narration is rewritten, not generated.
+year or basin, but the narration is rewritten and reviewed, not
+generated from the data.
 
 **Every data story and every Pulse chart ends in a method block** with
 the same seven parts, in this order: *What it shows*, *Why it matters*,
@@ -563,44 +593,51 @@ deliberately correcting the US-centric bias of most ocean exploration
 history.
 
 **The timeline** — horizontal, scrubable, 1930s to present. Key events
-as sized dots. It is a view of the Atlas expedition index: each dot
-opens its expedition's page, and an expedition with a story arc offers
-to play it. The same expedition dots appear on the Globe scrubber.
+as sized dots. It is a view of the Atlas mission catalogue: each dot
+opens its mission, and a mission with a story arc offers
+to play it. The same dots appear on the Globe scrubber.
 
 Featured expedition arcs: bathysphere dives (1930–34), Calypso
 expeditions, Project Tektite, Titanic discovery, DEEPSEA CHALLENGER,
 Five Deeps, Pristine Seas missions, current Schmidt and OceanX
-expeditions. Each is an expedition card in the Atlas; the featured ones
+expeditions. Each is a mission in the Atlas; the featured ones
 also get a story arc with phases.
 
 ---
 
 ## 6. Atlas
 
-One page per object, at `/atlas/{kind}/{id}`. The kinds: **places**
-(regions, dive sites, MPAs, vents, trenches), **species**, **vessels**,
-**habitats**, **fleets**, **expeditions**, **people**, **institutions**
-and **events**. The Globe, Pulse, Stories and search all open Atlas
-pages; the Atlas is where an object's facts live once.
+One address per object, `/atlas/{kind}/{id}`. The kinds, set by the
+owner on 2026-12-24: **place** (regions, dive sites, protected areas,
+vents, trenches, wrecks, reefs), **species**, **research asset**,
+**mission**, **organization**, **person** and **event**. The Globe,
+Pulse, Stories and search all open Atlas addresses; the Atlas is where
+an object's facts live once. An entry is shown only when every fact in
+it has a source (owner, 2026-12-24).
 
 ### Anatomy of an Atlas page
 
-Every page has the same bones, so a reader who has learned one has
-learned all:
+Every kind uses one pattern (owner, 2026-12-24; ADR-006): a page of cards under a
+row of kind tiles, and a panel that opens on a card, has its own
+address, and on a phone is the whole screen (UXS-002). A catalogue page
+also offers a list and a view of the same entries (owner, 2026-12-24,
+mockup plan C13). The panel's tabs are:
 
-- **Card** — the curated fields for its kind (templates below).
-- **Timeline** — what happened to or at this object, in order: a
-  vessel's missions, a place's expeditions and protected-area changes,
-  a person's career, a species' recorded occurrences by year.
-- **Data panels** — live charts from the platform where the object has
-  data: a region's temperature series against its climatology, a
-  species' occurrence map, a protected area's size and status.
-- **Evidence** — every claim on the page opens the evidence drawer
-  (section 9): the dataset, version, variable, time and area for an
-  observation, or the source record for a curated or feed-fed field.
-- **Related objects** — vessels to expeditions to people to places to
-  species, linked both ways.
-- **Stories** — the stories that feature this object.
+- **Overview** — three figures, the overview text and links to related
+  entries.
+- **Story** and **Missions** — only where the entry has one.
+- **Pictures** — the entry's gallery.
+- **Data** — every figure as a table.
+- **Sources** — the pages the facts were read on.
+
+The one exception is the **feature article** (UXS-001): the long form
+for a subject with a story to tell, such as a migration or a home range.
+Data panels from the platform (a region's temperature series, a species'
+occurrence map), the timeline and the evidence drawer belong to the
+object; where they sit in the panel is not drawn yet. The mock-up builds
+the pattern for research assets, missions, organizations, places and
+species; it has no catalogue of people, and it gives an event its own
+page.
 
 Where a curated field and a structured source disagree, the page shows
 both with their sources.
@@ -610,14 +647,15 @@ both with their sources.
 The six structured sources (BA-03 holds access and terms) keep the
 Atlas current:
 
-- **Expeditions** get live dive logs and highlights from NOAA Ocean
-  Exploration, Schmidt Ocean Institute and Ocean Exploration Trust,
-  while the expedition is at sea.
+- **Missions** that are at sea get structured facts (dates, positions,
+  vessel, site, links) from NOAA Ocean Exploration, Schmidt Ocean
+  Institute and Ocean Exploration Trust; log text is not copied (BA-03
+  §4.4).
 - **Species** get a "described" date from WoRMS and a Red List status
   history from IUCN.
 - **Places** that are protected areas get their WDPA changes on the
   timeline, such as a new or changed area.
-- **Vessels** get their current position from the research vessel
+- **Research ships** get their current position from the research vessel
   position source.
 - **Reefs and coral regions** get Coral Reef Watch alerts and outlooks
   in their data panels.
@@ -627,7 +665,14 @@ panels; it does not overwrite a card.
 
 ### Expeditions (missions and expeditions)
 
-Each entry is a structured expedition card answering:
+A **mission** is an expedition, a research cruise, a single dive notable
+on its own, or a programme whose parts are child missions (owner,
+2026-12-24). Missions are chosen for good stories that differ in era,
+ocean, machine and purpose, not loaded in bulk. An expedition or a dive
+carries a story of six to eight dated beats, reviewed by a second
+reader; a programme carries none.
+
+Each entry answers:
 
 - *The question* — what scientific or exploratory question motivated this mission
 - *Who* — lead researchers, institution, vessels deployed
@@ -644,22 +689,25 @@ Pristine Seas missions, current Schmidt and OceanX expeditions.
 
 ### Vessels and submarines
 
-Five categories of vessel cards. Fleet entries as a special
-wider card type providing institutional context.
+These are **research assets**: things that carry instruments into or
+onto the ocean, whether they move or not (ships, crewed submersibles,
+robots on a cable, free robots and floats, satellites, observatories,
+habitats). A tagged animal is an observation of a species, not an asset
+(owner, 2026-12-24).
 
-**Vessel card template fields:**
+**Research asset fields:**
 
-- Type (Research vessel / HOV / ROV / AUV / Habitat)
+- Type (research ship / crewed submersible / robot on a cable / free robot or float / habitat / towed sled)
 - Builder, operator, commission/active dates
 - Technical specs (length, displacement, depth rating, endurance)
 - Deployment method
 - Mother ship → deployed vehicle relationship (visual diagram)
-- Fleet membership (link to Fleet entry)
+- Operator (a link to its organization)
 - Key missions (3–5, linked)
 - Current status
 - Significance — what this vessel contributed that no other could
 
-**Research vessels** (tagged to their fleets):
+**Research ships:**
 Calypso · RV Atlantis · RV Falkor · RV Petrel · RRS Discovery ·
 RRS James Cook · RV Sonne · RV Meteor · RV Polarstern ·
 Marion Dufresne · Akademik Mstislav Keldysh · Xuelong 2 ·
@@ -676,9 +724,10 @@ VICTOR 6000 · Sentry · Nereid Under Ice
 
 ### Habitats (Atlas objects)
 
-Habitats are places, and have their own page kind. The four with
-dedicated story arcs (Sealab, Tektite, Aquarius, DEEP) link to them
-from their pages. Card-only habitats:
+An underwater habitat is a research asset, a stationary one, like a
+ship that stays put (owner, 2026-12-24). The four with
+dedicated story arcs (Sealab, Tektite, Aquarius, DEEP) are linked from
+their entries. Card-only habitats:
 
 - *Ben Franklin mesoscaphe (1969)* — Piccard fils, 30 days drifting the Gulf Stream. Card only.
 - *Hydrolab (1966–1985)* — 19 years, 700+ scientists. Scientific workhorse. Card only.
@@ -687,29 +736,14 @@ from their pages. Card-only habitats:
 
 ### Fleets
 
-**Fleet entries** are a special wider card type among the vessel pages.
-They explain the institutional program and link to all member
-vessels. Not a navigation level — an index card providing context.
-
-11 planned fleet entries:
-
-*Cousteau Fleet* — Calypso, SP-350, Sea Fleas, Conshelf I/II/III.
-*WHOI Fleet* — RV Atlantis, Alvin, Jason/Medea, Sentry, Nereid.
-*JAMSTEC Fleet* — RV Kairei, Shinkai 6500, Kaiko.
-*Ifremer Fleet* — Marion Dufresne, Nautile, VICTOR 6000.
-*Shirshov Fleet* — Akademik Mstislav Keldysh, Mir-1, Mir-2.
-*Chinese Deep Sea Fleet* — Xuelong 2, Fendouzhe, Deep Sea Warrior.
-*Schmidt Fleet* — RV Falkor, SuBastian. Open science model.
-*NOC / UK Fleet* — RRS Discovery, RRS James Cook, Autosub.
-*US Navy Sealab Program* — Sealab I, II, III.
-*NASA Tektite Program* — Tektite I, Tektite II.
-*DEEP Program* — Vanguard, Sentinel.
+A fleet is not a kind of its own: it is the list of research assets on
+its organization's page (owner, 2026-12-24).
 
 ### People (researchers and explorers)
 
 Globally representative roster. Each entry is an editorial card:
 portrait, biography, key expeditions, notable discoveries,
-links to related vessel and expedition cards.
+links to related research assets and missions.
 
 *Pioneers:* Hans Hass (Austria) · Jacques-Yves Cousteau (France, links to the Cousteau collection) · Don Walsh (USA) · Jacques Piccard (Switzerland) · Robert Ballard (USA)
 
@@ -719,9 +753,13 @@ links to related vessel and expedition cards.
 
 ### Species
 
-The species library. Four entry paths: By Taxonomy, By Depth Zone,
-By Geography, By Theme. Entering a depth zone shifts the interface
-to the corresponding depth register.
+The species library. In V1 it holds curated cards only: a card for each
+species that a feature article, a place or a story names, written and
+reviewed by the catalogue recipe, with no on-demand long tail and no
+bulk cards (owner, 2026-12-24). The mock-up enters it by kind tiles,
+like every catalogue. Four further entry paths (by taxonomy, depth zone,
+geography and theme) are not in the mock-up; entering a depth zone
+shifts the interface to the corresponding depth register.
 
 Data backbone: OBIS, IUCN Red List, WoRMS, FishBase, SeaLifeBase.
 Every species card cites its sources.
@@ -764,11 +802,14 @@ Search covers every Atlas object (species, places, research assets,
 missions, organizations, people, dive sites), the stories and the
 Science chapters (operator, 2026-12-22). Results group by object kind.
 It is a catalogue search, opened from a command palette as in Orrery;
-there is no text corpus behind it. Places and events are in the
-platform's search and graph from the first release (requirements R8 in
-`docs/wip/2026-12-23-platform-data-types-requirements.md`); their
-measured values are reached through them, not indexed. How search is
-built is decided by the platform RFC on non-text content types.
+there is no text corpus behind it. Curated content is found through a
+static index built with the site. Platform search is used from the
+start (owner, 2026-12-24) for places and events that come from data;
+their measured values are reached through them, not indexed. Two
+readings of the platform's code, not verified by a run, find that its
+search indexes only its two existing content types and not an
+extension's own rows, so this needs a platform change or another way
+(RFC-012).
 
 ---
 
@@ -807,7 +848,10 @@ other claim, and links to the Atlas objects it concerns.
 
 The most technically unique surface in Bathys. The decompression
 simulator does not exist anywhere as a free, beautiful, educational
-tool. Explicitly not a dive planning tool.
+tool. Explicitly not a dive planning tool. The simulator waits for the
+validation of its engine, and the Lab's other tools ship first (owner,
+2026-12-23, OQ-13); the mock-up shows light and pressure at depth and a
+dive profile, with the simulator marked as planned.
 
 The Lab is the v0.2 Dive Lab, minus the dive sites, which are now in
 the Atlas. A site's "Plan This Dive" button opens the simulator with
@@ -851,6 +895,10 @@ no public data API. The page lists:
 - **Credits** — data-driven page. Every institution, dataset,
   photograph, algorithm, and paper traceable. See BA-06 for the full
   provenance system.
+- **Colophon** — Bathys's own work: renders, maps, diagrams,
+  illustrations, writing, fonts and code. It says that illustrations
+  are generated with an image model; a picture's caption says "Bathys
+  illustration" and what it was checked against (owner, 2026-12-24).
 - **Library** — curated reading room. Organised by Bathys surface.
 
 ### Cross-cutting
@@ -860,6 +908,8 @@ data: dataset, product version, variable, time and area. For curated
 content and stories: the cited source. For an event: its source and
 its verification status (section 4). Bathys
 makes no machine-made claims, so there is no machine-generated label.
+Translated and drafted text is disclosed in its provenance record and on
+the Colophon (ADR-002).
 
 **Science Lens** — a toggleable overlay. Each surface renders its own
 annotations as floating panels in the bathypelagic register, and links
@@ -873,7 +923,7 @@ transition. The effect is a descent, not a page change.
 
 **Search** — one search across objects, stories and Science chapters (section 6).
 
-**Audio tour** — the narrated tour mechanism of section 5, available
+**Guided tour** — the narrated tour mechanism of section 5, available
 from any surface.
 
 **Corrections** — a correction or retraction updates the record and
@@ -931,7 +981,7 @@ Galápagos hotspot → the Atlas species page for a shark, with its
 occurrence map → Pulse: a marine heatwave in progress and its
 evidence, then "this month in the ocean" and an expedition now at sea
 with its latest dive → the data story *The North Atlantic in 2023* →
-Enric Sala's Atlas page and the Pristine Seas expedition → the
+Enric Sala's Atlas page and the Pristine Seas mission → the
 Cousteau collection, starting with *The Man*.
 
 **The diver** — Atlas: Thistlegorm → its depth and decompression
@@ -939,13 +989,15 @@ information and history → Plan This Dive → Lab: the 32m/45min
 profile, tissue bars recognisable from a dive computer → Bühlmann vs
 VPM-B comparison → nitrox 32 bottom time extension → oxygen toxicity
 curve explained visually. Then Cocos Island, where the page's
-temperature panel shows what the water has been doing this month.
+temperature panel shows what the water has been doing this month. (The
+simulator steps of this journey wait for the engine's validation,
+OQ-13.)
 
 **The student or researcher** — Science, climate pillar → the live
 sea-surface-temperature chart, named dataset and climatology in the
 evidence drawer → Bühlmann coefficient table in source code (Sources and credits:
-Credits link) → DOI to Bühlmann 2002 → the 1977 Alvin expedition's
-Atlas page and its story arc → *Riftia pachyptila* occurrence data →
+Credits link) → DOI to Bühlmann 2002 → the 1977 Alvin mission's
+entry and its story → *Riftia pachyptila* occurrence data →
 MBARI credited with data licence. Considers the project citable.
 
 **The person who wants to know where the numbers come from** (owner, 2026-12-23) —
@@ -966,7 +1018,7 @@ assistants comes later and explains with citations (BA-04 section 16).
 | **Dive planning software** | Does not save dive plans, does not connect to dive computers. It is the science behind the dive, not the operational tool. |
 | **Conservation campaign** | Presents conservation data honestly. Does not advocate for a specific position. The 30x30 progress bar is a fact, not a call to action. |
 | **Species identification app** | Does not support photo identification, field notes, or dive logging. |
-| **Encyclopaedia** | ~2,000 species in full cards, not 200,000. Coverage is curated. Long tail fetched on demand through the platform from OBIS and FishBase. |
+| **Encyclopaedia** | Coverage is curated. V1 has a species card only for a species that a feature article, a place or a story names, with no long tail (owner, 2026-12-24). |
 | **Academic journal** | Cites primary literature and uses real data. Not peer-reviewed. Credits page distinguishes data sources, literature, and curated content. |
 | **Tourism site** | Lists top 100 dive sites with honest depth and decompression information. Does not promote operators, liveaboards, or travel products. |
 | **Alerting service** | Pulse shows what is happening and when it was last updated. It sends no notifications and makes no promise of timeliness. Do not use it for safety decisions at sea or on the water. |
@@ -977,4 +1029,10 @@ assistants comes later and explains with citations (BA-04 section 16).
 
 ---
 
-*Bathys — BA-02 Project Concept · v0.4 · December 2026*
+## Changelog
+
+- v0.5 · 2026-12-24 · Owner decisions of 2026-12-23 and 2026-12-24 and the mock-up written in: V1 is everything in the mock-up built in one pass (amends D2); no accounts; the seven Atlas kinds, with research assets, missions and organizations in place of vessels, habitats, fleets, expeditions and institutions; one card-and-panel pattern with feature articles as the exception; an entry is shown only when every fact has a source; species as curated cards only; platform search from the start; places of interest on the Globe; guided tours and drafted text; the Colophon.
+
+---
+
+*Bathys — BA-02 Project Concept · v0.5 · December 2026*
