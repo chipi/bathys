@@ -626,11 +626,11 @@ gate produces its evidence. RFC-005 is not used.
 | RFC-008 | Guided tours and narration | Draft v0.3 | ADRs (pending) | The part that builds it (not yet named) | none |
 | RFC-009 | Usage analytics | Draft v0.2 | ADR (pending) | The part that builds it (not yet named) | none |
 | RFC-010 | Places of interest on the Globe, with the side panel | Draft v0.4 | ADRs (pending) | The part that builds it (not yet named) | none |
-| RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Planned, wave 2 | ADR (pending) | The part that builds it (not yet named) | OQ-33 |
+| RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.1 | ADR (pending) | The part that builds it (not yet named) | OQ-33 |
 | RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.1 | ADR (pending) | The part that builds it (not yet named) | none |
 | RFC-013 | Translation at build time | Draft v0.1 | ADR (pending) | The part that builds it (not yet named) | none |
-| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Planned, wave 2 | ADR (pending) | The part that builds it (not yet named) | OQ-26, OQ-28 to OQ-32, OQ-47 |
-| RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Planned, wave 2 | ADR (pending) | The part that builds it (not yet named) | none |
+| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.1 | ADR (pending) | The part that builds it (not yet named) | OQ-26, OQ-28 to OQ-32, OQ-47 |
+| RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.1 | ADR (pending) | The part that builds it (not yet named) | none |
 | RFC-016 | Development and operations | Draft v0.1 | ADR (pending) | The part that builds it (not yet named) | none |
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Draft v0.1 | ADR (pending) | The spike itself | none |
 | RFC-018 | The Lab's engines: what runs in the browser and how it is tested | Draft v0.1 | ADR (pending) | The part that builds it (not yet named) | OQ-13 |

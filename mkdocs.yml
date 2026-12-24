@@ -49,8 +49,11 @@ nav:
       - "RFC-003 Observation uncertainty": rfc/RFC-003-observation-uncertainty.md
       - "RFC-004 The content model": rfc/RFC-004-content-model.md
       - "RFC-006 MCP (deferred)": rfc/RFC-006-mcp.md
+      - "RFC-011 Tiles": rfc/RFC-011-tiles.md
       - "RFC-012 Search": rfc/RFC-012-search.md
       - "RFC-013 Translation at build time": rfc/RFC-013-translation-at-build-time.md
+      - "RFC-014 Sources": rfc/RFC-014-sources.md
+      - "RFC-015 The web application": rfc/RFC-015-web-application.md
       - "RFC-016 Development and operations": rfc/RFC-016-development-and-operations.md
       - "RFC-017 The spike": rfc/RFC-017-the-spike.md
       - "RFC-018 The Lab's engines": rfc/RFC-018-lab-engines.md
@@ -91,6 +94,7 @@ nav:
       - "Findings: PRD-005 to 007": wip/findings/w2-prd-b.md
       - "Findings: RFC-001, 002, 017": wip/findings/w2-rfc-a.md
       - "Findings: RFC-004, 012": wip/findings/w2-rfc-b.md
+      - "Findings: RFC-011, 014, 015": wip/findings/w2-rfc-c.md
       - "Findings: RFC-003, 006, 013, 016, 018": wip/findings/w3-rfc-d.md
       - "Findings: RFC-007 to 010": wip/findings/w3-rfc-e.md
       - "Findings: UXS-004 to 006": wip/findings/w3-uxs-a.md
