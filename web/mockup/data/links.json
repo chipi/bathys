@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T18:52:11+00:00",
+ "generated_at": "2026-12-24T19:07:44+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -139,6 +139,23 @@
    "status": 200
   },
   {
+   "url": "https://channelislands.noaa.gov/manage/resource/ship-strikes.html",
+   "label": "Channel Islands sanctuary: ship strikes and the speed zone",
+   "host": "channelislands.noaa.gov",
+   "source": "noaa",
+   "kind": "agency",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://oceanexplorer.noaa.gov/photogrammetry/muskallunge/",
    "label": "NOAA Ocean Exploration: USS Muskallunge model",
    "host": "oceanexplorer.noaa.gov",
@@ -188,6 +205,23 @@
    ],
    "last_checked": "2026-12-24",
    "status": 200
+  },
+  {
+   "url": "https://www.fisheries.noaa.gov/s3/2024-12/2023-sar-blue-whale-enp.pdf",
+   "label": "NOAA stock assessment, 2023",
+   "host": "www.fisheries.noaa.gov",
+   "source": "noaa",
+   "kind": "agency",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
   },
   {
    "url": "https://www.fisheries.noaa.gov/species/blue-whale",
@@ -394,8 +428,212 @@
    "status": null
   },
   {
+   "url": "https://baynature.org/?p=181925",
+   "label": "Bay Nature, July 2020",
+   "host": "baynature.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5214459",
+   "label": "Mexico: NOM-131-SEMARNAT-2010",
+   "host": "dof.gob.mx",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1002/ecog.07878",
+   "label": "Whittome et al. 2025, Ecography: no overall trend",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1016/j.cub.2020.08.105",
+   "label": "Oestreich et al. 2020, Current Biology",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1016/j.marenvres.2020.105201",
+   "label": "Busquets-Vass et al. 2021, skin isotopes",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1038/s41586-021-03991-5",
+   "label": "Savoca et al. 2021, Nature",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1038/s41598-020-64855-y",
+   "label": "Szesciorka et al. 2020, Scientific Reports",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1038/s41598-024-65827-2",
+   "label": "Dodson et al. 2024, Scientific Reports",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1111/1365-2435.14013",
+   "label": "Oestreich et al. 2022, Functional Ecology: autumn timing",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://doi.org/10.1111/con4.70099",
    "label": "Salinas-de-León et al. 2026, Conservation Letters",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1111/mms.12157",
+   "label": "Monnahan et al. 2015, Marine Mammal Science",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1111/mms.13132",
+   "label": "Whittome et al. 2024, Marine Mammal Science: the Gulf of California",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1126/sciadv.1500469",
+   "label": "Hazen et al. 2015, Science Advances",
    "host": "doi.org",
    "source": "other",
    "kind": "unclassified",
@@ -445,6 +683,74 @@
    "status": null
   },
   {
+   "url": "https://doi.org/10.1371/journal.pone.0098974",
+   "label": "Monnahan et al. 2014, PLoS ONE: catches",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1371/journal.pone.0102959",
+   "label": "Irvine et al. 2014, PLoS ONE",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1371/journal.pone.0177880",
+   "label": "Busquets-Vass et al. 2017, baleen isotopes",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1371/journal.pone.0183052",
+   "label": "Rockwood et al. 2017, PLoS ONE: ship strikes",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://doi.org/10.1371/journal.pone.0213741",
    "label": "Nalesso et al. 2019, PLoS ONE",
    "host": "doi.org",
@@ -477,6 +783,23 @@
    ],
    "last_checked": "2026-12-24",
    "status": 200
+  },
+  {
+   "url": "https://doi.org/10.1371/journal.pone.0266469",
+   "label": "Rice et al. 2022, PLoS ONE: falling pitch",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
   },
   {
    "url": "https://doi.org/10.17159/sajs.2019/5887",
@@ -613,6 +936,23 @@
    ],
    "last_checked": "2026-12-24",
    "status": 200
+  },
+  {
+   "url": "https://marinemammalhabitat.org/wp-content/uploads/imma-factsheets/SouthEastTropicalTemperatePacificOcean/Costa-Rica-Thermal-Dome-SouthEastTropicalTemperatePacificOcean.pdf",
+   "label": "IMMA factsheet: Costa Rica Thermal Dome",
+   "host": "marinemammalhabitat.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
   },
   {
    "url": "https://mg.co.za/the-green-guardian/2026-08-19-sardine-deaths-high-levels-of-pilchard-herpesvirus-found-in-south-african-fish/",
@@ -1227,6 +1567,23 @@
    "status": 200
   },
   {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6911174/fullTextXML",
+   "label": "Goldbogen et al. 2019, PNAS: the heartbeat",
+   "host": "www.ebi.ac.uk",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://www.eurekalert.org/news-releases/1155259",
    "label": "EurekAlert: the 2026 tagging study",
    "host": "www.eurekalert.org",
@@ -1346,6 +1703,40 @@
    "status": 200
   },
   {
+   "url": "https://www.int-res.com/abstracts/esr/v27/p219-232",
+   "label": "McKenna et al. 2015, Endangered Species Research",
+   "host": "www.int-res.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://www.int-res.com/abstracts/esr/v9/p13-21",
+   "label": "McDonald et al. 2009, Endangered Species Research",
+   "host": "www.int-res.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://www.marinemammals.gov.au/site/assets/files/1071/constantine-et-al_-2014-marine-biology-antarctic-feeding-ground.pdf",
    "label": "Constantine et al. 2014, Marine Biology",
    "host": "www.marinemammals.gov.au",
@@ -1448,6 +1839,23 @@
    "status": 200
   },
   {
+   "url": "https://www.sciencedaily.com/releases/2019/02/190226112405.htm",
+   "label": "ScienceDaily: the 2019 tagging study",
+   "host": "www.sciencedaily.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://www.seaturtlestatus.org/articles/2008/1/29/pacific-leatherback-sets-long-distance-record",
    "label": "State of the World's Sea Turtles: long-distance record",
    "host": "www.seaturtlestatus.org",
@@ -1485,6 +1893,23 @@
    "url": "https://www.vliz.be/imisdocs/publications/ocrd/368250.pdf",
    "label": "Teske et al. 2021, Science Advances",
    "host": "www.vliz.be",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://www.washington.edu/news/2014/09/05/california-blue-whales-rebound-from-whaling-first-of-their-kin-to-do-so/",
+   "label": "University of Washington News, 2014",
+   "host": "www.washington.edu",
    "source": "other",
    "kind": "unclassified",
    "tier": "core",
