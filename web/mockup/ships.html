@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-f="lumen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bathys mockup: Research ships</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="flavors.css">
+<script type="module" src="mockup.js"></script>
+</head>
+<body class="p-vessels">
+<div data-site-header></div>
+<main class="vessels ships" data-reg="1">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="atlas.html">Atlas</a> / <a href="vessels.html">Research assets</a> / <span aria-current="page">Research ships</span></nav>
+  <header class="v-head">
+    <h1>Research ships</h1>
+    <p>Four exploration ships in depth: what they are, what they carry, where they have been, and which of their data and pictures anyone may use. Every fact links to where it was read.</p>
+    <div class="seg" role="tablist" aria-label="Ship">
+      <button type="button" role="tab" aria-selected="true" aria-controls="okeanos" data-ship="okeanos">Okeanos Explorer</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="nautilus" data-ship="nautilus">E/V Nautilus</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="falkor" data-ship="falkor">Falkor (too)</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="oceanx" data-ship="oceanx">OceanXplorer</button>
+    </div>
+  </header>
+
+  <article class="ship" id="okeanos" role="tabpanel" aria-labelledby="okeanos-h">
+    <h2 id="okeanos-h">NOAA Ship Okeanos Explorer</h2>
+    <p class="label">Research asset · exploration ship · <a href="organizations.html">NOAA</a></p>
+    <p class="ship-lede">America's ship for exploring the unknown ocean. Built for the Navy as a surveillance ship in 1988, it was recommissioned by NOAA in 2008 and has explored since 2010, streaming its dives live to anyone online.</p>
+    <div class="ship-grid">
+      <dl class="facts">
+        <div><dt>Identifiers</dt><dd class="mono">IMO 8835114 · call sign WTDH · ICES 334A · R 337</dd></div>
+        <div><dt>Former name</dt><dd>USNS Capable (T-AGOS-16), launched 1988</dd></div>
+        <div><dt>Length</dt><dd class="mono">68 m (224 ft)</dd></div>
+        <div><dt>Speed, range</dt><dd class="mono">10 kn · 40 days · 9,600 nmi</dd></div>
+        <div><dt>Home port</dt><dd>Newport, Rhode Island</dd></div>
+        <div><dt>Seafloor mapping</dt><dd>Kongsberg EM 304 multibeam, since April 2021</dd></div>
+        <div><dt>Robots</dt><dd>ROV Deep Discoverer with the camera sled Seirios, rated to 6,000 m</dd></div>
+      </dl>
+      <section class="ship-side">
+        <h3>Missions</h3>
+        <p>Numbered EX + year + sequence (EX2605). NOAA's expedition list is machine-readable (132 entries in its API; 38 of them EX cruises since 2019).</p>
+        <ul class="ship-list">
+          <li><a class="chip k-exp" href="missions.html">EX2605</a> Cook Islands, Jul–Aug 2026: 14 ROV dives; a fossil whale jaw from about 3,600 m; polymetallic nodule fields</li>
+          <li><a class="chip k-exp" href="missions.html">EX2101</a> Apr–May 2021: the new multibeam tested, then the Blake Plateau mapped</li>
+          <li><a class="chip k-exp" href="missions.html">EX1902</a> May 2019: a likely 19th-century wooden sailing wreck found during equipment tests</li>
+        </ul>
+      </section>
+    </div>
+    <dl class="facts ship-use">
+      <div><dt>Data and tracks</dt><dd>Archived at NOAA NCEI per expedition, with track and dive maps and downloads of navigation, sensor and CTD data</dd></div>
+      <div><dt>Pictures</dt><dd>Public domain, credit "NOAA Ocean Exploration": Bathys may show them</dd></div>
+      <div><dt>Where it is now</dt><dd>A public live operations map (NOAA); terms of reuse not read</dd></div>
+    </dl>
+    <p class="stamp">Sources: NOAA Office of Marine and Aviation Operations; NOAA Ocean Exploration (about, EX2101, EX1902, EX2605, FAQ, media kit); NERC vocabulary C17 (334A); NOAA NCEI.</p>
+  </article>
+
+  <article class="ship" id="nautilus" role="tabpanel" aria-labelledby="nautilus-h" hidden>
+    <h2 id="nautilus-h">E/V Nautilus</h2>
+    <p class="label">Research asset · exploration vessel · <a href="organizations.html">Ocean Exploration Trust</a></p>
+    <p class="ship-lede">Robert Ballard's exploration vessel. Built in East Germany in 1967 as a fisheries research ship, it was refitted for deep-sea exploration in 2008 and has run its expeditions live on the internet since.</p>
+    <div class="ship-grid">
+      <dl class="facts">
+        <div><dt>Identifiers</dt><dd class="mono">IMO 6711883 · call sign J8B3605 · ICES SV16</dd></div>
+        <div><dt>Former names</dt><dd>Georgius Agricola (1967), Alexander von Humboldt, Franklin; Nautilus since 2009</dd></div>
+        <div><dt>Length</dt><dd class="mono">68 m (224 ft)</dd></div>
+        <div><dt>Berths</dt><dd>17 crew and 35 berths for the science team</dd></div>
+        <div><dt>Home port</dt><dd>AltaSea at the Port of Los Angeles, California</dd></div>
+        <div><dt>Seafloor mapping</dt><dd>Kongsberg EM304 MKII multibeam, since April 2026 (its EM302 mapped over 1.3 million km² in thirteen years)</dd></div>
+        <div><dt>Robots</dt><dd>ROV Hercules (4,000 m) with Argus (rated 6,000 m, worked to 4,000 m with Hercules)</dd></div>
+      </dl>
+      <section class="ship-side">
+        <h3>Missions</h3>
+        <p>Numbered NA + three digits (NA001 to NA182). The list is a web page only.</p>
+        <ul class="ship-list">
+          <li><a class="chip k-exp" href="missions.html">NA173</a> Iron Bottom Sound, Jul 2025: thirteen Second World War wrecks surveyed, four documented for the first time <span class="sample">to verify</span></li>
+          <li><a class="chip k-exp" href="missions.html">NA171</a> Mariana Arc, May 2025: a new summit cone from the 2023 eruption at Ahyi Seamount <span class="sample">to verify</span></li>
+          <li><a class="chip k-exp" href="missions.html">NA153</a> Johnston Atoll, Aug 2023: 32,259 km² mapped; a limpet named Pectinodonta nautilus <span class="sample">to verify</span></li>
+        </ul>
+      </section>
+    </div>
+    <dl class="facts ship-use">
+      <div><dt>Data and tracks</dt><dd>Public after each expedition (positions of protected heritage wrecks withheld); ship tracks through R2R for 121 of 157 cruises</dd></div>
+      <div><dt>Pictures</dt><dd>All rights reserved; licensing on request: Bathys links out</dd></div>
+      <div><dt>Where it is now</dt><dd>No public feed found</dd></div>
+    </dl>
+    <p class="stamp">Sources: Ocean Exploration Trust (E/V Nautilus, acoustic systems, ROV Hercules, ROV Argus, data management, press room); NERC vocabulary C17 (SV16); R2R cruise catalogue.</p>
+  </article>
+
+  <article class="ship" id="falkor" role="tabpanel" aria-labelledby="falkor-h" hidden>
+    <h2 id="falkor-h">R/V Falkor (too)</h2>
+    <p class="label">Research asset · research vessel · <a href="organizations.html">Schmidt Ocean Institute</a></p>
+    <p class="ship-lede">A former offshore support vessel, rebuilt as a floating research centre and sailing for science since March 2023. It replaced the first Falkor, a German fishery protection ship from 1981 that the institute gave to Italy's research council in 2022.</p>
+    <div class="ship-grid">
+      <dl class="facts">
+        <div><dt>Identifiers</dt><dd class="mono">IMO 9523378 · call sign ZGOJ7 · R2R CIRF (no ICES code found)</dd></div>
+        <div><dt>Former name</dt><dd>Polar Queen, built 2011; converted 2022</dd></div>
+        <div><dt>Size</dt><dd class="mono">110.6 m · beam 20.0 m · 7,257 GT</dd></div>
+        <div><dt>Speed, endurance</dt><dd class="mono">13 kn maximum · 60–120 days</dd></div>
+        <div><dt>Labs, berths</dt><dd>Over 200 m² of laboratories; 70 berths</dd></div>
+        <div><dt>Seafloor mapping</dt><dd>Three multibeam arrays and fifteen other acoustic sensors</dd></div>
+        <div><dt>Robots</dt><dd>ROV SuBastian (4,500 m); an 11,000 m lander system</dd></div>
+      </dl>
+      <section class="ship-side">
+        <h3>Missions</h3>
+        <p>Numbered FKt + start date (FKt230303). The institute's cruise list is machine-readable: 113 cruises, 35 of them on Falkor (too).</p>
+        <ul class="ship-list">
+          <li><a class="chip k-exp" href="missions.html">FKt250220</a> South Sandwich Islands, 2025: the first confirmed live footage of a colossal squid, a juvenile at 600 m <span class="sample">to verify</span></li>
+          <li><a class="chip k-exp" href="missions.html">FKt230602</a> Octopus Odyssey, Jun 2023: the Dorado Outcrop shown to be an active deep-sea octopus nursery <span class="sample">to verify</span></li>
+          <li><a class="chip k-exp" href="missions.html">FKt230303</a> Mar–Apr 2023, the first cruise: in search of hydrothermal "lost cities"</li>
+        </ul>
+      </section>
+    </div>
+    <dl class="facts ship-use">
+      <div><dt>Data and tracks</dt><dd>Through R2R to NOAA NCEI, plus MGDS and SAMOS; tracks for 37 of 38 cruises</dd></div>
+      <div><dt>Pictures</dt><dd>Footage under CC BY-NC-SA 4.0 after an intake form: non-commercial, share-alike; to check against Bathys's use before showing</dd></div>
+      <div><dt>Where it is now</dt><dd>The institute's status page no longer answers</dd></div>
+    </dl>
+    <p class="stamp">Sources: Schmidt Ocean Institute (specifications, questions and answers, data, cruises API, ROV SuBastian, newsletter on open data); R2R cruise catalogue; NERC vocabulary C17 (CIFR, the first Falkor).</p>
+  </article>
+
+  <article class="ship" id="oceanx" role="tabpanel" aria-labelledby="oceanx-h" hidden>
+    <h2 id="oceanx-h">OceanXplorer</h2>
+    <p class="label">Research asset · exploration and media ship · OceanX</p>
+    <p class="ship-lede">Built in 2010 as the oil-survey vessel Volstad Surveyor and rebuilt in Rotterdam in 2020 as a laboratory and film studio at sea, with two crewed submersibles, a deep ROV and a helicopter.</p>
+    <div class="ship-grid">
+      <dl class="facts">
+        <div><dt>Identifiers</dt><dd class="mono">IMO 9533373 · call sign V7A4954 · ICES MHPT</dd></div>
+        <div><dt>Former names</dt><dd>Volstad Surveyor (2010), Alucia 2 (2016); OceanXplorer since 2020</dd></div>
+        <div><dt>Size</dt><dd class="mono">87 m · beam 18 m · 72 people on board</dd></div>
+        <div><dt>Submersibles</dt><dd>Neptune and Nadir, two Triton crewed submersibles rated to 1,000 m</dd></div>
+        <div><dt>ROV</dt><dd>Rated to 6,000 m (one OceanX page names it Argus; another names Chimaera, to 7,000 m) <span class="sample">to verify</span></dd></div>
+        <div><dt>Also aboard</dt><dd>A helicopter with hangar, an uncrewed surface vehicle, laboratories <span class="sample">count to verify</span></dd></div>
+      </dl>
+      <section class="ship-side">
+        <h3>Missions</h3>
+        <p>Not numbered. OceanX lists nine missions by place and year.</p>
+        <ul class="ship-list">
+          <li><a class="chip k-exp" href="missions.html">Red Sea</a> 2022</li>
+          <li><a class="chip k-exp" href="missions.html">Azores</a> 2023</li>
+          <li><a class="chip k-exp" href="missions.html">Indonesia</a> 2024</li>
+          <li><a class="chip k-exp" href="missions.html">Around Africa</a> 2025</li>
+        </ul>
+      </section>
+    </div>
+    <dl class="facts ship-use">
+      <div><dt>Data and tracks</dt><dd>No data portal or track download found</dd></div>
+      <div><dt>Pictures</dt><dd>All rights reserved, personal non-commercial viewing only: Bathys links out, and any picture of this ship has to be drawn by Bathys</dd></div>
+      <div><dt>Where it is now</dt><dd>No public feed found</dd></div>
+    </dl>
+    <p class="stamp">Sources: OceanX (OceanXplorer, missions, terms and conditions); NERC vocabulary C17 (MHPT); the ship's designer (Skipsteknisk). A magazine feature checked against these, not cited.</p>
+  </article>
+</main>
+<div data-site-footer></div>
+<script>
+  document.querySelectorAll("[data-ship]").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-ship]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+    document.querySelectorAll(".ship").forEach((a) => { a.hidden = a.id !== b.dataset.ship; });
+    history.replaceState(null, "", "#" + b.dataset.ship);
+  }));
+  const fromHash = () => { const id = location.hash.slice(1); if (id) document.querySelector(`[data-ship="${id}"]`)?.click(); };
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+</script>
+</body>
+</html>

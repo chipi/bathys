@@ -15,6 +15,7 @@ const PAGES = [
   { href: "place.html", name: "Place" },
   { href: "species.html", name: "Species" },
   { href: "vessels.html", name: "Assets" },
+  { href: "ships.html", name: "Ships" },
   { href: "missions.html", name: "Missions" },
   { href: "organizations.html", name: "Organizations" },
   { href: "science.html", name: "Science" },
@@ -26,7 +27,7 @@ const NAV = [
   { href: "explore.html", name: "Globe" },
   { href: "pulse.html", name: "Pulse", also: ["event.html"] },
   { href: "stories-index.html", name: "Stories", also: ["stories.html"] },
-  { href: "atlas.html", name: "Atlas", also: ["species.html", "vessels.html", "place.html", "missions.html", "organizations.html"] },
+  { href: "atlas.html", name: "Atlas", also: ["species.html", "vessels.html", "place.html", "missions.html", "organizations.html", "ships.html"] },
   { href: "science.html", name: "Science" },
   { href: "lab.html", name: "Lab" },
   { href: "sources.html", name: "Data" },
@@ -36,7 +37,7 @@ const BOTTOM = [
   { href: "explore.html", name: "Globe", icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18" },
   { href: "pulse.html", name: "Pulse", also: ["event.html"], icon: "M3 12h4l2-5 4 10 2-5h6" },
   { href: "stories-index.html", name: "Stories", also: ["stories.html"], icon: "M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4V4Zm4 5h6M9 13h6" },
-  { href: "atlas.html", name: "Atlas", also: ["species.html", "vessels.html", "place.html", "missions.html", "organizations.html"], icon: "M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2V6Zm5-2v14m6-12v14" },
+  { href: "atlas.html", name: "Atlas", also: ["species.html", "vessels.html", "place.html", "missions.html", "organizations.html", "ships.html"], icon: "M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2V6Zm5-2v14m6-12v14" },
   { href: "sources.html", name: "More", also: ["science.html", "lab.html"], icon: "M5 12h.01M12 12h.01M19 12h.01" },
 ];
 
