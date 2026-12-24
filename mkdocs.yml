@@ -110,6 +110,8 @@ nav:
       - "Findings: revision 2, IA, PA, PRDs": wip/findings/r2-ia-prd.md
       - "Findings: revision 2, seven RFCs": wip/findings/r2-rfc-a.md
       - "Findings: revision 2, ADRs and nine RFCs": wip/findings/r2-adr-rfc-b.md
+      - "Findings: revision 2, visual contracts": wip/findings/r2-uxs.md
+      - "Findings: revision 2, concept and recipes": wip/findings/r2-concept-recipes.md
       - "Build backlog": wip/2026-12-24-build-backlog.md
       - "Mockup completion plan": wip/2026-12-24-mockup-completion-plan.md
       - "Next phase plan": wip/2026-12-23-next-phase-plan.md

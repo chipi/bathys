@@ -2,7 +2,7 @@
 
 ## BA-00 · Introduction
 
-> v0.5 · Draft · December 2026
+> v0.6 · Draft · December 2026
 > Written last, read first. Entry point to the Bathys concept
 > package. Seven documents total.
 > What changed in v0.4: scope is narrowed to the ocean. News,
@@ -22,6 +22,8 @@
 > 2026-12-23 and 2026-12-24 and the finished mock-up are written in. V1
 > is everything the mock-up shows, built in one pass; there are no
 > accounts; the glossary takes the mock-up's terms. See the Changelog.
+> What changed in v0.6 (2026-12-25): the owner's answers D1 to D22
+> are written in; the one build has three parts (D20).
 
 ---
 
@@ -102,7 +104,7 @@ ADR are marked 🔶 PROPOSED. Every open question is in one list, BA-04
 | **PRD set** | Product Requirements Documents come after. |
 | **RFC set** | Open questions are listed in BA-04 §21; each marked "likely RFC" names the Phase 2 RFC that takes it. |
 | **ADR set** | Technical decisions described here; ADRs live in `docs/adr/` (ADR-001 to ADR-012 record the decisions taken so far); further ADRs come in Phase 2, in `bathys`, the `ocean` extension or the platform repo. |
-| **Design spec** | BA-05 establishes the visual language. Per-surface UXS documents are Phase 2; UXS-001 and UXS-002 are written from the mock-up. |
+| **Design spec** | BA-05 establishes the visual language. Per-surface UXS documents are Phase 2: UXS-001 to UXS-010, in `docs/uxs/`. |
 | **Build plan** | This package defines what is being built, not when or how. |
 
 ---
@@ -137,11 +139,11 @@ ADR are marked 🔶 PROPOSED. Every open question is in one list, BA-04
 
 | Document | Version | Status |
 |----------|---------|--------|
-| BA-00 Introduction | v0.5 | Decisions of 2026-12-23 and 2026-12-24 written in; glossary extended |
+| BA-00 Introduction | v0.6 | The owner's answers D1 to D22 written in; glossary extended |
 | BA-01 Vision | v0.4 | News, incidents and corpus removed; MCP deferred |
-| BA-02 Project Concept | v0.5 | V1 scope, Atlas kinds, the card-and-panel pattern and search brought up to date |
+| BA-02 Project Concept | v0.6 | What V1 holds, the Globe's card and panel, the Science Lens and search brought to D1 to D22 |
 | BA-03 Data Catalog | v0.4 | Six ocean-specific sources added; text sources removed |
-| BA-04 Technical Architecture | v0.5 | Static pages and tiles, extension tables shaped to the platform's accepted design, open questions reassigned |
+| BA-04 Technical Architecture | v0.6 | Routes for the Globe's layers, static search, no error report, the parts of the build |
 | BA-05 Design System | v0.4 | Machine-generated label and news items removed; evidence drawer limited to data and curated evidence |
 | BA-06 Provenance & Content Pipeline | v0.4 | Provenance for data, curated content and stories; no extracted claims |
 
@@ -158,9 +160,12 @@ verification against the clickable mock-up, which is built and is the
 reference for every screen.
 
 On 2026-12-24 the owner amended D2: V1 is everything the mock-up shows,
-built in one pass, not in thin slices (ADR-011). Where this package and the
-reference documents name slice 1 or slice 2, read the part of V1 it
-describes.
+not thin slices (ADR-011). It is one V1 and one release, built in three
+parts (D20): the static site, then the data side, then the Globe. Where this
+package names slice 1 or slice 2, read the part of V1 it describes. The
+owner's answers D1 to D22 are recorded in
+`docs/wip/2026-12-24-owner-decisions.md`, and this package cites them by
+number.
 
 ### Phase 1 completion
 
@@ -377,16 +382,18 @@ A file that belongs to an item: a raw provider file (NetCDF, GeoTIFF) or a rende
 
 **Atlas**
 The Bathys surface for objects: places, species, research assets,
-missions, organizations, people, events. Each object has its own
-address, shown as a card that opens a panel, or as a feature article
-where the object has a story to tell (owner, 2026-12-24).
+missions, organizations, people, events. Each entry has its own
+address, shown as a card that opens a panel, and a feature article
+where the object has a story to tell (owner, 2026-12-24; D3). People
+and events have no catalogue in V1 (D6).
 
 **Atlas kind**
 One of the seven categories of Atlas object: place, species, asset
 (research asset), mission, organization, person, event. It is the
 `{kind}` in the route `/atlas/{kind}/{id}`. The owner set the three
 middle kinds on 2026-12-24 (mockup plan, C5 to C10); they replace
-vessel, habitat, fleet, expedition and institution.
+vessel, habitat, fleet, expedition and institution. Person and event
+are reserved kinds with no catalogue in V1 (D6).
 
 **Atlas object**
 Anything that has a page in the Atlas: a place, species, research
@@ -396,9 +403,10 @@ Atlas kind. BA-04 §13.4 calls the curated, non-data kinds
 entities.
 
 **Atlas page**
-What the address `/atlas/{kind}/{id}` shows for one Atlas object. For
-every kind it is the catalogue panel; a feature article is the one
-exception (owner, 2026-12-24; BA-02 §6, UXS-002, UXS-001).
+What the address `/atlas/{kind}/{id}` shows for one Atlas object. Every
+entry is a page of its own, shown as the catalogue panel; its feature
+article, where it has one, is at `/atlas/{kind}/{id}/story` (D3). An
+event has a page and no panel (D6). See BA-02 §6, UXS-002, UXS-001.
 
 **Audio tour**
 See: guided tour.
@@ -427,7 +435,8 @@ Stories (Cousteau collection).
 
 **Baseline**
 The reference a value is compared with, always named where it is
-shown. Heatwaves use the 1971–2000 OISST baseline. Coral Reef
+shown. Heatwaves use the 1971–2000 OISST baseline; whether they move to
+1982–2011 is open (O30). Coral Reef
 Watch bleaching alerts use CRW's own. See also: climatology.
 
 **Bathymetry**
@@ -588,8 +597,9 @@ commit (owner, 2026-12-24): missions, research assets, organizations,
 people, species cards, places including dive sites, feature articles
 and Science text (BA-03 §6). Each item is a curated entry. Its text
 may be drafted with a language model and is reviewed before it ships
-(ADR-002). An entry is shown only when every fact in it has a source
-(owner, 2026-12-24).
+(ADR-002). An entry is shown only when every fact in it has a source;
+one source of any kind is enough and a primary source is preferred
+(D11).
 
 ---
 
@@ -628,7 +638,7 @@ ZHL-16C, VPM-B, RGBM. Haldane 1908 for historical comparison.
 The centrepiece of the Lab. Interactive tool computing
 tissue gas loading and decompression schedules in real time.
 Built on real published algorithms. Educational, not a planning
-tool.
+tool. It comes after V1 (D4).
 
 **Decompression stop**
 A pause at a specific depth during ascent to allow inert gas
@@ -716,7 +726,7 @@ observation references with dataset, version, date and area, or a
 cited source for curated content. See BA-05 §8.
 
 **Explorer (seafloor and water explorer)**
-The main 3D view of Bathys: the camera passes below the sea surface and flies over the seafloor, with temperature and currents at depth shown as a slice, a cross-section or a volume. Built in CesiumJS (ADR-001). Slice 2 (BA-04 §19A).
+The main 3D view of Bathys: the camera passes below the sea surface and flies over the seafloor, with temperature and currents at depth shown as a slice, a cross-section or a volume. Built in CesiumJS (ADR-001). Part 3 of the build (D20; BA-04 §19A).
 
 **Extension**
 A package that adds content types, jobs, routes, enrichers or
@@ -781,7 +791,7 @@ Helmholtz Centre for Ocean Research, Kiel, Germany. Operates
 RV Sonne and RV Meteor.
 
 **Globe**
-The first Bathys surface, at `/`: a 3D globe with data layers and
+The Bathys surface at `/globe` (D2): a 3D globe with data layers and
 a time scrubber, and the way down into the explorer (BA-02 §3).
 
 **Gombessa**
@@ -797,7 +807,8 @@ Ungrounded claims are not published.
 **Guided tour**
 A story form: an ordered list of narrated episodes, each with timed
 stages that drive the interface (BA-02 §5, RFC-008). Also written
-"audio tour" in this package, which names the same thing.
+"audio tour" in this package, which names the same thing. Not in V1;
+it comes after (D18).
 
 ---
 
@@ -821,6 +832,20 @@ Austrian marine biologist and diving pioneer. Born 1919, died
 independently of Cousteau in the 1940s. The forgotten pioneer.
 Atlas (people).
 
+**"Here today"**
+The block of an entry's panel that shows today's values at a place and its
+record count. A route answers it at run time, and it says so when the
+values are not available (TA §contracts/route-table).
+
+**Hermetic build**
+A build of one commit that makes no network call and gives the same output
+each time (TA §constraints/hermetic-build, proposed).
+
+**Highlight card**
+The small card a press on the Globe opens: name, one line, one picture,
+and a button that opens the Atlas panel over the Globe (D17). For an
+event the button opens the event's page (D6).
+
 **Heliox**
 Helium and oxygen breathing gas mixture. Used in extreme deep
 diving to eliminate nitrogen narcosis. Supported in the Bathys
@@ -832,8 +857,8 @@ picture of the thing itself scored 4 or 5, or our own drawing where no
 picture reaches that bar.
 
 **Home**
-The mock-up's front page, with the ocean today first. Whether it or the
-Globe answers `/` is open.
+The front page at `/`, with the ocean today first (D2). The Globe is at
+`/globe`.
 
 **House graphics**
 Illustrations Bathys makes itself with an image model from a written
@@ -859,7 +884,7 @@ Discovered 1977 by Alvin. Science, Atlas (places and species).
 **i18n (Internationalisation)**
 Designing and building Bathys so it can be adapted for multiple
 languages without engineering changes. Bathys is English until it is
-stable, then adds the orrery's 14 locales, translated at build time by
+stable (D1), then adds the orrery's 14 locales, translated at build time by
 the owner's own service with this glossary as fixed terms (ADR-002;
 BA-04 §12). Implementation uses Paraglide-js (Inlang ecosystem),
 consistent with the orrery.
@@ -877,8 +902,8 @@ RV Pourquoi Pas? and L'Atalante. Co-led the Titanic discovery.
 **Import**
 The step that loads keys, relations, geometry and dates from the
 curated files into the `ocean` extension's tables, for search and
-joins. Its direction is files to rows; its rules are proposed and not
-yet written (RFC-004).
+joins. Its direction is files to rows; its rules are proposed (RFC-004;
+TA §contracts/curated-import).
 
 **Indonesian Throughflow**
 The current system funnelling warm Pacific water through the
@@ -918,12 +943,19 @@ an entry, with a picture, the kind's name and its count.
 
 **Lab**
 The Bathys surface for interactive instruments: the decompression
-simulator, the freediving model, physics explorers (BA-02 §8).
+simulator, the freediving model, physics explorers (BA-02 §8). V1 holds
+what the mock-up shows, light at depth and pressure at depth; the
+simulator and dive planning come after V1 (D4).
 
 **Layer (globe layer)**
 One toggleable data layer on the Globe, such as temperature
 anomaly or marine heatwaves. BA-04 §3.1 holds the single list of
 sixteen.
+
+**Lens note**
+The panel the Science Lens shows beside the page: one marked term at a
+time, with two sentences from the glossary, a link to its Science chapter
+or glossary entry, and previous and next (D5; IA §shell-regions).
 
 **Library**
 The curated reading room on the Data surface, organised by surface
@@ -1003,7 +1035,8 @@ metric. See BA-04 §21.4 (OQ-02), BA-05 §9.
 **Mock-up**
 The clickable mock-up of the surfaces in `web/mockup/`, with its
 review rounds on the progress page. It is the reference for every
-screen, and V1 is everything it shows (owner, 2026-12-24). The
+screen, and V1 is everything it shows (owner, 2026-12-24), apart from
+what a later answer moves out or holds back (see: V1). The
 visual contracts are verified against it; BA-05 is not yet.
 
 **Moodboard**
@@ -1086,8 +1119,9 @@ TA for the tech plane (`docs/adr/BA_TA.md`).
 **Panel**
 The side sheet that opens on a catalogue card, with its own address;
 on a phone it is the whole screen. Its tabs are Overview, Story,
-Missions, Pictures, Data and Sources (UXS-002). The Globe's side panel
-for a feature is a different region (IA §shell-regions).
+Missions, Timeline, Pictures, Data and Sources (UXS-002). Over the Globe
+the same panel opens from a highlight card; there is no separate Globe
+side panel (D17).
 
 **Paraglide-js**
 The i18n framework used by Bathys. Part of the Inlang ecosystem
@@ -1095,6 +1129,13 @@ The i18n framework used by Bathys. Part of the Inlang ecosystem
 TypeScript-first, type-safe translation functions. Used with
 SvelteKit, as in the orrery. Translation files
 in `messages/` as JSON, one file per locale. See BA-04 §12.
+
+**Parts of the build**
+The three parts V1 is built in, after the spike (D20): the static site
+built from files; the data side (jobs, tables, routes, Pulse and events);
+and the Globe on the real engine with its layers. They are not releases:
+V1 is one release. An RFC closes at its part
+(`docs/wip/2026-12-24-definition-set.md` §4).
 
 **Pelagic**
 Of or relating to the open ocean water column. The pelagic
@@ -1122,8 +1163,9 @@ geometry and keys that queries need are rows in the `ocean`
 extension's own tables (BA-04 §13.4).
 
 **Place of interest**
-A place on the Globe that opens a card and leads down to more detail:
-a wreck, a reef, a vent field, a migration corridor (RFC-010, draft).
+A place on the Globe that opens a highlight card, whose button opens the
+Atlas panel (D17): a wreck, a reef, a vent field, a migration corridor
+(RFC-010, draft).
 
 **Plate**
 A large ink and wash illustration of one subject, with no text in it;
@@ -1138,7 +1180,7 @@ for structured ocean data only. See BA-04.
 **PRD (Product Requirements Document)**
 A Phase 2 document type. Makes the user-value argument for one
 user-facing surface. Written as an argument for an experience, not
-as a requirements list. None is written yet.
+as a requirements list. PRD-001 to PRD-007 are in `docs/prd/`.
 
 **Preliminary (product state)**
 A day's value from NCEI's first-posted file, which the final file
@@ -1245,15 +1287,16 @@ figure in Galápagos-Cocos Swimway and Revillagigedo National
 Park protections. Atlas (people).
 
 **Science Lens**
-A toggleable overlay available on every surface bringing scientific
-annotations into context. Physics annotations on dive profiles,
-zone biology on the globe, decompression physiology on tissue
-bars. Each surface renders its own annotations from shared Lens
-state.
+A toggle on every surface that leads from what is shown into the science
+behind it (D5). As drawn: with it on, terms on the page and in an open
+entry panel are marked, and a Lens note shows one at a time. Its state
+travels in the address as `lens=on` and is not stored (TA
+§components/science-lens).
 
 **Science (surface)**
-The Bathys surface of the six pillars of ocean science, with live
-charts (BA-02 §7). See also: Science Lens.
+The Bathys surface of ocean science. V1 holds the chapters and glossary
+the mock-up has; the six pillars with live charts come after V1 (D5;
+BA-02 §7). See also: Science Lens.
 
 **Scientific review**
 The check of a feature article or a mission story by a reviewer who did
@@ -1280,8 +1323,8 @@ Atlas (BA-02 §5).
 **Slice**
 A unit of delivery that ends at a gate of acceptance checks. Decision
 D2 (2026-12-23) named slice 1, the data path, and slice 2, the 3D
-explorer with Copernicus water. The owner amended it on 2026-12-24:
-V1 is built in one pass, with a gate per part. See: V1.
+explorer with Copernicus water. The parts of the build replace slices
+(D20). See: parts of the build.
 
 **SOFAR channel**
 A layer at approximately 600–900m depth where sound speed
@@ -1317,8 +1360,8 @@ values in the mock-up, marked "sample".
 
 **Story**
 A curated narrative in Bathys, authored as files and built on
-platform records and curated content: chapters, maps, charts, an
-optional guided tour. Every claim in a story carries its evidence. A
+platform records and curated content: chapters, maps, charts, and after
+V1 an optional guided tour (D18). Every claim in a story carries its evidence. A
 mission's own story is a list of dated story beats (see: story
 beat).
 
@@ -1346,7 +1389,8 @@ of them (owner decision D1).
 
 **Texture**
 A rendered global image of one variable for one date, draped on
-the globe. Served as a file (BA-04 §14.3).
+the globe. The daily maps reach the browser as picture tiles from a route
+(D14; BA-04 §14.3).
 
 **Thermocline**
 A layer where temperature decreases rapidly with depth.
@@ -1359,9 +1403,10 @@ salinity differences. Also called the ocean conveyor belt or
 AMOC. Regulates climate across the entire planet.
 
 **Tile**
-A piece of terrain or imagery cut by the pipeline and loaded by
-viewport. Tiles are static files on the site's origin behind a content
-delivery network (owner, 2026-12-24; BA-04 §14.3, §19A).
+A piece of terrain, imagery or map cut by the pipeline and loaded by
+viewport. The ground and protected-area tiles are static files on the
+site's origin behind a content delivery network (owner, 2026-12-24; D15);
+the daily map tiles are served by a route (D14; BA-04 §14.3, §19A).
 
 **Time scrubber**
 The one time control shared by the Globe and data stories, from
@@ -1401,10 +1446,13 @@ surface, with a Visual fidelity field. Behaviour belongs in an RFC
 ### V
 
 **V1**
-The first release: everything the mock-up shows, built in one pass,
-with an entry shown only when every fact in it has a source, and
-species as curated cards only (owner, 2026-12-24). Bathys grows after
-V1.
+The first release: everything the mock-up shows, one release built in
+three parts (D20), public in English (D1), with an entry shown only when
+every fact in it has a source (D11) and species as curated cards only
+(owner, 2026-12-24). A layer or figure with no source, or with unread
+terms, is absent until it has one (D19). Guided tours (D18), the
+decompression simulator and dive planning (D4), the error report (D9) and
+the other thirteen languages (D1) are not in it. Bathys grows after V1.
 
 **Verification badge**
 The label on every event that shows its verification status:
@@ -1425,6 +1473,11 @@ second model in the Bathys decompression simulator.
 ---
 
 ### W
+
+**Waiting list of routes**
+The routes that have a number and no shape, table or job, because nobody
+has read the records they would serve (TA §contracts/route-table,
+"Waiting for a source"). Their layer or block is absent from V1 (D19).
 
 **WDPA (World Database on Protected Areas)**
 Authoritative global database of marine and terrestrial
@@ -1464,9 +1517,10 @@ See Bühlmann ZHL-16C.
 
 ## Changelog
 
+- v0.6 · 2026-12-25 · The owner's answers written in: Home at `/` and the Globe at `/globe` (D2), a page per entry and `/story` (D3), the Lab (D4), the Science Lens as drawn (D5), no people or event catalogue (D6), one source (D11), daily maps and protected areas (D14, D15), the highlight card (D17), no guided tours (D18), the three parts (D20), English first (D1), absent until sourced (D19). Glossary adds: "Here today", hermetic build, highlight card, Lens note, parts of the build, waiting list of routes.
 - v0.5 · 2026-12-24 · Owner decisions of 2026-12-23 and 2026-12-24 and the mock-up written in: V1 in one pass (amends D2), extension tables shaped to the platform's accepted design, static tiles, translation at build time, the card-and-panel pattern, missions with stories. Glossary adds: card, catalogue, catalogue entry, chapter (Science), Colophon, feature article, focal point, gallery, guided tour, hero, Home, house graphics, import, kind tile, mid-ocean ridge, multibeam sonar, panel, picture score, place of interest, plate, provenance record, scientific review, seamount, source pack, spike, stand-in, story beat, V1. "Audio tour" now points to "guided tour".
 
 ---
 
-*Bathys — BA-00 Introduction · v0.5 · December 2026*
+*Bathys — BA-00 Introduction · v0.6 · December 2026*
 *Concept Package · Seven documents · December 2026*

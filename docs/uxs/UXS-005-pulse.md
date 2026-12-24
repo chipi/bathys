@@ -1,12 +1,13 @@
 # UXS-005 — Pulse and an event's page
 
-> **Status** · Draft v0.1 · 2026-12-24  
+> **Status** · Draft v0.2 · 2026-12-25  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/pulse.html`, `event.html`, `mockup.js`,
 > `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/pulse · IA §url-structure · IA §shell-regions · IA §shared-tokens  
 > **Related PRD** · PRD-002  
 > **Related ADRs** · ADR-002, ADR-011  
-> **Related RFC** · RFC-001 (daily jobs and their run record), RFC-014 (sources, not yet written)
+> **Related RFC** · RFC-001 (daily jobs and their run record), RFC-014 (sources and their freshness), RFC-015 (the web
+> application)
 
 ## Why this UXS exists
 
@@ -23,7 +24,7 @@ those sit, so that no figure or event on Pulse is ever shown bare.
 
 ## Scope
 
-In scope · the Pulse page (head, anomaly globe with four figures and a range control, events table, the month's chart,
+In scope · the Pulse page (head, anomaly globe with up to four figures and a range control, events table, the month's chart,
 method block) and one event's page (head, day-by-day chart, method, verification, corrections, related), on desktop
 and phone.  
 Non-goals · the top bar, phone bar and footer (UXS-003); the evidence drawer (the shell's, IA §shell-regions); the
@@ -31,9 +32,14 @@ Atlas entry panel (UXS-002); Home's "ocean today" (UXS-010); how anything is com
 Boundary note · Behaviour rules belong in an RFC, not here. When figures refresh, how an event is detected, confirmed
 and retracted, and what a range shows belong to RFC-001 and RFC-014.
 
-Not drawn yet, so not specified: what the range control shows for 30 days, a year and the whole record; an event page
+Not drawn, so not specified: the layout with three figures (the mock-up draws four, and two at `pulse.html?state=fewer`;
+one is not drawn either); what the range control shows for 30 days, a year and the whole record; an event page
 for a confirmed or a retracted event, or for a bleaching alert or a cyclone; a filled corrections box; a list of past
 or all events; the strip of expeditions, species and other news that BA-02 §4 names.
+
+Open: which days V1 holds for the range control (O25); the baseline heatwaves are measured against (O30); how an
+event's page is rendered (O31); the month's chart or the strip (O32); what a late source or a failed job shows (O33);
+whether the provider's error estimate is shown (O34).
 
 Science Lens · the head of the anomaly section, each of the four figures, the chart titles and the method block leave
 room for one annotation of the Lens beside their text. UXS-003 draws it.
@@ -100,6 +106,8 @@ An event, 960px and up
 | Section head | Heading `clamp(1.35rem, 2.6vw, 1.9rem)` at the left; a control or a stamp at the right on the same baseline. |
 | Range control | Four pills, 36px high, 0.8rem, hairline border and `--muted` text. |
 | Orbit | From 900px: three columns, the globe in the middle (320 to 420px), 32px apart, vertically centred. The left pair of figures is right-aligned. The upper figure of each side rises and the lower drops by 30% of its height, so the four sit around the disc. Below 900px: the globe first, then the four figures two to a row. |
+| A figure with no cleared source | It is absent: no greyed box, no dash, no empty place held for it (D19). |
+| Two figures | From 900px both stand in the left column, right-aligned, one raised and one dropped as before; the globe keeps the middle column and the right column is empty. Below 900px the globe comes first, then the two figures in one row. |
 | Figure | Label; the value at `clamp(2rem, 4vw, 2.8rem)`, in the display family at weight 300 with tabular numerals; the change in mono 0.82rem `--muted`; the stamp "as of date · source" in mono 13px `--muted`. |
 | Anomaly globe | The render clipped to a circle, warm and cool washes over it at 75% opacity with soft edges, an amber halo around it. Under it the legend (title naming the baseline, 8px bar, three ticks) and a caption with product, day, grid and the render's credit, each at most 320px wide and centred. |
 | Events table | Columns Event, Place, Since, Severity, Status. Headings in capitals 0.7rem `--muted` over a stronger rule; rows 0.9rem over hairlines. The event is a link; the place is a linked name in italic with its kind dot; date and severity in mono; status a badge. A retracted row keeps its place, its badge in `--muted` with the word struck through. |
@@ -143,18 +151,25 @@ Static appearance per state. No timing and no transitions.
 
 ## Acceptance criteria
 
-- [ ] All four figures have a value, a change, an "as of" date and a source, at every width.
+- [ ] A figure is on the page only when its source is real and its terms are read; otherwise it is absent, not greyed,
+  and leaves no empty box (D19).
+- [ ] Every figure on the page has a value, a change, an "as of" date and a source, at every width.
+- [ ] The page is whole with two figures and with four.
+- [ ] A kind of event whose source's terms are not read has no row in the table (D19).
 - [ ] The legend and every anomaly or threshold states its baseline years.
 - [ ] A retracted event stays in the table with its badge.
-- [ ] At 390px every badge is fully visible and the four figures sit two to a row under the globe.
+- [ ] At 390px every badge is fully visible and the figures sit two to a row under the globe.
 - [ ] The dashed line on the event chart is the threshold its stamp describes.
 - [ ] The evidence marker on a figure opens claim, observation and source.
-- [ ] No "sample" mark and no "Spot an error?" link is on either page.
+- [ ] No "sample" mark and no "Spot an error?" link is on either page (D9).
 - [ ] No turquoise is used.
 - [ ] No console errors, and no horizontal scroll at 390px.
 - [ ] Each of the eight states above that is drawn matches the mock-up.
 
 ## Changelog
 
+- v0.2 · 2026-12-25 · A figure without a cleared source is absent, with the layout for two and four figures as the
+  mock-up draws them (D19); event kinds likewise; no report link on an event's page (D9); open points named (O25, O30
+  to O34). The pages, scripts and stylesheets were read as code and not opened in a browser.
 - v0.1 · 2026-12-24 · Written from the mock-up. The pages, scripts and stylesheets were read as code and not opened
   in a browser. Loading and error states are not drawn.

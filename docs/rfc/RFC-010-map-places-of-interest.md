@@ -168,10 +168,10 @@ map exists, the track is drawn as a corridor, said to be approximate.
   a page of its own and no panel (D6), so the heatwave's button opens the
   page.
 - **To draw first.** The card and the panel over the Globe are drawn for the
-  highlights. A press on the other layers, the loading and unavailable
-  states, and the live blocks of a place ("Here today", the timeline; TA
-  §contracts/route-table puts routes 7 to 9 in the panel) are drawn in the
-  mock-up before UXS-004, its visual contract, is final.
+  highlights, and the live blocks of a place ("Here today", the timeline; TA
+  §contracts/route-table, routes 7 to 9) with their loading and unavailable
+  states are drawn in the panel for one place. A press on the other layers
+  is not drawn yet.
 - **Science.** The panel and the entry lead to the Science chapters the
   place links to, through the Science Lens (in V1, D5), and a chapter lists
   the places that show it. The build checks links both ways.

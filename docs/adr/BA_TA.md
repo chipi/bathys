@@ -342,9 +342,9 @@ Cache column: how often the answer can change. Headers are RFC-002's.
 | 4 | `/events` | Pulse events table; Globe events, heatwave and bleaching layers; home pin | `ocean_event`, `ocean_region`, `ocean_curated_relation` | daily |
 | 5 | `/events/{event_id}` | Event page | `ocean_event`, `ocean_event_day`, `ocean_event_status`, `ocean_correction`, `ocean_region`, `ocean_climatology` | daily |
 | 6 | `/changes` | Home, "Changed in the data" | `ocean_run`, `ocean_event`, `ocean_region`, `ocean_event_status`, `ocean_correction` | daily |
-| 7 | `/places/{place_id}/today` | The entry panel, Overview tab: today's values (as the mock-up is being redrawn) | `ocean_curated_record`, rendered grid, `ocean_map_day`, `ocean_protected_area`, `ocean_event` | daily |
-| 8 | `/places/{place_id}/timeline` | The entry panel, "Timeline" tab (as the mock-up is being redrawn) | `ocean_event`, `ocean_curated_relation` | daily |
-| 9 | `/places/records` | The entry panel, Overview tab: the record count (as the mock-up is being redrawn); Atlas index, "Records" column | `ocean_place_record` | weekly |
+| 7 | `/places/{place_id}/today` | The entry panel, Overview tab: today's values | `ocean_curated_record`, rendered grid, `ocean_map_day`, `ocean_protected_area`, `ocean_event` | daily |
+| 8 | `/places/{place_id}/timeline` | The entry panel, "Timeline" tab | `ocean_event`, `ocean_curated_relation` | daily |
+| 9 | `/places/records` | The entry panel, Overview tab: the record count; Atlas index, "Records" column | `ocean_place_record` | weekly |
 | 10 | `/layers/floats` | Globe Argo floats layer | `ocean_float` | daily |
 | 11 | `/layers/sightings` | Globe biodiversity layer | `ocean_sighting` | weekly |
 | 14 | `/protected-areas/at` | A press on the Globe's protected-areas layer | `ocean_protected_area` | monthly |

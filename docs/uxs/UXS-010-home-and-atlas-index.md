@@ -1,6 +1,6 @@
 # UXS-010 — Home and the Atlas index
 
-> **Status** · Draft v0.1 · 2026-12-24  
+> **Status** · Draft v0.2 · 2026-12-25  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/index.html`, `atlas.html`, `mockup.js`,
 > `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/home · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
@@ -32,10 +32,10 @@ RFC-012; when figures refresh, to RFC-001; how the filters and views work and ho
 RFC-015.
 
 Not drawn, so not specified: the Atlas index filtered to an ocean or a depth, or with no place matching; a late or
-missing figure on Home; a catalogue of people or of events, which V1 does not have (owner, 2026-12-24).
+missing figure on Home; a catalogue of people or of events, which V1 does not have (D6).
 
-A figure, chart or column with no real source yet is absent until it has one (owner, 2026-12-24). The mock-up's
-"sample" marks are not part of the product.
+A figure, pin, chart or column with no real source yet is absent until it has one (D19). The mock-up's "sample" marks
+are not part of the product.
 
 ## Theme
 
@@ -102,7 +102,7 @@ Home, 640px and below          Atlas index
 | Blocks | Each the full width, padding `clamp(44px, 7vw, 88px)` by `--gutter`, content centred up to 1240px. |
 | First block | At least `min(86vh, 860px)` high on the hero ground. From 960px two columns, text left and globe right (1 to 1.05); below, one column with the globe above the text. At 640px and below the text comes first, then the globe, and the block is as high as its content. |
 | Globe | Our render clipped to a circle, square, up to 620px, inside the halo; 260px wide at 640px and below. Under it the render's credit, centred, 0.75rem. |
-| Pins | Three: a place, a vessel, an event. A glowing dot of 26px, white at the heart and the kind's colour around it, swelling slowly, with its name always shown beside it in the name family, 0.95rem; a pin near the left of the disc carries its name to its left. |
+| Pins | Up to three: a place, a vessel, an event; the vessel pin is absent until vessel positions have a source (D19). A glowing dot of 26px, white at the heart and the kind's colour around it, swelling slowly, with its name always shown beside it in the name family, 0.95rem; a pin near the left of the disc carries its name to its left. |
 | Headline | Display family, weight 300, `clamp(2.6rem, 6.4vw, 5rem)`, at most 14 characters wide. |
 | Line | `--muted`, `clamp(1.05rem, 1.6vw, 1.25rem)`, at most 46 characters wide. |
 | Search field | A pill up to 560px on `--field` with a hairline border: a magnifier, a borderless field at least 44px high with a placeholder, and the primary button "Open the globe". At 520px and below it wraps, radius 18px, the button full width. |
@@ -126,7 +126,7 @@ Home, 640px and below          Atlas index
 | By depth | A block 720px high with 18px corners in five bands, sized 12, 18, 32, 16 and 22%: Sunlit, Twilight, Midnight, Abyss, Trenches, each named at its top left in mono 12px. Places hang on the depth line at their depth, 42% from the left: an amber dot, the linked name in the name family, the depth in `--muted` mono. A stamp says that the scale is stretched near the surface. At 640px and below, 640px high and the line at 30%. |
 | Table | Columns Place, Kind, Ocean, Depth, Records: capital headings over a stronger rule, rows 0.9rem over hairlines, figures in mono. A table wider than a phone scrolls inside itself and fades at its right edge. |
 | Under both views | A stamp saying what "Records" counts. |
-| Expeditions over time | Heading 1.4rem, a chart 120px high across the page, years in mono 12px. |
+| Expeditions over time | Heading 1.4rem, a chart 120px high across the page, years in mono 12px. Absent until it has a source (D19). |
 
 ## Component states
 
@@ -173,6 +173,9 @@ Static appearance per state. No timing and no transitions.
 
 ## Changelog
 
+- v0.2 · 2026-12-25 · Checked against the decisions and the mock-up as it is: no people or event catalogue (D6); the
+  vessel pin and "Expeditions over time" absent until sourced (D19). The pages, script and stylesheets were read as
+  code and not opened in a browser.
 - v0.1 · 2026-12-24 · Written from the mock-up. The pages, script and stylesheets were read as code and not opened in
   a browser. Empty and error states are not drawn. The contract departs from the mock-up where a decision does: no
   people or event pills, no sample marks, dates and sources kept on a phone.

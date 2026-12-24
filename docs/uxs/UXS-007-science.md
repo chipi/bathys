@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.1 · 2026-12-24  
+> **Status** · Draft v0.2 · 2026-12-25  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/science.html`, the glossary in
 > `mockup.js`, `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/science · IA §url-structure · IA §navigation · IA §shared-tokens  
@@ -30,8 +30,9 @@ writing of an article or a term.
 Boundary note · Behaviour rules belong in an RFC, not here. How the page moves to an anchor belongs to RFC-015, and
 what search finds here to RFC-012.
 
-Not drawn, so not specified: the six pillars of BA-02 §7 and their live charts (after V1); what five of the six words
-under the section open; a mark on an article reached by its address; a way back to the top from the glossary.
+Not drawn, so not specified: the six pillars of BA-02 §7 and their live charts (after V1, D5); what five of the six
+words under the section open (open: O62); a mark on an article reached by its address; a way back to the top from the
+glossary.
 
 ## Theme
 
@@ -158,5 +159,8 @@ Static appearance per state. No timing and no transitions.
 
 ## Changelog
 
+- v0.2 · 2026-12-25 · Checked against the decisions and the mock-up as it is: the pillars' place after V1 cited (D5) and
+  the word row's open question named (O62). The visual contract is unchanged. The page, script and stylesheets were
+  read as code and not opened in a browser.
 - v0.1 · 2026-12-24 · Written from the mock-up. The page, script and stylesheets were read as code and not opened in a
   browser. That a term built by script is outlined on arrival is therefore unchecked.

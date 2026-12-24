@@ -99,7 +99,7 @@ the threat that matters most.
 - Open: what the page says when a source is late or a daily run fails (O33), and whether the provider's error estimate
   is shown with a figure's evidence (O34).
 - The reading of the terms for the bleaching, storm and sea ice sources; RFC-014 records where each stands.
-- How the page is laid out with two or three figures is not drawn.
+- The page with two figures is drawn; with three it is not.
 - UXS-005 is the visual contract of Pulse and the event page; RFC-001 covers the daily jobs and RFC-014 the sources.
 
 ## Links

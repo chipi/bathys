@@ -389,8 +389,8 @@ story's content and rendered as its method block (BA-05 §8).
 
 `thresholds[].source` is `provider` or `bathys`, so the page can say
 which cut-offs are the provider's and which are Bathys's own.
-`correction_history` has the shape in §3.11; reader reports from "Spot an error?" (BA-05 §8) land there once
-accepted. Curated entries in the web repo carry the same field.
+`correction_history` has the shape in §3.11. Reader reports are not in V1 (owner, 2026-12-24, D9); when they
+come, accepted ones land there. Curated entries in the web repo carry the same field.
 `sources[]` point at dataset records (§3.2); the record adds the
 product version, the date range or issue date used, and the access
 date. The rendered citation follows the IPY-based form NOAA Coral Reef
@@ -405,8 +405,8 @@ curated entry, an event, a dataset record) may carry a
 `correction_history`. A correction or retraction updates the record,
 appends an entry, and shows a notice on every page that shows the
 record. A retracted record stays reachable with its retraction; it is
-not silently replaced or deleted. Reader reports from "Spot an error?"
-(BA-05 §8) land here once accepted.
+not silently replaced or deleted. Reader reports are not in V1 (owner,
+2026-12-24, D9); when they come, accepted ones land here.
 
 ```json
 "correction_history": [
@@ -505,7 +505,7 @@ the strictest input's conditions, or is not shown (§4.2).
 | **Public domain** | No (recommended) | Yes | Yes | No | ✅ Admitted freely |
 | **CC-BY** | Yes | Yes | Yes | No | ✅ Admitted |
 | **CC-BY-SA** | Yes | Yes | Yes | Yes | ⚠️ Admitted — display without modification. Colour-register grading not permitted on these images. |
-| **CC-BY-NC** | Yes | No | Yes | No | ✅ Admitted — Bathys is non-commercial |
+| **CC-BY-NC** | Yes | No | Yes | No | ✅ Admitted — Bathys is non-commercial; marked on the credit line and recorded for removal in one pass (D16) |
 | **CC-BY-ND** | Yes | Yes | No | No | ⚠️ Admitted — no modifications. Resize and WebP conversion acceptable, no colour grading. |
 | **CC-BY-NC-SA** | Yes | No | Yes | Yes | ✅ Admitted — non-commercial |
 | **Institutional educational** | Yes — per terms | No | Per terms | Per terms | ⚠️ Only after written confirmation |
@@ -672,7 +672,7 @@ Removed in v0.4.
 □ Robustness rows written and reviewed by a person
 □ Every source names product, version and date range or issue date
 □ Reuse kit offers a citation, the chart image and a link, never data
-□ "Spot an error?" link present
+□ No error-report link in V1 (D9)
 ```
 
 ### For every event
