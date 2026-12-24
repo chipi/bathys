@@ -79,7 +79,7 @@ window.ASSETS = [
     curio: "A solo dive to the Challenger Deep, 52 years after Trieste",
     lede: "A vertical one-person submersible. On 26 March 2012 James Cameron took it alone to the bottom of the Challenger Deep; WHOI has held it since 2013.",
     specs: [["Crew", "1"], ["Deepest", "10,908 m"], ["Dive", "26 Mar 2012"]], depth: 10908, dived: true, depthNote: "Challenger Deep, 2012", missions: ["DEEPSEA CHALLENGE"] },
-  { id: "alvin", links: [["WHOI", "https://www.whoi.edu/", "operator"]], name: "Alvin", kind: "hov", type: "Crewed submersible", org: "whoi", status: "active", years: "1964–", v: true,
+  { id: "alvin", aboard: "atlantis", aboardNote: "its support ship", links: [["WHOI", "https://www.whoi.edu/", "operator"]], name: "Alvin", kind: "hov", type: "Crewed submersible", org: "whoi", status: "active", years: "1964–", v: true,
     curio: "Found the first hydrothermal vents in 1977 and dived to the Titanic in 1986",
     lede: "The US research submersible, in service since 1964: three people in a titanium sphere, now rated to 6,500 m.",
     specs: [["Crew", "3"], ["Rated", "6,500 m"], ["In service", "1964"]], depth: 6500, depthNote: "rated", missions: ["Alvin dives"] },

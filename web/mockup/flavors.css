@@ -947,3 +947,13 @@ body.gal-open { overflow: hidden; }
 .cp-asset-art svg { width: 40%; }
 .cp-asset b { padding: 0 8px; font-size: 0.88rem; }
 .cp-asset span:not(.cp-asset-art) { padding: 0 8px; font: 0.66rem var(--mono-font); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* Catalogue panel: a mission's story as dated beats, with one drawing */
+.cp-beats { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 2px solid var(--rule); display: grid; gap: 18px; }
+.cp-beats li { position: relative; display: grid; gap: 3px; }
+.cp-beats li::before { content: ""; position: absolute; left: -24px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.cp-beats .mono { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.cp-beats b { font-family: var(--display-font); font-weight: 400; font-size: 1.15rem; }
+.cp-beats p { margin: 0; }
+.cp-story-art { margin: 0; display: grid; gap: 6px; }
+.cp-story-art img { width: 100%; border-radius: 12px; display: block; }
