@@ -22,5 +22,6 @@ realigned when the mock-up arrives.
 | UXS | Surface | Visual fidelity |
 |---|---|---|
 | [UXS-001](UXS-001-atlas-feature-article.md) | atlas: the feature article | Verified against prototype |
+| [UXS-002](UXS-002-atlas-catalogue.md) | atlas: the catalogue card and panel | Verified against prototype |
 
 The other surfaces have no UXS yet; they are listed in the [surface map](BA_IA.md#surface-map).

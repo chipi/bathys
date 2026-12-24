@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.2 · 2026-12-23  
+> **Status** · v0.6 · 2026-12-24  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System  
 > **Visual fidelity** · Drafted from textual descriptions. The clickable mock-up does not exist yet; nothing here is a verified visual contract. Shared tokens are proposals pending the moodboard.
@@ -75,7 +75,7 @@ kinds that have dates, and one page per object. Every Atlas page has the
 same bones: card, timeline, data panels, evidence, related objects and
 stories. Every kind uses one pattern (owner, 2026-12-24): kind tiles, a
 grid of cards, and a side panel with its own address that covers the
-whole screen on a phone, so one entry is one screen. An object with a story to tell, such as a migration, a wreck or a
+whole screen on a phone, so one entry is one screen (UXS-002). An object with a story to tell, such as a migration, a wreck or a
 reef, also carries a feature article: a magazine piece on paper with a
 photo, a map, a drawing and its sources (UXS-001).
 
@@ -222,7 +222,7 @@ added.
 | globe | every other surface; atlas (feature card) | entry point; stories (a story flies the Globe) | PRD-001 | none |
 | pulse | atlas (events and "this month" items) | globe (Events layer) | PRD-002 | none |
 | stories | atlas (objects), science (chapters), globe (site stories) | globe, atlas ("stories that feature this object"), search | PRD-003 | none |
-| atlas | atlas (related objects), stories, lab ("Plan This Dive") | globe, pulse, stories, search | PRD-004 | UXS-001 |
+| atlas | atlas (related objects), stories, lab ("Plan This Dive") | globe, pulse, stories, search | PRD-004 | UXS-001, UXS-002 |
 | science | atlas (objects a chart concerns) | every surface (Science Lens), stories (essays) | PRD-005 | none |
 | lab | science (Science Lens) | atlas ("Plan This Dive") | PRD-006 | none |
 | data | none inside the app | the global bar | PRD-007 | none |
@@ -291,6 +291,7 @@ collection UXS, which uses Register 5.
 
 ## Changelog
 
+- v0.6 · 2026-12-24 · UXS-002 (the Atlas catalogue card and panel) added to `surfaces` and `surface-map`.
 - v0.5 · 2026-12-24 · Owner decision: every Atlas kind uses the one card-and-panel pattern; only feature articles differ.
 - v0.4 · 2026-12-24 · UXS-001 (the Atlas feature article) added to `surfaces` and `surface-map`.
 - v0.3 · 2026-12-24 · Owner decision (mockup plan C5 to C10): the Atlas kinds are place, species, asset, mission, organization, person, event; asset, mission and organization replace vessel, habitat, fleet, expedition and institution.

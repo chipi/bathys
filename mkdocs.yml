@@ -27,6 +27,7 @@ nav:
       - "BA_IA UX reference": uxs/BA_IA.md
       - "UXS template": uxs/UXS_TEMPLATE.md
       - "UXS-001 Atlas feature article": uxs/UXS-001-atlas-feature-article.md
+      - "UXS-002 Atlas catalogue": uxs/UXS-002-atlas-catalogue.md
   - Open questions (RFCs):
       - rfc/index.md
       - "RFC-007 Provenance and credits": rfc/RFC-007-provenance-manifests-and-credits.md
