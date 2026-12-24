@@ -90,8 +90,9 @@ The Science page has four chapters and a glossary of 40 terms from BA-00 §7.
 ## 7. Research before building
 
 - **NOAA's 3D models**: no licence is stated on the model pages, three carry partner credits (Ocean Exploration Trust,
-  a contractor), no coordinates are given and native files are by request. Ask NOAA Ocean Exploration's archaeology
-  team before using or mirroring any tileset.
+  a contractor), no coordinates are given and native files are by request. Until the owner contacts NOAA, together
+  with the other providers, Bathys treats the published models as usable for this non-commercial work, credited to
+  their creators, and takes positions from published sources (owner, 2026-12-24).
 
 - **Non-commercial records.** 36 of the 38 Cocos sightings are CC BY-NC (iNaturalist). Decided: the site shows them, with
   the licence named per record set (owner, 2026-12-24).
