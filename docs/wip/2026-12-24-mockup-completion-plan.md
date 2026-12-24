@@ -46,10 +46,10 @@ on with the parts that do not depend on it.
   removed real desert in the Red Sea box; the review caught it, and the
   rule now keeps all of the desert. Taveuni at 180 degrees and most of
   Cocos Island are Blue Marble, because EOX has no Sentinel-2 there.
-- The spots off the Vis coast: fix D (owner's choice) is in the code
-  and cuts the coast speckle by 14 % on the same renderer; it is on no
-  tile until the four EMODnet regions are re-rendered, which waits for
-  their Sentinel-2 tiles.
+- The spots off the Vis coast: fix D (owner's choice) is on the tiles
+  of the four EMODnet regions (re-rendered after fetching their 49,498
+  Sentinel-2 tiles). On disk it cuts the Vis coast speckle by 12 %; the
+  dimples are softer but still visible, so C1 stays open.
 - Review (advisor, 2026-12-24): PASS WITH FIXES. Fixed: the desert mask,
   the overstated README and check, the stale plan text. Open: the pale
   line in the sea at Taveuni (most likely the app's layer clipping,

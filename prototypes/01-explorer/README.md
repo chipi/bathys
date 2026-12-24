@@ -801,8 +801,9 @@ Taveuni, so the cause of the line is still open. Faint grey tints also remain on
 **The Vis coast spots** (owner's fix D). EMODnet's 115 m land cells reach past the OSM coast; shaded as flat 0 m squares they draw a
 ring of dark-and-light dimples just offshore. `prepare_q10.sea_filled()` gives those cells the depth of the nearest sea cell, for the
 sea shading only and only where EMODnet is the source; the heightmaps are not touched. On the same renderer it cuts the speckle within
-300 m of the coast by 14 % (8.81 to 7.56). **D is in the code but on no tile yet:** the four EMODnet regions are re-rendered once
-their Sentinel-2 tiles are on this machine, so the re-render keeps the sharp land. D applies only where the tile pixel is finer than
+300 m of the coast by 14 % (8.81 to 7.56). **D is on the tiles** since 2026-12-24 (`data/render_emod_d.sh`: the four EMODnet regions' imagery,
+after fetching their 49,498 Sentinel-2 tiles here). On disk the Vis coast tile's speckle fell from 10.69 to 9.45 (-12 %), and
+`screens/places-r9/vis-close.png` still shows the dimples along the south shore, slightly softer: D is a partial fix. D applies only where the tile pixel is finer than
 EMODnet's cell (levels 10 and up), so level 9 keeps the spots and the change shows as a pop between levels 9 and 10; GEBCO regions
 never get it, though the mechanism is the same there at 463 m. Smoothing lone near-shore shoals as well cuts the speckle to 6.87 but
 also smooths real rocks. Both are the owner's choices (plan C1, C4). `check_coast_spots.py` compares a new render with an older
