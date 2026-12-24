@@ -1,0 +1,78 @@
+# Catalogue entry
+
+## Why this exists
+
+Every kind of thing in the Atlas except a feature article uses one pattern (owner, 2026-12-24): a page of cards with
+kind tiles on top, and a side panel that opens on a card and has its own address. On a phone the panel is the whole
+screen, so one entry is one screen. One pattern is cheaper to keep and easier to learn. This recipe adds an entry to
+any catalogue built on it: research assets, missions, organizations.
+
+## Quick reference
+
+| Catalogue | Page | Data | Kinds |
+|---|---|---|---|
+| Research assets | `web/mockup/vessels.html` | `assets-data.js` (`ASSETS`) | ship, hov, rov, auv, habitat |
+| Missions | `web/mockup/missions.html` | `missions-data.js` (`MISSIONS`) | exp, cruise, prog |
+| Organizations | `web/mockup/organizations.html` | `orgs-data.js` (`ORG_ITEMS`) | igo, gov, inst, found, net |
+
+All three are drawn by `web/mockup/catalog.js`. A page chooses its catalogue by setting `window.CATALOG`
+(`items`, `kinds`, `noun`, `depth`, `self`, `icons`) before that script; a new catalogue is a new data file and a
+page copied from `missions.html`, with no change to the template.
+
+## Steps
+
+### 1. Check it belongs
+
+Take entries from the lists already chosen; the catalogue grows when the real build needs it, not before. An entry
+is the most prominent of its kind first (the curated-not-bulk rule in the build backlog).
+
+### 2. Write the record
+
+```js
+{ id: "kebab-case-id", name: "…", kind: "<a kind of this catalogue>", type: "what a reader would call it",
+  org: "<a key of ORGS>", status: "active",      // active, retired, historic, running, complete
+  years: "1964–", v: true,                        // v: every fact was read on a named source; false shows "to verify"
+  curio: "one curious sentence.", lede: "two sentences on what it is.",
+  specs: [["Label", "value"], …],                 // three to six; the first two show on the card
+  links: [["Label", "https://…", "operator"]],    // the operator's own pages; they feed the Library
+  // research assets only
+  depth: 6500, depthNote: "rated", missions: ["…"],
+  // missions only
+  assets: ["<asset id>", …], runBy: "wording when ORGS' name is not enough", orgs: ["<second org>"],
+  // any entry with no photo of its own
+  pic: "<asset id whose photo stands in>", sample: true }
+```
+
+- `org` must be a key of `ORGS` in `assets-data.js`; add the organization there with a colour if it is new. An
+  organization's own entry uses its `ORGS` key as both `id` and `org`.
+- Links between entries are by id: a mission lists its assets, and an organization's panel finds every asset and
+  mission that names it. Nothing is listed twice.
+- A fact not read on a source is left out or the record carries `v: false`. An invented stand-in carries
+  `sample: true`.
+
+### 3. The photo
+
+Ask the owner first. Otherwise one openly licensed photo, with a record in `web/mockup/img/assets/credits.json`
+keyed by the entry's id (`file`, `title`, `author_or_credit`, `licence`, `source_page_url`). An entry with no photo
+shows a drawing of its kind, or borrows a named asset's photo with that photo's credit.
+
+### 4. Look at it
+
+Open the page, then the entry at `?id=<id>`, at 1440px and at 390px. On the phone the open panel covers the whole
+screen. Check the card's two figures read well, the chips fit, and the panel's links lead to real entries.
+
+## Verification
+
+```bash
+python3 scripts/mockup_provenance.py --check-links
+make mockup-shots
+```
+
+A clean run of the second says 0 problems; it does not open an entry's panel, so step 4 is done by hand.
+
+## Troubleshooting
+
+- **The page is empty.** `org` is not a key of `ORGS`, and the template stops at the first card it cannot colour.
+- **A value wraps badly on the card.** Put a shorter spec first; the card shows the first two.
+- **An organization's panel shows nothing under "Runs".** No asset has it as `org`. That is correct for a network or
+  a coordinating body.

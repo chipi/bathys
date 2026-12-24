@@ -73,7 +73,9 @@ and citation lines. A story can play as a tour in the story player.
 Index pages per kind with filter chips and a scrubbable timeline for
 kinds that have dates, and one page per object. Every Atlas page has the
 same bones: card, timeline, data panels, evidence, related objects and
-stories. An object with a story to tell, such as a migration, a wreck or a
+stories. Every kind uses one pattern (owner, 2026-12-24): kind tiles, a
+grid of cards, and a side panel with its own address that covers the
+whole screen on a phone, so one entry is one screen. An object with a story to tell, such as a migration, a wreck or a
 reef, also carries a feature article: a magazine piece on paper with a
 photo, a map, a drawing and its sources (UXS-001).
 
@@ -289,6 +291,7 @@ collection UXS, which uses Register 5.
 
 ## Changelog
 
+- v0.5 · 2026-12-24 · Owner decision: every Atlas kind uses the one card-and-panel pattern; only feature articles differ.
 - v0.4 · 2026-12-24 · UXS-001 (the Atlas feature article) added to `surfaces` and `surface-map`.
 - v0.3 · 2026-12-24 · Owner decision (mockup plan C5 to C10): the Atlas kinds are place, species, asset, mission, organization, person, event; asset, mission and organization replace vessel, habitat, fleet, expedition and institution.
 - v0.2 · 2026-12-23 · Owner decision: Bathys is not an API hub. The Data surface becomes Sources and credits: no API documentation and no downloads.
