@@ -972,3 +972,7 @@ keep the colours as fetched. `build_luts` now skips such a region instead of fai
 
 Sentinel-2 is fetched only for tiles that touch land. Offshore reefs (the Great Barrier Reef's outer and ribbon reefs,
 Tubbataha's lagoon) are drawn from GEBCO depth, as pale shapes, not as photographs of the coral.
+
+The mockup's Globe page shows, below the surface, the water column under the viewer (owner's choice C12, 2026-12-24):
+`data/water_column.py -29.0 36.3 1800 ../../web/mockup/img/uc/globe-column.svg` draws the model's temperature from the
+surface to the GEBCO seabed at that point.
