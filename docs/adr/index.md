@@ -17,3 +17,4 @@ mirrors the ADR table in the `map` section of BA_TA.
 | ADR | Decision | Status |
 |---|---|---|
 | [ADR-001](ADR-001-globe-engine-cesiumjs.md) | CesiumJS renders the globe and the seafloor and water explorer | Accepted, 2026-12-23 |
+| [ADR-002](ADR-002-machine-translation-and-drafted-text.md) | Machine translation and AI-drafted text are allowed and disclosed; claims about the ocean still come from data | Accepted, 2026-12-24 |

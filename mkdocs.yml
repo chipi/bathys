@@ -38,6 +38,7 @@ nav:
       - "BA_TA Technical reference": adr/BA_TA.md
       - "ADR template": adr/ADR_TEMPLATE.md
       - "ADR-001 Globe engine: CesiumJS": adr/ADR-001-globe-engine-cesiumjs.md
+      - "ADR-002 Translation and drafted text": adr/ADR-002-machine-translation-and-drafted-text.md
   - Prototypes: prototypes.md
   - Work in progress:
       - wip/index.md
