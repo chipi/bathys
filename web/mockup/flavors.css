@@ -978,3 +978,7 @@ body.gal-open { overflow: hidden; }
 .cp-table th { text-align: left; font: 0.66rem var(--mono-font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 8px 12px 8px 0; width: 38%; vertical-align: top; }
 .cp-table td { padding: 8px 0; font-family: var(--mono-font); }
 .cp-table tr + tr { border-top: 1px solid var(--rule); }
+
+/* Every reference line in the panel reads like the credit under the picture */
+.cat-panel .cp-ref { margin: 0; font-size: 0.72rem; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+.cat-panel .cp-ref a { color: inherit; }

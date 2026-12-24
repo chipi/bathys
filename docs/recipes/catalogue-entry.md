@@ -48,6 +48,11 @@ is the most prominent of its kind first (the curated-not-bulk rule in the build 
 
 - `org` must be a key of `ORGS` in `assets-data.js`; add the organization there with a colour if it is new. An
   organization's own entry uses its `ORGS` key as both `id` and `org`.
+- The panel shows one row of three tiles. For an asset they are always depth, built and in service (with the
+  operator); every other figure goes to the table in the "Pictures and data" tab. There is no owner.
+- `about: ["paragraph", …]` is the overview: three or four paragraphs, sourced. Without it the short `lede` shows.
+- Every reference line (a photo credit, a note on sources) uses the small mono credit style, wherever it sits.
+- There is no copy-link button: the page's address carries `?id=` and is the link to share.
 - The panel has no "Run by" section: the operator is the first chip in its head and links to the organization.
   Missions have their own tab, one row per mission, when an entry has any.
 - An expedition or a dive carries a story (owner, 2026-12-24): six to eight dated beats, 300 to 400 words in all,
