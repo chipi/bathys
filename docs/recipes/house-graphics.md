@@ -11,8 +11,8 @@ made today. An illustration of an animal is a claim about that animal, so each o
 | Style | Use | Status |
 |---|---|---|
 | Flat silhouette | Small figures that show size: the "to scale" row | Chosen (owner, 2026-12-24) |
-| Ink and wash | Large explanatory plates | One of two candidates |
-| Gouache | Large explanatory plates | One of two candidates |
+| Ink and wash | Large explanatory plates | Chosen (owner, 2026-12-24) |
+| Gouache | Not used | Set aside (owner, 2026-12-24): its colour changes with each animal, so plates do not read as a set |
 | Engraving | Not used | Set aside (owner, 2026-12-24) |
 
 All styles share one ground: flat cream paper `#f4efe4`, no text, no labels, no border, no shadow, no water. Labels
@@ -53,9 +53,10 @@ Submit independent subjects as one batch and keep each job's id.
 Put the result beside a photograph or a field-guide plate of the species and check, feature by feature, what the
 brief's anatomy part lists. Reject and regenerate on any miss. From the first runs:
 
-- A sardine came back with a shark's dorsal fin. Rejected.
-- A hammerhead in exact side profile hides the hammer and reads as any shark. A silhouette of it needs a
-  three-quarter or top view.
+- A sardine came back with a shark's dorsal fin. Rejected; a brief that names the family, counts the fins and says
+  what the fish is not gave a usable one.
+- A hammerhead in exact side profile hides the hammer and reads as any shark. A side view with the head turned
+  slightly toward the viewer works; a view from above came back with the dorsal fin drawn sideways and was rejected.
 - Both plate styles drew the hammerhead with fins near the tail that still need counting against a reference.
 - Whale flukes are often turned to face the viewer. In a true profile the fluke is a thin line; decide per figure
   whether the turned fluke is acceptable and say so in the record.
@@ -67,6 +68,8 @@ A picture that has not passed this check is a placeholder and is marked as one.
 One record per image, in the image's credit record (RFC-007): the tool, the model, the full prompt, the job id, the
 date, who checked it and against which reference. The Credits page lists it under generated illustrations; the page
 that shows it says "Illustration generated for Bathys".
+
+The mock-up keeps these records in `web/mockup/data/graphics.json`; the Colophon lists them.
 
 ### 5. Place it
 
