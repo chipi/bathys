@@ -909,6 +909,13 @@ Until V1 ships, 3D models are free and openly licensed ones and the
 owner's own photogrammetry; a commissioned model gets a per-model
 quote when a story needs one (owner, 2026-12-23).
 
+**Models at places of interest** (owner, 2026-12-24). Wrecks and reefs
+appear as 3D models on the Globe itself, as the deepest tiers of a
+place of interest: tap the Thistlegorm's pin, zoom in, and the wreck
+sits on the seafloor at its depth (RFC-010). This is the owner's current
+wish and replaces the earlier remark of 2026-12-22 that 3D is not for
+wrecks or animals; exploring the terrain stays the main 3D.
+
 Every model and texture carries a provenance record (BA-06) and a
 size budget (BA-04 §19). Every scene has a 2D, text and keyboard
 equivalent (BA-05 §10).

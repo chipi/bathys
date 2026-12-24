@@ -2,7 +2,7 @@
 
 > **Status** · Draft v0.3
 > **TA anchor** · TA §components/globe-engine · TA §components/atlas-id · TA §components/rendered-assets · TA §constraints/performance-gate
-> **Related** · ADR-001 (CesiumJS), RFC-007 (provenance, variants), RFC-008 (tours), RFC-004 (content model), the mockup's Globe, Atlas and Map uses pages, prototype 01
+> **Related** · BA-02 §9, 3D scenes (models at places of interest, owner, 2026-12-24), ADR-001 (CesiumJS), RFC-007 (provenance, variants), RFC-008 (tours), RFC-004 (content model), the mockup's Globe, Atlas and Map uses pages, prototype 01
 > **Closes into** · ADR-NNN (pending): the place-of-interest record and its tiers; ADR-NNN (pending): 3D models and tracks on the Globe
 > **Closing slice** · The first slice that puts Atlas places on the Globe (provisional)
 > **Why this is an RFC** · The owner wants the Globe's layers to carry clickable places that open a card and let the visitor zoom down to more detail (a wreck model, a reef, a migration path); which records, which tiers, which imagery at each, and what a phone can carry are open.
