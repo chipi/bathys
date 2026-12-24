@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T15:52:06+00:00",
+ "generated_at": "2026-12-24T15:57:13+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -328,6 +328,132 @@
    "source_url": "https://commons.wikimedia.org/wiki/File:Aquarius_external.jpg",
    "licence": "Public domain",
    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-lulu",
+   "path": "img/assets/lulu.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Alvin (DSV-2) aboard support ship Lulu 1971.jpg",
+   "author": "NOAA",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Alvin_(DSV-2)_aboard_support_ship_Lulu_1971.jpg",
+   "licence": "Public domain",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-knorr",
+   "path": "img/assets/knorr.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:RV Knorr-port side (2012 Woods Hole).jpg",
+   "author": "Masur",
+   "source_url": "https://commons.wikimedia.org/wiki/File:RV_Knorr-port_side_(2012_Woods_Hole).jpg",
+   "licence": "CC0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-le-suroit",
+   "path": "img/assets/le-suroit.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Navire océanonagraphique Le Suroit avec le Cyana et l'Epaulard (Ifremer 00378-48893 - 358).jpg",
+   "author": "Charles Limonier, null",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Navire_oc%C3%A9anonagraphique_Le_Suroit_avec_le_Cyana_et_l%27Epaulard_(Ifremer_00378-48893_-_358).jpg",
+   "licence": "CC BY 4.0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-deep-discoverer",
+   "path": "img/assets/deep-discoverer.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:NOAAS Okeanos Explorer (R 337) deploys Deep Discoverer off Puerto Rico April 2015.png",
+   "author": "NOAA Office of Ocean Exploration and Research, Exploring Puerto Rico’s Seamounts, Trenches, and Troughs",
+   "source_url": "https://commons.wikimedia.org/wiki/File:NOAAS_Okeanos_Explorer_(R_337)_deploys_Deep_Discoverer_off_Puerto_Rico_April_2015.png",
+   "licence": "Public domain",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-seirios",
+   "path": "img/assets/seirios.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Seirios deployment from NOAAS Okeanos Explorer (R 337) April 2015.png",
+   "author": "NOAA Office of Ocean Exploration and Research, Exploring Puerto Rico’s Seamounts, Trenches, and Troughs",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Seirios_deployment_from_NOAAS_Okeanos_Explorer_(R_337)_April_2015.png",
+   "licence": "Public domain",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-titanic-bow",
+   "path": "img/assets/titanic-bow.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Titanic wreck bow.jpg",
+   "author": "Courtesy of NOAA/Institute for Exploration/University of Rhode Island (NOAA/IFE/URI).",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Titanic_wreck_bow.jpg",
+   "licence": "Public domain",
+   "licence_url": "",
    "modifications": [
     "downloaded at 1280 px wide",
     "cropped to 16:10 by the page"

@@ -12,6 +12,7 @@ const KIND_ICON = {
   hov: '<circle cx="24" cy="24" r="10"/><path d="M14 24h-6 M34 24h6 M24 34v6"/><circle cx="24" cy="24" r="3"/>',
   rov: '<rect x="13" y="18" width="22" height="14" rx="2"/><path d="M24 18V6 M13 32l-4 6 M35 32l4 6"/>',
   auv: '<path d="M8 24c0-4 6-7 16-7s16 3 16 7-6 7-16 7-16-3-16-7z M40 24l5-4v8z"/>',
+  tow: '<path d="M6 10l14 14"/><rect x="18" y="22" width="24" height="12" rx="2"/><circle cx="26" cy="28" r="2.5"/><circle cx="35" cy="28" r="2.5"/><path d="M22 34v5 M38 34v5"/>',
   habitat: '<path d="M8 32h32 M12 32V22a12 6 0 0 1 24 0v10 M18 32v6 M30 32v6"/><circle cx="20" cy="24" r="2"/><circle cx="28" cy="24" r="2"/>',
 };
 Object.assign(KIND_ICON, C.icons || {});

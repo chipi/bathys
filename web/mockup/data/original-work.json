@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T15:52:06+00:00",
+ "generated_at": "2026-12-24T15:57:13+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -420,6 +420,42 @@
    "item": "Story drawing: deepsea",
    "what": "A drawing for a mission's story",
    "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1600 px wide. Check (the vessel description in the expedition research note): Redrawn after review. An upright column, bright green all over, with a lamp panel, battery modules, a sphere low down, a manipulator arm and a boom, over a flat pale plain: matches the description. Brief: A technical expedition illustration in the style of a mid-century engineering cutaway and naval blueprint: fine white and pale cyan ink lines with soft cyan wash shading on a deep navy-blue ground, precise and calm, like a diagram from a science magazine. The vehicle alone is coloured: its whole body is bright lime green. Subject: the one-person submersible DEEPSEA CHALLENGER arriving on the floor of a deep ocean trench in 2012. The vehicle is a tall upright slab-sided column about 7 metres high that descends vertically like a torpedo standing on end, rounded at the top with a small clear cap holding beacons, a small stabiliser fin near the top, a large clear panel on its upper side showing rows of battery modules, thrusters on its side, a tall panel of bright lamps, and at the very bottom a small steel crew sphere with one round viewport, with a jointed manipulator arm reaching out and down toward the seabed and a thin boom carrying a small light and camera beside it. It hovers upright a little above a flat, pale, featureless silt plain like fresh snow, its lamps casting a cone of light downward, a faint veil of silt rippling below, and darkness all around. Small in the frame, strong sense of depth and emptiness. No text, no letters, no numbers, no labels, no arrows, no frame.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Story drawing: vents",
+   "what": "A drawing for a mission's story",
+   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1600 px wide. Check (the vessel descriptions in the expedition research note): Not yet checked against the descriptions or reference photographs. Brief: Blueprint style sentence of the house-graphics recipe, then: Alvin, 1977, over a hydrothermal vent with clams, mussels and tube worms. The full brief is in the session record of 2026-12-24.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Story drawing: titanic",
+   "what": "A drawing for a mission's story",
+   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1600 px wide. Check (the vessel descriptions in the expedition research note): Not yet checked against the descriptions or reference photographs. Brief: Blueprint style sentence of the house-graphics recipe, then: a research ship towing an open-frame camera sled on a cable above a ship's boiler on the seabed. The full brief is in the session record of 2026-12-24.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Story drawing: ex2605",
+   "what": "A drawing for a mission's story",
+   "made": "Generated with an image model from a written brief, 2026-12-24; resized to 1600 px wide. Check (the vessel descriptions in the expedition research note): Not yet checked against the descriptions or reference photographs. Brief: Blueprint style sentence of the house-graphics recipe, then: the robot Deep Discoverer picking up a shark tooth among nodules, the camera sled Seirios above. The full brief is in the session record of 2026-12-24.",
    "used_on": [
     {
      "page": "migration.html",
