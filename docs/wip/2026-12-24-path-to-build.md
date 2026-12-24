@@ -370,6 +370,8 @@ written. What it found, and where this version answers it:
 
 ## Changelog
 
+- 2026-12-24 · The order of §4 (documents one at a time) is replaced by [the definition set](2026-12-24-definition-set.md): every document in one pass, in waves, on the owner's instruction.
+
 - 2026-12-24: first version, after the owner asked for a plan toward the
   architecture, the finished concept package and the scope lock.
 - 2026-12-24: the owner's answers recorded in §7; the design round and the
