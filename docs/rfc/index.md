@@ -20,22 +20,22 @@ RFC-005 is not used.
 
 | RFC | Title | Status |
 |---|---|---|
-| RFC-001 | Scheduled jobs of the extension and their run record | Planned, wave 2 |
-| RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Planned, wave 2 |
+| [RFC-001](RFC-001-scheduled-jobs-and-run-record.md) | Scheduled jobs of the extension and their run record | Draft v0.1 |
+| [RFC-002](RFC-002-pages-api-conventions.md) | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.1 |
 | RFC-003 | Observation uncertainty: stored and shown | Planned, wave 3 |
-| RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Planned, wave 2 |
+| [RFC-004](RFC-004-content-model.md) | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.1 |
 | RFC-006 | MCP: explain, not export (deferred) | Planned, wave 3 |
 | [RFC-007](RFC-007-provenance-manifests-and-credits.md) | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.3 |
 | [RFC-008](RFC-008-guided-tours-and-narration.md) | Guided tours and narration | Draft v0.2 |
 | [RFC-009](RFC-009-usage-analytics.md) | Usage analytics | Draft v0.1 |
 | [RFC-010](RFC-010-map-places-of-interest.md) | Places of interest on the Globe, with the side panel | Draft v0.3 |
 | RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Planned, wave 2 |
-| RFC-012 | Search: the static index, the platform's search, and what each covers | Planned, wave 2 |
+| [RFC-012](RFC-012-search.md) | Search: the static index, the platform's search, and what each covers | Draft v0.1 |
 | RFC-013 | Translation at build time | Planned, wave 3 |
 | RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Planned, wave 2 |
 | RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Planned, wave 2 |
 | RFC-016 | Development and operations | Planned, wave 3 |
-| RFC-017 | The spike: one kind end to end, with an exit test of measured results | Planned, wave 2 |
+| [RFC-017](RFC-017-the-spike.md) | The spike: one kind end to end, with an exit test of measured results | Draft v0.1 |
 | RFC-018 | The Lab's engines: what runs in the browser and how it is tested | Planned, wave 3 |
 
 The platform's own RFC on non-text content types is written in the

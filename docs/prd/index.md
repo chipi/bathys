@@ -13,17 +13,17 @@ the skeleton. To add a PRD, copy the template to
 map in [the UX reference](../uxs/BA_IA.md), and write the commit with a
 `Cross-doc check:` section.
 
-## Candidate PRDs
+## PRDs
 
-One per user-facing surface of the concept package (BA-02 §2). None is
-written yet. The order follows the surfaces, not a build order.
+One per user-facing surface of the concept package (BA-02 §2). The order
+follows the surfaces, not a build order.
 
 | PRD | Surface | Status |
 |---|---|---|
-| PRD-001 | Globe | Not started |
-| PRD-002 | Pulse | Not started |
-| PRD-003 | Stories | Not started |
-| PRD-004 | Atlas | Not started |
-| PRD-005 | Science | Not started |
-| PRD-006 | Lab | Not started |
-| PRD-007 | Sources and credits | Not started |
+| [PRD-001](PRD-001-globe.md) | Globe | Draft v0.1 |
+| [PRD-002](PRD-002-pulse.md) | Pulse | Draft v0.1 |
+| [PRD-003](PRD-003-stories.md) | Stories | Draft v0.1 |
+| [PRD-004](PRD-004-atlas.md) | Atlas | Draft v0.1 |
+| [PRD-005](PRD-005-science.md) | Science | Draft v0.1 |
+| [PRD-006](PRD-006-lab.md) | Lab | Draft v0.1 |
+| [PRD-007](PRD-007-sources-and-credits.md) | Sources and credits | Draft v0.1 |

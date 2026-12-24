@@ -16,6 +16,14 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D6 | Do people and events get catalogues in V1? | "Neither in V1": events live on Pulse and their own page; people are named inside entries and articles. Both kinds stay reserved | PRD-002, PRD-004, RFC-004 (wave 2) |
 | D7 | How does V1 search work? | "Static index in V1, platform search after" | TA §components/search-index; RFC-012 (wave 2) |
 | D8 | How do the Globe's data layers reach the browser? | "Everything from routes": the daily maps and the record layers all come from the extension's routes. One conflict stands and is not settled by this answer: BA-04 §3.5 (locked) says protected-area shapes never pass through an API, for their licence | TA §contracts/route-table open points; RFC-002, RFC-011, RFC-014 (wave 2) |
+| D9 | Where does "Spot an error?" send its report? | "Not in V1": the link is removed for V1 | The mock-up; PRD-007 |
+| D10 | On a phone, how are Science and the Lab reached? | "'More' opens a menu": the bar keeps its main items and "More" opens a short sheet with Science, Lab, Sources and credits | The mock-up; UXS-003 |
+| D11 | Is one source enough, does Wikipedia count, and are "sample" items dropped? | In the owner's words: "One of any kind. Primary preferred. Don't drop anything we added to mockup." One source of any kind is enough, Wikipedia included; a primary source is preferred where one exists; nothing added to the mock-up is dropped, so an item still unsourced is given a source, not left out | ADR-011; RFC-004; the catalogue recipe |
+| D12 | The image tool's name in the runbook and the model in the served provenance file | "Strip from the served file, keep in the runbook" | `web/mockup/data/graphics.json`; ADR-008; RFC-007 |
+| D13 | The owner's question: how is the API kept for our own pages? | "Limits by design": the routes cannot be made private; no cross-origin access, every route capped by window and count, no route returns everything, data whose licence forbids passing it on is never returned raw, answers cached, a limit per address at the edge. No token and no bot challenge in V1 | RFC-002 |
+| D14 | How do the daily maps come from the routes, given that the fine grid is about 90 MB a day as data? | "Routes answer images": the route returns the day's map as picture tiles at full detail, rendered by the daily job and cached; the value under the cursor comes from a second small call. Refines D8 | TA §contracts/route-table; RFC-002, RFC-011, RFC-014 |
+| D15 | Protected-area outlines | "Drawn into tiles; exception to routes": the browser never receives the shapes; a route gives the name and category of the area under a click. The one exception to D8; closes O13 | TA route 14; RFC-011, RFC-014 |
+| D16 | Are pictures licensed for non-commercial use shown? | "Shown, marked, each recorded": shown with the licence on the credit line, each listed so they can be removed in one pass if Bathys ever takes money | RFC-007; BA-03, BA-06; PRD-007 |
 
 ## Already said by the owner, found when the writers asked
 
@@ -33,16 +41,11 @@ Gathered from the four findings files of wave 1 (`docs/wip/findings/`); asked ne
 
 | # | Question | What waits on it |
 |---|---|---|
-| O13 | Protected-area shapes: D8 puts every layer behind a route; BA-04 §3.5 (locked) keeps these shapes out of any API for their licence | RFC-014, RFC-011; a route and a table |
-| O6 | Where does "Spot an error?" send its report? | PRD-007; whether the site has any write path |
-| O7 | On a phone, how are Science and the Lab reached? | UXS-003 |
-| O8 | Is one source enough for a fact, and is Wikipedia one? Are mock-up items that stay "sample" dropped from V1? | ADR-011, RFC-004 |
-| O9 | The provenance file the site serves names the image model for each drawing, and the house-graphics recipe names the tool. Strip both from the public repository? | ADR-008, RFC-007 |
-| O10 | Are non-commercial pictures shown? BA-03 says no; BA-06 admits them | RFC-007, PRD-007 |
 | O11 | The named parts of the one build | The closing part of fourteen RFCs; proposed by the coordinating session with the build plan |
 | O12 | The heatwave baseline, 1971 to 2000 or 1982 to 2011 | A science question to research, not the owner's; PRD-002, UXS-005 |
 
 ## Changelog
 
+- 2026-12-24 · D9 to D16 answered. Open: the named parts of the build (proposed with the build plan) and the heatwave baseline (to research).
 - 2026-12-24 · D5 to D8 answered; one new open point, the protected-area shapes (with D8).
 - 2026-12-24 · Created with the first four answers.

@@ -22,6 +22,13 @@ nav:
       - prd/index.md
       - "BA_PA Product reference": prd/BA_PA.md
       - "PRD template": prd/PRD_TEMPLATE.md
+      - "PRD-001 Globe": prd/PRD-001-globe.md
+      - "PRD-002 Pulse": prd/PRD-002-pulse.md
+      - "PRD-003 Stories": prd/PRD-003-stories.md
+      - "PRD-004 Atlas": prd/PRD-004-atlas.md
+      - "PRD-005 Science": prd/PRD-005-science.md
+      - "PRD-006 Lab": prd/PRD-006-lab.md
+      - "PRD-007 Sources and credits": prd/PRD-007-sources-and-credits.md
   - UX (UXS):
       - uxs/index.md
       - "BA_IA UX reference": uxs/BA_IA.md
@@ -34,6 +41,11 @@ nav:
       - "RFC-008 Guided tours": rfc/RFC-008-guided-tours-and-narration.md
       - "RFC-009 Usage analytics": rfc/RFC-009-usage-analytics.md
       - "RFC-010 Places of interest": rfc/RFC-010-map-places-of-interest.md
+      - "RFC-001 Scheduled jobs and the run record": rfc/RFC-001-scheduled-jobs-and-run-record.md
+      - "RFC-002 The pages' API conventions": rfc/RFC-002-pages-api-conventions.md
+      - "RFC-004 The content model": rfc/RFC-004-content-model.md
+      - "RFC-012 Search": rfc/RFC-012-search.md
+      - "RFC-017 The spike": rfc/RFC-017-the-spike.md
       - "RFC template": rfc/RFC_TEMPLATE.md
   - Decisions (ADRs):
       - adr/index.md
@@ -67,6 +79,10 @@ nav:
       - "Findings: product and UX references": wip/findings/w1-pa-ia.md
       - "Findings: ADRs": wip/findings/w1-adr.md
       - "Findings: concept package": wip/findings/w1-concept.md
+      - "Findings: PRD-001 to 004": wip/findings/w2-prd-a.md
+      - "Findings: PRD-005 to 007": wip/findings/w2-prd-b.md
+      - "Findings: RFC-001, 002, 017": wip/findings/w2-rfc-a.md
+      - "Findings: RFC-004, 012": wip/findings/w2-rfc-b.md
       - "Build backlog": wip/2026-12-24-build-backlog.md
       - "Mockup completion plan": wip/2026-12-24-mockup-completion-plan.md
       - "Next phase plan": wip/2026-12-23-next-phase-plan.md
