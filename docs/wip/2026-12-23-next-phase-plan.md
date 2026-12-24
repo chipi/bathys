@@ -186,7 +186,8 @@ shell waits for the tokens (A) and the orchestration ADR (B).
 
 ## 7. Decided along the way
 
-- 2026-12-23: the EOX Sentinel-2 2016 tiles fetched for the four regions are
-  kept for the prototype as they are (owner). Before any production use,
-  EOX is asked about bulk fetching for self-hosting, or the regional
-  product is bought.
+- 2026-12-23: the EOX Sentinel-2 2016 tiles fetched for the regions are
+  kept for the prototype as they are. Both options for production (ask EOX
+  about bulk fetching for self-hosting, or buy the regional product) are
+  kept for later (owner: "keep both of these options for later"); BA-04
+  OQ-61. Corrected 2026-12-24: this note had recorded asking EOX as decided.

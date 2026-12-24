@@ -110,8 +110,8 @@ The internal contract between the platform and Bathys's own pages
 The web app reads through the platform's read-only plane, with the
 `ocean` routes mounted on it. Locked as a surface (BA-04 §16.1). The
 OpenAPI contract and pagination, as an internal contract, are open
-(RFC-002). Who may call it is closed: only Bathys's own pages (OQ-15,
-BA-04 §21.4).
+(RFC-002). Today only Bathys's own pages call it; whether anyone else may
+is decided later (OQ-15, BA-04 §21.2; owner, 2026-12-24).
 
 ### curated-json
 
