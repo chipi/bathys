@@ -130,6 +130,26 @@ record sets. Six rules, to go into RFC-004 as constraints:
   an extension's own tables. A search card for places and events is designed
   in RFC-141 for a later phase.
 
+A sister project that is preparing to build on the platform in the same way
+read the platform's code independently (2026-12-24; it has run nothing yet)
+and reports the same three limits, with one addition:
+
+- **Search** is built from the platform's two existing content types only. It
+  found no way for an extension's own rows, or a new content type, to enter
+  the index. Platform search for Bathys content therefore needs a platform
+  change.
+- **Content types.** The platform's corpus writer accepts only the two
+  existing types. Curated records in extension tables avoid that; platform
+  content types for Bathys need a platform change too.
+- **Scheduled jobs** do not run in the public process; it plans a separate
+  worker.
+- **Its advice:** stand the platform up and push one item through before
+  writing more design. It wrote its definition on readings, and a review then
+  found blocking facts in the code.
+
+These are readings, not runs. The spike of §4.2 is how Bathys turns them
+into facts, and it comes before RFC-004 is written.
+
 ### 3.5 The alternative, and when to revisit
 
 Every page from the API at run time is the design of a signed-in application.
@@ -302,8 +322,8 @@ and lives outside this repository.
 | Question | Answer |
 |---|---|
 | 1. Which player | The sister product's repository called player: "really API and a lot of things as we would build here". It is the model for the back end and brings the toolchain Bathys needs anyway: make targets, GitHub CI and more |
-| 2. Search in V1 | Platform search from the start, "since we have it already". How it reaches Bathys's pages and whether it can index an extension's rows is to be established from the player and the platform (§3.4 records what was read so far) |
-| 3. The import mechanism | Both: extension tables and platform content types, each where it fits |
+| 2. Search in V1 | Platform search from the start, "since we have it already". Two independent readings of the platform (§3.4) find that its search indexes only its two existing content types, so this needs a platform change, or the player's way of doing it; to be confirmed by a run |
+| 3. The import mechanism | Both: extension tables and platform content types, each where it fits. By the same readings, extension tables work today and a new content type needs a platform change |
 | 4. Species in V1 | To be defined together; options and a recommendation are owed |
 | 5. Facts marked "to verify" | Explanation asked for; open |
 | 6. The letter to EOX | Not now. The owner asked what the problem is; §7.1 says what is and is not open |
@@ -356,6 +376,8 @@ written. What it found, and where this version answers it:
   document set added as tracks 6 and 7 with §4.1; the tiles analysed in §7.1.
 - 2026-12-24: the owner's answers to the questions of §7.2 and the way of
   working recorded.
+- 2026-12-24: a sister project's reading of the platform added to §3.4, with
+  what it means for search and for content types.
 - 2026-12-24: the owner chose option B for the tiles, with a delivery network
   in front as on Orrery (§7.1).
 - 2026-12-24: revised after the advisor review. §3 rewritten (what is locked,
