@@ -925,3 +925,18 @@ is scaled by the same factor so it keeps its place against the floor.
    Gibraltar (path 3), and add a sea-surface layer.
 6. Quantized-mesh for CesiumJS, only if Cesium stays in the race (needs approval
    for a tiling tool).
+
+## Map use cases for the mockup (2026-12-24)
+
+The mockup's review page `web/mockup/uses.html` shows fifteen uses of the seafloor and water maps. Its pictures are built
+here and stay out of git (`web/mockup/img/uc/`):
+
+```bash
+# with the dev server on 127.0.0.1:5173
+node harness/usecases.cjs "http://127.0.0.1:5173/?tier=2" ../../web/mockup/img/uc   # renders, UI hidden, plus callout positions
+data/.venv/bin/python data/sections.py ../../web/mockup/img/uc                      # side-on profiles of salinity and temperature
+python3 harness/make_uses.py                                                         # writes web/mockup/uses.html
+```
+
+The profiles take water values from the Copernicus Marine fields in `data/tiles/water` and cut sea and land by the GEBCO
+2026 grid of each area in `data/raw/<area>`. The model's own seabed is 1/12 degree steps, so GEBCO draws the seafloor.
