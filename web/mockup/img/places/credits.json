@@ -101,5 +101,37 @@
   "author_or_credit": "NOAA's National Ocean Service",
   "licence": "CC BY 2.0",
   "source_page_url": "https://commons.wikimedia.org/wiki/File:Brown_Sea_Nettle_(14334986438).jpg"
+ },
+ "iguana": {
+  "file": "iguana.jpg",
+  "title": "Marine Iguana head",
+  "description": "The head of a marine iguana, Galápagos.",
+  "author_or_credit": "Brian Gratwicke",
+  "licence": "CC BY 2.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_head.jpg"
+ },
+ "iguana-2": {
+  "file": "iguana-2.jpg",
+  "title": "Marine Iguana (Amblyrhynchus cristatus), Galápagos Islands, Ecuador - foraging under water (5755672016)",
+  "description": "A marine iguana foraging under water, Galápagos Islands.",
+  "author_or_credit": "Derek Keats",
+  "licence": "CC BY 2.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(Amblyrhynchus_cristatus),_Gal%C3%A1pagos_Islands,_Ecuador_-_foraging_under_water_(5755672016).jpg"
+ },
+ "iguana-3": {
+  "file": "iguana-3.jpg",
+  "title": "Marine Iguana (A. c. venustissimus), male, Espanola Island,",
+  "description": "A male marine iguana of Española in breeding colour.",
+  "author_or_credit": "D. Gordon E. Robertson",
+  "licence": "CC BY-SA 3.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(A._c._venustissimus),_male,_Espanola_Island,.jpg"
+ },
+ "iguana-4": {
+  "file": "iguana-4.jpg",
+  "title": "Fernandina Island Iguanas (49510614233)",
+  "description": "Marine iguanas on the lava at Punta Espinosa, Fernandina.",
+  "author_or_credit": "David Stanley",
+  "licence": "CC BY 2.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Fernandina_Island_Iguanas_(49510614233).jpg"
  }
 }

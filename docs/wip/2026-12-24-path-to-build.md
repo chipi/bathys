@@ -297,28 +297,23 @@ Not verified for this section: prices and limits of any hosting service;
 the size of the host's disk and bandwidth, which is deployment configuration
 and lives outside this repository.
 
-### 7.2 Open after the review
+### 7.2 Open after the review, with the owner's answers (2026-12-24)
 
-1. **Which player.** The note reads "Player is closest to this" as the sister
-   product's player. RFC-008 also has "the player", the tour player. One line
-   from the owner settles it.
-2. **Search in V1.** A static index for curated content, built with the site,
-   as the mock-up does; platform search for places and events later, when the
-   platform has it. Recommended.
-3. **The import mechanism.** Extension tables only (this note), or platform
-   content types with a curated transport (the next phase plan, §2, and the
-   owner's answer of 2026-12-23, "data as content types too"). The two
-   readings differ; RFC-004 names the fork and the spike tests it.
-4. **Species in V1.** How many curated cards, and whether the on-demand long
-   tail is in.
-5. **Facts marked "to verify".** RFC-007 fails the build on a verified fact
-   with no source. Whether V1 shows unverified facts or refuses them sizes
-   the carry-over.
-6. **The letter to EOX**, and the other open licences (backlog §7): send now?
-7. **No accounts on a platform that has them.** The public posture serves
-   account routes. The proposal is that Bathys's edge forwards only the
-   `ocean` routes. How those routes behave with no sign-in provider is not
-   verified.
+| Question | Answer |
+|---|---|
+| 1. Which player | The sister product's repository called player: "really API and a lot of things as we would build here". It is the model for the back end and brings the toolchain Bathys needs anyway: make targets, GitHub CI and more |
+| 2. Search in V1 | Platform search from the start, "since we have it already". How it reaches Bathys's pages and whether it can index an extension's rows is to be established from the player and the platform (§3.4 records what was read so far) |
+| 3. The import mechanism | Both: extension tables and platform content types, each where it fits |
+| 4. Species in V1 | To be defined together; options and a recommendation are owed |
+| 5. Facts marked "to verify" | Explanation asked for; open |
+| 6. The letter to EOX | Not now. The owner asked what the problem is; §7.1 says what is and is not open |
+| 7. No accounts: the edge forwards only the `ocean` routes | Correct |
+
+How the work runs (owner, 2026-12-24):
+
+- Local development is based on Bathys's own branches of the two repositories it builds on, the platform and the player.
+- A change to the platform goes through a GitHub issue and a review by the player's own working session, and is then made by Bathys.
+- A sister project that builds on the platform in the same way is a few steps ahead and is asked for its experience.
 
 ## 8. Not covered
 
@@ -359,6 +354,8 @@ written. What it found, and where this version answers it:
   architecture, the finished concept package and the scope lock.
 - 2026-12-24: the owner's answers recorded in §7; the design round and the
   document set added as tracks 6 and 7 with §4.1; the tiles analysed in §7.1.
+- 2026-12-24: the owner's answers to the questions of §7.2 and the way of
+  working recorded.
 - 2026-12-24: the owner chose option B for the tiles, with a delivery network
   in front as on Orrery (§7.1).
 - 2026-12-24: revised after the advisor review. §3 rewritten (what is locked,

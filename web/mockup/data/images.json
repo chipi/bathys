@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T19:20:36+00:00",
+ "generated_at": "2026-12-24T20:00:37+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -1071,10 +1071,6 @@
     {
      "page": "migration.html",
      "title": "Atlas feature articles"
-    },
-    {
-     "page": "atlas.html",
-     "title": "Atlas"
     }
    ]
   },
@@ -1119,6 +1115,90 @@
    ]
   },
   {
+   "id": "place-iguana",
+   "path": "img/places/iguana.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "Marine Iguana head",
+   "author": "Brian Gratwicke",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_head.jpg",
+   "licence": "CC BY 2.0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 or 1600 px wide"
+   ],
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    },
+    {
+     "page": "atlas.html",
+     "title": "Atlas"
+    }
+   ]
+  },
+  {
+   "id": "place-iguana-2",
+   "path": "img/places/iguana-2.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "Marine Iguana (Amblyrhynchus cristatus), Galápagos Islands, Ecuador - foraging under water (5755672016)",
+   "author": "Derek Keats",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(Amblyrhynchus_cristatus),_Gal%C3%A1pagos_Islands,_Ecuador_-_foraging_under_water_(5755672016).jpg",
+   "licence": "CC BY 2.0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 or 1600 px wide"
+   ],
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "id": "place-iguana-3",
+   "path": "img/places/iguana-3.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "Marine Iguana (A. c. venustissimus), male, Espanola Island,",
+   "author": "D. Gordon E. Robertson",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(A._c._venustissimus),_male,_Espanola_Island,.jpg",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 or 1600 px wide"
+   ],
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "id": "place-iguana-4",
+   "path": "img/places/iguana-4.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "Fernandina Island Iguanas (49510614233)",
+   "author": "David Stanley",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Fernandina_Island_Iguanas_(49510614233).jpg",
+   "licence": "CC BY 2.0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 or 1600 px wide"
+   ],
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
    "id": "owner-p01",
    "path": "img/p01.jpg",
    "source": "owner",
@@ -1135,26 +1215,6 @@
     {
      "page": "stories.html",
      "title": "Where the hammerheads gather"
-    }
-   ]
-  },
-  {
-   "id": "owner-p02",
-   "path": "img/p02.jpg",
-   "source": "owner",
-   "source_type": "owner",
-   "title": "p02.jpg",
-   "author": "Marko Dragoljevic",
-   "source_url": "https://markodragoljevic.com",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-   "modifications": [
-    "resized for the web"
-   ],
-   "used_on": [
-    {
-     "page": "species.html",
-     "title": "Scalloped hammerhead"
     }
    ]
   },

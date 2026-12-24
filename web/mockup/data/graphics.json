@@ -819,5 +819,94 @@
   },
   "check": "Two pontoons, a deck on arches and Alvin in the well match the descriptions. The wheelhouse, crane and proportions are plausible, not verified against a photograph of the whole ship.",
   "checked_by": "Claude, by eye; no independent review yet"
+ },
+ "plate-iguana": {
+  "file": "img/graphics/plate-iguana.png",
+  "aspect": 2.052,
+  "style": "ink and wash",
+  "name": "Marine iguana",
+  "sci": "Amblyrhynchus cristatus",
+  "look": "A blunt, armoured head, a crest of spines and a tail flattened like an oar.",
+  "tool": "image model",
+  "model": "nano_banana_3",
+  "job_id": "611f7d2d-1475-4a83-936f-53407dd4847e",
+  "date": "2026-12-24",
+  "prompt": "Scientific illustration of a single adult male Galápagos marine iguana in exact side profile, ink and watercolour wash, with the anatomy from the research note's paragraph for the illustrator; cream ground, no text.",
+  "modifications": [
+   "cream ground removed",
+   "cropped to the animal",
+   "resized to 1800 px wide"
+  ],
+  "reference": {
+   "file": "Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)",
+   "url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(A._c._cristatis),_male,_Fernandina_Island.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  "check": "Blunt square snout, knobbed crown dusted pale, crest tallest on the neck with pale tips, loose throat skin, sprawled legs with long hooked claws, tail about as long as the body: match the photographs. The tail reads as round more than flattened in this view.",
+  "checked_by": "Claude, by eye against the reference photographs; no independent review yet"
+ },
+ "iguana": {
+  "file": "img/graphics/sil-iguana.png",
+  "aspect": 3.297,
+  "style": "flat silhouette",
+  "tool": "image model",
+  "model": "nano_banana_3",
+  "job_id": "bf754815-d90e-4720-b2b0-abb6e3e1e739",
+  "date": "2026-12-24",
+  "prompt": "Elegant flat silhouette of a single marine iguana in exact side profile, slate, with a blunt head, a crest of spines, sprawled clawed legs and a long tail; cream ground, no text.",
+  "modifications": [
+   "cream ground removed",
+   "cropped to the animal",
+   "resized to 1200 px wide"
+  ],
+  "reference": {
+   "file": "Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)",
+   "url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(A._c._cristatis),_male,_Fernandina_Island.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  "check": "Blunt head, crest, clawed sprawled legs and long tail: match. Three legs are visible, not four.",
+  "checked_by": "Claude, by eye against the reference photographs; no independent review yet"
+ },
+ "sketch-marine-iguanas": {
+  "file": "img/graphics/sketch-marine-iguanas.jpg",
+  "aspect": 1.743,
+  "style": "ink and wash diagram",
+  "tool": "image model",
+  "model": "nano_banana_3",
+  "job_id": "c2f56a23-34d8-447c-a6b4-6d8e21f5b3b0",
+  "date": "2026-12-24",
+  "prompt": "An explanatory natural-history diagram in ink and watercolour wash: a cross-section of a lava shore with iguanas basking above the waterline, small ones grazing seaweed on the rock bared at low tide, and a large one feeding under water with another swimming down; no text.",
+  "modifications": [
+   "trimmed to the drawing",
+   "resized to 2200 px wide"
+  ],
+  "labels": [
+   [
+    0,
+    0,
+    "On the lava",
+    "Warming up: most of the day is spent ashore"
+   ],
+   [
+    0,
+    0,
+    "Between the tides",
+    "Small iguanas graze the rocks bared at low water"
+   ],
+   [
+    0,
+    0,
+    "Under water",
+    "Large iguanas dive for the same seaweed, to about 30 m"
+   ]
+  ],
+  "note": "After Trillmich and Trillmich 1986. Schematic, not to scale.",
+  "reference": {
+   "file": "Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)",
+   "url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(A._c._cristatis),_male,_Fernandina_Island.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  "check": "Basking group on rock, small grazers at the water's edge, a large animal clinging and feeding under water and one swimming with legs folded: match the description in the study. The swimmer's legs are partly spread.",
+  "checked_by": "Claude, by eye against the reference photographs; no independent review yet"
  }
 }

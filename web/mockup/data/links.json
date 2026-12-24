@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T19:20:36+00:00",
+ "generated_at": "2026-12-24T20:00:37+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -144,10 +144,6 @@
      "title": "Science"
     },
     {
-     "page": "species.html",
-     "title": "Scalloped hammerhead"
-    },
-    {
      "page": "stories.html",
      "title": "Where the hammerheads gather"
     }
@@ -159,6 +155,23 @@
    "url": "https://channelislands.noaa.gov/manage/resource/ship-strikes.html",
    "label": "Channel Islands sanctuary: ship strikes and the speed zone",
    "host": "channelislands.noaa.gov",
+   "source": "noaa",
+   "kind": "agency",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.pdf",
+   "label": "NOAA Climate Prediction Center, 10 December 2026",
+   "host": "cpc.ncep.noaa.gov",
    "source": "noaa",
    "kind": "agency",
    "tier": "core",
@@ -222,23 +235,6 @@
    ],
    "last_checked": null,
    "status": null
-  },
-  {
-   "url": "https://www.fisheries.noaa.gov/feature-story/pacific-leatherback-turtles-west-coast-disappearing-new-survey-shows",
-   "label": "NOAA Fisheries: leatherbacks off the West Coast are disappearing",
-   "host": "www.fisheries.noaa.gov",
-   "source": "noaa",
-   "kind": "agency",
-   "tier": "core",
-   "language": "en",
-   "pages": [
-    {
-     "page": "migration.html",
-     "title": "Atlas feature articles"
-    }
-   ],
-   "last_checked": "2026-12-24",
-   "status": 200
   },
   {
    "url": "https://www.fisheries.noaa.gov/feature-story/west-coast-gray-whale-estimate-shows-increase-new-count-determines",
@@ -326,23 +322,6 @@
    "status": 200
   },
   {
-   "url": "https://www.fisheries.noaa.gov/species/leatherback-turtle",
-   "label": "NOAA Fisheries: leatherback turtle",
-   "host": "www.fisheries.noaa.gov",
-   "source": "noaa",
-   "kind": "agency",
-   "tier": "core",
-   "language": "en",
-   "pages": [
-    {
-     "page": "migration.html",
-     "title": "Atlas feature articles"
-    }
-   ],
-   "last_checked": "2026-12-24",
-   "status": 200
-  },
-  {
    "url": "https://www.fisheries.noaa.gov/west-coast/endangered-species-conservation/southern-resident-killer-whale-orcinus-orca",
    "label": "NOAA Fisheries: Southern Resident killer whale",
    "host": "www.fisheries.noaa.gov",
@@ -396,23 +375,6 @@
   {
    "url": "https://www.fisheries.noaa.gov/west-coast/science-data/gray-whale-population-abundance",
    "label": "NOAA: gray whale population abundance",
-   "host": "www.fisheries.noaa.gov",
-   "source": "noaa",
-   "kind": "agency",
-   "tier": "core",
-   "language": "en",
-   "pages": [
-    {
-     "page": "migration.html",
-     "title": "Atlas feature articles"
-    }
-   ],
-   "last_checked": "2026-12-24",
-   "status": 200
-  },
-  {
-   "url": "https://www.fisheries.noaa.gov/west-coast/science-data/leatherback-turtle-research",
-   "label": "NOAA Fisheries: leatherback research",
    "host": "www.fisheries.noaa.gov",
    "source": "noaa",
    "kind": "agency",
@@ -513,9 +475,60 @@
    "status": 200
   },
   {
+   "url": "http://library.iucn-isg.org/documents/1986/Trillmich_1986_Behavioral_Ecology_and_Sociobiology.pdf",
+   "label": "Trillmich and Trillmich 1986, foraging by size",
+   "host": "library.iucn-isg.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "http://umdberg.pbworks.com/w/file/fetch/47150934/wikelski%202002.pdf",
+   "label": "Wikelski and Thom 2000, Nature: shrinking",
+   "host": "umdberg.pbworks.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "http://www.darwinfoundation.org/en/news/all-news-stories/from-the-galapagos-to-panama-and-back-satellite-tracking-reveals-round-trip-migration-by-pregnant-scalloped-hammerhead-shark-to-coastal-birthing-grounds/",
    "label": "Charles Darwin Foundation: Cassiopeia's round trip",
    "host": "www.darwinfoundation.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://academic.oup.com/zoolinnean/article-abstract/181/3/678/3795677",
+   "label": "Miralles et al. 2017, the subspecies",
+   "host": "academic.oup.com",
    "source": "other",
    "kind": "unclassified",
    "tier": "core",
@@ -550,6 +563,23 @@
    "url": "https://baynature.org/?p=181925",
    "label": "Bay Nature, July 2020",
    "host": "baynature.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://darwin-online.org.uk/converted/manuscripts/Darwin_C_R_BeagleDiary_EHBeagleDiary.html",
+   "label": "Darwin's Beagle Diary",
+   "host": "darwin-online.org.uk",
    "source": "other",
    "kind": "unclassified",
    "tier": "core",
@@ -632,6 +662,40 @@
    "status": null
   },
   {
+   "url": "https://doi.org/10.1016/j.ympev.2025.108294",
+   "label": "Paradiso et al. 2025, arrival in the Galápagos",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1038/417607a",
+   "label": "Wikelski et al. 2002, Nature: the Jessica spill",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://doi.org/10.1038/s41586-021-03991-5",
    "label": "Savoca et al. 2021, Nature",
    "host": "doi.org",
@@ -668,6 +732,40 @@
   {
    "url": "https://doi.org/10.1038/s41598-024-65827-2",
    "label": "Dodson et al. 2024, Scientific Reports",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1098/rspb.2015.0425",
+   "label": "MacLeod et al. 2015, the split from land iguanas",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1101/2025.04.13.648612",
+   "label": "López-Delgado et al., genomes (preprint)",
    "host": "doi.org",
    "source": "other",
    "kind": "unclassified",
@@ -938,40 +1036,6 @@
    "status": 200
   },
   {
-   "url": "https://doi.org/10.1890/ES11-00053.1",
-   "label": "Benson et al. 2011, Ecosphere (CC BY)",
-   "host": "doi.org",
-   "source": "other",
-   "kind": "unclassified",
-   "tier": "core",
-   "language": "en",
-   "pages": [
-    {
-     "page": "migration.html",
-     "title": "Atlas feature articles"
-    }
-   ],
-   "last_checked": "2026-12-24",
-   "status": 403
-  },
-  {
-   "url": "https://doi.org/10.1890/ES12-00348.1",
-   "label": "Tapilatu et al. 2013, Ecosphere",
-   "host": "doi.org",
-   "source": "other",
-   "kind": "unclassified",
-   "tier": "core",
-   "language": "en",
-   "pages": [
-    {
-     "page": "migration.html",
-     "title": "Atlas feature articles"
-    }
-   ],
-   "last_checked": "2026-12-24",
-   "status": 403
-  },
-  {
    "url": "https://doi.org/10.2989/1814232X.2010.519451",
    "label": "Fréon et al. 2010, African Journal of Marine Science",
    "host": "doi.org",
@@ -1040,9 +1104,77 @@
    "status": 200
   },
   {
+   "url": "https://galapagos.gob.ec/wp-content/uploads/2026/09/Galapagos-Islands-Visitor-Code-of-Conduct-EN-Full-version.pdf",
+   "label": "Galápagos visitor code of conduct",
+   "host": "galapagos.gob.ec",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://galapagosconservation.org.uk/welcome-to-the-hybrid-zone/",
+   "label": "Galapagos Conservation Trust: the hybrid zone",
+   "host": "galapagosconservation.org.uk",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://journal.iwc.int/index.php/jcrm/article/download/808/529",
    "label": "Urbán et al. 2003, the lagoons and their history",
    "host": "journal.iwc.int",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://journals.biologists.com/jeb/article/228/17/jeb250907/369070/",
+   "label": "Dubiner et al. 2025, Journal of Experimental Biology",
+   "host": "journals.biologists.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://journals.ku.edu/iguana/article/download/17148/15423/41559",
+   "label": "Wikelski and Nelson 2004, Iguana: conservation",
+   "host": "journals.ku.edu",
    "source": "other",
    "kind": "unclassified",
    "tier": "core",
@@ -1077,6 +1209,23 @@
    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0299291",
    "label": "McInnes et al. 2024, killer whales in Monterey Bay",
    "host": "journals.plos.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://link.springer.com/article/10.1186/s12983-026-00623-4",
+   "label": "Varela-Jaramillo et al. 2026, Frontiers in Zoology",
+   "host": "link.springer.com",
    "source": "other",
    "kind": "unclassified",
    "tier": "core",
@@ -1242,6 +1391,23 @@
    ],
    "last_checked": "2026-12-24",
    "status": 200
+  },
+  {
+   "url": "https://newsroom.wcs.org/News-Releases/articleType/ArticleView/articleId/25678/Governments-From-Around-the-World-Agree-to-Ban-Commercial-Trade-of-Galapagos-Iguanas.aspx",
+   "label": "WCS: trade ban, December 2025",
+   "host": "newsroom.wcs.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
   },
   {
    "url": "https://newsroom.wcs.org/News-Releases/articleType/ArticleView/articleId/26032/",
@@ -1788,6 +1954,40 @@
    "status": null
   },
   {
+   "url": "https://www.columbia.edu/~dr2497/download/vitousek-et-al.-2007-bookchap.pdf",
+   "label": "Vitousek, Rubenstein and Wikelski 2007, book chapter",
+   "host": "www.columbia.edu",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://www.darwinfoundation.org/en/news/all-news-stories/el-nino-2026-in-galapagos/",
+   "label": "Charles Darwin Foundation: El Niño 2026 in Galápagos",
+   "host": "www.darwinfoundation.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://www.darwinfoundation.org/en/news/blog/cold-currents-big-predators-the-seasonal-pulse-of-predatory-fish-and-sharks-in-the-northern-galapagos-islands-of-darwin-and-wolf/",
    "label": "Charles Darwin Foundation: cold currents, big predators",
    "host": "www.darwinfoundation.org",
@@ -1824,6 +2024,23 @@
   {
    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6911174/fullTextXML",
    "label": "Goldbogen et al. 2019, PNAS: the heartbeat",
+   "host": "www.ebi.ac.uk",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9878759/fullTextXML",
+   "label": "Varela-Jaramillo et al. 2023, counting by drone",
    "host": "www.ebi.ac.uk",
    "source": "other",
    "kind": "unclassified",
@@ -1975,6 +2192,23 @@
    "status": null
   },
   {
+   "url": "https://www.gutenberg.org/cache/epub/3704/pg3704.txt",
+   "label": "Darwin, Journal of Researches",
+   "host": "www.gutenberg.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://www.hawaii.edu/news/2024/12/17/humpback-whale-mother-calf/",
    "label": "University of Hawaii, 2024: mothers and calves",
    "host": "www.hawaii.edu",
@@ -2029,6 +2263,23 @@
    "url": "https://www.int-res.com/abstracts/meps/v421/p229-241",
    "label": "Barrett-Lennard et al. 2011, killer whales at Unimak",
    "host": "www.int-res.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://www.iucn-isg.org/publications/recent-red-list-assessments/",
+   "label": "IUCN Iguana Specialist Group: Red List assessments",
+   "host": "www.iucn-isg.org",
    "source": "other",
    "kind": "unclassified",
    "tier": "core",
@@ -2179,23 +2430,6 @@
    "status": null
   },
   {
-   "url": "https://www.seaturtlestatus.org/articles/2008/1/29/pacific-leatherback-sets-long-distance-record",
-   "label": "State of the World's Sea Turtles: long-distance record",
-   "host": "www.seaturtlestatus.org",
-   "source": "other",
-   "kind": "unclassified",
-   "tier": "core",
-   "language": "en",
-   "pages": [
-    {
-     "page": "migration.html",
-     "title": "Atlas feature articles"
-    }
-   ],
-   "last_checked": "2026-12-24",
-   "status": 200
-  },
-  {
    "url": "https://www.service-public.pf/diren/wp-content/uploads/sites/17/2025/05/MMM_2025.pdf",
    "label": "Direction de l'environnement, 2025: rules for approaching whales",
    "host": "www.service-public.pf",
@@ -2211,6 +2445,23 @@
    ],
    "last_checked": "2026-12-24",
    "status": 200
+  },
+  {
+   "url": "https://www.sfu.ca/sfunews/stories/2026/10/scientists-alarmed-as-super-el-nino-collides-with--strange-uptic.html",
+   "label": "Simon Fraser University, October 2026: trafficking",
+   "host": "www.sfu.ca",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
   },
   {
    "url": "https://www.vliz.be/imisdocs/publications/ocrd/368250.pdf",

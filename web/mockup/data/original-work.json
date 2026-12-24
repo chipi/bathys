@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T19:20:36+00:00",
+ "generated_at": "2026-12-24T20:00:37+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -24,10 +24,6 @@
     {
      "page": "pulse.html",
      "title": "Pulse"
-    },
-    {
-     "page": "species.html",
-     "title": "Scalloped hammerhead"
     }
    ]
   },
@@ -609,6 +605,42 @@
   },
   {
    "section": "Generated illustrations",
+   "item": "Plate: iguana",
+   "what": "An ink and wash plate of the animal",
+   "made": "Generated with an image model from a written brief, 2026-12-24; cream ground removed, cropped to the animal, resized to 1800 px wide. Check (Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)): Blunt square snout, knobbed crown dusted pale, crest tallest on the neck with pale tips, loose throat skin, sprawled legs with long hooked claws, tail about as long as the body: match the photographs. The tail reads as round more than flattened in this view. Brief: Scientific illustration of a single adult male Galápagos marine iguana in exact side profile, ink and watercolour wash, with the anatomy from the research note's paragraph for the illustrator; cream ground, no text.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Scale silhouette: iguana",
+   "what": "A flat silhouette for the \"to scale\" figure",
+   "made": "Generated with an image model from a written brief, 2026-12-24; cream ground removed, cropped to the animal, resized to 1200 px wide. Check (Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)): Blunt head, crest, clawed sprawled legs and long tail: match. Three legs are visible, not four. Brief: Elegant flat silhouette of a single marine iguana in exact side profile, slate, with a blunt head, a crest of spines, sprawled clawed legs and a long tail; cream ground, no text.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Diagram: marine-iguanas",
+   "what": "An explanatory diagram",
+   "made": "Generated with an image model from a written brief, 2026-12-24; trimmed to the drawing, resized to 2200 px wide. Check (Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)): Basking group on rock, small grazers at the water's edge, a large animal clinging and feeding under water and one swimming with legs folded: match the description in the study. The swimmer's legs are partly spread. Brief: An explanatory natural-history diagram in ink and watercolour wash: a cross-section of a lava shore with iguanas basking above the waterline, small ones grazing seaweed on the rock bared at low tide, and a large one feeding under water with another swimming down; no text.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
    "item": "Stand-in pictures",
    "what": "The early globe, seafloor, cutaway and ship pictures",
    "made": "Generated with an image model for the mockup, marked as stand-ins on the page; the tool was not recorded",
@@ -674,6 +706,10 @@
      "title": "Lucky Strike"
     },
     {
+     "page": "places.html",
+     "title": "Places"
+    },
+    {
      "page": "pulse.html",
      "title": "Pulse"
     },
@@ -691,7 +727,7 @@
     },
     {
      "page": "species.html",
-     "title": "Scalloped hammerhead"
+     "title": "Species"
     },
     {
      "page": "stories-index.html",

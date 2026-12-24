@@ -25,7 +25,8 @@
   }
   function map() {
     const R = RM && RM[P.route]; if (!R) return "";
-    const pos = R.pos, used = new Set(P.segs.flatMap((s) => [s[0], s[1]]));
+    // A route frames the points its legs join; a subject with no route (a species on its shores) frames all its places.
+    const pos = R.pos, used = new Set(P.segs.length ? P.segs.flatMap((s) => [s[0], s[1]]) : P.labels.map((_, i) => i));
     const xy = [...used].filter((i) => pos[i]).map((i) => pos[i]);
     let x0 = Math.min(...xy.map((p) => p[0])), x1 = Math.max(...xy.map((p) => p[0])), y0 = Math.min(...xy.map((p) => p[1])), y1 = Math.max(...xy.map((p) => p[1]));
     let w = Math.max((x1 - x0) * 1.6, 44), h = Math.max((y1 - y0) * 1.35, 24);
@@ -79,7 +80,7 @@
         <div class="ft-sbar" aria-label="Where they are, month by month"><p class="ft-label">The year on the move</p><div class="ft-months" role="group" aria-label="Month">${M.map((m, k) => `<button type="button" data-m="${k + 1}" aria-pressed="false">${m}</button>`).join("")}</div><div class="sb-rows">${bar}<i class="sb-now" aria-hidden="true"></i></div></div>
         <p class="ft-mtext" aria-live="polite"></p>
         </div></div>
-      <figcaption>${esc(P.where)}. The route joins places named in published studies; it is an approximate corridor, not a track.<span class="stamp">Our globe render (GEBCO; Sentinel-2 cloudless by EOX) · route from the sources below</span></figcaption></div></figure>`;
+      <figcaption>${esc(P.where)}. ${P.segs.length ? "The route joins places named in published studies; it is an approximate corridor, not a track." : "The points are named places from published studies, not the whole range."}<span class="stamp">Our globe render (GEBCO; Sentinel-2 cloudless by EOX) · ${P.segs.length ? "route" : "places"} from the sources below</span></figcaption></div></figure>`;
   }
   // A small globe in the map's corner, with a box where the map is (the side of our highlights render that shows the route).
   function locator() {
@@ -102,7 +103,7 @@
 
   // To scale: the six animals and a diver on one ruler, as house-style silhouettes (data/graphics.json holds how each
   // was made and checked). This article's animal is at full strength; the others are paler and link to their articles.
-  const SIZES = { "sardine-run": "sardine", "blue-whales": "blue", "gray-whales": "gray", "southern-residents": "orca", "galapagos-hammerheads": "hammer", "humpbacks-polynesia": "humpback", "pacific-leatherbacks": "turtle" };
+  const SIZES = { "sardine-run": "sardine", "blue-whales": "blue", "gray-whales": "gray", "southern-residents": "orca", "galapagos-hammerheads": "hammer", "humpbacks-polynesia": "humpback", "marine-iguanas": "iguana" };
   function scale() {
     const g = GR && GR[SIZES[id]], dv = GR && GR.diver, z = P.size; if (!g || !dv || !z) return "";
     const [len, v, name] = z, W = 400, dl = dv.length_m;
