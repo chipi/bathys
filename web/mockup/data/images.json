@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T16:38:51+00:00",
+ "generated_at": "2026-12-24T17:46:49+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -260,11 +260,11 @@
    "path": "img/assets/shinkai-6500.jpg",
    "source": "commons",
    "source_type": "commons",
-   "title": "File:Shinkai 6500 in maintenance.jpg",
-   "author": "PhantomII.Rider / Own work",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Shinkai_6500_in_maintenance.jpg",
-   "licence": "CC BY-SA 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "title": "File:JAMSTEC's Shinkai 6500.jpg",
+   "author": "National Oceanic and Atmospheric Administration/Department of Commerce",
+   "source_url": "https://commons.wikimedia.org/wiki/File:JAMSTEC%27s_Shinkai_6500.jpg",
+   "licence": "Public domain",
+   "licence_url": "",
    "modifications": [
     "downloaded at 1280 px wide",
     "cropped to 16:10 by the page"
@@ -302,11 +302,11 @@
    "path": "img/assets/argo-float.jpg",
    "source": "commons",
    "source_type": "commons",
-   "title": "File:Argo float Aranda.jpg",
-   "author": "Antti Leppänen / Own work",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Argo_float_Aranda.jpg",
+   "title": "File:Deep Arvor Argo float deployment (Ifremer 00619-73078 - 29064).jpg",
+   "author": "Kevin Balem",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Deep_Arvor_Argo_float_deployment_(Ifremer_00619-73078_-_29064).jpg",
    "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "licence_url": "",
    "modifications": [
     "downloaded at 1280 px wide",
     "cropped to 16:10 by the page"
@@ -407,10 +407,10 @@
    "path": "img/assets/deep-discoverer.jpg",
    "source": "commons",
    "source_type": "commons",
-   "title": "File:NOAAS Okeanos Explorer (R 337) deploys Deep Discoverer off Puerto Rico April 2015.png",
-   "author": "NOAA Office of Ocean Exploration and Research, Exploring Puerto Rico’s Seamounts, Trenches, and Troughs",
-   "source_url": "https://commons.wikimedia.org/wiki/File:NOAAS_Okeanos_Explorer_(R_337)_deploys_Deep_Discoverer_off_Puerto_Rico_April_2015.png",
-   "licence": "Public domain",
+   "title": "File:Deep Discoverer (51816198671).jpg",
+   "author": "NOAA Ocean Exploration & Research from USA",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Deep_Discoverer_(51816198671).jpg",
+   "licence": "CC BY-SA 2.0",
    "licence_url": "",
    "modifications": [
     "downloaded at 1280 px wide",
@@ -470,10 +470,10 @@
    "path": "img/assets/calypso.jpg",
    "source": "commons",
    "source_type": "commons",
-   "title": "File:Jacques Cousteau's Calypso (5317586951).jpg",
-   "author": "Steve Moses",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Jacques_Cousteau%27s_Calypso_(5317586951).jpg",
-   "licence": "CC BY 2.0",
+   "title": "File:\"Calypso\" - Montreal, 1980.jpg",
+   "author": "René Beauchamp",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%22Calypso%22_-_Montreal,_1980.jpg",
+   "licence": "CC BY-SA 4.0",
    "licence_url": "",
    "modifications": [
     "downloaded at 1280 px wide",

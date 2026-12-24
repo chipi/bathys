@@ -109,12 +109,45 @@
  },
  "shinkai-6500": {
   "file": "shinkai-6500.jpg",
-  "source_page_url": "https://commons.wikimedia.org/wiki/File:Shinkai_6500_in_maintenance.jpg",
-  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Shinkai_6500_in_maintenance.jpg/1280px-Shinkai_6500_in_maintenance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "author_or_credit": "PhantomII.Rider / Own work",
-  "title": "File:Shinkai 6500 in maintenance.jpg"
+  "title": "File:JAMSTEC's Shinkai 6500.jpg",
+  "author_or_credit": "National Oceanic and Atmospheric Administration/Department of Commerce",
+  "licence": "Public domain",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:JAMSTEC%27s_Shinkai_6500.jpg",
+  "score": 4.0,
+  "model_score": 4,
+  "subject": "The Shinkai 6500 submersible is being hoisted out of the water by a crane.",
+  "focal": [
+   0.43,
+   0.55
+  ],
+  "picked": "hero",
+  "why": "At the surface under its lifting lines, name on the hull; replaces a picture of it in a maintenance hall (3).",
+  "rejected": [
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:Shinkai_6500_in_maintenance.jpg",
+    "reason": "the earlier hero; replaces a picture of it in a maintenance hall (3)."
+   },
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:Shinkai_6500_replica_Tsukuba_Expo_Center.jpg",
+    "score": 3.0,
+    "reason": "The subject is clear and sharp, but the indoor museum setting weakens its impact as a main encyclopedia image."
+   },
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:Visita_ao_navio_Yokosuka_e_submarino_Shinkai_6500_(9405721522).jpg",
+    "score": 3.0,
+    "reason": "The subject is very sharp and clear, but the indoor workshop setting and close-up framing make it less dynamic than an 'in-element' shot."
+   },
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:Shinkai_6500_in_maintenance.jpg",
+    "score": 3.0,
+    "reason": "The submersible is the clear subject and is well-lit, but the indoor workshop setting is less dynamic than an underwater or at-sea shot."
+   },
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:Shinnkai_6500_01.JPG",
+    "score": 3.0,
+    "reason": "The submersible is large and clear, but the indoor museum setting and the presence of people weaken its impact as a primary card image."
+   }
+  ]
  },
  "jason": {
   "file": "jason.jpg",
@@ -127,12 +160,45 @@
  },
  "argo-float": {
   "file": "argo-float.jpg",
-  "source_page_url": "https://commons.wikimedia.org/wiki/File:Argo_float_Aranda.jpg",
-  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Argo_float_Aranda.jpg/1280px-Argo_float_Aranda.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "title": "File:Deep Arvor Argo float deployment (Ifremer 00619-73078 - 29064).jpg",
+  "author_or_credit": "Kevin Balem",
   "licence": "CC BY 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by/4.0",
-  "author_or_credit": "Antti Leppänen / Own work",
-  "title": "File:Argo float Aranda.jpg"
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Deep_Arvor_Argo_float_deployment_(Ifremer_00619-73078_-_29064).jpg",
+  "score": 4.0,
+  "model_score": 4,
+  "subject": "An Argo profiling float is floating in the ocean with white foam around its base.",
+  "focal": [
+   0.54,
+   0.45
+  ],
+  "picked": "hero",
+  "why": "A float in the water just after release; replaces a float on deck beside a coil of rope, which a second model marked 2.",
+  "rejected": [
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:Argo_float_Aranda.jpg",
+    "reason": "the earlier hero; replaces a float on deck beside a coil of rope, which a second model marked 2."
+   },
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:Profileur_Argo_Arvor_(Ifremer_00800-91155_-_52159).jpg",
+    "score": 3.0,
+    "reason": "The subject is clear and well-rendered, but the artificial nature of the computer image makes it less ideal than a real photograph."
+   },
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:Profileur_Argo_Arvor_(Ifremer_00800-91155_-_52160).jpg",
+    "score": 3.0,
+    "reason": "The subject is clear and well-rendered, but the artificial background and lack of a natural environment make it less striking than a real-world photo."
+   },
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:Profileur_Argo_Arvor_(Ifremer_00805-91712_-_52681).jpg",
+    "score": 2,
+    "reason": "The subject is sharp and in its element, but it is very small relative to the overall frame of the water."
+   },
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:Research_Specialist_Heather_Furey_prepares_an_Argo_float_(OOI_261).jpg",
+    "score": 2.0,
+    "reason": "The float is large and clear, but the person in the foreground is just as prominent as the subject."
+   }
+  ]
  },
  "aquarius": {
   "file": "aquarius.jpg",
@@ -170,10 +236,30 @@
  },
  "deep-discoverer": {
   "file": "deep-discoverer.jpg",
-  "title": "File:NOAAS Okeanos Explorer (R 337) deploys Deep Discoverer off Puerto Rico April 2015.png",
-  "author_or_credit": "NOAA Office of Ocean Exploration and Research, Exploring Puerto Rico’s Seamounts, Trenches, and Troughs",
-  "licence": "Public domain",
-  "source_page_url": "https://commons.wikimedia.org/wiki/File:NOAAS_Okeanos_Explorer_(R_337)_deploys_Deep_Discoverer_off_Puerto_Rico_April_2015.png"
+  "title": "File:Deep Discoverer (51816198671).jpg",
+  "author_or_credit": "NOAA Ocean Exploration & Research from USA",
+  "licence": "CC BY-SA 2.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Deep_Discoverer_(51816198671).jpg",
+  "score": 5.0,
+  "model_score": 5,
+  "subject": "A white remotely operated vehicle (ROV) with 'DSV' markings underwater.",
+  "focal": [
+   0.5,
+   0.5
+  ],
+  "picked": "hero",
+  "why": "Seen from above at work on the seabed; replaces a picture where its crane filled the frame (2).",
+  "rejected": [
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:NOAAS_Okeanos_Explorer_(R_337)_deploys_Deep_Discoverer_off_Puerto_Rico_April_2015.png",
+    "reason": "the earlier hero; replaces a picture where its crane filled the frame (2)."
+   },
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:Baby_Octopus_-_Graneledone_verrucosa.jpg",
+    "score": 1.0,
+    "reason": "The remotely operated vehicle Deep Discoverer is not present in the image; it only shows an octopus."
+   }
+  ]
  },
  "seirios": {
   "file": "seirios.jpg",
@@ -191,10 +277,45 @@
  },
  "calypso": {
   "file": "calypso.jpg",
-  "title": "File:Jacques Cousteau's Calypso (5317586951).jpg",
-  "author_or_credit": "Steve Moses",
-  "licence": "CC BY 2.0",
-  "source_page_url": "https://commons.wikimedia.org/wiki/File:Jacques_Cousteau%27s_Calypso_(5317586951).jpg"
+  "title": "File:\"Calypso\" - Montreal, 1980.jpg",
+  "author_or_credit": "René Beauchamp",
+  "licence": "CC BY-SA 4.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:%22Calypso%22_-_Montreal,_1980.jpg",
+  "score": 4.0,
+  "model_score": 4,
+  "subject": "The research ship Calypso is docked in a body of water with a grassy bank and trees in the background.",
+  "focal": [
+   0.48,
+   0.65
+  ],
+  "picked": "hero",
+  "why": "Under way, the whole ship in frame, helicopter and saucer on deck; replaces a faded picture with a city behind her (3).",
+  "rejected": [
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:Jacques_Cousteau%27s_Calypso_(5317586951).jpg",
+    "reason": "the earlier hero; replaces a faded picture with a city behind her (3)."
+   },
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:Jacques_Cousteau%27s_Calypso_(5317586951).jpg",
+    "score": 3.0,
+    "reason": "The ship is clearly the subject and fills a good portion of the frame, but the image quality is somewhat faded and the city background is very prominent."
+   },
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:La_Calypso_(25260995510).jpg",
+    "score": 2.0,
+    "reason": "The ship is the main subject and the image is high quality, but it is a skeleton hull under construction rather than the completed Calypso ship."
+   },
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:Richard_E._Hyman.jpg",
+    "score": 2.0,
+    "reason": "The ship is barely visible in the corner, while the focus is entirely on the people and the scuba equipment."
+   },
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:Calypso_(navire)_002.jpg",
+    "score": 1.0,
+    "reason": "The ship Calypso is absent from the image; the subject is a small piece of equipment associated with the ship."
+   }
+  ]
  },
  "sp-350": {
   "file": "sp-350.jpg",
