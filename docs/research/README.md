@@ -41,6 +41,13 @@ these notes hold the evidence behind them. The decision record is
 | [2026-12-24-expedition-stories-review.md](2026-12-24-expedition-stories-review.md) | The scientific review of the above | Mockup expedition stories and catalogue entries |
 | [2026-12-24-conshelf-and-deep-habitats.md](2026-12-24-conshelf-and-deep-habitats.md) | Conshelf Two (1963), Cousteau, and DEEP's Vanguard and Sentinel habitats | Mockup expedition story and catalogue entries |
 | [2026-12-24-conshelf-and-deep-habitats-review.md](2026-12-24-conshelf-and-deep-habitats-review.md) | The scientific review of the above | Mockup expedition story and catalogue entries |
+| [2026-12-24-marine-iguanas.md](2026-12-24-marine-iguanas.md) | The Galápagos marine iguana: diving, salt, shrinking in El Niño years, Darwin | Atlas feature article |
+| [2026-12-24-marine-iguanas-review.md](2026-12-24-marine-iguanas-review.md) | The scientific review of the above | Atlas feature article |
+| [2026-12-24-southern-resident-orcas.md](2026-12-24-southern-resident-orcas.md) | Southern Resident killer whales: census, captures, diet, grandmothers, the rules in force | Atlas feature article |
+| [2026-12-24-southern-resident-orcas-review.md](2026-12-24-southern-resident-orcas-review.md) | The scientific review of the above | Atlas feature article |
+| [2026-12-24-verification-organizations.md](2026-12-24-verification-organizations.md) | Every claim of the 19 flagged organization entries, with the page that supports it | Mockup catalogue entries |
+| [2026-12-24-verification-research-assets.md](2026-12-24-verification-research-assets.md) | Every claim of the 15 flagged ships, submersibles and habitats, with the page that supports it | Mockup catalogue entries |
+| [2026-12-24-verification-missions.md](2026-12-24-verification-missions.md) | Every claim of the 7 flagged missions and their stories, with the page that supports it | Mockup catalogue entries |
 
 Repo analyses were made by subagents reading code and docs; none of the
 repos was built or run. Their reports are kept as written, so they
