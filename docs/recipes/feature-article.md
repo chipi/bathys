@@ -22,31 +22,53 @@ article matches the six that exist and every fact in it has a source.
 
 ### 1. Research
 
-Ask for the same fields every time:
+Write the note as `docs/research/YYYY-MM-DD-<subject>.md`, add it to `docs/research/README.md` and to the Research
+section of `mkdocs.yml`. Ask for the same fields every time:
 
-- What happens, in four to six sentences, with a source for each number.
+- What happens, with a source for each number.
 - Where the animals or events are, month by month.
 - Five to twelve places with coordinates, each tied to the source that names it. Mark a place as interpolated when
   no source names it.
-- Why it happens, with sources.
+- Why it happens, with sources, and the competing explanations.
+- How it is known: the studies, their methods and sample sizes.
+- History, people, rules in force (each with its year), threats and trend.
 - Datasets that exist, with the licence as stated and whether it allows display.
-- Openly licensed photos: public domain, CC0, CC BY or CC BY-SA only.
+- Two or three quotations, word for word from a page that was opened.
 - Corrections to the brief. The premise is often partly wrong; say what is right.
 
-Mark a fact with one source as single, and a fact read from a search summary as unread. Do not print either as
-settled.
+Mark every fact: read (the page was opened), snippet (a search result only), single (one source). A fact measured on
+another population or place is labelled as such. A 2,000-word article needs a deep note; the first six needed a
+second research pass.
 
 ### 2. The place record
 
-One record per subject: kind, name, where, a one-line curiosity, six facts for the fact band, the science link, the
-data note and the sources. For a route:
+One record per subject in `web/mockup/places-data.js`. The same id is the key in `PLACES`, in `ARTICLES`
+(`articles-data.js`) and in `SIZES` (`feature.js`, which maps the id to its silhouette and plate). Copy this skeleton:
 
-- `pts`: for each place, the months the subject is there.
-- `segs`: pairs of places to join. A third value marks the leg as inferred; it is drawn dotted.
-- `phases`: three or four named parts of the year, each with a colour and its months. A phase that is travel has a
-  verb or a direction in its name.
-- `callouts`: at most two numbered notes, each a short title and one sentence.
-- `mapLabels`: two or three sea and land names.
+```js
+"<id>": {
+  kind: "migration",                    // or "range" for a home range
+  name: "…", where: "… to …", route: "<key>",   // <key> names the map and its points
+  photo: ["img/places/<key>.jpg", "what it shows", "author · licence"],
+  curio: "one curious sentence.", curioNote: "single",   // curioNote only when one source
+  facts: [["Label", "value"], …],       // six, for the margin
+  size: [18, "verify", "Humpback whale"],        // length in metres; "verify" when not from a read source
+  months: { 1: "where they are in January", … }, // only months with a published record
+  labels: ["Place 0", "Place 1", …],    // one per route point, in the order of the map's points
+  pts: [[7, 8, 9], [6, 7], …],          // for each point, the months the subject is there
+  segs: [[0, 1], [1, 2, "dash"], …],    // legs to draw; a third value marks the leg inferred (dotted)
+  phases: [["Feeding", "#3b8a6b", [1, 2, 3]], …], // three or four; colour and months
+  callouts: [[0, "Title", "One sentence.", 10, -4], …], // at most two; the point's index first
+  mapLabels: [[24, 45, "South Pacific", "sea"], …],     // x and y in percent of the map picture
+  science: ["science.html#migrations", "Why animals migrate"], related: [[url, label], …],
+  sources: [["Label", "https://…"], …], data: "what data exist and what may be shown.",
+},
+```
+
+How the map takes its colours, so the data is never bent to fit it: a leg gets the colour of the phase that holds
+a month its two end points share, or else the first month of its far end. A phase whose name contains north, south,
+run, return or crossing is drawn as travel, with a pointed band in the calendar. If a leg comes out in the wrong
+colour, change the phases or split the route's points; do not change a month the sources give.
 
 A subject that does not migrate is not called a migration. The Southern Resident orcas are a home range.
 
@@ -63,17 +85,46 @@ reject it. A label on an annotated photo says only what the photo's own descript
 
 ### 4. The map
 
-Render the region on our globe, straight down with north up, with the route's places projected onto the frame. Pick
-the height so the route fills about two thirds of the frame. Look at the render before using it: a southern view once
-came out upside down, and a close view once cut the route's end off.
+The map is a render of our own globe from prototype 01, straight down with north up, with the route's points
+projected onto the picture.
+
+1. Start the prototype: in `prototypes/01-explorer/cesium`, `npx --no-install vite --host 127.0.0.1 --strictPort`.
+2. Render, from `prototypes/01-explorer`, with one `name:lon:lat` per route point, named by its index:
+   `node harness/mockup_globe.cjs 'http://127.0.0.1:5173/?tier=2' <out.png> <lon> <lat> <height in metres> 0:<lon>:<lat> 1:<lon>:<lat> …`
+   Centre on the route. Use 12,000,000 m for an ocean-wide route and 1,000,000 to 2,000,000 m for a coast; the page
+   frames the route itself.
+3. Save the picture as `web/mockup/img/places/map-<key>.jpg` (1600px wide) and copy the printed point positions
+   into `web/mockup/data/route-maps.json` under `<key>`: `{ "img": "…", "pos": { "0": [left, top], … } }`.
+4. The locator needs the same points on a whole-globe side. Render the side of the globe that holds the route with
+   the points named `r_<key>_<index>`, and add them to that side in `web/mockup/data/heroes-views.json`. A route that
+   fits no existing side needs a new side; hide its button on the Globe if it has no highlights of its own.
+5. Look at the render before using it. A southern view once came out upside down, and a close view once cut the
+   route's end off.
 
 ### 5. The drawing
 
-One drawing per article, of the mechanism, not of the animal: the cool band the sardines ride, the bloom the whales
-follow. Write its brief as a sentence a reader could check against the cited study. The house graphics recipe makes
-the finished picture.
+One diagram per article, of the mechanism, not of the animal: the cool band the sardines ride, the feast and the
+fast. Write its brief as scenes a reader could check against the cited study, then make it with the house graphics
+recipe (the ink and wash diagram style). The image holds no text; its labels and note are in its record in
+`web/mockup/data/graphics.json` under `sketch-<id>`, and the page sets them. A chart of real numbers stays a chart.
+
+The plate (`plate-<key>`) and the scale silhouette (`<key>`) are made the same way. An article without them still
+renders: the margin shows no plate and no scale figure.
 
 ### 6. The text
+
+The body is a list of blocks in `articles-data.js`:
+
+| Block | What it is |
+|---|---|
+| `["p", text]` | A paragraph. The first one gets the raised initial. |
+| `["h", text]` | A section head. |
+| `["quote", text, who]` | A pull quote, word for word, with speaker, place and year. |
+| `["sketch"]` | The diagram (or the chart, with `["chart"]`). |
+| `["afig", key, caption, [[x, y, title, text, "l" or "r"], …]]` | A photo with labels; x and y in percent. |
+| `["fig", key, caption]` | A photo. |
+| `["scale"]` | The scale figure; put it first, it hangs in the margin under the map. |
+| `["plate"]`, `["map"]`, `["season"]` | Placed by the page at the top of the margin; their position in the list does not matter. |
 
 - Kicker: kind and region. Title: three or four words. Dek: one sentence that carries the whole story.
 - Open on a scene, then say plainly what the subject is.
@@ -97,8 +148,13 @@ source or by a cut. The review is kept with the research note.
 
 ### 7. Wire it in
 
-Add the article to the Atlas journeys row, to search, and to the Science article it belongs to. Link the Science
-article back.
+- `web/mockup/atlas.html`: a card in the Journeys row, and the Migrations count.
+- `web/mockup/mockup.js`: a line in the search index.
+- `web/mockup/science.html`: a link from the Science article it belongs to; the article's `science` field links back.
+- `scripts/mockup_provenance.py`: the counts in the "Route maps" and "Field sketches" descriptions.
+- `web/mockup/img/places/credits.json`: one record per photo, keyed by the file name without `.jpg`, with `file`,
+  `title`, `author_or_credit`, `licence`, `source_page_url`. A record with no author shows no credit line.
+- Image files are not committed (`*.jpg` and `*.png` are ignored); a clone needs them fetched again from the records.
 
 ## Verification
 
@@ -107,9 +163,14 @@ python3 scripts/mockup_provenance.py --check-links
 make mockup-shots
 ```
 
-The first lists every image, drawing and link and checks that each link answers. The second opens every page on
-desktop and phone and reports failed loads, console errors and overflow. Then read the article once against
-UXS-001's acceptance criteria.
+The first rewrites the lists in `web/mockup/data/` (images, original work, links, sources) and checks that each link
+answers; it exits 0 even when a link fails, so read its last lines. The second opens pages on desktop and phone and
+reports failed loads, console errors and overflow; it prints PASS whenever the pages loaded, so a clean run is one
+that says 0 problems. It opens only the first article: open `migration.html?id=<id>` yourself at 1440px and 390px
+and check for console errors and sideways scroll.
+
+Then count the words, check that no two figures in the text column are adjacent, and read the article once against
+UXS-001's acceptance criteria. The scientific review (6a) is part of verification.
 
 ## Troubleshooting
 
