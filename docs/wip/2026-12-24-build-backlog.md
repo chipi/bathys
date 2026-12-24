@@ -60,6 +60,9 @@ The Science page has four chapters and a glossary of 40 terms from BA-00 §7.
   Reef Watch heat stress, Argo float positions.
 - The two island fixes of 24 December (heights and land colour, `prepare.elev` and `prepare_q10.no_water`) re-rendered
   in every region, not only the Red Sea.
+- Offshore reefs (the Great Barrier Reef's outer reefs, Tubbataha) are drawn from GEBCO depth: Sentinel-2 is fetched only
+  for tiles that touch land. Fetching it for reef tiles too would show the coral itself; the size and EOX's terms set
+  the cost.
 - The 3D water cross-section reads as a thin ribbon from every camera tried; the flat profile replaces it until a better
   view exists.
 

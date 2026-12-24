@@ -329,6 +329,9 @@ def build_luts(only=None):
                 continue
             S.append(s2[m]); B.append(sample_rgb(LI, TI, pix)[m])
             D.append(np.minimum(np.minimum(LI - w, e - LI), np.minimum(TI - s_, n - TI))[m])
+        if not S:     # an atoll (Tubbataha): no level-8 pixel is all land, so there is nothing to match; colours stay as fetched
+            print(f"{name}: no level-8 land with Sentinel-2; no tone curve, colours as fetched", flush=True)
+            continue
         S, B, D = np.concatenate(S), np.concatenate(B), np.concatenate(D)
         q = np.linspace(0, 100, 201)
         lut = np.zeros((3, 256), "float32")

@@ -954,3 +954,21 @@ Big Brother (Red Sea) drew as a crater with a black sliver in it. Two causes, bo
 
 Only the Red Sea region is re-rendered with both fixes (`FORCE=1 bash render_regions.sh red_sea_n`; `FORCE=1` rewrites a
 region's tiles even when they are newer than the stamps). The other regions take them on their next render.
+
+### Australian reefs and fifteen Coral Triangle and Mexican Pacific sites (2026-12-24)
+
+Seventeen regions are added to `data/regions.py` and rendered.
+
+- **The Great Barrier Reef and Ningaloo:** Sentinel-2 to level 13, 90,974 tiles fetched. The seafloor is GEBCO.
+  - The Great Barrier Reef 30 m model (Beaman 2017) is CC BY 4.0, but an Australian Hydrographic Service notice forbids
+    copying it without consent, so it is not used.
+- **Komodo, Bunaken and Lembeh, Wakatobi, Alor, Banda, Tubbataha, Anilao and Verde Island, Sipadan, Kimbe Bay, Milne
+  Bay:** 6,932 Sentinel-2 tiles across these and the five Mexican sites below. The seafloor is GEBCO to level 9.
+  - Indonesia's finer BATNAS grid is not used; its licence was not found.
+- **Cabo Pulmo, La Paz, the Midriff Islands, Revillagigedo, Guadalupe:** fetched with the Coral Triangle sites above.
+
+Tubbataha is an atoll with no level-8 pixel that is all land, so it has no Sentinel-2 tone curve, and its few land pixels
+keep the colours as fetched. `build_luts` now skips such a region instead of failing.
+
+Sentinel-2 is fetched only for tiles that touch land. Offshore reefs (the Great Barrier Reef's outer and ribbon reefs,
+Tubbataha's lagoon) are drawn from GEBCO depth, as pale shapes, not as photographs of the coral.
