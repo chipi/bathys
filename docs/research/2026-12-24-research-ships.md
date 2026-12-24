@@ -1,6 +1,6 @@
 # Research ships: Okeanos Explorer, Nautilus, Falkor (too), OceanXplorer
 
-Pages and APIs were read on 2026-12-24 by a research subagent, for the mockup's Research ships page. "(snippet)" means a fact
+Pages and APIs were read on 2026-12-24 in one research pass, for the mockup's Research ships page. "(snippet)" means a fact
 was seen only in a search-result summary. A licence is quoted with the URL where it was read, or marked not found. A National
 Geographic magazine feature on OceanXplorer was checked against primary sources and is not cited.
 
