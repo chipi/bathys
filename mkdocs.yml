@@ -37,6 +37,7 @@ nav:
   - Prototypes: prototypes.md
   - Work in progress:
       - wip/index.md
+      - "Build backlog": wip/2026-12-24-build-backlog.md
       - "Mockup completion plan": wip/2026-12-24-mockup-completion-plan.md
       - "Next phase plan": wip/2026-12-23-next-phase-plan.md
       - "Platform data types: requirements": wip/2026-12-23-platform-data-types-requirements.md
