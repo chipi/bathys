@@ -14,20 +14,29 @@ mirrors the RFC table in its `map` section.
 
 ## RFCs
 
-RFC-007 to RFC-010 are written. The rest of the backlog below is derived
-from the open questions marked "likely RFC" in BA-04 §21.1.
+RFC-007 to RFC-010 are written. The rest are being written in one pass,
+in the waves of [the definition set](../wip/2026-12-24-definition-set.md).
+RFC-005 is not used.
 
 | RFC | Title | Status |
 |---|---|---|
-| RFC-001 | Orchestration of scheduled extension jobs: process shape and run record | Not started |
-| RFC-002 | Internal API contract for Bathys's own pages: OpenAPI description and pagination | Not started |
-| RFC-003 | Observation uncertainty: storing and showing error fields | Not started |
-| RFC-004 | Content model: kinds, relation vocabulary, the species long tail, and where verification status and correction history live | Not started |
-| RFC-006 | MCP: explain, not export. Tools and access for the `ocean` extension | Not started |
+| RFC-001 | Scheduled jobs of the extension and their run record | Planned, wave 2 |
+| RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Planned, wave 2 |
+| RFC-003 | Observation uncertainty: stored and shown | Planned, wave 3 |
+| RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Planned, wave 2 |
+| RFC-006 | MCP: explain, not export (deferred) | Planned, wave 3 |
 | [RFC-007](RFC-007-provenance-manifests-and-credits.md) | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.3 |
-| [RFC-008](RFC-008-guided-tours-and-narration.md) | Guided tours: narrated episodes that drive the interface | Draft v0.2 |
-| [RFC-009](RFC-009-usage-analytics.md) | Usage analytics: cookieless, on our own origin, with a typed event list | Draft v0.1 |
-| [RFC-010](RFC-010-map-places-of-interest.md) | Places of interest on the Globe: pins, tiers, cards and the way down | Draft v0.3 |
+| [RFC-008](RFC-008-guided-tours-and-narration.md) | Guided tours and narration | Draft v0.2 |
+| [RFC-009](RFC-009-usage-analytics.md) | Usage analytics | Draft v0.1 |
+| [RFC-010](RFC-010-map-places-of-interest.md) | Places of interest on the Globe, with the side panel | Draft v0.3 |
+| RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Planned, wave 2 |
+| RFC-012 | Search: the static index, the platform's search, and what each covers | Planned, wave 2 |
+| RFC-013 | Translation at build time | Planned, wave 3 |
+| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Planned, wave 2 |
+| RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Planned, wave 2 |
+| RFC-016 | Development and operations | Planned, wave 3 |
+| RFC-017 | The spike: one kind end to end, with an exit test of measured results | Planned, wave 2 |
+| RFC-018 | The Lab's engines: what runs in the browser and how it is tested | Planned, wave 3 |
 
 The platform's own RFC on non-text content types is written in the
 platform repository; it is listed as an external dependency in the

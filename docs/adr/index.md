@@ -18,3 +18,13 @@ mirrors the ADR table in the `map` section of BA_TA.
 |---|---|---|
 | [ADR-001](ADR-001-globe-engine-cesiumjs.md) | CesiumJS renders the globe and the seafloor and water explorer | Accepted, 2026-12-23 |
 | [ADR-002](ADR-002-machine-translation-and-drafted-text.md) | Machine translation and AI-drafted text are allowed and disclosed; claims about the ocean still come from data | Accepted, 2026-12-24 |
+| [ADR-003](ADR-003-prerendered-pages-own-origin-no-accounts.md) | Pages are prerendered from authored files; the browser calls its own origin only; there are no accounts | Accepted, 2026-12-24 |
+| [ADR-004](ADR-004-curated-content-as-files.md) | Curated content is written as files in the web repository and reviewed by commit | Accepted, 2026-12-24 |
+| [ADR-005](ADR-005-extension-owned-tables.md) | Data lives in tables the `ocean` extension owns, shaped to the platform's accepted design for non-text content | Accepted, 2026-12-24 |
+| [ADR-006](ADR-006-one-card-and-panel-pattern.md) | One card-and-panel pattern for every Atlas kind; the feature article is the only exception | Accepted, 2026-12-24 |
+| [ADR-007](ADR-007-how-a-picture-is-chosen.md) | A picture is chosen from scored candidates, and a hero scores 4 or 5 of 5 | Accepted, 2026-12-24 |
+| [ADR-008](ADR-008-house-illustration-styles.md) | Bathys draws in fixed house styles, and says "generated" once, on the Colophon | Accepted, 2026-12-24 |
+| [ADR-009](ADR-009-feature-article-length-and-review.md) | A feature article runs about 2,000 words and passes an independent scientific review before it is published | Accepted, 2026-12-24 |
+| [ADR-010](ADR-010-static-tiles-on-own-origin.md) | Tiles are static files beside the site, on the same origin, behind a delivery network | Accepted, 2026-12-24 |
+| [ADR-011](ADR-011-v1-scope.md) | V1 is everything the mock-up shows, built in one pass, and shows only sourced entries | Accepted, 2026-12-24 |
+| [ADR-012](ADR-012-fourteen-languages.md) | Fourteen languages, translated at build time by the owner's own service | Accepted, 2026-12-24 |

@@ -41,6 +41,16 @@ nav:
       - "ADR template": adr/ADR_TEMPLATE.md
       - "ADR-001 Globe engine: CesiumJS": adr/ADR-001-globe-engine-cesiumjs.md
       - "ADR-002 Translation and drafted text": adr/ADR-002-machine-translation-and-drafted-text.md
+      - "ADR-003 Prerendered pages, own origin, no accounts": adr/ADR-003-prerendered-pages-own-origin-no-accounts.md
+      - "ADR-004 Curated content as files": adr/ADR-004-curated-content-as-files.md
+      - "ADR-005 Extension-owned tables": adr/ADR-005-extension-owned-tables.md
+      - "ADR-006 One card-and-panel pattern": adr/ADR-006-one-card-and-panel-pattern.md
+      - "ADR-007 How a picture is chosen": adr/ADR-007-how-a-picture-is-chosen.md
+      - "ADR-008 House illustration styles": adr/ADR-008-house-illustration-styles.md
+      - "ADR-009 Article length and review": adr/ADR-009-feature-article-length-and-review.md
+      - "ADR-010 Static tiles on our origin": adr/ADR-010-static-tiles-on-own-origin.md
+      - "ADR-011 V1 scope": adr/ADR-011-v1-scope.md
+      - "ADR-012 Fourteen languages": adr/ADR-012-fourteen-languages.md
   - Recipes:
       - recipes/index.md
       - "Feature article": recipes/feature-article.md
@@ -52,6 +62,11 @@ nav:
       - wip/index.md
       - "Path to the build": wip/2026-12-24-path-to-build.md
       - "The definition set": wip/2026-12-24-definition-set.md
+      - "Owner decisions (definition pass)": wip/2026-12-24-owner-decisions.md
+      - "Findings: technical reference": wip/findings/w1-ta.md
+      - "Findings: product and UX references": wip/findings/w1-pa-ia.md
+      - "Findings: ADRs": wip/findings/w1-adr.md
+      - "Findings: concept package": wip/findings/w1-concept.md
       - "Build backlog": wip/2026-12-24-build-backlog.md
       - "Mockup completion plan": wip/2026-12-24-mockup-completion-plan.md
       - "Next phase plan": wip/2026-12-23-next-phase-plan.md

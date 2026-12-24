@@ -2,7 +2,7 @@
 
 ## BA-00 · Introduction
 
-> v0.4 · Draft · December 2026
+> v0.5 · Draft · December 2026
 > Written last, read first. Entry point to the Bathys concept
 > package. Seven documents total.
 > What changed in v0.4: scope is narrowed to the ocean. News,
@@ -18,6 +18,10 @@
 > complete, open questions are in BA-04 §21. Status: §4.
 > Owner decision, 2026-12-23: Bathys is not an API hub. It redistributes
 > no provider data; the API is internal and MCP explains, not exports.
+> What changed in v0.5 (2026-12-24): the owner's decisions of
+> 2026-12-23 and 2026-12-24 and the finished mock-up are written in. V1
+> is everything the mock-up shows, built in one pass; there are no
+> accounts; the glossary takes the mock-up's terms. See the Changelog.
 
 ---
 
@@ -96,9 +100,9 @@ ADR are marked 🔶 PROPOSED. Every open question is in one list, BA-04
 | Not a... | Because... |
 |----------|-----------|
 | **PRD set** | Product Requirements Documents come after. |
-| **RFC set** | Open questions are listed in BA-04 §21; each marked "likely RFC" becomes an RFC in Phase 2. |
-| **ADR set** | Technical decisions described here; ADRs now exist in `docs/adr/` (ADR-001 chose CesiumJS); further ADRs come in Phase 2, in `bathys`, the `ocean` extension or the platform repo. |
-| **Design spec** | BA-05 establishes the visual language. Per-surface UXS documents come in Phase 2. |
+| **RFC set** | Open questions are listed in BA-04 §21; each marked "likely RFC" names the Phase 2 RFC that takes it. |
+| **ADR set** | Technical decisions described here; ADRs live in `docs/adr/` (ADR-001 to ADR-012 record the decisions taken so far); further ADRs come in Phase 2, in `bathys`, the `ocean` extension or the platform repo. |
+| **Design spec** | BA-05 establishes the visual language. Per-surface UXS documents are Phase 2; UXS-001 and UXS-002 are written from the mock-up. |
 | **Build plan** | This package defines what is being built, not when or how. |
 
 ---
@@ -133,11 +137,11 @@ ADR are marked 🔶 PROPOSED. Every open question is in one list, BA-04
 
 | Document | Version | Status |
 |----------|---------|--------|
-| BA-00 Introduction | v0.4 | Scope narrowed to the ocean; repositories and glossary updated |
+| BA-00 Introduction | v0.5 | Decisions of 2026-12-23 and 2026-12-24 written in; glossary extended |
 | BA-01 Vision | v0.4 | News, incidents and corpus removed; MCP deferred |
-| BA-02 Project Concept | v0.4 | Rewritten to the v0.4 scope |
+| BA-02 Project Concept | v0.5 | V1 scope, Atlas kinds, the card-and-panel pattern and search brought up to date |
 | BA-03 Data Catalog | v0.4 | Six ocean-specific sources added; text sources removed |
-| BA-04 Technical Architecture | v0.4 | Public `bathys` with `ocean/`, `web/`, `stack/`; no private repos but the infrastructure repository |
+| BA-04 Technical Architecture | v0.5 | Static pages and tiles, extension tables shaped to the platform's accepted design, open questions reassigned |
 | BA-05 Design System | v0.4 | Machine-generated label and news items removed; evidence drawer limited to data and curated evidence |
 | BA-06 Provenance & Content Pipeline | v0.4 | Provenance for data, curated content and stories; no extracted claims |
 
@@ -150,12 +154,19 @@ data first, with the web globe after the design tokens and the 3D
 explorer with Copernicus water as slice 2; D3, build on the current
 platform extension group name `podcast_scraper.extensions` and adapt
 in one commit when the platform's rename lands. BA-05 still requires
-verification against the clickable mock-up (not yet built).
+verification against the clickable mock-up, which is built and is the
+reference for every screen.
+
+On 2026-12-24 the owner amended D2: V1 is everything the mock-up shows,
+built in one pass, not in thin slices (ADR-011). Where this package and the
+reference documents name slice 1 or slice 2, read the part of V1 it
+describes.
 
 ### Phase 1 completion
 
 Status on 2026-12-23. The concept package is closed except for the
-items that wait on the mock-up and on shipping.
+items that wait on the mock-up and on shipping. The table records that
+day; the mock-up it waits for is built since.
 
 | Checklist item | Status | Detail |
 |----------------|--------|--------|
@@ -281,13 +292,13 @@ checked against primary sources before publication.
 | Credits and Library pages | Part of the Data surface PRD |
 | Locked decisions in BA-04 | ADRs — accepted from day one |
 | Open questions in BA-04 §21 (RFC, owner decision, prototype/measure) | "Likely RFC" rows become the initial RFC backlog (`docs/adr/BA_TA.md` §map); the others become direct ADRs after a decision or a prototype |
-| Ocean objects (Observation, Place, Event, dataset evidence) | An RFC on non-text content types in the platform repo (requested 2026-12-23), with the `ocean` extension tables as the bridge until it lands; ocean-neutral ADRs follow |
+| Ocean objects (Observation, Place, Event, dataset evidence) | `ocean` extension tables shaped to the platform's RFC-141 on non-text content types, which is accepted (2026-12-23) and not built (owner, 2026-12-24); ocean-neutral ADRs follow |
 | Visual token vocabulary in BA-05 | Carried unchanged into UXS documents |
 | Surface descriptions and component patterns in BA-05 | One UXS per surface, verified against prototypes |
 | Glossary in BA-00 | Canonical term reference for all Phase 2 authors |
 | Data sources in BA-03 (including the six new structured sources) | Source manifests and ingestion jobs in the `ocean` extension; ADRs for data architecture decisions; access, licence and redistribution marked "to verify" are resolved before each job is built |
 | Provenance records in BA-06 | Asset credits as JSON in `bathys`; dataset provenance in the platform |
-| MCP tools | Last. After the platform's MCP server and tools move to the public platform (an RFC first); out of every early slice |
+| MCP tools | Last. After the platform's MCP server and tools move to the public platform (an RFC first); the mock-up does not show them |
 | Open provenance questions (listed in BA-06 §11, held in BA-04 §21) | Licensing tasks to resolve before each surface's content assembly |
 
 ---
@@ -302,7 +313,7 @@ repo, and no dependency on any private package.
 
 | Repository | What it holds |
 |-----------|---------------|
-| `chipi/bathys` (public) | This concept package (`docs/concept/`), working notes (`docs/wip/`), research notes (`docs/research/`), ADRs (`docs/adr/`), throwaway prototypes kept as evidence (`prototypes/`), the ocean extension (`ocean/`: ingestion jobs, Bathys's own enrichers such as heatwave detection and region aggregates, API routes), the web app (`web/`) with the clickable mock-up (`web/mockup/`), and `stack/` (lock file pinning the platform commit, the compose stack, stack tests). Today `docs/`, `scripts/`, `prototypes/` and the root README and AGENTS exist; `ocean/`, `web/` and `stack/` are 🔶 PROPOSED folder names (BA-04 §13.1) |
+| `chipi/bathys` (public) | This concept package (`docs/concept/`), working notes (`docs/wip/`), research notes (`docs/research/`), ADRs (`docs/adr/`), throwaway prototypes kept as evidence (`prototypes/`), the ocean extension (`ocean/`: ingestion jobs, Bathys's own enrichers such as heatwave detection and region aggregates, API routes), the web app (`web/`) with the clickable mock-up (`web/mockup/`), and `stack/` (lock file pinning the platform commit, the compose stack, stack tests). Today `docs/`, `scripts/`, `prototypes/`, `web/mockup/` and the root README and AGENTS exist; the app itself is not scaffolded, and the folder names `ocean/`, `web/` and `stack/` are 🔶 PROPOSED (BA-04 §13.1) |
 | Private infrastructure repository (existing) | Deployment config, as for Close Listening. The only private part |
 | `chipi/podcast_scraper` (platform, public, to be renamed) | The platform Bathys builds on |
 
@@ -330,8 +341,9 @@ zone, hadal zone, marine snow.
 
 **ADR (Architecture Decision Record)**
 A Phase 2 document type. Records a single locked architectural
-decision. Append-only. ADR-001 (CesiumJS) is the first; the rest
-come in Phase 2 (`docs/adr/`).
+decision. Append-only. ADR-001 (CesiumJS) is the first; ADR-002 to
+ADR-012 record the decisions of 2026-12-24, and more come with the
+RFCs (`docs/adr/`).
 
 **Alvin**
 The primary US deep-sea research submersible. Operated by WHOI
@@ -364,9 +376,10 @@ via satellite, repeats every 10 days. 30+ contributing nations.
 A file that belongs to an item: a raw provider file (NetCDF, GeoTIFF) or a rendered output such as a tile or texture. It has a checksum and is not a text body. See BA-06 §3.12.
 
 **Atlas**
-The Bathys surface with one page per object: places, species,
-research assets, missions, organizations, people, events. Each page
-has a timeline, evidence and related objects.
+The Bathys surface for objects: places, species, research assets,
+missions, organizations, people, events. Each object has its own
+address, shown as a card that opens a panel, or as a feature article
+where the object has a story to tell (owner, 2026-12-24).
 
 **Atlas kind**
 One of the seven categories of Atlas object: place, species, asset
@@ -383,13 +396,12 @@ Atlas kind. BA-04 §13.4 calls the curated, non-data kinds
 entities.
 
 **Atlas page**
-The page of one Atlas object, at `/atlas/{kind}/{id}`. One layout
-for every kind: card, timeline, data panels, evidence, related
-objects, stories (BA-02 §6, BA-05 §8).
+What the address `/atlas/{kind}/{id}` shows for one Atlas object. For
+every kind it is the catalogue panel; a feature article is the one
+exception (owner, 2026-12-24; BA-02 §6, UXS-002, UXS-001).
 
 **Audio tour**
-A story form: an ordered list of narrated episodes, each with
-timed stages that drive the interface (BA-02 §5).
+See: guided tour.
 
 **AUV (Autonomous Underwater Vehicle)**
 An unmanned underwater vehicle following a pre-programmed
@@ -473,6 +485,22 @@ Cousteau's research vessel 1950–1996. A converted British Royal
 Navy minesweeper (J826), 40m, purchased for one franc per year
 from Loël Guinness. Featured in the Cousteau story collection.
 
+**Card**
+The tile of one catalogue entry: a picture, a name, a kind, two or
+three figures and one curious sentence. It opens the entry's panel.
+Other cards in the package (editorial, feature, data) are BA-05
+component patterns.
+
+**Catalogue**
+A page of cards under a row of kind tiles, with a panel that opens on a
+card: research assets, missions, organizations, places and species in
+the mock-up. One pattern for every Atlas kind; feature articles are the
+exception (owner, 2026-12-24; UXS-002).
+
+**Catalogue entry**
+One object's record in a catalogue, shown as its card and panel. The
+entry's address is its Atlas address.
+
 **CCR (Closed-Circuit Rebreather)**
 Recirculates exhaled gas, removing CO₂ and adding oxygen.
 Produces no bubbles. Extends dive duration and depth compared
@@ -482,6 +510,11 @@ to open circuit. Supported in the Bathys decompression simulator.
 In decompression diving, the minimum depth for safe ascent at
 any moment. Calculated from tissue saturation state. Shown
 real-time in the Bathys decompression simulator.
+
+**Chapter (Science)**
+A subject section of the Science page in the mock-up, made of short
+articles: the seafloor, ocean heat, watching the ocean, life. How the
+six pillars of BA-02 §7 map onto chapters is open.
 
 **Chemosynthesis**
 Biological production of organic compounds using chemical energy
@@ -519,6 +552,12 @@ ecosystem to hydrothermal vents.
 A set of stories whose objects are Atlas pages: Cousteau,
 Underwater Habitats, Expeditions (BA-02 §5).
 
+**Colophon**
+The page for Bathys's own work: its renders, maps, diagrams,
+illustrations, writing, fonts and code. It is where Bathys says that
+its illustrations are generated with an image model, without naming a
+product (owner, 2026-12-24).
+
 **Conshelf**
 Cousteau's Continental Shelf Station program. Three stations:
 Conshelf I (Marseille, 1962), Conshelf II (Sha'ab Rumi, 1963),
@@ -526,7 +565,7 @@ Conshelf III (Cap Ferrat, 1965). Featured in the Cousteau story
 collection.
 
 **Content type**
-A kind of item the platform knows how to store and process. The `ocean` extension registers ocean content types: structured records, curated entries and stories, and data items (observations, places, events). A type names its transports, its stages and its own fields (platform ADR-177, ADR-181).
+A kind of item the platform knows how to store and process. A type names its transports, its stages and its own fields (platform ADR-177, ADR-181). Bathys uses extension tables and platform content types, each where it fits (owner, 2026-12-24). By two readings of the platform's code, not verified by a run, a new content type needs a platform change, and extension tables work today.
 
 **Coral Triangle**
 Tropical Indo-Pacific region covering Indonesia, Malaysia,
@@ -544,10 +583,13 @@ dataset, photograph, algorithm and paper, rendered from provenance
 records (BA-06 §9).
 
 **Curated content**
-Entries written and kept by people as JSON in the web repo:
-missions, research assets, organizations, people, species cards,
-dive sites and Science text (BA-03 §6). Each item is a curated
-entry.
+Entries authored as files in the web repository and reviewed by
+commit (owner, 2026-12-24): missions, research assets, organizations,
+people, species cards, places including dive sites, feature articles
+and Science text (BA-03 §6). Each item is a curated entry. Its text
+may be drafted with a language model and is reviewed before it ships
+(ADR-002). An entry is shown only when every fact in it has a source
+(owner, 2026-12-24).
 
 ---
 
@@ -685,6 +727,13 @@ The `ocean` extension is Bathys's extension.
 
 ### F
 
+**Feature article**
+The long form of an Atlas entry: a magazine piece with a photo, a map,
+a drawing and about 2,000 words, for a subject with a story to tell,
+such as a migration or a home range (UXS-001). It gets an independent
+scientific review before it is finished. The mock-up's Atlas page
+lists some as "Journeys".
+
 **Fendouzhe**
 Chinese manned deep-sea submersible. Reached Challenger Deep
 November 2020 with a crew of three, to 10,909m. Active.
@@ -700,6 +749,10 @@ deepest point in each of the world's five oceans. Used the
 Limiting Factor. Set the deepest manned dive record at 10,928m
 in Challenger Deep.
 
+**Focal point**
+The point recorded with a picture that stays in view when a frame crops
+it.
+
 **Freshness stamp**
 The "as of" date, product and version shown on every live number
 and chart. A number without one is a bug (BA-05 §8).
@@ -713,6 +766,10 @@ and chart. A number without one is a bug (BA-05 §8).
 marine species. Convergence of three ocean current systems.
 One of the two primary poles of global marine biodiversity
 in Bathys alongside Raja Ampat.
+
+**Gallery**
+The pictures of one catalogue entry, the hero included: five items at
+most, one of which may be a video.
 
 **GEBCO (General Bathymetric Chart of the Oceans)**
 The international authority for ocean bathymetric mapping.
@@ -736,6 +793,11 @@ the local name of the coelacanth.
 A claim is grounded when it has at least one supporting evidence
 link (platform ADR-053): an observation or a cited source.
 Ungrounded claims are not published.
+
+**Guided tour**
+A story form: an ordered list of narrated episodes, each with timed
+stages that drive the interface (BA-02 §5, RFC-008). Also written
+"audio tour" in this package, which names the same thing.
 
 ---
 
@@ -764,6 +826,22 @@ Helium and oxygen breathing gas mixture. Used in extreme deep
 diving to eliminate nitrogen narcosis. Supported in the Bathys
 decompression simulator.
 
+**Hero**
+The main picture of an entry or an article. A catalogue hero is a
+picture of the thing itself scored 4 or 5, or our own drawing where no
+picture reaches that bar.
+
+**Home**
+The mock-up's front page, with the ocean today first. Whether it or the
+Globe answers `/` is open.
+
+**House graphics**
+Illustrations Bathys makes itself with an image model from a written
+brief, in fixed styles, and checks against a reference: silhouettes,
+plates, diagrams, blueprint and logbook story drawings. A caption says
+"Bathys illustration" and what it was checked against (owner,
+2026-12-24).
+
 **HOV (Human-Occupied Vehicle)**
 A manned submarine for deep sea research. Examples: Alvin,
 Nautile, Shinkai 6500, Limiting Factor, Fendouzhe.
@@ -780,9 +858,11 @@ Discovered 1977 by Alvin. Science, Atlas (places and species).
 
 **i18n (Internationalisation)**
 Designing and building Bathys so it can be adapted for multiple
-languages without engineering changes. Bathys is English only
-until it is stable, then adds the orrery's 14 locales (BA-04 §12). Implementation uses Paraglide-js (Inlang ecosystem),
-consistent with the orrery. See BA-04 §12.
+languages without engineering changes. Bathys is English until it is
+stable, then adds the orrery's 14 locales, translated at build time by
+the owner's own service with this glossary as fixed terms (ADR-002;
+BA-04 §12). Implementation uses Paraglide-js (Inlang ecosystem),
+consistent with the orrery.
 
 **IDSSE (Institute of Deep-sea Science and Engineering)**
 Chinese Academy of Sciences institute, Sanya. Operates
@@ -793,6 +873,12 @@ research institution.
 Institut Français de Recherche pour l'Exploitation de la Mer.
 France's primary ocean research institution. Operates Nautile,
 RV Pourquoi Pas? and L'Atalante. Co-led the Titanic discovery.
+
+**Import**
+The step that loads keys, relations, geometry and dates from the
+curated files into the `ocean` extension's tables, for search and
+joins. Its direction is files to rows; its rules are proposed and not
+yet written (RFC-004).
 
 **Indonesian Throughflow**
 The current system funnelling warm Pacific water through the
@@ -817,6 +903,14 @@ source (BA-03).
 Japan's primary ocean and earth science institution. Operates
 Shinkai 6500, Kaiko ROV (first to full Challenger Deep), RV
 Kairei. World-class deep-sea capability.
+
+---
+
+### K
+
+**Kind tile**
+One of the tiles at the top of a catalogue page, one per kind that has
+an entry, with a picture, the kind's name and its count.
 
 ---
 
@@ -864,7 +958,7 @@ source for Bathys.
 An open protocol through which AI assistants call tools. The
 platform runs an MCP server; Bathys adds ocean tools to it only
 after that server and its tools move to the public platform. MCP
-comes last and is out of every early slice. Bathys's MCP explains, with
+comes last and the mock-up does not show it. Bathys's MCP explains, with
 citations and links; it does not export data (owner, 2026-12-23).
 
 **Mesopelagic zone**
@@ -879,6 +973,10 @@ What it shows, Why it matters, How it was made, Data robustness,
 Caveats, What it's not, Sources. Its data form is the method
 record (BA-06 §3.10).
 
+**Mid-ocean ridge**
+The chain of underwater mountains where tectonic plates move apart and
+new seafloor forms, running through every ocean.
+
 **Mir-1 and Mir-2**
 Soviet/Russian manned deep-sea submersibles. Depth rating 6,000m.
 Dived to the Titanic, Bismarck, under Arctic ice. Mother ship:
@@ -889,7 +987,10 @@ An Atlas kind: what instruments were sent to do. An expedition, a
 cruise, a single dive that is notable on its own, or a programme
 (Argo, GO-SHIP, ocean drilling, the UN Ocean Decade) whose parts are
 child missions. Each links to its research assets and to who ran
-it. A dive within a cruise is an event of that mission.
+it. A dive within a cruise is an event of that mission. An expedition
+or a dive carries a story of dated story beats in its panel; a
+programme does not (owner, 2026-12-24). Missions are chosen, not
+loaded in bulk.
 
 **Mobile-first**
 A design and development approach where the mobile experience
@@ -900,9 +1001,10 @@ single-column. Performance targets use mobile as the primary
 metric. See BA-04 §21.4 (OQ-02), BA-05 §9.
 
 **Mock-up**
-The clickable mock-up of the surfaces in `web/mockup/`, 17 pages on
-24 December 2026, with its review rounds on the progress page.
-BA-05 is verified against it.
+The clickable mock-up of the surfaces in `web/mockup/`, with its
+review rounds on the progress page. It is the reference for every
+screen, and V1 is everything it shows (owner, 2026-12-24). The
+visual contracts are verified against it; BA-05 is not yet.
 
 **Moodboard**
 The set of visual-direction picks that comes before the design
@@ -912,6 +1014,10 @@ tokens (BA-05 §3). The tokens wait on it.
 A geographically defined marine space managed for conservation.
 ~15,000 MPAs (WDPA count, shown with its as-of date) globally, covering approximately 8% of the ocean.
 Data source: WDPA. Quality layer: MPA Atlas. Target: 30% by 2030.
+
+**Multibeam sonar**
+A sonar that sends a fan of beams across a ship's track and measures
+the depth of each, mapping a swath of seafloor as the ship sails.
 
 **M-value**
 In decompression theory, the maximum allowable supersaturation
@@ -945,7 +1051,8 @@ A measured quantity with its unit, place, time and method —
 a day's mean temperature for a region, an Argo profile, a species
 occurrence. Observation evidence points to dataset, product
 version, variable, time and area. Held in the `ocean` extension's own
-tables first; a platform kind later.
+tables, shaped to the platform's RFC-141, which is accepted and not
+built (owner, 2026-12-24).
 
 **OceanCanvas**
 An earlier project of the same author: a daily pipeline that
@@ -976,6 +1083,12 @@ The three reference documents of Phase 2: PA for the product plane
 (`docs/prd/BA_PA.md`), IA for the UX plane (`docs/uxs/BA_IA.md`),
 TA for the tech plane (`docs/adr/BA_TA.md`).
 
+**Panel**
+The side sheet that opens on a catalogue card, with its own address;
+on a phone it is the whole screen. Its tabs are Overview, Story,
+Missions, Pictures, Data and Sources (UXS-002). The Globe's side panel
+for a feature is a different region (IA §shell-regions).
+
 **Paraglide-js**
 The i18n framework used by Bathys. Part of the Inlang ecosystem
 — the same toolchain as the orrery. Framework-agnostic,
@@ -998,10 +1111,23 @@ Microscopic photosynthetic ocean surface organisms. Approximately
 50% of Earth's oxygen production. Base of almost all marine
 food webs. Visualised in Bathys via NASA satellite chlorophyll.
 
+**Picture score**
+The 1 to 5 mark a picture gets when candidates are compared, from a
+local vision model, with a person deciding. 4 is the bar for a hero.
+
 **Place**
 An Atlas object of kind place: a region, dive site, protected
-area, vent or trench, with geometry. Held in the `ocean`
-extension's own tables first (BA-04 §13.4).
+area, vent, trench, wreck or reef. Its card is curated content; the
+geometry and keys that queries need are rows in the `ocean`
+extension's own tables (BA-04 §13.4).
+
+**Place of interest**
+A place on the Globe that opens a card and leads down to more detail:
+a wreck, a reef, a vent field, a migration corridor (RFC-010, draft).
+
+**Plate**
+A large ink and wash illustration of one subject, with no text in it;
+the page sets the labels.
 
 **Platform**
 The intelligence platform Bathys runs on: the public
@@ -1033,6 +1159,11 @@ from; a preliminary file is never overwritten (BA-04 §14.3.1).
 **Prototype**
 Throwaway code kept in `prototypes/` as evidence for a decision,
 not as product code (`docs/prototypes.md`).
+
+**Provenance record**
+The record of where an asset, dataset, event or generated picture
+comes from, with its licence or how it was made. Without one, the item
+is not shown (BA-06, RFC-007).
 
 **Provider**
 The organisation that publishes a source, such as NOAA or
@@ -1124,6 +1255,16 @@ state.
 The Bathys surface of the six pillars of ocean science, with live
 charts (BA-02 §7). See also: Science Lens.
 
+**Scientific review**
+The check of a feature article or a mission story by a reviewer who did
+not write it: each claim marked supported, unsupported, overstated or
+wrong against its source. Every mark other than supported is resolved
+before the piece is finished.
+
+**Seamount**
+An underwater mountain, usually volcanic, that rises from the seafloor
+without reaching the surface.
+
 **Shinkai 6500**
 JAMSTEC's primary manned deep-sea submersible. Depth rating
 6,500m. Operational since 1989. Over 1,500 dives.
@@ -1137,9 +1278,10 @@ A story form: a short narrated piece attached to one place in the
 Atlas (BA-02 §5).
 
 **Slice**
-A unit of delivery that ends at a gate of acceptance checks. Slice
-1 is the data path (extension, daily job, API); slice 2 is the 3D
-explorer with Copernicus water (owner decision D2, 2026-12-23).
+A unit of delivery that ends at a gate of acceptance checks. Decision
+D2 (2026-12-23) named slice 1, the data path, and slice 2, the 3D
+explorer with Copernicus water. The owner amended it on 2026-12-24:
+V1 is built in one pass, with a gate per part. See: V1.
 
 **SOFAR channel**
 A layer at approximately 600–900m depth where sound speed
@@ -1152,20 +1294,42 @@ A catalogued product Bathys ingests or cites, with its ingest
 mode, cadence, status and redistribution (BA-03 §0.1). The
 organisation behind it is the provider.
 
+**Source pack**
+The research note behind a feature article or a story, kept in
+`docs/research/`: the facts, each with its source and how it was read.
+The feature article recipe calls it the research note; they are one
+thing.
+
 **SP-350 Denise (Diving Saucer)**
 The first underwater vehicle designed expressly for scientific
 exploration. Built by OFRS in France, operated by Cousteau
 from 1959. Diameter 2.85m, depth rating 350m, crew of two.
 Over 1,500 dives. Featured in the Cousteau story collection.
 
+**Spike**
+A throwaway build that carries one kind end to end to turn readings of
+the platform into measured facts (RFC-017).
+
+**Stand-in**
+Something shown in place of the real thing and labelled as such: the
+drawing of a kind on an entry with no picture at the bar, or invented
+values in the mock-up, marked "sample".
+
 **Story**
-A curated narrative in Bathys built from platform records:
-chapters, maps, charts, optional audio tour. Every claim in a
-story carries its evidence.
+A curated narrative in Bathys, authored as files and built on
+platform records and curated content: chapters, maps, charts, an
+optional guided tour. Every claim in a story carries its evidence. A
+mission's own story is a list of dated story beats (see: story
+beat).
 
 **Story arc**
 A story form that follows one expedition, dive or event through
 time on a scrubber, with named phases (BA-02 §5).
+
+**Story beat**
+One step of a story. In a tour or an arc a beat drives the interface;
+in a mission's story it is a date, a short title and two or three
+sentences.
 
 **Surface**
 One of the seven top-level areas of Bathys: Globe, Pulse, Stories,
@@ -1196,7 +1360,8 @@ AMOC. Regulates climate across the entire planet.
 
 **Tile**
 A piece of terrain or imagery cut by the pipeline and loaded by
-viewport (BA-04 §3.5, §19A).
+viewport. Tiles are static files on the site's origin behind a content
+delivery network (owner, 2026-12-24; BA-04 §14.3, §19A).
 
 **Time scrubber**
 The one time control shared by the Globe and data stories, from
@@ -1234,6 +1399,12 @@ surface, with a Visual fidelity field. Behaviour belongs in an RFC
 ---
 
 ### V
+
+**V1**
+The first release: everything the mock-up shows, built in one pass,
+with an entry shown only when every fact in it has a source, and
+species as curated cards only (owner, 2026-12-24). Bathys grows after
+V1.
 
 **Verification badge**
 The label on every event that shows its verification status:
@@ -1291,5 +1462,11 @@ See Bühlmann ZHL-16C.
 
 ---
 
-*Bathys — BA-00 Introduction · v0.4 · December 2026*
+## Changelog
+
+- v0.5 · 2026-12-24 · Owner decisions of 2026-12-23 and 2026-12-24 and the mock-up written in: V1 in one pass (amends D2), extension tables shaped to the platform's accepted design, static tiles, translation at build time, the card-and-panel pattern, missions with stories. Glossary adds: card, catalogue, catalogue entry, chapter (Science), Colophon, feature article, focal point, gallery, guided tour, hero, Home, house graphics, import, kind tile, mid-ocean ridge, multibeam sonar, panel, picture score, place of interest, plate, provenance record, scientific review, seamount, source pack, spike, stand-in, story beat, V1. "Audio tour" now points to "guided tour".
+
+---
+
+*Bathys — BA-00 Introduction · v0.5 · December 2026*
 *Concept Package · Seven documents · December 2026*
