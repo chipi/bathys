@@ -546,5 +546,62 @@
   ],
   "picked": "hero",
   "why": "The Hatfield Marine Science Center's building and sign. Marked 3: the sign takes much of the frame. No candidate of the institute itself reached 4."
+ },
+ "ifremer": {
+  "file": "ifremer.jpg",
+  "title": "File:Plongeurs de l'Ifremer devant Molène (Ifremer 00560-67199 - 21981).jpg",
+  "author_or_credit": "Olivier Dugornay (Ifremer)",
+  "licence": "CC BY 4.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Plongeurs_de_l%27Ifremer_devant_Mol%C3%A8ne_(Ifremer_00560-67199_-_21981).jpg",
+  "score": 5.0,
+  "model_score": 5,
+  "subject": "Two people in red drysuits are on a red inflatable boat with the IFREMER logo in choppy blue water.",
+  "focal": [
+   0.5,
+   0.5
+  ],
+  "picked": "hero",
+  "why": "Ifremer divers in their own boat going out to an underwater observatory off Molène, per the file's description; the institute's name is on the hull. Replaces the Nautile picture borrowed from that card.",
+  "rejected": []
+ },
+ "soi": {
+  "file": "soi.jpg",
+  "title": "File:Schmidt Ocean Institute’s Research Vessel Falkor Studies Indonesian Seabed Floor (18920640980).jpg",
+  "author_or_credit": "U.S. Embassy, Jakarta from Jakarta, Indonesia",
+  "licence": "Public domain",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Schmidt_Ocean_Institute%E2%80%99s_Research_Vessel_Falkor_Studies_Indonesian_Seabed_Floor_(18920640980).jpg",
+  "score": 4.0,
+  "model_score": 4,
+  "subject": "A close-up, low-angle view of the bow of the research vessel Falkor docked at a pier.",
+  "focal": [
+   0.55,
+   0.55
+  ],
+  "picked": "hero",
+  "why": "The institute's first ship Falkor at a quay, name on the bow, per the file's description. A different ship from the Falkor (too) card.",
+  "rejected": []
+ },
+ "oet": {
+  "file": "oet.jpg",
+  "title": "File:EV Nautilus.jpg",
+  "author_or_credit": "Ocean Exploration Trust/Institute for Exploration",
+  "licence": "CC BY-SA 3.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:EV_Nautilus.jpg",
+  "score": 5.0,
+  "model_score": 5,
+  "subject": "The research vessel Nautilus sailing on a calm blue sea under a clear sky.",
+  "focal": [
+   0.45,
+   0.55
+  ],
+  "picked": "hero",
+  "why": "Its ship Nautilus at sea. The same ship as the Nautilus card but a different picture: the trust runs one ship.",
+  "rejected": [
+   {
+    "page": "https://commons.wikimedia.org/wiki/File:Herc_underwater_hires.jpg",
+    "score": 5.0,
+    "reason": "Scored 5, but the file's description says it is Little Hercules on a NOAA expedition, not the trust's own robot. Rejected on identity."
+   }
+  ]
  }
 }

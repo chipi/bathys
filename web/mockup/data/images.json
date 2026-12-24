@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T18:32:22+00:00",
+ "generated_at": "2026-12-24T18:52:11+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -726,6 +726,69 @@
    "author": "Rickymouser45",
    "source_url": "https://commons.wikimedia.org/wiki/File:Hatfield_Marine_Science_Center,_Newport,_2022.jpg",
    "licence": "CC BY-SA 4.0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-ifremer",
+   "path": "img/assets/ifremer.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Plongeurs de l'Ifremer devant Molène (Ifremer 00560-67199 - 21981).jpg",
+   "author": "Olivier Dugornay (Ifremer)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Plongeurs_de_l%27Ifremer_devant_Mol%C3%A8ne_(Ifremer_00560-67199_-_21981).jpg",
+   "licence": "CC BY 4.0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-soi",
+   "path": "img/assets/soi.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:Schmidt Ocean Institute’s Research Vessel Falkor Studies Indonesian Seabed Floor (18920640980).jpg",
+   "author": "U.S. Embassy, Jakarta from Jakarta, Indonesia",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Schmidt_Ocean_Institute%E2%80%99s_Research_Vessel_Falkor_Studies_Indonesian_Seabed_Floor_(18920640980).jpg",
+   "licence": "Public domain",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 px wide",
+    "cropped to 16:10 by the page"
+   ],
+   "used_on": [
+    {
+     "page": "vessels.html",
+     "title": "Research assets"
+    }
+   ]
+  },
+  {
+   "id": "asset-oet",
+   "path": "img/assets/oet.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "File:EV Nautilus.jpg",
+   "author": "Ocean Exploration Trust/Institute for Exploration",
+   "source_url": "https://commons.wikimedia.org/wiki/File:EV_Nautilus.jpg",
+   "licence": "CC BY-SA 3.0",
    "licence_url": "",
    "modifications": [
     "downloaded at 1280 px wide",
