@@ -30,7 +30,7 @@ is the most prominent of its kind first (the curated-not-bulk rule in the build 
 
 ```js
 { id: "kebab-case-id", name: "…", kind: "<a kind of this catalogue>", type: "what a reader would call it",
-  org: "<a key of ORGS>", status: "active",      // active, retired, historic, running, complete
+  org: "<a key of ORGS>", status: "active",      // active, retired, historic, running, complete, commissioning, unverified
   years: "1964–", v: true,                        // v: every fact was read on a named source; false shows "to verify"
   curio: "one curious sentence.", lede: "two sentences on what it is.",
   specs: [["Label", "value"], …],                 // three to six; the first two show on the card
@@ -42,8 +42,10 @@ is the most prominent of its kind first (the curated-not-bulk rule in the build 
   // missions only
   story: { beats: [["when", "Four-word title", "One or two sentences."], …], art: ["img/…", "what it shows", "credit"] },
   assets: ["<asset id>", …], runBy: "wording when ORGS' name is not enough", orgs: ["<second org>"],
-  // any entry with no photo of its own
-  pic: "<asset id whose photo stands in>", sample: true }
+  service: "June 2026", serviceLabel: "Installed", // when "In service" would be untrue
+  gallery: ["<credit key>", …],                  // the entry's own further pictures, after the hero
+  // a mission may show the picture of its main machine
+  pic: "<asset id>", sample: true }
 ```
 
 - `org` must be a key of `ORGS` in `assets-data.js`; add the organization there with a colour if it is new. An
@@ -51,6 +53,15 @@ is the most prominent of its kind first (the curated-not-bulk rule in the build 
 - The panel shows one row of three tiles. For an asset they are always depth, built and in service (with the
   operator); every other figure goes to the table in the Data tab. There is no owner.
 - `about: ["paragraph", …]` is the overview: three or four paragraphs, sourced. Without it the short `lede` shows.
+- The kinds are: for assets, ship, crewed submersible, robot on a cable, free robot or float, habitat, towed sled; for
+  missions, expedition or dive, research cruise, programme; for organizations, intergovernmental, government,
+  institute or university, foundation, network, company. A filter tile shows only when the list has an entry of that
+  kind, and "All" shows four pictures.
+- A status says what is true today. "commissioning" reads "Installed, not yet lived in"; "unverified" reads "Status
+  to verify". Announced plans are worded as announced, and a thing that is not built has no entry.
+- An entry with no picture at the bar shows a blueprint drawing of its kind (`img/graphics/kind-<kind>.jpg`), with a
+  caption saying it is a typical one and not the entry itself.
+- A gallery holds five items at most, a video included. The focal point recorded with a picture sets its crop.
 - Every reference line (a photo credit, a note on sources) uses the small mono credit style, wherever it sits.
 - Pictures and Data are two tabs. Pictures shows thumbnails only: the entry's own photo, then the photos of what it
   links to, then any videos (`videos: [{ title, embed, poster, credit, licence, source }]`, marked with a play sign).
