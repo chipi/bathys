@@ -14,8 +14,8 @@ mirrors the RFC table in its `map` section.
 
 ## RFCs
 
-None is written yet. The initial backlog is below, derived from the open
-questions marked "likely RFC" in BA-04 §21.1.
+RFC-007 is the first written. The rest of the backlog below is derived
+from the open questions marked "likely RFC" in BA-04 §21.1.
 
 | RFC | Title | Status |
 |---|---|---|
@@ -24,6 +24,7 @@ questions marked "likely RFC" in BA-04 §21.1.
 | RFC-003 | Observation uncertainty: storing and showing error fields | Not started |
 | RFC-004 | Content model: kinds, relation vocabulary, the species long tail, and where verification status and correction history live | Not started |
 | RFC-006 | MCP: explain, not export. Tools and access for the `ocean` extension | Not started |
+| [RFC-007](RFC-007-provenance-manifests-and-credits.md) | Provenance manifests, the licence allowlist, and the Credits and Colophon pages | Draft v0.1 |
 
 The platform's own RFC on non-text content types is written in the
 platform repository; it is listed as an external dependency in the

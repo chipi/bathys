@@ -280,6 +280,7 @@ marked as such.
 | RFC-003 | Observation uncertainty: storing and showing error fields | Not started | ADR (pending) | The first slice that stores uncertainty (provisional) | OQ-40 |
 | RFC-004 | Content model: kinds, relation vocabulary, the species long tail, and where verification status and correction history live | Not started | ADRs (pending) | The content-model stream, after slice 1 (provisional) | OQ-14, OQ-43, OQ-46, OQ-50 |
 | RFC-006 | MCP: explain, not export. Tools and access for the `ocean` extension | Not started | ADRs (pending) | The last slice, after the platform's MCP move (not yet planned) | OQ-16, OQ-17 |
+| RFC-007 | Provenance manifests, the licence allowlist, and the Credits and Colophon pages | Draft v0.1 | ADRs (pending) | The first slice that ships an Atlas page with a reused image (provisional) | none (from the owner, 2026-12-24) |
 
 ### Questions closed by a slice or a test
 
@@ -331,6 +332,7 @@ row here; their numbers are assigned in the platform repository.
 
 ## Changelog
 
+- v0.4 · 2026-12-24 · RFC-007 (provenance manifests, licence allowlist, Credits and Colophon) added to `map`.
 - v0.3 · 2026-12-23 · Owner decision: Bathys is not an API hub. RFC-005
   (dataset releases) is removed; RFC-002 is re-scoped to the internal
   API contract for Bathys's own pages; RFC-006 becomes "MCP: explain,

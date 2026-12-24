@@ -28,6 +28,7 @@ nav:
       - "UXS template": uxs/UXS_TEMPLATE.md
   - Open questions (RFCs):
       - rfc/index.md
+      - "RFC-007 Provenance and credits": rfc/RFC-007-provenance-manifests-and-credits.md
       - "RFC template": rfc/RFC_TEMPLATE.md
   - Decisions (ADRs):
       - adr/index.md
