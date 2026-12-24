@@ -29,6 +29,18 @@ these notes hold the evidence behind them. The decision record is
 | [2026-12-24-3d-models-of-places.md](2026-12-24-3d-models-of-places.md) | Survey-based 3D models of wrecks, reefs and vents that exist, with licence, format and position for each, and a shortlist of ten | RFC-010 model tier |
 | [2026-12-24-humpbacks-french-polynesia.md](2026-12-24-humpbacks-french-polynesia.md) | The source pack for the humpback feature article: every fact with its source and a mark for how it was read | Atlas feature article |
 | [2026-12-24-humpbacks-french-polynesia-review.md](2026-12-24-humpbacks-french-polynesia-review.md) | The scientific review of that article, sentence by sentence | Atlas feature article |
+| [2026-12-24-galapagos-hammerheads.md](2026-12-24-galapagos-hammerheads.md) | Scalloped hammerheads of Darwin and Wolf, Cocos and Malpelo: facts, sources and read marks | Atlas feature article |
+| [2026-12-24-galapagos-hammerheads-review.md](2026-12-24-galapagos-hammerheads-review.md) | The scientific review of the above | Atlas feature article |
+| [2026-12-24-sardine-run.md](2026-12-24-sardine-run.md) | The KwaZulu-Natal sardine run, including the 2026 die-off | Atlas feature article |
+| [2026-12-24-sardine-run-review.md](2026-12-24-sardine-run-review.md) | The scientific review of the above | Atlas feature article |
+| [2026-12-24-blue-whales.md](2026-12-24-blue-whales.md) | Eastern North Pacific blue whales: movement, feeding, song, ship strikes | Atlas feature article |
+| [2026-12-24-blue-whales-review.md](2026-12-24-blue-whales-review.md) | The scientific review of the above | Atlas feature article |
+| [2026-12-24-gray-whales.md](2026-12-24-gray-whales.md) | Eastern North Pacific gray whales: migration, lagoons, die-offs, counts | Atlas feature article |
+| [2026-12-24-gray-whales-review.md](2026-12-24-gray-whales-review.md) | The scientific review of the above | Atlas feature article |
+| [2026-12-24-expedition-stories.md](2026-12-24-expedition-stories.md) | Six expeditions, from Challenger (1872) to the 2026 Cook Islands dives | Mockup expedition stories and catalogue entries |
+| [2026-12-24-expedition-stories-review.md](2026-12-24-expedition-stories-review.md) | The scientific review of the above | Mockup expedition stories and catalogue entries |
+| [2026-12-24-conshelf-and-deep-habitats.md](2026-12-24-conshelf-and-deep-habitats.md) | Conshelf Two (1963), Cousteau, and DEEP's Vanguard and Sentinel habitats | Mockup expedition story and catalogue entries |
+| [2026-12-24-conshelf-and-deep-habitats-review.md](2026-12-24-conshelf-and-deep-habitats-review.md) | The scientific review of the above | Mockup expedition story and catalogue entries |
 
 Repo analyses were made by subagents reading code and docs; none of the
 repos was built or run. Their reports are kept as written, so they

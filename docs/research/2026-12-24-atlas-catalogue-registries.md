@@ -1,6 +1,6 @@
 # Atlas catalogue registries: assets, missions, organizations
 
-All pages and APIs were read on 2026-12-24 by a research subagent, for phase P3 of the mockup completion
+All pages and APIs were read on 2026-12-24 in one research pass, for phase P3 of the mockup completion
 plan (`docs/wip/2026-12-24-mockup-completion-plan.md`). Counts marked "measured" come from a call made
 that day. Licence statements carry the URL they were read at; "(snippet)" means seen only in a
 search-result summary. Every licence stays "to verify" for Bathys until BA-03 records it.
