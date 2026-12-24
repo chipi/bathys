@@ -280,5 +280,202 @@
   },
   "check": "One dorsal fin at mid-body, forked tail, a row of spots, pelvic fin under the dorsal fin: match. The reference is a photograph of a shoal, so fin detail is weakly checked; the dorsal fin may be too tall.",
   "checked_by": "Claude, by eye against the reference; the owner's review is pending"
+ },
+ "sketch-humpbacks-polynesia": {
+  "file": "img/graphics/sketch-humpbacks-polynesia.jpg",
+  "aspect": 2.431,
+  "style": "ink and wash diagram",
+  "tool": "Higgsfield",
+  "model": "nano_banana_3",
+  "job_id": "60bb65af-f9d3-433a-ab4c-14d0e918185c",
+  "date": "2026-12-24",
+  "prompt": "A two-panel explanatory natural-history illustration, side by side with a clear empty gap of cream paper between the panels, in one consistent style: fine dark ink line drawing with a restrained two-colour wash of deep ocean blue-grey and soft pale teal, with a few small accents of warm coral-orange, in the manner of a modern editorial magazine science plate. LEFT PANEL, Antarctic summer feeding: an underwater cross-section of cold sea with the jagged white edge of pack ice floating at the surface in the upper left; one adult humpback whale (Megaptera novaeangliae, long knobbly pectoral fins, tubercles on the head, small dorsal fin on a hump) seen from the side swimming left with its mouth open and throat grooves expanded, lunging into a dense swarm of tiny coral-orange krill that fills the water around its head. RIGHT PANEL, tropical winter breeding: an underwater cross-section of calm, clear, shallow pale-teal lagoon water with a steep green volcanic island and a small sun above the surface line; one adult female humpback whale resting just under the surface, seen from the side, with a small calf about one third of her length swimming close above her back; no krill and no other animals. Both panels are drawn at the same scale, with soft irregular watercolour edges fading into plain flat cream paper (#f4efe4). Absolutely no text, no letters, no numbers, no labels, no arrows, no frames, no border.",
+  "modifications": [
+   "trimmed top and bottom",
+   "resized to 2200 px wide"
+  ],
+  "labels": [
+   [
+    3,
+    4,
+    "Antarctica · January to March",
+    "The feast: krill in cold water, building fat for the year"
+   ],
+   [
+    53,
+    4,
+    "French Polynesia · July to November",
+    "The fast: warm, calm water close to shore, a calf, and little food"
+   ]
+  ],
+  "note": "Krill are drawn far larger than life; the two scenes are not to one scale.",
+  "reference": {
+   "file": "Megaptera novaeangliae NOAA.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Megaptera_novaeangliae_NOAA.jpg",
+   "licence": "Public domain"
+  },
+  "check": "Humpback features (long knobbly pectoral fins, head tubercles, throat grooves, dorsal hump) match the reference in both panels. The feeding whale's posture and the krill are schematic; krill are oversized.",
+  "checked_by": "Claude, by eye against the reference; the owner's review is pending"
+ },
+ "sketch-sardine-run": {
+  "file": "img/graphics/sketch-sardine-run.jpg",
+  "aspect": 2.431,
+  "style": "ink and wash diagram",
+  "tool": "Higgsfield",
+  "model": "nano_banana_3",
+  "job_id": "0c5f7ead-4050-4def-89ea-6e99ec5e987d",
+  "date": "2026-12-24",
+  "prompt": "A two-panel explanatory natural-history illustration, side by side with a clear empty gap of cream paper between the panels, in one consistent style: fine dark ink line drawing with a restrained two-colour wash of deep ocean blue-grey and soft pale teal, with a few small accents of warm coral-orange, in the manner of a modern editorial magazine science plate. Both panels are underwater cross-sections of a coast cut at right angles to the shore, with green coastal hills and a beach on the LEFT edge and open sea to the right. LEFT PANEL, a wide continental shelf: the seabed slopes gently for a long way before dropping off; a broad band of cool pale-teal water lies against the shore, filled with a long dense silver shoal of small sardines swimming toward the viewer, with a few common dolphins and two sharks following and gannets plunging from the sky; far offshore beyond the shelf edge the water is tinted warm coral-orange for a warm current. RIGHT PANEL, a narrow shelf under a steep rocky bluff: the seabed drops steeply close to shore; the cool pale-teal band is squeezed into a thin strip against the rocks with the sardine shoal packed tight in it, and the warm coral-orange water presses in close. Soft irregular watercolour edges fading into plain flat cream paper (#f4efe4). Absolutely no text, no letters, no numbers, no labels, no arrows, no frames, no border.",
+  "modifications": [
+   "trimmed top and bottom",
+   "resized to 2200 px wide"
+  ],
+  "labels": [
+   [
+    0,
+    0,
+    "Most of the coast",
+    "A wide shelf: a broad band of cool water between the beach and the warm Agulhas Current (orange)"
+   ],
+   [
+    0,
+    0,
+    "Waterfall Bluff, the gateway",
+    "The shelf narrows and the warm current comes close; the shoals squeeze through"
+   ]
+  ],
+  "note": "After Fréon et al. 2010. Schematic: the colours stand for cool and warm water, and nothing is to scale.",
+  "reference": {
+   "file": "Pacific sardine (Sardinops sagax) 01.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Pacific_sardine_(Sardinops_sagax)_01.jpg",
+   "licence": "CC BY 2.5"
+  },
+  "check": "Shows a cool inshore band, a warm current offshore, a wide and a narrow shelf, shoals with dolphins, sharks and gannets: matches the brief from Fréon et al. 2010. The animals are generic; species are not checked.",
+  "checked_by": "Claude, by eye against the brief and the species reference; the owner's review is pending"
+ },
+ "sketch-galapagos-hammerheads": {
+  "file": "img/graphics/sketch-galapagos-hammerheads.jpg",
+  "aspect": 2.431,
+  "style": "ink and wash diagram",
+  "tool": "Higgsfield",
+  "model": "nano_banana_3",
+  "job_id": "8764be23-cb2d-4f45-b750-dede920e1bf2",
+  "date": "2026-12-24",
+  "prompt": "A two-panel explanatory natural-history illustration, side by side with a clear empty gap of cream paper between the panels, in one consistent style: fine dark ink line drawing with a restrained two-colour wash of deep ocean blue-grey and soft pale teal, in the manner of a modern editorial magazine science plate. Both panels show the same steep underwater rock wall of a small volcanic island rising on the left side, in underwater cross-section. LEFT PANEL, day: sunlit pale-teal water with rays of light from the surface; a dense school of about forty scalloped hammerhead sharks (Sphyrna lewini, wide flat hammer-shaped heads, tall first dorsal fins) hanging close together beside the rock wall, all facing the same way into the current, with a few small reef fish near the rock. RIGHT PANEL, night: dark deep blue-grey open water with a pale crescent moon above the surface line and the island only a faint silhouette; just five hammerhead sharks, each alone and far apart, swimming away in different directions into the open sea. Soft irregular watercolour edges fading into plain flat cream paper (#f4efe4). Absolutely no text, no letters, no numbers, no labels, no arrows, no frames, no border.",
+  "modifications": [
+   "trimmed top and bottom",
+   "resized to 2200 px wide"
+  ],
+  "labels": [
+   [
+    0,
+    0,
+    "By day",
+    "A school holds beside the island's wall, in the current"
+   ],
+   [
+    0,
+    0,
+    "By night",
+    "The sharks spread into open water to hunt alone, and are back by morning"
+   ]
+  ],
+  "note": "After Hearn et al. 2010. Schematic, not to scale.",
+  "reference": {
+   "file": "Scalloped hammerhead (Duane Raver).png",
+   "url": "https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead_(Duane_Raver).png",
+   "licence": "Public domain"
+  },
+  "check": "A dense daytime school at a rock wall and scattered sharks at night: matches the brief from Hearn et al. 2010. Each shark has the hammer head and tall first dorsal fin; fin counts on the small figures are not checked.",
+  "checked_by": "Claude, by eye against the brief and the species reference; the owner's review is pending"
+ },
+ "sketch-southern-residents": {
+  "file": "img/graphics/sketch-southern-residents.jpg",
+  "aspect": 2.431,
+  "style": "ink and wash diagram",
+  "tool": "Higgsfield",
+  "model": "nano_banana_3",
+  "job_id": "9ef2484d-807d-4435-a2a7-47b63e2a058b",
+  "date": "2026-12-24",
+  "prompt": "A two-panel explanatory natural-history illustration, side by side with a clear empty gap of cream paper between the panels, in one consistent style: fine dark ink line drawing with a restrained two-colour wash of deep ocean blue-grey and soft pale teal, with small accents of warm coral-orange, in the manner of a modern editorial magazine science plate. LEFT PANEL, summer in sheltered inland waters: an underwater cross-section of a calm strait with forested rocky islands and conifer trees above the surface line; a family group of four killer whales (Orcinus orca, black with white eye patches and grey saddle patches, one adult male with a very tall straight dorsal fin, two females with shorter curved fins, one calf) swimming together and chasing a few large silvery Chinook salmon. RIGHT PANEL, winter on the open coast: an underwater cross-section of rough grey open ocean with a distant low coastline and a wide river mouth, rain clouds above; the same four killer whales travelling in a line through darker water, with a small scattered group of salmon ahead of them. Soft irregular watercolour edges fading into plain flat cream paper (#f4efe4). Absolutely no text, no letters, no numbers, no labels, no arrows, no frames, no border.",
+  "modifications": [
+   "trimmed top and bottom",
+   "resized to 2200 px wide"
+  ],
+  "labels": [
+   [
+    0,
+    0,
+    "Summer, inland",
+    "Haro Strait and the San Juan Islands: hunting Chinook salmon bound for the Fraser River"
+   ],
+   [
+    0,
+    0,
+    "Winter, the outer coast",
+    "K and L pods range south along the open coast, still after Chinook"
+   ]
+  ],
+  "note": "After Hanson et al. 2021. Schematic, not to scale.",
+  "reference": {
+   "file": "Orcinus orca NOAA 2.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Orcinus_orca_NOAA_2.jpg",
+   "licence": "Public domain"
+  },
+  "check": "Killer whales with eye and saddle patches hunting salmon inland in summer and on the open coast in winter: matches the brief from Hanson et al. 2021. No adult male's tall straight fin is clearly shown; the salmon are generic.",
+  "checked_by": "Claude, by eye against the brief and the species reference; the owner's review is pending"
+ },
+ "sketch-blue-whales": {
+  "file": "img/graphics/sketch-blue-whales.jpg",
+  "aspect": 2.431,
+  "style": "ink and wash diagram",
+  "tool": "Higgsfield",
+  "model": "nano_banana_3",
+  "job_id": "45ab321f-c352-42d3-af49-7020599e2a26",
+  "date": "2026-12-24",
+  "prompt": "A single wide explanatory natural-history illustration: an underwater cross-section of the open tropical ocean showing an upwelling dome, in fine dark ink line drawing with a restrained two-colour wash of deep ocean blue-grey and soft pale teal, with small accents of warm coral-orange, in the manner of a modern editorial magazine science plate. A thin layer of warm pale-teal surface water lies over cold deep blue-grey water; in the centre the boundary between them bulges upward into a broad smooth dome that almost reaches the surface. Where the dome nears the surface the water is filled with a dense cloud of tiny coral-orange krill. Two adult blue whales (Balaenoptera musculus: very long slender mottled blue-grey bodies, tiny dorsal fins set far back, broad flat heads) seen from the side, one lunging open-mouthed with expanded throat pleats into the krill, the other approaching. Calm sea surface and open sky above, no land. Soft irregular watercolour edges fading into plain flat cream paper (#f4efe4). Absolutely no text, no letters, no numbers, no labels, no arrows, no frames, no border.",
+  "modifications": [
+   "trimmed top and bottom",
+   "resized to 2200 px wide"
+  ],
+  "labels": [
+   [
+    0,
+    0,
+    "The Costa Rica Dome",
+    "Cold, rich water bulges up under a thin warm layer; krill gather where it nears the light"
+   ]
+  ],
+  "note": "Schematic: the dome is hundreds of kilometres across, and krill are drawn far larger than life.",
+  "reference": {
+   "file": "Balaenoptera musculus NOAA.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Balaenoptera_musculus_NOAA.jpg",
+   "licence": "Public domain"
+  },
+  "check": "Cold water doming up under a warm surface layer with krill at its top and blue whales feeding: matches the brief (Fiedler 2002, by way of the research note). The whales are slender and mottled with small dorsal fins set back.",
+  "checked_by": "Claude, by eye against the brief and the species reference; the owner's review is pending"
+ },
+ "diver": {
+  "file": "img/graphics/sil-diver.png",
+  "aspect": 3.237,
+  "length_m": 2.2,
+  "style": "flat silhouette",
+  "tool": "Higgsfield",
+  "model": "nano_banana_3",
+  "job_id": "b8c86404-5c6f-4791-9ee6-9757901b8205",
+  "date": "2026-12-24",
+  "prompt": "Elegant flat silhouette of a single scuba diver swimming horizontally in exact side profile, facing left, body stretched out level, legs extended behind with long fins, arms relaxed along the body, wearing a mask, a regulator, a buoyancy vest and one air tank on the back, whole figure in frame with clear margin. One solid dark slate colour (#2b3440) with only two or three subtle tonal shapes for the tank, the mask and the fins, crisp clean vector-like edges, like the scale silhouettes in a science magazine infographic. Realistic adult proportions. No bubbles. Plain flat cream background (#f4efe4). No text, no labels, no border, no shadow, no water.",
+  "modifications": [
+   "cream ground removed",
+   "cropped to the figure",
+   "resized to 900 px wide"
+  ],
+  "reference": {
+   "file": "none",
+   "url": "",
+   "licence": ""
+  },
+  "check": "A diver 1.8 m tall with fins is drawn as 2.2 m from mask to fin tip; the fin length is an assumption.",
+  "checked_by": "Claude; the owner's review is pending"
  }
 }

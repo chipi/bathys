@@ -1,6 +1,6 @@
 # UXS-001 — Atlas feature article
 
-> **Status** · Draft v0.2 · 2026-12-24  
+> **Status** · Draft v0.3 · 2026-12-24  
 > **Visual fidelity** · Verified against prototype (the mock-up, `web/mockup/migration.html`)  
 > **IA anchor** · IA §surfaces/atlas · IA §topbar-patterns/global-bar · IA §shared-tokens  
 > **Related PRD** · PRD-004  
@@ -18,6 +18,7 @@ for every subject.
 - The picture carries the page. Text explains what the picture cannot.
 - The globe stays dark; reading happens on paper. Anything that annotates a map sits on the paper, not on the imagery.
 - What is known and what is inferred look different. A solid line is a published place; a dotted line is inferred.
+- A magazine page, not a stack. The margin carries what places the story; the text starts at the top beside it.
 - One width per figure. A map, its legend, its calendar and its caption share the map's edges.
 - Every image, drawing and number says where it comes from.
 
@@ -63,43 +64,44 @@ in the mono family, upper case, letter-spaced 0.1em to 0.22em; map place names i
 ## Layout
 
 ```text
-┌────────────────────────────────────────────┐
-│ opening: full-bleed photo, dark gradient   │  up to 86vh
-│ [KICKER]  Title (italic display)           │
-│ dek, 40 characters wide        photo credit│
-├────────────────────────────────────────────┤
-│ paper                                      │
-│   byline (mono)                            │
-│ ══ at a glance: six facts ═══ [globe link] │  wide, 1160px
-│   body column, 680px, drop cap on first p  │
-│ ┌──────── map figure (wide) ─────────────┐ │
-│ │ map, route coloured by phase           │ │
-│ ├──────────┬─────────────────────────────┤ │
-│ │ locator  │ legend                      │ │
-│ │ ① note   │ the year on the move        │ │
-│ │ ② note   │ month line                  │ │
-│ └──────────┴─────────────────────────────┘ │
-│   body · sketch (wide) · to scale (wide)   │
-│   plate (centred, with its label)          │
-│   photo · annotated photo (wide)           │
-│   pull quote (wide, centred)               │
-│   the science · the data (two boxes)       │
-│   sources · more journeys                  │
-└────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────┐
+│ opening: full-bleed photo, dark gradient             │  up to 86vh
+│ [KICKER]  Title (italic display)                     │
+│ dek, 40 characters wide                  photo credit│
+├───────────────┬──────────────────────────────────────┤
+│ margin 340px  │ BATHYS ATLAS · SUBJECT   (one line)  │
+│ ───────────── │ ──────────────────────────────────── │
+│ plate + label │ First paragraph, raised initial      │
+│ six facts     │ text …                               │
+│ [globe link]  │ section label                        │
+│ small map     │ Section head                         │
+│ locator+legend│ text …                               │
+│ calendar      │ ┌── figure at column width ───────┐  │
+│ month line    │ └─────────────────────────────────┘  │
+│ ① ② notes    │ text, at least three paragraphs …    │
+│ to scale      │ pull quote · photo · diagram         │
+│ (paper below) │ text …                               │
+├───────────────┴──────────────────────────────────────┤
+│ the science · the data · sources · more journeys     │
+└──────────────────────────────────────────────────────┘
 ```
 
 | Region | Rule |
 |---|---|
-| Body column | 680px, centred. Wide figures are 1160px or the viewport less the gutters, centred on the same axis. |
-| Map | The route's bounding box with margin, aspect ratio from 0.8 to 16:9, at most 80vh tall. North is up. |
-| On the map | The route, direction marks, place dots, place names with their months, letter-spaced sea and land names, numbered yellow markers. No boxes, no legend, no locator. |
-| Under the map, desktop | Left column 200 to 270px: the locator globe (at most 170px), then the numbered notes. Right column: legend, calendar, the chosen month's line. |
-| Under the map, phone | The locator (92px) beside the legend; then the calendar, the month line and the notes, each full width. |
+| Page | Paper up to 1340px wide with equal gutters left and right. From 1000px up: a 340px margin column, a 48px gap, and the text column on the rest. Both columns start at the top of the paper under a 4px rule in `--hl`. |
+| Margin column, in order | The plate with its label; six facts in two columns; the link to the globe; the map with its key; the scale figure. Nothing else. |
+| Text column | One intro line in mono capitals, "Bathys Atlas · subject", never wrapping. Body in Source Serif 4 at 1.3rem. The first paragraph opens on a raised italic initial in `--hl`. |
+| Figures in the text column | Each takes the full column width: a diagram, a photo, an annotated photo, a chart, a pull quote. No two sit next to each other; at least three paragraphs separate them. |
+| Plate | One ink and wash illustration of the subject on the paper, with no ground of its own. Under it, centred: the common name in mono capitals, the scientific name in display italic, one line on what to look for, and a stamp saying it is generated and what it was checked against. |
+| Map | The route's bounding box with margin, between 0.8 and 1.25 wide to high, north up, at the margin's width. |
+| On the map | The route coloured by phase, direction marks, place dots and names, letter-spaced sea and land names, numbered yellow markers. No months, no boxes, no legend, no locator. |
+| Under the map | The locator (84px) beside the legend; then the calendar, the chosen month's line, the numbered notes and the caption, each at the margin's width. |
 | Locator | A pale two-tone globe (blue water, cream land) with a soft shadow, a red box on the mapped area and the word DETAIL. |
-| Calendar | Twelve month columns with hairlines. One row per phase: a coloured band over its months, its name inside in mono capitals, a pointed end when the phase is travel. A vertical marker on the chosen month. On the phone the bands carry no text; the legend names them. |
+| Calendar | Twelve month columns with hairlines. One row per phase: a coloured band over its months, a pointed end when the phase is travel, no text in the band (the legend names it). A vertical marker on the chosen month. |
+| To scale | The subject's flat silhouette (slate `#2b3440`) and a diver 1.8m tall on one ruler, with the length at the ruler's end. No other animals. |
+| Diagram | A generated ink and wash picture with no text in it; the page sets a mono label and one italic line above each scene, and a caption under it says what is not to scale. |
 | Annotated photo | Labels in mono capitals with one line of text, a thin white leader and a yellow dot on the subject. |
-| Plate | One ink and wash illustration of the subject, at most 900px wide, on the paper with no ground of its own, before the last section. Under it, centred: the common name in mono capitals, the scientific name in display italic, one line on what to look for, and a stamp saying it is generated and what it was checked against. |
-| To scale | House-style flat silhouettes (slate `#2b3440`) on one ruler with a diver, smallest at the top; this article's subject at full strength, the others at 42 percent. |
+| Below 1000px | One column: the margin's items in their order, then the text. |
 
 ## Component states
 
@@ -108,7 +110,7 @@ Static appearance per state. No timing and no transitions.
 | State | Appearance |
 |-------|------------|
 | Default | As in Layout. The calendar marks the current month when the subject has a record for it, otherwise the first month that has one. |
-| Hover | Links underline. A silhouette in the scale figure comes to full strength. Photos show a zoom-in cursor. |
+| Hover | Links underline. Photos show a zoom-in cursor. |
 | Active | The chosen month is underlined in the month row; its band is at full strength with an ink outline; places with no record that month are greyed on the map. |
 | Focus | A 2px outline in the ink colour on paper, in white on the opening photo. |
 | Disabled | A month with no published record is chosen like any other; its line reads "No published record for this month." Nothing is hidden. |
@@ -131,12 +133,15 @@ Static appearance per state. No timing and no transitions.
 - [ ] Nothing but the route, its marks and names sits on the map imagery.
 - [ ] Inferred legs are dotted, and the legend says so.
 - [ ] Every photo carries author, licence and a link to its source; every drawing says it is drawn for Bathys and from which study.
-- [ ] The byline says the text is drafted with AI from cited sources and reviewed (ADR-002).
+- [ ] The sources block says the text is drafted with AI from the cited sources (ADR-002).
+- [ ] No two figures in the text column are adjacent.
 - [ ] The page has no horizontal scroll at 390px and no console errors.
 - [ ] Each of the eight states above matches the mock-up.
 
 ## Changelog
 
+- v0.3 · 2026-12-24 · The owner's review: a margin column (plate, facts, small map, scale) beside the text; one intro
+  line; the scale figure shows the subject and a diver only; diagrams are generated in the house style.
 - v0.2 · 2026-12-24 · The plate figure added; the scale figure uses house silhouettes.
 - v0.1 · 2026-12-24 · Written from the mock-up after the owner's review of the map, calendar, locator, callouts and
   the composition under the map. The scale silhouettes are house graphics; the plates do not exist yet.

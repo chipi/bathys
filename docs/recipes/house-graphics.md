@@ -13,10 +13,14 @@ made today. An illustration of an animal is a claim about that animal, so each o
 | Flat silhouette | Small figures that show size: the "to scale" row | Chosen (owner, 2026-12-24) |
 | Ink and wash | Large explanatory plates | Chosen (owner, 2026-12-24) |
 | Gouache | Not used | Set aside (owner, 2026-12-24): its colour changes with each animal, so plates do not read as a set |
+| Ink and wash diagram | A scene that explains a mechanism, one or two panels, labels set by the page | First one made (owner asked, 2026-12-24) |
 | Engraving | Not used | Set aside (owner, 2026-12-24) |
 
 All styles share one ground: flat cream paper `#f4efe4`, no text, no labels, no border, no shadow, no water. Labels
 and scale are added by the page, never by the model.
+
+The owner's own photographs come first. A house graphic is made where the owner has no photo of the subject, and
+for things a camera cannot show.
 
 ## Steps
 

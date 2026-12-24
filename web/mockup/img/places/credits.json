@@ -80,5 +80,26 @@
   "author_or_credit": "Barry Peters`",
   "licence": "CC BY 2.0",
   "source_page_url": "https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead_cocos.jpg"
+ },
+ "turtle": {
+  "file": "turtle.jpg",
+  "title": "LeatherbackTurtle",
+  "author_or_credit": "NOAA",
+  "licence": "Public domain",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:LeatherbackTurtle.jpg"
+ },
+ "turtle-2": {
+  "file": "turtle-2.jpg",
+  "title": "Leatherback Sea Turtle (Dermochelys coriacea) (10628948135)",
+  "author_or_credit": "Bernard DUPONT from FRANCE",
+  "licence": "CC BY-SA 2.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Leatherback_Sea_Turtle_(Dermochelys_coriacea)_(10628948135).jpg"
+ },
+ "turtle-3": {
+  "file": "turtle-3.jpg",
+  "title": "Brown Sea Nettle (14334986438)",
+  "author_or_credit": "NOAA's National Ocean Service",
+  "licence": "CC BY 2.0",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Brown_Sea_Nettle_(14334986438).jpg"
  }
 }

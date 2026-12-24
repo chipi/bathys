@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T14:02:15+00:00",
+ "generated_at": "2026-12-24T14:56:38+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -580,6 +580,70 @@
    "title": "Scalloped hammerhead cocos",
    "author": "Barry Peters`",
    "source_url": "https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead_cocos.jpg",
+   "licence": "CC BY 2.0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 or 1600 px wide"
+   ],
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "id": "place-turtle",
+   "path": "img/places/turtle.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "LeatherbackTurtle",
+   "author": "NOAA",
+   "source_url": "https://commons.wikimedia.org/wiki/File:LeatherbackTurtle.jpg",
+   "licence": "Public domain",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 or 1600 px wide"
+   ],
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    },
+    {
+     "page": "atlas.html",
+     "title": "Atlas"
+    }
+   ]
+  },
+  {
+   "id": "place-turtle-2",
+   "path": "img/places/turtle-2.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "Leatherback Sea Turtle (Dermochelys coriacea) (10628948135)",
+   "author": "Bernard DUPONT from FRANCE",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Leatherback_Sea_Turtle_(Dermochelys_coriacea)_(10628948135).jpg",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "",
+   "modifications": [
+    "downloaded at 1280 or 1600 px wide"
+   ],
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "id": "place-turtle-3",
+   "path": "img/places/turtle-3.jpg",
+   "source": "commons",
+   "source_type": "commons",
+   "title": "Brown Sea Nettle (14334986438)",
+   "author": "NOAA's National Ocean Service",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Brown_Sea_Nettle_(14334986438).jpg",
    "licence": "CC BY 2.0",
    "licence_url": "",
    "modifications": [

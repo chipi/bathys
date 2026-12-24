@@ -231,3 +231,79 @@
 .ft-plate i { font: italic 1.3rem "Bodoni Moda", Georgia, serif; }
 .ft-plate .pl-look { max-width: 46ch; }
 .ft-plate .stamp a { color: inherit; }
+
+/* Owner's review (2026-12-24): the map opens the article and places the story; the text column is wider and larger,
+   closer to the figures' width. */
+.ft-body { max-width: 860px; font-size: 1.3rem; line-height: 1.68; gap: 26px; }
+.ft-byline + p::first-letter { float: none; font: inherit; padding: 0; color: inherit; }
+.ft-mapfig + p::first-letter { float: left; font: italic 500 5.4rem/0.8 "Bodoni Moda", Georgia, serif; padding: 8px 12px 0 0; color: var(--hl); }
+.ft-body h2 { font-size: 2.3rem; margin-top: 22px; }
+.ft-fig figcaption { font-size: 1rem; }
+@media (max-width: 699px) { .ft-body { font-size: 1.12rem; } .ft-body h2 { font-size: 1.8rem; } }
+
+/* Experiment (owner, 2026-12-24): a magazine margin. On desktop the facts, a small map with its key, and the plate hang
+   in a left margin; the text starts at the top of the right column. Below 1000px everything is one column. */
+.ft-body { display: block; max-width: 1160px; }
+.ft-body > * { margin: 0 0 26px; }
+.ft-where { font: 700 0.78rem var(--mono-font); letter-spacing: 0.18em; text-transform: uppercase; color: var(--hl); border-top: 4px solid var(--hl); padding-top: 12px; }
+.ft-body .ft-wide { width: 100%; margin-inline: 0; }
+.ft-glance { display: block; border: 0; padding: 0; }
+.ft-glance dl { grid-template-columns: 1fr 1fr; gap: 12px 16px; margin-bottom: 14px; }
+.ft-glance .ft-btn { display: block; }
+.ft-margin .ft-under { grid-template-columns: 84px minmax(0, 1fr); grid-template-areas: "loc legend" "sbar sbar" "mtext mtext" "notes notes"; gap: 12px 14px; align-items: center; margin-top: 12px; }
+.ft-margin .ft-side, .ft-margin .ft-key { display: contents; }
+.ft-margin .ft-loc { grid-area: loc; width: 84px; }
+.ft-margin .ft-legend { grid-area: legend; font-size: 0.7rem; gap: 4px 12px; }
+.ft-margin .ft-sbar { grid-area: sbar; padding: 10px 10px 12px; }
+.ft-margin .ft-mtext { grid-area: mtext; font-size: 0.95rem; }
+.ft-margin .ft-notes-map { grid-area: notes; grid-template-columns: minmax(0, 1fr); font-size: 0.85rem; }
+.ft-margin .sb-row .sb-band { font-size: 0; padding: 0; height: 14px; }
+.ft-margin .sb-row { min-height: 14px; }
+.ft-margin .ft-months button { font-size: 0.56rem; letter-spacing: 0; }
+.ft-margin figcaption { font-size: 0.85rem; }
+.ft-margin.ft-plate img { width: 100%; }
+.ft-margin.ft-plate i { font-size: 1.1rem; }
+.ft-margin.ft-plate .pl-look { font: 0.9rem/1.4 "Figtree", system-ui, sans-serif; }
+@media (min-width: 1000px) {
+  .ft-body { padding-left: 440px; }
+  .ft-byline, .ft-where, .ft-aside, .ft-body > .ft-more { margin-left: -440px; }
+  .ft-margin { float: left; clear: left; width: 390px; margin-left: -440px; }
+  .ft-aside { clear: both; }
+}
+.ft-notes, .ft-more { clear: both; }
+.ft-body > p { margin: 0 0 26px; }
+/* A raised initial, not a dropped one: a floated letter cannot sit beside the margin column's floats. */
+.ft-mapfig + p::first-letter { float: none; font: italic 500 4.4rem/0.7 "Bodoni Moda", Georgia, serif; padding: 0 6px 0 0; color: var(--hl); }
+
+/* Owner's review of the margin layout (2026-12-24): a wider page with equal gutters, a narrower margin column that
+   starts at the top of the paper, one intro line, and a scale figure of the subject and a diver only. */
+.ft-paper { padding-top: clamp(24px, 3.5vw, 44px); }
+.ft-body { max-width: 1340px; }
+.ft-byline { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-bottom: 0; border-top: 4px solid var(--hl); padding: 12px 0 0; color: var(--hl); letter-spacing: 0.18em; font-size: 0.78rem; margin-left: 0; }
+.ft-first::first-letter { font: italic 500 4.4rem/0.7 "Bodoni Moda", Georgia, serif; padding: 0 6px 0 0; color: var(--hl); }
+.ft-mapfig + p::first-letter { font: inherit; padding: 0; color: inherit; }
+.ft-glance { border-top: 4px solid var(--hl); padding-top: 14px; }
+.ft-scale svg { overflow: visible; }
+.ft-scale .sc-l { font-size: 12px; }
+@media (min-width: 1000px) {
+  .ft-body { padding-left: 388px; }
+  .ft-margin { width: 340px; margin-left: -388px; }
+  .ft-byline { margin-left: 0; }
+  .ft-aside, .ft-body > .ft-more { margin-left: -388px; }
+}
+.ft-body p.ft-first::first-letter { float: none; font: italic 500 4.4rem/0.7 "Bodoni Moda", Georgia, serif; padding: 0 6px 0 0; color: var(--hl); }
+
+/* A generated diagram: the picture on the paper, its labels set by the page */
+.gs { position: relative; }
+.gs img { width: 100%; height: auto; display: block; cursor: default; mix-blend-mode: multiply; }
+.gs-l { position: absolute; max-width: 40%; font: 0.95rem/1.35 "Source Serif 4", Georgia, serif; font-style: italic; color: var(--ink-p); }
+.gs-l b { display: block; font: 700 0.68rem var(--mono-font); letter-spacing: 0.18em; text-transform: uppercase; font-style: normal; color: var(--hl); margin-bottom: 2px; }
+@media (max-width: 699px) { .gs-l { position: static; max-width: none; margin-top: 8px; } }
+.gs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; }
+.gs img { grid-column: 1 / -1; grid-row: 2; }
+.gs-l { position: static; max-width: none; grid-row: 1; }
+@media (max-width: 699px) { .gs { grid-template-columns: 1fr; } .gs-l, .gs img { grid-row: auto; } }
+
+/* The plate opens the margin column; the facts follow under their own rule. */
+.ft-margin.ft-plate { border-top: 4px solid var(--hl); padding-top: 16px; margin-bottom: 18px; }
+.ft-plate + .ft-glance { border-top: 1px solid var(--rule-p); }

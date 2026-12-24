@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T14:02:15+00:00",
+ "generated_at": "2026-12-24T14:56:38+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -190,6 +190,23 @@
    "status": 200
   },
   {
+   "url": "https://www.fisheries.noaa.gov/feature-story/pacific-leatherback-turtles-west-coast-disappearing-new-survey-shows",
+   "label": "NOAA Fisheries: leatherbacks off the West Coast are disappearing",
+   "host": "www.fisheries.noaa.gov",
+   "source": "noaa",
+   "kind": "agency",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
    "url": "https://www.fisheries.noaa.gov/species/blue-whale",
    "label": "NOAA Fisheries: blue whale",
    "host": "www.fisheries.noaa.gov",
@@ -224,6 +241,23 @@
    "status": 200
   },
   {
+   "url": "https://www.fisheries.noaa.gov/species/leatherback-turtle",
+   "label": "NOAA Fisheries: leatherback turtle",
+   "host": "www.fisheries.noaa.gov",
+   "source": "noaa",
+   "kind": "agency",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
    "url": "https://www.fisheries.noaa.gov/west-coast/endangered-species-conservation/southern-resident-killer-whale-orcinus-orca",
    "label": "NOAA Fisheries: Southern Resident killer whale",
    "host": "www.fisheries.noaa.gov",
@@ -243,6 +277,23 @@
   {
    "url": "https://www.fisheries.noaa.gov/west-coast/science-data/gray-whale-population-abundance",
    "label": "NOAA: gray whale population abundance",
+   "host": "www.fisheries.noaa.gov",
+   "source": "noaa",
+   "kind": "agency",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.fisheries.noaa.gov/west-coast/science-data/leatherback-turtle-research",
+   "label": "NOAA Fisheries: leatherback research",
    "host": "www.fisheries.noaa.gov",
    "source": "noaa",
    "kind": "agency",
@@ -409,6 +460,40 @@
    ],
    "last_checked": "2026-12-24",
    "status": 200
+  },
+  {
+   "url": "https://doi.org/10.1890/ES11-00053.1",
+   "label": "Benson et al. 2011, Ecosphere (CC BY)",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 403
+  },
+  {
+   "url": "https://doi.org/10.1890/ES12-00348.1",
+   "label": "Tapilatu et al. 2013, Ecosphere",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 403
   },
   {
    "url": "https://doi.org/10.2989/1814232X.2010.519451",
@@ -703,6 +788,23 @@
    "url": "https://www.sanbi.org/animal-of-the-week/south-african-sardine/",
    "label": "SANBI: South African sardine",
    "host": "www.sanbi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": "2026-12-24",
+   "status": 200
+  },
+  {
+   "url": "https://www.seaturtlestatus.org/articles/2008/1/29/pacific-leatherback-sets-long-distance-record",
+   "label": "State of the World's Sea Turtles: long-distance record",
+   "host": "www.seaturtlestatus.org",
    "source": "other",
    "kind": "unclassified",
    "tier": "core",

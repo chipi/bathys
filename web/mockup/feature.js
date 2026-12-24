@@ -29,12 +29,12 @@
     const xy = [...used].filter((i) => pos[i]).map((i) => pos[i]);
     let x0 = Math.min(...xy.map((p) => p[0])), x1 = Math.max(...xy.map((p) => p[0])), y0 = Math.min(...xy.map((p) => p[1])), y1 = Math.max(...xy.map((p) => p[1]));
     let w = Math.max((x1 - x0) * 1.6, 44), h = Math.max((y1 - y0) * 1.35, 24);
-    const ar = Math.min(16 / 9, Math.max(0.8, w / h));   // tall routes get a taller frame
+    const ar = Math.min(1.25, Math.max(0.8, w / h));   // the map sits in the margin: near square   // tall routes get a taller frame
     if (w / h > ar) h = w / ar; else w = h * ar;
     if (w > 100) { h = h * 100 / w; w = 100; }
     if (h > 100) { w = w * 100 / h; h = 100; }
     const vx = Math.min(Math.max((x0 + x1) / 2 - w / 2, 0), 100 - w), vy = Math.min(Math.max((y0 + y1) / 2 - h / 2, 0), 100 - h);
-    const fs = w * 0.019, r = w * 0.0075, F = (p) => [((p[0] - vx) / w * 100).toFixed(2), ((p[1] - vy) / h * 100).toFixed(2)];
+    const fs = w * 0.036, r = w * 0.012, F = (p) => [((p[0] - vx) / w * 100).toFixed(2), ((p[1] - vy) / h * 100).toFixed(2)];
     let s = `<svg viewBox="${vx} ${vy} ${w} ${h}" role="img" aria-label="Map: the route of ${esc(P.name)}, coloured by season"><image href="${R.img}" x="0" y="0" width="100" height="100" preserveAspectRatio="none"/>`;
     for (const [x, y, t, k] of P.mapLabels || []) s += `<text class="ml ml-${k}" x="${x}" y="${y}" style="font-size:${fs * (k === "sea" ? 1.15 : 0.95)}px;letter-spacing:${fs * 0.55}px" text-anchor="middle">${esc(t)}</text>`;
     for (const [a, b, d] of P.segs) {
@@ -48,11 +48,11 @@
     [...used].forEach((i) => {
       const p = pos[i]; if (!p) return;
       s += `<circle class="pt" data-i="${i}" cx="${p[0]}" cy="${p[1]}" r="${r}" vector-effect="non-scaling-stroke"/>`;
-      if (placed.some((q) => Math.abs(q[1] - p[1]) < fs * 2.4 && Math.abs(q[0] - p[0]) < w * 0.3)) return;
+      if (placed.some((q) => Math.abs(q[1] - p[1]) < fs * 1.25 && Math.abs(q[0] - p[0]) < w * 0.45)) return;
       placed.push(p);
       const left = p[0] > vx + w * 0.62, mo = (P.pts[i] || []).map((m) => M[m - 1]), when = mo.length > 2 ? `${mo[0]}–${mo[mo.length - 1]}` : mo.join(", ");
       s += `<text class="pl" x="${p[0] + (left ? -r * 2.2 : r * 2.2)}" y="${p[1] - fs * 0.1}" style="font-size:${fs}px;stroke-width:${fs * 0.22}px" text-anchor="${left ? "end" : "start"}">${esc(P.labels[i])}</text>`;
-      if (when) s += `<text class="pm" x="${p[0] + (left ? -r * 2.2 : r * 2.2)}" y="${p[1] + fs * 0.95}" style="font-size:${fs * 0.72}px;stroke-width:${fs * 0.18}px" text-anchor="${left ? "end" : "start"}">${esc(when)}</text>`;
+      if (when && false) s += `<text class="pm" x="${p[0] + (left ? -r * 2.2 : r * 2.2)}" y="${p[1] + fs * 0.95}" style="font-size:${fs * 0.72}px;stroke-width:${fs * 0.18}px" text-anchor="${left ? "end" : "start"}">${esc(when)}</text>`;
     });
     const co = (P.callouts || []).filter(([i]) => pos[i]);
     co.forEach(([i, , , dx, dy], k) => {
@@ -74,7 +74,7 @@
     const runs = (ms) => { const o = [], set = new Set(ms); for (let m = 1; m <= 12; m++) if (set.has(m) && !set.has(m - 1)) { let e = m; while (set.has(e + 1)) e++; o.push([m, e]); } return o; };
     const bar = (P.phases || []).map(([n, c, ms]) => { const travel = /north|south|run|return|crossing/i.test(n);
       return `<div class="sb-row">${runs(ms).map(([a, b], k) => `<span class="sb-band${travel ? " go" : ""}" style="--c:${c};grid-column:${a} / ${b + 1}">${k === 0 ? esc(n) : ""}</span>`).join("")}</div>`; }).join("");
-    return `<figure class="ft-fig ft-wide ft-mapfig"><div class="ft-mapcol" style="width:min(100%, calc(80vh * ${(w / h).toFixed(3)}))"><div class="ft-map" style="aspect-ratio:${(w / h).toFixed(3)}">${s}</div>
+    return `<figure class="ft-fig ft-margin ft-mapfig"><div class="ft-mapcol"><div class="ft-map" style="aspect-ratio:${(w / h).toFixed(3)}">${s}</div>
       <div class="ft-under"><div class="ft-side">${loc}<ol class="ft-notes-map">${co.map(([, t, x], k) => `<li><span class="nm-n">${k + 1}</span><b>${esc(t)}</b>${esc(x)}</li>`).join("")}</ol></div><div class="ft-key"><div class="ft-legend">${legend}<span><i class="d"></i>inferred, or detected at both ends</span></div>
         <div class="ft-sbar" aria-label="Where they are, month by month"><p class="ft-label">The year on the move</p><div class="ft-months" role="group" aria-label="Month">${M.map((m, k) => `<button type="button" data-m="${k + 1}" aria-pressed="false">${m}</button>`).join("")}</div><div class="sb-rows">${bar}<i class="sb-now" aria-hidden="true"></i></div></div>
         <p class="ft-mtext" aria-live="polite"></p>
@@ -91,36 +91,31 @@
     const side = Object.keys(HV.pos).sort((a, b) => score(b) - score(a))[0];
     const q = P.pts.map((_, i) => HV.pos[side][k(i)]).filter(Boolean);
     const bx0 = Math.min(...q.map((p) => p[0])) - 3, bx1 = Math.max(...q.map((p) => p[0])) + 3, by0 = Math.min(...q.map((p) => p[1])) - 3, by1 = Math.max(...q.map((p) => p[1])) + 3;
-    const lx = bx1 + 3 > 82 ? bx0 - 3 : bx1 + 3, la = bx1 + 3 > 82 ? "end" : "start";
+    let lx = bx1 + 3 > 82 ? bx0 - 3 : bx1 + 3, la = bx1 + 3 > 82 ? "end" : "start", ly = by0 + 4;
+    if (la === "end" && lx < 16) { lx = bx0; la = "start"; ly = by1 + 6; }   // a route as wide as the globe: the label goes under the box
     return `<div class="ft-loc" aria-hidden="true"><svg viewBox="-6 -2 112 112"><defs><clipPath id="lc"><circle cx="50" cy="50" r="44.4"/></clipPath><filter id="pale" color-interpolation-filters="sRGB"><feColorMatrix type="luminanceToAlpha" result="l"/><feColorMatrix in="SourceGraphic" type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0"/>
         <feComponentTransfer><feFuncR type="discrete" tableValues="0.80 0.80 0.91 0.91 0.93 0.95"/><feFuncG type="discrete" tableValues="0.87 0.87 0.86 0.86 0.89 0.93"/><feFuncB type="discrete" tableValues="0.92 0.92 0.74 0.74 0.78 0.90"/></feComponentTransfer></filter>
       <radialGradient id="lg" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0.18"/></radialGradient></defs>
       <ellipse cx="50" cy="103" rx="30" ry="3.5" class="loc-sh"/><image href="${HV.views[side].img}" x="0" y="0" width="100" height="100" clip-path="url(#lc)" filter="url(#pale)" class="loc-img"/><circle cx="50" cy="50" r="44.4" fill="url(#lg)"/><circle cx="50" cy="50" r="44.4" class="loc-rim"/>
-      <rect x="${bx0}" y="${by0}" width="${bx1 - bx0}" height="${by1 - by0}" class="loc-box"/><text x="${lx}" y="${by0 + 4}" text-anchor="${la}" class="loc-lab">DETAIL</text></svg></div>`;
+      <rect x="${bx0}" y="${by0}" width="${bx1 - bx0}" height="${by1 - by0}" class="loc-box"/><text x="${lx}" y="${ly}" text-anchor="${la}" class="loc-lab">DETAIL</text></svg></div>`;
   }
 
   // To scale: the six animals and a diver on one ruler, as house-style silhouettes (data/graphics.json holds how each
   // was made and checked). This article's animal is at full strength; the others are paler and link to their articles.
-  const SIZES = { "sardine-run": "sardine", "blue-whales": "blue", "gray-whales": "gray", "southern-residents": "orca", "galapagos-hammerheads": "hammer", "humpbacks-polynesia": "humpback" };
+  const SIZES = { "sardine-run": "sardine", "blue-whales": "blue", "gray-whales": "gray", "southern-residents": "orca", "galapagos-hammerheads": "hammer", "humpbacks-polynesia": "humpback", "pacific-leatherbacks": "turtle" };
   function scale() {
-    if (!GR) return "";
-    const rows = ids.map((k) => [k, window.PLACES[k].size, GR[SIZES[k]]]).filter(([, z, g]) => z && g).sort((a, b) => a[1][0] - b[1][0]);
-    const max = Math.max(...rows.map(([, z]) => z[0])), W = 980, L = 250, px = (W - L - 20) / max, gap = 18;
-    let y = 24, out = "";
-    for (const [k, [len, v, name], g] of rows) {
-      const wpx = len * px, hgt = Math.max(wpx / g.aspect, 16), me = k === id;
-      out += `<a href="migration.html?id=${k}"${me ? ' aria-current="page"' : ""}><text class="sc-n${me ? " me" : ""}" x="0" y="${y + hgt / 2 + 5}">${esc(name)}</text><text class="sc-l" x="${L - 14}" y="${y + hgt / 2 + 4}" text-anchor="end">${len < 1 ? `${Math.round(len * 100)} cm` : `${len} m`}${v ? " *" : ""}</text>
-        <image class="sc-i${me ? " me" : ""}" href="${g.file}" x="${L}" y="${y + hgt / 2 - wpx / g.aspect / 2}" width="${wpx}" height="${wpx / g.aspect}"/></a>`;
-      y += hgt + gap;
-    }
-    const dh = 1.8 * px;
-    out += `<g transform="translate(${L + dh * 0.14} ${y + dh})"><circle cx="0" cy="${-dh * 0.92}" r="${dh * 0.08}" class="sc-d"/><path class="sc-d" d="M${-dh * 0.1} ${-dh * 0.82} L${dh * 0.1} ${-dh * 0.82} L${dh * 0.13} ${-dh * 0.4} L${dh * 0.07} ${-dh * 0.4} L${dh * 0.07} 0 L${dh * 0.01} 0 L0 ${-dh * 0.35} L${-dh * 0.01} 0 L${-dh * 0.07} 0 L${-dh * 0.07} ${-dh * 0.4} L${-dh * 0.13} ${-dh * 0.4} Z"/></g>
-      <text class="sc-n" x="0" y="${y + dh - 4}">A diver</text><text class="sc-l" x="${L - 14}" y="${y + dh - 4}" text-anchor="end">1.8 m</text>`;
-    y += dh + 26;
-    const ticks = [0, 5, 10, 15, 20, 25, 30].filter((t) => t <= max);
-    out += `<path class="sc-r" d="M${L} ${y} L${L + max * px} ${y}"/>${ticks.map((t) => `<path class="sc-r" d="M${L + t * px} ${y} L${L + t * px} ${y + 6}"/><text class="sc-l" x="${L + t * px}" y="${y + 20}" text-anchor="middle">${t} m</text>`).join("")}`;
-    return `<figure class="ft-fig ft-wide ft-scale"><p class="ft-label">To scale</p><svg class="sk" viewBox="0 0 ${W} ${y + 30}" role="img" aria-label="The six animals of the journeys and a diver drawn to one scale, from a 20 cm sardine to a 33.5 m blue whale">${out}</svg>
-      <figcaption>Largest adults, by length. Blue whale: NOAA; scalloped hammerhead: adults in Nalesso et al. 2019. * As commonly published, to verify.<span class="stamp">Illustrations generated for Bathys (Higgsfield), each checked against a reference drawing or photograph · <a href="colophon.html">how they were made</a></span></figcaption></figure>`;
+    const g = GR && GR[SIZES[id]], dv = GR && GR.diver, z = P.size; if (!g || !dv || !z) return "";
+    const [len, v, name] = z, W = 400, dl = dv.length_m;
+    // One scale for both: the animal along a ruler, the diver under its head.
+    const px = (W - 8) / Math.max(len, dl), aw = len * px, ah = aw / g.aspect, dw = dl * px, dh = dw / dv.aspect;
+    const step = len > 20 ? 10 : len > 8 ? 5 : len > 2 ? 1 : len > 0.5 ? 0.5 : 0.1, ticks = []; for (let t = 0; t <= len + 1e-9; t += step) ticks.push(+t.toFixed(2));
+    const fmt = (m) => m < 1 ? `${Math.round(m * 100)} cm` : `${m} m`, ry = ah + 10, dy = ry + 34;
+    return `<figure class="ft-fig ft-margin ft-scale"><p class="ft-label">To scale</p><svg class="sk" viewBox="0 0 ${W} ${dy + dh + 26}" role="img" aria-label="${esc(name)}, ${fmt(len)} long, and a diver 1.8 m tall, at one scale">
+        <image href="${g.file}" x="0" y="0" width="${aw}" height="${ah}"/>
+        <path class="sc-r" d="M0 ${ry} L${aw} ${ry}"/>${ticks.map((t) => `<path class="sc-r" d="M${t * px} ${ry} L${t * px} ${ry + 5}"/>`).join("")}
+        <text class="sc-l" x="0" y="${ry + 20}">0</text><text class="sc-l" x="${Math.max(aw, 60)}" y="${ry + 20}" text-anchor="end">${fmt(len)}${v ? " *" : ""}</text>
+        <image href="${dv.file}" x="0" y="${dy}" width="${dw}" height="${dh}"/><text class="sc-l" x="0" y="${dy + dh + 18}">A diver, 1.8 m tall</text></svg>
+      <figcaption>${esc(name)}, ${fmt(len)}.${v ? " * As commonly published, to verify." : ""}<span class="stamp">Illustrations generated for Bathys (Higgsfield) · <a href="colophon.html">how they were made</a></span></figcaption></figure>`;
   }
 
   // A photo with labels and leader lines laid over it, in the photo's own coordinates (percent of width and height).
@@ -207,6 +202,21 @@
         <text x="420" y="372">spread out, then back by morning</text>
         <text class="lab" x="790" y="396" text-anchor="end">Bathys sketch after Hearn et al. 2010 · not to scale</text></svg>`;
     },
+    "pacific-leatherbacks": () => {
+      const nettle = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-9 0 A9 8 0 0 1 9 0 Z" fill="#d0883d"/><path class="ink thin" d="M-6 0 q-3 8 0 16 M0 0 q3 9 0 18 M6 0 q-3 8 0 16"/></g>`;
+      return `<svg class="sk" viewBox="0 0 800 400" role="img" aria-label="Sketch: a plan of the central California coast in summer. Cold water rises along the shore, sea nettles gather in the sheltered water behind a headland, and a leatherback feeds there over the shelf, inside the 200 metre depth line.">
+        <path d="M640 30 L800 30 L800 360 L620 360 C640 300 650 260 640 220 C630 190 540 180 535 155 C545 135 610 140 625 110 C640 80 630 55 640 30 Z" fill="#c9b78f"/>
+        <path class="ink thin" stroke-dasharray="5 6" d="M400 30 C420 120 360 220 390 360"/>
+        <ellipse cx="560" cy="245" rx="75" ry="65" fill="var(--sk-warm)" opacity="0.22"/>
+        ${[[525, 215], [575, 225], [550, 260], [600, 250], [520, 270], [585, 285]].map(([x, y]) => nettle(x, y)).join("")}
+        <g transform="translate(465 250)"><ellipse rx="30" ry="18" fill="#3d4954"/><circle cx="36" r="8" fill="#3d4954"/><path d="M8 -14 L20 -46 L22 -12 Z M8 14 L20 46 L22 12 Z M-22 -10 L-38 -22 L-30 -4 Z M-22 10 L-38 22 L-30 4 Z" fill="#3d4954"/></g>
+        ${[90, 190, 290].map((y) => `<path class="ink" style="stroke:var(--sk-cool)" d="M250 ${y + 20} C300 ${y} 340 ${y} 372 ${y - 8} m-12 -2 l12 2 l-6 10"/>`).join("")}
+        <text x="40" y="70">cold, rich water rises</text><text x="40" y="90">in spring and early summer</text>
+        <text x="405" y="50">200 m depth line</text>
+        <text x="650" y="175">headland</text>
+        <text x="420" y="345">sea nettles collect in the lee</text>
+        <text class="lab" x="790" y="392" text-anchor="end">Bathys sketch after Benson et al. 2011 · schematic</text></svg>`;
+    },
     "humpbacks-polynesia": () => `<svg class="sk" viewBox="0 0 800 400" role="img" aria-label="Sketch: in the Antarctic summer the whales feed on krill at the ice edge; in the southern winter they give birth and nurse in the warm, calm lagoons of French Polynesia, where there is almost nothing for them to eat.">
         <text class="lab" x="10" y="22">Antarctica · Jan–Mar · the feast</text><text class="lab" x="430" y="22">French Polynesia · Jul–Nov · the fast</text>
         <rect x="10" y="40" width="360" height="290" fill="#d9e8f1"/><path d="M10 40 L150 40 L130 70 L90 64 L60 84 L10 78 Z" fill="#fff" stroke="var(--sk-ink)" stroke-width="1.2"/>
@@ -233,22 +243,28 @@
 
   const season = () => "";   // the season bar now sits under the map
 
-  const blocks = A.body.map(([t, a, b, c]) => {
+  let seenP = false;
+  const render = (([t, a, b, c]) => {
     if (t === "scale") return scale();
-    if (t === "plate") { const g = GR && GR["plate-" + SIZES[id]]; if (!g) return "";
-      return `<figure class="ft-fig ft-wide ft-plate"><img src="${g.file}" alt="Illustration of a ${esc(g.name.toLowerCase())} seen from the side" loading="lazy" style="aspect-ratio:${g.aspect}">
+    if (t === "plate") return "";   // the plate opens the margin
+    if (t === "plate!") { const g = GR && GR["plate-" + SIZES[id]]; if (!g) return "";
+      return `<figure class="ft-fig ft-margin ft-plate"><img src="${g.file}" alt="Illustration of a ${esc(g.name.toLowerCase())} seen from the side" loading="lazy" style="aspect-ratio:${g.aspect}">
         <figcaption><span class="pl-name">${esc(g.name)}</span><i>${esc(g.sci)}</i><span class="pl-look">${esc(g.look)}</span><span class="stamp">Illustration generated for Bathys (Higgsfield), checked against ${esc(g.reference.file.replace(/\.[a-z]+$/i, ""))} · <a href="colophon.html">how it was made</a></span></figcaption></figure>`; }
     if (t === "afig") return afig(a, b, c);
-    if (t === "p") return `<p>${esc(a)}</p>`;
+    if (t === "p") { const first = !seenP; seenP = true; return `<p${first ? ' class="ft-first"' : ""}>${esc(a)}</p>`; }
     if (t === "h") return `<h2><span class="ft-label">${esc(P.name)}</span>${esc(a)}</h2>`;
     if (t === "quote") return `<blockquote class="ft-quote ft-wide"><p>“${esc(a)}”</p><cite>${esc(b)}</cite></blockquote>`;
     if (t === "fig") return `<figure class="ft-fig"><img src="img/places/${esc(a)}.jpg" alt="${esc(b)}" loading="lazy" data-ph="${esc(a)}"><figcaption>${esc(b)}<span class="stamp">${credit(a)}</span></figcaption></figure>`;
-    if (t === "map") return map();
+    if (t === "map") return "";   // the map opens the article, above the text
+    if (t === "sketch" && GR && GR["sketch-" + id]) { const g = GR["sketch-" + id];
+      return `<figure class="ft-fig ft-wide ft-gsketch"><div class="gs"><img src="${g.file}" alt="${esc(g.labels.map((l) => l[2] + ": " + l[3]).join(". "))}" loading="lazy" style="aspect-ratio:${g.aspect}">${g.labels.map(([, , t1, t2]) => `<div class="gs-l"${g.labels.length === 1 ? ' style="grid-column:1 / -1"' : ""}><b>${esc(t1)}</b>${esc(t2)}</div>`).join("")}</div>
+        <figcaption>${esc(g.note)}<span class="stamp">Illustration generated for Bathys (Higgsfield), checked against ${esc(g.reference.file.replace(/\.[a-z]+$/i, ""))} · <a href="colophon.html">how it was made</a></span></figcaption></figure>`; }
     if (t === "sketch") return SK[id] ? `<figure class="ft-fig ft-wide ft-sketch">${SK[id]()}</figure>` : "";
     if (t === "chart") return CH[id] ? `<figure class="ft-fig ft-chart">${CH[id]()}</figure>` : "";
     if (t === "season") return season();
     return "";
-  }).join("");
+  });
+  const blocks = A.body.map(render).join(""), plate = render(["plate!"]);
 
   const more = ids.filter((k) => k !== id).map((k) => `<a href="migration.html?id=${k}"><img src="img/places/${window.ARTICLES[k].hero}.jpg" alt="" loading="lazy"><span>${esc(window.ARTICLES[k].kicker)}</span><b>${esc(window.ARTICLES[k].title)}</b></a>`).join("");
   document.querySelector(".ft").innerHTML = `
@@ -256,9 +272,10 @@
       <div class="ft-open-t"><span class="ft-kicker">${esc(A.kicker)}</span><h1>${esc(A.title)}</h1><p class="ft-dek">${esc(A.dek)}</p></div>
       <p class="ft-credit stamp">${credit(A.hero)}</p></header>
     <div class="ft-paper">
-      <article class="ft-body"><p class="ft-byline">Bathys Atlas · ${esc(P.name)} · drafted with AI from cited sources, reviewed by the owner</p>
-        <section class="ft-glance ft-wide" aria-label="At a glance"><dl>${P.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      <article class="ft-body">${plate}<section class="ft-glance ft-margin" aria-label="At a glance"><dl>${P.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
           <a class="ft-btn" href="explore.html?place=${id}">See it on the globe</a></section>
+        ${map()}
+        <p class="ft-byline">Bathys Atlas · ${esc(P.name)}</p>
         ${blocks}
         <aside class="ft-aside ft-wide">
           <div class="ft-box"><h3>The science</h3><a href="${esc(P.science[0])}">${esc(P.science[1])}</a><ul>${P.related.map(([u, l]) => `<li><a href="${esc(u.startsWith("?") ? "explore.html" + u : u)}">${esc(l)}</a></li>`).join("")}</ul></div>
