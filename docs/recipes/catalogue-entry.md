@@ -52,8 +52,10 @@ is the most prominent of its kind first (the curated-not-bulk rule in the build 
   operator); every other figure goes to the table in the Data tab. There is no owner.
 - `about: ["paragraph", …]` is the overview: three or four paragraphs, sourced. Without it the short `lede` shows.
 - Every reference line (a photo credit, a note on sources) uses the small mono credit style, wherever it sits.
-- Pictures and Data are two tabs. Pictures is a small gallery: the entry's own photo first, then the photos of what it
-  links to, each with its credit, each opening large. Data is the table of every figure.
+- Pictures and Data are two tabs. Pictures shows thumbnails only: the entry's own photo, then the photos of what it
+  links to, then any videos (`videos: [{ title, embed, poster, credit, licence, source }]`, marked with a play sign).
+  A thumbnail puts its picture, or its player, in the hero's place at the top with its credit; a click on the hero
+  opens the picture large. A video's player is loaded only when the reader chooses it. Data is the table of every figure.
 - There is no copy-link button: the page's address carries `?id=` and is the link to share.
 - The panel has no "Run by" section: the operator is the first chip in its head and links to the organization.
   Missions have their own tab, one row per mission, when an entry has any.
