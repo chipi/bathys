@@ -27,6 +27,7 @@ def tiles_for(r, L):
     from scipy.ndimage import binary_dilation
     w, e, s, n = r["box"]; span = 180 / 2 ** L
     x0, x1 = int((w + 180) / span), int((e + 180) / span); y0, y1 = int((90 - n) / span), int((90 - s) / span)
+    x1 = min(x1, 2 ** (L + 1) - 1); y1 = min(y1, 2 ** L - 1)    # a box edge at 180 (Fiji) must not name a column past the grid
     H, W = y1 - y0 + 1, x1 - x0 + 1
     land = np.zeros((H, W), bool); coast = np.zeros((H, W), bool)
     for y in range(y0, y1 + 1):
