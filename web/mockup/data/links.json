@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T20:19:34+00:00",
+ "generated_at": "2026-12-24T20:23:16+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -93,6 +93,40 @@
    "status": 200
   },
   {
+   "url": "https://www.ifremer.fr/sites/default/files/2024-09/cp_nautile-_final.pdf",
+   "label": "ifremer.fr",
+   "host": "www.ifremer.fr",
+   "source": "ifremer",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=nautile",
+     "title": "Research assets: nautile"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://www.ifremer.fr/sites/default/files/2026-08/05-ra-ifremer.pdf",
+   "label": "ifremer.fr",
+   "host": "www.ifremer.fr",
+   "source": "ifremer",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=nautile",
+     "title": "Research assets: nautile"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://www.iodp.org/",
    "label": "IODP",
    "host": "www.iodp.org",
@@ -129,6 +163,57 @@
    ],
    "last_checked": "2026-12-24",
    "status": 200
+  },
+  {
+   "url": "https://www.jamstec.go.jp/e/about/history/",
+   "label": "jamstec.go.jp",
+   "host": "www.jamstec.go.jp",
+   "source": "jamstec",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=shinkai-6500",
+     "title": "Research assets: shinkai-6500"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://www.jamstec.go.jp/mare3/e/ships/deep_sea/shinkai6500.html",
+   "label": "jamstec.go.jp",
+   "host": "www.jamstec.go.jp",
+   "source": "jamstec",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=shinkai-6500",
+     "title": "Research assets: shinkai-6500"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/chikyu.html",
+   "label": "jamstec.go.jp",
+   "host": "www.jamstec.go.jp",
+   "source": "jamstec",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=chikyu",
+     "title": "Research assets: chikyu"
+    }
+   ],
+   "last_checked": null,
+   "status": null
   },
   {
    "url": "https://markodragoljevic.com",
@@ -201,6 +286,40 @@
    ],
    "last_checked": "2026-12-24",
    "status": 200
+  },
+  {
+   "url": "https://oceanexplorer.noaa.gov/technology/vessel-atlantis/",
+   "label": "oceanexplorer.noaa.gov",
+   "host": "oceanexplorer.noaa.gov",
+   "source": "noaa",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=atlantis",
+     "title": "Research assets: atlantis"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://sanctuaries.noaa.gov/maritime/titanic/past_expeditions.html",
+   "label": "sanctuaries.noaa.gov",
+   "host": "sanctuaries.noaa.gov",
+   "source": "noaa",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=nautile",
+     "title": "Research assets: nautile"
+    }
+   ],
+   "last_checked": null,
+   "status": null
   },
   {
    "url": "https://swfsc-publications.fisheries.noaa.gov/publications/CR/2009/2009Cla.pdf",
@@ -571,6 +690,23 @@
     {
      "page": "migration.html",
      "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://cyberneticzoo.com/underwater-robotics/1989-shinkai-6500-submersible-japanese/",
+   "label": "cyberneticzoo.com",
+   "host": "cyberneticzoo.com",
+   "source": "other",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=shinkai-6500",
+     "title": "Research assets: shinkai-6500"
     }
    ],
    "last_checked": null,
@@ -1132,6 +1268,23 @@
     {
      "page": "migration.html",
      "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://jisho.org/word/%E6%B7%B1%E6%B5%B7",
+   "label": "jisho.org",
+   "host": "jisho.org",
+   "source": "other",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=shinkai-6500",
+     "title": "Research assets: shinkai-6500"
     }
    ],
    "last_checked": null,
@@ -1767,6 +1920,23 @@
    "status": 200
   },
   {
+   "url": "https://rmstitanicinc.com/titanic-expeditions/",
+   "label": "rmstitanicinc.com",
+   "host": "rmstitanicinc.com",
+   "source": "other",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=nautile",
+     "title": "Research assets: nautile"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://scienceline.org/?p=28004",
    "label": "Scienceline: the friendly whales of San Ignacio",
    "host": "scienceline.org",
@@ -1829,6 +1999,40 @@
     {
      "page": "migration.html",
      "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://web.archive.org/web/20240918104945/https://www.jamstec.go.jp/chikyu/e/about/faq.html",
+   "label": "Archived: jamstec.go.jp",
+   "host": "web.archive.org",
+   "source": "other",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=chikyu",
+     "title": "Research assets: chikyu"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://web.archive.org/web/20241204083207/https://www.jamstec.go.jp/chikyu/e/about/spec.html",
+   "label": "Archived: jamstec.go.jp",
+   "host": "web.archive.org",
+   "source": "other",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=chikyu",
+     "title": "Research assets: chikyu"
     }
    ],
    "last_checked": null,
@@ -2067,6 +2271,23 @@
     {
      "page": "migration.html",
      "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://www.flotteoceanographique.fr/content/download/142385/file/Plaquette%20NAUTILE%202020%20DFO.pdf",
+   "label": "flotteoceanographique.fr",
+   "host": "www.flotteoceanographique.fr",
+   "source": "other",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=nautile",
+     "title": "Research assets: nautile"
     }
    ],
    "last_checked": null,
@@ -2549,6 +2770,74 @@
    "status": 200
   },
   {
+   "url": "https://ndsf.whoi.edu/alvin/",
+   "label": "ndsf.whoi.edu",
+   "host": "ndsf.whoi.edu",
+   "source": "whoi",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=atlantis",
+     "title": "Research assets: atlantis"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://ndsf.whoi.edu/jason/specifications-jason/",
+   "label": "ndsf.whoi.edu",
+   "host": "ndsf.whoi.edu",
+   "source": "whoi",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=jason",
+     "title": "Research assets: jason"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://ndsf.whoi.edu/sentry/",
+   "label": "ndsf.whoi.edu",
+   "host": "ndsf.whoi.edu",
+   "source": "whoi",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=sentry",
+     "title": "Research assets: sentry"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://ndsf.whoi.edu/sentry/specifications-sentry/",
+   "label": "ndsf.whoi.edu",
+   "host": "ndsf.whoi.edu",
+   "source": "whoi",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=sentry",
+     "title": "Research assets: sentry"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://www.whoi.edu/",
    "label": "WHOI",
    "host": "www.whoi.edu",
@@ -2576,6 +2865,108 @@
    ],
    "last_checked": "2026-12-24",
    "status": 200
+  },
+  {
+   "url": "https://www.whoi.edu/press-room/news-release/new-robot-sub-surveys-the-deep-off-the-pacific-northwest/",
+   "label": "whoi.edu",
+   "host": "www.whoi.edu",
+   "source": "whoi",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=sentry",
+     "title": "Research assets: sentry"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/",
+   "label": "whoi.edu",
+   "host": "www.whoi.edu",
+   "source": "whoi",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=atlantis",
+     "title": "Research assets: atlantis"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/auvs/sentry/",
+   "label": "whoi.edu",
+   "host": "www.whoi.edu",
+   "source": "whoi",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=sentry",
+     "title": "Research assets: sentry"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/ndsf-jason/",
+   "label": "whoi.edu",
+   "host": "www.whoi.edu",
+   "source": "whoi",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=jason",
+     "title": "Research assets: jason"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://www.whoi.edu/wp-content/uploads/2023/09/CRE0317251513-Update-Sentry-One-Sheet-Sean-Kelley.pdf",
+   "label": "whoi.edu",
+   "host": "www.whoi.edu",
+   "source": "whoi",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=sentry",
+     "title": "Research assets: sentry"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://www.whoi.edu/wp-content/uploads/2026/09/RVAtlantis-fact-sheet.pdf",
+   "label": "whoi.edu",
+   "host": "www.whoi.edu",
+   "source": "whoi",
+   "kind": "report",
+   "tier": "intro",
+   "language": "en",
+   "pages": [
+    {
+     "page": "vessels.html?id=atlantis",
+     "title": "Research assets: atlantis"
+    }
+   ],
+   "last_checked": null,
+   "status": null
   }
  ]
 }
