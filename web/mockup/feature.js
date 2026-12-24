@@ -285,7 +285,7 @@
         </aside>
       </article>
     <section class="ft-notes"><h3>Sources</h3><ol>${P.sources.map(([l, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer external">${esc(l)} ↗</a></li>`).join("")}</ol>
-      <p>Photos: ${photos.map((k) => `${esc(cr(k).author_or_credit)} (${esc(cr(k).licence)})`).join("; ")}. Map: our render. Sketches: drawn for Bathys from the sources. Text drafted with a language model from these sources (ADR-002). <a href="credits.html">Credits</a> · <a href="sources.html">Spot an error?</a></p></section>
+      <p>Photos: ${photos.map((k) => `${esc(cr(k).author_or_credit)} (${esc(cr(k).licence)})`).join("; ")}. Map: our render. Sketches: drawn for Bathys from the sources. Text drafted with a language model from these sources (ADR-002). <a href="credits.html">Credits</a></p></section>
     <section class="ft-more"><h3>More journeys</h3><div class="ft-more-row">${more}</div></section></div>`;
 
   // The season strip lights the places on the map for the chosen month.
