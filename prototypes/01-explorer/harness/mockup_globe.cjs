@@ -17,8 +17,9 @@ const SIZE = 2048;
   p.on("pageerror", (e) => errors.push(e.message));
   await p.goto(url, { waitUntil: "load" });
   await p.waitForFunction("window.__ready === true", null, { timeout: 120000 });
-  await p.addStyleTag({ content: "#ui, #hud, #credit, #legend, #fallback { display: none !important; }" });
-  await p.evaluate(([lo, la, h]) => window.__proto.look({ from: [lo, la, h], to: [lo, la, 0], fixedFrom: true }), [+lon, +lat, +alt]);
+  await p.addStyleTag({ content: "#ui, #hud, #credit, #legend, #fallback, #wpanel, .wpanel, #water { display: none !important; }" });
+  // Straight down with north up (look() keeps the camera's previous up vector, which turns southern views upside down).
+  await p.evaluate(([lo, la, h]) => { const { Cesium, viewer } = window.__proto; viewer.camera.setView({ destination: Cesium.Cartesian3.fromDegrees(lo, la, h), orientation: { heading: 0, pitch: -Math.PI / 2, roll: 0 } }); }, [+lon, +lat, +alt]);
   await p.waitForTimeout(2000);
   const loaded = await p.waitForFunction("window.__proto.state().tilesLoaded === true", null, { timeout: 240000 }).then(() => true).catch(() => false);
   await p.waitForTimeout(3000);
@@ -42,9 +43,11 @@ const SIZE = 2048;
   // Crop a square around the disc so the disc is 88.8 % of the width (about 1,477 px at this altitude; not rescaled).
   const side = Math.round((2 * geo.rPx) / 0.888);
   const x0 = Math.round(geo.cx - side / 2), y0 = Math.round(geo.cy - side / 2);
-  const shot = await p.screenshot({ clip: { x: Math.max(0, x0), y: Math.max(0, y0), width: Math.min(side, SIZE), height: Math.min(side, SIZE) } });
+  // When the disc is larger than the canvas (close views), the capture is the whole canvas and positions are relative to it.
+  const cx0 = Math.max(0, x0), cy0 = Math.max(0, y0), cw = Math.min(side, SIZE - cx0), ch = Math.min(side, SIZE - cy0);
+  const shot = await p.screenshot({ clip: { x: cx0, y: cy0, width: cw, height: ch } });
   fs.writeFileSync(out, shot);
-  const pinsPct = geo.pins.map((q) => ({ name: q.name, left: +(100 * (q.x - x0) / side).toFixed(1), top: +(100 * (q.y - y0) / side).toFixed(1) }));
+  const pinsPct = geo.pins.map((q) => ({ name: q.name, left: +(100 * (q.x - cx0) / cw).toFixed(1), top: +(100 * (q.y - cy0) / ch).toFixed(1) }));
   console.log(JSON.stringify({ out, tilesLoaded: loaded, discPx: Math.round(2 * geo.rPx), cropSide: side, cropFits: x0 >= 0 && y0 >= 0 && side <= SIZE, pins: pinsPct, errors }));
   await b.close();
 })();

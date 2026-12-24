@@ -61,6 +61,12 @@ def images():
                         licence=c.get("licence", ""), licence_url=c.get("licence_url", ""),
                         modifications=["downloaded at 1280 px wide", "cropped to 16:10 by the page"],
                         used_on=[{"page": "vessels.html", "title": "Research assets"}]))
+    # feature-article photos (img/places/credits.json), used by the migration articles and the Science chapters
+    for slug, c in json.loads((M / "img" / "places" / "credits.json").read_text()).items():
+        out.append(dict(id="place-" + slug, path="img/places/" + c["file"], source="commons", source_type="commons",
+                        title=c.get("title", ""), author=c.get("author_or_credit", ""), source_url=c.get("source_page_url", ""),
+                        licence=c.get("licence", ""), licence_url="", modifications=["downloaded at 1280 or 1600 px wide"] + (["burned-in caption cropped off"] if slug == "orca-2" else []),
+                        used_on=[{"page": "migration.html", "title": "Atlas feature articles"}] + used_on("img/places/" + c["file"])))
     for f in sorted(list((M / "img").glob("p[0-9][0-9].jpg")) + list((M / "img" / "site").glob("*/*.jpg"))):
         rel = f.relative_to(M).as_posix()
         u = used_on(rel)
@@ -85,6 +91,9 @@ def original_work():
         w("Diagrams", "Science diagrams", "Argo's ten-day cycle, the bleaching scale, the depth zones", "Drawn for Bathys in SVG", used_on("science.html")),
         w("Diagrams", "A research cruise in a block of ocean", "Ship track, multibeam swath, ROV on its cable", "Drawn for Bathys in SVG, after magazine block cutaways; not to scale", used_on("uses.html")),
         w("Diagrams", "Depth ladder and timelines", "Assets at their depth, missions through time", "Drawn by the pages from their own data", used_on("vessels.html") + used_on("missions.html")),
+        w("Renders", "Route maps", "Six regional views of the globe with a migration route on each", "Our renders in prototype 01 (harness/mockup_globe.cjs): GEBCO 2026, Sentinel-2 cloudless by EOX; routes drawn from the cited studies", [{"page": "migration.html", "title": "Atlas feature articles"}]),
+        w("Renders", "A NOAA wreck model on our seafloor", "USS Muskallunge in prototype 01", "Our render of NOAA Ocean Exploration's photogrammetry model (Cesium 3D Tiles), interim non-commercial use (owner, 2026-12-24)", []),
+        w("Diagrams", "Field sketches for the journeys", "The sardines' cool band, the bloom calendar, a year by salmon, day and night at Wolf, feast and fast, the gray whale count", "Drawn for Bathys in SVG from the cited studies; schematic, not to scale", [{"page": "migration.html", "title": "Atlas feature articles"}]),
         w("Generated illustrations", "Stand-in pictures", "The early globe, seafloor, cutaway and ship pictures", "Generated with an image model for the mockup, marked as stand-ins on the page; the tool was not recorded", used_on("img/vessel.png") + used_on("img/globe.png") + used_on("img/floor.png") + used_on("img/cutaway.png")),
         w("Writing", "The pages' text", "Headings, Science articles, catalogue entries, captions", "Drafted with a language model (Claude) and reviewed by the owner (ADR-002); facts cite their sources, unverified ones say so", [{"page": p, "title": TITLES[p]} for p in PAGES]),
     ]
@@ -121,6 +130,14 @@ def links(check):
             src = next((v for k, v in HOSTS.items() if host.endswith(k)), "other")
             e = found.setdefault(url, dict(url=url, label=label, host=host, source=src, kind=kind, tier="intro", language="en", pages=[]))
             e["pages"].append({"page": "vessels.html?id=" + m.group(1), "title": "Research assets: " + m.group(1)})
+    # place records carry their sources (places-data.js): ["label", "url"]
+    for m in re.finditer(r'\["([^"\]]+)", "(https?://[^"]+)"\]', (M / "places-data.js").read_text()):
+        label, url = m.group(1), m.group(2)
+        host = urllib.parse.urlsplit(url).netloc.lower()
+        src = next((v for k, v in HOSTS.items() if host.endswith(k)), "other")
+        e = found.setdefault(url, dict(url=url, label=label, host=host, source=src, kind=SOURCES[src]["kind"], tier="core", language="en", pages=[]))
+        if "migration.html" not in [x["page"] for x in e["pages"]]:
+            e["pages"].append({"page": "migration.html", "title": "Atlas feature articles"})
     for url, e in found.items():
         e["last_checked"] = prev.get(url, {}).get("last_checked")
         e["status"] = prev.get(url, {}).get("status")
