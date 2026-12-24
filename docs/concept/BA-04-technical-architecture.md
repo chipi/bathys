@@ -1436,6 +1436,11 @@ extracted from text, no podcasts, the Close Listening enrichers not
 used); and "Bathys is for everyone" (every current phone and browser,
 WCAG 2.1 AA, a 2D form of every 3D scene, mobile Lighthouse as the
 gate). OQ-15 is open again (§21.2).
+The engineering decisions marked Locked in §2 to §16 and in TA
+§constraints (the browser calls only Bathys's own origin, raw files are
+immutable, jobs are idempotent, no Cesium ion, right-to-left from day one,
+the stack choices) are the owner's decisions; the audit, which read one
+session only, found no record of them there (owner, 2026-12-24).
 
 | ID | What happened |
 |----|---------------|
