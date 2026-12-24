@@ -131,7 +131,7 @@ window.PLACES = {
     callouts: [[0, "Punta Espinosa", "The largest animals; colonies packed on black lava.", 8, -10], [5, "Genovesa", "The smallest: adults under a kilogram.", 8, -6], [6, "South Plaza", "The only island where hybrids with land iguanas are known.", 8, 8]],
     mapLabels: [[18, 30, "Pacific Ocean", "sea"], [36, 52, "Isabela", "land"]],
     size: [1.0, "", "Marine iguana"],
-    kind: "species range",
+    kind: "range",
     name: "Marine iguanas of the Galápagos",
     where: "The shores of the Galápagos Islands",
     route: "iguana",
