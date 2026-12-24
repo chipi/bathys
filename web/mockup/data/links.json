@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T20:23:16+00:00",
+ "generated_at": "2026-12-24T20:25:56+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -356,6 +356,40 @@
    "status": null
   },
   {
+   "url": "https://www.fisheries.noaa.gov/feature-story/inbreeding-contributes-decline-endangered-killer-whales",
+   "label": "NOAA, March 2023: inbreeding",
+   "host": "www.fisheries.noaa.gov",
+   "source": "noaa",
+   "kind": "agency",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://www.fisheries.noaa.gov/feature-story/nearby-vessels-interrupt-feeding-southern-resident-killer-whales-especially-females",
+   "label": "NOAA, January 2021: vessels and feeding",
+   "host": "www.fisheries.noaa.gov",
+   "source": "noaa",
+   "kind": "agency",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://www.fisheries.noaa.gov/feature-story/west-coast-gray-whale-estimate-shows-increase-new-count-determines",
    "label": "NOAA, July 2026: the new count",
    "host": "www.fisheries.noaa.gov",
@@ -679,9 +713,43 @@
    "status": null
   },
   {
+   "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=77.15.740",
+   "label": "Washington State law RCW 77.15.740",
+   "host": "app.leg.wa.gov",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://baynature.org/?p=181925",
    "label": "Bay Nature, July 2020",
    "host": "baynature.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://cascadiaresearch.org/files/Krahnetal2009inpress.pdf",
+   "label": "Krahn et al. 2009: contaminants",
+   "host": "cascadiaresearch.org",
    "source": "other",
    "kind": "unclassified",
    "tier": "core",
@@ -749,6 +817,23 @@
   {
    "url": "https://doi.org/10.1002/ecog.07878",
    "label": "Whittome et al. 2025, Ecography: no overall trend",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1016/j.cub.2015.01.037",
+   "label": "Brent et al. 2015, Current Biology: leadership",
    "host": "doi.org",
    "source": "other",
    "kind": "unclassified",
@@ -832,6 +917,23 @@
    "status": null
   },
   {
+   "url": "https://doi.org/10.1038/s41559-023-01995-0",
+   "label": "Kardos et al. 2023, Nature Ecology and Evolution: inbreeding",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://doi.org/10.1038/s41586-021-03991-5",
    "label": "Savoca et al. 2021, Nature",
    "host": "doi.org",
@@ -868,6 +970,40 @@
   {
    "url": "https://doi.org/10.1038/s41598-024-65827-2",
    "label": "Dodson et al. 2024, Scientific Reports",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1073/pnas.1903844116",
+   "label": "Nattrass et al. 2019, PNAS: grandmothers",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1098/rsbl.2009.0468",
+   "label": "Ford et al. 2010, Biology Letters: Chinook and survival",
    "host": "doi.org",
    "source": "other",
    "kind": "unclassified",
@@ -951,6 +1087,23 @@
    "status": null
   },
   {
+   "url": "https://doi.org/10.1111/gcb.17490",
+   "label": "Tennessen et al. 2024, Global Change Biology: noise",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://doi.org/10.1111/mms.12157",
    "label": "Monnahan et al. 2015, Marine Mammal Science",
    "host": "doi.org",
@@ -987,6 +1140,23 @@
   {
    "url": "https://doi.org/10.1126/sciadv.1500469",
    "label": "Hazen et al. 2015, Science Advances",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1126/science.1224198",
+   "label": "Foster et al. 2012, Science: mothers",
    "host": "doi.org",
    "source": "other",
    "kind": "unclassified",
@@ -1274,6 +1444,23 @@
    "status": null
   },
   {
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-07-x2/html/sor-dors242-eng.html",
+   "label": "Canada Gazette, SOR/2026-242: the 1,000 m rule",
+   "host": "gazette.gc.ca",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://jisho.org/word/%E6%B7%B1%E6%B5%B7",
    "label": "jisho.org",
    "host": "jisho.org",
@@ -1328,6 +1515,40 @@
    "url": "https://journals.ku.edu/iguana/article/download/17148/15423/41559",
    "label": "Wikelski and Nelson 2004, Iguana: conservation",
    "host": "journals.ku.edu",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0179824",
+   "label": "Wasser et al. 2017, PLoS ONE: pregnancies",
+   "host": "journals.plos.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0247031",
+   "label": "Hanson et al. 2021, PLoS ONE: winter diet",
+   "host": "journals.plos.org",
    "source": "other",
    "kind": "unclassified",
    "tier": "core",
@@ -1413,6 +1634,23 @@
    "url": "https://marinemammalhabitat.org/wp-content/uploads/imma-factsheets/SouthEastTropicalTemperatePacificOcean/Costa-Rica-Thermal-Dome-SouthEastTropicalTemperatePacificOcean.pdf",
    "label": "IMMA factsheet: Costa Rica Thermal Dome",
    "host": "marinemammalhabitat.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://maritimeblue.org/2025-26-quiet-sound-voluntary-slowdown_exec-summary/",
+   "label": "Quiet Sound: the 2025–26 slowdown",
+   "host": "maritimeblue.org",
    "source": "other",
    "kind": "unclassified",
    "tier": "core",
@@ -2209,6 +2447,23 @@
    "status": 200
   },
   {
+   "url": "https://www.dfo-mpo.gc.ca/species-especes/publications/mammals-mammiferes/whalereview-revuebaleine/review-revue/killerwhale-epaulard/index-eng.html",
+   "label": "Fisheries and Oceans Canada: review of killer whale",
+   "host": "www.dfo-mpo.gc.ca",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10410206/fullTextXML",
    "label": "Bierlich et al. 2023, the smaller coastal whales",
    "host": "www.ebi.ac.uk",
@@ -2447,6 +2702,23 @@
    "status": 200
   },
   {
+   "url": "https://www.heraldnet.com/2023/09/22/ashes-of-orca-tokitae-finally-home-after-her-death-last-month-in-miami/",
+   "label": "HeraldNet, September 2023: Tokitae comes home",
+   "host": "www.heraldnet.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://www.int-res.com/abstracts/esr/v27/p219-232",
    "label": "McKenna et al. 2015, Endangered Species Research",
    "host": "www.int-res.com",
@@ -2483,6 +2755,23 @@
   {
    "url": "https://www.int-res.com/abstracts/meps/v421/p229-241",
    "label": "Barrett-Lennard et al. 2011, killer whales at Unimak",
+   "host": "www.int-res.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://www.int-res.com/journals/esr/articles/esr00330",
+   "label": "Fearnbach et al. 2011: size from the air",
    "host": "www.int-res.com",
    "source": "other",
    "kind": "unclassified",
@@ -2600,6 +2889,23 @@
    "status": 200
   },
   {
+   "url": "https://www.pugetsoundinstitute.org/wp-content/uploads/2026/10/2026-Orca-Survey-Narrative-Report67.pdf",
+   "label": "Center for Whale Research: the 2026 census report",
+   "host": "www.pugetsoundinstitute.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://www.sabcnews.com/sabcnews/2026-sardine-run-kicks-off-on-kzn-south-coast/",
    "label": "SABC News: the 2026 run begins",
    "host": "www.sabcnews.com",
@@ -2632,6 +2938,23 @@
    ],
    "last_checked": "2026-12-24",
    "status": 200
+  },
+  {
+   "url": "https://www.sanjuanjournal.com/2026/10/21/center-for-whale-research-reports-new-calf-in-j-pod/",
+   "label": "San Juan Journal, October 2026: a new calf",
+   "host": "www.sanjuanjournal.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
   },
   {
    "url": "https://www.sciencedaily.com/releases/2019/02/190226112405.htm",
@@ -2719,6 +3042,40 @@
    "status": null
   },
   {
+   "url": "https://www.washington.edu/news/?p=92219",
+   "label": "University of Washington News, June 2026: 45 years of sightings",
+   "host": "www.washington.edu",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://www.whaleresearch.com/j35",
+   "label": "Center for Whale Research: J35",
+   "host": "www.whaleresearch.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://www.whaleresearch.com/orca-population",
    "label": "Center for Whale Research: population",
    "host": "www.whaleresearch.com",
@@ -2734,6 +3091,40 @@
    ],
    "last_checked": "2026-12-24",
    "status": 200
+  },
+  {
+   "url": "https://www.whaleresearch.com/post/captured-sold-to-the-highest-bidder",
+   "label": "Center for Whale Research: the captures",
+   "host": "www.whaleresearch.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://www.whaleresearch.com/post/why-is-there-a-whale-named-mike",
+   "label": "Center for Whale Research: why a whale is named Mike",
+   "host": "www.whaleresearch.com",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
   },
   {
    "url": "https://schmidtocean.org/cruises/",
