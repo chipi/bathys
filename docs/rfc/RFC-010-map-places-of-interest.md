@@ -1,6 +1,6 @@
 # RFC-010 — Places of interest on the Globe: pins, tiers, cards and the way down
 
-> **Status** · Draft v0.2
+> **Status** · Draft v0.3
 > **TA anchor** · TA §components/globe-engine · TA §components/atlas-id · TA §components/rendered-assets · TA §constraints/performance-gate
 > **Related** · ADR-001 (CesiumJS), RFC-007 (provenance, variants), RFC-008 (tours), RFC-004 (content model), the mockup's Globe, Atlas and Map uses pages, prototype 01
 > **Closes into** · ADR-NNN (pending): the place-of-interest record and its tiers; ADR-NNN (pending): 3D models and tracks on the Globe
@@ -148,7 +148,34 @@ map exists, the track is drawn as a corridor, said to be approximate.
 - The places within view are loaded from a small index per region, not
   all at start.
 
-### 7. Provenance
+### 7. The first places: heroes on a mixed opening map
+
+The Globe opens on one layer, **Highlights**, that mixes a few heroes:
+one place for each kind of wonder, spread across the oceans, each in its
+kind's colour, so the first look shows the range of what Bathys holds.
+Each hero is a door: its card offers "Go deeper", which turns on its
+full layer (all hammerhead records, every reef, every wreck) and flies
+there. The Curator Tour (RFC-008) visits the heroes in order. The first
+set, with what is in hand on 2026-12-24:
+
+| Hero | Kind | In hand | Tier it reaches now |
+|---|---|---|---|
+| SS Thistlegorm, Strait of Gubal | wreck | EMODnet seafloor, reef imagery, the wreck's position, the owner's wreck photos | 2 (a model needs a licensed survey) |
+| The ribbon reefs, Great Barrier Reef | reef | Sentinel-2 over the reefs | 2 |
+| Cocos Island | sharks at a seamount | 103 OBIS hammerhead records, the owner's photos | 2 |
+| The hammerhead corridor, Cocos to Galápagos | migration | the two ends' records | 1, as an approximate corridor until a tagging dataset may be shown |
+| Lucky Strike, Mid-Atlantic Ridge | vent field | EMODnet seafloor, the water column | 3 (the water column) |
+| Challenger Deep | the deepest place | GEBCO trench, the Trieste and DEEPSEA CHALLENGER dives | 2 |
+| Strait of Gibraltar | two seas meeting | model salinity, the side-on profile | 3 (the profile) |
+| The marine heatwave of the day | the ocean now | Pulse's detected event (sample until OISST is live) | 1 |
+| Argo float 3902586, off the Azores | an instrument at work | its real profiles of December 2026 | 2 (track and profile) |
+| WHOI, Cape Cod | an organization ashore | its fleet in the catalogue | 1 |
+
+The set is curated, not computed, and changes with the seasons and the
+news of the ocean (a new heatwave, a new expedition). A hero that cannot
+show its tier honestly says so on its card.
+
+### 8. Provenance
 
 Every tile, model, 360 view and track has a record in RFC-007's
 manifests; a model's survey and its licence are on the Credits page;
@@ -179,8 +206,9 @@ our own renders are on the Colophon.
 
 ## Open questions
 
-1. Which places of interest open the map: a first list per layer (the
-   owner's places, the Map uses sites, the reef regions).
+1. Proposed in §7: heroes on a mixed opening map. Open: the owner's
+   choice of the first set, and whether the owner's own places are heroes
+   or a layer of their own.
 2. Where wreck and reef models come from, and under which licences.
 3. Which tagging datasets may be shown for hammerheads and blue whales.
 4. Whether a tour stage can set a tier (`dive` already enters tier 3).
@@ -213,6 +241,7 @@ not exist.
 
 ## Changelog
 
+- v0.3 · 2026-12-24 · §7, the first places: heroes on a mixed Highlights layer as the entry point, at the owner's suggestion.
 - v0.2 · 2026-12-24 · Places on land (§3): organizations' headquarters in an Organizations layer, at the owner's request.
 - v0.1 · 2026-12-24 · Drafted from the owner's request for clickable
   places on the Globe, after a study of Orrery's Moon and Mars hotspots.
