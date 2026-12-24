@@ -88,6 +88,17 @@ function depthView() {
 }
 
 // Side panel
+// "Here today": the rows a route answers at run time. `?state=loading` and `?state=down` draw the two states that
+// matter for a block that is not in the page when it arrives.
+function todayBlock(a) {
+  if (!a.today) return "";
+  const st = new URLSearchParams(location.search).get("state");
+  const rows = st === "loading" ? a.today.map(([k]) => `<div class="is-loading"><dt>${esc(k)}</dt><dd><i></i></dd></div>`).join("")
+    : st === "down" ? "" : a.today.map(([k, v, stamp, mark]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}${mark === "sample" ? ' <span class="sample">sample</span>' : ""}<span class="stamp">${esc(stamp)}</span></dd></div>`).join("");
+  const rec = a.records && !st ? `<div><dt>${esc(a.records[0])}</dt><dd>${esc(a.records[1])}<span class="stamp">${esc(a.records[2])}</span></dd></div>` : "";
+  return `<h3>Here today</h3>${st === "down" ? `<p class="cp-down">Today's values are not available right now. The rest of this entry does not depend on them.</p>` : `<dl class="cp-today"${st === "loading" ? ' aria-busy="true"' : ""}>${rows}${rec}</dl>`}`;
+}
+
 function open(id, push = true) {
   const a = A.find((x) => x.id === id);
   if (!a) return;
@@ -131,8 +142,8 @@ function open(id, push = true) {
       <h2>${esc(a.name)}</h2><p class="cp-curio">${esc(a.curio)}${verify(a)}${a.sample ? ' <span class="sample">sample</span>' : ""}</p>
     </div>
     <figure class="cp-fig">${pic(a, "cp-img")}<figcaption class="stamp">${c.file ? `${esc(c.author_or_credit || "")} · ${esc(c.licence || "")}` : C.noStand ? "No picture yet" : `Bathys illustration · a typical ${esc((K[a.kind] || {}).one || "entry").toLowerCase()}, not ${esc(a.name)} · no openly licensed photo yet`}</figcaption></figure>
-    <div class="cp-tabs" role="tablist"><button role="tab" aria-selected="true" data-t="ov">Overview</button>${a.story ? '<button role="tab" aria-selected="false" data-t="story">Story</button>' : ""}${nMs ? `<button role="tab" aria-selected="false" data-t="ms">Missions <span class="cp-n">${nMs}</span></button>` : ""}<button role="tab" aria-selected="false" data-t="pics">Pictures${pix.length ? ` <span class="cp-n">${pix.length}</span>` : ""}</button><button role="tab" aria-selected="false" data-t="data">Data</button><button role="tab" aria-selected="false" data-t="src">Sources</button></div>
-    <section data-tab="ov"><dl class="cp-specs">${tiles}</dl>${about}
+    <div class="cp-tabs" role="tablist"><button role="tab" aria-selected="true" data-t="ov">Overview</button>${a.story ? '<button role="tab" aria-selected="false" data-t="story">Story</button>' : ""}${nMs ? `<button role="tab" aria-selected="false" data-t="ms">Missions <span class="cp-n">${nMs}</span></button>` : ""}${a.timeline ? '<button role="tab" aria-selected="false" data-t="time">Timeline</button>' : ""}<button role="tab" aria-selected="false" data-t="pics">Pictures${pix.length ? ` <span class="cp-n">${pix.length}</span>` : ""}</button><button role="tab" aria-selected="false" data-t="data">Data</button><button role="tab" aria-selected="false" data-t="src">Sources</button></div>
+    <section data-tab="ov"><dl class="cp-specs">${tiles}</dl>${about}${todayBlock(a)}
       ${reads ? `<h3>Read</h3><div class="cp-links">${reads}</div>` : ""}
       ${fl ? `<h3>${C.self ? "Runs" : "Assets"}</h3><div class="cp-fleet">${fl}</div>` : ""}
       ${host ? `<h3>Aboard</h3><div class="cp-fleet">${chip(host, a.aboardNote || "its support ship")}</div>` : ""}
@@ -141,6 +152,7 @@ function open(id, push = true) {
     ${a.story ? `<section data-tab="story" hidden>${a.story.art ? `<figure class="cp-story-art"><img src="${esc(a.story.art[0])}" alt="${esc(a.story.art[1])}" loading="lazy"><figcaption class="stamp">${esc(a.story.art[2])}</figcaption></figure>` : ""}
       <ol class="cp-beats">${a.story.beats.map(([w, t, x]) => `<li><span class="mono">${esc(w)}</span><b>${esc(t)}</b><p>${esc(x)}</p></li>`).join("")}</ol>${a.story.note ? `<p class="stamp">${esc(a.story.note)}</p>` : ""}</section>` : ""}
     ${nMs ? `<section data-tab="ms" hidden><div class="cp-mlist">${ms}</div></section>` : ""}
+    ${a.timeline ? `<section data-tab="time" hidden><ol class="cp-beats cp-time">${a.timeline.map(([y, t, m]) => `<li><span class="mono">${esc(y)}</span><p>${esc(t)}${m ? ` <span class="sample">${esc(m)}</span>` : ""}</p></li>`).join("")}</ol><p class="stamp cp-ref">Dated entries of this place: events from the data and missions from their entries.</p></section>` : ""}
     <section data-tab="pics" hidden>${pix.length ? `<div class="cp-gal">${pix.map((x, k) => `<button type="button" data-pix="${k}" class="${x.video ? "is-video" : ""}" aria-current="${k === 0}" aria-label="${x.video ? "Play" : "Show"} ${esc(x.title)}"><img src="${esc(x.src)}" alt="" loading="lazy">${x.video ? '<span class="cp-play" aria-hidden="true">▶</span>' : ""}</button>`).join("")}</div>` : `<p class="stamp cp-ref">No openly licensed picture yet.</p>`}</section>
     <section data-tab="data" hidden><table class="cp-table"><tbody>${std.concat(rest).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></section>
     <section data-tab="src" hidden>${(a.links || []).length ? `<h3>Go to the original</h3><ul class="cp-out">${a.links.map(([l, u, k]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer external" hreflang="en">${esc(l)} ↗</a><span class="stamp">${esc(new URL(u).host)} · ${esc(k)} · en</span></li>`).join("")}</ul>` : ""}<p class="stamp cp-ref">${a.v ? C.sourceNote || "Facts read on the operator's own pages and the NERC platform register; see the research note on research ships." : C.unverifiedNote || "Facts as commonly published; each still to check against the operator's page."}</p><p class="stamp cp-ref"><a href="library.html">Every link we point to</a> · <a href="credits.html">Credits</a></p></section>`;

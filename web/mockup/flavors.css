@@ -1094,3 +1094,14 @@ html[data-lens="on"] .lens-mark.is-cur { outline-style: solid; outline-width: 2p
 html.embed body > :not(.cat-panel) { display: none !important; }
 html.embed .cat-panel { width: 100vw; border-left: 0; box-shadow: none; }
 .g-atlas.is-ready iframe { visibility: visible; }
+
+/* An entry's "Here today" block: values that arrive at run time, with their date and source under each. */
+.cp-today { margin: 0; display: grid; gap: 0; border: 1px solid var(--rule); border-radius: 10px; }
+.cp-today > div { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 12px; padding: 10px 12px; border-top: 1px solid var(--rule); }
+.cp-today > div:first-child { border-top: 0; }
+.cp-today dt { font: 0.66rem var(--mono-font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); align-self: center; }
+.cp-today dd { margin: 0; font: 0.95rem var(--mono-font); display: grid; gap: 2px; }
+.cp-today dd .stamp { font-size: 0.68rem; color: var(--muted); }
+.cp-today .is-loading dd i { display: block; height: 14px; width: 60%; border-radius: 4px; background: rgba(255, 255, 255, 0.08); }
+.cp-down { margin: 0; padding: 12px; border: 1px dashed var(--rule); border-radius: 10px; font-size: 0.9rem; color: var(--muted); }
+.cp-time li { gap: 2px; } .cp-time p { margin: 0; }

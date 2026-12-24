@@ -37,6 +37,14 @@
     named("rainbow", "Rainbow vent field", "vent", "Vent field", "Named beside Lucky Strike.", []),
   );
   const order = [...Object.keys(window.PLACE_KINDS), "ridge", "sea"];
+  // The blocks that come from data, not from the file (they were drawn on the place page that folded into this panel).
+  // "today" rows are answered at run time; a row whose source is not read yet is absent (D19).
+  const lucky = items.find((x) => x.id === "lucky");
+  if (lucky) {
+    lucky.today = [["Surface anomaly", "+0.4 °C", "as of 22 Dec 2026 · OISST v2.1", "sample"], ["Protected", "Inside a marine protected area", "to verify", "flag"]];
+    lucky.records = ["Records nearby", "none yet", "No dataset of sightings covers this field"];
+    lucky.timeline = [["1992", "Found during a French and American expedition on the ridge."], ["1994", "First dives with a crewed submersible.", "sample"], ["2010", "A seafloor observatory begins continuous monitoring.", "sample"]];
+  }
   window.PLACE_ITEMS = items;
   window.PLACE_ITEM_KINDS = Object.fromEntries(order.map((k) => {
     const [name, one] = KIND_NAMES[k] || [window.PLACE_KINDS[k].label, window.PLACE_KINDS[k].label.toLowerCase()];

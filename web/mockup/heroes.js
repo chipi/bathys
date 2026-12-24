@@ -64,7 +64,7 @@
   function openAtlas(entry) {
     closeAtlas();
     const wrap = document.createElement("div"); wrap.className = "g-atlas";
-    wrap.innerHTML = `<div class="g-atlas-scrim"></div><iframe title="Atlas entry" src="${esc(entry)}&embed=1&f=lumen"></iframe>`;
+    wrap.innerHTML = `<div class="g-atlas-scrim"></div><iframe title="Atlas entry" src="${esc(entry)}&embed=1&f=lumen${new URLSearchParams(location.search).get("lens") === "on" ? "&lens=on" : ""}"></iframe>`;
     document.body.append(wrap); document.body.classList.add("cat-open");
     wrap.querySelector(".g-atlas-scrim").addEventListener("click", closeAtlas);
   }

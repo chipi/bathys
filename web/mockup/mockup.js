@@ -521,6 +521,8 @@ function init() {
   evidence();
   reveal();
   globeStates();
+  // Pulse with fewer figures (`?state=fewer`): a figure whose source's terms are not read is absent, not greyed (D19).
+  if (here === "pulse.html" && params.get("state") === "fewer") document.querySelectorAll(".of-3, .of-4").forEach((x) => x.remove());
   searchDialog();
   glossary();
   scienceLens();
