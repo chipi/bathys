@@ -44,13 +44,10 @@ prototype 02 have run.
 Prototype 02 ran a real cron fire of an extension job inside the platform
 server with the jobs API flag on.
 
-The sister product's player met the same wall. It runs its one scheduled
-job from a small container of its own that wakes on an interval and calls
-the job's function directly, without the platform's scheduler and without
-a run record. Its lesson: the container once kept its own list of what to
-run, the list drifted from the scheduler's, and work stayed dead while
-the loop reported success. One registry serves every way of starting a
-job.
+The sister product's player met the same wall and runs its scheduled work
+from a small process of its own, without the platform's scheduler and
+without a run record. The lesson Bathys takes from it: one registry
+serves every way of starting a job, so two lists cannot drift apart.
 
 ## Use cases
 

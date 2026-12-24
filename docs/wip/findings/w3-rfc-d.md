@@ -1,7 +1,7 @@
 # Findings, wave 3, writer "RFC d": RFC-003, 006, 013, 016, 018
 
-**Date:** 2026-12-24. Platform readings are at commit `d518d9317`; readings of the sister product's player are at
-commit `bb0ff3e3`. Nothing was run except the lint and the document checklist.
+**Date:** 2026-12-24. Platform readings are at commit `d518d9317`; readings of the sister product's player
+are of a private repository and carry no file, line or commit here. Nothing was run except the lint and the document checklist.
 
 ## RFC-003, observation uncertainty
 
