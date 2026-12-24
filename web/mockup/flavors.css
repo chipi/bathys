@@ -395,8 +395,8 @@ tr.is-on td { background: var(--row-on, transparent); }
 /* Bioluminescent Atlas: the light carries into every page, no flat slabs */
 [data-f="lumen"] .atlas, [data-f="lumen"] .pulse, [data-f="lumen"] .vessels, [data-f="lumen"] .sources, [data-f="lumen"] .stub { background-color: transparent; }
 [data-f="lumen"] body:has(main.atlas), [data-f="lumen"] body:has(main.pulse), [data-f="lumen"] body:has(main.vessels) {
-  background: radial-gradient(55% 45% at 85% 8%, rgba(242, 184, 75, 0.13), transparent 70%), radial-gradient(50% 50% at 8% 70%, rgba(143, 209, 122, 0.07), transparent 70%), linear-gradient(#061626 0%, #050b14 60%, #030913 100%) fixed; }
-[data-f="lumen"] body:has(main.sources) { background: radial-gradient(50% 40% at 80% 10%, rgba(242, 184, 75, 0.09), transparent 70%), linear-gradient(#040e1b, #030913 70%, #010309) fixed; }
+  background: radial-gradient(55% 45% at 85% 8%, rgba(242, 184, 75, 0.13), transparent 70%), radial-gradient(50% 50% at 8% 70%, rgba(143, 209, 122, 0.07), transparent 70%), linear-gradient(#061626 0%, #050b14 60%, #030913 100%) fixed #050b14; }
+[data-f="lumen"] body:has(main.sources) { background: radial-gradient(50% 40% at 80% 10%, rgba(242, 184, 75, 0.09), transparent 70%), linear-gradient(#040e1b, #030913 70%, #010309) fixed #030913; }
 [data-f="lumen"] .chip::before, [data-f="lumen"] .badge::before { background: radial-gradient(circle, #fff 0 18%, var(--kind, currentColor) 45%, transparent 75%); width: 0.75em; height: 0.75em; }
 [data-f="lumen"] .badge { background: color-mix(in oklab, currentColor 12%, transparent); border-color: color-mix(in oklab, currentColor 55%, transparent); }
 [data-f="lumen"] .pl-strip li, [data-f="lumen"] .a-keys li { border: 0; padding-top: 0; background: radial-gradient(70% 90% at 0% 60%, rgba(143, 209, 122, 0.08), transparent 70%); }
@@ -1006,3 +1006,7 @@ body.gal-open { overflow: hidden; }
 .cp-video-empty .cp-play { position: static; margin: 0 auto 8px; }
 .cp-video-empty p { margin: 0; font-size: 0.85rem; padding: 56px 16px 0; position: absolute; inset: 50% 0 auto; }
 .cp-fig .cp-img[hidden] { display: none; }
+
+/* The dark flavour never shows a white page: the root carries the ground colour under any fixed gradient, so a long
+   page, an overscroll or a full-page capture stays dark. */
+html[data-f="lumen"] { background: #050b14; }
