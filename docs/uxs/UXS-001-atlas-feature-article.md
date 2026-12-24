@@ -1,6 +1,6 @@
 # UXS-001 — Atlas feature article
 
-> **Status** · Draft v0.1 · 2026-12-24  
+> **Status** · Draft v0.2 · 2026-12-24  
 > **Visual fidelity** · Verified against prototype (the mock-up, `web/mockup/migration.html`)  
 > **IA anchor** · IA §surfaces/atlas · IA §topbar-patterns/global-bar · IA §shared-tokens  
 > **Related PRD** · PRD-004  
@@ -80,6 +80,7 @@ in the mono family, upper case, letter-spaced 0.1em to 0.22em; map place names i
 │ │ ② note   │ month line                  │ │
 │ └──────────┴─────────────────────────────┘ │
 │   body · sketch (wide) · to scale (wide)   │
+│   plate (centred, with its label)          │
 │   photo · annotated photo (wide)           │
 │   pull quote (wide, centred)               │
 │   the science · the data (two boxes)       │
@@ -97,6 +98,7 @@ in the mono family, upper case, letter-spaced 0.1em to 0.22em; map place names i
 | Locator | A pale two-tone globe (blue water, cream land) with a soft shadow, a red box on the mapped area and the word DETAIL. |
 | Calendar | Twelve month columns with hairlines. One row per phase: a coloured band over its months, its name inside in mono capitals, a pointed end when the phase is travel. A vertical marker on the chosen month. On the phone the bands carry no text; the legend names them. |
 | Annotated photo | Labels in mono capitals with one line of text, a thin white leader and a yellow dot on the subject. |
+| Plate | One ink and wash illustration of the subject, at most 900px wide, on the paper with no ground of its own, before the last section. Under it, centred: the common name in mono capitals, the scientific name in display italic, one line on what to look for, and a stamp saying it is generated and what it was checked against. |
 | To scale | House-style flat silhouettes (slate `#2b3440`) on one ruler with a diver, smallest at the top; this article's subject at full strength, the others at 42 percent. |
 
 ## Component states
@@ -135,5 +137,6 @@ Static appearance per state. No timing and no transitions.
 
 ## Changelog
 
+- v0.2 · 2026-12-24 · The plate figure added; the scale figure uses house silhouettes.
 - v0.1 · 2026-12-24 · Written from the mock-up after the owner's review of the map, calendar, locator, callouts and
   the composition under the map. The scale silhouettes are house graphics; the plates do not exist yet.
