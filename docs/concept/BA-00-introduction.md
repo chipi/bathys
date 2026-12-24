@@ -176,7 +176,7 @@ The owner went through the 57 open questions of BA-04 §21 on
 |---------|-------|-------|
 | Decided and moved to BA-04 §21.4, with the decision applied in BA-02 to BA-06 and the slice-1 brief | 23 | 19 owner decisions and 4 measure questions (OQ-08, OQ-35, OQ-36, OQ-37) |
 | Assigned a closing point: 11 to the planned RFCs (RFC-001 to RFC-004, RFC-006 and the platform RFC) and 18 to a slice or test (12 and 30 at the walk-through; OQ-20 was removed afterward with RFC-005) | 29 | BA-04 §21.1 and §21.3, "Closes at" column; `docs/adr/BA_TA.md` §map |
-| Closed or removed after the walk-through (owner, 2026-12-23: Bathys is not an API hub) | 2 | OQ-15 (only Bathys's own pages call the API) and OQ-20 (no dataset releases); BA-04 §21.4 |
+| Closed or removed after the walk-through (owner, 2026-12-23: Bathys is not an API hub; confirmed 2026-12-24) | 1 | OQ-20 (no dataset releases); BA-04 §21.4. OQ-15 is open again: decide later (owner, 2026-12-24) |
 | Still open | 3 | OQ-61 (a main open item: both options revisited before production); OQ-47 and OQ-52 (a first rights check ran 2026-12-23; unread sources stay open; results in `docs/research/2026-12-23-rights-check.md`) |
 
 Three decisions touch earlier text and are worth knowing: the web app

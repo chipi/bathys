@@ -1133,8 +1133,8 @@ For graph-shaped reads the platform has a proposed graph API
 returning one `graph-slice/1` shape. Bathys does not depend on it
 until it is accepted.
 
-Who may call the API is closed (OQ-15, §21.4): only Bathys's own
-pages. Routes that serve third-party series carry no promise to
+Today only Bathys's own pages call the API; whether anyone else may is
+open, to be decided later (OQ-15, §21.2). Routes that serve third-party series carry no promise to
 outside callers; the contract (RFC-002) covers what the pages need,
 with pagination and versioning for Bathys's own use.
 
@@ -1389,13 +1389,15 @@ marked "mock-up" is the clickable mock-up in `web/mockup/`.
 
 ### 21.2 Owner decision
 
-Three questions stay open. The owner decided the others on 2026-12-23;
-they are in §21.4.
+Four questions stay open. The owner decided the others on 2026-12-23;
+they are in §21.4. OQ-15 was recorded as closed on 2026-12-23 but the
+owner had chosen "Decide later"; it is open again (owner, 2026-12-24).
 
 | ID | Question and context | Decider | Status | Raised in |
 |----|---------------------|---------|--------|-----------|
 | OQ-47 | Rights verification: every redistribution field (what may be shown, and the credit) marked "to verify" needs the provider's terms read. This covers the MVP sources (temperature anomaly product, storm-track feed, region geometry) and the six structured sources of v0.4 (BA-03 §2.1, §3.3, §3.4, §4.4). High priority | Owner | First pass done 2026-12-23: sources it could read are updated in BA-03; those it could not read stay "to verify" and need a normal browser session or a letter to the provider. Non-commercial or unclear terms are flagged to the owner. Results in `docs/research/2026-12-23-rights-check.md` | BA-03 §10, BA-06 §11 |
 | OQ-52 | The terms of the JAMSTEC image library and the IFREMER media library. Only images whose terms allow it are used, each credited | Owner | First pass done 2026-12-23: IFREMER is per image (CC-BY and CC0 usable); JAMSTEC's image terms could not be opened, so its images are not used yet. Results in `docs/research/2026-12-23-rights-check.md` | BA-06 §11 |
+| OQ-15 | Who may call the read API beyond Bathys's own pages. Today only Bathys's own pages call it, as an internal contract; Bathys is not an API hub and distributes no data (owner, confirmed 2026-12-24: a conservative start) | Owner | Decide later (owner, 2026-12-23; 2026-12-24) | §16.1, §20 |
 | OQ-61 | Sentinel-2 cloudless land imagery by EOX: the prototype keeps the fetched tiles. Two options: ask EOX about bulk fetching for self-hosting, or process Copernicus Sentinel-2 ourselves or buy the regional product (BA-03 §1.13) | Owner | Main open item (owner, 2026-12-23): both options are revisited before production | BA-03 §1.13 |
 
 ### 21.3 Prototype/measure
@@ -1423,6 +1425,18 @@ they are in §21.4.
 
 ### 21.4 Closed or removed
 
+Reviewed with the owner on 2026-12-24, after an audit of the rules
+attributed to the owner on 2026-12-22 and 2026-12-23 against the owner's
+own messages and answers: the owner confirms, as decisions of
+2026-12-24, that Bathys is not an API hub and distributes no data (a
+conservative start: no public data API, no dataset releases, no
+downloads, MCP explains and does not export, the reuse kit offers no
+data); the scope v0.4 removals (no text corpus, no claims or entities
+extracted from text, no podcasts, the Close Listening enrichers not
+used); and "Bathys is for everyone" (every current phone and browser,
+WCAG 2.1 AA, a 2D form of every 3D scene, mobile Lighthouse as the
+gate). OQ-15 is open again (§21.2).
+
 | ID | What happened |
 |----|---------------|
 | OQ-02 | Resolved: mobile-first. Mobile is the primary design and performance target; desktop is a progressive enhancement; the particle count scales to the device; touch is the primary interaction |
@@ -1434,7 +1448,6 @@ they are in §21.4.
 | OQ-11 | Closed 2026-12-23: CesiumJS renders the globe and the explorer (ADR-001). MapLibre is dropped from the explorer; the 2D analytical maps are OQ-34 |
 | OQ-12 | Removed in v0.4: no news, no podcasts, no text corpus |
 | OQ-13 | Decided (owner, 2026-12-23): the Lab's decompression simulator waits for the validation of Abyss's engine; the other Lab tools ship first. §5 |
-| OQ-15 | Closed (owner, 2026-12-23): only Bathys's own pages call the API, which is an internal contract; no public data API, so no anonymous-caller policy. §16.1, §20 |
 | OQ-18 | Decided (owner, 2026-12-23, ✅ LOCKED): no browser storage at all, like Orrery. §4.1, §20 |
 | OQ-19 | Decided (owner, 2026-12-23): Bathys's own text, stories and illustrations are CC BY 4.0; code stays MIT; provider data keeps its own licences. §10.3, [`CONTENT-LICENSE.md`](https://github.com/chipi/bathys/blob/main/CONTENT-LICENSE.md) |
 | OQ-20 | Removed (owner, 2026-12-23): no dataset releases; Bathys is not an API hub, so RFC-005 is not written. §16.3, §20 |
