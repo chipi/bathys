@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-24T13:32:34+00:00",
+ "generated_at": "2026-12-24T14:02:15+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -256,6 +256,78 @@
    "item": "Scale silhouette: sardine",
    "what": "A flat silhouette for the \"to scale\" figure",
    "made": "Generated with Higgsfield (nano_banana_3, job 0ca57cc7-7b3b-4080-92d6-09d02cc598ac, 2026-12-24); cream ground removed, cropped to the animal, resized to 1200 px wide. Checked against Pacific sardine (Sardinops sagax) 01.jpg (CC BY 2.5): One dorsal fin at mid-body, forked tail, a row of spots, slender body: match. The reference is a photograph of a shoal, not a plate, so fin detail is weakly checked; the dorsal fin may be too tall. Prompt: Flat infographic silhouette of one small sardine (Sardinops sagax, Clupeidae, herring family), exact lateral view facing left, the whole fish centred with wide margins. Solid dark slate (#2b3440) shape with a slightly lighter slate lower half, a curved gill-cover line and a single row of seven small dark dots along the side. Clean smooth vector edges. Outline: elongated torpedo-shaped body about five times as long as deep, pointed snout, big eye, one small triangular dorsal fin exactly at mid-body with a short base, tiny pelvic fin below it, small anal fin far back, narrow tail stalk, deeply forked tail with two equal pointed lobes. No tall fins, no finlets, no shark features. Plain flat cream background (#f4efe4). No text, no labels, no border, no shadow, no water.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Plate: humpback",
+   "what": "An ink and wash plate of the animal",
+   "made": "Generated with Higgsfield (nano_banana_3, job 601b837f-9004-41c9-ae38-db5fb51bed58, 2026-12-24); cream ground removed, cropped to the animal, resized to 1800 px wide. Checked against Megaptera novaeangliae NOAA.jpg (Public domain): Long knobbly pectoral fins, head tubercles, throat grooves, small dorsal fin on a hump: match. The fluke is turned toward the viewer. Prompt: Scientific illustration of a single adult humpback whale (Megaptera novaeangliae) in exact side profile, swimming left, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey for the body and a soft pale teal for highlights, in the manner of a modern editorial natural-history plate. Anatomically accurate: very long knobbly pectoral fin about one third of body length, small dorsal fin on a hump two thirds back, throat grooves, tubercles on the head, broad notched tail fluke. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Plate: blue",
+   "what": "An ink and wash plate of the animal",
+   "made": "Generated with Higgsfield (nano_banana_3, job 0830d175-d699-43e0-a7a5-a482a65e03fa, 2026-12-24); cream ground removed, cropped to the animal, resized to 1800 px wide. Checked against Balaenoptera musculus NOAA.jpg (Public domain): Mottled skin, throat grooves, small dorsal fin far back, short pectoral fin: match. The body is stouter than in the reference; the fluke is turned toward the viewer. Prompt: Scientific illustration of a single adult blue whale (Balaenoptera musculus) in exact side profile, swimming left, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey for the body and a soft pale teal for highlights, in the manner of a modern editorial natural-history plate. Anatomically accurate: very long slender streamlined body, broad flat U-shaped head with a single ridge, mottled blue-grey skin with pale blotches, long throat grooves reaching the navel, tiny dorsal fin set far back near the tail, short slim pointed pectoral fin, wide tail fluke. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Plate: gray",
+   "what": "An ink and wash plate of the animal",
+   "made": "Generated with Higgsfield (nano_banana_3, job a7e6189d-ff65-4d3f-90a9-b6cfcd071426, 2026-12-24); cream ground removed, cropped to the animal, resized to 1800 px wide. Checked against Eschrichtius robustus NOAA.jpg (Public domain): No dorsal fin, hump and knuckles, barnacle patches, arched head, paddle-shaped pectoral fin: match. Prompt: Scientific illustration of a single adult gray whale (Eschrichtius robustus) in exact side profile, swimming left, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey for the body and a soft pale teal for highlights, in the manner of a modern editorial natural-history plate. Anatomically accurate: robust body, narrow arched head, slate-grey skin heavily mottled with pale patches and clusters of barnacles on the head and back, no dorsal fin but a low hump followed by a row of small knuckles along the rear back, two to five short throat creases, short paddle-shaped pectoral fin, broad notched tail fluke. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Plate: orca",
+   "what": "An ink and wash plate of the animal",
+   "made": "Generated with Higgsfield (nano_banana_3, job 9f5a4d3f-6d0f-474f-9028-026a4283dc80, 2026-12-24); cream ground removed, cropped to the animal, resized to 1800 px wide. Checked against Orcinus orca NOAA 2.jpg (Public domain): Tall dorsal fin, eye patch, saddle patch, white jaw, belly and flank patch, rounded pectoral fin: match. The dorsal fin leans back more than the reference male's. Prompt: Scientific illustration of a single adult male killer whale, orca (Orcinus orca), in exact side profile, swimming left, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-black for the body and a soft pale teal for highlights, white eye patch, white lower jaw and belly, pale grey saddle patch behind the dorsal fin, in the manner of a modern editorial natural-history plate. Anatomically accurate: very tall straight triangular dorsal fin, large rounded paddle-shaped pectoral fin, blunt rounded head. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Plate: hammer",
+   "what": "An ink and wash plate of the animal",
+   "made": "Generated with Higgsfield (nano_banana_3, job bc43ef26-7fb0-4836-937d-329b8640dcf9, 2026-12-24); cream ground removed, cropped to the animal, resized to 1800 px wide. Checked against Scalloped hammerhead (Duane Raver).png (Public domain): First and second dorsal fins, pectoral, pelvic and anal fins, long upper tail lobe, five gill slits: match. The head is turned toward the viewer on purpose; its scalloped edge is faint. Prompt: Scientific illustration of a single adult scalloped hammerhead shark (Sphyrna lewini) in side profile swimming left, with the head turned slightly toward the viewer so the wide flat hammer-shaped head is clearly visible, mouth closed, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey for the body and a soft pale teal for highlights, pale belly, in the manner of a modern editorial natural-history plate. Anatomically accurate, with exactly these fins and no others: one tall pointed first dorsal fin above the pectoral fins, one small second dorsal fin near the tail, a pair of long sickle-shaped pectoral fins, a pair of small pelvic fins, one small anal fin below the second dorsal fin, and a tail with a very long upper lobe and a short lower lobe. Five gill slits. The front edge of the head is arched with a central notch and scalloped indentations, an eye at each tip. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
+   "used_on": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ]
+  },
+  {
+   "section": "Generated illustrations",
+   "item": "Plate: sardine",
+   "what": "An ink and wash plate of the animal",
+   "made": "Generated with Higgsfield (nano_banana_3, job 9add3a55-3ace-4da6-9e3a-0a32d9bba5e3, 2026-12-24); cream ground removed, cropped to the animal, resized to 1800 px wide. Checked against Pacific sardine (Sardinops sagax) 01.jpg (CC BY 2.5): One dorsal fin at mid-body, forked tail, a row of spots, pelvic fin under the dorsal fin: match. The reference is a photograph of a shoal, so fin detail is weakly checked; the dorsal fin may be too tall. Prompt: Scientific illustration of a single sardine, the pilchard Sardinops sagax (Clupeidae, herring family), exact lateral view facing left, the whole fish in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey along the back and a soft pale teal-silver on the flanks and belly, in the manner of a modern editorial natural-history plate. Anatomically accurate: elongated torpedo-shaped body about five times as long as deep, pointed snout, large eye, gill cover with fine radiating ridges, small scales, a single row of small dark spots along the upper flank, ONE small soft-rayed dorsal fin with a short base exactly at mid-body, no second dorsal fin, no finlets, small pectoral fin low behind the gill cover, tiny pelvic fin below the dorsal fin, small anal fin far back, narrow tail stalk, deeply forked tail with two equal pointed lobes. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
    "used_on": [
     {
      "page": "migration.html",

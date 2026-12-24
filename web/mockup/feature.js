@@ -235,6 +235,9 @@
 
   const blocks = A.body.map(([t, a, b, c]) => {
     if (t === "scale") return scale();
+    if (t === "plate") { const g = GR && GR["plate-" + SIZES[id]]; if (!g) return "";
+      return `<figure class="ft-fig ft-wide ft-plate"><img src="${g.file}" alt="Illustration of a ${esc(g.name.toLowerCase())} seen from the side" loading="lazy" style="aspect-ratio:${g.aspect}">
+        <figcaption><span class="pl-name">${esc(g.name)}</span><i>${esc(g.sci)}</i><span class="pl-look">${esc(g.look)}</span><span class="stamp">Illustration generated for Bathys (Higgsfield), checked against ${esc(g.reference.file.replace(/\.[a-z]+$/i, ""))} · <a href="colophon.html">how it was made</a></span></figcaption></figure>`; }
     if (t === "afig") return afig(a, b, c);
     if (t === "p") return `<p>${esc(a)}</p>`;
     if (t === "h") return `<h2><span class="ft-label">${esc(P.name)}</span>${esc(a)}</h2>`;

@@ -130,5 +130,155 @@
   },
   "check": "One dorsal fin at mid-body, forked tail, a row of spots, slender body: match. The reference is a photograph of a shoal, not a plate, so fin detail is weakly checked; the dorsal fin may be too tall.",
   "checked_by": "Claude, by eye against the reference; the owner's review is pending"
+ },
+ "plate-humpback": {
+  "file": "img/graphics/plate-humpback.png",
+  "aspect": 2.41,
+  "style": "ink and wash",
+  "name": "Humpback whale",
+  "sci": "Megaptera novaeangliae",
+  "look": "Pectoral fins a third of the body long, knobs on the head, a small dorsal fin on a hump.",
+  "tool": "Higgsfield",
+  "model": "nano_banana_3",
+  "job_id": "601b837f-9004-41c9-ae38-db5fb51bed58",
+  "date": "2026-12-24",
+  "prompt": "Scientific illustration of a single adult humpback whale (Megaptera novaeangliae) in exact side profile, swimming left, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey for the body and a soft pale teal for highlights, in the manner of a modern editorial natural-history plate. Anatomically accurate: very long knobbly pectoral fin about one third of body length, small dorsal fin on a hump two thirds back, throat grooves, tubercles on the head, broad notched tail fluke. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
+  "modifications": [
+   "cream ground removed",
+   "cropped to the animal",
+   "resized to 1800 px wide"
+  ],
+  "reference": {
+   "file": "Megaptera novaeangliae NOAA.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Megaptera_novaeangliae_NOAA.jpg",
+   "licence": "Public domain"
+  },
+  "check": "Long knobbly pectoral fins, head tubercles, throat grooves, small dorsal fin on a hump: match. The fluke is turned toward the viewer.",
+  "checked_by": "Claude, by eye against the reference; the owner's review is pending"
+ },
+ "plate-blue": {
+  "file": "img/graphics/plate-blue.png",
+  "aspect": 4.157,
+  "style": "ink and wash",
+  "name": "Blue whale",
+  "sci": "Balaenoptera musculus",
+  "look": "A long, slender, mottled body with a tiny dorsal fin far back near the tail.",
+  "tool": "Higgsfield",
+  "model": "nano_banana_3",
+  "job_id": "0830d175-d699-43e0-a7a5-a482a65e03fa",
+  "date": "2026-12-24",
+  "prompt": "Scientific illustration of a single adult blue whale (Balaenoptera musculus) in exact side profile, swimming left, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey for the body and a soft pale teal for highlights, in the manner of a modern editorial natural-history plate. Anatomically accurate: very long slender streamlined body, broad flat U-shaped head with a single ridge, mottled blue-grey skin with pale blotches, long throat grooves reaching the navel, tiny dorsal fin set far back near the tail, short slim pointed pectoral fin, wide tail fluke. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
+  "modifications": [
+   "cream ground removed",
+   "cropped to the animal",
+   "resized to 1800 px wide"
+  ],
+  "reference": {
+   "file": "Balaenoptera musculus NOAA.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Balaenoptera_musculus_NOAA.jpg",
+   "licence": "Public domain"
+  },
+  "check": "Mottled skin, throat grooves, small dorsal fin far back, short pectoral fin: match. The body is stouter than in the reference; the fluke is turned toward the viewer.",
+  "checked_by": "Claude, by eye against the reference; the owner's review is pending"
+ },
+ "plate-gray": {
+  "file": "img/graphics/plate-gray.png",
+  "aspect": 3.396,
+  "style": "ink and wash",
+  "name": "Gray whale",
+  "sci": "Eschrichtius robustus",
+  "look": "No dorsal fin: a low hump and a row of knuckles, and skin crusted with barnacles.",
+  "tool": "Higgsfield",
+  "model": "nano_banana_3",
+  "job_id": "a7e6189d-ff65-4d3f-90a9-b6cfcd071426",
+  "date": "2026-12-24",
+  "prompt": "Scientific illustration of a single adult gray whale (Eschrichtius robustus) in exact side profile, swimming left, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey for the body and a soft pale teal for highlights, in the manner of a modern editorial natural-history plate. Anatomically accurate: robust body, narrow arched head, slate-grey skin heavily mottled with pale patches and clusters of barnacles on the head and back, no dorsal fin but a low hump followed by a row of small knuckles along the rear back, two to five short throat creases, short paddle-shaped pectoral fin, broad notched tail fluke. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
+  "modifications": [
+   "cream ground removed",
+   "cropped to the animal",
+   "resized to 1800 px wide"
+  ],
+  "reference": {
+   "file": "Eschrichtius robustus NOAA.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Eschrichtius_robustus_NOAA.jpg",
+   "licence": "Public domain"
+  },
+  "check": "No dorsal fin, hump and knuckles, barnacle patches, arched head, paddle-shaped pectoral fin: match.",
+  "checked_by": "Claude, by eye against the reference; the owner's review is pending"
+ },
+ "plate-orca": {
+  "file": "img/graphics/plate-orca.png",
+  "aspect": 2.0,
+  "style": "ink and wash",
+  "name": "Killer whale",
+  "sci": "Orcinus orca",
+  "look": "A tall dorsal fin, a white eye patch and a grey saddle behind the fin, which is how each whale is told apart.",
+  "tool": "Higgsfield",
+  "model": "nano_banana_3",
+  "job_id": "9f5a4d3f-6d0f-474f-9028-026a4283dc80",
+  "date": "2026-12-24",
+  "prompt": "Scientific illustration of a single adult male killer whale, orca (Orcinus orca), in exact side profile, swimming left, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-black for the body and a soft pale teal for highlights, white eye patch, white lower jaw and belly, pale grey saddle patch behind the dorsal fin, in the manner of a modern editorial natural-history plate. Anatomically accurate: very tall straight triangular dorsal fin, large rounded paddle-shaped pectoral fin, blunt rounded head. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
+  "modifications": [
+   "cream ground removed",
+   "cropped to the animal",
+   "resized to 1800 px wide"
+  ],
+  "reference": {
+   "file": "Orcinus orca NOAA 2.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Orcinus_orca_NOAA_2.jpg",
+   "licence": "Public domain"
+  },
+  "check": "Tall dorsal fin, eye patch, saddle patch, white jaw, belly and flank patch, rounded pectoral fin: match. The dorsal fin leans back more than the reference male's.",
+  "checked_by": "Claude, by eye against the reference; the owner's review is pending"
+ },
+ "plate-hammer": {
+  "file": "img/graphics/plate-hammer.png",
+  "aspect": 2.429,
+  "style": "ink and wash",
+  "name": "Scalloped hammerhead",
+  "sci": "Sphyrna lewini",
+  "look": "A wide, flat head with a scalloped front edge and an eye at each tip.",
+  "tool": "Higgsfield",
+  "model": "nano_banana_3",
+  "job_id": "bc43ef26-7fb0-4836-937d-329b8640dcf9",
+  "date": "2026-12-24",
+  "prompt": "Scientific illustration of a single adult scalloped hammerhead shark (Sphyrna lewini) in side profile swimming left, with the head turned slightly toward the viewer so the wide flat hammer-shaped head is clearly visible, mouth closed, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey for the body and a soft pale teal for highlights, pale belly, in the manner of a modern editorial natural-history plate. Anatomically accurate, with exactly these fins and no others: one tall pointed first dorsal fin above the pectoral fins, one small second dorsal fin near the tail, a pair of long sickle-shaped pectoral fins, a pair of small pelvic fins, one small anal fin below the second dorsal fin, and a tail with a very long upper lobe and a short lower lobe. Five gill slits. The front edge of the head is arched with a central notch and scalloped indentations, an eye at each tip. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
+  "modifications": [
+   "cream ground removed",
+   "cropped to the animal",
+   "resized to 1800 px wide"
+  ],
+  "reference": {
+   "file": "Scalloped hammerhead (Duane Raver).png",
+   "url": "https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead_(Duane_Raver).png",
+   "licence": "Public domain"
+  },
+  "check": "First and second dorsal fins, pectoral, pelvic and anal fins, long upper tail lobe, five gill slits: match. The head is turned toward the viewer on purpose; its scalloped edge is faint.",
+  "checked_by": "Claude, by eye against the reference; the owner's review is pending"
+ },
+ "plate-sardine": {
+  "file": "img/graphics/plate-sardine.png",
+  "aspect": 2.857,
+  "style": "ink and wash",
+  "name": "Southern African sardine",
+  "sci": "Sardinops sagax",
+  "look": "A slender silver fish with a row of dark spots along its side.",
+  "tool": "Higgsfield",
+  "model": "nano_banana_3",
+  "job_id": "9add3a55-3ace-4da6-9e3a-0a32d9bba5e3",
+  "date": "2026-12-24",
+  "prompt": "Scientific illustration of a single sardine, the pilchard Sardinops sagax (Clupeidae, herring family), exact lateral view facing left, the whole fish in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey along the back and a soft pale teal-silver on the flanks and belly, in the manner of a modern editorial natural-history plate. Anatomically accurate: elongated torpedo-shaped body about five times as long as deep, pointed snout, large eye, gill cover with fine radiating ridges, small scales, a single row of small dark spots along the upper flank, ONE small soft-rayed dorsal fin with a short base exactly at mid-body, no second dorsal fin, no finlets, small pectoral fin low behind the gill cover, tiny pelvic fin below the dorsal fin, small anal fin far back, narrow tail stalk, deeply forked tail with two equal pointed lobes. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
+  "modifications": [
+   "cream ground removed",
+   "cropped to the animal",
+   "resized to 1800 px wide"
+  ],
+  "reference": {
+   "file": "Pacific sardine (Sardinops sagax) 01.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Pacific_sardine_(Sardinops_sagax)_01.jpg",
+   "licence": "CC BY 2.5"
+  },
+  "check": "One dorsal fin at mid-body, forked tail, a row of spots, pelvic fin under the dorsal fin: match. The reference is a photograph of a shoal, so fin detail is weakly checked; the dorsal fin may be too tall.",
+  "checked_by": "Claude, by eye against the reference; the owner's review is pending"
  }
 }
