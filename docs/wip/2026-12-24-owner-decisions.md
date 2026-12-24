@@ -37,15 +37,90 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 
 ## Open
 
-Gathered from the four findings files of wave 1 (`docs/wip/findings/`); asked next, in this order.
+Gathered from the findings files of waves 2 and 3 (`docs/wip/findings/`), merged where several writers asked the
+same thing. Grouped by what they hold up; asked in this order.
+
+### The Globe
 
 | # | Question | What waits on it |
 |---|---|---|
-| O11 | The named parts of the one build | The closing part of fourteen RFCs; proposed by the coordinating session with the build plan |
-| O12 | The heatwave baseline, 1971 to 2000 or 1982 to 2011 | A science question to research, not the owner's; PRD-002, UXS-005 |
+| O20 | What opens when something on the Globe is pressed: the small card, the side panel, or the Atlas panel? The mock-up and RFC-010 give three paths | UXS-004, RFC-010 |
+| O21 | Which Globe layers must show data in V1: every switch the mock-up lists, or only those whose source terms are read? Bleaching, currents, storms and vessel positions are "to verify" | RFC-014, RFC-011, PRD-001, PRD-002 |
+| O22 | Things the mock-up shows that have no source: bottom-water temperature, vessel positions and tracks, the "Expeditions over time" chart; sea ice has unread terms. D11 says drop nothing | RFC-014, routes 7, 15, 16 |
+| O23 | Wreck and vent record layers, and wreck and reef 3D models: in V1? The Globe mock-up has neither; BA-04 says the owner wants models from the start | RFC-010, RFC-011, routes 12 and 13 |
+| O24 | Currents, chlorophyll and the water column: which places, depths and days must V1 show? | RFC-011, RFC-014 |
+| O25 | The time control: only the days V1 has data for, or the record since 1981 loaded before release? | RFC-001, RFC-014 |
+| O26 | Six side buttons (mock-up) or three (PRD-001)? May a phone hide the source under each layer switch? | UXS-004 |
+
+### Pulse and events
+
+| # | Question | What waits on it |
+|---|---|---|
+| O30 | Heatwaves against 1982 to 2011 while anomaly maps stay on 1971 to 2000? The temperature record begins in 1981, so it cannot give 1971 to 2000 thresholds. This amends "one baseline in V1" | RFC-014, PRD-002, UXS-005 |
+| O31 | An event's page cannot be prerendered from files. May it be a shell filled in the browser, with no link preview? | RFC-015, D3 |
+| O32 | "This month in the ocean": the drawn chart, or the six-source strip of BA-02 §4? | PRD-002, RFC-001, RFC-014 |
+| O33 | When a source is late or a job fails, is the date on the value enough, or does the page say the data is late? | RFC-001, UXS-005 |
+| O34 | Is the provider's error estimate shown in V1's evidence panel? The mock-up does not draw it | RFC-003 |
+
+### Stories
+
+| # | Question | What waits on it |
+|---|---|---|
+| O40 | How many stories does V1 ship, and which? The mock-up counts 18 and writes part of one | PRD-003, UXS-006, the writing plan |
+| O41 | Does a guided tour ship with a recorded voice, or are captions read by the visitor's browser? Does the story player stay with only a play button? May a tour leave the Globe? | RFC-008, UXS-006 |
+| O42 | Should a story look like a feature article, or stay a different thing? | UXS-006, UXS-001 |
+
+### Atlas and content
+
+| # | Question | What waits on it |
+|---|---|---|
+| O50 | Are a heatwave, a float and an institute places? The places catalogue holds all three; or do they live only as an event, an asset and an organization | RFC-004, PRD-004 |
+| O51 | Must every operator be an organization entry with sources? Seven operator keys have none, and two are partnerships | RFC-004 |
+| O52 | When the platform gives an object its own id, does the Bathys address stay? | RFC-004, TA §contracts/atlas-id |
+| O53 | Does a reader see what was corrected on an entry, or only when it was checked? | RFC-004, RFC-007 |
+| O54 | Is search by name enough for V1, or should a word inside an article find it? | RFC-012 |
+
+### Science, Lab and the shell
+
+| # | Question | What waits on it |
+|---|---|---|
+| O60 | What does the Science Lens show where there is no chapter? (Drawn in the mock-up: it says nothing on the page has a note yet.) | PRD-005, UXS-003 |
+| O61 | Does the Lab keep its own place in the bar with two sliders? | IA, UXS-003, PRD-006 |
+| O62 | What do the other five words of the Science section row open, or is the row removed? | UXS-007 |
+| O63 | Does the pale aqua of the event figures (`#bdf6e6`) count as the turquoise that is ruled out? | Every UXS |
+| O64 | Is the Library the link audit, the reading room, or both? What does Credits list beyond pictures? | PRD-007, UXS-009 |
+
+### Rights and provenance
+
+| # | Question | What waits on it |
+|---|---|---|
+| O70 | Are non-commercial videos shown, and pictures whose licence also forbids cropping? | RFC-007 |
+| O71 | May a served drawing record keep the brief and the checker's line? Does the Colophon print a brief per drawing or speak by section? | ADR-008, RFC-007, UXS-009 |
+| O72 | May the words a visitor types into search be sent to analytics? | RFC-009 |
+| O73 | Protected areas: is drawing them into tiles and answering point lookups within the provider's terms as read? | RFC-011, RFC-014 |
+
+### Languages
+
+| # | Question | What waits on it |
+|---|---|---|
+| O80 | Does V1, in English only, show the language picker? | UXS-003 |
+| O81 | Do the other thirteen get their own addresses (`/{locale}/...`)? What does "stable" mean? | RFC-013, RFC-015 |
+| O82 | Are sea names and common animal names translated? May a language go public before a reader of it has checked its scientific text? | RFC-013 |
+
+### How the build runs
+
+| # | Question | What waits on it |
+|---|---|---|
+| O90 | The sister product's player is not public. May its make targets and CI files be copied into this public repository, or are they rewritten? | RFC-016 |
+| O91 | Jobs: our own worker now, or build the platform's data jobs first? May the platform pin name a commit not yet on its main branch? | RFC-001, RFC-016 |
+| O92 | May the spike install the web framework and what the extension needs, in a folder of its own? Which development dependencies are approved for the first scaffold? | RFC-017, RFC-016 |
+| O93 | Git tracks none of the mock-up's pictures. May our drawings be committed, and other people's be fetched at build time? | RFC-015, RFC-007 |
+| O94 | The named parts of the one build | The closing part of most RFCs; proposed with the build plan |
+| O95 | The second sea imagery set (956 MB): ship it, replace the older one, or leave it out? | RFC-011 |
 
 ## Changelog
 
+- 2026-12-24 · The open list rebuilt from the findings of waves 2 and 3: 37 questions in eight groups.
 - 2026-12-24 · D9 to D16 answered. Open: the named parts of the build (proposed with the build plan) and the heatwave baseline (to research).
 - 2026-12-24 · D5 to D8 answered; one new open point, the protected-area shapes (with D8).
 - 2026-12-24 · Created with the first four answers.
