@@ -1,0 +1,37 @@
+{
+  "id": "oceanops",
+  "name": "OceanOPS",
+  "kind": "net",
+  "type": "Network",
+  "status": "active",
+  "years": "",
+  "colour": "#8fe0c8",
+  "curio": "Keeps the register of the world's ocean observing platforms.",
+  "lede": "A joint centre of the WMO and IOC-UNESCO that tracks floats, gliders, buoys and ships.",
+  "facts": [
+    {
+      "key": "run_by",
+      "label": "Run by",
+      "value": "WMO and IOC-UNESCO",
+      "sources": []
+    }
+  ],
+  "card": [
+    "run_by"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "emodnet.ec.europa.eu",
+      "url": "https://emodnet.ec.europa.eu/en/use-case/emodnet-physics-win-win-cooperation-oceanops-improve-performance-monitoring-ocean",
+      "kind": "report"
+    },
+    {
+      "id": "s2",
+      "label": "ocean-ops.org",
+      "url": "https://www.ocean-ops.org/strategy/",
+      "kind": "report"
+    }
+  ],
+  "relations": []
+}

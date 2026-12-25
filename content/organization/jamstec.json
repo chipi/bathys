@@ -1,0 +1,50 @@
+{
+  "id": "jamstec",
+  "name": "JAMSTEC",
+  "kind": "gov",
+  "type": "Government agency",
+  "status": "active",
+  "years": "",
+  "colour": "#ff6b81",
+  "curio": "Runs the drilling ship Chikyu and the submersible Shinkai 6500.",
+  "lede": "Japan's agency for marine-earth science and technology.",
+  "pic": "jamstec",
+  "facts": [
+    {
+      "key": "based_in",
+      "label": "Based in",
+      "value": "Japan",
+      "sources": []
+    }
+  ],
+  "card": [
+    "based_in"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "JAMSTEC",
+      "url": "https://www.jamstec.go.jp/e/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "jamstec.go.jp",
+      "url": "https://www.jamstec.go.jp/e/about/equipment/ships/chikyu.html",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "jamstec.go.jp",
+      "url": "https://www.jamstec.go.jp/e/about/equipment/ships/shinkai6500.html",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "jamstec.go.jp",
+      "url": "https://www.jamstec.go.jp/e/about/",
+      "kind": "report"
+    }
+  ],
+  "relations": []
+}

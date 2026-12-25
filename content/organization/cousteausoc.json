@@ -1,0 +1,76 @@
+{
+  "id": "cousteausoc",
+  "name": "The Cousteau Society",
+  "kind": "found",
+  "type": "Non-profit",
+  "status": "active",
+  "years": "1973–",
+  "colour": "#e9c46a",
+  "short": "Cousteau Society",
+  "curio": "Its ship Calypso sank in 1996 and has not been back in service since.",
+  "lede": "The organization Jacques-Yves Cousteau founded in 1973 to explore and protect the ocean. It did not exist at the time of the Conshelf missions; it keeps their record today.",
+  "pic": "calypso",
+  "facts": [
+    {
+      "key": "founded",
+      "label": "Founded",
+      "value": "1973",
+      "sources": []
+    },
+    {
+      "key": "founder",
+      "label": "Founder",
+      "value": "Jacques-Yves Cousteau",
+      "sources": []
+    }
+  ],
+  "card": [
+    "founded",
+    "founder"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "The Cousteau Society",
+      "url": "https://www.cousteau.org/about-us/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "cousteau.org",
+      "url": "https://www.cousteau.org/know/vessels/calypso/",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "Wikipedia (pointer)",
+      "url": "https://en.wikipedia.org/wiki/RV_Calypso",
+      "kind": "pointer"
+    },
+    {
+      "id": "s4",
+      "label": "tourmag.com",
+      "url": "https://www.tourmag.com/La-Calypso-vendue-1-euro-symbolique_a5495.html",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "fr.cousteau.org",
+      "url": "https://fr.cousteau.org/cousteau--mise-a-jour-concernant-calypso_cd2_555.html",
+      "kind": "report"
+    },
+    {
+      "id": "s6",
+      "label": "cousteau.org",
+      "url": "https://www.cousteau.org/know/who-we-are/",
+      "kind": "report"
+    },
+    {
+      "id": "s7",
+      "label": "cousteau.org",
+      "url": "https://cousteau.org/know/inventions/conshelf",
+      "kind": "report"
+    }
+  ],
+  "relations": []
+}

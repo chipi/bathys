@@ -152,10 +152,6 @@ class Check:
             r["name"]: r
             for r in json.loads((schema_dir / "relations.json").read_text(encoding="utf-8"))
         }
-        self.external = (
-            load(schema_dir / "external-ids.json", self.faults, "content/_schema/external-ids.json")
-            or {}
-        )
         # Every file that is there, and the ones that validate. A file counts as present even when
         # it does not load, so one fault does not cascade.
         self.entries, self.singles, self.files = {}, {}, 0
@@ -203,14 +199,14 @@ class Check:
 
     def exists(self, kind, ident):
         if kind == "picture":
-            return ident in self.external.get(kind, []) or ident in self.items("pictures")
+            return ident in self.items("pictures")
         if kind == "graphic":
             return ident in self.items("graphics")
         if kind == "term":
             return ident in self.items("glossary")
         if kind == "view":
             return ident in self.items("data-views")
-        return (kind, ident) in self.entries or ident in self.external.get(kind, [])
+        return (kind, ident) in self.entries
 
     def need(self, where, kind, ident, what=None):
         if not self.exists(kind, ident):

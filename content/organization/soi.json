@@ -1,0 +1,57 @@
+{
+  "id": "soi",
+  "name": "Schmidt Ocean Institute",
+  "kind": "found",
+  "type": "Foundation",
+  "status": "active",
+  "years": "",
+  "colour": "#c792ea",
+  "short": "SOI",
+  "curio": "Gives scientists ship time on RV Falkor (too) at no cost.",
+  "lede": "A philanthropic foundation that operates the research vessel Falkor (too) and the robot SuBastian.",
+  "pic": "soi",
+  "facts": [
+    {
+      "key": "based_in",
+      "label": "Based in",
+      "value": "United States",
+      "sources": []
+    }
+  ],
+  "card": [
+    "based_in"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Schmidt Ocean Institute",
+      "url": "https://schmidtocean.org",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "schmidtocean.org",
+      "url": "https://schmidtocean.org/apply/",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "schmidtocean.org",
+      "url": "https://schmidtocean.org/about/",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "schmidtocean.org",
+      "url": "https://schmidtocean.org/technology/robotic-platforms/4500-m-remotely-operated-vehicle-rov/",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "schmidtocean.org",
+      "url": "https://schmidtocean.org/contact/",
+      "kind": "report"
+    }
+  ],
+  "relations": []
+}

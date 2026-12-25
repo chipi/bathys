@@ -1,0 +1,56 @@
+{
+  "id": "rs",
+  "name": "Royal Society",
+  "kind": "inst",
+  "type": "Scientific academy",
+  "status": "active",
+  "years": "",
+  "colour": "#d9c27a",
+  "curio": "Organised the Challenger expedition with the Royal Navy.",
+  "lede": "The United Kingdom's academy of sciences, which organised the Challenger expedition of 1872 to 1876.",
+  "pic": "hms-challenger",
+  "facts": [
+    {
+      "key": "based_in",
+      "label": "Based in",
+      "value": "London",
+      "sources": []
+    }
+  ],
+  "card": [
+    "based_in"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "utmsi.utexas.edu",
+      "url": "https://utmsi.utexas.edu/science-and-the-sea/radio-program/challenger-expedition/",
+      "kind": "report"
+    },
+    {
+      "id": "s2",
+      "label": "Wikipedia (pointer)",
+      "url": "https://en.wikipedia.org/wiki/Challenger_expedition",
+      "kind": "pointer"
+    },
+    {
+      "id": "s3",
+      "label": "rmg.co.uk",
+      "url": "https://www.rmg.co.uk/collections/research-guides/research-guide-challenger-expedition-1872-1876",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "royalsociety.org",
+      "url": "https://royalsociety.org/about-us/who-we-are/",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "Wikipedia (pointer)",
+      "url": "https://en.wikipedia.org/wiki/Royal_Society",
+      "kind": "pointer"
+    }
+  ],
+  "relations": []
+}

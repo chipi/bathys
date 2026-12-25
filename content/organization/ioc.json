@@ -1,0 +1,43 @@
+{
+  "id": "ioc",
+  "name": "IOC-UNESCO",
+  "kind": "igo",
+  "type": "Intergovernmental",
+  "status": "active",
+  "years": "",
+  "colour": "#6fb7ff",
+  "curio": "Coordinates the UN Ocean Decade and co-manages the GEBCO seafloor grid.",
+  "lede": "The Intergovernmental Oceanographic Commission of UNESCO, based in Paris.",
+  "facts": [
+    {
+      "key": "based_in",
+      "label": "Based in",
+      "value": "Paris",
+      "sources": []
+    }
+  ],
+  "card": [
+    "based_in"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "ioc.unesco.org",
+      "url": "https://www.ioc.unesco.org/en",
+      "kind": "report"
+    },
+    {
+      "id": "s2",
+      "label": "gebco.net",
+      "url": "https://www.gebco.net/about-us/overview",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "unesco.org.uk",
+      "url": "https://unesco.org.uk/site/assets/files/3028/the_united_nations_decade_of_ocean_science_for_sustainable_development_2021-2030_implementation_plan-_summary.pdf",
+      "kind": "report"
+    }
+  ],
+  "relations": []
+}

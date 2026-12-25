@@ -1,0 +1,38 @@
+{
+  "id": "pogo",
+  "name": "POGO",
+  "kind": "net",
+  "type": "Network",
+  "status": "active",
+  "years": "",
+  "colour": "#e0b48f",
+  "curio": "58 members in 34 countries.",
+  "lede": "The Partnership for Observation of the Global Ocean.",
+  "facts": [
+    {
+      "key": "members",
+      "label": "Members",
+      "value": "58",
+      "sources": []
+    },
+    {
+      "key": "countries",
+      "label": "Countries",
+      "value": "34",
+      "sources": []
+    }
+  ],
+  "card": [
+    "members",
+    "countries"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "pogo-ocean.org",
+      "url": "https://pogo-ocean.org/who-is-pogo/members/",
+      "kind": "report"
+    }
+  ],
+  "relations": []
+}

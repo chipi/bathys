@@ -1,0 +1,88 @@
+{
+  "id": "whoi",
+  "name": "Woods Hole Oceanographic Institution",
+  "kind": "inst",
+  "type": "Research institute",
+  "status": "active",
+  "years": "1930–",
+  "colour": "#f2b84b",
+  "short": "WHOI",
+  "curio": "Home of Alvin, the crewed submersible in service since 1964.",
+  "lede": "An independent research institute on Cape Cod, founded in 1930. It runs the crewed submersible Alvin, the robots Jason and Sentry, and the research ship Atlantis, which the US Navy owns.",
+  "pic": "alvin",
+  "facts": [
+    {
+      "key": "founded",
+      "label": "Founded",
+      "value": "1930",
+      "sources": []
+    },
+    {
+      "key": "based_in",
+      "label": "Based in",
+      "value": "Woods Hole, Massachusetts",
+      "sources": []
+    },
+    {
+      "key": "ror",
+      "label": "ROR",
+      "value": "03zbnzt98",
+      "sources": []
+    },
+    {
+      "key": "wikidata",
+      "label": "Wikidata",
+      "value": "Q1404053",
+      "sources": []
+    }
+  ],
+  "card": [
+    "founded",
+    "based_in"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "WHOI",
+      "url": "https://www.whoi.edu/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "whoi.edu",
+      "url": "https://www.whoi.edu/press-room/news-release/alvin-60",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "whoi.edu",
+      "url": "https://www.whoi.edu/who-we-are/about-us/",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "whoi.edu",
+      "url": "https://www.whoi.edu/who-we-are/",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "Wikipedia (pointer)",
+      "url": "https://en.wikipedia.org/wiki/Woods_Hole,_Massachusetts",
+      "kind": "pointer"
+    },
+    {
+      "id": "s6",
+      "label": "ndsf.whoi.edu",
+      "url": "https://ndsf.whoi.edu/",
+      "kind": "report"
+    },
+    {
+      "id": "s7",
+      "label": "whoi.edu",
+      "url": "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/",
+      "kind": "report"
+    }
+  ],
+  "relations": []
+}

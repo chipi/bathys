@@ -1,0 +1,753 @@
+{
+  "sil-humpback": {
+    "file": "img/graphics/sil-humpback.png",
+    "aspect": 2.871,
+    "style": "flat silhouette",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "Megaptera novaeangliae NOAA.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Megaptera_novaeangliae_NOAA.jpg",
+      "licence": "Public domain"
+    }
+  },
+  "sil-blue": {
+    "file": "img/graphics/sil-blue.png",
+    "aspect": 5.24,
+    "style": "flat silhouette",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "Balaenoptera musculus NOAA.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Balaenoptera_musculus_NOAA.jpg",
+      "licence": "Public domain"
+    }
+  },
+  "sil-gray": {
+    "file": "img/graphics/sil-gray.png",
+    "aspect": 3.692,
+    "style": "flat silhouette",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "Eschrichtius robustus NOAA.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Eschrichtius_robustus_NOAA.jpg",
+      "licence": "Public domain"
+    }
+  },
+  "sil-orca": {
+    "file": "img/graphics/sil-orca.png",
+    "aspect": 1.92,
+    "style": "flat silhouette",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "Orcinus orca NOAA 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Orcinus_orca_NOAA_2.jpg",
+      "licence": "Public domain"
+    }
+  },
+  "sil-hammer": {
+    "file": "img/graphics/sil-hammer.png",
+    "aspect": 2.575,
+    "style": "flat silhouette",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "Scalloped hammerhead (Duane Raver).png",
+      "url": "https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead_(Duane_Raver).png",
+      "licence": "Public domain"
+    }
+  },
+  "sil-sardine": {
+    "file": "img/graphics/sil-sardine.png",
+    "aspect": 3.217,
+    "style": "flat silhouette",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "Pacific sardine (Sardinops sagax) 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pacific_sardine_(Sardinops_sagax)_01.jpg",
+      "licence": "CC BY 2.5"
+    }
+  },
+  "plate-humpback": {
+    "file": "img/graphics/plate-humpback.png",
+    "aspect": 2.41,
+    "style": "ink and wash",
+    "name": "Humpback whale",
+    "sci": "Megaptera novaeangliae",
+    "look": "Pectoral fins up to 30 percent of the body's length, knobs on the head, a small dorsal fin on a hump.",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "Megaptera novaeangliae NOAA.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Megaptera_novaeangliae_NOAA.jpg",
+      "licence": "Public domain"
+    }
+  },
+  "plate-blue": {
+    "file": "img/graphics/plate-blue.png",
+    "aspect": 4.157,
+    "style": "ink and wash",
+    "name": "Blue whale",
+    "sci": "Balaenoptera musculus",
+    "look": "A long, slender, mottled body with a tiny dorsal fin far back near the tail.",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "Balaenoptera musculus NOAA.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Balaenoptera_musculus_NOAA.jpg",
+      "licence": "Public domain"
+    }
+  },
+  "plate-gray": {
+    "file": "img/graphics/plate-gray.png",
+    "aspect": 3.396,
+    "style": "ink and wash",
+    "name": "Gray whale",
+    "sci": "Eschrichtius robustus",
+    "look": "No dorsal fin: a low hump and a row of knuckles, and skin crusted with barnacles.",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "Eschrichtius robustus NOAA.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Eschrichtius_robustus_NOAA.jpg",
+      "licence": "Public domain"
+    }
+  },
+  "plate-orca": {
+    "file": "img/graphics/plate-orca.png",
+    "aspect": 2,
+    "style": "ink and wash",
+    "name": "Killer whale",
+    "sci": "Orcinus orca",
+    "look": "A white eye patch and a grey saddle behind the dorsal fin. The shape of the saddle and the nicks in the fin are how each whale is told apart.",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "Orcinus orca NOAA 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Orcinus_orca_NOAA_2.jpg",
+      "licence": "Public domain"
+    }
+  },
+  "plate-hammer": {
+    "file": "img/graphics/plate-hammer.png",
+    "aspect": 2.429,
+    "style": "ink and wash",
+    "name": "Scalloped hammerhead",
+    "sci": "Sphyrna lewini",
+    "look": "A wide, flat head with a scalloped front edge and an eye at each tip.",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "Scalloped hammerhead (Duane Raver).png",
+      "url": "https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead_(Duane_Raver).png",
+      "licence": "Public domain"
+    }
+  },
+  "plate-sardine": {
+    "file": "img/graphics/plate-sardine.png",
+    "aspect": 2.857,
+    "style": "ink and wash",
+    "name": "Southern African sardine",
+    "sci": "Sardinops sagax",
+    "look": "A slender silver fish with a row of dark spots along its side.",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "Pacific sardine (Sardinops sagax) 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pacific_sardine_(Sardinops_sagax)_01.jpg",
+      "licence": "CC BY 2.5"
+    }
+  },
+  "sketch-humpbacks-polynesia": {
+    "file": "img/graphics/sketch-humpbacks-polynesia.jpg",
+    "aspect": 2.431,
+    "style": "ink and wash diagram",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "labels": [
+      [
+        3,
+        4,
+        "Antarctica · January to March",
+        "The feast: krill in cold water, building fat for the year"
+      ],
+      [
+        53,
+        4,
+        "French Polynesia · July to November",
+        "The fast: warm, calm water close to shore, a calf, and little food"
+      ]
+    ],
+    "note": "Krill are drawn far larger than life; the two scenes are not to one scale.",
+    "reference": {
+      "file": "Megaptera novaeangliae NOAA.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Megaptera_novaeangliae_NOAA.jpg",
+      "licence": "Public domain"
+    }
+  },
+  "sketch-sardine-run": {
+    "file": "img/graphics/sketch-sardine-run.jpg",
+    "aspect": 2.431,
+    "style": "ink and wash diagram",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "labels": [
+      [
+        0,
+        0,
+        "Where the shelf is wider",
+        "A wide shelf: a broad band of cool water between the beach and the warm Agulhas Current (orange)"
+      ],
+      [
+        0,
+        0,
+        "Waterfall Bluff, the gateway",
+        "The shelf narrows and the warm current comes close; the shoals squeeze through when an eddy opens the way (a hypothesis)"
+      ]
+    ],
+    "note": "After Fréon et al. 2010. Schematic: the colours stand for cool and warm water, and nothing is to scale.",
+    "reference": {
+      "file": "Pacific sardine (Sardinops sagax) 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pacific_sardine_(Sardinops_sagax)_01.jpg",
+      "licence": "CC BY 2.5"
+    }
+  },
+  "sketch-galapagos-hammerheads": {
+    "file": "img/graphics/sketch-galapagos-hammerheads.jpg",
+    "aspect": 2.431,
+    "style": "ink and wash diagram",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "labels": [
+      [
+        0,
+        0,
+        "By day",
+        "A school holds beside the island's wall, in the current"
+      ],
+      [
+        0,
+        0,
+        "By night",
+        "Many sharks leave for open water, probably to feed, and are back around dawn"
+      ]
+    ],
+    "note": "After Hearn et al. 2010. Schematic, not to scale.",
+    "reference": {
+      "file": "Scalloped hammerhead (Duane Raver).png",
+      "url": "https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead_(Duane_Raver).png",
+      "licence": "Public domain"
+    }
+  },
+  "sketch-southern-residents": {
+    "file": "img/graphics/sketch-southern-residents.jpg",
+    "aspect": 2.431,
+    "style": "ink and wash diagram",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "labels": [
+      [
+        0,
+        0,
+        "Summer, inland",
+        "Haro Strait and the San Juan Islands: hunting Chinook salmon bound for the Fraser River"
+      ],
+      [
+        0,
+        0,
+        "Winter, the outer coast",
+        "K and L pods range south along the open coast, mostly after Chinook"
+      ]
+    ],
+    "note": "After Hanson et al. 2021 for winter and the earlier studies it cites for summer. Schematic, not to scale.",
+    "reference": {
+      "file": "Orcinus orca NOAA 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Orcinus_orca_NOAA_2.jpg",
+      "licence": "Public domain"
+    }
+  },
+  "sketch-blue-whales": {
+    "file": "img/graphics/sketch-blue-whales.jpg",
+    "aspect": 2.431,
+    "style": "ink and wash diagram",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "labels": [
+      [
+        0,
+        0,
+        "The Costa Rica Dome",
+        "Cold, rich water bulges up under a thin warm layer. Blue whales gather mostly on its western side, where krill are thick"
+      ]
+    ],
+    "note": "Schematic: the dome is hundreds of kilometres across, and krill are drawn far larger than life. Schematic, not to scale: krill live mostly 50 to 200 m down and west of the crest, not at the surface above it.",
+    "reference": {
+      "file": "Balaenoptera musculus NOAA.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Balaenoptera_musculus_NOAA.jpg",
+      "licence": "Public domain"
+    }
+  },
+  "diver": {
+    "file": "img/graphics/sil-diver.png",
+    "aspect": 3.237,
+    "length_m": 2.2,
+    "style": "flat silhouette",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "none",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "story-trieste": {
+    "file": "img/graphics/story-trieste.jpg",
+    "aspect": 1.778,
+    "style": "blueprint",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "the vessel description in the expedition research note",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "story-challenger": {
+    "file": "img/graphics/story-challenger.jpg",
+    "aspect": 1.778,
+    "style": "logbook",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "the vessel description in the expedition research note",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "story-deepsea": {
+    "file": "img/graphics/story-deepsea.jpg",
+    "aspect": 1.778,
+    "style": "blueprint",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "the vessel description in the expedition research note",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "story-vents": {
+    "file": "img/graphics/story-vents.jpg",
+    "aspect": 1.778,
+    "style": "blueprint",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "the vessel descriptions in the expedition research note",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "story-titanic": {
+    "file": "img/graphics/story-titanic.jpg",
+    "aspect": 1.778,
+    "style": "blueprint",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "the vessel descriptions in the expedition research note",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "story-ex2605": {
+    "file": "img/graphics/story-ex2605.jpg",
+    "aspect": 1.778,
+    "style": "blueprint",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "the vessel descriptions in the expedition research note",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "kind-ship": {
+    "file": "img/graphics/kind-ship.jpg",
+    "aspect": 1.778,
+    "style": "blueprint",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "none: a kind, not a particular thing"
+    }
+  },
+  "kind-hov": {
+    "file": "img/graphics/kind-hov.jpg",
+    "aspect": 1.778,
+    "style": "blueprint",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "none: a kind, not a particular thing"
+    }
+  },
+  "kind-rov": {
+    "file": "img/graphics/kind-rov.jpg",
+    "aspect": 1.778,
+    "style": "blueprint",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "none: a kind, not a particular thing"
+    }
+  },
+  "kind-auv": {
+    "file": "img/graphics/kind-auv.jpg",
+    "aspect": 1.778,
+    "style": "blueprint",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "none: a kind, not a particular thing"
+    }
+  },
+  "kind-habitat": {
+    "file": "img/graphics/kind-habitat.jpg",
+    "aspect": 1.778,
+    "style": "blueprint",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "none: a kind, not a particular thing"
+    }
+  },
+  "kind-tow": {
+    "file": "img/graphics/kind-tow.jpg",
+    "aspect": 1.778,
+    "style": "blueprint",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "none: a kind, not a particular thing"
+    }
+  },
+  "kind-exp": {
+    "file": "img/graphics/kind-exp.jpg",
+    "aspect": 1.778,
+    "style": "blueprint",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "none: a kind, not a particular thing"
+    }
+  },
+  "kind-prog": {
+    "file": "img/graphics/kind-prog.jpg",
+    "aspect": 1.778,
+    "style": "blueprint",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "none: a kind, not a particular thing"
+    }
+  },
+  "kind-org": {
+    "file": "img/graphics/kind-org.jpg",
+    "aspect": 1.778,
+    "style": "blueprint",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "none: a kind, not a particular thing"
+    }
+  },
+  "story-conshelf": {
+    "file": "img/graphics/story-conshelf.jpg",
+    "aspect": 1.778,
+    "style": "blueprint",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "the visual descriptions in the habitats research note",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "draw-vanguard": {
+    "file": "img/assets/vanguard.jpg",
+    "aspect": 1.778,
+    "style": "blueprint",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "the visual descriptions in the habitats research note",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "draw-lulu": {
+    "file": "img/assets/lulu.jpg",
+    "aspect": 1.778,
+    "style": "blueprint",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "Alvin (DSV-2) aboard support ship Lulu 1971, NOAA, and WHOI's description of Lulu",
+      "url": "https://commons.wikimedia.org/wiki/File:Alvin_(DSV-2)_aboard_support_ship_Lulu_1971.jpg",
+      "licence": "Public domain"
+    }
+  },
+  "plate-iguana": {
+    "file": "img/graphics/plate-iguana.png",
+    "aspect": 3.163,
+    "style": "ink and wash",
+    "name": "Marine iguana",
+    "sci": "Amblyrhynchus cristatus",
+    "look": "A blunt, armoured head, a crest of spines and a long tail flattened from side to side.",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(A._c._cristatis),_male,_Fernandina_Island.jpg",
+      "licence": "CC BY-SA 3.0"
+    }
+  },
+  "sil-iguana": {
+    "file": "img/graphics/sil-iguana.png",
+    "aspect": 4.396,
+    "style": "flat silhouette",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "reference": {
+      "file": "Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(A._c._cristatis),_male,_Fernandina_Island.jpg",
+      "licence": "CC BY-SA 3.0"
+    }
+  },
+  "sketch-marine-iguanas": {
+    "file": "img/graphics/sketch-marine-iguanas.jpg",
+    "aspect": 1.814,
+    "style": "ink and wash diagram",
+    "tool": "image model",
+    "date": "2026-12-24",
+    "labels": [
+      [
+        0,
+        0,
+        "On the lava",
+        "Warming up: most of the day is spent ashore"
+      ],
+      [
+        0,
+        0,
+        "Between the tides",
+        "Small iguanas graze the rocks bared at low water"
+      ],
+      [
+        0,
+        0,
+        "Under water",
+        "Large iguanas dive for the same seaweed, to about 30 m"
+      ]
+    ],
+    "note": "After Trillmich and Trillmich 1986; depth from Wikelski and Nelson 2004. Schematic, not to scale.",
+    "reference": {
+      "file": "Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(A._c._cristatis),_male,_Fernandina_Island.jpg",
+      "licence": "CC BY-SA 3.0"
+    }
+  },
+  "science-heatwaves-open": {
+    "file": "img/science/heatwaves-open.jpg",
+    "aspect": 2.333,
+    "style": "luminous cross-section",
+    "tool": "image model",
+    "date": "2026-12-25",
+    "note": "The upper corals bleach in the warm layer while those below keep their colour. A picture of the idea, not of one reef.",
+    "reference": {
+      "file": "the science article's source pack",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "science-bioluminescence-open": {
+    "file": "img/science/bioluminescence-open.jpg",
+    "aspect": 2.333,
+    "style": "luminous cross-section",
+    "tool": "image model",
+    "date": "2026-12-25",
+    "labels": [],
+    "note": "Animals that make light, gathered into one view. Not to scale; in the sea they live at different depths.",
+    "reference": {
+      "file": "the science article's source pack",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "story-murres-open": {
+    "file": "img/stories/murres-open.jpg",
+    "aspect": 1.5,
+    "style": "ink and wash",
+    "tool": "image model",
+    "date": "2026-12-25",
+    "labels": [],
+    "note": "Common murres on a colony ledge. A picture of the species at a colony, not of one place.",
+    "reference": {
+      "file": "the story's source pack",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "story-antarctic-ice-open": {
+    "file": "img/stories/antarctic-ice-open.jpg",
+    "aspect": 1.5,
+    "style": "luminous cross-section",
+    "tool": "image model",
+    "date": "2026-12-25",
+    "labels": [],
+    "note": "Winter, off the Weddell Sea side of Antarctica: cold, fresher water lies over warmer, saltier water. Not the sea of the story's opening, where the heat did not rise. Bathys illustration, not to scale",
+    "reference": {
+      "file": "the story's source pack",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "story-sst-2023-open": {
+    "file": "img/stories/sst-2023-open.jpg",
+    "aspect": 1.5,
+    "style": "encyclopedia cutaway",
+    "tool": "image model",
+    "date": "2026-12-25",
+    "labels": [],
+    "note": "A summer sea in light wind: the sun's heat stays in a thin layer on top. A picture of the idea in the North Atlantic; depths are not to scale. Bathys illustration",
+    "reference": {
+      "file": "the story's source pack",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "story-vents-open": {
+    "file": "img/stories/vents-open.jpg",
+    "aspect": 1.5,
+    "style": "luminous cross-section",
+    "tool": "image model",
+    "date": "2026-12-25",
+    "labels": [],
+    "note": "Bare lava and the first settlers at a deep vent, lit by a lamp. Bathys illustration, not a view of one place",
+    "reference": {
+      "file": "the story's source pack",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "story-reef-2016-open": {
+    "file": "img/stories/reef-2016-open.jpg",
+    "aspect": 1.5,
+    "style": "logbook",
+    "tool": "image model",
+    "date": "2026-12-25",
+    "labels": [],
+    "note": "Bleached northern reef from the air, March 2016. Bathys illustration, not a record of particular reefs",
+    "reference": {
+      "file": "the story's source pack",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "story-sealab-open": {
+    "file": "img/stories/sealab-open.jpg",
+    "aspect": 1.5,
+    "style": "luminous cross-section",
+    "tool": "image model",
+    "date": "2026-12-25",
+    "labels": [],
+    "note": "Sealab II on the seabed, with the hull cut open. The inside, the divers' breathing sets and the place of the cage are simplified: the cage hung under the hull, and the sets had breathing bags, not the cylinders drawn. Bathys illustration",
+    "reference": {
+      "file": "the story's source pack",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "science-sst-open": {
+    "file": "img/science/sst-open.jpg",
+    "aspect": 2.333,
+    "style": "luminous cross-section",
+    "tool": "image model",
+    "date": "2026-12-25",
+    "note": "The sea's surface is warm in the tropics and close to freezing near the poles. A picture of the idea; in the ocean these places are thousands of kilometres apart, and the warm layer is far thinner than it looks.",
+    "reference": {
+      "file": "the science article's source pack",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "science-how-sound-travels-open": {
+    "file": "img/science/how-sound-travels-open.jpg",
+    "aspect": 2.333,
+    "style": "luminous cross-section",
+    "tool": "image model",
+    "date": "2026-12-25",
+    "note": "Sunlight stops near the top; sound goes on. The arcs show the idea: real sound bends and weakens, and the whale and ship are not to scale.",
+    "reference": {
+      "file": "the science article's source pack",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "science-argo-open": {
+    "file": "img/science/argo-open.jpg",
+    "aspect": 2.333,
+    "style": "luminous cross-section",
+    "tool": "image model",
+    "date": "2026-12-25",
+    "note": "One float's cycle gathered into one view. Real floats are about 1.3 metres long, hundreds of kilometres apart and far smaller against the depth. The glowing line is drawn to show its path; a float gives no light.",
+    "reference": {
+      "file": "the science article's source pack",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "science-light-zones-open": {
+    "file": "img/science/light-zones-open.jpg",
+    "aspect": 2.333,
+    "style": "luminous cross-section",
+    "tool": "image model",
+    "date": "2026-12-25",
+    "note": "Daylight fading through the open ocean. The depths are squeezed together, the living things are drawn far too large, and the zones have no edges. The light really falls much faster near the top.",
+    "reference": {
+      "file": "the science article's source pack",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "science-upwelling-open": {
+    "file": "img/science/upwelling-open.jpg",
+    "aspect": 2.333,
+    "style": "luminous cross-section",
+    "tool": "image model",
+    "date": "2026-12-25",
+    "note": "Cool water rising beside a desert coast in an ordinary year, and the life it feeds. The water really rises a few metres a day or less, far too slowly to see; depths are exaggerated.",
+    "reference": {
+      "file": "the science article's source pack",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "science-why-the-sea-is-salty-open": {
+    "file": "img/science/why-the-sea-is-salty-open.jpg",
+    "aspect": 2.333,
+    "style": "luminous cross-section",
+    "tool": "image model",
+    "date": "2026-12-25",
+    "note": "Rivers and seafloor vents are two ways dissolved substances reach the sea; much of its chloride came long ago as volcanic gas, which is not shown. Some leaves again into the seafloor, and vents take some substances out as well as adding others. The specks stand for dissolved ions, which cannot be seen. Distances are squeezed together.",
+    "reference": {
+      "file": "the science article's source pack",
+      "url": "",
+      "licence": ""
+    }
+  }
+}

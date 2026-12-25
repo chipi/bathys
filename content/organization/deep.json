@@ -1,0 +1,75 @@
+{
+  "id": "deep",
+  "name": "DEEP",
+  "kind": "co",
+  "type": "Company",
+  "status": "active",
+  "years": "2021–",
+  "colour": "#c5e063",
+  "curio": "Its campus is a flooded quarry near Chepstow, on the border of England and Wales.",
+  "lede": "A British ocean engineering company building underwater habitats. Its pilot habitat, Vanguard, was installed in the Florida Keys in June 2026. A larger system, Sentinel, is a concept: it has not been built.",
+  "pic": "vanguard",
+  "facts": [
+    {
+      "key": "founded",
+      "label": "Founded",
+      "value": "2021",
+      "sources": []
+    },
+    {
+      "key": "based_in",
+      "label": "Based in",
+      "value": "Tidenham, near Chepstow, United Kingdom",
+      "sources": []
+    }
+  ],
+  "card": [
+    "founded",
+    "based_in"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "DEEP: press",
+      "url": "https://www.deep.com/press",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "DEEP: Vanguard",
+      "url": "https://www.deep.com/vanguard",
+      "kind": "operator"
+    },
+    {
+      "id": "s3",
+      "label": "MIT Technology Review, November 2025",
+      "url": "https://www.technologyreview.com/2025/11/07/1127682/vanguard-deep-subsea-habitat-launch/",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "Wikipedia (pointer)",
+      "url": "https://en.wikipedia.org/wiki/National_Diving_and_Activity_Centre",
+      "kind": "pointer"
+    },
+    {
+      "id": "s5",
+      "label": "theforester.co.uk",
+      "url": "https://www.theforester.co.uk/news/business/former-diving-centre-could-be-used-to-trial-underwater-living-515713",
+      "kind": "report"
+    },
+    {
+      "id": "s6",
+      "label": "divernet.com",
+      "url": "https://divernet.com/scuba-news/secrets-out-uk-dive-site-now-deep-campus/",
+      "kind": "report"
+    },
+    {
+      "id": "s7",
+      "label": "find-and-update.company-information.service.gov.uk",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/15105319",
+      "kind": "report"
+    }
+  ],
+  "relations": []
+}

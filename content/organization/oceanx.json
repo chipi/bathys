@@ -1,0 +1,65 @@
+{
+  "id": "oceanx",
+  "name": "OceanX",
+  "kind": "found",
+  "type": "Non-profit",
+  "status": "active",
+  "years": "2016–",
+  "colour": "#f7d154",
+  "curio": "Its flagship carries two crewed submersibles and a helicopter.",
+  "lede": "A non-profit that explores the ocean and tells the story of it. Its flagship is the research ship OceanXplorer.",
+  "about": [
+    "OceanX was founded by Ray and Mark Dalio as a non-profit initiative of Dalio Philanthropies, and describes itself today as a global non-profit. It dates its launch to 2016; the public announcement followed in New York on 5 June 2018, with James Cameron among those taking part.",
+    "Its flagship, OceanXplorer, was once an offshore survey ship. Damen Shiprepair Rotterdam rebuilt it, largely from the main deck up, with laboratories, workshops and a submarine hangar, and finished the work in 2020.",
+    "Aboard are two Triton submersibles, Neptune and Nadir, which take scientists and film crews down to 1,000 metres, a remotely operated vehicle system rated to 6,000 metres, and an Airbus helicopter. Film is part of the work: the series OceanXplorers came out in 2024."
+  ],
+  "facts": [
+    {
+      "key": "launched",
+      "label": "Launched",
+      "value": "2016",
+      "sources": []
+    },
+    {
+      "key": "founders",
+      "label": "Founders",
+      "value": "Ray and Mark Dalio",
+      "sources": []
+    }
+  ],
+  "card": [
+    "launched",
+    "founders"
+  ],
+  "checked": {
+    "on": "2026-12-25",
+    "by": "Claude"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "label": "OceanX: about",
+      "url": "https://oceanx.org/about/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "OceanX: the launch announcement, 2018",
+      "url": "https://oceanx.org/press-room/announcing-the-launch-of-oceanx",
+      "kind": "operator"
+    },
+    {
+      "id": "s3",
+      "label": "OceanX: OceanXplorer",
+      "url": "https://oceanx.org/oceanxplorer",
+      "kind": "operator"
+    },
+    {
+      "id": "s4",
+      "label": "Damen: the rebuild of OceanXplorer",
+      "url": "https://www.damen.com/services/shiprepair/projects/research-vessel-oceanxplorer-conversion",
+      "kind": "report"
+    }
+  ],
+  "relations": []
+}

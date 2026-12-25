@@ -1,0 +1,38 @@
+{
+  "id": "rn",
+  "name": "Royal Navy",
+  "kind": "gov",
+  "type": "Navy",
+  "status": "active",
+  "years": "",
+  "colour": "#b8c4cc",
+  "curio": "Lent a corvette, took out most of her guns and gave science a ship.",
+  "lede": "The navy of the United Kingdom, which provided HMS Challenger and her crew.",
+  "pic": "hms-challenger",
+  "facts": [
+    {
+      "key": "based_in",
+      "label": "Based in",
+      "value": "United Kingdom",
+      "sources": []
+    }
+  ],
+  "card": [
+    "based_in"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "noc.ac.uk",
+      "url": "https://www.noc.ac.uk/who-we-are/our-history/the-challenger-expedition",
+      "kind": "report"
+    },
+    {
+      "id": "s2",
+      "label": "Wikipedia (pointer)",
+      "url": "https://en.wikipedia.org/wiki/HMS_Challenger_(1858)",
+      "kind": "pointer"
+    }
+  ],
+  "relations": []
+}

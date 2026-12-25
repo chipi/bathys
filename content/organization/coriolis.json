@@ -1,0 +1,66 @@
+{
+  "id": "coriolis",
+  "name": "Coriolis, France",
+  "kind": "net",
+  "type": "Ocean data partnership",
+  "status": "active",
+  "years": "2001–",
+  "colour": "#7ee08a",
+  "short": "Coriolis",
+  "curio": "Its centre in Brest is one of the two global stores of Argo data.",
+  "lede": "A French partnership for measurements made in the ocean itself. Its data centre collects, checks, archives and hands out what floats, buoys and ships report.",
+  "about": [
+    "Coriolis began in 2001 as a pilot programme of seven French research bodies: CNES, CNRS, Ifremer, IPEV, IRD, Météo-France and Shom. In 2009 it became an operational infrastructure for observing the ocean.",
+    "Its data centre collects, verifies, archives and distributes measurements taken in the water, the counterpart of what satellites see from above. It serves as the global ocean region of the European Copernicus Marine service for such data.",
+    "For Argo, the worldwide array of profiling floats, the French data centre sits within Ifremer at Brest. Ifremer runs it with the support of Shom. It processes the data of floats deployed by France, and hosts one of the two Global Data Assembly Centres."
+  ],
+  "facts": [
+    {
+      "key": "since",
+      "label": "Since",
+      "value": "2001",
+      "sources": []
+    },
+    {
+      "key": "founding_bodies",
+      "label": "Founding bodies",
+      "value": "7",
+      "sources": []
+    },
+    {
+      "key": "data_centre",
+      "label": "Data centre",
+      "value": "Brest, France",
+      "sources": []
+    }
+  ],
+  "card": [
+    "since",
+    "founding_bodies"
+  ],
+  "checked": {
+    "on": "2026-12-25",
+    "by": "Claude"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Ifremer catalogue: the Coriolis data centre",
+      "url": "https://sextant.ifremer.fr/geonetwork/srv/api/records/41b71566-7fb9-4acd-a8a5-9156e523335a?language=eng",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "Ifremer archive: Coriolis, a French project, 2005",
+      "url": "https://archimer.ifremer.fr/doc/00059/17004",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "Euro-Argo: data centres",
+      "url": "https://www.euro-argo.eu/Activities/Data-Management/Euro-Argo-Data-Centres",
+      "kind": "programme"
+    }
+  ],
+  "relations": []
+}

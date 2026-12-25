@@ -1,0 +1,46 @@
+{
+  "id": "osu",
+  "name": "Oregon State University",
+  "kind": "inst",
+  "type": "University",
+  "status": "active",
+  "years": "",
+  "colour": "#f28c5a",
+  "short": "OSU",
+  "curio": "Three scientists of the 1977 vent cruise came from it, including one of the two scientists on the first dive.",
+  "lede": "A university whose oceanography programme began in 1959. Jack Corliss, Jack Dymond and Louis Gordon sailed from it to the Galápagos Rift.",
+  "pic": "osu",
+  "facts": [
+    {
+      "key": "oceanography_since",
+      "label": "Oceanography since",
+      "value": "1959",
+      "sources": []
+    },
+    {
+      "key": "based_in",
+      "label": "Based in",
+      "value": "Corvallis, Oregon",
+      "sources": []
+    }
+  ],
+  "card": [
+    "oceanography_since",
+    "based_in"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "whoi.edu",
+      "url": "https://www.whoi.edu/feature/history-hydrothermal-vents/discovery/1977.html",
+      "kind": "report"
+    },
+    {
+      "id": "s2",
+      "label": "ceoas.oregonstate.edu",
+      "url": "https://ceoas.oregonstate.edu/about",
+      "kind": "report"
+    }
+  ],
+  "relations": []
+}

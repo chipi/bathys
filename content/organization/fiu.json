@@ -1,0 +1,72 @@
+{
+  "id": "fiu",
+  "name": "Florida International University",
+  "kind": "inst",
+  "type": "University",
+  "status": "active",
+  "years": "1965–",
+  "colour": "#f78fb3",
+  "short": "FIU",
+  "curio": "Owns an underwater laboratory, 60 feet down off the Florida Keys.",
+  "lede": "A public research university with its main campus in Westchester, Florida. It runs Aquarius, an underwater laboratory in the Florida Keys.",
+  "about": [
+    "Florida International University is a public research university. The Florida Legislature founded it in 1965, and it opened to students in 1972.",
+    "Aquarius was deployed by the National Oceanic and Atmospheric Administration in 1993. In 2012 planned federal budget cuts threatened to bring it to the surface. The university stepped in to run it in 2013 and took full ownership a year later.",
+    "The laboratory rests about 60 feet down in the Florida Keys, where aquanauts make it a temporary home. The university describes it as an underwater observatory for monitoring the health of the ocean."
+  ],
+  "facts": [
+    {
+      "key": "founded",
+      "label": "Founded",
+      "value": "1965",
+      "sources": []
+    },
+    {
+      "key": "main_campus",
+      "label": "Main campus",
+      "value": "Westchester, Florida",
+      "sources": []
+    },
+    {
+      "key": "runs_aquarius_since",
+      "label": "Runs Aquarius since",
+      "value": "2013",
+      "sources": []
+    }
+  ],
+  "card": [
+    "founded",
+    "main_campus"
+  ],
+  "checked": {
+    "on": "2026-12-25",
+    "by": "Claude"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "label": "FIU: Aquarius",
+      "url": "https://environment.fiu.edu/aquarius/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "FIU: the history of Aquarius",
+      "url": "https://environment.fiu.edu/aquarius/about/",
+      "kind": "operator"
+    },
+    {
+      "id": "s3",
+      "label": "FIU News, 2026",
+      "url": "https://news.fiu.edu/2026/worlds-only-undersea-research-lab-is-reshaping-the-future-of-ocean-science",
+      "kind": "operator"
+    },
+    {
+      "id": "s4",
+      "label": "Wikipedia (pointer)",
+      "url": "https://en.wikipedia.org/wiki/Florida_International_University",
+      "kind": "pointer"
+    }
+  ],
+  "relations": []
+}

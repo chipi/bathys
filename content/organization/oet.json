@@ -1,0 +1,39 @@
+{
+  "id": "oet",
+  "name": "Ocean Exploration Trust",
+  "kind": "found",
+  "type": "Non-profit",
+  "status": "active",
+  "years": "",
+  "colour": "#ffb86b",
+  "short": "OET",
+  "curio": "Streams its dives live from E/V Nautilus.",
+  "lede": "A non-profit that explores the ocean from the exploration vessel Nautilus.",
+  "pic": "oet",
+  "facts": [
+    {
+      "key": "based_in",
+      "label": "Based in",
+      "value": "United States",
+      "sources": []
+    }
+  ],
+  "card": [
+    "based_in"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Nautilus Live",
+      "url": "https://nautiluslive.org",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "nautiluslive.org",
+      "url": "https://nautiluslive.org/about",
+      "kind": "report"
+    }
+  ],
+  "relations": []
+}

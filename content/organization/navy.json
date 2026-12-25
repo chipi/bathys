@@ -1,0 +1,62 @@
+{
+  "id": "navy",
+  "name": "US Navy",
+  "kind": "gov",
+  "type": "Navy",
+  "status": "active",
+  "years": "",
+  "colour": "#8fa8ff",
+  "curio": "Bought the bathyscaphe Trieste in 1958 for $250,000.",
+  "lede": "The United States Navy. Its research office bought Trieste, paid to develop Argo, the sled that found the Titanic, and owns Alvin.",
+  "pic": "trieste",
+  "facts": [
+    {
+      "key": "based_in",
+      "label": "Based in",
+      "value": "United States",
+      "sources": []
+    }
+  ],
+  "card": [
+    "based_in"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "onr.navy.mil",
+      "url": "https://www.onr.navy.mil/media-center/news-releases/office-naval-research-recalls-role-vessels-record-breaking-deep-sea-dive",
+      "kind": "report"
+    },
+    {
+      "id": "s2",
+      "label": "ebsco.com",
+      "url": "https://www.ebsco.com/research-starters/history/deepest-underwater-dive-history/",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "Wikipedia (pointer)",
+      "url": "https://en.wikipedia.org/wiki/Trieste_(bathyscaphe)",
+      "kind": "pointer"
+    },
+    {
+      "id": "s4",
+      "label": "whoi.edu",
+      "url": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/ships-technology/",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "whoi.edu",
+      "url": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/",
+      "kind": "report"
+    },
+    {
+      "id": "s6",
+      "label": "oceanexplorer.noaa.gov",
+      "url": "https://oceanexplorer.noaa.gov/multimedia/hov-alvin/",
+      "kind": "report"
+    }
+  ],
+  "relations": []
+}

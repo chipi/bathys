@@ -1,0 +1,64 @@
+{
+  "id": "cousteau",
+  "name": "Cousteau's team",
+  "kind": "inst",
+  "type": "Expedition team",
+  "status": "historic",
+  "years": "from 1950",
+  "colour": "#ffd166",
+  "short": "Cousteau",
+  "curio": "Its leader co-invented the Aqua-Lung in 1943, the gear that let divers swim free.",
+  "lede": "The divers, engineers and film crew who worked with Jacques-Yves Cousteau from his ship Calypso. Several bodies stood behind them over the years; we name the team, because we could not establish which body ran each mission.",
+  "pic": "calypso",
+  "facts": [
+    {
+      "key": "led_by",
+      "label": "Led by",
+      "value": "Jacques-Yves Cousteau, 1910–1997",
+      "sources": []
+    },
+    {
+      "key": "ship",
+      "label": "Ship",
+      "value": "Calypso, 1950–1996",
+      "sources": []
+    }
+  ],
+  "card": [
+    "led_by",
+    "ship"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Cousteau Society: Conshelf",
+      "url": "https://cousteau.org/know/inventions/conshelf",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "Musée océanographique de Monaco: the great figures",
+      "url": "https://www.oceano.org/en/organization/the-great-figures/",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "cousteau.org",
+      "url": "https://www.cousteau.org/know/inventions/aqua-lung/",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "cousteau.org",
+      "url": "https://www.cousteau.org/know/vessels/calypso/",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "cousteau.org",
+      "url": "https://www.cousteau.org/know/inventions/diving-saucer/",
+      "kind": "report"
+    }
+  ],
+  "relations": []
+}

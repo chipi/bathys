@@ -1,0 +1,57 @@
+{
+  "id": "tamu",
+  "name": "Texas A&M University",
+  "kind": "inst",
+  "type": "University",
+  "status": "active",
+  "years": "",
+  "colour": "#ff9f7a",
+  "short": "TAMU",
+  "curio": "Operated the drilling ship JOIDES Resolution to 2024.",
+  "lede": "The university that ran JOIDES Resolution for the ocean drilling programmes.",
+  "pic": "joides-resolution",
+  "facts": [
+    {
+      "key": "based_in",
+      "label": "Based in",
+      "value": "United States",
+      "sources": []
+    }
+  ],
+  "card": [
+    "based_in"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "joidesresolution.org",
+      "url": "https://joidesresolution.org/about-the-jr/",
+      "kind": "report"
+    },
+    {
+      "id": "s2",
+      "label": "iodp.tamu.edu",
+      "url": "https://iodp.tamu.edu/scienceops/past_exped.html",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "Wikipedia (pointer)",
+      "url": "https://en.wikipedia.org/wiki/JOIDES_Resolution",
+      "kind": "pointer"
+    },
+    {
+      "id": "s4",
+      "label": "www-odp.tamu.edu",
+      "url": "https://www-odp.tamu.edu/",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "iodp.tamu.edu",
+      "url": "https://iodp.tamu.edu/",
+      "kind": "report"
+    }
+  ],
+  "relations": []
+}

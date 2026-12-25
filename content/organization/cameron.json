@@ -1,0 +1,79 @@
+{
+  "id": "cameron",
+  "name": "James Cameron, National Geographic",
+  "kind": "net",
+  "type": "Explorer and partner",
+  "status": "active",
+  "years": "",
+  "colour": "#ffd24a",
+  "short": "Cameron",
+  "curio": "A film director who took a submersible alone to the Challenger Deep.",
+  "lede": "The filmmaker James Cameron and the National Geographic Society, partners in DEEPSEA CHALLENGE. On 26 March 2012 Cameron piloted DEEPSEA CHALLENGER alone to the floor of the Challenger Deep.",
+  "about": [
+    "James Cameron, born in 1954 in Kapuskasing, Ontario, directed The Abyss and Titanic. From 1995 Cameron dived to the wreck of the Titanic to film it, and went on to make documentaries about the deep, among them Expedition: Bismarck, Ghosts of the Abyss and Aliens of the Deep.",
+    "DEEPSEA CHALLENGE was a partnership with the National Geographic Society and Rolex. The submersible, for one person, was built in Sydney, with its construction headed by the Australian engineer Ron Allum.",
+    "On 26 March 2012 Cameron reached the bottom of the Challenger Deep, at a recorded 10,908 metres, the first person to get there alone. National Geographic, which called Cameron one of its Society's explorers-in-residence, reported a descent of 2 hours 36 minutes.",
+    "In March 2013 Cameron transferred DEEPSEA CHALLENGER to the Woods Hole Oceanographic Institution."
+  ],
+  "facts": [
+    {
+      "key": "solo_dive",
+      "label": "Solo dive",
+      "value": "26 Mar 2012",
+      "sources": []
+    },
+    {
+      "key": "depth_reached",
+      "label": "Depth reached",
+      "value": "10,908 m",
+      "sources": []
+    },
+    {
+      "key": "partners",
+      "label": "Partners",
+      "value": "National Geographic Society, Rolex",
+      "sources": []
+    }
+  ],
+  "card": [
+    "solo_dive",
+    "depth_reached"
+  ],
+  "checked": {
+    "on": "2026-12-25",
+    "by": "Claude"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "label": "National Geographic: Cameron's own account",
+      "url": "https://www.nationalgeographic.com/magazine/article/125-deepsea-challenge-part-two",
+      "kind": "participant"
+    },
+    {
+      "id": "s2",
+      "label": "National Geographic: the dive",
+      "url": "https://www.nationalgeographic.com/adventure/article/120325-james-cameron-mariana-trench-challenger-deepest-returns-science-sub",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "Woods Hole: DEEPSEA CHALLENGER",
+      "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/deepseachallenger/",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "Wikipedia (pointer)",
+      "url": "https://en.wikipedia.org/wiki/James_Cameron",
+      "kind": "pointer"
+    },
+    {
+      "id": "s5",
+      "label": "Wikipedia (pointer)",
+      "url": "https://en.wikipedia.org/wiki/Deepsea_Challenger",
+      "kind": "pointer"
+    }
+  ],
+  "relations": []
+}

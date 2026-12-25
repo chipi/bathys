@@ -1,0 +1,902 @@
+{
+  "okeanos-explorer": {
+    "file": "img/assets/okeanos-explorer.jpg",
+    "title": "File:NOAA R337 Okeanos Explorer.jpg",
+    "author_or_credit": "unlisted NOAA employee",
+    "licence": "Public domain",
+    "licence_id": "PD",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:NOAA_R337_Okeanos_Explorer.jpg",
+    "sha256": "b9176336b29bb904096ef0acae6b6cc226be77d855b9405991e755764b1989aa",
+    "focal": [
+      0.5,
+      0.5
+    ],
+    "score": 4,
+    "model_score": 4,
+    "subject": "A side profile of the NOAA ship Okeanos Explorer floating on calm blue water.",
+    "picked": "hero",
+    "why": "The whole ship close and sharp on open water with her name and number readable; replaces a picture where she sat small in the lower frame (3).",
+    "rejected": [
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:NOAAS_Okeanos_Explorer_(R_337)_departs_San_Juan_Puerto_Rico_9_April_2015.png",
+        "reason": "the earlier hero"
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:NOAA_R_337_Okeanos_Explorer_Baltimore_2014_01.JPG",
+        "score": 4,
+        "reason": "The ship is the clear subject, large and sharp, though the urban background is prominent."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:NOAA_R_337_Okeanos_Explorer_Baltimore_2014_02.JPG",
+        "score": 4,
+        "reason": "The ship is the clear subject, large and sharp, though the dock and people in the foreground slightly distract from a pure sea shot."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Deep_Discoverer_on_NOAA_Ship_Okeanos_Explorer.jpg",
+        "score": 2,
+        "reason": "The ship is only partially visible as the focus is on the deck equipment and the crane, making the vessel secondary to the activity."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Puerto_Rico_%E2%80%94_San_Juan_%E2%80%94_Cafecultura.JPG",
+        "score": 1,
+        "reason": "The ship is completely absent from the image, which shows a building instead."
+      }
+    ]
+  },
+  "nautilus": {
+    "file": "img/assets/nautilus.jpg",
+    "title": "File:NautilusP1160574.jpg",
+    "author_or_credit": "Edibobb / Own work",
+    "licence": "CC BY 3.0",
+    "licence_id": "CC-BY-3.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:NautilusP1160574.jpg",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "sha256": "b5297ec76f7e934dd5d3caaa81731efb4fa4d2d6bc46b581dce1b8c18c90c59a",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/NautilusP1160574.jpg/1280px-NautilusP1160574.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "falkor-too": {
+    "file": "img/assets/falkor-too.jpg",
+    "title": "File:Falkor (too) vessel.jpg",
+    "author_or_credit": "Embajada de EEUU en Argentina / https://www.flickr.com/photos/embajadaeeuubuenosaires/54813943060/",
+    "licence": "CC BY 4.0",
+    "licence_id": "CC-BY-4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Falkor_(too)_vessel.jpg",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0",
+    "sha256": "ce265d9aa087eac4289c4602734dc68484737fe0052d21d74bc7c4ab33755504",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Falkor_%28too%29_vessel.jpg/1280px-Falkor_%28too%29_vessel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "oceanxplorer": {
+    "file": "img/assets/oceanxplorer.jpg",
+    "title": "File:Oceanxplorer1 (ship, 2010) IMO 9533373, Port of Rotterdam.JPG",
+    "author_or_credit": "Alf van Beem / Own work",
+    "licence": "CC0",
+    "licence_id": "CC0-1.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Oceanxplorer1_(ship,_2010)_IMO_9533373,_Port_of_Rotterdam.JPG",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sha256": "f84e3d1f5e5e1ce56dc11e98023eb3d3129abbc4f529b413a5d3956e4cda665a",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Oceanxplorer1_%28ship%2C_2010%29_IMO_9533373%2C_Port_of_Rotterdam.JPG/1280px-Oceanxplorer1_%28ship%2C_2010%29_IMO_9533373%2C_Port_of_Rotterdam.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "joides-resolution": {
+    "file": "img/assets/joides-resolution.jpg",
+    "title": "File:JOIDES Resolution, Fremantle, 2015 (01).JPG",
+    "author_or_credit": "Bahnfrend / Own work",
+    "licence": "CC BY-SA 4.0",
+    "licence_id": "CC-BY-SA-4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:JOIDES_Resolution,_Fremantle,_2015_(01).JPG",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "03aa5823dab17007b52e3a03b6a16d8d984e4224fa2a1ff26d10d5d40540383e",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/JOIDES_Resolution%2C_Fremantle%2C_2015_%2801%29.JPG/1280px-JOIDES_Resolution%2C_Fremantle%2C_2015_%2801%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "chikyu": {
+    "file": "img/assets/chikyu.jpg",
+    "title": "File:Chikyu (ship, 2002) 20120929.jpg",
+    "author_or_credit": "Batholith / Own work",
+    "licence": "Public domain",
+    "licence_id": "PD",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Chikyu_(ship,_2002)_20120929.jpg",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sha256": "1f27a4463ad0bbec4170ab413fc2960b0a38d15f2552d5e4fc8c3b5c53967990",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Chikyu_%28ship%2C_2002%29_20120929.jpg/1280px-Chikyu_%28ship%2C_2002%29_20120929.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "atlantis": {
+    "file": "img/assets/atlantis.jpg",
+    "title": "File:Research Vessel Atlantis.jpg",
+    "author_or_credit": "Nsandel at English Wikipedia / Self-photographed",
+    "licence": "Public domain",
+    "licence_id": "PD",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Research_Vessel_Atlantis.jpg",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sha256": "5b943c5797d6f18492828e7e0cc7868fb91a655d65ad7bb92c8cf08768e6796e",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Research_Vessel_Atlantis.jpg/1280px-Research_Vessel_Atlantis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "hms-challenger": {
+    "file": "img/assets/hms-challenger.jpg",
+    "title": "File:HMS Challenger (1858).jpg",
+    "author_or_credit": "Unidentified engraver / The Report of the Scientific Results of the Exploring Voyage of HMS Challenger during the years 1873–1876",
+    "licence": "Public domain",
+    "licence_id": "PD",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:HMS_Challenger_(1858).jpg",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sha256": "42fd32302ec73b382f78cc05ef4189e5efee1c812e5ebca481408624195bb13a",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/HMS_Challenger_%281858%29.jpg/1280px-HMS_Challenger_%281858%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "trieste": {
+    "file": "img/assets/trieste.jpg",
+    "title": "File:Bathyscaphe Trieste.jpg",
+    "author_or_credit": "Unknown authorUnknown author / Retrieved from NH 96801 U.S. Navy Bathyscaphe Trieste (1958-1963), Art collection, U.S. Naval History and Heritage Command website. Released by the U.S. Navy El",
+    "licence": "Public domain",
+    "licence_id": "PD",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Bathyscaphe_Trieste.jpg",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sha256": "6c740f768016bba187dbf045642eb198947fe4bd6635948d0d9da23a8b9292ee",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Bathyscaphe_Trieste.jpg/1280px-Bathyscaphe_Trieste.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "deepsea-challenger": {
+    "file": "img/assets/deepsea-challenger.jpg",
+    "title": "File:Deepsea Challenger - Cité de la Mer-7935.jpg",
+    "author_or_credit": "Raimond Spekking / Own work",
+    "licence": "CC BY-SA 4.0",
+    "licence_id": "CC-BY-SA-4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Deepsea_Challenger_-_Cit%C3%A9_de_la_Mer-7935.jpg",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "75ecb4e8d1caa5e1ddc3f234c1086742c6401a8e15a10c82e9d4c6c772a326d5",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Deepsea_Challenger_-_Cit%C3%A9_de_la_Mer-7935.jpg/1280px-Deepsea_Challenger_-_Cit%C3%A9_de_la_Mer-7935.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "alvin": {
+    "file": "img/assets/alvin.jpg",
+    "title": "File:Expl1874 - Flickr - NOAA Photo Library.jpg",
+    "author_or_credit": "Gavin Eppard, WHOI. Credit: Expedition to the Deep Slope/NOAA/OER. / NOAA Photo Library: expl1874",
+    "licence": "Public domain",
+    "licence_id": "PD",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Expl1874_-_Flickr_-_NOAA_Photo_Library.jpg",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sha256": "c3167a89482ee735eca56f18e6cef18059dc98b03536c49d7bc668437dc0ea70",
+    "caption": "Alvin, run by WHOI",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Expl1874_-_Flickr_-_NOAA_Photo_Library.jpg/1280px-Expl1874_-_Flickr_-_NOAA_Photo_Library.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "nautile": {
+    "file": "img/assets/nautile.jpg",
+    "title": "File:Nautile - Contrôle du sous-marin en semi-immersion (Ifremer 00378-48947 - 1469).jpg",
+    "author_or_credit": "Olivier Dugornay / Ifremer",
+    "licence": "CC BY 4.0",
+    "licence_id": "CC-BY-4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Nautile_-_Contr%C3%B4le_du_sous-marin_en_semi-immersion_(Ifremer_00378-48947_-_1469).jpg",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0",
+    "sha256": "77a03b4d562e679f55db5e76811d8718df4ccac22d7e3a29ba5eebbeb77d0f01",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Nautile_-_Contr%C3%B4le_du_sous-marin_en_semi-immersion_%28Ifremer_00378-48947_-_1469%29.jpg/1280px-Nautile_-_Contr%C3%B4le_du_sous-marin_en_semi-immersion_%28Ifremer_00378-48947_-_1469%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "shinkai-6500": {
+    "file": "img/assets/shinkai-6500.jpg",
+    "title": "File:JAMSTEC's Shinkai 6500.jpg",
+    "author_or_credit": "National Oceanic and Atmospheric Administration/Department of Commerce",
+    "licence": "Public domain",
+    "licence_id": "PD",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:JAMSTEC%27s_Shinkai_6500.jpg",
+    "sha256": "1b37916ff3ff9edffd4640ba9b352206572530ec16223839734e34b653954b53",
+    "focal": [
+      0.43,
+      0.55
+    ],
+    "score": 4,
+    "model_score": 4,
+    "subject": "The Shinkai 6500 submersible is being hoisted out of the water by a crane.",
+    "picked": "hero",
+    "why": "At the surface under its lifting lines, name on the hull; replaces a picture of it in a maintenance hall (3).",
+    "rejected": [
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Shinkai_6500_in_maintenance.jpg",
+        "reason": "the earlier hero; replaces a picture of it in a maintenance hall (3)."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Shinkai_6500_replica_Tsukuba_Expo_Center.jpg",
+        "score": 3,
+        "reason": "The subject is clear and sharp, but the indoor museum setting weakens its impact as a main encyclopedia image."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Visita_ao_navio_Yokosuka_e_submarino_Shinkai_6500_(9405721522).jpg",
+        "score": 3,
+        "reason": "The subject is very sharp and clear, but the indoor workshop setting and close-up framing make it less dynamic than an 'in-element' shot."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Shinkai_6500_in_maintenance.jpg",
+        "score": 3,
+        "reason": "The submersible is the clear subject and is well-lit, but the indoor workshop setting is less dynamic than an underwater or at-sea shot."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Shinnkai_6500_01.JPG",
+        "score": 3,
+        "reason": "The submersible is large and clear, but the indoor museum setting and the presence of people weaken its impact as a primary card image."
+      }
+    ]
+  },
+  "jason": {
+    "file": "img/assets/jason.jpg",
+    "title": "File:ROV Jason launch (OOI 230).jpg",
+    "author_or_credit": "Ocean Observatories Initiative / ROV Jason launch",
+    "licence": "Public domain",
+    "licence_id": "PD",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:ROV_Jason_launch_(OOI_230).jpg",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sha256": "92d74d3aa78875d916c262c3d3e34332f4913ab4459270905c62e8ace88a161c",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/ROV_Jason_launch_%28OOI_230%29.jpg/1280px-ROV_Jason_launch_%28OOI_230%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "argo-float": {
+    "file": "img/assets/argo-float.jpg",
+    "title": "File:Deep Arvor Argo float deployment (Ifremer 00619-73078 - 29064).jpg",
+    "author_or_credit": "Kevin Balem",
+    "licence": "CC BY 4.0",
+    "licence_id": "CC-BY-4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Deep_Arvor_Argo_float_deployment_(Ifremer_00619-73078_-_29064).jpg",
+    "sha256": "75f5d03560fbca17330888b0f2744ff3a1d665f84b798adcf30c662e9d984bed",
+    "caption": "An Argo float before deployment",
+    "focal": [
+      0.54,
+      0.45
+    ],
+    "score": 4,
+    "model_score": 4,
+    "subject": "An Argo profiling float is floating in the ocean with white foam around its base.",
+    "picked": "hero",
+    "why": "A float in the water just after release; replaces a float on deck beside a coil of rope, which a second model marked 2.",
+    "rejected": [
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Argo_float_Aranda.jpg",
+        "reason": "the earlier hero; replaces a float on deck beside a coil of rope, which a second model marked 2."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Profileur_Argo_Arvor_(Ifremer_00800-91155_-_52159).jpg",
+        "score": 3,
+        "reason": "The subject is clear and well-rendered, but the artificial nature of the computer image makes it less ideal than a real photograph."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Profileur_Argo_Arvor_(Ifremer_00800-91155_-_52160).jpg",
+        "score": 3,
+        "reason": "The subject is clear and well-rendered, but the artificial background and lack of a natural environment make it less striking than a real-world photo."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Profileur_Argo_Arvor_(Ifremer_00805-91712_-_52681).jpg",
+        "score": 2,
+        "reason": "The subject is sharp and in its element, but it is very small relative to the overall frame of the water."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Research_Specialist_Heather_Furey_prepares_an_Argo_float_(OOI_261).jpg",
+        "score": 2,
+        "reason": "The float is large and clear, but the person in the foreground is just as prominent as the subject."
+      }
+    ]
+  },
+  "aquarius": {
+    "file": "img/assets/aquarius.jpg",
+    "title": "File:Aquarius external.jpg",
+    "author_or_credit": "NASA / http://spaceflight.nasa.gov/gallery/images/behindthescenes/training/html/jsc2006e40961.html",
+    "licence": "Public domain",
+    "licence_id": "PD",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Aquarius_external.jpg",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sha256": "4f73827d3db01c71a6cd2fc4ed804328fe6708bfc2e04d7a6af57ff2def73441",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Aquarius_external.jpg/1280px-Aquarius_external.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "lulu": {
+    "file": "img/assets/lulu.jpg",
+    "title": "RV Lulu, a drawing",
+    "author_or_credit": "Bathys illustration, drawn from descriptions and the 1971 photograph; not a photograph",
+    "licence": "CC BY 4.0",
+    "licence_id": "CC-BY-4.0",
+    "source_page_url": "",
+    "sha256": "1a16e5397267358d0cd6b19795dae7c611a1a5e6c3a2edb8d302dcf4e283b61a",
+    "own": true,
+    "focal": [
+      0.5,
+      0.5
+    ],
+    "score": 3,
+    "picked": "hero",
+    "why": "No openly licensed photograph shows the ship as its subject: 14 candidates scored 2 or less. A drawing is held at 3 by rule.",
+    "rejected": [
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Alvin_(DSV-2)_aboard_support_ship_Lulu_1971.jpg",
+        "score": 2,
+        "reason": "The ship is the background; the submersible and the people on deck are the subject. Kept in the gallery."
+      }
+    ]
+  },
+  "knorr": {
+    "file": "img/assets/knorr.jpg",
+    "title": "File:RV «Knorr» outside Greenland 2011.jpg",
+    "author_or_credit": "Sindre Skrede",
+    "licence": "CC BY-SA 3.0",
+    "licence_id": "CC-BY-SA-3.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:RV_%C2%ABKnorr%C2%BB_outside_Greenland_2011.jpg",
+    "sha256": "eae0aa4fa07a6e85e8e1975d77a4f3d3bb503192edefb8c68df289f07b39fc3d",
+    "focal": [
+      0.5,
+      0.6
+    ],
+    "score": 5,
+    "model_score": 5,
+    "subject": "The research ship RV Knorr sailing on the ocean under a cloudy blue sky.",
+    "picked": "hero",
+    "why": "At sea off Greenland, the whole ship in profile under a striking sky; replaces a small file of her at a quay (3). The size limit was first applied to the preview by mistake; the original is 5093 px wide.",
+    "rejected": [
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:RV_Knorr-port_side_(2012_Woods_Hole).jpg",
+        "reason": "the earlier hero"
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:130712-N-PO203-042_(9292106425).jpg",
+        "score": 4,
+        "reason": "The ship is the clear subject, sharp and well-lit, though the setting is a standard dockside view."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:130712-N-PO203-134_(9292103817).jpg",
+        "score": 4,
+        "reason": "The ship is the clear subject, large and sharp in the frame, though the high angle and docked setting make it a standard record shot."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Knorr_(11125209526).jpg",
+        "score": 4,
+        "reason": "The ship is the clear subject, sharp and well-lit, though the presence of the building on the left slightly limits the composition."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:RV_Knorr.jpg",
+        "score": 4,
+        "reason": "The ship is the clear subject, sharp and well-lit, though the setting is a standard dockside view."
+      }
+    ]
+  },
+  "le-suroit": {
+    "file": "img/assets/le-suroit.jpg",
+    "title": "File:Navire océanonagraphique Le Suroit avec le Cyana et l'Epaulard (Ifremer 00378-48893 - 358).jpg",
+    "author_or_credit": "Charles Limonier, null",
+    "licence": "CC BY 4.0",
+    "licence_id": "CC-BY-4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Navire_oc%C3%A9anonagraphique_Le_Suroit_avec_le_Cyana_et_l%27Epaulard_(Ifremer_00378-48893_-_358).jpg",
+    "sha256": "1ad3d33250df8b330c8483079d0b095b9a3b84c4224925dbe7bf008be0424114"
+  },
+  "deep-discoverer": {
+    "file": "img/assets/deep-discoverer.jpg",
+    "title": "File:Deep Discoverer (51816198671).jpg",
+    "author_or_credit": "NOAA Ocean Exploration & Research from USA",
+    "licence": "CC BY-SA 2.0",
+    "licence_id": "CC-BY-SA-2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Deep_Discoverer_(51816198671).jpg",
+    "sha256": "d4d882e9b661526d1fb625524e0ed1ddd70945339d4054518e886442bbff932d",
+    "focal": [
+      0.5,
+      0.5
+    ],
+    "score": 5,
+    "model_score": 5,
+    "subject": "A white remotely operated vehicle (ROV) with 'DSV' markings underwater.",
+    "picked": "hero",
+    "why": "Seen from above at work on the seabed; replaces a picture where its crane filled the frame (2).",
+    "rejected": [
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:NOAAS_Okeanos_Explorer_(R_337)_deploys_Deep_Discoverer_off_Puerto_Rico_April_2015.png",
+        "reason": "the earlier hero; replaces a picture where its crane filled the frame (2)."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Baby_Octopus_-_Graneledone_verrucosa.jpg",
+        "score": 1,
+        "reason": "The remotely operated vehicle Deep Discoverer is not present in the image; it only shows an octopus."
+      }
+    ]
+  },
+  "seirios": {
+    "file": "img/assets/seirios.jpg",
+    "title": "File:Seirios deployment from NOAAS Okeanos Explorer (R 337) April 2015.png",
+    "author_or_credit": "NOAA Office of Ocean Exploration and Research, Exploring Puerto Rico’s Seamounts, Trenches, and Troughs",
+    "licence": "Public domain",
+    "licence_id": "PD",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Seirios_deployment_from_NOAAS_Okeanos_Explorer_(R_337)_April_2015.png",
+    "sha256": "ceb9dd091b23034189f4bbd061b129f1a7cbc46424f6bb1c3cd1861aba883ac7"
+  },
+  "titanic-bow": {
+    "file": "img/assets/titanic-bow.jpg",
+    "title": "File:Titanic wreck bow.jpg",
+    "author_or_credit": "Courtesy of NOAA/Institute for Exploration/University of Rhode Island (NOAA/IFE/URI).",
+    "licence": "Public domain",
+    "licence_id": "PD",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Titanic_wreck_bow.jpg",
+    "sha256": "5b8421cc795e67f56f7616b327b39dfad335501f887df75781268fc39aa11989"
+  },
+  "calypso": {
+    "file": "img/assets/calypso.jpg",
+    "title": "File:\"Calypso\" - Montreal, 1980.jpg",
+    "author_or_credit": "René Beauchamp",
+    "licence": "CC BY-SA 4.0",
+    "licence_id": "CC-BY-SA-4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:%22Calypso%22_-_Montreal,_1980.jpg",
+    "sha256": "588302d5486a05d2e758b07efdb02d00586cca1093611cbe808a1f072ffb1ecc",
+    "focal": [
+      0.48,
+      0.65
+    ],
+    "score": 4,
+    "model_score": 4,
+    "subject": "The research ship Calypso is docked in a body of water with a grassy bank and trees in the background.",
+    "picked": "hero",
+    "why": "Under way, the whole ship in frame, helicopter and saucer on deck; replaces a faded picture with a city behind her (3).",
+    "rejected": [
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Jacques_Cousteau%27s_Calypso_(5317586951).jpg",
+        "reason": "the earlier hero; replaces a faded picture with a city behind her (3)."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Jacques_Cousteau%27s_Calypso_(5317586951).jpg",
+        "score": 3,
+        "reason": "The ship is clearly the subject and fills a good portion of the frame, but the image quality is somewhat faded and the city background is very prominent."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:La_Calypso_(25260995510).jpg",
+        "score": 2,
+        "reason": "The ship is the main subject and the image is high quality, but it is a skeleton hull under construction rather than the completed Calypso ship."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Richard_E._Hyman.jpg",
+        "score": 2,
+        "reason": "The ship is barely visible in the corner, while the focus is entirely on the people and the scuba equipment."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Calypso_(navire)_002.jpg",
+        "score": 1,
+        "reason": "The ship Calypso is absent from the image; the subject is a small piece of equipment associated with the ship."
+      }
+    ]
+  },
+  "sp-350": {
+    "file": "img/assets/sp-350.jpg",
+    "title": "File:Het duikschot Denise wordt voorgesteld in de haven van Marseille, asset l2QDRC8EqUAtZ93qJKw6ohdO.tif",
+    "author_or_credit": "Unknown author, 1959",
+    "licence": "Public domain",
+    "licence_id": "PD",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Het_duikschot_Denise_wordt_voorgesteld_in_de_haven_van_Marseille,_asset_l2QDRC8EqUAtZ93qJKw6ohdO.tif",
+    "sha256": "e88bb20787a00db578da52c193a24390a117693958679b55d0662717002c4d3a",
+    "focal": [
+      0.5,
+      0.5
+    ],
+    "score": 3,
+    "model_score": 3,
+    "subject": "A crowd of people gathered around the SP-350 Denise diving saucer on a dock.",
+    "picked": "hero",
+    "why": "The saucer fills the frame on the day it was shown in Marseille, July 1959, and the file is large. Marked 3: black and white with a crowd around it. No candidate reached 4; a photograph at 3 of the real thing stays, and the entry is listed for the owner's photographs.",
+    "rejected": [
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:J._Picard-et-SP-350-1964.jpg",
+        "score": 2,
+        "reason": "Indoors with a person working on it, and under 600 px."
+      }
+    ]
+  },
+  "starfish-house": {
+    "file": "img/assets/starfish-house.jpg",
+    "title": "File:Conshelf II - Starfish (Wiki).jpg",
+    "author_or_credit": "Martin Henke",
+    "licence": "CC BY-SA 4.0",
+    "licence_id": "CC-BY-SA-4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Conshelf_II_-_Starfish_(Wiki).jpg",
+    "sha256": "9ce2dce7da42addfd11acc8b667ef8c18d9196f0fb393e5149cebc783ae12438"
+  },
+  "saucer-hangar": {
+    "file": "img/assets/saucer-hangar.jpg",
+    "title": "File:Precontinent II - Frontansicht.jpg",
+    "author_or_credit": "Wikiumex",
+    "licence": "CC BY-SA 4.0",
+    "licence_id": "CC-BY-SA-4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Precontinent_II_-_Frontansicht.jpg",
+    "sha256": "725312111bbafc4752552c4ca7fb7103782ea436b6aea4dfb04d141b3f10a00b"
+  },
+  "deep-cabin": {
+    "file": "img/assets/deep-cabin.jpg",
+    "title": "File:Conshelf II - Deep Lab (Wiki).jpg",
+    "author_or_credit": "Martin Henke",
+    "licence": "CC BY-SA 4.0",
+    "licence_id": "CC-BY-SA-4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Conshelf_II_-_Deep_Lab_(Wiki).jpg",
+    "sha256": "341f63c2c6aa0e446681742440d43bf260a0b6c44d88302c6f212161245eb015"
+  },
+  "conshelf-shed": {
+    "file": "img/assets/conshelf-shed.jpg",
+    "title": "File:Precontinent II - Geräteschuppen.jpg",
+    "author_or_credit": "Wikiumex",
+    "licence": "CC BY-SA 4.0",
+    "licence_id": "CC-BY-SA-4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Precontinent_II_-_Ger%C3%A4teschuppen.jpg",
+    "sha256": "8267ce301535175810808e378fa99f2bc19247227233e490a7a45be392fc5a08"
+  },
+  "vanguard": {
+    "file": "img/assets/vanguard.jpg",
+    "title": "Vanguard, a drawing",
+    "author_or_credit": "Bathys illustration, drawn from published descriptions; not a photograph",
+    "licence": "CC BY 4.0",
+    "licence_id": "CC-BY-4.0",
+    "source_page_url": "",
+    "sha256": "9d0caeadab3cdf2c3dfb8552f102f414c8af8e7216d2115ffc063cb97ac20d3f",
+    "own": true
+  },
+  "lulu-1971": {
+    "file": "img/assets/lulu-1971.jpg",
+    "title": "File:Alvin (DSV-2) aboard support ship Lulu 1971.jpg",
+    "author_or_credit": "NOAA",
+    "licence": "Public domain",
+    "licence_id": "PD",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Alvin_(DSV-2)_aboard_support_ship_Lulu_1971.jpg",
+    "sha256": "835ac7165ab8fd61ddb2a103ee5bcbe3e908b12db7268917cef62589e4b8eae4",
+    "caption": "Alvin on Lulu's deck, 1971",
+    "score": 2,
+    "model_score": 2,
+    "picked": "gallery",
+    "why": "Shows the deck and Alvin in its cradle; the ship herself is not the subject, so it is not the hero."
+  },
+  "sp-350-crane": {
+    "file": "img/assets/sp-350-crane.jpg",
+    "title": "File:Flying-saucer.jpg",
+    "author_or_credit": "U. S. Navy",
+    "licence": "Public domain",
+    "licence_id": "PD",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Flying-saucer.jpg",
+    "sha256": "cb37a4b2601c2e1752d12630b489c6661aa794ee8221abc744a496f27c4835f7",
+    "caption": "The saucer lifted by a crane",
+    "score": 3,
+    "model_score": 3,
+    "picked": "gallery",
+    "why": "Shows it in colour going into the water, but the crane dominates the frame."
+  },
+  "sp-350-1976": {
+    "file": "img/assets/sp-350-1976.jpg",
+    "title": "File:Soucoupe Plongeante.jpg",
+    "author_or_credit": "Office of the Oceanographer of the Navy",
+    "licence": "Public domain",
+    "licence_id": "PD",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Soucoupe_Plongeante.jpg",
+    "sha256": "ada4845e96e28fbf81317227f43772e5de19c3c43329c27740506e280662fa24",
+    "caption": "The saucer at the surface, about 1976",
+    "focal": [
+      0.5,
+      0.5
+    ],
+    "score": 3,
+    "model_score": 3,
+    "subject": "A black and white photograph of the SP-350 Denise submersible being handled by people in the water.",
+    "picked": "gallery",
+    "why": "The clearest view of its shape, lamps and ports; only 452 px high, so not the hero."
+  },
+  "scripps": {
+    "file": "img/assets/scripps.jpg",
+    "title": "File:2024 rvrobertgordonsproul marfac.jpg",
+    "author_or_credit": "Wünderbrot",
+    "licence": "CC0",
+    "licence_id": "CC0-1.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:2024_rvrobertgordonsproul_marfac.jpg",
+    "sha256": "3f4a99037a6a3aaff9098ba8b5ca830eb19f7060841607527cf24c90a7b021dd",
+    "focal": [
+      0.5,
+      0.5
+    ],
+    "score": 4,
+    "model_score": 4,
+    "subject": "The research vessel Robert Gordon Sproul docked at a pier.",
+    "picked": "hero",
+    "why": "Scripps's own research ship Robert Gordon Sproul at its marine facility, per the file's description; large and sharp. Not another card's picture."
+  },
+  "jamstec": {
+    "file": "img/assets/jamstec.jpg",
+    "title": "File:JAMSTEC Deep Sea ROV kaikou7000.jpg",
+    "author_or_credit": "nattou",
+    "licence": "Public domain",
+    "licence_id": "PD",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:JAMSTEC_Deep_Sea_ROV_kaikou7000.jpg",
+    "sha256": "d6a144a93ad4e2f2d7c07fee2c5281a94c0f0630633353b48799155c0ea858dd",
+    "focal": [
+      0.45,
+      0.55
+    ],
+    "score": 4,
+    "model_score": 4,
+    "subject": "A large yellow and blue submersible named 'KAIKO' is being held by a blue crane structure.",
+    "picked": "hero",
+    "why": "JAMSTEC's deep robot Kaiko in its launcher, per the file's description. Replaces the Shinkai 6500 picture borrowed from that card."
+  },
+  "osu": {
+    "file": "img/assets/osu.jpg",
+    "title": "File:Hatfield Marine Science Center, Newport, 2022.jpg",
+    "author_or_credit": "Rickymouser45",
+    "licence": "CC BY-SA 4.0",
+    "licence_id": "CC-BY-SA-4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Hatfield_Marine_Science_Center,_Newport,_2022.jpg",
+    "sha256": "781752ae7a5664ad72ed70e8444d5a60c9617a0519b7c2846dcd18fa79387cd7",
+    "focal": [
+      0.45,
+      0.5
+    ],
+    "score": 3,
+    "model_score": 3,
+    "subject": "A sign for the Oregon State University Hatfield Marine Science Center in front of the research building.",
+    "picked": "hero",
+    "why": "The Hatfield Marine Science Center's building and sign. Marked 3: the sign takes much of the frame. No candidate of the institute itself reached 4."
+  },
+  "ifremer": {
+    "file": "img/assets/ifremer.jpg",
+    "title": "File:Plongeurs de l'Ifremer devant Molène (Ifremer 00560-67199 - 21981).jpg",
+    "author_or_credit": "Olivier Dugornay (Ifremer)",
+    "licence": "CC BY 4.0",
+    "licence_id": "CC-BY-4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Plongeurs_de_l%27Ifremer_devant_Mol%C3%A8ne_(Ifremer_00560-67199_-_21981).jpg",
+    "sha256": "7ba7da0fd70d0a4f47d9cf9725157687c7a20fc7a833d6bfb762ab8db6063bac",
+    "focal": [
+      0.5,
+      0.5
+    ],
+    "score": 5,
+    "model_score": 5,
+    "subject": "Two people in red drysuits are on a red inflatable boat with the IFREMER logo in choppy blue water.",
+    "picked": "hero",
+    "why": "Ifremer divers in their own boat going out to an underwater observatory off Molène, per the file's description; the institute's name is on the hull. Replaces the Nautile picture borrowed from that card.",
+    "rejected": []
+  },
+  "soi": {
+    "file": "img/assets/soi.jpg",
+    "title": "File:Schmidt Ocean Institute’s Research Vessel Falkor Studies Indonesian Seabed Floor (18920640980).jpg",
+    "author_or_credit": "U.S. Embassy, Jakarta from Jakarta, Indonesia",
+    "licence": "Public domain",
+    "licence_id": "PD",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Schmidt_Ocean_Institute%E2%80%99s_Research_Vessel_Falkor_Studies_Indonesian_Seabed_Floor_(18920640980).jpg",
+    "sha256": "9d15c6c19c6739a2640d0a90e5be0c4f93a99950b424b709e83fab4921de5a06",
+    "focal": [
+      0.55,
+      0.55
+    ],
+    "score": 4,
+    "model_score": 4,
+    "subject": "A close-up, low-angle view of the bow of the research vessel Falkor docked at a pier.",
+    "picked": "hero",
+    "why": "The institute's first ship Falkor at a quay, name on the bow, per the file's description. A different ship from the Falkor (too) card.",
+    "rejected": []
+  },
+  "oet": {
+    "file": "img/assets/oet.jpg",
+    "title": "File:EV Nautilus.jpg",
+    "author_or_credit": "Ocean Exploration Trust/Institute for Exploration",
+    "licence": "CC BY-SA 3.0",
+    "licence_id": "CC-BY-SA-3.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:EV_Nautilus.jpg",
+    "sha256": "dd972b20d427ed111ab2ad00ffdcbcb68ff8560a24164985be3acdaf8c9bb4b5",
+    "focal": [
+      0.45,
+      0.55
+    ],
+    "score": 5,
+    "model_score": 5,
+    "subject": "The research vessel Nautilus sailing on a calm blue sea under a clear sky.",
+    "picked": "hero",
+    "why": "Its ship Nautilus at sea. The same ship as the Nautilus card but a different picture: the trust runs one ship.",
+    "rejected": [
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Herc_underwater_hires.jpg",
+        "score": 5,
+        "reason": "Scored 5, but the file's description says it is Little Hercules on a NOAA expedition, not the trust's own robot. Rejected on identity."
+      }
+    ]
+  },
+  "sardine": {
+    "file": "img/places/sardine.jpg",
+    "title": "Sardine run in South Africa 2022",
+    "author_or_credit": "Borut Furlan",
+    "licence": "CC BY-SA 4.0",
+    "licence_id": "CC-BY-SA-4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Sardine_run_in_South_Africa_2022.jpg",
+    "sha256": "47dc9b61aec003626d52eb4631dc7be72eedeadaa9ac74ad4eecdc99234d18d5",
+    "caption": "Common dolphins feeding on sardines, South Africa, July 2022"
+  },
+  "blue": {
+    "file": "img/places/blue.jpg",
+    "title": "Blue whale 2016-1",
+    "author_or_credit": "Myriamdc",
+    "licence": "CC BY-SA 4.0",
+    "licence_id": "CC-BY-SA-4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Blue_whale_2016-1.jpg",
+    "sha256": "ff0d40a72cbf1fcc2de14ccede095f93a958109a1a35e879db02b7b9c74eb23d",
+    "caption": "A whale just below the surface off California, 2016, identified by the photographer as a blue whale"
+  },
+  "gray": {
+    "file": "img/places/gray.jpg",
+    "title": "Big Spy Hop, Laguna San Ignacio",
+    "author_or_credit": "Joe McKenna from San Diego, California",
+    "licence": "CC BY 2.0",
+    "licence_id": "CC-BY-2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Big_Spy_Hop,_Laguna_San_Ignacio.jpg",
+    "sha256": "0ab3672c5690c56e54e52c72a58544451ca662761b1bfa31851e9eefaf1cc058",
+    "caption": "A gray whale spy-hopping in Laguna San Ignacio, 2010"
+  },
+  "orca": {
+    "file": "img/places/orca.jpg",
+    "title": "SRKW breaching",
+    "author_or_credit": "NOAA Fisheries",
+    "licence": "Public domain",
+    "licence_id": "PD",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:SRKW_breaching.jpg",
+    "sha256": "bf8d6e351f69a6476018f9e85bc5eebaa68d12fdd5dcff9b706ad20e75d0018d",
+    "caption": "J16 breaching near San Juan Island, with J26"
+  },
+  "hammer": {
+    "file": "img/places/hammer.jpg",
+    "title": "Sphyrna lewini galapagos 2",
+    "author_or_credit": "Anthony Patterson from Cork, Ireland",
+    "licence": "CC BY 2.0",
+    "licence_id": "CC-BY-2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Sphyrna_lewini_galapagos_2.jpg",
+    "sha256": "d4dbed11ac7664bbc2fc5b5920a920843d3d9032aef45e118f61cc2f25e4f762",
+    "caption": "A school of scalloped hammerheads, Galápagos, 2008"
+  },
+  "humpback": {
+    "file": "img/places/humpback.jpg",
+    "title": "Baleine baie de Cook à Moorea",
+    "author_or_credit": "Fanny MARTRE",
+    "licence": "CC BY-SA 4.0",
+    "licence_id": "CC-BY-SA-4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Baleine_baie_de_Cook_%C3%A0_Moorea.jpg",
+    "sha256": "5b008c3dc8eea78548ac421aba37e30f6713cc0311fddad70748444e12f2b4ae",
+    "caption": "A humpback calf playing in Cook's Bay, Moorea, September 2016"
+  },
+  "sardine-2": {
+    "file": "img/places/sardine-2.jpg",
+    "title": "Sardine Shoal Amanzimtoti 23 07 2010",
+    "author_or_credit": "Purves, M.",
+    "licence": "CC BY-SA 3.0",
+    "licence_id": "CC-BY-SA-3.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Sardine_Shoal_Amanzimtoti_23_07_2010.JPG",
+    "sha256": "3731bc31bbcf6bcbaa1fdca0769168b599d68f6c2d9eb5bb47f67211db212634",
+    "caption": "An attempt at netting a sardine shoal (Sardinops sagax) at Amanzimtoti"
+  },
+  "gray-2": {
+    "file": "img/places/gray-2.jpg",
+    "title": "Anim1723 - Flickr - NOAA Photo Library",
+    "author_or_credit": "Dr. Steven Swartz, NOAA/NMFS/OPR.",
+    "licence": "Public domain",
+    "licence_id": "PD",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Anim1723_-_Flickr_-_NOAA_Photo_Library.jpg",
+    "sha256": "ff3341b65ff97f8058577701fde9ce9b129fedf5c848c0993b3bfa5f5faf4c02",
+    "caption": "Gray whale breaching in a lagoon on the coast of Mexico."
+  },
+  "gray-3": {
+    "file": "img/places/gray-3.jpg",
+    "title": "Eschrichtius robustus 01",
+    "author_or_credit": "Merrill Gosho, NOAA",
+    "licence": "Public domain",
+    "licence_id": "PD",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Eschrichtius_robustus_01.jpg",
+    "sha256": "78a39878eb1e0316f4bf17e922338e88bee1bd603f5359181e086e3fbedc8076",
+    "caption": "Gray whale (Eschrichtius robustus) breaching."
+  },
+  "orca-2": {
+    "file": "img/places/orca-2.jpg",
+    "title": "Post0055 - Flickr - NOAA Photo Library",
+    "author_or_credit": "NOAA Photo Library",
+    "licence": "Public domain",
+    "licence_id": "PD",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Post0055_-_Flickr_-_NOAA_Photo_Library.jpg",
+    "sha256": "d6a046056ce0e42993f91082f31e813abeeaffc2f1341c76891abe1c86bc5bf0",
+    "caption": "Southern Resident killer whales suffered a significant population decline in the late 1990s and are now listed as endangered under the U.S. Endangered Species Act. Killer whales are exposed to disturb"
+  },
+  "hammer-2": {
+    "file": "img/places/hammer-2.jpg",
+    "title": "Scalloped hammerhead cocos",
+    "author_or_credit": "Barry Peters`",
+    "licence": "CC BY 2.0",
+    "licence_id": "CC-BY-2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead_cocos.jpg",
+    "sha256": "e654af60890e7e465d21ee7996ef97618b78a4a378db480ad8fb33b6e31d41f0",
+    "caption": "Scalloped hammerheads (Sphyrna lewini) off Cocos Island, Costa Rica."
+  },
+  "turtle": {
+    "file": "img/places/turtle.jpg",
+    "title": "LeatherbackTurtle",
+    "author_or_credit": "NOAA",
+    "licence": "Public domain",
+    "licence_id": "PD",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:LeatherbackTurtle.jpg",
+    "sha256": "0ad353e81820fa33079c77853138f8704b86727a41b3a2bf1394a0fa6ad49b96"
+  },
+  "turtle-2": {
+    "file": "img/places/turtle-2.jpg",
+    "title": "Leatherback Sea Turtle (Dermochelys coriacea) (10628948135)",
+    "author_or_credit": "Bernard DUPONT from FRANCE",
+    "licence": "CC BY-SA 2.0",
+    "licence_id": "CC-BY-SA-2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Leatherback_Sea_Turtle_(Dermochelys_coriacea)_(10628948135).jpg",
+    "sha256": "67ef54de9615054b13063cc54874dfb134dff500314ac57a2ba20943818a55a7"
+  },
+  "turtle-3": {
+    "file": "img/places/turtle-3.jpg",
+    "title": "Brown Sea Nettle (14334986438)",
+    "author_or_credit": "NOAA's National Ocean Service",
+    "licence": "CC BY 2.0",
+    "licence_id": "CC-BY-2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Brown_Sea_Nettle_(14334986438).jpg",
+    "sha256": "6fce1da92ac4bf906d9a4b0e282416dda0e7d089e6be6f9cf95af94e7c57e394"
+  },
+  "iguana": {
+    "file": "img/places/iguana.jpg",
+    "title": "Marine Iguana head",
+    "author_or_credit": "Brian Gratwicke",
+    "licence": "CC BY 2.0",
+    "licence_id": "CC-BY-2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_head.jpg",
+    "sha256": "ec1456c4fa57a24b05977ec558d256891fae3203fa1bbe5c36a203a0754afe21",
+    "caption": "The head of a marine iguana, Galápagos."
+  },
+  "iguana-2": {
+    "file": "img/places/iguana-2.jpg",
+    "title": "Marine Iguana (Amblyrhynchus cristatus), Galápagos Islands, Ecuador - foraging under water (5755672016)",
+    "author_or_credit": "Derek Keats",
+    "licence": "CC BY 2.0",
+    "licence_id": "CC-BY-2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(Amblyrhynchus_cristatus),_Gal%C3%A1pagos_Islands,_Ecuador_-_foraging_under_water_(5755672016).jpg",
+    "sha256": "e5e39207d126e71fd5423cd8f5b41a539e1d45957886d809b1ec86ceb7ee5ff7",
+    "caption": "A marine iguana foraging under water, Galápagos Islands."
+  },
+  "iguana-3": {
+    "file": "img/places/iguana-3.jpg",
+    "title": "Marine Iguana (A. c. venustissimus), male, Espanola Island,",
+    "author_or_credit": "D. Gordon E. Robertson",
+    "licence": "CC BY-SA 3.0",
+    "licence_id": "CC-BY-SA-3.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(A._c._venustissimus),_male,_Espanola_Island,.jpg",
+    "sha256": "02601456ea1451e5c8f1e42a6c8549c9aafc8cff34c19087f5d8a61537c5147a",
+    "caption": "A male marine iguana of Española in breeding colour."
+  },
+  "iguana-4": {
+    "file": "img/places/iguana-4.jpg",
+    "title": "Fernandina Island Iguanas (49510614233)",
+    "author_or_credit": "David Stanley",
+    "licence": "CC BY 2.0",
+    "licence_id": "CC-BY-2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Fernandina_Island_Iguanas_(49510614233).jpg",
+    "sha256": "b75ef38e75187a8fc18a711a517109b12da35ffec86f3912f9ac5df19d8f4157",
+    "caption": "Marine iguanas on the lava at Punta Espinosa, Fernandina."
+  },
+  "hammerheads-owner": {
+    "file": "img/p01.jpg",
+    "title": "Three hammerheads in blue water",
+    "author_or_credit": "Photo © Marko Dragoljevic",
+    "licence": "CC BY 4.0",
+    "licence_id": "CC-BY-4.0",
+    "source_page_url": "https://markodragoljevic.com",
+    "sha256": "b42a8c7ac3dfc12d4bc36739b58780829ba939dc2a2270f684de382e2a0ccf9e",
+    "own": true
+  },
+  "scalloped-hammerhead-owner": {
+    "file": "img/p02.jpg",
+    "title": "A scalloped hammerhead turns towards the camera",
+    "author_or_credit": "Photo © Marko Dragoljevic",
+    "licence": "CC BY 4.0",
+    "licence_id": "CC-BY-4.0",
+    "source_page_url": "https://markodragoljevic.com",
+    "sha256": "60f493cc1092470715e0f4e09cf23855e22cdcf5712cb09bb91e20a8677f1611",
+    "own": true,
+    "caption": "A scalloped hammerhead turns towards the camera"
+  },
+  "thistlegorm": {
+    "file": "img/site/wrecks/13.jpg",
+    "title": "The cab of a truck in the hold",
+    "author_or_credit": "Photo © Marko Dragoljevic · markodragoljevic.com",
+    "licence": "CC BY 4.0",
+    "licence_id": "CC-BY-4.0",
+    "source_page_url": "https://markodragoljevic.com",
+    "sha256": "bbc69744c405748cfb8d182bf26498b7004bd8180b783b47e8fd87169765da09",
+    "own": true,
+    "caption": "The cab of a truck in the hold"
+  },
+  "cocos": {
+    "file": "img/p03.jpg",
+    "title": "A hammerhead seen from below against the light",
+    "author_or_credit": "Photo © Marko Dragoljevic · markodragoljevic.com",
+    "licence": "CC BY 4.0",
+    "licence_id": "CC-BY-4.0",
+    "source_page_url": "https://markodragoljevic.com",
+    "sha256": "30e0f50c640190e76da0786c4fa3ae40c94425f04676ac2f87cbd890fd7d872f",
+    "own": true,
+    "caption": "A hammerhead seen from below against the light"
+  }
+}

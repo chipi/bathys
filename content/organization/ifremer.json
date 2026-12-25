@@ -1,0 +1,50 @@
+{
+  "id": "ifremer",
+  "name": "Ifremer",
+  "kind": "gov",
+  "type": "Government institute",
+  "status": "active",
+  "years": "",
+  "colour": "#8fd17a",
+  "curio": "Runs Nautile, a crewed submersible rated to 6,000 m.",
+  "lede": "France's national institute for ocean science.",
+  "pic": "ifremer",
+  "facts": [
+    {
+      "key": "based_in",
+      "label": "Based in",
+      "value": "France",
+      "sources": []
+    }
+  ],
+  "card": [
+    "based_in"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Ifremer",
+      "url": "https://www.ifremer.fr/en",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "en.ifremer.fr",
+      "url": "https://en.ifremer.fr/Latest-news/Exploration-of-the-abysses-a-second-life-for-the-Nautile",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "flotteoceanographique.fr",
+      "url": "https://www.flotteoceanographique.fr/en/Facilities/Vessels-Deep-water-submersible-vehicles-and-Mobile-equipments/Deep-water-submersible-vehicles/Nautile",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "cnrs.fr",
+      "url": "https://www.cnrs.fr/en/press/radioactive-waste-dumped-atlantic-scientific-mission-document-its-interactions-ecosystems",
+      "kind": "report"
+    }
+  ],
+  "relations": []
+}

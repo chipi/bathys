@@ -1,0 +1,67 @@
+{
+  "id": "argo",
+  "name": "Argo partners",
+  "kind": "net",
+  "type": "International programme partners",
+  "status": "active",
+  "years": "2000–",
+  "colour": "#7ee08a",
+  "short": "Argo",
+  "curio": "Thirty countries run floats, and no central fund pays for them.",
+  "lede": "The countries that together keep the Argo array of profiling floats at sea. Each pays for its own floats, and all the data are free.",
+  "about": [
+    "Argo is an international programme that measures the properties of seawater across the world's ocean with robotic floats. It was proposed at the OceanObs conference of 1999 and started in 2000. Its name is that of the mythical Greek ship, chosen to go with the Jason satellites that measure the height of the sea.",
+    "Thirty countries operate floats. Each finds its own national funding for them and for processing their data, and teams of scientists and data experts manage the programme.",
+    "A float typically dives to 2,000 metres every ten days and rises again, then sends what it measured by satellite. The array reached 3,000 floats in November 2007 and now numbers close to 4,000.",
+    "A founding rule is that all the data are freely and openly available."
+  ],
+  "facts": [
+    {
+      "key": "since",
+      "label": "Since",
+      "value": "2000",
+      "sources": []
+    },
+    {
+      "key": "countries",
+      "label": "Countries",
+      "value": "30",
+      "sources": []
+    },
+    {
+      "key": "floats",
+      "label": "Floats",
+      "value": "close to 4,000",
+      "sources": []
+    }
+  ],
+  "card": [
+    "since",
+    "countries"
+  ],
+  "checked": {
+    "on": "2026-12-25",
+    "by": "Claude"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Argo: about",
+      "url": "https://argo.ucsd.edu/about/",
+      "kind": "programme"
+    },
+    {
+      "id": "s2",
+      "label": "Argo: status",
+      "url": "https://argo.ucsd.edu/about/status/",
+      "kind": "programme"
+    },
+    {
+      "id": "s3",
+      "label": "Wikipedia (pointer)",
+      "url": "https://en.wikipedia.org/wiki/Argo_(oceanography)",
+      "kind": "pointer"
+    }
+  ],
+  "relations": []
+}

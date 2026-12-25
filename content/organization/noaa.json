@@ -1,0 +1,56 @@
+{
+  "id": "noaa",
+  "name": "NOAA",
+  "kind": "gov",
+  "type": "Government agency",
+  "status": "active",
+  "years": "",
+  "colour": "#4da3ff",
+  "curio": "Runs the only US federal ship dedicated to exploring the ocean.",
+  "lede": "The United States' ocean and atmosphere agency. Its Ocean Exploration office runs expeditions from Okeanos Explorer.",
+  "pic": "okeanos-explorer",
+  "facts": [
+    {
+      "key": "based_in",
+      "label": "Based in",
+      "value": "United States",
+      "sources": []
+    }
+  ],
+  "card": [
+    "based_in"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "NOAA",
+      "url": "https://www.noaa.gov",
+      "kind": "agency"
+    },
+    {
+      "id": "s2",
+      "label": "oceanexplorer.noaa.gov",
+      "url": "https://oceanexplorer.noaa.gov/technology/noaa-ship-okeanos-explorer/",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "oceanexplorer.noaa.gov",
+      "url": "https://oceanexplorer.noaa.gov/about/",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "oceanexplorer.noaa.gov",
+      "url": "https://oceanexplorer.noaa.gov/expedition/ex2605/",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "usa.gov",
+      "url": "https://www.usa.gov/agencies/national-oceanic-and-atmospheric-administration",
+      "kind": "report"
+    }
+  ],
+  "relations": []
+}

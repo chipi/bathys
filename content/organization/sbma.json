@@ -1,0 +1,51 @@
+{
+  "id": "sbma",
+  "name": "Cook Islands Seabed Minerals Authority",
+  "kind": "gov",
+  "type": "Government authority",
+  "status": "active",
+  "years": "",
+  "colour": "#e7c66b",
+  "short": "SBMA",
+  "curio": "Its own staff served as science leads on the 2026 expedition in their waters.",
+  "lede": "The authority of the Cook Islands government for the minerals of its seabed, and NOAA's partner on expedition EX2605.",
+  "pic": "deep-discoverer",
+  "facts": [
+    {
+      "key": "based_in",
+      "label": "Based in",
+      "value": "Rarotonga",
+      "sources": []
+    }
+  ],
+  "card": [
+    "based_in"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Seabed Minerals Authority",
+      "url": "https://www.sbma.gov.ck/news-3/article-286",
+      "kind": "partner"
+    },
+    {
+      "id": "s2",
+      "label": "sbma.gov.ck",
+      "url": "https://www.sbma.gov.ck/s/3007_PCLR_EX2605_signed.pdf",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "oceanexplorer.noaa.gov",
+      "url": "https://oceanexplorer.noaa.gov/exploration-team-ex2605/",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "oceanexplorer.noaa.gov",
+      "url": "https://oceanexplorer.noaa.gov/expedition/ex2605/",
+      "kind": "report"
+    }
+  ],
+  "relations": []
+}

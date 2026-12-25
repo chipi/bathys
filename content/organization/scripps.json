@@ -1,0 +1,70 @@
+{
+  "id": "scripps",
+  "name": "Scripps Institution of Oceanography",
+  "kind": "inst",
+  "type": "Research institute",
+  "status": "active",
+  "years": "1903–",
+  "colour": "#9bd1ff",
+  "short": "Scripps",
+  "curio": "Before it had a research vessel of its own, it went to sea in a newspaper owner's yacht.",
+  "lede": "An institution of oceanography at the University of California San Diego, founded in 1903. Its 1976 cruise marked the spot where the vents were found a year later.",
+  "pic": "scripps",
+  "facts": [
+    {
+      "key": "founded",
+      "label": "Founded",
+      "value": "1903",
+      "sources": []
+    },
+    {
+      "key": "based_in",
+      "label": "Based in",
+      "value": "La Jolla, California",
+      "sources": []
+    }
+  ],
+  "card": [
+    "founded",
+    "based_in"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Scripps",
+      "url": "https://scripps.ucsd.edu/about",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "scripps.ucsd.edu",
+      "url": "https://scripps.ucsd.edu/about/history",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "today.ucsd.edu",
+      "url": "https://today.ucsd.edu/story/a_fleet_of_our_own",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "library.ucsd.edu",
+      "url": "https://library.ucsd.edu/scilib/hist/day_scripps_benefactions.pdf",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "tos.org",
+      "url": "https://tos.org/oceanography/assets/docs/16-3_shor.pdf",
+      "kind": "report"
+    },
+    {
+      "id": "s6",
+      "label": "whoi.edu",
+      "url": "https://www.whoi.edu/feature/history-hydrothermal-vents/discovery/1977.html",
+      "kind": "report"
+    }
+  ],
+  "relations": []
+}
