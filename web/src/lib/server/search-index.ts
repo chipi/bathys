@@ -21,15 +21,10 @@ import { shell } from '#lib/strings/shell.ts';
 import { stories as storyWords } from '#lib/strings/stories.ts';
 import { entries as features } from '../../routes/atlas/[kind]/[id]/story/+page.server';
 import { fullArticles, sectionView } from '../../routes/science/views.server';
+import { told } from '../../routes/stories/views.server';
 import { listEntries } from './catalogue';
 import type { Entry } from './content';
-import {
-	featureArticle,
-	scienceArticle,
-	scienceSections,
-	stories,
-	type Exhibit
-} from './editorial';
+import { featureArticle, scienceArticle, scienceSections, type Exhibit } from './editorial';
 import { files } from './files';
 import { glossary } from './glossary';
 import { parseInline } from './refs';
@@ -150,7 +145,7 @@ function exhibitText(exhibit: Exhibit | undefined): string[] {
 }
 
 function storyDocuments(): Document[] {
-	return stories().map((story) => ({
+	return told().map((story) => ({
 		g: 'story',
 		t: story.title,
 		l: story.dek,

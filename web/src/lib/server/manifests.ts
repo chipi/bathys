@@ -12,7 +12,8 @@ import { served } from '#lib/components/atlas/routes.ts';
 import { atlas } from '#lib/strings/atlas.ts';
 import { stories as storyWords } from '#lib/strings/stories.ts';
 import { content, type Entry, type EntryKind, type Source } from './content';
-import { featureArticles, scienceSections, stories, type ScienceArticle } from './editorial';
+import { featureArticles, scienceSections, type ScienceArticle } from './editorial';
+import { told } from '../../routes/stories/views.server';
 import { files, single } from './files';
 import { graphic, picture, type Graphic, type Picture } from './media';
 import { release } from './release';
@@ -255,7 +256,7 @@ function scienceUses(u: Uses) {
 }
 
 function storyUses(u: Uses) {
-	for (const story of stories()) {
+	for (const story of told()) {
 		u.use(
 			story.hero?.picture,
 			[page(story.title, storyAddress(story.id)), page(PAGE_NAMES.stories, '/stories')],
@@ -279,7 +280,7 @@ function citing(): { page: Page; sources: Source[] }[] {
 		add(page(section.name, sectionAddress(section.id)), section.sources);
 	}
 	for (const article of publishedArticles()) add(articlePage(article), article.sources);
-	for (const story of stories()) add(page(story.title, storyAddress(story.id)), story.sources);
+	for (const story of told()) add(page(story.title, storyAddress(story.id)), story.sources);
 	for (const article of features()) {
 		add(page(article.title, featureAddress(article.id)), article.sources);
 	}
