@@ -103,6 +103,7 @@ window.SCIENCE_FULL = {
   "section": "temperature",
   "title": "Marine heatwaves",
   "state": "full",
+  "reviewed": true,
   "checked": "25 December 2026",
   "line": "A spell of days, weeks or months when part of the sea is unusually warm for that place and time of year.",
   "short": [
@@ -266,6 +267,7 @@ window.SCIENCE_FULL = {
   "section": "light",
   "title": "Bioluminescence",
   "state": "full",
+  "reviewed": true,
   "checked": "25 December 2026",
   "line": "Light that living things make themselves, by a chemical reaction.",
   "short": [
@@ -413,5 +415,5 @@ window.renderScienceArticle = function (id, a, s, { esc, aUrl }) {
       <section><h2>Go on in Science</h2><ul class="sa-links">${a.more.map((m) => `<li><a href="${aUrl(m)}">${esc(S.articles[m].title)}</a></li>`).join("")}</ul></section>
     </aside></div>
     <section class="sa-src"><h2>Sources</h2><ol>${a.sources.map((k) => `<li><a href="${esc(SRC[k][1])}" target="_blank" rel="noopener noreferrer external">${esc(SRC[k][0])} ↗</a></li>`).join("")}</ol>
-      <p class="stamp">Checked ${esc(a.checked)}. Drafted with a language model from these sources${a.reviewed === false ? "; a draft, not yet reviewed" : " and reviewed by an independent scientific reviewer"} (ADR-002).</p></section></article>`;
+      <p class="stamp">Checked ${esc(a.checked)}. Drafted with a language model from these sources${a.reviewed !== true ? "; a draft, not yet reviewed" : " and reviewed by an independent scientific reviewer"} (ADR-002).</p></section></article>`;
 };

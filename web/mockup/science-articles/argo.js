@@ -1,7 +1,7 @@
 // The science article "argo": its entry, its sources and its term labels, merged by science-article-data.js.
 (window.SCIENCE_MORE = window.SCIENCE_MORE || []).push({
   article: {
-    id: "argo", section: "how-we-know", title: "Argo floats", state: "full", checked: "25 December 2026",
+    id: "argo", section: "how-we-know", title: "Argo floats", state: "full", reviewed: true, checked: "25 December 2026",
     line: "Robot floats that dive through the open ocean, measure it on the way up and report by satellite.",
     short: [
       "Argo floats are robots that drift with the sea.",

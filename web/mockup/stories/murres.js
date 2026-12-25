@@ -6,6 +6,7 @@
   dek: "Within one year, starved seabirds washed up from California to Alaska in numbers nobody had recorded before. The sea had been warm for two years. What joins the warm water to the dead birds is a chain of four links, and only some of them have been tested.",
   collection: "Data stories",
   published: "25 December 2026",
+  reviewed: true,
   hero: ["img/stories/murres-open.jpg", "Common murres standing crowded on a cliff ledge above a grey sea", "Common murres at a summer colony, in breeding plumage; in winter their faces are white. Bathys illustration"],
   evidence: {
     whittier: ["David Irons counted thousands of dead common murres at Whittier: 6,540 by one account, about 8,000 for every mile of shore.", "Counted in the first days of January 2016; the University of Washington gives 6,540 carcasses, about 8,000 per mile of shoreline, and one newspaper estimates more than 7,800 and another reports 8,000 counted", "University of Washington News, January 2020; Anchorage Daily News and Peninsula Clarion, January 2016"],

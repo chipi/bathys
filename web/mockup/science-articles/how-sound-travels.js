@@ -1,7 +1,7 @@
 // The science article "how-sound-travels": its entry, its sources and its term labels, merged by science-article-data.js.
 (window.SCIENCE_MORE = window.SCIENCE_MORE || []).push({
   article: {
-    id: "how-sound-travels", section: "sound", title: "How sound travels", state: "full", checked: "25 December 2026",
+    id: "how-sound-travels", section: "sound", title: "How sound travels", state: "full", reviewed: true, checked: "25 December 2026",
     line: "Sound is a pressure wave, and in the sea it goes fast and, when its pitch is low, very far.",
     short: [
       "Under water, light soon fades, but sound can travel a very long way.",

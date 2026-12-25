@@ -6,7 +6,7 @@
     title: "Sea surface temperature and the anomaly",
     state: "full",
     
-    checked: "25 December 2026",
+    reviewed: true, checked: "25 December 2026",
     line: "The temperature of the top of the sea, mapped for the whole ocean day by day.",
     short: [
       "Every day, satellites, ships, buoys and floats take the temperature of the top of the sea.",

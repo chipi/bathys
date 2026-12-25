@@ -36,7 +36,7 @@
       <p class="label s-meta">Story · ${esc(s.collection)}</p>
       <h1>${esc(s.title)}</h1>
       <p class="s-dek">${esc(s.dek)}</p>
-      <p class="stamp">${s.chapters.length} chapters · ${s.sources.length} sources · ${esc(s.published)}${s.reviewed === false ? " · a draft, not yet reviewed" : ""}</p>
+      <p class="stamp">${s.chapters.length} chapters · ${s.sources.length} sources · ${esc(s.published)}${s.reviewed !== true ? " · a draft, not yet reviewed" : ""}</p>
     </div>
   </header>
   <nav class="s-chapters" aria-label="Chapters"><ol>${s.chapters.map((c, k) => `<li><a href="#${c.id}"${k ? "" : ' aria-current="true"'}>${esc(c.h)}</a></li>`).join("")}</ol></nav>
@@ -46,7 +46,7 @@
     <footer class="s-end">
       <div class="s-follow">${links("In the Atlas", s.follow.atlas)}${links("In Science", s.follow.science)}${links("In the data", s.follow.data)}</div>
       <section><h3 class="label">Sources</h3><ol class="s-sources">${s.sources.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ol></section>
-      <p class="stamp">Drafted with a language model from these sources${s.reviewed === false ? "; a draft, not yet reviewed" : " and reviewed by an independent scientific reviewer"} (ADR-002).</p>
+      <p class="stamp">Drafted with a language model from these sources${s.reviewed !== true ? "; a draft, not yet reviewed" : " and reviewed by an independent scientific reviewer"} (ADR-002).</p>
     </footer>
   </article>`;
 })();

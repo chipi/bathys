@@ -186,7 +186,7 @@ value and caption marked supported, overstated, unsupported or wrong against pag
 replacement of the same length. The form: does it read as a different thing from the feature articles and science
 articles near it; does each chapter advance the argument; are the verdicts fair to the literature and is an idea
 missing; are the exhibits honest; how much is shared with other articles. The review is filed beside the pack as
-`…-review.md`. Every mark other than "supported" is resolved, and only then does `reviewed: false` come out.
+`…-review.md`. Every mark other than "supported" is resolved, and only then is the story given `reviewed: true`. A story says "a draft, not yet reviewed" unless it carries exactly that, so a mark left out cannot claim a review.
 
 ## Verification
 

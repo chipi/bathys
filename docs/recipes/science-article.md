@@ -194,7 +194,8 @@ teaches that is not true, and says what an article on the subject must have and 
 the pack as `…-review.md`.
 
 Every mark other than "supported" is resolved, by the replacement, a source or a cut. The article then says
-"reviewed by an independent scientific reviewer"; before that it says it is a draft.
+"reviewed by an independent scientific reviewer"; before that it says it is a draft. A science article is a draft
+unless it carries exactly `reviewed: true`, so a mark left out cannot claim a review.
 
 ### 7. Wire it in
 
