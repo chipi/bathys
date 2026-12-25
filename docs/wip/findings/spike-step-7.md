@@ -259,3 +259,38 @@ When 1 to 4 exist, `worker.py`, most of `runs.py` and `platform_run_id`'s key fo
   still upserts a day's cells and does not replace them (§4). Each fire downloads the file again.
 - Whether anything else in the platform prunes or rewrites `ingestion_runs` rows was not searched beyond the
   readers named above.
+
+## After asking the platform's side
+
+On 25 December 2026 the findings above were put to the session that works on the sister product's player, which
+checked them by reading the platform at the same commit. Nothing was run there. What it changes here:
+
+- Seams 1, 3, 4, 5 and 6 are confirmed by reading. Seam 2 is confirmed with a correction: the scheduler does pass
+  `app` on to an extension's runner, so `None` works only while our own runner ignores its third argument, and a
+  platform job kind in the same schedule would fail.
+- The platform already holds an accepted design for this, not yet built: RFC-141 section 7. It does not extend
+  `Extension.job_kinds`. It adds a new seam, `Extension.data_jobs`, run by a worker process that mounts no route
+  and binds no port, with a run object that carries name, corpus root, attempt and a recorder; `job_kinds` stay in
+  the app process. Our job would move to the new seam when it exists.
+- That design records a run as a row of the pipeline's run table with the job name, scheduled time and attempt in
+  its natural id, and no new columns. Readers of that table assume pipeline runs: a summary of recent runs would
+  show job rows as empty runs and push pipeline runs out. The same holds for the rows our wrapper writes there
+  today.
+- The two names our trigger leans on, `SchedulerService` and `record_run`, are declared public nowhere, and the
+  accepted design changes the first and replaces the direct use of the second. `record_run` upserts on the natural
+  id, so a reused key overwrites a row.
+- A schedule file that names a job kind a process does not know is rejected whole at parse time: a server without
+  the extension installed, reading the same file, would lose its own schedule. A worker needs its own schedule
+  source.
+- A route that depends on nothing internal exists today: our own loop calling our own function, with the run
+  record in our own table. `ocean_run` is that table.
+
+What the reply recommends, as an opinion and not a decision: no new design; one issue on the platform that
+reviews RFC-141 section 7 as its first outside user and asks for its first phase to be built, with amendments (a
+slot and a run id in the run object; the job kind recorded; where job rows go, or that the table's readers filter
+them; a schedule source of the worker's own; a lock against two schedulers; a narrower role for run records; a
+log line when the record is not configured).
+
+Not settled by reading: whether `/api/jobs` answers 404 when the corpus is served from rows; the duplicate
+operation id; where raw SQL lands. Open: who owns the platform's scheduler today.
+
