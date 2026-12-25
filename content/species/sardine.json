@@ -5,7 +5,9 @@
   "type": "Fish",
   "scientific_name": {
     "value": "Sardinops sagax",
-    "sources": []
+    "sources": [
+      "s26"
+    ]
   },
   "curio": "Less than a tenth of South Africa's sardines take part, and we found no study that has tagged one.",
   "lede": "The fish is Sardinops sagax, known in South Africa as the pilchard: blue-green on the back, silver below, with a row of dark spots along each side.",
@@ -22,25 +24,33 @@
       "key": "run_fish",
       "label": "Run fish",
       "value": "17.4 cm on average",
-      "sources": []
+      "sources": [
+        "s9"
+      ]
     },
     {
       "key": "age",
       "label": "Age",
       "value": "mostly 1 to 3 years",
-      "sources": []
+      "sources": [
+        "s9"
+      ]
     },
     {
       "key": "water",
       "label": "Water",
       "value": "13 to 22 °C",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "share_on_the_run",
       "label": "Share on the run",
       "value": "under 10%",
-      "sources": []
+      "sources": [
+        "s5"
+      ]
     }
   ],
   "card": [
@@ -196,6 +206,12 @@
       "id": "s25",
       "label": "SABC News: the 2026 run begins",
       "url": "https://www.sabcnews.com/sabcnews/2026-sardine-run-kicks-off-on-kzn-south-coast/",
+      "kind": "source"
+    },
+    {
+      "id": "s26",
+      "label": "World Register of Marine Species: Sardinops sagax (Jenyns, 1842)",
+      "url": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=217452",
       "kind": "source"
     }
   ],

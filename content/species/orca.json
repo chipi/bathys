@@ -5,7 +5,9 @@
   "type": "Whale",
   "scientific_name": {
     "value": "Orcinus orca",
-    "sources": []
+    "sources": [
+      "s27"
+    ]
   },
   "curio": "Seventy-six whales in three pods, known one by one and photographed every year.",
   "lede": "The Southern Residents are fish-eaters, and above all eaters of Chinook salmon. Each whale is known by the shape of its dorsal fin and the grey saddle patch behind it.",
@@ -22,25 +24,34 @@
       "key": "southern_residents",
       "label": "Southern Residents",
       "value": "76 (1 July 2026)",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     },
     {
       "key": "diet",
       "label": "Diet",
       "value": "mostly Chinook salmon",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "pods",
       "label": "Pods",
       "value": "J 27 · K 15 · L 34",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     },
     {
       "key": "status",
       "label": "Status",
       "value": "Endangered: US 2005, Canada 2003",
-      "sources": []
+      "sources": [
+        "s2",
+        "s21"
+      ]
     }
   ],
   "card": [
@@ -202,6 +213,12 @@
       "id": "s26",
       "label": "University of Washington News, June 2026: 45 years of sightings",
       "url": "https://www.washington.edu/news/?p=92219",
+      "kind": "source"
+    },
+    {
+      "id": "s27",
+      "label": "World Register of Marine Species: Orcinus orca (Linnaeus, 1758)",
+      "url": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137102",
       "kind": "source"
     }
   ],

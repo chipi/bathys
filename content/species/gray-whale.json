@@ -5,7 +5,9 @@
   "type": "Whale",
   "scientific_name": {
     "value": "Eschrichtius robustus",
-    "sources": []
+    "sources": [
+      "s23"
+    ]
   },
   "curio": "About 840 calves passed the counting point in 2018; 60 in 2025; 89 in 2026.",
   "lede": "A gray whale reaches about 15 metres and some 41 tonnes; females are slightly larger than males. It is mottled gray, crusted with barnacles and whale lice. It has no dorsal fin, only a low hump followed by six to twelve bumps like knuckles.",
@@ -22,37 +24,51 @@
       "key": "length",
       "label": "Length",
       "value": "about 15 m",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "weight",
       "label": "Weight",
       "value": "about 41 t",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "round_trip",
       "label": "Round trip",
       "value": "16,000–19,000 km; some over 22,000",
-      "sources": []
+      "sources": [
+        "s1",
+        "s24"
+      ]
     },
     {
       "key": "eastern_north_pacific",
       "label": "Eastern North Pacific",
       "value": "about 17,750 (2025/26, doubted)",
-      "sources": []
+      "sources": [
+        "s7",
+        "s2"
+      ]
     },
     {
       "key": "calves",
       "label": "Calves",
       "value": "89 in 2026; 60 in 2025, the lowest since 1994",
-      "sources": []
+      "sources": [
+        "s25"
+      ]
     },
     {
       "key": "calf_at_birth",
       "label": "Calf at birth",
       "value": "about 4.5 m",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     }
   ],
   "card": [
@@ -190,6 +206,24 @@
       "id": "s22",
       "label": "Alaska Public Media, November 2026: the lawsuit",
       "url": "https://alaskapublic.org/news/environment/2026-11-18/lawsuit-seeks-federal-action-to-protect-north-pacific-gray-whales",
+      "kind": "source"
+    },
+    {
+      "id": "s23",
+      "label": "World Register of Marine Species: Eschrichtius robustus (Lilljeborg, 1861)",
+      "url": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137112",
+      "kind": "source"
+    },
+    {
+      "id": "s24",
+      "label": "NOAA Fisheries: gray whales in the eastern North Pacific",
+      "url": "https://www.fisheries.noaa.gov/west-coast/science-data/gray-whales-eastern-north-pacific",
+      "kind": "source"
+    },
+    {
+      "id": "s25",
+      "label": "Eguchi, Lang and Weller 2026, NOAA-TM-NMFS-SWFSC-742: gray whale calf production 1994–2026",
+      "url": "https://library.oarcloud.noaa.gov/noaa_documents.lib/NMFS/SWFSC/TM_NMFS_SWFSC/NOAA-TM-NMFS-SWFSC-742.pdf",
       "kind": "source"
     }
   ],

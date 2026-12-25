@@ -5,7 +5,9 @@
   "type": "Whale",
   "scientific_name": {
     "value": "Megaptera novaeangliae",
-    "sources": []
+    "sources": [
+      "s17"
+    ]
   },
   "curio": "A survey that searched mostly inshore saw 83 percent of its whales within 2 km of the shore.",
   "lede": "An adult humpback is about 15 metres long and weighs up to 40 tonnes; females are slightly larger than males.",
@@ -22,25 +24,33 @@
       "key": "adult",
       "label": "Adult",
       "value": "about 15 m, up to 40 t",
-      "sources": []
+      "sources": [
+        "s14"
+      ]
     },
     {
       "key": "status",
       "label": "Status",
       "value": "Oceania: Endangered",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "calf_at_birth",
       "label": "Calf at birth",
       "value": "4 to 5 m",
-      "sources": []
+      "sources": [
+        "s15"
+      ]
     },
     {
       "key": "oceania_whales",
       "label": "Oceania whales",
       "value": "about 6,400 (2015, modelled)",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "food",
@@ -136,6 +146,24 @@
       "id": "s14",
       "label": "Australian Antarctic Program: humpback whale",
       "url": "https://www.antarctica.gov.au/about-antarctica/animals/whales/humpback-whale/",
+      "kind": "source"
+    },
+    {
+      "id": "s15",
+      "label": "NOAA Fisheries: Humpback Whale",
+      "url": "https://www.fisheries.noaa.gov/species/humpback-whale",
+      "kind": "source"
+    },
+    {
+      "id": "s16",
+      "label": "Groß et al. 2024, Science of the Total Environment: No distinct local cuisines among humpback whales",
+      "url": "https://archimer.ifremer.fr/doc/00889/100050/110296.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s17",
+      "label": "World Register of Marine Species: Megaptera novaeangliae (Borowski, 1781)",
+      "url": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137092",
       "kind": "source"
     }
   ],

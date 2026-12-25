@@ -5,7 +5,9 @@
   "type": "Whale",
   "scientific_name": {
     "value": "Balaenoptera musculus",
-    "sources": []
+    "sources": [
+      "s30"
+    ]
   },
   "curio": "Tagged whales timed their migration to the ten-year average of the spring bloom, not to that year's.",
   "lede": "Blue whales of the Northern Hemisphere can reach about 27 metres, by the US fisheries agency's figures; physiologists work with 23 metres and about 70 tonnes for an average adult.",
@@ -28,31 +30,43 @@
       "key": "average_adult",
       "label": "Average adult",
       "value": "23 m, about 70 t",
-      "sources": []
+      "sources": [
+        "s7"
+      ]
     },
     {
       "key": "food",
       "label": "Food",
       "value": "krill",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "status",
       "label": "Status",
       "value": "Endangered (US law)",
-      "sources": []
+      "sources": [
+        "s1",
+        "s5"
+      ]
     },
     {
       "key": "eastern_north_pacific",
       "label": "Eastern North Pacific",
       "value": "1,898 (2015–2018)",
-      "sources": []
+      "sources": [
+        "s5"
+      ]
     },
     {
       "key": "song",
       "label": "Song",
       "value": "pitch falling since the 1960s",
-      "sources": []
+      "sources": [
+        "s15",
+        "s16"
+      ]
     }
   ],
   "card": [
@@ -232,6 +246,12 @@
       "id": "s29",
       "label": "ScienceDaily: the 2019 tagging study",
       "url": "https://www.sciencedaily.com/releases/2019/02/190226112405.htm",
+      "kind": "source"
+    },
+    {
+      "id": "s30",
+      "label": "World Register of Marine Species: Balaenoptera musculus (Linnaeus, 1758)",
+      "url": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137090",
       "kind": "source"
     }
   ],

@@ -5,7 +5,9 @@
   "type": "Lizard",
   "scientific_name": {
     "value": "Amblyrhynchus cristatus",
-    "sources": []
+    "sources": [
+      "s22"
+    ]
   },
   "curio": "In El Niño years individual iguanas grow shorter, by as much as a fifth, and regrow when the food returns.",
   "lede": "A marine iguana is a heavy, long-bodied lizard with a short, blunt head, a crest of spines down its back and a tail flattened from side to side. Of about 7,850 kinds of lizard alive today, this is the only one that feeds in the sea.",
@@ -22,37 +24,50 @@
       "key": "lives",
       "label": "Lives",
       "value": "Galápagos only",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "eats",
       "label": "Eats",
       "value": "red and green seaweed",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "dives",
       "label": "Dives",
       "value": "to about 30 m",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "largest_males",
       "label": "Largest males",
       "value": "about 1 kg (Genovesa) to 12 kg (southern Isabela)",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     },
     {
       "key": "status",
       "label": "Status",
       "value": "Vulnerable; 11 subspecies",
-      "sources": []
+      "sources": [
+        "s8",
+        "s11"
+      ]
     },
     {
       "key": "numbers",
       "label": "Numbers",
       "value": "37,000–280,000 (2004, very rough)",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     }
   ],
   "card": [
@@ -184,6 +199,12 @@
       "id": "s21",
       "label": "Galápagos visitor code of conduct",
       "url": "https://galapagos.gob.ec/wp-content/uploads/2026/09/Galapagos-Islands-Visitor-Code-of-Conduct-EN-Full-version.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s22",
+      "label": "World Register of Marine Species: Amblyrhynchus cristatus Bell, 1825",
+      "url": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=344019",
       "kind": "source"
     }
   ],

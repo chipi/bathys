@@ -5,7 +5,9 @@
   "type": "Shark",
   "scientific_name": {
     "value": "Sphyrna lewini (Griffith & Smith, 1834)",
-    "sources": []
+    "sources": [
+      "s21"
+    ]
   },
   "curio": "Schools by day off Wolf's south-east corner; out to open water at night.",
   "lede": "All nine hammerheads are known by their flattened heads. The scalloped hammerhead is named for the notches along the front edge of its own.",
@@ -23,13 +25,17 @@
       "key": "length",
       "label": "Length",
       "value": "to about 4 m",
-      "sources": []
+      "sources": [
+        "s19"
+      ]
     },
     {
       "key": "iucn",
       "label": "IUCN",
       "value": "Critically Endangered",
-      "sources": []
+      "sources": [
+        "s14"
+      ]
     },
     {
       "key": "depth",
@@ -41,25 +47,33 @@
       "key": "eats",
       "label": "Eats",
       "value": "Fish, squid, octopus, rays",
-      "sources": []
+      "sources": [
+        "s20"
+      ]
     },
     {
       "key": "young",
       "label": "Young",
       "value": "15 to 31 a litter",
-      "sources": []
+      "sources": [
+        "s19"
+      ]
     },
     {
       "key": "range",
       "label": "Range",
       "value": "Warm temperate and tropical coasts, worldwide",
-      "sources": []
+      "sources": [
+        "s19"
+      ]
     },
     {
       "key": "taxonomy",
       "label": "Taxonomy",
       "value": "Chondrichthyes › Carcharhiniformes › Sphyrnidae › Sphyrna",
-      "sources": []
+      "sources": [
+        "s21"
+      ]
     },
     {
       "key": "cites",
@@ -179,6 +193,24 @@
       "id": "s18",
       "label": "Mongabay: Malpelo, April 2023",
       "url": "https://news.mongabay.com/2023/04/colombia-scientists-explore-remote-seamounts-to-protect-hammerhead-sharks/",
+      "kind": "source"
+    },
+    {
+      "id": "s19",
+      "label": "FAO species guide: Sphyrnidae, hammerhead and bonnethead sharks",
+      "url": "https://www.fao.org/4/y4160e/y4160e34.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s20",
+      "label": "Florida Museum, Discover Fishes: Scalloped Hammerhead",
+      "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scalloped-hammerhead/",
+      "kind": "source"
+    },
+    {
+      "id": "s21",
+      "label": "World Register of Marine Species: Sphyrna lewini (Griffith & Smith, 1834)",
+      "url": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=105816",
       "kind": "source"
     }
   ],
