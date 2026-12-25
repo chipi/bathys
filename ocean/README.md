@@ -71,6 +71,7 @@ For test runs: `OCEAN_JOB_DAY=YYYY-MM-DD` pins the scheduled job to one day, and
 ## Routes
 
 All are `GET` under `/api/app/ocean` (TA §contracts/route-table): `/places/{place_id}/timeline` (route 8),
+`/events/{event_id}` (route 5, without the lists whose tables do not exist),
 `/release` (route 17), `/protected-areas/at?lat=&lon=` (route 14) and the prototype's `/oisst/{day}`. The server
 refuses to open a database that is behind the newest migration, so run `db upgrade` after pulling.
 

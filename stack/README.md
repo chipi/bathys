@@ -1,0 +1,23 @@
+# stack: the local stand-in for the public edge
+
+Caddy on `127.0.0.1:18780` serves the built site from `web/build` (read-only) and forwards only `GET` and `HEAD`
+under `/api/app/ocean/` to a server on the host at port 18770. Every other `/api/` and `/og/` path is 404, no
+cross-origin header leaves, text and JSON are compressed, and every address under `/atlas/event/` is answered
+with the one event shell.
+
+Run these from the repository root. The server's environment is in `ocean/README.md`; the public posture adds two
+settings, and without the second every route of the extension answers 503.
+
+```bash
+(cd web && npm run build)                             # before up, and restart the container after each build
+
+export PODCAST_SERVE_APP_ONLY=1 PODCAST_CORPUS_SERVED_FROM_ROWS=1
+ocean/.venv/bin/python -m podcast_scraper.cli serve --output-dir ocean/.data/corpus --port 18770 --no-static
+
+docker compose -f stack/compose.yml config -q
+docker compose -f stack/compose.yml up -d --wait      # project bathys-stack
+docker compose -f stack/compose.yml down
+```
+
+This is for local use and tests. It sets no limit per address and no TLS; deployment lives outside this
+repository.
