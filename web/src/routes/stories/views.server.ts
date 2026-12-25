@@ -4,6 +4,17 @@ import type { ChapterView, Link, Note, Part } from '#lib/components/stories/type
 import { ordering, scienceArticle, stories, story, type Story } from '#lib/server/editorial.ts';
 import { graphic, picture } from '#lib/server/media.ts';
 import { parseInline, resolveRef, type Ref } from '#lib/server/refs.ts';
+import { release } from '#lib/server/release.ts';
+
+// A release tells no story without a recorded review (D99).
+export function told(): Story[] {
+	return stories().filter((found) => !release || !!found.reviewed);
+}
+
+export function toldStory(id: string): Story | undefined {
+	const found = story(id);
+	return found && (!release || found.reviewed) ? found : undefined;
+}
 
 // A planned article has no page. A view's address comes from its id: `sources` has no record.
 function link(ref: Ref): Link & { kind: string } {
@@ -58,9 +69,9 @@ function card(found: Story) {
 export function index() {
 	const order = ordering();
 	const listed = (order?.collections ?? []).flatMap((collection) => collection.stories);
-	const ids = new Set([order?.lead_story ?? '', ...listed, ...stories().map((found) => found.id)]);
+	const ids = new Set([order?.lead_story ?? '', ...listed, ...told().map((found) => found.id)]);
 	const [lead, ...more] = [...ids].flatMap((id) => {
-		const found = story(id);
+		const found = toldStory(id);
 		return found ? [card(found)] : [];
 	});
 	return {
@@ -70,7 +81,7 @@ export function index() {
 			id,
 			title,
 			line,
-			count: held.filter((name) => story(name)).length
+			count: held.filter((name) => toldStory(name)).length
 		}))
 	};
 }
