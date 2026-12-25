@@ -348,6 +348,8 @@ window.SCIENCE_FULL = {
 
 window.SCIENCE_TERMS = { "gl-marine-heatwave": "Marine heatwave", "gl-baseline": "Baseline", "gl-climatology": "Climatology", "gl-anomaly": "Anomaly", "gl-bleaching-alert": "Bleaching alert", "gl-dhw": "Degree heating weeks", "gl-oisst": "OISST", "gl-bioluminescence": "Bioluminescence", "gl-mesopelagic-zone": "Twilight zone", "gl-rov": "Remotely operated vehicle" };
 // Give the list its full entries, so sections and neighbours see them.
+// An article may live in its own file under science-articles/, so that several can be written at once.
+for (const m of window.SCIENCE_MORE || []) { if (!m.article) continue; window.SCIENCE_FULL[m.article.id] = m.article; Object.assign(window.SCIENCE_SOURCES, m.sources); Object.assign(window.SCIENCE_TERMS, m.terms); }
 for (const [id, a] of Object.entries(window.SCIENCE_FULL)) Object.assign(window.SCIENCE.articles[id], a);
 
 // A schematic year at one place: the usual temperature, the threshold, the daily line, and what counts as a heatwave.

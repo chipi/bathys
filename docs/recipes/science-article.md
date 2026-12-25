@@ -16,7 +16,7 @@ article: "Blue whale" is the Atlas, "How whales dive deep" is Science.
 |---|---|---|
 | 1. Place it | Its science section, its id, its title | `web/mockup/science-data.js` |
 | 2. Source pack | Facts with a source and a read-mark each | `docs/research/YYYY-MM-DD-science-article-<id>.md` |
-| 3. Write | The article in the one shape | `web/mockup/science-article-data.js`, `SCIENCE_FULL` |
+| 3. Write | The article in the one shape | `web/mockup/science-articles/<id>.js` |
 | 4. Pictures | One opening picture; up to two explainers; a diagram by code | `web/mockup/img/science/`, the two graphics records |
 | 5. Links both ways | "See it now", the Atlas, the words, the way on | The article's side column; the pages it points to |
 | 6. Scientific review | A review file, every mark resolved | `docs/research/…-review.md` |
@@ -28,7 +28,7 @@ Who does what when the writing is delegated.
 
 | Who | Does | Files |
 |---|---|---|
-| The writer | Steps 1 to 3 and 7; the article's own links of step 5; the briefs for the pictures, with each explainer's alt text, marks, key and caption filled into `figs` | The pack, `science-article-data.js`, the `line` in `science-data.js`, the research README, `mkdocs.yml` |
+| The writer | Steps 1 to 3 and 7; the article's own links of step 5; the briefs for the pictures, with each explainer's alt text, marks, key and caption filled into `figs` | The pack, `science-articles/<id>.js`, the research README, `mkdocs.yml` |
 | The coordinating session | The pictures, because they cost credits; new glossary terms; the links back from data views, Atlas entries and the Science Lens; sending the article to a reviewer | `img/science/`, the two graphics records, `mockup.js`, BA-00 |
 | The reviewer | Step 6 | The review file |
 
@@ -76,7 +76,16 @@ examples of different kinds; the table's note then says they are.
 
 ### 3. Write it in the one shape
 
-An entry of `SCIENCE_FULL`, keyed by the article's id:
+Each science article is one file, `web/mockup/science-articles/<id>.js`, so several can be written at once. It pushes
+one object: the article, its sources (`KEY: ["label", "url"]`) and the labels of its terms. The file is listed as a
+`<script>` before `science-article-data.js` in `science-section.html` and `science-article.html`. (The first two
+articles sit in `science-article-data.js` itself, as entries of `SCIENCE_FULL`; the shape is the same.)
+
+```js
+(window.SCIENCE_MORE = window.SCIENCE_MORE || []).push({ article: { … }, sources: { … }, terms: { "gl-…": "Label" } });
+```
+
+The article:
 
 ```js
 { id, section, title, state: "full", reviewed: false, checked: "25 December 2026",
