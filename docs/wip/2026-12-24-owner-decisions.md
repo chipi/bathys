@@ -124,6 +124,8 @@ same thing. Grouped by what they hold up; asked in this order.
 | # | Question | What waits on it |
 |---|---|---|
 | O95 | The second sea imagery set: waits for the side-by-side comparison (D55) | RFC-011 |
+| O96 | How far back are surface currents and chlorophyll loaded? D31's "whole record since 1981" is read as the sea surface temperature record | RFC-014, RFC-011 |
+| O97 | Are past heatwaves detected across the whole record since 1982, or only from the launch on? | RFC-014, PRD-002 |
 
 ## Changelog
 

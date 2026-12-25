@@ -34,67 +34,71 @@
   <section class="sc-101" id="light" aria-labelledby="l-h">
     <div class="sc-text">
       <h2 id="l-h">Light, 101</h2>
-      <p>Water absorbs sunlight colour by colour. Red is gone within the first few metres, then orange and yellow; by 100 m only blue and some green are left, and below about 1,000 m there is no sunlight at all.</p>
-      <p>That is why the sea looks blue, why a diver's red mask turns grey at depth, and why many deep animals are red: in the dark they are invisible.</p>
+      <p>Water absorbs sunlight colour by colour. Red goes first, within about 15 m; orange and yellow follow, then green; blue goes furthest, a few hundred metres in the clearest open ocean. By 100 m about a hundredth of the surface light is left, nearly all of it blue, and below about 1,000 m there is no sunlight at all.</p>
+      <p>That is why the open sea looks blue, why a red fish looks black at depth, and why many deep animals are red: where no red light reaches, red is as good as black.</p>
       <div class="lab-tool sc-tool" aria-labelledby="lt1">
         <h3 id="lt1">Try it: light at depth</h3>
         <label class="lab-l" for="d1">Depth <output id="o1" class="mono">10 m</output></label>
-        <input id="d1" type="range" min="0" max="120" value="10" step="1">
+        <input id="d1" type="range" min="0" max="300" value="10" step="1">
         <div class="lab-swatches" id="sw" aria-live="polite">
-          <span data-r="5" style="--c:#ff5a4a">red</span><span data-r="15" style="--c:#ff9a3c">orange</span><span data-r="30" style="--c:#ffd84a">yellow</span><span data-r="50" style="--c:#5ef2a0">green</span><span data-r="110" style="--c:#3fa0ff">blue</span>
+          <span data-r="15" style="--c:#ff5a4a">red</span><span data-r="20" style="--c:#ff9a3c">orange</span><span data-r="45" style="--c:#ffd84a">yellow</span><span data-r="70" style="--c:#5ef2a0">green</span><span data-r="250" style="--c:#3fa0ff">blue</span>
         </div>
-        <p class="stamp">Colours reaching this depth in clear open water <span class="sample">sample</span></p>
+        <p class="stamp">A colour is shown while more than about 1 % of it is left, in the clearest ocean water. Coastal water takes them sooner.</p>
       </div>
     </div>
     <figure class="sc-chart">
-      <div class="absorb" role="img" aria-label="Depth to which each colour of sunlight reaches: red about 5 m, orange 15 m, yellow 30 m, green 50 m, blue past 100 m">
-        <span style="--c:#ff5a4a;--d:5%">red</span><span style="--c:#ff9a3c;--d:15%">orange</span><span style="--c:#ffd84a;--d:30%">yellow</span><span style="--c:#5ef2a0;--d:50%">green</span><span style="--c:#3fa0ff;--d:100%">blue</span>
+      <div class="absorb" role="img" aria-label="Depth at which about 1 % of each colour of sunlight is left in the clearest ocean water: red about 15 m, orange 20 m, yellow 45 m, green 70 m, blue 250 m">
+        <span style="--c:#ff5a4a;--d:5%">red</span><span style="--c:#ff9a3c;--d:7%">orange</span><span style="--c:#ffd84a;--d:15%">yellow</span><span style="--c:#5ef2a0;--d:23%">green</span><span style="--c:#3fa0ff;--d:83%">blue</span>
       </div>
-      <div class="axis"><span>0 m</span><span>50 m</span><span>100 m</span></div>
-      <figcaption class="stamp">Approximate penetration in clear open ocean <span class="sample">sample</span> · source to cite</figcaption>
+      <div class="axis"><span>0 m</span><span>150 m</span><span>300 m</span></div>
+      <figcaption class="stamp">Depth at which about 1 % of each colour is left in the clearest ocean water. Our calculation from the measurements of Smith and Baker (1981); approximate, and shallower in coastal water.</figcaption>
     </figure>
   </section>
   <section class="sc-101" id="pressure" aria-labelledby="pressure-h">
     <div class="sc-text">
       <h2 id="pressure-h">Pressure, 101</h2>
-      <p>Water is heavy. Every 10 m of seawater adds about 1 bar, the pressure of the whole atmosphere, to the 1 bar of air already pressing on the surface.</p>
-      <p class="sc-stub stamp">The rest of this opener is being written and reviewed <span class="sample">to write</span></p>
+      <p>Water is heavy. Every 10 m of seawater adds about 1 bar, the pressure of the whole atmosphere, to the 1 bar of air already pressing on the surface. At the deepest known point, 10,935 m down in the Challenger Deep, that comes to more than 1,100 bar.</p>
+      <p>Pressure squeezes gas, not water. A lungful of air is half its size at 10 m and a quarter at 30 m, while water, and flesh that is mostly water, barely change. That is why a snailfish has been filmed more than 8,000 m down, and why a diver's lungs, ears and sinuses feel the first few metres most.</p>
     </div>
     <div class="lab-tool sc-tool" aria-labelledby="lt2">
       <h3 id="lt2">Try it: pressure at depth</h3>
       <label class="lab-l" for="d2">Depth <output id="o2" class="mono">10 m</output></label>
-      <input id="d2" type="range" min="0" max="11000" value="10" step="10">
+      <input id="d2" type="range" min="0" max="10935" value="10" step="5">
       <p class="lab-big mono" id="p2" aria-live="polite">2 bar</p>
-      <p class="stamp">About 1 bar for every 10 m of seawater, plus 1 bar of air at the surface</p>
+      <p class="stamp">A rule of thumb: about 1 bar for every 10 m of seawater, plus 1 bar of air at the surface. It reads about 3 % low at the deepest point, where the water is denser.</p>
     </div>
   </section>
   <section class="sc-101" id="temperature" aria-labelledby="temperature-h">
     <div class="sc-text">
       <h2 id="temperature-h">Temperature, 101</h2>
-
+      <p>The ocean is a thin warm lid on a very large cold body of water. Sunlight warms only the top few tens of metres; wind and waves mix that warmth through the top few hundred. Below, across a layer called the thermocline, the temperature falls fast, and the deep ocean is about 0 to 4 °C nearly everywhere.</p>
+      <p>Water holds far more heat than air: the top few metres of the ocean store as much as the whole atmosphere. About 90 percent of the extra heat of global warming has gone into the sea, which is why a map of sea surface temperature, and of its difference from the long-term average, is the first thing Bathys shows.</p>
     </div>
-    <p class="sc-stub stamp">This opener is being written and reviewed <span class="sample">to write</span> · meanwhile: <a href="#ch-heat">Ocean heat</a></p>
+    <p class="sc-go stamp">Go on: <a href="#sst">Sea surface temperature</a> · <a href="#heatwaves">Marine heatwaves</a> · <a href="#below">Below the surface</a></p>
   </section>
   <section class="sc-101" id="currents" aria-labelledby="currents-h">
     <div class="sc-text">
       <h2 id="currents-h">Currents, 101</h2>
-
+      <p>Wind drives the surface. The great wind belts push the water, the turning Earth bends its path, and five great loops called gyres result: two in the Pacific, two in the Atlantic, one in the Indian Ocean. The Gulf Stream is the fast western edge of one of them, flowing at about 6 km/h.</p>
+      <p>Cold and salt drive the deep. Water that is cold and salty is dense; it sinks near the poles and creeps along the bottom at a few centimetres a second, taking on the order of a thousand years to come round. Where wind pushes surface water away from a coast, cold water rich in nutrients rises in its place, and the great fishing grounds are found there.</p>
     </div>
-    <p class="sc-stub stamp">This opener is being written and reviewed <span class="sample">to write</span></p>
+    <p class="sc-go stamp">Go on: <a href="#argo">Argo</a> · <a href="#migrations">Migrations</a></p>
   </section>
   <section class="sc-101" id="chemistry" aria-labelledby="chemistry-h">
     <div class="sc-text">
       <h2 id="chemistry-h">Chemistry, 101</h2>
-
+      <p>Seawater is about 3.5 percent salt: 35 g in every kilogram, most of it the sodium and chloride of table salt, washed out of rock on land and carried down by rivers over a very long time.</p>
+      <p>The sea also holds dissolved gas. It takes up about 30 percent of the carbon dioxide people release, and that makes it less alkaline: the pH of surface water has fallen by about 0.1, to about 8.1, since industry began, which is roughly 30 percent more acidity. It is not acid, but the change is fast for animals that build shells. On the seafloor, at hot vents, chemistry does the work that sunlight does above: microbes make food from the vent's chemicals, and whole communities live on them.</p>
     </div>
-    <p class="sc-stub stamp">This opener is being written and reviewed <span class="sample">to write</span> · meanwhile: <a href="#vents">Vents</a></p>
+    <p class="sc-go stamp">Go on: <a href="#vents">Vents</a> · <a href="#bleaching">Bleaching</a></p>
   </section>
   <section class="sc-101" id="life" aria-labelledby="life-h">
     <div class="sc-text">
       <h2 id="life-h">Life, 101</h2>
-
+      <p>Nearly everything in the sea eats something that ate phytoplankton: microscopic drifting algae and bacteria that live on light and nutrients in the sunlit layer. They make about half of the oxygen produced on Earth each year, and the life of the sea uses about as much again.</p>
+      <p>The rest of the ocean feeds on what leaves that layer. Every night animals rise hundreds of metres from the twilight zone to feed near the surface, and sink back before sunrise. A slow fall of dead plankton and droppings, called marine snow, feeds much of the deep. About 250,000 marine species have names; how many do not is unknown, and estimates run from a third to nine tenths.</p>
     </div>
-    <p class="sc-stub stamp">This opener is being written and reviewed <span class="sample">to write</span> · meanwhile: <a href="#ch-life">Life</a></p>
+    <p class="sc-go stamp">Go on: <a href="#ch-life">the Life chapters</a> · <a href="#vents">Vents</a></p>
   </section>
   <section class="sc-101" id="sound" aria-labelledby="sound-h">
     <div class="sc-text">
