@@ -1,8 +1,8 @@
 # RFC-004 — The content model: kinds, relations, file schemas, the import, and how a kind is added
 
-> **Status** · Draft v0.5  
+> **Status** · Draft v0.6  
 > **TA anchor** · TA §components/ocean-extension · TA §components/web-app · TA §contracts/curated-files · TA §contracts/curated-import · TA §contracts/data-dictionary · TA §contracts/atlas-id · TA §constraints/every-fact-has-a-source  
-> **Related** · [ADR-003](../adr/ADR-003-prerendered-pages-own-origin-no-accounts.md), [ADR-004](../adr/ADR-004-curated-content-as-files.md), [ADR-005](../adr/ADR-005-extension-owned-tables.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-011](../adr/ADR-011-v1-scope.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-010](RFC-010-map-places-of-interest.md), RFC-014 (sources), RFC-017 (the spike), [the catalogue runbook](../recipes/catalogue-entry.md)  
+> **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-004](../adr/ADR-004-curated-content-as-files.md), [ADR-014](../adr/ADR-014-extension-owned-tables-and-platform-run-jobs.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-011](../adr/ADR-011-v1-scope.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-010](RFC-010-map-places-of-interest.md), RFC-014 (sources), RFC-017 (the spike), [the catalogue runbook](../recipes/catalogue-entry.md)  
 > **Closes into** · ADR (pending): kinds, relations and file schemas; ADR (pending): the import of keys  
 > **Closing slice** · The spike (RFC-017), then Part 1, the static site  
 > **Why this is an RFC** · The owner has decided that curated content is files and that its keys go into the extension's tables; how a file is checked, how entries relate, which mechanism imports the keys and how a kind is added have real alternatives.
@@ -118,7 +118,7 @@ Whether they stay two is decided at the reassessment (open: O42).
 
 OQ-14, how species, research assets and missions map onto platform kinds,
 gets this answer for V1: they are not mapped. Their keys live in extension
-tables (ADR-005). The mapping is made when the platform builds its design for
+tables (ADR-014). The mapping is made when the platform builds its design for
 non-text content.
 
 ### 2. Files and layout
@@ -187,11 +187,10 @@ The cross-file check fails the build when:
 
 As built (run, step 2) the check is a separate script,
 `scripts/content_check.py`, with the Python `jsonschema` library of the
-platform's environment. The web build does not run it and validates no file
-against a schema: it checks only that the id is the file's name, that a
-relation is in the vocabulary and that a target of a kind that has files
-exists. A validator in the web toolchain is a new dependency and needs the
-owner's approval. The script has a `--no-source-check` switch, fails on a
+platform's environment. The web build does not run the script. It validates
+each file against the same schemas with Ajv (D81; RFC-015 §1) and checks that
+the id is the file's name, that a relation is in the vocabulary and that a
+target of a kind that has files exists; it does not check sources. The script has a `--no-source-check` switch, fails on a
 video marked sample, resolves `pic` and `gallery` against picture credit ids,
 and takes organization and picture ids from `_schema/external-ids.json`.
 
@@ -304,7 +303,7 @@ through the vocabulary.
 address (TA §contracts/curated-import, rule 6), and stays so when the platform
 gains a kind for a curated record. The platform's id is then a second key
 stored beside the entry: an optional field of the file, `platform_id` (the name
-is proposed here). No relation and no address changes, which is what ADR-005
+is proposed here). No relation and no address changes, which is what ADR-014
 states of the later move. A column in `ocean_curated_record` is added when a
 query reads the id, and not before. TA §contracts/atlas-id, which gives a
 platform object the platform's id, then holds for objects Bathys does not
@@ -551,6 +550,8 @@ source for every fact.
 
 ## Changelog
 
+- v0.6 · 2026-12-25 · The web build validates each file against its schema (D81). References repointed: ADR-013 and
+  ADR-014 supersede ADR-003 and ADR-005 (D77, D79, D80).
 - v0.5 · 2026-12-25 · The spike's findings (steps 2, 5 and 6): a `card` list
   per entry in place of descriptors, none written; the check as a separate
   script and what it does not catch; the vocabulary as built, with no relation

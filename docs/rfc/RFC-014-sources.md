@@ -1,6 +1,6 @@
 # RFC-014 — Sources: each dataset, what is fetched, how often, into which table
 
-> **Status** · Draft v0.4  
+> **Status** · Draft v0.5  
 > **TA anchor** · TA §components/ocean-extension · TA §components/raw-store · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/dataset-snapshot · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-011](RFC-011-tiles.md), [RFC-017](RFC-017-the-spike.md), [ADR-011](../adr/ADR-011-v1-scope.md)  
 > **Closes into** · ADR (pending)  
@@ -385,7 +385,7 @@ two agree.
 - **A name from every region an event touches.** Nothing is left out. Set
   aside: the name changes as the event moves.
 - **Feeds taken as they are by the browser.** No jobs. Set aside: the
-  browser calls its own origin only (ADR-003), and a value needs stored
+  browser calls its own origin only (ADR-013), and a value needs stored
   evidence.
 - **One job that fetches everything daily.** One schedule. Set aside: the
   cadences differ, and one failure hides the others.
@@ -469,6 +469,7 @@ events a day at several minimum areas and the measured size of the grids.
 
 ## Changelog
 
+- v0.5 · 2026-12-25 · References repointed: ADR-013 supersedes ADR-003 (D79).
 - v0.4 · 2026-12-25 · `1982-2011` is the default baseline and the reader's
   choice travels in the address (D59); D31 read as the sea surface temperature
   record, with the other layers (open: O96) and past heatwaves (open: O97)

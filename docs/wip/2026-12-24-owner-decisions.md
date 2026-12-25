@@ -151,7 +151,7 @@ same thing. Grouped by what they hold up; asked in this order.
 | O97 | Are past heatwaves detected across the whole record since 1982, or only from the launch on? | RFC-014, PRD-002 |
 | O99 | Are OISST's terms read again before any map is shown publicly, and by whom? BA-03 §1.3 records them as read on 2026-12-23 and showable; the spike set the dataset's `show` to `yes` on the development database on that record | TA routes 3, 18 to 20; the first public map |
 | O100 | Are days added to every mission and asset file by hand, or derived? No file has a date today, so a place's timeline shows no curated entry. Proposed: by hand, only where a source gives the day, and nothing derived | TA §contracts/curated-files; RFC-004 |
-| O101 | What is done about the audit's 7 findings in the web toolchain (2 low, 3 moderate, 1 high, 1 critical)? The fixes offered are SvelteKit 3 and Vite 8, new major versions; the findings were not assessed one by one (spike step 3) | TA §stack; RFC-016 |
+| O101 | What is done about the audit's 7 findings in the web toolchain (2 low, 3 moderate, 1 high, 1 critical)? The fixes offered are SvelteKit 3 and Vite 8, new major versions; the findings were not assessed one by one (spike step 3) | TA §stack; RFC-016 After the toolchain's installs the count is 10 (3 critical); the three new ones come with the test runner. |
 
 ## Changelog
 

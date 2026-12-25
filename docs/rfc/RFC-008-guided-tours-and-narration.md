@@ -1,8 +1,8 @@
 # RFC-008 — Guided tours: narrated episodes that drive the interface
 
-> **Status** · Draft v0.4
+> **Status** · Draft v0.5
 > **TA anchor** · TA §components/web-app · TA §contracts/curated-files · TA §constraints/no-browser-storage · TA §constraints/own-origin-only · TA §constraints/no-machine-made-text · TA §constraints/rtl-from-day-one
-> **Related** · BA-02 §5 (audio tours), BA-05 §8 (story player), PRD-003, ADR-002, ADR-003, ADR-004, ADR-012, RFC-007 (provenance manifests), IA §url-structure, the mock-up's Stories pages and Globe tour
+> **Related** · BA-02 §5 (audio tours), BA-05 §8 (story player), PRD-003, ADR-002, ADR-013, ADR-004, ADR-012, RFC-007 (provenance manifests), IA §url-structure, the mock-up's Stories pages and Globe tour
 > **Closes into** · ADR-NNN (pending): the episode and stage format and the player; ADR-NNN (pending): who writes and who voices the narration
 > **Closing slice** · After V1
 > **Why this is an RFC** · BA-02 fixes what a tour is; how episodes are stored, timed and played on a phone, how a listener resumes without browser storage, and whether the narration is a recorded voice are open.
@@ -96,7 +96,7 @@ the story that did not run.
 ### 1. Stories
 
 A story is authored files in the web repository, reviewed by commit,
-prerendered and served from Bathys's own origin with no route (ADR-003,
+prerendered and served from Bathys's own origin with no route (ADR-013,
 ADR-004); its fields and a collection's are in
 TA §contracts/curated-files. A story's address is `/stories/{id}`
 (IA §url-structure, proposed). A story and a tour are two things: the
@@ -284,6 +284,7 @@ link at its time; captions are on under reduced motion.
 
 ## Changelog
 
+- v0.5 · 2026-12-25 · References repointed: ADR-013 supersedes ADR-003 (D79).
 - v0.4 · 2026-12-24 · Guided tours are not in V1 (D18): stated at the top, the closing slice set to after V1, and the mock-up's player described in the past.
 - v0.3 · 2026-12-24 · Checked against the mock-up and PRD-003: what the mock-up shows written in; stories as files on the own origin and the tour's address on the Globe; drafted scripts no longer treated as ruled out; V1 in English; no offline download in V1; recorded voice, a tour leaving the Globe and the story player listed as open.
 - v0.2 · 2026-12-24 · Open questions 1 and 2 answered by ADR-002 (the owner: machine translation through the owner's service and AI-drafted scripts are allowed; no new spend).

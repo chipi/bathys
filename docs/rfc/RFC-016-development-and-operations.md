@@ -1,8 +1,8 @@
 # RFC-016 — Development and operations: layout, gates, local environment and the platform pin
 
-> **Status** · Draft v0.5  
+> **Status** · Draft v0.6  
 > **TA anchor** · TA §components/stack-folder · TA §components/ocean-extension · TA §components/web-app · TA §constraints/public-only · TA §constraints/one-way-dependency · TA §stack  
-> **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-004](RFC-004-content-model.md), [RFC-017](RFC-017-the-spike.md), RFC-015 (the web application), ADR-003, [path to build](../wip/2026-12-24-path-to-build.md) §7.2  
+> **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-004](RFC-004-content-model.md), [RFC-017](RFC-017-the-spike.md), RFC-015 (the web application), ADR-013, ADR-015, [path to build](../wip/2026-12-24-path-to-build.md) §7.2  
 > **Closes into** · ADR (pending)  
 > **Closing slice** · The spike (RFC-017), then Part 1, the static site  
 > **Why this is an RFC** · The owner has set how the work runs; the layout, the gates, the way the platform is pinned and what counts as done have real alternatives.
@@ -66,17 +66,25 @@ is its practice in general terms, with no file, line or commit.
 
 ## What exists
 
-- `ocean/`, `web/`, `content/` and `stack/`, as section 1 lists them, left by
-  the spike.
-- `make docs-check` (lint, `scripts/docs_check.sh`, strict build),
-  `docs-serve`, `mockup-install`, `mockup-shots` (`Makefile`).
-- One workflow, `.github/workflows/docs.yml`, on a GitHub-hosted runner.
-- `scripts/content_check.py` and `scripts/content_from_mockup.mjs`,
-  `scripts/mockup_provenance.py` and `scripts/score_images.py`.
-- The spike left no make target and no CI job for the extension, the web app,
-  the content or the stack. The toolchain, the first step of the
-  [plan](../wip/2026-12-25-after-the-pilot.md) after the pilot, is approved
-  (D81) and being built. It is not built.
+- `ocean/`, `web/`, `content/` and `stack/`, as section 1 lists them.
+- The make targets of section 2, all but `lighthouse`, in the `Makefile`, with
+  `docs-serve`, `mockup-install` and `mockup-shots` beside them.
+- Four workflows on GitHub-hosted runners: Docs, Web, Ocean and Stack. All
+  four passed on the commit that brought the toolchain (`73d79aa`,
+  2026-12-25). How it was run first, and what it did not cover, is in the
+  [findings](../wip/findings/toolchain.md).
+- `scripts/content_check.py`, `scripts/content_from_mockup.mjs`,
+  `scripts/stack_test.sh`, `scripts/mockup_provenance.py` and
+  `scripts/score_images.py`.
+
+Not built:
+
+- **The content workflow.** It is held back until O98 is settled, because the
+  content check truly fails on it: two missions name the operator `intl`,
+  which is no organization.
+- A secret scan in CI.
+- A `lighthouse` target: the app has one plain page.
+- A format, lint or type check of the Python code: no tool for it is installed.
 
 ## Proposed approach
 
@@ -87,14 +95,15 @@ is its practice in general terms, with no file, line or commit.
 | `ocean/` | The extension: the package `bathys_ocean`, its own `pyproject.toml`, migrations, commands, tests, and the compose file of its development database |
 | `web/` | The web app. `web/mockup/` stays as the reference, outside the app's build and lint |
 | `content/` | The curated files, one folder per kind, and their schemas in `_schema/` |
-| `stack/` | The local stand-in for the public edge: a web server configuration and its compose file. No product code |
+| `stack/` | The local stand-in for the public edge: a web server configuration, its compose file and the browser checks. No product code |
 | `PLATFORM_REF` | The platform commit (section 5) |
 | `scripts/`, `docs/`, `prototypes/` | Checks and converters, documents, prototypes |
 
 The scaffold is the spike's ([RFC-017](RFC-017-the-spike.md)): `web/` on
 the stack of the sister project Orrery, SvelteKit with its static adapter, and
 `ocean/`. Its code is kept and is the first commit of part 1 (D23). BA-04 §13.1
-proposes a lock file and stack tests in `stack/`; the spike left neither.
+proposes a lock file and stack tests in `stack/`. The browser checks are
+there; a lock file is not.
 
 `datasets.json` (TA §contracts/dataset-snapshot) is committed (proposed here),
 so CI needs no running platform. D24 is about pictures and does not decide
@@ -102,15 +111,22 @@ this.
 
 ### 2. Make targets and what each gate covers
 
-| Target | Covers | Needs |
+| Target | Covers as built | Needs |
 |---|---|---|
-| `docs-check` | Documents, as today | Nothing new |
-| `ocean-check` | Format, lint, types and tests of the extension, including an upgrade from an empty database | A throwaway Postgres (`test-db-up`, `test-db-down`); format, lint and type tools for Python are not approved |
-| `web-check` | Lint, type check, unit tests including the two instruments' (RFC-018), production build, with the tools of D81 | No platform |
-| `content-check` | Schemas and cross-file checks, a missing source among them (RFC-004), provenance and credits (RFC-007); translation staleness (RFC-013) once a second language is built, after V1 | No platform |
-| `stack-test` | The pinned platform with the extension, the built site and a browser | A container engine |
-| `lighthouse` | The mobile performance gate on the production build | A browser |
-| `ci` | All of the above | |
+| `docs-check` | Markdown lint, `scripts/docs_check.sh`, the strict build | Python 3 and `markdownlint` |
+| `web-check` | Format check, lint, `svelte-check`, Vitest and the production build | Node 22.13 or later; no platform |
+| `content-check` | `scripts/content_check.py` with the source check off: schemas, links by id, picture ids and `sample` marks | A Python with `jsonschema` |
+| `ocean-check` | The extension's tests, the migration check among them, on a database made for the run (`test-db-up`, `test-db-down`) | `ocean/.venv` and a container engine |
+| `stack-test` | The built site, the server in the public posture and the web server of `stack/`, with three browser checks | `ocean/.venv`, a container engine and Playwright |
+| `ci` | The five above | All of them |
+
+Proposed and not built: format, lint and type checks in `ocean-check`;
+provenance and credits (RFC-007) in `content-check`; translation staleness
+(RFC-013) once a second language is built, after V1; the unit tests of the two
+instruments (RFC-018) with their code; a `lighthouse` target for the mobile
+performance gate. The source check is off because the mock-up names where an
+entry's facts come from once per entry and not per fact; turning it on is
+Part 1's (RFC-017, trade-offs).
 
 The platform and the player give the pattern. The platform has `format-check`,
 `lint`, `test-db-up`, `ci-fast` and `ci` (`Makefile:315`, `:319`, `:1553`,
@@ -119,8 +135,6 @@ application targets in a file of their own.
 
 A target is added with the code it checks, not before. The player's lint and
 format configuration is copied where it names nothing of the player (D25).
-The targets of this table are the proposal; the toolchain that builds them for
-the extension, the web app, the content and the stack is being built (D81).
 
 ### 3. CI
 
@@ -131,6 +145,13 @@ infrastructure is rewritten (D25). Each
 workflow calls the make target and nothing else. Tool versions are pinned. A
 secret scan runs on every pull request (the platform has one,
 `.github/workflows/secret-scan.yml`).
+
+As built, the Web workflow calls `make web-check`. The Ocean and Stack
+workflows first make `ocean/.venv` from the platform's public address at
+`PLATFORM_REF`, then call their target; the Stack workflow also installs
+Playwright. The Docs workflow runs the three steps of `docs-check` itself and
+not the target. The Python packages of the two environments are given as
+ranges, so not every tool version is pinned. No secret scan runs.
 
 The player's test workflow splits Python tests, browser tests, unit tests,
 Lighthouse, docs and lint into jobs, with a Postgres service. That split
@@ -145,7 +166,8 @@ What the spike used, written out in `ocean/README.md` and `stack/README.md`:
 2. A virtual environment in `ocean/` with the platform and the extension
    installed, so the extension loads through its entry point.
 3. A Postgres 18 container of its own (`ocean/compose.yml`), then the
-   platform's `db upgrade` for the plane `player`.
+   platform's `db upgrade` for the plane `player`. The gates use another, made
+   and removed for each run (`ocean/compose.test.yml`).
 4. The platform's server, run on the host. The web app's dev server has no way
    to it: `vite.config.ts` forwards nothing. The built site and the routes are
    seen together behind the web server of `stack/`, which serves `web/build`
@@ -166,7 +188,8 @@ Proposed: the web app's dev server forwards `/api` to the platform's server.
 `PLATFORM_REF`, one line at the repository root, holds the full commit id of
 the public platform: the tip of the platform's `batch-4/public` branch, the
 branch the owner named to build on (D72). CI, the stack test and a release
-build from that commit. Moving it is a commit of its own that runs every gate.
+build from that commit. Moving it is a commit of its own that runs every gate;
+as built, a change to the file starts the Ocean and Stack workflows only.
 Local work may point at another checkout, and a gate says which commit it ran
 against.
 
@@ -270,15 +293,15 @@ edge. Configuration of any real deployment lives outside this repository.
    they live.
 2. Where does a release image of the platform come from while the pin names a
    commit that is not on its main? (no register number)
-3. Which format, lint and type tools check the extension? D81 covers the web
+3. Which format, lint and type tools check the Python code? D81 covers the web
    app only.
 4. What the sister project's experience changes here. It has not been asked.
 5. Are stack tests run on every pull request or before a release only?
 6. At which path `datasets.json` is committed (§1;
    TA §contracts/dataset-snapshot).
-7. What is done about the 7 audit findings in the web toolchain (2 low, 3
-   moderate, 1 high, 1 critical), whose fixes are new major versions?
-   (open: O101)
+7. What is done about the audit findings in the web toolchain, whose fixes are
+   new major versions? O101 names 7; since the tools of D81 were installed there
+   are 10 (2 low, 4 moderate, 1 high, 3 critical) (open: O101)
 
 ## Closing evidence
 
@@ -303,6 +326,8 @@ that need the platform are shown green on real code at part 2.
 
 ## Changelog
 
+- v0.6 · 2026-12-25 · The toolchain as built (D81): the make targets and four workflows, which passed on GitHub; not
+  built are the content workflow (O98), a secret scan, a `lighthouse` target and Python format, lint and type checks.
 - v0.5 · 2026-12-25 · From spike steps 0, 1, 8 and 9: the layout as it is; the pin in `PLATFORM_REF` on the platform's
   `batch-4/public` branch (D72); how the first platform change went, through issue 2836 to the platform's own batch
   (D77); the local environment with nothing scheduled (D80); Caddy and Pillow approved (D78) and the web app's tools

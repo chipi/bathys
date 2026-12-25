@@ -1,8 +1,8 @@
 # RFC-009 — Usage analytics: cookieless, on our own origin, with a typed event list
 
-> **Status** · Draft v0.4
+> **Status** · Draft v0.5
 > **TA anchor** · TA §components/web-app · TA §components/stack-folder · TA §constraints/own-origin-only · TA §constraints/no-browser-storage · TA §constraints/no-accounts · TA §stack
-> **Related** · ADR-003, RFC-002 (limits and what the edge forwards), RFC-007 (Credits, the gallery), RFC-008 (guided tours, after V1), PRD-007, the mock-up's catalogue and Globe pages
+> **Related** · ADR-013, RFC-002 (limits and what the edge forwards), RFC-007 (Credits, the gallery), RFC-008 (guided tours, after V1), PRD-007, the mock-up's catalogue and Globe pages
 > **Closes into** · ADR-NNN (pending): the analytics tool, its hosting and the event list
 > **Closing slice** · Part 1, the static site
 > **Why this is an RFC** · The owner wants Umami, as in Orrery; Orrery loads it from Umami's cloud, which Bathys's own-origin constraint rules out, so hosting, the event list and what is never collected are open.
@@ -48,7 +48,7 @@ is the hosting, the event list, and what Bathys never collects.
   tracker sets no cookie; Bathys turns off any optional storage it offers.
   Whether the tracker also reads localStorage, and whether it can be
   stopped from doing so, is not verified.
-- **No accounts** (ADR-003): there is no user id and no event ties a
+- **No accounts** (ADR-013): there is no user id and no event ties a
   visit to a person.
 - **Its own line at the edge.** The edge forwards only the `ocean` routes
   of the platform (TA §constraints/no-accounts). Analytics is another
@@ -163,10 +163,11 @@ owner sees `entry-open` in the dashboard.
 ## Links
 
 - Orrery: `src/lib/analytics.ts`, README "Privacy", ADR-067
-- ADR-003; RFC-002, RFC-007, RFC-008 (after V1)
+- ADR-013; RFC-002, RFC-007, RFC-008 (after V1)
 
 ## Changelog
 
+- v0.5 · 2026-12-25 · References repointed: ADR-013 supersedes ADR-003 (D79).
 - v0.4 · 2026-12-25 · Search words are never sent: the `search` event is
   removed, with a test that says so (D50, closes O72).
 - v0.3 · 2026-12-24 · Closing slice named: part 1, the static site (D20). Tour events and tour evidence removed from V1 (D18); the panel that `entry-open` counts is the Atlas panel (D17); sending search words marked open (O72).

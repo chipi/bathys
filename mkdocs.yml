@@ -79,6 +79,9 @@ nav:
       - "ADR-010 Static tiles on our origin": adr/ADR-010-static-tiles-on-own-origin.md
       - "ADR-011 V1 scope": adr/ADR-011-v1-scope.md
       - "ADR-012 Fourteen languages": adr/ADR-012-fourteen-languages.md
+      - "ADR-013 Prerendered pages and the event picture": adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md
+      - "ADR-014 Extension tables and platform-run jobs": adr/ADR-014-extension-owned-tables-and-platform-run-jobs.md
+      - "ADR-015 The seams the spike ran": adr/ADR-015-bathys-builds-on-the-seams-the-spike-ran.md
   - Recipes:
       - recipes/index.md
       - "Feature article": recipes/feature-article.md
@@ -125,6 +128,7 @@ nav:
       - "Findings: revision 6, Science": wip/findings/r6-science.md
       - "Findings: revision 7, the spike into the reference": wip/findings/r7-spike-into-ta.md
       - "Findings: revision 8, the spike into the RFCs": wip/findings/r8-spike-into-rfcs.md
+      - "Findings: revision 9, the ADRs": wip/findings/r9-adrs.md
       - "Findings: the toolchain": wip/findings/toolchain.md
       - "Findings: the spike, step 2": wip/findings/spike-step-2.md
       - "Findings: the spike, steps 3 and 4": wip/findings/spike-step-3-4.md

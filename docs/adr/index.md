@@ -18,9 +18,9 @@ mirrors the ADR table in the `map` section of BA_TA.
 |---|---|---|
 | [ADR-001](ADR-001-globe-engine-cesiumjs.md) | CesiumJS renders the globe and the seafloor and water explorer | Accepted, 2026-12-23 |
 | [ADR-002](ADR-002-machine-translation-and-drafted-text.md) | Machine translation and AI-drafted text are allowed and disclosed; claims about the ocean still come from data | Accepted, 2026-12-24 |
-| [ADR-003](ADR-003-prerendered-pages-own-origin-no-accounts.md) | Pages are prerendered from authored files; the browser calls its own origin only; there are no accounts | Accepted, 2026-12-24 |
+| [ADR-003](ADR-003-prerendered-pages-own-origin-no-accounts.md) | Pages are prerendered from authored files; the browser calls its own origin only; there are no accounts | Superseded by ADR-013, 2026-12-25 |
 | [ADR-004](ADR-004-curated-content-as-files.md) | Curated content is written as files in the web repository and reviewed by commit | Accepted, 2026-12-24 |
-| [ADR-005](ADR-005-extension-owned-tables.md) | Data lives in tables the `ocean` extension owns, shaped to the platform's accepted design for non-text content | Accepted, 2026-12-24 |
+| [ADR-005](ADR-005-extension-owned-tables.md) | Data lives in tables the `ocean` extension owns, shaped to the platform's accepted design for non-text content | Superseded by ADR-014, 2026-12-25 |
 | [ADR-006](ADR-006-one-card-and-panel-pattern.md) | One card-and-panel pattern for every Atlas kind; the feature article is the only exception | Accepted, 2026-12-24 |
 | [ADR-007](ADR-007-how-a-picture-is-chosen.md) | A picture is chosen from scored candidates: a hero aims at 4 of 5, and a real photograph at 3 stays | Accepted, 2026-12-24 |
 | [ADR-008](ADR-008-house-illustration-styles.md) | Bathys draws in fixed house styles, and says "generated" once, on the Colophon | Accepted, 2026-12-24 |
@@ -28,3 +28,6 @@ mirrors the ADR table in the `map` section of BA_TA.
 | [ADR-010](ADR-010-static-tiles-on-own-origin.md) | Tiles are static files beside the site, on the same origin, behind a delivery network | Accepted, 2026-12-24 |
 | [ADR-011](ADR-011-v1-scope.md) | V1 is everything the mock-up shows, built in one pass, and shows only sourced entries | Accepted, 2026-12-24 |
 | [ADR-012](ADR-012-fourteen-languages.md) | Fourteen languages, translated at build time by the owner's own service | Accepted, 2026-12-24 |
+| [ADR-013](ADR-013-prerendered-pages-own-origin-and-event-share-picture.md) | Pages are prerendered from authored files, the browser calls its own origin only, there are no accounts, and an event's share picture is the extension's | Accepted, 2026-12-25 |
+| [ADR-014](ADR-014-extension-owned-tables-and-platform-run-jobs.md) | Data lives in tables the `ocean` extension owns, and the platform's worker runs the jobs that fill them | Accepted, 2026-12-25 |
+| [ADR-015](ADR-015-bathys-builds-on-the-seams-the-spike-ran.md) | Bathys builds on the platform's extension seams as the spike ran them | Accepted, 2026-12-25 |

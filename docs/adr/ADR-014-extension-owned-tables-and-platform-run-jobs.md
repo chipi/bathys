@@ -1,0 +1,87 @@
+# ADR-014 — Data lives in tables the `ocean` extension owns, and the platform's worker runs the jobs that fill them
+
+> **Status** · Accepted  
+> **Date** · 2026-12-25  
+> **Decider** · the owner  
+> **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs  
+> **Related RFC** · RFC-001 (jobs and the run record), RFC-004 (the content model and the import)  
+> **Supersedes** · [ADR-005](ADR-005-extension-owned-tables.md)
+
+## Context
+
+The platform's RFC-141 (non-text content types) is accepted (2026-12-23) and
+not built at the pinned commit. ADR-005 decided that Bathys keeps its data in
+tables of its own, and noted that a process of ours triggers the jobs until
+the platform schedules them (D54). The owner has since decided that no such
+process schedules anything: the platform's own worker runs the jobs once its
+accepted design for data jobs is built on the branch Bathys is pinned to
+(D77), and until then Bathys schedules nothing (D80). The decision on tables
+stands and is restated here.
+
+## Decision
+
+Bathys keeps its data in tables that the `ocean` extension owns, shaped to the
+columns of the platform's RFC-141, and does not wait for that RFC to be built.
+Both mechanisms are used: extension tables now, and platform content types
+where each fits once they exist. The jobs that fill the tables are the
+platform's job definitions and write its run records (D54). **The platform's
+own worker runs them on a schedule** once its data jobs are on the pinned
+branch (D77). **Until then nothing is scheduled**: after an initial load the
+jobs are run by hand with the one-shot commands when needed (D80).
+
+## Rationale
+
+Extension tables work on the platform today (run, steps 5 and 12 of
+[RFC-017](../rfc/RFC-017-the-spike.md)). A table already shaped to the
+accepted design moves onto it as a column mapping, and no table of V1 waits on
+work in another repository. A schedule is different: a public deployment of
+the pinned platform runs no job of an extension (run, step 7), and the
+platform's owners build that part themselves (D77).
+
+## Alternatives considered
+
+- Wait for RFC-141 to be built before storing anything: V1 would depend on
+  platform work with no recorded date.
+- Platform content types only: by two readings of the platform's code, its
+  corpus writer accepts only its two existing types, so a new type needs a
+  platform change. Not verified.
+- Extension tables only, for good: gives up the platform's content types where
+  they fit once they exist.
+- A process of ours that triggers the jobs until the platform does, as the
+  spike ran it: set aside by D80. It also stands on platform internals that
+  are public nowhere (RFC-001).
+
+## Consequences
+
+Positive:
+
+- The spike's tables are the start of the extension.
+- The later move changes no identifier (BA-04 §13.4).
+- Bathys keeps one orchestrator, the platform's.
+
+Negative:
+
+- Bathys carries its own table definitions and migrations until the move.
+- The shape follows a design that no code implements yet, and the built form
+  can differ from the text.
+- The platform's search does not index an extension's own tables. V1 does not
+  depend on it: it searches a static index, and platform search follows (D7).
+- Until the platform's data jobs land, values are as new as the last run by
+  hand, and no date for that landing is recorded here.
+
+## Not decided here
+
+- **How a run made by hand reaches the platform's run record** once Bathys's
+  wrapper is deleted, though D54 asks for that record, and what replaces the
+  wrapper's lock between a run by hand and the worker. Open in RFC-001.
+- Which columns of `ocean_run` stay when the job moves to the worker.
+- Which record goes into an extension table and which into a platform content
+  type, and when a table moves.
+- The tables and their columns (TA §contracts); the import's rules (RFC-004).
+
+## Implementation notes
+
+`ocean/` declares its tables through the platform's extension database seam.
+The trigger (`worker.py`) and the wrapper (`runs.py`) are on hold: they take no
+further work and are deleted when the platform's worker exists. The job then
+moves from `job_kinds` to `data_jobs`, and step 7 of the spike is run again.
