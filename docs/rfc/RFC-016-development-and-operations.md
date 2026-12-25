@@ -1,6 +1,6 @@
 # RFC-016 — Development and operations: layout, gates, local environment and the platform pin
 
-> **Status** · Draft v0.6  
+> **Status** · Draft v0.7  
 > **TA anchor** · TA §components/stack-folder · TA §components/ocean-extension · TA §components/web-app · TA §constraints/public-only · TA §constraints/one-way-dependency · TA §stack  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-004](RFC-004-content-model.md), [RFC-017](RFC-017-the-spike.md), RFC-015 (the web application), ADR-013, ADR-015, [path to build](../wip/2026-12-24-path-to-build.md) §7.2  
 > **Closes into** · ADR (pending)  
@@ -79,8 +79,8 @@ is its practice in general terms, with no file, line or commit.
 
 Not built:
 
-- **The content workflow.** It is held back until O98 is settled, because the
-  content check truly fails on it: two missions name the operator `intl`,
+- **The content workflow.** Its file is written, not committed, and held
+  until O98 is settled, because the content check truly fails on it: two missions name the operator `intl`,
   which is no organization.
 - A secret scan in CI.
 - A `lighthouse` target: the app has one plain page.
@@ -326,6 +326,7 @@ that need the platform are shown green on real code at part 2.
 
 ## Changelog
 
+- v0.7 · 2026-12-25 · The content workflow's file is written, not committed, and held until O98 is settled.
 - v0.6 · 2026-12-25 · The toolchain as built (D81): the make targets and four workflows, which passed on GitHub; not
   built are the content workflow (O98), a secret scan, a `lighthouse` target and Python format, lint and type checks.
 - v0.5 · 2026-12-25 · From spike steps 0, 1, 8 and 9: the layout as it is; the pin in `PLATFORM_REF` on the platform's

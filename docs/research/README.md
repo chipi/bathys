@@ -11,8 +11,8 @@ these notes hold the evidence behind them. The decision record is
 | [2026-12-22-project-inventory.md](2026-12-22-project-inventory.md) | What this repo held before the refocus | BA-00 |
 | [2026-12-22-orrery.md](2026-12-22-orrery.md) | Orrery: what it became, its storytelling mechanics, what is reusable | BA-02, BA-04, BA-05 |
 | [2026-12-22-close-listening.md](2026-12-22-close-listening.md) | The platform: how it is extended, its evolution, data model, what Bathys reuses | BA-04, brief |
-| [2026-12-22-fintel.md](2026-12-22-fintel.md) | fintel is a finance concept package, not the platform | Context only: ruled out as the platform |
-| [2026-12-22-oceancanvas-abyss.md](2026-12-22-oceancanvas-abyss.md) | OceanCanvas (ingestion source) and Abyss (ideas only) | BA-03, BA-04 |
+| [2026-12-22-finance-concept-ruled-out.md](2026-12-22-finance-concept-ruled-out.md) | A private finance concept package is not the platform | Context only: ruled out as the platform |
+| [2026-12-22-oceancanvas-and-dive-app.md](2026-12-22-oceancanvas-and-dive-app.md) | OceanCanvas (ingestion source) and a private dive app (ideas only) | BA-03, BA-04 |
 | [2026-12-22-advisor-review-v0.3.md](2026-12-22-advisor-review-v0.3.md) | Fable advisor review of v0.3 and the first slice | brief §13–14 |
 | [2026-12-22-advisor-review-session.md](2026-12-22-advisor-review-session.md) | Second Fable review: all work of the session | brief §17 |
 | [2026-12-22-oisst-storage.md](2026-12-22-oisst-storage.md) | Measured OISST file sizes behind the storage calculation | BA-04 §14.3.1 |

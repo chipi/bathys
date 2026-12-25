@@ -69,8 +69,9 @@ Negative:
 
 - The address while the panel is open over the Globe (RFC-010).
 - Whether a heatwave, a float and an institute are places (open: O50).
-- How the share picture of an event's page is made. The page is one shell
-  filled in the browser (D33).
+- How the preview tags reach an event's page (RFC-015). The page is one shell
+  filled in the browser (D33); its share picture and tags are the extension's
+  (D79, [ADR-013](ADR-013-prerendered-pages-own-origin-and-event-share-picture.md)).
 - The tabs that carry the live blocks of the mock-up's place page ("Here
   today", the timeline) once that page folds into the panel and the article.
   TA §contracts/route-table, routes 7 to 9, proposes the panel.
@@ -84,6 +85,8 @@ describes the record.
 
 ## Changelog
 
+- 2026-12-25 · Corrected in place before sign-off (D21): who makes an event's
+  share picture is decided (D79) and no longer listed as open.
 - 2026-12-25 · Corrected in place (D21): the card's "Show all" link (D57); the
   event's page (D33).
 - 2026-12-24 · Corrected in place (D21): every entry its own page shown as

@@ -1,6 +1,6 @@
 # PRD-002 — Pulse
 
-> **Status** · Draft v0.3 · 2026-12-25  
+> **Status** · Draft v0.4 · 2026-12-25  
 > **Sources** · BA-02 §4, ADR-011, the owner's decisions D5, D6, D9, D19, D31, D33 to D37, the mock-up
 > (`web/mockup/pulse.html`, `event.html`), the [heatwave baseline research](../research/2026-12-25-heatwave-baselines.md)  
 > **Audiences** · curious-non-specialist, diver, student-researcher, developer-data-user (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher, PA §audiences/developer-data-user)  
@@ -107,7 +107,8 @@ the threat that matters most.
 
 - The strip, the state marks and the baseline switch are drawn in the mock-up; an event's share picture is not.
 - The page opens on 1982-2011 (D59).
-- Whether the share picture can be made as planned is not verified (RFC-015).
+- An event's share picture and preview tags are made by Bathys's own extension, since the platform cannot (D79,
+  [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md)); none of it is built.
 - The reading of the terms for the bleaching, storm and sea ice sources; RFC-014 records where each stands.
 - The page with two figures is drawn; with three it is not.
 - UXS-005 is the visual contract of Pulse and the event page; RFC-001 covers the daily jobs and RFC-014 the sources.
@@ -120,6 +121,7 @@ the threat that matters most.
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · The open thread on the share picture says who makes it (D79).
 - v0.3 · 2026-12-25 · The whole record at release (D31); a share picture for an event's link (D33); the six-source
   strip (D34); the state of every data block (D35); the error estimate in the evidence only (D36); a reader's choice of
   heatwave baseline (D37); open threads replaced.

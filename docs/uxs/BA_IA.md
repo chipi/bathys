@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.11 · 2026-12-25  
+> **Status** · v0.12 · 2026-12-25  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -258,7 +258,7 @@ design flavours and is not part of the product.
 | Atlas index | `/atlas` | `atlas.html` | Proposed |
 | Catalogue of a kind | `/atlas/{kind}` | `places.html`, `species.html`, `vessels.html`, `missions.html`, `organizations.html` | Proposed |
 | An Atlas entry | `/atlas/{kind}/{id}` | `vessels.html?id=alvin` | D3. Each entry is a page of its own, prerendered, shown as the panel; on its catalogue it opens as the panel, and reached directly it shows the same content. There is no separate full page for a place |
-| An event | `/atlas/event/{id}` | `event.html` | D3, D6, D33. All events share one page filled in the browser, with a share picture per event; the platform's means for that picture is not verified |
+| An event | `/atlas/event/{id}` | `event.html` | D3, D6, D33. All events share one page filled in the browser, with a share picture per event, which Bathys's own extension makes, not built (D79, ADR-013) |
 | A feature article | `/atlas/{kind}/{id}/story` | `migration.html?id=sardine-run` | D3 |
 | Science | `/science`, with `#` for a zone or term | `science.html#gl-thermocline` | `/science` locked; fragments as built |
 | A science section | `/science/{section}` | `science-section.html?id=temperature` | Proposed (the V1 scope note) |
@@ -503,6 +503,7 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.12 · 2026-12-25 · The event row says who makes the share picture (D79).
 - v0.11 · 2026-12-25 · Science as an encyclopedia: science sections, each with a 101, holding science articles (D60,
   D61), its line with the Atlas (D62), the links both ways with the data (D63); proposed addresses for a science
   section and a science article, and the redirect from the old single page.

@@ -25,28 +25,30 @@ numbers are those of TA, read at `d518d9317`.
 | `RouterMount` (`extensions.py:83`), app plane | The routes under `/api/app/ocean` | 6, 8 |
 | `cli_commands` (`extensions.py:220`) | Import, fetch, render | 5, 9 |
 
-A public deployment sets `PODCAST_SERVE_APP_ONLY=1` and
-`PODCAST_CORPUS_SERVED_FROM_ROWS=1`, and its web server forwards only the
-`ocean` routes, strips cross-origin headers and compresses. What the platform
-does not give is handled so:
+A public deployment sets `PODCAST_SERVE_APP_ONLY=1`, and its web server
+forwards only the `ocean` routes, strips cross-origin headers and compresses.
+What the platform does not give is handled so:
 
 | Missing | What follows |
 |---|---|
-| A scheduled job of an extension in a public deployment (step 7) | The platform builds its data jobs, issue 2836 (D77; [ADR-014](ADR-014-extension-owned-tables-and-platform-run-jobs.md)) |
+| A scheduled job of an extension in a public deployment (step 7) | Nothing is scheduled until the platform's data jobs land, issue 2836 (D77, D80; [ADR-014](ADR-014-extension-owned-tables-nothing-scheduled.md)) |
 | A share picture and preview tags for an event (step 14) | The extension makes both (D79; [ADR-013](ADR-013-prerendered-pages-own-origin-and-event-share-picture.md)); card kinds from an extension are a later convenience |
-| An extension route outside the platform's files guard (step 12) | The setting above; a platform change is not proposed and stays open |
+| An extension route outside the platform's files guard (step 12) | Open: see "Not decided here" |
 
 ## Rationale
 
-Each seam was run, not read. The two settings and the three gaps are what the
-run found that the documents did not say.
+Each seam was run, not read. The public posture and the three gaps are what
+the run found that the documents did not say.
 
 ## Results
 
 Steps 1 to 7 ran at `e7f64d117a61`. The pin then moved to `096aa54ef223`: on
 it the migration applied nothing new, the extension's tests passed and the
 import verified, and steps 2 to 7 were not run again. The full rows and
-measures are in the RFC.
+measures are in the RFC. At the pinned commit the toolchain's Ocean and Stack
+workflows also passed, on commit `73d79aa`: the extension's tests on a
+throwaway database, and the built site, the server in the public posture and
+the web server with three browser checks. They are not the steps run again.
 
 | Step | What | Result |
 |---|---|---|
@@ -57,12 +59,12 @@ measures are in the RFC.
 | 4 | 43 and 2,000 pages | Pass (no pass mark): under 4 s for 2,000, on a loaded machine |
 | 5 | Import, reconcile, verify | Pass: 43 rows, 79 relations |
 | 6 | Routes 8 and 17 and the page | Pass, on test data |
-| 7 | Scheduled job | Pass; the run record only because a wrapper of ours calls the platform. Run again on its worker (D77, D80) |
+| 7 | Scheduled job | Six runs pass. Run record: **fails** if the platform is to record a run by itself; passes only through our wrapper, now on hold. Run again on its worker (D77, D80) |
 | 8 | Public posture behind a web server | Pass |
-| 9 | 30 days, tiles, routes 3 and 18 to 20 | Pass, except that a read-only tile directory is **not shown** |
+| 9 | 30 days, tiles, routes 3 and 18 to 20 | **Partial**: stored by the one-shot command, not the job of step 7; a read-only tile directory is **not shown**; the other exit lines pass |
 | 10 | Platform search | Not run: after V1 (D7) |
 | 11 | Point lookup | Pass |
-| 12 | Database plane | Pass, only with the served-from-rows setting |
+| 12 | Database plane | Pass, only with the served-from-rows setting. The recorded round trip is a row the command line wrote; the findings also record step 7's stored cells returned, after a one-shot run of the same day |
 | 13 | Event shell | Pass |
 | 14 | Share picture and tags of one event | **Fail**; answered by D79, not built |
 
@@ -76,6 +78,16 @@ measures are in the RFC.
   the filled table and counts a failed row. The rerun of step 7 is
   [RFC-001](../rfc/RFC-001-scheduled-jobs-and-run-record.md)'s evidence.
 
+## Not decided here
+
+- **Whether the public deployment sets
+  `PODCAST_CORPUS_SERVED_FROM_ROWS=1` for good,** or the platform lets an
+  extension's routes pass its guard. Every `ocean` route of this record that
+  answered in the public posture did so with the setting, and the setting was
+  never run with the platform's corpus database address set. Open in
+  [RFC-002](../rfc/RFC-002-pages-api-conventions.md); no platform change is
+  proposed.
+
 ## Consequences
 
 Positive:
@@ -84,8 +96,8 @@ Positive:
 
 Negative:
 
-- Bathys depends on a platform setting whose name states a cut-over that means
-  nothing for Bathys.
+- As run, the public routes answer only with a platform setting whose name
+  states a cut-over that means nothing for Bathys.
 - TA's platform line numbers are not all re-read at the pinned commit, though
   the spike's method asked for it.
 - The shapes of files, tables, routes and tiles are not locked by this record:
@@ -95,3 +107,10 @@ Negative:
 
 `ocean/`, `web/`, `content/`, `stack/` and `PLATFORM_REF`. What was run and
 what is proposed is marked in TA §contracts.
+
+## Changelog
+
+- 2026-12-25 · Corrected the day it was written, after an independent read,
+  before sign-off (D21): the served-from-rows setting moved to "Not decided
+  here"; the results of steps 7, 9 and 12 read the less favourable way; the
+  workflows that ran at the pinned commit are added.

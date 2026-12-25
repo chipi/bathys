@@ -21,7 +21,7 @@ follows the surfaces, not a build order.
 | PRD | Surface | Status |
 |---|---|---|
 | [PRD-001](PRD-001-globe.md) | Globe | Draft v0.3 |
-| [PRD-002](PRD-002-pulse.md) | Pulse | Draft v0.3 |
+| [PRD-002](PRD-002-pulse.md) | Pulse | Draft v0.4 |
 | [PRD-003](PRD-003-stories.md) | Stories | Draft v0.3 |
 | [PRD-004](PRD-004-atlas.md) | Atlas | Draft v0.4 |
 | [PRD-005](PRD-005-science.md) | Science | Draft v0.4 |

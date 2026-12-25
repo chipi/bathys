@@ -53,7 +53,7 @@ Scope read: `git diff 3adb788..HEAD` (BA-00..BA-06, brief), all 10 files in `doc
  3. `BA-02:374` "fifty-six years… Sentinel 2027": 1969+56 = 2025.
  4. `BA-04:575` OQ-10 keeps the old question text after "Closed for slice 1".
  5. `BA-04:1128` `a local path` is a local path; name the repo.
- 6. Research notes: no secrets, emails, IPs or personal names found. `docs/research/2026-12-22-noaa-coral-reef-watch.md:108` sample citation path (`pub/sod/…/v3.1/`) differs from `:67` (`pub/socd/…/v3.1_op/`); say the sample is 2020's. `docs/research/README.md:14` says fintel "Used in: brief"; the brief never mentions fintel. The close-listening note carries prod corpus metrics and private internals: fine while private, so add "scrub docs/research" to OQ-19. Orrery note calls Orrery "no-backend" then lists lab-api and MCP servers.
+ 6. Research notes: no secrets, emails, IPs or personal names found. `docs/research/2026-12-22-noaa-coral-reef-watch.md:108` sample citation path (`pub/sod/…/v3.1/`) differs from `:67` (`pub/socd/…/v3.1_op/`); say the sample is 2020's. `docs/research/README.md:14` says the finance concept note is "Used in: brief"; the brief never mentions it. The close-listening note carries prod corpus metrics and private internals: fine while private, so add "scrub docs/research" to OQ-19. Orrery note calls Orrery "no-backend" then lists lab-api and MCP servers.
  7. `BA-05:37` "Reef content is rich blue-green": no reef register exists.
  8. Reuse kit offers PNG/SVG from non-redistributable sources (`BA-05:499-501`) while §4.2 says derived values inherit the strictest redistribution; state why a rendered chart counts as display.
 

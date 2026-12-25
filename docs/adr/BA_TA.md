@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.13 · 2026-12-25  
+> **Status** · v0.14 · 2026-12-25  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -148,7 +148,7 @@ RFC carries it.
   links on a page keep it.
 - With it on, terms on the page, and in an open entry panel, are marked and
   a note beside the page shows one at a time.
-- A note is a glossary entry, with a link to its Science chapter where there
+- A note is a glossary entry, with a link to its science article where there
   is one.
 - What is marked comes from the Lens vocabulary file
   (§contracts/curated-files). The mock-up hard-codes the list of term
@@ -257,9 +257,9 @@ is one of the Lab engines.
 
 The Lab's tools run in the browser from constants in the code and call
 no route: light at depth and pressure at depth in V1, and after V1 the
-decompression simulator (D4). In V1 the two instruments sit in the Science
-chapters on light and on pressure, and the top bar has no Lab item; the Lab
-returns with the simulator (D44). Constants: §contracts/sourced-constants.
+decompression simulator (D4). In V1 the two instruments sit in the science
+sections on light and on pressure (D60), and the top bar has no Lab item; the
+Lab returns with the simulator (D44). Constants: §contracts/sourced-constants.
 How each tool is tested: RFC-018.
 
 ### raw-store
@@ -383,7 +383,10 @@ route, except that protected-area outlines are static tiles (D8, D14,
 D15). A part of a page that is served from files has no route: articles,
 Science, glossary, Atlas card text, pictures and links between curated
 entries, species cards, stories, organizations, the Lab, Credits, Colophon
-and Library.
+and Library. One block of a science article is the exception: the figures of
+"See it now" are filled at run time (D63), and no route below gives the
+first one the mock-up shows, the share of ocean area in a marine heatwave
+(open; RFC-015, question 9).
 
 Rules for every route:
 
@@ -778,7 +781,44 @@ below list the mock-up's fields; where §contracts/curated-files "The entry
 as a file" states another shape, that is the shape of the build. Built (run,
 step 2): 11 mission and 32 asset files in `content/`, a shared schema, a
 mission, an asset and a place schema and the relation vocabulary in
-`content/_schema/`. No place, species or organization file exists.
+`content/_schema/`. No place, species or organization file exists, and no
+file of any other shape below.
+
+#### Where each shape stands
+
+A shape is **built** (a schema and files in `content/`), **mock-up only** (a
+script or data file in `web/mockup/` holds it, and no schema or file in
+`content/` does) or **proposed**. Every file shape of a kind that is not built
+is Proposed, whatever the mock-up holds. Where a recipe and the mock-up
+differ, the shape written here is the recipe's.
+
+| Shape | Proposed place under `content/` | Today | A fact, for D11, is |
+|---|---|---|---|
+| Mission | `mission/{id}.json` | Built, 11 files | one item of `facts`; the prose is covered by the file's source list |
+| Asset | `asset/{id}.json` | Built, 32 files | as a mission |
+| Place | `place/{id}.json` | Schema only, to be split; mock-up, 18 records and 5 names with no record | as a mission |
+| Organization | `organization/{id}.json` | Mock-up only, 24 records | as a mission |
+| Species | `species/{id}.json` | Mock-up only, 7 records | as a mission |
+| Science section | `science-section/{id}.json` | Mock-up only, 10 records | a statement of its 101; no record names a source for one |
+| Science article | `science-article/{id}.json` | Mock-up only | a statement the scientific review marks: the line, the short version, a paragraph, a list item, a table cell, a quotation, a caption, a key, a figure of "See it now" |
+| Story | `story/{id}.json` | Mock-up only, 6 records | an entry of `evidence`, and each value of an exhibit |
+| Feature article | `feature-article/{id}.json` | Mock-up only, 8 records | a statement of its body that the review marks |
+| Glossary term | `glossary.json` | Mock-up only, 40 terms | the definition; no record names a source for one |
+| Graphics record | `graphics.json` | Mock-up only, `data/graphics.json` | what the drawing shows, checked against `reference` |
+
+The statement-by-statement tie of a written piece to its source is in the
+source pack and the review in `docs/research/`, not in the file: the file
+lists the sources of the whole piece, and a check can require only that the
+list is there and every name in it resolves. Whether that meets D11 is open
+(§contracts/open-points).
+
+**Layout, proposed.** `mission/`, `asset/` and `place/` are entry folders. The
+built import, check and web build take every folder of `content/` whose name
+does not start with `_` as a kind of entry: they ask a schema of it, and the
+import and the check ask entry keys of each file. A folder of science or story
+files therefore needs that rule changed before its first file lands: these are
+never imported, since no query reads them (RFC-004 §9). The two single files
+at the root are read by none of the three (open).
 
 #### Catalogue entries
 
@@ -801,7 +841,8 @@ or story names (owner, 2026-12-24). There is no on-demand long tail.
 #### The entry as a file
 
 As built for missions, assets and the place schema (run, steps 2 and 6;
-RFC-004 §2 to §5). One JSON file per entry, in a folder per kind,
+RFC-004 §2 to §5). The shared schema asks the same of all three; the split
+that places need is below the tables. One JSON file per entry, in a folder per kind,
 named by its `id`. A record is named by `(kind, id)`; an id is unique
 within its kind only. Ids are lower-case letters, digits and hyphens. A schema
 rejects a field it does not list.
@@ -822,9 +863,103 @@ rejects a field it does not list.
 |---|---|---|---|
 | Mission | optional `pic` (a credit record id), `story` `{art {path, alt, credit}, beats [{when, title, text}], note}` | `assets`, `org`, `orgs`, `runBy` (the wording is the `note` of the first `run_by`) | Built |
 | Asset | required `depth` (number or null); optional `about`, `depthNote`, `dived`, `service`, `serviceLabel`, `track`, `gallery` (credit record ids), `videos`, `external_id` | `missions` (a matched name is a `used` relation on the mission; an unmatched one is a fact keyed `mission_<title>`), `org`, `aboard` | Built |
-| Place | `position {lon, lat, precision}` or `geometry` (required), `depth_m` | `at` (a pin key of the mock globe), `related`, `science`, `fleet`, `dives` | Schema only. The shared schema requires `status`, `years` and `type`, which the mock-up's places do not have, so it has to be split; `where` and `photo` are not in the place schema |
-| Species | `scientific_name` (required), optional register identifier | none | Proposed |
-| Organization | `colour`, optional `position` with its source | `org` | Proposed. Organization and picture ids come from `_schema/external-ids.json` until there are files and credit records in `content/` |
+| Place | `position {lon, lat, precision}` or `geometry` (required), `depth_m`; see "Place" | `at` (a pin key of the mock globe), `related`, `science`, `fleet`, `dives` | Schema only, to be split |
+| Species | see "Species" | `articles` | Proposed |
+| Organization | see "Organization" | `org` | Proposed. Organization and picture ids come from `_schema/external-ids.json` until there are files and credit records in `content/` |
+
+#### The split of the shared entry
+
+Proposed. The shared schema requires `type`, `status` and `years`. A place in
+the mock-up has none of the three (a card's type is the label of its kind), a
+species has `type` alone, and missions, assets and organizations have all
+three. So the schema is split in two, and nothing else moves:
+
+| Part | Fields | Kinds |
+|---|---|---|
+| Every entry | `id`, `name`, `kind`, `curio`, `lede`, `facts`, `card`, `sources`, `relations` required; `checked`, `aliases`, `corrections`, `platform_id` optional | all five |
+| What has a type | `type` required | mission, asset, organization, species |
+| What has a life | `status`, `years` required | mission, asset, organization |
+
+`checked` is the reviewed state of an entry: the day its sources were last
+checked, which the reader sees (D42). A story's beats need the same scientific
+review (catalogue recipe), and no field records it.
+
+#### Place
+
+Proposed, from the built place schema, `places-data.js` and the feature-article
+recipe §2. One file per place; a place named with no record needs one (D11).
+`kind` is one of `wreck`, `reef`, `seamount`, `migration`, `range`, `vent`,
+`deep`, `water`, `now`, `instrument`, `ashore`, `ridge`, `sea` (built). Whether
+a heatwave, a float and an institute are places is open (O50).
+
+| Field | Required | Type |
+|---|---|---|
+| Every entry's fields | yes | as above |
+| `where` | yes | string, a region in words. Not in the built schema |
+| `position` or `geometry` | one of them | `{lon, lat, precision}`; GeoJSON (§contracts/point-lookup). No place of the mock-up has coordinates |
+| `depth_m` | no | number, how deep the place lies |
+| `pic` | no | picture credit id, in place of the mock-up's `photo` and `photoKey` |
+| `why`, `sensitive`, `data` | no | string: why it is so; what must not be exposed; what data exist and may be shown |
+
+A place of kind `migration` or `range` also has the route its article draws,
+all optional in the schema and written as the recipe has them:
+
+| Field | Type |
+|---|---|
+| `route` | string, the key of its map and projected points |
+| `months` | object, month number (1 to 12) to a sentence; only months with a published record |
+| `labels` | string[], one per route point |
+| `pts` | int[][], the months the subject is at each point |
+| `segs` | `[from, to]` or `[from, to, "dash"]` list; `dash` marks an inferred leg |
+| `phases` | `[name, colour, months]` list |
+| `callouts` | `[point, title, text, dx, dy]` list, at most two |
+| `mapLabels` | `[x, y, text, type]` list, x and y in percent of the map |
+| `size` | `[length in metres, mark, name]`, for the scale figure |
+
+Relations: `see_also` (the mock-up's `related`); a science article states
+`explains` to the place (the mock-up's `science`); assets state `dived_at` and
+missions `visited` (the mock-up's `dives` and `fleet`). A relation's `on` takes
+a full date, and the mock-up's dives carry a year (O100 asks only about mission
+and asset files). The Globe's fields are those of "The Globe's authored
+fields".
+
+#### Organization
+
+Proposed, from `orgs-data.js`, `ORGS` in `assets-data.js` and the catalogue
+recipe. Every operator has a file, a person and a partnership included (D40);
+two operator keys have none (O98).
+
+| Field | Required | Type |
+|---|---|---|
+| Every entry's fields, `type`, `status`, `years` | yes | as above; `years` may be empty |
+| `kind` | yes | `igo`, `gov`, `inst`, `found`, `net`, `co`. Proposed and not decided: `individual` for a person (RFC-004) |
+| `status` | yes | `active`, `historic` |
+| `colour` | yes | string, from `ORGS` |
+| `short` | no | string, the name on a chip |
+| `about` | no | string[], the overview |
+| `pic` | no | picture credit id |
+| `position` | no | as a place's, its source in the file's list |
+
+Assets state `operated_by` and missions `run_by`; the organization's side is
+derived, so its own `relations` is empty.
+
+#### Species
+
+Proposed, from `species-data.js` and the catalogue recipe. Curated cards only:
+one for each species an article, place or story names.
+
+| Field | Required | Type |
+|---|---|---|
+| Every entry's fields, `type` | yes | as above |
+| `kind` | yes | `fish`, `shark`, `whale`, `reptile` |
+| `scientific_name` | yes | string, shown beside the animal's name (D53). 4 of the 7 mock-up records have none |
+| `about` | no | string[] |
+| `gallery` | no | picture credit and graphic ids |
+| `external_id` | no | string, the identifier in a species register |
+
+A species holds its own `facts` with their sources; the mock-up reads them
+from a place record by label. It states `lives_at` to a place. Its feature
+articles are derived from the article's `about`.
 
 **Dates.** No mission or asset file carries a date field, and no schema allows
 `date_start` or `date_end`. So both columns are null in every row, and a
@@ -854,7 +989,8 @@ names its places by a relation or by a `places[]` field
 
 | File | Shape | Status |
 |---|---|---|
-| Lens vocabulary (§components/science-lens) | list of `{term, match[], chapter?}`: a glossary id, the words or patterns that mark it, the id of a Science chapter. A locale other than English needs its own `match[]` | Proposed here |
+| Lens vocabulary (§components/science-lens) | list of `{term, match[], article?}`: a glossary id, the words or patterns that mark it, the id of a science article. A locale other than English needs its own `match[]` | Proposed here |
+| Data views | the views a science article or a story may name, by id: a Pulse block, a Globe layer, an event list. Its fields are not written | Proposed (RFC-004) |
 | Regions (§contracts/curated-import) | list of `{region_id, scheme, code, name}` | Proposed here |
 
 #### The Globe's authored fields
@@ -865,14 +1001,130 @@ entry: layer, `tier_max`, track stops, `on_land`.
 
 #### Editorial content
 
-| Kind (mock-up source) | Required | Notes |
-|---|---|---|
-| Feature article (`articles-data.js`) | `kicker`, `title`, `hero` (picture id), `dek`, `body` of blocks: `scale`, `p`, `h`, `fig`, `afig`, `quote`, `plate`, `sketch`, `map`, `season`, `chart` | Keyed by its place id; facts, route and sources come from the place entry. Length and review: ADR-009 |
-| Story (`stories.html`, `stories-index.html`) | title, dek, date, cover with credit, chapters with text and links, sources; a collection has title, one line, credit | No data file in the mock-up |
-| Science chapter (`science.html`) | group, `id`, title, text, figure with caption, links, source line | No data file in the mock-up |
-| Glossary term (`mockup.js`) | `id`, `t` (term), `d` (definition), `s` (see also) | BA-00 §7 is canonical |
+Science, stories, feature articles and the glossary. Each file is a Proposed
+shape from the mock-up and its recipe; a `?` marks an optional field. No
+editorial file has the entry's fields unless named here.
 
-Proposed (RFC-013): every article and chapter block has a stable `id`.
+What they share:
+
+- **Sources.** In the file, in the entry's shape `{id, label, url, kind}`,
+  unless said otherwise. The mock-up holds `[label, url]` pairs or keys to a
+  shared list, with no `kind`.
+- **Reviewed.** `reviewed` is a boolean. A piece is a draft unless it carries
+  exactly `true`, which is set only after a reviewer who did not write it has
+  resolved every mark, so a mark left out claims no review (as the mock-up
+  renders it). Whether a release build fails on a draft is open.
+- **Links.** By id, never by page address: an entry as `(kind, id)`, a
+  science article, a glossary term or a data view by its id. The build makes
+  the address, and fails on a name that does not resolve. The other direction
+  is derived, so nothing is written twice (D63).
+
+#### Science section
+
+| Field | Type | What it holds |
+|---|---|---|
+| `id`, `name`, `line` | string | Its address, its name, one line |
+| `opener` | string[] | Its 101, two paragraphs that assume nothing |
+| `tool` | `light`, `pressure`, `sound` or null | Its instrument |
+| `articles` | string[] | Ids of its science articles, in reading order |
+| `sources?`, `checked?`, `reviewed?` | as an article | Of the 101. No mock-up record and no recipe has them (open) |
+
+#### Science article
+
+`state` is `full`, `short` or `planned`; V1 ships only `full` (Proposed,
+RFC-004). A full one is 600 to 900 words in five to seven parts.
+
+| Field | Type | What it holds |
+|---|---|---|
+| `id`, `section`, `title`, `state` | string | `section` is a science section that lists this id |
+| `line` | string | One sentence saying what the thing is |
+| `short` | string[] of 3 | "The short version" |
+| `hero?` | `[path, alt, caption]` | The opening picture; absent only while it is not made |
+| `figs?` | object, key to `{src?, alt, marks, keys, caption}` | The explainers, at most two: `marks` is `[x, y]` in percent, `keys` is `[bold words, rest]` in the same order |
+| `parts` | list | Each `{h, ps?, list?, fig?, quote?, quoteAfter?, head?, cases?, note?}`: heading; paragraphs; list items; a key of `figs` or the name of a diagram drawn by code; `[words, who]`; the paragraph the quotation follows; a table's column names, its rows and the line under it (the three together) |
+| `live?` | `{h, rows, links, note}` | "See it now", only where Bathys measures the subject. `links` is `[data view id, text]`. A figure and its date come from a route, never from the file; which route is open |
+| `relations?` | the entry's list | `explains`, to the entries it shows (the mock-up's `atlas`) |
+| `terms` | string[] | Glossary ids |
+| `more` | string[] | Two to four science article ids |
+| `sources` | list | Every source of a claim, a figure or a picture |
+| `checked` | `{on, by}` | As an entry's (Proposed, RFC-004; the recipe writes the day alone) |
+| `reviewed` | boolean | As above |
+
+A `short` piece has `fig`, `cap`, `body` and `links` in place of the fields
+from `line` on, and a `planned` title has `section`, `title`, `state` and
+perhaps `line`. Neither form is carried into a release.
+
+#### Story
+
+One file per story, from the story recipe §3 and §4 and `stories/*.js`. 1,000
+to 1,600 words of paragraphs.
+
+| Field | Type | What it holds |
+|---|---|---|
+| `id`, `title`, `question`, `dek` | string | `question` is the one question |
+| `collection` | `Cousteau`, `Living under the sea`, `The deep`, `Data stories` | |
+| `published` | date | |
+| `hero?` | `[path, alt, caption and credit, url?]` | The opening picture |
+| `evidence` | object, key to `[claim, what was observed, source]` | The source is a label in words that names one of `sources` |
+| `chapters` | list of `{id, h, ps, note?, verdict?, exhibit?}` | In a paragraph, `[words](link)` links and `{ev:key}` places an evidence marker |
+| `chapters[].verdict` | `[word, scope]` | `word` is `Holds`, `Weakened`, `Open`, `Not found` or `Ruled out`; `scope` says where and how the test was made. The last chapter's scorecard copies each |
+| `chapters[].exhibit` | one of three | Two to four a story, at least two of published data, the scorecard not counted; no sample data |
+| `follow` | `{atlas, science, data}` | Each `[link, text]`: entries, science articles, data views |
+| `sources` | list | |
+| `reviewed` | boolean | As above |
+
+| Exhibit `type` | Fields |
+|---|---|
+| `bars` | `title`, `unit`, `max`, `rows` (`[label, value, interval or usual?]`), `mark?` (`[value, label]`), `caption`, `source` |
+| `line` | `title`, `unit`, `rows` (`[label, value or null]`; null is a gap), `min?`, `max?`, `mark?`, `alt?`, `caption`, `source` |
+| `table` | `title`, `head`, `rows`, `caption`. Neither the recipe nor a record gives it a `source` field: the caption says whose numbers they are |
+
+A chart or table of our own sums says "our arithmetic on" the source, with the
+data set, its version and the date read (D76). The stories index counts
+chapters and sources from the files. Each of the four collections has a title
+and one line; where they are authored is open.
+
+#### Feature article
+
+One file per article, keyed by the id of its place, from the feature-article
+recipe and `articles-data.js`. It has no source list of its own: its facts,
+route and sources are the place entry's. 1,800 to 2,400 words in five to seven
+sections (ADR-009).
+
+| Field | Type | What it holds |
+|---|---|---|
+| `id` | string | The place's id |
+| `kicker`, `title`, `dek` | string | Kind and region; the title; one sentence |
+| `hero?` | picture credit id | |
+| `body` | list of blocks | Below |
+| `relations` | the entry's list | `about`, to the place and to a species |
+| `reviewed` | boolean | As above. ADR-009 requires the review; no record or recipe has the field |
+
+| Block | Arguments |
+|---|---|
+| `p`, `h` | text |
+| `quote` | text, who with place and year; at most two |
+| `fig` | picture id, caption |
+| `afig` | picture id, caption, labels `[x, y, title, text, "l" or "r"]`, x and y in percent |
+| `sketch`, `chart`, `scale`, `plate`, `map`, `season` | none; the page places them |
+
+#### Glossary term
+
+One list for the site. BA-00 §7 is canonical for the words; the mock-up holds
+a subset in `mockup.js`.
+
+| Field | Type |
+|---|---|
+| `id` | string, `gl-` and a slug |
+| `t` | string, the term |
+| `d` | string, the definition |
+| `s?` | string, "see also" as names in words |
+
+No record carries a source or a reviewed state, and no recipe says who checks
+a definition (open).
+
+Proposed (RFC-013): every block of a feature article, a science article and a
+story's chapter has a stable `id`; only a story's chapters have one today.
 The file shapes of guided tours belong to RFC-008, after V1.
 
 #### Records about pictures and graphics
@@ -882,8 +1134,34 @@ The file shapes of guided tours belong to RFC-008, after V1.
 | Picture credit (`img/assets/credits.json`, `img/places/credits.json`), keyed by picture id | `file`, `title`, `author_or_credit`, `licence`, `licence_id` (normalised), `source_page_url`; `licence_url` where the licence asks attribution; `sha256` of the fetched file for a picture by others (D24) | `licence_url` otherwise, `non_commercial` and `no_derivatives` (each set by hand where the basis is a decision; else derived from `licence_id`), `image_url`, `caption`, `description`, `subject`, `focal` [x, y], `score`, `model_score`, `picked`, `why`, `reason`, `rejected` [page, score, reason] (ADR-007) |
 | Video, on an entry | `title`, `credit`, `licence`, `licence_id`, `source`, `embed`, `poster` | `non_commercial`, `no_derivatives` |
 | 3D model (after V1, D29; no file in the mock-up) | `id`, `file`, `title`, `author_or_credit`, `licence`, `licence_id`, `licence_basis`, `source_page_url` | `licence_url`, `non_commercial`, `no_derivatives` |
-| Graphics, served (`data/graphics.json`), keyed by graphic id | `file`, `aspect`, `style`, `date`, `tool` (the generic word for the tool, naming no product), `reference` (what it was checked against: file, url, licence) | `name`, `sci` (scientific name), `look`, `labels`, `note`, `length_m` (length) (ADR-008) |
+| Graphics, served (mock-up `data/graphics.json`; see "Graphics record"), keyed by graphic id | `file`, `aspect`, `style`, `date`, `tool`, `reference` | `name`, `sci`, `look`, `labels`, `note`, `length_m`, `modifications` (ADR-008) |
 | Graphics, not served (`docs/recipes/house-graphics-records.json`, beside the recipe), keyed by graphic id | `prompt` (the brief), `check` (the check note), `checked_by` (the checker), `model`, `job_id` (the job), `modifications`, `reference` | none |
+
+#### Graphics record
+
+Two records under one graphic id (D12, D49; house-graphics recipe). The served
+one is `graphics.json`; the other stays beside the recipe,
+`docs/recipes/house-graphics-records.json`, and no page reads it.
+
+| Served field | Required | Type |
+|---|---|---|
+| `file` | yes | string, the picture's path |
+| `aspect` | yes | number, width over height |
+| `style` | yes | a style of the recipe; in use: `flat silhouette`, `ink and wash`, `ink and wash diagram`, `blueprint`, `logbook`, `luminous cross-section`, `encyclopedia cutaway` |
+| `date` | yes | date |
+| `tool` | yes | string, the generic words `image model`, naming no product |
+| `reference` | yes | `{file, url, licence}`, what it was checked against: its source |
+| `name`, `sci`, `look`, `note` | no | string |
+| `labels` | no | `[x, y, title, text]` list, x and y in percent |
+| `length_m` | no | number |
+| `modifications` | no | string[]. The recipe puts it in the served record; no served record has it, and RFC-007 §6 does not list it |
+
+The record beside the recipe holds `prompt`, `check`, `checked_by`, `model`,
+`job_id` (strings), `modifications` (string[]) and, where there is one,
+`reference`. `checked_by` is the reviewed state of a drawing. The recipe calls
+a picture that has not passed its check a placeholder, and no field marks one.
+The marks and keys of a science article's explainer are in the article
+(`figs`), not in this record.
 
 `sha256` is what the fetch command checks a picture by others against (D24;
 §constraints/hermetic-build). The mock-up's records carry none, and most do
@@ -897,11 +1175,10 @@ and recorded so all can be removed in one pass. A non-commercial video, and a
 picture whose licence forbids derivatives, are shown like any other, and a
 crop for layout is display (D48); `no_derivatives` records the second beside
 `non_commercial`, so either can be found and removed (RFC-007 §3, which also
-says what is refused). The served record of a drawing holds the fields of its
-row above and no others. The brief, the check note, the checker, the model and
+says what is refused). The served record of a drawing holds the fields of "Graphics
+record" and no others. The brief, the check note, the checker, the model and
 the job are in the record beside the recipe and are never served (D12, D49);
-the Colophon makes one statement per section (D49). The mock-up's served file
-holds these fields. The mock-up's records do not yet have `licence_id`, and 18
+the Colophon makes one statement per section (D49). The mock-up's records do not yet have `licence_id`, and 18
 place pictures have no `licence_url`.
 
 The Credits, Colophon and Library pages read generated manifests
@@ -1063,6 +1340,9 @@ of the owner's decisions; the others are not in that register.
 | Question | Register |
 |---|---|
 | A heatwave, a float and an institute as places | O50 |
+| Whether a source list per file meets D11 for a science article, a feature article and a section's 101, and what a glossary definition needs | not listed |
+| Where science, story, feature-article and glossary files live, and how the import, the check and the web build skip them (§contracts/curated-files) | not listed |
+| Sources and review of a science section's 101, review of a glossary term, and whether a release build fails on a draft | not listed |
 | Which of the two sea imagery sets ships, after a side-by-side comparison (D55) | O95 |
 | Which body each of the two missions with the catch-all operator `intl` names, and the other operator keys with no entry | O98 |
 | Whether OISST's terms are read again, and by whom, before any map is shown publicly. BA-03 §1.3 records them as read on 2026-12-23 and showable; the spike set `show` to `yes` on the development database on that record | O99 |
@@ -1305,7 +1585,7 @@ used.
 | RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.6 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
 | RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.6 | ADR (pending) | Part 2, the data side | OQ-39 |
 | RFC-003 | Observation uncertainty: stored and shown | Draft v0.3 | ADR (pending) | Part 2, the data side | OQ-40 |
-| RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.6 | ADRs (pending) | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
+| RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.7 | ADRs (pending) | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
 | RFC-006 | MCP: explain, not export (deferred) | Draft v0.2 | ADRs (pending) | After V1 | OQ-16, OQ-17 |
 | RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.8 | ADRs (pending) | Part 1, the static site | none |
 | RFC-008 | Guided tours and narration | Draft v0.5 | ADRs (pending) | After V1 | none |
@@ -1316,8 +1596,8 @@ used.
 | RFC-013 | Translation at build time | Draft v0.4 | ADR (pending) | After V1 | none |
 | RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.5 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
 | RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.8 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
-| RFC-016 | Development and operations | Draft v0.6 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
-| RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.7 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
+| RFC-016 | Development and operations | Draft v0.7 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
+| RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.8 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.4 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 
 ### Questions closed by a part of the build or a test
@@ -1353,7 +1633,7 @@ those that wait on the platform. An ADR then records the result.
 | ADR-011 | V1 is everything the mock-up shows, built in one pass, and shows only sourced entries | Accepted |
 | ADR-012 | Fourteen languages, translated at build time by the owner's own service | Accepted |
 | ADR-013 | Pages are prerendered from authored files, the browser calls its own origin only, there are no accounts, and an event's share picture is the extension's | Accepted |
-| ADR-014 | Data lives in tables the `ocean` extension owns, and the platform's worker runs the jobs that fill them | Accepted |
+| ADR-014 | Data lives in tables the `ocean` extension owns, and nothing is scheduled until the platform's data jobs land | Accepted |
 | ADR-015 | Bathys builds on the platform's extension seams as the spike ran them | Accepted |
 
 ### External dependencies
@@ -1373,6 +1653,16 @@ RFC row here.
 
 ## Changelog
 
+- v0.14 · 2026-12-25 · §contracts/curated-files holds the shapes Part 1 builds
+  first, marked built, mock-up only or proposed: science section and science
+  article (D60 to D63), story (D68 to D76), feature article (D73), glossary
+  term, organization (D40), species (D53), the graphics record (D12, D49), and
+  the shared entry split so that a place fits it (spike step 2, step 6). What a
+  fact is for each (D11), the draft rule, and the place of each file.
+  "Science chapter" becomes "science article" and "science section" (D60), the
+  Lens vocabulary points to a science article, and §route-table names the one
+  run-time block of a science article (D63). The `map` shows RFC-004 v0.7 and
+  ADR-014 under its corrected title.
 - v0.13 · 2026-12-25 · ADR-013 and ADR-014 supersede ADR-003 (D79) and ADR-005
   (D77, D80), and ADR-015 closes RFC-017; `map` and the references follow. The
   toolchain is built: §stack holds its tools and versions (D81) and the pinned

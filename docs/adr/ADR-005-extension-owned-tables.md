@@ -1,6 +1,6 @@
 # ADR-005 — Data lives in tables the `ocean` extension owns, shaped to the platform's accepted design for non-text content
 
-> **Status** · Superseded by [ADR-014](ADR-014-extension-owned-tables-and-platform-run-jobs.md)  
+> **Status** · Superseded by [ADR-014](ADR-014-extension-owned-tables-nothing-scheduled.md)  
 > **Date** · 2026-12-24  
 > **Decider** · the owner  
 > **TA anchor** · TA §components/ocean-extension  

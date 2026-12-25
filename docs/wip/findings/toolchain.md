@@ -2,7 +2,8 @@
 
 Step 1 of [the plan after the pilot](../2026-12-25-after-the-pilot.md), as
 [RFC-016](../../rfc/RFC-016-development-and-operations.md) sections 2 and 3 specify it. Run on 2026-12-25 on a
-development laptop with Node 25.3.0. **No workflow has run on GitHub.**
+development laptop with Node 25.3.0. **No workflow had run on GitHub when this was written;** later on 2026-12-25 the Docs, Web, Ocean
+and Stack workflows passed on `73d79aa`.
 
 ## Targets
 
@@ -20,8 +21,9 @@ development laptop with Node 25.3.0. **No workflow has run on GitHub.**
 
 - `ocean-check` covers tests and the migration check only. No formatter, linter or type checker for Python is
   in `ocean/.venv` (`ruff`, `black`, `flake8`, `mypy` are all absent), and installing one needs the owner's word.
-- The content job in CI is allowed to fail while O98 is open. GitHub then reports the workflow as passed, so the
-  failure shows on the job only. Each gate is its own workflow, so the flag can go without masking another.
+- The content workflow (`content.yml`) is written, not committed, and held until O98 is settled (2026-12-25). As
+  written, its job is allowed to fail while O98 is open; GitHub then reports the workflow as passed, so the failure
+  would show on the job only. Each gate is its own workflow, so the flag can go without masking another.
 - No secret scan runs in CI, though RFC-016 section 3 asks for one on every pull request.
 - CI makes `ocean/.venv` with `pip` from the platform's public address at `PLATFORM_REF`. The commit is readable
   without credentials. It is on the platform's branch `batch-4/public` and not on its `main`. This install has

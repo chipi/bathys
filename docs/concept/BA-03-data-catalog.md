@@ -2,7 +2,10 @@
 
 ## BA-03 · Data / Content Catalog
 
-> v0.4 · Draft · December 2026
+> v0.5 · Draft · December 2026
+> What changed in v0.5 (2026-12-25): a private repository's name is left
+> out.
+>
 > What changed in v0.4 (scope v0.4, `docs/wip/2026-12-22-scope-v0.4.md`): the text corpus (old §5)
 > and the incident sources (old §4.2) are removed, and `SourceDocument` is no longer an object
 > type. Papers are cited sources only. Six ocean-specific structured sources are added, each with
@@ -948,7 +951,7 @@ Image handling is unchanged from v0.2; provenance is BA-06. Bathys shows an imag
 Algorithms run client-side as original TypeScript, validated against published profiles. They
 produce no platform objects. Ingest mode: build-time (bundled code). Cadence: static. Status: new.
 Redistribution: the implementation is original code, so the owner decides; the published models
-are cited, not copied. The abyss repo is a reference for analysis and test vectors, not a code
+are cited, not copied. The operator's private dive app is a reference for analysis and test vectors, not a code
 source.
 
 ### 8.1 Bühlmann ZHL-16C
@@ -1034,7 +1037,7 @@ context and decider. One line each, with where it lives:
 - Rights verification for every source marked "to verify" (a first pass ran 2026-12-23), and whether an Observation's evidence carries the licence: OQ-47, OQ-48.
 - Who may call the API (closed 2026-12-23: only Bathys's own pages) and dataset releases (removed): OQ-15, OQ-20, BA-04 §21.4.
 - Platform changes for non-text content types: OQ-49.
-- Whether the Lab waits for the abyss engine's validation (decided 2026-12-23: it waits): OQ-13.
+- Whether the Lab waits for the private dive app's engine validation (decided 2026-12-23: it waits): OQ-13.
 - Area-weighted region means and a Darwin Core mapping (decided 2026-12-23): OQ-36, OQ-38. Uncertainty fields: OQ-40.
 - Source reviews for expeditions, new species, Red List changes, protected-area changes and vessel positions: OQ-28 to OQ-32.
 - Structured records from the expedition, WoRMS, Red List and WDPA sources carry short searchable text only, with no platform text stages (owner decision D1, 2026-12-23).

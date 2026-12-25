@@ -385,7 +385,7 @@ the same commit.
 
 ## Links
 
-- [TA](../adr/BA_TA.md), [ADR-014](../adr/ADR-014-extension-owned-tables-and-platform-run-jobs.md)
+- [TA](../adr/BA_TA.md), [ADR-014](../adr/ADR-014-extension-owned-tables-nothing-scheduled.md)
 - [RFC-017](RFC-017-the-spike.md), [RFC-002](RFC-002-pages-api-conventions.md)
 - [Findings of spike step 7](../wip/findings/spike-step-7.md)
 - BA-04 §14.2, §18; OQ-07
