@@ -1,8 +1,8 @@
 # PRD-004 — Atlas
 
-> **Status** · Draft v0.3 · 2026-12-25  
+> **Status** · Draft v0.4 · 2026-12-25  
 > **Sources** · BA-02 §6, ADR-006, ADR-009, ADR-011, UXS-001, UXS-002, the owner's decisions D3, D5, D6, D11, D16,
-> D17, D19, D38 to D42, D48, the mock-up (`web/mockup/atlas.html`, the five catalogues, `migration.html`, `place.html`)  
+> D17, D19, D38 to D42, D48, D62, the mock-up (`web/mockup/atlas.html`, the five catalogues, `migration.html`, `place.html`)  
 > **Audiences** · curious-non-specialist, diver, student-researcher (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher)  
 > **Promises** · only-sourced-entries, evidence-on-every-claim, exploration-has-people (PA §promises/only-sourced-entries, PA §promises/evidence-on-every-claim, PA §promises/exploration-has-people)  
 > **Principles** · curated-not-bulk, rights-are-never-assumed, science-is-primary (PA §principles/curated-not-bulk, PA §principles/rights-are-never-assumed, PA §principles/science-is-primary)  
@@ -62,9 +62,17 @@ runs about two thousand words with diagrams, quotations and photographs, and end
 The first six of these are written alongside the first six stories and read side by side with them, before anyone
 decides whether the two stay separate forms.
 
-Species are cards for the animals that an article, a place or a story names, written and reviewed one by one. People
-appear by name inside entries and articles. With the Science Lens on, words that Science explains are marked, on a
-page and inside an open entry, and each mark leads to its chapter.
+Species are cards for the animals that an article, a place or a story names, written and reviewed one by one. The
+animals themselves, and groups of animals, live in the Atlas; how something works lives in Science. "Blue whale" is
+here, "How whales dive deep" is there. A reader who presses a group tile of the species catalogue, fish, sharks, whales
+or reptiles, meets a short illustrated introduction to the group above its cards: what the group is, what its members
+share, and where Science explains how they live. That introduction is a proposal of the V1 scope note, drawn from the
+baseline the owner accepted; the mock-up does not draw it.
+
+An entry leads to the science articles that explain it: a humpback's entry to why animals migrate, a reef's to coral
+bleaching and marine heatwaves. A science article in turn names, "In the Atlas", the entries that show its subject.
+People appear by name inside entries and articles. With the Science Lens on, words that Science explains are marked, on
+a page and inside an open entry, and each mark leads to its science article or its glossary term.
 
 ## Why now
 
@@ -117,6 +125,8 @@ entries it has.
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · The animals and groups of animals live in the Atlas, with a short illustrated introduction per
+  group tile (a proposal of the scope note); entries and science articles link to each other (D62).
 - v0.3 · 2026-12-25 · Six feature articles first, beside six stories (D38, D39); every operator an entry (D40); the
   address stays (D41); the checked date and no list of corrections (D42); videos and no-derivative pictures shown like
   any other (D48).

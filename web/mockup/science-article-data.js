@@ -79,7 +79,23 @@ window.SCIENCE_SOURCES = {
  "PIATT": ["Piatt et al. 2020, PLOS ONE: the murre die-off", "https://europepmc.org/articles/PMC6961838"],
  "BER": ["Berthou et al. 2024, Communications Earth and Environment: the shelf in June 2023", "https://nora.nerc.ac.uk/537630/1/s43247-024-01413-8.pdf"],
  "FRA": ["Frade et al. 2018, Nature Communications: bleaching at depth in 2016", "https://europepmc.org/articles/PMC6123414"],
- "NES": ["NOAA, June 2026: the fourth global coral bleaching event", "https://www.nesdis.noaa.gov/news/worlds-fourth-mass-coral-bleaching-event-likely-ended-2025"]
+ "NES": ["NOAA, June 2026: the fourth global coral bleaching event", "https://www.nesdis.noaa.gov/news/worlds-fourth-mass-coral-bleaching-event-likely-ended-2025"],
+ "MH17": ["Martini and Haddock 2017, Scientific Reports: how many animals can make light", "https://europepmc.org/articles/PMC5379559"],
+ "DD25": ["Duchatelet and Dupont 2025, Marine Life Science and Technology: a review of luminous species", "https://europepmc.org/articles/PMC12102453"],
+ "DAV16": ["Davis et al. 2016, PLOS ONE: how often fishes evolved light", "https://europepmc.org/articles/PMC4898709"],
+ "HAD01": ["Haddock et al. 2001, PNAS: a jellyfish that needs its light chemical from food", "https://doi.org/10.1073/pnas.201329798"],
+ "OE": ["NOAA Ocean Exploration: what is bioluminescence", "https://oceanexplorer.noaa.gov/facts/bioluminescence.html"],
+ "BG20": ["Bracken-Grissom et al. 2020, Scientific Reports: light organs of deep-sea shrimp", "https://europepmc.org/articles/PMC7066151"],
+ "MIL21": ["Miller et al. 2021, Scientific Reports: milky seas from space", "https://europepmc.org/articles/PMC8322353"],
+ "MIL22": ["Miller et al. 2022, PNAS: a boat in a milky sea", "https://europepmc.org/articles/PMC9303900"],
+ "BAK19": ["Baker et al. 2019, eLife: the bacteria in anglerfish lures", "https://europepmc.org/articles/PMC6773444"],
+ "MAL21": ["Mallefet et al. 2021, Frontiers in Marine Science: glowing sharks", "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.633582/full"],
+ "DEL24": ["DeLeo et al. 2024, Proceedings of the Royal Society B: light in soft corals", "https://europepmc.org/articles/PMC11040251"],
+ "LIN17": ["Lindström et al. 2017, Scientific Reports: plankton that flash at grazers", "https://europepmc.org/articles/PMC5638803"],
+ "SIPH": ["Haddock et al. 2005, Science: a siphonophore with glowing lures", "https://doi.org/10.1126/science.1110441"],
+ "BLW": ["The Bioluminescence Web Page, University of California: red light in dragonfishes", "https://biolum.eemb.ucsb.edu/organism/dragon.html"],
+ "DOU16": ["Douglas et al. 2016, Scientific Reports: a dragonfish that sees red", "https://europepmc.org/articles/PMC5171636"],
+ "ATL22": ["Luminescence, 2022: a fall in the light of the tropical Atlantic", "https://doi.org/10.1002/bio.4188"]
 };
 window.SCIENCE_FULL = {
  "heatwaves": {
@@ -244,14 +260,108 @@ window.SCIENCE_FULL = {
    "argo"
   ],
   "sources": ["H16", "H18", "HOL", "AR6", "SROCC", "O18", "XU", "O21", "AM", "NCEI", "NOS", "HU18", "FRA", "NES", "W16", "REN", "PIATT", "UW24", "FRE", "FENG", "O17", "BER", "GAR22", "SUN", "ARGO"]
+ },
+ "bioluminescence": {
+  "id": "bioluminescence",
+  "section": "light",
+  "title": "Bioluminescence",
+  "state": "full",
+  "reviewed": false,
+  "checked": "25 December 2026",
+  "line": "Light that living things make themselves, by a chemical reaction.",
+  "short": [
+   "Many sea creatures can make their own light, using chemicals in their bodies.",
+   "Most of this light is blue or green.",
+   "Animals use it to hide, to startle hunters, to catch food and to find one another, though for many of them nobody yet knows what it is for."
+  ],
+  "hero": ["img/science/bioluminescence-open.jpg", "A cut through the night ocean: sparkling plankton at a breaking wave, small fish with lit bellies, a comb jelly, a long siphonophore, a red shrimp spewing a glowing cloud at a fish and, deepest, an anglerfish with its lit lure", "Animals that make their own light, gathered into one view. In the sea they live hundreds of metres apart in depth and are not this size beside each other, and the darkness between them is far wider."],
+  "figs": {"defences": {"src": "img/science/bioluminescence-defences.jpg", "alt": "Two scenes in dark water: a red shrimp squirts a glowing blue cloud at a fish; a small grazer among flashing blue points with a larger fish turning toward it", "marks": [[27, 66], [12, 46], [64, 72], [86, 44]], "keys": [["A glowing cloud.", "The shrimp squirts light into the water."], ["The shrimp slips away", "while the hunter faces the cloud."], ["Plankton flash", "when a grazer disturbs them."], ["A larger hunter", "may now see the grazer. This is a proposed use, shown in experiments for some species only."]], "caption": "Two ways light may protect its maker."}},
+  "parts": [
+   {
+    "h": "Light made by living things",
+    "ps": [
+     "Bioluminescence is light that a living thing gives out through a chemical reaction. It is cold light, made without a flame or a hot wire. It is also not the same as fluorescence, where something takes in light and gives it back in another colour. A luminous animal can shine in complete darkness.",
+     "In the sea it is common. Off central California, scientists sorted more than 350,000 sightings of animals in open water, from the surface to 3,900 metres. About 76 percent of the animals seen belong to kinds that can, or very probably can, make light. The share stayed much the same at all depths. The count covers animals larger than about a centimetre, not those living on the seabed."
+    ]
+   },
+   {
+    "h": "How the light is made",
+    "ps": [
+     "A small molecule reacts with oxygen, helped by a protein, and the product of the reaction gives off its spare energy as light. Different groups of creatures use different molecules and proteins. Fishes alone have gained the ability at least 27 separate times in their history.",
+     "Some animals get help with the ingredients. One jellyfish, Aequorea victoria, cannot make its own light molecule and must eat it. Other creatures borrow the whole light: they house glowing bacteria in special organs. In a catalogue of 1,718 luminous species, about four in five make their own light and about one in five rely on bacteria.",
+     "Most of the light is blue or blue-green, the colours that travel farthest through seawater. A few dragonfishes also shine deep red. They can see it, while most deep-sea animals cannot, so it works like a private torch."
+    ],
+    "fig": "lure"
+   },
+   {
+    "h": "What it does",
+    "ps": [
+     "Some uses are for defence. Seen from below, a fish is a dark shape against the faint light from above. Small lights on its belly, matched to that glow, can blur the shape. A deep-sea shrimp spews a glowing liquid from near its mouth. Single-celled plankton flash when disturbed, and the flashes can reduce how many of them small grazers eat. One proposed reason is a burglar alarm: the light shows the grazer to its own hunters.",
+     "Other uses are for getting food or a mate. A deep-sea siphonophore, a long chain-like relative of jellyfish, twitches glowing lures that draw fish. Many female anglerfishes carry a lure full of glowing bacteria. In some animals, flashes are a courtship signal. One animal can use light in more than one way: certain dragonfishes wear blue lights underneath, for hiding, and red lights near the eyes, for finding prey."
+    ],
+    "fig": "below"
+   },
+   {
+    "h": "Five glimpses of living light",
+    "head": ["Case", "Where and when", "What was found", "How it is known"],
+    "cases": [
+     ["A milky sea", "South of Java, mid 2019", "A steady glow over more than 100,000 square kilometres", "Satellite, and the crew of a yacht that sailed through it"],
+     ["A count of animals", "Off California, 1999 to 2016", "About 76 percent of animals seen can probably make light", "Video from underwater robots"],
+     ["Anglerfish lures", "Gulf of Mexico and North Atlantic, reported 2019", "Five of six groups of anglerfishes studied share one kind of bacterium", "Genetic study of the lures"],
+     ["Glowing sharks", "Off New Zealand, January 2020", "Three species glow; one grows to 180 centimetres", "Sharks caught on a survey"],
+     ["Soft corals", "About 540 million years ago", "Their ancestor probably already made light", "Inferred from the family tree of living species"]
+    ],
+    "note": "These are five different kinds of finding: an area, a share, a shared partner, a body length and an estimated age. They cannot be ranked against one another.",
+    "fig": "defences"
+   },
+   {
+    "h": "Is it changing",
+    "ps": [
+     "Nobody knows for the ocean as a whole. One study of research cruises in the tropical and subtropical Atlantic estimated that the light the water could give fell about tenfold between 1970 and 2016. The amount of drifting animals fell too. The authors linked the decline to fewer luminous animals and to rising temperatures. It is one study of one ocean region, and the sources read for this science article hold no comparable record for the world."
+    ]
+   },
+   {
+    "h": "How we know, and what we cannot see",
+    "ps": [
+     "Much of the knowledge comes from cameras on remotely operated vehicles, which film animals where they live. Nets often damage delicate bodies, and bright lamps can drive animals away or hide their faint glow. The California count was made by day, and it judged each animal by what was already known about its kind, not by watching it shine.",
+     "Very large glows can be seen from orbit. In 2019 a satellite sensor built to see faint light at night picked up a milky sea south of Java. The crew of a small yacht had crossed it without knowing what it was, and later confirmed it. Such seas are thought to be the work of bacteria, glowing together once there are enough of them."
+    ],
+    "quoteAfter": 0,
+    "quote": ["Much about bioluminescence remains a mystery.", "NOAA Ocean Exploration"]
+   },
+   {
+    "h": "What is still argued",
+    "list": [
+     "How the ability first arose: perhaps as a chemical defence against damage inside cells, perhaps as a protein that changed its job.",
+     "What the light is for in many animals. Often the answer is read from body shape and habits, not tested.",
+     "Why it is so common in open sea water and so rare in fresh water.",
+     "Which animals make their light molecule themselves and which get it from food."
+    ]
+   }
+  ],
+  "atlas": [],
+  "terms": ["gl-bioluminescence", "gl-mesopelagic-zone", "gl-rov"],
+  "more": ["living-in-the-dark", "nightly-migration", "why-deep-animals-are-red", "colours-at-depth"],
+  "sources": ["MH17", "DD25", "DAV16", "HAD01", "DOU16", "BLW", "OE", "BG20", "LIN17", "SIPH", "BAK19", "MIL21", "MIL22", "MAL21", "DEL24", "ATL22"]
  }
 };
 
-window.SCIENCE_TERMS = { "gl-marine-heatwave": "Marine heatwave", "gl-baseline": "Baseline", "gl-climatology": "Climatology", "gl-anomaly": "Anomaly", "gl-bleaching-alert": "Bleaching alert", "gl-dhw": "Degree heating weeks", "gl-oisst": "OISST" };
+window.SCIENCE_TERMS = { "gl-marine-heatwave": "Marine heatwave", "gl-baseline": "Baseline", "gl-climatology": "Climatology", "gl-anomaly": "Anomaly", "gl-bleaching-alert": "Bleaching alert", "gl-dhw": "Degree heating weeks", "gl-oisst": "OISST", "gl-bioluminescence": "Bioluminescence", "gl-mesopelagic-zone": "Twilight zone", "gl-rov": "Remotely operated vehicle" };
 // Give the list its full entries, so sections and neighbours see them.
 for (const [id, a] of Object.entries(window.SCIENCE_FULL)) Object.assign(window.SCIENCE.articles[id], a);
 
 // A schematic year at one place: the usual temperature, the threshold, the daily line, and what counts as a heatwave.
+// A schematic of hiding against the light from above, seen from below. Shapes only, no data.
+function belowFigure() {
+  const fish = (cx) => `M${cx - 90} 95 Q${cx - 30} 55 ${cx + 45} 88 L${cx + 90} 62 L${cx + 90} 128 L${cx + 45} 102 Q${cx - 30} 135 ${cx - 90} 95 Z`;
+  const lamps = Array.from({ length: 27 }, (_, k) => `<circle cx="${350 + (k % 9) * 14}" cy="${83 + Math.floor(k / 9) * 12}" r="4.5" fill="#2b6f9e"/>`).join("");
+  return `<figure class="sa-fig"><svg viewBox="0 0 520 190" role="img" aria-label="Two fish seen from below against dim blue water. The unlit fish is a sharp dark shape. The fish with small blue lights on its belly blends partly into the water.">
+      <rect x="10" y="10" width="245" height="145" fill="#1d5278"/><rect x="265" y="10" width="245" height="145" fill="#1d5278"/>
+      <path d="${fish(132)}" fill="#03080f"/><path d="${fish(387)}" fill="#153d5c"/>${lamps}
+      <text x="132" y="177" text-anchor="middle" class="yf-l">no lights: a clear shadow</text><text x="387" y="177" text-anchor="middle" class="yf-l">lights on: the shadow fades</text></svg>
+    <figcaption class="stamp">Looking up at a fish from underneath. A schematic of the idea, not of a real species and not a measurement. Real light organs hide the outline only partly, and only while their brightness and colour match the light from above.</figcaption></figure>`;
+}
+
 // Drawn from a formula, not from a measurement, and says so.
 function yearFigure() {
   const W = 760, H = 330, L = 46, R = 14, T = 16, B = 34, n = 365, x = (d) => L + (W - L - R) * d / (n - 1), y = (t) => T + (H - T - B) * (1 - (t - 13) / 13);
@@ -274,14 +384,19 @@ function yearFigure() {
 
 window.renderScienceArticle = function (id, a, s, { esc, aUrl }) {
   const S = window.SCIENCE, SRC = window.SCIENCE_SOURCES, G = window.SCIENCE_GLOSSARY || [];
-  const FIG = { year: yearFigure, start: () => `<figure class="sa-fig sa-explainer"><div class="sa-ex-wrap"><img src="img/science/heatwaves-start.jpg" alt="Two blocks of sea side by side. Left, an ordinary day: cloud, wind and waves, and a deep layer of mixed water. Right, the start of a heatwave: clear sky, sun, a flat sea, and a thin layer of warm water on top of the cool water" loading="lazy">
+  const FIG = { year: yearFigure, below: belowFigure, start: () => `<figure class="sa-fig sa-explainer"><div class="sa-ex-wrap"><img src="img/science/heatwaves-start.jpg" alt="Two blocks of sea side by side. Left, an ordinary day: cloud, wind and waves, and a deep layer of mixed water. Right, the start of a heatwave: clear sky, sun, a flat sea, and a thin layer of warm water on top of the cool water" loading="lazy">
         <span class="sa-mk" style="left:27%;top:21%">1</span><span class="sa-mk" style="left:21%;top:66%">2</span><span class="sa-mk" style="left:60%;top:20%">3</span><span class="sa-mk" style="left:64%;top:48%">4</span></div>
       <ol class="sa-keys"><li><b>A windy day.</b> Cloud, wind and waves.</li><li><b>A deep top layer.</b> Wind stirs the sun's heat down through it, so it warms only a little.</li><li><b>Under high pressure.</b> Clear sky, strong sun, hardly any wind.</li><li><b>A thin warm layer.</b> More sun arrives, less heat escapes, and it stays near the top.</li></ol>
       <figcaption class="stamp">One way a marine heatwave starts. The colours stand for temperature: red is warm. In the sea the layers have no sharp edges. Bathys illustration; not to scale.</figcaption></figure>` };
+  // An explainer described in the article's own `figs`: a picture, numbered marks set by the page, their key, a caption.
+  // While its picture is not made, the caption and the key still show, with a note that the picture is to come.
+  const explainer = (key) => { const f = (a.figs || {})[key]; if (!f) return `<p class="sc-stub stamp">A picture goes here: ${esc(key)} <span class="sample">to draw</span></p>`;
+    return `<figure class="sa-fig sa-explainer">${f.src ? `<div class="sa-ex-wrap"><img src="${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy">${(f.marks || []).map(([x, y], k) => `<span class="sa-mk" style="left:${x}%;top:${y}%">${k + 1}</span>`).join("")}</div>` : `<p class="sc-stub stamp">${esc(f.alt)} <span class="sample">to draw</span></p>`}
+      ${(f.keys || []).length ? `<ol class="sa-keys">${f.keys.map(([b, t]) => `<li><b>${esc(b)}</b> ${esc(t)}</li>`).join("")}</ol>` : ""}<figcaption class="stamp">${esc(f.caption)} Bathys illustration; not to scale.</figcaption></figure>`; };
   const part = (p) => `<section class="sa-part"><h2>${esc(p.h)}</h2>${(p.ps || []).map((x, k) => `<p>${esc(x)}</p>` + (p.quote && k === (p.quoteAfter ?? -1) ? `<blockquote class="sa-quote"><p>${esc(p.quote[0])}</p><footer class="stamp">${esc(p.quote[1])}</footer></blockquote>` : "")).join("")}
       ${p.list ? `<ul>${p.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-      ${p.cases ? `<div class="table-scroll"><table class="data sa-cases"><thead><tr><th>Heatwave</th><th>Where and when</th><th>How warm, how long</th><th>Category</th></tr></thead><tbody>${p.cases.map((c) => `<tr>${c.map((x, k) => `<t${k ? "d" : "h scope=\"row\""}>${esc(x)}</t${k ? "d" : "h"}>`).join("")}</tr>`).join("")}</tbody></table></div><p class="stamp">${esc(p.note)}</p>` : ""}
-      ${p.quote && p.quoteAfter === undefined ? `<blockquote class="sa-quote"><p>${esc(p.quote[0])}</p><footer class="stamp">${esc(p.quote[1])}</footer></blockquote>` : ""}${p.fig ? (FIG[p.fig] ? FIG[p.fig]() : `<p class="sc-stub stamp">A picture goes here: ${esc(p.fig)} <span class="sample">to draw</span></p>`) : ""}</section>`;
+      ${p.cases ? `<div class="table-scroll"><table class="data sa-cases"><thead><tr>${(p.head || ["Heatwave", "Where and when", "How warm, how long", "Category"]).map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${p.cases.map((c) => `<tr>${c.map((x, k) => `<t${k ? "d" : "h scope=\"row\""}>${esc(x)}</t${k ? "d" : "h"}>`).join("")}</tr>`).join("")}</tbody></table></div><p class="stamp">${esc(p.note)}</p>` : ""}
+      ${p.quote && p.quoteAfter === undefined ? `<blockquote class="sa-quote"><p>${esc(p.quote[0])}</p><footer class="stamp">${esc(p.quote[1])}</footer></blockquote>` : ""}${p.fig ? (FIG[p.fig] ? FIG[p.fig]() : explainer(p.fig)) : ""}</section>`;
   const term = (g) => { const t = (window.SCIENCE_TERMS || {})[g]; return `<a href="science.html#${g}">${esc(t || g.replace("gl-", "").replace(/-/g, " "))}</a>`; };
   return `<article class="sa sa-full"><header class="ai-head"><p class="sci-kick mono">Science article · ${esc(s.name)}</p><h1>${esc(a.title)}</h1><p class="sa-line">${esc(a.line)}</p></header>
     ${a.hero ? `<figure class="sa-hero"><img src="${esc(a.hero[0])}" alt="${esc(a.hero[1])}"><figcaption class="stamp">${esc(a.hero[2])} Bathys illustration.</figcaption></figure>` : `<p class="sc-stub stamp">The opening picture is not made yet <span class="sample">to draw</span></p>`}

@@ -2,7 +2,10 @@
 
 ## BA-02 · Project Concept
 
-> v0.7 · Draft · December 2026
+> v0.8 · Draft · December 2026
+> What changed in v0.8 (2026-12-25): Science is an encyclopedia (D60 to
+> D63). See the Changelog.
+>
 > What changed in v0.7 (2026-12-25): the owner's answers D26 to D57
 > are written in. See the Changelog.
 >
@@ -107,7 +110,7 @@ platform:
   six structured ocean sources (section 6).
 
 Papers and reports appear only as cited sources: in the Library, in
-method blocks, in Science chapters and in Appendix A. Bathys does not
+method blocks, in science articles and in Appendix A. Bathys does not
 ingest them as content. It has no news, no text corpus and no
 podcasts.
 
@@ -133,7 +136,7 @@ the `ocean` extension's routes, on the site's own origin (owner,
 | **Pulse** | `/pulse` | The ocean today and this year: anomalies, heatwaves, bleaching alerts, storms, each with its evidence, plus a "this month in the ocean" strip. |
 | **Stories** | `/stories` | Narratives built on data and curated content: expedition arcs, timelines, essays, data stories. |
 | **Atlas** | `/atlas/{kind}/{id}` | One address per object: places, species, research assets (ships, submersibles, robots, floats, habitats), missions (expeditions, cruises, programmes), organizations, people, events. A card and panel, and a feature article where there is a story to tell. |
-| **Science** | `/science` | The chapters and glossary of the mock-up, an opener for each of six words, and two instruments, light and pressure at depth. The six pillars come after V1. |
+| **Science** | `/science` | An encyclopedia of how the ocean works: science sections, each opened by its 101, holding science articles; a glossary and instruments. The six pillars come after V1. |
 | **Lab** (after V1) | `/lab` | Interactive instruments, returning with the decompression simulator. No item in V1's bar (D44). |
 | **Sources and credits** | `/data` | Where this comes from: each source, its licence, its credit line and a link to the provider's own download. Credits and Library. No data downloads and no public data API (owner, 2026-12-23). |
 
@@ -162,7 +165,7 @@ specification in BA-05.
 **The Science Lens** is in V1 (D5): a toggle on every surface that leads
 from what is shown into the science behind it. With it on, terms on the
 page and in an open entry panel are marked, and a note beside the page
-shows one at a time: a glossary entry, with a link to its Science chapter
+shows one at a time: a glossary entry, with a link to its science article
 where there is one. Its state travels in the address. Science does not
 live only on `/science`: it permeates everything.
 
@@ -351,7 +354,7 @@ event through time on a scrubber, with a narrated banner for the
 current phase. A phase is a named stretch of the arc, such as
 Descent, Bottom, Ascent for a deep dive, or Setup, Occupation, Return
 for a habitat mission. Phase markers show every event of the arc; each
-marker jumps the arc to that moment and can link to the Science chapter
+marker jumps the arc to that moment and can link to the science article
 that explains it. The arc opens on a briefing card (what you are about
 to follow), and the user can skip to the outcome. Each event in an
 arc has a stable id, a stated time precision (second, minute, hour or
@@ -361,7 +364,7 @@ reconstructed or only known to the day, the arc says so.
 
 **Essays.** Long-form illustrated pieces, read in sequence as one
 spiral narrative. Each essay links out to the objects it mentions and
-to the Science chapters behind its claims.
+to the science articles behind its claims.
 
 **Site stories.** A short narrated piece attached to one place in the
 Atlas, such as a reef, a wreck or a vent field. It opens from the
@@ -850,7 +853,7 @@ Lagoon · USAT Liberty · The Yongala · Poor Knights · Monterey Bay.
 ### Search
 
 Search covers every Atlas entry (species, places, research assets,
-missions, organizations, dive sites), the stories, the Science chapters,
+missions, organizations, dive sites), the stories, the science articles,
 the glossary and the data sources (operator, 2026-12-22; TA
 §components/search-index). Results group by object kind.
 It is a catalogue search, opened from a command palette as in Orrery;
@@ -865,16 +868,27 @@ full text: every word of every article and entry on the site is searchable
 
 ## 7. Science
 
-The knowledge engine of Bathys. The Science Lens leads from every other
-surface into Science content. V1 holds the chapters and glossary as the
-mock-up has them (D5). Each of seven words, Light, Pressure, Temperature, Currents, Chemistry, Life and Sound,
-has an opener like "Light, 101" before V1,
-six of them still to be researched, written and reviewed (D45, D58). The openers on light and pressure
-hold the two instruments (section 8, D44). Every page of the site has at
-least one Lens note before V1 (D43). The hero illustration and the six pillars
-below come after V1. The pillars carry live charts from the platform: the climate
-pillar charts the real temperature series, coral bleaching events and sea
-level, not only diagrams.
+The knowledge engine of Bathys, and an encyclopedia of how the ocean works for
+anyone from 7 to 77 (D60). It is cohesive, navigable and full of pictures. It is
+made of **science sections**, each opened by its **101**, the first lesson, and
+each holding **science articles**; they have nothing to do with stories. V1 holds
+ten science sections and 30 to 50 science articles, from physics down to life in
+the sea (D61). Science explains how something works; a particular thing that
+exists, and every animal or group of animals, is in the Atlas (D62). A science
+article whose subject Bathys measures leads to where it can be seen today, and
+each data view leads back to the science article that explains it; charts from
+collected data and the platform's analysis come in along the way (D63).
+
+The reader meets three levels: the landing, with the ocean in section, the ten
+sections and the glossary; a science section, with its 101, its instrument and
+its science articles; and a science article, in one shape. The instruments on
+light and pressure (section 8, D44) and an echo timer stand in their sections'
+101s. The Science Lens leads here from every other surface, and every page has
+at least one note before V1 (D43).
+
+The hero illustration and the six pillars below come after V1. The pillars carry
+live charts from the platform: the climate pillar charts the real temperature
+series, coral bleaching events and sea level, not only diagrams.
 
 Opens with the ocean cross-section hero illustration — the most
 complex graphic in the project. Full water column, all zones,
@@ -902,7 +916,7 @@ other claim, and links to the Atlas objects it concerns.
 ## 8. Lab
 
 After V1. The Lab has no item in V1's bar; its two instruments, light and
-pressure at depth, sit inside Science's parts on light and pressure, and the
+pressure at depth, sit inside the science sections on light and pressure, and the
 Lab returns as a surface with the simulator (D44).
 
 The most technically unique surface in Bathys. The decompression
@@ -986,7 +1000,7 @@ transition. The effect is a descent, not a page change.
 **Time scrubber** — one control, shared by the Globe and data stories
 (section 3).
 
-**Search** — one search across objects, stories and Science chapters (section 6).
+**Search** — one search across objects, stories and science articles (section 6).
 
 **Guided tour** — the narrated tour mechanism of section 5, available
 from any surface. After V1 (D18).
@@ -1101,6 +1115,9 @@ assistants comes later and explains with citations (BA-04 section 16).
 
 ## Changelog
 
+- v0.8 · 2026-12-25 · Science (section 7 and its row in section 2) is an encyclopedia of science sections and science
+  articles, with its line against the Atlas and its links with the data (D60 to D63); "chapter" replaced where Science
+  is meant.
 - v0.7 · 2026-12-25 · The owner's answers written in: full-text search (D27); curated wrecks, reefs and vents, surface currents and chlorophyll, the whole record and the Globe's six views (D29 to D32); event pages (D33), the six-source strip (D34), data states and the error estimate (D35, D36), two heatwave baselines (D37); the stories (D38, D39); corrected entries (D42); a Lens note on every page (D43); the Lab after V1 with its instruments in Science (D44); six openers (D45); no strong turquoise (D46); Library, Credits, licences and the Colophon (D47 to D49); search words never sent (D50); protected areas' terms (D51); the card's second link (D57).
 - v0.6 · 2026-12-25 · The owner's answers written in: the three parts and English first (D20, D1); the Lab (D4); the Science Lens as drawn (D5); no people or event catalogue (D6); static search (D7); layers from routes, daily maps as picture tiles, protected areas as tiles (D8, D14, D15); no error report (D9); one source (D11); the highlight card and the Atlas panel (D17); no guided tours (D18); absent until sourced (D19); a page per entry and `/story` (D3); Home and `/globe` (D2).
 - v0.5 · 2026-12-24 · Owner decisions of 2026-12-23 and 2026-12-24 and the mock-up written in: V1 is everything in the mock-up built in one pass (amends D2); no accounts; the seven Atlas kinds, with research assets, missions and organizations in place of vessels, habitats, fleets, expeditions and institutions; one card-and-panel pattern with feature articles as the exception; an entry is shown only when every fact has a source; species as curated cards only; platform search from the start; places of interest on the Globe; guided tours and drafted text; the Colophon.

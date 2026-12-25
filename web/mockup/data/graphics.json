@@ -592,5 +592,38 @@
    "url": "",
    "licence": ""
   }
+ },
+ "science-bioluminescence-open": {
+  "file": "img/science/bioluminescence-open.jpg",
+  "aspect": "21:9",
+  "style": "luminous cross-section",
+  "tool": "image model",
+  "date": "2026-12-25",
+  "labels": [],
+  "note": "Animals that make light, gathered into one view. Not to scale; in the sea they live at different depths.",
+  "reference": {
+   "file": "the science article's source pack",
+   "url": "",
+   "licence": ""
+  }
+ },
+ "science-bioluminescence-defences": {
+  "file": "img/science/bioluminescence-defences.jpg",
+  "aspect": "16:9",
+  "style": "encyclopedia cutaway",
+  "tool": "image model",
+  "date": "2026-12-25",
+  "labels": [
+   "A glowing cloud",
+   "The shrimp slips away",
+   "Plankton flash",
+   "A larger hunter"
+  ],
+  "note": "Two ways light may protect its maker. Not to scale.",
+  "reference": {
+   "file": "the science article's source pack",
+   "url": "",
+   "licence": ""
+  }
  }
 }

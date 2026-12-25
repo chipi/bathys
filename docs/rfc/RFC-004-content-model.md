@@ -1,6 +1,6 @@
 # RFC-004 — The content model: kinds, relations, file schemas, the import, and how a kind is added
 
-> **Status** · Draft v0.3  
+> **Status** · Draft v0.4  
 > **TA anchor** · TA §components/ocean-extension · TA §components/web-app · TA §contracts/curated-files · TA §contracts/curated-import · TA §contracts/data-dictionary · TA §contracts/atlas-id · TA §constraints/every-fact-has-a-source  
 > **Related** · [ADR-003](../adr/ADR-003-prerendered-pages-own-origin-no-accounts.md), [ADR-004](../adr/ADR-004-curated-content-as-files.md), [ADR-005](../adr/ADR-005-extension-owned-tables.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-011](../adr/ADR-011-v1-scope.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-010](RFC-010-map-places-of-interest.md), RFC-014 (sources), RFC-017 (the spike), [the catalogue runbook](../recipes/catalogue-entry.md)  
 > **Closes into** · ADR (pending): kinds, relations and file schemas; ADR (pending): the import of keys  
@@ -97,6 +97,10 @@ optional. The sub-kinds of TA §contracts/curated-files are those of bodies.
 This RFC proposes that a partnership is a `net` and that the list gains one
 value for a person, `individual`. Neither is decided (question 5).
 
+Science sections and science articles are not Atlas kinds either; §9 has their
+files. The animals themselves, and groups of animals, are Atlas entries; how
+something works is a science article (D62).
+
 Stories and feature articles are not Atlas kinds. V1's goal is all eighteen
 stories (D38). Six stories and six feature articles are written first, in two
 forms, and reviewed side by side before the other twelve stories (D38, D39).
@@ -189,7 +193,7 @@ twice.
 | `visited` | mission to place | date | not in the data; route 8 of TA needs it | Yes |
 | `lives_at` | species to place | | the place a species card reads | Yes |
 | `about` | feature article to place or species | | the article keyed by its place id; `species.articles` | No |
-| `explained_by` | any entry to a Science chapter | | `place.science` | No |
+| `explains` | science article to any entry | | `place.science`; a science article's `atlas` | No |
 | `see_also` | any entry to any entry or page | link text | `place.related` | No |
 
 A mission's places are this relation, `visited`, and not a `places[]` field
@@ -285,6 +289,74 @@ What does need code: a panel behaviour that no tab or tile expresses (ADR-006
 names this cost); a new query and its route (RFC-002); a key that
 `ocean_curated_record` has no column for.
 
+### 9. Science sections and science articles
+
+Science is an encyclopedia of science sections, each opened by its 101, holding
+science articles (D60, D61). Each is an authored JSON file in the web
+repository with its own schema, checked at build time like an entry and never
+imported: no query reads them. The file name equals the id.
+
+The fields are those the mock-up's data has (`science-data.js`,
+`science-article-data.js`). TA §contracts/curated-files does not yet list
+them; the findings of this revision propose the two shapes.
+
+**A science section**
+
+| Field | What it holds |
+|---|---|
+| `id`, `name`, `line` | Its address, its name and one line |
+| `opener` | The paragraphs of its 101 |
+| `tool` | Its instrument: `light`, `pressure`, `sound`, or none |
+| `articles` | The ids of its science articles, in reading order |
+
+**A science article**
+
+| Field | What it holds |
+|---|---|
+| `id`, `section`, `title` | Its address, its science section and its title |
+| `state` | `full`, `short` or `planned`; V1 ships only `full` |
+| `line` | One sentence saying what the thing is |
+| `short` | "The short version": three sentences |
+| `hero` | The opening picture: file, text alternative, caption |
+| `parts` | Each a heading `h` with any of `ps` (paragraphs), `fig` (a figure), `quote` (words and who said them) and `quoteAfter` (the paragraph it follows), `cases` (rows of a table) and `note`, `list` |
+| `live` | "See it now": heading, rows (label, value, its date, source and baseline), links to data views, a note. Absent where Bathys does not measure the subject |
+| `atlas` | The entries that show it |
+| `terms` | Glossary ids (BA-00 §7) |
+| `more` | Ids of science articles to go on to |
+| `sources` | The sources of its prose, figures and pictures |
+| `checked` | The date of the last check |
+| `reviewed` | Whether an independent reviewer has passed it |
+
+A short piece has `fig`, `cap`, `body` and `links` instead of the fields from
+`line` on, and goes when it is written in full.
+
+This RFC proposes that the build's files differ from the mock-up's in five
+ways:
+
+- `sources` takes the shape every entry has, `{id, label, url, kind}`, in the
+  file, where the mock-up keys a shared list;
+- `checked` is `{on, by}`, as for an entry;
+- `reviewed` is stated in every file, where the mock-up prints "reviewed" when
+  the field is absent;
+- `atlas` and a link to a data view name `(kind, id)` or a view's id, and the
+  build makes the address; a data view is a named entry of a small vocabulary
+  file (a Pulse block, a Globe layer, an event list);
+- a figure is data: an explainer is a picture record with its marks' positions
+  and keys, a diagram or instrument names a component. The mock-up holds both
+  as code.
+
+**Relations (D62, D63).** A science article states the entries it explains
+(`explains`, §4), and each entry's page derives the way back, so neither side
+is written twice. It states the glossary terms and science articles it leads
+to, which the check resolves. It states the data views where its subject is
+seen; each data view derives from those statements the science article that
+explains it, for the plain link beside its figure and the Lens note.
+
+The cross-file check also fails when a section lists a science article with no
+file or a science article names a section that does not list it, and when a
+term, science article, entry or view it names does not exist. A science
+article with a source missing fails as an entry does (D11).
+
 ## Alternatives considered
 
 **The schema language**
@@ -360,6 +432,9 @@ names this cost); a new query and its route (RFC-002); a key that
 4. Whether geometry needs a spatial database extension (RFC-010).
 5. Which sub-kind a partnership and a person carry as organizations (§1; no
    register number).
+6. Whether the cases table of a science article has fixed columns for each
+   subject or names its own: the mock-up's column headings are those of
+   heatwaves.
 
 ## Closing evidence
 
@@ -404,6 +479,9 @@ source for every fact.
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · The science section and the science article as kinds of
+  authored file, their fields, and their relations to Atlas entries, glossary
+  terms and data views (D60 to D63); `explains` replaces `explained_by`.
 - v0.3 · 2026-12-25 · Every operator is an organization entry, with what that
   does to the kind and its schema (D40); our address stays forever and the
   platform's id is a second key (D41); the file carries `checked`, the page

@@ -55,6 +55,7 @@ these notes hold the evidence behind them. The decision record is
 | [2026-12-25-science-openers-review.md](2026-12-25-science-openers-review.md) | The scientific review of the seven openers and the forty glossary entries, sentence by sentence | Science openers and glossary |
 | [2026-12-25-science-article-marine-heatwaves.md](2026-12-25-science-article-marine-heatwaves.md) | Source pack for the first full science article: the definition and categories, causes, effects, six cases, the trend, what is argued, what not to say | Science article "Marine heatwaves" |
 | [2026-12-25-science-article-marine-heatwaves-review.md](2026-12-25-science-article-marine-heatwaves-review.md) | The scientific review of that science article, its pictures and its diagram | Science article "Marine heatwaves" |
+| [2026-12-25-science-article-bioluminescence.md](2026-12-25-science-article-bioluminescence.md) | Source pack for the science article "Bioluminescence": the chemistry, colours, functions, five cases, one trend study, what not to say, picture briefs | Science article "Bioluminescence" |
 
 Repo analyses were made by subagents reading code and docs; none of the
 repos was built or run. Their reports are kept as written, so they

@@ -624,5 +624,21 @@
    "scaled to 1600 px wide",
    "saved as JPEG"
   ]
+ },
+ "science-bioluminescence-open": {
+  "model": "nano_banana_3",
+  "job_id": "85a8881c-ce63-4534-8729-9a5f5b94cb19",
+  "prompt": "The opening brief in the article's source pack, with the palette line changed to navy, indigo and cool blue-green light with only the shrimp in deep red, and one added sentence: all the light the animals make is blue to blue-green; nothing lights the water like a torch beam.",
+  "check": "By eye against the brief: wave with blue points, lanternfish with belly spots (faint), comb jelly, siphonophore, red shrimp with a blue cloud before a fish, anglerfish with one lure; all light blue to blue-green; no seabed, no text. The siphonophore and comb jelly are far too large beside the fish, and all depths share one frame: the caption says so. Not checked by a scientific reviewer yet.",
+  "checked_by": "the coordinating session",
+  "modifications": "PNG to JPEG"
+ },
+ "science-bioluminescence-defences": {
+  "model": "nano_banana_3",
+  "job_id": "31124f74-80dd-4616-9b1e-309ea0bcaa7c",
+  "prompt": "The first explainer brief in the article's source pack, with the two panels asked for as rectangles of the same size with a gap.",
+  "check": "By eye against the brief: left, a red shrimp and a blue cloud between it and a fish; right, a small grazer among blue points and a larger fish turned toward it; no text. The grazer is drawn more like a krill than a copepod; the key calls it a grazer. Not checked by a scientific reviewer yet.",
+  "checked_by": "the coordinating session",
+  "modifications": "PNG to JPEG"
  }
 }

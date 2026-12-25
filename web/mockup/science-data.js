@@ -177,7 +177,8 @@ window.SCIENCE = {
   "bioluminescence": {
    "section": "light",
    "title": "Bioluminescence",
-   "state": "planned"
+   "state": "planned",
+   "line": "Light that living things make themselves, by a chemical reaction."
   },
   "why-deep-animals-are-red": {
    "section": "light",

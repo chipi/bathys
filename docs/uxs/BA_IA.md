@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.10 · 2026-12-25  
+> **Status** · v0.11 · 2026-12-25  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -147,21 +147,20 @@ page for one event and one on four research ships.
 
 ### science
 
-An ocean cross-section with four depth zones, a row of pillars (Light,
-Pressure, Temperature, Currents, Chemistry, Life), a 101 section,
-chapters (the seafloor, ocean heat, watching the ocean, life) and a
-glossary with a letter index. The six pillars of BA-02 come after V1
-(D5). Each of seven words, Light, Pressure, Temperature, Currents, Chemistry, Life and Sound,
-has an opener like "Light, 101" before V1; six are still to be
-researched, written and reviewed (D45, D58). The openers on
-light and pressure each hold an instrument on a slider (D44). A dive profile
-and the simulator are not on Science.
+An encyclopedia of how the ocean works, for readers from 7 to 77 (D60), on three levels. The landing: the ocean
+cross-section with its four depth zones, ten science section cards and the glossary with its letter index. A science
+section: a rail of the ten, its 101 (the first lesson, with an instrument on light, pressure and sound), the rows of
+its science articles and the sections before and after. A science article: one page in one shape, with its pictures,
+"See it now", the Atlas entries, the words used, the way on and its sources (UXS-007). V1 holds ten science sections
+and 30 to 50 science articles (D61). It explains how things work, life included; the animals themselves and groups of
+animals are in the Atlas (D62). Science articles and the data views link both ways (D63). The six pillars of BA-02
+come after V1 (D5). A dive profile and the simulator are not on Science.
 
 ### lab
 
 After V1. The Lab returns as a surface of its own with the decompression
 simulator and dive planning (D4, D44). In V1 its two instruments, light at
-depth and pressure at depth, sit in Science (§surfaces/science), and the bar
+depth and pressure at depth, sit in the 101s of Light and Pressure (§surfaces/science), and the bar
 and the phone's sheet have no Lab item. It is not a dive-planning tool.
 
 ### data
@@ -219,12 +218,18 @@ How surfaces connect.
 - A press on the Globe opens a card, and the card's button opens the
   entry's panel over the Globe, or the event's page (D17).
 - The Science Lens marks, on the page being read, what Science explains.
-  A mark's number opens its note, and the note leads to the chapter or
+  A mark's number opens its note, and the note leads to the science article or
   the glossary term; the marked thing keeps its own action.
+- Science runs landing, science section, science article, with the rail of sections on each section and the
+  neighbours at the foot of a section and of an article. A science article links to the Atlas entries that show its
+  subject, to glossary terms and to other science articles.
+- Science and the data link both ways (D63): a science article whose subject Bathys measures links to where the
+  reader sees it now, and each data view links to the science article that explains it, through the Lens and a plain
+  link beside the figure. The mock-up draws the first direction only.
 - Search is one dialog over everything, opened from the bar, with
   Command or Control K, or with `/`. Results are grouped by kind: places,
   journeys, species, research assets, missions and events, organizations,
-  Science, data sources, glossary and pages. It searches a static index of
+  Science (science sections and science articles), data sources, glossary and pages. It searches a static index of
   the site's own content (D7), full text: every word of every article and
   entry is searchable (D27). Search by the platform comes after V1.
 - A claim with a marker opens the evidence drawer: claim, observation,
@@ -255,7 +260,9 @@ design flavours and is not part of the product.
 | An Atlas entry | `/atlas/{kind}/{id}` | `vessels.html?id=alvin` | D3. Each entry is a page of its own, prerendered, shown as the panel; on its catalogue it opens as the panel, and reached directly it shows the same content. There is no separate full page for a place |
 | An event | `/atlas/event/{id}` | `event.html` | D3, D6, D33. All events share one page filled in the browser, with a share picture per event; the platform's means for that picture is not verified |
 | A feature article | `/atlas/{kind}/{id}/story` | `migration.html?id=sardine-run` | D3 |
-| Science | `/science`, with `#` for a chapter or term | `science.html#vents` | Locked; fragments as built |
+| Science | `/science`, with `#` for a zone or term | `science.html#gl-thermocline` | `/science` locked; fragments as built |
+| A science section | `/science/{section}` | `science-section.html?id=temperature` | Proposed (the V1 scope note) |
+| A science article | `/science/{section}/{article}` | `science-article.html?id=heatwaves` | Proposed (the V1 scope note) |
 | Lab | `/lab` | `lab.html` | After V1 (D44) |
 | Sources and credits | `/data` | `sources.html` | Locked |
 | Credits, Colophon, Library | `/credits`, `/colophon`, `/library` | `credits.html`, `colophon.html`, `library.html` | Proposed (RFC-007) |
@@ -278,7 +285,11 @@ State carried in a query on those addresses:
 | `baseline=1991-2020` | The reader's heatwave baseline; absent means 1982-2011 (D59; the name is TA's proposal) | Pulse, an event's page, the Globe |
 
 The mock-up's `?id=` stands for the path segment `{id}`: the product
-address of `vessels.html?id=alvin` is `/atlas/asset/alvin`.
+address of `vessels.html?id=alvin` is `/atlas/asset/alvin`, and of
+`science-article.html?id=heatwaves` it is `/science/temperature/heatwaves`.
+
+An address into the former single Science page, `/science#{id}` for a science section or science article, goes to
+that page (the mock-up does this in `science.js`; RFC-015). The zone and glossary fragments stay on the landing.
 
 The panel opened over the Globe (D17) has no address of its own yet:
 open, and not in the register. No tour state is in any address in V1
@@ -296,7 +307,7 @@ The persistent regions of the shell, and where each sits.
 | Footer | End of the page | One line on Bathys, the licences, Sources and credits, Credits, Colophon, Library. No report link (D9). Not on the Globe |
 | Search dialog | Over the page | §navigation |
 | Language menu | Under the language button | After V1 (D26). The fourteen languages, each in its own name |
-| Lens note | Bottom right, 360px, from 900px up; across the screen above the phone bar below | Only while the Lens is on: the count of notes, the term, two sentences from the glossary, one link to the chapter or term, Previous and Next, a close button (UXS-003) |
+| Lens note | Bottom right, 360px, from 900px up; across the screen above the phone bar below | Only while the Lens is on: the count of notes, the term, two sentences from the glossary, one link to the science article or term, Previous and Next, a close button (UXS-003) |
 | Evidence drawer | From the right, 420px wide, from 900px up; from the bottom below | Claim, observation, source |
 | Entry panel | Right edge, 520px; the whole screen below 600px | Atlas catalogues (UXS-002), and over the Globe behind a scrim (D17) |
 | Globe card | Bottom left of the globe, 360px; across the screen below 700px | A picture, kind, name, one line, one button into the entry's panel or the event's page, and, where the layer is live in V1, a "Show all" link that turns it on (D17, D57; UXS-004) |
@@ -345,8 +356,9 @@ How a visitor arrives.
 | A shared Globe address | The Globe, with the highlight's card where one was open | The entry's panel, a layer, the descent |
 | A shared Atlas address | The entry's own page, shown as the panel | Linked entries, its feature article |
 | A shared picture address | The entry with the picture open | The rest of the gallery, the entry |
-| An address with `lens=on` | That page with the Lens on | A note, its chapter |
-| A search result | An entry, article, Science chapter, source or term | The same |
+| An address with `lens=on` | That page with the Lens on | A note, its science article |
+| A search result | An entry, article, science article, source or term | The same |
+| A shared science article address | The science article | See it now, an Atlas entry, another science article |
 | A Pulse event | The event's page | The evidence drawer, the place, the Globe |
 | The Sources and credits page | `/data` | A source and its provider |
 
@@ -362,7 +374,7 @@ every row.
 | pulse | atlas (events, places), globe | the bar, home, science, globe | PRD-002 | UXS-005 |
 | stories | atlas (places, species) | the bar, home | PRD-003 | UXS-006 |
 | atlas | globe, pulse, atlas (linked entries, articles) | every surface, and search | PRD-004 | UXS-001, UXS-002, UXS-010 |
-| science | atlas, globe, pulse | the bar (More on a phone), home, the Lens on any page | PRD-005 | UXS-007 |
+| science | atlas, globe, pulse | the bar (More on a phone), home, data views, atlas entries, the Lens on any page | PRD-005 | UXS-007 |
 | lab (after V1) | none | none in V1; its instruments are inside science | PRD-006 | UXS-008 |
 | data | providers | the bar (More on a phone), the footer, home | PRD-007 | UXS-009 |
 
@@ -491,6 +503,9 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.11 · 2026-12-25 · Science as an encyclopedia: science sections, each with a 101, holding science articles (D60,
+  D61), its line with the Atlas (D62), the links both ways with the data (D63); proposed addresses for a science
+  section and a science article, and the redirect from the old single page.
 - v0.10 · 2026-12-25 · The Lab leaves V1's bar and sheet, its two instruments are in Science (D44); an opener for each
   of six words (D45); a Lens note on every page (D43); the state mark on data blocks (D35); the Globe's curated places,
   surface layers, record, six views and card (D29 to D32, D57); Pulse's strip and baseline switch (D34, D37); stories

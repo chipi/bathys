@@ -335,6 +335,12 @@ package is ready to share externally.
 
 ---
 
+### 1
+
+**101**
+The first lesson of a science section, such as "Light, 101": two
+paragraphs that assume nothing (D45, D60).
+
 ### A
 
 **Abyssal plain**
@@ -529,9 +535,8 @@ any moment. Calculated from tissue saturation state. Shown
 real-time in the Bathys decompression simulator.
 
 **Chapter (Science)**
-A subject section of the Science page in the mock-up, made of short
-articles: the seafloor, ocean heat, watching the ocean, life. How the
-six pillars of BA-02 §7 map onto chapters is open.
+Not used. What the Science page once called a chapter is now a science
+section holding science articles (D60). See: science article.
 
 **Chemosynthesis**
 Biological production of organic compounds using chemical energy
@@ -736,6 +741,11 @@ source. The evidence drawer shows it (BA-04 §13.5, BA-06).
 The interface element that opens a claim to its evidence:
 observation references with dataset, version, date and area, or a
 cited source for curated content. See BA-05 §8.
+
+**Explainer**
+A generated diagram inside a science article that shows how something
+works, with numbered marks and a key set by the page and no text in the
+picture (D65, D66).
 
 **Explorer (seafloor and water explorer)**
 The main 3D view of Bathys: the camera passes below the sea surface and flies over the seafloor. Temperature and currents at depth, shown as a slice, a cross-section or a volume, are the water column and come after V1 (D30). Built in CesiumJS (ADR-001). Part 3 of the build (D20; BA-04 §19A).
@@ -969,7 +979,7 @@ sixteen.
 
 **Lens note**
 The panel the Science Lens shows beside the page: one marked term at a
-time, with two sentences from the glossary, a link to its Science chapter
+time, with two sentences from the glossary, a link to its science article
 or glossary entry, and previous and next (D5; IA §shell-regions).
 
 **Library**
@@ -1113,6 +1123,10 @@ art. Its ingestion code is the starting point of the `ocean` extension.
 **OISST**
 NOAA's Optimum Interpolation Sea Surface Temperature: daily,
 global, 0.25° resolution, since September 1981.
+
+**Opening picture**
+The first picture of a science article: a luminous cross-section that shows
+the idea, with a caption saying what it simplifies (D65, D66).
 
 **Organization**
 An Atlas kind: an agency, institute, university, foundation,
@@ -1306,6 +1320,12 @@ Contributed to protection of 6.6 million km² of ocean. Key
 figure in Galápagos-Cocos Swimway and Revillagigedo National
 Park protections. Atlas (people).
 
+**Science article**
+One page of Science about how one thing works, in one shape, inside one
+science section (D60; UXS-007). A particular animal, place or ship is an
+Atlas entry, not a science article (D62). Never "article" alone, which
+also means a feature article.
+
 **Science Lens**
 A toggle on every surface that leads from what is shown into the science
 behind it (D5). As drawn: with it on, terms on the page and in an open
@@ -1315,10 +1335,16 @@ travels in the address as `lens=on` and is not stored (TA
 (D43).
 
 **Science (surface)**
-The Bathys surface of ocean science. V1 holds the chapters and glossary
-the mock-up has, an opener for each of seven words (D45, D58) and the
-instruments on light and pressure (D44); the six pillars with live charts
-come after V1 (D5; BA-02 §7). See also: Science Lens.
+The Bathys encyclopedia of how the ocean works, for readers from 7 to 77
+(D60): a landing, science sections each opened by its 101, and their
+science articles, ten sections and 30 to 50 science articles in V1 (D61).
+It explains how things work, life included; the animals themselves are in
+the Atlas (D62). The six pillars with live charts come after V1 (D5; BA-02
+§7). See also: Science Lens.
+
+**Science section**
+One of the parts of Science, such as Light or Currents: its 101 and its
+science articles (D60).
 
 **Scientific review**
 The check of a feature article or a mission story by a reviewer who did
@@ -1337,6 +1363,10 @@ JAMSTEC's primary manned deep-sea submersible. Depth rating
 **Shirshov Institute of Oceanology**
 Russia's primary ocean research institution, Moscow. Home of
 the Mir submersible program.
+
+**Short version, the**
+The three sentences near the top of a science article that a child can
+follow and that are still true (D60).
 
 **Site story**
 A story form: a short narrated piece attached to one place in the
@@ -1541,6 +1571,8 @@ See Bühlmann ZHL-16C.
 
 ## Changelog
 
+- v0.9 · 2026-12-25 · Glossary: 101, explainer, opening picture, science article, science section and the short version
+  added; chapter (Science) points to science article; Science (surface) and Lens note corrected (D60 to D62, D65, D66).
 - v0.8 · 2026-12-25 · Glossary: nineteen entries corrected after the scientific review of the Science openers and the glossary (`docs/research/2026-12-25-science-openers-review.md`, section 4): abyssal plain, abyssal zone, baseline, bathymetry, bioluminescence, bleaching alert, chemosynthesis, eDNA, hadal zone, HOV, hydrothermal vent, mesopelagic zone, MPA, OISST, phytoplankton, SOFAR channel, thermocline, thermohaline circulation, xenophyophore.
 - v0.7 · 2026-12-25 · The owner's answers written in: the spike's code is the first commit of the app (D23); a real photograph at 3 stays (D28); the water column after V1 (D30); baseline, climatology and marine heatwave (D37); the Lens note on every page (D43); the Lab after V1 (D44); Science's openers (D45); Library, Credits and Colophon (D47, D49); the card's second link (D57).
 - v0.6 · 2026-12-25 · The owner's answers written in: Home at `/` and the Globe at `/globe` (D2), a page per entry and `/story` (D3), the Lab (D4), the Science Lens as drawn (D5), no people or event catalogue (D6), one source (D11), daily maps and protected areas (D14, D15), the highlight card (D17), no guided tours (D18), the three parts (D20), English first (D1), absent until sourced (D19). Glossary adds: "Here today", hermetic build, highlight card, Lens note, parts of the build, waiting list of routes.
