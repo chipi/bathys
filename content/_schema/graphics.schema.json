@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bathys:graphics",
+  "title": "Records of the house graphics",
+  "type": "object",
+  "propertyNames": { "$ref": "bathys:common#/$defs/slug" },
+  "additionalProperties": {
+    "type": "object",
+    "required": ["file", "aspect", "style", "date", "tool", "reference"],
+    "additionalProperties": false,
+    "properties": {
+      "file": { "$ref": "bathys:common#/$defs/text" },
+      "aspect": { "type": "number", "exclusiveMinimum": 0 },
+      "style": { "$ref": "bathys:common#/$defs/text" },
+      "date": { "$ref": "bathys:common#/$defs/date" },
+      "tool": { "$ref": "bathys:common#/$defs/text" },
+      "reference": {
+        "type": "object",
+        "required": ["file"],
+        "additionalProperties": false,
+        "properties": {
+          "file": { "$ref": "bathys:common#/$defs/text" },
+          "url": { "type": "string" },
+          "licence": { "type": "string" }
+        }
+      },
+      "name": { "$ref": "bathys:common#/$defs/text" },
+      "sci": { "$ref": "bathys:common#/$defs/text" },
+      "look": { "$ref": "bathys:common#/$defs/text" },
+      "note": { "$ref": "bathys:common#/$defs/text" },
+      "labels": {
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "array",
+              "prefixItems": [
+                { "type": "number" },
+                { "type": "number" },
+                { "$ref": "bathys:common#/$defs/text" },
+                { "$ref": "bathys:common#/$defs/text" }
+              ],
+              "items": false,
+              "minItems": 4
+            },
+            {
+              "type": "array",
+              "prefixItems": [{"$ref": "bathys:common#/$defs/text"}, {"$ref": "bathys:common#/$defs/text"}],
+              "items": false,
+              "minItems": 2
+            }
+          ]
+        }
+      },
+      "length_m": { "type": "number" },
+      "modifications": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"} }
+    }
+  }
+}

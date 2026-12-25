@@ -2,11 +2,20 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "bathys:mission",
   "title": "Mission",
-  "allOf": [{ "$ref": "bathys:entry" }],
+  "allOf": [
+    { "$ref": "bathys:entry" },
+    {
+      "if": { "required": ["end_year"], "properties": {"end_year": {"type": "null"}} },
+      "then": { "properties": {"status": {"enum": ["running"]}} }
+    }
+  ],
+  "required": ["type", "status", "years"],
   "properties": {
+    "type": { "$ref": "bathys:common#/$defs/text" },
+    "years": { "type": "string" },
     "kind": { "enum": ["exp", "cruise", "prog"] },
     "status": { "enum": ["historic", "complete", "running"] },
-    "pic": { "$ref": "bathys:entry#/$defs/slug" },
+    "pic": { "$ref": "bathys:common#/$defs/slug" },
     "no_operator": { "type": "string", "minLength": 10 },
     "story": {
       "type": "object",
@@ -16,7 +25,11 @@
           "type": "object",
           "required": ["path", "alt", "credit"],
           "additionalProperties": false,
-          "properties": { "path": { "type": "string" }, "alt": { "type": "string" }, "credit": { "type": "string" } }
+          "properties": {
+            "path": { "type": "string" },
+            "alt": { "type": "string" },
+            "credit": { "type": "string" }
+          }
         },
         "beats": {
           "type": "array",
@@ -24,18 +37,28 @@
             "type": "object",
             "required": ["when", "title", "text"],
             "additionalProperties": false,
-            "properties": { "when": { "type": "string" }, "title": { "type": "string" }, "text": { "type": "string" } }
+            "properties": {
+              "when": { "type": "string" },
+              "title": { "type": "string" },
+              "text": { "type": "string" }
+            }
           }
         },
         "note": { "type": "string" }
       }
-    }
+    },
+    "start_year": { "$ref": "bathys:common#/$defs/year" },
+    "end_year": { "anyOf": [{"type": "null"}, {"$ref": "bathys:common#/$defs/year"}] }
   },
   "oneOf": [
     {
       "properties": {
         "relations": {
-          "contains": { "type": "object", "properties": { "relation": { "const": "run_by" } }, "required": ["relation"] }
+          "contains": {
+            "type": "object",
+            "properties": { "relation": {"const": "run_by"} },
+            "required": ["relation"]
+          }
         }
       },
       "required": ["relations"],
@@ -45,7 +68,11 @@
       "properties": {
         "relations": {
           "not": {
-            "contains": { "type": "object", "properties": { "relation": { "const": "run_by" } }, "required": ["relation"] }
+            "contains": {
+              "type": "object",
+              "properties": { "relation": {"const": "run_by"} },
+              "required": ["relation"]
+            }
           }
         }
       },

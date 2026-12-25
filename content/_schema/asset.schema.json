@@ -2,19 +2,27 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "bathys:asset",
   "title": "Research asset",
-  "allOf": [{ "$ref": "bathys:entry" }],
-  "required": ["depth"],
+  "allOf": [
+    { "$ref": "bathys:entry" },
+    {
+      "if": { "required": ["end_year"], "properties": {"end_year": {"type": "null"}} },
+      "then": { "properties": {"status": {"enum": ["active", "commissioning"]}} }
+    }
+  ],
+  "required": ["type", "status", "years", "depth"],
   "properties": {
+    "type": { "$ref": "bathys:common#/$defs/text" },
+    "years": { "type": "string" },
     "kind": { "enum": ["ship", "hov", "rov", "auv", "habitat", "tow"] },
     "status": { "enum": ["active", "retired", "historic", "commissioning"] },
-    "about": { "type": "array", "items": { "type": "string" } },
+    "about": { "type": "array", "items": {"type": "string"} },
     "depth": { "type": ["number", "null"] },
     "depthNote": { "type": "string" },
     "dived": { "type": "boolean" },
     "service": { "type": "string" },
     "serviceLabel": { "type": "string" },
     "track": { "type": "boolean" },
-    "gallery": { "type": "array", "items": { "type": "string" } },
+    "gallery": { "type": "array", "items": {"type": "string"} },
     "videos": {
       "type": "array",
       "items": {
@@ -37,8 +45,14 @@
     },
     "external_id": { "type": "string" },
     "relations": {
-      "contains": { "type": "object", "properties": { "relation": { "const": "operated_by" } }, "required": ["relation"] }
-    }
+      "contains": {
+        "type": "object",
+        "properties": { "relation": {"const": "operated_by"} },
+        "required": ["relation"]
+      }
+    },
+    "start_year": { "$ref": "bathys:common#/$defs/year" },
+    "end_year": { "anyOf": [{"type": "null"}, {"$ref": "bathys:common#/$defs/year"}] }
   },
   "unevaluatedProperties": false
 }

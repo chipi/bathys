@@ -1,0 +1,52 @@
+{
+	"id": "test-cruise",
+	"name": "Test Cruise",
+	"kind": "cruise",
+	"curio": "A curious sentence.",
+	"lede": "A short description.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "20 m",
+			"sources": ["s1"]
+		}
+	],
+	"card": ["depth"],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/",
+			"kind": "report"
+		}
+	],
+	"relations": [
+		{
+			"relation": "run_by",
+			"to_kind": "organization",
+			"to_id": "test-institute"
+		},
+		{
+			"relation": "used",
+			"to_kind": "asset",
+			"to_id": "test-sub"
+		},
+		{
+			"relation": "visited",
+			"to_kind": "place",
+			"to_id": "test-reef"
+		}
+	],
+	"type": "Cruise",
+	"status": "complete",
+	"years": "1991",
+	"start_year": {
+		"year": 1991,
+		"sources": ["s1"]
+	},
+	"end_year": {
+		"year": 1991,
+		"sources": ["s1"]
+	}
+}

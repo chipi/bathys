@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bathys:species",
+  "title": "Species",
+  "allOf": [{"$ref": "bathys:entry"}],
+  "required": ["type"],
+  "properties": {
+    "kind": { "enum": ["fish", "shark", "whale", "reptile"] },
+    "type": { "$ref": "bathys:common#/$defs/text" },
+    "scientific_name": {
+      "type": "object",
+      "required": ["value", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "value": { "$ref": "bathys:common#/$defs/text" },
+        "sources": { "$ref": "bathys:common#/$defs/sourceIds" }
+      }
+    },
+    "about": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"} },
+    "gallery": { "type": "array", "items": {"$ref": "bathys:common#/$defs/slug"} },
+    "external_id": { "$ref": "bathys:common#/$defs/text" }
+  },
+  "unevaluatedProperties": false
+}

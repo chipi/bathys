@@ -1,0 +1,189 @@
+"""scripts/content_check.py: run with `python -m pytest scripts/tests`."""
+
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[2]
+CONTENT = REPO / "content"
+FIXTURES = REPO / "web" / "tests" / "fixtures"
+EXAMPLES = json.loads((FIXTURES / "examples.json").read_text("utf-8"))
+
+
+def run(root: Path, *extra: str) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "scripts" / "content_check.py"),
+            "--content",
+            str(root),
+            *extra,
+        ],
+        capture_output=True,
+        text=True,
+    )
+
+
+@pytest.fixture
+def content(tmp_path: Path) -> Path:
+    root = tmp_path / "content"
+    shutil.copytree(CONTENT / "_schema", root / "_schema")
+    shutil.copytree(FIXTURES / "content", root, dirs_exist_ok=True)
+    review = tmp_path / "docs" / "research" / "test-review.md"
+    review.parent.mkdir(parents=True)
+    review.write_text("A review.\n")
+    return root
+
+
+def edit(root: Path, name: str, change) -> None:
+    path = root / name
+    document = json.loads(path.read_text("utf-8"))
+    change(document)
+    path.write_text(json.dumps(document))
+
+
+def test_the_fixtures_pass_the_release_check(content: Path) -> None:
+    done = run(content)
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert "faults: 0 " in done.stdout
+
+
+def test_the_curated_files_still_pass() -> None:
+    assert len(list(CONTENT.glob("mission/*.json"))) >= 11
+    assert len(list(CONTENT.glob("asset/*.json"))) >= 32
+    done = run(CONTENT, "--no-source-check")
+    assert done.returncode == 0, done.stdout + done.stderr
+
+
+@pytest.mark.parametrize("field", ["type", "status", "years"])
+def test_a_mission_without_type_status_or_years_fails(content: Path, field: str) -> None:
+    edit(content, "mission/test-cruise.json", lambda d: d.pop(field))
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1
+    assert f"'{field}' is a required property" in done.stdout
+
+
+@pytest.mark.parametrize("folder", ["entry", "common", "written", "glossary", "asett"])
+def test_a_folder_that_is_no_listed_kind_fails(content: Path, folder: str) -> None:
+    shutil.copytree(content / "asset", content / folder)
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1
+    assert f"content/{folder}: folder has no schema" in done.stdout
+
+
+@pytest.mark.parametrize("case", EXAMPLES, ids=[c["schema"] for c in EXAMPLES])
+def test_each_schema_accepts_its_example_and_rejects_a_broken_one(case: dict) -> None:
+    sys.path.insert(0, str(REPO / "scripts"))
+    try:
+        import content_check
+    finally:
+        sys.path.pop(0)
+    validator = content_check.validators(CONTENT / "_schema")[case["schema"]]
+    assert list(content_check.schema_faults(validator, case["example"])) == []
+    assert list(content_check.schema_faults(validator, case["broken"]))
+
+
+def test_an_end_year_of_none_needs_a_status_that_is_running(content: Path) -> None:
+    edit(content, "mission/test-cruise.json", lambda d: d.update(end_year=None))
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1
+    assert "status" in done.stdout
+
+
+RELEASE_FAULTS = [
+    ("place/test-reef.json", lambda d: d.pop("where"), "does not say where"),
+    ("place/test-reef.json", lambda d: d.pop("position"), "no position or geometry"),
+    ("mission/test-cruise.json", lambda d: d.pop("start_year"), "no start_year"),
+    ("asset/test-sub.json", lambda d: d.pop("end_year"), "no end_year"),
+    ("species/test-fish.json", lambda d: d.pop("scientific_name"), "no scientific_name"),
+    (
+        "asset/test-sub.json",
+        lambda d: d["start_year"].update(sources=[]),
+        "start_year has no source",
+    ),
+    ("story/test-story.json", lambda d: d.update(reviewed=False), "no review is recorded"),
+    ("story/test-story.json", lambda d: d["evidence"].clear() or d.update(sources=[]), "no source"),
+    ("science-section/light.json", lambda d: d.pop("reviewed"), "no review is recorded"),
+    ("glossary.json", lambda d: d.update(sources=[]), "no source is listed"),
+    ("pictures.json", lambda d: d["reef-photo"].pop("sha256"), "has no sha256"),
+    ("pictures.json", lambda d: d["reef-photo"].pop("licence_url"), "has no licence_url"),
+    (
+        "graphics.json",
+        lambda d: d["plate-fish"].update(labels=[[0, 0, "Fin", "A fin"]]),
+        "a label has no position",
+    ),
+]
+
+
+@pytest.mark.parametrize("name,change,message", RELEASE_FAULTS)
+def test_what_only_a_release_refuses(content: Path, name: str, change, message: str) -> None:
+    edit(content, name, change)
+    done = run(content)
+    assert done.returncode == 1 and message in done.stdout, done.stdout
+
+
+def test_our_own_picture_needs_no_fields_of_others(content: Path) -> None:
+    def own(document: dict) -> None:
+        record = document["reef-photo"]
+        record.pop("sha256")
+        record.pop("licence_url")
+        record["own"] = True
+
+    edit(content, "pictures.json", own)
+    assert run(content).returncode == 0
+
+
+REFERENCE_FAULTS = [
+    ("science-article/test-light.json", lambda d: d["terms"].append("gl-none"), "term/gl-none"),
+    (
+        "science-section/light.json",
+        lambda d: d["articles"].append("none"),
+        "science-article/none",
+    ),
+    (
+        "story/test-story.json",
+        lambda d: d["chapters"][0]["ps"].append("[x](asset:none)"),
+        "link (asset:none)",
+    ),
+    (
+        "story/test-story.json",
+        lambda d: d["chapters"][0]["ps"].append("[x](pulse.html)"),
+        "link (pulse.html)",
+    ),
+    ("story/test-story.json", lambda d: d["chapters"][0]["ps"].append("{ev:none}"), "{ev:none}"),
+    ("story/test-story.json", lambda d: d.update(collection="none"), "collection 'none'"),
+    (
+        "feature-article/test-reef.json",
+        lambda d: d["body"].append({"type": "fig", "picture": "none", "caption": "c"}),
+        "picture 'none'",
+    ),
+    (
+        "story/test-story.json",
+        lambda d: d["reviewed"].update(file="none.md"),
+        "not in docs/research",
+    ),
+    ("lens.json", lambda d: d[0]["target"].update(id="none"), "science-section/none"),
+    ("asset/test-sub.json", lambda d: d.update(gallery=["plate-fish"]), "no credit record"),
+]
+
+
+@pytest.mark.parametrize("name,change,message", REFERENCE_FAULTS)
+def test_a_name_that_does_not_resolve_fails(content: Path, name: str, change, message: str) -> None:
+    edit(content, name, change)
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1 and message in done.stdout, done.stdout
+
+
+def test_a_planned_article_and_a_full_one_keep_to_their_fields(content: Path) -> None:
+    edit(content, "science-article/test-planned.json", lambda d: d.update(sources=[]))
+    edit(content, "science-article/test-light.json", lambda d: d.update(sources=[]))
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1
+    assert "test-planned.json: schema:" in done.stdout
+    assert "test-light.json: schema:" in done.stdout

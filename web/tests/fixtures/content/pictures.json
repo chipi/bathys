@@ -1,0 +1,12 @@
+{
+	"reef-photo": {
+		"file": "reef.jpg",
+		"title": "A reef",
+		"author_or_credit": "A photographer",
+		"licence": "CC BY 4.0",
+		"licence_id": "CC-BY-4.0",
+		"source_page_url": "https://example.org/reef",
+		"licence_url": "https://example.org/licence",
+		"sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+	}
+}

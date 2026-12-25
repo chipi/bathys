@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bathys:lens",
+  "title": "Science Lens words",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["term", "match"],
+    "additionalProperties": false,
+    "properties": {
+      "term": { "type": "string", "pattern": "^gl-[a-z0-9]+(-[a-z0-9]+)*$" },
+      "match": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"}, "minItems": 1 },
+      "target": { "$ref": "bathys:common#/$defs/ref" }
+    }
+  }
+}

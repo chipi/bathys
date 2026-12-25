@@ -1,0 +1,12 @@
+{
+	"sections": ["light"],
+	"lead_story": "test-story",
+	"collections": [
+		{
+			"id": "the-deep",
+			"title": "The deep",
+			"line": "Far down.",
+			"stories": ["test-story"]
+		}
+	]
+}

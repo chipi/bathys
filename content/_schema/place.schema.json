@@ -2,25 +2,103 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "bathys:place",
   "title": "Place",
-  "allOf": [{ "$ref": "bathys:entry" }],
+  "allOf": [{"$ref": "bathys:entry"}],
   "properties": {
     "kind": {
-      "enum": ["wreck", "reef", "seamount", "migration", "range", "vent", "deep", "water", "now", "instrument", "ashore", "ridge", "sea"]
+      "enum": [
+        "wreck",
+        "reef",
+        "seamount",
+        "migration",
+        "range",
+        "vent",
+        "deep",
+        "water",
+        "now",
+        "instrument",
+        "ashore",
+        "ridge",
+        "sea"
+      ]
     },
-    "status": { "$ref": "bathys:entry#/$defs/text" },
-    "position": {
+    "where": { "$ref": "bathys:common#/$defs/text" },
+    "position": { "$ref": "bathys:common#/$defs/position" },
+    "geometry": { "type": "object" },
+    "depth_m": { "type": "number" },
+    "why": { "$ref": "bathys:common#/$defs/text" },
+    "sensitive": { "$ref": "bathys:common#/$defs/text" },
+    "data": { "$ref": "bathys:common#/$defs/text" },
+    "pic": { "$ref": "bathys:common#/$defs/slug" },
+    "route": { "$ref": "bathys:common#/$defs/slug" },
+    "months": {
       "type": "object",
-      "required": ["lon", "lat", "precision"],
-      "additionalProperties": false,
-      "properties": {
-        "lon": { "type": "number", "minimum": -180, "maximum": 180 },
-        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
-        "precision": { "$ref": "bathys:entry#/$defs/text" }
+      "propertyNames": { "pattern": "^([1-9]|1[0-2])$" },
+      "additionalProperties": { "$ref": "bathys:common#/$defs/text" }
+    },
+    "labels": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"} },
+    "pts": { "type": "array", "items": {"type": "array", "items": {"type": "integer"}} },
+    "segs": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [{"type": "integer"}, {"type": "integer"}, {"const": "dash"}],
+        "items": false,
+        "minItems": 2
       }
     },
-    "geometry": { "type": "object" },
-    "depth_m": { "type": "number" }
+    "phases": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          { "$ref": "bathys:common#/$defs/text" },
+          { "$ref": "bathys:common#/$defs/text" },
+          { "type": "array", "items": {"type": "integer"} }
+        ],
+        "items": false,
+        "minItems": 3
+      }
+    },
+    "callouts": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          { "type": "integer" },
+          { "$ref": "bathys:common#/$defs/text" },
+          { "$ref": "bathys:common#/$defs/text" },
+          { "type": "number" },
+          { "type": "number" }
+        ],
+        "items": false,
+        "minItems": 5
+      },
+      "maxItems": 2
+    },
+    "mapLabels": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          { "type": "number" },
+          { "type": "number" },
+          { "$ref": "bathys:common#/$defs/text" },
+          { "$ref": "bathys:common#/$defs/text" }
+        ],
+        "items": false,
+        "minItems": 4
+      }
+    },
+    "size": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "number" },
+        { "$ref": "bathys:common#/$defs/text" },
+        { "$ref": "bathys:common#/$defs/text" }
+      ],
+      "items": false,
+      "minItems": 3
+    }
   },
-  "anyOf": [{ "required": ["position"] }, { "required": ["geometry"] }],
   "unevaluatedProperties": false
 }

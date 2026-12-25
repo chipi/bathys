@@ -1,0 +1,701 @@
+[
+	{
+		"schema": "organization",
+		"example": {
+			"id": "ioc",
+			"name": "IOC-UNESCO",
+			"kind": "igo",
+			"type": "Intergovernmental",
+			"status": "active",
+			"years": "",
+			"colour": "#6fb7ff",
+			"curio": "Coordinates the UN Ocean Decade and co-manages the GEBCO seafloor grid.",
+			"lede": "The Intergovernmental Oceanographic Commission of UNESCO, based in Paris.",
+			"facts": [
+				{
+					"key": "based_in",
+					"label": "Based in",
+					"value": "Paris",
+					"sources": []
+				}
+			],
+			"card": ["based_in"],
+			"sources": [
+				{
+					"id": "s1",
+					"label": "ioc.unesco.org",
+					"url": "https://www.ioc.unesco.org/en",
+					"kind": "report"
+				}
+			],
+			"relations": []
+		},
+		"broken": {
+			"id": "ioc",
+			"name": "IOC-UNESCO",
+			"kind": "igo",
+			"type": "Intergovernmental",
+			"status": "active",
+			"years": "",
+			"curio": "Coordinates the UN Ocean Decade and co-manages the GEBCO seafloor grid.",
+			"lede": "The Intergovernmental Oceanographic Commission of UNESCO, based in Paris.",
+			"facts": [
+				{
+					"key": "based_in",
+					"label": "Based in",
+					"value": "Paris",
+					"sources": []
+				}
+			],
+			"card": ["based_in"],
+			"sources": [
+				{
+					"id": "s1",
+					"label": "ioc.unesco.org",
+					"url": "https://www.ioc.unesco.org/en",
+					"kind": "report"
+				}
+			],
+			"relations": []
+		}
+	},
+	{
+		"schema": "place",
+		"example": {
+			"id": "thistlegorm",
+			"name": "SS Thistlegorm",
+			"kind": "wreck",
+			"where": "Strait of Gubal, Red Sea",
+			"curio": "Her holds still carry the trucks and motorcycles she was taking to the Eighth Army.",
+			"lede": "A British freighter bombed at anchor, now one of the most dived wrecks in the world. Corals and fish have made her a reef on open sand.",
+			"pic": "thistlegorm",
+			"facts": [
+				{
+					"key": "sunk",
+					"label": "Sunk",
+					"value": "6 October 1941",
+					"sources": []
+				},
+				{
+					"key": "depth",
+					"label": "Depth",
+					"value": "about 30 m",
+					"sources": []
+				}
+			],
+			"card": ["sunk", "depth"],
+			"sources": [
+				{
+					"id": "s1",
+					"label": "Our seafloor: EMODnet bathymetry",
+					"url": "https://emodnet.ec.europa.eu/en/bathymetry",
+					"kind": "source"
+				}
+			],
+			"relations": [
+				{
+					"relation": "see_also",
+					"to_kind": "place",
+					"to_id": "muskallunge"
+				}
+			]
+		},
+		"broken": {
+			"id": "thistlegorm",
+			"name": "SS Thistlegorm",
+			"kind": "wreck",
+			"where": "Strait of Gubal, Red Sea",
+			"curio": "Her holds still carry the trucks and motorcycles she was taking to the Eighth Army.",
+			"lede": "A British freighter bombed at anchor, now one of the most dived wrecks in the world. Corals and fish have made her a reef on open sand.",
+			"pic": "thistlegorm",
+			"facts": [
+				{
+					"key": "sunk",
+					"label": "Sunk",
+					"value": "6 October 1941",
+					"sources": []
+				},
+				{
+					"key": "depth",
+					"label": "Depth",
+					"value": "about 30 m",
+					"sources": []
+				}
+			],
+			"card": ["sunk", "depth"],
+			"sources": [
+				{
+					"id": "s1",
+					"label": "Our seafloor: EMODnet bathymetry",
+					"url": "https://emodnet.ec.europa.eu/en/bathymetry",
+					"kind": "source"
+				}
+			],
+			"relations": [
+				{
+					"relation": "see_also",
+					"to_kind": "place",
+					"to_id": "muskallunge"
+				}
+			],
+			"status": "open"
+		}
+	},
+	{
+		"schema": "species",
+		"example": {
+			"id": "sardine",
+			"name": "Sardine",
+			"kind": "fish",
+			"type": "Fish",
+			"scientific_name": {
+				"value": "Sardinops sagax",
+				"sources": []
+			},
+			"curio": "Less than a tenth of South Africa's sardines take part, and we found no study that has tagged one.",
+			"lede": "The fish is Sardinops sagax, known in South Africa as the pilchard: blue-green on the back, silver below, with a row of dark spots along each side.",
+			"facts": [
+				{
+					"key": "run_fish",
+					"label": "Run fish",
+					"value": "17.4 cm on average",
+					"sources": []
+				},
+				{
+					"key": "age",
+					"label": "Age",
+					"value": "mostly 1 to 3 years",
+					"sources": []
+				}
+			],
+			"card": ["run_fish", "age"],
+			"gallery": ["plate-sardine", "sardine"],
+			"sources": [
+				{
+					"id": "s1",
+					"label": "SANBI: South African sardine",
+					"url": "https://www.sanbi.org/animal-of-the-week/south-african-sardine/",
+					"kind": "source"
+				}
+			],
+			"relations": [
+				{
+					"relation": "lives_at",
+					"to_kind": "place",
+					"to_id": "sardine-run"
+				}
+			]
+		},
+		"broken": {
+			"id": "sardine",
+			"name": "Sardine",
+			"kind": "fish",
+			"type": "Fish",
+			"scientific_name": "Sardinops sagax",
+			"curio": "Less than a tenth of South Africa's sardines take part, and we found no study that has tagged one.",
+			"lede": "The fish is Sardinops sagax, known in South Africa as the pilchard: blue-green on the back, silver below, with a row of dark spots along each side.",
+			"facts": [
+				{
+					"key": "run_fish",
+					"label": "Run fish",
+					"value": "17.4 cm on average",
+					"sources": []
+				},
+				{
+					"key": "age",
+					"label": "Age",
+					"value": "mostly 1 to 3 years",
+					"sources": []
+				}
+			],
+			"card": ["run_fish", "age"],
+			"gallery": ["plate-sardine", "sardine"],
+			"sources": [
+				{
+					"id": "s1",
+					"label": "SANBI: South African sardine",
+					"url": "https://www.sanbi.org/animal-of-the-week/south-african-sardine/",
+					"kind": "source"
+				}
+			],
+			"relations": [
+				{
+					"relation": "lives_at",
+					"to_kind": "place",
+					"to_id": "sardine-run"
+				}
+			]
+		}
+	},
+	{
+		"schema": "science-section",
+		"example": {
+			"id": "light",
+			"name": "Light",
+			"line": "How far sunlight reaches, and what lives by what is left",
+			"tool": "light",
+			"opener": [
+				"Water absorbs sunlight colour by colour. ...",
+				"The blue light that water scatters back is why the open sea looks blue. ..."
+			],
+			"articles": [
+				"colours-at-depth",
+				"light-zones",
+				"bioluminescence",
+				"why-deep-animals-are-red"
+			],
+			"reviewed": {
+				"on": "2026-01-02",
+				"file": "test-review.md"
+			},
+			"sources": []
+		},
+		"broken": {
+			"id": "light",
+			"name": "Light",
+			"line": "How far sunlight reaches, and what lives by what is left",
+			"tool": "heat",
+			"opener": [
+				"Water absorbs sunlight colour by colour. ...",
+				"The blue light that water scatters back is why the open sea looks blue. ..."
+			],
+			"articles": [
+				"colours-at-depth",
+				"light-zones",
+				"bioluminescence",
+				"why-deep-animals-are-red"
+			],
+			"reviewed": {
+				"on": "2026-01-02",
+				"file": "test-review.md"
+			},
+			"sources": []
+		}
+	},
+	{
+		"schema": "science-article",
+		"example": {
+			"id": "argo",
+			"section": "how-we-know",
+			"title": "Argo floats",
+			"state": "full",
+			"reviewed": {
+				"on": "2026-01-02",
+				"file": "test-review.md"
+			},
+			"checked": {
+				"on": "2026-12-25",
+				"by": "independent reviewer"
+			},
+			"line": "Robot floats that dive through the open ocean, measure it on the way up and report by satellite.",
+			"short": [
+				"Argo floats are robots that drift with the sea.",
+				"About every ten days ...",
+				"Thousands of them ..."
+			],
+			"hero": {
+				"picture": "science-argo-open",
+				"alt": "...",
+				"caption": "..."
+			},
+			"parts": [
+				{
+					"h": "Ten days, over and over",
+					"ps": ["A standard float is a metal tube about 1.3 metres long, ..."]
+				},
+				{
+					"h": "Ten days, over and over",
+					"ps": ["A standard float is a metal tube about 1.3 metres long, ..."]
+				},
+				{
+					"h": "Ten days, over and over",
+					"ps": ["A standard float is a metal tube about 1.3 metres long, ..."]
+				},
+				{
+					"h": "Ten days, over and over",
+					"ps": ["A standard float is a metal tube about 1.3 metres long, ..."]
+				},
+				{
+					"h": "Ten days, over and over",
+					"ps": ["A standard float is a metal tube about 1.3 metres long, ..."]
+				}
+			],
+			"relations": [
+				{
+					"relation": "explains",
+					"to_kind": "organization",
+					"to_id": "argo",
+					"note": "The Argo partners"
+				}
+			],
+			"terms": ["gl-argo-program", "gl-anomaly", "gl-marine-heatwave"],
+			"more": ["sst", "heatwaves", "how-sound-travels"],
+			"sources": [
+				{
+					"id": "s1",
+					"label": "Argo: about the programme",
+					"url": "https://argo.ucsd.edu/about/"
+				}
+			]
+		},
+		"broken": {
+			"id": "argo",
+			"section": "how-we-know",
+			"title": "Argo floats",
+			"state": "full",
+			"reviewed": {
+				"on": "2026-01-02",
+				"file": "test-review.md"
+			},
+			"checked": {
+				"on": "2026-12-25",
+				"by": "independent reviewer"
+			},
+			"line": "Robot floats that dive through the open ocean, measure it on the way up and report by satellite.",
+			"short": [
+				"Argo floats are robots that drift with the sea.",
+				"About every ten days ...",
+				"Thousands of them ..."
+			],
+			"hero": {
+				"picture": "science-argo-open",
+				"alt": "...",
+				"caption": "..."
+			},
+			"parts": [
+				{
+					"h": "Ten days, over and over",
+					"ps": ["A standard float is a metal tube about 1.3 metres long, ..."]
+				}
+			],
+			"relations": [
+				{
+					"relation": "explains",
+					"to_kind": "organization",
+					"to_id": "argo",
+					"note": "The Argo partners"
+				}
+			],
+			"terms": ["gl-argo-program", "gl-anomaly", "gl-marine-heatwave"],
+			"more": ["sst", "heatwaves", "how-sound-travels"],
+			"sources": [
+				{
+					"id": "s1",
+					"label": "Argo: about the programme",
+					"url": "https://argo.ucsd.edu/about/"
+				}
+			]
+		}
+	},
+	{
+		"schema": "story",
+		"example": {
+			"id": "sealab",
+			"title": "The short day at 205 feet",
+			"question": "Why did the men living in Sealab II get less done than they hoped?",
+			"dek": "...",
+			"collection": "living-under-the-sea",
+			"published": "2026-12-25",
+			"reviewed": {
+				"on": "2026-01-02",
+				"file": "test-review.md"
+			},
+			"evidence": {
+				"weeks": {
+					"claim": "Every team spent more time in the water per day in its second week than in its first.",
+					"observed": "Daily diving times of the three teams; ...",
+					"source_text": "Chapter 36 of the Project Sealab Report; Bowen, Andersen and Promisel 1966, Table 4",
+					"sources": ["s1", "s2"]
+				}
+			},
+			"chapters": [
+				{
+					"id": "fear",
+					"h": "Who went through the hatch",
+					"ps": ["..."],
+					"verdicts": [
+						{
+							"idea": "The more fearful went out less",
+							"word": "Holds",
+							"scope": "Measured here, as a correlation over 28 men: those who reported more fear spent less time outside. Which caused which is not shown."
+						}
+					]
+				}
+			],
+			"follow": {
+				"atlas": [
+					{
+						"kind": "organization",
+						"id": "navy",
+						"text": "The US Navy"
+					}
+				],
+				"science": [],
+				"data": []
+			},
+			"sources": [
+				{
+					"id": "s1",
+					"label": "Bowen, Andersen and Promisel 1966, ... (archive copy)",
+					"url": "http://web.archive.org/web/20251207002658/https://apps.dtic.mil/sti/tr/pdf/AD0630518.pdf"
+				}
+			]
+		},
+		"broken": {
+			"id": "sealab",
+			"title": "The short day at 205 feet",
+			"question": "Why did the men living in Sealab II get less done than they hoped?",
+			"dek": "...",
+			"collection": "living-under-the-sea",
+			"published": "2026-12-25",
+			"reviewed": {
+				"on": "2026-01-02",
+				"file": "test-review.md"
+			},
+			"evidence": {
+				"weeks": {
+					"claim": "Every team spent more time in the water per day in its second week than in its first.",
+					"observed": "Daily diving times of the three teams; ...",
+					"source_text": "Chapter 36 of the Project Sealab Report; Bowen, Andersen and Promisel 1966, Table 4",
+					"sources": ["s1", "s2"]
+				}
+			},
+			"chapters": [
+				{
+					"id": "fear",
+					"h": "Who went through the hatch",
+					"ps": ["..."],
+					"verdicts": [
+						{
+							"idea": "The more fearful went out less",
+							"word": "True",
+							"scope": "Measured here, as a correlation over 28 men: those who reported more fear spent less time outside. Which caused which is not shown."
+						}
+					]
+				}
+			],
+			"follow": {
+				"atlas": [
+					{
+						"kind": "organization",
+						"id": "navy",
+						"text": "The US Navy"
+					}
+				],
+				"science": [],
+				"data": []
+			},
+			"sources": [
+				{
+					"id": "s1",
+					"label": "Bowen, Andersen and Promisel 1966, ... (archive copy)",
+					"url": "http://web.archive.org/web/20251207002658/https://apps.dtic.mil/sti/tr/pdf/AD0630518.pdf"
+				}
+			]
+		}
+	},
+	{
+		"schema": "feature-article",
+		"example": {
+			"id": "grand-congloue",
+			"kicker": "Wreck · Marseille",
+			"title": "Two Ships, One Dig",
+			"dek": "From 1952 to 1957 the divers of the Calypso dug what was published as one ancient ship; ...",
+			"body": [
+				{
+					"type": "p",
+					"text": "On 5 March 1953 Fernand Benoit, ..."
+				},
+				{
+					"type": "quote",
+					"text": "Under what we took for the keel, a layer of amphorae: ...",
+					"who": "Fernand Benoit, the dig's logbook, 5 March 1953, as copied by Luc Long"
+				}
+			],
+			"relations": [
+				{
+					"relation": "about",
+					"to_kind": "place",
+					"to_id": "grand-congloue"
+				}
+			],
+			"reviewed": false
+		},
+		"broken": {
+			"id": "grand-congloue",
+			"kicker": "Wreck · Marseille",
+			"title": "Two Ships, One Dig",
+			"dek": "From 1952 to 1957 the divers of the Calypso dug what was published as one ancient ship; ...",
+			"body": [
+				{
+					"type": "p",
+					"text": "On 5 March 1953 Fernand Benoit, ..."
+				},
+				{
+					"type": "quote",
+					"text": "Under what we took for the keel, a layer of amphorae: ..."
+				}
+			],
+			"relations": [
+				{
+					"relation": "about",
+					"to_kind": "place",
+					"to_id": "grand-congloue"
+				}
+			],
+			"reviewed": false
+		}
+	},
+	{
+		"schema": "glossary",
+		"example": {
+			"reviewed": {
+				"on": "2026-01-02",
+				"file": "test-review.md"
+			},
+			"sources": [],
+			"terms": [
+				{
+					"id": "gl-bathypelagic-zone",
+					"t": "Bathypelagic zone",
+					"short": "Midnight zone",
+					"d": "The ocean depth zone from 1,000m to 4,000m. ...",
+					"see": ["gl-depth-zone"]
+				}
+			]
+		},
+		"broken": {
+			"reviewed": {
+				"on": "2026-01-02",
+				"file": "test-review.md"
+			},
+			"sources": [],
+			"terms": [
+				{
+					"id": "bathypelagic",
+					"t": "Bathypelagic zone",
+					"short": "Midnight zone",
+					"d": "The ocean depth zone from 1,000m to 4,000m. ...",
+					"see": ["gl-depth-zone"]
+				}
+			]
+		}
+	},
+	{
+		"schema": "pictures",
+		"example": {
+			"sardine": {
+				"file": "sardine.jpg",
+				"title": "Sardine run in South Africa 2022",
+				"author_or_credit": "Borut Furlan",
+				"licence": "CC BY-SA 4.0",
+				"licence_id": "CC-BY-SA-4.0",
+				"source_page_url": "https://commons.wikimedia.org/wiki/File:Sardine_run_in_South_Africa_2022.jpg"
+			}
+		},
+		"broken": {
+			"sardine": {
+				"file": "sardine.jpg",
+				"title": "Sardine run in South Africa 2022",
+				"author_or_credit": "Borut Furlan",
+				"licence": "CC BY-SA 4.0",
+				"source_page_url": "https://commons.wikimedia.org/wiki/File:Sardine_run_in_South_Africa_2022.jpg"
+			}
+		}
+	},
+	{
+		"schema": "graphics",
+		"example": {
+			"plate-blue": {
+				"file": "img/graphics/plate-blue.png",
+				"aspect": 4.157,
+				"style": "ink and wash",
+				"tool": "image model",
+				"date": "2026-12-24",
+				"name": "Blue whale",
+				"sci": "Balaenoptera musculus",
+				"reference": {
+					"file": "Balaenoptera musculus NOAA.jpg",
+					"url": "https://commons.wikimedia.org/wiki/File:Balaenoptera_musculus_NOAA.jpg",
+					"licence": "Public domain"
+				}
+			}
+		},
+		"broken": {
+			"plate-blue": {
+				"file": "img/graphics/plate-blue.png",
+				"aspect": "16:9",
+				"style": "ink and wash",
+				"tool": "image model",
+				"date": "2026-12-24",
+				"name": "Blue whale",
+				"sci": "Balaenoptera musculus",
+				"reference": {
+					"file": "Balaenoptera musculus NOAA.jpg",
+					"url": "https://commons.wikimedia.org/wiki/File:Balaenoptera_musculus_NOAA.jpg",
+					"licence": "Public domain"
+				}
+			}
+		}
+	},
+	{
+		"schema": "order",
+		"example": {
+			"sections": ["light"],
+			"lead_story": "murres",
+			"collections": [
+				{
+					"id": "data-stories",
+					"title": "Data stories",
+					"line": "...",
+					"stories": ["murres"]
+				}
+			]
+		},
+		"broken": {
+			"sections": ["light"],
+			"collections": [
+				{
+					"id": "data-stories",
+					"title": "Data stories",
+					"line": "...",
+					"stories": ["murres"]
+				}
+			]
+		}
+	},
+	{
+		"schema": "lens",
+		"example": [
+			{
+				"term": "gl-anomaly",
+				"match": ["anomal"],
+				"target": {
+					"kind": "science-article",
+					"id": "sst"
+				}
+			}
+		],
+		"broken": [
+			{
+				"term": "gl-anomaly",
+				"match": ["anomal"],
+				"target": "sst"
+			}
+		]
+	},
+	{
+		"schema": "data-views",
+		"example": [
+			{
+				"id": "globe-floats",
+				"name": "Floats on the Globe"
+			}
+		],
+		"broken": [
+			{
+				"id": "globe-floats"
+			}
+		]
+	}
+]

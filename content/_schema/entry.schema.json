@@ -3,14 +3,12 @@
   "$id": "bathys:entry",
   "title": "What every catalogue entry has",
   "type": "object",
-  "required": ["id", "name", "kind", "type", "status", "years", "curio", "lede", "facts", "card", "sources", "relations"],
+  "required": ["id", "name", "kind", "curio", "lede", "facts", "card", "sources", "relations"],
   "properties": {
-    "id": { "$ref": "#/$defs/slug" },
-    "name": { "$ref": "#/$defs/text" },
-    "type": { "$ref": "#/$defs/text" },
-    "years": { "type": "string" },
-    "curio": { "$ref": "#/$defs/text" },
-    "lede": { "$ref": "#/$defs/text" },
+    "id": { "$ref": "bathys:common#/$defs/slug" },
+    "name": { "$ref": "bathys:common#/$defs/text" },
+    "curio": { "$ref": "bathys:common#/$defs/text" },
+    "lede": { "$ref": "bathys:common#/$defs/text" },
     "facts": {
       "type": "array",
       "items": {
@@ -19,63 +17,33 @@
         "additionalProperties": false,
         "properties": {
           "key": { "type": "string", "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$" },
-          "label": { "$ref": "#/$defs/text" },
-          "value": { "$ref": "#/$defs/text" },
-          "sources": { "type": "array", "uniqueItems": true, "items": { "type": "string" } }
+          "label": { "$ref": "bathys:common#/$defs/text" },
+          "value": { "$ref": "bathys:common#/$defs/text" },
+          "sources": { "$ref": "bathys:common#/$defs/sourceIds" }
         }
       }
     },
-    "card": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+    "card": { "type": "array", "items": {"type": "string"}, "uniqueItems": true },
     "sources": {
       "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["id", "label", "url", "kind"],
-        "additionalProperties": false,
-        "properties": {
-          "id": { "$ref": "#/$defs/text" },
-          "label": { "$ref": "#/$defs/text" },
-          "url": { "type": "string", "pattern": "^https?://" },
-          "kind": { "$ref": "#/$defs/text" }
-        }
-      }
+      "items": { "allOf": [{"$ref": "bathys:common#/$defs/source"}], "required": ["kind"] }
     },
-    "checked": {
-      "type": "object",
-      "required": ["on", "by"],
-      "additionalProperties": false,
-      "properties": { "on": { "$ref": "#/$defs/date" }, "by": { "$ref": "#/$defs/text" } }
-    },
-    "aliases": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+    "checked": { "$ref": "bathys:common#/$defs/checked" },
+    "aliases": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"} },
     "corrections": {
       "type": "array",
       "items": {
         "type": "object",
         "required": ["at", "field", "reason"],
         "additionalProperties": false,
-        "properties": { "at": { "$ref": "#/$defs/date" }, "field": { "$ref": "#/$defs/text" }, "reason": { "$ref": "#/$defs/text" } }
-      }
-    },
-    "relations": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["relation", "to_kind", "to_id"],
-        "additionalProperties": false,
         "properties": {
-          "relation": { "$ref": "#/$defs/text" },
-          "to_kind": { "$ref": "#/$defs/text" },
-          "to_id": { "$ref": "#/$defs/slug" },
-          "on": { "$ref": "#/$defs/date" },
-          "note": { "$ref": "#/$defs/text" }
+          "at": { "$ref": "bathys:common#/$defs/date" },
+          "field": { "$ref": "bathys:common#/$defs/text" },
+          "reason": { "$ref": "bathys:common#/$defs/text" }
         }
       }
     },
-    "platform_id": { "$ref": "#/$defs/text" }
-  },
-  "$defs": {
-    "text": { "type": "string", "minLength": 1 },
-    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
-    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+    "relations": { "$ref": "bathys:common#/$defs/relations" },
+    "platform_id": { "$ref": "bathys:common#/$defs/text" }
   }
 }

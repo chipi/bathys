@@ -1,0 +1,28 @@
+{
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	},
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/",
+			"kind": "report"
+		}
+	],
+	"terms": [
+		{
+			"id": "gl-reef",
+			"t": "Reef",
+			"d": "A ridge near the surface.",
+			"see": ["gl-coral"]
+		},
+		{
+			"id": "gl-coral",
+			"t": "Coral",
+			"short": "Corals",
+			"d": "An animal."
+		}
+	]
+}

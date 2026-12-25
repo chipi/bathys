@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bathys:glossary",
+  "title": "Glossary",
+  "type": "object",
+  "required": ["reviewed", "sources", "terms"],
+  "additionalProperties": false,
+  "properties": {
+    "reviewed": { "$ref": "bathys:common#/$defs/reviewed" },
+    "checked": { "$ref": "bathys:common#/$defs/checked" },
+    "sources": { "$ref": "bathys:common#/$defs/sources" },
+    "terms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "t", "d"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^gl-[a-z0-9]+(-[a-z0-9]+)*$" },
+          "t": { "$ref": "bathys:common#/$defs/text" },
+          "short": { "$ref": "bathys:common#/$defs/text" },
+          "d": { "$ref": "bathys:common#/$defs/text" },
+          "see": { "type": "array", "items": {"type": "string", "pattern": "^gl-[a-z0-9]+(-[a-z0-9]+)*$"} }
+        }
+      }
+    }
+  }
+}

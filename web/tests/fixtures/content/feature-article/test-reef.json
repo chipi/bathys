@@ -1,0 +1,42 @@
+{
+	"id": "test-reef",
+	"kicker": "Reef · Test sea",
+	"title": "The Test Reef",
+	"dek": "One sentence.",
+	"hero": "reef-photo",
+	"body": [
+		{
+			"type": "p",
+			"text": "A paragraph."
+		},
+		{
+			"type": "quote",
+			"text": "Words.",
+			"who": "A diver, the test sea, 1991"
+		},
+		{
+			"type": "map"
+		},
+		{
+			"type": "fig",
+			"picture": "reef-photo",
+			"caption": "The reef."
+		}
+	],
+	"relations": [
+		{
+			"relation": "about",
+			"to_kind": "place",
+			"to_id": "test-reef"
+		},
+		{
+			"relation": "about",
+			"to_kind": "species",
+			"to_id": "test-fish"
+		}
+	],
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	}
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bathys:written",
+  "title": "What every written piece has",
+  "type": "object",
+  "required": ["id"],
+  "properties": {
+    "id": { "$ref": "bathys:common#/$defs/slug" },
+    "reviewed": { "$ref": "bathys:common#/$defs/reviewed" },
+    "checked": { "$ref": "bathys:common#/$defs/checked" },
+    "sources": { "$ref": "bathys:common#/$defs/sources" }
+  }
+}

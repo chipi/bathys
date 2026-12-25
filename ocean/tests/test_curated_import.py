@@ -6,6 +6,7 @@ import json
 import logging
 import os
 import shutil
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -167,3 +168,50 @@ def test_a_failed_import_leaves_the_rows_and_records_the_run(content: Path) -> N
     assert [r["status"] for r in rows(ocean_import)] == ["succeeded", "failed"]
     assert run(content.parent) == 1
     assert rows(ocean_curated_record) == before
+
+
+def with_kinds(root: Path) -> None:
+    shutil.copy(CONTENT / "_schema" / "kinds.json", root / "_schema" / "kinds.json")
+
+
+def write(root: Path, name: str, document: dict) -> None:
+    (root / name).parent.mkdir(parents=True, exist_ok=True)
+    (root / name).write_text(json.dumps(document))
+
+
+def test_written_pieces_are_not_imported(content: Path) -> None:
+    with_kinds(content)
+    write(content, "science-article/test-piece.json", {"id": "test-piece"})
+    result = curated.import_content(content)
+    assert result["files"] == 4
+    assert "science-article" not in result["records_by_kind"]
+    assert run(content, "--verify") == 0
+
+
+def test_a_folder_of_no_listed_kind_fails_and_keeps_the_rows(content: Path) -> None:
+    with_kinds(content)
+    curated.import_content(content)
+    before = rows(ocean_curated_record)
+    (content / "asset").rename(content / "asett")
+    assert run(content) == 1
+    assert rows(ocean_curated_record) == before
+
+
+def test_years_become_the_first_and_last_day(content: Path) -> None:
+    path = content / "asset" / "alvin.json"
+    document = json.loads(path.read_text())
+    document["start_year"] = {"year": 1964, "sources": ["s1"]}
+    document["end_year"] = None
+    path.write_text(json.dumps(document))
+    path = content / "asset" / "knorr.json"
+    document = json.loads(path.read_text())
+    document["start_year"] = {"year": 1970, "sources": ["s1"]}
+    document["end_year"] = {"year": 2016, "sources": ["s1"]}
+    path.write_text(json.dumps(document))
+
+    curated.import_content(content)
+    dates = {r["id"]: (r["date_start"], r["date_end"]) for r in rows(ocean_curated_record)}
+    assert dates["alvin"] == (date(1964, 1, 1), None)
+    assert dates["knorr"] == (date(1970, 1, 1), date(2016, 12, 31))
+    assert dates["go-ship"] == (None, None)
+    assert run(content, "--verify") == 0
