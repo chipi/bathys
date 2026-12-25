@@ -521,6 +521,7 @@ tr.is-on td { background: var(--row-on, transparent); }
 .si-t { font-family: var(--display-font); font-size: 1.35rem; }
 .si-m { color: var(--muted); }
 .si-list a:hover .si-t { color: var(--accent); }
+.si-colls li { display: grid; gap: 2px; padding: 14px 0; border-top: 1px solid var(--rule); }
 .xs { margin-top: 8px; }
 .xs-col { display: grid; border-radius: 18px; overflow: hidden; }
 .xs-z { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; align-items: baseline; padding: 26px 24px; min-height: 110px; text-decoration: none; color: var(--ink); position: relative; }
