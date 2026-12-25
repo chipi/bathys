@@ -7,9 +7,7 @@
     "kind": { "enum": ["exp", "cruise", "prog"] },
     "status": { "enum": ["historic", "complete", "running"] },
     "pic": { "$ref": "bathys:entry#/$defs/slug" },
-    "relations": {
-      "contains": { "type": "object", "properties": { "relation": { "const": "run_by" } }, "required": ["relation"] }
-    },
+    "no_operator": { "type": "string", "minLength": 10 },
     "story": {
       "type": "object",
       "additionalProperties": false,
@@ -33,5 +31,26 @@
       }
     }
   },
+  "oneOf": [
+    {
+      "properties": {
+        "relations": {
+          "contains": { "type": "object", "properties": { "relation": { "const": "run_by" } }, "required": ["relation"] }
+        }
+      },
+      "required": ["relations"],
+      "not": { "required": ["no_operator"] }
+    },
+    {
+      "properties": {
+        "relations": {
+          "not": {
+            "contains": { "type": "object", "properties": { "relation": { "const": "run_by" } }, "required": ["relation"] }
+          }
+        }
+      },
+      "required": ["no_operator"]
+    }
+  ],
   "unevaluatedProperties": false
 }

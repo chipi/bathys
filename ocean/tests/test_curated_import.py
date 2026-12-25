@@ -67,8 +67,8 @@ def test_first_import_holds_keys_and_hashes(content: Path) -> None:
         assert row["subkind"] == document["kind"]
     assert records[("asset", "alvin")]["depth_m"] == 6500
     targets = {(r["from_id"], r["to_id"]) for r in rows(ocean_curated_relation)}
-    assert ("go-ship", "intl") in targets
-    assert ("organization", "intl") not in records
+    assert ("titanic-1985", "navy") in targets
+    assert ("organization", "navy") not in records
     assert [r["status"] for r in rows(ocean_import)] == ["succeeded"]
 
 
@@ -110,14 +110,14 @@ def test_verify_names_a_row_changed_by_hand_and_a_reimport_repairs_it(
     record, relation = ocean_curated_record, ocean_curated_relation
     with rw_engine().begin() as c:
         c.execute(record.update().where(record.c.id == "alvin").values(depth_m=1))
-        c.execute(relation.delete().where(relation.c.from_id == "go-ship"))
+        c.execute(relation.delete().where(relation.c.from_id == "titanic-1985"))
     changed = rows(record)
     capsys.readouterr()
 
     assert run(content, "--verify") == 1
     out = capsys.readouterr().out
     assert "record asset/alvin: depth_m is 1.0 in the row, 6500 in the files" in out
-    assert "relation mission/go-ship run_by organization/intl: in the files, no row" in out
+    assert "relation mission/titanic-1985 run_by organization/navy: in the files, no row" in out
     assert rows(record) == changed
     assert len(rows(ocean_import)) == 1
 
