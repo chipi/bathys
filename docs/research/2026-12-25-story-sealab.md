@@ -1,223 +1,288 @@
-# Story source pack: a day's work on the seabed
+# Story source pack: why the men of Sealab II got less done than they hoped
 
-> The sourced facts for a story about what divers living in Sealab II, off La Jolla in 1965, could do in a day,
-> dated 25 December 2026. It is not the story. **[read, full text]** means the passage was read in the text of
-> the document itself; **[read, page image]** means the scanned page was looked at; **[read, abstract]** means
-> only the abstract; **[not opened]** means the source was not read; **[single]** means one source supports the
-> fact; **[computed]** means a number worked out here, with how.
+> The sourced facts for a story about the divers who lived in Sealab II off La
+> Jolla in 1965, dated 25 December 2026. It is not the story. It replaces the
+> first pack, written for "Slow hands at 205 feet", after that story's
+> [review](2026-12-25-story-sealab-review.md). **[read, full text]** means the
+> passage was read in the document's text; **[read, page image]** means the
+> scanned page was looked at; **[read, abstract]** means only the abstract;
+> **[review]** means the fact is carried from the review, which checked it;
+> **[single]** means one source supports it; **[computed]** means a number
+> worked out here.
 
 ## Source keys
 
 | Key | Source and what was read |
 |---|---|
-| REP | Pauli and Clapper (eds), Project Sealab Report, Office of Naval Research, ACR-124, 1967, scanned text and selected page images: the summary chapters, chapters 6, 26, 27, 28, parts of 30 and 33, 36, parts of 39 and the Mark VI and Arawak passages; searched, not read through, <https://archive.org/details/projectsealabrep00paul> |
-| HELM | R. L. Helmreich, Prolonged Stress in Sealab II: A Field Study of Individual and Group Reactions, University of Texas technical report 1 to the Office of Naval Research, text layer of the scan (rough optical reading), <https://web.archive.org/web/20240714181513/https://apps.dtic.mil/sti/pdfs/AD0651974.pdf> |
-| BOW68 | Bowen 1968, Diver performance and the effects of cold, Human Factors 10, abstract as the OpenAlex index gives it, <https://pubmed.ncbi.nlm.nih.gov/5717310/> |
+| TR | Bowen, Andersen and Promisel, Studies of Divers' Performance During the SEALAB II Project, Dunlap and Associates for the Office of Naval Research, final report, March 1966, AD0630518. Whole text layer read (rough optical reading); printed pages 20 to 22, 24 and 28 seen as images, <http://web.archive.org/web/20251207002658/https://apps.dtic.mil/sti/tr/pdf/AD0630518.pdf> |
+| REP | Pauli and Clapper (eds), Project Sealab Report, ONR, ACR-124, 1967. Passages of the text layer on the objectives, the daily routine, diving gear, the behaviour program, oceanography and the heated suits; pages 259 to 261 as images. Not read whole, <https://archive.org/details/projectsealabrep00paul> |
+| HELM | R. L. Helmreich, Prolonged Stress in Sealab II, University of Texas technical report 1 to ONR, passages of the text layer, <https://web.archive.org/web/20240714181513/https://apps.dtic.mil/sti/pdfs/AD0651974.pdf> |
+| BOW68 | Bowen 1968, Diver performance and the effects of cold, Human Factors 10, abstract in the OpenAlex index, <https://pubmed.ncbi.nlm.nih.gov/5717310/> |
 | DAV | Davis, Baddeley and Hancock 1975, Diver performance: the effect of cold, Undersea Biomedical Research 2, abstract, <https://pubmed.ncbi.nlm.nih.gov/15622739/> |
-| BAD67 | Baddeley and Flemming 1967, The efficiency of divers breathing oxy-helium, Ergonomics 10, abstract as the OpenAlex index gives it, <https://pubmed.ncbi.nlm.nih.gov/6077519/> |
-| BOW66 | Bowen, Andersen and Promisel 1966, Studies of divers' performance during the Sealab II project, Human Factors 8, record only, **not opened**, <https://pubmed.ncbi.nlm.nih.gov/5965871/> |
+| BAD67 | Baddeley and Flemming 1967, The efficiency of divers breathing oxy-helium, Ergonomics 10, abstract in the OpenAlex index, <https://pubmed.ncbi.nlm.nih.gov/6077519/> |
 
 ## The question
 
-**How much of a day's work could divers do while living on the seabed?**
+**Why did the men living in Sealab II get less done than they hoped?**
 
-It is a real question because the two easy answers both fail. The report says man's ability to work at 205 feet
-was "more than amply proved"; the same report prints slower times on the timed jobs, says most divers were
-disappointed with what they got done, and records that two hours a day in the water were hard to get. The answer
-surprises on the second count as well: the measured loss is in the hands, not in the sums.
+That they got less than they hoped is stated by both reports: most aquanauts
+"expressed dissatisfaction or disappointment with the amount of work they were
+able to accomplish" (REP), and TR speaks of the feelings of "at least some"
+that accomplishment fell short. It is a real question because the answers
+compete: too little time outside (gear, doorway, cold, fear, chores), slower
+work when outside (water, cold, gloves, murk, depth, gas), or a dulled mind.
 
-Ideas, a chain: each asks what became of one part of the short spell a man had outside.
+The testers' own answer (TR pp. 43 to 45) [read, full text]: "The attrition of
+performance and the feelings of, at least some, divers that accomplishment fell
+short of expectation must be attributed to the difficulties and impediments of
+operating in the water." And: "His work effectiveness is limited by the short
+length of time he can stay at a work site, by his own slow motion and by his
+necessary preoccupation with contingency conditions that might affect his
+safety." They add that performance "will be slowed as much by the problems of
+personal mobility, equipment transportation, and the like, as by deterioration
+in speed of work at the worksite". They call the data "hardly conclusive".
 
-1. The hands slow down on the bottom. Tested at Sealab II.
-2. Cold is what slows them. Not tested at Sealab II; tested elsewhere. Open.
-3. The head slows too. Tested at Sealab II, and elsewhere.
-4. Fear keeps some men in. Tested at Sealab II.
+Ideas, a chain, time first and speed second:
 
-Untested, a sentence each: a bigger hatch and less housekeeping buy time; practice restores speed; sleep loss
-causes the mistakes; a team on the bottom does more than a team diving from the surface.
+1. The gear and the doorway cut the day short. Observed at Sealab II, not
+   tested. Open.
+2. Men with the same gear did not go out equally: fear. Tested at Sealab II.
+3. Once out, work went slower, and part of that is water itself. Tested in the
+   project's own shallow-water trials.
+4. The seabed added more: cold, among gloves, murk, depth. Not separated at
+   Sealab II; tested elsewhere. Open.
+5. If not the hands alone, the head: pressure and gas. Tested at Sealab II.
 
-The gate: three ideas tested at its own place, one open, no article asks it (no feature article or science
-article mentions Sealab), no chapter rests on a result an article beside it prints. It passes.
+Untested, a sentence each: a bigger hatch and fewer chores; practice; lost
+sleep.
+
+The gate: three ideas with a test and a result at the event (2, 3, 5), two open
+(1, 4), no article asks the question, no chapter rests on a result an article
+prints. It passes without a generous count. The weakest point: idea 2 is a
+correlation and idea 3 a small before-and-after comparison.
 
 ## Numbers ledger
 
 | Number | What was counted, where, when, by whom | Share or denominator | What could bias it |
 |---|---|---|---|
-| 205 ft (62 m) | Depth of the habitat off La Jolla. REP, HELM [read, full text] | - | - |
-| 28 August to 10 October 1965 | Occupation. REP summary [read, full text]; chapter 1 gives 14 October for the whole operation | - | The story says "late August to October" |
-| 28 men, three teams of 10, about 15 days each | Two served on two teams; Carpenter stayed 30 days. REP, HELM | - | - |
-| 17 diving jobs, 10 men | Plan of the Day 24, Monday 20 September 1965, REP p. 184 [read, page image] | Jobs listed, not done | A plan; the same chapter says plans often changed |
-| About 45 minutes | "Average duration of our dives", Carpenter, REP p. 185 [read, page image] | His team or teams | One man's estimate. REP chapter 36 says "a 30 to 40 minute dive" |
-| "Often" ten hours to get five pairs in | Carpenter, p. 185 | - | Recollection |
-| 45 minutes average to prepare; 30 to 40 to clean up | Mark VI rig, REP p. 267 [read, full text] | Debrief interviews and questionnaires | Recall, not timing. The Arawak hose rig needed no such preparation and was used for part of the diving |
-| 98 h 50 min | Team 2's total diving, 13 diving days, REP Arawak chapter [read, full text] [single] | 10 men | Given in passing, as the base of the Arawak share (36 h) |
-| About 46 minutes per man per diving day | [computed] 98 h 50 min ÷ 10 men ÷ 13 days = 45.6 min | - | Assumes ten divers on each day; ill or indoor days lower the average. Team 2 only |
-| At least 4 hours needed; 2 hard to attain | Tolbert and Dowling, oceanography chapter [read, full text] [single] | Two aquanauts' judgement | Their own work; much of the two hours went to logistics and housekeeping, in their words |
-| "More than amply proved" | REP chapter 2 [read, full text] | - | The report judging its own programme |
-| Triangles, mean seconds, land / shallow / Sealab | Form 1 (large bolts, any end) 58.7 / 78.5 / 105.2; form 2 (small, any end) 83.1 / 97.3 / 110.7; form 3 (large, fixed ends) 77.6 / 87.1 / 108.2; form 4 (small, fixed ends) 85.9 / 103.3 / 159.0. REP Table 27 [read, page image] | Trials: land 12, 21, 12, 21; shallow 13 each; Sealab 9, 8, 10, 7 | Trials not divers; unpaired; no spread; platform sometimes on the shark cage with a 6 degree list |
-| Mean of the four forms | [computed] land 76.3, shallow 91.6, Sealab 120.8 | Unweighted | As above |
-| "37 percent" | REP p. 259 | [computed] (120.8 − 76.3) ÷ 120.8 = 36.8%: a share of the Sealab time. Measured from land it is 58% more | The report calls it an increase in chapter 36 and a decrease in performance in chapter 2 |
-| Two-hand test, plate 5 | 125.1 s (45 trials), 144.3 (14), 150.8 (6). REP Table 28 [read, page image] | Trials | Equipment faults; wristwatch timing; Sealab too thin for paired scores. [computed] the report's 17% is (150.8 − 125.1) ÷ 150.8 |
-| 12 min 20 s against 6 min | Group assembly, one team below against the best practised dry-land team. REP p. 259 | 1 trial | One trial, against a best time |
-| 24.31 and 27.78 correct (26.49 and 30.10 attempted) | Two-minute multiplication, dry land and habitat. REP Table 29 [read, page image] | 55 and 66 tests | Practice; done indoors; the authors say the rise is not statistically significant |
-| 70 °F, fresh water, 20 ft | Shallow-water baseline, Panama City, May and June 1965, "exceptionally good visibility". REP p. 246 | About half of the 28 | Differs from the bottom in temperature, light, salt and depth at once |
-| Water on the bottom | 46 to 50 °F (HELM); 47 to 54 °F (REP chapter 2); 50 to 55 °F (REP chapter 33) | - | The sources disagree: the story prints "between 46 and 55 °F" and says so |
-| 78% helium, 16% nitrogen, 4% oxygen | Habitat gas, approximate. HELM [read, full text] | - | Sums to 98; optical reading of "4" |
-| 28 of 28 more fearful underwater | HELM [read, full text] | 28 men | Self-report |
-| Fear and diving time r = −0.50; fear and sorties r = −0.47 | HELM results, both significant at his stated levels | 28 men | Optical reading of the second figure is rough ("-.U?"), read as −0.47; the story prints only −0.50 |
-| Fear and number of test tasks r = −0.25, not significant | HELM | 28 men | The story says "no clear link" |
-| Second week above first in daily water time, all three teams | REP p. 262 [read, full text] | Three teams | No values printed |
-| 44 to 72 °F | BOW68 abstract: water temperatures tested, hands bare, against dry land | Not given in the abstract | Abstract only |
-| 17% worse dexterity at 5 °C than 20 °C, 15 divers | DAV abstract | 15 | Abstract only; laboratory-style dives, place not given |
-| 31.8% and 14.8% slower; 10% in the chamber | BAD67 abstract: screwplate and addition on oxy-helium, open sea 200 ft against 10 ft; dry chamber at 200 ft equivalent | 8 divers | Abstract only; water temperature at the two depths not given there |
+| 205 ft | Depth of the habitat. TR, REP | - | - |
+| Late August to October 1965; 3 teams of 10, 15 days; 28 men | TR, REP [review] | Two served twice | - |
+| 17 diving jobs, 10 men; 20 September 1965 | Plan of the Day 24, REP p. 184 [review, page image] | Jobs listed, not done | A plan |
+| "Often" 10 hours for 5 pairs; dives about 45 min | Carpenter, REP p. 185 [read, full text] | - | Recollection |
+| 98 h 50 min | Team 2's diving in 13 diving days, REP Arawak section [read, full text] [single] | 10 men | Given in passing |
+| 46 min per man per diving day | [computed] 98 h 50 min / 10 / 13 | - | Assumes 10 divers each day |
+| Sorties per man per day 1.05, 1.38, 1.69; length 40.79, 43.90, 62.42 min | TR Table 4 (p. 28) [read, page image] | 10 divers a team, 15 days | Self-reported sortie forms; REP notes teams counted sorties differently |
+| 43, 61, 105 min per man per day | [computed] product of the two Table 4 averages | - | A product of averages; disagrees with the 46 above for Team 2; both printed |
+| Five-day blocks: Team 1 40, 40, 48; Team 2 49, 52, 83; Team 3 117, 116, 85 min | [computed] from Table 4 | - | As above; the story prints only that Team 3's fell at the end |
+| About 1 hour; 70 min expected, often lower | Mark VI gas at 205 ft, TR p. 3; REP diving chapter [read, full text] | - | REP's suit chapter says "only about 50 minutes" |
+| Two thirds of gas supply | REP operating rules [read, full text] [single] | - | "except in emergency"; how closely kept is not recorded |
+| 45 min to prepare, 30 to 40 to clean up | Mark VI, REP p. 267 [read, full text] | Debriefs and questionnaires | Recall |
+| 4 hours a day wanted, 2 hard to attain | Tolbert and Dowling, REP oceanography chapter, per oceanographer [read, full text] [single] | - | Their own judgement |
+| 47 to 56 °F | Bottom water, TR p. 3 [read, full text] | - | REP passages give 45 to 55 and 47 to 54; the story follows TR |
+| Visibility a few feet to 30 ft; lake about 100 ft | TR pp. 3, 14 [read, full text] | - | Estimates |
+| 70 °F, 15 ft (TR) or 20 ft (REP), Florida lake | TR p. 14; REP p. 246 [review] | - | The reports differ on depth |
+| Triangles, land / lake / Sealab, s: 58.7/78.5/105.2; 83.1/97.3/110.7; 77.6/87.1/108.2; 85.9/103.3/159.0 | REP Table 27 [read, page image] | Trials: land 12, 21, 12, 21; lake 13 each; Sealab 9, 8, 10, 7 | Trials not divers; no spread |
+| Triangles by diver: Sealab about 101, 109, 112, 134; subjects 6, 4, 5, 3 | TR Figure 1 [read, page image; values read off the bars] | Divers | Reading a figure; differs from Table 27, most for form 4 |
+| 11 men did land and lake; lake higher in all four forms | TR Figure 1, diamond marks: about 60 to 81, 80 to 100, 79 to 89, 85 to 108 s [read, page image] | 11 | Order and practice not given |
+| 21% (lake), 49% (Sealab) over land; 23% Sealab over lake | TR pp. 19, 21 [read, full text] | Mean percentage increase | TR's basis differs from REP's means |
+| 58% | [computed] (120.8 - 76.3) / 76.3, from REP's means 76.3, 91.6, 120.8 | - | Unweighted mean of four forms |
+| 32% | [computed] 120.8 / 91.6 | - | As above |
+| Steering 125.8 or 125.1 s land, 144.3 lake | TR p. 22 [read, page image]; REP Table 28 [read, page image] | 14 divers in the lake | The Sealab figure (about 150 s, 4 divers) is "unreliable" and is not printed |
+| 28 of 28 more fearful; r = -0.50 fear against diving time | HELM [read, full text]; TR Table 6 gives -0.50 | 28 men | Self-report; correlation; no team correction reported |
+| Fear against sorties | HELM -0.47, TR -0.44 | - | The two differ: no value printed |
+| 6 or more gas losses; a rise of 15 to 20 ft | TR pp. 39 to 41 [read, full text] | - | The height is the diver's own estimate |
+| Sums: 23.76 to 27.20 correct, 27 divers; 24.31 to 27.78, 55 and 66 tests | TR Table 3; REP Table 29 [read, page image] | Divers; tests | Practice; indoors. The story prints "about three more"; its evidence entry prints both |
+| 17% dexterity, 13% arithmetic worse at 5 °C than 20 °C | DAV [read, abstract] | 15 divers | Abstract |
+| 44 to 72 °F | BOW68 range tested, hands bare [read, abstract] | Not given | Abstract |
+| 31.8% dexterity, 14.8% addition slower at 200 ft than 10 ft; 10% in the dry chamber | BAD67 [read, abstract] | 8 divers | Abstract; water temperatures not given |
 
-Not used, because the two sources or two passages do not agree: total diving hours by breathing set. REP's Mark
-VI chapter gives about 210, 84 (Arawak) and 21 (open circuit) hours for 45 days; the Arawak chapter gives 36
-Arawak hours for Team 2 and 84 for Team 3 alone, which cannot both fit a total of 84.
+## The opening scene: two candidates
 
-## The opening scene
-
-- **A, used.** Monday 20 September 1965, the Plan of the Day lists seventeen diving jobs for ten men. Observer:
-  M. Scott Carpenter, who wrote the report's chapter on the daily routine and is on the plan. Quotation, with the
-  sentence before it: "The close quarters that comprised our diving station made it very difficult to get more
-  than one team of divers in the water at one time. It often required ten hours to get five two-men teams in the
-  water during the day, even though the average duration of our dives was in the neighborhood of 45 minutes."
-  After it: "In addition, divers were always called back to the lab during the lowering of equipment or supplies
-  from the surface and also during the noon meal hour."
-- **B, not used.** 29 August 1965, Carpenter speaks from Sealab to Gordon Cooper in orbit. REP shows it only as a
-  photograph caption [read, full text]; the date was not checked.
+- **A, used.** Monday 20 September 1965. The Plan of the Day lists seventeen
+  diving jobs for ten men. Observer: Carpenter, who wrote the report's chapter
+  on the routine. "The close quarters that comprised our diving station made it
+  very difficult to get more than one team of divers in the water at one time.
+  It often required ten hours to get five two-men teams in the water during the
+  day, even though the average duration of our dives was in the neighborhood of
+  45 minutes. In addition, divers were always called back to the lab during the
+  lowering of equipment or supplies from the surface and also during the noon
+  meal hour."
+- **B, not used.** A diver's daily form, six days down (TR p. 39): "Today we
+  completed only one out of 2 simple jobs." No date and no name, so it opens the
+  chapter on the mind instead. The same entry: "I have been doing some stupid
+  things", "Once outside, it seems immensely slow".
 
 ## The puzzle, measured
 
-Hours in the water were few: about 46 minutes per man per diving day for Team 2 [computed], against at least four
-hours wanted for oceanography. Around one Mark VI dive stood 45 minutes of preparation and 30 to 40 of cleaning.
+Time: 43, 61 and 105 minutes per man per day by team [computed from TR], or 46
+for Team 2 from REP's total; Tolbert and Dowling wanted four hours. Speed: the
+bolted triangle took 49% (TR) or 58% (REP means) longer at Sealab than on land.
 
-## Idea 1: the hands slow down on the bottom
+## Idea 1: the gear and the doorway cut the day short
 
 | Who | Where, when | Method | On how many | Result | How sure, in their words |
 |---|---|---|---|---|---|
-| Miller, Radloff, Bowen, Helmreich | Panama City and La Jolla, 1965 | Timed assembly, two-hand steering, group assembly; land, 20 ft, Sealab | 7 to 21 trials a cell; steering 6 at Sealab | Slower at every step | "The data at hand indicate that a general decrement in human performance occurs between dry-land and shallow-water conditions, and increases under Sealab conditions." The chapter calls itself preliminary |
+| REP behaviour team | Sealab II | Debriefs, questionnaires | Divers of 3 teams | Hatch and diving area the "single most important problem"; prep and cleanup "sometimes discouraged divers from going into the water at all" | Stated as fact |
+| REP, chapters 26 and 27 | Team 3 | A charging line refilled bottles in the habitat | 10 men against 20 | It "allowed them to spend considerably more time in the water than either Teams 1 or 2" | Stated, not tested |
+| TR Table 4 | All teams | Sortie forms | 28 men | Team 3 had more and longer sorties | "cumulative facilitating effect ... increased familiarization" |
 
-For: every form of the triangle, the steering track and the one group assembly. Against: lifting strength fell by only
-4 percent (pulling by 15, REP Table 26). What could bias it: different divers in different columns; about 70
-percent of the dry-land baseline done before the dive; practice (which works against a loss); a tilted, sometimes
-raised platform; wristwatch timing; no spread or test of significance. Verdict: **Holds**, for the timed jobs.
+For: the hatch complaint; Carpenter: "the support activity presented a work
+load far out of proportion to the useful work done"; the gas limit sits near
+the average dive of Teams 1 and 2. Against, or unsettled: Team 3 came last,
+with experience, warmer water (TR p. 3) and better visibility; a refill line
+explains more sorties better than longer ones; the Arawak hose rig, which had
+no gas limit, was also used, and REP's hours for it by team cannot be
+reconciled; TR itself credits familiarization. Cold as a limit: one diver said
+cold made him "impatient and more ready to cut corners or leave jobs
+uncompleted" (TR p. 35); three Team 2 men found heated suits "increase their
+time in the water significantly", with no physical measurements (REP); REP
+chapter 7 says swimmers without heated suits are limited to less than one hour
+of useful work, while Team 3's sorties averaged 62 minutes, which is not the
+same quantity. What could bias it: everything that changed with team order.
+Verdict: **Open**.
 
-## Idea 2: cold is what slows them
-
-| Who | Where, when | Method | On how many | Result | How sure |
-|---|---|---|---|---|---|
-| Sealab II | - | Not separated | - | - | - |
-| Bowen 1968 | Diving tower and flooded quarry | Bare hands, 44 to 72 °F against dry land | Not in abstract | Dexterity losses "proportionate to water temperature" | Abstract |
-| Davis and others 1975 | Not in abstract | 20 °C against 5 °C | 15 divers | Dexterity 17% worse | "Significant deterioration" |
-| Baddeley and Flemming 1967 | Open sea and dry chamber | 10 ft against 200 ft on oxy-helium | 8 divers | Dexterity 31.8% slower at depth; 10% in the chamber | "The diver's efficiency on either breathing mixture is impaired at depth" |
-
-For: cold hands lose skill elsewhere; Sealab men shivered. Against: depth slows hands too, with no cold in the
-dry chamber; anxiety (Baddeley 1966, **not opened**) may add in the open sea. What could bias these: bare hands
-against gloved, other gas mixes, other tasks, abstracts that omit numbers. Verdict: **Open**.
-
-## Idea 3: the head slows too
-
-| Who | Where, when | Method | On how many | Result | How sure |
-|---|---|---|---|---|---|
-| Sealab II team | Land and habitat, 1965 | Two-minute multiplication, three times below | 55 tests before, 66 below | Rose from 24.31 to 27.78 correct | "These data do not demonstrate that there was no mental deterioration during Sealab, but only that, if there was any, it was not gross enough to be detected by this test." |
-| Baddeley and Flemming 1967 | Open sea | Addition in the water, 10 and 200 ft | 8 divers | 14.8% slower on oxy-helium | Abstract |
-
-What could bias the Sealab result: practice; a warm, dry room; the same easy task. What does not fit: reports of
-memory lapses and mistakes (chapter 36, not measured); BOW68 found mental losses in cold water on tasks needing
-attention and short-term memory. Verdict: **Not found** (indoors, by this test).
-
-## Idea 4: fear keeps some men in
+## Idea 2: fear kept some men in
 
 | Who | Where, when | Method | On how many | Result | How sure |
 |---|---|---|---|---|---|
-| Helmreich | La Jolla, 1965 | Mood checklist underwater, set against the diving log | 28 men | Fear against diving time −0.50, against sorties −0.47 | "The more frightened and aroused divers demonstrated inferior performance." Fear is related to performance only at the same time |
+| Helmreich; Radloff and Helmreich as TR reports them | Sealab II | Mood checklist every other day, against the diving log | 28 men | Fear against diving time -0.50 (p<.01); fewer sorties; no link with age or experience | "the divers who reported themselves to be frightened and aroused dove less"; "fear ... is related only to performance at the same time" |
 
-For: arousal shows the same pattern. Against: no significant link with the number of test tasks. What could bias
-it: self-report; many correlations tried; men kept in by stings, headaches, rashes or indoor duties (REP chapter
-27 names these) may report differently; Team 3 had a charging line and longer dives, and HELM does not say he
-adjusted by team; direction of cause unknown. Another analysis of the same men (REP chapter 27) found birth
-order and home town linked to diving time, and age and experience to sorties, where HELM finds age and
-experience unrelated. Verdict: **Holds**, as a correlation.
+For: arousal shows the same; gas losses and the buoyancy incident give reasons
+for fear; TR: "concern for one's own safety may detract from the amount of
+attention one gives to the task". A diver: "So much of your mental capacity is
+devoted to listening to your exhaust ... You're spread pretty thin". Against:
+no significant link with number of tests done (-0.25). What could bias it:
+self-report; many correlations tried; direction unknown; injury, stings and
+indoor duty; Team 3's longer dives. REP chapter 27, correcting within teams,
+looks at other predictors; no fear value was found in its text. Verdict:
+**Holds**, as a correlation.
 
-## The body, not a chapter
+Left out: first-born and only children reported more fear and dived less
+(HELM). It is a second correlate of the same outcome and no part of the chain.
 
-REP chapter 2: "No significant short-time physiological changes occur which resulted in deterioration of the
-aquanauts physical condition." Chapter 28: stress enzymes and other markers raised in the first three to five
-days; intensive sampling of two or three men from each of the first two teams. Chapter 30 (nine men, before and
-after): no drop in maximum oxygen uptake, shorter work time in six, "preliminary". The story says only that no
-harm lowering their condition was found and that stress signs ran high at first.
+## Idea 3: water itself slows the work
+
+| Who | Where, when | Method | On how many | Result | How sure |
+|---|---|---|---|---|---|
+| TR | Land, and a Florida lake, before the submersion | Triangle assembly, two-hand steering; barehanded | Triangle 12 (11 both); steering 14 in the lake | Longer in the lake; 21% on the triangle; 125 to 144 s steering | "consistent trends"; no test of significance |
+
+For: clear, warm water, so no cold, dark or depth; the same men. Against:
+lifting strength changed little at Sealab (not tested in the lake). What could
+bias it: order and practice not given; practice varied "considerably"; mask and
+breathing gear are part of "water". Verdict: **Holds**.
+
+## Idea 4: cold slows them further on the bottom
+
+| Who | Where, when | Method | On how many | Result | How sure |
+|---|---|---|---|---|---|
+| TR | Sealab II | Looked for effect of temperature changes; compared gloves | Sparse | "no evidence that the realtively slight changes in temperature that did occur affected measurable performance" (the scan's spelling); no systematic glove effect | Not a test of 70 °F against 50 °F |
+| BOW68 | Tower and quarry | Bare hands, 44 to 72 °F against land | Not in abstract | Dexterity losses proportionate to water temperature | Abstract |
+| DAV | Not in abstract | 20 against 5 °C | 15 | Dexterity 17% worse | Abstract |
+| BAD67 | Open sea, chamber | 10 against 200 ft on helium | 8 | Screwplate 31.8% slower; 10% in chamber | Abstract |
+
+TR puts its own 23% loss beside BAD67's 32% as comparable. For: cold hands lose
+skill elsewhere. Against: depth may slow hands without cold; DAV found most
+losses came on immersion, not with falling body temperature. What could bias
+the Sealab comparison: gloves against bare hands, murk, floating upside down,
+3 to 6 divers below. Verdict: **Open**.
+
+## Idea 5: pressure and gas dull the mind
+
+| Who | Where, when | Method | On how many | Result | How sure |
+|---|---|---|---|---|---|
+| TR, REP | Land and habitat | Two-minute multiplication | 27 divers | About 3 more correct in the habitat | "not gross enough to be detected by this test" (REP) |
+| TR | - | Argument | - | No reason why going into the water "should have incurred any degradation" | Their view |
+| BAD67 | Open sea, chamber | Addition, 10 against 200 ft | 8 | 14.8% slower; 10% in the chamber | Abstract |
+
+Does not fit: reports of memory lapses and mistakes (REP pp. 267 to 268, not
+measured; REP names information load, stress and lost sleep). Verdict: **Not
+found**, indoors, by this test.
 
 ## What would settle it
 
-The report's authors ask for work on harder plates, to relate difficulty to the loss, and warn that their data do
-not rule out mental loss. The design in the story (same divers, same jobs, land, warm shallow, cold shallow,
-chamber, bottom, with margins; and a bottom team against a surface team on one job) is our proposal. Chapter 2
-lists a comparison "to surface-diver operations" among the aims; no such count was found by searching the text.
+The testers: "much further work is required to achieve definitive conclusions",
+and the complexity hypothesis "deserves more definitive testing". The design in
+the story (same divers, same jobs, land, warm and cold shallow water, chamber,
+bottom, gloved alike; and teams differing only in hatch or gas supply) is our
+proposal. REP's objectives list a comparison with surface divers; no count was
+found.
 
 ## Exhibits
 
-1. **Table, "Where the day went".** Values from REP pp. 184 to 185, 267, the Arawak and oceanography chapters;
-   one row computed and marked so. Misleading if read as one day's log: it gathers four passages.
-2. **Bars, "Bolting a triangle together".** REP Table 27, twelve values in seconds; no intervals were published;
-   trial counts in the caption. Misleading if read as the same men three times.
-3. **Bars, "Sums right in two minutes".** REP Table 29; correct answers; 55 and 66 tests. Misleading without
-   "indoors" and "practice", both in the caption.
-4. **Table, the scorecard.** Our summary.
+1. **Bars, "Time in the water".** 43, 61, 105 minutes, computed from TR Table 4;
+   a mark at 240 from Tolbert and Dowling. No interval was published.
+   Misleading without "our arithmetic" and without the 46 for Team 2; both in
+   the caption.
+2. **Bars, "Bolting a triangle together".** REP Table 27, twelve values in
+   seconds, no interval published; caption gives TR Figure 1's different Sealab
+   values, read from the figure. Gloves are named in each label. Misleading if
+   read as the same men three times.
+3. **Table, the scorecard.** Our summary.
 
-Licence: REP is a United States Government publication; the archive record marks it as not in copyright. Values
-are restated and no figure or page is copied. HELM allows reproduction for purposes of the United States
-Government; only findings are restated. The abstracts are restated.
+Licence: TR and REP are reports made for the US Navy; TR's cover form states no
+limit on distribution in its text layer, and the archive record marks REP as not
+in copyright (first pack). Values are restated; no figure or page is copied.
+HELM and the abstracts are restated.
 
-**A chart Bathys could draw later:** a depth section of the canyon edge off La Jolla from the global depth grid,
-with the habitat at 62 m. It is not drawn: the grid's cell is coarse for a canyon rim, and the site position was
-not checked.
+**A chart Bathys could draw later:** a depth section of the canyon edge off La
+Jolla from the global depth grid. Not drawn: the site position was not checked.
 
 ## The opening picture
 
-Style: **the luminous cross-section on a dark ground** (the murre story uses ink and wash). The story's contrast
-is a small warm room in cold dark water, which that style shows at a glance.
+Style: **the luminous cross-section on a dark ground**. The murre story uses
+ink and wash; this subject is a small warm room in cold dark water, which the
+cross-section shows at a glance.
 
-One wide picture: Sealab II on a sandy, silty floor at 62 m off California, late summer 1965, seen from the side
-with the hull cut open. A steel cylinder about three and a half times as long as it is thick (57 ft by 12 ft),
-painted white, sitting slightly tilted, rounded ends, small ports, a conning tower on top. Entry through the
-floor of the hull at one end, inside a railed shark cage about 8 ft by 12 ft. Inside: cramped, lit warm, a few
-men at bunks and a table. Outside: two divers in black wet suits with hoses or back-worn breathing sets and
-gloves, one bolting a triangle of three flat steel strips, about a foot each, on a small platform by the cage.
-Lamps on the hull; green-black murk with visibility of a few metres; scorpionfish on the bottom. No flags, no
-lettering, no clear blue tropical water, no coral. Caption to say it is an illustration and that the interior
-layout is simplified.
+One wide picture, off California, late summer 1965, hull cut open. A white steel
+cylinder about **4.75 times** as long as it is thick (57.5 ft by 12 ft), with a
+slight list, standing raised on its support base above a silty floor. The
+**shark cage hangs under the hull**, ending about a foot above the base; a diver
+climbs from it by a ladder through a round hatch about 4 ft across. A conning
+tower about 8 ft across and 7.5 ft high on top; eleven small round ports about
+2 ft across. **Cables and hoses run up** to a support ship out of frame and away
+toward shore. Inside: cramped, warm light, a few men in trunks or bare-chested
+(about 90 °F). Outside: a pair of divers in black wet suits and **gloves**, with
+semi-closed breathing sets (breathing bags on the chest and back, not a single
+open-circuit cylinder), one bolting a triangle of three one-foot strips on a
+small platform at the cage. Scorpionfish on the bottom, green-black murk. No
+flags, no lettering, no clear blue water, no coral. The caption says it is an
+illustration and that the interior is simplified. Fittings and measures are as
+the review gives them [review].
 
 ## What happened afterwards
 
-Not told in the story. Sealab III (1969) and the death of Berry Cannon were not researched here, and the account
-of its cause is disputed.
+Not told. Sealab III (1969) was not researched here.
 
 ## What the story must not say
 
-- That depth or cold "caused" the slowing: nothing at Sealab separated them.
-- That the divers' minds were unaffected: one indoor test found no gross loss.
-- That fear "made" men stay in.
-- "Twice as long" for all joint work: one trial.
-- A loss of "37 percent" as a slower time than land without saying what it is a share of.
-- That 46 minutes is every team's figure: it is Team 2's.
+- That the hose, the hatch or cold was shown to set the length of the day.
+- That fear made men stay in.
+- That cold, depth or gas caused the extra slowing at Sealab.
+- That the Sealab steering figure is a result.
+- That the pipe frame took twice as long: one trial against best times, while
+  land times ran from 6 to 40 minutes. It is left out.
+- That the divers' minds were unaffected.
 
 ## Facts shared with existing articles
 
-None found. Sealab appears in the mock-up only in the stories index. The Conshelf Two expedition story shares
-the idea of a house on the seabed and none of the story's facts.
+None: 0 of about 70. A search of the mock-up's scripts for Sealab, aquanaut,
+narcosis, saturation diving, Carpenter and La Jolla found no fact the story
+prints. The Conshelf Two entry shares the idea of a house on the seabed only.
 
 ## What on Bathys it leads to
 
-Atlas: the US Navy, the Conshelf Two expedition, Aquarius Reef Base. No science article that exists fits
-(`pressure-on-a-body` is planned). Data: none yet.
+Atlas: the US Navy, the Conshelf Two expedition, Aquarius Reef Base. No science
+article that exists fits. Data: none.
 
 ## Not opened, and claims resting on less than a full text
 
-- **Not opened:** BOW66, the journal account of the very tests in idea 1, which may give spreads or tests of
-  significance; Radloff and Helmreich, *Groups Under Stress* (1968), the full analysis; Baddeley 1966 on depth
-  and dexterity; the full texts of BOW68, DAV and BAD67.
-- **Abstract only:** every claim from BOW68, DAV and BAD67 (the story's chapter "Cold, or depth?" and one
-  paragraph of "Sums in the warm"). The OpenAlex index supplied the BOW68 and BAD67 abstracts.
-- **Rough scan:** HELM's numbers come from an imperfect optical text layer; its pages were not viewed.
-- **Partly read:** REP chapters other than those named under the source keys.
+- **Abstract only:** all claims from BOW68, DAV and BAD67 (two paragraphs of
+  "What the bottom added", two sentences of "Stupid things", evidence `cold` and
+  `depth`).
+- **Carried from the review, not re-read here:** the Plan of the Day page, the
+  lake depth in REP, the habitat fittings.
+- **Rough scans:** TR's and HELM's text layers have errors; TR's percentages and
+  Table 6 were read from text, not all from images.
+- **Not opened:** the Human Factors version of TR; Radloff and Helmreich, Groups
+  Under Stress (1968); Baddeley 1966; other DTIC reports on Sealab II.
+- **Partly read:** REP and HELM.
