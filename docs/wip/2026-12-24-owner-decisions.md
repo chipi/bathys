@@ -33,6 +33,9 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D23 | May the spike install the web framework and what the extension needs? | "Yes, as the start of the real app": they are installed where the real web app and the extension will live, so the spike's code is the first commit of part 1 and not a throwaway. The stack is the sister project Orrery's (SvelteKit with its static adapter). Closes O92 | RFC-017, RFC-016, RFC-015 (not yet) |
 | D24 | Where do pictures live for the real build? | "Ours committed, others fetched before the build": our own drawings, renders and the owner's photographs are committed after their rights are checked; other people's pictures are fetched by a separate command from their recorded source, checked against a stored checksum, and kept beside the repository. Closes O93 | TA §constraints/hermetic-build, RFC-015, RFC-007 (not yet) |
 | D25 | May the player's toolchain files be copied into this public repository? | "Copy what is generic": files with nothing product-specific (lint and format configuration, a generic CI skeleton) are copied; anything that names the player's services or infrastructure is rewritten. Closes O90 | RFC-016 (not yet) |
+| D26 | Does V1 show the language button? | "Hidden until a second language is ready": V1 has no language button; it appears when the first translated language goes live. Closes O80 | UXS-003, IA, RFC-013 (not yet) |
+| D27 | What does V1 search find? | "Full text": every word of every article and entry is searchable, not only names and one line. Closes O54 | RFC-012, UXS-003 (not yet) |
+| D28 | A photograph at 3 of 5 that shows the real thing | "Yes: a real photo at 3 stays": our drawing replaces a photograph only at 2 or below, or when there is none. Confirms the recipe's rule | ADR-007, the picking-pictures recipe (not yet) |
 
 ## Already said by the owner, found when the writers asked
 
@@ -42,7 +45,6 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | Are the blueprint and logbook styles chosen? | "I love the whole concept of a blueprint and logbook, like a bit of old school." | ADR-008 |
 | Which style for a species plate? | "D as you recommended" (ink and wash) | ADR-008 |
 | Is the article length a floor? | "You tell me what's a good amount of words to have." | My reading: a target set by the recipe, not a floor the owner fixed. ADR-009 |
-| Does a photograph at 3 stay as the hero? | No direct words. | My reading, from the picking recipe: a photograph at 3 of the real thing stays; at 2 or below our drawing replaces it. To confirm |
 
 ## Open
 
@@ -62,7 +64,7 @@ same thing. Grouped by what they hold up; asked in this order.
 
 | # | Question | What waits on it |
 |---|---|---|
-| O30 | Heatwaves against 1982 to 2011 while anomaly maps stay on 1971 to 2000? The temperature record begins in 1981, so it cannot give 1971 to 2000 thresholds. This amends "one baseline in V1" | RFC-014, PRD-002, UXS-005 |
+| O30 | The heatwave baseline. Asked 2026-12-25; the owner's answer: "Research it first". A comparison of what the main heatwave services use is being written | RFC-014, PRD-002, UXS-005 |
 | O31 | An event's page cannot be prerendered from files. May it be a shell filled in the browser, with no link preview? | RFC-015, D3 |
 | O32 | "This month in the ocean": the drawn chart, or the six-source strip of BA-02 §4? | PRD-002, RFC-001, RFC-014 |
 | O33 | When a source is late or a job fails, is the date on the value enough, or does the page say the data is late? | RFC-001, UXS-005 |
@@ -83,7 +85,6 @@ same thing. Grouped by what they hold up; asked in this order.
 | O51 | Must every operator be an organization entry with sources? Seven operator keys have none, and two are partnerships | RFC-004 |
 | O52 | When the platform gives an object its own id, does the Bathys address stay? | RFC-004, TA §contracts/atlas-id |
 | O53 | Does a reader see what was corrected on an entry, or only when it was checked? | RFC-004, RFC-007 |
-| O54 | Is search by name enough for V1, or should a word inside an article find it? | RFC-012 |
 
 ### Science, Lab and the shell
 
@@ -108,7 +109,6 @@ same thing. Grouped by what they hold up; asked in this order.
 
 | # | Question | What waits on it |
 |---|---|---|
-| O80 | Does V1, in English only, show the language picker? | UXS-003 |
 | O81 | Do the other thirteen get their own addresses (`/{locale}/...`)? What does "stable" mean? | RFC-013, RFC-015 |
 | O82 | Are sea names and common animal names translated? May a language go public before a reader of it has checked its scientific text? | RFC-013 |
 
@@ -121,6 +121,7 @@ same thing. Grouped by what they hold up; asked in this order.
 
 ## Changelog
 
+- 2026-12-25 · D26 to D28 answered; the heatwave baseline goes to research first.
 - 2026-12-25 · D23 to D25 answered; O50 set aside by the owner.
 - 2026-12-25 · The "written into" cells brought up to date after the second revision.
 - 2026-12-24 · D18 settled (no guided tours in V1); D20 to D22 answered after the independent review.
