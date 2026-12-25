@@ -141,7 +141,7 @@ The kit (owner, D66). At most three generated pictures an article.
 
 | Picture | Made by | Style | Rule |
 |---|---|---|---|
-| Opening picture, one | The image model | Luminous cross-section on a deep navy, almost black ground; 21:9 | Shows the idea. Its caption says what is true and what the picture simplifies |
+| Opening picture, one | The image model | Luminous cross-section on a deep navy ground where the subject is itself dark (the deep, night, light in water); a daylit scene in the same hand where it is of the surface, the air or the day; 21:9 | Shows the idea. Its caption says what is true and what the picture simplifies |
 | Explainer, up to two | The image model | Encyclopedia cutaway on flat cream paper (`#f4efe4`); 16:9 | No text in the picture. The page sets numbered marks and a key |
 | Diagram | Code, in the page | Lines on the dark ground | Drawn from a formula or from Bathys's data. A schematic says it is not a measurement |
 | Live figure | Code, from a route | The "See it now" box | Its state, date, source and baseline. A sample value is marked as one and carries no "current" mark |
@@ -150,6 +150,10 @@ The kit (owner, D66). At most three generated pictures an article.
 
 The two generated styles, as their briefs begin and end. Keep these words; change the middle, and the palette where
 the subject's own colours differ (living light is blue-green, not amber).
+
+Not every opening is a night scene (owner, 2026-12-25). Before writing the brief, look at the openings of the
+other science articles in the section: if the last two are dark, and the subject allows daylight, ask for daylight
+("in clear daylight, pale sky, sunlit blue-green water" in place of the navy ground; the rest of the words stay).
 
 - Opening: "A luminous scientific cross-section illustration of … , on a deep navy, almost black ground. Side view
   cut through the water: … Fine luminous linework with soft painted glows, like a modern planetarium or
