@@ -26,7 +26,6 @@ export PODCAST_DB_PLANE=player OCEAN_DATA_DIR=$PWD/.data APP_DATA_DIR=$PWD/.data
 mkdir -p .data/app .data/corpus
 
 .venv/bin/python -m podcast_scraper.cli db upgrade --plane player     # platform and ocean tables
-.venv/bin/python -m pytest tests -q                                   # offline tests, real Postgres
 .venv/bin/python -m podcast_scraper.cli curated-import --content ../content             # keys to rows
 .venv/bin/python -m podcast_scraper.cli curated-import --content ../content --verify    # compare only
 .venv/bin/python -m podcast_scraper.cli serve --output-dir .data/corpus --port 18770 --no-static
@@ -35,7 +34,23 @@ docker compose -f compose.yml down                    # your own containers only
 ```
 
 `curated-import` reconciles in full: a row with no file is deleted. With `--verify` it changes nothing and
-exits 1, naming each difference. The tests create a database of their own on the same server and drop it.
+exits 1, naming each difference.
+
+## Check it
+
+From the repository root, with `ocean/.venv` made as above:
+
+```bash
+make ocean-check
+```
+
+It starts a Postgres of its own (`compose.test.yml`, project `bathys-test`, port 55434), runs the tests on it,
+removes it, and never touches the development database. Each module of tests creates an empty database, upgrades
+it to the last migration and drops it; one test compares the result with the tables the code declares.
+`make test-db-up` and `make test-db-down` start and remove that server alone. `PYTEST_ARGS` passes options to
+pytest, and `DOCKER` names another docker command.
+
+No formatter, linter or type checker for Python runs yet: none is installed.
 
 The database password in `compose.yml` is for the local container only and protects nothing.
 No provider data is committed: downloads go to `.data/`, which is ignored.

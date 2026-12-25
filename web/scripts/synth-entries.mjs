@@ -27,7 +27,10 @@ const real = readdirSync(source, { withFileTypes: true })
 		readdirSync(join(source, d.name))
 			.filter((f) => f.endsWith('.json'))
 			.sort()
-			.map((f) => ({ kind: d.name, entry: JSON.parse(readFileSync(join(source, d.name, f), 'utf8')) }))
+			.map((f) => ({
+				kind: d.name,
+				entry: JSON.parse(readFileSync(join(source, d.name, f), 'utf8'))
+			}))
 	);
 
 const copies = Array.from({ length: count }, (_, i) => ({

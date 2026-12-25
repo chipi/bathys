@@ -1,0 +1,39 @@
+name: Web
+
+# The web app's gate: `make web-check`.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - '!web/mockup/**'
+      - 'content/**'
+      - 'Makefile'
+      - '.github/workflows/web.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - '!web/mockup/**'
+      - 'content/**'
+      - 'Makefile'
+      - '.github/workflows/web.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: make web-check

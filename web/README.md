@@ -1,0 +1,17 @@
+# web: the Bathys site
+
+SvelteKit with the static adapter: the build prerenders the pages from the data files in `../content`, or in
+`BATHYS_CONTENT_DIR`. `mockup/` is the reference design and is outside the app's build, lint and tests.
+
+Needs Node 22.13 or later; CI uses Node 24. From the repository root:
+
+```bash
+make web-install    # npm ci, with the pinned versions
+make web-check      # format check, lint, type check, unit tests, production build
+```
+
+In this folder, `npm run dev` serves the site as you edit, `npm run format` applies Prettier and `npm test`
+runs the unit tests alone.
+
+The build validates every data file against its kind's schema in `content/_schema/` and fails on a file that
+breaks it. `tests/build.test.ts` proves it with a broken copy. `make content-check` checks more, across files.

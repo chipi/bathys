@@ -2,7 +2,7 @@ name: bathys-stack
 
 services:
   web:
-    image: caddy:2
+    image: caddy:2.11.9
     ports:
       - "127.0.0.1:18780:80"
     volumes:

@@ -19,7 +19,7 @@ pytestmark = pytest.mark.skipif(
     not os.environ.get("PODCAST_DATABASE_URL"), reason="needs the compose Postgres (README)"
 )
 
-DAY = date(1999, 3, 4)  # outside the real archive's window of interest; cleaned up after
+DAY = date(1999, 3, 4)
 
 
 def synthetic_nc(path: Path, sst_value: float) -> bytes:
@@ -51,21 +51,6 @@ def client_serving(body: bytes, state: str) -> httpx.Client:
     return httpx.Client(transport=httpx.MockTransport(handler))
 
 
-@pytest.fixture
-def clean_day():
-    from podcast_scraper.db.engines import rw_engine
-    from bathys_ocean.tables import ocean_evidence, ocean_observation
-
-    def wipe() -> None:
-        with rw_engine().begin() as c:
-            c.execute(ocean_observation.delete().where(ocean_observation.c.obs_date == DAY))
-            c.execute(ocean_evidence.delete().where(ocean_evidence.c.obs_date == DAY))
-
-    wipe()
-    yield
-    wipe()
-
-
 def test_platform_discovers_the_extension_and_its_seams() -> None:
     from podcast_scraper.extensions import cli_command, job_runner, load_extensions
     from podcast_scraper.db import migrate
@@ -91,7 +76,7 @@ def test_aggregate_skips_land_and_averages_ocean(tmp_path: Path) -> None:
 
 
 def test_job_then_route_with_evidence_and_final_supersedes_preliminary(
-    tmp_path: Path, clean_day: None
+    tmp_path: Path, database: None
 ) -> None:
     from podcast_scraper.server.app import create_app
 
