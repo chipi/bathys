@@ -187,3 +187,26 @@ def test_a_planned_article_and_a_full_one_keep_to_their_fields(content: Path) ->
     assert done.returncode == 1
     assert "test-planned.json: schema:" in done.stdout
     assert "test-light.json: schema:" in done.stdout
+
+
+@pytest.mark.parametrize(
+    "name,change,message",
+    [
+        (
+            "asset/test-sub.json",
+            lambda d: d["relations"].append(
+                {"relation": "operated_by", "to_kind": "organization", "to_id": "whoi"}
+            ),
+            "organization/whoi: no such record",
+        ),
+        (
+            "organization/test-institute.json",
+            lambda d: d.update(pic="alvin"),
+            "picture 'alvin' has no credit record",
+        ),
+    ],
+)
+def test_no_name_stands_without_its_record(content: Path, name: str, change, message: str) -> None:
+    edit(content, name, change)
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1 and message in done.stdout, done.stdout
