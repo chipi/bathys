@@ -21,7 +21,7 @@ import {
 import { graphic, picture } from '#lib/server/media.ts';
 import { release } from '#lib/server/release.ts';
 // The dots' places on the base map stayed with the mock-up when the places moved to content/.
-import routeMaps from '../../../../../../mockup/data/route-maps.json';
+import routeMaps from '#lib/components/feature/route-maps.json';
 
 export type FeaturePlace = Entry &
 	Partial<Omit<Route, 'name' | 'where' | 'base' | 'pos'>> & {

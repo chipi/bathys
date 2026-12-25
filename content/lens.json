@@ -2,7 +2,9 @@
   {
     "term": "gl-anomaly",
     "match": [
-      "anomal"
+      "anomal",
+      "anomaly",
+      "anomalies"
     ],
     "target": {
       "kind": "science-article",
@@ -13,7 +15,8 @@
   {
     "term": "gl-marine-heatwave",
     "match": [
-      "heatwave"
+      "heatwave",
+      "heatwaves"
     ],
     "target": {
       "kind": "science-article",
@@ -35,7 +38,11 @@
     "term": "gl-climatology",
     "match": [
       "baseline",
-      "climatolog"
+      "climatolog",
+      "baselines",
+      "climatology",
+      "climatologies",
+      "climatological"
     ],
     "target": {
       "kind": "science-article",
@@ -59,7 +66,9 @@
     "term": "gl-bathymetry",
     "match": [
       "bathymetry",
-      "seafloor"
+      "seafloor",
+      "soundings?",
+      "sounded the depths"
     ],
     "target": {
       "kind": "science-section",
@@ -69,7 +78,8 @@
   {
     "term": "gl-hydrothermal-vent",
     "match": [
-      "\\bvents?\\b"
+      "\\bvents?\\b",
+      "warm springs"
     ],
     "target": {
       "kind": "science-section",
@@ -79,7 +89,9 @@
   {
     "term": "gl-mpa",
     "match": [
-      "protected area"
+      "protected area",
+      "protected areas",
+      "marine sanctuar(?:y|ies)"
     ],
     "target": {
       "kind": "term",
@@ -101,7 +113,8 @@
     "term": "gl-rov",
     "match": [
       "robots? on a cable",
-      "\\bROV\\b"
+      "\\bROV\\b",
+      "tethered robot"
     ],
     "target": {
       "kind": "science-section",
@@ -123,7 +136,8 @@
     "term": "gl-hov",
     "match": [
       "crewed submersible",
-      "\\bHOV\\b"
+      "\\bHOV\\b",
+      "submersibles?"
     ],
     "target": {
       "kind": "science-section",
