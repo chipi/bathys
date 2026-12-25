@@ -175,15 +175,17 @@ Belongs to the part "Ten days, over and over", below its two paragraphs.
 - Horizontal axis: time, 0 to 10 days. Vertical axis: depth, 0 at the top to
   2,000 m at the bottom, ticks at 0, 1,000 and 2,000.
 - One line, as points (day, depth in metres): (0, 0) surface; (0.25, 1,000)
-  sink; (9, 1,000) drift; (9.25, 2,000) sink further; (9.5 to 9.75, rising)
-  to (9.75, 0); (10, 0) at the surface, sending.
+  sink; (9, 1,000) drift; (9.25, 2,000) sink further; (9.75, 0) rise;
+  (9.79, 0) at the surface, sending, where the line ends. The surface stay is
+  short: under an hour for most floats.
 - The sink and rise durations are schematic, not sourced: only "about 9 days"
   at 1,000 m and the 10-day cycle are. The rise is drawn in the accent colour
   and labelled "measures on the way up"; the drift "drifts with the current,
   about 9 days"; the surface "sends by satellite".
-- A small satellite mark above day 10. Caption: "One standard cycle. A
-  schematic: the times spent sinking and rising are not to scale, and many
-  floats follow other settings. Not a measurement."
+- A small satellite mark above the surface point. Caption: "One cycle of a
+  standard core float. A schematic: the times spent sinking, rising and at the
+  surface are not to scale, and many floats follow other settings. Not a
+  measurement."
 - Wrong if: it shows measuring on the way down as the rule, a long stay at the
   surface, or a float drifting at 2,000 m.
 
@@ -202,7 +204,8 @@ Marks in `figs` are planned positions; they are reset when a picture exists.
   coral; precise, calm, beautiful, readable at a glance. No text, no letters,
   no numbers, no labels, no arrows, no border, no logo." Caption to use: "One
   float's cycle gathered into one view. Real floats are about 1.3 metres long,
-  hundreds of kilometres apart and far smaller against the depth."
+  hundreds of kilometres apart and far smaller against the depth. The glowing
+  line is drawn to show its path; a float gives no light."
 - Explainer `float` (16:9): "A classic illustrated-encyclopedia cutaway
   painting on flat cream paper (#f4efe4), showing one autonomous profiling
   float upright, about 1.3 m tall: a thin antenna and a small sensor head on
@@ -211,16 +214,21 @@ Marks in `figs` are planned positions; they are reset when a picture exists.
   black rubber bladder inside a protective guard. Detailed, realistic gouache
   and airbrush painting in the tradition of twentieth-century natural-history
   encyclopedias: soft even light, natural colour, crisp edges. No text, no
-  letters, no numbers, no labels, no arrows, no border, no logo."
+  letters, no numbers, no labels, no arrows, no border, no logo." The caption
+  in the article adds: "Deep floats that dive furthest are often glass balls."
 - Explainer `blind` (16:9): "A classic illustrated-encyclopedia cutaway
   painting on flat cream paper (#f4efe4), showing a slice of ocean from a
   shallow continental shelf on the left down to a deep abyssal floor, with sea
   ice on the surface at the right; three tiny profiling floats far apart in the
-  upper third of the deep water, one of them under the ice; the water below
+  upper third of the deep water, one of them under the ice, hanging well
+  below it and not touching it; the water below
   them shaded much darker to the sea floor. Detailed, realistic gouache and
   airbrush painting in the tradition of twentieth-century natural-history
   encyclopedias: soft even light, natural colour, crisp edges. No text, no
-  letters, no numbers, no labels, no arrows, no border, no logo."
+  letters, no numbers, no labels, no arrows, no border, no logo." The caption
+  in the article reads "Where floats see little, or report late. The floats are
+  drawn far too large and the sea far too narrow."; the dark water does not
+  mean "never measured".
 - Check: no propeller, no tether, no float on the sea floor.
 
 ## On Bathys
@@ -257,3 +265,31 @@ Marks in `figs` are planned positions; they are reset when a picture exists.
 - How sensors are calibrated, beyond the accuracy figures.
 - The primary papers behind the cases (Hosoda 2009, Lea 2015, the jet and
   heatwave studies): they are cited as the review reports them.
+
+## After the review
+
+The [scientific review](2026-12-25-science-article-argo-review.md) of 25
+December 2026 changed the article. Where the text above disagrees with what
+follows, what follows holds.
+
+- The forecasting test is Lea, Martin and Oke 2014: withholding Argo for a
+  month raises the temperature and salinity innovations, the gap between
+  forecast and later measurements, by 5 % [abstract, read by the reviewer;
+  printed]. It is not "more than 5 %" and not stated as upper-ocean.
+- The heatwave case rests on maps built from many floats' profiles, not on one
+  spot, over 2013 to 2016 and 2019 to 2020.
+- Float life: 80 % of the US core floats deployed in 2018 are still
+  operational in April 2025 (US Argo national report, read by the reviewer).
+- Counts: Argo's pages give from about 3,600 to about 4,000.
+- Money [read]: the GO-BGC notice of 28 August 2026 names an "extreme funding
+  situation"; Bif and Jones (Eos, 24 November 2026) say GO-BGC "ended in 2026
+  with no continuing funding identified"; Eos (13 July 2026) says cuts have
+  slowed US deployments.
+- Deep SOLO floats are housed in glass spheres (Scripps instrument page,
+  [read]).
+- Added to the article: what the floats show about warming, what happens to a
+  dead float, and whether the fleet keeps its size.
+- Sources added: LEA14, JLL16, CRAV17, HOS09, SCAN20, USARGO25, ARGODECL,
+  SIODSOLO, EOS26OHC, EOS26BGC, GOBGC26. Their addresses are in the article
+  file.
+- The pictures' and the diagram's briefs above carry the review's corrections.
