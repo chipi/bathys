@@ -139,8 +139,8 @@
     "model": "nano_banana_3",
     "job_id": "fac194aa-d441-4f6d-a75c-9315f6b6c3ac",
     "prompt": "Scientific illustration of a single adult gray whale (Eschrichtius robustus) in exact side profile, swimming left, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey for the body and a soft pale teal for highlights, in the manner of a modern editorial natural-history plate. Anatomically accurate: robust body, narrow arched head, slate-grey skin heavily mottled with pale patches and clusters of barnacles on the head and back, no dorsal fin but a low hump followed by a row of small knuckles along the rear back, two to five short throat creases, short paddle-shaped pectoral fin, broad notched tail fluke. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
-    "check": "Third correction, after an independent check failed the second on its flukes (docs/research/2026-12-26-corrected-drawings-check.md). By eye: low hump and knuckles, smooth throat, flukes a thin blade seen edge-on. The third version has not been checked independently.",
-    "checked_by": "The coordinating session, by eye, 2026-12-26; an independent check is pending",
+    "check": "Third correction, after an independent check failed the second on its flukes (docs/research/2026-12-26-corrected-drawings-check.md). By eye: low hump and knuckles, smooth throat, flukes a thin blade seen edge-on. The third version has not been checked independently. Second independent check, 2026-12-26: passes: the flukes lie flat and are seen nearly edge-on; hump, knuckles and smooth throat unchanged.",
+    "checked_by": "An independent reader, against agency and reference photographs, 2026-12-26",
     "modifications": [
       "cream ground removed",
       "cropped to the animal",
@@ -196,7 +196,8 @@
       "file": "Scalloped hammerhead (Duane Raver).png",
       "url": "https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead_(Duane_Raver).png",
       "licence": "Public domain"
-    }
+    },
+    "repair": "2026-12-26: see-through patches inside the animal, left by the removal of the paper ground, filled with the paper colour. Independent check: no holes on a dark ground; a pale fringe about one pixel wide remains along the outline."
   },
   "plate-sardine": {
     "model": "nano_banana_3",
@@ -213,7 +214,8 @@
       "file": "Pacific sardine (Sardinops sagax) 01.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:Pacific_sardine_(Sardinops_sagax)_01.jpg",
       "licence": "CC BY 2.5"
-    }
+    },
+    "repair": "2026-12-26: see-through patches inside the animal, left by the removal of the paper ground, filled with the paper colour. Independent check: no holes on a dark ground; a pale fringe about one pixel wide remains along the outline."
   },
   "sketch-humpbacks-polynesia": {
     "model": "nano_banana_3",
@@ -289,8 +291,8 @@
     "model": "nano_banana_3",
     "job_id": "5d41032b-9eb0-43fd-adc2-3396c165926d",
     "prompt": "A single wide explanatory natural-history illustration: an underwater cross-section of the open tropical ocean showing an upwelling dome, in fine dark ink line drawing with a restrained two-colour wash of deep ocean blue-grey and soft pale teal, with small accents of warm coral-orange, in the manner of a modern editorial magazine science plate. A thin layer of warm pale-teal surface water lies over cold deep blue-grey water; in the centre the boundary between them bulges upward into a broad smooth dome that almost reaches the surface. Where the dome nears the surface the water is filled with a dense cloud of tiny coral-orange krill. Two adult blue whales (Balaenoptera musculus: very long slender mottled blue-grey bodies, tiny dorsal fins set far back, broad flat heads) seen from the side, one lunging open-mouthed with expanded throat pleats into the krill, the other approaching. Calm sea surface and open sky above, no land. Soft irregular watercolour edges fading into plain flat cream paper (#f4efe4). Absolutely no text, no letters, no numbers, no labels, no arrows, no frames, no border.",
-    "check": "Corrected version. By eye: the surface is clear; the krill form a cloud below the surface on the dome, in front of the lunging whale's mouth. They sit on the crest, not clearly west of it. Lower resolution than the earlier file (1555 px wide against 2200). Not yet checked independently.",
-    "checked_by": "The coordinating session, by eye, 2026-12-26",
+    "check": "Corrected version. By eye: the surface is clear; the krill form a cloud below the surface on the dome, in front of the lunging whale's mouth. They sit on the crest, not clearly west of it. Lower resolution than the earlier file (1555 px wide against 2200). Not yet checked independently. Independent check, 2026-12-26: fails on where the krill are: the swarm and the feeding whale sit on the crest of the dome, while krill gather west of it. Not redrawn; the served note now says the animals are drawn over the crest to fit the frame. Both lobes of the flukes show, as in the agency's own illustration, and are accepted as drawn.",
+    "checked_by": "An independent reader, 2026-12-26",
     "modifications": [
       "trimmed top and bottom",
       "resized to 2200 px wide"
@@ -619,8 +621,8 @@
     "model": "nano_banana_3",
     "job_id": "1087d149-5a8d-4bea-a50f-328ec341c6c6",
     "prompt": "An explanatory natural-history diagram in ink and watercolour wash: a cross-section of a lava shore with iguanas basking above the waterline, small ones grazing seaweed on the rock bared at low tide, and a large one feeding under water with another swimming down; no text.",
-    "check": "Third correction, after an independent check failed the second on the surface swimmer's legs. By eye: both swimmers are streamlined, legs laid back; a faint shape shows under the surface animal. The third version has not been checked independently. Lower resolution than the first file (1344 px wide against 2200).",
-    "checked_by": "The coordinating session, by eye, 2026-12-26; an independent check is pending",
+    "check": "Third correction, after an independent check failed the second on the surface swimmer's legs. By eye: both swimmers are streamlined, legs laid back; a faint shape shows under the surface animal. The third version has not been checked independently. Lower resolution than the first file (1344 px wide against 2200). Second independent check, 2026-12-26: passes with a note: both swimmers' legs are folded or trailing; a side view cannot show the sideways swimming wave, and the tail reads slender and round, not flattened.",
+    "checked_by": "An independent reader, 2026-12-26",
     "modifications": [
       "trimmed to the drawing",
       "resized to 2200 px wide"
