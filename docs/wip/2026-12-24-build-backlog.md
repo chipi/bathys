@@ -36,7 +36,10 @@ Each one is a data story: a place or an event told with the maps and records the
 | A reuse kit per picture: values, source, licence, citation | The developer audience; every picture comes from a grid |
 | Records on the globe: OBIS occurrences, wrecks, vents | Dots on a render work (Cocos); they need a layer and a legend |
 
-## 3. Science: chapters and terms to add
+## 3. Science: subjects and terms to add
+
+Read on 2026-12-25: Science is now science sections holding science articles (D60 to D62), and the list below is
+kept as it was written on 2026-12-24.
 
 The Science page has four chapters and a glossary of 40 terms from BA-00 §7.
 

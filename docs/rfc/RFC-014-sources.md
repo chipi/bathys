@@ -1,6 +1,6 @@
 # RFC-014 — Sources: each dataset, what is fetched, how often, into which table
 
-> **Status** · Draft v0.5  
+> **Status** · Draft v0.6  
 > **TA anchor** · TA §components/ocean-extension · TA §components/raw-store · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/dataset-snapshot · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-011](RFC-011-tiles.md), [RFC-017](RFC-017-the-spike.md), [ADR-011](../adr/ADR-011-v1-scope.md)  
 > **Closes into** · ADR (pending)  
@@ -131,10 +131,9 @@ RFC-004 and RFC-007.
 
 Every job stores its raw file with a checksum, then its rows with an
 evidence record (TA §contracts/evidence-record), then anything rendered
-(RFC-001). A job registers its
-dataset in `ocean_dataset` with `show` at `to_verify`; only the operator
-command changes it. A route answers nothing from a dataset that is not
-allowed (RFC-002).
+(RFC-001). Its dataset is a row of `ocean_dataset`, whose `show` only the
+operator's command sets (TA §contracts/data-dictionary). A route answers
+nothing from a dataset that is not allowed (RFC-002).
 
 ### The global series
 
@@ -469,6 +468,8 @@ events a day at several minimum areas and the measured size of the grids.
 
 ## Changelog
 
+- v0.6 · 2026-12-25 · Consolidation: the rule for `ocean_dataset` and its `show`
+  is cited from TA, not restated. No decision changes.
 - v0.5 · 2026-12-25 · References repointed: ADR-013 supersedes ADR-003 (D79).
 - v0.4 · 2026-12-25 · `1982-2011` is the default baseline and the reader's
   choice travels in the address (D59); D31 read as the sea surface temperature

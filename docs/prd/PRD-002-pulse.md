@@ -1,6 +1,6 @@
 # PRD-002 — Pulse
 
-> **Status** · Draft v0.4 · 2026-12-25  
+> **Status** · Draft v0.5 · 2026-12-25  
 > **Sources** · BA-02 §4, ADR-011, the owner's decisions D5, D6, D9, D19, D31, D33 to D37, the mock-up
 > (`web/mockup/pulse.html`, `event.html`), the [heatwave baseline research](../research/2026-12-25-heatwave-baselines.md)  
 > **Audiences** · curious-non-specialist, diver, student-researcher, developer-data-user (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher, PA §audiences/developer-data-user)  
@@ -69,7 +69,7 @@ and whether an authority has spoken since, and a corrections box says what has b
 From here he goes to the Sargasso Sea, back to all open events, or to the event on the Globe.
 
 On a phone, Pulse is the second button of the bottom bar. With the Science Lens on, words such as heatwave or anomaly
-are marked, and a note says what each means and leads to the chapter that explains it.
+are marked, and a note says what each means and leads to the science article that explains it.
 
 ## Why now
 
@@ -121,6 +121,7 @@ the threat that matters most.
 
 ## Changelog
 
+- v0.5 · 2026-12-25 · Consolidation (D60): "science article" replaces "chapter".
 - v0.4 · 2026-12-25 · The open thread on the share picture says who makes it (D79).
 - v0.3 · 2026-12-25 · The whole record at release (D31); a share picture for an event's link (D33); the six-source
   strip (D34); the state of every data block (D35); the error estimate in the evidence only (D36); a reader's choice of

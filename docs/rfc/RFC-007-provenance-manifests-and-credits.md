@@ -1,6 +1,6 @@
 # RFC-007 — Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages
 
-> **Status** · Draft v0.8
+> **Status** · Draft v0.9
 > **TA anchor** · TA §contracts/curated-files · TA §contracts/curated-json · TA §contracts/dataset-snapshot · TA §components/rendered-assets · TA §constraints/every-fact-has-a-source · TA §constraints/rights-never-inferred · TA §constraints/no-provider-data-in-repo · TA §constraints/no-machine-made-text
 > **Related** · BA-06 (the provenance principle and record shapes), BA-04 §10.3, ADR-004, ADR-007, ADR-008, PRD-007, RFC-004 (verification status), the mock-up's Credits, Colophon and Library pages
 > **Closes into** · ADR-NNN (pending): provenance manifests and the build gate; ADR-NNN (pending): the Credits and Colophon pages
@@ -289,7 +289,9 @@ references, without naming a product. It prints no brief.
 
 The record of a drawing that the site serves holds the file, aspect, style,
 date, name, scientific name, look, labels, note, length, the generic word for
-the tool, and what it was checked against (TA §contracts/curated-files). The
+the tool, what was changed (`modifications`, from the house-graphics recipe;
+no served record has it yet), and what it was checked against (TA
+§contracts/curated-files). The
 brief, the check note, the checker, the model and the job are in the record
 beside the recipe and are never served (D12, D49).
 
@@ -461,6 +463,8 @@ visual reference, not the evidence.
 
 ## Changelog
 
+- v0.9 · 2026-12-25 · Consolidation: the served record of a drawing lists
+  `modifications`, as the house-graphics recipe and TA have it.
 - v0.8 · 2026-12-25 · The served record of a drawing and the record beside the
   recipe stated field by field, as TA has them; the gate also refuses a served
   checker (D12, D49).

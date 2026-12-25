@@ -6,15 +6,15 @@
 
 ## Where the pilot leaves us
 
-Every step of the spike that can run has run. Twelve pass. One fails on a point only the owner can settle (the
-operator "International partners", O98). One fails outright: the platform cannot draw a picture for an event, and
+Every step of the spike that can run has run. Twelve pass. One failed on a point only the owner could settle (the
+operator "International partners"; settled since, D82). One fails outright: the platform cannot draw a picture for an event, and
 Bathys draws its own (D79). One waits: scheduled jobs, until the platform's change lands on the branch Bathys is
 pinned to (D77); until then jobs are run by hand (D80).
 
 What exists and is kept (D23): the extension in `ocean/` with six migrations, nine routes and 50 extension tests;
 the web app in `web/` that prerenders an Atlas entry from a data file, with 10 web tests; 43 entries as data files in
-`content/`, checked by a script; a local stack in `stack/`. The toolchain exists: make targets for all of it and CI,
-green on commit `73d79aa` ([findings](findings/toolchain.md)). What does not exist: any page of the app that looks
+`content/`, checked by a script; a local stack in `stack/`. The toolchain exists: make targets and CI, six workflows
+green on commit `2aa760c` ([findings](findings/toolchain-2.md)). What does not exist: any page of the app that looks
 like the mock-up.
 
 ## The order
@@ -29,27 +29,28 @@ part that produces their evidence.
 
 ### 1. The toolchain
 
-Done: make targets for the extension's tests, the web app's lint, type check, tests and build, the content check and
-the stack; CI that calls them. The web build validates each data file against its schema. What is not in it: the
-content workflow, written, not committed and held until O98 is settled, because the check fails on the two missions
-with the operator `intl`; a secret scan; a Lighthouse target; any lint or type check of the Python code
-([findings](findings/toolchain.md)).
+Done, in commit `73d79aa` and completed in `2aa760c`: make targets for the extension's tests, the web app's lint,
+type check, tests and build, the content check and the stack; format and lint of the Python code and a secret scan
+(D88); CI that calls them, the content workflow among them. The web build validates each data file against its
+schema. What is not in it: a Lighthouse target and a type check of the Python code
+([findings](findings/toolchain-2.md)).
 
 ### 2. Part 1, the static site
 
 Where the two streams become one. Today the content lives in the mock-up's script files and the app renders one
 plain page. Part 1 moves both:
 
-- **Content becomes files.** Science articles, stories, feature articles and every catalogue entry move from the
-  mock-up's scripts into `content/`, each kind with its schema. The recipes change one line: where the writer's
-  file goes. From that day a writer's agent and the app work on the same file.
+- **Content becomes files.** The 43 mission and asset entries already are, and the files are their only home (D84).
+  Science articles, stories and feature articles move from the mock-up's scripts into `content/` at the start of Part
+  1, in one scripted step (D84), each kind with its schema. From that day a writer's agent and the app work on the
+  same file. When organizations, places and species move is open (O102).
 - **The app becomes the site.** The shell, Home, the Atlas with its catalogues and entry pages, feature articles,
   Science on its three levels with the Lens, Stories, search, Sources, Credits, Colophon and Library, each built
   against its visual contract and checked against the mock-up page it replaces.
 - **Done when:** as [RFC-016](../rfc/RFC-016-development-and-operations.md) §7 defines a done part.
 
-The content stream does not wait for this. It keeps producing in the mock-up's shape until the files move, and
-the move is a script, as the 43 entries were.
+The content stream does not wait for this. It keeps producing written pieces in the mock-up's shape until they
+move.
 
 ### 3. Part 2, the data side
 
@@ -74,30 +75,28 @@ both parts and is the largest unknown on a phone.
 
 | Kind | Have | V1 | The gap | Written today in | Day the file becomes the only source |
 |---|---|---|---|---|---|
-| Science articles | 8, all reviewed | 30 to 50 | 22 to 42 to write, up to three generated pictures each (D66); 3 sections lack their 101 | the mock-up's scripts | not set |
-| Stories | 6 reviewed | 18 (D38) | 12 more, or a smaller number the owner sets; Cousteau has none | the mock-up's scripts | not set |
-| Feature articles | 8 | not fixed | wrecks and places need the recipe revised | the mock-up's scripts | not set |
-| Catalogue entries | 43 as files (missions and assets) | every kind | dates on every entry; organizations, places, species as files | the mock-up's scripts, converted to files | not set |
+| Science articles | 8, all reviewed | 30 to 50 | 22 to 42 to write, up to three generated pictures each (D66); 3 sections lack their 101 | the mock-up's scripts | start of Part 1 (D84) |
+| Stories | 6 reviewed | 18 (D38) | 12 more, or a smaller number the owner sets; Cousteau has none | the mock-up's scripts | start of Part 1 (D84) |
+| Feature articles | 8 | not fixed | wrecks and places need the recipe revised | the mock-up's scripts | start of Part 1 (D84) |
+| Catalogue entries | 43 as files (missions and assets) | every kind | a source on every fact; dates on every entry; organizations, places, species as files | missions and assets in their files; the other kinds in the mock-up | 2026-12-25 for the 43 (D84); the rest open (O102) |
 | Other | | | the Library's links sorted; group introductions; a Lens note on every page | the mock-up | not set |
 
 One loop makes each piece: a writer's agent from the recipe, an independent review, the review applied word for
 word, a second pass on what changed. Two things were learned that the plan must carry: no draft has passed its
 first review, and a picture's brief is reviewed before the picture is made.
 
-### A gap: nothing enforces the source rule
+### A gap: nothing enforces the source rule yet
 
 The independent read called this the largest unstated risk. The owner's rule is that a missing source fails the
-build (D11). Nothing enforces it today:
+build (D11), and sourced means per fact in the catalogue and per piece in writing (D83). Nothing enforces it today:
 
-- `make content-check` runs the check with its source check off.
-- With it on, 164 of 164 facts and three assets carry no source
-  ([findings](findings/spike-step-2.md)).
-- The converter from the mock-up removes the mission and asset files before it writes them, so a source added to a
-  file by hand is lost on a second run (the same findings).
+- `make content-check` and the Content workflow run the check with its source check off.
+- With it on, 164 of 164 facts and three assets carry no source ([findings](findings/spike-step-2.md)).
+- The converter from the mock-up is retired for the 43 entries (D84), but its script is still in the tree and
+  rewrites the mission and asset files if run.
 
-**Proposed, for the owner, not decided:** for each kind of content, a cut-over day after which its file is the only
-source, the converter no longer runs for that kind and its source check is on; and the sourcing of every fact as a
-named piece of work with an owner, not left to the build of Part 1.
+**Proposed, not decided:** the sourcing of every fact as a named piece of work with an owner, after which the source
+check is turned on, and not left to the build of Part 1.
 
 ### Before release
 
@@ -115,17 +114,18 @@ deployment, which lives outside this repository; the final design critique.
    passed it.
 4. **Who reads the dataset terms,** and what is done if a provider's terms forbid redistribution of tiles (O99 for
    the temperature record).
-5. **The source rule:** the cut-over day for each kind, and who sources the facts (the gap above).
+5. **The source rule:** who sources the facts, and when the source check is turned on (the gap above). The cut-over
+   for the 43 entries and for the written pieces is decided (D84); for the other kinds it is open (O102).
 
 Decisions the first weeks need:
 
 | # | Question | Needed by |
 |---|---|---|
-| 6 | Which body operates each of the two missions with the operator `intl` (O98) | The content workflow and a green content check |
+| 6 | Decided (D82): the two missions name no operator. Left of O98: the entry for `uaf`, and whether `cameron` is the person or the partnership | The organization files of Part 1 |
 | 7 | Whether days are added to mission and asset files by hand or derived (O100) | The place timeline; the files of Part 1 |
 | 8 | Whether a preview address is public while entries are unsourced | The first preview of Part 1 |
 | 9 | Three new dependencies, each needing approval: a chart library, a library for the picture variants, the translation library (TA proposes Paraglide-js) | Part 1 |
-| 10 | Lint and type tools for the Python code | The next extension work |
+| 10 | A type check tool for the Python code (format and lint are decided, D88) | The next extension work |
 | 11 | Who makes the daily runs by hand, and whether release waits for platform issue 2836: without a run, by hand or scheduled, a daily value reads "late" within days (RFC-001 §6) | Part 2; the release |
 | 12 | Where the fetched third-party pictures (D24) live for CI | The first build of Part 1 in CI that shows them |
 | 13 | What Part 1's dataset file is: `datasets.json` comes from an export command of the extension, and Part 1 needs no platform | Sources and Credits |
@@ -141,6 +141,9 @@ the platform's scheduled jobs arrive before Part 2 needs them.
 
 ## Changelog
 
+- 2026-12-25 · Consolidation (D81 to D88): the toolchain is done (commits `73d79aa` and `2aa760c`); the installs
+  once open are approved (D81, D88); O98's two missions are closed (D82); when each kind of content moves to files
+  (D84); what is sourced (D83).
 - 2026-12-25 · Brought to the day's state after an independent read: the toolchain exists; step 0; the tile figures
   are temperature's; "done" is RFC-016's (D20); the content counts; the unenforced source rule (D11) as a gap; the
   decisions of the first weeks. The installs once listed as open were approved (D81).

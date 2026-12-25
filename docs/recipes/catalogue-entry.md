@@ -44,6 +44,12 @@ of the [owner's decisions](../wip/2026-12-24-owner-decisions.md).
 
 ### 2. Write the record
 
+**A mission or a research asset is its file in `content/`** (`mission/{id}.json`, `asset/{id}.json`). Since 2026-12-25
+the file is the entry's only home (D84): a fact is changed there, and the converter from the mock-up is not run for
+these two kinds, since it rewrites the files. Each fact of the file names its source (D83), and a mission names its
+operator or says in `no_operator` why it has none, never both and never neither (D82, D85). The shape is TA
+§contracts/curated-files. The record below is the mock-up's, which draws the screens and holds the other kinds.
+
 ```js
 { id: "kebab-case-id", name: "…", kind: "<a kind of this catalogue>", type: "what a reader would call it",
   org: "<a key of ORGS>", status: "active",      // active, retired, historic, running, complete, commissioning, unverified
@@ -70,7 +76,8 @@ of the [owner's decisions](../wip/2026-12-24-owner-decisions.md).
   and leave `org`, `status` and `years` out.
 - **Every operator has an entry** (D40), a person and a partnership included, so that an operator chip never leads
   nowhere. When a record names an operator, open `window.ORG_ITEMS` in `orgs-data.js`; if the key has no record there,
-  write one in the same change, sourced like any entry. Seven keys of `ORGS` had none on 2026-12-25 and get one. A
+  write one in the same change, sourced like any entry. Of the seven keys of `ORGS` that had none, five have one;
+  `uaf` is to write (open: O98), and `intl` is gone (D82). A
   partnership is kind `net` (proposed, RFC-004). The kind of a person is not settled (RFC-004, open question 5): ask
   before writing one.
 - **Say when you checked it** (D42). Add `checked: { on: "YYYY-MM-DD", by: "…" }` beside `v`: the day you read the

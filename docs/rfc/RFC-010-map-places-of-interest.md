@@ -1,6 +1,6 @@
 # RFC-010 — Places of interest on the Globe: pins, tiers, cards and the way down
 
-> **Status** · Draft v0.6
+> **Status** · Draft v0.7
 > **TA anchor** · TA §components/globe-engine · TA §components/tile-set · TA §components/rendered-assets · TA §contracts/route-table · TA §contracts/curated-files · TA §contracts/atlas-id · TA §constraints/performance-gate · TA §constraints/webgl2-with-fallback
 > **Related** · PRD-001, BA-02 §9 and BA-04 §19 (models at places of interest, owner, 2026-12-24), ADR-001 (CesiumJS), ADR-006, ADR-010, ADR-011, IA §url-structure, RFC-004 (content model), RFC-007 (provenance, variants), RFC-008 (tours, after V1), the mock-up's Home, Globe and Atlas pages, prototype 01
 > **Closes into** · ADR-NNN (pending): the place-of-interest record and its tiers; ADR-NNN (pending): 3D models and tracks on the Globe
@@ -17,7 +17,7 @@ a seamount where hammerheads school, the corridor blue whales follow, a
 heatwave's footprint. Pressing one opens a small card whose button opens
 the entry's Atlas panel over the Globe (D17); zooming in brings more
 detail, down to a model of the wreck or the reef; and every panel leads to
-the Science chapter that explains what is seen.
+the science article that explains what is seen.
 
 Orrery does this for the Moon and Mars: per-site pins tinted by nation,
 four tiers chosen by how large the site is on screen (a glyph, a 3D
@@ -61,8 +61,8 @@ models.
   card and opens its entry. After V1 the diver zooms in and the wreck appears
   as a model on the EMODnet seafloor at 30 m.
 - A student turns on Life, sees the Cocos–Galápagos corridor drawn as
-  tracks of tagged hammerheads, taps a stop, and reads the Science
-  chapter on seamounts.
+  tracks of tagged hammerheads, taps a stop, and reads the science
+  article on seamounts.
 - A visitor shares a highlight's Globe address
   (`/globe?hero={id}`, IA §url-structure); the link opens the Globe there
   with the card open. The address of the Lucky Strike entry,
@@ -77,7 +77,7 @@ models.
 ## Goals
 
 1. One record for every place of interest, whatever the layer, linked to
-   its Atlas entry and its Science chapters.
+   its Atlas entry and its science articles.
 2. Detail that grows with zoom, chosen by size on screen, capped per
    place (the walk-around models and the water column after V1).
 3. Every tier names its source, its resolution and its uncertainty.
@@ -191,8 +191,8 @@ map exists, the track is drawn as a corridor, said to be approximate.
   §contracts/route-table, routes 7 to 9) with their loading and unavailable
   states are drawn in the panel for one place. A press on the other layers
   is not drawn yet.
-- **Science.** The panel and the entry lead to the Science chapters the
-  place links to, through the Science Lens (in V1, D5), and a chapter lists
+- **Science.** The panel and the entry lead to the science articles the
+  place links to, through the Science Lens (in V1, D5), and a science article lists
   the places that show it. The build checks links both ways.
 - **Source card** at tier 2 and 3, after V1 with them: the imagery's source,
   resolution and product, and the position's uncertainty in metres.
@@ -326,6 +326,7 @@ tier 3, and the phone holds the gate with ten places above tier 0.
 
 ## Changelog
 
+- v0.7 · 2026-12-25 · Consolidation (D60): "science article" replaces "chapter".
 - v0.6 · 2026-12-25 · V1 is curated wrecks, reefs and vents; bulk layers and
   walk-around models after V1, and the tiers and models section with them
   (D29, D30, closes O23); one card button, "Show all" only where the layer is

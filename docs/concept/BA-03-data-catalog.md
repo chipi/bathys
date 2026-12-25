@@ -2,7 +2,10 @@
 
 ## BA-03 · Data / Content Catalog
 
-> v0.5 · Draft · December 2026
+> v0.6 · Draft · December 2026
+> What changed in v0.6 (2026-12-25): the consolidation; "science articles" replaces "Science
+> chapters" (D60).
+>
 > What changed in v0.5 (2026-12-25): a private repository's name is left
 > out.
 >
@@ -875,7 +878,7 @@ Habitats share most vessel fields plus additional habitat-specific fields. `moth
 ### 6.6 Science Reference Content
 
 Full bibliography is maintained on the Credits page of the Data surface. DOI-linked. See Appendix A.
-Papers are cited sources only (method blocks, Science chapters, this appendix). They are never ingested as content.
+Papers are cited sources only (method blocks, science articles, this appendix). They are never ingested as content.
 
 ### 6.7 Library Content
 

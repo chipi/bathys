@@ -73,7 +73,7 @@ proposed).
 
 | What the reader sees | Part | Source | Needs from the platform |
 |---|---|---|---|
-| A feature article, a Science chapter, the glossary | All of it | Files, prerendered | Nothing |
+| A feature article, a science article, the glossary | All of it | Files, prerendered | Nothing |
 | An Atlas page (asset, mission, organization, place) | Card, text, pictures, links to other curated entries | Files, prerendered; links resolve by id at build | Nothing |
 | An Atlas page | Timeline, data panels, evidence | Extension tables, API at run time | `ocean` routes; rows keyed by the file's id |
 | Species | Curated cards | Files, prerendered | Nothing |
@@ -370,6 +370,8 @@ written. What it found, and where this version answers it:
 
 ## Changelog
 
+- 2026-12-25 · Consolidation (D60): "science article" replaces "Science
+  chapter" in §3.2.
 - 2026-12-24 · The order of §4 (documents one at a time) is replaced by [the definition set](2026-12-24-definition-set.md): every document in one pass, in waves, on the owner's instruction.
 
 - 2026-12-24: first version, after the owner asked for a plan toward the

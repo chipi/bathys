@@ -2,7 +2,7 @@
 
 ## BA-00 · Introduction
 
-> v0.8 · Draft · December 2026
+> v0.9 · Draft · December 2026
 > Written last, read first. Entry point to the Bathys concept
 > package. Seven documents total.
 > What changed in v0.4: scope is narrowed to the ocean. News,
@@ -166,7 +166,7 @@ On 2026-12-24 the owner amended D2: V1 is everything the mock-up shows,
 not thin slices (ADR-011). It is one V1 and one release, built in three
 parts (D20): the static site, then the data side, then the Globe. Where this
 package names slice 1 or slice 2, read the part of V1 it describes. The
-owner's answers, D1 to D57, are recorded in
+owner's answers, D1 to D88, are recorded in
 `docs/wip/2026-12-24-owner-decisions.md`, and this package cites them by
 number.
 
@@ -1572,6 +1572,7 @@ See Bühlmann ZHL-16C.
 
 ## Changelog
 
+- v0.9 · 2026-12-25 · Consolidation: the register runs to D88.
 - v0.9 · 2026-12-25 · Glossary: 101, explainer, opening picture, science article, science section and the short version
   added; chapter (Science) points to science article; Science (surface) and Lens note corrected (D60 to D62, D65, D66).
 - v0.8 · 2026-12-25 · Glossary: nineteen entries corrected after the scientific review of the Science openers and the glossary (`docs/research/2026-12-25-science-openers-review.md`, section 4): abyssal plain, abyssal zone, baseline, bathymetry, bioluminescence, bleaching alert, chemosynthesis, eDNA, hadal zone, HOV, hydrothermal vent, mesopelagic zone, MPA, OISST, phytoplankton, SOFAR channel, thermocline, thermohaline circulation, xenophyophore.

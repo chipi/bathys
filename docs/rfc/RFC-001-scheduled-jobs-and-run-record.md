@@ -1,6 +1,6 @@
 # RFC-001 — Scheduled jobs of the extension and their run record
 
-> **Status** · Draft v0.6  
+> **Status** · Draft v0.7  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/data-dictionary · TA §constraints/idempotent-jobs · TA §constraints/raw-files-immutable  
 > **Related** · [RFC-017](RFC-017-the-spike.md) (the spike), [RFC-002](RFC-002-pages-api-conventions.md) (the pages' API), RFC-014 (sources), ADR-014  
 > **Closes into** · ADR (pending)  
@@ -118,14 +118,9 @@ replaces the direct use of the second.
 an initial load, the jobs are run by hand with the one-shot commands when
 needed (TA §contracts/scheduled-jobs).
 
-**What the platform builds** (D77; platform issue 2836): its accepted design,
-RFC-141 §7, first phase, on the branch Bathys is pinned to. It gives an
-extension a seam for data jobs and a worker with its own schedule file and no
-port. Job rows stay in the pipeline's run table, marked by a `job_kind`
-column, under a natural id of their own; a run is claimed by
-insert-or-nothing; the sweep at start closes only the worker's own dead rows.
-TA §contracts/scheduled-jobs holds the shape, and what the platform left out
-of it.
+**What the platform builds** (D77; platform issue 2836) is the first phase of
+its accepted design for data jobs, RFC-141 §7; TA §contracts/scheduled-jobs
+holds its shape and what it leaves out.
 
 **What Bathys does when it lands:** the job moves from `job_kinds` to
 `data_jobs`, the trigger and the wrapper are deleted, and step 7 of the spike
@@ -167,14 +162,11 @@ chlorophyll add `currents.daily` and `colour.daily` on the same condition
 Every attempt writes the platform's run record (D54). With data jobs the
 platform writes it, and retries and stale marking are the platform's too.
 
-Beside it the extension keeps `ocean_run` (TA §contracts/data-dictionary), for
-what Bathys's routes read and the platform's record does not carry: the
-dataset, the source period, the count of records written, the newest day of
-value held, and the id that ties the row to the platform's record. Which
-columns stay is decided when the platform's record exists to compare with.
+Beside it the extension keeps `ocean_run` for what Bathys's routes read and
+the platform's record does not carry; its columns and status words are TA
+§contracts/data-dictionary. Which columns stay is decided when the platform's
+record exists to compare with.
 
-- The status vocabulary is the platform's: `running`, `succeeded`, `failed`,
-  `stale`.
 - A period the provider has not published yet is a success that wrote no
   records, not a failure.
 - A failed job leaves its failure: the record is written apart from the job's
@@ -392,6 +384,8 @@ the same commit.
 
 ## Changelog
 
+- v0.7 · 2026-12-25 · Consolidation (D77, D80): the copies of the platform's job
+  shape and of the `ocean_run` columns are replaced by citations of TA.
 - v0.6 · 2026-12-25 · References repointed: ADR-014 supersedes ADR-005 (D77, D80).
 - v0.5 · 2026-12-25 · From spike step 7: nothing schedules an extension's job in the public posture, and the trigger that
   worked stands on internals that are public nowhere. The platform builds its data jobs (D77, issue 2836); until then

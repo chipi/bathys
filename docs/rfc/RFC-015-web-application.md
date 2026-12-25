@@ -1,6 +1,6 @@
 # RFC-015 — The web application: prerendering, routing, the shell, the globe's loading
 
-> **Status** · Draft v0.8  
+> **Status** · Draft v0.9  
 > **TA anchor** · TA §components/web-app · TA §components/science-lens · TA §constraints/hermetic-build · TA §components/globe-engine · TA §components/search-index · TA §contracts/curated-files · TA §contracts/route-table · TA §constraints/no-browser-storage · TA §constraints/performance-gate · TA §stack  
 > **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [RFC-002](RFC-002-pages-api-conventions.md), RFC-004 (content model), [RFC-011](RFC-011-tiles.md), [RFC-012](RFC-012-search.md), [RFC-017](RFC-017-the-spike.md)  
 > **Closes into** · ADR (pending)  
@@ -31,28 +31,9 @@ carries over from the mock-up.
 ## What exists
 
 The spike built the first pages, and its code is kept (D23;
-[RFC-017](RFC-017-the-spike.md), steps 3, 4, 6 and 13). TA §components/web-app
-holds the list; in short:
-
-- the app in `web/`, at the versions of TA §stack (SvelteKit 2 with its static
-  adapter, Svelte 5, TypeScript, Vite 5);
-- the entry page `/atlas/{kind}/{id}`, prerendered from `content/`, with its
-  facts, its own relations and its sources. It is a page, not yet a panel, and
-  it links to no catalogue;
-- a place page, which is the entry page with a timeline that calls route 8,
-  run on a place file made up for the test;
-- one event shell, which the web server answers for every address under
-  `/atlas/event/`. Without scripts it reads as a heading and a line saying that
-  it needs them;
-- `release.json`, the commit the content was read at, to compare with route 17;
-- a schema check of every data file in the build, with Ajv
-  (`web/src/lib/server/schema.ts`), and a test that builds the site on a file
-  that breaks its schema and expects the build to fail
-  (`web/tests/build.test.ts`);
-- the gate `make web-check`: format, lint, type check, unit tests and the
-  production build (RFC-016 §2).
-
-No other page of the mock-up is built.
+[RFC-017](RFC-017-the-spike.md), steps 3, 4, 6 and 13). What is built, the
+schema check of every data file among it, is TA §components/web-app; its gate
+is `make web-check` (RFC-016 §2). No other page of the mock-up is built.
 
 ## Use cases
 
@@ -95,12 +76,8 @@ show, and each route lists its own addresses to the prerenderer, so a
 file that no page links to is still built. A file that fails the check
 fails the build.
 
-As built, the loader checks each file against its kind's schema with Ajv (D81),
-the same files and the same rule as `scripts/content_check.py`, and fails on a
-folder with no schema, on an id that is not the file's name and on a relation to
-a missing file of a kind that has files. An organization has no file, so its
-relation reads as the bare id. The build does not check that a fact has a
-source; that is `content-check`'s ([findings](../wip/findings/toolchain.md)).
+What the loader checks today is TA §components/web-app. The build does not
+check that a fact has a source; that is `content-check`'s.
 
 | Address | Built from | Data at run time |
 |---|---|---|
@@ -121,14 +98,13 @@ source; that is `content-check`'s ([findings](../wip/findings/toolchain.md)).
 The two instruments, and the echo timer, are components inside the science
 section pages, not a page of their own (D44; RFC-018).
 
-**Science is built from files** (D60; the shapes are RFC-004 §3). One file per
-science section holds its name, its line, its 101, its instrument where it has
-one and the ordered list of its science articles; one file per science article
-holds its content and its relations. The loader reads both, and each route
-lists its addresses to the prerenderer: the ten sections and every science
-article under its section. The check fails the build when a section lists a
-science article that has no file, when a file's section does not list it, or
-when a related entry, term or data view does not exist. Proposed: a release
+**Science is built from files** (D60; the shapes are TA
+§contracts/curated-files, "Science section" and "Science article"). The loader
+reads both, and each route lists its addresses to the prerenderer: the ten
+sections and every science article under its section. The check fails the
+build when a section lists a science article that has no file, when a file's
+section does not list it, or when a related entry, term or data view does not
+exist. Proposed: a release
 build also fails on a science section with no 101, and on a science article
 that is not full (the mock-up's "short piece" and "planned" states, UXS-007),
 because V1 ships neither. The addresses are the V1 scope note's proposal, on
@@ -213,11 +189,9 @@ has been tried.
 
 The path names the thing. In V1 the query holds what IA §url-structure
 lists: `img` and `hero` for what is open, and `lens=on` for the Science
-Lens. It also carries the reader's choice of heatwave baseline (D59): Pulse,
-an event's page and the Globe's heatwave layer open on 1982-2011, a choice of
-1991-2020 is a query as `lens=on` is, and the Globe follows it. Proposed: the
-query is `baseline`, the links on a page keep it, and a prerendered page reads
-it once it is in the browser. `tour`, `ep` and `t` belong to the tour player, and V1 has none
+Lens. It also carries the reader's choice of heatwave baseline (D59; TA
+§components/web-app). A prerendered page reads it once it is in the browser.
+`tour`, `ep` and `t` belong to the tour player, and V1 has none
 (D18). Science uses paths for a science section and a science article, and fragments
 only for the landing's zones and glossary terms. Parameters are read once the
 page is in the browser, since a prerendered file is the same for every query. Filters, view, layers, zoom
@@ -226,15 +200,10 @@ quality tier is detected on each visit. A value read from the address that
 matches nothing is ignored. None of this is built: the pages of the spike read
 no query, and every route call sends `baseline=1982-2011`.
 
-The Lens is in V1 on every surface (D5) and is drawn in the mock-up
-(`web/mockup/mockup.js`, function `scienceLens`): switched on, it stays on
-along the links that are followed. A prerendered page reads `lens=on` once
-it is in the browser. TA §components/science-lens holds what the Lens is:
-what is marked comes from a vocabulary file, where the mock-up hard-codes
-a list of patterns. Whether marks are matched in the browser or resolved
-at build, which does not reach the blocks filled from routes, is open
-(question 6). Every page gets at least one note before V1, and the empty
-message stays as a safety net (D43).
+What the Lens is, its `lens=on` state and what it marks, is TA
+§components/science-lens (D5, D43). A prerendered page reads `lens=on` once it
+is in the browser. Whether marks are matched in the browser or resolved at
+build is open (question 6).
 
 RFC-010 gives each track stop an id that can be part of the address. IA has
 no such query (question 2).
@@ -264,11 +233,9 @@ place's timeline is a heading over an empty space.
 
 **Every data block also shows its state: current, late or unavailable** (D35).
 One component does it for every block; its three appearances are the visual
-contracts' matter. A block learns the state from its own route's call. A call
-that fails or times out is unavailable, decided in the browser. A route that
-returns a dated value says its `state`, `current`, `late` or `unavailable`
-(TA §contracts/route-table), by the rule RFC-001 proposes; the page keeps no
-list of its own of how often each source publishes.
+contracts' matter. A block learns the state from its own route's call (TA
+§contracts/route-table), by the rule RFC-001 proposes; a call that fails or
+times out is unavailable, decided in the browser.
 
 With the API down, content pages are whole, the Globe shows its ground and
 places, and Pulse is mostly the "unavailable" state under its authored
@@ -307,35 +274,23 @@ set by the page as an attribute on the root element.
 
 ### 8. Pictures, and a build that calls nothing
 
-**The build of a commit makes no network call and gives the same output
-each time** (TA §constraints/hermetic-build;
+The build of a commit is hermetic, and pictures reach it as TA
+§constraints/hermetic-build says (D24, D56;
 [RFC-007](RFC-007-provenance-manifests-and-credits.md) §5 and
 [RFC-013](RFC-013-translation-at-build-time.md) §3). What the build needs
 from elsewhere is brought by a command run before it:
 
-- other people's pictures, by a fetch command (D24);
+- other people's pictures, by a fetch command;
 - translations, by the translation command, once there are any (RFC-013);
-- `datasets.json`, by the extension's export command
-  (TA §components/ocean-extension). It reads the platform's `ocean` tables
-  and is run before the build by whoever updates the credits, not by the
-  build. Its output is committed (proposed, RFC-016), and the build reads
-  the committed file. D24 is about pictures and does not decide where this
-  file lives.
+- `datasets.json`, by the extension's export command (TA
+  §contracts/dataset-snapshot).
 
 The repository ignores picture files, and of the mock-up's pictures it
-tracks none: only their credit records. A build from a clean checkout has
-no pictures. "Ours committed, others fetched before the build" (D24):
+tracks only their credit records, so a build from a clean checkout has no
+pictures until they are brought.
 
-- our own drawings, renders and the owner's photographs are committed, added
-  on purpose after their rights are checked;
-- other people's pictures are fetched by a separate command, run before the
-  build, from their recorded source, checked against a stored checksum (TA
-  §contracts/curated-files) and kept beside the repository, not in it. A
-  picture that a record names and that is missing or differs fails the build
+- a picture that a record names and that is missing or differs fails the build
   (proposed);
-- a finished picture we rendered for a page is committed, with its sources
-  credited; tile sets and data grids never are (D56). They come from the tile
-  and render pipeline and are in place before the build;
 - sized WebP and AVIF variants are made in the build (BA-04 §4.3). The
   library that does it is a new dependency beyond what D23 approves and needs
   approval. Its version
@@ -378,7 +333,7 @@ position (no browser storage), and its 3D code.
 | `*-data.js` | One file per entry (RFC-004) |
 | The two sliders of `lab.html`, also in `science.html` | Two components inside Science; no Lab page (D44) |
 | Stories written into HTML | Extracted into files; no data file exists for them |
-| `science-data.js`, `science-article-data.js` | One file per science section and per science article (RFC-004) |
+| `science-data.js`, `science-article-data.js` | One file per science section and per science article (TA §contracts/curated-files), moved in one scripted step at the start of Part 1, with the stories and feature articles (D84) |
 | `science.js`, the three Science pages | Three route templates: the landing, a science section, a science article; the fragment redirect on the landing |
 | `articles-data.js` and `feature.js` | Article files, and one component per block type |
 | The tour player | Not built: guided tours are after V1 (D18) |
@@ -480,6 +435,10 @@ not hold this RFC open.
 
 ## Changelog
 
+- v0.9 · 2026-12-25 · Consolidation (D83, D84): the Science shapes are cited from
+  TA, not RFC-004; written pieces move to files at the start of Part 1; the
+  copies of what is built, of the Lens, of the address rules, of the data state
+  and of the picture rules are replaced by citations of TA.
 - v0.8 · 2026-12-25 · The toolchain is built (D81): the build validates each data file against its schema, with a
   test, and `web-check` is its gate. The audit now counts 10 findings. ADR-013 supersedes ADR-003.
 - v0.7 · 2026-12-25 · The app as spike steps 3, 4, 6 and 13 built it: versions, the entry and place pages, the one

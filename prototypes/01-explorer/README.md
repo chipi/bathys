@@ -859,6 +859,10 @@ z6 Terrarium is 217.6 MB. Stopping the global layer at z5 would give about
 104 MB for both (88 + 16), at the cost of a blurrier globe near the surface.
 A phone fetches only visible tiles; the 393 MB is disk, not download.
 
+2026-12-25: the raw downloads under `data/raw/` were deleted from the development laptop; the built tiles stay.
+They are fetched again when tiles are rebuilt (owner's decision D86). The paths and sizes of this file are of the
+runs it records.
+
 Raw data (not committed): GEBCO 2026 zip 4.24 GB, unzipped GeoTIFFs 7.0 GB,
 mosaic and pyramid 12 GB (`data/raw/global/pyr`), small cuts 7.1 MB. Finest
 GEBCO cell is 15 arc-seconds (about 460 m).
