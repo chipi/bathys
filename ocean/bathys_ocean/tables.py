@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from sqlalchemy import (
     BigInteger,
+    CheckConstraint,
     Column,
     Date,
     DateTime,
@@ -147,4 +148,26 @@ ocean_event = Table(
     Column("method_version", Text, nullable=False),
     Column("evidence_id", Integer, ForeignKey("ocean_evidence.id"), nullable=False),
     UniqueConstraint("event_id", name="ocean_event_event_id"),
+)
+
+ocean_run = Table(
+    "ocean_run",
+    metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("job", Text, nullable=False),
+    Column("dataset_id", Text),
+    Column("scheduled_for", DateTime(timezone=True), nullable=False),
+    Column("attempt", Integer, nullable=False),
+    Column("started_at", DateTime(timezone=True), nullable=False),
+    Column("finished_at", DateTime(timezone=True)),
+    Column("status", Text, nullable=False),
+    Column("source_period", Text, nullable=False),
+    Column("records_written", Integer, nullable=False, server_default="0"),
+    Column("error", Text),
+    Column("newest_value_day", Date),
+    Column("platform_run_id", Text),
+    UniqueConstraint("job", "scheduled_for", "attempt", "source_period", name="ocean_run_attempt"),
+    CheckConstraint(
+        "status IN ('running', 'succeeded', 'failed', 'stale')", name="ocean_run_status_check"
+    ),
 )
