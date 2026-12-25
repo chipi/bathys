@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.19 · 2026-12-26  
+> **Status** · v0.20 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -73,7 +73,7 @@ a layer (BA-04 §1.1, §13.2).
 | Tables | §contracts/data-dictionary, all prefixed `ocean_`, with their own migration history of seven revisions | `DbModule` (`extensions.py:153`, field `:234`), on the `player` plane only | Nine built |
 | Routes | §contracts/route-table, on the app plane | `RouterMount`, `plane="app"` (`extensions.py:83`, prefix `:49`) | Five served |
 | Jobs | Fetch, aggregate, write the day's map file (D95), compute the climatology and detect, per source. `oisst.daily` is the one job registered with the platform; the command `day-file` records its run as `dayfile.write` and no job writes day files; the others are named by RFC-014 | `job_kinds` (`extensions.py:219`); `data_jobs` once the platform has it (D77) | One registered; nothing is scheduled (D80) |
-| Commands | `curated-import`, `oisst-fetch`, `day-file` (§contracts/daily-map-files), `dataset-show`, and `jobs-run`, the trigger on hold | `cli_commands` (`extensions.py:220`) | Built |
+| Commands | `curated-import`, `oisst-fetch`, `day-file` (§contracts/daily-map-files), `dataset-show`, and `jobs-run`, the trigger on hold. `days-load`, `heatwave-climatology` and `datasets-export` are registered and not built: each says so and exits 1 | `cli_commands` (`extensions.py:220`) | Built |
 | Credits export | Writes `datasets.json`, which the site build reads (§contracts/dataset-snapshot) | `cli_commands` | Proposed |
 
 The jobs are the platform's own job definitions and write its run records
@@ -400,9 +400,9 @@ is no field of `Evidence`: a route returns it beside the value, as `err`
 (§contracts/route-table), and the page draws it in that value's evidence
 panel (RFC-003). Null means that no estimate is held, never zero. The day file
 carries it beside the value (D95, D96), which serves D36 for the value under
-the cursor once a page reads it. `ocean_observation` has no
-column for it and the evidence's `variables` read `sst,anom`, so D36 is not yet
-met for the rows.
+the cursor once a page reads it. `ocean_observation` has the column `err_mean`
+and no job writes it yet, and the evidence's `variables` read `sst,anom`, so
+D36 is not yet met for the rows.
 
 ### read-api
 
@@ -433,18 +433,19 @@ shapes follow the mock-up and RFC-002 may rename them. All are
 `GET`, under `/api/app/ocean`, and called at run time from the browser.
 No page needs a route at build time (§constraints/hermetic-build). The
 numbers are stable: 12, 13, 15 and 16 are in the waiting list below, 3, 18, 19
-and 20 are retired (the pilot's picture-tile routes, removed by D96), 25 is
+and 20 are retired (the pilot's picture-tile routes, removed by D96), 27 is
 the newest, and no number is reused. Every Globe data layer comes from a
 route, except that protected-area outlines are static tiles (D8, D15). A
-day's map is a data file from route 25 (D95, D96). No route says which days are
-held, and how a day's evidence reaches the page is not designed. A day served is from 2020 (D93). A
+day's map is a data file from route 25 (D95, D96). Which days are held is
+route 26's answer, and a day's evidence reaches the page through route 27; both
+are Proposed and not built. A day served is from 2020 (D93). A
 part of a page that is served from files has no route: articles,
 Science, glossary, Atlas card text, pictures and links between curated
 entries, species cards, stories, organizations, the Lab, Credits, Colophon
 and Library. One block of a science article is the exception: the figures of
-"See it now" are filled at run time (D63), and no route below gives the
-first one the mock-up shows, the share of ocean area in a marine heatwave
-(open; RFC-015, question 9).
+"See it now" are filled at run time (D63). The first one the mock-up shows, the
+share of ocean area in a marine heatwave, is route 1's figure
+`heatwave_area_share` (Proposed).
 
 Rules for every route:
 
@@ -466,8 +467,11 @@ Rules for every route:
   never returned (§constraints/rights-never-inferred).
 - A picture (22) and the day file (25) carry no evidence in their answer. A
   value read from a day file is shown only with its evidence
-  (§constraints/every-number-has-evidence), and how that reaches the page is
-  not designed.
+  (§constraints/every-number-has-evidence). Proposed: the page asks route 27 for
+  the day's revision and evidence, then route 25 for the file with that `rev`.
+  Route 27 takes `rev` and `evidence_id` from one read of the day's
+  `current.json`, never the evidence from the database alone, so the two cannot
+  disagree while the day is written again.
 - A route that returns a dated value says its `state`: `current`, `late` or
   `unavailable` (D35). The rule and its thresholds are RFC-001's, Proposed.
   `unavailable` is the state of a value whose source is in V1 and did not
@@ -507,6 +511,8 @@ Cache column: how often the answer can change. Headers are RFC-002's.
 | 23 | `/month` | Pulse, "This month in the ocean": the strip of six sources (D34) | `ocean_month_item`, `ocean_event`, `ocean_run` | daily | Proposed |
 | 24 | `/events/{event_id}/card.png` | A link preview: the event's share picture (D79) | `ocean_event`, `ocean_evidence`, `ocean_dataset` | when the event changes | Proposed |
 | 25 | `/day-files/{day}` | The Globe's daily layers and the value under the cursor (no page of the app calls it yet) | the day's files, `ocean_evidence`, `ocean_dataset` | when a day is written again | Run (D95) |
+| 26 | `/days` | The day controls of the Globe's daily layers and of Pulse's map | the days' files, `ocean_evidence`, `ocean_dataset`, `ocean_run` | daily | Proposed |
+| 27 | `/days/{day}` | The evidence and state of a day's file, asked before route 25 | the day's `current.json`, `ocean_evidence`, `ocean_dataset`, `ocean_run` | daily | Proposed |
 
 What the served routes share (run, steps 6 and 9; route 25 as the code has it):
 
@@ -542,6 +548,8 @@ What the served routes share (run, steps 6 and 9; route 25 as the code has it):
 | 23 | none | `items[]`: `source` string, `kind` (`expedition_dive`, `new_species`, `red_list_change`, `protected_area_change`, `vessel_position`), `on` date, `label` string, `old` string?, `new` string?, `lon` number?, `lat` number?, `url` string, `atlas_kind` string?, `atlas_id` string?, `evidence_id` int; `sources[]`: `source` string, `state` string, `as_of` date?; `truncated` bool. The sixth source, Coral Reef Watch, has no item here: its alerts are events of route 4. Only a source that is in V1 is listed in `sources[]` or has items; the others are absent and have no card (D19). Proposed, and provisional until each provider's record is read (RFC-014) |
 | 24 | path `event_id` | `image/png`, naming the baseline of any figure it prints (D37). Proposed (D79; §contracts/event-share-picture) |
 | 25 | path `day`; `rev`? | `application/octet-stream`, `Content-Encoding: gzip`: the day file (§contracts/daily-map-files). No JSON and no evidence |
+| 26 | `from` date?, `to` date? | `state` string, `first_day` date?, `last_day` date? (the first and last day held in the window), `missing` date[] (the days between them with no file). A window is at most 366 days; a longer one is a 422. Without `from` and `to`, the 366 days that end at the newest day held. Only days of a cleared dataset count. Proposed |
+| 27 | path `day` | `day` date, `rev` string, `evidence_id` int, `product_state` string, `state` string, `evidence[]`. `rev` and `evidence_id` come from one read of `current.json`. A past day is `current`; the newest one can be `late` (RFC-001 §6). 404 for a day not held or of a dataset not cleared. Proposed |
 
 #### The served routes
 
@@ -590,7 +598,7 @@ and licence are read.
 | 7, 9 | What counts as inside a place that is only a point (§contracts/point-lookup settles the test itself) |
 | 7, 14 | The protected-areas layer, and `protected` of route 7, are absent until the provider's current terms are read in full and the reading is written down (D51) |
 | 22, 25 | How long a superseded `rev` stays for a page that holds the old one |
-| 25 | How a day's evidence reaches the page, and how a page learns which days are held: neither is designed (D96) |
+| 26, 27 | How a day's evidence reaches the page and how a page learns which days are held are Proposed as these two routes; neither is built (D96) |
 
 Shown in the mock-up and without a route:
 
@@ -634,13 +642,14 @@ Proposed, none of it built:
 
 ### data-dictionary
 
-The extension's tables. Nine are built (run, steps 5, 6, 7, 11 and 13) by
-seven migrations: `ocean_0001_oisst` (evidence, observation), `ocean_0002_curated`
+The extension's tables. Ten are built by nine migrations; nine of the tables
+are run (steps 5, 6, 7, 11 and 13). The migrations are `ocean_0001_oisst` (evidence, observation), `ocean_0002_curated`
 (import, curated record and relation), `ocean_0003_events` (event, dataset, and
 the record kind of evidence), `ocean_0004_run`, `ocean_0005_area`,
-`ocean_0006_map` and `ocean_0007_drop_map_day`, which drops the table the sixth
-made (D96). The others are Proposed and have no table. No downgrade has
-been run. Tables are named with the module prefix and no schema, and are reached
+`ocean_0006_map`, `ocean_0007_drop_map_day`, which drops the table the sixth
+made (D96), `ocean_0008_err` (`err_mean` of an observation) and
+`ocean_0009_climatology`. The others are Proposed and have no table. Of the
+downgrades only those of the last two have been run, on a test database. Tables are named with the module prefix and no schema, and are reached
 through SQLAlchemy Core only (`extensions.py:153-170`). Columns follow the
 platform's RFC-141 shapes where it has one, so rows can move without
 changing ids (ADR-014). `oisst.daily` and `dayfile.write` are the job names the
@@ -668,7 +677,7 @@ one Bathys deployment nothing.
 | `ocean_region_value` | Daily series per region | `oisst.aggregate`, `heatwave.detect`, `crw.daily`, `seaice.daily` | 1, 2 | Proposed |
 | `ocean_event` | Heatwaves, under each baseline; bleaching alerts, storms | `heatwave.detect`, `crw.daily`, `ibtracs.update`; today only test data | 1, 4, 5, 7, 8, 23, 24 | Built |
 | `ocean_event_day` | An event day by day, with its lead-in | `heatwave.detect` | 5 | Proposed |
-| `ocean_climatology` | The mean and threshold grids of each baseline, one row per day of year (RFC-014), computed from the baseline years read once (D94; RFC-003 §4; O104) | `heatwave.climatology` | 5 | Proposed |
+| `ocean_climatology` | The mean and threshold grids of each baseline, one row per day of year (RFC-014), computed from the baseline years read once (D94; RFC-003 §4; O104) | `heatwave.climatology`, not built | 5 | Built; no job writes it |
 | `ocean_detection_day` | The state and label grids of one detected day under one baseline (RFC-014) | `heatwave.detect` | the next day's detection | Proposed |
 | `ocean_event_status` | Verification history | jobs, operator | 5, 6 | Proposed |
 | `ocean_correction` | Corrections shown on a record | operator | 5, 6 | Proposed |
@@ -692,12 +701,12 @@ and every other column is not null. A proposed table's row is a proposal.
 |---|---|
 | `ocean_evidence` | **`id`** (int). `dataset_id`, `dataset_version` (text), `dataset_doi` (text?), `variables` (text?, comma list), `obs_date` (date?), `file_name`, `source_url` (text), `product_state` (text?), `retrieved_at` (timestamptz), `size_bytes` (bigint), `sha256` (text), `kind` (text, `observation` or `record`, default `observation`), `provider_record_id` (text?), `period_start`, `period_end` (date?), `bbox` (text?), `method_version`, `climatology` (text?), `supersedes_id` (int?). Unique on `file_name`, `sha256`. The four columns that record evidence has no value for (`dataset_doi`, `variables`, `obs_date`, `product_state`) are nullable since `ocean_0003_events`; its downgrade deletes record evidence |
 | `ocean_dataset` | **`provider`, `dataset_id`** (text), `title`, `doi`, `landing_url`, `licence_url`, `show_basis`, `cadence` (text?), `licence`, `credit_text` (text), `show` (text, `yes`, `conditional`, `no` or `to_verify`, default `to_verify`) |
-| `ocean_observation` | **`obs_date`** (date), **`cell_id`** (text, south-west corner, `+10-030`), `lat0`, `lon0` (smallint), `sst_mean` (float), `anom_mean` (float?), `n_valid` (int), `coverage` (float), `evidence_id` (int). A final file upserts over a preliminary day. Proposed and not built: `err_mean` (float?; D36; the name is RFC-003's), and the minimum, maximum and maximum anomaly that BA-04 §14.3.1 lists |
+| `ocean_observation` | **`obs_date`** (date), **`cell_id`** (text, south-west corner, `+10-030`), `lat0`, `lon0` (smallint), `sst_mean` (float), `anom_mean` (float?), `n_valid` (int), `coverage` (float), `evidence_id` (int). A final file upserts over a preliminary day. `err_mean` (float?; D36; the name is RFC-003's) is the mean of the source's error estimate over the cell, null where none is held; no job writes it yet. Proposed and not built: the minimum, maximum and maximum anomaly that BA-04 §14.3.1 lists |
 | `ocean_region` | **`region_id`** (text), `scheme`, `code`, `name` (provider's name), `geometry`, `min_lon`, `min_lat`, `max_lon`, `max_lat`, `evidence_id` |
 | `ocean_region_value` | **`region_id`**, **`day`** (date; the first of the month for a month), **`step`** (`day` or `month`), **`variable`** (text), **`evidence_id`**, `mean`, `min`, `max` (float?), `anom_mean`, `anom_max` (float?), `coverage` (float?), `is_current` (bool). Proposed (RFC-002): monthly rows are written by the job that writes the daily ones. `err_mean` (float?, D36). Proposed (RFC-014): **`baseline`** (text) in the key, for a value that depends on the heatwave baseline (D37); empty otherwise |
 | `ocean_event` | **`baseline`** (text; empty where no heatwave baseline applies, D37), **`event_id`** (text, unique across baselines), `kind` (text), `region_id` (text?), `other_region_ids` (json?), `started_on` (date), `ended_on` (date?), `severity_level` (smallint?), `status` (text), `peak_anomaly` (float?), `peak_on` (date?), `area_km2`, `lon`, `lat`, `min_lon`, `min_lat`, `max_lon`, `max_lat` (float?), `merged_into`, `split_from`, `counterpart_id` (text?), `method_version` (text), `evidence_id` (int). Proposed (RFC-014): the region is a name, not part of the key, `counterpart_id` is the event under the other baseline, and ids are assigned once, in lower-case letters, digits and hyphens; no job assigns any yet |
 | `ocean_event_day` | **`event_id`**, **`day`**, `anomaly`, `threshold` (float), `in_event` (bool; false in the lead-in), `area_km2` (float?), `err_mean` (float?, D36), `evidence_id` |
-| `ocean_climatology` | **`method_version`**, **`baseline`** (text, D37), **`doy`** (smallint), `percentile` (smallint), `file_name`, `sha256`, `built_at` (timestamptz), `evidence_id`. Proposed (RFC-014) |
+| `ocean_climatology` | **`method_version`**, **`baseline`** (text, D37), **`doy`** (smallint, 1 to 366 in a leap year's numbering, so 29 February is 60), `percentile` (smallint), `file_name`, `sha256` (text; the smoothed grids that detection reads), `unsmoothed_file_name`, `unsmoothed_sha256` (text?; the grids before smoothing, null for day 60, which has none), `built_at` (timestamptz), `evidence_id` (int). One row holds both stages, so the key stays one day of one baseline and another smoothing width rewrites only the smoothed pair |
 | `ocean_detection_day` | **`method_version`**, **`baseline`** (text, D37), **`day`** (date), `product_state` (text?), `file_name`, `sha256`, `evidence_id`. Proposed (RFC-014) |
 | `ocean_event_status` | **`id`**, `event_id`, `at` (timestamptz), `status`, `source` (text?), `evidence_id` (int?) |
 | `ocean_correction` | **`id`**, `subject_kind`, `subject_id` (text), `at` (timestamptz), `field`, `old`, `new`, `reason` (text) |
@@ -709,13 +718,12 @@ and every other column is not null. A proposed table's row is a proposal.
 | `ocean_place_record` | **`place_id`**, `records` (int), `as_of` (date), `evidence_ids` (json) |
 | `ocean_protected_area` | **`id`** (provider's id, text), `name` (text), `iucn_category` (text?), `geometry` (json, GeoJSON), `min_lon`, `min_lat`, `max_lon`, `max_lat` (float), `evidence_id` (int). No index on the bounds |
 | `ocean_month_item` | **`source`**, **`id`** (the provider's record id), `kind`, `on` (date), `label` (text), `old`, `new` (text?), `lon`, `lat` (float?), `url`, `atlas_kind`, `atlas_id` (text?), `evidence_id`. Proposed, and provisional until each provider's record is read |
-| `ocean_run` | **`id`** (int), `job` (text), `dataset_id` (text?), `scheduled_for` (timestamptz), `attempt` (int), `started_at` (timestamptz), `finished_at` (timestamptz?), `status` (text, `running`, `succeeded`, `failed` or `stale`, checked by the table), `source_period` (text), `records_written` (int, default 0), `error` (text?), `newest_value_day` (date?, the newest day of value held when the run ended, which the `state` of D35 reads), `platform_run_id` (text?). Unique on `job`, `scheduled_for`, `attempt`, `source_period`. Which columns stay when the job moves to the platform's worker is decided then: what its record does not carry (§contracts/scheduled-jobs) |
+| `ocean_run` | **`id`** (int), `job` (text), `dataset_id` (text?), `scheduled_for` (timestamptz), `attempt` (int), `started_at` (timestamptz), `finished_at` (timestamptz?), `status` (text, `running`, `succeeded`, `failed` or `stale`, checked by the table), `source_period` (text), `records_written` (int, default 0), `error` (text?), `newest_value_day` (date?, the newest day of the job's own data held when the run ended, null for a job with no dated values; for the `state` of D35), `platform_run_id` (text?). Unique on `job`, `scheduled_for`, `attempt`, `source_period`. Which columns stay when the job moves to the platform's worker is decided then: what its record does not carry (§contracts/scheduled-jobs) |
 
 Listed here and backed by no table: `ocean_region`, `ocean_region_value`,
-`ocean_event_day`, `ocean_climatology`, `ocean_detection_day`,
-`ocean_event_status`, `ocean_correction`, `ocean_float`, `ocean_sighting`,
-`ocean_place_record`, `ocean_month_item`, and `err_mean` of
-`ocean_observation`.
+`ocean_event_day`, `ocean_detection_day`, `ocean_event_status`,
+`ocean_correction`, `ocean_float`, `ocean_sighting`, `ocean_place_record` and
+`ocean_month_item`.
 
 V1 has no report table (D9). Proposed (RFC-014): the licence of each
 contributing OBIS dataset is stored, as a column of `ocean_sighting` or as
@@ -1340,7 +1348,7 @@ of the owner's decisions; the others are not in that register.
 | Two DOIs for OISST in one answer: the credit cites `10.7289/V5SQ8XB5`, `dataset_doi` and the file's own metadata give `10.25921/RE9P-PT57` | not listed |
 | The error estimate in the rows and in evidence `variables` (D36); the day file carries it for the cursor (D95) | not listed |
 | The removal of old revisions and the colour ramp's clipping (RFC-011) | not listed |
-| How a day's evidence reaches the page and how a page learns which days are held (§contracts/daily-map-files) | not listed |
+| Whether routes 26 and 27 are how a day's evidence reaches the page and how a page learns which days are held (§contracts/route-table) | not listed |
 | Where it is recorded that a dataset's values may be passed on, beside `show` (D95) | not listed |
 | Three vent positions come from a source whose licence, CC BY-NC-SA 4.0, bars commercial use ([findings](../wip/findings/m2-migration.md)) | not listed |
 | How Pulse's globe picture is made when the job draws nothing (D95; §components/rendered-assets) | O108 |
@@ -1662,6 +1670,10 @@ RFC row here.
 
 ## Changelog
 
+- v0.20 · 2026-12-26 · The data side's first contracts. Built: `err_mean` of `ocean_observation` and the
+  table `ocean_climatology`, with their migrations. Proposed: route 26 (the days held) and route 27 (a day's
+  revision and evidence). Corrected: route 1 does give the share of ocean in a heatwave, and a run row's
+  newest day is that of its own job's data.
 - v0.19 · 2026-12-26 · §components/web-app as Part 1 built it: routes, loaders, the generated Sources pages and the
   release flag; search as built; the written pieces as files; the release check and what it reports, and why CI runs
   with the source check off; what a source means per fact and per piece (D83, D99); a label needs no position (D113);
