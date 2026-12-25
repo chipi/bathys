@@ -1,7 +1,7 @@
 // Renders one story from window.STORIES into <main class="story">. Classic script: it runs before mockup.js binds the page.
 (() => {
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const id = new URLSearchParams(location.search).get("id") || "hammerheads";
+  const id = new URLSearchParams(location.search).get("id") || "murres";
   const s = (window.STORIES || {})[id], main = document.querySelector("main.story");
   if (!s) { main.innerHTML = `<p class="s-dek" style="padding:48px var(--gutter)">No such story.</p>`; return; }
   const kind = (h) => (/^species/.test(h) ? " k-species" : /^(place|places|migration)/.test(h) ? " k-place" : "");
