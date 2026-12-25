@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Timeline from '$lib/Timeline.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -39,6 +40,10 @@
 					</li>
 				{/each}
 			</ul>
+		{/if}
+
+		{#if data.placeId}
+			<Timeline placeId={data.placeId} authored={data.authored} />
 		{/if}
 
 		{#if data.sources.length}

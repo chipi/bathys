@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bathys:place",
+  "title": "Place",
+  "allOf": [{ "$ref": "bathys:entry" }],
+  "properties": {
+    "kind": {
+      "enum": ["wreck", "reef", "seamount", "migration", "range", "vent", "deep", "water", "now", "instrument", "ashore", "ridge", "sea"]
+    },
+    "status": { "$ref": "bathys:entry#/$defs/text" },
+    "position": {
+      "type": "object",
+      "required": ["lon", "lat", "precision"],
+      "additionalProperties": false,
+      "properties": {
+        "lon": { "type": "number", "minimum": -180, "maximum": 180 },
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "precision": { "$ref": "bathys:entry#/$defs/text" }
+      }
+    },
+    "geometry": { "type": "object" },
+    "depth_m": { "type": "number" }
+  },
+  "anyOf": [{ "required": ["position"] }, { "required": ["geometry"] }],
+  "unevaluatedProperties": false
+}

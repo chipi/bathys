@@ -36,7 +36,24 @@ export const load: PageServerLoad = ({ params }) => {
 		};
 	});
 
+	// The names route 8's references are shown by: the entries that relate to this place.
+	const authored: Record<string, { name: string; href: string }> = {};
+	if (params.kind === 'place') {
+		for (const [kind, files] of kinds) {
+			for (const other of files.values()) {
+				if (other.relations.some((r) => r.to_kind === 'place' && r.to_id === entry.id)) {
+					authored[`${kind}/${other.id}`] = {
+						name: other.name,
+						href: entryAddress(kind, other.id)
+					};
+				}
+			}
+		}
+	}
+
 	return {
+		placeId: params.kind === 'place' ? entry.id : null,
+		authored,
 		name: entry.name,
 		summary: entry.curio || firstSentence(entry.lede),
 		facts: entry.facts.map(({ key, label, value }) => ({ key, label, value })),

@@ -227,6 +227,7 @@ def import_content(root: Path) -> dict[str, Any]:
                 **records,
                 "relations": len(content.relations),
                 **{f"relations_{name}": n for name, n in relations.items()},
+                "records_by_kind": dict(sorted(Counter(k for k, _ in content.records).items())),
                 "relations_without_record": dict(sorted(unmatched.items())),
             }
             conn.execute(
