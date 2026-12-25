@@ -1,6 +1,6 @@
 # RFC-015 — The web application: prerendering, routing, the shell, the globe's loading
 
-> **Status** · Draft v0.4  
+> **Status** · Draft v0.5  
 > **TA anchor** · TA §components/web-app · TA §components/science-lens · TA §constraints/hermetic-build · TA §components/globe-engine · TA §components/search-index · TA §contracts/curated-files · TA §contracts/route-table · TA §constraints/no-browser-storage · TA §constraints/performance-gate · TA §stack  
 > **Related** · [ADR-003](../adr/ADR-003-prerendered-pages-own-origin-no-accounts.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [RFC-002](RFC-002-pages-api-conventions.md), RFC-004 (content model), [RFC-011](RFC-011-tiles.md), [RFC-012](RFC-012-search.md), [RFC-017](RFC-017-the-spike.md)  
 > **Closes into** · ADR (pending)  
@@ -78,7 +78,7 @@ fails the build.
 | `/atlas/{kind}/{id}` | One file | The entry's data blocks |
 | `/atlas/{kind}/{id}/story` | The article file and the entry | None |
 | `/atlas/event/{id}` | One shell for all events, and a share picture per event (§3) | The whole event |
-| `/science` (chapters, six "101" openers, the two instruments) | Files | None |
+| `/science` (chapters, seven "101" openers, the two instruments) | Files | None |
 | `/credits`, `/colophon`, `/library` | Files and `datasets.json` | None |
 | `/data` | Files and `datasets.json` | Freshness per dataset (route 21) |
 
@@ -121,8 +121,7 @@ holds while that panel is open is not decided.
 ### 3. Events
 
 An event is an Atlas kind and a row in the database, not a file. It cannot
-be prerendered: it did not exist when the site was built. The proposal is
-The owner has decided it (D33): all events share one prebuilt page, filled in
+be prerendered: it did not exist when the site was built. The owner has decided how it is served (D33): all events share one prebuilt page, filled in
 the browser, and the platform draws a share picture per event so a shared link
 previews properly. The web server answers the shell for every address under
 `/atlas/event/`, and it calls route 5. The shell's file holds no event, so an
@@ -151,7 +150,11 @@ step 14 checks it for one event.
 
 The path names the thing. In V1 the query holds what IA §url-structure
 lists: `img` and `hero` for what is open, and `lens=on` for the Science
-Lens. `tour`, `ep` and `t` belong to the tour player, and V1 has none
+Lens. It also carries the reader's choice of heatwave baseline (D59): Pulse,
+an event's page and the Globe's heatwave layer open on 1982-2011, a choice of
+1991-2020 is a query as `lens=on` is, and the Globe follows it. Proposed: the
+query is `baseline`, the links on a page keep it, and a prerendered page reads
+it once it is in the browser. `tour`, `ep` and `t` belong to the tour player, and V1 has none
 (D18). Science uses fragments. Parameters are read once the page is in the
 browser, since a prerendered file is the same for every query. Filters, view, layers, zoom
 and time are not in the address and reset on reload, as IA has it. The
@@ -391,6 +394,8 @@ not hold this RFC open.
 
 ## Changelog
 
+- v0.5 · 2026-12-25 · The address carries the reader's choice of heatwave
+  baseline, 1982-2011 by default (D59); seven "101" openers (D58).
 - v0.4 · 2026-12-25 · An event's page is one shell with a share picture per
   event, and what that needs of the platform (D33, closes O31); every data
   block shows its state (D35); no `/lab`, the instruments inside Science

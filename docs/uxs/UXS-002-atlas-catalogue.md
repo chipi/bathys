@@ -1,8 +1,9 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.2 · 2026-12-25  
+> **Status** · Draft v0.3 · 2026-12-25  
 > **Visual fidelity** · Verified against prototype (the mock-up: `vessels.html`, `missions.html`,
-> `organizations.html`, `places.html`, `species.html`, with `catalog.js` and `flavors.css` in `web/mockup/`)  
+> `organizations.html`, `places.html`, `species.html`, with `catalog.js`, `atlas-places-data.js`, `assets-data.js`,
+> `orgs-data.js`, `base.css` and `flavors.css` in `web/mockup/`)  
 > **IA anchor** · IA §surfaces/atlas · IA §url-structure · IA §topbar-patterns/global-bar · IA §shared-tokens  
 > **Related PRD** · PRD-004  
 > **Related ADRs** · ADR-002  
@@ -39,7 +40,8 @@ are fetched and when they count as unavailable are RFC-015 content; what a place
 routes are in TA §contracts/route-table.
 
 Not in V1 until it has a real source, so not specified: the "Where it has been" picture the mock-up draws with a
-sample track (D19). Not drawn: a timeline that is loading or unavailable.
+sample track (D19). Not drawn: a timeline that is loading or unavailable; the date the entry was last checked (D42);
+a late value in "Here today".
 
 ## Theme
 
@@ -69,7 +71,8 @@ A species plate keeps its own cream paper inside the dark card.
 | status caution | `#ffd166` | Status to verify; installed, not yet lived in |
 | plate paper | `#f4efe4` | Behind a species plate |
 
-The accent is amber. No turquoise appears anywhere in the interface (owner, 2026-12-24).
+The accent is amber. Only strong turquoise is ruled out; pale mint text and dark teal-leaning grounds stay (D46).
+The state mark and its colours are the shell's (UXS-003).
 
 Type: an entry's name in the display family, 1.25rem on a card and 2rem in the panel; chips, figures, tab labels,
 counts and every reference line in the mono family, upper case where they are labels, letter-spaced 0.06em to 0.08em.
@@ -108,17 +111,17 @@ counts and every reference line in the mono family, upper case where they are la
 | Panel | Fixed to the right edge, full height, 520px wide or the viewport if narrower, scrolling inside itself, over a scrim. Below 600px it is the whole screen with no left border. |
 | Panel over the Globe | The same panel, at the same place and size, with the same scrim, over the Globe and its bars (UXS-004). |
 | Lens in the panel | With the Science Lens on, what Science explains is marked inside an open panel, before anything on the page behind it (UXS-003). |
-| Panel head | Chips first: the operator, linking to its own entry, then the kind and the status. Then the name, the curio line, and a square close button at the top right. No copy-link button and no "Run by" section. |
-| Panel picture | One picture at 16:10 (16:9 below 560px), radius 12px, with its credit line under it in the reference style. |
+| Panel head | Chips first: the operator, linking to its own entry (every operator has one, D40), then the kind and the status. Then the name, the curio line, and a square close button at the top right. No copy-link button and no "Run by" section. |
+| Panel picture | One picture at 16:10 (16:9 below 560px), radius 12px, with its credit line under it in the reference style. A picture or video under a non-commercial or no-derivatives licence is shown like any other, its licence named on that line (D48). |
 | Tabs | One row, never wrapping: Overview, Story, Missions, Timeline, Pictures, Data, Sources. Story, Missions and Timeline exist only when the entry has one; Missions and Pictures carry a count. The chosen tab is in the accent with a 2px underline. Below 560px the labels tighten, each at least 44px high, and the row scrolls sideways and fades at its right edge when they do not fit. |
 | Overview | One row of exactly three tiles (for an asset: depth, built, in service), then the overview paragraphs, then "Here today" where the entry has one, then a "Read" block with tinted links when a feature article exists, then the linked assets as photo cards at least 140px wide, under their own heading. |
-| Here today | A heading in the panel's small capitals (mono 0.7rem weight 600 `--muted`), then one ruled box, 10px corners and a hairline border. A row is two columns, 0.8 to 1.2, 12px apart, padding 10px by 12px, a hairline between rows: the label in mono capitals 0.66rem `--muted`, and the value in mono 0.95rem with its stamp, "as of date · source", under it at 0.68rem. The last row counts the records nearby; with none it reads "none yet" and says why. A value whose source's terms are not read has no row (D19). |
+| Here today | A heading in the panel's small capitals (mono 0.7rem weight 600 `--muted`), then one ruled box, 10px corners and a hairline border. A row is two columns, 0.8 to 1.2, 12px apart, padding 10px by 12px, a hairline between rows: the label in mono capitals 0.66rem `--muted`, and the value in mono 0.95rem with its stamp under it at 0.68rem: the state mark of UXS-003 (D35), then "as of date · source". The last row counts the records nearby and carries no mark; with none it reads "none yet" and says why. A value whose source's terms are not read has no row (D19). |
 | Story | For an expedition or a dive: one drawing in a story style with its caption, then six to eight dated beats, each a date in mono, a short title and two or three sentences. |
 | Missions | One row per mission, when an entry has any. |
 | Pictures | Thumbnails only: the entry's own, then those of what it links to, then videos marked with a play sign. Five items at most. |
 | Timeline | Dated lines on a 2px rule, each with an amber 10px dot: the date in mono capitals `--muted`, one sentence under it, 2px apart. A stamp at the foot, in the reference style, says where the lines come from. |
 | Data | A table of every figure, label left and value right. |
-| Sources | The pages the facts were read on, as links, then a note on how they were read, then links to the Library and Credits. There is no error-report link (D9). |
+| Sources | The pages the facts were read on, as links, then a note on how they were read, then links to the Library and Credits. There is no error-report link (D9) and no list of corrections: an entry shows only the date it was last checked (D42), whose place in the panel is not drawn. |
 | Reference style | Every credit, caption source and note on sources is one style wherever it sits: mono, 0.72rem, `--muted`, breaking anywhere. |
 
 ## Component states
@@ -134,7 +137,7 @@ Static appearance per state. No timing and no transitions.
 | Disabled | No control is shown disabled: a tile for a kind with no entry, and a Story, Missions or Timeline tab with nothing behind it, are absent. |
 | Loading | A picture holds its 16:10 box on the card ground until it arrives. A video shows its poster until the reader chooses it. In "Here today" each row keeps its label and shows, for its value, a bar 14px high and 60% wide with 4px corners in `rgba(255, 255, 255, 0.08)`; the record row is absent until it arrives. Over the Globe the scrim stands alone until the panel is drawn. |
 | Empty | A filter cannot be empty, because a tile exists only for a kind with entries. An entry with no pictures keeps its Pictures tab, which reads "No openly licensed picture yet." One with no source links shows only the note on how its facts were read. An entry with nothing measured at run time has no "Here today" block; a record count with nothing to count reads "none yet". |
-| Error | A picture that fails leaves its box and its credit line. An address that names no entry shows the catalogue with no panel. When the run-time values cannot be had, "Here today" keeps its heading over one box with a dashed hairline, 10px corners, padding 12px, in `--muted` 0.9rem: "Today's values are not available right now. The rest of this entry does not depend on them." The record row is absent. |
+| Error | A picture that fails leaves its box and its credit line. An address that names no entry shows the catalogue with no panel. When the run-time values cannot be had, "Here today" keeps its heading over one box with a dashed hairline, 10px corners, padding 12px, in `--muted` 0.9rem: the "unavailable" state mark, then "Today's values are not available right now. The rest of this entry does not depend on them." The record row is absent. |
 
 A status says what is true today and takes one of four colours. Every fact shown has a source: one of any kind is
 enough, nothing in the mock-up is dropped, and a missing source fails the build (D11). The mock-up's "to verify" and
@@ -154,7 +157,10 @@ enough, nothing in the mock-up is dropped, and a missing source fails the build 
 
 - [ ] The page ground is dark to the bottom edge at every width.
 - [ ] A tile exists for every kind that has an entry and for no other; "All" shows four pictures.
-- [ ] "Here today" shows a date and a source under every value, and has its loading and unavailable states.
+- [ ] "Here today" shows a state mark, a date and a source under every dated value (D35), and has its loading and
+  unavailable states.
+- [ ] An entry shows the date it was last checked, and no list of corrections (D42).
+- [ ] Every operator chip leads to an entry (D40).
 - [ ] No row and no dated line reads "sample" or "to verify".
 - [ ] A Timeline tab exists only for an entry with dated lines.
 - [ ] Over the Globe the panel has the place, size and contents it has on its catalogue, and everything it opens can be
@@ -167,12 +173,15 @@ enough, nothing in the mock-up is dropped, and a missing source fails the build 
 - [ ] All tabs are reachable at 390px, and none is covered by the picture.
 - [ ] Every picture carries author, licence and a link to its source; every drawing says it is ours.
 - [ ] Every reference line uses the reference style.
-- [ ] No turquoise is used.
+- [ ] No strong turquoise is used; pale mint text and dark teal-leaning grounds stay (D46).
 - [ ] The pages have no horizontal scroll at 390px and no console errors.
 - [ ] Each of the eight states above matches the mock-up.
 
 ## Changelog
 
+- v0.3 · 2026-12-25 · The state mark on "Here today" (D35); the checked date and no list of corrections (D42); every
+  operator chip leads to an entry (D40); non-commercial and no-derivatives items shown and marked (D48); the colour
+  rule reworded (D46). The pages, scripts and stylesheets were read as code and not opened in a browser.
 - v0.2 · 2026-12-25 · Realigned to the redrawn mock-up: "Here today" with its loading and unavailable states; the
   Timeline tab; the panel over the Globe (D17); the Lens inside an open panel (D5); no error-report link (D9); a source
   for every fact (D11); unsourced values absent (D19). The pages were read as code and not opened in a browser.

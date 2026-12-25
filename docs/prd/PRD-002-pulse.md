@@ -105,9 +105,8 @@ the threat that matters most.
 
 ## Open threads
 
-- Not drawn in the mock-up: the six-source strip (it draws a chart), the state marks, the baseline switch and the
-  share picture.
-- Which baseline is chosen when the page opens is not decided (not in the register).
+- The strip, the state marks and the baseline switch are drawn in the mock-up; an event's share picture is not.
+- The page opens on 1982-2011 (D59).
 - Whether the share picture can be made as planned is not verified (RFC-015).
 - The reading of the terms for the bleaching, storm and sea ice sources; RFC-014 records where each stands.
 - The page with two figures is drawn; with three it is not.

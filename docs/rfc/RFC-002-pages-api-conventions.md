@@ -1,6 +1,6 @@
 # RFC-002 — The pages' API: conventions, errors, paging, caching, versioning
 
-> **Status** · Draft v0.3  
+> **Status** · Draft v0.4  
 > **TA anchor** · TA §contracts/read-api · TA §contracts/route-table · TA §contracts/evidence-record · TA §constraints/rights-never-inferred · TA §constraints/own-origin-only  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-017](RFC-017-the-spike.md), RFC-011 (tiles), RFC-014 (sources), RFC-015 (the web application), ADR-003, PA §promises/open-data-with-terms  
 > **Closes into** · ADR (pending)  
@@ -103,12 +103,14 @@ of 200 with a null value or an empty list, so it is not an error. When the
 request itself fails, the page shows unavailable on its own. A source with no
 terms read is left out of the answer (D19).
 
-`baseline` is the query parameter of routes 1, 4 and 5 (D37), one of
-`1982-2011` and `1991-2020`:
+`baseline` is the query parameter of routes 1, 4, 5, 6, 7 and 8, one of
+`1982-2011` and `1991-2020` (D37):
 
-- proposed: without it the answer is for `1982-2011`, and any other value is
-  a 422;
+- without it the answer is for `1982-2011` (D59);
+- proposed: any other value is a 422;
 - every answer of those routes names the `baseline` it used;
+- the reader's choice is carried in the address of the page, and the Globe
+  follows it (D59);
 - the web app always sends it, so one answer has one address in a shared
   cache, and a change of default cannot serve a reader the other baseline
   from a cache;
@@ -116,9 +118,8 @@ terms read is left out of the answer (D19).
 - the parameter chooses nothing for the anomaly maps and series, which keep
   the provider's 1971-2000, or for Coral Reef Watch's alerts, which keep its
   own;
-- routes 6, 7 and 8 take no parameter and name events of the default
-  baseline, so that one heatwave is not listed twice. This is a proposal of
-  this RFC.
+- routes 6, 7 and 8 name events of the baseline the reader chose (D59), so
+  that one heatwave is not listed twice.
 
 ### 4. Bounds and paging
 
@@ -419,11 +420,9 @@ what it can against a local edge.
 2. Does a monthly series over the whole record count as a route that
    returns everything (D13)? This RFC reads it as a coarser answer and not
    the data held.
-3. Which baseline is the default of routes 1, 4 and 5 (`1982-2011`
-   proposed)?
-4. Who may call the routes beyond Bathys's pages is still to be decided
+3. Who may call the routes beyond Bathys's pages is still to be decided
    (OQ-15). This proposal offers no one else support.
-5. Are types for the web app generated from the schema? That needs a new
+4. Are types for the web app generated from the schema? That needs a new
    development dependency and its approval; D23 covers the web framework and
    what the extension needs.
 
@@ -455,6 +454,9 @@ per route on the gating phone over a slow link; and the measurements under
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · `1982-2011` is the default baseline, the reader's choice
+  travels in the address, and routes 6, 7 and 8 take the parameter (D59); the
+  open question on the default removed.
 - v0.3 · 2026-12-25 · New conventions: `state` on dated values (D35) and the
   `baseline` parameter with its caching (D37); route 23 in the daily class
   (D34); the event's share picture at the edge (D33); currents and

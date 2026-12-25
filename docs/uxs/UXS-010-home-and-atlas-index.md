@@ -1,6 +1,6 @@
 # UXS-010 — Home and the Atlas index
 
-> **Status** · Draft v0.2 · 2026-12-25  
+> **Status** · Draft v0.3 · 2026-12-25  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/index.html`, `atlas.html`, `mockup.js`,
 > `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/home · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
@@ -17,7 +17,7 @@ Two pages exist to send a reader somewhere else: Home, at `/`, into the whole of
 
 - One invitation per screen: the planet on Home, the kinds in the Atlas.
 - Depth is drawn as depth: zones and places go down the page.
-- A figure about today carries its date and its source.
+- A figure about today carries its state, its date and its source.
 - A photograph or a globe does the inviting; text only names it.
 
 ## Scope
@@ -32,14 +32,16 @@ RFC-012; when figures refresh, to RFC-001; how the filters and views work and ho
 RFC-015.
 
 Not drawn, so not specified: the Atlas index filtered to an ocean or a depth, or with no place matching; a late or
-missing figure on Home; a catalogue of people or of events, which V1 does not have (D6).
+missing figure on Home; a state or date on the chart under the figures; a catalogue of people or of events, which V1
+does not have (D6).
 
 A figure, pin, chart or column with no real source yet is absent until it has one (D19). The mock-up's "sample" marks
 are not part of the product.
 
 ## Theme
 
-Dark only. Home's ground is `--bg`, with a ground of its own behind each block. The Atlas index uses the fixed ground
+Dark only. Only strong turquoise is ruled out; pale mint text and dark teal-leaning grounds stay (D46). Home's ground
+is `--bg`, with a ground of its own behind each block. The Atlas index uses the fixed ground
 of the Atlas: `#061626` through `#050b14` to `#030913`, with a faint amber glow at the upper right and a faint green
 one at the lower left.
 
@@ -107,8 +109,8 @@ Home, 640px and below          Atlas index
 | Line | `--muted`, `clamp(1.05rem, 1.6vw, 1.25rem)`, at most 46 characters wide. |
 | Search field | A pill up to 560px on `--field` with a hairline border: a magnifier, a borderless field at least 44px high with a placeholder, and the primary button "Open the globe". At 520px and below it wraps, radius 18px, the button full width. |
 | "Try" row | "Try" in `--muted` 0.9rem, then three linked names with kind dots, wrapping. |
-| Ocean today | On register 1, less tall than the other blocks: padding `clamp(22px, 3.5vw, 40px)`. Heading `clamp(1.15rem, 2vw, 1.4rem)` with "Open Pulse" at the right. Up to three figures in columns at least 220px wide: label, value in the mono family at weight 200, `clamp(1.5rem, 2.6vw, 2rem)`, an evidence marker where there is a claim, and the stamp "as of date · source". Under them a chart 56px high (line in `--chart`, fill, dashed zero line, a dot today) with years in mono 12px. |
-| Ocean today, 640px and below | The first block of the page. One line in `--ink` 1.05rem above the heading; the figures three to a row, labels 11px, values 1.25rem, each still with its date and source. |
+| Ocean today | On register 1, less tall than the other blocks: padding `clamp(22px, 3.5vw, 40px)`. Heading `clamp(1.15rem, 2vw, 1.4rem)` with "Open Pulse" at the right. Up to three figures in columns at least 220px wide: label, value in the mono family at weight 200, `clamp(1.5rem, 2.6vw, 2rem)`, an evidence marker where there is a claim, and the stamp: the state mark of UXS-003 (D35), then "as of date · source". The heatwave figure's stamp ends "against 1982–2011", the default baseline (D37, D59). Under them a chart 56px high (line in `--chart`, fill, dashed zero line, a dot today) with years in mono 12px. |
+| Ocean today, 640px and below | The first block of the page. One line in `--ink` 1.05rem above the heading; the figures three to a row, labels 11px, values 1.25rem, each still with its state, date and source in 0.68rem. |
 | Go down | Heading `clamp(1.35rem, 2.6vw, 1.9rem)`. Four rows with 16px corners, 6px apart, padding 18px, each on its register ground under its wash: zone name in the display family at 1.35rem, depth, one line. From 760px columns of 13rem, 11rem and the rest; below, the line under the other two. |
 | Changed in the data | Rows over hairlines: time in `--muted` mono 0.85rem (7rem column), what happened with its links, a status badge. Below 760px the badge sits under the text. |
 | Continue | Rows over hairlines: the kind as a label (8rem), the title in the display family at 1.2rem, a `--muted` 0.9rem note. Below 760px the three stack. |
@@ -159,7 +161,9 @@ Static appearance per state. No timing and no transitions.
 
 ## Acceptance criteria
 
-- [ ] Home answers `/` and every figure on it has an "as of" date and a source, at every width.
+- [ ] Home answers `/` and every figure on it has a state mark, an "as of" date and a source, at every width (D35).
+- [ ] The heatwave figure names its baseline, 1982–2011 (D59).
+- [ ] At 390px the three figures and their stamps are read without crowding.
 - [ ] On a phone the ocean today is the first block.
 - [ ] No "sample" mark is on either page, and no figure or chart without a source.
 - [ ] The Atlas index offers no catalogue of people or of events.
@@ -167,12 +171,15 @@ Static appearance per state. No timing and no transitions.
 - [ ] The stamp under the view by depth is visible.
 - [ ] Each place in the view by depth has one dot.
 - [ ] The zones on Home and on Science carry the same names and depths.
-- [ ] No turquoise is used.
+- [ ] No strong turquoise is used; pale mint text and dark teal-leaning grounds stay (D46).
 - [ ] No console errors, and no horizontal scroll at 390px.
 - [ ] Each drawn state above matches the mock-up.
 
 ## Changelog
 
+- v0.3 · 2026-12-25 · The state mark on Home's three figures, kept with date and source on a phone (D35); the heatwave
+  figure names its baseline (D37, D59); the colour rule reworded (D46). The pages and stylesheets were read as code and
+  not opened in a browser.
 - v0.2 · 2026-12-25 · Checked against the decisions and the mock-up as it is: no people or event catalogue (D6); the
   vessel pin and "Expeditions over time" absent until sourced (D19). The pages, script and stylesheets were read as
   code and not opened in a browser.

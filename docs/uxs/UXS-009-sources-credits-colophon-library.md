@@ -1,6 +1,6 @@
 # UXS-009 — Sources and credits, Credits, Colophon and Library
 
-> **Status** · Draft v0.2 · 2026-12-25  
+> **Status** · Draft v0.3 · 2026-12-25  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/sources.html`, `credits.html`,
 > `colophon.html`, `library.html`, `prov.js`, `mockup.js`, `base.css`, `flavors.css`, and the records in `data/`)  
 > **IA anchor** · IA §surfaces/data · IA §url-structure · IA §shell-regions · IA §shared-tokens  
@@ -39,19 +39,23 @@ Decided, and part of this contract:
 - No error-report link and no form on any of the four (D9).
 - That pictures are generated is said once, on the Colophon, for the section, without naming a product (ADR-008).
 - Drafted text is disclosed on the Colophon (ADR-002). The first release is in English.
-- A picture licensed for non-commercial use is shown with that licence named on its credit line, and each is recorded
-  (D16).
+- A picture or video licensed for non-commercial use is shown with that licence named on its credit line, and each is
+  recorded (D16). One whose licence forbids derivatives is shown like any other, marked the same way (D48).
 - One source of any kind is enough for a fact, and a primary source is preferred (D11).
+- The Library groups every source by kind, sorted before V1, without the link audit's codes. Credits lists pictures and
+  datasets with licence and credit (D47).
+- The Colophon states once per section that the illustrations are generated from written briefs and checked against
+  references, with their count, and prints no brief (D49).
 
-Not drawn, so not specified: texts, datasets, models and video on Credits; a mark on a source beyond its name; owner's
-photographs and maps as Colophon sections; a list of corrections; a reading room; search or filtering on any of the
-four pages. No picture in the mock-up's records carries a non-commercial licence, so that credit line is not drawn.
-Open: whether the Library is the link audit, a reading room or both, and what Credits lists beyond pictures (O64);
-whether the Colophon prints a brief per drawing (O71).
+Not drawn, so not specified: datasets on Credits (D47); the kinds of source that head the Library, their names and
+order (D47); texts, models and video on Credits; a mark on a source beyond its name; owner's photographs and maps as
+Colophon sections; search or filtering on any of the four pages. No picture in the mock-up's records carries a
+non-commercial or no-derivatives licence, so that credit line is not drawn.
 
 ## Theme
 
-Dark only. Sources and credits has its own ground: `#040e1b` at the top through `#030913` to `#010309`, fixed behind
+Dark only. Only strong turquoise is ruled out; pale mint text and dark teal-leaning grounds stay (D46). Sources and
+credits has its own ground: `#040e1b` at the top through `#030913` to `#010309`, fixed behind
 the page, with a faint amber glow at the upper right. Credits, Colophon and Library stand on the ground of Pulse and
 the Atlas: `#061626` through `#050b14` to `#030913`, with an amber and a green glow.
 
@@ -72,7 +76,7 @@ text, label and mono families of IA §shared-tokens/type-tokens.
 | panel light | amber radial glow at `rgba(242, 184, 75, 0.06)` from the upper right | Behind "Reuse a chart" |
 | summary ink | `#cfe3ea` | The opening line of Credits, Colophon and Library |
 
-The accent is amber. No turquoise appears anywhere in the interface (owner, 2026-12-24).
+The accent is amber.
 
 ## Layout
 
@@ -140,7 +144,8 @@ A row stands in the table only for a source whose terms are read.
 | Summary | The number of images and of sources, then: use of an agency's or institution's imagery does not imply its endorsement; trademarks belong to their owners. |
 | Section | One per source. Its stamp: the source's licence terms, then its host as a link marked ↗. |
 | Item | A thumbnail 96 by 64px, cropped to fill, radius 8px, 14px left of the text: the title in bold, the author, a stamp with the licence (a link where it has an address), "original ↗" and "changed:" with what was done, then "Used on" and every page as a link, 0.82rem `--muted`. |
-| Non-commercial | The licence name in the stamp says it. No badge and no other colour. |
+| Non-commercial, no derivatives | The licence name in the stamp says it. No badge and no other colour; the item looks like any other (D48). |
+| Datasets | Credits lists each dataset with its licence and credit line beside the pictures (D47). How that list looks is not drawn. |
 
 ### Colophon
 
@@ -149,7 +154,7 @@ A row stands in the table only for a source whose terms are read.
 | Summary | Everything Bathys makes itself, and how, with links to Credits and the Library. |
 | Sections | Renders, Profiles and charts, Diagrams, Generated illustrations, Writing, Fonts, Code, in that order, then What we measure. |
 | Item | No thumbnail: the name in bold, what it is, how it was made in the stamp style, and "On" with up to eight pages as links, then "and n more pages". |
-| Illustrations | One sentence under the heading says that these pictures are generated with an image model, naming no product. An item gives its name, what it shows, what it was checked against and where it is used. It names no tool and no model, and no item repeats that it is generated. Whether an item prints its written brief is open (O71). |
+| Illustrations | One item for the set, not one per drawing: a name that carries the count ("39 illustrations for the Atlas"), a line saying what they are, and a stamp saying once that they are generated with an image model from written briefs and checked against reference photographs or descriptions, then where they are used. It prints no brief and no check note, and names no tool and no model (D49). The section's contents pill counts its items, not the drawings. |
 | Writing | Says that text is drafted with a language model and reviewed by the owner, and that facts cite their sources. |
 | What we measure | A heading and one paragraph in `--ink`: page views and a few actions, counted without cookies, without storing anything in the browser and without personal data, on Bathys's own address. It has its contents pill like any section. |
 
@@ -158,8 +163,8 @@ A row stands in the table only for a source whose terms are read.
 | Region | Rule |
 |---|---|
 | Summary | The number of links and of sources, then: links go to the original wherever possible, the operator's own page first, and each is shown with the date it was last checked. |
-| Section | One per source. Its stamp: the kind of source. |
-| Item | The link's label in weight 600, marked ↗; a stamp with host, tier, language and "checked {date}, answered {status}" or "not checked yet"; then "From" and the pages it stands on. No thumbnail. |
+| Section | One per kind of source, every source sorted into one before V1 (D47). Its heading is the kind, with a contents pill like any section. |
+| Item | The link's label in weight 600, marked ↗; a stamp with host, language and "checked {date}" or "not checked yet"; then "From" and the pages it stands on. No tier, no answer code and no "unclassified" (D47). No thumbnail. |
 
 ## Component states
 
@@ -196,16 +201,24 @@ Static appearance per state. No timing and no transitions.
 - [ ] No row carries "to verify", "terms unclear" or a "sample" mark.
 - [ ] No page offers data to download, API documentation, or an error-report link or form.
 - [ ] Every image on Credits has a title, an author, a licence, what was changed and every page it is used on.
-- [ ] A non-commercial picture shows its licence by name.
-- [ ] The Colophon says once that the illustrations are generated and names no product.
+- [ ] A non-commercial or no-derivatives picture or video is shown like any other and shows its licence by name (D48).
+- [ ] Credits lists every dataset with its licence and credit, beside the pictures (D47).
+- [ ] The Colophon says once per section that the illustrations are generated from written briefs and checked against
+  references, gives their count, prints no brief and names no product (D49).
 - [ ] Every contents pill matches a section and every section, "What we measure" included, has a pill.
+- [ ] The Library has one section per kind of source, every source is in one, and no item shows a code of the link
+  audit (D47).
 - [ ] Every Library item shows its host and the date it was checked or says that it was not.
-- [ ] No turquoise is used.
+- [ ] No strong turquoise is used; pale mint text and dark teal-leaning grounds stay (D46).
 - [ ] No console errors, and no horizontal page scroll at 390px.
 - [ ] Each of the eight states above matches the mock-up.
 
 ## Changelog
 
+- v0.3 · 2026-12-25 · The Library by kind of source without audit codes, and datasets on Credits, specified where drawn
+  and named where not (D47); the Colophon's one statement with its count and no brief (D49); non-commercial and
+  no-derivatives items shown and marked (D48); the colour rule reworded (D46). O64 and O71 are closed. The pages,
+  scripts, records and stylesheets were read as code and not opened in a browser.
 - v0.2 · 2026-12-25 · Checked against the decisions and the mock-up as it is: D9, D11 and D16 cited; the Colophon's
   section named as drawn; the printed brief, stated as settled in v0.1, is open (O71), and so is O64. The pages,
   scripts, records and stylesheets were read as code and not opened in a browser.

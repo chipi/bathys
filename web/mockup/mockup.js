@@ -109,7 +109,7 @@ function siteHeader() {
   const lens = el("button", { class: "lens-btn", type: "button", "aria-pressed": String(lensOn), "aria-label": "Science Lens: the science behind what is on this page" });
   lens.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg><span class="lens-hint">Lens</span>';
   header.append(nav, lens, search);
-  langPicker(header);
+  // No language button in V1 (D26): it returns with the first translated language. The picker's code stays below.
   return header;
 }
 

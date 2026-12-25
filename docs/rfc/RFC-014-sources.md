@@ -1,6 +1,6 @@
 # RFC-014 — Sources: each dataset, what is fetched, how often, into which table
 
-> **Status** · Draft v0.3  
+> **Status** · Draft v0.4  
 > **TA anchor** · TA §components/ocean-extension · TA §components/raw-store · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/dataset-snapshot · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-011](RFC-011-tiles.md), [RFC-017](RFC-017-the-spike.md), [ADR-011](../adr/ADR-011-v1-scope.md)  
 > **Closes into** · ADR (pending)  
@@ -57,7 +57,10 @@ exist.
   2026-12-23, BA-04 OQ-10; D37). Marine heatwaves are detected against
   1982–2011 and 1991–2020, and a reader switches between them (D37, which
   widens OQ-10's one baseline). Every figure names its own.
-- The whole record since 1981 is loaded before release (D31).
+- The whole sea surface temperature record since 1981 is loaded before release
+  (D31). How far back the other layers are loaded is not decided (open: O96),
+  nor whether heatwaves are detected across the whole record since 1982 (open:
+  O97).
 
 ## Proposed approach
 
@@ -115,6 +118,10 @@ the strip. Job, table and route names are proposals (TA route 23,
 Each item opens its evidence, the feed record behind it, and links to its
 Atlas page where there is one (BA-02 §4). A job stores structured fields and
 short text only; log and highlight text is not copied (BA-03 §4.4).
+
+"Absent" in the table means no card, no item and no state in the answer of
+route 23 (D19). It is not "unavailable", which is the state of a source that is
+in V1 and did not answer (D35; TA §contracts/route-table).
 
 Sources that a page names and a job does not fetch (pictures, curated
 missions and places, articles, their citations) are files and belong to
@@ -174,10 +181,17 @@ both; every figure names its baseline; the anomaly maps keep the provider's
 | Bleaching alerts | Coral Reef Watch's own; the switch does not change them |
 
 An event's page therefore gives an anomaly that differs from the map's for
-the same water, and says which is which. The mock-up opens on 1982–2011, and
-this RFC proposes that as the default.
+the same water, and says which is which.
 
-Both climatologies are computed from the loaded record (D31). An event
+Pulse, an event's page and the Globe's heatwave layer open on 1982–2011. The
+reader's choice is carried in the address, and the Globe follows it (D59);
+routes 6, 7 and 8 name events of that baseline (RFC-002).
+
+Both climatologies are computed from the loaded record (D31). Whether past
+heatwaves are detected across the whole record since 1982, under both
+baselines, or only from the first load on, is not decided (open: O97). It
+decides what the backfill computes and what a "record since 1981" of the share
+of ocean could show. An event
 record carries its method version and its baseline, so a later change of
 either is a new method version, not a silent rewrite.
 
@@ -315,7 +329,8 @@ the Copernicus Marine physics product, whose terms are read (BA-03 §1.2); it
 is a model's analysis and is labelled as one, its tiles show speed and draw
 no moving particles, and how far back it reaches is to be checked in the
 data. Surface chlorophyll comes from NASA Ocean Colour (owner, 2026-12-23),
-whose terms could not be read.
+whose terms could not be read. How far back either layer is loaded is not
+decided (open: O96).
 
 **Bottom-water temperature** (a place's "Here today").
 
@@ -416,12 +431,10 @@ two agree.
 6. The heatwave method's open numbers and choices: the smallest area that is
    an event, the lead-in's length, the smoothing width, how an area takes one
    category, the band of the share figure, and the region list.
-7. Which baseline is the default (1982–2011 proposed)?
-8. Are past heatwaves detected over the whole record, under both baselines,
-   or only from the first load on? It decides what the backfill computes and
-   what a "record since 1981" of the share of ocean could show.
-9. How far back are currents and chlorophyll loaded? D31 is read here as the
-   record since 1981, which is OISST's.
+7. Are heatwaves detected across the whole record since 1982, under both
+   baselines, or only from the first load on? Open: O97.
+8. How far back are currents, chlorophyll and the other layers loaded? D31's
+   whole record is the sea surface temperature record. Open: O96.
 
 ## Closing evidence
 
@@ -456,6 +469,10 @@ events a day at several minimum areas and the measured size of the grids.
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · `1982-2011` is the default baseline and the reader's
+  choice travels in the address (D59); D31 read as the sea surface temperature
+  record, with the other layers (open: O96) and past heatwaves (open: O97)
+  stated as open; a source not in V1 is absent, not unavailable (D19, D35).
 - v0.3 · 2026-12-25 · Two detection baselines a reader switches between, the
   method's window, gap and categories from the research note, and identity
   across baselines proposed (D37); the whole record since 1981 (D31); surface

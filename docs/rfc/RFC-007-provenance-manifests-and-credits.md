@@ -1,6 +1,6 @@
 # RFC-007 — Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages
 
-> **Status** · Draft v0.7
+> **Status** · Draft v0.8
 > **TA anchor** · TA §contracts/curated-files · TA §contracts/curated-json · TA §contracts/dataset-snapshot · TA §components/rendered-assets · TA §constraints/every-fact-has-a-source · TA §constraints/rights-never-inferred · TA §constraints/no-provider-data-in-repo · TA §constraints/no-machine-made-text
 > **Related** · BA-06 (the provenance principle and record shapes), BA-04 §10.3, ADR-004, ADR-007, ADR-008, PRD-007, RFC-004 (verification status), the mock-up's Credits, Colophon and Library pages
 > **Closes into** · ADR-NNN (pending): provenance manifests and the build gate; ADR-NNN (pending): the Credits and Colophon pages
@@ -248,7 +248,8 @@ The build fails when:
   The failure names the entry, and it is mended with a source, not by
   dropping what was added to the mock-up;
 - a served provenance record of a drawing carries an image model, a job id,
-  the name of a product, its written brief or its check note (§6).
+  the name of a product, its written brief, its check note or its checker
+  (§6).
 
 Each run writes a diff report (credits added, removed, changed) for the
 reviewer, and lists the facts whose only source is an encyclopedia, where
@@ -284,12 +285,13 @@ is shown is not settled by it (question 5).
 caption says "Bathys illustration" and what it was checked against, never
 that it is generated. The Colophon says once per section that the
 illustrations are generated from written briefs and checked against
-references, without naming a product. It prints no brief. The
-provenance record the site serves carries no image model, no job id, no brief
-and no check note, and its `tool` field names no product. The model, job id,
-brief, check note and checker stay in the repository beside the house graphics
-runbook (D49; TA §contracts/curated-files). The mock-up's served record still
-holds the briefs and check notes of the drawings made before this decision.
+references, without naming a product. It prints no brief.
+
+The record of a drawing that the site serves holds the file, aspect, style,
+date, name, scientific name, look, labels, note, length, the generic word for
+the tool, and what it was checked against (TA §contracts/curated-files). The
+brief, the check note, the checker, the model and the job are in the record
+beside the recipe and are never served (D12, D49).
 
 ### 7. Image variants
 
@@ -459,6 +461,9 @@ visual reference, not the evidence.
 
 ## Changelog
 
+- v0.8 · 2026-12-25 · The served record of a drawing and the record beside the
+  recipe stated field by field, as TA has them; the gate also refuses a served
+  checker (D12, D49).
 - v0.7 · 2026-12-25 · The Library groups every source by kind, sorted before
   V1, without the audit's codes, and Credits lists pictures and datasets
   (D47, closes O64); non-commercial videos and pictures that forbid

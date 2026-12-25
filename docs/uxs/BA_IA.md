@@ -109,7 +109,7 @@ of six sources of BA-02 §4, each shipping when its terms are read (D34; the
 mock-up draws a chart there instead); and a method block. A switch on Pulse
 and on the event page chooses the heatwave baseline, 1982-2011 or
 1991-2020; every figure names its baseline, and the anomaly maps keep the
-provider's 1971-2000 (D37; the switch is not in the mock-up). An event
+provider's 1971-2000 (D37; the page opens on 1982-2011, D59). An event
 opens its own page. Events have no catalogue (D6). The tone is a calm
 instrument panel.
 
@@ -275,6 +275,7 @@ State carried in a query on those addresses:
 | `img={n}` | The gallery is open at picture n | A catalogue or entry address (RFC-007) |
 | `hero={id}` | A highlight's card is open | The Globe |
 | `lens=on` | The Science Lens is on; links keep it | Any address |
+| `baseline=1991-2020` | The reader's heatwave baseline; absent means 1982-2011 (D59; the name is TA's proposal) | Pulse, an event's page, the Globe |
 
 The mock-up's `?id=` stands for the path segment `{id}`: the product
 address of `vessels.html?id=alvin` is `/atlas/asset/alvin`.
