@@ -139,13 +139,6 @@ def picture_faults(ident, record):
         yield "licence", f"{ident}: a picture by others has no source_page_url"
 
 
-def graphic_faults(ident, record):
-    for label in record.get("labels", []):
-        if len(label) < 4 or (label[0] == 0 and label[1] == 0):
-            yield "position", f"{ident}: a label has no position"
-            return
-
-
 class Check:
     def __init__(self, content, strict):
         self.content, self.strict = content, strict
@@ -389,8 +382,7 @@ class Check:
             self.release(where, picture_faults(ident, record))
 
     def graphics(self, where, document):
-        for ident, record in document.items():
-            self.release(where, graphic_faults(ident, record))
+        """Nothing here is refused by a release: the page shows a label's words, not a position."""
 
     def order(self, where, document):
         for section in document["sections"]:
