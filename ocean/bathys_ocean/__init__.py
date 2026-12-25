@@ -32,10 +32,11 @@ def _job_kinds() -> dict:
 
 
 def _cli() -> dict:
-    from . import curated, datasets, jobs, tiles, worker
+    from . import curated, datasets, dayfile, jobs, tiles, worker
 
     return {
         "tiles-render": CliCommand(parse=tiles.parse, run=tiles.run_cli),
+        "day-file": CliCommand(parse=dayfile.parse, run=dayfile.run_cli),
         "dataset-show": CliCommand(parse=datasets.parse, run=datasets.run_cli),
         "oisst-fetch": CliCommand(parse=jobs.parse, run=jobs.run_cli),
         "jobs-run": CliCommand(parse=worker.parse, run=worker.run_cli),

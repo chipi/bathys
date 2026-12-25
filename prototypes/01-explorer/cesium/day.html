@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Bathys 01 - one day from one file</title>
+<style>
+  html, body, #app { margin: 0; height: 100%; background: #02060f; color: #cfe4f2; font: 13px system-ui, sans-serif; }
+  .panel { position: fixed; z-index: 5; background: rgba(6,24,48,.85); border-radius: 8px; padding: 6px 8px; }
+  #ui { left: 8px; top: 8px; right: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: none; padding: 0; pointer-events: none; }
+  #ui button { pointer-events: auto; background: rgba(6,24,48,.85); color: #cfe4f2; border: 1px solid #2a5a85; border-radius: 6px; padding: 8px 10px; font: inherit; }
+  #ui button.on { background: #1d5c8f; }
+  #readout { right: 8px; top: 112px; white-space: pre; font-variant-numeric: tabular-nums; }
+  #readout:empty { display: none; }
+  #legend { left: 8px; right: 8px; bottom: 56px; max-width: 420px; }
+  #bar { height: 10px; border-radius: 3px; margin: 4px 0; }
+  #ends { display: flex; justify-content: space-between; font-size: 12px; }
+  #status { font-size: 12px; opacity: .8; }
+  #credit { position: fixed; z-index: 5; left: 8px; right: 8px; bottom: 4px; font-size: 12px; line-height: 1.25; opacity: .8; }
+  .cesium-viewer-bottom, .cesium-widget-credits { display: none !important; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="ui" class="panel">
+  <button id="prev">Previous day</button>
+  <button id="next">Next day</button>
+  <button data-var="sst">Temperature</button>
+  <button data-var="anom">Difference from normal</button>
+</div>
+<div id="readout" class="panel"></div>
+<div id="legend" class="panel">
+  <div id="what"></div>
+  <div id="bar"></div>
+  <div id="ends"><span id="min"></span><span id="max"></span></div>
+  <div id="status"></div>
+</div>
+<div id="credit">The OISST CDR used in this study was acquired from NOAA's National Climatic Data Center. Reynolds, Banzon and NOAA CDR Program (2008), doi:10.7289/V5SQ8XB5. CesiumJS.</div>
+<script type="module" src="/day.js"></script>
+</body>
+</html>
