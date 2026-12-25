@@ -112,6 +112,7 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D102 | The reference says the owner reviews machine-drafted text before it ships. Does a release need the owner's mark on each piece? | "The independent review is enough": the independent scientific review is the release gate; the rule in TA §constraints is replaced by a new decision record | TA §constraints/no-machine-made-text; an ADR to write |
 | D103 | The owner's photographs: whose name is the credit, in a public repository? | "My name, as in the mock-up": the credit line keeps the owner's name in the content files and on the site; an explicit exception, for picture credits only, to the rule that the owner's name is not put in a commit | `content/pictures.json` |
 | D104 | May the 'Tier now' fact (nine places) and the repeated 'Kind' fact (sixteen organizations) be dropped in the move? | "Drop both": an exception to "nothing in the mock-up is dropped" (D11) for these 25 facts | the move of places and organizations |
+| D105 | Are Argo floats on the Globe in V1, and how? | "Lets keep argo in as data and make it an optional ocean layer that is off by default" (owner, 2026-12-25): the floats stay in V1's data; on the Globe they are a layer the reader turns on, off when the Globe opens | UXS-004; PRD-001; RFC-014; TA §contracts/route-table |
 
 ## Already said by the owner, found when the writers asked
 
