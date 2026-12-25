@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T10:45:08+00:00",
+ "generated_at": "2026-12-25T11:00:09+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -214,23 +214,6 @@
    ],
    "last_checked": null,
    "status": null
-  },
-  {
-   "url": "https://markodragoljevic.com",
-   "label": "markodragoljevic.com",
-   "host": "markodragoljevic.com",
-   "source": "markodragoljevic",
-   "kind": "photographer",
-   "tier": "core",
-   "language": "en",
-   "pages": [
-    {
-     "page": "stories.html",
-     "title": "Where the hammerheads gather"
-    }
-   ],
-   "last_checked": "2026-12-24",
-   "status": 200
   },
   {
    "url": "https://channelislands.noaa.gov/manage/resource/ship-strikes.html",

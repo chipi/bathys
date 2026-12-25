@@ -1,0 +1,39 @@
+// Renders one story from window.STORIES into <main class="story">. Classic script: it runs before mockup.js binds the page.
+(() => {
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const id = new URLSearchParams(location.search).get("id") || "hammerheads";
+  const s = (window.STORIES || {})[id], main = document.querySelector("main.story");
+  if (!s) { main.innerHTML = `<p class="s-dek" style="padding:48px var(--gutter)">No such story.</p>`; return; }
+  const kind = (h) => (/^species/.test(h) ? " k-species" : /^(place|places|migration)/.test(h) ? " k-place" : "");
+  // In a paragraph: [words](address) is a link to an entry, {ev:key} is an evidence marker.
+  const text = (t) => esc(t)
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, w, h) => `<a class="chip${kind(h)}" href="${h}">${w}</a>`)
+    .replace(/\s*\{ev:([a-z0-9-]+)\}/g, (_, k) => { const e = s.evidence[k]; return e ? `<button class="ev" type="button" aria-label="Evidence" data-claim="${esc(e[0])}" data-obs="${esc(e[1])}" data-src="${esc(e[2])}"></button>` : ""; });
+  const exhibit = (x) => !x ? "" : x.type === "bars"
+    ? `<figure class="s-chart s-bars"><p class="label">${esc(x.title)}</p><p class="stamp">${esc(x.unit)}</p><ul>${x.rows.map(([l, v]) => `<li><span>${esc(l)}</span><i><b style="width:${Math.max(0.6, (v / x.max) * 100)}%"></b></i><em>${esc(v)}</em></li>`).join("")}</ul><figcaption class="stamp">${esc(x.caption)} ${esc(x.source)}.</figcaption></figure>`
+    : x.type === "table"
+    ? `<figure class="s-chart s-score"><p class="label">${esc(x.title)}</p><div class="s-scroll"><table><thead><tr>${x.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${x.rows.map((r) => `<tr>${r.map((c, k) => (k ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join("")}</tr>`).join("")}</tbody></table></div><figcaption class="stamp">${esc(x.caption)}</figcaption></figure>`
+    : `<figure class="s-chart"><svg class="record" data-points="${x.points || 160}" data-seed="${x.seed || 3}" role="img" aria-label="${esc(x.alt)}"></svg><div class="axis">${x.axis.map((a) => `<span>${esc(a)}</span>`).join("")}</div><figcaption class="stamp">${esc(x.caption)} <span class="sample">sample</span></figcaption></figure>`;
+  const links = (h, l) => (l && l.length ? `<section><h3 class="label">${h}</h3><ul>${l.map(([a, t]) => `<li><a href="${esc(a)}">${esc(t)}</a></li>`).join("")}</ul></section>` : "");
+  document.title = `Bathys mockup: ${s.title}`;
+  main.innerHTML = `
+  <header class="s-open">
+    <figure class="s-open-fig"><img src="${esc(s.hero[0])}" alt="${esc(s.hero[1])}" width="900" height="599"><figcaption>${esc(s.hero[2])}${s.hero[3] ? ` · <a href="${esc(s.hero[3])}">${esc(s.hero[3].replace(/^https?:\/\//, ""))}</a>` : ""}</figcaption></figure>
+    <div class="s-open-t">
+      <p class="label s-meta">Story · ${esc(s.collection)}</p>
+      <h1>${esc(s.title)}</h1>
+      <p class="s-dek">${esc(s.dek)}</p>
+      <p class="stamp">${s.chapters.length} chapters · ${s.sources.length} sources · ${esc(s.published)}${s.reviewed === false ? " · a draft, not yet reviewed" : ""}</p>
+    </div>
+  </header>
+  <nav class="s-chapters" aria-label="Chapters"><ol>${s.chapters.map((c, k) => `<li><a href="#${c.id}"${k ? "" : ' aria-current="true"'}>${esc(c.h)}</a></li>`).join("")}</ol></nav>
+  <article class="s-body">
+    <p class="s-question"><span class="label">The question</span> ${esc(s.question)}</p>
+    ${s.chapters.map((c) => `<section id="${c.id}"><h2>${esc(c.h)}</h2>${c.ps.map((p, k) => `<p>${text(p)}</p>${k === 0 && c.note ? `<aside class="s-note"><span class="label">Note</span> ${esc(c.note)}</aside>` : ""}`).join("")}${exhibit(c.exhibit)}</section>`).join("")}
+    <footer class="s-end">
+      <div class="s-follow">${links("In the Atlas", s.follow.atlas)}${links("In Science", s.follow.science)}${links("In the data", s.follow.data)}</div>
+      <section><h3 class="label">Sources</h3><ol class="s-sources">${s.sources.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ol></section>
+      <p class="stamp">Drafted with a language model from these sources${s.reviewed === false ? "; a draft, not yet reviewed" : " and reviewed by an independent scientific reviewer"} (ADR-002).</p>
+    </footer>
+  </article>`;
+})();

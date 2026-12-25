@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T10:45:08+00:00",
+ "generated_at": "2026-12-25T11:00:09+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -1187,26 +1187,6 @@
     {
      "page": "migration.html",
      "title": "Atlas feature articles"
-    }
-   ]
-  },
-  {
-   "id": "owner-p01",
-   "path": "img/p01.jpg",
-   "source": "owner",
-   "source_type": "owner",
-   "title": "p01.jpg",
-   "author": "Marko Dragoljevic",
-   "source_url": "https://markodragoljevic.com",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-   "modifications": [
-    "resized for the web"
-   ],
-   "used_on": [
-    {
-     "page": "stories.html",
-     "title": "Where the hammerheads gather"
     }
    ]
   }
