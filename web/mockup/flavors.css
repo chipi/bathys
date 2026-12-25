@@ -520,7 +520,7 @@ tr.is-on td { background: var(--row-on, transparent); }
   .h-today .figures { grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .h-today .figures .label { font-size: 11px; letter-spacing: 0.04em; }
   .h-today .fig { font-size: 1.25rem; }
-  .h-today .figures .stamp { display: none; }
+  .h-today .figures .stamp { font-size: 0.68rem; }
   .h-today .sample { font-size: 11px; padding: 3px 4px; }
   .p-home .h-globe { width: min(64%, 260px); }
   /* Pulse events as two-line rows on phones */

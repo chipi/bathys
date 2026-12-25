@@ -94,9 +94,9 @@ function todayBlock(a) {
   if (!a.today) return "";
   const st = new URLSearchParams(location.search).get("state");
   const rows = st === "loading" ? a.today.map(([k]) => `<div class="is-loading"><dt>${esc(k)}</dt><dd><i></i></dd></div>`).join("")
-    : st === "down" ? "" : a.today.map(([k, v, stamp, mark]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}${mark === "sample" ? ' <span class="sample">sample</span>' : ""}<span class="stamp">${esc(stamp)}</span></dd></div>`).join("");
+    : st === "down" ? "" : a.today.map(([k, v, stamp, mark]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}${mark === "sample" ? ' <span class="sample">sample</span>' : ""}<span class="stamp">${mark === "flag" ? "" : '<b class="st st-current">current</b> '}${esc(stamp)}</span></dd></div>`).join("");
   const rec = a.records && !st ? `<div><dt>${esc(a.records[0])}</dt><dd>${esc(a.records[1])}<span class="stamp">${esc(a.records[2])}</span></dd></div>` : "";
-  return `<h3>Here today</h3>${st === "down" ? `<p class="cp-down">Today's values are not available right now. The rest of this entry does not depend on them.</p>` : `<dl class="cp-today"${st === "loading" ? ' aria-busy="true"' : ""}>${rows}${rec}</dl>`}`;
+  return `<h3>Here today</h3>${st === "down" ? `<p class="cp-down"><b class="st st-down">unavailable</b> Today's values are not available right now. The rest of this entry does not depend on them.</p>` : `<dl class="cp-today"${st === "loading" ? ' aria-busy="true"' : ""}>${rows}${rec}</dl>`}`;
 }
 
 function open(id, push = true) {
