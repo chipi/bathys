@@ -234,7 +234,7 @@ below, and let both use it, with each article's own marks and key.
 
 Belongs to the part "Which way the wind must blow". A schematic drawn by
 code, "not a measurement". Four small plan views in a two by two grid, north
-up in each. Columns: "Northern Hemisphere", "Southern Hemisphere". Rows:
+up in each, headed "on a west coast". Columns: "Northern Hemisphere", "Southern Hemisphere". Rows:
 "water rises" and "water piles up and sinks". Each shows a straight coast
 running north to south with **land on the right (east)** and sea on the left,
 a west coast. One arrow along the shore for the wind, one at right angles for
@@ -270,8 +270,10 @@ towards the land, where cooler, greener water comes up from below along the
 slope as a broad, faint, diffuse movement. In the green water near the shore
 a large shoal of Peruvian anchoveta: small slender silver fish with
 blue-green backs, one forked tail and one dorsal fin each. A few South
-American sea lions below the surface; a few Peruvian boobies diving and a
-line of Guanay cormorants (black above, white belly) over the sea. Fine
+American sea lions below the surface; a few Peruvian boobies (white head and
+body, brown wings) plunging shallow, and a line of Guanay cormorants (black
+above, white throat and belly) sitting on the water or diving from it, never
+plunging. No surf rolling up the beach. Fine
 luminous linework with soft painted glows, like a modern science-museum
 illustration; restrained palette of blue-green, pale gold and coral; precise,
 calm, beautiful, readable at a glance. No text, no letters, no numbers, no
@@ -285,8 +287,13 @@ labels, no arrows, no border, no logo."
 - Would teach something false: water gushing up; water rising from the
   abyss; offshore-pointing wind shown by spray or bent plants; tropical
   turquoise reef water.
-- Animal descriptions are not sourced in this pack; the brief's reviewer
-  checks them.
+- Animal descriptions are not sourced in this pack. The review saw diving
+  habits in search summaries only, and judged the sea lion and fish
+  descriptions on general knowledge.
+- This view looks north in the Southern Hemisphere, shore on the right, so
+  its wind blows away from the viewer. The `coast` picture is the same compass
+  view in the other hemisphere, with the wind towards the viewer. The two show
+  opposite hemispheres and must not be made to agree.
 - Planned alt: "A cutaway of the sea off a desert coast in daylight: cooler
   green water rises along the slope towards the shore, where a shoal of
   anchoveta, sea lions and seabirds gather."
@@ -304,11 +311,13 @@ the shore towards the viewer: dry grass on the headland and small spray from
 wave crests lean towards the viewer, neither to the left nor to the right. A
 warm-toned surface layer, thin near the land and thicker far out, drifting to
 the left; cooler blue water rising gently from just below it along the
-slope. Detailed, realistic gouache and airbrush painting in the tradition of
+slope. No breaking waves running towards the shore. Detailed, realistic gouache and airbrush painting in the tradition of
 twentieth-century natural-history encyclopedias: soft even light, natural
 colour, crisp edges. No text, no letters, no numbers, no labels, no arrows,
 no border, no logo."
 
+- This picture shows the Northern Hemisphere and the opening picture the
+  Southern: they must not be made to agree.
 - Scale: a slice tens of kilometres wide and about a hundred metres deep,
   strongly exaggerated vertically.
 - Not to be drawn: animals, people, boats; onshore or offshore wind; a jet of
@@ -324,13 +333,16 @@ no border, no logo."
 the Equator, viewed looking west: open sea only, no land. The trade wind
 blows away from the viewer: low wave crests and their spray lean into the
 picture. A thin warm-toned surface layer parts in the middle, drawn
-outwards, to the left and to the right; cooler blue water domes up gently
+outwards, to the left and to the right, thinning over the middle without
+vanishing into a hole; cooler blue water domes up gently
 between them, its upper boundary highest at the centre. Fair-weather sky.
 Detailed, realistic gouache and airbrush painting in the tradition of
 twentieth-century natural-history encyclopedias: soft even light, natural
 colour, crisp edges. No text, no letters, no numbers, no labels, no arrows,
 no border, no logo."
 
+- The picture shows an ordinary year, and its caption says "in an ordinary
+  year".
 - Scale: a slice several hundred kilometres wide and about two hundred metres
   deep. No Earth curvature, no globe.
 - Not to be drawn: a coast or island; a trench or sea floor; animals; a
@@ -370,3 +382,31 @@ no border, no logo."
   monsoon, and at islands and behind storms; eddy-driven upwelling; iron as a
   limit on growth; low-oxygen die-offs.
 - What caused the Namibian decline: the passage read does not settle it.
+
+## After the review
+
+The [scientific review](2026-12-25-science-article-upwelling-review.md) found
+this in the pack:
+
+- The 60 m depth of source water is an assumption of one nitrate method, not an
+  estimate of where water comes from. No range of depths has an opened source.
+- The equatorial figure is a peak in an average of currents from 170°W to
+  95°W, at 50 m, with an uncertainty about half the value; "strongest" means the
+  strongest place, not the strongest moment.
+- The seasonal swing on the west coast of the United States is not the whole
+  coast: in the south upwelling can occur all year.
+- The 10 percent of world fish catch off Peru dates from 2008. Chavez et al.
+  2008 is listed among the article's sources, marked as not opened.
+- The "up to 20 %" and "roughly 50 percent" figures are different estimates.
+  The article prints the first, dated to 1995, and not the second.
+- The survey of 2014 is given without the review of 2023, which finds no
+  consensus and little historical support for Bakun's hypothesis.
+- The opening brief lacked the booby's and cormorant's markings and how each
+  dives, and both wind-picture briefs lacked a ban on surf running at the shore.
+  The `equator` picture needed its ordinary year stated. The diagram needed
+  "on a west coast".
+- The article needed El Niño explained, "nutrients" glossed and upwelling
+  elsewhere named. The islands half of the last rests on sources read for the
+  Atlas entry on the Galápagos hammerheads (Hearn et al. 2010; Salinas-de-León
+  et al. 2016). Somalia and Arabia under the summer monsoon have no opened
+  source and are not in the article.
