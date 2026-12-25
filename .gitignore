@@ -44,3 +44,5 @@ __pycache__/
 web/mockup/img/uc/
 .uv-cache/
 *.egg-info/
+web/build/
+web/.svelte-kit/

@@ -1,0 +1,52 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { building } from '$app/environment';
+
+export interface Entry {
+	id: string;
+	name: string;
+	curio?: string;
+	lede: string;
+	facts: { key: string; label: string; value: string }[];
+	relations: { relation: string; to_kind: string; to_id: string; note?: string }[];
+	sources: { id: string; label: string; url: string; kind: string }[];
+}
+
+export interface Content {
+	kinds: Map<string, Map<string, Entry>>;
+	phrases: Map<string, string>;
+}
+
+let cached: Content | undefined;
+
+function readJson<T>(path: string): T {
+	return JSON.parse(readFileSync(path, 'utf8'));
+}
+
+function read(): Content {
+	const root = resolve(process.env.BATHYS_CONTENT_DIR || '../content');
+	const kinds: Content['kinds'] = new Map();
+	for (const folder of readdirSync(root, { withFileTypes: true })) {
+		if (!folder.isDirectory() || folder.name.startsWith('_')) continue;
+		const entries = new Map<string, Entry>();
+		for (const file of readdirSync(join(root, folder.name)).sort()) {
+			if (!file.endsWith('.json')) continue;
+			const entry = readJson<Entry>(join(root, folder.name, file));
+			if (`${entry.id}.json` !== file) {
+				throw new Error(`${folder.name}/${file}: id '${entry.id}' is not the file's name`);
+			}
+			entries.set(entry.id, entry);
+		}
+		kinds.set(folder.name, entries);
+	}
+	const vocabulary = readJson<{ name: string; phrase: string }[]>(
+		join(root, '_schema', 'relations.json')
+	);
+	return { kinds, phrases: new Map(vocabulary.map((r) => [r.name, r.phrase])) };
+}
+
+// The dev server re-reads, so that an edited file shows; a build reads once.
+export function content(): Content {
+	if (!building) return read();
+	return (cached ??= read());
+}
