@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { entryAddress } from '$lib/address';
-import { content } from '$lib/server/content';
+import { entryAddress } from '#lib/address.ts';
+import { content } from '#lib/server/content.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 export const prerender = true;

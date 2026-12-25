@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { building } from '$app/environment';
+import { building } from '$app/env';
 import { schemaCheck } from './schema';
 
 export interface Entry {
