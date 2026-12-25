@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bathys:asset",
+  "title": "Research asset",
+  "allOf": [{ "$ref": "bathys:entry" }],
+  "required": ["depth"],
+  "properties": {
+    "kind": { "enum": ["ship", "hov", "rov", "auv", "habitat", "tow"] },
+    "status": { "enum": ["active", "retired", "historic", "commissioning"] },
+    "about": { "type": "array", "items": { "type": "string" } },
+    "depth": { "type": ["number", "null"] },
+    "depthNote": { "type": "string" },
+    "dived": { "type": "boolean" },
+    "service": { "type": "string" },
+    "serviceLabel": { "type": "string" },
+    "track": { "type": "boolean" },
+    "gallery": { "type": "array", "items": { "type": "string" } },
+    "videos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "credit", "licence", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string" },
+          "credit": { "type": "string" },
+          "licence": { "type": "string" },
+          "licence_id": { "type": "string" },
+          "source": { "type": "string" },
+          "embed": { "type": "string" },
+          "poster": { "type": "string" },
+          "sample": { "type": "boolean" },
+          "non_commercial": { "type": "boolean" },
+          "no_derivatives": { "type": "boolean" }
+        }
+      }
+    },
+    "external_id": { "type": "string" },
+    "relations": {
+      "contains": { "type": "object", "properties": { "relation": { "const": "operated_by" } }, "required": ["relation"] }
+    }
+  },
+  "unevaluatedProperties": false
+}

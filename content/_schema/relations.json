@@ -1,0 +1,12 @@
+[
+  { "name": "operated_by", "from": ["asset"], "to": ["organization"], "phrase": "operated by", "inverse": "operates", "imported": true },
+  { "name": "run_by", "from": ["mission"], "to": ["organization"], "phrase": "run by", "inverse": "runs", "imported": true },
+  { "name": "used", "from": ["mission"], "to": ["asset"], "phrase": "used", "inverse": "used in", "imported": true },
+  { "name": "carried_by", "from": ["asset"], "to": ["asset"], "phrase": "carried by", "inverse": "carries", "imported": true },
+  { "name": "dived_at", "from": ["asset"], "to": ["place"], "phrase": "dived at", "inverse": "visited by", "imported": true },
+  { "name": "visited", "from": ["mission"], "to": ["place"], "phrase": "visited", "inverse": "visited by", "imported": true },
+  { "name": "lives_at", "from": ["species"], "to": ["place"], "phrase": "lives at", "inverse": "home to", "imported": true },
+  { "name": "about", "from": ["feature-article"], "to": ["place", "species"], "phrase": "about", "inverse": "read", "imported": false },
+  { "name": "explains", "from": ["science-article"], "to": ["*"], "phrase": "explains", "inverse": "explained in", "imported": false },
+  { "name": "see_also", "from": ["*"], "to": ["*"], "phrase": "see also", "inverse": "see also", "imported": false }
+]
