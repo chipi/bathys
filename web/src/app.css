@@ -1,0 +1,14 @@
+@import './lib/styles/00-fonts.css';
+@import './lib/styles/10-base.css';
+@import './lib/styles/20-shared-layouts.css';
+@import './lib/styles/30-lumen.css';
+@import './lib/styles/40-shared-pages.css';
+@import './lib/styles/50-shared-pages-after-tour.css';
+@import './lib/styles/70-feature.css';
+
+/* Pages not yet drawn from the mock-up carry no class; they keep a readable column until they are. */
+main:not([class]) {
+	max-width: 40rem;
+	margin-inline: auto;
+	padding: 24px var(--gutter) 64px;
+}
