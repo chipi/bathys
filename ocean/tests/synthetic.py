@@ -72,9 +72,7 @@ def _record_evidence(conn: Connection, name: str, show: str) -> int:
     return evidence_id
 
 
-def insert(
-    conn: Connection, *, event_id: str = EVENT_ID, show: str = "yes", **event: Any
-) -> int:
+def insert(conn: Connection, *, event_id: str = EVENT_ID, show: str = "yes", **event: Any) -> int:
     """Insert one event row with record evidence; returns the evidence id."""
     evidence_id = _record_evidence(conn, event_id, show)
     conn.execute(
@@ -118,9 +116,7 @@ def insert_area(conn: Connection, *, area_id: str = AREA_ID, show: str = "yes") 
 def remove(conn: Connection) -> None:
     ours = select(ocean_evidence.c.id).where(ocean_evidence.c.dataset_id == DATASET)
     conn.execute(ocean_event.delete().where(ocean_event.c.evidence_id.in_(ours)))
-    conn.execute(
-        ocean_protected_area.delete().where(ocean_protected_area.c.evidence_id.in_(ours))
-    )
+    conn.execute(ocean_protected_area.delete().where(ocean_protected_area.c.evidence_id.in_(ours)))
     conn.execute(ocean_evidence.delete().where(ocean_evidence.c.dataset_id == DATASET))
     conn.execute(ocean_dataset.delete().where(ocean_dataset.c.dataset_id == DATASET))
 

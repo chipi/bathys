@@ -18,11 +18,19 @@ def load(path, faults, where):
 
 
 def validators(schema_dir):
-    schemas = {path.name.removesuffix(".schema.json"): json.loads(path.read_text(encoding="utf-8"))
-               for path in sorted(schema_dir.glob("*.schema.json"))}
-    registry = Registry().with_resources((s["$id"], Resource.from_contents(s)) for s in schemas.values())
+    schemas = {
+        path.name.removesuffix(".schema.json"): json.loads(path.read_text(encoding="utf-8"))
+        for path in sorted(schema_dir.glob("*.schema.json"))
+    }
+    registry = Registry().with_resources(
+        (s["$id"], Resource.from_contents(s)) for s in schemas.values()
+    )
     # A kind is a schema file beside the shared "entry" one, so a new kind needs no code.
-    return {kind: Draft202012Validator(s, registry=registry) for kind, s in schemas.items() if kind != "entry"}
+    return {
+        kind: Draft202012Validator(s, registry=registry)
+        for kind, s in schemas.items()
+        if kind != "entry"
+    }
 
 
 def sources_faults(entry):
@@ -40,7 +48,9 @@ def sources_faults(entry):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--no-source-check", action="store_true")
-    parser.add_argument("--content", type=Path, default=Path(__file__).resolve().parent.parent / "content")
+    parser.add_argument(
+        "--content", type=Path, default=Path(__file__).resolve().parent.parent / "content"
+    )
     args = parser.parse_args()
 
     faults, counts = [], {"schema": 0, "relation": 0, "source": 0, "fact": 0, "sample": 0}
@@ -52,8 +62,13 @@ def main():
 
     schema_dir = args.content / "_schema"
     kinds = validators(schema_dir)
-    vocabulary = {r["name"]: r for r in json.loads((schema_dir / "relations.json").read_text(encoding="utf-8"))}
-    external = load(schema_dir / "external-ids.json", faults, "content/_schema/external-ids.json") or {}
+    vocabulary = {
+        r["name"]: r
+        for r in json.loads((schema_dir / "relations.json").read_text(encoding="utf-8"))
+    }
+    external = (
+        load(schema_dir / "external-ids.json", faults, "content/_schema/external-ids.json") or {}
+    )
 
     entries, files = {}, 0
     for folder in sorted(p for p in args.content.iterdir() if p.is_dir() and p.name != "_schema"):
@@ -63,17 +78,23 @@ def main():
         for path in sorted(folder.glob("*.json")):
             files += 1
             where = f"content/{folder.name}/{path.name}"
-            # The file counts as present even when it does not load or validate, so one fault does not cascade.
+            # The file counts as present even when it does not load or validate, so one fault does
+            # not cascade.
             entries[folder.name, path.stem] = None
             entry = load(path, faults, where)
             if entry is None:
                 continue
-            errors = sorted(kinds[folder.name].iter_errors(entry), key=lambda e: list(map(str, e.path)))
-            # A failing shared schema drops what it had evaluated, so every field then also reads as unexpected.
+            errors = sorted(
+                kinds[folder.name].iter_errors(entry), key=lambda e: list(map(str, e.path))
+            )
+            # A failing shared schema drops what it had evaluated, so every field then also reads as
+            # unexpected.
             shown = [e for e in errors if e.validator != "unevaluatedProperties"] or errors
             for error in shown:
                 at = "/".join(map(str, error.path)) or "(root)"
-                message = error.message if len(error.message) < 160 else f"fails '{error.validator}'"
+                message = (
+                    error.message if len(error.message) < 160 else f"fails '{error.validator}'"
+                )
                 fault(where, f"schema: {at}: {message}", "schema")
             if not errors:
                 entries[folder.name, path.stem] = entry
@@ -88,7 +109,10 @@ def main():
         where = f"content/{kind}/{stem}.json"
         if entry["id"] != stem:
             fault(where, f"id '{entry['id']}' differs from the file name", "schema")
-        for what, values in (("fact key", [f["key"] for f in entry["facts"]]), ("source id", [s["id"] for s in entry["sources"]])):
+        for what, values in (
+            ("fact key", [f["key"] for f in entry["facts"]]),
+            ("source id", [s["id"] for s in entry["sources"]]),
+        ):
             for value in sorted({v for v in values if values.count(v) > 1}):
                 fault(where, f"{what} '{value}' repeats", "schema")
         keys, listed = {f["key"] for f in entry["facts"]}, {s["id"] for s in entry["sources"]}
@@ -99,7 +123,12 @@ def main():
         for fact in entry["facts"]:
             for source in fact["sources"]:
                 if source not in listed:
-                    fault(where, f"fact '{fact['key']}' names source '{source}', which the file does not list", "relation")
+                    fault(
+                        where,
+                        f"fact '{fact['key']}' names source '{source}', "
+                        "which the file does not list",
+                        "relation",
+                    )
         for relation in entry["relations"]:
             links += 1
             name, to_kind, to_id = relation["relation"], relation["to_kind"], relation["to_id"]
@@ -122,9 +151,12 @@ def main():
     for line in faults:
         print(line)
     source_note = "off" if args.no_source_check else "on"
-    print(f"{files} files, {facts} facts, {links} links by id; faults: {len(faults)} (schema {counts['schema']}, "
-          f"reference {counts['relation']}, facts with no source {counts['fact']}, entries with no source "
-          f"{counts['source']}, sample marks {counts['sample']}); source check {source_note}")
+    print(
+        f"{files} files, {facts} facts, {links} links by id; faults: {len(faults)} "
+        f"(schema {counts['schema']}, reference {counts['relation']}, "
+        f"facts with no source {counts['fact']}, entries with no source {counts['source']}, "
+        f"sample marks {counts['sample']}); source check {source_note}"
+    )
     return 1 if faults else 0
 
 

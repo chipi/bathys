@@ -17,6 +17,7 @@ uv pip install --python .venv/bin/python "$PLATFORM" \
   "fastapi>=0.141.1,<0.142.0" "uvicorn[standard]>=0.49.0,<1.0.0" \
   "prometheus-fastapi-instrumentator>=8.0.1,<9.0.0" "apscheduler>=3.11.2,<4.0.0" \
   "httpx>=0.28.1,<1.0.0" python-multipart pytest
+uv pip install --python .venv/bin/python -r requirements-lint.txt
 uv pip install --python .venv/bin/python -e .
 
 docker compose -f compose.yml up -d --wait            # project bathys-dev, port 55433
@@ -41,16 +42,20 @@ exits 1, naming each difference.
 From the repository root, with `ocean/.venv` made as above:
 
 ```bash
-make ocean-check
+make format         # rewrite ocean/ and scripts/ with black and isort
+make format-check   # fail if they would change anything
+make lint           # flake8
+make ocean-check    # format-check, lint, then the tests
 ```
 
-It starts a Postgres of its own (`compose.test.yml`, project `bathys-test`, port 55434), runs the tests on it,
+`ocean-check` starts a Postgres of its own (`compose.test.yml`, project `bathys-test`, port 55434), runs the tests on it,
 removes it, and never touches the development database. Each module of tests creates an empty database, upgrades
 it to the last migration and drops it; one test compares the result with the tables the code declares.
 `make test-db-up` and `make test-db-down` start and remove that server alone. `PYTEST_ARGS` passes options to
 pytest, and `DOCKER` names another docker command.
 
-No formatter, linter or type checker for Python runs yet: none is installed.
+black, isort and flake8 (`requirements-lint.txt`) are configured in `pyproject.toml` and `.flake8` at the
+repository root, at 100 columns. No Python type checker runs.
 
 The database password in `compose.yml` is for the local container only and protects nothing.
 No provider data is committed: downloads go to `.data/`, which is ignored.

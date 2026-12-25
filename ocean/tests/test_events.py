@@ -7,9 +7,9 @@ from datetime import date
 from typing import Iterator
 
 import pytest
+import synthetic
 from fastapi.testclient import TestClient
 
-import synthetic
 from bathys_ocean.tables import ocean_curated_relation
 
 pytestmark = pytest.mark.skipif(

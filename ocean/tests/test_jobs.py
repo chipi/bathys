@@ -10,9 +10,9 @@ from typing import Iterator
 
 import pytest
 from sqlalchemy import func, select
+from test_oisst import client_serving, synthetic_nc
 
 from bathys_ocean import jobs, oisst, runs, worker
-from test_oisst import client_serving, synthetic_nc
 
 pytestmark = pytest.mark.skipif(
     not os.environ.get("PODCAST_DATABASE_URL"), reason="needs the compose Postgres (README)"
@@ -25,6 +25,7 @@ DAY = date(1999, 3, 4)
 def env(database: None, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
     from podcast_scraper.db.engines import pipeline_rw_engine, reset_engines, rw_engine
     from podcast_scraper.db.schema import ingestion_runs
+
     from bathys_ocean.tables import ocean_evidence, ocean_observation, ocean_run
 
     monkeypatch.setenv("PODCAST_DATABASE_PIPELINE_RW_URL", os.environ["PODCAST_DATABASE_URL"])
@@ -49,6 +50,7 @@ def env(database: None, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iter
 
 def our_rows() -> list:
     from podcast_scraper.db.engines import rw_engine
+
     from bathys_ocean.tables import ocean_run
 
     with rw_engine().connect() as c:
@@ -65,6 +67,7 @@ def platform_rows() -> dict:
 
 def counts(root: Path) -> tuple[int, int, int]:
     from podcast_scraper.db.engines import rw_engine
+
     from bathys_ocean.tables import ocean_evidence, ocean_observation
 
     with rw_engine().connect() as c:

@@ -1,5 +1,5 @@
-"""The daily maps, offline: a synthetic small-valued OISST file stands in for the download. Step 9 of
-RFC-017."""
+"""The daily maps, offline: a synthetic small-valued OISST file stands in for the download. Step 9
+of RFC-017."""
 
 from __future__ import annotations
 
@@ -14,16 +14,17 @@ import pytest
 import xarray as xr
 from fastapi.testclient import TestClient
 from PIL import Image
+from test_oisst import client_serving
 
 from bathys_ocean import datasets, oisst, tiles
-from test_oisst import client_serving
 
 pytestmark = pytest.mark.skipif(
     not os.environ.get("PODCAST_DATABASE_URL"), reason="needs the compose Postgres (README)"
 )
 
 DAY = date(1999, 3, 4)
-# North Atlantic cell 10.125 N, 29.875 W: a value of its own, so that a mirrored or shifted map shows.
+# North Atlantic cell 10.125 N, 29.875 W: a value of its own, so that a mirrored or shifted map
+# shows.
 MARK = (400, 1320)
 
 
@@ -172,9 +173,7 @@ def test_frame_tiles_and_the_404s(stored, http: TestClient) -> None:
         assert missing.headers["cache-control"] == "no-store", path
 
 
-def test_a_new_source_gives_a_new_revision_and_the_old_tiles_stay(
-    stored, http: TestClient
-) -> None:
+def test_a_new_source_gives_a_new_revision_and_the_old_tiles_stay(stored, http: TestClient) -> None:
     old = stored(DAY, state="preliminary")
     new = stored(DAY, offset=1.0)
     clear()
@@ -230,9 +229,8 @@ def test_days_list_with_a_day_removed(stored, http: TestClient) -> None:
 
 
 def test_tiles_render_records_its_run(stored) -> None:
-    from sqlalchemy import select
-
     from podcast_scraper.db.engines import rw_engine
+    from sqlalchemy import select
 
     from bathys_ocean.tables import ocean_run
 
@@ -245,7 +243,9 @@ def test_tiles_render_records_its_run(stored) -> None:
 
     with rw_engine().connect() as c:
         rows = c.execute(select(ocean_run).order_by(ocean_run.c.id)).all()
-    got = [(r.job, r.dataset_id, r.source_period, r.attempt, r.status, r.records_written) for r in rows]
+    got = [
+        (r.job, r.dataset_id, r.source_period, r.attempt, r.status, r.records_written) for r in rows
+    ]
     assert got == [
         ("tiles.render", oisst.DATASET_ID, str(DAY), 1, "succeeded", 1),
         ("tiles.render", oisst.DATASET_ID, "1999-03-05", 1, "failed", 0),

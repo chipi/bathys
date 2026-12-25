@@ -29,7 +29,10 @@ def synthetic_nc(path: Path, sst_value: float) -> bytes:
     anom[0, 0, :20, :20] = np.nan
     sst[0, 0, 20:40, :10] = np.nan  # half of cell lat0=-85, lon0=0 is land
     ds = xr.Dataset(
-        {"sst": (("time", "zlev", "lat", "lon"), sst), "anom": (("time", "zlev", "lat", "lon"), anom)},
+        {
+            "sst": (("time", "zlev", "lat", "lon"), sst),
+            "anom": (("time", "zlev", "lat", "lon"), anom),
+        },
         coords={"time": [np.datetime64("1999-03-04T12:00")], "zlev": [0.0], "lat": lat, "lon": lon},
     )
     ds.to_netcdf(path)
@@ -50,8 +53,8 @@ def client_serving(body: bytes, state: str) -> httpx.Client:
 
 
 def test_platform_discovers_the_extension_and_its_seams() -> None:
-    from podcast_scraper.extensions import cli_command, job_runner, load_extensions
     from podcast_scraper.db import migrate
+    from podcast_scraper.extensions import cli_command, job_runner, load_extensions
 
     names = [e.name for e in load_extensions()]
     assert "ocean" in names
@@ -76,9 +79,8 @@ def test_aggregate_skips_land_and_averages_ocean(tmp_path: Path) -> None:
 def test_fetch_stores_evidence_and_final_supersedes_preliminary(
     tmp_path: Path, database: None
 ) -> None:
-    from sqlalchemy import select
-
     from podcast_scraper.db.engines import rw_engine
+    from sqlalchemy import select
 
     from bathys_ocean.tables import ocean_evidence as ev, ocean_observation as ob
 

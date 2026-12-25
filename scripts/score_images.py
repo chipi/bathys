@@ -18,6 +18,7 @@ explanation. This script lowers the mark where the facts set a limit (the subjec
 is a drawing, is small) and prints the final score.
 The score is evidence for the person who picks the hero, not the decision.
 """
+
 import argparse
 import base64
 import io
@@ -57,6 +58,7 @@ Answer each question about what you actually see. Be strict and literal. Do not 
 Answer with one JSON object and nothing else:
 {{"medium": "...", "shows": "...", "role": "...", "competing": "...", "share": 0.0, "setting": "...", "quality": 0, "impact": 0, "wide_crop": true, "focal_x": 0.0, "focal_y": 0.0, "score": 0, "explain": "..."}}"""
 
+
 def compute(r, w, h):
     """The final score: the model's own mark on the anchored 1 to 5 scale, lowered by fixed limits that follow from
     its factual answers. A first version added the facts up into a score; the local model overstates the share of
@@ -92,11 +94,22 @@ def key():
     if os.environ.get("BATHYS_VISION_KEY"):
         return os.environ["BATHYS_VISION_KEY"]
     cmd = os.environ.get("BATHYS_VISION_KEY_CMD")
-    return subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True).stdout.strip() if cmd else ""
+    return (
+        subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True).stdout.strip()
+        if cmd
+        else ""
+    )
 
 
 def call(url, k, body):
-    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", **({"Authorization": "Bearer " + k} if k else {})})
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(body).encode(),
+        headers={
+            "Content-Type": "application/json",
+            **({"Authorization": "Bearer " + k} if k else {}),
+        },
+    )
     return json.load(urllib.request.urlopen(req, timeout=180))
 
 
@@ -107,9 +120,20 @@ def score(base, k, model, path, subject, kind):
     buf = io.BytesIO()
     im.save(buf, "JPEG", quality=85)
     uri = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
-    body = {"model": model, "temperature": 0, "max_tokens": 400, "messages": [{"role": "user", "content": [
-        {"type": "text", "text": PROMPT.format(subject=subject, kind=kind)},
-        {"type": "image_url", "image_url": {"url": uri}}]}]}
+    body = {
+        "model": model,
+        "temperature": 0,
+        "max_tokens": 400,
+        "messages": [
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": PROMPT.format(subject=subject, kind=kind)},
+                    {"type": "image_url", "image_url": {"url": uri}},
+                ],
+            }
+        ],
+    }
     text = call(base + "/v1/chat/completions", k, body)["choices"][0]["message"]["content"]
     m = re.search(r"\{.*\}", text, re.S)
     try:
@@ -137,14 +161,23 @@ def main():
     k = key()
     model = os.environ.get("BATHYS_VISION_MODEL")
     if not model:
-        req = urllib.request.Request(base + "/v1/models", headers={"Authorization": "Bearer " + k} if k else {})
+        req = urllib.request.Request(
+            base + "/v1/models", headers={"Authorization": "Bearer " + k} if k else {}
+        )
         model = json.load(urllib.request.urlopen(req, timeout=30))["data"][0]["id"]
     rows = [score(base, k, model, f, a.subject, a.kind) for f in a.files]
     rows.sort(key=lambda r: -(r.get("final") or 0))
     for r in rows:
-        print(f"{r.get('final')!s:>4} (model {r.get('score')})  {r['file']:<26} {r.get('medium', ''):<9} {r.get('role', ''):<6} {r.get('setting', ''):<15} {r.get('explain') or r.get('error', '')}{' [limit: ' + '; '.join(r['notes']) + ']' if r.get('notes') else ''}")
+        print(
+            f"{r.get('final')!s:>4} (model {r.get('score')})  {r['file']:<26} {r.get('medium', ''):<9} {r.get('role', ''):<6} {r.get('setting', ''):<15} {r.get('explain') or r.get('error', '')}{' [limit: ' + '; '.join(r['notes']) + ']' if r.get('notes') else ''}"
+        )
     if a.out:
-        json.dump({"subject": a.subject, "kind": a.kind, "model": model, "rows": rows}, open(a.out, "w"), indent=1, ensure_ascii=False)
+        json.dump(
+            {"subject": a.subject, "kind": a.kind, "model": model, "rows": rows},
+            open(a.out, "w"),
+            indent=1,
+            ensure_ascii=False,
+        )
 
 
 if __name__ == "__main__":

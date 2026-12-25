@@ -16,12 +16,13 @@ from .tables import (
     ocean_event as event,
     ocean_evidence as evidence,
 )
-from .timeline import NO_STORE, Evidence, answer, as_evidence, read
+from .timeline import answer, as_evidence, Evidence, NO_STORE, read
 
 router = APIRouter()
 
 
-# TA also lists region_name, as_of, climatology_evidence_id, days, verification and corrections: they
+# TA also lists region_name, as_of, climatology_evidence_id, days, verification and corrections:
+# they
 # come from tables that do not exist yet.
 class Event(BaseModel):
     id: str

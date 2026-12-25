@@ -1,0 +1,19 @@
+[flake8]
+max-line-length = 100
+max-complexity = 25
+extend-ignore = E203,W503,E402
+exclude =
+    .git,
+    .build,
+    build,
+    __pycache__,
+    .venv,
+    .data,
+    .uv-cache,
+    *.egg-info,
+per-file-ignores =
+    __init__.py:F401
+    # The prompt's lines go to the model as written: wrapping one would change what it is asked.
+    scripts/score_images.py:E501
+    # main() is the content gate; splitting it is a change to the gate, not formatting.
+    scripts/content_check.py:C901

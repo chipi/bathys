@@ -121,9 +121,7 @@ def read_content(root: Path) -> Content:
 
 
 def _stored(conn: Connection, table: Any, key: Sequence[str]) -> Rows:
-    return {
-        tuple(row[k] for k in key): dict(row) for row in conn.execute(select(table)).mappings()
-    }
+    return {tuple(row[k] for k in key): dict(row) for row in conn.execute(select(table)).mappings()}
 
 
 def _changed(wanted: dict[str, Any], stored: dict[str, Any]) -> list[str]:
@@ -143,8 +141,12 @@ def differences(conn: Connection, content: Content) -> list[str]:
         (ocean_curated_relation, RELATION_KEY, content.relations),
     ):
         stored = _stored(conn, table, key_columns)
-        found += [f"{_show(k)}: in the files, no row" for k in sorted(wanted.keys() - stored.keys())]
-        found += [f"{_show(k)}: a row, not in the files" for k in sorted(stored.keys() - wanted.keys())]
+        found += [
+            f"{_show(k)}: in the files, no row" for k in sorted(wanted.keys() - stored.keys())
+        ]
+        found += [
+            f"{_show(k)}: a row, not in the files" for k in sorted(stored.keys() - wanted.keys())
+        ]
         for k in sorted(wanted.keys() & stored.keys()):
             found += [
                 f"{_show(k)}: {column} is {stored[k][column]!r} in the row, "

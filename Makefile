@@ -11,6 +11,8 @@ CONTENT_PYTHON ?= $(if $(wildcard $(OCEAN_PY)),$(OCEAN_PY),python3)
 WEB_DEPS := web/node_modules/.package-lock.json
 TEST_DB := $(DOCKER) compose -f ocean/compose.test.yml
 CHECK_DIR := $(CURDIR)/.build/ocean-check
+PY_SOURCES := ocean scripts
+GITLEAKS := gitleaks git -c .gitleaks.toml --no-banner --redact -v
 # The developer's own settings are dropped, so that no test can reach another database.
 OCEAN_TEST_ENV := env -u PODCAST_DATABASE_PIPELINE_RW_URL -u PODCAST_SERVE_APP_ONLY \
 	-u PODCAST_CORPUS_SERVED_FROM_ROWS \
@@ -18,7 +20,8 @@ OCEAN_TEST_ENV := env -u PODCAST_DATABASE_PIPELINE_RW_URL -u PODCAST_SERVE_APP_O
 	PODCAST_DB_PLANE=player OCEAN_DATA_DIR=$(CHECK_DIR)/data APP_DATA_DIR=$(CHECK_DIR)/app
 
 .PHONY: help docs-install docs-build docs-serve lint-markdown docs-checklist docs-check mockup-install mockup-shots
-.PHONY: ci web-install web-check content-check ocean-venv test-db-up test-db-down ocean-check stack-test
+.PHONY: ci ci-fast secret-scan format format-check lint
+.PHONY: web-install web-check content-check ocean-venv test-db-up test-db-down ocean-check stack-test
 
 ROUND ?= $(shell date +%Y-%m-%d)
 
@@ -26,18 +29,23 @@ help:
 	@echo "make docs-install   Create $(DOCS_VENV) and install the docs toolchain"
 	@echo "make docs-build     Build the site strictly into .build/site"
 	@echo "make docs-serve     Serve the site locally with live reload"
-	@echo "make lint-markdown  Lint docs/, README.md and AGENTS.md with .markdownlint.json"
+	@echo "make lint-markdown  Lint the documents (docs/, README.md, AGENTS.md); Python is make lint"
 	@echo "make docs-checklist Run scripts/docs_check.sh (gating sentences, anchors, indexes, voice)"
 	@echo "make docs-check     Lint, checklist and strict build (what CI runs)"
 	@echo "make mockup-install Install the pinned Playwright and its Chromium"
 	@echo "make mockup-shots   Screenshot every mockup page into .build/mockup-shots/\$$ROUND"
+	@echo "make secret-scan    gitleaks on the history and on changes to tracked files, as CI does; needs gitleaks"
+	@echo "make format         Rewrite the Python in ocean/ and scripts/ with black and isort"
+	@echo "make format-check   Fail if black or isort would change that Python"
+	@echo "make lint           flake8 on the Python in ocean/ and scripts/ (documents: make lint-markdown)"
 	@echo "make web-install    Install the web app's pinned dependencies (npm ci in web/)"
 	@echo "make web-check      Format check, lint, type check, unit tests and production build of web/"
 	@echo "make content-check  Check content/ (source check off: the mock-up names sources per entry, not per fact)"
 	@echo "make test-db-up     Start the throwaway Postgres of the tests (port 55434); test-db-down removes it"
-	@echo "make ocean-check    Extension tests and migration check on a throwaway Postgres (no Python lint yet)"
+	@echo "make ocean-check    format-check, lint, then extension tests and migration check on a throwaway Postgres"
 	@echo "make stack-test     Build the site, run the local stack and check it in a browser"
-	@echo "make ci             content-check, docs-check, web-check, stack-test, ocean-check (-k runs all)"
+	@echo "make ci-fast        No container: secret-scan, content-check, format-check, lint, docs-check, web-check"
+	@echo "make ci             ci-fast, then stack-test and ocean-check (-k runs past a failure)"
 
 $(MKDOCS):
 	python3 -m venv $(DOCS_VENV)
@@ -78,6 +86,23 @@ web-check: $(WEB_DEPS)
 	cd web && env -u NODE_OPTIONS npm test
 	cd web && env -u NODE_OPTIONS npm run build
 
+secret-scan:
+	$(GITLEAKS)
+	$(GITLEAKS) --pre-commit
+	$(GITLEAKS) --pre-commit --staged
+	@! git ls-files | grep -E '(^|/)\.env$$'
+
+format: ocean-venv
+	$(OCEAN_PY) -m black $(PY_SOURCES)
+	$(OCEAN_PY) -m isort $(PY_SOURCES)
+
+format-check: ocean-venv
+	$(OCEAN_PY) -m black --check $(PY_SOURCES)
+	$(OCEAN_PY) -m isort --check-only $(PY_SOURCES)
+
+lint: ocean-venv
+	$(OCEAN_PY) -m flake8 --config .flake8 $(PY_SOURCES) --count --show-source --statistics
+
 content-check:
 	$(CONTENT_PYTHON) scripts/content_check.py --no-source-check
 
@@ -90,7 +115,7 @@ test-db-up:
 test-db-down:
 	$(TEST_DB) down
 
-ocean-check: ocean-venv test-db-up
+ocean-check: ocean-venv format-check lint test-db-up
 	mkdir -p $(CHECK_DIR)/data $(CHECK_DIR)/app
 	$(OCEAN_TEST_ENV) $(OCEAN_PY) -m pytest ocean/tests -q $(PYTEST_ARGS); status=$$?; \
 		$(MAKE) test-db-down; exit $$status
@@ -100,5 +125,7 @@ stack-test: ocean-venv $(WEB_DEPS)
 	cd web && env -u NODE_OPTIONS npm run build
 	DOCKER="$(DOCKER)" bash scripts/stack_test.sh
 
-# Quickest first, so that a failure shows early.
-ci: content-check docs-check web-check stack-test ocean-check
+# Quickest first, so that a failure shows early. ci-fast needs no container.
+ci-fast: secret-scan content-check format-check lint docs-check web-check
+
+ci: ci-fast stack-test ocean-check
