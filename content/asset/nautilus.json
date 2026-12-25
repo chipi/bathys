@@ -1,0 +1,92 @@
+{
+  "id": "nautilus",
+  "name": "E/V Nautilus",
+  "kind": "ship",
+  "type": "Exploration vessel",
+  "status": "active",
+  "years": "2009–",
+  "curio": "Launched in 1967 as an East German fisheries research ship",
+  "lede": "Robert Ballard's exploration vessel, refitted for the deep sea in 2008. Its ROVs Hercules and Argus send live video from 4,000 m to a crew ashore and online.",
+  "depth": 4000,
+  "depthNote": "ROV Hercules",
+  "card": [
+    "built"
+  ],
+  "facts": [
+    {
+      "key": "length",
+      "label": "Length",
+      "value": "68 m",
+      "sources": []
+    },
+    {
+      "key": "built",
+      "label": "Built",
+      "value": "1967",
+      "sources": []
+    },
+    {
+      "key": "crew",
+      "label": "Crew",
+      "value": "17 + 35 science",
+      "sources": []
+    },
+    {
+      "key": "home_port",
+      "label": "Home port",
+      "value": "Los Angeles",
+      "sources": []
+    },
+    {
+      "key": "imo",
+      "label": "IMO",
+      "value": "6711883",
+      "sources": []
+    },
+    {
+      "key": "multibeam",
+      "label": "Multibeam",
+      "value": "EM304 MKII",
+      "sources": []
+    },
+    {
+      "key": "mission_na173_iron_bottom_sound",
+      "label": "Mission",
+      "value": "NA173 Iron Bottom Sound",
+      "sources": []
+    },
+    {
+      "key": "mission_na171_mariana_arc",
+      "label": "Mission",
+      "value": "NA171 Mariana Arc",
+      "sources": []
+    },
+    {
+      "key": "mission_na153_johnston_atoll",
+      "label": "Mission",
+      "value": "NA153 Johnston Atoll",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Ocean Exploration Trust: E/V Nautilus",
+      "url": "https://nautiluslive.org/tech/ev-nautilus",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "Expedition index",
+      "url": "https://nautiluslive.org/expedition-index",
+      "kind": "operator"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "oet"
+    }
+  ]
+}

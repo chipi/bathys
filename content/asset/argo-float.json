@@ -1,0 +1,60 @@
+{
+  "id": "argo-float",
+  "name": "Argo float 3902586",
+  "kind": "auv",
+  "type": "Profiling float (ARVOR)",
+  "status": "active",
+  "years": "to 2026",
+  "curio": "Its 21 December profile matches the ocean model within 0.6 °C",
+  "lede": "One of about 4,000 Argo floats. Every ten days it sinks to 2,000 m, rises measuring temperature and salinity, and sends its profile by satellite.",
+  "depth": 2000,
+  "depthNote": "each cycle",
+  "card": [],
+  "facts": [
+    {
+      "key": "cycle",
+      "label": "Cycle",
+      "value": "97",
+      "sources": []
+    },
+    {
+      "key": "last_surfaced",
+      "label": "Last surfaced",
+      "value": "21 Dec 2026",
+      "sources": []
+    },
+    {
+      "key": "where",
+      "label": "Where",
+      "value": "37.0° N 28.9° W",
+      "sources": []
+    },
+    {
+      "key": "profile",
+      "label": "Profile",
+      "value": "to 2,000 m",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Argo",
+      "url": "https://argo.ucsd.edu/",
+      "kind": "programme"
+    },
+    {
+      "id": "s2",
+      "label": "Euro-Argo",
+      "url": "https://www.euro-argo.eu/",
+      "kind": "programme"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "coriolis"
+    }
+  ]
+}

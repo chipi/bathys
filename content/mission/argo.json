@@ -1,0 +1,63 @@
+{
+  "id": "argo",
+  "name": "Argo",
+  "kind": "prog",
+  "type": "Programme",
+  "status": "running",
+  "years": "2000–",
+  "curio": "About 4,000 robots that sink, drift, rise and report.",
+  "lede": "A global array of profiling floats that measure temperature and salinity in the upper ocean, with their data free to everyone.",
+  "pic": "argo-float",
+  "facts": [
+    {
+      "key": "since",
+      "label": "Since",
+      "value": "2000",
+      "sources": []
+    },
+    {
+      "key": "floats",
+      "label": "Floats",
+      "value": "about 4,000",
+      "sources": []
+    },
+    {
+      "key": "nations",
+      "label": "Nations",
+      "value": "about 30",
+      "sources": []
+    }
+  ],
+  "card": [
+    "since",
+    "floats",
+    "nations"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Argo programme",
+      "url": "https://argo.ucsd.edu/about/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "Argo: status",
+      "url": "https://argo.ucsd.edu/about/status/",
+      "kind": "operator"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "run_by",
+      "to_kind": "organization",
+      "to_id": "argo",
+      "note": "Argo partners in about 30 nations"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "argo-float"
+    }
+  ]
+}

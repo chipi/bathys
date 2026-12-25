@@ -1,0 +1,72 @@
+{
+  "id": "shinkai-6500",
+  "name": "Shinkai 6500",
+  "kind": "hov",
+  "type": "Crewed submersible",
+  "status": "active",
+  "years": "1990–",
+  "curio": "Its name says it all: shinkai means deep sea, and 6500 is its depth rating in metres",
+  "lede": "JAMSTEC's crewed submersible, rated to 6,500 m.",
+  "depth": 6500,
+  "depthNote": "rated",
+  "card": [],
+  "facts": [
+    {
+      "key": "crew",
+      "label": "Crew",
+      "value": "3",
+      "sources": []
+    },
+    {
+      "key": "rated",
+      "label": "Rated",
+      "value": "6,500 m",
+      "sources": []
+    },
+    {
+      "key": "in_service",
+      "label": "In service",
+      "value": "1990",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "JAMSTEC",
+      "url": "https://www.jamstec.go.jp/e/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "jisho.org",
+      "url": "https://jisho.org/word/%E6%B7%B1%E6%B5%B7",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "cyberneticzoo.com",
+      "url": "https://cyberneticzoo.com/underwater-robotics/1989-shinkai-6500-submersible-japanese/",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "jamstec.go.jp",
+      "url": "https://www.jamstec.go.jp/mare3/e/ships/deep_sea/shinkai6500.html",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "jamstec.go.jp",
+      "url": "https://www.jamstec.go.jp/e/about/history/",
+      "kind": "report"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "jamstec"
+    }
+  ]
+}

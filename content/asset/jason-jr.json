@@ -1,0 +1,71 @@
+{
+  "id": "jason-jr",
+  "name": "Jason Junior",
+  "kind": "rov",
+  "type": "Small tethered robot",
+  "status": "retired",
+  "years": "1986–1991",
+  "curio": "Flown from a control box on the operator's lap inside Alvin.",
+  "lede": "A small blue robot on a tether that lived in a cage on Alvin's front. In 1986 it went down the Titanic's grand staircase. It was lost in 1991 when a barge sank.",
+  "depth": null,
+  "card": [],
+  "facts": [
+    {
+      "key": "tether",
+      "label": "Tether",
+      "value": "60 to 90 m (accounts differ)",
+      "sources": []
+    },
+    {
+      "key": "first_used",
+      "label": "First used",
+      "value": "1986",
+      "sources": []
+    },
+    {
+      "key": "lost",
+      "label": "Lost",
+      "value": "1991",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "WHOI: 1986 return to the Titanic",
+      "url": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/1986-return-to-the-rms-titanic/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "whoi.edu",
+      "url": "https://www.whoi.edu/oceanus/feature/a-titanic-tale/",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "whoi.edu",
+      "url": "https://www.whoi.edu/press-room/news-release/woods-hole-oceanographic-institution-releases-rare-video-footage-from-the-first-submersible-dives-to-rms-titanic/",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "whoi.edu",
+      "url": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/ships-technology/",
+      "kind": "report"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "whoi"
+    },
+    {
+      "relation": "carried_by",
+      "to_kind": "asset",
+      "to_id": "alvin",
+      "note": "carried in a cage on Alvin's front"
+    }
+  ]
+}

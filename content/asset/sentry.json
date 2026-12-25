@@ -1,0 +1,72 @@
+{
+  "id": "sentry",
+  "name": "Sentry",
+  "kind": "auv",
+  "type": "Autonomous underwater vehicle",
+  "status": "active",
+  "years": "2008–",
+  "curio": "Maps the seafloor on its own, close to the bottom",
+  "lede": "WHOI's autonomous vehicle for detailed seafloor maps, rated to 6,000 m.",
+  "depth": 6000,
+  "depthNote": "rated",
+  "card": [],
+  "facts": [
+    {
+      "key": "rated",
+      "label": "Rated",
+      "value": "6,000 m",
+      "sources": []
+    },
+    {
+      "key": "first_science_cruise",
+      "label": "First science cruise",
+      "value": "2008",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "WHOI",
+      "url": "https://www.whoi.edu/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "ndsf.whoi.edu",
+      "url": "https://ndsf.whoi.edu/sentry/specifications-sentry/",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "ndsf.whoi.edu",
+      "url": "https://ndsf.whoi.edu/sentry/",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "whoi.edu",
+      "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/auvs/sentry/",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "whoi.edu",
+      "url": "https://www.whoi.edu/press-room/news-release/new-robot-sub-surveys-the-deep-off-the-pacific-northwest/",
+      "kind": "report"
+    },
+    {
+      "id": "s6",
+      "label": "whoi.edu",
+      "url": "https://www.whoi.edu/wp-content/uploads/2023/09/CRE0317251513-Update-Sentry-One-Sheet-Sean-Kelley.pdf",
+      "kind": "report"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "whoi"
+    }
+  ]
+}

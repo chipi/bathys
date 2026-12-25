@@ -1,0 +1,42 @@
+{
+  "id": "trieste",
+  "name": "Trieste",
+  "kind": "hov",
+  "type": "Bathyscaphe",
+  "status": "historic",
+  "years": "1953–1966",
+  "curio": "The first to reach the deepest point of the ocean, in 1960",
+  "lede": "A bathyscaphe: a crew sphere under a float of petrol. On 23 January 1960 Jacques Piccard and Don Walsh rode it to the floor of the Challenger Deep.",
+  "depth": 10911,
+  "depthNote": "Challenger Deep, 1960",
+  "dived": true,
+  "card": [],
+  "facts": [
+    {
+      "key": "crew",
+      "label": "Crew",
+      "value": "2",
+      "sources": []
+    },
+    {
+      "key": "deepest",
+      "label": "Deepest",
+      "value": "10,911 m (corrected)",
+      "sources": []
+    },
+    {
+      "key": "navy_from",
+      "label": "Navy from",
+      "value": "1958",
+      "sources": []
+    }
+  ],
+  "sources": [],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "navy"
+    }
+  ]
+}

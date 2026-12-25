@@ -1,0 +1,59 @@
+{
+  "id": "knorr",
+  "name": "RV Knorr",
+  "kind": "ship",
+  "type": "Research ship",
+  "status": "retired",
+  "years": "1970–2016",
+  "curio": "The ship behind two of the century's great finds: the first hydrothermal vents and the Titanic.",
+  "lede": "A research ship run by WHOI. Knorr towed the camera sleds that found the Galápagos vents in 1977 and the wreck of the Titanic in 1985.",
+  "about": [
+    "Knorr was launched in 1968, delivered in April 1970 and run by Woods Hole Oceanographic Institution for more than four decades. She was 245 feet long as built and 279 feet after a refit between 1989 and 1991.",
+    "In February 1977 she towed the camera sled ANGUS over the Galápagos Rift and brought back the photographs that led to the first known vent animals. On 1 September 1985 her towed sled Argo showed a boiler of the Titanic on its screens. She passed to Mexico in 2016."
+  ],
+  "depth": null,
+  "card": [
+    "built"
+  ],
+  "facts": [
+    {
+      "key": "built",
+      "label": "Built",
+      "value": "1968",
+      "sources": []
+    },
+    {
+      "key": "length",
+      "label": "Length",
+      "value": "245 ft; 279 ft after 1991",
+      "sources": []
+    },
+    {
+      "key": "fate",
+      "label": "Fate",
+      "value": "to Mexico, 2016",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "WHOI: ships and technology of the Titanic search",
+      "url": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/ships-technology/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "WHOI Oceanus: farewell to the Knorr",
+      "url": "https://www.whoi.edu/oceanus/feature/farewell-to-the-knorr/",
+      "kind": "operator"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "whoi"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "hms-challenger",
+  "name": "HMS Challenger",
+  "kind": "ship",
+  "type": "Survey ship",
+  "status": "historic",
+  "years": "1858–1921",
+  "curio": "Sounded 8,184 m in the Mariana Trench in 1875 with a weighted line",
+  "lede": "The corvette that carried the first expedition to study the whole ocean, 1872 to 1876: about 127,600 km, sounding, sampling and dredging.",
+  "depth": 8184,
+  "depthNote": "sounding, 1875",
+  "card": [],
+  "facts": [
+    {
+      "key": "expedition",
+      "label": "Expedition",
+      "value": "1872–1876",
+      "sources": []
+    },
+    {
+      "key": "distance",
+      "label": "Distance",
+      "value": "127,600 km",
+      "sources": []
+    },
+    {
+      "key": "deepest_sounding",
+      "label": "Deepest sounding",
+      "value": "8,184 m",
+      "sources": []
+    }
+  ],
+  "sources": [],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "rn"
+    }
+  ]
+}

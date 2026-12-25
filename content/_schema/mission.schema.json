@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bathys:mission",
+  "title": "Mission",
+  "allOf": [{ "$ref": "bathys:entry" }],
+  "properties": {
+    "kind": { "enum": ["exp", "cruise", "prog"] },
+    "status": { "enum": ["historic", "complete", "running"] },
+    "pic": { "$ref": "bathys:entry#/$defs/slug" },
+    "relations": {
+      "contains": { "type": "object", "properties": { "relation": { "const": "run_by" } }, "required": ["relation"] }
+    },
+    "story": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "art": {
+          "type": "object",
+          "required": ["path", "alt", "credit"],
+          "additionalProperties": false,
+          "properties": { "path": { "type": "string" }, "alt": { "type": "string" }, "credit": { "type": "string" } }
+        },
+        "beats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["when", "title", "text"],
+            "additionalProperties": false,
+            "properties": { "when": { "type": "string" }, "title": { "type": "string" }, "text": { "type": "string" } }
+          }
+        },
+        "note": { "type": "string" }
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}

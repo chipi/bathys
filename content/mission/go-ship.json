@@ -1,0 +1,49 @@
+{
+  "id": "go-ship",
+  "name": "GO-SHIP",
+  "kind": "prog",
+  "type": "Programme",
+  "status": "running",
+  "years": "2007–",
+  "curio": "Research ships repeat the same lines across the oceans, decade after decade.",
+  "lede": "An international programme of repeat sections that measures the full depth of the ocean to the accuracy needed to detect change.",
+  "facts": [
+    {
+      "key": "since",
+      "label": "Since",
+      "value": "2007",
+      "sources": []
+    },
+    {
+      "key": "method",
+      "label": "Method",
+      "value": "repeat ship sections",
+      "sources": []
+    }
+  ],
+  "card": [
+    "since",
+    "method"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "GO-SHIP",
+      "url": "https://www.go-ship.org/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "GO-SHIP: about",
+      "url": "https://www.go-ship.org/About.html",
+      "kind": "operator"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "run_by",
+      "to_kind": "organization",
+      "to_id": "intl"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "id": "challenger-expedition",
+  "name": "Challenger expedition",
+  "kind": "exp",
+  "type": "Expedition",
+  "status": "historic",
+  "years": "1872–1876",
+  "curio": "The first expedition to study the whole ocean.",
+  "lede": "Over three and a half years HMS Challenger sounded the depths, sampled the water and dredged the seabed, and in 1875 measured 8,184 m in the Mariana Trench, near the place later named after the ship.",
+  "pic": "hms-challenger",
+  "facts": [
+    {
+      "key": "when",
+      "label": "When",
+      "value": "21 Dec 1872 – 24 May 1876",
+      "sources": []
+    },
+    {
+      "key": "distance",
+      "label": "Distance",
+      "value": "about 127,600 km",
+      "sources": []
+    },
+    {
+      "key": "deepest_sounding",
+      "label": "Deepest sounding",
+      "value": "8,184 m, 1875",
+      "sources": []
+    },
+    {
+      "key": "route",
+      "label": "Route",
+      "value": "Atlantic, Southern, Indian and Pacific Oceans",
+      "sources": []
+    }
+  ],
+  "card": [
+    "when",
+    "distance",
+    "deepest_sounding"
+  ],
+  "story": {
+    "art": {
+      "path": "img/graphics/story-challenger.jpg",
+      "alt": "A logbook-style sketch of HMS Challenger stopped with sails furled, a sounding line running from her side far down into the sea",
+      "credit": "Bathys illustration · not to scale"
+    },
+    "beats": [
+      {
+        "when": "21 Dec 1872",
+        "title": "Out of Portsmouth",
+        "text": "With Captain George Nares in command and Charles Wyville Thomson leading the scientists, the corvette sails to circle the world. Nares leaves at Hong Kong in 1874, and Frank Tourle Thomson commands her from there. Fifteen of her seventeen guns have been taken out to make room for laboratories and a dredging platform."
+      },
+      {
+        "when": "Feb 1874",
+        "title": "Among icebergs",
+        "text": "She works south to the Antarctic Circle. On 24 February she runs into an iceberg and smashes her jib boom."
+      },
+      {
+        "when": "At every station",
+        "title": "Line and weights",
+        "text": "Under steam, with sails furled, a weighted rod goes down on hemp line. The time each 100-fathom mark enters the water is written in a book; when the interval stretches, the weights are on the bottom, and a small engine hauls the line back."
+      },
+      {
+        "when": "23 Mar 1875, 6 a.m.",
+        "title": "First cast",
+        "text": "Between Guam and Palau, with steam up since four and sails furled at a quarter past five, the line runs out to 4,575 fathoms, the deepest sounding of the voyage."
+      },
+      {
+        "when": "12.30 p.m.",
+        "title": "Again, heavier",
+        "text": "To remove doubt the line goes down a second time, with four hundredweight on it instead of three. It gives 4,475 fathoms, 8,184 metres, at 11° 24′ N, 143° 16′ E. The Report accepts this figure."
+      },
+      {
+        "when": "That afternoon",
+        "title": "Glass crushed",
+        "text": "Both thermometers on the second cast come up broken by the pressure. The sample from the bottom is an ooze of radiolarian shells. At four o'clock she makes sail."
+      },
+      {
+        "when": "24 May 1876",
+        "title": "Home",
+        "text": "She anchors at Spithead late in the evening, “after an absence of three years and a half” and 68,890 nautical miles."
+      },
+      {
+        "when": "1880–1895",
+        "title": "Fifty volumes",
+        "text": "The Report comes out of Edinburgh in fifty volumes, under Thomson and, after his death in 1882, John Murray. It describes about 4,700 species new to science."
+      }
+    ],
+    "note": "The soundings of 23 March 1875 were two casts at one spot, not a mapped trench. The deepest part of the trench was later named the Challenger Deep, after this ship and a later survey ship of the same name. Drafted with AI from the sources in the Sources tab."
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Report of the Challenger expedition, Summary of Scientific Results, 1895, p. 877",
+      "url": "https://19thcenturyscience.org/HMSC/HMSC-Reports/1895-Summary/PDFpages/0877.pdf",
+      "kind": "report"
+    },
+    {
+      "id": "s2",
+      "label": "Royal Museums Greenwich: the Challenger expedition",
+      "url": "https://www.rmg.co.uk/stories/maritime-history/hms-challenger-expedition-oceanography-trailblazer",
+      "kind": "museum"
+    },
+    {
+      "id": "s3",
+      "label": "National Oceanography Centre: the Challenger expedition",
+      "url": "https://www.noc.ac.uk/who-we-are/our-history/the-challenger-expedition",
+      "kind": "institute"
+    },
+    {
+      "id": "s4",
+      "label": "W. J. J. Spry, The Cruise of H.M.S. Challenger",
+      "url": "https://archive.org/details/cruiseofhermaj00spry",
+      "kind": "participant"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "run_by",
+      "to_kind": "organization",
+      "to_id": "rs",
+      "note": "Royal Society, with the Royal Navy"
+    },
+    {
+      "relation": "run_by",
+      "to_kind": "organization",
+      "to_id": "rn"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "hms-challenger"
+    }
+  ]
+}

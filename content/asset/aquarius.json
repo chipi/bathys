@@ -1,0 +1,48 @@
+{
+  "id": "aquarius",
+  "name": "Aquarius Reef Base",
+  "kind": "habitat",
+  "type": "Underwater habitat",
+  "status": "active",
+  "years": "1987–",
+  "curio": "Aquanauts live inside for days, 19 m down off the Florida Keys",
+  "lede": "An underwater laboratory where scientists live and work for days at a time. Florida International University has run it since 2013.",
+  "depth": 19,
+  "depthNote": "on the seabed",
+  "card": [],
+  "facts": [
+    {
+      "key": "depth",
+      "label": "Depth",
+      "value": "19 m",
+      "sources": []
+    },
+    {
+      "key": "in_water",
+      "label": "In water",
+      "value": "1987",
+      "sources": []
+    },
+    {
+      "key": "run_by",
+      "label": "Run by",
+      "value": "FIU, since 2013",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Aquarius Reef Base, FIU",
+      "url": "https://aquarius.fiu.edu/",
+      "kind": "operator"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "fiu"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "atlantis-ii",
+  "name": "RV Atlantis II",
+  "kind": "ship",
+  "type": "Research ship",
+  "status": "retired",
+  "years": "1963–1996",
+  "curio": "Sailed 1,006,912 miles on 468 cruises.",
+  "lede": "A WHOI research ship and Alvin's tender from 1984 to 1996. In July 1986 she took Alvin and the small robot Jason Junior back to the Titanic.",
+  "depth": null,
+  "card": [
+    "built"
+  ],
+  "facts": [
+    {
+      "key": "built",
+      "label": "Built",
+      "value": "1962",
+      "sources": []
+    },
+    {
+      "key": "length",
+      "label": "Length",
+      "value": "210 ft",
+      "sources": []
+    },
+    {
+      "key": "miles_sailed",
+      "label": "Miles sailed",
+      "value": "1,006,912",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "WHOI: retirement of Atlantis II",
+      "url": "https://www.whoi.edu/press-room/news-release/retirement-of-research-vessel-atlantis-ii-marks-the-end-of-an-era",
+      "kind": "operator"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "whoi"
+    }
+  ]
+}

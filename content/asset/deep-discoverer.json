@@ -1,0 +1,54 @@
+{
+  "id": "deep-discoverer",
+  "name": "Deep Discoverer",
+  "kind": "rov",
+  "type": "Remotely operated vehicle",
+  "status": "active",
+  "years": "2013–",
+  "curio": "Its camera can zoom in on a three-inch animal from ten feet away.",
+  "lede": "The robot that Okeanos Explorer sends to the seafloor: a 4,400 kg frame of cameras, lights and arms under a block of white foam, working down to 6,000 m.",
+  "depth": 6000,
+  "depthNote": "rated",
+  "card": [],
+  "facts": [
+    {
+      "key": "size",
+      "label": "Size",
+      "value": "3.2 × 2.0 × 2.6 m",
+      "sources": []
+    },
+    {
+      "key": "weight",
+      "label": "Weight",
+      "value": "4,400 kg",
+      "sources": []
+    },
+    {
+      "key": "lights",
+      "label": "Lights",
+      "value": "28 LED",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "NOAA Ocean Exploration: Deep Discoverer",
+      "url": "https://oceanexplorer.noaa.gov/technology/subs-deep-discoverer/",
+      "kind": "operator"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "noaa"
+    },
+    {
+      "relation": "carried_by",
+      "to_kind": "asset",
+      "to_id": "okeanos-explorer",
+      "note": "its ship"
+    }
+  ]
+}

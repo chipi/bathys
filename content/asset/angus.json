@@ -1,0 +1,52 @@
+{
+  "id": "angus",
+  "name": "ANGUS",
+  "kind": "tow",
+  "type": "Towed camera sled",
+  "status": "retired",
+  "years": "1974–1980s",
+  "curio": "Its motto, painted on the frame: “Takes a Lickin' But Keeps on Clickin.”",
+  "lede": "A two-ton steel frame of cameras and strobes, towed just above the seafloor on a wire. In 1977 ANGUS took the photographs that led people to the first known vent animals.",
+  "about": [
+    "ANGUS was built for a 1974 expedition and made more than 250 voyages. It carried three 35 mm cameras, strobes, a temperature sensor and a down-looking sonar, and was towed on a half-inch wire.",
+    "On the Galápagos Rift in February 1977 it was towed about 4.5 metres above the floor at 2,500 metres, taking a photograph every ten seconds. It was the only vehicle used on both Titanic expeditions, in 1985 and 1986."
+  ],
+  "depth": 6096,
+  "depthNote": "rated (20,000 ft)",
+  "card": [],
+  "facts": [
+    {
+      "key": "length",
+      "label": "Length",
+      "value": "12 ft",
+      "sources": []
+    },
+    {
+      "key": "weight",
+      "label": "Weight",
+      "value": "about 2 tons",
+      "sources": []
+    },
+    {
+      "key": "cameras",
+      "label": "Cameras",
+      "value": "three 35 mm",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "WHOI: ships and technology of the Titanic search",
+      "url": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/ships-technology/",
+      "kind": "operator"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "whoi"
+    }
+  ]
+}

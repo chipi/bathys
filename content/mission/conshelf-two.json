@@ -1,0 +1,169 @@
+{
+  "id": "conshelf-two",
+  "name": "Conshelf Two",
+  "kind": "exp",
+  "type": "Expedition",
+  "status": "historic",
+  "years": "June–July 1963",
+  "curio": "A parrot lived in the house on the seabed as a gas detector.",
+  "lede": "Jacques Cousteau's village on a Red Sea reef: five men lived for a month in a house 10 metres down, two more spent a week in a cabin far deeper, and a diving saucer had its own garage on the seabed.",
+  "pic": "saucer-hangar",
+  "facts": [
+    {
+      "key": "when",
+      "label": "When",
+      "value": "June–July 1963",
+      "sources": []
+    },
+    {
+      "key": "depth",
+      "label": "Depth",
+      "value": "10 m and 25–30 m",
+      "sources": []
+    },
+    {
+      "key": "lived_below",
+      "label": "Lived below",
+      "value": "5 for a month, 2 for a week",
+      "sources": []
+    },
+    {
+      "key": "where",
+      "label": "Where",
+      "value": "Sha'ab Rumi, Sudan",
+      "sources": []
+    },
+    {
+      "key": "film",
+      "label": "Film",
+      "value": "World Without Sun, 1964",
+      "sources": []
+    }
+  ],
+  "card": [
+    "when",
+    "depth",
+    "lived_below"
+  ],
+  "story": {
+    "art": {
+      "path": "img/graphics/story-conshelf.jpg",
+      "alt": "A blueprint-style drawing of a starfish-shaped house on legs on a reef, a domed hangar on three legs with a small diving saucer rising into it from below, and divers swimming between them",
+      "credit": "Bathys illustration · from written descriptions; the layout of the village is not known to us"
+    },
+    "beats": [
+      {
+        "when": "Early 1963",
+        "title": "A village in pieces",
+        "text": "Calypso sails from France for the Red Sea with the supply ship Rosaldo, which carries four prefabricated steel buildings to Port Sudan. Cousteau wants to show that people can live and work on the continental shelf."
+      },
+      {
+        "when": "Before moving in",
+        "title": "Nothing goes down easily",
+        "text": "On the reef of Sha'ab Rumi, 25 miles north-east of Port Sudan, the main house needs 100 tons of lead to sink and its floor holds only 80. The saucer hangar's legs collapse as it is lowered. The Deep Cabin slips and sinks, once to 43 metres, with one man shut inside and another caught outside."
+      },
+      {
+        "when": "Mid-June",
+        "title": "Five men move in",
+        "text": "Five men enter Starfish House, 10 metres down: a professor, a chief diver, a designer, a former customs inspector and a chef. They breathe compressed air at twice surface pressure. A parrot comes too, as a gas detector."
+      },
+      {
+        "when": "June",
+        "title": "Life at ten metres",
+        "text": "The days have a timetable: “strolls” outside, turns at the control console, the fish pens, scrubbing algae off the house, night dives, chess. The diving saucer comes home to its yellow dome and rises into trapped air."
+      },
+      {
+        "when": "5 Jul",
+        "title": "The deep cabin",
+        "text": "Raymond Kientzy and André Portelatine move into the Deep Cabin for a week, breathing air and helium. Kientzy's first diary entry notes: “Le telephone ne marche pas”, the telephone does not work. The sea around the cabin is about 30 °C, not the cool water expected; inside, the air is saturated and the water rises. They work at 50 metres and dive past 100."
+      },
+      {
+        "when": "Mid-July",
+        "title": "Back to the surface",
+        "text": "Two men surface after 29 days and the other three on the 31st day. Pierre Vannoni writes near the end: “Honestly, we don't think of our return to the surface as a relief.”"
+      },
+      {
+        "when": "1964–65",
+        "title": "World Without Sun",
+        "text": "The film of the mission, Le Monde sans soleil, opens in France in September 1964. At the Academy Awards of 1965 it wins Best Documentary Feature."
+      },
+      {
+        "when": "Today",
+        "title": "What is left",
+        "text": "The two houses were taken away. The hangar, the tool shed and the shark cages are still on the reef, grown over with coral, and divers visit them."
+      }
+    ],
+    "note": "From Cousteau's own article in National Geographic (April 1964), the Cousteau Society's pages and a French enthusiasts' account. A French account runs the mission from 12 June to 23 July; a diary entry in Cousteau's article puts the move into the house at about 14 June. Sources disagree on the Deep Cabin's depth (25, 27 or 30 metres). Six men in the house is often written; Cousteau's article names five. We could not establish which of Cousteau's organizations ran the mission, so it is credited to his team."
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "label": "National Geographic: Cousteau's own account, April 1964",
+      "url": "https://www.nationalgeographic.com/history/article/jacques-cousteau-underwater-living",
+      "kind": "participant"
+    },
+    {
+      "id": "s2",
+      "label": "Cousteau Society: Conshelf",
+      "url": "https://cousteau.org/know/inventions/conshelf",
+      "kind": "operator"
+    },
+    {
+      "id": "s3",
+      "label": "Cousteau Society (French): Précontinent I, II and III",
+      "url": "https://www.fr.cousteau.org/precontinent-i--ii-et-iii.php",
+      "kind": "operator"
+    },
+    {
+      "id": "s4",
+      "label": "Passion Calypso: the 1963 mission (archived, French)",
+      "url": "https://web.archive.org/web/20160318095134id_/http://www.passion-calypso.com/mission-1963-precontinent-2/",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "The 37th Academy Awards, 1965",
+      "url": "https://www.oscars.org/oscars/ceremonies/1965",
+      "kind": "report"
+    },
+    {
+      "id": "s6",
+      "label": "Wikipedia: Continental Shelf Station Two (what remains)",
+      "url": "https://en.wikipedia.org/wiki/Continental_Shelf_Station_Two",
+      "kind": "pointer"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "run_by",
+      "to_kind": "organization",
+      "to_id": "cousteau",
+      "note": "Cousteau's team; main sponsor France's Bureau de Recherches de Pétrole"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "starfish-house"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "deep-cabin"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "saucer-hangar"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "sp-350"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "calypso"
+    }
+  ]
+}

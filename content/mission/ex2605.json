@@ -1,0 +1,164 @@
+{
+  "id": "ex2605",
+  "name": "EX2605, Cook Islands",
+  "kind": "exp",
+  "type": "Expedition",
+  "status": "complete",
+  "years": "19 Jul – 13 Aug 2026",
+  "curio": "A prime minister, watching live, guided the robot's pilots to a giant shark tooth.",
+  "lede": "Twenty-six days of robot dives and seafloor mapping from Okeanos Explorer in the waters of the Cook Islands, with the dives streamed live.",
+  "pic": "deep-discoverer",
+  "facts": [
+    {
+      "key": "when",
+      "label": "When",
+      "value": "19 Jul – 13 Aug 2026",
+      "sources": []
+    },
+    {
+      "key": "dives",
+      "label": "Dives",
+      "value": "14, two aborted",
+      "sources": []
+    },
+    {
+      "key": "mapped",
+      "label": "Mapped",
+      "value": "52,569 km²",
+      "sources": []
+    },
+    {
+      "key": "deepest",
+      "label": "Deepest",
+      "value": "5,718 m",
+      "sources": []
+    },
+    {
+      "key": "samples",
+      "label": "Samples",
+      "value": "almost 500",
+      "sources": []
+    }
+  ],
+  "card": [
+    "when",
+    "dives",
+    "mapped"
+  ],
+  "story": {
+    "art": {
+      "path": "img/graphics/story-ex2605.jpg",
+      "alt": "A blueprint-style drawing of the robot Deep Discoverer over a field of nodules, with the camera sled Seirios above it on the cable",
+      "credit": "Bathys illustration · not to scale"
+    },
+    "beats": [
+      {
+        "when": "19 Jul 2026",
+        "title": "Out of Rarotonga",
+        "text": "Okeanos Explorer sails with scientists from NOAA and the Cook Islands Seabed Minerals Authority. The dives go out live, and scientists ashore join by satellite. The seabed here is strewn with nodules that are a possible source of metals, and the Cook Islands are gathering evidence before deciding what to do with them."
+      },
+      {
+        "when": "20 Jul",
+        "title": "A first core",
+        "text": "Dive 01, a shakedown off the north of Rarotonga at about 1,550 metres. The robot Deep Discoverer takes its first-ever push core of sediment."
+      },
+      {
+        "when": "22 Jul",
+        "title": "A fossil graveyard",
+        "text": "On dive 03, at 945 to 989 metres, the floor is strewn with the shells of pteropods, small swimming snails."
+      },
+      {
+        "when": "26 Jul",
+        "title": "A field of nodules",
+        "text": "Dive 06, near 4,930 metres: a dense field of polymetallic nodules, and a faceless cusk eel."
+      },
+      {
+        "when": "27 Jul",
+        "title": "Sawtooth Abyss",
+        "text": "Dive 07 is the deepest, 5,714 to 5,718 metres. Among the nodules lie fossil shark teeth, 6 to 16 centimetres long."
+      },
+      {
+        "when": "29 Jul",
+        "title": "The Prime Minister's tooth",
+        "text": "Prime Minister Mark Brown joins the dive live and guides the pilots to a very large shark tooth. NOAA says the teeth found on the cruise, judging by size, “likely” came from megalodons."
+      },
+      {
+        "when": "11 Aug",
+        "title": "The richest dive",
+        "text": "Dive 13, west of Rarotonga at about 2,400 to 2,540 metres, has the greatest variety of corals and sponges of any dive, and a sea star that may be new to science."
+      },
+      {
+        "when": "12 Aug",
+        "title": "A whale's beak",
+        "text": "On the last dive, at Pepe Seamount, the robot collects a fossil beak of a beaked whale from about 3,550 metres. NOAA says it “may be the deepest beak ever recovered from the Pacific”. The ship is back at Rarotonga the next day, with 52,569 square kilometres mapped."
+      }
+    ],
+    "note": "Dives 05 and 10 were aborted. NOAA's pages describe the whale find as 40 centimetres long in one place and about a metre, with part of the skull, in another. The expedition was permitted science and did not authorise mining. Drafted with AI from the sources in the Sources tab."
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "label": "NOAA Ocean Exploration: EX2605",
+      "url": "https://oceanexplorer.noaa.gov/expedition/ex2605/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "NOAA: a whale of a tale",
+      "url": "https://oceanexplorer.noaa.gov/expedition-feature/whale-of-a-tale/",
+      "kind": "operator"
+    },
+    {
+      "id": "s3",
+      "label": "NOAA: a mega find",
+      "url": "https://oceanexplorer.noaa.gov/expedition-feature/mega-find-cook-islands/",
+      "kind": "operator"
+    },
+    {
+      "id": "s4",
+      "label": "Seabed Minerals Authority: what came off the ship",
+      "url": "https://www.sbma.gov.ck/news-3/article-286",
+      "kind": "partner"
+    },
+    {
+      "id": "s5",
+      "label": "Seabed Minerals Authority: report on leg 1",
+      "url": "https://www.sbma.gov.ck/s/3007_PCLR_EX2605_signed.pdf",
+      "kind": "partner"
+    },
+    {
+      "id": "s6",
+      "label": "Seabed Minerals Authority: report on leg 2",
+      "url": "https://www.sbma.gov.ck/s/260813_PCLR_EX2605_leg2.pdf",
+      "kind": "partner"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "run_by",
+      "to_kind": "organization",
+      "to_id": "noaa",
+      "note": "NOAA Ocean Exploration with the Cook Islands Seabed Minerals Authority"
+    },
+    {
+      "relation": "run_by",
+      "to_kind": "organization",
+      "to_id": "sbma"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "okeanos-explorer"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "deep-discoverer"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "seirios"
+    }
+  ]
+}

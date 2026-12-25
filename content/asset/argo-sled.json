@@ -1,0 +1,48 @@
+{
+  "id": "argo-sled",
+  "name": "Argo",
+  "kind": "tow",
+  "type": "Towed video sled",
+  "status": "retired",
+  "years": "1985–1990s",
+  "curio": "Found the Titanic on its first deep cruise, and the battleship Bismarck four years later.",
+  "lede": "A towed sled of video cameras, lamps and sonar, flown 50 to 100 feet above the seafloor. Its screens showed a boiler of the Titanic on 1 September 1985. It is not the Argo float.",
+  "depth": 6000,
+  "depthNote": "rated",
+  "card": [],
+  "facts": [
+    {
+      "key": "length",
+      "label": "Length",
+      "value": "15 ft",
+      "sources": []
+    },
+    {
+      "key": "weight",
+      "label": "Weight",
+      "value": "about 4,000 lb",
+      "sources": []
+    },
+    {
+      "key": "flown_at",
+      "label": "Flown at",
+      "value": "50–100 ft above the floor",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "WHOI: ships and technology of the Titanic search",
+      "url": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/ships-technology/",
+      "kind": "operator"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "whoi"
+    }
+  ]
+}

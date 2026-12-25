@@ -1,0 +1,118 @@
+{
+  "id": "deepsea-challenge",
+  "name": "DEEPSEA CHALLENGE",
+  "kind": "exp",
+  "type": "Crewed dive",
+  "status": "historic",
+  "years": "26 Mar 2012",
+  "curio": "The first solo dive to the Challenger Deep.",
+  "lede": "James Cameron piloted DEEPSEA CHALLENGER alone to the floor of the Challenger Deep.",
+  "pic": "deepsea-challenger",
+  "facts": [
+    {
+      "key": "when",
+      "label": "When",
+      "value": "26 Mar 2012",
+      "sources": []
+    },
+    {
+      "key": "crew",
+      "label": "Crew",
+      "value": "one",
+      "sources": []
+    },
+    {
+      "key": "place",
+      "label": "Place",
+      "value": "Challenger Deep",
+      "sources": []
+    }
+  ],
+  "card": [
+    "when",
+    "crew",
+    "place"
+  ],
+  "story": {
+    "art": {
+      "path": "img/graphics/story-deepsea.jpg",
+      "alt": "A blueprint-style drawing of the upright submersible DEEPSEA CHALLENGER hovering over a flat silt plain, its lamps lit",
+      "credit": "Bathys illustration · not to scale"
+    },
+    "beats": [
+      {
+        "when": "26 Mar 2012, midnight",
+        "title": "Predive checks",
+        "text": "After “a couple of restless hours of sleep”, James Cameron and the team begin their checks in a heavy swell."
+      },
+      {
+        "when": "05:15",
+        "title": "Release, release",
+        "text": "Bolted into a steel ball 43 inches across, he has a diver free the lift bag. The green submersible, which dives standing on end, “drops like a stone” at almost 500 feet a minute."
+      },
+      {
+        "when": "05:50",
+        "title": "Past Titanic",
+        "text": "At 12,500 feet, thirty-five minutes down, he passes the depth of the wreck he had filmed. The sphere grows cold and wet; he pulls on wool socks and a watch cap."
+      },
+      {
+        "when": "06:33",
+        "title": "Beyond all others",
+        "text": "At 23,200 feet, Cameron notes, he is deeper than any other crewed submersible then in service could go."
+      },
+      {
+        "when": "07:46",
+        "title": "On the bottom",
+        "text": "After braking with a touch of the thrusters he lands at 35,756 feet, 10,898 metres; the deepest reading of the dive is 10,908 metres. The foot sinks about four inches into the silt. The surface answers: “Copy that.”"
+      },
+      {
+        "when": "Soon after",
+        "title": "Yellow globules",
+        "text": "He takes a core of sediment with the arm. Then hydraulic fluid drifts past the viewport, and the arm and the sample door stop working."
+      },
+      {
+        "when": "09:10–10:25",
+        "title": "Driving north",
+        "text": "He crosses a plain “like new-fallen snow on an endless parking lot”, sets down to look with his own eyes, sees small shrimp-like amphipods, and reaches the slope."
+      },
+      {
+        "when": "10:30",
+        "title": "Weights away",
+        "text": "With batteries low, the sonar dead and the starboard thrusters gone, he drops two 536-pound weights and rises at more than six knots. He had planned five hours on the bottom and had less than three. The submersible surfaces around noon."
+      }
+    ],
+    "note": "The clock times are from Cameron's own log, local time. National Geographic gives the ascent as about 70 minutes; his log implies nearer 90. Drafted with AI from the sources in the Sources tab."
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "label": "James Cameron, National Geographic: his own account",
+      "url": "https://www.nationalgeographic.com/magazine/article/125-deepsea-challenge-part-two",
+      "kind": "participant"
+    },
+    {
+      "id": "s2",
+      "label": "National Geographic: Cameron completes the dive",
+      "url": "https://www.nationalgeographic.com/adventure/article/120325-james-cameron-mariana-trench-challenger-deepest-returns-science-sub",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "Woods Hole: DEEPSEA CHALLENGER",
+      "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/deepseachallenger/",
+      "kind": "operator"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "run_by",
+      "to_kind": "organization",
+      "to_id": "cameron"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "deepsea-challenger"
+    }
+  ]
+}

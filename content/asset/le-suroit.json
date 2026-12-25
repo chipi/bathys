@@ -1,0 +1,73 @@
+{
+  "id": "le-suroit",
+  "name": "Le Suroît",
+  "kind": "ship",
+  "type": "Research ship",
+  "status": "retired",
+  "years": "1975–2016",
+  "curio": "Searched most of the Titanic area with sonar in the summer of 1985, before Knorr arrived.",
+  "lede": "A former French research ship. In July and August 1985 she towed the deep sonar SAR back and forth over the search area for the Titanic.",
+  "depth": null,
+  "card": [
+    "built"
+  ],
+  "facts": [
+    {
+      "key": "built",
+      "label": "Built",
+      "value": "1975",
+      "sources": []
+    },
+    {
+      "key": "length",
+      "label": "Length",
+      "value": "56.3 m",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Ifremer",
+      "url": "https://www.ifremer.fr/en",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "wikimonde.com",
+      "url": "https://wikimonde.com/article/Le_Suro%C3%AEt",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "archive.org",
+      "url": "https://archive.org/stream/oceanusv2804wood/oceanusv2804wood_djvu.txt",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "whoi.edu",
+      "url": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/1985-discovery-of-rms-titanic/",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "Archived: miolaseyne.ifremer.fr",
+      "url": "https://web.archive.org/web/20240511035711/https://miolaseyne.ifremer.fr/sciences/EGYPT/Caracteristiques_Suroit-vf.pdf",
+      "kind": "report"
+    },
+    {
+      "id": "s6",
+      "label": "image.ifremer.fr",
+      "url": "https://image.ifremer.fr/data/00552/66355/",
+      "kind": "report"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "ifremer"
+    }
+  ]
+}

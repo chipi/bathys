@@ -1,0 +1,134 @@
+{
+  "id": "vanguard",
+  "name": "Vanguard",
+  "kind": "habitat",
+  "type": "Underwater habitat",
+  "status": "commissioning",
+  "years": "2026–",
+  "curio": "DEEP says that if its tether to the surface breaks, it carries at least 72 hours of air, water and power.",
+  "lede": "A new habitat for four people, set on the seabed at Tennessee Reef in the Florida Keys in June 2026. It is installed and certified for a first phase; we found no report that anyone has lived in it yet.",
+  "about": [
+    "Vanguard is the pilot habitat of DEEP, a British ocean engineering company. It has three parts: a living chamber about 10.7 metres long, a wet porch with a moon pool for divers to come and go, and a foundation. A buoy at the surface supplies it through an umbilical.",
+    "It was unveiled in Miami in October 2025 and installed in June 2026 inside the Florida Keys National Marine Sanctuary, with its foundation at 17 metres and the living chamber at 13 metres, breathing air. On 29 September 2026 the classification society DNV gave it an interim certificate; full classification is to follow saturation diving operations and further testing. DEEP has announced crewed missions; none is reported yet.",
+    "DEEP has announced stays of five to seven days or more. Scientists from the University of Miami and other groups have instruments and a coral nursery beside it. DEEP calls it the first new habitat of its kind built in the United States in about 40 years; Aquarius, also in the Keys, is older and still works.",
+    "The picture is our own drawing from published descriptions. DEEP's photographs are free for editorial coverage only, so none is shown here."
+  ],
+  "depth": 17,
+  "depthNote": "installed at",
+  "service": "June 2026",
+  "serviceLabel": "Installed",
+  "card": [],
+  "facts": [
+    {
+      "key": "depth",
+      "label": "Depth",
+      "value": "17 m at the foundation",
+      "sources": []
+    },
+    {
+      "key": "unveiled",
+      "label": "Unveiled",
+      "value": "2025",
+      "sources": []
+    },
+    {
+      "key": "crew",
+      "label": "Crew",
+      "value": "4",
+      "sources": []
+    },
+    {
+      "key": "living_chamber",
+      "label": "Living chamber",
+      "value": "10.7 × 2.5 m",
+      "sources": []
+    },
+    {
+      "key": "where",
+      "label": "Where",
+      "value": "Tennessee Reef, Florida Keys",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "DEEP: why Vanguard is in the Florida Keys",
+      "url": "https://www.deep.com/article/why-vanguard-will-be-deployed-in-the-florida-keys",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "DEEP: interim certificate from DNV",
+      "url": "https://www.deep.com/article/vanguard-awarded-dnv-interim-certificate",
+      "kind": "operator"
+    },
+    {
+      "id": "s3",
+      "label": "MIT Technology Review, November 2025",
+      "url": "https://www.technologyreview.com/2025/11/07/1127682/vanguard-deep-subsea-habitat-launch/",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "ASCE Civil Engineering Source, September 2026",
+      "url": "https://www.asce.org/publications-and-news/civil-engineering-source/article/2026/09/21/underwater-habitat-off-florida-keys-sets-stage-for-more-ambitious-projects",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "Dive Magazine: the deployment",
+      "url": "https://divemagazine.com/scuba-diving-news/deep-deploys-underwater-research-habitat-in-florida-keys",
+      "kind": "report"
+    },
+    {
+      "id": "s6",
+      "label": "cnn.com",
+      "url": "https://www.cnn.com/world/deep-vanguard-underwater-habitat-spc-c2e",
+      "kind": "report"
+    },
+    {
+      "id": "s7",
+      "label": "news.fiu.edu",
+      "url": "https://news.fiu.edu/2026/worlds-only-undersea-research-lab-is-reshaping-the-future-of-ocean-science",
+      "kind": "report"
+    },
+    {
+      "id": "s8",
+      "label": "deep.com",
+      "url": "https://www.deep.com/vanguard",
+      "kind": "report"
+    },
+    {
+      "id": "s9",
+      "label": "deep.com",
+      "url": "https://www.deep.com/article/the-science-at-tennessee-reef",
+      "kind": "report"
+    },
+    {
+      "id": "s10",
+      "label": "deep.com",
+      "url": "https://www.deep.com/article/getting-vanguard-ready-for-operation",
+      "kind": "report"
+    },
+    {
+      "id": "s11",
+      "label": "deep.com",
+      "url": "https://www.deep.com/article/vanguard-habitat-unveiled-in-miami",
+      "kind": "report"
+    },
+    {
+      "id": "s12",
+      "label": "deep.com",
+      "url": "https://www.deep.com/press",
+      "kind": "report"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "deep"
+    }
+  ]
+}

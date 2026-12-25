@@ -1,0 +1,68 @@
+{
+  "id": "chikyu",
+  "name": "Chikyu",
+  "kind": "ship",
+  "type": "Drill ship",
+  "status": "active",
+  "years": "2005–",
+  "curio": "Built to drill through the crust towards the mantle",
+  "lede": "Japan's deep-sea drilling vessel, designed to drill kilometres below the seafloor into earthquake zones.",
+  "depth": 2500,
+  "depthNote": "water depth with riser",
+  "card": [
+    "built"
+  ],
+  "facts": [
+    {
+      "key": "length",
+      "label": "Length",
+      "value": "210 m",
+      "sources": []
+    },
+    {
+      "key": "built",
+      "label": "Built",
+      "value": "2005",
+      "sources": []
+    },
+    {
+      "key": "operator",
+      "label": "Operator",
+      "value": "JAMSTEC",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "JAMSTEC",
+      "url": "https://www.jamstec.go.jp/e/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "Archived: jamstec.go.jp",
+      "url": "https://web.archive.org/web/20240918104945/https://www.jamstec.go.jp/chikyu/e/about/faq.html",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "jamstec.go.jp",
+      "url": "https://www.jamstec.go.jp/mare3/e/ships/research_vessel/chikyu.html",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "Archived: jamstec.go.jp",
+      "url": "https://web.archive.org/web/20241204083207/https://www.jamstec.go.jp/chikyu/e/about/spec.html",
+      "kind": "report"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "jamstec"
+    }
+  ]
+}

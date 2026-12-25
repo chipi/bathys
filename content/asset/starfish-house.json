@@ -1,0 +1,95 @@
+{
+  "id": "starfish-house",
+  "name": "Starfish House",
+  "kind": "habitat",
+  "type": "Underwater habitat",
+  "status": "historic",
+  "years": "1963",
+  "curio": "It needed 100 tons of lead to stay down, and its floor could hold only 80.",
+  "lede": "The main house of Conshelf Two: a central room with four arms, standing on legs 10 metres down on a Red Sea reef. Five men lived in it for a month in 1963.",
+  "about": [
+    "Starfish House was built in Nice and shipped to the reef of Sha'ab Rumi off Sudan. It stood on stilts about two metres above the sand, and the men came and went through a hatch in the floor, where the air pressure held the water out.",
+    "Inside were a main room with a control console, a kitchen and laboratory in one arm, and bunks in two others. The men breathed compressed air at about twice surface pressure. A parrot lived with them as a gas detector.",
+    "The house was taken away after the mission. The picture here is a modern drawing by Martin Henke, not a 1963 photograph; we found no openly licensed photograph from the time."
+  ],
+  "depth": 10,
+  "depthNote": "stood at",
+  "card": [],
+  "facts": [
+    {
+      "key": "depth",
+      "label": "Depth",
+      "value": "10 m",
+      "sources": []
+    },
+    {
+      "key": "in_service",
+      "label": "In service",
+      "value": "1963 · Cousteau",
+      "sources": []
+    },
+    {
+      "key": "crew",
+      "label": "Crew",
+      "value": "5",
+      "sources": []
+    },
+    {
+      "key": "built_in",
+      "label": "Built in",
+      "value": "Nice",
+      "sources": []
+    },
+    {
+      "key": "today",
+      "label": "Today",
+      "value": "removed",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "National Geographic: Cousteau's own account, April 1964",
+      "url": "https://www.nationalgeographic.com/history/article/jacques-cousteau-underwater-living",
+      "kind": "participant"
+    },
+    {
+      "id": "s2",
+      "label": "Cousteau Society: Conshelf",
+      "url": "https://cousteau.org/know/inventions/conshelf",
+      "kind": "operator"
+    },
+    {
+      "id": "s3",
+      "label": "Wikipedia: Continental Shelf Station Two (what remains)",
+      "url": "https://en.wikipedia.org/wiki/Continental_Shelf_Station_Two",
+      "kind": "pointer"
+    },
+    {
+      "id": "s4",
+      "label": "commons.wikimedia.org",
+      "url": "https://commons.wikimedia.org/wiki/File:Conshelf_II_-_Starfish_(Wiki",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "cousteau.org",
+      "url": "https://www.cousteau.org/know/inventions/conshelf/",
+      "kind": "report"
+    },
+    {
+      "id": "s6",
+      "label": "cassiopeiasafari.com",
+      "url": "https://cassiopeiasafari.com/precontinent-ii/",
+      "kind": "report"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "cousteau"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "lulu",
+  "name": "RV Lulu",
+  "kind": "ship",
+  "type": "Submersible tender",
+  "status": "retired",
+  "years": "1965–1984",
+  "curio": "Alvin's first mother ship was a catamaran built on two Navy pontoons and named after the mother of the scientist Alvin is named for.",
+  "lede": "A 105-foot catamaran that carried Alvin in the well between its two hulls. Lulu brought Alvin to the Galápagos Rift in 1977.",
+  "about": [
+    "Lulu was built around two surplus Navy pontoons, with Alvin sitting on a cradle in the open well between them. She was named after the mother of Allyn Vine, the man Alvin is named for.",
+    "She made 119 cruises as Alvin's tender. Her service ended in 1984, when Atlantis II took over as Alvin's support ship."
+  ],
+  "depth": null,
+  "gallery": [
+    "lulu-1971"
+  ],
+  "card": [],
+  "facts": [
+    {
+      "key": "length",
+      "label": "Length",
+      "value": "105 ft",
+      "sources": []
+    },
+    {
+      "key": "cruises",
+      "label": "Cruises",
+      "value": "119",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "WHOI: Lulu",
+      "url": "https://www.whoi.edu/multimedia/lulu",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "WHOI: history of Alvin",
+      "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/hov-alvin/history-of-alvin/",
+      "kind": "operator"
+    },
+    {
+      "id": "s3",
+      "label": "whoi.edu",
+      "url": "https://www.whoi.edu/ocean-learning-hub/multimedia/lulu/",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "whoi.edu",
+      "url": "https://www.whoi.edu/feature/history-hydrothermal-vents/discovery/1977.html",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "whoi.edu",
+      "url": "https://www.whoi.edu/ocean-learning-hub/multimedia/history-of-whoi-ships/",
+      "kind": "report"
+    },
+    {
+      "id": "s6",
+      "label": "whoi.edu",
+      "url": "https://www.whoi.edu/press-room/news-release/retirement-of-research-vessel-atlantis-ii-marks-the-end-of-an-era/",
+      "kind": "report"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "whoi"
+    }
+  ]
+}

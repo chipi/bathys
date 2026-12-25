@@ -1,0 +1,108 @@
+{
+  "id": "okeanos-explorer",
+  "name": "Okeanos Explorer",
+  "kind": "ship",
+  "type": "Exploration ship",
+  "status": "active",
+  "years": "2008–",
+  "curio": "Built for the Navy to listen for submarines; now streams its dives live to anyone",
+  "lede": "America's ship for exploring the unknown ocean, recommissioned by NOAA in 2008. Its ROV Deep Discoverer works to 6,000 m while scientists ashore direct the dive over a satellite link.",
+  "about": [
+    "Okeanos Explorer is the United States' ship for exploring parts of the ocean nobody has seen. It does not carry out a fixed research programme: it goes where the maps are blank, surveys the seafloor, and sends a robot down to look.",
+    "The ship began life in 1988 as USNS Capable, built for the Navy to listen for submarines. NOAA commissioned it in August 2008 and it has been exploring since 2010. It is 68 metres long, cruises at 10 knots, and can stay at sea for 40 days and 9,600 nautical miles from its home port of Newport, Rhode Island.",
+    "Its eyes are a multibeam sonar that maps the seabed under the hull, replaced with a newer model in April 2021, and the robot Deep Discoverer, which works with the camera sled Seirios down to 6,000 metres. The video comes up the cable in high definition and goes straight to the internet, so scientists ashore direct the dive and anyone can watch.",
+    "Its expeditions are numbered EX, the year and a sequence. On EX2605, in the Cook Islands in July and August 2026, the robot made 14 dives, found a fossil whale beak at about 3,550 metres and crossed fields of polymetallic nodules."
+  ],
+  "depth": 6000,
+  "depthNote": "its ROV",
+  "track": true,
+  "videos": [
+    {
+      "title": "A dive, as streamed",
+      "credit": "NOAA Ocean Exploration",
+      "licence": "public domain (as its media kit states for portal video)",
+      "source": "https://oceanexplorer.noaa.gov/livestreams/",
+      "sample": true
+    }
+  ],
+  "card": [
+    "built"
+  ],
+  "facts": [
+    {
+      "key": "length",
+      "label": "Length",
+      "value": "68 m",
+      "sources": []
+    },
+    {
+      "key": "speed",
+      "label": "Speed",
+      "value": "10 kn",
+      "sources": []
+    },
+    {
+      "key": "range",
+      "label": "Range",
+      "value": "9,600 nmi",
+      "sources": []
+    },
+    {
+      "key": "built",
+      "label": "Built",
+      "value": "1988",
+      "sources": []
+    },
+    {
+      "key": "home_port",
+      "label": "Home port",
+      "value": "Newport, RI",
+      "sources": []
+    },
+    {
+      "key": "imo",
+      "label": "IMO",
+      "value": "8835114",
+      "sources": []
+    },
+    {
+      "key": "mission_ex2101",
+      "label": "Mission",
+      "value": "EX2101",
+      "sources": []
+    },
+    {
+      "key": "mission_ex1902",
+      "label": "Mission",
+      "value": "EX1902",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "NOAA Ocean Exploration: Okeanos Explorer",
+      "url": "https://oceanexplorer.noaa.gov/okeanos/about/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "NOAA fleet page",
+      "url": "https://www.omao.noaa.gov/mo/ships/okeanos-explorer",
+      "kind": "agency"
+    },
+    {
+      "id": "s3",
+      "label": "Live dives",
+      "url": "https://oceanexplorer.noaa.gov/livestreams/",
+      "kind": "operator"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "noaa"
+    }
+  ]
+}

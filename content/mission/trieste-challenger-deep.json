@@ -1,0 +1,118 @@
+{
+  "id": "trieste-challenger-deep",
+  "name": "Trieste to the Challenger Deep",
+  "kind": "exp",
+  "type": "Crewed dive",
+  "status": "historic",
+  "years": "23 Jan 1960",
+  "curio": "Two people reached the deepest known place in the ocean for the first time.",
+  "lede": "The bathyscaphe Trieste carried Jacques Piccard and Don Walsh to the floor of the Challenger Deep.",
+  "pic": "trieste",
+  "facts": [
+    {
+      "key": "when",
+      "label": "When",
+      "value": "23 Jan 1960",
+      "sources": []
+    },
+    {
+      "key": "crew",
+      "label": "Crew",
+      "value": "Piccard and Walsh",
+      "sources": []
+    },
+    {
+      "key": "place",
+      "label": "Place",
+      "value": "Challenger Deep",
+      "sources": []
+    }
+  ],
+  "card": [
+    "when",
+    "crew",
+    "place"
+  ],
+  "story": {
+    "art": {
+      "path": "img/graphics/story-trieste.jpg",
+      "alt": "A blueprint-style drawing of the bathyscaphe Trieste sinking between the walls of a deep trench, its lamp lit",
+      "credit": "Bathys illustration · the trench is drawn far narrower and steeper than it is"
+    },
+    "beats": [
+      {
+        "when": "19 Jan 1960",
+        "title": "The long tow",
+        "text": "USS Wandank tows Trieste out of Apra Harbor, Guam, with USS Lewis ahead as headquarters ship. Lieutenant Don Walsh of the US Navy, who commands Trieste, remembered it as “a long 200-mile tow, at a stately 5 knots”."
+      },
+      {
+        "when": "Before the dive",
+        "title": "Listening with TNT",
+        "text": "The party on Lewis finds the deepest water by dropping small TNT charges and timing the echo from the bottom. As Walsh put it, “14 seconds was deeper than 12 seconds”."
+      },
+      {
+        "when": "23 Jan, 08:00",
+        "title": "The hatch bolted",
+        "text": "The sea is running in “20 to 25-foot waves” and the tow has done minor damage. Walsh and the Swiss engineer Jacques Piccard, son of Trieste's designer, shut themselves into the steel sphere under the float."
+      },
+      {
+        "when": "08:30",
+        "title": "Under way",
+        "text": "Trieste is a float full of gasoline, lighter than water. Flooding its water tanks starts it down; iron shot, dropped later, is the way back up. It sticks on layers of colder water a few hundred feet down, and they let gasoline out to grow heavier."
+      },
+      {
+        "when": "Around 31,000 ft",
+        "title": "A muted bang",
+        "text": "Trieste is “jolted by a muted bang”. The instruments read normally, and they go on down. Accounts put the depth between about 30,000 and 32,400 feet."
+      },
+      {
+        "when": "After 4 h 47 min",
+        "title": "On the bottom",
+        "text": "Walsh calls the height from the echo sounder and Piccard drops just enough shot to land softly. The gauge reads 37,800 feet; corrected later, the depth is 35,797 feet, about 10,911 metres. Silt from the landing never clears. Walsh wrote that, looking out through the port in the hatch, he found the cause of the bang, a cracked window in the entrance tube; the Navy's history has it found at the surface."
+      },
+      {
+        "when": "20 minutes later",
+        "title": "Up for daylight",
+        "text": "They had planned half an hour. They drop ballast and leave so as to surface before dark. The ascent takes 3 hours 15 minutes; at the top they blow the flooded tube clear gently, over 15 minutes, and the cracked window holds."
+      },
+      {
+        "when": "Afterwards",
+        "title": "The flatfish",
+        "text": "Piccard and Walsh reported a whitish flatfish about a foot long on the bottom. Biologists now generally hold that to be a mistake. Trieste has been shown since 1980 at the Navy's museum in Washington; in 2025 the museum building was limited to events and private tours, and we have not confirmed where she is now."
+      }
+    ],
+    "note": "Times and depths differ between accounts; these follow the US Navy's history and Walsh's own. Drafted with AI from the sources in the Sources tab."
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Don Walsh, Scientific American: his own account",
+      "url": "https://www.scientificamerican.com/article/diving-deeper-than-any-human-ever-dove/",
+      "kind": "participant"
+    },
+    {
+      "id": "s2",
+      "label": "US Navy history, H-gram 041-6 (archive copy)",
+      "url": "https://web.archive.org/web/2022/https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-041/h-041-6.html",
+      "kind": "agency"
+    },
+    {
+      "id": "s3",
+      "label": "IEEE Spectrum: interview with Don Walsh",
+      "url": "https://spectrum.ieee.org/don-walsh-describes-the-trip-to-the-bottom-of-the-mariana-trench",
+      "kind": "interview"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "run_by",
+      "to_kind": "organization",
+      "to_id": "navy"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "trieste"
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "id": "titanic-1985",
+  "name": "Finding the Titanic",
+  "kind": "exp",
+  "type": "Expedition",
+  "status": "historic",
+  "years": "Jul–Sep 1985; Jul 1986",
+  "curio": "They stopped looking for the ship and looked for her trail of debris.",
+  "lede": "A French and American expedition found the wreck of RMS Titanic, about 3,800 metres down, in the early hours of 1 September 1985. People reached her the next summer in Alvin.",
+  "pic": "titanic-bow",
+  "facts": [
+    {
+      "key": "found",
+      "label": "Found",
+      "value": "1 Sep 1985, about 1 a.m.",
+      "sources": []
+    },
+    {
+      "key": "depth",
+      "label": "Depth",
+      "value": "about 3,800 m",
+      "sources": []
+    },
+    {
+      "key": "dives_in_1986",
+      "label": "Dives in 1986",
+      "value": "11 or 12",
+      "sources": []
+    }
+  ],
+  "card": [
+    "found",
+    "depth",
+    "dives_in_1986"
+  ],
+  "story": {
+    "art": {
+      "path": "img/graphics/story-titanic.jpg",
+      "alt": "A blueprint-style drawing of a research ship towing a camera sled on a long cable above a ship's boiler lying on the seabed",
+      "credit": "Bathys illustration · a schematic: Argo flew 15 to 30 metres above the floor, and its exact shape is not shown"
+    },
+    "beats": [
+      {
+        "when": "1982",
+        "title": "A Navy bargain",
+        "text": "Robert Ballard asks the US Navy to pay for a new kind of towed robot. By National Geographic's account, the Navy wants it to inspect the wrecks of its lost submarines Thresher and Scorpion."
+      },
+      {
+        "when": "Jul–6 Aug 1985",
+        "title": "Mowing the lawn",
+        "text": "The French ship Le Suroît tows the deep sonar SAR back and forth across the search area. She covers more than three quarters of it and finds nothing."
+      },
+      {
+        "when": "22 Aug",
+        "title": "Twelve days",
+        "text": "RV Knorr arrives from photographing Scorpion with about twelve days left. She carries the video sled Argo, the French co-leader Jean-Louis Michel and two of his colleagues."
+      },
+      {
+        "when": "22–31 Aug",
+        "title": "Hunting a trail",
+        "text": "Scorpion had left a trail of debris more than a mile long. So they tow Argo east and west, looking for a trail running north and south, and not for the hull."
+      },
+      {
+        "when": "1 Sep, just after 1 a.m.",
+        "title": "A boiler",
+        "text": "On Michel's watch a boiler appears on Argo's screens. The cook is sent to fetch Ballard. “We realized it was definitely (from the) Titanic,” he said later, “and all bedlam grew loose.”"
+      },
+      {
+        "when": "About 1:40 a.m.",
+        "title": "On the fantail",
+        "text": "By the account in Oceanus, they hold a short memorial service on Knorr's stern for the more than 1,500 people who died. The Titanic sank at 2:20."
+      },
+      {
+        "when": "1–5 Sep",
+        "title": "Film and gales",
+        "text": "Argo's video and the film of the older sled ANGUS record the wreck in rough weather. Argo's winch breaks and is mended with a gear cut on the ship's lathe. Knorr is home on 9 September."
+      },
+      {
+        "when": "July 1986",
+        "title": "People at the wreck",
+        "text": "Atlantis II brings Alvin and the small robot Jason Junior. People see the wreck for the first time; Jason Junior goes down the grand staircase. The rule of the cruise is to “take nothing from the wreck and to leave it as we found it”."
+      }
+    ],
+    "note": "Sources give the time as just after 1:00 or about 1:05, the French search as 50, 75 or 80 percent of the area, and the 1986 dives as 11 or 12. Michel co-led the expedition. Drafted with AI from the sources in the Sources tab."
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "label": "WHOI: 1985, discovery of RMS Titanic",
+      "url": "https://www.whoi.edu/know-your-ocean/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/1985-discovery-of-rms-titanic/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "Oceanus, winter 1985/86",
+      "url": "https://archive.org/stream/oceanusv2804wood/oceanusv2804wood_djvu.txt",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "WHOI Oceanus: a Titanic tale, by Alvin pilot Will Sellers",
+      "url": "https://www.whoi.edu/oceanus/feature/a-titanic-tale/",
+      "kind": "participant"
+    },
+    {
+      "id": "s4",
+      "label": "National Geographic: the Navy and the Titanic search",
+      "url": "https://www.nationalgeographic.com/history/article/titanic-nuclear-submarine-scorpion-thresher-ballard",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "RNZ (CNN): how the discovery unfolded, 2025",
+      "url": "https://www.rnz.co.nz/news/world/571721/how-the-iconic-discovery-of-the-titanic-unfolded",
+      "kind": "report"
+    },
+    {
+      "id": "s6",
+      "label": "WHOI: forty years after the discovery",
+      "url": "https://www.whoi.edu/press-room/news-release/titanic-40th/",
+      "kind": "operator"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "run_by",
+      "to_kind": "organization",
+      "to_id": "whoi",
+      "note": "WHOI and Ifremer, with US Navy funding"
+    },
+    {
+      "relation": "run_by",
+      "to_kind": "organization",
+      "to_id": "ifremer"
+    },
+    {
+      "relation": "run_by",
+      "to_kind": "organization",
+      "to_id": "navy"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "le-suroit"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "knorr"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "argo-sled"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "angus"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "atlantis-ii"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "alvin"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "jason-jr"
+    }
+  ]
+}

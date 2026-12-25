@@ -1,0 +1,78 @@
+{
+  "id": "nautile",
+  "name": "Nautile",
+  "kind": "hov",
+  "type": "Crewed submersible",
+  "status": "active",
+  "years": "1984–",
+  "curio": "France's deep submersible, used at the Titanic wreck",
+  "lede": "Ifremer's crewed submersible, rated to 6,000 m.",
+  "depth": 6000,
+  "depthNote": "rated",
+  "card": [],
+  "facts": [
+    {
+      "key": "crew",
+      "label": "Crew",
+      "value": "3",
+      "sources": []
+    },
+    {
+      "key": "rated",
+      "label": "Rated",
+      "value": "6,000 m",
+      "sources": []
+    },
+    {
+      "key": "in_service",
+      "label": "In service",
+      "value": "1984",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Ifremer",
+      "url": "https://www.ifremer.fr/en",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "rmstitanicinc.com",
+      "url": "https://rmstitanicinc.com/titanic-expeditions/",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "ifremer.fr",
+      "url": "https://www.ifremer.fr/sites/default/files/2024-09/cp_nautile-_final.pdf",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "sanctuaries.noaa.gov",
+      "url": "https://sanctuaries.noaa.gov/maritime/titanic/past_expeditions.html",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "ifremer.fr",
+      "url": "https://www.ifremer.fr/sites/default/files/2026-08/05-ra-ifremer.pdf",
+      "kind": "report"
+    },
+    {
+      "id": "s6",
+      "label": "flotteoceanographique.fr",
+      "url": "https://www.flotteoceanographique.fr/content/download/142385/file/Plaquette%20NAUTILE%202020%20DFO.pdf",
+      "kind": "report"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "ifremer"
+    }
+  ]
+}

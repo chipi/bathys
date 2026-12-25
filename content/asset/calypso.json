@@ -1,0 +1,102 @@
+{
+  "id": "calypso",
+  "name": "Calypso",
+  "kind": "ship",
+  "type": "Research ship",
+  "status": "retired",
+  "years": "1950–1996",
+  "curio": "A “false nose” under her bow held eight portholes for watching life under water.",
+  "lede": "Jacques Cousteau's ship for more than forty years: a wooden wartime minesweeper turned into a floating base for divers, cameras and a diving saucer.",
+  "about": [
+    "Calypso was built in the United States during the Second World War as a wooden minesweeper for the Royal Navy, number J-826. Cousteau found her in Malta in 1950. The British politician and businessman Loël Guinness paid for her and, by the usual account, leased her to Cousteau for one franc a year. She was converted at Antibes.",
+    "She carried the diving saucer on her stern and served the Conshelf Two village in 1963 as the liaison ship, moored outside the reef.",
+    "In January 1996 a barge rammed her in Singapore harbour and she sank. She was raised within weeks and has not sailed since. After years in French ports she was moved to a shipyard in Turkey for rebuilding, where a fire at the yard damaged her in September 2017. Équipe Cousteau later reported the hull restored to about where it stood before the fire, with work to resume once insurers paid. Her state today is not established here."
+  ],
+  "depth": null,
+  "card": [
+    "built"
+  ],
+  "facts": [
+    {
+      "key": "built",
+      "label": "Built",
+      "value": "1942",
+      "sources": []
+    },
+    {
+      "key": "in_service",
+      "label": "In service",
+      "value": "1950–1996 · Cousteau",
+      "sources": []
+    },
+    {
+      "key": "length",
+      "label": "Length",
+      "value": "about 42 m",
+      "sources": []
+    },
+    {
+      "key": "built_as",
+      "label": "Built as",
+      "value": "British yard minesweeper J-826",
+      "sources": []
+    },
+    {
+      "key": "sank",
+      "label": "Sank",
+      "value": "8 January 1996, Singapore",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Cousteau Society: Calypso",
+      "url": "https://www.cousteau.org/know/vessels/calypso/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "Cousteau Society (French): update on Calypso after the 2017 fire",
+      "url": "https://fr.cousteau.org/cousteau--mise-a-jour-concernant-calypso_cd2_555.html",
+      "kind": "operator"
+    },
+    {
+      "id": "s3",
+      "label": "farooqhussain.us",
+      "url": "https://www.farooqhussain.us/p/rv-calypso-part-ii-waiting",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "Wikipedia (pointer)",
+      "url": "https://en.wikipedia.org/wiki/RV_Calypso",
+      "kind": "pointer"
+    },
+    {
+      "id": "s5",
+      "label": "cousteau.org",
+      "url": "https://www.cousteau.org/know/inventions/diving-saucer/",
+      "kind": "report"
+    },
+    {
+      "id": "s6",
+      "label": "nationalgeographic.com",
+      "url": "https://www.nationalgeographic.com/history/article/jacques-cousteau-underwater-living",
+      "kind": "report"
+    },
+    {
+      "id": "s7",
+      "label": "Archived: archive",
+      "url": "https://web.archive.org/web/20160318095134id_/http://www.passion-calypso.com/mission-1963-precontinent-2/",
+      "kind": "report"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "cousteau"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "sp-350",
+  "name": "Diving saucer SP-350",
+  "kind": "hov",
+  "type": "Crewed submersible",
+  "status": "retired",
+  "years": "from 1959",
+  "curio": "Two people lie on their stomachs inside, and it moves by squirting water from two jets.",
+  "lede": "Cousteau's yellow “soucoupe plongeante”, nicknamed Denise: a two-person disc that could turn on the spot, working down to 350 metres.",
+  "about": [
+    "Jacques Cousteau and the engineer Jean Mollard designed the saucer, and it first dived in 1959. It has no propeller: a pump draws water in and forces it out through two jets that the pilot can swivel.",
+    "At Conshelf Two in 1963 it had its own garage on the seabed, a yellow dome it rose into from below. Cousteau's account in National Geographic calls it the first submarine to work from a base on the ocean floor.",
+    "The Cousteau Society counts more than 1,500 dives. Sources give its size as 2.75 or 2.85 metres across. We could not establish where it is kept today."
+  ],
+  "depth": 350,
+  "depthNote": "working",
+  "gallery": [
+    "sp-350-1976",
+    "sp-350-crane"
+  ],
+  "card": [],
+  "facts": [
+    {
+      "key": "depth",
+      "label": "Depth",
+      "value": "350 m",
+      "sources": []
+    },
+    {
+      "key": "first_dived",
+      "label": "First dived",
+      "value": "1959",
+      "sources": []
+    },
+    {
+      "key": "crew",
+      "label": "Crew",
+      "value": "2, lying down",
+      "sources": []
+    },
+    {
+      "key": "width",
+      "label": "Width",
+      "value": "about 2.8 m",
+      "sources": []
+    },
+    {
+      "key": "dives",
+      "label": "Dives",
+      "value": "more than 1,500",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Cousteau Society: the diving saucer",
+      "url": "https://www.cousteau.org/know/inventions/diving-saucer/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "National Geographic: Cousteau's own account, April 1964",
+      "url": "https://www.nationalgeographic.com/history/article/jacques-cousteau-underwater-living",
+      "kind": "participant"
+    },
+    {
+      "id": "s3",
+      "label": "commons.wikimedia.org",
+      "url": "https://commons.wikimedia.org/wiki/File:Flying-saucer.jpg",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "provence7.com",
+      "url": "https://www.provence7.com/zoom/mer-mediterranee/soucoupes-plongeantes-de-cousteau/",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "Wikipedia (pointer)",
+      "url": "https://en.wikipedia.org/wiki/SP-350_Denise",
+      "kind": "pointer"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "cousteau"
+    },
+    {
+      "relation": "carried_by",
+      "to_kind": "asset",
+      "to_id": "calypso",
+      "note": "carried on her stern"
+    }
+  ]
+}

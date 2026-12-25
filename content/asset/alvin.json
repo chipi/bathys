@@ -1,0 +1,60 @@
+{
+  "id": "alvin",
+  "name": "Alvin",
+  "kind": "hov",
+  "type": "Crewed submersible",
+  "status": "active",
+  "years": "1964–",
+  "curio": "Carried the first people to a hydrothermal vent in 1977 and dived to the Titanic in 1986",
+  "lede": "The US research submersible, in service since 1964: three people in a titanium sphere, now rated to 6,500 m.",
+  "depth": 6500,
+  "depthNote": "rated",
+  "card": [],
+  "facts": [
+    {
+      "key": "crew",
+      "label": "Crew",
+      "value": "3",
+      "sources": []
+    },
+    {
+      "key": "rated",
+      "label": "Rated",
+      "value": "6,500 m",
+      "sources": []
+    },
+    {
+      "key": "in_service",
+      "label": "In service",
+      "value": "1964",
+      "sources": []
+    },
+    {
+      "key": "mission_alvin_dives",
+      "label": "Mission",
+      "value": "Alvin dives",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "WHOI",
+      "url": "https://www.whoi.edu/",
+      "kind": "operator"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "whoi"
+    },
+    {
+      "relation": "carried_by",
+      "to_kind": "asset",
+      "to_id": "atlantis",
+      "note": "its support ship"
+    }
+  ]
+}

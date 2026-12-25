@@ -1,0 +1,79 @@
+{
+  "id": "ocean-drilling",
+  "name": "Scientific ocean drilling",
+  "kind": "prog",
+  "type": "Programme (DSDP, ODP, IODP, IODP³)",
+  "status": "running",
+  "years": "1968–",
+  "curio": "More than half a century of cores from beneath the seafloor.",
+  "lede": "Successive international programmes have drilled the ocean floor to read the history of the Earth in its sediments and rock.",
+  "pic": "joides-resolution",
+  "facts": [
+    {
+      "key": "since",
+      "label": "Since",
+      "value": "1968",
+      "sources": []
+    },
+    {
+      "key": "platforms",
+      "label": "Platforms",
+      "value": "Chikyu and mission-specific platforms",
+      "sources": []
+    },
+    {
+      "key": "before",
+      "label": "Before",
+      "value": "Glomar Challenger, JOIDES Resolution",
+      "sources": []
+    }
+  ],
+  "card": [
+    "since",
+    "platforms",
+    "before"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "IODP³: about the programme",
+      "url": "https://iodp3.org/about/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "IODP (2013–2024)",
+      "url": "https://www.iodp.org/",
+      "kind": "operator"
+    },
+    {
+      "id": "s3",
+      "label": "Deep Sea Drilling Project",
+      "url": "https://deepseadrilling.org/about.htm",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "JOIDES Resolution",
+      "url": "https://joidesresolution.org/",
+      "kind": "operator"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "run_by",
+      "to_kind": "organization",
+      "to_id": "intl"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "joides-resolution"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "chikyu"
+    }
+  ]
+}

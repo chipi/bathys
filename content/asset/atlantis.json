@@ -1,0 +1,74 @@
+{
+  "id": "atlantis",
+  "name": "RV Atlantis",
+  "kind": "ship",
+  "type": "Research ship",
+  "status": "active",
+  "years": "1997–",
+  "curio": "The mother ship of Alvin",
+  "lede": "A research ship run by WHOI, which carries and launches the crewed submersible Alvin.",
+  "depth": 6500,
+  "depthNote": "with Alvin",
+  "card": [
+    "built"
+  ],
+  "facts": [
+    {
+      "key": "length",
+      "label": "Length",
+      "value": "83.5 m",
+      "sources": []
+    },
+    {
+      "key": "built",
+      "label": "Built",
+      "value": "1997",
+      "sources": []
+    },
+    {
+      "key": "mission_alvin_dives",
+      "label": "Mission",
+      "value": "Alvin dives",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "WHOI",
+      "url": "https://www.whoi.edu/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "ndsf.whoi.edu",
+      "url": "https://ndsf.whoi.edu/alvin/",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "oceanexplorer.noaa.gov",
+      "url": "https://oceanexplorer.noaa.gov/technology/vessel-atlantis/",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "whoi.edu",
+      "url": "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "whoi.edu",
+      "url": "https://www.whoi.edu/wp-content/uploads/2026/09/RVAtlantis-fact-sheet.pdf",
+      "kind": "report"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "whoi"
+    }
+  ]
+}

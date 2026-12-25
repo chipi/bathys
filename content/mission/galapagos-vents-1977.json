@@ -1,0 +1,151 @@
+{
+  "id": "galapagos-vents-1977",
+  "name": "The first hydrothermal vents",
+  "kind": "exp",
+  "type": "Expedition",
+  "status": "historic",
+  "years": "Feb–Mar 1977",
+  "curio": "Geologists looking for warm water found a garden of animals, and had no biologist aboard.",
+  "lede": "On the Galápagos Rift, 2,500 metres down, a camera sled and then the submersible Alvin found warm springs crowded with clams, mussels and tube worms, living without sunlight.",
+  "pic": "lulu",
+  "facts": [
+    {
+      "key": "when",
+      "label": "When",
+      "value": "Feb–Mar 1977",
+      "sources": []
+    },
+    {
+      "key": "depth",
+      "label": "Depth",
+      "value": "about 2,500 m",
+      "sources": []
+    },
+    {
+      "key": "alvin_dives",
+      "label": "Alvin dives",
+      "value": "24",
+      "sources": []
+    },
+    {
+      "key": "photos_by_angus",
+      "label": "Photos by ANGUS",
+      "value": "about 70,000",
+      "sources": []
+    }
+  ],
+  "card": [
+    "when",
+    "depth",
+    "alvin_dives"
+  ],
+  "story": {
+    "art": {
+      "path": "img/graphics/story-vents.jpg",
+      "alt": "A blueprint-style drawing of the submersible Alvin hovering over lava covered with clams and tube worms, warm water shimmering above",
+      "credit": "Bathys illustration · not to scale"
+    },
+    "beats": [
+      {
+        "when": "8 Feb 1977",
+        "title": "Out of Panama",
+        "text": "RV Knorr sails for a spot about 400 kilometres (250 miles) east-north-east of the Galápagos, where an earlier cruise had found warm water. The party are geologists and chemists hunting hot springs. As WHOI tells it, “No one imagined any need for a biologist on board.”"
+      },
+      {
+        "when": "15 Feb, near midnight",
+        "title": "Three warm minutes",
+        "text": "The camera sled ANGUS is towed about 4.5 metres above the floor at 2,500 metres, taking a photograph every ten seconds. Its sensor records a spike of warm water that lasts three minutes."
+      },
+      {
+        "when": "16 Feb",
+        "title": "Thirteen frames",
+        "text": "Of some 3,000 pictures, thirteen, the length of the spike, show something other than bare rock. Robert Ballard wrote that in them “the lava flow was covered with hundreds of white clams and brown mussel shells”."
+      },
+      {
+        "when": "17 Feb",
+        "title": "Dive 713",
+        "text": "Lulu has arrived with Alvin. Jack Donnelly pilots Jack Corliss and Tjeerd van Andel down to shimmering water at 8 °C, in a sea at 2 °C, and clams up to 30 centimetres long. From the bottom Corliss asks by telephone: “Isn't the deep ocean supposed to be like a desert?”"
+      },
+      {
+        "when": "Feb–Mar",
+        "title": "Twenty-four dives",
+        "text": "They name the springs Clambake, Dandelions, Oyster Bed and Garden of Eden, and find tube worms with no gut. The water samples smell of rotten eggs. What animals they can save are pickled in a student's formaldehyde and then in “some strong Russian vodka bought in Panama”. There is not enough for all."
+      },
+      {
+        "when": "16 Mar 1979",
+        "title": "In Science",
+        "text": "The team proposes that the animals live on bacteria that draw energy from the chemistry of the vent water “rather than photosynthesis”. They say their data do not yet prove it. The evidence comes from the biologists who go to the vents in 1979 and from the study of the animals afterwards."
+      },
+      {
+        "when": "21 Apr 1979",
+        "title": "Black smokers",
+        "text": "On the East Pacific Rise, Alvin finds the first black smoker. The tip of the temperature probe melts. Later readings give 350 °C."
+      }
+    ],
+    "note": "The first temperature at the vent is given as 8 °C in WHOI's account and about 12 °C at Clambake in the paper; these are different measurements. Earlier cruises in 1972 and 1976 had found the warm water and empty shells. Drafted with AI from the sources in the Sources tab."
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "label": "WHOI: the 1977 discovery",
+      "url": "https://www.whoi.edu/feature/history-hydrothermal-vents/discovery/1977.html",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "Corliss et al. 1979, Science",
+      "url": "https://www.whoi.edu/feature/history-hydrothermal-vents/pdf/Corliss.pdf",
+      "kind": "paper"
+    },
+    {
+      "id": "s3",
+      "label": "WHOI: 1979, black smokers",
+      "url": "https://www.whoi.edu/feature/history-hydrothermal-vents/discovery/1979-2.html",
+      "kind": "operator"
+    },
+    {
+      "id": "s4",
+      "label": "Earth magazine: 17 February 1977",
+      "url": "https://www.earthmagazine.org/article/benchmarks-february-17-1977-hydrothermal-vents-are-discovered",
+      "kind": "report"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "run_by",
+      "to_kind": "organization",
+      "to_id": "whoi",
+      "note": "Scientists of WHOI, Oregon State, MIT, Stanford, the USGS and Scripps"
+    },
+    {
+      "relation": "run_by",
+      "to_kind": "organization",
+      "to_id": "osu"
+    },
+    {
+      "relation": "run_by",
+      "to_kind": "organization",
+      "to_id": "scripps"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "knorr"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "lulu"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "alvin"
+    },
+    {
+      "relation": "used",
+      "to_kind": "asset",
+      "to_id": "angus"
+    }
+  ]
+}

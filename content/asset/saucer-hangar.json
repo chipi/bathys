@@ -1,0 +1,83 @@
+{
+  "id": "saucer-hangar",
+  "name": "Saucer hangar",
+  "kind": "habitat",
+  "type": "Underwater garage",
+  "status": "historic",
+  "years": "1963",
+  "curio": "It is still on the reef, grown over with coral, more than fifty years after Cousteau left it there.",
+  "lede": "A yellow onion-shaped dome on legs, open underneath, where the diving saucer parked in a bubble of trapped air between dives.",
+  "about": [
+    "The hangar stood near Starfish House at Sha'ab Rumi. The saucer rose into it from below, and the crew could climb out and service it in dry air without going to the surface.",
+    "Its legs collapsed while it was being lowered, and repairs took four days.",
+    "Unlike the two houses it was left behind. With the tool shed and the shark cages it is now a dive site. The photograph was taken in 2017."
+  ],
+  "depth": 10,
+  "depthNote": "about",
+  "card": [],
+  "facts": [
+    {
+      "key": "depth",
+      "label": "Depth",
+      "value": "about 10 m",
+      "sources": []
+    },
+    {
+      "key": "in_service",
+      "label": "In service",
+      "value": "1963 · Cousteau",
+      "sources": []
+    },
+    {
+      "key": "held",
+      "label": "Held",
+      "value": "the diving saucer",
+      "sources": []
+    },
+    {
+      "key": "today",
+      "label": "Today",
+      "value": "on the reef, a dive site",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "National Geographic: Cousteau's own account, April 1964",
+      "url": "https://www.nationalgeographic.com/history/article/jacques-cousteau-underwater-living",
+      "kind": "participant"
+    },
+    {
+      "id": "s2",
+      "label": "Wikipedia: Continental Shelf Station Two (what remains)",
+      "url": "https://en.wikipedia.org/wiki/Continental_Shelf_Station_Two",
+      "kind": "pointer"
+    },
+    {
+      "id": "s3",
+      "label": "commons.wikimedia.org",
+      "url": "https://commons.wikimedia.org/wiki/File:Precontinent_II_-_Frontansicht.jpg",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "cassiopeiasafari.com",
+      "url": "https://cassiopeiasafari.com/precontinent-ii/",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "Archived: archive",
+      "url": "https://web.archive.org/web/20160318095134id_/http://www.passion-calypso.com/mission-1963-precontinent-2/",
+      "kind": "report"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "cousteau"
+    }
+  ]
+}

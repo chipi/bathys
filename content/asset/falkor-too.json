@@ -1,0 +1,86 @@
+{
+  "id": "falkor-too",
+  "name": "Falkor (too)",
+  "kind": "ship",
+  "type": "Research vessel",
+  "status": "active",
+  "years": "2023–",
+  "curio": "Over 200 m² of labs on a former offshore supply ship",
+  "lede": "Schmidt Ocean Institute's floating research centre, rebuilt from the offshore vessel Polar Queen. Its ROV SuBastian works to 4,500 m; an 11,000 m lander reaches the trenches.",
+  "depth": 4500,
+  "depthNote": "ROV SuBastian",
+  "card": [
+    "built"
+  ],
+  "facts": [
+    {
+      "key": "length",
+      "label": "Length",
+      "value": "110.6 m",
+      "sources": []
+    },
+    {
+      "key": "beam",
+      "label": "Beam",
+      "value": "20.0 m",
+      "sources": []
+    },
+    {
+      "key": "tonnage",
+      "label": "Tonnage",
+      "value": "7,257 GT",
+      "sources": []
+    },
+    {
+      "key": "berths",
+      "label": "Berths",
+      "value": "70",
+      "sources": []
+    },
+    {
+      "key": "built",
+      "label": "Built",
+      "value": "2011",
+      "sources": []
+    },
+    {
+      "key": "imo",
+      "label": "IMO",
+      "value": "9523378",
+      "sources": []
+    },
+    {
+      "key": "mission_fkt250220_south_sandwich_islands",
+      "label": "Mission",
+      "value": "FKt250220 South Sandwich Islands",
+      "sources": []
+    },
+    {
+      "key": "mission_fkt230602_octopus_odyssey",
+      "label": "Mission",
+      "value": "FKt230602 Octopus Odyssey",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Schmidt Ocean Institute: Falkor (too) specifications",
+      "url": "https://schmidtocean.org/falkortoo_specifications/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "Cruises",
+      "url": "https://schmidtocean.org/cruises/",
+      "kind": "operator"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "soi"
+    }
+  ]
+}

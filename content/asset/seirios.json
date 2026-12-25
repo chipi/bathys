@@ -1,0 +1,48 @@
+{
+  "id": "seirios",
+  "name": "Seirios",
+  "kind": "rov",
+  "type": "Camera sled",
+  "status": "active",
+  "years": "2011–",
+  "curio": "Named for Sirius, the brightest star in the night sky.",
+  "lede": "A camera sled that hangs above Deep Discoverer on the cable, lighting the scene and filming the robot at work.",
+  "depth": 6000,
+  "depthNote": "rated",
+  "card": [],
+  "facts": [
+    {
+      "key": "size",
+      "label": "Size",
+      "value": "3.3 × 1.1 × 1.2 m",
+      "sources": []
+    },
+    {
+      "key": "weight",
+      "label": "Weight",
+      "value": "1,830 kg",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "NOAA Ocean Exploration: Seirios",
+      "url": "https://oceanexplorer.noaa.gov/technology/subs-seirios/",
+      "kind": "operator"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "noaa"
+    },
+    {
+      "relation": "carried_by",
+      "to_kind": "asset",
+      "to_id": "okeanos-explorer",
+      "note": "its ship"
+    }
+  ]
+}

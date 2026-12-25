@@ -1,0 +1,53 @@
+{
+  "id": "joides-resolution",
+  "name": "JOIDES Resolution",
+  "kind": "ship",
+  "type": "Drill ship",
+  "status": "retired",
+  "years": "1985–2024",
+  "curio": "Retired in 2024 after almost four decades of drilling the seafloor",
+  "lede": "For almost four decades the drill ship recovered cores of the seafloor and the rock beneath it, the record of the ocean's past climate.",
+  "depth": null,
+  "card": [],
+  "facts": [
+    {
+      "key": "length",
+      "label": "Length",
+      "value": "143 m",
+      "sources": []
+    },
+    {
+      "key": "years",
+      "label": "Years",
+      "value": "1985–2024",
+      "sources": []
+    },
+    {
+      "key": "imo",
+      "label": "IMO",
+      "value": "7423081",
+      "sources": []
+    },
+    {
+      "key": "programmes",
+      "label": "Programmes",
+      "value": "ODP, IODP",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "IODP",
+      "url": "https://www.iodp.org/",
+      "kind": "operator"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "tamu"
+    }
+  ]
+}

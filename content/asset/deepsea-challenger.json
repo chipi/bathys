@@ -1,0 +1,42 @@
+{
+  "id": "deepsea-challenger",
+  "name": "DEEPSEA CHALLENGER",
+  "kind": "hov",
+  "type": "Crewed submersible",
+  "status": "retired",
+  "years": "2012",
+  "curio": "A solo dive to the Challenger Deep, 52 years after Trieste",
+  "lede": "A vertical one-person submersible. On 26 March 2012 James Cameron took it alone to the bottom of the Challenger Deep; It was given to WHOI in 2013 and has been shown at the Australian National Maritime Museum in Sydney since December 2024.",
+  "depth": 10908,
+  "depthNote": "Challenger Deep, 2012",
+  "dived": true,
+  "card": [],
+  "facts": [
+    {
+      "key": "crew",
+      "label": "Crew",
+      "value": "1",
+      "sources": []
+    },
+    {
+      "key": "deepest",
+      "label": "Deepest",
+      "value": "10,908 m",
+      "sources": []
+    },
+    {
+      "key": "dive",
+      "label": "Dive",
+      "value": "26 Mar 2012",
+      "sources": []
+    }
+  ],
+  "sources": [],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "cameron"
+    }
+  ]
+}

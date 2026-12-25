@@ -1,0 +1,92 @@
+{
+  "id": "oceanxplorer",
+  "name": "OceanXplorer",
+  "kind": "ship",
+  "type": "Exploration and media ship",
+  "status": "active",
+  "years": "2020–",
+  "curio": "Two crewed submarines, a deep ROV and a helicopter on one deck",
+  "lede": "A former oil-survey vessel rebuilt in Rotterdam as a laboratory and film studio at sea. Its Triton submersibles Neptune and Nadir dive to 1,000 m.",
+  "depth": 6000,
+  "depthNote": "its ROV",
+  "card": [
+    "built"
+  ],
+  "facts": [
+    {
+      "key": "length",
+      "label": "Length",
+      "value": "87 m",
+      "sources": []
+    },
+    {
+      "key": "beam",
+      "label": "Beam",
+      "value": "18 m",
+      "sources": []
+    },
+    {
+      "key": "aboard",
+      "label": "Aboard",
+      "value": "72 people",
+      "sources": []
+    },
+    {
+      "key": "built",
+      "label": "Built",
+      "value": "2010",
+      "sources": []
+    },
+    {
+      "key": "subs",
+      "label": "Subs",
+      "value": "2 × 1,000 m",
+      "sources": []
+    },
+    {
+      "key": "imo",
+      "label": "IMO",
+      "value": "9533373",
+      "sources": []
+    },
+    {
+      "key": "mission_red_sea_2022",
+      "label": "Mission",
+      "value": "Red Sea 2022",
+      "sources": []
+    },
+    {
+      "key": "mission_azores_2023",
+      "label": "Mission",
+      "value": "Azores 2023",
+      "sources": []
+    },
+    {
+      "key": "mission_around_africa_2025",
+      "label": "Mission",
+      "value": "Around Africa 2025",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "OceanX: OceanXplorer",
+      "url": "https://oceanx.org/oceanxplorer",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "Missions",
+      "url": "https://oceanx.org/missions",
+      "kind": "operator"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "operated_by",
+      "to_kind": "organization",
+      "to_id": "oceanx"
+    }
+  ]
+}
