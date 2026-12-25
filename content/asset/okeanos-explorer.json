@@ -33,49 +33,69 @@
       "key": "length",
       "label": "Length",
       "value": "68 m",
-      "sources": []
+      "sources": [
+        "s2",
+        "s1"
+      ]
     },
     {
       "key": "speed",
       "label": "Speed",
       "value": "10 kn",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "range",
       "label": "Range",
       "value": "9,600 nmi",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "built",
       "label": "Built",
       "value": "1988",
-      "sources": []
+      "sources": [
+        "s8",
+        "s4",
+        "s1"
+      ]
     },
     {
       "key": "home_port",
       "label": "Home port",
       "value": "Newport, RI",
-      "sources": []
+      "sources": [
+        "s2",
+        "s1"
+      ]
     },
     {
       "key": "imo",
       "label": "IMO",
       "value": "8835114",
-      "sources": []
+      "sources": [
+        "s8"
+      ]
     },
     {
       "key": "mission_ex2101",
       "label": "Mission",
       "value": "EX2101",
-      "sources": []
+      "sources": [
+        "s6"
+      ]
     },
     {
       "key": "mission_ex1902",
       "label": "Mission",
       "value": "EX1902",
-      "sources": []
+      "sources": [
+        "s7"
+      ]
     }
   ],
   "sources": [
@@ -87,8 +107,8 @@
     },
     {
       "id": "s2",
-      "label": "NOAA fleet page",
-      "url": "https://www.omao.noaa.gov/mo/ships/okeanos-explorer",
+      "label": "NOAA Office of Marine and Aviation Operations: Okeanos Explorer",
+      "url": "https://www.omao.noaa.gov/marine-operations/ships/okeanos-explorer",
       "kind": "agency"
     },
     {
@@ -96,6 +116,36 @@
       "label": "Live dives",
       "url": "https://oceanexplorer.noaa.gov/livestreams/",
       "kind": "operator"
+    },
+    {
+      "id": "s4",
+      "label": "Maritime Reporter, December 1988: Christens surveillance ship",
+      "url": "https://magazines.marinelink.com/Magazines/MaritimeReporter/198812/content/christens-surveillance-85million-201037",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "VesselFinder: OKEANOS EXPLORER, Research Vessel, IMO 8835114",
+      "url": "https://www.vesselfinder.com/vessels/details/8835114",
+      "kind": "report"
+    },
+    {
+      "id": "s6",
+      "label": "NOAA Ocean Exploration: 2021 EM 304 Sea Acceptance Testing and Mapping Shakedown (EX2101)",
+      "url": "https://oceanexplorer.noaa.gov/expedition/ex2101/",
+      "kind": "operator"
+    },
+    {
+      "id": "s7",
+      "label": "NOAA Ocean Exploration: Shakedown and Sea Trials 2019 (EX1902)",
+      "url": "https://oceanexplorer.noaa.gov/expedition/ex1902/",
+      "kind": "operator"
+    },
+    {
+      "id": "s8",
+      "label": "NERC Vocabulary Server (ICES platform codes): Okeanos Explorer",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/334A/",
+      "kind": "agency"
     }
   ],
   "relations": [
@@ -104,5 +154,13 @@
       "to_kind": "organization",
       "to_id": "noaa"
     }
-  ]
+  ],
+  "start_year": {
+    "year": 2008,
+    "sources": [
+      "s1",
+      "s2"
+    ]
+  },
+  "end_year": null
 }

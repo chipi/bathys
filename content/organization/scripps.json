@@ -15,13 +15,17 @@
       "key": "founded",
       "label": "Founded",
       "value": "1903",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "based_in",
       "label": "Based in",
       "value": "La Jolla, California",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     }
   ],
   "card": [
@@ -49,8 +53,8 @@
     },
     {
       "id": "s4",
-      "label": "library.ucsd.edu",
-      "url": "https://library.ucsd.edu/scilib/hist/day_scripps_benefactions.pdf",
+      "label": "UC San Diego Library: Scripps Benefactions, by Deborah Day (archived)",
+      "url": "https://web.archive.org/web/20260127134841/https://library.ucsd.edu/scilib/hist/day_scripps_benefactions.pdf",
       "kind": "report"
     },
     {

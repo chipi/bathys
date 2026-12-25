@@ -18,13 +18,17 @@
       "key": "launched",
       "label": "Launched",
       "value": "2016",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "founders",
       "label": "Founders",
       "value": "Ray and Mark Dalio",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     }
   ],
   "card": [

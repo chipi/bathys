@@ -16,13 +16,18 @@
       "key": "built",
       "label": "Built",
       "value": "1975",
-      "sources": []
+      "sources": [
+        "s5",
+        "s7"
+      ]
     },
     {
       "key": "length",
       "label": "Length",
       "value": "56.3 m",
-      "sources": []
+      "sources": [
+        "s5"
+      ]
     }
   ],
   "sources": [
@@ -52,15 +57,21 @@
     },
     {
       "id": "s5",
-      "label": "Archived: miolaseyne.ifremer.fr",
+      "label": "Ifremer: Le Suroît, navire polyvalent de recherches océanographiques (specification sheet, archived)",
       "url": "https://web.archive.org/web/20240511035711/https://miolaseyne.ifremer.fr/sciences/EGYPT/Caracteristiques_Suroit-vf.pdf",
       "kind": "report"
     },
     {
       "id": "s6",
-      "label": "image.ifremer.fr",
+      "label": "Ifremer image library: Campagne Marmesonet, Navire Le Suroît en mer de Marmara",
       "url": "https://image.ifremer.fr/data/00552/66355/",
       "kind": "report"
+    },
+    {
+      "id": "s7",
+      "label": "NERC Vocabulary Server (ICES platform codes): Le Suroit",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/35LU/",
+      "kind": "agency"
     }
   ],
   "relations": [
@@ -69,5 +80,17 @@
       "to_kind": "organization",
       "to_id": "ifremer"
     }
-  ]
+  ],
+  "start_year": {
+    "year": 1975,
+    "sources": [
+      "s7"
+    ]
+  },
+  "end_year": {
+    "year": 2016,
+    "sources": [
+      "s6"
+    ]
+  }
 }

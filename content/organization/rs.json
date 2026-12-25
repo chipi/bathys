@@ -14,7 +14,9 @@
       "key": "based_in",
       "label": "Based in",
       "value": "London",
-      "sources": []
+      "sources": [
+        "s6"
+      ]
     }
   ],
   "card": [
@@ -50,6 +52,12 @@
       "label": "Wikipedia (pointer)",
       "url": "https://en.wikipedia.org/wiki/Royal_Society",
       "kind": "pointer"
+    },
+    {
+      "id": "s6",
+      "label": "The Royal Society: Plan your visit to the Royal Society",
+      "url": "https://royalsociety.org/about-us/contact-us/carlton-house-terrace-london/",
+      "kind": "operator"
     }
   ],
   "relations": []

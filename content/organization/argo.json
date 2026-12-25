@@ -20,19 +20,25 @@
       "key": "since",
       "label": "Since",
       "value": "2000",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "countries",
       "label": "Countries",
       "value": "30",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "floats",
       "label": "Floats",
       "value": "close to 4,000",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     }
   ],
   "card": [

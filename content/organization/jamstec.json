@@ -14,7 +14,9 @@
       "key": "based_in",
       "label": "Based in",
       "value": "Japan",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     }
   ],
   "card": [

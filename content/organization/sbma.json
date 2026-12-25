@@ -15,7 +15,9 @@
       "key": "based_in",
       "label": "Based in",
       "value": "Rarotonga",
-      "sources": []
+      "sources": [
+        "s5"
+      ]
     }
   ],
   "card": [
@@ -45,6 +47,12 @@
       "label": "oceanexplorer.noaa.gov",
       "url": "https://oceanexplorer.noaa.gov/expedition/ex2605/",
       "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "Cook Islands Seabed Minerals Authority: Contact",
+      "url": "https://www.sbma.gov.ck/contact",
+      "kind": "operator"
     }
   ],
   "relations": []

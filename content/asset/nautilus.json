@@ -17,55 +17,76 @@
       "key": "length",
       "label": "Length",
       "value": "68 m",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "built",
       "label": "Built",
       "value": "1967",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "crew",
       "label": "Crew",
       "value": "17 + 35 science",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "home_port",
       "label": "Home port",
       "value": "Los Angeles",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "imo",
       "label": "IMO",
       "value": "6711883",
-      "sources": []
+      "sources": [
+        "s9"
+      ]
     },
     {
       "key": "multibeam",
       "label": "Multibeam",
       "value": "EM304 MKII",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     },
     {
       "key": "mission_na173_iron_bottom_sound",
       "label": "Mission",
       "value": "NA173 Iron Bottom Sound",
-      "sources": []
+      "sources": [
+        "s5",
+        "s2"
+      ]
     },
     {
       "key": "mission_na171_mariana_arc",
       "label": "Mission",
       "value": "NA171 Mariana Arc",
-      "sources": []
+      "sources": [
+        "s6",
+        "s2"
+      ]
     },
     {
       "key": "mission_na153_johnston_atoll",
       "label": "Mission",
       "value": "NA153 Johnston Atoll",
-      "sources": []
+      "sources": [
+        "s7",
+        "s2"
+      ]
     }
   ],
   "sources": [
@@ -77,9 +98,51 @@
     },
     {
       "id": "s2",
-      "label": "Expedition index",
+      "label": "Nautilus Live (Ocean Exploration Trust): Expeditions",
       "url": "https://nautiluslive.org/expedition-index",
       "kind": "operator"
+    },
+    {
+      "id": "s3",
+      "label": "VesselFinder: NAUTILUS, Research Vessel, IMO 6711883",
+      "url": "https://www.vesselfinder.com/vessels/details/6711883",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "Ocean Exploration Trust: NA178 expedition summary",
+      "url": "https://nautiluslive.org/sites/default/files/documents/2026-07/NA178%20Expedition%20Summary%20%281%29.pdf",
+      "kind": "operator"
+    },
+    {
+      "id": "s5",
+      "label": "Nautilus Live: NA173, Iron Bottom Sound",
+      "url": "https://nautiluslive.org/cruise/na173",
+      "kind": "operator"
+    },
+    {
+      "id": "s6",
+      "label": "Nautilus Live: NA171, Mariana Arc",
+      "url": "https://nautiluslive.org/cruise/na171",
+      "kind": "operator"
+    },
+    {
+      "id": "s7",
+      "label": "Nautilus Live: NA153, Johnston Atoll",
+      "url": "https://nautiluslive.org/cruise/na153",
+      "kind": "operator"
+    },
+    {
+      "id": "s8",
+      "label": "Oceanography 26(1) supplement: New Frontiers in Ocean Exploration, the E/V Nautilus 2012 field season",
+      "url": "https://tos.org/oceanography/assets/images/content/26-1_nautilus.pdf",
+      "kind": "report"
+    },
+    {
+      "id": "s9",
+      "label": "NERC Vocabulary Server (ICES platform codes): Nautilus",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/SV16/",
+      "kind": "agency"
     }
   ],
   "relations": [
@@ -88,5 +151,13 @@
       "to_kind": "organization",
       "to_id": "oet"
     }
-  ]
+  ],
+  "start_year": {
+    "year": 2009,
+    "sources": [
+      "s8",
+      "s9"
+    ]
+  },
+  "end_year": null
 }

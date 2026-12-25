@@ -15,13 +15,17 @@
       "key": "led_by",
       "label": "Led by",
       "value": "Jacques-Yves Cousteau, 1910–1997",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "ship",
       "label": "Ship",
       "value": "Calypso, 1950–1996",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     }
   ],
   "card": [
@@ -49,7 +53,7 @@
     },
     {
       "id": "s4",
-      "label": "cousteau.org",
+      "label": "The Cousteau Society: Calypso",
       "url": "https://www.cousteau.org/know/vessels/calypso/",
       "kind": "report"
     },

@@ -14,7 +14,9 @@
       "key": "based_in",
       "label": "Based in",
       "value": "United States",
-      "sources": []
+      "sources": [
+        "s5"
+      ]
     }
   ],
   "card": [
@@ -47,7 +49,7 @@
     },
     {
       "id": "s5",
-      "label": "usa.gov",
+      "label": "USAGov: National Oceanic and Atmospheric Administration (NOAA)",
       "url": "https://www.usa.gov/agencies/national-oceanic-and-atmospheric-administration",
       "kind": "report"
     }

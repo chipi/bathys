@@ -16,22 +16,47 @@
       "key": "crew",
       "label": "Crew",
       "value": "2",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "deepest",
       "label": "Deepest",
       "value": "10,911 m (corrected)",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "navy_from",
       "label": "Navy from",
       "value": "1958",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Naval History and Heritage Command: H-041-6, Trieste and the First Dive to the Deepest Part of the Ocean, January 1960",
+      "url": "https://web.archive.org/web/20230206005014/https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-041/h-041-6.html",
+      "kind": "agency"
+    },
+    {
+      "id": "s2",
+      "label": "Naval History and Heritage Command, DANFS: Trieste I (Bathyscaphe)",
+      "url": "https://web.archive.org/web/20251208125841/https://www.history.navy.mil/research/histories/ship-histories/danfs/t/trieste.html",
+      "kind": "agency"
+    },
+    {
+      "id": "s3",
+      "label": "Naval History and Heritage Command: Bathyscaphe Trieste (art exhibit)",
+      "url": "https://web.archive.org/web/20251209012221/https://www.history.navy.mil/our-collections/art/exhibits/exploration-and-technology/bathyscaphe-trieste.html",
+      "kind": "museum"
+    }
+  ],
   "relations": [
     {
       "relation": "operated_by",
@@ -44,5 +69,17 @@
       "to_id": "challenger",
       "note": "1960"
     }
-  ]
+  ],
+  "start_year": {
+    "year": 1953,
+    "sources": [
+      "s2"
+    ]
+  },
+  "end_year": {
+    "year": 1966,
+    "sources": [
+      "s3"
+    ]
+  }
 }

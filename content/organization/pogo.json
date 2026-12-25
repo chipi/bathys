@@ -13,13 +13,17 @@
       "key": "members",
       "label": "Members",
       "value": "58",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "countries",
       "label": "Countries",
       "value": "34",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     }
   ],
   "card": [
@@ -29,7 +33,7 @@
   "sources": [
     {
       "id": "s1",
-      "label": "pogo-ocean.org",
+      "label": "POGO: Members",
       "url": "https://pogo-ocean.org/who-is-pogo/members/",
       "kind": "report"
     }

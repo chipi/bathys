@@ -13,7 +13,9 @@
       "key": "based_in",
       "label": "Based in",
       "value": "Paris",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     }
   ],
   "card": [
@@ -37,6 +39,12 @@
       "label": "unesco.org.uk",
       "url": "https://unesco.org.uk/site/assets/files/3028/the_united_nations_decade_of_ocean_science_for_sustainable_development_2021-2030_implementation_plan-_summary.pdf",
       "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "IOC-UNESCO: Secretariat",
+      "url": "https://www.ioc.unesco.org/en/secretariat",
+      "kind": "operator"
     }
   ],
   "relations": []

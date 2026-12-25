@@ -20,31 +20,42 @@
       "key": "depth",
       "label": "Depth",
       "value": "10 m",
-      "sources": []
+      "sources": [
+        "s5"
+      ]
     },
     {
       "key": "in_service",
       "label": "In service",
       "value": "1963 · Cousteau",
-      "sources": []
+      "sources": [
+        "s5"
+      ]
     },
     {
       "key": "crew",
       "label": "Crew",
       "value": "5",
-      "sources": []
+      "sources": [
+        "s5",
+        "s1"
+      ]
     },
     {
       "key": "built_in",
       "label": "Built in",
       "value": "Nice",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "today",
       "label": "Today",
       "value": "removed",
-      "sources": []
+      "sources": [
+        "s7"
+      ]
     }
   ],
   "sources": [
@@ -68,20 +79,26 @@
     },
     {
       "id": "s4",
-      "label": "commons.wikimedia.org",
-      "url": "https://commons.wikimedia.org/wiki/File:Conshelf_II_-_Starfish_(Wiki",
+      "label": "Wikimedia Commons: File:Conshelf II - Starfish (Wiki).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Conshelf_II_-_Starfish_(Wiki).jpg",
       "kind": "report"
     },
     {
       "id": "s5",
-      "label": "cousteau.org",
+      "label": "Cousteau Society: Conshelf",
       "url": "https://www.cousteau.org/know/inventions/conshelf/",
       "kind": "report"
     },
     {
       "id": "s6",
-      "label": "cassiopeiasafari.com",
+      "label": "Cassiopeia Safari: Precontinent II",
       "url": "https://cassiopeiasafari.com/precontinent-ii/",
+      "kind": "report"
+    },
+    {
+      "id": "s7",
+      "label": "Bradt Guides: Conshelf II (archived)",
+      "url": "https://web.archive.org/web/20230811051424/https://www.bradtguides.com/destinations/africa/sudan/conshelf-ii/",
       "kind": "report"
     }
   ],
@@ -91,5 +108,18 @@
       "to_kind": "organization",
       "to_id": "cousteau"
     }
-  ]
+  ],
+  "start_year": {
+    "year": 1963,
+    "sources": [
+      "s5"
+    ]
+  },
+  "end_year": {
+    "year": 1963,
+    "sources": [
+      "s5",
+      "s7"
+    ]
+  }
 }

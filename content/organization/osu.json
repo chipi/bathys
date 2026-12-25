@@ -15,13 +15,17 @@
       "key": "oceanography_since",
       "label": "Oceanography since",
       "value": "1959",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "based_in",
       "label": "Based in",
       "value": "Corvallis, Oregon",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     }
   ],
   "card": [
@@ -37,7 +41,7 @@
     },
     {
       "id": "s2",
-      "label": "ceoas.oregonstate.edu",
+      "label": "Oregon State University, College of Earth, Ocean, and Atmospheric Sciences: About",
       "url": "https://ceoas.oregonstate.edu/about",
       "kind": "report"
     }

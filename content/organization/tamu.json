@@ -15,7 +15,9 @@
       "key": "based_in",
       "label": "Based in",
       "value": "United States",
-      "sources": []
+      "sources": [
+        "s6"
+      ]
     }
   ],
   "card": [
@@ -51,6 +53,18 @@
       "label": "iodp.tamu.edu",
       "url": "https://iodp.tamu.edu/",
       "kind": "report"
+    },
+    {
+      "id": "s6",
+      "label": "IODP JOIDES Resolution Science Operator, Texas A&M University: FY24 Annual Report",
+      "url": "https://www.iodp.tamu.edu/publications/AR/FY24AR.pdf",
+      "kind": "operator"
+    },
+    {
+      "id": "s7",
+      "label": "US National Science Foundation: announcement of the non-renewal of JOIDES Resolution operations",
+      "url": "https://www.nsf.gov/geo/updates/announcement-non-renewal-joides-resolution-operations",
+      "kind": "agency"
     }
   ],
   "relations": []

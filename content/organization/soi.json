@@ -15,7 +15,9 @@
       "key": "based_in",
       "label": "Based in",
       "value": "United States",
-      "sources": []
+      "sources": [
+        "s5"
+      ]
     }
   ],
   "card": [
@@ -48,7 +50,7 @@
     },
     {
       "id": "s5",
-      "label": "schmidtocean.org",
+      "label": "Schmidt Ocean Institute: Contact Us",
       "url": "https://schmidtocean.org/contact/",
       "kind": "report"
     }

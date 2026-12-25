@@ -14,13 +14,17 @@
       "key": "founded",
       "label": "Founded",
       "value": "2021",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "based_in",
       "label": "Based in",
       "value": "Tidenham, near Chepstow, United Kingdom",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     }
   ],
   "card": [
@@ -68,6 +72,12 @@
       "id": "s7",
       "label": "find-and-update.company-information.service.gov.uk",
       "url": "https://find-and-update.company-information.service.gov.uk/company/15105319",
+      "kind": "report"
+    },
+    {
+      "id": "s8",
+      "label": "Divernet: Deep inland dive-site NDAC closes",
+      "url": "https://divernet.com/scuba-news/deep-inland-dive-site-ndac-closes/",
       "kind": "report"
     }
   ],

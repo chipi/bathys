@@ -24,31 +24,41 @@
       "key": "depth",
       "label": "Depth",
       "value": "350 m",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "first_dived",
       "label": "First dived",
       "value": "1959",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "crew",
       "label": "Crew",
       "value": "2, lying down",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "width",
       "label": "Width",
       "value": "about 2.8 m",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "dives",
       "label": "Dives",
       "value": "more than 1,500",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     }
   ],
   "sources": [
@@ -95,5 +105,11 @@
       "to_id": "calypso",
       "note": "carried on her stern"
     }
-  ]
+  ],
+  "start_year": {
+    "year": 1959,
+    "sources": [
+      "s1"
+    ]
+  }
 }

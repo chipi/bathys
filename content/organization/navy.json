@@ -14,7 +14,9 @@
       "key": "based_in",
       "label": "Based in",
       "value": "United States",
-      "sources": []
+      "sources": [
+        "s6"
+      ]
     }
   ],
   "card": [
@@ -53,7 +55,7 @@
     },
     {
       "id": "s6",
-      "label": "oceanexplorer.noaa.gov",
+      "label": "NOAA Ocean Exploration: HOV Alvin",
       "url": "https://oceanexplorer.noaa.gov/multimedia/hov-alvin/",
       "kind": "report"
     }

@@ -19,19 +19,25 @@
       "key": "since",
       "label": "Since",
       "value": "2001",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "founding_bodies",
       "label": "Founding bodies",
       "value": "7",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "data_centre",
       "label": "Data centre",
       "value": "Brest, France",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     }
   ],
   "card": [

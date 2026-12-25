@@ -14,7 +14,9 @@
       "key": "based_in",
       "label": "Based in",
       "value": "United Kingdom",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     }
   ],
   "card": [
@@ -23,7 +25,7 @@
   "sources": [
     {
       "id": "s1",
-      "label": "noc.ac.uk",
+      "label": "National Oceanography Centre: The Challenger Expedition",
       "url": "https://www.noc.ac.uk/who-we-are/our-history/the-challenger-expedition",
       "kind": "report"
     },

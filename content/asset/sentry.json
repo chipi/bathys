@@ -15,13 +15,18 @@
       "key": "rated",
       "label": "Rated",
       "value": "6,000 m",
-      "sources": []
+      "sources": [
+        "s2",
+        "s3"
+      ]
     },
     {
       "key": "first_science_cruise",
       "label": "First science cruise",
       "value": "2008",
-      "sources": []
+      "sources": [
+        "s5"
+      ]
     }
   ],
   "sources": [
@@ -33,13 +38,13 @@
     },
     {
       "id": "s2",
-      "label": "ndsf.whoi.edu",
+      "label": "National Deep Submergence Facility: Sentry specifications",
       "url": "https://ndsf.whoi.edu/sentry/specifications-sentry/",
       "kind": "report"
     },
     {
       "id": "s3",
-      "label": "ndsf.whoi.edu",
+      "label": "National Deep Submergence Facility: AUV Sentry",
       "url": "https://ndsf.whoi.edu/sentry/",
       "kind": "report"
     },
@@ -51,7 +56,7 @@
     },
     {
       "id": "s5",
-      "label": "whoi.edu",
+      "label": "WHOI: New robot sub surveys the deep off the Pacific Northwest",
       "url": "https://www.whoi.edu/press-room/news-release/new-robot-sub-surveys-the-deep-off-the-pacific-northwest/",
       "kind": "report"
     },
@@ -68,5 +73,12 @@
       "to_kind": "organization",
       "to_id": "whoi"
     }
-  ]
+  ],
+  "start_year": {
+    "year": 2008,
+    "sources": [
+      "s5"
+    ]
+  },
+  "end_year": null
 }

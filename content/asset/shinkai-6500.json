@@ -15,19 +15,26 @@
       "key": "crew",
       "label": "Crew",
       "value": "3",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     },
     {
       "key": "rated",
       "label": "Rated",
       "value": "6,500 m",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     },
     {
       "key": "in_service",
       "label": "In service",
       "value": "1990",
-      "sources": []
+      "sources": [
+        "s6",
+        "s5"
+      ]
     }
   ],
   "sources": [
@@ -51,15 +58,21 @@
     },
     {
       "id": "s4",
-      "label": "jamstec.go.jp",
+      "label": "JAMSTEC MarE3: DSV SHINKAI 6500",
       "url": "https://www.jamstec.go.jp/mare3/e/ships/deep_sea/shinkai6500.html",
       "kind": "report"
     },
     {
       "id": "s5",
-      "label": "jamstec.go.jp",
+      "label": "JAMSTEC: History",
       "url": "https://www.jamstec.go.jp/e/about/history/",
       "kind": "report"
+    },
+    {
+      "id": "s6",
+      "label": "JAMSTEC: The Ocean Census embarks on first deep-sea expedition in Japan, partnering with JAMSTEC",
+      "url": "https://www.jamstec.go.jp/e/about/press_release/20250603/",
+      "kind": "operator"
     }
   ],
   "relations": [
@@ -68,5 +81,13 @@
       "to_kind": "organization",
       "to_id": "jamstec"
     }
-  ]
+  ],
+  "start_year": {
+    "year": 1990,
+    "sources": [
+      "s6",
+      "s5"
+    ]
+  },
+  "end_year": null
 }

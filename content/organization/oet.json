@@ -15,7 +15,9 @@
       "key": "based_in",
       "label": "Based in",
       "value": "United States",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     }
   ],
   "card": [
@@ -33,6 +35,12 @@
       "label": "nautiluslive.org",
       "url": "https://nautiluslive.org/about",
       "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "Nautilus Live: Ocean Exploration Trust Joins Ocean Exploration Cooperative Institute",
+      "url": "https://nautiluslive.org/blog/2019/05/06/ocean-exploration-trust-joins-ocean-exploration-cooperative-institute",
+      "kind": "operator"
     }
   ],
   "relations": []

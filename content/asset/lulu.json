@@ -21,20 +21,26 @@
       "key": "length",
       "label": "Length",
       "value": "105 ft",
-      "sources": []
+      "sources": [
+        "s5",
+        "s1"
+      ]
     },
     {
       "key": "cruises",
       "label": "Cruises",
       "value": "119",
-      "sources": []
+      "sources": [
+        "s5",
+        "s1"
+      ]
     }
   ],
   "sources": [
     {
       "id": "s1",
       "label": "WHOI: Lulu",
-      "url": "https://www.whoi.edu/multimedia/lulu",
+      "url": "https://www.whoi.edu/ocean-learning-hub/multimedia/lulu/",
       "kind": "operator"
     },
     {
@@ -57,7 +63,7 @@
     },
     {
       "id": "s5",
-      "label": "whoi.edu",
+      "label": "WHOI: history of WHOI ships",
       "url": "https://www.whoi.edu/ocean-learning-hub/multimedia/history-of-whoi-ships/",
       "kind": "report"
     },
@@ -74,5 +80,17 @@
       "to_kind": "organization",
       "to_id": "whoi"
     }
-  ]
+  ],
+  "start_year": {
+    "year": 1965,
+    "sources": [
+      "s5"
+    ]
+  },
+  "end_year": {
+    "year": 1984,
+    "sources": [
+      "s5"
+    ]
+  }
 }

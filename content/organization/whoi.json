@@ -15,25 +15,33 @@
       "key": "founded",
       "label": "Founded",
       "value": "1930",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     },
     {
       "key": "based_in",
       "label": "Based in",
       "value": "Woods Hole, Massachusetts",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     },
     {
       "key": "ror",
       "label": "ROR",
       "value": "03zbnzt98",
-      "sources": []
+      "sources": [
+        "s8"
+      ]
     },
     {
       "key": "wikidata",
       "label": "Wikidata",
       "value": "Q1404053",
-      "sources": []
+      "sources": [
+        "s8"
+      ]
     }
   ],
   "card": [
@@ -61,7 +69,7 @@
     },
     {
       "id": "s4",
-      "label": "whoi.edu",
+      "label": "Woods Hole Oceanographic Institution: Who We Are",
       "url": "https://www.whoi.edu/who-we-are/",
       "kind": "report"
     },
@@ -81,6 +89,12 @@
       "id": "s7",
       "label": "whoi.edu",
       "url": "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/",
+      "kind": "report"
+    },
+    {
+      "id": "s8",
+      "label": "Research Organization Registry: Woods Hole Oceanographic Institution (03zbnzt98)",
+      "url": "https://api.ror.org/v2/organizations/03zbnzt98",
       "kind": "report"
     }
   ],

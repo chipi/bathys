@@ -15,19 +15,26 @@
       "key": "crew",
       "label": "Crew",
       "value": "3",
-      "sources": []
+      "sources": [
+        "s6"
+      ]
     },
     {
       "key": "rated",
       "label": "Rated",
       "value": "6,000 m",
-      "sources": []
+      "sources": [
+        "s6",
+        "s3"
+      ]
     },
     {
       "key": "in_service",
       "label": "In service",
       "value": "1984",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     }
   ],
   "sources": [
@@ -45,7 +52,7 @@
     },
     {
       "id": "s3",
-      "label": "ifremer.fr",
+      "label": "Ifremer: press release on the Nautile submersible (2024)",
       "url": "https://www.ifremer.fr/sites/default/files/2024-09/cp_nautile-_final.pdf",
       "kind": "report"
     },
@@ -63,7 +70,7 @@
     },
     {
       "id": "s6",
-      "label": "flotteoceanographique.fr",
+      "label": "French Oceanographic Fleet: Nautile, sous-marin habité 6000 m (leaflet)",
       "url": "https://www.flotteoceanographique.fr/content/download/142385/file/Plaquette%20NAUTILE%202020%20DFO.pdf",
       "kind": "report"
     }
@@ -74,5 +81,12 @@
       "to_kind": "organization",
       "to_id": "ifremer"
     }
-  ]
+  ],
+  "start_year": {
+    "year": 1984,
+    "sources": [
+      "s3"
+    ]
+  },
+  "end_year": null
 }

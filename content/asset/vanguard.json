@@ -23,31 +23,42 @@
       "key": "depth",
       "label": "Depth",
       "value": "17 m at the foundation",
-      "sources": []
+      "sources": [
+        "s8",
+        "s2"
+      ]
     },
     {
       "key": "unveiled",
       "label": "Unveiled",
       "value": "2025",
-      "sources": []
+      "sources": [
+        "s11"
+      ]
     },
     {
       "key": "crew",
       "label": "Crew",
       "value": "4",
-      "sources": []
+      "sources": [
+        "s8"
+      ]
     },
     {
       "key": "living_chamber",
       "label": "Living chamber",
       "value": "10.7 × 2.5 m",
-      "sources": []
+      "sources": [
+        "s13"
+      ]
     },
     {
       "key": "where",
       "label": "Where",
       "value": "Tennessee Reef, Florida Keys",
-      "sources": []
+      "sources": [
+        "s8"
+      ]
     }
   ],
   "sources": [
@@ -77,7 +88,7 @@
     },
     {
       "id": "s5",
-      "label": "Dive Magazine: the deployment",
+      "label": "Dive Magazine: DEEP deploys underwater research habitat in Florida Keys",
       "url": "https://divemagazine.com/scuba-diving-news/deep-deploys-underwater-research-habitat-in-florida-keys",
       "kind": "report"
     },
@@ -95,7 +106,7 @@
     },
     {
       "id": "s8",
-      "label": "deep.com",
+      "label": "DEEP: Vanguard",
       "url": "https://www.deep.com/vanguard",
       "kind": "report"
     },
@@ -113,7 +124,7 @@
     },
     {
       "id": "s11",
-      "label": "deep.com",
+      "label": "DEEP: Vanguard habitat unveiled in Miami",
       "url": "https://www.deep.com/article/vanguard-habitat-unveiled-in-miami",
       "kind": "report"
     },
@@ -122,6 +133,12 @@
       "label": "deep.com",
       "url": "https://www.deep.com/press",
       "kind": "report"
+    },
+    {
+      "id": "s13",
+      "label": "DEEP: Vanguard installed at Tennessee Reef",
+      "url": "https://www.deep.com/article/vanguard-installed-at-tennessee-reef",
+      "kind": "operator"
     }
   ],
   "relations": [
@@ -130,5 +147,12 @@
       "to_kind": "organization",
       "to_id": "deep"
     }
-  ]
+  ],
+  "start_year": {
+    "year": 2026,
+    "sources": [
+      "s8"
+    ]
+  },
+  "end_year": null
 }

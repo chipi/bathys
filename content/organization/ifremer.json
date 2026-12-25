@@ -14,7 +14,9 @@
       "key": "based_in",
       "label": "Based in",
       "value": "France",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     }
   ],
   "card": [
@@ -29,8 +31,8 @@
     },
     {
       "id": "s2",
-      "label": "en.ifremer.fr",
-      "url": "https://en.ifremer.fr/Latest-news/Exploration-of-the-abysses-a-second-life-for-the-Nautile",
+      "label": "Ifremer: Exploration of the abysses: a second life for the Nautile (archived)",
+      "url": "https://web.archive.org/web/20250324161601/https://en.ifremer.fr/Latest-news/Exploration-of-the-abysses-a-second-life-for-the-Nautile",
       "kind": "report"
     },
     {

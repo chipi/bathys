@@ -17,7 +17,10 @@
       "key": "length",
       "label": "Length",
       "value": "87 m",
-      "sources": []
+      "sources": [
+        "s7",
+        "s1"
+      ]
     },
     {
       "key": "beam",
@@ -29,43 +32,58 @@
       "key": "aboard",
       "label": "Aboard",
       "value": "72 people",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "built",
       "label": "Built",
       "value": "2010",
-      "sources": []
+      "sources": [
+        "s7",
+        "s4"
+      ]
     },
     {
       "key": "subs",
       "label": "Subs",
       "value": "2 × 1,000 m",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "imo",
       "label": "IMO",
       "value": "9533373",
-      "sources": []
+      "sources": [
+        "s7"
+      ]
     },
     {
       "key": "mission_red_sea_2022",
       "label": "Mission",
       "value": "Red Sea 2022",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "mission_azores_2023",
       "label": "Mission",
       "value": "Azores 2023",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "mission_around_africa_2025",
       "label": "Mission",
       "value": "Around Africa 2025",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     }
   ],
   "sources": [
@@ -77,8 +95,38 @@
     },
     {
       "id": "s2",
-      "label": "Missions",
+      "label": "OceanX: Missions",
       "url": "https://oceanx.org/missions",
+      "kind": "operator"
+    },
+    {
+      "id": "s3",
+      "label": "Freire Shipyard: Volstad Surveyor",
+      "url": "https://freireshipyard.com/en/buque/oceanographic-offshore-eng/volstad-surveyor-en/",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "Baird Maritime: VESSEL REFIT | OceanXplorer",
+      "url": "https://www.bairdmaritime.com/commercial-mariner/cm-marine-projects/vessel-refit-oceanxplorer-oceanxs-highly-impressive-new-floating-research-laboratory-and-film-studio",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "VesselFinder: OCEANXPLORER, Research Vessel, IMO 9533373",
+      "url": "https://www.vesselfinder.com/vessels/details/9533373",
+      "kind": "report"
+    },
+    {
+      "id": "s6",
+      "label": "OceanX: OceanX launches the OceanXplorer (24 September 2020)",
+      "url": "https://oceanx.org/press-room/oceanx-launches-groundbreaking-new-scientific-research-media-production-and-explo/",
+      "kind": "operator"
+    },
+    {
+      "id": "s7",
+      "label": "OceanX: R/V OceanXplorer spec sheet (7 July 2025)",
+      "url": "https://www.datocms-assets.com/160225/1752243632-oceanxplorer-spec-sheet_external_7jul2025.pdf",
       "kind": "operator"
     }
   ],
@@ -88,5 +136,12 @@
       "to_kind": "organization",
       "to_id": "oceanx"
     }
-  ]
+  ],
+  "start_year": {
+    "year": 2020,
+    "sources": [
+      "s6"
+    ]
+  },
+  "end_year": null
 }

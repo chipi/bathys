@@ -14,25 +14,34 @@
       "key": "length",
       "label": "Length",
       "value": "143 m",
-      "sources": []
+      "sources": [
+        "s3",
+        "s2"
+      ]
     },
     {
       "key": "years",
       "label": "Years",
       "value": "1985–2024",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     },
     {
       "key": "imo",
       "label": "IMO",
       "value": "7423081",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "programmes",
       "label": "Programmes",
       "value": "ODP, IODP",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     }
   ],
   "sources": [
@@ -40,6 +49,24 @@
       "id": "s1",
       "label": "IODP",
       "url": "https://www.iodp.org/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "IODP JOIDES Resolution Science Operator: ship brochure",
+      "url": "https://www.iodp.tamu.edu/labs/ship/ship_brochure.pdf",
+      "kind": "operator"
+    },
+    {
+      "id": "s3",
+      "label": "Eos (AGU): There Is No JOIDES in Mudville",
+      "url": "https://eos.org/features/there-is-no-joides-in-mudville",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "Texas A&M University, Scientific Ocean Drilling: history",
+      "url": "https://sod.tamu.edu/history.html",
       "kind": "operator"
     }
   ],
@@ -49,5 +76,17 @@
       "to_kind": "organization",
       "to_id": "tamu"
     }
-  ]
+  ],
+  "start_year": {
+    "year": 1985,
+    "sources": [
+      "s4"
+    ]
+  },
+  "end_year": {
+    "year": 2024,
+    "sources": [
+      "s4"
+    ]
+  }
 }

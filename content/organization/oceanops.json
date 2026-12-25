@@ -13,7 +13,9 @@
       "key": "run_by",
       "label": "Run by",
       "value": "WMO and IOC-UNESCO",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     }
   ],
   "card": [
@@ -28,7 +30,7 @@
     },
     {
       "id": "s2",
-      "label": "ocean-ops.org",
+      "label": "OceanOPS: 5-Year Strategic Plan",
       "url": "https://www.ocean-ops.org/strategy/",
       "kind": "report"
     }

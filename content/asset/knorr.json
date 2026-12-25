@@ -20,19 +20,27 @@
       "key": "built",
       "label": "Built",
       "value": "1968",
-      "sources": []
+      "sources": [
+        "s3",
+        "s1"
+      ]
     },
     {
       "key": "length",
       "label": "Length",
       "value": "245 ft; 279 ft after 1991",
-      "sources": []
+      "sources": [
+        "s1",
+        "s2"
+      ]
     },
     {
       "key": "fate",
       "label": "Fate",
       "value": "to Mexico, 2016",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     }
   ],
   "sources": [
@@ -47,6 +55,18 @@
       "label": "WHOI Oceanus: farewell to the Knorr",
       "url": "https://www.whoi.edu/oceanus/feature/farewell-to-the-knorr/",
       "kind": "operator"
+    },
+    {
+      "id": "s3",
+      "label": "WHOI: history of WHOI ships",
+      "url": "https://www.whoi.edu/ocean-learning-hub/multimedia/history-of-whoi-ships/",
+      "kind": "operator"
+    },
+    {
+      "id": "s4",
+      "label": "WHOI: Fair Winds",
+      "url": "https://www.whoi.edu/ocean-learning-hub/multimedia/fair-winds/",
+      "kind": "operator"
     }
   ],
   "relations": [
@@ -55,5 +75,17 @@
       "to_kind": "organization",
       "to_id": "whoi"
     }
-  ]
+  ],
+  "start_year": {
+    "year": 1970,
+    "sources": [
+      "s2"
+    ]
+  },
+  "end_year": {
+    "year": 2014,
+    "sources": [
+      "s2"
+    ]
+  }
 }

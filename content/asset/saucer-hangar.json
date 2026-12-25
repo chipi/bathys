@@ -20,25 +20,34 @@
       "key": "depth",
       "label": "Depth",
       "value": "about 10 m",
-      "sources": []
+      "sources": [
+        "s6"
+      ]
     },
     {
       "key": "in_service",
       "label": "In service",
       "value": "1963 · Cousteau",
-      "sources": []
+      "sources": [
+        "s7"
+      ]
     },
     {
       "key": "held",
       "label": "Held",
       "value": "the diving saucer",
-      "sources": []
+      "sources": [
+        "s1",
+        "s7"
+      ]
     },
     {
       "key": "today",
       "label": "Today",
       "value": "on the reef, a dive site",
-      "sources": []
+      "sources": [
+        "s8"
+      ]
     }
   ],
   "sources": [
@@ -62,7 +71,7 @@
     },
     {
       "id": "s4",
-      "label": "cassiopeiasafari.com",
+      "label": "Cassiopeia Safari: Precontinent II",
       "url": "https://cassiopeiasafari.com/precontinent-ii/",
       "kind": "report"
     },
@@ -70,6 +79,24 @@
       "id": "s5",
       "label": "Archived: archive",
       "url": "https://web.archive.org/web/20160318095134id_/http://www.passion-calypso.com/mission-1963-precontinent-2/",
+      "kind": "report"
+    },
+    {
+      "id": "s6",
+      "label": "Équipe Cousteau: Les expériences Précontinent I, II & III",
+      "url": "https://www.fr.cousteau.org/precontinent-i--ii-et-iii.php",
+      "kind": "operator"
+    },
+    {
+      "id": "s7",
+      "label": "Cousteau Society: Conshelf",
+      "url": "https://www.cousteau.org/know/inventions/conshelf/",
+      "kind": "operator"
+    },
+    {
+      "id": "s8",
+      "label": "Bradt Guides: Conshelf II (archived)",
+      "url": "https://web.archive.org/web/20230811051424/https://www.bradtguides.com/destinations/africa/sudan/conshelf-ii/",
       "kind": "report"
     }
   ],
@@ -79,5 +106,17 @@
       "to_kind": "organization",
       "to_id": "cousteau"
     }
-  ]
+  ],
+  "start_year": {
+    "year": 1963,
+    "sources": [
+      "s7"
+    ]
+  },
+  "end_year": {
+    "year": 1963,
+    "sources": [
+      "s7"
+    ]
+  }
 }

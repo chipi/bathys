@@ -25,13 +25,19 @@
       "key": "main_campus",
       "label": "Main campus",
       "value": "Westchester, Florida",
-      "sources": []
+      "sources": [
+        "s6",
+        "s7",
+        "s8"
+      ]
     },
     {
       "key": "runs_aquarius_since",
       "label": "Runs Aquarius since",
       "value": "2013",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     }
   ],
   "card": [
@@ -66,6 +72,30 @@
       "label": "Wikipedia (pointer)",
       "url": "https://en.wikipedia.org/wiki/Florida_International_University",
       "kind": "pointer"
+    },
+    {
+      "id": "s5",
+      "label": "FIU Office of the President: Past Presidents",
+      "url": "https://president.fiu.edu/about/past-presidents/",
+      "kind": "operator"
+    },
+    {
+      "id": "s6",
+      "label": "FIU: Locations",
+      "url": "https://www.fiu.edu/locations/",
+      "kind": "operator"
+    },
+    {
+      "id": "s7",
+      "label": "FIU: Contact Us",
+      "url": "https://www.fiu.edu/about/contact-us/index.html",
+      "kind": "operator"
+    },
+    {
+      "id": "s8",
+      "label": "US Census Bureau Geocoder: geographies of 11200 SW 8th St, Miami",
+      "url": "https://geocoding.geo.census.gov/geocoder/geographies/address?street=11200+SW+8th+St&city=Miami&state=FL&zip=33199&benchmark=Public_AR_Current&vintage=Current_Current&layers=all&format=json",
+      "kind": "agency"
     }
   ],
   "relations": []

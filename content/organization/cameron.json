@@ -20,7 +20,10 @@
       "key": "solo_dive",
       "label": "Solo dive",
       "value": "26 Mar 2012",
-      "sources": []
+      "sources": [
+        "s3",
+        "s1"
+      ]
     },
     {
       "key": "depth_reached",
@@ -32,7 +35,9 @@
       "key": "partners",
       "label": "Partners",
       "value": "National Geographic Society, Rolex",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     }
   ],
   "card": [
@@ -73,6 +78,12 @@
       "label": "Wikipedia (pointer)",
       "url": "https://en.wikipedia.org/wiki/Deepsea_Challenger",
       "kind": "pointer"
+    },
+    {
+      "id": "s6",
+      "label": "The Oceanography Society: Implosion in the Challenger Deep: Echo Sounding With the Shock Wave",
+      "url": "https://tos.org/oceanography/article/implosion-in-the-challenger-deep-echo-sounding-with-the-shock-wave",
+      "kind": "report"
     }
   ],
   "relations": []
