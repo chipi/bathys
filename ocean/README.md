@@ -40,6 +40,34 @@ exits 1, naming each difference. The tests create a database of their own on the
 The database password in `compose.yml` is for the local container only and protects nothing.
 No provider data is committed: downloads go to `.data/`, which is ignored.
 
+## Jobs
+
+The extension's jobs are the platform's job kinds (`Extension.job_kinds`). The platform schedules them only
+where its jobs API is on, which a public deployment forces off, so a process of ours triggers them (RFC-001):
+it builds the platform's scheduler, fires through the platform's own spawn callback and opens no port. Run
+one of it; a second one fires every job twice.
+
+```bash
+export PODCAST_DATABASE_PIPELINE_RW_URL=$PODCAST_DATABASE_URL    # the platform's run record is written here
+
+cat > .data/schedule.yaml <<'EOF'
+scheduled_jobs:
+  - {name: oisst-daily, cron: "0 6 * * *", kind: oisst.daily}
+EOF
+.venv/bin/python -m podcast_scraper.cli jobs-run --config .data/schedule.yaml --corpus-root .data/corpus
+.venv/bin/python -m podcast_scraper.cli oisst-fetch --date 2026-07-31    # one day, once, same records
+```
+
+The schedule is the platform's `scheduled_jobs:` form; cron is read in UTC unless `PODCAST_SCHEDULER_TZ` or
+`TZ` says otherwise. Every attempt writes a row of `ocean_run` and one of the platform's `ingestion_runs`
+(written by the platform's `record_run`, keyed `ocean:<job>:<entry>:<slot>:<period>:<attempt>`; `entry` is
+`direct` when nothing names one). Without the pipeline URL `jobs-run` refuses to start, and `oisst-fetch`
+logs that the platform record was not written. A failed attempt is retried twice, 30 s apart. A row that a
+dead process left `running` turns `stale` when the worker or the job next starts.
+
+For test runs: `OCEAN_JOB_DAY=YYYY-MM-DD` pins the scheduled job to one day, and
+`OCEAN_TEST_FAIL_FIRST_ATTEMPT=1` fails the first attempt of each period.
+
 ## Routes
 
 All are `GET` under `/api/app/ocean` (TA §contracts/route-table): `/places/{place_id}/timeline` (route 8),
