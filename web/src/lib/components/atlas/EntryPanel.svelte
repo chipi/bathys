@@ -1,0 +1,370 @@
+<script lang="ts">
+	import { onMount, type Snippet } from 'svelte';
+	import { pageHref } from '#lib/components/shell/links.ts';
+	import { atlas } from '#lib/strings/index.ts';
+	import LinkedEntries from './LinkedEntries.svelte';
+	import Shot from './Shot.svelte';
+	import type { EntryView, LinkGroup, Shot as Picture } from './types.ts';
+
+	interface Props {
+		entry: EntryView;
+		links: LinkGroup[];
+		pictures: Picture[];
+		closeHref: string;
+		headingLevel?: 1 | 2;
+		onclose?: () => void;
+		// The lines of a place, which come from a route at run time.
+		timeline?: Snippet;
+	}
+
+	let { entry, links, pictures, closeHref, headingLevel = 1, onclose, timeline }: Props = $props();
+
+	const words = atlas.panel;
+	const count = $derived(entry.missions.length + entry.looseMissions.length);
+	const tabs = $derived(
+		(
+			[
+				['overview', 0, true],
+				['story', 0, !!entry.story],
+				['missions', count, count > 0],
+				['timeline', 0, !!timeline],
+				['pictures', pictures.length, true],
+				['data', 0, true],
+				['sources', 0, true]
+			] as const
+		).filter(([, , shown]) => shown)
+	);
+
+	type Tab = keyof typeof words.tabs;
+	let tab = $state<Tab>('overview');
+	// With scripts off every section stands, one under the other.
+	let mounted = $state(false);
+	let chosen = $state<number>();
+	let panel = $state<HTMLElement>();
+	onMount(() => {
+		mounted = true;
+	});
+
+	const hero = $derived(chosen === undefined ? undefined : pictures[chosen]);
+	const heroCredit = $derived(
+		hero
+			? {
+					text: hero.title === entry.name ? hero.credit : `${hero.title} · ${hero.credit}`,
+					source: hero.source
+				}
+			: entry.frame?.type === 'picture'
+				? { text: entry.frame.credit, source: entry.frame.source }
+				: entry.frame?.type === 'art'
+					? { text: words.noPicture, source: undefined }
+					: undefined
+	);
+
+	function show(index: number) {
+		chosen = index;
+		const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		panel?.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+	}
+
+	function onTabKey(e: KeyboardEvent) {
+		const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+		if (!step) return;
+		const next = (tabs.findIndex(([key]) => key === tab) + step + tabs.length) % tabs.length;
+		tab = tabs[next][0];
+		panel?.querySelector<HTMLElement>(`#tab-${tab}`)?.focus();
+	}
+
+	// The open panel holds the focus.
+	function onKey(e: KeyboardEvent) {
+		if (e.key === 'Escape' && !e.defaultPrevented) onclose?.();
+		if (e.key !== 'Tab' || !panel) return;
+		const stops = [...panel.querySelectorAll<HTMLElement>('a[href], button:not([tabindex="-1"])')];
+		const inside = stops.filter((stop) => stop.offsetParent !== null);
+		const at = inside.indexOf(document.activeElement as HTMLElement);
+		const next = e.shiftKey
+			? at <= 0
+				? inside.length - 1
+				: -1
+			: at === inside.length - 1
+				? 0
+				: -1;
+		if (next < 0) return;
+		e.preventDefault();
+		inside[next]?.focus();
+	}
+
+	const hidden = (key: Tab) => mounted && tab !== key;
+</script>
+
+<svelte:document onkeydown={onKey} />
+
+<aside
+	class="cat-panel"
+	aria-label={atlas.kinds[entry.kind].one}
+	bind:this={panel}
+	data-sveltekit-replacestate
+	data-sveltekit-reset="false"
+>
+	<div class="cp-head" style:--org={entry.colour}>
+		<span class="cat-chips">
+			{#if entry.operator}
+				{#if entry.operator.id === entry.id && entry.kind === 'organization'}
+					<span class="cat-org">{entry.operator.short}</span>
+				{:else}
+					<a class="cat-org cp-orglink" href={entry.operator.href} title={entry.operator.name}>
+						{entry.operator.short}
+					</a>
+				{/if}
+			{/if}
+			{#if entry.status}
+				<span class="cat-status s-{entry.status}">{atlas.status[entry.status]}</span>
+			{/if}
+			{#if entry.type}<span class="cat-kind">{entry.type}</span>{/if}
+		</span>
+		<a class="cp-close" href={closeHref} aria-label={words.close}>×</a>
+		<svelte:element this={headingLevel === 1 ? 'h1' : 'h2'} class="name"
+			>{entry.name}</svelte:element
+		>
+		<p class="cp-curio">{entry.curio}</p>
+	</div>
+
+	{#if heroCredit}
+		<figure class="cp-fig">
+			{#if hero}
+				<img class="cp-img" src={hero.src} alt={hero.alt} />
+			{:else}
+				<Shot frame={entry.frame} class="cp-img" colour={entry.colour} />
+			{/if}
+			<figcaption class="stamp">
+				{heroCredit.text}
+				{#if heroCredit.source}
+					·
+					<a href={heroCredit.source} target="_blank" rel="noopener noreferrer external">
+						{words.original}
+					</a>
+				{/if}
+			</figcaption>
+		</figure>
+	{/if}
+
+	<div
+		class="cp-tabs"
+		role="tablist"
+		aria-label={words.sectionsLabel}
+		tabindex="-1"
+		onkeydown={onTabKey}
+	>
+		{#each tabs as [key, n] (key)}
+			<button
+				type="button"
+				role="tab"
+				id="tab-{key}"
+				aria-controls="section-{key}"
+				aria-selected={tab === key}
+				tabindex={tab === key ? 0 : -1}
+				onclick={() => (tab = key)}
+			>
+				{words.tabs[key]}
+				{#if n}<span class="cp-n">{n}</span>{/if}
+			</button>
+		{/each}
+	</div>
+
+	<!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
+	<section
+		id="section-overview"
+		role="tabpanel"
+		aria-labelledby="tab-overview"
+		hidden={hidden('overview')}
+	>
+		{#if entry.tiles.length}
+			<dl class="cp-specs">
+				{#each entry.tiles as [label, value], index (index)}
+					<div>
+						<dt>{label}</dt>
+						<dd>{value}</dd>
+					</div>
+				{/each}
+			</dl>
+		{/if}
+		{#if entry.noOperator}
+			<p class="stamp cp-ref">{words.noOperator} {entry.noOperator}</p>
+		{/if}
+		{#each entry.about as paragraph, index (index)}<p class="cp-lede">{paragraph}</p>{/each}
+		<LinkedEntries {links} />
+	</section>
+
+	{#if entry.story}
+		<!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
+		<section
+			id="section-story"
+			role="tabpanel"
+			aria-labelledby="tab-story"
+			hidden={hidden('story')}
+		>
+			{#if entry.story.art}
+				<figure class="cp-story-art">
+					<img src={entry.story.art.src} alt={entry.story.art.alt} loading="lazy" />
+					<figcaption class="stamp">{entry.story.art.credit}</figcaption>
+				</figure>
+			{/if}
+			<ol class="cp-beats">
+				{#each entry.story.beats as beat, index (index)}
+					<li>
+						<span class="mono">{beat.when}</span><b>{beat.title}</b>
+						<p>{beat.text}</p>
+					</li>
+				{/each}
+			</ol>
+			{#if entry.story.note}<p class="stamp">{entry.story.note}</p>{/if}
+		</section>
+	{/if}
+
+	{#if count}
+		<!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
+		<section
+			id="section-missions"
+			role="tabpanel"
+			aria-labelledby="tab-missions"
+			hidden={hidden('missions')}
+		>
+			<div class="cp-mlist">
+				{#each entry.missions as mission (mission.key)}
+					<a class="cp-mrow" href={mission.href}>
+						{#if mission.frame}
+							<Shot frame={mission.frame} class="cp-asset-art" silent />
+						{:else}
+							<span class="cp-asset-art"></span>
+						{/if}
+						<span
+							><b>{mission.name}</b><em>{mission.type} · {mission.years}</em><i>{mission.curio}</i
+							></span
+						>
+					</a>
+				{/each}
+				{#each entry.looseMissions as name (name)}
+					<div class="cp-mrow cp-mrow-plain">
+						<span><b>{name}</b><em>{words.noMissionEntry}</em></span>
+					</div>
+				{/each}
+			</div>
+		</section>
+	{/if}
+
+	{#if timeline}
+		<!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
+		<section
+			id="section-timeline"
+			role="tabpanel"
+			aria-labelledby="tab-timeline"
+			hidden={hidden('timeline')}
+		>
+			{@render timeline()}
+		</section>
+	{/if}
+
+	<!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
+	<section
+		id="section-pictures"
+		role="tabpanel"
+		aria-labelledby="tab-pictures"
+		hidden={hidden('pictures')}
+	>
+		{#if pictures.length}
+			<div class="cp-gal">
+				{#each pictures as picture, index (picture.src)}
+					<button
+						type="button"
+						aria-current={(chosen ?? 0) === index}
+						aria-label={words.showPicture(picture.title)}
+						onclick={() => show(index)}
+					>
+						<img src={picture.src} alt="" loading="lazy" />
+					</button>
+				{/each}
+			</div>
+		{:else if !entry.recorded}
+			<p class="stamp cp-ref">{words.noOpenPicture}</p>
+		{/if}
+	</section>
+
+	<!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
+	<section id="section-data" role="tabpanel" aria-labelledby="tab-data" hidden={hidden('data')}>
+		<table class="cp-table">
+			<tbody>
+				{#each entry.table as [label, value], index (index)}
+					<tr><th>{label}</th><td>{value}</td></tr>
+				{/each}
+				{#if entry.runBy.length}
+					<tr>
+						<th>{atlas.columns.runBy}</th>
+						<td>
+							{#each entry.runBy as operator, index (operator.id)}
+								{#if index},
+								{/if}<a href={operator.href}>{operator.name}</a>
+							{/each}
+						</td>
+					</tr>
+				{/if}
+			</tbody>
+		</table>
+	</section>
+
+	<!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
+	<section
+		id="section-sources"
+		role="tabpanel"
+		aria-labelledby="tab-sources"
+		hidden={hidden('sources')}
+	>
+		{#if entry.sources.length}
+			<h3>{words.original_sources}</h3>
+			<ul class="cp-out">
+				{#each entry.sources as source (source.id)}
+					<li>
+						<a href={source.url} target="_blank" rel="noopener noreferrer external">
+							{source.label} ↗
+						</a>
+						<span class="stamp">{source.host}{source.kind ? ` · ${source.kind}` : ''}</span>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+		{#if entry.checked}<p class="stamp cp-ref">{words.checked(entry.checked)}</p>{/if}
+		<p class="stamp cp-ref">
+			<a href={pageHref('/library', false)}>{words.links}</a> ·
+			<a href={pageHref('/credits', false)}>{words.credits}</a>
+		</p>
+	</section>
+</aside>
+
+<style>
+	.name {
+		margin: 0;
+		font-family: var(--display-font);
+		font-weight: 400;
+		font-size: 2rem;
+		padding-right: 40px;
+	}
+	a.cp-close {
+		display: grid;
+		place-items: center;
+		text-decoration: none;
+		color: var(--ink);
+	}
+	.cp-tabs button[aria-selected='false'] {
+		color: var(--muted);
+	}
+	section[hidden] {
+		display: none;
+	}
+	.s-running {
+		color: #8fd17a;
+	}
+	.s-complete {
+		color: #9db3bf;
+	}
+	/* A page not built yet has no address; it keeps the look of a link. */
+	.cp-ref a:not([href]) {
+		text-decoration: underline;
+	}
+</style>

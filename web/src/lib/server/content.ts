@@ -57,6 +57,8 @@ function commitOf(root: string): string | null {
 	}
 }
 
+const perFiles = new WeakMap<object, Content>();
+
 function read(): Content {
 	const { root, catalogue, written } = files();
 	const kinds = catalogue as Content['kinds'];
@@ -83,6 +85,9 @@ function read(): Content {
 
 // The dev server re-reads, so that an edited file shows; a build reads once.
 export function content(): Content {
-	if (!building) return read();
-	return (cached ??= read());
+	if (building) return (cached ??= read());
+	const source = files();
+	let made = perFiles.get(source);
+	if (!made) perFiles.set(source, (made = read()));
+	return made;
 }

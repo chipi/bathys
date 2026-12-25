@@ -1,0 +1,112 @@
+import type { CatalogueKind } from './kinds.ts';
+
+// A picture that is recorded but whose file is missing is null: nothing stands in its place.
+export type Frame =
+	| {
+			type: 'picture';
+			src: string;
+			alt: string;
+			focal?: [number, number];
+			credit: string;
+			source?: string;
+	  }
+	| { type: 'art'; icon: string; alt: string }
+	| null;
+
+export interface Operator {
+	id: string;
+	name: string;
+	short: string;
+	colour: string;
+	href: string;
+}
+
+export interface CardData {
+	kind: CatalogueKind;
+	id: string;
+	href: string;
+	name: string;
+	subkind: string;
+	type?: string;
+	status?: string;
+	years?: string;
+	curio?: string;
+	figures: [string, string][];
+	colour: string;
+	operator?: Operator;
+	depth?: number;
+	depthNote?: string;
+	frame: Frame;
+}
+
+export interface Tile {
+	key: string;
+	name: string;
+	count: number;
+	// Four pictures for "All", one frame for a kind.
+	mosaic?: string[];
+	frame?: Frame;
+	dots?: string[];
+}
+
+export interface Shot {
+	src: string;
+	alt: string;
+	title: string;
+	credit: string;
+	source?: string;
+}
+
+export interface LinkItem {
+	key: string;
+	name: string;
+	// Null where no page serves the target yet.
+	href: string | null;
+	kind: string;
+	sub?: string;
+	frame?: Frame;
+}
+
+export interface LinkGroup {
+	heading: string;
+	style: 'cards' | 'links';
+	items: LinkItem[];
+}
+
+export interface MissionRow {
+	key: string;
+	name: string;
+	href: string;
+	type?: string;
+	years?: string;
+	curio?: string;
+	frame: Frame;
+}
+
+export interface EntryView {
+	kind: CatalogueKind;
+	id: string;
+	name: string;
+	subkind: string;
+	type?: string;
+	status?: string;
+	curio?: string;
+	colour: string;
+	operator?: Operator;
+	frame: Frame;
+	tiles: [string, string][];
+	about: string[];
+	table: [string, string][];
+	runBy: Operator[];
+	noOperator?: string;
+	checked?: string;
+	story?: {
+		art?: { src: string; alt: string; credit: string };
+		beats: { when: string; title: string; text: string }[];
+		note?: string;
+	};
+	missions: MissionRow[];
+	looseMissions: string[];
+	recorded: boolean;
+	sources: { id: string; label: string; url: string; host: string; kind?: string }[];
+}

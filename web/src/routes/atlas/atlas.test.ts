@@ -1,0 +1,156 @@
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { render } from 'svelte/server';
+import { describe, expect, it, vi } from 'vitest';
+import { bandPosition, metresOf, spread } from '#lib/components/atlas/depth.ts';
+import EntryPanel from '#lib/components/atlas/EntryPanel.svelte';
+import { KINDS } from '#lib/components/atlas/kinds.ts';
+import { served } from '#lib/components/atlas/routes.ts';
+import { entries, load } from './[kind]/[id]/+page.server';
+import { catalogueCards, tilesOf } from './views.server';
+
+// Read the files once, as a build does; unbuilt, every loader call reads them all again.
+vi.mock('$app/env', () => ({ building: true }));
+
+interface File {
+	id: string;
+	name: string;
+	curio: string;
+	facts: { value: string }[];
+	relations: { to_kind: string; to_id: string }[];
+	no_operator?: string;
+}
+
+const files = new Map<string, File>(
+	KINDS.flatMap(({ folder }) =>
+		readdirSync(`../content/${folder}`)
+			.filter((name) => name.endsWith('.json'))
+			.map((name) => {
+				const file: File = JSON.parse(readFileSync(`../content/${folder}/${name}`, 'utf8'));
+				return [`${folder}/${file.id}`, file] as const;
+			})
+	)
+);
+
+const text = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
+
+type Data = Exclude<Awaited<ReturnType<typeof load>>, void>;
+
+const pages = new Map<string, string>();
+
+async function page(address: string): Promise<string> {
+	let html = pages.get(address);
+	if (html === undefined) {
+		const [kind, id] = address.split('/');
+		const data = (await load({ params: { kind, id } } as Parameters<typeof load>[0])) as Data;
+		html = render(EntryPanel, {
+			props: { entry: data.entry, links: data.links, pictures: data.pictures, closeHref: '/atlas' }
+		}).body;
+		pages.set(address, html);
+	}
+	return html;
+}
+
+describe('catalogues', () => {
+	it.each(KINDS)('$url lists exactly the entries of its folder', ({ url, folder }) => {
+		const inFolder = [...files.keys()]
+			.filter((key) => key.startsWith(`${folder}/`))
+			.map((key) => key.split('/')[1]);
+		const cards = catalogueCards(url);
+
+		expect(cards.map((card) => card.id).sort()).toEqual(inFolder.sort());
+		const [all, ...kinds] = tilesOf(url);
+		expect(all.count).toBe(inFolder.length);
+		expect(kinds.reduce((sum, tile) => sum + tile.count, 0)).toBe(inFolder.length);
+	});
+});
+
+describe('pictures', () => {
+	it('lead an asset with its own picture and not with one of its gallery', () => {
+		const media = mkdtempSync(join(tmpdir(), 'bathys-media-'));
+		mkdirSync(join(media, 'img', 'assets'), { recursive: true });
+		for (const name of ['sp-350', 'sp-350-1976']) {
+			writeFileSync(join(media, 'img', 'assets', `${name}.jpg`), '');
+		}
+		vi.stubEnv('BATHYS_MEDIA_DIR', media);
+		try {
+			const card = catalogueCards('asset').find((found) => found.id === 'sp-350');
+
+			expect(card?.frame).toMatchObject({ src: '/media/img/assets/sp-350.jpg' });
+		} finally {
+			vi.unstubAllEnvs();
+			rmSync(media, { recursive: true, force: true });
+		}
+	});
+});
+
+describe('entry pages', () => {
+	it('are generated for every file and for no other id', async () => {
+		const generated = (await entries()).map(({ kind, id }) => `${kind}/${id}`);
+
+		expect(generated.sort()).toEqual([...files.keys()].sort());
+		expect(() =>
+			load({ params: { kind: 'asset', id: 'no-such-asset' } } as Parameters<typeof load>[0])
+		).toThrowError(expect.objectContaining({ status: 404 }));
+	});
+
+	it('render the name, the curio and each fact', async () => {
+		for (const [address, file] of files) {
+			const html = await page(address);
+
+			expect(html, address).toMatch(/<h1[^>]*>/);
+			expect(html.split(/<\/h1>/)[0], address).toContain(text(file.name));
+			expect(html, address).toContain(`<p class="cp-curio">${text(file.curio)}</p>`);
+			for (const { value } of file.facts) expect(html, address).toContain(text(value));
+		}
+		// Renders every page once; the tests below reuse them.
+	}, 60_000);
+
+	it('say why a mission has no operator', async () => {
+		const missions = [...files].filter(([, file]) => file.no_operator);
+
+		expect(missions.length).toBeGreaterThan(0);
+		for (const [address, file] of missions) {
+			expect(await page(address)).toContain(text(file.no_operator!));
+		}
+	});
+
+	it('link related entries in both directions', async () => {
+		let pairs = 0;
+		for (const [address, file] of files) {
+			for (const { to_kind, to_id } of file.relations) {
+				const target = `${to_kind}/${to_id}`;
+				if (!files.has(target)) continue;
+				pairs += 1;
+				expect(await page(address), address).toContain(`href="/atlas/${target}"`);
+				expect(await page(target), `${target} from ${address}`).toContain(
+					`href="/atlas/${address}"`
+				);
+			}
+		}
+		expect(pairs).toBeGreaterThan(0);
+	});
+});
+
+describe('the view by depth', () => {
+	it('reads a depth as an entry words it, and no other words', () => {
+		const worded = ['surface', '0–100 m', '10,935 m', 'about 1,700 m', '32 to 45 m', 'shallow'];
+
+		expect(worded.map(metresOf)).toEqual([0, 50, 10935, 1700, 38.5, null]);
+	});
+
+	it('places a depth on the stretched scale and keeps names apart', () => {
+		expect([0, 200, 1000, 10935].map(bandPosition)).toEqual([0, 12, 30, 100]);
+		expect(spread([0, 1, 97, 100])).toEqual([2, 6, 94, 98]);
+	});
+});
+
+describe('links', () => {
+	it('are given only to addresses that a route serves', () => {
+		expect(served('/atlas/asset/alvin')).toBe('/atlas/asset/alvin');
+		expect(served('/globe?lens=on')).toBe('/globe?lens=on');
+		expect(served('/no-such-page')).toBeNull();
+		expect(served(null)).toBeNull();
+	});
+});

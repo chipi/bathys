@@ -1,0 +1,29 @@
+<script lang="ts">
+	import Shot from './Shot.svelte';
+	import type { LinkGroup } from './types.ts';
+
+	let { links }: { links: LinkGroup[] } = $props();
+</script>
+
+{#each links as group (group.heading)}
+	<h3>{group.heading}</h3>
+	{#if group.style === 'cards'}
+		<div class="cp-fleet">
+			{#each group.items as item (item.key)}
+				<a class="cp-asset" href={item.href}>
+					<Shot frame={item.frame ?? null} class="cp-asset-art" silent />
+					<b>{item.name}</b>
+					<span>{item.sub}</span>
+				</a>
+			{/each}
+		</div>
+	{:else}
+		<div class="cp-links">
+			{#each group.items as item (item.key)}
+				<a class={['cp-link', item.kind === 'mission' && 'k-mission']} href={item.href}>
+					{item.name}
+				</a>
+			{/each}
+		</div>
+	{/if}
+{/each}

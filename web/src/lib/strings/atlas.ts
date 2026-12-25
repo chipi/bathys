@@ -1,0 +1,170 @@
+export const atlas = {
+	name: 'Atlas',
+	title: 'Atlas · Bathys',
+	line: 'Every place, species, research asset, mission and organization in Bathys.',
+	kindsLabel: 'Kinds',
+	journeys: 'Journeys',
+	migrations: 'Migrations',
+	viewLabel: 'View',
+	byDepth: 'By depth',
+	tableView: 'Table',
+	cards: 'Cards',
+	list: 'List',
+	depthFigure: 'Places placed at their depth, from the surface to the trenches',
+	depthStamp: 'Depth scale stretched near the surface so shallow places stay readable',
+	assetDepthFigure:
+		'Research assets placed at their working depth, from the surface to the deepest trench',
+	assetDepthStamp:
+		'Square-root depth scale, so the shallow end has room. Rated depths, or the depth reached on one famous dive.',
+	bands: [
+		'Sunlit · 0–200 m',
+		'Twilight · 200–1,000 m',
+		'Midnight · 1,000–4,000 m',
+		'Abyss · 4,000–6,000 m',
+		'Trenches · 6,000–10,935 m'
+	],
+	metres: (depth: number) => `${depth.toLocaleString('en-US')} m`,
+	columns: {
+		place: 'Place',
+		kind: 'Kind',
+		runBy: 'Run by',
+		years: 'Years',
+		depth: 'Depth',
+		status: 'Status'
+	},
+	breadcrumb: 'Breadcrumb',
+	all: 'All',
+	status: {
+		active: 'Active',
+		retired: 'Retired',
+		historic: 'Historic',
+		running: 'Running',
+		complete: 'Completed',
+		commissioning: 'Installed, not yet lived in'
+	} as Record<string, string>,
+	// The order of the keys inside `subkinds` is the order of the kind tiles.
+	kinds: {
+		place: {
+			name: 'Places',
+			one: 'Place',
+			noun: 'places',
+			intro:
+				'Where things happen in the ocean: wrecks, reefs, vent fields, the routes animals travel, and the water itself.',
+			subkinds: {
+				wreck: ['Wrecks', 'wreck'],
+				reef: ['Reefs', 'reef'],
+				seamount: ['Sharks at a seamount', 'seamount'],
+				migration: ['Migrations', 'migration'],
+				range: ['Home ranges', 'home range'],
+				vent: ['Vent fields', 'vent field'],
+				deep: ['The deepest place', 'deep place'],
+				water: ['Two seas meeting', 'strait'],
+				now: ['The ocean now', 'event'],
+				instrument: ['Instruments at work', 'instrument'],
+				ashore: ['Organizations ashore', 'place on land'],
+				ridge: ['Ridges', 'ridge'],
+				sea: ['Seas', 'sea']
+			}
+		},
+		species: {
+			name: 'Species',
+			one: 'Species',
+			noun: 'species',
+			intro:
+				'The animals the feature articles follow. Each picture at the top is our drawing; the photographs are in its entry.',
+			subkinds: {
+				fish: ['Fish', 'fish'],
+				shark: ['Sharks', 'shark'],
+				whale: ['Whales', 'whale'],
+				reptile: ['Reptiles', 'reptile']
+			}
+		},
+		asset: {
+			name: 'Research assets',
+			one: 'Research asset',
+			noun: 'research assets',
+			intro:
+				'The machines that carry instruments into the ocean, from ships at the surface to submersibles in the deepest trench.',
+			subkinds: {
+				ship: ['Ships', 'Ship'],
+				hov: ['Crewed submersibles', 'Crewed submersible'],
+				rov: ['Robots on a cable', 'Remotely operated vehicle'],
+				auv: ['Free robots and floats', 'Autonomous'],
+				habitat: ['Habitats', 'Underwater habitat'],
+				tow: ['Towed sleds', 'Towed vehicle']
+			}
+		},
+		mission: {
+			name: 'Missions',
+			one: 'Mission',
+			noun: 'missions',
+			intro:
+				'What the machines were sent to do: expeditions and dives, research cruises, and the long programmes that keep instruments in the water for decades.',
+			subkinds: {
+				exp: ['Expeditions and dives', 'Expedition'],
+				cruise: ['Research cruises', 'Cruise'],
+				prog: ['Programmes', 'Programme']
+			}
+		},
+		organization: {
+			name: 'Organizations',
+			one: 'Organization',
+			noun: 'organizations',
+			intro:
+				'Who studies the ocean: the United Nations bodies that coordinate it, the national agencies, the institutes and universities, the foundations, and the networks that join them.',
+			subkinds: {
+				igo: ['Intergovernmental', 'Intergovernmental body'],
+				gov: ['Government', 'Government agency'],
+				inst: ['Institutes and universities', 'Institute'],
+				found: ['Foundations and non-profits', 'Foundation or non-profit'],
+				net: ['Networks', 'Network'],
+				co: ['Companies', 'Company']
+			}
+		}
+	},
+	panel: {
+		close: 'Close',
+		sectionsLabel: 'Sections of this entry',
+		tabs: {
+			overview: 'Overview',
+			story: 'Story',
+			missions: 'Missions',
+			timeline: 'Timeline',
+			pictures: 'Pictures',
+			data: 'Data',
+			sources: 'Sources'
+		},
+		built: 'Built',
+		inService: 'In service',
+		since: (year: string) => `since ${year}`,
+		where: 'Where',
+		scientificName: 'Scientific name',
+		noOperator: 'No single operator:',
+		noPicture: 'No picture yet',
+		noPictureOf: (name: string) => `No picture of ${name} yet`,
+		noOpenPicture: 'No openly licensed picture yet.',
+		ownCredit: 'Bathys illustration · CC BY 4.0',
+		standAlt: (one: string, name: string) =>
+			`A drawing of a typical ${one}; no photo of ${name} yet`,
+		standCredit: (one: string, name: string) =>
+			`Bathys illustration · a typical ${one}, not ${name} · no openly licensed photo yet`,
+		original: 'original ↗',
+		showPicture: (title: string) => `Show ${title}`,
+		supportShip: 'its support ship',
+		carriedAboard: 'carried aboard',
+		noMissionEntry: 'No entry in the catalogue yet',
+		read: 'Read',
+		feature: (title: string) => `Feature article: ${title} →`,
+		story: (title: string) => `Story: ${title} →`,
+		science: (title: string) => `Science: ${title} →`,
+		assets: 'Assets',
+		runs: 'Runs',
+		aboard: 'Aboard',
+		carries: 'Carries',
+		linked: 'Linked',
+		original_sources: 'Go to the original',
+		checked: (date: string) => `Last checked ${date}`,
+		links: 'Every link we point to',
+		credits: 'Credits'
+	}
+} as const;
