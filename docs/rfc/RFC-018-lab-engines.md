@@ -1,6 +1,6 @@
-# RFC-018 — The Lab's engines: the two instruments inside Science, and how they are tested
+# RFC-018 — The Lab's engines: the instruments inside Science, and how they are tested
 
-> **Status** · Draft v0.3  
+> **Status** · Draft v0.4  
 > **TA anchor** · TA §components/lab-engines · TA §components/decompression-engine · TA §constraints/decompression-tests · TA §constraints/every-fact-has-a-source  
 > **Related** · [ADR-011](../adr/ADR-011-v1-scope.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [PRD-006](../prd/PRD-006-lab.md), RFC-015 (the web application), UXS-008 (Lab)  
 > **Closes into** · ADR (pending)  
@@ -16,13 +16,22 @@ the decompression simulator. The simulator and dive planning come after V1,
 and the Lab is never a dive-planning tool. Whether V1 says anywhere that the
 simulator is planned, as the mock-up's Lab card does, is not stated.
 
-What the mock-up computes, in the "101" openers `#light` and `#pressure` of
-`web/mockup/science.html` (`web/mockup/lab.html` holds the same two tools):
+Science carries a third instrument, an echo timer in its opener on sound. It
+is not one of the Lab's, and it is specified here with them.
+
+What the mock-up computes, in the "101" openers `#light`, `#pressure` and
+`#sound` of `web/mockup/science.html`:
 
 | Instrument | Input | Rule in the mock-up |
 |---|---|---|
-| Light at depth | 0 to 120 m, step 1 | A colour disappears below a fixed depth: red 5 m, orange 15 m, yellow 30 m, green 50 m, blue 110 m. Marked "sample", no source |
-| Pressure at depth | 0 to 11,000 m, step 10 | `1 + depth / 10` bar, shown with no decimals. No source |
+| Light at depth | 0 to 300 m, step 1 | A colour is gone below the depth where about 1 percent of it is left: red 15 m, orange 20 m, yellow 45 m, green 70 m, blue 250 m |
+| Pressure at depth | 0 to 10,935 m, step 5 | `1 + d / 10 × (1 + d × 2.8e-6)` bar, `d` in metres |
+| Echo timer | 10 to 10,935 m, step 5 | `2 × d / 1,500` seconds |
+
+`web/mockup/lab.html`, the Lab page that returns after V1, holds an older
+form of the first two: red 5 m, orange 15 m, yellow 30 m, green 50 m and blue
+110 m, marked "sample", over 0 to 120 m, and `1 + d / 10` bar over 0 to
+11,000 m.
 
 The question is what each rule should be in the build, where its numbers come
 from, how a test holds them, and what the later engine must prove.
@@ -42,8 +51,8 @@ from, how a test holds them, and what the later engine must prove.
 
 ## Constraints
 
-- The two instruments run in the browser from constants in the code and call no
-  route (TA §components/lab-engines).
+- The instruments run in the browser from constants in the code and call no
+  route (TA §components/lab-engines, which names light and pressure).
 - Nothing is saved (TA §constraints/no-browser-storage).
 - Decompression modules are tested against published dive profiles, and a
   deviation fails the suite (TA §constraints/decompression-tests).
@@ -59,47 +68,83 @@ read the same constants.
 
 ### 2. Light: a sourced table of depths
 
-V1 keeps the mock-up's behaviour, a depth per colour, with each depth taken
-from a source for clear open water and the condition stated on the card. The
-source is not chosen. Before it is, "gone" needs a meaning: the share of
-surface light that is left. If no source gives such depths, the alternative is
-a model of exponential loss per wavelength from published coefficients, which
-states that share itself. Which published coefficients is open.
+A colour is "gone" where about 1 percent of the light just below the surface
+is left, in the clearest ocean water. The depth is `ln(100) / K`, for one
+wavelength per colour, with `K` from the values Smith and Baker compiled in
+1981 (Table I, clearest natural waters). The Science page's text, figure and
+slider use these depths.
 
-The mock-up gives two answers on green, and the fact is settled at a source
-before the engine's reference table is written:
+| Colour | Wavelength | `K` per metre | Computed depth | Shown |
+|---|---|---|---|---|
+| Red | 620 nm | 0.310 | 14.9 m | 15 m |
+| Orange | 600 nm | 0.245 | 18.8 m | 20 m |
+| Yellow | 575 nm (interpolated) | 0.095 | 48 m | 45 m |
+| Green | 550 nm | 0.065 | 71 m | 70 m |
+| Blue | 475 nm | 0.0185 | 249 m | 250 m |
 
-| Where | What it says |
-|---|---|
-| `web/mockup/science.html`, the text | "by 100 m only blue and some green are left" |
-| `web/mockup/science.html`, the figure's description | "green 50 m, blue past 100 m" |
-| The slider, in `web/mockup/science.html` and `web/mockup/lab.html` | green disappears below 50 m, blue below 110 m |
+The shown depths are rounded and approximate. Yellow depends strongly on the
+wavelength chosen (29 m at 590 nm, 57 m at 570 nm). Below 480 nm the paper
+gives `K` an accuracy of +25 and -5 percent, so blue could end nearer 200 m.
+Coastal water takes the colours sooner and in a different order, and the card
+says so. The source notes are `docs/research/2026-12-25-science-openers.md`
+and, for the check against the paper,
+`docs/research/2026-12-25-science-openers-review.md` section 3.
 
-So the Science text keeps green to 100 m, and the slider and the Science
-figure end it at 50 m.
+### 3. Pressure: a fit, held to a published formula
 
-### 3. Pressure: the rule of thumb, labelled
+The instrument shows absolute pressure from
 
-V1 keeps `1 + depth / 10`, shown as absolute pressure and as "about", with the
-card saying that it includes the air above and ignores that seawater grows
-denser with depth. A published depth-to-pressure formula for seawater is the
-reference a test compares it with; the candidate, the UNESCO algorithm of
-1983, was not read for this RFC. If the difference at 11,000 m is more than the
-card's "about" can carry, the instrument uses the published formula and the
-card states the simple rule as a memory aid.
+```text
+p (bar) = 1 + d / 10 × (1 + d × 2.8e-6)      d in metres
+```
+
+It is a fit made for the mock-up, not a published formula. The added term
+stands for seawater growing denser with depth. The card states the rule of
+thumb (1 bar for every 10 m, plus 1 bar of air) and says that the figure adds
+a little with depth.
+
+The reference is the UNESCO pressure and depth formula, as tabulated in the
+source notes: a standard ocean at 0 °C and salinity 35, latitude 30° (11.37°
+for the last row), plus 1.013 bar of air. A test holds the instrument to these
+five values:
+
+| Depth | Reference | Fit | `1 + d / 10` |
+|---|---|---|---|
+| 10 m | 2.0 bar | 2.0 bar | 2 bar |
+| 100 m | 11.1 bar | 11.0 bar | 11 bar |
+| 1,000 m | 102 bar | 101.3 bar | 101 bar |
+| 4,000 m | 408 bar | 405.5 bar | 401 bar |
+| 10,935 m | 1,129 bar | 1,128 bar | 1,095 bar |
+
+The fit is within 1 percent of each. The values come from a third party's code
+of the UNESCO formula, not from the 1983 paper, and are not checked against a
+second code.
+
+### 3a. The echo timer
+
+`t = 2 × d / 1,500` seconds: down and back, straight below the ship, at one
+speed of sound. The card says that a survey measures the speed in the water,
+which varies by a few percent. The reference values are 100 m, 0.13 s;
+1,000 m, 1.3 s; 4,000 m, 5.3 s; and 10,935 m, 14.6 s.
 
 ### 4. Units, ranges and display
 
-Metres and bar only, as the mock-up has them. The ranges and steps are those
-above. Numbers are formatted for the page's language (ADR-012); the mock-up
-fixes English. Colour is never the only sign: each swatch carries its name.
+Metres, bar and seconds only. The ranges and steps are those of the Science
+page, above. Pressure shows one decimal below 100 m and whole bar from there;
+the echo time shows up to two decimals below 750 m and one from there. Numbers
+are formatted for the page's language (ADR-012); the mock-up fixes English.
+Colour is never the only sign: each swatch carries its name.
 
 ### 5. Tests
 
 - A table of reference points in a data file, each with its source and the
-  tolerance allowed, read by the unit tests.
-- The ends of each range and each threshold, on both sides of it.
+  tolerance allowed, read by the unit tests: the light depths of section 2,
+  recomputed from `K`; the five pressure values of section 3; the four echo
+  times of section 3a.
+- The ends of each range and each light threshold, on both sides of it. A
+  colour is still shown at its own depth and gone below it.
 - A test that the figure and the slider on Science read one set of constants.
+  The mock-up writes them twice.
 - A browser test that moves each slider by keyboard and reads the result.
 
 ### 6. What the later decompression engine must prove
@@ -121,9 +166,11 @@ It is after V1 and waits for the validation of the reference engine (owner,
 
 ## Alternatives considered
 
-- **A physical model of light from the start,** with a spectrum drawn over
-  depth. Set aside for V1: the mock-up shows five colours and one threshold
-  each, and V1 is what the mock-up shows. It remains the fallback of section 2.
+- **A physical model of light,** with a spectrum drawn over depth. Set aside
+  for V1: the mock-up shows five colours and one threshold each, and V1 is what
+  the mock-up shows. One wavelength per colour carries the figure.
+- **The rule of thumb alone for pressure,** `1 + d / 10`. Set aside: at
+  10,935 m it reads 1,095 bar under a text that says more than 1,100.
 - **A full seawater equation of state for pressure,** with temperature and
   salinity. Set aside: the card has one input, and inventing a water column to
   feed it adds assumptions a reader cannot see.
@@ -135,33 +182,32 @@ It is after V1 and waits for the validation of the reference engine (owner,
 
 ## Trade-offs
 
-- The pressure figure is a simplification and says so.
-- A depth per colour suggests a sharp edge where light fades gradually.
+- The pressure figure is a fit, not a published formula.
+- A depth per colour suggests a sharp edge where light fades gradually, and one
+  wavelength stands for each colour.
 - A tolerance is a judgement; the test proves agreement within it, not truth.
 
 ## Open questions
 
-1. The source of the colour depths, what "gone" means, and whether green
-   reaches 50 m or 100 m.
-2. Whether blue ends at 110 m, as the slider has it, or is "past 100 m", as
-   Science says.
-3. The published pressure reference and the tolerance.
-4. Does the pressure card round at shallow depths? With steps of 10 m every
-   value is whole; a finer step would not be.
+1. The tolerance allowed for each pressure reference value, chosen before the
+   test is written.
+2. Whether the build keeps the fit or computes the UNESCO formula itself.
+3. Whether the reference values are confirmed from the 1983 paper or a second
+   code.
 
 ## Closing evidence
 
-At the gate of part 1, the static site: the sources chosen and quoted; the
-reference table with each point's source; the tests green and red when a
-constant is changed by one; the computed difference between the simple rule and
-the published formula across the range.
+At the gate of part 1, the static site: the reference table with each point's
+source and tolerance; the tests green, and red when a constant is changed by
+one in its last digit; the computed difference between the pressure instrument
+and the UNESCO formula across the range.
 
 The engine's evidence is not part of this closing. It gets its own RFC when the
 reference engine is validated.
 
 ## How this closes
 
-- ADR: the two instruments, their formulas, sources and tests.
+- ADR: the instruments, their formulas, sources and tests.
 - The engine's proof obligations of section 6 go into that later RFC.
 
 ## Links
@@ -172,6 +218,10 @@ reference engine is validated.
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · The light depths are settled: about 1 percent left in the
+  clearest ocean water, from Smith and Baker (1981). The pressure instrument is
+  a fit held to five UNESCO values. The echo timer is added. Sources, formulas,
+  tests and open questions follow.
 - v0.3 · 2026-12-25 · In V1 the two instruments are shown inside Science and
   there is no Lab item (D44); title and scope say so. The engine and its tests
   are unchanged.
