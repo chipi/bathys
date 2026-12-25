@@ -3,20 +3,20 @@
 ## Why this exists
 
 An Atlas feature article has a fixed shape (UXS-001). This recipe is the order of work that fills it, so a new
-article matches the six that exist and every fact in it has a source.
+article matches the eight that exist and every fact in it has a source.
 
 ## Quick reference
 
 | Step | Output | Where it lives |
 |---|---|---|
 | 1. Research | A note with facts, months, places, datasets, photos, corrections | `docs/research/` |
-| 2. Place record | Facts, route, phases, notes, sources | `web/mockup/places-data.js` |
-| 3. Photos | The owner's photos first, then house graphics; one credit record each | `web/mockup/img/places/`, `credits.json` |
-| 4. Map | A regional render and the projected route points | `web/mockup/data/route-maps.json` |
-| 5. Drawing | One sketch brief, then the graphic | `web/mockup/feature.js`, later the house graphics |
+| 2. Place record | Facts, route, phases, notes, sources | `content/place/<id>.json` |
+| 3. Photos | The owner's photos first, then house graphics; one credit record each | `content/pictures.json`; files under `web/static/media/` |
+| 4. Map | A regional render and the projected route points | The route-map JSON the build reads (step 4) |
+| 5. Drawing | One sketch brief, then the graphic | `content/graphics.json`, `sketch-<id>` |
 | 6. Text | Kicker, title, dek, about 2,000 words of body blocks | `content/feature-article/<id>.json` |
 | 6a. Scientific review | A marked-up review, every mark resolved | with the research note |
-| 7. Checks | Provenance, links, screenshots | `scripts/mockup_provenance.py`, `make mockup-shots` |
+| 7. Checks | The content check, the built page | `make content-check`, `make web-check`, `/atlas/place/{id}/story` |
 
 ## Steps
 
@@ -45,28 +45,32 @@ second research pass.
 
 ### 2. The place record
 
-One record per subject in `web/mockup/places-data.js`. The same id is the key in `PLACES`, in `ARTICLES`
-(`articles-data.js`) and in `SIZES` (`feature.js`, which maps the id to its silhouette and plate). Copy this skeleton:
+The record is `content/place/{id}.json`, one file per subject (TA §contracts/curated-files, "Place"); its facts are
+sourced by the [catalogue recipe](catalogue-entry.md). The article takes the same id. Beside what every catalogue
+entry carries (`name`, `curio`, `lede`, `facts`, `card`, `sources`, `relations`), `where` and a `position`, a moving
+subject has the route its article draws:
 
-```js
-"<id>": {
-  kind: "migration",                    // or "range" for a home range
-  name: "…", where: "… to …", route: "<key>",   // <key> names the map and its points
-  photo: ["img/places/<key>.jpg", "what it shows", "author · licence"],
-  curio: "one curious sentence.", curioNote: "single",   // curioNote only when one source
-  facts: [["Label", "value"], …],       // six, for the margin
-  size: [18, "verify", "Humpback whale"],        // length in metres; "verify" until it has a source
-  months: { 1: "where they are in January", … }, // only months with a published record
-  labels: ["Place 0", "Place 1", …],    // one per route point, in the order of the map's points
-  pts: [[7, 8, 9], [6, 7], …],          // for each point, the months the subject is there
-  segs: [[0, 1], [1, 2, "dash"], …],    // legs to draw; a third value marks the leg inferred (dotted)
-  phases: [["Feeding", "#3b8a6b", [1, 2, 3]], …], // three or four; colour and months
-  callouts: [[0, "Title", "One sentence.", 10, -4], …], // at most two; the point's index first
-  mapLabels: [[24, 45, "South Pacific", "sea"], …],     // x and y in percent of the map picture
-  science: ["science.html#migrations", "Why animals migrate"], related: [[url, label], …],
-  sources: [["Label", "https://…"], …], data: "what data exist and what may be shown.",
-},
+```json
+{
+  "kind": "migration",
+  "where": "… to …",
+  "route": "<key>",
+  "size": [15, "Gray whale"],
+  "months": { "1": "where they are in January" },
+  "labels": ["Place 0", "Place 1"],
+  "pts": [[7, 8, 9], [6, 7]],
+  "segs": [[0, 1], [1, 2, "dash"]],
+  "phases": [["Feeding", "#3b8a6b", [1, 2, 3]]],
+  "callouts": [[0, "Title", "One sentence.", 10, -4]],
+  "mapLabels": [[24, 45, "South Pacific", "sea"]]
+}
 ```
+
+`kind` is `migration`, or `range` for a home range. `route` names the map and its points. `size` is the length in
+metres and the animal's name. `months` holds only months with a published record. There is one `labels` item and one
+`pts` item per route point, in the order of the map's points; `pts` says the months the subject is there. A third
+value `dash` in `segs` marks an inferred leg. `phases` are three or four; `callouts` at most two, the point's index
+first; `mapLabels` are x and y in percent of the map picture.
 
 How the map takes its colours, so the data is never bent to fit it: a leg gets the colour of the phase that holds
 a month its two end points share, or else the first month of its far end. A phase whose name contains north, south,
@@ -98,11 +102,11 @@ projected onto the picture.
    `node harness/mockup_globe.cjs 'http://127.0.0.1:5173/?tier=2' <out.png> <lon> <lat> <height in metres> 0:<lon>:<lat> 1:<lon>:<lat> …`
    Centre on the route. Use 12,000,000 m for an ocean-wide route and 1,000,000 to 2,000,000 m for a coast; the page
    frames the route itself.
-3. Save the picture as `web/mockup/img/places/map-<key>.jpg` (1600px wide) and copy the printed point positions
-   into `web/mockup/data/route-maps.json` under `<key>`: `{ "img": "…", "pos": { "0": [left, top], … } }`.
-4. The locator needs the same points on a whole-globe side. Render the side of the globe that holds the route with
-   the points named `r_<key>_<index>`, and add them to that side in `web/mockup/data/heroes-views.json`. A route that
-   fits no existing side needs a new side; hide its button on the Globe if it has no highlights of its own.
+3. Save the picture as `map-<key>.jpg` (1600px wide) with a picture record `map-<key>` in `content/pictures.json`,
+   and copy the printed point positions into the route-map JSON under `<key>`:
+   `{ "img": "…", "pos": { "0": [left, top], … } }`. That JSON is not in `content/`: it is
+   `web/src/lib/components/feature/route-maps.json`.
+4. The built page draws the route on the plain map and has no locator globe.
 5. Look at the render before using it. A southern view once came out upside down, and a close view once cut the
    route's end off.
 
@@ -111,7 +115,7 @@ projected onto the picture.
 One diagram per article, of the mechanism, not of the animal: the cool band the sardines ride, the feast and the
 fast. Write its brief as scenes a reader could check against the cited study, then make it with the house graphics
 recipe (the ink and wash diagram style). The image holds no text; its labels and note are in its record in
-`web/mockup/data/graphics.json` under `sketch-<id>`, and the page sets them. A chart of real numbers stays a chart.
+`content/graphics.json` under `sketch-<id>`, and the page sets them. A chart of real numbers stays a chart.
 
 The plate (`plate-<key>`) and the scale silhouette (`<key>`) are made the same way. An article without them still
 renders: the margin shows no plate and no scale figure.
@@ -156,38 +160,32 @@ source or by a cut. The review is kept with the research note.
 
 ### 7. Wire it in
 
-In the product the article's address is `/atlas/{kind}/{id}/story` (D3); the mock-up's is `migration.html?id=<id>`.
+The article's address is `/atlas/place/{id}/story` (D3), and it appears there when its file exists. The build reads
+the place's record from `content/place/{id}.json`, the article from `content/feature-article/{id}.json` and the
+pictures' records from `content/pictures.json` and `content/graphics.json`. The route map's dot positions are not in
+`content/`: they are the JSON the build's feature view reads (step 4). The Atlas index, the search index and the
+links of related entries are derived, so nothing else is wired. The mock-up's scripts are not edited.
 
-- `web/mockup/atlas.html`: a card in the Journeys row, and the Migrations count.
-- `web/mockup/mockup.js`: a line in the search index.
-- `web/mockup/science.html`: a link from the Science article it belongs to; the article's `science` field links back.
-- `scripts/mockup_provenance.py`: the counts in the "Route maps" and "Field sketches" descriptions.
-- `web/mockup/img/places/credits.json`: one record per photo, keyed by the file name without `.jpg`, with `file`,
-  `title`, `author_or_credit`, `licence`, `source_page_url`. A record with no author shows no credit line.
+- One picture record per photo in `content/pictures.json`.
 - Image files are not committed (`*.jpg` and `*.png` are ignored); a clone needs them fetched again from the records.
 
 ## Verification
 
 ```bash
-python3 scripts/mockup_provenance.py --check-links
-make mockup-shots
+make content-check
+make web-check
 ```
 
-The first rewrites the lists in `web/mockup/data/` (images, original work, links, sources) and checks that each link
-answers; it exits 0 even when a link fails, so read its last lines. The second opens pages on desktop and phone and
-reports failed loads, console errors and overflow; it prints PASS whenever the pages loaded, so a clean run is one
-that says 0 problems. It opens only the first article: open `migration.html?id=<id>` yourself at 1440px and 390px
-and check for console errors and sideways scroll.
-
-Then count the words, check that no two figures in the text column are adjacent, and read the article once against
-UXS-001's acceptance criteria. The scientific review (6a) is part of verification.
+Open `/atlas/place/{id}/story` at 1440px and 390px (`npm run dev` in `web/`): no console error, no sideways scroll,
+every picture with its credit line. Then count the words, check that no two figures in the text column are adjacent,
+and read the article once against UXS-001's acceptance criteria. The scientific review (6a) is part of verification:
+when every mark is resolved, `reviewed` holds `{ "on": "<date>", "file": "<review file in docs/research>" }`
+(ADR-018). Until then the page says it is not reviewed, and a release build gives it no page (ADR-019).
 
 ## Troubleshooting
 
 - **A link answers 403.** Some publishers refuse automated checks. Open it by hand, and note it; do not remove it
   from the list.
-- **`make mockup-shots` reports images that did not load, then passes on the next run.** The check's local server
-  drops requests on image-heavy pages. Run it again before looking for a broken image.
 - **Two place names collide on the map.** The later one is hidden. Shorten the names or drop a place.
-- **The locator shows the wrong side of the globe.** It picks the side where the route sits nearest the centre; a
+- **The mock-up's locator shows the wrong side of the globe.** It picks the side where the route sits nearest the centre; a
   route near an edge on every side needs a new side rendered.

@@ -2,7 +2,7 @@
 
 ## BA-00 · Introduction
 
-> v0.10 · Draft · December 2026
+> v0.11 · Draft · December 2026
 > Written last, read first. Entry point to the Bathys concept
 > package. Seven documents total.
 > What changed in v0.4: scope is narrowed to the ocean. News,
@@ -16,8 +16,10 @@
 > `docs/wip/2026-12-22-refocus-brief.md`.
 > Phase 1 close (2026-12-23): the audit of §4 ran, the glossary is
 > complete, open questions are in BA-04 §21. Status: §4.
-> Owner decision, 2026-12-23: Bathys is not an API hub. It redistributes
-> no provider data; the API is internal and MCP explains, not exports.
+> Owner decision, 2026-12-23: Bathys is not an API hub. It offers no
+> downloads and no public data API; the API is internal and MCP explains,
+> not exports. A provider's values reach its own pages only where that
+> dataset's terms allow it (D95; ADR-016).
 > What changed in v0.5 (2026-12-24): the owner's decisions of
 > 2026-12-23 and 2026-12-24 and the finished mock-up are written in. V1
 > is everything the mock-up shows, built in one pass; there are no
@@ -142,10 +144,10 @@ ADR are marked 🔶 PROPOSED. Every open question is in one list, BA-04
 
 | Document | Version | Status |
 |----------|---------|--------|
-| BA-00 Introduction | v0.8 | The owner's answers to D57 written in; glossary corrected |
-| BA-01 Vision | v0.4 | News, incidents and corpus removed; MCP deferred |
-| BA-02 Project Concept | v0.7 | The Lab after V1, the Globe's V1 layers, Pulse's strip and baselines, stories, search and credits brought to D26 to D57 |
-| BA-03 Data Catalog | v0.4 | Six ocean-specific sources added; text sources removed |
+| BA-00 Introduction | v0.11 | The owner's answers to D57 written in; glossary corrected |
+| BA-01 Vision | v0.6 | News, incidents and corpus removed; MCP deferred |
+| BA-02 Project Concept | v0.12 | The Lab after V1, the Globe's V1 layers, Pulse's strip and baselines, stories, search and credits brought to D26 to D57 |
+| BA-03 Data Catalog | v0.7 | Six ocean-specific sources added; text sources removed |
 | BA-04 Technical Architecture | v0.6 | Routes for the Globe's layers, static search, no error report, the parts of the build |
 | BA-05 Design System | v0.4 | Machine-generated label and news items removed; evidence drawer limited to data and curated evidence |
 | BA-06 Provenance & Content Pipeline | v0.4 | Provenance for data, curated content and stories; no extracted claims |
@@ -166,7 +168,7 @@ On 2026-12-24 the owner amended D2: V1 is everything the mock-up shows,
 not thin slices (ADR-011). It is one V1 and one release, built in three
 parts (D20): the static site, then the data side, then the Globe. Where this
 package names slice 1 or slice 2, read the part of V1 it describes. The
-owner's answers, D1 to D88, are recorded in
+owner's answers, D1 to D118, are recorded in
 `docs/wip/2026-12-24-owner-decisions.md`, and this package cites them by
 number.
 
@@ -344,7 +346,7 @@ paragraphs that assume nothing (D45, D60).
 ### A
 
 **Abyssal plain**
-The flat, sediment-covered floor of the deep ocean, mostly 3,000
+The flat, sediment-covered floor of the deep ocean, mostly 4,000
 to 6,000 m down. With the hills around them, these plains make up
 much of the deep seafloor.
 
@@ -382,10 +384,10 @@ The open-circuit scuba regulator co-invented by Cousteau and
 accessible.
 
 **Argo program**
-Approximately 4,000 autonomous profiling floats distributed
-across the global ocean. Each dives to 2,000m, collects
-temperature and salinity profiles, surfaces to transmit data
-via satellite, repeats every 10 days. 30+ contributing nations.
+Approximately 4,000 autonomous profiling floats distributed across
+the global ocean. Each dives to 2,000m, collects temperature and
+salinity profiles, surfaces to transmit data via satellite, repeats
+every 10 days. 30 countries operate floats.
 
 **Artefact**
 A file that belongs to an item: a raw provider file (NetCDF, GeoTIFF) or a rendered output such as a tile or texture. It has a checksum and is not a text body. See BA-06 §3.12.
@@ -456,9 +458,9 @@ Bathymetric data in Bathys comes from GEBCO and, in European and
 nearby seas, EMODnet.
 
 **Bathypelagic zone**
-The ocean depth zone from 1,000m to 4,000m. The midnight zone.
-No sunlight. Bioluminescence is the primary light source.
-Anglerfish, dragonfish, giant squid. See also: depth zone.
+The ocean depth zone from 1,000m to 4,000m. The midnight zone. No
+sunlight. Bioluminescence is the primary light source. Anglerfish,
+dragonfish. See also: depth zone.
 
 **Bathys**
 This project. Named from the Greek root *bathys*, meaning deep.
@@ -477,9 +479,9 @@ computers. Primary model in the Bathys decompression simulator.
 See also: decompression, M-value, tissue compartment.
 
 **Biological pump**
-The process by which carbon transfers from the ocean surface to
-the deep ocean via sinking organic matter. One of the most
-important climate-regulating mechanisms on Earth.
+The process by which carbon transfers from the ocean surface to the
+deep ocean via sinking organic matter. It helps regulate the amount
+of carbon dioxide in the atmosphere.
 
 **Bioluminescence**
 Light made by living things through a chemical reaction. Off
@@ -596,9 +598,9 @@ A kind of item the platform knows how to store and process. A type names its tra
 
 **Coral Triangle**
 Tropical Indo-Pacific region covering Indonesia, Malaysia,
-Philippines, Papua New Guinea, Timor-Leste, Solomon Islands.
-Over 75% of all known coral species and 3,000+ fish species.
-The most biodiverse marine region on Earth.
+Philippines, Papua New Guinea, Timor-Leste, Solomon Islands. Over
+75% of all known coral species and 3,000+ reef fish species. The
+most biodiverse marine region on Earth.
 
 **Correction history**
 The visible list of corrections and retractions that every record
@@ -700,10 +702,10 @@ Coiba (Panama), Gorgona (Colombia). A highway for hammerheads,
 whale sharks, and sea turtles tracked by satellite. Globe, Atlas.
 
 **eDNA (Environmental DNA)**
-Genetic material taken from water, sediment or air rather than
-from an organism. It can show many species that are present
-without catching any, though not all. Science (Ocean Technology),
-Atlas (species).
+Genetic material taken from water, sediment, soil or air rather than
+from an organism. It can show many species that are present without
+catching any, though not all. Science (Ocean Technology), Atlas
+(species).
 
 **Endemic**
 A species found naturally only in one specific location. The
@@ -717,10 +719,10 @@ place, observation or event. Pages are not called entity pages;
 they are Atlas pages.
 
 **Epipelagic zone**
-The ocean depth zone 0–200m. The sunlit zone. Where almost
-all marine photosynthesis occurs. Home to coral reefs, most
-commercial fish, and the phytoplankton producing half of
-Earth's oxygen.
+The ocean depth zone 0–200m. The sunlit zone. Where almost all
+marine photosynthesis occurs. Home to coral reefs and to the
+phytoplankton that produce about half of Earth's oxygen. It is
+essential for fisheries.
 
 **Essay**
 A story form: a long illustrated piece read in sequence, linking
@@ -1267,8 +1269,10 @@ HTML). Everything derived can be rebuilt from it (BA-04 §14.3).
 
 **Redistribution**
 What a source's terms let Bathys show, and the credit it must give:
-yes, conditional, no, or to verify. Bathys redistributes nothing
-(owner, 2026-12-23). Never inferred (BA-03 §0.2, BA-06 §4.2).
+yes, conditional, no, or to verify. Bathys offers no download and no
+data API (owner, 2026-12-23), and passes a provider's values to its own
+pages only where that dataset's terms allow it (D95). Never inferred
+(BA-03 §0.2, BA-06 §4.2).
 
 **Region**
 A named sea area (Marine Regions, IHO) or a cell of the 5° grid,
@@ -1557,7 +1561,7 @@ structured source (BA-03). Licence: see BA-03.
 ### X
 
 **Xenophyophore**
-A giant single-celled foraminiferan of the deep seafloor, up to 20
+A giant single-celled foraminiferan of the deep seafloor, up to 25
 cm across, among the largest single cells known. Found from about
 500 m to the trenches.
 
@@ -1572,6 +1576,9 @@ See Bühlmann ZHL-16C.
 
 ## Changelog
 
+- v0.11 · 2026-12-26 · Glossary: the eight wordings of `content/glossary.json` (D116): abyssal plain, Argo program,
+  bathypelagic zone, biological pump, Coral Triangle, eDNA, epipelagic zone and xenophyophore. "Redistributes no
+  provider data" corrected to what D95 and ADR-016 allow. Document versions in §4.
 - v0.9 · 2026-12-25 · Consolidation: the register runs to D88.
 - v0.9 · 2026-12-25 · Glossary: 101, explainer, opening picture, science article, science section and the short version
   added; chapter (Science) points to science article; Science (surface) and Lens note corrected (D60 to D62, D65, D66).

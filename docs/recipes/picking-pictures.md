@@ -141,15 +141,16 @@ photograph only at 2 or below, or when there is none.
 
 ### 6. Record the choice
 
-In `web/mockup/img/assets/credits.json`, beside the credit of each picture in use: `score` (the final score),
-`model_score`, `subject` (the model's sentence), `focal` (two numbers from 0 to 1), `picked` ("hero" or
-"gallery") and `why` (one line, the person's). Rejected candidates go in `rejected`, a list on the entry's hero
-record: the page address, the score and the reason. A picture the owner flags as bad goes there too, with the
-owner's reason, and stays out.
+In `content/pictures.json`, keyed by picture id, beside the credit of each picture in use: `score` (the final score),
+`model_score`, `subject` (the model's sentence), `focal` (two numbers from 0 to 1), `picked` and `why` (one line, the
+person's). Rejected candidates go in `rejected`, a list on the entry's hero record: the page address, the score and the
+reason. A picture the owner flags as bad goes there too, with the owner's reason, and stays out. A record also carries
+`licence_id`, `licence_url` where the licence asks attribution, `sha256` for a picture by others and `own: true` for
+ours; the shape is `content/_schema/pictures.schema.json`.
 
 A picture licensed for non-commercial use keeps that licence in `licence`, which the page prints on the credit line,
-and its record is the list the removal pass reads (D16). The build's fields for it are `licence_id` and
-`non_commercial` (TA §contracts/curated-files); the mock-up's records do not carry them yet.
+and its record is the list the removal pass reads (D16). The fields for it are `licence_id` and, where the basis is a
+decision and not the licence id, `non_commercial` or `no_derivatives` (TA §contracts/curated-files).
 
 The focal point sets the crop: the page positions the picture so that point stays in view at 16:9, 4:3 and 1:1.
 
@@ -162,7 +163,8 @@ The focal point sets the crop: the page positions the picture so that point stay
 - Every gallery has at most five items and at most one video.
 - Open the entry at 1440 and 390 pixels wide: the subject is inside the frame in the hero, the card and the
   thumbnail.
-- `python3 scripts/mockup_provenance.py` lists every picture with its credit and licence.
+- `make content-check` passes, and `make release-check` names no licence field of the picture.
+- After `make web-check`, `/credits` lists the picture with its author, licence and the pages that use it.
 
 ## Troubleshooting
 

@@ -1,6 +1,6 @@
 # PRD-007 — Sources and credits
 
-> **Status** · Draft v0.4 · 2026-12-25  
+> **Status** · Draft v0.5 · 2026-12-26  
 > **Sources** · BA-02 §2, §9; BA-06; the mock-up (`web/mockup/sources.html`, `credits.html`, `colophon.html`,
 > `library.html`); the owner's decisions D9, D11, D12, D13, D16, D19, D42, D47 to D51; RFC-007; ADR-002, ADR-008  
 > **Audiences** · developer-data-user, student-researcher, curious-non-specialist, diver (PA §audiences)  
@@ -32,11 +32,12 @@ of them stands behind the sentence the reader is looking at.
 licence. An Atlas entry has a tab of sources with "Go to the original", the operator's own page first. A fact needs
 one source, of any kind, and a primary one is preferred where it exists.
 
-**Sources.** The label "Data" in the top bar leads to the page. Its promise is one line: Bathys shows and
-credits, it never redistributes. The table answers, for each dataset, who provides it, under what licence, how
+**Sources.** The label "Data" in the top bar leads to the page. Its promise is one line: Bathys shows, credits
+and sends the reader to the provider for the data. The table answers, for each dataset, who provides it, under what licence, how
 often it changes, how fresh it is and where to get it. A source stands in the table only when its terms are read;
-what it would feed is absent until then. There are no downloads and no API documentation, and what the site's own pages
-read is limited and not offered to others.
+what it would feed is absent until then. There are no downloads and no API documentation. A provider's values reach
+the site's own pages only where that dataset's terms allow it, and what those pages read is limited and not offered to
+others.
 
 **Credits.** Pictures and datasets, each with its licence and its credit. A picture stands with the thing itself in
 small, its title, its author, a link to the original, what was changed and every page it appears on. A rights holder
@@ -93,7 +94,7 @@ first, they are how a thing gets onto the site at all.
 The frame rests on a link to the provider being enough to check what Bathys shows. Many figures are not the
 provider's figures: they are a regional average, a detected heatwave, a profile cut through a model. If a
 careful reader follows the link and cannot get from the provider's page to the number on the screen, then the
-sources are a list of acknowledgements, and "check it yourself" is not true. Serving no data, Bathys has only
+sources are a list of acknowledgements, and "check it yourself" is not true. Offering no download, Bathys has only
 the stated method to close that gap, and with no report link a reader who cannot close it has no way on the page to say
 so.
 
@@ -122,6 +123,7 @@ so.
 
 ## Changelog
 
+- v0.5 · 2026-12-26 · "Never redistributes" corrected to what D95 and ADR-016 allow.
 - v0.4 · 2026-12-25 · The chart of the opening scene starts in 2020, as V1's record does (D93).
 - v0.3 · 2026-12-25 · The Library groups sources by kind and Credits lists pictures and datasets (D47); videos and
   no-derivative pictures shown (D48); one statement on generated drawings, no briefs (D49); no list of corrections

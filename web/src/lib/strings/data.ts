@@ -12,7 +12,7 @@ export const data = {
 	},
 	sources: {
 		title: 'Sources and credits · Bathys',
-		line: 'Every dataset Bathys shows, who made it, under which licence, and where to get it from its provider. Bathys shows and credits; it never redistributes.',
+		line: "Every dataset Bathys shows, who made it, under which licence, and where to get it from its provider. Bathys shows and credits. A day's values reach your browser only where a dataset's terms allow it, and Bathys offers no downloads.",
 		table: 'Datasets',
 		columns: ['Source', 'Provider', 'Licence', 'Cadence', 'Freshness', 'Get it'],
 		empty: 'The list of datasets is not available yet.'

@@ -16,10 +16,10 @@ work that fills it. Both reviews are in `docs/research/`.
 | 1. The gate | A question, and three to five named ideas about its answer | The top of the source pack |
 | 2. Source pack | A numbers ledger, the tests of each idea, exhibits specified from published data | `docs/research/YYYY-MM-DD-story-<id>.md` |
 | 3. Write | The story in the one shape | `content/story/<id>.json` |
-| 4. Opening picture | One wide picture, in a house style its neighbours do not use | `web/mockup/img/stories/`, the two graphics records |
+| 4. Opening picture | One wide picture, in a house style its neighbours do not use | `web/static/media/`, the two graphics records |
 | 5. Review | Science statement by statement, and the form | `docs/research/…-review.md` |
-| 6. The index | The story's card, with its true counts | `web/mockup/stories-index.html` (the coordinating session) |
-| 7. Checks | No page error, no overflow, the docs check | See Verification |
+| 6. The index | The story's id in its collection; the card and its counts are built | `content/order.json` |
+| 7. Checks | No page error, no overflow, the content, web and docs checks | See Verification |
 
 Who does what when the writing is delegated: the writer does steps 1 to 3 and writes the brief for the opening
 picture into the pack; the coordinating session makes the picture and sends the story to a reviewer; the reviewer
@@ -205,11 +205,12 @@ unless it carries exactly that, so a mark left out cannot claim a review.
 ## Verification
 
 ```bash
-python3 scripts/mockup_provenance.py
+make content-check
+make web-check
 make docs-check
 ```
 
-Open `stories.html?id=<id>` at 1440px and at 390px: no page error, no sideways scroll, every table readable on the
+Open `/stories/{id}` (`npm run dev` in `web/`) at 1440px and at 390px, and its card on `/stories`: no page error, no sideways scroll, every table readable on the
 phone. Before the review, count: the words of the paragraphs and of each chapter; every `{ev:key}` has its entry
 and every entry is used; every source a claim names is in `sources`; the scorecard's rows match the verdict lines.
 

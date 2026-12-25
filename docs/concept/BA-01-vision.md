@@ -2,7 +2,8 @@
 
 ## BA-01 · Vision
 
-> v0.5 · Draft · December 2026
+> v0.6 · Draft · December 2026
+> What changed in v0.6 (2026-12-26): what Bathys passes on (D95).
 > What changed in v0.5 (2026-12-25): V1 holds data from 2020; the long
 > record is V2 (D93).
 >
@@ -74,7 +75,7 @@ Bathys has four audiences, each real and each distinct:
 
 **The student and researcher.** Someone doing marine biology or oceanography who wants a reference that is both scientifically rigorous and genuinely navigable. Every claim cited, every dataset sourced, every algorithm traceable to primary literature. The Credits and Library pages are a serious academic resource, not an afterthought.
 
-**The person who wants to know where the numbers come from.** Someone who wants the record itself, not only the story. Bathys is not an API hub and redistributes no provider data (owner, 2026-12-23): the Sources and credits page lists each source, its licence, its credit line and a link to the provider's own download. Charts and pages can be cited and shared; raw data comes from the providers. Tools that AI assistants can call (MCP) come later and explain, with citations and links; they do not hand out data.
+**The person who wants to know where the numbers come from.** Someone who wants the record itself, not only the story. Bathys is not an API hub (owner, 2026-12-23): it offers no downloads and no public data API, and passes a provider's values to its own pages only where that dataset's terms allow it (D95; ADR-016). the Sources and credits page lists each source, its licence, its credit line and a link to the provider's own download. Charts and pages can be cited and shared; raw data comes from the providers. Tools that AI assistants can call (MCP) come later and explain, with citations and links; they do not hand out data.
 
 ---
 
@@ -122,4 +123,8 @@ Jacques Cousteau's granddaughter, if she ever sees it, recognises the spirit tha
 
 ---
 
-*Bathys — BA-01 Vision · v0.4 · December 2026*
+## Changelog
+
+- v0.6 · 2026-12-26 · "Redistributes no provider data" corrected to what D95 and ADR-016 allow.
+
+*Bathys — BA-01 Vision · v0.6 · December 2026*

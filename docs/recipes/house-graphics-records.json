@@ -137,9 +137,9 @@
   },
   "plate-gray": {
     "model": "nano_banana_3",
-    "job_id": "22e112b4-a5da-40df-9c4a-4ac49b64c029",
+    "job_id": "fac194aa-d441-4f6d-a75c-9315f6b6c3ac",
     "prompt": "Scientific illustration of a single adult gray whale (Eschrichtius robustus) in exact side profile, swimming left, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey for the body and a soft pale teal for highlights, in the manner of a modern editorial natural-history plate. Anatomically accurate: robust body, narrow arched head, slate-grey skin heavily mottled with pale patches and clusters of barnacles on the head and back, no dorsal fin but a low hump followed by a row of small knuckles along the rear back, two to five short throat creases, short paddle-shaped pectoral fin, broad notched tail fluke. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
-    "check": "Corrected version. By eye: the back now shows a low rounded rise followed by knuckles and no fin-like peak; the lower jaw and throat are smooth with no long grooves. Not yet compared feature by feature with a photograph by an independent reader.",
+    "check": "Third correction, after an independent check failed the second on its flukes (docs/research/2026-12-26-corrected-drawings-check.md). By eye: low hump and knuckles, smooth throat, flukes a thin blade seen edge-on. The third version has not been checked independently.",
     "checked_by": "The coordinating session, by eye, 2026-12-26; an independent check is pending",
     "modifications": [
       "cream ground removed",
@@ -154,7 +154,8 @@
     "corrected_from_job_id": "a7e6189d-ff65-4d3f-90a9-b6cfcd071426",
     "correction_job_ids": [
       "31ffe6b6-1453-4328-b8aa-3e0bff65f9f6",
-      "22e112b4-a5da-40df-9c4a-4ac49b64c029"
+      "22e112b4-a5da-40df-9c4a-4ac49b64c029",
+      "fac194aa-d441-4f6d-a75c-9315f6b6c3ac"
     ],
     "correction": "Corrected on 2026-12-26 from the drawing of 2026-12-24: the fin-like peak on the back is redrawn as a low hump, and the long throat lines are removed. Made by editing the earlier drawing with an instruction that names only this fault and asks for everything else to stay as it is (D117)."
   },
@@ -162,8 +163,8 @@
     "model": "nano_banana_3",
     "job_id": "c66c62fe-7cb5-451d-a1cd-35e72ee0a1ba",
     "prompt": "Scientific illustration of a single adult male killer whale, orca (Orcinus orca), in exact side profile, swimming left, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-black for the body and a soft pale teal for highlights, white eye patch, white lower jaw and belly, pale grey saddle patch behind the dorsal fin, in the manner of a modern editorial natural-history plate. Anatomically accurate: very tall straight triangular dorsal fin, large rounded paddle-shaped pectoral fin, blunt rounded head. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
-    "check": "Corrected version. By eye: the flukes are a thin blade seen edge-on; dorsal fin, saddle patch, eye patch and flipper are unchanged. On a dark ground the white patches are solid (the earlier file's eye patch was partly transparent). Not yet checked by an independent reader.",
-    "checked_by": "The coordinating session, by eye, 2026-12-26; an independent check is pending",
+    "check": "Corrected version. By eye: the flukes are a thin blade seen edge-on; dorsal fin, saddle patch, eye patch and flipper are unchanged. On a dark ground the white patches are solid (the earlier file's eye patch was partly transparent). Not yet checked by an independent reader. Independent check, 2026-12-26: passes with a note: flukes correct; the dorsal fin is swept back, not the tall straight fin of an adult male.",
+    "checked_by": "An independent reader, against agency and reference photographs, 2026-12-26",
     "modifications": [
       "cream ground removed",
       "cropped to the animal",
@@ -266,8 +267,8 @@
     "model": "nano_banana_3",
     "job_id": "17111d13-1be2-4cea-92d8-11b2b184c219",
     "prompt": "A two-panel explanatory natural-history illustration, side by side with a clear empty gap of cream paper between the panels, in one consistent style: fine dark ink line drawing with a restrained two-colour wash of deep ocean blue-grey and soft pale teal, with small accents of warm coral-orange, in the manner of a modern editorial magazine science plate. LEFT PANEL, summer in sheltered inland waters: an underwater cross-section of a calm strait with forested rocky islands and conifer trees above the surface line; a family group of four killer whales (Orcinus orca, black with white eye patches and grey saddle patches, one adult male with a very tall straight dorsal fin, two females with shorter curved fins, one calf) swimming together and chasing a few large silvery Chinook salmon. RIGHT PANEL, winter on the open coast: an underwater cross-section of rough grey open ocean with a distant low coastline and a wide river mouth, rain clouds above; the same four killer whales travelling in a line through darker water, with a small scattered group of salmon ahead of them. Soft irregular watercolour edges fading into plain flat cream paper (#f4efe4). Absolutely no text, no letters, no numbers, no labels, no arrows, no frames, no border.",
-    "check": "Corrected version, second attempt. By eye: the fish are silver with no pink stripe; the winter panel has six whales of different sizes; each tail is a single thin blade. Whether the fish read as Chinook was not checked against a plate. Lower resolution than the earlier file (1493 px wide against 2200).",
-    "checked_by": "The coordinating session, by eye, 2026-12-26; an independent check is pending",
+    "check": "Corrected version, second attempt. By eye: the fish are silver with no pink stripe; the winter panel has six whales of different sizes; each tail is a single thin blade. Whether the fish read as Chinook was not checked against a plate. Lower resolution than the earlier file (1493 px wide against 2200). Independent check, 2026-12-26: passes with a note: no pink stripe and tails correct; the salmon show no readable spots, so they cannot be told as Chinook; the winter group (six) outnumbers the summer group (four), which the caption must not present as counts.",
+    "checked_by": "An independent reader, against agency and reference photographs, 2026-12-26",
     "modifications": [
       "trimmed top and bottom",
       "resized to 2200 px wide"
@@ -606,9 +607,9 @@
   },
   "sketch-marine-iguanas": {
     "model": "nano_banana_3",
-    "job_id": "9a5a3544-75a6-4c7d-8550-8e44694f57b6",
+    "job_id": "1087d149-5a8d-4bea-a50f-328ec341c6c6",
     "prompt": "An explanatory natural-history diagram in ink and watercolour wash: a cross-section of a lava shore with iguanas basking above the waterline, small ones grazing seaweed on the rock bared at low tide, and a large one feeding under water with another swimming down; no text.",
-    "check": "Corrected version, second attempt. By eye: the under-water swimmer is streamlined with its legs laid back and its body and tail in a curve; the second animal swims at the surface with its legs showing a little below. Lower resolution than the earlier file (1344 px wide against 2200).",
+    "check": "Third correction, after an independent check failed the second on the surface swimmer's legs. By eye: both swimmers are streamlined, legs laid back; a faint shape shows under the surface animal. The third version has not been checked independently. Lower resolution than the first file (1344 px wide against 2200).",
     "checked_by": "The coordinating session, by eye, 2026-12-26; an independent check is pending",
     "modifications": [
       "trimmed to the drawing",
@@ -622,7 +623,8 @@
     "corrected_from_job_id": "352e18cf-426f-42ee-8ff5-412e60a25e35",
     "correction_job_ids": [
       "ecbaddd3-bbdb-4fbf-895b-5bc6cfac6f2f",
-      "9a5a3544-75a6-4c7d-8550-8e44694f57b6"
+      "9a5a3544-75a6-4c7d-8550-8e44694f57b6",
+      "1087d149-5a8d-4bea-a50f-328ec341c6c6"
     ],
     "correction": "Corrected on 2026-12-26 from the drawing of 2026-12-24: the swimming iguana is redrawn with its legs folded against its sides, and the second swims at the surface. Made by editing the earlier drawing with an instruction that names only this fault and asks for everything else to stay as it is (D117)."
   },
@@ -786,7 +788,7 @@
       "69ceb9e3-9dd6-49eb-8a8e-eab92183b75d"
     ],
     "correction": "Corrected on 2026-12-26 from the drawing of 2026-12-24: the flukes are redrawn edge-on. Made by editing the earlier drawing with an instruction that names only this fault and asks for everything else to stay as it is (D117).",
-    "check": "Corrected version. By eye: the flukes are a thin blade seen edge-on. Not yet checked by an independent reader.",
-    "checked_by": "The coordinating session, by eye, 2026-12-26; an independent check is pending"
+    "check": "Corrected version. By eye: the flukes are a thin blade seen edge-on. Not yet checked by an independent reader. Independent check, 2026-12-26: passes with a note: flukes correct; same dorsal fin; a pale wedge under the flukes reads as a chip.",
+    "checked_by": "An independent reader, against agency and reference photographs, 2026-12-26"
   }
 }

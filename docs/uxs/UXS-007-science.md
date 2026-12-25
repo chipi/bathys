@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.5 · 2026-12-25  
+> **Status** · Draft v0.6 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/science.html`, `science-section.html`,
 > `science-article.html`, `science.js`, `science-data.js`, `science-article-data.js`, the glossary in `mockup.js`,
 > `base.css`, `flavors.css`, all read as code)  
@@ -253,8 +253,19 @@ Static appearance per state. No timing and no transitions.
 - [ ] No console errors, and no horizontal scroll at 390px.
 - [ ] Each drawn state above matches the mock-up.
 
+## As built
+
+The pages Part 1 builds differ from this contract as listed. The list is what the builders reported (commit messages
+of 2026-12-25) and the code shows; the document has not been verified against the built pages.
+
+- A science article's title still to be written is named without a link; a release names none (ADR-019).
+- "See it now" says its figure is unavailable and shows no sample figure.
+- The light, pressure and echo instruments are built on the section pages.
+- No picture zoom.
+
 ## Changelog
 
+- v0.6 · 2026-12-26 · "As built": where Part 1's pages differ. The contract is unchanged.
 - v0.5 · 2026-12-25 · Rewritten for Science as an encyclopedia on three levels: the landing, a science section opened
   by its 101, a science article in one shape with its kit of pictures and two styles (D60 to D66). The word row and
   the four chapters are gone; "short piece" and "planned" are the Empty states. The pages, scripts and stylesheets

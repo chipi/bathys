@@ -1,9 +1,9 @@
 # RFC-004 — The content model: kinds, relations, file schemas, the import, and how a kind is added
 
-> **Status** · Draft v0.10  
+> **Status** · Draft v0.11  
 > **TA anchor** · TA §components/ocean-extension · TA §components/web-app · TA §contracts/curated-files · TA §contracts/curated-import · TA §contracts/data-dictionary · TA §contracts/atlas-id · TA §constraints/every-fact-has-a-source  
 > **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-004](../adr/ADR-004-curated-content-as-files.md), [ADR-014](../adr/ADR-014-extension-owned-tables-nothing-scheduled.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-011](../adr/ADR-011-v1-scope.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-010](RFC-010-map-places-of-interest.md), RFC-014 (sources), RFC-017 (the spike), [the catalogue runbook](../recipes/catalogue-entry.md)  
-> **Closes into** · ADR (pending): kinds, relations and file schemas; ADR (pending): the import of keys  
+> **Closes into** · ADR (pending): kinds, relations and file schemas; ADR (pending): the import of keys. [ADR-019](../adr/ADR-019-content-is-files-in-two-families.md) settles the layout, the two families and the release  
 > **Closing slice** · The spike (RFC-017), then Part 1, the static site  
 > **Why this is an RFC** · The owner has decided that curated content is files and that its keys go into the extension's tables; how a file is checked, how entries relate, which mechanism imports the keys and how a kind is added have real alternatives.
 
@@ -34,6 +34,14 @@ proposal below, the section says so. Its findings are in
 [step 2](../wip/findings/spike-step-2.md),
 [step 5](../wip/findings/spike-step-5.md) and
 [step 6](../wip/findings/spike-step-6.md).
+
+## What ADR-019 settles, and what stays open
+
+[ADR-019](../adr/ADR-019-content-is-files-in-two-families.md) decides that content is files in two families, named by
+`kinds.json`, and that a release is a stricter build of the same files. This RFC stays open for the rest of its
+question: the relation vocabulary and the relation from a place to a region (§4), the import and its verification
+(§5), the id authority (§6), correction history (§7), the descriptor and the way a kind is added (§2, §8), and the
+open questions below.
 
 ## Use cases
 
@@ -164,7 +172,8 @@ fact of an entry names its source, and a written piece carries one source list
 with its review record as the proof. The files are the only home of what has
 moved: missions, assets, organizations, places, species, the picture and
 graphics records and the glossary (D84, D101). The converter from the mock-up
-and `_schema/external-ids.json` are removed. No fact names its source yet.
+and `_schema/external-ids.json` are removed. Every fact of a catalogue file names a source (release check,
+2026-12-26).
 
 The schemas as built reject a field they do not list. The shared entry is
 split, so that a place asks for no `type`, `status` or `years`; the place,
@@ -173,8 +182,9 @@ organization and species shapes are TA §contracts/curated-files.
 **Dates.** Every mission and asset carries a start year and an end year, and the
 timeline shows them at year precision (D91). The schemas hold `start_year` and
 `end_year` as `{year, sources}`, the end `null` for an entry still running
-(D101). A release asks for both and no file carries them yet, so a place's
-timeline shows no curated entry. What is left open (O106, O107) is TA
+(D101), or an `end_year_unknown` with its reason where no source gives it
+(D107). Every mission and asset file carries a start year, and a release asks
+for both. A place with no position says why (`no_position`, D108). What is left open (O106, O107) is TA
 §contracts/curated-files, "Dates".
 
 Prose (the lede, the overview, a story's beats) is sourced by the entry's
@@ -342,7 +352,7 @@ Science is an encyclopedia of science sections, each opened by its 101, holding
 science articles (D60, D61). Each is an authored JSON file in the web
 repository with its own schema, checked at build time like an entry and never
 imported: no query reads them. Both are written kinds of `_schema/kinds.json`
-(D101); no file exists yet. The file name equals the id. The two shapes,
+(D101), with 10 section files and 48 article files. The file name equals the id. The two shapes,
 with what is built and what is proposed, are TA §contracts/curated-files,
 "Science section" and "Science article".
 
@@ -481,7 +491,11 @@ unresolved references, both to `intl` (since removed, D82), so that line failed;
 facts with no source of their own; the three planted faults each exiting
 non-zero, the renamed key with the limit of §3; the import twice with no
 change, a deleted file gone and an altered row detected; the two commits equal;
-and route 8 with its page on test data. The operators' files are not written.
+and route 8 with its page on test data. The operators' files were not written at that run; 24 organization files
+exist since, and `uaf` has none (O98).
+
+On 2026-12-26 the release check finds no missing source, position or year in any catalogue file, and reports 7
+faults, each a feature article with no recorded review.
 
 The spike does not exercise real places, so position and geometry stay unproven
 until the gate of part 1, the static site, which builds the Atlas with its
@@ -505,6 +519,8 @@ source for every fact.
 
 ## Changelog
 
+- v0.11 · 2026-12-26 · ADR-019 records the layout, the two families and the release; the rest stays open. Every
+  catalogue fact names a source; `end_year_unknown` and `no_position` (D107, D108).
 - v0.10 · 2026-12-25 · The model as built (D101): two families, `kinds.json`, nine new kinds, years as `{year,
   sources}`,
   the converter and `external-ids.json` gone; a release refuses what a build shows (D98, D99). Open: the descriptor,

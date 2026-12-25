@@ -1,6 +1,6 @@
 # UXS-006 — Stories: the index and the written story
 
-> **Status** · Draft v0.5 · 2026-12-25  
+> **Status** · Draft v0.6 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/stories-index.html`, `stories.html`,
 > `mockup.js`, `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/stories · IA §url-structure · IA §shell-regions · IA §shared-tokens  
@@ -127,8 +127,19 @@ Static appearance per state. No timing and no transitions.
 - [ ] No console errors, and no horizontal scroll at 390px.
 - [ ] Each of the eight states above that is drawn matches the mock-up.
 
+## As built
+
+The pages Part 1 builds differ from this contract as listed. The list is what the builders reported (commit messages
+of 2026-12-25) and the code shows; the document has not been verified against the built pages.
+
+- Charts are plain SVG, the scorecard is built from the chapters' verdicts, and each marked claim has an evidence
+  note; the pages read with scripts off.
+- The index shows the collections of `content/order.json` and no Cousteau row (open: O105).
+- A release tells no story without a recorded review (ADR-019).
+
 ## Changelog
 
+- v0.6 · 2026-12-26 · "As built": where Part 1's pages differ. The contract is unchanged.
 - v0.5 · 2026-12-25 · ADR-017 records twelve stories and Cousteau as feature articles (D90). The row stays open (O105).
 - v0.4 · 2026-12-25 · Twelve stories; no Cousteau stories, the row open (D90; O105). The index as drawn has four rows.
 - v0.3 · 2026-12-25 · Eighteen stories, six first, in two forms for the first set (D38, D39); O40 closed and O42 open

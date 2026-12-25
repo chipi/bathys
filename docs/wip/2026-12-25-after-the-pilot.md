@@ -7,56 +7,63 @@
 ## Where the pilot leaves us
 
 Every step of the spike that can run has run. Twelve pass. One failed on a point only the owner could settle (the
-operator "International partners"; settled since, D82). One fails outright: the platform cannot draw a picture for an event, and
-Bathys draws its own (D79). One waits: scheduled jobs, until the platform's change lands on the branch Bathys is
-pinned to (D77); until then jobs are run by hand (D80).
+operator "International partners"; settled since, D82). One fails outright: the platform cannot draw a picture for an
+event, and Bathys draws its own (D79). One waits: scheduled jobs, until the platform's change lands on the branch
+Bathys is pinned to (D77); until then jobs are run by hand (D80).
 
-What exists and is kept (D23): the extension in `ocean/` with seven migrations; the web app in `web/` with the
-site's shell and Atlas entry pages prerendered from data files; the data files in `content/`, checked by a script; a
-local stack in `stack/`. The toolchain exists: make targets and CI. What does not exist: the site's surfaces as the
-mock-up draws them.
+What exists and is kept (D23): the extension in `ocean/`; the web app in `web/` with Part 1's pages; the content in
+`content/`, checked by a script; a local stack in `stack/`; make targets and CI. The Globe and Pulse are placeholder
+pages.
 
 ## The order
 
 ### 0. Close the pilot in the documents: done
 
-The spike's findings are in the technical reference and the RFCs, RFC-017 is closed into ADR-015 with its results
-table, two independent reads of the set have been made, a consolidation answered them
-([findings](findings/r11-consolidation.md)), and the later decisions are written in
-([findings](findings/r13-decisions-into-documents.md)). The [scope note](2026-12-25-v1-scope.md) is signed (D97).
-The RFCs other than RFC-017 stay open until the part that produces their evidence.
+The spike's findings are in the technical reference and the RFCs, RFC-017 is closed into ADR-015, two independent reads
+of the set have been made, a consolidation answered them ([findings](findings/r11-consolidation.md)), and the later
+decisions are written in ([findings](findings/r13-decisions-into-documents.md),
+[findings](findings/r14-part-1-into-documents.md)). The [scope note](2026-12-25-v1-scope.md) is signed (D97).
 
 ### 1. The toolchain: done
 
-Done, in commit `73d79aa`, completed in `2aa760c`, and moved to the current major versions in `cb2ba98` (D89): make
-targets for the extension's tests, the web app's lint, type check, tests and build, the content check and the stack;
-format and lint of the Python code and a secret scan (D88); CI that calls them, the content workflow among them. The
-web build validates each data file against its schema. What is not in it: a Lighthouse target and a type check of the
-Python code ([findings](findings/toolchain-2.md)).
+Done, in commit `73d79aa`, completed in `2aa760c`, and moved to the current major versions in `cb2ba98` (D89). What is
+not in it: a Lighthouse target and a type check of the Python code ([findings](findings/toolchain-2.md)).
 
-### 2. Part 1, the static site: started
+### 2. Part 1, the static site: its surfaces are built, and it is not done
 
-Where the two streams become one.
+| Slice | State on 2026-12-26 | Open in it |
+|---|---|---|
+| The shell, the split of the checks, the content moves (D84, D101) | Done | |
+| The Atlas: index, five catalogues, a page per entry (`650d826`) | Done | Full-screen gallery, videos, "Here today", record counts, ocean and depth filters |
+| Science, Stories, the feature articles (`1e0202a`) | Done | Picture zoom, the locator globe, one chart with no source |
+| Home, the Sources pages, the release flag (`e6fa94f`) | Done | Home's globe picture; the list of datasets; 572 of 841 cited sources with no kind |
+| Search (`5db4bf7`) | Done | Not tried on a phone (RFC-012) |
+| Every fact sourced and reviewed (D83, D99, D106); years and positions (D91, D98, D107, D108) | Done | None the release check sees |
+| The Science Lens (D5, `102ef95`) | Done | A note on every page (D43): 32 pages have none, 21 only behind the panel; RFC-015 question 6 |
+| The release build (`make release-build`) | Exists, fails | 7 feature articles record no review |
+| Pictures in a build from a clean checkout | Not started | No fetch command; the site's media folder holds no tracked file |
 
-| Step | Status |
-|---|---|
-| The shell: header, phone bar, footer and the mock-up's styles | Done |
-| The checks split into catalogue entries and written pieces, nine kinds added (D101) | Done |
-| First content move: organizations, picture records, graphics records, glossary ([findings](findings/m1-migration.md)) | Done |
-| Second content move: places and species ([findings](findings/m2-migration.md)) | Done |
-| Science articles, stories and feature articles move from the mock-up's scripts, in one step (D84) | Not started |
-| Home, the Atlas catalogues, feature articles, Science with the Lens, Stories, search, Sources, Credits, Colophon, Library | Not started |
-| Every fact sourced, with review (D99); positions before release (D98); start and end years (D91) | Not started |
-| The release build | Does not exist; the release check does (TA §contracts/curated-files) |
+**Done when:** as [RFC-016](../rfc/RFC-016-development-and-operations.md) §7 defines a done part; that section holds
+Part 1's state line by line.
 
-While building, pages show unsourced entries and nothing is at a public address; a release build fails on any
-unsourced fact (D99). **Done when:** as [RFC-016](../rfc/RFC-016-development-and-operations.md) §7 defines a done
-part, the release build passing among its lines.
+### The release list
 
-The content stream does not wait for this. It keeps producing written pieces in the mock-up's shape until they
-move.
+`make release-check` on 2026-12-26, its counts line:
+
+```text
+173 files, 317 facts, 441 links by id; faults: 7 (schema 0, reference 0, facts with no source 0, entries with no source 0, sample marks 0, values with no source 0, places with no 'where' 0, missing positions 0, missing years 0, missing scientific names 0, pieces not reviewed 7, pieces with no source 0, missing picture licence fields 0); source check on
+```
+
+The seven are the feature articles other than Grand Congloué. Their review findings are confirmed in their text (D109);
+each review also asks for a change in a place record, a graphics record, a picture or an interface string
+([the confirmation](../research/2026-12-25-feature-articles-review-confirmation.md)). Five drawings are since corrected
+(D117, commit `6393039`). Their [independent check](../research/2026-12-26-corrected-drawings-check.md) passes three
+with a note and fails two on one feature each: the gray whale plate's flukes and the marine iguana diagram's swimmer.
+The sardine and hammerhead plates' edges and the hammerhead map's line style remain too.
 
 ### 3. Part 2, the data side
+
+Running now: the raw files of the baseline years are being fetched (D94).
 
 - **Rights first.** The terms of each dataset are read and written down before its data is shown (D19): the sea
   surface temperature record first, since every map and every heatwave rests on it.
@@ -81,57 +88,61 @@ depends on both parts and is the largest unknown on a phone.
 
 ### Alongside all of it: the content
 
-| Kind | Have | V1 | The gap | Written today in | Only source since |
-|---|---|---|---|---|---|
-| Science articles | 8, all reviewed | 30 to 50 | 22 to 42 to write, up to three generated pictures each (D66); 3 sections lack their 101 | the mock-up's scripts | at the start of Part 1's pages (D84) |
-| Stories | 6 reviewed | 12 (D90) | 6 more, from subjects that pass the gate | the mock-up's scripts | the same |
-| Feature articles | 8 | not fixed; Cousteau's material among them (D90) | Cousteau's articles; wrecks and places need the recipe revised | the mock-up's scripts | the same |
-| Catalogue entries | 96 files: 11 missions, 32 assets, 24 organizations, 22 places, 7 species | every kind | a source on every fact; years on each mission and asset (D91); `uaf`'s file (O98) | `content/` | 2026-12-25 (D84, D101) |
-| Pictures, graphics, glossary | 60, 53 and 40 records | | 2 graphics records and 5 render pictures not moved; licence addresses | `content/` | 2026-12-25 |
-| Other | | | the Library's links sorted; group introductions; a Lens note on every page | the mock-up | not set |
+| Kind | Have | V1 | The gap | Written in |
+|---|---|---|---|---|
+| Science articles | 8 full and reviewed, 40 titles | 30 to 50 | 22 to 42 to write (D66); 3 sections lack their 101 | `content/` |
+| Stories | 6 reviewed | 12 (D90) | 6 more, from subjects that pass the gate | `content/` |
+| Feature articles | 8; 1 records its review | not fixed; Cousteau's material among them (D90) | Cousteau's articles; 7 reviews to record | `content/` |
+| Catalogue entries | 95 files: 11 missions, 32 assets, 24 organizations, 21 places, 7 species | every kind | `uaf`'s file (O98) | `content/` |
+| Pictures, graphics, glossary | 60, 55 and 40 records | | render pictures with no stated licence, not moved | `content/` |
 
-One loop makes each piece: a writer's agent from the recipe, an independent review, the review applied word for
-word, a second pass on what changed. Two things were learned that the plan must carry: no draft has passed its
-first review, and a picture's brief is reviewed before the picture is made.
-
-### The source rule
-
-A missing source does not fail the build while Part 1 is built; it fails the release build (D99). The release check
-refuses it today and no make target or workflow runs that check: with it on, 321 of 321 facts carry no source
-([findings](findings/m2-migration.md)). The facts are sourced in the files, in parallel with review (D84, D99).
+One loop makes each piece: a writer's agent from the recipe, an independent review, the review applied word for word,
+a second pass on what changed. No draft has passed its first review, and a picture's brief is reviewed before the
+picture is made.
 
 ### Before release
 
-Accessibility and performance against the visual contracts' targets; every licence and credit audited; the
-deployment, which lives outside this repository; the final design critique.
+Accessibility and performance against the visual contracts' targets; a real phone on a slow connection, which nothing
+has been tried on; every licence and credit audited; the deployment, which lives outside this repository; the final
+design critique.
 
 ## Open, for the owner
 
-Only what is open after D82 to D105.
+Only what is open after D118.
 
-1. **Who reads the dataset terms,** and what is done if a provider's terms forbid passing its values on (O99 for
-   the temperature record; D95 applies only where they allow it).
+1. **Who reads the dataset terms,** and what is done if a provider's terms forbid passing its values on (O99 for the
+   temperature record; D95 applies only where they allow it).
 2. **Licences:** the five renders of ours with no stated licence, and the three vent positions taken from a source
    whose licence bars commercial use ([findings](findings/m2-migration.md)).
+3. **Sources:** D11 admits a source of any kind, and the sourcing runs cite no wiki. Is a wiki enough where it is the
+   only page?
+4. **The glossary's review record** predates eight of its definitions (D116). Is it reviewed again?
+5. **Pictures** are tracked nowhere the site reads them: are our own drawings committed (D24, D56), and where do the
+   others live for CI?
+
+6. **Drawings:** two corrected drawings fail their check (above). Are they corrected again (D117)?
+
+7. **Lens notes:** D43 asks for a note on every page. The glossary has no term for what most of the 53 pages short
+   of it are about: new terms, or a narrower rule?
 
 Decisions the next weeks need:
 
 | # | Question | Needed by |
 |---|---|---|
-| 3 | The entry for `uaf`, and whether `cameron` is the person or the partnership (O98) | The organization pages of Part 1 |
-| 4 | Whether `years` stays beside the start and end years, and what a place's timeline lists (O106, O107) | The place timeline |
-| 5 | Three new dependencies, each needing approval: a chart library, a library for the picture variants, the translation library (TA proposes Paraglide-js) | Part 1 |
-| 6 | A type check tool for the Python code (format and lint are decided, D88) | The next extension work |
-| 7 | Where the fetched third-party pictures (D24) live for CI | The first build of Part 1 in CI that shows them |
-| 8 | What Part 1's dataset file is: `datasets.json` comes from an export command of the extension, and Part 1 needs no platform | Sources and Credits |
-| 9 | Whether the Science Lens matches its terms in the browser or at build (RFC-015) | The Lens |
-| 10 | Whether the Stories index keeps a Cousteau row (O105) | The Stories pages |
-| 11 | Who reviews the drafted prose of catalogue entries, which records no review (ADR-018) | The release |
-| 12 | How a day's evidence reaches the page, which days are held, and the colour ramps (RFC-011) | The Globe and Pulse |
-| 13 | What the baseline's thresholds keep and name as evidence (O104) | Before the baseline fetch |
-| 14 | Pulse's globe picture (O108), the range controls (O110), observation records before 2020 (O109) | Part 2 |
-| 15 | The web server at deployment: everything ran on Caddy, and TA proposes nginx | Before release |
-| 16 | A tag for the pinned platform commit, which sits on a branch others rewrite | Now; the pin can be lost |
+| 8 | The entry for `uaf`, and whether `cameron` is the person or the partnership (O98) | The organization pages |
+| 9 | Whether `years` stays beside the start and end years, and what a place's timeline lists (O106, O107) | The place timeline |
+| 10 | Whether the Stories index keeps a Cousteau row (O105); the two forms of story and article (O42) | The Stories pages |
+| 11 | Whether a heatwave, a float and an institute are places (O50, set aside) | The Atlas and the Globe |
+| 12 | Two new dependencies, each needing approval: a library for the picture variants, the translation library | Part 1 and after V1 |
+| 13 | A type check tool for the Python code | The next extension work |
+| 14 | What Part 1's dataset file is: `datasets.json` comes from an export command of the extension | Sources and Credits |
+| 15 | Who reviews the drafted prose of catalogue entries, which records no review (ADR-018) | The release |
+| 16 | How a day's evidence reaches the page, which days are held, and the colour ramps (RFC-011) | The Globe and Pulse |
+| 17 | What the baseline's thresholds keep and name as evidence (O104) | Before the baseline is computed |
+| 18 | Pulse's globe picture (O108), the range controls (O110), observation records before 2020 (O109) | Part 2 |
+| 19 | The second sea imagery set (O95); for V2, the depth of the past (O96, O97) | Part 3 and V2 |
+| 20 | The web server at deployment: everything ran on Caddy, and TA proposes nginx | Before release |
+| 21 | A tag for the pinned platform commit, which sits on a branch others rewrite | Now; the pin can be lost |
 
 ## Not covered
 
@@ -140,6 +151,8 @@ the platform's scheduled jobs arrive before Part 2 needs them.
 
 ## Changelog
 
+- 2026-12-26 · Part 1 slice by slice, the release check's counts, the baseline fetch running, and the open list trimmed
+  to what D106 to D118 leave.
 - 2026-12-25 · D94 to D105: the scope signed (D97); Part 1 started, with the shell, the split of the checks and both
   content moves done; the source rule decided (D99); day files built and tiles removed (D96); the open list trimmed.
 - 2026-12-25 · D89 to D95: steps 0 and 1 shown done, the sign-off apart; Part 2 loads from 2020 with the baseline

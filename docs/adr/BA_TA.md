@@ -1,11 +1,11 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.18 · 2026-12-25  
+> **Status** · v0.19 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
 > [owner's decisions](../wip/2026-12-24-owner-decisions.md), ADR-001 to
-> ADR-018, the draft RFCs, the mock-up in `web/mockup/`, prototype 02
+> ADR-019, the draft RFCs, the mock-up in `web/mockup/`, prototype 02
 
 TA holds what is true about the architecture: the components, the data
 shapes between them, the non-negotiable constraints, the locked stack
@@ -34,9 +34,9 @@ what it found is in the results table of RFC-017 and in the findings notes it
 links. V1 is everything the mock-up
 shows: one V1 and one release, built in three parts after the spike (D20;
 §map). V1 is an MVP on real data from 2020 only; the long record is V2
-(D93). D1 to D105 are the answered rows of the
+(D93). D1 to D118 are the answered rows of the
 [owner's decisions](../wip/2026-12-24-owner-decisions.md). Its open rows are
-O42, O50, O95 to O99, O102 and O104 to O110.
+O42, O50, O95 to O99 and O104 to O110.
 
 ## components
 
@@ -103,26 +103,56 @@ A prerendered page shows its authored content without any route. A panel
 that cannot reach its route says the data is unavailable (BA-04 §7.3;
 run, steps 6 and 13).
 
-Built so far (run, steps 3, 4, 6 and 13):
+Part 1's surfaces are built, the Science Lens last (commit `102ef95`); Part 1 is
+not done ([its state](../wip/2026-12-25-after-the-pilot.md)). What the app
+serves, every page prerendered:
 
-- the entry page `/atlas/{kind}/{id}`, prerendered from `content/`, with its
-  facts, its own relations and its sources; a place page also calls route 8;
-- one shell at `/atlas/event/`, which reads the id from the address and calls
-  route 5;
-- `release.json`, the commit the site was built from, to compare with route 17;
-- one module that calls routes (`web/src/lib/api.ts`), always on the page's own
-  origin, with an 8 s limit and a "Try again" button. It always sends
-  `baseline=1982-2011`: reading the reader's choice from the address is not
-  built.
+| Address | What it is |
+|---|---|
+| `/` | Home: the lead story, featured pieces chosen by the most linked entry of a kind, real counts, and the ocean-today figures in their unavailable state. No globe picture: it has no record |
+| `/globe`, `/pulse` | A page that says the surface comes in a later part |
+| `/atlas`, `/atlas/{kind}` | The index and the five catalogues. An entry reached directly fetches its catalogue's cards from `/index/{kind}.json` |
+| `/atlas/{kind}/{id}` | One page per catalogue file, shown as the panel: facts, relations, pictures, sources; a place page also calls route 8 |
+| `/atlas/place/{id}/story` | A feature article: plate, sketch, scale figure, month strip and route map on a plain ground |
+| `/atlas/event/` | One shell for every event, which reads the id from the address and calls route 5 |
+| `/science`, `/science/{section}`, `/science/{section}/{article}` | The landing with the glossary, ten section pages with the light, pressure and echo instruments, and each full science article. A title still to be written is named without a link |
+| `/stories`, `/stories/{id}` | The index and the written stories: verdicts, charts as SVG, a scorecard built from the verdicts, an evidence note behind each marked claim |
+| `/data` | The Sources page: the table's headings and a line saying the list of datasets is not available yet |
+| `/credits`, `/colophon`, `/library` | Generated from the content at build (`web/src/lib/server/manifests.ts`): every picture and drawing a page shows, what Bathys makes itself, and every cited source once |
+| `/search/...` | The search index (§components/search-index) |
+| `/lens/terms.json` | The Lens's terms and notes, fetched when the Lens is on (§components/science-lens) |
+| `/release.json` | The commit the site was built from, to compare with route 17 |
 
-The web build validates each data file against its kind's schema with Ajv
-(`web/src/lib/server/schema.ts`), and a file that breaks its schema, or a
-folder with no schema, fails it (tests in `web/tests/build.test.ts` and
-`web/src/lib/server/content.test.ts`; `make web-check`). It also checks that the
-id is the file's name and that a relation's target exists where the target's
-kind has files (§contracts/curated-files). It does not check sources or reviews,
-and it has no release mode. With scripts off the event shell says it
-needs them, and a place's timeline is a heading over an empty space.
+Not built of Part 1's surfaces: the full-screen gallery, videos, "Here today",
+record counts, the Atlas index's ocean and depth filters, picture zoom, and the
+locator globe beside a route map. A "See it now" box of a science article says
+its figure is unavailable and shows no sample. A destination no route serves is
+shown without a link, since a dead link fails the prerender.
+
+The loaders are `web/src/lib/server/`: `files.ts` reads `content/` (or
+`BATHYS_CONTENT_DIR`) once per build and fails on a folder `kinds.json` does not
+list; `schema.ts` validates each file with Ajv; `content.ts`, `catalogue.ts`,
+`editorial.ts`, `glossary.ts`, `media.ts` and `refs.ts` give the routes their
+records; `manifests.ts` and `search-index.ts` make the generated pages and the
+index from the same views. A picture whose record names a file that is not in
+the media folder renders nothing. The route maps' dot positions are not in
+`content/`: they are `web/src/lib/components/feature/route-maps.json`. The build
+reads no file of the mock-up.
+
+**The release flag.** `BATHYS_RELEASE=1` (`release.ts`; ADR-019) names no title
+still to be written, and gives a science article, story or feature article with
+no recorded review no page, link or search record.
+
+One module calls routes (`web/src/lib/api.ts`), always on the page's own origin,
+with an 8 s limit and a "Try again" button. It always sends
+`baseline=1982-2011`: reading the reader's choice from the address is not built.
+
+A file that breaks its schema, or a folder with no schema, fails the web build
+(tests in `web/tests/build.test.ts` and
+`web/src/lib/server/content.test.ts`; `make web-check`). The build does not
+check sources or reviews (§contracts/curated-files). With scripts off the event
+shell says it needs them, and a place's timeline is a heading over an empty
+space.
 
 | Address or behaviour | Rule |
 |---|---|
@@ -147,25 +177,28 @@ RFC-008).
 
 ### science-lens
 
-A way from any surface into the science behind what is shown (D5). Proposed
-here, from the mock-up (`web/mockup/mockup.js`, function `scienceLens`); no
-RFC carries it.
+A way from any surface into the science behind what is shown (D5). Carried by
+RFC-015 §4; built in commit `102ef95` (`web/src/lib/lens.ts`,
+`web/src/lib/components/shell/ScienceLens.svelte`, `web/src/routes/lens/`).
 
 - Its state travels in the address, `lens=on`. It is not stored, and the
   links on a page keep it.
-- With it on, terms on the page, and in an open entry panel, are marked and
-  a note beside the page shows one at a time.
-- A note is a glossary entry, with a link to its science article where there
-  is one.
-- What is marked comes from the Lens vocabulary file
-  (§contracts/curated-files). The mock-up hard-codes the list of term
-  patterns in that function.
+- With it on, the first occurrence of each Lens term in the running text of a
+  page, an open entry panel first, is marked. A mark opens a note with one line
+  and a link to the science article, section or glossary term; Previous and Next
+  move between the page's marks.
+- Marks are matched in the browser, on whole words, never in a link, a heading
+  or a credit line, never on a Science page, and never to a page a release
+  withholds.
+- What is marked comes from `content/lens.json`
+  (§contracts/curated-files), 15 terms, through one prerendered file fetched only
+  when the Lens is on.
 
-Every page has at least one note before V1. The message for a page with
-nothing to mark stays as a safety net, and an empty Lens on a launch page is
-a gap to fill (D43). Open: whether marks are matched in the browser, as in
-the mock-up, or resolved at build, which does not reach the blocks filled
-from routes.
+Every page is to have at least one note before V1 (D43), and it does not: 32
+pages have no mark and 21 entry pages have marks only behind the open panel,
+both lists held by `web/src/routes/lens/coverage.test.ts`. The glossary has no
+term for what most of those pages are about. The message for a page with nothing
+to mark stays as a safety net.
 
 ### globe-engine
 
@@ -218,15 +251,20 @@ full grid out of it); §contracts/data-dictionary registers them (RFC-014).
 
 ### search-index
 
-A static full-text index of the curated content, built with the site:
-name, one line, address and kind per entry, glossary terms and data
-sources among them, and every word of every article and entry. It needs
-no route. Locked: V1 search is a static index (D7) and it is full text
-(D27). Proposed (RFC-012): each record also carries `aliases` (a
-scientific name, an acronym, a former name); per locale the index is split
-into names, words and passages, in files named with a content hash and
-fetched as a search needs them; a result found in the text carries a
-snippet. Its size is not measured.
+A static full-text index of the curated content, built with the site and
+matched in the browser. It needs no route. Locked: V1 search is a static index
+(D7) and it is full text (D27). As built (`web/src/lib/server/search-index.ts`,
+`web/src/lib/search/`; RFC-012 stays open): one record per Atlas entry, feature
+article, story, science section, full science article, glossary term and page,
+with its name, aliases, one line, address and group; `/search/names.json`, eight
+word files `/search/words/{n}-{hash}.json` chosen by a hash of the whole word,
+and one passage file per record, `/search/passages/{hash}.json`. Opening the
+dialog fetches the names and then every word file; a passage file is fetched for
+a result shown. No request carries the query and nothing is stored. No record is
+made for a data source, since no dataset list exists yet, and the index has no
+locale. A build of commit `42c6b58` gives names of 33 KB (12 KB gzipped), words
+of 346 KB in 8 files (116 KB) and passages of 328 KB in 181 files (155 KB). No
+real phone has been tried.
 
 Platform search over places and events that come from data follows when
 the platform can index an extension's content. By a reading of the
@@ -512,7 +550,7 @@ As the code serves them. A 404 body is `{"detail": ...}`.
 | # | Behaviour |
 |---|---|
 | 5 | `baseline` is checked (another value is 422) and chooses nothing: an event's id carries its baseline, so a shared link works without it. A retracted event is answered, `status` `retracted`. An id that is unknown, or whose dataset is not cleared, is 404. `state` is always `current`: `late` waits for a run record (RFC-001). `place_id` is the first place by id that has a relation to the event's region, which differs from §contracts/curated-import; see there |
-| 8 | A curated entry is every record with a relation to the place. Its day is the relation's `on`, else the record's `date_start`, which is 1 January of its `start_year`; an entry dated from a year carries `precision: "year"`, and no other entry has the field (D91). With neither it is not listed. No mission or asset file carries a `start_year` yet (§contracts/curated-files). An event is one whose `region_id` is a region the place has a relation to, of the chosen baseline or none, not retracted, of a cleared dataset; `other_region_ids` and `merged_into` are not read, and the vocabulary has no relation from a place to a region, so no real event is listed either. At most 200 entries, the newest kept, with no `truncated` field. 404 for an id with no place record; 503 when the database is unreachable. `state` is always `current` |
+| 8 | A curated entry is every record with a relation to the place. Its day is the relation's `on`, else the record's `date_start`, which is 1 January of its `start_year`; an entry dated from a year carries `precision: "year"`, and no other entry has the field (D91). With neither it is not listed. Every mission and asset file carries a `start_year` (§contracts/curated-files). An event is one whose `region_id` is a region the place has a relation to, of the chosen baseline or none, not retracted, of a cleared dataset; `other_region_ids` and `merged_into` are not read, and the vocabulary has no relation from a place to a region, so no real event is listed either. At most 200 entries, the newest kept, with no `truncated` field. 404 for an id with no place record; 503 when the database is unreachable. `state` is always `current` |
 | 14 | §contracts/point-lookup. At most 50 areas, lowest id first, with no `truncated` mark. `state` is `unavailable` when no area of a cleared dataset is held at all, else `current`, so an empty list means no area here only where there are areas to look in. `public, max-age=3600, s-maxage=86400` |
 | 17 | The newest import run that `succeeded`; a failed run also leaves a row and is skipped. 404 when none has succeeded. `no-store` |
 | 25 | The day's newest file (`ETag` the revision, daily class); with `rev`, that file (`public, max-age=31536000, immutable`). 304 to `If-None-Match`. 404 with `no-store` for a day not written, a `rev` that is not 16 hex digits or not on disk, a dataset whose `show` is not `yes`, or a day whose evidence record is gone; 503 when the file cannot be read |
@@ -663,7 +701,7 @@ and every other column is not null. A proposed table's row is a proposal.
 | `ocean_detection_day` | **`method_version`**, **`baseline`** (text, D37), **`day`** (date), `product_state` (text?), `file_name`, `sha256`, `evidence_id`. Proposed (RFC-014) |
 | `ocean_event_status` | **`id`**, `event_id`, `at` (timestamptz), `status`, `source` (text?), `evidence_id` (int?) |
 | `ocean_correction` | **`id`**, `subject_kind`, `subject_id` (text), `at` (timestamptz), `field`, `old`, `new`, `reason` (text) |
-| `ocean_curated_record` | **`kind`** (the folder), **`id`** (the file's slug), `subkind` (text, the file's `kind`), `lon`, `lat` (float?), `geometry` (json?), `min_lon`, `min_lat`, `max_lon`, `max_lat`, `depth_m` (float?), `position_precision` (text?), `date_start`, `date_end` (date?), `record_hash` (text), `import_id` (int, the run that last wrote the row), `external_id` (text?, to match a provider's record). The platform's id, a second key (D41; `platform_id` in the file), gets a column when a query reads it, and none does yet (RFC-004). `date_start` and `date_end` are 1 January of the file's `start_year` and 31 December of its `end_year`; no file carries either year yet, so both are null in every row. Place files carry positions. `depth_m` holds an asset's `depth`, what it is rated for, where it is meant as how deep a place lies |
+| `ocean_curated_record` | **`kind`** (the folder), **`id`** (the file's slug), `subkind` (text, the file's `kind`), `lon`, `lat` (float?), `geometry` (json?), `min_lon`, `min_lat`, `max_lon`, `max_lat`, `depth_m` (float?), `position_precision` (text?), `date_start`, `date_end` (date?), `record_hash` (text), `import_id` (int, the run that last wrote the row), `external_id` (text?, to match a provider's record). The platform's id, a second key (D41; `platform_id` in the file), gets a column when a query reads it, and none does yet (RFC-004). `date_start` and `date_end` are 1 January of the file's `start_year` and 31 December of its `end_year`; `date_end` is null where the entry is running or states `end_year_unknown`. Every mission and asset file carries a `start_year`; no import of those files has been run since they were added (not verified on any database). A place with `position` gets `lon` and `lat`. `depth_m` holds an asset's `depth`, what it is rated for, where it is meant as how deep a place lies |
 | `ocean_curated_relation` | **`from_kind`, `from_id`, `relation`, `to_kind`, `to_id`** (text), `on` (date?). `on` is not in the key (§contracts/curated-files, "Dates"). Proposed (RFC-004): `to_kind` may be `region`, which is where the `place_id` of routes 4, 5 and 7 comes from; the vocabulary has no such relation yet |
 | `ocean_import` | **`id`** (int), `commit` (text?), `imported_at` (timestamptz), `status` (text, `succeeded` or `failed`), `counts` (json) |
 | `ocean_float` | **`platform_id`** (text), **`profiled_at`** (timestamptz), `lon`, `lat`, `max_depth_m`, `evidence_id` |
@@ -809,7 +847,7 @@ Six single files stand at the root, each with a schema: `glossary.json`,
 `data-views.json`. The import reads none of them; the check and the web build
 read those that exist.
 
-| Shape | Place under `content/` | Today, 2026-12-25 | A fact, for D11, is |
+| Shape | Place under `content/` | Today, 2026-12-26 | A fact, for D11, is |
 |---|---|---|---|
 | Mission | `mission/{id}.json` | 11 files | one item of `facts`; the prose is covered by the file's source list |
 | Asset | `asset/{id}.json` | 32 files | as a mission |
@@ -817,14 +855,16 @@ read those that exist.
 | Place | `place/{id}.json` | 21 files; the mock-up's sample heatwave record did not move | as a mission |
 | Species | `species/{id}.json` | 7 files | as a mission |
 | Picture records | `pictures.json` | 60 records | the credit and licence |
-| Graphics records | `graphics.json` | 53 records; 2 of the mock-up's are not in it | what the drawing shows, checked against `reference` |
-| Glossary | `glossary.json` | 40 terms | the definition; the file has one source list |
-| Science section, science article, story, feature article | `{kind}/{id}.json` | Schema only; the mock-up holds them until Part 1 builds their pages (D84) | the piece: one source list; the review record is the proof (D83) |
-| Reading order, Lens words, data views | `order.json`, `lens.json`, `data-views.json` | Schema only | none |
+| Graphics records | `graphics.json` | 55 records | what the drawing shows, checked against `reference` |
+| Glossary | `glossary.json` | 40 terms, reviewed | the definition; the file has one source list |
+| Science section | `science-section/{id}.json` | 10 files; 7 have a 101, each reviewed | the piece: one source list; the review record is the proof (D83) |
+| Science article | `science-article/{id}.json` | 48 files: 8 full and reviewed, 40 titles to write | as a section |
+| Story | `story/{id}.json` | 6 files, reviewed | as a section |
+| Feature article | `feature-article/{id}.json` | 8 files; 1 records its review | the piece; its sources are its place's |
+| Reading order, Lens words, data views | `order.json`, `lens.json`, `data-views.json` | In place | none |
 
-Places and species moved on 2026-12-25
-([findings](../wip/findings/m2-migration.md)). For a written piece the
-statement-by-statement tie to a source is in the source pack and the review in
+The written pieces moved on 2026-12-25 (D84). The statement-by-statement tie of
+a written piece to a source is in the source pack and the review in
 `docs/research/`, not in the file.
 
 #### Catalogue entries
@@ -911,7 +951,7 @@ all optional in the schema and written as the recipe has them:
 | `phases` | `[name, colour, months]` list |
 | `callouts` | `[point, title, text, dx, dy]` list, at most two |
 | `mapLabels` | `[x, y, text, type]` list, x and y in percent of the map |
-| `size` | `[length in metres, mark, name]`, for the scale figure |
+| `size` | `[length in metres, name]`, for the scale figure; the schema also takes a mark between the two |
 
 Relations: `see_also` (the mock-up's `related`); a science article states
 `explains` to the place (the mock-up's `science`); assets state `dived_at` and
@@ -934,7 +974,7 @@ decided (RFC-004). Assets state `operated_by` and missions `run_by` or
 As built (`species.schema.json`; 7 files). Curated cards only: one for each
 species an article, place or story names. `kind` is `fish`, `shark`, `whale` or
 `reptile`. `scientific_name` carries its own sources and is shown beside the
-animal's name (D53); no name has a source yet, and a release refuses that. A
+animal's name (D53); each of the seven names a source. A
 species keeps its own copy of the facts it shares with a place, with their
 sources (D101), and states `lives_at` to a place. Its feature articles are
 derived from the article's `about`.
@@ -978,8 +1018,23 @@ workflow run it, that is all. Without it, the **release check** also refuses
 - a graphic's label with no position.
 
 A planned science article and a science section with no 101 are not asked for a
-review. No make target or workflow runs the release check, and no release build
-exists (§constraints/every-fact-has-a-source).
+review. `make release-check` runs it and `make release-build` runs it before a
+web build with `BATHYS_RELEASE=1` (ADR-019). No workflow runs either, and CI
+runs `make content-check`, with the source check off, because a release is
+expected to fail while anything is unreviewed. On 2026-12-26 the release check
+reports 7 faults over 173 files and 317 facts, each a feature article with no
+recorded review; no fact, value, position, year or picture licence field is
+missing.
+
+**What a fact has a source means in practice** (D83). In the catalogue, each
+fact, and each `start_year`, `end_year`, `position` and `scientific_name`,
+names the ids of sources of its file; the check sees that an id is named and not
+that the page says it. That is the sourcing method's work: an independent
+reviewer opens every cited page
+([the catalogue recipe](../recipes/catalogue-entry.md)). Where good sources
+disagree the citation comes off and the owner decides (D106). In writing, a
+piece names its sources once and its review record is the proof that each
+statement was checked (ADR-018).
 
 Proposed (RFC-004): each kind has one descriptor, a data file: its name,
 sub-kinds, schema, the facts its card shows, its tabs, which fields are
@@ -1010,8 +1065,8 @@ entry: layer, `tier_max`, track stops, `on_land`.
 
 #### Written pieces
 
-As the schemas have them; no file exists yet, and the mock-up and the recipes
-hold the pieces until Part 1 (D84). Every piece has `id` and may carry
+As the schemas have them, and as the files in `content/` hold them (D84). Every
+piece has `id` and may carry
 `reviewed`, `checked` `{on, by}` and `sources` (the entry's shape; `kind` is
 optional). `reviewed` is `false` or `{on, file}`, the review's date and its file
 in `docs/research/`. A link is by id, never by page address; the build makes the
@@ -1071,9 +1126,9 @@ one is `graphics.json`; the other stays beside the recipe,
 | `style` | yes | a style of the recipe; in use: `flat silhouette`, `ink and wash`, `ink and wash diagram`, `blueprint`, `logbook`, `luminous cross-section`, `encyclopedia cutaway` |
 | `date` | yes | date |
 | `tool` | yes | string, the generic words `image model`, naming no product |
-| `reference` | yes | `{file, url, licence}`, what it was checked against: its source |
+| `reference` | yes | `{file, url?, licence?}`, strings: what it was checked against, its source |
 | `name`, `sci`, `look`, `note` | no | string |
-| `labels` | no | list of `[x, y, title, text]`, x and y in percent, or of `[title, text]` |
+| `labels` | no | list of `[x, y, title, text]`, x and y in percent, or of `[title, text]`. A label needs no position: the page shows it as a titled line above the drawing (D113) |
 | `length_m` | no | number |
 | `modifications` | no | string[]. The recipe puts it in the served record; no served record has it, and RFC-007 §6 does not list it |
 
@@ -1085,9 +1140,8 @@ The marks and keys of a science article's explainer are in the article
 (`figs`), not in this record.
 
 `sha256` is what the fetch command checks a picture by others against (D24;
-§constraints/hermetic-build). The records in `pictures.json` of the pictures
-that moved carry it; 25 lack a `licence_url` their licence asks
-([findings](../wip/findings/m1-migration.md)). The credit of the owner's own
+§constraints/hermetic-build). All 60 records of `pictures.json` carry it, six
+are marked `own`, and the release check finds no licence field missing. The credit of the owner's own
 photographs keeps the owner's name (D103).
 
 `licence_id`, `non_commercial` and the model record carry D16: a picture or
@@ -1102,9 +1156,10 @@ the job are in the record beside the recipe and are never served (D12, D49);
 the Colophon makes one statement per section (D49). Five of our renders have no
 picture record, since no licence is stated for them.
 
-The Credits, Colophon and Library pages read generated manifests
-(`images`, `links`, `sources`, `original-work`); their shapes are
-RFC-007's.
+The Credits, Colophon and Library pages are made at build from these records
+and the pages (`web/src/lib/server/manifests.ts`); no manifest file is written.
+RFC-007 proposes manifest files (`images`, `links`, `sources`,
+`original-work`).
 
 ### dataset-snapshot
 
@@ -1267,7 +1322,11 @@ of the owner's decisions; the others are not in that register.
 | A heatwave, a float and an institute as places | O50 |
 | What sources a science section's 101 needs; D83 does not name it, and a release asks a list of a section that has a 101. The glossary is sourced as one file (D101) | not listed |
 | The review of catalogue entries' drafted prose: no field records it (ADR-018) | not listed |
-| A release build: the release check exists and no target, workflow or web build runs it (D99) | not listed |
+| No workflow runs the release check or the release build (D99; ADR-019) | not listed |
+| The built site writes `sessionStorage` through the framework's router, against §constraints/no-browser-storage | not listed |
+| 32 pages have no Lens note and 21 have one only behind the panel (§components/science-lens) | D43 |
+| The folder the site reads pictures from, `web/static/media/`, is ignored and holds no tracked file, our own drawings among them, and no fetch command exists, so a build from a clean checkout shows no picture (§constraints/hermetic-build; D24, D56) | not listed |
+| The line of the Sources page says Bathys "never redistributes" (`web/src/lib/strings/data.ts`), though values are passed on where a dataset's terms allow it (D95) | not listed |
 | Which of the two sea imagery sets ships, after a side-by-side comparison (D55) | O95 |
 | The operator key with no organization entry, `uaf`, and whether `cameron` is the person or his partnership. The two missions of the former key `intl` name no operator (D82) | O98 |
 | Whether OISST's terms are read again, and by whom, before any map is shown publicly. BA-03 §1.3 records them as read on 2026-12-23 and showable; the spike set `show` to `yes` on the development database on that record | O99 |
@@ -1277,7 +1336,6 @@ of the owner's decisions; the others are not in that register.
 | A relation from a place to a region; a relation from a place to a region; `on` in a relation's key | not listed |
 | Route 5's `place_id` with several places: the code gives the first, the rule gives none | not listed |
 | Whether `curated-import` and `dataset-show` are jobs, which would write a run record (D54) | not listed |
-| The register still lists when the kinds with no file move as open; all of them have moved (D101) | O102 |
 | `ocean_evidence` has no provider, so the join for credit is on `dataset_id` alone | not listed |
 | Two DOIs for OISST in one answer: the credit cites `10.7289/V5SQ8XB5`, `dataset_doi` and the file's own metadata give `10.25921/RE9P-PT57` | not listed |
 | The error estimate in the rows and in evidence `variables` (D36); the day file carries it for the cursor (D95) | not listed |
@@ -1335,15 +1393,16 @@ any kind is enough, a primary source preferred. Nothing in the mock-up is
 dropped, the 25 facts of D104 apart. **While building, pages show unsourced
 entries and nothing is at a public address; a release build fails on any
 unsourced fact** (D99), and on what else the release check asks
-(§contracts/curated-files, "What the checks ask"). A place may be without a
-position until then (D98). A layer or figure with no source, or with unread
+(§contracts/curated-files, "What the checks ask"). Sourced is per fact in the
+catalogue, with an independent check of each citation, and per piece in writing,
+with the review record as the proof (D83). A place states a position or why it
+has none (D98, D108). A layer or figure with no source, or with unread
 terms, is absent from V1 and never shown with sample data; it stays in the
-plan. (Owner, 2026-12-24, D11 and D19; ADR-011.) The check is
-`scripts/content_check.py`; `make content-check` and the Content workflow run it
-with the source check off, the web build checks schemas and not sources, and no
-release build exists yet. No fact of a catalogue file names its source yet: 321
-of 321 ([findings](../wip/findings/m2-migration.md)). The sources are added in
-the files (D84), in parallel with review (D99).
+plan. (Owner, 2026-12-24, D11 and D19; ADR-011, ADR-019.) The gate is the
+release check, `make release-check`, which `make release-build` runs first;
+`make content-check` and the Content workflow run the same script with the
+source check off, so that an unreviewed piece does not turn CI red, and the web
+build checks schemas and not sources.
 
 ### hermetic-build
 
@@ -1423,7 +1482,9 @@ it (owner, 2026-12-24).
 
 The web app uses no cookies, no localStorage and no sessionStorage. The
 quality tier is detected again on each visit. Locked (owner, 2026-12-23;
-BA-04 §4.1, §20).
+BA-04 §4.1, §20). No code of the app's own writes any of them; the framework's
+client router writes `sessionStorage` in the built site (open:
+§contracts/open-points).
 
 ### rights-never-inferred
 
@@ -1486,7 +1547,7 @@ BA-04 §2.
 | Raw data layout | Raw provider files, region aggregates in Postgres | Locked (raw, Postgres); Proposed (grids) | BA-04 §14.3 |
 | Web server, local | Caddy (the image `caddy:2.11.9`, `stack/compose.yml`) in `stack/`: the built site, the forwarded routes, compression | In place | D78; RFC-017 step 8 |
 | Web server, deployment | nginx serving the static build and the tiles; whatever serves must do what §contracts/public-posture lists | Proposed | BA-04 §8 |
-| Search | Static full-text index built with the site; platform search after V1 | Locked (V1) | D7, D27; RFC-012 |
+| Search | Static full-text index built with the site, matched in the browser, no library; platform search after V1 | Locked (V1); in place | D7, D27; RFC-012 |
 | Translation | The owner's translation service at build time, fourteen locales | Locked | ADR-012 |
 | Internationalisation library | Paraglide-js | Proposed | BA-04 §12.2 |
 | Lint and format, web app | ESLint `eslint` 10.17.0, `eslint-plugin-svelte` 3.24.1, `@eslint/js` 10.0.1, `typescript-eslint` 8.77.0, `eslint-config-prettier` 10.2.0, `globals` 17.15.1; `prettier` 3.10.3, `prettier-plugin-svelte` 3.5.2 | In place | D81; `web/package.json` |
@@ -1529,18 +1590,18 @@ used.
 | RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.9 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
 | RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.9 | ADR (pending) | Part 2, the data side | OQ-39 |
 | RFC-003 | Observation uncertainty: stored and shown | Draft v0.5 | ADR (pending) | Part 2, the data side | OQ-40 |
-| RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.10 | ADRs (pending) | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
+| RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.11 | ADRs (pending); ADR-019 settles layout and release | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
 | RFC-006 | MCP: explain, not export (deferred) | Draft v0.2 | ADRs (pending) | After V1 | OQ-16, OQ-17 |
-| RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.9 | ADRs (pending) | Part 1, the static site | none |
+| RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.10 | ADRs (pending) | Part 1, the static site | none |
 | RFC-008 | Guided tours and narration | Draft v0.6 | ADRs (pending) | After V1 | none |
 | RFC-009 | Usage analytics | Draft v0.5 | ADR (pending) | Part 1, the static site | none |
 | RFC-010 | Places of interest on the Globe | Draft v0.9 | ADRs (pending) | Part 3, the Globe | none |
 | RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.7 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
-| RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.7 | ADR (pending) | Part 1, the static site | none |
+| RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.8 | ADR (pending) | Part 1, the static site | none |
 | RFC-013 | Translation at build time | Draft v0.5 | ADR (pending) | After V1 | none |
 | RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.8 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
-| RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.10 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
-| RFC-016 | Development and operations | Draft v0.10 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
+| RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.11 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
+| RFC-016 | Development and operations | Draft v0.11 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.8 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.5 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 
@@ -1574,7 +1635,7 @@ those that wait on the platform. An ADR then records the result.
 | ADR-008 | Bathys draws in fixed house styles, and says "generated" once, on the Colophon | Accepted |
 | ADR-009 | A feature article runs about 2,000 words and passes an independent scientific review before it is published | Accepted |
 | ADR-010 | Tiles are static files beside the site, on the same origin, behind a delivery network | Superseded by ADR-016 |
-| ADR-011 | V1 is everything the mock-up shows, built in one pass, and shows only sourced entries | Accepted; the number of stories superseded by ADR-017 |
+| ADR-011 | V1 is everything the mock-up shows, built in one pass, and shows only sourced entries | Accepted; the number of stories superseded by ADR-017, the build's source rule by ADR-019 |
 | ADR-012 | Fourteen languages, translated at build time by the owner's own service | Accepted |
 | ADR-013 | Pages are prerendered from authored files, the browser calls its own origin only, there are no accounts, and an event's share picture is the extension's | Accepted |
 | ADR-014 | Data lives in tables the `ocean` extension owns, and nothing is scheduled until the platform's data jobs land | Accepted |
@@ -1582,6 +1643,7 @@ those that wait on the platform. An ADR then records the result.
 | ADR-016 | A day's map is one data file coloured in the browser; the ground stays static tiles on our origin | Accepted |
 | ADR-017 | V1 needs twelve stories, and Cousteau's material is told as feature articles | Accepted |
 | ADR-018 | The independent scientific review is the release gate for machine-drafted text | Accepted |
+| ADR-019 | Content is files in two families, and a release is a stricter build of the same files | Accepted |
 
 ### External dependencies
 
@@ -1600,6 +1662,11 @@ RFC row here.
 
 ## Changelog
 
+- v0.19 · 2026-12-26 · §components/web-app as Part 1 built it: routes, loaders, the generated Sources pages and the
+  release flag; search as built; the written pieces as files; the release check and what it reports, and why CI runs
+  with the source check off; what a source means per fact and per piece (D83, D99); a label needs no position (D113);
+  years and scientific names are in the files. ADR-019. Open: `sessionStorage`, the mock-up file the build reads, the
+  Sources page's line. The open row O102 is gone.
 - v0.18 · 2026-12-25 · §contracts/curated-files: a mission or asset states
   `end_year_unknown` where no source gives its end year (D107), and a place
   states `no_position` where it has none (D108). The Azores ridge segment is

@@ -33,7 +33,7 @@ is the most prominent of its kind first (the curated-not-bulk rule in the build 
 
 Every fact in an entry has a source. One source of any kind is enough, a primary source preferred (D11, "One of any
 kind. Primary preferred. Don't drop anything we added to mockup"). An entry with a fact that has no source is not
-finished: the product's build fails on it (TA §constraints/every-fact-has-a-source). D-numbers and O-numbers are rows
+finished: a release build fails on it (D99; TA §constraints/every-fact-has-a-source). D-numbers and O-numbers are rows
 of the [owner's decisions](../wip/2026-12-24-owner-decisions.md).
 
 ### 2. Write the file
@@ -134,7 +134,55 @@ it. The highlight needs, in `web/mockup/heroes.js` and its data:
 
 An event has a page and no panel (D6), so its `ENTRY` line is `[null, null]` and the card's button opens the page.
 
-### 3. The pictures
+### 3. Source the facts
+
+This is the method of the sourcing runs of 2026-12-25, with what their independent reviews corrected. The records and
+reviews are the `…-facts-sources.md` and `…-facts-sources-review.md` files in `docs/research/`.
+
+**The record.** Beside the citations, write one source record in `docs/research/`: for each fact, year and name, the
+page, the sentence or cell that states the value, word for word, the date read and a verdict (stated, composite,
+derived, differs, not found). Match each quote against the page's text by a script; type a quote from a scan from the
+page image.
+
+**Reading.**
+
+- Open the page and **read all of it**, not the matched sentence. Compare every other date, depth and count on a cited
+  page with the value: the sentence that contradicts it is often a few lines below.
+- Read the file's whole source list, and use the strongest page already there before a new search. An operator's page
+  often links the specification sheet that settles a figure. An expedition journal is searched for the dive itself,
+  not only for the first entry that names the vehicle.
+
+**What a citation has to say.**
+
+- **A year** needs a sentence that says this entry begins or ends then. A ship's acceptance, a discovery date, a launch
+  of a hull or a span of publications is not that sentence.
+- **A link** between two things (a film and a mission, a ship and an expedition) needs a page that states the link.
+- **A derived value says how**: range, count, maximum, rounded or converted. Every number that goes into it is printed
+  on a cited page.
+- **A figure carries its scope.** A figure for one hemisphere, stock, catch or tagged animal is not the species'
+  figure; the value or label names the scope, or the citation waits.
+- A range across pages is not a disagreement when a cited page prints each end and no page contradicts the range.
+- A live count or a data file carries the date read in the source's label.
+- The address is the one that answers, with the full timestamp for an archive copy, and the label carries the page's
+  own title and publisher.
+
+**Which pages.**
+
+- A **weak page** (personal, hobby, commercial, records, enthusiast, anonymous) is cited only when nothing better
+  states the value, and never alone where an institution or a participant covers the same fact.
+- The runs cite no wiki: a wiki or a copy of one stays in the list as a `pointer`. D11 admits a source of any kind, so
+  a fact whose only page is a wiki is put to the owner.
+
+**Where good sources disagree**, the citation comes off (`"sources": []`), the disagreement is written down with what
+each page says, and the owner decides (D106). The agent does not change the value, and does not cite one side. A
+changed value is then followed to the code that reads it (a depth fact is parsed by a pattern) and to the running text
+that repeats it (D111).
+
+**The review.** Every set gets an independent reviewer, who did not gather it, opens every cited page again and marks
+each citation: confirmed, derived, partial, wrong, weak source or unreadable. The changes are applied and the record
+follows the files.
+
+### 4. The pictures
 
 Follow [Picking pictures](picking-pictures.md): ask the owner first, collect several candidates, score each with
 the local vision model, pick the hero from those at 4 or 5, on its scale of 1 to 5, that show the thing itself, and fill a gallery of
@@ -147,7 +195,7 @@ photograph at 3 of the real
 thing stays; at 2 or below, the entry shows our own drawing of the thing or the drawing of its kind (that recipe's
 rule, confirmed by D28). An organization does not borrow the hero of something it runs.
 
-### 4. Check it
+### 5. Check it
 
 ```bash
 make content-check
@@ -159,9 +207,9 @@ at `/atlas/{kind}/{id}`. Read the page at 1440px and at 390px.
 
 ## Verification
 
-`make content-check` runs with the source check off. To see what a release would refuse, run
-`scripts/content_check.py` without `--no-source-check`, in a Python with `jsonschema`; it reports the faults of the
-whole folder, so read the lines that name your file.
+`make content-check` runs with the source check off. To see what a release would refuse, run `make release-check`,
+in a Python with `jsonschema`; it reports the faults of the whole folder, so read the lines that name your file. The
+checks see that a fact names a source, not that the page says it: that is step 3.
 
 ## Troubleshooting
 

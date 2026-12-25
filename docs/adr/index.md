@@ -26,7 +26,7 @@ mirrors the ADR table in the `map` section of BA_TA.
 | [ADR-008](ADR-008-house-illustration-styles.md) | Bathys draws in fixed house styles, and says "generated" once, on the Colophon | Accepted, 2026-12-24 |
 | [ADR-009](ADR-009-feature-article-length-and-review.md) | A feature article runs about 2,000 words and passes an independent scientific review before it is published | Accepted, 2026-12-24 |
 | [ADR-010](ADR-010-static-tiles-on-own-origin.md) | Tiles are static files beside the site, on the same origin, behind a delivery network | Superseded by ADR-016, 2026-12-25 |
-| [ADR-011](ADR-011-v1-scope.md) | V1 is everything the mock-up shows, built in one pass, and shows only sourced entries | Accepted, 2026-12-24; the number of stories superseded by ADR-017 |
+| [ADR-011](ADR-011-v1-scope.md) | V1 is everything the mock-up shows, built in one pass, and shows only sourced entries | Accepted, 2026-12-24; the number of stories superseded by ADR-017, the build's source rule by ADR-019 |
 | [ADR-012](ADR-012-fourteen-languages.md) | Fourteen languages, translated at build time by the owner's own service | Accepted, 2026-12-24 |
 | [ADR-013](ADR-013-prerendered-pages-own-origin-and-event-share-picture.md) | Pages are prerendered from authored files, the browser calls its own origin only, there are no accounts, and an event's share picture is the extension's | Accepted, 2026-12-25 |
 | [ADR-014](ADR-014-extension-owned-tables-nothing-scheduled.md) | Data lives in tables the `ocean` extension owns, and nothing is scheduled until the platform's data jobs land | Accepted, 2026-12-25 |
@@ -34,3 +34,4 @@ mirrors the ADR table in the `map` section of BA_TA.
 | [ADR-016](ADR-016-day-file-and-static-ground-tiles.md) | A day's map is one data file coloured in the browser; the ground stays static tiles on our origin | Accepted, 2026-12-25 |
 | [ADR-017](ADR-017-twelve-stories-cousteau-as-feature-articles.md) | V1 needs twelve stories, and Cousteau's material is told as feature articles | Accepted, 2026-12-25 |
 | [ADR-018](ADR-018-independent-review-is-the-release-gate.md) | The independent scientific review is the release gate for machine-drafted text | Accepted, 2026-12-25 |
+| [ADR-019](ADR-019-content-is-files-in-two-families.md) | Content is files in two families, and a release is a stricter build of the same files | Accepted, 2026-12-26 |

@@ -1,6 +1,6 @@
 # RFC-007 — Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages
 
-> **Status** · Draft v0.9
+> **Status** · Draft v0.10
 > **TA anchor** · TA §contracts/curated-files · TA §contracts/curated-json · TA §contracts/dataset-snapshot · TA §components/rendered-assets · TA §constraints/every-fact-has-a-source · TA §constraints/rights-never-inferred · TA §constraints/no-provider-data-in-repo · TA §constraints/no-machine-made-text
 > **Related** · BA-06 (the provenance principle and record shapes), BA-04 §10.3, ADR-004, ADR-007, ADR-008, PRD-007, RFC-004 (verification status), the mock-up's Credits, Colophon and Library pages
 > **Closes into** · ADR-NNN (pending): provenance manifests and the build gate; ADR-NNN (pending): the Credits and Colophon pages
@@ -35,6 +35,18 @@ D-numbers and O-numbers below are rows of the
 
 The question is how Bathys produces, checks and publishes provenance,
 in terms the real build can implement in whatever language it uses.
+
+## What Part 1 builds
+
+`/library`, `/credits` and `/colophon` are built (commit `e6fa94f`; TA §components/web-app). The pages are made at
+build time from the content files by `web/src/lib/server/manifests.ts`; no manifest file, manifest schema, licence
+allowlist, waiver, link checker or diff report exists.
+
+`/library` lists every source that a content file cites, once by address, under the pages that cite it, grouped by
+the source's `kind`. A source with no kind, or only the generic `source`, stands under "Unsorted", last. A build of
+commit `42c6b58` lists 841 sources in 12 groups, and 572 of them are unsorted. Each link says "no check date
+recorded". So the closing line "no unclassified link" is not met. A release build lists no source of a piece it
+gives no page.
 
 ## Use cases
 
@@ -463,6 +475,8 @@ visual reference, not the evidence.
 
 ## Changelog
 
+- v0.10 · 2026-12-26 · What Part 1 builds of the three pages and what of the machinery does not exist; 572 of 841
+  cited sources have no kind. Not closed.
 - v0.9 · 2026-12-25 · Consolidation: the served record of a drawing lists
   `modifications`, as the house-graphics recipe and TA have it.
 - v0.8 · 2026-12-25 · The served record of a drawing and the record beside the

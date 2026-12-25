@@ -106,7 +106,7 @@
   },
   "plate-gray": {
     "file": "img/graphics/plate-gray.png",
-    "aspect": 3.52,
+    "aspect": 3.525,
     "style": "ink and wash",
     "name": "Gray whale",
     "sci": "Eschrichtius robustus",
@@ -119,7 +119,7 @@
       "licence": "Public domain"
     },
     "modifications": [
-      "Corrected on 2026-12-26 from the drawing of 2026-12-24: the fin-like peak on the back is redrawn as a low hump, and the long throat lines are removed."
+      "Corrected on 2026-12-26 from the drawing of 2026-12-24: the fin-like peak on the back is redrawn as a low hump, the long throat lines are removed, and the flukes are redrawn edge-on."
     ]
   },
   "plate-orca": {
@@ -153,7 +153,10 @@
       "file": "Scalloped hammerhead (Duane Raver).png",
       "url": "https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead_(Duane_Raver).png",
       "licence": "Public domain"
-    }
+    },
+    "modifications": [
+      "Repaired on 2026-12-26: see-through patches inside the shark, left by the removal of the paper ground, are filled with the paper colour. The drawing is unchanged."
+    ]
   },
   "plate-sardine": {
     "file": "img/graphics/plate-sardine.png",
@@ -168,7 +171,10 @@
       "file": "Pacific sardine (Sardinops sagax) 01.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:Pacific_sardine_(Sardinops_sagax)_01.jpg",
       "licence": "CC BY 2.5"
-    }
+    },
+    "modifications": [
+      "Repaired on 2026-12-26: see-through patches inside the fish, left by the removal of the paper ground, are filled with the paper colour. The drawing is unchanged."
+    ]
   },
   "sketch-humpbacks-polynesia": {
     "file": "img/graphics/sketch-humpbacks-polynesia.jpg",
@@ -573,7 +579,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "modifications": [
-      "Corrected on 2026-12-26 from the drawing of 2026-12-24: the swimming iguana is redrawn with its legs folded against its sides, and the second swims at the surface."
+      "Corrected on 2026-12-26 from the drawing of 2026-12-24: both swimming iguanas are redrawn with their legs folded against their sides."
     ]
   },
   "science-heatwaves-open": {
