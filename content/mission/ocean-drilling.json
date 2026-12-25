@@ -59,12 +59,8 @@
       "kind": "operator"
     }
   ],
+  "no_operator": "A succession of programmes funded and run jointly by many countries; no single body operates them.",
   "relations": [
-    {
-      "relation": "run_by",
-      "to_kind": "organization",
-      "to_id": "intl"
-    },
     {
       "relation": "used",
       "to_kind": "asset",

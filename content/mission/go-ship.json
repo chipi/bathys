@@ -39,11 +39,6 @@
       "kind": "operator"
     }
   ],
-  "relations": [
-    {
-      "relation": "run_by",
-      "to_kind": "organization",
-      "to_id": "intl"
-    }
-  ]
+  "no_operator": "Run jointly by the national programmes of many countries; no single body operates it.",
+  "relations": []
 }
