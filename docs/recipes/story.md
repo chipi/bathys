@@ -18,7 +18,8 @@ work that fills it. Both reviews are in `docs/research/`.
 | 3. Write | The story in the one shape | `web/mockup/stories/<id>.js` |
 | 4. Opening picture | One wide picture, in a house style its neighbours do not use | `web/mockup/img/stories/`, the two graphics records |
 | 5. Review | Science statement by statement, and the form | `docs/research/…-review.md` |
-| 6. Checks | No page error, no overflow, the docs check | See Verification |
+| 6. The index | The story's card, with its true counts | `web/mockup/stories-index.html` (the coordinating session) |
+| 7. Checks | No page error, no overflow, the docs check | See Verification |
 
 Who does what when the writing is delegated: the writer does steps 1 to 3 and writes the brief for the opening
 picture into the pack; the coordinating session makes the picture and sends the story to a reviewer; the reviewer
@@ -34,8 +35,18 @@ A subject becomes a story only if all of these hold. If one fails, it is a featu
 - Three to five named ideas about the answer, listed before writing, and marked as a chain (each link depends on
   the one before) or as rivals (each could be true alone).
 - At least one idea that somebody tested, with a result, and at least one that stays open.
-- No feature article or science article already asks the same question. A story shares at most a fifth of its
-  facts with any one of them, and links to it for the rest.
+- No feature article or science article already asks the same question. A section of an article that asks it
+  counts; a sentence in passing does not.
+- A story shares at most a fifth of its facts with any one article, and links to it for the rest. A fact is one
+  checkable statement: a number, a date, a finding, a quotation. Count the story's facts, count those the article
+  also prints, and divide; where and when the story is set do not count. The pack lists the shared ones.
+
+"Tested" means a study, at this place or another, that could have found the idea false. A test elsewhere counts,
+and the verdict says where it was made. A comparison the writer makes of two published figures is not a test.
+
+When the gate is not met, the writer narrows the question once and tries again. If it is still not met, or is met
+only on a generous count, the writer stops after the pack and says so: whether to go on is the owner's decision,
+not the writer's. A story in which no idea holds may be written; its ending then says plainly that nobody knows.
 
 Biography, a tour of a place and "everything about X" fail the gate. "Did the underwater habitats show that people
 can live under the sea?" passes; "the story of the underwater habitats" does not.
@@ -61,7 +72,12 @@ the Research part of `mkdocs.yml`. It holds, in this order:
 - What happened afterwards, if anything did.
 - What the story must not say, and the facts it shares with existing articles.
 - What on Bathys it leads to: science articles, Atlas entries that exist, data views.
-- What could not be opened, and every claim that rests on an abstract, a summary or a search result.
+- What could not be opened, and every claim that rests on an abstract, a summary, a search result or another
+  paper's report of a study. A source that was not opened is marked so in the story's own list.
+- Where two papers give different values for one thing, the ledger gives both and the story prints both or
+  neither.
+- The licence of each source whose numbers an exhibit draws. Figures are restated, never copied as a table or a
+  picture; a licence that forbids commercial use is recorded and the figure still restated with its source.
 
 Every fact carries a read-mark, as in the [science article](science-article.md) recipe. Try for the full text of
 every paper a verdict rests on; an abstract may carry a printed claim only when it states it in so many words.
@@ -69,7 +85,9 @@ every paper a verdict rests on; an abstract may carry a printed claim only when 
 ### 3. Write it in the one shape
 
 One file, `web/mockup/stories/<id>.js`, loaded by a `<script>` line in `stories.html` and shown at
-`stories.html?id=<id>`:
+`stories.html?id=<id>`. A rewrite keeps the story's id and address. `collection` is one of the four the index
+holds (Cousteau; Living under the sea; The deep; Data stories); a story that fits none is reported, not given a
+new one. Every address linked is opened first, to see that it shows the entry meant.
 
 ```js
 (window.STORIES = window.STORIES || {})["<id>"] = {
@@ -87,7 +105,8 @@ One file, `web/mockup/stories/<id>.js`, loaded by a `<script>` line in `stories.
 
 In a paragraph, `[words](address)` links to an entry and `{ev:key}` places an evidence marker.
 
-The parts, in order. 1,000 to 1,600 words, counting paragraphs only.
+The parts, in order. 1,000 to 1,600 words, counting paragraphs only; the total is the limit, and a part may fall
+a little short of its range where the story has five tests.
 
 | Part | Words | Holds |
 |---|---|---|
@@ -99,9 +118,19 @@ The parts, in order. 1,000 to 1,600 words, counting paragraphs only.
 
 - **One idea to a chapter.** Two ideas in one chapter was the murre story's weakest point.
 - **A verdict line** ends each test chapter: one word, then its scope and whether the evidence was measured,
-  modelled or proposed, in this event or elsewhere. The words: Holds, Weakened, Open, Not found. Ruled out only
-  where a test could have found it and did not.
-- **The scorecard** in the last chapter is built from the verdict lines, word for word, so the two cannot disagree.
+  modelled or proposed, in this event or elsewhere. One verdict to a sentence; a chapter that reaches two writes
+  two sentences, each beginning with its word.
+
+  | Word | Means |
+  |---|---|
+  | Holds | A test that could have found it false was made, here, and it stood |
+  | Weakened | A test found evidence against it, and did not exclude it |
+  | Open | No test was made here; it rests on a proposal, a model, or a test somewhere else |
+  | Not found | It was looked for in what was examined and was not there |
+  | Ruled out | Only where a test could have found it, everywhere it could be, and did not |
+
+- **The scorecard** in the last chapter is built from the verdict lines: the word and the rest of the line, each
+  copied whole, so the two cannot disagree. A script that compares the strings is part of the checks.
 - **A chapter depends on the one before.** If the chapters could be shuffled, it is a list, not a story.
 - **The ending** adds no subject. It says what is known, what is not, and what would change the answer.
 
@@ -120,6 +149,9 @@ What the reviews of the first two stories found. Check each before handing over:
 
 Two to four exhibits, at least two of real published data, each drawn by the page from numbers in the file.
 
+A table counts as an exhibit of real data when every cell is a published value; a rearrangement of a paper's
+figures says in its caption that the arrangement is ours.
+
 | Kind | Fields | Rule |
 |---|---|---|
 | `bars` | `title`, `unit`, `max`, `rows: [[label, value, interval or usual]]`, `mark: [value, label]`, `caption`, `source` | A third value that is a pair draws the interval; a threshold is a `mark`, never a bar; the axis starts at zero |
@@ -128,7 +160,8 @@ Two to four exhibits, at least two of real published data, each drawn by the pag
 No sample data in a story: a chart Bathys cannot yet draw from its own record is left out and named under "In the
 data". The caption says what the chart is not (not a count of deaths, not all of a region).
 
-The opening picture is wide, and shows the subject as it is in the story: the season, the place, the state. The
+The opening picture is wide, and shows the subject as it is in the story: the season, the place, the state. A
+photograph whose place or date is not known says so in its caption. The
 murre story's birds are in summer plumage in a story about winter, and its caption has to say so. Stories mix the
 house styles (owner, 2026-12-25): the owner's photographs, ink and wash, the luminous cross-section, the cream
 cutaway, the blueprint, the logbook. Look at the stories beside it in the index and choose a style they do not

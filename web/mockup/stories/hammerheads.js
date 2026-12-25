@@ -2,91 +2,120 @@
 (window.STORIES = window.STORIES || {}).hammerheads = {
   id: "hammerheads",
   title: "Where the hammerheads gather",
-  question: "Why do scalloped hammerheads gather by day at Darwin and Wolf?",
-  dek: "By day, hundreds of scalloped hammerheads hang beside two small islands in the north of the Galápagos, always on the same side. Six explanations have been offered. Here is what each one rests on, and what nobody has shown.",
-  collection: "The deep",
+  question: "Why do the hammerheads at Wolf Island crowd into one corner of it?",
+  dek: "Tagged scalloped hammerheads at this small Galápagos island kept to its south-eastern corner, where the current arrives. Five ideas could explain why. Each rests on something seen or measured, and none has been shown to be the reason.",
+  collection: "Islands and seamounts",
   published: "25 December 2026",
   reviewed: false,
   hero: ["img/p01.jpg", "Three hammerheads glide through deep blue water", "Photo © Marko Dragoljevic", "https://markodragoljevic.com"],
   evidence: {
-    side: ["Hammerheads were on 92 percent of survey lines at south-east Darwin and on 9 percent on the north-west sides.", "Diver-operated stereo-video, November 2013 and August 2014, the cool season only", "Salinas-de-León et al. 2016, PeerJ"],
-    female: ["Only 6 of 71 sharks tagged at the two islands were male.", "Acoustic tags placed by freedivers, 2007", "Hearn et al. 2010, Marine Biology"],
-    family: ["Among 134 adult females sampled, there was no mother with her young, and one possible pair of sisters.", "Tissue samples compared at nine genetic markers", "Harned et al. 2022"],
-    dawn: ["Tagged sharks arrived around dawn and left around dusk.", "71 tagged sharks heard by receivers fixed at Wolf and Darwin, 2007 to 2008", "Hearn et al. 2010, Marine Biology"],
-    track: ["One female swam 5.6 km east of Wolf at night and dived to 100 to 300 metres on the way out and back.", "Two sharks followed by boat for 44 and 48 hours", "Hearn et al. 2010, Marine Biology"],
-    rub: ["A group entered a sandy patch at Wolf, and a male bent to rub himself on the sand without leaving the formation.", "Cameras at cleaning stations, 2022", "Charles Darwin Foundation"],
-    census: ["Divers at Darwin Arch counted 232 sharks an hour in January 2008 and none in May.", "Dive censuses through 2008, sharks per diver-hour", "Hearn et al. 2010, Marine Biology"],
-    birth: ["Of 60 females tagged, 27 swam to the mainland or headed straight for it, mainly to Panama.", "Satellite tags on likely pregnant females at Galápagos and Cocos, 2020 to 2025; the births are inferred, not seen", "Salinas-de-León et al. 2026, Conservation Letters"],
-    fall: ["Divers' records suggest sightings in the Galápagos have fallen by half since the 1980s.", "Dive-encounter data, as cited in Ecuador's proposal to the Convention on Migratory Species", "Government of Ecuador 2025, citing Peñaherrera et al. 2018"]
+    male: ["One tagged male spent half of his tracked time, as the authors estimate it, within about 0.05 square kilometres.", "One male of 2.2 m followed by boat for 44 hours, 2 to 4 November 2007", "Hearn et al. 2010, Marine Biology"],
+    posts: ["Of 61 hammerheads tagged at Wolf, 60 were heard at the south-eastern corner and about half at each of two western posts.", "Acoustic receivers around the island, July 2007 to 2008; a receiver hears a tag only from nearby", "Hearn et al. 2010, Marine Biology"],
+    seven: ["Seven tracked hammerheads preferred the up-current side of Wolf in both the warm and the cool season.", "Tracked for 19 to 96 hours each, 2007 to 2009; only the abstract was read", "Ketchum et al. 2014, Marine Biology"],
+    plank: ["Plankton-eating fish were 29 percent heavier on the south-east sides than on the north-west sides, not a significant difference.", "Stereo-video surveys at Darwin and Wolf, November 2013 and August 2014", "Salinas-de-León et al. 2016, PeerJ"],
+    feed: ["No hammerhead was seen feeding at Wolf, while dolphins and Galapagos sharks were.", "Tagging, tracking and dive censuses, 2007 and 2008, by day", "Hearn et al. 2010, Marine Biology"],
+    steady: ["Hammerhead schools at a seamount in the Gulf of California did not change position when the current did.", "A 1984 study, known to us only as the Wolf authors report it", "Klimley and Nelson 1984, cited by Hearn et al. 2010"],
+    scores: ["Divers scored the current at the south-eastern corner as weak, between 0.75 and 1 on a scale to 3.", "Four dive censuses in 2008, at about 15 to 20 m; often only two divers", "Hearn et al. 2010, Marine Biology, table 1"],
+    cocos: ["At Cocos Island, visits lasted longest at one of the three listed cleaning stations, the seamount Alcyone.", "17 tagged sharks, 2011 to 2013; 14 of them had been tagged at Alcyone itself", "Nalesso et al. 2019, PLOS ONE"],
+    temp: ["Tracked hammerheads mostly chose water of 23 to 26 °C, at the top of the thermocline.", "Seven sharks with depth and temperature tags at Wolf, 2007 to 2009; only the abstract was read", "Ketchum et al. 2014, Marine Biology"],
+    deep: ["In Hawaii, hammerheads dived past 800 m into water of 5 °C, kept their muscles warm, and cooled quickly late in the climb.", "Loggers on adult sharks; only the abstract was read", "Royer et al. 2023, Science"],
+    spot: ["At a Mexican seamount, tagged sharks returned to one spot and not to another centred less than 240 m away.", "18 tagged hammerheads recorded by automatic monitors over 10 days; only the abstract was read", "Klimley et al. 1988, Journal of Fish Biology"],
+    magnet: ["Night paths of hammerheads in the Gulf of California often followed highs or lows in the magnetic field.", "Tracking at a seamount, as the Wolf authors report it; the 1993 paper was not opened", "Klimley 1993, cited by Hearn et al. 2010"]
   },
   chapters: [
-    { id: "gathering", h: "The gathering",
+    { id: "male", h: "A shark that stayed put",
       ps: [
-        "[Darwin and Wolf](places.html?id=galapagos-hammerheads) are two rocks at the northern edge of the Galápagos, 38 kilometres apart, with walls that drop for hundreds of metres. By day, [scalloped hammerheads](species.html) school beside them in numbers seen in few other places.",
-        "They do not ring the islands. They hang off one corner, the south-east, where the current arrives. {ev:side} Nearly all of them are female. {ev:female} And they are not families: genetic tests found no mothers with daughters among them. {ev:family}",
-        "So the question is a sharp one. Why here, why this side, and why by day?"
-      ],
-      note: "A school is not a hunt. \"Throughout this study, none were ever seen feeding at the island,\" wrote the team that tagged them.",
-      exhibit: { type: "bars", title: "Where the sharks are", unit: "% of survey lines with hammerheads", max: 100,
-        rows: [["South-east Darwin", 92], ["South-east Wolf", 59], ["North-west sides", 9]],
-        caption: "Stereo-video surveys by divers in November 2013 and August 2014, the cool season only.", source: "Salinas-de-León et al. 2016, PeerJ" } },
-    { id: "rest", h: "A place to rest",
-      ps: [
-        "The oldest explanation is that the island is a base. Sharks spend the day there, doing little, and leave at night to feed in open water. The tags fit: sharks came in around dawn and left around dusk. {ev:dawn}",
-        "Two sharks were followed by boat for two days each. The female went out to sea at night and dived deep; the male stayed close. {ev:track} Elsewhere, hammerheads dive at night to between 100 and 1,200 metres, presumably for squid.",
-        "What is missing is the meal. Two sharks are a small sample, and night feeding has rarely been watched. The explanation says why they leave. It does not say why they come back to this rock."
+        "At 12:18 on 2 November 2007, off Wolf Island in the far north of the Galápagos, Alex Hearn's team began following one hammerhead. He was a male 2.2 metres long, carrying a tag that sent out his depth and temperature every second, and a boat went where the signal went.",
+        "After 44 hours he had hardly gone anywhere. The patch that held half of his time covered about five hectares, on the south-eastern side of the island. {ev:male} He left the island's immediate surroundings once, for less than a kilometre. A second shark, tracked a year later, roamed further and still came back. \"Neither individual ever ventured along the north or west of Wolf during the tracks,\" the team wrote.",
+        "Two sharks prove little. Many more say the same, and it raises a plain question. Why that corner?"
       ] },
-    { id: "cleaning", h: "A place to be cleaned",
+    { id: "side", h: "One side of the island",
       ps: [
-        "Divers go to these corners for a reason: it is where small fish clean large ones. At [Cocos Island](place.html), hammerheads swim slowly through schools of barberfish, which pick parasites from their skin. Cleaning was seen often at both Darwin and Wolf.",
-        "Cameras left at Wolf in 2022 caught something else, sharks rubbing themselves on a patch of sand. {ev:rub}",
-        "Being cleaned where you gather is not the same as gathering to be cleaned. No study has shown that the cleaners are what brings the sharks, and which fish do the cleaning at Darwin and Wolf is not recorded in what we read."
-      ] },
-    { id: "signpost", h: "A signpost, or a meeting",
-      ps: [
-        "Two more ideas come from elsewhere. In the Gulf of California, tracked hammerheads left a seamount at night and returned along lines in the seabed's magnetism. If sharks steer by such a map, an island is a landmark on it. Nobody has tested this at Darwin and Wolf.",
-        "The other idea is social: a school is where sharks sort themselves and find mates. Mating has been filmed at Cocos, once. But a meeting place that is almost all female is an odd one, and where the adult males spend the year is still unknown."
+        "[Wolf](places.html?id=galapagos-hammerheads) is small, with sea on every side. In 2007 divers tagged 61 hammerheads there, and listening posts on the seabed noted which of them passed close. Sixty were heard at Shark Point, on the south-eastern corner, and nearly fifty at each post beside it.",
+        "The two posts on the west heard only about half of the sharks. A typical shark was heard there on one day or on none, against eight to eleven days at the corner. {ev:posts}",
+        "A later study by the same group found the preference in both the warm season and the cool one. {ev:seven} It is the side the current strikes first, since the flow here runs from the south-east to the north-west. Video surveys by another team found hammerheads crowding the south-eastern sides of Wolf and of Darwin, its neighbour.",
+        "The pattern is strong, not absolute. In July 2008 divers counted more hammerheads at Wolf's northern point than anywhere else. A reason to gather at an island at all is not yet a reason to choose one side of it. So each idea that follows has to explain a place, not only a gathering."
       ],
-      note: "The magnetic work was done in Mexico. Experiments in tanks used other species." },
-    { id: "season", h: "The current and the season",
+      exhibit: { type: "bars", title: "Hammerheads by side of the island", unit: "% of video survey strips with hammerheads", max: 100,
+        rows: [["Darwin, south-east", 92], ["Wolf, south-east", 59], ["Darwin, north-west", 9], ["Wolf, north-west", 9]],
+        caption: "Strips 50 m long at 20 m depth, November 2013 and August 2014. Cool season only, and a share of strips, not a count of sharks.", source: "Salinas-de-León et al. 2016, PeerJ" } },
+    { id: "food", h: "Is dinner there?",
       ps: [
-        "The side the sharks choose faces the incoming current, and the researchers offer a possibility: the flow carries food past that corner. It is offered as a possibility, no more. One old explanation can be ruled out. The cold, rich water that wells up in the Galápagos does so in the west; Darwin and Wolf sit mainly in the warm current from Panama.",
-        "The gathering also keeps a calendar. {ev:census} There are many sharks from about June to February and few from March to May, and more in the cool months than the warm ones.",
-        "Part of the spring gap now has an answer. Satellite tags show females crossing to the mainland, where pups are born in shallow bays. {ev:birth} Not all of them go, and the rest of the seasonal swing is put down to food, with the word \"likely\"."
+        "The first answer anyone would try is food. Where a current splits around an island, the water in front can stall and hold drifting plankton. Small fish would gather to eat it, and hunters would gather to eat them. Hearn's team set this out as one possibility.",
+        "The first half can be checked by measuring fish. In 2013 and 2014 another team filmed and sized them along the reefs. Fish as a whole weighed far more on the south-east sides, much of it in sharks. The plankton eaters, the food in this idea, leaned the same way but only modestly, and the scatter between sites was too large to call it a difference. {ev:plank}",
+        "The second half is whether the hammerheads eat there. Hearn's team watched dolphins and Galapagos sharks feeding at Wolf. Of hammerheads they wrote: \"Throughout this study, none were ever seen feeding at the island.\" {ev:feed}",
+        "That is not proof of fasting. The watching was done in shallow water by day, and the authors add that a shark at the corner might sense prey upstream and reach it sooner after dark. That would make the corner a lookout, not a table."
       ],
-      exhibit: { type: "bars", title: "A year at Darwin Arch", unit: "sharks counted per diver-hour, 2008", max: 232,
-        rows: [["January", 232], ["May", 0], ["July", 12.5], ["November", 100]],
-        caption: "Four dive censuses in one year at one site. The months between were not counted.", source: "Hearn et al. 2010, Marine Biology" } },
-    { id: "unknown", h: "What nobody has shown",
+      verdict: ["Weakened", "Measured at Darwin and Wolf: more fish on the current side, but no hammerhead was seen eating them."] },
+    { id: "easy", h: "An easy place to wait",
       ps: [
-        "Put side by side, the six explanations do not compete. A shark can rest, be cleaned and wait for night in the same place. What none of them explains is the choice of these two rocks out of a whole ocean.",
-        "The scientists say so themselves. How the sharks find such remote sites each year \"remains unclear\". What makes a shark leave one island for the other is an open question. What they eat inside the reserve has not been identified.",
-        "It matters because a gathering that can be predicted can be fished. Sightings have fallen. {ev:fall} Since 2016 a sanctuary of 38,000 square kilometres surrounds both islands, yet the sharks leave it every night, and in spring some leave it for another country."
+        "If the sharks are not eating, perhaps they are saving effort. A hammerhead never stops swimming, so a patch of slack water, where holding position costs little, would be worth having. Hearn's team raised the idea: the schools might stay on that coast to use weaker currents while they rest. Their tracked sharks, circling at Shark Point by day, averaged under half a metre a second, an unhurried pace that suits resting but says nothing about the water.",
+        "In the same passage they doubted it. At a seamount in the Gulf of California, hammerheads had been watched while the current changed, and the schools did not move to match it. {ev:steady}",
+        "The Wolf team's own records allow a rough look. On every census dive, divers scored the current from nothing to very strong. At the favoured corner it was weak. {ev:scores} But it was scored just as weak, or weaker, on some visits to the western side, where few hammerheads were seen. And at Rockfall, right beside the corner, it was sometimes strong.",
+        "These scores were notes about diving conditions, taken at about 15 to 20 metres. We found no measurement of the flow around a resting shark, or of the effort it costs to stay there."
       ],
-      exhibit: { type: "table", title: "Six explanations, side by side", head: ["Explanation", "What supports it", "What is missing"],
+      verdict: ["Open", "Proposed for Wolf; the one test reported was at another seamount, and no one has measured the current around the sharks."],
+      exhibit: { type: "table", title: "Current and sharks around Wolf", head: ["Listening post", "Current, 0 to 3: Jan · May · Jul · Nov", "Tagged sharks heard, of 61"],
         rows: [
-          ["A base for resting by day", "Arrive at dawn, leave at dusk; no daytime feeding seen", "Night feeding rarely watched; two sharks tracked"],
-          ["Cleaning", "Cleaning seen often at the same corners", "Nothing shows it is the cause"],
-          ["A magnetic landmark", "Tracks in the Gulf of California", "Not tested here"],
-          ["Meeting and mating", "Mating filmed once at Cocos", "Schools are almost all female"],
-          ["Food carried by the current", "The sharks sit on the side the current reaches first", "Offered only as a possibility"],
-          ["The season", "Many in the cool months, few from March to May", "The cause is called \"likely\" food; births explain part"]
+          ["Shark Point, south-east", "0.75 · 1 · 1 · 1", "60"],
+          ["East Bay, just north", "0 · 1 · 1 · no score", "48"],
+          ["Rockfall, just south", "2.25 · not dived · 2 · 0", "46"],
+          ["Anchorage, west", "0 · 1 · 1 · 1", "about half"],
+          ["Elephant Rock, west", "0.6 · 0 · 1.7 · 1", "about half"],
+          ["Pinnacle, north", "1.75 · not dived · 1 · no score", "19, post soon lost"]
+        ],
+        caption: "Our arrangement of figures from Hearn et al. 2010, 2008 censuses and 2007 tags. The current scores are a few divers' judgement and were not collected to test this." } },
+    { id: "clean", h: "The cleaners",
+      ps: [
+        "The corner has another attraction. Small reef fish there pick parasites off larger animals, and the taggers saw cleaning often, both at Shark Point and at the matching spot on Darwin. A fish that cannot stop swimming could circle such a station all day.",
+        "Seeing cleaning where the sharks are does not show which came first. A test would count cleaner fish on several sides of the island and ask whether the sharks follow them. We found no such count at Wolf, and nothing we read names the cleaner fish there or says whether a station also operates on the western side. Without that, an empty western side could mean no cleaners, or cleaners that the sharks pass by.",
+        "[Cocos Island](places.html?id=cocos), far to the north-east, shows why it matters. Listening posts there include three known cleaning stations, yet visits lasted longest at one of them, an underwater hill called Alcyone. {ev:cocos} That hints that a cleaning station alone does not settle where a shark lingers. It is a weak hint, because most of the sharks in the comparison had been tagged at Alcyone."
+      ],
+      verdict: ["Open", "Cleaning is observed at Wolf and Darwin; we found no comparison of cleaners between sides."] },
+    { id: "water", h: "The right water",
+      ps: [
+        "A shoreline map does not show what a shark may care most about: temperature. James Ketchum, with Hearn and others, followed seven hammerheads at Wolf and measured the water from the surface down. The sharks mostly chose 23 to 26 °C, at the top of the thermocline, where warm water gives way to cold. {ev:temp} Their depth shifted with the season, apparently as that boundary moved.",
+        "The team suggested that here the sharks \"may carry out essential activities such as cleaning and thermoregulation\", which means managing body heat.",
+        "Work far away gives the idea some force. In Hawaii, adult hammerheads dived past 800 metres into water of 5 °C, apparently holding their breath to keep warm, and cooled fast towards the end of the climb. {ev:deep} A day in warm water might be time to recover. Nobody has measured a shark's body heat at Wolf.",
+        "What does not fit is the question itself. This explains a depth far better than a side, and the summary we read reports no difference in temperature between one side of the island and another. Nor does it say whether the top of the thermocline is any different a few hundred metres along the shore."
+      ],
+      verdict: ["Open", "The preferred temperature is measured at Wolf; warming up is proposed, and nothing we read says the corner's water differs."] },
+    { id: "night", h: "The way out",
+      ps: [
+        "Perhaps the day matters less than where it leads. Schools at such places break up for the night, and the sharks move off, presumably to hunt. Hearn's team asked whether this corner is the best place to start from. Their one tracked shark that made night trips always headed east or south-east. They call that anecdotal: it was a single animal.",
+        "Or the corner may be a landmark. At Espíritu Santo, a seamount in Mexico, tagged hammerheads stayed grouped by day, went out separately at night, and came back repeatedly to where they were tagged, and not to a second spot a short swim away. {ev:spot} A. Peter Klimley, who worked there, proposed that they steer by the seabed's magnetism. {ev:magnet}",
+        "At Wolf, Hearn's team thought light and the shape of the seabed unlikely guides, yet something must let a shark tell this corner from the next. A marker that fine would explain how the sharks keep to it. It would not by itself explain why this corner was chosen. We found no test of it at Wolf."
+      ],
+      verdict: ["Open", "Proposed for Wolf; one shark's night route was followed there, and the tests of homing and magnetism were in Mexico."] },
+    { id: "settle", h: "What would settle it",
+      ps: [
+        "What is known is where. The tagged hammerheads at Wolf kept to the south-eastern corner, the side the current strikes, and surveys years later found the schools there still. Eating on the spot is the one idea that has lost ground.",
+        "What is not known is why. The observation we could not find is one comparison: current, temperature, cleaner fish and sharks recorded hour by hour, at the corner and on another side of the same island. If one of these differed, and the sharks moved when it did, that idea would gain. If nothing differed, navigation would deserve a closer look.",
+        "The taggers ended on the same puzzle, and not only for hammerheads. Other large animals favoured that corner too. \"Why would all these species limit their use of the island's coastal waters to these specific sites?\" they asked."
+      ],
+      exhibit: { type: "table", title: "Five ideas, one corner", head: ["Idea", "Verdict", "Scope and kind of evidence"],
+        rows: [
+          ["It is where they eat", "Weakened", "Measured at Darwin and Wolf: more fish on the current side, but no hammerhead was seen eating them."],
+          ["It is easy water to rest in", "Open", "Proposed for Wolf; the one test reported was at another seamount, and no one has measured the current around the sharks."],
+          ["They come to be cleaned", "Open", "Cleaning is observed at Wolf and Darwin; we found no comparison of cleaners between sides."],
+          ["The water there suits their body heat", "Open", "The preferred temperature is measured at Wolf; warming up is proposed, and nothing we read says the corner's water differs."],
+          ["It marks the way out at night", "Open", "Proposed for Wolf; one shark's night route was followed there, and the tests of homing and magnetism were in Mexico."]
         ],
         caption: "Our summary of the studies cited below, not a table from any one of them." } }
   ],
   follow: {
-    atlas: [["places.html?id=galapagos-hammerheads", "Hammerheads of the Galápagos"], ["migration.html?id=galapagos-hammerheads", "The Hammerhead Islands, a feature article on the journey to the mainland"]],
-    science: [["science-section.html?id=life", "Life in the sea"], ["science-article.html?id=sst", "Sea surface temperature"]],
-    data: [["explore.html", "Darwin and Wolf on the Globe"], ["pulse.html", "The sea's temperature today"]]
+    atlas: [["places.html?id=galapagos-hammerheads", "Hammerheads of the Galápagos"], ["places.html?id=cocos", "Cocos Island"], ["migration.html?id=galapagos-hammerheads", "The Hammerhead Islands, a feature article on the animal, its year and its birth journey"]],
+    science: [["science.html#tracking", "How animals are followed"], ["science-section.html?id=life", "Life in the sea"]],
+    data: [["explore.html", "The Globe"]]
   },
   sources: [
-    ["Hearn et al. 2010, Marine Biology: hotspots within hotspots at Wolf and Darwin", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3873083/"],
-    ["Salinas-de-León et al. 2016, PeerJ: the largest shark biomass", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4867720/"],
+    ["Hearn et al. 2010, Marine Biology: hammerhead movements around Wolf Island", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3873083/"],
+    ["Ketchum et al. 2014, Marine Biology: movements and habitat preferences at Wolf (abstract)", "https://doi.org/10.1007/s00227-013-2375-5"],
+    ["Salinas-de-León et al. 2016, PeerJ: shark biomass at Darwin and Wolf", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4867720/"],
     ["Nalesso et al. 2019, PLOS ONE: hammerheads at Cocos Island", "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0213741"],
-    ["Harned et al. 2022: the genetics of the schools and the nurseries", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9797937/"],
-    ["Salinas-de-León et al. 2026, Conservation Letters: the birth migrations", "https://doi.org/10.1111/con4.70099"],
-    ["Charles Darwin Foundation: sharks rubbing on sand at Wolf", "https://www.darwinfoundation.org/en/news/stories/when-a-sandy-patch-becomes-a-shark-scratching-post-learning-about-chafing-behavior/"],
-    ["Charles Darwin Foundation: the seasonal pulse at Darwin and Wolf", "https://www.darwinfoundation.org/en/news/blog/cold-currents-big-predators-the-seasonal-pulse-of-predatory-fish-and-sharks-in-the-northern-galapagos-islands-of-darwin-and-wolf/"],
-    ["Government of Ecuador 2025: proposal to list the scalloped hammerhead, Convention on Migratory Species", "https://www.cms.int/sites/default/files/document/2025-11/cms_cop15_doc.30.2.14_listing-proposal-scalloped-hammerhead-shark_e.docx"]
+    ["Royer et al. 2023, Science: breath holding in deep dives (abstract)", "https://doi.org/10.1126/science.add4445"],
+    ["Klimley and Nelson 1984, Behavioral Ecology and Sociobiology: daily movements at a seamount (not opened)", "https://doi.org/10.1007/BF00310214"],
+    ["Klimley et al. 1988, Journal of Fish Biology: daily movements to and from a seamount (abstract)", "https://doi.org/10.1111/j.1095-8649.1988.tb05520.x"],
+    ["Klimley 1993, Marine Biology: directional swimming and the magnetic field (not opened)", "https://doi.org/10.1007/BF00346421"]
   ]
 };
