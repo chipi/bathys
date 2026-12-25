@@ -105,6 +105,7 @@ lint: ocean-venv
 
 content-check:
 	$(CONTENT_PYTHON) scripts/content_check.py --no-source-check
+	$(CONTENT_PYTHON) -m pytest scripts/tests -q -p no:cacheprovider
 
 ocean-venv:
 	@test -x $(OCEAN_PY) || { echo "$(OCEAN_PY) is missing; make it as ocean/README.md says"; exit 1; }
