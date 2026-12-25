@@ -67,6 +67,8 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D57 | The Globe card's second link | "Keep it where the layer exists": "Show all" shows only on a card whose layer is live in V1. Refines D17 | UXS-004, the mock-up |
 | D58 | Which words on the Science page get an opener? Asked again because my first question named them wrongly | "Seven: add Sound": Light, Pressure, Temperature, Currents, Chemistry and Life as the mock-up has them, plus Sound. Corrects D45 | PRD-005, IA, BA-02, RFC-015, the mock-up |
 | D59 | Which baseline a page opens on, and which the Globe's heatwave layer draws | "1982-2011 by default, everywhere": Pulse, an event's page and the Globe's layer open on 1982-2011; the switch's choice is carried in the address and the Globe follows it. Completes D37 | TA, RFC-014, RFC-002, RFC-015, IA, UXS-005, BA-04 |
+| D60 | What Science is, and its words | In the owner's words: "let's not call these things articles, let's call them science articles. Let's not call them sections, let's call them science sections"; "This is a little encyclopedia of knowledge, and that's a section of its own that has to be super cohesive, navigatable, where articles have a lot of illustrations, like a proper encyclopedia for anybody from 7 to 77 years old." Science is an encyclopedia: science sections, each opened by its 101, holding science articles; they have nothing to do with stories. The names "science section" and "science article" replace "chapter", "opener" and "article" wherever Science is meant | BA-00 glossary, IA, PRD-005, UXS-007, RFC-015, RFC-004, the mock-up (not yet) |
+| D61 | How much Science V1 holds | "at least like 30 to 50 articles organized in sections", working out "all the key concepts related to the ocean, from physics and science down to biology". The mock-up has 13 | PRD-005, the writing plan (not yet) |
 
 ## Already said by the owner, found when the writers asked
 
@@ -123,12 +125,14 @@ same thing. Grouped by what they hold up; asked in this order.
 
 | # | Question | What waits on it |
 |---|---|---|
+| O98 | Where living things are explained: inside the Science encyclopedia, in a second encyclopedia of life, or in the Atlas's species entries, and where the line runs. Raised by the owner, 2026-12-25: "I want V1 to have these concepts worked out from the start" | PRD-004, PRD-005, IA, RFC-004 |
 | O95 | The second sea imagery set: waits for the side-by-side comparison (D55) | RFC-011 |
 | O96 | How far back are surface currents and chlorophyll loaded? D31's "whole record since 1981" is read as the sea surface temperature record | RFC-014, RFC-011 |
 | O97 | Are past heatwaves detected across the whole record since 1982, or only from the launch on? | RFC-014, PRD-002 |
 
 ## Changelog
 
+- 2026-12-25 · D60 and D61: Science is an encyclopedia of science sections and science articles, 30 to 50 articles in V1. O98 opened: where living things are explained.
 - 2026-12-25 · D58 and D59. D29 to D57 are written into the references, PRDs, ADRs, RFCs, BA-00 and BA-02; the visual contracts follow.
 - 2026-12-25 · The owner went through every open question as a survey: D29 to D57. D29 to D57 are not yet written into the documents; the "written into" column names where each belongs. Open after it: O42 and O95, both waiting on a comparison, and O50, set aside.
 - 2026-12-25 · D26 to D28 answered; the heatwave baseline goes to research first.
