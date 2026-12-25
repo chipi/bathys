@@ -47,7 +47,10 @@ of the [owner's decisions](../wip/2026-12-24-owner-decisions.md).
 **A mission or a research asset is its file in `content/`** (`mission/{id}.json`, `asset/{id}.json`). Since 2026-12-25
 the file is the entry's only home (D84): a fact is changed there, and the converter from the mock-up is not run for
 these two kinds, since it rewrites the files. Each fact of the file names its source (D83), and a mission names its
-operator or says in `no_operator` why it has none, never both and never neither (D82, D85). The shape is TA
+operator or says in `no_operator` why it has none, never both and never neither (D82, D85). Each mission and asset
+also carries a start year and an end year, each from a source of the entry, and the timeline shows them at year
+precision (D91). The two fields are proposed (`start_year`, `end_year`) and the schemas do not allow them yet, so do
+not add them until they do; what a running entry carries as its end year is open (O106). The shape is TA
 §contracts/curated-files. The record below is the mock-up's, which draws the screens and holds the other kinds.
 
 ```js

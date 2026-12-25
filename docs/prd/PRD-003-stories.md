@@ -1,7 +1,7 @@
 # PRD-003 — Stories
 
-> **Status** · Draft v0.4 · 2026-12-25  
-> **Sources** · BA-02 §5, ADR-002, ADR-011, the owner's decisions D5, D18, D38 and D39, the mock-up
+> **Status** · Draft v0.5 · 2026-12-25  
+> **Sources** · BA-02 §5, ADR-002, ADR-011, the owner's decisions D5, D18, D38, D39 and D90, the mock-up
 > (`web/mockup/stories-index.html`, `stories.html`)  
 > **Audiences** · curious-non-specialist, diver, student-researcher (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher)  
 > **Promises** · a-way-down, evidence-on-every-claim, drafting-is-disclosed, works-for-everyone (PA §promises/a-way-down, PA §promises/evidence-on-every-claim, PA §promises/drafting-is-disclosed, PA §promises/works-for-everyone)  
@@ -23,10 +23,11 @@ to end has no page that does both.
 ## The experience
 
 Stories opens on one featured story, with its opening line, its number of chapters and its number of sources. Under
-it are four collections, each with a line on what is inside, how many stories it holds and whom they are credited to:
-Cousteau; Living under the sea, on the underwater habitats drawn to one scale; The deep, on vents, trenches and the
-midnight zone; and Data stories, on the record since 1981, heatwaves and sea ice. A mark beside each shows how deep in
-the ocean it goes. The goal of V1 is eighteen stories across them.
+it are three collections, each with a line on what is inside, how many stories it holds and whom they are credited to:
+Living under the sea, on the underwater habitats drawn to one scale; The deep, on vents, trenches and the
+midnight zone; and Data stories, on the measured record, heatwaves and sea ice. A mark beside each shows how deep in
+the ocean it goes. V1 needs twelve stories across them. Cousteau's material is not a shelf of stories: it is told as
+feature articles in the Atlas.
 
 A story is a long read. It opens on a photograph with its author named, then the title, the standfirst and the date of
 publication. A row of chapter names lets Lea jump; the hammerhead story runs from the school, through the seamount and
@@ -47,8 +48,8 @@ The record, the globe and the catalogue are all in V1, and each is something a v
 them for someone who does not yet know how. It uses what the other surfaces already hold: the same places, the same
 charts, the same sources.
 
-The eighteen are not written in one run. Six stories and six feature articles come first, each in its own form, and
-are read side by side before the other twelve are written. What that reading shows decides whether the two stay two.
+The twelve are not written in one run. Six stories and six feature articles come first, each in its own form, and
+are read side by side before the other six stories are written, from whichever subjects pass the story's gate. What that reading shows decides whether the two stay two.
 
 ## Success looks like
 
@@ -79,7 +80,8 @@ story in V1 has only its telling to do so. The first six of each are written to 
 - Which stories are among the first six is not recorded here; the mock-up writes part of one.
 - Open: whether the stories and articles after the first six keep two forms (O42), decided at the reassessment.
 - The featured story is filed under "Deep dives", which is none of the four collections.
-- Whether the Cousteau collection's archive material has rights that allow showing it.
+- Whether the Cousteau archive material, now in feature articles, has rights that allow showing it.
+- Whether the index keeps a Cousteau row that leads to those articles (O105).
 - Whether a story turns the Globe and moves its time scrubber as it is read (BA-02 §5); no screen shows it.
 - UXS-006 is the visual contract of the index and the written story; RFC-008, the guided tours, waits until after V1.
 
@@ -92,6 +94,8 @@ story in V1 has only its telling to do so. The first six of each are written to 
 
 ## Changelog
 
+- v0.5 · 2026-12-25 · Twelve stories in place of eighteen, and Cousteau's material as feature articles in the Atlas
+  (D90). Open: O105.
 - v0.4 · 2026-12-25 · Consolidation (D60): the Lens leads to a science article,
   not a "chapter".
 - v0.3 · 2026-12-25 · All eighteen stories are V1's goal; six stories and six feature articles first, in two forms,

@@ -1,6 +1,6 @@
 # RFC-004 — The content model: kinds, relations, file schemas, the import, and how a kind is added
 
-> **Status** · Draft v0.8  
+> **Status** · Draft v0.9  
 > **TA anchor** · TA §components/ocean-extension · TA §components/web-app · TA §contracts/curated-files · TA §contracts/curated-import · TA §contracts/data-dictionary · TA §contracts/atlas-id · TA §constraints/every-fact-has-a-source  
 > **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-004](../adr/ADR-004-curated-content-as-files.md), [ADR-014](../adr/ADR-014-extension-owned-tables-nothing-scheduled.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-011](../adr/ADR-011-v1-scope.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-010](RFC-010-map-places-of-interest.md), RFC-014 (sources), RFC-017 (the spike), [the catalogue runbook](../recipes/catalogue-entry.md)  
 > **Closes into** · ADR (pending): kinds, relations and file schemas; ADR (pending): the import of keys  
@@ -112,9 +112,11 @@ Science sections and science articles are not Atlas kinds either; §9 has their
 model. The animals themselves, and groups of animals, are Atlas entries; how
 something works is a science article (D62).
 
-Stories and feature articles are not Atlas kinds. V1's goal is all eighteen
-stories (D38). Six stories and six feature articles are written first, in two
-forms, and reviewed side by side before the other twelve stories (D38, D39).
+Stories and feature articles are not Atlas kinds. V1 needs twelve stories
+(D90, which replaces the eighteen of D38), and Cousteau's material is told as
+feature articles in the Atlas. Six stories and six feature articles are written
+first, in two forms, and reviewed side by side before the other six stories
+(D38, D39, D90).
 The model keeps them as the two file shapes of TA §contracts/curated-files.
 Whether they stay two is decided at the reassessment (open: O42).
 
@@ -166,10 +168,11 @@ requires fields that a place does not have. The split it needs, and the place,
 organization and species shapes, are TA §contracts/curated-files. No place file
 exists.
 
-**Dates.** No mission or asset file has a date, and no schema allows
-`date_start` or `date_end`, so a place's timeline shows no curated entry. The
-proposed rule is TA §contracts/curated-files, "Dates"; who writes the days is
-the owner's (O100).
+**Dates.** Every mission and asset carries a start year and an end year, and the
+timeline shows them at year precision (D91). No file has them yet and the
+schemas do not allow them, so a place's timeline shows no curated entry. The
+proposed fields, and what is left open (O106, O107), are TA
+§contracts/curated-files, "Dates".
 
 Prose (the lede, the overview, a story's beats) is sourced by the entry's
 source list and reviewed by a person. A schema cannot tell whether a
@@ -442,8 +445,8 @@ article with a source missing fails as an entry does (D11).
 6. What sources a science section's 101 and a glossary definition need, which
    D83 does not name (TA §contracts/open-points). A source list per file is
    enough for a written piece (D83).
-7. Whether days are written into mission and asset files by hand or derived
-   (O100).
+7. What an ongoing mission or asset carries as its end year (O106), and what a
+   place's timeline lists from the two years (O107).
 8. The relation from a place to a region, and a date in a relation's key (§4).
 9. Whether a kind's descriptor is still wanted now that the card's facts are
    named per entry (§2).
@@ -498,6 +501,8 @@ source for every fact.
 
 ## Changelog
 
+- v0.9 · 2026-12-25 · Missions and assets carry a start and an end year (D91); twelve stories, Cousteau as feature
+  articles (D90). Open: O106, O107.
 - v0.8 · 2026-12-25 · Consolidation (D82 to D85): a mission names an operator or
   says why it has none; sourced is per fact in the catalogue and per piece in
   writing, which closes the question on source lists; the files are the only

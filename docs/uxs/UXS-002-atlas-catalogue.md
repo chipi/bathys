@@ -1,6 +1,6 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.3 · 2026-12-25  
+> **Status** · Draft v0.4 · 2026-12-25  
 > **Visual fidelity** · Verified against prototype (the mock-up: `vessels.html`, `missions.html`,
 > `organizations.html`, `places.html`, `species.html`, with `catalog.js`, `atlas-places-data.js`, `assets-data.js`,
 > `orgs-data.js`, `base.css` and `flavors.css` in `web/mockup/`)  
@@ -119,7 +119,7 @@ counts and every reference line in the mono family, upper case where they are la
 | Story | For an expedition or a dive: one drawing in a story style with its caption, then six to eight dated beats, each a date in mono, a short title and two or three sentences. |
 | Missions | One row per mission, when an entry has any. |
 | Pictures | Thumbnails only: the entry's own, then those of what it links to, then videos marked with a play sign. Five items at most. |
-| Timeline | Dated lines on a 2px rule, each with an amber 10px dot: the date in mono capitals `--muted`, one sentence under it, 2px apart. A stamp at the foot, in the reference style, says where the lines come from. |
+| Timeline | Dated lines on a 2px rule, each with an amber 10px dot: the date in mono capitals `--muted`, one sentence under it, 2px apart. A line for a mission or an asset shows its year or years and no day (D91); whether it is one line or two is open (O107). A stamp at the foot, in the reference style, says where the lines come from. |
 | Data | A table of every figure, label left and value right. |
 | Sources | The pages the facts were read on, as links, then a note on how they were read, then links to the Library and Credits. There is no error-report link (D9) and no list of corrections: an entry shows only the date it was last checked (D42), whose place in the panel is not drawn. |
 | Reference style | Every credit, caption source and note on sources is one style wherever it sits: mono, 0.72rem, `--muted`, breaking anywhere. |
@@ -179,6 +179,7 @@ enough, nothing in the mock-up is dropped, and a missing source fails the build 
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · A timeline shows missions and assets at year precision (D91). Open: O107.
 - v0.3 · 2026-12-25 · The state mark on "Here today" (D35); the checked date and no list of corrections (D42); every
   operator chip leads to an entry (D40); non-commercial and no-derivatives items shown and marked (D48); the colour
   rule reworded (D46). The pages, scripts and stylesheets were read as code and not opened in a browser.

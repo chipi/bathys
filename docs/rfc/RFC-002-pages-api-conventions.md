@@ -1,6 +1,6 @@
 # RFC-002 — The pages' API: conventions, errors, paging, caching, versioning
 
-> **Status** · Draft v0.7  
+> **Status** · Draft v0.8  
 > **TA anchor** · TA §contracts/read-api · TA §contracts/route-table · TA §contracts/public-posture · TA §contracts/evidence-record · TA §constraints/rights-never-inferred · TA §constraints/own-origin-only  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-017](RFC-017-the-spike.md), RFC-011 (tiles), RFC-014 (sources), RFC-015 (the web application), ADR-013, PA §promises/open-data-with-terms  
 > **Closes into** · ADR (pending)  
@@ -16,8 +16,9 @@ evidence travels, how the contract is checked, what the public edge
 forwards and who can call what it forwards (OQ-39).
 
 The owner decided that every Globe layer, the daily maps included, comes
-from a route (D8). The daily maps come as picture tiles with a separate
-call for the value under the cursor (D14). Protected-area outlines are the
+from a route (D8). A day's map comes as one data file per day, coloured in the
+browser, which also gives the value under the cursor (D95, replacing D14 for
+data that may be passed on in raw form). Protected-area outlines are the
 one exception: they are static tiles (D15). That makes payload size and
 caching part of the contract, not a later tuning. D-numbers are rows of the
 [owner's decisions](../wip/2026-12-24-owner-decisions.md).
@@ -125,7 +126,7 @@ a copier always does.
 | A series (route 2) | A window of days, with the default and the cap below |
 | Events and record layers (route 4 and the layer routes of TA) | A row cap, and `truncated` when the cap cut the list; for a layer at a low zoom, counts per cell in place of records |
 | A list with a `limit` (route 6) | A default and a maximum fixed in code |
-| A map day (routes 3, 18, 19) | One day, one tile or one cell |
+| A map day (the day file; the pilot's routes 3, 18, 19) | One day: its file, or one tile or cell as the pilot built them |
 | One event or one place (routes 5, 7, 8) | The thing asked for, and a count fixed in code on every list in it |
 | Record counts of places (route 9) | The ids the caller names, or every curated place up to a count fixed in code; the list is never longer than the curated places |
 | Days held (route 20) | First and last day, and the missing days of a window of at most 366 days, by default the last |
@@ -138,9 +139,10 @@ The series is the case that needs numbers. The values are proposals:
 - one value a day is given for a window of at most 366 days, one leap
   year;
 - a longer window is answered with one value for each calendar month, and
-  the answer says which step it has. The record begins in 1981, so the
-  longest such answer is under 600 values. This draws the "Since 1981"
-  range of the mock-up with one call;
+  the answer says which step it has. V1 holds days from 2020 (D93), so the
+  longest such answer is under 100 values in 2026. This draws the longest
+  range of the map section with one call; the mock-up still labels it "1981"
+  (open: O110);
 - the monthly values are written by the job that writes the daily ones,
   with their own evidence records, because a value without stored evidence
   is not served. The route computes nothing.
@@ -155,26 +157,43 @@ The cap and the cells are what make that so.
 Two built routes cap with no mark (TA §contracts/route-table, "The served
 routes").
 
-### 5. Daily maps: picture tiles and a value
+### 5. Daily maps: a data file per day
 
-The map does not travel as data. At the fine grid it is about 90 MB a day
-(D14), so the route answers pictures:
+A day's map is one small data file per day, coloured in the browser; no picture
+tiles are made per day, and the same file gives the value under the cursor
+(D95). D14 answered pictures because a fine grid was about 90 MB a day; the
+dataset in hand is far smaller.
 
-Routes 3, 18, 19, 20 and 22 are the frame, the tiles, the value under the
-cursor, the days held and Pulse's picture (TA §contracts/route-table). The
-frame carries the evidence, because a picture carries none. The tiles are the
-daily job's to render; as run, a command does it by hand (D80).
+The route conventions for a file route, proposed:
 
-One OISST variable and one day are 42 tiles
-([RFC-011](RFC-011-tiles.md) §3). Surface currents and chlorophyll travel the
-same way once their sources' terms are read (D30; D19). Sizes, latencies and a
-30-day scrub of temperature are measured on a laptop
+- one day, one file: a call names a day and gets that day's file, so no call
+  returns everything (D13);
+- the rights check of the other map routes applies, and a dataset whose `show`
+  is not `yes` answers 404;
+- a day has an address for the newest file, in the daily cache class, and each
+  revision has an address of its own that is `immutable` (section 6);
+- the file is served compressed, as it is stored;
+- a value shown needs evidence (TA §constraints/every-number-has-evidence); the
+  file of the first proof carries none, so which call carries it is open
+  ([RFC-011](RFC-011-tiles.md) §3).
+
+**Only where the terms allow.** The file hands every value of a day to anyone
+who asks. The rule of D13 holds: data whose terms forbid passing it on is never
+returned raw. By BA-03, OISST and surface currents from Copernicus Marine are
+read and allow it, and surface chlorophyll from NASA Ocean Colour is to verify
+([RFC-011](RFC-011-tiles.md) §3). Where the terms forbid it, the map stays
+pictures, as D14 had it.
+
+The file's format and its route are being proved
+(`docs/wip/findings/day-file.md`) and are not in TA's route table yet. What the
+pilot built, routes 3, 18, 19 and 20, is in TA §contracts/route-table, marked to
+be replaced or reshaped; route 22, Pulse's picture, is open (O108). Sizes,
+latencies and a 30-day scrub of the pilot's tiles are measured on a laptop
 ([RFC-017](RFC-017-the-spike.md), step 9, and its
 [findings](../wip/findings/spike-step-9.md)); no phone, slow link or shared
 cache is.
 
-The platform compresses nothing, and the web server does (step 8). A PNG tile
-is already compressed.
+The platform compresses nothing, and the web server does (step 8).
 
 ### 6. Cache headers
 
@@ -186,9 +205,9 @@ numbers are proposals to be measured.
 | Answer | Routes | Browser `max-age` | Shared `s-maxage` |
 |---|---|---|---|
 | Changes daily | 1, 2, 4 to 8, 10, 20, 21, 23 | 5 min | 15 min |
-| A frame or value of a day that can still change | 3 and 19, preliminary or younger than 30 days | 5 min | 15 min |
+| A frame, value or newest day file of a day that can still change | 3 and 19, preliminary or younger than 30 days; the day file | 5 min | 15 min |
 | A frame or value of a final day | 3 and 19, otherwise | 1 day | 7 days |
-| A picture under its revision | 18, 22 | 1 year, `immutable` | 1 year |
+| A picture or a day file under its revision | 18, 22; the day file | 1 year, `immutable` | 1 year |
 | Weekly or monthly | 9, 11, 14 | 1 hour | 1 day |
 | The release check | 17 | `no-store` | `no-store` |
 | Errors | all | `no-store` | `no-store` |
@@ -356,8 +375,8 @@ what it can against a local edge.
 
 - Requests per minute of an honest session: opening the Globe, turning
   layers on, dragging the time scrubber, and the mock-up's "Play the
-  record from 1981", which asks for a frame and tiles at every step. The
-  limit sits above it.
+  record from 1981", which in V1 plays the days from 2020 (D93) and asks for a
+  day's file at every step. The limit sits above it.
 - The time to copy each layer in full at that limit. This is the number
   that says what the limit is worth.
 - The share of requests the shared cache answers.
@@ -378,9 +397,10 @@ what it can against a local edge.
   impossible to overload. Set aside by the owner's decision that every
   layer comes from a route (D8); the one exception is the protected-area
   tiles (D15).
-- **The daily map as data cells from route 3.** The page would colour the
-  cells itself and read values without a second call. Set aside by D14: a
-  fine grid is too large to send as data.
+- **Picture tiles and a value call** (D14, the earlier choice). A page fetches
+  only the sea it looks at. Set aside by D95 for data that may be passed on:
+  D14 rested on a day being about 90 MB, and this dataset's day is far
+  smaller.
 - **A long series refused, and fetched by the page a year at a time.** It
   keeps one step in the contract. Set aside: one chart then takes about 45
   calls.
@@ -456,6 +476,9 @@ measured".
 
 ## Changelog
 
+- v0.8 · 2026-12-25 · A day's map is one data file (D95, replacing D14 for data that may be passed on): conventions for
+  a file route, proposed, and which datasets it leaves open; D13's raw rule holds. The series reaches back to 2020
+  (D93). Open: O108, O110.
 - v0.7 · 2026-12-25 · Consolidation (D13, D35, D37, D59): the rules, route roles,
   served headers and public posture that TA holds are cited, not copied; the
   prototype's temperature path is gone (commit `52b7d36`).

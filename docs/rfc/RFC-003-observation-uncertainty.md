@@ -1,18 +1,20 @@
 # RFC-003 — Observation uncertainty: stored and shown
 
-> **Status** · Draft v0.3  
+> **Status** · Draft v0.4  
 > **TA anchor** · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/evidence-record · TA §constraints/every-number-has-evidence · TA §constraints/raw-files-immutable  
 > **Related** · [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-017](RFC-017-the-spike.md), RFC-014 (sources), PRD-002 (Pulse), UXS-005 (Pulse and an event's page)  
 > **Closes into** · ADR (pending), the observation ADR  
 > **Closing slice** · Part 2, the data side  
-> **Why this is an RFC** · A provider's error field can be dropped, stored or printed beside a figure, and the error of an average over cells has no single obvious formula.
+> **Why this is an RFC** · A provider's error field can be dropped, stored or printed beside a figure, the error of an average over cells has no single obvious formula, and a heatwave detected on a short record can be stated in more than one honest way.
 
 ## The question
 
 Bathys shows numbers that are estimates: a sea surface temperature analysed
 from satellite and in situ readings, averaged over a cell or a region, and an
 event detected from those averages. BA-04 §21 asks whether a provider's own
-uncertainty is stored and shown, and how (OQ-40).
+uncertainty is stored and shown, and how (OQ-40). V1 loads data from 2020 only
+(D93) and keeps marine heatwaves (D94), so this RFC also holds what a detection
+on that record can and cannot state (section 4).
 
 The question has two halves. What the tables keep decides what can ever be
 said. What a page says decides whether a reader takes a figure for more
@@ -80,8 +82,9 @@ The prototype's job reads `sst` and `anom` and not `err`
 ### 1. Store the provider's field from the first load
 
 Where a product publishes an error field, the job loads it with the value it
-belongs to, from the first day (D36), the backfill of the whole record
-included (D31). For OISST that is `err`, from the file already fetched. The field
+belongs to, from the first day (D36), the load of the days from 2020
+included (D93). For OISST that is `err`, from the file already fetched; a day's
+map file carries it too (D95; [RFC-011](RFC-011-tiles.md) §4). The field
 is nullable: null means none was published or loaded, and is never zero.
 
 The tables are those of TA §contracts/data-dictionary: the daily cells, the
@@ -90,7 +93,7 @@ region series and the event days need the field. TA carries the column,
 `ocean_event_day`; the column name is this RFC's proposal. A route returns it
 beside the value, as `err`, not inside the evidence record, since one record
 serves every value of a file (TA §contracts/evidence-record). The value under
-the cursor reads it from a grid the daily job writes beside the values
+the cursor reads it from the day's file, beside the value
 ([RFC-011](RFC-011-tiles.md) §4).
 
 ### 2. Aggregate by the mean of the errors, and name it
@@ -124,11 +127,50 @@ page draws.
 
 The evidence panel is the only place the number appears (D36).
 
+### 4. Heatwaves on a record from 2020
+
+Marine heatwaves stay in V1 (D94, "Lets keep heatwaves in, get what we need to
+get calculations done"). The definition compares each day with thresholds from
+thirty years, and V1 holds days from 2020 (D93).
+
+**The reading used here.** The coordinating session reads D94 as follows, and
+the owner has **not** confirmed it in these words: the thirty baseline years,
+1982 to 2011, and 1991 to 2020 for the second baseline of D37 and D59, are
+fetched once and reduced to the thresholds the definition needs, and nothing
+else of them is kept. V1 stores and shows days from 2020, and events are
+detected and shown from 2020. The method itself is
+[RFC-014](RFC-014-sources.md)'s.
+
+What follows from that reading:
+
+- **An event already running on the first day held** has no true start in V1:
+  its start date and day count say when the record begins, not when the event
+  did. A page has to say so for such an event; how it words it is not decided.
+- **"How unusual is this"** can be stated against the baseline's thresholds, by
+  anomaly, category and threshold. No rank against all past events is possible:
+  "the longest" or "the strongest" is true only of the days from 2020, and says
+  so.
+- **The baseline fetch is one large run.** The two baselines together are 1982
+  to 2020, 14,245 days. At the pilot's rates, 2.4 s a day and 44,811,392 bytes
+  for 29 days ([findings](../wip/findings/spike-step-9.md)), that is about 9.5
+  hours and 22 GB of temporary files. It is arithmetic on a busy laptop's
+  rates, not a measurement. The 11 hours and 26 GB of the same rates are for the
+  whole record from 1981, which V1 does not load.
+- **Nothing of the baseline years is kept** but the thresholds. That sits
+  against the rule that raw files are kept unchanged
+  (TA §constraints/raw-files-immutable) and leaves open what the thresholds'
+  evidence names and how they are rebuilt (open: O104).
+
 ## Alternatives considered
 
 - **Ignore the field until a page needs it.** Cheapest, and recoverable from
   the raw files. Set aside because the file is already read, and a later load
-  means recomputing every aggregate over the whole record.
+  means recomputing every aggregate over every day held.
+- **No heatwaves until the long record is loaded.** No baseline fetch. Set
+  aside by D94.
+- **A detection on the provider's daily difference from normal,** which needs
+  no old data. Set aside: it is not the published definition, which compares
+  with a 90th percentile for the place and day of year.
 - **A plus-or-minus beside every figure.** Set aside because the region figure
   is a bound and not an interval, most other figures have no published error,
   and a mix of marked and unmarked numbers reads as if the unmarked were exact.
@@ -158,6 +200,9 @@ The evidence panel is the only place the number appears (D36).
 4. Which other sources publish an error or a quality flag, per source review
    (RFC-014), and whether a flag such as GEBCO's measured or interpolated is
    shown the same way.
+5. What a threshold's evidence names when the baseline files are not kept
+   (open: O104).
+6. How a page words an event that was already running on the first day held.
 
 ## Closing evidence
 
@@ -165,7 +210,9 @@ At the gate of part 2, the data side, for the jobs: the attributes of `err`
 quoted from a fetched file; the field stored for one year of days with its
 null count; a rebuild from raw files giving the same values; and the measured
 size of the bound beside the figures for a global, a regional and a cell
-value, so that question 3 is answered on numbers.
+value, so that question 3 is answered on numbers. For section 4: the measured
+time and size of the baseline fetch, and the events running on 1 January 2020
+counted.
 
 At the same gate, for Pulse and the event page: the evidence panel with and
 without an error, checked against the stored row by a test.
@@ -184,6 +231,9 @@ without an error, checked against the stored row by a test.
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · V1 loads from 2020 (D93), and heatwaves stay (D94), with the coordinating session's
+  unconfirmed reading that the baseline years are read once for thresholds: its consequences in section 4. The day's
+  map file carries the error estimate (D95, D36). Open: O104.
 - v0.3 · 2026-12-25 · The question of display is closed by D36: stored from
   the first day, shown in the evidence panel only; routes return `err` beside
   the value.

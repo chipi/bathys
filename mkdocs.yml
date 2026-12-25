@@ -133,6 +133,8 @@ nav:
       - "Findings: revision 10, after the independent read": wip/findings/r10-after-the-read.md
       - "Findings: revision 10, the code": wip/findings/r10-code.md
       - "Findings: revision 11, the consolidation": wip/findings/r11-consolidation.md
+      - "Findings: revision 12, the MVP decisions": wip/findings/r12-mvp.md
+      - "Findings: the day file": wip/findings/day-file.md
       - "Findings: the toolchain": wip/findings/toolchain.md
       - "Findings: the toolchain, completed": wip/findings/toolchain-2.md
       - "Findings: the spike, step 2": wip/findings/spike-step-2.md

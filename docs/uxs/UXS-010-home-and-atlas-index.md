@@ -1,6 +1,6 @@
 # UXS-010 — Home and the Atlas index
 
-> **Status** · Draft v0.3 · 2026-12-25  
+> **Status** · Draft v0.4 · 2026-12-25  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/index.html`, `atlas.html`, `mockup.js`,
 > `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/home · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
@@ -78,7 +78,7 @@ Home, 960px and up
 ├──────────────────────────────┴─────────────────────────────┤
 │ The ocean today                                 Open Pulse │
 │ figure        figure        figure                         │
-│ ───── daily anomaly since 1981 ─────                       │
+│ ───── daily anomaly since 2020 ─────                       │
 │ Go down       Sunlit / Twilight / Midnight / Abyss         │
 │ Changed in the data     time · what · status               │
 │ Continue                kind · title · meta                │
@@ -177,6 +177,7 @@ Static appearance per state. No timing and no transitions.
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · Home's anomaly chart starts in 2020 (D93); the mock-up draws it since 1981.
 - v0.3 · 2026-12-25 · The state mark on Home's three figures, kept with date and source on a phone (D35); the heatwave
   figure names its baseline (D37, D59); the colour rule reworded (D46). The pages and stylesheets were read as code and
   not opened in a browser.

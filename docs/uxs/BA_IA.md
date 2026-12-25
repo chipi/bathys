@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.12 · 2026-12-25  
+> **Status** · v0.13 · 2026-12-25  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -85,7 +85,7 @@ card of an event leads to the event's page instead. A second link, "Show
 all", turns on the card's layer and shows only where that layer is live in
 V1 (D57). "Go below the surface" takes the view under the sea surface to the
 seafloor. A layer panel, view controls (zoom, reset, north up, relief), six
-buttons for the sides of the planet and a time scrubber from 1981 to today
+buttons for the sides of the planet and a time scrubber from 2020 to today
 stand around it (D32). On a phone the source under each layer switch stays
 visible. The layers are grouped as Highlights, Now, Life,
 Seafloor and places, and Vessels and instruments; the single list of
@@ -94,15 +94,15 @@ with nothing to draw at the current height or depth says so. V1 shows the
 wrecks, reefs and vents that have Atlas entries; the bulk layers and
 walk-around 3D models come after V1 (D29). Surface currents and chlorophyll
 are global daily layers, once their terms are read; the water column comes
-after V1 (D30). The time control covers the whole record since 1981, loaded
-before release (D31). There is no guided tour (D18). The Globe has no
+after V1 (D30). The time control covers the days from 2020, loaded before
+release; the long record is V2 (D93). There is no guided tour (D18). The Globe has no
 footer.
 
 ### pulse
 
 The ocean now. The sea surface anomaly on a globe with four headline
 figures around it, each with its change and freshness stamp; a range
-control from today to the whole record (a figure with no cleared source
+control from today to everything held, which starts in 2020 (D93) (a figure with no cleared source
 is absent, D19); a table of events (event, place,
 since, severity, verification badge); "this month in the ocean", the strip
 of six sources of BA-02 §4, each shipping when its terms are read (D34; the
@@ -115,14 +115,16 @@ instrument panel.
 
 ### stories
 
-An index with one featured story and a card per collection (Cousteau,
-Living under the sea, The deep, Data stories), each with its story count
-and source credit. A story page is long-form, with chapters, linked
+An index with one featured story and a card per collection (Living under
+the sea, The deep, Data stories), each with its story count and source
+credit. Cousteau's material is told as feature articles in the Atlas (D90);
+whether the index keeps a Cousteau row that leads to them is open (O105),
+though the mock-up draws one. A story page is long-form, with chapters, linked
 Atlas objects and charts with citation lines. Stories in V1 are the
 written stories: guided tours and their player come after V1 (D18). V1's
-goal is all eighteen stories; six stories and six feature articles are
+needs twelve stories (D90); six stories and six feature articles are
 written first, in their two forms, and reviewed side by side before the
-other twelve (D38, D39). Whether the rest keep two forms is open (O42).
+other six stories (D38, D39). Whether the rest keep two forms is open (O42).
 
 ### atlas
 
@@ -313,7 +315,7 @@ The persistent regions of the shell, and where each sits.
 | Globe card | Bottom left of the globe, 360px; across the screen below 700px | A picture, kind, name, one line, one button into the entry's panel or the event's page, and, where the layer is live in V1, a "Show all" link that turns it on (D17, D57; UXS-004) |
 | Layer panel | Left, 270px; in the page flow below 900px | Globe only |
 | View controls | Top of the Globe | Altitude, go below the surface, zoom, reset, north up, relief |
-| Time scrubber | Bottom edge of the Globe; in the page flow below 900px | 1981 to today, with 1 y, 10 y and All ranges |
+| Time scrubber | Bottom edge of the Globe; in the page flow below 900px | 2020 to today (D93), with 1 y, 10 y and All ranges as the mock-up draws them; which ranges hold on so short a record is open (O110) |
 | Gallery | Over the page | Opens a picture large, with its credit |
 
 The mock-up has no depth indicator on the right edge, which BA-05 §6.1
@@ -503,6 +505,8 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.13 · 2026-12-25 · The time control and the range reach back to 2020 (D93); three story collections and no
+  Cousteau stories, twelve stories in V1 (D90). Open: O105, O110.
 - v0.12 · 2026-12-25 · The event row says who makes the share picture (D79).
 - v0.11 · 2026-12-25 · Science as an encyclopedia: science sections, each with a 101, holding science articles (D60,
   D61), its line with the Atlas (D62), the links both ways with the data (D63); proposed addresses for a science

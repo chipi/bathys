@@ -1,7 +1,7 @@
 # PRD-001 — Globe
 
-> **Status** · Draft v0.3 · 2026-12-25  
-> **Sources** · BA-02 §3, ADR-011, the owner's decisions D2, D8, D14, D15, D17 to D20, D29 to D32, D35, D51, D57,
+> **Status** · Draft v0.4 · 2026-12-25  
+> **Sources** · BA-02 §3, ADR-011, the owner's decisions D2, D8, D15, D17 to D20, D29, D30, D32, D35, D51, D57, D93, D95,
 > the mock-up (`web/mockup/explore.html`, the globe on `index.html`)  
 > **Audiences** · curious-non-specialist, diver, student-researcher (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher)  
 > **Promises** · a-way-down, the-ocean-today, evidence-on-every-claim (PA §promises/a-way-down, PA §promises/the-ocean-today, PA §promises/evidence-on-every-claim)  
@@ -52,11 +52,11 @@ their provider's current terms are read in full. Until then a layer is absent, n
 with nothing to draw at this height, or below the water, says so in words and draws nothing in its place.
 
 What changes from day to day, the maps of the ocean and the things reported on it, is read from Bathys as she looks,
-and shows whether it is current, late or unavailable. A day's map arrives as a picture, and the value under her cursor is read from the data behind it. A protected area is
+and shows whether it is current, late or unavailable. A day's map arrives as its values and is coloured on her own screen, so the value under her cursor is read from the very numbers she is looking at. A protected area is
 part of the drawn map: pressing it gives its name and category, and its outline is never handed over.
 
-Along the bottom runs time: a scrubber from 1981 to today, a play button, and a choice of one year, ten years or the
-whole record. The whole record since 1981 is there on the first day Bathys is public. The date stands above the
+Along the bottom runs time: a scrubber from 2020 to today, a play button, and a choice of how much of it to play.
+The days from 2020 are there on the first day Bathys is public; the longer record comes after. The date stands above the
 handle, so the planet in front of her is always a planet on a stated day.
 
 Home, the front screen, has a smaller globe with a few things marked on it, and it is one way here; the Globe has an
@@ -123,6 +123,8 @@ that waits for its source leaves that planet emptier.
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · The scrubber starts in 2020 (D93); a day's map arrives as values coloured in the browser (D95).
+  Open: the range choices (O110).
 - v0.3 · 2026-12-25 · Curated wrecks, reefs and vents only (D29); currents and chlorophyll at the surface, the water
   column after V1 (D30), so the descent and the sharpest threat are rewritten; the whole record loaded (D31); six views
   and sources on a phone (D32); the state of data (D35); protected areas after their terms (D51); "Show all" only where
