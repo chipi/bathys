@@ -22,7 +22,7 @@ mirrors the ADR table in the `map` section of BA_TA.
 | [ADR-004](ADR-004-curated-content-as-files.md) | Curated content is written as files in the web repository and reviewed by commit | Accepted, 2026-12-24 |
 | [ADR-005](ADR-005-extension-owned-tables.md) | Data lives in tables the `ocean` extension owns, shaped to the platform's accepted design for non-text content | Accepted, 2026-12-24 |
 | [ADR-006](ADR-006-one-card-and-panel-pattern.md) | One card-and-panel pattern for every Atlas kind; the feature article is the only exception | Accepted, 2026-12-24 |
-| [ADR-007](ADR-007-how-a-picture-is-chosen.md) | A picture is chosen from scored candidates, and a hero scores 4 or 5 of 5 | Accepted, 2026-12-24 |
+| [ADR-007](ADR-007-how-a-picture-is-chosen.md) | A picture is chosen from scored candidates: a hero aims at 4 of 5, and a real photograph at 3 stays | Accepted, 2026-12-24 |
 | [ADR-008](ADR-008-house-illustration-styles.md) | Bathys draws in fixed house styles, and says "generated" once, on the Colophon | Accepted, 2026-12-24 |
 | [ADR-009](ADR-009-feature-article-length-and-review.md) | A feature article runs about 2,000 words and passes an independent scientific review before it is published | Accepted, 2026-12-24 |
 | [ADR-010](ADR-010-static-tiles-on-own-origin.md) | Tiles are static files beside the site, on the same origin, behind a delivery network | Accepted, 2026-12-24 |

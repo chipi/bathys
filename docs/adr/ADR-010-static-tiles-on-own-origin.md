@@ -60,9 +60,11 @@ Negative:
 
 - The tile format (RFC-011, OQ-33) and the form of the version in the path.
 - Which process answers a daily map tile's address (RFC-011).
-- Whether drawing protected areas into tiles and answering point lookups is
-  within the provider's terms (open: O73).
-- Whether the second sea imagery set ships (open: O95).
+- What the provider's terms say about drawing protected areas into tiles and
+  answering point lookups. The layer is absent until the current terms are
+  read in full and the reading written down (D51).
+- Which sea imagery set ships: one of the two, picked after the same six views
+  are rendered with each (D55; open until then: O95).
 - The land imagery licence: how much was fetched is open with its provider
   (OQ-61).
 - Load on a phone over a slow link and the size of a deployment, which
@@ -76,6 +78,8 @@ outside this repository.
 
 ## Changelog
 
+- 2026-12-25 · Corrected in place (D21): protected areas after their terms are
+  read (D51); one sea imagery set, chosen by comparison (D55).
 - 2026-12-24 · Corrected in place (D21): the file count from RFC-011; what
   the ADR covers (ground and protected-area tiles, D15) and does not (daily
   maps from a route, D14); O73 and O95 named.

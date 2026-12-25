@@ -24,7 +24,15 @@ the build, by a command, its output committed. That timing is
 yet the owner's word. Serbian is written in Cyrillic.
 
 V1 goes public in English. The other thirteen follow once it is stable
-(owner, 2026-12-24: "English first").
+(owner, 2026-12-24: "English first"). Stable is one month public with no
+change beyond corrections, and each other language has addresses under
+`/{locale}/...`, English unprefixed ("Language in the address; stable = one
+quiet month", D52). Names are translated where an established one exists, with
+the scientific name always beside an animal and ship and expedition names
+never translated; a language may go public unreviewed with a notice on each
+page ("Names translated where an official one exists; public with a notice",
+D53). V1 has no language button; it appears when the first translated language
+goes live (D26).
 
 ## Rationale
 
@@ -54,11 +62,6 @@ Negative:
 
 ## Not decided here
 
-- What "stable" means, and whether the other thirteen get addresses of
-  their own (open: O81).
-- Whether V1, in English only, shows the language picker (open: O80).
-- Whether sea and animal names are translated, and whether a language may go
-  public before a reader of it has checked its scientific text (open: O82).
 - What is translated and how a page falls back (RFC-013).
 
 ## Implementation notes
@@ -68,6 +71,9 @@ language. Layout uses CSS logical properties from the first line.
 
 ## Changelog
 
+- 2026-12-25 · Corrected in place (D21): no language button in V1 (D26);
+  addresses by language and the meaning of stable (D52); names and the
+  unreviewed notice (D53). The title is unchanged.
 - 2026-12-24 · Corrected in place (D21): "at build time" in the decision
   becomes RFC-013's proposed timing, marked as a proposal; O80 to O82 named.
   English first (D1) stands. The title is unchanged.

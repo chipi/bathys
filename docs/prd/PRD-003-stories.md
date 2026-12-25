@@ -1,7 +1,7 @@
 # PRD-003 — Stories
 
-> **Status** · Draft v0.2 · 2026-12-25  
-> **Sources** · BA-02 §5, ADR-002, ADR-011, the owner's decisions D5 and D18, the mock-up
+> **Status** · Draft v0.3 · 2026-12-25  
+> **Sources** · BA-02 §5, ADR-002, ADR-011, the owner's decisions D5, D18, D38 and D39, the mock-up
 > (`web/mockup/stories-index.html`, `stories.html`)  
 > **Audiences** · curious-non-specialist, diver, student-researcher (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher)  
 > **Promises** · a-way-down, evidence-on-every-claim, drafting-is-disclosed, works-for-everyone (PA §promises/a-way-down, PA §promises/evidence-on-every-claim, PA §promises/drafting-is-disclosed, PA §promises/works-for-everyone)  
@@ -26,7 +26,7 @@ Stories opens on one featured story, with its opening line, its number of chapte
 it are four collections, each with a line on what is inside, how many stories it holds and whom they are credited to:
 Cousteau; Living under the sea, on the underwater habitats drawn to one scale; The deep, on vents, trenches and the
 midnight zone; and Data stories, on the record since 1981, heatwaves and sea ice. A mark beside each shows how deep in
-the ocean it goes.
+the ocean it goes. The goal of V1 is eighteen stories across them.
 
 A story is a long read. It opens on a photograph with its author named, then the title, the standfirst and the date of
 publication. A row of chapter names lets Lea jump; the hammerhead story runs from the school, through the seamount and
@@ -46,6 +46,9 @@ it means and leads to the chapter.
 The record, the globe and the catalogue are all in V1, and each is something a visitor has to drive. A story drives
 them for someone who does not yet know how. It uses what the other surfaces already hold: the same places, the same
 charts, the same sources.
+
+The eighteen are not written in one run. Six stories and six feature articles come first, each in its own form, and
+are read side by side before the other twelve are written. What that reading shows decides whether the two stay two.
 
 ## Success looks like
 
@@ -69,12 +72,12 @@ charts, the same sources.
 Stories assumes that a story is something different from a feature article. The Atlas already holds long, cited,
 illustrated reading about single subjects, with maps. If a visitor cannot say why the hammerheads are a story here and
 an article there, Stories is a second shelf for the same thing, and the smaller one. With no tour to set it apart, a
-story in V1 has only its telling to do so.
+story in V1 has only its telling to do so. The first six of each are written to find that out.
 
 ## Open threads
 
-- Open: how many stories V1 ships, and which (O40). The mock-up counts them and writes part of one.
-- Open: whether a story looks like a feature article or stays a different thing (O42).
+- Which stories are among the first six is not recorded here; the mock-up writes part of one.
+- Open: whether the stories and articles after the first six keep two forms (O42), decided at the reassessment.
 - The featured story is filed under "Deep dives", which is none of the four collections.
 - Whether the Cousteau collection's archive material has rights that allow showing it.
 - Whether a story turns the Globe and moves its time scrubber as it is read (BA-02 §5); no screen shows it.
@@ -89,6 +92,8 @@ story in V1 has only its telling to do so.
 
 ## Changelog
 
+- v0.3 · 2026-12-25 · All eighteen stories are V1's goal; six stories and six feature articles first, in two forms,
+  reviewed side by side (D38, D39).
 - v0.2 · 2026-12-25 · No guided tours or story player in V1: the document argues for the written stories and is named
   Stories (D18); the Science Lens as drawn (D5).
 - v0.1 · 2026-12-24 · Created.

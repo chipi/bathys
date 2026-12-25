@@ -68,7 +68,13 @@ file and line is cited for them here: they are not verified.
 The `ocean/` package declares its tables through the platform's extension
 database seam. RFC-017 (the spike) is where the readings become facts.
 
+The jobs that fill these tables are the platform's job definitions and write
+its run records; until the platform schedules them in its public mode, a small
+process of ours triggers them (D54).
+
 ## Changelog
 
+- 2026-12-25 · Corrected in place (D21): how the jobs that fill the tables run
+  (D54).
 - 2026-12-24 · Checked against D1 to D22 (D21): the platform search
   consequence now says it is after V1 (D7). The decision is unchanged.

@@ -1,4 +1,4 @@
-# ADR-007 — A picture is chosen from scored candidates, and a hero scores 4 or 5 of 5
+# ADR-007 — A picture is chosen from scored candidates: a hero aims at 4 of 5, and a real photograph at 3 stays
 
 > **Status** · Accepted  
 > **Date** · 2026-12-24  
@@ -18,7 +18,10 @@ replaces it, worked out on the fifty heroes the catalogue then had.
 Rights come first: a picture that fails the licence check is never a
 candidate. A picture licensed for non-commercial use can be one: it is shown
 with the licence on its credit line and listed, so that all can be removed in
-one pass if Bathys ever takes money ("Shown, marked, each recorded", D16). The owner is asked for photographs before any search. Several
+one pass if Bathys ever takes money ("Shown, marked, each recorded", D16). A
+video under a non-commercial licence, and a picture whose licence forbids
+derivatives, are shown like any other: a crop for layout is treated as
+display ("Both shown like any other", D48). The owner is asked for photographs before any search. Several
 candidates are collected, six or more where they exist, from more than one
 source. Each is scored from 1 to 5, every level described with examples, by
 a vision model the owner runs locally, not by a paid service. The hero is
@@ -57,7 +60,6 @@ Negative:
 
 ## Not decided here
 
-- Whether a picture whose licence also forbids cropping is shown (open: O70).
 - Whether two items are a minimum for a gallery. The recipe aims at two and
   lets an entry with one good picture have one.
 
@@ -69,6 +71,9 @@ set in the environment. The mock-up records each choice in
 
 ## Changelog
 
+- 2026-12-25 · Corrected in place (D21): non-commercial videos and pictures
+  whose licence forbids derivatives are shown like any other (D48); the title
+  brought to D28.
 - 2026-12-25 · Corrected in place (D21): a photograph at 3 of the real thing
   stays; our drawing replaces it only at 2 or below or when there is none
   (D28).

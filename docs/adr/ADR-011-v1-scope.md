@@ -22,7 +22,8 @@ This amends D2 of 2026-12-23: there are no thin slices. The later answers of
 
 - **One V1, one release, three parts** ("Static part first, then data", D20):
   first the site built from files (Home, the Atlas with its five catalogues,
-  feature articles, Science with the Lens, the Lab, Sources, search); then
+  feature articles, Science with the Lens and two instruments, Sources,
+  search); then
   the platform side (jobs, tables, routes, Pulse and events); then the Globe
   on the real engine with its layers.
 - **Sources** (D11): "One of any kind. Primary preferred. Don't drop anything
@@ -36,10 +37,19 @@ This amends D2 of 2026-12-23: there are no thin slices. The later answers of
 - **Species** are curated cards only: a card for each species that an
   article, place or story names, written and reviewed by the recipe, with no
   on-demand long tail and no bulk cards.
-- **The Lab** is "What the mockup shows"; the decompression simulator and
-  dive planning come after V1 (D4).
-- **The Science Lens** is in V1 ("Mockup plus the Science Lens", D5); the six
-  pillars come after.
+- **No Lab item in V1.** Light and pressure at depth sit inside the Science
+  chapters on light and pressure; the Lab returns with the decompression
+  simulator, which with dive planning comes after V1 (D4, D44).
+- **The Science Lens** is in V1 ("Mockup plus the Science Lens", D5), with at
+  least one note on every page (D43); each of the six words on Science has an
+  opener (D45); the six pillars come after.
+- **The Globe** shows curated wrecks, reefs and vents, with bulk layers and 3D
+  models after V1 (D29), and currents and chlorophyll at the surface only, the
+  water column after V1 (D30).
+- **Pulse** carries the six-source strip (D34) and a heatwave baseline the
+  reader can switch (D37).
+- **Stories:** all eighteen are the goal; six stories and six feature articles
+  first (D38, D39).
 - **Guided tours** are not in V1 ("No guided tours in V1", D18); stories are
   the written stories.
 - **English only** at first ("English first", D1,
@@ -82,8 +92,8 @@ Negative:
 
 - What the gate of each part is, and which RFC closes at which part; the
   definition set proposes the assignment.
-- Wreck and vent layers and models (open: O23), and how many stories V1 ships
-  (open: O40).
+- Whether stories and feature articles keep two forms after the first six of
+  each (open: O42).
 - Which other things the concept package names and the mock-up does not
   draw are in V1.
 
@@ -95,6 +105,10 @@ of V1 (BA-04 OQ-46). The parts are listed in the
 
 ## Changelog
 
+- 2026-12-25 · Corrected in place (D21): the Lab out of V1 and its instruments
+  in Science (D44); Lens notes and openers (D43, D45); the Globe's curated
+  places and surface layers (D29, D30); Pulse's strip and baselines (D34,
+  D37); the stories (D38, D39).
 - 2026-12-24 · Corrected in place (D21): the three parts (D20), one source and
   nothing dropped (D11), unsourced data absent (D19), the Lab (D4), the Lens
   (D5), no guided tours (D18), English first (D1), no error report (D9).

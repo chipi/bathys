@@ -65,6 +65,8 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D55 | The second sea imagery set | "Compare side by side, then keep one": the same six views rendered with each set, the owner picks, one ships. O95 stays open until the comparison | RFC-011 |
 | D56 | Do our renders count as ours to commit? | "Finished pictures yes, tiles and grids no": a finished picture we rendered for a page is committed with its sources credited; tile sets and data grids never are. Refines D24 | TA §constraints, RFC-015, RFC-007 |
 | D57 | The Globe card's second link | "Keep it where the layer exists": "Show all" shows only on a card whose layer is live in V1. Refines D17 | UXS-004, the mock-up |
+| D58 | Which words on the Science page get an opener? Asked again because my first question named them wrongly | "Seven: add Sound": Light, Pressure, Temperature, Currents, Chemistry and Life as the mock-up has them, plus Sound. Corrects D45 | PRD-005, IA, BA-02, RFC-015, the mock-up |
+| D59 | Which baseline a page opens on, and which the Globe's heatwave layer draws | "1982-2011 by default, everywhere": Pulse, an event's page and the Globe's layer open on 1982-2011; the switch's choice is carried in the address and the Globe follows it. Completes D37 | TA, RFC-014, RFC-002, UXS-004, UXS-005 (not yet) |
 
 ## Already said by the owner, found when the writers asked
 
@@ -125,6 +127,7 @@ same thing. Grouped by what they hold up; asked in this order.
 
 ## Changelog
 
+- 2026-12-25 · D58 and D59. D29 to D57 are written into the references, PRDs, ADRs, RFCs, BA-00 and BA-02; the visual contracts follow.
 - 2026-12-25 · The owner went through every open question as a survey: D29 to D57. D29 to D57 are not yet written into the documents; the "written into" column names where each belongs. Open after it: O42 and O95, both waiting on a comparison, and O50, set aside.
 - 2026-12-25 · D26 to D28 answered; the heatwave baseline goes to research first.
 - 2026-12-25 · D23 to D25 answered; O50 set aside by the owner.

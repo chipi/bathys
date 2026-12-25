@@ -113,6 +113,9 @@ nav:
       - "Findings: revision 2, visual contracts": wip/findings/r2-uxs.md
       - "Findings: revision 2, concept and recipes": wip/findings/r2-concept-recipes.md
       - "Findings: revision 3, D23 to D28": wip/findings/r3-d23-d28.md
+      - "Findings: revision 4, the data side": wip/findings/r4-data.md
+      - "Findings: revision 4, product": wip/findings/r4-product.md
+      - "Findings: revision 4, the other RFCs": wip/findings/r4-rfc.md
       - "Build backlog": wip/2026-12-24-build-backlog.md
       - "Mockup completion plan": wip/2026-12-24-mockup-completion-plan.md
       - "Next phase plan": wip/2026-12-23-next-phase-plan.md
@@ -152,6 +155,7 @@ nav:
       - "Verification: missions": research/2026-12-24-verification-missions.md
       - "Advisor review: the definition set": research/2026-12-24-advisor-review-definition-set.md
       - "Heatwave baselines": research/2026-12-25-heatwave-baselines.md
+      - "The Science openers: source pack": research/2026-12-25-science-openers.md
       - "CesiumJS best practices": research/2026-12-23-cesium-best-practices.md
       - "Rights check": research/2026-12-23-rights-check.md
       - "RFC-141 review": research/2026-12-23-rfc-141-review.md

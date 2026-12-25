@@ -1,6 +1,6 @@
 # RFC-017 — The spike: one kind end to end, with measured results
 
-> **Status** · Draft v0.3  
+> **Status** · Draft v0.4  
 > **TA anchor** · TA §components/ocean-extension · TA §components/web-app · TA §components/rendered-assets · TA §contracts/curated-import · TA §contracts/route-table · TA §contracts/data-dictionary  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-004](RFC-004-content-model.md), [RFC-011](RFC-011-tiles.md), [RFC-015](RFC-015-web-application.md), RFC-016 (development and operations), ADR-005, ADR-011  
 > **Closes into** · ADR (pending)  
@@ -157,18 +157,27 @@ route 8.
 
 ### Step 7: a scheduled job (for RFC-001)
 
-The `oisst.daily` job of prototype 02, with a minimal `ocean_run`.
+The `oisst.daily` job of prototype 02, declared as the platform's own job
+(`Extension.job_kinds`, `extensions.py:219`, read and not run) and triggered
+by a process of ours (D54), with a minimal `ocean_run` for what TA
+§contracts/data-dictionary still gives it.
 
 | Run | Exit |
 |---|---|
 | The server in the public posture, with a schedule every 2 minutes, watched for 10 minutes | 0 runs, which confirms the reading |
-| A worker process that builds the platform's scheduler, same schedule | A `succeeded` row per fire and the day's cells stored |
+| Our trigger process, which builds the platform's scheduler, same schedule | Per fire, a run record written by the platform's own code, a `succeeded` row and the day's cells stored |
 | A forced failure on the first attempt | A `failed` row and a `succeeded` row with attempt 2 |
 | The worker killed during a run, then started | The open row reads `stale` |
 | The same day run twice by the one-shot command | Cell, evidence and raw file counts unchanged |
 | The worker stopped over a slot, then started | What fires and what is reported as skipped, recorded |
 
 The test of the public posture uses no real deployment.
+
+- **Exit (run record):** after one triggered run, the platform's run table
+  (RFC-001, "What the platform does today") holds a row for it that the
+  platform's own code wrote, not SQL of the extension. Whether the platform
+  lets an extension's job write one outside the jobs API is not verified. If
+  it does not, the row fails and names the missing seam.
 
 ### Step 8: the public posture (for RFC-002)
 
@@ -250,8 +259,8 @@ names one.
 
 The one prerendered shell of [RFC-015](RFC-015-web-application.md) §3,
 answered by the local web server for an address under `/atlas/event/`, fed
-by route 5 from the synthetic event row of step 6. Whether V1 may ship an
-event page this way is open (O31).
+by route 5 from the synthetic event row of step 6. V1 ships an event's page
+this way, with a share picture per event (D33); step 14 checks the picture.
 
 - **Measure:** the status for a known and an unknown id; what the HTML
   holds before any script runs, the preview tags included; the page with
@@ -259,6 +268,20 @@ event page this way is open (O31).
 - **Exit:** with scripts on, a known id shows the row's values and an
   unknown id says "no such event"; with scripts off, what is readable is
   recorded; both addresses answer 200.
+
+### Step 14: the share picture of one event
+
+The extension contributes a share card for the synthetic event of step 6
+(TA §contracts/event-share-picture) through the platform's seam (`extensions.py:215`, read and not run), and the
+local server of step 8 answers the event's address as RFC-015 §3 needs.
+
+- **Measure:** the card address's status, type, size and time; the preview
+  tags in the HTML at the event's address before any script runs; which
+  process answered each; what an unknown id gets.
+- **Exit:** the card address for the event answers 200 with an image of that
+  event; the HTML at `/atlas/event/{id}` holds preview tags naming that event
+  and that address; neither needs a sign-in; no platform code is changed. If
+  any fails, the row fails and names what the platform or the server lacks.
 
 ### What the spike leaves
 
@@ -288,6 +311,7 @@ filled for that code.
 | 11 | Point lookup; time; no database extension | | |
 | 12 | Plane; rows read by the public server | | |
 | 13 | Event shell: statuses; scripts on and off | | |
+| 14 | Share picture and preview tags of one event | | |
 
 ## Alternatives considered
 
@@ -358,6 +382,10 @@ and RFC-016 their first evidence.
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · The job is declared as the platform's and triggered by
+  our process, with a run record written by the platform's code as an exit
+  test (D54); step 14 checks the share-card seam for one event, and the event
+  shell is decided (D33, closes O31).
 - v0.3 · 2026-12-25 · The spike's code is the start of the real app, in
   `web/` and `ocean/`, on Orrery's stack, and is the first commit of Part 1,
   not a throwaway; the framework and the extension's needs are approved, and

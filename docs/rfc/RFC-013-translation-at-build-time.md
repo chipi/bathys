@@ -1,18 +1,19 @@
 # RFC-013 — Translation at build time: what is translated, when, and how a page falls back
 
-> **Status** · Draft v0.3  
+> **Status** · Draft v0.4  
 > **TA anchor** · TA §components/translation-step · TA §components/web-app · TA §components/search-index · TA §constraints/rtl-from-day-one · TA §constraints/no-browser-storage  
 > **Related** · [ADR-002](../adr/ADR-002-machine-translation-and-drafted-text.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [ADR-009](../adr/ADR-009-feature-article-length-and-review.md), [RFC-004](RFC-004-content-model.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-012](RFC-012-search.md), [RFC-017](RFC-017-the-spike.md), RFC-015 (the web application), PA §promises/in-your-language  
 > **Closes into** · ADR (pending)  
 > **Closing slice** · After V1  
-> **Why this is an RFC** · The languages and the service are decided; what is translated, how a stale translation is caught, what a reader sees without one, where the language lives and who checks scientific text are not.
+> **Why this is an RFC** · The languages, the service, the address, the names and unreviewed publication are decided; what is translated, how a stale translation is caught, what a reader sees without one and how text is checked are not.
 
 ## The question
 
 Fourteen languages are translated from English by the owner's own
 translation service, with the glossary as fixed terms and no new spending
 ([ADR-012](../adr/ADR-012-fourteen-languages.md), ADR-002). V1 goes public in
-English; the other thirteen follow once it is stable (D1). This RFC is
+English; the other thirteen follow once it is stable (D1). "Stable" means one
+month public with no change beyond corrections (D52). This RFC is
 therefore after V1. D-numbers and O-numbers are rows of the
 [owner's decisions](../wip/2026-12-24-owner-decisions.md).
 
@@ -64,8 +65,9 @@ Arabic, its direction. It translates nothing, and it keeps the choice in
 
 Never translated:
 
-- names of people, vessels, vehicles, organizations and programmes; scientific
-  names; algorithm names; institution abbreviations; *Bathys*;
+- names of ships and expeditions (D53); names of people, vehicles,
+  organizations and programmes; scientific names; algorithm names; institution
+  abbreviations; *Bathys*;
 - quotations, which stay in their own words;
 - titles of sources, books, papers and films;
 - credit lines and licence names, whose wording a licence can require;
@@ -74,13 +76,14 @@ Never translated:
 Which fields of an entry are text is stated once, in the kind's description
 (RFC-004), so a new field cannot be forgotten by the translation step.
 
-Geographic names and the common names of animals have established forms in
-many languages. Whether they are translated is open (question 1, O82).
+Names of seas and common names of animals are translated where an official
+name exists in the language, and the scientific name always stands beside an
+animal's (D53). Where none exists, the English name stays.
 
 A sentence composed from data ("Marine heatwave" and a region's name) is
 composed from a translated pattern with the name inserted. Free text written
 into rows, such as the reason of a correction, stays English and is marked as
-English (question 5).
+English (question 2).
 
 ### 2. The glossary as fixed terms
 
@@ -136,14 +139,14 @@ than one in English with a notice.
 
 ### 5. Where the language lives
 
-Proposed (open: O81). The address carries it: English stays at today's
-addresses, and each other language has a prefix, `/{locale}/...`. Each is a prerendered page with `lang`,
+The address carries it: English stays unprefixed, at today's addresses, and
+each other language has a prefix, `/{locale}/...` (D52). Each is a prerendered page with `lang`,
 `dir` and links to its alternates. Choosing a language in the picker goes to
 the same page under the other prefix, and internal links keep the prefix. The
 site does not redirect on the browser's language; it may offer a link.
 
-While V1 is English only there is no prefix to show, and the choice of address
-form binds nothing already published. V1 has no language button; it appears
+While V1 is English only there is no prefix to show, and no address already
+published changes when the others arrive. V1 has no language button; it appears
 when the first translated language goes live (D26).
 
 ### 6. Right to left
@@ -160,11 +163,12 @@ carried into the build, so it does not show that the layout mirrors.
 
 ### 7. Review of scientific text
 
-Proposed: the mechanical checks of section 3 for every unit; the term file
-reviewed per language; a reading of a sample of articles per language by
-someone who reads it, where the owner can find one; and, for every text not
-reviewed by a person, a plain statement on the page that it is a machine
-translation, with a link to the English. The English article's independent
+A language may go public before someone who reads it has checked its text;
+each of its pages then says that it is unreviewed (D53). Proposed beside that:
+the mechanical checks of section 3 for every unit; the term file reviewed per
+language; a reading of a sample of articles per language by someone who reads
+it, where the owner can find one; and, in the notice, that the text is a
+machine translation, with a link to the English. The English article's independent
 review (ADR-009) does not cover its translations.
 
 ### 8. Build time
@@ -205,14 +209,13 @@ time, and the time of a run after a small English change.
 
 ## Open questions
 
-1. Are geographic names and common names of animals translated? (open: O82)
-2. Is a quotation shown with a marked translation beside the original?
-3. Who reviews each language, and may a language ship with no human reader?
-   (open: O82, for scientific text)
-4. Is the text of a correction translated, and if so where does it live, given
+1. Is a quotation shown with a marked translation beside the original?
+2. Is the text of a correction translated, and if so where does it live, given
    that no translated prose enters the database?
-5. What "stable" means, the gate for the thirteen, and whether they get
-   their own addresses (open: O81).
+3. Who reads each language, where anyone does. A language does not wait for
+   it (D53).
+4. Whether an organization or a programme that has an official name in a
+   language is written with it: D53's question named seas and animals.
 
 ## Closing evidence
 
@@ -225,8 +228,8 @@ and output size for the pages copied per language; and the translation times.
 ## How this closes
 
 - ADR: what is translated, the unit, the hashes and checks, and fallback.
-- ADR: the language in the address.
-- ADR: review and disclosure of translated text.
+- ADR: the language in the address (D52).
+- ADR: review and disclosure of translated text, and names (D53).
 
 ## Links
 
@@ -236,6 +239,10 @@ and output size for the pages copied per language; and the translation times.
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · The language in the address with English unprefixed,
+  and "stable" as one month with no change beyond corrections (D52, closes
+  O81); names translated where an official one exists, and a language may go
+  public unreviewed with a notice on each page (D53, closes O82).
 - v0.3 · 2026-12-25 · No language button in V1 (D26, closes O80); D24 told
   apart from the dataset snapshot.
 - v0.2 · 2026-12-24 · After V1 (D1, D20). Translation runs before the build

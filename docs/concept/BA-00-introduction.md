@@ -2,7 +2,7 @@
 
 ## BA-00 · Introduction
 
-> v0.6 · Draft · December 2026
+> v0.7 · Draft · December 2026
 > Written last, read first. Entry point to the Bathys concept
 > package. Seven documents total.
 > What changed in v0.4: scope is narrowed to the ocean. News,
@@ -24,6 +24,9 @@
 > accounts; the glossary takes the mock-up's terms. See the Changelog.
 > What changed in v0.6 (2026-12-25): the owner's answers D1 to D22
 > are written in; the one build has three parts (D20).
+> What changed in v0.7 (2026-12-25): the owner's answers D23 to D57
+> are written into this document and BA-02; V1's bar has six
+> surfaces, the Lab coming after it (D44).
 
 ---
 
@@ -139,9 +142,9 @@ ADR are marked 🔶 PROPOSED. Every open question is in one list, BA-04
 
 | Document | Version | Status |
 |----------|---------|--------|
-| BA-00 Introduction | v0.6 | The owner's answers D1 to D22 written in; glossary extended |
+| BA-00 Introduction | v0.7 | The owner's answers to D57 written in; glossary corrected |
 | BA-01 Vision | v0.4 | News, incidents and corpus removed; MCP deferred |
-| BA-02 Project Concept | v0.6 | What V1 holds, the Globe's card and panel, the Science Lens and search brought to D1 to D22 |
+| BA-02 Project Concept | v0.7 | The Lab after V1, the Globe's V1 layers, Pulse's strip and baselines, stories, search and credits brought to D26 to D57 |
 | BA-03 Data Catalog | v0.4 | Six ocean-specific sources added; text sources removed |
 | BA-04 Technical Architecture | v0.6 | Routes for the Globe's layers, static search, no error report, the parts of the build |
 | BA-05 Design System | v0.4 | Machine-generated label and news items removed; evidence drawer limited to data and curated evidence |
@@ -163,7 +166,7 @@ On 2026-12-24 the owner amended D2: V1 is everything the mock-up shows,
 not thin slices (ADR-011). It is one V1 and one release, built in three
 parts (D20): the static site, then the data side, then the Globe. Where this
 package names slice 1 or slice 2, read the part of V1 it describes. The
-owner's answers D1 to D22 are recorded in
+owner's answers, D1 to D57, are recorded in
 `docs/wip/2026-12-24-owner-decisions.md`, and this package cites them by
 number.
 
@@ -434,10 +437,11 @@ direct cultural heir to the Cousteau tradition. Atlas (people) and
 Stories (Cousteau collection).
 
 **Baseline**
-The reference a value is compared with, always named where it is
-shown. Heatwaves use the 1971–2000 OISST baseline; whether they move to
-1982–2011 is open (O30). Coral Reef
-Watch bleaching alerts use CRW's own. See also: climatology.
+The span of past years that says what is usual, so that a value can be
+called unusual. It is always named where a value is shown. A reader can
+switch heatwaves between 1982–2011 and 1991–2020; the anomaly maps keep
+the provider's 1971–2000 (D37). Coral Reef Watch bleaching alerts use
+CRW's own. See also: climatology.
 
 **Bathymetry**
 The measurement of ocean depth and mapping of the seafloor.
@@ -545,7 +549,9 @@ BA-06.
 
 **Climatology**
 A long-term average (typically 30 years) of an ocean variable
-for each place and day of year. The baseline for anomalies.
+for each place and day of year, over the years of a baseline. The
+anomaly maps and the two heatwave detections each use their own, and each
+is named (D37). See also: baseline.
 
 **CMEMS (Copernicus Marine Environment Monitoring Service)**
 European ocean data service providing currents, temperature,
@@ -563,9 +569,10 @@ Underwater Habitats, Expeditions (BA-02 §5).
 
 **Colophon**
 The page for Bathys's own work: its renders, maps, diagrams,
-illustrations, writing, fonts and code. It is where Bathys says that
-its illustrations are generated with an image model, without naming a
-product (owner, 2026-12-24).
+illustrations, writing, fonts and code. It is where Bathys says, once
+per section, that its illustrations are generated from written briefs
+and checked against references, without naming a product and without
+printing a brief (owner, 2026-12-24; D49).
 
 **Conshelf**
 Cousteau's Continental Shelf Station program. Three stations:
@@ -587,9 +594,9 @@ The visible list of corrections and retractions that every record
 type carries (BA-06 §3.11).
 
 **Credits**
-The page on the Data surface that lists every institution,
-dataset, photograph, algorithm and paper, rendered from provenance
-records (BA-06 §9).
+The page on the Data surface that lists pictures and datasets with
+their licence and credit (D47), rendered from provenance records
+(BA-06 §9).
 
 **Curated content**
 Entries authored as files in the web repository and reviewed by
@@ -726,7 +733,7 @@ observation references with dataset, version, date and area, or a
 cited source for curated content. See BA-05 §8.
 
 **Explorer (seafloor and water explorer)**
-The main 3D view of Bathys: the camera passes below the sea surface and flies over the seafloor, with temperature and currents at depth shown as a slice, a cross-section or a volume. Built in CesiumJS (ADR-001). Part 3 of the build (D20; BA-04 §19A).
+The main 3D view of Bathys: the camera passes below the sea surface and flies over the seafloor. Temperature and currents at depth, shown as a slice, a cross-section or a volume, are the water column and come after V1 (D30). Built in CesiumJS (ADR-001). Part 3 of the build (D20; BA-04 §19A).
 
 **Extension**
 A package that adds content types, jobs, routes, enrichers or
@@ -843,8 +850,9 @@ each time (TA §constraints/hermetic-build, proposed).
 
 **Highlight card**
 The small card a press on the Globe opens: name, one line, one picture,
-and a button that opens the Atlas panel over the Globe (D17). For an
-event the button opens the event's page (D6).
+and one button that opens the Atlas panel over the Globe (D17). For an
+event the button opens the event's page (D6). A "Show all" link shows only
+where the card's layer is live in V1 (D57).
 
 **Heliox**
 Helium and oxygen breathing gas mixture. Used in extreme deep
@@ -853,8 +861,9 @@ decompression simulator.
 
 **Hero**
 The main picture of an entry or an article. A catalogue hero is a
-picture of the thing itself scored 4 or 5, or our own drawing where no
-picture reaches that bar.
+picture of the thing itself scored 4 or 5; where none reaches that, a
+real photograph at 3 stays, and our own drawing takes its place only at
+2 or below or where there is none (D28).
 
 **Home**
 The front page at `/`, with the ocean today first (D2). The Globe is at
@@ -943,9 +952,9 @@ an entry, with a picture, the kind's name and its count.
 
 **Lab**
 The Bathys surface for interactive instruments: the decompression
-simulator, the freediving model, physics explorers (BA-02 §8). V1 holds
-what the mock-up shows, light at depth and pressure at depth; the
-simulator and dive planning come after V1 (D4).
+simulator, the freediving model, physics explorers (BA-02 §8). It comes
+after V1, with the simulator; in V1 the two instruments, light at depth
+and pressure at depth, sit inside Science (D4, D44).
 
 **Layer (globe layer)**
 One toggleable data layer on the Globe, such as temperature
@@ -958,8 +967,8 @@ time, with two sentences from the glossary, a link to its Science chapter
 or glossary entry, and previous and next (D5; IA §shell-regions).
 
 **Library**
-The curated reading room on the Data surface, organised by surface
-(BA-02 §9).
+The page on the Data surface that groups every source by kind, sorted
+before V1 and without the link audit's codes (D47; BA-02 §9).
 
 **Limiting Factor**
 Submersible used by Victor Vescovo in the Five Deeps. Built by
@@ -973,7 +982,9 @@ Challenger Deep (10,928m) in 2019.
 **Marine heatwave**
 A period when ocean temperature stays unusually warm for its place
 and season for several days or more. Bathys states the definition
-it uses when it labels one.
+it uses when it labels one, and the baseline: it detects against
+1982–2011 and against 1991–2020, and the reader chooses which is shown
+(D37).
 
 **Marine snow**
 The continuous shower of mostly organic material falling from
@@ -1154,7 +1165,8 @@ food webs. Visualised in Bathys via NASA satellite chlorophyll.
 
 **Picture score**
 The 1 to 5 mark a picture gets when candidates are compared, from a
-local vision model, with a person deciding. 4 is the bar for a hero.
+local vision model, with a person deciding. A hero aims at 4; a real
+photograph at 3 stays where nothing better exists (D28).
 
 **Place**
 An Atlas object of kind place: a region, dive site, protected
@@ -1291,12 +1303,14 @@ A toggle on every surface that leads from what is shown into the science
 behind it (D5). As drawn: with it on, terms on the page and in an open
 entry panel are marked, and a Lens note shows one at a time. Its state
 travels in the address as `lens=on` and is not stored (TA
-§components/science-lens).
+§components/science-lens). Every page has at least one note before V1
+(D43).
 
 **Science (surface)**
 The Bathys surface of ocean science. V1 holds the chapters and glossary
-the mock-up has; the six pillars with live charts come after V1 (D5;
-BA-02 §7). See also: Science Lens.
+the mock-up has, an opener for each of six words (D45) and the
+instruments on light and pressure (D44); the six pillars with live charts
+come after V1 (D5; BA-02 §7). See also: Science Lens.
 
 **Scientific review**
 The check of a feature article or a mission story by a reviewer who did
@@ -1350,13 +1364,14 @@ from 1959. Diameter 2.85m, depth rating 350m, crew of two.
 Over 1,500 dives. Featured in the Cousteau story collection.
 
 **Spike**
-A throwaway build that carries one kind end to end to turn readings of
-the platform into measured facts (RFC-017).
+A build that carries one kind end to end to turn readings of the
+platform into measured facts (RFC-017). Its code is not thrown away: it is
+the first commit of the real app (D23).
 
 **Stand-in**
 Something shown in place of the real thing and labelled as such: the
-drawing of a kind on an entry with no picture at the bar, or invented
-values in the mock-up, marked "sample".
+drawing of a kind on an entry with no photograph of the thing above 2,
+or invented values in the mock-up, marked "sample".
 
 **Story**
 A curated narrative in Bathys, authored as files and built on
@@ -1376,7 +1391,8 @@ sentences.
 
 **Surface**
 One of the seven top-level areas of Bathys: Globe, Pulse, Stories,
-Atlas, Science, Lab, Data (BA-02 §2).
+Atlas, Science, Lab, Data (BA-02 §2). V1 has six; the Lab comes after it
+(D44).
 
 ---
 
@@ -1447,7 +1463,8 @@ surface, with a Visual fidelity field. Behaviour belongs in an RFC
 
 **V1**
 The first release: everything the mock-up shows, one release built in
-three parts (D20), public in English (D1), with an entry shown only when
+three parts (D20), public in English (D1), with no Lab item in the bar
+(D44), with an entry shown only when
 every fact in it has a source (D11) and species as curated cards only
 (owner, 2026-12-24). A layer or figure with no source, or with unread
 terms, is absent until it has one (D19). Guided tours (D18), the
@@ -1517,10 +1534,11 @@ See Bühlmann ZHL-16C.
 
 ## Changelog
 
+- v0.7 · 2026-12-25 · The owner's answers written in: the spike's code is the first commit of the app (D23); a real photograph at 3 stays (D28); the water column after V1 (D30); baseline, climatology and marine heatwave (D37); the Lens note on every page (D43); the Lab after V1 (D44); Science's openers (D45); Library, Credits and Colophon (D47, D49); the card's second link (D57).
 - v0.6 · 2026-12-25 · The owner's answers written in: Home at `/` and the Globe at `/globe` (D2), a page per entry and `/story` (D3), the Lab (D4), the Science Lens as drawn (D5), no people or event catalogue (D6), one source (D11), daily maps and protected areas (D14, D15), the highlight card (D17), no guided tours (D18), the three parts (D20), English first (D1), absent until sourced (D19). Glossary adds: "Here today", hermetic build, highlight card, Lens note, parts of the build, waiting list of routes.
 - v0.5 · 2026-12-24 · Owner decisions of 2026-12-23 and 2026-12-24 and the mock-up written in: V1 in one pass (amends D2), extension tables shaped to the platform's accepted design, static tiles, translation at build time, the card-and-panel pattern, missions with stories. Glossary adds: card, catalogue, catalogue entry, chapter (Science), Colophon, feature article, focal point, gallery, guided tour, hero, Home, house graphics, import, kind tile, mid-ocean ridge, multibeam sonar, panel, picture score, place of interest, plate, provenance record, scientific review, seamount, source pack, spike, stand-in, story beat, V1. "Audio tour" now points to "guided tour".
 
 ---
 
-*Bathys — BA-00 Introduction · v0.6 · December 2026*
+*Bathys — BA-00 Introduction · v0.7 · December 2026*
 *Concept Package · Seven documents · December 2026*

@@ -1,6 +1,6 @@
 # RFC-012 — Search: a static index in V1, and what platform search needs after it
 
-> **Status** · Draft v0.3  
+> **Status** · Draft v0.4  
 > **TA anchor** · TA §components/search-index · TA §components/web-app · TA §components/translation-step · TA §constraints/own-origin-only · TA §constraints/no-browser-storage  
 > **Related** · [ADR-003](../adr/ADR-003-prerendered-pages-own-origin-no-accounts.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), RFC-004 (the content model), RFC-013 (translation), RFC-015 (the web application), BA-04 §7.1  
 > **Closes into** · ADR (pending): the static search index  
@@ -39,9 +39,9 @@ and a shape that holds fourteen languages later.
 
 ## Goals
 
-1. Every word of every article and entry is searchable (D27), and every
-   story, Science chapter, glossary term, data source and page is findable by
-   name.
+1. Every word of every article and entry is searchable (D27). This RFC
+   proposes more: the full text of stories, Science chapters, glossary terms,
+   data sources and pages as well.
 2. The index is generated from the same files as the pages, so it cannot
    drift.
 3. The entry asked for by name is the first result.
@@ -52,6 +52,8 @@ and a shape that holds fourteen languages later.
 ## Constraints
 
 - No route and no third party (TA §constraints/own-origin-only).
+- No search word leaves the browser (D50). No query is sent to a route or to
+  analytics (RFC-009).
 - No cookies and no browser storage (TA §constraints/no-browser-storage).
 - The dialog searches only what Bathys publishes (IA §navigation).
 - An entry that is not shown is not indexed (TA
@@ -65,7 +67,11 @@ One record per searchable thing: name, one line, address and kind, as TA
 §components/search-index has it, plus **aliases**: other names it is asked
 for by (a scientific name, an acronym, a former name). Each record also has
 its **text**: every word a reader can read on its page from the authored
-files (D27).
+files.
+
+D27 reads "every word of every article and entry". The text of the other rows
+below, from stories to pages, is this RFC's proposal and reaches further than
+those words.
 
 | Indexed | Line shown | Text | Address |
 |---|---|---|---|
@@ -104,7 +110,10 @@ each file with a content hash in its name:
 
 Names answer first, from one file; text matches join when their files arrive.
 Files stay in memory for the visit and ordinary HTTP caching keeps them
-between visits. No page embeds any of them. How many letters split the words
+between visits. No page embeds any of them. The words are matched in the
+browser and are not sent (D50). The names of the word files asked for do show
+the server their first letters, and a passage file shows which record was a
+result. How many letters split the words
 is set by measurement. The index and its matching are a module of the web app
 and add no dependency.
 
@@ -237,6 +246,8 @@ the index on the public server. Its cost there is not measured.
 
 - The splitting, ranking and snippets are code of our own to write and test.
 - Full text adds files to the build output and requests to a search.
+- A server's request log holds the first letters of what was typed and the
+  records that matched, though never the words (§2).
 - No spelling correction and no word forms: a mistyped name finds nothing,
   and `whales` does not find a text that says only `whale`.
 - Events are absent until platform search arrives, though the Globe and Pulse
@@ -270,7 +281,9 @@ At the gate of part 1, the static site:
   scientific names, glossary terms, and words that stand only in body text)
   that the ranking passes, each body result with a snippet that holds the
   word;
-- for each of those queries, the files and compressed bytes fetched;
+- for each of those queries, the files and compressed bytes fetched, and no
+  request that carries the query or a whole word of it beyond a word file's
+  letters;
 - on the gating phone over a slow connection, the time from opening search to
   the first name results and to the first text results;
 - a build that fails when an entry shown on the site is missing from the
@@ -293,10 +306,13 @@ index an extension's records and one place or event is found by a run.
 
 - [TA §components/search-index](../adr/BA_TA.md)
 - [Path to the build §3.4 and §7.2](../wip/2026-12-24-path-to-build.md)
-- [Owner decisions, D7 and D27](../wip/2026-12-24-owner-decisions.md)
+- [Owner decisions, D7, D27 and D50](../wip/2026-12-24-owner-decisions.md)
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · No search word leaves the browser, with what the word
+  files' names still show (D50); full text beyond articles and entries stated
+  as this RFC's proposal (D27).
 - v0.3 · 2026-12-25 · V1 search is full text (D27, closes O54): the proposal
   is reworked around a full-text static index in three parts, with snippets,
   ranking of text matches and new closing evidence; the index of names only

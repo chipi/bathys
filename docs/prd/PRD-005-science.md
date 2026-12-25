@@ -1,8 +1,8 @@
 # PRD-005 — Science
 
-> **Status** · Draft v0.2 · 2026-12-25  
+> **Status** · Draft v0.3 · 2026-12-25  
 > **Sources** · BA-02 §2, §7, §9; the mock-up (`web/mockup/science.html`, the Lens in `mockup.js`); the owner's
-> decisions D5, D10, D19; ADR-002, ADR-011  
+> decisions D5, D10, D19, D37, D43 to D45; ADR-002, ADR-011  
 > **Audiences** · curious-non-specialist, diver, student-researcher (PA §audiences)  
 > **Promises** · a-way-down, evidence-on-every-claim, drafting-is-disclosed (PA §promises)  
 > **Principles** · science-is-primary, depth-is-literal, evidence-is-part-of-the-design (PA §principles)  
@@ -13,7 +13,7 @@ A man who dives on holidays is looking at his own photograph in his head: a red 
 metres. He opens Science and finds the ocean drawn in section, four bands going down from Sunlit to the abyss and
 trenches, each with its depths and one line on what lives there. Below, "Light, 101" says it in three sentences:
 water takes the colours of sunlight one by one, red first. Beside the text five coloured bars stop at five
-depths, the red one almost at once. A link says "Try it in the Lab". He follows it, pulls a slider down, and
+depths, the red one almost at once. Under the sentences is a slider, "Try it: light at depth". He pulls it down and
 watches red leave.
 
 ## The problem
@@ -32,8 +32,13 @@ Sunlit (0 to 200 m), Twilight (200 to 1,000 m), Midnight (1,000 to 4,000 m), and
 10,935 m). The page says these are conventional bands whose real edges move with light and season. The same four
 zones stand on the Home page and lead here.
 
-**A first lesson.** "Light, 101" is the short way in: a few paragraphs, one picture of how far each colour
-reaches, and the door to the Lab.
+**Seven ways in.** Under the section of the ocean stand seven words: Light, Pressure, Temperature, Currents, Chemistry, Life and Sound
+(D58). Each opens a short first lesson in the manner of "Light, 101": a few paragraphs that assume nothing. A reader
+picks the word that matches the question she came with.
+
+**Try it.** Two of those lessons hand the reader the depth. In the one on light, a slider runs from the surface down
+and named colours drop out one after another. In the one on pressure, a slider runs to the deepest trench and one large
+figure in bar climbs with it. Why that matters is argued in [PRD-006](PRD-006-lab.md).
 
 **Chapters.** Four chapters follow, each a set of short articles about things Bathys already shows. *The
 seafloor* covers how the floor is mapped, ridges and hydrothermal vents, and wrecks as reefs. *Ocean heat*
@@ -48,7 +53,7 @@ steps, goes straight to the bleaching alerts.
 Each term has its own place on the page and turns up in search, so "thermocline" typed anywhere on the site
 lands on its definition.
 
-**The way back in.** On a phone, Science is under "More" at the foot of the screen, with the Lab and the sources.
+**The way back in.** On a phone, Science is under "More" at the foot of the screen, with the sources.
 Science is also reached from the things it explains. A feature article about a journey carries a
 box headed "The science" that leads to the chapter behind it: the sardines to why animals migrate, the
 hammerheads to hammerheads.
@@ -62,9 +67,10 @@ a number to go to its note; the marked link or button still does what it always 
 page around it.
 
 The Lens stays on as he follows links, and an address copied with it on opens with it on. Nothing is stored. On
-Science itself it marks nothing and says that it marks, on other pages, what these chapters explain. On a page where
-nothing is explained it says that nothing has a note yet and offers Science. Its sentences are the glossary's own:
-nothing is written twice. It is a layer the reader chooses, and it goes away again.
+Science itself it marks nothing and says that it marks, on other pages, what these chapters explain. Every other page
+has at least one note on the day Bathys goes public. Should one be met with nothing to explain, the note says so and
+offers Science; that is a gap to fill, not a page finished. Its sentences are the glossary's own: nothing is written
+twice. It is a layer the reader chooses, and it goes away again.
 
 ## Why now
 
@@ -90,26 +96,28 @@ was made, and no claim or number about the ocean comes from a model (ADR-002).
   projections and tool diagrams. They come after V1.
 - A course: no lessons in order, no quizzes, no progress. Nothing is saved.
 - An encyclopaedia. A chapter explains what Bathys shows.
-- Diving physiology and decompression. See [PRD-006](PRD-006-lab.md) for what the Lab holds.
+- The decompression simulator and dive planning. They come after V1, with the Lab
+  ([PRD-006](PRD-006-lab.md)).
 - Species, places and vessels as objects. Their facts live in the Atlas (PRD-004).
 
 ## The sharpest threat
 
 The Lens assumes that what is on a screen has an explanation waiting for it. If thirteen articles and a glossary
-speak to only a few of the things Bathys shows, the reader turns the Lens on, finds nothing about the ship or
-the wreck in front of them, and does not turn it on again. The mock-up's Lens knows fifteen subjects. Science then stays what it is without the Lens, one
-page among seven, and the idea that science runs through the whole site is not true.
+speak to only a few of the things Bathys shows, one note on every page can be had and still miss: the reader turns
+the Lens on over a ship or a wreck, is told about something else on the page, and does not turn it on again. The
+mock-up's Lens knows fifteen subjects. Science then stays what it is without the Lens, one page among the others, and
+the idea that science runs through the whole site is not true.
 
 ## Open threads
 
-- Open: what the Lens shows where there is no chapter; today the note says that nothing has a note yet (O60).
+- Six of the seven openers are still to be researched, written and reviewed; their source pack is gathered.
 - The panel opened over the Globe does not carry the Lens in the mock-up.
 - The mock-up marks the first words on a page that match each subject, which can mark a filter or a heading that only
   says the word. TA §components/science-lens proposes a list of terms the site keeps; no RFC carries it, and whether the
   marks are found as the page is read or set when it is built is open there.
-- Open: the row of six words under the section (Light, Pressure, Temperature, Currents, Chemistry, Life) leads only to
-  Light in the mock-up; what the other five open, or whether the row goes, is undecided (O62).
-- Open: the baseline for heatwaves against the anomaly's (O30).
+- The chapter on marine heatwaves has to say what a baseline is in the same words Pulse uses: a reader can choose
+  1982 to 2011 or 1991 to 2020 there, while the anomaly map keeps 1971 to 2000.
+- The sources for the colour depths and the pressure rule; the mock-up marks the colour depths "sample".
 - UXS-003 is the visual contract of the Lens, UXS-007 of a chapter and the glossary.
 
 ## Links
@@ -121,6 +129,8 @@ page among seven, and the idea that science runs through the whole site is not t
 
 ## Changelog
 
+- v0.3 · 2026-12-25 · An opener for each of six words (D45); the two instruments inside Science (D44); at least one
+  Lens note on every page, the sharpest threat restated (D43); the heatwave baselines (D37).
 - v0.2 · 2026-12-25 · The Science Lens described as the mock-up draws it, with `lens=on` following links (D5); its
   faults and unsettled points under "Open threads"; the phone's way to Science through "More" (D10).
 - v0.1 · 2026-12-24 · Created.

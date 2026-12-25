@@ -1,6 +1,6 @@
 # RFC-016 — Development and operations: layout, gates, local environment and the platform pin
 
-> **Status** · Draft v0.3  
+> **Status** · Draft v0.4  
 > **TA anchor** · TA §components/stack-folder · TA §components/ocean-extension · TA §components/web-app · TA §constraints/public-only · TA §constraints/one-way-dependency · TA §stack  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-004](RFC-004-content-model.md), [RFC-017](RFC-017-the-spike.md), RFC-015 (the web application), ADR-003, [path to build](../wip/2026-12-24-path-to-build.md) §7.2  
 > **Closes into** · ADR (pending)  
@@ -55,7 +55,9 @@ is its practice in general terms, with no file, line or commit.
   framework (SvelteKit with its static adapter) and what the extension needs
   to install into the platform. Anything beyond these needs approval, the
   tools of TA §stack marked Proposed among them.
-- No provider data in the repository or in test fixtures.
+- No provider data in the repository or in test fixtures. A finished picture
+  Bathys rendered for a page is committed with its sources credited; tile sets
+  and data grids never are (D56).
 - The extension imports the platform, never the reverse.
 
 ## What exists
@@ -74,7 +76,7 @@ is its practice in general terms, with no file, line or commit.
 
 | Folder | Holds |
 |---|---|
-| `ocean/` | The extension: package, its own `pyproject.toml`, migrations, tests |
+| `ocean/` | The extension: package, its own `pyproject.toml`, job definitions and the command that triggers them, migrations, tests |
 | `web/` | The web app. `web/mockup/` stays as the reference, outside the app's build and lint |
 | the content folder | The curated files (RFC-004 names it) |
 | `stack/` | The platform lock file, the compose stack for local use and tests, the stack tests. No product code |
@@ -96,7 +98,7 @@ this.
 |---|---|---|
 | `docs-check` | Documents, as today | Nothing new |
 | `ocean-check` | Format, lint, types and tests of the extension, including an upgrade from an empty database | A throwaway Postgres (`test-db-up`, `test-db-down`) |
-| `web-check` | Lint, type check, unit tests including the Lab's (RFC-018), production build | No platform |
+| `web-check` | Lint, type check, unit tests including the two instruments' (RFC-018), production build | No platform |
 | `content-check` | Schemas and cross-file checks, a missing source among them (RFC-004), provenance and credits (RFC-007); translation staleness (RFC-013) once a second language is built, after V1 | No platform |
 | `stack-test` | The pinned platform with the extension, the built site and a browser | A container engine |
 | `lighthouse` | The mobile performance gate on the production build | A browser |
@@ -134,8 +136,14 @@ carries over.
    (`src/podcast_scraper/db/cli_handlers.py:102`), as prototype 02 ran it.
 4. The platform's server, and the web app's dev server forwarding `/api` to it,
    as the player's does.
-5. Jobs run by command. The platform's scheduler needs a flag that a public
-   deployment forces off (RFC-001).
+5. The jobs are the platform's own job definitions and write its run records
+   (D54). The platform does not schedule them in its public mode, since its
+   scheduler needs a flag that a public deployment forces off (RFC-001). Until
+   it does, a small process of ours triggers them: a subcommand of the `ocean`
+   extension ([RFC-001](RFC-001-scheduled-jobs-and-run-record.md) §1),
+   started by one command beside the server, and a service of its own in the
+   compose stack under `stack/`. It opens no port and holds no job of its own.
+   A single job still runs by command.
 
 Prototype 02 could not install the platform from a `git+file` address and
 copied its tree instead. The spike records what works.
@@ -168,7 +176,7 @@ its code is the first commit of part 1 (D23).
 
 | Part | Holds | Platform needed |
 |---|---|---|
-| 1, the static site | Home, the Atlas with its five catalogues, feature articles, Science with the Lens, the Lab, Sources, search | No |
+| 1, the static site | Home, the Atlas with its five catalogues, feature articles, Science with the Lens and the two instruments (D44), Sources, search | No |
 | 2, the data side | Jobs, tables, routes, Pulse and events | Yes |
 | 3, the Globe | The real engine with its layers and its places | Yes, for the layers |
 
@@ -227,7 +235,7 @@ edge. Configuration of any real deployment lives outside this repository.
 
 1. What the branches of the two repositories are called and how long they live.
 2. May the pin name a commit that is not yet on the platform's main, during
-   development? Open: O91.
+   development? (no register number)
 3. Which development dependencies beyond the framework and the extension's
    needs are approved (TA §stack, "Tooling"; D23).
 4. What the sister project's experience changes here. It has not been asked.
@@ -258,6 +266,11 @@ that need the platform are shown green on real code at part 2.
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · The jobs are the platform's job definitions, triggered
+  by a small process of ours until the platform schedules them in its public
+  mode, with its place in the layout and the local environment (D54, closes
+  O91); finished renders committed, tiles and grids never (D56); the two
+  instruments in Science (D44).
 - v0.3 · 2026-12-25 · The first scaffold is the spike's, on Orrery's stack,
   and is kept; the framework and the extension's needs are approved (D23,
   closes O92 for them). The player's generic toolchain files are copied and

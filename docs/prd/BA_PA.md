@@ -1,8 +1,8 @@
 # BA_PA — Product reference
 
-> **Status** · v0.4 · 2026-12-25  
+> **Status** · v0.5 · 2026-12-25  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
-> **Sources** · BA-01 Vision, BA-02 Project Concept, the owner's decisions of 2026-12-23 and 2026-12-24, ADR-002,
+> **Sources** · BA-01 Vision, BA-02 Project Concept, the owner's decisions of 2026-12-23 to 2026-12-25, ADR-002,
 > the mock-up (`web/mockup/`)
 
 PA holds what is true about the product across every PRD: who Bathys
@@ -42,7 +42,9 @@ the dive made beautiful: the physics of light, pressure, sound and gas,
 and the wrecks, reefs and animals they dive among. Bathys is not a dive
 planning tool and never says it is. BA-02 adds a decompression
 simulator on published algorithms and the top 100 dive sites; the
-mock-up shows neither, and both come after V1 (D4).
+mock-up shows neither, and both come after V1 (D4). The Lab, where the
+simulator lives, returns with it; in V1 the two instruments on light and
+pressure are part of Science (D44).
 
 ### student-researcher
 
@@ -97,19 +99,22 @@ reachable from the globe. (BA-01 "The globe is the entry point" and
 **You can see what the ocean is doing now, against its record since
 1981, with the date on every number.** A single event is a moment in a
 long story, not an isolated alarm, and each event says whether it is
-confirmed, detected or retracted. (BA-01 "The ocean is changing";
-BA-02 §4.)
+confirmed, detected or retracted. Each block of data also says whether it
+is current, late or unavailable (D35; the mock-up does not draw this), and
+a heatwave figure names the baseline it is measured against (D37). (BA-01
+"The ocean is changing"; BA-02 §4.)
 
 ### science-you-can-check
 
 **What Bathys calculates, you can check, and what it gets wrong, you can
 see corrected.** A method is stated with its thresholds, and a
-correction or retraction of an event stays visible. Whether an Atlas
-entry shows what was corrected on it is open (O53). V1 has no way to
-report an error from a page (D9). A decompression calculation runs
-published algorithms and appears only once its engine is validated, after
-V1 (D4). (BA-01 "Science is primary"; BA-06 §1; the mock-up's Lab and
-event pages.)
+correction or retraction of an event stays visible. An Atlas entry shows
+when it was last checked and carries no list of corrections on the page;
+the history is in the public repository (D42). V1 has no way to report an
+error from a page (D9). A decompression calculation runs published
+algorithms and appears only once its engine is validated, after V1, when
+the Lab returns (D4, D44). (BA-01 "Science is primary"; BA-06 §1; the
+mock-up's Science and event pages.)
 
 ### exploration-has-people
 
@@ -137,7 +142,8 @@ from"; BA-04 §16.)
 
 **Everything on Bathys is open without an account, and nothing is stored
 in your browser.** There are no sign-ins, no paid tiers, no private
-workspaces, no cookies and no notifications. (BA-02 §1, §11; owner,
+workspaces, no cookies and no notifications. The words a visitor types into
+search are never sent anywhere (D50). (BA-02 §1, §11; owner,
 2026-12-23 and 2026-12-24; TA §constraints/no-browser-storage.)
 
 ### drafting-is-disclosed
@@ -154,10 +160,14 @@ from a model. (ADR-002.)
 is stable:** Spanish, French, German, Brazilian Portuguese, Italian,
 Dutch, Serbian in Cyrillic, Simplified Chinese, Japanese, Korean, Hindi,
 Arabic and Russian, with Arabic right to left. English is the source, and
-V1 is public in English (BA-04 §12; D1). Whether V1 shows a language
-picker is open (O80), and so are the addresses of the other languages and
-what "stable" means (O81) and what of the scientific text a reader of a
-language checks first (O82).
+V1 is public in English (BA-04 §12; D1). V1 has no language button; it
+appears when the first translated language goes live (D26). Stable means
+one month public with no change beyond corrections, and each other language
+has its own addresses under `/{locale}/`, English staying unprefixed (D52).
+Names are translated where an established one exists; the scientific name
+always stands beside an animal's, and ship and expedition names are never
+translated. A language may go public before someone who reads it has
+checked it, and then says so on each page (D53).
 
 ### works-for-everyone
 
@@ -208,9 +218,9 @@ Open access to read is not permission to redistribute. A rights
 statement that is missing is "rights to verify", never open. A picture,
 model or record licensed for non-commercial use is shown, marked with its
 licence and recorded, so that all of them can be removed in one pass if
-Bathys ever takes money (D16). Whether that covers videos, and pictures
-whose licence also forbids cropping, is open (O70). (BA-06 §1, §4.2;
-BA-04 §9.)
+Bathys ever takes money (D16). Videos under a non-commercial licence, and
+pictures whose licence forbids derivatives, are shown like any other: a
+crop for layout is treated as display (D48). (BA-06 §1, §4.2; BA-04 §9.)
 
 ### no-machine-made-claims
 
@@ -235,6 +245,10 @@ no source at all is absent (D19), and neither shows a stand-in. (BA-02 §11; BA-
 
 ## Changelog
 
+- v0.5 · 2026-12-25 · The Lab after V1, its instruments in Science (D44); the state of each data block (D35) and the
+  named baseline (D37); the checked date on an entry and no list of corrections (D42); search words never sent (D50);
+  no language button, addresses by language, names and the unreviewed notice (D26, D52, D53); videos and no-derivative
+  pictures shown (D48). Anchors unchanged.
 - v0.4 · 2026-12-25 · Brought to the owner's decisions: English first (D1); the simulator after V1 (D4); people without
   a catalogue (D6); no error report (D9); one source of any kind, primary preferred, and nothing dropped (D11); the
   routes limited by design and not offered to others (D13); non-commercial material shown, marked and recorded (D16);

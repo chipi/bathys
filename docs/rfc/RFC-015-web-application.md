@@ -1,6 +1,6 @@
 # RFC-015 — The web application: prerendering, routing, the shell, the globe's loading
 
-> **Status** · Draft v0.3  
+> **Status** · Draft v0.4  
 > **TA anchor** · TA §components/web-app · TA §components/science-lens · TA §constraints/hermetic-build · TA §components/globe-engine · TA §components/search-index · TA §contracts/curated-files · TA §contracts/route-table · TA §constraints/no-browser-storage · TA §constraints/performance-gate · TA §stack  
 > **Related** · [ADR-003](../adr/ADR-003-prerendered-pages-own-origin-no-accounts.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [RFC-002](RFC-002-pages-api-conventions.md), RFC-004 (content model), [RFC-011](RFC-011-tiles.md), [RFC-012](RFC-012-search.md), [RFC-017](RFC-017-the-spike.md)  
 > **Closes into** · ADR (pending)  
@@ -17,6 +17,7 @@ addresses are
 decided: Home at `/`, the Globe at `/globe` (owner decision D2), every
 Atlas entry a page of its own shown as the panel on its catalogue, its
 feature article at `/atlas/{kind}/{id}/story` (D3). V1 is in English (D1).
+It has no `/lab`: the two instruments sit inside Science (D44).
 D-numbers and O-numbers are rows of the
 [owner's decisions](../wip/2026-12-24-owner-decisions.md).
 
@@ -76,9 +77,22 @@ fails the build.
 | `/atlas`, `/atlas/{kind}` | Files | Record counts on the index |
 | `/atlas/{kind}/{id}` | One file | The entry's data blocks |
 | `/atlas/{kind}/{id}/story` | The article file and the entry | None |
-| `/atlas/event/{id}` | One shell for all events | The whole event |
-| `/science`, `/lab`, `/credits`, `/colophon`, `/library` | Files and `datasets.json` | None |
+| `/atlas/event/{id}` | One shell for all events, and a share picture per event (§3) | The whole event |
+| `/science` (chapters, six "101" openers, the two instruments) | Files | None |
+| `/credits`, `/colophon`, `/library` | Files and `datasets.json` | None |
 | `/data` | Files and `datasets.json` | Freshness per dataset (route 21) |
+
+The two instruments are components inside Science pages, not a page of their
+own (D44; RFC-018). The Science page carries a "101" opener for each of
+Light, Pressure, Temperature, Currents, Chemistry, Life and Sound (D45, D58).
+
+**Locale prefixes come later** (D52): `/{locale}/...`, with English
+unprefixed. This RFC proposes that V1's routing already allows it: every
+internal link to a page is built by one helper that can add a prefix; page
+routes are laid out so that an optional locale segment can wrap them without
+moving an English address; no first segment of a V1 address is a locale code;
+`lang` and `dir` are set per page; and route calls, pictures and other files
+are addressed without a prefix.
 
 ### 2. One entry, page and panel
 
@@ -108,20 +122,30 @@ holds while that panel is open is not decided.
 
 An event is an Atlas kind and a row in the database, not a file. It cannot
 be prerendered: it did not exist when the site was built. The proposal is
-one prerendered shell that the web server answers for every address under
-`/atlas/event/`, which then calls route 5. Its HTML holds no event, so a
-shared link's preview is generic, an unknown id answers 200 with "no such
-event", and nothing reads without scripts. This falls short of D3's
-"every entry is prerendered" and ADR-003's reason for prerendering, and
-the owner should see it (question 1, open: O31).
+The owner has decided it (D33): all events share one prebuilt page, filled in
+the browser, and the platform draws a share picture per event so a shared link
+previews properly. The web server answers the shell for every address under
+`/atlas/event/`, and it calls route 5. The shell's file holds no event, so an
+unknown id answers 200 with "no such event" and nothing reads without scripts.
+
+The application needs three things of the platform and the server:
+
+- for each event id, a picture at an address on Bathys's own origin, drawn by
+  the platform;
+- preview tags naming that event and that picture in the HTML answered at
+  `/atlas/event/{id}`, before any script runs, so the shell cannot be served
+  there unchanged;
+- the picture's address forwarded at the edge like the `ocean` routes.
 
 The platform has a seam for link previews of entries that have no file: an
 extension contributes share cards (`extensions.py:215`), the server
 answers card images without sign-in under `/og/` and adds preview tags to
 the pages it serves itself (`server/app.py:295-298`, `:1053-1057`, paths
 under `src/podcast_scraper/` in the platform repository at commit
-`d518d9317`). It is a possible answer for events. How it works, and
+`d518d9317`). How it works, and
 whether it fits a site served by a separate web server, is not verified.
+TA §contracts/event-share-picture holds the proposed contract, and RFC-017
+step 14 checks it for one event.
 
 ### 4. What the address holds
 
@@ -141,11 +165,11 @@ it is in the browser. TA §components/science-lens holds what the Lens is:
 what is marked comes from a vocabulary file, where the mock-up hard-codes
 a list of patterns. Whether marks are matched in the browser or resolved
 at build, which does not reach the blocks filled from routes, is open
-(question 9), as is what the Lens shows on a page with nothing to mark
-(O60).
+(question 6). Every page gets at least one note before V1, and the empty
+message stays as a safety net (D43).
 
 RFC-010 gives each track stop an id that can be part of the address. IA has
-no such query (question 4).
+no such query (question 2).
 
 ### 5. Panels that call routes
 
@@ -164,6 +188,14 @@ automatic retry loop. Answers are kept in memory for the visit; between
 visits the HTTP cache of RFC-002 does the work. A block never holds back
 the authored content, and one failed call does not blank the others. The
 mock-up's sample figures and drawn sample charts do not ship.
+
+**Every data block also shows its state: current, late or unavailable** (D35).
+One component does it for every block; its three appearances are the visual
+contracts' matter. A block learns the state from its own route's call. A call
+that fails or times out is unavailable, decided in the browser. A route that
+returns a dated value says its `state`, `current`, `late` or `unavailable`
+(TA §contracts/route-table), by the rule RFC-001 proposes; the page keeps no
+list of its own of how often each source publishes.
 
 With the API down, content pages are whole, the Globe shows its ground and
 places, and Pulse is mostly the "unavailable" state under its authored
@@ -195,7 +227,7 @@ cap.
 ### 7. The shell
 
 One root layout holds the global bar, the phone bar below 900 px with its
-"More" sheet (D10), the footer (not on the Globe), the search dialog over
+"More" sheet (D10), neither with a Lab item (D44), the footer (not on the Globe), the search dialog over
 the static index (RFC-012), the evidence drawer, the gallery (IA
 §shell-regions) and the Science Lens's panel (D5). The depth register is
 set by the page as an attribute on the root element.
@@ -228,8 +260,9 @@ no pictures. "Ours committed, others fetched before the build" (D24):
   §contracts/curated-files) and kept beside the repository, not in it. A
   picture that a record names and that is missing or differs fails the build
   (proposed);
-- renders that hold provider-derived values come from the tile and render
-  pipeline, never from the repository, and are in place before the build;
+- a finished picture we rendered for a page is committed, with its sources
+  credited; tile sets and data grids never are (D56). They come from the tile
+  and render pipeline and are in place before the build;
 - sized WebP and AVIF variants are made in the build (BA-04 §4.3). The
   library that does it is a new dependency beyond what D23 approves and needs
   approval. Its version
@@ -269,6 +302,7 @@ position (no browser storage), and its 3D code.
 |---|---|
 | HTML pages and their scripts | Rewritten as routes and components; the mock-up stays as the reference |
 | `*-data.js` | One file per entry (RFC-004) |
+| The two sliders of `lab.html`, also in `science.html` | Two components inside Science; no Lab page (D44) |
 | Stories and Science written into HTML | Extracted into files; no data file exists for them |
 | `articles-data.js` and `feature.js` | Article files, and one component per block type |
 | The tour player | Not built: guided tours are after V1 (D18) |
@@ -304,37 +338,34 @@ position (no browser storage), and its 3D code.
 - Event pages are weaker than every other entry page.
 - A directly opened entry shows an empty catalogue behind it for a moment.
 - Because the panel replaces the address, the phone's back button leaves
-  the catalogue instead of closing the panel (question 2).
+  the catalogue instead of closing the panel (question 1).
 - Pulse has little to show when the API is down.
 - The web server needs one rule of its own for events.
+- The share picture rests on a platform seam that is not verified.
 
 ## Open questions
 
-1. May event pages be a client-rendered shell, or must they be prerendered
-   and previewable? (open: O31)
-2. Should opening a panel add a history entry on a phone, so that back
+1. Should opening a panel add a history entry on a phone, so that back
    closes it?
+2. Does a track stop get a place in the address?
 3. Which design flavour is the product's? IA takes the dark one for its
    tokens and says flavours are not part of the product.
-4. Does a track stop get a place in the address?
-5. Do fourteen languages multiply every page, or are untranslated pages
-   served in English from one address? (open: O81, for the addresses)
-6. Where do the research-ships page and the person kind go (IA
+4. Where do the research-ships page and the person kind go (IA
    §url-structure, D6)?
-7. Is there a build time above which the plan changes?
-8. Which page does the Lighthouse gate measure, and does `/globe` have a
+5. Is there a build time above which the plan changes?
+6. Are the Science Lens's marks matched in the browser, or resolved at
+   build time?
+7. Which page does the Lighthouse gate measure, and does `/globe` have a
    budget of its own?
-9. Are the Science Lens's marks matched in the browser, or resolved at
-    build time?
-10. What is the address of the Atlas panel opened over the Globe (D17)?
+8. What is the address of the Atlas panel opened over the Globe (D17)?
 
 ## Closing evidence
 
-From the spike (RFC-017, steps 3, 4, 6 and 13): two prerendered pages that
+From the spike (RFC-017, steps 3, 4, 6, 13 and 14): two prerendered pages that
 read with scripts off and the platform stopped; the build times and sizes;
 a page that calls a route, makes no call to another host and says "data
-unavailable" when the platform stops; and the event shell loaded with
-scripts on and off.
+unavailable" when the platform stops; the event shell loaded with
+scripts on and off; and the share picture and preview tags of one event.
 
 From Part 1: the panel and page from one component on every kind; `lens=on`
 kept across followed links; no page but `/globe` carrying the engine, by a
@@ -360,6 +391,12 @@ not hold this RFC open.
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · An event's page is one shell with a share picture per
+  event, and what that needs of the platform (D33, closes O31); every data
+  block shows its state (D35); no `/lab`, the instruments inside Science
+  (D44); six "101" openers (D45); locale prefixes later and what routing
+  allows now (D52); finished renders committed, tiles and grids never (D56);
+  the empty Lens (D43).
 - v0.3 · 2026-12-25 · The stack stated as decided, Orrery's (D23); our
   pictures committed and others fetched, checked and kept beside the
   repository (D24); no language button in V1 (D26).

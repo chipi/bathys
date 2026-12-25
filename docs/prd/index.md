@@ -20,10 +20,10 @@ follows the surfaces, not a build order.
 
 | PRD | Surface | Status |
 |---|---|---|
-| [PRD-001](PRD-001-globe.md) | Globe | Draft v0.2 |
-| [PRD-002](PRD-002-pulse.md) | Pulse | Draft v0.2 |
-| [PRD-003](PRD-003-stories.md) | Stories | Draft v0.2 |
-| [PRD-004](PRD-004-atlas.md) | Atlas | Draft v0.2 |
-| [PRD-005](PRD-005-science.md) | Science | Draft v0.2 |
-| [PRD-006](PRD-006-lab.md) | Lab | Draft v0.2 |
-| [PRD-007](PRD-007-sources-and-credits.md) | Sources and credits | Draft v0.2 |
+| [PRD-001](PRD-001-globe.md) | Globe | Draft v0.3 |
+| [PRD-002](PRD-002-pulse.md) | Pulse | Draft v0.3 |
+| [PRD-003](PRD-003-stories.md) | Stories | Draft v0.3 |
+| [PRD-004](PRD-004-atlas.md) | Atlas | Draft v0.3 |
+| [PRD-005](PRD-005-science.md) | Science | Draft v0.3 |
+| [PRD-006](PRD-006-lab.md) | Lab | Draft v0.3 |
+| [PRD-007](PRD-007-sources-and-credits.md) | Sources and credits | Draft v0.3 |
