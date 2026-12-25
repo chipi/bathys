@@ -15,16 +15,16 @@
   "lede": "No entry has been written for this place yet.",
   "facts": [
     {
-      "key": "depth",
-      "label": "Depth",
-      "value": "to over 2,000 m",
+      "key": "waters_reach",
+      "label": "Waters reach",
+      "value": "over 2,000 m",
       "sources": [
         "s2"
       ]
     }
   ],
   "card": [
-    "depth"
+    "waters_reach"
   ],
   "sources": [
     {

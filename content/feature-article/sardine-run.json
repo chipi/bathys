@@ -2,7 +2,7 @@
   "id": "sardine-run",
   "kicker": "Migration · South Africa",
   "title": "The Greatest Shoal",
-  "dek": "Every early winter a river of sardines pours up South Africa's east coast with half the ocean's hunters behind it. Scientists still argue over whether it is a spawning journey or a trap.",
+  "dek": "Most early winters a river of sardines pours up South Africa's east coast with half the ocean's hunters behind it. Scientists still argue over whether it is a spawning journey or a trap.",
   "hero": "sardine",
   "body": [
     {
@@ -10,11 +10,11 @@
     },
     {
       "type": "p",
-      "text": "On 13 June 2026 the first nets of the season went into the surf off Port Edward, at the southern end of KwaZulu-Natal. The sea there was 19.5 °C. Beach-seine crews work the same way every year: one group holds a rope on the sand, a small boat carries the net round a shoal, and everyone hauls. By 16 June the upper south coast had warmed to about 23.5 °C. From 18 June the run went quiet, and on 22 June a local paper called it in limbo, though a scientist quoted there said that this was not unusual."
+      "text": "On 13 June 2026 the first nets of the season went into the surf off Port Edward, at the southern end of KwaZulu-Natal. The sea there was 19.5 °C. Beach-seine crews there row or motor a net round a shoal and haul it ashore. By 16 June the upper south coast had warmed to about 23.5 °C. From 18 June the run went quiet, and on 22 June a local paper called it in limbo, though a scientist there said this was not unusual. We found no report of how the season ended."
     },
     {
       "type": "p",
-      "text": "That is the sardine run in small: a cold-water fish, a warm coast, and a narrow margin between them. Each early winter, tens to hundreds of millions of sardines move north-east along South Africa's east coast, close inshore, with dolphins, sharks and seabirds following. It draws watchers from around the world. Scientists still argue about what it is for."
+      "text": "That is the sardine run in small: a cold-water fish, a warm coast, and a narrow margin between them. Most early winters, tens to hundreds of millions of sardines move north-east along South Africa's east coast, close inshore, with dolphins, sharks and seabirds following. It draws watchers from around the world. Scientists still argue about what it is for."
     },
     {
       "type": "afig",
@@ -66,7 +66,7 @@
     },
     {
       "type": "p",
-      "text": "Farther north, in KwaZulu-Natal, the fish come closer in. Aerial surveys from 1988 to 2005 found sightings thinning north of Mdoni and bunching near the shore, the authors suggest because warm water from the Durban eddy pushes the shoals landward. Calm currents, light land breezes and settled air favour sardines on the beaches; big swell and warming water count against. Even so, weather and sea state explain only a small part of when the fish show."
+      "text": "Farther north, past Mdoni in KwaZulu-Natal, the sightings crowd the shore. Aerial surveys from 1988 to 2005 found sightings thinning north of Mdoni and bunching near the shore, the authors suggest because warm water from the Durban eddy pushes the shoals landward. Calm currents, light land breezes and settled air favour sardines on the beaches; big swell and warming water count against. Even so, weather and sea state explain only a small part of when the fish show."
     },
     {
       "type": "map"
@@ -85,7 +85,7 @@
     },
     {
       "type": "p",
-      "text": "The shoals are also a delivery. The run carries nitrogen into KwaZulu-Natal's poor waters, but most of it goes south again with the fish and their predators, and what stays is thought to be comparable with the other sources. On the beaches, shore anglers catch more elf, garrick and king mackerel in the months of the run."
+      "text": "The shoals are also a delivery. The run carries nitrogen into KwaZulu-Natal's poor waters, but most goes south again with the fish and their predators, and what stays is thought to be comparable with other sources. On the beaches, shore anglers catch more elf, garrick and king mackerel in the months of the run."
     },
     {
       "type": "fig",
@@ -98,7 +98,7 @@
     },
     {
       "type": "p",
-      "text": "KwaZulu-Natal's waters are far less productive than the Agulhas Bank, which suggests that the sardines are not going for food. In 2010 the leading reading, set out by Pierre Fréon and colleagues, was that the run is a spawning migration by a distinct group of sardines, which later returns south, probably at depth and unseen. The evidence was real. Sardine eggs appear off Park Rynie, south of Durban, every June. Run fish also seemed to differ in body shape and condition, though the samples were small."
+      "text": "KwaZulu-Natal's waters are far less productive than the Agulhas Bank, which suggests the sardines are not going for food. In 2010 the leading reading, set out by Pierre Fréon and colleagues, was that the run is a spawning migration by a distinct group of sardines, which later returns south, probably at depth and unseen. The evidence was real. Sardine eggs appeared off Park Rynie, south of Durban, every June. Run fish also seemed to differ in body shape and condition, though the samples were small."
     },
     {
       "type": "quote",
@@ -111,7 +111,7 @@
     },
     {
       "type": "p",
-      "text": "The authors proposed a sequence. Winter cooling and brief upwelling on the south-east coast draw cool-adapted sardines in; they follow the cold water north; the upwelling stops, and they are left in a strip too warm and too crowded with predators. The paper puts both ends of the range. At worst, it says, the run is “a costly navigation error into an ecological trap”; at best, the fish reach a coast that suits them for a while for feeding and spawning. Nobody has measured whether the eggs laid off KwaZulu-Natal survive to rejoin the stock, and that is the number that would settle it."
+      "text": "The authors proposed a sequence. Winter cooling and brief upwelling on the south-east coast draw cool-adapted sardines in; they follow the cold water north; the upwelling stops, and they are left in a strip too warm and too crowded with predators. The paper puts both ends of the range. At worst, it says, the run is “a costly navigation error into an ecological trap”; at best, the fish reach a coast that suits them for a while for feeding and spawning. Nobody has measured whether the eggs laid off KwaZulu-Natal survive to rejoin the stock."
     },
     {
       "type": "p",
@@ -127,7 +127,7 @@
     },
     {
       "type": "p",
-      "text": "The egg record is the quiet centre of the evidence. Eggs appear suddenly at Park Rynie every June and last until early summer. The way they spread across the shelf suggests that the shoals come inshore in June, scatter offshore, and gather inshore again before they leave for the south. Between 2001 and 2007 there were significantly fewer eggs than in the fourteen years before."
+      "text": "The egg record is the quiet centre of the evidence. In those years eggs appeared suddenly at Park Rynie every June and lasted until early summer. The way they spread across the shelf suggests that the shoals come inshore in June, scatter offshore, and gather inshore again before they leave for the south. Between 2001 and 2007 there were significantly fewer eggs than in the fourteen years before."
     },
     {
       "type": "p",
@@ -139,7 +139,7 @@
     },
     {
       "type": "p",
-      "text": "Beach-seining began at Durban in the 1860s, by the account of the province's coastal report, “when Indian labourers with netting skills started catching and selling fish”, and turned to sardines as other species declined. About 25 permits are issued for it each year. In some years the crews catch nothing at all, and in every year their catch is a tiny fraction of the Cape fishery's. When shoals strand on the sand, people fill baskets, hand nets “or even skirts”."
+      "text": "Beach-seining began at Durban in the 1860s, by the account of the province's coastal report, “when Indian labourers with netting skills started catching and selling fish”, and turned to sardines as other species declined. In 2022 about 25 permits were issued for it each year. In some years the crews catch nothing at all, and in every year their catch is a tiny fraction of the Cape fishery's. When shoals strand on the sand, people fill baskets, hand nets “or even skirts”."
     },
     {
       "type": "p",
@@ -147,7 +147,7 @@
     },
     {
       "type": "p",
-      "text": "A survey of 329 members of the south coast's indigenous community found about two thirds aware of the run, just over half taking part in it in some way, and about 17 percent earning money from it, and put the benefit to that community at 17 to 18 million rand."
+      "text": "A survey of 329 members of the south coast's indigenous community found about two thirds aware of the run, just over half taking part in it in some way, and about 17 percent earning money from it, and put the benefit to that community at about 17 to 18 million rand."
     },
     {
       "type": "h",
@@ -155,7 +155,7 @@
     },
     {
       "type": "p",
-      "text": "The newspapers give a date of first arrival near Durban for most years. In the first decade of the series it averaged about 10 June; in the last, about 22 June. The drift is 1.3 days a decade, and it falls just short of the usual test of statistical significance, so it is a tendency and not a finding. Years with a poor run or none were mostly El Niño years."
+      "text": "The newspapers give a first-arrival date for most years near Durban. In the first decade of the series it averaged about 10 June; in the last, which ends in 2012, about 22 June. The authors report a delay of 1.3 days a decade, but it falls just short of the usual test of statistical significance, so it is a tendency and not a finding. Years with a poor run or none were mostly El Niño years."
     },
     {
       "type": "p",
@@ -171,11 +171,11 @@
     },
     {
       "type": "p",
-      "text": "Six weeks after the first nets, sardines began to die. Between late July and September dead fish were reported along some 2,600 kilometres of coast, from Namibia to the northern Wild Coast, which lies on the run's own route. KwaZulu-Natal did not see the widespread deaths. Tests found a herpesvirus of pilchards, not previously reported in South African sardines, in all 15 fish of the first detailed round, ten dead and five apparently healthy. It is the leading explanation but not a proven cause; cold upwelled water, low oxygen and other factors are also being studied."
+      "text": "Six weeks after the first nets, sardines began to die. Between late July and September dead fish were reported along some 2,600 kilometres of coast, from Namibia to the northern Wild Coast, which lies on the run's own route. KwaZulu-Natal did not see the widespread deaths. Tests found a pilchard herpesvirus, not previously reported in South African sardines, in all 15 fish of the first detailed round, ten dead and five apparently healthy. It is the leading explanation but not a proven cause; cold upwelled water, low oxygen and other factors are also being studied."
     },
     {
       "type": "p",
-      "text": "The fisheries department calls its estimates of the loss highly uncertain. Directed fishing paused when earlier catch limits lapsed on 31 October and resumed under interim limits approved on 5 November. A survey of the stock began on 19 November to set the limits for 2027; on 24 December we found no published results. Nobody can yet say what this means for the shoals that set out, or do not, in May 2027."
+      "text": "The fisheries department calls its estimates of the loss highly uncertain. Directed fishing paused when earlier limits lapsed on 31 October and resumed under interim limits approved on 5 November. A biomass survey began on 19 November to set 2027 limits; on 24 December we found no published results. Nobody can yet say what this means for the run of May 2027."
     },
     {
       "type": "plate"

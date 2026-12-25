@@ -10,7 +10,7 @@
     },
     {
       "type": "p",
-      "text": "From July, the mountains of Moorea have company. Humpback whales arrive around the islands of French Polynesia, and many stay close: in a survey between 1997 and 2002 that searched mostly inshore, 83 percent of the whales sighted were within two kilometres of the shore. Tahitians call the animal tohora. Mothers with calves look for sheltered water close to the islands, by the barrier reefs, in bays and sometimes inside the lagoons."
+      "text": "From July, the mountains of Moorea have company. Humpback whales arrive around the islands of French Polynesia, and many stay close: in a survey of 1997 to 2002 that searched mostly inshore, 83 percent of the whales were seen within two kilometres of the shore. Tahitians call the animal tohora. Mothers with calves look for sheltered water close to the islands, by the barrier reefs, in bays and sometimes inside the lagoons."
     },
     {
       "type": "p",
@@ -26,7 +26,7 @@
     },
     {
       "type": "p",
-      "text": "An adult humpback is about 15 metres long and weighs up to 40 tonnes; females are slightly larger than males. The scientific name, Megaptera, means big-winged, and the wings are the pectoral fins, which can reach 25 to 30 percent of the animal's length and carry large knobs along their leading edge. More rounded knobs stud the head and the lower jaw. Up to 35 grooves run along the throat as far as the navel, and they let the throat expand when the whale feeds."
+      "text": "An adult humpback is about 15 metres long and weighs up to 40 tonnes; females are slightly larger than males. The scientific name, Megaptera, means big-winged, and the wings are the pectoral fins, which can reach 25 to 30 percent of the animal's length and carry large knobs along their leading edge. More rounded knobs stud the head and the lower jaw. Up to 35 grooves run along the throat, reaching at least to the navel, and they let the throat expand when the whale feeds."
     },
     {
       "type": "p",
@@ -49,7 +49,7 @@
     },
     {
       "type": "p",
-      "text": "We found no measurement of how much French Polynesia's whales gain in a summer, so these numbers come from another population. On the western Antarctic Peninsula, researchers photographed humpbacks from drones over three seasons, and whales measured later in the season, from December to late March, were on average fatter. No whale was measured twice. Those whales breed off Colombia. A second study compared 103 adults of the same population measured on both grounds and estimated that an average adult loses about a third of its body condition between them: some 11,000 kilograms of blubber, the energy of 57,000 kilograms of krill. The researchers called it an extreme feast and fast."
+      "text": "We found no measurement of how much French Polynesia's whales gain in a summer, so these numbers come from another population. On the western Antarctic Peninsula, researchers photographed 228 humpbacks from drones over three seasons; whales measured later in the season, from December to late March, were on average fatter. No whale was measured twice. Those whales breed mostly off Colombia and its neighbours. A second study compared 103 adults of the same population measured on both grounds and estimated that an average adult loses about a third of its body condition between them: some 11,000 kilograms of blubber, the energy of 57,000 kilograms of krill. The researchers called it an extreme feast and fast."
     },
     {
       "type": "p",
@@ -61,15 +61,36 @@
     },
     {
       "type": "p",
-      "text": "Humpbacks rarely feed while they migrate or during their winter in the tropics. They live on what they stored in the south, which is why biologists call them capital breeders. The fast is not absolute, since some eastern Australian whales stop to feed on their way home, but the survey of French Polynesia describes its waters, outside the Marquesas, as poor in food."
+      "text": "Humpbacks rarely feed while they migrate or during their winter in the tropics. They live on what they stored in the south, which is why biologists call them capital breeders. The fast is not absolute, since some eastern Australian whales stop to feed on their way south, but the survey of French Polynesia describes its waters, outside the Marquesas, as poor in food."
     },
     {
       "type": "p",
-      "text": "The cost falls hardest on mothers. In Hawaii, where drones have measured the same mothers and calves months and thousands of kilometres apart, nursing mothers lost on average about 20 percent of their body volume in 60 days, close to 100 kilograms of blubber a day. Over six months the mothers' volume fell by about 17 percent while their calves' volume grew nearly fivefold and their length by almost 60 percent. Again, these are not Polynesian whales; we found no such measurements here."
+      "text": "The cost falls hardest on mothers. In Hawaii, where drones have measured the same mothers and calves months and thousands of kilometres apart, nursing mothers lost on average about 20 percent of their body volume in 60 days, close to 100 kilograms of blubber a day. Over six months, on average, the mothers' volume fell by about 17 percent while their calves' volume grew nearly fivefold and their length by almost 60 percent. Again, these are not Polynesian whales; we found no such measurements here."
     },
     {
       "type": "p",
       "text": "What the survey of French Polynesia did record is who was present. Half of the sightings were of single whales and about a third were pairs. Mothers with calves of four to six metres were seen 14 times in 129 sightings. The sea around them was between 22 and 27 degrees."
+    },
+    {
+      "type": "afig",
+      "picture": "humpback",
+      "caption": "A calf at play in Cook's Bay, Moorea, September 2016.",
+      "labels": [
+        [
+          62,
+          55,
+          "A calf's tail",
+          "Calves are born in these waters",
+          "l"
+        ],
+        [
+          86,
+          22,
+          "Moorea",
+          "In one inshore-weighted survey, most were seen within 2 km of shore",
+          "l"
+        ]
+      ]
     },
     {
       "type": "h",
@@ -81,7 +102,7 @@
     },
     {
       "type": "p",
-      "text": "A second explanation is safety. Killer whales are far more abundant on the cold feeding grounds than in the tropics, though how often they kill humpback calves is debated. A third idea, that whales travel to warm water to renew their skin, comes mainly from tagged killer whales and has not been tested on humpbacks."
+      "text": "A second explanation is safety. Killer whales are far more abundant on the cold feeding grounds than in the tropics, though how often they kill humpback calves is debated: many whales carry tooth scars, most picked up young. A third idea, that whales travel to warm water to renew their skin, comes mainly from tagged killer whales and has not been tested on humpbacks."
     },
     {
       "type": "h",
@@ -89,7 +110,7 @@
     },
     {
       "type": "p",
-      "text": "Only males sing the long song. It is built like music: single sounds form phrases, repeated phrases form themes, and themes in a fixed order form a song that lasts from a few minutes to about twenty and is repeated for hours. All the males of one population sing the same version, and the version keeps changing. In French Polynesia the survey heard singers at one in five of its 2,594 listening stops, most often in the Windward Society Islands and the Australs, and at none of the stops of its one survey in the Marquesas."
+      "text": "Only males sing the long song. It is built like music: single sounds form phrases, repeated phrases form themes, and themes in a fixed order form a song that lasts from a few minutes to about twenty and is repeated for hours. All the males of one population sing the same version, and the version keeps changing. In French Polynesia the survey heard singers at one in five of its 2,594 listening stops, most often in the Windward Society Islands and the Australs, and none during the one survey of the Marquesas."
     },
     {
       "type": "p",
@@ -102,7 +123,7 @@
     },
     {
       "type": "p",
-      "text": "Why eastward? The researchers pointed to the size of the eastern Australian population, the largest of the six. How a song passes from one population to the next is little known. Males may move between island groups, or the whales may hear each other on shared routes or shared feeding grounds: in March 2010 a song recorded in Antarctic waters near the Balleny Islands matched themes sung off eastern Australia and New Caledonia. Poole has noticed that French Polynesia sometimes has two songs in one season, and that its whales do not always keep the new one. Nor is it the end of the line: a later study reported themes from French Polynesia sung off Ecuador."
+      "text": "Why eastward? The researchers pointed to the size of the eastern Australian population, the largest of the six. How a song passes from one population to the next is little known. Males may move between island groups, or the whales may hear each other on shared routes or shared feeding grounds: in March 2010 a song recorded in Antarctic waters near the Balleny Islands matched themes sung off eastern Australia and New Caledonia. Poole has noticed that French Polynesia sometimes has two songs in one season, and that its whales do not always keep the new one. Nor is it the end of the line: a later study reported themes from French Polynesia sung off Ecuador by 2018."
     },
     {
       "type": "h",
@@ -110,11 +131,11 @@
     },
     {
       "type": "p",
-      "text": "Some 216,000 humpbacks were killed in the Southern Hemisphere between 1903 and 1973. The worst of it for this part of the Pacific may have come late and in secret. Soviet fleets took 48,702 humpbacks between 1947 and 1973 and reported 2,710 of them. In just two summers, 1959 to 1960 and 1960 to 1961, whalers took 25,474 humpbacks in the Antarctic sectors south of Australia, New Zealand and the Pacific islands. The shore stations that depended on the same whales collapsed at once: New Zealand's catch fell from 361 in 1960 to 32 in 1962."
+      "text": "Some 216,000 humpbacks were killed in the Southern Hemisphere between 1903 and 1973. The worst of it for this part of the Pacific may have come late and in secret. Soviet fleets took 48,702 humpbacks across the Antarctic between 1947 and 1973 and reported 2,710 of them. In just two summers, 1959 to 1960 and 1960 to 1961, whalers took 25,474 humpbacks in the Antarctic sectors south of Australia, New Zealand and the Pacific islands. The shore stations that depended on the same whales collapsed at once: New Zealand's catch fell from 361 in 1960 to 32 in 1962."
     },
     {
       "type": "p",
-      "text": "Humpback whaling in the Southern Hemisphere was banned in 1963, although illegal Soviet catches went on until 1973. The recovery since has been very uneven. Eastern Australia's humpbacks grew from an estimated 356 in 1981 to about 24,500 in 2015, around 11 percent a year. The whales of Oceania, the group that includes French Polynesia, have recovered considerably more slowly: 4,329 in 2005, and a model's prediction of 6,404 for 2015. A 2008 reconstruction put them at 20 to 25 percent of their original number. About 1,057 whales used French Polynesia between 1999 and 2004, and the Oceania whales are listed as Endangered."
+      "text": "Humpback whaling in the Southern Hemisphere was banned in 1963, although illegal Soviet catches went on until 1973. The recovery since has been very uneven. Eastern Australia's humpbacks grew from an estimated 356 in 1981 to about 24,500 in 2015, around 11 percent a year. The whales of Oceania, the group that includes French Polynesia, have recovered considerably more slowly: 4,329 in 2005, and a model's prediction of 6,404 for 2015. A 2008 reconstruction put them at 20 to 25 percent of their original number. An estimated 1,057 whales used French Polynesia between 1999 and 2004, and the Oceania whales were assessed as Endangered in 2008."
     },
     {
       "type": "h",
@@ -137,37 +158,16 @@
       "text": "A sanctuary, with rules"
     },
     {
-      "type": "afig",
-      "picture": "humpback",
-      "caption": "A calf at play in Cook's Bay, Moorea, September 2016.",
-      "labels": [
-        [
-          62,
-          55,
-          "A calf's tail",
-          "Calves are born in these waters",
-          "l"
-        ],
-        [
-          86,
-          22,
-          "Moorea",
-          "In one inshore survey, most whales were within 2 km of the shore",
-          "l"
-        ]
-      ]
+      "type": "p",
+      "text": "Since 13 May 2002 the whole ocean zone of French Polynesia, about five million square kilometres, has been a sanctuary for whales and dolphins. Watching the whales is allowed, under rules. The government's 2025 leaflet set them out: nobody, swimmers included, within 15 metres of a whale; no boat within 100 metres; within 300 metres only licensed boats, three at most, at under three knots, for no more than fifteen minutes; no watching inside lagoons, bays or passes; and licences for nine islands only. In June 2026 the article on permits was amended; operators refused a permit challenged it, and in July an interim judge declined to suspend it. Any rule quoted here carries its year."
     },
     {
       "type": "p",
-      "text": "Since 13 May 2002 the whole ocean zone of French Polynesia, about five million square kilometres, has been a sanctuary for whales and dolphins. Watching the whales is allowed, under rules. The government's 2025 leaflet set them out: nobody, swimmers included, within 15 metres of a whale; no boat within 100 metres; within 300 metres only licensed boats, three at most, at under three knots, for no more than fifteen minutes; no watching inside lagoons, bays or passes; and licences for nine islands only. In June 2026 the article on permits was amended; operators who were refused a permit challenged it, and in July a judge declined to suspend it. Any rule quoted here carries its year."
+      "text": "The dangers now are quieter than a harpoon. Entanglement in fishing gear and collisions with vessels are serious threats; in French Polynesia a programme (begun 2018) watches for whales from the Tahiti-Moorea ferries. Farther off, a warming ocean threatens the krill in the south and may make the breeding water in the north too warm: one projection has 38 percent of the Southern Hemisphere's humpback breeding areas at or above 28 degrees by 2100 under a middle scenario, and 69 percent if emissions stay high."
     },
     {
       "type": "p",
-      "text": "The dangers now are quieter than a harpoon. Entanglement in fishing gear and collisions with vessels are both serious threats, and a programme watches for whales on the ferry route between Tahiti and Moorea. Farther off, a warming ocean threatens the krill in the south, and the warm water in the north: one projection has 38 percent of the Southern Hemisphere's humpback breeding areas at or above 28 degrees by 2100 under a middle scenario, and 69 percent if emissions stay high."
-    },
-    {
-      "type": "p",
-      "text": "And there is a great deal still unseen. The survey's author estimated in 2004 that the whales winter across some 1,745,000 square kilometres and 84 islands, mostly away from scientific monitoring. Much of what is known comes from small boats working close to shore, above all around Moorea and Rurutu."
+      "text": "And there is a great deal still unseen. The survey's author estimated in 2004 that the whales winter across some 1,745,000 square kilometres and more than 84 islands, mostly away from scientific monitoring. Much of what is known comes from small boats working close to shore, above all around Moorea and Rurutu."
     },
     {
       "type": "plate"

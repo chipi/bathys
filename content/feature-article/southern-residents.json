@@ -38,7 +38,7 @@
     },
     {
       "type": "p",
-      "text": "In 1976 Ken Balcomb began a yearly survey of them, with its first encounter on 8 April. The census of 2026 was the fifty-first. Its rules are plain: the count is stated as of 1 July, and a whale missed with its family on three or more occasions is taken to be dead. Deaths are therefore inferred, and a calf that is born and dies between encounters may never be counted at all."
+      "text": "In 1976 Ken Balcomb began a yearly survey of them, with its first encounter on 8 April. The census of 2026 was the fifty-first. Its rules are plain: the count is stated as of 1 July, and a whale missed with its family on three or more occasions is judged probably dead. Deaths are therefore inferred, and a calf that is born and dies between encounters may never be counted at all."
     },
     {
       "type": "h",
@@ -46,7 +46,7 @@
     },
     {
       "type": "p",
-      "text": "The first count was low for a reason. Between 1964 and 1973 the Southern Residents lost at least 46 animals to the capture of killer whales for marine parks, by the reckoning of Canada's fisheries department. At Penn Cove, on Whidbey Island, more than a hundred whales were corralled in 1970 by the Center for Whale Research's account. One of them, taken on 8 August, was a female about four years old. She was sold to the Miami Seaquarium, where she performed as Lolita; she is remembered as Tokitae."
+      "text": "The first count was low for a reason. Between 1964 and 1973 the Southern Residents lost at least 46 animals to the capture of killer whales for marine parks, by the reckoning of Canada's fisheries department. At Penn Cove, on Whidbey Island, more than a hundred whales were corralled in three round-ups in 1970 by the Center for Whale Research's account. One of them, taken on 8 August, was a female about four years old. She was sold to the Miami Seaquarium, where she performed as Lolita; she is remembered as Tokitae."
     },
     {
       "type": "p",
@@ -89,7 +89,7 @@
     },
     {
       "type": "p",
-      "text": "The old females are not idle. They lead their groups on the salmon grounds, most of all in years when salmon are scarce. A mother who has stopped breeding raises the survival of her grown offspring, her sons especially. And a study of 378 whales with a known grandmother found that in the two years after a grandmother dies, a grandchild's risk of dying is several times higher, with the loss of a grandmother past breeding the costlier one. The effect was strongest in years of low and middling salmon. An earlier study of their leadership suggests one thing these females carry: knowledge of where to find fish."
+      "text": "The old females are not idle. They lead their groups on the salmon grounds, most of all in years when salmon are scarce. A mother who has stopped breeding raises the survival of her grown offspring, her sons especially. And a study of 378 whales with a known maternal grandmother found that in the two years after a grandmother dies, a grandchild's risk of dying is several times higher, with the loss of a grandmother past breeding the costlier one. The effect was strongest in years of low and middling salmon. An earlier study of their leadership suggests one thing these females carry: knowledge of where to find fish."
     },
     {
       "type": "h",
@@ -97,11 +97,15 @@
     },
     {
       "type": "p",
-      "text": "Food comes first. Over 25 years the rise and fall of resident killer whale numbers followed the abundance of Chinook, mainly through survival. Hormones in Southern Resident droppings collected from 2008 to 2014, found with the help of detection dogs working from a boat, showed that up to 69 percent of the pregnancies detected did not produce a calf that was seen, and pointed to poor feeding as an important cause."
+      "text": "Start with food. Over 25 years the rise and fall of resident killer whale numbers followed the abundance of Chinook, mainly through survival. Hormones in Southern Resident droppings collected from 2008 to 2014, found with the help of detection dogs working from a boat, showed that up to 69 percent of the pregnancies detected did not produce a calf that was seen, and pointed to poor feeding as an important cause."
     },
     {
       "type": "p",
-      "text": "Second, the family is small. A genetic study in 2023 found that the Southern Residents are inbred enough to shorten their lives. An earlier analysis, in 2018, found that two males had fathered more than half of the calves sampled since 1990. “The whales are not necessarily dying of inbreeding itself,” said Brad Hanson of the US fisheries science centre, “they are dying prematurely because inbreeding has set them up to be more vulnerable to diseases or other problems.”"
+      "text": "Second, the population is small. A genetic study in 2023 found that the Southern Residents are inbred enough to shorten their lives. An earlier analysis, in 2018, found that two males had fathered more than half of the calves sampled since 1990. “The whales are not necessarily dying of inbreeding itself,” said Brad Hanson of NOAA's Northwest Fisheries Science Center, “they are dying prematurely because inbreeding has set them up to be more vulnerable to diseases or other problems.”"
+    },
+    {
+      "type": "p",
+      "text": "Third, noise. The whales hunt by echolocation, and boat noise masks it. Tags on fish-eating killer whales of two populations showed that as vessel noise rose, the whales searched more and caught less, and that females became much less likely to give chase."
     },
     {
       "type": "quote",
@@ -110,7 +114,7 @@
     },
     {
       "type": "p",
-      "text": "Third, noise. The whales hunt by echolocation, and boat noise masks it. Tags on fish-eating killer whales of two populations showed that as vessel noise rose, the whales searched more and caught less, and that females became much less likely to give chase. Fourth, the whales carry industrial chemicals in their blubber. Nearly every Southern Resident sampled between 2004 and 2007 exceeded a level associated with harm in other marine mammals, and mothers pass a large share of their load to their calves, in the womb and in their milk. The authors of that work, in 2009, were careful to say that direct evidence of an effect on the survival of this population is lacking."
+      "text": "Fourth, the whales carry industrial chemicals in their blubber. Nearly every Southern Resident sampled between 2004 and 2007 exceeded a level of PCBs associated with harm in other marine mammals, and mothers pass a large share of their load to their calves, in the womb and in their milk. The authors of that work, in 2009, were careful to say that direct evidence of an effect on the survival of this population is lacking, while noting that certain lines of evidence support a role for contaminants in the population decline of the 1990s."
     },
     {
       "type": "h",
@@ -118,7 +122,7 @@
     },
     {
       "type": "p",
-      "text": "The rules have tightened. In Washington State, since 1 January 2025, boats may not approach within 1,000 yards of a Southern Resident and must slow to seven knots inside that distance. Large ships, fishing boats working their gear and some official and research craft are exempt. In Canada a regulation in force since 20 November 2026 sets 1,000 metres in all Pacific waters, all year; it does not apply to vessels in transit or standing still. Large ships are asked to slow down in the approaches to Puget Sound, and in the 2025 to 2026 season 64 percent of piloted transits took part, 56 percent met the target speeds, and noise fell by an estimated one decibel. Salmon fishing is closed in season on parts of the whales' feeding grounds, and on the outer coast it is restricted in years when Chinook are forecast to be few."
+      "text": "The rules have tightened. In Washington State, since 1 January 2025, boats may not approach within 1,000 yards of a Southern Resident and must slow to seven knots inside that distance. Large ships, fishing boats working their gear and some official and research craft are exempt. In Canada a regulation in force since 20 November 2026 sets 1,000 metres in all Pacific waters, all year; it does not apply to vessels in transit or standing still. Large ships are asked to slow down in the approaches to Puget Sound, and in the 2025 to 2026 season 64 percent of piloted transits took part, 56 percent of transits met the target speeds, and noise fell by an estimated one decibel. Salmon fishing is closed in season on parts of the whales' feeding grounds, and on the outer coast it is restricted in years when Chinook are forecast to be few, below 623,000; abundance has not been below that threshold since 2007."
     },
     {
       "type": "h",
@@ -126,7 +130,7 @@
     },
     {
       "type": "p",
-      "text": "The census of 2026 counted 76 whales: 27 in J pod, 15 in K and 34 in L. That is two more than the year before and the second rise in a row, the first such pair since 2016. Four calves were born in the census year and two survived. The Center for Whale Research urges caution: the last two rises in a row, in 2015 and 2016, were followed by four years of decline, and the population is still not breeding fast enough to recover. Young animals make up 28 percent of it, against 47 percent in the growing population to the north."
+      "text": "The census of 2026 counted 76 whales: 27 in J pod, 15 in K and 34 in L. That is two more than the year before and the second rise in a row, the first such pair since 2016. Four calves were born in the census year and two survived. The Center for Whale Research urges caution: the last two rises in a row, in 2015 and 2016, were followed by four years of decline, and the population is still not breeding fast enough to recover. Young animals make up 28 percent of it, against 47 percent in the growing population to the north, a figure from data published in 2005 that the centre uses as a target."
     },
     {
       "type": "p",

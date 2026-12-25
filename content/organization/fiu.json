@@ -16,9 +16,9 @@
   ],
   "facts": [
     {
-      "key": "founded",
-      "label": "Founded",
-      "value": "1965 by state law; opened 1972",
+      "key": "chartered",
+      "label": "Chartered",
+      "value": "1965; opened 1972",
       "sources": [
         "s5"
       ]
@@ -43,7 +43,7 @@
     }
   ],
   "card": [
-    "founded",
+    "chartered",
     "main_campus"
   ],
   "checked": {
