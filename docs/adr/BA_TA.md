@@ -1021,7 +1021,7 @@ used.
 | RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.4 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
 | RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.6 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-016 | Development and operations | Draft v0.4 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
-| RFC-017 | The spike: one kind end to end, with an exit test of measured results | Draft v0.4 | ADR (pending) | The spike itself | none |
+| RFC-017 | The spike: one kind end to end, with an exit test of measured results | Draft v0.5 | ADR (pending) | The spike itself | none |
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.4 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 
 ### Questions closed by a part of the build or a test

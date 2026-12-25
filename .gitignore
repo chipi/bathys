@@ -42,3 +42,5 @@ __pycache__/
 .venv-docs/
 # Map use-case renders, callout positions and profiles (built by prototypes/01-explorer; hold provider-derived values)
 web/mockup/img/uc/
+.uv-cache/
+*.egg-info/

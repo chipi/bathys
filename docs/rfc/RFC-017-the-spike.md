@@ -1,6 +1,6 @@
 # RFC-017 — The spike: one kind end to end, with measured results
 
-> **Status** · Draft v0.4  
+> **Status** · Draft v0.5  
 > **TA anchor** · TA §components/ocean-extension · TA §components/web-app · TA §components/rendered-assets · TA §contracts/curated-import · TA §contracts/route-table · TA §contracts/data-dictionary  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-004](RFC-004-content-model.md), [RFC-011](RFC-011-tiles.md), [RFC-015](RFC-015-web-application.md), RFC-016 (development and operations), ADR-005, ADR-011  
 > **Closes into** · ADR (pending)  
@@ -297,8 +297,8 @@ filled for that code.
 
 | Step | What | Result | Pass |
 |---|---|---|---|
-| 0 | Platform commit pinned | | |
-| 1 | Time to healthy; manual fixes | | |
+| 0 | Platform commit pinned | `e7f64d117a61` (2026-12-25), the tip of the platform's current batch branch, not its trunk; written to `PLATFORM_REF`. TA's readings were at `d518d9317`: the lines they cite are not yet re-read at this commit | Pass |
+| 1 | Time to healthy; manual fixes | Six commands (environment, two installs, database, migration, server). With a warm package cache on an Apple M-series laptop under heavy other load: installs 9 s, database 3 s, migration 7 s (38 corpus, 4 player and 1 ocean revision applied, exit 0), health 200 one second after start; the extension is in the loaded list and its route is in the schema (94 paths, 1 of ours). The three offline tests pass. Manual fixes: 0. A cold-cache time was not measured | Pass |
 | 2 | Records valid; unresolved ids; facts with no source; planted faults | | |
 | 3 | Build time; text in HTML | | |
 | 4 | 43 and 2,000 pages: time, memory, size | | |
@@ -382,6 +382,8 @@ and RFC-016 their first evidence.
 
 ## Changelog
 
+- v0.5 · 2026-12-25 · The spike has started: steps 0 and 1 are run and their rows filled. The extension
+  now lives in `ocean/`.
 - v0.4 · 2026-12-25 · The job is declared as the platform's and triggered by
   our process, with a run record written by the platform's code as an exit
   test (D54); step 14 checks the share-card seam for one event, and the event
