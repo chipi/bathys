@@ -1,8 +1,8 @@
 # PRD-007 — Sources and credits
 
-> **Status** · Draft v0.2 · 2026-12-25  
+> **Status** · Draft v0.3 · 2026-12-25  
 > **Sources** · BA-02 §2, §9; BA-06; the mock-up (`web/mockup/sources.html`, `credits.html`, `colophon.html`,
-> `library.html`); the owner's decisions D9, D11, D12, D13, D16, D19; RFC-007; ADR-002, ADR-008  
+> `library.html`); the owner's decisions D9, D11, D12, D13, D16, D19, D42, D47 to D51; RFC-007; ADR-002, ADR-008  
 > **Audiences** · developer-data-user, student-researcher, curious-non-specialist, diver (PA §audiences)  
 > **Promises** · evidence-on-every-claim, open-data-with-terms, science-you-can-check, drafting-is-disclosed
 > (PA §promises)  
@@ -38,24 +38,30 @@ often it changes, how fresh it is and where to get it. A source stands in the ta
 what it would feed is absent until then. There are no downloads and no API documentation, and what the site's own pages
 read is limited and not offered to others.
 
-**Credits.** Every reused image and text, grouped by where it comes from: the thing itself in small, its title,
-its author, its licence, a link to the original, what was changed and every page it appears on. A rights holder
+**Credits.** Pictures and datasets, each with its licence and its credit. A picture stands with the thing itself in
+small, its title, its author, a link to the original, what was changed and every page it appears on. A rights holder
 finds their work and each use of it. One line states that using an agency's or institution's imagery does not
-imply its endorsement. A picture, model or set of records licensed for non-commercial use is shown with that licence on its
-credit line, and each is listed, so that they can all leave together if Bathys ever takes money.
+imply its endorsement. A picture, video, model or set of records licensed for non-commercial use is shown with that
+licence on its credit line, and each is listed, so that they can all leave together if Bathys ever takes money. A
+picture whose licence forbids derivatives is shown like any other; trimming it to fit a card counts as showing it.
 
 **Colophon.** What Bathys makes itself, section by section: the renders of globe and seafloor with the data
 under each, profiles and charts, diagrams, illustrations, writing, fonts and code. This is where a reader learns
-that the illustrations are generated, said once for that section and without naming a product (ADR-008). The record
-the site serves for a drawing does not name the image model either. It is
+that the illustrations are generated from written briefs and checked against references, said once for that section
+and without naming a product (ADR-008). No brief is printed, and the record the site serves for a drawing does not
+name the image model either. It is
 also where drafted and translated text is disclosed (ADR-002), and where the site says what it measures about
-its visitors: counts, with no cookies and no personal data.
+its visitors: counts, with no cookies and no personal data. The words a visitor types into search are never sent
+anywhere.
 
-**Library.** Every link Bathys sends a reader to, grouped by source, with its language, the pages it stands on
-and the date it was last checked.
+**Library.** Every source Bathys sends a reader to, grouped by kind, so that a reader can look for reports, or
+databases, or operators' own pages. Each comes with its language, the pages it stands on and the date it was last
+checked. The sources are sorted before the page goes public, and none carries a working code from the check of
+links.
 
-**When something was wrong.** A corrected or retracted event says so where it stands, with what changed. V1 takes no
-report from a page: there is no form and no link for one.
+**When something was wrong.** A corrected or retracted event says so where it stands, with what changed. An Atlas
+entry says when it was last checked; no page lists its corrections, and the history is in Bathys's public repository.
+V1 takes no report from a page: there is no form and no link for one.
 
 ## Why now
 
@@ -77,7 +83,8 @@ first, they are how a thing gets onto the site at all.
 - Reporting an error from a page. It is not in V1.
 - Permission to reuse what Bathys shows under another's terms. Such material is shown with its licence named
   and left out of anything offered for reuse.
-- A reading list of books, documentaries and journals. The Library in V1 is the outbound links.
+- A reading list of books, documentaries and journals. The Library in V1 is the sources the site's pages link to.
+- A list of corrections on any page.
 - The mock-up's Map uses page (`uses.html`), a review page and not a surface of the site.
 - An assistant that answers questions about the sources. It comes later.
 
@@ -92,14 +99,13 @@ so.
 
 ## Open threads
 
-- Open: whether non-commercial videos are shown, and pictures whose licence also forbids cropping (O70).
-- Open: whether the served record of a drawing keeps the brief and the checker's line, and whether the Colophon prints
-  a brief per drawing or speaks by section (O71).
-- Open: whether the Library is the link audit, the reading room or both, and what Credits lists beyond pictures (O64).
-- Open: whether drawing protected areas into the map and naming them on a press is within their terms (O73).
-- A list of corrections, newest first, and sections for datasets, algorithms, papers and institutions on
-  Credits (BA-06 §9) are not drawn in the mock-up.
-- A curated reading room organised by surface (BA-02 §9) is not drawn in the mock-up.
+- The protected areas are absent until their provider's current terms are read in full and the reading is written
+  down.
+- The mock-up's Library groups links by source, not by kind, and its Credits has no list of datasets.
+- Where a reused text, as distinct from a picture or a dataset, is credited beyond its own page is not said (not in
+  the register).
+- Sections for algorithms, papers and institutions on Credits (BA-06 §9) are not drawn in the mock-up, and the
+  decision on Credits names pictures and datasets only.
 - The Sea Ice Index and storm tracks stand in the mock-up's table with terms unread or unclear; in V1 they are absent
   until their terms are read.
 - [RFC-007](../rfc/RFC-007-provenance-manifests-and-credits.md), the records behind these pages; UXS-009, their
@@ -116,6 +122,9 @@ so.
 
 ## Changelog
 
+- v0.3 · 2026-12-25 · The Library groups sources by kind and Credits lists pictures and datasets (D47); videos and
+  no-derivative pictures shown (D48); one statement on generated drawings, no briefs (D49); no list of corrections
+  (D42); search words never sent (D50); protected areas after their terms (D51).
 - v0.2 · 2026-12-25 · No error report (D9); one source of any kind, primary preferred (D11); the served record of a
   drawing names no image model (D12); the pages' own routes limited and not offered (D13); non-commercial material
   shown, marked and recorded (D16); unread sources absent (D19).

@@ -65,8 +65,15 @@ Negative:
 Research notes and reviews live in `docs/research/`. Step 6a of the recipe is
 the review.
 
+Six feature articles and six stories are written first and reviewed side by
+side before more are written; whether the two forms stay apart is decided then
+(D38, D39; open: O42).
+
 ## Changelog
 
+- 2026-12-25 · Corrected in place (D21): the first six feature articles are
+  written beside six stories in their two forms and reviewed side by side;
+  whether the rest keep two forms is open (O42) (D38, D39).
 - 2026-12-24 · Corrected in place (D21): the length is stated as the
   recipe's target, with the owner's words and the reading marked as one. No
   D-numbered answer changes this ADR.

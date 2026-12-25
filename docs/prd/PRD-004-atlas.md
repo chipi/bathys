@@ -1,8 +1,8 @@
 # PRD-004 — Atlas
 
-> **Status** · Draft v0.2 · 2026-12-25  
+> **Status** · Draft v0.3 · 2026-12-25  
 > **Sources** · BA-02 §6, ADR-006, ADR-009, ADR-011, UXS-001, UXS-002, the owner's decisions D3, D5, D6, D11, D16,
-> D17, D19, the mock-up (`web/mockup/atlas.html`, the five catalogues, `migration.html`, `place.html`)  
+> D17, D19, D38 to D42, D48, the mock-up (`web/mockup/atlas.html`, the five catalogues, `migration.html`, `place.html`)  
 > **Audiences** · curious-non-specialist, diver, student-researcher (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher)  
 > **Promises** · only-sourced-entries, evidence-on-every-claim, exploration-has-people (PA §promises/only-sourced-entries, PA §promises/evidence-on-every-claim, PA §promises/exploration-has-people)  
 > **Principles** · curated-not-bulk, rights-are-never-assumed, science-is-primary (PA §principles/curated-not-bulk, PA §principles/rights-are-never-assumed, PA §principles/science-is-primary)  
@@ -36,7 +36,8 @@ starts with the name and the picture, then tabs. **Overview** gives three figure
 belongs with it: the ship a submersible rides on, what a ship carries, the machines of a mission, the fleet of an
 institute. **Story**, for an expedition or a dive, tells it in dated beats under one drawing. **Missions** lists where
 it went. **Pictures** holds at most five, each with author and licence, one of which may be a video that loads only
-when chosen. A picture licensed for non-commercial use is shown, with that licence on its credit line. **Data** is
+when chosen. A picture or video licensed for non-commercial use is shown, with that licence on its credit line, and
+a picture whose licence forbids derivatives is shown like any other. **Data** is
 every figure in a table. **Sources** links to the pages the facts were read on.
 
 A place's panel carries more, because a place has a present and a past. "Here today" says what the sea surface above
@@ -49,11 +50,17 @@ content. An entry is in the Atlas only when every fact in it has a source, so a 
 source is enough, of any kind, and a primary one is preferred where it exists. Where Bathys has no licensed
 photograph of a machine, it shows its own drawing of that kind and says it is not the thing itself.
 
+Every operator has an entry of its own to lead to, a single person and a partnership as much as an institute. An entry
+says when it was last checked. It keeps no list of its corrections on the page; the history is in Bathys's public
+repository. An address does not change: the one Amir sends today still opens the Trieste later.
+
 Some subjects have more to tell than a panel holds. The sardine run, the gray whales and the marine iguanas each have
 a feature article: a full-width photograph, then a paper page like a good magazine's. In the margin are a drawing of
 the animal, six facts, a map of the route on Bathys's own globe with a calendar that lights the places month by month,
 and the animal drawn to scale beside a diver. A solid line is a published place; a dotted line is inferred. The text
 runs about two thousand words with diagrams, quotations and photographs, and ends with its sources and more journeys.
+The first six of these are written alongside the first six stories and read side by side with them, before anyone
+decides whether the two stay separate forms.
 
 Species are cards for the animals that an article, a place or a story names, written and reviewed one by one. People
 appear by name inside entries and articles. With the Science Lens on, words that Science explains are marked, on a
@@ -93,10 +100,8 @@ entries it has.
   page's seafloor profile and the animals of the vents go is not decided (open, not in the register).
 - Where the evidence marker sits on an entry is not drawn.
 - Open: whether a heatwave, a float and an institute are places, which the mock-up's places catalogue holds (O50).
-- Open: whether every operator must be an organization entry (O51), and whether an entry's address stays when the
-  platform gives the object an id of its own (O52).
-- Open: whether a reader sees what was corrected on an entry, or only when it was checked (O53).
-- Open: whether non-commercial videos are shown, and pictures whose licence also forbids cropping (O70).
+- The checked date on an entry is not drawn in the mock-up.
+- Open: whether stories and articles keep two forms after the first six of each (O42).
 - Whether people join the Atlas after V1.
 - RFC-004 covers kinds and links; UXS-002 is the visual contract of the catalogues and the panel, UXS-010 of the
   Atlas index.
@@ -112,6 +117,9 @@ entries it has.
 
 ## Changelog
 
+- v0.3 · 2026-12-25 · Six feature articles first, beside six stories (D38, D39); every operator an entry (D40); the
+  address stays (D41); the checked date and no list of corrections (D42); videos and no-derivative pictures shown like
+  any other (D48).
 - v0.2 · 2026-12-25 · Every entry's own page is the panel, also over the Globe (D3, D17); a place's "Here today",
   timeline and record count are part of its entry; the expeditions chart waits for a source (D19); one source is enough
   (D11); non-commercial pictures shown and marked (D16); the Science Lens as drawn (D5).

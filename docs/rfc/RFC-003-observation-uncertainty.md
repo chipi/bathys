@@ -1,6 +1,6 @@
 # RFC-003 — Observation uncertainty: stored and shown
 
-> **Status** · Draft v0.2  
+> **Status** · Draft v0.3  
 > **TA anchor** · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/evidence-record · TA §constraints/every-number-has-evidence · TA §constraints/raw-files-immutable  
 > **Related** · [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-017](RFC-017-the-spike.md), RFC-014 (sources), PRD-002 (Pulse), UXS-005 (Pulse and an event's page)  
 > **Closes into** · ADR (pending), the observation ADR  
@@ -17,6 +17,12 @@ uncertainty is stored and shown, and how (OQ-40).
 The question has two halves. What the tables keep decides what can ever be
 said. What a page says decides whether a reader takes a figure for more
 certain than it is, or drowns in a number they cannot read.
+
+The display is decided (D36, in the
+[owner's decisions](../wip/2026-12-24-owner-decisions.md)): the provider's
+error estimate is stored from the first day and shown in the evidence panel
+only; the main figure stays clean. What is left is how the field is read,
+aggregated and worded.
 
 ## What the sources publish
 
@@ -74,13 +80,18 @@ The prototype's job reads `sst` and `anom` and not `err`
 ### 1. Store the provider's field from the first load
 
 Where a product publishes an error field, the job loads it with the value it
-belongs to. For OISST that is `err`, from the file already fetched. The field
+belongs to, from the first day (D36), the backfill of the whole record
+included (D31). For OISST that is `err`, from the file already fetched. The field
 is nullable: null means none was published or loaded, and is never zero.
 
 The tables are those of TA §contracts/data-dictionary: the daily cells, the
 region series and the event days need the field. TA carries the column,
 `err_mean`, on the three tables `ocean_observation`, `ocean_region_value` and
-`ocean_event_day` as proposed by this RFC.
+`ocean_event_day`; the column name is this RFC's proposal. A route returns it
+beside the value, as `err`, not inside the evidence record, since one record
+serves every value of a file (TA §contracts/evidence-record). The value under
+the cursor reads it from a grid the daily job writes beside the values
+([RFC-011](RFC-011-tiles.md) §4).
 
 ### 2. Aggregate by the mean of the errors, and name it
 
@@ -101,8 +112,8 @@ climatology is not in it, and the method text says so.
 
 | Where | What a reader sees |
 |---|---|
-| Beside a figure | The figure, its date and source, and "preliminary" when the product state says so. No plus-or-minus |
-| The evidence panel | The provider's error estimate for that value and what it is, or "no error published" |
+| Beside a figure | The figure, its date and source, and "preliminary" when the product state says so. No plus-or-minus (D36) |
+| The evidence panel | The provider's error estimate for that value and what it is, or "no error published" (D36). For a mean over a region, the bound of section 2, named as one |
 | An event | Its status (detected, confirmed, retracted) in words, and the data's product state |
 | The method block | The robustness table, written by a person (BA-05 §8), with the "Uncertainty stated" row saying what is shown |
 
@@ -111,8 +122,7 @@ because of the error field: the method stays the published definition, and a
 marginal detection is described by its values and threshold, which the event
 page draws.
 
-Showing the number in the evidence panel is more than the mock-up draws
-(question 1).
+The evidence panel is the only place the number appears (D36).
 
 ## Alternatives considered
 
@@ -139,9 +149,8 @@ Showing the number in the evidence panel is more than the mock-up draws
 
 ## Open questions
 
-1. Does V1 show the error number in the evidence panel, or only store it and
-   keep the mock-up's words, and do the routes return it, the value under the
-   cursor included (TA route 19)? Open: O34.
+1. What a detected event's evidence shows beside its peak: the estimate of
+   the peak day, or of each day of its line.
 2. What `err` is exactly, its units and its behaviour over sea ice: to be read
    from the file and the provider's documentation before anything is printed.
 3. Whether the global and large-region figures show the bound at all, or only
@@ -175,5 +184,8 @@ without an error, checked against the stored row by a test.
 
 ## Changelog
 
+- v0.3 · 2026-12-25 · The question of display is closed by D36: stored from
+  the first day, shown in the evidence panel only; routes return `err` beside
+  the value.
 - v0.2 · 2026-12-24 · Closing slice named: part 2, the data side (D20). The columns are cited from TA; showing the number is marked open (O34).
 - v0.1 · 2026-12-24 · First draft, in the definition pass.

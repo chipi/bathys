@@ -1,6 +1,6 @@
 # RFC-009 — Usage analytics: cookieless, on our own origin, with a typed event list
 
-> **Status** · Draft v0.3
+> **Status** · Draft v0.4
 > **TA anchor** · TA §components/web-app · TA §components/stack-folder · TA §constraints/own-origin-only · TA §constraints/no-browser-storage · TA §constraints/no-accounts · TA §stack
 > **Related** · ADR-003, RFC-002 (limits and what the edge forwards), RFC-007 (Credits, the gallery), RFC-008 (guided tours, after V1), PRD-007, the mock-up's catalogue and Globe pages
 > **Closes into** · ADR-NNN (pending): the analytics tool, its hosting and the event list
@@ -76,8 +76,7 @@ sender can still forge counts.
 ### 2. The event list
 
 One list of names, kebab-case `noun-verb`, typed so an unknown name is a
-build error. Properties never carry free text except a search query cut
-to 40 characters.
+build error. Properties never carry free text.
 
 | Event | Properties | When |
 |---|---|---|
@@ -88,12 +87,15 @@ to 40 characters.
 | `gallery-open` | `kind`, `id`, `index` | an image opens in the gallery |
 | `filter-change` | `surface`, `filter`, `value` | tiles, chips |
 | `view-change` | `surface`, `view` (cards, list, depth, timeline) | view switches |
-| `search` | `surface`, `query_len`, `query` (40 chars) | a search is run |
 | `layer-toggle` | `layer`, `on` | the Globe's layers |
 | `zoom-tier` | `tier`, `region` | the Globe crosses a tier |
 | `dive` | `depth` | going below the surface |
 | `locale-switch` | `from`, `to` | the language picker, once a second language is public |
 | `external-link` | `host` | a link leaves Bathys |
+
+Search words are never sent anywhere (D50). The `search` event that v0.3
+proposed, after Orrery's, is removed: there is no search event. What search
+leads to is still seen, as `entry-open` with `from` set to search.
 
 Guided tours are not in V1 (D18), so V1's list has no tour events; RFC-008
 keeps the design they would measure. The `zoom-tier`, `layer-toggle` and
@@ -102,14 +104,16 @@ keeps the design they would measure. The `zoom-tier`, `layer-toggle` and
 The panel has no copy-link button (UXS-002), so sharing has no event: a
 shared address is seen only when someone arrives on it. The route is
 recorded as the address without its query (IA §url-structure carries the
-open picture, highlight and tour position there).
+open picture, highlight and tour position there). The same holds for every
+address and referrer the tracker sends on its own, so that a typed word never
+leaves in an address (D50). Whether Umami's tracker can be made to strip both
+is not verified.
 
 ### 3. What is never collected
 
 No cookies, no browser storage, no personal data, no IP addresses
 stored, no fingerprint, no full URLs with query strings beyond the
-route and an entry id, no free text but the capped query, and whether that
-query is sent is open (O72). The Colophon
+route and an entry id, no free text and no search word (D50). The Colophon
 says what is measured and why, in a short paragraph.
 
 ## Alternatives considered
@@ -137,10 +141,7 @@ says what is measured and why, in a short paragraph.
    collector, and how it marks itself (an `app` property).
 2. Whether `zoom-tier` and `layer-toggle` are sampled, to keep volume low.
 3. The proxy path name, and whether it must avoid common block lists.
-4. Whether the search query is sent at all. Search runs in the browser
-   against the static index, so this event is the only way the words
-   leave the device, and a visitor may type something personal. Open: O72.
-5. Whether the tool's server-side visit identifier, which as understood
+4. Whether the tool's server-side visit identifier, which as understood
    here is derived from address and browser string (not verified), is
    within "no fingerprint".
 
@@ -148,10 +149,11 @@ says what is measured and why, in a short paragraph.
 
 At the gate of part 1, the static site: the
 script loads from Bathys's origin only on the production address; a
-planted unknown event name fails the build; a page load sets no cookie
+planted unknown event name fails the build; a search for a planted word, then
+a followed result, puts that word in no request to the collector; a page load sets no cookie
 and neither writes to nor reads from browser storage (checked in a
 browser test); a cross-origin request to the collector is refused; the
-owner sees `entry-open` and `search` in the dashboard.
+owner sees `entry-open` in the dashboard.
 
 ## How this closes
 
@@ -165,6 +167,8 @@ owner sees `entry-open` and `search` in the dashboard.
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · Search words are never sent: the `search` event is
+  removed, with a test that says so (D50, closes O72).
 - v0.3 · 2026-12-24 · Closing slice named: part 1, the static site (D20). Tour events and tour evidence removed from V1 (D18); the panel that `entry-open` counts is the Atlas panel (D17); sending search words marked open (O72).
 - v0.2 · 2026-12-24 · Checked against ADR-003, the no-storage constraint, the edge's forwarding rule and the limits-by-design decision: the collector's own edge line and limits; no accounts; the copy-link event removed with the button; queries stripped from the route; open questions on the search query and the visit identifier.
 - v0.1 · 2026-12-24 · Drafted from the owner's wish to use Umami as in

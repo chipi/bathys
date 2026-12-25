@@ -1,8 +1,8 @@
 # PRD-001 — Globe
 
-> **Status** · Draft v0.2 · 2026-12-25  
-> **Sources** · BA-02 §3, ADR-011, the owner's decisions D2, D8, D14, D15, D17 to D20, the mock-up
-> (`web/mockup/explore.html`, the globe on `index.html`)  
+> **Status** · Draft v0.3 · 2026-12-25  
+> **Sources** · BA-02 §3, ADR-011, the owner's decisions D2, D8, D14, D15, D17 to D20, D29 to D32, D35, D51, D57,
+> the mock-up (`web/mockup/explore.html`, the globe on `index.html`)  
 > **Audiences** · curious-non-specialist, diver, student-researcher (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher)  
 > **Promises** · a-way-down, the-ocean-today, evidence-on-every-claim (PA §promises/a-way-down, PA §promises/the-ocean-today, PA §promises/evidence-on-every-claim)  
 > **Principles** · depth-is-literal, honest-about-limits, wonder-not-alarm (PA §principles/depth-is-literal, PA §principles/honest-about-limits, PA §principles/wonder-not-alarm)  
@@ -26,33 +26,38 @@ the name of what they are looking for.
 The Globe is one screen: the planet, lit so that the seafloor's shape shows, with the site's top bar above it and no
 footer below it. It opens with the highlights on: one of each kind of wonder, among them the Thistlegorm wreck, a
 reef, the hammerheads of Cocos Island, the Challenger Deep, the Strait of Gibraltar, a marine heatwave, a float at
-work and an institute ashore. Buttons turn the planet to the Atlantic, the Americas or the Indo-Pacific.
+work and an institute ashore. The wrecks, reefs and vents are the chosen ones that have an entry to open. Six buttons
+turn the planet: to the Atlantic, the Americas, the North Pacific, the South Pacific, the Indo-Pacific and Africa.
 
 Pressing anything on the planet opens the same small card: a picture, what kind of thing it is, its name and one line.
 One button on it opens the entry itself, the very panel the Atlas shows, over the Globe, with the planet still behind
 it: the text, the pictures, every figure and the sources. A place's panel also says what is happening above it today,
 what has happened there and how many records it holds. Closing it leaves her where she was. An event, which has a
-page of its own, is opened there instead. There is no second, shorter description of anything.
+page of its own, is opened there instead. There is no second, shorter description of anything. Where the whole of a
+kind is on the planet as a layer, a quieter link on the card, "Show all", switches it on; where it is not, there is no
+link.
 
 Nadia zooms. From 700 km the Azores stand up out of the seafloor; from 30 km she is looking at Pico and Faial. The
 screen always says how high she is and how much the relief is exaggerated, and offers the true scale. Then she presses
-"Go below the surface". She is in the water column 1,800 m down, with the temperature drawn from the top to the seabed
-beneath her: warm at the surface, about four degrees where she is, and still a long way above the bottom. The caption
-says which day, which product and which seafloor grid she is looking at.
+"Go below the surface". The sea closes over her and the ridge stands around her, its valleys and slopes drawn from the
+seafloor grid that the caption names. What the water itself is doing down there, its temperature and currents depth by
+depth, comes after V1.
 
 A panel of layers sits beside the planet, in five groups: highlights; the ocean now (temperature, anomaly,
 heatwaves, bleaching alerts, currents, events); life (biodiversity, chlorophyll, protected areas); the seafloor and
 places (depth zones, places, dive sites); and vessels and instruments (research vessels, floats). Each switch names
-where its data comes from. A layer joins the panel only when its source is real and its terms are read; until then it
-is absent, never drawn from sample data. A switch with nothing to draw at this height, or below the water, says so in
-words and draws nothing in its place.
+where its data comes from, on a phone as on a desk. Currents and chlorophyll are the whole planet's surface, a day at
+a time. A layer joins the panel only when its source is real and its terms are read; the protected areas wait until
+their provider's current terms are read in full. Until then a layer is absent, never drawn from sample data. A switch
+with nothing to draw at this height, or below the water, says so in words and draws nothing in its place.
 
-What changes from day to day, the maps of the ocean and the things reported on it, is read from Bathys as she looks.
-A day's map arrives as a picture, and the value under her cursor is read from the data behind it. A protected area is
+What changes from day to day, the maps of the ocean and the things reported on it, is read from Bathys as she looks,
+and shows whether it is current, late or unavailable. A day's map arrives as a picture, and the value under her cursor is read from the data behind it. A protected area is
 part of the drawn map: pressing it gives its name and category, and its outline is never handed over.
 
 Along the bottom runs time: a scrubber from 1981 to today, a play button, and a choice of one year, ten years or the
-whole record. The date stands above the handle, so the planet in front of her is always a planet on a stated day.
+whole record. The whole record since 1981 is there on the first day Bathys is public. The date stands above the
+handle, so the planet in front of her is always a planet on a stated day.
 
 Home, the front screen, has a smaller globe with a few things marked on it, and it is one way here; the Globe has an
 address of its own. On a phone, the Globe is the first button of the bar at the bottom of the screen. Where a word on
@@ -69,8 +74,8 @@ under the surface, which is what separates it from a map with pins.
 
 - Someone arrives with no search in mind, presses a highlight and ends in the panel of an Atlas entry they had never
   heard of, with the planet still behind it.
-- A diver takes the view below the surface and reads the temperature at depth with its date, then looks up the site
-  they know.
+- A diver takes the view below the surface, sees how the ground falls away around the site they know, and opens its
+  entry.
 - A student turns on a layer, moves the time scrubber, and names the date and the source of what they saw without
   hunting for them.
 - Someone who turns on a layer with nothing to show at that place reads why, and does not think the page is broken.
@@ -81,6 +86,8 @@ under the surface, which is what separates it from a map with pins.
   ([PRD-004](PRD-004-atlas.md)).
 - The list of events, their verification and their record. Those are Pulse ([PRD-002](PRD-002-pulse.md)).
 - Guided tours. They come after V1.
+- Every known wreck and vent as a layer, and 3D models to walk around. After V1.
+- Temperature, currents and chlorophyll through the depth of the water. After V1.
 - Dive planning, decompression and "Plan This Dive". They come after V1.
 - Drawing regions, saving views, accounts of any kind.
 - Downloading what is drawn. Bathys links to each provider.
@@ -88,19 +95,17 @@ under the surface, which is what separates it from a map with pins.
 ## The sharpest threat
 
 The Globe assumes that the ocean's interest can be found from above. Much of it is below the surface and small: a
-wreck, a vent, an animal. If a visitor looking at the planet sees dark water with a few dots, and the descent reaches
-only a few chosen places, the Globe is a handsome menu rather than a way down, and the promise that the whole ocean
-starts here does not hold. Every layer that waits for its source leaves that planet emptier.
+wreck, a vent, an animal. V1 shows a chosen few of those, and below the surface it shows the ground and not the
+water. If a visitor looking at the planet sees dark water with a few dots, and going under finds only rock, the Globe
+is a handsome menu rather than a way down, and the promise that the whole ocean starts here does not hold. Every layer
+that waits for its source leaves that planet emptier.
 
 ## Open threads
 
 - The panel over the Globe on a phone covers the whole screen, as it does in the Atlas; whether enough of the planet
   stays with the reader there is untested. The open panel has no address of its own (open, not in the register).
-- Open: whether drawing protected areas into the map and naming them on a press is within their provider's terms (O73).
-- Open: wreck and vent record layers, and wreck and reef models, in V1 (O23).
-- Open: which places, depths and days currents, chlorophyll and the water below the surface must show (O24).
-- Open: how far back the time control reaches in V1 (O25).
-- Open: six buttons for the sides of the planet or three, and whether a phone hides the source under each switch (O26).
+- The mock-up still draws water temperature below the surface, which is after V1, and no state mark for late data.
+- Which of the two heatwave baselines the Globe's heatwave layer draws is not decided (not in the register).
 - Whether sea ice and sea level layers, which BA-02 §3 names and the mock-up does not draw, join the layer panel.
 - Which dive sites the dive sites layer holds; the concept's list of a hundred is not drawn.
 - How a browser without three-dimensional graphics gets the Globe in two dimensions (PA
@@ -118,6 +123,10 @@ starts here does not hold. Every layer that waits for its source leaves that pla
 
 ## Changelog
 
+- v0.3 · 2026-12-25 · Curated wrecks, reefs and vents only (D29); currents and chlorophyll at the surface, the water
+  column after V1 (D30), so the descent and the sharpest threat are rewritten; the whole record loaded (D31); six views
+  and sources on a phone (D32); the state of data (D35); protected areas after their terms (D51); "Show all" only where
+  the layer is live (D57).
 - v0.2 · 2026-12-25 · The card and the Atlas panel in place of the side panel (D17); Home at its own address (D2);
   unsourced layers absent (D19); daily maps, layers and protected areas as decided (D8, D14, D15); no guided tour
   (D18); one release in parts (D20); the Science Lens as drawn (D5).

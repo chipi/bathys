@@ -1,6 +1,6 @@
 # RFC-007 — Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages
 
-> **Status** · Draft v0.6
+> **Status** · Draft v0.7
 > **TA anchor** · TA §contracts/curated-files · TA §contracts/curated-json · TA §contracts/dataset-snapshot · TA §components/rendered-assets · TA §constraints/every-fact-has-a-source · TA §constraints/rights-never-inferred · TA §constraints/no-provider-data-in-repo · TA §constraints/no-machine-made-text
 > **Related** · BA-06 (the provenance principle and record shapes), BA-04 §10.3, ADR-004, ADR-007, ADR-008, PRD-007, RFC-004 (verification status), the mock-up's Credits, Colophon and Library pages
 > **Closes into** · ADR-NNN (pending): provenance manifests and the build gate; ADR-NNN (pending): the Credits and Colophon pages
@@ -62,7 +62,8 @@ in terms the real build can implement in whatever language it uses.
 3. A licence passes only if it is on a written allowlist with a rationale;
    anything else fails closed, with a reviewed, scoped, expiring waiver as
    the only exception.
-4. Display-only rights (CC BY-NC pictures, models and records, WDPA
+4. Display-only rights (CC BY-NC pictures, videos, models and records,
+   pictures that forbid derivatives, WDPA
    boundaries, EOX imagery as tiles) are a first-class case, not a waiver.
 5. Bathys's own work (renders, diagrams, illustrations, writing, code) is
    listed on a Colophon with how each was made.
@@ -75,9 +76,9 @@ in terms the real build can implement in whatever language it uses.
   a licence is read on the provider's page and recorded with the clause.
 - **No provider data in the repository**
   (TA §constraints/no-provider-data-in-repo): manifests hold metadata
-  (titles, authors, licences, URLs), never the provider's data. Images
-  that are provider data are never committed: they are fetched or rendered
-  by a command run before the build (§5).
+  (titles, authors, licences, URLs), never the provider's data. A finished
+  picture that Bathys rendered for a page is committed with its sources
+  credited; tile sets and data grids never are (D56).
 - **Ours committed, others fetched** (D24): our own drawings, renders and
   the owner's photographs are committed after their rights are checked; other
   people's pictures are fetched from their recorded source, checked against a
@@ -129,7 +130,8 @@ An image entry carries what its picture credit record holds
 (commons, agency archive, owner, direct, derived), `licence_rationale`,
 `display_only` (true when the licence allows showing but not reuse by
 others, see §3), `non_commercial` (§3), `modifications` (re-encoded,
-cropped to a ratio, never colour-graded for CC BY-SA), `used_on` (pages
+cropped to a ratio, never colour-graded for CC BY-SA), `no_derivatives`
+(§3), `used_on` (pages
 and Atlas ids), `fetched_at`, and the upstream id that bundles crops. A
 text entry carries `location` (page and field), `relationship` (original,
 paraphrased, quoted, translated), `snippet`, `source_url`, `publisher`,
@@ -142,7 +144,7 @@ tables by the extension's export command
 (TA §components/ocean-extension), run before the build by whoever updates
 the credits, not by the build. Its output is committed (proposed,
 RFC-016), and the build reads the committed file. D24 is about pictures and
-does not decide where this file lives. The Sources and credits
+does not decide where this file lives. Credits, the Sources and credits
 page and `records.json` take title, licence and credit line from it. The
 freshness that page shows comes from route 21 when the site runs, with the
 file's date when the route does not answer (TA §contracts/dataset-snapshot,
@@ -168,8 +170,9 @@ licence URL, a rationale, `attribution_required`, `share_alike`, and
 
 - **Reuse**: public domain (US government works, PD-old, CC0), CC BY 1.0
   to 4.0, CC BY-SA 1.0 to 4.0 (shown unmodified), the owner's CC BY 4.0.
-- **Display**: licences for non-commercial use only, for pictures, models
-  and records (D16); NOAA Ocean Exploration's published
+- **Display**: licences for non-commercial use only, for pictures, videos,
+  models and records (D16, D48); licences that forbid derivatives, for
+  pictures and videos (D48); NOAA Ocean Exploration's published
   photogrammetry models, which state no licence, on the owner's decision
   that they are usable for this non-commercial work, credited to their
   creators, until NOAA is asked (BA-04 §19); WDPA boundaries, drawn into
@@ -177,8 +180,8 @@ licence URL, a rationale, `attribution_required`, `share_alike`, and
   Sentinel-2 cloudless as part of our tiles. A display entry is shown
   with its licence on the credit line and never offered for download or
   in a reuse kit.
-- **Refused**: no-derivatives licences for anything Bathys crops or tiles,
-  "all rights reserved", "courtesy of" without a licence, and any string
+- **Refused**: no-derivatives licences for anything Bathys tiles, or alters
+  beyond the crop and resize of a picture (§7), "all rights reserved", "courtesy of" without a licence, and any string
   the normaliser cannot map. Refusal is by omission: what is not on the
   list fails.
 
@@ -192,6 +195,18 @@ the picture, in the gallery and on Credits. One command lists every
 marked item and where it is used, and one build switch leaves them all
 out; an entry that loses its hero falls back to its next picture at the
 bar (ADR-007).
+
+**Non-commercial videos, and pictures that forbid derivatives (D48).** The
+owner's decision: both are shown like any other, and a crop for layout is
+treated as display. This is the owner's reading for Bathys and not a reading
+of any licence's text. So that they can be found and removed in one pass, each
+such item records its normalised `licence_id`, its licence address, author or
+credit, source page and every place it is used. Two marks are derived from the
+licence id: `non_commercial` and `no_derivatives`; an item can carry both. A
+picture carries them in `images.json`. A video is an embed and not a shipped
+file, so the same command reads the video records on the entries
+(TA §contracts/curated-files), poster included. The command lists either mark
+or both, and the build switch leaves out what it lists.
 
 A waiver (`waivers.json`) names the licence, a scope (one path or a
 folder), a justification, a reviewer and an expiry. Extending the
@@ -232,8 +247,8 @@ The build fails when:
 - an entry has a fact with no source (TA §constraints/every-fact-has-a-source).
   The failure names the entry, and it is mended with a source, not by
   dropping what was added to the mock-up;
-- a served provenance record of a drawing carries an image model, a job id
-  or the name of a product (§6).
+- a served provenance record of a drawing carries an image model, a job id,
+  the name of a product, its written brief or its check note (§6).
 
 Each run writes a diff report (credits added, removed, changed) for the
 reviewer, and lists the facts whose only source is an encyclopedia, where
@@ -242,11 +257,14 @@ A check outside the build warns of waivers that have since expired.
 
 ### 6. Credits, Colophon, Sources and credits
 
-- **Library** (footer, `/library`): every outbound link, by source (§9).
-- **Credits** (footer, `/credits`): reused material, grouped by source,
-  each source with its masthead and licence summary, then its images
+- **Library** (footer, `/library`): every source we link to, grouped by kind,
+  without the audit's codes (D47; §9).
+- **Credits** (footer, `/credits`): pictures and datasets, each with its
+  licence and credit line (D47). Pictures are grouped by source, each source
+  with its masthead and licence summary, then its images
   (thumbnail, title, author, licence, what was changed, where it is
-  used) and its texts. Photos bundled across crops and pages. One line
+  used). Photos bundled across crops and pages. Datasets come from
+  `datasets.json`. One line
   at the top: use of an agency's or institution's imagery does not imply
   endorsement; trademarks belong to their owners.
 - **Colophon** (footer, `/colophon`): Bathys's own work, by section:
@@ -259,16 +277,19 @@ A check outside the build warns of waivers that have since expired.
   provider's own download. It carries no error-report link or form in V1
   (D9).
 
-What the Library is for, and what Credits lists beyond pictures, is open
-(O64); the lists above are this RFC's proposal.
+D47 names pictures and datasets. Where the credit of a reused or quoted text
+is shown is not settled by it (question 5).
 
-**What is said of a generated drawing** (D12; ADR-008). A
+**What is said of a generated drawing** (D12, D49; ADR-008). A
 caption says "Bathys illustration" and what it was checked against, never
-that it is generated. The Colophon says once, by section, that these
-pictures are generated with an image model, without naming a product. The
-provenance record the site serves carries no image model and no job id, and
-its `tool` field names no product (TA §contracts/curated-files). The model
-and job id are kept with the house graphics runbook.
+that it is generated. The Colophon says once per section that the
+illustrations are generated from written briefs and checked against
+references, without naming a product. It prints no brief. The
+provenance record the site serves carries no image model, no job id, no brief
+and no check note, and its `tool` field names no product. The model, job id,
+brief, check note and checker stay in the repository beside the house graphics
+runbook (D49; TA §contracts/curated-files). The mock-up's served record still
+holds the briefs and check notes of the drawings made before this decision.
 
 ### 7. Image variants
 
@@ -296,7 +317,8 @@ scoring model proposes and a person approves (ADR-007). Every byte written as an
 never trusted as fetched. Variants are recorded in the image entry's
 `modifications` (cropped to a ratio, resized, re-encoded) and bundled
 under the original on the Credits page. CC BY-SA images are cropped and
-resized only, never colour-graded (OQ-53). A size budget per page fails
+resized only, never colour-graded (OQ-53), and the same holds for a picture
+that forbids derivatives (D48). A size budget per page fails
 the build when the images a first screen loads exceed it on a phone.
 
 ### 8. The gallery
@@ -319,11 +341,15 @@ Bathys points readers to the original as much as it can: the operator's
 own page for a ship, the agency's page for NOAA, the dataset's landing
 page, the paper. Every outbound link shown anywhere is an entry in
 `links.json` and is listed on a public **Library** page in the footer,
-next to Credits, grouped by source, newest checked first. A link entry
+next to Credits. The page groups every source by kind, and every link is
+sorted into its source and kind before V1: none ships as unclassified (D47).
+Under a source the newest checked comes first. A link entry
 carries `id`, `entry` (the Atlas id or page it appears on), `url`,
 `label`, `source` (a masthead in `sources.json`), `kind` (operator,
 agency, mission site, data provider, publisher, encyclopedia, community),
-`tier` (intro, core, deep), `language` and `last_checked`.
+`tier` (intro, core, deep), `language` and `last_checked`. The tier and the
+checker's answer are the audit's codes: they stay in the file and its report
+and are not printed on the page (D47).
 
 - **Operator first**: the first link on an entry is its operator's own
   page; where the operator publishes in its own language, that link is
@@ -390,29 +416,25 @@ badge. The no-endorsement line covers every logo shown.
    tile set).
 2. Whether facts on Atlas cards are text entries in `texts.json` or
    fields of the curated entry with a source (overlaps RFC-004's
-   verification status and correction history). Whether a reader sees what
-   was corrected is open (O53).
+   verification status and correction history). A reader sees the date an
+   entry was checked and no list of corrections (D42).
 3. Where the review page for staged images lives (a dev-only route, as
    in Orrery, or a pull-request comment).
-4. Whether a non-commercial licence that also forbids derivatives may be
-   shown uncropped (open: O70). Until it is answered, §3 refuses it for
-   anything Bathys crops.
-5. Whether videos licensed for non-commercial use are shown, as pictures
-   and models are (open: O70).
-6. Whether a served drawing record may keep the written brief and the
-   checker's line, and whether the Colophon prints a brief per drawing or
-   speaks by section (open: O71).
-7. Whether the Colophon names the language model that drafted text.
+4. Whether the Colophon names the language model that drafted text.
+5. Where the credit of a reused or quoted text is shown, since D47 gives
+   Credits pictures and datasets (no register number).
 
 ## Closing evidence
 
 At the gate of Part 1, the static site: the
 manifests and schemas exist; the build fails on a planted image with no
 record, a planted NC image in a reuse kit, a planted unknown licence, a
-planted fact with no source and a planted model name in a served drawing
-record; two builds of one commit give the same output with no network call;
-the removal pass lists a planted NC picture and builds without
-it; `/credits` and `/colophon` render from the manifests; the diff report
+planted fact with no source and a planted model name and brief in a served
+drawing record; two builds of one commit give the same output with no network call;
+the removal pass lists a planted NC picture, NC video and no-derivatives
+picture and builds without
+them; `/library` renders grouped by kind with no unclassified link; `/credits`
+and `/colophon` render from the manifests; the diff report
 shows the additions. The mock-up's version of both pages (below) is the
 visual reference, not the evidence.
 
@@ -437,6 +459,13 @@ visual reference, not the evidence.
 
 ## Changelog
 
+- v0.7 · 2026-12-25 · The Library groups every source by kind, sorted before
+  V1, without the audit's codes, and Credits lists pictures and datasets
+  (D47, closes O64); non-commercial videos and pictures that forbid
+  derivatives shown like any other, with what is recorded to remove them
+  (D48, closes O70); the Colophon speaks once per section and no brief is
+  served (D49, closes O71); finished renders committed, tiles and grids never
+  (D56); no list of corrections (D42).
 - v0.6 · 2026-12-25 · Our pictures committed after a rights check; others
   fetched, checked against a stored checksum and kept beside the repository
   (D24, closes O93).

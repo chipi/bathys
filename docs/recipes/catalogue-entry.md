@@ -65,8 +65,17 @@ of the [owner's decisions](../wip/2026-12-24-owner-decisions.md).
 ```
 
 - `org`, when given, must be a key of `ORGS` in `assets-data.js`; add the organization there with a colour if it is
-  new. An organization's own entry uses its `ORGS` key as both `id` and `org`. Places and species have no operator
+  new, and add its entry as the next bullet says. An organization's own entry uses its `ORGS` key as both `id` and
+  `org`. Places and species have no operator
   and leave `org`, `status` and `years` out.
+- **Every operator has an entry** (D40), a person and a partnership included, so that an operator chip never leads
+  nowhere. When a record names an operator, open `window.ORG_ITEMS` in `orgs-data.js`; if the key has no record there,
+  write one in the same change, sourced like any entry. Seven keys of `ORGS` had none on 2026-12-25 and get one. A
+  partnership is kind `net` (proposed, RFC-004). The kind of a person is not settled (RFC-004, open question 5): ask
+  before writing one.
+- **Say when you checked it** (D42). Add `checked: { on: "YYYY-MM-DD", by: "…" }` beside `v`: the day you read the
+  sources. The build's entry shows that date to the reader and no list of corrections; the history is the
+  repository's. The mock-up does not draw the field.
 - `articles: [["<article id>", "Its title"]]` adds a "Read" block that links to a feature article.
 - The panel shows one row of three tiles. For an asset they are always depth, built and in service (with the
   operator); every other figure goes to the table in the Data tab. There is no owner.
@@ -118,8 +127,9 @@ Add `?state=loading` or `?state=down` to the entry's address to see the block wa
 
 #### An entry that opens over the Globe
 
-A press on a highlight opens a card, and its button opens the entry's own panel over the Globe; there is no separate
-side panel (D17). The panel is the entry's catalogue page shown in a frame, so the entry needs nothing of its own for
+A press on a highlight opens a card, and its one button opens the entry's own panel over the Globe; there is no
+separate side panel (D17). The card also carries a "Show all" link only where its layer is live in V1 (D57): add the
+highlight's id to `LIVE` in `heroes.js` only then. The panel is the entry's catalogue page shown in a frame, so the entry needs nothing of its own for
 it. The highlight needs, in `web/mockup/heroes.js` and its data:
 
 - a catalogue entry to point at (a place, a research asset or an organization);
@@ -139,7 +149,7 @@ credit line and recorded (D16). Each picture in use has a record in
 `web/mockup/img/assets/credits.json` keyed by the entry's id (`file`, `title`, `author_or_credit`, `licence`,
 `source_page_url`, and the score fields that recipe names). With nothing at the bar, a photograph at 3 of the real
 thing stays; at 2 or below, the entry shows our own drawing of the thing or the drawing of its kind (that recipe's
-rule, not yet confirmed by the owner). An organization does not borrow the hero of something it runs.
+rule, confirmed by D28). An organization does not borrow the hero of something it runs.
 
 ### 4. Look at it
 

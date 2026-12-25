@@ -1,6 +1,6 @@
 # RFC-010 — Places of interest on the Globe: pins, tiers, cards and the way down
 
-> **Status** · Draft v0.5
+> **Status** · Draft v0.6
 > **TA anchor** · TA §components/globe-engine · TA §components/tile-set · TA §components/rendered-assets · TA §contracts/route-table · TA §contracts/curated-files · TA §contracts/atlas-id · TA §constraints/performance-gate · TA §constraints/webgl2-with-fallback
 > **Related** · PRD-001, BA-02 §9 and BA-04 §19 (models at places of interest, owner, 2026-12-24), ADR-001 (CesiumJS), ADR-006, ADR-010, ADR-011, IA §url-structure, RFC-004 (content model), RFC-007 (provenance, variants), RFC-008 (tours, after V1), the mock-up's Home, Globe and Atlas pages, prototype 01
 > **Closes into** · ADR-NNN (pending): the place-of-interest record and its tiers; ADR-NNN (pending): 3D models and tracks on the Globe
@@ -29,12 +29,20 @@ for phones. Bathys has a different engine (CesiumJS, ADR-001), real
 terrain and tiles of its own, and ocean subjects that move (animals,
 ships, floats). The question is the record, the tiers and the budgets.
 
+**What V1 holds.** Of wrecks, reefs and vents, V1 shows the curated ones
+only, those that have entries, as highlights and Atlas entries. The bulk
+layers and the walk-around 3D models come after V1, each when its source and
+licence are read (D29). The water column is after V1 too (D30). The six view
+buttons stay, and on a phone the source under each layer switch stays visible
+(D32).
+
 What the mock-up draws on 2026-12-24 (`web/mockup/explore.html`,
 `heroes.js`, `index.html`), as it is redrawn for D17 and D18:
 
 - a Highlights layer with ten stops, each opening a **card**: a picture, the
-  kind, the name, one line, a button, and a quieter "Show all" control for
-  the layer. The WHOI and heatwave cards have no picture;
+  kind, the name, one line and a button. The heatwave and float cards also
+  carry a quieter "Show all" link (D57). The WHOI and heatwave cards have no
+  picture;
 - the button, "Open in the Atlas", opens the entry's **Atlas panel** over the
   Globe, 520 px wide and the whole screen below 600 px. The mock-up does it
   by framing the catalogue page; the heatwave's button opens the event's
@@ -50,8 +58,8 @@ models.
 ## Use cases
 
 - A diver taps the pin on the Strait of Gubal, sees the Thistlegorm's
-  card, zooms in, and the wreck appears as a model on the EMODnet
-  seafloor at 30 m.
+  card and opens its entry. After V1 the diver zooms in and the wreck appears
+  as a model on the EMODnet seafloor at 30 m.
 - A student turns on Life, sees the Cocos–Galápagos corridor drawn as
   tracks of tagged hammerheads, taps a stop, and reads the Science
   chapter on seamounts.
@@ -71,7 +79,7 @@ models.
 1. One record for every place of interest, whatever the layer, linked to
    its Atlas entry and its Science chapters.
 2. Detail that grows with zoom, chosen by size on screen, capped per
-   place.
+   place (the walk-around models and the water column after V1).
 3. Every tier names its source, its resolution and its uncertainty.
 4. A card on a press, the Atlas panel one step further, and an address
    for what is open.
@@ -80,6 +88,8 @@ models.
 ## Constraints
 
 - **CesiumJS** (ADR-001), with the prototype's terrain and imagery tiles.
+- **V1 is curated places** for wrecks, reefs and vents, with no bulk layer of
+  them and no walk-around model (D29).
 - **Performance gate** (TA §constraints/performance-gate): the Globe holds
   its frame rate on the reference phone.
 - **Atlas ids** (TA §contracts/atlas-id): a place on the Globe is keyed by
@@ -117,7 +127,14 @@ whether it stands on land, the line and picture of its card and which
 entries are highlights. Where these are written is proposed in
 TA §contracts/curated-files, "The Globe's authored fields".
 
-### 2. Tiers, by size on screen
+### 2. Tiers and models, by size on screen (after V1)
+
+This section is the design for after V1. D29 puts the walk-around models
+after V1 and D30 the water column, which are what tier 3 draws and part of
+tier 2. In V1 a place is a pin (tier 0), a card and a panel, over ground that
+is the tile set's at every zoom. Whether a footprint or finer imagery of one
+place (tiers 1 and 2 without a model) comes into V1 is not stated by either
+decision; this RFC proposes that it waits with the rest.
 
 | Tier | Shown when the place is | Drawn |
 |---|---|---|
@@ -161,8 +178,10 @@ map exists, the track is drawn as a corridor, said to be approximate.
 
 ### 5. Card, Atlas panel, Science
 
-- **Card**, on any press (D17): the name, one line, one picture and a
-  button. The mock-up adds the kind above the name.
+- **Card**, on any press (D17): the name, one line, one picture and one
+  button. The mock-up adds the kind above the name. A "Show all" link, which
+  turns on the whole layer, shows only on a card whose layer is live in V1
+  (D57), so a wreck or vent card has none (D29).
 - **Atlas panel**, opened by the card's button: the panel of UXS-002, with
   its tabs, over the Globe. The Globe has no panel of its own. An event has
   a page of its own and no panel (D6), so the heatwave's button opens the
@@ -175,18 +194,20 @@ map exists, the track is drawn as a corridor, said to be approximate.
 - **Science.** The panel and the entry lead to the Science chapters the
   place links to, through the Science Lens (in V1, D5), and a chapter lists
   the places that show it. The build checks links both ways.
-- **Source card** at tier 2 and 3: the imagery's source, resolution and
-  product, and the position's uncertainty in metres.
+- **Source card** at tier 2 and 3, after V1 with them: the imagery's source,
+  resolution and product, and the position's uncertainty in metres.
 
 ### 6. Phone budgets
 
 - The quality tier is detected on each visit and never stored
   (TA §constraints/no-browser-storage); a chip (auto, low, high) may
   change it. Low is the default when the phone asks to save data or to
-  reduce motion: it keeps tier 0 and 1 and the cards, and loads tier 2
+  reduce motion: it keeps the pins and cards, and after V1 loads tier 2
   and 3 only on a press.
-- Models are 3D Tiles or glTF within a size cap per model; a model over
-  the cap is offered as "Load the model (~8 MB)".
+- After V1, models are 3D Tiles or glTF within a size cap per model; a model
+  over the cap is offered as "Load the model (~8 MB)".
+- The six view buttons stay, and the source under each layer switch stays
+  visible on a phone (D32).
 - The places within view are loaded from a small index per region, not
   all at start.
 
@@ -195,11 +216,12 @@ map exists, the track is drawn as a corridor, said to be approximate.
 The Globe opens on one layer, **Highlights**, that mixes a few heroes:
 one place for each kind of wonder, spread across the oceans, each in its
 kind's colour, so the first look shows the range of what Bathys holds.
-Each hero is a door: its card's button opens the entry, and the mock-up's
-"Show all" turns on its full layer (all hammerhead records, every reef,
-every wreck). A card's address is
+Each hero is a door: its card's button opens the entry, and where the hero's
+layer is live in V1 a "Show all" link turns that layer on (D57). Wrecks,
+reefs and vents have no bulk layer in V1 (D29). A card's address is
 `/globe?hero={id}`. The set the mock-up draws, with what is in hand on
-2026-12-24:
+2026-12-24. Its last column is the tier the material in hand would reach
+after V1 (§2):
 
 | Hero | Kind | In hand | Tier it reaches now |
 |---|---|---|---|
@@ -259,32 +281,34 @@ removal (RFC-007).
 ## Open questions
 
 1. Whether the owner's own places are highlights or a layer of their own.
-2. Where wreck and reef models come from, and under which licences. The
-   owner wants them from the start (BA-04 §19); PRD-001 leaves models to
-   walk around out of V1. Which tier 2 and 3 parts V1 holds is open (O23).
+2. Where wreck and reef models come from, and under which licences. They
+   come after V1 (D29).
 3. Which tagging datasets may be shown for hammerheads and blue whales.
-4. Whether the card keeps a second control that turns on the whole layer
-   ("Show all" in the mock-up); D17 names one button.
-5. Whether the time scrubber plays tracks on the Globe or only in the
+4. Whether the time scrubber plays tracks on the Globe or only in the
    panel.
-6. Which other places on land belong on the map (home ports, field
+5. Which other places on land belong on the map (home ports, field
    stations, ground stations), and whether a line joins an organization
    to its fleet's positions.
-7. What address an open panel has when its place is not a highlight, and
+6. What address an open panel has when its place is not a highlight, and
    whether a link from an entry can open the Globe at it.
-8. Whether the pins of curated places come from a route, as the data
+7. Whether the pins of curated places come from a route, as the data
    layers do, or from the site's files.
-9. Whether the marine heatwave is a place or only an event (O50).
+8. Whether the marine heatwave is a place or only an event (O50).
+9. Whether tiers 1 and 2 without a model are in V1 (§2; no register
+   number).
 
 ## Closing evidence
 
 At the gate of part 3, the Globe: the card and the Atlas panel over the
-Globe are drawn in the mock-up, desktop and phone, and built as drawn;
-three places across two layers reach
-tier 2, one reaches tier 3; the phone holds the performance gate with ten
-places above tier 0; a highlight's shared address opens the Globe with
-its card; the build fails on a place with no provenance for its tiles or
-a Science link that does not exist.
+Globe are drawn in the mock-up, desktop and phone, and built as drawn; the
+phone holds the performance gate with the curated places shown; a highlight's
+shared address opens the Globe with its card; no card offers "Show all" for a
+layer that is not live; on a phone each layer switch shows its source; the
+build fails on a place with no provenance for its tiles or a Science link
+that does not exist.
+
+After V1, for §2: three places across two layers reach tier 2, one reaches
+tier 3, and the phone holds the gate with ten places above tier 0.
 
 ## How this closes
 
@@ -302,6 +326,11 @@ a Science link that does not exist.
 
 ## Changelog
 
+- v0.6 · 2026-12-25 · V1 is curated wrecks, reefs and vents; bulk layers and
+  walk-around models after V1, and the tiers and models section with them
+  (D29, D30, closes O23); one card button, "Show all" only where the layer is
+  live (D57); six view buttons and the source under each switch on a phone
+  (D32).
 - v0.5 · 2026-12-24 · A press opens a small card whose button opens the Atlas panel over the Globe; the side panel and the two-fact card are replaced (D17). No tour (D18); the heatwave highlight absent until real (D19) and its standing as a place marked open (O50); closing slice named: part 3, the Globe (D20).
 - v0.4 · 2026-12-24 · Brought to the owner's decisions and the revised references: Home at `/` and the Globe at `/globe`; every entry its own page, the full place page folded away; data layers from routes, daily maps as picture tiles, protected areas drawn into tiles, record layers capped; the record's fields cited from TA; the card as drawn and the side panel as a proposal still to be drawn.
 - v0.3 · 2026-12-24 · §7, the first places: heroes on a mixed Highlights layer as the entry point, at the owner's suggestion.

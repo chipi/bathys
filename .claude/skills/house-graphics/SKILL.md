@@ -14,8 +14,8 @@ In short:
 2. Quote the batch's cost and tell the owner before generating. Generation spends the owner's credits.
 3. Check each result against a named photograph or field-guide plate, feature by feature. A miss is regenerated,
    not retouched. An unchecked image is a placeholder and is marked as one.
-4. Record it twice under one graphic id: prompt, date, check and reference in `web/mockup/data/graphics.json`, which
-   the site serves and which names no model, product or job; `model` and `job_id` in
-   `docs/recipes/house-graphics-records.json`.
+4. Record it twice under one graphic id: date and reference in `web/mockup/data/graphics.json`, which the site
+   serves and which holds no brief, check note, model, product or job; `prompt`, `check`, `checked_by`, `model` and `job_id` in
+   `docs/recipes/house-graphics-records.json`. No brief is printed on the site.
 
 A refusal such as a daily limit is reported with its exact text; it is not retried in a loop.

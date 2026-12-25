@@ -1,6 +1,6 @@
 # RFC-004 — The content model: kinds, relations, file schemas, the import, and how a kind is added
 
-> **Status** · Draft v0.2  
+> **Status** · Draft v0.3  
 > **TA anchor** · TA §components/ocean-extension · TA §components/web-app · TA §contracts/curated-files · TA §contracts/curated-import · TA §contracts/data-dictionary · TA §contracts/atlas-id · TA §constraints/every-fact-has-a-source  
 > **Related** · [ADR-003](../adr/ADR-003-prerendered-pages-own-origin-no-accounts.md), [ADR-004](../adr/ADR-004-curated-content-as-files.md), [ADR-005](../adr/ADR-005-extension-owned-tables.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-011](../adr/ADR-011-v1-scope.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-010](RFC-010-map-places-of-interest.md), RFC-014 (sources), RFC-017 (the spike), [the catalogue runbook](../recipes/catalogue-entry.md)  
 > **Closes into** · ADR (pending): kinds, relations and file schemas; ADR (pending): the import of keys  
@@ -82,6 +82,27 @@ across kinds: the mock-up uses `whoi` for an organization and a place, and
 `argo` for a mission and a place. A record is therefore always named by
 `(kind, id)`.
 
+**Every operator is an organization entry** (D40: "Every operator gets an
+entry"). That covers all seven operators that have a key and no entry in the
+mock-up, a person and two partnerships among them. The kind `organization`
+therefore means who operates something, not only a legal body. Its page keeps
+the name Organizations. A person who operates has an organization entry and no
+`person` entry, which stays reserved (D6). So an operator chip never leads
+nowhere: it is drawn from a relation to a file, and the check of §3 fails on a
+relation to none.
+
+For the schema, an operator's entry is an ordinary organization file, with the
+same required fields and a source for every fact (D11); `position` stays
+optional. The sub-kinds of TA §contracts/curated-files are those of bodies.
+This RFC proposes that a partnership is a `net` and that the list gains one
+value for a person, `individual`. Neither is decided (question 5).
+
+Stories and feature articles are not Atlas kinds. V1's goal is all eighteen
+stories (D38). Six stories and six feature articles are written first, in two
+forms, and reviewed side by side before the other twelve stories (D38, D39).
+The model keeps them as the two file shapes of TA §contracts/curated-files.
+Whether they stay two is decided at the reassessment (open: O42).
+
 OQ-14, how species, research assets and missions map onto platform kinds,
 gets this answer for V1: they are not mapped. Their keys live in extension
 tables (ADR-005). The mapping is made when the platform builds its design for
@@ -114,7 +135,9 @@ The shared part of an entry:
 - **Facts.** Objects with a stable `key`, a display `label`, a `value` and
   the ids of the sources that support it. The label is free to change; only
   the key is referenced.
-- **Verification.** When the entry was checked and by whom. This replaces
+- **Verification.** The field `checked`, `{on, by}` (TA
+  §contracts/curated-files): the day the entry was last checked and by whom.
+  A reader sees the date (D42). It replaces
   the mock-up's `v` flag, which a script can set without any check:
   `species-data.js` sets `v: true` on every species it builds, and
   `atlas-places-data.js` derives it from the absence of a `sample` mark.
@@ -143,7 +166,7 @@ The mock-up's faults, and what rules each out:
 
 | Fault in the mock-up | What rules it out |
 |---|---|
-| Two lists of organizations: `ORGS` in `assets-data.js` has 26 keys, `ORG_ITEMS` in `orgs-data.js` has 19 entries. Seven keys have no entry | One organization file holds its colour, short name and facts. An operator is a relation to that file; a relation to a missing file fails |
+| Two lists of organizations: `ORGS` in `assets-data.js` has 26 keys, `ORG_ITEMS` in `orgs-data.js` has 19 entries. Seven keys have no entry | One organization file holds its colour, short name and facts, and each of the seven gets one (D40). An operator is a relation to that file; a relation to a missing file fails |
 | Two record sets for places: `places-data.js` and the list `atlas-places-data.js` builds from it, plus five places named there with no record | One file per place. The catalogue is read from the files. A place with no file does not exist |
 | A species card reads a place's figure by its label and drops the row without an error when the label is renamed | Facts have keys. A species owns its figures or references `(place, key)`, and a missing key fails |
 | An operator given as a key into a second list | As the first row |
@@ -216,30 +239,26 @@ new relation through the vocabulary.
 
 ### 6. The id authority
 
-Two statements stand and do not yet agree. Rule 6 of TA
-§contracts/curated-import makes the file's slug the key and the address. TA
-§contracts/atlas-id gives a platform object the platform's stable id. They
-agree while the platform has no kind for a curated record, which is the case
-in V1. This RFC states the options and leaves the choice open.
-
-| Option | What it means when the platform gains a kind | Cost |
-|---|---|---|
-| A. The slug stays the key and address | The file gains an optional platform id, held as a mapping | The atlas-id rule narrows to objects Bathys does not author |
-| B. The platform id replaces the slug | Keys, relations and addresses change; old addresses redirect | A link migration, and ids the writer does not choose |
-| C. The platform takes the slug as the record's natural key | One id in both places | Depends on the platform's design, which is not built; not verified |
-
-ADR-005 states that the later move changes no identifier. Options A and C
-keep that; B does not.
+**Our address stays forever** (D41). The file's slug is the key and the
+address (TA §contracts/curated-import, rule 6), and stays so when the platform
+gains a kind for a curated record. The platform's id is then a second key
+stored beside the entry: an optional field of the file, `platform_id` (the name
+is proposed here). No relation and no address changes, which is what ADR-005
+states of the later move. A column in `ocean_curated_record` is added when a
+query reads the id, and not before. TA §contracts/atlas-id, which gives a
+platform object the platform's id, then holds for objects Bathys does not
+author.
 
 ### 7. Verification status and correction history (OQ-50)
 
 - **Events** keep them in extension tables: `ocean_event_status` and
   `ocean_correction`, which TA §contracts/data-dictionary holds. No platform
   change is needed.
-- **Curated entries** keep them in the file. The verification block is part
-  of the entry, and the commit history records every change. A correction a
-  reader should see is a dated item in the entry, with its reason. It is
-  prose, so it stays out of the rows.
+- **Curated entries** keep the `checked` field in the file. The page shows
+  when the entry was last checked and no list of corrections; the history is
+  the public repository's (D42). TA §contracts/curated-files keeps an optional
+  `corrections` list in the file; no page shows it, and nothing of it reaches
+  the rows.
 
 An entry that loses a source fails the build, and the writer finds it another
 source: nothing added to the mock-up is dropped (D11).
@@ -247,7 +266,9 @@ source: nothing added to the mock-up is dropped (D11).
 ### 8. Modularity
 
 **A new entry.** Write one file in the kind's folder, with its sources and
-relations; add its pictures and their credit records; run the build's check;
+relations; where it names an operator that has no file, write that
+organization's file too (D40); add its pictures and their credit records; run
+the build's check;
 commit. The next deployment builds the page, adds it to the catalogue and
 the search index and imports its keys. No code changes.
 
@@ -277,6 +298,14 @@ names this cost); a new query and its route (RFC-002); a key that
   neither the platform nor the extension).
 - **No schema, a hand-written check.** Set aside because each kind then
   needs code, which defeats adding a kind as data.
+
+**The id when the platform gains a kind**
+
+- **The platform id replaces the slug.** Set aside by D41: keys, relations and
+  addresses would change, and the writer would not choose the ids.
+- **The platform takes the slug as the record's natural key.** One id in both
+  places. Not relied on: the platform's design is not built (not verified), and
+  D41 holds without it.
 
 **The layout**
 
@@ -321,19 +350,16 @@ names this cost); a new query and its route (RFC-002); a key that
 
 ## Open questions
 
-1. Which id wins when the platform gains a kind (§6). Open: O52.
-2. Whether a heatwave, a float and an institute are places. Open: O50.
-3. Whether a reader sees a correction history on a curated entry, or only
-   the date it was checked. Open: O53.
-4. Whether every operator is an organization entry, and what an operator is
-   when it is a partnership (`intl`, `argo` in the mock-up). Open: O51.
-5. Where a place's position, footprint or track comes from: the mock-up's
+1. Whether a heatwave, a float and an institute are places. Open: O50.
+2. Where a place's position, footprint or track comes from: the mock-up's
    place records hold no coordinates, only a pin key for the mock globe.
    RFC-010 owns the Globe's record; this model has to hold it.
-6. Whether an organization ashore is a place entry as well, or the
+3. Whether an organization ashore is a place entry as well, or the
    organization's own file with a position (RFC-010 §3 puts organizations on
    the Globe).
-7. Whether geometry needs a spatial database extension (RFC-010).
+4. Whether geometry needs a spatial database extension (RFC-010).
+5. Which sub-kind a partnership and a person carry as organizations (§1; no
+   register number).
 
 ## Closing evidence
 
@@ -351,6 +377,8 @@ At the spike (RFC-017), with missions and assets carried end to end:
 - the import run twice with the same rows; a deleted file gone from the rows;
   an altered row detected by the verification;
 - the commit of the build and of the rows reported as the same by route 17;
+- every operator named by an asset or a mission resolved to an organization
+  file, or the ones still missing listed (D40);
 - one read route joining a mission to stored data, and its page calling it;
 - one relation added to the vocabulary with no change to code.
 
@@ -365,7 +393,7 @@ source for every fact.
   the cross-file check (OQ-14, OQ-43).
 - ADR: the import command and its verification.
 - ADR, with OQ-49: verification status and correction history (OQ-50).
-- The id authority closes into an ADR of its own if it is still open then.
+- The ADR of the import records the id authority (D41).
 
 ## Links
 
@@ -376,5 +404,10 @@ source for every fact.
 
 ## Changelog
 
+- v0.3 · 2026-12-25 · Every operator is an organization entry, with what that
+  does to the kind and its schema (D40); our address stays forever and the
+  platform's id is a second key (D41); the file carries `checked`, the page
+  shows its date and no list of corrections (D42); the first six stories and
+  six feature articles (D38, D39); questions on O51, O52 and O53 closed.
 - v0.2 · 2026-12-24 · A missing source fails the build and nothing is dropped (D11); person and event cited (D6); a mission's places are the relation `visited`; events as places marked open (O50); open questions cite O50 to O53; what the spike must test; closing slices named (D20).
 - v0.1 · 2026-12-24 · First draft, in the definition pass.

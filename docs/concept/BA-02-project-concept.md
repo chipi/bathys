@@ -2,7 +2,10 @@
 
 ## BA-02 · Project Concept
 
-> v0.6 · Draft · December 2026
+> v0.7 · Draft · December 2026
+> What changed in v0.7 (2026-12-25): the owner's answers D26 to D57
+> are written in. See the Changelog.
+>
 > What changed in v0.6 (2026-12-25): the owner's answers D1 to D22
 > are written in. See the Changelog.
 >
@@ -88,7 +91,8 @@ After V1: guided tours (D18), the decompression simulator and dive
 planning (D4), the error report (D9) and the other thirteen languages
 (D1). A thing with no source, or with unread terms, is absent until it has
 one (D19). Bathys grows after V1. Where this document and the mock-up
-differ on what a screen shows, the mock-up is the reference.
+differ on what a screen shows, the mock-up is the reference, except where
+a later answer is not yet drawn in it, which this document says.
 
 **What Bathys covers.** Three kinds of content, all from the same
 platform:
@@ -115,7 +119,8 @@ gives the data meaning.
 
 ## 2. How Bathys Is Organised
 
-Seven surfaces, replacing the six fixed tabs of v0.2. Each is built on
+Seven surfaces, replacing the six fixed tabs of v0.2; V1 has six of them,
+the Lab coming after it (D44). Each is built on
 Bathys's objects: places, species, research assets, missions,
 organizations, people, events and stories. Pages are prerendered from
 files authored in the web repository; what changes daily is read from
@@ -128,8 +133,8 @@ the `ocean` extension's routes, on the site's own origin (owner,
 | **Pulse** | `/pulse` | The ocean today and this year: anomalies, heatwaves, bleaching alerts, storms, each with its evidence, plus a "this month in the ocean" strip. |
 | **Stories** | `/stories` | Narratives built on data and curated content: expedition arcs, timelines, essays, data stories. |
 | **Atlas** | `/atlas/{kind}/{id}` | One address per object: places, species, research assets (ships, submersibles, robots, floats, habitats), missions (expeditions, cruises, programmes), organizations, people, events. A card and panel, and a feature article where there is a story to tell. |
-| **Science** | `/science` | The chapters and glossary of the mock-up. The six pillars come after V1. |
-| **Lab** | `/lab` | Interactive instruments. In V1, light and pressure at depth; the decompression simulator comes after. |
+| **Science** | `/science` | The chapters and glossary of the mock-up, an opener for each of six words, and two instruments, light and pressure at depth. The six pillars come after V1. |
+| **Lab** (after V1) | `/lab` | Interactive instruments, returning with the decompression simulator. No item in V1's bar (D44). |
 | **Sources and credits** | `/data` | Where this comes from: each source, its licence, its credit line and a link to the provider's own download. Credits and Library. No data downloads and no public data API (owner, 2026-12-23). |
 
 The mock-up also has a Home page, with the ocean today first and search
@@ -167,17 +172,19 @@ live only on `/science`: it permeates everything.
 
 The way into the ocean in 3D, at `/globe` (D2). Full-viewport 3D globe, slowly
 auto-rotating. Bathymetric depth gradient immediately visible,
-continental shelves in warm turquoise, mid-ocean in deep blue, the
-great trenches as dark scars.
+continental shelves lighter, mid-ocean in deep blue, the great trenches
+as dark scars. No strong turquoise; pale mint text and dark teal-leaning
+grounds are allowed (D46).
 
 No chrome on initial load. The planet fills the screen.
 
 **Going under.** Zoom in and the camera passes below the sea surface
 into the seafloor and water explorer: fly along the Mid-Atlantic
 Ridge, down the Mariana Trench, through the Strait of Gibraltar.
-Terrain comes from GEBCO; temperature and currents at any depth from
+Terrain comes from GEBCO. Temperature and currents at any depth from
 Copernicus Marine, shown as a depth slice, a vertical cross-section,
-or a 3D volume (which places, depths and days V1 shows is open: O24). Prototype 01 ran all three: the volume is ray-marched
+or a 3D volume, are the water column, which comes after V1 (D30).
+Prototype 01 ran all three: the volume is ray-marched
 but only partly works (at flat viewing angles it reads as an opaque
 sheet, and its look is untuned), so it stays an experiment. The
 explorer is part of V1 (owner, 2026-12-24, amending D2, which made it
@@ -187,7 +194,8 @@ relief exaggeration in use stay on screen (BA-04 §19A, BA-05 §5.3).
 **The time scrubber.** A scrubber along the bottom edge runs from 1981
 to today. Move it and every time-aware layer follows: the sea surface
 temperature wash, anomalies, heatwave and bleaching extents, sea ice,
-events (which days V1 holds is open: O25). Play it to watch a year pass in seconds. Stories use the same
+events. The whole record since 1981 is loaded before release, and a day
+is added each day (D31). Play it to watch a year pass in seconds. Stories use the same
 scrubber (section 5), so a story and the Globe always agree on what
 time it is. Layers without data for the chosen date say so instead of
 showing the nearest date.
@@ -196,18 +204,20 @@ showing the nearest date.
 from a route of the `ocean` extension, the daily maps as picture tiles
 (D8, D14); protected-area outlines are drawn into tiles and their shapes
 never reach the browser (D15). A layer with no source, or with unread
-terms, is absent until it has one (D19).
+terms, is absent until it has one (D19). Each block of data shows whether
+it is current, late or unavailable (D35). Six buttons turn the planet, and
+on a phone the source under each layer switch stays visible (D32).
 
-- **Ocean Currents** — particle trails driven by Copernicus Marine data (prototype 01: a CPU ring buffer; whether a GPU path is needed is open, BA-04 §3.3). Gulf Stream, Humboldt, Antarctic Circumpolar, Indonesian Throughflow all legible on hover.
+- **Ocean Currents** — surface currents, global and daily, once their terms are read (D30); particle trails driven by Copernicus Marine data (prototype 01: a CPU ring buffer; whether a GPU path is needed is open, BA-04 §3.3). Gulf Stream, Humboldt, Antarctic Circumpolar, Indonesian Throughflow all legible on hover.
 - **Sea Temperature** — sea surface temperature colour wash, from the platform's daily series.
 - **Temperature Anomaly** — the difference from a named climatology, daily since 1981. The layer always shows which climatology it uses.
-- **Marine Heatwaves** — regions in a marine heatwave, from the platform's OISST series (1971–2000 baseline; open: O30).
+- **Marine Heatwaves** — regions in a marine heatwave, from the platform's OISST series, detected against 1982–2011 and against 1991–2020 (D37); which of the two the Globe layer draws is not decided.
 - **Bleaching Alerts** — NOAA Coral Reef Watch alert levels over reefs, with CRW's own baseline and wording. A separate layer from heatwaves because the two baselines differ.
-- **Chlorophyll** — NASA satellite phytoplankton density at the surface. The North Atlantic spring bloom. The unexpectedly blue tropics. In the explorer, chlorophyll at depth comes from Copernicus Marine and is labelled as a model (owner, 2026-12-23).
+- **Chlorophyll** — NASA satellite phytoplankton density at the surface, global and daily, once its terms are read (D30). The North Atlantic spring bloom. The unexpectedly blue tropics. Chlorophyll at depth, from Copernicus Marine and labelled as a model (owner, 2026-12-23), is part of the water column and comes after V1.
 - **Sea Ice** — Arctic and Antarctic ice extent from the NSIDC Sea Ice Index, with the time scrubber (owner, 2026-12-23).
 - **Sea Level** — the sea-level anomaly from Copernicus Marine, with the time scrubber (owner, 2026-12-23).
 - **Depth Zones** — five ocean depth zones as coloured bands.
-- **Marine Protected Areas** — complete WDPA dataset, ~15,000 polygons (WDPA count, shown with its as-of date), colour-coded by IUCN category. 30x30 progress counter.
+- **Marine Protected Areas** — complete WDPA dataset, ~15,000 polygons (WDPA count, shown with its as-of date), colour-coded by IUCN category. 30x30 progress counter. Absent until the provider's current terms are read in full and the reading written down (D51).
 - **Biodiversity Hotspots** — Raja Ampat / Coral Triangle, Eastern Tropical Pacific corridor, Red Sea, Coral Sea, Azores.
 - **Argo Floats** — positions of ~4,000 autonomous floats, from the platform's ingestion.
 - **Events** — storms (from NOAA IBTrACS, terms to read) and other data-detected Pulse items, with their verification badge (section 4).
@@ -220,13 +230,16 @@ The single list of layers is BA-04 §3.1; a layer ships when its source is read 
 **Places of interest** (owner, 2026-12-24). The layers carry places
 worth stopping at, such as a wreck, a reef or a vent field: zooming in
 brings more detail, down to a model. Which records and tiers carry this is
-open (RFC-010), and whether V1 holds wreck and vent records and models is
-open (O23).
+open (RFC-010). V1 shows the wrecks, reefs and vents that have entries, as
+highlights and Atlas entries; the bulk record layers and walk-around 3D
+models come after V1, each when its source and licence are read (D29).
 
 A press on a marker or polygon opens a small card on the Globe: name, one
 line, one picture. Its button opens the same panel the Atlas uses, over
 the Globe (D17); there is no separate side panel. An event has a page of
-its own and no panel (D6), so the button opens the page.
+its own and no panel (D6), so the button opens the page. That is the card's
+one button; a "Show all" link shows only where the card's layer is live in
+V1 (D57).
 
 ---
 
@@ -237,11 +250,16 @@ ocean right now, and is it unusual?"
 
 **Today's anomalies.** A map and ranked list of the regions furthest
 from their climatology today, each with a small chart of the last year
-against the baseline.
+against the baseline. The anomaly maps keep the provider's 1971–2000.
 
 **Heatwaves and bleaching alerts.** Regions in an active marine
 heatwave, with start date, duration and category, and coral regions
-under a bleaching alert.
+under a bleaching alert. Heatwaves are detected against two baselines,
+1982–2011 and 1991–2020; a switch on Pulse and the event page chooses, and
+every figure names its baseline (D37;
+`docs/research/2026-12-25-heatwave-baselines.md`). Every block of data shows
+its state: current, late or unavailable (D35). The provider's error estimate
+shows in the evidence panel only, and is stored from the first day (D36).
 
 **Storms.** Active and recent storm tracks, from a structured track
 feed: NOAA IBTrACS (owner, 2026-12-23; its terms are read before use).
@@ -255,9 +273,9 @@ candidates are recorded in
 return, it is only from an ocean-specific structured source.
 
 **This month in the ocean.** A strip of recent changes from six
-structured ocean sources (the sources and their terms are in BA-03).
-The mock-up draws a chart here; which of the two V1 shows is open (O32).
-An item whose source has no read terms is absent (D19):
+structured ocean sources (the sources and their terms are in BA-03). V1
+shows the strip (D34); the mock-up draws a chart here instead. Each source
+ships when its terms are read (D19):
 
 - **Expeditions now at sea** and their latest dives, from NOAA Ocean
   Exploration, Schmidt Ocean Institute and Ocean Exploration Trust.
@@ -292,8 +310,9 @@ is not a monitoring service. Each item shows when it was last updated
 and by which source, so a reader can judge how fresh it is.
 
 Each event is an Atlas object with its own page and timeline, and no
-catalogue (D6); Pulse is a feed of them. Whether an event's page is a
-shell filled in the browser is open (O31). Pulse's storm tracks come from NOAA IBTrACS (BA-03 §4.1); the first
+catalogue (D6); Pulse is a feed of them. All events share one prebuilt
+page filled in the browser, with a share picture per event (D33; the
+platform's seam for the picture is not verified). Pulse's storm tracks come from NOAA IBTrACS (BA-03 §4.1); the first
 temperature anomaly product is OISST (BA-03 §0.3).
 
 ---
@@ -304,6 +323,10 @@ Narratives written by people, or drafted with a language model and
 reviewed by the owner (ADR-002), built on the platform's data and on
 curated content. Every story cites its evidence and works in the depth-gradient register of
 its subject.
+
+V1's goal is all eighteen stories. Six stories and six feature articles are
+written first, in their two forms, and reviewed side by side before the
+other twelve (D38, D39). Whether the rest keep two forms is open (O42).
 
 ### How stories work
 
@@ -379,8 +402,8 @@ story labels which is which.
 
 ### Story collections
 
-The curated v0.2 content lives here as collections. How many stories V1
-ships, and which, is open (O40). Each collection is
+The curated v0.2 content lives here as collections. V1's goal is eighteen
+stories (D38). Each collection is
 a set of stories whose objects (research assets, places, people) are
 Atlas pages the stories link to.
 
@@ -817,7 +840,7 @@ was described (WoRMS) and its Red List status history (IUCN).
 Top 100 sites are Atlas places of kind dive site. Filter by type. Each
 page carries the site's depth and decompression information and its
 history. A **Plan This Dive** button that loads the site's depth profile
-into the Lab simulator comes with the simulator, after V1 (D4).
+into the Lab simulator comes with the simulator, after V1 (D4, D44).
 
 Featured: Eastern Tropical Pacific corridor (Galápagos, Cocos,
 Malpelo, Revillagigedo) · Sha'ab Rumi/Conshelf II (links to the
@@ -834,8 +857,9 @@ It is a catalogue search, opened from a command palette as in Orrery;
 there is no text corpus behind it. V1 search is a static index built with
 the site (D7). Platform search over places and events that come from data
 follows after V1, when the platform can index an extension's content; their
-measured values are reached through them, not indexed (RFC-012). Whether a
-word inside an article finds it is open (O54).
+measured values are reached through them, not indexed (RFC-012). Search is
+full text: every word of every article and entry on the site is searchable
+(D27). The words a visitor types are never sent anywhere (D50).
 
 ---
 
@@ -843,8 +867,12 @@ word inside an article finds it is open (O54).
 
 The knowledge engine of Bathys. The Science Lens leads from every other
 surface into Science content. V1 holds the chapters and glossary as the
-mock-up has them (D5). The hero illustration and the six pillars below come
-after V1. The pillars carry live charts from the platform: the climate
+mock-up has them (D5). Each of seven words, Light, Pressure, Temperature, Currents, Chemistry, Life and Sound,
+has an opener like "Light, 101" before V1,
+six of them still to be researched, written and reviewed (D45, D58). The openers on light and pressure
+hold the two instruments (section 8, D44). Every page of the site has at
+least one Lens note before V1 (D43). The hero illustration and the six pillars
+below come after V1. The pillars carry live charts from the platform: the climate
 pillar charts the real temperature series, coral bleaching events and sea
 level, not only diagrams.
 
@@ -873,13 +901,16 @@ other claim, and links to the Atlas objects it concerns.
 
 ## 8. Lab
 
+After V1. The Lab has no item in V1's bar; its two instruments, light and
+pressure at depth, sit inside Science's parts on light and pressure, and the
+Lab returns as a surface with the simulator (D44).
+
 The most technically unique surface in Bathys. The decompression
 simulator does not exist anywhere as a free, beautiful, educational
 tool. Explicitly not a dive planning tool. The simulator waits for the
 validation of its engine, and the Lab's other tools ship first (owner,
-2026-12-23, OQ-13); the mock-up shows light and pressure at depth and a
-dive profile, with the simulator marked as planned. V1 is what the mock-up
-shows; the simulator and dive planning come after it (D4), and the two
+2026-12-23, OQ-13); the mock-up shows light and pressure at depth inside
+Science. The simulator and dive planning come after V1 (D4), and the two
 sections below describe the Lab as it grows.
 
 The Lab is the v0.2 Dive Lab, minus the dive sites, which are now in
@@ -921,14 +952,18 @@ no public data API. The page lists:
 - **MCP server** — comes later. It answers questions about stories,
   places and results with citations and links. It does not hand out
   provider data in bulk, and it is not part of any early release.
-- **Credits** — data-driven page. Every institution, dataset,
-  photograph, algorithm, and paper traceable. See BA-06 for the full
+- **Credits** — data-driven page: pictures and datasets with licence and
+  credit (D47). Non-commercial videos and pictures whose licence forbids
+  derivatives are shown like any other (D48). See BA-06 for the full
   provenance system.
 - **Colophon** — Bathys's own work: renders, maps, diagrams,
-  illustrations, writing, fonts and code. It says that illustrations
-  are generated with an image model; a picture's caption says "Bathys
+  illustrations, writing, fonts and code. It says once per section that the
+  illustrations are generated from written briefs and checked against
+  references, and prints no brief (D49); a picture's caption says "Bathys
   illustration" and what it was checked against (owner, 2026-12-24).
-- **Library** — curated reading room. Organised by Bathys surface.
+- **Library** — every source, grouped by kind, sorted before V1 and without
+  the link audit's codes (D47). Credits lists pictures and datasets with
+  licence and credit.
 
 ### Cross-cutting
 
@@ -942,8 +977,8 @@ the Colophon (ADR-002).
 
 **Science Lens** — in V1 (D5). It marks terms on the page and shows one
 note at a time beside it, with a link into `/science` for the full
-explanation (section 2). What it shows where no chapter exists is open
-(O60).
+explanation (section 2). Every page has at least one note before V1, and the
+"nothing here yet" message stays as a safety net (D43).
 
 **Depth register transitions** — Section-level CSS attribute, 1200ms
 transition. The effect is a descent, not a page change.
@@ -957,8 +992,9 @@ transition. The effect is a descent, not a page change.
 from any surface. After V1 (D18).
 
 **Corrections** — a correction or retraction updates the record and
-stays visible, instead of being replaced silently (what a reader sees of a
-corrected entry is open: O53). V1 has no way for a reader to report an
+stays visible, instead of being replaced silently. An Atlas entry shows when
+it was last checked and no list of corrections; the history is in the public
+repository (D42). V1 has no way for a reader to report an
 error (D9).
 
 ### 3D scenes
@@ -971,7 +1007,7 @@ something and links to the objects it shows.
 
 | Scene | Where | What it shows |
 |-------|-------|---------------|
-| **Seafloor and water explorer** | Globe | The main 3D (owner, 2026-12-22): zoom from the globe below the sea surface and fly over ridges, valleys, trenches and shelves (GEBCO), with temperature and currents at any depth (Copernicus Marine) as a depth slice, a vertical curtain, or a 3D volume (prototype 01: ray-marched, partial, look untuned). Measured and estimated seafloor look different; the vertical exaggeration in use is shown. BA-04 §19A. |
+| **Seafloor and water explorer** | Globe | The main 3D (owner, 2026-12-22): zoom from the globe below the sea surface and fly over ridges, valleys, trenches and shelves (GEBCO); temperature and currents at any depth (Copernicus Marine) as a depth slice, a vertical curtain, or a 3D volume (prototype 01: ray-marched, partial, look untuned) come after V1 (D30). Measured and estimated seafloor look different; the vertical exaggeration in use is shown. BA-04 §19A. |
 | **The globe** | Globe | Bathymetry as relief, data textures draped on the sphere (temperature, anomaly, chlorophyll, sea ice, sea level), current particles. |
 | **The descent** | Stories, Science, Atlas (depth zones) | A continuous dive from the surface to the hadal zone. Light fades by depth, pressure and temperature read out, animals appear at their real depths, the depth register shifts as you sink. The Science cross-section becomes a place you move through. |
 | **Vessel and habitat viewers** (later) | Atlas pages, story collections | Explorable models of Calypso, the SP-350, Trieste, Alvin, Shinkai 6500, Limiting Factor, Conshelf II, Sealab II, Aquarius, Vanguard: rotate, cut away, pick a part to read about it (the orrery's ISS explorer is the model). Mother ship and deployed vehicle shown together. |
@@ -991,14 +1027,14 @@ Until V1 ships, 3D models are free and openly licensed ones and the
 owner's own photogrammetry; a commissioned model gets a per-model
 quote when a story needs one (owner, 2026-12-23).
 
-**Models at places of interest, from the start** (owner, 2026-12-24).
-Wrecks and reefs appear as 3D models on the Globe itself from the start,
-not later, as the deepest tiers of a
+**Models at places of interest** (owner, 2026-12-24; moved after V1 by
+D29). Wrecks and reefs appear as 3D models on the Globe itself, as the
+deepest tiers of a
 place of interest: tap the Thistlegorm's pin, zoom in, and the wreck
 sits on the seafloor at its depth (RFC-010). This is the owner's current
 wish and replaces the earlier remark of 2026-12-22 that 3D is not for
-wrecks or animals; exploring the terrain stays the main 3D. Whether V1
-holds wreck and reef models is open (O23).
+wrecks or animals; exploring the terrain stays the main 3D. The models
+come after V1, each when its source and licence are read (D29).
 
 Every model and texture carries a provenance record (BA-06) and a
 size budget (BA-04 §19). Every scene has a 2D, text and keyboard
@@ -1024,7 +1060,8 @@ VPM-B comparison → nitrox 32 bottom time extension → oxygen toxicity
 curve explained visually. Then Cocos Island, where the page's
 temperature panel shows what the water has been doing this month. (The
 steps from Plan This Dive through the toxicity curve come after V1, D4,
-and wait for the engine's validation, OQ-13.)
+and wait for the engine's validation, OQ-13; the Lab itself returns with
+them, D44.)
 
 **The student or researcher** — Science, climate pillar → the live
 sea-surface-temperature chart, named dataset and climatology in the
@@ -1064,9 +1101,10 @@ assistants comes later and explains with citations (BA-04 section 16).
 
 ## Changelog
 
+- v0.7 · 2026-12-25 · The owner's answers written in: full-text search (D27); curated wrecks, reefs and vents, surface currents and chlorophyll, the whole record and the Globe's six views (D29 to D32); event pages (D33), the six-source strip (D34), data states and the error estimate (D35, D36), two heatwave baselines (D37); the stories (D38, D39); corrected entries (D42); a Lens note on every page (D43); the Lab after V1 with its instruments in Science (D44); six openers (D45); no strong turquoise (D46); Library, Credits, licences and the Colophon (D47 to D49); search words never sent (D50); protected areas' terms (D51); the card's second link (D57).
 - v0.6 · 2026-12-25 · The owner's answers written in: the three parts and English first (D20, D1); the Lab (D4); the Science Lens as drawn (D5); no people or event catalogue (D6); static search (D7); layers from routes, daily maps as picture tiles, protected areas as tiles (D8, D14, D15); no error report (D9); one source (D11); the highlight card and the Atlas panel (D17); no guided tours (D18); absent until sourced (D19); a page per entry and `/story` (D3); Home and `/globe` (D2).
 - v0.5 · 2026-12-24 · Owner decisions of 2026-12-23 and 2026-12-24 and the mock-up written in: V1 is everything in the mock-up built in one pass (amends D2); no accounts; the seven Atlas kinds, with research assets, missions and organizations in place of vessels, habitats, fleets, expeditions and institutions; one card-and-panel pattern with feature articles as the exception; an entry is shown only when every fact has a source; species as curated cards only; platform search from the start; places of interest on the Globe; guided tours and drafted text; the Colophon.
 
 ---
 
-*Bathys — BA-02 Project Concept · v0.6 · December 2026*
+*Bathys — BA-02 Project Concept · v0.7 · December 2026*

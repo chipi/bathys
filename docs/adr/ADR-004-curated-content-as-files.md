@@ -61,7 +61,15 @@ The mock-up holds its records as script files under `web/mockup/`. Its
 article texts and catalogue records become the first schema-checked content
 files of the build.
 
+Our own drawings, finished renders and the owner's photographs are committed
+beside these files once their rights are checked; other people's pictures are
+fetched by a command and checked against a stored checksum, and tile sets and
+data grids are never committed (D24, D56).
+
 ## Changelog
+
+- 2026-12-25 · Corrected in place (D21): what is committed beside the files
+  (D24, D56).
 
 - 2026-12-24 · Checked against D1 to D22 (D21); nothing in the decision
   changes.

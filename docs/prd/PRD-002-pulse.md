@@ -1,8 +1,8 @@
 # PRD-002 — Pulse
 
-> **Status** · Draft v0.2 · 2026-12-25  
-> **Sources** · BA-02 §4, ADR-011, the owner's decisions D5, D6, D9, D19, the mock-up (`web/mockup/pulse.html`,
-> `event.html`)  
+> **Status** · Draft v0.3 · 2026-12-25  
+> **Sources** · BA-02 §4, ADR-011, the owner's decisions D5, D6, D9, D19, D31, D33 to D37, the mock-up
+> (`web/mockup/pulse.html`, `event.html`), the [heatwave baseline research](../research/2026-12-25-heatwave-baselines.md)  
 > **Audiences** · curious-non-specialist, diver, student-researcher, developer-data-user (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher, PA §audiences/developer-data-user)  
 > **Promises** · the-ocean-today, evidence-on-every-claim, science-you-can-check (PA §promises/the-ocean-today, PA §promises/evidence-on-every-claim, PA §promises/science-you-can-check)  
 > **Principles** · wonder-not-alarm, evidence-is-part-of-the-design, no-machine-made-claims (PA §principles/wonder-not-alarm, PA §principles/evidence-is-part-of-the-design, PA §principles/no-machine-made-claims)  
@@ -32,7 +32,16 @@ share of the ocean in a marine heatwave. Two more are drawn for it, the number o
 extent of Arctic sea ice, and each takes its place only when its source is real and its terms are read. Until then it
 is absent, with no empty box and no sample number: a page with two figures that hold is Pulse, and a page with four of
 which two cannot be checked is not. Each carries its own "as of" date, so a figure that is a day older than its
-neighbour says so.
+neighbour says so. Every block of data also shows its state in a word: current, late or unavailable. A reader never
+has to work out from a date whether something has stopped. The whole record since 1981 is there on the first day the
+page is public.
+
+A heatwave is water unusually warm compared with what was usual for that place at that time of year, and "usual" has
+to be worked out from some span of past years, called the baseline. Jonas can choose which: 1982 to 2011, or the later
+1991 to 2020. The choice is on Pulse and on each event's page. The sea has warmed, so the same day can count as more
+of a heatwave against the earlier years than against the later ones, and every figure says which years it was measured
+against. The coloured map is a different thing: it shows each place against 1971 to 2000, the period its provider
+uses, and says so.
 
 Under the planet is the table of events: what happened, where, since when, how severe and what its status is. The
 kinds drawn are marine heatwaves, coral bleaching alerts and tropical cyclones; heatwaves are Bathys's own
@@ -41,14 +50,19 @@ detection, and the other two appear as their sources are cleared. The status is 
 provider's data. **Retracted** means it was withdrawn, and the line stays in the table, marked. A place in the table
 leads to that place in the Atlas.
 
-A chart headed "This month in the ocean" follows, and then "How this is made", folded until asked for: what the page
+A strip headed "This month in the ocean" follows: expeditions now at sea and their latest dives, species newly
+described, changes to the Red List, new or changed protected areas, and where the research ships are. Those, with
+Coral Reef Watch's bleaching alerts above, are its six sources, and each line joins the page when its source's terms
+are read. Then comes "How this is made", folded until asked for: what the page
 shows, why it matters, how it was made with its thresholds in numbers, and how robust the data is, rated part by part with
 the reason for each rating.
 
-Jonas presses the heatwave. The event has a page of its own with its own address, so he can send it to someone. It
+Jonas presses the heatwave. The event has a page of its own with its own address, so he can send it to someone, and
+the link arrives with a picture of that event. It
 opens on the name, how many days it has run, its category and its status badge; then the day it began, its peak
 anomaly, its area, and a plain sentence: detected by Bathys, not yet confirmed. The peak opens to the observation
-behind it: product, version, day and the box of sea it was measured in. A chart shows the days, with the threshold it
+behind it: product, version, day and the box of sea it was measured in, and there, not beside the headline number, the
+provider's own estimate of its error. A chart shows the days, with the threshold it
 had to cross drawn as a dashed line. "How it was detected" says what the method is and what it is not: not a forecast,
 and not yet confirmed by an independent source. Beside this, a short history records when Bathys detected the event
 and whether an authority has spoken since, and a corrections box says what has been changed, or that nothing has.
@@ -91,13 +105,10 @@ the threat that matters most.
 
 ## Open threads
 
-- Open: heatwaves measured against 1982 to 2011 while the anomaly map stays on 1971 to 2000 (O30).
-- Open: what the range control shows for thirty days, a year and the whole record, and which days V1 holds (O25).
-- Open: whether "this month in the ocean" is the chart the mock-up draws or the strip of expeditions, new species, Red
-  List changes, new protected areas and ship positions that BA-02 §4 names (O32).
-- Open: an event's address may be a page that fills in the browser and gives no link preview (O31).
-- Open: what the page says when a source is late or a daily run fails (O33), and whether the provider's error estimate
-  is shown with a figure's evidence (O34).
+- Not drawn in the mock-up: the six-source strip (it draws a chart), the state marks, the baseline switch and the
+  share picture.
+- Which baseline is chosen when the page opens is not decided (not in the register).
+- Whether the share picture can be made as planned is not verified (RFC-015).
 - The reading of the terms for the bleaching, storm and sea ice sources; RFC-014 records where each stands.
 - The page with two figures is drawn; with three it is not.
 - UXS-005 is the visual contract of Pulse and the event page; RFC-001 covers the daily jobs and RFC-014 the sources.
@@ -110,6 +121,9 @@ the threat that matters most.
 
 ## Changelog
 
+- v0.3 · 2026-12-25 · The whole record at release (D31); a share picture for an event's link (D33); the six-source
+  strip (D34); the state of every data block (D35); the error estimate in the evidence only (D36); a reader's choice of
+  heatwave baseline (D37); open threads replaced.
 - v0.2 · 2026-12-25 · No report link (D9); figures and event kinds without a cleared source are absent, and what Pulse
   is with fewer of them (D19); the Science Lens as drawn (D5); events keep no catalogue (D6); open threads carry the
   register's numbers.

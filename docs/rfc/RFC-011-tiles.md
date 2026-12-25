@@ -1,6 +1,6 @@
 # RFC-011 — Tiles: format, pipeline, versioned paths, cache rules
 
-> **Status** · Draft v0.2  
+> **Status** · Draft v0.3  
 > **TA anchor** · TA §components/tile-set · TA §components/rendered-assets · TA §contracts/texture-route · TA §contracts/route-table · TA §constraints/own-origin-only · TA §constraints/performance-gate  
 > **Related** · [ADR-001](../adr/ADR-001-globe-engine-cesiumjs.md), [ADR-010](../adr/ADR-010-static-tiles-on-own-origin.md), [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-014](RFC-014-sources.md), [RFC-015](RFC-015-web-application.md)  
 > **Closes into** · ADR (pending)  
@@ -15,8 +15,13 @@ change and in what their rights allow.
 | Tiles | Change | Delivered as | Decided | Closes at |
 |---|---|---|---|---|
 | Ground: imagery, heights, land relief | When a source releases | Static files beside the site, same origin, versioned path, delivery network in front | ADR-010 | Part 3 |
-| Daily maps: temperature, anomaly | Every day, and again when a day turns final | Picture tiles from a route (route 18), rendered by the daily job | D14 | Part 2 |
+| Daily maps: temperature, anomaly; surface currents and chlorophyll when their terms are read | Every day, and again when a day turns final | Picture tiles from a route (route 18), rendered by the daily job | D14, D30 | Part 2 |
 | Protected-area outlines | Monthly | Static files; the shapes never reach the browser | D15 | Part 3 |
+
+The water column is after V1 (D30). So are walk-around 3D models and the bulk
+wreck, reef and vent layers, each when its source and licence are read (D29):
+V1 shows the wrecks, reefs and vents that have entries, from files, and this
+RFC gives them no tiles.
 
 D-numbers and O-numbers are rows of the
 [owner's decisions](../wip/2026-12-24-owner-decisions.md); route numbers
@@ -89,18 +94,30 @@ dependency, and no measurement shows the heightmaps failing on a phone. A
 failed budget in section 8 is what reopens it (OQ-33).
 
 The prototype's tile folder also holds a second sea imagery set from the
-map-craft experiment, 956 MB. Whether it ships is open (O95). The
+map-craft experiment, 956 MB. The two sets are compared side by side, the
+same six views rendered with each, the owner picks and one ships (D55). Until
+that comparison it is open which (O95). The
 [path to build](../wip/2026-12-24-path-to-build.md) §7.1 lists 0.96 GB of
 "finer imagery" in its 4.9 GB, which matches this folder's size.
 
 ### 3. Daily maps
+
+**Variables.** Temperature and anomaly from OISST. Surface currents and
+chlorophyll are global daily layers under the same scheme, revision and frame
+call, each once its source's terms are read (D30; D19;
+[RFC-014](RFC-014-sources.md)). A current tile colours the speed; a still
+picture draws no moving particles, and the direction comes with the value
+call. The water column is after V1.
 
 **Levels.** OISST is 1,440 x 720 cells. Level 2 of the scheme is 2,048 x
 1,024 pixels, the first finer than the data, so levels 0 to 2 are full
 detail: 42 tiles for one variable and one day. The engine magnifies
 beyond that. Cells are drawn as cells, nearest neighbour, as the
 prototype's quarter-degree layers are: smoothing draws detail the data
-does not have.
+does not have. A finer source needs more levels. The Copernicus global field
+is 4,320 x 2,041 cells (BA-03 §1.2), so the same rule gives levels 0 to 4,
+682 tiles a day; whether level 3, at 4,096 x 2,048 pixels, is enough is
+judged by eye and measured. The chlorophyll source's grid has not been read.
 
 **Format.** A lossless picture with land transparent. PNG with a palette
 is the first choice, measured against lossless WebP. The picture carries
@@ -147,11 +164,24 @@ cell, the product state and the evidence (D14: "a second small call").
 Route 7 takes a place's surface anomaly from the same grid, so the panel
 and the cursor agree (proposed in TA §contracts/route-table).
 
-Uncompressed, a grid is 2,073,600 bytes per variable and day, about 1.5
-GB for two variables over 365 days. Over the whole record it would be
-about 69 GB, more than the 25.6 GB raw archive (BA-04 §14.3.1), so grids
-kept for a long record need compression in blocks. That is measured with
-the first backfill.
+The provider's error estimate is stored from the first day (D36), so the job
+writes one more grid per day, of the temperature's error, which the anomaly
+shares (RFC-003).
+
+Uncompressed, a grid of the OISST size is 2,073,600 bytes per variable and
+day, about 1.5 GB for two variables over 365 days. Over the whole record,
+which is loaded before release (D31), two variables are about 69 GB and the
+error grid half as much again, more than the 25.6 GB raw archive (BA-04
+§14.3.1), so the grids need compression in blocks.
+
+**The whole record.** How many days of tiles there are is counted, not
+guessed: every day from 1 September 1981, when OISST starts, to the newest
+day published when the load runs. By date arithmetic the span to 25 December
+2026 is 16,552 days, which at 84 tiles a day for temperature and anomaly is
+about 1.39 million files. The count of files, their bytes, the grids' bytes
+and the render time are measured on a batch of days before the whole load
+(RFC-001 §5). How far back currents and chlorophyll are loaded is not
+decided.
 
 The depth under the cursor is different: the engine reads it from the
 heightmap it already holds. Its source is named by the ground's manifest
@@ -214,8 +244,10 @@ exactly, and so hands more of the shape to anyone who saves the tiles.
 The proposal is level 8, magnified beyond, confirmed by eye (OQ-05).
 
 A click asks route 14 for the name and category of the areas at that
-point, and no geometry (D15). Whether drawing the areas into tiles and
-answering point lookups is within the provider's terms is open (O73).
+point, and no geometry (D15).
+
+The layer is absent, tiles and point lookups alike, until the provider's
+current terms are read in full and the reading is written down (D51).
 
 ### 8. Cache rules
 
@@ -240,7 +272,8 @@ deployment and lives outside this repository.
 | Heightmap decode time and terrain load | The same | The test that would reopen quantized-mesh |
 | Deployment size: bytes, files, time to copy, disk after a second version | A deployment-shaped host | ADR-010 leaves it to this RFC |
 | Share of tile requests the delivery network answers | The same | The host carries the rest |
-| Bytes and render time of one day's map tiles and grid | The first backfill | Storage is an estimate today |
+| Bytes and render time of one day's map tiles and grid | A batch of the backfill, before the whole record (D31) | Storage is an estimate today |
+| Files, bytes and copy time of the whole record's tiles | A deployment-shaped host | 16,552 days to 25 December 2026, times the variables held |
 | Time to scrub 30 days | The gating phone | The scrubber asks for a frame and tiles per step |
 
 A count from the prototype's working copy (2026-12-24) sets the scale of
@@ -287,8 +320,9 @@ files, older than this count, and is corrected in place to it (D21):
 
 - Daily map tiles pass through application workers, which ADR-010 set
   aside for the ground. They are few per view and cached for good.
-- Old days keep their tiles and grids on disk: at two variables, 84 tiles
-  a day, about 1.4 million files over the whole record.
+- The whole record keeps its tiles and grids on disk (D31): at two
+  variables, 84 tiles a day, about 1.4 million files, before currents or
+  chlorophyll add theirs.
 - Heightmaps carry less shape per byte than a mesh.
 - A protected area's edge is as coarse as the finest tile, and anyone can
   still trace it from the pictures. A click route asked often enough
@@ -296,17 +330,17 @@ files, older than this count, and is corrected in place to it (D21):
 
 ## Open questions
 
-1. Does the craft sea imagery ship, replace the older sea imagery, or
-   stay in the prototype? (open: O95)
+1. Which of the two sea imagery sets ships? Waits for the side-by-side
+   comparison (D55; open: O95).
 2. Is the Sentinel-2 imagery fetched for the prototype the one production
    uses, or is it processed or bought again (OQ-61)?
-3. Which days does the scrubber offer, and what do its "1 y", "10 y" and
-   "All" ranges draw when the backfill holds one year? (open: O25)
+3. How the scrubber's "1 y", "10 y" and "All" ranges step through a record of
+   more than 16,000 days (D31).
 4. Is the Pulse globe picture, rendered by the daily job, good enough at
    one size for a phone and a desktop?
 5. Is "Depth zones" a tile set, or drawn by the engine from the heights?
-6. The currents, chlorophyll and water-column views have no tiles here
-   until RFC-014's question on them is answered (open: O24).
+6. How many levels the current and chlorophyll tiles need, and whether a
+   still picture of current speed is enough to read the flow.
 7. How long is a superseded ground version kept?
 8. EMODnet heights refer to the lowest astronomical tide and GEBCO to
    mean sea level. Does the depth readout say which?
@@ -318,7 +352,8 @@ the daily path: 30 days of tiles and value grids written, served through
 routes 3 and 18 to 20, and a 30-day scrub timed without the engine.
 
 From Part 2, which closes the daily maps: the bytes and render time of a
-day's map tiles and grid at the first backfill, and one day's tiles
+day's map tiles and grid on a batch of the backfill, the whole record's
+tiles counted and held (D31), and one day's tiles
 replaced by its final file under a new revision.
 
 From Part 3, which closes the ground and protected-area tiles: the
@@ -345,6 +380,11 @@ shape.
 
 ## Changelog
 
+- v0.3 · 2026-12-25 · Currents and chlorophyll as daily picture tiles; water
+  column after V1 (D30); 3D models and bulk layers after V1 (D29); the whole
+  record since 1981 counted in days and tiles (D31); an error grid (D36);
+  protected areas wait for their terms (D51); the two sea imagery sets
+  compared before one ships (D55, O95).
 - v0.2 · 2026-12-24 · One table of the three kinds of tiles (ADR-010, D14,
   D15); route numbers named and the note that route 14 returns shapes
   removed; the older revision's tiles are kept; ADR-010's corrected file

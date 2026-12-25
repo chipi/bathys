@@ -5,19 +5,11 @@
   "style": "flat silhouette",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "Elegant flat silhouette of a single adult humpback whale (Megaptera novaeangliae) in exact side profile, swimming left, whole animal in frame with clear margin. One solid dark slate colour (#2b3440) with only two or three subtle tonal shapes for the throat grooves and the pale pectoral fin, crisp clean vector-like edges, like the scale silhouettes in a science magazine infographic. Anatomically accurate outline: very long knobbly pectoral fin about one third of body length, small dorsal fin on a hump two thirds back, tubercles on the head, broad notched tail fluke. Plain flat cream background (#f4efe4). No text, no labels, no border, no shadow, no water.",
-  "modifications": [
-   "cream ground removed",
-   "cropped to the animal",
-   "resized to 1200 px wide"
-  ],
   "reference": {
    "file": "Megaptera novaeangliae NOAA.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Megaptera_novaeangliae_NOAA.jpg",
    "licence": "Public domain"
-  },
-  "check": "Long knobbly pectoral fin, head tubercles, small dorsal fin on a hump: match. The fluke is turned toward the viewer.",
-  "checked_by": "A language model, by eye against the reference; the owner's review is pending"
+  }
  },
  "blue": {
   "file": "img/graphics/sil-blue.png",
@@ -25,19 +17,11 @@
   "style": "flat silhouette",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "Elegant flat silhouette of a single adult blue whale (Balaenoptera musculus) in exact side profile, swimming left, whole animal in frame with clear margin. One solid dark slate colour (#2b3440) with only two or three subtle tonal shapes for the throat grooves, crisp clean vector-like edges, like the scale silhouettes in a science magazine infographic. Anatomically accurate outline: very long slender streamlined body, broad flat U-shaped head, tiny dorsal fin set far back near the tail, short slim pointed pectoral fin, wide tail fluke. Plain flat cream background (#f4efe4). No text, no labels, no border, no shadow, no water.",
-  "modifications": [
-   "cream ground removed",
-   "cropped to the animal",
-   "resized to 1200 px wide"
-  ],
   "reference": {
    "file": "Balaenoptera musculus NOAA.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Balaenoptera_musculus_NOAA.jpg",
    "licence": "Public domain"
-  },
-  "check": "Slender body, tiny dorsal fin far back, short pectoral fin: match. The fluke is turned toward the viewer.",
-  "checked_by": "A language model, by eye against the reference; the owner's review is pending"
+  }
  },
  "gray": {
   "file": "img/graphics/sil-gray.png",
@@ -45,19 +29,11 @@
   "style": "flat silhouette",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "Elegant flat silhouette of a single adult gray whale (Eschrichtius robustus) in exact side profile, swimming left, whole animal in frame with clear margin. One solid dark slate colour (#2b3440) with only two or three subtle tonal shapes for mottled barnacle patches on the head and back, crisp clean vector-like edges, like the scale silhouettes in a science magazine infographic. Anatomically accurate outline: robust body, narrow arched head, no dorsal fin but a low hump followed by a row of small knuckles along the rear back, short paddle-shaped pectoral fin, broad notched tail fluke. Plain flat cream background (#f4efe4). No text, no labels, no border, no shadow, no water.",
-  "modifications": [
-   "cream ground removed",
-   "cropped to the animal",
-   "resized to 1200 px wide"
-  ],
   "reference": {
    "file": "Eschrichtius robustus NOAA.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Eschrichtius_robustus_NOAA.jpg",
    "licence": "Public domain"
-  },
-  "check": "No dorsal fin, a hump and knuckles, arched head, mottling: match. The body is deeper than in the reference.",
-  "checked_by": "A language model, by eye against the reference; the owner's review is pending"
+  }
  },
  "orca": {
   "file": "img/graphics/sil-orca.png",
@@ -65,19 +41,11 @@
   "style": "flat silhouette",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "Elegant flat silhouette of a single adult male killer whale, orca (Orcinus orca), in exact side profile, swimming left, whole animal in frame with clear margin. Solid dark slate colour (#2b3440) with the cream background showing through for the white eye patch, the white lower jaw and belly, and a pale grey saddle patch behind the dorsal fin, crisp clean vector-like edges, like the scale silhouettes in a science magazine infographic. Anatomically accurate outline: very tall straight triangular dorsal fin, large rounded paddle-shaped pectoral fin, blunt rounded head, notched tail fluke. Plain flat cream background (#f4efe4). No text, no labels, no border, no shadow, no water.",
-  "modifications": [
-   "cream ground removed",
-   "cropped to the animal",
-   "resized to 1200 px wide"
-  ],
   "reference": {
    "file": "Orcinus orca NOAA 2.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Orcinus_orca_NOAA_2.jpg",
    "licence": "Public domain"
-  },
-  "check": "Tall dorsal fin, eye patch, saddle patch, white belly and flank patch: match. The dorsal fin leans back more than an adult male's; the belly is an outline.",
-  "checked_by": "A language model, by eye against the reference; the owner's review is pending"
+  }
  },
  "hammer": {
   "file": "img/graphics/sil-hammer.png",
@@ -85,19 +53,11 @@
   "style": "flat silhouette",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "Elegant flat silhouette of a single adult scalloped hammerhead shark (Sphyrna lewini) in side profile swimming left, with the head turned slightly toward the viewer so the wide flat hammer-shaped head is clearly visible as a broad blade with an eye at its near tip, whole animal in frame with clear margin. One solid dark slate colour (#2b3440) with only two or three subtle tonal shapes for the five gill slits and a paler belly, crisp clean vector-like edges, like the scale silhouettes in a science magazine infographic. Anatomically accurate outline: tall pointed first dorsal fin above the pectoral fins, one small second dorsal fin near the tail, long sickle-shaped pectoral fin, one pelvic fin, one small anal fin, tail with a very long upper lobe and a short lower lobe. Plain flat cream background (#f4efe4). No text, no labels, no border, no shadow, no water.",
-  "modifications": [
-   "cream ground removed",
-   "cropped to the animal",
-   "resized to 1200 px wide"
-  ],
   "reference": {
    "file": "Scalloped hammerhead (Duane Raver).png",
    "url": "https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead_(Duane_Raver).png",
    "licence": "Public domain"
-  },
-  "check": "Tall first dorsal fin, small second dorsal fin, pelvic and anal fins, long upper tail lobe, five gill slits, the hammer visible: match. The head is turned toward the viewer on purpose.",
-  "checked_by": "A language model, by eye against the reference; the owner's review is pending"
+  }
  },
  "sardine": {
   "file": "img/graphics/sil-sardine.png",
@@ -105,19 +65,11 @@
   "style": "flat silhouette",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "Flat infographic silhouette of one small sardine (Sardinops sagax, Clupeidae, herring family), exact lateral view facing left, the whole fish centred with wide margins. Solid dark slate (#2b3440) shape with a slightly lighter slate lower half, a curved gill-cover line and a single row of seven small dark dots along the side. Clean smooth vector edges. Outline: elongated torpedo-shaped body about five times as long as deep, pointed snout, big eye, one small triangular dorsal fin exactly at mid-body with a short base, tiny pelvic fin below it, small anal fin far back, narrow tail stalk, deeply forked tail with two equal pointed lobes. No tall fins, no finlets, no shark features. Plain flat cream background (#f4efe4). No text, no labels, no border, no shadow, no water.",
-  "modifications": [
-   "cream ground removed",
-   "cropped to the animal",
-   "resized to 1200 px wide"
-  ],
   "reference": {
    "file": "Pacific sardine (Sardinops sagax) 01.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Pacific_sardine_(Sardinops_sagax)_01.jpg",
    "licence": "CC BY 2.5"
-  },
-  "check": "One dorsal fin at mid-body, forked tail, a row of spots, slender body: match. The reference is a photograph of a shoal, not a plate, so fin detail is weakly checked; the dorsal fin may be too tall.",
-  "checked_by": "A language model, by eye against the reference; the owner's review is pending"
+  }
  },
  "plate-humpback": {
   "file": "img/graphics/plate-humpback.png",
@@ -128,19 +80,11 @@
   "look": "Pectoral fins up to 30 percent of the body's length, knobs on the head, a small dorsal fin on a hump.",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "Scientific illustration of a single adult humpback whale (Megaptera novaeangliae) in exact side profile, swimming left, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey for the body and a soft pale teal for highlights, in the manner of a modern editorial natural-history plate. Anatomically accurate: very long knobbly pectoral fin about one third of body length, small dorsal fin on a hump two thirds back, throat grooves, tubercles on the head, broad notched tail fluke. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
-  "modifications": [
-   "cream ground removed",
-   "cropped to the animal",
-   "resized to 1800 px wide"
-  ],
   "reference": {
    "file": "Megaptera novaeangliae NOAA.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Megaptera_novaeangliae_NOAA.jpg",
    "licence": "Public domain"
-  },
-  "check": "Long knobbly pectoral fins, head tubercles, throat grooves, small dorsal fin on a hump: match. The fluke is turned toward the viewer.",
-  "checked_by": "A language model, by eye against the reference; the owner's review is pending"
+  }
  },
  "plate-blue": {
   "file": "img/graphics/plate-blue.png",
@@ -151,19 +95,11 @@
   "look": "A long, slender, mottled body with a tiny dorsal fin far back near the tail.",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "Scientific illustration of a single adult blue whale (Balaenoptera musculus) in exact side profile, swimming left, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey for the body and a soft pale teal for highlights, in the manner of a modern editorial natural-history plate. Anatomically accurate: very long slender streamlined body, broad flat U-shaped head with a single ridge, mottled blue-grey skin with pale blotches, long throat grooves reaching the navel, tiny dorsal fin set far back near the tail, short slim pointed pectoral fin, wide tail fluke. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
-  "modifications": [
-   "cream ground removed",
-   "cropped to the animal",
-   "resized to 1800 px wide"
-  ],
   "reference": {
    "file": "Balaenoptera musculus NOAA.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Balaenoptera_musculus_NOAA.jpg",
    "licence": "Public domain"
-  },
-  "check": "Mottled skin, throat grooves, small dorsal fin far back, short pectoral fin: match. The body is stouter than in the reference; the fluke is turned toward the viewer.",
-  "checked_by": "A language model, by eye against the reference; the owner's review is pending"
+  }
  },
  "plate-gray": {
   "file": "img/graphics/plate-gray.png",
@@ -174,19 +110,11 @@
   "look": "No dorsal fin: a low hump and a row of knuckles, and skin crusted with barnacles.",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "Scientific illustration of a single adult gray whale (Eschrichtius robustus) in exact side profile, swimming left, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey for the body and a soft pale teal for highlights, in the manner of a modern editorial natural-history plate. Anatomically accurate: robust body, narrow arched head, slate-grey skin heavily mottled with pale patches and clusters of barnacles on the head and back, no dorsal fin but a low hump followed by a row of small knuckles along the rear back, two to five short throat creases, short paddle-shaped pectoral fin, broad notched tail fluke. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
-  "modifications": [
-   "cream ground removed",
-   "cropped to the animal",
-   "resized to 1800 px wide"
-  ],
   "reference": {
    "file": "Eschrichtius robustus NOAA.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Eschrichtius_robustus_NOAA.jpg",
    "licence": "Public domain"
-  },
-  "check": "No dorsal fin, hump and knuckles, barnacle patches, arched head, paddle-shaped pectoral fin: match.",
-  "checked_by": "A language model, by eye against the reference; the owner's review is pending"
+  }
  },
  "plate-orca": {
   "file": "img/graphics/plate-orca.png",
@@ -197,19 +125,11 @@
   "look": "A white eye patch and a grey saddle behind the dorsal fin. The shape of the saddle and the nicks in the fin are how each whale is told apart.",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "Scientific illustration of a single adult male killer whale, orca (Orcinus orca), in exact side profile, swimming left, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-black for the body and a soft pale teal for highlights, white eye patch, white lower jaw and belly, pale grey saddle patch behind the dorsal fin, in the manner of a modern editorial natural-history plate. Anatomically accurate: very tall straight triangular dorsal fin, large rounded paddle-shaped pectoral fin, blunt rounded head. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
-  "modifications": [
-   "cream ground removed",
-   "cropped to the animal",
-   "resized to 1800 px wide"
-  ],
   "reference": {
    "file": "Orcinus orca NOAA 2.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Orcinus_orca_NOAA_2.jpg",
    "licence": "Public domain"
-  },
-  "check": "Tall dorsal fin, eye patch, saddle patch, white jaw, belly and flank patch, rounded pectoral fin: match. The dorsal fin leans back more than the reference male's.",
-  "checked_by": "A language model, by eye against the reference; the owner's review is pending"
+  }
  },
  "plate-hammer": {
   "file": "img/graphics/plate-hammer.png",
@@ -220,19 +140,11 @@
   "look": "A wide, flat head with a scalloped front edge and an eye at each tip.",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "Scientific illustration of a single adult scalloped hammerhead shark (Sphyrna lewini) in side profile swimming left, with the head turned slightly toward the viewer so the wide flat hammer-shaped head is clearly visible, mouth closed, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey for the body and a soft pale teal for highlights, pale belly, in the manner of a modern editorial natural-history plate. Anatomically accurate, with exactly these fins and no others: one tall pointed first dorsal fin above the pectoral fins, one small second dorsal fin near the tail, a pair of long sickle-shaped pectoral fins, a pair of small pelvic fins, one small anal fin below the second dorsal fin, and a tail with a very long upper lobe and a short lower lobe. Five gill slits. The front edge of the head is arched with a central notch and scalloped indentations, an eye at each tip. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
-  "modifications": [
-   "cream ground removed",
-   "cropped to the animal",
-   "resized to 1800 px wide"
-  ],
   "reference": {
    "file": "Scalloped hammerhead (Duane Raver).png",
    "url": "https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead_(Duane_Raver).png",
    "licence": "Public domain"
-  },
-  "check": "First and second dorsal fins, pectoral, pelvic and anal fins, long upper tail lobe, five gill slits: match. The head is turned toward the viewer on purpose; its scalloped edge is faint.",
-  "checked_by": "A language model, by eye against the reference; the owner's review is pending"
+  }
  },
  "plate-sardine": {
   "file": "img/graphics/plate-sardine.png",
@@ -243,19 +155,11 @@
   "look": "A slender silver fish with a row of dark spots along its side.",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "Scientific illustration of a single sardine, the pilchard Sardinops sagax (Clupeidae, herring family), exact lateral view facing left, the whole fish in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey along the back and a soft pale teal-silver on the flanks and belly, in the manner of a modern editorial natural-history plate. Anatomically accurate: elongated torpedo-shaped body about five times as long as deep, pointed snout, large eye, gill cover with fine radiating ridges, small scales, a single row of small dark spots along the upper flank, ONE small soft-rayed dorsal fin with a short base exactly at mid-body, no second dorsal fin, no finlets, small pectoral fin low behind the gill cover, tiny pelvic fin below the dorsal fin, small anal fin far back, narrow tail stalk, deeply forked tail with two equal pointed lobes. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
-  "modifications": [
-   "cream ground removed",
-   "cropped to the animal",
-   "resized to 1800 px wide"
-  ],
   "reference": {
    "file": "Pacific sardine (Sardinops sagax) 01.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Pacific_sardine_(Sardinops_sagax)_01.jpg",
    "licence": "CC BY 2.5"
-  },
-  "check": "One dorsal fin at mid-body, forked tail, a row of spots, pelvic fin under the dorsal fin: match. The reference is a photograph of a shoal, so fin detail is weakly checked; the dorsal fin may be too tall.",
-  "checked_by": "A language model, by eye against the reference; the owner's review is pending"
+  }
  },
  "sketch-humpbacks-polynesia": {
   "file": "img/graphics/sketch-humpbacks-polynesia.jpg",
@@ -263,11 +167,6 @@
   "style": "ink and wash diagram",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "A two-panel explanatory natural-history illustration, side by side with a clear empty gap of cream paper between the panels, in one consistent style: fine dark ink line drawing with a restrained two-colour wash of deep ocean blue-grey and soft pale teal, with a few small accents of warm coral-orange, in the manner of a modern editorial magazine science plate. LEFT PANEL, Antarctic summer feeding: an underwater cross-section of cold sea with the jagged white edge of pack ice floating at the surface in the upper left; one adult humpback whale (Megaptera novaeangliae, long knobbly pectoral fins, tubercles on the head, small dorsal fin on a hump) seen from the side swimming left with its mouth open and throat grooves expanded, lunging into a dense swarm of tiny coral-orange krill that fills the water around its head. RIGHT PANEL, tropical winter breeding: an underwater cross-section of calm, clear, shallow pale-teal lagoon water with a steep green volcanic island and a small sun above the surface line; one adult female humpback whale resting just under the surface, seen from the side, with a small calf about one third of her length swimming close above her back; no krill and no other animals. Both panels are drawn at the same scale, with soft irregular watercolour edges fading into plain flat cream paper (#f4efe4). Absolutely no text, no letters, no numbers, no labels, no arrows, no frames, no border.",
-  "modifications": [
-   "trimmed top and bottom",
-   "resized to 2200 px wide"
-  ],
   "labels": [
    [
     3,
@@ -287,9 +186,7 @@
    "file": "Megaptera novaeangliae NOAA.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Megaptera_novaeangliae_NOAA.jpg",
    "licence": "Public domain"
-  },
-  "check": "Humpback features (long knobbly pectoral fins, head tubercles, throat grooves, dorsal hump) match the reference in both panels. The feeding whale's posture and the krill are schematic; krill are oversized.",
-  "checked_by": "A language model, by eye against the reference; the owner's review is pending"
+  }
  },
  "sketch-sardine-run": {
   "file": "img/graphics/sketch-sardine-run.jpg",
@@ -297,11 +194,6 @@
   "style": "ink and wash diagram",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "A two-panel explanatory natural-history illustration, side by side with a clear empty gap of cream paper between the panels, in one consistent style: fine dark ink line drawing with a restrained two-colour wash of deep ocean blue-grey and soft pale teal, with a few small accents of warm coral-orange, in the manner of a modern editorial magazine science plate. Both panels are underwater cross-sections of a coast cut at right angles to the shore, with green coastal hills and a beach on the LEFT edge and open sea to the right. LEFT PANEL, a wide continental shelf: the seabed slopes gently for a long way before dropping off; a broad band of cool pale-teal water lies against the shore, filled with a long dense silver shoal of small sardines swimming toward the viewer, with a few common dolphins and two sharks following and gannets plunging from the sky; far offshore beyond the shelf edge the water is tinted warm coral-orange for a warm current. RIGHT PANEL, a narrow shelf under a steep rocky bluff: the seabed drops steeply close to shore; the cool pale-teal band is squeezed into a thin strip against the rocks with the sardine shoal packed tight in it, and the warm coral-orange water presses in close. Soft irregular watercolour edges fading into plain flat cream paper (#f4efe4). Absolutely no text, no letters, no numbers, no labels, no arrows, no frames, no border.",
-  "modifications": [
-   "trimmed top and bottom",
-   "resized to 2200 px wide"
-  ],
   "labels": [
    [
     0,
@@ -321,9 +213,7 @@
    "file": "Pacific sardine (Sardinops sagax) 01.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Pacific_sardine_(Sardinops_sagax)_01.jpg",
    "licence": "CC BY 2.5"
-  },
-  "check": "Shows a cool inshore band, a warm current offshore, a wide and a narrow shelf, shoals with dolphins, sharks and gannets: matches the brief from Fréon et al. 2010. The animals are generic; species are not checked.",
-  "checked_by": "A language model, by eye against the brief and the species reference; the owner's review is pending"
+  }
  },
  "sketch-galapagos-hammerheads": {
   "file": "img/graphics/sketch-galapagos-hammerheads.jpg",
@@ -331,11 +221,6 @@
   "style": "ink and wash diagram",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "A two-panel explanatory natural-history illustration, side by side with a clear empty gap of cream paper between the panels, in one consistent style: fine dark ink line drawing with a restrained two-colour wash of deep ocean blue-grey and soft pale teal, in the manner of a modern editorial magazine science plate. Both panels show the same steep underwater rock wall of a small volcanic island rising on the left side, in underwater cross-section. LEFT PANEL, day: sunlit pale-teal water with rays of light from the surface; a dense school of about forty scalloped hammerhead sharks (Sphyrna lewini, wide flat hammer-shaped heads, tall first dorsal fins) hanging close together beside the rock wall, all facing the same way into the current, with a few small reef fish near the rock. RIGHT PANEL, night: dark deep blue-grey open water with a pale crescent moon above the surface line and the island only a faint silhouette; just five hammerhead sharks, each alone and far apart, swimming away in different directions into the open sea. Soft irregular watercolour edges fading into plain flat cream paper (#f4efe4). Absolutely no text, no letters, no numbers, no labels, no arrows, no frames, no border.",
-  "modifications": [
-   "trimmed top and bottom",
-   "resized to 2200 px wide"
-  ],
   "labels": [
    [
     0,
@@ -355,9 +240,7 @@
    "file": "Scalloped hammerhead (Duane Raver).png",
    "url": "https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead_(Duane_Raver).png",
    "licence": "Public domain"
-  },
-  "check": "A dense daytime school at a rock wall and scattered sharks at night: matches the brief from Hearn et al. 2010. Each shark has the hammer head and tall first dorsal fin; fin counts on the small figures are not checked.",
-  "checked_by": "A language model, by eye against the brief and the species reference; the owner's review is pending"
+  }
  },
  "sketch-southern-residents": {
   "file": "img/graphics/sketch-southern-residents.jpg",
@@ -365,11 +248,6 @@
   "style": "ink and wash diagram",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "A two-panel explanatory natural-history illustration, side by side with a clear empty gap of cream paper between the panels, in one consistent style: fine dark ink line drawing with a restrained two-colour wash of deep ocean blue-grey and soft pale teal, with small accents of warm coral-orange, in the manner of a modern editorial magazine science plate. LEFT PANEL, summer in sheltered inland waters: an underwater cross-section of a calm strait with forested rocky islands and conifer trees above the surface line; a family group of four killer whales (Orcinus orca, black with white eye patches and grey saddle patches, one adult male with a very tall straight dorsal fin, two females with shorter curved fins, one calf) swimming together and chasing a few large silvery Chinook salmon. RIGHT PANEL, winter on the open coast: an underwater cross-section of rough grey open ocean with a distant low coastline and a wide river mouth, rain clouds above; the same four killer whales travelling in a line through darker water, with a small scattered group of salmon ahead of them. Soft irregular watercolour edges fading into plain flat cream paper (#f4efe4). Absolutely no text, no letters, no numbers, no labels, no arrows, no frames, no border.",
-  "modifications": [
-   "trimmed top and bottom",
-   "resized to 2200 px wide"
-  ],
   "labels": [
    [
     0,
@@ -389,9 +267,7 @@
    "file": "Orcinus orca NOAA 2.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Orcinus_orca_NOAA_2.jpg",
    "licence": "Public domain"
-  },
-  "check": "Killer whales with eye and saddle patches hunting salmon inland in summer and on the open coast in winter: matches the brief from Hanson et al. 2021. No adult male's tall straight fin is clearly shown; the salmon are generic.",
-  "checked_by": "A language model, by eye against the brief and the species reference; the owner's review is pending"
+  }
  },
  "sketch-blue-whales": {
   "file": "img/graphics/sketch-blue-whales.jpg",
@@ -399,11 +275,6 @@
   "style": "ink and wash diagram",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "A single wide explanatory natural-history illustration: an underwater cross-section of the open tropical ocean showing an upwelling dome, in fine dark ink line drawing with a restrained two-colour wash of deep ocean blue-grey and soft pale teal, with small accents of warm coral-orange, in the manner of a modern editorial magazine science plate. A thin layer of warm pale-teal surface water lies over cold deep blue-grey water; in the centre the boundary between them bulges upward into a broad smooth dome that almost reaches the surface. Where the dome nears the surface the water is filled with a dense cloud of tiny coral-orange krill. Two adult blue whales (Balaenoptera musculus: very long slender mottled blue-grey bodies, tiny dorsal fins set far back, broad flat heads) seen from the side, one lunging open-mouthed with expanded throat pleats into the krill, the other approaching. Calm sea surface and open sky above, no land. Soft irregular watercolour edges fading into plain flat cream paper (#f4efe4). Absolutely no text, no letters, no numbers, no labels, no arrows, no frames, no border.",
-  "modifications": [
-   "trimmed top and bottom",
-   "resized to 2200 px wide"
-  ],
   "labels": [
    [
     0,
@@ -417,9 +288,7 @@
    "file": "Balaenoptera musculus NOAA.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Balaenoptera_musculus_NOAA.jpg",
    "licence": "Public domain"
-  },
-  "check": "Cold water doming up under a warm surface layer with krill at its top and blue whales feeding: matches the brief (Fiedler 2002, by way of the research note). The whales are slender and mottled with small dorsal fins set back.",
-  "checked_by": "A language model, by eye against the brief and the species reference; the owner's review is pending"
+  }
  },
  "diver": {
   "file": "img/graphics/sil-diver.png",
@@ -428,19 +297,11 @@
   "style": "flat silhouette",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "Elegant flat silhouette of a single scuba diver swimming horizontally in exact side profile, facing left, body stretched out level, legs extended behind with long fins, arms relaxed along the body, wearing a mask, a regulator, a buoyancy vest and one air tank on the back, whole figure in frame with clear margin. One solid dark slate colour (#2b3440) with only two or three subtle tonal shapes for the tank, the mask and the fins, crisp clean vector-like edges, like the scale silhouettes in a science magazine infographic. Realistic adult proportions. No bubbles. Plain flat cream background (#f4efe4). No text, no labels, no border, no shadow, no water.",
-  "modifications": [
-   "cream ground removed",
-   "cropped to the figure",
-   "resized to 900 px wide"
-  ],
   "reference": {
    "file": "none",
    "url": "",
    "licence": ""
-  },
-  "check": "A diver 1.8 m tall with fins is drawn as 2.2 m from mask to fin tip; the fin length is an assumption.",
-  "checked_by": "A language model; the owner's review is pending"
+  }
  },
  "story-trieste": {
   "file": "img/graphics/story-trieste.jpg",
@@ -448,17 +309,11 @@
   "style": "blueprint",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "A technical expedition illustration in the style of a mid-century engineering cutaway and naval blueprint: fine white and pale cyan ink lines with soft cyan wash shading on a deep navy-blue ground, precise and calm, like a diagram from a 1960 science magazine. Subject: the bathyscaphe Trieste descending into a deep ocean trench in 1960. The vessel is a long horizontal cylindrical float hull, about 18 metres long, with a small conning tower on top and a small thick steel crew sphere with one tiny round window hanging under the middle of the hull, and two ballast hoppers underneath. It is small in the frame, sinking nose-level through dark water between steep trench walls that fall away below, with a faint beam from its lamp, a few drifting particles, and the surface far above shown only as a pale band at the very top. Strong sense of depth and scale. No text, no letters, no numbers, no labels, no arrows, no frame.",
-  "modifications": [
-   "resized to 1600 px wide"
-  ],
   "reference": {
    "file": "the vessel description in the expedition research note",
    "url": "",
    "licence": ""
-  },
-  "check": "A long float with a conning tower and a small sphere beneath: matches. The entrance tube, the hoppers and the lettering are not shown clearly. An independent review found the setting misleading: the trench is drawn as a narrow canyon of cliffs rising to the surface, while the real trench is far wider than it is deep and its rim lies kilometres down. The owner chose this picture; the caption says so.",
-  "checked_by": "A language model, by eye against the written description; not yet against the reference photographs; the owner's review is pending"
+  }
  },
  "story-challenger": {
   "file": "img/graphics/story-challenger.jpg",
@@ -466,17 +321,11 @@
   "style": "logbook",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "An expedition logbook illustration: loose confident graphite pencil and sepia ink sketch with a light wash of indigo and warm ochre on aged cream paper, like a field drawing made by a ship's artist, with visible pencil construction lines. Subject: HMS Challenger, a Royal Navy wooden steam-assisted corvette of the 1870s, taking a deep-sea sounding in the open Pacific on a calm morning in 1875. The ship is seen from the side, lying stopped head to wind: a long low dark wooden hull with a row of square ports, a sharp curved bow with a long bowsprit, three tall masts with square yards and ALL SAILS FURLED tight on the yards, a dense web of rigging, and one thin dark funnel between the fore and main masts trailing a little smoke. The sounding line is rove through a block hanging from the end of the main yard (the lowest yard on the middle mast), high above the deck, and from that yard-arm it drops straight down past the ship's side into the sea. The lower two thirds of the picture is a cutaway of deep indigo water in which the line descends very far to a small weighted rod near a pale seabed at the bottom edge, to show the great depth. A white ensign at the stern. No platform on the hull, no other ships, no land. No text, no handwriting, no letters, no numbers, no labels, no arrows, no frame.",
-  "modifications": [
-   "resized to 1600 px wide"
-  ],
   "reference": {
    "file": "the vessel description in the expedition research note",
    "url": "",
    "licence": ""
-  },
-  "check": "Redrawn after review. Three masts, sails furled, one funnel between fore and main masts, the line led from aloft down past the ship's side to a weight near the bottom: matches the description and Spry's account of the block on the main yard. The depth is far out of scale: 8,184 m is about 130 ship-lengths.",
-  "checked_by": "A language model, by eye against the written description after an independent review; the owner's review is pending"
+  }
  },
  "story-deepsea": {
   "file": "img/graphics/story-deepsea.jpg",
@@ -484,17 +333,11 @@
   "style": "blueprint",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "A technical expedition illustration in the style of a mid-century engineering cutaway and naval blueprint: fine white and pale cyan ink lines with soft cyan wash shading on a deep navy-blue ground, precise and calm, like a diagram from a science magazine. The vehicle alone is coloured: its whole body is bright lime green. Subject: the one-person submersible DEEPSEA CHALLENGER arriving on the floor of a deep ocean trench in 2012. The vehicle is a tall upright slab-sided column about 7 metres high that descends vertically like a torpedo standing on end, rounded at the top with a small clear cap holding beacons, a small stabiliser fin near the top, a large clear panel on its upper side showing rows of battery modules, thrusters on its side, a tall panel of bright lamps, and at the very bottom a small steel crew sphere with one round viewport, with a jointed manipulator arm reaching out and down toward the seabed and a thin boom carrying a small light and camera beside it. It hovers upright a little above a flat, pale, featureless silt plain like fresh snow, its lamps casting a cone of light downward, a faint veil of silt rippling below, and darkness all around. Small in the frame, strong sense of depth and emptiness. No text, no letters, no numbers, no labels, no arrows, no frame.",
-  "modifications": [
-   "resized to 1600 px wide"
-  ],
   "reference": {
    "file": "the vessel description in the expedition research note",
    "url": "",
    "licence": ""
-  },
-  "check": "Redrawn after review. An upright column, bright green all over, with a lamp panel, battery modules, a sphere low down, a manipulator arm and a boom, over a flat pale plain: matches the description.",
-  "checked_by": "A language model, by eye against the written description after an independent review; the owner's review is pending"
+  }
  },
  "story-vents": {
   "file": "img/graphics/story-vents.jpg",
@@ -502,17 +345,11 @@
   "style": "blueprint",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "Blueprint style sentence of the house-graphics recipe, then: Alvin, 1977, over a hydrothermal vent with clams, mussels and tube worms. The full brief is in the session record of 2026-12-24.",
-  "modifications": [
-   "resized to 1600 px wide"
-  ],
   "reference": {
    "file": "the vessel descriptions in the expedition research note",
    "url": "",
    "licence": ""
-  },
-  "check": "Redrawn after review. Alvin from outside, closed hull, a sail, one arm and a basket; warm water as shimmer from cracks in pillow lava, no chimney; many large clams, a few small red-tipped tube worms, crabs: matches the 1977 descriptions. Alvin's exact 1977 fittings are not verified.",
-  "checked_by": "A language model, by eye against the written descriptions after an independent review; not against reference photographs; the owner's review is pending"
+  }
  },
  "story-titanic": {
   "file": "img/graphics/story-titanic.jpg",
@@ -520,17 +357,11 @@
   "style": "blueprint",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "Blueprint style sentence of the house-graphics recipe, then: a research ship towing an open-frame camera sled on a cable above a ship's boiler on the seabed. The full brief is in the session record of 2026-12-24.",
-  "modifications": [
-   "resized to 1600 px wide"
-  ],
   "reference": {
    "file": "the vessel descriptions in the expedition research note",
    "url": "",
    "licence": ""
-  },
-  "check": "An independent review judged it usable as a schematic. The sled is drawn too close to the bottom (Argo flew 15 to 30 m up) and its frame and tow point are not Argo's; the ship is generic, not Knorr as she looked in 1985. The caption says it is a schematic.",
-  "checked_by": "A language model, by eye against the written descriptions after an independent review; not against reference photographs; the owner's review is pending"
+  }
  },
  "story-ex2605": {
   "file": "img/graphics/story-ex2605.jpg",
@@ -538,17 +369,11 @@
   "style": "blueprint",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "Blueprint style sentence of the house-graphics recipe, then: the robot Deep Discoverer picking up a shark tooth among nodules, the camera sled Seirios above. The full brief is in the session record of 2026-12-24.",
-  "modifications": [
-   "resized to 1600 px wide"
-  ],
   "reference": {
    "file": "the vessel descriptions in the expedition research note",
    "url": "",
    "licence": ""
-  },
-  "check": "Redrawn after review. A white foam block over an open frame with two arms; an open tubular camera sled above on its cable; a seabed densely covered with nodules and one small dark tooth: matches the descriptions.",
-  "checked_by": "A language model, by eye against the written descriptions after an independent review; not against reference photographs; the owner's review is pending"
+  }
  },
  "kind-ship": {
   "file": "kind-ship.jpg",
@@ -556,15 +381,9 @@
   "style": "blueprint",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "House blueprint style sentence, then: a generic research ship, drawn as an anonymous type, centred, no text.",
-  "modifications": [
-   "resized to 1200 px"
-  ],
   "reference": {
    "file": "none: a kind, not a particular thing"
-  },
-  "check": "A stand-in for entries with no photo; shows a kind, and its caption says so.",
-  "checked_by": "A language model, by eye; the owner's review is pending"
+  }
  },
  "kind-hov": {
   "file": "kind-hov.jpg",
@@ -572,15 +391,9 @@
   "style": "blueprint",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "House blueprint style sentence, then: a generic crewed submersible, drawn as an anonymous type, centred, no text.",
-  "modifications": [
-   "resized to 1200 px"
-  ],
   "reference": {
    "file": "none: a kind, not a particular thing"
-  },
-  "check": "A stand-in for entries with no photo; shows a kind, and its caption says so.",
-  "checked_by": "A language model, by eye; the owner's review is pending"
+  }
  },
  "kind-rov": {
   "file": "kind-rov.jpg",
@@ -588,15 +401,9 @@
   "style": "blueprint",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "House blueprint style sentence, then: a generic robot on a cable, drawn as an anonymous type, centred, no text.",
-  "modifications": [
-   "resized to 1200 px"
-  ],
   "reference": {
    "file": "none: a kind, not a particular thing"
-  },
-  "check": "A stand-in for entries with no photo; shows a kind, and its caption says so.",
-  "checked_by": "A language model, by eye; the owner's review is pending"
+  }
  },
  "kind-auv": {
   "file": "kind-auv.jpg",
@@ -604,15 +411,9 @@
   "style": "blueprint",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "House blueprint style sentence, then: a generic free-swimming robot, drawn as an anonymous type, centred, no text.",
-  "modifications": [
-   "resized to 1200 px"
-  ],
   "reference": {
    "file": "none: a kind, not a particular thing"
-  },
-  "check": "A stand-in for entries with no photo; shows a kind, and its caption says so.",
-  "checked_by": "A language model, by eye; the owner's review is pending"
+  }
  },
  "kind-habitat": {
   "file": "kind-habitat.jpg",
@@ -620,15 +421,9 @@
   "style": "blueprint",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "House blueprint style sentence, then: a generic underwater habitat, drawn as an anonymous type, centred, no text.",
-  "modifications": [
-   "resized to 1200 px"
-  ],
   "reference": {
    "file": "none: a kind, not a particular thing"
-  },
-  "check": "A stand-in for entries with no photo; shows a kind, and its caption says so.",
-  "checked_by": "A language model, by eye; the owner's review is pending"
+  }
  },
  "kind-tow": {
   "file": "kind-tow.jpg",
@@ -636,15 +431,9 @@
   "style": "blueprint",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "House blueprint style sentence, then: a generic towed camera sled, drawn as an anonymous type, centred, no text.",
-  "modifications": [
-   "resized to 1200 px"
-  ],
   "reference": {
    "file": "none: a kind, not a particular thing"
-  },
-  "check": "A stand-in for entries with no photo; shows a kind, and its caption says so.",
-  "checked_by": "A language model, by eye; the owner's review is pending"
+  }
  },
  "kind-exp": {
   "file": "kind-exp.jpg",
@@ -652,15 +441,9 @@
   "style": "blueprint",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "House blueprint style sentence, then: a chart table for an expedition, drawn as an anonymous type, centred, no text.",
-  "modifications": [
-   "resized to 1200 px"
-  ],
   "reference": {
    "file": "none: a kind, not a particular thing"
-  },
-  "check": "A stand-in for entries with no photo; shows a kind, and its caption says so.",
-  "checked_by": "A language model, by eye; the owner's review is pending"
+  }
  },
  "kind-prog": {
   "file": "kind-prog.jpg",
@@ -668,15 +451,9 @@
   "style": "blueprint",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "House blueprint style sentence, then: a globe of observing points for a programme, drawn as an anonymous type, centred, no text.",
-  "modifications": [
-   "resized to 1200 px"
-  ],
   "reference": {
    "file": "none: a kind, not a particular thing"
-  },
-  "check": "A stand-in for entries with no photo; shows a kind, and its caption says so.",
-  "checked_by": "A language model, by eye; the owner's review is pending"
+  }
  },
  "kind-org": {
   "file": "kind-org.jpg",
@@ -684,15 +461,9 @@
   "style": "blueprint",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "House blueprint style sentence, then: a generic marine institute, drawn as an anonymous type, centred, no text.",
-  "modifications": [
-   "resized to 1200 px"
-  ],
   "reference": {
    "file": "none: a kind, not a particular thing"
-  },
-  "check": "A stand-in for entries with no photo; shows a kind, and its caption says so.",
-  "checked_by": "A language model, by eye; the owner's review is pending"
+  }
  },
  "story-conshelf": {
   "file": "story-conshelf.jpg",
@@ -700,17 +471,11 @@
   "style": "blueprint",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "House blueprint style sentence, then the scene as described in the habitats research note (Conshelf Two village; Vanguard habitat without lettering).",
-  "modifications": [
-   "resized to 1600 px wide"
-  ],
   "reference": {
    "file": "the visual descriptions in the habitats research note",
    "url": "",
    "licence": ""
-  },
-  "check": "Redrawn after review. The hangar stands on three legs with the saucer rising beneath it; the saucer is a plain disc with ports low on its front and no fin; the house has four arms, few windows, legs with pads and a barred ladder. Still loose: the dome's underside reads as a rim more than a wide open mouth, the saucer seems to rest on a post, and the house's colour and the layout of the village are not established.",
-  "checked_by": "A language model, by eye against the written descriptions and the Commons photographs after an independent review; the owner's review is pending"
+  }
  },
  "draw-vanguard": {
   "file": "vanguard.jpg",
@@ -718,17 +483,11 @@
   "style": "blueprint",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "House blueprint style sentence, then the scene as described in the habitats research note (Conshelf Two village; Vanguard habitat without lettering).",
-  "modifications": [
-   "resized to 1600 px wide"
-  ],
   "reference": {
    "file": "the visual descriptions in the habitats research note",
    "url": "",
    "licence": ""
-  },
-  "check": "Redrawn after review. A tall foundation, the capsule in a strut frame with its port on the flank, a closed wet porch at one end entered from below by a ladder, gas bottles, an umbilical to a platform buoy. Still loose: the frame is a plain lattice, not the real diagonal pattern, and the diver stations on the deck are not shown. Drawn from descriptions of DEEP's photographs, which are not reproduced.",
-  "checked_by": "A language model, by eye against the written descriptions and the Commons photographs after an independent review; the owner's review is pending"
+  }
  },
  "draw-lulu": {
   "file": "lulu.jpg",
@@ -736,17 +495,11 @@
   "style": "blueprint",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "House blueprint style sentence, then: a 1960s research catamaran about 32 m long on two cylindrical steel pontoons joined by a deck on arches, a small wheelhouse aft on one side, a small crane, and a small white submersible on a cradle in the open well between the pontoons; no name, no text.",
-  "modifications": [
-   "resized to 1600 px wide"
-  ],
   "reference": {
    "file": "Alvin (DSV-2) aboard support ship Lulu 1971, NOAA, and WHOI's description of Lulu",
    "url": "https://commons.wikimedia.org/wiki/File:Alvin_(DSV-2)_aboard_support_ship_Lulu_1971.jpg",
    "licence": "Public domain"
-  },
-  "check": "Two pontoons, a deck on arches and Alvin in the well match the descriptions. The wheelhouse, crane and proportions are plausible, not verified against a photograph of the whole ship.",
-  "checked_by": "A language model, by eye; no independent review yet"
+  }
  },
  "plate-iguana": {
   "file": "img/graphics/plate-iguana.png",
@@ -757,20 +510,11 @@
   "look": "A blunt, armoured head, a crest of spines and a long tail flattened from side to side.",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "Scientific illustration of a single adult male Galápagos marine iguana in exact side profile, ink and watercolour wash, with the anatomy from the research note's paragraph for the illustrator; cream ground, no text.",
-  "modifications": [
-   "cream ground removed",
-   "specks removed",
-   "cropped to the animal",
-   "resized to 1800 px wide"
-  ],
   "reference": {
    "file": "Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)",
    "url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(A._c._cristatis),_male,_Fernandina_Island.jpg",
    "licence": "CC BY-SA 3.0"
-  },
-  "check": "Redrawn after review with a longer tail. Blunt square snout, knobbed pale crown, crest tallest on the neck, throat folds, clawed sprawled legs: match the photographs. The tail is now longer than head and body; it still reads only slightly deeper than round.",
-  "checked_by": "A language model, by eye against the reference photographs after an independent review; the redraw itself has had no second review"
+  }
  },
  "iguana": {
   "file": "img/graphics/sil-iguana.png",
@@ -778,19 +522,11 @@
   "style": "flat silhouette",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "Elegant flat silhouette of a single marine iguana in exact side profile, slate, with a blunt head, a crest of spines, sprawled clawed legs and a long tail; cream ground, no text.",
-  "modifications": [
-   "cream ground removed",
-   "cropped to the animal",
-   "resized to 1200 px wide"
-  ],
   "reference": {
    "file": "Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)",
    "url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(A._c._cristatis),_male,_Fernandina_Island.jpg",
    "licence": "CC BY-SA 3.0"
-  },
-  "check": "Redrawn after review with a longer tail. Blunt head, crest, clawed legs: match. The tail is about one and a half times the head and body.",
-  "checked_by": "A language model, by eye against the reference photographs after an independent review; the redraw itself has had no second review"
+  }
  },
  "sketch-marine-iguanas": {
   "file": "img/graphics/sketch-marine-iguanas.jpg",
@@ -798,11 +534,6 @@
   "style": "ink and wash diagram",
   "tool": "image model",
   "date": "2026-12-24",
-  "prompt": "An explanatory natural-history diagram in ink and watercolour wash: a cross-section of a lava shore with iguanas basking above the waterline, small ones grazing seaweed on the rock bared at low tide, and a large one feeding under water with another swimming down; no text.",
-  "modifications": [
-   "trimmed to the drawing",
-   "resized to 2200 px wide"
-  ],
   "labels": [
    [
     0,
@@ -828,8 +559,6 @@
    "file": "Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)",
    "url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(A._c._cristatis),_male,_Fernandina_Island.jpg",
    "licence": "CC BY-SA 3.0"
-  },
-  "check": "Redrawn after review. Basking group, small grazers at the water's edge, a large animal feeding head down under water, and a swimmer with its body in a curve and its legs held back: match the descriptions. The swimmer's hind legs still show a little.",
-  "checked_by": "A language model, by eye against the reference photographs after an independent review; the redraw itself has had no second review"
+  }
  }
 }

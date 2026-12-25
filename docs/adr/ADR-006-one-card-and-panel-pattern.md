@@ -27,6 +27,8 @@ only exception.
 - **The Globe uses the same panel.** A press opens a small card on the globe
   (name, one line, one picture), whose button opens the panel over the Globe.
   There is no separate side panel ("Small card, then the Atlas panel", D17).
+  The card has that one button; a "Show all" link shows only on a card whose
+  layer is live in V1 ("Keep it where the layer exists", D57).
 - **Five kinds have a catalogue in V1:** place, species, asset, mission and
   organization. Person and event are reserved kinds with none ("Neither in
   V1", D6): events live on Pulse and their own page, and people are named
@@ -67,7 +69,8 @@ Negative:
 
 - The address while the panel is open over the Globe (RFC-010).
 - Whether a heatwave, a float and an institute are places (open: O50).
-- How an event's page is rendered (open: O31).
+- How the share picture of an event's page is made. The page is one shell
+  filled in the browser (D33).
 - The tabs that carry the live blocks of the mock-up's place page ("Here
   today", the timeline) once that page folds into the panel and the article.
   TA §contracts/route-table, routes 7 to 9, proposes the panel.
@@ -81,6 +84,8 @@ describes the record.
 
 ## Changelog
 
+- 2026-12-25 · Corrected in place (D21): the card's "Show all" link (D57); the
+  event's page (D33).
 - 2026-12-24 · Corrected in place (D21): every entry its own page shown as
   the panel (D3), the Globe's card and the Atlas panel in place of a side
   panel (D17), no person or event catalogue (D6).

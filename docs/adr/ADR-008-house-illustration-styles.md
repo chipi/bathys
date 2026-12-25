@@ -22,8 +22,11 @@ engraving. For story drawings the styles are blueprint (machines and dives)
 and logbook (historical voyages): "I love the whole concept of a blueprint
 and logbook, like a bit of old school."
  A page's caption says "Bathys illustration" and what it was
-checked against. That the pictures are generated is said on the Colophon, by
-section, without naming a product. The record of a drawing that the site
+checked against. That the pictures are generated from written briefs and
+checked against references is said on the Colophon, once per section, without
+naming a product; no brief is printed, and the briefs and check notes stay in
+the repository beside the recipe ("One statement per section, no briefs",
+D49). The record of a drawing that the site
 serves does not name the image model or tool; the runbook does ("Strip from
 the served file, keep in the runbook", D12). The owner's own photographs come
 first.
@@ -59,8 +62,6 @@ Negative:
 - The ink and wash diagram style: the owner asked for the first one, and no
   choice is recorded.
 - The rights in the generated output: the terms have not been read.
-- Whether the served record keeps the brief and the checker's line, and
-  whether the Colophon prints a brief per drawing (open: O71).
 
 ## Implementation notes
 
@@ -71,6 +72,8 @@ with its brief, date and check; the served and unserved records are in TA
 
 ## Changelog
 
+- 2026-12-25 · Corrected in place (D21): one statement per section on the
+  Colophon and no briefs on the site (D49).
 - 2026-12-24 · Corrected in place (D21): the served record names no model or
   tool (D12); blueprint and logbook recorded in the owner's words; O71
   named.

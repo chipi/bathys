@@ -10,6 +10,8 @@ Follow `docs/recipes/catalogue-entry.md`; it holds the record skeleton and the c
 What goes wrong most:
 
 - `org`, when given, must be a key of `ORGS` in `web/mockup/assets-data.js`, or the page renders empty.
+- Every operator has an entry in `web/mockup/orgs-data.js`, a person and a partnership included: add it in the same
+  change as the record that names it. Record the day you checked the sources in `checked`.
 - Places and species are derived from the place records: add the record, not a second copy. A species card takes
   figures by their label, so a renamed label drops a row without an error.
 - Entries link by id (a mission's `assets`, an asset's `org`); never write the same name in two places.

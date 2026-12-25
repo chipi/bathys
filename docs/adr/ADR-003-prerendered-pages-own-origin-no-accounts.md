@@ -38,6 +38,9 @@ accounts: everything is open, and the edge forwards only the routes that the
   embedded player, which loads when the reader chooses it. The owner's words:
   "In the gallery there might be videos as well that we would play with the
   embedded player."
+- **Events.** "Shell plus a preview image per event" (D33): all events share
+  one prebuilt page filled in the browser, and the platform draws a share
+  picture per event. The platform's seam for that picture is not verified.
 
 ## Rationale
 
@@ -77,7 +80,6 @@ Negative:
   a static index (D7, RFC-012).
 - What the health and version routes do at the edge, and the line for an
   analytics collector (RFC-002, RFC-009).
-- How an event's page is rendered, since events come from data (open: O31).
 - Edits made outside the repository, the species long tail (out of V1,
   ADR-011) and build time are the recorded reasons to revisit prerendering.
 
@@ -89,6 +91,8 @@ repository.
 
 ## Changelog
 
+- 2026-12-25 · Corrected in place (D21): an event's page is one shell filled
+  in the browser, with a share picture per event (D33).
 - 2026-12-24 · Corrected in place (D21): the root and Globe addresses (D2),
   the Globe's layers from routes (D8, D15), the API's limits (D13) and the
   embedded video player are added; search after V1 (D7); O31 named.

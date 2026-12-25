@@ -1,20 +1,23 @@
-# RFC-018 — The Lab's engines: what runs in the browser and how it is tested
+# RFC-018 — The Lab's engines: the two instruments inside Science, and how they are tested
 
-> **Status** · Draft v0.2  
+> **Status** · Draft v0.3  
 > **TA anchor** · TA §components/lab-engines · TA §components/decompression-engine · TA §constraints/decompression-tests · TA §constraints/every-fact-has-a-source  
 > **Related** · [ADR-011](../adr/ADR-011-v1-scope.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [PRD-006](../prd/PRD-006-lab.md), RFC-015 (the web application), UXS-008 (Lab)  
 > **Closes into** · ADR (pending)  
 > **Closing slice** · Part 1, the static site  
-> **Why this is an RFC** · Each instrument can follow a rule of thumb, a published table or a physical model, and the choice decides what the Lab may claim and what a test can prove.
+> **Why this is an RFC** · Each instrument can follow a rule of thumb, a published table or a physical model, and the choice decides what an instrument may claim and what a test can prove.
 
 ## The question
 
-The Lab in V1 is what the mock-up shows (decision D4): a slider for light at
-depth, a slider for pressure at depth and a card saying the decompression
-simulator is planned. The decompression simulator and dive planning come after
-V1, and the Lab is never a dive-planning tool.
+V1 has no Lab item in the bar. Its two instruments, a slider for light at
+depth and a slider for pressure at depth, are shown inside Science, in the
+chapters on light and pressure (D44, which amends D4). The Lab returns with
+the decompression simulator. The simulator and dive planning come after V1,
+and the Lab is never a dive-planning tool. Whether V1 says anywhere that the
+simulator is planned, as the mock-up's Lab card does, is not stated.
 
-What `web/mockup/lab.html` computes today:
+What the mock-up computes, in the "101" openers `#light` and `#pressure` of
+`web/mockup/science.html` (`web/mockup/lab.html` holds the same two tools):
 
 | Instrument | Input | Rule in the mock-up |
 |---|---|---|
@@ -26,20 +29,20 @@ from, how a test holds them, and what the later engine must prove.
 
 ## Use cases
 
-- A student quotes a figure from the Lab and asks where it comes from.
+- A student quotes a figure from an instrument and asks where it comes from.
 - A reader goes from the light lesson on Science to the slider.
 - A diver must find nothing that reads as advice about a dive.
 
 ## Goals
 
 1. Every number an instrument shows traces to a named source (ADR-011).
-2. The Lab and Science never give two answers to one question.
+2. An instrument and the Science text never give two answers to one question.
 3. A test fails when a formula or a constant changes.
 4. The instruments work with no platform and no route.
 
 ## Constraints
 
-- The Lab's tools run in the browser from constants in the code and call no
+- The two instruments run in the browser from constants in the code and call no
   route (TA §components/lab-engines).
 - Nothing is saved (TA §constraints/no-browser-storage).
 - Decompression modules are tested against published dive profiles, and a
@@ -50,9 +53,9 @@ from, how a test holds them, and what the later engine must prove.
 ### 1. Pure functions, constants with their source
 
 Each instrument is a pure TypeScript function of depth in the web app, apart
-from its page. Each constant sits beside its citation, and the page shows that
-citation. The light figure on Science and the Lab slider read the same
-constants.
+from the page that shows it. Each constant sits beside its citation, and the
+page shows that citation. The light figure and the light slider on Science
+read the same constants.
 
 ### 2. Light: a sourced table of depths
 
@@ -70,10 +73,10 @@ before the engine's reference table is written:
 |---|---|
 | `web/mockup/science.html`, the text | "by 100 m only blue and some green are left" |
 | `web/mockup/science.html`, the figure's description | "green 50 m, blue past 100 m" |
-| `web/mockup/lab.html` | green disappears below 50 m, blue below 110 m |
+| The slider, in `web/mockup/science.html` and `web/mockup/lab.html` | green disappears below 50 m, blue below 110 m |
 
-So the Science text keeps green to 100 m, and the Lab and the Science figure
-end it at 50 m.
+So the Science text keeps green to 100 m, and the slider and the Science
+figure end it at 50 m.
 
 ### 3. Pressure: the rule of thumb, labelled
 
@@ -96,7 +99,7 @@ fixes English. Colour is never the only sign: each swatch carries its name.
 - A table of reference points in a data file, each with its source and the
   tolerance allowed, read by the unit tests.
 - The ends of each range and each threshold, on both sides of it.
-- A test that Science and the Lab read one set of constants.
+- A test that the figure and the slider on Science read one set of constants.
 - A browser test that moves each slider by keyboard and reads the result.
 
 ### 6. What the later decompression engine must prove
@@ -128,7 +131,7 @@ It is after V1 and waits for the validation of the reference engine (owner,
   fact (ADR-011), and the owner drops nothing that was added to the mock-up
   (decision D11), so each figure gets a source, and a missing one fails the
   build.
-- **Computing on a route.** Set aside: the Lab depends on no live data.
+- **Computing on a route.** Set aside: the instruments depend on no live data.
 
 ## Trade-offs
 
@@ -158,7 +161,7 @@ reference engine is validated.
 
 ## How this closes
 
-- ADR: the Lab's instruments, their formulas, sources and tests.
+- ADR: the two instruments, their formulas, sources and tests.
 - The engine's proof obligations of section 6 go into that later RFC.
 
 ## Links
@@ -169,5 +172,8 @@ reference engine is validated.
 
 ## Changelog
 
+- v0.3 · 2026-12-25 · In V1 the two instruments are shown inside Science and
+  there is no Lab item (D44); title and scope say so. The engine and its tests
+  are unchanged.
 - v0.2 · 2026-12-24 · Closing slice named: part 1, the static site (D20). The disagreement on green light stated with both figures as the mock-up has them; a missing source fails the build (D11).
 - v0.1 · 2026-12-24 · First draft, in the definition pass.

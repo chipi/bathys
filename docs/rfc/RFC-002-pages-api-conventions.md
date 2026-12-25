@@ -1,6 +1,6 @@
 # RFC-002 — The pages' API: conventions, errors, paging, caching, versioning
 
-> **Status** · Draft v0.2  
+> **Status** · Draft v0.3  
 > **TA anchor** · TA §contracts/read-api · TA §contracts/route-table · TA §contracts/evidence-record · TA §constraints/rights-never-inferred · TA §constraints/own-origin-only  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-017](RFC-017-the-spike.md), RFC-011 (tiles), RFC-014 (sources), RFC-015 (the web application), ADR-003, PA §promises/open-data-with-terms  
 > **Closes into** · ADR (pending)  
@@ -19,8 +19,7 @@ The owner decided that every Globe layer, the daily maps included, comes
 from a route (D8). The daily maps come as picture tiles with a separate
 call for the value under the cursor (D14). Protected-area outlines are the
 one exception: they are static tiles (D15). That makes payload size and
-caching part of the contract, not a later tuning. D-numbers and O-numbers
-are rows of the
+caching part of the contract, not a later tuning. D-numbers are rows of the
 [owner's decisions](../wip/2026-12-24-owner-decisions.md).
 
 Paths to platform code below are relative to `src/podcast_scraper/` in
@@ -94,6 +93,33 @@ error codes of Bathys's own are needed.
 - A limit has a default and a maximum fixed in code; a larger value is a
   422.
 
+### The data state and the heatwave baseline
+
+A route that returns a dated value says its `state`, `current`, `late` or
+`unavailable` (D35; TA §contracts/route-table). The route computes it when it
+answers, by the rule of [RFC-001](RFC-001-scheduled-jobs-and-run-record.md)
+§6; the page draws the mark and computes nothing. `unavailable` is an answer
+of 200 with a null value or an empty list, so it is not an error. When the
+request itself fails, the page shows unavailable on its own. A source with no
+terms read is left out of the answer (D19).
+
+`baseline` is the query parameter of routes 1, 4 and 5 (D37), one of
+`1982-2011` and `1991-2020`:
+
+- proposed: without it the answer is for `1982-2011`, and any other value is
+  a 422;
+- every answer of those routes names the `baseline` it used;
+- the web app always sends it, so one answer has one address in a shared
+  cache, and a change of default cannot serve a reader the other baseline
+  from a cache;
+- the query string is part of the cache key at the delivery network;
+- the parameter chooses nothing for the anomaly maps and series, which keep
+  the provider's 1971-2000, or for Coral Reef Watch's alerts, which keep its
+  own;
+- routes 6, 7 and 8 take no parameter and name events of the default
+  baseline, so that one heatwave is not listed twice. This is a proposal of
+  this RFC.
+
 ### 4. Bounds and paging
 
 No route pages and none returns everything: each answer is bounded by a
@@ -147,8 +173,9 @@ The map does not travel as data. At the fine grid it is about 90 MB a day
 - route 22 serves the globe picture of Pulse for a revision (proposed in
   TA §components/rendered-assets).
 
-One variable and one day are 42 tiles
-([RFC-011](RFC-011-tiles.md) §3). Their size in bytes and the latency of
+One OISST variable and one day are 42 tiles
+([RFC-011](RFC-011-tiles.md) §3). Surface currents and chlorophyll travel the
+same way once their sources' terms are read (D30; D19). Their size in bytes and the latency of
 the calls are not measured; the spike measures them
 ([RFC-017](RFC-017-the-spike.md), step 9).
 
@@ -166,7 +193,7 @@ numbers are proposals to be measured.
 
 | Answer | Routes | Browser `max-age` | Shared `s-maxage` |
 |---|---|---|---|
-| Changes daily | 1, 2, 4 to 8, 10, 20, 21 | 5 min | 15 min |
+| Changes daily | 1, 2, 4 to 8, 10, 20, 21, 23 | 5 min | 15 min |
 | A frame or value of a day that can still change | 3 and 19, preliminary or younger than 30 days | 5 min | 15 min |
 | A frame or value of a final day | 3 and 19, otherwise | 1 day | 7 days |
 | A picture under its revision | 18, 22 | 1 year, `immutable` | 1 year |
@@ -190,6 +217,11 @@ network matter and is not assumed.
 
 An `ETag` computed from the body saves bytes and not database reads. The
 shared cache is what saves the reads.
+
+A `state` is part of the body, so it can be as old as the lifetime above: a
+quarter of an hour for a daily answer and a day for a weekly or monthly one.
+A past day's frame or value is never `late` (RFC-001 §6), so its long
+lifetime holds no stale state.
 
 ### 7. Versioning
 
@@ -231,7 +263,13 @@ The application serves its schema at FastAPI's default address
 ### 10. What the edge forwards
 
 `GET` requests under `/api/app/ocean/`, and nothing else of the
-platform's API (owner, 2026-12-24). The public posture also mounts
+platform's API (owner, 2026-12-24), with one proposed addition that D33
+needs: the share pictures of events, which the platform draws outside that
+prefix (under `/og/`; TA §contracts/event-share-picture). Such a picture is
+one per event and shows no more than the event's page does. Its cache
+lifetime has to let a retraction through, so it is not `immutable` unless its
+address carries a revision. How the platform's seam addresses and caches it
+is not verified. The public posture also mounts
 health, version and account routes (`server/app.py:259-300`), and a
 metrics endpoint when metrics are on (`server/app.py:628-690`); none of
 them, nor the schema, is forwarded. Analytics (RFC-009) is another
@@ -285,8 +323,9 @@ route that never holds the data ends the matter. So:
   provider's record;
 - the shapes of protected areas are never sent: they are drawn into
   static tiles, and route 14 gives the name and category of the area at a
-  point, with no geometry (D15). Whether that is within the provider's
-  terms is open (O73);
+  point, with no geometry (D15). The layer and the route's answer are absent
+  until the provider's current terms are read in full and the reading is
+  written down (D51);
 - non-commercial records are shown, marked and recorded so that they can
   be removed in one pass (D16; TA §constraints/rights-never-inferred), and
   travel with their licence named. What a provider's own terms allow is
@@ -347,6 +386,13 @@ what it can against a local edge.
 - **A long series refused, and fetched by the page a year at a time.** It
   keeps one step in the contract. Set aside: one chart then takes about 45
   calls.
+- **The baseline in the path, or a route per baseline.** The cache key is
+  then the path alone. Set aside: the same resource under two readings, which
+  a parameter names without new routes.
+- **Both baselines in every answer.** No parameter and no second call. Set
+  aside: it doubles the event lists for a switch few readers move.
+- **The page working out `late` itself.** No state in any answer. Set aside:
+  the page does not know when a job last succeeded.
 - **Cursor paging on every list.** Set aside: no page walks a list to its
   end, and it is a tool for copying.
 - **Types written by hand in the web app.** Set aside: two descriptions
@@ -373,14 +419,13 @@ what it can against a local edge.
 2. Does a monthly series over the whole record count as a route that
    returns everything (D13)? This RFC reads it as a coarser answer and not
    the data held.
-3. Which days V1 holds, and so what the long ranges draw (open: O25).
-4. Whether a provider's error estimate is returned (open: O34).
-5. Whether drawing protected areas into tiles and answering point lookups
-   is within the provider's terms (open: O73).
-6. Who may call the routes beyond Bathys's pages is still to be decided
+3. Which baseline is the default of routes 1, 4 and 5 (`1982-2011`
+   proposed)?
+4. Who may call the routes beyond Bathys's pages is still to be decided
    (OQ-15). This proposal offers no one else support.
-7. Are types for the web app generated from the schema? That needs a new
-   development dependency (open: O92).
+5. Are types for the web app generated from the schema? That needs a new
+   development dependency and its approval; D23 covers the web framework and
+   what the extension needs.
 
 ## Closing evidence
 
@@ -410,6 +455,11 @@ per route on the gating phone over a slow link; and the measurements under
 
 ## Changelog
 
+- v0.3 · 2026-12-25 · New conventions: `state` on dated values (D35) and the
+  `baseline` parameter with its caching (D37); route 23 in the daily class
+  (D34); the event's share picture at the edge (D33); currents and
+  chlorophyll as picture tiles (D30); protected areas wait for their terms
+  (D51); open questions closed by D23, D31, D36 and D51 removed.
 - v0.2 · 2026-12-24 · Daily maps are picture tiles with a value call (D14;
   routes 3 and 18 to 20); every route capped, with a default window and cap
   for the series, and no route returns everything (D13); the access
