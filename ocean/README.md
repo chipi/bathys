@@ -68,11 +68,32 @@ dead process left `running` turns `stale` when the worker or the job next starts
 For test runs: `OCEAN_JOB_DAY=YYYY-MM-DD` pins the scheduled job to one day, and
 `OCEAN_TEST_FAIL_FIRST_ATTEMPT=1` fails the first attempt of each period.
 
+## Daily maps
+
+`tiles-render` draws one stored day of sea surface temperature from its raw file: 42 PNG tiles of 256 px
+(levels 0 to 2 of the geographic scheme, north up, land transparent) and the value and error grids, under
+`$OCEAN_DATA_DIR/maps/sst/{day}/{rev}/`. It is run by hand; no job renders yet. The revision is a hash of the
+raw file's checksum and the rendering, the Pillow and zlib versions included, so an unchanged day renders to the
+same revision and bytes. Older revisions stay on disk and stay served.
+
+```bash
+.venv/bin/python -m podcast_scraper.cli tiles-render --day 2026-07-31
+.venv/bin/python -m podcast_scraper.cli dataset-show --dataset noaa-oisst-v2.1-avhrr --show yes \
+  --basis "BA-03 §1.3"
+```
+
+The render adds the dataset's row with `show` at `to_verify`, and the map routes answer 404 until
+`dataset-show` clears it.
+
+The public server only reads `maps/`; a deployment mounts it read-only there.
+
 ## Routes
 
 All are `GET` under `/api/app/ocean` (TA §contracts/route-table): `/places/{place_id}/timeline` (route 8),
 `/events/{event_id}` (route 5, without the lists whose tables do not exist),
-`/release` (route 17), `/protected-areas/at?lat=&lon=` (route 14) and the prototype's `/oisst/{day}`. The server
+`/release` (route 17), `/protected-areas/at?lat=&lon=` (route 14), the daily maps (`/maps/{variable}/{day}`,
+route 3; `/maps/{variable}/{day}/{rev}/{z}/{x}/{y}.png`, route 18; `/maps/{variable}/{day}/value?lat=&lon=`,
+route 19; `/maps/{variable}?from=&to=`, route 20) and the prototype's `/oisst/{day}`. The server
 refuses to open a database that is behind the newest migration, so run `db upgrade` after pulling.
 
 In the public posture (`PODCAST_SERVE_APP_ONLY=1`) the platform answers every route here with 503 unless

@@ -6,9 +6,10 @@ from datetime import date
 
 from fastapi import APIRouter, HTTPException, Query
 
-from . import areas, events, timeline
+from . import areas, events, maps, timeline
 
 router = APIRouter(prefix="/ocean", tags=["ocean"])
+router.include_router(maps.router)
 router.include_router(timeline.router)
 router.include_router(areas.router)
 router.include_router(events.router)

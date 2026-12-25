@@ -62,6 +62,21 @@ ocean_observation = Table(
     Column("evidence_id", Integer, ForeignKey("ocean_evidence.id"), nullable=False),
 )
 
+ocean_map_day = Table(
+    "ocean_map_day",
+    metadata,
+    Column("variable", Text, primary_key=True),
+    Column("day", Date, primary_key=True),
+    Column("rev", Text, nullable=False),
+    Column("unit", Text, nullable=False),
+    Column("climatology", Text),
+    Column("product_state", Text),
+    Column("palette_version", Text, nullable=False),
+    Column("max_zoom", Integer, nullable=False),
+    Column("rendered_at", DateTime(timezone=True), nullable=False),
+    Column("evidence_id", Integer, ForeignKey("ocean_evidence.id"), nullable=False),
+)
+
 ocean_import = Table(
     "ocean_import",
     metadata,
