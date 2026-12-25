@@ -9,13 +9,13 @@
 
   // The instruments that used to be the Lab's (D44), and the echo timer. One card each.
   const TOOLS = {
-    light: `<figure class="sc-chart"><div class="absorb" role="img" aria-label="Depth at which about 1 % of each colour of sunlight is left in the clearest ocean water: red about 15 m, orange 20 m, yellow 45 m, green 70 m, blue 250 m">
-        <span style="--c:#ff5a4a;--d:5%">red</span><span style="--c:#ff9a3c;--d:7%">orange</span><span style="--c:#ffd84a;--d:15%">yellow</span><span style="--c:#5ef2a0;--d:23%">green</span><span style="--c:#3fa0ff;--d:83%">blue</span></div>
+    light: `<figure class="sc-chart"><div class="absorb" role="img" aria-label="Depth at which about 1 % of each colour of sunlight is left in the clearest ocean water: red about 15 m, orange 19 m, yellow 49 m, green 70 m, blue 250 m">
+        <span style="--c:#ff5a4a;--d:5%">red</span><span style="--c:#ff9a3c;--d:6.3%">orange</span><span style="--c:#ffd84a;--d:16.3%">yellow</span><span style="--c:#5ef2a0;--d:23.3%">green</span><span style="--c:#3fa0ff;--d:83%">blue</span></div>
         <div class="axis"><span>0 m</span><span>150 m</span><span>300 m</span></div>
         <figcaption class="stamp">Depth at which about 1 % of each colour is left in the clearest ocean water (at 620, 600, 575, 550 and 475 nm). Our calculation from the values compiled by Smith and Baker (1981); approximate, and shallower near coasts.</figcaption></figure>
       <div class="lab-tool sc-tool"><h3>Try it: light at depth</h3>
         <label class="lab-l" for="d1">Depth <output id="o1" class="mono">10 m</output></label><input id="d1" type="range" min="0" max="300" value="10" step="1">
-        <div class="lab-swatches" id="sw" aria-live="polite"><span data-r="15" style="--c:#ff5a4a">red</span><span data-r="20" style="--c:#ff9a3c">orange</span><span data-r="45" style="--c:#ffd84a">yellow</span><span data-r="70" style="--c:#5ef2a0">green</span><span data-r="250" style="--c:#3fa0ff">blue</span></div>
+        <div class="lab-swatches" id="sw" aria-live="polite"><span data-r="15" style="--c:#ff5a4a">red</span><span data-r="19" style="--c:#ff9a3c">orange</span><span data-r="49" style="--c:#ffd84a">yellow</span><span data-r="70" style="--c:#5ef2a0">green</span><span data-r="250" style="--c:#3fa0ff">blue</span></div>
         <p class="stamp">A colour is shown while more than about 1 % of it is left, in the clearest ocean water. Faint blue goes on far deeper. Coastal water takes the colours sooner and in a different order.</p></div>`,
     pressure: `<div class="lab-tool sc-tool"><h3>Try it: pressure at depth</h3>
         <label class="lab-l" for="d2">Depth <output id="o2" class="mono">10 m</output></label><input id="d2" type="range" min="0" max="10935" value="10" step="5">
