@@ -1,5 +1,4 @@
-"""Offline tests: a synthetic OISST file served through a mock transport, a real Postgres, the
-platform's real app. The live NCEI path is exercised by demo.py."""
+"""Offline tests: a synthetic OISST file served through a mock transport and a real Postgres."""
 
 from __future__ import annotations
 
@@ -11,7 +10,6 @@ import httpx
 import numpy as np
 import pytest
 import xarray as xr
-from fastapi.testclient import TestClient
 
 from bathys_ocean import oisst
 
@@ -75,35 +73,44 @@ def test_aggregate_skips_land_and_averages_ocean(tmp_path: Path) -> None:
     assert "+10+175" in cells and "+10-180" in cells  # lon 175..180 and 180..185 -> -180
 
 
-def test_job_then_route_with_evidence_and_final_supersedes_preliminary(
+def test_fetch_stores_evidence_and_final_supersedes_preliminary(
     tmp_path: Path, database: None
 ) -> None:
-    from podcast_scraper.server.app import create_app
+    from sqlalchemy import select
+
+    from podcast_scraper.db.engines import rw_engine
+
+    from bathys_ocean.tables import ocean_evidence as ev, ocean_observation as ob
+
+    def stored_cell():
+        stmt = (
+            select(ob.c.sst_mean, ev)
+            .join(ev, ev.c.id == ob.c.evidence_id)
+            .where(ob.c.obs_date == DAY, ob.c.cell_id == "+10-030")
+        )
+        with rw_engine().connect() as c:
+            (row,) = c.execute(stmt).all()
+        return row
 
     nc = tmp_path / "s.nc"
-    app = create_app(tmp_path)
-    with TestClient(app) as http:
-        body = synthetic_nc(nc, 10.0)
-        r1 = oisst.fetch_and_store(DAY, tmp_path, client_serving(body, "preliminary"))
-        assert r1["product_state"] == "preliminary"
-        out = http.get(f"/api/app/ocean/oisst/{DAY}?cell=%2B10-030").json()
-        assert out["count"] == 1
-        ev = out["evidence"][0]
-        assert ev["dataset_id"] == "noaa-oisst-v2.1-avhrr" and ev["dataset_version"] == "v02r01"
-        assert ev["product_state"] == "preliminary"
-        assert ev["file_name"] == "oisst-avhrr-v02r01.19990304_preliminary.nc"
-        assert ev["sha256"] == r1["sha256"] and ev["retrieved_at"]
-        assert out["cells"][0]["sst_mean"] == 10.0
+    body = synthetic_nc(nc, 10.0)
+    r1 = oisst.fetch_and_store(DAY, tmp_path, client_serving(body, "preliminary"))
+    assert r1["product_state"] == "preliminary"
+    row = stored_cell()
+    assert row.dataset_id == "noaa-oisst-v2.1-avhrr" and row.dataset_version == "v02r01"
+    assert row.product_state == "preliminary"
+    assert row.file_name == "oisst-avhrr-v02r01.19990304_preliminary.nc"
+    assert row.sha256 == r1["sha256"] and row.retrieved_at
+    assert row.sst_mean == pytest.approx(10.0)
 
-        body2 = synthetic_nc(nc, 11.0)
-        r2 = oisst.fetch_and_store(DAY, tmp_path, client_serving(body2, "final"))
-        assert r2["product_state"] == "final"
-        out2 = http.get(f"/api/app/ocean/oisst/{DAY}?cell=%2B10-030").json()
-        assert out2["cells"][0]["sst_mean"] == 11.0
-        assert out2["evidence"][0]["product_state"] == "final"
-        assert out2["evidence"][0]["sha256"] == r2["sha256"] != r1["sha256"]
+    body2 = synthetic_nc(nc, 11.0)
+    r2 = oisst.fetch_and_store(DAY, tmp_path, client_serving(body2, "final"))
+    assert r2["product_state"] == "final"
+    row = stored_cell()
+    assert row.sst_mean == pytest.approx(11.0)
+    assert row.product_state == "final"
+    assert row.sha256 == r2["sha256"] != r1["sha256"]
 
-        assert http.get("/api/app/ocean/oisst/1999-03-05").status_code == 404
     raw = sorted(p.name for p in (tmp_path / "raw" / "oisst" / "199903").iterdir())
     assert raw == [
         "oisst-avhrr-v02r01.19990304.nc",

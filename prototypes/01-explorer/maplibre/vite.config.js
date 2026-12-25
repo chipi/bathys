@@ -30,4 +30,4 @@ function mountsPlugin() {
   };
 }
 
-export default defineConfig({ plugins: [mountsPlugin()], server: { host: true, allowedHosts: ['.ts.net'], fs: { allow: ['..'] } }, preview: { host: true, allowedHosts: ['.ts.net'] }, build: { target: 'esnext', chunkSizeWarningLimit: 6000 } });
+export default defineConfig({ plugins: [mountsPlugin()], server: { host: true, fs: { allow: ['..'] } }, preview: { host: true }, build: { target: 'esnext', chunkSizeWarningLimit: 6000 } });

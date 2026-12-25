@@ -227,3 +227,28 @@ def test_days_list_with_a_day_removed(stored, http: TestClient) -> None:
     assert http.get(url, params={"from": "1999-01-01", "to": "2000-01-02"}).status_code == 422
     assert http.get(url, params={"from": "1999-03-05", "to": "1999-03-04"}).status_code == 422
     assert http.get("/api/app/ocean/maps/anom").json()["state"] == "unavailable"
+
+
+def test_tiles_render_records_its_run(stored) -> None:
+    from sqlalchemy import select
+
+    from podcast_scraper.db.engines import rw_engine
+
+    from bathys_ocean.tables import ocean_run
+
+    stored(DAY)
+    with rw_engine().begin() as c:
+        c.execute(ocean_run.delete())
+    log = logging.getLogger("test")
+    assert tiles.run_cli(tiles.parse(["--day", str(DAY)]), log) == 0
+    assert tiles.run_cli(tiles.parse(["--day", "1999-03-05"]), log) == 1
+
+    with rw_engine().connect() as c:
+        rows = c.execute(select(ocean_run).order_by(ocean_run.c.id)).all()
+    got = [(r.job, r.dataset_id, r.source_period, r.attempt, r.status, r.records_written) for r in rows]
+    assert got == [
+        ("tiles.render", oisst.DATASET_ID, str(DAY), 1, "succeeded", 1),
+        ("tiles.render", oisst.DATASET_ID, "1999-03-05", 1, "failed", 0),
+    ]
+    assert all(r.finished_at for r in rows)
+    assert rows[1].error.startswith("LookupError: no day 1999-03-05")
