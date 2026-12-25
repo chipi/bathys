@@ -35,7 +35,7 @@ RFC-005 is not used.
 | [RFC-014](RFC-014-sources.md) | Sources: each dataset, what is fetched, how often, into which table | Draft v0.4 |
 | [RFC-015](RFC-015-web-application.md) | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.6 |
 | [RFC-016](RFC-016-development-and-operations.md) | Development and operations | Draft v0.4 |
-| [RFC-017](RFC-017-the-spike.md) | The spike: one kind end to end, with an exit test of measured results | Draft v0.4 |
+| [RFC-017](RFC-017-the-spike.md) | The spike: one kind end to end, with an exit test of measured results | Draft v0.5 |
 | [RFC-018](RFC-018-lab-engines.md) | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.4 |
 
 The platform's own RFC on non-text content types is written in the
