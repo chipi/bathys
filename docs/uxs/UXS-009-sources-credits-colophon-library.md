@@ -1,6 +1,6 @@
 # UXS-009 — Sources and credits, Credits, Colophon and Library
 
-> **Status** · Draft v0.4 · 2026-12-25  
+> **Status** · Draft v0.5 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/sources.html`, `credits.html`,
 > `colophon.html`, `library.html`, `prov.js`, `mockup.js`, `base.css`, `flavors.css`, and the records in `data/`)  
 > **IA anchor** · IA §surfaces/data · IA §url-structure · IA §shell-regions · IA §shared-tokens  
@@ -213,8 +213,20 @@ Static appearance per state. No timing and no transitions.
 - [ ] No console errors, and no horizontal page scroll at 390px.
 - [ ] Each of the eight states above matches the mock-up.
 
+## As built
+
+The pages Part 1 builds differ from this contract as listed. The list is what the builders reported (commit messages
+of 2026-12-25) and the code shows; the document has not been verified against the built pages.
+
+- The Sources page (`/data`) has the table's headings and a line saying the list of datasets is not available yet.
+- Credits, Colophon and Library are generated from the content.
+- The Colophon says only what holds today.
+- The Library has a group "Unsorted" for sources with no kind, the last, and each link says no check date is recorded.
+- Our drawings are shown on Credits as CC BY 4.0, from the footer's statement; their records hold no licence.
+
 ## Changelog
 
+- v0.5 · 2026-12-26 · "As built": where Part 1's pages differ. The contract is unchanged.
 - v0.4 · 2026-12-25 · The Writing section names the independent review, not the owner's (D102, ADR-018).
 - v0.3 · 2026-12-25 · The Library by kind of source without audit codes, and datasets on Credits, specified where drawn
   and named where not (D47); the Colophon's one statement with its count and no brief (D49); non-commercial and

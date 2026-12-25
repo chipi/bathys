@@ -1,6 +1,6 @@
 # RFC-012 — Search: a static index in V1, and what platform search needs after it
 
-> **Status** · Draft v0.7  
+> **Status** · Draft v0.8  
 > **TA anchor** · TA §components/search-index · TA §components/web-app · TA §components/translation-step · TA §constraints/own-origin-only · TA §constraints/no-browser-storage  
 > **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), RFC-004 (the content model), RFC-013 (translation), RFC-015 (the web application), BA-04 §7.1  
 > **Closes into** · ADR (pending): the static search index  
@@ -278,6 +278,37 @@ the index on the public server. Its cost there is not measured.
 6. Whether captions, credit lines and the labels drawn over pictures count as
    an article's or an entry's words.
 
+## What the Part 1 build does
+
+The index of §1 to §4 is built (commit `5db4bf7`;
+`web/src/lib/server/search-index.ts`, `web/src/lib/search/`; TA
+§components/search-index). Where it differs from the proposal:
+
+- A record is made for every Atlas entry, feature article, story, science
+  section, full science article, glossary term and page. None is made for a data
+  source, since no dataset list exists.
+- Aliases are a short name, a scientific name with and without its authority,
+  and the halves of a glossary term such as "AUV (Autonomous Underwater
+  Vehicle)". No kind descriptor states what is text; the code does.
+- Exhibit captions and a story's evidence notes are text. Picture captions and
+  credit lines are not.
+- The word files and passage files carry a content hash; `names.json` does not.
+  There is no locale in the address of any of them.
+- Names and then the word files are fetched when the dialog opens. A group shows
+  four results and offers the rest. With scripts off the search button does
+  nothing.
+
+A build of commit `42c6b58` gives:
+
+| Part | Files | Bytes | Gzipped |
+|---|---|---|---|
+| Names | 1 | 33,377 | 11,769 |
+| Words | 8, the largest 63,024 bytes | 346,402 | 116,249 |
+| Passages | 181 | 327,700 | 154,804 |
+
+The gzipped figures are the files compressed one by one by a script, not bytes
+measured on a connection. A real phone on a slow connection was not tried.
+
 ## Closing evidence
 
 At the gate of part 1, the static site:
@@ -300,6 +331,23 @@ At the gate of part 1, the static site:
 
 No pass mark is set for a size or a time.
 
+State on 2026-12-26. The tests are
+`web/src/lib/server/search-index.test.ts` and
+`web/src/lib/search/search.test.ts`, which `make web-check` runs; both files
+pass, 43 tests.
+
+| Evidence | State |
+|---|---|
+| Sizes of the three parts, the number of word files, the largest | Measured, above |
+| The time the index adds to the build | Not measured |
+| A fixed list of queries with the expected first result, each body result with a snippet that holds the word | Exists: 19 queries for the first result, and five words found only in text, each with its snippet |
+| The files and compressed bytes fetched for each query | Not recorded per query. A test shows that the names and word files asked for are the same whatever is searched, each once; which passage files follow depends on the results shown |
+| No request carries the query or a whole word of it | Exists in part: the loader test above. No test reads the passage requests of a session |
+| The time to first name results and first text results on the gating phone over a slow connection | Not done: no real phone was tried |
+| A build that fails when a shown entry is missing from the index, or the reverse, and when a word planted in an article's last block is not found | Exists as tests, not as a step of the build: every reachable page and no other, also under the release flag; a planted word in the last block of a feature article, a science article and a story |
+
+The RFC stays open on the phone measurement.
+
 The platform requirement closes separately, after V1, when the platform can
 index an extension's records and one place or event is found by a run.
 
@@ -318,6 +366,8 @@ index an extension's records and one place or event is found by a run.
 
 ## Changelog
 
+- v0.8 · 2026-12-26 · What the Part 1 build does and where it differs from the proposal, the sizes of one build,
+  and which closing evidence exists. No phone was tried; not closed.
 - v0.7 · 2026-12-25 · Consolidation (D60): science sections and science articles
   replace "Science chapter", with the addresses RFC-015 proposes; the measured
   count of feature articles is dated.

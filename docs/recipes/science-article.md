@@ -17,10 +17,10 @@ article: "Blue whale" is the Atlas, "How whales dive deep" is Science.
 | 1. Place it | Its science section, its id, its title | `content/science-section/<section>.json` |
 | 2. Source pack | Facts with a source and a read-mark each | `docs/research/YYYY-MM-DD-science-article-<id>.md` |
 | 3. Write | The article in the one shape | `content/science-article/<id>.json` |
-| 4. Pictures | One opening picture; up to two explainers; a diagram by code | `web/mockup/img/science/`, the two graphics records |
+| 4. Pictures | One opening picture; up to two explainers; a diagram by code | `web/static/media/`, the two graphics records |
 | 5. Links both ways | "See it now", the Atlas, the words, the way on | The article's `live`, `relations`, `terms` and `more` |
 | 6. Scientific review | A review file, every mark resolved | `docs/research/…-review.md` |
-| 7. Checks | No page error, no overflow, the docs check | See Verification |
+| 7. Checks | No page error, no overflow, the content, web and docs checks | See Verification |
 
 An article is not finished until step 6 is done by someone who did not write it.
 
@@ -29,7 +29,7 @@ Who does what when the writing is delegated.
 | Who | Does | Files |
 |---|---|---|
 | The writer | Steps 1 to 3 and 7; the article's own links of step 5; the briefs for the pictures, with each explainer's alt text, marks, key and caption filled into `figs` | The pack, `content/science-article/<id>.json`, the research README, `mkdocs.yml` |
-| The coordinating session | The pictures, because they cost credits; new glossary terms; the links back from data views, Atlas entries and the Science Lens; sending the article to a reviewer | `img/science/`, the two graphics records, `content/lens.json`, `content/data-views.json`, BA-00 |
+| The coordinating session | The pictures, because they cost credits; new glossary terms; the links back from data views, Atlas entries and the Science Lens; sending the article to a reviewer | `web/static/media/`, the two graphics records, `content/lens.json`, `content/data-views.json`, BA-00 |
 | The reviewer | Step 6 | The review file |
 
 The writer lists in the pack what it needs from the coordinating session: terms to add to the glossary, links back
@@ -173,7 +173,7 @@ picture before using it, against the brief and against what the science says: a 
 where nature has none says so in its caption, or is drawn again.
 
 Each generated picture gets two records, as the [house graphics](house-graphics.md) recipe gives them: the served
-one in `web/mockup/data/graphics.json` without model, brief or job, and the full one in
+one in `content/graphics.json` without model, brief or job, and the full one in
 `docs/recipes/house-graphics-records.json`.
 
 ### 5. Links both ways
@@ -212,10 +212,13 @@ until then it is `false`.
 
 ```bash
 make content-check
+make web-check
 make docs-check
 ```
 
-No page of the site shows a science article yet, so the check of the files is the check of the article.
+Then run `make web-check` and open `/science/{section}/{article}` (`npm run dev` in `web/`) at 1440px and at 390px:
+no console error, no sideways scroll, every part, figure, term and link in place. "See it now" shows its figures as
+unavailable: no route gives one yet. A release build gives an article with no recorded review no page (ADR-019).
 
 Before the review, count: every paper named in the text is in `sources`; the prose is 600 to 900 words.
 

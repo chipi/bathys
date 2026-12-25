@@ -1,6 +1,6 @@
 # RFC-016 — Development and operations: layout, gates, local environment and the platform pin
 
-> **Status** · Draft v0.10  
+> **Status** · Draft v0.11  
 > **TA anchor** · TA §components/stack-folder · TA §components/ocean-extension · TA §components/web-app · TA §constraints/public-only · TA §constraints/one-way-dependency · TA §stack  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-004](RFC-004-content-model.md), [RFC-017](RFC-017-the-spike.md), RFC-015 (the web application), ADR-013, ADR-015, [path to build](../wip/2026-12-24-path-to-build.md) §7.2  
 > **Closes into** · ADR (pending)  
@@ -69,7 +69,7 @@ is its practice in general terms, with no file, line or commit.
 ## What exists
 
 - `ocean/`, `web/`, `content/` and `stack/`, as section 1 lists them.
-- The make targets of section 2, all but `lighthouse`, in the `Makefile`, with
+- The make targets of section 2, in the `Makefile` (there is no `lighthouse` target), with
   `docs-serve`, `mockup-install` and `mockup-shots` beside them.
 - Six workflows on GitHub-hosted runners: Web, Content, Ocean, Stack, Docs and
   Secret scan. All six passed on commit `2aa760c` (2026-12-25). How the
@@ -84,7 +84,7 @@ is its practice in general terms, with no file, line or commit.
 
 Not built:
 
-- A `lighthouse` target: the app has one plain page.
+- A `lighthouse` target.
 - A type check of the Python code: no tool for it is installed.
 
 ## Proposed approach
@@ -119,6 +119,8 @@ this.
 | `docs-check` | Markdown lint, `scripts/docs_check.sh`, the strict build | Python 3 and `markdownlint` |
 | `web-check` | Format check, lint, `svelte-check`, Vitest and the production build | Node 22.17 or later of the 22 line, 24, or 26 and later (`web/package.json`); no platform |
 | `content-check` | `scripts/content_check.py` with the source check off (schemas and links by id), then the check's own tests | A Python with `jsonschema` and `pytest` |
+| `release-check` | `scripts/content_check.py` with the source check on | A Python with `jsonschema` |
+| `release-build` | `release-check`, then the site build with `BATHYS_RELEASE=1` | Both of the above |
 | `ocean-check` | `format-check`, `lint` and the extension's tests, the migration check among them, on a database made for the run (`test-db-up`, `test-db-down`) | `ocean/.venv` and a container engine |
 | `stack-test` | The built site, the server in the public posture and the web server of `stack/`, with three browser checks | `ocean/.venv`, a container engine and Playwright |
 | `secret-scan` | gitleaks on the history and on changes to tracked files; fails on a tracked `.env` | `gitleaks` |
@@ -130,15 +132,17 @@ Proposed and not built: a type check in `ocean-check`;
 provenance and credits (RFC-007) in `content-check`; translation staleness
 (RFC-013) once a second language is built, after V1; the unit tests of the two
 instruments (RFC-018) with their code; a `lighthouse` target for the mobile
-performance gate. The source check is off because no fact of a catalogue file
-names its source yet (D83); the facts are sourced in the files (D84), in
-parallel with review.
+performance gate. `content-check` runs with the source check off, so that a
+piece still to be reviewed does not turn CI red.
 
 **The release check** is `content_check.py` with the source check on (TA
-§contracts/curated-files, "What the checks ask"). While the site is built,
-pages show unsourced entries and nothing is at a public address; a release
-build fails on any unsourced fact (D99). No make target or workflow runs the
-release check, and no release build exists.
+§contracts/curated-files, "What the checks ask";
+[ADR-019](../adr/ADR-019-content-is-files-in-two-families.md)). While the site
+is built, pages show unsourced entries and nothing is at a public address; a
+release build fails on any unsourced fact (D99). `make release-build` runs the
+check and then the build with `BATHYS_RELEASE=1`. Neither is part of `ci-fast`
+or `ci`, and no workflow runs them, since a release is expected to fail while a
+feature article records no review.
 
 The platform and the player give the pattern. The platform has `format-check`,
 `lint`, `test-db-up`, `ci-fast` and `ci` (`Makefile:315`, `:319`, `:1553`,
@@ -265,6 +269,22 @@ A part of the build is done when:
 
 A part that is done is not released on its own: there is one V1 release.
 
+**Part 1 against this definition, 2026-12-26.** Part 1 is not done.
+
+| Line | State and evidence |
+|---|---|
+| Gates pass here and in CI on the pushed commit | In part: the commit message of `102ef95` states `make ci` with exit 0. All six workflows succeeded on `6393039` (`gh run list`); their result on `102ef95` is not recorded here |
+| The RFCs whose closing slice it is have their evidence | Not yet: RFC-004, RFC-007, RFC-009, RFC-012, RFC-015, RFC-016 and RFC-018 are open. No phone was tried (RFC-012) and analytics is not built (RFC-009) |
+| Each behaviour has a test that failed without it | Not verified. Tests exist beside the loaders, the search, the manifests and the routes; no record states that each failed first |
+| Run against the real thing it touches, with command and output recorded | In part: the builds and `make` results in the commit messages. The built site was not tried on a phone |
+| TA and the code agree, and a settled RFC is closed | In part: TA §contracts/open-points lists where they differ. ADR-019 records the content layout and release |
+| A page it adds matches the mock-up on a phone and a desktop | Not yet. No comparison is recorded, and the commits list differences (the UXS documents, "As built") |
+| Every picture, number and text shown has its source, or is absent | In part: the release check finds no unsourced fact; a source that names a fact is checked by review, not by a command. Our drawings are shown as CC BY 4.0 from the footer's statement, which their records do not hold |
+| The release build passes (D99) | Not yet: `make release-check` reports 7 faults, seven feature articles with no recorded review |
+
+The Science Lens, the last surface of Part 1, is built (commit `102ef95`), and D43 is not met: 32 pages have no
+note and 21 entry pages have one only behind the panel.
+
 ### 8. Where deployment begins
 
 This repository ends at what is built and tested: the source, the lock file,
@@ -339,6 +359,8 @@ that need the platform are shown green on real code at part 2.
 
 ## Changelog
 
+- v0.11 · 2026-12-26 · `release-check` and `release-build` exist and no workflow runs them (D99, ADR-019); Part 1
+  against the definition of done, line by line. Not closed.
 - v0.10 · 2026-12-25 · A release build refuses unsourced facts while the build shows them; part 1 is done when it passes
   (D99). The converter is removed (D101); Pillow is approved and not declared (D96).
 - v0.9 · 2026-12-25 · The build tools at their current major versions and the Node versions they need (D89).

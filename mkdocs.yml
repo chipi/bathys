@@ -85,6 +85,7 @@ nav:
       - "ADR-016 The day file and static ground tiles": adr/ADR-016-day-file-and-static-ground-tiles.md
       - "ADR-017 Twelve stories": adr/ADR-017-twelve-stories-cousteau-as-feature-articles.md
       - "ADR-018 The review is the release gate": adr/ADR-018-independent-review-is-the-release-gate.md
+      - "ADR-019 Content is files; a release is a stricter build": adr/ADR-019-content-is-files-in-two-families.md
   - Recipes:
       - recipes/index.md
       - "Feature article": recipes/feature-article.md
@@ -138,6 +139,7 @@ nav:
       - "Findings: revision 11, the consolidation": wip/findings/r11-consolidation.md
       - "Findings: revision 12, the MVP decisions": wip/findings/r12-mvp.md
       - "Findings: revision 13, D94 to D105 into the documents": wip/findings/r13-decisions-into-documents.md
+      - "Findings: revision 14, Part 1 into the documents": wip/findings/r14-part-1-into-documents.md
       - "Findings: the day file": wip/findings/day-file.md
       - "Findings: the move of organizations, pictures, graphics and glossary": wip/findings/m1-migration.md
       - "Findings: the move of places and species": wip/findings/m2-migration.md
@@ -250,6 +252,7 @@ nav:
       - "The sources of the fourteen facts decided by the owner: review": research/2026-12-25-owner-decided-facts-sources-review.md
       - "The sources of the science openings and the glossary": research/2026-12-25-openers-and-glossary-sources.md
       - "Feature article: Grand Congloué, scientific review": research/2026-12-25-grand-congloue-feature-article-review.md
+      - "The five corrected drawings: an independent check": research/2026-12-26-corrected-drawings-check.md
       - "CesiumJS best practices": research/2026-12-23-cesium-best-practices.md
       - "Rights check": research/2026-12-23-rights-check.md
       - "RFC-141 review": research/2026-12-23-rfc-141-review.md

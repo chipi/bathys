@@ -2,7 +2,8 @@
 
 ## BA-02 · Project Concept
 
-> v0.11 · Draft · December 2026
+> v0.12 · Draft · December 2026
+> What changed in v0.12 (2026-12-26): what Bathys passes on (D95).
 > What changed in v0.11 (2026-12-25): the release gate for drafted text (D102).
 > What changed in v0.10 (2026-12-25): data from 2020, a day's map as
 > one data file, twelve stories with Cousteau as feature articles
@@ -35,8 +36,9 @@
 > section 6). MCP comes later, not on day one. Papers are cited
 > sources, never ingested content.
 >
-> Owner decision, 2026-12-23: Bathys is not an API hub. It redistributes
-> no provider data: no public data API, no dataset downloads. The Data
+> Owner decision, 2026-12-23: Bathys is not an API hub: no public data
+> API, no dataset downloads; a provider's values reach its own pages only
+> where that dataset's terms allow it (D95; ADR-016). The Data
 > surface becomes "Sources and credits"; the reuse kit offers citations,
 > chart images and links, not data.
 >
@@ -86,7 +88,7 @@ describes what it is and how it works.
 **Public first, sources open (owner, 2026-12-23).** The audiences are the four of BA-01: the three of v0.2
 (curious non-specialist, the diver, the student or researcher) and the
 person who wants to know where the numbers come from. Bathys
-does not redistribute provider data. It shows where every number comes
+offers no provider data for download (D95; section 9). It shows where every number comes
 from and links to the provider's own download (section 9). An MCP
 server comes later and explains, with citations and links; it does not
 export data. Bathys has no analyst workspace, no accounts and no paid
@@ -965,8 +967,9 @@ Freediving module: O₂ depletion and CO₂ accumulation during breath-hold. Sha
 ### Sources and credits (`/data`)
 
 Where the numbers come from (owner, 2026-12-23). Bathys is not an API
-hub: it redistributes no provider data, offers no dataset downloads and
-no public data API. The page lists:
+hub: it offers no dataset downloads and no public data API, and passes a
+provider's values to its own pages only where that dataset's terms allow
+it (D95; ADR-016). The page lists:
 
 - **Sources** — each dataset with its provider, licence, version,
   coverage, the credit line it requires, and a link to the provider's
@@ -1122,12 +1125,13 @@ assistants comes later and explains with citations (BA-04 section 16).
 | **News site** | Bathys does not publish breaking news, does not write headlines, and does not rank events by attention. |
 | **News or literature aggregator** | Bathys does not collect, index or summarise news, papers, reports or podcasts. Papers are cited as sources only. |
 | **Commercial intelligence product** | No workspaces, watchlists, private data or paid tiers. The evidence is public. |
-| **API hub or data portal** | Bathys redistributes no provider data and offers no public data API or dataset downloads. Providers stay the source; Bathys links to them (owner, 2026-12-23). |
+| **API hub or data portal** | Bathys offers no public data API or dataset downloads; its own pages receive a provider's values only where the dataset's terms allow it (D95). Providers stay the source; Bathys links to them (owner, 2026-12-23). |
 
 ---
 
 ## Changelog
 
+- v0.12 · 2026-12-26 · "Redistributes no provider data" corrected to what D95 and ADR-016 allow.
 - v0.11 · 2026-12-25 · Drafted stories pass an independent scientific review, not the owner's (D102, ADR-018; §5).
 - v0.10 · 2026-12-25 · Data from 2020 and the long record in V2 (D93); a day's map is one data file (D95); twelve
   stories, Cousteau as feature articles (D90).
@@ -1142,4 +1146,4 @@ assistants comes later and explains with citations (BA-04 section 16).
 
 ---
 
-*Bathys — BA-02 Project Concept · v0.7 · December 2026*
+*Bathys — BA-02 Project Concept · v0.12 · December 2026*

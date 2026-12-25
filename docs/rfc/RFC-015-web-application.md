@@ -1,6 +1,6 @@
 # RFC-015 — The web application: prerendering, routing, the shell, the globe's loading
 
-> **Status** · Draft v0.10  
+> **Status** · Draft v0.11  
 > **TA anchor** · TA §components/web-app · TA §components/science-lens · TA §constraints/hermetic-build · TA §components/globe-engine · TA §components/search-index · TA §contracts/curated-files · TA §contracts/route-table · TA §constraints/no-browser-storage · TA §constraints/performance-gate · TA §stack  
 > **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [RFC-002](RFC-002-pages-api-conventions.md), RFC-004 (content model), [RFC-011](RFC-011-tiles.md), [RFC-012](RFC-012-search.md), [RFC-017](RFC-017-the-spike.md)  
 > **Closes into** · ADR (pending)  
@@ -34,9 +34,10 @@ carries over from the mock-up.
 ## What exists
 
 The spike built the first pages, and its code is kept (D23;
-[RFC-017](RFC-017-the-spike.md), steps 3, 4, 6 and 13). What is built, the
-schema check of every data file among it, is TA §components/web-app; its gate
-is `make web-check` (RFC-016 §2). No other page of the mock-up is built.
+[RFC-017](RFC-017-the-spike.md), steps 3, 4, 6 and 13). Part 1 builds on it, and
+its surfaces are built, the Science Lens last (commit `102ef95`). The routes, loaders, release flag and what is not built are TA
+§components/web-app; search is [RFC-012](RFC-012-search.md). The gate is
+`make web-check` (RFC-016 §2). The Globe and Pulse are placeholder pages.
 
 ## Use cases
 
@@ -80,7 +81,10 @@ file that no page links to is still built. A file that fails the check
 fails the build.
 
 What the loader checks today is TA §components/web-app. The build does not
-check that a fact has a source; that is `content-check`'s.
+check that a fact has a source; that is the content check's, and a release runs
+it before the build ([ADR-019](../adr/ADR-019-content-is-files-in-two-families.md)).
+The addresses of the science section and science article pages are built as this
+table has them; question 10 stays open until the owner decides them.
 
 | Address | Built from | Data at run time |
 |---|---|---|
@@ -204,9 +208,11 @@ matches nothing is ignored. None of this is built: the pages of the spike read
 no query, and every route call sends `baseline=1982-2011`.
 
 What the Lens is, its `lens=on` state and what it marks, is TA
-§components/science-lens (D5, D43). A prerendered page reads `lens=on` once it
-is in the browser. Whether marks are matched in the browser or resolved at
-build is open (question 6).
+§components/science-lens (D5, D43). A prerendered page reads `lens=on` Whether marks are matched in the browser or resolved at
+build is question 6. As built (commit `102ef95`) they are matched in the browser,
+from a prerendered term list fetched when the Lens is on; TA
+§components/science-lens states what is marked and which pages have no note
+(D43). The RFC has not closed on it.
 
 RFC-010 gives each track stop an id that can be part of the address. IA has
 no such query (question 2).
@@ -391,7 +397,7 @@ position (no browser storage), and its 3D code.
    §url-structure, D6)?
 5. Is there a build time above which the plan changes?
 6. Are the Science Lens's marks matched in the browser, or resolved at
-   build time?
+   build time? The build matches them in the browser.
 7. Which page does the Lighthouse gate measure, and does `/globe` have a
    budget of its own?
 8. What is the address of the Atlas panel opened over the Globe (D17)?
@@ -422,6 +428,17 @@ Two checks need later parts: an event address opened cold (Part 2), and the
 engine under its cap with Lighthouse on the gating phone (Part 3). They do
 not hold this RFC open.
 
+State on 2026-12-26:
+
+| Part 1 evidence | State |
+|---|---|
+| Panel and page from one component on every kind | Built: every entry page renders the entry panel, and `web/src/routes/atlas/atlas.test.ts` checks that a page is generated for every file and for no other id |
+| `lens=on` kept across followed links | In part: `web/src/routes/lens/list.test.ts` checks every address the top bar, the phone bar and the footer write; links inside a page are kept by the root layout, with no test of it |
+| No page but `/globe` carrying the engine, by a check on the output | Not yet: no engine is in the app and no check exists |
+| A build from a clean checkout with no network call, holding its pictures, the same output twice | Not yet: picture files are not tracked, no fetch command exists, and two builds are not compared |
+
+The RFC stays open.
+
 ## How this closes
 
 - ADR: the web application's routes, page-and-panel rule and data states.
@@ -436,6 +453,8 @@ not hold this RFC open.
 
 ## Changelog
 
+- v0.11 · 2026-12-26 · What Part 1 built is cited from TA, the Lens among it; the state of each piece of
+  closing evidence. Not closed.
 - v0.10 · 2026-12-25 · The build tools' major versions and what they change (D89, closes O101).
 - v0.9 · 2026-12-25 · Consolidation (D83, D84): the Science shapes are cited from
   TA, not RFC-004; written pieces move to files at the start of Part 1; the

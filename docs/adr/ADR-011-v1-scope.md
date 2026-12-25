@@ -1,6 +1,6 @@
 # ADR-011 — V1 is everything the mock-up shows, built in one pass, and shows only sourced entries
 
-> **Status** · Accepted; the number of stories superseded by [ADR-017](ADR-017-twelve-stories-cousteau-as-feature-articles.md)  
+> **Status** · Accepted; the number of stories superseded by [ADR-017](ADR-017-twelve-stories-cousteau-as-feature-articles.md); "a missing source fails the build" superseded by [ADR-019](ADR-019-content-is-files-in-two-families.md)  
 > **Date** · 2026-12-24  
 > **Decider** · the owner  
 > **TA anchor** · TA §constraints/every-number-has-evidence · TA §map  

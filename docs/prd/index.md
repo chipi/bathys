@@ -26,4 +26,4 @@ follows the surfaces, not a build order.
 | [PRD-004](PRD-004-atlas.md) | Atlas | Draft v0.4 |
 | [PRD-005](PRD-005-science.md) | Science | Draft v0.4 |
 | [PRD-006](PRD-006-lab.md) | Lab | Draft v0.3 |
-| [PRD-007](PRD-007-sources-and-credits.md) | Sources and credits | Draft v0.4 |
+| [PRD-007](PRD-007-sources-and-credits.md) | Sources and credits | Draft v0.5 |

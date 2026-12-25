@@ -1,6 +1,6 @@
 # UXS-001 — Atlas feature article
 
-> **Status** · Draft v0.3 · 2026-12-24  
+> **Status** · Draft v0.4 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up, `web/mockup/migration.html`)  
 > **IA anchor** · IA §surfaces/atlas · IA §topbar-patterns/global-bar · IA §shared-tokens  
 > **Related PRD** · PRD-004  
@@ -138,8 +138,21 @@ Static appearance per state. No timing and no transitions.
 - [ ] The page has no horizontal scroll at 390px and no console errors.
 - [ ] Each of the eight states above matches the mock-up.
 
+## As built
+
+The pages Part 1 builds differ from this contract as listed. The list is what the builders reported (commit messages
+of 2026-12-25) and the code shows; the document has not been verified against the built pages.
+
+- The route map stands on a plain ground, and there is no locator globe: the mock-up's pictures for them have no
+  record.
+- The gray whales chart is left out: its numbers have no source.
+- No picture zoom.
+- A sketch's labels stand as titled lines with the drawing; no position is asked of them (D113).
+- An article with no recorded review says it is not reviewed; a release gives it no page (ADR-019).
+
 ## Changelog
 
+- v0.4 · 2026-12-26 · "As built": where Part 1's pages differ. The contract is unchanged.
 - v0.3 · 2026-12-24 · The owner's review: a margin column (plate, facts, small map, scale) beside the text; one intro
   line; the scale figure shows the subject and a diver only; diagrams are generated in the house style.
 - v0.2 · 2026-12-24 · The plate figure added; the scale figure uses house silhouettes.

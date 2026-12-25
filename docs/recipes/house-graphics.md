@@ -63,6 +63,12 @@ water."
 Ask for the cost of the whole batch before submitting it. The first runs cost under one credit an image at 16:9.
 Submit independent subjects as one batch and keep each job's id.
 
+**Correcting a drawing** (D117). A drawing with a fault is corrected from the existing one, not drawn afresh: give the
+model that drawing and an instruction that names one fault and nothing else ("the peak on the back reads as a fin").
+One fault to an instruction. Check the result against the reference as a new drawing, keep the earlier file, set the
+record's new `aspect` and `date`, say in `modifications` what was corrected, and add the instruction and its check note
+to the making record.
+
 ### 3. Check against a reference
 
 Put the result beside a photograph or a field-guide plate of the species and check, feature by feature, what the
@@ -86,12 +92,14 @@ are in TA §contracts/curated-files and RFC-007):
 
 | Where | Served to readers | Holds |
 |---|---|---|
-| `web/mockup/data/graphics.json` | Yes | `file`, `aspect`, `style`, `tool` (the words "image model"), `date`, `modifications`, `reference` (file, url, licence), and where the drawing needs them `name`, `sci`, `look`, `labels`, `note`, `length_m` |
+| `content/graphics.json` | Yes | `file`, `aspect`, `style`, `tool` (the words "image model"), `date`, `modifications`, `reference` (file, and url and licence where there are any), and where the drawing needs them `name`, `sci`, `look`, `labels`, `note`, `length_m` |
 | `docs/recipes/house-graphics-records.json` | No | `model`, `job_id`, `prompt` (the full brief), `check` (the check note), `checked_by` |
 
 The served file names no model, tool product or job, and carries no brief and no check note. A new drawing gets both
-records. The drawings made before D49 still have `prompt`, `check` and `checked_by` in the served file and not in the other; moving
-them is a change to the data, not part of making a picture. D-numbers are rows of the
+records. The served shape is `content/_schema/graphics.schema.json`, which takes no brief and no check note. A label
+is `[title, text]`; a position `[x, y, …]` in percent is allowed and no release asks for one, since the page shows a
+label as a titled line above the drawing (D113). The mock-up's `web/mockup/data/graphics.json` is not the record any
+more. D-numbers are rows of the
 [owner's decisions](../wip/2026-12-24-owner-decisions.md).
 
 What the reader sees (owner, 2026-12-24;
@@ -107,7 +115,8 @@ figure with a caption and its record.
 
 ## Verification
 
-- `web/mockup/data/graphics.json` has a record with no brief, check note, model, product name or job id.
+- `content/graphics.json` has a record with no brief, check note, model, product name or job id, and
+  `make content-check` passes.
 - `docs/recipes/house-graphics-records.json` has the model, job id, brief, check note and checker under the same graphic
   id.
 - The reference check is written down, with the reference named.

@@ -2,7 +2,9 @@
 
 ## BA-03 · Data / Content Catalog
 
-> v0.6 · Draft · December 2026
+> v0.7 · Draft · December 2026
+> What changed in v0.7 (2026-12-26): what Bathys passes on (D95).
+>
 > What changed in v0.6 (2026-12-25): the consolidation; "science articles" replaces "Science
 > chapters" (D60).
 >
@@ -15,7 +17,7 @@
 > access, licence and redistribution marked "To verify": expeditions and vessel positions (§4.4),
 > new species (§3.4), Red List status changes (§3.3) and protected-area changes (§2.1). Coral Reef
 > Watch (§1.11) is the sixth source of scope v0.4; it was already specced and is unchanged here, so five entries are new. §0.3, §9 and §10 are updated. Section numbers are stable.
-> Owner decision, 2026-12-23: Bathys is not an API hub and redistributes no provider data. The Redistribution field now records what may be SHOWN and the credit required; §0.1, §0.2, §9 and §10 are updated, and the rights check of 2026-12-23 (`docs/research/2026-12-23-rights-check.md`) is applied to every source it verified.
+> Owner decision, 2026-12-23: Bathys is not an API hub. It offers no downloads and no public data API; a provider's values reach its own pages only where that dataset's terms allow it (D95; ADR-016). The Redistribution field now records what may be SHOWN and the credit required; §0.1, §0.2, §9 and §10 are updated, and the rights check of 2026-12-23 (`docs/research/2026-12-23-rights-check.md`) is applied to every source it verified.
 > Earlier changes (v0.3): refocused on the ocean platform; ingest mode, cadence, status,
 > redistribution and object types on every source; reference geometry split out as §2; surfaces
 > Globe, Pulse, Stories, Atlas, Science, Lab and Data.
@@ -37,7 +39,7 @@ schema, route or identifier.
 | **Ingest mode** | platform job / platform on demand / build-time | Who fetches it and when. Platform job: a scheduled ingestion job stores raw files and derived records. Platform on demand: an extension route fetches and caches on a reader's request (long-tail lookups). Build-time: processed once when the site is built. The browser never calls a third-party API (BA-04 §4.1). |
 | **Cadence** | daily, weekly, monthly, annual, static, event-driven, on demand, or "to verify" | How often the provider publishes or changes data. |
 | **Status** | live in OceanCanvas / specced in OceanCanvas / new | **Live in OceanCanvas**: working fetch and processing code exists in the OceanCanvas pipeline, to be copied without history into the Bathys extension. **Specced in OceanCanvas**: described in OceanCanvas OC-03 or `docs/data-sources.md`, no code yet. **New**: neither; a v0.2 Bathys source with no platform ingest yet, or a candidate from the operator's notes. |
-| **Redistribution** | yes / conditional / no / to verify, with the credit line | What Bathys may SHOW (on a page, a chart or the globe) and the credit it must give (owner, 2026-12-23). Bathys redistributes no provider data: no downloads and no public data API (BA-04 §16). The field name is kept for continuity. Open access to read is not permission to show. |
+| **Redistribution** | yes / conditional / no / to verify, with the credit line | What Bathys may SHOW (on a page, a chart or the globe) and the credit it must give (owner, 2026-12-23). Bathys offers no downloads and no public data API (BA-04 §16); a provider's values reach its own pages only where the terms allow it (D95). The field name is kept for continuity. Open access to read is not permission to show. |
 | **Object types produced** | Observation, Place, Event, Entity | What the platform creates from the source. `Observation`, `Event` and emitted `Place` nodes do not exist in the platform yet; the `ocean` extension holds them in its own tables first (BA-04 §13.4) and platform ADRs follow from what ran. |
 | **Bathys surfaces** | Globe, Pulse, Stories, Atlas, Science, Lab, Data | Where the content appears (BA-02). |
 
@@ -1078,4 +1080,8 @@ context and decider. One line each, with where it lives:
 ---
 ---
 
-*Bathys — BA-03 Data / Content Catalog · v0.4 · December 2026*
+## Changelog
+
+- v0.7 · 2026-12-26 · "Redistributes no provider data" corrected to what D95 and ADR-016 allow (header and §0.1).
+
+*Bathys — BA-03 Data / Content Catalog · v0.7 · December 2026*
