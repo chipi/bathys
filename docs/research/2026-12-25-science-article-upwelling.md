@@ -297,7 +297,8 @@ labels, no arrows, no border, no logo."
 - Planned alt: "A cutaway of the sea off a desert coast in daylight: cooler
   green water rises along the slope towards the shore, where a shoal of
   anchoveta, sea lions and seabirds gather."
-- Planned caption: "Cool water rising beside a desert coast, and the life it
+- Planned caption: "Cool water rising beside a desert coast in an ordinary
+  year, and the life it
   feeds. The water really rises a few metres a day or less, far too slowly to
   see; depths are exaggerated."
 
@@ -309,7 +310,9 @@ looking north along the shore: the open sea on the left, the land on the
 right, a continental shelf sloping down from the shore. The wind blows along
 the shore towards the viewer: dry grass on the headland and small spray from
 wave crests lean towards the viewer, neither to the left nor to the right. A
-warm-toned surface layer, thin near the land and thicker far out, drifting to
+warm-toned surface layer, thick far out, thinning towards the land and ending
+just short of the shore, where the cooler blue water reaches the surface. A
+warm-toned surface layer drifting to
 the left; cooler blue water rising gently from just below it along the
 slope. No breaking waves running towards the shore. Detailed, realistic gouache and airbrush painting in the tradition of
 twentieth-century natural-history encyclopedias: soft even light, natural
@@ -318,7 +321,7 @@ no border, no logo."
 
 - This picture shows the Northern Hemisphere and the opening picture the
   Southern: they must not be made to agree.
-- Scale: a slice tens of kilometres wide and about a hundred metres deep,
+- Scale: a slice tens of kilometres wide and about one to two hundred metres deep,
   strongly exaggerated vertically.
 - Not to be drawn: animals, people, boats; onshore or offshore wind; a jet of
   water; a second circulation cell; water rising from the deep sea floor.
@@ -335,7 +338,8 @@ blows away from the viewer: low wave crests and their spray lean into the
 picture. A thin warm-toned surface layer parts in the middle, drawn
 outwards, to the left and to the right, thinning over the middle without
 vanishing into a hole; cooler blue water domes up gently
-between them, its upper boundary highest at the centre. Fair-weather sky.
+between them, its upper boundary highest at the centre; over the middle the surface water is
+a shade cooler and bluer than on either side. Fair-weather sky.
 Detailed, realistic gouache and airbrush painting in the tradition of
 twentieth-century natural-history encyclopedias: soft even light, natural
 colour, crisp edges. No text, no letters, no numbers, no labels, no arrows,
