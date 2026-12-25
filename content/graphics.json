@@ -749,5 +749,31 @@
       "url": "",
       "licence": ""
     }
+  },
+  "science-heatwaves-start": {
+    "file": "img/science/heatwaves-start.jpg",
+    "aspect": 1.778,
+    "style": "encyclopedia cutaway",
+    "tool": "image model",
+    "date": "2026-12-25",
+    "note": "One way a marine heatwave starts. Not to scale.",
+    "reference": {
+      "file": "the science article's source pack",
+      "url": "",
+      "licence": ""
+    }
+  },
+  "science-bioluminescence-defences": {
+    "file": "img/science/bioluminescence-defences.jpg",
+    "aspect": 1.778,
+    "style": "encyclopedia cutaway",
+    "tool": "image model",
+    "date": "2026-12-25",
+    "note": "Two ways light may protect its maker. Not to scale.",
+    "reference": {
+      "file": "the science article's source pack",
+      "url": "",
+      "licence": ""
+    }
   }
 }

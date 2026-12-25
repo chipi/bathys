@@ -1,0 +1,258 @@
+{
+  "id": "bioluminescence",
+  "section": "light",
+  "title": "Bioluminescence",
+  "state": "full",
+  "line": "Light that living things make themselves, by a chemical reaction.",
+  "short": [
+    "Many sea creatures can make their own light, using chemicals in their bodies.",
+    "Most of this light is blue or green.",
+    "Animals use it to hide, to startle hunters, to catch food and to find one another, though for many of them nobody yet knows what it is for."
+  ],
+  "hero": {
+    "picture": "science-bioluminescence-open",
+    "alt": "A cut through the night ocean: sparkling plankton at a breaking wave, small fish with a row of lights along the belly, a red shrimp spitting a glowing cloud at a fish and, deepest, an anglerfish with its lit lure",
+    "caption": "Living things that shine, gathered into one view; the anglerfish's glow comes from bacteria. In the sea they do not share one depth or this size, and the darkness between them is far wider."
+  },
+  "figs": {
+    "defences": {
+      "picture": "science-bioluminescence-defences",
+      "alt": "Two scenes in dark water: a red shrimp spits a glowing blue cloud at a fish; a copepod, a tiny grazer with long feelers, among flashing blue points with a larger fish turning toward it",
+      "marks": [
+        [
+          34,
+          36
+        ],
+        [
+          10,
+          52
+        ],
+        [
+          70,
+          72
+        ],
+        [
+          88,
+          40
+        ]
+      ],
+      "keys": [
+        [
+          "A glowing cloud.",
+          "The shrimp squirts light into the water."
+        ],
+        [
+          "The shrimp may slip away",
+          "while the cloud holds the hunter's eye."
+        ],
+        [
+          "Some plankton flash",
+          "when a grazer disturbs them. The grazer here is a copepod, about a millimetre long, drawn far too large."
+        ],
+        [
+          "A larger hunter",
+          "may now see the grazer. This is a proposed use, shown in experiments for some species only."
+        ]
+      ],
+      "caption": "Two ways light may protect its maker."
+    },
+    "below": {
+      "alt": "Two fish seen from directly below against dim blue water: a narrow body with a fin on each side. The unlit fish is a sharp dark shape. The fish with small blue lights all along its belly blends partly into the water.",
+      "marks": [],
+      "keys": [],
+      "caption": "Looking up at a fish from directly underneath. A schematic of the idea, not of a real species and not a measurement. Real light organs hide the outline only partly, and only while their brightness and colour match the light from above."
+    }
+  },
+  "parts": [
+    {
+      "h": "Light made by living things",
+      "ps": [
+        "Bioluminescence is light that a living thing gives out through a chemical reaction. It is cold light, made without a flame or a hot wire. It is also not the same as fluorescence, where something takes in light and gives it back in another colour. A luminous animal can shine in complete darkness. On land the ability is rare, fireflies and a few fungi; in the sea, fish, squid, jellies, shrimps, worms and bacteria all have it.",
+        "In the sea it is common. Off central California, scientists sorted more than 350,000 sightings of animals in open water, from the surface to 3,900 metres. Of the animals whose kind could be judged, about 76 in 100 can, or probably can, make light. Counting the rest too, it is at least 69. The share stayed much the same at all depths. The count covers animals larger than about a centimetre, not those living on the seabed."
+      ]
+    },
+    {
+      "h": "How the light is made",
+      "ps": [
+        "A small molecule reacts with oxygen, helped by a protein, and the product of the reaction gives off its spare energy as light. The molecule is called a luciferin and the protein a luciferase. Different groups of creatures use different ones, and many can switch the light on and off through nerves, or hide it behind a flap of skin. Fishes alone have gained the ability at least 27 separate times in their history.",
+        "Some animals get help with the ingredients. One jellyfish, Aequorea victoria, cannot make its own light molecule and must eat it. Other creatures borrow the whole light: they house glowing bacteria in special organs. In a list of 1,718 kinds of glowing sea life (bacteria not counted), about four in five make their own light and one in five rely on bacteria.",
+        "Most of the light is blue or blue-green, the colours that travel farthest through clear ocean water. A few dragonfishes also shine deep red. They can see it, while most deep-sea animals cannot, so it may work like a private torch."
+      ]
+    },
+    {
+      "h": "What it does",
+      "ps": [
+        "Some uses are for defence. Seen from below, a fish is a dark shape against the faint light from above. Small lights on its belly, matched to that glow, can blur the shape. A deep-sea shrimp spews a glowing liquid from near its mouth. Some single-celled plankton flash when disturbed, and this can mean fewer of them are eaten by tiny grazers. They are the sparks in a wave breaking at night. One proposed reason is a burglar alarm: the light shows the grazer to its own hunters.",
+        "Other uses are for getting food or a mate. A deep-sea siphonophore, a long chain-like relative of jellyfish, twitches glowing lures that seem made to draw fish. Many female anglerfishes carry a lure full of glowing bacteria. In some animals, flashes are a courtship signal. One animal can use light in more than one way: certain dragonfishes wear blue lights underneath, thought to be for hiding, and red lights near the eyes, thought to help find prey."
+      ],
+      "fig": "below"
+    },
+    {
+      "h": "Five glimpses of living light",
+      "head": [
+        "Case",
+        "Where and when",
+        "What was found",
+        "How it is known"
+      ],
+      "cases": [
+        [
+          "A milky sea",
+          "South of Java, mid 2019",
+          "The water itself glowed white, steadily, over more than 100,000 square kilometres",
+          "Satellite, and the crew of a yacht that sailed through it"
+        ],
+        [
+          "A count of animals",
+          "Off California, 1999 to 2016",
+          "About 76 in 100 of the animals that could be judged",
+          "Video from underwater robots"
+        ],
+        [
+          "Anglerfish lures",
+          "Gulf of Mexico and North Atlantic, reported 2019",
+          "Five of six groups of anglerfishes studied share one kind of bacterium",
+          "Genetic study of the lures"
+        ],
+        [
+          "Glowing sharks",
+          "Off New Zealand, January 2020",
+          "Three species glow; one grows to 180 centimetres",
+          "Sharks caught on a survey"
+        ],
+        [
+          "Octocorals (soft corals, sea pens and kin)",
+          "About 540 million years ago",
+          "Their shared ancestor probably already made light",
+          "Inferred from the family tree of living species"
+        ]
+      ],
+      "note": "These are five different kinds of finding: an area, a share, a shared partner, a body length and an estimated age. They cannot be ranked against one another.",
+      "fig": "defences"
+    },
+    {
+      "h": "Is it changing",
+      "ps": [
+        "We found no answer for the ocean as a whole. One study of research cruises in the tropical and subtropical Atlantic estimated that the light the water could give fell about tenfold between 1970 and 2016. The amount of drifting animals fell too. The authors linked the decline to fewer luminous animals and to rising temperatures. It is one study of one ocean region, and the sources read for this science article hold no comparable record for the world."
+      ]
+    },
+    {
+      "h": "How we know, and what we cannot see",
+      "ps": [
+        "Much is learned from caught animals, from sensitive light meters and from cameras on robot submarines. Catching them is very hard, and bright lamps can drive animals away or hide their faint glow. The California count was made by day, and it judged each animal by what was already known about its kind, not by watching it shine.",
+        "Very large glows can be seen from orbit. In 2019 a satellite sensor built to see faint light at night picked up a milky sea south of Java. The crew of a small yacht had crossed it without knowing what it was, and later confirmed it. Such seas are thought to be the work of bacteria, glowing together once there are enough of them."
+      ],
+      "quoteAfter": 0,
+      "quote": [
+        "Much about bioluminescence remains a mystery.",
+        "NOAA Ocean Exploration"
+      ]
+    },
+    {
+      "h": "What is still argued",
+      "list": [
+        "How the ability first arose: perhaps as a chemical defence against damage inside cells, perhaps as a protein that changed its job.",
+        "What the light is for in many animals. Often the answer is read from body shape and habits, not tested.",
+        "Why it is so common in open sea water and so rare in fresh water.",
+        "Which animals make their light molecule themselves and which get it from food."
+      ]
+    }
+  ],
+  "terms": [
+    "gl-bioluminescence",
+    "gl-mesopelagic-zone",
+    "gl-rov"
+  ],
+  "more": [
+    "living-in-the-dark",
+    "nightly-migration",
+    "why-deep-animals-are-red",
+    "colours-at-depth"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Martini and Haddock 2017, Scientific Reports: how many animals can make light",
+      "url": "https://europepmc.org/articles/PMC5379559"
+    },
+    {
+      "id": "s2",
+      "label": "Duchatelet and Dupont 2025, Marine Life Science and Technology: a review of luminous species",
+      "url": "https://europepmc.org/articles/PMC12102453"
+    },
+    {
+      "id": "s3",
+      "label": "Davis et al. 2016, PLOS ONE: how often fishes evolved light",
+      "url": "https://europepmc.org/articles/PMC4898709"
+    },
+    {
+      "id": "s4",
+      "label": "Haddock et al. 2001, PNAS: a jellyfish that needs its light chemical from food",
+      "url": "https://doi.org/10.1073/pnas.201329798"
+    },
+    {
+      "id": "s5",
+      "label": "Douglas et al. 2016, Scientific Reports: a dragonfish that sees red",
+      "url": "https://europepmc.org/articles/PMC5171636"
+    },
+    {
+      "id": "s6",
+      "label": "The Bioluminescence Web Page, University of California: red light in dragonfishes",
+      "url": "https://biolum.eemb.ucsb.edu/organism/dragon.html"
+    },
+    {
+      "id": "s7",
+      "label": "NOAA Ocean Exploration: what is bioluminescence",
+      "url": "https://oceanexplorer.noaa.gov/facts/bioluminescence.html"
+    },
+    {
+      "id": "s8",
+      "label": "Bracken-Grissom et al. 2020, Scientific Reports: light organs of deep-sea shrimp",
+      "url": "https://europepmc.org/articles/PMC7066151"
+    },
+    {
+      "id": "s9",
+      "label": "Lindström et al. 2017, Scientific Reports: plankton that flash at grazers",
+      "url": "https://europepmc.org/articles/PMC5638803"
+    },
+    {
+      "id": "s10",
+      "label": "Haddock et al. 2005, Science: a siphonophore with glowing lures",
+      "url": "https://doi.org/10.1126/science.1110441"
+    },
+    {
+      "id": "s11",
+      "label": "Baker et al. 2019, eLife: the bacteria in anglerfish lures",
+      "url": "https://europepmc.org/articles/PMC6773444"
+    },
+    {
+      "id": "s12",
+      "label": "Miller et al. 2021, Scientific Reports: milky seas from space",
+      "url": "https://europepmc.org/articles/PMC8322353"
+    },
+    {
+      "id": "s13",
+      "label": "Miller et al. 2022, PNAS: a boat in a milky sea",
+      "url": "https://europepmc.org/articles/PMC9303900"
+    },
+    {
+      "id": "s14",
+      "label": "Mallefet et al. 2021, Frontiers in Marine Science: glowing sharks",
+      "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.633582/full"
+    },
+    {
+      "id": "s15",
+      "label": "DeLeo et al. 2024, Proceedings of the Royal Society B: light in soft corals",
+      "url": "https://europepmc.org/articles/PMC11040251"
+    },
+    {
+      "id": "s16",
+      "label": "Luminescence, 2022: a fall in the light of the tropical Atlantic",
+      "url": "https://doi.org/10.1002/bio.4188"
+    }
+  ],
+  "reviewed": {
+    "on": "2026-12-25",
+    "file": "2026-12-25-science-article-bioluminescence-review.md"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "sections": [
+    "light",
+    "pressure",
+    "temperature",
+    "currents",
+    "chemistry",
+    "sound",
+    "seafloor",
+    "life",
+    "journeys",
+    "how-we-know"
+  ],
+  "lead_story": "murres",
+  "collections": [
+    {
+      "id": "data-stories",
+      "title": "Data stories",
+      "line": "The record since 1981, heatwaves, sea ice, reefs",
+      "stories": [
+        "murres",
+        "antarctic-ice",
+        "sst-2023",
+        "reef-2016"
+      ]
+    },
+    {
+      "id": "the-deep",
+      "title": "The deep",
+      "line": "Vents, trenches, the midnight zone",
+      "stories": [
+        "vents"
+      ]
+    },
+    {
+      "id": "living-under-the-sea",
+      "title": "Living under the sea",
+      "line": "Sealab, Tektite, Aquarius: the underwater habitats",
+      "stories": [
+        "sealab"
+      ]
+    }
+  ]
+}

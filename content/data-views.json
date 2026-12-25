@@ -1,0 +1,22 @@
+[
+  {
+    "id": "globe-floats",
+    "name": "The Argo floats layer on the Globe"
+  },
+  {
+    "id": "globe-heatwaves",
+    "name": "The heatwave layer on the Globe"
+  },
+  {
+    "id": "globe-temperature",
+    "name": "The temperature and anomaly layers on the Globe"
+  },
+  {
+    "id": "pulse",
+    "name": "Pulse"
+  },
+  {
+    "id": "sources",
+    "name": "Sources and credits"
+  }
+]

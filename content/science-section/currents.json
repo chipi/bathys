@@ -1,0 +1,21 @@
+{
+  "id": "currents",
+  "name": "Currents",
+  "line": "What moves the water: wind at the top, cold and salt below",
+  "opener": [
+    "Wind drives the surface. The great wind belts push the water, the turning Earth and the continents steer it, and five great subtropical loops called gyres result: two in the Pacific, two in the Atlantic, one in the Indian Ocean. The Gulf Stream is the fast western side of one of them, reaching about 9 km/h at the surface at its quickest.",
+    "In the deep, differences of cold and salt, helped by winds and tides, move the water. Cold, salty water sinks in the far North Atlantic and around Antarctica and creeps through the deep at a few centimetres a second; a full round takes very roughly a thousand years. Where wind pushes surface water away from a coast, cold water rich in nutrients rises in its place, and some of the richest fishing grounds are found there."
+  ],
+  "tool": null,
+  "articles": [
+    "gyres",
+    "deep-conveyor",
+    "upwelling",
+    "tides",
+    "waves"
+  ],
+  "reviewed": {
+    "on": "2026-12-25",
+    "file": "2026-12-25-science-openers-review.md"
+  }
+}

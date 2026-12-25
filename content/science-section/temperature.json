@@ -1,0 +1,21 @@
+{
+  "id": "temperature",
+  "name": "Temperature",
+  "line": "A thin warm lid on a cold ocean, and what happens when it warms",
+  "opener": [
+    "The ocean is a thin warm lid on a very large cold body of water. Sunlight warms only the top few tens of metres; wind and waves mix that warmth through the top few hundred. Outside the polar seas the temperature then falls fast, across a layer called the thermocline; the deep ocean is mostly about 0 to 4 °C.",
+    "Water holds far more heat than air: warming the top few metres of the ocean takes as much as warming the whole atmosphere by the same amount. About 90 percent of the extra heat of global warming has gone into the sea. Bathys begins at its surface, with the temperature and its difference from the long-term average."
+  ],
+  "tool": null,
+  "articles": [
+    "warm-lid-cold-deep",
+    "sst",
+    "heatwaves",
+    "ocean-heat",
+    "below"
+  ],
+  "reviewed": {
+    "on": "2026-12-25",
+    "file": "2026-12-25-science-openers-review.md"
+  }
+}

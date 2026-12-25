@@ -1,0 +1,21 @@
+{
+  "id": "life",
+  "name": "Life: how it works",
+  "line": "How living things feed, breathe and hide in the sea",
+  "opener": [
+    "Most food chains in the sea start with phytoplankton: microscopic drifting algae and bacteria that live on light and nutrients in the sunlit layer. They make about half of the oxygen produced on Earth each year, and the life of the sea uses up roughly all of it.",
+    "Most of the ocean below depends on what sinks or is carried down from that layer. Every night animals rise hundreds of metres from the twilight zone to feed near the surface, and sink back before sunrise. A slow fall of dead plankton and droppings, called marine snow, feeds much of the deep. About 250,000 marine species have names; estimates of the share still unnamed run from about a third to nine in ten."
+  ],
+  "tool": null,
+  "articles": [
+    "plankton-and-the-food-web",
+    "nightly-migration",
+    "marine-snow",
+    "breathing-under-water",
+    "living-in-the-dark"
+  ],
+  "reviewed": {
+    "on": "2026-12-25",
+    "file": "2026-12-25-science-openers-review.md"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "pressure",
+  "name": "Pressure",
+  "line": "What the weight of water does to air, to bodies and to machines",
+  "opener": [
+    "Water is heavy. Every 10 m of seawater adds about 1 bar, the pressure of the whole atmosphere, to the 1 bar of air already pressing on the surface. At the deepest known point, 10,935 m down in the Challenger Deep, that comes to more than 1,100 bar.",
+    "Pressure squeezes gas far more than it squeezes water. A lungful of air is half its size at 10 m and a quarter at 30 m, while water, and flesh that is mostly water, barely change. A snailfish has no air to crush and special molecules that protect its proteins, and has been filmed beyond 8,000 m; a diver's ears feel the first few metres most."
+  ],
+  "tool": "pressure",
+  "articles": [
+    "pressure-on-a-body",
+    "how-submersibles-resist",
+    "water-barely-compresses"
+  ],
+  "reviewed": {
+    "on": "2026-12-25",
+    "file": "2026-12-25-science-openers-review.md"
+  }
+}

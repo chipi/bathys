@@ -1,0 +1,14 @@
+{
+  "id": "how-we-know",
+  "name": "How we know",
+  "line": "The ships, robots, floats, satellites and tags behind every number",
+  "tool": null,
+  "articles": [
+    "ships",
+    "submersibles-and-robots",
+    "argo",
+    "satellites",
+    "tracking",
+    "dna-in-water"
+  ]
+}

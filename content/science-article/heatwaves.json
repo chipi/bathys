@@ -1,0 +1,348 @@
+{
+  "id": "heatwaves",
+  "section": "temperature",
+  "title": "Marine heatwaves",
+  "state": "full",
+  "line": "A spell of days, weeks or months when part of the sea is unusually warm for that place and time of year.",
+  "short": [
+    "Sometimes a part of the sea stays unusually warm for the time of year, for days or even for months.",
+    "That is a marine heatwave.",
+    "It can turn corals white, kill forests of kelp and leave seabirds without food, and the sea now has about twice as many very hot days as it had in the 1980s."
+  ],
+  "hero": {
+    "picture": "science-heatwaves-open",
+    "alt": "A coral reef in cross-section during a marine heatwave: a band of warm water lies under a still surface, the corals inside it have turned white, and those lower down in cooler water keep their colour",
+    "caption": "Warm water lies on top, and the corals in it have turned white. Deeper water can give corals some shelter, though not always: in 2016 many bleached even at 40 metres. A picture of the idea, not of one reef."
+  },
+  "figs": {
+    "year": {
+      "alt": "A schematic year of sea surface temperature at one place. The daily temperature stays near its usual curve for most of the year. In spring it rises above the threshold for three days, which is too short to count. In late summer it stays above the threshold for forty-seven days with one dip of two days: one marine heatwave.",
+      "marks": [],
+      "keys": [],
+      "caption": "A schematic year at one place, drawn from a formula to show the rule; it is not a measurement. The two-day dip in the middle does not end the heatwave. Faint lines: where \"strong\" and \"severe\" begin."
+    },
+    "start": {
+      "picture": "science-heatwaves-start",
+      "alt": "Two blocks of sea side by side. Left, an ordinary day: cloud, wind and waves, and a deep layer of mixed water. Right, the start of a heatwave: clear sky, sun, a flat sea, and a thin layer of warm water on top of the cool water",
+      "marks": [
+        [
+          27,
+          21
+        ],
+        [
+          21,
+          66
+        ],
+        [
+          60,
+          20
+        ],
+        [
+          64,
+          48
+        ]
+      ],
+      "keys": [
+        [
+          "A windy day.",
+          "Cloud, wind and waves."
+        ],
+        [
+          "A deep top layer.",
+          "Wind stirs the sun's heat down through it, so it warms only a little."
+        ],
+        [
+          "Under high pressure.",
+          "Clear sky, strong sun, hardly any wind."
+        ],
+        [
+          "A thin warm layer.",
+          "More sun arrives, less heat escapes, and it stays near the top."
+        ]
+      ],
+      "caption": "One way a marine heatwave starts. The colours stand for temperature: red is warm. In the sea the layers have no sharp edges. Bathys illustration; not to scale."
+    }
+  },
+  "parts": [
+    {
+      "h": "What counts as one",
+      "ps": [
+        "In 2016 a group of scientists proposed a definition that is now widely used. For one place and one day of the year, take the temperatures recorded on and around that date over thirty years. The warmest tenth of them sets a threshold. When the water stays above it for five days or more, that is a marine heatwave; a dip of two days or less does not end it, if five warm days or more follow.",
+        "The yardstick is the place and the date, not a fixed temperature. So a heatwave can happen in winter, and two degrees above usual can be severe in a steady tropical sea and unremarkable in a changeable one. Strength comes in four categories, from moderate to extreme, counted in multiples of the gap between the usual temperature and the threshold."
+      ],
+      "fig": "year"
+    },
+    {
+      "h": "Why they happen",
+      "ps": [
+        "Heat gets into the top layer of the sea, or is kept from leaving it. Often the cause is in the air: a stalled area of high pressure brings clear skies, strong sun and weak wind, so the surface warms and little stirs the heat down. Sometimes a current runs stronger than usual for the season, as off Western Australia in 2011.",
+        "Patterns such as El Niño raise the odds in some regions and lower them in others. And under all of it the ocean is warming, mainly from the greenhouse gases people release, so the same weather now starts from a higher level. The world's climate panel judges that human influence has very likely contributed to most marine heatwaves since at least 2006."
+      ],
+      "fig": "start"
+    },
+    {
+      "h": "What they do",
+      "ps": [
+        "Corals under heat stress push out the algae that live in their tissue and feed them, and turn white. A bleached coral is not dead, but it is starving, and if the heat lasts it may die. On the Great Barrier Reef in 2016 the mix of corals changed where the heat passed a threshold. Satellites put about 29 percent of its reefs above it, an estimate drawn from 63 reefs that were surveyed. From 2023 to 2025 heat enough to bleach reached about 84 percent of the world's reef area.",
+        "Off Western Australia, kelp forests died back along 100 kilometres of coast. In Alaska about four million common murres, half of them, died after the long heatwave of 2014 to 2016; the evidence points to hunger, not heat.",
+        "Harm to fish is not always seen. Across 248 heatwaves at the seabed on the shelves of North America and Europe, the weight of bottom-living fish in survey catches often changed no more than it normally does."
+      ],
+      "quoteAfter": 1,
+      "quote": [
+        "Importantly, the effect of the heat wave wasn't via thermal stress on the birds, but rather shifts in the food web leaving murres suddenly and fatally without enough food.",
+        "Julia Parrish, University of Washington, December 2024"
+      ]
+    },
+    {
+      "h": "Five that are remembered",
+      "cases": [
+        [
+          "The Blob",
+          "North-east Pacific, 2014 to 2016",
+          "2.6 °C above usual at its peak, averaged over one study's region; 711 days there",
+          "Severe"
+        ],
+        [
+          "Western Australia",
+          "Summer of 2010 to 2011",
+          "About 5 °C above usual at its peak",
+          "Extreme"
+        ],
+        [
+          "Tasman Sea",
+          "September 2015 to May 2016",
+          "2.9 °C above usual; 251 days",
+          "Strong"
+        ],
+        [
+          "Northern Great Barrier Reef",
+          "Summer of 2016",
+          "2.2 °C above usual at its peak; 55 days",
+          "Strong"
+        ],
+        [
+          "North-west European shelf",
+          "June 2023",
+          "June averaged 2.9 °C above usual; 16 days in the strong category",
+          "Strong"
+        ]
+      ],
+      "note": "These figures use different regions, baselines and kinds of average, so they cannot be ranked against each other.",
+      "head": [
+        "Heatwave",
+        "Where and when",
+        "How warm, how long",
+        "Category"
+      ]
+    },
+    {
+      "h": "Are they becoming more common",
+      "ps": [
+        "Measured against a fixed past, yes. The world's climate panel puts it this way: marine heatwaves have about doubled in frequency since the 1980s. That count is of very hot days, and the data behind it end in 2016. Studies find that most of the rise comes from average temperatures creeping up, not from wilder swings. The panel expects them to be four to eight times as frequent by the end of the century, depending on how much more gas is released.",
+        "That is why some scientists would rather measure against a baseline that moves with the warming, and keep the word heatwave for the swings alone. Measured that way, much of the increase disappears. Others keep a fixed past, because corals and many other creatures have limits that do not move as fast as the sea warms. Both counts are true; they answer different questions."
+      ]
+    },
+    {
+      "h": "How we know, and what we cannot see",
+      "ps": [
+        "Since September 1981 the sea surface has been mapped every day from satellites, ships and buoys, later floats too, in squares a quarter of a degree wide (at most 28 kilometres), with gaps filled in. Bathys looks for heatwaves in that record, and names one as an event when neighbouring squares form a large enough patch.",
+        "It is a record of the surface. A square is larger than many reefs and small bays, and what happens below is known only where instruments go down. In the north-western Mediterranean from 2015 to 2019, satellites counted 73 heatwave days at the surface while divers' loggers counted 32 at 40 metres; elsewhere floats have found heatwaves that are strongest below the surface."
+      ]
+    },
+    {
+      "h": "What is still argued",
+      "list": [
+        "What normal should be: a fixed past, or a baseline that moves with the climate.",
+        "What happens below the surface, where there are few measurements.",
+        "Whether sea life can adapt to warmer water, and how fast."
+      ]
+    }
+  ],
+  "live": {
+    "h": "See it now",
+    "rows": [
+      {
+        "label": "Ocean area in a marine heatwave today, 60°S to 60°N"
+      }
+    ],
+    "links": [
+      {
+        "kind": "view",
+        "id": "pulse",
+        "text": "Today's heatwaves on Pulse"
+      },
+      {
+        "kind": "view",
+        "id": "globe-heatwaves",
+        "text": "The heatwave layer on the Globe"
+      }
+    ],
+    "note": "Bathys measures against 1982–2011 and lets you switch to 1991–2020. The figure changes with the yardstick, and each one says which it uses."
+  },
+  "relations": [
+    {
+      "relation": "explains",
+      "to_kind": "place",
+      "to_id": "ribbon",
+      "note": "The ribbon reefs"
+    },
+    {
+      "relation": "explains",
+      "to_kind": "place",
+      "to_id": "great-barrier-reef",
+      "note": "Great Barrier Reef"
+    },
+    {
+      "relation": "explains",
+      "to_kind": "place",
+      "to_id": "humpbacks-polynesia",
+      "note": "Humpbacks of French Polynesia"
+    }
+  ],
+  "terms": [
+    "gl-marine-heatwave",
+    "gl-baseline",
+    "gl-climatology",
+    "gl-anomaly",
+    "gl-bleaching-alert",
+    "gl-dhw",
+    "gl-oisst"
+  ],
+  "more": [
+    "sst",
+    "bleaching",
+    "warm-lid-cold-deep",
+    "argo"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Hobday et al. 2016, Progress in Oceanography: the definition",
+      "url": "https://pure.aber.ac.uk/ws/files/6834954/hierarchical.pdf"
+    },
+    {
+      "id": "s2",
+      "label": "Hobday et al. 2018, Oceanography: the categories",
+      "url": "https://tos.org/oceanography/assets/docs/31-2_hobday.pdf"
+    },
+    {
+      "id": "s3",
+      "label": "Holbrook et al. 2019, Nature Communications: the causes",
+      "url": "https://europepmc.org/articles/PMC6570771"
+    },
+    {
+      "id": "s4",
+      "label": "IPCC Sixth Assessment, Working Group I, Summary for Policymakers",
+      "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf"
+    },
+    {
+      "id": "s5",
+      "label": "IPCC Special Report on the Ocean and Cryosphere, chapter 6",
+      "url": "https://www.ipcc.ch/site/assets/uploads/sites/3/2022/03/08_SROCC_Ch06_FINAL.pdf"
+    },
+    {
+      "id": "s6",
+      "label": "Oliver et al. 2018, Nature Communications: a century of marine heatwaves",
+      "url": "https://europepmc.org/articles/PMC5893591"
+    },
+    {
+      "id": "s7",
+      "label": "Xu et al. 2022, Nature Communications: the rise comes from the mean",
+      "url": "https://europepmc.org/articles/PMC9715661"
+    },
+    {
+      "id": "s8",
+      "label": "Oliver et al. 2021, Annual Review of Marine Science",
+      "url": "http://passage.phys.ocean.dal.ca/~olivere/docs/Oliver_2021_ARMS_MarineHeatwaves.pdf"
+    },
+    {
+      "id": "s9",
+      "label": "Amaya et al. 2023, Nature: two definitions",
+      "url": "https://www.mjacox.com/wp-content/uploads/2023/04/Amaya_Nature_2023.pdf"
+    },
+    {
+      "id": "s10",
+      "label": "NOAA: the daily sea surface temperature record",
+      "url": "https://www.ncei.noaa.gov/products/optimum-interpolation-sst"
+    },
+    {
+      "id": "s11",
+      "label": "NOAA: what is coral bleaching",
+      "url": "https://oceanservice.noaa.gov/facts/coral_bleach.html"
+    },
+    {
+      "id": "s12",
+      "label": "Hughes et al. 2018, Nature: the Great Barrier Reef in 2016",
+      "url": "https://doi.org/10.1038/s41586-018-0041-2"
+    },
+    {
+      "id": "s13",
+      "label": "Frade et al. 2018, Nature Communications: bleaching at depth in 2016",
+      "url": "https://europepmc.org/articles/PMC6123414"
+    },
+    {
+      "id": "s14",
+      "label": "NOAA, June 2026: the fourth global coral bleaching event",
+      "url": "https://www.nesdis.noaa.gov/news/worlds-fourth-mass-coral-bleaching-event-likely-ended-2025"
+    },
+    {
+      "id": "s15",
+      "label": "Wernberg et al. 2016, Science: kelp forests of Western Australia",
+      "url": "https://doi.org/10.1126/science.aad8745"
+    },
+    {
+      "id": "s16",
+      "label": "Renner et al. 2024, Science: common murres",
+      "url": "https://doi.org/10.1126/science.adq4330"
+    },
+    {
+      "id": "s17",
+      "label": "Piatt et al. 2020, PLOS ONE: the murre die-off",
+      "url": "https://europepmc.org/articles/PMC6961838"
+    },
+    {
+      "id": "s18",
+      "label": "University of Washington News, 12 December 2024",
+      "url": "https://www.washington.edu/news/2024/12/12/surveys-show-full-scale-of-massive-die-off-of-common-murres-following-the-warm-blob-in-the-pacific-ocean"
+    },
+    {
+      "id": "s19",
+      "label": "Fredston et al. 2023, Nature: fish on continental shelves",
+      "url": "https://doi.org/10.1038/s41586-023-06449-y"
+    },
+    {
+      "id": "s20",
+      "label": "Feng et al. 2013, Scientific Reports: Western Australia 2011",
+      "url": "https://europepmc.org/articles/PMC3572450"
+    },
+    {
+      "id": "s21",
+      "label": "Oliver et al. 2017, Nature Communications: the Tasman Sea",
+      "url": "https://europepmc.org/articles/PMC5519980"
+    },
+    {
+      "id": "s22",
+      "label": "Berthou et al. 2024, Communications Earth and Environment: the shelf in June 2023",
+      "url": "https://nora.nerc.ac.uk/537630/1/s43247-024-01413-8.pdf"
+    },
+    {
+      "id": "s23",
+      "label": "Garrabou et al. 2022, Global Change Biology: the Mediterranean, 2015 to 2019",
+      "url": "https://europepmc.org/articles/PMC9543131"
+    },
+    {
+      "id": "s24",
+      "label": "Sun et al. 2023, Nature Communications: heatwaves below the surface",
+      "url": "https://europepmc.org/articles/PMC10576754"
+    },
+    {
+      "id": "s25",
+      "label": "Argo: how floats work",
+      "url": "https://argo.ucsd.edu/how-do-floats-work/"
+    }
+  ],
+  "reviewed": {
+    "on": "2026-12-25",
+    "file": "2026-12-25-science-article-marine-heatwaves-review.md"
+  }
+}

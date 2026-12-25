@@ -7,14 +7,14 @@ article matches the six that exist and every fact in it has a source.
 
 ## Quick reference
 
-| Step | Output | Where it lives in the mock-up |
+| Step | Output | Where it lives |
 |---|---|---|
 | 1. Research | A note with facts, months, places, datasets, photos, corrections | `docs/research/` |
 | 2. Place record | Facts, route, phases, notes, sources | `web/mockup/places-data.js` |
 | 3. Photos | The owner's photos first, then house graphics; one credit record each | `web/mockup/img/places/`, `credits.json` |
 | 4. Map | A regional render and the projected route points | `web/mockup/data/route-maps.json` |
 | 5. Drawing | One sketch brief, then the graphic | `web/mockup/feature.js`, later the house graphics |
-| 6. Text | Kicker, title, dek, about 2,000 words of body blocks | `web/mockup/articles-data.js` |
+| 6. Text | Kicker, title, dek, about 2,000 words of body blocks | `content/feature-article/<id>.json` |
 | 6a. Scientific review | A marked-up review, every mark resolved | with the research note |
 | 7. Checks | Provenance, links, screenshots | `scripts/mockup_provenance.py`, `make mockup-shots` |
 
@@ -118,18 +118,21 @@ renders: the margin shows no plate and no scale figure.
 
 ### 6. The text
 
-The body is a list of blocks in `articles-data.js`:
+One file, `content/feature-article/<id>.json`, with the place's id: `id`, `kicker`, `title`, `dek`, `hero` (a
+picture id), `body`, `relations` and `reviewed`. `relations` says the article is `about` the place, and the species
+where its subject is an animal. It has no source list of its own: its sources are the place's. `make content-check`
+checks the shape. The body is a list of blocks:
 
 | Block | What it is |
 |---|---|
-| `["p", text]` | A paragraph. The first one gets the raised initial. |
-| `["h", text]` | A section head. |
-| `["quote", text, who]` | A pull quote, word for word, with speaker, place and year. |
-| `["sketch"]` | The diagram (or the chart, with `["chart"]`). |
-| `["afig", key, caption, [[x, y, title, text, "l" or "r"], …]]` | A photo with labels; x and y in percent. |
-| `["fig", key, caption]` | A photo. |
-| `["scale"]` | The scale figure; put it first, it hangs in the margin under the map. |
-| `["plate"]`, `["map"]`, `["season"]` | Placed by the page at the top of the margin; their position in the list does not matter. |
+| `{ "type": "p", "text" }` | A paragraph. The first one gets the raised initial. |
+| `{ "type": "h", "text" }` | A section head. |
+| `{ "type": "quote", "text", "who" }` | A pull quote, word for word, with speaker, place and year. |
+| `{ "type": "sketch" }` | The diagram (or the chart, with `"chart"`). |
+| `{ "type": "afig", "picture", "caption", "labels" }` | A photo with labels, each `[x, y, title, text, "l" or "r"]`; x and y in percent. |
+| `{ "type": "fig", "picture", "caption" }` | A photo, named by its record id in `content/pictures.json`. |
+| `{ "type": "scale" }` | The scale figure; put it first, it hangs in the margin under the map. |
+| `{ "type": "plate" }`, `"map"`, `"season"` | Placed by the page at the top of the margin; their position in the list does not matter. |
 
 - Kicker: kind and region. Title: three or four words. Dek: one sentence that carries the whole story.
 - Open on a scene, then say plainly what the subject is.

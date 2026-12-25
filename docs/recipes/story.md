@@ -11,11 +11,11 @@ work that fills it. Both reviews are in `docs/research/`.
 
 ## Quick reference
 
-| Step | Output | Where it lives in the mock-up |
+| Step | Output | Where it lives |
 |---|---|---|
 | 1. The gate | A question, and three to five named ideas about its answer | The top of the source pack |
 | 2. Source pack | A numbers ledger, the tests of each idea, exhibits specified from published data | `docs/research/YYYY-MM-DD-story-<id>.md` |
-| 3. Write | The story in the one shape | `web/mockup/stories/<id>.js` |
+| 3. Write | The story in the one shape | `content/story/<id>.json` |
 | 4. Opening picture | One wide picture, in a house style its neighbours do not use | `web/mockup/img/stories/`, the two graphics records |
 | 5. Review | Science statement by statement, and the form | `docs/research/…-review.md` |
 | 6. The index | The story's card, with its true counts | `web/mockup/stories-index.html` (the coordinating session) |
@@ -89,29 +89,33 @@ every paper a verdict rests on; an abstract may carry a printed claim only when 
 
 ### 3. Write it in the one shape
 
-One file, `web/mockup/stories/<id>.js`, loaded by a `<script>` line in `stories.html` and shown at
-`stories.html?id=<id>`. A rewrite keeps the story's id and address. `collection` is one of three: Living under
-the sea; The deep; Data stories. No story is filed under Cousteau: that material is told as feature articles
+One file, `content/story/<id>.json`, its id added to its collection in `content/order.json`. A rewrite keeps the
+story's id and address. `collection` is one of three ids: `living-under-the-sea`, `the-deep`, `data-stories`. No story is filed under Cousteau: that material is told as feature articles
 (D90, a row of the [owner's decisions](../wip/2026-12-24-owner-decisions.md)), and whether the index keeps a
 Cousteau row that leads to them is open (O105). V1 needs twelve stories
 ([ADR-017](../adr/ADR-017-twelve-stories-cousteau-as-feature-articles.md)). A story that fits no collection is
 reported, not given a new one. Every address linked is opened first, to see that it shows the entry meant.
 
-```js
-(window.STORIES = window.STORIES || {})["<id>"] = {
-  id, title, question: "The one question.", dek: "Two or three sentences: the puzzle, and how far the answer goes.",
-  collection: "…", published: "25 December 2026", reviewed: false,
-  hero: ["img/stories/<id>-open.jpg", "alt text", "Caption and credit"],
-  evidence: { key: ["The claim, as one sentence.", "What was observed: method, sample, place, dates.", "Source"] },
-  chapters: [ { id, h: "A plain heading", ps: ["A paragraph with a marker. {ev:key}", "…"], note: "A margin note.",
-                verdict: ["Holds", "Its scope, and whether measured, modelled or proposed."],
-                exhibit: { type: "bars" | "table", … } } ],
-  follow: { atlas: [[address, text]], science: […], data: […] },
-  sources: [["Label", "address"]]
-};
+```json
+{
+  "id": "<id>", "title": "…", "question": "The one question.",
+  "dek": "Two or three sentences: the puzzle, and how far the answer goes.",
+  "collection": "data-stories", "published": "2026-12-25", "reviewed": false,
+  "hero": { "picture": "story-<id>-open", "alt": "…", "caption": "Caption and credit" },
+  "evidence": { "key": { "claim": "The claim, as one sentence.", "observed": "Method, sample, place, dates.",
+                         "source_text": "The source, in words.", "sources": ["s1"] } },
+  "chapters": [ { "id": "…", "h": "A plain heading", "ps": ["A paragraph with a marker. {ev:key}"], "note": "A margin note.",
+                  "verdicts": [ { "idea": "The idea, in a few words", "word": "Holds",
+                                  "scope": "Its scope, and whether measured, modelled or proposed." } ],
+                  "exhibit": { "type": "bars", "title": "…" } } ],
+  "follow": { "atlas": [ { "kind": "place", "id": "…", "text": "…" } ], "science": [], "data": [] },
+  "sources": [ { "id": "s1", "label": "…", "url": "https://…" } ]
+}
 ```
 
-In a paragraph, `[words](address)` links to an entry and `{ev:key}` places an evidence marker.
+The shape is checked against `content/_schema/story.schema.json` by `make content-check`. In a paragraph,
+`[words](kind:id)` links to an entry and `{ev:key}` places an evidence marker. A picture is named by its record id.
+`note`, `verdicts` and `exhibit` are left out where a chapter has none.
 
 The parts, in order. 1,000 to 1,600 words, counting paragraphs only; the total is the limit, and a part may fall
 a little short of its range where the story has five tests.
@@ -142,8 +146,8 @@ a little short of its range where the story has five tests.
 - A test that measured a related quantity (air temperature for a question about the sea) may carry a verdict,
   and the verdict line says which quantity was measured.
 - **The scorecard** in the last chapter has one row for every verdict, so a chapter with two verdicts gives two
-  rows; it does not count toward the two to four exhibits. It is built from the verdict lines: the word and the rest of the line, each
-  copied whole, so the two cannot disagree. A script that compares the strings is part of the checks.
+  rows; it does not count toward the two to four exhibits. It is not written out: the exhibit is `{ "type": "scorecard", "title", "caption" }`,
+  and the page builds its rows from the `verdicts` of the chapters, so the two cannot disagree.
 - **A chapter depends on the one before.** If the chapters could be shuffled, it is a list, not a story.
 - **The ending** adds no subject. It says what is known, what is not, and what would change the answer.
 
@@ -192,7 +196,7 @@ value and caption marked supported, overstated, unsupported or wrong against pag
 replacement of the same length. The form: does it read as a different thing from the feature articles and science
 articles near it; does each chapter advance the argument; are the verdicts fair to the literature and is an idea
 missing; are the exhibits honest; how much is shared with other articles. The review is filed beside the pack as
-`…-review.md`. Every mark other than "supported" is resolved, and only then is the story given `reviewed: true`. This
+`…-review.md`. Every mark other than "supported" is resolved, and only then does `reviewed` hold `{ "on": "<date>", "file": "<review file name>" }`. This
 review is
 the release gate; the owner's own review of a story is not required
 ([ADR-018](../adr/ADR-018-independent-review-is-the-release-gate.md), D102). A story says "a draft, not yet reviewed"

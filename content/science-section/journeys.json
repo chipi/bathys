@@ -1,0 +1,14 @@
+{
+  "id": "journeys",
+  "name": "Life: journeys and reefs",
+  "line": "Why animals travel, how they dive, and how reefs are built",
+  "tool": null,
+  "articles": [
+    "migrations",
+    "how-whales-dive-deep",
+    "how-corals-build-reefs",
+    "bleaching",
+    "hammerheads",
+    "mantas"
+  ]
+}

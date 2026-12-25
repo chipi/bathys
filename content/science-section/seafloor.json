@@ -1,0 +1,14 @@
+{
+  "id": "seafloor",
+  "name": "The seafloor",
+  "line": "The ground under the water: how it forms and how it is mapped",
+  "tool": null,
+  "articles": [
+    "plates-and-ridges",
+    "trenches",
+    "seamounts",
+    "vents",
+    "mapping",
+    "wrecks"
+  ]
+}

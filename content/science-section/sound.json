@@ -1,0 +1,20 @@
+{
+  "id": "sound",
+  "name": "Sound",
+  "line": "Why the sea is a world of sound, and how we use it to see",
+  "opener": [
+    "Sunlight fades within a few hundred metres of water; sound carries far further. It travels at about 1,500 m/s in the sea, more than four times its speed in air, and low notes, which water absorbs very little, can carry enormous distances. In 1960, explosions set off near Perth were detected at Bermuda, almost 20,000 km away.",
+    "So the sea is a world of sound. Toothed whales find their prey by clicking and timing the echoes; a blue whale's call, mostly too low for us to hear, has been located from 200 km. People do the same to see the bottom: a ship sends down a fan of sound and times its return. That is how detailed seafloor maps are made, and a little under 29 percent is mapped in such detail so far."
+  ],
+  "tool": "sound",
+  "articles": [
+    "how-sound-travels",
+    "deep-sound-channel",
+    "echolocation",
+    "noise-in-the-sea"
+  ],
+  "reviewed": {
+    "on": "2026-12-25",
+    "file": "2026-12-25-science-openers-review.md"
+  }
+}

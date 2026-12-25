@@ -1,0 +1,409 @@
+{
+  "id": "upwelling",
+  "section": "currents",
+  "title": "Upwelling",
+  "state": "full",
+  "line": "The slow rise of deeper water towards the surface, to take the place of water that winds move away.",
+  "short": [
+    "Along some coasts, the wind and the turning of the Earth move the top of the sea away from the land.",
+    "Colder water from below rises slowly to fill the gap.",
+    "It brings up food for tiny plants, so these waters can be full of fish, seabirds and whales."
+  ],
+  "hero": {
+    "picture": "science-upwelling-open",
+    "alt": "A cutaway of the sea off a desert coast in daylight: cooler green water lies along the slope towards the shore, where a shoal of anchoveta, sea lions and seabirds gather",
+    "caption": "Cool water rising beside a desert coast in an ordinary year, and the life it feeds. The water really rises a few metres a day or less, far too slowly to see; depths are exaggerated."
+  },
+  "figs": {
+    "coast": {
+      "alt": "A cutaway of a west coast in the Northern Hemisphere, looking north, with the sea on the left and the land on the right: the wind blows along the shore towards the viewer, surface water moves out to sea and colder water rises next to the land",
+      "marks": [
+        [
+          58,
+          18
+        ],
+        [
+          30,
+          36
+        ],
+        [
+          62,
+          66
+        ],
+        [
+          72,
+          38
+        ]
+      ],
+      "keys": [
+        [
+          "Wind",
+          "blows along the shore, towards you, out of the picture."
+        ],
+        [
+          "Surface water",
+          "moves out to sea, here to the left."
+        ],
+        [
+          "Colder water",
+          "rises from below the warm top layer."
+        ],
+        [
+          "Near the land",
+          "the surface is colder and richer in nutrients than farther out."
+        ]
+      ],
+      "caption": "Coastal upwelling on a west coast north of the Equator. The water really rises far more slowly, and more gently, than the picture suggests, and depths are not to scale."
+    },
+    "equator": {
+      "alt": "A cutaway across the Equator in the eastern Pacific, looking west: winds blow away from the viewer, surface water parts to the north and to the south, and colder water rises between",
+      "marks": [
+        [
+          50,
+          16
+        ],
+        [
+          78,
+          32
+        ],
+        [
+          22,
+          32
+        ],
+        [
+          50,
+          62
+        ]
+      ],
+      "keys": [
+        [
+          "Trade winds",
+          "blow westwards, here into the picture."
+        ],
+        [
+          "North of the Equator",
+          "surface water is turned northwards, to the right."
+        ],
+        [
+          "South of the Equator",
+          "it is turned southwards, to the left."
+        ],
+        [
+          "Between them",
+          "deeper water rises."
+        ]
+      ],
+      "caption": "Why water rises along the Equator, in an ordinary year. The picture is a slice from south on the left to north on the right. The real flow also runs east and west, which is not drawn."
+    }
+  },
+  "parts": [
+    {
+      "h": "Water rising to fill a gap",
+      "ps": [
+        "Sunlight warms only the top of the sea, so the water underneath is colder. Where winds move the surface water apart, or away from a shore, water from below rises to take its place. This is upwelling.",
+        "It is no fountain. Near the coasts of Peru and Mauritania, estimates put the rise at about 1 to 2.5 metres a day on average. At a steady two metres a day, climbing 100 metres takes seven weeks. Nor does it come from the abyss: it usually starts no deeper than about 300 metres."
+      ]
+    },
+    {
+      "h": "Which way the wind must blow",
+      "ps": [
+        "The strongest coastal upwelling comes from wind blowing along the shore, not off it. The Earth turns, so moving water is deflected: to the right in the Northern Hemisphere, to the left in the Southern. The top layer as a whole travels at about a right angle to the wind, to that same side.",
+        "So, north of the Equator, stand with the wind at your back: water rises if the land is on your left. South of it, the land must be on your right. On a west coast, both mean a wind blowing towards the Equator. East coasts can have it too: in summer the monsoon, a wind that changes with the season, drives it off Somalia and Arabia.",
+        "Turn the wind round and surface water is pushed against the coast. It piles up and sinks, which is downwelling. Parts of the west coast of the United States have both: winds from the north bring upwelling in summer, and winds from the south bring downwelling in winter. Nor is it steady. Off Oregon and Washington the right winds usually blow for a week or two, then weaken or turn round."
+      ],
+      "fig": "coast"
+    },
+    {
+      "h": "At the Equator and far from land",
+      "ps": [
+        "No coast is needed. The trade winds blow westwards along the Equator. Just north of it the surface water is turned northwards, and just south of it southwards. The two streams part, and water rises between them. In the eastern Pacific it is cold, and leaves a tongue of cool water stretching west from South America. A study of currents measured in the 1990s, from 170°W to 95°W, put the average rise on the Equator, 50 metres down, at about 1.6 metres a day.",
+        "In the open ocean, winds that swirl so as to spread the surface water also draw water up. Around Antarctica, winds do much to bring deep water back to the surface. Water can also rise where a current runs into islands or underwater mountains. At the western Galápagos Islands, the Cromwell Current, flowing east deep down, is forced upwards."
+      ],
+      "fig": "equator"
+    },
+    {
+      "h": "Cold, and full of food",
+      "ps": [
+        "Drifting plants, the phytoplankton, need light and nutrients, the salts plants need to grow. In much of the warm sunlit layer they use most of them up. Dead matter sinks, bacteria break it down below, and nutrients collect in deeper water. Upwelling carries them back into the light. The plants multiply, small animals eat them, and fish, seabirds and whales follow.",
+        "Upwelled water can also be low in oxygen and more acidic than surface water, and the outward flow can carry drifting young animals away from shore.",
+        "On a map of sea surface temperature, coastal upwelling shows as a strip of water near the land that is colder than the ocean farther out at the same latitude. A map shows the result, not the rising itself: the upward movement is too slow to be measured directly. Scientists work it out instead: from traces of helium in the water, from how currents spread apart, and from the wind."
+      ]
+    },
+    {
+      "h": "Four great coasts",
+      "ps": [
+        "Four large upwelling systems lie along the eastern sides of the Pacific and Atlantic. Together they cover only about 1 percent of the ocean, yet a much-quoted study of 1995 credits them with up to a fifth of the world's wild fish catch."
+      ],
+      "head": [
+        "System",
+        "Where",
+        "A figure",
+        "What the figure is"
+      ],
+      "cases": [
+        [
+          "California",
+          "Western North America, from Baja California to British Columbia",
+          "791,334 tons of sardine landed in 1936–37; about 4,000 tons of stock left in 1966",
+          "One species; the fall is laid to fishing, management and climate"
+        ],
+        [
+          "Humboldt",
+          "Western South America, from its southern tip to the Equator",
+          "Off Peru, under 0.1 percent of the ocean's surface and, in the years up to 2008, about 10 percent of the world's fish catch",
+          "A researchers' estimate"
+        ],
+        [
+          "Canary",
+          "Iberia and north-west Africa; most persistent off north-west Africa",
+          "2.6 million tonnes of small fish such as sardine caught in 2022",
+          "Catch of the north-west African part"
+        ],
+        [
+          "Benguela",
+          "South-western Africa; strongest off Lüderitz, Namibia",
+          "1.4 million tonnes of sardine officially landed in Namibia in 1968; the next year boats could not catch what they were allowed",
+          "One species, one country"
+        ]
+      ],
+      "note": "These are different kinds of number from different years: record catches of one fish, a share of the world's catch, one year's catch. They cannot be compared, and do not say which coast is richest today."
+    },
+    {
+      "h": "When it weakens",
+      "ps": [
+        "El Niño is a spell when the trade winds slacken and the warm top layer in the eastern Pacific grows deeper. Water drawn up there is then warmer and poorer in nutrients, and the tiny plants decline sharply.",
+        "Peru's anchoveta feels it. The fishery for this small fish is the world's largest for a single species, at 4.4 million tonnes a year on average in recent years. In the El Niño year of 2023, Peru's industrial fisheries landed half as much as in 2022. In December 2026 a strong El Niño was under way; on 10 December NOAA expected it to become very strong before fading in the northern spring of 2027."
+      ]
+    },
+    {
+      "h": "What is still argued",
+      "list": [
+        "Whether a warming climate is already strengthening upwelling winds. In 1990 Andrew Bakun proposed that it would, as land heats faster than sea. A 2014 survey of studies found stronger winds in three of the four systems, but weaker ones off Iberia. A 2023 review found no agreement, and little support in past records. The world's climate panel, in 2021, could confirm some strengthening since the 1980s only off California, and had little confidence about its cause.",
+        "What comes next. As greenhouse gases rise, the panel expects weaker or shorter upwelling winds towards the Equator end of each system and stronger or longer ones towards the pole end, mostly by no more than 10 to 20 percent this century.",
+        "Whether the fish gain. A warmer top layer is harder to mix, which may leave less nutrient within reach, even where winds strengthen.",
+        "Whether rising cold water will shelter these coasts from warming, and for how long."
+      ]
+    }
+  ],
+  "live": {
+    "h": "See it now",
+    "rows": [
+      {
+        "label": "Sea surface temperature off northern California, 38°N to 42°N, within 100 km of the coast"
+      },
+      {
+        "label": "Temperature anomaly off central Peru, 10°S to 15°S, within 200 km of the coast, against 1971–2000"
+      }
+    ],
+    "links": [
+      {
+        "kind": "view",
+        "id": "globe-temperature",
+        "text": "The temperature and anomaly layers on the Globe"
+      },
+      {
+        "kind": "view",
+        "id": "pulse",
+        "text": "The anomaly on Pulse"
+      }
+    ],
+    "note": "A first sign of upwelling is water by the coast that is colder than water farther out. An anomaly alone says only how a place differs from its own usual. The map's squares, up to about 28 km wide, smooth a narrow coastal strip."
+  },
+  "relations": [
+    {
+      "relation": "explains",
+      "to_kind": "place",
+      "to_id": "sardine-run",
+      "note": "The sardine run, where cold upwelled water may lead fish up a warm coast"
+    },
+    {
+      "relation": "explains",
+      "to_kind": "place",
+      "to_id": "marine-iguanas",
+      "note": "Marine iguanas of the Galápagos, which starve when cold water stops reaching the surface"
+    }
+  ],
+  "terms": [
+    "gl-phytoplankton",
+    "gl-oisst",
+    "gl-anomaly",
+    "gl-baseline"
+  ],
+  "more": [
+    "sst",
+    "heatwaves",
+    "gyres",
+    "warm-lid-cold-deep"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "NOAA: what is upwelling",
+      "url": "https://oceanservice.noaa.gov/facts/upwelling.html"
+    },
+    {
+      "id": "s2",
+      "label": "NOAA National Ocean Service tutorial: upwelling",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_currents/03coastal4.html"
+    },
+    {
+      "id": "s3",
+      "label": "NOAA National Ocean Service tutorial: the Ekman spiral",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents4.html"
+    },
+    {
+      "id": "s4",
+      "label": "University of Hawaiʻi, Exploring Our Fluid Earth: wind and surface currents",
+      "url": "https://manoa.hawaii.edu/exploringourfluidearth/physical/atmospheric-effects/effect-surface-currents"
+    },
+    {
+      "id": "s5",
+      "label": "Steinfeldt et al. 2015, Biogeosciences: upwelling speeds off Peru and Mauritania (abstract)",
+      "url": "https://bg.copernicus.org/articles/12/7519/2015/bg-12-7519-2015.html"
+    },
+    {
+      "id": "s6",
+      "label": "Johnson, McPhaden and Firing 2001, Journal of Physical Oceanography: upwelling at the Equator (abstract)",
+      "url": "https://doi.org/10.1175/1520-0485(2001)031%3C0839:EPOHVD%3E2.0.CO;2"
+    },
+    {
+      "id": "s7",
+      "label": "Monterey Bay Aquarium Research Institute: nitrate supply in upwelling systems",
+      "url": "https://www.mbari.org/data/nitrate-supply-estimates-in-upwelling-systems/"
+    },
+    {
+      "id": "s8",
+      "label": "Stewart, Introduction to Physical Oceanography: equatorial processes",
+      "url": "https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Physical_Oceanography_(Stewart)/14%3A_Equatorial_Processes/14.1%3A_Equatorial_Processes"
+    },
+    {
+      "id": "s9",
+      "label": "NASA Earth Observatory: chlorophyll maps",
+      "url": "https://science.nasa.gov/earth/earth-observatory/global-maps/chlorophyll/"
+    },
+    {
+      "id": "s10",
+      "label": "Marshall and Speer 2012, Nature Geoscience: upwelling in the Southern Ocean (abstract)",
+      "url": "https://doi.org/10.1038/ngeo1391"
+    },
+    {
+      "id": "s11",
+      "label": "Scripps Institution of Oceanography, Earthguide: the biological carbon pump",
+      "url": "https://earthguide.ucsd.edu/virtualmuseum/content/biologicalcarbonpump.html"
+    },
+    {
+      "id": "s12",
+      "label": "NOAA Ocean Exploration: what is upwelling",
+      "url": "https://oceanexplorer.noaa.gov/facts/upwelling.html"
+    },
+    {
+      "id": "s13",
+      "label": "IPCC Sixth Assessment, Working Group I, chapter 9: ocean",
+      "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter09.pdf"
+    },
+    {
+      "id": "s14",
+      "label": "García-Reyes et al. 2015, Frontiers in Marine Science: climate change and the four upwelling systems",
+      "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2015.00109/full"
+    },
+    {
+      "id": "s15",
+      "label": "Bograd et al. 2023, Annual Review of Marine Science: eastern boundary upwelling systems",
+      "url": "https://par.nsf.gov/servlets/purl/10431834"
+    },
+    {
+      "id": "s16",
+      "label": "Bertrand et al. 2017, PICES symposium: why the northern Humboldt is so productive",
+      "url": "https://dev.pices.int/Publications/Presentations/2017-Pelagics/S3-D1-Bertrand.pdf"
+    },
+    {
+      "id": "s17",
+      "label": "Chavez et al. 2008, Progress in Oceanography: the northern Humboldt Current system (not opened)",
+      "url": "https://doi.org/10.1016/j.pocean.2008.10.012"
+    },
+    {
+      "id": "s18",
+      "label": "Hearn et al. 2010, Marine Biology: hammerhead movements around Wolf Island, Galápagos",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3873083/"
+    },
+    {
+      "id": "s19",
+      "label": "Salinas-de-León et al. 2016, PeerJ: shark biomass at Darwin and Wolf",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4867720/"
+    },
+    {
+      "id": "s20",
+      "label": "FAO Working Group on small pelagic fish off north-west Africa, 2023: summary",
+      "url": "https://openknowledge.fao.org/server/api/core/bitstreams/402e8343-87d0-471a-b288-4397f5e7af32/content"
+    },
+    {
+      "id": "s21",
+      "label": "FAO: Butterworth, the pelagic fish stocks of the southern Benguela",
+      "url": "https://www.fao.org/4/X6850B/X6850B14.htm"
+    },
+    {
+      "id": "s22",
+      "label": "NOAA Pacific Marine Environmental Laboratory: what is El Niño",
+      "url": "https://www.pmel.noaa.gov/elnino/what-is-el-nino"
+    },
+    {
+      "id": "s23",
+      "label": "FAO, The State of World Fisheries and Aquaculture 2024: climate and fisheries",
+      "url": "https://openknowledge.fao.org/server/api/core/bitstreams/1273bc36-339b-43d2-8163-af4d805f2ad2/content/sofia/2024/impacts-marine-fisheries-aquaculture.html"
+    },
+    {
+      "id": "s24",
+      "label": "NOAA Climate Prediction Center, 10 December 2026: El Niño discussion",
+      "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml"
+    },
+    {
+      "id": "s25",
+      "label": "Bakun 1990, Science: global warming and coastal upwelling (abstract)",
+      "url": "https://doi.org/10.1126/science.247.4939.198"
+    },
+    {
+      "id": "s26",
+      "label": "Sydeman et al. 2014, Science: upwelling winds in four systems (abstract)",
+      "url": "https://doi.org/10.1126/science.1251635"
+    },
+    {
+      "id": "s27",
+      "label": "Rykaczewski et al. 2015, Geophysical Research Letters: upwelling winds move polewards (abstract)",
+      "url": "https://doi.org/10.1002/2015GL064694"
+    },
+    {
+      "id": "s28",
+      "label": "Banzon et al. 2016, Earth System Science Data: the blended daily record",
+      "url": "https://essd.copernicus.org/articles/8/165/2016/essd-8-165-2016.pdf"
+    },
+    {
+      "id": "s29",
+      "label": "Scripps Institution of Oceanography, Earthguide: upwelling and climate",
+      "url": "https://earthguide.ucsd.edu/virtualmuseum/content/upwellingandclimate.html"
+    },
+    {
+      "id": "s30",
+      "label": "NOAA Fisheries: oceanography of the northern California Current",
+      "url": "https://www.fisheries.noaa.gov/west-coast/science-data/oceanography-northern-california-current-study-area"
+    },
+    {
+      "id": "s31",
+      "label": "NASA Earth Observatory 2006: winds connect snow to sea",
+      "url": "https://science.nasa.gov/earth/earth-observatory/winds-connect-snow-to-sea/"
+    },
+    {
+      "id": "s32",
+      "label": "Jacox et al. 2018, Journal of Geophysical Research Oceans: estimating upwelling from the wind",
+      "url": "https://repository.library.noaa.gov/view/noaa/53525/noaa_53525_DS1.pdf"
+    },
+    {
+      "id": "s33",
+      "label": "NOAA Ocean Exploration fact sheet: seamounts",
+      "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2025/04/seamounts-oases-of-life-fact-sheet.pdf"
+    }
+  ],
+  "reviewed": {
+    "on": "2026-12-25",
+    "file": "2026-12-25-science-article-upwelling-review.md"
+  }
+}

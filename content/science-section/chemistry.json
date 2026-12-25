@@ -1,0 +1,20 @@
+{
+  "id": "chemistry",
+  "name": "Chemistry",
+  "line": "Salt, oxygen, carbon, and life that runs on chemicals",
+  "opener": [
+    "Seawater is about 3.5 percent salt, 35 g in every kilogram, mostly the sodium and chloride of table salt, gathered over a very long time from weathered rock, volcanoes and seafloor vents.",
+    "The sea also holds dissolved gas. It takes up about 30 percent of the carbon dioxide people release, and that makes it less alkaline: the pH of surface water has fallen by more than 0.1 since industry began, to about 8.05, which is at least 30 percent more acidity. It is not acid, but the change already makes shell-building harder for some animals. On the seafloor, at hot vents, chemistry does the work that sunlight does above: microbes make food from the vent's chemicals, and whole communities live on them."
+  ],
+  "tool": null,
+  "articles": [
+    "why-the-sea-is-salty",
+    "oxygen-in-the-sea",
+    "carbon-and-acidity",
+    "chemistry-at-vents"
+  ],
+  "reviewed": {
+    "on": "2026-12-25",
+    "file": "2026-12-25-science-openers-review.md"
+  }
+}

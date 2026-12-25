@@ -1,0 +1,20 @@
+{
+  "id": "light",
+  "name": "Light",
+  "line": "How far sunlight reaches, and what lives by what is left",
+  "opener": [
+    "Water absorbs sunlight colour by colour. In the clearest open ocean, red is down to 1 % by about 15 m; orange and yellow follow, then green, while 1 % of blue is still left near 250 m. By 100 m only a few percent at most of the sunlight is left, nearly all blue and violet, and below about 1,000 m there is none that any eye can see.",
+    "The blue light that water scatters back is why the open sea looks blue. With no red light at depth a red fish looks black, so in the deep red hides as well as black does, and many deep animals are red."
+  ],
+  "tool": "light",
+  "articles": [
+    "colours-at-depth",
+    "light-zones",
+    "bioluminescence",
+    "why-deep-animals-are-red"
+  ],
+  "reviewed": {
+    "on": "2026-12-25",
+    "file": "2026-12-25-science-openers-review.md"
+  }
+}

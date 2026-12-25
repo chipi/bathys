@@ -12,13 +12,13 @@ article: "Blue whale" is the Atlas, "How whales dive deep" is Science.
 
 ## Quick reference
 
-| Step | Output | Where it lives in the mock-up |
+| Step | Output | Where it lives |
 |---|---|---|
-| 1. Place it | Its science section, its id, its title | `web/mockup/science-data.js` |
+| 1. Place it | Its science section, its id, its title | `content/science-section/<section>.json` |
 | 2. Source pack | Facts with a source and a read-mark each | `docs/research/YYYY-MM-DD-science-article-<id>.md` |
-| 3. Write | The article in the one shape | `web/mockup/science-articles/<id>.js` |
+| 3. Write | The article in the one shape | `content/science-article/<id>.json` |
 | 4. Pictures | One opening picture; up to two explainers; a diagram by code | `web/mockup/img/science/`, the two graphics records |
-| 5. Links both ways | "See it now", the Atlas, the words, the way on | The article's side column; the pages it points to |
+| 5. Links both ways | "See it now", the Atlas, the words, the way on | The article's `live`, `relations`, `terms` and `more` |
 | 6. Scientific review | A review file, every mark resolved | `docs/research/…-review.md` |
 | 7. Checks | No page error, no overflow, the docs check | See Verification |
 
@@ -28,19 +28,18 @@ Who does what when the writing is delegated.
 
 | Who | Does | Files |
 |---|---|---|
-| The writer | Steps 1 to 3 and 7; the article's own links of step 5; the briefs for the pictures, with each explainer's alt text, marks, key and caption filled into `figs` | The pack, `science-articles/<id>.js`, the research README, `mkdocs.yml` |
-| The coordinating session | The pictures, because they cost credits; new glossary terms; the links back from data views, Atlas entries and the Science Lens; sending the article to a reviewer | `img/science/`, the two graphics records, `mockup.js`, BA-00 |
+| The writer | Steps 1 to 3 and 7; the article's own links of step 5; the briefs for the pictures, with each explainer's alt text, marks, key and caption filled into `figs` | The pack, `content/science-article/<id>.json`, the research README, `mkdocs.yml` |
+| The coordinating session | The pictures, because they cost credits; new glossary terms; the links back from data views, Atlas entries and the Science Lens; sending the article to a reviewer | `img/science/`, the two graphics records, `content/lens.json`, `content/data-views.json`, BA-00 |
 | The reviewer | Step 6 | The review file |
 
 The writer lists in the pack what it needs from the coordinating session: terms to add to the glossary, links back
-to make. A picture that is not made yet has no `src` (or the article has no `hero`): the page then says a picture
-goes there and still shows its key and caption.
+to make. A picture that is not made yet has no `picture` (or the article has no `hero`): the page omits the picture.
 
 ## Steps
 
 ### 1. Place it
 
-Take a title from the list in `science-data.js`, where unwritten ones have `state: "planned"`. Keep its id and its
+Take a title that has a file in `content/science-article/` with `state: "planned"`. Keep its id and its
 section. A new title needs the owner's word; a title that names one animal or one place belongs in the Atlas.
 
 ### 2. The source pack
@@ -76,47 +75,51 @@ examples of different kinds; the table's note then says they are.
 
 ### 3. Write it in the one shape
 
-Each science article is one file, `web/mockup/science-articles/<id>.js`, so several can be written at once. It pushes
-one object: the article, its sources (`KEY: ["label", "url"]`) and the labels of its terms. The file is listed as a
-`<script>` before `science-article-data.js` in `science-section.html` and `science-article.html`. (The first two
-articles sit in `science-article-data.js` itself, as entries of `SCIENCE_FULL`; the shape is the same.)
+Each science article is one file, `content/science-article/<id>.json`, so several can be written at once. Its
+shape is `content/_schema/science-article.schema.json`, and its section lists its id in `articles`.
 
-```js
-(window.SCIENCE_MORE = window.SCIENCE_MORE || []).push({ article: { … }, sources: { … }, terms: { "gl-…": "Label" } });
+```json
+{
+  "id": "<id>", "section": "<section>", "title": "…", "state": "full",
+  "line": "One sentence that says what the thing is.",
+  "short": ["Three sentences", "a child can follow,", "and that are still true."],
+  "hero": { "picture": "science-<id>-open", "alt": "What the picture shows.", "caption": "What it shows and what it does not." },
+  "figs": { "<key>": { "picture": "science-<id>-<key>", "alt": "…", "marks": [[0, 0]], "keys": [["Bold words.", "The rest."]],
+                       "caption": "What it shows and what it simplifies." } },
+  "parts": [
+    { "h": "A plain heading", "ps": ["A short paragraph.", "Another."], "fig": "<a figure's key>" },
+    { "h": "…", "ps": ["…"], "quoteAfter": 0, "quote": ["Word for word.", "Name, institution, month and year"] },
+    { "h": "…", "head": ["Case", "Where and when", "What was found", "How it is known"],
+      "cases": [["Name", "…", "…", "…"]], "note": "What the rows share and do not." },
+    { "h": "What is still argued", "list": ["One open question.", "Another."] }
+  ],
+  "live": { "h": "See it now", "rows": [{ "label": "What the figure is, and of what area" }],
+            "links": [{ "kind": "view", "id": "pulse", "text": "Today's … on Pulse" }],
+            "note": "What the reader should know about the figure." },
+  "relations": [{ "relation": "explains", "to_kind": "place", "to_id": "…", "note": "An entry that shows it" }],
+  "terms": ["gl-…"],
+  "more": ["<ids of science articles to go on to>"],
+  "sources": [{ "id": "s1", "label": "…", "url": "https://…" }],
+  "reviewed": false
+}
 ```
 
-The article:
-
-```js
-{ id, section, title, state: "full", reviewed: false, checked: "25 December 2026",
-  line: "One sentence that says what the thing is.",
-  short: ["Three sentences", "a child can follow,", "and that are still true."],
-  hero: ["img/science/<id>-open.jpg", "alt text that says what the picture shows", "A caption that says what it shows and what it does not."],
-  figs: { "<key>": { src: "img/science/<id>-<key>.jpg", alt: "…", marks: [[x, y], …], keys: [["Bold words.", "The rest."], …],
-                     caption: "What it shows and what it simplifies." } },   // an explainer; marks are percentages of its width and height
-  parts: [ { h: "A plain heading", ps: ["A short paragraph.", "Another."], fig: "<a figure's key>" },
-           { h: "…", ps: […], quoteAfter: 1, quote: ["Word for word.", "Name, institution, month and year"] },
-           { h: "…", head: ["Case", "Where and when", "What was found", "How it is known"],
-             cases: [["Name", "…", "…", "…"]], note: "What the rows share and do not." },
-           { h: "What is still argued", list: ["One open question.", "Another."] } ],
-  live: { h: "See it now", rows: [["What the figure is, and of what area", "value", "its date, source and baseline", "sample"]],
-          links: [["pulse.html", "Today's … on Pulse"]], note: "What the reader should know about the figure." },
-  atlas: [["places.html?id=…", "An entry that shows it"]],
-  terms: ["gl-…"], more: ["<ids of science articles to go on to>"],
-  sources: ["KEY", …] }       // every key is in SCIENCE_SOURCES; every claim's source is in this list
-```
+`marks` are percentages of the picture's width and height. A diagram drawn by code has its entry in `figs` too,
+with its alt text and caption, empty `marks` and `keys`, and no `picture`. A `planned` article holds only `id`,
+`section`, `title`, `state` and perhaps `line`.
 
 - 600 to 900 words, counting the paragraphs and list items and not the table, captions or keys. Five to seven parts.
   One figure to a part. The usual order: what it is, why it happens, what it does, cases,
   whether it is changing, how we know and what we cannot see, what is still argued.
 - Plain words first. A term is used once it has been said in plain words, and it is in the glossary
   (`docs/concept/BA-00-introduction.md` §7; add it there first).
-- A term's chip needs its label in `SCIENCE_TERMS`; a term not yet in the glossary is used as plain words and listed
-  in the pack for the coordinating session.
+- A term's chip takes its label from `content/glossary.json`; a term not yet in the glossary is used as plain words
+  and listed in the pack for the coordinating session.
 - A quotation is word for word, with who said it and when as far as the page gives them; an institution alone is
   enough when the page names no author. A capital at its start may be changed, nothing else.
-- Source keys are short capitals and are shared by all science articles: check a key is free in `SCIENCE_SOURCES`.
-- `atlas: []` and no `live` are right when nothing fits. Do not invent a link or a figure.
+- Each article lists its own sources; their ids are unique within the file.
+- No `relations` and no `live` are right when nothing fits. Do not invent a link or a figure. A figure's value and
+  date are not written in the file: a row holds its label only.
 - Write "science article" and "science section", never "article" or "chapter" alone.
 - The voice of `AGENTS.md`: present tense, declarative, specific.
 
@@ -195,33 +198,31 @@ the pack as `…-review.md`.
 
 Every mark other than "supported" is resolved, by the replacement, a source or a cut. The article then says
 "reviewed by an independent scientific reviewer"; before that it says it is a draft. A science article is a draft
-unless it carries exactly `reviewed: true`, so a mark left out cannot claim a review.
+until `reviewed` names the date and the review's file in `docs/research/`, `{ "on": "YYYY-MM-DD", "file": "…" }`;
+until then it is `false`.
 
 ### 7. Wire it in
 
-- `science-data.js`: the entry's `state` becomes `full` by the merge at the top of `science-article-data.js`; give
-  it a `line` so its row in the section shows one.
-- Only a diagram drawn by code is added to `FIG` in `renderScienceArticle`, with the classes of the existing ones
-  (`sa-fig`, `yf-l`); an explainer needs no code, only its entry in `figs`.
+- The article's `state` is `full` and it has a `line`, so its row in the section shows one.
+- Only a diagram drawn by code needs code, under the name a part gives in `fig`; an explainer needs only its entry
+  in `figs`.
 - The research README and `mkdocs.yml` list the pack and the review.
 
 ## Verification
 
 ```bash
-python3 scripts/mockup_provenance.py
+make content-check
 make docs-check
 ```
 
-`mockup_provenance.py` rewrites the files in `web/mockup/data/`; that is expected. Open
-`science-article.html?id=<id>` at 1440px and at 390px (the repository's Playwright does it from a ten-line script): no page error, no sideways scroll, no broken picture,
-the table scrolls inside its box on a phone. Open its science section: the row shows the title and the line.
+No page of the site shows a science article yet, so the check of the files is the check of the article.
 
-Before the review, count: every key in `sources` is in `SCIENCE_SOURCES`; every paper named in the text is in
-`sources`; the prose is 600 to 900 words.
+Before the review, count: every paper named in the text is in `sources`; the prose is 600 to 900 words.
 
 ## Troubleshooting
 
-- **The page is blank.** A figure key in `parts` has no entry in `FIG`, or the id is missing from `science-data.js`.
+- **The content check names the article.** A section does not list it, or it names a picture, a term, a view or an
+  entry that has no record.
 - **The reviewer finds a source used and not listed.** The pack had it; the article's `sources` did not. Add it.
 - **The opening picture teaches something false.** Say in the caption what it simplifies; if the caption has to
   contradict the picture, draw it again.

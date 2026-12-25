@@ -1,0 +1,168 @@
+[
+  {
+    "term": "gl-anomaly",
+    "match": [
+      "anomal"
+    ],
+    "target": {
+      "kind": "science-article",
+      "id": "sst",
+      "text": "Sea surface temperature"
+    }
+  },
+  {
+    "term": "gl-marine-heatwave",
+    "match": [
+      "heatwave"
+    ],
+    "target": {
+      "kind": "science-article",
+      "id": "heatwaves",
+      "text": "Marine heatwaves"
+    }
+  },
+  {
+    "term": "gl-bleaching-alert",
+    "match": [
+      "bleaching"
+    ],
+    "target": {
+      "kind": "science-section",
+      "id": "journeys"
+    }
+  },
+  {
+    "term": "gl-climatology",
+    "match": [
+      "baseline",
+      "climatolog"
+    ],
+    "target": {
+      "kind": "science-article",
+      "id": "sst",
+      "text": "Sea surface temperature"
+    }
+  },
+  {
+    "term": "gl-argo-program",
+    "match": [
+      "\\bargo\\b",
+      "floats?\\b"
+    ],
+    "target": {
+      "kind": "science-article",
+      "id": "argo",
+      "text": "Argo"
+    }
+  },
+  {
+    "term": "gl-bathymetry",
+    "match": [
+      "bathymetry",
+      "seafloor"
+    ],
+    "target": {
+      "kind": "science-section",
+      "id": "seafloor"
+    }
+  },
+  {
+    "term": "gl-hydrothermal-vent",
+    "match": [
+      "\\bvents?\\b"
+    ],
+    "target": {
+      "kind": "science-section",
+      "id": "seafloor"
+    }
+  },
+  {
+    "term": "gl-mpa",
+    "match": [
+      "protected area"
+    ],
+    "target": {
+      "kind": "term",
+      "id": "gl-mpa"
+    }
+  },
+  {
+    "term": "gl-obis",
+    "match": [
+      "sightings",
+      "biodiversity"
+    ],
+    "target": {
+      "kind": "term",
+      "id": "gl-obis"
+    }
+  },
+  {
+    "term": "gl-rov",
+    "match": [
+      "robots? on a cable",
+      "\\bROV\\b"
+    ],
+    "target": {
+      "kind": "science-section",
+      "id": "how-we-know"
+    }
+  },
+  {
+    "term": "gl-auv",
+    "match": [
+      "free robots?",
+      "\\bAUV\\b"
+    ],
+    "target": {
+      "kind": "science-section",
+      "id": "how-we-know"
+    }
+  },
+  {
+    "term": "gl-hov",
+    "match": [
+      "crewed submersible",
+      "\\bHOV\\b"
+    ],
+    "target": {
+      "kind": "science-section",
+      "id": "how-we-know"
+    }
+  },
+  {
+    "term": "gl-depth-zone",
+    "match": [
+      "sunlit",
+      "twilight",
+      "midnight",
+      "depth zone"
+    ],
+    "target": {
+      "kind": "science-section",
+      "id": "light",
+      "text": "Light, 101"
+    }
+  },
+  {
+    "term": "gl-thermocline",
+    "match": [
+      "thermocline"
+    ],
+    "target": {
+      "kind": "science-section",
+      "id": "temperature"
+    }
+  },
+  {
+    "term": "gl-iucn-red-list",
+    "match": [
+      "red list",
+      "\\bIUCN\\b"
+    ],
+    "target": {
+      "kind": "term",
+      "id": "gl-iucn-red-list"
+    }
+  }
+]
