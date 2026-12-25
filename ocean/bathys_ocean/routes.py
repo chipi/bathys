@@ -1,4 +1,4 @@
-"""One read route on the app plane: ``GET /api/app/ocean/oisst/{day}``."""
+"""The extension's read routes on the app plane, under ``/api/app/ocean``."""
 
 from __future__ import annotations
 
@@ -6,7 +6,10 @@ from datetime import date
 
 from fastapi import APIRouter, HTTPException, Query
 
+from . import timeline
+
 router = APIRouter(prefix="/ocean", tags=["ocean"])
+router.include_router(timeline.router)
 
 
 @router.get("/oisst/{day}")

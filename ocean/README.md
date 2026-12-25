@@ -39,3 +39,12 @@ exits 1, naming each difference. The tests create a database of their own on the
 
 The database password in `compose.yml` is for the local container only and protects nothing.
 No provider data is committed: downloads go to `.data/`, which is ignored.
+
+## Routes
+
+All are `GET` under `/api/app/ocean` (TA §contracts/route-table): `/places/{place_id}/timeline` (route 8),
+`/release` (route 17) and the prototype's `/oisst/{day}`. The server refuses to open a database that is behind
+the newest migration, so run `db upgrade` after pulling.
+
+`tests/synthetic.py insert|remove` writes and removes one synthetic event, which is test data and no part of
+the site.

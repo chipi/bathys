@@ -1,5 +1,4 @@
-"""The curated import on a real Postgres, in a database of its own: a full reconcile would delete
-the rows of the development database."""
+"""The curated import on a real Postgres, in a database of its own (conftest.py)."""
 
 from __future__ import annotations
 
@@ -7,15 +6,10 @@ import json
 import logging
 import os
 import shutil
-import subprocess
-import sys
-import uuid
 from pathlib import Path
-from typing import Iterator
 
 import pytest
-from sqlalchemy import create_engine, select, text
-from sqlalchemy.engine import make_url
+from sqlalchemy import select
 
 from bathys_ocean import curated
 from bathys_ocean.tables import ocean_curated_record, ocean_curated_relation, ocean_import
@@ -26,35 +20,6 @@ pytestmark = pytest.mark.skipif(
 
 CONTENT = Path(__file__).resolve().parents[2] / "content"
 FILES = ("asset/alvin.json", "asset/knorr.json", "mission/titanic-1985.json", "mission/go-ship.json")
-
-
-@pytest.fixture(scope="module")
-def database() -> Iterator[None]:
-    from podcast_scraper.db.engines import reset_engines
-
-    original = os.environ["PODCAST_DATABASE_URL"]
-    name = f"ocean_test_{uuid.uuid4().hex[:12]}"
-    url = make_url(original)
-    admin = create_engine(url.set(drivername="postgresql+psycopg"), isolation_level="AUTOCOMMIT")
-    with admin.connect() as c:
-        c.execute(text(f"CREATE DATABASE {name}"))
-    try:
-        os.environ["PODCAST_DATABASE_URL"] = url.set(database=name).render_as_string(
-            hide_password=False
-        )
-        subprocess.run(
-            [sys.executable, "-m", "podcast_scraper.cli", "db", "upgrade", "--plane", "player"],
-            check=True,
-            capture_output=True,
-        )
-        reset_engines()
-        yield
-    finally:
-        reset_engines()
-        os.environ["PODCAST_DATABASE_URL"] = original
-        with admin.connect() as c:
-            c.execute(text(f"DROP DATABASE {name} WITH (FORCE)"))
-        admin.dispose()
 
 
 @pytest.fixture

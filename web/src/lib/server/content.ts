@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { building } from '$app/environment';
@@ -15,12 +16,25 @@ export interface Entry {
 export interface Content {
 	kinds: Map<string, Map<string, Entry>>;
 	phrases: Map<string, string>;
+	commit: string | null;
 }
 
 let cached: Content | undefined;
 
 function readJson<T>(path: string): T {
 	return JSON.parse(readFileSync(path, 'utf8'));
+}
+
+// Read the way the import reads it, so that the two can be compared (route 17).
+function commitOf(root: string): string | null {
+	try {
+		return execFileSync('git', ['-C', root, 'rev-parse', 'HEAD'], {
+			encoding: 'utf8',
+			stdio: ['ignore', 'pipe', 'ignore']
+		}).trim();
+	} catch {
+		return null;
+	}
 }
 
 function read(): Content {
@@ -42,7 +56,11 @@ function read(): Content {
 	const vocabulary = readJson<{ name: string; phrase: string }[]>(
 		join(root, '_schema', 'relations.json')
 	);
-	return { kinds, phrases: new Map(vocabulary.map((r) => [r.name, r.phrase])) };
+	return {
+		kinds,
+		phrases: new Map(vocabulary.map((r) => [r.name, r.phrase])),
+		commit: commitOf(root)
+	};
 }
 
 // The dev server re-reads, so that an edited file shows; a build reads once.
