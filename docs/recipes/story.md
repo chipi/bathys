@@ -166,7 +166,7 @@ figures says in its caption that the arrangement is ours.
 | Kind | Fields | Rule |
 |---|---|---|
 | `bars` | `title`, `unit`, `max`, `rows: [[label, value, interval or usual]]`, `mark: [value, label]`, `caption`, `source` | A third value that is a pair draws the interval; a threshold is a `mark`, never a bar; the axis starts at zero |
-| `line` | `title`, `unit`, `rows: [[label, value]]`, optional `min`, `max`, `mark: [value, label]`, `alt`, `caption`, `source` | For a series too long for bars: a year or a month to a point. The page also lists the values. Values the writer worked out from a provider's published files (a yearly mean, a trend) are labelled "our arithmetic on" the source, in the caption |
+| `line` | `title`, `unit`, `rows: [[label, value]]`, optional `min`, `max`, `mark: [value, label]`, `alt`, `caption`, `source` | For a series too long for bars: a year or a month to a point. A value of `null` is a gap: the line breaks there and the list says so. An axis that does not start at zero says so in the unit line. The page also lists the values. Values the writer worked out from a provider's published files (a yearly mean, a trend) are labelled "our arithmetic on" the source, in the caption |
 | `table` | `title`, `head`, `rows`, `caption` | Our own summary says it is ours. It stacks on a phone, so keep cells short |
 
 No sample data in a story: a chart Bathys cannot yet draw from its own record is left out and named under "In the
