@@ -94,6 +94,7 @@ nav:
       - "The definition set": wip/2026-12-24-definition-set.md
       - "Owner decisions (definition pass)": wip/2026-12-24-owner-decisions.md
       - "V1 scope": wip/2026-12-25-v1-scope.md
+      - "After the pilot": wip/2026-12-25-after-the-pilot.md
       - "Findings: technical reference": wip/findings/w1-ta.md
       - "Findings: product and UX references": wip/findings/w1-pa-ia.md
       - "Findings: ADRs": wip/findings/w1-adr.md
