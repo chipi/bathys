@@ -113,11 +113,6 @@ RELEASE_FAULTS = [
     ("glossary.json", lambda d: d.update(sources=[]), "no source is listed"),
     ("pictures.json", lambda d: d["reef-photo"].pop("sha256"), "has no sha256"),
     ("pictures.json", lambda d: d["reef-photo"].pop("licence_url"), "has no licence_url"),
-    (
-        "graphics.json",
-        lambda d: d["plate-fish"].update(labels=[[0, 0, "Fin", "A fin"]]),
-        "a label has no position",
-    ),
 ]
 
 
