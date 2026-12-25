@@ -20,19 +20,19 @@
     <section class="lab-tool" aria-labelledby="lt1">
       <h2 id="lt1">Light at depth</h2>
       <label class="lab-l" for="d1">Depth <output id="o1" class="mono">10 m</output></label>
-      <input id="d1" type="range" min="0" max="120" value="10" step="1">
+      <input id="d1" type="range" min="0" max="300" value="10" step="1">
       <div class="lab-swatches" id="sw" aria-live="polite">
-        <span data-r="5" style="--c:#ff5a4a">red</span><span data-r="15" style="--c:#ff9a3c">orange</span><span data-r="30" style="--c:#ffd84a">yellow</span><span data-r="50" style="--c:#5ef2a0">green</span><span data-r="110" style="--c:#3fa0ff">blue</span>
+        <span data-r="15" style="--c:#ff5a4a">red</span><span data-r="20" style="--c:#ff9a3c">orange</span><span data-r="45" style="--c:#ffd84a">yellow</span><span data-r="70" style="--c:#5ef2a0">green</span><span data-r="250" style="--c:#3fa0ff">blue</span>
       </div>
-      <p class="stamp">Colours reaching this depth in clear open water <span class="sample">sample</span></p>
+      <p class="stamp">A colour is shown while more than about 1 % of it is left, in the clearest ocean water. Faint blue goes on far deeper.</p>
     </section>
 
     <section class="lab-tool" aria-labelledby="lt2">
       <h2 id="lt2">Pressure at depth</h2>
       <label class="lab-l" for="d2">Depth <output id="o2" class="mono">10 m</output></label>
-      <input id="d2" type="range" min="0" max="11000" value="10" step="10">
+      <input id="d2" type="range" min="0" max="10935" value="10" step="5">
       <p class="lab-big mono" id="p2" aria-live="polite">2 bar</p>
-      <p class="stamp">About 1 bar for every 10 m of seawater, plus 1 bar of air at the surface</p>
+      <p class="stamp">About 1 bar for every 10 m of seawater, plus 1 bar of air at the surface, and a little more with depth as the water gets denser.</p>
     </section>
 
     <section class="lab-tool lab-later" aria-labelledby="lt3">
@@ -48,7 +48,7 @@
   const upd1 = () => { o1.textContent = d1.value + " m"; document.querySelectorAll("#sw span").forEach((s) => s.classList.toggle("gone", Number(d1.value) > Number(s.dataset.r))); };
   d1.addEventListener("input", upd1); upd1();
   const d2 = document.getElementById("d2"), o2 = document.getElementById("o2"), p2 = document.getElementById("p2");
-  const upd2 = () => { const m = Number(d2.value); o2.textContent = m.toLocaleString("en") + " m"; p2.textContent = (1 + m / 10).toLocaleString("en", { maximumFractionDigits: 0 }) + " bar"; };
+  const upd2 = () => { const m = Number(d2.value); o2.textContent = m.toLocaleString("en") + " m"; p2.textContent = (1 + m / 10 * (1 + m * 2.8e-6)).toLocaleString("en", { maximumFractionDigits: m < 100 ? 1 : 0 }) + " bar"; };
   d2.addEventListener("input", upd2); upd2();
 </script>
 </body>

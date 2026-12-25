@@ -2,7 +2,7 @@
 
 ## BA-00 · Introduction
 
-> v0.7 · Draft · December 2026
+> v0.8 · Draft · December 2026
 > Written last, read first. Entry point to the Bathys concept
 > package. Seven documents total.
 > What changed in v0.4: scope is narrowed to the ocean. News,
@@ -142,7 +142,7 @@ ADR are marked 🔶 PROPOSED. Every open question is in one list, BA-04
 
 | Document | Version | Status |
 |----------|---------|--------|
-| BA-00 Introduction | v0.7 | The owner's answers to D57 written in; glossary corrected |
+| BA-00 Introduction | v0.8 | The owner's answers to D57 written in; glossary corrected |
 | BA-01 Vision | v0.4 | News, incidents and corpus removed; MCP deferred |
 | BA-02 Project Concept | v0.7 | The Lab after V1, the Globe's V1 layers, Pulse's strip and baselines, stories, search and credits brought to D26 to D57 |
 | BA-03 Data Catalog | v0.4 | Six ocean-specific sources added; text sources removed |
@@ -338,14 +338,15 @@ package is ready to share externally.
 ### A
 
 **Abyssal plain**
-The flat, sediment-covered floor of the deep ocean at 4,000–6,000m.
-Covers more of the Earth's surface than any other environment.
+The flat, sediment-covered floor of the deep ocean, mostly 3,000
+to 6,000 m down. With the hills around them, these plains make up
+much of the deep seafloor.
 
 **Abyssal zone**
-The ocean depth zone from 4,000m to 6,000m. Vast flat plains,
-very low temperature, very high pressure, no sunlight. Home to
-sea cucumbers, brittle stars, and marine snow. See also: depth
-zone, hadal zone, marine snow.
+The depth zone from 4,000 to 6,000 m: near-freezing, high
+pressure, no sunlight. Sea cucumbers and brittle stars live on its
+floor, fed largely by marine snow. See also: depth zone, hadal
+zone, marine snow.
 
 **ADR (Architecture Decision Record)**
 A Phase 2 document type. Records a single locked architectural
@@ -437,15 +438,16 @@ direct cultural heir to the Cousteau tradition. Atlas (people) and
 Stories (Cousteau collection).
 
 **Baseline**
-The span of past years that says what is usual, so that a value can be
-called unusual. It is always named where a value is shown. A reader can
-switch heatwaves between 1982–2011 and 1991–2020; the anomaly maps keep
-the provider's 1971–2000 (D37). Coral Reef Watch bleaching alerts use
-CRW's own. See also: climatology.
+The reference a value is compared with, always named where it is
+shown. Temperature anomalies use OISST's 1971–2000, the provider's
+own; heatwaves use 1982–2011, the default, or 1991–2020, as the
+reader chooses (D37); Coral Reef Watch uses its own. See also:
+climatology.
 
 **Bathymetry**
 The measurement of ocean depth and mapping of the seafloor.
-Bathymetric data in Bathys comes from GEBCO.
+Bathymetric data in Bathys comes from GEBCO and, in European and
+nearby seas, EMODnet.
 
 **Bathypelagic zone**
 The ocean depth zone from 1,000m to 4,000m. The midnight zone.
@@ -474,15 +476,17 @@ the deep ocean via sinking organic matter. One of the most
 important climate-regulating mechanisms on Earth.
 
 **Bioluminescence**
-The production and emission of light by living organisms via a
-luciferin/luciferase chemical reaction. Present in approximately
-76% of deep-sea organisms. In Bathys, the visual language of
-deep registers incorporates bioluminescent accent colours.
+Light made by living things through a chemical reaction. Off
+California, about three quarters of the animals seen drifting or
+swimming, from the surface to 3,900 m, can make it. In Bathys, the
+visual language of deep registers incorporates bioluminescent
+accent colours.
 
 **Bleaching alert**
-A NOAA Coral Reef Watch alert level over a reef, derived from
-degree heating weeks. Shown as the Bleaching Alerts layer with
-CRW's baseline and wording, apart from heatwaves (BA-03 §1.11).
+A NOAA Coral Reef Watch alert level for a reef, set from current
+heat stress and degree heating weeks. Shown as the Bleaching
+Alerts layer with CRW's baseline and wording, apart from heatwaves
+(BA-03 §1.11).
 
 **Blue Parks**
 Science-based certification for marine protected areas meeting
@@ -532,7 +536,8 @@ six pillars of BA-02 §7 map onto chapters is open.
 **Chemosynthesis**
 Biological production of organic compounds using chemical energy
 rather than light. The basis of life at hydrothermal vents and
-cold seeps. Discovered 1977 when Alvin found hydrothermal vents.
+cold seeps. Known since the 1880s; in 1977 whole communities
+living on it were found at vents.
 
 **Cited source**
 A paper or report that Bathys cites, with its DOI or URI,
@@ -689,10 +694,10 @@ Coiba (Panama), Gorgona (Colombia). A highway for hammerheads,
 whale sharks, and sea turtles tracked by satellite. Globe, Atlas.
 
 **eDNA (Environmental DNA)**
-Genetic material from environmental samples — water, sediment,
-air — rather than directly from organisms. Reveals every species
-present in an area without capturing any. Revolutionising marine
-biodiversity surveys. Science (Ocean Technology), Atlas (species).
+Genetic material taken from water, sediment or air rather than
+from an organism. It can show many species that are present
+without catching any, though not all. Science (Ocean Technology),
+Atlas (species).
 
 **Endemic**
 A species found naturally only in one specific location. The
@@ -824,8 +829,8 @@ it comes after (D18).
 **Hadal zone**
 The ocean depth zone below 6,000m. Found only in ocean trenches.
 Extreme pressure, cold, total darkness. Amphipods, snailfish,
-foraminifera, xenophyophores. Named from *bathys* — the same
-Greek root as the project name.
+foraminifera, xenophyophores. Named after Hades, the Greek god of
+the underworld.
 
 **Haldane model**
 The first quantitative decompression model, published 1908 for
@@ -877,14 +882,15 @@ plates, diagrams, blueprint and logbook story drawings. A caption says
 2026-12-24).
 
 **HOV (Human-Occupied Vehicle)**
-A manned submarine for deep sea research. Examples: Alvin,
-Nautile, Shinkai 6500, Limiting Factor, Fendouzhe.
+A crewed submersible for deep-sea research. Examples: Alvin,
+Nautile, Shinkai 6500, Fendouzhe, Bakunawa (formerly Limiting
+Factor).
 
 **Hydrothermal vent**
 A seafloor fissure from which geothermally heated water emerges.
-Black smokers (sulfide-rich, up to 400°C) and white smokers.
-Home to chemosynthetic ecosystems — life without sunlight.
-Discovered 1977 by Alvin. Science, Atlas (places and species).
+Black smokers (sulfide-rich, up to 400°C) and white smokers. Home
+to ecosystems fed by chemical energy rather than sunlight.
+Discovered 1977, with Alvin. Science, Atlas (places and species).
 
 ---
 
@@ -1005,10 +1011,9 @@ comes last and the mock-up does not show it. Bathys's MCP explains, with
 citations and links; it does not export data (owner, 2026-12-23).
 
 **Mesopelagic zone**
-The ocean depth zone 200m–1,000m. The twilight zone. The deep
-scattering layer — billions of organisms migrating vertically
-each day. The least understood and most ecologically important
-zone for carbon cycling.
+The ocean depth zone 200m–1,000m. The twilight zone. Home of the
+deep scattering layer, animals that rise at night to feed;
+important in carrying carbon downwards, and still little known.
 
 **Method block**
 The seven-part block that closes every data story and Pulse chart:
@@ -1056,8 +1061,10 @@ tokens (BA-05 §3). The tokens wait on it.
 
 **MPA (Marine Protected Area)**
 A geographically defined marine space managed for conservation.
-~15,000 MPAs (WDPA count, shown with its as-of date) globally, covering approximately 8% of the ocean.
-Data source: WDPA. Quality layer: MPA Atlas. Target: 30% by 2030.
+About 10 % of the ocean is in protected or conserved areas
+(Protected Planet, April 2026). Target: 30 % by 2030. Data source:
+WDPA; a count of areas is shown with that file's as-of date.
+Quality layer: MPA Atlas.
 
 **Multibeam sonar**
 A sonar that sends a fan of beams across a ship's track and measures
@@ -1105,7 +1112,7 @@ art. Its ingestion code is the starting point of the `ocean` extension.
 
 **OISST**
 NOAA's Optimum Interpolation Sea Surface Temperature: daily,
-global, 0.25° resolution, since 1981. Live in OceanCanvas.
+global, 0.25° resolution, since September 1981.
 
 **Organization**
 An Atlas kind: an agency, institute, university, foundation,
@@ -1159,9 +1166,10 @@ definition documents: PRD, RFC, ADR and UXS, with the reference
 documents PA, IA and TA (`AGENTS.md`).
 
 **Phytoplankton**
-Microscopic photosynthetic ocean surface organisms. Approximately
-50% of Earth's oxygen production. Base of almost all marine
-food webs. Visualised in Bathys via NASA satellite chlorophyll.
+Microscopic drifting photosynthetic organisms of the sunlit ocean.
+They make most of the ocean's share, about half, of Earth's yearly
+oxygen. Base of most marine food webs. Visualised in Bathys via
+NASA satellite chlorophyll.
 
 **Picture score**
 The 1 to 5 mark a picture gets when candidates are compared, from a
@@ -1308,7 +1316,7 @@ travels in the address as `lens=on` and is not stored (TA
 
 **Science (surface)**
 The Bathys surface of ocean science. V1 holds the chapters and glossary
-the mock-up has, an opener for each of six words (D45) and the
+the mock-up has, an opener for each of seven words (D45, D58) and the
 instruments on light and pressure (D44); the six pillars with live charts
 come after V1 (D5; BA-02 §7). See also: Science Lens.
 
@@ -1341,10 +1349,9 @@ explorer with Copernicus water. The parts of the build replace slices
 (D20). See: parts of the build.
 
 **SOFAR channel**
-A layer at approximately 600–900m depth where sound speed
-reaches a minimum. Sound waves refract into this channel and
-travel thousands of kilometres. Exploited by whales to
-communicate across ocean basins.
+A layer where sound travels slowest, often 600 to 1,200 m down and
+near the surface towards the poles. It can carry low sounds
+thousands of kilometres; whales may use it.
 
 **Source**
 A catalogued product Bathys ingests or cites, with its ingest
@@ -1409,14 +1416,14 @@ the globe. The daily maps reach the browser as picture tiles from a route
 (D14; BA-04 §14.3).
 
 **Thermocline**
-A layer where temperature decreases rapidly with depth.
-Acoustic and thermal barrier. Used by submarines for
-concealment. Science.
+A layer where temperature falls quickly with depth, between warm
+mixed water and cold deep water. It bends sound and slows mixing.
+Science.
 
 **Thermohaline circulation**
-The global ocean circulation system driven by temperature and
-salinity differences. Also called the ocean conveyor belt or
-AMOC. Regulates climate across the entire planet.
+The slow global circulation linked to differences of temperature
+and salt, often drawn as a conveyor belt. Its Atlantic part is the
+AMOC. It moves heat and carbon around the planet.
 
 **Tile**
 A piece of terrain, imagery or map cut by the pipeline and loaded by
@@ -1519,9 +1526,9 @@ structured source (BA-03). Licence: see BA-03.
 ### X
 
 **Xenophyophore**
-A single-celled organism (foraminifera) found in the deep sea,
-reaching up to 20cm diameter — the largest single-celled
-organisms on Earth. Found at abyssal and hadal depths.
+A giant single-celled foraminiferan of the deep seafloor, up to 20
+cm across, among the largest single cells known. Found from about
+500 m to the trenches.
 
 ---
 
@@ -1534,11 +1541,12 @@ See Bühlmann ZHL-16C.
 
 ## Changelog
 
+- v0.8 · 2026-12-25 · Glossary: nineteen entries corrected after the scientific review of the Science openers and the glossary (`docs/research/2026-12-25-science-openers-review.md`, section 4): abyssal plain, abyssal zone, baseline, bathymetry, bioluminescence, bleaching alert, chemosynthesis, eDNA, hadal zone, HOV, hydrothermal vent, mesopelagic zone, MPA, OISST, phytoplankton, SOFAR channel, thermocline, thermohaline circulation, xenophyophore.
 - v0.7 · 2026-12-25 · The owner's answers written in: the spike's code is the first commit of the app (D23); a real photograph at 3 stays (D28); the water column after V1 (D30); baseline, climatology and marine heatwave (D37); the Lens note on every page (D43); the Lab after V1 (D44); Science's openers (D45); Library, Credits and Colophon (D47, D49); the card's second link (D57).
 - v0.6 · 2026-12-25 · The owner's answers written in: Home at `/` and the Globe at `/globe` (D2), a page per entry and `/story` (D3), the Lab (D4), the Science Lens as drawn (D5), no people or event catalogue (D6), one source (D11), daily maps and protected areas (D14, D15), the highlight card (D17), no guided tours (D18), the three parts (D20), English first (D1), absent until sourced (D19). Glossary adds: "Here today", hermetic build, highlight card, Lens note, parts of the build, waiting list of routes.
 - v0.5 · 2026-12-24 · Owner decisions of 2026-12-23 and 2026-12-24 and the mock-up written in: V1 in one pass (amends D2), extension tables shaped to the platform's accepted design, static tiles, translation at build time, the card-and-panel pattern, missions with stories. Glossary adds: card, catalogue, catalogue entry, chapter (Science), Colophon, feature article, focal point, gallery, guided tour, hero, Home, house graphics, import, kind tile, mid-ocean ridge, multibeam sonar, panel, picture score, place of interest, plate, provenance record, scientific review, seamount, source pack, spike, stand-in, story beat, V1. "Audio tour" now points to "guided tour".
 
 ---
 
-*Bathys — BA-00 Introduction · v0.7 · December 2026*
+*Bathys — BA-00 Introduction · v0.8 · December 2026*
 *Concept Package · Seven documents · December 2026*

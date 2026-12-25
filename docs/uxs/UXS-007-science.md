@@ -1,10 +1,10 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.3 · 2026-12-25  
+> **Status** · Draft v0.4 · 2026-12-25  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/science.html`, the glossary in
 > `mockup.js`, `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/science · IA §url-structure · IA §navigation · IA §shared-tokens  
-> **Related PRD** · PRD-005, PRD-006 (the two instruments)  
+> **Related PRD** · PRD-005, PRD-006 (the light and pressure instruments)  
 > **Related ADRs** · ADR-002, ADR-011  
 > **Related RFC** · RFC-012 (search lands on a term), RFC-015 (the web application), RFC-018 (the instruments' figures)
 
@@ -24,7 +24,7 @@ none as a textbook.
 
 ## Scope
 
-In scope · the Science page: head, the ocean in section, the row of seven words, the seven openers and the two
+In scope · the Science page: head, the ocean in section, the row of seven words, the seven openers and the three
 instruments placed in them (D44, D45, D58), the chapter index, the four chapters and their articles, the glossary and
 its letter index, and the page as it looks on arrival at an opener, chapter, article, zone or term.  
 Non-goals · the top bar, bottom bar, footer and the Science Lens (UXS-003); an instrument's own appearance (UXS-008);
@@ -32,9 +32,8 @@ the writing of an opener, article or term.
 Boundary note · Behaviour rules belong in an RFC, not here. How the page moves to an anchor belongs to RFC-015, what
 search finds here to RFC-012, and what an instrument computes to RFC-018.
 
-Not drawn, so not specified: the six pillars of BA-02 §7 and their live charts (after V1, D5); the text of five openers
-and most of a sixth; a current word in the row; a mark on an article reached by its address; a way back to the top from
-the glossary.
+Not drawn, so not specified: the six pillars of BA-02 §7 and their live charts (after V1, D5); a current word in the
+row; a mark on an article reached by its address; a way back to the top from the glossary.
 
 ## Theme
 
@@ -75,16 +74,21 @@ families of IA §shared-tokens/type-tokens.
 │ └ Abyss and trenches  4,000–10,935 m   one line          ┘ │  the one above
 │ zone depths are conventional bands …                       │
 │ (Light)(Pressure)(Temperature)(Currents)(Chemistry)(Life)(Sound)
-│ Light, 101                   │ ████ red                   │
-│ two paragraphs               │ ████████ orange …          │
-│ ┌ TRY IT: light at depth ┐   │ 0 m ─ 50 m ─ 100 m         │
-│ └────────────────────────┘   │                            │
+│ Light, 101                   │ █ red                       │
+│ two paragraphs               │ ██ orange …                 │
+│ ┌ TRY IT: light at depth ┐   │ 0 m ─ 150 m ─ 300 m         │
+│ └────────────────────────┘   │ source                      │
 │ ────────────────────────────────────────────────────────── │
-│ Pressure, 101                │ ┌ TRY IT: pressure ──────┐ │
-│ one paragraph, stub line     │ └────────────────────────┘ │
+│ Pressure, 101                │ ┌ TRY IT: pressure ──────┐  │
+│ two paragraphs               │ └────────────────────────┘  │
 │ ────────────────────────────────────────────────────────── │
-│ Temperature, 101             │ ┆ being written …        ┆ │
-│ … Currents, Chemistry, Life, Sound alike                   │
+│ Temperature, 101             │ Go on: link · link · link   │
+│ two paragraphs               │                             │
+│ … Currents, Chemistry, Life alike                          │
+│ ────────────────────────────────────────────────────────── │
+│ Sound, 101                   │ ┌ TRY IT: time an echo ──┐  │
+│ two paragraphs               │ │                        │  │
+│ Go on: link · link           │ └────────────────────────┘  │
 │ Chapters                                                   │
 │ The seafloor · Ocean heat · Watching the ocean · Life      │
 │ The seafloor                                               │
@@ -104,12 +108,16 @@ families of IA §shared-tokens/type-tokens.
 | Section | Four bands in one block with 18px corners, each a link, padding 26px by 24px, at least 110, 140, 170 and 200px high. Zone name in the display family at 1.5rem; depth in mono; one line. From 760px the columns are 16rem, 10rem and the rest; below, name and depth share a row and the line runs under both. A stamp under the block says that the bands are conventional. |
 | Word row | Seven pills, Light, Pressure, Temperature, Currents, Chemistry, Life, Sound (D45, D58), at least 40px high, 6px apart, wrapping, hairline border, `--muted`. Each leads to its opener. None is marked as current. |
 | Opener | One block per word, in the row's order, its heading "Word, 101" at 1.8rem, paragraphs at most 60 characters wide. From 960px two equal columns, 32px apart, both from the top; one column below. A hairline separates an opener from the one above, 56px above the line and 40px below it. |
-| Light, 101 | Left: the heading, two paragraphs, then the light instrument. Right: the light picture. |
-| Pressure, 101 | Left: the heading, one paragraph, then a stub line. Right: the pressure instrument. |
-| The other five | Left: the heading alone. Right: the stub line, with a "meanwhile" link to Ocean heat (Temperature), Ridges and vents (Chemistry), the Life chapter (Life) or Mapping the seafloor (Sound); Currents has none. |
-| Instrument in an opener | A small heading in mono capitals 0.72rem weight 600, letter-spaced 0.08em, `--muted`, "Try it: light at depth" or "Try it: pressure at depth", 10px under it, over the instrument's card as UXS-008 draws it. It stands 18px below what precedes it. |
-| Stub line | In the stamp style, padding 14px by 16px, a 1px dashed `--rule` border, radius 12px: that the opener is being written and reviewed. It is the Empty state of an opener. V1 does not ship it (D45, D58). |
-| Light picture | Five bars 8px apart, each as long as the depth its colour reaches (5, 15, 30, 50 and 100% of the width, never under 70px), flat colour, rounded at the right end, the colour's name in bar text at 0.85rem. A mono axis, 0, 50 and 100 m, and a stamp with the source. |
+| Light, 101 | Left: the heading, two paragraphs, then the light instrument. Right: the light picture. No "Go on" line. |
+| Pressure, 101 | Left: the heading and two paragraphs. Right: the pressure instrument. No "Go on" line. |
+| Temperature, Currents, Chemistry, Life | Left: the heading and two paragraphs. Right, at the top: the "Go on" line. |
+| Sound, 101 | Left: the heading, two paragraphs, then the "Go on" line. Right: the echo timer. |
+| "Go on" line | In the stamp style: "Go on:" and links in `--link` with a middle dot between them. Temperature: Sea surface temperature, Marine heatwaves, Below the surface. Currents: Argo, Migrations. Chemistry: Vents, Bleaching. Life: the Life chapters, Vents. Sound: Mapping the seafloor, Tracking. Each leads to a chapter or article on this page. |
+| Instrument in an opener | A small heading in mono capitals 0.72rem weight 600, letter-spaced 0.08em, `--muted`, "Try it: light at depth", "Try it: pressure at depth" or "Try it: time an echo", 10px under it. The three stand in one kind of card, as UXS-008 draws it, with 18px of margin above, in either column. |
+| Light instrument | "Depth" and its value, the slider, five named colour swatches and a stamp: a colour is shown while more than about 1% of it is left in the clearest ocean water; faint blue goes far deeper; coastal water differs. The colours go at 15, 20, 45, 70 and 250 m. |
+| Pressure instrument | "Depth" and its value, the slider, the large figure in bar and a stamp with the rule. |
+| Echo timer | "Depth of the seafloor" and its value, the slider, the large figure in seconds in the style of the pressure figure, and a stamp: down and back, straight below the ship, at 1,500 m/s. |
+| Light picture | Five bars 8px apart, each as long as the depth at which about 1% of its colour is left (15, 20, 45, 70 and 250 m; 5, 7, 15, 23 and 83% of the width, never under 70px), flat colour, rounded at the right end, the colour's name in bar text at 0.85rem. A mono axis, 0, 150 and 300 m, and a stamp with the wavelengths and the source. |
 | Chapter head | Heading "Chapters" at 1.8rem, one line in `--muted`, then the four chapter names as links, 22px apart, 0.95rem. 72px above it. |
 | Chapter | Title in the display family at 1.45rem, one line in `--muted` at most 62 characters wide, then its articles 28px apart. |
 | Article | From 700px a 260px figure column and the text, 22px apart, both from the top; below, the figure above the text. An article with no figure is text across the full width. |
@@ -139,13 +147,13 @@ Static appearance per state. No timing and no transitions.
 
 | State | Appearance |
 |-------|------------|
-| Default | As in Layout, from the top. No word is current. Both instruments open at 10 m. |
+| Default | As in Layout, from the top. No word is current. The light and pressure instruments open at 10 m, all five colours lit and "2 bar"; the echo timer at 1,000 m, "1.3 s". |
 | Hover | A zone's name turns `--accent`. A link turns `--accent`. A word in the row does not change. |
 | Active | A term that is the target of the address is outlined. A slider being dragged and a colour that is gone look as in UXS-008. |
-| Focus | A 2px `--accent` outline, offset 3px, on zones, words, links and both sliders. |
+| Focus | A 2px `--accent` outline, offset 3px, on zones, words, links and the three sliders. |
 | Disabled | No control is drawn disabled. |
 | Loading | A picture loads as it comes near; no placeholder is drawn. The instruments wait for no data. |
-| Empty | An opener with no text yet shows its heading and the stub line. No V1 page has one. |
+| Empty | Not drawn: an opener with no text, shown as its heading and a stub line. All seven openers have their text, and V1 does not ship this state (D45, D58). |
 | Error | Not drawn: a failed picture, an address that names no chapter or term. |
 
 ## Accessibility
@@ -157,7 +165,7 @@ Static appearance per state. No timing and no transitions.
 - The light picture and both diagrams have a text alternative that states their numbers; the light picture also names
   each colour in words.
 - Headings step down without a gap: page, opener, instrument, and page, section, chapter, article.
-- Words in the row, letters in the index and links under an article are at least 44px to touch on a phone, though the
+- Words in the row, letters in the index and links under an article or in a "Go on" line are at least 44px to touch on a phone, though the
   mock-up draws the words at 40px and the letters at the height of one line.
 - Text inside a diagram is at least 12px at 390px and at 1240px.
 - No horizontal page scroll at 390px.
@@ -168,9 +176,11 @@ Static appearance per state. No timing and no transitions.
 - [ ] Every article names where its facts come from, and every picture who made it.
 - [ ] No figure, chart or sentence reads "sample", "to verify" or "to write".
 - [ ] The row holds seven words and each leads to its own opener (D45, D58).
-- [ ] No opener is a stub at release.
+- [ ] Every opener has its text (D45, D58).
 - [ ] The light instrument is in "Light, 101" and the pressure instrument in "Pressure, 101", and no link on the page
   leads to the Lab (D44).
+- [ ] The echo timer is in "Sound, 101", in the same kind of card as the other two.
+- [ ] Temperature, Currents, Chemistry, Life and Sound each end with a "Go on" line whose links land on this page.
 - [ ] Every glossary term has its own address, and arriving at it shows it outlined.
 - [ ] Every chapter and article that the Lens or search names can be reached by its address.
 - [ ] At 390px an article reads picture, then text; a term reads word, then definition.
@@ -180,6 +190,9 @@ Static appearance per state. No timing and no transitions.
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · All seven openers written: the regions of each, the three instruments, the echo timer among
+  them, and the "Go on" line; the light picture's axis, bars and cut-offs; the stub is left only as the Empty state,
+  not drawn. The page and stylesheets were read as code and not opened in a browser.
 - v0.3 · 2026-12-25 · Seven words, each with an opener (D45, D58); the two instruments inside the openers on light and
   pressure, and no link to the Lab (D44); the stub as the Empty state V1 must not ship; the colour rule reworded (D46).
   O62 is closed. The page and stylesheets were read as code and not opened in a browser.
