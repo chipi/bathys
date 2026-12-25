@@ -602,5 +602,27 @@
    "url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(A._c._cristatis),_male,_Fernandina_Island.jpg",
    "licence": "CC BY-SA 3.0"
   }
+ },
+ "science-heatwaves-open": {
+  "model": "nano_banana_3",
+  "job_id": "7a4246c1-8768-424d-94b4-b1d73442ca41",
+  "prompt": "A luminous scientific cross-section illustration of a tropical coral reef sea during a marine heatwave, on a deep navy, almost black ground: a still surface under a pale hot sun; a thick band of warm water glowing amber and coral red below the surface, fading to cool blue and dark indigo; on the right a reef slope whose corals in the warm upper water are bone white while those lower down keep their colours; a few reef fish swimming down toward cooler water; no kelp; fine luminous linework with soft painted glows; palette of navy, indigo, amber and coral; no text, labels, arrows or border.",
+  "check": "By eye against the brief: warm layer on top, bleached corals only in the warm band, coloured corals below, fish heading down, no kelp, no text. The sun in a dark sky is a convention of the style, not a night scene.",
+  "checked_by": "A language model, by eye against the brief; the owner's review is pending",
+  "modifications": [
+   "scaled to 2000 px wide",
+   "saved as JPEG"
+  ]
+ },
+ "science-heatwaves-start": {
+  "model": "nano_banana_3",
+  "job_id": "3eb24db5-7d8c-47e4-a4dc-f6381f08301c",
+  "prompt": "A classic illustrated-encyclopedia cutaway painting on flat cream paper showing two rectangular blocks of open sea side by side. Left, an ordinary day: grey cloud, wind-driven waves with whitecaps, and a deep evenly mixed layer in one calm blue. Right, the start of a marine heatwave: clear sky and bright sun, a flat glassy surface, and only a thin layer of warm amber and coral-red water on top of cool blue water, with a sharp boundary. Gouache and airbrush in the tradition of natural-history encyclopedias; no animals, ships or people; no text, labels, arrows or border.",
+  "check": "By eye against the brief: two blocks of the same size and view; cloud and waves left, sun and flat sea right; the warm layer thin and only on the right; no text. The left block does not show where its mixed layer ends, which the caption's numbered key covers.",
+  "checked_by": "A language model, by eye against the brief; the owner's review is pending",
+  "modifications": [
+   "scaled to 1600 px wide",
+   "saved as JPEG"
+  ]
  }
 }

@@ -560,5 +560,37 @@
    "url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(A._c._cristatis),_male,_Fernandina_Island.jpg",
    "licence": "CC BY-SA 3.0"
   }
+ },
+ "science-heatwaves-open": {
+  "file": "img/science/heatwaves-open.jpg",
+  "aspect": "21:9",
+  "style": "luminous cross-section",
+  "tool": "image model",
+  "date": "2026-12-25",
+  "note": "The upper corals bleach in the warm layer while those below keep their colour. A picture of the idea, not of one reef.",
+  "reference": {
+   "file": "the science article's source pack",
+   "url": "",
+   "licence": ""
+  }
+ },
+ "science-heatwaves-start": {
+  "file": "img/science/heatwaves-start.jpg",
+  "aspect": "16:9",
+  "style": "encyclopedia cutaway",
+  "tool": "image model",
+  "date": "2026-12-25",
+  "labels": [
+   "An ordinary day",
+   "A deep mixed layer",
+   "Under high pressure",
+   "A thin warm layer"
+  ],
+  "note": "One way a marine heatwave starts. Not to scale.",
+  "reference": {
+   "file": "the science article's source pack",
+   "url": "",
+   "licence": ""
+  }
  }
 }
