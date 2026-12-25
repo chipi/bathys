@@ -1,6 +1,6 @@
 # RFC-001 — Scheduled jobs of the extension and their run record
 
-> **Status** · Draft v0.3  
+> **Status** · Draft v0.4  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/data-dictionary · TA §constraints/idempotent-jobs · TA §constraints/raw-files-immutable  
 > **Related** · [RFC-017](RFC-017-the-spike.md) (the spike), [RFC-002](RFC-002-pages-api-conventions.md) (the pages' API), RFC-014 (sources), ADR-005  
 > **Closes into** · ADR (pending)  
@@ -235,8 +235,10 @@ wrapper, not a second program:
   between batches, so the daily run is not shut out for the length of the
   load;
 - it runs in order of work: the raw files and daily values, then the region
-  series, the climatologies of both baselines, and detection day by day
-  under each (D37), since an event's identity follows from the day before;
+  series and the climatologies of both baselines (D37). Whether detection
+  is then run day by day across the whole record, or only from the launch
+  on, is the owner's (open: O97); if it is, it runs in date order under each
+  baseline, since an event's identity follows from the day before;
   the map tiles and grids of a day need only that day.
 
 To be measured on a batch before the whole load is started: time per day to
@@ -401,6 +403,7 @@ idempotence rules and the rule for current, late and unavailable. TA §component
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · The load of the whole record no longer orders heatwave detection across it as settled: whether past heatwaves are detected back to 1982 is open (O97).
 - v0.3 · 2026-12-25 · The proposal restated to D54: the platform's job
   definitions and run records, triggered by our process until the platform
   schedules them in its public mode, with that platform change named as the

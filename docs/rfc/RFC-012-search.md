@@ -1,6 +1,6 @@
 # RFC-012 — Search: a static index in V1, and what platform search needs after it
 
-> **Status** · Draft v0.4  
+> **Status** · Draft v0.5  
 > **TA anchor** · TA §components/search-index · TA §components/web-app · TA §components/translation-step · TA §constraints/own-origin-only · TA §constraints/no-browser-storage  
 > **Related** · [ADR-003](../adr/ADR-003-prerendered-pages-own-origin-no-accounts.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), RFC-004 (the content model), RFC-013 (translation), RFC-015 (the web application), BA-04 §7.1  
 > **Closes into** · ADR (pending): the static search index  
@@ -105,16 +105,22 @@ each file with a content hash in its name:
 | Part | Holds | Fetched |
 |---|---|---|
 | Names | name, aliases, line, address and kind of every record | when the search control is first focused or opened |
-| Words | for each word, the records that hold it; split into many files by the word's first letters | the files for the words typed |
+| Words | for each word, the records that hold it; split into a fixed number of files by a hash of the word, not by its letters | all of them, in the background, once the search control is opened |
 | Passages | the text of one record, one file each | for the results shown |
 
 Names answer first, from one file; text matches join when their files arrive.
 Files stay in memory for the visit and ordinary HTTP caching keeps them
 between visits. No page embeds any of them. The words are matched in the
-browser and are not sent (D50). The names of the word files asked for do show
-the server their first letters, and a passage file shows which record was a
-result. How many letters split the words
-is set by measurement. The index and its matching are a module of the web app
+browser and are not sent (D50). For that to hold of the request log too, no
+fetch may depend on what is typed: the word files are split by a hash and all
+of them are fetched once the control is opened, whatever the reader types.
+A split by first letters, fetched as the reader types, would show a server
+those letters and is set aside for that reason. A passage file is fetched for
+a result shown, which shows which record was looked at, as opening the
+record's page does. Whether the whole set of word files is small enough to
+fetch on a phone is the measurement this RFC closes on; if it is not, the
+fallback is names and one line only, which D27 would then have to be asked
+about again. The index and its matching are a module of the web app
 and add no dependency.
 
 ### 3. Matching, ranking and snippets
@@ -246,8 +252,8 @@ the index on the public server. Its cost there is not measured.
 
 - The splitting, ranking and snippets are code of our own to write and test.
 - Full text adds files to the build output and requests to a search.
-- A server's request log holds the first letters of what was typed and the
-  records that matched, though never the words (§2).
+- A server's request log holds which passage files were fetched, never a word
+  or a letter of what was typed (§2). The price is fetching every word file.
 - No spelling correction and no word forms: a mistyped name finds nothing,
   and `whales` does not find a text that says only `whale`.
 - Events are absent until platform search arrives, though the Globe and Pulse
@@ -310,6 +316,7 @@ index an extension's records and one place or event is found by a run.
 
 ## Changelog
 
+- v0.5 · 2026-12-25 · The word files are split by a hash and all fetched once search is opened, so no request depends on what is typed (D50); a split by first letters is set aside for showing them to the server's log. The closing measurement now includes the size of the whole word set on a phone.
 - v0.4 · 2026-12-25 · No search word leaves the browser, with what the word
   files' names still show (D50); full text beyond articles and entries stated
   as this RFC's proposal (D27).
