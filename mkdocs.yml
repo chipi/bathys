@@ -141,6 +141,8 @@ nav:
       - "Findings: the day file": wip/findings/day-file.md
       - "Findings: the move of organizations, pictures, graphics and glossary": wip/findings/m1-migration.md
       - "Findings: the move of places and species": wip/findings/m2-migration.md
+      - "Findings: the move of the science content": wip/findings/m3-migration.md
+      - "Findings: the move of stories and feature articles": wip/findings/m4-migration.md
       - "Findings: place coordinates": wip/findings/place-coordinates.md
       - "Findings: the toolchain": wip/findings/toolchain.md
       - "Findings: the toolchain, completed": wip/findings/toolchain-2.md
