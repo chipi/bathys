@@ -1,0 +1,115 @@
+{
+  "id": "grand-congloue",
+  "name": "Grand Congloué",
+  "kind": "wreck",
+  "where": "Off Marseille, France",
+  "position": {
+    "lon": 5.4014,
+    "lat": 43.1761,
+    "precision": "The islet of Grand Congloué, not the wrecks at its foot",
+    "sources": [
+      "s6"
+    ]
+  },
+  "curio": "In March 1953 the dig's own logbook asked whether there were two wrecks here. It was published as one.",
+  "lede": "Two ancient cargo ships lie one on the other at the foot of the islet of Grand Congloué. From 1952 to 1957 Cousteau's divers dug them as one, in one of the first large underwater excavations.",
+  "why": "Luc Long's reading of the dig's logbook and the soundings of 1980 separated the two: older cargo lies with hull timbers below and apart from the later.",
+  "sensitive": "The area is closed to diving. The archaeologist Patrice Pomey reported in the 1990s that both wrecks had gone to repeated looting, and timbers recovered then have not been securely divided between the two ships.",
+  "data": "We found no open dataset of the finds or of the site. Nothing from it is drawn here.",
+  "facts": [
+    {
+      "key": "wrecks",
+      "label": "Wrecks",
+      "value": "two, one on the other",
+      "sources": []
+    },
+    {
+      "key": "depth",
+      "label": "Depth",
+      "value": "32 to 45 m",
+      "sources": []
+    },
+    {
+      "key": "earlier_ship",
+      "label": "Earlier ship",
+      "value": "sank 210–180 BC (Long); 200–190 BC (Atlas PALM)",
+      "sources": []
+    },
+    {
+      "key": "later_ship",
+      "label": "Later ship",
+      "value": "sank 110–70 BC",
+      "sources": []
+    },
+    {
+      "key": "excavated",
+      "label": "Excavated",
+      "value": "1952–1957, resumed 1961",
+      "sources": []
+    },
+    {
+      "key": "today",
+      "label": "Today",
+      "value": "closed to diving; wrecks looted",
+      "sources": []
+    }
+  ],
+  "card": [
+    "wrecks",
+    "depth"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Long 1987, Archaeonautica 7: the two wrecks of Grand Congloué, a study of the dig's logbook (in French)",
+      "url": "https://www.persee.fr/doc/nauti_0154-1854_1987_num_7_1_896",
+      "kind": "source"
+    },
+    {
+      "id": "s2",
+      "label": "Benoit 1954, Gallia 12: the amphorae and pottery, the first study (in French)",
+      "url": "https://www.persee.fr/doc/galia_0016-4119_1954_num_12_1_1361",
+      "kind": "source"
+    },
+    {
+      "id": "s3",
+      "label": "Atlas PALM: the wreck Grand Congloué 1 (in French)",
+      "url": "https://www.atlaspalm.fr/s47_grdcongloue1.htm",
+      "kind": "source"
+    },
+    {
+      "id": "s4",
+      "label": "Atlas PALM: the wreck Grand Congloué 2 (in French)",
+      "url": "https://www.atlaspalm.fr/s48_grdcongloue2.htm",
+      "kind": "source"
+    },
+    {
+      "id": "s5",
+      "label": "Pomey, ADLFI: tree-ring study of ancient Mediterranean wrecks, the 1994 campaign (in French)",
+      "url": "https://journals.openedition.org/adlfi/135381",
+      "kind": "source"
+    },
+    {
+      "id": "s6",
+      "label": "IGN Géoplateforme place-name search: le Grand Congloué",
+      "url": "https://data.geopf.fr/geocodage/search?q=Grand+Conglou%C3%A9&index=poi",
+      "kind": "source"
+    }
+  ],
+  "checked": {
+    "on": "2026-12-25",
+    "by": "Claude"
+  },
+  "relations": [
+    {
+      "relation": "see_also",
+      "to_kind": "asset",
+      "to_id": "calypso"
+    },
+    {
+      "relation": "see_also",
+      "to_kind": "organization",
+      "to_id": "cousteau"
+    }
+  ]
+}

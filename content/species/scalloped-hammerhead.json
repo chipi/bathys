@@ -1,0 +1,192 @@
+{
+  "id": "scalloped-hammerhead",
+  "name": "Scalloped hammerhead",
+  "kind": "shark",
+  "type": "Shark",
+  "scientific_name": {
+    "value": "Sphyrna lewini (Griffith & Smith, 1834)",
+    "sources": []
+  },
+  "curio": "Schools by day off Wolf's south-east corner; out to open water at night.",
+  "lede": "All nine hammerheads are known by their flattened heads. The scalloped hammerhead is named for the notches along the front edge of its own.",
+  "about": [
+    "All nine hammerheads are known by their flattened heads. The scalloped hammerhead is named for the notches along the front edge of its own.",
+    "By day adults school in hundreds over a few seamounts and island slopes; at night they hunt alone."
+  ],
+  "gallery": [
+    "plate-hammer",
+    "hammer",
+    "scalloped-hammerhead-owner"
+  ],
+  "facts": [
+    {
+      "key": "length",
+      "label": "Length",
+      "value": "to about 4 m",
+      "sources": []
+    },
+    {
+      "key": "iucn",
+      "label": "IUCN",
+      "value": "Critically Endangered",
+      "sources": []
+    },
+    {
+      "key": "depth",
+      "label": "Depth",
+      "value": "0–275 m",
+      "sources": []
+    },
+    {
+      "key": "eats",
+      "label": "Eats",
+      "value": "Fish, squid, octopus, rays",
+      "sources": []
+    },
+    {
+      "key": "young",
+      "label": "Young",
+      "value": "15 to 31 a litter",
+      "sources": []
+    },
+    {
+      "key": "range",
+      "label": "Range",
+      "value": "Warm temperate and tropical coasts, worldwide",
+      "sources": []
+    },
+    {
+      "key": "taxonomy",
+      "label": "Taxonomy",
+      "value": "Chondrichthyes › Carcharhiniformes › Sphyrnidae › Sphyrna",
+      "sources": []
+    },
+    {
+      "key": "cites",
+      "label": "CITES",
+      "value": "Appendix II since 2013",
+      "sources": []
+    }
+  ],
+  "card": [
+    "length",
+    "iucn"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Hearn et al. 2010, Marine Biology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3873083/",
+      "kind": "source"
+    },
+    {
+      "id": "s2",
+      "label": "Nalesso et al. 2019, PLoS ONE",
+      "url": "https://doi.org/10.1371/journal.pone.0213741",
+      "kind": "source"
+    },
+    {
+      "id": "s3",
+      "label": "Cerutti-Pereyra et al. 2022, PLoS ONE",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9187089/",
+      "kind": "source"
+    },
+    {
+      "id": "s4",
+      "label": "Charles Darwin Foundation: cold currents, big predators",
+      "url": "https://www.darwinfoundation.org/en/news/blog/cold-currents-big-predators-the-seasonal-pulse-of-predatory-fish-and-sharks-in-the-northern-galapagos-islands-of-darwin-and-wolf/",
+      "kind": "source"
+    },
+    {
+      "id": "s5",
+      "label": "Salinas-de-León et al. 2026, Conservation Letters",
+      "url": "https://doi.org/10.1111/con4.70099",
+      "kind": "source"
+    },
+    {
+      "id": "s6",
+      "label": "EurekAlert: the 2026 tagging study",
+      "url": "https://www.eurekalert.org/news-releases/1155259",
+      "kind": "source"
+    },
+    {
+      "id": "s7",
+      "label": "Salinas-de-León et al. 2016, PeerJ",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4867720/",
+      "kind": "source"
+    },
+    {
+      "id": "s8",
+      "label": "Harned et al. 2022, genetics of the schools",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9797937/",
+      "kind": "source"
+    },
+    {
+      "id": "s9",
+      "label": "Ketchum et al. 2014, habitat of the sharks at Wolf (abstract)",
+      "url": "https://doi.org/10.1007/s00227-013-2375-5",
+      "kind": "source"
+    },
+    {
+      "id": "s10",
+      "label": "Klimley and Nelson 1984, swimming direction and current (abstract)",
+      "url": "https://doi.org/10.1007/BF00310214",
+      "kind": "source"
+    },
+    {
+      "id": "s11",
+      "label": "Klimley 1993, night paths and the magnetic field (abstract)",
+      "url": "https://doi.org/10.1007/BF00346421",
+      "kind": "source"
+    },
+    {
+      "id": "s12",
+      "label": "Kajiura and Holland 2002, electroreception",
+      "url": "https://doi.org/10.1242/jeb.205.23.3609",
+      "kind": "source"
+    },
+    {
+      "id": "s13",
+      "label": "McComb et al. 2009, vision",
+      "url": "https://doi.org/10.1242/jeb.032615",
+      "kind": "source"
+    },
+    {
+      "id": "s14",
+      "label": "Ecuador's proposal to the Convention on Migratory Species, 2025",
+      "url": "https://www.cms.int/sites/default/files/document/2025-11/cms_cop15_doc.30.2.14_listing-proposal-scalloped-hammerhead-shark_e.docx",
+      "kind": "source"
+    },
+    {
+      "id": "s15",
+      "label": "WCS: the Appendix I listing, March 2026",
+      "url": "https://newsroom.wcs.org/News-Releases/articleType/ArticleView/articleId/26032/",
+      "kind": "source"
+    },
+    {
+      "id": "s16",
+      "label": "Pulitzer Center, June 2026",
+      "url": "https://pulitzercenter.org/stories/galapagos-wildlife-haven-enough-protect-rare-scalloped-hammerhead-shark",
+      "kind": "source"
+    },
+    {
+      "id": "s17",
+      "label": "Charles Darwin Foundation: Cassiopeia's round trip",
+      "url": "http://www.darwinfoundation.org/en/news/all-news-stories/from-the-galapagos-to-panama-and-back-satellite-tracking-reveals-round-trip-migration-by-pregnant-scalloped-hammerhead-shark-to-coastal-birthing-grounds/",
+      "kind": "source"
+    },
+    {
+      "id": "s18",
+      "label": "Mongabay: Malpelo, April 2023",
+      "url": "https://news.mongabay.com/2023/04/colombia-scientists-explore-remote-seamounts-to-protect-hammerhead-sharks/",
+      "kind": "source"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "lives_at",
+      "to_kind": "place",
+      "to_id": "galapagos-hammerheads"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "id": "sardine",
+  "name": "Sardine",
+  "kind": "fish",
+  "type": "Fish",
+  "scientific_name": {
+    "value": "Sardinops sagax",
+    "sources": []
+  },
+  "curio": "Less than a tenth of South Africa's sardines take part, and we found no study that has tagged one.",
+  "lede": "The fish is Sardinops sagax, known in South Africa as the pilchard: blue-green on the back, silver below, with a row of dark spots along each side.",
+  "about": [
+    "The fish is Sardinops sagax, known in South Africa as the pilchard: blue-green on the back, silver below, with a row of dark spots along each side.",
+    "They feed on tiny animals strained from the water, mainly copepods, and on fish eggs."
+  ],
+  "gallery": [
+    "plate-sardine",
+    "sardine"
+  ],
+  "facts": [
+    {
+      "key": "run_fish",
+      "label": "Run fish",
+      "value": "17.4 cm on average",
+      "sources": []
+    },
+    {
+      "key": "age",
+      "label": "Age",
+      "value": "mostly 1 to 3 years",
+      "sources": []
+    },
+    {
+      "key": "water",
+      "label": "Water",
+      "value": "13 to 22 °C",
+      "sources": []
+    },
+    {
+      "key": "share_on_the_run",
+      "label": "Share on the run",
+      "value": "under 10%",
+      "sources": []
+    }
+  ],
+  "card": [
+    "run_fish",
+    "age"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Fréon et al. 2010, African Journal of Marine Science",
+      "url": "https://doi.org/10.2989/1814232X.2010.519451",
+      "kind": "source"
+    },
+    {
+      "id": "s2",
+      "label": "SANBI: South African sardine",
+      "url": "https://www.sanbi.org/animal-of-the-week/south-african-sardine/",
+      "kind": "source"
+    },
+    {
+      "id": "s3",
+      "label": "KZN Sharks Board: the sardine run",
+      "url": "https://shark.co.za/sardine-run/",
+      "kind": "source"
+    },
+    {
+      "id": "s4",
+      "label": "Fitchett et al. 2019, South African Journal of Science (CC BY 4.0)",
+      "url": "https://doi.org/10.17159/sajs.2019/5887",
+      "kind": "source"
+    },
+    {
+      "id": "s5",
+      "label": "Teske et al. 2021, Science Advances",
+      "url": "https://www.vliz.be/imisdocs/publications/ocrd/368250.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s6",
+      "label": "O'Donoghue et al. 2010, predators of the run in 2005",
+      "url": "https://mpaforum.org.za/wp-content/uploads/2016/08/DwesaC-Abundance-and-Distrib-of-Avian-and-marine-mammel-predators-ODonoghue-et-al-2010.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s7",
+      "label": "Roberts et al. 2010, currents and eddies (abstract)",
+      "url": "https://nisc.com/products/abstracts/14987/x",
+      "kind": "source"
+    },
+    {
+      "id": "s8",
+      "label": "Connell 2010, 21 years of eggs at Park Rynie (abstract)",
+      "url": "https://nisc.com/products/abstracts/14979/x",
+      "kind": "source"
+    },
+    {
+      "id": "s9",
+      "label": "van der Lingen et al. 2010, biology of run fish (abstract)",
+      "url": "https://nisc.com/products/abstracts/14978/x",
+      "kind": "source"
+    },
+    {
+      "id": "s10",
+      "label": "Fennessy 2022, commercial fishing, State of the Coast KwaZulu-Natal",
+      "url": "https://www.coastkzn.co.za/wp-content/uploads/2024/12/KZNSOCR_Section_8.6_1.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s11",
+      "label": "BBC Future, May 2024",
+      "url": "https://www.bbc.com/future/article/20240520-how-south-africas-sardine-run-is-changing",
+      "kind": "source"
+    },
+    {
+      "id": "s12",
+      "label": "Zululand Observer, 22 June 2026",
+      "url": "https://www.citizen.co.za/zululand-observer/news-headlines/local-news/2026/06/22/kzn-sardine-run-in-limbo-amid-warmer-water-conditions/",
+      "kind": "source"
+    },
+    {
+      "id": "s13",
+      "label": "Mail & Guardian, 19 August 2026: the die-off",
+      "url": "https://mg.co.za/the-green-guardian/2026-08-19-sardine-deaths-high-levels-of-pilchard-herpesvirus-found-in-south-african-fish/",
+      "kind": "source"
+    },
+    {
+      "id": "s14",
+      "label": "Mail & Guardian, 4 November 2026: fishing on hold",
+      "url": "https://mg.co.za/the-green-guardian/2026-11-04-sardine-fishing-in-south-africa-on-hold-after-mass-mortality-linked-to-virus/",
+      "kind": "source"
+    },
+    {
+      "id": "s15",
+      "label": "Mail & Guardian, 11 September 2026: the die-off spreads",
+      "url": "https://mg.co.za/the-green-guardian/2026-09-11-sardine-fishery-faces-possible-restrictions-as-phv-mortality-spreads/",
+      "kind": "source"
+    },
+    {
+      "id": "s16",
+      "label": "Department of Forestry, Fisheries and the Environment, 12 November 2026",
+      "url": "https://www.gov.za/news/media-statements/forestry-fisheries-and-environment-reports-sardine-deaths-12-nov-2026",
+      "kind": "source"
+    },
+    {
+      "id": "s17",
+      "label": "Coetzee et al. 2010, the 2005 acoustic survey (abstract)",
+      "url": "https://nisc.com/products/abstracts/14980/x",
+      "kind": "source"
+    },
+    {
+      "id": "s18",
+      "label": "Aerial surveys 1988–2005 (abstract)",
+      "url": "https://nisc.com/products/abstracts/14976/x",
+      "kind": "source"
+    },
+    {
+      "id": "s19",
+      "label": "Sharks Board sightings 1997–2007 (abstract)",
+      "url": "https://nisc.com/products/abstracts/14977/x",
+      "kind": "source"
+    },
+    {
+      "id": "s20",
+      "label": "Dudley and Cliff 2010, sharks and the nets (abstract)",
+      "url": "https://nisc.com/products/abstracts/14982/x",
+      "kind": "source"
+    },
+    {
+      "id": "s21",
+      "label": "Hutchings et al. 2010, nitrogen (abstract)",
+      "url": "https://nisc.com/products/abstracts/14984/x",
+      "kind": "source"
+    },
+    {
+      "id": "s22",
+      "label": "Shore angling in run months (abstract)",
+      "url": "https://nisc.com/products/abstracts/14985/x",
+      "kind": "source"
+    },
+    {
+      "id": "s23",
+      "label": "Dicken 2010, boat tourism (abstract)",
+      "url": "https://nisc.com/products/abstracts/14983/x",
+      "kind": "source"
+    },
+    {
+      "id": "s24",
+      "label": "Myeza et al. 2010, the south coast community (abstract)",
+      "url": "https://nisc.com/products/abstracts/14986/x",
+      "kind": "source"
+    },
+    {
+      "id": "s25",
+      "label": "SABC News: the 2026 run begins",
+      "url": "https://www.sabcnews.com/sabcnews/2026-sardine-run-kicks-off-on-kzn-south-coast/",
+      "kind": "source"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "lives_at",
+      "to_kind": "place",
+      "to_id": "sardine-run"
+    }
+  ]
+}

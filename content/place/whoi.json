@@ -1,0 +1,57 @@
+{
+  "id": "whoi",
+  "name": "WHOI, Cape Cod",
+  "kind": "ashore",
+  "where": "Woods Hole, Massachusetts",
+  "position": {
+    "lon": -70.6731,
+    "lat": 41.5252,
+    "precision": "The Bigelow building, village campus, interpolated along the street, good to the block; the Quissett campus is a separate site",
+    "sources": [
+      "s2",
+      "s3"
+    ]
+  },
+  "curio": "Runs Alvin, Jason, Sentry and the research vessel Atlantis.",
+  "lede": "One of the few places on land on the map: where organizations in the Atlas are based.",
+  "pic": "alvin",
+  "facts": [
+    {
+      "key": "kind",
+      "label": "Kind",
+      "value": "research institution",
+      "sources": []
+    },
+    {
+      "key": "where",
+      "label": "Where",
+      "value": "Woods Hole, MA",
+      "sources": []
+    }
+  ],
+  "card": [
+    "kind",
+    "where"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "WHOI",
+      "url": "https://www.whoi.edu/",
+      "kind": "source"
+    },
+    {
+      "id": "s2",
+      "label": "US Census Bureau geocoder: 98 Water Street, Woods Hole",
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=json&address=98+Water+Street%2C+Woods+Hole%2C+MA+02543",
+      "kind": "source"
+    },
+    {
+      "id": "s3",
+      "label": "WHOI: directions and maps",
+      "url": "https://www.whoi.edu/who-we-are/visit-whoi/directions",
+      "kind": "source"
+    }
+  ],
+  "relations": []
+}

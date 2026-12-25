@@ -37,6 +37,12 @@
       "relation": "operated_by",
       "to_kind": "organization",
       "to_id": "navy"
+    },
+    {
+      "relation": "dived_at",
+      "to_kind": "place",
+      "to_id": "challenger",
+      "note": "1960"
     }
   ]
 }

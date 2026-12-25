@@ -1,0 +1,61 @@
+{
+  "id": "ribbon",
+  "name": "The ribbon reefs",
+  "kind": "reef",
+  "where": "Outer Great Barrier Reef, north of Cairns",
+  "position": {
+    "lon": 145.6964,
+    "lat": -14.9864,
+    "precision": "One gazetteer point for a chain of reefs",
+    "sources": [
+      "s3"
+    ]
+  },
+  "curio": "A line of narrow reefs on the very edge of the shelf, with canyons dropping away beyond them.",
+  "lede": "The outer edge of the Great Barrier Reef, where the shelf ends. Satellite imagery shows the reefs; the seafloor model shows the drop beside them.",
+  "facts": [
+    {
+      "key": "reef",
+      "label": "Reef",
+      "value": "Great Barrier Reef",
+      "sources": []
+    },
+    {
+      "key": "imagery",
+      "label": "Imagery",
+      "value": "Sentinel-2",
+      "sources": []
+    },
+    {
+      "key": "seafloor",
+      "label": "Seafloor",
+      "value": "GEBCO",
+      "sources": []
+    }
+  ],
+  "card": [
+    "reef",
+    "imagery"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Copernicus Sentinel-2",
+      "url": "https://sentinels.copernicus.eu/",
+      "kind": "source"
+    },
+    {
+      "id": "s2",
+      "label": "GEBCO",
+      "url": "https://www.gebco.net/",
+      "kind": "source"
+    },
+    {
+      "id": "s3",
+      "label": "Queensland Place Names Gazetteer: Ribbon Reefs",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Location/QldPlaceNames/MapServer/1",
+      "kind": "source"
+    }
+  ],
+  "relations": []
+}

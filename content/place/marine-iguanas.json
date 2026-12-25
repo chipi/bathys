@@ -1,0 +1,399 @@
+{
+  "id": "marine-iguanas",
+  "name": "Marine iguanas of the Galápagos",
+  "kind": "range",
+  "where": "The shores of the Galápagos Islands",
+  "position": {
+    "lon": -90.501,
+    "lat": -0.69,
+    "precision": "One point for the whole Galápagos archipelago; the animals live on most of its shores",
+    "sources": [
+      "s22"
+    ]
+  },
+  "curio": "In El Niño years individual iguanas grow shorter, by as much as a fifth, and regrow when the food returns.",
+  "lede": "The marine iguana lives on the lava shores of the Galápagos and nowhere else. It is the only lizard that feeds in the sea: small animals graze seaweed on rocks bared by the tide, and large ones dive for it, to about 30 metres. It makes no known long journeys. Its year turns on the sea's temperature, and in El Niño years, when the seaweed fails, many starve.",
+  "why": "The cold, rich water that rises around the islands grows the red and green algae the iguanas eat. The animal's body is built around that food and that cold: a blunt snout and three-pointed teeth to crop it, claws to hold on, a flattened tail to swim, dark skin to warm up again, and glands that sneeze out the salt.",
+  "data": "The eight places are named sites with published coordinates; the animal lives on most shores of the archipelago. No range polygon is drawn. The calendar of eggs and hatching is worked out from mating dates and an incubation of about three months, and is approximate.",
+  "pic": "iguana",
+  "facts": [
+    {
+      "key": "lives",
+      "label": "Lives",
+      "value": "Galápagos only",
+      "sources": []
+    },
+    {
+      "key": "eats",
+      "label": "Eats",
+      "value": "red and green seaweed",
+      "sources": []
+    },
+    {
+      "key": "dives",
+      "label": "Dives",
+      "value": "to about 30 m",
+      "sources": []
+    },
+    {
+      "key": "largest_males",
+      "label": "Largest males",
+      "value": "about 1 kg (Genovesa) to 12 kg (southern Isabela)",
+      "sources": []
+    },
+    {
+      "key": "status",
+      "label": "Status",
+      "value": "Vulnerable; 11 subspecies",
+      "sources": []
+    },
+    {
+      "key": "numbers",
+      "label": "Numbers",
+      "value": "37,000–280,000 (2004, very rough)",
+      "sources": []
+    }
+  ],
+  "card": [
+    "lives",
+    "eats"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Trillmich and Trillmich 1986, foraging by size",
+      "url": "http://library.iucn-isg.org/documents/1986/Trillmich_1986_Behavioral_Ecology_and_Sociobiology.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s2",
+      "label": "Wikelski and Thom 2000, Nature: shrinking",
+      "url": "http://umdberg.pbworks.com/w/file/fetch/47150934/wikelski%202002.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s3",
+      "label": "Wikelski and Nelson 2004, Iguana: conservation",
+      "url": "https://journals.ku.edu/iguana/article/download/17148/15423/41559",
+      "kind": "source"
+    },
+    {
+      "id": "s4",
+      "label": "Vitousek, Rubenstein and Wikelski 2007, book chapter",
+      "url": "https://www.columbia.edu/~dr2497/download/vitousek-et-al.-2007-bookchap.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s5",
+      "label": "Darwin, Journal of Researches",
+      "url": "https://www.gutenberg.org/cache/epub/3704/pg3704.txt",
+      "kind": "source"
+    },
+    {
+      "id": "s6",
+      "label": "Darwin's Beagle Diary",
+      "url": "https://darwin-online.org.uk/converted/manuscripts/Darwin_C_R_BeagleDiary_EHBeagleDiary.html",
+      "kind": "source"
+    },
+    {
+      "id": "s7",
+      "label": "Dubiner et al. 2025, Journal of Experimental Biology",
+      "url": "https://journals.biologists.com/jeb/article/228/17/jeb250907/369070/",
+      "kind": "source"
+    },
+    {
+      "id": "s8",
+      "label": "Varela-Jaramillo et al. 2023, counting by drone",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9878759/fullTextXML",
+      "kind": "source"
+    },
+    {
+      "id": "s9",
+      "label": "Varela-Jaramillo et al. 2026, Frontiers in Zoology",
+      "url": "https://link.springer.com/article/10.1186/s12983-026-00623-4",
+      "kind": "source"
+    },
+    {
+      "id": "s10",
+      "label": "Miralles et al. 2017, the subspecies",
+      "url": "https://academic.oup.com/zoolinnean/article-abstract/181/3/678/3795677",
+      "kind": "source"
+    },
+    {
+      "id": "s11",
+      "label": "IUCN Iguana Specialist Group: Red List assessments",
+      "url": "https://www.iucn-isg.org/publications/recent-red-list-assessments/",
+      "kind": "source"
+    },
+    {
+      "id": "s12",
+      "label": "MacLeod et al. 2015, the split from land iguanas",
+      "url": "https://doi.org/10.1098/rspb.2015.0425",
+      "kind": "source"
+    },
+    {
+      "id": "s13",
+      "label": "Paradiso et al. 2025, arrival in the Galápagos",
+      "url": "https://doi.org/10.1016/j.ympev.2025.108294",
+      "kind": "source"
+    },
+    {
+      "id": "s14",
+      "label": "López-Delgado et al., genomes (preprint)",
+      "url": "https://doi.org/10.1101/2025.04.13.648612",
+      "kind": "source"
+    },
+    {
+      "id": "s15",
+      "label": "Wikelski et al. 2002, Nature: the Jessica spill",
+      "url": "https://doi.org/10.1038/417607a",
+      "kind": "source"
+    },
+    {
+      "id": "s16",
+      "label": "Galapagos Conservation Trust: the hybrid zone",
+      "url": "https://galapagosconservation.org.uk/welcome-to-the-hybrid-zone/",
+      "kind": "source"
+    },
+    {
+      "id": "s17",
+      "label": "NOAA Climate Prediction Center, 10 December 2026",
+      "url": "https://cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s18",
+      "label": "Charles Darwin Foundation: El Niño 2026 in Galápagos",
+      "url": "https://www.darwinfoundation.org/en/news/all-news-stories/el-nino-2026-in-galapagos/",
+      "kind": "source"
+    },
+    {
+      "id": "s19",
+      "label": "Simon Fraser University, October 2026: trafficking",
+      "url": "https://www.sfu.ca/sfunews/stories/2026/10/scientists-alarmed-as-super-el-nino-collides-with--strange-uptic.html",
+      "kind": "source"
+    },
+    {
+      "id": "s20",
+      "label": "WCS: trade ban, December 2025",
+      "url": "https://newsroom.wcs.org/News-Releases/articleType/ArticleView/articleId/25678/Governments-From-Around-the-World-Agree-to-Ban-Commercial-Trade-of-Galapagos-Iguanas.aspx",
+      "kind": "source"
+    },
+    {
+      "id": "s21",
+      "label": "Galápagos visitor code of conduct",
+      "url": "https://galapagos.gob.ec/wp-content/uploads/2026/09/Galapagos-Islands-Visitor-Code-of-Conduct-EN-Full-version.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s22",
+      "label": "UNESCO World Heritage List dataset, record 1",
+      "url": "https://data.unesco.org/explore/dataset/whc001/",
+      "kind": "source"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "see_also",
+      "to_kind": "place",
+      "to_id": "galapagos-hammerheads"
+    }
+  ],
+  "route": "iguana",
+  "months": {
+    "1": "Mating on Santa Cruz; eggs being laid on the early islands",
+    "2": "Mating on Española and southern Isabela",
+    "3": "Last matings; females nesting",
+    "4": "Eggs in the sand; first hatching possible (approximate)",
+    "5": "Hatching (approximate)",
+    "6": "Hatching; the cool season begins (approximate)",
+    "7": "Last hatchlings; cool season (approximate)",
+    "8": "Cool season",
+    "9": "Cool season",
+    "10": "Cool season",
+    "11": "Cool season ends",
+    "12": "Mating on Santa Fe and Genovesa, mid-month"
+  },
+  "phases": [
+    [
+      "On the lava and in the sea",
+      "#3b8a6b",
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    ],
+    [
+      "Mating, island by island",
+      "#e07a4a",
+      [
+        12,
+        1,
+        2,
+        3
+      ]
+    ],
+    [
+      "Eggs and hatching (approximate)",
+      "#c9a25a",
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ]
+  ],
+  "mapLabels": [
+    [
+      18,
+      30,
+      "Pacific Ocean",
+      "sea"
+    ],
+    [
+      36,
+      52,
+      "Isabela",
+      "land"
+    ]
+  ],
+  "labels": [
+    "Punta Espinosa, Fernandina",
+    "Punta Suárez, Española",
+    "La Lobería, San Cristóbal",
+    "Punta Pitt, San Cristóbal",
+    "El Miedo, Santa Fe",
+    "Bahía Darwin, Genovesa",
+    "South Plaza",
+    "Las Tintoreras, Isabela"
+  ],
+  "pts": [
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  ],
+  "segs": []
+}

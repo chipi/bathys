@@ -1,0 +1,65 @@
+{
+  "id": "muskallunge",
+  "name": "USS Muskallunge",
+  "kind": "wreck",
+  "where": "Mid-Atlantic canyons, off the US East Coast",
+  "curio": "A Second World War submarine sunk as a target in 1968, now in two pieces 635 m down.",
+  "lede": "NOAA Ocean Exploration photographed the wreck with an ROV in June 2021 and built a 3D model from the pictures. The model streams straight into our globe, set on the seafloor at the position NOAA's dive summary gives.",
+  "sensitive": "NOAA marks this dive as restricted underwater cultural heritage. Five of NOAA's 15 modelled wrecks have withheld positions; each place records how exact its position may be shown.",
+  "facts": [
+    {
+      "key": "built",
+      "label": "Built",
+      "value": "1942",
+      "sources": []
+    },
+    {
+      "key": "sunk",
+      "label": "Sunk",
+      "value": "9 July 1968, as a target",
+      "sources": []
+    },
+    {
+      "key": "depth",
+      "label": "Depth",
+      "value": "635 m",
+      "sources": []
+    },
+    {
+      "key": "surveyed",
+      "label": "Surveyed",
+      "value": "EX2103 dive 11, 2021",
+      "sources": []
+    },
+    {
+      "key": "model",
+      "label": "Model",
+      "value": "5.6 million faces",
+      "sources": []
+    }
+  ],
+  "card": [
+    "built",
+    "sunk"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "NOAA Ocean Exploration: USS Muskallunge model",
+      "url": "https://oceanexplorer.noaa.gov/photogrammetry/muskallunge/",
+      "kind": "source"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "see_also",
+      "to_kind": "place",
+      "to_id": "thistlegorm"
+    },
+    {
+      "relation": "see_also",
+      "to_kind": "asset",
+      "to_id": "okeanos-explorer"
+    }
+  ]
+}

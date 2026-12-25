@@ -1,0 +1,26 @@
+{
+  "id": "rainbow",
+  "name": "Rainbow vent field",
+  "kind": "vent",
+  "position": {
+    "lon": -33.902,
+    "lat": 36.23,
+    "precision": "The vent field",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "Named beside Lucky Strike.",
+  "lede": "No entry has been written for this place yet.",
+  "facts": [],
+  "card": [],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Beaulieu and Szafrański 2020, InterRidge vent fields database 3.4, PANGAEA (CC BY-NC-SA 4.0)",
+      "url": "https://doi.org/10.1594/PANGAEA.917894",
+      "kind": "source"
+    }
+  ],
+  "relations": []
+}

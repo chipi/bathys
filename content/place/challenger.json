@@ -1,0 +1,55 @@
+{
+  "id": "challenger",
+  "name": "Challenger Deep",
+  "kind": "deep",
+  "where": "Mariana Trench, western Pacific",
+  "position": {
+    "lon": 142.5917,
+    "lat": 11.3733,
+    "precision": "The deepest point as the gazetteer records it; a second survey is about 0.7 km away",
+    "sources": [
+      "s2"
+    ]
+  },
+  "curio": "Deeper than Everest is tall, by about two kilometres.",
+  "lede": "The deepest known point of the ocean. Few people have been there, and each visit is an entry in its timeline.",
+  "facts": [
+    {
+      "key": "depth",
+      "label": "Depth",
+      "value": "10,935 m",
+      "sources": []
+    },
+    {
+      "key": "first_reached",
+      "label": "First reached",
+      "value": "1960",
+      "sources": []
+    },
+    {
+      "key": "limiting_factor",
+      "label": "Limiting Factor",
+      "value": "2019: Victor Vescovo, the first of many dives",
+      "sources": []
+    }
+  ],
+  "card": [
+    "depth",
+    "first_reached"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "GEBCO",
+      "url": "https://www.gebco.net/",
+      "kind": "source"
+    },
+    {
+      "id": "s2",
+      "label": "GEBCO Gazetteer of Undersea Feature Names: Challenger Deep",
+      "url": "https://www.ngdc.noaa.gov/gazetteer/api/v1/feature?nameContains=Challenger",
+      "kind": "source"
+    }
+  ],
+  "relations": []
+}

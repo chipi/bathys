@@ -1,0 +1,49 @@
+{
+  "id": "gibraltar",
+  "name": "Strait of Gibraltar",
+  "kind": "water",
+  "where": "Between the Atlantic and the Mediterranean",
+  "position": {
+    "lon": -5.7454,
+    "lat": 35.9105,
+    "precision": "A current-meter mooring in the southern channel of Camarinal Sill; not the sill crest, the narrowest section or the centre of the strait",
+    "sources": [
+      "s2"
+    ]
+  },
+  "curio": "Two rivers in one strait: Atlantic water in on top, saltier Mediterranean water out underneath.",
+  "lede": "The heavier Mediterranean water pours over the sill and sinks down the Atlantic slope, spreading far into the ocean.",
+  "facts": [
+    {
+      "key": "width",
+      "label": "Width",
+      "value": "about 14 km",
+      "sources": []
+    },
+    {
+      "key": "layers",
+      "label": "Layers",
+      "value": "two, opposite ways",
+      "sources": []
+    }
+  ],
+  "card": [
+    "width",
+    "layers"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Copernicus Marine Service",
+      "url": "https://marine.copernicus.eu/",
+      "kind": "source"
+    },
+    {
+      "id": "s2",
+      "label": "García-Lafuente et al. 2016, PANGAEA: current profiles at Camarinal Sill South",
+      "url": "https://doi.org/10.1594/PANGAEA.864964",
+      "kind": "source"
+    }
+  ],
+  "relations": []
+}

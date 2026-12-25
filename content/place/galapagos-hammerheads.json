@@ -1,0 +1,337 @@
+{
+  "id": "galapagos-hammerheads",
+  "name": "Hammerheads of the Galápagos",
+  "kind": "migration",
+  "where": "Darwin and Wolf, with links to Cocos and Malpelo",
+  "position": {
+    "lon": -91.989,
+    "lat": 1.673,
+    "precision": "Darwin Island, one of the two islands where the schools gather",
+    "sources": [
+      "s19"
+    ]
+  },
+  "curio": "Schools by day off Wolf's south-east corner; out to open water at night.",
+  "lede": "Adult female scalloped hammerheads gather in daytime schools at Darwin and Wolf, the two northern Galápagos islands, and leave at night. Acoustic tags link the islands thinly to Cocos and Malpelo. Satellite tags, 2020 to 2025, show 27 of 60 likely pregnant females heading for the mainland, mostly to nurseries in Panama about 1,500 km away. One has been tracked there and back.",
+  "why": "Why they gather at these two islands is not settled: a daytime base near deep night feeding, cleaning stations, the current and mating are all candidates, and a magnetic-landmark idea from the Gulf of California is untested here. Darwin and Wolf sit mainly in the warm Panama Current, not in the Cromwell upwelling of the west. The road to the nurseries matters because about a third of 60 tagged sharks were judged likely fished.",
+  "data": "Island links come from acoustic detections at both ends (MigraMar, shared by request). The mainland leg is a direction, not a track: the satellite tracks are published (Salinas-de-León et al. 2026, CC BY 4.0) and are not drawn here yet. Sources disagree on the peak month: we show an ebb from March to May.",
+  "pic": "hammer",
+  "facts": [
+    {
+      "key": "darwin_wolf",
+      "label": "Darwin–Wolf",
+      "value": "38 km",
+      "sources": []
+    },
+    {
+      "key": "to_cocos",
+      "label": "To Cocos",
+      "value": "about 710 km",
+      "sources": []
+    },
+    {
+      "key": "to_panama_s_nurseries",
+      "label": "To Panama's nurseries",
+      "value": "about 1,500 km",
+      "sources": []
+    },
+    {
+      "key": "likely_pregnant_females_that_went",
+      "label": "Likely pregnant females that went",
+      "value": "27 of 60",
+      "sources": []
+    },
+    {
+      "key": "status",
+      "label": "Status",
+      "value": "Critically Endangered",
+      "sources": []
+    },
+    {
+      "key": "fewest_sharks",
+      "label": "Fewest sharks",
+      "value": "March to May",
+      "sources": []
+    }
+  ],
+  "card": [
+    "darwin_wolf",
+    "to_cocos"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Hearn et al. 2010, Marine Biology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3873083/",
+      "kind": "source"
+    },
+    {
+      "id": "s2",
+      "label": "Nalesso et al. 2019, PLoS ONE",
+      "url": "https://doi.org/10.1371/journal.pone.0213741",
+      "kind": "source"
+    },
+    {
+      "id": "s3",
+      "label": "Cerutti-Pereyra et al. 2022, PLoS ONE",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9187089/",
+      "kind": "source"
+    },
+    {
+      "id": "s4",
+      "label": "Charles Darwin Foundation: cold currents, big predators",
+      "url": "https://www.darwinfoundation.org/en/news/blog/cold-currents-big-predators-the-seasonal-pulse-of-predatory-fish-and-sharks-in-the-northern-galapagos-islands-of-darwin-and-wolf/",
+      "kind": "source"
+    },
+    {
+      "id": "s5",
+      "label": "Salinas-de-León et al. 2026, Conservation Letters",
+      "url": "https://doi.org/10.1111/con4.70099",
+      "kind": "source"
+    },
+    {
+      "id": "s6",
+      "label": "EurekAlert: the 2026 tagging study",
+      "url": "https://www.eurekalert.org/news-releases/1155259",
+      "kind": "source"
+    },
+    {
+      "id": "s7",
+      "label": "Salinas-de-León et al. 2016, PeerJ",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4867720/",
+      "kind": "source"
+    },
+    {
+      "id": "s8",
+      "label": "Harned et al. 2022, genetics of the schools",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9797937/",
+      "kind": "source"
+    },
+    {
+      "id": "s9",
+      "label": "Ketchum et al. 2014, habitat of the sharks at Wolf (abstract)",
+      "url": "https://doi.org/10.1007/s00227-013-2375-5",
+      "kind": "source"
+    },
+    {
+      "id": "s10",
+      "label": "Klimley and Nelson 1984, swimming direction and current (abstract)",
+      "url": "https://doi.org/10.1007/BF00310214",
+      "kind": "source"
+    },
+    {
+      "id": "s11",
+      "label": "Klimley 1993, night paths and the magnetic field (abstract)",
+      "url": "https://doi.org/10.1007/BF00346421",
+      "kind": "source"
+    },
+    {
+      "id": "s12",
+      "label": "Kajiura and Holland 2002, electroreception",
+      "url": "https://doi.org/10.1242/jeb.205.23.3609",
+      "kind": "source"
+    },
+    {
+      "id": "s13",
+      "label": "McComb et al. 2009, vision",
+      "url": "https://doi.org/10.1242/jeb.032615",
+      "kind": "source"
+    },
+    {
+      "id": "s14",
+      "label": "Ecuador's proposal to the Convention on Migratory Species, 2025",
+      "url": "https://www.cms.int/sites/default/files/document/2025-11/cms_cop15_doc.30.2.14_listing-proposal-scalloped-hammerhead-shark_e.docx",
+      "kind": "source"
+    },
+    {
+      "id": "s15",
+      "label": "WCS: the Appendix I listing, March 2026",
+      "url": "https://newsroom.wcs.org/News-Releases/articleType/ArticleView/articleId/26032/",
+      "kind": "source"
+    },
+    {
+      "id": "s16",
+      "label": "Pulitzer Center, June 2026",
+      "url": "https://pulitzercenter.org/stories/galapagos-wildlife-haven-enough-protect-rare-scalloped-hammerhead-shark",
+      "kind": "source"
+    },
+    {
+      "id": "s17",
+      "label": "Charles Darwin Foundation: Cassiopeia's round trip",
+      "url": "http://www.darwinfoundation.org/en/news/all-news-stories/from-the-galapagos-to-panama-and-back-satellite-tracking-reveals-round-trip-migration-by-pregnant-scalloped-hammerhead-shark-to-coastal-birthing-grounds/",
+      "kind": "source"
+    },
+    {
+      "id": "s18",
+      "label": "Mongabay: Malpelo, April 2023",
+      "url": "https://news.mongabay.com/2023/04/colombia-scientists-explore-remote-seamounts-to-protect-hammerhead-sharks/",
+      "kind": "source"
+    },
+    {
+      "id": "s19",
+      "label": "Peñaherrera-Palma, Harpp and Banks, Galapagos Research 68: Darwin and Wolf",
+      "url": "https://www.darwinfoundation.org/en/documents/311/GR_68_2016.pdf",
+      "kind": "source"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "see_also",
+      "to_kind": "place",
+      "to_id": "cocos"
+    }
+  ],
+  "route": "hammer",
+  "months": {
+    "1": "Many sharks at Darwin and Wolf",
+    "2": "Many sharks; the first mothers leave for the mainland",
+    "3": "Fewer sharks; mothers on the road",
+    "4": "Fewest sharks; pups born on the mainland coast",
+    "5": "Fewest sharks; pups born on the mainland coast",
+    "6": "The last birth journeys; numbers at Wolf start to recover",
+    "7": "Numbers build",
+    "8": "Cold season: about four times March's hammerhead weight on camera (2017)",
+    "9": "At Darwin and Wolf",
+    "10": "At Darwin and Wolf",
+    "11": "At Darwin and Wolf",
+    "12": "At Darwin and Wolf"
+  },
+  "phases": [
+    [
+      "At Darwin and Wolf",
+      "#3b8a6b",
+      [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        1,
+        2
+      ]
+    ],
+    [
+      "Mothers to the mainland",
+      "#e07a4a",
+      [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    ]
+  ],
+  "mapLabels": [
+    [
+      40,
+      80,
+      "Pacific Ocean",
+      "sea"
+    ],
+    [
+      16,
+      74,
+      "Galápagos",
+      "land"
+    ]
+  ],
+  "labels": [
+    "Darwin Island",
+    "Wolf Island",
+    "Night foraging",
+    "Open ocean",
+    "Cocos Island",
+    "Malpelo",
+    "Coiba",
+    "Golfo Dulce"
+  ],
+  "pts": [
+    [
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    [
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    [],
+    [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    []
+  ],
+  "segs": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      3,
+      "dash"
+    ],
+    [
+      3,
+      4,
+      "dash"
+    ],
+    [
+      4,
+      6,
+      "dash"
+    ],
+    [
+      4,
+      5,
+      "dash"
+    ]
+  ]
+}

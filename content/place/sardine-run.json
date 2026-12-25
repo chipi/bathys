@@ -1,0 +1,360 @@
+{
+  "id": "sardine-run",
+  "name": "The sardine run",
+  "kind": "migration",
+  "where": "Eastern Cape to KwaZulu-Natal, South Africa",
+  "position": {
+    "lon": 29,
+    "lat": -31,
+    "precision": "Waterfall Bluff, a headland the run passes, not the whole moving line; the source gives whole degrees, so good to about a degree",
+    "sources": [
+      "s26"
+    ]
+  },
+  "curio": "Less than a tenth of South Africa's sardines take part, and we found no study that has tagged one.",
+  "lede": "Each early winter part of South Africa's sardine stock leaves the eastern Agulhas Bank and moves north-east, close inshore, along the Wild Coast into KwaZulu-Natal, reaching Durban and sometimes beyond. The warm Agulhas Current offshore keeps the fish in a band of cooler coastal water; at Waterfall Bluff the shelf narrows into a gateway. Predators follow the shoals.",
+  "why": "Why the fish go is disputed. A 2010 review read the run as a spawning migration by a distinct group. A 2021 genomic study found no distinct group and argued that cool-adapted sardines follow brief cold water into a coast too warm for them, a possible ecological trap. Whether eggs laid off KwaZulu-Natal survive to rejoin the stock has not been measured.",
+  "data": "We found no tagging study; OBIS and GBIF hold point records only. The route is schematic: positions between named places are interpolated, and the return, probably at depth, is a dashed line.",
+  "pic": "sardine",
+  "facts": [
+    {
+      "key": "season",
+      "label": "Season",
+      "value": "late May to July",
+      "sources": []
+    },
+    {
+      "key": "route",
+      "label": "Route",
+      "value": "Agulhas Bank to Durban",
+      "sources": []
+    },
+    {
+      "key": "run_fish",
+      "label": "Run fish",
+      "value": "17.4 cm, mostly 1 to 3 years",
+      "sources": []
+    },
+    {
+      "key": "share_that_goes",
+      "label": "Share that goes",
+      "value": "under 10%",
+      "sources": []
+    },
+    {
+      "key": "first_arrival",
+      "label": "First arrival",
+      "value": "10 → 22 June, 1947–2012 (not significant)",
+      "sources": []
+    },
+    {
+      "key": "2026",
+      "label": "2026",
+      "value": "die-off Jul–Sep; fishing resumed 5 Nov under limits",
+      "sources": []
+    }
+  ],
+  "card": [
+    "season",
+    "route"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Fréon et al. 2010, African Journal of Marine Science",
+      "url": "https://doi.org/10.2989/1814232X.2010.519451",
+      "kind": "source"
+    },
+    {
+      "id": "s2",
+      "label": "SANBI: South African sardine",
+      "url": "https://www.sanbi.org/animal-of-the-week/south-african-sardine/",
+      "kind": "source"
+    },
+    {
+      "id": "s3",
+      "label": "KZN Sharks Board: the sardine run",
+      "url": "https://shark.co.za/sardine-run/",
+      "kind": "source"
+    },
+    {
+      "id": "s4",
+      "label": "Fitchett et al. 2019, South African Journal of Science (CC BY 4.0)",
+      "url": "https://doi.org/10.17159/sajs.2019/5887",
+      "kind": "source"
+    },
+    {
+      "id": "s5",
+      "label": "Teske et al. 2021, Science Advances",
+      "url": "https://www.vliz.be/imisdocs/publications/ocrd/368250.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s6",
+      "label": "O'Donoghue et al. 2010, predators of the run in 2005",
+      "url": "https://mpaforum.org.za/wp-content/uploads/2016/08/DwesaC-Abundance-and-Distrib-of-Avian-and-marine-mammel-predators-ODonoghue-et-al-2010.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s7",
+      "label": "Roberts et al. 2010, currents and eddies (abstract)",
+      "url": "https://nisc.com/products/abstracts/14987/x",
+      "kind": "source"
+    },
+    {
+      "id": "s8",
+      "label": "Connell 2010, 21 years of eggs at Park Rynie (abstract)",
+      "url": "https://nisc.com/products/abstracts/14979/x",
+      "kind": "source"
+    },
+    {
+      "id": "s9",
+      "label": "van der Lingen et al. 2010, biology of run fish (abstract)",
+      "url": "https://nisc.com/products/abstracts/14978/x",
+      "kind": "source"
+    },
+    {
+      "id": "s10",
+      "label": "Fennessy 2022, commercial fishing, State of the Coast KwaZulu-Natal",
+      "url": "https://www.coastkzn.co.za/wp-content/uploads/2024/12/KZNSOCR_Section_8.6_1.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s11",
+      "label": "BBC Future, May 2024",
+      "url": "https://www.bbc.com/future/article/20240520-how-south-africas-sardine-run-is-changing",
+      "kind": "source"
+    },
+    {
+      "id": "s12",
+      "label": "Zululand Observer, 22 June 2026",
+      "url": "https://www.citizen.co.za/zululand-observer/news-headlines/local-news/2026/06/22/kzn-sardine-run-in-limbo-amid-warmer-water-conditions/",
+      "kind": "source"
+    },
+    {
+      "id": "s13",
+      "label": "Mail & Guardian, 19 August 2026: the die-off",
+      "url": "https://mg.co.za/the-green-guardian/2026-08-19-sardine-deaths-high-levels-of-pilchard-herpesvirus-found-in-south-african-fish/",
+      "kind": "source"
+    },
+    {
+      "id": "s14",
+      "label": "Mail & Guardian, 4 November 2026: fishing on hold",
+      "url": "https://mg.co.za/the-green-guardian/2026-11-04-sardine-fishing-in-south-africa-on-hold-after-mass-mortality-linked-to-virus/",
+      "kind": "source"
+    },
+    {
+      "id": "s15",
+      "label": "Mail & Guardian, 11 September 2026: the die-off spreads",
+      "url": "https://mg.co.za/the-green-guardian/2026-09-11-sardine-fishery-faces-possible-restrictions-as-phv-mortality-spreads/",
+      "kind": "source"
+    },
+    {
+      "id": "s16",
+      "label": "Department of Forestry, Fisheries and the Environment, 12 November 2026",
+      "url": "https://www.gov.za/news/media-statements/forestry-fisheries-and-environment-reports-sardine-deaths-12-nov-2026",
+      "kind": "source"
+    },
+    {
+      "id": "s17",
+      "label": "Coetzee et al. 2010, the 2005 acoustic survey (abstract)",
+      "url": "https://nisc.com/products/abstracts/14980/x",
+      "kind": "source"
+    },
+    {
+      "id": "s18",
+      "label": "Aerial surveys 1988–2005 (abstract)",
+      "url": "https://nisc.com/products/abstracts/14976/x",
+      "kind": "source"
+    },
+    {
+      "id": "s19",
+      "label": "Sharks Board sightings 1997–2007 (abstract)",
+      "url": "https://nisc.com/products/abstracts/14977/x",
+      "kind": "source"
+    },
+    {
+      "id": "s20",
+      "label": "Dudley and Cliff 2010, sharks and the nets (abstract)",
+      "url": "https://nisc.com/products/abstracts/14982/x",
+      "kind": "source"
+    },
+    {
+      "id": "s21",
+      "label": "Hutchings et al. 2010, nitrogen (abstract)",
+      "url": "https://nisc.com/products/abstracts/14984/x",
+      "kind": "source"
+    },
+    {
+      "id": "s22",
+      "label": "Shore angling in run months (abstract)",
+      "url": "https://nisc.com/products/abstracts/14985/x",
+      "kind": "source"
+    },
+    {
+      "id": "s23",
+      "label": "Dicken 2010, boat tourism (abstract)",
+      "url": "https://nisc.com/products/abstracts/14983/x",
+      "kind": "source"
+    },
+    {
+      "id": "s24",
+      "label": "Myeza et al. 2010, the south coast community (abstract)",
+      "url": "https://nisc.com/products/abstracts/14986/x",
+      "kind": "source"
+    },
+    {
+      "id": "s25",
+      "label": "SABC News: the 2026 run begins",
+      "url": "https://www.sabcnews.com/sabcnews/2026-sardine-run-kicks-off-on-kzn-south-coast/",
+      "kind": "source"
+    },
+    {
+      "id": "s26",
+      "label": "CFOO Sea Atlas: Waterfall Bluff",
+      "url": "https://cfoo.co.za/seaatlas/PDF/Waterfall%20bluff.pdf",
+      "kind": "source"
+    }
+  ],
+  "relations": [],
+  "route": "sardine",
+  "months": {
+    "4": "Shoals gather on the eastern Agulhas Bank",
+    "5": "They leave the bank, late May",
+    "6": "The Wild Coast; peak between Waterfall Bluff and Port St Johns",
+    "7": "Off southern KwaZulu-Natal and Durban; eggs off Park Rynie",
+    "8": "Shoals disperse; the return south, late winter to early summer, is probably at depth and unseen"
+  },
+  "phases": [
+    [
+      "Gathering",
+      "#c9a25a",
+      [
+        4,
+        5
+      ]
+    ],
+    [
+      "The run north",
+      "#e07a4a",
+      [
+        5,
+        6,
+        7
+      ]
+    ],
+    [
+      "Return offshore",
+      "#8a7fb0",
+      [
+        8
+      ]
+    ]
+  ],
+  "callouts": [
+    [
+      4,
+      "The gateway",
+      "The shelf narrows and the warm current comes close.",
+      9,
+      14
+    ],
+    [
+      6,
+      "Durban",
+      "First arrival moved from about 10 June to about 22 June in newspaper records to 2012; not statistically significant.",
+      2,
+      34
+    ]
+  ],
+  "mapLabels": [
+    [
+      72,
+      70,
+      "Indian Ocean",
+      "sea"
+    ],
+    [
+      22,
+      30,
+      "South Africa",
+      "land"
+    ],
+    [
+      62,
+      88,
+      "Agulhas Current",
+      "current"
+    ]
+  ],
+  "labels": [
+    "Eastern Agulhas Bank",
+    "Algoa Bay",
+    "East London",
+    "Transkei shelf",
+    "Waterfall Bluff, the gateway",
+    "Park Rynie",
+    "Durban",
+    "Return offshore"
+  ],
+  "pts": [
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6
+    ],
+    [
+      6
+    ],
+    [
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7
+    ],
+    [
+      8
+    ]
+  ],
+  "segs": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      7,
+      "dash"
+    ]
+  ]
+}

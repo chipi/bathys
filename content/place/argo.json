@@ -1,0 +1,42 @@
+{
+  "id": "argo",
+  "name": "Argo float 3902586",
+  "kind": "instrument",
+  "where": "Off the Azores",
+  "curio": "Surfaced on 21 December 2026; its profile matches the model within 0.6 °C.",
+  "lede": "A robot that sinks, drifts, rises and reports. Its last profile, set against the ocean model's, is one of three real profiles of December.",
+  "pic": "argo-float",
+  "facts": [
+    {
+      "key": "surfaced",
+      "label": "Surfaced",
+      "value": "21 Dec 2026",
+      "sources": []
+    },
+    {
+      "key": "profile_to",
+      "label": "Profile to",
+      "value": "2,000 m",
+      "sources": []
+    }
+  ],
+  "card": [
+    "surfaced",
+    "profile_to"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Argo",
+      "url": "https://argo.ucsd.edu/",
+      "kind": "source"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "see_also",
+      "to_kind": "asset",
+      "to_id": "argo-float"
+    }
+  ]
+}

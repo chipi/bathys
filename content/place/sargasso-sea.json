@@ -1,0 +1,36 @@
+{
+  "id": "sargasso-sea",
+  "name": "Sargasso Sea",
+  "kind": "sea",
+  "where": "North Atlantic",
+  "position": {
+    "lon": -60,
+    "lat": 30,
+    "precision": "One gazetteer point in whole degrees for a sea with no coast; how it was chosen is not stated",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "A sea in the North Atlantic.",
+  "lede": "No entry has been written for this place yet.",
+  "facts": [
+    {
+      "key": "depth",
+      "label": "Depth",
+      "value": "surface",
+      "sources": []
+    }
+  ],
+  "card": [
+    "depth"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Marine Regions, MRGID 15273: Sargasso Sea",
+      "url": "https://www.marineregions.org/rest/getGazetteerRecordsByName.json/Sargasso%20Sea/",
+      "kind": "source"
+    }
+  ],
+  "relations": []
+}

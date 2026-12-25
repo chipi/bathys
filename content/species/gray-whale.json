@@ -1,0 +1,203 @@
+{
+  "id": "gray-whale",
+  "name": "Gray whale",
+  "kind": "whale",
+  "type": "Whale",
+  "scientific_name": {
+    "value": "Eschrichtius robustus",
+    "sources": []
+  },
+  "curio": "About 840 calves passed the counting point in 2018; 60 in 2025; 89 in 2026.",
+  "lede": "A gray whale reaches about 15 metres and some 41 tonnes; females are slightly larger than males. It is mottled gray, crusted with barnacles and whale lice. It has no dorsal fin, only a low hump followed by six to twelve bumps like knuckles.",
+  "about": [
+    "A gray whale reaches about 15 metres and some 41 tonnes; females are slightly larger than males. It is mottled gray, crusted with barnacles and whale lice. It has no dorsal fin, only a low hump followed by six to twelve bumps like knuckles.",
+    "No other baleen whale feeds mainly on the seafloor. The gray whale rolls onto its side, swims slowly along the bottom and sucks in sediment, straining out small animals."
+  ],
+  "gallery": [
+    "plate-gray",
+    "gray"
+  ],
+  "facts": [
+    {
+      "key": "length",
+      "label": "Length",
+      "value": "about 15 m",
+      "sources": []
+    },
+    {
+      "key": "weight",
+      "label": "Weight",
+      "value": "about 41 t",
+      "sources": []
+    },
+    {
+      "key": "round_trip",
+      "label": "Round trip",
+      "value": "16,000–19,000 km; some over 22,000",
+      "sources": []
+    },
+    {
+      "key": "eastern_north_pacific",
+      "label": "Eastern North Pacific",
+      "value": "about 17,750 (2025/26, doubted)",
+      "sources": []
+    },
+    {
+      "key": "calves",
+      "label": "Calves",
+      "value": "89 in 2026; 60 in 2025, the lowest since 1994",
+      "sources": []
+    },
+    {
+      "key": "calf_at_birth",
+      "label": "Calf at birth",
+      "value": "about 4.5 m",
+      "sources": []
+    }
+  ],
+  "card": [
+    "length",
+    "weight"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "NOAA Fisheries: gray whale",
+      "url": "https://www.fisheries.noaa.gov/species/gray-whale",
+      "kind": "source"
+    },
+    {
+      "id": "s2",
+      "label": "NOAA: gray whale population abundance",
+      "url": "https://www.fisheries.noaa.gov/west-coast/science-data/gray-whale-population-abundance",
+      "kind": "source"
+    },
+    {
+      "id": "s3",
+      "label": "Urban et al. 2021, Frontiers in Marine Science (CC BY 4.0)",
+      "url": "https://doi.org/10.3389/fmars.2021.619290",
+      "kind": "source"
+    },
+    {
+      "id": "s4",
+      "label": "NOAA: calves and condition",
+      "url": "https://www.fisheries.noaa.gov/west-coast/science-data/gray-whale-condition-and-calf-production",
+      "kind": "source"
+    },
+    {
+      "id": "s5",
+      "label": "NOAA: the 2019–2023 unusual mortality event",
+      "url": "https://www.fisheries.noaa.gov/national/marine-life-distress/2019-2023-gray-whale-unusual-mortality-event-along-west-coast-and",
+      "kind": "source"
+    },
+    {
+      "id": "s6",
+      "label": "NOAA, June 2025: the decline continues",
+      "url": "https://www.fisheries.noaa.gov/feature-story/eastern-north-pacific-gray-whales-continue-decline-after-downturn-during-unusual",
+      "kind": "source"
+    },
+    {
+      "id": "s7",
+      "label": "NOAA, July 2026: the new count",
+      "url": "https://www.fisheries.noaa.gov/feature-story/west-coast-gray-whale-estimate-shows-increase-new-count-determines",
+      "kind": "source"
+    },
+    {
+      "id": "s8",
+      "label": "Stewart et al. 2023, Science",
+      "url": "https://par.nsf.gov/servlets/purl/10521251",
+      "kind": "source"
+    },
+    {
+      "id": "s9",
+      "label": "Urbán et al. 2003, the lagoons and their history",
+      "url": "https://journal.iwc.int/index.php/jcrm/article/download/808/529",
+      "kind": "source"
+    },
+    {
+      "id": "s10",
+      "label": "Urbán et al. 2021, the whale María",
+      "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.619290/full",
+      "kind": "source"
+    },
+    {
+      "id": "s11",
+      "label": "McInnes et al. 2024, killer whales in Monterey Bay",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0299291",
+      "kind": "source"
+    },
+    {
+      "id": "s12",
+      "label": "Barrett-Lennard et al. 2011, killer whales at Unimak",
+      "url": "https://www.int-res.com/abstracts/meps/v421/p229-241",
+      "kind": "source"
+    },
+    {
+      "id": "s13",
+      "label": "Corkeron and Connor 1999, why baleen whales migrate (abstract)",
+      "url": "https://discovery.fiu.edu/display/pub219039",
+      "kind": "source"
+    },
+    {
+      "id": "s14",
+      "label": "Bierlich et al. 2023, the smaller coastal whales",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10410206/fullTextXML",
+      "kind": "source"
+    },
+    {
+      "id": "s15",
+      "label": "Necropsies of stranded whales, PLoS ONE",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0295861",
+      "kind": "source"
+    },
+    {
+      "id": "s16",
+      "label": "Mexico: NOM-131-SEMARNAT-2010",
+      "url": "https://sidof.segob.gob.mx/notas/docFuente/5214459",
+      "kind": "source"
+    },
+    {
+      "id": "s17",
+      "label": "UNESCO: the San Ignacio saltworks, March 2000",
+      "url": "https://whc.unesco.org/en/news/150",
+      "kind": "source"
+    },
+    {
+      "id": "s18",
+      "label": "NOAA: the Makah tribal whale hunt",
+      "url": "https://www.fisheries.noaa.gov/west-coast/marine-mammal-protection/makah-tribal-whale-hunt",
+      "kind": "source"
+    },
+    {
+      "id": "s19",
+      "label": "Makah hunt final rule, 2024",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2024-06-18/html/2024-12669.htm",
+      "kind": "source"
+    },
+    {
+      "id": "s20",
+      "label": "Scienceline: the friendly whales of San Ignacio",
+      "url": "https://scienceline.org/?p=28004",
+      "kind": "source"
+    },
+    {
+      "id": "s21",
+      "label": "KLCC, July 2026",
+      "url": "https://www.klcc.org/environment/2026-07-25/newport-symposium-will-bring-researchers-together-to-discuss-unprecedented-challenges-to-west-coasts-gray-whales",
+      "kind": "source"
+    },
+    {
+      "id": "s22",
+      "label": "Alaska Public Media, November 2026: the lawsuit",
+      "url": "https://alaskapublic.org/news/environment/2026-11-18/lawsuit-seeks-federal-action-to-protect-north-pacific-gray-whales",
+      "kind": "source"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "lives_at",
+      "to_kind": "place",
+      "to_id": "gray-whales"
+    }
+  ]
+}

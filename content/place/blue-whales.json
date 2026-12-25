@@ -1,0 +1,411 @@
+{
+  "id": "blue-whales",
+  "name": "Blue whales of the eastern North Pacific",
+  "kind": "migration",
+  "where": "California to the Costa Rica Dome",
+  "position": {
+    "lon": -90,
+    "lat": 9,
+    "precision": "Centre of the Costa Rica Dome in summer, the southern end of the range only; the Dome moves, and another review puts it about 110 km east",
+    "sources": [
+      "s30"
+    ]
+  },
+  "curio": "Tagged whales timed their migration to the ten-year average of the spring bloom, not to that year's.",
+  "lede": "Blue whales of the eastern North Pacific feed on krill along the west coast of North America from about May to November, some as far as British Columbia and the Gulf of Alaska. In winter many move south along Baja California to the Gulf of California and toward the Costa Rica Dome, a permanent upwelling off Central America. Some stay south all year. They do not travel between the Arctic and the Antarctic.",
+  "why": "Tagged whales time their journey to the long-term average of the spring bloom, which suggests memory (Abrahms et al. 2019); hydrophones show arrival shifting with the previous season's temperature and krill (Szesciorka et al. 2020). We have found no study that reconciles them. Winter movements suggest the whales feed all year, unlike gray and humpback whales, though that is not established.",
+  "data": "Satellite-tag tracks are published on Movebank (DOI 10.5441/001/1.5ph88fk2, CC0 per its DataCite record): a real track can replace this corridor.",
+  "pic": "blue",
+  "facts": [
+    {
+      "key": "whales",
+      "label": "Whales",
+      "value": "1,898 (2015–2018)",
+      "sources": []
+    },
+    {
+      "key": "status",
+      "label": "Status",
+      "value": "Endangered (US law)",
+      "sources": []
+    },
+    {
+      "key": "tagged",
+      "label": "Tagged",
+      "value": "159, 1993–2007",
+      "sources": []
+    },
+    {
+      "key": "one_whale",
+      "label": "One whale",
+      "value": "2,959 km in 30 days",
+      "sources": []
+    },
+    {
+      "key": "ship_deaths",
+      "label": "Ship deaths",
+      "value": "18 a year modelled (US waters, Jul–Nov); 3 found in 2017–21",
+      "sources": []
+    },
+    {
+      "key": "song",
+      "label": "Song",
+      "value": "pitch falling since the 1960s",
+      "sources": []
+    }
+  ],
+  "card": [
+    "whales",
+    "status"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "NOAA Fisheries: blue whale",
+      "url": "https://www.fisheries.noaa.gov/species/blue-whale",
+      "kind": "source"
+    },
+    {
+      "id": "s2",
+      "label": "Abrahms et al. 2019, PNAS",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6431148/",
+      "kind": "source"
+    },
+    {
+      "id": "s3",
+      "label": "Bailey et al. 2009, Endangered Species Research",
+      "url": "https://doi.org/10.3354/esr00239",
+      "kind": "source"
+    },
+    {
+      "id": "s4",
+      "label": "Blevins et al. 2022, Frontiers in Marine Science",
+      "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2022.944918/full",
+      "kind": "source"
+    },
+    {
+      "id": "s5",
+      "label": "NOAA stock assessment, 2023",
+      "url": "https://www.fisheries.noaa.gov/s3/2024-12/2023-sar-blue-whale-enp.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s6",
+      "label": "Hazen et al. 2015, Science Advances",
+      "url": "https://doi.org/10.1126/sciadv.1500469",
+      "kind": "source"
+    },
+    {
+      "id": "s7",
+      "label": "Goldbogen et al. 2019, PNAS: the heartbeat",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6911174/fullTextXML",
+      "kind": "source"
+    },
+    {
+      "id": "s8",
+      "label": "Savoca et al. 2021, Nature",
+      "url": "https://doi.org/10.1038/s41586-021-03991-5",
+      "kind": "source"
+    },
+    {
+      "id": "s9",
+      "label": "Szesciorka et al. 2020, Scientific Reports",
+      "url": "https://doi.org/10.1038/s41598-020-64855-y",
+      "kind": "source"
+    },
+    {
+      "id": "s10",
+      "label": "Irvine et al. 2014, PLoS ONE",
+      "url": "https://doi.org/10.1371/journal.pone.0102959",
+      "kind": "source"
+    },
+    {
+      "id": "s11",
+      "label": "Busquets-Vass et al. 2021, skin isotopes",
+      "url": "https://doi.org/10.1016/j.marenvres.2020.105201",
+      "kind": "source"
+    },
+    {
+      "id": "s12",
+      "label": "Busquets-Vass et al. 2017, baleen isotopes",
+      "url": "https://doi.org/10.1371/journal.pone.0177880",
+      "kind": "source"
+    },
+    {
+      "id": "s13",
+      "label": "Dodson et al. 2024, Scientific Reports",
+      "url": "https://doi.org/10.1038/s41598-024-65827-2",
+      "kind": "source"
+    },
+    {
+      "id": "s14",
+      "label": "Oestreich et al. 2020, Current Biology",
+      "url": "https://doi.org/10.1016/j.cub.2020.08.105",
+      "kind": "source"
+    },
+    {
+      "id": "s15",
+      "label": "Rice et al. 2022, PLoS ONE: falling pitch",
+      "url": "https://doi.org/10.1371/journal.pone.0266469",
+      "kind": "source"
+    },
+    {
+      "id": "s16",
+      "label": "McDonald et al. 2009, Endangered Species Research",
+      "url": "https://www.int-res.com/abstracts/esr/v9/p13-21",
+      "kind": "source"
+    },
+    {
+      "id": "s17",
+      "label": "Monnahan et al. 2014, PLoS ONE: catches",
+      "url": "https://doi.org/10.1371/journal.pone.0098974",
+      "kind": "source"
+    },
+    {
+      "id": "s18",
+      "label": "Monnahan et al. 2015, Marine Mammal Science",
+      "url": "https://doi.org/10.1111/mms.12157",
+      "kind": "source"
+    },
+    {
+      "id": "s19",
+      "label": "University of Washington News, 2014",
+      "url": "https://www.washington.edu/news/2014/09/05/california-blue-whales-rebound-from-whaling-first-of-their-kin-to-do-so/",
+      "kind": "source"
+    },
+    {
+      "id": "s20",
+      "label": "Whittome et al. 2024, Marine Mammal Science: the Gulf of California",
+      "url": "https://doi.org/10.1111/mms.13132",
+      "kind": "source"
+    },
+    {
+      "id": "s21",
+      "label": "Rockwood et al. 2017, PLoS ONE: ship strikes",
+      "url": "https://doi.org/10.1371/journal.pone.0183052",
+      "kind": "source"
+    },
+    {
+      "id": "s22",
+      "label": "McKenna et al. 2015, Endangered Species Research",
+      "url": "https://www.int-res.com/abstracts/esr/v27/p219-232",
+      "kind": "source"
+    },
+    {
+      "id": "s23",
+      "label": "Channel Islands sanctuary: ship strikes and the speed zone",
+      "url": "https://channelislands.noaa.gov/manage/resource/ship-strikes.html",
+      "kind": "source"
+    },
+    {
+      "id": "s24",
+      "label": "IMMA factsheet: Costa Rica Thermal Dome",
+      "url": "https://marinemammalhabitat.org/wp-content/uploads/imma-factsheets/SouthEastTropicalTemperatePacificOcean/Costa-Rica-Thermal-Dome-SouthEastTropicalTemperatePacificOcean.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s25",
+      "label": "Mexico: NOM-131-SEMARNAT-2010",
+      "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5214459",
+      "kind": "source"
+    },
+    {
+      "id": "s26",
+      "label": "Bay Nature, July 2020",
+      "url": "https://baynature.org/?p=181925",
+      "kind": "source"
+    },
+    {
+      "id": "s27",
+      "label": "Whittome et al. 2025, Ecography: no overall trend",
+      "url": "https://doi.org/10.1002/ecog.07878",
+      "kind": "source"
+    },
+    {
+      "id": "s28",
+      "label": "Oestreich et al. 2022, Functional Ecology: autumn timing",
+      "url": "https://doi.org/10.1111/1365-2435.14013",
+      "kind": "source"
+    },
+    {
+      "id": "s29",
+      "label": "ScienceDaily: the 2019 tagging study",
+      "url": "https://www.sciencedaily.com/releases/2019/02/190226112405.htm",
+      "kind": "source"
+    },
+    {
+      "id": "s30",
+      "label": "Landry et al. 2016, Journal of Plankton Research: the Costa Rica Dome",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4889988",
+      "kind": "source"
+    }
+  ],
+  "relations": [],
+  "route": "blue",
+  "months": {
+    "1": "Costa Rica Dome and the Gulf of California",
+    "2": "Costa Rica Dome and the Gulf of California",
+    "3": "Costa Rica Dome; whales with calves still seen in the Gulf",
+    "4": "North along Baja California",
+    "5": "North along Baja California; first arrivals off California",
+    "6": "Southern California Bight",
+    "7": "Southern and central California",
+    "8": "Peak feeding off California",
+    "9": "Peak feeding, some to Oregon and Washington",
+    "10": "Peak feeding, some to Oregon and Washington",
+    "11": "Departure, mid-October to mid-November, varying by whale",
+    "12": "Gulf of California: whales with young calves from December"
+  },
+  "phases": [
+    [
+      "Winter: feeding, calving",
+      "#5f9fc9",
+      [
+        12,
+        1,
+        2,
+        3
+      ]
+    ],
+    [
+      "North",
+      "#c9a25a",
+      [
+        4,
+        5
+      ]
+    ],
+    [
+      "Summer feeding",
+      "#3b8a6b",
+      [
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    ],
+    [
+      "South",
+      "#e07a4a",
+      [
+        11
+      ]
+    ]
+  ],
+  "callouts": [
+    [
+      0,
+      "Costa Rica Dome",
+      "Cold water rises near the surface: a winter feeding ground in the tropics.",
+      -34,
+      -16
+    ],
+    [
+      3,
+      "Tagging ground",
+      "Tags were set mainly off California, in late summer.",
+      10,
+      8
+    ]
+  ],
+  "mapLabels": [
+    [
+      22,
+      62,
+      "Pacific Ocean",
+      "sea"
+    ],
+    [
+      62,
+      28,
+      "North America",
+      "land"
+    ]
+  ],
+  "labels": [
+    "Costa Rica Dome",
+    "Gulf of California",
+    "Punta Eugenia",
+    "Southern California Bight",
+    "Monterey Bay",
+    "Gulf of the Farallones",
+    "Cape Mendocino",
+    "Oregon and Washington"
+  ],
+  "pts": [
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      12,
+      1,
+      2,
+      3
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    [
+      8,
+      9,
+      10
+    ],
+    [
+      8,
+      9,
+      10
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      8,
+      9,
+      10
+    ]
+  ],
+  "segs": [
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      2,
+      "dash"
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      7
+    ]
+  ]
+}

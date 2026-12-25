@@ -1,0 +1,62 @@
+{
+  "id": "thistlegorm",
+  "name": "SS Thistlegorm",
+  "kind": "wreck",
+  "where": "Strait of Gubal, Red Sea",
+  "position": {
+    "lon": 33.9211,
+    "lat": 27.8144,
+    "precision": "The wreck, as charted",
+    "sources": [
+      "s2"
+    ]
+  },
+  "curio": "Her holds still carry the trucks and motorcycles she was taking to the Eighth Army.",
+  "lede": "A British freighter bombed at anchor, now one of the most dived wrecks in the world. Corals and fish have made her a reef on open sand.",
+  "pic": "thistlegorm",
+  "facts": [
+    {
+      "key": "sunk",
+      "label": "Sunk",
+      "value": "6 October 1941",
+      "sources": []
+    },
+    {
+      "key": "depth",
+      "label": "Depth",
+      "value": "about 30 m",
+      "sources": []
+    },
+    {
+      "key": "cause",
+      "label": "Cause",
+      "value": "air attack",
+      "sources": []
+    }
+  ],
+  "card": [
+    "sunk",
+    "depth"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Our seafloor: EMODnet bathymetry",
+      "url": "https://emodnet.ec.europa.eu/en/bathymetry",
+      "kind": "source"
+    },
+    {
+      "id": "s2",
+      "label": "Brown and Henderson 2025, Heritage 8(12): the SS Thistlegorm",
+      "url": "https://www.mdpi.com/2571-9408/8/12/504",
+      "kind": "source"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "see_also",
+      "to_kind": "place",
+      "to_id": "muskallunge"
+    }
+  ]
+}

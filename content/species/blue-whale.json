@@ -1,0 +1,245 @@
+{
+  "id": "blue-whale",
+  "name": "Blue whale",
+  "kind": "whale",
+  "type": "Whale",
+  "scientific_name": {
+    "value": "Balaenoptera musculus",
+    "sources": []
+  },
+  "curio": "Tagged whales timed their migration to the ten-year average of the spring bloom, not to that year's.",
+  "lede": "Blue whales of the Northern Hemisphere can reach about 27 metres, by the US fisheries agency's figures; physiologists work with 23 metres and about 70 tonnes for an average adult.",
+  "about": [
+    "Blue whales of the Northern Hemisphere can reach about 27 metres, by the US fisheries agency's figures; physiologists work with 23 metres and about 70 tonnes for an average adult.",
+    "A blue whale eats krill and almost nothing else. The whale feeds by lunging: it swims at a swarm with its mouth open, and its tongue forces the water out through the baleen."
+  ],
+  "gallery": [
+    "plate-blue",
+    "blue"
+  ],
+  "facts": [
+    {
+      "key": "length",
+      "label": "Length",
+      "value": "to about 27 m",
+      "sources": []
+    },
+    {
+      "key": "average_adult",
+      "label": "Average adult",
+      "value": "23 m, about 70 t",
+      "sources": []
+    },
+    {
+      "key": "food",
+      "label": "Food",
+      "value": "krill",
+      "sources": []
+    },
+    {
+      "key": "status",
+      "label": "Status",
+      "value": "Endangered (US law)",
+      "sources": []
+    },
+    {
+      "key": "eastern_north_pacific",
+      "label": "Eastern North Pacific",
+      "value": "1,898 (2015–2018)",
+      "sources": []
+    },
+    {
+      "key": "song",
+      "label": "Song",
+      "value": "pitch falling since the 1960s",
+      "sources": []
+    }
+  ],
+  "card": [
+    "length",
+    "average_adult"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "NOAA Fisheries: blue whale",
+      "url": "https://www.fisheries.noaa.gov/species/blue-whale",
+      "kind": "source"
+    },
+    {
+      "id": "s2",
+      "label": "Abrahms et al. 2019, PNAS",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6431148/",
+      "kind": "source"
+    },
+    {
+      "id": "s3",
+      "label": "Bailey et al. 2009, Endangered Species Research",
+      "url": "https://doi.org/10.3354/esr00239",
+      "kind": "source"
+    },
+    {
+      "id": "s4",
+      "label": "Blevins et al. 2022, Frontiers in Marine Science",
+      "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2022.944918/full",
+      "kind": "source"
+    },
+    {
+      "id": "s5",
+      "label": "NOAA stock assessment, 2023",
+      "url": "https://www.fisheries.noaa.gov/s3/2024-12/2023-sar-blue-whale-enp.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s6",
+      "label": "Hazen et al. 2015, Science Advances",
+      "url": "https://doi.org/10.1126/sciadv.1500469",
+      "kind": "source"
+    },
+    {
+      "id": "s7",
+      "label": "Goldbogen et al. 2019, PNAS: the heartbeat",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6911174/fullTextXML",
+      "kind": "source"
+    },
+    {
+      "id": "s8",
+      "label": "Savoca et al. 2021, Nature",
+      "url": "https://doi.org/10.1038/s41586-021-03991-5",
+      "kind": "source"
+    },
+    {
+      "id": "s9",
+      "label": "Szesciorka et al. 2020, Scientific Reports",
+      "url": "https://doi.org/10.1038/s41598-020-64855-y",
+      "kind": "source"
+    },
+    {
+      "id": "s10",
+      "label": "Irvine et al. 2014, PLoS ONE",
+      "url": "https://doi.org/10.1371/journal.pone.0102959",
+      "kind": "source"
+    },
+    {
+      "id": "s11",
+      "label": "Busquets-Vass et al. 2021, skin isotopes",
+      "url": "https://doi.org/10.1016/j.marenvres.2020.105201",
+      "kind": "source"
+    },
+    {
+      "id": "s12",
+      "label": "Busquets-Vass et al. 2017, baleen isotopes",
+      "url": "https://doi.org/10.1371/journal.pone.0177880",
+      "kind": "source"
+    },
+    {
+      "id": "s13",
+      "label": "Dodson et al. 2024, Scientific Reports",
+      "url": "https://doi.org/10.1038/s41598-024-65827-2",
+      "kind": "source"
+    },
+    {
+      "id": "s14",
+      "label": "Oestreich et al. 2020, Current Biology",
+      "url": "https://doi.org/10.1016/j.cub.2020.08.105",
+      "kind": "source"
+    },
+    {
+      "id": "s15",
+      "label": "Rice et al. 2022, PLoS ONE: falling pitch",
+      "url": "https://doi.org/10.1371/journal.pone.0266469",
+      "kind": "source"
+    },
+    {
+      "id": "s16",
+      "label": "McDonald et al. 2009, Endangered Species Research",
+      "url": "https://www.int-res.com/abstracts/esr/v9/p13-21",
+      "kind": "source"
+    },
+    {
+      "id": "s17",
+      "label": "Monnahan et al. 2014, PLoS ONE: catches",
+      "url": "https://doi.org/10.1371/journal.pone.0098974",
+      "kind": "source"
+    },
+    {
+      "id": "s18",
+      "label": "Monnahan et al. 2015, Marine Mammal Science",
+      "url": "https://doi.org/10.1111/mms.12157",
+      "kind": "source"
+    },
+    {
+      "id": "s19",
+      "label": "University of Washington News, 2014",
+      "url": "https://www.washington.edu/news/2014/09/05/california-blue-whales-rebound-from-whaling-first-of-their-kin-to-do-so/",
+      "kind": "source"
+    },
+    {
+      "id": "s20",
+      "label": "Whittome et al. 2024, Marine Mammal Science: the Gulf of California",
+      "url": "https://doi.org/10.1111/mms.13132",
+      "kind": "source"
+    },
+    {
+      "id": "s21",
+      "label": "Rockwood et al. 2017, PLoS ONE: ship strikes",
+      "url": "https://doi.org/10.1371/journal.pone.0183052",
+      "kind": "source"
+    },
+    {
+      "id": "s22",
+      "label": "McKenna et al. 2015, Endangered Species Research",
+      "url": "https://www.int-res.com/abstracts/esr/v27/p219-232",
+      "kind": "source"
+    },
+    {
+      "id": "s23",
+      "label": "Channel Islands sanctuary: ship strikes and the speed zone",
+      "url": "https://channelislands.noaa.gov/manage/resource/ship-strikes.html",
+      "kind": "source"
+    },
+    {
+      "id": "s24",
+      "label": "IMMA factsheet: Costa Rica Thermal Dome",
+      "url": "https://marinemammalhabitat.org/wp-content/uploads/imma-factsheets/SouthEastTropicalTemperatePacificOcean/Costa-Rica-Thermal-Dome-SouthEastTropicalTemperatePacificOcean.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s25",
+      "label": "Mexico: NOM-131-SEMARNAT-2010",
+      "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5214459",
+      "kind": "source"
+    },
+    {
+      "id": "s26",
+      "label": "Bay Nature, July 2020",
+      "url": "https://baynature.org/?p=181925",
+      "kind": "source"
+    },
+    {
+      "id": "s27",
+      "label": "Whittome et al. 2025, Ecography: no overall trend",
+      "url": "https://doi.org/10.1002/ecog.07878",
+      "kind": "source"
+    },
+    {
+      "id": "s28",
+      "label": "Oestreich et al. 2022, Functional Ecology: autumn timing",
+      "url": "https://doi.org/10.1111/1365-2435.14013",
+      "kind": "source"
+    },
+    {
+      "id": "s29",
+      "label": "ScienceDaily: the 2019 tagging study",
+      "url": "https://www.sciencedaily.com/releases/2019/02/190226112405.htm",
+      "kind": "source"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "lives_at",
+      "to_kind": "place",
+      "to_id": "blue-whales"
+    }
+  ]
+}

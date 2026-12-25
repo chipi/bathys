@@ -1,0 +1,56 @@
+{
+  "id": "cocos",
+  "name": "Cocos Island",
+  "kind": "seamount",
+  "where": "Costa Rica, Eastern Tropical Pacific",
+  "position": {
+    "lon": -87.067,
+    "lat": 5.533,
+    "precision": "One point for the island national park",
+    "sources": [
+      "s2"
+    ]
+  },
+  "curio": "The top of an underwater mountain range, where hammerheads school by the hundred.",
+  "lede": "Scalloped hammerheads school over Cocos's seamounts by day. The records around the island are of two kinds: divers' sightings and DNA found in the water.",
+  "pic": "cocos",
+  "facts": [
+    {
+      "key": "records",
+      "label": "Records",
+      "value": "103 of the species",
+      "sources": []
+    },
+    {
+      "key": "from_gal_pagos",
+      "label": "From Galápagos",
+      "value": "about 710 km",
+      "sources": []
+    }
+  ],
+  "card": [
+    "records",
+    "from_gal_pagos"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "OBIS",
+      "url": "https://obis.org/",
+      "kind": "source"
+    },
+    {
+      "id": "s2",
+      "label": "UNESCO World Heritage List dataset, record 820",
+      "url": "https://data.unesco.org/explore/dataset/whc001/",
+      "kind": "source"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "see_also",
+      "to_kind": "place",
+      "to_id": "galapagos-hammerheads"
+    }
+  ]
+}

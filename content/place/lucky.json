@@ -1,0 +1,55 @@
+{
+  "id": "lucky",
+  "name": "Lucky Strike",
+  "kind": "vent",
+  "where": "Mid-Atlantic Ridge, south-west of the Azores",
+  "position": {
+    "lon": -32.2733,
+    "lat": 37.2933,
+    "precision": "The vent field; a gazetteer's feature of the same name lies about 31 km away",
+    "sources": [
+      "s2"
+    ]
+  },
+  "curio": "Black smokers 1,700 m down, where life runs on chemistry instead of sunlight.",
+  "lede": "The seafloor pulls apart here; seawater is heated in the rock and rises again full of metals. Mussels and shrimp live on that chemistry.",
+  "facts": [
+    {
+      "key": "depth",
+      "label": "Depth",
+      "value": "about 1,700 m",
+      "sources": []
+    },
+    {
+      "key": "setting",
+      "label": "Setting",
+      "value": "a ridge volcano",
+      "sources": []
+    },
+    {
+      "key": "1992",
+      "label": "1992",
+      "value": "Found during a French and American expedition on the ridge.",
+      "sources": []
+    }
+  ],
+  "card": [
+    "depth",
+    "setting"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "EMODnet bathymetry",
+      "url": "https://emodnet.ec.europa.eu/en/bathymetry",
+      "kind": "source"
+    },
+    {
+      "id": "s2",
+      "label": "Beaulieu and Szafrański 2020, InterRidge vent fields database 3.4, PANGAEA (CC BY-NC-SA 4.0)",
+      "url": "https://doi.org/10.1594/PANGAEA.917894",
+      "kind": "source"
+    }
+  ],
+  "relations": []
+}

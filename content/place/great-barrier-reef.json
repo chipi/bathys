@@ -1,0 +1,36 @@
+{
+  "id": "great-barrier-reef",
+  "name": "Great Barrier Reef",
+  "kind": "reef",
+  "where": "Pacific",
+  "position": {
+    "lon": 147.7,
+    "lat": -18.286,
+    "precision": "One World Heritage point for a feature over a thousand kilometres long; a gazetteer's point is about 340 km away",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "A reef system in the Pacific.",
+  "lede": "No entry has been written for this place yet.",
+  "facts": [
+    {
+      "key": "depth",
+      "label": "Depth",
+      "value": "0–100 m",
+      "sources": []
+    }
+  ],
+  "card": [
+    "depth"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "UNESCO World Heritage List dataset, record 154",
+      "url": "https://data.unesco.org/explore/dataset/whc001/",
+      "kind": "source"
+    }
+  ],
+  "relations": []
+}

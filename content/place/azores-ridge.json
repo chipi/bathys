@@ -1,0 +1,21 @@
+{
+  "id": "azores-ridge",
+  "name": "Mid-Atlantic Ridge, Azores segment",
+  "kind": "ridge",
+  "where": "North Atlantic",
+  "curio": "A stretch of the Mid-Atlantic Ridge in the North Atlantic.",
+  "lede": "No entry has been written for this place yet.",
+  "facts": [
+    {
+      "key": "depth",
+      "label": "Depth",
+      "value": "800–3,000 m",
+      "sources": []
+    }
+  ],
+  "card": [
+    "depth"
+  ],
+  "sources": [],
+  "relations": []
+}

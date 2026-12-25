@@ -1,0 +1,402 @@
+{
+  "id": "gray-whales",
+  "name": "Gray whales, Arctic to Baja",
+  "kind": "migration",
+  "where": "Bering and Chukchi Seas to the lagoons of Baja California",
+  "position": {
+    "lon": -114.167,
+    "lat": 27.833,
+    "precision": "Laguna Ojo de Liebre, one of the calving lagoons, not the whole migration",
+    "sources": [
+      "s23"
+    ]
+  },
+  "curio": "About 840 calves passed the counting point in 2018; 60 in 2025; 89 in 2026.",
+  "lede": "Eastern North Pacific gray whales feed on the shallow seafloor of the northern Bering and Chukchi Seas in summer, then swim the length of the North American coast to give birth in the warm, sheltered lagoons of Baja California. NOAA gives the round trip as about 10,000 miles, in some cases upwards of 14,000. They travel close to shore, which is how they are counted each winter from Granite Canyon, south of Monterey.",
+  "why": "The Arctic shelf in summer feeds a bottom feeder for the whole year. Why the whales winter so far south is not settled: warm calm water for calves and distance from killer whales are among the ideas. The population fell from about 27,000 in 2015/16 to about 13,000 in 2024/25; a 2023 study ties its swings up to 2022 to food on the Arctic seafloor and to sea ice; the 2025/26 estimate is higher, and the agency itself treats the rise with caution.",
+  "data": "No open track file found; one northbound track to the Bering Sea, of the whale María (sex unknown), is published as a figure. NOAA's pages give about 10,000 to 14,000 miles for the round trip. Abundance and calf numbers are model estimates with wide ranges.",
+  "pic": "gray",
+  "facts": [
+    {
+      "key": "round_trip",
+      "label": "Round trip",
+      "value": "16,000–19,000 km; some over 22,000",
+      "sources": []
+    },
+    {
+      "key": "whales",
+      "label": "Whales",
+      "value": "about 17,750 (2025/26, doubted)",
+      "sources": []
+    },
+    {
+      "key": "calves",
+      "label": "Calves",
+      "value": "89 in 2026; 60 in 2025, the lowest since 1994",
+      "sources": []
+    },
+    {
+      "key": "found_stranded",
+      "label": "Found stranded, 2019–2023",
+      "value": "690",
+      "sources": []
+    },
+    {
+      "key": "feeding",
+      "label": "Feeding",
+      "value": "Bering and Chukchi seas",
+      "sources": []
+    },
+    {
+      "key": "lagoons",
+      "label": "Lagoons",
+      "value": "Ojo de Liebre, San Ignacio, Santo Domingo",
+      "sources": []
+    }
+  ],
+  "card": [
+    "round_trip",
+    "whales"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "NOAA Fisheries: gray whale",
+      "url": "https://www.fisheries.noaa.gov/species/gray-whale",
+      "kind": "source"
+    },
+    {
+      "id": "s2",
+      "label": "NOAA: gray whale population abundance",
+      "url": "https://www.fisheries.noaa.gov/west-coast/science-data/gray-whale-population-abundance",
+      "kind": "source"
+    },
+    {
+      "id": "s3",
+      "label": "Urban et al. 2021, Frontiers in Marine Science (CC BY 4.0)",
+      "url": "https://doi.org/10.3389/fmars.2021.619290",
+      "kind": "source"
+    },
+    {
+      "id": "s4",
+      "label": "NOAA: calves and condition",
+      "url": "https://www.fisheries.noaa.gov/west-coast/science-data/gray-whale-condition-and-calf-production",
+      "kind": "source"
+    },
+    {
+      "id": "s5",
+      "label": "NOAA: the 2019–2023 unusual mortality event",
+      "url": "https://www.fisheries.noaa.gov/national/marine-life-distress/2019-2023-gray-whale-unusual-mortality-event-along-west-coast-and",
+      "kind": "source"
+    },
+    {
+      "id": "s6",
+      "label": "NOAA, June 2025: the decline continues",
+      "url": "https://www.fisheries.noaa.gov/feature-story/eastern-north-pacific-gray-whales-continue-decline-after-downturn-during-unusual",
+      "kind": "source"
+    },
+    {
+      "id": "s7",
+      "label": "NOAA, July 2026: the new count",
+      "url": "https://www.fisheries.noaa.gov/feature-story/west-coast-gray-whale-estimate-shows-increase-new-count-determines",
+      "kind": "source"
+    },
+    {
+      "id": "s8",
+      "label": "Stewart et al. 2023, Science",
+      "url": "https://par.nsf.gov/servlets/purl/10521251",
+      "kind": "source"
+    },
+    {
+      "id": "s9",
+      "label": "Urbán et al. 2003, the lagoons and their history",
+      "url": "https://journal.iwc.int/index.php/jcrm/article/download/808/529",
+      "kind": "source"
+    },
+    {
+      "id": "s10",
+      "label": "Urbán et al. 2021, the whale María",
+      "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.619290/full",
+      "kind": "source"
+    },
+    {
+      "id": "s11",
+      "label": "McInnes et al. 2024, killer whales in Monterey Bay",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0299291",
+      "kind": "source"
+    },
+    {
+      "id": "s12",
+      "label": "Barrett-Lennard et al. 2011, killer whales at Unimak",
+      "url": "https://www.int-res.com/abstracts/meps/v421/p229-241",
+      "kind": "source"
+    },
+    {
+      "id": "s13",
+      "label": "Corkeron and Connor 1999, why baleen whales migrate (abstract)",
+      "url": "https://discovery.fiu.edu/display/pub219039",
+      "kind": "source"
+    },
+    {
+      "id": "s14",
+      "label": "Bierlich et al. 2023, the smaller coastal whales",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10410206/fullTextXML",
+      "kind": "source"
+    },
+    {
+      "id": "s15",
+      "label": "Necropsies of stranded whales, PLoS ONE",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0295861",
+      "kind": "source"
+    },
+    {
+      "id": "s16",
+      "label": "Mexico: NOM-131-SEMARNAT-2010",
+      "url": "https://sidof.segob.gob.mx/notas/docFuente/5214459",
+      "kind": "source"
+    },
+    {
+      "id": "s17",
+      "label": "UNESCO: the San Ignacio saltworks, March 2000",
+      "url": "https://whc.unesco.org/en/news/150",
+      "kind": "source"
+    },
+    {
+      "id": "s18",
+      "label": "NOAA: the Makah tribal whale hunt",
+      "url": "https://www.fisheries.noaa.gov/west-coast/marine-mammal-protection/makah-tribal-whale-hunt",
+      "kind": "source"
+    },
+    {
+      "id": "s19",
+      "label": "Makah hunt final rule, 2024",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2024-06-18/html/2024-12669.htm",
+      "kind": "source"
+    },
+    {
+      "id": "s20",
+      "label": "Scienceline: the friendly whales of San Ignacio",
+      "url": "https://scienceline.org/?p=28004",
+      "kind": "source"
+    },
+    {
+      "id": "s21",
+      "label": "KLCC, July 2026",
+      "url": "https://www.klcc.org/environment/2026-07-25/newport-symposium-will-bring-researchers-together-to-discuss-unprecedented-challenges-to-west-coasts-gray-whales",
+      "kind": "source"
+    },
+    {
+      "id": "s22",
+      "label": "Alaska Public Media, November 2026: the lawsuit",
+      "url": "https://alaskapublic.org/news/environment/2026-11-18/lawsuit-seeks-federal-action-to-protect-north-pacific-gray-whales",
+      "kind": "source"
+    },
+    {
+      "id": "s23",
+      "label": "UNESCO World Heritage List dataset, record 554",
+      "url": "https://data.unesco.org/explore/dataset/whc001/",
+      "kind": "source"
+    }
+  ],
+  "relations": [],
+  "route": "gray",
+  "months": {
+    "1": "Arriving at the lagoons; calves born",
+    "2": "The lagoons; northbound begins mid-February",
+    "3": "Leaving the lagoons",
+    "4": "North past Washington and Alaska",
+    "5": "North to the Bering Sea",
+    "6": "Feeding, northern Bering Sea",
+    "7": "Feeding, Bering and Chukchi Seas",
+    "8": "Feeding, Bering and Chukchi seas",
+    "9": "Feeding, Bering and Chukchi seas",
+    "10": "Feeding into late autumn",
+    "11": "Southbound begins",
+    "12": "South along the Pacific coast"
+  },
+  "phases": [
+    [
+      "Arctic feeding",
+      "#3b8a6b",
+      [
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    ],
+    [
+      "South",
+      "#e07a4a",
+      [
+        11,
+        12,
+        1
+      ]
+    ],
+    [
+      "Calving lagoons",
+      "#5f9fc9",
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    [
+      "North",
+      "#c9a25a",
+      [
+        3,
+        4,
+        5
+      ]
+    ]
+  ],
+  "callouts": [
+    [
+      5,
+      "Counted from shore",
+      "NOAA counts the southbound whales here, December to February.",
+      -40,
+      6
+    ],
+    [
+      9,
+      "The lagoons",
+      "Births and mating run from December to April; mothers with calves leave last.",
+      -36,
+      10
+    ]
+  ],
+  "mapLabels": [
+    [
+      30,
+      62,
+      "Pacific Ocean",
+      "sea"
+    ],
+    [
+      72,
+      30,
+      "North America",
+      "land"
+    ],
+    [
+      22,
+      14,
+      "Bering Sea",
+      "sea"
+    ]
+  ],
+  "labels": [
+    "Chirikov Basin",
+    "Chukchi Sea",
+    "Unimak Pass",
+    "Kodiak Island",
+    "Cape Flattery",
+    "Granite Canyon count station",
+    "Point Conception",
+    "Off central Baja",
+    "Laguna Ojo de Liebre",
+    "Laguna San Ignacio",
+    "Bahía Magdalena"
+  ],
+  "pts": [
+    [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    [
+      8,
+      9,
+      10
+    ],
+    [
+      4,
+      5,
+      11
+    ],
+    [
+      4
+    ],
+    [
+      12,
+      1,
+      4,
+      5
+    ],
+    [
+      12,
+      1,
+      2
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      1,
+      2,
+      3
+    ]
+  ],
+  "segs": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      9,
+      10
+    ]
+  ]
+}

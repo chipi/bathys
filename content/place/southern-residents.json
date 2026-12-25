@@ -1,0 +1,391 @@
+{
+  "id": "southern-residents",
+  "name": "The Southern Resident orcas",
+  "kind": "range",
+  "where": "The Salish Sea, Washington and British Columbia",
+  "position": {
+    "lon": -123.38,
+    "lat": 49,
+    "precision": "Official name point of the Salish Sea, not a place where the whales gather",
+    "sources": [
+      "s27"
+    ]
+  },
+  "curio": "Seventy-six whales in three pods, known one by one and photographed every year.",
+  "lede": "Three pods, J, K and L, make up the Southern Residents, a population of fish-eating killer whales that ranges from central California to south-east Alaska. J pod is the one most often found in the inland sea; K and L spend much of the winter on the outer coast. In late summer and early autumn the pods come into Haro Strait and around the San Juan Islands, and in autumn into Puget Sound. It is a home range that shifts with the salmon, not a migration.",
+  "why": "They eat mostly Chinook salmon, and where the salmon are strongly shapes where the whales are. Four things are named for their failure to recover: too few Chinook, inbreeding in a small population, vessel noise that hides the sound they hunt by, and industrial chemicals in their blubber, for which a 2009 study found direct evidence of an effect on survival lacking.",
+  "data": "The places on the map are named in the sources; their positions are our own placing, not tracks. NOAA's sighting datasets state no licence and the Center for Whale Research's pages are all rights reserved: neither is shown. The count is the Center for Whale Research's.",
+  "pic": "orca",
+  "facts": [
+    {
+      "key": "whales",
+      "label": "Whales",
+      "value": "76 (1 July 2026)",
+      "sources": []
+    },
+    {
+      "key": "pods",
+      "label": "Pods",
+      "value": "J 27 · K 15 · L 34",
+      "sources": []
+    },
+    {
+      "key": "status",
+      "label": "Status",
+      "value": "Endangered: US 2005, Canada 2003",
+      "sources": []
+    },
+    {
+      "key": "first_count",
+      "label": "First count",
+      "value": "71 in 1974; peak 98 in 1995",
+      "sources": []
+    },
+    {
+      "key": "diet",
+      "label": "Diet",
+      "value": "mostly Chinook salmon",
+      "sources": []
+    },
+    {
+      "key": "boats_distance_with_exemptions",
+      "label": "Boats' distance (with exemptions)",
+      "value": "1,000 m (Canada) · 1,000 yd (Washington)",
+      "sources": []
+    }
+  ],
+  "card": [
+    "whales",
+    "pods"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Center for Whale Research: population",
+      "url": "https://www.whaleresearch.com/orca-population",
+      "kind": "source"
+    },
+    {
+      "id": "s2",
+      "label": "NOAA Fisheries: Southern Resident killer whale",
+      "url": "https://www.fisheries.noaa.gov/west-coast/endangered-species-conservation/southern-resident-killer-whale-orcinus-orca",
+      "kind": "source"
+    },
+    {
+      "id": "s3",
+      "label": "Hanson et al. 2021, PLoS ONE (CC0)",
+      "url": "https://doi.org/10.1371/journal.pone.0247031",
+      "kind": "source"
+    },
+    {
+      "id": "s4",
+      "label": "Center for Whale Research: the 2026 census report",
+      "url": "https://www.pugetsoundinstitute.org/wp-content/uploads/2026/10/2026-Orca-Survey-Narrative-Report67.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s5",
+      "label": "Center for Whale Research: J35",
+      "url": "https://www.whaleresearch.com/j35",
+      "kind": "source"
+    },
+    {
+      "id": "s6",
+      "label": "Center for Whale Research: why a whale is named Mike",
+      "url": "https://www.whaleresearch.com/post/why-is-there-a-whale-named-mike",
+      "kind": "source"
+    },
+    {
+      "id": "s7",
+      "label": "Center for Whale Research: the captures",
+      "url": "https://www.whaleresearch.com/post/captured-sold-to-the-highest-bidder",
+      "kind": "source"
+    },
+    {
+      "id": "s8",
+      "label": "Hanson et al. 2021, PLoS ONE: winter diet",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0247031",
+      "kind": "source"
+    },
+    {
+      "id": "s9",
+      "label": "Fearnbach et al. 2011: size from the air",
+      "url": "https://www.int-res.com/journals/esr/articles/esr00330",
+      "kind": "source"
+    },
+    {
+      "id": "s10",
+      "label": "Fisheries and Oceans Canada: review of killer whale",
+      "url": "https://www.dfo-mpo.gc.ca/species-especes/publications/mammals-mammiferes/whalereview-revuebaleine/review-revue/killerwhale-epaulard/index-eng.html",
+      "kind": "source"
+    },
+    {
+      "id": "s11",
+      "label": "Nattrass et al. 2019, PNAS: grandmothers",
+      "url": "https://doi.org/10.1073/pnas.1903844116",
+      "kind": "source"
+    },
+    {
+      "id": "s12",
+      "label": "Foster et al. 2012, Science: mothers",
+      "url": "https://doi.org/10.1126/science.1224198",
+      "kind": "source"
+    },
+    {
+      "id": "s13",
+      "label": "Brent et al. 2015, Current Biology: leadership",
+      "url": "https://doi.org/10.1016/j.cub.2015.01.037",
+      "kind": "source"
+    },
+    {
+      "id": "s14",
+      "label": "Ford et al. 2010, Biology Letters: Chinook and survival",
+      "url": "https://doi.org/10.1098/rsbl.2009.0468",
+      "kind": "source"
+    },
+    {
+      "id": "s15",
+      "label": "Wasser et al. 2017, PLoS ONE: pregnancies",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0179824",
+      "kind": "source"
+    },
+    {
+      "id": "s16",
+      "label": "Kardos et al. 2023, Nature Ecology and Evolution: inbreeding",
+      "url": "https://doi.org/10.1038/s41559-023-01995-0",
+      "kind": "source"
+    },
+    {
+      "id": "s17",
+      "label": "NOAA, March 2023: inbreeding",
+      "url": "https://www.fisheries.noaa.gov/feature-story/inbreeding-contributes-decline-endangered-killer-whales",
+      "kind": "source"
+    },
+    {
+      "id": "s18",
+      "label": "Tennessen et al. 2024, Global Change Biology: noise",
+      "url": "https://doi.org/10.1111/gcb.17490",
+      "kind": "source"
+    },
+    {
+      "id": "s19",
+      "label": "NOAA, January 2021: vessels and feeding",
+      "url": "https://www.fisheries.noaa.gov/feature-story/nearby-vessels-interrupt-feeding-southern-resident-killer-whales-especially-females",
+      "kind": "source"
+    },
+    {
+      "id": "s20",
+      "label": "Krahn et al. 2009: contaminants",
+      "url": "https://cascadiaresearch.org/files/Krahnetal2009inpress.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s21",
+      "label": "Canada Gazette, SOR/2026-242: the 1,000 m rule",
+      "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-07-x2/html/sor-dors242-eng.html",
+      "kind": "source"
+    },
+    {
+      "id": "s22",
+      "label": "Washington State law RCW 77.15.740",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=77.15.740",
+      "kind": "source"
+    },
+    {
+      "id": "s23",
+      "label": "Quiet Sound: the 2025–26 slowdown",
+      "url": "https://maritimeblue.org/2025-26-quiet-sound-voluntary-slowdown_exec-summary/",
+      "kind": "source"
+    },
+    {
+      "id": "s24",
+      "label": "HeraldNet, September 2023: Tokitae comes home",
+      "url": "https://www.heraldnet.com/2023/09/22/ashes-of-orca-tokitae-finally-home-after-her-death-last-month-in-miami/",
+      "kind": "source"
+    },
+    {
+      "id": "s25",
+      "label": "San Juan Journal, October 2026: a new calf",
+      "url": "https://www.sanjuanjournal.com/2026/10/21/center-for-whale-research-reports-new-calf-in-j-pod/",
+      "kind": "source"
+    },
+    {
+      "id": "s26",
+      "label": "University of Washington News, June 2026: 45 years of sightings",
+      "url": "https://www.washington.edu/news/?p=92219",
+      "kind": "source"
+    },
+    {
+      "id": "s27",
+      "label": "BC Geographical Names Office: Salish Sea",
+      "url": "https://apps.gov.bc.ca/pub/bcgnws/names/53200.json?outputSRS=4326",
+      "kind": "source"
+    }
+  ],
+  "relations": [],
+  "route": "orca",
+  "months": {
+    "1": "K and L on the outer coast; J often inland",
+    "2": "K and L on the outer coast; J often inland",
+    "3": "K and L on the outer coast; J often inland",
+    "4": "Mostly away from the inland sea",
+    "5": "Few inland encounters (none in May 2026)",
+    "6": "Shifting between the coast and the inland sea",
+    "7": "Swiftsure Bank and south-west Vancouver Island (2026)",
+    "8": "Back in Haro Strait, early August (2026)",
+    "9": "Haro Strait and the San Juan Islands",
+    "10": "Puget Sound, a hotspot in autumn",
+    "11": "Puget Sound, chum and Chinook",
+    "12": "Puget Sound"
+  },
+  "phases": [
+    [
+      "Inland sea: late summer",
+      "#3b8a6b",
+      [
+        8,
+        9
+      ]
+    ],
+    [
+      "Puget Sound: chum and Chinook",
+      "#c9a25a",
+      [
+        10,
+        11,
+        12
+      ]
+    ],
+    [
+      "Outer coast (K and L)",
+      "#5f9fc9",
+      [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    ]
+  ],
+  "callouts": [
+    [
+      0,
+      "Haro Strait",
+      "J pod's summer season here now runs from late summer to early autumn.",
+      12,
+      -6
+    ],
+    [
+      4,
+      "Off Cape Flattery",
+      "Swiftsure Bank nearby: a key feeding ground in early and mid-summer.",
+      12,
+      4
+    ]
+  ],
+  "mapLabels": [
+    [
+      22,
+      55,
+      "Pacific Ocean",
+      "sea"
+    ],
+    [
+      72,
+      40,
+      "Washington, Oregon, California",
+      "land"
+    ]
+  ],
+  "labels": [
+    "Haro Strait",
+    "Strait of Georgia",
+    "Puget Sound",
+    "Strait of Juan de Fuca",
+    "Cape Flattery",
+    "Columbia River plume",
+    "Central California coast",
+    "Monterey Bay"
+  ],
+  "pts": [
+    [
+      8,
+      9
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      10,
+      11,
+      12
+    ],
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "segs": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      5,
+      "dash"
+    ],
+    [
+      5,
+      6,
+      "dash"
+    ],
+    [
+      6,
+      7,
+      "dash"
+    ]
+  ]
+}

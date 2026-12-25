@@ -1,0 +1,197 @@
+{
+  "id": "marine-iguana",
+  "name": "Marine iguana",
+  "kind": "reptile",
+  "type": "Lizard",
+  "scientific_name": {
+    "value": "Amblyrhynchus cristatus",
+    "sources": []
+  },
+  "curio": "In El Niño years individual iguanas grow shorter, by as much as a fifth, and regrow when the food returns.",
+  "lede": "A marine iguana is a heavy, long-bodied lizard with a short, blunt head, a crest of spines down its back and a tail flattened from side to side. Of about 7,850 kinds of lizard alive today, this is the only one that feeds in the sea.",
+  "about": [
+    "A marine iguana is a heavy, long-bodied lizard with a short, blunt head, a crest of spines down its back and a tail flattened from side to side. Of about 7,850 kinds of lizard alive today, this is the only one that feeds in the sea.",
+    "Eating seaweed means swallowing salt, and the iguana has large glands that take it out of the blood. The salt leaves through the nostrils in sneeze-like bursts and dries white on the head."
+  ],
+  "gallery": [
+    "plate-iguana",
+    "iguana"
+  ],
+  "facts": [
+    {
+      "key": "lives",
+      "label": "Lives",
+      "value": "Galápagos only",
+      "sources": []
+    },
+    {
+      "key": "eats",
+      "label": "Eats",
+      "value": "red and green seaweed",
+      "sources": []
+    },
+    {
+      "key": "dives",
+      "label": "Dives",
+      "value": "to about 30 m",
+      "sources": []
+    },
+    {
+      "key": "largest_males",
+      "label": "Largest males",
+      "value": "about 1 kg (Genovesa) to 12 kg (southern Isabela)",
+      "sources": []
+    },
+    {
+      "key": "status",
+      "label": "Status",
+      "value": "Vulnerable; 11 subspecies",
+      "sources": []
+    },
+    {
+      "key": "numbers",
+      "label": "Numbers",
+      "value": "37,000–280,000 (2004, very rough)",
+      "sources": []
+    }
+  ],
+  "card": [
+    "lives",
+    "eats"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Trillmich and Trillmich 1986, foraging by size",
+      "url": "http://library.iucn-isg.org/documents/1986/Trillmich_1986_Behavioral_Ecology_and_Sociobiology.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s2",
+      "label": "Wikelski and Thom 2000, Nature: shrinking",
+      "url": "http://umdberg.pbworks.com/w/file/fetch/47150934/wikelski%202002.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s3",
+      "label": "Wikelski and Nelson 2004, Iguana: conservation",
+      "url": "https://journals.ku.edu/iguana/article/download/17148/15423/41559",
+      "kind": "source"
+    },
+    {
+      "id": "s4",
+      "label": "Vitousek, Rubenstein and Wikelski 2007, book chapter",
+      "url": "https://www.columbia.edu/~dr2497/download/vitousek-et-al.-2007-bookchap.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s5",
+      "label": "Darwin, Journal of Researches",
+      "url": "https://www.gutenberg.org/cache/epub/3704/pg3704.txt",
+      "kind": "source"
+    },
+    {
+      "id": "s6",
+      "label": "Darwin's Beagle Diary",
+      "url": "https://darwin-online.org.uk/converted/manuscripts/Darwin_C_R_BeagleDiary_EHBeagleDiary.html",
+      "kind": "source"
+    },
+    {
+      "id": "s7",
+      "label": "Dubiner et al. 2025, Journal of Experimental Biology",
+      "url": "https://journals.biologists.com/jeb/article/228/17/jeb250907/369070/",
+      "kind": "source"
+    },
+    {
+      "id": "s8",
+      "label": "Varela-Jaramillo et al. 2023, counting by drone",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9878759/fullTextXML",
+      "kind": "source"
+    },
+    {
+      "id": "s9",
+      "label": "Varela-Jaramillo et al. 2026, Frontiers in Zoology",
+      "url": "https://link.springer.com/article/10.1186/s12983-026-00623-4",
+      "kind": "source"
+    },
+    {
+      "id": "s10",
+      "label": "Miralles et al. 2017, the subspecies",
+      "url": "https://academic.oup.com/zoolinnean/article-abstract/181/3/678/3795677",
+      "kind": "source"
+    },
+    {
+      "id": "s11",
+      "label": "IUCN Iguana Specialist Group: Red List assessments",
+      "url": "https://www.iucn-isg.org/publications/recent-red-list-assessments/",
+      "kind": "source"
+    },
+    {
+      "id": "s12",
+      "label": "MacLeod et al. 2015, the split from land iguanas",
+      "url": "https://doi.org/10.1098/rspb.2015.0425",
+      "kind": "source"
+    },
+    {
+      "id": "s13",
+      "label": "Paradiso et al. 2025, arrival in the Galápagos",
+      "url": "https://doi.org/10.1016/j.ympev.2025.108294",
+      "kind": "source"
+    },
+    {
+      "id": "s14",
+      "label": "López-Delgado et al., genomes (preprint)",
+      "url": "https://doi.org/10.1101/2025.04.13.648612",
+      "kind": "source"
+    },
+    {
+      "id": "s15",
+      "label": "Wikelski et al. 2002, Nature: the Jessica spill",
+      "url": "https://doi.org/10.1038/417607a",
+      "kind": "source"
+    },
+    {
+      "id": "s16",
+      "label": "Galapagos Conservation Trust: the hybrid zone",
+      "url": "https://galapagosconservation.org.uk/welcome-to-the-hybrid-zone/",
+      "kind": "source"
+    },
+    {
+      "id": "s17",
+      "label": "NOAA Climate Prediction Center, 10 December 2026",
+      "url": "https://cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s18",
+      "label": "Charles Darwin Foundation: El Niño 2026 in Galápagos",
+      "url": "https://www.darwinfoundation.org/en/news/all-news-stories/el-nino-2026-in-galapagos/",
+      "kind": "source"
+    },
+    {
+      "id": "s19",
+      "label": "Simon Fraser University, October 2026: trafficking",
+      "url": "https://www.sfu.ca/sfunews/stories/2026/10/scientists-alarmed-as-super-el-nino-collides-with--strange-uptic.html",
+      "kind": "source"
+    },
+    {
+      "id": "s20",
+      "label": "WCS: trade ban, December 2025",
+      "url": "https://newsroom.wcs.org/News-Releases/articleType/ArticleView/articleId/25678/Governments-From-Around-the-World-Agree-to-Ban-Commercial-Trade-of-Galapagos-Iguanas.aspx",
+      "kind": "source"
+    },
+    {
+      "id": "s21",
+      "label": "Galápagos visitor code of conduct",
+      "url": "https://galapagos.gob.ec/wp-content/uploads/2026/09/Galapagos-Islands-Visitor-Code-of-Conduct-EN-Full-version.pdf",
+      "kind": "source"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "lives_at",
+      "to_kind": "place",
+      "to_id": "marine-iguanas"
+    }
+  ]
+}
