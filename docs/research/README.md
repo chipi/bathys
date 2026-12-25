@@ -64,7 +64,8 @@ these notes hold the evidence behind them. The decision record is
 | [2026-12-25-story-hammerheads-review.md](2026-12-25-story-hammerheads-review.md) | The review of the first story: its science, and whether a story differs from a feature article | The story "Where the hammerheads gather"; the story recipe |
 | [2026-12-25-science-article-argo.md](2026-12-25-science-article-argo.md) | Source pack for the science article "Argo floats": the cycle, accuracy, numbers, what the array has shown and cannot see, diagram and picture briefs | Science article "Argo floats" |
 | [2026-12-25-science-article-argo-review.md](2026-12-25-science-article-argo-review.md) | The scientific review of that science article and of its picture briefs | Science article "Argo floats" |
-| [2026-12-25-story-murres.md](2026-12-25-story-murres.md) | Source pack for a story on why the common murres starved in 2015 to 2016: the counts, four ideas with verdicts, five exhibits, what is not known | A story, not yet written |
+| [2026-12-25-story-murres.md](2026-12-25-story-murres.md) | Source pack for a story on why the common murres starved in 2015 to 2016: the counts, four ideas with verdicts, five exhibits, what is not known | The story "The winter the murres starved" |
+| [2026-12-25-story-murres-review.md](2026-12-25-story-murres-review.md) | The review of the murre story: its science statement by statement, and its form | The story "The winter the murres starved"; the story recipe |
 
 Repo analyses were made by subagents reading code and docs; none of the
 repos was built or run. Their reports are kept as written, so they
