@@ -1,6 +1,6 @@
 # RFC-015 — The web application: prerendering, routing, the shell, the globe's loading
 
-> **Status** · Draft v0.6  
+> **Status** · Draft v0.7  
 > **TA anchor** · TA §components/web-app · TA §components/science-lens · TA §constraints/hermetic-build · TA §components/globe-engine · TA §components/search-index · TA §contracts/curated-files · TA §contracts/route-table · TA §constraints/no-browser-storage · TA §constraints/performance-gate · TA §stack  
 > **Related** · [ADR-003](../adr/ADR-003-prerendered-pages-own-origin-no-accounts.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [RFC-002](RFC-002-pages-api-conventions.md), RFC-004 (content model), [RFC-011](RFC-011-tiles.md), [RFC-012](RFC-012-search.md), [RFC-017](RFC-017-the-spike.md)  
 > **Closes into** · ADR (pending)  
@@ -27,6 +27,26 @@ holds when the browser stores nothing, how a panel behaves before its
 route answers and when the API is down, how the engine loads only where
 it is needed, how build time grows, what comes from Orrery and what
 carries over from the mock-up.
+
+## What exists
+
+The spike built the first pages, and its code is kept (D23;
+[RFC-017](RFC-017-the-spike.md), steps 3, 4, 6 and 13). TA §components/web-app
+holds the list; in short:
+
+- the app in `web/`, at the versions of TA §stack (SvelteKit 2 with its static
+  adapter, Svelte 5, TypeScript, Vite 5);
+- the entry page `/atlas/{kind}/{id}`, prerendered from `content/`, with its
+  facts, its own relations and its sources. It is a page, not yet a panel, and
+  it links to no catalogue;
+- a place page, which is the entry page with a timeline that calls route 8,
+  run on a place file made up for the test;
+- one event shell, which the web server answers for every address under
+  `/atlas/event/`. Without scripts it reads as a heading and a line saying that
+  it needs them;
+- `release.json`, the commit the content was read at, to compare with route 17.
+
+No other page of the mock-up is built.
 
 ## Use cases
 
@@ -68,6 +88,13 @@ and resolves links by id (RFC-004). Page routes ask it for what they
 show, and each route lists its own addresses to the prerenderer, so a
 file that no page links to is still built. A file that fails the check
 fails the build.
+
+The loader of the spike does less. It checks that a file's id is its name, that
+a relation is in the vocabulary and that a target of a kind that has files
+exists; an organization has no file, so its relation reads as the bare id.
+Checking each file against its schema in the build is the toolchain's job, the
+first step of the [plan](../wip/2026-12-25-after-the-pilot.md) after the pilot,
+with the tool D81 approves.
 
 | Address | Built from | Data at run time |
 |---|---|---|
@@ -150,30 +177,31 @@ holds while that panel is open is not decided.
 ### 3. Events
 
 An event is an Atlas kind and a row in the database, not a file. It cannot
-be prerendered: it did not exist when the site was built. The owner has decided how it is served (D33): all events share one prebuilt page, filled in
-the browser, and the platform draws a share picture per event so a shared link
-previews properly. The web server answers the shell for every address under
+be prerendered: it did not exist when the site was built. The owner has decided
+how it is served: all events share one prebuilt page, filled in the browser,
+and each event has a share picture so that a shared link previews properly
+(D33). The web server answers the shell for every address under
 `/atlas/event/`, and it calls route 5. The shell's file holds no event, so an
-unknown id answers 200 with "no such event" and nothing reads without scripts.
+unknown id answers 200 with "No such event." and no value of an event reads
+without scripts. Step 13 ran this.
 
-The application needs three things of the platform and the server:
+**The picture and the preview tags are made by Bathys's own extension** (D79,
+which amends D33), not by the platform's share-card seam. Step 14 failed: the
+platform's card kinds are a fixed set that an extension cannot add to, and it
+adds preview tags only to page paths of its own
+([findings](../wip/findings/spike-step-8-13-14.md)).
 
-- for each event id, a picture at an address on Bathys's own origin, drawn by
-  the platform;
+The application needs two things, neither built:
+
+- for each event id, a picture at route 24, under the `ocean` prefix that the
+  edge already forwards;
 - preview tags naming that event and that picture in the HTML answered at
   `/atlas/event/{id}`, before any script runs, so the shell cannot be served
-  there unchanged;
-- the picture's address forwarded at the edge like the `ocean` routes.
+  there unchanged.
 
-The platform has a seam for link previews of entries that have no file: an
-extension contributes share cards (`extensions.py:215`), the server
-answers card images without sign-in under `/og/` and adds preview tags to
-the pages it serves itself (`server/app.py:295-298`, `:1053-1057`, paths
-under `src/podcast_scraper/` in the platform repository at commit
-`d518d9317`). How it works, and
-whether it fits a site served by a separate web server, is not verified.
-TA §contracts/event-share-picture holds the proposed contract, and RFC-017
-step 14 checks it for one event.
+TA §contracts/event-share-picture holds the proposed contract and the two ways
+of adding the tags, by a route of the extension or by the web server. Neither
+has been tried.
 
 ### 4. What the address holds
 
@@ -189,7 +217,8 @@ only for the landing's zones and glossary terms. Parameters are read once the
 page is in the browser, since a prerendered file is the same for every query. Filters, view, layers, zoom
 and time are not in the address and reset on reload, as IA has it. The
 quality tier is detected on each visit. A value read from the address that
-matches nothing is ignored.
+matches nothing is ignored. None of this is built: the pages of the spike read
+no query, and every route call sends `baseline=1982-2011`.
 
 The Lens is in V1 on every surface (D5) and is drawn in the mock-up
 (`web/mockup/mockup.js`, function `scienceLens`): switched on, it stays on
@@ -221,6 +250,11 @@ automatic retry loop. Answers are kept in memory for the visit; between
 visits the HTTP cache of RFC-002 does the work. A block never holds back
 the authored content, and one failed call does not blank the others. The
 mock-up's sample figures and drawn sample charts do not ship.
+
+One module makes the calls today, on the page's own origin, with a time limit
+and a "Try again" button (TA §components/web-app). Step 6 showed the authored
+content and "Data unavailable" with the platform stopped. With scripts off, a
+place's timeline is a heading over an empty space.
 
 **Every data block also shows its state: current, late or unavailable** (D35).
 One component does it for every block; its three appearances are the visual
@@ -307,10 +341,11 @@ no pictures. "Ours committed, others fetched before the build" (D24):
 Pages grow with entries, stories and articles, multiplied by languages:
 one in V1, fourteen later, unless untranslated pages are not repeated.
 Picture variants grow with pictures, not languages, and are cached by
-content so an unchanged picture is not processed again. Nothing is
-measured. The spike builds 43 and 2,000 pages
-([RFC-017](RFC-017-the-spike.md), step 4; a page per locale is after V1,
-D1); the build then records the time and size of every run.
+content so an unchanged picture is not processed again. The spike built 43 and
+2,000 entry pages in seconds ([RFC-017](RFC-017-the-spike.md), step 4, which
+holds the numbers; a page per locale is after V1, D1). Those pages are short
+and hold no picture, so they say nothing about the full site. The build records
+the time and size of every run (proposed).
 
 ### 10. From Orrery
 
@@ -376,7 +411,9 @@ position (no browser storage), and its 3D code.
   the catalogue instead of closing the panel (question 1).
 - Pulse has little to show when the API is down.
 - The web server needs one rule of its own for events.
-- The share picture rests on a platform seam that is not verified.
+- The share picture and its tags are code of Bathys's own to keep, and one of
+  the two ways of adding the tags makes an event's page need the server.
+- The web toolchain that was run carries 7 audit findings (open question 11).
 
 ## Open questions
 
@@ -395,14 +432,21 @@ position (no browser storage), and its 3D code.
 8. What is the address of the Atlas panel opened over the Globe (D17)?
 9. Which route gives each "See it now" figure of a science article (D63)?
 10. Do the addresses `/science/{section}/{article}` stand (the V1 scope note)?
+11. What is done about the audit's 7 findings in the web toolchain (2 low, 3
+    moderate, 1 high, 1 critical)? The fixes offered are new major versions, and
+    the findings were not assessed one by one (open: O101).
+12. Which of the two ways adds an event's preview tags
+    (TA §contracts/event-share-picture)?
 
 ## Closing evidence
 
-From the spike (RFC-017, steps 3, 4, 6, 13 and 14): two prerendered pages that
-read with scripts off and the platform stopped; the build times and sizes;
-a page that calls a route, makes no call to another host and says "data
-unavailable" when the platform stops; the event shell loaded with
-scripts on and off; and the share picture and preview tags of one event.
+Produced by the spike (RFC-017, steps 3, 4, 6 and 13): two prerendered pages
+whose text is in the HTML, built with the platform stopped and no network
+attempt; the build times and sizes; a page that calls a route, makes no call to
+another host and says "data unavailable" when the platform stops; and the event
+shell loaded with scripts on and off. Not produced: the share picture and
+preview tags of one event, since step 14 failed; with D79 they are Bathys's own
+to build.
 
 From Part 1: the panel and page from one component on every kind; `lens=on`
 kept across followed links; no page but `/globe` carrying the engine, by a
@@ -428,6 +472,9 @@ not hold this RFC open.
 
 ## Changelog
 
+- v0.7 · 2026-12-25 · The app as spike steps 3, 4, 6 and 13 built it: versions, the entry and place pages, the one
+  event shell and `release.json`. Schema checks in the build are the toolchain's job (D81). An event's picture and
+  preview tags are the extension's, since step 14 failed (D79). The audit findings are an open point (O101).
 - v0.6 · 2026-12-25 · Science as an encyclopedia (D60 to D63): a route per science section and per science article,
   built from files; old addresses into the single page redirect in the browser; the "See it now" box as the one
   run-time block; the data views and science articles link both ways.

@@ -1,7 +1,7 @@
 # RFC-011 — Tiles: format, pipeline, versioned paths, cache rules
 
-> **Status** · Draft v0.3  
-> **TA anchor** · TA §components/tile-set · TA §components/rendered-assets · TA §contracts/texture-route · TA §contracts/route-table · TA §constraints/own-origin-only · TA §constraints/performance-gate  
+> **Status** · Draft v0.4  
+> **TA anchor** · TA §components/tile-set · TA §components/rendered-assets · TA §contracts/texture-route · TA §contracts/daily-map-files · TA §contracts/route-table · TA §constraints/own-origin-only · TA §constraints/performance-gate  
 > **Related** · [ADR-001](../adr/ADR-001-globe-engine-cesiumjs.md), [ADR-010](../adr/ADR-010-static-tiles-on-own-origin.md), [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-014](RFC-014-sources.md), [RFC-015](RFC-015-web-application.md)  
 > **Closes into** · ADR (pending)  
 > **Closing slice** · Part 2, the data side, for the daily maps; Part 3, the Globe, for the ground and protected-area tiles  
@@ -25,7 +25,11 @@ RFC gives them no tiles.
 
 D-numbers and O-numbers are rows of the
 [owner's decisions](../wip/2026-12-24-owner-decisions.md); route numbers
-are those of TA §contracts/route-table.
+are those of TA §contracts/route-table. The daily path of sea surface
+temperature has been run once, on a laptop ([RFC-017](RFC-017-the-spike.md),
+step 9); TA §contracts/daily-map-files holds what was run, and
+[findings](../wip/findings/spike-step-9.md) hold the measurements. Nothing of
+the ground or the protected areas has been run.
 
 The question is the format and scheme of each, the pipeline that builds
 them, how a path carries a version and how a rebuild reaches readers, the
@@ -125,17 +129,24 @@ colour only, never values.
 
 **Rendering.** The daily job renders a day's tiles after it stores the
 day's cells, and renders them again when the final file replaces the
-preliminary one (RFC-001, RFC-014). Route 18 answers with what the job
-wrote; nothing is rendered on request.
+preliminary one (RFC-001, RFC-014). As run, no job renders and none is
+scheduled (D80): a command run by hand renders one stored day. Route 18 serves
+the files that are there and reads the database too, to apply the rights rule
+and to drop a removed day; nothing is rendered on request.
 
 **Revision in the address.** A day's content changes once, from
 preliminary to final, and after any correction. The tile address carries
-a revision derived from the source file's checksum and the colour scale's
-version. A tile under a revision never changes.
+a revision, and a tile under a revision never changes. TA
+§contracts/daily-map-files lists what the revision is made of: more than the
+source file's checksum and the colour scale's version, the libraries that
+draw it among them. The frame hands the page the tile address with the
+revision filled in (TA route 3).
 
 A page, or a shared cache, that holds the older frame still asks for the
 older revision. Its tiles and globe picture are kept at least as long as
 that frame can be served from a cache ([RFC-002](RFC-002-pages-api-conventions.md) §6).
+As run, an older revision stays on disk and stays served, and no rule removes
+one.
 
 **The frame call.** A picture cannot carry evidence. Before asking for
 tiles, the page asks route 3 for the day's frame: revision, product state,
@@ -144,9 +155,10 @@ that answer, so the colours and their numbers come from one place. Route
 20 lists which days exist, so the scrubber does not ask for missing
 ones.
 
-**Where the files are.** The worker writes them to a directory that the
-public server mounts read-only. That shared volume is deployment
-configuration.
+**Where the files are.** The job, or the command that renders, writes them to a
+directory that the public server mounts read-only. That shared volume is
+deployment configuration. The read-only mount is not shown: the server of
+step 9 ran on the host, and the local stack mounts no tile directory.
 
 **The Pulse map.** Pulse shows a globe picture and does not load the
 engine for it (RFC-015). The proposal, carried in
@@ -154,12 +166,26 @@ TA §components/rendered-assets: the daily job renders it from the day's map
 over the ground, and route 22 serves it under the same revision as the
 tiles.
 
+**As run** (step 9), the scheme of this section holds: levels 0 to 2, 42 tiles
+a day for temperature, palette PNG (TA §contracts/daily-map-files). Where it
+differs or settles something:
+
+- **The colour ramp.** This RFC names none. The one used is prototype 01's
+  water temperature ramp, 0 to 30 °C, clipped at both ends: sea under ice has
+  the colour of 0 °C, and water above 30 °C is one red.
+- **The lower levels sample and do not average.** Level 1 has half as many
+  pixels as the grid has cells and level 0 an eighth, and each pixel takes the
+  cell its centre falls in.
+- **Only temperature.** No anomaly is rendered.
+- **Lossless WebP** of one day's 42 tiles is 481,618 bytes, 16 % less than the
+  PNG. The format run is PNG, and no rule changes it.
+
 ### 4. The value under the cursor
 
 The daily job writes, beside the tiles, one compact grid per variable and
 day: 16-bit integers at full resolution. The value call, route 19, reads
 one cell of it. The page rounds a position to the cell's centre before asking, so two
-taps in one cell are one cache entry. The answer carries the value, the
+taps in one cell are one cache entry; no page asks yet. The answer carries the value, the
 cell, the product state and the evidence (D14: "a second small call").
 Route 7 takes a place's surface anomaly from the same grid, so the panel
 and the cursor agree (proposed in TA §contracts/route-table).
@@ -172,7 +198,9 @@ Uncompressed, a grid of the OISST size is 2,073,600 bytes per variable and
 day, about 1.5 GB for two variables over 365 days. Over the whole record,
 which is loaded before release (D31), two variables are about 69 GB and the
 error grid half as much again, more than the 25.6 GB raw archive (BA-04
-§14.3.1), so the grids need compression in blocks.
+§14.3.1), so the grids need compression in blocks. **This is not met:** the
+grids of step 9 are uncompressed, which lets the value call read one cell by
+its position, and no compressed format is chosen.
 
 **The whole record.** How many days of tiles there are is counted, not
 guessed: every day from 1 September 1981, when OISST starts, to the newest
@@ -182,6 +210,23 @@ about 1.39 million files. The count of files, their bytes, the grids' bytes
 and the render time are measured on a batch of days before the whole load
 (RFC-001 §5). How far back currents and chlorophyll are loaded is not
 decided.
+
+**The rates of step 9, multiplied out.** The figures below are temperature
+alone, measured rates of 30 days times 16,552 days. They are arithmetic, not a
+measurement of the record; the times are those of a busy laptop.
+
+| What | Measured | Times 16,552 days |
+|---|---|---|
+| Fetch and store, one command a day | 2.4 s a day, the median | about 11 hours |
+| Source files | 44,811,392 bytes for 29 days | about 25.6 GB |
+| Tiles, 42 files a day | 0.57 MB, one day's | about 9.4 GB in 695,000 files |
+| Value and error grids, uncompressed | 4,147,200 bytes a day | about 68.6 GB |
+| Render by the command | 0.99 s a day, the median, interpreter start included | about 4.6 hours |
+
+The [plan for after the pilot](../wip/2026-12-25-after-the-pilot.md) gives the
+same rates rounded: about 11 hours, 26 GB of source files, 9 GB of tiles and,
+on about 16,000 days, 66 GB of grids. The anomaly's tiles and value grid come
+on top, and their size is not measured.
 
 The depth under the cursor is different: the engine reads it from the
 heightmap it already holds. Its source is named by the ground's manifest
@@ -264,6 +309,10 @@ deployment and lives outside this repository.
 
 ### 9. What must be measured
 
+Step 9 measured the bytes and times of daily temperature tiles on a laptop
+([RFC-017](RFC-017-the-spike.md)); nothing below is measured on the gating
+phone or a deployment-shaped host.
+
 | Measure | On what | Why |
 |---|---|---|
 | First view of the Globe: time, requests, bytes | The gating phone, throttled to a slow mobile link | BA-04 §10.2 asks under 3 s, critical 5 s |
@@ -272,7 +321,7 @@ deployment and lives outside this repository.
 | Heightmap decode time and terrain load | The same | The test that would reopen quantized-mesh |
 | Deployment size: bytes, files, time to copy, disk after a second version | A deployment-shaped host | ADR-010 leaves it to this RFC |
 | Share of tile requests the delivery network answers | The same | The host carries the rest |
-| Bytes and render time of one day's map tiles and grid | A batch of the backfill, before the whole record (D31) | Storage is an estimate today |
+| Bytes and render time of one day's map tiles and grid | A batch of the backfill, before the whole record (D31) | Step 9's 30 days are the first figures, on a busy laptop |
 | Files, bytes and copy time of the whole record's tiles | A deployment-shaped host | 16,552 days to 25 December 2026, times the variables held |
 | Time to scrub 30 days | The gating phone | The scrubber asks for a frame and tiles per step |
 
@@ -323,6 +372,8 @@ files, older than this count, and is corrected in place to it (D21):
 - The whole record keeps its tiles and grids on disk (D31): at two
   variables, 84 tiles a day, about 1.4 million files, before currents or
   chlorophyll add theirs.
+- A library upgrade renames every revision rendered after it, and the old
+  ones stay on disk.
 - Heightmaps carry less shape per byte than a mesh.
 - A protected area's edge is as coarse as the finest tile, and anyone can
   still trace it from the pictures. A click route asked often enough
@@ -344,12 +395,20 @@ files, older than this count, and is corrected in place to it (D21):
 7. How long is a superseded ground version kept?
 8. EMODnet heights refer to the lowest astronomical tide and GEBCO to
    mean sea level. Does the depth readout say which?
+9. Which compressed format do the grids take, so that one cell can still be
+   read?
+10. Which colour ramp is the product's, and does it clip?
+11. Do levels 0 and 1 average the cells or sample them?
+12. When is a superseded daily revision removed?
 
 ## Closing evidence
 
-From the spike ([RFC-017](RFC-017-the-spike.md), step 9), the first run of
-the daily path: 30 days of tiles and value grids written, served through
-routes 3 and 18 to 20, and a 30-day scrub timed without the engine.
+Produced by the spike ([RFC-017](RFC-017-the-spike.md), step 9), the first run
+of the daily path: 30 days of temperature tiles and grids written by a command
+run by hand, served through routes 3 and 18 to 20 in the public posture, and a
+30-day scrub timed without the engine (270 requests, 5.0 MB, about a second,
+nothing cached). Not met: the grids are not compressed, and the public
+server's read-only mount is not shown.
 
 From Part 2, which closes the daily maps: the bytes and render time of a
 day's map tiles and grid on a batch of the backfill, the whole record's
@@ -380,6 +439,10 @@ shape.
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · Spike step 9 written in: levels 0 to 2, 42 tiles a day, `max_zoom` 2, palette PNG; the revision's
+  inputs; old revisions never removed; the ramp used (prototype 01's, 0 to 30 °C, clipped) where this RFC named none;
+  lower levels sample; measured rates multiplied to the record since 1981 (D31). Not met: compressed grids and a
+  read-only mount. Nothing is scheduled, so tiles are rendered by hand (D80).
 - v0.3 · 2026-12-25 · Currents and chlorophyll as daily picture tiles; water
   column after V1 (D30); 3D models and bulk layers after V1 (D29); the whole
   record since 1981 counted in days and tiles (D31); an error grid (D36);

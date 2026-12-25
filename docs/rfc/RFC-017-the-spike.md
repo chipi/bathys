@@ -1,6 +1,6 @@
 # RFC-017 — The spike: one kind end to end, with measured results
 
-> **Status** · Draft v0.5  
+> **Status** · Draft v0.6  
 > **TA anchor** · TA §components/ocean-extension · TA §components/web-app · TA §components/rendered-assets · TA §contracts/curated-import · TA §contracts/route-table · TA §contracts/data-dictionary  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-004](RFC-004-content-model.md), [RFC-011](RFC-011-tiles.md), [RFC-015](RFC-015-web-application.md), RFC-016 (development and operations), ADR-005, ADR-011  
 > **Closes into** · ADR (pending)  
@@ -54,9 +54,9 @@ of Part 1.
 - No change to the platform. A missing seam is a result, written down,
   and not patched.
 - D23 approves the web framework (SvelteKit with its static adapter) and
-  what the extension needs to install into the platform. Anything beyond
-  these, the tile rendering libraries of step 9 among them, still needs the
-  owner's approval before it is installed.
+  what the extension needs to install into the platform; D78 approves the
+  local web server of step 8 and the image library of step 9. Anything beyond
+  these still needs the owner's approval before it is installed.
 - No provider data is committed (TA
   §constraints/no-provider-data-in-repo).
 - The web app is written in `web/` and the extension in `ocean/`
@@ -313,6 +313,27 @@ filled for that code.
 | 13 | Event shell: statuses; scripts on and off | One prerendered shell (2,072 bytes), which the web server answers for every address under `/atlas/event/`, with route 5 new in the extension. A known id shows the row's values; an unknown one says "No such event."; both answer 200; with the server stopped the page says "Data unavailable"; with scripts off it shows a heading and a line saying it needs scripts. The HTML holds no preview tags | Pass |
 | 14 | Share picture and preview tags of one event | The card's address answers 404, "Unknown card kind": the platform's card kinds and their builders are a fixed set, a contribution can only feed data to the platform's own cards, and its route is registered before any extension's. The event's address carries no preview tag: the platform tags only its own two-segment paths. D33, a picture per event drawn by the platform, does not work today. What a platform change would need, and what Bathys could do alone (a picture route of the extension and tags added by a route or by the web server), are in the [findings](../wip/findings/spike-step-8-13-14.md) | **Fail** |
 
+## What the spike changed
+
+| Document | Now | What the spike changed in it |
+|---|---|---|
+| [TA](../adr/BA_TA.md) | v0.12 | §contracts says what was run and what is proposed: the built tables and served routes, the curated files and the import, the daily map files, the point lookup, the plane, the public posture, route 24 and scheduled jobs |
+| [RFC-004](RFC-004-content-model.md) | v0.5 | The content files and the import as built |
+| [RFC-001](RFC-001-scheduled-jobs-and-run-record.md) | v0.5 | Step 7; nothing is scheduled until the platform's data jobs land (D77, D80) |
+| [RFC-002](RFC-002-pages-api-conventions.md) | v0.5 | The public posture, the edge, errors and caching as the built routes send them (steps 8, 9, 11 to 13) |
+| [RFC-011](RFC-011-tiles.md) | v0.4 | The daily map tiles as run, their measures, and what was not met (step 9) |
+| [RFC-015](RFC-015-web-application.md) | v0.7 | The app as built (steps 3, 4, 6, 13); the event's picture and tags are the extension's (D79) |
+| [RFC-016](RFC-016-development-and-operations.md) | v0.5 | The layout, the pin and how a platform change went (D72, D77) |
+
+What remains:
+
+- **Step 7** is run again on the platform's worker when it exists (D77, D80).
+- **Step 2's first line** still fails: one operator named by two missions has
+  no entry (register O98, the row on operators).
+- **Step 14's failure** is answered by D79: the extension makes the picture and
+  the preview tags. None of that is built or run.
+- **The read-only line of step 9** is not shown.
+
 ## Alternatives considered
 
 - **No spike; find out during the build.** Set aside: V1 is one release
@@ -352,10 +373,8 @@ filled for that code.
 
 ## Open questions
 
-1. Which platform commit does the spike pin, given that the readings are
-   on a batch branch?
-2. Which rendering libraries does step 9 need? They are beyond what D23
-   approves and wait for the owner's approval.
+1. Answered: the pinned commit is in step 0 of the results (D72).
+2. Answered: step 9 uses Pillow, approved by D78.
 3. Is there a build time above which prerendering every entry is
    reconsidered (ADR-003 names build time as a reason to revisit)?
 
@@ -382,6 +401,9 @@ and RFC-016 their first evidence.
 
 ## Changelog
 
+- v0.6 · 2026-12-25 · The results table is filled for steps 0 to 14. New section "What the spike changed": the documents
+  revised from it and what remains, step 7 again (D77, D80), step 2's failed line (O98), step 14 answered by D79 and
+  step 9's read-only line. The two open questions answered by D72 and D78 are marked.
 - v0.5 · 2026-12-25 · The spike has started: steps 0 and 1 are run and their rows filled. The extension
   now lives in `ocean/`.
 - v0.4 · 2026-12-25 · The job is declared as the platform's and triggered by

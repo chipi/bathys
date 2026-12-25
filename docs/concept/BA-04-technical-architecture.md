@@ -2,7 +2,9 @@
 
 ## BA-04 · Technical Architecture
 
-> v0.7 · Draft · December 2026
+> v0.8 · Draft · December 2026
+> What changed in v0.8 (2026-12-25): two rows of §21, on scheduled jobs.
+> See the Changelog.
 > What changed in v0.7 (2026-12-25): the owner's answers D23 to D59
 > are written in where a statement was wrong. See the Changelog.
 > What changed in v0.6 (2026-12-25): the owner's answers D1 to D22
@@ -1512,7 +1514,8 @@ an ADR) before it is locked again:
 
 Status as of 2026-12-25: the owner's walk-through of 2026-12-23 (BA-00
 §4) and the answers D1 to D59 of the
-[owner's decisions](../wip/2026-12-24-owner-decisions.md). A row that one of
+[owner's decisions](../wip/2026-12-24-owner-decisions.md), with D77 and D80 in
+the rows that cite them. A row that one of
 those answers closed says so, with its D number. Two points it leaves open are
 not in the tables below: how far back currents, chlorophyll and the other
 layers are loaded (O96), and whether heatwaves are detected across the whole
@@ -1545,7 +1548,7 @@ closing point marked "mock-up" is the clickable mock-up in
 
 | ID | Question and context | Decider | Closes at | Raised in |
 |----|---------------------|---------|-----------|-----------|
-| OQ-07 | Orchestration. Ingestion jobs run on the platform scheduler as extension job kinds, with no Prefect (§14.2, proposed; set back to proposed by the operator 2026-12-22). Prototype 02 found two gaps: the cron scheduler starts only with the jobs API flag that a public deployment forces off, and a job runner gets no run record. RFC-141 designs a worker, a job declaration and run records, accepted and not built. Closed by D54: the jobs are the platform's job definitions, and a process of ours triggers them until the platform does. Open: whether an extension's job can write the platform's run record | An RFC, then an ADR | RFC-001 | §14.2, BA-03 §10 |
+| OQ-07 | Orchestration. Ingestion jobs run on the platform scheduler as extension job kinds, with no Prefect (§14.2, proposed; set back to proposed by the operator 2026-12-22). Prototype 02 found two gaps: the cron scheduler starts only with the jobs API flag that a public deployment forces off, and a job runner gets no run record. RFC-141 designs a worker, a job declaration and run records, accepted and not built. Closed by D54: the jobs are the platform's job definitions. Run at the spike (RFC-017, step 7): the platform's run table holds a row for an extension's job only because a wrapper of Bathys's own calls the platform's function. The platform is building its data jobs (D77), and until they land nothing is scheduled and jobs run by hand (D80) | An RFC, then an ADR | RFC-001 | §14.2, BA-03 §10 |
 | OQ-14 | How species, research assets and missions map onto platform kinds: subtypes of `Topic`, or new kinds (§13.4) | The content-model RFC | RFC-004 | §13.4 |
 | OQ-16 | MCP: explain, not export (owner, 2026-12-23). MCP is deferred to the end (operator, 2026-12-22) and waits until the platform's MCP server and tools move to the public platform. Its tools answer questions about stories, places and results with citations and links; they do not hand out provider data in bulk. Open: whether Bathys registers its tools through the registration seam proposed for extensions (§16.2), and which tools | Operator, after the platform RFC | RFC-006 (deferred) | §16.2 |
 | OQ-17 | Deferred with OQ-16: who may call MCP, and whether anonymous access is allowed. With no open-data audience (owner, 2026-12-23), the question is about load and abuse, not about data access. The platform's server auth would get a verifier hook (§16.2) | Operator, with the MCP design | RFC-006 (deferred) | §16.2, BA-02 §9 |
@@ -1553,7 +1556,7 @@ closing point marked "mock-up" is the clickable mock-up in
 | OQ-40 | Uncertainty: whether OISST's `err` variable and GHRSST's uncertainty fields are stored and shown, and how (BA-05 §8). Closed for OISST by D36: `err` is stored from the first day and shown in the evidence panel only | An RFC, then the observation ADR | RFC-003 | BA-03 §1 |
 | OQ-43 | A relationship vocabulary for the Atlas "related objects" and the knowledge graph: which relations exist, and their names and directions | The content-model RFC | RFC-004 | BA-02 §6 |
 | OQ-48 | Whether an Observation's evidence (dataset, variable, time, area) carries the licence of its source. The review of RFC-141 records licence, credit and a `show` field on the dataset record that evidence points to; whether the extension tables do the same is open | RFC-007 (provenance) with RFC-014 (sources) | RFC-007, RFC-014 | BA-03 §10 |
-| OQ-49 | The platform's RFC-141 on non-text content types (requirements: `docs/wip/2026-12-23-platform-data-types-requirements.md`): accepted on 2026-12-23, not built. The extension tables are shaped to it meanwhile (owner, 2026-12-24). Open: when its phases are built and Bathys's rows move onto them | The platform maintainers, with the owner. The RFC lives in the platform repo | External: the platform's phases; RFC-004 for Bathys's side | §13.4, §19A, BA-06 §11 |
+| OQ-49 | The platform's RFC-141 on non-text content types (requirements: `docs/wip/2026-12-23-platform-data-types-requirements.md`): accepted on 2026-12-23, not built. The extension tables are shaped to it meanwhile (owner, 2026-12-24). Its data jobs, phase 1a, are being built (D77). Open: when the other phases are built and Bathys's rows move onto them | The platform maintainers, with the owner. The RFC lives in the platform repo | External: the platform's phases; RFC-004 for Bathys's side | §13.4, §19A, BA-06 §11 |
 | OQ-50 | Where event verification status and correction history live: extension tables, or a platform change (BA-06 §3.11). For curated entries D42 closes it: a reader sees the checked date only, and the history is in the public repository | An ADR, with OQ-49 | RFC-004 | BA-06 §11 |
 
 ### 21.2 Owner decision
@@ -1654,6 +1657,8 @@ public platform first, and Bathys uses them only after that (§16.2).
 
 ## Changelog
 
+- v0.8 · 2026-12-25 · §21: OQ-07 carries what the spike ran (step 7) and the decisions on data jobs (D77, D80); OQ-49
+  says the platform's data jobs are being built.
 - v0.7 · 2026-12-25 · Brought to D23 to D59 where a statement was wrong: two
   heatwave baselines and the default (D37, D59; §3.1, §7.2, §14.1, OQ-10);
   full-text search, no search word sent (D27, D50) and languages (D26, D52,
@@ -1669,4 +1674,4 @@ public platform first, and Bathys uses them only after that (§16.2).
 
 ---
 
-*Bathys — BA-04 Technical Architecture · v0.7 · December 2026*
+*Bathys — BA-04 Technical Architecture · v0.8 · December 2026*
