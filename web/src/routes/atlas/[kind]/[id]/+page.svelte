@@ -1,58 +1,43 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
+	import EntryPanel from '#lib/components/atlas/EntryPanel.svelte';
+	import { catalogueAddress } from '#lib/components/atlas/kinds.ts';
 	import Timeline from '#lib/Timeline.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
+
+	const back = $derived(catalogueAddress(data.entry.kind));
+
+	function close() {
+		goto(back + location.search, { replace: true, reset: false });
+	}
 </script>
 
 <svelte:head>
-	<title>{data.name} · Bathys</title>
+	<title>{data.entry.name} · Bathys</title>
 	<meta name="description" content={data.summary} />
 </svelte:head>
 
-<main>
-	<article>
-		<h1>{data.name}</h1>
-		<p>{data.summary}</p>
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+<div class="cat-scrim" onclick={close}></div>
 
-		{#if data.facts.length}
-			<h2>Facts</h2>
-			<dl>
-				{#each data.facts as fact (fact.key)}
-					<dt>{fact.label}</dt>
-					<dd>{fact.value}</dd>
-				{/each}
-			</dl>
-		{/if}
+{#snippet lines()}
+	{#if data.placeId}<Timeline placeId={data.placeId} authored={data.authored} />{/if}
+{/snippet}
 
-		{#if data.relations.length}
-			<h2>Relations</h2>
-			<ul>
-				{#each data.relations as relation, index (index)}
-					<li>
-						{relation.phrase}
-						{#if relation.href}
-							<a href={relation.href}>{relation.name}</a>
-						{:else}
-							{relation.name}
-						{/if}
-						{#if relation.note}({relation.note}){/if}
-					</li>
-				{/each}
-			</ul>
-		{/if}
-
-		{#if data.placeId}
-			<Timeline placeId={data.placeId} authored={data.authored} />
-		{/if}
-
-		{#if data.sources.length}
-			<h2>Sources</h2>
-			<ul>
-				{#each data.sources as source (source.id)}
-					<li><a href={source.url} rel="external">{source.label}</a></li>
-				{/each}
-			</ul>
-		{/if}
-	</article>
-</main>
+<!-- The mock-up's rules for a plate and for a place's tiles hang on these classes. -->
+<div
+	class={[data.entry.kind === 'place' && 'p-places', data.entry.kind === 'species' && 'p-species']}
+>
+	{#key `${data.entry.kind}/${data.entry.id}`}
+		<EntryPanel
+			entry={data.entry}
+			links={data.links}
+			pictures={data.pictures}
+			closeHref={back}
+			onclose={close}
+			timeline={data.placeId ? lines : undefined}
+		/>
+	{/key}
+</div>
