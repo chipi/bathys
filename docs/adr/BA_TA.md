@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.9 · 2026-12-25  
+> **Status** · v0.10 · 2026-12-25  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -28,9 +28,9 @@ Claims about the platform's code cite a file and line of the public
 platform repository at commit `d518d9317`, or say "not verified".
 Nothing has been run for this version. V1 is everything the mock-up
 shows: one V1 and one release, built in three parts after the spike (D20;
-§map). D1 to D57 are the answered rows of the
+§map). D1 to D59 are the answered rows of the
 [owner's decisions](../wip/2026-12-24-owner-decisions.md). Its open rows are
-O42, O50 and O95.
+O42, O50, O95, O96 and O97.
 
 ## components
 
@@ -95,6 +95,7 @@ Proposed).
 | `/atlas/{kind}/{id}/story` | The entry's feature article (D3) |
 | A press on the Globe | Opens a small card (name, one line, one picture) whose button opens the same panel the Atlas uses, over the Globe; an event has a page and no panel (D6), so its button opens the page. There is no separate side panel (D17) |
 | Science Lens | In V1 (D5): §components/science-lens |
+| Heatwave baseline | Pulse, an event's page and the Globe's heatwave layer open on 1982-2011. The reader's choice of 1982-2011 or 1991-2020 is carried in the address as a query, as `lens=on` is, and the Globe follows it (D59). Proposed: the query is `baseline`, and the links on a page keep it |
 
 Each event has a share picture, drawn by the platform, so that a shared link
 previews properly (D33). Proposed: the platform's share-card seam draws it
@@ -363,14 +364,17 @@ Rules for every route:
   does.
 - A route that returns a dated value says its `state`: `current`, `late` or
   `unavailable` (D35). The rule and its thresholds are RFC-001's, Proposed.
-  `unavailable` means that no value is held that may be shown; the value is
-  then null or the list empty. A source with no terms read is left out, not
-  reported as unavailable (D19).
-- `baseline` on routes 1, 4 and 5 is the baseline marine heatwaves are
-  detected against, `1982-2011` or `1991-2020` (D37). Every figure names its
-  own. The anomaly maps and series keep the provider's 1971-2000, which is
-  not used for detection. Proposed (RFC-002): without the parameter the
-  answer is for `1982-2011`, and any other value is a 422.
+  `unavailable` is the state of a value whose source is in V1 and did not
+  answer (D35): no value is held that may be shown, and the value is null or
+  the list empty. A source that is not in V1, none chosen or its terms unread,
+  is absent: no field, no state and no card (D19). It is never reported as
+  unavailable.
+- `baseline` on routes 1, 4, 5, 6, 7 and 8 is the baseline marine heatwaves
+  are detected against, `1982-2011` or `1991-2020` (D37). Without it the
+  answer is for `1982-2011` (D59), and routes 6, 7 and 8 name events of the
+  baseline the reader chose. Proposed (RFC-002): any other value is a 422.
+  Every figure names its own. The anomaly maps and series keep the provider's
+  1971-2000, which is not used for detection.
 
 Type notation: `?` means nullable, `[]` a list. A response that carries
 values also carries `evidence: Evidence[]`
@@ -409,9 +413,9 @@ Cache column: how often the answer can change. Headers are RFC-002's.
 | 3 | path `variable` (`sst`, `anom`; Proposed: `current`, `chl`, each when its source's terms are read, D19), `day` date | `variable` string, `day` date, `rev` string, `unit` string, `climatology` string?, `product_state` string?, `state` string, `max_zoom` int, `scale[]`: `value` number, `colour` string; `evidence_id` int |
 | 4 | `status` (`open` or `all`)?, `kind`?, `day` date?, `baseline`? | `baseline` string, `state` string, `count` int, `truncated` bool, `events[]`: `id` string, `baseline` string? (null for an event that no heatwave baseline applies to), `kind` (`marine_heatwave`, `bleaching_alert`, `tropical_cyclone`), `region_id` string?, `region_name` string?, `place_id` string?, `lon` number, `lat` number, `since` date, `until` date?, `day_count` int, `severity_level` int?, `status` (`detected`, `confirmed`, `retracted`), `evidence_id` int |
 | 5 | path `event_id`; `baseline`? | the fields of one row of 4 and `state` string, plus `counterpart_id` string? (the event under the other baseline; RFC-014), `peak_anomaly` number?, `peak_day` date?, `area_km2` number?, `as_of` date, `method_version` string, `climatology_evidence_id` int?, `merged_into` string?, `split_from` string?; `days[]`, from the lead-in before `since` to `as_of`: `day` date, `anomaly` number, `threshold` number, `err` number?, `in_event` bool, `evidence_id` int; `verification[]`: `at` date, `status` string, `source` string?; `corrections[]`: `at` date, `field` string, `old` string, `new` string, `reason` string |
-| 6 | `limit` int? | `state` string; `changes[]`: `baseline` string?, `at` datetime, `kind` (`ingest`, `event_detected`, `correction`), `dataset_id` string?, `source_period` string?, `count` int?, `event_id` string?, `region_name` string?, `day_count` int?, `status` string? |
-| 7 | path `place_id` | `as_of` date?, `surface_anomaly` number? (the cell of route 19 at the place's position, so the panel and the cursor agree), `surface_climatology` string?, `surface_err` number?, `surface_state` string, `surface_evidence_id` int?, `bottom_temperature` number?, `bottom_state` string?, `bottom_evidence_id` int?, `protected` bool?, `protected_state` string?, `protected_evidence_id` int?, `event_ids` string[]. A block with no source or unread terms has none of its fields (D19) |
-| 8 | path `place_id` | `state` string; `entries[]`: `day` date, `kind` (`event`, `mission`), `ref_id` string, `evidence_id` int? |
+| 6 | `limit` int?; `baseline`? | `baseline` string, `state` string; `changes[]`: `baseline` string?, `at` datetime, `kind` (`ingest`, `event_detected`, `correction`), `dataset_id` string?, `source_period` string?, `count` int?, `event_id` string?, `region_name` string?, `day_count` int?, `status` string? |
+| 7 | path `place_id`; `baseline`? | `baseline` string, `as_of` date?, `surface_anomaly` number? (the cell of route 19 at the place's position, so the panel and the cursor agree), `surface_climatology` string?, `surface_err` number?, `surface_state` string, `surface_evidence_id` int?, `bottom_temperature` number?, `bottom_state` string?, `bottom_evidence_id` int?, `protected` bool?, `protected_state` string?, `protected_evidence_id` int?, `event_ids` string[]. A block with no source or unread terms has none of its fields (D19) |
+| 8 | path `place_id`; `baseline`? | `baseline` string, `state` string; `entries[]`: `day` date, `kind` (`event`, `mission`), `ref_id` string, `evidence_id` int? |
 | 9 | `place_id` string[]? (capped) | `places[]`: `place_id` string, `records` int, `as_of` date, `state` string, `evidence_id` int[] |
 | 10 | `bbox` string?, `zoom` int? | `state` string; `floats[]`: `platform_id` string, `profiled_at` datetime, `lon` number, `lat` number, `max_depth_m` number?, `evidence_id` int; `truncated` bool; `cells[]` |
 | 11 | `bbox` string?, `zoom` int?, `species_id` string? | `state` string; `sightings[]`: `id` string, `species_id` string?, `scientific_name` string, `lon` number, `lat` number, `depth_m` number?, `observed_on` date?, `evidence_id` int; `truncated` bool; `cells[]` |
@@ -422,7 +426,7 @@ Cache column: how often the answer can change. Headers are RFC-002's.
 | 20 | path `variable`; `from` date?, `to` date? | `state` string, `first_day` date?, `last_day` date?, `missing[]` date, within a window of at most 366 days, by default the last (Proposed, RFC-002) |
 | 21 | none | `datasets[]`: `provider` string, `dataset_id` string, `retrieved_at` datetime, `period_end` date?, `state` string. Proposed (RFC-014); only datasets whose `show` allows them |
 | 22 | path `variable`, `day`, `rev` | `image/png`; 404 for an unknown `rev`. Proposed here |
-| 23 | none | `items[]`: `source` string, `kind` (`expedition_dive`, `new_species`, `red_list_change`, `protected_area_change`, `vessel_position`), `on` date, `label` string, `old` string?, `new` string?, `lon` number?, `lat` number?, `url` string, `atlas_kind` string?, `atlas_id` string?, `evidence_id` int; `sources[]`: `source` string, `state` string, `as_of` date?; `truncated` bool. The sixth source, Coral Reef Watch, has no item here: its alerts are events of route 4. Proposed, and provisional until each provider's record is read (RFC-014) |
+| 23 | none | `items[]`: `source` string, `kind` (`expedition_dive`, `new_species`, `red_list_change`, `protected_area_change`, `vessel_position`), `on` date, `label` string, `old` string?, `new` string?, `lon` number?, `lat` number?, `url` string, `atlas_kind` string?, `atlas_id` string?, `evidence_id` int; `sources[]`: `source` string, `state` string, `as_of` date?; `truncated` bool. The sixth source, Coral Reef Watch, has no item here: its alerts are events of route 4. Only a source that is in V1 is listed in `sources[]` or has items; the others are absent and have no card (D19). Proposed, and provisional until each provider's record is read (RFC-014) |
 
 For routes 10 and 11, proposed (RFC-002): below a zoom that
 measurement sets, `cells[]` is given in place of the records, each
@@ -453,7 +457,7 @@ and licence are read.
 | Routes | Open |
 |---|---|
 | 2, 20 | What the ranges "30 d", "1 y" and "Since 1981" draw on the map section. The whole record since 1981 is held (D31); "Since 1981" as a series is under 600 monthly values (RFC-002) |
-| 4, 5 | Which baseline a page opens on: `1982-2011` is proposed, as the mock-up has it. The other open numbers of the method are in RFC-014. Heatwaves and bleaching carry a point only; whether a layer draws extents is RFC-014's |
+| 4, 5 | The open numbers of the method are in RFC-014. Heatwaves and bleaching carry a point only; whether a layer draws extents is RFC-014's |
 | 7 | No source is chosen for bottom-water temperature; the value is absent until one is (D19) |
 | 8 | The mock-up's timeline entries are authored sentences. Rows hold no prose, so the text of a `mission` entry comes from its file; whether authored entries live in the place file instead is open |
 | 7, 9, 14 | Geometry and the point-in-polygon test (§contracts/data-dictionary), and what counts as inside a place that is only a point |
@@ -548,7 +552,7 @@ A key is in bold. `evidence_id` always refers to `ocean_evidence.id`.
 | `ocean_detection_day` | **`method_version`**, **`baseline`** (text, D37), **`day`** (date), `product_state` (text?), `file_name`, `sha256`, `evidence_id`. Proposed (RFC-014) |
 | `ocean_event_status` | **`id`**, `event_id`, `at` (timestamptz), `status`, `source` (text?), `evidence_id` (int?) |
 | `ocean_correction` | **`id`**, `subject_kind`, `subject_id` (text), `at` (timestamptz), `field`, `old`, `new`, `reason` (text) |
-| `ocean_curated_record` | **`kind`**, **`id`** (the file's slug), `subkind` (text), `lon`, `lat` (float?), `geometry` (?), `min_lon`, `min_lat`, `max_lon`, `max_lat` (float?), `depth_m` (float?), `position_precision` (text?), `date_start`, `date_end` (date?), `record_hash` (text), `import_id` (int). Proposed (RFC-004): `external_id` (text?), to match a provider's record. Proposed here: `platform_object_id` (text?), the platform's id as a second key (D41) |
+| `ocean_curated_record` | **`kind`**, **`id`** (the file's slug), `subkind` (text), `lon`, `lat` (float?), `geometry` (?), `min_lon`, `min_lat`, `max_lon`, `max_lat` (float?), `depth_m` (float?), `position_precision` (text?), `date_start`, `date_end` (date?), `record_hash` (text), `import_id` (int). Proposed (RFC-004): `external_id` (text?), to match a provider's record. The platform's id, a second key (D41; `platform_id` in the file, §contracts/curated-files), gets a column when a query reads it, and none does yet (RFC-004) |
 | `ocean_curated_relation` | **`from_kind`, `from_id`, `relation`, `to_kind`, `to_id`** (text). Proposed (RFC-004): `on` (date?); `to_kind` may be `region`, which is where the `place_id` of routes 4, 5 and 7 comes from |
 | `ocean_import` | **`id`** (int), `commit` (text), `imported_at` (timestamptz), `status`, `counts` (json) |
 | `ocean_float` | **`platform_id`** (text), **`profiled_at`** (timestamptz), `lon`, `lat`, `max_depth_m`, `evidence_id` |
@@ -649,6 +653,7 @@ within its kind only.
 | `aliases` | string[] |
 | `corrections` | optional list of `{at, field, reason}`; a reader sees only when the entry was last checked, and the history is in the public repository (D42) |
 | `relations` | list of `{relation, to_kind, to_id, on?, note?}`, stored on one side and derived on the other |
+| `platform_id` | optional string: the platform's id, a second key beside the file's slug, once the platform gives the object one. The address does not change (D41; RFC-004 §6) |
 
 | Kind | Added | Dropped, and replaced by relations or derived |
 |---|---|---|
@@ -695,11 +700,11 @@ The file shapes of guided tours belong to RFC-008, after V1.
 
 | Record (mock-up source) | Required | Optional |
 |---|---|---|
-| Picture credit (`img/assets/credits.json`, `img/places/credits.json`), keyed by picture id | `file`, `title`, `author_or_credit`, `licence`, `licence_id` (normalised), `source_page_url`; `licence_url` where the licence asks attribution; `sha256` of the fetched file for a picture by others (D24) | `licence_url` otherwise, `non_commercial` (set by hand where the basis is a decision; else derived from `licence_id`), `image_url`, `caption`, `description`, `subject`, `focal` [x, y], `score`, `model_score`, `picked`, `why`, `reason`, `rejected` [page, score, reason] (ADR-007) |
-| Video, on an entry | `title`, `credit`, `licence`, `licence_id`, `source`, `embed`, `poster` | `non_commercial` |
-| 3D model (after V1, D29; no file in the mock-up) | `id`, `file`, `title`, `author_or_credit`, `licence`, `licence_id`, `licence_basis`, `source_page_url` | `licence_url`, `non_commercial` |
-| Graphics, served (`data/graphics.json`), keyed by graphic id | `file`, `aspect`, `style`, `tool` (names no product), `date`, `modifications`, `reference` (file, url, licence) | `name`, `sci`, `look`, `labels`, `note`, `length_m` (ADR-008) |
-| Graphics, not served (`docs/recipes/house-graphics-records.json`), keyed by graphic id | `model`, `job_id`, `prompt`, `check`, `checked_by` (the last three Proposed here, after D49) | none |
+| Picture credit (`img/assets/credits.json`, `img/places/credits.json`), keyed by picture id | `file`, `title`, `author_or_credit`, `licence`, `licence_id` (normalised), `source_page_url`; `licence_url` where the licence asks attribution; `sha256` of the fetched file for a picture by others (D24) | `licence_url` otherwise, `non_commercial` and `no_derivatives` (each set by hand where the basis is a decision; else derived from `licence_id`), `image_url`, `caption`, `description`, `subject`, `focal` [x, y], `score`, `model_score`, `picked`, `why`, `reason`, `rejected` [page, score, reason] (ADR-007) |
+| Video, on an entry | `title`, `credit`, `licence`, `licence_id`, `source`, `embed`, `poster` | `non_commercial`, `no_derivatives` |
+| 3D model (after V1, D29; no file in the mock-up) | `id`, `file`, `title`, `author_or_credit`, `licence`, `licence_id`, `licence_basis`, `source_page_url` | `licence_url`, `non_commercial`, `no_derivatives` |
+| Graphics, served (`data/graphics.json`), keyed by graphic id | `file`, `aspect`, `style`, `date`, `tool` (the generic word for the tool, naming no product), `reference` (what it was checked against: file, url, licence) | `name`, `sci` (scientific name), `look`, `labels`, `note`, `length_m` (length) (ADR-008) |
+| Graphics, not served (`docs/recipes/house-graphics-records.json`, beside the recipe), keyed by graphic id | `prompt` (the brief), `check` (the check note), `checked_by` (the checker), `model`, `job_id` (the job), `modifications`, `reference` | none |
 
 `sha256` is what the fetch command checks a picture by others against (D24;
 §constraints/hermetic-build). The mock-up's records carry none, and most do
@@ -709,13 +714,16 @@ not record the file's own address (`image_url`): 13 of the 39 in
 
 `licence_id`, `non_commercial` and the model record carry D16: a picture or
 model under a non-commercial licence is shown, marked on its credit line
-and recorded so all can be removed in one pass; a video is treated like any
-other picture, and a crop for layout is display (D48). The served record of a
-drawing never carries the image model or job id (D12), nor the brief and the
-checker's note, which stay in the repository beside the recipe and are not on
-the site: the Colophon makes one statement per section (D49). The mock-up's
-served file has not been brought to this. The mock-up's records do not
-yet have `licence_id`, and 18 place pictures have no `licence_url`.
+and recorded so all can be removed in one pass. A non-commercial video, and a
+picture whose licence forbids derivatives, are shown like any other, and a
+crop for layout is display (D48); `no_derivatives` records the second beside
+`non_commercial`, so either can be found and removed (RFC-007 §3, which also
+says what is refused). The served record of a drawing holds the fields of its
+row above and no others. The brief, the check note, the checker, the model and
+the job are in the record beside the recipe and are never served (D12, D49);
+the Colophon makes one statement per section (D49). The mock-up's served file
+holds these fields. The mock-up's records do not yet have `licence_id`, and 18
+place pictures have no `licence_url`.
 
 The Credits, Colophon and Library pages read generated manifests
 (`images`, `links`, `sources`, `original-work`); their shapes are
@@ -788,10 +796,9 @@ of the owner's decisions; the others are not in that register.
 |---|---|
 | A heatwave, a float and an institute as places | O50 |
 | Which of the two sea imagery sets ships, after a side-by-side comparison (D55) | O95 |
-| Which baseline Pulse and an event's page open on (`1982-2011` proposed) | not listed |
 | The heatwave method's remaining numbers, its category scale and its region set (RFC-014) | not listed |
-| Whether past heatwaves are detected over the whole record, or only from the first load on | not listed |
-| How far back currents and chlorophyll are loaded | not listed |
+| Whether heatwaves are detected across the whole record since 1982, or only from the first load on (RFC-014) | O97 |
+| How far back currents, chlorophyll and the other layers are loaded; D31's whole record since 1981 is the sea surface temperature record (RFC-014) | O96 |
 | How an event's share picture and its preview tags reach a shared link (§contracts/event-share-picture) | not listed |
 | Whether an extension's job can write the platform's run record (RFC-001) | not listed |
 | A mission's places: relation `visited` (RFC-004) or a `places[]` field (findings on RFC-002 and RFC-017) | not listed |
@@ -1000,19 +1007,19 @@ used.
 | RFC | Title | Status | Closes into | Closing slice | Questions |
 |---|---|---|---|---|---|
 | RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.3 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
-| RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.3 | ADR (pending) | Part 2, the data side | OQ-39 |
+| RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.4 | ADR (pending) | Part 2, the data side | OQ-39 |
 | RFC-003 | Observation uncertainty: stored and shown | Draft v0.3 | ADR (pending) | Part 2, the data side | OQ-40 |
 | RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.3 | ADRs (pending) | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
 | RFC-006 | MCP: explain, not export (deferred) | Draft v0.2 | ADRs (pending) | After V1 | OQ-16, OQ-17 |
-| RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.7 | ADRs (pending) | Part 1, the static site | none |
+| RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.8 | ADRs (pending) | Part 1, the static site | none |
 | RFC-008 | Guided tours and narration | Draft v0.4 | ADRs (pending) | After V1 | none |
 | RFC-009 | Usage analytics | Draft v0.4 | ADR (pending) | Part 1, the static site | none |
 | RFC-010 | Places of interest on the Globe | Draft v0.6 | ADRs (pending) | Part 3, the Globe | none |
 | RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.3 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
 | RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.4 | ADR (pending) | Part 1, the static site | none |
 | RFC-013 | Translation at build time | Draft v0.4 | ADR (pending) | After V1 | none |
-| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.3 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
-| RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.4 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
+| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.4 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
+| RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.5 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-016 | Development and operations | Draft v0.4 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Draft v0.4 | ADR (pending) | The spike itself | none |
 | RFC-018 | The Lab's engines: the two instruments inside Science, and how they are tested | Draft v0.3 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
@@ -1067,6 +1074,12 @@ RFC row here.
 
 ## Changelog
 
+- v0.10 · 2026-12-25 · 1982-2011 is the default baseline and the reader's
+  choice travels in the address; routes 6, 7 and 8 take `baseline` too (D59).
+  `unavailable` told apart from a source that is absent (D19, D35). Curated
+  files gain `platform_id` (D41) and `no_derivatives` (D48); the served and
+  unserved drawing records stated as they are (D12, D49). Open points: the
+  default baseline closed; O96 and O97, what D31 does not settle.
 - v0.9 · 2026-12-25 · D29 to D57 where they touch the data side. New: route
   23 and `ocean_month_item` for the six-source strip (D34); a `state` on
   dated values (D35); `err` beside values (D36); the heatwave baseline as a

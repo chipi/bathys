@@ -1,6 +1,6 @@
 # UXS-006 — Stories: the index and the written story
 
-> **Status** · Draft v0.2 · 2026-12-25  
+> **Status** · Draft v0.3 · 2026-12-25  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/stories-index.html`, `stories.html`,
 > `mockup.js`, `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/stories · IA §url-structure · IA §shell-regions · IA §shared-tokens  
@@ -29,14 +29,16 @@ Boundary note · Behaviour rules belong in an RFC, not here. How the page moves 
 chapter follows the reader belong to RFC-015.
 
 Not drawn, so not specified: a collection's own page and its list of stories; the end of a story and its list of
-sources; the Cousteau collection's own look. Open: how many stories V1 ships (O40), and whether a story looks like a
-feature article or stays a different thing (O42).
+sources; the Cousteau collection's own look; the index while fewer than eighteen stories are written.
+
+V1's goal is eighteen stories; six are written first (D38). The first set has two forms, the written story of this
+contract and the feature article of UXS-001 (D39). Open: the form of the rest, decided at the reassessment (O42).
 
 Science Lens · UXS-003 draws the marks; a story adds nothing to them.
 
 ## Theme
 
-Dark only. The index sits on the ground of the Atlas pages; a story sits on the Register 2 ground, `#040e1b`.
+Dark only. Only strong turquoise is ruled out; pale mint text and dark teal-leaning grounds stay (D46). The index sits on the ground of the Atlas pages; a story sits on the Register 2 ground, `#040e1b`.
 
 ## Tokens
 
@@ -76,7 +78,7 @@ index (up to 1240px)            story, 960px and up
 |---|---|
 | Index head | Title `clamp(2.3rem, 5vw, 3.6rem)`; one line in `--muted`, at most 60 characters wide. |
 | Featured story | One link between two hairlines: the depth bar in a 70px column, then the label (collection, chapters, sources), the title at `clamp(1.8rem, 4vw, 2.8rem)`, the standfirst in `--muted` 1.1rem at most 58 characters wide, and a date stamp. |
-| Collections | Heading 1.4rem, then one link row per collection over a hairline: depth bar, name at 1.35rem, one line with the story count in `--muted`, a credit stamp. Four collections: Cousteau, Living under the sea, The deep, Data stories. |
+| Collections | Heading 1.4rem, then one link row per collection over a hairline: depth bar, name at 1.35rem, one line with the story count in `--muted`, a credit stamp. Four collections: Cousteau, Living under the sea, The deep, Data stories. The four counts add to eighteen (6, 4, 5 and 3 in the mock-up, D38). |
 | Story opening | Photo at 3:2 with `--radius-img`, its lower third fading into the ground, never wider than 300px, the credit under it in `--muted` 13px. From 960px it stands left of the title, bottom-aligned; below, above it. Title `clamp(2.4rem, 5.6vw, 4.4rem)`; a label line; standfirst 1.2rem `--muted`; a publication stamp. |
 | Chapter row | Between two hairlines, wrapping: numbered names at 0.92rem `--muted`, each at least 36px high, the number in mono 12px; the current one in `--ink`. |
 | Text column | 700px, centred, 1.15rem with a 1.7 line height; chapter headings 1.7rem with 48px above. Names of species and places are italic linked names with a kind dot; a sourced claim ends in a round 24px evidence marker. |
@@ -113,15 +115,19 @@ Static appearance per state. No timing and no transitions.
 - [ ] Every collection row shows its name, its line, its count and its credit.
 - [ ] A story's photo carries its author; a chart carries region, baseline and product.
 - [ ] Each chapter named in the chapter row exists in the text.
+- [ ] At release the collections' counts add to eighteen, and each count is the number of stories behind it (D38).
 - [ ] The current chapter is distinguishable from the others.
 - [ ] No "sample" mark and no "Spot an error?" link is on these pages (D9).
 - [ ] Neither page has a player or a control that starts a tour (D18).
-- [ ] No turquoise is used.
+- [ ] No strong turquoise is used; pale mint text and dark teal-leaning grounds stay (D46).
 - [ ] No console errors, and no horizontal scroll at 390px.
 - [ ] Each of the eight states above that is drawn matches the mock-up.
 
 ## Changelog
 
+- v0.3 · 2026-12-25 · Eighteen stories, six first, in two forms for the first set (D38, D39); O40 closed and O42 open
+  for the rest only; the colour rule reworded (D46). The pages and stylesheets were read as code and not opened in a
+  browser.
 - v0.2 · 2026-12-25 · Retitled: the index and the written story. The tour player and the story page's player are gone
   from the mock-up and from this contract; tours are after V1 (D18). No report link (D9); open points named (O40, O42).
   The pages, scripts and stylesheets were read as code and not opened in a browser.

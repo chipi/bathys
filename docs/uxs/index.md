@@ -28,7 +28,7 @@ realigned when the mock-up arrives.
 | [UXS-005](UXS-005-pulse.md) | pulse: Pulse and an event's page | Verified against prototype |
 | [UXS-006](UXS-006-stories.md) | stories: the index and the written story | Verified against prototype |
 | [UXS-007](UXS-007-science.md) | science: chapters and the glossary | Verified against prototype |
-| [UXS-008](UXS-008-lab.md) | lab | Verified against prototype |
+| [UXS-008](UXS-008-lab.md) | science: the two instruments (the Lab after V1) | Verified against prototype |
 | [UXS-009](UXS-009-sources-credits-colophon-library.md) | data: Sources, Credits, Colophon, Library | Verified against prototype |
 | [UXS-010](UXS-010-home-and-atlas-index.md) | home and the Atlas index | Verified against prototype |
 
