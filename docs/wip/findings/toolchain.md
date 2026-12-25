@@ -1,5 +1,8 @@
 # The toolchain of the build
 
+2026-12-25, later: what this note says of the content workflow, the Python checks and the secret scan is
+superseded by [the toolchain, completed](toolchain-2.md).
+
 Step 1 of [the plan after the pilot](../2026-12-25-after-the-pilot.md), as
 [RFC-016](../../rfc/RFC-016-development-and-operations.md) sections 2 and 3 specify it. Run on 2026-12-25 on a
 development laptop with Node 25.3.0. **No workflow had run on GitHub when this was written;** later on 2026-12-25 the Docs, Web, Ocean

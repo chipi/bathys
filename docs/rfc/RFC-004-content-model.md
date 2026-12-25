@@ -1,6 +1,6 @@
 # RFC-004 — The content model: kinds, relations, file schemas, the import, and how a kind is added
 
-> **Status** · Draft v0.7  
+> **Status** · Draft v0.8  
 > **TA anchor** · TA §components/ocean-extension · TA §components/web-app · TA §contracts/curated-files · TA §contracts/curated-import · TA §contracts/data-dictionary · TA §contracts/atlas-id · TA §constraints/every-fact-has-a-source  
 > **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-004](../adr/ADR-004-curated-content-as-files.md), [ADR-014](../adr/ADR-014-extension-owned-tables-nothing-scheduled.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-011](../adr/ADR-011-v1-scope.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-010](RFC-010-map-places-of-interest.md), RFC-014 (sources), RFC-017 (the spike), [the catalogue runbook](../recipes/catalogue-entry.md)  
 > **Closes into** · ADR (pending): kinds, relations and file schemas; ADR (pending): the import of keys  
@@ -92,8 +92,10 @@ across kinds: the mock-up uses `whoi` for an organization and a place, and
 `(kind, id)`.
 
 **Every operator is an organization entry** (D40: "Every operator gets an
-entry"). That covers all seven operators that have a key and no entry in the
-mock-up, a person and two partnerships among them. The kind `organization`
+entry"), a person and the partnerships included. Of the seven keys that had
+none, five have one; `uaf` has none yet (O98), and the catch-all `intl` is
+gone: its two missions name no operator and say why (D82, D85; TA
+§contracts/curated-files). The kind `organization`
 therefore means who operates something, not only a legal body. Its page keeps
 the name Organizations. A person who operates has an organization entry and no
 `person` entry, which stays reserved (D6). So an operator chip never leads
@@ -146,19 +148,18 @@ holds the names of the fields it reads.
 The proposal is one JSON Schema per kind, over a shared schema for what every
 entry has, followed by a cross-file check that a schema cannot express.
 
-The shared part of an entry (the shapes are TA §contracts/curated-files):
+The shared part of an entry, its sources, facts, `checked` and relations, is
+TA §contracts/curated-files, "The entry as a file". `checked` replaces the
+mock-up's `v` flag, which a script can set without any check:
+`species-data.js` sets `v: true` on every species it builds, and
+`atlas-places-data.js` derives it from the absence of a `sample` mark. A reader
+sees the date (D42).
 
-- **Sources.** A list in the file, which replaces the mock-up's links.
-- **Facts.** A stable key, a label that is free to change, a value and the ids
-  of the sources that support it. Only the key is referenced. A card names the
-  keys it shows.
-- **Verification.** The field `checked`: the day the entry was last checked
-  and by whom. A reader sees the date (D42). It replaces
-  the mock-up's `v` flag, which a script can set without any check:
-  `species-data.js` sets `v: true` on every species it builds, and
-  `atlas-places-data.js` derives it from the absence of a `sample` mark. It is
-  optional today, and no file has it, since `v` carries neither date nor name.
-- **Relations.** One list, described in §4.
+Sourced means per fact in the catalogue and per piece in writing (D83): each
+fact of an entry names its source, and a written piece carries one source list
+with its review record as the proof. The files of the 43 mission and asset
+entries are their only home, and the converter from the mock-up is retired for
+them (D84).
 
 The schemas as built reject a field they do not list, and the shared schema
 requires fields that a place does not have. The split it needs, and the place,
@@ -207,7 +208,7 @@ The mock-up's faults, and what rules each out:
 
 | Fault in the mock-up | What rules it out |
 |---|---|
-| Two lists of organizations: `ORGS` in `assets-data.js` holds keys and colours, `ORG_ITEMS` in `orgs-data.js` the entries, and a key can lack an entry (O98 has the two that do) | One organization file holds its colour, short name and facts, and every operator gets one (D40). An operator is a relation to that file; a relation to a missing file fails |
+| Two lists of organizations: `ORGS` in `assets-data.js` holds keys and colours, `ORG_ITEMS` in `orgs-data.js` the entries, and a key can lack an entry (`uaf`, O98) | One organization file holds its colour, short name and facts, and every operator gets one (D40). An operator is a relation to that file; a relation to a missing file fails |
 | Two record sets for places: `places-data.js` and the list `atlas-places-data.js` builds from it, plus five places named there with no record | One file per place. The catalogue is read from the files. A place with no file does not exist |
 | A species card reads a place's figure by its label and drops the row without an error when the label is renamed | Facts have keys. A species owns its figures or references `(place, key)`, and a missing key fails |
 | An operator given as a key into a second list | As the first row |
@@ -268,30 +269,11 @@ Three things the run leaves open:
 
 The mechanism is a command of the extension, `curated-import`, registered
 through `cli_commands` (`extensions.py:220`; the platform's command line
-dispatches it, `cli.py:3295-3299`). It takes the content folder of a checkout
-and writes `ocean_curated_record`, `ocean_curated_relation` and
-`ocean_import`. It is built and run (step 5); its behaviour in detail, the
-canonical form included, is TA §contracts/curated-import.
+dispatches it, `cli.py:3295-3299`). It is built and run (step 5). Its rules,
+what it writes and how it verifies are TA §contracts/curated-import.
 
 Platform references are read at commit `d518d9317`, with paths relative to
 the platform's package.
-
-How it meets the six rules:
-
-1. **One direction.** It only reads files.
-2. **Keys, not prose.** It reads a fixed list of fields, since no descriptor
-   exists.
-3. **Full reconcile.** In one transaction it inserts, updates and deletes what
-   differs from the files, so a deleted file has no row afterwards and a second
-   run changes nothing. Relations that other files state to the deleted record
-   stay.
-4. **Verifies.** Before committing, it compares every column of every record
-   and every relation with the files, not a count and a hash alone, and rolls
-   back on a difference.
-5. **One commit.** It records the `HEAD` of the content's checkout in
-   `ocean_import`, which route 17 reports. Uncommitted changes do not show in
-   it.
-6. **One id authority.** See §6.
 
 It reads no kind by name: a folder is a kind, and a new relation reaches it
 through the vocabulary.
@@ -457,9 +439,9 @@ article with a source missing fails as an entry does (D11).
 4. Whether geometry needs a spatial database extension (RFC-010).
 5. Which sub-kind a partnership and a person carry as organizations (§1; no
    register number).
-6. Whether a source list per file is enough for a written piece under D11, when
-   the statement-by-statement tie is in its source pack and review
-   (TA §contracts/open-points).
+6. What sources a science section's 101 and a glossary definition need, which
+   D83 does not name (TA §contracts/open-points). A source list per file is
+   enough for a written piece (D83).
 7. Whether days are written into mission and asset files by hand or derived
    (O100).
 8. The relation from a place to a region, and a date in a relation's key (§4).
@@ -488,7 +470,7 @@ At the spike (RFC-017), with missions and assets carried end to end:
 - one relation added to the vocabulary with no change to code.
 
 What the run gave (RFC-017, results): the 43 files with no schema error, two
-unresolved references, both to `intl` (O98), so that line fails; 164 of 164
+unresolved references, both to `intl` (since removed, D82), so that line failed; 164 of 164
 facts with no source of their own; the three planted faults each exiting
 non-zero, the renamed key with the limit of §3; the import twice with no
 change, a deleted file gone and an altered row detected; the two commits equal;
@@ -516,6 +498,11 @@ source for every fact.
 
 ## Changelog
 
+- v0.8 · 2026-12-25 · Consolidation (D82 to D85): a mission names an operator or
+  says why it has none; sourced is per fact in the catalogue and per piece in
+  writing, which closes the question on source lists; the files are the only
+  home of the 43 entries. The copies of the entry's fields and of the import's
+  behaviour are replaced by citations of TA.
 - v0.7 · 2026-12-25 · The shapes of the science section and the science article
   are TA §contracts/curated-files (TA v0.14, D60 to D63), as are the place,
   organization and species shapes and the split of the shared entry; this RFC

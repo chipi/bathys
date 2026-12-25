@@ -1,6 +1,6 @@
 # RFC-018 — The Lab's engines: the instruments inside Science, and how they are tested
 
-> **Status** · Draft v0.4  
+> **Status** · Draft v0.5  
 > **TA anchor** · TA §components/lab-engines · TA §components/decompression-engine · TA §constraints/decompression-tests · TA §constraints/every-fact-has-a-source  
 > **Related** · [ADR-011](../adr/ADR-011-v1-scope.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [PRD-006](../prd/PRD-006-lab.md), RFC-015 (the web application), UXS-008 (Lab)  
 > **Closes into** · ADR (pending)  
@@ -11,7 +11,7 @@
 
 V1 has no Lab item in the bar. Its two instruments, a slider for light at
 depth and a slider for pressure at depth, are shown inside Science, in the
-chapters on light and pressure (D44, which amends D4). The Lab returns with
+science sections on light and pressure (D44, which amends D4; D60). The Lab returns with
 the decompression simulator. The simulator and dive planning come after V1,
 and the Lab is never a dive-planning tool. Whether V1 says anywhere that the
 simulator is planned, as the mock-up's Lab card does, is not stated.
@@ -218,6 +218,8 @@ reference engine is validated.
 
 ## Changelog
 
+- v0.5 · 2026-12-25 · Consolidation (D60): "science sections" replaces
+  "chapters".
 - v0.4 · 2026-12-25 · The light depths are settled: about 1 percent left in the
   clearest ocean water, from Smith and Baker (1981). The pressure instrument is
   a fit held to five UNESCO values. The echo timer is added. Sources, formulas,

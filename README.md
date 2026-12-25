@@ -77,7 +77,8 @@ make ci             # ci-fast, stack-test and ocean-check; make -k ci runs past 
 They need Node 22.13 or later, Python 3.12, Docker, gitleaks, and `ocean/.venv` as `ocean/README.md` makes it.
 CI runs gitleaks 8.30.1 on every pull request and push to `main`.
 `content-check` needs a Python with `jsonschema`, which that environment has. It runs without the source
-check, because the mock-up names where an entry's facts come from once per entry and not per fact.
+check, because the facts in the data files do not yet name their own sources; those files are their only home,
+and the sources are added there.
 
 ## Prototypes
 

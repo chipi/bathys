@@ -1,6 +1,6 @@
 # PRD-003 — Stories
 
-> **Status** · Draft v0.3 · 2026-12-25  
+> **Status** · Draft v0.4 · 2026-12-25  
 > **Sources** · BA-02 §5, ADR-002, ADR-011, the owner's decisions D5, D18, D38 and D39, the mock-up
 > (`web/mockup/stories-index.html`, `stories.html`)  
 > **Audiences** · curious-non-specialist, diver, student-researcher (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher)  
@@ -39,7 +39,7 @@ so, and the owner has reviewed them.
 
 A dive or an expedition also carries a story inside its Atlas entry, told in dated beats (see
 [PRD-004](PRD-004-atlas.md)). With the Science Lens on, a word that Science explains is marked, and a note says what
-it means and leads to the chapter.
+it means and leads to the science article.
 
 ## Why now
 
@@ -92,6 +92,8 @@ story in V1 has only its telling to do so. The first six of each are written to 
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · Consolidation (D60): the Lens leads to a science article,
+  not a "chapter".
 - v0.3 · 2026-12-25 · All eighteen stories are V1's goal; six stories and six feature articles first, in two forms,
   reviewed side by side (D38, D39).
 - v0.2 · 2026-12-25 · No guided tours or story player in V1: the document argues for the written stories and is named

@@ -1,6 +1,6 @@
 # RFC-012 — Search: a static index in V1, and what platform search needs after it
 
-> **Status** · Draft v0.6  
+> **Status** · Draft v0.7  
 > **TA anchor** · TA §components/search-index · TA §components/web-app · TA §components/translation-step · TA §constraints/own-origin-only · TA §constraints/no-browser-storage  
 > **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), RFC-004 (the content model), RFC-013 (translation), RFC-015 (the web application), BA-04 §7.1  
 > **Closes into** · ADR (pending): the static search index  
@@ -33,14 +33,14 @@ and a shape that holds fourteen languages later.
   under a name that is not its title.
 - A visitor types a word that stands only inside an article and finds the
   article, with the passage that holds it.
-- A reader of a Science chapter looks up `anomaly` and lands on the glossary
+- A reader of a science article looks up `anomaly` and lands on the glossary
   term.
 - A visitor on a phone on a slow connection opens search and types at once.
 
 ## Goals
 
 1. Every word of every article and entry is searchable (D27). This RFC
-   proposes more: the full text of stories, Science chapters, glossary terms,
+   proposes more: the full text of stories, science articles, glossary terms,
    data sources and pages as well.
 2. The index is generated from the same files as the pages, so it cannot
    drift.
@@ -78,7 +78,8 @@ those words.
 | Atlas entry, every kind | its curio | lede, the other prose, fact labels and values | `/atlas/{kind}/{id}` |
 | Feature article | its standfirst | every block | `/atlas/{kind}/{id}/story` |
 | Story | its standfirst | every chapter | `/stories/{id}` |
-| Science chapter | its first sentence | the whole chapter | `/science#{id}` |
+| Science section | its line | its 101 | `/science/{section}` (proposed, RFC-015) |
+| Science article | its line | every part | `/science/{section}/{article}` (proposed, RFC-015) |
 | Glossary term | the first sentence of its definition | the definition | `/science#{id}` |
 | Data source | its provider and subject | what `/data` says of it | `/data` |
 | Page | none | its authored prose | its own |
@@ -96,7 +97,8 @@ A full-text index is as large as the site has words, times the languages. Its
 size for V1 is **not measured** and is not estimated here: the mock-up holds
 no full V1 text. Two measurements of the mock-up's data by a script, not of a
 build, show the order of what there is so far: 138 records of names and lines
-make 21 KB of JSON, 7 KB compressed; the seven feature articles alone are
+make 21 KB of JSON, 7 KB compressed; the seven feature articles then written
+(there are eight now; not measured again) alone were
 76 KB of JSON, 29 KB compressed.
 
 So no page and no search loads the whole index. The build writes three parts,
@@ -316,6 +318,9 @@ index an extension's records and one place or event is found by a run.
 
 ## Changelog
 
+- v0.7 · 2026-12-25 · Consolidation (D60): science sections and science articles
+  replace "Science chapter", with the addresses RFC-015 proposes; the measured
+  count of feature articles is dated.
 - v0.6 · 2026-12-25 · References repointed: ADR-013 supersedes ADR-003 (D79).
 - v0.5 · 2026-12-25 · The word files are split by a hash and all fetched once search is opened, so no request depends on what is typed (D50); a split by first letters is set aside for showing them to the server's log. The closing measurement now includes the size of the whole word set on a phone.
 - v0.4 · 2026-12-25 · No search word leaves the browser, with what the word

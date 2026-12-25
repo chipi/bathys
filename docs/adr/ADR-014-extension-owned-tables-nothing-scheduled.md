@@ -9,24 +9,19 @@
 
 ## Context
 
-The platform's RFC-141 (non-text content types) is accepted (2026-12-23) and
-not built at the pinned commit. Bathys
-[reviewed its design](../research/2026-12-23-rfc-141-review.md). ADR-005
-decided that Bathys keeps its data in tables of its own, and noted that a
-process of ours triggers the jobs until the platform schedules them (D54). The
-platform's design for extension data jobs is not on the branch Bathys is
-pinned to (D72), and the owner has decided that until it lands Bathys
-schedules nothing (D80). The decision on tables stands and is restated here.
+The platform's RFC-141 (non-text content types) is accepted (2026-12-23) and not built at the pinned commit. Bathys
+[reviewed its design](../research/2026-12-23-rfc-141-review.md). ADR-005 decided that Bathys keeps its data in
+tables of its own, and noted that a process of ours triggers the jobs until the platform schedules them (D54). The
+platform's design for extension data jobs is not on the branch Bathys is pinned to (D72), and the owner has decided
+that until it lands Bathys schedules nothing (D80). The decision on tables stands and is restated here.
 
 ## Decision
 
-Bathys keeps its data in tables that the `ocean` extension owns, shaped to the
-columns of the platform's RFC-141, and does not wait for that RFC to be built.
-Both mechanisms are used: extension tables now, and platform content types
-where each fits once they exist. The jobs that fill the tables are the
-platform's job definitions and write its run records (D54). **Until the
-platform's data jobs land, nothing is scheduled**: after an initial load the
-jobs are run by hand with the one-shot commands when needed (D80).
+Bathys keeps its data in tables that the `ocean` extension owns, shaped to the columns of the platform's RFC-141,
+and does not wait for that RFC to be built. Both mechanisms are used: extension tables now, and platform content
+types where each fits once they exist. The jobs that fill the tables are the platform's job definitions and write its
+run records (D54). **Until the platform's data jobs land, nothing is scheduled**: after an initial load the jobs are
+run by hand with the one-shot commands when needed (D80).
 
 ## Rationale
 
@@ -88,15 +83,14 @@ Negative:
 ## Implementation notes
 
 `ocean/` declares its tables through the platform's extension database seam.
-Work on scheduling is on hold (D72): the trigger (`worker.py`) and the
-wrapper's scheduling (`runs.py`) get no further work. The load of the record
-since 1981 (D31), run by hand, is not held and still needs what
-[RFC-001](../rfc/RFC-001-scheduled-jobs-and-run-record.md) §5 lists: a run
-over a range, in bounded batches, under the job's lock, which the wrapper
-takes. None of the range or the batches is built.
+Work on scheduling is on hold (D72): the trigger (`worker.py`) and the wrapper's scheduling (`runs.py`) get no
+further work. The load of the record since 1981 (D31), run by hand, is not held and still needs what
+[RFC-001](../rfc/RFC-001-scheduled-jobs-and-run-record.md) §5 lists: a run over a range, in bounded batches, under
+the job's lock, which the wrapper takes. None of the range or the batches is built.
 
 ## Changelog
 
+- 2026-12-25 · Consolidation: tightened before sign-off (D21); no decision, consequence or alternative changes.
 - 2026-12-25 · Corrected the day it was written, after an independent read,
   before sign-off (D21): the title and the Decision no longer say that the
   platform's worker runs the jobs, which is RFC-001's to close; the file was

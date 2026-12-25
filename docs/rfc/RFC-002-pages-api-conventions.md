@@ -1,6 +1,6 @@
 # RFC-002 — The pages' API: conventions, errors, paging, caching, versioning
 
-> **Status** · Draft v0.6  
+> **Status** · Draft v0.7  
 > **TA anchor** · TA §contracts/read-api · TA §contracts/route-table · TA §contracts/public-posture · TA §contracts/evidence-record · TA §constraints/rights-never-inferred · TA §constraints/own-origin-only  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-017](RFC-017-the-spike.md), RFC-011 (tiles), RFC-014 (sources), RFC-015 (the web application), ADR-013, PA §promises/open-data-with-terms  
 > **Closes into** · ADR (pending)  
@@ -88,44 +88,30 @@ error codes of Bathys's own are needed.
 
 ### 3. Area and time parameters
 
-- `bbox` is `west,south,east,north` in decimal degrees. West greater than
-  east crosses the antimeridian. West and south are inclusive, east and
-  north exclusive, the rule route 3 has in prototype 02 and RFC-141 §9
-  states.
-- `zoom` is the Globe's integer zoom level.
-- A day is `YYYY-MM-DD` in UTC. A datetime is RFC 3339 with `Z`.
-- `from` and `to` are days, both inclusive. A call without them gets the
-  route's default window, never the whole record (D13; section 4).
-- A limit has a default and a maximum fixed in code; a larger value is a
-  422.
+The formats of `bbox`, `zoom`, days, datetimes, `from` and `to`, and the rule
+for limits, are TA §contracts/route-table, "Rules for every route". The
+inclusive west and south and exclusive east and north of a box are the rule
+route 3 has in prototype 02 and RFC-141 §9 states. A call without `from` and
+`to` gets the route's default window (D13; section 4).
 
 ### The data state and the heatwave baseline
 
-A route that returns a dated value says its `state`, `current`, `late` or
-`unavailable` (D35; TA §contracts/route-table). The route computes it when it
-answers, by the rule of [RFC-001](RFC-001-scheduled-jobs-and-run-record.md)
-§6; the page draws the mark and computes nothing. `unavailable` is an answer
-of 200 with a null value or an empty list, so it is not an error. When the
-request itself fails, the page shows unavailable on its own. A source with no
-terms read is left out of the answer (D19).
+What `state` and `baseline` mean, and which routes carry them, is TA
+§contracts/route-table (D35, D37, D59). This RFC adds how:
 
-`baseline` is the query parameter of routes 1, 4, 5, 6, 7 and 8, one of
-`1982-2011` and `1991-2020` (D37):
-
-- without it the answer is for `1982-2011` (D59);
-- proposed: any other value is a 422;
-- every answer of those routes names the `baseline` it used;
-- the reader's choice is carried in the address of the page, and the Globe
-  follows it (D59);
-- the web app always sends it, so one answer has one address in a shared
-  cache, and a change of default cannot serve a reader the other baseline
-  from a cache;
-- the query string is part of the cache key at the delivery network;
-- the parameter chooses nothing for the anomaly maps and series, which keep
-  the provider's 1971-2000, or for Coral Reef Watch's alerts, which keep its
-  own;
-- routes 6, 7 and 8 name events of the baseline the reader chose (D59), so
-  that one heatwave is not listed twice.
+- the route computes `state` when it answers, by the rule of
+  [RFC-001](RFC-001-scheduled-jobs-and-run-record.md) §6; the page draws the
+  mark and computes nothing;
+- `unavailable` is an answer of 200, so it is not an error; when the request
+  itself fails, the page shows unavailable on its own;
+- proposed: a `baseline` other than the two is a 422, and every answer names
+  the one it used;
+- the web app always sends `baseline`, so one answer has one address in a
+  shared cache, and a change of default cannot serve a reader the other
+  baseline from a cache; the query string is part of the cache key at the
+  delivery network;
+- the parameter chooses nothing for Coral Reef Watch's alerts, which keep
+  their own baseline.
 
 ### 4. Bounds and paging
 
@@ -166,23 +152,18 @@ of this RFC.
 A layer that shows the whole Earth draws density, not a million points.
 The cap and the cells are what make that so.
 
-Two built routes cap without saying so: route 8 and route 14 return at most
-a count fixed in code and have no `truncated` field (TA
-§contracts/route-table, "The served routes").
+Two built routes cap with no mark (TA §contracts/route-table, "The served
+routes").
 
 ### 5. Daily maps: picture tiles and a value
 
 The map does not travel as data. At the fine grid it is about 90 MB a day
 (D14), so the route answers pictures:
 
-- route 3 is the day's frame: the revision, the unit, the product state,
-  the colour scale and the evidence, because a picture carries none;
-- route 18 serves the picture tiles of that revision, which the daily job
-  renders (as built, a command run by hand, D80);
-- route 19 answers the value under the cursor, one cell at a time;
-- route 20 says which days exist;
-- route 22 serves the globe picture of Pulse for a revision (proposed in
-  TA §components/rendered-assets).
+Routes 3, 18, 19, 20 and 22 are the frame, the tiles, the value under the
+cursor, the days held and Pulse's picture (TA §contracts/route-table). The
+frame carries the evidence, because a picture carries none. The tiles are the
+daily job's to render; as run, a command does it by hand (D80).
 
 One OISST variable and one day are 42 tiles
 ([RFC-011](RFC-011-tiles.md) §3). Surface currents and chlorophyll travel the
@@ -227,14 +208,8 @@ never waits on a refresh; no served route sends it. A retraction or correction
 is visible within the shared lifetime; a purge on write is a delivery
 network matter and is not assumed.
 
-**As built** (TA §contracts/route-table): the served JSON answers carry `ETag`
-and `Cache-Control` in the classes above and answer 304 to `If-None-Match`.
-Route 17 says `no-store`. A route's own errors say `no-store`; a validation
-422 written by the platform does not (section 2). One served path departs from
-all of this: the prototype's temperature read, `/oisst/{day}`, which is not a
-route of the contract. It checks no dataset's `show` and sends neither
-`Cache-Control` nor `ETag`. It is removed before anything is public (TA
-§contracts/open-points).
+What the served routes send today is TA §contracts/route-table, "What the
+served routes share".
 
 An `ETag` computed from the body saves bytes and not database reads. The
 shared cache is what saves the reads.
@@ -286,24 +261,9 @@ The application serves its schema at FastAPI's default address
 
 ### 10. The public posture, and what the edge forwards
 
-The server runs in the platform's public posture with one setting that states
-its corpus is served from rows; without it every route of the extension
-answers 503, from a platform guard that an extension cannot opt out of. TA
-§contracts/public-posture holds the settings and what they cost, and step 8
-and step 12 ran them.
-
-The edge forwards `GET` under `/api/app/ocean/`, and nothing else of the
-platform's API (owner, 2026-12-24). Every other path under `/api/` and `/og/`
-answers 404 there: the schema, account, health, version and metrics addresses
-answer on the server itself. The local web server also lets `HEAD` through,
-which the platform answers 405. Besides forwarding, the web server does what
-the platform does not (step 8):
-
-- it strips the cross-origin headers, since the platform grants `localhost`
-  and other local origins;
-- it compresses;
-- it answers the one event shell for every address under `/atlas/event/`
-  ([RFC-015](RFC-015-web-application.md) §3).
+The settings of the server, the one path prefix the edge forwards (owner,
+2026-12-24) and what the web server does that the platform does not are TA
+§contracts/public-posture; steps 8 and 12 ran them.
 
 An event's share picture is route 24, under the `ocean` prefix that the edge
 already forwards (D79; TA §contracts/event-share-picture). It shows no more
@@ -476,7 +436,7 @@ days with their sizes and latencies, a timed 30-day scrub with its request
 count, and a schema generated and compared once.
 
 From Part 2: the contract test green for every route, from a committed
-description; the prototype's path removed; size and latency per route on the
+description; size and latency per route on the
 gating phone over a slow link; and the measurements under "What must be
 measured".
 
@@ -496,6 +456,9 @@ measured".
 
 ## Changelog
 
+- v0.7 · 2026-12-25 · Consolidation (D13, D35, D37, D59): the rules, route roles,
+  served headers and public posture that TA holds are cited, not copied; the
+  prototype's temperature path is gone (commit `52b7d36`).
 - v0.6 · 2026-12-25 · References repointed: ADR-013 supersedes ADR-003 (D79).
 - v0.5 · 2026-12-25 · From spike steps 6, 8, 9, 11, 12 and 13: the public posture needs the served-from-rows setting; the
   web server forwards only the `ocean` routes, strips cross-origin headers and compresses; `GET`, with `HEAD` passing

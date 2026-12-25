@@ -1,6 +1,6 @@
 # RFC-011 — Tiles: format, pipeline, versioned paths, cache rules
 
-> **Status** · Draft v0.4  
+> **Status** · Draft v0.5  
 > **TA anchor** · TA §components/tile-set · TA §components/rendered-assets · TA §contracts/texture-route · TA §contracts/daily-map-files · TA §contracts/route-table · TA §constraints/own-origin-only · TA §constraints/performance-gate  
 > **Related** · [ADR-001](../adr/ADR-001-globe-engine-cesiumjs.md), [ADR-010](../adr/ADR-010-static-tiles-on-own-origin.md), [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-014](RFC-014-sources.md), [RFC-015](RFC-015-web-application.md)  
 > **Closes into** · ADR (pending)  
@@ -137,16 +137,13 @@ and to drop a removed day; nothing is rendered on request.
 **Revision in the address.** A day's content changes once, from
 preliminary to final, and after any correction. The tile address carries
 a revision, and a tile under a revision never changes. TA
-§contracts/daily-map-files lists what the revision is made of: more than the
-source file's checksum and the colour scale's version, the libraries that
-draw it among them. The frame hands the page the tile address with the
-revision filled in (TA route 3).
+§contracts/daily-map-files lists what the revision is made of. The frame hands
+the page the tile address with the revision filled in (TA route 3).
 
 A page, or a shared cache, that holds the older frame still asks for the
 older revision. Its tiles and globe picture are kept at least as long as
 that frame can be served from a cache ([RFC-002](RFC-002-pages-api-conventions.md) §6).
-As run, an older revision stays on disk and stays served, and no rule removes
-one.
+No rule removes one (TA §contracts/daily-map-files).
 
 **The frame call.** A picture cannot carry evidence. Before asking for
 tiles, the page asks route 3 for the day's frame: revision, product state,
@@ -156,9 +153,8 @@ that answer, so the colours and their numbers come from one place. Route
 ones.
 
 **Where the files are.** The job, or the command that renders, writes them to a
-directory that the public server mounts read-only. That shared volume is
-deployment configuration. The read-only mount is not shown: the server of
-step 9 ran on the host, and the local stack mounts no tile directory.
+directory that the public server mounts read-only, which is deployment
+configuration and is not shown (TA §contracts/daily-map-files).
 
 **The Pulse map.** Pulse shows a globe picture and does not load the
 engine for it (RFC-015). The proposal, carried in
@@ -166,9 +162,8 @@ TA §components/rendered-assets: the daily job renders it from the day's map
 over the ground, and route 22 serves it under the same revision as the
 tiles.
 
-**As run** (step 9), the scheme of this section holds: levels 0 to 2, 42 tiles
-a day for temperature, palette PNG (TA §contracts/daily-map-files). Where it
-differs or settles something:
+**As run** (step 9), the scheme of this section holds; what was run is TA
+§contracts/daily-map-files. Where it differs or settles something:
 
 - **The colour ramp.** This RFC names none. The one used is prototype 01's
   water temperature ramp, 0 to 30 °C, clipped at both ends: sea under ice has
@@ -270,8 +265,10 @@ when a source releases. It reads only the raw store (TA
 | EOX Sentinel-2 cloudless 2016 | Land colour in the regions | Fetched tile by tile at a slow rate |
 | OpenStreetMap land polygons | The coast | 934.6 MB downloaded |
 
-The fetched EOX tiles are kept in the raw store: a rebuild does not ask
-the provider again. The steps are the prototype's scripts, made into one
+The fetched EOX tiles are kept in the raw store, so that a rebuild does not ask
+the provider again. The prototype's raw downloads, these among them, were
+deleted from the development laptop, so they are fetched again when the tiles
+are rebuilt in Part 3 (D86). The steps are the prototype's scripts, made into one
 command with the region list as data. Their Python libraries are new
 dependencies and need approval.
 
@@ -439,6 +436,9 @@ shape.
 
 ## Changelog
 
+- v0.5 · 2026-12-25 · Consolidation (D86): the prototype's raw downloads are gone
+  and are fetched again in Part 3; the copies of the revision's inputs and of
+  the tile directory's state are replaced by citations of TA.
 - v0.4 · 2026-12-25 · Spike step 9 written in: levels 0 to 2, 42 tiles a day, `max_zoom` 2, palette PNG; the revision's
   inputs; old revisions never removed; the ramp used (prototype 01's, 0 to 30 °C, clipped) where this RFC named none;
   lower levels sample; measured rates multiplied to the record since 1981 (D31). Not met: compressed grids and a

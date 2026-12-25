@@ -1,6 +1,6 @@
 # UXS-003 — The shell and the Science Lens
 
-> **Status** · Draft v0.4 · 2026-12-25  
+> **Status** · Draft v0.5 · 2026-12-25  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/mockup.js`, `base.css`, `flavors.css`,
 > read on the pages of `web/mockup/`)  
 > **IA anchor** · IA §topbar-patterns/global-bar · IA §topbar-patterns/mobile-bottom-bar · IA §shell-regions ·
@@ -83,7 +83,7 @@ The wordmark is "bathys" in the display family at weight 300, 1.45rem, letter-sp
 │                                                   │ 1 of 3 on this…  │
 │                                                   │ Term             │  note panel
 │                                                   │ two sentences    │
-│                                                   │ Read the chapter │
+│                                                   │ Read the article │
 │                                                   │ [← Prev][Next →] │
 ├───────────────────────────────────────────────────└──────────────────┤
 │ footer                                                               │
@@ -136,7 +136,7 @@ then on the page behind it.
 | Note body | "n of N on this page" (mono 0.72rem, `--muted`, the first number bold in `--ink`); the term in the display family, weight 500, 1.3rem; two sentences from the glossary at 0.92rem in the note text colour; one link in `--accent` 0.9rem, "Read the chapter: name" or "In the glossary", with an arrow. |
 | Note foot | "Previous" and "Next", two equal buttons 40px high, radius 8px, mono 0.72rem, hairline border. |
 | Nothing to mark | A safety net: every page has at least one note before V1 (D43). The head, "Nothing on this page has a note yet." and a link "Open Science". No count and no foot. |
-| On Science | No marks. The head and "You are in Science. The Lens marks, on every other page, what these chapters explain." |
+| On Science | No marks. The head and "You are in Science. The Lens marks, on every other page, what these science articles explain." (D60; the mock-up still says "chapters", and "Read the chapter" on a note) |
 
 The sentences of a note are the glossary's own. A note never carries text written for it alone.
 
@@ -211,6 +211,8 @@ Static appearance per state. No timing and no transitions.
 
 ## Changelog
 
+- v0.5 · 2026-12-25 · Consolidation (D60): the Lens note leads to a science
+  article; the mock-up's strings still say "chapter".
 - v0.4 · 2026-12-25 · Six labels and a two-row "More" sheet, no Lab (D44, D10); the state mark specified here (D35);
   the Lens's empty note a safety net (D43); search full text with the snippet not drawn (D27); the error estimate in
   the evidence drawer (D36); the colour rule reworded (D46). The pages, scripts and stylesheets were read as code and

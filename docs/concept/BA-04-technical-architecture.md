@@ -2,7 +2,9 @@
 
 ## BA-04 · Technical Architecture
 
-> v0.10 · Draft · December 2026
+> v0.11 · Draft · December 2026
+> What changed in v0.11 (2026-12-25): the consolidation; statements that
+> later decisions settled. See the Changelog.
 > What changed in v0.10 (2026-12-25): a private repository's name is
 > left out.
 > What changed in v0.9 (2026-12-25): who draws an event's share picture
@@ -397,7 +399,7 @@ flagged unvalidated. The Lab's decompression simulator waits for the
 validation of that engine; the Lab ships its other tools first (owner,
 2026-12-23, OQ-13). The simulator and dive planning come after V1 (D4):
 the Lab's tools in V1 are the ones the mock-up shows. In V1 its two
-instruments, light and pressure at depth, sit in the Science chapters on light
+instruments, light and pressure at depth, sit in the science sections on light
 and pressure; the top bar has no Lab item, and the Lab surface returns with the
 simulator (D44).
 
@@ -1083,8 +1085,9 @@ not tested on a deployment shape):
 - A job runner gets `(name, corpus_root, app)` only: no run record, no
   retry, no status. A failure shows only in the log.
 
-The process shape is decided: the platform's worker triggers the jobs, and no
-process of ours does (D77, D80; ADR-014). RFC-001 carries what is left open,
+Nothing is scheduled until the platform's data jobs land; until then the jobs
+are run by hand, and no process of ours triggers them (D77, D80; ADR-014). The
+owner's direction is the platform's own worker. RFC-001 carries what is left open,
 among it how a run by hand is recorded once Bathys's wrapper is deleted.
 The platform requirement is R7 in
 `docs/wip/2026-12-23-platform-data-types-requirements.md`.
@@ -1518,9 +1521,9 @@ an ADR) before it is locked again:
 ## 21. Open Questions for Phase 2
 
 Status as of 2026-12-25: the owner's walk-through of 2026-12-23 (BA-00
-§4) and the answers D1 to D59 of the
-[owner's decisions](../wip/2026-12-24-owner-decisions.md), with D77 and D80 in
-the rows that cite them. A row that one of
+§4) and the answers D1 to D88 of the
+[owner's decisions](../wip/2026-12-24-owner-decisions.md), as far as they close
+or change a row. A row that one of
 those answers closed says so, with its D number. Two points it leaves open are
 not in the tables below: how far back currents, chlorophyll and the other
 layers are loaded (O96), and whether heatwaves are detected across the whole
@@ -1575,7 +1578,7 @@ owner had chosen "Decide later"; it is open again (owner, 2026-12-24).
 | OQ-47 | Rights verification (the sources' review is RFC-014's): every redistribution field (what may be shown, and the credit) marked "to verify" needs the provider's terms read. This covers the MVP sources (temperature anomaly product, storm-track feed, region geometry) and the six structured sources of v0.4 (BA-03 §2.1, §3.3, §3.4, §4.4). High priority | Owner | First pass done 2026-12-23: sources it could read are updated in BA-03; those it could not read stay "to verify" and need a normal browser session or a letter to the provider. Non-commercial or unclear terms are flagged to the owner. Non-commercial records are shown, with the licence named per record set (owner, 2026-12-24), and pictures likewise, marked and recorded (D16). Results in `docs/research/2026-12-23-rights-check.md` | BA-03 §10, BA-06 §11 |
 | OQ-52 | The terms of the JAMSTEC image library and the IFREMER media library. Only images whose terms allow it are used, each credited | Owner | First pass done 2026-12-23: IFREMER is per image (CC-BY and CC0 usable); JAMSTEC's image terms could not be opened, so its images are not used yet. Results in `docs/research/2026-12-23-rights-check.md` | BA-06 §11 |
 | OQ-15 | Who may call the read API beyond Bathys's own pages. Today only Bathys's own pages call it, as an internal contract; Bathys is not an API hub and distributes no data (owner, confirmed 2026-12-24: a conservative start) | Owner | Decide later (owner, 2026-12-23; 2026-12-24) | §16.1, §20 |
-| OQ-61 | Sentinel-2 cloudless land imagery by EOX: the prototype keeps the fetched tiles. Two options: ask EOX about bulk fetching for self-hosting, or process Copernicus Sentinel-2 ourselves or buy the regional product (BA-03 §1.13) | Owner | Main open item (owner, 2026-12-23): both options are revisited before production. No letter to EOX now; the licence allows the use and the note can go with the other letters (owner, 2026-12-24) | BA-03 §1.13 |
+| OQ-61 | Sentinel-2 cloudless land imagery by EOX: the prototype keeps the fetched tiles. The raw copy on the development laptop was deleted and is fetched again when tiles are rebuilt (D86). Two options: ask EOX about bulk fetching for self-hosting, or process Copernicus Sentinel-2 ourselves or buy the regional product (BA-03 §1.13) | Owner | Main open item (owner, 2026-12-23): both options are revisited before production. No letter to EOX now; the licence allows the use and the note can go with the other letters (owner, 2026-12-24) | BA-03 §1.13 |
 
 ### 21.3 Prototype/measure
 
@@ -1586,11 +1589,11 @@ owner had chosen "Decide later"; it is open again (owner, 2026-12-24).
 | OQ-05 | WDPA polygon simplification tolerance: a pipeline tuning parameter, calibrated visually (§3.5) | The prototype phase | The protected-area source review (with OQ-31); RFC-014 | §3.5 |
 | OQ-21 | Meshopt or Draco for geometry compression: decode cost on the target phones (§19.1) | A prototype on the §10.2 devices | The terrain spike; RFC-010 for models on the Globe | §19.1 |
 | OQ-23 | Whether Gaussian splats are rendered in the browser, or reconstructions are delivered as meshes only. Models come after V1 (D29) | A prototype | The terrain spike; RFC-010 | §19.3 |
-| OQ-26 | Storage for OISST is calculated (§14.3.1): about 35–50 GB for the full record, about 1 GB a year; the first backfill is 365 days. Open: the other sources' rows. No target server yet: the environment is sized after the solution and requirements exist (operator, 2026-12-22) | Each source's job; sizing after the requirements | Part 2, the data side, source by source; RFC-014 | §14.3 |
+| OQ-26 | Storage for OISST is calculated (§14.3.1): about 35–50 GB for the full record, about 1 GB a year; the whole record since 1981 is loaded before release (D31). Open: the other sources' rows. No target server yet: the environment is sized after the solution and requirements exist (operator, 2026-12-22) | Each source's job; sizing after the requirements | Part 2, the data side, source by source; RFC-014 | §14.3 |
 | OQ-28 | Expeditions: which of NOAA Ocean Exploration, Schmidt Ocean Institute and Ocean Exploration Trust publish dive logs and highlights in a machine-readable form, and their access and licence terms (Schmidt Ocean Institute is link only, owner, 2026-12-23) | The BA-03 source review, rights read first | The expeditions source review; RFC-014 | §14.1 |
 | OQ-29 | New species from WoRMS: how "described this month" is listed (a date field or a feed), and the access and licence terms | The BA-03 source review | The WoRMS source review; RFC-014 | §14.1 |
 | OQ-30 | IUCN Red List changes: how a status change is detected between assessments, and the token, licence and redistribution terms | The BA-03 source review | The IUCN source review; RFC-014 | §14.1 |
-| OQ-31 | WDPA changes: how new or changed protected areas are detected between releases. The terms are read (2026-12-23): show only, never redistribute. A monthly bulk download is preferred over the API (BA-03 §10); see also OQ-05 | The BA-03 source review | The protected-area source review; RFC-014 | §14.1 |
+| OQ-31 | WDPA changes: how new or changed protected areas are detected between releases. The terms are read (2026-12-23): show only, never redistribute. A monthly bulk download is preferred over the API (BA-03 §10); see also OQ-05. The layer ships after the provider's current terms are read in full (D51) | The BA-03 source review | The protected-area source review; RFC-014 | §14.1 |
 | OQ-32 | Research vessel positions: which feed, its licence, its update cadence, and whether positions may be shown | The BA-03 source review | The vessel-position source review; RFC-014 | §14.1, §3.1 |
 | OQ-33 | Terrain tile format and pipeline. Prototype 01 used Terrarium 65x65 heightmap PNGs through `CustomHeightmapTerrainProvider`. V1 candidates: quantized-mesh (needs a tiler, a new dependency to approve) or in-browser meshing (cesium-martini). The engine is chosen (ADR-001); the format is not | A V1 spike | The terrain spike; RFC-011 | §19A, ADR-001 |
 | OQ-34 | 2D analytical maps: CesiumJS 2D or Columbus mode, MapLibre GL JS with deck.gl, or none in V1 (§3.4) | The mock-up | The mock-up | §3.4 |
@@ -1662,6 +1665,9 @@ public platform first, and Bathys uses them only after that (§16.2).
 
 ## Changelog
 
+- v0.11 · 2026-12-25 · Consolidation: §21 read against D1 to D88 (OQ-26 by D31,
+  OQ-31 by D51, OQ-61 by D86); "science sections" (D60); the jobs sentence of
+  §14.2 as ADR-014 has it (D80).
 - v0.10 · 2026-12-25 · A private repository's name is left out (§5, OQ-13). No decision changes.
 - v0.9 · 2026-12-25 · An event's share picture and preview tags are the extension's (D79; §7.1); the platform's
   worker runs the jobs and until then they are run by hand (D77, D80; §14.2). References to ADR-003 and ADR-005

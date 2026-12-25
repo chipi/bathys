@@ -1,6 +1,6 @@
 # RFC-016 — Development and operations: layout, gates, local environment and the platform pin
 
-> **Status** · Draft v0.7  
+> **Status** · Draft v0.8  
 > **TA anchor** · TA §components/stack-folder · TA §components/ocean-extension · TA §components/web-app · TA §constraints/public-only · TA §constraints/one-way-dependency · TA §stack  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-004](RFC-004-content-model.md), [RFC-017](RFC-017-the-spike.md), RFC-015 (the web application), ADR-013, ADR-015, [path to build](../wip/2026-12-24-path-to-build.md) §7.2  
 > **Closes into** · ADR (pending)  
@@ -57,7 +57,8 @@ is its practice in general terms, with no file, line or commit.
   to install into the platform (D23); a local web server (Caddy, as a
   container) and an image library (Pillow) (D78); and, as development
   dependencies of the web app only, ESLint and Prettier with their Svelte
-  plugins, svelte-check with Node's type definitions, Vitest and Ajv (D81).
+  plugins, svelte-check with Node's type definitions, Vitest and Ajv (D81);
+  and black, isort and flake8 as development tools of the extension (D88).
   Anything beyond these needs approval.
 - No provider data in the repository or in test fixtures. A finished picture
   Bathys rendered for a page is committed with its sources credited; tile sets
@@ -69,22 +70,21 @@ is its practice in general terms, with no file, line or commit.
 - `ocean/`, `web/`, `content/` and `stack/`, as section 1 lists them.
 - The make targets of section 2, all but `lighthouse`, in the `Makefile`, with
   `docs-serve`, `mockup-install` and `mockup-shots` beside them.
-- Four workflows on GitHub-hosted runners: Docs, Web, Ocean and Stack. All
-  four passed on the commit that brought the toolchain (`73d79aa`,
-  2026-12-25). How it was run first, and what it did not cover, is in the
-  [findings](../wip/findings/toolchain.md).
-- `scripts/content_check.py`, `scripts/content_from_mockup.mjs`,
-  `scripts/stack_test.sh`, `scripts/mockup_provenance.py` and
-  `scripts/score_images.py`.
+- Six workflows on GitHub-hosted runners: Web, Content, Ocean, Stack, Docs and
+  Secret scan. All six passed on commit `2aa760c` (2026-12-25). How the
+  toolchain was first run is in the findings, [first](../wip/findings/toolchain.md)
+  and [second](../wip/findings/toolchain-2.md).
+- Format and lint of the Python code with black, isort and flake8 (D88;
+  `ocean/requirements-lint.txt`), and a secret scan with gitleaks.
+- `scripts/content_check.py`, `scripts/stack_test.sh`,
+  `scripts/mockup_provenance.py`, `scripts/score_images.py` and
+  `scripts/content_from_mockup.mjs`, which is retired for the 43 entries since
+  their files are their only home (D84).
 
 Not built:
 
-- **The content workflow.** Its file is written, not committed, and held
-  until O98 is settled, because the content check truly fails on it: two missions name the operator `intl`,
-  which is no organization.
-- A secret scan in CI.
 - A `lighthouse` target: the app has one plain page.
-- A format, lint or type check of the Python code: no tool for it is installed.
+- A type check of the Python code: no tool for it is installed.
 
 ## Proposed approach
 
@@ -116,17 +116,20 @@ this.
 | `docs-check` | Markdown lint, `scripts/docs_check.sh`, the strict build | Python 3 and `markdownlint` |
 | `web-check` | Format check, lint, `svelte-check`, Vitest and the production build | Node 22.13 or later; no platform |
 | `content-check` | `scripts/content_check.py` with the source check off: schemas, links by id, picture ids and `sample` marks | A Python with `jsonschema` |
-| `ocean-check` | The extension's tests, the migration check among them, on a database made for the run (`test-db-up`, `test-db-down`) | `ocean/.venv` and a container engine |
+| `ocean-check` | `format-check`, `lint` and the extension's tests, the migration check among them, on a database made for the run (`test-db-up`, `test-db-down`) | `ocean/.venv` and a container engine |
 | `stack-test` | The built site, the server in the public posture and the web server of `stack/`, with three browser checks | `ocean/.venv`, a container engine and Playwright |
-| `ci` | The five above | All of them |
+| `secret-scan` | gitleaks on the history and on changes to tracked files; fails on a tracked `.env` | `gitleaks` |
+| `format`, `format-check`, `lint` | black, isort and flake8 on `ocean/` and `scripts/` | `ocean/.venv` |
+| `ci-fast` | `secret-scan`, `content-check`, `format-check`, `lint`, `docs-check`, `web-check` | No container |
+| `ci` | `ci-fast`, `stack-test` and `ocean-check` | All of the above |
 
-Proposed and not built: format, lint and type checks in `ocean-check`;
+Proposed and not built: a type check in `ocean-check`;
 provenance and credits (RFC-007) in `content-check`; translation staleness
 (RFC-013) once a second language is built, after V1; the unit tests of the two
 instruments (RFC-018) with their code; a `lighthouse` target for the mobile
-performance gate. The source check is off because the mock-up names where an
-entry's facts come from once per entry and not per fact; turning it on is
-Part 1's (RFC-017, trade-offs).
+performance gate. The source check is off because no fact of the 43 entries
+names its own source yet (D83); the facts are sourced in the files (D84), and
+turning the check on is Part 1's (RFC-017, trade-offs).
 
 The platform and the player give the pattern. The platform has `format-check`,
 `lint`, `test-db-up`, `ci-fast` and `ci` (`Makefile:315`, `:319`, `:1553`,
@@ -146,12 +149,13 @@ workflow calls the make target and nothing else. Tool versions are pinned. A
 secret scan runs on every pull request (the platform has one,
 `.github/workflows/secret-scan.yml`).
 
-As built, the Web workflow calls `make web-check`. The Ocean and Stack
-workflows first make `ocean/.venv` from the platform's public address at
-`PLATFORM_REF`, then call their target; the Stack workflow also installs
-Playwright. The Docs workflow runs the three steps of `docs-check` itself and
-not the target. The Python packages of the two environments are given as
-ranges, so not every tool version is pinned. No secret scan runs.
+As built, the Web and Content workflows call `make web-check` and
+`make content-check`. The Ocean and Stack workflows first make `ocean/.venv`
+from the platform's public address at `PLATFORM_REF`, then call their target;
+the Stack workflow also installs Playwright. The Docs workflow runs the three
+steps of `docs-check` itself and not the target. The secret scan reads the new
+commits of a pull request or a push. The Python packages of the two
+environments are given as ranges, so not every tool version is pinned.
 
 The player's test workflow splits Python tests, browser tests, unit tests,
 Lighthouse, docs and lint into jobs, with a Postgres service. That split
@@ -230,7 +234,7 @@ its code is the first commit of part 1 (D23).
 
 | Part | Holds | Platform needed |
 |---|---|---|
-| 1, the static site | Home, the Atlas with its five catalogues, feature articles, Science with the Lens and the two instruments (D44), Sources, search | No |
+| 1, the static site | Home, the Atlas with its five catalogues, feature articles, Science with the Lens and the two instruments (D44), Stories (D84), Sources, search | No |
 | 2, the data side | Jobs, tables, routes, Pulse and events | Yes |
 | 3, the Globe | The real engine with its layers and its places | Yes, for the layers |
 
@@ -293,8 +297,8 @@ edge. Configuration of any real deployment lives outside this repository.
    they live.
 2. Where does a release image of the platform come from while the pin names a
    commit that is not on its main? (no register number)
-3. Which format, lint and type tools check the Python code? D81 covers the web
-   app only.
+3. Which tool checks the types of the Python code? Format and lint are decided
+   (D88).
 4. What the sister project's experience changes here. It has not been asked.
 5. Are stack tests run on every pull request or before a release only?
 6. At which path `datasets.json` is committed (§1;
@@ -326,6 +330,10 @@ that need the platform are shown green on real code at part 2.
 
 ## Changelog
 
+- v0.8 · 2026-12-25 · Consolidation (D82 to D84, D88): six workflows, the content
+  gate and the secret scan among them; Python format and lint, `ci-fast` and `ci`
+  as built; Part 1 builds the story pages; the converter is retired for the 43
+  entries.
 - v0.7 · 2026-12-25 · The content workflow's file is written, not committed, and held until O98 is settled.
 - v0.6 · 2026-12-25 · The toolchain as built (D81): the make targets and four workflows, which passed on GitHub; not
   built are the content workflow (O98), a secret scan, a `lighthouse` target and Python format, lint and type checks.

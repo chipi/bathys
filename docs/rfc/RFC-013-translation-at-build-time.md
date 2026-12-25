@@ -1,6 +1,6 @@
 # RFC-013 — Translation at build time: what is translated, when, and how a page falls back
 
-> **Status** · Draft v0.4  
+> **Status** · Draft v0.5  
 > **TA anchor** · TA §components/translation-step · TA §components/web-app · TA §components/search-index · TA §constraints/rtl-from-day-one · TA §constraints/no-browser-storage  
 > **Related** · [ADR-002](../adr/ADR-002-machine-translation-and-drafted-text.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [ADR-009](../adr/ADR-009-feature-article-length-and-review.md), [RFC-004](RFC-004-content-model.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-012](RFC-012-search.md), [RFC-017](RFC-017-the-spike.md), RFC-015 (the web application), PA §promises/in-your-language  
 > **Closes into** · ADR (pending)  
@@ -59,7 +59,7 @@ Arabic, its direction. It translates nothing, and it keeps the choice in
 |---|---|
 | Interface strings, including labels for data values (event kind, status, sub-kinds, figure names) | One message |
 | Curated entries: lede, overview, fact labels and fact text, captions, alt text | One field |
-| Feature articles, Science chapters, stories; tour captions once guided tours exist (D18) | One block |
+| Feature articles, science articles and science sections, stories; tour captions once guided tours exist (D18) | One block |
 | Glossary | One term with its definition |
 | Words drawn over pictures and in diagrams (map labels, annotations) | One label, held as data and not baked into the image |
 
@@ -132,7 +132,7 @@ missing.
 | Kind of text | Missing or stale |
 |---|---|
 | Interface strings, entry fields, captions, glossary terms | That unit shows in English, marked `lang="en"` and left to right |
-| Articles, chapters, stories | The whole text shows in English, with one line saying it is not translated yet |
+| Feature articles, science articles, stories | The whole text shows in English, with one line saying it is not translated yet |
 
 A page is never dropped from a language. A long text half in English is worse
 than one in English with a notice.
@@ -239,6 +239,8 @@ and output size for the pages copied per language; and the translation times.
 
 ## Changelog
 
+- v0.5 · 2026-12-25 · Consolidation (D60): "science article" and "science
+  section" replace "chapter".
 - v0.4 · 2026-12-25 · The language in the address with English unprefixed,
   and "stable" as one month with no change beyond corrections (D52, closes
   O81); names translated where an official one exists, and a language may go

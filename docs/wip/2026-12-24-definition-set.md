@@ -136,7 +136,7 @@ RFC-005 is not used.
 | UXS-004 | N | 3 | Globe and explorer, with the side panel for a place |
 | UXS-005 | N | 3 | Pulse and an event's page |
 | UXS-006 | N | 3 | Stories: the index and the tour player |
-| UXS-007 | N | 3 | Science: a chapter, the glossary |
+| UXS-007 | N | 3 | Science: a science section and a science article, the glossary (D60) |
 | UXS-008 | N | 3 | Lab |
 | UXS-009 | N | 3 | Sources, Credits, Colophon, Library |
 | UXS-010 | N | 3 | Home and the Atlas index |
@@ -149,7 +149,7 @@ produces its evidence. The assignment of each RFC to a part is the coordinating 
 | Part | Holds | RFCs that close at it |
 |---|---|---|
 | The spike | One kind end to end, before the parts | RFC-017 itself; first evidence for RFC-001, RFC-004, RFC-015, RFC-016 |
-| Part 1, the static site | Home, the Atlas with its five catalogues, feature articles, Science with the Lens, the Lab, Sources, search | RFC-004, RFC-007, RFC-009, RFC-012, RFC-015, RFC-016, RFC-018 |
+| Part 1, the static site | Home, the Atlas with its five catalogues, feature articles, Stories (D84), Science with the Lens and the two instruments (D44), Sources, search | RFC-004, RFC-007, RFC-009, RFC-012, RFC-015, RFC-016, RFC-018 |
 | Part 2, the data side | Jobs, tables, routes, Pulse and events | RFC-001, RFC-002, RFC-003, RFC-014; the daily maps of RFC-011 |
 | Part 3, the Globe | The real engine with its layers and its places | RFC-010; the ground and protected-area tiles of RFC-011 |
 | After V1 | Guided tours (D18), the other thirteen languages (D1), MCP | RFC-008, RFC-013, RFC-006 |
@@ -170,6 +170,8 @@ produces its evidence. The assignment of each RFC to a part is the coordinating 
 
 ## Changelog
 
+- 2026-12-25 · Consolidation: Stories in part 1, since D84 has part 1 build
+  their pages; the Lab's instruments (D44) and "science article" (D60).
 - 2026-12-24 · The parts of the build added, from the owner's order after the independent review.
 - 2026-12-24 · The three waves are written: 46 per-item documents (7 PRDs, 17 RFCs, 12 ADRs, 10 visual contracts) and the three references, by 16 writers; TA revised to v0.6 from 75 proposed changes. The owner answered 19 questions on the way; 35 are open in the [register](2026-12-24-owner-decisions.md).
 - 2026-12-24 · Created on the owner's instruction, after asking a sister project how it wrote its set.
