@@ -37,15 +37,18 @@
   },
   "sil-orca": {
     "file": "img/graphics/sil-orca.png",
-    "aspect": 1.92,
+    "aspect": 1.88,
     "style": "flat silhouette",
     "tool": "image model",
-    "date": "2026-12-24",
+    "date": "2026-12-26",
     "reference": {
       "file": "Orcinus orca NOAA 2.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:Orcinus_orca_NOAA_2.jpg",
       "licence": "Public domain"
-    }
+    },
+    "modifications": [
+      "Corrected on 2026-12-26 from the drawing of 2026-12-24: the flukes are redrawn edge-on."
+    ]
   },
   "sil-hammer": {
     "file": "img/graphics/sil-hammer.png",
@@ -103,33 +106,39 @@
   },
   "plate-gray": {
     "file": "img/graphics/plate-gray.png",
-    "aspect": 3.396,
+    "aspect": 3.52,
     "style": "ink and wash",
     "name": "Gray whale",
     "sci": "Eschrichtius robustus",
     "look": "No dorsal fin: a low hump and a row of knuckles, and skin crusted with barnacles.",
     "tool": "image model",
-    "date": "2026-12-24",
+    "date": "2026-12-26",
     "reference": {
       "file": "Eschrichtius robustus NOAA.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:Eschrichtius_robustus_NOAA.jpg",
       "licence": "Public domain"
-    }
+    },
+    "modifications": [
+      "Corrected on 2026-12-26 from the drawing of 2026-12-24: the fin-like peak on the back is redrawn as a low hump, and the long throat lines are removed."
+    ]
   },
   "plate-orca": {
     "file": "img/graphics/plate-orca.png",
-    "aspect": 2,
+    "aspect": 1.851,
     "style": "ink and wash",
     "name": "Killer whale",
     "sci": "Orcinus orca",
     "look": "A white eye patch and a grey saddle behind the dorsal fin. The shape of the saddle and the nicks in the fin are how each whale is told apart.",
     "tool": "image model",
-    "date": "2026-12-24",
+    "date": "2026-12-26",
     "reference": {
       "file": "Orcinus orca NOAA 2.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:Orcinus_orca_NOAA_2.jpg",
       "licence": "Public domain"
-    }
+    },
+    "modifications": [
+      "Corrected on 2026-12-26 from the drawing of 2026-12-24: the flukes are redrawn edge-on, as a whale's flukes lie flat."
+    ]
   },
   "plate-hammer": {
     "file": "img/graphics/plate-hammer.png",
@@ -244,10 +253,10 @@
   },
   "sketch-southern-residents": {
     "file": "img/graphics/sketch-southern-residents.jpg",
-    "aspect": 2.431,
+    "aspect": 2.333,
     "style": "ink and wash diagram",
     "tool": "image model",
-    "date": "2026-12-24",
+    "date": "2026-12-26",
     "labels": [
       [
         0,
@@ -267,7 +276,10 @@
       "file": "Orcinus orca NOAA 2.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:Orcinus_orca_NOAA_2.jpg",
       "licence": "Public domain"
-    }
+    },
+    "modifications": [
+      "Corrected on 2026-12-26 from the drawing of 2026-12-24: the salmon are redrawn silver without a pink stripe, the winter group is a different and larger group, and the whales' flukes are drawn edge-on."
+    ]
   },
   "sketch-blue-whales": {
     "file": "img/graphics/sketch-blue-whales.jpg",
@@ -530,10 +542,10 @@
   },
   "sketch-marine-iguanas": {
     "file": "img/graphics/sketch-marine-iguanas.jpg",
-    "aspect": 1.814,
+    "aspect": 1.778,
     "style": "ink and wash diagram",
     "tool": "image model",
-    "date": "2026-12-24",
+    "date": "2026-12-26",
     "labels": [
       [
         0,
@@ -559,7 +571,10 @@
       "file": "Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)",
       "url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(A._c._cristatis),_male,_Fernandina_Island.jpg",
       "licence": "CC BY-SA 3.0"
-    }
+    },
+    "modifications": [
+      "Corrected on 2026-12-26 from the drawing of 2026-12-24: the swimming iguana is redrawn with its legs folded against its sides, and the second swims at the surface."
+    ]
   },
   "science-heatwaves-open": {
     "file": "img/science/heatwaves-open.jpg",
