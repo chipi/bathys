@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.8 · 2026-12-25  
+> **Status** · v0.9 · 2026-12-25  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -160,9 +160,9 @@ is that link audit, a reading room or both is open (O64).
 A dark bar at the top of every page: the wordmark "bathys" at left,
 which opens Home; from 900px up, seven upper-case labels (GLOBE, PULSE,
 STORIES, ATLAS, SCIENCE, LAB, DATA) with an accent underline on the
-current surface; the Science Lens button; a search button; and a
-language button showing the current language's short code. Whether V1, in
-English only, shows the language button is open (O80). The bar does not
+current surface; the Science Lens button; and a search button. V1 has no
+language button; it appears when the first translated language goes live
+(D26), as a button showing the current language's short code. The bar does not
 shift register with the content and it scrolls away with the page. Below
 900px the labels leave the bar, and the Lens and search are icons.
 
@@ -198,8 +198,8 @@ How surfaces connect.
   Command or Control K, or with `/`. Results are grouped by kind: places,
   journeys, species, research assets, missions and events, organizations,
   Science, data sources, glossary and pages. It searches a static index of
-  the site's own content (D7); search by the platform comes after V1.
-  Whether a word inside an article finds it is open (O54).
+  the site's own content (D7), full text: every word of every article and
+  entry is searchable (D27). Search by the platform comes after V1.
 - A claim with a marker opens the evidence drawer: claim, observation,
   source.
 - The "Plan This Dive" button of BA-02 §6, from a dive site's entry into
@@ -264,7 +264,7 @@ The persistent regions of the shell, and where each sits.
 | More sheet | Just above the phone bar | Science, Lab, Sources and credits (D10) |
 | Footer | End of the page | One line on Bathys, the licences, Sources and credits, Credits, Colophon, Library. No report link (D9). Not on the Globe |
 | Search dialog | Over the page | §navigation |
-| Language menu | Under the language button | The fourteen languages, each in its own name. Whether V1 shows it is open (O80) |
+| Language menu | Under the language button | After V1 (D26). The fourteen languages, each in its own name |
 | Lens note | Bottom right, 360px, from 900px up; across the screen above the phone bar below | Only while the Lens is on: the count of notes, the term, two sentences from the glossary, one link to the chapter or term, Previous and Next, a close button (UXS-003) |
 | Evidence drawer | From the right, 420px wide, from 900px up; from the bottom below | Claim, observation, source |
 | Entry panel | Right edge, 520px; the whole screen below 600px | Atlas catalogues (UXS-002), and over the Globe behind a scrim (D17) |
@@ -456,6 +456,7 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.9 · 2026-12-25 · No language button in V1 (D26); search is full text (D27).
 - v0.8 · 2026-12-25 · Brought to the owner's decisions: Home at `/` and the Globe at `/globe` (D2); one page per entry,
   shown as the panel, and no separate place page (D3); the Lab's simulator after V1 (D4); the Science Lens as drawn,
   with `lens=on` in the address (D5); no people or event catalogue (D6); static search (D7); no error report (D9); the

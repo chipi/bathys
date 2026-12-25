@@ -1,6 +1,6 @@
 # RFC-007 — Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages
 
-> **Status** · Draft v0.5
+> **Status** · Draft v0.6
 > **TA anchor** · TA §contracts/curated-files · TA §contracts/curated-json · TA §contracts/dataset-snapshot · TA §components/rendered-assets · TA §constraints/every-fact-has-a-source · TA §constraints/rights-never-inferred · TA §constraints/no-provider-data-in-repo · TA §constraints/no-machine-made-text
 > **Related** · BA-06 (the provenance principle and record shapes), BA-04 §10.3, ADR-004, ADR-007, ADR-008, PRD-007, RFC-004 (verification status), the mock-up's Credits, Colophon and Library pages
 > **Closes into** · ADR-NNN (pending): provenance manifests and the build gate; ADR-NNN (pending): the Credits and Colophon pages
@@ -78,6 +78,10 @@ in terms the real build can implement in whatever language it uses.
   (titles, authors, licences, URLs), never the provider's data. Images
   that are provider data are never committed: they are fetched or rendered
   by a command run before the build (§5).
+- **Ours committed, others fetched** (D24): our own drawings, renders and
+  the owner's photographs are committed after their rights are checked; other
+  people's pictures are fetched from their recorded source, checked against a
+  stored checksum and kept beside the repository.
 - **No claims from a model** (TA §constraints/no-machine-made-text):
   drafted and translated text is allowed (ADR-002), and each records how
   it was made, in its provenance record and on the Colophon.
@@ -137,7 +141,8 @@ Dataset credits are not typed. `datasets.json`
 tables by the extension's export command
 (TA §components/ocean-extension), run before the build by whoever updates
 the credits, not by the build. Its output is committed (proposed,
-RFC-016), and the build reads the committed file. The Sources and credits
+RFC-016), and the build reads the committed file. D24 is about pictures and
+does not decide where this file lives. The Sources and credits
 page and `records.json` take title, licence and credit line from it. The
 freshness that page shows comes from route 21 when the site runs, with the
 file's date when the route does not answer (TA §contracts/dataset-snapshot,
@@ -196,8 +201,11 @@ allowlist with a rationale is preferred to waiving.
 
 A fetch command, run before the build and never by it, writes to a staging
 folder outside the shipped tree. A reviewer approves images on a review
-page; approval writes an approved list. Whether the approved files are then
-committed or stored beside the repository is open (O93). The manifest is
+page; approval writes an approved list. The approved files by others are then
+kept beside the repository, and each one's checksum is stored in its credit
+record (TA §contracts/curated-files); a later fetch is checked against it. Our
+own drawings, renders and the owner's photographs are committed after their
+rights are checked (D24). The manifest is
 the intersection of what is on disk, what is approved and what has a
 passing licence, so a staged image is never credited and a shipped image
 never loses its credit.
@@ -217,6 +225,7 @@ The build fails when:
   expired at the time of the commit;
 - a manifest entry names a file that is not on disk, or a shipped image
   file has no manifest entry;
+- a fetched picture differs from the checksum in its credit record (D24);
 - two entries name the same file, or two files are the same image
   (perceptual hash);
 - a link's host cannot be classified to a source in `sources.json`;
@@ -428,6 +437,9 @@ visual reference, not the evidence.
 
 ## Changelog
 
+- v0.6 · 2026-12-25 · Our pictures committed after a rights check; others
+  fetched, checked against a stored checksum and kept beside the repository
+  (D24, closes O93).
 - v0.5 · 2026-12-24 · The hermetic build stated and its dated checks tied to
   the commit; one account of `datasets.json`; the fetch command and O93; the
   served drawing record checked against D12; D9, D11, D15, D16 and D18

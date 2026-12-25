@@ -1,6 +1,6 @@
 # RFC-015 — The web application: prerendering, routing, the shell, the globe's loading
 
-> **Status** · Draft v0.2  
+> **Status** · Draft v0.3  
 > **TA anchor** · TA §components/web-app · TA §components/science-lens · TA §constraints/hermetic-build · TA §components/globe-engine · TA §components/search-index · TA §contracts/curated-files · TA §contracts/route-table · TA §constraints/no-browser-storage · TA §constraints/performance-gate · TA §stack  
 > **Related** · [ADR-003](../adr/ADR-003-prerendered-pages-own-origin-no-accounts.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [RFC-002](RFC-002-pages-api-conventions.md), RFC-004 (content model), [RFC-011](RFC-011-tiles.md), [RFC-012](RFC-012-search.md), [RFC-017](RFC-017-the-spike.md)  
 > **Closes into** · ADR (pending)  
@@ -9,9 +9,11 @@
 
 ## The question
 
-The stack is set: SvelteKit with Svelte 5 and TypeScript, built by the
-static adapter (TA §stack). Pages are prerendered from authored files and
-call own-origin routes for what changes (ADR-003). The addresses are
+The stack is decided: SvelteKit with Svelte 5 and TypeScript, built by the
+static adapter, the stack of the sister project Orrery (D23; TA §stack). The
+spike's code is the start of the app (RFC-017). Pages are prerendered from
+authored files and call own-origin routes for what changes (ADR-003). The
+addresses are
 decided: Home at `/`, the Globe at `/globe` (owner decision D2), every
 Atlas entry a page of its own shown as the panel on its catalogue, its
 feature article at `/atlas/{kind}/{id}/story` (D3). V1 is in English (D1).
@@ -139,7 +141,7 @@ it is in the browser. TA §components/science-lens holds what the Lens is:
 what is marked comes from a vocabulary file, where the mock-up hard-codes
 a list of patterns. Whether marks are matched in the browser or resolved
 at build, which does not reach the blocks filled from routes, is open
-(question 11), as is what the Lens shows on a page with nothing to mark
+(question 9), as is what the Lens shows on a page with nothing to mark
 (O60).
 
 RFC-010 gives each track stop an id that can be part of the address. IA has
@@ -206,29 +208,31 @@ each time** (TA §constraints/hermetic-build;
 [RFC-013](RFC-013-translation-at-build-time.md) §3). What the build needs
 from elsewhere is brought by a command run before it:
 
-- pictures, by a fetch command;
+- other people's pictures, by a fetch command (D24);
 - translations, by the translation command, once there are any (RFC-013);
 - `datasets.json`, by the extension's export command
   (TA §components/ocean-extension). It reads the platform's `ocean` tables
   and is run before the build by whoever updates the credits, not by the
   build. Its output is committed (proposed, RFC-016), and the build reads
-  the committed file.
+  the committed file. D24 is about pictures and does not decide where this
+  file lives.
 
 The repository ignores picture files, and of the mock-up's pictures it
 tracks none: only their credit records. A build from a clean checkout has
-no pictures. The proposal:
+no pictures. "Ours committed, others fetched before the build" (D24):
 
-- our own drawings and renders that are safe to publish are added on
-  purpose, after their rights are checked;
-- other people's pictures are fetched, by a separate command run before the
-  build, from the address in their credit record and checked against a
-  stored checksum. Its output is committed or stored beside the repository;
-  which of the two is open (O93). A picture that a record names and that is
-  missing or differs fails the build;
+- our own drawings, renders and the owner's photographs are committed, added
+  on purpose after their rights are checked;
+- other people's pictures are fetched by a separate command, run before the
+  build, from their recorded source, checked against a stored checksum (TA
+  §contracts/curated-files) and kept beside the repository, not in it. A
+  picture that a record names and that is missing or differs fails the build
+  (proposed);
 - renders that hold provider-derived values come from the tile and render
   pipeline, never from the repository, and are in place before the build;
 - sized WebP and AVIF variants are made in the build (BA-04 §4.3). The
-  library that does it is a new dependency and needs approval. Its version
+  library that does it is a new dependency beyond what D23 approves and needs
+  approval. Its version
   is pinned, and whether it gives the same bytes on each run is checked,
   not assumed.
 
@@ -270,7 +274,7 @@ position (no browser storage), and its 3D code.
 | The tour player | Not built: guided tours are after V1 (D18) |
 | `base.css`, the chosen flavour in `flavors.css`, `feature.css` | Tokens of IA §shared-tokens and each surface's styles |
 | The flavour switcher, the page switcher, `?f=` | Removed |
-| The language menu and its localStorage | No storage; whether the menu shows in V1 is open (O80) |
+| The language button, menu and its localStorage | No button in V1; it appears when the first translated language goes live (D26). No storage |
 | Fonts | Self-hosted files, carried over |
 | Credit records, `data/graphics.json`, route maps | Files with a provenance record (RFC-007) |
 
@@ -313,20 +317,16 @@ position (no browser storage), and its 3D code.
 3. Which design flavour is the product's? IA takes the dark one for its
    tokens and says flavours are not part of the product.
 4. Does a track stop get a place in the address?
-5. Does V1 show the language menu with one language in it, or none? (open:
-   O80)
-6. Do fourteen languages multiply every page, or are untranslated pages
+5. Do fourteen languages multiply every page, or are untranslated pages
    served in English from one address? (open: O81, for the addresses)
-7. Where do the research-ships page and the person kind go (IA
+6. Where do the research-ships page and the person kind go (IA
    §url-structure, D6)?
-8. Is there a build time above which the plan changes?
-9. Which page does the Lighthouse gate measure, and does `/globe` have a
+7. Is there a build time above which the plan changes?
+8. Which page does the Lighthouse gate measure, and does `/globe` have a
    budget of its own?
-10. Are our drawings committed, and are other people's pictures committed or
-    kept beside the repository? (open: O93)
-11. Are the Science Lens's marks matched in the browser, or resolved at
+9. Are the Science Lens's marks matched in the browser, or resolved at
     build time?
-12. What is the address of the Atlas panel opened over the Globe (D17)?
+10. What is the address of the Atlas panel opened over the Globe (D17)?
 
 ## Closing evidence
 
@@ -360,6 +360,9 @@ not hold this RFC open.
 
 ## Changelog
 
+- v0.3 · 2026-12-25 · The stack stated as decided, Orrery's (D23); our
+  pictures committed and others fetched, checked and kept beside the
+  repository (D24); no language button in V1 (D26).
 - v0.2 · 2026-12-24 · The build is hermetic and pictures are fetched by a
   command before it (O93); one account of `datasets.json`; `lens=on` in the
   address and the Lens in the shell (D5); no tour player (D18); the panel

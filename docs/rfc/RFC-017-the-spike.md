@@ -1,6 +1,6 @@
 # RFC-017 — The spike: one kind end to end, with measured results
 
-> **Status** · Draft v0.2  
+> **Status** · Draft v0.3  
 > **TA anchor** · TA §components/ocean-extension · TA §components/web-app · TA §components/rendered-assets · TA §contracts/curated-import · TA §contracts/route-table · TA §contracts/data-dictionary  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-004](RFC-004-content-model.md), [RFC-011](RFC-011-tiles.md), [RFC-015](RFC-015-web-application.md), RFC-016 (development and operations), ADR-005, ADR-011  
 > **Closes into** · ADR (pending)  
@@ -22,6 +22,11 @@ that is a shell. It answers what RFC-001, RFC-002, RFC-004, RFC-011 and
 RFC-015 cannot answer on paper. D-numbers and O-numbers below are rows of
 the [owner's decisions](../wip/2026-12-24-owner-decisions.md).
 
+The spike's code is the start of the real app (D23). It is written where the
+web app and the extension live, on the stack of the sister project Orrery
+(SvelteKit with its static adapter), and what it leaves is the first commit
+of Part 1.
+
 ## Use cases
 
 - The writer of an ADR needs a result, not a file and line.
@@ -39,7 +44,8 @@ the [owner's decisions](../wip/2026-12-24-owner-decisions.md).
    routes.
 3. Each claim the other documents rest on is run, and passes or fails.
 4. Every result is a count, a time, a size, a status code or a file.
-5. Nothing shared is touched and no production code is written.
+5. Nothing shared is touched, and the app and extension code is written to
+   be kept (D23).
 
 ## Constraints
 
@@ -47,12 +53,17 @@ the [owner's decisions](../wip/2026-12-24-owner-decisions.md).
   processes the spike starts and stops itself.
 - No change to the platform. A missing seam is a result, written down,
   and not patched.
-- No new dependency without approval. What SvelteKit, the extension and
-  the tile rendering need is named and approved before step 1 (open: O92).
+- D23 approves the web framework (SvelteKit with its static adapter) and
+  what the extension needs to install into the platform. Anything beyond
+  these, the tile rendering libraries of step 9 among them, still needs the
+  owner's approval before it is installed.
 - No provider data is committed (TA
   §constraints/no-provider-data-in-repo).
-- The code lives in a folder of its own under `prototypes/` and is
-  thrown away.
+- The web app is written in `web/` and the extension in `ocean/`
+  ([RFC-016](RFC-016-development-and-operations.md) §1; D23). What the spike
+  makes up only to test with (the synthetic entries, the synthetic event row,
+  the place file and relation of step 6, the planted faults, the polygon of
+  step 11) is test data and no part of the site's content.
 
 ## Proposed approach
 
@@ -65,7 +76,8 @@ pins and re-reads the lines that moved.
 ### Step 1: the platform with the extension installed
 
 Stand the platform up from a clean checkout with a start of the `ocean`
-package installed through its entry point, taken from prototype 02.
+package, in `ocean/`, installed through its entry point, taken from
+prototype 02.
 
 - **Measure:** commands needed, time from clean checkout to a healthy
   server, manual fixes.
@@ -94,8 +106,8 @@ by one.
 
 ### Step 3: two prerendered pages
 
-One mission page and one asset page at their addresses, built by
-SvelteKit with the static adapter, with the platform stopped.
+One mission page and one asset page at their addresses, built by the app in
+`web/`, SvelteKit with the static adapter (D23), with the platform stopped.
 
 - **Measure:** build time; size of each page; whether the entry's text is
   in the HTML.
@@ -248,6 +260,16 @@ event page this way is open (O31).
   unknown id says "no such event"; with scripts off, what is readable is
   recorded; both addresses answer 200.
 
+### What the spike leaves
+
+The app in `web/` and the extension in `ocean/`, with the data files of step
+2, are committed as the first commit of Part 1 (D23). The results table is
+filled for that code.
+
+- **Exit (proposed):** from a clean checkout of that commit the extension
+  installs into the pinned platform and the app builds; no test data of the
+  spike is among the site's content.
+
 ### Results
 
 | Step | What | Result | Pass |
@@ -285,9 +307,9 @@ event page this way is open (O31).
 - **Missions and assets only, as v0.1 had it.** Shorter. Set aside: it
   carries the kinds with no data behind them and leaves the job, the
   tiles, their routes and the shell page unrun.
-- **Build the spike as the first part of the real application.** Set
-  aside: code written to find something out is not written to be kept,
-  and the file shapes are not fixed until RFC-004.
+- **A throwaway build in a folder of its own under `prototypes/`, as v0.2
+  proposed.** It leaves the real app free of code written to find something
+  out. Set aside by D23: the spike's code is the start of the real app.
 
 ## Trade-offs
 
@@ -298,13 +320,18 @@ event page this way is open (O31).
 - The spike needs rendering libraries and 30 days of files, which v0.1
   did not.
 - Nothing runs on a phone or on deployment hardware.
+- Code written to find something out is kept, before RFC-004 has fixed the
+  file shapes, so some of it is rewritten in Part 1.
+- The files of step 2 enter the app with facts that have no source yet. A
+  missing source fails the build (D11), so they are sourced before Part 1's
+  gate.
 
 ## Open questions
 
 1. Which platform commit does the spike pin, given that the readings are
    on a batch branch?
-2. May the spike install what it needs, in a folder of its own, and on
-   which list do the dependencies go? (open: O92)
+2. Which rendering libraries does step 9 need? They are beyond what D23
+   approves and wait for the owner's approval.
 3. Is there a build time above which prerendering every entry is
    reconsidered (ADR-003 names build time as a reason to revisit)?
 
@@ -331,6 +358,10 @@ and RFC-016 their first evidence.
 
 ## Changelog
 
+- v0.3 · 2026-12-25 · The spike's code is the start of the real app, in
+  `web/` and `ocean/`, on Orrery's stack, and is the first commit of Part 1,
+  not a throwaway; the framework and the extension's needs are approved, and
+  anything beyond them is not (D23).
 - v0.2 · 2026-12-24 · A thin data slice added (step 9, D14), with a point
   lookup, the database plane and the event shell (steps 11 to 13); the
   source per fact is tested in step 2 (D11); the run per locale (D1) and

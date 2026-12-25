@@ -22,7 +22,10 @@ one pass if Bathys ever takes money ("Shown, marked, each recorded", D16). The o
 candidates are collected, six or more where they exist, from more than one
 source. Each is scored from 1 to 5, every level described with examples, by
 a vision model the owner runs locally, not by a paid service. The hero is
-the highest score at 4 or 5 among pictures that show the thing itself. A
+the highest score at 4 or 5 among pictures that show the thing itself.
+When none reaches 4, a photograph at 3 of 5 that shows the real thing stays
+as the main picture: "Yes: a real photo at 3 stays" (D28). Our drawing
+replaces a photograph only at 2 or below, or when there is none. A
 gallery holds at most five items, the hero included, at most one of them a
 video. The score is evidence: a person looks at the top three, may overrule
 the model, and records why.
@@ -54,9 +57,6 @@ Negative:
 
 ## Not decided here
 
-- What the hero is when nothing reaches 4. The recipe keeps a photograph at
-  3 of the real thing as the hero, and at 2 or below our drawing replaces it.
-  This is the recipe's rule, to be confirmed by the owner, not a decision.
 - Whether a picture whose licence also forbids cropping is shown (open: O70).
 - Whether two items are a minimum for a gallery. The recipe aims at two and
   lets an entry with one good picture have one.
@@ -69,6 +69,9 @@ set in the environment. The mock-up records each choice in
 
 ## Changelog
 
+- 2026-12-25 · Corrected in place (D21): a photograph at 3 of the real thing
+  stays; our drawing replaces it only at 2 or below or when there is none
+  (D28).
 - 2026-12-24 · Corrected in place (D21): non-commercial pictures are shown,
   marked and recorded (D16); the rule for a photograph at 3 is marked as a
   reading to confirm; O70 named.

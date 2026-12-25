@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.7 · 2026-12-24  
+> **Status** · v0.8 · 2026-12-25  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -28,7 +28,7 @@ Claims about the platform's code cite a file and line of the public
 platform repository at commit `d518d9317`, or say "not verified".
 Nothing has been run for this version. V1 is everything the mock-up
 shows: one V1 and one release, built in three parts after the spike (D20;
-§map). D1 to D22 are the answered rows of the
+§map). D1 to D28 are the answered rows of the
 [owner's decisions](../wip/2026-12-24-owner-decisions.md); O-numbers are its
 open rows.
 
@@ -164,12 +164,15 @@ full grid out of it); §contracts/data-dictionary registers them (RFC-014).
 
 ### search-index
 
-A static index of the curated content, built with the site: name, one
-line, address and kind per entry, including glossary terms and data
-sources. It needs no route. Locked: V1 search is this static index (D7).
-Proposed (RFC-012): each record also carries `aliases` (a scientific
-name, an acronym, a former name); one file per locale, named with a
-content hash and fetched when search is first used.
+A static full-text index of the curated content, built with the site:
+name, one line, address and kind per entry, glossary terms and data
+sources among them, and every word of every article and entry. It needs
+no route. Locked: V1 search is a static index (D7) and it is full text
+(D27). Proposed (RFC-012): each record also carries `aliases` (a
+scientific name, an acronym, a former name); per locale the index is split
+into names, words and passages, in files named with a content hash and
+fetched as a search needs them; a result found in the text carries a
+snippet. Its size is not measured.
 
 Platform search over places and events that come from data follows when
 the platform can index an extension's content. By a reading of the
@@ -626,11 +629,17 @@ The file shapes of guided tours belong to RFC-008, after V1.
 
 | Record (mock-up source) | Required | Optional |
 |---|---|---|
-| Picture credit (`img/assets/credits.json`, `img/places/credits.json`), keyed by picture id | `file`, `title`, `author_or_credit`, `licence`, `licence_id` (normalised), `source_page_url`; `licence_url` where the licence asks attribution | `licence_url` otherwise, `non_commercial` (set by hand where the basis is a decision; else derived from `licence_id`), `image_url`, `caption`, `description`, `subject`, `focal` [x, y], `score`, `model_score`, `picked`, `why`, `reason`, `rejected` [page, score, reason] (ADR-007) |
+| Picture credit (`img/assets/credits.json`, `img/places/credits.json`), keyed by picture id | `file`, `title`, `author_or_credit`, `licence`, `licence_id` (normalised), `source_page_url`; `licence_url` where the licence asks attribution; `sha256` of the fetched file for a picture by others (D24) | `licence_url` otherwise, `non_commercial` (set by hand where the basis is a decision; else derived from `licence_id`), `image_url`, `caption`, `description`, `subject`, `focal` [x, y], `score`, `model_score`, `picked`, `why`, `reason`, `rejected` [page, score, reason] (ADR-007) |
 | Video, on an entry | `title`, `credit`, `licence`, `licence_id`, `source`, `embed`, `poster` | `non_commercial` |
 | 3D model (no file in the mock-up) | `id`, `file`, `title`, `author_or_credit`, `licence`, `licence_id`, `licence_basis`, `source_page_url` | `licence_url`, `non_commercial` |
 | Graphics, served (`data/graphics.json`), keyed by graphic id | `file`, `aspect`, `style`, `tool` (names no product), `date`, `prompt`, `modifications`, `reference` (file, url, licence), `check`, `checked_by` | `name`, `sci`, `look`, `labels`, `note`, `length_m` (ADR-008) |
 | Graphics, not served (`docs/recipes/house-graphics-records.json`), keyed by graphic id | `model`, `job_id` | none |
+
+`sha256` is what the fetch command checks a picture by others against (D24;
+§constraints/hermetic-build). The mock-up's records carry none, and most do
+not record the file's own address (`image_url`): 13 of the 39 in
+`img/assets/credits.json` have it and none of the 18 in
+`img/places/credits.json`, counted by a script.
 
 `licence_id`, `non_commercial` and the model record carry D16: a picture or
 model under a non-commercial licence is shown, marked on its credit line
@@ -727,7 +736,6 @@ of the owner's decisions; the others are not in that register.
 | Addresses per locale (RFC-013 proposes `/{locale}/...`) | O81 |
 | Translation of sea and animal names | O82 |
 | Our own job worker or the platform's data jobs first | O91 |
-| Which pictures are committed, and where those by others are kept between fetch and build | O93 |
 | What the Lens shows where there is nothing to mark | O60 |
 | A mission's places: relation `visited` (RFC-004) or a `places[]` field (findings on RFC-002 and RFC-017) | not listed |
 | Which plane's database holds the `ocean` tables (§contracts/data-dictionary) | not listed |
@@ -773,9 +781,16 @@ stays in the plan. (Owner, 2026-12-24, D11 and D19; ADR-011.)
 ### hermetic-build
 
 The build of a commit makes no network call and gives the same output each
-time. Pictures by others and the dataset snapshot are fetched or exported by a
-separate command, whose output is committed or stored beside the repository;
-which of the two is open (O93 asks it for pictures). Proposed here.
+time. What it needs from elsewhere is brought by a separate command run
+before it. Proposed here.
+
+Pictures (D24): our own drawings, renders and the owner's photographs are
+committed after their rights are checked. Other people's pictures are
+fetched from their recorded source, checked against a stored checksum
+(§contracts/curated-files) and kept beside the repository.
+
+D24 covers pictures only. The dataset snapshot is exported by its own
+command; committing it is RFC-016's proposal (§contracts/dataset-snapshot).
 
 ### no-provider-data-in-repo
 
@@ -878,7 +893,7 @@ BA-04 §2.
 | Area | Choice | Status | Record |
 |---|---|---|---|
 | Globe and explorer engine | CesiumJS, no Cesium ion | Locked | ADR-001 |
-| Web framework | SvelteKit with Svelte 5 and TypeScript, Vite, `adapter-static` | Locked | BA-04 §2.1 |
+| Web framework | SvelteKit with Svelte 5 and TypeScript, Vite, `adapter-static`: the stack of the sister project Orrery | Locked | BA-04 §2.1; D23 |
 | Client state | Svelte runes; display modes as an attribute on the root element | Locked | BA-04 §2.4 |
 | Page rendering | Prerendered from authored files; panels call own-origin routes | Locked | ADR-003 |
 | Content source | Files in the web repository, reviewed by commit | Locked | ADR-004 |
@@ -890,7 +905,7 @@ BA-04 §2.
 | Scheduling | The platform scheduler, no Prefect; the worker process is open | Proposed | RFC-001 |
 | Raw data layout | Raw provider files, region aggregates in Postgres | Locked (raw, Postgres); Proposed (grids) | BA-04 §14.3 |
 | Web server | nginx serving the static build and the tiles | Proposed | BA-04 §8 |
-| Search | Static index built with the site; platform search after V1 | Locked (V1) | D7; RFC-012 |
+| Search | Static full-text index built with the site; platform search after V1 | Locked (V1) | D7, D27; RFC-012 |
 | Translation | The owner's translation service at build time, fourteen locales | Locked | ADR-012 |
 | Internationalisation library | Paraglide-js | Proposed | BA-04 §12.2 |
 | Tooling | ESLint, Prettier, Vitest, Playwright, svelte-check | Proposed | BA-04 §2.3 |
@@ -926,17 +941,17 @@ used.
 | RFC-003 | Observation uncertainty: stored and shown | Draft v0.2 | ADR (pending) | Part 2, the data side | OQ-40 |
 | RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.2 | ADRs (pending) | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
 | RFC-006 | MCP: explain, not export (deferred) | Draft v0.2 | ADRs (pending) | After V1 | OQ-16, OQ-17 |
-| RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.5 | ADRs (pending) | Part 1, the static site | none |
+| RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.6 | ADRs (pending) | Part 1, the static site | none |
 | RFC-008 | Guided tours and narration | Draft v0.4 | ADRs (pending) | After V1 | none |
 | RFC-009 | Usage analytics | Draft v0.3 | ADR (pending) | Part 1, the static site | none |
 | RFC-010 | Places of interest on the Globe | Draft v0.5 | ADRs (pending) | Part 3, the Globe | none |
 | RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.2 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
-| RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.2 | ADR (pending) | Part 1, the static site | none |
-| RFC-013 | Translation at build time | Draft v0.2 | ADR (pending) | After V1 | none |
+| RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.3 | ADR (pending) | Part 1, the static site | none |
+| RFC-013 | Translation at build time | Draft v0.3 | ADR (pending) | After V1 | none |
 | RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.2 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
-| RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.2 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
-| RFC-016 | Development and operations | Draft v0.2 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
-| RFC-017 | The spike: one kind end to end, with an exit test of measured results | Draft v0.2 | ADR (pending) | The spike itself | none |
+| RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.3 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
+| RFC-016 | Development and operations | Draft v0.3 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
+| RFC-017 | The spike: one kind end to end, with an exit test of measured results | Draft v0.3 | ADR (pending) | The spike itself | none |
 | RFC-018 | The Lab's engines: what runs in the browser and how it is tested | Draft v0.2 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 
 ### Questions closed by a part of the build or a test
@@ -987,6 +1002,10 @@ RFC row here.
 
 ## Changelog
 
+- v0.8 · 2026-12-25 · The web framework is Orrery's stack (D23); pictures:
+  ours committed, others fetched, checked against a stored `sha256` and kept
+  beside the repository, and the credit record gains that field (D24); search
+  is full text (D27).
 - v0.7 · 2026-12-24 · After the independent review, with D17 to D20. New:
   the Science Lens component (D5), the hermetic-build constraint, the Lens
   vocabulary and region files, routes 21 (dataset freshness) and 22 (Pulse's

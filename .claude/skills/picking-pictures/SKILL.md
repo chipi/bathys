@@ -18,8 +18,8 @@ The order that matters:
 4. Read the result: the final score from 1 to 5, the model's sentence, and any limit that applied.
 5. Look at the top three yourself. The hero is the highest final score at 4 or 5 that shows the thing itself.
 6. Gallery: two to five items, the hero included, at most one video, each adding something different.
-7. Nothing at the bar: a photograph at 3 of the real thing stays (the recipe's rule, not yet confirmed by the
-   owner); at 2 or below, our own drawing or the kind's drawing.
+7. Nothing at the bar: a photograph at 3 of the real thing stays (ADR-007); at 2 or below, or with none, our own
+   drawing or the kind's drawing.
 8. Record score, the model's mark, its sentence, the focal point and your reason in `credits.json`; list the
    rejected ones with reasons.
 

@@ -25,17 +25,17 @@ RFC-005 is not used.
 | [RFC-003](RFC-003-observation-uncertainty.md) | Observation uncertainty: stored and shown | Draft v0.2 |
 | [RFC-004](RFC-004-content-model.md) | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.2 |
 | [RFC-006](RFC-006-mcp.md) | MCP: explain, not export (deferred) | Draft v0.2 |
-| [RFC-007](RFC-007-provenance-manifests-and-credits.md) | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.5 |
+| [RFC-007](RFC-007-provenance-manifests-and-credits.md) | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.6 |
 | [RFC-008](RFC-008-guided-tours-and-narration.md) | Guided tours and narration | Draft v0.4 |
 | [RFC-009](RFC-009-usage-analytics.md) | Usage analytics | Draft v0.3 |
 | [RFC-010](RFC-010-map-places-of-interest.md) | Places of interest on the Globe | Draft v0.5 |
 | [RFC-011](RFC-011-tiles.md) | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.2 |
-| [RFC-012](RFC-012-search.md) | Search: the static index, the platform's search, and what each covers | Draft v0.2 |
-| [RFC-013](RFC-013-translation-at-build-time.md) | Translation at build time | Draft v0.2 |
+| [RFC-012](RFC-012-search.md) | Search: the static index, the platform's search, and what each covers | Draft v0.3 |
+| [RFC-013](RFC-013-translation-at-build-time.md) | Translation at build time | Draft v0.3 |
 | [RFC-014](RFC-014-sources.md) | Sources: each dataset, what is fetched, how often, into which table | Draft v0.2 |
-| [RFC-015](RFC-015-web-application.md) | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.2 |
-| [RFC-016](RFC-016-development-and-operations.md) | Development and operations | Draft v0.2 |
-| [RFC-017](RFC-017-the-spike.md) | The spike: one kind end to end, with an exit test of measured results | Draft v0.2 |
+| [RFC-015](RFC-015-web-application.md) | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.3 |
+| [RFC-016](RFC-016-development-and-operations.md) | Development and operations | Draft v0.3 |
+| [RFC-017](RFC-017-the-spike.md) | The spike: one kind end to end, with an exit test of measured results | Draft v0.3 |
 | [RFC-018](RFC-018-lab-engines.md) | The Lab's engines: what runs in the browser and how it is tested | Draft v0.2 |
 
 The platform's own RFC on non-text content types is written in the
