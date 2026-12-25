@@ -1,6 +1,6 @@
 # RFC-016 — Development and operations: layout, gates, local environment and the platform pin
 
-> **Status** · Draft v0.2  
+> **Status** · Draft v0.3  
 > **TA anchor** · TA §components/stack-folder · TA §components/ocean-extension · TA §components/web-app · TA §constraints/public-only · TA §constraints/one-way-dependency · TA §stack  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-004](RFC-004-content-model.md), [RFC-017](RFC-017-the-spike.md), RFC-015 (the web application), ADR-003, [path to build](../wip/2026-12-24-path-to-build.md) §7.2  
 > **Closes into** · ADR (pending)  
@@ -22,8 +22,12 @@ player's own working session, and Bathys then makes it; a sister project a few
 steps ahead is asked for its experience.
 
 The player is not a public dependency. TA §constraints/public-only allows none
-on it, so what carries over is practice, read and written afresh here, never a
-checkout that the build, the tests or CI needs.
+on it, so the build, the tests and CI never need a checkout of it. Of its
+toolchain, "Copy what is generic" (D25): a file with nothing product-specific,
+such as lint and format configuration or a generic CI skeleton, is copied;
+anything that names the player's services or infrastructure is rewritten.
+D-numbers and O-numbers are rows of the
+[owner's decisions](../wip/2026-12-24-owner-decisions.md).
 
 Claims about the platform below are readings, not runs, at its commit
 `d518d9317`. The sister product's player is not public; what is said of it here
@@ -47,8 +51,10 @@ is its practice in general terms, with no file, line or commit.
 ## Constraints
 
 - Public repository: no host names, keys or deployment configuration.
-- No new dependency without the owner's approval. The tools of TA §stack
-  marked Proposed are not yet approved by any record.
+- No new dependency without the owner's approval. D23 approves the web
+  framework (SvelteKit with its static adapter) and what the extension needs
+  to install into the platform. Anything beyond these needs approval, the
+  tools of TA §stack marked Proposed among them.
 - No provider data in the repository or in test fixtures.
 - The extension imports the platform, never the reverse.
 
@@ -76,6 +82,14 @@ is its practice in general terms, with no file, line or commit.
 
 The names are those of BA-04 §13.1, where they are proposed.
 
+The first scaffold is the spike's ([RFC-017](RFC-017-the-spike.md)): `web/` on
+the stack of the sister project Orrery, SvelteKit with its static adapter, and
+`ocean/`. Its code is kept and is the first commit of part 1 (D23).
+
+`datasets.json` (TA §contracts/dataset-snapshot) is committed (proposed here),
+so CI needs no running platform. D24 is about pictures and does not decide
+this.
+
 ### 2. Make targets and what each gate covers
 
 | Target | Covers | Needs |
@@ -93,12 +107,15 @@ The platform and the player give the pattern. The platform has `format-check`,
 `:2302`, `:2264`). The player has the same kinds of target and keeps its
 application targets in a file of their own.
 
-A target is added with the code it checks, not before.
+A target is added with the code it checks, not before. The player's lint and
+format configuration is copied where it names nothing of the player (D25).
 
 ### 3. CI
 
 One workflow per gate, filtered by path, on GitHub-hosted runners: a public
-repository does not put a contributor's code on self-hosted machines. Each
+repository does not put a contributor's code on self-hosted machines. A generic
+CI skeleton of the player is copied, and what names its services or
+infrastructure is rewritten (D25). Each
 workflow calls the make target and nothing else. Tool versions are pinned. A
 secret scan runs on every pull request (the platform has one,
 `.github/workflows/secret-scan.yml`).
@@ -146,7 +163,8 @@ Bathys carries no patch of its own on a release.
 
 ### 7. The parts of the build, and done
 
-V1 is one release built in three parts (D20). The spike runs before them.
+V1 is one release built in three parts (D20). The spike runs before them, and
+its code is the first commit of part 1 (D23).
 
 | Part | Holds | Platform needed |
 |---|---|---|
@@ -197,24 +215,25 @@ edge. Configuration of any real deployment lives outside this repository.
 
 ## Trade-offs
 
-- Practice copied from the player drifts from it, with nothing to report it.
+- Files and practice copied from the player drift from it, with nothing to
+  report it.
+- A file judged generic can still carry a name of the player, so each copied
+  file is read before it is committed to this public repository.
 - A platform change takes several steps before Bathys can use it.
 - A full `ci` needs a container engine and a browser.
 - Hosted runners are slower for heavy jobs; no time has been measured.
 
 ## Open questions
 
-1. May make targets, workflows and configuration of the player be copied into
-   this public repository, or are they to be rewritten? Open: O90.
-2. What the branches of the two repositories are called and how long they live.
-3. May the pin name a commit that is not yet on the platform's main, during
+1. What the branches of the two repositories are called and how long they live.
+2. May the pin name a commit that is not yet on the platform's main, during
    development? Open: O91.
-4. Which new development dependencies are approved (TA §stack, "Tooling").
-   Open: O92.
-5. What the sister project's experience changes here. It has not been asked.
-6. Are stack tests run on every pull request or before a release only?
-7. Where `datasets.json` is committed, so that CI needs no running platform
-   (TA §contracts/dataset-snapshot).
+3. Which development dependencies beyond the framework and the extension's
+   needs are approved (TA §stack, "Tooling"; D23).
+4. What the sister project's experience changes here. It has not been asked.
+5. Are stack tests run on every pull request or before a release only?
+6. At which path `datasets.json` is committed (§1;
+   TA §contracts/dataset-snapshot).
 
 ## Closing evidence
 
@@ -239,5 +258,10 @@ that need the platform are shown green on real code at part 2.
 
 ## Changelog
 
+- v0.3 · 2026-12-25 · The first scaffold is the spike's, on Orrery's stack,
+  and is kept; the framework and the extension's needs are approved (D23,
+  closes O92 for them). The player's generic toolchain files are copied and
+  the rest rewritten (D25, closes O90). Committing `datasets.json` is stated
+  as this RFC's proposal, apart from D24's pictures.
 - v0.2 · 2026-12-24 · The three parts of the build and what done means for a part (D20); unsourced things absent (D19), a missing source fails the content check (D11); closing slices named; O90 to O92 cited.
 - v0.1 · 2026-12-24 · First draft, in the definition pass.

@@ -136,8 +136,8 @@ drawing of the thing, made by the [house graphics](house-graphics.md) recipe and
 references, or the stand-in drawing of its kind. A weak photograph is not better than a good drawing. The entry
 keeps a note of what was looked for, so the search is not repeated blind.
 
-The rule that a photograph at 3 stays is this recipe's own, not a decision of the owner's: it awaits the owner's
-confirmation ([ADR-007](../adr/ADR-007-how-a-picture-is-chosen.md)).
+The owner decided this (D28; [ADR-007](../adr/ADR-007-how-a-picture-is-chosen.md)): our drawing replaces a
+photograph only at 2 or below, or when there is none.
 
 ### 6. Record the choice
 

@@ -1,6 +1,6 @@
 # RFC-013 — Translation at build time: what is translated, when, and how a page falls back
 
-> **Status** · Draft v0.2  
+> **Status** · Draft v0.3  
 > **TA anchor** · TA §components/translation-step · TA §components/web-app · TA §components/search-index · TA §constraints/rtl-from-day-one · TA §constraints/no-browser-storage  
 > **Related** · [ADR-002](../adr/ADR-002-machine-translation-and-drafted-text.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [ADR-009](../adr/ADR-009-feature-article-length-and-review.md), [RFC-004](RFC-004-content-model.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-012](RFC-012-search.md), [RFC-017](RFC-017-the-spike.md), RFC-015 (the web application), PA §promises/in-your-language  
 > **Closes into** · ADR (pending)  
@@ -104,7 +104,9 @@ this one, pictures by a fetch command, and `datasets.json` by the
 extension's export command (TA §components/ocean-extension). That command
 reads the platform's `ocean` tables and is run before the build by whoever
 updates the credits, not by the build. Its output is committed (proposed,
-RFC-016), and the build reads the committed file.
+RFC-016), and the build reads the committed file. D24 is about pictures (ours
+committed, others fetched and kept beside the repository) and decides neither
+where this file nor where the translations live.
 
 ADR-012 first said the thirteen are translated "at build time". Its wording
 is corrected in place to "before the build, by a command, its output
@@ -141,7 +143,8 @@ the same page under the other prefix, and internal links keep the prefix. The
 site does not redirect on the browser's language; it may offer a link.
 
 While V1 is English only there is no prefix to show, and the choice of address
-form binds nothing already published.
+form binds nothing already published. V1 has no language button; it appears
+when the first translated language goes live (D26).
 
 ### 6. Right to left
 
@@ -206,10 +209,9 @@ time, and the time of a run after a small English change.
 2. Is a quotation shown with a marked translation beside the original?
 3. Who reviews each language, and may a language ship with no human reader?
    (open: O82, for scientific text)
-4. Does V1 show the picker while English is the only language? (open: O80)
-5. Is the text of a correction translated, and if so where does it live, given
+4. Is the text of a correction translated, and if so where does it live, given
    that no translated prose enters the database?
-6. What "stable" means, the gate for the thirteen, and whether they get
+5. What "stable" means, the gate for the thirteen, and whether they get
    their own addresses (open: O81).
 
 ## Closing evidence
@@ -234,6 +236,8 @@ and output size for the pages copied per language; and the translation times.
 
 ## Changelog
 
+- v0.3 · 2026-12-25 · No language button in V1 (D26, closes O80); D24 told
+  apart from the dataset snapshot.
 - v0.2 · 2026-12-24 · After V1 (D1, D20). Translation runs before the build
   and ADR-012's wording is corrected to say so (D21); the hermetic
   build and the one account of `datasets.json` are cited; open questions

@@ -30,12 +30,41 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D20 | The order of the one build | "Static part first, then data": part 1 is the site built from files (Home, the Atlas with its five catalogues, feature articles, Science with the Lens, the Lab, Sources, search); part 2 is the platform side (jobs, tables, routes, Pulse and events); part 3 is the Globe on the real engine with its layers. One V1 and one release; each RFC closes at its part. Closes O94 | The definition set §4; TA `map`; ADR-011; every RFC's closing slice |
 | D21 | The ADRs of this pass that later answers overtook | "Correct in place, this once": ADR-003 to ADR-012 are drafts of the definition pass and are corrected directly, each with a Changelog line. The append-only rule applies from the sign-off of the set | ADR-003 to ADR-012, each with a Changelog line |
 | D22 | Private repository details that reached this repository's history | "Leave the history": the file names and commit id stay in the earlier versions; no rewrite | none |
-| D23 | May the spike install the web framework and what the extension needs? | "Yes, as the start of the real app": they are installed where the real web app and the extension will live, so the spike's code is the first commit of part 1 and not a throwaway. The stack is the sister project Orrery's (SvelteKit with its static adapter). Closes O92 | RFC-017, RFC-016, RFC-015 (not yet) |
-| D24 | Where do pictures live for the real build? | "Ours committed, others fetched before the build": our own drawings, renders and the owner's photographs are committed after their rights are checked; other people's pictures are fetched by a separate command from their recorded source, checked against a stored checksum, and kept beside the repository. Closes O93 | TA §constraints/hermetic-build, RFC-015, RFC-007 (not yet) |
-| D25 | May the player's toolchain files be copied into this public repository? | "Copy what is generic": files with nothing product-specific (lint and format configuration, a generic CI skeleton) are copied; anything that names the player's services or infrastructure is rewritten. Closes O90 | RFC-016 (not yet) |
-| D26 | Does V1 show the language button? | "Hidden until a second language is ready": V1 has no language button; it appears when the first translated language goes live. Closes O80 | UXS-003, IA, RFC-013 (not yet) |
-| D27 | What does V1 search find? | "Full text": every word of every article and entry is searchable, not only names and one line. Closes O54 | RFC-012, UXS-003 (not yet) |
-| D28 | A photograph at 3 of 5 that shows the real thing | "Yes: a real photo at 3 stays": our drawing replaces a photograph only at 2 or below, or when there is none. Confirms the recipe's rule | ADR-007, the picking-pictures recipe (not yet) |
+| D23 | May the spike install the web framework and what the extension needs? | "Yes, as the start of the real app": they are installed where the real web app and the extension will live, so the spike's code is the first commit of part 1 and not a throwaway. The stack is the sister project Orrery's (SvelteKit with its static adapter). Closes O92 | RFC-017, RFC-016, RFC-015, TA §stack |
+| D24 | Where do pictures live for the real build? | "Ours committed, others fetched before the build": our own drawings, renders and the owner's photographs are committed after their rights are checked; other people's pictures are fetched by a separate command from their recorded source, checked against a stored checksum, and kept beside the repository. Closes O93 | TA §constraints/hermetic-build, RFC-015, RFC-007 |
+| D25 | May the player's toolchain files be copied into this public repository? | "Copy what is generic": files with nothing product-specific (lint and format configuration, a generic CI skeleton) are copied; anything that names the player's services or infrastructure is rewritten. Closes O90 | RFC-016 |
+| D26 | Does V1 show the language button? | "Hidden until a second language is ready": V1 has no language button; it appears when the first translated language goes live. Closes O80 | UXS-003, IA, RFC-013 |
+| D27 | What does V1 search find? | "Full text": every word of every article and entry is searchable, not only names and one line. Closes O54 | RFC-012, TA, IA |
+| D28 | A photograph at 3 of 5 that shows the real thing | "Yes: a real photo at 3 stays": our drawing replaces a photograph only at 2 or below, or when there is none. Confirms the recipe's rule | ADR-007, the picking-pictures recipe |
+| D29 | Wrecks, vents and 3D models in V1 | "Curated places only; layers and models after": V1 shows the wrecks, reefs and vents that have entries, as highlights and Atlas entries; the bulk layers and walk-around 3D models come after V1, each when its source and licence are read. Closes O23 | RFC-010, RFC-011, TA routes 12 and 13, PRD-001 |
+| D30 | Currents, chlorophyll and the water column | "Surface only, global, daily": surface currents and chlorophyll as global daily layers once their terms are read; the water column comes after V1. Closes O24 | RFC-011, RFC-014, PRD-001, UXS-004 |
+| D31 | The time range | "Whole record since 1981": the full history is loaded once before release, then a day is added each day. Closes O25 | RFC-001, RFC-014 |
+| D32 | Globe details | "Six buttons; source stays on a phone": the six views stay, and on a phone the source under each layer switch stays visible. Closes O26 | UXS-004, the mock-up |
+| D33 | An event's page | "Shell plus a preview image per event": all events share one prebuilt page filled in the browser, and the platform draws a share picture per event so a shared link previews properly. The platform's seam for this is not verified. Closes O31 | RFC-015, RFC-002, TA |
+| D34 | "This month in the ocean" | "The six-source strip": the strip of BA-02 §4, six sources, in V1. It is not drawn in the mock-up yet. Each source ships when its terms are read (D19). Closes O32 | PRD-002, UXS-005, RFC-014, RFC-001, the mock-up |
+| D35 | When data is late | "Always show the state": every data block shows a small state mark: current, late or unavailable. Not drawn in the mock-up yet. Closes O33 | UXS-005, UXS-002, UXS-003, RFC-001, the mock-up |
+| D36 | The provider's error estimate | "In the evidence panel only": the main figure stays clean; its evidence shows the estimate; it is stored from the first day. Closes O34 | RFC-003, UXS-003 |
+| D37 | The heatwave baseline | After the research ([note](../research/2026-12-25-heatwave-baselines.md)) and one question back from the owner on what a baseline is: "Reader can switch: 1982-2011 or 1991-2020". Detection runs against both; a switch on Pulse and the event page chooses; every figure names its baseline. The anomaly maps keep the provider's 1971 to 2000. Closes O30 | RFC-014, TA, PRD-002, UXS-005, the mock-up |
+| D38 | Stories in V1 | "All eighteen", then, asked how that sits with D39: "Yes: six of each first, reassess, then on to eighteen". V1's goal is all eighteen stories; six stories and six feature articles are written first in their two forms and reviewed side by side before the other twelve. Closes O40 | PRD-003, the writing plan |
+| D39 | Story and feature article: one form or two? | In the owner's words: "Lets make actually first set differently with maybe 6 each and then re-assess". Two forms for the first set; the form of the rest is decided at the reassessment. O42 stays open until then | UXS-006, UXS-001 |
+| D40 | Operators with no organization entry | "Every operator gets an entry": all seven, a person and two partnerships included. Closes O51 | RFC-004, the catalogue |
+| D41 | The address when the platform gives an object its own id | "Our address stays forever": the platform's id is stored beside the entry as a second key. Closes O52 | RFC-004, TA §contracts/atlas-id |
+| D42 | What a reader sees of a correction | "Checked date only": an entry shows when it was last checked; the history is in the public repository. Closes O53 | RFC-004, RFC-007, UXS-002 |
+| D43 | The Science Lens on a page with nothing to mark | "Every page gets at least one note before V1": the empty message stays as a safety net; an empty Lens on a launch page is a gap to fill. Closes O60 | PRD-005, UXS-003 |
+| D44 | The Lab's place | "Move the sliders into Science until the simulator exists": V1 has no Lab item in the bar; the two instruments sit in the Science chapters on light and pressure; the Lab returns with the simulator. Amends D4 and D10. Closes O61 | IA, UXS-003, UXS-007, UXS-008, PRD-006, RFC-018, the mock-up |
+| D45 | The six words on the Science page | "Write a '101' for each": Light, Pressure, Sound, Temperature, Chemistry and Life each get an opener like "Light, 101" before V1. Five to research, write and review. Closes O62 | UXS-007, PRD-005, the writing plan |
+| D46 | Pale aqua and teal-leaning grounds | "Only strong turquoise is ruled out": pale mint text and dark teal-leaning grounds stay. Closes O63 | IA §shared-tokens, every UXS |
+| D47 | The Library and Credits | "Library = sorted sources; Credits = pictures and data": the Library groups every source by kind, sorted before V1, without the audit's codes; Credits lists pictures and datasets with licence and credit. Closes O64 | PRD-007, UXS-009, RFC-007 |
+| D48 | Non-commercial videos; pictures that forbid derivatives | "Both shown like any other": a crop for layout is treated as display. Closes O70 | RFC-007, ADR-007 |
+| D49 | The Colophon and our drawings | "One statement per section, no briefs": the briefs and check notes stay in the repository beside the recipe, not on the site. Closes O71 | ADR-008, RFC-007, UXS-009, the mock-up |
+| D50 | Search words and analytics | "No": search words are never sent anywhere. Closes O72 | RFC-009 |
+| D51 | Protected areas' terms | "Ship after the terms are read in full": the layer is absent until the provider's current terms are read and the reading written down. Closes O73 | RFC-011, RFC-014 |
+| D52 | The other thirteen languages | "Language in the address; stable = one quiet month": `/{locale}/...` with English unprefixed; "stable" is one month public with no change beyond corrections. Closes O81 | RFC-013, RFC-015, ADR-012 |
+| D53 | Translating names; publishing unreviewed | "Names translated where an official one exists; public with a notice": the scientific name always beside an animal; ship and expedition names never translated; an unreviewed language says so on each page. Closes O82 | RFC-013 |
+| D54 | Running the daily jobs | In the owner's words: "Everything that is defined and stored inside platform is also refreshed from within platform". Asked what that means for a worker of our own: "Inside the platform's code, but our own process may start it for now". The jobs are the platform's job definitions and write its run records; until the platform schedules them in its public mode, a small process of ours triggers them. Closes O91 | RFC-001, RFC-016 |
+| D55 | The second sea imagery set | "Compare side by side, then keep one": the same six views rendered with each set, the owner picks, one ships. O95 stays open until the comparison | RFC-011 |
+| D56 | Do our renders count as ours to commit? | "Finished pictures yes, tiles and grids no": a finished picture we rendered for a page is committed with its sources credited; tile sets and data grids never are. Refines D24 | TA §constraints, RFC-015, RFC-007 |
+| D57 | The Globe card's second link | "Keep it where the layer exists": "Show all" shows only on a card whose layer is live in V1. Refines D17 | UXS-004, the mock-up |
 
 ## Already said by the owner, found when the writers asked
 
@@ -55,72 +84,48 @@ same thing. Grouped by what they hold up; asked in this order.
 
 | # | Question | What waits on it |
 |---|---|---|
-| O23 | Wreck and vent record layers, and wreck and reef 3D models: in V1? The Globe mock-up has neither; BA-04 says the owner wants models from the start | RFC-010, RFC-011, routes 12 and 13 |
-| O24 | Currents, chlorophyll and the water column: which places, depths and days must V1 show? | RFC-011, RFC-014 |
-| O25 | The time control: only the days V1 has data for, or the record since 1981 loaded before release? | RFC-001, RFC-014 |
-| O26 | Six side buttons (mock-up) or three (PRD-001)? May a phone hide the source under each layer switch? | UXS-004 |
 
 ### Pulse and events
 
 | # | Question | What waits on it |
 |---|---|---|
-| O30 | The heatwave baseline. Asked 2026-12-25; the owner's answer: "Research it first". A comparison of what the main heatwave services use is being written | RFC-014, PRD-002, UXS-005 |
-| O31 | An event's page cannot be prerendered from files. May it be a shell filled in the browser, with no link preview? | RFC-015, D3 |
-| O32 | "This month in the ocean": the drawn chart, or the six-source strip of BA-02 §4? | PRD-002, RFC-001, RFC-014 |
-| O33 | When a source is late or a job fails, is the date on the value enough, or does the page say the data is late? | RFC-001, UXS-005 |
-| O34 | Is the provider's error estimate shown in V1's evidence panel? The mock-up does not draw it | RFC-003 |
 
 ### Stories
 
 | # | Question | What waits on it |
 |---|---|---|
-| O40 | How many stories does V1 ship, and which? The mock-up counts 18 and writes part of one | PRD-003, UXS-006, the writing plan |
-| O42 | Should a story look like a feature article, or stay a different thing? | UXS-006, UXS-001 |
+| O42 | Should a story look like a feature article? Decided for the first six of each (two forms, D39); the rest at the reassessment | UXS-006, UXS-001 |
 
 ### Atlas and content
 
 | # | Question | What waits on it |
 |---|---|---|
 | O50 | Are a heatwave, a float and an institute places? Asked 2026-12-25; the owner set it aside, in his words: "Lets ignore heatwaves and floats for now". Not decided; the institute was not answered | RFC-004, PRD-004 |
-| O51 | Must every operator be an organization entry with sources? Seven operator keys have none, and two are partnerships | RFC-004 |
-| O52 | When the platform gives an object its own id, does the Bathys address stay? | RFC-004, TA §contracts/atlas-id |
-| O53 | Does a reader see what was corrected on an entry, or only when it was checked? | RFC-004, RFC-007 |
 
 ### Science, Lab and the shell
 
 | # | Question | What waits on it |
 |---|---|---|
-| O60 | What does the Science Lens show where there is no chapter? (Drawn in the mock-up: it says nothing on the page has a note yet.) | PRD-005, UXS-003 |
-| O61 | Does the Lab keep its own place in the bar with two sliders? | IA, UXS-003, PRD-006 |
-| O62 | What do the other five words of the Science section row open, or is the row removed? | UXS-007 |
-| O63 | Does the pale aqua of the event figures (`#bdf6e6`) count as the turquoise that is ruled out? | Every UXS |
-| O64 | Is the Library the link audit, the reading room, or both? What does Credits list beyond pictures? | PRD-007, UXS-009 |
 
 ### Rights and provenance
 
 | # | Question | What waits on it |
 |---|---|---|
-| O70 | Are non-commercial videos shown, and pictures whose licence also forbids cropping? | RFC-007 |
-| O71 | May a served drawing record keep the brief and the checker's line? Does the Colophon print a brief per drawing or speak by section? | ADR-008, RFC-007, UXS-009 |
-| O72 | May the words a visitor types into search be sent to analytics? | RFC-009 |
-| O73 | Protected areas: is drawing them into tiles and answering point lookups within the provider's terms as read? | RFC-011, RFC-014 |
 
 ### Languages
 
 | # | Question | What waits on it |
 |---|---|---|
-| O81 | Do the other thirteen get their own addresses (`/{locale}/...`)? What does "stable" mean? | RFC-013, RFC-015 |
-| O82 | Are sea names and common animal names translated? May a language go public before a reader of it has checked its scientific text? | RFC-013 |
 
 ### How the build runs
 
 | # | Question | What waits on it |
 |---|---|---|
-| O91 | Jobs: our own worker now, or build the platform's data jobs first? May the platform pin name a commit not yet on its main branch? | RFC-001, RFC-016 |
-| O95 | The second sea imagery set (956 MB): ship it, replace the older one, or leave it out? | RFC-011 |
+| O95 | The second sea imagery set: waits for the side-by-side comparison (D55) | RFC-011 |
 
 ## Changelog
 
+- 2026-12-25 · The owner went through every open question as a survey: D29 to D57. D29 to D57 are not yet written into the documents; the "written into" column names where each belongs. Open after it: O42 and O95, both waiting on a comparison, and O50, set aside.
 - 2026-12-25 · D26 to D28 answered; the heatwave baseline goes to research first.
 - 2026-12-25 · D23 to D25 answered; O50 set aside by the owner.
 - 2026-12-25 · The "written into" cells brought up to date after the second revision.

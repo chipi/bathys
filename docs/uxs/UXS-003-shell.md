@@ -1,6 +1,6 @@
 # UXS-003 — The shell and the Science Lens
 
-> **Status** · Draft v0.2 · 2026-12-25  
+> **Status** · Draft v0.3 · 2026-12-25  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/mockup.js`, `base.css`, `flavors.css`,
 > read on the pages of `web/mockup/`)  
 > **IA anchor** · IA §topbar-patterns/global-bar · IA §topbar-patterns/mobile-bottom-bar · IA §shell-regions ·
@@ -23,8 +23,9 @@ fixes both once, so that no surface draws its own bar, its own search or its own
 
 ## Scope
 
-In scope · the top bar (wordmark, seven surface labels, Lens button, search button, language button), the phone's
-bottom bar and its "More" sheet, the search dialog, the language menu, the evidence drawer and its marker, the footer,
+In scope · the top bar (wordmark, seven surface labels, Lens button, search button, and after V1 the language
+button), the phone's bottom bar and its "More" sheet, the search dialog, the language menu (after V1), the evidence
+drawer and its marker, the footer,
 and the Science Lens: its button, its marks and its note panel.  
 Non-goals · anything inside a page; the Globe's controls (UXS-004); the Atlas entry panel and the gallery (UXS-002);
 how Science looks when a reader arrives from a Lens note (UXS-007). The strip at the top of each mock-up page that
@@ -35,10 +36,11 @@ how the shell is built, to RFC-015. Which things on a page the Lens marks, and i
 
 Not drawn, so not specified: a skip link; a loading or failed search; search on the full screen of a phone; an
 mark inside a dialog, the evidence drawer or a chart; where the note stands while an entry's panel is open (the
-mock-up leaves it behind the panel's scrim); a depth indicator on the right edge (BA-05 §6.1).
+mock-up leaves it behind the panel's scrim); a depth indicator on the right edge (BA-05 §6.1); the snippet of a search
+result found by a word inside the text (D27; RFC-012), which the mock-up's dialog does not have.
 
-Open (O80): whether V1, which is public in English (D1), shows the language button and menu. They are specified here as
-drawn. The other thirteen languages follow after V1 (D1).
+After V1: the language button and menu. V1 has no language button; it appears when the first translated language goes
+live (D26). They are specified here as drawn.
 
 ## Theme
 
@@ -96,12 +98,12 @@ Below 900px
 
 | Region | Rule |
 |---|---|
-| Top bar | At least 60px high, padding 10px by `--gutter`, 24px between parts, `--bar-bg` over a bottom hairline. It scrolls away with the page. Order from the left: wordmark, labels, Lens, search, language. |
+| Top bar | At least 60px high, padding 10px by `--gutter`, 24px between parts, `--bar-bg` over a bottom hairline. It scrolls away with the page. Order from the left: wordmark, labels, Lens, search, and after V1 language (D26). |
 | Surface labels | From 900px only. GLOBE, PULSE, STORIES, ATLAS, SCIENCE, LAB, DATA in the label family, upper case, 0.76rem, weight 600, letter-spaced 0.12em, `--muted`, 22px apart, each with a 2px underline that is transparent until current. |
 | Lens button | A pill at least 44px high and wide: a target sign (two circles and four ticks, 18px) and the word "Lens", 0.85rem `--muted`, hairline border. Below 900px the sign alone, without border. |
 | Search button | A pill at least 44px high: a magnifier and "Search", `--muted`, hairline border, at least 200px wide from 900px. Below 900px the magnifier alone, without border. |
-| Language button | A pill with the current language's short code in the mono family, 0.78rem, `--ink`, hairline border. |
-| Language menu | 250px wide, under the button's right edge, radius 14px, `--drawer-bg`, a shadow. Fourteen languages, each in its own name, two to a row; the current one in `--accent`. |
+| Language button | After V1 (D26). A pill with the current language's short code in the mono family, 0.78rem, `--ink`, hairline border. |
+| Language menu | After V1 (D26). 250px wide, under the button's right edge, radius 14px, `--drawer-bg`, a shadow. Fourteen languages, each in its own name, two to a row; the current one in `--accent`. |
 | Bottom bar | Below 900px only, fixed to the bottom above the device's safe area, five equal columns, `--bar-bg` with the bar blur and a top hairline. Each item is at least 56px high: a 22px line icon over its name (Globe, Pulse, Stories, Atlas, More), 0.72rem, weight 600, `--muted`. The page leaves 64px below itself for it. |
 | "More" sheet | Fixed just above the bottom bar, 8px from each side, radius 14px, sheet ground, hairline border, a shadow upward, no scrim. Three rows at least 56px high, a name in bold `--ink` over a line in `--muted` 0.82rem: Science, "Chapters and the glossary"; Lab, "Light and pressure, by hand"; Sources and credits, "Where every number and picture comes from". |
 | Search dialog | Centred, `min(680px, viewport - 32px)` wide and at most `min(78vh, 720px)` high, radius 16px, `--drawer-bg`, hairline border, over the search scrim. Top: a borderless field at 1.1rem with a small "Esc" key sign, over a hairline. Middle: the results, scrolling. Bottom: a line of help over a hairline. |
@@ -171,8 +173,8 @@ Static appearance per state. No timing and no transitions.
 - [ ] Every page has the same top bar; below 900px it also has the bottom bar, and at 900px and up it does not.
 - [ ] The current surface is marked in the top bar and in the bottom bar.
 - [ ] On a phone, Science, Lab, and Sources and credits are each two presses away: "More", then its row (D10).
-- [ ] The language button and menu look as specified wherever they are shown; whether a V1 page shows them is open
-  (O80).
+- [ ] A V1 page shows no language button (D26).
+- [ ] After V1, the language button and menu look as specified.
 - [ ] The footer is on every page but the Globe, with no report link and no sample sentence.
 - [ ] With the Lens on, every mark has a number and the note names the same number.
 - [ ] With an entry's panel open, its marks and their note can be seen and used.
@@ -185,6 +187,8 @@ Static appearance per state. No timing and no transitions.
 
 ## Changelog
 
+- v0.3 · 2026-12-25 · The language button and menu are after V1 (D26, closes O80); the snippet that full-text search
+  calls for (D27) is named as not drawn.
 - v0.2 · 2026-12-25 · Realigned to the redrawn mock-up: the Lens mark as an outline with its number as a separate
   control, keyboard and spoken name included; marks inside an open panel; `lens=on` named (D5); the language button's
   place in V1 left open (O80); D1, D9 and D10 cited. Blocking a marked control and the two keyboard and spoken-name
