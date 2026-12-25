@@ -34,7 +34,9 @@ A subject becomes a story only if all of these hold. If one fails, it is a featu
 - One question that begins with why or how, and is not settled, or has an answer that surprises.
 - Three to five named ideas about the answer, listed before writing, and marked as a chain (each link depends on
   the one before) or as rivals (each could be true alone).
-- At least one idea that somebody tested, with a result, and at least one that stays open.
+- At least two ideas that somebody tested, with a result, at the story's own place or event, and at least one
+  that stays open. Ideas tested only elsewhere, or not at all, get a sentence each, not a chapter.
+- At most one test chapter rests on a result that an article beside it already prints.
 - No feature article or science article already asks the same question. A section of an article that asks it
   counts; a sentence in passing does not.
 - A story shares at most a fifth of its facts with any one article, and links to it for the rest. A fact is one
@@ -57,8 +59,8 @@ Written before the story, as `docs/research/YYYY-MM-DD-story-<id>.md`, listed in
 the Research part of `mkdocs.yml`. It holds, in this order:
 
 - The question in one line, and why it is a real question: what else could be the answer.
-- **A numbers ledger.** Every number the story may print, each with what was counted, where, when, by whom, and
-  the share behind any headline figure. The murre story printed "most were found by volunteers" where the table
+- **A numbers ledger.** Every number the story may print, each with what was counted, where, when, by whom, the
+  share behind any headline figure, its denominator, and what could bias it. The murre story printed "most were found by volunteers" where the table
   it rested on gave a quarter; the ledger is where that is caught.
 - The opening scene: two candidates, each with its date, place, a named observer, what they saw, one number
   checked as a count or a rate, and a quotation copied with the sentences around it.
@@ -112,7 +114,8 @@ a little short of its range where the story has five tests.
 |---|---|---|
 | Opening | 100 to 180 | A dated scene with a named observer and one number, then the question |
 | What is observed | 180 to 280 | The puzzle measured, with one chart of real data and who counted what share |
-| Tests, three to five chapters | 180 to 280 each | One idea each: the idea, who checked it, where and on how many, the result, what does not fit, a verdict line |
+| Tests, three or four chapters | 200 to 280 each | One idea each: the idea, who checked it, where and on how many, the result, what could bias it, what does not fit, a verdict line |
+| Untested ideas, optional | up to 120 together | One sentence each |
 | Aftermath, optional | up to 120 | What happened since |
 | What would settle it | 120 to 200 | The observation nobody has; one thing known, one unknown; the scorecard. Nothing new |
 
@@ -136,6 +139,8 @@ a little short of its range where the story has five tests.
 
 What the reviews of the first two stories found. Check each before handing over:
 
+- **A result with its bias left out.** Sharks tagged at one corner and then heard at that corner show little.
+  Every test in the pack and in the story answers "what could bias this?".
 - **A share told as "most".** Look the share up in the ledger.
 - **A rate told as a count,** or two sources that give different figures for one scene: print both, or the safer.
 - **A sentence that contradicts the scorecard.** "Not caught in a storm" beside a verdict of Open for storms.
