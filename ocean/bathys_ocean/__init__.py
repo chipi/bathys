@@ -32,9 +32,12 @@ def _job_kinds() -> dict:
 
 
 def _cli() -> dict:
-    from . import jobs
+    from . import curated, jobs
 
-    return {"oisst-fetch": CliCommand(parse=jobs.parse, run=jobs.run_cli)}
+    return {
+        "oisst-fetch": CliCommand(parse=jobs.parse, run=jobs.run_cli),
+        "curated-import": CliCommand(parse=curated.parse, run=curated.run_cli),
+    }
 
 
 EXTENSION = Extension(
