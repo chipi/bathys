@@ -10,17 +10,17 @@
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, w, h) => `<a class="chip${kind(h)}" href="${h}">${w}</a>`)
     .replace(/\s*\{ev:([a-z0-9-]+)\}/g, (_, k) => { const e = s.evidence[k]; return e ? `<button class="ev" type="button" aria-label="Evidence" data-claim="${esc(e[0])}" data-obs="${esc(e[1])}" data-src="${esc(e[2])}"></button>` : ""; });
   // A line of published values: [[label, value], ...]. The values are also given as a list, for readers who cannot see the line.
-  const lineChart = (x) => { const W = 720, H = 260, L = 46, R = 12, T = 12, B = 30, v = x.rows.map((r) => r[1]), lo = x.min ?? Math.min(...v), hi = x.max ?? Math.max(...v);
+  const lineChart = (x) => { const W = 720, H = 260, L = 46, R = 12, T = 12, B = 30, v = x.rows.map((r) => r[1]).filter((n) => n !== null), lo = x.min ?? Math.min(...v), hi = x.max ?? Math.max(...v);
     const X = (k) => L + (W - L - R) * k / (x.rows.length - 1), Y = (n) => T + (H - T - B) * (1 - (n - lo) / (hi - lo)), ticks = [lo, (lo + hi) / 2, hi];
     const every = Math.ceil(x.rows.length / 8);
     return `<figure class="s-chart s-line"><p class="label">${esc(x.title)}</p><p class="stamp">${esc(x.unit)}</p>
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(x.alt || x.title)}">
         ${ticks.map((t) => `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" class="s-grid"/><text x="${L - 6}" y="${Y(t) + 4}" text-anchor="end" class="s-tick">${esc(Number(t.toFixed(2)))}</text>`).join("")}
         ${x.mark ? `<line x1="${L}" x2="${W - R}" y1="${Y(x.mark[0])}" y2="${Y(x.mark[0])}" class="s-markline"/>` : ""}
-        <polyline fill="none" class="s-path" points="${x.rows.map((r, k) => `${X(k).toFixed(1)},${Y(r[1]).toFixed(1)}`).join(" ")}"/>
+        ${x.rows.reduce((runs, r, k) => { if (r[1] === null) runs.push([]); else runs[runs.length - 1].push(`${X(k).toFixed(1)},${Y(r[1]).toFixed(1)}`); return runs; }, [[]]).filter((run) => run.length).map((run) => `<polyline fill="none" class="s-path" points="${run.join(" ")}"/>`).join("")}
         ${x.rows.map((r, k) => (k % every === 0 || k === x.rows.length - 1 ? `<text x="${X(k)}" y="${H - 8}" text-anchor="middle" class="s-tick">${esc(r[0])}</text>` : "")).join("")}
       </svg>${x.mark ? `<p class="stamp s-mark">The dashed line marks ${esc(x.mark[1])}: ${esc(x.mark[0])}.</p>` : ""}
-      <details class="s-values"><summary class="stamp">The values</summary><p class="stamp">${x.rows.map((r) => `${esc(r[0])}: ${esc(r[1])}`).join(" · ")}</p></details>
+      <details class="s-values"><summary class="stamp">The values</summary><p class="stamp">${x.rows.map((r) => `${esc(r[0])}: ${r[1] === null ? "no full year" : esc(r[1])}`).join(" · ")}</p></details>
       <figcaption class="stamp">${esc(x.caption)} ${esc(x.source)}.</figcaption></figure>`; };
   const exhibit = (x) => !x ? "" : x.type === "line" ? lineChart(x) : x.type === "bars"
     ? `<figure class="s-chart s-bars"><p class="label">${esc(x.title)}</p><p class="stamp">${esc(x.unit)}</p><ul${x.mark ? ` style="--mark:${(x.mark[0] / x.max) * 100}%"` : ""}>${x.rows.map(([l, v, u]) => `<li><span>${esc(l)}</span><i><b style="width:${Math.max(0.6, (v / x.max) * 100)}%"></b>${Array.isArray(u) ? `<s style="left:${(u[0] / x.max) * 100}%;width:${((u[1] - u[0]) / x.max) * 100}%" title="${esc(u[0])} to ${esc(u[1])}"></s>` : ""}${x.mark ? "<u></u>" : ""}</i><em>${esc(v)}${u === undefined ? "" : Array.isArray(u) ? ` <small>${esc(u[0])}–${esc(u[1])}</small>` : ` <small>(${esc(u)})</small>`}</em></li>`).join("")}</ul>${x.mark ? `<p class="stamp s-mark">The line marks ${esc(x.mark[1])}: ${esc(x.mark[0])}.</p>` : ""}<figcaption class="stamp">${esc(x.caption)} ${esc(x.source)}.</figcaption></figure>`
