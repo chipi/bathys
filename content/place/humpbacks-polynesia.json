@@ -190,6 +190,30 @@
       "label": "Capella et al. 2018, Endangered Species Research: killer whale attacks on humpback whales (abstract)",
       "url": "https://int-res.com/abstracts/esr/v37/p207-218",
       "kind": "paper"
+    },
+    {
+      "id": "s21",
+      "label": "Schulze et al. 2022, Royal Society Open Science: Humpback whale song revolutions continue to spread from the central into the eastern South Pacific",
+      "url": "https://europepmc.org/articles/PMC9428538",
+      "kind": "paper"
+    },
+    {
+      "id": "s22",
+      "label": "Tribunal administratif de la Polynésie française: rôle de l’audience publique du 24/07/2026, 10 heures (in French)",
+      "url": "https://polynesie-francaise.tribunal-administratif.fr/Media/mediatheque-ta-polynesie-francaise/documents/2026/juillet/20260724-10h.pdf",
+      "kind": "agency"
+    },
+    {
+      "id": "s23",
+      "label": "TNTV News, 25 July 2026: Le tribunal déboute 5 prestataires qui contestaient les modalités d’attribution des autorisations d’approche des baleines (in French)",
+      "url": "https://www.tntvnews.pf/polynesie/justice/le-tribunal-deboute-5-prestataires-qui-contestaient-les-modalites-dattribution-des-autorisations-dapproche-des-baleines/",
+      "kind": "report"
+    },
+    {
+      "id": "s24",
+      "label": "Office français de la biodiversité: Lutter contre les risques de collisions dans les eaux polynésiennes (in French)",
+      "url": "https://ofb.gouv.fr/actualites/lutter-contre-les-risques-de-collisions-dans-les-eaux-polynesiennes",
+      "kind": "agency"
     }
   ],
   "relations": [],

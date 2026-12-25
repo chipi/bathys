@@ -234,6 +234,12 @@
       "label": "NOAA Fisheries: killer whale",
       "url": "https://www.fisheries.noaa.gov/species/killer-whale",
       "kind": "agency"
+    },
+    {
+      "id": "s29",
+      "label": "NOAA Fisheries, 2023: Sharper Picture of Salmon in the Ocean Resets Threshold for Fishing Limits",
+      "url": "https://www.fisheries.noaa.gov/feature-story/sharper-picture-salmon-ocean-resets-threshold-fishing-limits",
+      "kind": "agency"
     }
   ],
   "relations": [],
