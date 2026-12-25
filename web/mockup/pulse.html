@@ -21,8 +21,8 @@
       <div class="seg" role="group" aria-label="Range"><button type="button" aria-pressed="true">Today</button><button type="button">30 d</button><button type="button">1 y</button><button type="button">Since 1981</button></div></div>
     <div class="orbit">
       <ul class="orbit-figs orbit-l">
-        <li class="of of-1"><span class="label">Global mean anomaly</span><span class="fig num">+0.61 °C</span><span class="delta num">+0.04 on last week</span><span class="stamp">as of 22 Dec 2026 · OISST v2.1</span></li>
-        <li class="of of-2"><span class="label">Area in marine heatwave</span><span class="fig num">21 %</span><span class="delta num">+2 pts on last week</span><span class="stamp">as of 22 Dec 2026 · Bathys detection</span></li>
+        <li class="of of-1"><span class="label">Global mean anomaly</span><span class="fig num">+0.61 °C</span><span class="delta num">+0.04 on last week</span><span class="stamp"><b class="st st-current">current</b> as of 22 Dec 2026 · OISST v2.1</span></li>
+        <li class="of of-2"><span class="label">Area in marine heatwave</span><span class="fig num" data-b1="21 %" data-b2="14 %">21 %</span><span class="delta num" data-b1="+2 pts on last week" data-b2="+1 pt on last week">+2 pts on last week</span><span class="stamp"><b class="st st-current">current</b> as of 22 Dec 2026 · Bathys detection · <span data-bname>against 1982–2011</span> <span class="sample">sample</span></span></li>
       </ul>
       <figure class="orbit-globe">
         <div class="anom">
@@ -35,15 +35,16 @@
         <figcaption class="stamp">NOAA OISST v2.1 · 22 Dec 2026 · 0.25° grid <span class="sample">sample</span><br>Globe: Our render · GEBCO 2026, NASA Blue Marble, Sentinel-2 · © OpenStreetMap contributors</figcaption>
       </figure>
       <ul class="orbit-figs orbit-r">
-        <li class="of of-3"><span class="label">Bleaching alerts active</span><span class="fig num">37</span><span class="delta num">−5 on last week</span><span class="stamp">as of 21 Dec 2026 · source to verify</span></li>
-        <li class="of of-4"><span class="label">Arctic sea ice</span><span class="fig num">11.2 M km²</span><span class="delta num">−0.4 on 1991–2020</span><span class="stamp">as of 21 Dec 2026 · NSIDC</span></li>
+        <li class="of of-3"><span class="label">Bleaching alerts active</span><span class="fig num">37</span><span class="delta num">−5 on last week</span><span class="stamp"><b class="st st-late">late</b> as of 19 Dec 2026 · source to verify</span></li>
+        <li class="of of-4"><span class="label">Arctic sea ice</span><span class="fig num">11.2 M km²</span><span class="delta num">−0.4 on 1991–2020</span><span class="stamp"><b class="st st-current">current</b> as of 21 Dec 2026 · NSIDC</span></li>
       </ul>
     </div>
   </section>
   <div class="pl-grid">
 
     <section class="pl-events" aria-labelledby="ev-h">
-      <div class="sec-head"><h2 id="ev-h">Events</h2><span class="stamp">12 open</span></div>
+      <div class="sec-head"><h2 id="ev-h">Events</h2><span class="stamp" data-b1="12 open" data-b2="8 open">12 open</span>
+        <div class="seg base-seg" role="group" aria-label="Heatwaves measured against"><span class="base-l">Heatwaves against</span><button type="button" aria-pressed="true" data-base="1">1982–2011</button><button type="button" aria-pressed="false" data-base="2">1991–2020</button></div></div>
       <div class="table-scroll">
         <table class="data">
           <thead><tr><th>Event</th><th>Place</th><th>Since</th><th>Severity</th><th>Status</th></tr></thead>
@@ -62,8 +63,15 @@
 
   <section class="pl-month" aria-labelledby="mo-h">
     <h2 id="mo-h">This month in the ocean</h2>
-    <svg class="record" data-points="160" data-seed="5" role="img" aria-label="Sample line: global anomaly over 2026, ending at its yearly high"></svg>
-    <div class="axis"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span><span>today</span></div>
+    <p class="ai-sub">Recent changes from sources that publish them as records. An item whose source's terms are not read yet is absent. <span class="sample">sample items</span></p>
+    <ul class="strip" role="list">
+      <li><span class="label">Expeditions at sea</span><b>3 under way</b><span>E/V Nautilus, R/V Falkor (too), Okeanos Explorer</span><span class="stamp"><b class="st st-current">current</b> as of 22 Dec · operators' own pages</span><a href="missions.html">Missions</a></li>
+      <li><span class="label">New species</span><b>41 described</b><span>Marine species registered this month</span><span class="stamp"><b class="st st-current">current</b> as of 20 Dec · WoRMS</span><a href="species.html">Species</a></li>
+      <li><span class="label">Red List changes</span><b>2 changed</b><span>Marine species whose status changed</span><span class="stamp"><b class="st st-late">late</b> as of 2 Dec · IUCN Red List</span><a href="species.html">Species</a></li>
+      <li><span class="label">Protected areas</span><b>1 new</b><span>New or changed marine protected areas</span><span class="stamp"><b class="st st-current">current</b> as of 1 Dec · WDPA</span><a href="places.html">Places</a></li>
+      <li><span class="label">Research vessels</span><b class="strip-none">Not available</b><span>Where the major research ships are</span><span class="stamp"><b class="st st-down">unavailable</b> no position source yet</span></li>
+    </ul>
+    <p class="stamp">Bleaching alerts, the sixth source, are in the figures and the events above.</p>
   </section>
 
   <details class="method">
@@ -76,6 +84,14 @@
     </dl>
   </details>
 </main>
+<script>
+  // The reader's baseline for heatwaves (D37): every figure that depends on it changes and names it.
+  document.querySelectorAll("[data-base]").forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.base; document.querySelectorAll("[data-base]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    document.querySelectorAll("[data-b1]").forEach((x) => { x.textContent = x.dataset["b" + k]; });
+    document.querySelectorAll("[data-bname]").forEach((x) => { x.textContent = "against " + (k === "1" ? "1982–2011" : "1991–2020"); });
+  }));
+</script>
 <div data-site-footer></div>
 </body>
 </html>

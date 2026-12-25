@@ -22,6 +22,8 @@
     gibraltar: ["places.html?id=gibraltar", "img/uc/section-gibraltar-salinity.png"], heatwave: [null, null],
     argo: ["vessels.html?id=argo-float", "img/assets/argo-float.jpg"], whoi: ["organizations.html?id=whoi", null],
   };
+  // A card offers "Show all" only where its layer is live in V1 (D57): events and floats. Bulk wreck, reef and vent layers come after V1 (D29).
+  const LIVE = ["heatwave", "argo"];
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   let V = null, view = "atlantic", on = true;
   const wrap = document.querySelector(".g-wrap"), img = wrap.querySelector("img"), orig = { src: img.src, alt: img.alt };
@@ -81,11 +83,11 @@
       ${pic ? `<img class="hl-pic" src="${esc(pic)}" alt="" loading="lazy">` : ""}
       <p class="hl-kind" style="--c:${h.color}"><i></i>${esc(h.kind)}</p>
       <h3>${esc(h.name)}</h3><p class="hl-line">${esc(h.facts[0])}</p>
-      <div class="hl-acts">${entry ? `<button type="button" class="btn primary hl-open">Open in the Atlas</button>` : `<a class="btn primary" href="event.html">Open the event</a>`}<button type="button" class="hl-deeper">Show all: ${esc(h.deeper)}</button></div>
+      <div class="hl-acts">${entry ? `<button type="button" class="btn primary hl-open">Open in the Atlas</button>` : `<a class="btn primary" href="event.html">Open the event</a>`}${LIVE.includes(id) ? `<button type="button" class="hl-deeper">Show all: ${esc(h.deeper)}</button>` : ""}</div>
       <p class="hl-deep-note stamp" hidden>In the real Globe this turns on the whole ${esc(h.deeper)} layer.</p>`;
     card.hidden = false;
     card.querySelector(".hl-x").addEventListener("click", closeHero);
-    card.querySelector(".hl-deeper").addEventListener("click", () => { card.querySelector(".hl-deep-note").hidden = false; });
+    card.querySelector(".hl-deeper")?.addEventListener("click", () => { card.querySelector(".hl-deep-note").hidden = false; });
     card.querySelector(".hl-open")?.addEventListener("click", () => openAtlas(entry));
     layer.querySelectorAll(".hl-pin").forEach((p) => p.setAttribute("aria-pressed", String(p.dataset.hero === id)));
     if (push) { const u = new URL(location.href); u.searchParams.set("hero", id); history.replaceState(null, "", u); }

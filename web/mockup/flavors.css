@@ -104,7 +104,7 @@ main { position: relative; }
   .g-layers { order: 3; }
   .g-layers ul { display: flex; flex-wrap: wrap; gap: 6px; }
   .g-layers label { display: flex; gap: 8px; padding: 7px 12px; border: 1px solid var(--rule); border-radius: 999px; }
-  .l-src { display: none; }
+  .l-src { font-size: 11px; }
 }
 
 /* Atlas */
@@ -1115,3 +1115,24 @@ html.embed .lens-panel { left: 12px; right: 12px; width: auto; bottom: 12px; }
   .hl-card { position: fixed; left: 8px; right: 8px; bottom: calc(64px + env(safe-area-inset-bottom)); width: auto; z-index: 149; box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5); }
   .hl-card .hl-pic { aspect-ratio: 21 / 9; }
 }
+
+/* Science holds the Lab's two instruments until the Lab returns (D44), and an opener for each of its six words (D45). */
+.sc-101 + .sc-101 { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--rule); }
+.sc-tool { margin-top: 18px; }
+.sc-tool h3 { margin: 0 0 10px; font: 600 0.72rem var(--mono-font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.sc-stub { align-self: start; margin: 0; padding: 14px 16px; border: 1px dashed var(--rule); border-radius: 12px; }
+.sc-101 .sc-text:empty { display: none; }
+
+/* The state of a value that arrives at run time (D35): current, late, unavailable. Words first; colour repeats them. */
+.st { font: 600 0.6rem var(--mono-font); letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 6px; border-radius: 5px; border: 1px solid currentColor; margin-right: 6px; white-space: nowrap; }
+.st-current { color: #8fd17a; } .st-late { color: #ffd166; } .st-down { color: #ff8f7a; }
+/* The reader's baseline for heatwaves (D37). */
+.base-seg { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.base-l { font: 0.7rem var(--mono-font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+/* "This month in the ocean": one card per source (D34). */
+.strip { list-style: none; margin: 16px 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.strip li { display: grid; gap: 4px; align-content: start; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 12px; background: rgba(10, 24, 38, 0.6); }
+.strip li > b { font-family: var(--display-font); font-weight: 500; font-size: 1.3rem; }
+.strip li > .strip-none { color: var(--muted); }
+.strip li > span:not(.label):not(.stamp) { font-size: 0.88rem; color: #cfe3ea; }
+.strip a { font-size: 0.85rem; color: var(--accent); margin-top: 4px; }

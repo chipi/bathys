@@ -28,7 +28,7 @@
   </section>
 
   <nav class="pillars" aria-label="Pillars">
-    <a href="#light" aria-current="true">Light</a><a href="#light">Pressure</a><a href="#light">Temperature</a><a href="#light">Currents</a><a href="#light">Chemistry</a><a href="#light">Life</a>
+    <a href="#light">Light</a><a href="#pressure">Pressure</a><a href="#temperature">Temperature</a><a href="#currents">Currents</a><a href="#chemistry">Chemistry</a><a href="#life">Life</a>
   </nav>
 
   <section class="sc-101" id="light" aria-labelledby="l-h">
@@ -36,7 +36,15 @@
       <h2 id="l-h">Light, 101</h2>
       <p>Water absorbs sunlight colour by colour. Red is gone within the first few metres, then orange and yellow; by 100 m only blue and some green are left, and below about 1,000 m there is no sunlight at all.</p>
       <p>That is why the sea looks blue, why a diver's red mask turns grey at depth, and why many deep animals are red: in the dark they are invisible.</p>
-      <p><a href="lab.html">Try it in the Lab</a></p>
+      <div class="lab-tool sc-tool" aria-labelledby="lt1">
+        <h3 id="lt1">Try it: light at depth</h3>
+        <label class="lab-l" for="d1">Depth <output id="o1" class="mono">10 m</output></label>
+        <input id="d1" type="range" min="0" max="120" value="10" step="1">
+        <div class="lab-swatches" id="sw" aria-live="polite">
+          <span data-r="5" style="--c:#ff5a4a">red</span><span data-r="15" style="--c:#ff9a3c">orange</span><span data-r="30" style="--c:#ffd84a">yellow</span><span data-r="50" style="--c:#5ef2a0">green</span><span data-r="110" style="--c:#3fa0ff">blue</span>
+        </div>
+        <p class="stamp">Colours reaching this depth in clear open water <span class="sample">sample</span></p>
+      </div>
     </div>
     <figure class="sc-chart">
       <div class="absorb" role="img" aria-label="Depth to which each colour of sunlight reaches: red about 5 m, orange 15 m, yellow 30 m, green 50 m, blue past 100 m">
@@ -45,6 +53,48 @@
       <div class="axis"><span>0 m</span><span>50 m</span><span>100 m</span></div>
       <figcaption class="stamp">Approximate penetration in clear open ocean <span class="sample">sample</span> · source to cite</figcaption>
     </figure>
+  </section>
+  <section class="sc-101" id="pressure" aria-labelledby="pressure-h">
+    <div class="sc-text">
+      <h2 id="pressure-h">Pressure, 101</h2>
+      <p>Water is heavy. Every 10 m of seawater adds about 1 bar, the pressure of the whole atmosphere, to the 1 bar of air already pressing on the surface.</p>
+      <p class="sc-stub stamp">The rest of this opener is being written and reviewed <span class="sample">to write</span></p>
+    </div>
+    <div class="lab-tool sc-tool" aria-labelledby="lt2">
+      <h3 id="lt2">Try it: pressure at depth</h3>
+      <label class="lab-l" for="d2">Depth <output id="o2" class="mono">10 m</output></label>
+      <input id="d2" type="range" min="0" max="11000" value="10" step="10">
+      <p class="lab-big mono" id="p2" aria-live="polite">2 bar</p>
+      <p class="stamp">About 1 bar for every 10 m of seawater, plus 1 bar of air at the surface</p>
+    </div>
+  </section>
+  <section class="sc-101" id="temperature" aria-labelledby="temperature-h">
+    <div class="sc-text">
+      <h2 id="temperature-h">Temperature, 101</h2>
+
+    </div>
+    <p class="sc-stub stamp">This opener is being written and reviewed <span class="sample">to write</span> · meanwhile: <a href="#ch-heat">Ocean heat</a></p>
+  </section>
+  <section class="sc-101" id="currents" aria-labelledby="currents-h">
+    <div class="sc-text">
+      <h2 id="currents-h">Currents, 101</h2>
+
+    </div>
+    <p class="sc-stub stamp">This opener is being written and reviewed <span class="sample">to write</span></p>
+  </section>
+  <section class="sc-101" id="chemistry" aria-labelledby="chemistry-h">
+    <div class="sc-text">
+      <h2 id="chemistry-h">Chemistry, 101</h2>
+
+    </div>
+    <p class="sc-stub stamp">This opener is being written and reviewed <span class="sample">to write</span> · meanwhile: <a href="#vents">Vents</a></p>
+  </section>
+  <section class="sc-101" id="life" aria-labelledby="life-h">
+    <div class="sc-text">
+      <h2 id="life-h">Life, 101</h2>
+
+    </div>
+    <p class="sc-stub stamp">This opener is being written and reviewed <span class="sample">to write</span> · meanwhile: <a href="#ch-life">Life</a></p>
   </section>
   <section class="chapters" aria-labelledby="ch-h">
     <h2 id="ch-h">Chapters</h2>
@@ -186,5 +236,13 @@
   </section>
 </main>
 <div data-site-footer></div>
+<script>
+  const d1 = document.getElementById("d1"), o1 = document.getElementById("o1");
+  const upd1 = () => { o1.textContent = d1.value + " m"; document.querySelectorAll("#sw span").forEach((s) => s.classList.toggle("gone", Number(d1.value) > Number(s.dataset.r))); };
+  d1.addEventListener("input", upd1); upd1();
+  const d2 = document.getElementById("d2"), o2 = document.getElementById("o2"), p2 = document.getElementById("p2");
+  const upd2 = () => { const m = Number(d2.value); o2.textContent = m.toLocaleString("en") + " m"; p2.textContent = (1 + m / 10).toLocaleString("en", { maximumFractionDigits: 0 }) + " bar"; };
+  d2.addEventListener("input", upd2); upd2();
+</script>
 </body>
 </html>

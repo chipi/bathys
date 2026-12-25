@@ -31,7 +31,8 @@
         <h2 id="days-h">Day by day</h2>
         <svg class="record" data-points="60" data-seed="31" data-drift="0.02" role="img" aria-label="Sample line: daily anomaly over the event's area, rising past the threshold on 9 December"></svg>
         <div class="axis"><span>20 Nov</span><span>1 Dec</span><span>9 Dec</span><span>today</span></div>
-        <p class="stamp">Dashed line: the 90th-percentile threshold for these days of the year, 1982–2011 <span class="sample">sample</span></p>
+        <div class="seg base-seg" role="group" aria-label="Measured against"><span class="base-l">Measured against</span><button type="button" aria-pressed="true" data-base="1">1982–2011</button><button type="button" aria-pressed="false" data-base="2">1991–2020</button></div>
+        <p class="stamp">Dashed line: the 90th-percentile threshold for these days of the year, <span data-bname>1982–2011</span> <span class="sample">sample</span></p>
       </section>
 
       <details class="method" open>
@@ -67,6 +68,12 @@
     </aside>
   </div>
 </main>
+<script>
+  document.querySelectorAll("[data-base]").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-base]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    document.querySelectorAll("[data-bname]").forEach((x) => { x.textContent = b.dataset.base === "1" ? "1982–2011" : "1991–2020"; });
+  }));
+</script>
 <div data-site-footer></div>
 </body>
 </html>

@@ -22,7 +22,6 @@ const PAGES = [
   { href: "organizations.html", name: "Organizations" },
   { href: "science.html", name: "Science" },
   { href: "uses.html", name: "Map uses" },
-  { href: "lab.html", name: "Lab" },
   { href: "sources.html", name: "Data" },
   { href: "credits.html", name: "Credits" },
   { href: "colophon.html", name: "Colophon" },
@@ -35,7 +34,6 @@ const NAV = [
   { href: "stories-index.html", name: "Stories", also: ["stories.html"] },
   { href: "atlas.html", name: "Atlas", also: ["species.html", "vessels.html", "place.html", "places.html", "missions.html", "organizations.html", "ships.html"] },
   { href: "science.html", name: "Science" },
-  { href: "lab.html", name: "Lab" },
   { href: "sources.html", name: "Data" },
 ];
 
@@ -44,8 +42,8 @@ const BOTTOM = [
   { href: "pulse.html", name: "Pulse", also: ["event.html"], icon: "M3 12h4l2-5 4 10 2-5h6" },
   { href: "stories-index.html", name: "Stories", also: ["stories.html"], icon: "M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4V4Zm4 5h6M9 13h6" },
   { href: "atlas.html", name: "Atlas", also: ["species.html", "vessels.html", "place.html", "places.html", "missions.html", "organizations.html", "ships.html"], icon: "M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2V6Zm5-2v14m6-12v14" },
-  { more: [["science.html", "Science", "Chapters and the glossary"], ["lab.html", "Lab", "Light and pressure, by hand"], ["sources.html", "Sources and credits", "Where every number and picture comes from"]],
-    name: "More", also: ["science.html", "lab.html", "sources.html", "credits.html", "colophon.html", "library.html"], icon: "M5 12h.01M12 12h.01M19 12h.01" },
+  { more: [["science.html", "Science", "Chapters, instruments and the glossary"], ["sources.html", "Sources and credits", "Where every number and picture comes from"]],
+    name: "More", also: ["science.html", "sources.html", "credits.html", "colophon.html", "library.html"], icon: "M5 12h.01M12 12h.01M19 12h.01" },
 ];
 
 const params = new URLSearchParams(location.search);
