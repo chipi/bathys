@@ -50,8 +50,9 @@ these notes hold the evidence behind them. The decision record is
 | [2026-12-24-verification-missions.md](2026-12-24-verification-missions.md) | Every claim of the 7 flagged missions and their stories, with the page that supports it | Mockup catalogue entries |
 | [2026-12-24-advisor-review-definition-set.md](2026-12-24-advisor-review-definition-set.md) | The independent review of the whole definition set: twelve serious findings, six platform claims checked against code, an order of repair | The revision of the definition set |
 | [2026-12-25-heatwave-baselines.md](2026-12-25-heatwave-baselines.md) | What the marine heatwave definition and ten services use as their baseline, and what the temperature record can support; options, no recommendation | The owner's D37; RFC-014 |
-| [2026-12-25-science-openers.md](2026-12-25-science-openers.md) | Sources for the Science page's openers (light, pressure, temperature, currents, chemistry, life), and the faults found in the opener and glossary as they stand | Science openers; not yet reviewed |
-| [2026-12-25-science-opener-sound.md](2026-12-25-science-opener-sound.md) | Sources for the seventh opener, Sound: speed, distance, the deep sound channel, animals, mapping, noise, the decibel | Science openers; not yet reviewed |
+| [2026-12-25-science-openers.md](2026-12-25-science-openers.md) | Sources for the Science page's openers (light, pressure, temperature, currents, chemistry, life), and the faults found in the opener and glossary as they stand | Science openers |
+| [2026-12-25-science-opener-sound.md](2026-12-25-science-opener-sound.md) | Sources for the seventh opener, Sound: speed, distance, the deep sound channel, animals, mapping, noise, the decibel | Science openers |
+| [2026-12-25-science-openers-review.md](2026-12-25-science-openers-review.md) | The scientific review of the seven openers and the forty glossary entries, sentence by sentence | Science openers and glossary |
 
 Repo analyses were made by subagents reading code and docs; none of the
 repos was built or run. Their reports are kept as written, so they
