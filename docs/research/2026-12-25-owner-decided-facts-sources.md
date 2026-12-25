@@ -49,7 +49,9 @@ species keys, and the species entries none under `in_polynesia`.
 
 ## Not as decided
 
-None. Each cited page states the decided value, directly or by the unit conversion shown.
+One, in part. `fiu` `founded`: the cited page states that the law is signed in June 1965 and that the university
+opens in 1972, and it also says "founded in 1969"; it does not call 1965 a founding. Every other cited page states the
+decided value, directly or by the unit conversion shown.
 
 ## To align
 

@@ -17,5 +17,52 @@
   "reviewed": {
     "on": "2026-12-25",
     "file": "2026-12-25-science-openers-review.md"
-  }
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Woods Hole Oceanographic Institution: the sunlit zone",
+      "url": "https://www.whoi.edu/know-your-ocean/ocean-topics/how-the-ocean-works/ocean-zones/sunlit-zone/"
+    },
+    {
+      "id": "s2",
+      "label": "NOAA National Ocean Service: what are phytoplankton?",
+      "url": "https://oceanservice.noaa.gov/facts/phyto.html"
+    },
+    {
+      "id": "s3",
+      "label": "NOAA National Ocean Service: how much oxygen comes from the ocean?",
+      "url": "https://oceanservice.noaa.gov/facts/ocean-oxygen.html"
+    },
+    {
+      "id": "s4",
+      "label": "Woods Hole Oceanographic Institution: the abyssal zone",
+      "url": "https://www.whoi.edu/know-your-ocean/ocean-topics/how-the-ocean-works/ocean-zones/abyssal-zone/"
+    },
+    {
+      "id": "s5",
+      "label": "NOAA National Ocean Service: what is marine snow?",
+      "url": "https://oceanservice.noaa.gov/facts/marinesnow.html"
+    },
+    {
+      "id": "s6",
+      "label": "Behrenfeld et al. 2019, Nature: daily vertical migrations of ocean animals (abstract, Europe PMC record)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:31776517&resultType=core&format=json"
+    },
+    {
+      "id": "s7",
+      "label": "World Register of Marine Species",
+      "url": "https://www.marinespecies.org/index.php"
+    },
+    {
+      "id": "s8",
+      "label": "Appeltans et al. 2012, Current Biology: global marine species diversity (abstract, Europe PMC record)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:23159596&resultType=core&format=json"
+    },
+    {
+      "id": "s9",
+      "label": "Mora et al. 2011, PLOS Biology: how many species are there? (abstract, Europe PMC record)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:21886479&resultType=core&format=json"
+    }
+  ]
 }

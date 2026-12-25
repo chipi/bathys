@@ -16,5 +16,37 @@
   "reviewed": {
     "on": "2026-12-25",
     "file": "2026-12-25-science-openers-review.md"
-  }
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "label": "NOAA National Ocean Service: why is the ocean salty?",
+      "url": "https://oceanservice.noaa.gov/facts/whysalty.html"
+    },
+    {
+      "id": "s2",
+      "label": "Woods Hole Oceanographic Institution: what makes the ocean salty?",
+      "url": "https://www.whoi.edu/ocean-learning-hub/ocean-facts/what-makes-the-ocean-salty/"
+    },
+    {
+      "id": "s3",
+      "label": "NOAA: ocean acidification",
+      "url": "https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification"
+    },
+    {
+      "id": "s4",
+      "label": "European Environment Agency: ocean acidification indicator",
+      "url": "https://www.eea.europa.eu/en/analysis/indicators/ocean-acidification"
+    },
+    {
+      "id": "s5",
+      "label": "NOAA National Ocean Service: what is ocean acidification?",
+      "url": "https://oceanservice.noaa.gov/facts/acidification.html"
+    },
+    {
+      "id": "s6",
+      "label": "NOAA Ocean Exploration: photosynthesis and chemosynthesis",
+      "url": "https://oceanexplorer.noaa.gov/facts/photochemo.html"
+    }
+  ]
 }

@@ -47,8 +47,10 @@
     {
       "key": "berths",
       "label": "Berths",
-      "value": "70",
-      "sources": []
+      "value": "98",
+      "sources": [
+        "s7"
+      ]
     },
     {
       "key": "built",

@@ -3,7 +3,428 @@
     "on": "2026-12-25",
     "file": "2026-12-25-science-openers-review.md"
   },
-  "sources": [],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Lumen Learning, Physical Geology, 18.1 the topography of the sea floor (open textbook)",
+      "url": "https://courses.lumenlearning.com/suny-purchase-physicalgeology/chapter/18-1-the-topography-of-the-sea-floor/"
+    },
+    {
+      "id": "s2",
+      "label": "National Oceanography Centre: the deep-sea cucumber",
+      "url": "https://www.noc.ac.uk/blogs/jc257-voyage-to-the-abyss-find-the-deep-sea-cucumber"
+    },
+    {
+      "id": "s3",
+      "label": "Chamberlin, Shaw and Rich, Our World Ocean, 6.4 seafloor provinces (open textbook)",
+      "url": "https://geo.libretexts.org/Bookshelves/Oceanography/Our_World_Ocean%3A_Understanding_the_Most_Important_Ecosystem_on_Earth_Essentials_Edition_(Chamberlin_Shaw_and_Rich)/03%3A_New_Page/06%3A_The_Seafloor/6.04%3A_Seafloor_Provinces"
+    },
+    {
+      "id": "s4",
+      "label": "NOAA Ocean Exploration: light in the ocean zones",
+      "url": "https://oceanexplorer.noaa.gov/ocean-fact/light-distributed/"
+    },
+    {
+      "id": "s5",
+      "label": "Woods Hole Oceanographic Institution: the abyssal zone",
+      "url": "https://www.whoi.edu/know-your-ocean/ocean-topics/how-the-ocean-works/ocean-zones/abyssal-zone/"
+    },
+    {
+      "id": "s6",
+      "label": "Monterey Bay Aquarium Research Institute: deep-sea communities at Station M",
+      "url": "https://www.mbari.org/station-m-changes/"
+    },
+    {
+      "id": "s7",
+      "label": "Monterey Bay Aquarium Research Institute: discoveries at Station M",
+      "url": "https://www.mbari.org/station-m-discoveries/"
+    },
+    {
+      "id": "s8",
+      "label": "NOAA NCEI: Optimum Interpolation Sea Surface Temperature",
+      "url": "https://www.ncei.noaa.gov/products/optimum-interpolation-sst"
+    },
+    {
+      "id": "s9",
+      "label": "Argo: implementation status",
+      "url": "https://argo.ucsd.edu/about/status/"
+    },
+    {
+      "id": "s10",
+      "label": "Argo: how floats work",
+      "url": "https://argo.ucsd.edu/how-do-floats-work/"
+    },
+    {
+      "id": "s11",
+      "label": "Argo: about the programme",
+      "url": "https://argo.ucsd.edu/about/"
+    },
+    {
+      "id": "s12",
+      "label": "NOAA Ocean Exploration: what is an AUV?",
+      "url": "https://oceanexplorer.noaa.gov/facts/auv.html"
+    },
+    {
+      "id": "s13",
+      "label": "Woods Hole Oceanographic Institution: AUV Sentry",
+      "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/auvs/sentry/"
+    },
+    {
+      "id": "s14",
+      "label": "National Oceanography Centre: Autosub autonomous underwater vehicles",
+      "url": "https://noc.ac.uk/facilities/marine-autonomous-robotic-systems/autosubs"
+    },
+    {
+      "id": "s15",
+      "label": "Marine Heatwave Tracker",
+      "url": "https://tracker.marineheatwaves.org/MHW/"
+    },
+    {
+      "id": "s16",
+      "label": "NOAA Physical Sciences Laboratory: marine heatwaves",
+      "url": "https://psl.noaa.gov/marine-heatwaves/"
+    },
+    {
+      "id": "s17",
+      "label": "NOAA Coral Reef Watch: 5 km methodology",
+      "url": "https://coralreefwatch.noaa.gov/product/5km/methodology.php"
+    },
+    {
+      "id": "s18",
+      "label": "NOAA National Ocean Service: what is bathymetry?",
+      "url": "https://oceanservice.noaa.gov/facts/bathymetry.html"
+    },
+    {
+      "id": "s19",
+      "label": "GEBCO: frequently asked questions",
+      "url": "https://www.gebco.net/about-us/faq"
+    },
+    {
+      "id": "s20",
+      "label": "EMODnet: bathymetry",
+      "url": "https://emodnet.ec.europa.eu/en/bathymetry"
+    },
+    {
+      "id": "s21",
+      "label": "Woods Hole Oceanographic Institution: the midnight zone",
+      "url": "https://www.whoi.edu/know-your-ocean/ocean-topics/how-the-ocean-works/ocean-zones/midnight-zone/"
+    },
+    {
+      "id": "s22",
+      "label": "NOAA Ocean Exploration: the midnight zone",
+      "url": "https://oceanexplorer.noaa.gov/expedition-feature/19biolum-background-midnight-zone/"
+    },
+    {
+      "id": "s23",
+      "label": "Woods Hole Oceanographic Institution: the biological carbon pump",
+      "url": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/how-the-ocean-works/cycles/biological-carbon-pump/"
+    },
+    {
+      "id": "s24",
+      "label": "NOAA Ocean Exploration: what is bioluminescence?",
+      "url": "https://oceanexplorer.noaa.gov/facts/bioluminescence.html"
+    },
+    {
+      "id": "s25",
+      "label": "Martini and Haddock 2017, Scientific Reports: how many animals can make light",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5379559/"
+    },
+    {
+      "id": "s26",
+      "label": "NOAA Coral Reef Watch: Bleaching Alert Area",
+      "url": "https://coralreefwatch.noaa.gov/product/5km/index_5km_baa-max-7d.php"
+    },
+    {
+      "id": "s27",
+      "label": "NOAA Ocean Exploration: cold seeps and hydrothermal vents",
+      "url": "https://oceanexplorer.noaa.gov/ocean-fact/seeps/"
+    },
+    {
+      "id": "s28",
+      "label": "University of Duisburg-Essen: Sergei Winogradsky (slides)",
+      "url": "https://www.uni-due.de/imperia/md/content/water-science/4511_14___ws0809_sergej__nikolaevitch_winogradsky.pdf"
+    },
+    {
+      "id": "s29",
+      "label": "NOAA Ocean Exploration: photosynthesis and chemosynthesis",
+      "url": "https://oceanexplorer.noaa.gov/facts/photochemo.html"
+    },
+    {
+      "id": "s30",
+      "label": "Hobday et al. 2016, Progress in Oceanography: a definition of marine heatwaves",
+      "url": "https://pure.aber.ac.uk/ws/files/6834954/hierarchical.pdf"
+    },
+    {
+      "id": "s31",
+      "label": "EMODnet: the Copernicus Marine Service",
+      "url": "https://emodnet.ec.europa.eu/en/copernicus-marine-service"
+    },
+    {
+      "id": "s32",
+      "label": "EU Agency for the Space Programme: Copernicus Marine",
+      "url": "https://eu-space.europa.eu/copernicus-marine"
+    },
+    {
+      "id": "s33",
+      "label": "NOAA Ocean Exploration: cold seeps fact sheet",
+      "url": "https://oceanexplorer.noaa.gov/edu/materials/what-are-cold-seeps-fact-sheet.pdf"
+    },
+    {
+      "id": "s34",
+      "label": "United Nations: the Coral Triangle Initiative",
+      "url": "https://sdgs.un.org/partnerships/coral-triangle-initiative-coral-reefs-fisheries-and-food-security-cti-cff"
+    },
+    {
+      "id": "s35",
+      "label": "Asian Development Bank: the Coral Triangle",
+      "url": "https://www.adb.org/multimedia/coral-triangle/index.html"
+    },
+    {
+      "id": "s36",
+      "label": "NOAA Coral Reef Conservation Program: the Coral Triangle",
+      "url": "https://coralreef.noaa.gov/digital-corals/stories/jun20/coral-triangle/"
+    },
+    {
+      "id": "s37",
+      "label": "Woods Hole Oceanographic Institution: ocean zones",
+      "url": "https://www.whoi.edu/know-your-ocean/ocean-topics/how-the-ocean-works/ocean-zones/"
+    },
+    {
+      "id": "s38",
+      "label": "NOAA Coral Reef Watch: Degree Heating Week",
+      "url": "https://coralreefwatch.noaa.gov/product/5km/index_5km_dhw.php"
+    },
+    {
+      "id": "s39",
+      "label": "US Geological Survey: environmental DNA",
+      "url": "https://www.usgs.gov/water-science-school/science/environmental-dna-edna"
+    },
+    {
+      "id": "s40",
+      "label": "US Geological Survey: from water, soil and air, environmental DNA",
+      "url": "https://www.usgs.gov/programs/biological-threats-and-invasive-species-research-program/science/water-soil-and-air"
+    },
+    {
+      "id": "s41",
+      "label": "Mahon, Grey and Jerde, Ecological Applications: invasive species and eDNA reference libraries (NSF repository copy)",
+      "url": "https://par.nsf.gov/servlets/purl/10403935"
+    },
+    {
+      "id": "s42",
+      "label": "Galapagos Conservancy: biodiversity",
+      "url": "https://www.galapagos.org/about_galapagos/biodiversity/"
+    },
+    {
+      "id": "s43",
+      "label": "IUCN World Heritage Outlook: Galapagos Islands",
+      "url": "https://worldheritageoutlook.iucn.org/explore-sites/galapagos-islands"
+    },
+    {
+      "id": "s44",
+      "label": "Woods Hole Oceanographic Institution: the sunlit zone",
+      "url": "https://www.whoi.edu/know-your-ocean/ocean-topics/how-the-ocean-works/ocean-zones/sunlit-zone/"
+    },
+    {
+      "id": "s45",
+      "label": "NOAA National Ocean Service tutorial: where corals are found",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_corals/coral05_distribution.html"
+    },
+    {
+      "id": "s46",
+      "label": "GEBCO: gridded bathymetry data",
+      "url": "https://www.gebco.net/data-products/gridded-bathymetry-data"
+    },
+    {
+      "id": "s47",
+      "label": "Woods Hole Oceanographic Institution: the hadal zone",
+      "url": "https://www.whoi.edu/know-your-ocean/ocean-topics/how-the-ocean-works/ocean-zones/hadal-zone/"
+    },
+    {
+      "id": "s48",
+      "label": "SUNY Geneseo, Gerringer Lab: life in deep-sea trenches",
+      "url": "https://wp.geneseo.edu/gerringerlab/?p=682"
+    },
+    {
+      "id": "s49",
+      "label": "National Oceanography Centre: meet the xenophyophores",
+      "url": "https://www.noc.ac.uk/blogs/jc257-xenophyo-what"
+    },
+    {
+      "id": "s50",
+      "label": "Woods Hole Oceanographic Institution: HOV Alvin",
+      "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/hov-alvin/"
+    },
+    {
+      "id": "s51",
+      "label": "French Oceanographic Fleet: Nautile",
+      "url": "https://www.flotteoceanographique.fr/en/Facilities/Vessels-Deep-water-submersible-vehicles-and-Mobile-equipments/Deep-water-submersible-vehicles/Nautile"
+    },
+    {
+      "id": "s52",
+      "label": "JAMSTEC: Shinkai 6500",
+      "url": "https://www.jamstec.go.jp/e/about/equipment/ships/shinkai6500.html"
+    },
+    {
+      "id": "s53",
+      "label": "Chinese Academy of Sciences: the submersible Fendouzhe",
+      "url": "https://english.cas.cn/Special_Reports/Highlights_of_2020_Top_12_Achievements_in_CAS/Submersible_Fendouzhe_Completing_10000_meter_Deep_diving_Trial/"
+    },
+    {
+      "id": "s54",
+      "label": "Ocean News and Technology: buoyancy for DSV Bakunawa",
+      "url": "https://oceannews.com/news/science-technology/base-materials-to-supply-buoyancy-solutions-to-inkfish-full-ocean-depth-submersible/"
+    },
+    {
+      "id": "s55",
+      "label": "NOAA National Ocean Service: what is a hydrothermal vent?",
+      "url": "https://oceanservice.noaa.gov/facts/vents.html"
+    },
+    {
+      "id": "s56",
+      "label": "Woods Hole Oceanographic Institution: hydrothermal vents",
+      "url": "https://www.whoi.edu/know-your-ocean/ocean-topics/how-the-ocean-works/seafloor-below/hydrothermal-vents/"
+    },
+    {
+      "id": "s57",
+      "label": "IUCN: the Red List of Threatened Species",
+      "url": "https://www.iucn.org/resources/conservation-tool/iucn-red-list-threatened-species"
+    },
+    {
+      "id": "s58",
+      "label": "NOAA National Ocean Service: what is marine snow?",
+      "url": "https://oceanservice.noaa.gov/facts/marinesnow.html"
+    },
+    {
+      "id": "s59",
+      "label": "NOAA Ocean Exploration: what is the deep scattering layer?",
+      "url": "https://oceanexplorer.noaa.gov/facts/dsl.html"
+    },
+    {
+      "id": "s60",
+      "label": "Woods Hole Oceanographic Institution: the ocean twilight zone",
+      "url": "https://www.whoi.edu/know-your-ocean/ocean-topics/ocean-life/ocean-twilight-zone/"
+    },
+    {
+      "id": "s61",
+      "label": "IUCN: when is a marine protected area really a marine protected area?",
+      "url": "https://www.iucn.org/content/when-a-marine-protected-area-really-a-marine-protected-area"
+    },
+    {
+      "id": "s62",
+      "label": "IUCN, April 2026: 10 percent of the ocean officially protected",
+      "url": "https://iucn.org/press-release/202604/world-reaches-milestone-nature-10-ocean-now-officially-protected"
+    },
+    {
+      "id": "s63",
+      "label": "Convention on Biological Diversity: Global Biodiversity Framework, target 3",
+      "url": "https://www.cbd.int/gbf/targets/3"
+    },
+    {
+      "id": "s64",
+      "label": "OBIS: statistics",
+      "url": "https://api.obis.org/v3/statistics"
+    },
+    {
+      "id": "s65",
+      "label": "Ocean Biodiversity Information System",
+      "url": "https://obis.org/"
+    },
+    {
+      "id": "s66",
+      "label": "NOAA National Ocean Service: what are pelagic fish?",
+      "url": "https://oceanservice.noaa.gov/facts/pelagic.html"
+    },
+    {
+      "id": "s67",
+      "label": "NOAA National Ocean Service: what are phytoplankton?",
+      "url": "https://oceanservice.noaa.gov/facts/phyto.html"
+    },
+    {
+      "id": "s68",
+      "label": "NOAA National Ocean Service: how much oxygen comes from the ocean?",
+      "url": "https://oceanservice.noaa.gov/facts/ocean-oxygen.html"
+    },
+    {
+      "id": "s69",
+      "label": "NOAA Ocean Exploration: what is an ROV?",
+      "url": "https://oceanexplorer.noaa.gov/facts/rov.html"
+    },
+    {
+      "id": "s70",
+      "label": "Woods Hole Oceanographic Institution: ROV Jason",
+      "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/ndsf-jason/"
+    },
+    {
+      "id": "s71",
+      "label": "Ocean Exploration Trust: ROV Hercules",
+      "url": "https://nautiluslive.org/tech/rov-hercules"
+    },
+    {
+      "id": "s72",
+      "label": "Schmidt Ocean Institute: ROV SuBastian",
+      "url": "https://schmidtocean.org/technology/robotic-platforms/4500-m-remotely-operated-vehicle-rov/"
+    },
+    {
+      "id": "s73",
+      "label": "French Oceanographic Fleet: ROV Victor 6000",
+      "url": "https://www.flotteoceanographique.fr/en/Facilities/Vessels-Deep-water-submersible-vehicles-and-Mobile-equipments/Deep-water-submersible-vehicles/Victor-6000"
+    },
+    {
+      "id": "s74",
+      "label": "Woods Hole Oceanographic Institution, Dive and Discover: sound in the sea",
+      "url": "https://divediscover.whoi.edu/archives/expedition12/hottopics/sound.html"
+    },
+    {
+      "id": "s75",
+      "label": "Kutschale 1969, Arctic: arctic hydroacoustics",
+      "url": "https://pubs.aina.ucalgary.ca/arctic/Arctic22-3-246.pdf"
+    },
+    {
+      "id": "s76",
+      "label": "NOAA National Ocean Service: what is SOFAR?",
+      "url": "https://oceanservice.noaa.gov/facts/sofar.html"
+    },
+    {
+      "id": "s77",
+      "label": "NOAA National Ocean Service: what is a thermocline?",
+      "url": "https://oceanservice.noaa.gov/facts/thermocline.html"
+    },
+    {
+      "id": "s78",
+      "label": "NOAA Ocean Explorer: understanding ocean acoustics",
+      "url": "https://archive.oceanexplorer.noaa.gov/explorations/sound01/background/acoustics/acoustics.html"
+    },
+    {
+      "id": "s79",
+      "label": "Segar, Introduction to Ocean Sciences, 8.13 thermohaline circulation (open textbook)",
+      "url": "https://geo.libretexts.org/Courses/American_Meteorological_Society/Introduction_to_Ocean_Sciences_(Segar)/08%3A_Ocean_Circulation/8.13%3A_Thermohaline_Circulation"
+    },
+    {
+      "id": "s80",
+      "label": "NOAA National Ocean Service tutorial: thermohaline circulation",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_currents/05conveyor1.html"
+    },
+    {
+      "id": "s81",
+      "label": "NOAA National Ocean Service tutorial: the global conveyor belt",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_currents/05conveyor2.html"
+    },
+    {
+      "id": "s82",
+      "label": "NOAA National Ocean Service: what is the AMOC?",
+      "url": "https://oceanservice.noaa.gov/facts/amoc.html"
+    },
+    {
+      "id": "s83",
+      "label": "World Register of Marine Species: about",
+      "url": "https://www.marinespecies.org/about.php"
+    },
+    {
+      "id": "s84",
+      "label": "Araya and Gooday 2018, Zootaxa: a xenophyophore on the Chilean margin (abstract, Europe PMC record)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=xenophyophore%20AND%20%22500%20m%22&resultType=core&format=json&pageSize=50"
+    }
+  ],
   "terms": [
     {
       "id": "gl-abyssal-plain",

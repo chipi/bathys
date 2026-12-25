@@ -13,17 +13,8 @@
   },
   "curio": "A sea in the North Atlantic.",
   "lede": "No entry has been written for this place yet.",
-  "facts": [
-    {
-      "key": "depth",
-      "label": "Depth",
-      "value": "surface",
-      "sources": []
-    }
-  ],
-  "card": [
-    "depth"
-  ],
+  "facts": [],
+  "card": [],
   "sources": [
     {
       "id": "s1",

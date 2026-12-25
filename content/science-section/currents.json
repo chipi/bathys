@@ -17,5 +17,62 @@
   "reviewed": {
     "on": "2026-12-25",
     "file": "2026-12-25-science-openers-review.md"
-  }
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "label": "NOAA National Ocean Service tutorial: surface currents",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents1.html"
+    },
+    {
+      "id": "s2",
+      "label": "Woods Hole Oceanographic Institution: currents, gyres and eddies",
+      "url": "https://www.whoi.edu/know-your-ocean/ocean-topics/ocean-circulation/currents-gyres-eddies/"
+    },
+    {
+      "id": "s3",
+      "label": "National Geographic Education: ocean gyre",
+      "url": "https://education.nationalgeographic.org/resource/ocean-gyre/"
+    },
+    {
+      "id": "s4",
+      "label": "NOAA National Ocean Service: what is a gyre?",
+      "url": "https://oceanservice.noaa.gov/facts/gyre.html"
+    },
+    {
+      "id": "s5",
+      "label": "NOAA National Ocean Service tutorial: boundary currents",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents3.html"
+    },
+    {
+      "id": "s6",
+      "label": "NOAA National Ocean Service: how fast is the Gulf Stream?",
+      "url": "https://oceanservice.noaa.gov/facts/gulfstreamspeed.html"
+    },
+    {
+      "id": "s7",
+      "label": "NOAA National Ocean Service tutorial: thermohaline circulation",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_currents/05conveyor1.html"
+    },
+    {
+      "id": "s8",
+      "label": "Segar, Introduction to Ocean Sciences, 8.13 thermohaline circulation (open textbook)",
+      "url": "https://geo.libretexts.org/Courses/American_Meteorological_Society/Introduction_to_Ocean_Sciences_(Segar)/08%3A_Ocean_Circulation/8.13%3A_Thermohaline_Circulation"
+    },
+    {
+      "id": "s9",
+      "label": "NOAA National Ocean Service tutorial: the global conveyor belt",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_currents/05conveyor2.html"
+    },
+    {
+      "id": "s10",
+      "label": "NOAA National Ocean Service: what is upwelling?",
+      "url": "https://oceanservice.noaa.gov/facts/upwelling.html"
+    },
+    {
+      "id": "s11",
+      "label": "Bograd et al. 2023, Annual Review of Marine Science: eastern boundary upwelling systems",
+      "url": "https://par.nsf.gov/servlets/purl/10431834"
+    }
+  ]
 }

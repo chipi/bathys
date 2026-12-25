@@ -16,5 +16,27 @@
   "reviewed": {
     "on": "2026-12-25",
     "file": "2026-12-25-science-openers-review.md"
-  }
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Woods Hole Oceanographic Institution, Oceanus: shedding light on light in the ocean",
+      "url": "https://www.whoi.edu/oceanus/feature/shedding-light-on-light-in-the-ocean/"
+    },
+    {
+      "id": "s2",
+      "label": "Webb, Introduction to Oceanography, 6.5 Light (open textbook)",
+      "url": "https://pressbooks.ccconline.org/introduction-to-oceanography/chapter/6-5-light/"
+    },
+    {
+      "id": "s3",
+      "label": "Smith and Baker 1981, Applied Optics: light in the clearest natural waters",
+      "url": "https://frouingroup.ucsd.edu/Aw_Chl/REFRENCES/Smith-Baker-1981.pdf"
+    },
+    {
+      "id": "s4",
+      "label": "NOAA Ocean Exploration: why are so many deep-sea animals red?",
+      "url": "https://oceanexplorer.noaa.gov/facts/red-color.html"
+    }
+  ]
 }

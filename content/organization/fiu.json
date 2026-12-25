@@ -18,8 +18,10 @@
     {
       "key": "founded",
       "label": "Founded",
-      "value": "1965",
-      "sources": []
+      "value": "1965 by state law; opened 1972",
+      "sources": [
+        "s5"
+      ]
     },
     {
       "key": "main_campus",

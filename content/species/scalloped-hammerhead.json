@@ -40,8 +40,11 @@
     {
       "key": "depth",
       "label": "Depth",
-      "value": "0–275 m",
-      "sources": []
+      "value": "0 to about 1,240 m",
+      "sources": [
+        "s14",
+        "s22"
+      ]
     },
     {
       "key": "eats",
@@ -78,8 +81,10 @@
     {
       "key": "cites",
       "label": "CITES",
-      "value": "Appendix II since 2013",
-      "sources": []
+      "value": "Appendix II, in force since 2014",
+      "sources": [
+        "s23"
+      ]
     }
   ],
   "card": [
@@ -211,6 +216,18 @@
       "id": "s21",
       "label": "World Register of Marine Species: Sphyrna lewini (Griffith & Smith, 1834)",
       "url": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=105816",
+      "kind": "source"
+    },
+    {
+      "id": "s22",
+      "label": "Anderson et al. 2022, Journal of Fish Biology: Observations of a species-record deep dive by a central Pacific female scalloped hammerhead shark (Sphyrna lewini)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9545296/",
+      "kind": "source"
+    },
+    {
+      "id": "s23",
+      "label": "UN News: New UN-backed protections for sharks, manta rays enter into effect",
+      "url": "https://news.un.org/en/story/2014/09/477342",
       "kind": "source"
     }
   ],

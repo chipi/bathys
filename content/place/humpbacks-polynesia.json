@@ -20,8 +20,10 @@
     {
       "key": "in_polynesia",
       "label": "In Polynesia",
-      "value": "July to November",
-      "sources": []
+      "value": "July to the end of October",
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "adult",

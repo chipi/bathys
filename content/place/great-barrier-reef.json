@@ -17,8 +17,10 @@
     {
       "key": "depth",
       "label": "Depth",
-      "value": "0–100 m",
-      "sources": []
+      "value": "to over 2,000 m",
+      "sources": [
+        "s2"
+      ]
     }
   ],
   "card": [

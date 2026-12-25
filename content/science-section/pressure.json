@@ -15,5 +15,47 @@
   "reviewed": {
     "on": "2026-12-25",
     "file": "2026-12-25-science-openers-review.md"
-  }
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "label": "NOAA National Ocean Service: how does pressure change with ocean depth?",
+      "url": "https://oceanservice.noaa.gov/facts/pressure.html"
+    },
+    {
+      "id": "s2",
+      "label": "NOAA National Ocean Service: how deep is the ocean?",
+      "url": "https://oceanservice.noaa.gov/facts/oceandepth.html"
+    },
+    {
+      "id": "s3",
+      "label": "NOAA: seven miles deep, the ocean is still a noisy place",
+      "url": "https://www.noaa.gov/media-release/seven-miles-deep-ocean-is-still-noisy-place"
+    },
+    {
+      "id": "s4",
+      "label": "NOAA Ocean Exploration: how do animals cope with pressure?",
+      "url": "https://oceanexplorer.noaa.gov/facts/animal-pressure.html"
+    },
+    {
+      "id": "s5",
+      "label": "NOAA Diving Center: gas laws (slides)",
+      "url": "https://www.omao.noaa.gov/sites/default/files/documents/Boyles%2C%20Charles%2C%20Henry%27s%2C%20Daltons%2C%20Gay-Lussacs_Slides121316.pdf"
+    },
+    {
+      "id": "s6",
+      "label": "Woods Hole Oceanographic Institution, Oceanus: squishy survivor, the hadal snailfish",
+      "url": "https://www.whoi.edu/oceanus/feature/squishy-survivor-snailfish-hadal-zone/"
+    },
+    {
+      "id": "s7",
+      "label": "Natural History Museum: deepest-ever fish filmed at 8,336 metres",
+      "url": "https://www.nhm.ac.uk/discover/news/2023/april/deepest-ever-fish-filmed-depth-8336-metres.html"
+    },
+    {
+      "id": "s8",
+      "label": "Divers Alert Network: ears and equalization",
+      "url": "https://dan.org/health-medicine/health-resource/dive-medical-reference-books/ears-diving/ears-equalization/"
+    }
+  ]
 }

@@ -17,5 +17,32 @@
   "reviewed": {
     "on": "2026-12-25",
     "file": "2026-12-25-science-openers-review.md"
-  }
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "label": "NOAA National Ocean Service: what is a thermocline?",
+      "url": "https://oceanservice.noaa.gov/facts/thermocline.html"
+    },
+    {
+      "id": "s2",
+      "label": "UCAR Center for Science Education: transfer and storage of heat in the oceans",
+      "url": "https://scied.ucar.edu/longcontent/transfer-and-storage-heat-oceans"
+    },
+    {
+      "id": "s3",
+      "label": "NASA: ocean warming, Earth indicator",
+      "url": "https://science.nasa.gov/earth/explore/earth-indicators/ocean-warming/"
+    },
+    {
+      "id": "s4",
+      "label": "NASA: how are Earth's ocean and climate connected?",
+      "url": "https://science.nasa.gov/kids/earth/how-are-earths-ocean-and-climate-connected"
+    },
+    {
+      "id": "s5",
+      "label": "NOAA NCEI: Optimum Interpolation Sea Surface Temperature",
+      "url": "https://www.ncei.noaa.gov/products/optimum-interpolation-sst"
+    }
+  ]
 }

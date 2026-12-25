@@ -23,8 +23,10 @@
     {
       "key": "length",
       "label": "Length",
-      "value": "to about 27 m",
-      "sources": []
+      "value": "to about 27 m in the north, 33.5 m in the Antarctic",
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "average_adult",

@@ -21,23 +21,10 @@
       "sources": [
         "s4"
       ]
-    },
-    {
-      "key": "imagery",
-      "label": "Imagery",
-      "value": "Sentinel-2",
-      "sources": []
-    },
-    {
-      "key": "seafloor",
-      "label": "Seafloor",
-      "value": "GEBCO",
-      "sources": []
     }
   ],
   "card": [
-    "reef",
-    "imagery"
+    "reef"
   ],
   "sources": [
     {

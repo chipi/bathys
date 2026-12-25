@@ -22,7 +22,10 @@
       "key": "depth",
       "label": "Depth",
       "value": "19 m",
-      "sources": []
+      "sources": [
+        "s2",
+        "s4"
+      ]
     },
     {
       "key": "in_water",
@@ -58,6 +61,12 @@
       "id": "s3",
       "label": "FIU: Aquarius Fact Sheet 2019",
       "url": "https://environment.fiu.edu/aquarius/working-with-aquarius/_assets/arb_factsheet_2019.pdf",
+      "kind": "operator"
+    },
+    {
+      "id": "s4",
+      "label": "FIU: Aquarius User Manual",
+      "url": "https://environment.fiu.edu/aquarius/missions-research/_assets/aquarius-user-manual.pdf",
       "kind": "operator"
     }
   ],

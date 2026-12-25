@@ -55,8 +55,10 @@
     {
       "key": "food",
       "label": "Food",
-      "value": "Antarctic krill",
-      "sources": []
+      "value": "krill and small fish",
+      "sources": [
+        "s15"
+      ]
     }
   ],
   "card": [

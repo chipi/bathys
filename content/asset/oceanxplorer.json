@@ -25,8 +25,10 @@
     {
       "key": "beam",
       "label": "Beam",
-      "value": "18 m",
-      "sources": []
+      "value": "21.4 m",
+      "sources": [
+        "s7"
+      ]
     },
     {
       "key": "aboard",
