@@ -19,7 +19,12 @@ pytestmark = pytest.mark.skipif(
 )
 
 CONTENT = Path(__file__).resolve().parents[2] / "content"
-FILES = ("asset/alvin.json", "asset/knorr.json", "mission/titanic-1985.json", "mission/go-ship.json")
+FILES = (
+    "asset/alvin.json",
+    "asset/knorr.json",
+    "mission/titanic-1985.json",
+    "mission/go-ship.json",
+)
 
 
 @pytest.fixture

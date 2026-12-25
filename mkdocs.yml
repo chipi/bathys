@@ -133,6 +133,7 @@ nav:
       - "Findings: revision 10, after the independent read": wip/findings/r10-after-the-read.md
       - "Findings: revision 10, the code": wip/findings/r10-code.md
       - "Findings: the toolchain": wip/findings/toolchain.md
+      - "Findings: the toolchain, completed": wip/findings/toolchain-2.md
       - "Findings: the spike, step 2": wip/findings/spike-step-2.md
       - "Findings: the spike, steps 3 and 4": wip/findings/spike-step-3-4.md
       - "Findings: the spike, step 5": wip/findings/spike-step-5.md

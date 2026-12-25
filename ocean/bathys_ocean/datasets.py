@@ -1,4 +1,5 @@
-"""The operator command ``dataset-show``: only it changes what a dataset's ``show`` says (RFC-014)."""
+"""The operator command ``dataset-show``: only it changes what a dataset's ``show`` says
+(RFC-014)."""
 
 from __future__ import annotations
 

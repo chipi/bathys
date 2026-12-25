@@ -105,9 +105,11 @@ def _day(conn: Connection, variable: str, day: date) -> tuple[RowMapping, Eviden
     if row is None:
         return None
     # Read apart from the day: both tables have a "product_state" and a "climatology".
-    found = conn.execute(
-        _cleared((evidence, dataset.c.credit_text, dataset.c.licence)).where(*where)
-    ).mappings().one()
+    found = (
+        conn.execute(_cleared((evidence, dataset.c.credit_text, dataset.c.licence)).where(*where))
+        .mappings()
+        .one()
+    )
     return row, as_evidence(found)
 
 
@@ -193,7 +195,8 @@ def tile(
     request: Request, variable: Variable, day: date, rev: str, z: int, x: int, y: int
 ) -> Response:
     gone = HTTPException(404, "no such tile", NO_STORE)
-    # The levels the revision holds are on disk; an older revision stays served beside the day's newest.
+    # The levels the revision holds are on disk; an older revision stays served beside the day's
+    # newest.
     if not _REV.fullmatch(rev) or min(z, x, y) < 0 or z > tiles.MAX_ZOOM:
         raise gone
     if x >= 2 ** (z + 1) or y >= 2**z:

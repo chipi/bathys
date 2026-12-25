@@ -11,10 +11,10 @@ from pathlib import Path
 from typing import Iterator
 
 import pytest
+import synthetic
 from fastapi.testclient import TestClient
 from sqlalchemy.exc import OperationalError
 
-import synthetic
 from bathys_ocean import curated, timeline
 from bathys_ocean.tables import ocean_curated_record, ocean_curated_relation, ocean_import
 

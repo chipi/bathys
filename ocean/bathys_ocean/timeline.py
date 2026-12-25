@@ -53,7 +53,8 @@ class Evidence(BaseModel):
 
 class Entry(BaseModel):
     day: date
-    # TA names "event" and "mission"; any other kind of record that relates to a place keeps its own.
+    # TA names "event" and "mission"; any other kind of record that relates to a place keeps its
+    # own.
     kind: str
     ref_id: str
     evidence_id: int | None

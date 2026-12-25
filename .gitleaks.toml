@@ -1,0 +1,14 @@
+[extend]
+useDefault = true
+
+# Fact keys made from mission titles (mission_<slug>) read as generic API keys. All three must hold:
+# this rule, one of these files and that shape of value.
+[[allowlists]]
+description = "Mission fact keys in the asset files, and the one findings note that quotes them"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = [
+    '''^content/asset/(falkor-too|nautilus|oceanxplorer|okeanos-explorer)\.json$''',
+    '''^docs/wip/findings/spike-step-2\.md$''',
+]
+regexes = ['''^mission_[a-z0-9_]+$''']

@@ -1,9 +1,9 @@
-"""The daily map of one variable: picture tiles and value grids from a day's raw file (RFC-011), and the
-command ``tiles-render``.
+"""The daily map of one variable: picture tiles and value grids from a day's raw file (RFC-011), and
+the command ``tiles-render``.
 
-The files are ``maps/{variable}/{day}/{rev}/{z}/{x}/{y}.png``, ``value.i16`` and ``err.i16`` under the data
-directory. A grid is little-endian int16 in hundredths, in the source's own order: rows from the south, columns
-eastward from 0 degrees.
+The files are ``maps/{variable}/{day}/{rev}/{z}/{x}/{y}.png``, ``value.i16`` and ``err.i16`` under
+the data directory. A grid is little-endian int16 in hundredths, in the source's own order: rows
+from the south, columns eastward from 0 degrees.
 """
 
 from __future__ import annotations
@@ -28,7 +28,8 @@ JOB = "tiles.render"
 VARIABLE = "sst"
 UNIT = "°C"
 TILE = 256
-# Level 2 is 2048 x 1024 pixels, the first level finer than the 1440 x 720 grid; a level above adds no data.
+# Level 2 is 2048 x 1024 pixels, the first level finer than the 1440 x 720 grid; a level above adds
+# no data.
 MAX_ZOOM = 2
 ROWS, COLS = 720, 1440
 MISSING = -32768
@@ -91,8 +92,8 @@ def palette() -> bytes:
 
 
 def revision(source_sha256: str, variable: str = VARIABLE) -> str:
-    """The source file and everything that decides the bytes written from it. The libraries are part of it:
-    another encoder writes other bytes, and a tile under one revision never changes."""
+    """The source file and everything that decides the bytes written from it. The libraries are part
+    of it: another encoder writes other bytes, and a tile under one revision never changes."""
     import PIL
 
     params = {
@@ -137,8 +138,8 @@ def colour_indexes(grid: np.ndarray) -> np.ndarray:
 
 
 def level_image(indexes: np.ndarray, z: int) -> np.ndarray:
-    """One level as a whole picture, north up, from 180 degrees west. Each pixel takes the cell its centre
-    falls in; whole numbers keep the choice the same on every machine."""
+    """One level as a whole picture, north up, from 180 degrees west. Each pixel takes the cell its
+    centre falls in; whole numbers keep the choice the same on every machine."""
     width, height = TILE * 2 ** (z + 1), TILE * 2**z
     cols = ((2 * np.arange(width) + 1) * COLS // (2 * width) - COLS // 2) % COLS
     rows = (2 * np.arange(height) + 1) * ROWS // (2 * height)
@@ -155,11 +156,11 @@ def _write_tiles(indexes: np.ndarray, folder: Path) -> None:
             column = folder / str(z) / str(x)
             column.mkdir(parents=True, exist_ok=True)
             for y in range(2**z):
-                tile = Image.fromarray(picture[y * TILE : (y + 1) * TILE, x * TILE : (x + 1) * TILE])
-                tile.putpalette(colours)
-                tile.save(
-                    column / f"{y}.png", "PNG", transparency=0, compress_level=COMPRESS_LEVEL
+                tile = Image.fromarray(
+                    picture[y * TILE : (y + 1) * TILE, x * TILE : (x + 1) * TILE]
                 )
+                tile.putpalette(colours)
+                tile.save(column / f"{y}.png", "PNG", transparency=0, compress_level=COMPRESS_LEVEL)
 
 
 def _listing(folder: Path) -> dict[str, bytes]:
@@ -169,8 +170,8 @@ def _listing(folder: Path) -> dict[str, bytes]:
 
 
 def render_files(nc_path: Path, root: Path, day: date) -> Rendered:
-    """Tiles and grids of one source file under ``root``. A revision that is already there is rendered again
-    and compared, never overwritten."""
+    """Tiles and grids of one source file under ``root``. A revision that is already there is
+    rendered again and compared, never overwritten."""
     rev = revision(hashlib.sha256(nc_path.read_bytes()).hexdigest())
     parent = root / VARIABLE / day.isoformat()
     parent.mkdir(parents=True, exist_ok=True)
@@ -195,10 +196,10 @@ def render_files(nc_path: Path, root: Path, day: date) -> Rendered:
 
 
 def _source(day: date, root: Path) -> tuple[int, str | None, Path]:
-    """The evidence and raw file the day's rows come from: final before preliminary, then the newest."""
-    from sqlalchemy import select
-
+    """The evidence and raw file the day's rows come from: final before preliminary, then the
+    newest."""
     from podcast_scraper.db.engines import rw_engine
+    from sqlalchemy import select
 
     from .tables import ocean_evidence as ev
 
@@ -221,9 +222,8 @@ def _source(day: date, root: Path) -> tuple[int, str | None, Path]:
 
 
 def render_day(day: date, root: Path) -> Rendered:
-    from sqlalchemy.dialects.postgresql import insert
-
     from podcast_scraper.db.engines import rw_engine
+    from sqlalchemy.dialects.postgresql import insert
 
     from .tables import ocean_dataset, ocean_map_day
 

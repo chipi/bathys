@@ -6,9 +6,9 @@ import os
 from typing import Iterator
 
 import pytest
+import synthetic
 from fastapi.testclient import TestClient
 
-import synthetic
 from bathys_ocean import areas, geometry
 
 pytestmark = pytest.mark.skipif(
@@ -95,9 +95,7 @@ def test_an_area_of_uncleared_terms_is_never_returned(clean: None, http: TestCli
     assert http.get(AT, params=INSIDE).json() == empty
 
 
-def test_the_list_is_capped(
-    clean: None, http: TestClient, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_the_list_is_capped(clean: None, http: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
     insert_area(area_id="test-b")
     insert_area(area_id="test-a")
     monkeypatch.setattr(areas, "MAX_AREAS", 1)

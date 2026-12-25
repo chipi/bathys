@@ -13,7 +13,9 @@ from pathlib import Path
 import httpx
 import numpy as np
 
-BASE_URL = "https://www.ncei.noaa.gov/data/sea-surface-temperature-optimum-interpolation/v2.1/access/avhrr"
+BASE_URL = (
+    "https://www.ncei.noaa.gov/data/sea-surface-temperature-optimum-interpolation/v2.1/access/avhrr"
+)
 DATASET_ID = "noaa-oisst-v2.1-avhrr"
 DATASET_DOI = "10.25921/RE9P-PT57"
 CELL_DEG = 5
@@ -155,9 +157,8 @@ def aggregate_cells(nc_path: Path) -> list[dict]:
 def store(day: date, raw: RawFile, cells: list[dict]) -> dict:
     """One transaction: the evidence row, then every cell (a final file replaces the preliminary
     one's values for the day; the preliminary evidence row stays)."""
-    from sqlalchemy.dialects.postgresql import insert
-
     from podcast_scraper.db.engines import rw_engine
+    from sqlalchemy.dialects.postgresql import insert
 
     from .tables import ocean_evidence, ocean_observation
 
@@ -190,14 +191,29 @@ def store(day: date, raw: RawFile, cells: list[dict]) -> dict:
         conn.execute(
             ins.on_conflict_do_update(
                 index_elements=["obs_date", "cell_id"],
-                set_={k: ins.excluded[k] for k in (
-                    "lat0", "lon0", "sst_mean", "anom_mean", "n_valid", "coverage", "evidence_id"
-                )},
+                set_={
+                    k: ins.excluded[k]
+                    for k in (
+                        "lat0",
+                        "lon0",
+                        "sst_mean",
+                        "anom_mean",
+                        "n_valid",
+                        "coverage",
+                        "evidence_id",
+                    )
+                },
             ),
             rows,
         )
-    return {"date": day.isoformat(), "evidence_id": evidence_id, "cells": len(cells),
-            "file_name": raw.file_name, "product_state": raw.product_state, "sha256": raw.sha256}
+    return {
+        "date": day.isoformat(),
+        "evidence_id": evidence_id,
+        "cells": len(cells),
+        "file_name": raw.file_name,
+        "product_state": raw.product_state,
+        "sha256": raw.sha256,
+    }
 
 
 def fetch_and_store(day: date, root: Path, client: httpx.Client | None = None) -> dict:

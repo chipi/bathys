@@ -64,12 +64,18 @@ Each gate is a make target, and each CI workflow calls one of them.
 ```bash
 make web-check      # the web app: format, lint, types, unit tests, build (web/README.md)
 make content-check  # the data files in content/
-make ocean-check    # the extension's tests on a throwaway Postgres (ocean/README.md)
+make secret-scan    # gitleaks on the history and on changes to tracked files
+make format         # rewrite the Python in ocean/ and scripts/ (black, isort)
+make format-check   # fail if it would change
+make lint           # flake8 on that Python; the documents have make lint-markdown
+make ocean-check    # format-check, lint, then the extension's tests on a throwaway Postgres (ocean/README.md)
 make stack-test     # the built site and the server, checked in a browser (stack/README.md)
-make ci             # all of them and docs-check; make -k ci runs past a failure
+make ci-fast        # what needs no container: secret-scan, content-check, format-check, lint, docs-check, web-check
+make ci             # ci-fast, stack-test and ocean-check; make -k ci runs past a failure
 ```
 
-They need Node 22.13 or later, Python 3.12, Docker, and `ocean/.venv` as `ocean/README.md` makes it.
+They need Node 22.13 or later, Python 3.12, Docker, gitleaks, and `ocean/.venv` as `ocean/README.md` makes it.
+CI runs gitleaks 8.30.1 on every pull request and push to `main`.
 `content-check` needs a Python with `jsonschema`, which that environment has. It runs without the source
 check, because the mock-up names where an entry's facts come from once per entry and not per fact.
 
