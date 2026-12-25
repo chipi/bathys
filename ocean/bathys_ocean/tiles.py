@@ -22,8 +22,9 @@ from typing import Sequence
 
 import numpy as np
 
-from . import oisst
+from . import oisst, runs
 
+JOB = "tiles.render"
 VARIABLE = "sst"
 UNIT = "°C"
 TILE = 256
@@ -275,11 +276,23 @@ def parse(argv: Sequence[str]) -> argparse.Namespace:
 
 
 def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
+    rendered: list[Rendered] = []
+
+    def work(day: date) -> int:
+        rendered.append(render_day(day, oisst.data_dir()))
+        return 1
+
+    # One attempt: the input is on disk, so a second one fails the same way.
+    job = runs.Job(name=JOB, dataset_id=oisst.DATASET_ID, work=work, max_attempts=1)
     try:
-        done = render_day(args.day, oisst.data_dir())
+        ran = runs.run(job, [args.day])
     except LookupError as exc:
         log.error("%s", exc)
         return 1
+    if ran is None:
+        log.error("%s is held by another process", JOB)
+        return 1
+    done = rendered[0]
     print(
         json.dumps(
             {
