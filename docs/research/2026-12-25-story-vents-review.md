@@ -1,6 +1,6 @@
 # Review: the story "After the lava"
 
-This is an independent review of the story's science and form, dated 25 December 2026, with its verdicts and counts as written. After it, the replacements for every row marked overstated or wrong were applied; the first chart gave way to the table of counts; the ridge jets, the pump caption's sentence, the slab labels and the column units were added; the months-after picture brief lost its cavity; and the chapter "Who stays, and the next eruption" was cut. The story stays a draft, not yet reviewed, until its new sentences have a second pass.
+This is an independent review of the story's science and form, dated 25 December 2026, with its verdicts and counts as written. After it, the replacements for every row marked overstated or wrong were applied; the first chart gave way to the table of counts; the ridge jets, the pump caption's sentence, the slab labels and the column units were added; the months-after picture brief lost its cavity; and the chapter "Who stays, and the next eruption" was cut. The story stayed a draft, not yet reviewed, until its new sentences had a second pass, recorded at the end.
 
 Independent review, 25 December 2026. Science: not publishable as it stands. Form: a story, worth keeping, with
 chapters 2 to 4 reworked.
@@ -348,3 +348,105 @@ sources E1 to F4 (S 5, O 2, W 1). **In all 115: S 95, O 15, U 0, W 5.** Not publ
 - Where V-vent is (the "edge" wording), from a map.
 - No report of resettlement after April 2025 turned up in one search; that is a fact about the search.
 - The vessels and science pages were read as text only; Lucky Strike likewise.
+
+## Second pass
+
+The second pass covered the 40 items of new or reworded text and found 25 supported, 13 overstated, 2 unsupported and
+none wrong, with a list of read-through faults. The owner has since decided that the story stays a story, because tests
+made at its own place count whenever they were made, and that a labelled table of our own sums from a provider's public
+files counts as an exhibit. Rows 1 and 3 to 15 were then applied word for word (row 2's phrase sits inside the passage
+that row 1 replaces), with the sentence on tubeworm names in the cavity caption, the April 2025 sentence and its
+evidence entry, and "Our arithmetic on" in both sum tables. The captions do not say that the foraminifer is left out of
+the plate sums, for which the review gives no wording. The story is now marked reviewed. The applied sentences were
+checked against the review's wording by the script that applied them, not by another reviewer.
+
+Verdict: **not ready for `reviewed: true`.** 40 items of new or reworded text: S 25, O 13, U 2, W 0.
+
+### 1. Every row that is not S
+
+| # | Where | Mark | What settles it | Replacement |
+|---|---|---|---|---|
+| 1 | ch2 "about one in ninety was a stranger" | O | 76 of 6,762 pooled is right, but M12 Table 3: covered P-vent 75 of 106; Ty/Io 1 of 6,656. M12: "Measurements were not continued at Ty/Io, and those data were not included in further analyses." After "Those named were...", "one in ninety" also reads as of the named. | Whole passage from "Nearly all" : "Nearly all were limpets of one genus, many named no further. But the two vents differed. At the one the team went on following, a limpet new to these vents made up 75 of 106. At the other, which soon cooled and was dropped from their analysis, it was 1 of 6,656, and the named limpets were mostly a species rare before. {ev:plates}" |
+| 2 | ch2 "many too small to name" | U | M12, M20 and the data page give no size or age for the unnamed limpets. M20: "identified to species or the lowest taxonomic group possible". | "many named only to genus" |
+| 3 | plate caption "Many young limpets could be named only to genus" | U | Same. | "Many limpets could be named only to genus" |
+| 4 | plate caption, omission | O | Rows pool 3 to 9 samplers, different months down, blocks before. The named L. tevnianus column falls 1,181 and 152 while the unnamed stays large: reads against "held on longer". | Add: "Counts, not rates: 3 to 9 samplers to a row, down for different lengths of time. A fall in the named column is partly a fall in how many could be named." |
+| 5 | ch2 "held on longer, and declined after that" | O | M20: "Lepetodrilus tevnianus ... declined after 33 months." "That" has no time. | "The other, Lepetodrilus tevnianus, rare before, held on longer: the authors date its decline to after 33 months." |
+| 6 | ch3 "The team put it as a test: if vents here mostly supply themselves..." | O | M10's sentence is matched, but its hypothesis is self-supply, and the predicted change happened. The story's idea is restocking by neighbours, and its verdict is Weakened. As printed the reader sees a prediction come true and an idea marked down. | "The team saw a test: if these vents had mostly fed themselves, wiping them out should change what arrives, because survivors farther off had not been filling them." |
+| 7 | ch3 "invaded too, probably, the team suggest, from the newcomers' new foothold" | O | M12: "possibly after they became established"; "We suspect". Sentence does not parse cleanly; "newcomers" has no noun in the chapter. | "A nearby vent that lava never covered was invaded too. The team suspect the pioneers reached it after taking hold on the cleared ground." |
+| 8 | ch4 "It lists one in about 200 cubic metres..." | O | Noun missing. Figures recomputed: 1 in 195.9 m³; 16 in 538.5 m³. | "It lists one Ctenopelta in about 200 cubic metres of water in November 2004, against 16 in about 540 late in 2006 and early 2007." |
+| 9 | ch4 "Woods Hole said in 2010 that it had never been observed at the site." | O | Release: "had never been observed before at the...study site". "Before" is dropped, and the sentence follows a count of one with no "yet". | "Yet Woods Hole said in 2010 that it had never before been observed there." |
+| 10 | ch8 "would show whether 2006, which already differed from the recovery after 1991, was the rule" | O | M12 supports the difference. The story never introduced 1991; one more eruption cannot set a rule. | "would show how typical 2006 was; its recovery already differed from the one after an eruption in 1991." |
+| 11 | pump caption "Our arrangement of the public counts" | O | The cells are sums and rates worked here, not rearranged published figures. | "Our arithmetic on the public counts" (rest unchanged) |
+| 12 | pump caption "its catch fell more than tenfold after it" | O | 720 to 55.7 is 12.9-fold; 491 to 55.7 is 8.8-fold; 2019-24 is 158; Jan-Feb 2025 is 487. | "Cyathermia, a snail that lived here before the eruption, is shown for comparison: late in 2006 its catch was about a ninth of the 1998 to 2000 figure, and three samples in 2025 came close to that figure again." |
+| 13 | evidence `cavities` "within about 30 by 20 m" | O | Bright, Methods: "located within an area of ~ 20 by 20 meters". Table 1 coordinates span about 26 by 18 m (its latitude and longitude headings are swapped). The first review replaced the paper's figure without saying the paper gives one. | "in an area the authors give as about 20 by 20 m" |
+| 14 | verdict Weakened, and scorecard row 1 | O | The larvae half rests on an abstract (M10). The runbook: the verdict says so. | In both places: "Measured, this eruption. The survivors did not simply refill the cleared ground: settlers changed, and so did larvae, as the 2010 abstract reports. That neighbours sent some of the animals is not excluded." |
+| 15 | ch5 "No such figure is given here for the limpet." | O | The release in the story's own sources: even the jets "might not quite be able to transport the larvae from 350 km within the time frame of their 30-day lifespan". The sentence also strands "A faster ride would help." | "Even with them, Mullineaux said in 2010, the limpet's larvae might not cover 350 kilometres in a 30-day life. A faster ride would help, or a longer life." |
+
+U: rows 2 and 3. O: the other 13.
+
+**Marked S (25):** ch1 "almost nothing fixed... survives" and "mostly as larvae"; "Nearly all were limpets of one genus" (6,672 of 6,762); "Those named were mostly a species rare before"; "gone from the plates by 33 months"; "compared mostly with what came before..."; "basalt blocks before, plastic plates after"; "last seen on plates at 22 months... cooled"; "Mullineaux said at the time... L. tevnianus"; "The 2010 paper was not read in full: it may report or explain the specimen" (true; see section 6); both far verdicts; the jets sentence (Adams 2012: "nearly doubled to ~ 200 km"); "A faster ride would help"; "the dives were made 17 years after"; "along jets on the ridge's flanks"; all plate-table values; "authors think they were mostly L. tevnianus"; "At 9 months the stacks come from two vents"; all pump-table values; the rest of the pump caption; cavity column heads; cavity row heads and values; evidence `paved`, `plates`, `margin`.
+
+Note on `paved`: "near 9°50′N" is not in the UDaily page; Bright gives Tica at 9.84° N.
+
+### 2. First-review marks
+
+Every marked row has been changed. Resolved with a new fault: 16 (rows 1, 2), 20 (row 5), 27 (row 6), 30 (row 7), 47 (rows 8, 9), 60 (row 15), 89 (row 10), E1 (rows 3, 4), E2 (row 12), P16 (row 13).
+
+Not resolved:
+
+- Part B recommendation "tell the two pioneers by name": L. tevnianus is first named in ch4, as "the other pioneer".
+- Only the cavity table is an exhibit of published values under the recipe as written.
+- The gate has not been put to the owner for this story (the register shows D73 and D74, neither about it).
+- The 2010 paper is still unopened.
+
+### 3. Read-through
+
+- "the other pioneer, L. tevnianus": neither "pioneer" nor the name has appeared in the text.
+- "the newcomers' new foothold": no noun (row 7).
+- "It lists one in about 200...": no noun (row 8).
+- A count of one, then "never been observed", with no "yet" (row 9).
+- "No such figure is given here... A faster ride would help": the second no longer follows (row 15).
+- "after that" (row 5); "after 1991" never introduced (row 10).
+- "Oasisia" in a table head, never said to be a smaller tubeworm. Add to the cavity caption: "Oasisia is a smaller tubeworm."
+- ch3's logic (row 6) is the one break in the argument.
+
+### 4. Scorecard
+
+Five rows, five verdict sentences; word and remainder identical string for string (script, 10 of 10 comparisons true). Words: Weakened fits, scope given, but owes "as its abstract reports" (row 14). Holds is measured at this eruption, but it is an observation more than a test. Open (distance): inferred, correct. Open (eddies): correct; says measured removal and modelled transport. Open (crust): correct. Words: 143 / 204 / 230 / 261 / 239 / 186 / 162 = 1,425; fourth test chapter 186, under its 200. Every evidence key used and present.
+
+### 5. Sources
+
+- 200 to curl: UDaily, Woods Hole, PLOS (manuscript read), BCO-DMO 733173 and 986309, HAL, Adams 2012.
+- Refused automation: doi.org/10.1073/pnas.0913187107 (403), doi.org/10.1038/35075063 (503), Europe PMC article pages for M20 and Bright (403; full text read through Europe PMC's XML service). Not shown to open in a browser.
+- "(abstract)" marks on Mullineaux 2010 and Marsh 2001 are right. M10's abstract states the species change, disappearance, Ctenopelta and "possibly more than 300 km" in so many words; Marsh states 38 days and "rarely exceed 100 km".
+
+### 6. The questions left open
+
+**Cut chapter.** Bring back one piece, the April 2025 samples, at the end of the last paragraph: "The pumps had sampled vents here less than three months before that lava, so this time there is a fresh 'before'. {ev:before2025}" with the old `before2025` entry unchanged (checked: 29 and 31 January and 8 February 2025; one Ctenopelta, at Riftia Mound; the YBW site is at 9°54′N). Leave out: the succession cue (M00 abstract: it is about which tubeworm follows which, not the way there), the plume (the same model work, now carried by the jets), cold slowing (shown for Alvinella, a worm the story never names).
+
+**The 2010 paper.** Not read. Europe PMC full-text XML: HTTP 500; its supplementary service: "not open access"; Europe PMC PDF: 403; PMC page: browser check; PNAS PDF: 403; WHOI repository: captcha; CORE: 429 on the API. Nothing was circumvented. Three web-search digests (not pages; do not print) say the paper reports Ctenopelta as virtually absent before, with one in the 2004-05 traps and one in a 2004 pump sample. If so, the specimen is the paper's own and row 9's release sentence is the looser of the two; the counts it gives after the eruption are not known. A person opening PMC2867905 in a browser settles it in minutes; then replace "The 2010 paper was not read in full..." with what it says.
+
+**Writer's sums.** They may be printed, labelled. They do not count toward "two exhibits of published data" under the recipe's sentence "every cell is a published value". The recipe already accepts "our arithmetic on" for line charts; extending that to tables is an owner or coordinator decision. Checks:
+
+- Plate table: all 40 cells equal sums of the authors' per-sample supplementary table hosted with BCO-DMO 733173, and of the public count file. Against M12 Table 3: 9 months matches exactly; 11 months does not (M12 sums to 5,246 with 2,874 L. tevnianus; the dataset gives 5,232 and 2,864). 22 months onward: M12 does not give all habitats; M20's supplementary tables not read.
+- Pump table: all 24 cells recomputed from the public file, 81 samples accounted for. There is no authors' table to check against that was opened.
+- Captions: "Our arithmetic on the public counts (BCO-DMO dataset N, CC BY 4.0)", plus the rule (snails and limpets; the foraminifer left out) and the comparability warning (row 4).
+
+**The gate.** At this eruption one idea was tested: whether neighbours restock (before and after). "A newcomer arrives" is the same comparison, not a second test; its distance is inferred. Two were not tested here. At this place, the recipe's "place or event": eddies were tested for removal of larvae (2004-05), not delivery; the crust for animals living there (2023), not the route. So the letter is met only on a generous count, which by the recipe goes to the owner.
+
+### Before `reviewed: true`
+
+1. Apply rows 1-15, and name L. tevnianus at first mention (row 5 does it).
+2. Owner: the gate, and whether labelled sums count as exhibits.
+3. A short check of the newly applied sentences.
+
+Opening the 2010 paper is wanted, not strictly required: the story says it was not read.
+
+### Not checked
+
+- The 2010 paper beyond its abstract.
+- M20's supplementary tables; Adams and Mullineaux 2008, McGillicuddy 2010, Pradillon 2001, Perfit and Chadwick 1998.
+- M00 and Marsh beyond abstracts.
+- The rendered page at 1440 and 390 px; `make docs-check`.
+- Whether the refused DOI links open in a browser.
+- Lucky Strike and Alvin pages beyond the lines used (ridge rate; three people rests on UDaily).

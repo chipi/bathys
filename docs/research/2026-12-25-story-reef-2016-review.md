@@ -1,6 +1,6 @@
 # Review: the story "What did not save the reef"
 
-This is an independent review of the story's science and form, dated 25 December 2026, with its verdicts and counts as written. Applied afterwards: the replacements for the rows marked overstated, unsupported or wrong; one water chapter for clear and muddy water; the kinds of coral demoted to an Open verdict; the 2017 verdict and its row removed; the depth verdict changed to Holds; untested ideas and the aftermath set apart from the ending; the research centre's release in place of the news report; the stub Atlas link dropped; and the picture brief corrected. The restructure adds sentences the review did not word, so the story stays a draft until a second pass.
+This is an independent review of the story's science and form, dated 25 December 2026, with its verdicts and counts as written. Applied afterwards: the replacements for the rows marked overstated, unsupported or wrong; one water chapter for clear and muddy water; the kinds of coral demoted to an Open verdict; the 2017 verdict and its row removed; the depth verdict changed to Holds; untested ideas and the aftermath set apart from the ending; the research centre's release in place of the news report; the stub Atlas link dropped; and the picture brief corrected. The restructure added sentences the review did not word, so the story stayed a draft until the second pass, filed at the end.
 
 Independent review, 25 December 2026. Science: not publishable as it stands. Form: passes after a restructure; do not withdraw.
 
@@ -133,7 +133,7 @@ Worst first. Numbers refer to the table in section 2.
 
 **Settled.** The published paper (Nature 543, 373) carries the same two passages as the manuscript, but its Extended Data Table 1 gives the coefficients: in "DHW + log(chlorophyll)", log(chlorophyll) = **−0.520** (s.e. 0.185, z −2.805, P = 0.005), response = severe bleaching. More chlorophyll, **less** severe bleaching at the same heat. So the legend is right ("negative, contrary to the hypothesis that good water quality confers resistance"), and the text's "reduce the DHW threshold for bleaching" is wrong for rising chlorophyll (it raises the threshold). The story may say it outright: "Reefs in clearer water were, if anything, slightly more likely to bleach severely." The pack's "a wording problem ... the published version was not seen" can be replaced, and its "Does not fit: MAC's resistance in poor water" is backwards: MAC fits.
 
-Consequence for mud: HU17 also considered Secchi-depth (clarity) proxies, found them correlated with chlorophyll (all water metrics correlated) and used chlorophyll. So the park-wide result leans slightly the way the parasol idea predicts. "Open" stays, since turbidity itself was not the tested variable. Elsewhere it has been tested: Sully and van Woesik 2020, Global Change Biology, 3,694 sites, "turbid localities" bleached less (abstract only). Worth one sentence.
+Consequence for mud: HU17 also considered Secchi-depth (clarity) proxies, found them correlated with chlorophyll (all water metrics correlated) and used chlorophyll. So the park-wide result leans slightly the way the parasol idea predicts. "Open" stays, since turbidity itself was not the tested variable. Elsewhere it has been tested: Sully and van Woesik 2020, Global Change Biology, 3,694 sites, "turbid localities" bleached less (abstract only). Worth one sentence. The second pass corrects this: the quoted words come from the abstract's question, and its result is for moderately murky water.
 
 ## 4. Exhibits and the picture brief
 
@@ -206,7 +206,142 @@ Yes: same shape, voice, verdict words and closing table. It is looser than the m
 
 - MacNeil 2019 beyond its abstract (repository copies timed out, asked for a login, or downloaded truncated).
 - The published versions of HU18 and HU21; their figure images; HU17's Extended Data figures as images.
-- Safaie's list of 81 observations (supplement download incomplete), so "not a test of 2016" is unverified.
+- Safaie's list of 81 observations (supplement download incomplete), so "not a test of 2016" is unverified. The second pass settles it.
 - Ainsworth 2016 and Sully 2020 beyond abstracts; Bainbridge 2017 at all.
 - No exhaustive search for a 2016 test of tides, mixing, cloud or symbionts.
 - The ARC release was read in an archived copy of December 2016.
+
+## Second pass
+
+This pass checked the revised story against the first review and primary pages. By item, 73 in all: 64 supported, 6 overstated, 1 unsupported, 2 wrong. Then applied: the replacements for rows 1 to 9 and read-through faults 1 to 5, and the change of structure in section 4, which leaves the chapter on kinds of coral without a verdict (the recipe has no part for a chapter with no test) and gives five verdict rows. Read-through fault 6, marked as polish, is not applied. One fault comes from fault 3 itself: after the move, "Protection made none" stands before the sentence that names what there was none of. The story is now marked reviewed.
+
+Independent check, 25 December 2026, of `web/mockup/stories/reef-2016.js` against the first review and primary pages.
+
+Read for this pass: HU17, HU18, HU21 accepted manuscripts (text); HU17's published Extended Data Table 1 (archived nature.com image); FRA, MOR, SAF text (searched in the parts used); SAF's Supplementary Data 2; Sully and van Woesik full text (PMC7079097, searched); MacNeil and Ainsworth abstracts (Europe PMC); the ARC release (archived 31 March and 14 December 2016); NOAA Coral Reef Watch's DHW page.
+
+### 1. Every row that is not S, with replacement (second pass)
+
+| # | Mark | Where | Statement | Why, and the source's words | Replacement |
+|---|---|---|---|---|---|
+| 1 | W | `turbid` entry | "Sites around the world, not a test of 2016" | The data include 2016. Sully, full text: "8,797 Reef Check surveys in 81 countries, from 2002 to 2017". | "Reef Check surveys in 81 countries, 2002 to 2017, pooled; not a separate test of this reef in 2016; only the abstract was read" |
+| 2 | W | `sources`, ARC release | The address | It no longer serves the release: HTTP 301 to `/coral-bleaching-explained.html`, "Before and After: What Coral Bleaching Actually Looks Like Underwater". | `https://web.archive.org/web/20160331020308/http://www.coralcoe.org.au/media-releases/coral-bleaching-taskforce-documents-most-severe-bleaching-on-record` (opens, 200); label: "... the aerial survey (archived copy)" |
+| 3 | O | water, last paragraph; `turbid` claim | "across 3,694 sites, \"turbid localities\" bleached less" | The quoted words come from the question, not the answer ("we explore whether corals at turbid localities ... are less likely to bleach"). The result is for a middle band: "Kd 490 ... between 0.080 and 0.127 reduced coral bleaching". | "Elsewhere muddiness has been tested: across 3,694 sites, reefs in moderately murky water bleached less." (same sentence in both places; drop the quotation marks) |
+| 4 | O | heat, first paragraph | "4 usually brings bleaching and 8 deaths" | Coral Reef Watch: "There is a risk of coral bleaching when the DHW value reaches 4 °C-weeks." "By the time the DHW value reaches 8 °C-weeks, reef-wide coral bleaching with mortality of heat-sensitive corals is likely." HU18 reports the older guidance: 4 "usually results in significant bleaching, and 8 °C-weeks may also cause mortality". Neither says 8 brings deaths. And exhibit 2 shows 40% of cover lost at 4; HU18: mortality "well below 8 °C-weeks ... (beginning at 3-4 °C-weeks". | "The sum is called degree heating weeks: at 4 corals risk bleaching, and by 8 the sensitive ones are likely to die. In 2016 deaths began lower, at 3 to 4." Add the Coral Reef Watch page to `sources`: <https://coralreefwatch.noaa.gov/product/5km/index_5km_dhw.php> |
+| 5 | O | past, second paragraph | "A second method, four years later, agreed." | It tested 2002 only, not 1998, and is by the same lead team. HU21: "heat exposures from 14 years earlier in 2002 did not change the model fit". As placed, "agreed" follows "such an effect may exist and have been swamped" and reads as agreeing with that. | "A later analysis, using the heat of 2002, found no effect either." |
+| 6 | O | heat verdict and scorecard row 1 | "Measured, this event." | The story's own `heat` entry says "Modelled"; the heat is a satellite product fed to a model. | "Measured and modelled, this event. Reefs that had less heat bleached less and lost less coral." (both places) |
+| 7 | O | mud verdict and scorecard | "that the mud was the reason is proposed, not tested." | The story says two sentences earlier "Elsewhere muddiness has been tested". | "... is proposed, not tested there." (both places) |
+| 8 | O | afterwards, last line | "The south's turn came later: it bleached in 2020." | The south bleached lightly in 2016 and was "most severe in the central and southern regions" in 1998 (HU17). HU21's point for 2020 is severity: "8 oC-weeks in the southern region triggered a 99% probability of severe bleaching". | "The south's turn came later: it bleached hard in 2020." |
+| 9 | U | heat, second paragraph | "a model sorted reefs into severely bleached or not correctly three times in four, where calling every reef severe would have been right 57 times in 100" | No page read says which measure the 75% is. HU17: "severe bleaching ... was correctly predicted ... in 75% of cases"; HU21's text: "predicted 80.4% of severe bleaching cases"; HU21's table head: "% of reefs correctly predicted". The first two read as the share of severe reefs caught, against which 57 is no baseline (calling every reef severe catches all of them). The table head, and the 1998 value (77.8% when few reefs were hot enough to cross 50%), point to overall accuracy, but that is inference. The 57% itself is HU17 Methods, correct. | Safe under both readings: "Knowing the heat alone, a model got severe bleaching right about three times in four, the team reports." To keep the baseline, someone must read HU21's `5-confusion-matrix-calculation.R` (Mendeley, doi 10.17632/tncdys47mh.1; its download sits behind a browser check I did not try to pass). |
+
+### 2. The first review's marks
+
+Every O, U and W row of its table is applied. Verdict changes (depth, kinds, the 2017 row removed) are in.
+
+Resolved with a new fault:
+
+- Row 81's replacement ("how much of the rest was heat the satellite missed"): "the rest" has no noun, and it repeats the last sentence of the paragraph above (read-through 4).
+- Moving the kinds chapter up: it now cites studies not yet introduced (read-through 1).
+- Row 38: "found the same lean" now sits two sentences after the water result (read-through 3).
+- Row 73 and the added aftermath and degree-heating sentences: rows 4, 5 and 8 above.
+
+Not resolved (form):
+
+- Part B, "three to five ideas": the story now has seven verdict rows. Six ideas failed the first time.
+- Part B, "one idea to a chapter": "Clear water and muddy" carries three verdicts.
+- Pack: "Ideas table should list at most five"; it lists six rows. The pack's "The story uses 2017 only" is now stale (2020 is in).
+
+Settled here that the first review left open: SAF's 81 observations run from 1993 to 2007 (Supplementary Data 2), so "not a test of 2016" is correct.
+
+### 3. Read-through
+
+1. "Which corals", last paragraph: "the deep-reef divers" and "a team on muddy reefs close to shore" arrive before either study is introduced. Replace: "divers working down to 40 metres found Acropora, the group that includes the staghorns, among the less bleached at their sites, and so did a team on muddy reefs close to shore."
+2. Water: "added water quality to their model" points back two chapters. "to their heat model".
+3. Water: move "Protection made none that they could detect. In the remote north, no-entry reefs bleached badly too." and the sentence introducing the second model ahead of "Water quality made very little difference ...", so "found the same lean" follows the water result. No new words. The `{ev:quality}` marker stays at the paragraph's end.
+4. Ending: "What is not known is how much of the rest was heat the satellite missed." Replace: "What is not known is what else, if anything, spared the reefs that heat does not explain."
+5. Untested: "those whose water swings widely" (swings in what?). "those whose water temperature swings widely".
+6. Margin note: "Hughes called it" has no noun. "Hughes called the survey the \"saddest research trip of my life\"."
+
+### 4. Scorecard and verdicts
+
+Seven verdict sentences, seven rows, compared by script: word and line identical in all seven.
+
+| Verdict | Word | Scope and kind |
+|---|---|---|
+| Less heat | Holds: right | kind should read "Measured and modelled" (row 6) |
+| Kinds | Open: right | stated; but by the gate an idea not tested for reefs gets no chapter verdict |
+| Clean water | Weakened: right | complete |
+| Fishing ban | Not found: right | stated; scope is the Marine Park, inherited from the line before |
+| Mud | Open: right | row 7 |
+| Old bleaching | Not found: right | stated (residuals of a model; "Measured" is tolerable beside the 171 aerial scores) |
+| Depth | Holds: right | complete. Note: HU21 says "there is little evidence that deeper, mesophotic reefs are a source of resilience for species that primarily occur in shallower habitats"; the scope "northern outer reefs, this event" covers it |
+
+"Whether spared reefs held tougher ones was not asked" means: not asked in what was read. Acceptable, "was not asked in these studies" is exacter.
+
+#### The structure: change it
+
+Five chapters with verdicts, one of them with three, is outside the recipe. Smallest change that meets it:
+
+1. "Which corals": delete the verdict line and its scorecard row. Keep the prose. No new words. (It was never tested for reefs.)
+2. Make clean water and the fishing ban one idea, as HU17 does ("local protection of reefs affords little or no resistance to extreme heat"). Water chapter verdict: "**Weakened.** Measured, this event across the park, water as satellite chlorophyll; over two decades in the south and centre, as an abstract reports. Neither clearer water nor a fishing ban shielded corals from bleaching. **Open.** (mud line as in row 7)". One scorecard row, "Good care protected them", replaces the two.
+
+Result: five ideas, five rows, four test chapters (heat, water, past, depth), one Open (mud), the chapter with two verdicts allowed by the recipe. About ten new words. Do not drop the mud row instead: with kinds gone it is the only Open one, and the gate requires one. Left over: the recipe has no part for a chapter with no test; "Which corals" then reads as what heat did to different corals.
+
+#### A fourth exhibit (heat against bleaching, north to south)
+
+No paper read here prints heat and bleaching by region for 2016 as numbers. HU18 prints cover lost by region only (50.3% in the northern 700 km, 38.2% north and centre, 30.0% whole reef); HU17 prints bleaching at 4 and 8 DHW for the whole reef and the Winston temperature gap (1 °C to 4 °C); HU21's regional percentages are for 2020. Do not add one from these. HU21's deposited per-reef data could support "our arithmetic on" it later.
+
+### 5. Sources
+
+| Source | Opens | Read mark |
+|---|---|---|
+| HU17 eprints | 200 | "accepted manuscript" right. "the reviewer also read the published paper" is a process note on a reader's page; this pass saw only the published Extended Data Table 1, which confirms -0.520 (0.185, P = 0.005) and zoning -0.223 (P = 0.203) |
+| HU18, HU21 NOAA PDFs | 200 | right |
+| FRA, `europepmc.org/articles/PMC6123414` | 403 to automated fetch; text read through Europe PMC's API | full, right. Check once in a browser |
+| SAF, `europepmc.org/articles/PMC5920114` | same | no mark; pack says searched, not read through |
+| MOR Frontiers | 200 | full, right |
+| MacNeil DOI | resolves to nature.com (landing page not opened) | "(abstract)" right; "more resistant to coral bleaching, they recover from disturbance more slowly ... net negative impact" |
+| Ainsworth DOI | resolves to science.org (not opened) | "(abstract)" right; the quotation is word for word (the sentence goes on "of reef-building corals") |
+| Sully DOI | resolves to Wiley (not opened) | "(abstract)" is how the writer read it; 3,694 is stated; "turbid localities bleached less" is not (row 3); "not a test of 2016" is not, and is false (row 1) |
+| ARC release | **301 to another page** | row 2. In the archived copy, count and both quotations are word for word: "Aerial surveys of more than 500 coral reefs"; "saw only four reefs that had no bleaching"; "Almost without exception, every reef we flew across showed consistently high levels of bleaching, from the reef slope ..."; "This has been the saddest research trip of my life" |
+
+Internal links: `ribbon` exists in `places-data.js`; the other pages were not rendered.
+
+### 6. Verdict
+
+**Not yet `reviewed: true`.** The science is close: no verdict word is wrong and no number in an exhibit is wrong.
+
+Counted by item (title question, dek, 16 evidence entries, 34 paragraphs and notes, 7 verdict sentences, 4 exhibits including the scorecard, follow not counted, 10 sources = 73 items, each given its worst mark): **S 64, O 6, U 1, W 2.** (Rows 3 and 1 share the `turbid` entry.)
+
+The thirteen named new or reworked items:
+
+| Item | Mark |
+|---|---|
+| "The sum is called degree heating weeks: 4 ... 8 deaths" | O (row 4) |
+| "Reefs with little heat lost almost none, the hottest over four fifths" | S (HU18: "almost no loss" at 0-3, ">80%" above 9) |
+| "Reefs in clearer water were, if anything, slightly more likely to bleach severely" | S (table confirmed) |
+| "Muddy water may act as a parasol, and the park-wide result leans slightly that way ..." | S (HU17 used chlorophyll; its Secchi proxies were correlated with it) |
+| "turbid localities" sentence | O (row 3) |
+| "A second method, four years later, agreed" | O (row 5) |
+| "Corals warmed gently before the peak may cope better ..." | S |
+| "The south's turn came later: it bleached in 2020" | O (row 8) |
+| `warmup` entry | S |
+| `turbid` entry | W (row 1) |
+| Opening count and quotations | S in the archived release; the address W (row 2) |
+
+Before `reviewed: true`:
+
+1. Rows 1 to 9.
+2. Read-through 1 to 4 (5 and 6 are polish).
+3. The structure change in section 4, or the owner's acceptance of seven ideas against the recipe.
+
+Then rerun the scorecard string comparison.
+
+### 7. What I could not check
+
+- Which measure the 75% and 80.4% are (row 9).
+- The published text of HU17, HU18 and HU21; HU17's figures.
+- MacNeil and Ainsworth beyond their abstracts; Bainbridge 2017.
+- The landing pages of the three DOI links; the two europepmc.org pages in a browser.
+- The rendered page (no layout check at 1440 or 390), the source pack as a whole, the picture brief.
+- The Coral Reef Watch wording is today's page, read through a fetch tool that quotes it; the 2016 wording is known only as HU18 reports it.
+- No new search for a 2016 test of tides, mixing, cloud or symbionts.
