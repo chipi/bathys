@@ -1,6 +1,6 @@
 # RFC-014 — Sources: each dataset, what is fetched, how often, into which table
 
-> **Status** · Draft v0.7  
+> **Status** · Draft v0.8  
 > **TA anchor** · TA §components/ocean-extension · TA §components/raw-store · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/dataset-snapshot · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-011](RFC-011-tiles.md), [RFC-017](RFC-017-the-spike.md), [ADR-011](../adr/ADR-011-v1-scope.md)  
 > **Closes into** · ADR (pending)  
@@ -62,8 +62,8 @@ exist.
   replacing D31 for V1). That answers, for V1, how far back the other layers
   are loaded (O96) and from when heatwaves are detected (O97). Both stay open
   for V2.
-- Marine heatwaves stay in V1 (D94). The coordinating session's reading, **not
-  confirmed by the owner**, is that the baseline years, 1982 to 2011 and 1991
+- Marine heatwaves stay in V1 (D94). The coordinating session's reading, which
+  the owner confirmed, is that the baseline years, 1982 to 2011 and 1991
   to 2020, are fetched once and reduced to thresholds, and nothing else of them
   is kept ([RFC-003](RFC-003-observation-uncertainty.md) §4).
 
@@ -78,18 +78,18 @@ prototype 02. "Table" names are those of TA §contracts/data-dictionary and
 
 | Dataset | Fetched from | How often | Job | Table (TA §contracts/data-dictionary) | Route (TA §contracts/route-table) | Rights as BA-03 records them | In V1 |
 |---|---|---|---|---|---|---|---|
-| Sea surface temperature, NOAA OISST v2.1 | NCEI daily NetCDF files | Daily; preliminary after about 2 days, final after about 2.5 weeks | `oisst.daily`, then `oisst.aggregate` | `ocean_observation`, `ocean_region_value`, `ocean_map_day` | 1, 2, 3, 7, 18 to 22 (18 to 20 to be replaced, D95) | Show: yes, with the NOAA CDR credit | Yes, from 2020 (D93); the baseline years read once (D94) |
+| Sea surface temperature, NOAA OISST v2.1 | NCEI daily NetCDF files | Daily; preliminary after about 2 days, final after about 2.5 weeks | `oisst.daily`, then `oisst.aggregate` | `ocean_observation`, `ocean_region_value`; the day files | 1, 2, 7, 22, 25 | Show: yes, with the NOAA CDR credit | Yes, from 2020 (D93); the baseline years read once (D94) |
 | Marine heatwaves, derived from OISST | Nothing fetched | Daily | `heatwave.climatology` once, then `heatwave.detect` | `ocean_climatology`, `ocean_detection_day`, `ocean_event`, `ocean_event_day`, `ocean_event_status`, `ocean_region_value` | 1, 4, 5, 6, 7, 8 | "Follows the inputs: to verify" (§4.3); the one input is read and showable | Yes, from 2020 (D93, D94), under both baselines (D37), once the method's open numbers are settled |
 | Bleaching heat stress, NOAA Coral Reef Watch 5 km v3.1 | NOAA STAR NetCDF files | Daily | `crw.daily` | `ocean_region_value`, `ocean_event` | 1, 4, 5, 6 | Show: yes, "NOAA Coral Reef Watch" | Yes, once reef regions are chosen |
 | Tropical cyclones, NOAA IBTrACS | NCEI files; access to verify | To verify; the mock-up says weekly | `ibtracs.update` | `ocean_event` | 4, 5 | To verify (terms unclear) | Absent until the terms are read (D19) |
 | Arctic sea ice extent, NSIDC Sea Ice Index | To verify | Daily | `seaice.daily` | `ocean_region_value` | 1 | To verify | Absent until the terms are read (D19) |
 | Named seas, Marine Regions IHO sea areas | One load of the provider's file | Rarely | `regions.load` | `ocean_region` | 4, 5, 6 (names) | Derived values with credit; the shapes are not offered | Yes |
-| Argo float positions | Global profile index, Ifremer GDAC | Daily | `argo.index` | `ocean_float` | 10 | Show: yes, with the acknowledgement and DOI | Yes |
+| Argo float positions | Global profile index, Ifremer GDAC | Daily | `argo.index` | `ocean_float` | 10 | Show: yes, with the acknowledgement and DOI | Yes; on the Globe a layer off by default (D105) |
 | Species occurrences, OBIS | OBIS API v3 | Weekly in the mock-up; "on demand" in BA-03 | `obis.occurrences` | `ocean_sighting`, `ocean_place_record` | 9, 11 | Conditional, per dataset. Non-commercial records are shown with the licence named (D16; BA-04 OQ-47) | Yes, licence stored per dataset |
 | Species names, WoRMS | WoRMS REST, when a card is written | On edit | None in V1 | None; names live in the species files | None | Names: yes with credit. Images: non-commercial, share-alike | Yes, as a cited source |
 | Protected areas, WDPA | Monthly bulk download | Monthly | `wdpa.monthly` | `ocean_protected_area`, then tiles | 7, 14; tiles (RFC-011) | Shown on the globe only, never redistributed; no commercial use without written permission | Absent until the provider's current terms are read in full and the reading is written down (D51) |
-| Surface currents, Copernicus Marine physics (top level) | Copernicus Marine toolbox, registered account | Daily | `currents.daily` | `ocean_map_day` | 3, 18 to 20 | Show: yes, with the credit and DOI | Yes, a global daily layer (D30) |
-| Surface chlorophyll, NASA Ocean Colour | NASA Earthdata | To verify | `colour.daily` | `ocean_map_day` | 3, 18 to 20 | To verify | A global daily layer (D30); absent until the terms are read (D19) |
+| Surface currents, Copernicus Marine physics (top level) | Copernicus Marine toolbox, registered account | Daily | `currents.daily` | Day files, format not measured | Not designed | Show: yes, with the credit and DOI | Yes, a global daily layer (D30) |
+| Surface chlorophyll, NASA Ocean Colour | NASA Earthdata | To verify | `colour.daily` | Day files, format not measured | Not designed | To verify | A global daily layer (D30); absent until the terms are read (D19) |
 | Water temperature, salinity and currents at depth, Copernicus Marine physics | The same as surface currents | Daily | None in V1 | None | None | Show: yes, with the credit and DOI | After V1 (D30) |
 | Chlorophyll and oxygen at depth, Copernicus Marine biogeochemistry | The same | Daily | None in V1 | None | None | Show: yes, with the credit and DOI | After V1 (D30) |
 | Seafloor, GEBCO 2026 grid | Provider download | Yearly release | Tile build | None | Static tiles | Show: yes, with citation and no-navigation notice | Yes |
@@ -192,8 +192,8 @@ reader's choice is carried in the address, and the Globe follows it (D59);
 routes 6, 7 and 8 name events of that baseline (RFC-002).
 
 Both climatologies are computed from the baseline years, fetched once for this
-and not kept (D94, the coordinating session's reading, not confirmed by the
-owner; [RFC-003](RFC-003-observation-uncertainty.md) §4). Heatwaves are
+and not kept (D94, the coordinating session's reading, which the owner
+confirmed; [RFC-003](RFC-003-observation-uncertainty.md) §4). Heatwaves are
 detected from 2020, under both baselines, and the share of ocean has a record
 from 2020. Detecting them back to 1982 is V2 (D93). An event running on the
 first day held has no true start in V1. An event
@@ -328,9 +328,9 @@ are after V1 whatever is read (D29, D30).
 
 Surface currents and chlorophyll have a way to the page: they are global daily
 layers, each once its source's terms are read (D30), served as the daily maps
-are (D95; [RFC-011](RFC-011-tiles.md) §3), with `current` and `chl` as
-proposed values of route 3's `variable`; whether their grids fit a day file is
-not measured. Currents come from the top level of
+are (D95; [RFC-011](RFC-011-tiles.md) §3), where their terms allow passing
+values on; whether their grids fit a day file is not measured, and no route
+for them is designed. Currents come from the top level of
 the Copernicus Marine physics product, whose terms are read (BA-03 §1.2); it
 is a model's analysis and is labelled as one, and its map shows speed and draws
 no moving particles. Surface chlorophyll comes from NASA Ocean Colour (owner,
@@ -480,6 +480,8 @@ events a day at several minimum areas and the measured size of the grids.
 
 ## Changelog
 
+- v0.8 · 2026-12-25 · The daily map is the day file, route 25; the tile table and routes are gone (D96, ADR-016). Argo
+  floats stay in V1's data, a Globe layer off by default (D105). The owner confirmed the reading of D94.
 - v0.7 · 2026-12-25 · V1 loads from 2020 and the long record is V2 (D93, replacing D31 for V1); heatwaves stay, with
   the baseline years read once for thresholds, the coordinating session's unconfirmed reading (D94); a day's map is a
   data file (D95). O96 and O97 are answered for V1. Open: O104, O109.

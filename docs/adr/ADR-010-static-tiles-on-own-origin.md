@@ -1,6 +1,6 @@
 # ADR-010 — Tiles are static files beside the site, on the same origin, behind a delivery network
 
-> **Status** · Accepted  
+> **Status** · Superseded by [ADR-016](ADR-016-day-file-and-static-ground-tiles.md)  
 > **Date** · 2026-12-24  
 > **Decider** · the owner  
 > **TA anchor** · TA §components/tile-set · TA §components/rendered-assets · TA §constraints/own-origin-only  

@@ -1,6 +1,6 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.4 · 2026-12-25  
+> **Status** · Draft v0.5 · 2026-12-25  
 > **Visual fidelity** · Verified against prototype (the mock-up: `vessels.html`, `missions.html`,
 > `organizations.html`, `places.html`, `species.html`, with `catalog.js`, `atlas-places-data.js`, `assets-data.js`,
 > `orgs-data.js`, `base.css` and `flavors.css` in `web/mockup/`)  
@@ -140,7 +140,8 @@ Static appearance per state. No timing and no transitions.
 | Error | A picture that fails leaves its box and its credit line. An address that names no entry shows the catalogue with no panel. When the run-time values cannot be had, "Here today" keeps its heading over one box with a dashed hairline, 10px corners, padding 12px, in `--muted` 0.9rem: the "unavailable" state mark, then "Today's values are not available right now. The rest of this entry does not depend on them." The record row is absent. |
 
 A status says what is true today and takes one of four colours. Every fact shown has a source: one of any kind is
-enough, nothing in the mock-up is dropped, and a missing source fails the build (D11). The mock-up's "to verify" and
+enough, nothing in the mock-up is dropped, and a missing source fails the release build (D11, D99). The mock-up's "to
+verify" and
 "sample" marks have no place in the product.
 
 ## Accessibility
@@ -179,6 +180,7 @@ enough, nothing in the mock-up is dropped, and a missing source fails the build 
 
 ## Changelog
 
+- v0.5 · 2026-12-25 · A missing source fails the release build and not every build (D99).
 - v0.4 · 2026-12-25 · A timeline shows missions and assets at year precision (D91). Open: O107.
 - v0.3 · 2026-12-25 · The state mark on "Here today" (D35); the checked date and no list of corrections (D42); every
   operator chip leads to an entry (D40); non-commercial and no-derivatives items shown and marked (D48); the colour

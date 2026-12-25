@@ -82,6 +82,9 @@ nav:
       - "ADR-013 Prerendered pages and the event picture": adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md
       - "ADR-014 Extension tables, nothing scheduled yet": adr/ADR-014-extension-owned-tables-nothing-scheduled.md
       - "ADR-015 The seams the spike ran": adr/ADR-015-bathys-builds-on-the-seams-the-spike-ran.md
+      - "ADR-016 The day file and static ground tiles": adr/ADR-016-day-file-and-static-ground-tiles.md
+      - "ADR-017 Twelve stories": adr/ADR-017-twelve-stories-cousteau-as-feature-articles.md
+      - "ADR-018 The review is the release gate": adr/ADR-018-independent-review-is-the-release-gate.md
   - Recipes:
       - recipes/index.md
       - "Feature article": recipes/feature-article.md
@@ -134,8 +137,10 @@ nav:
       - "Findings: revision 10, the code": wip/findings/r10-code.md
       - "Findings: revision 11, the consolidation": wip/findings/r11-consolidation.md
       - "Findings: revision 12, the MVP decisions": wip/findings/r12-mvp.md
+      - "Findings: revision 13, D94 to D105 into the documents": wip/findings/r13-decisions-into-documents.md
       - "Findings: the day file": wip/findings/day-file.md
       - "Findings: the move of organizations, pictures, graphics and glossary": wip/findings/m1-migration.md
+      - "Findings: the move of places and species": wip/findings/m2-migration.md
       - "Findings: place coordinates": wip/findings/place-coordinates.md
       - "Findings: the toolchain": wip/findings/toolchain.md
       - "Findings: the toolchain, completed": wip/findings/toolchain-2.md

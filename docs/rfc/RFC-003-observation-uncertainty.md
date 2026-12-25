@@ -1,6 +1,6 @@
 # RFC-003 — Observation uncertainty: stored and shown
 
-> **Status** · Draft v0.4  
+> **Status** · Draft v0.5  
 > **TA anchor** · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/evidence-record · TA §constraints/every-number-has-evidence · TA §constraints/raw-files-immutable  
 > **Related** · [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-017](RFC-017-the-spike.md), RFC-014 (sources), PRD-002 (Pulse), UXS-005 (Pulse and an event's page)  
 > **Closes into** · ADR (pending), the observation ADR  
@@ -83,8 +83,8 @@ The prototype's job reads `sst` and `anom` and not `err`
 
 Where a product publishes an error field, the job loads it with the value it
 belongs to, from the first day (D36), the load of the days from 2020
-included (D93). For OISST that is `err`, from the file already fetched; a day's
-map file carries it too (D95; [RFC-011](RFC-011-tiles.md) §4). The field
+included (D93). For OISST that is `err`, from the file already fetched; the day
+file carries it too (D95, D96; [RFC-011](RFC-011-tiles.md) §4). The field
 is nullable: null means none was published or loaded, and is never zero.
 
 The tables are those of TA §contracts/data-dictionary: the daily cells, the
@@ -134,7 +134,7 @@ get calculations done"). The definition compares each day with thresholds from
 thirty years, and V1 holds days from 2020 (D93).
 
 **The reading used here.** The coordinating session reads D94 as follows, and
-the owner has **not** confirmed it in these words: the thirty baseline years,
+the owner confirmed that reading (D94): the thirty baseline years,
 1982 to 2011, and 1991 to 2020 for the second baseline of D37 and D59, are
 fetched once and reduced to the thresholds the definition needs, and nothing
 else of them is kept. V1 stores and shows days from 2020, and events are
@@ -231,6 +231,8 @@ without an error, checked against the stored row by a test.
 
 ## Changelog
 
+- v0.5 · 2026-12-25 · The owner confirmed the reading of D94 (the baseline years read once); whether the raw files are
+  discarded stays open (O104). The day file is built and carries the error estimate (D96).
 - v0.4 · 2026-12-25 · V1 loads from 2020 (D93), and heatwaves stay (D94), with the coordinating session's
   unconfirmed reading that the baseline years are read once for thresholds: its consequences in section 4. The day's
   map file carries the error estimate (D95, D36). Open: O104.

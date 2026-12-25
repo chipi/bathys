@@ -1,6 +1,6 @@
 # RFC-001 — Scheduled jobs of the extension and their run record
 
-> **Status** · Draft v0.8  
+> **Status** · Draft v0.9  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/data-dictionary · TA §constraints/idempotent-jobs · TA §constraints/raw-files-immutable  
 > **Related** · [RFC-017](RFC-017-the-spike.md) (the spike), [RFC-002](RFC-002-pages-api-conventions.md) (the pages' API), RFC-014 (sources), ADR-014  
 > **Closes into** · ADR (pending)  
@@ -135,8 +135,8 @@ retries and records. Both stay in the tree as step 7 ran them, take no further
 work and are deleted when the platform's worker exists.
 
 The daily temperature job also writes the day's map file to a directory that
-the public server reads ([RFC-011](RFC-011-tiles.md) §3; D95). As built, a
-command run by hand writes it and no job does.
+the public server reads ([RFC-011](RFC-011-tiles.md) §3; D95). As built, the
+command `day-file`, run by hand, writes it and no job does.
 
 ### 2. One registry, and a job defined by the gap
 
@@ -211,8 +211,8 @@ each day (D93, which replaces D31's whole record since 1981 for V1; the long
 record is V2). From 1 January 2020 to 25 December 2026 is 2,551 days; the load
 counts its own days from the start date to the newest day published. Besides,
 the baseline years 1982 to 2020 are fetched once for the heatwave thresholds
-and not kept (D94, the coordinating session's reading, not confirmed by the
-owner; [RFC-003](RFC-003-observation-uncertainty.md) §4).
+and not kept (D94, the coordinating session's reading, which the owner
+confirmed; [RFC-003](RFC-003-observation-uncertainty.md) §4).
 
 The backfill is the job run over a range, by hand (D80), not a second program.
 It is not built: the one-shot commands take one day.
@@ -268,7 +268,7 @@ constants declared with the job:
 - A block built from several sources takes the worst of their states.
 - A value asked for by its own past day (a map of 2021, the value under the
   cursor on it) is `current` or `unavailable`, never `late`; lateness belongs
-  to the newest value, which route 20 reports for the maps.
+  to the newest value. No route reports the newest day held of the maps (D96).
 - A dataset with no source or unread terms is absent, not `unavailable`
   (D19).
 - A preliminary value is `current` when on time; `product_state` says what it
@@ -388,6 +388,8 @@ the same commit.
 
 ## Changelog
 
+- v0.9 · 2026-12-25 · The tile job and the days-held route are removed (D96); `day-file` writes a day's map. The owner
+  confirmed the reading of D94.
 - v0.8 · 2026-12-25 · The load is the days from 2020 (D93, replacing D31 for V1) and the baseline years once (D94,
   unconfirmed reading); no timer of ours, for the release too (D92, confirming D80); the job writes a day's map file
   (D95). Open: O109.

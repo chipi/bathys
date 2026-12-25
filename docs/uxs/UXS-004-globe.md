@@ -1,12 +1,12 @@
 # UXS-004 — Globe and explorer
 
-> **Status** · Draft v0.4 · 2026-12-25  
+> **Status** · Draft v0.5 · 2026-12-25  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/explore.html`, the globe parts of
 > `mockup.js`, `heroes.js`, `catalog.js`, `data/heroes-views.json`, `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/globe · IA §topbar-patterns/globe-chrome · IA §shell-regions · IA §url-structure ·
 > IA §shared-tokens  
 > **Related PRD** · PRD-001  
-> **Related ADRs** · ADR-001, ADR-006, ADR-010, ADR-011  
+> **Related ADRs** · ADR-001, ADR-006, ADR-011, ADR-016  
 > **Related RFC** · RFC-010 (places of interest, tiers and tracks), RFC-015 (the web application)
 
 ## Why this UXS exists
@@ -122,7 +122,7 @@ Static appearance per state. No timing and no transitions.
 
 | State | Appearance |
 |-------|------------|
-| Default | Highlights on, the Atlantic side, no card. The Highlights and Now groups open. The altitude box reads "11,800 km · above the surface", relief ×1. The time bar stands at today with "All" chosen. |
+| Default | Highlights on, the Atlantic side, no card. The Highlights and Now groups open. The Argo floats layer is off. The altitude box reads "11,800 km · above the surface", relief ×1. The time bar stands at today with "All" chosen. |
 | Hover | A pill button's border and text turn `--accent`; the primary button fills with `--ink`. A link turns `--accent`. "Show all" does not change. A point with a hidden name shows it. |
 | Active | A chosen side button or range pill has `--ink` text and border. A chosen highlight has an 18px dot and its name on a fill of its colour in dark text. A chosen plain point has its ring and name. A ticked layer's box is `--accent`. Below the surface the descent button reads "Back to the surface" with its arrow turned up. |
 | Focus | A 2px outline in `--accent`, offset 3px, on every button, link, point, checkbox, group row and the range input. |
@@ -151,6 +151,7 @@ Static appearance per state. No timing and no transitions.
 - [ ] At 390px every side button is visible whole, and an open card is visible from its picture to its buttons.
 - [ ] The altitude, relief, date and each layer's source can be read on the screen at every width (D32).
 - [ ] There are six side buttons (D32).
+- [ ] The Argo floats layer is unticked when the Globe opens (D105).
 - [ ] A layer with nothing to draw says so under its own row.
 - [ ] A layer whose source's terms are not read has no switch (D19).
 - [ ] The render's credit line is on screen wherever a render is.
@@ -171,6 +172,7 @@ Static appearance per state. No timing and no transitions.
 
 ## Changelog
 
+- v0.5 · 2026-12-25 · Argo floats a layer off by default (D105); ADR-016 supersedes ADR-010.
 - v0.4 · 2026-12-25 · The scrubber starts in 2020 (D93); the day's map is coloured in the browser and not drawn here
   (D95). "10 y" is as the mock-up draws it and is longer than the record (O110).
 - v0.3 · 2026-12-25 · Six side buttons and the source under each switch on a phone (D32); "Show all" only where the

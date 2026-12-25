@@ -1,6 +1,6 @@
 # RFC-008 — Guided tours: narrated episodes that drive the interface
 
-> **Status** · Draft v0.5
+> **Status** · Draft v0.6
 > **TA anchor** · TA §components/web-app · TA §contracts/curated-files · TA §constraints/no-browser-storage · TA §constraints/own-origin-only · TA §constraints/no-machine-made-text · TA §constraints/rtl-from-day-one
 > **Related** · BA-02 §5 (audio tours), BA-05 §8 (story player), PRD-003, ADR-002, ADR-013, ADR-004, ADR-012, RFC-007 (provenance manifests), IA §url-structure, the mock-up's Stories pages and Globe tour
 > **Closes into** · ADR-NNN (pending): the episode and stage format and the player; ADR-NNN (pending): who writes and who voices the narration
@@ -30,8 +30,8 @@ labelled as such.
 Bathys takes the concepts and changes three things. It may not store
 anything in the browser (TA §constraints/no-browser-storage), so resume
 cannot use a cookie. Its drafted scripts and translations are allowed
-only as disclosed text, reviewed by the owner, with no claim taken from a
-model (ADR-002). And it is a mobile app later, so lock-screen controls,
+only as disclosed text that passed an independent scientific review, with no
+claim taken from a model (ADR-002, ADR-018). And it is a mobile app later, so lock-screen controls,
 background audio and offline playback matter from the start. The question
 is the format, the player, and the production rules that satisfy all
 three.
@@ -187,9 +187,10 @@ app's, not the web's, and is a separate decision.
 ### 5. Who writes and who voices
 
 - **Scripts**: drafted with a language model or written by a person, in
-  English first, and reviewed by the owner (ADR-002); the authorship is
-  recorded and shown: the player says "Script drafted with AI, reviewed
-  by the owner". Where there is recorded audio, a text-to-speech voice
+  English first, and passed by an independent scientific review (ADR-018; the
+  owner's review is not required, D102); the authorship is recorded and shown
+  (ADR-002): the player says "Script drafted with AI, independently
+  reviewed". Where there is recorded audio, a text-to-speech voice
   reads the script, disclosed.
 - **Voices**: a provider-neutral interface with a voices map per
   locale; the provider, voice and model are recorded per episode;
@@ -231,7 +232,7 @@ for iOS and Android, MP3 as the fallback.
 - **A cookie for resume, as in Orrery.** Ruled out by the owner's lock
   on browser storage; the address does the same work and is shareable.
 - **Scripts written only by a person.** Set aside: ADR-002 allows a
-  script drafted with a language model, reviewed by the owner and
+  script drafted with a language model, independently reviewed and
   disclosed.
 
 ## Trade-offs
@@ -241,7 +242,7 @@ for iOS and Android, MP3 as the fallback.
   without the address; that is the price of no storage.
 - Lock-screen control and background audio need testing on real
   iPhones and Androids (BA-04 §21, OQ-56).
-- A drafted script waits for the owner's review before it ships.
+- A drafted script waits for its independent review before it ships.
 
 ## Open questions
 
@@ -284,6 +285,7 @@ link at its time; captions are on under reduced motion.
 
 ## Changelog
 
+- v0.6 · 2026-12-25 · The release gate for a drafted script is the independent scientific review (D102, ADR-018).
 - v0.5 · 2026-12-25 · References repointed: ADR-013 supersedes ADR-003 (D79).
 - v0.4 · 2026-12-24 · Guided tours are not in V1 (D18): stated at the top, the closing slice set to after V1, and the mock-up's player described in the past.
 - v0.3 · 2026-12-24 · Checked against the mock-up and PRD-003: what the mock-up shows written in; stories as files on the own origin and the tour's address on the Globe; drafted scripts no longer treated as ruled out; V1 in English; no offline download in V1; recorded voice, a tour leaving the Globe and the story player listed as open.

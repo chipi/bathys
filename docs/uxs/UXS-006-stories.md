@@ -1,11 +1,11 @@
 # UXS-006 — Stories: the index and the written story
 
-> **Status** · Draft v0.4 · 2026-12-25  
+> **Status** · Draft v0.5 · 2026-12-25  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/stories-index.html`, `stories.html`,
 > `mockup.js`, `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/stories · IA §url-structure · IA §shell-regions · IA §shared-tokens  
 > **Related PRD** · PRD-003  
-> **Related ADRs** · ADR-002, ADR-011  
+> **Related ADRs** · ADR-002, ADR-011, ADR-017, ADR-018  
 > **Related RFC** · RFC-007 (credits), RFC-015 (the web application)
 
 ## Why this UXS exists
@@ -129,6 +129,7 @@ Static appearance per state. No timing and no transitions.
 
 ## Changelog
 
+- v0.5 · 2026-12-25 · ADR-017 records twelve stories and Cousteau as feature articles (D90). The row stays open (O105).
 - v0.4 · 2026-12-25 · Twelve stories; no Cousteau stories, the row open (D90; O105). The index as drawn has four rows.
 - v0.3 · 2026-12-25 · Eighteen stories, six first, in two forms for the first set (D38, D39); O40 closed and O42 open
   for the rest only; the colour rule reworded (D46). The pages and stylesheets were read as code and not opened in a

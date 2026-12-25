@@ -2,7 +2,9 @@
 
 ## BA-04 · Technical Architecture
 
-> v0.12 · Draft · December 2026
+> v0.13 · Draft · December 2026
+> What changed in v0.13 (2026-12-25): ADR-016 in place of ADR-010,
+> and D94's reading is confirmed. See the Changelog.
 > What changed in v0.12 (2026-12-25): V1 loads data from 2020, a
 > day's map is one data file, and the web build tools moved (D89, D93
 > to D95). See the Changelog.
@@ -335,7 +337,7 @@ and the reading is written down (D51).
 |------|---------|----------------|
 | **Prerendered content** | Stories, Atlas pages, Science, glossary, curated entities | Built at deploy time from files authored in the web repository (owner, 2026-12-24) and a snapshot JSON exported from the platform (like `datasets.json`, which is generated from the platform's dataset records; owner, 2026-12-23, OQ-51), so CI does not need a running platform. No API call at runtime for the content. |
 | **Platform API** | Today's anomalies, events, region time series, every Globe layer (a day's map as one data file; D8, D95), data panels of Atlas objects, evidence. Platform search over data-held places and events comes after V1 (D7) | Live calls from Bathys's own pages to the platform's read plane (§16). The API is the internal contract for those pages, not a public data service (owner, 2026-12-23). |
-| **Tiles and images** | Bathymetry and protected-area tiles, rendered images | Rendered by the platform pipeline (§14.3); static files on the site's origin behind a content delivery network (owner, 2026-12-24); loaded on demand. The daily map tiles are served by a route (D14). |
+| **Tiles and images** | Bathymetry and protected-area tiles, rendered images | Rendered by the platform pipeline (§14.3); static files on the site's origin behind a content delivery network (owner, 2026-12-24); loaded on demand. A day's map is one data file from a route (D95; ADR-016). |
 | **Platform jobs for reference APIs** | IUCN Red List status, WoRMS taxonomy (browser calls in v0.2) | Fetched by platform jobs (BA-03 §3.3, §3.4); the IUCN token stays server-side. The browser reads them through the platform API. |
 
 Orrery's ADR-016 forbids any runtime fetch from a third party. Bathys
@@ -1105,7 +1107,7 @@ The platform requirement is R7 in
 |-------|---------|------|
 | Raw sources | NetCDF, JSON, HTML as fetched | Immutable, checksummed, on disk or object storage. Everything can be rebuilt from them. (OceanCanvas ADR-004: raw files are regenerable and not in git.) |
 | Postgres | Entities, events, evidence, region-level observation series, aggregates and anomalies. Region means are area-weighted (cosine of latitude), ocean pixels only (owner, 2026-12-23, OQ-36) | Source of truth (ADR-169). |
-| Rendered rasters and tiles | Map images and tiles derived from grids | Rebuilt from raw sources. Ground and protected-area tiles are static files on the site's origin, behind a content delivery network (✅ LOCKED, owner, 2026-12-24; ADR-010; D15). A day's map is one data file written by the daily job and served by a route; no picture tiles are made per day (D95). |
+| Rendered rasters and tiles | Map images and tiles derived from grids | Rebuilt from raw sources. Ground and protected-area tiles are static files on the site's origin, behind a content delivery network (✅ LOCKED, owner, 2026-12-24; ADR-016; D15). A day's map is one data file written by the daily job and served by a route; no picture tiles are made per day (D95). |
 
 Full-resolution grids stay as files. The pipeline stores raw grids,
 derives region aggregates and anomalies into Postgres, and renders
@@ -1116,7 +1118,7 @@ the rebuild path.
 
 Ground and protected-area tiles are served by the web server that serves
 the site, as plain files under a versioned path with long-lived cache headers (owner, 2026-12-24;
-ADR-010, RFC-011). Prototype 01's served tiles for the globe and 29 regions are
+ADR-016, RFC-011). Prototype 01's served tiles for the globe and 29 regions are
 4.9 GB.
 
 #### 14.3.1 Storage calculation: sea surface temperature (first source)
@@ -1168,7 +1170,7 @@ exist, from these storage rows.
 before release, and a day is added each day after it (D93, which replaces D31's
 whole record since 1981 for V1; the long record is V2). The heatwave baseline
 years are fetched once, reduced to the thresholds and not kept, which is the
-coordinating session's reading of D94 and not confirmed by the owner (RFC-003
+coordinating session's reading of D94, which the owner confirmed (RFC-003
 §4). For scale,
 365 days are ~0.6 GB raw, ~657,000 Postgres rows for the 5° grid and regions
 (~1,800 rows a day), about 80 MB, and 365 map files. The other layers are
@@ -1679,6 +1681,8 @@ public platform first, and Bathys uses them only after that (§16.2).
 
 ## Changelog
 
+- v0.13 · 2026-12-25 · A day's map is a data file and the ground tiles are ADR-016's (D95, D96; §3, §14.3); the owner
+  confirmed the reading of D94 (§14.3).
 - v0.12 · 2026-12-25 · The web build tools' versions (D89); V1 loads from 2020 (D93) with the baseline years once
   (D94, unconfirmed reading); a day's map is one data file, not picture tiles (D95; §3, §4.1, §14.3, §19, §21).
 - v0.11 · 2026-12-25 · Consolidation: §21 read against D1 to D88 (OQ-26 by D31,
