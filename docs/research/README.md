@@ -63,6 +63,7 @@ these notes hold the evidence behind them. The decision record is
 | [2026-12-25-science-article-how-sound-travels-review.md](2026-12-25-science-article-how-sound-travels-review.md) | The scientific review of that science article and of its picture briefs | Science article "How sound travels in the sea" |
 | [2026-12-25-story-hammerheads-review.md](2026-12-25-story-hammerheads-review.md) | The review of the first story: its science, and whether a story differs from a feature article | The story "Where the hammerheads gather"; the story recipe |
 | [2026-12-25-science-article-argo.md](2026-12-25-science-article-argo.md) | Source pack for the science article "Argo floats": the cycle, accuracy, numbers, what the array has shown and cannot see, diagram and picture briefs | Science article "Argo floats" |
+| [2026-12-25-science-article-argo-review.md](2026-12-25-science-article-argo-review.md) | The scientific review of that science article and of its picture briefs | Science article "Argo floats" |
 
 Repo analyses were made by subagents reading code and docs; none of the
 repos was built or run. Their reports are kept as written, so they
