@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T12:18:17+00:00",
+ "generated_at": "2026-12-25T13:23:50+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -1559,6 +1559,23 @@
    "status": null
   },
   {
+   "url": "https://journals.openedition.org/adlfi/135381",
+   "label": "Pomey, ADLFI: tree-ring study of ancient Mediterranean wrecks, the 1994 campaign (in French)",
+   "host": "journals.openedition.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0179824",
    "label": "Wasser et al. 2017, PLoS ONE: pregnancies",
    "host": "journals.plos.org",
@@ -2341,6 +2358,40 @@
    "status": 200
   },
   {
+   "url": "https://www.atlaspalm.fr/s47_grdcongloue1.htm",
+   "label": "Atlas PALM: the wreck Grand Congloué 1 (in French)",
+   "host": "www.atlaspalm.fr",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://www.atlaspalm.fr/s48_grdcongloue2.htm",
+   "label": "Atlas PALM: the wreck Grand Congloué 2 (in French)",
+   "host": "www.atlaspalm.fr",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
    "url": "https://www.bbc.com/future/article/20240520-how-south-africas-sardine-run-is-changing",
    "label": "BBC Future, May 2024",
    "host": "www.bbc.com",
@@ -2917,6 +2968,40 @@
    ],
    "last_checked": "2026-12-24",
    "status": 200
+  },
+  {
+   "url": "https://www.persee.fr/doc/galia_0016-4119_1954_num_12_1_1361",
+   "label": "Benoit 1954, Gallia 12: the amphorae and pottery, the first study (in French)",
+   "host": "www.persee.fr",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://www.persee.fr/doc/nauti_0154-1854_1987_num_7_1_896",
+   "label": "Long 1987, Archaeonautica 7: the two wrecks of Grand Congloué, a study of the dig's logbook (in French)",
+   "host": "www.persee.fr",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
   },
   {
    "url": "https://www.pugetsoundinstitute.org/wp-content/uploads/2026/10/2026-Orca-Survey-Narrative-Report67.pdf",

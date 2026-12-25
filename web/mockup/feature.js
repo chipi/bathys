@@ -15,7 +15,7 @@
   const from = (url) => /wikimedia\.org/.test(url) ? "Wikimedia Commons" : String(url).replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
   const credit = (k) => { const c = cr(k); return c.author_or_credit ? `${esc(c.author_or_credit)} · ${esc(c.licence)} · <a href="${esc(c.source_page_url)}" target="_blank" rel="noopener noreferrer external">${esc(from(c.source_page_url))} ↗</a>` : ""; };
   document.title = `Bathys mockup: ${A.title}`;
-  const photos = [...new Set([A.hero, ...A.body.filter((b) => b[0] === "fig" || b[0] === "afig").map((b) => b[1])])];
+  const photos = [...new Set([A.hero, ...A.body.filter((b) => b[0] === "fig" || b[0] === "afig").map((b) => b[1])].filter(Boolean))];
 
   // The route on our globe, rendered for this region with the route's places projected on it. Editorial map conventions:
   // the line coloured by phase of the year, direction marks, months on the places, spaced names on sea and land, numbered
@@ -270,25 +270,25 @@
   });
   const blocks = A.body.map(render).join(""), plate = render(["plate!"]);
 
-  const more = ids.filter((k) => k !== id).map((k) => `<a href="migration.html?id=${k}"><img src="img/places/${window.ARTICLES[k].hero}.jpg" alt="" loading="lazy"><span>${esc(window.ARTICLES[k].kicker)}</span><b>${esc(window.ARTICLES[k].title)}</b></a>`).join("");
+  const more = ids.filter((k) => k !== id && window.ARTICLES[k].hero).map((k) => `<a href="migration.html?id=${k}"><img src="img/places/${window.ARTICLES[k].hero}.jpg" alt="" loading="lazy"><span>${esc(window.ARTICLES[k].kicker)}</span><b>${esc(window.ARTICLES[k].title)}</b></a>`).join("");
   document.querySelector(".ft").innerHTML = `
-    <header class="ft-open"><img src="img/places/${A.hero}.jpg" alt="${esc(P.photo[1])}" data-ph="${A.hero}">
+    <header class="ft-open">${A.hero ? `<img src="img/places/${A.hero}.jpg" alt="${esc(P.photo[1])}" data-ph="${A.hero}">` : ""}
       <div class="ft-open-t"><span class="ft-kicker">${esc(A.kicker)}</span><h1>${esc(A.title)}</h1><p class="ft-dek">${esc(A.dek)}</p></div>
-      <p class="ft-credit stamp">${credit(A.hero)}</p></header>
+      ${A.hero ? `<p class="ft-credit stamp">${credit(A.hero)}</p>` : ""}</header>
     <div class="ft-paper">
       <article class="ft-body">${plate}<section class="ft-glance ft-margin" aria-label="At a glance"><dl>${P.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-          <a class="ft-btn" href="explore.html?place=${id}">See it on the globe</a></section>
+          ${P.globe === false ? "" : `<a class="ft-btn" href="explore.html?place=${id}">See it on the globe</a>`}</section>
         ${map()}
         <p class="ft-byline">Bathys Atlas · ${esc(P.name)}</p>
         ${blocks}
         <aside class="ft-aside ft-wide">
-          <div class="ft-box"><h3>The science</h3><a href="${esc(P.science[0])}">${esc(P.science[1])}</a><ul>${P.related.map(([u, l]) => `<li><a href="${esc(u.startsWith("?") ? "explore.html" + u : u)}">${esc(l)}</a></li>`).join("")}</ul></div>
+          <div class="ft-box">${P.science ? `<h3>The science</h3><a href="${esc(P.science[0])}">${esc(P.science[1])}</a>` : "<h3>In the Atlas</h3>"}<ul>${P.related.map(([u, l]) => `<li><a href="${esc(u.startsWith("?") ? "explore.html" + u : u)}">${esc(l)}</a></li>`).join("")}</ul></div>
           <div class="ft-box"><h3>The data</h3><p style="margin:0">${esc(P.data)}</p></div>
         </aside>
       </article>
     <section class="ft-notes"><h3>Sources</h3><ol>${P.sources.map(([l, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer external">${esc(l)} ↗</a></li>`).join("")}</ol>
-      <p>Photos: ${photos.map((k) => `${esc(cr(k).author_or_credit)} (${esc(cr(k).licence)})`).join("; ")}. Map: our render. Sketches: drawn for Bathys from the sources. Text drafted with a language model from these sources (ADR-002). <a href="credits.html">Credits</a></p></section>
-    <section class="ft-more"><h3>More journeys</h3><div class="ft-more-row">${more}</div></section></div>`;
+      <p>${photos.length ? `Photos: ${photos.map((k) => `${esc(cr(k).author_or_credit)} (${esc(cr(k).licence)})`).join("; ")}. Map: our render. Sketches: drawn for Bathys from the sources. ` : ""}Text drafted with a language model from these sources (ADR-002). <a href="credits.html">Credits</a></p></section>
+    <section class="ft-more"><h3>${A.hero ? "More journeys" : "Journeys in the Atlas"}</h3><div class="ft-more-row">${more}</div></section></div>`;
 
   // The season strip lights the places on the map for the chosen month.
   const pick = (m) => {

@@ -241,6 +241,25 @@ window.PLACES = {
     science: ["science.html#argo", "Argo floats"], related: [["vessels.html?id=argo-float", "The float's card"]],
     sources: [["Argo", "https://argo.ucsd.edu/"]],
   },
+  // ---- Wrecks with a feature article and no picture yet.
+  "grand-congloue": {
+    kind: "wreck", name: "Grand Congloué", where: "Off Marseille, France", globe: false,
+    curio: "In March 1953 the dig's own logbook asked whether there were two wrecks here. It was published as one.",
+    facts: [["Wrecks", "two, one on the other"], ["Depth", "32 to 45 m"], ["Earlier ship", "sank 210–180 BC (Long); 200–190 BC (Atlas PALM)"], ["Later ship", "sank 110–70 BC"], ["Excavated", "1952–1957, resumed 1961"], ["Today", "closed to diving; wrecks looted"]],
+    lede: "Two ancient cargo ships lie one on the other at the foot of the islet of Grand Congloué. From 1952 to 1957 Cousteau's divers dug them as one, in one of the first large underwater excavations.",
+    why: "Luc Long's reading of the dig's logbook and the soundings of 1980 separated the two: older cargo lies with hull timbers below and apart from the later.",
+    sensitive: "The area is closed to diving. The archaeologist Patrice Pomey reported in the 1990s that both wrecks had gone to repeated looting, and timbers recovered then have not been securely divided between the two ships.",
+    months: {}, checked: { on: "2026-12-25", by: "Claude" },
+    related: [["vessels.html?id=calypso", "Calypso"], ["organizations.html?id=cousteau", "Cousteau's team"]],
+    sources: [
+      ["Long 1987, Archaeonautica 7: the two wrecks of Grand Congloué, a study of the dig's logbook (in French)", "https://www.persee.fr/doc/nauti_0154-1854_1987_num_7_1_896"],
+      ["Benoit 1954, Gallia 12: the amphorae and pottery, the first study (in French)", "https://www.persee.fr/doc/galia_0016-4119_1954_num_12_1_1361"],
+      ["Atlas PALM: the wreck Grand Congloué 1 (in French)", "https://www.atlaspalm.fr/s47_grdcongloue1.htm"],
+      ["Atlas PALM: the wreck Grand Congloué 2 (in French)", "https://www.atlaspalm.fr/s48_grdcongloue2.htm"],
+      ["Pomey, ADLFI: tree-ring study of ancient Mediterranean wrecks, the 1994 campaign (in French)", "https://journals.openedition.org/adlfi/135381"],
+    ],
+    data: "We found no open dataset of the finds or of the site. Nothing from it is drawn here.",
+  },
   whoi: {
     kind: "ashore", name: "WHOI, Cape Cod", where: "Woods Hole, Massachusetts", at: "whoi",
     photo: ["img/assets/alvin.jpg", "Alvin, run by WHOI", ""], photoKey: "alvin",
