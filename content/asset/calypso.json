@@ -5,6 +5,20 @@
   "type": "Research ship",
   "status": "retired",
   "years": "1950–1996",
+  "start_year": {
+    "year": 1950,
+    "sources": [
+      "s1",
+      "s9"
+    ]
+  },
+  "end_year": {
+    "year": 1996,
+    "sources": [
+      "s1",
+      "s9"
+    ]
+  },
   "curio": "A “false nose” under her bow held eight portholes for watching life under water.",
   "lede": "Jacques Cousteau's ship for more than forty years: a wooden wartime minesweeper turned into a floating base for divers, cameras and a diving saucer.",
   "about": [
@@ -21,31 +35,45 @@
       "key": "built",
       "label": "Built",
       "value": "1942",
-      "sources": []
+      "sources": [
+        "s8"
+      ]
     },
     {
       "key": "in_service",
       "label": "In service",
       "value": "1950–1996 · Cousteau",
-      "sources": []
+      "sources": [
+        "s1",
+        "s9"
+      ]
     },
     {
       "key": "length",
       "label": "Length",
       "value": "about 42 m",
-      "sources": []
+      "sources": [
+        "s9",
+        "s8"
+      ]
     },
     {
       "key": "built_as",
       "label": "Built as",
       "value": "British yard minesweeper J-826",
-      "sources": []
+      "sources": [
+        "s1",
+        "s8"
+      ]
     },
     {
       "key": "sank",
       "label": "Sank",
       "value": "8 January 1996, Singapore",
-      "sources": []
+      "sources": [
+        "s8",
+        "s1"
+      ]
     }
   ],
   "sources": [
@@ -63,7 +91,7 @@
     },
     {
       "id": "s3",
-      "label": "farooqhussain.us",
+      "label": "Farooq Hussain, Ariadne: RV Calypso Part II: Waiting",
       "url": "https://www.farooqhussain.us/p/rv-calypso-part-ii-waiting",
       "kind": "report"
     },
@@ -89,6 +117,24 @@
       "id": "s7",
       "label": "Archived: archive",
       "url": "https://web.archive.org/web/20160318095134id_/http://www.passion-calypso.com/mission-1963-precontinent-2/",
+      "kind": "report"
+    },
+    {
+      "id": "s8",
+      "label": "NavSource Online: BYMS-2026",
+      "url": "https://www.navsource.net/archives/11/192026.htm",
+      "kind": "report"
+    },
+    {
+      "id": "s9",
+      "label": "Journal of Coastal Research 22(5): Charlier and Axelrod, Alea semper non jacta est (VLIZ copy)",
+      "url": "https://www.vliz.be/imisdocs/publications/230852.pdf",
+      "kind": "paper"
+    },
+    {
+      "id": "s10",
+      "label": "schiffe-und-mehr.com: Französisches Expeditionsschiff CALYPSO von 1942",
+      "url": "https://www.schiffe-und-mehr.com/app/download/9842116/Historie+076+Expeditionsschiff+Calypso.pdf",
       "kind": "report"
     }
   ],

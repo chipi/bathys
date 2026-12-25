@@ -5,6 +5,13 @@
   "type": "Towed camera sled",
   "status": "retired",
   "years": "1974–1980s",
+  "start_year": {
+    "year": 1974,
+    "sources": [
+      "s3",
+      "s1"
+    ]
+  },
   "curio": "Its motto, painted on the frame: “Takes a Lickin' But Keeps on Clickin.”",
   "lede": "A two-ton steel frame of cameras and strobes, towed just above the seafloor on a wire. In 1977 ANGUS took the photographs that led people to the first known vent animals.",
   "about": [
@@ -19,19 +26,26 @@
       "key": "length",
       "label": "Length",
       "value": "12 ft",
-      "sources": []
+      "sources": [
+        "s2",
+        "s1"
+      ]
     },
     {
       "key": "weight",
       "label": "Weight",
       "value": "about 2 tons",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "cameras",
       "label": "Cameras",
       "value": "three 35 mm",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     }
   ],
   "sources": [
@@ -39,6 +53,24 @@
       "id": "s1",
       "label": "WHOI: ships and technology of the Titanic search",
       "url": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/ships-technology/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "Woods Hole Oceanographic Institution: Takes a Lickin'",
+      "url": "https://www.whoi.edu/ocean-learning-hub/multimedia/takes-a-lickin/",
+      "kind": "operator"
+    },
+    {
+      "id": "s3",
+      "label": "WHOI: The Discovery of Hydrothermal Vents, 1974, Project FAMOUS",
+      "url": "https://www.whoi.edu/feature/history-hydrothermal-vents/discovery/1974.html",
+      "kind": "operator"
+    },
+    {
+      "id": "s4",
+      "label": "WHOI: The Discovery of Hydrothermal Vents, 1977, Astounding Discoveries",
+      "url": "https://www.whoi.edu/feature/history-hydrothermal-vents/discovery/1977.html",
       "kind": "operator"
     }
   ],

@@ -5,6 +5,13 @@
   "type": "Remotely operated vehicle",
   "status": "active",
   "years": "2013–",
+  "start_year": {
+    "year": 2013,
+    "sources": [
+      "s1"
+    ]
+  },
+  "end_year": null,
   "curio": "Its camera can zoom in on a three-inch animal from ten feet away.",
   "lede": "The robot that Okeanos Explorer sends to the seafloor: a 4,400 kg frame of cameras, lights and arms under a block of white foam, working down to 6,000 m.",
   "depth": 6000,
@@ -15,19 +22,25 @@
       "key": "size",
       "label": "Size",
       "value": "3.2 × 2.0 × 2.6 m",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "weight",
       "label": "Weight",
       "value": "4,400 kg",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "lights",
       "label": "Lights",
       "value": "28 LED",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     }
   ],
   "sources": [

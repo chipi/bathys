@@ -5,6 +5,14 @@
   "type": "Profiling float (ARVOR)",
   "status": "active",
   "years": "to 2026",
+  "start_year": {
+    "year": 2024,
+    "sources": [
+      "s5",
+      "s4"
+    ]
+  },
+  "end_year": null,
   "curio": "Its 21 December profile matches the ocean model within 0.6 °C",
   "lede": "One of about 4,000 Argo floats. Every ten days it sinks to 2,000 m, rises measuring temperature and salinity, and sends its profile by satellite.",
   "depth": 2000,
@@ -15,25 +23,33 @@
       "key": "cycle",
       "label": "Cycle",
       "value": "97",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "last_surfaced",
       "label": "Last surfaced",
       "value": "21 Dec 2026",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "where",
       "label": "Where",
       "value": "37.0° N 28.9° W",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "profile",
       "label": "Profile",
       "value": "to 2,000 m",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     }
   ],
   "sources": [
@@ -48,6 +64,24 @@
       "label": "Euro-Argo",
       "url": "https://www.euro-argo.eu/",
       "kind": "programme"
+    },
+    {
+      "id": "s3",
+      "label": "Argovis (University of Colorado): float 3902586, cycle 97 profile",
+      "url": "https://argovis-api.colorado.edu/argo?id=3902586_097&data=pressure",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "Argovis (University of Colorado): float 3902586, first descending profile",
+      "url": "https://argovis-api.colorado.edu/argo?id=3902586_001D",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "WHOI Argo: WMO 3902586",
+      "url": "https://argo.whoi.edu/wmo/3902586/index.html",
+      "kind": "report"
     }
   ],
   "relations": [

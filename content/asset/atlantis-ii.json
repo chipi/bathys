@@ -5,6 +5,18 @@
   "type": "Research ship",
   "status": "retired",
   "years": "1963–1996",
+  "start_year": {
+    "year": 1963,
+    "sources": [
+      "s1"
+    ]
+  },
+  "end_year": {
+    "year": 1996,
+    "sources": [
+      "s1"
+    ]
+  },
   "curio": "Sailed 1,006,912 miles on 468 cruises.",
   "lede": "A WHOI research ship and Alvin's tender from 1984 to 1996. In July 1986 she took Alvin and the small robot Jason Junior back to the Titanic.",
   "depth": null,
@@ -16,19 +28,25 @@
       "key": "built",
       "label": "Built",
       "value": "1962",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "length",
       "label": "Length",
       "value": "210 ft",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "miles_sailed",
       "label": "Miles sailed",
       "value": "1,006,912",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     }
   ],
   "sources": [

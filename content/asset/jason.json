@@ -5,6 +5,14 @@
   "type": "Remotely operated vehicle",
   "status": "active",
   "years": "1988–",
+  "start_year": {
+    "year": 1988,
+    "sources": [
+      "s2",
+      "s4"
+    ]
+  },
+  "end_year": null,
   "curio": "Works on a cable with its partner Medea, which takes the ship's motion",
   "lede": "WHOI's two-body ROV system, rated to 6,500 m.",
   "depth": 6500,
@@ -15,13 +23,18 @@
       "key": "rated",
       "label": "Rated",
       "value": "6,500 m",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "in_service",
       "label": "In service",
       "value": "1988",
-      "sources": []
+      "sources": [
+        "s2",
+        "s4"
+      ]
     }
   ],
   "sources": [
@@ -33,15 +46,21 @@
     },
     {
       "id": "s2",
-      "label": "whoi.edu",
+      "label": "Woods Hole Oceanographic Institution: ROV Jason/Medea",
       "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/ndsf-jason/",
       "kind": "report"
     },
     {
       "id": "s3",
-      "label": "ndsf.whoi.edu",
+      "label": "National Deep Submergence Facility: Specifications, Jason",
       "url": "https://ndsf.whoi.edu/jason/specifications-jason/",
       "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "National Deep Submergence Facility: History of Jason",
+      "url": "https://ndsf.whoi.edu/jason/history-of-jason/",
+      "kind": "operator"
     }
   ],
   "relations": [

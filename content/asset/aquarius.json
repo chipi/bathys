@@ -5,6 +5,13 @@
   "type": "Underwater habitat",
   "status": "active",
   "years": "1987–",
+  "start_year": {
+    "year": 1987,
+    "sources": [
+      "s3"
+    ]
+  },
+  "end_year": null,
   "curio": "Aquanauts live inside for days, 19 m down off the Florida Keys",
   "lede": "An underwater laboratory where scientists live and work for days at a time. Florida International University has run it since 2013.",
   "depth": 19,
@@ -21,13 +28,17 @@
       "key": "in_water",
       "label": "In water",
       "value": "1987",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "run_by",
       "label": "Run by",
       "value": "FIU, since 2013",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     }
   ],
   "sources": [
@@ -35,6 +46,18 @@
       "id": "s1",
       "label": "Aquarius Reef Base, FIU",
       "url": "https://aquarius.fiu.edu/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "Canadian Space Agency: Aquarius Underwater Laboratory",
+      "url": "https://www.asc-csa.gc.ca/eng/missions/neemo/aquarius.asp",
+      "kind": "agency"
+    },
+    {
+      "id": "s3",
+      "label": "FIU: Aquarius Fact Sheet 2019",
+      "url": "https://environment.fiu.edu/aquarius/working-with-aquarius/_assets/arb_factsheet_2019.pdf",
       "kind": "operator"
     }
   ],

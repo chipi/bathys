@@ -5,6 +5,12 @@
   "type": "Towed video sled",
   "status": "retired",
   "years": "1985–1990s",
+  "start_year": {
+    "year": 1985,
+    "sources": [
+      "s1"
+    ]
+  },
   "curio": "Found the Titanic on its first deep cruise, and the battleship Bismarck four years later.",
   "lede": "A towed sled of video cameras, lamps and sonar, flown 50 to 100 feet above the seafloor. Its screens showed a boiler of the Titanic on 1 September 1985. It is not the Argo float.",
   "depth": 6000,
@@ -15,19 +21,25 @@
       "key": "length",
       "label": "Length",
       "value": "15 ft",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "weight",
       "label": "Weight",
       "value": "about 4,000 lb",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "flown_at",
       "label": "Flown at",
       "value": "50–100 ft above the floor",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     }
   ],
   "sources": [

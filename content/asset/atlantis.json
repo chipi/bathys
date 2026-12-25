@@ -5,6 +5,14 @@
   "type": "Research ship",
   "status": "active",
   "years": "1997–",
+  "start_year": {
+    "year": 1997,
+    "sources": [
+      "s5",
+      "s6"
+    ]
+  },
+  "end_year": null,
   "curio": "The mother ship of Alvin",
   "lede": "A research ship run by WHOI, which carries and launches the crewed submersible Alvin.",
   "depth": 6500,
@@ -17,19 +25,25 @@
       "key": "length",
       "label": "Length",
       "value": "83.5 m",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "built",
       "label": "Built",
       "value": "1997",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "mission_alvin_dives",
       "label": "Mission",
       "value": "Alvin dives",
-      "sources": []
+      "sources": [
+        "s5"
+      ]
     }
   ],
   "sources": [
@@ -47,7 +61,7 @@
     },
     {
       "id": "s3",
-      "label": "oceanexplorer.noaa.gov",
+      "label": "NOAA Ocean Exploration: Research Vessel Atlantis",
       "url": "https://oceanexplorer.noaa.gov/technology/vessel-atlantis/",
       "kind": "report"
     },
@@ -59,9 +73,15 @@
     },
     {
       "id": "s5",
-      "label": "whoi.edu",
+      "label": "Woods Hole Oceanographic Institution: R/V Atlantis fact sheet",
       "url": "https://www.whoi.edu/wp-content/uploads/2026/09/RVAtlantis-fact-sheet.pdf",
       "kind": "report"
+    },
+    {
+      "id": "s6",
+      "label": "WHOI: Retirement of Research Vessel Atlantis II Marks the End of An Era",
+      "url": "https://www.whoi.edu/press-room/news-release/retirement-of-research-vessel-atlantis-ii-marks-the-end-of-an-era",
+      "kind": "operator"
     }
   ],
   "relations": [

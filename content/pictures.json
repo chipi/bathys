@@ -263,7 +263,8 @@
         "score": 2,
         "reason": "The float is large and clear, but the person in the foreground is just as prominent as the subject."
       }
-    ]
+    ],
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
   },
   "aquarius": {
     "file": "img/assets/aquarius.jpg",
@@ -342,7 +343,8 @@
         "score": 4,
         "reason": "The ship is the clear subject, sharp and well-lit, though the setting is a standard dockside view."
       }
-    ]
+    ],
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   "le-suroit": {
     "file": "img/assets/le-suroit.jpg",
@@ -351,7 +353,8 @@
     "licence": "CC BY 4.0",
     "licence_id": "CC-BY-4.0",
     "source_page_url": "https://commons.wikimedia.org/wiki/File:Navire_oc%C3%A9anonagraphique_Le_Suroit_avec_le_Cyana_et_l%27Epaulard_(Ifremer_00378-48893_-_358).jpg",
-    "sha256": "1ad3d33250df8b330c8483079d0b095b9a3b84c4224925dbe7bf008be0424114"
+    "sha256": "1ad3d33250df8b330c8483079d0b095b9a3b84c4224925dbe7bf008be0424114",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
   },
   "deep-discoverer": {
     "file": "img/assets/deep-discoverer.jpg",
@@ -380,7 +383,8 @@
         "score": 1,
         "reason": "The remotely operated vehicle Deep Discoverer is not present in the image; it only shows an octopus."
       }
-    ]
+    ],
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
   },
   "seirios": {
     "file": "img/assets/seirios.jpg",
@@ -442,7 +446,8 @@
         "score": 1,
         "reason": "The ship Calypso is absent from the image; the subject is a small piece of equipment associated with the ship."
       }
-    ]
+    ],
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "sp-350": {
     "file": "img/assets/sp-350.jpg",
@@ -476,7 +481,8 @@
     "licence": "CC BY-SA 4.0",
     "licence_id": "CC-BY-SA-4.0",
     "source_page_url": "https://commons.wikimedia.org/wiki/File:Conshelf_II_-_Starfish_(Wiki).jpg",
-    "sha256": "9ce2dce7da42addfd11acc8b667ef8c18d9196f0fb393e5149cebc783ae12438"
+    "sha256": "9ce2dce7da42addfd11acc8b667ef8c18d9196f0fb393e5149cebc783ae12438",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "saucer-hangar": {
     "file": "img/assets/saucer-hangar.jpg",
@@ -485,7 +491,8 @@
     "licence": "CC BY-SA 4.0",
     "licence_id": "CC-BY-SA-4.0",
     "source_page_url": "https://commons.wikimedia.org/wiki/File:Precontinent_II_-_Frontansicht.jpg",
-    "sha256": "725312111bbafc4752552c4ca7fb7103782ea436b6aea4dfb04d141b3f10a00b"
+    "sha256": "725312111bbafc4752552c4ca7fb7103782ea436b6aea4dfb04d141b3f10a00b",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "deep-cabin": {
     "file": "img/assets/deep-cabin.jpg",
@@ -494,7 +501,8 @@
     "licence": "CC BY-SA 4.0",
     "licence_id": "CC-BY-SA-4.0",
     "source_page_url": "https://commons.wikimedia.org/wiki/File:Conshelf_II_-_Deep_Lab_(Wiki).jpg",
-    "sha256": "341f63c2c6aa0e446681742440d43bf260a0b6c44d88302c6f212161245eb015"
+    "sha256": "341f63c2c6aa0e446681742440d43bf260a0b6c44d88302c6f212161245eb015",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "conshelf-shed": {
     "file": "img/assets/conshelf-shed.jpg",
@@ -503,7 +511,8 @@
     "licence": "CC BY-SA 4.0",
     "licence_id": "CC-BY-SA-4.0",
     "source_page_url": "https://commons.wikimedia.org/wiki/File:Precontinent_II_-_Ger%C3%A4teschuppen.jpg",
-    "sha256": "8267ce301535175810808e378fa99f2bc19247227233e490a7a45be392fc5a08"
+    "sha256": "8267ce301535175810808e378fa99f2bc19247227233e490a7a45be392fc5a08",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "vanguard": {
     "file": "img/assets/vanguard.jpg",
@@ -614,7 +623,8 @@
     "model_score": 3,
     "subject": "A sign for the Oregon State University Hatfield Marine Science Center in front of the research building.",
     "picked": "hero",
-    "why": "The Hatfield Marine Science Center's building and sign. Marked 3: the sign takes much of the frame. No candidate of the institute itself reached 4."
+    "why": "The Hatfield Marine Science Center's building and sign. Marked 3: the sign takes much of the frame. No candidate of the institute itself reached 4.",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "ifremer": {
     "file": "img/assets/ifremer.jpg",
@@ -633,7 +643,8 @@
     "subject": "Two people in red drysuits are on a red inflatable boat with the IFREMER logo in choppy blue water.",
     "picked": "hero",
     "why": "Ifremer divers in their own boat going out to an underwater observatory off Molène, per the file's description; the institute's name is on the hull. Replaces the Nautile picture borrowed from that card.",
-    "rejected": []
+    "rejected": [],
+    "licence_url": "https://creativecommons.org/licenses/by/4.0"
   },
   "soi": {
     "file": "img/assets/soi.jpg",
@@ -677,7 +688,8 @@
         "score": 5,
         "reason": "Scored 5, but the file's description says it is Little Hercules on a NOAA expedition, not the trust's own robot. Rejected on identity."
       }
-    ]
+    ],
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   "sardine": {
     "file": "img/places/sardine.jpg",
@@ -687,7 +699,8 @@
     "licence_id": "CC-BY-SA-4.0",
     "source_page_url": "https://commons.wikimedia.org/wiki/File:Sardine_run_in_South_Africa_2022.jpg",
     "sha256": "47dc9b61aec003626d52eb4631dc7be72eedeadaa9ac74ad4eecdc99234d18d5",
-    "caption": "Common dolphins feeding on sardines, South Africa, July 2022"
+    "caption": "Common dolphins feeding on sardines, South Africa, July 2022",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "blue": {
     "file": "img/places/blue.jpg",
@@ -697,7 +710,8 @@
     "licence_id": "CC-BY-SA-4.0",
     "source_page_url": "https://commons.wikimedia.org/wiki/File:Blue_whale_2016-1.jpg",
     "sha256": "ff0d40a72cbf1fcc2de14ccede095f93a958109a1a35e879db02b7b9c74eb23d",
-    "caption": "A whale just below the surface off California, 2016, identified by the photographer as a blue whale"
+    "caption": "A whale just below the surface off California, 2016, identified by the photographer as a blue whale",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "gray": {
     "file": "img/places/gray.jpg",
@@ -707,7 +721,8 @@
     "licence_id": "CC-BY-2.0",
     "source_page_url": "https://commons.wikimedia.org/wiki/File:Big_Spy_Hop,_Laguna_San_Ignacio.jpg",
     "sha256": "0ab3672c5690c56e54e52c72a58544451ca662761b1bfa31851e9eefaf1cc058",
-    "caption": "A gray whale spy-hopping in Laguna San Ignacio, 2010"
+    "caption": "A gray whale spy-hopping in Laguna San Ignacio, 2010",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0"
   },
   "orca": {
     "file": "img/places/orca.jpg",
@@ -727,7 +742,8 @@
     "licence_id": "CC-BY-2.0",
     "source_page_url": "https://commons.wikimedia.org/wiki/File:Sphyrna_lewini_galapagos_2.jpg",
     "sha256": "d4dbed11ac7664bbc2fc5b5920a920843d3d9032aef45e118f61cc2f25e4f762",
-    "caption": "A school of scalloped hammerheads, Galápagos, 2008"
+    "caption": "A school of scalloped hammerheads, Galápagos, 2008",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0"
   },
   "humpback": {
     "file": "img/places/humpback.jpg",
@@ -737,7 +753,8 @@
     "licence_id": "CC-BY-SA-4.0",
     "source_page_url": "https://commons.wikimedia.org/wiki/File:Baleine_baie_de_Cook_%C3%A0_Moorea.jpg",
     "sha256": "5b008c3dc8eea78548ac421aba37e30f6713cc0311fddad70748444e12f2b4ae",
-    "caption": "A humpback calf playing in Cook's Bay, Moorea, September 2016"
+    "caption": "A humpback calf playing in Cook's Bay, Moorea, September 2016",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "sardine-2": {
     "file": "img/places/sardine-2.jpg",
@@ -747,7 +764,8 @@
     "licence_id": "CC-BY-SA-3.0",
     "source_page_url": "https://commons.wikimedia.org/wiki/File:Sardine_Shoal_Amanzimtoti_23_07_2010.JPG",
     "sha256": "3731bc31bbcf6bcbaa1fdca0769168b599d68f6c2d9eb5bb47f67211db212634",
-    "caption": "An attempt at netting a sardine shoal (Sardinops sagax) at Amanzimtoti"
+    "caption": "An attempt at netting a sardine shoal (Sardinops sagax) at Amanzimtoti",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   "gray-2": {
     "file": "img/places/gray-2.jpg",
@@ -787,7 +805,8 @@
     "licence_id": "CC-BY-2.0",
     "source_page_url": "https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead_cocos.jpg",
     "sha256": "e654af60890e7e465d21ee7996ef97618b78a4a378db480ad8fb33b6e31d41f0",
-    "caption": "Scalloped hammerheads (Sphyrna lewini) off Cocos Island, Costa Rica."
+    "caption": "Scalloped hammerheads (Sphyrna lewini) off Cocos Island, Costa Rica.",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0"
   },
   "turtle": {
     "file": "img/places/turtle.jpg",
@@ -805,7 +824,8 @@
     "licence": "CC BY-SA 2.0",
     "licence_id": "CC-BY-SA-2.0",
     "source_page_url": "https://commons.wikimedia.org/wiki/File:Leatherback_Sea_Turtle_(Dermochelys_coriacea)_(10628948135).jpg",
-    "sha256": "67ef54de9615054b13063cc54874dfb134dff500314ac57a2ba20943818a55a7"
+    "sha256": "67ef54de9615054b13063cc54874dfb134dff500314ac57a2ba20943818a55a7",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
   },
   "turtle-3": {
     "file": "img/places/turtle-3.jpg",
@@ -814,7 +834,8 @@
     "licence": "CC BY 2.0",
     "licence_id": "CC-BY-2.0",
     "source_page_url": "https://commons.wikimedia.org/wiki/File:Brown_Sea_Nettle_(14334986438).jpg",
-    "sha256": "6fce1da92ac4bf906d9a4b0e282416dda0e7d089e6be6f9cf95af94e7c57e394"
+    "sha256": "6fce1da92ac4bf906d9a4b0e282416dda0e7d089e6be6f9cf95af94e7c57e394",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0"
   },
   "iguana": {
     "file": "img/places/iguana.jpg",
@@ -824,7 +845,8 @@
     "licence_id": "CC-BY-2.0",
     "source_page_url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_head.jpg",
     "sha256": "ec1456c4fa57a24b05977ec558d256891fae3203fa1bbe5c36a203a0754afe21",
-    "caption": "The head of a marine iguana, Galápagos."
+    "caption": "The head of a marine iguana, Galápagos.",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0"
   },
   "iguana-2": {
     "file": "img/places/iguana-2.jpg",
@@ -834,7 +856,8 @@
     "licence_id": "CC-BY-2.0",
     "source_page_url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(Amblyrhynchus_cristatus),_Gal%C3%A1pagos_Islands,_Ecuador_-_foraging_under_water_(5755672016).jpg",
     "sha256": "e5e39207d126e71fd5423cd8f5b41a539e1d45957886d809b1ec86ceb7ee5ff7",
-    "caption": "A marine iguana foraging under water, Galápagos Islands."
+    "caption": "A marine iguana foraging under water, Galápagos Islands.",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0"
   },
   "iguana-3": {
     "file": "img/places/iguana-3.jpg",
@@ -844,7 +867,8 @@
     "licence_id": "CC-BY-SA-3.0",
     "source_page_url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(A._c._venustissimus),_male,_Espanola_Island,.jpg",
     "sha256": "02601456ea1451e5c8f1e42a6c8549c9aafc8cff34c19087f5d8a61537c5147a",
-    "caption": "A male marine iguana of Española in breeding colour."
+    "caption": "A male marine iguana of Española in breeding colour.",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   "iguana-4": {
     "file": "img/places/iguana-4.jpg",
@@ -854,7 +878,8 @@
     "licence_id": "CC-BY-2.0",
     "source_page_url": "https://commons.wikimedia.org/wiki/File:Fernandina_Island_Iguanas_(49510614233).jpg",
     "sha256": "b75ef38e75187a8fc18a711a517109b12da35ffec86f3912f9ac5df19d8f4157",
-    "caption": "Marine iguanas on the lava at Punta Espinosa, Fernandina."
+    "caption": "Marine iguanas on the lava at Punta Espinosa, Fernandina.",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0"
   },
   "hammerheads-owner": {
     "file": "img/p01.jpg",

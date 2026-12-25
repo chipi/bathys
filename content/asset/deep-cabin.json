@@ -5,6 +5,19 @@
   "type": "Underwater habitat",
   "status": "historic",
   "years": "1963",
+  "start_year": {
+    "year": 1963,
+    "sources": [
+      "s2"
+    ]
+  },
+  "end_year": {
+    "year": 1963,
+    "sources": [
+      "s2",
+      "s5"
+    ]
+  },
   "curio": "It was planned for cool water. The sea around it was about 30 °C, and the air inside was saturated.",
   "lede": "The second, deeper house of Conshelf Two: an upright steel cylinder on the reef wall where two men lived for a week, breathing air mixed with helium.",
   "about": [
@@ -20,31 +33,42 @@
       "key": "depth",
       "label": "Depth",
       "value": "25–30 m",
-      "sources": []
+      "sources": [
+        "s2",
+        "s3"
+      ]
     },
     {
       "key": "in_service",
       "label": "In service",
       "value": "1963 · Cousteau",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "crew",
       "label": "Crew",
       "value": "2",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "stay",
       "label": "Stay",
       "value": "one week",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "today",
       "label": "Today",
       "value": "removed",
-      "sources": []
+      "sources": [
+        "s5"
+      ]
     }
   ],
   "sources": [
@@ -62,7 +86,7 @@
     },
     {
       "id": "s3",
-      "label": "Archived: archive",
+      "label": "Archived: Passion Calypso, Mission 1963 Précontinent 2",
       "url": "https://web.archive.org/web/20160318095134id_/http://www.passion-calypso.com/mission-1963-precontinent-2/",
       "kind": "report"
     },
@@ -74,7 +98,7 @@
     },
     {
       "id": "s5",
-      "label": "cassiopeiasafari.com",
+      "label": "Cassiopeia Safari: Diving the wreck of Precontinent II",
       "url": "https://cassiopeiasafari.com/precontinent-ii/",
       "kind": "report"
     }

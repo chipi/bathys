@@ -5,6 +5,12 @@
   "type": "Crewed submersible",
   "status": "retired",
   "years": "2012",
+  "start_year": {
+    "year": 2012,
+    "sources": [
+      "s4"
+    ]
+  },
   "curio": "A solo dive to the Challenger Deep, 52 years after Trieste",
   "lede": "A vertical one-person submersible. On 26 March 2012 James Cameron took it alone to the bottom of the Challenger Deep; It was given to WHOI in 2013 and has been shown at the Australian National Maritime Museum in Sydney since December 2024.",
   "depth": 10908,
@@ -16,22 +22,68 @@
       "key": "crew",
       "label": "Crew",
       "value": "1",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "deepest",
       "label": "Deepest",
       "value": "10,908 m",
-      "sources": []
+      "sources": [
+        "s6",
+        "s2",
+        "s3"
+      ]
     },
     {
       "key": "dive",
       "label": "Dive",
       "value": "26 Mar 2012",
-      "sources": []
+      "sources": [
+        "s1",
+        "s6"
+      ]
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Woods Hole Oceanographic Institution: HOV DEEPSEA CHALLENGER",
+      "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/deepseachallenger/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "NOAA PMEL: Deployment and recovery of a full-ocean depth mooring at Challenger Deep",
+      "url": "https://www.pmel.noaa.gov/pubs/PDF/dzia4367/dzia4367.pdf",
+      "kind": "paper"
+    },
+    {
+      "id": "s3",
+      "label": "Guinness World Records: First dive to the Challenger Deep by a crewed vessel (solo)",
+      "url": "https://www.guinnessworldrecords.com/world-records/613583-first-dive-to-the-challenger-deep-by-a-crewed-vessel-solo",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "DEEPSEA CHALLENGE expedition journal: DEEPSEA CHALLENGER Makes First “Dive”",
+      "url": "https://deepseachallenge.com/expedition-journal/deepsea-challenger-makes-first-dive/",
+      "kind": "participant"
+    },
+    {
+      "id": "s5",
+      "label": "Australian National Maritime Museum: DEEPSEA CHALLENGER returns home to Sydney",
+      "url": "https://www.sea.museum/en/about/media/2024/12/deepsea-challenger-returns-home",
+      "kind": "museum"
+    },
+    {
+      "id": "s6",
+      "label": "DEEPSEA CHALLENGE expedition journal: We Just Did the Impossible",
+      "url": "https://deepseachallenge.com/expedition-journal/we-just-did-the-impossible/",
+      "kind": "participant"
+    }
+  ],
   "relations": [
     {
       "relation": "operated_by",

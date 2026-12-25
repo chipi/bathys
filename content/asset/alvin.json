@@ -5,6 +5,14 @@
   "type": "Crewed submersible",
   "status": "active",
   "years": "1964–",
+  "start_year": {
+    "year": 1964,
+    "sources": [
+      "s3",
+      "s4"
+    ]
+  },
+  "end_year": null,
   "curio": "Carried the first people to a hydrothermal vent in 1977 and dived to the Titanic in 1986",
   "lede": "The US research submersible, in service since 1964: three people in a titanium sphere, now rated to 6,500 m.",
   "depth": 6500,
@@ -15,25 +23,34 @@
       "key": "crew",
       "label": "Crew",
       "value": "3",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "rated",
       "label": "Rated",
       "value": "6,500 m",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "in_service",
       "label": "In service",
       "value": "1964",
-      "sources": []
+      "sources": [
+        "s3",
+        "s4"
+      ]
     },
     {
       "key": "mission_alvin_dives",
       "label": "Mission",
       "value": "Alvin dives",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     }
   ],
   "sources": [
@@ -41,6 +58,30 @@
       "id": "s1",
       "label": "WHOI",
       "url": "https://www.whoi.edu/",
+      "kind": "operator"
+    },
+    {
+      "id": "s2",
+      "label": "National Deep Submergence Facility: Alvin specifications",
+      "url": "https://ndsf.whoi.edu/alvin/specifications/",
+      "kind": "operator"
+    },
+    {
+      "id": "s3",
+      "label": "Woods Hole Oceanographic Institution: HOV Alvin",
+      "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/hov-alvin/",
+      "kind": "operator"
+    },
+    {
+      "id": "s4",
+      "label": "Woods Hole Oceanographic Institution: History of Alvin",
+      "url": "https://www.whoi.edu/what-we-do/explore/underwater-vehicles/hov-alvin/history-of-alvin/",
+      "kind": "operator"
+    },
+    {
+      "id": "s5",
+      "label": "WHOI: The Discovery of Hydrothermal Vents, 1977, Astounding Discoveries",
+      "url": "https://www.whoi.edu/feature/history-hydrothermal-vents/discovery/1977.html",
       "kind": "operator"
     }
   ],

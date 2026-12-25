@@ -5,6 +5,14 @@
   "type": "Drill ship",
   "status": "active",
   "years": "2005–",
+  "start_year": {
+    "year": 2005,
+    "sources": [
+      "s6",
+      "s5"
+    ]
+  },
+  "end_year": null,
   "curio": "Built to drill through the crust towards the mantle",
   "lede": "Japan's deep-sea drilling vessel, designed to drill kilometres below the seafloor into earthquake zones.",
   "depth": 2500,
@@ -17,19 +25,27 @@
       "key": "length",
       "label": "Length",
       "value": "210 m",
-      "sources": []
+      "sources": [
+        "s4",
+        "s7"
+      ]
     },
     {
       "key": "built",
       "label": "Built",
       "value": "2005",
-      "sources": []
+      "sources": [
+        "s4",
+        "s7"
+      ]
     },
     {
       "key": "operator",
       "label": "Operator",
       "value": "JAMSTEC",
-      "sources": []
+      "sources": [
+        "s5"
+      ]
     }
   ],
   "sources": [
@@ -53,9 +69,27 @@
     },
     {
       "id": "s4",
-      "label": "Archived: jamstec.go.jp",
+      "label": "Archived: JAMSTEC, Chikyu Spec",
       "url": "https://web.archive.org/web/20241204083207/https://www.jamstec.go.jp/chikyu/e/about/spec.html",
       "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "Scientific Drilling 1: The Chikyu, Meeting the Challenges of a New Scientific Drilling Era",
+      "url": "https://sd.copernicus.org/articles/1/32/2005/sd-1-32-2005.pdf",
+      "kind": "paper"
+    },
+    {
+      "id": "s6",
+      "label": "Scientific Drilling 3: Drilling Vessel Chikyu, Status, Capabilities, and Current Operations",
+      "url": "https://sd.copernicus.org/articles/3/52/2006/sd-3-52-2006.pdf",
+      "kind": "paper"
+    },
+    {
+      "id": "s7",
+      "label": "JAMSTEC: CHIKYU",
+      "url": "https://www.jamstec.go.jp/e/about/equipment/ships/chikyu.html",
+      "kind": "operator"
     }
   ],
   "relations": [

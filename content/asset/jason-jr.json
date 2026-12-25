@@ -5,6 +5,18 @@
   "type": "Small tethered robot",
   "status": "retired",
   "years": "1986–1991",
+  "start_year": {
+    "year": 1986,
+    "sources": [
+      "s4"
+    ]
+  },
+  "end_year": {
+    "year": 1991,
+    "sources": [
+      "s4"
+    ]
+  },
   "curio": "Flown from a control box on the operator's lap inside Alvin.",
   "lede": "A small blue robot on a tether that lived in a cage on Alvin's front. In 1986 it went down the Titanic's grand staircase. It was lost in 1991 when a barge sank.",
   "depth": null,
@@ -14,19 +26,26 @@
       "key": "tether",
       "label": "Tether",
       "value": "60 to 90 m (accounts differ)",
-      "sources": []
+      "sources": [
+        "s2",
+        "s4"
+      ]
     },
     {
       "key": "first_used",
       "label": "First used",
       "value": "1986",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     },
     {
       "key": "lost",
       "label": "Lost",
       "value": "1991",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     }
   ],
   "sources": [
@@ -38,19 +57,19 @@
     },
     {
       "id": "s2",
-      "label": "whoi.edu",
+      "label": "Woods Hole Oceanographic Institution: A Titanic Tale",
       "url": "https://www.whoi.edu/oceanus/feature/a-titanic-tale/",
       "kind": "report"
     },
     {
       "id": "s3",
-      "label": "whoi.edu",
+      "label": "WHOI: rare video footage from the first submersible dives to RMS Titanic",
       "url": "https://www.whoi.edu/press-room/news-release/woods-hole-oceanographic-institution-releases-rare-video-footage-from-the-first-submersible-dives-to-rms-titanic/",
       "kind": "report"
     },
     {
       "id": "s4",
-      "label": "whoi.edu",
+      "label": "WHOI: Ships and technology used during the Titanic expeditions",
       "url": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/ships-technology/",
       "kind": "report"
     }

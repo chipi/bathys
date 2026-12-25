@@ -5,6 +5,17 @@
   "type": "Survey ship",
   "status": "historic",
   "years": "1858–1921",
+  "start_year": {
+    "year": 1861,
+    "sources": []
+  },
+  "end_year": {
+    "year": 1921,
+    "sources": [
+      "s5",
+      "s4"
+    ]
+  },
   "curio": "Sounded 8,184 m in the Mariana Trench in 1875 with a weighted line",
   "lede": "The corvette that carried the first expedition to study the whole ocean, 1872 to 1876: about 127,600 km, sounding, sampling and dredging.",
   "depth": 8184,
@@ -15,22 +26,60 @@
       "key": "expedition",
       "label": "Expedition",
       "value": "1872–1876",
-      "sources": []
+      "sources": [
+        "s1",
+        "s2"
+      ]
     },
     {
       "key": "distance",
       "label": "Distance",
       "value": "127,600 km",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "deepest_sounding",
       "label": "Deepest sounding",
       "value": "8,184 m",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Linda Hall Library: HMS Challenger",
+      "url": "https://www.lindahall.org/about/news/scientist-of-the-day/hms-challenger/",
+      "kind": "report"
+    },
+    {
+      "id": "s2",
+      "label": "Royal Museums Greenwich: HMS Challenger Expedition, history of a scientific trailblazer",
+      "url": "https://www.rmg.co.uk/stories/maritime-history/hms-challenger-expedition-oceanography-trailblazer",
+      "kind": "museum"
+    },
+    {
+      "id": "s3",
+      "label": "University of Edinburgh: The first Challenger",
+      "url": "https://impact.ed.ac.uk/research/climate-environmental-crisis/the-first-challenger/",
+      "kind": "report"
+    },
+    {
+      "id": "s4",
+      "label": "William Loney RN (pdavis.nl): HMS Challenger (1858)",
+      "url": "https://www.pdavis.nl/ShowShip.php?id=105",
+      "kind": "report"
+    },
+    {
+      "id": "s5",
+      "label": "Science Museum Group: HMS Challenger",
+      "url": "https://collection.sciencemuseumgroup.org.uk/people/cp78215",
+      "kind": "museum"
+    }
+  ],
   "relations": [
     {
       "relation": "operated_by",

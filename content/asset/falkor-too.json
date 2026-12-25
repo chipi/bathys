@@ -5,6 +5,13 @@
   "type": "Research vessel",
   "status": "active",
   "years": "2023–",
+  "start_year": {
+    "year": 2023,
+    "sources": [
+      "s7"
+    ]
+  },
+  "end_year": null,
   "curio": "Over 200 m² of labs on a former offshore supply ship",
   "lede": "Schmidt Ocean Institute's floating research centre, rebuilt from the offshore vessel Polar Queen. Its ROV SuBastian works to 4,500 m; an 11,000 m lander reaches the trenches.",
   "depth": 4500,
@@ -17,19 +24,25 @@
       "key": "length",
       "label": "Length",
       "value": "110.6 m",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "beam",
       "label": "Beam",
       "value": "20.0 m",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "tonnage",
       "label": "Tonnage",
       "value": "7,257 GT",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "berths",
@@ -41,25 +54,33 @@
       "key": "built",
       "label": "Built",
       "value": "2011",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "imo",
       "label": "IMO",
       "value": "9523378",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     },
     {
       "key": "mission_fkt250220_south_sandwich_islands",
       "label": "Mission",
       "value": "FKt250220 South Sandwich Islands",
-      "sources": []
+      "sources": [
+        "s5"
+      ]
     },
     {
       "key": "mission_fkt230602_octopus_odyssey",
       "label": "Mission",
       "value": "FKt230602 Octopus Odyssey",
-      "sources": []
+      "sources": [
+        "s6"
+      ]
     }
   ],
   "sources": [
@@ -73,6 +94,36 @@
       "id": "s2",
       "label": "Cruises",
       "url": "https://schmidtocean.org/cruises/",
+      "kind": "operator"
+    },
+    {
+      "id": "s3",
+      "label": "Schmidt Ocean Institute: Falkor (too) FAQ",
+      "url": "https://schmidtocean.org/education/falkor-too-qa/",
+      "kind": "operator"
+    },
+    {
+      "id": "s4",
+      "label": "NOAA NCEI: OAS platform detail for Falkor (too)",
+      "url": "https://www.ncei.noaa.gov/archive/archive-management-system/OAS/bin/prd/jquery/platform/details/13931",
+      "kind": "agency"
+    },
+    {
+      "id": "s5",
+      "label": "Rolling Deck to Repository: cruise FKt250220 record",
+      "url": "https://service.rvdata.us/api/cruise/cruise_id/FKt250220",
+      "kind": "report"
+    },
+    {
+      "id": "s6",
+      "label": "BCO-DMO: project 925236, Octopus Odyssey",
+      "url": "https://www.bco-dmo.org/project/925236",
+      "kind": "report"
+    },
+    {
+      "id": "s7",
+      "label": "Schmidt Ocean Institute Launches New Research Vessel That Will Change the Face of Ocean Exploration",
+      "url": "https://schmidtocean.org/schmidt-ocean-institute-launches-new-research-vessel/",
       "kind": "operator"
     }
   ],

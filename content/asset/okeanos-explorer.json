@@ -16,15 +16,6 @@
   "depth": 6000,
   "depthNote": "its ROV",
   "track": true,
-  "videos": [
-    {
-      "title": "A dive, as streamed",
-      "credit": "NOAA Ocean Exploration",
-      "licence": "public domain (as its media kit states for portal video)",
-      "source": "https://oceanexplorer.noaa.gov/livestreams/",
-      "sample": true
-    }
-  ],
   "card": [
     "built"
   ],
