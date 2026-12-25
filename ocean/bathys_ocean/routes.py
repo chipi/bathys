@@ -6,11 +6,12 @@ from datetime import date
 
 from fastapi import APIRouter, HTTPException, Query
 
-from . import areas, timeline
+from . import areas, events, timeline
 
 router = APIRouter(prefix="/ocean", tags=["ocean"])
 router.include_router(timeline.router)
 router.include_router(areas.router)
+router.include_router(events.router)
 
 
 @router.get("/oisst/{day}")

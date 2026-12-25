@@ -1,0 +1,37 @@
+# The local stand-in for the public edge (RFC-002 §10): the built site, and GET under /api/app/ocean/.
+{
+	admin off
+	auto_https off
+}
+
+:80 {
+	encode zstd gzip
+
+	@ocean {
+		method GET HEAD
+		path /api/app/ocean/*
+	}
+	@closed path /api /api/* /og /og/*
+	@event path /atlas/event/*
+
+	handle @ocean {
+		reverse_proxy host.docker.internal:18770 {
+			# The platform allows some local origins; nothing cross-origin leaves the edge.
+			header_down -Access-Control-*
+		}
+	}
+	handle @closed {
+		respond 404
+	}
+	# One prerendered shell answers for every event.
+	handle @event {
+		root * /srv
+		rewrite * /atlas/event.html
+		file_server
+	}
+	handle {
+		root * /srv
+		try_files {path} {path}.html
+		file_server
+	}
+}

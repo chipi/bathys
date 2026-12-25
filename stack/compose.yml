@@ -1,0 +1,12 @@
+name: bathys-stack
+
+services:
+  web:
+    image: caddy:2
+    ports:
+      - "127.0.0.1:18780:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../web/build:/srv:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
