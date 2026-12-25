@@ -1,6 +1,12 @@
-# Review: the story "Slow hands at 205 feet"
+# Review: the Sealab II story, first version and rewrite
 
-An independent review of the Sealab II story as an agent wrote it from the recipe. 25 December 2026. Science: not publishable as it stands (58 supported, 22 overstated, 1 unsupported, 7 wrong); the reviewer found the testers' own 1966 report, which the writer had not opened, and it changes several statements. Form: it passes the gate only on a generous count, and the reviewer recommends a rewrite around why the men got less done than they hoped. Nothing in it is applied yet.
+An independent review of the first version of the Sealab II story, "Slow hands at 205 feet", as an agent wrote
+it from the recipe; the review of the rewrite, "The short day at 205 feet", is at the end. 25 December 2026.
+Science: not publishable as it stands (58 supported, 22 overstated, 1 unsupported, 7 wrong); the reviewer
+found the testers' own 1966 report, which the writer had not opened, and it changes several statements. Form:
+it passes the gate only on a generous count, and the reviewer recommends a rewrite around why the men got less
+done than they hoped. Nothing in this first review was applied to that version; the story was rewritten
+instead.
 
 Independent review, 25 December 2026. Marks: S supported, O overstated, U unsupported, W wrong.
 
@@ -244,3 +250,285 @@ As written it passes only on a generous count. With the testers' report it can p
 - Project dates (Team 2 below on 20 September) were not checked against a page image of the chronology.
 - Follow links were not clicked. Sealab III and what happened afterwards: not researched.
 - No opening picture exists to review.
+
+## Review of the rewrite
+
+After the first review the story was rewritten from the testers' own 1966 report, under the same address and as
+"The short day at 205 feet", and then reviewed afresh. The review covers 110 statements: 86 supported, 20
+overstated, none unsupported, 4 wrong; it recommends publishing as a story after corrections, and not marking it
+reviewed until the time exhibit is replaced. Applied: the replacements for the 4 wrong rows and the 20
+overstated ones, except row 24, a caption that left the page with the bar chart it belonged to. The chart is now
+the table the review specifies; its caption adds that the first row is our arithmetic on the testers' table and
+gives the review's caveat about the 84 hours in wording adapted for a reader. The four-hour mark went with the
+chart. The paragraphs now count 1,640 words against a limit of 1,600, the review names no cut and none was made,
+so the story is not marked reviewed.
+
+25 December 2026. Independent review of `web/mockup/stories/sealab.js`. Marks: S supported, O overstated, U unsupported, W wrong.
+
+**TR** = Bowen, Andersen and Promisel 1966 (printed page numbers; archive.org `DTIC_AD0630518`, all pages available as images).
+**REP** = Project Sealab Report 1967 (`projectsealabrep00paul`). **HELM** = Helmreich 1966 (`DTIC_AD0651974`, text layer).
+
+**Science: publishable after corrections** (86 S, 20 O, 0 U, 4 W of 110 rows). The largest problem is the time chart.
+**Form: publish as a story after corrections.** The gate is met.
+
+### The finding that matters most: the minutes chart
+
+The arithmetic reproduces from TR Table 4 (p. 28, image): 1.05 x 40.79 = 42.8, 1.38 x 43.90 = 60.6, 1.69 x 62.42 = 105.5.
+The values do not survive a comparison with the Navy report, which the pack did not find.
+
+REP p. 419 (image), "Operational diving": Mk VI "used for approximately **210 hours** of diving during the 45 days"; Arawak "approximately **84 hours**"; open-circuit scuba "approximately **21 hours**". That is about 315 hours, or **about 42 minutes per man per day** over 45 days and 10 men.
+
+The story's three bars imply (43 + 61 + 105) x 10 men x 15 days = **about 522 hours**. Even on 13 diving days a team they imply about 450. Team 3's bar alone is about 264 hours.
+
+One ambiguity, stated against my own finding: REP p. 95 (image) prints "The Arawak was used a total of 84 hours" under the Team 3 heading. If that is Team 3 alone, the project total is higher than 315 by the other teams' hose-rig hours, which I cannot total (Team 2's was 36). p. 419 reads as a project figure.
+
+Other signs that the product does not settle it: REP p. 267 speaks of "a 30 to 40 minute dive"; Carpenter gives 45; REP's Table 49 (p. 421, image), 18 Mk VI dives of Team 3, averages about 35 minutes against TR's 62 for that team; REP ch. 27 says "some change in the definition of a sortie from team to team".
+
+**Which is right: not established.** The runbook's rule applies: print all or none.
+
+Proposed replacement for the bars (a table): title "Time outside: the accounts disagree"; rows:
+
+| Account | Minutes per man per day |
+|---|---|
+| Testers' averages, multiplied (ours) | Team 1: 43; Team 2: 61; Team 3: 105 |
+| Project report, Team 2's hours | 46 per diving day |
+| Project report, hours on all three rigs | about 42, all teams, over 45 days (ours) |
+
+Caption: "Teams did not count dives the same way. Both reports agree only that no team came near four hours."
+(If a chart is wanted, TR Table 4's published sorties per day and minutes per sortie can be tabled without multiplying, with the same caption.)
+
+### The writer's flags, answered
+
+1. **Figure 1 or Table 27.** Keep Table 27 in the chart. It is exact, printed with trial counts (p. 259, image: N is trials, 9, 8, 10, 7 on the seabed), and nothing is read off a bar. But neither can be shown to be right, and the testers' percentages quoted in the text come from their figure: from my readings of Figure 1 the mean rises are about 22, 50 and 23 percent (their 21, 49, 23). My reading of the seabed bars is about 101, 109, **113** and 134. The figure also differs from Table 27 on land and lake by 1 to 3 seconds. The 159 bar is the chart's most striking and least secure: the testers' figure has 134 from 3 divers. No sentence leans on it.
+2. **46 against 61.** Both reproduce (98 h 50 / 10 / 13 = 45.6). Not the whole disagreement: see above.
+3. **Sums scores.** Not a conflict. TR Table 3 averages 27 divers (23.76, 27.20); REP Table 29 averages 55 and 66 tests (24.31, 27.78). Both read; S.
+4. **Minutes 43, 61, 105.** Recomputed, correct as arithmetic; see above.
+5. **"Holds" for fear.** Right for the association, wrong for the idea as the scorecard words it ("Fear kept some men in") beside "Which caused which is not shown". Reword the idea, keep the word. Note also that HELM reports no correction for team.
+6. **"Holds" for water.** Defensible for what the verdict says (took longer in water). Add the order problem, which the story misses: REP ch. 36 says the lake baseline was taken at Panama City in May and June, with "further dry-land baseline data" in August. Land times therefore include later practice, which favours the finding. By the strict table "here" means Sealab; this is the project's own trial, and the verdict says where, so I accept it.
+7. **Refill hose marked Open.** Right: a natural difference nobody tested.
+8. **Abstracts.** PubMed (Davis) and OpenAlex (Bowen 1968, Baddeley and Flemming) read. The numbers hold. One wording problem (rows 79, 81, 104).
+
+### Has anything from the first review come back?
+
+One: **"45 minutes to get ready" lost its "main set"** in the chapter text (row 26). The first review required it (row 21); the evidence entry has it, the paragraph does not.
+Fixed and staying fixed: Sealab steering, pipe frame, gas mixture, mittens/bare hands, "much of the rest", temperature range, 58/49 both given, lake depth, the body-harm claim, scorecard strings.
+
+### Every row that is not S, with its replacement (rewrite)
+
+#### Wrong (rewrite)
+
+| # | Statement | Why | Replacement |
+|---|---|---|---|
+| 15 | "The testers' own log gives that team about an hour, and Team 3 nearer an hour and three quarters." | No log gives minutes per day. The figures are our product of two averages, and REP's hours on all rigs (p. 419) do not allow them. | "Multiplying the testers' averages gives that team an hour and Team 3 an hour and three quarters, but the report's total hours suggest far less." |
+| 18 | "Hugh Bowen and two colleagues, who timed the men at set jobs" | The tests "had to be self-administered by the divers" (TR p. 8); REP ch. 36 notes "the absence of the experimenter". Self-timing bears on bias. | "Hugh Bowen and two colleagues, who set the men timed jobs to do" |
+| 28 | "One thing changed between teams." | Many did, and the next paragraph names three. Team 3 also averaged 13.8 years' diving against 9.4 and 9.9 (HELM, team table), and teams counted sorties differently (REP ch. 27). | "One difference between the teams was in the gear." |
+| 88 | Scorecard idea "Fear kept some men in" | A causal claim beside "Which caused which is not shown". The pack's own list of what the story must not say includes "That fear made men stay in". | "The more fearful went out less" |
+
+#### Overstated (rewrite)
+
+| # | Statement | Why | Replacement |
+|---|---|---|---|
+| 21 | Chart "Time in the water": 43, 61, 105 | See the finding above. | The table above. |
+| 24 | Caption: "... gives 46 minutes, not 61." | Leaves out REP's 315 hours and the sortie counting. | "... gives 46, not 61; the report's hours for all rigs come to about 42 a day for all teams." |
+| 26 | "Each outing also cost time ... It took 45 minutes on average to get ready" | Mk VI only (REP p. 267). The hose rig, about a quarter to a third of water time, needed far less (REP p. 95: "ease and rapidity"). "Each outing" is false. | "Outings on the main set also cost time ... It took 45 minutes on average to get that set ready" |
+| 30 | "It made about 1.7 dives ... against 1.1 and 1.4" | "Some change in the definition of a sortie from team to team" (REP ch. 27). | Add: "though the teams did not count dives quite alike." |
+| 33 | "Cold cut dives short too, by the men's account." | "Some said they were never cold; some said they were always cold" (TR p. 35). The quotation is one diver. REP p. 267: many said that by the end fatigue, not cold, sent them in. | "Cold cut some dives short, by some men's account." |
+| 52 | "For the same eleven men ... the testers put the rise at 21 percent." | 21 percent is TR's figure for all who took the test, not the eleven (from the diamonds in Figure 1 the eleven give about 25). | "...on all four versions; over everyone who took it, the testers put the rise at 21 percent." |
+| 54 | "So part of the slowness needs no cold, dark or depth." | Order and practice not controlled (flag 6). | "So part of the slowness seems to need no cold, dark or depth." |
+| 56 | "What could bias it: a small group, no margin of error, and practice that varied widely." | Omits that the lake trials came early and some land trials later (REP ch. 36). | "...no margin of error, uneven practice, and some land trials run months after the lake." |
+| 61 | Caption: "The testers' own chart differs for the seabed: about 101, 109, 112 and 134" | Third bar reads about 113; land and lake differ too. | "The testers' own chart differs a little on land and lake and more on the seabed: about 101, 109, 113 and 134 seconds, from 3 to 6 divers, read by us." |
+| 62 | "From the land time the rise is 58 percent on the report's means" | The report prints **37** percent for this (p. 259, image), which is the rise as a share of the Sealab time. A reader who opens it sees 37. | Add after the sentence: "(The report itself prints 37, taking the rise as a share of the longer time.)" |
+| 64 | "On the bottom every man wore at least one glove." | True of those who did the test (TR p. 21). Of the divers generally, two "never wore gloves" (TR p. 36); REP p. 266 says four or five. | "On the bottom every man who did the job wore at least one glove." |
+| 79 | "In cold water, arithmetic slowed by 13 percent." | The abstract says "deterioration of performance ... simple arithmetic 13%", not speed. | "In cold water, arithmetic was 13 percent worse." |
+| 80 | "The project's behaviour team pointed instead to the load of details and to lost sleep" | It also named stress: "Perhaps some of the confusion, mistakes, and memory loss was due to the stressful situation" (REP p. 268). | "The project's behaviour team allowed for stress but stressed the load of details and lost sleep, and measured none against the mistakes." |
+| 81 | Verdict head: "did find slower addition, at about the same depth and in cold water" | As row 79. | "Not found. No loss in multiplication sums done inside the habitat. Tests elsewhere did find poorer addition, at about the same depth and in cold water." |
+| 83 | "every team dived longer in its second week than in its first, though by the testers' five-day figures Team 3's fell at the end" | REP says so (p. 262, "average daily time"). TR's blocks (our product) give Team 1 40, 40, 48 and Team 3 117, 115, 85: no early rise for either. TR's own explanation, familiarization, is not given. | "the report says every team stayed out longer in its second week, and the testers credited familiarity, though their five-day figures show an early rise only for Team 2." (By their figures Team 2 rose from 49 to 52; if too fine, say "show it clearly for none before day ten".) |
+| 92 | Evidence `sorties` | Omits the counting difference; TR does not say the table comes only from the divers' forms. | Observed: "Averages for 10 men a team over 15 days; teams did not count sorties quite alike; the minutes are our product." |
+| 98 | Evidence `heated`: "Their own report" | The chapter is by H. R. Frey of United States Rubber, the suit's maker (REP ch. 37). The behaviour chapter calls the suit "of limited usefulness" because of leaks (p. 266). | "The suit maker's account of what three divers found; no temperatures or oxygen use measured. The behaviour team found leaking fits limited its use." |
+| 101 | Evidence `lake`: "21 percent longer on average for the lake" | As row 52. | "about 21 percent longer for all who took it" |
+| 104 | Evidence `cold`: "do simple arithmetic more slowly" | As row 79; Bowen 1968 found mental losses only in tasks needing close attention and memory. | "In colder water divers lose manual skill and can do worse at simple arithmetic." |
+| 107 | Evidence `weeks` | As row 83. | Add: "The testers' five-day figures do not show it for every team." |
+
+### Full table (rewrite)
+
+| # | Statement | Mark | Note |
+|---|---|---|---|
+| 1 | Title | S | Means time outside; REP p. 186 says working days ran to 20 hours. |
+| 2 | Question | S | |
+| 3 | Dek: three teams, a house on the floor off California, 1965 | S | TR pp. 2-3 |
+| 4 | Dek: most came home disappointed | S | REP p. 263 |
+| 5 | Dek: some reasons testable | S | |
+| 6 | 20 September, 205 ft, 17 jobs, four examples | S | p. 184 image |
+| 7 | Ten men | S | Ten names on the plan |
+| 8 | Carpenter, astronaut turned aquanaut | S | |
+| 9 | "ten hours" quotation | S | p. 185 image, word for word |
+| 10 | Saturation: out daily without decompressing | S | TR p. 2 |
+| 11 | Note: three teams, about 15 days, 28 men | S | TR p. 15 |
+| 12 | "more than amply proved"; most disappointed | S | REP ch. 2, p. 263 |
+| 13 | "they were not out for long" | S | Carpenter's "unprecedented" is quoted beside it |
+| 14 | 98 h 50, 13 diving days, three quarters of an hour | S | p. 95 image |
+| 15 | "testers' own log gives..." | W | |
+| 16 | "support activity" quotation | S | REP p. 186 (text layer) |
+| 17 | Outside work went slowly | S | |
+| 18 | "who timed the men" | W | |
+| 19 | Three limits named; water not pressure or gas | S | TR pp. 43-45 |
+| 20 | Chart title and unit | S | Labelled as our arithmetic |
+| 21 | Chart values | O | |
+| 22 | Mark: four hours, two aquanauts, oceanography | S | REP ch. 39: "at least four hours per day" |
+| 23 | Caption: product is an approximation | S | |
+| 24 | Caption: 46 not 61 | O | |
+| 25 | About an hour, often less; two thirds rule | S | TR p. 3; REP pp. 152, 419 |
+| 26 | Entry hatch, 45 and 30-40 minutes | O | |
+| 27 | Sometimes discouraged divers | S | p. 267 |
+| 28 | "One thing changed" | W | |
+| 29 | Bottles to surface; Team 3's line | S | p. 419 image |
+| 30 | 1.7/1.1/1.4; 62/41/44 | O | Values match Table 4 |
+| 31 | Report: hose let team spend considerably more time | S | REP ch. 27 |
+| 32 | Nobody set it up; Team 3 last, warmer, clearer; more dives, not longer | S | The last is the writer's reasoning, fairly hedged |
+| 33 | Cold cut dives short; impatient diver | O | |
+| 34 | Three in Team 2, heated suits | S | REP pp. 273-274 |
+| 35 | Verdict, gear (Open) | S | |
+| 36 | Same gear, unequal diving; largely up to each man | S | TR p. 29; HELM |
+| 37 | Lost diver; hatch the only way to safety | S | REP p. 254: "the only safe haven" |
+| 38 | At least six gas losses | S | TR p. 39 |
+| 39 | Valve, 15 to 20 ft | S | TR p. 40 |
+| 40 | Checklists before and on bottom | S | |
+| 41 | 28 of 28 more fear underwater | S | "Underwater" here means while living below |
+| 42 | More fear, less time, fewer dives | S | |
+| 43 | -0.50 and its meaning | S | TR Table 6 image |
+| 44 | Age, experience no link | S | Table 5 |
+| 45 | Self-report, 28, direction, five-day spells | S | HELM: -.07, -.12, .00, .03 (first against third block) |
+| 46 | Headache or sting; Team 3 stayed out far longer | S | "Far" rests on the disputed figures; REP says "considerably" |
+| 47 | "spread pretty thin" | S | TR p. 38 |
+| 48 | Verdict, fear | S | The line is fair; see row 88 |
+| 49 | Minutes bought less than on land | S | |
+| 50 | Triangle description | S | TR p. 9 |
+| 51 | Lake in Florida, warm, shallow, 100 ft, barehanded | S | TR pp. 14, 21; REP ch. 36 |
+| 52 | Eleven men; 21 percent | O | |
+| 53 | Steering 125 to 144 | S | TR p. 22; Table 28 image |
+| 54 | "needs no cold, dark or depth" | O | |
+| 55 | Floats, resists; hammer, bracing | S | TR p. 36 (observations from the diving, not the lake) |
+| 56 | What could bias it | O | |
+| 57 | Verdict, water | S | |
+| 58 | Triangle chart title and unit | S | |
+| 59 | Twelve values | S | All match Table 27 (image) |
+| 60 | Caption: forms, all trials | S | |
+| 61 | Caption: testers' chart | O | |
+| 62 | 58 and 49; 23 and 32 | O | |
+| 63 | Water 47 to 56 F | S | TR p. 3; REP gives other ranges |
+| 64 | Every man a glove | O | |
+| 65 | Visibility, upside down, silt, scorpionfish | S | TR pp. 3, 21 |
+| 66 | Thick or thin; warmer hands clumsier | S | TR p. 21 |
+| 67 | Small temperature changes | S | TR p. 35 |
+| 68 | Bowen, 44 to 72 F | S | Abstract |
+| 69 | Davis, 15 divers, 17 percent | S | Abstract |
+| 70 | Baddeley and Flemming, 31.8 percent | S | Abstract |
+| 71 | Few divers below | S | |
+| 72 | Verdict, cold | S | |
+| 73 | "completed only one out of 2", "some stupid things" | S | TR p. 39 |
+| 74 | "So were pressure and gas dulling their minds?" | S | Question |
+| 75 | Sum test; about three more right | S | Both tables |
+| 76 | Read as practice; only a gross loss | S | p. 261 |
+| 77 | Indoors; testers' reasoning | S | TR p. 43 |
+| 78 | Addition 14.8; chamber 10 | S | Abstract |
+| 79 | "arithmetic slowed by 13 percent" | O | |
+| 80 | Behaviour team's explanation | O | |
+| 81 | Verdict, head | O | |
+| 82 | Hatch and chores not tried | S | |
+| 83 | Second week | O | |
+| 84 | Slept badly; cost not measured | S | p. 268 |
+| 85 | The missing experiment | S | Put as a proposal |
+| 86 | Known and not known | S | |
+| 87 | Table title, caption, strings equal verdict lines | S | Script run: equal |
+| 88 | "Fear kept some men in" | W | |
+| 89 | Other four idea labels | S | |
+| 90 | Evidence `plan` | S | |
+| 91 | Evidence `team2` | S | |
+| 92 | Evidence `sorties` | O | |
+| 93 | Evidence `support` | S | |
+| 94 | Evidence `answer` | S | |
+| 95 | Evidence `gas` | S | |
+| 96 | Evidence `door` | S | |
+| 97 | Evidence `hose` | S | |
+| 98 | Evidence `heated` | O | |
+| 99 | Evidence `fear` | S | |
+| 100 | Evidence `incidents` | S | |
+| 101 | Evidence `lake` | O | |
+| 102 | Evidence `triangles` | S | |
+| 103 | Evidence `gloves` | S | "The men bolted" scopes it |
+| 104 | Evidence `cold` | O | |
+| 105 | Evidence `depth` | S | |
+| 106 | Evidence `sums` | S | |
+| 107 | Evidence `weeks` | O | |
+| 108 | Evidence `sleep` | S | |
+| 109 | Follow links | S | Ids and pages exist; not clicked |
+| 110 | Source list | S | |
+
+### Missing from the story
+
+- **The testers' own explanation for more time as the days passed:** "increased familiarization" (TR p. 27). Row 83.
+- **Talking:** divers could not speak to each other and had to swim back to confer (REP p. 268); TR calls this the major difficulty of the group job. One sentence in "Left untried".
+- **Moving and carrying:** TR p. 45 says work "will be slowed as much by the problems of personal mobility, equipment transportation, and the like, as by deterioration in speed of work at the worksite". This is the testers' most quotable answer to the story's question and joins its two halves.
+- Birth order (a stronger correlate than fear in HELM): the pack's reason for leaving it out is fair.
+
+### Exhibits and the picture brief
+
+- **Time bars:** replace (above). The four-hour mark against it compares every diver with an oceanographer's wish; the label says so.
+- **Triangle bars:** honest, gloves named in every label. Twelve same-colour bars are a long scroll at 390 px and the lake rows are not set apart.
+- **Scorecard:** matches; readable at 390 px, though the idea column wraps to three or four narrow lines.
+- Rendering at 1440 and 390 px: no page error, no sideways scroll. 1,579 words by my script (135, 172, 215, 262, 191, 236, 189, 48, 131): inside the 1,600 limit, so most replacements above need a matching cut.
+
+**Picture brief.** Largely sound and the first review's points are in. It would still teach:
+
+- a breathing set of bags only: the Mk VI also carried gas bottles on the back; draw them;
+- free swimmers: divers followed tether or guide lines "at all times" (REP p. 267);
+- a self-lit scene: show the habitat's lamps, or nothing would be visible at that depth.
+Not verified: "black" wet suits.
+
+### Part B: form (rewrite)
+
+**1. Gate.**
+
+| Condition | Judgement |
+|---|---|
+| A question of cause, unsettled | Met. The testers give a broad answer ("operating in the water"), not one that divides it |
+| Three to five ideas | Met, five. "Chain" is loose: two halves (time, speed) and a side question (mind) |
+| Two tested at the event, one open | Met without a generous count: fear and the sums at Sealab, the lake in the project's own trials; gear and cold open |
+| At most one chapter on a printed result | Met, none |
+| No article asks it | Met |
+| At most a fifth shared | Met, **0 of about 75**. Searched `articles-data.js`, `science-article-data.js`, `science-articles/*.js` for Sealab, aquanaut, saturation, narcosis, helium, La Jolla, Carpenter, dexterity: no hit. Atlas data hits are other subjects or places (Conshelf Two, Aquarius, Scripps) |
+
+The weak point to know: the largest suspect for the short day, gear and doorway, is the untested one.
+
+**2. Chain.** Better than the first version. "Seventeen jobs" to "Short days, slow jobs" to the two time chapters holds; "The same bolts in a lake" to "What the bottom added" is the best dependency in the story. "Stupid things" is the weakest: one easy indoor test, then second-hand abstracts, joined by a diver's remark. "Left untried" is a list, as the shape allows.
+
+**3. Read.** Good opening; plain sentences; a twelve-year-old can follow it. It drags where figures pile up: three different time figures in two paragraphs of "Short days", and five percentages in the first paragraph of "What the bottom added". The 37 percent fix must not make that worse; consider giving only the testers' 49 and 23 in the text and the report's means in the caption.
+
+**4. Exhibits.** Right kinds, one not yet honest (time). On a phone everything reads.
+
+**5. Markers.** A sceptic gets method, sample and source. They do not get the three things that would change their mind: the report's total hours, that the men timed themselves, and that lake and land trials were months apart in part.
+
+**6. Series.** Yes: same shape, verdict words and scorecard as the murre story. It lacks an "Afterwards" (optional) and an opening picture.
+
+**7. Recommendation: publish as a story after corrections.** The question is the right one, no article holds it, and every correction fits the present outline. The one structural change is the time exhibit and the two sentences that lean on it.
+
+### Errors in the source pack
+
+- Misses REP p. 419's hours by rig, which contradict the product it charts.
+- Does not record that the August land baseline followed the May-June lake baseline.
+- "Three Team 2 men found heated suits...": the source is the maker's chapter.
+- Figure 1's third seabed bar: about 113, not 112.
+
+### Verdict (rewrite)
+
+**Science: publishable after corrections.** 110 rows: **S 86, O 20, U 0, W 4**.
+**Form: publish as a story after the corrections; not `reviewed: true` until the time exhibit is replaced.**
+
+### What could not be checked (rewrite)
+
+- Full texts of Bowen 1968, Davis 1975, Baddeley and Flemming 1967: abstracts only. Baddeley 1966, the Human Factors version of TR and Radloff and Helmreich 1968: not opened.
+- HELM from its text layer only, no page image; team means of fear for Team 3 not found.
+- REP read in passages, not whole. Images seen: pp. 97, 95, 184, 185, 259, 260, 419, 420, 421. Other REP pages (186, 254, 262, 266-268, ch. 27, 37, 39) from the OCR text layer; page numbers for those are from running heads and may be off by one.
+- TR: text layer read whole; images looked at closely for Figure 1, Table 4 and Table 6, and the rest seen as thumbnails. Bar readings are by eye.
+- I found no per-man diving log, so the disagreement over time outside stays unresolved.
+- Follow links not clicked. No opening picture exists.

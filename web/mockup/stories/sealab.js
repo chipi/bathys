@@ -10,22 +10,22 @@
   evidence: {
     plan: ["The plan for Monday 20 September 1965 listed 17 diving jobs, and it often took ten hours to get five pairs of divers into the water.", "A printed Plan of the Day and an aquanaut's own account of the routine, with an average dive of about 45 minutes", "M. S. Carpenter, chapter 26 of the Project Sealab Report"],
     team2: ["Team 2 logged some 98 hours 50 minutes of diving in 13 diving days.", "The team's own total for its ten men, given while reporting on one of the breathing rigs; the share per man is our division", "Arawak evaluation, Team 2, in the Project Sealab Report"],
-    sorties: ["The teams averaged 1.05, 1.38 and 1.69 dives per man per day, lasting 41, 44 and 62 minutes.", "Sortie reports filled in by the divers, 10 men to a team, 15 days; the minutes per day are our product of the two averages", "Bowen, Andersen and Promisel 1966, Table 4"],
+    sorties: ["The teams averaged 1.05, 1.38 and 1.69 dives per man per day, lasting 41, 44 and 62 minutes.", "Averages for 10 men a team over 15 days; teams did not count sorties quite alike; the minutes are our product.", "Bowen, Andersen and Promisel 1966, Table 4"],
     support: ["Carpenter wrote that preparing, repairing and supplying took too much of the divers' time.", "His own account: the work of support was far out of proportion to the useful work done", "M. S. Carpenter, chapter 26 of the Project Sealab Report"],
     answer: ["The testers put the shortfall down to the difficulties of working in water, not to any direct effect of pressure or gas.", "Their judgement from tests, sortie reports and interviews; they call their data hardly conclusive", "Bowen, Andersen and Promisel 1966, pages 43 to 45"],
     gas: ["The main breathing set gave about an hour in the water, often less than the 70 minutes expected, and a dive was to use no more than two thirds of the supply.", "Endurance as the testers and the project report give it, and a written diving rule that allowed an exception in emergency", "Bowen, Andersen and Promisel 1966, page 3; Project Sealab Report, diving chapters and operating rules"],
     door: ["Getting ready on the main breathing set took 45 minutes on average and cleaning up another 30 to 40, and this sometimes kept divers from going out.", "Debriefing interviews and questionnaires after each team surfaced; recall, not timing", "Chapter 36 of the Project Sealab Report"],
     hose: ["Team 3 could refill its bottles inside the habitat, and spent considerably more time in the water than Teams 1 or 2.", "A line from the surface ship, installed for the third team only; the report's authors name it as an advantage and did not test it", "Chapters 26 and 27 of the Project Sealab Report"],
-    heated: ["Three divers of Team 2 found that an electrically heated suit lengthened their dives significantly.", "Their own report; eight suits, nine users in all, and no temperatures or oxygen use were measured", "Heated wet suit chapter of the Project Sealab Report"],
+    heated: ["Three divers of Team 2 found that an electrically heated suit lengthened their dives significantly.", "The suit maker's account of what three divers found; no temperatures or oxygen use measured. The behaviour team found leaking fits limited its use.", "Heated wet suit chapter of the Project Sealab Report"],
     fear: ["Divers who reported more fear spent less time in the water.", "Mood checklists filled out every other day in the habitat by 28 men, set against daily diving time (correlation −0.50) and number of dives", "R. L. Helmreich, Prolonged Stress in Sealab II, report to the Office of Naval Research"],
     incidents: ["The records show at least six occasions when a diver was cut off from his gas, and one diver was carried upward by a free-flowing valve.", "Incident records and the divers' own accounts", "Bowen, Andersen and Promisel 1966, pages 39 to 42"],
-    lake: ["The same eleven men took longer to bolt every one of four triangles in a lake than on dry land.", "Barehanded both times, in clear water at 70 °F, 15 or 20 feet down (the two reports differ); 21 percent longer on average for the lake; steering rose from about 125 to 144 seconds", "Bowen, Andersen and Promisel 1966, Figures 1 and 2; Project Sealab Report, Tables 27 and 28"],
+    lake: ["The same eleven men took longer to bolt every one of four triangles in a lake than on dry land.", "Barehanded both times, in clear water at 70 °F, 15 or 20 feet down (the two reports differ); about 21 percent longer for all who took it; steering rose from about 125 to 144 seconds", "Bowen, Andersen and Promisel 1966, Figures 1 and 2; Project Sealab Report, Tables 27 and 28"],
     triangles: ["Each of four forms of a bolted steel triangle took longer to assemble from Sealab than on land or in the lake.", "Mean seconds over 7 to 21 trials in each cell (testers: 3 to 6 divers below); no margin of error is given", "Project Sealab Report, Table 27; Bowen, Andersen and Promisel 1966, Figure 1"],
     gloves: ["On land and in the lake the men bolted barehanded; on the bottom every man wore at least one glove, and the testers saw no sign that small temperature changes there mattered.", "Gloves from thin and skin-tight to three-finger diving gloves, with no systematic link between type and speed; bottom water 47 to 56 °F", "Bowen, Andersen and Promisel 1966, pages 3, 21 and 35"],
-    cold: ["In colder water divers lose manual skill and do simple arithmetic more slowly.", "Bowen: dry land against water from 44 to 72 °F, hands bare. Davis and colleagues: 15 divers at 20 and 5 °C, manual dexterity 17 percent and arithmetic 13 percent worse in the colder. Abstracts only", "Bowen 1968, Human Factors; Davis, Baddeley and Hancock 1975, Undersea Biomedical Research"],
+    cold: ["In colder water divers lose manual skill and can do worse at simple arithmetic.", "Bowen: dry land against water from 44 to 72 °F, hands bare. Davis and colleagues: 15 divers at 20 and 5 °C, manual dexterity 17 percent and arithmetic 13 percent worse in the colder. Abstracts only", "Bowen 1968, Human Factors; Davis, Baddeley and Hancock 1975, Undersea Biomedical Research"],
     depth: ["Divers on a helium mix in the open sea worked a screw-plate test 31.8 percent more slowly, and added 14.8 percent more slowly, at 200 feet than at 10.", "Eight divers; in a dry chamber at the pressure of 200 feet, speed was still impaired by 10 percent. Abstract only", "Baddeley and Flemming 1967, Ergonomics"],
     sums: ["In the habitat the divers got more multiplication sums right in two minutes than they had on land.", "The testers give 27.2 against 23.8 for 27 divers; the project report gives 27.8 against 24.3 over 66 and 55 tests, and calls the practice gain not statistically significant", "Bowen, Andersen and Promisel 1966, Table 3; Project Sealab Report, Table 29"],
-    weeks: ["Every team spent more time in the water per day in its second week than in its first.", "Daily diving times of the three teams; no values are printed", "Chapter 36 of the Project Sealab Report"],
+    weeks: ["Every team spent more time in the water per day in its second week than in its first.", "Daily diving times of the three teams; no values are printed. The testers' five-day figures do not show it for every team.", "Chapter 36 of the Project Sealab Report"],
     sleep: ["Almost all of the men had difficulty sleeping.", "Debriefing interviews; the effect on their work was not measured", "Chapter 36 of the Project Sealab Report"]
   },
   chapters: [
@@ -39,20 +39,24 @@
     { id: "short", h: "Short days, slow jobs",
       ps: [
         "The project's report says man's ability to work at this depth was \"more than amply proved\". It also says that most of the divers were disappointed with how much they had accomplished.",
-        "First, they were not out for long. Team 2, the one with the list, logged some 98 hours 50 minutes of diving in 13 diving days, about three quarters of an hour each per diving day. {ev:team2} The testers' own log gives that team about an hour, and Team 3 nearer an hour and three quarters. {ev:sorties}",
+        "First, they were not out for long. Team 2, the one with the list, logged some 98 hours 50 minutes of diving in 13 diving days, about three quarters of an hour each per diving day. {ev:team2} Multiplying the testers' averages gives that team an hour and Team 3 an hour and three quarters, but the report's total hours suggest far less. {ev:sorties}",
         "\"Although we spent an unprecedented amount of time in the water,\" Carpenter wrote, \"the support activity presented a work load far out of proportion to the useful work done.\" {ev:support}",
-        "Second, what they did outside went slowly. Hugh Bowen and two colleagues, who timed the men at set jobs for the Office of Naval Research, named a short time at the work site, the diver's own slow motion and a constant need to watch for danger. They blamed the water, not the pressure or the gas. {ev:answer}"
+        "Second, what they did outside went slowly. Hugh Bowen and two colleagues, who set the men timed jobs to do for the Office of Naval Research, named a short time at the work site, the diver's own slow motion and a constant need to watch for danger. They blamed the water, not the pressure or the gas. {ev:answer}"
       ],
-      exhibit: { type: "bars", title: "Time in the water", unit: "minutes per man per day · our arithmetic on the testers' averages", max: 240, mark: [240, "four hours, the least two aquanauts wanted for oceanography"],
-        rows: [["Team 1", 43], ["Team 2", 61], ["Team 3", 105]],
-        caption: "Dives per man per day times average length of a dive, so an approximation. Team 2's own total, divided by ten men and 13 days, gives 46 minutes, not 61.", source: "Bowen, Andersen and Promisel 1966, Table 4" } },
+      exhibit: { type: "table", title: "Time outside: the accounts disagree", head: ["Account", "Minutes per man per day"],
+        rows: [
+          ["Testers' averages, multiplied (ours)", "Team 1: 43; Team 2: 61; Team 3: 105"],
+          ["Project report, Team 2's hours", "46 per diving day"],
+          ["Project report, hours on all three rigs", "about 42, all teams, over 45 days (ours)"]
+        ],
+        caption: "The first row is our arithmetic on the testers' table. Teams did not count dives the same way. Both reports agree only that no team came near four hours. The report prints \"The Arawak was used a total of 84 hours\" under its Team 3 heading; if that is Team 3 alone, the project total is higher than 315 hours by the other teams' hose-rig hours." } },
     { id: "gear", h: "An hour on your back",
       ps: [
         "The first suspect is the equipment. The main breathing set gave about an hour in the water, and often less than expected. The rules said to use no more than two thirds of it, except in emergency. {ev:gas}",
-        "Each outing also cost time at the single, crowded entry hatch. It took 45 minutes on average to get ready and 30 to 40 more to clean up, which the project's behaviour team says sometimes discouraged divers from going out at all. {ev:door}",
-        "One thing changed between teams. The first two sent their empty bottles up to the surface to be filled. Team 3 had a line that refilled them inside the habitat. It made about 1.7 dives per man per day, against 1.1 and 1.4, averaging 62 minutes against 41 and 44. {ev:sorties} The report says the hose let the team spend considerably more time in the water. {ev:hose}",
+        "Outings on the main set also cost time at the single, crowded entry hatch. It took 45 minutes on average to get that set ready and 30 to 40 more to clean up, which the project's behaviour team says sometimes discouraged divers from going out at all. {ev:door}",
+        "One difference between the teams was in the gear. The first two sent their empty bottles up to the surface to be filled. Team 3 had a line that refilled them inside the habitat. It made about 1.7 dives per man per day, against 1.1 and 1.4, averaging 62 minutes against 41 and 44, though the teams did not count dives quite alike. {ev:sorties} The report says the hose let the team spend considerably more time in the water. {ev:hose}",
         "Nobody set this up as a test. Team 3 also came last, in water that had grown warmer and clearer, and a refill line explains more dives better than longer ones.",
-        "Cold cut dives short too, by the men's account. One said it made him impatient, more ready to leave jobs unfinished and get back to the warmth. Three in Team 2 said heated suits let them stay out much longer. {ev:heated}"
+        "Cold cut some dives short, by some men's account. One said it made him impatient, more ready to leave jobs unfinished and get back to the warmth. Three in Team 2 said heated suits let them stay out much longer. {ev:heated}"
       ],
       verdict: ["Open", "Observed, not tested, this project: the gear and the doorway took time, and the one team with a refill line stayed out longest. Other things changed with it."] },
     { id: "fear", h: "Who went through the hatch",
@@ -67,9 +71,9 @@
     { id: "water", h: "The same bolts in a lake",
       ps: [
         "The minutes outside also bought less than they would have on land. To measure it, the testers had each man join three one-foot strips into a triangle with bolts, washers and nuts, in four versions that differed in bolt size and in whether any end fitted any other.",
-        "Before judging the seabed, ask what water alone does. The men did the job on dry land and again in a lake in Florida, warm, shallow and clear for about 100 feet, barehanded both times. For the same eleven men the average time rose in the lake on all four versions; the testers put the rise at 21 percent. A two-handed steering test rose too, from about 125 seconds to 144. {ev:lake}",
-        "So part of the slowness needs no cold, dark or depth. A diver floats, the water resists every movement, and he has nothing to push against. The testers noted that a hammer could not be swung, and that turning a tool was hard without something to brace on.",
-        "What could bias it: a small group, no margin of error, and practice that varied widely. These are bench jobs, not a day's work."
+        "Before judging the seabed, ask what water alone does. The men did the job on dry land and again in a lake in Florida, warm, shallow and clear for about 100 feet, barehanded both times. For the same eleven men the average time rose in the lake on all four versions; over everyone who took it, the testers put the rise at 21 percent. A two-handed steering test rose too, from about 125 seconds to 144. {ev:lake}",
+        "So part of the slowness seems to need no cold, dark or depth. A diver floats, the water resists every movement, and he has nothing to push against. The testers noted that a hammer could not be swung, and that turning a tool was hard without something to brace on.",
+        "What could bias it: a small group, no margin of error, uneven practice, and some land trials run months after the lake. These are bench jobs, not a day's work."
       ],
       verdict: ["Holds", "Measured, this project, in a warm clear lake: bolting the triangle took longer in water than on land, barehanded both times. No margin of error is given."],
       exhibit: { type: "bars", title: "Bolting a triangle together", unit: "mean seconds; shorter is better", max: 159,
@@ -79,11 +83,11 @@
           ["3 · land, bare hands", 77.6], ["3 · lake, bare hands", 87.1], ["3 · seabed, gloved", 108.2],
           ["4 · land, bare hands", 85.9], ["4 · lake, bare hands", 103.3], ["4 · seabed, gloved", 159.0]
         ],
-        caption: "1 and 2: any end fits; 3 and 4: ends fit one way. 1 and 3: large bolts; 2 and 4: small. All trials, not only the eleven men. The testers' own chart differs for the seabed: about 101, 109, 112 and 134 seconds, from 3 to 6 divers, read by us from the figure.", source: "Project Sealab Report, Table 27" } },
+        caption: "1 and 2: any end fits; 3 and 4: ends fit one way. 1 and 3: large bolts; 2 and 4: small. All trials, not only the eleven men. The testers' own chart differs a little on land and lake and more on the seabed: about 101, 109, 113 and 134 seconds, from 3 to 6 divers, read by us.", source: "Project Sealab Report, Table 27" } },
     { id: "bottom", h: "What the bottom added",
       ps: [
-        "At Sealab the same job was slower again. From the land time the rise is 58 percent on the report's means (76 to 121 seconds), and 49 percent by the testers' reckoning. Against the lake it is 23 percent for the testers, 32 on the report's means. {ev:triangles}",
-        "Cold is the obvious suspect: the water was between 47 and 56 °F, about 8 to 13 °C. But much else changed with it. On the bottom every man wore at least one glove. Visibility ran from a few feet to 30, and some men bolted floating upside down to see the parts. There were also silt, scorpionfish, depth and danger.",
+        "At Sealab the same job was slower again. From the land time the rise is 58 percent on the report's means (76 to 121 seconds), and 49 percent by the testers' reckoning. (The report itself prints 37, taking the rise as a share of the longer time.) Against the lake it is 23 percent for the testers, 32 on the report's means. {ev:triangles}",
+        "Cold is the obvious suspect: the water was between 47 and 56 °F, about 8 to 13 °C. But much else changed with it. On the bottom every man who did the job wore at least one glove. Visibility ran from a few feet to 30, and some men bolted floating upside down to see the parts. There were also silt, scorpionfish, depth and danger.",
         "Thick gloves or thin made no clear difference, perhaps because warmer hands were also clumsier ones. The testers saw no sign that the small day-to-day changes in temperature mattered; that says nothing about 70 °F against 50. {ev:gloves}",
         "Elsewhere, Bowen later set divers with bare hands in water from 44 to 72 °F and reported that dexterity fell as the water cooled. Another experiment, with 15 divers, found it 17 percent worse at 5 °C than at 20. {ev:cold}",
         "Depth may also do it: Alan Baddeley and Nicholas Flemming put eight divers in the open sea on a helium mix, and a screw-plate test went 31.8 percent slower at 200 feet than at 10. {ev:depth}",
@@ -94,13 +98,13 @@
       ps: [
         "One diver wrote on his daily form, six days down: \"Today we completed only one out of 2 simple jobs.\" He had been doing \"some stupid things\", he said, and others felt the same. So were pressure and gas dulling their minds?",
         "The test was plain: multiply a two-digit number by one digit, as many times as possible in two minutes, on land before the dive and again in the habitat. The men did better below, getting about three more right. {ev:sums} The project report reads the gain as practice and warns that the test would have caught only a gross loss.",
-        "The sums were done indoors, in the warm. The testers saw no reason why stepping outside should dull a mind the habitat had not, with nearly the same gas at nearly the same pressure. Elsewhere, divers at 200 feet added 14.8 percent more slowly than at 10, and 10 percent more slowly even in a dry chamber. {ev:depth} In cold water, arithmetic slowed by 13 percent. {ev:cold}",
-        "The project's behaviour team pointed instead to the load of details and to lost sleep, and did not measure either against the mistakes."
+        "The sums were done indoors, in the warm. The testers saw no reason why stepping outside should dull a mind the habitat had not, with nearly the same gas at nearly the same pressure. Elsewhere, divers at 200 feet added 14.8 percent more slowly than at 10, and 10 percent more slowly even in a dry chamber. {ev:depth} In cold water, arithmetic was 13 percent worse. {ev:cold}",
+        "The project's behaviour team allowed for stress but stressed the load of details and lost sleep, and measured none against the mistakes."
       ],
-      verdict: ["Not found", "No loss in multiplication sums done inside the habitat. Tests elsewhere did find slower addition, at about the same depth and in cold water."] },
+      verdict: ["Not found", "No loss in multiplication sums done inside the habitat. Tests elsewhere did find poorer addition, at about the same depth and in cold water."] },
     { id: "untried", h: "Left untried",
       ps: [
-        "A bigger hatch and fewer chores were not tried. Practice may help: every team dived longer in its second week than in its first, {ev:weeks} though by the testers' five-day figures Team 3's fell at the end. Almost all the men slept badly, and nobody measured what that cost. {ev:sleep}"
+        "A bigger hatch and fewer chores were not tried. Practice may help: the report says every team stayed out longer in its second week, {ev:weeks} and the testers credited familiarity, though their five-day figures show an early rise only for Team 2. Almost all the men slept badly, and nobody measured what that cost. {ev:sleep}"
       ] },
     { id: "settle", h: "What would settle it",
       ps: [
@@ -110,10 +114,10 @@
       exhibit: { type: "table", title: "The ideas, one by one", head: ["Idea", "Verdict", "Scope and evidence"],
         rows: [
           ["The gear and the doorway cut the day short", "Open", "Observed, not tested, this project: the gear and the doorway took time, and the one team with a refill line stayed out longest. Other things changed with it."],
-          ["Fear kept some men in", "Holds", "Measured here, as a correlation over 28 men: those who reported more fear spent less time outside. Which caused which is not shown."],
+          ["The more fearful went out less", "Holds", "Measured here, as a correlation over 28 men: those who reported more fear spent less time outside. Which caused which is not shown."],
           ["Water itself slows the hands", "Holds", "Measured, this project, in a warm clear lake: bolting the triangle took longer in water than on land, barehanded both times. No margin of error is given."],
           ["Cold slows them further on the bottom", "Open", "No test in Sealab separated cold from gloves, murk, depth or fear. Tests elsewhere, read as abstracts, found that cold slows divers' hands, and one that depth does too."],
-          ["Pressure and gas dull the mind", "Not found", "No loss in multiplication sums done inside the habitat. Tests elsewhere did find slower addition, at about the same depth and in cold water."]
+          ["Pressure and gas dull the mind", "Not found", "No loss in multiplication sums done inside the habitat. Tests elsewhere did find poorer addition, at about the same depth and in cold water."]
         ],
         caption: "Our summary of the studies cited below, not a table from any one of them." } }
   ],
