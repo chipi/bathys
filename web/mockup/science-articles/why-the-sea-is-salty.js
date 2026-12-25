@@ -6,6 +6,7 @@
     title: "Why the sea is salty",
     state: "full",
     reviewed: true, checked: "25 December 2026",
+    hero: ["img/science/why-the-sea-is-salty-open.jpg", "Rain on mountains, a river running into the sea and, far off on the deep dark floor, small dark chimneys, with fine specks spread through the water above layered mud", "Rivers and seafloor vents are two ways dissolved substances reach the sea; much of its chloride came long ago as volcanic gas, which is not shown. Some leaves again into the seafloor, and vents take some substances out as well as adding others. The specks stand for dissolved ions, which cannot be seen. Distances are squeezed together."],
     line: "The sea's salt is a mix of dissolved particles that arrives slowly, leaves slowly and is stirred through the whole ocean.",
     short: [
       "Rain and rivers wash some of the salt out of rocks, but more than half first came from inside the Earth as volcanic gas.",

@@ -2,6 +2,7 @@
 (window.SCIENCE_MORE = window.SCIENCE_MORE || []).push({
   article: {
     id: "argo", section: "how-we-know", title: "Argo floats", state: "full", reviewed: true, checked: "25 December 2026",
+    hero: ["img/science/argo-open.jpg", "A cut through the open ocean with three slim floats: one at the surface with its antenna out under a small satellite, one drifting deep, and one deeper with a glowing line leading up", "One float's cycle gathered into one view. Real floats are about 1.3 metres long, hundreds of kilometres apart and far smaller against the depth. The glowing line is drawn to show its path; a float gives no light."],
     line: "Robot floats that dive through the open ocean, measure it on the way up and report by satellite.",
     short: [
       "Argo floats are robots that drift with the sea.",

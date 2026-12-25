@@ -2,6 +2,7 @@
 (window.SCIENCE_MORE = window.SCIENCE_MORE || []).push({
   article: {
     id: "light-zones", section: "light", title: "The light zones", state: "full", reviewed: true, checked: "25 December 2026",
+    hero: ["img/science/light-zones-open.jpg", "A cut through the open ocean in daylight: bright blue water at the top fading to near black, small fish in the dim middle and a few points of living light in the middle and at the bottom", "Daylight fading through the open ocean. The depths are squeezed together, the living things are drawn far too large, and the zones have no edges. The light really falls much faster near the top."],
     line: "Sunlight fades on the way down, and the sea is divided by how much of it is left.",
     short: ["Near the top of the sea there is enough sunlight for tiny drifting life to grow.", "Deeper down there is a dim blue twilight, too weak for most growth but still enough for eyes.", "Deeper still no daylight is left, and almost all the light is made by living things."],
     figs: {

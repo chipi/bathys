@@ -6,6 +6,7 @@
     title: "Upwelling",
     state: "full",
     reviewed: true, checked: "25 December 2026",
+    hero: ["img/science/upwelling-open.jpg", "A cutaway of the sea off a desert coast in daylight: cooler green water lies along the slope towards the shore, where a shoal of anchoveta, sea lions and seabirds gather", "Cool water rising beside a desert coast in an ordinary year, and the life it feeds. The water really rises a few metres a day or less, far too slowly to see; depths are exaggerated."],
     line: "The slow rise of deeper water towards the surface, to take the place of water that winds move away.",
     short: [
       "Along some coasts, the wind and the turning of the Earth move the top of the sea away from the land.",

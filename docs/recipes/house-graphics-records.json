@@ -688,5 +688,71 @@
   "check": "By eye against the brief: A long white cylinder on a frame with a conning tower and round ports, cut open on a warm-lit room with four men in trunks; a cage with a diver on a ladder; two divers in black suits and gloves bolting a triangle; hoses running up; scorpionfish; murk; no text. Against the brief: the cage stands beside the hull, not under it, and the divers carry back-mounted cylinders where the sets had breathing bags; the caption says so. Not seen by a reviewer.",
   "checked_by": "the coordinating session",
   "modifications": "PNG to JPEG"
+ },
+ "science-sst-open": {
+  "model": "nano_banana_3",
+  "job_id": "1e5f74e2-7bd8-42d1-a5cc-ea68dca0d543",
+  "prompt": "A luminous scientific cross-section illustration of the top of the ocean stretching from a warm tropical sea on the left to a cold polar sea with a little floating ice on the right, on a deep navy, almost black ground. Side view cut through the water: a thin glowing surface layer shading from coral and amber on the left to indigo on the right, dark cold water beneath, one small satellite high above, one small drifting buoy and one ship far apart on the surface. Fine luminous linework with soft painted glows, like a modern planetarium or science-museum illustration; restrained palette of navy, indigo, amber and coral; precise, calm, beautiful, readable at a glance. No text, no letters, no numbers, no labels, no arrows, no border, no logo.",
+  "check": "By eye against the brief: a thin surface layer shading from coral and amber on the left to indigo on the right; dark water beneath; one ship, one buoy, one satellite; a little floating ice on the right; no text. The buoy is drawn as a moored marker with a light, not a small round drifter.",
+  "checked_by": "A language model, by eye against the brief; the owner's review is pending",
+  "modifications": [
+   "scaled to 2000 px wide",
+   "saved as JPEG"
+  ]
+ },
+ "science-how-sound-travels-open": {
+  "model": "nano_banana_3",
+  "job_id": "5a8c6019-1aca-438a-bce4-0a26ad0c502c",
+  "prompt": "A luminous scientific cross-section illustration of sound crossing the open sea, on a deep navy, almost black ground. Side view cut through the water: a thin bright surface, sunlight fading away within the top quarter, a small ship at the far left on the surface, a whale at middle depth, and wide concentric arcs of sound spreading from the whale far across the picture to an uneven seafloor, where some arcs turn back as echoes. Fine luminous linework with soft painted glows, like a modern planetarium or science-museum illustration; restrained palette of navy, indigo, amber and coral; precise, calm, beautiful, readable at a glance. No text, no letters, no numbers, no labels, no arrows, no border, no logo.",
+  "check": "By eye against the brief: a thin bright surface with light fading in the top part; a small ship at far left; one whale at middle depth; arcs spreading from it across the picture; smaller arcs turning back from an uneven floor; no text. The whale is drawn as a humpback; the brief names no species.",
+  "checked_by": "A language model, by eye against the brief; the owner's review is pending",
+  "modifications": [
+   "scaled to 2000 px wide",
+   "saved as JPEG"
+  ]
+ },
+ "science-argo-open": {
+  "model": "nano_banana_3",
+  "job_id": "17a8649e-aca3-4edf-b159-4ea3555f3abe",
+  "prompt": "A luminous scientific cross-section illustration of the open ocean with several slim profiling floats at different points of their cycle, on a deep navy, almost black ground. Side view cut through the water: at the surface one float with its antenna clear of a gentle swell, a small satellite high above; far below, one drifting level in dim blue water; deeper, one beginning to rise, leaving a thin glowing trace upward. Fine luminous linework with soft painted glows, like a modern planetarium or science-museum illustration; restrained palette of navy, indigo, amber and coral; precise, calm, beautiful, readable at a glance. No text, no letters, no numbers, no labels, no arrows, no border, no logo.",
+  "check": "By eye against the brief: three slim floats; one at the surface with its antenna clear of the swell and a signal mark towards a small satellite; one level in dim water; one deeper with a thin glowing line above it. The line runs on a little above the surface, which no float does; the caption says the line shows a path. No text.",
+  "checked_by": "A language model, by eye against the brief; the owner's review is pending",
+  "modifications": [
+   "scaled to 2000 px wide",
+   "saved as JPEG"
+  ]
+ },
+ "science-light-zones-open": {
+  "model": "nano_banana_3",
+  "job_id": "3ba6b61a-f46d-4567-87aa-b6a8e5d946ac",
+  "prompt": "A luminous scientific cross-section illustration of the open ocean in clear daylight, pale sky and low swell above, side view cut through the water: bright blue water at the top, fading smoothly through deep blue into near black at the bottom. Drifting single-celled plant-like plankton as tiny motes only near the top; a few small silvery lanternfish, each a slender fish with large eyes and a short blunt snout, in the dim middle; a minute blue point or two of living light in the middle and two or three in the dark at the bottom. Fine luminous linework with soft painted glows, like a modern planetarium or science-museum illustration; precise, calm, readable at a glance. No text, no letters, no numbers, no labels, no arrows, no border, no logo.",
+  "check": "By eye against the brief: daylight and low swell above; a smooth fade from bright blue to near black with no band or edge; plankton as small motes only near the top, without faces; four small silvery large-eyed fish in the middle; blue points of light in the middle and in the dark; no seabed, no rays in the dark part, no text. The plankton motes are drawn as shapes larger than motes.",
+  "checked_by": "A language model, by eye against the brief; the owner's review is pending",
+  "modifications": [
+   "scaled to 2000 px wide",
+   "saved as JPEG"
+  ]
+ },
+ "science-upwelling-open": {
+  "model": "nano_banana_3",
+  "job_id": "99d591a7-d8dd-4c06-982b-fbcde38fc788",
+  "prompt": "A luminous scientific cross-section illustration of coastal upwelling off Peru in an ordinary year, in clear daylight, pale sky, sunlit blue-green water. Side view cut through the water: on the right a bare, dry, brown desert shore with no trees; the continental shelf sloping down to the left into deeper blue water. A thin warmer, clearer blue layer offshore thins towards the land; near the land the water is cooler and greener, and the change from blue to green is a soft, smooth, even gradient with no swirl, no curl, no spiral, no wave shape and no visible current lines anywhere under the surface: the water is perfectly calm and still. In the green water near the shore a large shoal of Peruvian anchoveta: small slender silver fish with blue-green backs, one forked tail and one dorsal fin each. A few South American sea lions below the surface; two Peruvian boobies (white head and body, brown wings) plunging shallow, and a line of Guanay cormorants (black above, white throat and belly) sitting on the water. No other birds, no gulls. No surf rolling up the beach. Fine luminous linework with soft painted glows, like a modern science-museum illustration; restrained palette of blue-green, pale gold and coral; precise, calm, beautiful, readable at a glance. No text, no letters, no numbers, no labels, no arrows, no border, no logo.",
+  "check": "Second drawing; the first drew the rising water as a curling vortex, which the brief forbids, and was discarded (job 74b1f77c-4461-4151-810e-7ea1c627cf85). By eye against the brief: a bare brown shore on the right; a shelf sloping down to the left; blue water offshore grading smoothly into green near the land, with no swirl; a large shoal of small silver fish; three sea lions; two plunging white-bodied brown-winged birds; a line of dark white-fronted birds sitting on the water; no text. The animals were judged against the brief's descriptions, not against a named photograph.",
+  "checked_by": "A language model, by eye against the brief; the owner's review is pending",
+  "modifications": [
+   "scaled to 2000 px wide",
+   "saved as JPEG"
+  ]
+ },
+ "science-why-the-sea-is-salty-open": {
+  "model": "nano_banana_3",
+  "job_id": "6024df0e-fd90-4c8a-96ab-970ea32f8cfb",
+  "prompt": "A luminous scientific cross-section illustration of land meeting the open sea in clear daylight, pale sky, sunlit blue-green water at the top. Side view cut through the ground and the water: on the far left, grey-brown rocky mountains under a rain cloud, one river running down to the coast; then the sea deepening steeply to the right into a very deep ocean whose lower half is dark blue, almost black, where no sunlight reaches; far right, in that deep dark water on a low ridge on the floor, a few very small dark mineral chimneys giving off a little dark cloudy water that stays close above them and does not rise far. Very fine, sparse pale specks are spread perfectly evenly through the whole sea from top to bottom and from left to right, the same density everywhere, no thicker near the river mouth, no thicker near the floor, no thicker near the chimneys. The seafloor is layered mud. Fine luminous linework with soft painted glows, like a modern planetarium or science-museum illustration; precise, calm, beautiful, readable at a glance. No sun rays reaching the deep water. No animals, no plants in the sea, no ships. No text, no letters, no numbers, no labels, no arrows, no border, no logo.",
+  "check": "Second drawing; the first crowded the specks at the river mouth and the floor and put the chimneys in shallow sunlit water, both of which the brief forbids, and was discarded (job 91444f8f-bf70-400f-82bb-268a19623e02). By eye against the brief: mountains under a rain cloud with one river; a sea deepening to a dark floor; three small chimneys in the deep dark water with a little dark cloud; sparse specks through the sea, no thicker near the river or the floor; layered mud; no animals, no text. Material settling into the mud is not drawn; the alt text does not claim it.",
+  "checked_by": "A language model, by eye against the brief; the owner's review is pending",
+  "modifications": [
+   "scaled to 2000 px wide",
+   "saved as JPEG"
+  ]
  }
 }

@@ -7,6 +7,7 @@
     state: "full",
     
     reviewed: true, checked: "25 December 2026",
+    hero: ["img/science/sst-open.jpg", "A cut through the top of the ocean from a warm sea on one side to an icy sea on the other, with a satellite, a ship and a drifting buoy", "The sea's surface is warm in the tropics and close to freezing near the poles. A picture of the idea; in the ocean these places are thousands of kilometres apart, and the warm layer is far thinner than it looks."],
     line: "The temperature of the top of the sea, mapped for the whole ocean day by day.",
     short: [
       "Every day, satellites, ships, buoys and floats take the temperature of the top of the sea.",

@@ -2,6 +2,7 @@
 (window.SCIENCE_MORE = window.SCIENCE_MORE || []).push({
   article: {
     id: "how-sound-travels", section: "sound", title: "How sound travels", state: "full", reviewed: true, checked: "25 December 2026",
+    hero: ["img/science/how-sound-travels-open.jpg", "A cross-section of the open sea: light fades near the surface while arcs of sound from a whale spread far across the water and echo from the floor", "Sunlight stops near the top; sound goes on. The arcs show the idea: real sound bends and weakens, and the whale and ship are not to scale."],
     line: "Sound is a pressure wave, and in the sea it goes fast and, when its pitch is low, very far.",
     short: [
       "Under water, light soon fades, but sound can travel a very long way.",
