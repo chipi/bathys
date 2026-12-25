@@ -17,7 +17,7 @@ export const feature = {
 	metres: (value: number) => `${value} m`,
 	mapAlt: (name: string) => `Map: the route of ${name}, coloured by season`,
 	routeNote:
-		'The route joins places named in published studies; it is an approximate corridor, not a track.',
+		'The route is an approximate corridor, not a track; some of its points may not come from a published study.',
 	placesNote: 'The points are named places from published studies, not the whole range.',
 	render: 'Our globe render (GEBCO; Sentinel-2 cloudless by EOX)',
 	routeSource: 'route from the sources below',
