@@ -1,6 +1,6 @@
 # RFC-010 — Places of interest on the Globe: pins, tiers, cards and the way down
 
-> **Status** · Draft v0.7
+> **Status** · Draft v0.8
 > **TA anchor** · TA §components/globe-engine · TA §components/tile-set · TA §components/rendered-assets · TA §contracts/route-table · TA §contracts/curated-files · TA §contracts/atlas-id · TA §constraints/performance-gate · TA §constraints/webgl2-with-fallback
 > **Related** · PRD-001, BA-02 §9 and BA-04 §19 (models at places of interest, owner, 2026-12-24), ADR-001 (CesiumJS), ADR-006, ADR-010, ADR-011, IA §url-structure, RFC-004 (content model), RFC-007 (provenance, variants), RFC-008 (tours, after V1), the mock-up's Home, Globe and Atlas pages, prototype 01
 > **Closes into** · ADR-NNN (pending): the place-of-interest record and its tiers; ADR-NNN (pending): 3D models and tracks on the Globe
@@ -100,9 +100,12 @@ models.
 - **A press opens a small card** (name, one line, one picture) whose button
   opens the Atlas panel over the Globe; there is no separate side panel
   (D17; [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md)).
-- **Data layers come from routes** (D8, D14, D15;
-  TA §contracts/route-table). The daily maps are picture tiles the route
-  answers with, and the value under the pointer is a second call.
+- **Data layers come from routes** (D8, D15, D95;
+  TA §contracts/route-table). A day's map is one data file per day that the
+  Globe colours itself, and the value under the pointer is read from the same
+  file. That gives the engine a job the pictures did not: it decodes and colours
+  a layer on the phone. A first proof did both on a laptop with software
+  rendering (`docs/wip/findings/day-file.md`); on a phone it is still to prove.
   Protected-area outlines are drawn into tiles and the shapes never reach
   the browser; a route names the area under a click. Every record layer
   is capped by window and count (RFC-002), so a wide view draws less than
@@ -326,6 +329,8 @@ tier 3, and the phone holds the gate with ten places above tier 0.
 
 ## Changelog
 
+- v0.8 · 2026-12-25 · The Globe draws a day's map itself from one data file (D95, replacing D14 for data that may be
+  passed on).
 - v0.7 · 2026-12-25 · Consolidation (D60): "science article" replaces "chapter".
 - v0.6 · 2026-12-25 · V1 is curated wrecks, reefs and vents; bulk layers and
   walk-around models after V1, and the tiers and models section with them

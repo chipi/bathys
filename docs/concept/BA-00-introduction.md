@@ -2,7 +2,7 @@
 
 ## BA-00 · Introduction
 
-> v0.9 · Draft · December 2026
+> v0.10 · Draft · December 2026
 > Written last, read first. Entry point to the Bathys concept
 > package. Seven documents total.
 > What changed in v0.4: scope is narrowed to the ocean. News,
@@ -1443,8 +1443,8 @@ of them (owner decision D1).
 
 **Texture**
 A rendered global image of one variable for one date, draped on
-the globe. The daily maps reach the browser as picture tiles from a route
-(D14; BA-04 §14.3).
+the globe. A day's map reaches the browser as one data file from a route and
+is coloured there; no picture tiles are made per day (D95; BA-04 §14.3).
 
 **Thermocline**
 A layer where temperature falls quickly with depth, between warm
@@ -1459,12 +1459,12 @@ AMOC. It moves heat and carbon around the planet.
 **Tile**
 A piece of terrain, imagery or map cut by the pipeline and loaded by
 viewport. The ground and protected-area tiles are static files on the
-site's origin behind a content delivery network (owner, 2026-12-24; D15);
-the daily map tiles are served by a route (D14; BA-04 §14.3, §19A).
+site's origin behind a content delivery network (owner, 2026-12-24; D15). A
+day's map is not tiles: it is one data file (D95; BA-04 §14.3).
 
 **Time scrubber**
 The one time control shared by the Globe and data stories, from
-1981 to today (BA-05 §8).
+2020 to today in V1 (D93; BA-05 §8).
 
 **Tissue compartment**
 A theoretical model of a body tissue with a specific rate of

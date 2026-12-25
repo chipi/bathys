@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.15 · 2026-12-25  
+> **Status** · v0.16 · 2026-12-25  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -33,9 +33,10 @@ lines read at `d518d9317` are not all re-read there. What the spike ran and
 what it found is in the results table of RFC-017 and in the findings notes it
 links. V1 is everything the mock-up
 shows: one V1 and one release, built in three parts after the spike (D20;
-§map). D1 to D88 are the answered rows of the
+§map). V1 is an MVP on real data from 2020 only; the long record is V2
+(D93). D1 to D95 are the answered rows of the
 [owner's decisions](../wip/2026-12-24-owner-decisions.md). Its open rows are
-O42, O50 and O95 to O102.
+O42, O50, O95 to O99, O102 and O104 to O111.
 
 ## components
 
@@ -71,8 +72,8 @@ a layer (BA-04 §1.1, §13.2).
 |---|---|---|---|
 | Tables | §contracts/data-dictionary, all prefixed `ocean_`, with their own migration history of six revisions | `DbModule` (`extensions.py:153`, field `:234`), on the `player` plane only | Ten built |
 | Routes | §contracts/route-table, on the app plane | `RouterMount`, `plane="app"` (`extensions.py:83`, prefix `:49`) | Eight of the contract served |
-| Jobs | Fetch, aggregate, render, compute the climatology and detect, per source. `oisst.daily` is the one job registered with the platform; `tiles-render` records its run as `tiles.render`; the others are named by RFC-014 | `job_kinds` (`extensions.py:219`); `data_jobs` once the platform has it (D77) | One registered; nothing is scheduled (D80) |
-| Commands | `curated-import`, `oisst-fetch`, `tiles-render`, `dataset-show`, and `jobs-run`, the trigger on hold | `cli_commands` (`extensions.py:220`) | Built |
+| Jobs | Fetch, aggregate, write the day's map file (D95), compute the climatology and detect, per source. `oisst.daily` is the one job registered with the platform; `tiles-render`, built by the pilot and to be replaced (D95), records its run as `tiles.render`; the others are named by RFC-014 | `job_kinds` (`extensions.py:219`); `data_jobs` once the platform has it (D77) | One registered; nothing is scheduled (D80) |
+| Commands | `curated-import`, `oisst-fetch`, `tiles-render` (to be replaced, D95), `day-file` (the proof's, §contracts/daily-map-files), `dataset-show`, and `jobs-run`, the trigger on hold | `cli_commands` (`extensions.py:220`) | Built |
 | Credits export | Writes `datasets.json`, which the site build reads (§contracts/dataset-snapshot) | `cli_commands` | Proposed |
 
 The jobs are the platform's own job definitions and write its run records
@@ -91,6 +92,12 @@ to the platform over HTTP and imports neither the platform nor the
 extension. The clickable mock-up in `web/mockup/` is the reference for
 each screen; its code is not carried into the build. Locked (BA-04 §2,
 §7; ADR-013).
+
+The build tools are at their current major versions (D89; §stack). The
+framework's settings are in `web/vite.config.ts` and there is no
+`svelte.config.js`; the app's own library is imported as `#lib`. The framework's
+client asks the site for `_app/version.json` when a tab regains focus, and no
+option turns that off, so the web server answers it.
 
 A prerendered page shows its authored content without any route. A panel
 that cannot reach its route says the data is unavailable (BA-04 §7.3;
@@ -186,20 +193,23 @@ Every other file Bathys renders from data or draws: renders, route maps,
 illustrations, sized picture variants. They are static files with a
 provenance record.
 
-The daily maps are picture tiles with value grids, served by routes
-(D14; §contracts/route-table, routes 3 and 18 to 20; format in
-§contracts/daily-map-files, owned by RFC-011): temperature and anomaly,
-and, each when its source's terms are read (D19), surface currents and
-chlorophyll as global daily layers (D30). The water column comes after V1
-(D30). The temperature and anomaly maps hold the whole record since 1981,
-loaded before release (D31). Run, step 9: the temperature of 30 days,
-rendered by a command run by hand (D80); no anomaly is rendered and no job
-renders. Proposed (RFC-011): the daily job renders, and the public server
-mounts the directory read-only, which is not shown. Open: how any other file
-written after the site is built reaches the origin (RFC-015).
+A day's map is one small data file per day, coloured in the browser; no picture
+tiles are made per day, and the same file gives the value under the cursor
+(D95, which replaces D14 for data that may be passed on in raw form; D13). It
+covers temperature and anomaly and, each when its source's terms are read
+(D19), surface currents and chlorophyll as global daily layers (D30); whether
+the finer grids of those two fit one file is not measured. The water column
+comes after V1 (D30). The temperature and anomaly maps hold the days from 2020
+(D93). The file's format and its drawing are being proved and are not yet in
+this contract (§contracts/daily-map-files; RFC-011 §3). What the pilot built,
+picture tiles with value grids (step 9), is to be replaced. Proposed
+(RFC-011): the public server mounts the directory read-only, which is not
+shown. Open: how any other file written after the site is built reaches the
+origin (RFC-015).
 
-Proposed here: the globe picture on Pulse is rendered by the daily job from
-that day's map over the ground, and route 22 serves it. Home's globe picture
+Proposed here, before D95: the globe picture on Pulse is rendered by the daily
+job from that day's map over the ground, and route 22 serves it. D95 has the job
+draw nothing, so how that picture is made is open (O108). Home's globe picture
 holds no daily data; it is a render of the ground, a file of the site, and
 its pins come from files and route 4. RFC-011 asks how such a picture is
 made.
@@ -354,8 +364,10 @@ is no field of `Evidence`: a route returns it beside the value, as `err`
 (§contracts/route-table), and the page draws it in that value's evidence
 panel (RFC-003). Null means that no estimate is held, never zero. Today it is
 held in the error grid of a rendered day and served by route 19 (run, step 9).
-`ocean_observation` has no column for it and the evidence's `variables` read
-`sst,anom`, so D36 is not yet met for the rows.
+The day's map file carries it beside the value (D95), which serves D36 for the
+value under the cursor once the file is adopted. `ocean_observation` has no
+column for it and the evidence's `variables` read `sst,anom`, so D36 is not yet
+met for the rows.
 
 ### read-api
 
@@ -387,8 +399,11 @@ shapes follow the mock-up and RFC-002 may rename them. All are
 No page needs a route at build time (§constraints/hermetic-build). The
 numbers are stable: 12, 13, 15 and 16 are in the waiting list below, 24 is
 the newest, and no number is reused. Every Globe data layer comes from a
-route, except that protected-area outlines are static tiles (D8, D14,
-D15). A part of a page that is served from files has no route: articles,
+route, except that protected-area outlines are static tiles (D8, D15). A
+day's map is a data file from a route (D95); routes 18 to 20 as built by the
+pilot (step 9) are to be replaced once the day file is adopted, and until then
+they are described below as they run. A day served is from 2020 (D93). A
+part of a page that is served from files has no route: articles,
 Science, glossary, Atlas card text, pictures and links between curated
 entries, species cards, stories, organizations, the Lab, Credits, Colophon
 and Library. One block of a science article is the exception: the figures of
@@ -439,7 +454,7 @@ Cache column: how often the answer can change. Headers are RFC-002's.
 | # | Path | Called by | Reads | Changes | State |
 |---|---|---|---|---|---|
 | 1 | `/today` | Pulse headline figures; home, "The ocean today" | `ocean_region_value`, `ocean_event` | daily | Proposed |
-| 2 | `/series/{series_id}` | Home record since 1981; Pulse, the range control of the map section | `ocean_region_value` | daily | Proposed |
+| 2 | `/series/{series_id}` | Home record since 2020 (D93); Pulse, the range control of the map section | `ocean_region_value` | daily | Proposed |
 | 3 | `/maps/{variable}/{day}` | Pulse anomaly map; Globe temperature, anomaly, current and chlorophyll layers, time scrubber | `ocean_map_day`, `ocean_evidence`, `ocean_dataset` | when a day is written or superseded | Run, step 9 |
 | 4 | `/events` | Pulse events table; Globe events, heatwave and bleaching layers; home pin | `ocean_event`, `ocean_region`, `ocean_curated_relation` | daily | Proposed |
 | 5 | `/events/{event_id}` | Event page | `ocean_event`, `ocean_curated_relation`; proposed also `ocean_event_day`, `ocean_event_status`, `ocean_correction`, `ocean_region`, `ocean_climatology` | daily | Run in part, step 13 |
@@ -451,9 +466,9 @@ Cache column: how often the answer can change. Headers are RFC-002's.
 | 11 | `/layers/sightings` | Globe biodiversity layer | `ocean_sighting` | weekly | Proposed |
 | 14 | `/protected-areas/at` | A press on the Globe's protected-areas layer | `ocean_protected_area` | monthly | Run, step 11 |
 | 17 | `/release` | The deploy check that site and rows come from one commit | `ocean_import` | on import | Run, step 6 |
-| 18 | `/maps/{variable}/{day}/{rev}/{z}/{x}/{y}.png` | The Globe engine: daily map tiles | rendered files, `ocean_map_day` | never under one `rev` | Run, step 9 |
-| 19 | `/maps/{variable}/{day}/value` | The value under the cursor | rendered grid, `ocean_map_day` | when a day is written or superseded | Run, step 9 |
-| 20 | `/maps/{variable}` | Time scrubber: which days exist | `ocean_map_day` | daily | Run, step 9 |
+| 18 | `/maps/{variable}/{day}/{rev}/{z}/{x}/{y}.png` | The Globe engine: daily map tiles | rendered files, `ocean_map_day` | never under one `rev` | Run, step 9; to be replaced (D95) |
+| 19 | `/maps/{variable}/{day}/value` | The value under the cursor | rendered grid, `ocean_map_day` | when a day is written or superseded | Run, step 9; to be replaced (D95) |
+| 20 | `/maps/{variable}` | Time scrubber: which days exist; `first_day` is from 2020 (D93) | `ocean_map_day` | daily | Run, step 9; to be reshaped (D95) |
 | 21 | `/datasets` | Sources, the "Freshness" column | `ocean_dataset`, `ocean_evidence` | daily | Proposed |
 | 22 | `/maps/{variable}/{day}/{rev}/globe.png` | Pulse's globe picture | rendered files | never under one `rev` | Proposed |
 | 23 | `/month` | Pulse, "This month in the ocean": the strip of six sources (D34) | `ocean_month_item`, `ocean_event`, `ocean_run` | daily | Proposed |
@@ -540,18 +555,20 @@ and licence are read.
 
 | Routes | Open |
 |---|---|
-| 2, 20 | What the ranges "30 d", "1 y" and "Since 1981" draw on the map section. The whole record since 1981 is held (D31); "Since 1981" as a series is under 600 monthly values (RFC-002) |
+| 2, 20 | What the ranges "30 d", "1 y" and the mock-up's "Since 1981" draw on the map section, now that the days held start in 2020 (D93). A range longer than 366 days is monthly values (RFC-002). Open: O110 |
 | 4, 5 | The open numbers of the method are in RFC-014. Heatwaves and bleaching carry a point only; whether a layer draws extents is RFC-014's |
 | 7 | No source is chosen for bottom-water temperature; the value is absent until one is (D19) |
 | 8 | The mock-up's timeline entries are authored sentences. Rows hold no prose, so the text of a `mission` entry comes from its file; whether authored entries live in the place file instead is open |
 | 7, 9 | What counts as inside a place that is only a point (§contracts/point-lookup settles the test itself) |
 | 7, 14 | The protected-areas layer, and `protected` of route 7, are absent until the provider's current terms are read in full and the reading is written down (D51) |
-| 18, 22 | How long the pictures of a superseded `rev` stay for a page that holds the old frame |
+| 18, 22 | How long a superseded `rev` stays for a page that holds the old frame |
+| 3, 18 to 20 | The day file replaces routes 18 to 20 (D95); which call carries a day's evidence, and which of 3 and 20 stay in what shape, follow from adopting the proof |
 
 Shown in the mock-up and without a route:
 
 - The water-column view on the Globe: after V1 (D30). Surface currents and
-  chlorophyll are daily maps, served by routes 3 and 18 to 20.
+  chlorophyll are daily maps (D30), each as a day file once adopted (D95); the
+  route table has no day-file route yet.
 - The "Expeditions over time" chart on the Atlas index: no source is
   named, so it is absent from V1 until one is (D19).
 
@@ -618,12 +635,12 @@ one Bathys deployment nothing.
 | `ocean_evidence` | Where each value came from | every job | every route with values | Built |
 | `ocean_dataset` | One row per data product or record set, with its rights | `tiles-render` adds the OISST row at `to_verify`; only `dataset-show`, the operator's command, sets `show` | every served route, for credit and rights; 21; the export | Built |
 | `ocean_observation` | Daily values per 5° cell | `oisst.daily`, `oisst-fetch` | no served route; the aggregation job (proposed) | Built |
-| `ocean_map_day` | One row per rendered map day | `tiles-render`; proposed: `oisst.daily`, `currents.daily`, `colour.daily` (D30) | 3, 7, 18, 19, 20 | Built |
+| `ocean_map_day` | One row per rendered map day; built for the tiles that D95 replaces | `tiles-render`; proposed: `oisst.daily`, `currents.daily`, `colour.daily` (D30) | 3, 7, 18, 19, 20 | Built |
 | `ocean_region` | Named seas, reef regions, global and Arctic areas | `regions.load` | 4, 5 | Proposed |
 | `ocean_region_value` | Daily series per region | `oisst.aggregate`, `heatwave.detect`, `crw.daily`, `seaice.daily` | 1, 2 | Proposed |
 | `ocean_event` | Heatwaves, under each baseline; bleaching alerts, storms | `heatwave.detect`, `crw.daily`, `ibtracs.update`; today only test data | 1, 4, 5, 7, 8, 23, 24 | Built |
 | `ocean_event_day` | An event day by day, with its lead-in | `heatwave.detect` | 5 | Proposed |
-| `ocean_climatology` | The mean and threshold grids of each baseline, one row per day of year (RFC-014) | `heatwave.climatology` | 5 | Proposed |
+| `ocean_climatology` | The mean and threshold grids of each baseline, one row per day of year (RFC-014), computed from the baseline years read once (D94; RFC-003 §4; O104) | `heatwave.climatology` | 5 | Proposed |
 | `ocean_detection_day` | The state and label grids of one detected day under one baseline (RFC-014) | `heatwave.detect` | the next day's detection | Proposed |
 | `ocean_event_status` | Verification history | jobs, operator | 5, 6 | Proposed |
 | `ocean_correction` | Corrections shown on a record | operator | 5, 6 | Proposed |
@@ -934,8 +951,8 @@ all optional in the schema and written as the recipe has them:
 Relations: `see_also` (the mock-up's `related`); a science article states
 `explains` to the place (the mock-up's `science`); assets state `dived_at` and
 missions `visited` (the mock-up's `dives` and `fleet`). A relation's `on` takes
-a full date, and the mock-up's dives carry a year (O100 asks only about mission
-and asset files). The Globe's fields are those of "The Globe's authored
+a full date, and the mock-up's dives carry a year (D91 is about mission
+and asset files only). The Globe's fields are those of "The Globe's authored
 fields".
 
 #### Organization
@@ -977,17 +994,18 @@ A species holds its own `facts` with their sources; the mock-up reads them
 from a place record by label. It states `lives_at` to a place. Its feature
 articles are derived from the article's `about`.
 
-**Dates.** No mission or asset file carries a date field, and no schema allows
-`date_start` or `date_end`. So both columns are null in every row, and a
-timeline lists no curated entry (§contracts/route-table, route 8). Nothing is
-derived from `years`, which holds forms such as `1872–1876`, `23 Jan 1960` and
-`from 1959`. The smallest rule, proposed: a day is written by hand as `on` of
-a `visited` or `dived_at` relation, where a source of the entry gives the day,
-and nothing is derived; the schemas and the import already read `on`, so no
-code changes. `date_start` and `date_end` stay empty until a query needs them.
-Whether days are written by hand or derived is the owner's (O100). `on` is not
-in the relation's key, so one asset that dived twice at one place cannot be two
-rows: open.
+**Dates.** Every mission and asset carries a start year and an end year, and
+the timeline shows them at year precision (D91). Proposed, until the schema has
+them: two fields, `start_year` and `end_year`, integers, each from a source of
+the entry. No file carries them and no schema allows them, so the columns
+`date_start` and `date_end` are null in every row and a timeline lists no
+curated entry (§contracts/route-table, route 8). `years` is free text, with
+forms such as `1872–1876`, `23 Jan 1960` and `from 1959`. Open: what an entry
+that is still running carries as its end year, and whether `years` stays beside
+the two fields (O106); and what a place's timeline lists from them, since they
+say when the mission or asset existed and not when it was at the place (O107).
+`on` of a relation takes a full date and is not in the relation's key, so one
+asset that dived twice at one place cannot be two rows: open.
 
 Proposed (RFC-004): each kind has one descriptor, a data file: its name,
 sub-kinds, schema, the facts its card shows, its tabs, which fields are
@@ -1078,7 +1096,7 @@ to 1,600 words of paragraphs.
 | Field | Type | What it holds |
 |---|---|---|
 | `id`, `title`, `question`, `dek` | string | `question` is the one question |
-| `collection` | `Cousteau`, `Living under the sea`, `The deep`, `Data stories` | |
+| `collection` | `Cousteau`, `Living under the sea`, `The deep`, `Data stories` | No story is filed under `Cousteau`: that material is told as feature articles (D90); whether the index keeps a Cousteau row is open (O105) |
 | `published` | date | |
 | `hero?` | `[path, alt, caption and credit, url?]` | The opening picture |
 | `evidence` | object, key to `[claim, what was observed, source]` | The source is a label in words that names one of `sources` |
@@ -1221,22 +1239,28 @@ the only one.
 
 Ground tiles and protected-area tiles are static files under a versioned
 path on the site's origin, with no route (§components/tile-set; ADR-010,
-which replaces the extension static route of BA-04 §14.3; D15). The daily
-map tiles are served by route 18 (D14), under an address that carries a
-revision, so a tile under one `rev` never changes (run, step 9). The
-globe picture of route 22 follows the same rule (Proposed).
+which replaces the extension static route of BA-04 §14.3; D15). A day's map is
+no texture tile set: it is a data file from a route, under an address that
+carries a revision (D95; §contracts/daily-map-files). The pilot's daily tiles,
+served by route 18, are to be replaced. The globe picture of route 22 follows
+the revision rule (Proposed; O108).
 
 ### daily-map-files
 
-RFC-011 owns the tiles' format and the rules for them; this is what was run
-(step 9).
+RFC-011 owns the format of a day's map and the rules for it. D95 replaces the
+picture tiles below with one data file per day: the tiles, their grids and the
+job `tiles.render` are what the pilot built (step 9) and are to be replaced,
+pending the proof of the day file. The proof added a command `day-file`, which
+records a run as `dayfile.write`, and a route `GET /day-files/{day}`; neither
+is part of this contract until the format is adopted. Its findings are
+`docs/wip/findings/day-file.md`. What was run by the pilot:
 
 | Part | As run |
 |---|---|
 | Scheme | Geographic `{z}/{x}/{y}`, `y` from the north, `x` from 180° W; levels 0 to 2 of 2, 8 and 32 tiles: 42 a day for one variable; `max_zoom` 2 |
 | Tile | 256 px palette PNG, index 0 transparent (land and missing), 254 steps of the ramp; each pixel takes the cell its centre falls in |
 | Colour ramp | Prototype 01's water temperature ramp, 0 to 30 °C, version `sst-1`; it clips at both ends |
-| Grids | `value.i16` and `err.i16`: little-endian int16 in hundredths, -32768 missing, rows from the south and columns east from 0°, 2,073,600 bytes each, **uncompressed**. RFC-011 §4 asks for compression in blocks before the whole record; no format is chosen |
+| Grids | `value.i16` and `err.i16`: little-endian int16 in hundredths, -32768 missing, rows from the south and columns east from 0°, 2,073,600 bytes each, **uncompressed**. The day file replaces these (D95) |
 | Layout | `$OCEAN_DATA_DIR/maps/sst/{day}/{rev}/` |
 | Revision | 16 hex digits of SHA-256 over the raw file's SHA-256, the variable, the palette and its range and stops, the tile size, `max_zoom`, the resampling, the grid format, the PNG compression level and the Pillow and zlib versions. A library upgrade renames every revision rendered after it |
 | Rendering | The command `tiles-render --day`, run by hand, which writes one `ocean_run` row under the job `tiles.render`. A revision already on disk is rendered again and compared, never overwritten. Older revisions stay, and no rule removes them |
@@ -1253,7 +1277,10 @@ The jobs are the platform's job definitions and write its run records (D54).
 **Until the platform's scheduled data jobs land, Bathys schedules nothing**:
 after an initial load the jobs are run by hand with the one-shot commands when
 needed (`oisst-fetch --date`, `tiles-render --day`, `dataset-show`,
-`curated-import`) (D80).
+`curated-import`) (D80). The same holds for the release: no timer or scheduler
+of Bathys's own is written, and the release does not wait for the platform's; a
+value reads `late` when a run is missed, which is accepted (D92). V1 loads the
+days from 2020 (D93) and reads the heatwave baseline years once (D94; RFC-014).
 
 What the platform is to provide (D77, its RFC-141 §7 phase 1a, issue 2836;
 not built at the pinned commit): a seam `Extension.data_jobs`; a `jobs`
@@ -1363,8 +1390,8 @@ of the owner's decisions; the others are not in that register.
 | Which of the two sea imagery sets ships, after a side-by-side comparison (D55) | O95 |
 | The operator key with no organization entry, `uaf`, and whether `cameron` is the person or his partnership. The two missions of the former key `intl` name no operator (D82) | O98 |
 | Whether OISST's terms are read again, and by whom, before any map is shown publicly. BA-03 §1.3 records them as read on 2026-12-23 and showable; the spike set `show` to `yes` on the development database on that record | O99 |
-| Whether days are added to mission and asset files by hand or derived (§contracts/curated-files) | O100 |
-| What is done about the audit findings in the web toolchain. The register names 7 (2 low, 3 moderate, 1 high, 1 critical; step 3); after the tools of D81 there are 10 (2 low, 4 moderate, 1 high, 3 critical), the three added in `vitest` and what it brings ([findings](../wip/findings/toolchain.md)). The fixes are new major versions, and the findings were not assessed one by one | O101 |
+| What an ongoing mission or asset carries as its end year, and whether `years` stays (D91; §contracts/curated-files) | O106 |
+| What a place's timeline lists from a mission's or asset's years, and how route 8 answers a year (D91) | O107 |
 | Which of the two ways adds an event's preview tags (§contracts/event-share-picture) | not listed |
 | The place schema split from the shared entry; a relation from a place to a region; `on` in a relation's key | not listed |
 | Route 5's `place_id` with several places: the code gives the first, the rule gives none | not listed |
@@ -1373,14 +1400,19 @@ of the owner's decisions; the others are not in that register.
 | When organizations, places, species, the glossary and the graphics records move to files | O102 |
 | `ocean_evidence` has no provider, so the join for credit is on `dataset_id` alone | not listed |
 | Two DOIs for OISST in one answer: the credit cites `10.7289/V5SQ8XB5`, `dataset_doi` and the file's own metadata give `10.25921/RE9P-PT57` | not listed |
-| The error estimate in the rows and in evidence `variables` (D36) | not listed |
-| The grids' compressed format, the removal of old revisions, and the colour ramp's clipping (RFC-011) | not listed |
+| The error estimate in the rows and in evidence `variables` (D36); the day's map file carries it for the cursor (D95) | not listed |
+| The removal of old revisions and the colour ramp's clipping (RFC-011) | not listed |
+| Whether D95 stands at 0.93 MB a day, the measured size, where a few hundred KB was put to the owner, or the file is split by variable | O111 |
+| How Pulse's globe picture is made when the job draws nothing (D95; §components/rendered-assets) | O108 |
+| What becomes of the baseline years' raw files against §constraints/raw-files-immutable, and what a threshold's evidence names (D94) | O104 |
+| Whether floats, sightings and record counts also start at 2020 (D93) | O109 |
+| What the range controls and their labels offer on a record from 2020 (D93) | O110 |
 | A read-only tile directory has not been shown (step 9) | not listed |
 | A platform change that lets an extension's routes pass the files guard, or the setting for good (§contracts/public-posture) | not listed |
 | The Python code has no type check; format and lint are in place (D88; RFC-016) | not listed |
 | The heatwave method's remaining numbers, its category scale and its region set (RFC-014) | not listed |
-| Whether heatwaves are detected across the whole record since 1982, or only from the first load on (RFC-014) | O97 |
-| How far back currents, chlorophyll and the other layers are loaded; D31's whole record since 1981 is the sea surface temperature record (RFC-014) | O96 |
+| For V2: whether heatwaves are detected back to 1982. V1 detects from 2020 (D93; RFC-014) | O97 |
+| For V2: how far back currents, chlorophyll and the other layers are loaded. V1 loads from 2020 (D93; RFC-014) | O96 |
 | A mission's places: relation `visited` (RFC-004) or a `places[]` field (findings on RFC-002 and RFC-017) | not listed |
 | Whether counts of Bathys's own runs and events need evidence (`events_open`, `changes[].count`) | not listed |
 | What the condition is for a source whose `show` is `conditional`; the served routes leave it out | not listed |
@@ -1551,7 +1583,7 @@ BA-04 §2.
 | Area | Choice | Status | Record |
 |---|---|---|---|
 | Globe and explorer engine | CesiumJS, no Cesium ion | Locked | ADR-001 |
-| Web framework | SvelteKit 2 with its static adapter, Svelte 5, TypeScript, Vite 5: the major versions of the sister project Orrery (run at SvelteKit 2.70, adapter 3.0, Svelte 5.63, Vite 5.4; `web/package.json`, which asks for Node 22.13 or later; CI runs Node 24) | Locked (framework); run | BA-04 §2.1; D23; RFC-017 steps 3 and 4 |
+| Web framework | SvelteKit 3.7 with its static adapter 4.0, Svelte 5.63, its Vite plugin 7.4, Vite 8.4, TypeScript 6.0: the stack of the sister project Orrery, no longer at its major versions (`web/package.json`, which asks for Node 22.17 or later of the 22 line, 24, or 26 and later; CI runs Node 24). The spike ran on SvelteKit 2.70 and Vite 5.4 | Locked (framework); in place | BA-04 §2.1; D23, D89; RFC-017 steps 3 and 4 |
 | Client state | Svelte runes; display modes as an attribute on the root element | Locked | BA-04 §2.4 |
 | Page rendering | Prerendered from authored files; panels call own-origin routes | Locked | ADR-013 |
 | Content source | Files in the web repository, reviewed by commit | Locked | ADR-004 |
@@ -1560,7 +1592,7 @@ BA-04 §2.
 | Platform pin | Commit `096aa54ef223` of the platform's `batch-4/public` branch, in `PLATFORM_REF` | Locked (branch); run | D72 |
 | Image library | Pillow, declared by the extension | In place | D78; RFC-017 step 9 |
 | Tiles | Static files on the site's origin behind a delivery network | Locked | ADR-010 |
-| Daily maps | Picture tiles rendered by the daily job and served by a route | Locked | D14 |
+| Daily maps | One data file per day, coloured in the browser; no picture tiles per day; format being proved | Locked (the direction) | D95 |
 | Protected areas | Static tiles; the shapes never reach the browser | Locked | D15 |
 | Scheduling | The platform's job definitions and run records, no Prefect; until its data jobs land, nothing is scheduled and jobs run by hand | Locked | ADR-014; D54, D77, D80 |
 | Raw data layout | Raw provider files, region aggregates in Postgres | Locked (raw, Postgres); Proposed (grids) | BA-04 §14.3 |
@@ -1570,8 +1602,8 @@ BA-04 §2.
 | Translation | The owner's translation service at build time, fourteen locales | Locked | ADR-012 |
 | Internationalisation library | Paraglide-js | Proposed | BA-04 §12.2 |
 | Lint and format, web app | ESLint `eslint` 10.17.0, `eslint-plugin-svelte` 3.24.1, `@eslint/js` 10.0.1, `typescript-eslint` 8.77.0, `eslint-config-prettier` 10.2.0, `globals` 17.15.1; `prettier` 3.10.3, `prettier-plugin-svelte` 3.5.2 | In place | D81; `web/package.json` |
-| Type check, web app | `svelte-check` 4.8.2, `@types/node` 24.19.5, `typescript` 5.7.2 | In place | D81; `web/package.json` |
-| Unit tests, web app | `vitest` 3.2.7 | In place | D81; `web/package.json` |
+| Type check, web app | `svelte-check` 4.8.2, `@types/node` 24.19.5, `typescript` 6.0.3 | In place | D81, D89; `web/package.json` |
+| Unit tests, web app | `vitest` 5.1.2; `npm audit` reported no findings after the upgrade (commit `cb2ba98`) | In place | D81, D89; `web/package.json` |
 | Schema check in the web build | Ajv (`ajv` 8.20.0) | In place | D81; `web/package.json` |
 | Browser tests and screenshots | `@playwright/test` 1.66.1 | In place | `package.json` |
 | Format and lint, Python | black (`>=26.5.1,<27`; 26.12.0 installed), isort (`>=8.0.1,<9`; 8.0.1), flake8 (`>=7.3.0,<8`; 7.5.0), on `ocean/` and `scripts/` | In place | D88; `ocean/requirements-lint.txt` |
@@ -1606,21 +1638,21 @@ used.
 
 | RFC | Title | Status | Closes into | Closing slice | Questions |
 |---|---|---|---|---|---|
-| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.7 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
-| RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.7 | ADR (pending) | Part 2, the data side | OQ-39 |
-| RFC-003 | Observation uncertainty: stored and shown | Draft v0.3 | ADR (pending) | Part 2, the data side | OQ-40 |
-| RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.8 | ADRs (pending) | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
+| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.8 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
+| RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.8 | ADR (pending) | Part 2, the data side | OQ-39 |
+| RFC-003 | Observation uncertainty: stored and shown | Draft v0.4 | ADR (pending) | Part 2, the data side | OQ-40 |
+| RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.9 | ADRs (pending) | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
 | RFC-006 | MCP: explain, not export (deferred) | Draft v0.2 | ADRs (pending) | After V1 | OQ-16, OQ-17 |
 | RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.9 | ADRs (pending) | Part 1, the static site | none |
 | RFC-008 | Guided tours and narration | Draft v0.5 | ADRs (pending) | After V1 | none |
 | RFC-009 | Usage analytics | Draft v0.5 | ADR (pending) | Part 1, the static site | none |
-| RFC-010 | Places of interest on the Globe | Draft v0.7 | ADRs (pending) | Part 3, the Globe | none |
-| RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.5 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
+| RFC-010 | Places of interest on the Globe | Draft v0.8 | ADRs (pending) | Part 3, the Globe | none |
+| RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.6 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
 | RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.7 | ADR (pending) | Part 1, the static site | none |
 | RFC-013 | Translation at build time | Draft v0.5 | ADR (pending) | After V1 | none |
-| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.6 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
-| RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.9 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
-| RFC-016 | Development and operations | Draft v0.8 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
+| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.7 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
+| RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.10 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
+| RFC-016 | Development and operations | Draft v0.9 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.8 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.5 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 
@@ -1677,6 +1709,11 @@ RFC row here.
 
 ## Changelog
 
+- v0.16 · 2026-12-25 · V1 is an MVP on data from 2020 and the long record is V2 (D93): ranges, `first_day` and routes
+  stated from 2020. A day's map is one data file coloured in the browser (D95): routes 18 to 20 and the daily tiles
+  marked to be replaced, pending the proof. Heatwave baseline years read once (D94, unconfirmed reading). Hand runs for
+  the release too (D92). Start and end years on missions and assets, fields proposed (D91, closes O100). No story is
+  filed under Cousteau (D90). The build tools' major versions (D89, closes O101). Open rows O104 to O111.
 - v0.15 · 2026-12-25 · Consolidation (D82 to D85, D88): the prototype route
   `/oisst/{day}`, removed in commit `52b7d36`, is taken out of §contracts; the
   job `tiles.render` is named; `curated-import` and `dataset-show` write no run

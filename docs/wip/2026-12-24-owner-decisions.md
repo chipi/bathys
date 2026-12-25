@@ -96,11 +96,13 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D86 | What may be deleted from the laptop to free disk? | The prototype's raw downloads (`prototypes/01-explorer/data/raw`, 65 GB) and the old page screenshots (`.build/mockup-shots`); the built tiles stay. Deleted 2026-12-25; Part 3 fetches the raw data again when it rebuilds tiles (owner, 2026-12-25) | The prototype's README; RFC-011 |
 | D87 | Is git history rewritten to remove the private names found in past commits? | No: "Leave the history". The names are removed from the current files; none was a credential (owner, 2026-12-25) | AGENTS.md, public-safe content |
 | D88 | How is the toolchain completed? | "Complete the toolchain. Look at player repo from closelistening as example": the Python code is formatted and linted with black, isort and flake8 at the player's ranges, as development tools of the extension; a secret scan runs in CI as the platform's does (owner, 2026-12-25) | RFC-016; TA §stack |
-| D89 | What is done about the audit findings in the web app's tools (O101)? | "Try the upgrade now, keep it only if all checks pass": the new major versions are tried on a branch; if a check fails for more than a small reason, today's versions stay and the findings are recorded as accepted (owner, 2026-12-25). Closes O101 when the trial reports | TA §stack; RFC-015 |
+| D89 | What is done about the audit findings in the web app's tools (O101)? | "Try the upgrade now, keep it only if all checks pass": the new major versions are tried on a branch; if a check fails for more than a small reason, today's versions stay and the findings are recorded as accepted (owner, 2026-12-25). Closes O101 when the trial reports. The trial passed (commit `cb2ba98`), so it departs from the versions of the sister project that D23 names as the model: the fixes for the findings are only in new major versions | TA §stack; RFC-015 |
 | D90 | How many stories does V1 need? | Twelve, and Cousteau's shelf becomes feature articles: six more stories from subjects that pass the gate, wherever they fall; Cousteau's material is told as feature articles in the Atlas (owner, 2026-12-25). Replaces the eighteen of D41 | PRD-003; UXS-006; the scope note |
 | D91 | Where do the dates on missions and assets come from (O100)? | "Years only, for every entry": each mission and asset carries a start year and an end year, and the timeline shows them at year precision (owner, 2026-12-25). Closes O100 | TA §contracts/curated-files; RFC-004 |
 | D92 | Does the release wait for the platform's scheduler, and what runs the daily jobs until it exists? | "For schedule we run it manually and no custom code": runs are made by hand with the one-shot commands, and no timer or scheduler of ours is written. The owner first chose a stopgap timer of ours for the release and corrected it the same day (owner, 2026-12-25). Confirms D80 | RFC-001; ADR-014 |
 | D93 | How much of the data record does V1 load? | V1 is an MVP: real data, but only the last few years, from 2020; the long record is V2. In the owner's words: "lets consider v1 as mvp", no need "to invest in entire dataset and waste 11hr, make it work with real data but over last few years" (owner, 2026-12-25). Replaces D31's whole record since 1981 for V1. How heatwaves are detected without the thirty baseline years is open (O103) | RFC-014; RFC-011; RFC-003; the scope note |
+| D94 | With data from 2020 only, are marine heatwaves in V1 (O103)? | "Lets keep heatwaves in, get what we need to get calculations done" (owner, 2026-12-25). Read by the coordinating session as: the thirty baseline years are fetched once and reduced to the thresholds the definition needs, and nothing else is kept of them; V1 stores and shows days from 2020 only (D93). The owner has not confirmed that reading in those words. Closes O103 | RFC-003; RFC-014; PRD-002 |
+| D95 | What is a day's map? | "One small data file per day, coloured in the browser": the job converts each day into one compact file of values, with no drawing and no tiles; the Globe colours it; the same file gives the value under the cursor. The owner, the same day: "I dont like this idea that we make picture tiles on daily level". Replaces D14 for data that may be passed on in raw form; D14 rested on a day being about 90 MB. The owner was told when asked that the pilot had measured "a few hundred KB" a day: that was the coordinating session's estimate, not a measurement, and it was wrong. The proof built the same day measured 0.93 MB a day for temperature, difference from normal, the error estimate and the mask together, against 4.7 MB a day for the tiles and their grids (owner, 2026-12-25; `docs/wip/findings/day-file.md`) | RFC-011; RFC-002; TA §contracts/route-table (routes 18 to 20); RFC-010 |
 
 ## Already said by the owner, found when the writers asked
 
@@ -120,23 +122,31 @@ same thing. Grouped by what they hold up; asked in this order.
 
 | # | Question | What waits on it |
 |---|---|---|
+| O108 | A day's map is data coloured in the browser and the job draws nothing (D95). How is Pulse's globe picture, which the plan had the daily job render (route 22), made? | RFC-011, TA §components/rendered-assets, UXS-005 |
+| O111 | D95 was put to the owner with a day at a few hundred KB; the proof measured 0.93 MB (median) for one file of temperature, difference from normal and error estimate (`docs/wip/findings/day-file.md`). Does it stand as it is, or is the file split by variable? | RFC-011 |
 
 ### Pulse and events
 
 | # | Question | What waits on it |
 |---|---|---|
+| O104 | The baseline years are read once and not kept (D94, the coordinating session's reading). Raw files are otherwise kept unchanged and derived data rebuilds from them: are these discarded, and what does a threshold's evidence name? | RFC-003, TA §constraints/raw-files-immutable |
+| O109 | V1 loads from 2020 (D93). Do records with their own dates, Argo floats, species sightings and record counts, also start at 2020? | RFC-014 |
+| O110 | What do the range controls offer and say on a record from 2020: Pulse's range pills (drawn "30 d, 1 y, 1981") and the Globe's "1 y, 10 y, All"? | UXS-005, UXS-004, IA |
 
 ### Stories
 
 | # | Question | What waits on it |
 |---|---|---|
 | O42 | Should a story look like a feature article? Decided for the first six of each (two forms, D39); the rest at the reassessment | UXS-006, UXS-001 |
+| O105 | Cousteau's material is told as feature articles (D90). Does the Stories index keep a Cousteau row that leads to them, or show three collections? | UXS-006, PRD-003 |
 
 ### Atlas and content
 
 | # | Question | What waits on it |
 |---|---|---|
 | O50 | Are a heatwave, a float and an institute places? Asked 2026-12-25; the owner set it aside, in his words: "Lets ignore heatwaves and floats for now". Not decided; the institute was not answered | RFC-004, PRD-004 |
+| O106 | Every mission and asset carries a start and an end year (D91). What does one that is still running carry as its end year, and does the free-text `years` stay beside the two? | TA §contracts/curated-files; RFC-004; the catalogue recipe |
+| O107 | What does a place's timeline list from those years? They say when the mission or asset existed, not when it was at the place; is it one line or two, and how does route 8 answer a year? | TA route 8; UXS-002 |
 
 ### Science, Lab and the shell
 
@@ -158,17 +168,16 @@ same thing. Grouped by what they hold up; asked in this order.
 | # | Question | What waits on it |
 |---|---|---|
 | O95 | The second sea imagery set: waits for the side-by-side comparison (D55) | RFC-011 |
-| O96 | How far back are surface currents and chlorophyll loaded? D31's "whole record since 1981" is read as the sea surface temperature record | RFC-014, RFC-011 |
+| O96 | For V2: how far back are surface currents and chlorophyll loaded? Answered for V1 by D93: from 2020 | RFC-014, RFC-011 |
 | O98 | One operator key, `uaf` (the University of Alaska Fairbanks), has no entry and only needs writing. And is `cameron` the person, or his partnership with National Geographic as written? The `intl` part is closed by D82 | RFC-004, the catalogue (The number O98 was used twice by mistake: D62 closes an earlier O98, on where living things are explained. This row is the question about operators.) |
-| O97 | Are past heatwaves detected across the whole record since 1982, or only from the launch on? | RFC-014, PRD-002 |
+| O97 | For V2: are past heatwaves detected back to 1982? Answered for V1 by D93 and D94 (read by the coordinating session): detected from 2020 | RFC-014, PRD-002 |
 | O99 | Are OISST's terms read again before any map is shown publicly, and by whom? BA-03 §1.3 records them as read on 2026-12-23 and showable; the spike set the dataset's `show` to `yes` on the development database on that record | TA routes 3, 18 to 20; the first public map |
-| O100 | Are days added to every mission and asset file by hand, or derived? No file has a date today, so a place's timeline shows no curated entry. Proposed: by hand, only where a source gives the day, and nothing derived | TA §contracts/curated-files; RFC-004 |
-| O101 | What is done about the audit's 7 findings in the web toolchain (2 low, 3 moderate, 1 high, 1 critical)? The fixes offered are SvelteKit 3 and Vite 8, new major versions; the findings were not assessed one by one (spike step 3) | TA §stack; RFC-016 After the toolchain's installs the count is 10 (3 critical); the three new ones come with the test runner. |
 | O102 | D84 moves the 43 entries now and the written pieces at the start of Part 1. When do the kinds with no file (organizations, places, species) and the glossary and graphics records move? Found by the consolidation: the plan after the pilot had "not set" for every kind, and D84 names only those two groups | TA §contracts/curated-files; the plan after the pilot; RFC-004 |
-| O103 | With data from 2020 only (D93), how are marine heatwaves detected? The standard definition needs thresholds from thirty years (1982 to 2011), which V1 no longer loads. The dataset's own daily difference from normal needs no old data; heatwave events do. Asked 2026-12-25; the owner asked first to be reminded what the daily maps are | RFC-003; PRD-002; RFC-014 |
 
 ## Changelog
 
+- 2026-12-25 · D89 to D95 written into the documents. Closed: O100 (D91), O101 (D89), O103 (D94). O96 and O97 answered
+  for V1 (D93). Opened: O104 to O111.
 - 2026-12-25 · Consolidation: O98 narrowed by D82; O102 added.
 - 2026-12-25 · D79 and D80: the share picture and preview tags are Bathys's own; nothing is scheduled until the platform's data jobs land. O99 to O101 opened by the spike.
 - 2026-12-25 · D65 and D66: the style and the kit of pictures for science articles.

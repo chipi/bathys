@@ -1,6 +1,6 @@
 # RFC-016 — Development and operations: layout, gates, local environment and the platform pin
 
-> **Status** · Draft v0.8  
+> **Status** · Draft v0.9  
 > **TA anchor** · TA §components/stack-folder · TA §components/ocean-extension · TA §components/web-app · TA §constraints/public-only · TA §constraints/one-way-dependency · TA §stack  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-004](RFC-004-content-model.md), [RFC-017](RFC-017-the-spike.md), RFC-015 (the web application), ADR-013, ADR-015, [path to build](../wip/2026-12-24-path-to-build.md) §7.2  
 > **Closes into** · ADR (pending)  
@@ -101,7 +101,9 @@ Not built:
 
 The scaffold is the spike's ([RFC-017](RFC-017-the-spike.md)): `web/` on
 the stack of the sister project Orrery, SvelteKit with its static adapter, and
-`ocean/`. Its code is kept and is the first commit of part 1 (D23). BA-04 §13.1
+`ocean/`. Its code is kept and is the first commit of part 1 (D23). The build
+tools have since moved to their current major versions, so `web/` no longer
+matches the sister project's versions (D89; TA §stack). BA-04 §13.1
 proposes a lock file and stack tests in `stack/`. The browser checks are
 there; a lock file is not.
 
@@ -114,7 +116,7 @@ this.
 | Target | Covers as built | Needs |
 |---|---|---|
 | `docs-check` | Markdown lint, `scripts/docs_check.sh`, the strict build | Python 3 and `markdownlint` |
-| `web-check` | Format check, lint, `svelte-check`, Vitest and the production build | Node 22.13 or later; no platform |
+| `web-check` | Format check, lint, `svelte-check`, Vitest and the production build | Node 22.17 or later of the 22 line, 24, or 26 and later (`web/package.json`); no platform |
 | `content-check` | `scripts/content_check.py` with the source check off: schemas, links by id, picture ids and `sample` marks | A Python with `jsonschema` |
 | `ocean-check` | `format-check`, `lint` and the extension's tests, the migration check among them, on a database made for the run (`test-db-up`, `test-db-down`) | `ocean/.venv` and a container engine |
 | `stack-test` | The built site, the server in the public posture and the web server of `stack/`, with three browser checks | `ocean/.venv`, a container engine and Playwright |
@@ -303,9 +305,8 @@ edge. Configuration of any real deployment lives outside this repository.
 5. Are stack tests run on every pull request or before a release only?
 6. At which path `datasets.json` is committed (§1;
    TA §contracts/dataset-snapshot).
-7. What is done about the audit findings in the web toolchain, whose fixes are
-   new major versions? O101 names 7; since the tools of D81 were installed there
-   are 10 (2 low, 4 moderate, 1 high, 3 critical) (open: O101)
+7. Closed by D89: the build tools moved to their current major versions, and
+   `npm audit` reported no findings (commit `cb2ba98`).
 
 ## Closing evidence
 
@@ -330,6 +331,7 @@ that need the platform are shown green on real code at part 2.
 
 ## Changelog
 
+- v0.9 · 2026-12-25 · The build tools at their current major versions and the Node versions they need (D89).
 - v0.8 · 2026-12-25 · Consolidation (D82 to D84, D88): six workflows, the content
   gate and the secret scan among them; Python format and lint, `ci-fast` and `ci`
   as built; Part 1 builds the story pages; the converter is retired for the 43

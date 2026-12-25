@@ -1,6 +1,6 @@
 # UXS-004 — Globe and explorer
 
-> **Status** · Draft v0.3 · 2026-12-25  
+> **Status** · Draft v0.4 · 2026-12-25  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/explore.html`, the globe parts of
 > `mockup.js`, `heroes.js`, `catalog.js`, `data/heroes-views.json`, `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/globe · IA §topbar-patterns/globe-chrome · IA §shell-regions · IA §url-structure ·
@@ -34,7 +34,8 @@ scrubber, the side buttons, a press on a point and the card's controls do is RFC
 
 Not drawn, so not specified: the data layers of V1, among them surface currents and chlorophyll (D30) and the
 heatwave layer against the reader's baseline, 1982-2011 unless the address says otherwise (D59); a state mark on the
-Globe's data (D35); what V1 shows below the surface; what "Show all" looks like once its layer is on; tracks and
+Globe's data (D35); the day's map coloured by the browser from one data file (D95), its legend and its loading
+state; what V1 shows below the surface; what "Show all" looks like once its layer is on; tracks and
 footprints beyond one dashed corridor; a two-dimensional fallback for a browser without three-dimensional graphics.
 
 After V1: the bulk layers of wrecks, reefs and vents and walk-around 3D models, with the tiers of RFC-010 (D29), and
@@ -87,7 +88,7 @@ Highlight colours, one per kind of wonder: wreck `#ffb86b`, reef `#8fd17a`, shar
 │ │ ┌card──┴───┐        \ ______ /                                 │
 │ │ │ picture  │         credit line                               │
 │ └─┴──────────┘                                                   │
-│ [▶  date · ─────────●  1981 … today          1 y  10 y  All]     │
+│ [▶  date · ─────────●  2020 … today          1 y  10 y  All]     │
 └──────────────────────────────────────────────────────────────────┘
 
 below 900px: one column, in this order
@@ -170,6 +171,8 @@ Static appearance per state. No timing and no transitions.
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · The scrubber starts in 2020 (D93); the day's map is coloured in the browser and not drawn here
+  (D95). "10 y" is as the mock-up draws it and is longer than the record (O110).
 - v0.3 · 2026-12-25 · Six side buttons and the source under each switch on a phone (D32); "Show all" only where the
   layer is live (D57); the card as a sheet on a phone; curated places only, with layers, models and the water column
   after V1 (D29, D30); the heatwave layer's baseline named as not drawn (D59); the colour rule reworded (D46). O23 to

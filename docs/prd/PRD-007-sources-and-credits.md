@@ -1,6 +1,6 @@
 # PRD-007 — Sources and credits
 
-> **Status** · Draft v0.3 · 2026-12-25  
+> **Status** · Draft v0.4 · 2026-12-25  
 > **Sources** · BA-02 §2, §9; BA-06; the mock-up (`web/mockup/sources.html`, `credits.html`, `colophon.html`,
 > `library.html`); the owner's decisions D9, D11, D12, D13, D16, D19, D42, D47 to D51; RFC-007; ADR-002, ADR-008  
 > **Audiences** · developer-data-user, student-researcher, curious-non-specialist, diver (PA §audiences)  
@@ -10,7 +10,7 @@
 > **Why this is a PRD** · A person who doubts, or wants to reuse, anything on Bathys finds out where it came
 > from, who to credit and where to go for the original.
 
-A teacher is putting a chart of the ocean's temperature since 1981 on a slide. She needs to say whose it is. On
+A teacher is putting a chart of the ocean's temperature since 2020 on a slide. She needs to say whose it is. On
 Sources and credits, under "Reuse a chart", she finds the chart, a citation that names the data behind it, the
 image to save and a credit line to put beneath it. Above, in a table, the same dataset stands with its provider,
 its licence, how often it changes, how fresh it is, and a link to the provider. She cites it and moves on. A
@@ -122,6 +122,7 @@ so.
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · The chart of the opening scene starts in 2020, as V1's record does (D93).
 - v0.3 · 2026-12-25 · The Library groups sources by kind and Credits lists pictures and datasets (D47); videos and
   no-derivative pictures shown (D48); one statement on generated drawings, no briefs (D49); no list of corrections
   (D42); search words never sent (D50); protected areas after their terms (D51).

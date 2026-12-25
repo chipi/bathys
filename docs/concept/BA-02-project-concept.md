@@ -2,7 +2,11 @@
 
 ## BA-02 · Project Concept
 
-> v0.9 · Draft · December 2026
+> v0.10 · Draft · December 2026
+> What changed in v0.10 (2026-12-25): data from 2020, a day's map as
+> one data file, twelve stories with Cousteau as feature articles
+> (D90, D93, D95). See the Changelog.
+>
 > What changed in v0.9 (2026-12-25): one reference repointed and who
 > makes an event's share picture. See the Changelog.
 >
@@ -104,7 +108,7 @@ a later answer is not yet drawn in it, which this document says.
 platform:
 
 - **Ocean change over time:** daily sea surface temperature and
-  anomalies since 1981, marine heatwaves, bleaching alerts, sea ice,
+  anomalies, from 2020 in V1 with the long record in V2 (D93), marine heatwaves, bleaching alerts, sea ice,
   sea level.
 - **Events detected from data:** marine heatwaves, bleaching alerts
   and storm tracks, each with its evidence.
@@ -135,7 +139,7 @@ the `ocean` extension's routes, on the site's own origin (owner,
 
 | Surface | Route | Core idea |
 |---------|-------|-----------|
-| **Globe** | `/globe` | Real bathymetry, layers fed by the platform, a time scrubber from 1981 to today. A press on a feature opens a small card that leads to the Atlas panel. |
+| **Globe** | `/globe` | Real bathymetry, layers fed by the platform, a time scrubber from 2020 to today (D93). A press on a feature opens a small card that leads to the Atlas panel. |
 | **Pulse** | `/pulse` | The ocean today and this year: anomalies, heatwaves, bleaching alerts, storms, each with its evidence, plus a "this month in the ocean" strip. |
 | **Stories** | `/stories` | Narratives built on data and curated content: expedition arcs, timelines, essays, data stories. |
 | **Atlas** | `/atlas/{kind}/{id}` | One address per object: places, species, research assets (ships, submersibles, robots, floats, habitats), missions (expeditions, cruises, programmes), organizations, people, events. A card and panel, and a feature article where there is a story to tell. |
@@ -197,18 +201,18 @@ explorer is part of V1 (owner, 2026-12-24, amending D2, which made it
 slice 2), built in its third part (D20). A depth scale and the
 relief exaggeration in use stay on screen (BA-04 §19A, BA-05 §5.3).
 
-**The time scrubber.** A scrubber along the bottom edge runs from 1981
-to today. Move it and every time-aware layer follows: the sea surface
+**The time scrubber.** A scrubber along the bottom edge runs from 2020
+to today (D93). Move it and every time-aware layer follows: the sea surface
 temperature wash, anomalies, heatwave and bleaching extents, sea ice,
-events. The whole record since 1981 is loaded before release, and a day
-is added each day (D31). Play it to watch a year pass in seconds. Stories use the same
+events. The days from 2020 are loaded before release, and a day
+is added each day; the long record is V2 (D93). Play it to watch a year pass in seconds. Stories use the same
 scrubber (section 5), so a story and the Globe always agree on what
 time it is. Layers without data for the chosen date say so instead of
 showing the nearest date.
 
 **Layer system** (compact floating panel, bottom-left). Every layer comes
-from a route of the `ocean` extension, the daily maps as picture tiles
-(D8, D14); protected-area outlines are drawn into tiles and their shapes
+from a route of the `ocean` extension, a day's map as one data file that
+the browser colours (D8, D95); protected-area outlines are drawn into tiles and their shapes
 never reach the browser (D15). A layer with no source, or with unread
 terms, is absent until it has one (D19). Each block of data shows whether
 it is current, late or unavailable (D35). Six buttons turn the planet, and
@@ -216,7 +220,7 @@ on a phone the source under each layer switch stays visible (D32).
 
 - **Ocean Currents** — surface currents, global and daily, once their terms are read (D30); particle trails driven by Copernicus Marine data (prototype 01: a CPU ring buffer; whether a GPU path is needed is open, BA-04 §3.3). Gulf Stream, Humboldt, Antarctic Circumpolar, Indonesian Throughflow all legible on hover.
 - **Sea Temperature** — sea surface temperature colour wash, from the platform's daily series.
-- **Temperature Anomaly** — the difference from a named climatology, daily since 1981. The layer always shows which climatology it uses.
+- **Temperature Anomaly** — the difference from a named climatology, daily from 2020 in V1. The layer always shows which climatology it uses.
 - **Marine Heatwaves** — regions in a marine heatwave, from the platform's OISST series, detected against 1982–2011 and against 1991–2020 (D37); which of the two the Globe layer draws is not decided.
 - **Bleaching Alerts** — NOAA Coral Reef Watch alert levels over reefs, with CRW's own baseline and wording. A separate layer from heatwaves because the two baselines differ.
 - **Chlorophyll** — NASA satellite phytoplankton density at the surface, global and daily, once its terms are read (D30). The North Atlantic spring bloom. The unexpectedly blue tropics. Chlorophyll at depth, from Copernicus Marine and labelled as a model (owner, 2026-12-23), is part of the water column and comes after V1.
@@ -330,9 +334,10 @@ reviewed by the owner (ADR-002), built on the platform's data and on
 curated content. Every story cites its evidence and works in the depth-gradient register of
 its subject.
 
-V1's goal is all eighteen stories. Six stories and six feature articles are
+V1 needs twelve stories, and Cousteau's material is told as feature articles
+in the Atlas (D90). Six stories and six feature articles are
 written first, in their two forms, and reviewed side by side before the
-other twelve (D38, D39). Whether the rest keep two forms is open (O42).
+other six stories (D38, D39). Whether the rest keep two forms is open (O42).
 
 ### How stories work
 
@@ -408,12 +413,16 @@ story labels which is which.
 
 ### Story collections
 
-The curated v0.2 content lives here as collections. V1's goal is eighteen
-stories (D38). Each collection is
+The curated v0.2 content lives here as collections. V1 needs twelve
+stories (D90). Each collection is
 a set of stories whose objects (research assets, places, people) are
 Atlas pages the stories link to.
 
 #### Collection: Cousteau
+
+In V1 this material is told as feature articles in the Atlas and holds no
+story (D90); whether the Stories index keeps a row that leads to them is open
+(O105). The six layers below describe the material.
 
 The emotional centre of Bathys. A dedicated memorial and illustrated
 celebration. Its own visual register (Register 5): warmer, with
@@ -1118,6 +1127,8 @@ assistants comes later and explains with citations (BA-04 section 16).
 
 ## Changelog
 
+- v0.10 · 2026-12-25 · Data from 2020 and the long record in V2 (D93); a day's map is one data file (D95); twelve
+  stories, Cousteau as feature articles (D90).
 - v0.9 · 2026-12-25 · The reference to the superseded ADR-003 now names ADR-013, and section 5 says who makes an
   event's share picture (D79).
 - v0.8 · 2026-12-25 · Science (section 7 and its row in section 2) is an encyclopedia of science sections and science

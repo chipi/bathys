@@ -1,6 +1,6 @@
 # RFC-014 — Sources: each dataset, what is fetched, how often, into which table
 
-> **Status** · Draft v0.6  
+> **Status** · Draft v0.7  
 > **TA anchor** · TA §components/ocean-extension · TA §components/raw-store · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/dataset-snapshot · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-011](RFC-011-tiles.md), [RFC-017](RFC-017-the-spike.md), [ADR-011](../adr/ADR-011-v1-scope.md)  
 > **Closes into** · ADR (pending)  
@@ -51,16 +51,21 @@ exist.
 - A dataset with no source, or with unread terms, is absent from V1 until its
   terms are read, is never shown with sample data, and stays in the plan
   (D19).
-- Every Globe data layer comes from a route (D8); daily maps are picture
-  tiles (D14); protected areas are tiles (D15).
+- Every Globe data layer comes from a route (D8); a day's map is one data file
+  per day, coloured in the browser (D95, replacing D14 for data that may be
+  passed on); protected areas are tiles (D15).
 - The anomaly maps and series keep the provider's 1971–2000 anomaly (owner,
   2026-12-23, BA-04 OQ-10; D37). Marine heatwaves are detected against
   1982–2011 and 1991–2020, and a reader switches between them (D37, which
   widens OQ-10's one baseline). Every figure names its own.
-- The whole sea surface temperature record since 1981 is loaded before release
-  (D31). How far back the other layers are loaded is not decided (open: O96),
-  nor whether heatwaves are detected across the whole record since 1982 (open:
-  O97).
+- V1 is an MVP on real data from 2020 only, and the long record is V2 (D93,
+  replacing D31 for V1). That answers, for V1, how far back the other layers
+  are loaded (O96) and from when heatwaves are detected (O97). Both stay open
+  for V2.
+- Marine heatwaves stay in V1 (D94). The coordinating session's reading, **not
+  confirmed by the owner**, is that the baseline years, 1982 to 2011 and 1991
+  to 2020, are fetched once and reduced to thresholds, and nothing else of them
+  is kept ([RFC-003](RFC-003-observation-uncertainty.md) §4).
 
 ## Proposed approach
 
@@ -73,8 +78,8 @@ prototype 02. "Table" names are those of TA §contracts/data-dictionary and
 
 | Dataset | Fetched from | How often | Job | Table (TA §contracts/data-dictionary) | Route (TA §contracts/route-table) | Rights as BA-03 records them | In V1 |
 |---|---|---|---|---|---|---|---|
-| Sea surface temperature, NOAA OISST v2.1 | NCEI daily NetCDF files | Daily; preliminary after about 2 days, final after about 2.5 weeks | `oisst.daily`, then `oisst.aggregate` | `ocean_observation`, `ocean_region_value`, `ocean_map_day` | 1, 2, 3, 7, 18 to 22 | Show: yes, with the NOAA CDR credit | Yes, the whole record since 1981 (D31) |
-| Marine heatwaves, derived from OISST | Nothing fetched | Daily | `heatwave.climatology` once, then `heatwave.detect` | `ocean_climatology`, `ocean_detection_day`, `ocean_event`, `ocean_event_day`, `ocean_event_status`, `ocean_region_value` | 1, 4, 5, 6, 7, 8 | "Follows the inputs: to verify" (§4.3); the one input is read and showable | Yes, under both baselines (D37), once the method's open numbers are settled |
+| Sea surface temperature, NOAA OISST v2.1 | NCEI daily NetCDF files | Daily; preliminary after about 2 days, final after about 2.5 weeks | `oisst.daily`, then `oisst.aggregate` | `ocean_observation`, `ocean_region_value`, `ocean_map_day` | 1, 2, 3, 7, 18 to 22 (18 to 20 to be replaced, D95) | Show: yes, with the NOAA CDR credit | Yes, from 2020 (D93); the baseline years read once (D94) |
+| Marine heatwaves, derived from OISST | Nothing fetched | Daily | `heatwave.climatology` once, then `heatwave.detect` | `ocean_climatology`, `ocean_detection_day`, `ocean_event`, `ocean_event_day`, `ocean_event_status`, `ocean_region_value` | 1, 4, 5, 6, 7, 8 | "Follows the inputs: to verify" (§4.3); the one input is read and showable | Yes, from 2020 (D93, D94), under both baselines (D37), once the method's open numbers are settled |
 | Bleaching heat stress, NOAA Coral Reef Watch 5 km v3.1 | NOAA STAR NetCDF files | Daily | `crw.daily` | `ocean_region_value`, `ocean_event` | 1, 4, 5, 6 | Show: yes, "NOAA Coral Reef Watch" | Yes, once reef regions are chosen |
 | Tropical cyclones, NOAA IBTrACS | NCEI files; access to verify | To verify; the mock-up says weekly | `ibtracs.update` | `ocean_event` | 4, 5 | To verify (terms unclear) | Absent until the terms are read (D19) |
 | Arctic sea ice extent, NSIDC Sea Ice Index | To verify | Daily | `seaice.daily` | `ocean_region_value` | 1 | To verify | Absent until the terms are read (D19) |
@@ -137,14 +142,14 @@ nothing from a dataset that is not allowed (RFC-002).
 
 ### The global series
 
-The home page draws the global anomaly since 1981 and Pulse the current
+The home page draws the global anomaly since 2020 (D93) and Pulse the current
 year. Both come from OISST, so no new source is needed: `oisst.aggregate`
 writes an area-weighted mean over 60°S to 60°N, the band the mock-up's
-method block names, under a region of its own. The whole record since 1981 is
-loaded before release (D31; [RFC-001](RFC-001-scheduled-jobs-and-run-record.md)
-§5), where BA-04 §14.3.1 had a first backfill of 365 days. It starts on 1
-September 1981
-([research note](../research/2026-12-25-heatwave-baselines.md) §4). A window as long as "Since 1981" is answered
+method block names, under a region of its own. The days from 2020 are loaded
+before release (D93; [RFC-001](RFC-001-scheduled-jobs-and-run-record.md) §5);
+the OISST record starts on 1 September 1981
+([research note](../research/2026-12-25-heatwave-baselines.md) §4), and the
+years before 2020 are V2. A window longer than 366 days is answered
 with stored monthly values (TA §contracts/route-table; RFC-002). The share of ocean area in heatwave
 is the detection job's figure, written to the same table (see the method
 below).
@@ -186,11 +191,12 @@ Pulse, an event's page and the Globe's heatwave layer open on 1982–2011. The
 reader's choice is carried in the address, and the Globe follows it (D59);
 routes 6, 7 and 8 name events of that baseline (RFC-002).
 
-Both climatologies are computed from the loaded record (D31). Whether past
-heatwaves are detected across the whole record since 1982, under both
-baselines, or only from the first load on, is not decided (open: O97). It
-decides what the backfill computes and what a "record since 1981" of the share
-of ocean could show. An event
+Both climatologies are computed from the baseline years, fetched once for this
+and not kept (D94, the coordinating session's reading, not confirmed by the
+owner; [RFC-003](RFC-003-observation-uncertainty.md) §4). Heatwaves are
+detected from 2020, under both baselines, and the share of ocean has a record
+from 2020. Detecting them back to 1982 is V2 (D93). An event running on the
+first day held has no true start in V1. An event
 record carries its method version and its baseline, so a later change of
 either is a new method version, not a silent rewrite.
 
@@ -322,14 +328,14 @@ are after V1 whatever is read (D29, D30).
 
 Surface currents and chlorophyll have a way to the page: they are global daily
 layers, each once its source's terms are read (D30), served as the daily maps
-are (D14; [RFC-011](RFC-011-tiles.md) §3), with `current` and `chl` as
-proposed values of route 3's `variable`. Currents come from the top level of
+are (D95; [RFC-011](RFC-011-tiles.md) §3), with `current` and `chl` as
+proposed values of route 3's `variable`; whether their grids fit a day file is
+not measured. Currents come from the top level of
 the Copernicus Marine physics product, whose terms are read (BA-03 §1.2); it
-is a model's analysis and is labelled as one, its tiles show speed and draw
-no moving particles, and how far back it reaches is to be checked in the
-data. Surface chlorophyll comes from NASA Ocean Colour (owner, 2026-12-23),
-whose terms could not be read. How far back either layer is loaded is not
-decided (open: O96).
+is a model's analysis and is labelled as one, and its map shows speed and draws
+no moving particles. Surface chlorophyll comes from NASA Ocean Colour (owner,
+2026-12-23), whose terms could not be read. Both are loaded from 2020 (D93);
+whether each provider's data reaches back that far is to be checked.
 
 **Bottom-water temperature** (a place's "Here today").
 
@@ -410,7 +416,8 @@ two agree.
   found (D19).
 - Detection per cell needs a threshold store and each day's grids, and its
   identity rules are Bathys's own, not the definition's.
-- A full backfill before release (D31) and before the first heatwave.
+- A load from 2020 before release (D93), and one fetch of the baseline years
+  before the first heatwave (D94), whose files are not kept.
 - Three baselines to explain, and two sets of climatologies, detections and
   events to compute, store and keep true.
 - A link to a heatwave names one baseline's reading of it.
@@ -430,10 +437,14 @@ two agree.
 6. The heatwave method's open numbers and choices: the smallest area that is
    an event, the lead-in's length, the smoothing width, how an area takes one
    category, the band of the share figure, and the region list.
-7. Are heatwaves detected across the whole record since 1982, under both
-   baselines, or only from the first load on? Open: O97.
-8. How far back are currents, chlorophyll and the other layers loaded? D31's
-   whole record is the sea surface temperature record. Open: O96.
+7. For V2: are heatwaves then detected back to 1982, under both baselines
+   (O97; V1 detects from 2020, D93)?
+8. For V2: how far back are currents, chlorophyll and the other layers loaded
+   (O96; V1 loads from 2020, D93)?
+9. Do records that carry their own dates, float positions, species sightings
+   and record counts, also start at 2020? Open: O109.
+10. What happens to the baseline's raw files, and what a threshold's evidence
+    names (open: O104).
 
 ## Closing evidence
 
@@ -443,8 +454,9 @@ storing a day with its evidence under a worker.
 From Part 2, the data side: a real period stored and served for every row
 marked "Yes"; a second run that changes nothing; the
 rights of every dataset recorded with what was read and when; the measured
-size of each source's storage (BA-04 §14.3.1, OQ-26); the whole record since
-1981 loaded (D31); the events of one year under both baselines, with their
+size of each source's storage (BA-04 §14.3.1, OQ-26); the days from 2020
+loaded (D93) and the baseline years read once, with the measured time and size
+(D94); the events of one year under both baselines, with their
 counts and how many have a counterpart (D37); and a heatwave
 detected over stored baseline years and compared, by eye and by dates,
 with a published account of the same event, with the measured number of
@@ -468,6 +480,9 @@ events a day at several minimum areas and the measured size of the grids.
 
 ## Changelog
 
+- v0.7 · 2026-12-25 · V1 loads from 2020 and the long record is V2 (D93, replacing D31 for V1); heatwaves stay, with
+  the baseline years read once for thresholds, the coordinating session's unconfirmed reading (D94); a day's map is a
+  data file (D95). O96 and O97 are answered for V1. Open: O104, O109.
 - v0.6 · 2026-12-25 · Consolidation: the rule for `ocean_dataset` and its `show`
   is cited from TA, not restated. No decision changes.
 - v0.5 · 2026-12-25 · References repointed: ADR-013 supersedes ADR-003 (D79).

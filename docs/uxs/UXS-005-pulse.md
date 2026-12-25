@@ -1,6 +1,6 @@
 # UXS-005 — Pulse and an event's page
 
-> **Status** · Draft v0.3 · 2026-12-25  
+> **Status** · Draft v0.4 · 2026-12-25  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/pulse.html`, `event.html`, `mockup.js`,
 > `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/pulse · IA §url-structure · IA §shell-regions · IA §state-persistence ·
@@ -37,8 +37,10 @@ Not drawn, so not specified: the layout with three figures (the mock-up draws fo
 one is not drawn either); what the range control shows for 30 days, a year and the whole record; an event page
 for a confirmed or a retracted event, or for a bleaching alert or a cyclone; a filled corrections box; a list of past
 or all events; an unavailable figure or strip card; a state mark on the anomaly globe's caption or on an event's
-page; a strip card for a source with nothing new this month. The range control reaches the whole record since 1981
-(D31). The provider's error estimate is in the evidence panel only (D36, UXS-003), so no figure here shows it.
+page; a strip card for a source with nothing new this month; an event that was already running when the days held
+begin. The range control reaches back to 2020, where V1's record starts (D93). The mock-up draws "since 1981" in the
+title line and "1981" on the last range pill; V1 says 2020 in the title line, and what the last pill reads, and whether
+"1 y" still differs enough from it, is open (O110). The provider's error estimate is in the evidence panel only (D36, UXS-003), so no figure here shows it.
 
 Science Lens · the head of the anomaly section, each of the four figures, the chart titles and the method block leave
 room for one annotation of the Lens beside their text. UXS-003 draws it.
@@ -75,8 +77,8 @@ families of IA §shared-tokens/type-tokens.
 Pulse, 900px and up (page up to 1240px)
 ┌────────────────────────────────────────────────────────────┐
 │ Pulse                                                      │
-│ The ocean now, set in its record since 1981.               │
-│ Sea surface anomaly              (Today 30 d 1 y 1981)     │
+│ The ocean now, set in its record since 2020.               │
+│ Sea surface anomaly              (Today 30 d 1 y All)      │
 │   figure 1        ______________         figure 3          │
 │                 /                \                         │
 │                |  anomaly globe   |                        │
@@ -109,7 +111,7 @@ An event, 960px and up
 |---|---|
 | Head | Title in the display family, `clamp(2.3rem, 5vw, 3.6rem)`; one line in `--muted` under it. |
 | Section head | Heading `clamp(1.35rem, 2.6vw, 1.9rem)` at the left; a control or a stamp at the right on the same baseline. |
-| Range control | Four pills, 36px high, 0.8rem, hairline border and `--muted` text. |
+| Range control | Four pills, 36px high, 0.8rem, hairline border and `--muted` text. The last reaches back to 2020 (D93); "All" in the sketch is a placeholder, not a decision (O110). |
 | Orbit | From 900px: three columns, the globe in the middle (320 to 420px), 32px apart, vertically centred. The left pair of figures is right-aligned. The upper figure of each side rises and the lower drops by 30% of its height, so the four sit around the disc. Below 900px: the globe first, then the four figures two to a row. |
 | A figure with no cleared source | It is absent: no greyed box, no dash, no empty place held for it (D19). |
 | Two figures | From 900px both stand in the left column, right-aligned, one raised and one dropped as before; the globe keeps the middle column and the right column is empty. Below 900px the globe comes first, then the two figures in one row. |
@@ -185,6 +187,8 @@ Static appearance per state. No timing and no transitions.
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · The title line and the range reach back to 2020, not 1981 (D93). Open: O110. An event already
+  running when the days held begin is not drawn (D94).
 - v0.3 · 2026-12-25 · The state mark on dated values (D35); the baseline switch on both pages, 1982–2011 by default
   (D37, D59); the strip in place of the month's chart (D34, D19); pale mint stays (D46). O25 and O30 to O34 are closed
   (D31, D33 to D37). The pages, scripts and stylesheets were read as code and not opened in a browser.

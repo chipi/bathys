@@ -1,6 +1,6 @@
 # RFC-001 — Scheduled jobs of the extension and their run record
 
-> **Status** · Draft v0.7  
+> **Status** · Draft v0.8  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/data-dictionary · TA §constraints/idempotent-jobs · TA §constraints/raw-files-immutable  
 > **Related** · [RFC-017](RFC-017-the-spike.md) (the spike), [RFC-002](RFC-002-pages-api-conventions.md) (the pages' API), RFC-014 (sources), ADR-014  
 > **Closes into** · ADR (pending)  
@@ -27,7 +27,7 @@ cited here). The platform is building its accepted design for data jobs on
 the branch Bathys is pinned to (D77), and until it lands Bathys schedules
 nothing (D80). The question left is what the extension keeps once the
 platform schedules and records its jobs, how a run is repeated safely, how
-the whole record is loaded before release (D31), and when a value on a page
+the days from 2020 are loaded before release (D93), and when a value on a page
 is current, late or unavailable (D35).
 
 ## What the platform does today
@@ -75,8 +75,8 @@ replaces the direct use of the second.
 
 ## Use cases
 
-- The whole record since 1981 is loaded before release, stops half way and
-  carries on.
+- The days from 2020, or the baseline years, are loading, stop half way and
+  carry on.
 - The daily temperature file is published late. The next run fetches it
   without anyone repairing anything.
 - NCEI replaces a preliminary file with the final one weeks later. A run
@@ -116,7 +116,10 @@ replaces the direct use of the second.
 
 **Until the platform's data jobs land, nothing is scheduled** (D80). After
 an initial load, the jobs are run by hand with the one-shot commands when
-needed (TA §contracts/scheduled-jobs).
+needed (TA §contracts/scheduled-jobs). The same holds for the release: no timer
+or scheduler of Bathys's own is written, the release does not wait for the
+platform's, and a block reads `late` when a run is missed, which is accepted
+(D92).
 
 **What the platform builds** (D77; platform issue 2836) is the first phase of
 its accepted design for data jobs, RFC-141 §7; TA §contracts/scheduled-jobs
@@ -131,9 +134,9 @@ scheduler in a process of Bathys's own, and `runs.py`, the wrapper that locks,
 retries and records. Both stay in the tree as step 7 ran them, take no further
 work and are deleted when the platform's worker exists.
 
-The daily temperature job also writes the day's map tiles and value grid to
-a directory that the public server reads ([RFC-011](RFC-011-tiles.md) §3;
-D14). As built, a command run by hand renders them and no job does.
+The daily temperature job also writes the day's map file to a directory that
+the public server reads ([RFC-011](RFC-011-tiles.md) §3; D95). As built, a
+command run by hand writes it and no job does.
 
 ### 2. One registry, and a job defined by the gap
 
@@ -201,16 +204,18 @@ is open (question 2).
 Step 7 ran the same day twice by the one-shot command and no cell, evidence or
 raw file count changed.
 
-### 5. Loading the whole record
+### 5. Loading the record
 
-Before release the record since 1981 is loaded once, and after it a day is
-added each day (D31). OISST starts on 1 September 1981
-([research note](../research/2026-12-25-heatwave-baselines.md) §4), so to
-25 December 2026 the span is 16,552 days; the load counts its own days from
-the start date to the newest day published.
+Before release the days from 2020 are loaded once, and after it a day is added
+each day (D93, which replaces D31's whole record since 1981 for V1; the long
+record is V2). From 1 January 2020 to 25 December 2026 is 2,551 days; the load
+counts its own days from the start date to the newest day published. Besides,
+the baseline years 1982 to 2020 are fetched once for the heatwave thresholds
+and not kept (D94, the coordinating session's reading, not confirmed by the
+owner; [RFC-003](RFC-003-observation-uncertainty.md) §4).
 
 The backfill is the job run over a range, by hand (D80), not a second program.
-It is not built: `oisst-fetch` and `tiles-render` take one day.
+It is not built: the one-shot commands take one day.
 
 - It asks which days are missing or not final and fills those, so a stopped
   load carries on where it was, and a second run changes nothing.
@@ -220,20 +225,19 @@ It is not built: `oisst-fetch` and `tiles-render` take one day.
   between batches, so a daily run is not shut out for the length of the
   load.
 - It runs in order of work: the raw files and daily values, then the region
-  series and the climatologies of both baselines (D37). Whether detection
-  is then run day by day across the whole record, or only from the launch
-  on, is the owner's (open: O97); if it is, it runs in date order under each
-  baseline, since an event's identity follows from the day before. The map
-  tiles and grids of a day need only that day.
+  series and the climatologies of both baselines (D37), then detection from
+  2020 (D93), in date order under each baseline, since an event's identity
+  follows from the day before. A day's map file needs only that day.
 
 Step 9 measured 30 days on a busy laptop, and
-[RFC-011](RFC-011-tiles.md) §4 multiplies them out to the whole record. To be
-measured on a batch before the load is started: time per day to fetch, store,
-aggregate, render and detect; the provider's rate limit, if it has one; rows
-and database size; and the render time of tiles and grids.
+[RFC-011](RFC-011-tiles.md) §4 multiplies them out to the days from 2020:
+about 1.7 hours to fetch and store. The baseline fetch is about 9.5 hours
+(RFC-003 §4). To be measured on a batch before the load is started: time per
+day to fetch, store, aggregate, write the map file and detect; the provider's
+rate limit, if it has one; and rows and database size.
 
-How far back the other sources are loaded is not decided; each starts where
-its provider's history does, which for currents and chlorophyll is unread.
+The other sources are loaded from 2020 too (D93); where a provider's history
+starts later, from there. Records that carry their own dates are open (O109).
 
 ### 6. When a value is current, late or unavailable
 
@@ -262,7 +266,7 @@ constants declared with the job:
 - While nothing is scheduled (D80), a daily value passes these thresholds
   within days of the last hand run, and reads `late`.
 - A block built from several sources takes the worst of their states.
-- A value asked for by its own past day (a map of 1998, the value under the
+- A value asked for by its own past day (a map of 2021, the value under the
   cursor on it) is `current` or `unavailable`, never `late`; lateness belongs
   to the newest value, which route 20 reports for the maps.
 - A dataset with no source or unread terms is absent, not `unavailable`
@@ -322,8 +326,8 @@ reaches readers; the alert is what keeps that.
 - Two run records for one attempt: the platform's and Bathys's detail.
 - Code that step 7 proved is deleted, with its lock, its retries and its
   stale marking.
-- The job also writes files the public server reads, the daily map tiles and
-  value grids (D14; TA §components/rendered-assets), so the two share a
+- The job also writes files the public server reads, the day's map files
+  (D95; TA §components/rendered-assets), so the two share a
   directory ([RFC-011](RFC-011-tiles.md) §3).
 
 ## Open questions
@@ -364,7 +368,7 @@ with the job declared in `data_jobs`:
 
 Produced by Part 2: the other jobs of [RFC-014](RFC-014-sources.md) run by the
 same worker, each leaving a run record and changing nothing on a second run
-for the same period; the whole record loaded, stopped once and resumed, with
+for the same period; the days from 2020 loaded, stopped once and resumed, with
 the measurements of section 5; and each state shown by a test that moves the
 clock and fails a run.
 
@@ -384,6 +388,9 @@ the same commit.
 
 ## Changelog
 
+- v0.8 · 2026-12-25 · The load is the days from 2020 (D93, replacing D31 for V1) and the baseline years once (D94,
+  unconfirmed reading); no timer of ours, for the release too (D92, confirming D80); the job writes a day's map file
+  (D95). Open: O109.
 - v0.7 · 2026-12-25 · Consolidation (D77, D80): the copies of the platform's job
   shape and of the `ocean_run` columns are replaced by citations of TA.
 - v0.6 · 2026-12-25 · References repointed: ADR-014 supersedes ADR-005 (D77, D80).

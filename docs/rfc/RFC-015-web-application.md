@@ -1,6 +1,6 @@
 # RFC-015 — The web application: prerendering, routing, the shell, the globe's loading
 
-> **Status** · Draft v0.9  
+> **Status** · Draft v0.10  
 > **TA anchor** · TA §components/web-app · TA §components/science-lens · TA §constraints/hermetic-build · TA §components/globe-engine · TA §components/search-index · TA §contracts/curated-files · TA §contracts/route-table · TA §constraints/no-browser-storage · TA §constraints/performance-gate · TA §stack  
 > **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [RFC-002](RFC-002-pages-api-conventions.md), RFC-004 (content model), [RFC-011](RFC-011-tiles.md), [RFC-012](RFC-012-search.md), [RFC-017](RFC-017-the-spike.md)  
 > **Closes into** · ADR (pending)  
@@ -11,7 +11,10 @@
 
 The stack is decided: SvelteKit with Svelte 5 and TypeScript, built by the
 static adapter, the stack of the sister project Orrery (D23; TA §stack). The
-spike's code is the start of the app (RFC-017). Pages are prerendered from
+build tools are at their current major versions, which are no longer the sister
+project's (D89); the framework's settings are in `web/vite.config.ts`, and the
+app's library is imported as `#lib`. The spike's code is the start of the app
+(RFC-017). Pages are prerendered from
 authored files and call own-origin routes for what changes (ADR-013). The
 addresses are
 decided: Home at `/`, the Globe at `/globe` (owner decision D2), every
@@ -374,8 +377,8 @@ position (no browser storage), and its 3D code.
 - The web server needs one rule of its own for events.
 - The share picture and its tags are code of Bathys's own to keep, and one of
   the two ways of adding the tags makes an event's page need the server.
-- The web toolchain carries 10 audit findings, all in tools of the build and the
-  tests (open question 11).
+- The framework's client asks the site for `_app/version.json` when a tab
+  regains focus, with no option to turn it off (D89).
 
 ## Open questions
 
@@ -394,10 +397,8 @@ position (no browser storage), and its 3D code.
 8. What is the address of the Atlas panel opened over the Globe (D17)?
 9. Which route gives each "See it now" figure of a science article (D63)?
 10. Do the addresses `/science/{section}/{article}` stand (the V1 scope note)?
-11. What is done about the audit findings in the web toolchain? O101 names 7;
-    since the tools of D81 were installed there are 10 (2 low, 4 moderate, 1
-    high, 3 critical). The fixes are new major versions, and the findings were
-    not assessed one by one (open: O101).
+11. Closed by D89: the build tools moved to their current major versions, and
+    `npm audit` reported no findings (commit `cb2ba98`).
 12. Which of the two ways adds an event's preview tags
     (TA §contracts/event-share-picture)?
 
@@ -435,6 +436,7 @@ not hold this RFC open.
 
 ## Changelog
 
+- v0.10 · 2026-12-25 · The build tools' major versions and what they change (D89, closes O101).
 - v0.9 · 2026-12-25 · Consolidation (D83, D84): the Science shapes are cited from
   TA, not RFC-004; written pieces move to files at the start of Part 1; the
   copies of what is built, of the Lens, of the address rules, of the data state

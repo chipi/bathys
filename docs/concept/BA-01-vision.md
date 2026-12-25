@@ -2,7 +2,10 @@
 
 ## BA-01 · Vision
 
-> v0.4 · Draft · December 2026
+> v0.5 · Draft · December 2026
+> What changed in v0.5 (2026-12-25): V1 holds data from 2020; the long
+> record is V2 (D93).
+>
 > Updated: scope narrowed to the ocean. No news, no incidents taken
 > from text, no text corpus; events come from measured data. MCP is
 > deferred to the end. Open-data audience reworded: Bathys is not an
@@ -36,6 +39,8 @@ Bathys is a learning laboratory for the ocean — a place where anyone, from a c
 Bathys is the orrery of the ocean, and it is an ocean data platform. Neither half is decoration for the other.
 
 It has two halves. Underneath is a platform that collects the ocean's measured record every day — temperature since 1981, floats, species sightings, protected areas, storm tracks, live expeditions, research vessel positions — and keeps every number tied to its source. On top is an interface that tells stories with that record: guided tours, timelines, essays, a globe you can scrub through forty years of ocean, a page for every place, species, vessel and person.
+
+The forty years are where Bathys is going. V1 is an MVP on real data from 2020 only, and the long record is V2 (D93 of the [owner's decisions](../wip/2026-12-24-owner-decisions.md)).
 
 It is built around nine ideas:
 

@@ -84,12 +84,13 @@ Negative:
 
 `ocean/` declares its tables through the platform's extension database seam.
 Work on scheduling is on hold (D72): the trigger (`worker.py`) and the wrapper's scheduling (`runs.py`) get no
-further work. The load of the record since 1981 (D31), run by hand, is not held and still needs what
+further work. The load of the days from 2020 (D93), run by hand, is not held and still needs what
 [RFC-001](../rfc/RFC-001-scheduled-jobs-and-run-record.md) §5 lists: a run over a range, in bounded batches, under
 the job's lock, which the wrapper takes. None of the range or the batches is built.
 
 ## Changelog
 
+- 2026-12-25 · Corrected before sign-off (D21): the hand-run load is the days from 2020 (D93); D92 confirms D80.
 - 2026-12-25 · Consolidation: tightened before sign-off (D21); no decision, consequence or alternative changes.
 - 2026-12-25 · Corrected the day it was written, after an independent read,
   before sign-off (D21): the title and the Decision no longer say that the

@@ -1,6 +1,6 @@
 # BA_PA — Product reference
 
-> **Status** · v0.5 · 2026-12-25  
+> **Status** · v0.6 · 2026-12-25  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-01 Vision, BA-02 Project Concept, the owner's decisions of 2026-12-23 to 2026-12-25, ADR-002,
 > the mock-up (`web/mockup/`)
@@ -97,7 +97,8 @@ reachable from the globe. (BA-01 "The globe is the entry point" and
 ### the-ocean-today
 
 **You can see what the ocean is doing now, against its record since
-1981, with the date on every number.** A single event is a moment in a
+2020, with the date on every number.** The longer record comes after V1
+(D93). A single event is a moment in a
 long story, not an isolated alarm, and each event says whether it is
 confirmed, detected or retracted. Each block of data also says whether it
 is current, late or unavailable (D35; the mock-up does not draw this), and
@@ -245,6 +246,7 @@ no source at all is absent (D19), and neither shows a stand-in. (BA-02 §11; BA-
 
 ## Changelog
 
+- v0.6 · 2026-12-25 · The record in V1 starts in 2020 (D93).
 - v0.5 · 2026-12-25 · The Lab after V1, its instruments in Science (D44); the state of each data block (D35) and the
   named baseline (D37); the checked date on an entry and no list of corrections (D42); search words never sent (D50);
   no language button, addresses by language, names and the unreviewed notice (D26, D52, D53); videos and no-derivative
