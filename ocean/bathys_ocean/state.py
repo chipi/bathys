@@ -1,0 +1,45 @@
+"""Whether a served value is current, late or unavailable (D35; RFC-001 §6).
+
+No served route reads this yet: ``events.py`` and ``timeline.py`` still answer ``current``. It is
+for routes 1, 2, 26 and 27, and replaces those two constants when their tests move to it.
+``areas.py`` serves monthly data, which this rule does not cover.
+"""
+
+from __future__ import annotations
+
+from datetime import date, timezone
+from typing import Literal
+
+from sqlalchemy import func, select
+from sqlalchemy.engine import Connection
+
+from .tables import ocean_run
+
+# RFC-001 §6, the daily sources. Both mean "longer than": a value or a run exactly this old is on
+# time. Weekly, monthly and irregular sources have other rules and no job here yet.
+VALUE_DAYS = 3
+RUN_DAYS = 2
+
+
+def state_for(
+    conn: Connection, job: str, newest: date | None, *, today: date
+) -> Literal["current", "late", "unavailable"]:
+    """The state of the newest value held of ``job``'s data.
+
+    ``newest`` is the day of that value, ``None`` when no value may be shown: ``unavailable``.
+    It is ``late`` when ``newest`` is more than 3 days before ``today``, or when no run of ``job``
+    has succeeded in the last 2 days; a run that stored nothing still counts as succeeded. Days
+    are UTC days. A value asked for by its own past day is never ``late``: do not ask here.
+    """
+    if newest is None:
+        return "unavailable"
+    if (today - newest).days > VALUE_DAYS:
+        return "late"
+    ran = conn.execute(
+        select(func.max(ocean_run.c.finished_at)).where(
+            ocean_run.c.job == job, ocean_run.c.status == "succeeded"
+        )
+    ).scalar_one()
+    if ran is None or (today - ran.astimezone(timezone.utc).date()).days > RUN_DAYS:
+        return "late"
+    return "current"

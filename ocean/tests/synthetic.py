@@ -1,15 +1,19 @@
 """TEST DATA, no part of the site: the synthetic event of step 6 and the invented area of step 11 of
-RFC-017, and what they stand on.
+RFC-017 with what they stand on, and made-up daily files and stacks on a tiny grid.
 
     python ocean/tests/synthetic.py insert|area|remove
 """
 
 from __future__ import annotations
 
+import hashlib
+import json
 import sys
 from datetime import date, datetime, timezone
-from typing import Any
+from pathlib import Path
+from typing import Any, Sequence
 
+import numpy as np
 from sqlalchemy import select
 from sqlalchemy.engine import Connection
 
@@ -37,6 +41,102 @@ AREA_RING = [
     [-130, -32],
     [-130, -40],
 ]
+
+
+# Rows from the south, columns east from 0 degrees, as in the source. False is land.
+TINY_MASK = np.array(
+    [
+        [True, True, True, True, True, True],
+        [True, False, False, True, True, True],
+        [True, False, False, True, True, True],
+        [True, True, True, True, True, False],
+    ]
+)
+FULL_GRID = (720, 1440)
+
+
+def on_full_grid(tiny: np.ndarray) -> np.ndarray:
+    """``tiny`` in the south-west corner of the source's grid, the rest land, for the readers that
+    refuse any other size."""
+    full = np.full(FULL_GRID, np.nan)
+    full[: tiny.shape[0], : tiny.shape[1]] = tiny
+    return full
+
+
+def ranked_stack(
+    days: int, mask: np.ndarray = TINY_MASK, *, seed: int = 0
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """``(stack, mean, p90)``: ``days`` values for each ocean cell, the hundredths from the cell's
+    own base upward in a shuffled order, so that both statistics are known without computing them
+    from the values. Land is NaN in all three."""
+    rng = np.random.default_rng(seed)
+    base = np.where(mask, 10 + np.arange(mask.size).reshape(mask.shape) / 100, np.nan)
+    ranks = np.stack([rng.permutation(days) for _ in range(mask.size)], axis=1)
+    stack = base + ranks.reshape(days, *mask.shape) / 100
+    return stack, base + (days - 1) / 200, base + 0.9 * (days - 1) / 100
+
+
+def source_name(day: date, state: str = "final") -> str:
+    suffix = "_preliminary" if state == "preliminary" else ""
+    return f"oisst-avhrr-v02r01.{day:%Y%m%d}{suffix}.nc"
+
+
+def source_file(
+    path: Path,
+    day: date,
+    sst: np.ndarray,
+    *,
+    anom: np.ndarray | None = None,
+    err: np.ndarray | None = None,
+    ice: np.ndarray | None = None,
+) -> Path:
+    """A daily file in the source's form on a grid of any size: int16 hundredths, fill -999,
+    ``(time, zlev, lat, lon)``, cell centres from 89.875 S and 0.125 E. NaN in ``sst`` is land.
+    Left out, ``anom`` is ``sst - 15``, ``err`` 0.25 on the sea and ``ice`` none."""
+    import xarray as xr
+
+    sea = np.isfinite(sst)
+    planes = {
+        "sst": sst,
+        "anom": sst - 15 if anom is None else anom,
+        "err": np.where(sea, 0.25, np.nan) if err is None else err,
+        "ice": np.full(sst.shape, np.nan) if ice is None else ice,
+    }
+    dims = ("time", "zlev", "lat", "lon")
+    data = xr.Dataset(
+        {name: (dims, plane[None, None]) for name, plane in planes.items()},
+        coords={
+            "time": [np.datetime64(f"{day.isoformat()}T12:00")],
+            "zlev": [0.0],
+            "lat": -89.875 + 0.25 * np.arange(sst.shape[0]),
+            "lon": 0.125 + 0.25 * np.arange(sst.shape[1]),
+        },
+    )
+    packed = {"dtype": "int16", "scale_factor": 0.01, "_FillValue": -999}
+    data.to_netcdf(path, encoding={name: packed for name in planes})
+    return path
+
+
+def raw_days(root: Path, days: Sequence[date], stack: np.ndarray, state: str = "final") -> Path:
+    """One ``source_file`` for each day of ``stack`` under ``root/raw/oisst/YYYYMM/``, and a
+    manifest line for each in the form the baseline's fetch writes; returns the manifest."""
+    manifest = root / "raw" / "oisst" / "baseline-manifest.jsonl"
+    for day, sst in zip(days, stack, strict=True):
+        folder = root / "raw" / "oisst" / f"{day:%Y%m}"
+        folder.mkdir(parents=True, exist_ok=True)
+        path = source_file(folder / source_name(day, state), day, sst)
+        line = {
+            "day": day.isoformat(),
+            "file": path.name,
+            "url": f"https://example.org/test-data/{path.name}",
+            "state": state,
+            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "bytes": path.stat().st_size,
+            "retrieved_at": "2000-01-01T00:00:00+00:00",
+        }
+        with manifest.open("a", encoding="utf-8") as out:
+            out.write(json.dumps(line) + "\n")
+    return manifest
 
 
 def _record_evidence(conn: Connection, name: str, show: str) -> int:

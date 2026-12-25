@@ -57,8 +57,25 @@ ocean_observation = Table(
     Column("lon0", SmallInteger, nullable=False),
     Column("sst_mean", Float, nullable=False),
     Column("anom_mean", Float),
+    Column("err_mean", Float),
     Column("n_valid", Integer, nullable=False),
     Column("coverage", Float, nullable=False),
+    Column("evidence_id", Integer, ForeignKey("ocean_evidence.id"), nullable=False),
+)
+
+ocean_climatology = Table(
+    "ocean_climatology",
+    metadata,
+    Column("method_version", Text, primary_key=True),
+    Column("baseline", Text, primary_key=True),
+    Column("doy", SmallInteger, primary_key=True, autoincrement=False),
+    Column("percentile", SmallInteger, nullable=False),
+    Column("file_name", Text, nullable=False),
+    Column("sha256", Text, nullable=False),
+    # Null for 29 February, which is filled from its neighbours and has no file of its own.
+    Column("unsmoothed_file_name", Text),
+    Column("unsmoothed_sha256", Text),
+    Column("built_at", DateTime(timezone=True), nullable=False),
     Column("evidence_id", Integer, ForeignKey("ocean_evidence.id"), nullable=False),
 )
 

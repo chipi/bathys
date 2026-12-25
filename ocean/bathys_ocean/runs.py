@@ -18,6 +18,8 @@ from sqlalchemy import func, select
 logger = logging.getLogger(__name__)
 
 FAIL_FIRST_ENV = "OCEAN_TEST_FAIL_FIRST_ATTEMPT"
+#: Periods of a hand run over a range that share one hold of the job's lock (RFC-001 §5).
+BATCH = 30
 
 
 @dataclass(frozen=True)
@@ -89,6 +91,50 @@ def close_stale(job: str) -> int:
     return len(found)
 
 
+@dataclass(frozen=True)
+class RangeRun:
+    """What ``run_range`` did. Every period it was given is in ``done`` or ``left``."""
+
+    #: The periods that succeeded, each with its records written, 0 for one with nothing to do.
+    done: dict[date, int]
+    #: The periods not stored: the failed one first, when there is one.
+    left: tuple[date, ...] = ()
+    failed: Optional[date] = None
+    #: The failed period's error, shortened as in ``ocean_run``.
+    error: Optional[str] = None
+    #: Another process held the job's lock when a batch was to start.
+    held: bool = False
+
+
+def run_range(job: Job, periods: Sequence[date], batch: int = BATCH) -> RangeRun:
+    """A hand run over many periods, in the order given, each period once.
+
+    The job's lock is taken once for each ``batch`` of periods and given up between batches, so
+    another run of the job can get in. Each period writes its own run rows, with the retries of
+    ``run``. A period for which ``work`` returns 0 does not end the run. The first period whose
+    last attempt raises ends it: the error is returned, not raised, and nothing after it is tried.
+
+    Resuming is calling it again. It keeps no state of its own and reads no run row to skip a
+    period, so ``work`` must return 0 for a period already stored, or the caller must leave such
+    periods out. A run killed part way leaves one ``running`` row, closed as ``stale`` by the next.
+    """
+    todo = tuple(dict.fromkeys(periods))
+    done: dict[date, int] = {}
+    fire = current_fire.get() or Fire("direct", datetime.now(timezone.utc))
+    for start in range(0, len(todo), batch):
+        with job_lock(job.name) as got:
+            if not got:
+                logger.info("job %s: another process is running it", job.name)
+                return RangeRun(done, left=todo[start:], held=True)
+            close_stale(job.name)
+            for at, period in enumerate(todo[start : start + batch], start):
+                try:
+                    done[period] = _attempts(job, fire, period)
+                except Exception as exc:
+                    return RangeRun(done, left=todo[at:], failed=period, error=_short(exc))
+    return RangeRun(done)
+
+
 def run(job: Job, periods: Sequence[date]) -> Optional[tuple[date, int]]:
     """Work through ``periods`` in order until one writes records. Returns that period and its
     count, the last period and 0 when none did, or ``None`` when another process holds the job."""
@@ -116,7 +162,7 @@ def _attempts(job: Job, fire: Fire, period: date) -> int:
                 raise RuntimeError(f"failure forced by {FAIL_FIRST_ENV}")
             count = job.work(period)
         except Exception as exc:
-            _close(row_id, record, "failed", 0, _short(exc))
+            _close(job.name, row_id, record, "failed", 0, _short(exc))
             logger.warning(
                 "job %s: period %s attempt %d failed: %s", job.name, period, attempt, _short(exc)
             )
@@ -125,7 +171,7 @@ def _attempts(job: Job, fire: Fire, period: date) -> int:
             attempt += 1
             time.sleep(job.retry_pause_s)
             continue
-        _close(row_id, record, "succeeded", count, None)
+        _close(job.name, row_id, record, "succeeded", count, None)
         logger.info(
             "job %s: period %s attempt %d succeeded, %d record(s)", job.name, period, attempt, count
         )
@@ -183,13 +229,38 @@ def _open(job: Job, fire: Fire, period: date, attempt: int) -> tuple[int, Option
     return row_id, None
 
 
+def _newest_observation() -> Optional[date]:
+    from podcast_scraper.db.engines import rw_engine
+
+    from .tables import ocean_observation
+
+    with rw_engine().connect() as conn:
+        return conn.execute(select(func.max(ocean_observation.c.obs_date))).scalar_one()
+
+
+def _newest_day_file() -> Optional[date]:
+    from . import dayfile
+
+    held = (dayfile.maps_dir() / "day").glob("*/current.json")
+    return max((date.fromisoformat(path.parent.name) for path in held), default=None)
+
+
+#: The newest day of value each job holds. A job not listed here has none, and its run rows say so.
+NEWEST_DAY: dict[str, Callable[[], Optional[date]]] = {
+    "oisst.daily": _newest_observation,
+    "dayfile.write": _newest_day_file,
+}
+
+
 def _close(
-    row_id: int, record: Optional[str], status: str, count: int, error: Optional[str]
+    job: str, row_id: int, record: Optional[str], status: str, count: int, error: Optional[str]
 ) -> None:
     from podcast_scraper.db.engines import rw_engine
 
-    from .tables import ocean_observation, ocean_run
+    from .tables import ocean_run
 
+    newest = NEWEST_DAY.get(job)
+    day = newest() if newest else None
     with rw_engine().begin() as conn:
         conn.execute(
             ocean_run.update()
@@ -199,7 +270,7 @@ def _close(
                 finished_at=func.clock_timestamp(),
                 records_written=count,
                 error=error,
-                newest_value_day=select(func.max(ocean_observation.c.obs_date)).scalar_subquery(),
+                newest_value_day=day,
             )
         )
     if record:

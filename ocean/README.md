@@ -81,6 +81,20 @@ export PODCAST_DATABASE_PIPELINE_RW_URL=$PODCAST_DATABASE_URL    # the platform'
 `oisst-fetch` and `day-file` write a row of `ocean_run` for each attempt and, with the pipeline URL set,
 one of the platform's `ingestion_runs`.
 
+A hand run is a command that a person starts: it goes through `runs.py`, so it takes the job's lock and
+leaves its run rows. A run of one period (`runs.run`) stops at the first period that writes. A run over a
+range (`runs.run_range`) takes every period, holds the lock for 30 at a time and stops at the first that
+fails; calling it again finishes the rest, if the job stores nothing for a period it already holds. No
+command calls it yet.
+
+These commands are registered and not built yet. Each says so and exits 1:
+
+| Command | Will do |
+|---|---|
+| `days-load [--from DAY] [--to DAY]` | Load a range of days: rows, evidence and day files |
+| `heatwave-climatology [--baseline B] [--check]` | Build the heatwave thresholds of the baselines |
+| `datasets-export --out FILE` | Write the datasets and their rights as `datasets.json` |
+
 ## Day files
 
 A day's map is one file of values, coloured in the browser; no pictures are drawn. `day-file` writes one stored

@@ -32,7 +32,7 @@ def _job_kinds() -> dict:
 
 
 def _cli() -> dict:
-    from . import curated, datasets, dayfile, jobs, worker
+    from . import climatology, curated, datasets, dayfile, jobs, load, worker
 
     return {
         "day-file": CliCommand(parse=dayfile.parse, run=dayfile.run_cli),
@@ -40,6 +40,9 @@ def _cli() -> dict:
         "oisst-fetch": CliCommand(parse=jobs.parse, run=jobs.run_cli),
         "jobs-run": CliCommand(parse=worker.parse, run=worker.run_cli),
         "curated-import": CliCommand(parse=curated.parse, run=curated.run_cli),
+        "days-load": CliCommand(parse=load.parse, run=load.run_cli),
+        "heatwave-climatology": CliCommand(parse=climatology.parse, run=climatology.run_cli),
+        "datasets-export": CliCommand(parse=datasets.parse_export, run=datasets.run_export_cli),
     }
 
 

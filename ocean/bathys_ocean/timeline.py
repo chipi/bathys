@@ -2,16 +2,23 @@
 
 from __future__ import annotations
 
-import hashlib
 from datetime import date, datetime
-from typing import Any, Callable, Literal, TypeVar
+from typing import Any, Literal
 
 from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, model_serializer
 from sqlalchemy import and_, select
-from sqlalchemy.engine import Connection, RowMapping
-from sqlalchemy.exc import InterfaceError, OperationalError
+from sqlalchemy.engine import Connection
 
+# Other modules and tests import these from here.
+from .common import (  # noqa: F401
+    answer,
+    as_evidence,
+    DAILY,
+    Evidence,
+    NO_STORE,
+    read,
+)
 from .tables import (
     ocean_curated_record as record,
     ocean_curated_relation as relation,
@@ -23,32 +30,8 @@ from .tables import (
 
 # No route returns everything (D13): the newest entries are kept.
 MAX_ENTRIES = 200
-DAILY = "public, max-age=300, s-maxage=900"
-NO_STORE = {"Cache-Control": "no-store"}
 
 router = APIRouter()
-T = TypeVar("T")
-
-
-class Evidence(BaseModel):
-    id: int
-    kind: Literal["observation", "record"]
-    dataset_id: str
-    dataset_version: str
-    dataset_doi: str | None
-    credit_text: str
-    licence: str
-    variables: list[str]
-    period_start: date | None
-    period_end: date | None
-    bbox: str | None
-    provider_record_id: str | None
-    file_name: str
-    source_url: str
-    product_state: str | None
-    retrieved_at: datetime
-    size_bytes: int
-    sha256: str
 
 
 class Entry(BaseModel):
@@ -85,26 +68,6 @@ class Release(BaseModel):
     commit: str | None
     imported_at: datetime
     counts: list[KindCount]
-
-
-def read(query: Callable[[Connection], T]) -> T:
-    from podcast_scraper.db.engines import read_connection, read_with_retry
-
-    def run(engine):  # type: ignore[no-untyped-def]
-        with read_connection(engine) as conn:
-            return query(conn)
-
-    try:
-        return read_with_retry(run)
-    except (OperationalError, InterfaceError) as exc:
-        raise HTTPException(503, "the database is not reachable", NO_STORE) from exc
-
-
-def as_evidence(row: RowMapping) -> Evidence:
-    """A row of ``ocean_evidence`` joined to its dataset's credit and licence."""
-    values = {name: row[name] for name in Evidence.model_fields}
-    values["variables"] = row["variables"].split(",") if row["variables"] else []
-    return Evidence(**values)
 
 
 def _curated_entries(conn: Connection, place_id: str) -> list[Entry]:
@@ -166,15 +129,6 @@ def _events(conn: Connection, place_id: str, baseline: str) -> tuple[list[Entry]
         )
         records[row["id"]] = as_evidence(row)
     return entries, list(records.values())
-
-
-def answer(request: Request, body: BaseModel, cache: str = DAILY) -> Response:
-    content = body.model_dump_json()
-    etag = f'"{hashlib.sha256(content.encode("utf-8")).hexdigest()[:32]}"'
-    headers = {"Cache-Control": cache, "ETag": etag}
-    if etag in request.headers.get("if-none-match", ""):
-        return Response(status_code=304, headers=headers)
-    return Response(content, media_type="application/json", headers=headers)
 
 
 @router.get("/places/{place_id}/timeline", response_model=Timeline)
