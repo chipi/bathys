@@ -136,7 +136,7 @@ window.SCIENCE_FULL = {
    {
     "h": "What they do",
     "ps": [
-     "Corals under heat stress push out the algae that live in their tissue and feed them, and turn white. A bleached coral is not dead, but it is starving, and if the heat lasts it may die. On the Great Barrier Reef in 2016 the mix of corals changed on 29 percent of the reefs. From 2023 to 2025 heat enough to bleach reached about 84 percent of the world's reef area.",
+     "Corals under heat stress push out the algae that live in their tissue and feed them, and turn white. A bleached coral is not dead, but it is starving, and if the heat lasts it may die. On the Great Barrier Reef in 2016 the mix of corals changed where the heat passed a threshold. Satellites put about 29 percent of its reefs above it, an estimate drawn from 63 reefs that were surveyed. From 2023 to 2025 heat enough to bleach reached about 84 percent of the world's reef area.",
      "Off Western Australia, kelp forests died back along 100 kilometres of coast. In Alaska about four million common murres, half of them, died after the long heatwave of 2014 to 2016; the evidence points to hunger, not heat.",
      "Harm to fish is not always seen. Across 248 heatwaves at the seabed on the shelves of North America and Europe, the weight of bottom-living fish in survey catches often changed no more than it normally does."
     ],
