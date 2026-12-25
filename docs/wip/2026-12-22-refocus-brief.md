@@ -54,8 +54,8 @@ Never write the name into a schema, route or identifier.
 | Ocean ingestion | `oceancanvas/main/pipeline` (Python, Prefect) | Working daily fetch and processing of NOAA OISST (daily since 1981, 0.25°), Argo floats and OBIS occurrences; GEBCO bathymetry is read from a hand-placed subset file (`data/gebco/gebco_subset.nc`), not fetched; 15 more sources specced in its OC-03 and `docs/data-sources.md` |
 | Map and time UI | `oceancanvas/main/gallery` | React, deck.gl and MapLibre gallery with a timeline scrubber |
 | Narrative UI | `chipi/orrery`, 3,876 commits, v0.9.14 | SvelteKit 2 + Svelte 5 + TypeScript, static prerender; Three.js scenes; Paraglide i18n in 14 locales with RTL; audio curator tour; mission arc timeline with narrated phases (events keyed by id, ADR-107); essays and site stories; Science Lens; entity list/card/hero pattern; credits, library and provenance pipeline with a licence allowlist; Capacitor native builds; Umami and GlitchTip |
-| Release and ops | the private integration repo, the private infrastructure repository | Lock file of repo commits, release manifests of image digests, compose stack on a VPS, VictoriaMetrics/Logs/Traces, Langfuse, GlitchTip, a GPU host for local models |
-| Dive physics | Abyss, the operator's private dive app (Swift, iOS) | Decompression, gas and exposure logic and encyclopedia content; engine flagged unvalidated. Ideas and content transfer, code does not. |
+| Release and ops | private release and infrastructure repositories | A lock file of repo commits and release manifests; the deployment is outside this repository |
+| Dive physics | The operator's private dive app (Swift, iOS) | Decompression, gas and exposure logic and encyclopedia content; engine flagged unvalidated. Ideas and content transfer, code does not. |
 
 ## 5. Architecture decisions for BA-04 (v0.3)
 
@@ -89,16 +89,15 @@ These replace the v0.2 "no backend" decisions. Mark each **✅ LOCKED** or **�
    summaries) runs on the platform's providers, local vLLM first. No LLM output is shown without its
    evidence and a label that it is machine-generated. LLM self-reported confidence is never shown as
    a probability.
-9. **Deployment** 🔶 PROPOSED: one compose stack (platform + extension + web) pinned by
-   `bathys-integration`, on a VPS like Close Listening; the static web build may additionally ship to
-   a CDN. Observability on the existing stack (VictoriaMetrics/Logs/Traces, GlitchTip, Langfuse,
-   Umami).
+9. **Deployment** 🔶 PROPOSED: one compose stack (platform + extension + web) with pinned versions;
+   the static web build may additionally ship to a CDN. The deployment itself is outside this
+   repository.
 10. **i18n** ✅ LOCKED (Paraglide-js, RTL from day one; language set: English only until stable, then
     the orrery's 14 locales, operator 2026-12-22, §15, BA-04 OQ-25 closed). The
     Svelte adapter replaces the React one. Corpus content keeps its original language; translation
     uses the platform's translation path.
 11. **Decompression engine** ✅ LOCKED (carried): client-side TypeScript, validated against published
-    profiles. Abyss is a reference for analysis and test vectors, not a code source.
+    profiles. The private dive app is a reference for analysis and test vectors, not a code source.
 
 ## 6. Information architecture for BA-02 (v0.3)
 
@@ -162,7 +161,7 @@ do not apply to Bathys.
 4. ~~Which named climatology for anomalies~~ Closed for slice 1 (2026-12-22): OISST `anom`, 1971–2000 (§15). Open for later sources.
 5. One globe engine or two (Three.js and MapLibre/deck.gl). Closed 2026-12-23: CesiumJS (ADR-001); 2D maps are BA-04 OQ-34.
 6. Which ocean podcasts and news sources enter the corpus, and their rights.
-7. Whether the Lab's decompression work waits for Abyss's engine validation.
+7. Whether the Lab's decompression work waits for the private dive app's engine validation.
 8. ~~Private intelligence layer vs public Bathys repos~~ Resolved 2026-12-22: the Bathys repos are
    private, so `bathys-ocean` may depend on the private intelligence package (MCP server, enrichers) the way
    the private player app does.

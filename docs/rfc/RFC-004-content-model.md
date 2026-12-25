@@ -1,8 +1,8 @@
 # RFC-004 — The content model: kinds, relations, file schemas, the import, and how a kind is added
 
-> **Status** · Draft v0.6  
+> **Status** · Draft v0.7  
 > **TA anchor** · TA §components/ocean-extension · TA §components/web-app · TA §contracts/curated-files · TA §contracts/curated-import · TA §contracts/data-dictionary · TA §contracts/atlas-id · TA §constraints/every-fact-has-a-source  
-> **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-004](../adr/ADR-004-curated-content-as-files.md), [ADR-014](../adr/ADR-014-extension-owned-tables-and-platform-run-jobs.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-011](../adr/ADR-011-v1-scope.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-010](RFC-010-map-places-of-interest.md), RFC-014 (sources), RFC-017 (the spike), [the catalogue runbook](../recipes/catalogue-entry.md)  
+> **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-004](../adr/ADR-004-curated-content-as-files.md), [ADR-014](../adr/ADR-014-extension-owned-tables-nothing-scheduled.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-011](../adr/ADR-011-v1-scope.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-010](RFC-010-map-places-of-interest.md), RFC-014 (sources), RFC-017 (the spike), [the catalogue runbook](../recipes/catalogue-entry.md)  
 > **Closes into** · ADR (pending): kinds, relations and file schemas; ADR (pending): the import of keys  
 > **Closing slice** · The spike (RFC-017), then Part 1, the static site  
 > **Why this is an RFC** · The owner has decided that curated content is files and that its keys go into the extension's tables; how a file is checked, how entries relate, which mechanism imports the keys and how a kind is added have real alternatives.
@@ -22,9 +22,9 @@ authority over ids, the place of verification status and correction history,
 and the steps that add an entry, a kind or a relation.
 
 The shapes of the files and tables are written once, in
-[TA §contracts](../adr/BA_TA.md). This RFC cites them. Where it needs a
-field or a column that TA lacks, the change is listed in the pass's findings
-and made in TA.
+[TA §contracts](../adr/BA_TA.md), the editorial files included
+(§contracts/curated-files). This RFC cites them and argues what is not
+settled.
 
 The spike ([RFC-017](RFC-017-the-spike.md), steps 2, 5 and 6) has run part of
 this model on the mock-up's missions and assets: the files in `content/`, the
@@ -107,7 +107,7 @@ This RFC proposes that a partnership is a `net` and that the list gains one
 value for a person, `individual`. Neither is decided (question 5).
 
 Science sections and science articles are not Atlas kinds either; §9 has their
-files. The animals themselves, and groups of animals, are Atlas entries; how
+model. The animals themselves, and groups of animals, are Atlas entries; how
 something works is a science article (D62).
 
 Stories and feature articles are not Atlas kinds. V1's goal is all eighteen
@@ -134,8 +134,8 @@ data file that states:
 - which file fields are the keys the import reads (position, dates, depth,
   external identifiers), and nothing else.
 
-The folders built are `content/mission/`, `content/asset/` and, as test data
-only, `content/place/`; the import takes a folder's name as the kind. **No
+The folders built are `content/mission/` and `content/asset/`; a place has a
+schema and no folder. The import takes a folder's name as the kind. **No
 descriptor is written.** No label is shared by all missions or all assets, so a
 kind-wide list of card facts does not work for them: each entry carries a
 `card` list of fact keys instead (TA §contracts/curated-files), and the import
@@ -161,10 +161,9 @@ The shared part of an entry (the shapes are TA §contracts/curated-files):
 - **Relations.** One list, described in §4.
 
 The schemas as built reject a field they do not list, and the shared schema
-requires `status`, `years` and `type`. The mock-up's places have no `status`
-and no `years`, so the shared schema is split before real place files are
-written. The place kind has a schema of its own (sub-kinds, `position` or
-`geometry`, `depth_m`); its only file so far is test data.
+requires fields that a place does not have. The split it needs, and the place,
+organization and species shapes, are TA §contracts/curated-files. No place file
+exists.
 
 **Dates.** No mission or asset file has a date, and no schema allows
 `date_start` or `date_end`, so a place's timeline shows no curated entry. The
@@ -208,7 +207,7 @@ The mock-up's faults, and what rules each out:
 
 | Fault in the mock-up | What rules it out |
 |---|---|
-| Two lists of organizations: `ORGS` in `assets-data.js` has 26 keys, `ORG_ITEMS` in `orgs-data.js` has 19 entries. Seven keys have no entry | One organization file holds its colour, short name and facts, and each of the seven gets one (D40). An operator is a relation to that file; a relation to a missing file fails |
+| Two lists of organizations: `ORGS` in `assets-data.js` holds keys and colours, `ORG_ITEMS` in `orgs-data.js` the entries, and a key can lack an entry (O98 has the two that do) | One organization file holds its colour, short name and facts, and every operator gets one (D40). An operator is a relation to that file; a relation to a missing file fails |
 | Two record sets for places: `places-data.js` and the list `atlas-places-data.js` builds from it, plus five places named there with no record | One file per place. The catalogue is read from the files. A place with no file does not exist |
 | A species card reads a place's figure by its label and drops the row without an error when the label is renamed | Facts have keys. A species owns its figures or references `(place, key)`, and a missing key fails |
 | An operator given as a key into a second list | As the first row |
@@ -350,56 +349,23 @@ names this cost); a new query and its route (RFC-002); a key that
 Science is an encyclopedia of science sections, each opened by its 101, holding
 science articles (D60, D61). Each is an authored JSON file in the web
 repository with its own schema, checked at build time like an entry and never
-imported: no query reads them. The file name equals the id.
+imported: no query reads them. The file name equals the id. The two shapes,
+with what is built and what is proposed, are TA §contracts/curated-files,
+"Science section" and "Science article".
 
-The fields are those the mock-up's data has (`science-data.js`,
-`science-article-data.js`). TA §contracts/curated-files does not yet list
-them; the findings of this revision propose the two shapes.
+The build as it stands takes every folder of the content folder as a kind of
+entry, so these files need a place that the import and the entry check leave
+alone (TA §contracts/open-points).
 
-**A science section**
+Why the proposed files differ from the mock-up's:
 
-| Field | What it holds |
-|---|---|
-| `id`, `name`, `line` | Its address, its name and one line |
-| `opener` | The paragraphs of its 101 |
-| `tool` | Its instrument: `light`, `pressure`, `sound`, or none |
-| `articles` | The ids of its science articles, in reading order |
-
-**A science article**
-
-| Field | What it holds |
-|---|---|
-| `id`, `section`, `title` | Its address, its science section and its title |
-| `state` | `full`, `short` or `planned`; V1 ships only `full` |
-| `line` | One sentence saying what the thing is |
-| `short` | "The short version": three sentences |
-| `hero` | The opening picture: file, text alternative, caption |
-| `parts` | Each a heading `h` with any of `ps` (paragraphs), `fig` (a figure), `quote` (words and who said them) and `quoteAfter` (the paragraph it follows), `cases` (rows of a table) and `note`, `list` |
-| `live` | "See it now": heading, rows (label, value, its date, source and baseline), links to data views, a note. Absent where Bathys does not measure the subject |
-| `atlas` | The entries that show it |
-| `terms` | Glossary ids (BA-00 §7) |
-| `more` | Ids of science articles to go on to |
-| `sources` | The sources of its prose, figures and pictures |
-| `checked` | The date of the last check |
-| `reviewed` | Whether an independent reviewer has passed it |
-
-A short piece has `fig`, `cap`, `body` and `links` instead of the fields from
-`line` on, and goes when it is written in full.
-
-This RFC proposes that the build's files differ from the mock-up's in five
-ways:
-
-- `sources` takes the shape every entry has, `{id, label, url, kind}`, in the
-  file, where the mock-up keys a shared list;
-- `checked` is `{on, by}`, as for an entry;
-- `reviewed` is stated in every file, where the mock-up prints "reviewed" when
-  the field is absent;
-- `atlas` and a link to a data view name `(kind, id)` or a view's id, and the
-  build makes the address; a data view is a named entry of a small vocabulary
-  file (a Pulse block, a Globe layer, an event list);
-- a figure is data: an explainer is a picture record with its marks' positions
-  and keys, a diagram or instrument names a component. The mock-up holds both
-  as code.
+- sources take the entry's shape and sit in the file, so that one check reads
+  every kind and a source is not edited in a list shared by all articles;
+- `checked` is the entry's `{on, by}`, so that a date on a page means one thing;
+- links name a `(kind, id)` or a data view's id, so that an address can change
+  without a file changing;
+- a figure is data: an explainer is a picture with its marks and keys, a
+  diagram or instrument names a component. The mock-up holds some as code.
 
 **Relations (D62, D63).** A science article states the entries it explains
 (`explains`, §4), and each entry's page derives the way back, so neither side
@@ -491,9 +457,9 @@ article with a source missing fails as an entry does (D11).
 4. Whether geometry needs a spatial database extension (RFC-010).
 5. Which sub-kind a partnership and a person carry as organizations (§1; no
    register number).
-6. Whether the cases table of a science article has fixed columns for each
-   subject or names its own: the mock-up's column headings are those of
-   heatwaves.
+6. Whether a source list per file is enough for a written piece under D11, when
+   the statement-by-statement tie is in its source pack and review
+   (TA §contracts/open-points).
 7. Whether days are written into mission and asset files by hand or derived
    (O100).
 8. The relation from a place to a region, and a date in a relation's key (§4).
@@ -550,6 +516,12 @@ source for every fact.
 
 ## Changelog
 
+- v0.7 · 2026-12-25 · The shapes of the science section and the science article
+  are TA §contracts/curated-files (TA v0.14, D60 to D63), as are the place,
+  organization and species shapes and the split of the shared entry; this RFC
+  cites them. `content/place/` is not in the tree. Open question 6, the cases
+  table's columns, is settled by the science-article recipe and replaced by the
+  source question (D11).
 - v0.6 · 2026-12-25 · The web build validates each file against its schema (D81). References repointed: ADR-013 and
   ADR-014 supersede ADR-003 and ADR-005 (D77, D79, D80).
 - v0.5 · 2026-12-25 · The spike's findings (steps 2, 5 and 6): a `card` list

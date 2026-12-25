@@ -9,8 +9,10 @@
 
 ## Context
 
-Bathys is an open site that has to be found and shared (BA-04 §4.1, §7.1).
-ADR-003 recorded its design, and with it that the platform draws a share
+Bathys is an open site that has to be found and shared. BA-04 §4.1 and §7.1
+lock which pages are prerendered and that the browser calls its own platform
+origin and no third party. The owner confirmed the design on 2026-12-24
+("proposal is sound") and confirmed that there are no accounts. ADR-003 recorded its design, and with it that the platform draws a share
 picture per event. Step 14 of the spike
 ([RFC-017](../rfc/RFC-017-the-spike.md)) showed that the platform's share-card
 seam cannot, and the owner decided who does (D79). All else that ADR-003
@@ -36,14 +38,15 @@ extension adds.
   capped by window and count, no route returns everything, data whose licence
   forbids passing it on is never returned raw, answers are cached, and there
   is a limit per address at the edge. There is no token and no bot challenge
-  in V1 (D13).
+  in V1 ("Limits by design", D13).
 - **One exception to the one-origin rule.** A video in a gallery plays in an
-  embedded player, which loads when the reader chooses it (the owner).
+  embedded player, which loads when the reader chooses it. The owner's words:
+  "In the gallery there might be videos as well that we would play with the
+  embedded player."
 - **Events.** "Shell plus a preview image per event" (D33): all events share
   one prebuilt page filled in the browser, and each event has a share picture.
   **Bathys's own extension makes the picture and the preview tags**, not the
-  platform's share-card seam: a route of the extension draws the picture, and
-  a route of the extension or the web server adds the tags to the event shell.
+  platform's share-card seam: a route of the extension draws the picture.
   Asking the platform to accept card kinds from an extension is a later
   convenience and not a V1 dependency (D79).
 
@@ -85,9 +88,12 @@ Negative:
 
 ## Not decided here
 
-- Which of the two ways adds the preview tags (TA
-  §contracts/event-share-picture; RFC-015). One of them forwards the event's
-  address to the server, and the page then needs the server up.
+- How the preview tags reach the event's page: a route of the extension or
+  the web server adds them to the shell (D79 names both). Neither has been
+  tried, and it is open in
+  [RFC-015](../rfc/RFC-015-web-application.md). A route at the event's
+  address makes that page need the server, against the first consequence
+  above for this one page.
 - How platform search reaches the reader. It comes after V1, which searches a
   static index (D7, RFC-012).
 - What the health and version routes do at the edge, and the line for an
@@ -100,3 +106,10 @@ Negative:
 `web/` is the prerendered app. The routes it calls are listed once, in TA
 §contracts; the event's picture is route 24 there, proposed. How the edge is
 configured is deployment and lives outside this repository.
+
+## Changelog
+
+- 2026-12-25 · Corrected the day it was written, after an independent read,
+  before sign-off (D21): the choice of who adds the preview tags moved to
+  "Not decided here", and the owner's quotations that ADR-003 carried are
+  restored.

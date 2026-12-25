@@ -1,13 +1,13 @@
-# OceanCanvas and Abyss: overlap with Bathys
+# OceanCanvas and a private dive app: overlap with Bathys
 
 > Research note · 2026-12-22 · Repo analysis
-> Read-only look at `chipi/oceancanvas` and the operator's private Abyss repo by a Sonnet subagent: READMEs, data-sources doc, directory listings, git logs.
+> Read-only look at `chipi/oceancanvas` and a private repository of the operator's by a Sonnet subagent: READMEs, data-sources doc, directory listings, git logs.
 > Saved verbatim from the session's analysis report; not re-verified
-> since. Outcome: OceanCanvas ingestion code is copied (no history) into `bathys-ocean`, minus Prefect; Abyss contributes ideas only.
+> since; the name of the private repository is left out. Outcome: OceanCanvas ingestion code is copied (no history) into `bathys-ocean`, minus Prefect; the dive app contributes ideas only.
 
 ---
 
-**OceanCanvas: strong overlap with Bathys. Abyss: little overlap.**
+**OceanCanvas: strong overlap with Bathys. The dive app: little overlap.**
 
 ## chipi/oceancanvas
 
@@ -38,7 +38,7 @@
   - The "authorship and accumulation" storytelling model, and the generative audio, could feed expeditions and Cousteau narratives.
   - The data layer (processed JSON, render payload ADR-008/015/019) could be reused without taking the recipe or art layer.
 
-## Abyss
+## The private dive app
 
 A private iOS app of the operator's for dive planning and learning.
 Its overlap with Bathys is the Lab (decompression, gas and exposure)
@@ -51,5 +51,5 @@ Swift code does not. Details of the private repo are not published.
 - I did not build or run either repo, and I did not check test or CI state.
 - I did not inspect the Bathys concept docs, so the overlap claims are inferred from your tab list.
 - I did not check the `oceancanvas/main/docs/concept/04-*` filename mismatch (README says `04-pipeline-architecture.md`, but the directory has `04-technical-architecture.md`).
-- I did not check the licences' compatibility. OceanCanvas is MIT; I did not read Abyss's licence.
+- I did not check the licences' compatibility. OceanCanvas is MIT; I did not read the dive app's licence.
 - I did not check whether OceanCanvas's Phase 2 sources have landed since the README. The commit range runs to October 2026.

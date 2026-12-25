@@ -2,7 +2,9 @@
 
 ## BA-04 · Technical Architecture
 
-> v0.9 · Draft · December 2026
+> v0.10 · Draft · December 2026
+> What changed in v0.10 (2026-12-25): a private repository's name is
+> left out.
 > What changed in v0.9 (2026-12-25): who draws an event's share picture
 > and who runs the jobs. See the Changelog.
 > What changed in v0.8 (2026-12-25): two rows of §21, on scheduled jobs.
@@ -389,7 +391,7 @@ Build-time pipeline (same approach as Orrery):
 ## 5. Decompression Engine Architecture
 
 The engine is client-side TypeScript and does not depend on the
-platform. Abyss (the operator's private dive app, Swift) is a reference for analysis
+platform. The operator's private dive app (Swift) is a reference for analysis
 and test vectors; its code does not transfer, and its engine is
 flagged unvalidated. The Lab's decompression simulator waits for the
 validation of that engine; the Lab ships its other tools first (owner,
@@ -1627,7 +1629,7 @@ session only, found no record of them there (owner, 2026-12-24).
 | OQ-10 | Decided (owner, 2026-12-23): the anomaly is measured against 1971–2000 (OISST `anom`), always named. The second baseline it left to later is decided: heatwaves are detected against 1982–2011 and 1991–2020, the reader switches, and 1982–2011 is the default (D37, D59). §14.1, BA-03 §1.3 |
 | OQ-11 | Closed 2026-12-23: CesiumJS renders the globe and the explorer (ADR-001). MapLibre is dropped from the explorer; the 2D analytical maps are OQ-34 |
 | OQ-12 | Removed in v0.4: no news, no podcasts, no text corpus |
-| OQ-13 | Decided (owner, 2026-12-23): the Lab's decompression simulator waits for the validation of Abyss's engine; the other Lab tools ship first. The simulator and dive planning come after V1 (D4), and the Lab surface returns with the simulator (D44). §5 |
+| OQ-13 | Decided (owner, 2026-12-23): the Lab's decompression simulator waits for the validation of the private dive app's engine; the other Lab tools ship first. The simulator and dive planning come after V1 (D4), and the Lab surface returns with the simulator (D44). §5 |
 | OQ-18 | Decided (owner, 2026-12-23, ✅ LOCKED): no browser storage at all, like Orrery. §4.1, §20 |
 | OQ-19 | Decided (owner, 2026-12-23): Bathys's own text, stories and illustrations are CC BY 4.0; code stays MIT; provider data keeps its own licences. §10.3, [`CONTENT-LICENSE.md`](https://github.com/chipi/bathys/blob/main/CONTENT-LICENSE.md) |
 | OQ-20 | Removed (owner, 2026-12-23): no dataset releases; Bathys is not an API hub, so RFC-005 is not written. §16.3, §20 |
@@ -1660,6 +1662,7 @@ public platform first, and Bathys uses them only after that (§16.2).
 
 ## Changelog
 
+- v0.10 · 2026-12-25 · A private repository's name is left out (§5, OQ-13). No decision changes.
 - v0.9 · 2026-12-25 · An event's share picture and preview tags are the extension's (D79; §7.1); the platform's
   worker runs the jobs and until then they are run by hand (D77, D80; §14.2). References to ADR-003 and ADR-005
   repointed to ADR-013 and ADR-014.

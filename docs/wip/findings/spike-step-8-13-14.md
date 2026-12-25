@@ -146,7 +146,7 @@ Paths are relative to `src/podcast_scraper/` in the platform repository.
 | A shareable path has exactly two segments, so `/atlas/event/{id}` cannot be one | `server/spa.py:157-163` |
 | Tags are added only to documents the platform serves itself | `server/spa.py:133-146`, `server/app.py:1053` |
 | The share page for bots takes one path segment before the id | `server/routes/app_og.py:80-107` |
-| The card prints `closelistening.app` as its wordmark | `server/og/card.py:492-498` |
+| The card prints the sister product's host name as its wordmark | `server/og/card.py:492-498` |
 | The description falls back to "Close Listening" | `server/og/build.py:107` |
 | The card route is registered first, so it wins over an extension's | `server/app.py:296`, `:299` |
 

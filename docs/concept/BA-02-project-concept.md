@@ -2,7 +2,10 @@
 
 ## BA-02 · Project Concept
 
-> v0.8 · Draft · December 2026
+> v0.9 · Draft · December 2026
+> What changed in v0.9 (2026-12-25): one reference repointed and who
+> makes an event's share picture. See the Changelog.
+>
 > What changed in v0.8 (2026-12-25): Science is an encyclopedia (D60 to
 > D63). See the Changelog.
 >
@@ -128,7 +131,7 @@ Bathys's objects: places, species, research assets, missions,
 organizations, people, events and stories. Pages are prerendered from
 files authored in the web repository; what changes daily is read from
 the `ocean` extension's routes, on the site's own origin (owner,
-2026-12-24; ADR-003; BA-04 §4.1).
+2026-12-24; ADR-013; BA-04 §4.1).
 
 | Surface | Route | Core idea |
 |---------|-------|-----------|
@@ -314,8 +317,8 @@ and by which source, so a reader can judge how fresh it is.
 
 Each event is an Atlas object with its own page and timeline, and no
 catalogue (D6); Pulse is a feed of them. All events share one prebuilt
-page filled in the browser, with a share picture per event (D33; the
-platform's seam for the picture is not verified). Pulse's storm tracks come from NOAA IBTrACS (BA-03 §4.1); the first
+page filled in the browser, with a share picture per event (D33), which
+Bathys's own extension makes, not yet built (D79). Pulse's storm tracks come from NOAA IBTrACS (BA-03 §4.1); the first
 temperature anomaly product is OISST (BA-03 §0.3).
 
 ---
@@ -1115,6 +1118,8 @@ assistants comes later and explains with citations (BA-04 section 16).
 
 ## Changelog
 
+- v0.9 · 2026-12-25 · The reference to the superseded ADR-003 now names ADR-013, and section 5 says who makes an
+  event's share picture (D79).
 - v0.8 · 2026-12-25 · Science (section 7 and its row in section 2) is an encyclopedia of science sections and science
   articles, with its line against the Atlas and its links with the data (D60 to D63); "chapter" replaced where Science
   is meant.

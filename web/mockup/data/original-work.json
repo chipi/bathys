@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T14:11:54+00:00",
+ "generated_at": "2026-12-25T15:39:47+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -155,7 +155,7 @@
   },
   {
    "section": "Generated illustrations",
-   "item": "49 illustrations for the Atlas",
+   "item": "55 illustrations for the Atlas",
    "what": "Species plates, diagrams, scale silhouettes, story drawings and the stand-in for each kind of entry",
    "made": "Generated with an image model from written briefs and checked against reference photographs or descriptions; redrawn where a check found a fault",
    "used_on": [

@@ -42,7 +42,7 @@ Review of Bathys concept v0.3 (staged, the bathys repo). Verified against podcas
 ## Gaps
 
 - No phasing. `BA-00:64` disclaims a build plan, but nothing orders seven surfaces, 26 languages, a 3D model pipeline, a text corpus, MCP, releases and four validated deco models. Add a slice order to the brief.
-- Storage: OISST daily since 1981 is ~16k NetCDF files plus textures on a VPS; name a disk budget and the backfill window (OceanCanvas has `backfill.py`).
+- Storage: OISST daily since 1981 is ~16k NetCDF files plus textures on a server; name a disk budget and the backfill window (OceanCanvas has `backfill.py`).
 - Climatology (OQ-10): the ERDDAP dataset OceanCanvas already uses (`ncdcOisst21Agg_LonPM180`) carries an `anom` variable with its own climatology, I believe; verify on the dataset page, and it closes OQ-10 for the slice.
 - Heatwave method: name the candidate (Hobday et al. 2016) in `BA-03:400`.
 

@@ -9,7 +9,7 @@ commit `73d79aa`. No code was changed.
 | File | Version | What, and why |
 |---|---|---|
 | [ADR-013](../../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md) | new | Supersedes ADR-003: the extension draws an event's share picture and adds its tags (D79) |
-| [ADR-014](../../adr/ADR-014-extension-owned-tables-and-platform-run-jobs.md) | new | Supersedes ADR-005: the platform's worker runs the jobs; until then by hand (D77, D80) |
+| [ADR-014](../../adr/ADR-014-extension-owned-tables-nothing-scheduled.md) | new | Supersedes ADR-005: the platform's worker runs the jobs; until then by hand (D77, D80) |
 | [ADR-015](../../adr/ADR-015-bathys-builds-on-the-seams-the-spike-ran.md) | new | Closes RFC-017, with its results |
 | ADR-003, ADR-005 | status line only | Marked Superseded with a forward link |
 | TA | 0.13 | `map`, references, §stack with the tools of D81, schema check, stack checks, who changes the platform |

@@ -45,7 +45,7 @@ Negative:
 
 - Writing content needs the repository; there is no editing screen.
 - Records that also need rows in the platform exist twice, and the import
-  has to keep them the same (ADR-005, RFC-004).
+  has to keep them the same ([ADR-014](ADR-014-extension-owned-tables-nothing-scheduled.md), RFC-004).
 
 ## Not decided here
 
@@ -68,6 +68,8 @@ data grids are never committed (D24, D56).
 
 ## Changelog
 
+- 2026-12-25 · Corrected in place before sign-off (D21): the reference to the
+  superseded ADR-005 now names ADR-014.
 - 2026-12-25 · Corrected in place (D21): what is committed beside the files
   (D24, D56).
 

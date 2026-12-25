@@ -296,6 +296,9 @@ operation id; where raw SQL lands. Open: who owns the platform's scheduler today
 
 ## What the platform decided
 
+**2026-12-25, later:** what follows is the platform's decision, not built code. Issue 2836 is open and the platform's
+`batch-4/public` branch has no data-jobs seam.
+
 On 25 December 2026 the platform's database owner answered issue 2836, as the owner relayed it. RFC-141 section 7
 phase 1a is built on the platform's `batch-4/public` branch, the branch Bathys is pinned to.
 

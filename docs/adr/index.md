@@ -29,5 +29,5 @@ mirrors the ADR table in the `map` section of BA_TA.
 | [ADR-011](ADR-011-v1-scope.md) | V1 is everything the mock-up shows, built in one pass, and shows only sourced entries | Accepted, 2026-12-24 |
 | [ADR-012](ADR-012-fourteen-languages.md) | Fourteen languages, translated at build time by the owner's own service | Accepted, 2026-12-24 |
 | [ADR-013](ADR-013-prerendered-pages-own-origin-and-event-share-picture.md) | Pages are prerendered from authored files, the browser calls its own origin only, there are no accounts, and an event's share picture is the extension's | Accepted, 2026-12-25 |
-| [ADR-014](ADR-014-extension-owned-tables-and-platform-run-jobs.md) | Data lives in tables the `ocean` extension owns, and the platform's worker runs the jobs that fill them | Accepted, 2026-12-25 |
+| [ADR-014](ADR-014-extension-owned-tables-nothing-scheduled.md) | Data lives in tables the `ocean` extension owns, and nothing is scheduled until the platform's data jobs land | Accepted, 2026-12-25 |
 | [ADR-015](ADR-015-bathys-builds-on-the-seams-the-spike-ran.md) | Bathys builds on the platform's extension seams as the spike ran them | Accepted, 2026-12-25 |
