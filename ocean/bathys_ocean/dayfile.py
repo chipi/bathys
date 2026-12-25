@@ -30,7 +30,7 @@ from typing import Sequence
 
 import numpy as np
 
-from . import oisst, runs, tiles
+from . import oisst, runs
 
 JOB = "dayfile.write"
 MAGIC = b"BSST"
@@ -43,6 +43,15 @@ ROWS, COLS = 720, 1440
 SCALE = 100
 MISSING = -32768
 LAND = 255
+
+# BA-03 §1.3, read and cleared there; only the operator command sets ``show`` (RFC-014).
+PROVIDER = "NOAA NCEI"
+TITLE = "NOAA 1/4 Degree Daily Optimum Interpolation Sea Surface Temperature (OISST) v2.1"
+LICENCE = "NOAA CDR Program Use Agreement"
+CREDIT = (
+    "The OISST CDR used in this study was acquired from NOAA's National Climatic Data Center. "
+    "Reynolds, Banzon and NOAA CDR Program (2008), doi:10.7289/V5SQ8XB5."
+)
 
 
 @dataclass(frozen=True)
@@ -63,7 +72,7 @@ class Written:
 
 
 def maps_dir(root: Path | None = None) -> Path:
-    return tiles.maps_dir(root)
+    return (root or oisst.data_dir()) / "maps"
 
 
 def day_dir(root: Path, day: date) -> Path:
@@ -184,13 +193,39 @@ def current(root: Path, day: date) -> dict | None:
         return None
 
 
+def _source(day: date, root: Path) -> tuple[int, Path]:
+    """The evidence and raw file the day's rows come from: final before preliminary, then the
+    newest."""
+    from podcast_scraper.db.engines import rw_engine
+    from sqlalchemy import select
+
+    from .tables import ocean_evidence as ev
+
+    stmt = (
+        select(ev.c.id, ev.c.file_name, ev.c.sha256)
+        .where(ev.c.dataset_id == oisst.DATASET_ID, ev.c.obs_date == day)
+        .order_by((ev.c.product_state == "final").desc(), ev.c.retrieved_at.desc())
+        .limit(1)
+    )
+    with rw_engine().connect() as conn:
+        row = conn.execute(stmt).first()
+    if row is None:
+        raise LookupError(f"no day {day} is stored; run oisst-fetch first")
+    folder = root / "raw" / "oisst" / day.strftime("%Y%m")
+    for name in (row.file_name, f"{row.file_name[:-3]}.{row.sha256[:12]}.nc"):
+        path = folder / name
+        if path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() == row.sha256:
+            return row.id, path
+    raise LookupError(f"no raw file of {day} matches its evidence")
+
+
 def write_day(day: date, root: Path) -> Written:
     from podcast_scraper.db.engines import rw_engine
     from sqlalchemy.dialects.postgresql import insert
 
     from .tables import ocean_dataset
 
-    evidence_id, _, source = tiles._source(day, root)
+    evidence_id, source = _source(day, root)
     done = write_file(source, maps_dir(root), day)
     pointer = {"rev": done.rev, "evidence_id": evidence_id}
     _publish(day_dir(maps_dir(root), day), "current.json", json.dumps(pointer).encode())
@@ -198,12 +233,12 @@ def write_day(day: date, root: Path) -> Written:
         conn.execute(
             insert(ocean_dataset)
             .values(
-                provider=tiles.PROVIDER,
+                provider=PROVIDER,
                 dataset_id=oisst.DATASET_ID,
-                title=tiles.TITLE,
+                title=TITLE,
                 doi=oisst.DATASET_DOI,
-                licence=tiles.LICENCE,
-                credit_text=tiles.CREDIT,
+                licence=LICENCE,
+                credit_text=CREDIT,
                 cadence="daily",
             )
             .on_conflict_do_nothing()

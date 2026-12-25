@@ -33,7 +33,7 @@ docker compose -f stack/compose.yml up -d --wait      # project bathys-stack
 docker compose -f stack/compose.yml down
 ```
 
-The daily map tiles are served by the server (route 18), so Caddy mounts no tile directory and nothing here
+The day files are served by the server, so Caddy mounts no map directory and nothing here
 keeps the server from writing to it. A deployment mounts `maps/`, under the server's `OCEAN_DATA_DIR`,
 read-only into the public server.
 

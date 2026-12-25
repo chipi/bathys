@@ -162,6 +162,21 @@ def test_the_command_records_its_run(stored) -> None:
 
 
 @needs_db
+def test_a_day_that_is_not_stored_fails_and_records_why(stored) -> None:
+    from podcast_scraper.db.engines import rw_engine
+    from sqlalchemy import select
+
+    from bathys_ocean.tables import ocean_run
+
+    args = dayfile.parse(["--day", "1999-03-05"])
+    assert dayfile.run_cli(args, logging.getLogger("test")) == 1
+    with rw_engine().connect() as c:
+        (run,) = c.execute(select(ocean_run)).all()
+    assert (run.status, run.records_written) == ("failed", 0)
+    assert run.finished_at and run.error.startswith("LookupError: no day 1999-03-05")
+
+
+@needs_db
 def test_a_day_is_served_only_once_cleared(stored, http: TestClient) -> None:
     rev = stored()
     for params in ({}, {"rev": rev}):
