@@ -9,7 +9,7 @@ from typing import Any, Callable, Literal, TypeVar
 from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel
 from sqlalchemy import and_, select
-from sqlalchemy.engine import Connection
+from sqlalchemy.engine import Connection, RowMapping
 from sqlalchemy.exc import InterfaceError, OperationalError
 
 from .tables import (
@@ -77,7 +77,7 @@ class Release(BaseModel):
     counts: list[KindCount]
 
 
-def _read(query: Callable[[Connection], T]) -> T:
+def read(query: Callable[[Connection], T]) -> T:
     from podcast_scraper.db.engines import read_connection, read_with_retry
 
     def run(engine):  # type: ignore[no-untyped-def]
@@ -88,6 +88,13 @@ def _read(query: Callable[[Connection], T]) -> T:
         return read_with_retry(run)
     except (OperationalError, InterfaceError) as exc:
         raise HTTPException(503, "the database is not reachable", NO_STORE) from exc
+
+
+def as_evidence(row: RowMapping) -> Evidence:
+    """A row of ``ocean_evidence`` joined to its dataset's credit and licence."""
+    values = {name: row[name] for name in Evidence.model_fields}
+    values["variables"] = row["variables"].split(",") if row["variables"] else []
+    return Evidence(**values)
 
 
 def _curated_entries(conn: Connection, place_id: str) -> list[Entry]:
@@ -141,16 +148,14 @@ def _events(conn: Connection, place_id: str, baseline: str) -> tuple[list[Entry]
                 day=row["started_on"], kind="event", ref_id=row["event_id"], evidence_id=row["id"]
             )
         )
-        values = {name: row[name] for name in Evidence.model_fields}
-        values["variables"] = row["variables"].split(",") if row["variables"] else []
-        records[row["id"]] = Evidence(**values)
+        records[row["id"]] = as_evidence(row)
     return entries, list(records.values())
 
 
-def _answer(request: Request, body: BaseModel) -> Response:
+def answer(request: Request, body: BaseModel, cache: str = DAILY) -> Response:
     content = body.model_dump_json()
     etag = f'"{hashlib.sha256(content.encode("utf-8")).hexdigest()[:32]}"'
-    headers = {"Cache-Control": DAILY, "ETag": etag}
+    headers = {"Cache-Control": cache, "ETag": etag}
     if etag in request.headers.get("if-none-match", ""):
         return Response(status_code=304, headers=headers)
     return Response(content, media_type="application/json", headers=headers)
@@ -177,10 +182,10 @@ def place_timeline(
             evidence=[item for item in used if item.id in shown],
         )
 
-    body = _read(query)
+    body = read(query)
     if body is None:
         raise HTTPException(404, f"no place {place_id}", NO_STORE)
-    return _answer(request, body)
+    return answer(request, body)
 
 
 @router.get("/release", response_model=Release)
@@ -191,7 +196,7 @@ def release(response: Response) -> Any:
         .order_by(ocean_import.c.id.desc())
         .limit(1)
     )
-    row = _read(lambda conn: conn.execute(stmt).mappings().first())
+    row = read(lambda conn: conn.execute(stmt).mappings().first())
     if row is None:
         raise HTTPException(404, "no import has succeeded", NO_STORE)
     response.headers.update(NO_STORE)

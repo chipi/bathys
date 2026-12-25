@@ -150,6 +150,20 @@ ocean_event = Table(
     UniqueConstraint("event_id", name="ocean_event_event_id"),
 )
 
+ocean_protected_area = Table(
+    "ocean_protected_area",
+    metadata,
+    Column("id", Text, primary_key=True),
+    Column("name", Text, nullable=False),
+    Column("iucn_category", Text),
+    Column("geometry", JSON, nullable=False),
+    Column("min_lon", Float, nullable=False),
+    Column("min_lat", Float, nullable=False),
+    Column("max_lon", Float, nullable=False),
+    Column("max_lat", Float, nullable=False),
+    Column("evidence_id", Integer, ForeignKey("ocean_evidence.id"), nullable=False),
+)
+
 ocean_run = Table(
     "ocean_run",
     metadata,
