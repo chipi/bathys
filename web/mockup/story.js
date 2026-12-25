@@ -18,7 +18,7 @@
   document.title = `Bathys mockup: ${s.title}`;
   main.innerHTML = `
   <header class="s-open">
-    <figure class="s-open-fig"><img src="${esc(s.hero[0])}" alt="${esc(s.hero[1])}" width="900" height="599"><figcaption>${esc(s.hero[2])}${s.hero[3] ? ` · <a href="${esc(s.hero[3])}">${esc(s.hero[3].replace(/^https?:\/\//, ""))}</a>` : ""}</figcaption></figure>
+    ${s.hero ? `<figure class="s-open-fig"><img src="${esc(s.hero[0])}" alt="${esc(s.hero[1])}" width="900" height="599"><figcaption>${esc(s.hero[2])}${s.hero[3] ? ` · <a href="${esc(s.hero[3])}">${esc(s.hero[3].replace(/^https?:\/\//, ""))}</a>` : ""}</figcaption></figure>` : `<p class="sc-stub stamp">The opening picture is not made yet <span class="sample">to draw</span></p>`}
     <div class="s-open-t">
       <p class="label s-meta">Story · ${esc(s.collection)}</p>
       <h1>${esc(s.title)}</h1>
