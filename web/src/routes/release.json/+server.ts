@@ -1,9 +1,8 @@
-import { json } from '@sveltejs/kit';
-import { content } from '$lib/server/content';
+import { content } from '#lib/server/content.ts';
 
 export const prerender = true;
 
 // The commit the site was built from, to compare with route 17.
 export function GET() {
-	return json({ commit: content().commit });
+	return Response.json({ commit: content().commit });
 }

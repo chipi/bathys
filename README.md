@@ -74,7 +74,7 @@ make ci-fast        # what needs no container: secret-scan, content-check, forma
 make ci             # ci-fast, stack-test and ocean-check; make -k ci runs past a failure
 ```
 
-They need Node 22.13 or later, Python 3.12, Docker, gitleaks, and `ocean/.venv` as `ocean/README.md` makes it.
+They need Node 22.17 or later (`web/package.json` names the supported lines), Python 3.12, Docker, gitleaks, and `ocean/.venv` as `ocean/README.md` makes it.
 CI runs gitleaks 8.30.1 on every pull request and push to `main`.
 `content-check` needs a Python with `jsonschema`, which that environment has. It runs without the source
 check, because the facts in the data files do not yet name their own sources; those files are their only home,

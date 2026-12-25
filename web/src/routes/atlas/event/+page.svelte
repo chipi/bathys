@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { oceanEvent, type OceanEvent } from '$lib/api';
+	import { oceanEvent, type OceanEvent } from '#lib/api.ts';
 
 	let id = '';
 	let event = $state<OceanEvent | null>(null);

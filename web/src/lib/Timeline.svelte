@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { placeTimeline, type Timeline } from '$lib/api';
+	import { placeTimeline, type Timeline } from '#lib/api.ts';
 
 	interface Props {
 		placeId: string;

@@ -3,7 +3,7 @@
 SvelteKit with the static adapter: the build prerenders the pages from the data files in `../content`, or in
 `BATHYS_CONTENT_DIR`. `mockup/` is the reference design and is outside the app's build, lint and tests.
 
-Needs Node 22.13 or later; CI uses Node 24. From the repository root:
+Needs Node 22.17 or later in the 22 line, Node 24, or Node 26 or later; CI uses Node 24. From the repository root:
 
 ```bash
 make web-install    # npm ci, with the pinned versions
