@@ -50,8 +50,9 @@ When the gate is not met, the writer narrows the question once and tries again. 
 only on a generous count, the writer stops after the pack and says so: whether to go on is the owner's decision,
 not the writer's. A story in which no idea holds may be written; its ending then says plainly that nobody knows.
 
-Biography, a tour of a place and "everything about X" fail the gate. "Did the underwater habitats show that people
-can live under the sea?" passes; "the story of the underwater habitats" does not.
+Biography, a tour of a place and "everything about X" fail the gate. "Could people do a day's work
+living on the seabed?" passes, because Sealab II measured it; "the story of the underwater habitats" does not, and
+neither does a demonstration its own organisers called a success.
 
 ### 2. The source pack
 
