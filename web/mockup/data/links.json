@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T09:38:01+00:00",
+ "generated_at": "2026-12-25T10:15:18+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -224,10 +224,6 @@
    "tier": "core",
    "language": "en",
    "pages": [
-    {
-     "page": "science.html",
-     "title": "Science"
-    },
     {
      "page": "stories.html",
      "title": "Where the hammerheads gather"

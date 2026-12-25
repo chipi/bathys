@@ -44,7 +44,7 @@
   }
   if (kind === "section") {
     const s = sec(q.get("id")) || S.sections[0], k = S.sections.indexOf(s), prev = S.sections[k - 1], next = S.sections[k + 1];
-    document.title = s.name + " · Science · Bathys";
+    document.title = "Bathys mockup: " + s.name;
     host.innerHTML = `<p class="crumb"><a href="science.html">Science</a> / ${esc(s.name)}</p>${rail(s.id)}
       <header class="ai-head"><h1>${esc(s.name)}</h1><p class="ai-sub">${esc(s.line)}</p></header>
       <section class="sci-101" aria-labelledby="o-h"><div class="sc-text"><h2 id="o-h"><span class="sci-badge">101</span> ${esc(s.name.replace(/^Life: /, "").replace(/^The /, "").replace(/^./, (c) => c.toUpperCase()))}, the first lesson</h2>
@@ -55,7 +55,7 @@
   }
   if (kind === "article") {
     const id = q.get("id") in S.articles ? q.get("id") : "heatwaves", a = S.articles[id], s = sec(a.section), ids = s.articles, k = ids.indexOf(id);
-    document.title = a.title + " · Science · Bathys";
+    document.title = "Bathys mockup: " + a.title;
     const head = `<p class="crumb"><a href="science.html">Science</a> / <a href="${sUrl(s.id)}">${esc(s.name)}</a> / ${esc(a.title)}</p>`;
     const pn = `<nav class="sci-pn" aria-label="More in ${esc(s.name)}">${ids[k - 1] ? `<a href="${aUrl(ids[k - 1])}">← ${esc(S.articles[ids[k - 1]].title)}</a>` : "<span></span>"}${ids[k + 1] ? `<a href="${aUrl(ids[k + 1])}">${esc(S.articles[ids[k + 1]].title)} →</a>` : ""}</nav>`;
     if (a.state === "planned") host.innerHTML = `${head}<header class="ai-head"><p class="sci-kick mono">Science article · ${esc(s.name)}</p><h1>${esc(a.title)}</h1></header><p class="sc-stub stamp">This science article is not written yet <span class="sample">to write</span></p>${pn}`;

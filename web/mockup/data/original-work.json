@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T09:38:01+00:00",
+ "generated_at": "2026-12-25T10:15:18+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -32,28 +32,14 @@
    "item": "Zoomed views of the Azores",
    "what": "The islands and the seafloor from 700 km and 30 km",
    "made": "Our renders: EMODnet DTM 2024, GEBCO 2026, Sentinel-2",
-   "used_on": [
-    {
-     "page": "science.html",
-     "title": "Science"
-    },
-    {
-     "page": "science.html",
-     "title": "Science"
-    }
-   ]
+   "used_on": []
   },
   {
    "section": "Renders",
    "item": "Temperature at 454 m",
    "what": "A slice of the ocean model over the Azores",
    "made": "Our render: Copernicus Marine model, 20 Dec 2026",
-   "used_on": [
-    {
-     "page": "science.html",
-     "title": "Science"
-    }
-   ]
+   "used_on": []
   },
   {
    "section": "Renders",
@@ -119,10 +105,6 @@
      "title": "Lucky Strike"
     },
     {
-     "page": "science.html",
-     "title": "Science"
-    },
-    {
      "page": "ships.html",
      "title": "Research ships"
     },
@@ -133,10 +115,6 @@
     {
      "page": "pulse.html",
      "title": "Pulse"
-    },
-    {
-     "page": "science.html",
-     "title": "Science"
     },
     {
      "page": "ships.html",
@@ -192,12 +170,7 @@
    "item": "Stand-in pictures",
    "what": "The early globe, seafloor, cutaway and ship pictures",
    "made": "Generated with an image model for the mockup, marked as stand-ins on the page; the tool was not recorded",
-   "used_on": [
-    {
-     "page": "science.html",
-     "title": "Science"
-    }
-   ]
+   "used_on": []
   },
   {
    "section": "Writing",
@@ -260,6 +233,14 @@
     {
      "page": "pulse.html",
      "title": "Pulse"
+    },
+    {
+     "page": "science-article.html",
+     "title": "A science article"
+    },
+    {
+     "page": "science-section.html",
+     "title": "A science section"
     },
     {
      "page": "science.html",
