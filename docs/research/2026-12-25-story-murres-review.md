@@ -1,6 +1,6 @@
 # Review: the story "The winter the murres starved"
 
-This is an independent review of the story's science and form, dated 25 December 2026, with its verdicts and counts as written. What was then applied: every replacement for a statement marked overstated, unsupported or wrong; the chapter on warm water split into one chapter each for the plankton, the big fish and the storms, each with its own verdict; the scorecard rebuilt from those verdicts; the sample temperature line removed, with no real series yet in its place; the carcass chart given its intervals and the weight chart its threshold as a line; and the draft mark taken off. The picture is unchanged, and its caption says the birds are in breeding plumage. The review describes the story as it stood before these changes; the sentences written for the three new chapters have not been reviewed.
+This is an independent review of the story's science and form, dated 25 December 2026, with its verdicts and counts as written. What was then applied: every replacement for a statement marked overstated, unsupported or wrong; the chapter on warm water split into one chapter each for the plankton, the big fish and the storms, each with its own verdict; the scorecard rebuilt from those verdicts; the sample temperature line removed, with no real series yet in its place; the carcass chart given its intervals and the weight chart its threshold as a line. The draft mark stayed on after this first pass. The picture is unchanged, and its caption says the birds are in breeding plumage. The review describes the story as it stood before these changes; the sentences written for the three new chapters were reviewed in the second pass, below.
 
 Independent review of `web/mockup/stories/murres.js`, 25 December 2026. No repository file was changed.
 
@@ -307,3 +307,204 @@ Also: `murres.js` points to `docs/recipes/story.md`, which does not exist yet.
 - Barbeaux and Jones: passages, not whole. FWS colony data: not opened.
 - Studies after 2021 testing the predation idea: one search found none; that is not a systematic review.
 - Follow links not clicked; evidence drawer, keyboard, light theme, screen reader not tried. "Marine heatwaves" and the hammerhead article were read for form, not re-reviewed.
+
+## Second pass
+
+The second pass covered the plankton, big fish, storms, aftermath and closing chapters, their evidence entries, the scorecard and the reworded sentences of the other chapters. It counted 74 rows: 49 supported, 14 overstated, 5 unsupported and 6 wrong. Every mark was then applied. The scorecard was rebuilt word for word from the chapters' verdict lines, so its rows carry that wording in place of the replacements proposed for single cells; the hunger chapter's verdict line was split into one sentence group for each of its three verdicts. The California study (Gibble 2018) is now among the story's sources, and the draft mark is off.
+
+Independent review of `web/mockup/stories/murres.js`, 25 December 2026. No repository file was changed.
+Marks: **S** supported, **O** overstated, **U** unsupported, **W** wrong.
+
+### Sources opened for this pass
+
+Full text: Piatt 2020 (PLOS XML) and its S2 data set (ranges and baselines recomputed), Arimitsu 2021, Barbeaux 2020,
+Jones 2018. Parts found by search: Suryan 2021. Abstract: Renner 2024, Van Hemert 2020, von Biela 2019, Holsman
+and Aydin 2015, Gibble 2018. Web pages: ADN, Peninsula Clarion, UW News 2020 and 2024, CNN, CBC, NCCOS.
+
+### Part A: statements
+
+#### Third link: poorer plankton
+
+| # | Statement | Mark | Source's words and reason | Replacement |
+|---|---|---|---|---|
+| 1 | Evidence thins; warm since 2014; the Blob | S | Piatt: warm anomaly "During late 2013", heatwave from Aug 2014. | |
+| 2 | Fish may have moved deeper; authors think capelin likely shifted to cooler water; not tested here | S | ADN: "pushed prey fish deeper"; Arimitsu: "likely ... contracted or shifted locally to deeper, cooler waters". Omitted: Piatt says "it is unlikely that simple distributional changes in forage fish can account for all" the starvation. | (optional addition) |
+| 3 | "Two other ways are proposed for warm water to empty the sea of them." | O | The route from below makes fish poorer; it does not only empty the sea. Piatt: "forage fish quality and quantity diminished". | "Two other ways are proposed for warm water to make them scarce or poor." |
+| 4 | From below: smaller, leaner plankton; small fish eat worse, grow less, carry less fat | S | As a proposal. Piatt's version also has the small fish's own appetite rising: "increased metabolically driven food demands of ectothermic forage fish". The story never says it. | |
+| 5 | Arimitsu's team "checked it" with net samples, shelf and PWS, 2012 to 2017 | O | The team compiled monitoring data ("from several sources", nets, plankton recorder, acoustics) and tested no effect on fish. | "Mayumi Arimitsu's team gathered monitoring samples of krill and copepods, both small crustaceans, ..." |
+| 6 | Two kinds of cold-water krill fell sharply by 2015 | S | *T. inermis* and *T. longipes* "reduced abruptly by 2015". | |
+| 7 | "copepods, stayed plentiful offshore" | **W** | They rose on the **shelf**, not offshore: "copepod biomass generally increased on the shelf"; "abundance anomalies were generally positive". The paper keeps "Oceanic" for water beyond 1000 m. The first review's replacement carried this error. | "Copepods, smaller still, stayed plentiful on the shelf, ..." |
+| 8 | Mix shifted to smaller kinds; in PWS the big ones slumped in 2015 | S | "as much as 2 SD below the mean in spring 2015". The next words are left out: "and >1 SD above the mean in spring 2016". | add "and recovered in 2016" |
+| 9 | "the measures point different ways: less of one food, plenty of another" | O | The authors read both as worse food: the plenty was "smaller genera" that "effectively lowered mean body size"; "food availability and quality may have contributed". | "What is missing is the next step: copepods were plentiful but smaller, and krill fewer, and the authors say only that this may have reached the fish." |
+| 10 | "The samples alone do not show how much worse a small fish ate." | S | | |
+| 11 | Verdict: open; "the measures disagree, and nothing here shows that it thinned the fish" | O | As row 9. "Open" and the scope are right. | "Open. Plankton measured, its effect on the fish proposed, northern Gulf of Alaska, this event. The plankton turned smaller and krill fell; that this thinned the fish is not shown." |
+
+#### Fourth link: hungrier big fish
+
+| # | Statement | Mark | Source's words and reason | Replacement |
+|---|---|---|---|---|
+| 12 | Cold-blooded fish eat more in warmer water, up to a point | S | Piatt: "when they are operating within preferred temperature regimes". | |
+| 13 | Cod, pollock, arrowtooth eat some of the same small fish; millions of tonnes | S | "4.48 M mt". | |
+| 14 | "ectothermic vise"; "we hypothesize" | S | Verbatim. | |
+| 15 | Appetite worked out from more than 120,000 fish, three regions, 1981 to 2011 | S | "more than 120000 fish collected annually from 1981 to 2011". | |
+| 16 | "For the heatwave itself there is one close look, at Gulf cod" | U | No search shows there is only one. | "For the heatwave itself we read one close look, at Gulf cod, ..." |
+| 17 | "they needed more food, found less, and crashed" | O | "needed more" is a model: "prey demand was elevated ... according to adult bioenergetic model estimates"; the authors say warmth "may have exceeded both adaptive options". Emptier stomachs and a 71% fall are measured. | "The cod fit part of it: a model says they needed more food, their stomachs were emptier, and they crashed." |
+| 18 | No study we read shows big fish eating more small fish; capelin vanished from cod stomachs | S | "an absence of capelin". Support the story leaves out: Arimitsu, truncation of older capelin and sand lance "could have been due to top-down pressures"; Piatt cites pink salmon years in the Bering Sea as "independent supporting evidence". | (fairness: add one sentence) |
+| 19 | Pollock nearly doubled, "which would mean more mouths at any temperature", listed under "What does not fit" | O | Number right ("nearly doubled ... between 2013 and 2015"). But the authors count it **for** predation: "may also have led to a rapid increase in predation pressure". It is a rival to warmth, not a misfit with heavier grazing. | "Pollock also nearly doubled from 2013 to 2015, so more mouths, not only warmer ones, could explain heavier grazing." |
+| 20 | Arrowtooth in the eastern Bering Sea "eating 37 percent less as the water warms" | O | A projection told as observed: "we predict a 37% decline ... of EBS arrowtooth" for 2 °C. | "And the same study projects that eastern Bering Sea arrowtooth would eat 37 percent less in water 2 °C warmer." |
+| 21 | Verdict: "It fits a model of the cod's hunger. Its effect on the small fish has not been tested." | U | An absolute nobody can show (the fault of first-review rows 82 and 87, back again). It also leaves out the measured stomachs. | "Open. Modelled and proposed, Gulf of Alaska. A model and emptier stomachs show hungry cod; we found no test of the effect on the small fish." |
+
+#### One more suspect: storms
+
+| # | Statement | Mark | Source's words and reason | Replacement |
+|---|---|---|---|---|
+| 22 | "winter gales finished birds already too weak to dive" | O | No source says too weak to dive. ADN: winds "stressed the already starving murres to the point of exhaustion and death". | "that winter gales finished off birds already starving." |
+| 23 | April 1970, 22,800 starved murres, Bering Sea coast | S | "22,800 emaciated (average 704 g) murre carcasses ... following a severe storm during April 1970". | |
+| 24 | January 2016: reporters told storms could have played a part | S | Clarion: "Big storms could have contributed". | |
+| 25 | "Before they died, the murres crowded inshore, and some turned up on rivers and in towns" | O | Arimitsu only "suggest[s] inshore movement of murres preceded mass mortality"; the inland birds were found during the dying (late December, January). | "Murres also crowded inshore, apparently before the worst of the dying, and some turned up on rivers and in towns, far from the sea." |
+| 26 | Boat counts, 2006 to 2019, caught the crowding | S | ">2 SD" in PWS, Katmai, inner shelf. | |
+| 27 | Storms the final blow for Cassin's auklet, "researchers think" | S | "storms were the proximal factor"; "This suggests". | |
+| 28 | "9,148 carcasses counted between Washington, British Columbia and California" | **W** | The number is right; the range is garbled and Oregon is lost: "from central California through to British Columbia"; "Oregon and Washington accounting for 86%". The conclusion also rests on plankton and weather models. | "From 9,148 carcasses counted from central California to British Columbia, set against plankton and weather, they concluded ..." |
+| 29 | We found no test for the murres; dying began months before the storms | S | Gulf carcasses above normal from May 2015. My search found no test either. | |
+| 30 | Auklet authors: where birds were may matter as much as how many died | S | "changes in distribution may be equally as important as increased mortality". | |
+| 31 | "Murres that had moved close to shore were in a good place to be found." | O | The story's inference, told as fact; no one tested it for murres. | "Murres close to shore may likewise have been easier to find." |
+| 32 | Verdict: "tested only on another bird, Washington to California" | **W** | Range as row 28 (California to British Columbia). "only" is unshown. | "Open. Proposed for the murres; the test we found was on another bird, California to British Columbia, the winter before. That murres moved inshore is measured, northern Gulf of Alaska." |
+
+#### Afterwards and What would settle it
+
+| # | Statement | Mark | Source's words and reason | Replacement |
+|---|---|---|---|---|
+| 33 | 13 colonies, before and up to 2022 | S | "(2008-2014) and after (2016-2022) ... at 13 colonies". | |
+| 34 | About four million gone from Alaska; a different and far larger estimate | S | "We calculated a loss of 4.00 million". | |
+| 35 | By 2022 not come back | S | "No evidence of recovery has yet been observed". | |
+| 36 | Barents Sea 1986, two decades | S | "two decades passed before murre populations recovered". | |
+| 37 | No study made the missing observation | S | Told as a search result. | |
+| 38 | Without it, neither warm-water link is shown | S | | |
+| 39 | "Early on, one of the scientists doubted it would ever be known." | O | "it" now means the missing observation. Renner spoke of "the exact mechanism" of the starvation. | "Early on, one of the scientists doubted the exact cause would ever be known." |
+| 40 | Renner: best guesses food and warm water; quotation | S | Clarion, both verbatim in substance and words. | |
+| 41 | They starved; northern Gulf fish scarce or poor; why the food failed is unknown | S | | |
+
+#### Evidence entries in these chapters
+
+| # | Entry | Mark | Reason |
+|---|---|---|---|
+| 42 | ration | S | Matches the abstract (70, 34, 65; 120,000; three regions). |
+| 43 | cod | S | "additional 6-12% of prey per day"; fullness "lowest in the time series for 40-80 cm fish in 2015"; "71% decline". |
+| 44 | inshore | S | As row 26. Fall 2014 was high too, which the entry leaves out. |
+| 45 | colonies | S | Abstract and UW 2024. |
+
+The plankton chapter has no evidence marker at all; the pollock figure, the arrowtooth figure, the 1970 storm and
+the auklets have none either.
+
+#### Scorecard and caption
+
+| # | Row | Mark | Reason | Replacement |
+|---|---|---|---|---|
+| 46 | Starved: Holds | S | | |
+| 47 | Disease: Not found, birds examined | S | | |
+| 48 | Toxins: Weakened | S | | |
+| 49 | Fish scarce and lean: Holds | S | Differs in words from the chapter (Part C). | "scarcer and poorer" |
+| 50 | Plankton: Open; "Plankton measured, this event; the measures disagree" | O | Drops the Gulf and "effect proposed"; "disagree" as row 9. | the chapter's line |
+| 51 | Big fish: "A projection; the cod's hunger, not what it ate" | **W** | Barbeaux did measure what cod ate: "diet composition varied ... an absence of capelin", and the chapter says so. | "Modelled and proposed, Gulf of Alaska; a hungry cod, no sign of more small fish eaten" |
+| 52 | Storms: Open; another bird | S | Differs from the chapter's words (Part C). | |
+| 53 | Caption "Our summary" | S | | |
+
+#### Reworded sentences in the other chapters
+
+| # | Statement | Mark | Source's words and reason | Replacement |
+|---|---|---|---|---|
+| 54 | "Irons and his family counted thousands of dead common murres there" (paragraph) | U | None of the three sources in its marker (UW 2020, ADN, Clarion) says family; nor do CNN or CBC. ADN names Irons alone. Inside Climate News, which is in the source list, refused my fetch and may say it: check by eye. It also repeats "counted the dead" from the sentence before. | "He counted thousands of dead common murres there: 6,540 by one account, about 8,000 for every mile of shore." |
+| 55 | `whittier` evidence claim, same words | U | As row 54. | as row 54 |
+| 56 | `whittier` method: "two newspapers give 7,800 and 8,000 as the count" | O | ADN's is an estimate: "estimated there were more than 7,800". | "... one newspaper estimates more than 7,800 and another reports 8,000 counted" |
+| 57 | 6,540; 8,000 per mile; first days of January | S | UW: "On Jan. 1 and 2, 2016, 6,540 ... about 8,000 bodies per mile". | |
+| 58 | "One of them, saxitoxin, turned up in the dead." | S | Piatt: 8 of 39; Van Hemert: 36.4%. | |
+| 59 | Healthy birds as often; 12 tested; highest doses in the dead | S | 41.7%; "highest concentrations ... in liver tissues ... of die-off murres". The n of 12 is not in the abstract (see end). | |
+| 60 | Sudden poisoning probably not the main cause; not discounted; harmful dose of saxitoxin unknown | S | "do not support ... acute exposure ... was a primary factor"; "before we can discount their potential role". | |
+| 61 | California: domoic acid in more than 80 percent; a secondary part | S | Gibble: "Twenty-four out of 29 tested birds"; "playing a secondary detrimental role". Central and northern California only; the study is in no marker and not in the source list. | add Gibble 2018 to sources |
+| 62 | `toxin` evidence entry | S | As rows 58 and 59. | |
+| 63 | "No study measured what the dead murres had been eating." | U | An absolute, and gizzards were examined: "only 7% of 100 had any food remains (trace amounts, mostly bone fragments)". | "The dead birds' gizzards were nearly empty, so they do not show what the murres had been living on." |
+| 64 | Fish study: shortage "likely a primary driver" | S | Verbatim in substance. | |
+| 65 | Fish deeper or cooler water | S | Row 2. | |
+| 66 | Renner's "best guesses" as reported speech | S | Row 40. | |
+| 67 | Bar chart unit and caption (4,289; 423; ranges 8 to 116, 11 to 106; baseline years; median zero) | S | Recomputed from S2: 4,289; 423; 7.86-115.52; 10.78-106.10; medians zero in 3 to 7 of 8 or 9 years a month. | |
+| 68 | Twelve "usual" figures and twelve values | S | All reproduce. | |
+| 69 | June range 0 to 0.96 | **W** | S2: 0.9549. | [0, 0.95] |
+| 70 | March range 1.59 to 10.47 | **W** | S2: 10.46497. | [1.59, 10.46] |
+| 71 | The other ten ranges | S | All reproduce. | |
+| 72 | Body chart: threshold 650 g, rows, SDs 94, 95, 78 | S | "approaching or falling below 650 g"; 94.3, 95.0, 78.0. | |
+| 73 | Caption: "the number for Alaska is not given" | O | The paper gives it for all ages: "Weight (n = 90)"; only the adult number behind 711 g is not stated. | "219 healthy and 402 California birds weighed, and 90 Alaskan birds of all ages." |
+| 74 | Opening picture caption | S | Winter birds have white cheeks and throat (dark crown). | |
+
+### Part B: the first review's 54 marks
+
+None is left simply as it was. These were resolved with wording that brings a new fault:
+
+| First review row | New fault | This table |
+|---|---|---|
+| 9, 110 (Whittier) | "and his family", which the marker's sources do not say; the review's own replacement | 54, 55 |
+| 73 (two ways) | "empty the sea of them" kept after adding fish movement | 3 |
+| 76 (copepods) | "offshore" for "shelf"; the review's own replacement | 7 |
+| 83 (pollock) | still framed as not fitting | 19 |
+| 89 (verdict, and the plankton verdict asked for) | "has not been tested"; "measures disagree" | 21, 11 |
+| 94 (candour) | "it" points to the wrong thing | 39 |
+| 107 (big fish row) | "not what it ate" is false; the review's own replacement | 51 |
+| 124 (source list) | Suryan and UW 2020 added; the new California paragraph's study (Gibble) is missing | 61 |
+
+Not a mark but asked for by the first review and not done: the moving-fish idea is in no scorecard row.
+
+The review file's header says "the draft mark taken off"; `murres.js` still says `reviewed: false`. The flag is
+right; the sentence is wrong. It should stay false until the marks here are resolved.
+
+### Part C: scorecard against verdict lines
+
+The verdict **words** agree in all seven rows (Holds, Not found, Weakened, Holds, Open, Open, Open).
+The scope and kind do not agree word for word, though `docs/recipes/story.md` requires it ("built from the verdict
+lines, word for word").
+
+| Row | Chapter line | Scorecard | Disagreement |
+|---|---|---|---|
+| Starved | "Measured, this event. The birds starved." | "Measured, this event: about a hundred birds examined" | adds a number; harmless |
+| Disease | "No disease was found that explains it" | "This event, for the birds examined" | the row has a limit the chapter lacks |
+| Toxins | "In Alaska poison was probably not the main cause; a part for it, there or in California, is not excluded" | "Alaska; harmful dose of saxitoxin unknown; California less clear" | different content |
+| Fish | "scarcer and poorer" | "scarce and lean" | different words; "lean" is narrower |
+| Plankton | "Plankton measured, its effect on the fish proposed, northern Gulf of Alaska, this event." | "Plankton measured, this event; the measures disagree" | loses the Gulf and "proposed" |
+| Big fish | "Modelled and proposed, Gulf of Alaska. It fits a model of the cod's hunger." | "A projection; the cod's hunger, not what it ate" | loses the Gulf; contradicts the chapter's cod stomachs |
+| Storms | "Proposed for the murres; tested only on another bird, Washington to California" | "Another bird, the winter before" | loses "proposed for the murres" |
+
+Fairness: the seven verdict words are defensible. Fish movement is a proposed idea with no verdict. The big-fish
+chapter gives the case against and omits the two pieces of indirect support (row 18). Scope and kind are stated in
+each line; the big-fish line should say that stomachs were measured.
+
+### Numbers asked for
+
+| Number | Result |
+|---|---|
+| 95% ranges | 22 of 24 end points reproduce; June high is 0.95, March high 10.46 |
+| 22,800, April 1970 | confirmed, Piatt |
+| 9,148 carcasses | confirmed, Jones; the range given for them is wrong |
+| 13 colonies, about four million, by 2022 | confirmed, Renner abstract and UW 2024 |
+| Two decades after 1986 | confirmed, as Piatt reports it |
+| Pollock nearly doubled 2013 to 2015 | confirmed as Arimitsu reports it (from Dorn 2019, not opened) |
+| 120,000 fish, 1981 to 2011 | confirmed, abstract |
+| 37 percent, eastern Bering Sea arrowtooth | confirmed, a projection |
+
+### Verdict
+
+**Not yet publishable; the faults are sentence-level and the frame holds.** 74 rows: **S 49, O 14, U 5, W 6**.
+
+By row number: **W** 7, 28, 32, 51, 69, 70; **U** 16, 21, 54, 55, 63; **O** 3, 5, 9, 11, 17, 19, 20, 22, 25, 31,
+39, 50, 56, 73. Rows 54 and 55 are one claim in two places.
+
+### Not checked in the second pass
+
+- Van Hemert beyond the abstract (the NOAA copy and the USGS page answered 403): the 16 of 44, the 5 of 12, and
+  what it says about California.
+- Inside Climate News (403): whether it says Irons's family counted.
+- Renner beyond the abstract, including how 13 colonies become four million; Holsman and Aydin beyond the
+  abstract; von Biela beyond the abstract.
+- Dorn 2019 (pollock), the Bailey 1971 report of 1970, the Barents Sea study.
+- The Kodiak die-off paper (Wilson Journal of Ornithology 133): the page came back empty. It may report stomach
+  contents or storms.
+- No systematic search for tests of the predation or storm ideas after 2021; one or two searches each found none.
+- The page was not looked at: whether the intervals, the threshold line and the tables render and fit a phone.
+- The form of the story, links, and the unchanged sentences of the first four chapters were not re-reviewed.
