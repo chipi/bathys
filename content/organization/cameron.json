@@ -29,7 +29,10 @@
       "key": "depth_reached",
       "label": "Depth reached",
       "value": "10,908 m",
-      "sources": []
+      "sources": [
+        "s7",
+        "s6"
+      ]
     },
     {
       "key": "partners",
@@ -84,6 +87,12 @@
       "label": "The Oceanography Society: Implosion in the Challenger Deep: Echo Sounding With the Shock Wave",
       "url": "https://tos.org/oceanography/article/implosion-in-the-challenger-deep-echo-sounding-with-the-shock-wave",
       "kind": "report"
+    },
+    {
+      "id": "s7",
+      "label": "DEEPSEA CHALLENGE expedition journal: We Just Did the Impossible",
+      "url": "https://deepseachallenge.com/expedition-journal/we-just-did-the-impossible/",
+      "kind": "participant"
     }
   ],
   "relations": []
