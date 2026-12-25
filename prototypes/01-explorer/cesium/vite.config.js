@@ -36,4 +36,7 @@ function mountsPlugin() {
   };
 }
 
-export default defineConfig({ plugins: [mountsPlugin()], server: { host: true, fs: { allow: ['..'] } }, preview: { host: true }, build: { target: 'esnext', chunkSizeWarningLimit: 6000 } });
+// day.html reads the running extension through this: one origin, as the product has, and the platform sends no CORS headers.
+const proxy = { '/api': process.env.OCEAN_SERVER || 'http://127.0.0.1:18770' };
+
+export default defineConfig({ plugins: [mountsPlugin()], server: { host: true, fs: { allow: ['..'] }, proxy }, preview: { host: true, proxy }, build: { target: 'esnext', chunkSizeWarningLimit: 6000 } });

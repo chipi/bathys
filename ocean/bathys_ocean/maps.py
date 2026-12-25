@@ -1,6 +1,6 @@
-"""Routes 3, 18, 19 and 20 of TA §contracts/route-table: the daily maps.
+"""Routes 3, 18, 19 and 20 of TA §contracts/route-table, the daily maps, and the day file (D95).
 
-The files are opened for reading only; ``tiles.py`` writes them.
+The files are opened for reading only; ``tiles.py`` and ``dayfile.py`` write them.
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ from pydantic import BaseModel
 from sqlalchemy import and_, func, select
 from sqlalchemy.engine import Connection, RowMapping
 
-from . import tiles
+from . import dayfile, tiles
 from .tables import (
     ocean_dataset as dataset,
     ocean_evidence as evidence,
@@ -214,6 +214,48 @@ def tile(
     if etag in request.headers.get("if-none-match", ""):
         return Response(status_code=304, headers=headers)
     return Response(content, media_type="image/png", headers=headers)
+
+
+@router.get(
+    "/day-files/{day}",
+    response_class=Response,
+    responses={
+        200: {"content": {"application/octet-stream": {}}},
+        404: {"description": "No such day or revision"},
+    },
+)
+def day_file(request: Request, day: date, rev: str | None = None) -> Response:
+    """Without ``rev``, the day's newest file, to be revalidated; with it, that file for good."""
+    gone = HTTPException(404, f"no day file for {day}", NO_STORE)
+    if rev is not None and not _REV.fullmatch(rev):
+        raise gone
+    root = tiles.maps_dir()
+    try:
+        held = dayfile.current(root, day)
+        if held is None:
+            raise gone
+        stmt = (
+            select(evidence.c.id)
+            .join(dataset, dataset.c.dataset_id == evidence.c.dataset_id)
+            .where(
+                evidence.c.id == held["evidence_id"],
+                evidence.c.obs_date == day,
+                dataset.c.show == "yes",
+            )
+        )
+        if read(lambda conn: conn.execute(stmt).first()) is None:
+            raise gone
+        content = (dayfile.day_dir(root, day) / f"{rev or held['rev']}.bin.gz").read_bytes()
+    except FileNotFoundError as exc:
+        raise gone from exc
+    except OSError as exc:
+        raise HTTPException(503, "the day file cannot be read", NO_STORE) from exc
+    etag = f'"{rev or held['rev']}"'
+    headers = {"Cache-Control": PICTURE if rev else DAILY, "ETag": etag}
+    if etag in request.headers.get("if-none-match", ""):
+        return Response(status_code=304, headers=headers)
+    headers["Content-Encoding"] = "gzip"
+    return Response(content, media_type="application/octet-stream", headers=headers)
 
 
 @router.get("/maps/{variable}", response_model=Days)

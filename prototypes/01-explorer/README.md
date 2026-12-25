@@ -996,3 +996,14 @@ origin, so it is placed on an east-north-up frame at that point, on the seafloor
 NOAA gives 635 m). It is the deepest tier of a place of interest (RFC-010), shown working. Interim use for this
 non-commercial work, credited "NOAA Ocean Exploration" (owner, 2026-12-24). Of NOAA's 15 models only this one has a
 position from NOAA itself; five are withheld to protect the wrecks (docs/research, NOAA Ocean Exploration note).
+
+## One day from one file (cesium/day.html)
+
+A proof of the day file (`docs/wip/findings/day-file.md`): one day of sea surface temperature fetched as one file,
+coloured and read under the cursor in the browser. It needs the extension serving on port 18770 (`ocean/README.md`,
+"Day files"; `OCEAN_SERVER` names another address) and none of the generated tiles.
+
+```bash
+npm run dev    # in cesium/, then open /day.html
+```
+

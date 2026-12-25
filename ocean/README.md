@@ -100,6 +100,17 @@ The render adds the dataset's row with `show` at `to_verify`, and the map routes
 
 The public server only reads `maps/`; a deployment mounts it read-only there.
 
+## Day files
+
+A proof beside the tiles (D95; `docs/wip/findings/day-file.md`). `day-file` writes one stored day as one file of
+values, `$OCEAN_DATA_DIR/maps/day/{day}/{rev}.bin.gz` (the format is at the top of `bathys_ocean/dayfile.py`),
+and writes its `ocean_run` row. `GET /api/app/ocean/day-files/{day}` answers the newest one and, with `?rev=`, a
+given one for good; the dataset is cleared with `dataset-show` as for the maps.
+
+```bash
+.venv/bin/python -m podcast_scraper.cli day-file --day 2026-07-31
+```
+
 ## Routes
 
 All are `GET` under `/api/app/ocean` (TA §contracts/route-table): `/places/{place_id}/timeline` (route 8),
