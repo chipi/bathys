@@ -7,6 +7,7 @@
   collection: "Data stories",
   published: "25 December 2026",
   reviewed: true,
+  hero: ["img/stories/sst-2023-open.jpg", "Two blocks of open sea cut open on a bright calm day, each with a warm top layer over cooler water; the layer on the right is thinner, and a small buoy floats on it", "A summer sea in light wind: the sun's heat stays in a thin layer on top. A picture of the idea in the North Atlantic; depths are not to scale. Bathys illustration"],
   evidence: {
     sombrero: ["At one coral restoration site off the Florida Keys, every coral was found dead on 20 July 2023.", "A site visit by the Coral Restoration Foundation's own teams, reported by its restoration programme manager; no count of colonies is given", "Coral Restoration Foundation, July 2023"],
     peak: ["In one record of the sea outside the polar regions, 31 July 2023 passed the previous daily high, set in March 2016, and August reached 20.98 °C.", "ERA5, a computer reconstruction from observations, giving the temperature about 10 m down, 60°S to 60°N", "Copernicus Climate Change Service, August and September 2023"],

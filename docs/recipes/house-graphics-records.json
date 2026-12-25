@@ -648,5 +648,45 @@
   "check": "By eye against the brief: brown and white upright birds with slender pointed bills on a ledge, more beyond, two in flight, no text. Not compared with a reference photograph and not seen by a reviewer: bill shape, the flying birds' proportions and the feet are unchecked.",
   "checked_by": "the coordinating session",
   "modifications": "PNG to JPEG"
+ },
+ "story-antarctic-ice-open": {
+  "model": "nano_banana_3",
+  "job_id": "f9907242-0f8f-4625-8274-3227100d0a08",
+  "prompt": "The opening-picture brief in the story's source pack, as corrected by its review, with the fixed words of the style.",
+  "check": "By eye against the brief: Sea ice with a lead under a low sun, a deep cold layer, a level boundary high in the picture, slightly warmer water below in violet that stops at the continental slope, one float; nothing red; no text. The land ice at the left edge reads as an ice cliff, which the brief did not ask for. Not seen by a reviewer.",
+  "checked_by": "the coordinating session",
+  "modifications": "PNG to JPEG"
+ },
+ "story-sst-2023-open": {
+  "model": "nano_banana_3",
+  "job_id": "c11fff1d-092d-4fb2-855a-02ddbca55048",
+  "prompt": "The opening-picture brief in the story's source pack, as corrected by its review, with the fixed words of the style.",
+  "check": "By eye against the brief: Two blocks of the same size in daylight, each with a lighter top layer over darker water, a buoy on the right; no text. The right-hand layer is only slightly thinner than the left, less than the fifth asked for; the caption says depths are not to scale. Not seen by a reviewer.",
+  "checked_by": "the coordinating session",
+  "modifications": "PNG to JPEG"
+ },
+ "story-vents-open": {
+  "model": "nano_banana_3",
+  "job_id": "a14cd869-068a-45dd-9516-ce5e91df8d71",
+  "prompt": "The opening-picture brief in the story's source pack, as corrected by its review, with the fixed words of the style.",
+  "check": "By eye against the brief: Glossy black lobate lava, nearly bare; a shimmer from cracks; a few small white tubes with red tips, limpets, two crabs; one lamp beam; no chimneys, no thickets, no cavity under a slab, no text. The beam comes from above like light from the surface, which the caption corrects by naming a lamp. Not seen by a reviewer.",
+  "checked_by": "the coordinating session",
+  "modifications": "PNG to JPEG"
+ },
+ "story-reef-2016-open": {
+  "model": "nano_banana_3",
+  "job_id": "f37ce82b-0a36-4672-9357-4c0ff6591a35",
+  "prompt": "The opening-picture brief in the story's source pack, as corrected by its review, with the fixed words of the style.",
+  "check": "By eye against the brief: An oblique view from the air with a wing strut; several reefs, each with broad white patches mottled with brown and tan, none wholly brown; no handwriting, numbers or signature. Not seen by a reviewer.",
+  "checked_by": "the coordinating session",
+  "modifications": "PNG to JPEG"
+ },
+ "story-sealab-open": {
+  "model": "nano_banana_3",
+  "job_id": "25459dc4-179a-4852-bbff-a2c31ed68dae",
+  "prompt": "The opening-picture brief in the story's source pack, as corrected by its review, with the fixed words of the style.",
+  "check": "By eye against the brief: A long white cylinder on a frame with a conning tower and round ports, cut open on a warm-lit room with four men in trunks; a cage with a diver on a ladder; two divers in black suits and gloves bolting a triangle; hoses running up; scorpionfish; murk; no text. Against the brief: the cage stands beside the hull, not under it, and the divers carry back-mounted cylinders where the sets had breathing bags; the caption says so. Not seen by a reviewer.",
+  "checked_by": "the coordinating session",
+  "modifications": "PNG to JPEG"
  }
 }

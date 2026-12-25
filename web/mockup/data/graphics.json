@@ -639,5 +639,75 @@
    "url": "",
    "licence": ""
   }
+ },
+ "story-antarctic-ice-open": {
+  "file": "img/stories/antarctic-ice-open.jpg",
+  "aspect": "3:2",
+  "style": "luminous cross-section",
+  "tool": "image model",
+  "date": "2026-12-25",
+  "labels": [],
+  "note": "Winter, off the Weddell Sea side of Antarctica: cold, fresher water lies over warmer, saltier water. Not the sea of the story's opening, where the heat did not rise. Bathys illustration, not to scale",
+  "reference": {
+   "file": "the story's source pack",
+   "url": "",
+   "licence": ""
+  }
+ },
+ "story-sst-2023-open": {
+  "file": "img/stories/sst-2023-open.jpg",
+  "aspect": "3:2",
+  "style": "encyclopedia cutaway",
+  "tool": "image model",
+  "date": "2026-12-25",
+  "labels": [],
+  "note": "A summer sea in light wind: the sun's heat stays in a thin layer on top. A picture of the idea in the North Atlantic; depths are not to scale. Bathys illustration",
+  "reference": {
+   "file": "the story's source pack",
+   "url": "",
+   "licence": ""
+  }
+ },
+ "story-vents-open": {
+  "file": "img/stories/vents-open.jpg",
+  "aspect": "3:2",
+  "style": "luminous cross-section",
+  "tool": "image model",
+  "date": "2026-12-25",
+  "labels": [],
+  "note": "Bare lava and the first settlers at a deep vent, lit by a lamp. Bathys illustration, not a view of one place",
+  "reference": {
+   "file": "the story's source pack",
+   "url": "",
+   "licence": ""
+  }
+ },
+ "story-reef-2016-open": {
+  "file": "img/stories/reef-2016-open.jpg",
+  "aspect": "3:2",
+  "style": "logbook",
+  "tool": "image model",
+  "date": "2026-12-25",
+  "labels": [],
+  "note": "Bleached northern reef from the air, March 2016. Bathys illustration, not a record of particular reefs",
+  "reference": {
+   "file": "the story's source pack",
+   "url": "",
+   "licence": ""
+  }
+ },
+ "story-sealab-open": {
+  "file": "img/stories/sealab-open.jpg",
+  "aspect": "3:2",
+  "style": "luminous cross-section",
+  "tool": "image model",
+  "date": "2026-12-25",
+  "labels": [],
+  "note": "Sealab II on the seabed, with the hull cut open. The inside, the divers' breathing sets and the place of the cage are simplified: the cage hung under the hull, and the sets had breathing bags, not the cylinders drawn. Bathys illustration",
+  "reference": {
+   "file": "the story's source pack",
+   "url": "",
+   "licence": ""
+  }
  }
 }

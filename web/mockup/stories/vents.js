@@ -7,6 +7,7 @@
   collection: "The deep",
   published: "25 December 2026",
   reviewed: true,
+  hero: ["img/stories/vents-open.jpg", "Fresh black lava on the deep seafloor in a lamp's beam: a few small white tubes with red tips, tiny limpets, two white crabs, and warm water shimmering from a crack", "Bare lava and the first settlers at a deep vent, lit by a lamp. Bathys illustration, not a view of one place"],
   evidence: {
     paved: ["On 29 April 2025 researchers in the submersible Alvin found the Tica vent, alive the day before, covered in fresh lava.", "Dives in the submersible Alvin on 28 and 29 April 2025, about 2,500 m down on the East Pacific Rise near 9°50′N", "University of Delaware UDaily, May 2025"],
     cleared: ["A January 2006 eruption destroyed the vent communities between 9°48′ and 9°52′N; those at 9°47′N and further south survived.", "Cruises to the same vents before and after, with colonisation surfaces set out from five months after the eruption", "Mullineaux et al. 2020, Proceedings of the Royal Society B"],

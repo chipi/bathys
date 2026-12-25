@@ -7,6 +7,7 @@
   collection: "Data stories",
   published: "25 December 2026",
   reviewed: true,
+  hero: ["img/stories/reef-2016-open.jpg", "A drawn view from an aircraft over reefs in blue-green water, each one patched with white among brown and tan", "Bleached northern reef from the air, March 2016. Bathys illustration, not a record of particular reefs"],
   evidence: {
     flight: ["An aerial survey of more than 500 northern reefs found four with no bleaching.", "Terry Hughes of James Cook University, reporting the flights, in the research centre's release of 29 March 2016, 'Coral Bleaching Taskforce documents most severe bleaching on record'", "ARC Centre of Excellence for Coral Reef Studies, 29 March 2016"],
     escaped: ["In 2016, 8.9 percent of surveyed reefs had no bleaching, against 42.4 percent in 2002 and 44.7 percent in 1998.", "Reefs scored from light aircraft and a helicopter: 1,156 in 2016, on ten days from 22 March to 17 April; 631 in 2002 and 638 in 1998. 'No bleaching' means under 1 percent of corals", "Hughes et al. 2017, Nature (accepted manuscript)"],

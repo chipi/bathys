@@ -7,6 +7,7 @@
   collection: "Living under the sea",
   published: "25 December 2026",
   reviewed: true,
+  hero: ["img/stories/sealab-open.jpg", "A white steel cylinder on a frame on a murky seabed, cut open to show four men in a cramped lit room; a diver climbs from a cage into the hull, and two divers in gloves bolt a small triangle together at a table", "Sealab II on the seabed, with the hull cut open. The inside, the divers' breathing sets and the place of the cage are simplified: the cage hung under the hull, and the sets had breathing bags, not the cylinders drawn. Bathys illustration"],
   evidence: {
     plan: ["The plan for Monday 20 September 1965 listed 17 diving jobs, and it often took ten hours to get five pairs of divers into the water.", "A printed Plan of the Day and an aquanaut's own account of the routine, with an average dive of about 45 minutes", "M. S. Carpenter, chapter 26 of the Project Sealab Report"],
     team2: ["Team 2 logged some 98 hours 50 minutes of diving in 13 diving days.", "The team's own total for its ten men, given while reporting on one of the breathing rigs; the share per man is our division", "Arawak evaluation, Team 2, in the Project Sealab Report"],

@@ -7,6 +7,7 @@
   collection: "Data stories",
   published: "25 December 2026",
   reviewed: true,
+  hero: ["img/stories/antarctic-ice-open.jpg", "A cut through the Southern Ocean in winter: broken sea ice on top, a deep cold layer, and slightly warmer water below it, with one float", "Winter, off the Weddell Sea side of Antarctica: cold, fresher water lies over warmer, saltier water. Not the sea of the story's opening, where the heat did not rise. Bathys illustration, not to scale"],
   evidence: {
     gohl: ["The leader of an expedition on the research ship Polarstern said he had never seen such an ice-free situation there.", "Karsten Gohl, on a seventh visit since 1994, speaking of the continental shelf around the Bellingshausen Sea in February 2023", "Alfred Wegener Institute release of 10 February 2023, as reprinted by ScienceDaily"],
     feb8: ["On 8 February 2023 the institute put Antarctic sea ice at 2.20 million square kilometres, already below the record of the year before.", "The institute's own satellite reading on that day, before the season's lowest point", "Alfred Wegener Institute release of 10 February 2023, as reprinted by ScienceDaily"],
