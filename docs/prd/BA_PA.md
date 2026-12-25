@@ -1,6 +1,6 @@
 # BA_PA — Product reference
 
-> **Status** · v0.6 · 2026-12-25  
+> **Status** · v0.7 · 2026-12-25  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-01 Vision, BA-02 Project Concept, the owner's decisions of 2026-12-23 to 2026-12-25, ADR-002,
 > the mock-up (`web/mockup/`)
@@ -131,7 +131,8 @@ ocean is global"; BA-02 §5.)
 **For every dataset you can see its provider, its licence, its credit
 and where to get it.** Bathys shows where every number comes from
 (owner, 2026-12-23; the anchor keeps its earlier name) and
-redistributes no provider data: no public API and no dataset downloads.
+offers no public API and no dataset downloads; a page receives a provider's values only where that dataset's terms
+allow it (D95).
 The routes its own pages read are limited by design and are not offered
 to others (D13): they cannot be made private, so what they limit is how
 much anyone gets and how fast. A source whose terms are not read or do
@@ -150,10 +151,10 @@ search are never sent anywhere (D50). (BA-02 §1, §11; owner,
 ### drafting-is-disclosed
 
 **Where a language model drafted or a machine translated what you read,
-Bathys says so.** Drafted prose is reviewed by the owner before it
-ships, every such text records how it was made and with what, and the
+Bathys says so.** Drafted prose passes an independent scientific review
+before it ships, every such text records how it was made and with what, and the
 Colophon says so. Claims and numbers about the ocean are never taken
-from a model. (ADR-002.)
+from a model. (ADR-002, ADR-018.)
 
 ### in-your-language
 
@@ -246,6 +247,9 @@ no source at all is absent (D19), and neither shows a stand-in. (BA-02 §11; BA-
 
 ## Changelog
 
+- v0.7 · 2026-12-25 · Drafted prose passes an independent scientific review before it ships; the owner's review of each
+  piece is not required (D102, ADR-018). No downloads and no public API; values reach a page only where a
+  dataset's terms allow it (D95).
 - v0.6 · 2026-12-25 · The record in V1 starts in 2020 (D93).
 - v0.5 · 2026-12-25 · The Lab after V1, its instruments in Science (D44); the state of each data block (D35) and the
   named baseline (D37); the checked date on an entry and no list of corrections (D42); search words never sent (D50);

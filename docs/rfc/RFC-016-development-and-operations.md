@@ -1,6 +1,6 @@
 # RFC-016 — Development and operations: layout, gates, local environment and the platform pin
 
-> **Status** · Draft v0.9  
+> **Status** · Draft v0.10  
 > **TA anchor** · TA §components/stack-folder · TA §components/ocean-extension · TA §components/web-app · TA §constraints/public-only · TA §constraints/one-way-dependency · TA §stack  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-004](RFC-004-content-model.md), [RFC-017](RFC-017-the-spike.md), RFC-015 (the web application), ADR-013, ADR-015, [path to build](../wip/2026-12-24-path-to-build.md) §7.2  
 > **Closes into** · ADR (pending)  
@@ -55,7 +55,8 @@ is its practice in general terms, with no file, line or commit.
 - No new dependency without the owner's approval. Approved: the web
   framework (SvelteKit with its static adapter) and what the extension needs
   to install into the platform (D23); a local web server (Caddy, as a
-  container) and an image library (Pillow) (D78); and, as development
+  container) and an image library (Pillow) (D78), which no package declares since
+  the picture-tile code was removed (D96); and, as development
   dependencies of the web app only, ESLint and Prettier with their Svelte
   plugins, svelte-check with Node's type definitions, Vitest and Ajv (D81);
   and black, isort and flake8 as development tools of the extension (D88).
@@ -77,9 +78,9 @@ is its practice in general terms, with no file, line or commit.
 - Format and lint of the Python code with black, isort and flake8 (D88;
   `ocean/requirements-lint.txt`), and a secret scan with gitleaks.
 - `scripts/content_check.py`, `scripts/stack_test.sh`,
-  `scripts/mockup_provenance.py`, `scripts/score_images.py` and
-  `scripts/content_from_mockup.mjs`, which is retired for the 43 entries since
-  their files are their only home (D84).
+  `scripts/mockup_provenance.py` and `scripts/score_images.py`. The converter
+  from the mock-up is removed, since the files are the only home of what has
+  moved (D84, D101).
 
 Not built:
 
@@ -117,7 +118,7 @@ this.
 |---|---|---|
 | `docs-check` | Markdown lint, `scripts/docs_check.sh`, the strict build | Python 3 and `markdownlint` |
 | `web-check` | Format check, lint, `svelte-check`, Vitest and the production build | Node 22.17 or later of the 22 line, 24, or 26 and later (`web/package.json`); no platform |
-| `content-check` | `scripts/content_check.py` with the source check off: schemas, links by id, picture ids and `sample` marks | A Python with `jsonschema` |
+| `content-check` | `scripts/content_check.py` with the source check off (schemas and links by id), then the check's own tests | A Python with `jsonschema` and `pytest` |
 | `ocean-check` | `format-check`, `lint` and the extension's tests, the migration check among them, on a database made for the run (`test-db-up`, `test-db-down`) | `ocean/.venv` and a container engine |
 | `stack-test` | The built site, the server in the public posture and the web server of `stack/`, with three browser checks | `ocean/.venv`, a container engine and Playwright |
 | `secret-scan` | gitleaks on the history and on changes to tracked files; fails on a tracked `.env` | `gitleaks` |
@@ -129,9 +130,15 @@ Proposed and not built: a type check in `ocean-check`;
 provenance and credits (RFC-007) in `content-check`; translation staleness
 (RFC-013) once a second language is built, after V1; the unit tests of the two
 instruments (RFC-018) with their code; a `lighthouse` target for the mobile
-performance gate. The source check is off because no fact of the 43 entries
-names its own source yet (D83); the facts are sourced in the files (D84), and
-turning the check on is Part 1's (RFC-017, trade-offs).
+performance gate. The source check is off because no fact of a catalogue file
+names its source yet (D83); the facts are sourced in the files (D84), in
+parallel with review.
+
+**The release check** is `content_check.py` with the source check on (TA
+§contracts/curated-files, "What the checks ask"). While the site is built,
+pages show unsourced entries and nothing is at a public address; a release
+build fails on any unsourced fact (D99). No make target or workflow runs the
+release check, and no release build exists.
 
 The platform and the player give the pattern. The platform has `format-check`,
 `lint`, `test-db-up`, `ci-fast` and `ci` (`Makefile:315`, `:319`, `:1553`,
@@ -253,7 +260,8 @@ A part of the build is done when:
 - TA and the code agree, and an RFC it settles is closed;
 - a page it adds matches the mock-up on a phone and a desktop;
 - every picture, number and text it shows has its source, and what has no
-  source yet is absent, never sample (D19).
+  source yet is absent, never sample (D19);
+- for part 1, the release build passes (D99).
 
 A part that is done is not released on its own: there is one V1 release.
 
@@ -331,6 +339,8 @@ that need the platform are shown green on real code at part 2.
 
 ## Changelog
 
+- v0.10 · 2026-12-25 · A release build refuses unsourced facts while the build shows them; part 1 is done when it passes
+  (D99). The converter is removed (D101); Pillow is approved and not declared (D96).
 - v0.9 · 2026-12-25 · The build tools at their current major versions and the Node versions they need (D89).
 - v0.8 · 2026-12-25 · Consolidation (D82 to D84, D88): six workflows, the content
   gate and the secret scan among them; Python format and lint, `ci-fast` and `ci`

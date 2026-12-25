@@ -90,9 +90,12 @@ every paper a verdict rests on; an abstract may carry a printed claim only when 
 ### 3. Write it in the one shape
 
 One file, `web/mockup/stories/<id>.js`, loaded by a `<script>` line in `stories.html` and shown at
-`stories.html?id=<id>`. A rewrite keeps the story's id and address. `collection` is one of the four the index
-holds (Cousteau; Living under the sea; The deep; Data stories); a story that fits none is reported, not given a
-new one. Every address linked is opened first, to see that it shows the entry meant.
+`stories.html?id=<id>`. A rewrite keeps the story's id and address. `collection` is one of three: Living under
+the sea; The deep; Data stories. No story is filed under Cousteau: that material is told as feature articles
+(D90, a row of the [owner's decisions](../wip/2026-12-24-owner-decisions.md)), and whether the index keeps a
+Cousteau row that leads to them is open (O105). V1 needs twelve stories
+([ADR-017](../adr/ADR-017-twelve-stories-cousteau-as-feature-articles.md)). A story that fits no collection is
+reported, not given a new one. Every address linked is opened first, to see that it shows the entry meant.
 
 ```js
 (window.STORIES = window.STORIES || {})["<id>"] = {
@@ -189,7 +192,11 @@ value and caption marked supported, overstated, unsupported or wrong against pag
 replacement of the same length. The form: does it read as a different thing from the feature articles and science
 articles near it; does each chapter advance the argument; are the verdicts fair to the literature and is an idea
 missing; are the exhibits honest; how much is shared with other articles. The review is filed beside the pack as
-`…-review.md`. Every mark other than "supported" is resolved, and only then is the story given `reviewed: true`. A story says "a draft, not yet reviewed" unless it carries exactly that, so a mark left out cannot claim a review.
+`…-review.md`. Every mark other than "supported" is resolved, and only then is the story given `reviewed: true`. This
+review is
+the release gate; the owner's own review of a story is not required
+([ADR-018](../adr/ADR-018-independent-review-is-the-release-gate.md), D102). A story says "a draft, not yet reviewed"
+unless it carries exactly that, so a mark left out cannot claim a review.
 
 ## Verification
 

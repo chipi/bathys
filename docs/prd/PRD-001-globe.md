@@ -1,7 +1,8 @@
 # PRD-001 — Globe
 
-> **Status** · Draft v0.4 · 2026-12-25  
-> **Sources** · BA-02 §3, ADR-011, the owner's decisions D2, D8, D15, D17 to D20, D29, D30, D32, D35, D51, D57, D93, D95,
+> **Status** · Draft v0.5 · 2026-12-25  
+> **Sources** · BA-02 §3, ADR-011, the owner's decisions D2, D8, D15, D17 to D20, D29, D30, D32, D35, D51, D57, D59,
+> D93, D95, D105,
 > the mock-up (`web/mockup/explore.html`, the globe on `index.html`)  
 > **Audiences** · curious-non-specialist, diver, student-researcher (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher)  
 > **Promises** · a-way-down, the-ocean-today, evidence-on-every-claim (PA §promises/a-way-down, PA §promises/the-ocean-today, PA §promises/evidence-on-every-claim)  
@@ -49,7 +50,9 @@ places (depth zones, places, dive sites); and vessels and instruments (research 
 where its data comes from, on a phone as on a desk. Currents and chlorophyll are the whole planet's surface, a day at
 a time. A layer joins the panel only when its source is real and its terms are read; the protected areas wait until
 their provider's current terms are read in full. Until then a layer is absent, never drawn from sample data. A switch
-with nothing to draw at this height, or below the water, says so in words and draws nothing in its place.
+with nothing to draw at this height, or below the water, says so in words and draws nothing in its place. The Argo
+floats are a layer she turns on: it is off when the Globe opens. The heatwave layer opens on the 1982-2011 baseline and
+follows the one the address carries.
 
 What changes from day to day, the maps of the ocean and the things reported on it, is read from Bathys as she looks,
 and shows whether it is current, late or unavailable. A day's map arrives as its values and is coloured on her own screen, so the value under her cursor is read from the very numbers she is looking at. A protected area is
@@ -105,7 +108,8 @@ that waits for its source leaves that planet emptier.
 - The panel over the Globe on a phone covers the whole screen, as it does in the Atlas; whether enough of the planet
   stays with the reader there is untested. The open panel has no address of its own (open, not in the register).
 - The mock-up still draws water temperature below the surface, which is after V1, and no state mark for late data.
-- Which of the two heatwave baselines the Globe's heatwave layer draws is not decided (not in the register).
+- The highlights, on when the Globe opens, hold one float at work, while the floats layer is off; whether that
+  highlight stands as it is drawn is not decided (not in the register; see O50).
 - Whether sea ice and sea level layers, which BA-02 §3 names and the mock-up does not draw, join the layer panel.
 - Which dive sites the dive sites layer holds; the concept's list of a hundred is not drawn.
 - How a browser without three-dimensional graphics gets the Globe in two dimensions (PA
@@ -117,12 +121,14 @@ that waits for its source leaves that planet emptier.
 
 - [PRD-002](PRD-002-pulse.md), [PRD-003](PRD-003-stories.md), [PRD-004](PRD-004-atlas.md)
 - [BA_PA](BA_PA.md) · [BA_IA](../uxs/BA_IA.md)
-- [ADR-001](../adr/ADR-001-globe-engine-cesiumjs.md) · [ADR-010](../adr/ADR-010-static-tiles-on-own-origin.md) ·
+- [ADR-001](../adr/ADR-001-globe-engine-cesiumjs.md) · [ADR-016](../adr/ADR-016-day-file-and-static-ground-tiles.md) ·
   [ADR-011](../adr/ADR-011-v1-scope.md)
 - [RFC-010](../rfc/RFC-010-map-places-of-interest.md)
 
 ## Changelog
 
+- v0.5 · 2026-12-25 · Argo floats a layer off by default (D105); the heatwave layer's baseline is 1982-2011 (D59);
+  ADR-016 supersedes ADR-010.
 - v0.4 · 2026-12-25 · The scrubber starts in 2020 (D93); a day's map arrives as values coloured in the browser (D95).
   Open: the range choices (O110).
 - v0.3 · 2026-12-25 · Curated wrecks, reefs and vents only (D29); currents and chlorophyll at the surface, the water

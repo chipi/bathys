@@ -1,7 +1,7 @@
 # PRD-003 — Stories
 
-> **Status** · Draft v0.5 · 2026-12-25  
-> **Sources** · BA-02 §5, ADR-002, ADR-011, the owner's decisions D5, D18, D38, D39 and D90, the mock-up
+> **Status** · Draft v0.6 · 2026-12-25  
+> **Sources** · BA-02 §5, ADR-002, ADR-011, the owner's decisions D5, D18, D38, D39, D90 and D102, the mock-up
 > (`web/mockup/stories-index.html`, `stories.html`)  
 > **Audiences** · curious-non-specialist, diver, student-researcher (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher)  
 > **Promises** · a-way-down, evidence-on-every-claim, drafting-is-disclosed, works-for-everyone (PA §promises/a-way-down, PA §promises/evidence-on-every-claim, PA §promises/drafting-is-disclosed, PA §promises/works-for-everyone)  
@@ -23,11 +23,12 @@ to end has no page that does both.
 ## The experience
 
 Stories opens on one featured story, with its opening line, its number of chapters and its number of sources. Under
-it are three collections, each with a line on what is inside, how many stories it holds and whom they are credited to:
+it are collections of stories, each with a line on what is inside, how many stories it holds and whom they are
+credited to:
 Living under the sea, on the underwater habitats drawn to one scale; The deep, on vents, trenches and the
 midnight zone; and Data stories, on the measured record, heatwaves and sea ice. A mark beside each shows how deep in
 the ocean it goes. V1 needs twelve stories across them. Cousteau's material is not a shelf of stories: it is told as
-feature articles in the Atlas.
+feature articles in the Atlas. Whether a Cousteau row that leads to them stands beside the three is open (O105).
 
 A story is a long read. It opens on a photograph with its author named, then the title, the standfirst and the date of
 publication. A row of chapter names lets Lea jump; the hammerhead story runs from the school, through the seamount and
@@ -36,7 +37,7 @@ its Atlas page. A claim carries a small marker that opens the evidence: the clai
 A margin note says what a sentence alone would mislead about: a school is not a hunt. A chart sits where the text
 needs it, with the region, the average it is measured against and the product named under it. The story is read, at
 the reader's own pace, and nothing plays it for her. Where its words were drafted with a language model, Bathys says
-so, and the owner has reviewed them.
+so, and they have passed an independent scientific review.
 
 A dive or an expedition also carries a story inside its Atlas entry, told in dated beats (see
 [PRD-004](PRD-004-atlas.md)). With the Science Lens on, a word that Science explains is marked, and a note says what
@@ -90,10 +91,14 @@ story in V1 has only its telling to do so. The first six of each are written to 
 - [PRD-001](PRD-001-globe.md), [PRD-002](PRD-002-pulse.md), [PRD-004](PRD-004-atlas.md)
 - [BA_PA](BA_PA.md) · [BA_IA](../uxs/BA_IA.md)
 - [RFC-008](../rfc/RFC-008-guided-tours-and-narration.md)
-- [ADR-002](../adr/ADR-002-machine-translation-and-drafted-text.md) · [ADR-011](../adr/ADR-011-v1-scope.md)
+- [ADR-002](../adr/ADR-002-machine-translation-and-drafted-text.md) · [ADR-011](../adr/ADR-011-v1-scope.md) ·
+  [ADR-017](../adr/ADR-017-twelve-stories-cousteau-as-feature-articles.md) ·
+  [ADR-018](../adr/ADR-018-independent-review-is-the-release-gate.md)
 
 ## Changelog
 
+- v0.6 · 2026-12-25 · The release gate for drafted prose is the independent scientific review (D102, ADR-018); ADR-017
+  records twelve stories.
 - v0.5 · 2026-12-25 · Twelve stories in place of eighteen, and Cousteau's material as feature articles in the Atlas
   (D90). Open: O105.
 - v0.4 · 2026-12-25 · Consolidation (D60): the Lens leads to a science article,

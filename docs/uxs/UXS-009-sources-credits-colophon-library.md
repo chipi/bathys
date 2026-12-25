@@ -1,11 +1,11 @@
 # UXS-009 — Sources and credits, Credits, Colophon and Library
 
-> **Status** · Draft v0.3 · 2026-12-25  
+> **Status** · Draft v0.4 · 2026-12-25  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/sources.html`, `credits.html`,
 > `colophon.html`, `library.html`, `prov.js`, `mockup.js`, `base.css`, `flavors.css`, and the records in `data/`)  
 > **IA anchor** · IA §surfaces/data · IA §url-structure · IA §shell-regions · IA §shared-tokens  
 > **Related PRD** · PRD-007  
-> **Related ADRs** · ADR-002, ADR-008, ADR-011  
+> **Related ADRs** · ADR-002, ADR-008, ADR-011, ADR-018  
 > **Related RFC** · RFC-007 (provenance records, licences and these pages), RFC-014 (sources and their freshness),
 > RFC-009 (what is measured)
 
@@ -155,7 +155,7 @@ A row stands in the table only for a source whose terms are read.
 | Sections | Renders, Profiles and charts, Diagrams, Generated illustrations, Writing, Fonts, Code, in that order, then What we measure. |
 | Item | No thumbnail: the name in bold, what it is, how it was made in the stamp style, and "On" with up to eight pages as links, then "and n more pages". |
 | Illustrations | One item for the set, not one per drawing: a name that carries the count ("39 illustrations for the Atlas"), a line saying what they are, and a stamp saying once that they are generated with an image model from written briefs and checked against reference photographs or descriptions, then where they are used. It prints no brief and no check note, and names no tool and no model (D49). The section's contents pill counts its items, not the drawings. |
-| Writing | Says that text is drafted with a language model and reviewed by the owner, and that facts cite their sources. |
+| Writing | Says that text is drafted with a language model and passed by an independent scientific review, and that facts cite their sources (D102). |
 | What we measure | A heading and one paragraph in `--ink`: page views and a few actions, counted without cookies, without storing anything in the browser and without personal data, on Bathys's own address. It has its contents pill like any section. |
 
 ### Library
@@ -215,6 +215,7 @@ Static appearance per state. No timing and no transitions.
 
 ## Changelog
 
+- v0.4 · 2026-12-25 · The Writing section names the independent review, not the owner's (D102, ADR-018).
 - v0.3 · 2026-12-25 · The Library by kind of source without audit codes, and datasets on Credits, specified where drawn
   and named where not (D47); the Colophon's one statement with its count and no brief (D49); non-commercial and
   no-derivatives items shown and marked (D48); the colour rule reworded (D46). O64 and O71 are closed. The pages,

@@ -1,6 +1,6 @@
 # RFC-002 — The pages' API: conventions, errors, paging, caching, versioning
 
-> **Status** · Draft v0.8  
+> **Status** · Draft v0.9  
 > **TA anchor** · TA §contracts/read-api · TA §contracts/route-table · TA §contracts/public-posture · TA §contracts/evidence-record · TA §constraints/rights-never-inferred · TA §constraints/own-origin-only  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-017](RFC-017-the-spike.md), RFC-011 (tiles), RFC-014 (sources), RFC-015 (the web application), ADR-013, PA §promises/open-data-with-terms  
 > **Closes into** · ADR (pending)  
@@ -126,10 +126,10 @@ a copier always does.
 | A series (route 2) | A window of days, with the default and the cap below |
 | Events and record layers (route 4 and the layer routes of TA) | A row cap, and `truncated` when the cap cut the list; for a layer at a low zoom, counts per cell in place of records |
 | A list with a `limit` (route 6) | A default and a maximum fixed in code |
-| A map day (the day file; the pilot's routes 3, 18, 19) | One day: its file, or one tile or cell as the pilot built them |
+| A map day (route 25) | One day: its file |
 | One event or one place (routes 5, 7, 8) | The thing asked for, and a count fixed in code on every list in it |
 | Record counts of places (route 9) | The ids the caller names, or every curated place up to a count fixed in code; the list is never longer than the curated places |
-| Days held (route 20) | First and last day, and the missing days of a window of at most 366 days, by default the last |
+| Days held (no route yet, D96) | Proposed: first and last day, and the missing days of a window of at most 366 days |
 | Dataset freshness (route 21) | One row per dataset that may be shown |
 
 The series is the case that needs numbers. The values are proposals:
@@ -148,7 +148,7 @@ The series is the case that needs numbers. The values are proposals:
   is not served. The route computes nothing.
 
 TA §contracts/route-table and §contracts/data-dictionary carry the step,
-the stored monthly values and the window of route 20, marked as proposals
+and the stored monthly values, marked as proposals
 of this RFC.
 
 A layer that shows the whole Earth draws density, not a million points.
@@ -184,14 +184,13 @@ read and allow it, and surface chlorophyll from NASA Ocean Colour is to verify
 ([RFC-011](RFC-011-tiles.md) §3). Where the terms forbid it, the map stays
 pictures, as D14 had it.
 
-The file's format and its route are being proved
-(`docs/wip/findings/day-file.md`) and are not in TA's route table yet. What the
-pilot built, routes 3, 18, 19 and 20, is in TA §contracts/route-table, marked to
-be replaced or reshaped; route 22, Pulse's picture, is open (O108). Sizes,
-latencies and a 30-day scrub of the pilot's tiles are measured on a laptop
-([RFC-017](RFC-017-the-spike.md), step 9, and its
-[findings](../wip/findings/spike-step-9.md)); no phone, slow link or shared
-cache is.
+The file and its route, route 25, are built (TA §contracts/daily-map-files;
+ADR-016). The pilot's routes 3, 18, 19 and 20 are removed (D96). Two things
+they did have no route now, and neither is designed: which days are held, and
+how a day's evidence reaches the page. Route 22, Pulse's picture, is open
+(O108). Sizes and timings of the day file are measured on a laptop
+([findings](../wip/findings/day-file.md)); no phone, slow link or shared cache
+is.
 
 The platform compresses nothing, and the web server does (step 8).
 
@@ -204,10 +203,9 @@ numbers are proposals to be measured.
 
 | Answer | Routes | Browser `max-age` | Shared `s-maxage` |
 |---|---|---|---|
-| Changes daily | 1, 2, 4 to 8, 10, 20, 21, 23 | 5 min | 15 min |
-| A frame, value or newest day file of a day that can still change | 3 and 19, preliminary or younger than 30 days; the day file | 5 min | 15 min |
-| A frame or value of a final day | 3 and 19, otherwise | 1 day | 7 days |
-| A picture or a day file under its revision | 18, 22; the day file | 1 year, `immutable` | 1 year |
+| Changes daily | 1, 2, 4 to 8, 10, 21, 23 | 5 min | 15 min |
+| The newest file of a day | 25 without `rev` | 5 min | 15 min |
+| A picture or a day file under its revision | 22; 25 with `rev` | 1 year, `immutable` | 1 year |
 | Weekly or monthly | 9, 11, 14 | 1 hour | 1 day |
 | The release check | 17 | `no-store` | `no-store` |
 | Errors | all | `no-store` | `no-store` |
@@ -215,28 +213,10 @@ numbers are proposals to be measured.
 A route that waits for a source (TA §contracts/route-table) gets its class
 when its shape is written.
 
-A picture's address holds its revision, so it never changes. A page or a
-shared cache that still holds an older frame asks for the older revision's
-pictures, so those are kept at least as long as that frame can be served
-from a cache ([RFC-011](RFC-011-tiles.md) §3).
-
-The frame and the value of a final day are not `immutable`: their
-addresses have no revision, and a correction reaches them.
-`stale-while-revalidate` is proposed for the daily classes, so that a reader
-never waits on a refresh; no served route sends it. A retraction or correction
-is visible within the shared lifetime; a purge on write is a delivery
-network matter and is not assumed.
-
-What the served routes send today is TA §contracts/route-table, "What the
-served routes share".
-
-An `ETag` computed from the body saves bytes and not database reads. The
-shared cache is what saves the reads.
-
-A `state` is part of the body, so it can be as old as the lifetime above: a
-quarter of an hour for a daily answer and a day for a weekly or monthly one.
-A past day's frame or value is never `late` (RFC-001 §6), so its long
-lifetime holds no stale state.
+A file's or a picture's address holds its revision, so it never changes. A page
+or a shared cache that still holds an older revision asks for it by name, so
+older files are kept at least as long as that can happen
+([RFC-011](RFC-011-tiles.md) §3).
 
 ### 7. Versioning
 
@@ -451,8 +431,8 @@ what it can against a local edge.
 
 Produced by the spike ([RFC-017](RFC-017-the-spike.md), steps 8 and 9): the
 routes that answer in the public posture, the cross-origin and
-compression headers as sent, routes 3, 18, 19 and 20 served for stored
-days with their sizes and latencies, a timed 30-day scrub with its request
+compression headers as sent, the pilot's routes 3, 18, 19 and 20 (removed
+since, D96) served for stored days with their sizes and latencies, a timed 30-day scrub with its request
 count, and a schema generated and compared once.
 
 From Part 2: the contract test green for every route, from a committed
@@ -476,6 +456,8 @@ measured".
 
 ## Changelog
 
+- v0.9 · 2026-12-25 · Route 25, the day file, replaces the pilot's routes 3 and 18 to 20, which are removed (D96). Not
+  designed: the days held and a day's evidence.
 - v0.8 · 2026-12-25 · A day's map is one data file (D95, replacing D14 for data that may be passed on): conventions for
   a file route, proposed, and which datasets it leaves open; D13's raw rule holds. The series reaches back to 2020
   (D93). Open: O108, O110.

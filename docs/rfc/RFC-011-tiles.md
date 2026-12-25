@@ -1,11 +1,11 @@
 # RFC-011 — Tiles: format, pipeline, versioned paths, cache rules
 
-> **Status** · Draft v0.6  
+> **Status** · Draft v0.7  
 > **TA anchor** · TA §components/tile-set · TA §components/rendered-assets · TA §contracts/texture-route · TA §contracts/daily-map-files · TA §contracts/route-table · TA §constraints/own-origin-only · TA §constraints/performance-gate  
-> **Related** · [ADR-001](../adr/ADR-001-globe-engine-cesiumjs.md), [ADR-010](../adr/ADR-010-static-tiles-on-own-origin.md), [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-014](RFC-014-sources.md), [RFC-015](RFC-015-web-application.md)  
+> **Related** · [ADR-001](../adr/ADR-001-globe-engine-cesiumjs.md), [ADR-016](../adr/ADR-016-day-file-and-static-ground-tiles.md), [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-014](RFC-014-sources.md), [RFC-015](RFC-015-web-application.md)  
 > **Closes into** · ADR (pending)  
 > **Closing slice** · Part 2, the data side, for the daily maps; Part 3, the Globe, for the ground and protected-area tiles  
-> **Why this is an RFC** · Where tiles and day files live is decided, but their formats, how a new set replaces an old one, how a value under the cursor is read and what a phone can carry each have real alternatives.
+> **Why this is an RFC** · Where tiles and day files live is decided, but the ground's formats, how a new set replaces an old one, how a day's evidence and the list of days reach a page and what a phone can carry each have real alternatives.
 
 ## The question
 
@@ -14,9 +14,9 @@ change and in what their rights allow. Two are tiles; the daily maps are not.
 
 | What | Change | Delivered as | Decided | Closes at |
 |---|---|---|---|---|
-| Ground: imagery, heights, land relief | When a source releases | Static files beside the site, same origin, versioned path, delivery network in front | ADR-010 | Part 3 |
-| Daily maps: temperature, anomaly; surface currents and chlorophyll when their terms are read. Not tiles | Every day, and again when a day turns final | One data file per day from a route, coloured in the browser; the format is being proved (section 3) | D95, D30 | Part 2 |
-| Protected-area outlines | Monthly | Static files; the shapes never reach the browser | D15 | Part 3 |
+| Ground: imagery, heights, land relief | When a source releases | Static files beside the site, same origin, versioned path, delivery network in front | ADR-016 | Part 3 |
+| Daily maps: temperature, anomaly; surface currents and chlorophyll when their terms are read. Not tiles | Every day, and again when a day turns final | One data file per day from a route, coloured in the browser (section 3) | ADR-016; D30, D95, D96 | Part 2 |
+| Protected-area outlines | Monthly | Static files; the shapes never reach the browser | ADR-016; D15 | Part 3 |
 
 The water column is after V1 (D30). So are walk-around 3D models and the bulk
 wreck, reef and vent layers, each when its source and licence are read (D29):
@@ -26,12 +26,13 @@ RFC gives them no tiles.
 D-numbers and O-numbers are rows of the
 [owner's decisions](../wip/2026-12-24-owner-decisions.md); route numbers
 are those of TA §contracts/route-table. The daily path of sea surface
-temperature has been run once as picture tiles, on a laptop
-([RFC-017](RFC-017-the-spike.md), step 9); TA §contracts/daily-map-files holds
-what was run, and [findings](../wip/findings/spike-step-9.md) hold the
-measurements. D95 replaces those tiles, and a first proof of the day file is
-recorded in `docs/wip/findings/day-file.md`. Nothing of the ground or the
-protected areas has been run.
+temperature was run once as picture tiles, on a laptop
+([RFC-017](RFC-017-the-spike.md), step 9;
+[findings](../wip/findings/spike-step-9.md)). D95 and D96 replace those tiles
+with the day file, which is built
+([findings](../wip/findings/day-file.md); TA §contracts/daily-map-files).
+ADR-016 records the delivery of all three kinds; what it leaves open stays in
+this RFC. Nothing of the ground or the protected areas has been run.
 
 The question is the format and scheme of each, the pipeline that builds
 them, how a path carries a version and how a rebuild reaches readers, the
@@ -110,12 +111,11 @@ that comparison it is open which (O95). The
 
 ### 3. Daily maps
 
-**The decision (D95).** A day's map is one small data file per day, coloured
-in the browser. No picture tiles are made per day, and the same file gives the
-value under the cursor. It replaces D14 ("Routes answer images") for data that
-may be passed on in raw form. The scheme of levels and tiles that this RFC
-proposed for daily maps is withdrawn for this dataset. The ground tiles
-(section 2) and the protected-area tiles (section 7) are untouched.
+**The decision (D95, D96; ADR-016).** A day's map is one small data file per
+day, coloured in the browser. No picture tiles are made per day, and the same
+file gives the value under the cursor. It replaces D14 ("Routes answer
+images") for data that may be passed on in raw form. One file per day stands at
+its measured size, 0.93 MB (the median of 30 days, D96).
 
 **Which datasets.** The rule of D13 holds: data whose terms forbid passing it
 on is never returned raw, so D95 applies only where the terms allow it. By
@@ -127,38 +127,30 @@ until it is read (D19). A dataset whose terms turn out to forbid passing
 values on stays on pictures, as D14 had it. Whether OISST's terms are read
 again before a map is public is open (O99).
 
-**The direction.** A job, or a command run by hand (D80, D92), writes one file
-of values for a day, with no drawing and no tiles. A route serves it, applying
-the rights check of the other map routes. The page colours it. A preliminary
-file and the final one that replaces it have different addresses, so a served
-address never changes its content.
+**As built.** The command `day-file`, run by hand (D80, D92), writes one file
+of values for a day, and route 25 serves it where the dataset's `show` is
+`yes`. The page colours it. A file is named by a hash of its bytes, so a served
+address never changes its content, and the newest of a day is named in a file
+beside it. The format is TA §contracts/daily-map-files. No job writes day
+files, and no page of the app draws one.
 
-**Being proved.** The file's format, the route and the drawing are being
-proved and are not part of this RFC or of TA until the proof is adopted. A
-first run is recorded in `docs/wip/findings/day-file.md`: its exit test passed
-on 30 real days on a laptop with software rendering, a day's file holding
-temperature, difference from normal and error estimate measured 0.93 MB
-(median), and no phone was tried. D95 was put to the owner with a day at a few
-hundred KB (open: O111).
+**Removed (D96).** The pilot's picture tiles, their command, their table and
+their routes, the one-day and days-held routes among them, which read only that
+table.
 
-**What the decision leaves to this RFC.**
+**What is left to this RFC.**
 
+- **Which days are held.** No route says, and the time scrubber needs it.
+- **How a day's evidence reaches the page.** A value shown needs it (goal 4),
+  and neither the file nor the route's answer carries it.
 - The colour ramps for temperature and for the difference from normal.
-- Whether one file holds several variables, or each variable has its own.
 - Currents: the Copernicus global field is 4,320 x 2,041 cells (BA-03 §1.2),
   about eight times OISST's cells. Whether it fits one file that a phone can
   draw is not measured. The chlorophyll source's grid has not been read. The
   water column is after V1.
-- Which call carries the day's evidence. A value shown needs it (goal 4), and
-  the proof's file carries none.
 - **The Pulse map.** Pulse shows a globe picture and does not load the engine
   for it (RFC-015). This RFC proposed that the daily job renders it from the
   day's map; D95 has the job draw nothing (open: O108).
-
-**What the pilot built** (step 9), and D95 replaces: palette PNG tiles at
-levels 0 to 2, 42 a day, rendered by the command `tiles-render` and served by
-route 18, with routes 3, 19 and 20 around them. TA §contracts/daily-map-files
-holds what was run. Its code stays until the day file is adopted.
 
 ### 4. The value under the cursor
 
@@ -167,7 +159,7 @@ holds, so reading it asks nothing of the server (D95). This replaces the second
 small call of D14 (route 19). The provider's error estimate is stored from the
 first day (D36), and the day's file carries it beside the value, so the
 evidence panel has it without another call (RFC-003). The evidence itself is
-not in the file of the proof (section 3). Route 7 takes a place's surface
+not in the file (section 3). Route 7 takes a place's surface
 anomaly from the same day's values, so the panel and the cursor agree
 (proposed in TA §contracts/route-table).
 
@@ -182,10 +174,10 @@ a busy laptop.
 |---|---|---|
 | Fetch and store, one command a day | 2.4 s a day, the median (step 9) | about 1.7 hours |
 | Source files | 44,811,392 bytes for 29 days (step 9) | about 3.9 GB |
-| Day files | 932,290 bytes, the median (`docs/wip/findings/day-file.md`) | about 2.4 GB |
+| Day files | 932,290 bytes, the median ([findings](../wip/findings/day-file.md)) | about 2.4 GB |
 | Writing a day file by the command | 2.82 s, the median, at a load above 200 (the same) | about 2 hours |
 
-The pilot's tiles and uncompressed grids, which D95 replaces for this dataset,
+The pilot's tiles and uncompressed grids, which D96 removes,
 would have been about 1.5 GB and 10.6 GB over the same days. The heatwave
 baseline years are fetched besides, once (D94;
 [RFC-003](RFC-003-observation-uncertainty.md)).
@@ -265,7 +257,7 @@ current terms are read in full and the reading is written down (D51).
 | Versioned ground and protected-area tiles | `public, max-age=31536000, immutable` |
 | A day file under its revision, and the globe picture | The same |
 | The tile manifest | `no-cache`: revalidated on every use |
-| The newest day file of a day, frame and days calls | RFC-002's classes |
+| The newest day file of a day | RFC-002's classes |
 | A tile that does not exist | `no-store` |
 
 The delivery network is told to cache these paths. Its configuration is
@@ -285,8 +277,8 @@ phone or a deployment-shaped host.
 | Heightmap decode time and terrain load | The same | The test that would reopen quantized-mesh |
 | Deployment size: bytes, files, time to copy, disk after a second version | A deployment-shaped host | ADR-010 leaves it to this RFC |
 | Share of tile requests the delivery network answers | The same | The host carries the rest |
-| Bytes and time to write one day's file | A batch of the load from 2020 (D93) | The proof's 30 days are the first figures, on a busy laptop |
-| Bytes, decode, colour and frame time for a day file | The gating phone, throttled | The proof ran no phone; a day is one download of the whole world |
+| Bytes and time to write one day's file | A batch of the load from 2020 (D93) | The 30 days measured are the first figures, on a busy laptop |
+| Bytes, decode, colour and frame time for a day file | The gating phone, throttled | No phone has read one; a day is one download of the whole world |
 | Time to scrub 30 days | The gating phone | The scrubber asks for a file per step |
 
 A count from the prototype's working copy (2026-12-24) sets the scale of
@@ -308,7 +300,7 @@ files, older than this count, and is corrected in place to it (D21):
 - **Meshing in the browser from the heightmaps (cesium-martini).** A new
   dependency and new CPU work on the phone, for a gain not shown.
 - **One archive per layer, read by byte range.** It turns most of a
-  million files into a handful. Set aside by ADR-010 (a new reader and a
+  million files into a handful. Set aside by ADR-016 (a new reader and a
   new tool). The file count above is the evidence that could reopen it,
   with a new ADR.
 - **One version for the whole ground.** Simpler. Set aside: any change
@@ -339,10 +331,10 @@ packed into colours.
 
 ## Trade-offs
 
-- Day files pass through application workers, which ADR-010 set aside for
+- Day files pass through application workers, which ADR-016 sets aside for
   the ground. A file under its revision is cached for good.
 - A reader looking at one sea downloads the whole world, about 0.93 MB a day
-  as measured (open: O111).
+  as measured (D96).
 - A day file hands every value of a day to anyone who asks, so it is possible
   only where the terms allow it (D13, D95).
 - A finer source than OISST may not fit one file (section 3).
@@ -367,28 +359,25 @@ packed into colours.
 7. How long is a superseded ground version kept?
 8. EMODnet heights refer to the lowest astronomical tide and GEBCO to
    mean sea level. Does the depth readout say which?
-9. Which format does the day file take? The proof's is one; it is not adopted
-   yet.
+9. How a page learns which days are held.
 10. Which colour ramp is the product's, and does it clip?
-11. Where does a day file's evidence come from, and where is the newest file
-    of a day recorded?
+11. How a day file's evidence reaches the page.
 12. When is a superseded daily revision removed?
+13. Where is it recorded that a dataset's values may be passed on, beside `show`
+    (D95)?
 
 ## Closing evidence
 
 Produced by the spike ([RFC-017](RFC-017-the-spike.md), step 9), the first run
-of the daily path, as picture tiles: 30 days of temperature tiles and grids
-written by a command run by hand, served through routes 3 and 18 to 20 in the
-public posture, and a 30-day scrub timed without the engine (270 requests,
-5.0 MB, about a second, nothing cached). Not met: the public server's read-only
-mount is not shown. D95 replaces the tiles, so this evidence closes nothing
-about the day file.
+of the daily path, as picture tiles, which D96 removes; it closes nothing about
+the day file.
 
-For the day file, the first proof is `docs/wip/findings/day-file.md`. From Part
-2, which closes the daily maps: the format adopted; the bytes and time to write
-it on a batch of the load from 2020 (D93); the file read on the gating phone;
-a value under the cursor shown with its evidence; and one day's file replaced by
-its final version under a new address.
+For the day file, the first evidence is the
+[findings](../wip/findings/day-file.md). From Part 2, which closes the daily
+maps: the bytes and time to write it on a batch of the load from 2020 (D93);
+the file read on the gating phone; a value under the cursor shown with its
+evidence; a page listing the days held; and one day's file replaced by its
+final version under a new address.
 
 From Part 3, which closes the ground and protected-area tiles: the
 measurements of section 9 on the gating phone and on a deployment-shaped
@@ -400,13 +389,14 @@ shape.
 
 - ADR: tile formats, scheme, versioned paths, manifest and cache rules
   (closes OQ-33).
-- ADR: the day file, its revisions and its evidence.
+- ADR-016 records the day file and where each kind of map data lives; an ADR for
+  its evidence and the days held is to come.
 - TA §components/tile-set, §components/rendered-assets,
   §contracts/texture-route and §map change in the same commit.
 
 ## Links
 
-- [TA](../adr/BA_TA.md), [ADR-010](../adr/ADR-010-static-tiles-on-own-origin.md)
+- [TA](../adr/BA_TA.md), [ADR-016](../adr/ADR-016-day-file-and-static-ground-tiles.md)
 - [Path to build](../wip/2026-12-24-path-to-build.md) §7.1
 - BA-03 §1.1, §1.3, §1.12 to §1.14, §2.1; BA-04 §3.5, §10.2, §14.3;
   OQ-05, OQ-33, OQ-61
@@ -414,6 +404,9 @@ shape.
 
 ## Changelog
 
+- v0.7 · 2026-12-25 · ADR-016 supersedes ADR-010: the day file is built and is the daily map, the pilot's tiles and
+  their
+  routes are removed (D96), 0.93 MB a day stands (O111 closed). Not designed: the days held and a day's evidence.
 - v0.6 · 2026-12-25 · A day's map is one data file coloured in the browser (D95, replacing D14 for data that may be
   passed on): the daily-tile scheme is withdrawn for this dataset, the value call goes into the file, D36 is served by
   the file, and the three alternatives set aside for D14 are reopened. The load is restated for 2,551 days from 2020

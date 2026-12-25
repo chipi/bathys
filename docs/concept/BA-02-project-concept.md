@@ -2,7 +2,8 @@
 
 ## BA-02 · Project Concept
 
-> v0.10 · Draft · December 2026
+> v0.11 · Draft · December 2026
+> What changed in v0.11 (2026-12-25): the release gate for drafted text (D102).
 > What changed in v0.10 (2026-12-25): data from 2020, a day's map as
 > one data file, twelve stories with Cousteau as feature articles
 > (D90, D93, D95). See the Changelog.
@@ -330,7 +331,7 @@ temperature anomaly product is OISST (BA-03 §0.3).
 ## 5. Stories
 
 Narratives written by people, or drafted with a language model and
-reviewed by the owner (ADR-002), built on the platform's data and on
+passed by an independent scientific review (ADR-002, ADR-018), built on the platform's data and on
 curated content. Every story cites its evidence and works in the depth-gradient register of
 its subject.
 
@@ -1127,6 +1128,7 @@ assistants comes later and explains with citations (BA-04 section 16).
 
 ## Changelog
 
+- v0.11 · 2026-12-25 · Drafted stories pass an independent scientific review, not the owner's (D102, ADR-018; §5).
 - v0.10 · 2026-12-25 · Data from 2020 and the long record in V2 (D93); a day's map is one data file (D95); twelve
   stories, Cousteau as feature articles (D90).
 - v0.9 · 2026-12-25 · The reference to the superseded ADR-003 now names ADR-013, and section 5 says who makes an

@@ -1,6 +1,6 @@
 # RFC-004 — The content model: kinds, relations, file schemas, the import, and how a kind is added
 
-> **Status** · Draft v0.9  
+> **Status** · Draft v0.10  
 > **TA anchor** · TA §components/ocean-extension · TA §components/web-app · TA §contracts/curated-files · TA §contracts/curated-import · TA §contracts/data-dictionary · TA §contracts/atlas-id · TA §constraints/every-fact-has-a-source  
 > **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-004](../adr/ADR-004-curated-content-as-files.md), [ADR-014](../adr/ADR-014-extension-owned-tables-nothing-scheduled.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-011](../adr/ADR-011-v1-scope.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-010](RFC-010-map-places-of-interest.md), RFC-014 (sources), RFC-017 (the spike), [the catalogue runbook](../recipes/catalogue-entry.md)  
 > **Closes into** · ADR (pending): kinds, relations and file schemas; ADR (pending): the import of keys  
@@ -61,7 +61,7 @@ proposal below, the section says so. Its findings are in
   (ADR-004); TA §contracts/curated-json locks JSON.
 - An entry is shown only when every fact in it has a source. One source of
   any kind is enough, a primary source preferred, and nothing added to the
-  mock-up is dropped, so a missing source fails the build (D11; TA
+  mock-up is dropped, so a missing source fails the release build (D11, D99; TA
   §constraints/every-fact-has-a-source).
 - The six import rules of TA §contracts/curated-import.
 - Rows hold keys and no prose; no translated text enters the database (TA
@@ -74,7 +74,7 @@ proposal below, the section says so. Its findings are in
 
 | Atlas kind | Catalogue in V1 | State |
 |---|---|---|
-| place, species, asset, mission, organization | Yes | Written as files |
+| place, species, asset, mission, organization | Yes | Files in `content/` |
 | person, event | No (D6) | Reserved names. People are named inside entries and articles. Events are data, shown on Pulse and their own page |
 
 Species in V1 are curated cards only, which closes OQ-46 for V1 (ADR-011).
@@ -138,9 +138,10 @@ data file that states:
 - which file fields are the keys the import reads (position, dates, depth,
   external identifiers), and nothing else.
 
-The folders built are `content/mission/` and `content/asset/`; a place has a
-schema and no folder. The import takes a folder's name as the kind. **No
-descriptor is written.** No label is shared by all missions or all assets, so a
+The folders built are those of the five catalogue kinds (D101).
+`_schema/kinds.json` names them and the four written kinds, a folder it does not
+list fails the build, and the import takes a catalogue folder's name as the
+kind. **No descriptor is written.** No label is shared by all missions or all assets, so a
 kind-wide list of card facts does not work for them: each entry carries a
 `card` list of fact keys instead (TA §contracts/curated-files), and the import
 holds the names of the fields it reads.
@@ -150,8 +151,9 @@ holds the names of the fields it reads.
 The proposal is one JSON Schema per kind, over a shared schema for what every
 entry has, followed by a cross-file check that a schema cannot express.
 
-The shared part of an entry, its sources, facts, `checked` and relations, is
-TA §contracts/curated-files, "The entry as a file". `checked` replaces the
+As built (D101) there are two shared schemas, one for catalogue entries and one
+for written pieces. The shared part of an entry, its sources, facts, `checked`
+and relations, is TA §contracts/curated-files, "The entry as a file". `checked` replaces the
 mock-up's `v` flag, which a script can set without any check:
 `species-data.js` sets `v: true` on every species it builds, and
 `atlas-places-data.js` derives it from the absence of a `sample` mark. A reader
@@ -159,19 +161,20 @@ sees the date (D42).
 
 Sourced means per fact in the catalogue and per piece in writing (D83): each
 fact of an entry names its source, and a written piece carries one source list
-with its review record as the proof. The files of the 43 mission and asset
-entries are their only home, and the converter from the mock-up is retired for
-them (D84).
+with its review record as the proof. The files are the only home of what has
+moved: missions, assets, organizations, places, species, the picture and
+graphics records and the glossary (D84, D101). The converter from the mock-up
+and `_schema/external-ids.json` are removed. No fact names its source yet.
 
-The schemas as built reject a field they do not list, and the shared schema
-requires fields that a place does not have. The split it needs, and the place,
-organization and species shapes, are TA §contracts/curated-files. No place file
-exists.
+The schemas as built reject a field they do not list. The shared entry is
+split, so that a place asks for no `type`, `status` or `years`; the place,
+organization and species shapes are TA §contracts/curated-files.
 
 **Dates.** Every mission and asset carries a start year and an end year, and the
-timeline shows them at year precision (D91). No file has them yet and the
-schemas do not allow them, so a place's timeline shows no curated entry. The
-proposed fields, and what is left open (O106, O107), are TA
+timeline shows them at year precision (D91). The schemas hold `start_year` and
+`end_year` as `{year, sources}`, the end `null` for an entry still running
+(D101). A release asks for both and no file carries them yet, so a place's
+timeline shows no curated entry. What is left open (O106, O107) is TA
 §contracts/curated-files, "Dates".
 
 Prose (the lede, the overview, a story's beats) is sourced by the entry's
@@ -188,14 +191,17 @@ The cross-file check fails the build when:
 - a picture id has no credit record (RFC-007);
 - an entry is marked unverified or sample.
 
-As built (run, step 2) the check is a separate script,
-`scripts/content_check.py`, with the Python `jsonschema` library of the
+What a release refuses beyond the build (D98, D99, D83) is TA
+§contracts/curated-files, "What the checks ask": while the site is built, pages
+show unsourced entries. As built (run, step 2; D101) the check is a separate
+script, `scripts/content_check.py`, with the Python `jsonschema` library of the
 platform's environment. The web build does not run the script. It validates
 each file against the same schemas with Ajv (D81; RFC-015 §1) and checks that
 the id is the file's name, that a relation is in the vocabulary and that a
-target of a kind that has files exists; it does not check sources. The script has a `--no-source-check` switch, fails on a
-video marked sample, resolves `pic` and `gallery` against picture credit ids,
-and takes organization and picture ids from `_schema/external-ids.json`.
+target of a kind that has files exists; it does not check sources. The script
+has a `--no-source-check` switch, and without it refuses what a release refuses;
+it resolves `pic` and `gallery` against `pictures.json` and, for a species,
+`graphics.json`.
 
 **What the check does not catch.** A renamed fact key fails only where
 something refers to it, and today only `card` does: 22 of the 32 assets have an
@@ -304,8 +310,9 @@ author.
   `corrections` list in the file; no page shows it, and nothing of it reaches
   the rows.
 
-An entry that loses a source fails the build, and the writer finds it another
-source: nothing added to the mock-up is dropped (D11).
+An entry that loses a source fails the release build (D99), and the writer finds
+it another source: nothing added to the mock-up is dropped (D11), the facts of
+D104 apart.
 
 ### 8. Modularity
 
@@ -334,15 +341,12 @@ names this cost); a new query and its route (RFC-002); a key that
 Science is an encyclopedia of science sections, each opened by its 101, holding
 science articles (D60, D61). Each is an authored JSON file in the web
 repository with its own schema, checked at build time like an entry and never
-imported: no query reads them. The file name equals the id. The two shapes,
+imported: no query reads them. Both are written kinds of `_schema/kinds.json`
+(D101); no file exists yet. The file name equals the id. The two shapes,
 with what is built and what is proposed, are TA §contracts/curated-files,
 "Science section" and "Science article".
 
-The build as it stands takes every folder of the content folder as a kind of
-entry, so these files need a place that the import and the entry check leave
-alone (TA §contracts/open-points).
-
-Why the proposed files differ from the mock-up's:
+Why the files differ from the mock-up's:
 
 - sources take the entry's shape and sit in the file, so that one check reads
   every kind and a source is not edited in a list shared by all articles;
@@ -445,8 +449,8 @@ article with a source missing fails as an entry does (D11).
 6. What sources a science section's 101 and a glossary definition need, which
    D83 does not name (TA §contracts/open-points). A source list per file is
    enough for a written piece (D83).
-7. What an ongoing mission or asset carries as its end year (O106), and what a
-   place's timeline lists from the two years (O107).
+7. Whether the free-text `years` stays beside `start_year` and `end_year`
+   (O106), and what a place's timeline lists from the two years (O107).
 8. The relation from a place to a region, and a date in a relation's key (§4).
 9. Whether a kind's descriptor is still wanted now that the card's facts are
    named per entry (§2).
@@ -455,7 +459,7 @@ article with a source missing fails as an entry does (D11).
 
 From the spike this RFC needs one thing above the rest: the missions and
 assets carried with `sources` per fact (TA §contracts/curated-files), so that
-a missing source fails the build. RFC-017 step 2 tests this.
+a missing source fails the release check. RFC-017 step 2 tests this.
 
 At the spike (RFC-017), with missions and assets carried end to end:
 
@@ -501,6 +505,10 @@ source for every fact.
 
 ## Changelog
 
+- v0.10 · 2026-12-25 · The model as built (D101): two families, `kinds.json`, nine new kinds, years as `{year,
+  sources}`,
+  the converter and `external-ids.json` gone; a release refuses what a build shows (D98, D99). Open: the descriptor,
+  the region relation, O106, O107.
 - v0.9 · 2026-12-25 · Missions and assets carry a start and an end year (D91); twelve stories, Cousteau as feature
   articles (D90). Open: O106, O107.
 - v0.8 · 2026-12-25 · Consolidation (D82 to D85): a mission names an operator or
