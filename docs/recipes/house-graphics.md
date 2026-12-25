@@ -16,6 +16,8 @@ made today. An illustration of an animal is a claim about that animal, so each o
 | Ink and wash diagram | A scene that explains a mechanism, one or two panels, labels set by the page | First one made (owner asked, 2026-12-24) |
 | Blueprint | Story drawings of machines and dives: pale cyan and white line with a soft wash on deep navy, like a 1960 engineering diagram | Liked by the owner in a first test (2026-12-24) |
 | Logbook | Story drawings of historical voyages: graphite and sepia ink with a light indigo and ochre wash on aged paper | Liked by the owner in a first test (2026-12-24) |
+| Luminous cross-section | The opening picture of a science article: glowing painted cross-sections on a deep navy ground | Chosen (owner, 2026-12-25) |
+| Encyclopedia cutaway | An explainer in a science article that carries numbered marks: a realistic painted block on cream paper | Chosen (owner, 2026-12-25) |
 | Engraving | Not used | Set aside (owner, 2026-12-24) |
 
 All styles share one ground: flat cream paper `#f4efe4`, no text, no labels, no border, no shadow, no water. Labels

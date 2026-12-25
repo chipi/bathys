@@ -1,0 +1,189 @@
+# Science article
+
+## Why this exists
+
+Science is an encyclopedia for anyone from 7 to 77: ten science sections, each opened by its 101, each holding
+science articles (owner, 2026-12-25). Every science article has one shape, so that thirty to fifty of them read as
+one work and a writer who has never seen the others can add one. This recipe is the order of work that fills the
+shape. It was written from the first one, "Marine heatwaves", and from what its scientific review found.
+
+A science article explains how something works. A particular animal, place or ship is an Atlas entry, not a science
+article: "Blue whale" is the Atlas, "How whales dive deep" is Science.
+
+## Quick reference
+
+| Step | Output | Where it lives in the mock-up |
+|---|---|---|
+| 1. Place it | Its science section, its id, its title | `web/mockup/science-data.js` |
+| 2. Source pack | Facts with a source and a read-mark each | `docs/research/YYYY-MM-DD-science-article-<id>.md` |
+| 3. Write | The article in the one shape | `web/mockup/science-article-data.js`, `SCIENCE_FULL` |
+| 4. Pictures | One opening picture; up to two explainers; a diagram by code | `web/mockup/img/science/`, the two graphics records |
+| 5. Links both ways | "See it now", the Atlas, the words, the way on | The article's side column; the pages it points to |
+| 6. Scientific review | A review file, every mark resolved | `docs/research/…-review.md` |
+| 7. Checks | No page error, no overflow, the docs check | See Verification |
+
+An article is not finished until step 6 is done by someone who did not write it.
+
+Who does what when the writing is delegated: the writer does steps 1 to 3, 5 and 7, writes the briefs for the
+pictures into the pack, and sets `reviewed: false`; the coordinating session makes the pictures, because they cost
+credits, and sends the article to a reviewer. A picture that is not made yet is left as a figure key with no entry,
+or as no `hero`: the page then says a picture goes there.
+
+## Steps
+
+### 1. Place it
+
+Take a title from the list in `science-data.js`, where unwritten ones have `state: "planned"`. Keep its id and its
+section. A new title needs the owner's word; a title that names one animal or one place belongs in the Atlas.
+
+### 2. The source pack
+
+Write the pack before the article, as `docs/research/YYYY-MM-DD-science-article-<id>.md`, and list it in
+`docs/research/README.md` and in the Research part of `mkdocs.yml`. Ask for the same parts every time:
+
+- In one line, and a version a seven-year-old follows that is still true.
+- What it is, exactly: the definition in its authors' words, with its numbers.
+- Why it happens: each cause with its source, and which are established and which are argued.
+- How it is known: the instruments and records, and what they cannot see.
+- What it does, with documented cases and their numbers.
+- Four to six cases or examples, each with its dates, place, figures and paper.
+- Whether it is changing, with the measure and the baseline behind any trend.
+- What is not known or is argued, in the scientists' own words.
+- What a careful article must not say.
+- A brief for one main diagram, and what would make it wrong.
+- What on Bathys it should lead to: data views, Atlas entries, other science articles, glossary terms.
+- Two or three quotations, word for word from a page that was opened.
+- What is wrong in what the site says today, and what the pack did not cover.
+
+Every fact carries a mark: `[read]` the page or paper was opened and the words seen (say "full text" or "abstract"
+for a paper), `[snippet]` a search result only, `[single]` one source, `[computed]` a number worked out, with how.
+One source of any kind is enough for a fact, a primary source preferred (owner, D11). A `[snippet]` is never printed
+as settled.
+
+### 3. Write it in the one shape
+
+An entry of `SCIENCE_FULL`, keyed by the article's id:
+
+```js
+{ id, section, title, state: "full", checked: "25 December 2026",
+  line: "One sentence that says what the thing is.",
+  short: ["Three sentences", "a child can follow,", "and that are still true."],
+  hero: ["img/science/<id>-open.jpg", "alt text that says what the picture shows", "A caption that says what it shows and what it does not."],
+  parts: [ { h: "A plain heading", ps: ["A short paragraph.", "Another."], fig: "<a figure's key>" },
+           { h: "…", ps: […], quoteAfter: 1, quote: ["Word for word.", "Name, institution, month and year"] },
+           { h: "…", cases: [["Name", "Where and when", "How much, how long", "Category"]], note: "What the rows share and do not." },
+           { h: "What is still argued", list: ["One open question.", "Another."] } ],
+  live: { h: "See it now", rows: [["What the figure is, and of what area", "value", "its date, source and baseline", "sample"]],
+          links: [["pulse.html", "Today's … on Pulse"]], note: "What the reader should know about the figure." },
+  atlas: [["places.html?id=…", "An entry that shows it"]],
+  terms: ["gl-…"], more: ["<ids of science articles to go on to>"],
+  sources: ["KEY", …] }       // every key is in SCIENCE_SOURCES; every claim's source is in this list
+```
+
+- 600 to 900 words of prose. Five to seven parts. The usual order: what it is, why it happens, what it does, cases,
+  whether it is changing, how we know and what we cannot see, what is still argued.
+- Plain words first. A term is used once it has been said in plain words, and it is in the glossary
+  (`docs/concept/BA-00-introduction.md` §7; add it there first).
+- Write "science article" and "science section", never "article" or "chapter" alone.
+- The voice of `AGENTS.md`: present tense, declarative, specific.
+
+What the reviews of the first articles found again and again. Check each before handing over:
+
+- **A number without its condition.** Say what was counted, where, over which years, against which baseline. "About
+  doubled since the 1980s" was a count of very hot days ending in 2016, not of the thing the article had just
+  defined.
+- **A causal word the source does not use.** "That is why", "because", "so" join two true facts into a claim nobody
+  made.
+- **One case carried as a rule.** One study of one group of fish is not "heatwaves do not harm fish".
+- **A simplification that teaches something false.** "Far warmer" for a thing that is usually a degree or two.
+- **A table whose rows are not one kind of number.** Say so under it, or make them one kind.
+- **A source used and not listed.** Every figure's paper is in `sources`.
+- **The cause left out.** If the subject is changing because of people, the article says so, with the body that
+  judged it.
+- **Both sides of an argument.** Each camp gets its reason, in a sentence.
+
+### 4. Pictures
+
+The kit (owner, D66). At most three generated pictures an article.
+
+| Picture | Made by | Style | Rule |
+|---|---|---|---|
+| Opening picture, one | The image model | Luminous cross-section on a deep navy, almost black ground; 21:9 | Shows the idea. Its caption says what is true and what the picture simplifies |
+| Explainer, up to two | The image model | Encyclopedia cutaway on flat cream paper (`#f4efe4`); 16:9 | No text in the picture. The page sets numbered marks and a key |
+| Diagram | Code, in the page | Lines on the dark ground | Drawn from a formula or from Bathys's data. A schematic says it is not a measurement |
+| Live figure | Code, from a route | The "See it now" box | Its state, date, source and baseline. A sample value is marked as one and carries no "current" mark |
+| Instrument | Code | The instrument card | Where a reader can change one thing and see what follows |
+| Photograph | The owner's, or a licensed one | As it is | By the [picking pictures](picking-pictures.md) recipe |
+
+The two generated styles, as their briefs begin and end. Keep these words; change only the middle.
+
+- Opening: "A luminous scientific cross-section illustration of … , on a deep navy, almost black ground. Side view
+  cut through the water: … Fine luminous linework with soft painted glows, like a modern planetarium or
+  science-museum illustration; restrained palette of navy, indigo, amber and coral; precise, calm, beautiful,
+  readable at a glance. No text, no letters, no numbers, no labels, no arrows, no border, no logo."
+- Explainer: "A classic illustrated-encyclopedia cutaway painting on flat cream paper (#f4efe4), showing … Detailed,
+  realistic gouache and airbrush painting in the tradition of twentieth-century natural-history encyclopedias: soft
+  even light, natural colour, crisp edges. No text, no letters, no numbers, no labels, no arrows, no border, no
+  logo."
+
+Before asking for a picture, check the scene is possible: animals that live together, in water of the right depth
+and temperature. A first sample put kelp beside a coral reef. Ask for the cost of the batch first. Look at every
+picture before using it, against the brief and against what the science says: a picture that draws a sharp edge
+where nature has none says so in its caption, or is drawn again.
+
+Each generated picture gets two records, as the [house graphics](house-graphics.md) recipe gives them: the served
+one in `web/mockup/data/graphics.json` without model, brief or job, and the full one in
+`docs/recipes/house-graphics-records.json`.
+
+### 5. Links both ways
+
+Science and the data explain each other (owner, D63).
+
+- The article's "See it now" leads to where the thing can be seen today: Pulse, the Globe's layer, an event. Only
+  for a subject Bathys measures; otherwise the box is left out.
+- "In the Atlas" names entries that show it. "Words used here" names its glossary terms. "Go on in Science" names
+  two to four science articles.
+- In the other direction, the data view and the Atlas entries it names link back to the science article, and the
+  Science Lens gets a note for it.
+
+### 6. Scientific review
+
+A reviewer who did not write the article reads it statement by statement against the pack and against primary
+pages opened for the purpose: the line, the short version, every paragraph, list item, table cell, quotation,
+caption and key, and the "See it now" note. Each gets one of: supported, overstated, unsupported, wrong, with the
+reason and a replacement of the same length. The reviewer also looks at each picture and diagram for what it
+teaches that is not true, and says what an article on the subject must have and lacks. The review is filed beside
+the pack as `…-review.md`.
+
+Every mark other than "supported" is resolved, by the replacement, a source or a cut. The article then says
+"reviewed by an independent scientific reviewer"; before that it says it is a draft.
+
+### 7. Wire it in
+
+- `science-data.js`: the entry's `state` becomes `full` by the merge at the top of `science-article-data.js`; give
+  it a `line` so its row in the section shows one.
+- A new figure key is added to `FIG` in `renderScienceArticle`.
+- The research README and `mkdocs.yml` list the pack and the review.
+
+## Verification
+
+```bash
+python3 scripts/mockup_provenance.py
+make docs-check
+```
+
+Open `science-article.html?id=<id>` at 1440px and at 390px: no page error, no sideways scroll, no broken picture,
+the table scrolls inside its box on a phone. Open its science section: the row shows the title and the line.
+
+Before the review, count: every key in `sources` is in `SCIENCE_SOURCES`; every paper named in the text is in
+`sources`; the prose is 600 to 900 words.
+
+## Troubleshooting
+
+- **The page is blank.** A figure key in `parts` has no entry in `FIG`, or the id is missing from `science-data.js`.
+- **The reviewer finds a source used and not listed.** The pack had it; the article's `sources` did not. Add it.
+- **The opening picture teaches something false.** Say in the caption what it simplifies; if the caption has to
+  contradict the picture, draw it again.
+- **The subject is not measured by Bathys.** Leave "See it now" out. Do not invent a figure.
+- **The article wants to describe one species or one place.** That is an Atlas entry; link to it from "In the
+  Atlas".

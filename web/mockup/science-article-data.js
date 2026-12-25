@@ -281,20 +281,20 @@ window.renderScienceArticle = function (id, a, s, { esc, aUrl }) {
   const part = (p) => `<section class="sa-part"><h2>${esc(p.h)}</h2>${(p.ps || []).map((x, k) => `<p>${esc(x)}</p>` + (p.quote && k === (p.quoteAfter ?? -1) ? `<blockquote class="sa-quote"><p>${esc(p.quote[0])}</p><footer class="stamp">${esc(p.quote[1])}</footer></blockquote>` : "")).join("")}
       ${p.list ? `<ul>${p.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       ${p.cases ? `<div class="table-scroll"><table class="data sa-cases"><thead><tr><th>Heatwave</th><th>Where and when</th><th>How warm, how long</th><th>Category</th></tr></thead><tbody>${p.cases.map((c) => `<tr>${c.map((x, k) => `<t${k ? "d" : "h scope=\"row\""}>${esc(x)}</t${k ? "d" : "h"}>`).join("")}</tr>`).join("")}</tbody></table></div><p class="stamp">${esc(p.note)}</p>` : ""}
-      ${p.quote && p.quoteAfter === undefined ? `<blockquote class="sa-quote"><p>${esc(p.quote[0])}</p><footer class="stamp">${esc(p.quote[1])}</footer></blockquote>` : ""}${p.fig ? FIG[p.fig]() : ""}</section>`;
+      ${p.quote && p.quoteAfter === undefined ? `<blockquote class="sa-quote"><p>${esc(p.quote[0])}</p><footer class="stamp">${esc(p.quote[1])}</footer></blockquote>` : ""}${p.fig ? (FIG[p.fig] ? FIG[p.fig]() : `<p class="sc-stub stamp">A picture goes here: ${esc(p.fig)} <span class="sample">to draw</span></p>`) : ""}</section>`;
   const term = (g) => { const t = (window.SCIENCE_TERMS || {})[g]; return `<a href="science.html#${g}">${esc(t || g.replace("gl-", "").replace(/-/g, " "))}</a>`; };
   return `<article class="sa sa-full"><header class="ai-head"><p class="sci-kick mono">Science article · ${esc(s.name)}</p><h1>${esc(a.title)}</h1><p class="sa-line">${esc(a.line)}</p></header>
-    <figure class="sa-hero"><img src="${esc(a.hero[0])}" alt="${esc(a.hero[1])}"><figcaption class="stamp">${esc(a.hero[2])} Bathys illustration.</figcaption></figure>
+    ${a.hero ? `<figure class="sa-hero"><img src="${esc(a.hero[0])}" alt="${esc(a.hero[1])}"><figcaption class="stamp">${esc(a.hero[2])} Bathys illustration.</figcaption></figure>` : `<p class="sc-stub stamp">The opening picture is not made yet <span class="sample">to draw</span></p>`}
     <div class="sa-cols"><div class="sa-main">
       <aside class="sa-short" aria-label="The short version"><h2>The short version</h2><p>${a.short.map(esc).join(" ")}</p></aside>
       ${a.parts.map(part).join("")}
     </div><aside class="sa-side">
-      <section class="sa-live"><h2>${esc(a.live.h)}</h2><dl class="cp-today">${a.live.rows.map(([k, v, st, m]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}${m ? ` <span class="sample">${esc(m)}</span>` : ""}<span class="stamp">${m ? "" : '<b class="st st-current">current</b> '}${esc(st)}</span></dd></div>`).join("")}</dl>
-        <ul class="sa-links">${a.live.links.map(([h, t]) => `<li><a href="${esc(h)}">${esc(t)} →</a></li>`).join("")}</ul><p class="stamp">${esc(a.live.note)}</p></section>
-      <section><h2>In the Atlas</h2><ul class="sa-links">${a.atlas.map(([h, t]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join("")}</ul></section>
+      ${!a.live ? "" : `<section class="sa-live"><h2>${esc(a.live.h)}</h2><dl class="cp-today">${a.live.rows.map(([k, v, st, m]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}${m ? ` <span class="sample">${esc(m)}</span>` : ""}<span class="stamp">${m ? "" : '<b class="st st-current">current</b> '}${esc(st)}</span></dd></div>`).join("")}</dl>
+        <ul class="sa-links">${a.live.links.map(([h, t]) => `<li><a href="${esc(h)}">${esc(t)} →</a></li>`).join("")}</ul><p class="stamp">${esc(a.live.note)}</p></section>`}
+      ${!(a.atlas || []).length ? "" : `<section><h2>In the Atlas</h2><ul class="sa-links">${a.atlas.map(([h, t]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join("")}</ul></section>`}
       <section><h2>Words used here</h2><p class="sa-terms">${a.terms.map(term).join("")}</p></section>
       <section><h2>Go on in Science</h2><ul class="sa-links">${a.more.map((m) => `<li><a href="${aUrl(m)}">${esc(S.articles[m].title)}</a></li>`).join("")}</ul></section>
     </aside></div>
     <section class="sa-src"><h2>Sources</h2><ol>${a.sources.map((k) => `<li><a href="${esc(SRC[k][1])}" target="_blank" rel="noopener noreferrer external">${esc(SRC[k][0])} ↗</a></li>`).join("")}</ol>
-      <p class="stamp">Checked ${esc(a.checked)}. Drafted with a language model from these sources and reviewed by an independent scientific reviewer (ADR-002).</p></section></article>`;
+      <p class="stamp">Checked ${esc(a.checked)}. Drafted with a language model from these sources${a.reviewed === false ? "; a draft, not yet reviewed" : " and reviewed by an independent scientific reviewer"} (ADR-002).</p></section></article>`;
 };
