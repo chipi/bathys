@@ -4,8 +4,8 @@ This is an independent review, dated 25 December 2026, of the draft that an agen
 recipe. As written, the draft was not publishable yet: of 69 statements, 54 were supported, 14 overstated, 1
 unsupported and none wrong. All 15 replacements were then applied word for word, the omissions on the two bottoms of
 the sunlit zone, on daylight as a whole, on infrared and red light and on the causes of the darkening were written in,
-and the pack's picture and diagram briefs were corrected. The article stays a draft, because some of the added
-sentences are not in the reviewer's words and need a second pass.
+and the pack's picture and diagram briefs were corrected. The article stayed a draft until the second pass, below,
+because some of the added sentences were not in the reviewer's words.
 
 > Independent review of `light-zones`, statement by statement, against its source pack and primary pages opened on 25 December 2026. Verdict as written: not publishable yet. No statement is wrong; 14 are overstated and 1 is unsupported, each with a replacement below.
 
@@ -195,3 +195,197 @@ Not publishable as it is; publishable once F1 to F15 are applied. No statement i
 - Any independent test of the darkening.
 - The vent glow, search result only.
 - Pictures and the diagram as made: none exists. I did not run the page or the instrument.
+
+## Second pass
+
+The second pass covered the 26 statements that were new or reworded after the first review: 22 supported, 2
+overstated, 1 unsupported and 1 wrong. All four replacements, the midnight zone's sentences and the part's new
+heading, the four cuts and shortenings, the read-through fixes, the corrections to the `nightly` brief and the
+diagram's specification, and the changes to the sources were then applied in the reviewer's words. The article is
+marked reviewed. Its pictures and its diagram are still to be made.
+
+25 December 2026. Marks: S supported, O overstated, U unsupported, W wrong. Scope: every statement new or reworded
+since the first review (26).
+
+### 1. Rows that are not S
+
+| # | Where | Sentence | Mark | What settles it | Replacement |
+|---|---|---|---|---|---|
+| R1 | How the light goes | "Water takes almost all of the sun's infrared light within 10 centimetres of the surface" | W | The University of Hawaii page does say this ("Water absorbs almost all of the infrared energy from sunlight within 10 centimeters"), but it is wrong. Pure water (Hale and Querry 1973, and Segelstein 1981) applied to the sun's spectrum at the surface (ASTM G173, above 700 nm) absorbs about 37% of the infrared in 1 cm, 66% in 10 cm and 96% in 1 m. SB81 itself: K = 2.47 at 750 nm, so 78% of that band is still there at 10 cm. | "The top metre of water takes almost all of the sun's infrared light, which we cannot see. Of the colours we can see, red goes first." (The second sentence is S: SB81, red has the largest K.) |
+| R2 | How the light goes | "For all colours together ... leaves about 45 percent of the daylight we can see at 10 metres, 5 percent at 100 metres and 1 percent near 190 metres." | O | See 1a. The sums are right. "Daylight we can see" reads as brightness, which these numbers are not; 1% at 190 m is deeper than the 170 m that MOR07 calls "the deepest ever reported" and that the next part prints; and the linked Hawaii page says "about 1 percent" at 100 m. | "Take those colours together: by our calculation, more than half of that light is gone by 10 metres, and at 100 metres at most a few parts in 100 are left." |
+| R3 | Picture `waters`, caption | "Many coasts, such as some coral coasts, are clear." | U | No source in the article or pack says it, and the sentence is garbled ("many, such as some"). NOAA Fisheries says only that "Shallow corals prefer clear, warm, moving water". | "Not every coast is murky." |
+| R4 | Three layers | "the layer where plants can grow is a few metres deep on some coasts and far deeper in clear ocean" | O | It makes the 1% layer the limit of growth; "Where growth stops" then says some kinds grow below it, and seaweed at 268 m. | "the well-lit layer where most plant life grows is a few metres deep on some coasts and far deeper in clear ocean." |
+
+### 1a. The all-colour arithmetic, recomputed from SB81 Table I (400 to 700 nm)
+
+| Surface light assumed | Left at 10 m | Left at 100 m | 1% depth |
+|---|---|---|---|
+| Equal energy at each wavelength (the article) | 44.8% | 5.4% | 190 m |
+| Real sunlight, energy (ASTM G173) | 45.1% | 5.3% | 189 m |
+| Equal numbers of photons | 50.0% | 6.5% | 200 m |
+| Real sunlight, photons | 40.1% | 4.3% | 178 m |
+| Real sunlight weighted by the eye's sensitivity (approximate fit) | 43.0% | 1.3% | 109 m |
+
+- The article's 45, 5 and 1 near 190 reproduce.
+- "Equally strong at the surface" is a fair assumption for energy: the real solar spectrum changes nothing that
+  would be printed. It assumes SB81's near particle-free water, K constant with depth, and downward light counted
+  just below the surface.
+- It is not fair to "the daylight we can see" if a reader takes that as how bright it looks: about 1% at 100 m then.
+- Which to print: neither "5 percent" nor "1 percent near 190". Print "at most a few parts in 100" at 100 m, which
+  holds the computed 5 and the Hawaii page's 1, and "more than half gone by 10 m", which is the page's own
+  "more than 50 percent". Drop the 190 m: a calculation for idealised water should not stand deeper than the deepest
+  measurement printed one part later. (MOR07 `Zeu` at its eight stations, read: 135, 142, 172, 170, 160, 166, 138, 108 m.)
+- The Light 101 ("only a few percent at most") then agrees.
+
+### The other 22 statements: S
+
+| Statement | Settled by |
+|---|---|
+| Short 3, "almost all the light is made by living things" | NOAA: "The only light available at these depths is generated by organisms" |
+| `waters` key 3 | Stewart: "pigments from land ... muddy water from rivers"; more phytoplankton nearer the coast |
+| "split the sea by what sunlight can do"; "light does not change suddenly"; "200 metre line is a custom" | NOAA zones; Stewart; conventions |
+| Same share of what is left, per colour | Stewart: "If the absorption coefficient is constant ... decreases exponentially" |
+| Red goes before other visible colours | SB81 Table I |
+| Red 15, green 70, blue 250, "our own calculations" | recomputed 14.9, 71.1, 249.6 m (but see read-through 2) |
+| Colours at depth "still to come" | `science-data.js`: `planned` |
+| Gyre, "clearest spots", 170 m | MOR07: "about 170 m, are the deepest ever reported" |
+| "1 in 100 depth, being a share of whatever arrives" | Davies and Smyth: a 1% depth is "identical for moonlight and sunlight" |
+| "food made above: it drifts down, or they swim up" | NOAA; WHOI migration |
+| "largest organised movement of animals" | NOAA feature, "largest organized mass movement of animals on the planet" |
+| Seaweed row: found 1984, published 1985 and 1986, red algae at 268 m | LIT86 abstract: "crustose coralline zone (189-268 m)"; LIT85 abstract: "below 200 meters"; UPI, 28 December 1984: "about 884 feet" (269 m). They agree. |
+| Under ice, "averaged over a day" | Hoppe: "daily average irradiance of not more than 0.04 ± 0.02" |
+| Satellites, "how fast light fades there" | Stewart: "in the upper layers" |
+| 21% faster, 10% slower | Davies full text: "decreased across ... (10%)" |
+| 9% lit layer more than a tenth thinner | abstract |
+| Causes near coasts and circulation, "probable" | abstract |
+| Open ocean, warming and circulation as possible causes | full text, Discussion: "darkening in the open oceans may be driven by warming of the surface oceans and climate-driven changes in the ocean circulation patterns". The first reviewer read it correctly. |
+| Open list 1 | Marra: "widely criticized", then "These data support the criterion of ... '1%PAR' ... for more productive areas" |
+
+### 2. First-review marks not resolved
+
+F1 to F15 are all applied, and the instrument now reads 15, 19, 49, 70, 250. Of the six "what the article lacks":
+
+- **Midnight zone still has two sentences** (item 4). Unresolved.
+- **Diagram** (item 6). Unresolved: no part carries one.
+- Item 1 is applied with a new fault (R4). Item 2 with a new fault (R2). Item 3 with a new fault (R1), and without
+  the link to the colour articles. Item 5 is applied.
+
+### The midnight zone: exact text
+
+Replace "The flashes there come from animals, as the science article Bioluminescence describes." with:
+
+> This is the midnight zone. The light there is made by living things, as the science article Bioluminescence
+> describes. Most fishes of this zone are dark brown or black, probably so that they do not reflect that light. In
+> most kinds of anglerfish, the adult female draws in prey with a glowing lure.
+
+Source (add to the list, opened): NOAA Ocean Exploration, "Midnight zone" background,
+<https://oceanexplorer.noaa.gov/expedition-feature/19biolum-background-midnight-zone/> : "most bathypelagic fishes are
+dark brown or black, presumably to avoid reflection of bioluminescence"; "Adult female anglerfishes of most species
+possess a lure". Avoid WHOI's "roughly 70 percent of all seawater" and "4°C": not checked against a second source.
+Rename the part "Eyes in the dim and the dark".
+
+### What to cut or shorten to make room
+
+| Sentence now | Do |
+|---|---|
+| "A science article on colours at depth is still to come." | cut (`more` already lists it) |
+| "How deep the animals wait by day varies across the ocean with how far light gets." | cut |
+| "These are our own calculations from published values for that water, so real places differ." | "These are our own calculations, so real places differ." |
+| "For the open ocean, they also mention warming and climate-driven changes in circulation as possible causes." | "In the open ocean, they say, warming may play a part too." |
+| "For all colours together ... 190 metres." | the R2 replacement |
+
+With these, R1, R4 and the read-through fixes below, the prose counts 897 words (limit 900).
+
+### 3. Read-through, as a reader of twelve
+
+1. "layer where plants can grow" against "Some kinds grow below that level" (R4).
+2. "while blue lasts to about 250 metres" reads as the end of blue light, under a twilight zone with dim blue to
+   1,000 m. Use: "about 1 in 100 of red light is left near 15 metres, of green light near 70 metres and of blue light
+   near 250 metres. Fainter blue goes on deeper."
+3. "that depth grew shallower. So did the depth where growth could keep pace": "keep pace" with what? The idea is
+   explained only in the next part. Use: "the depth with 1 part in 100 left grew shallower. So did the depth where it
+   made only as much food as it burned, from 64 to 35 metres in under two weeks."
+4. "plankton" is used before "Phytoplankton" is explained. Use: "Near coasts, drifting life, stirred mud and ..."
+5. "gyre" is never explained. Use: "Far out in the South Pacific, in some of the clearest water measured, ..." (this
+   also removes "clearest spots ... clearest water").
+6. "The flashes there": no flashes were mentioned. Fixed by the midnight text.
+7. "What the darkening does": "darkening" was never introduced. Use: "What this fading does to sea life."
+8. Disagreeing figures: 190 m and 170 m (R2); 5% here and about 1% on the linked Hawaii page (R2); 10 cm there and
+   1 m after R1 (ours is the weaker claim and both cannot be called contradictory, but the pack should record why).
+9. Minor, no change required: the table's "micromoles of photons" means nothing to a child; "Depth where growth
+   balances use" is jargon.
+
+### 4. Source list
+
+| Key | Opened today | Marked as read | Note |
+|---|---|---|---|
+| NOSLT, NOEXL, SB81, STW, MOR07, MAR23, WSOP, BGCA, WHOITZ, SUT21 | yes | n/a | |
+| EFOE | yes, read | unmarked | says the 10 cm that R1 rejects |
+| LIT86 | yes (Mesophotic.org) | abstract | 268 m in the abstract verbatim |
+| LIT85 | DOI refused (403); abstract read at Europe PMC | abstract | |
+| UPI84 | the listed 27 December address refused (403); the 28 December story opened and gives "about 884 feet" | unmarked | point the entry at the 28 December address |
+| HOP24 | PMC shows a browser check; read at Europe PMC | **unmarked** | |
+| WL04 | DOI refused (403); abstract at Europe PMC | abstract | |
+| LAST16 | DOI gives a redirect page; abstract at Europe PMC | abstract | |
+| AKS17 | PMC shows a browser check; only the abstract read | **unmarked; the pack says abstract** | add "(abstract)" |
+| DAVS25 | DOI refused (403); full text at Europe PMC | abstract and full text | correct |
+| MBARI | refused (403) | unmarked | not re-read; its sentences are unchanged since the first review |
+
+Claims on abstracts, all stated in so many words: 150 m, dimmer and bluer and from above, none below 1,000 m (WL04);
+268 m (LIT86); moonlight drives vertical migration (LAST16: "driven by lunar illumination"); daytime depth and light
+(AKS17: "governed by variation in light penetration"); 21%, 9%, probable causes, unknown consequences (DAVS25); 0.04
+in late March (HOP24). The 10% slower is not in the DAVS25 abstract; it is in the full text.
+
+To add: Hale and Querry 1973 (<https://omlc.org/spectra/water/data/hale73.txt>) and ASTM G173 for R1, labelled as our
+calculation; the NOAA midnight page.
+
+### 5. Briefs
+
+**Opening.** Nothing found that teaches an untruth.
+
+**`waters`.** The brief holds. The caption is R3.
+
+**`nightly`.** "small red shrimps deep in dim blue" would teach that red shows red at depth, against the Light 101 ("a
+red fish looks black"). Corrected: "a loose layer of small lanternfish (...) and small shrimps, looking dark, deep in
+dim blue".
+
+**Diagram.**
+
+- The all-light curve reaches 1% near 190 m, beside a measured point for all plant light at 170 m, unexplained. Add to
+  the caption: "The calculated curves are for water with almost nothing in it, so they run deeper than the real sea
+  measured at 170 metres."
+- "A fourth curve, for all visible light" has no rule for being carried past measurement. Corrected: "A fourth curve,
+  for the energy of all visible light (400 to 700 nm), ..., labelled 'energy, not how bright it looks', dashed below
+  250 m and stopped at 0.01%."
+- The 170 m point counts photons, the fourth curve energy (in photons the calculated 1% is near 200 m). Label the
+  point "measured, counted as plants use it".
+
+The pack also needs: EFOE marked read with the 10 cm noted as rejected; the 45/5/190 lines brought in step with R2.
+
+### 6. Verdict
+
+Not ready for `reviewed: true`. Counts for the 26 new or reworded statements:
+
+| S | O | U | W | Total |
+|---|---|---|---|---|
+| 22 | 2 | 1 | 1 | 26 |
+
+What stands between the article and `reviewed: true`:
+
+1. Apply R1 to R4.
+2. Give the midnight zone its sentences, with the cuts.
+3. Apply read-through 2 to 5 and 7.
+4. Mark AKS17 (and HOP24) as read from the abstract, and add the two sources behind R1 and item 2.
+
+If applied word for word, the wording needs no third pass. The diagram and the pictures do not exist; whether an
+article may be marked reviewed without them is for the article's owner.
+
+### What the second pass could not check
+
+- MBARI and the 27 December UPI story (403); Littler 1985 and 1986 in full; Aksnes, Last and Warrant and Locket beyond
+  their abstracts; Banse 2004.
+- The date of the 1984 dives from a page I opened: "found 1984" rests on December 1984 news of the find.
+- The rendered page and the instrument were not viewed in a browser; no pictures or diagram exist to look at.
+- The eye-weighted row uses an approximate fit to the eye's sensitivity, and the sunlight spectrum is a standard one
+  for air mass 1.5, not a tropical noon.
+- MOR07 was read by text extraction, not page images.

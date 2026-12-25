@@ -24,14 +24,22 @@ that no daylight, only light that animals and other living things make.
 - STW, Stewart, [Introduction to Physical Oceanography, 6.10](https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Physical_Oceanography_(Stewart)/06%3A_Temperature_Salinity_and_Density/6.10%3A_Light_in_the_Ocean_and_Absorption_of_Light). `[read]` (a textbook)
 - EFOE, University of Hawaii, Exploring Our Fluid Earth,
   [light in the ocean](https://manoa.hawaii.edu/exploringourfluidearth/physical/ocean-depths/light-ocean).
-  `[searched]` Added after the review.
+  `[read]` Added after the review. Its "almost all of the infrared energy from sunlight within 10 centimeters" is
+  rejected: see "Numbers computed for this pack".
+- HQ73, Hale and Querry 1973, [absorption of light by pure water](https://omlc.org/spectra/water/data/hale73.txt).
+  `[read]` For our calculation of the infrared. Added after the second pass.
+- G173, the [ASTM G173 reference solar spectrum](https://www.nlr.gov/grid/solar-resource/spectra-am1.5). `[read]`
+  For the same calculation. Added after the second pass.
+- NOMID, NOAA Ocean Exploration,
+  [the midnight zone](https://oceanexplorer.noaa.gov/expedition-feature/19biolum-background-midnight-zone/). `[read]`
+  Added after the second pass.
 - LIT85, Littler and others 1985,
   [deepest known plant life, on an uncharted seamount](https://doi.org/10.1126/science.227.4682.57). `[abstract]`
   Added after the review.
-- UPI84, [UPI, 27 December 1984](https://www.upi.com/Archives/1984/12/27/Plant-discovery-could-open-up-new-science/6538472971600/).
+- UPI84, [UPI, 28 December 1984](https://www.upi.com/Archives/1984/12/28/Plant-discovery-could-open-up-new-science/5424473058000/).
   `[searched]` Added after the review.
 - LIT86, Littler and others 1986, [deep-water plant communities off San Salvador](https://www.mesophotic.org/publications/197). `[abstract]`
-- HOP24, Hoppe and others 2024, [photosynthetic light requirement in Arctic microalgae](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11375000/). `[searched]`, abstract read
+- HOP24, Hoppe and others 2024, [photosynthetic light requirement in Arctic microalgae](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11375000/). `[abstract]`
 - WL04, Warrant and Locket 2004, [vision in the deep sea](https://doi.org/10.1017/S1464793103006420). `[abstract]`
 - MBARI, [the fish with tubular eyes](https://www.mbari.org/news/researchers-solve-mystery-of-deep-sea-fish-with-tubular-eyes-and-transparent-head/). `[read]`
 - WHOITZ, WHOI Ocean Twilight Zone, [migration](https://twilightzone.whoi.edu/explore-the-otz/migration). `[read]`
@@ -78,6 +86,14 @@ is 4.605 / K.
 
 The article prints only red, green and blue. **For the coordinating session:** change yellow in the instrument (its
 bar, its `data-r` and its alt text) to about 50 m, or find the value the 45 came from.
+
+`[computed]` Infrared (above 700 nm) of the sun's spectrum at the surface (G173) absorbed by pure water (HQ73),
+the reviewer's arithmetic: about 37% in 1 cm, 66% in 10 cm and 96% in 1 m. The article therefore says the top
+metre, not the 10 centimetres that EFOE prints.
+
+`[computed]` All colours from 400 to 700 nm together, from SB81 Table I with equal energy at each wavelength:
+44.8% left at 10 m, 5.4% at 100 m, 1% near 190 m. These are energy, not how bright the light looks. The article
+prints only "more than half" gone by 10 m and "at most a few parts in 100" left at 100 m, and no 1% depth.
 
 SB81 is superseded in part: MOR07 finds the clearest South Pacific water clearer than SB81's values below about
 430 nm. `[read]`
@@ -156,19 +172,21 @@ It belongs to the part "How the light goes". The article file has no `fig` key f
   blue light.
 - The solid blue line is less certain than the others, and the chart says so: the paper puts its uncertainty at
   +25/-5% from 300 to 480 nm and +10/-15% above.
-- A fourth curve, for all visible light (400 to 700 nm), our arithmetic on SB81 Table I, with equal energy assumed
+- A fourth curve, for the energy of all visible light (400 to 700 nm), our arithmetic on SB81 Table I, with equal energy assumed
   at each wavelength: about 45% left at 10 m, 15% at 50 m, 5% at 100 m, 0.8% at 200 m, and 1% near 190 m. It bends,
-  which shows why one exponential does not do for daylight.
+  which shows why one exponential does not do for daylight. It is labelled "energy, not how bright it looks",
+  dashed below 250 m and stopped at 0.01%.
 - The share is of the light just below the surface, and the axis says so.
 - One kind of water only. A second panel or a coastal curve needs a sourced coefficient, and this pack has none.
 - A dashed vertical line at 1%, labelled "1 percent light level".
-- One point on that line at 170 m: "all light for plant growth, clearest South Pacific, measured" (MOR07). It is
+- One point on that line at 170 m: "measured, counted as plants use it" (MOR07). It is
   all plant-usable light among single-colour curves, so it has its own kind of mark and keeps its label.
 - Horizontal bands: sunlit 0 to 200 m, twilight 200 to 1,000 m, midnight below 1,000 m, with soft edges. No curve
   goes into the midnight band; a label there says "no daylight left".
 - Caption: "Calculated from published values for the clearest ocean water, not measured at one place. Coastal water
   takes light far sooner. The zone depths are conventions." Add: "The coloured curves show one colour at a time, in
-  one kind of water. The sunlit band ends at 200 m by custom, not where any curve ends."
+  one kind of water. The sunlit band ends at 200 m by custom, not where any curve ends." And: "The calculated curves
+  are for water with almost nothing in it, so they run deeper than the real sea measured at 170 metres."
 - What would make it wrong: a curve read as all daylight; hard zone edges; the blue exponential carried to 1,000 m
   as if measured (it would give about 0.000001% there, a value no source here checked).
 
@@ -205,14 +223,13 @@ in the tradition of twentieth-century natural-history encyclopedias: soft even l
 No text, no letters, no numbers, no labels, no arrows, no border, no logo."
 
 - Scale: both blocks the same size and depth. No animals at all. No seabed under the left block.
-- The right block is one kind of coast, off a river mouth, so the caption adds: "Many coasts, such as some coral
-  coasts, are clear."
+- The right block is one kind of coast, off a river mouth, so the caption adds: "Not every coast is murky."
 - Must not be drawn: fish, corals, seaweed, boats, sharp horizontal bands of colour.
 - False if: the two seas get different sunlight; the coastal block is as deep-lit as the open one.
 
 **Explainer `nightly`, 16:9.** "A classic illustrated-encyclopedia cutaway painting on flat cream paper (#f4efe4),
 showing the same block of open ocean twice, side by side. Left, day: bright water above, a loose layer of small
-lanternfish (slender, large-eyed, short blunt snout, forked tail) and small red shrimps deep in dim blue. Right,
+lanternfish (slender, large-eyed, short blunt snout, forked tail) and small shrimps, looking dark, deep in dim blue. Right,
 just after dusk: a dark blue surface under a pale evening sky, many of them near the top, a good number still
 deep. Detailed, realistic gouache and airbrush painting in the tradition of twentieth-century natural-history
 encyclopedias: soft even light, natural colour, crisp edges. No text, no letters, no numbers, no labels, no arrows,
@@ -250,8 +267,8 @@ no border, no logo."
 3. Twilight daylight grows dimmer and bluer and comes more from above (WL04).
 4. Coralline algae at 268 m off the Bahamas (LIT86).
 5. Moonlight drives Arctic winter migration (LAST16).
-6. The animals' daytime depth varies with how far light gets (AKS17).
-7. The darkening figures and causes (DAVS25), in two places.
+6. The darkening figures and causes (DAVS25), in two places.
+7. Growth under Arctic ice on almost no light (HOP24).
 
 No printed claim rests on a snippet.
 
