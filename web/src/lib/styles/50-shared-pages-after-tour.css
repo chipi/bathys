@@ -1,0 +1,1503 @@
+.g-stage > .hl-sides {
+	position: absolute;
+	z-index: 5;
+	left: 50%;
+	bottom: 56px;
+	transform: translateX(-50%);
+	margin: 0;
+	background: rgba(5, 11, 20, 0.7);
+	border-radius: 999px;
+	padding: 3px;
+}
+.hud-top .btn {
+	white-space: nowrap;
+}
+@media (max-width: 699px) {
+	.g-stage > .hl-sides {
+		bottom: 8px;
+		flex-wrap: nowrap;
+	}
+	.hud-top {
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+	.hud-top .btn {
+		padding: 8px 12px;
+		font-size: 0.85rem;
+	}
+}
+.g-stage > .hl-sides {
+	top: 64px;
+	bottom: auto;
+}
+@media (max-width: 699px) {
+	.g-stage > .hl-sides {
+		top: auto;
+		bottom: 8px;
+	}
+}
+
+/* Atlas: journeys (feature articles) */
+.ai-journeys {
+	display: grid;
+	gap: 14px;
+	margin: 8px 0 24px;
+}
+.ai-journeys h2 {
+	font-size: 1.6rem;
+}
+.aj-row {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+	gap: 14px;
+}
+.aj-row a {
+	display: grid;
+	gap: 6px;
+	text-decoration: none;
+	color: var(--ink);
+}
+.aj-row img {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: 8px;
+}
+.aj-row span {
+	font-size: 0.66rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+.aj-row b {
+	font-family: 'Bodoni Moda', Georgia, serif;
+	font-style: italic;
+	font-weight: 500;
+	font-size: 1.15rem;
+}
+
+/* Catalogue panel: assets as photo chips (a mission's assets, an organization's fleet) */
+.cp-fleet {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+	gap: 10px;
+}
+.cp-asset {
+	display: grid;
+	gap: 4px;
+	text-decoration: none;
+	color: var(--ink);
+	border: 1px solid var(--rule);
+	border-radius: 10px;
+	overflow: hidden;
+	padding-bottom: 8px;
+}
+.cp-asset img,
+.cp-asset-art {
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	display: grid;
+	place-items: center;
+	background: rgba(255, 255, 255, 0.04);
+	color: var(--muted);
+}
+.cp-asset-art svg {
+	width: 40%;
+}
+.cp-asset b {
+	padding: 0 8px;
+	font-size: 0.88rem;
+}
+.cp-asset span:not(.cp-asset-art) {
+	padding: 0 8px;
+	font: 0.66rem var(--mono-font);
+	color: var(--muted);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+/* Catalogue panel: a mission's story as dated beats, with one drawing */
+.cp-beats {
+	list-style: none;
+	margin: 0;
+	padding: 0 0 0 18px;
+	border-left: 2px solid var(--rule);
+	display: grid;
+	gap: 18px;
+}
+.cp-beats li {
+	position: relative;
+	display: grid;
+	gap: 3px;
+}
+.cp-beats li::before {
+	content: '';
+	position: absolute;
+	left: -24px;
+	top: 5px;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--accent);
+}
+.cp-beats .mono {
+	font-size: 0.7rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+.cp-beats b {
+	font-family: var(--display-font);
+	font-weight: 400;
+	font-size: 1.15rem;
+}
+.cp-beats p {
+	margin: 0;
+}
+.cp-story-art {
+	margin: 0;
+	display: grid;
+	gap: 6px;
+}
+.cp-story-art img {
+	width: 100%;
+	border-radius: 12px;
+	display: block;
+}
+
+/* Catalogue panel: missions as their own tab; the operator chip is a link */
+.cp-orglink {
+	text-decoration: none;
+	cursor: pointer;
+}
+.cp-orglink:hover {
+	filter: brightness(1.2);
+}
+.cp-n {
+	font: 600 0.62rem var(--mono-font);
+	padding: 1px 6px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.1);
+	margin-left: 4px;
+}
+.cp-mlist {
+	display: grid;
+	gap: 10px;
+}
+.cp-mrow {
+	display: grid;
+	grid-template-columns: 96px minmax(0, 1fr);
+	gap: 12px;
+	align-items: center;
+	text-decoration: none;
+	color: var(--ink);
+	border: 1px solid var(--rule);
+	border-radius: 12px;
+	overflow: hidden;
+}
+.cp-mrow img,
+.cp-mrow .cp-asset-art {
+	width: 96px;
+	height: 72px;
+	object-fit: cover;
+	display: grid;
+	place-items: center;
+	background: rgba(255, 255, 255, 0.04);
+	color: var(--muted);
+}
+.cp-mrow span {
+	display: grid;
+	gap: 2px;
+	padding: 8px 10px 8px 0;
+	min-width: 0;
+}
+.cp-mrow b {
+	font-family: var(--display-font);
+	font-weight: 400;
+	font-size: 1.05rem;
+}
+.cp-mrow em {
+	font: normal 0.66rem var(--mono-font);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+.cp-mrow i {
+	font-style: normal;
+	font-size: 0.85rem;
+	color: #cfe3ea;
+}
+.cp-mrow-plain {
+	grid-template-columns: minmax(0, 1fr);
+	padding-left: 12px;
+}
+
+/* Catalogue panel: one row of tiles, a longer overview, the full figures in the data tab */
+.cp-specs {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cp-lede + .cp-lede {
+	margin-top: -2px;
+}
+.cp-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.9rem;
+}
+.cp-table th {
+	text-align: left;
+	font: 0.66rem var(--mono-font);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--muted);
+	padding: 8px 12px 8px 0;
+	width: 38%;
+	vertical-align: top;
+}
+.cp-table td {
+	padding: 8px 0;
+	font-family: var(--mono-font);
+}
+.cp-table tr + tr {
+	border-top: 1px solid var(--rule);
+}
+
+/* Every reference line in the panel reads like the credit under the picture */
+.cat-panel .cp-ref {
+	margin: 0;
+	font-size: 0.72rem;
+	line-height: 1.5;
+	color: var(--muted);
+	overflow-wrap: anywhere;
+}
+.cat-panel .cp-ref a {
+	color: inherit;
+}
+
+/* Catalogue panel: a small gallery; each picture opens large */
+.cp-gal {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px 12px;
+}
+.cp-gal figure {
+	margin: 0;
+	display: grid;
+	gap: 6px;
+	align-content: start;
+}
+.cp-gal figure:first-child {
+	grid-column: 1 / -1;
+}
+.cp-gal button {
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: zoom-in;
+	border-radius: 10px;
+	overflow: hidden;
+	display: block;
+}
+.cp-gal img {
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	display: block;
+}
+.cp-gal b {
+	color: var(--ink);
+	font-weight: 600;
+}
+
+/* Pictures tab: thumbnails only; the chosen one shows in the hero above */
+.cp-gal {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+}
+.cp-gal button {
+	border-radius: 8px;
+	outline: 2px solid transparent;
+	outline-offset: 2px;
+	cursor: pointer;
+}
+.cp-gal button[aria-current='true'] {
+	outline-color: var(--accent);
+}
+.cp-gal img {
+	aspect-ratio: 4 / 3;
+}
+
+/* Gallery videos: a play mark on the thumbnail; the player takes the hero's place */
+.cp-gal button {
+	position: relative;
+}
+.cp-play {
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	background: rgba(5, 11, 20, 0.72);
+	color: #fff;
+	font-size: 1rem;
+	padding-left: 3px;
+	border: 1px solid rgba(255, 255, 255, 0.6);
+}
+.cp-video {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	border-radius: 12px;
+	overflow: hidden;
+	background: #000;
+}
+.cp-video iframe {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+.cp-video-empty {
+	display: grid;
+	place-items: center;
+	text-align: center;
+	background: #0b1626;
+	color: var(--muted);
+}
+.cp-video-empty .cp-play {
+	position: static;
+	margin: 0 auto 8px;
+}
+.cp-video-empty p {
+	margin: 0;
+	font-size: 0.85rem;
+	padding: 56px 16px 0;
+	position: absolute;
+	inset: 50% 0 auto;
+}
+.cp-fig .cp-img[hidden] {
+	display: none;
+}
+
+/* The dark flavour never shows a white page: the root carries the ground colour under any fixed gradient, so a long
+   page, an overscroll or a full-page capture stays dark. */
+html[data-f='lumen'] {
+	background: #050b14;
+}
+
+/* The "All" tile: four pictures in a square */
+.ct-mosaic {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	grid-template-rows: 1fr 1fr;
+	gap: 1px;
+}
+.ct-mosaic img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	min-height: 0;
+}
+
+/* The "All" tile reads over its pictures */
+.cat-tile .ct-mosaic {
+	opacity: 0.45;
+}
+.cat-tile:hover .ct-mosaic,
+.cat-tile.is-on .ct-mosaic {
+	opacity: 0.6;
+}
+
+/* The tab row never cuts a tab off: labels stay on one line, and on a phone they tighten so six tabs fit;
+   if they still do not fit, the row scrolls sideways and fades at the right edge. */
+/* a scrolling box in the panel's grid gets a zero-height row unless the rows are sized to their content */
+.cat-panel {
+	grid-auto-rows: max-content;
+}
+.cp-tabs {
+	overflow-x: auto;
+	overflow-y: hidden;
+	scrollbar-width: none;
+}
+.cp-tabs::-webkit-scrollbar {
+	display: none;
+}
+.cp-tabs button {
+	white-space: nowrap;
+	flex: none;
+}
+@media (max-width: 560px) {
+	.cp-tabs {
+		gap: 0;
+		justify-content: space-between;
+		-webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent);
+		mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent);
+		padding-right: 12px;
+	}
+	.cp-tabs button {
+		font-size: 0.66rem;
+		letter-spacing: 0.02em;
+		padding: 10px 5px;
+		min-height: 44px;
+	}
+	.cp-n {
+		padding: 0 4px;
+		margin-left: 2px;
+		font-size: 0.58rem;
+	}
+	.cp-fig .cp-img {
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+	}
+}
+
+.s-unverified,
+.s-commissioning {
+	color: #ffd166;
+}
+
+/* Places and Species catalogues: a plate is dark ink on cream paper and is shown whole. */
+.p-species img[src*='graphics/plate-'] {
+	object-fit: contain;
+	background: #f4efe4;
+}
+.cat-panel .cat-art.cp-img {
+	border-radius: 12px;
+}
+/* Neither has a depth figure, so their two card figures share the whole width. */
+.p-places .cat-figs,
+.p-species .cat-figs {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+/* Their tiles hold words more often than numbers; on a phone three in a row need smaller type. */
+@media (max-width: 599px) {
+	.p-places .cp-specs dd,
+	.p-species .cp-specs dd {
+		font-size: 0.8rem;
+	}
+}
+
+/* The Science Lens: a toggle in the bar, marks on what Science explains, and one note beside the page. */
+.lens-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	min-width: 44px;
+	justify-content: center;
+	padding: 0 12px;
+	margin-left: auto;
+	background: none;
+	border: 1px solid var(--rule);
+	border-radius: var(--radius-ctl, 999px);
+	color: var(--muted);
+	font: inherit;
+	font-size: 0.85rem;
+	cursor: pointer;
+}
+.lens-btn svg,
+.lens-k svg {
+	width: 18px;
+	height: 18px;
+	stroke: currentColor;
+	fill: none;
+	stroke-width: 1.5;
+}
+.lens-btn[aria-pressed='true'] {
+	color: #1a1206;
+	background: var(--accent);
+	border-color: var(--accent);
+}
+.lens-btn + .search {
+	margin-left: 0;
+}
+@media (max-width: 899px) {
+	.lens-hint {
+		display: none;
+	}
+	.lens-btn {
+		border: 0;
+		padding: 0 4px;
+	}
+	.lens-btn[aria-pressed='true'] {
+		border-radius: 50%;
+	}
+}
+html[data-lens='on'] .lens-mark {
+	outline: 1px dashed var(--accent);
+	outline-offset: 3px;
+	border-radius: 3px;
+}
+.lens-badge {
+	display: inline-grid;
+	place-items: center;
+	min-width: 18px;
+	height: 18px;
+	margin-left: 6px;
+	padding: 0 5px;
+	border-radius: 9px;
+	background: var(--accent);
+	color: #1a1206;
+	font: 700 10px/1 var(--mono-font);
+	letter-spacing: 0;
+	text-transform: none;
+	vertical-align: 2px;
+	cursor: help;
+	position: relative;
+}
+.lens-badge::before {
+	content: '';
+	position: absolute;
+	inset: -13px;
+}
+html[data-lens='on'] .lens-mark.is-cur {
+	outline-style: solid;
+	outline-width: 2px;
+}
+.lens-panel {
+	position: fixed;
+	right: 20px;
+	bottom: 20px;
+	z-index: 140;
+	width: min(360px, calc(100vw - 32px));
+	display: grid;
+	gap: 8px;
+	padding: 16px 18px 14px;
+	background: #0c1826;
+	border: 1px solid var(--accent);
+	border-radius: 14px;
+	box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+	color: var(--ink);
+}
+.lens-panel[hidden] {
+	display: none;
+}
+.lens-panel p,
+.lens-panel h2 {
+	margin: 0;
+}
+.lens-k {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font: 600 0.7rem var(--mono-font);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--accent);
+}
+.lens-x {
+	margin-left: auto;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	border: 1px solid var(--rule);
+	background: transparent;
+	color: var(--ink);
+	font-size: 1.1rem;
+	cursor: pointer;
+}
+.lens-n {
+	font: 0.72rem var(--mono-font);
+	color: var(--muted);
+}
+.lens-n b {
+	color: var(--ink);
+}
+.lens-t {
+	font-family: var(--display-font);
+	font-weight: 500;
+	font-size: 1.3rem;
+	line-height: 1.15;
+}
+.lens-d {
+	font-size: 0.92rem;
+	line-height: 1.5;
+	color: #d7e3ea;
+}
+.lens-go a {
+	color: var(--accent);
+	font-size: 0.9rem;
+}
+.lens-nav {
+	display: flex;
+	gap: 8px;
+	margin-top: 4px !important;
+}
+.lens-nav button {
+	flex: 1;
+	min-height: 40px;
+	border-radius: 8px;
+	border: 1px solid var(--rule);
+	background: transparent;
+	color: var(--ink);
+	font: 600 0.72rem var(--mono-font);
+	letter-spacing: 0.04em;
+	cursor: pointer;
+}
+.lens-nav button:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+@media (max-width: 899px) {
+	.lens-panel {
+		left: 12px;
+		right: 12px;
+		width: auto;
+		bottom: calc(68px + env(safe-area-inset-bottom));
+	}
+}
+
+/* The phone bar's "More": a short sheet above the bar. */
+.bottom-bar button {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	padding: 7px 0 6px;
+	min-height: 56px;
+	background: none;
+	border: 0;
+	color: var(--muted);
+	font: inherit;
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	cursor: pointer;
+}
+.bottom-bar button[aria-current],
+.bottom-bar button[aria-expanded='true'] {
+	color: var(--accent);
+}
+.more-sheet {
+	position: fixed;
+	left: 8px;
+	right: 8px;
+	bottom: calc(64px + env(safe-area-inset-bottom));
+	z-index: 151;
+	padding: 6px;
+	background: #0c1826;
+	border: 1px solid var(--rule);
+	border-radius: 14px;
+	box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
+}
+.more-sheet[hidden] {
+	display: none;
+}
+.more-sheet ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+}
+.more-sheet a {
+	display: grid;
+	gap: 2px;
+	padding: 12px 14px;
+	min-height: 56px;
+	border-radius: 10px;
+	text-decoration: none;
+	color: var(--ink);
+}
+.more-sheet a span {
+	font-size: 0.82rem;
+	color: var(--muted);
+}
+.more-sheet a[aria-current] b {
+	color: var(--accent);
+}
+@media (min-width: 900px) {
+	.more-sheet {
+		display: none;
+	}
+}
+
+/* The Globe's card (D17): one picture, the kind, the name, one line, one button. */
+.hl-card {
+	padding: 0 0 16px;
+	overflow: hidden;
+}
+.hl-card > :not(.hl-pic):not(.hl-x) {
+	margin-left: 18px;
+	margin-right: 18px;
+}
+.hl-card .hl-pic {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	display: block;
+}
+.hl-card .hl-kind {
+	margin-top: 14px;
+}
+.hl-card:not(:has(.hl-pic)) .hl-kind {
+	margin-top: 18px;
+}
+.hl-card .hl-x {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	z-index: 1;
+	background: rgba(5, 11, 20, 0.7);
+}
+.hl-line {
+	margin: 0;
+	color: #d7e3ea;
+	font-size: 0.95rem;
+}
+.hl-acts {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	flex-wrap: wrap;
+	margin-top: 6px;
+}
+.hl-deeper {
+	background: none;
+	border: 0;
+	padding: 0;
+	color: var(--muted);
+	font: inherit;
+	font-size: 0.85rem;
+	text-decoration: underline;
+	cursor: pointer;
+}
+/* The Atlas panel over the Globe: the entry's own panel, in the same place and size as on its catalogue. */
+.g-atlas {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+}
+.g-atlas-scrim {
+	position: absolute;
+	inset: 0;
+	background: rgba(2, 6, 12, 0.55);
+}
+.g-atlas iframe {
+	visibility: hidden;
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	width: min(520px, 100vw);
+	height: 100%;
+	border: 0;
+	border-left: 1px solid var(--rule);
+	box-shadow: -20px 0 50px rgba(0, 0, 0, 0.5);
+	background: #071322;
+}
+@media (max-width: 599px) {
+	.g-atlas iframe {
+		width: 100vw;
+		border-left: 0;
+	}
+}
+html.embed body > :not(.cat-panel):not(.lens-panel):not(.gal):not(.drawer) {
+	display: none !important;
+}
+html.embed .cat-panel {
+	width: 100vw;
+	border-left: 0;
+	box-shadow: none;
+}
+.g-atlas.is-ready iframe {
+	visibility: visible;
+}
+
+/* An entry's "Here today" block: values that arrive at run time, with their date and source under each. */
+.cp-today {
+	margin: 0;
+	display: grid;
+	gap: 0;
+	border: 1px solid var(--rule);
+	border-radius: 10px;
+}
+.cp-today > div {
+	display: grid;
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+	gap: 12px;
+	padding: 10px 12px;
+	border-top: 1px solid var(--rule);
+}
+.cp-today > div:first-child {
+	border-top: 0;
+}
+.cp-today dt {
+	font: 0.66rem var(--mono-font);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--muted);
+	align-self: center;
+}
+.cp-today dd {
+	margin: 0;
+	font: 0.95rem var(--mono-font);
+	display: grid;
+	gap: 2px;
+}
+.cp-today dd .stamp {
+	font-size: 0.68rem;
+	color: var(--muted);
+}
+.cp-today .is-loading dd i {
+	display: block;
+	height: 14px;
+	width: 60%;
+	border-radius: 4px;
+	background: rgba(255, 255, 255, 0.08);
+}
+.cp-down {
+	margin: 0;
+	padding: 12px;
+	border: 1px dashed var(--rule);
+	border-radius: 10px;
+	font-size: 0.9rem;
+	color: var(--muted);
+}
+.cp-time li {
+	gap: 2px;
+}
+.cp-time p {
+	margin: 0;
+}
+/* With an entry's panel open the Lens note stands above the scrim, on the side the panel leaves free. */
+body.cat-open .lens-panel {
+	z-index: 1002;
+}
+@media (min-width: 900px) {
+	body.cat-open .lens-panel {
+		right: auto;
+		left: 20px;
+	}
+}
+html.embed .lens-panel {
+	left: 12px;
+	right: 12px;
+	width: auto;
+	bottom: 12px;
+}
+.hl-card [hidden] {
+	display: none;
+}
+/* On a phone the card is a sheet above the bar, so the stage cannot clip it. */
+@media (max-width: 699px) {
+	.hl-card {
+		position: fixed;
+		left: 8px;
+		right: 8px;
+		bottom: calc(64px + env(safe-area-inset-bottom));
+		width: auto;
+		z-index: 149;
+		box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
+	}
+	.hl-card .hl-pic {
+		aspect-ratio: 21 / 9;
+	}
+}
+
+/* Science holds the Lab's two instruments until the Lab returns (D44), and an opener for each of its six words (D45). */
+.sc-101 + .sc-101 {
+	margin-top: 56px;
+	padding-top: 40px;
+	border-top: 1px solid var(--rule);
+}
+.sc-tool {
+	margin-top: 18px;
+}
+.sc-tool h3 {
+	margin: 0 0 10px;
+	font: 600 0.72rem var(--mono-font);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+.sc-stub {
+	align-self: start;
+	margin: 0;
+	padding: 14px 16px;
+	border: 1px dashed var(--rule);
+	border-radius: 12px;
+}
+.sc-101 .sc-text:empty {
+	display: none;
+}
+
+/* The state of a value that arrives at run time (D35): current, late, unavailable. Words first; colour repeats them. */
+.st {
+	font: 600 0.6rem var(--mono-font);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	padding: 2px 6px;
+	border-radius: 5px;
+	border: 1px solid currentColor;
+	margin-right: 6px;
+	white-space: nowrap;
+}
+.st-current {
+	color: #8fd17a;
+}
+.st-late {
+	color: #ffd166;
+}
+.st-down {
+	color: #ff8f7a;
+}
+/* The reader's baseline for heatwaves (D37). */
+.base-seg {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+.base-l {
+	font: 0.7rem var(--mono-font);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--muted);
+	margin-right: 4px;
+}
+/* "This month in the ocean": one card per source (D34). */
+.strip {
+	list-style: none;
+	margin: 16px 0 12px;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 12px;
+}
+.strip li {
+	display: grid;
+	gap: 4px;
+	align-content: start;
+	padding: 14px 16px;
+	border: 1px solid var(--rule);
+	border-radius: 12px;
+	background: rgba(10, 24, 38, 0.6);
+}
+.strip li > b {
+	font-family: var(--display-font);
+	font-weight: 500;
+	font-size: 1.3rem;
+}
+.strip li > .strip-none {
+	color: var(--muted);
+}
+.strip li > span:not(.label):not(.stamp) {
+	font-size: 0.88rem;
+	color: #cfe3ea;
+}
+.strip a {
+	font-size: 0.85rem;
+	color: var(--accent);
+	margin-top: 4px;
+}
+.sc-go {
+	align-self: start;
+	margin: 0;
+}
+
+/* The Science encyclopedia: landing, science section, science article (D60). */
+.sci .crumb {
+	margin: 18px 0 0;
+	font-size: 0.85rem;
+	color: var(--muted);
+}
+.sci .crumb a {
+	color: inherit;
+}
+.sci-h {
+	font-size: 1.6rem;
+	margin: 56px 0 6px;
+}
+.sci-grid {
+	list-style: none;
+	margin: 18px 0 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+	gap: 14px;
+}
+.sci-card {
+	display: grid;
+	gap: 6px;
+	align-content: start;
+	height: 100%;
+	padding: 18px;
+	border: 1px solid var(--rule);
+	border-radius: 14px;
+	background: rgba(10, 24, 38, 0.7);
+	color: var(--ink);
+	text-decoration: none;
+}
+.sci-card:hover,
+.sci-card:focus-visible {
+	border-color: var(--accent);
+}
+.sci-card b {
+	font-family: var(--display-font);
+	font-weight: 500;
+	font-size: 1.3rem;
+	line-height: 1.15;
+}
+.sci-card > span:not(.stamp):not(.sci-n) {
+	color: #cfe3ea;
+	font-size: 0.9rem;
+}
+.sci-n {
+	font-size: 0.72rem;
+	color: var(--accent);
+	letter-spacing: 0.08em;
+}
+.sci-rail {
+	display: flex;
+	gap: 6px;
+	flex-wrap: wrap;
+	margin: 14px 0 0;
+}
+.sci-rail a {
+	min-height: 36px;
+	display: inline-flex;
+	align-items: center;
+	padding: 0 12px;
+	border-radius: 999px;
+	border: 1px solid var(--rule);
+	color: var(--muted);
+	text-decoration: none;
+	font-size: 0.85rem;
+	white-space: nowrap;
+}
+.sci-rail a[aria-current] {
+	color: var(--ink);
+	border-color: var(--accent);
+}
+@media (max-width: 699px) {
+	.sci-rail {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scrollbar-width: none;
+		margin-right: calc(-1 * var(--gutter));
+		padding-right: var(--gutter);
+	}
+}
+.sci-101 {
+	display: grid;
+	gap: 28px;
+	margin-top: 8px;
+	padding: 24px;
+	border: 1px solid var(--rule);
+	border-radius: 18px;
+	background: rgba(10, 24, 38, 0.5);
+}
+@media (min-width: 960px) {
+	.sci-101:has(.sci-tool) {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		align-items: start;
+	}
+}
+.sci-101 h2 {
+	font-size: 1.5rem;
+	margin: 0 0 12px;
+}
+.sci-101 .sc-text {
+	max-width: 68ch;
+}
+.sci-badge {
+	display: inline-block;
+	vertical-align: 3px;
+	margin-right: 6px;
+	padding: 2px 8px;
+	border-radius: 6px;
+	background: var(--accent);
+	color: #1a1206;
+	font: 700 0.7rem var(--mono-font);
+	letter-spacing: 0.06em;
+}
+.sci-tool {
+	display: grid;
+	gap: 18px;
+	min-width: 0;
+}
+.sci-list {
+	list-style: none;
+	margin: 14px 0 0;
+	padding: 0;
+	display: grid;
+	gap: 10px;
+}
+.sci-row a {
+	display: grid;
+	grid-template-columns: 96px minmax(0, 1fr) auto;
+	gap: 16px;
+	align-items: center;
+	padding: 10px;
+	border: 1px solid var(--rule);
+	border-radius: 12px;
+	color: var(--ink);
+	text-decoration: none;
+}
+.sci-row a:hover,
+.sci-row a:focus-visible {
+	border-color: var(--accent);
+}
+.sci-row img,
+.sci-ph {
+	width: 96px;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	border-radius: 8px;
+	display: block;
+	background: rgba(255, 255, 255, 0.04);
+}
+.sci-row-t {
+	display: grid;
+	gap: 2px;
+	min-width: 0;
+}
+.sci-row-t b {
+	font-family: var(--display-font);
+	font-weight: 500;
+	font-size: 1.15rem;
+}
+.sci-row-t span {
+	color: #cfe3ea;
+	font-size: 0.88rem;
+}
+.sci-row.is-planned b {
+	color: var(--muted);
+}
+@media (max-width: 520px) {
+	.sci-row a {
+		grid-template-columns: 64px minmax(0, 1fr);
+	}
+	.sci-row img,
+	.sci-ph {
+		width: 64px;
+	}
+	.sci-row .sample {
+		grid-column: 2;
+		justify-self: start;
+	}
+}
+.sci-pn {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	margin-top: 48px;
+	padding-top: 18px;
+	border-top: 1px solid var(--rule);
+}
+.sci-pn a {
+	color: var(--accent);
+}
+.sci-kick {
+	margin: 0 0 6px;
+	font-size: 0.72rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--accent);
+}
+.sa-hero {
+	margin: 8px 0 0;
+}
+.sa-hero img {
+	width: 100%;
+	max-height: 60vh;
+	object-fit: cover;
+	border-radius: 16px;
+	display: block;
+}
+.sa-hero figcaption {
+	margin-top: 8px;
+}
+.sa-body {
+	max-width: 68ch;
+	margin-top: 22px;
+	display: grid;
+	gap: 14px;
+	font-size: 1.08rem;
+	line-height: 1.65;
+}
+.sa-body p {
+	margin: 0;
+}
+
+/* A full science article (the science-article recipe): line, opening picture, short version, parts with their
+   figures, and a side column for the live data, the Atlas, the words and the way on. */
+.sa-line {
+	font-size: 1.25rem;
+	color: #d7e3ea;
+	max-width: 56ch;
+	margin-top: 10px;
+}
+.sa-full .sa-hero img {
+	aspect-ratio: 21 / 9;
+	max-height: none;
+}
+.sa-cols {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 40px;
+	margin-top: 28px;
+}
+@media (min-width: 1000px) {
+	.sa-cols {
+		grid-template-columns: minmax(0, 1fr) 300px;
+		align-items: start;
+	}
+	.sa-side {
+		position: sticky;
+		top: 16px;
+	}
+}
+.sa-main {
+	display: grid;
+	gap: 34px;
+	min-width: 0;
+	font-size: 1.08rem;
+	line-height: 1.65;
+}
+.sa-main p {
+	margin: 0 0 12px;
+	max-width: 68ch;
+}
+.sa-main ul {
+	margin: 0;
+	padding-left: 20px;
+	max-width: 66ch;
+	display: grid;
+	gap: 6px;
+}
+.sa-short {
+	padding: 18px 20px;
+	border-left: 3px solid var(--accent);
+	background: rgba(242, 184, 75, 0.06);
+	border-radius: 0 12px 12px 0;
+	font-size: 1.18rem;
+	line-height: 1.5;
+}
+.sa-short h2 {
+	margin: 0 0 8px;
+	font: 600 0.7rem var(--mono-font);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--accent);
+}
+.sa-short p {
+	margin: 0;
+}
+.sa-part h2 {
+	font-size: 1.5rem;
+	margin: 0 0 10px;
+}
+.sa-fig {
+	margin: 18px 0 0;
+	display: grid;
+	gap: 8px;
+}
+.sa-fig svg {
+	width: 100%;
+	height: auto;
+	display: block;
+	border: 1px solid var(--rule);
+	border-radius: 12px;
+	background: rgba(5, 11, 20, 0.6);
+}
+.yf-ax {
+	font: 11px var(--mono-font);
+	fill: var(--muted);
+}
+.yf-grid {
+	stroke: rgba(255, 255, 255, 0.06);
+}
+.yf-l {
+	font: 600 11.5px var(--text-font, sans-serif);
+	fill: #d7e3ea;
+}
+.yf-mean {
+	fill: none;
+	stroke: #9db3bf;
+	stroke-width: 1.5;
+}
+.yf-thr {
+	fill: none;
+	stroke: var(--accent);
+	stroke-width: 1.5;
+	stroke-dasharray: 5 4;
+}
+.yf-day {
+	fill: none;
+	stroke: #e8f1f5;
+	stroke-width: 1.2;
+}
+.yf-hw {
+	fill: rgba(255, 122, 89, 0.55);
+}
+.yf-cat {
+	fill: none;
+	stroke: rgba(255, 122, 89, 0.28);
+	stroke-width: 1;
+}
+.yf-pk {
+	stroke: #ff7a59;
+	stroke-width: 1.5;
+}
+.yf-l-mean {
+	fill: #9db3bf;
+}
+.yf-l-thr {
+	fill: var(--accent);
+}
+.yf-l-hw {
+	fill: #ffb09a;
+}
+.sa-ex-wrap {
+	position: relative;
+	border-radius: 12px;
+	overflow: hidden;
+}
+.sa-ex-wrap img {
+	width: 100%;
+	display: block;
+}
+.sa-mk {
+	position: absolute;
+	transform: translate(-50%, -50%);
+	display: grid;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: #1d1b17;
+	color: #f4efe4;
+	font: 700 12px var(--mono-font);
+	box-shadow: 0 0 0 2px #f4efe4;
+}
+.sa-keys {
+	margin: 0;
+	padding-left: 22px;
+	display: grid;
+	gap: 4px;
+	font-size: 0.95rem;
+}
+@media (min-width: 700px) {
+	.sa-keys {
+		grid-template-columns: 1fr 1fr;
+		column-gap: 28px;
+	}
+}
+.sa-cases th,
+.sa-cases td {
+	text-align: left;
+	vertical-align: top;
+}
+.sa-quote {
+	margin: 8px 0 0;
+	padding: 4px 0 4px 18px;
+	border-left: 2px solid var(--rule);
+}
+.sa-quote p {
+	font-family: var(--display-font);
+	font-size: 1.3rem;
+	line-height: 1.35;
+	margin: 0 0 6px;
+}
+.sa-side {
+	display: grid;
+	gap: 22px;
+}
+.sa-side h2 {
+	margin: 0 0 8px;
+	font: 600 0.7rem var(--mono-font);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+.sa-live {
+	padding: 14px;
+	border: 1px solid var(--accent);
+	border-radius: 14px;
+	display: grid;
+	gap: 10px;
+}
+.sa-live h2 {
+	color: var(--accent);
+}
+.sa-live .cp-today > div {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 4px;
+}
+.sa-live .cp-today dd {
+	font-size: 1.5rem;
+}
+.sa-live .stamp {
+	margin: 0;
+}
+.sa-links {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 6px;
+}
+.sa-links a {
+	color: var(--accent);
+	font-size: 0.95rem;
+}
+.sa-terms {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+}
+.sa-terms a {
+	padding: 4px 10px;
+	border: 1px solid var(--rule);
+	border-radius: 999px;
+	font-size: 0.82rem;
+	color: var(--ink);
+	text-decoration: none;
+	text-transform: capitalize;
+}
+.sa-src {
+	margin-top: 40px;
+	padding-top: 18px;
+	border-top: 1px solid var(--rule);
+}
+.sa-src h2 {
+	font-size: 1.2rem;
+	margin: 0 0 8px;
+}
+.sa-src ol {
+	margin: 0 0 12px;
+	padding-left: 22px;
+	display: grid;
+	gap: 4px;
+	font-size: 0.9rem;
+}
+.sa-src a {
+	color: inherit;
+}
+.sa-main > *,
+.sa-part > * {
+	min-width: 0;
+}
+.sa-fig svg {
+	min-width: 0;
+}
+.sa-full {
+	min-width: 0;
+}
+@media (max-width: 699px) {
+	.yf-l {
+		font-size: 15px;
+	}
+	.yf-ax {
+		font-size: 14px;
+	}
+}

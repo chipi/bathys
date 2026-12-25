@@ -1,15 +1,59 @@
 <script lang="ts">
+	import { afterNavigate, goto } from '$app/navigation';
+	import { page } from '$app/state';
+	import BottomBar from '#lib/components/shell/BottomBar.svelte';
+	import ScienceLens from '#lib/components/shell/ScienceLens.svelte';
+	import SearchDialog from '#lib/components/shell/SearchDialog.svelte';
+	import SiteFooter from '#lib/components/shell/SiteFooter.svelte';
+	import SiteHeader from '#lib/components/shell/SiteHeader.svelte';
+	import '../app.css';
+
 	let { children } = $props();
+
+	let lensOn = $state(false);
+	let searching = $state(false);
+	const path = $derived(page.url.pathname);
+
+	// Read in the browser only: a prerendered page has no query.
+	afterNavigate(() => {
+		lensOn = new URLSearchParams(location.search).get('lens') === 'on';
+	});
+
+	$effect(() => {
+		document.documentElement.dataset.lens = lensOn ? 'on' : 'off';
+	});
+
+	function withLens(address: string): URL {
+		const url = new URL(address);
+		if (lensOn) url.searchParams.set('lens', 'on');
+		else url.searchParams.delete('lens');
+		return url;
+	}
+
+	function setLens(on: boolean) {
+		lensOn = on;
+		goto(withLens(location.href), { replace: true, shallow: true, state: page.state });
+	}
+
+	// The Lens stays on across every link a reader takes, including those inside a page.
+	function keepLens(e: MouseEvent) {
+		const link = (e.target as Element).closest('a[href]');
+		if (!(link instanceof HTMLAnchorElement) || link.origin !== location.origin) return;
+		if (link.getAttribute('href')?.startsWith('#') || link.pathname.startsWith('/api/')) return;
+		const next = withLens(link.href);
+		if (next.href !== link.href) link.href = next.pathname + next.search + next.hash;
+	}
 </script>
 
-{@render children()}
+<svelte:document onclickcapture={keepLens} onauxclickcapture={keepLens} />
 
-<style>
-	:global(body) {
-		max-inline-size: 40rem;
-		margin-inline: auto;
-		padding-inline: 1rem;
-		font-family: system-ui, sans-serif;
-		line-height: 1.5;
-	}
-</style>
+<SiteHeader {path} {lensOn} onLens={() => setLens(!lensOn)} onSearch={() => (searching = true)} />
+{@render children()}
+{#if path !== '/globe'}
+	<SiteFooter {lensOn} />
+{/if}
+<BottomBar {path} {lensOn} />
+<SearchDialog bind:open={searching} />
+{#if lensOn}
+	<ScienceLens onClose={() => setLens(false)} />
+{/if}

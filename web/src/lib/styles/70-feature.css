@@ -1,0 +1,1490 @@
+/* Atlas feature articles: a dark full-bleed opening, then a paper reading surface with wide figures, field sketches and a
+   fact box. The paper is the reading mode of the Atlas; the globe stays dark. */
+.ft {
+	--paper: #f4efe4;
+	--paper-2: #ebe4d4;
+	--ink-p: #1d1b17;
+	--muted-p: #6b6355;
+	--rule-p: #d6ccb8;
+	--hl: #b8862b;
+	--sk-ink: #2b2925;
+	--sk-cool: #5f9fc9;
+	--sk-warm: #e08a4a;
+	--sk-life: #3b8a6b;
+	--sk-route: #8a4fb8;
+	display: block;
+	padding: 0;
+	max-width: none;
+}
+.ft-open {
+	position: relative;
+	min-height: min(86vh, 820px);
+	display: grid;
+	align-items: end;
+	color: #fff;
+	overflow: hidden;
+	background: #020810;
+}
+.ft-open img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.ft-open::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(2, 8, 16, 0) 35%, rgba(2, 8, 16, 0.86) 100%);
+}
+.ft-open-t {
+	position: relative;
+	z-index: 1;
+	padding: 0 var(--gutter) clamp(28px, 6vh, 64px);
+	max-width: 900px;
+	display: grid;
+	gap: 14px;
+}
+.ft-kicker {
+	justify-self: start;
+	font: 700 0.72rem var(--mono-font);
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	padding: 6px 10px;
+	background: #f7d154;
+	color: #14110a;
+}
+.ft-open h1 {
+	font-family: 'Bodoni Moda', Georgia, serif;
+	font-style: italic;
+	font-weight: 500;
+	font-size: clamp(2.8rem, 8vw, 6rem);
+	line-height: 0.95;
+	letter-spacing: -0.01em;
+}
+.ft-dek {
+	margin: 0;
+	font:
+		400 clamp(1.1rem, 2.2vw, 1.45rem)/1.4 'Source Serif 4',
+		Georgia,
+		serif;
+	max-width: 40ch;
+	color: #e9eef2;
+}
+.ft-credit {
+	position: absolute;
+	z-index: 1;
+	right: var(--gutter);
+	bottom: 10px;
+	font-size: 0.68rem;
+	color: rgba(255, 255, 255, 0.7);
+}
+.ft-credit a {
+	color: inherit;
+}
+
+.ft-paper {
+	background: var(--paper);
+	color: var(--ink-p);
+	padding: clamp(32px, 6vw, 72px) var(--gutter) 64px;
+}
+.ft-body {
+	max-width: 680px;
+	margin: 0 auto;
+	font:
+		400 1.16rem/1.7 'Source Serif 4',
+		Georgia,
+		serif;
+	display: grid;
+	gap: 22px;
+	min-width: 0;
+}
+.ft-body p {
+	margin: 0;
+}
+.ft-byline + p::first-letter {
+	float: left;
+	font:
+		italic 500 4.6rem/0.82 'Bodoni Moda',
+		Georgia,
+		serif;
+	padding: 6px 10px 0 0;
+	color: var(--hl);
+}
+.ft-byline {
+	font: 600 0.72rem var(--mono-font);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--muted-p);
+	border-bottom: 1px solid var(--rule-p);
+	padding-bottom: 14px;
+}
+.ft-body h2 {
+	font-family: 'Bodoni Moda', Georgia, serif;
+	font-style: italic;
+	font-weight: 500;
+	font-size: 1.9rem;
+	margin-top: 14px;
+	color: var(--ink-p);
+}
+.ft-fig {
+	margin: 8px 0;
+	display: grid;
+	gap: 8px;
+}
+.ft-fig img {
+	width: 100%;
+	display: block;
+	cursor: zoom-in;
+}
+.ft-fig figcaption {
+	font:
+		400 0.92rem/1.45 'Source Serif 4',
+		Georgia,
+		serif;
+	color: var(--ink-p);
+}
+.ft-fig figcaption .stamp {
+	display: block;
+	font-size: 0.68rem;
+	color: var(--muted-p);
+	margin-top: 2px;
+}
+.ft-wide {
+	width: min(1160px, 100vw - 2 * var(--gutter));
+	margin-inline: calc((100% - min(1160px, 100vw - 2 * var(--gutter))) / 2);
+}
+.ft-quote {
+	font:
+		italic 400 1.5rem/1.35 'Source Serif 4',
+		Georgia,
+		serif;
+}
+.ft-quote cite {
+	display: block;
+	margin-top: 8px;
+	font: normal 600 0.72rem var(--mono-font);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--muted-p);
+}
+
+.ft-map {
+	position: relative;
+	aspect-ratio: 16 / 9;
+	margin-inline: auto;
+	overflow: hidden;
+	background: #020810 no-repeat;
+	border-radius: 2px;
+}
+.ft-map svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+.ft-map .rt {
+	fill: none;
+	stroke: #f0c4ff;
+	stroke-width: 3;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.ft-map .rt.d {
+	stroke-dasharray: 2 7;
+}
+.ft-map .pt {
+	fill: #c792ea;
+	stroke: #0b0710;
+	stroke-width: 2;
+}
+.ft-map .pt.off {
+	fill: #574766;
+}
+.ft-map text {
+	fill: #fff;
+	font-family: 'Figtree', system-ui, sans-serif;
+	font-weight: 600;
+	paint-order: stroke;
+	stroke: rgba(2, 8, 16, 0.85);
+	stroke-linejoin: round;
+}
+.ft-map-key {
+	position: absolute;
+	left: 12px;
+	bottom: 10px;
+	display: flex;
+	gap: 14px;
+	font: 0.7rem var(--mono-font);
+	color: #e9eef2;
+	background: rgba(2, 8, 16, 0.6);
+	padding: 6px 10px;
+}
+.ft-map-key i {
+	display: inline-block;
+	width: 22px;
+	border-top: 3px solid #f0c4ff;
+	vertical-align: middle;
+	margin-right: 6px;
+}
+.ft-map-key i.d {
+	border-top-style: dotted;
+}
+
+.ft-sketch {
+	background: var(--paper-2);
+	padding: 18px;
+}
+.ft-sketch svg {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+.sk text {
+	font:
+		italic 15px 'Source Serif 4',
+		Georgia,
+		serif;
+	fill: var(--sk-ink);
+}
+.sk .lab {
+	font: 600 11px var(--mono-font);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	font-style: normal;
+	fill: var(--muted-p);
+}
+.sk .ink {
+	fill: none;
+	stroke: var(--sk-ink);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.sk .thin {
+	stroke-width: 1.2;
+}
+
+.ft-season {
+	display: grid;
+	gap: 10px;
+}
+.ft-months {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: 3px;
+}
+.ft-months button {
+	border: 0;
+	padding: 10px 0 8px;
+	font: 600 0.7rem var(--mono-font);
+	color: var(--muted-p);
+	background: var(--paper-2);
+	cursor: pointer;
+}
+.ft-months button.on {
+	background: color-mix(in srgb, var(--sk-route) 30%, var(--paper-2));
+	color: var(--ink-p);
+}
+.ft-months button[aria-pressed='true'] {
+	background: var(--sk-route);
+	color: #fff;
+}
+.ft-season p {
+	margin: 0;
+	font-style: italic;
+	min-height: 1.7em;
+}
+
+.ft-chart svg {
+	width: 100%;
+	height: auto;
+}
+
+.ft-aside {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+	gap: 18px;
+	font:
+		400 0.95rem/1.5 'Figtree',
+		system-ui,
+		sans-serif;
+	margin-top: 16px;
+}
+.ft-glance {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 18px 28px;
+	border-top: 4px solid var(--hl);
+	border-bottom: 1px solid var(--rule-p);
+	padding: 16px 0;
+	font-family: 'Figtree', system-ui, sans-serif;
+}
+.ft-glance dl {
+	margin: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 12px 20px;
+}
+.ft-glance dt {
+	font: 0.62rem var(--mono-font);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--muted-p);
+}
+.ft-glance dd {
+	margin: 2px 0 0;
+	font:
+		600 1rem/1.3 'Figtree',
+		system-ui,
+		sans-serif;
+}
+.ft-box {
+	border-top: 4px solid var(--hl);
+	background: var(--paper-2);
+	padding: 16px 18px;
+	display: grid;
+	gap: 12px;
+}
+.ft-box h3 {
+	font: 700 0.72rem var(--mono-font);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--ink-p);
+}
+.ft-box dl {
+	margin: 0;
+	display: grid;
+	gap: 10px;
+}
+.ft-box dt {
+	font: 0.64rem var(--mono-font);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--muted-p);
+}
+.ft-box dd {
+	margin: 2px 0 0;
+	font:
+		600 1.02rem 'Figtree',
+		system-ui,
+		sans-serif;
+}
+.ft-btn {
+	display: block;
+	text-align: center;
+	padding: 12px;
+	background: var(--ink-p);
+	color: var(--paper);
+	text-decoration: none;
+	font: 700 0.75rem var(--mono-font);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+.ft-aside a:not(.ft-btn) {
+	color: var(--ink-p);
+}
+.ft-aside ul {
+	margin: 0;
+	padding-left: 18px;
+	display: grid;
+	gap: 4px;
+}
+
+.ft-notes {
+	max-width: 1160px;
+	margin: 48px auto 0;
+	border-top: 1px solid var(--rule-p);
+	padding-top: 24px;
+	display: grid;
+	gap: 12px;
+	font:
+		0.9rem/1.5 'Figtree',
+		system-ui,
+		sans-serif;
+	color: var(--ink-p);
+}
+.ft-notes h3 {
+	font: 700 0.72rem var(--mono-font);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+.ft-notes ol {
+	margin: 0;
+	padding-left: 20px;
+	display: grid;
+	gap: 4px;
+}
+.ft-notes a {
+	color: var(--ink-p);
+	overflow-wrap: anywhere;
+}
+.ft-more {
+	max-width: 1160px;
+	margin: 40px auto 0;
+	display: grid;
+	gap: 14px;
+}
+.ft-more h3 {
+	font: 700 0.72rem var(--mono-font);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+.ft-more-row {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+	gap: 14px;
+}
+.ft-more a {
+	display: grid;
+	gap: 8px;
+	text-decoration: none;
+	color: var(--ink-p);
+}
+.ft-more img {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+}
+.ft-more b {
+	font:
+		italic 500 1.2rem 'Bodoni Moda',
+		Georgia,
+		serif;
+}
+.ft-more span {
+	font: 0.66rem var(--mono-font);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--muted-p);
+}
+
+@media (max-width: 999px) {
+	.ft-glance {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.ft-glance dl {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.ft-months button {
+		font-size: 0.6rem;
+		padding: 8px 0;
+	}
+}
+
+/* Editorial map conventions (after magazine cartography): phase-coloured route, direction marks, spaced sea and land
+   names, numbered callouts with leader lines, a locator globe, a season bar under the map. */
+.ft-map .rt {
+	stroke-width: 3.5;
+}
+.ft-map .chev {
+	stroke: rgba(2, 8, 16, 0.6);
+	stroke-width: 0.15;
+}
+.ft-map .ml {
+	fill: rgba(255, 255, 255, 0.72);
+	font-family: 'Source Serif 4', Georgia, serif;
+	font-style: italic;
+	text-transform: uppercase;
+	paint-order: normal;
+	stroke: none;
+}
+.ft-map .ml-land {
+	fill: rgba(255, 244, 220, 0.82);
+	font-style: normal;
+	font-family: 'Figtree', system-ui, sans-serif;
+	font-weight: 600;
+}
+.ft-map .ml-current {
+	fill: rgba(255, 196, 150, 0.85);
+}
+.ft-map .pm {
+	fill: #ffe2a8;
+	font-family: var(--mono-font);
+	font-weight: 600;
+}
+.ft-map .lead {
+	stroke: #fff;
+	stroke-width: 1;
+	fill: none;
+}
+.ft-map .cn {
+	fill: #f7d154;
+	stroke: #14110a;
+	stroke-width: 0.15;
+}
+.ft-map .cnt {
+	fill: #14110a;
+	stroke: none;
+	font-family: var(--mono-font);
+	font-weight: 700;
+}
+.ft-co {
+	position: absolute;
+	width: min(220px, 34%);
+	transform: translateY(-50%);
+	background: rgba(244, 239, 228, 0.94);
+	color: var(--ink-p);
+	padding: 8px 10px;
+	font:
+		0.8rem/1.35 'Figtree',
+		system-ui,
+		sans-serif;
+	border-left: 3px solid #f7d154;
+}
+.ft-co.co-l {
+	transform: translate(-100%, -50%);
+}
+.ft-co b {
+	display: block;
+	font-weight: 700;
+}
+.ft-loc {
+	position: absolute;
+	top: 12px;
+	left: 12px;
+	width: clamp(70px, 13%, 130px);
+	aspect-ratio: 1;
+	filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+}
+.ft-loc svg {
+	width: 100%;
+	height: 100%;
+}
+.ft-loc .loc-box {
+	fill: none;
+	stroke: #f7d154;
+	stroke-width: 2;
+}
+.ft-map-key {
+	display: none;
+}
+.ft-under {
+	display: grid;
+	gap: 10px;
+	margin-top: 10px;
+}
+.ft-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 18px;
+	font:
+		600 0.74rem 'Figtree',
+		system-ui,
+		sans-serif;
+	color: var(--ink-p);
+}
+.ft-legend i {
+	display: inline-block;
+	width: 26px;
+	border-top: 4px solid #f0c4ff;
+	vertical-align: middle;
+	margin-right: 6px;
+}
+.ft-legend i.d {
+	border-top: 4px dotted var(--muted-p);
+}
+.ft-sbar {
+	display: grid;
+	gap: 3px;
+}
+.sb-row {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: 3px;
+	position: relative;
+}
+.sb-row b {
+	position: absolute;
+	left: 0;
+	top: -1px;
+	font: 600 0.62rem var(--mono-font);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--ink-p);
+	pointer-events: none;
+	display: none;
+}
+.ft-sbar .sb-row {
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.ft-mtext {
+	margin: 0;
+	font:
+		italic 1rem 'Source Serif 4',
+		Georgia,
+		serif;
+}
+.ft-mtext b {
+	font: 700 0.72rem var(--mono-font);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	font-style: normal;
+	margin-right: 6px;
+}
+.ft-co-list {
+	display: none;
+	margin: 0;
+	padding-left: 20px;
+	font:
+		0.9rem/1.45 'Figtree',
+		system-ui,
+		sans-serif;
+}
+.ft-label {
+	display: block;
+	font: 700 0.66rem var(--mono-font);
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var(--hl);
+	margin-bottom: 6px;
+	font-style: normal;
+}
+.ft-quote {
+	border: 0;
+	padding: 20px 0;
+	margin-block: 20px;
+	text-align: center;
+	border-top: 1px solid var(--rule-p);
+	border-bottom: 1px solid var(--rule-p);
+}
+.ft-quote p {
+	margin: 0 auto;
+	max-width: 22ch;
+	font:
+		italic 500 clamp(1.8rem, 4vw, 3rem)/1.15 'Bodoni Moda',
+		Georgia,
+		serif;
+}
+.ft-quote cite {
+	margin-top: 14px;
+	letter-spacing: 0.22em;
+}
+.ft-scale svg {
+	width: 100%;
+	height: auto;
+}
+.ft-scale .sc-s {
+	fill: #b7ad9b;
+	transition: fill 0.15s;
+}
+.ft-scale .sc-s.me {
+	fill: var(--sk-route);
+}
+.ft-scale a:hover .sc-s {
+	fill: #8f8573;
+}
+.ft-scale .sc-n {
+	font:
+		italic 600 15px 'Source Serif 4',
+		Georgia,
+		serif;
+	fill: var(--ink-p);
+}
+.ft-scale .sc-n.me {
+	fill: var(--sk-route);
+}
+.ft-scale .sc-l {
+	font: 600 11px var(--mono-font);
+	fill: var(--muted-p);
+	font-style: normal;
+}
+.ft-scale .sc-d {
+	fill: var(--ink-p);
+}
+.ft-scale .sc-r {
+	stroke: var(--muted-p);
+	stroke-width: 1;
+	fill: none;
+}
+.af {
+	position: relative;
+}
+.af img {
+	width: 100%;
+	display: block;
+}
+.af svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+.af line {
+	stroke: #fff;
+	stroke-width: 1.2;
+}
+.af circle {
+	fill: #f7d154;
+}
+.an {
+	position: absolute;
+	width: min(240px, 30%);
+	transform: translateY(-100%);
+	color: #fff;
+	font:
+		0.82rem/1.35 'Figtree',
+		system-ui,
+		sans-serif;
+	text-shadow:
+		0 1px 3px rgba(0, 0, 0, 0.85),
+		0 0 12px rgba(0, 0, 0, 0.6);
+	padding-bottom: 4px;
+	border-bottom: 1px solid #fff;
+}
+.an.an-l {
+	transform: translate(-100%, -100%);
+	text-align: right;
+}
+.an b {
+	display: block;
+	font: 700 0.7rem var(--mono-font);
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: #f7d154;
+}
+@media (max-width: 699px) {
+	.ft-co {
+		display: none;
+	}
+	.ft-co-list {
+		display: grid;
+		gap: 4px;
+	}
+	.an {
+		font-size: 0.7rem;
+		width: 40%;
+	}
+	.ft-loc {
+		width: 64px;
+	}
+}
+.ft-body {
+	grid-template-columns: minmax(0, 1fr);
+}
+.ft-body > * {
+	min-width: 0;
+}
+
+/* Locator: a framed paper card, clear of the picture behind it. */
+.ft-loc {
+	top: 14px;
+	left: 14px;
+	width: clamp(120px, 17%, 190px);
+	aspect-ratio: auto;
+	padding: 10px 10px 8px;
+	background: var(--paper);
+	border: 1px solid var(--rule-p);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+	filter: none;
+	display: grid;
+	gap: 4px;
+}
+.ft-loc svg {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+}
+.ft-loc .loc-rim {
+	fill: none;
+	stroke: var(--rule-p);
+	stroke-width: 1.2;
+}
+.ft-loc .loc-box {
+	stroke: #c0392b;
+	stroke-width: 2.5;
+}
+.ft-loc-t {
+	font: 700 0.6rem var(--mono-font);
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--muted-p);
+}
+.ft-loc-n {
+	font:
+		italic 0.78rem 'Source Serif 4',
+		Georgia,
+		serif;
+	color: var(--ink-p);
+	text-align: center;
+}
+
+/* The year on the move: phase bands across the months, a marker for the chosen month. */
+.ft-sbar {
+	gap: 6px;
+	background: var(--paper-2);
+	padding: 14px 16px 16px;
+}
+.ft-sbar .ft-label {
+	margin: 0 0 2px;
+}
+.ft-months {
+	gap: 0;
+	border-bottom: 1px solid var(--rule-p);
+}
+.ft-months button {
+	background: none;
+	padding: 4px 0 6px;
+	font: 600 0.68rem var(--mono-font);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--muted-p);
+	border-left: 1px solid var(--rule-p);
+}
+.ft-months button:first-child {
+	border-left: 0;
+}
+.ft-months button.on {
+	background: none;
+}
+.ft-months button[aria-pressed='true'] {
+	background: none;
+	color: var(--ink-p);
+	text-decoration: underline 2px;
+	text-underline-offset: 4px;
+}
+.sb-rows {
+	position: relative;
+	display: grid;
+	gap: 5px;
+	padding-top: 4px;
+	background: repeating-linear-gradient(
+		90deg,
+		transparent 0 calc(100% / 12 - 1px),
+		var(--rule-p) calc(100% / 12 - 1px) calc(100% / 12)
+	);
+}
+.sb-row {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	min-height: 24px;
+}
+.sb-row .sb-band {
+	grid-row: 1;
+	height: 24px;
+	display: flex;
+	align-items: center;
+	padding: 0 10px;
+	background: var(--c);
+	color: #fff;
+	font: 700 0.66rem var(--mono-font);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	border-radius: 3px;
+	opacity: 0.72;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.sb-band.go {
+	clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%);
+	padding-right: 16px;
+	border-radius: 3px 0 0 3px;
+}
+.sb-band.lit {
+	opacity: 1;
+	box-shadow: 0 0 0 2px var(--ink-p) inset;
+}
+.sb-now {
+	position: absolute;
+	top: -4px;
+	bottom: -4px;
+	width: 2px;
+	background: var(--ink-p);
+	pointer-events: none;
+	transition: left 0.2s;
+}
+.sb-now::before {
+	content: '';
+	position: absolute;
+	top: -5px;
+	left: -4px;
+	border: 5px solid transparent;
+	border-top-color: var(--ink-p);
+}
+@media (max-width: 699px) {
+	.sb-band {
+		font-size: 0.54rem;
+		padding: 0 4px;
+		letter-spacing: 0.02em;
+	}
+	.ft-months button {
+		font-size: 0.56rem;
+		letter-spacing: 0;
+	}
+	.ft-loc {
+		width: 96px;
+		padding: 6px;
+	}
+	.ft-loc-n {
+		display: none;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.sb-now {
+		transition: none;
+	}
+}
+.ft-map .ft-loc svg {
+	position: static;
+	inset: auto;
+}
+
+/* One column for the map figure: map, legend, calendar and caption share the map's width. */
+.ft-mapcol {
+	margin-inline: auto;
+	display: grid;
+	gap: 0;
+}
+.ft-mapcol .ft-map {
+	width: 100%;
+}
+.ft-mapcol figcaption {
+	margin-top: 10px;
+}
+/* Callouts on the map itself: light type on the imagery, a thin rule, left-aligned, no box. */
+.ft-co {
+	width: min(210px, 30%);
+	background: none;
+	padding: 2px 0 2px 10px;
+	border-left: 2px solid #f7d154;
+	color: #fff;
+	text-align: left;
+	font:
+		500 0.8rem/1.35 'Figtree',
+		system-ui,
+		sans-serif;
+	text-shadow:
+		0 1px 2px rgba(0, 0, 0, 0.9),
+		0 0 10px rgba(0, 0, 0, 0.7);
+	transform: translate(8px, -50%);
+}
+.ft-co.co-l {
+	transform: translate(calc(-100% - 8px), -50%);
+}
+.ft-co b {
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+	margin-bottom: 2px;
+	font: 700 0.68rem var(--mono-font);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: #f7d154;
+}
+.ft-co b span {
+	color: #fff;
+}
+
+/* The locator and the map's notes live on the paper under the map, never on the imagery (magazine convention). */
+.ft-under {
+	display: grid;
+	grid-template-columns: clamp(110px, 18%, 170px) minmax(0, 1fr);
+	gap: 18px 26px;
+	align-items: start;
+	margin-top: 16px;
+}
+.ft-key {
+	display: grid;
+	gap: 12px;
+	min-width: 0;
+}
+.ft-map .ft-loc,
+.ft-loc {
+	position: static;
+	width: 100%;
+	padding: 0;
+	background: none;
+	border: 0;
+	box-shadow: none;
+	display: block;
+}
+.ft-loc svg {
+	width: 100%;
+	height: auto;
+	display: block;
+	overflow: visible;
+}
+
+.ft-loc .loc-rim {
+	fill: none;
+	stroke: #9c927f;
+	stroke-width: 0.6;
+}
+.ft-loc .loc-sh {
+	fill: rgba(60, 50, 30, 0.16);
+}
+.ft-loc .loc-box {
+	fill: rgba(192, 57, 43, 0.12);
+	stroke: #c0392b;
+	stroke-width: 1.6;
+}
+.ft-loc .loc-lab {
+	font: 700 5.2px var(--mono-font);
+	letter-spacing: 0.6px;
+	fill: #c0392b;
+}
+.ft-notes-map {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+	gap: 10px 24px;
+	font:
+		0.9rem/1.45 'Figtree',
+		system-ui,
+		sans-serif;
+	color: var(--ink-p);
+}
+.ft-notes-map li {
+	display: grid;
+	grid-template-columns: 26px minmax(0, 1fr);
+	column-gap: 10px;
+}
+.ft-notes-map .nm-n {
+	grid-row: span 2;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: #f7d154;
+	color: #14110a;
+	display: grid;
+	place-items: center;
+	font: 700 0.75rem var(--mono-font);
+	box-shadow: 0 0 0 1.5px #14110a inset;
+}
+.ft-notes-map b {
+	font: 700 0.7rem var(--mono-font);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+.ft-co-list {
+	display: none !important;
+}
+@media (max-width: 699px) {
+	.ft-under {
+		grid-template-columns: 1fr;
+	}
+	.ft-under .ft-loc {
+		width: 120px;
+	}
+}
+@media (max-width: 699px) {
+	.sb-row .sb-band {
+		font-size: 0;
+		padding: 0;
+	}
+}
+
+/* Composition under the map. Desktop: the locator with the numbered notes beneath it on the left, the legend and the
+   calendar on the right. Phone: the locator sits beside the legend, then the calendar and the notes take the full width. */
+.ft-under {
+	grid-template-columns: clamp(200px, 25%, 270px) minmax(0, 1fr);
+}
+.ft-side {
+	display: grid;
+	gap: 14px;
+	align-content: start;
+	min-width: 0;
+}
+.ft-side .ft-loc {
+	width: min(100%, 170px);
+}
+.ft-side .ft-notes-map {
+	grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 699px) {
+	.ft-under {
+		grid-template-columns: 92px minmax(0, 1fr);
+		grid-template-areas: 'loc legend' 'sbar sbar' 'mtext mtext' 'notes notes';
+		gap: 12px 14px;
+		align-items: center;
+	}
+	.ft-side,
+	.ft-key {
+		display: contents;
+	}
+	.ft-under .ft-loc {
+		grid-area: loc;
+		width: 92px;
+	}
+	.ft-legend {
+		grid-area: legend;
+	}
+	.ft-sbar {
+		grid-area: sbar;
+	}
+	.ft-mtext {
+		grid-area: mtext;
+	}
+	.ft-notes-map {
+		grid-area: notes;
+	}
+}
+
+/* Scale figure with house-style silhouettes */
+.ft-scale .sc-i {
+	opacity: 0.42;
+}
+.ft-scale .sc-i.me,
+.ft-scale a:hover .sc-i,
+.ft-scale a:focus-visible .sc-i {
+	opacity: 1;
+}
+.ft-scale .sc-n.me {
+	fill: var(--ink-p);
+}
+.ft-scale figcaption a {
+	color: inherit;
+}
+
+/* Plate: the animal on the paper, its name set like a museum label */
+.ft-plate {
+	justify-items: center;
+	text-align: center;
+	gap: 14px;
+	margin-block: 18px;
+}
+.ft-plate img {
+	width: min(100%, 900px);
+	height: auto;
+	cursor: default;
+}
+.ft-plate figcaption {
+	display: grid;
+	gap: 4px;
+	justify-items: center;
+}
+.ft-plate .pl-name {
+	font: 700 0.72rem var(--mono-font);
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+}
+.ft-plate i {
+	font:
+		italic 1.3rem 'Bodoni Moda',
+		Georgia,
+		serif;
+}
+.ft-plate .pl-look {
+	max-width: 46ch;
+}
+.ft-plate .stamp a {
+	color: inherit;
+}
+
+/* Owner's review (2026-12-24): the map opens the article and places the story; the text column is wider and larger,
+   closer to the figures' width. */
+.ft-body {
+	max-width: 860px;
+	font-size: 1.3rem;
+	line-height: 1.68;
+	gap: 26px;
+}
+.ft-byline + p::first-letter {
+	float: none;
+	font: inherit;
+	padding: 0;
+	color: inherit;
+}
+.ft-mapfig + p::first-letter {
+	float: left;
+	font:
+		italic 500 5.4rem/0.8 'Bodoni Moda',
+		Georgia,
+		serif;
+	padding: 8px 12px 0 0;
+	color: var(--hl);
+}
+.ft-body h2 {
+	font-size: 2.3rem;
+	margin-top: 22px;
+}
+.ft-fig figcaption {
+	font-size: 1rem;
+}
+@media (max-width: 699px) {
+	.ft-body {
+		font-size: 1.12rem;
+	}
+	.ft-body h2 {
+		font-size: 1.8rem;
+	}
+}
+
+/* Experiment (owner, 2026-12-24): a magazine margin. On desktop the facts, a small map with its key, and the plate hang
+   in a left margin; the text starts at the top of the right column. Below 1000px everything is one column. */
+.ft-body {
+	display: block;
+	max-width: 1160px;
+}
+.ft-body > * {
+	margin: 0 0 26px;
+}
+.ft-where {
+	font: 700 0.78rem var(--mono-font);
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--hl);
+	border-top: 4px solid var(--hl);
+	padding-top: 12px;
+}
+.ft-body .ft-wide {
+	width: 100%;
+	margin-inline: 0;
+}
+.ft-glance {
+	display: block;
+	border: 0;
+	padding: 0;
+}
+.ft-glance dl {
+	grid-template-columns: 1fr 1fr;
+	gap: 12px 16px;
+	margin-bottom: 14px;
+}
+.ft-glance .ft-btn {
+	display: block;
+}
+.ft-margin .ft-under {
+	grid-template-columns: 84px minmax(0, 1fr);
+	grid-template-areas: 'loc legend' 'sbar sbar' 'mtext mtext' 'notes notes';
+	gap: 12px 14px;
+	align-items: center;
+	margin-top: 12px;
+}
+.ft-margin .ft-side,
+.ft-margin .ft-key {
+	display: contents;
+}
+.ft-margin .ft-loc {
+	grid-area: loc;
+	width: 84px;
+}
+.ft-margin .ft-legend {
+	grid-area: legend;
+	font-size: 0.7rem;
+	gap: 4px 12px;
+}
+.ft-margin .ft-sbar {
+	grid-area: sbar;
+	padding: 10px 10px 12px;
+}
+.ft-margin .ft-mtext {
+	grid-area: mtext;
+	font-size: 0.95rem;
+}
+.ft-margin .ft-notes-map {
+	grid-area: notes;
+	grid-template-columns: minmax(0, 1fr);
+	font-size: 0.85rem;
+}
+.ft-margin .sb-row .sb-band {
+	font-size: 0;
+	padding: 0;
+	height: 14px;
+}
+.ft-margin .sb-row {
+	min-height: 14px;
+}
+.ft-margin .ft-months button {
+	font-size: 0.56rem;
+	letter-spacing: 0;
+}
+.ft-margin figcaption {
+	font-size: 0.85rem;
+}
+.ft-margin.ft-plate img {
+	width: 100%;
+}
+.ft-margin.ft-plate i {
+	font-size: 1.1rem;
+}
+.ft-margin.ft-plate .pl-look {
+	font:
+		0.9rem/1.4 'Figtree',
+		system-ui,
+		sans-serif;
+}
+@media (min-width: 1000px) {
+	.ft-body {
+		padding-left: 440px;
+	}
+	.ft-byline,
+	.ft-where,
+	.ft-aside,
+	.ft-body > .ft-more {
+		margin-left: -440px;
+	}
+	.ft-margin {
+		float: left;
+		clear: left;
+		width: 390px;
+		margin-left: -440px;
+	}
+	.ft-aside {
+		clear: both;
+	}
+}
+.ft-notes,
+.ft-more {
+	clear: both;
+}
+.ft-body > p {
+	margin: 0 0 26px;
+}
+/* A raised initial, not a dropped one: a floated letter cannot sit beside the margin column's floats. */
+.ft-mapfig + p::first-letter {
+	float: none;
+	font:
+		italic 500 4.4rem/0.7 'Bodoni Moda',
+		Georgia,
+		serif;
+	padding: 0 6px 0 0;
+	color: var(--hl);
+}
+
+/* Owner's review of the margin layout (2026-12-24): a wider page with equal gutters, a narrower margin column that
+   starts at the top of the paper, one intro line, and a scale figure of the subject and a diver only. */
+.ft-paper {
+	padding-top: clamp(24px, 3.5vw, 44px);
+}
+.ft-body {
+	max-width: 1340px;
+}
+.ft-byline {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	border-bottom: 0;
+	border-top: 4px solid var(--hl);
+	padding: 12px 0 0;
+	color: var(--hl);
+	letter-spacing: 0.18em;
+	font-size: 0.78rem;
+	margin-left: 0;
+}
+.ft-first::first-letter {
+	font:
+		italic 500 4.4rem/0.7 'Bodoni Moda',
+		Georgia,
+		serif;
+	padding: 0 6px 0 0;
+	color: var(--hl);
+}
+.ft-mapfig + p::first-letter {
+	font: inherit;
+	padding: 0;
+	color: inherit;
+}
+.ft-glance {
+	border-top: 4px solid var(--hl);
+	padding-top: 14px;
+}
+.ft-scale svg {
+	overflow: visible;
+}
+.ft-scale .sc-l {
+	font-size: 12px;
+}
+@media (min-width: 1000px) {
+	.ft-body {
+		padding-left: 388px;
+	}
+	.ft-margin {
+		width: 340px;
+		margin-left: -388px;
+	}
+	.ft-byline {
+		margin-left: 0;
+	}
+	.ft-aside,
+	.ft-body > .ft-more {
+		margin-left: -388px;
+	}
+}
+.ft-body p.ft-first::first-letter {
+	float: none;
+	font:
+		italic 500 4.4rem/0.7 'Bodoni Moda',
+		Georgia,
+		serif;
+	padding: 0 6px 0 0;
+	color: var(--hl);
+}
+
+/* A generated diagram: the picture on the paper, its labels set by the page */
+.gs {
+	position: relative;
+}
+.gs img {
+	width: 100%;
+	height: auto;
+	display: block;
+	cursor: default;
+	mix-blend-mode: multiply;
+}
+.gs-l {
+	position: absolute;
+	max-width: 40%;
+	font:
+		0.95rem/1.35 'Source Serif 4',
+		Georgia,
+		serif;
+	font-style: italic;
+	color: var(--ink-p);
+}
+.gs-l b {
+	display: block;
+	font: 700 0.68rem var(--mono-font);
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	font-style: normal;
+	color: var(--hl);
+	margin-bottom: 2px;
+}
+@media (max-width: 699px) {
+	.gs-l {
+		position: static;
+		max-width: none;
+		margin-top: 8px;
+	}
+}
+.gs {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 6px 24px;
+}
+.gs img {
+	grid-column: 1 / -1;
+	grid-row: 2;
+}
+.gs-l {
+	position: static;
+	max-width: none;
+	grid-row: 1;
+}
+@media (max-width: 699px) {
+	.gs {
+		grid-template-columns: 1fr;
+	}
+	.gs-l,
+	.gs img {
+		grid-row: auto;
+	}
+}
+
+/* The plate opens the margin column; the facts follow under their own rule. */
+.ft-margin.ft-plate {
+	border-top: 4px solid var(--hl);
+	padding-top: 16px;
+	margin-bottom: 18px;
+}
+.ft-plate + .ft-glance {
+	border-top: 1px solid var(--rule-p);
+}

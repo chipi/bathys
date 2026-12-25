@@ -1,0 +1,163 @@
+/* ================================ 1 · BIOLUMINESCENT ATLAS ================================ */
+[data-f='lumen'] {
+	--bg: #050b14;
+	--ink: #e6f4f7;
+	--muted: #9db3bf;
+	--rule: rgba(230, 244, 247, 0.12);
+	--accent: #f2b84b;
+	--link: #f6d999;
+	--display-font: 'Figtree', system-ui, sans-serif;
+	--display-weight: 300;
+	--display-track: -0.02em;
+	--text-font: 'Figtree', system-ui, sans-serif;
+	--name-font: 'Bodoni Moda', Georgia, serif;
+	--label-font: 'Figtree', sans-serif;
+	--mark-font: 'Figtree', sans-serif;
+	--mark-weight: 300;
+	--mark-track: 0.06em;
+	--c-place: #f2b84b;
+	--c-species: #8fd17a;
+	--c-vessel: #ffb86b;
+	--c-exp: #d86bff;
+	--ok: #8fd17a;
+	--warn: #ffb86b;
+	--iucn-cr: #ff8a94;
+	--z1: #0b4f6e;
+	--z2: #0b2a3a;
+	--z3: #061624;
+	--cool: #3a6fd8;
+	--mid: #0b2a3a;
+	--warm: #ff7a5a;
+	--bar-bg: rgba(5, 11, 20, 0.92);
+	--drawer-bg: #071624;
+	--ui-bg: rgba(7, 22, 36, 0.78);
+	--ui-blur: blur(10px);
+	--radius-panel: 18px;
+	--radius-img: 14px;
+	--btn-bg: #f2b84b;
+	--btn-ink: #03131c;
+	--pin-text: #e6f4f7;
+	--field: rgba(230, 244, 247, 0.04);
+	--stage: radial-gradient(60% 60% at 52% 46%, #0b2a3a 0%, #050b14 70%);
+	--chart: #8fd17a;
+	--chart-now: #8fd17a;
+	--chart-fill: rgba(143, 209, 122, 0.07);
+	--row-on: rgba(242, 184, 75, 0.06);
+}
+[data-f='lumen'] body {
+	background: #050b14;
+}
+[data-f='lumen'] [data-reg='1'] {
+	background-color: #061626;
+}
+[data-f='lumen'] [data-reg='2'] {
+	background-color: #040e1b;
+}
+[data-f='lumen'] [data-reg='3'] {
+	background-color: #030913;
+}
+[data-f='lumen'] [data-reg='4'] {
+	background-color: #000;
+}
+[data-f='lumen'] .h-hero {
+	background: radial-gradient(70% 80% at 72% 50%, #0d3248 0%, #061626 55%, #050b14 100%);
+}
+[data-f='lumen'] .h-globe::before,
+[data-f='lumen'] .g-wrap::before {
+	content: '';
+	position: absolute;
+	inset: -6%;
+	border-radius: 50%;
+	background: radial-gradient(
+		circle,
+		rgba(242, 184, 75, 0.22) 38%,
+		rgba(242, 184, 75, 0.06) 50%,
+		transparent 64%
+	);
+}
+[data-f='lumen'] .g-pin {
+	background: radial-gradient(circle, #fff 0 20%, var(--kind) 40%, transparent 72%);
+	width: 26px;
+	height: 26px;
+	animation: breathe 4s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+@keyframes breathe {
+	50% {
+		transform: translate(-50%, -50%) scale(1.25);
+		opacity: 0.8;
+	}
+}
+[data-f='lumen'] .g-pin span {
+	font-family: var(--name-font);
+	font-style: italic;
+	font-size: 0.95rem;
+}
+[data-f='lumen'] .chip {
+	font-family: var(--name-font);
+	font-style: italic;
+	text-decoration: underline;
+	text-decoration-color: rgba(242, 184, 75, 0.45);
+	text-underline-offset: 0.3em;
+}
+[data-f='lumen'] .chip:hover {
+	text-decoration-color: var(--kind);
+	color: var(--ink);
+}
+[data-f='lumen'] .h-intro h1 {
+	font-size: clamp(2.6rem, 6.4vw, 5rem);
+}
+[data-f='lumen'] .label {
+	color: #7fa2b2;
+}
+[data-f='lumen'] .figures .fig,
+[data-f='lumen'] .pl-strip .fig {
+	font-family: var(--mono-font);
+	font-weight: 200;
+	letter-spacing: -0.02em;
+}
+[data-f='lumen'] .zones a {
+	--zpad: 18px;
+	border: 0;
+	border-radius: 16px;
+	margin-bottom: 6px;
+	transition: background 0.6s cubic-bezier(0, 0, 0.6, 1);
+}
+[data-f='lumen'] .zones li[data-reg='1'] a {
+	background: linear-gradient(90deg, rgba(242, 184, 75, 0.16), transparent 70%);
+}
+[data-f='lumen'] .zones li[data-reg='2'] a {
+	background: linear-gradient(90deg, rgba(72, 140, 228, 0.12), transparent 70%);
+}
+[data-f='lumen'] .zones li[data-reg='3'] a {
+	background: linear-gradient(90deg, rgba(143, 209, 122, 0.07), transparent 70%);
+}
+[data-f='lumen'] .zones li[data-reg='4'] a {
+	background: linear-gradient(90deg, rgba(216, 107, 255, 0.07), transparent 70%);
+}
+[data-f='lumen'] .zones a:hover {
+	background-color: rgba(143, 209, 122, 0.08);
+}
+[data-f='lumen'] .feed li,
+[data-f='lumen'] .rows a,
+[data-f='lumen'] .facts > div,
+[data-f='lumen'] .timeline li,
+[data-f='lumen'] table.data td {
+	border-color: rgba(230, 244, 247, 0.08);
+}
+[data-f='lumen'] table.data th {
+	border-bottom-color: rgba(230, 244, 247, 0.3);
+}
+[data-f='lumen'] .a-portrait img {
+	mask-image: radial-gradient(120% 100% at 50% 40%, #000 55%, transparent 100%);
+}
+[data-f='lumen'] .s-open-fig img,
+[data-f='lumen'] .v-fig img {
+	mask-image: linear-gradient(#000 70%, transparent);
+}
+[data-f='lumen'] .btn {
+	border-color: rgba(230, 244, 247, 0.4);
+}
+[data-f='lumen'] .a-latin i {
+	font-size: 1.5rem;
+	color: #bdf6e6;
+}
