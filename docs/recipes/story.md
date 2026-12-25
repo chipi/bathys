@@ -31,7 +31,8 @@ does step 5. Nobody reviews their own story.
 
 A subject becomes a story only if all of these hold. If one fails, it is a feature article or a science article.
 
-- One question that begins with why or how, and is not settled, or has an answer that surprises.
+- One question of cause or of measure (why, how, how much, could it), not settled, or with an answer that
+  surprises.
 - Three to five named ideas about the answer, listed before writing, and marked as a chain (each link depends on
   the one before) or as rivals (each could be true alone).
 - At least two ideas that somebody tested, with a result, at the story's own place or event, and at least one
@@ -121,6 +122,7 @@ a little short of its range where the story has five tests.
 | What would settle it | 120 to 200 | The observation nobody has; one thing known, one unknown; the scorecard. Nothing new |
 
 - **One idea to a chapter.** Two ideas in one chapter was the murre story's weakest point.
+- A story with no `hero` yet shows a line saying the opening picture is to come.
 - **A verdict line** ends each test chapter: one word, then its scope and whether the evidence was measured,
   modelled or proposed, in this event or elsewhere. One verdict to a sentence; a chapter that reaches two writes
   two sentences, each beginning with its word.
@@ -133,7 +135,10 @@ a little short of its range where the story has five tests.
   | Not found | It was looked for in what was examined and was not there |
   | Ruled out | Only where a test could have found it, everywhere it could be, and did not |
 
-- **The scorecard** in the last chapter is built from the verdict lines: the word and the rest of the line, each
+- A test that measured a related quantity (air temperature for a question about the sea) may carry a verdict,
+  and the verdict line says which quantity was measured.
+- **The scorecard** in the last chapter has one row for every verdict, so a chapter with two verdicts gives two
+  rows; it does not count toward the two to four exhibits. It is built from the verdict lines: the word and the rest of the line, each
   copied whole, so the two cannot disagree. A script that compares the strings is part of the checks.
 - **A chapter depends on the one before.** If the chapters could be shuffled, it is a list, not a story.
 - **The ending** adds no subject. It says what is known, what is not, and what would change the answer.
