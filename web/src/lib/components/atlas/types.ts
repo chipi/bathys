@@ -99,6 +99,8 @@ export interface EntryView {
 	table: [string, string][];
 	runBy: Operator[];
 	noOperator?: string;
+	endYearUnknown?: string;
+	noPosition?: string;
 	checked?: string;
 	story?: {
 		art?: { src: string; alt: string; credit: string };

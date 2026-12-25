@@ -140,6 +140,8 @@ export const atlas = {
 		where: 'Where',
 		scientificName: 'Scientific name',
 		noOperator: 'No single operator:',
+		endYearUnknown: 'End year not known:',
+		noPosition: 'No position:',
 		noPicture: 'No picture yet',
 		noPictureOf: (name: string) => `No picture of ${name} yet`,
 		noOpenPicture: 'No openly licensed picture yet.',

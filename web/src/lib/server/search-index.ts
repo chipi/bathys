@@ -69,6 +69,8 @@ type Full = Entry & {
 	sensitive?: string;
 	where?: string;
 	no_operator?: string;
+	end_year_unknown?: { reason: string };
+	no_position?: string;
 	scientific_name?: { value: string };
 	story?: { beats?: { when: string; title: string; text: string }[]; note?: string };
 };
@@ -96,6 +98,8 @@ function entry(kind: CatalogueKind, found: Full): Document {
 			found.lede,
 			...prose,
 			found.no_operator,
+			found.end_year_unknown?.reason,
+			found.no_position,
 			[found.type, found.years].filter(Boolean).join(', '),
 			facts.join(' '),
 			found.where,
