@@ -5,6 +5,19 @@
   "type": "Expedition",
   "status": "historic",
   "years": "Jul–Sep 1985; Jul 1986",
+  "start_year": {
+    "year": 1985,
+    "sources": [
+      "s1",
+      "s6"
+    ]
+  },
+  "end_year": {
+    "year": 1986,
+    "sources": [
+      "s7"
+    ]
+  },
   "curio": "They stopped looking for the ship and looked for her trail of debris.",
   "lede": "A French and American expedition found the wreck of RMS Titanic, about 3,800 metres down, in the early hours of 1 September 1985. People reached her the next summer in Alvin.",
   "pic": "titanic-bow",
@@ -13,19 +26,26 @@
       "key": "found",
       "label": "Found",
       "value": "1 Sep 1985, about 1 a.m.",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "depth",
       "label": "Depth",
       "value": "about 3,800 m",
-      "sources": []
+      "sources": [
+        "s6"
+      ]
     },
     {
       "key": "dives_in_1986",
       "label": "Dives in 1986",
       "value": "11 or 12",
-      "sources": []
+      "sources": [
+        "s7",
+        "s8"
+      ]
     }
   ],
   "card": [
@@ -87,7 +107,7 @@
     {
       "id": "s1",
       "label": "WHOI: 1985, discovery of RMS Titanic",
-      "url": "https://www.whoi.edu/know-your-ocean/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/1985-discovery-of-rms-titanic/",
+      "url": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/1985-discovery-of-rms-titanic/",
       "kind": "operator"
     },
     {
@@ -118,6 +138,18 @@
       "id": "s6",
       "label": "WHOI: forty years after the discovery",
       "url": "https://www.whoi.edu/press-room/news-release/titanic-40th/",
+      "kind": "operator"
+    },
+    {
+      "id": "s7",
+      "label": "WHOI: 1986, return to the RMS Titanic",
+      "url": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/1986-return-to-the-rms-titanic/",
+      "kind": "operator"
+    },
+    {
+      "id": "s8",
+      "label": "WHOI: rare video from the first submersible dives to RMS Titanic",
+      "url": "https://www.whoi.edu/press-room/news-release/woods-hole-oceanographic-institution-releases-rare-video-footage-from-the-first-submersible-dives-to-rms-titanic/",
       "kind": "operator"
     }
   ],

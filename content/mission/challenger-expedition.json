@@ -5,6 +5,18 @@
   "type": "Expedition",
   "status": "historic",
   "years": "1872–1876",
+  "start_year": {
+    "year": 1872,
+    "sources": [
+      "s2"
+    ]
+  },
+  "end_year": {
+    "year": 1876,
+    "sources": [
+      "s2"
+    ]
+  },
   "curio": "The first expedition to study the whole ocean.",
   "lede": "Over three and a half years HMS Challenger sounded the depths, sampled the water and dredged the seabed, and in 1875 measured 8,184 m in the Mariana Trench, near the place later named after the ship.",
   "pic": "hms-challenger",
@@ -13,25 +25,34 @@
       "key": "when",
       "label": "When",
       "value": "21 Dec 1872 – 24 May 1876",
-      "sources": []
+      "sources": [
+        "s5"
+      ]
     },
     {
       "key": "distance",
       "label": "Distance",
       "value": "about 127,600 km",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "deepest_sounding",
       "label": "Deepest sounding",
       "value": "8,184 m, 1875",
-      "sources": []
+      "sources": [
+        "s8",
+        "s6"
+      ]
     },
     {
       "key": "route",
       "label": "Route",
       "value": "Atlantic, Southern, Indian and Pacific Oceans",
-      "sources": []
+      "sources": [
+        "s7"
+      ]
     }
   ],
   "card": [
@@ -113,6 +134,30 @@
       "label": "W. J. J. Spry, The Cruise of H.M.S. Challenger",
       "url": "https://archive.org/details/cruiseofhermaj00spry",
       "kind": "participant"
+    },
+    {
+      "id": "s5",
+      "label": "Linda Hall Library: Scientist of the Day, HMS Challenger",
+      "url": "https://www.lindahall.org/about/news/scientist-of-the-day/hms-challenger/",
+      "kind": "museum"
+    },
+    {
+      "id": "s6",
+      "label": "Guinness World Records: First discovery of the hadal zone",
+      "url": "https://www.guinnessworldrecords.com/world-records/729408-first-discovery-of-the-hadal-zone",
+      "kind": "report"
+    },
+    {
+      "id": "s7",
+      "label": "The Canadian Encyclopedia: Challenger Expedition",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/challenger-expedition",
+      "kind": "report"
+    },
+    {
+      "id": "s8",
+      "label": "University of Edinburgh: The first Challenger",
+      "url": "https://impact.ed.ac.uk/research/climate-environmental-crisis/the-first-challenger/",
+      "kind": "report"
     }
   ],
   "relations": [

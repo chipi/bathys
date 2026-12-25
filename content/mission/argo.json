@@ -5,6 +5,13 @@
   "type": "Programme",
   "status": "running",
   "years": "2000–",
+  "start_year": {
+    "year": 2000,
+    "sources": [
+      "s2"
+    ]
+  },
+  "end_year": null,
   "curio": "About 4,000 robots that sink, drift, rise and report.",
   "lede": "A global array of profiling floats that measure temperature and salinity in the upper ocean, with their data free to everyone.",
   "pic": "argo-float",
@@ -13,19 +20,25 @@
       "key": "since",
       "label": "Since",
       "value": "2000",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "floats",
       "label": "Floats",
       "value": "about 4,000",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "nations",
       "label": "Nations",
       "value": "about 30",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     }
   ],
   "card": [

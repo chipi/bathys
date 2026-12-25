@@ -5,6 +5,13 @@
   "type": "Programme",
   "status": "running",
   "years": "2007–",
+  "start_year": {
+    "year": 2007,
+    "sources": [
+      "s3"
+    ]
+  },
+  "end_year": null,
   "curio": "Research ships repeat the same lines across the oceans, decade after decade.",
   "lede": "An international programme of repeat sections that measures the full depth of the ocean to the accuracy needed to detect change.",
   "facts": [
@@ -12,13 +19,17 @@
       "key": "since",
       "label": "Since",
       "value": "2007",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "method",
       "label": "Method",
       "value": "repeat ship sections",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     }
   ],
   "card": [
@@ -37,6 +48,12 @@
       "label": "GO-SHIP: about",
       "url": "https://www.go-ship.org/About.html",
       "kind": "operator"
+    },
+    {
+      "id": "s3",
+      "label": "Oceanography: PMEL's Contribution to Observing and Analyzing Decadal Global Ocean Changes Through Sustained Repeat Hydrography",
+      "url": "https://tos.org/oceanography/article/pmels-contribution-to-observing-and-analyzing-decadal-global-ocean-changes-through-sustained-repeat-hydrography",
+      "kind": "paper"
     }
   ],
   "no_operator": "Run jointly by the national programmes of many countries; no single body operates it.",

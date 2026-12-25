@@ -5,6 +5,18 @@
   "type": "Expedition",
   "status": "historic",
   "years": "Feb–Mar 1977",
+  "start_year": {
+    "year": 1977,
+    "sources": [
+      "s2"
+    ]
+  },
+  "end_year": {
+    "year": 1977,
+    "sources": [
+      "s2"
+    ]
+  },
   "curio": "Geologists looking for warm water found a garden of animals, and had no biologist aboard.",
   "lede": "On the Galápagos Rift, 2,500 metres down, a camera sled and then the submersible Alvin found warm springs crowded with clams, mussels and tube worms, living without sunlight.",
   "pic": "lulu",
@@ -13,25 +25,33 @@
       "key": "when",
       "label": "When",
       "value": "Feb–Mar 1977",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "depth",
       "label": "Depth",
       "value": "about 2,500 m",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "alvin_dives",
       "label": "Alvin dives",
       "value": "24",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "photos_by_angus",
       "label": "Photos by ANGUS",
       "value": "about 70,000",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     }
   ],
   "card": [

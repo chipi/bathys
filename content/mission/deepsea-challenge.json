@@ -5,6 +5,18 @@
   "type": "Crewed dive",
   "status": "historic",
   "years": "26 Mar 2012",
+  "start_year": {
+    "year": 2012,
+    "sources": [
+      "s3"
+    ]
+  },
+  "end_year": {
+    "year": 2012,
+    "sources": [
+      "s3"
+    ]
+  },
   "curio": "The first solo dive to the Challenger Deep.",
   "lede": "James Cameron piloted DEEPSEA CHALLENGER alone to the floor of the Challenger Deep.",
   "pic": "deepsea-challenger",
@@ -13,19 +25,25 @@
       "key": "when",
       "label": "When",
       "value": "26 Mar 2012",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "crew",
       "label": "Crew",
       "value": "one",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "place",
       "label": "Place",
       "value": "Challenger Deep",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     }
   ],
   "card": [

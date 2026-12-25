@@ -5,6 +5,18 @@
   "type": "Expedition",
   "status": "complete",
   "years": "19 Jul – 13 Aug 2026",
+  "start_year": {
+    "year": 2026,
+    "sources": [
+      "s4"
+    ]
+  },
+  "end_year": {
+    "year": 2026,
+    "sources": [
+      "s4"
+    ]
+  },
   "curio": "A prime minister, watching live, guided the robot's pilots to a giant shark tooth.",
   "lede": "Twenty-six days of robot dives and seafloor mapping from Okeanos Explorer in the waters of the Cook Islands, with the dives streamed live.",
   "pic": "deep-discoverer",
@@ -13,31 +25,43 @@
       "key": "when",
       "label": "When",
       "value": "19 Jul – 13 Aug 2026",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     },
     {
       "key": "dives",
       "label": "Dives",
       "value": "14, two aborted",
-      "sources": []
+      "sources": [
+        "s1",
+        "s7"
+      ]
     },
     {
       "key": "mapped",
       "label": "Mapped",
       "value": "52,569 km²",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     },
     {
       "key": "deepest",
       "label": "Deepest",
       "value": "5,718 m",
-      "sources": []
+      "sources": [
+        "s8",
+        "s1"
+      ]
     },
     {
       "key": "samples",
       "label": "Samples",
       "value": "almost 500",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     }
   ],
   "card": [
@@ -116,7 +140,7 @@
     },
     {
       "id": "s4",
-      "label": "Seabed Minerals Authority: what came off the ship",
+      "label": "Seabed Minerals Authority: Cook Islands–U.S. science partnership delivers new maps, samples and deep-ocean knowledge",
       "url": "https://www.sbma.gov.ck/news-3/article-286",
       "kind": "partner"
     },
@@ -131,6 +155,18 @@
       "label": "Seabed Minerals Authority: report on leg 2",
       "url": "https://www.sbma.gov.ck/s/260813_PCLR_EX2605_leg2.pdf",
       "kind": "partner"
+    },
+    {
+      "id": "s7",
+      "label": "NOAA Ocean Exploration: Dive 05, Sawtooth Abyss",
+      "url": "https://oceanexplorer.noaa.gov/ex2605-dailyupdates-jul25/",
+      "kind": "operator"
+    },
+    {
+      "id": "s8",
+      "label": "NOAA Ocean Exploration: Dive 07, Sawtooth Abyss (Take 2)",
+      "url": "https://oceanexplorer.noaa.gov/ex2605-dailyupdates-jul27/",
+      "kind": "operator"
     }
   ],
   "relations": [

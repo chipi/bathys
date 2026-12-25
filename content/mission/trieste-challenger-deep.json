@@ -5,6 +5,18 @@
   "type": "Crewed dive",
   "status": "historic",
   "years": "23 Jan 1960",
+  "start_year": {
+    "year": 1960,
+    "sources": [
+      "s2"
+    ]
+  },
+  "end_year": {
+    "year": 1960,
+    "sources": [
+      "s2"
+    ]
+  },
   "curio": "Two people reached the deepest known place in the ocean for the first time.",
   "lede": "The bathyscaphe Trieste carried Jacques Piccard and Don Walsh to the floor of the Challenger Deep.",
   "pic": "trieste",
@@ -13,19 +25,25 @@
       "key": "when",
       "label": "When",
       "value": "23 Jan 1960",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "crew",
       "label": "Crew",
       "value": "Piccard and Walsh",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "place",
       "label": "Place",
       "value": "Challenger Deep",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     }
   ],
   "card": [
@@ -93,7 +111,7 @@
     {
       "id": "s2",
       "label": "US Navy history, H-gram 041-6 (archive copy)",
-      "url": "https://web.archive.org/web/2022/https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-041/h-041-6.html",
+      "url": "https://web.archive.org/web/20230206005014/https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-041/h-041-6.html",
       "kind": "agency"
     },
     {

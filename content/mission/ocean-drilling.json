@@ -5,6 +5,13 @@
   "type": "Programme (DSDP, ODP, IODP, IODP³)",
   "status": "running",
   "years": "1968–",
+  "start_year": {
+    "year": 1968,
+    "sources": [
+      "s6"
+    ]
+  },
+  "end_year": null,
   "curio": "More than half a century of cores from beneath the seafloor.",
   "lede": "Successive international programmes have drilled the ocean floor to read the history of the Earth in its sediments and rock.",
   "pic": "joides-resolution",
@@ -13,19 +20,25 @@
       "key": "since",
       "label": "Since",
       "value": "1968",
-      "sources": []
+      "sources": [
+        "s6"
+      ]
     },
     {
       "key": "platforms",
       "label": "Platforms",
       "value": "Chikyu and mission-specific platforms",
-      "sources": []
+      "sources": [
+        "s5"
+      ]
     },
     {
       "key": "before",
       "label": "Before",
       "value": "Glomar Challenger, JOIDES Resolution",
-      "sources": []
+      "sources": [
+        "s6"
+      ]
     }
   ],
   "card": [
@@ -56,6 +69,18 @@
       "id": "s4",
       "label": "JOIDES Resolution",
       "url": "https://joidesresolution.org/",
+      "kind": "operator"
+    },
+    {
+      "id": "s5",
+      "label": "JAMSTEC: Chikyu completes IODP³ Expedition 503",
+      "url": "https://www.jamstec.go.jp/e/about/press_release/20251212/",
+      "kind": "operator"
+    },
+    {
+      "id": "s6",
+      "label": "Scientific Ocean Drilling at Texas A&M: History",
+      "url": "https://sod.tamu.edu/history.html",
       "kind": "operator"
     }
   ],

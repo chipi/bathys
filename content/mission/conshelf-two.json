@@ -5,6 +5,18 @@
   "type": "Expedition",
   "status": "historic",
   "years": "June–July 1963",
+  "start_year": {
+    "year": 1963,
+    "sources": [
+      "s2"
+    ]
+  },
+  "end_year": {
+    "year": 1963,
+    "sources": [
+      "s2"
+    ]
+  },
   "curio": "A parrot lived in the house on the seabed as a gas detector.",
   "lede": "Jacques Cousteau's village on a Red Sea reef: five men lived for a month in a house 10 metres down, two more spent a week in a cabin far deeper, and a diving saucer had its own garage on the seabed.",
   "pic": "saucer-hangar",
@@ -13,31 +25,46 @@
       "key": "when",
       "label": "When",
       "value": "June–July 1963",
-      "sources": []
+      "sources": [
+        "s4",
+        "s1",
+        "s2"
+      ]
     },
     {
       "key": "depth",
       "label": "Depth",
       "value": "10 m and 25–30 m",
-      "sources": []
+      "sources": [
+        "s2",
+        "s3",
+        "s4"
+      ]
     },
     {
       "key": "lived_below",
       "label": "Lived below",
       "value": "5 for a month, 2 for a week",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "where",
       "label": "Where",
       "value": "Sha'ab Rumi, Sudan",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "film",
       "label": "Film",
       "value": "World Without Sun, 1964",
-      "sources": []
+      "sources": [
+        "s5",
+        "s7"
+      ]
     }
   ],
   "card": [
@@ -110,7 +137,7 @@
     },
     {
       "id": "s3",
-      "label": "Cousteau Society (French): Précontinent I, II and III",
+      "label": "Équipe Cousteau: Les expériences Précontinent I, II & III",
       "url": "https://www.fr.cousteau.org/precontinent-i--ii-et-iii.php",
       "kind": "operator"
     },
@@ -131,6 +158,12 @@
       "label": "Wikipedia: Continental Shelf Station Two (what remains)",
       "url": "https://en.wikipedia.org/wiki/Continental_Shelf_Station_Two",
       "kind": "pointer"
+    },
+    {
+      "id": "s7",
+      "label": "BFI: 5 highs and lows from the deep-sea adventures of Jacques Cousteau",
+      "url": "https://www.bfi.org.uk/lists/five-jacques-cousteau-best-moments-films",
+      "kind": "report"
     }
   ],
   "relations": [

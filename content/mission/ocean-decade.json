@@ -5,6 +5,13 @@
   "type": "Programme",
   "status": "running",
   "years": "2021–2030",
+  "start_year": {
+    "year": 2021,
+    "sources": [
+      "s1"
+    ]
+  },
+  "end_year": null,
   "curio": "Ten years set aside by the United Nations for ocean science.",
   "lede": "The United Nations Decade of Ocean Science for Sustainable Development, with endorsed actions across the world.",
   "facts": [
@@ -12,13 +19,17 @@
       "key": "when",
       "label": "When",
       "value": "2021–2030",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "coordinated_by",
       "label": "Coordinated by",
       "value": "IOC-UNESCO",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     }
   ],
   "card": [
