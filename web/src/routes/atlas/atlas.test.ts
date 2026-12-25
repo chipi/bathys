@@ -20,6 +20,8 @@ interface File {
 	facts: { value: string }[];
 	relations: { to_kind: string; to_id: string }[];
 	no_operator?: string;
+	end_year_unknown?: { reason: string };
+	no_position?: string;
 }
 
 const files = new Map<string, File>(
@@ -113,6 +115,20 @@ describe('entry pages', () => {
 		expect(missions.length).toBeGreaterThan(0);
 		for (const [address, file] of missions) {
 			expect(await page(address)).toContain(text(file.no_operator!));
+		}
+	});
+
+	it('say why an end year or a position is not given', async () => {
+		for (const reasonOf of [
+			(file: File) => file.end_year_unknown?.reason,
+			(file: File) => file.no_position
+		]) {
+			const stated = [...files].filter(([, file]) => reasonOf(file));
+
+			expect(stated.length).toBeGreaterThan(0);
+			for (const [address, file] of stated) {
+				expect(await page(address), address).toContain(text(reasonOf(file)!));
+			}
 		}
 	});
 

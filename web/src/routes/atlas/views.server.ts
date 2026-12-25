@@ -30,6 +30,8 @@ export interface FullEntry extends Entry {
 	service?: string;
 	serviceLabel?: string;
 	no_operator?: string;
+	end_year_unknown?: { reason: string };
+	no_position?: string;
 	checked?: { on: string; by: string };
 	why?: string;
 	sensitive?: string;
@@ -426,6 +428,8 @@ function viewOf(
 			about,
 			runBy: kind === 'mission' && run.length > 1 ? run : [],
 			noOperator: entry.no_operator,
+			endYearUnknown: entry.end_year_unknown?.reason,
+			noPosition: entry.no_position,
 			checked: entry.checked && day.format(new Date(entry.checked.on)),
 			story: entry.story && {
 				art: artOf(entry.story),

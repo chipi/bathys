@@ -224,3 +224,64 @@ def test_a_source_named_only_by_a_position_is_not_the_text_s_source(content: Pat
     edit(content, "place/test-reef.json", only_the_position_is_sourced)
     done = run(content)
     assert done.returncode == 1 and "no source for its text" in done.stdout, done.stdout
+
+
+UNKNOWN_END = {"reason": "No page read says when it was retired.", "sources": []}
+NO_POSITION = "It drifts, so it has no fixed position."
+
+STATED_ABSENCES = [
+    ("mission/test-cruise.json", "end_year", "end_year_unknown", UNKNOWN_END, "no end_year"),
+    ("asset/test-sub.json", "end_year", "end_year_unknown", UNKNOWN_END, "no end_year"),
+    ("place/test-reef.json", "position", "no_position", NO_POSITION, "no position or geometry"),
+]
+
+
+@pytest.mark.parametrize("name,value,stated,statement,message", STATED_ABSENCES)
+def test_a_stated_absence_stands_in_for_the_value(
+    content: Path, name: str, value: str, stated: str, statement, message: str
+) -> None:
+    def state(document: dict) -> None:
+        del document[value]
+        document[stated] = statement
+
+    edit(content, name, state)
+    done = run(content)
+    assert done.returncode == 0, done.stdout + done.stderr
+
+
+@pytest.mark.parametrize("name,value,stated,statement,message", STATED_ABSENCES)
+def test_a_value_and_its_stated_absence_together_fail(
+    content: Path, name: str, value: str, stated: str, statement, message: str
+) -> None:
+    edit(content, name, lambda d: d.update({stated: statement}))
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1 and "schema:" in done.stdout, done.stdout
+
+
+@pytest.mark.parametrize("name,value,stated,statement,message", STATED_ABSENCES)
+def test_neither_the_value_nor_its_stated_absence_fails(
+    content: Path, name: str, value: str, stated: str, statement, message: str
+) -> None:
+    edit(content, name, lambda d: d.pop(value))
+    done = run(content)
+    assert done.returncode == 1 and message in done.stdout, done.stdout
+
+
+def test_an_end_year_of_none_beside_an_unknown_one_fails(content: Path) -> None:
+    edit(
+        content,
+        "asset/test-sub.json",
+        lambda d: d.update(end_year=None, end_year_unknown=UNKNOWN_END),
+    )
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1 and "schema:" in done.stdout, done.stdout
+
+
+def test_a_reason_names_only_listed_sources(content: Path) -> None:
+    def name_one(document: dict) -> None:
+        document.pop("end_year")
+        document["end_year_unknown"] = {**UNKNOWN_END, "sources": ["s99"]}
+
+    edit(content, "asset/test-sub.json", name_one)
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1 and "end_year_unknown names source 's99'" in done.stdout

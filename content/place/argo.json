@@ -3,6 +3,7 @@
   "name": "Argo float 3902586",
   "kind": "instrument",
   "where": "Off the Azores",
+  "no_position": "It is a drifting float with no fixed position. Where it last reported is data, not the position of this entry.",
   "curio": "Surfaced on 21 December 2026; its profile matches the model within 0.6 °C.",
   "lede": "A robot that sinks, drifts, rises and reports. Its last profile, set against the ocean model's, is one of three real profiles of December.",
   "pic": "argo-float",

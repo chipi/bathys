@@ -71,6 +71,15 @@
       "additionalProperties": false,
       "properties": { "year": {"type": "integer"}, "sources": {"$ref": "bathys:common#/$defs/sourceIds"} }
     },
+    "unknownYear": {
+      "type": "object",
+      "required": ["reason", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "reason": { "type": "string", "minLength": 10 },
+        "sources": { "$ref": "bathys:common#/$defs/sourceIds" }
+      }
+    },
     "reviewed": {
       "anyOf": [
         { "const": false },

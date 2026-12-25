@@ -221,3 +221,16 @@ def test_years_become_the_first_and_last_day(content: Path) -> None:
     assert dates["knorr"] == (date(1970, 1, 1), date(2016, 12, 31))
     assert dates["go-ship"] == (None, None)
     assert run(content, "--verify") == 0
+
+
+def test_an_end_year_not_known_is_no_end_date(content: Path) -> None:
+    path = content / "asset" / "knorr.json"
+    document = json.loads(path.read_text())
+    document["start_year"] = {"year": 1970, "sources": ["s1"]}
+    document["end_year_unknown"] = {"reason": "No page read says.", "sources": []}
+    path.write_text(json.dumps(document))
+
+    curated.import_content(content)
+    row = next(r for r in rows(ocean_curated_record) if r["id"] == "knorr")
+    assert (row["date_start"], row["date_end"]) == (date(1970, 1, 1), None)
+    assert run(content, "--verify") == 0

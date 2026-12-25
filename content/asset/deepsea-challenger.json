@@ -11,6 +11,10 @@
       "s4"
     ]
   },
+  "end_year_unknown": {
+    "reason": "No page we read says when it was retired.",
+    "sources": []
+  },
   "curio": "A solo dive to the Challenger Deep, 52 years after Trieste",
   "lede": "A vertical one-person submersible. On 26 March 2012 James Cameron took it alone to the bottom of the Challenger Deep; It was given to WHOI in 2013 and has been shown at the Australian National Maritime Museum in Sydney since December 2024.",
   "depth": 10908,

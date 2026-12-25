@@ -11,6 +11,12 @@
       "s1"
     ]
   },
+  "end_year_unknown": {
+    "reason": "The operator says only that the original Argo was “retired in the 1990s”, and names no year.",
+    "sources": [
+      "s1"
+    ]
+  },
   "curio": "Found the Titanic on its first deep cruise, and the battleship Bismarck four years later.",
   "lede": "A towed sled of video cameras, lamps and sonar, flown 50 to 100 feet above the seafloor. Its screens showed a boiler of the Titanic on 1 September 1985. It is not the Argo float.",
   "depth": 6000,

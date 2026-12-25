@@ -14,6 +14,7 @@ SINGLE_FILES = ("glossary", "pictures", "graphics", "order", "lens", "data-views
 INLINE_LINK = re.compile(r"\[[^\]]+\]\(([^)]*)\)")
 MARKER = re.compile(r"\{ev:([^}]*)\}")
 SOURCED_VALUES = ("start_year", "end_year", "position", "scientific_name")
+NAMING_SOURCES = (*SOURCED_VALUES, "end_year_unknown")
 GROUPS = (
     ("schema", "schema"),
     ("relation", "reference"),
@@ -80,7 +81,7 @@ def sources_faults(entry):
     known = {s["id"] for s in entry["sources"]}
     # A source named only by a single value (a position, a year) says nothing about the text.
     for_values = {
-        i for field in SOURCED_VALUES for i in (entry.get(field) or {}).get("sources", [])
+        i for field in NAMING_SOURCES for i in (entry.get(field) or {}).get("sources", [])
     }
     for_facts = {i for fact in entry["facts"] for i in fact["sources"]}
     if not (known - for_values) | (known & for_facts):
@@ -98,11 +99,11 @@ def release_faults(kind, entry):
     if kind == "place":
         if "where" not in entry:
             yield "where", "the place does not say where it is"
-        if "position" not in entry and "geometry" not in entry:
+        if not {"position", "geometry", "no_position"} & entry.keys():
             yield "position", "the place has no position or geometry"
     if kind in ("mission", "asset"):
         for field in ("start_year", "end_year"):
-            if field not in entry:
+            if field not in entry and f"{field}_unknown" not in entry:
                 yield "years", f"no {field}"
     if kind == "species" and "scientific_name" not in entry:
         yield "name", "no scientific_name"
@@ -286,7 +287,7 @@ class Check:
                 )
         for fact in entry["facts"]:
             self.listed_sources(where, f"fact '{fact['key']}'", fact["sources"], listed)
-        for field in SOURCED_VALUES:
+        for field in NAMING_SOURCES:
             if entry.get(field):
                 self.listed_sources(where, field, entry[field]["sources"], listed)
         if "pts" in entry and len(entry.get("labels", [])) != len(entry["pts"]):

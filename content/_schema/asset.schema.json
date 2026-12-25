@@ -52,7 +52,9 @@
       }
     },
     "start_year": { "$ref": "bathys:common#/$defs/year" },
-    "end_year": { "anyOf": [{"type": "null"}, {"$ref": "bathys:common#/$defs/year"}] }
+    "end_year": { "anyOf": [{"type": "null"}, {"$ref": "bathys:common#/$defs/year"}] },
+    "end_year_unknown": { "$ref": "bathys:common#/$defs/unknownYear" }
   },
+  "dependentSchemas": { "end_year_unknown": { "not": { "required": ["end_year"] } } },
   "unevaluatedProperties": false
 }

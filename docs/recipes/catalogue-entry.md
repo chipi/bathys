@@ -71,9 +71,14 @@ a file".
   ["s1"] }`, and the timeline shows them at year precision. An entry still running has `"end_year": null`, allowed
   only with the status `running` (mission) or `active` or `commissioning` (asset) (D101). `years`, free text, is
   still required (open: O106).
+- **An end year no source gives** (D107): leave `end_year` out and write `end_year_unknown`, `{ "reason": "…",
+  "sources": ["s1"] }`, which the page shows. Quote the source where it gives only a decade; where no page read says,
+  write that and leave `sources` empty. An entry with neither field is refused by a release.
 - **A place** has no `type`, `status` or `years`. It says `where` it is, and has a `position` `{lon, lat, precision,
   sources}` or a `geometry`: optional while the site is built, asked for by a release (D98). `precision` says what
   the point is and is not.
+- **A place with no position** (D108): write `no_position`, one sentence saying why (withheld to protect a wreck; a
+  moving object), and no `position` or `geometry`. The page shows the sentence and the place has no pin.
 - **A species** has a `type` and no operator. `scientific_name` is `{value, sources}`. It keeps its own copy of the
   facts it shares with a place, with their sources (D101), and states `lives_at` to the place.
 - **Say when you checked it** (D42): `checked: { "on": "YYYY-MM-DD", "by": "…" }`, the day you read the sources. The

@@ -3,6 +3,7 @@
   "name": "USS Muskallunge",
   "kind": "wreck",
   "where": "Mid-Atlantic canyons, off the US East Coast",
+  "no_position": "The position is withheld: NOAA’s summary of a dive to the wreck marks the dive restricted for underwater cultural heritage, and federal law protects the remains.",
   "curio": "A Second World War submarine sunk as a target in 1968, now in two pieces 635 m down.",
   "lede": "NOAA Ocean Exploration photographed the wreck with an ROV in June 2021 and built a 3D model from the pictures. The model streams straight into our globe, set on the seafloor at the position NOAA's dive summary gives.",
   "sensitive": "NOAA marks this dive as restricted underwater cultural heritage. Five of NOAA's 15 modelled wrecks have withheld positions; each place records how exact its position may be shown.",

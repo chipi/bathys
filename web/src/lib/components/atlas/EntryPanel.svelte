@@ -189,6 +189,12 @@
 		{#if entry.noOperator}
 			<p class="stamp cp-ref">{words.noOperator} {entry.noOperator}</p>
 		{/if}
+		{#if entry.endYearUnknown}
+			<p class="stamp cp-ref">{words.endYearUnknown} {entry.endYearUnknown}</p>
+		{/if}
+		{#if entry.noPosition}
+			<p class="stamp cp-ref">{words.noPosition} {entry.noPosition}</p>
+		{/if}
 		{#each entry.about as paragraph, index (index)}<p class="cp-lede">{paragraph}</p>{/each}
 		<LinkedEntries {links} />
 	</section>

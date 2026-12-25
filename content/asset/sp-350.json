@@ -5,6 +5,10 @@
   "type": "Crewed submersible",
   "status": "retired",
   "years": "from 1959",
+  "end_year_unknown": {
+    "reason": "No page we read says when the saucer was retired.",
+    "sources": []
+  },
   "curio": "Two people lie on their stomachs inside, and it moves by squirting water from two jets.",
   "lede": "Cousteau's yellow “soucoupe plongeante”, nicknamed Denise: a two-person disc that could turn on the spot, working down to 350 metres.",
   "about": [

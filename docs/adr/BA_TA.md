@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.17 · 2026-12-25  
+> **Status** · v0.18 · 2026-12-25  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -814,7 +814,7 @@ read those that exist.
 | Mission | `mission/{id}.json` | 11 files | one item of `facts`; the prose is covered by the file's source list |
 | Asset | `asset/{id}.json` | 32 files | as a mission |
 | Organization | `organization/{id}.json` | 24 files; `uaf` has none (O98) | as a mission |
-| Place | `place/{id}.json` | 22 files; the mock-up's sample heatwave record did not move | as a mission |
+| Place | `place/{id}.json` | 21 files; the mock-up's sample heatwave record did not move | as a mission |
 | Species | `species/{id}.json` | 7 files | as a mission |
 | Picture records | `pictures.json` | 60 records | the credit and licence |
 | Graphics records | `graphics.json` | 53 records; 2 of the mock-up's are not in it | what the drawing shows, checked against `reference` |
@@ -869,8 +869,8 @@ rejects a field it does not list.
 
 | Kind | Required besides | Optional besides |
 |---|---|---|
-| Mission | `type`, `status` (`historic`, `complete`, `running`), `years`; a `run_by` relation or `no_operator` (why there is none), never both and never neither (D82, D85) | `pic`, `story` `{art {path, alt, credit}, beats [{when, title, text}], note}`, `start_year`, `end_year` |
-| Asset | `type`, `status` (`active`, `retired`, `historic`, `commissioning`), `years`, `depth` (number or null), an `operated_by` relation | `about`, `depthNote`, `dived`, `service`, `serviceLabel`, `track`, `gallery`, `videos`, `external_id`, `start_year`, `end_year` |
+| Mission | `type`, `status` (`historic`, `complete`, `running`), `years`; a `run_by` relation or `no_operator` (why there is none), never both and never neither (D82, D85) | `pic`, `story` `{art {path, alt, credit}, beats [{when, title, text}], note}`, `start_year`, `end_year`, `end_year_unknown` |
+| Asset | `type`, `status` (`active`, `retired`, `historic`, `commissioning`), `years`, `depth` (number or null), an `operated_by` relation | `about`, `depthNote`, `dived`, `service`, `serviceLabel`, `track`, `gallery`, `videos`, `external_id`, `start_year`, `end_year`, `end_year_unknown` |
 | Organization | `type`, `status` (`active`, `historic`), `years`, `colour` | `short`, `about`, `pic`, `position` |
 | Species | `type` | `scientific_name` `{value, sources}`, `about`, `gallery`, `external_id` |
 | Place | none | see "Place" |
@@ -884,7 +884,7 @@ review (catalogue recipe), and no field records it.
 
 #### Place
 
-As built (`place.schema.json`; 22 files). `kind` is one of `wreck`, `reef`,
+As built (`place.schema.json`; 21 files). `kind` is one of `wreck`, `reef`,
 `seamount`, `migration`, `range`, `vent`, `deep`, `water`, `now`, `instrument`,
 `ashore`, `ridge`, `sea`. Whether a heatwave, a float and an institute are
 places is open (O50).
@@ -892,7 +892,8 @@ places is open (O50).
 | Field | Type |
 |---|---|
 | `where` | string, a region in words. A release asks for it |
-| `position` or `geometry` | `{lon, lat, precision, sources}`; GeoJSON (§contracts/point-lookup). Optional while the site is built and asked for by a release (D98). 19 of the 22 files have a position |
+| `position` or `geometry` | `{lon, lat, precision, sources}`; GeoJSON (§contracts/point-lookup). Optional while the site is built; a release asks for one of them or for `no_position` (D98, D108). 19 of the 21 files have a position |
+| `no_position` | string, why the place has no position (withheld to protect a wreck; a moving object); never beside `position` or `geometry`. The page says it, and the place has no pin (D108) |
 | `depth_m` | number, how deep the place lies |
 | `pic` | picture record id |
 | `why`, `sensitive`, `data` | string: why it is so; what must not be exposed; what data exist and may be shown |
@@ -942,9 +943,12 @@ derived from the article's `about`.
 the timeline shows them at year precision (D91). The schemas hold them as
 `start_year` and `end_year`, each `{year, sources}`, and `end_year` is `null`
 for an entry that is still running (D101): allowed only where `status` is
-`running` (mission) or `active` or `commissioning` (asset). A release asks for
-both fields; no file carries them yet, so a timeline lists no curated entry
-(§contracts/route-table, route 8). `years`, free text, is still required.
+`running` (mission) or `active` or `commissioning` (asset). Where no source
+gives the end year, `end_year_unknown` `{reason, sources}` says why, and
+`end_year` is then absent (D107): the entry's page shows the reason, and the
+import reads it as no end date. `sources` is empty where the reason is that no
+page read states the year. A release asks for `start_year`, and for `end_year`
+or `end_year_unknown`. `years`, free text, is still required.
 Open: whether `years` stays beside the two fields (O106), and what a place's
 timeline lists from them, since they say when the mission or asset existed and
 not when it was at the place (O107). `on` of a relation takes a full date and is
@@ -962,8 +966,10 @@ workflow run it, that is all. Without it, the **release check** also refuses
 - a fact, an entry or a value (`start_year`, `end_year`, `position`,
   `scientific_name`) with no source;
 - a video marked sample;
-- a place with no `where`, or no `position` or `geometry`;
-- a mission or asset with no `start_year` or `end_year`;
+- a place with no `where`, or with none of `position`, `geometry` and
+  `no_position`;
+- a mission or asset with no `start_year`, or with neither `end_year` nor
+  `end_year_unknown`;
 - a species with no `scientific_name`;
 - a written piece or the glossary with no recorded review, and, a feature
   article apart, with no source list (ADR-018);
@@ -1594,6 +1600,10 @@ RFC row here.
 
 ## Changelog
 
+- v0.18 · 2026-12-25 · §contracts/curated-files: a mission or asset states
+  `end_year_unknown` where no source gives its end year (D107), and a place
+  states `no_position` where it has none (D108). The Azores ridge segment is
+  removed.
 - v0.17 · 2026-12-25 · ADR-016 (day file; supersedes ADR-010), ADR-017 (twelve stories) and ADR-018 (the
   independent review is the release gate, D102). The picture-tile routes 3 and 18 to 20, their table and Pillow are
   gone and the day file is route 25 (D95, D96). The curated files as they are: two families, `kinds.json`, the

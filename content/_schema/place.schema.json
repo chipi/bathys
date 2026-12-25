@@ -24,6 +24,7 @@
     "where": { "$ref": "bathys:common#/$defs/text" },
     "position": { "$ref": "bathys:common#/$defs/position" },
     "geometry": { "type": "object" },
+    "no_position": { "type": "string", "minLength": 10 },
     "depth_m": { "type": "number" },
     "why": { "$ref": "bathys:common#/$defs/text" },
     "sensitive": { "$ref": "bathys:common#/$defs/text" },
@@ -107,6 +108,11 @@
           "minItems": 3
         }
       ]
+    }
+  },
+  "dependentSchemas": {
+    "no_position": {
+      "not": { "anyOf": [{ "required": ["position"] }, { "required": ["geometry"] }] }
     }
   },
   "unevaluatedProperties": false
