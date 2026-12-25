@@ -81,7 +81,7 @@
 	<section class="sa-src">
 		<h2>{words.sources}</h2>
 		<ol>
-			{#each article.sources as source (source.url)}
+			{#each article.sources as source, i (i)}
 				<li>
 					<a href={source.url} target="_blank" rel="noopener noreferrer external"
 						>{source.label} ↗</a
