@@ -93,14 +93,6 @@ def content(clean: None, tmp_path: Path) -> Path:
     return root
 
 
-@pytest.fixture
-def http(database: None, tmp_path: Path) -> Iterator[TestClient]:
-    from podcast_scraper.server.app import create_app
-
-    with TestClient(create_app(tmp_path)) as client:
-        yield client
-
-
 def insert(**kwargs: object) -> int:
     from podcast_scraper.db.engines import rw_engine
 

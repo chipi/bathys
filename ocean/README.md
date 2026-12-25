@@ -71,8 +71,15 @@ For test runs: `OCEAN_JOB_DAY=YYYY-MM-DD` pins the scheduled job to one day, and
 ## Routes
 
 All are `GET` under `/api/app/ocean` (TA §contracts/route-table): `/places/{place_id}/timeline` (route 8),
-`/release` (route 17) and the prototype's `/oisst/{day}`. The server refuses to open a database that is behind
-the newest migration, so run `db upgrade` after pulling.
+`/release` (route 17), `/protected-areas/at?lat=&lon=` (route 14) and the prototype's `/oisst/{day}`. The server
+refuses to open a database that is behind the newest migration, so run `db upgrade` after pulling.
 
-`tests/synthetic.py insert|remove` writes and removes one synthetic event, which is test data and no part of
-the site.
+In the public posture (`PODCAST_SERVE_APP_ONLY=1`) the platform answers every route here with 503 unless
+`PODCAST_CORPUS_SERVED_FROM_ROWS=1` is set.
+
+Route 14 tests the point in the extension's own code (`geometry.py`), with no spatial database extension. A
+point on an outline counts as inside, and an outline that crosses the 180° meridian must be stored cut in two
+there. No job loads areas yet.
+
+`tests/synthetic.py insert|area|remove` writes one synthetic event or one invented area and removes both; they
+are test data and no part of the site.

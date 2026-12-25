@@ -308,8 +308,8 @@ filled for that code.
 | 8 | Routes answered; headers; compression | | |
 | 9 | 30 days stored; routes 3, 18, 19, 20; 30-day scrub; schema differences | | |
 | 10 | After V1, not run | | |
-| 11 | Point lookup; time; no database extension | | |
-| 12 | Plane; rows read by the public server | | |
+| 11 | Point lookup; time; no database extension | Route 14 returns the name and category of a hand-drawn test area for a point inside it, with no geometry, and an empty list for a point outside; the test is plain Python on stored GeoJSON with bounds, and the database image has no spatial extension. Over HTTP the median of 20 calls is 7 to 8 ms with one area stored. A point on an edge counts as inside; an outline crossing 180° must be stored cut in two, or it answers wrongly with no error | Pass |
+| 12 | Plane; rows read by the public server | The nine `ocean_` tables land in the schema of the plane `player`; server, worker and commands all open that plane, and the extension's history is checked there only. A row written by the import command was returned by a route of the server in its public posture, but only with one platform setting on: without `PODCAST_CORPUS_SERVED_FROM_ROWS=1`, every `ocean` route answers 503 in that posture, from a guard an extension cannot opt out of. Steps 6 and 7 served routes outside that posture and did not meet it. Details in the [findings](../wip/findings/spike-step-11-12.md) | Pass, on that condition |
 | 13 | Event shell: statuses; scripts on and off | | |
 | 14 | Share picture and preview tags of one event | | |
 

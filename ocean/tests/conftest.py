@@ -7,9 +7,11 @@ import os
 import subprocess
 import sys
 import uuid
+from pathlib import Path
 from typing import Iterator
 
 import pytest
+from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
 
@@ -41,3 +43,11 @@ def database() -> Iterator[None]:
         with admin.connect() as c:
             c.execute(text(f"DROP DATABASE {name} WITH (FORCE)"))
         admin.dispose()
+
+
+@pytest.fixture
+def http(database: None, tmp_path: Path) -> Iterator[TestClient]:
+    from podcast_scraper.server.app import create_app
+
+    with TestClient(create_app(tmp_path)) as client:
+        yield client
