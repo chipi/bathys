@@ -210,3 +210,17 @@ def test_no_name_stands_without_its_record(content: Path, name: str, change, mes
     edit(content, name, change)
     done = run(content, "--no-source-check")
     assert done.returncode == 1 and message in done.stdout, done.stdout
+
+
+def test_a_source_named_only_by_a_position_is_not_the_text_s_source(content: Path) -> None:
+    def only_the_position_is_sourced(document: dict) -> None:
+        document["sources"] = document["sources"][:1]
+        only = document["sources"][0]["id"]
+        document["position"]["sources"] = [only]
+        for fact in document["facts"]:
+            fact["sources"] = []
+        document["card"] = [fact["key"] for fact in document["facts"]][:2]
+
+    edit(content, "place/test-reef.json", only_the_position_is_sourced)
+    done = run(content)
+    assert done.returncode == 1 and "no source for its text" in done.stdout, done.stdout

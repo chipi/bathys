@@ -78,7 +78,12 @@ def strings(node):
 
 def sources_faults(entry):
     known = {s["id"] for s in entry["sources"]}
-    if not known:
+    # A source named only by a single value (a position, a year) says nothing about the text.
+    for_values = {
+        i for field in SOURCED_VALUES for i in (entry.get(field) or {}).get("sources", [])
+    }
+    for_facts = {i for fact in entry["facts"] for i in fact["sources"]}
+    if not (known - for_values) | (known & for_facts):
         yield "source", "the entry has no source for its text"
     for fact in entry["facts"]:
         if not fact["sources"]:
