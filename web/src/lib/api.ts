@@ -12,7 +12,13 @@ export interface Evidence {
 export interface Timeline {
 	baseline: string;
 	state: 'current' | 'late' | 'unavailable';
-	entries: { day: string; kind: string; ref_id: string; evidence_id: number | null }[];
+	entries: {
+		day: string;
+		kind: string;
+		ref_id: string;
+		evidence_id: number | null;
+		precision?: 'year';
+	}[];
 	evidence: Evidence[];
 }
 

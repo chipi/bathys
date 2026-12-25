@@ -184,3 +184,22 @@ def test_release_reports_the_last_succeeded_import(content: Path, http: TestClie
         {"kind": "mission", "records": 2},
         {"kind": "place", "records": 1},
     ]
+
+
+def test_a_line_from_a_year_says_it_is_a_year(content: Path, http: TestClient) -> None:
+    path = content / "mission" / "go-ship.json"
+    document = json.loads(path.read_text())
+    document["start_year"] = {"year": 1990, "sources": []}
+    path.write_text(json.dumps(document))
+    curated.import_content(content)
+
+    entries = http.get(TIMELINE).json()["entries"]
+    by_ref = {entry["ref_id"]: entry for entry in entries}
+    assert by_ref["go-ship"] == {
+        "day": "1990-01-01",
+        "kind": "mission",
+        "ref_id": "go-ship",
+        "evidence_id": None,
+        "precision": "year",
+    }
+    assert "precision" not in by_ref["titanic-1985"]

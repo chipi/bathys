@@ -52,7 +52,11 @@
 			<ol>
 				{#each lines as line (line.key)}
 					<li data-kind={line.kind} data-ref={line.ref_id}>
-						<time datetime={line.day}>{line.day}</time>
+						{#if line.precision === 'year'}
+							<time datetime={line.day.slice(0, 4)}>{line.day.slice(0, 4)}</time>
+						{:else}
+							<time datetime={line.day}>{line.day}</time>
+						{/if}
 						{line.kind}:
 						{#if line.known}
 							<a href={line.known.href}>{line.known.name}</a>
