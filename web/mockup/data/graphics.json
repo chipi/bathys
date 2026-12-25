@@ -625,5 +625,19 @@
    "url": "",
    "licence": ""
   }
+ },
+ "story-murres-open": {
+  "file": "img/stories/murres-open.jpg",
+  "aspect": "3:2",
+  "style": "ink and wash",
+  "tool": "image model",
+  "date": "2026-12-25",
+  "labels": [],
+  "note": "Common murres on a colony ledge. A picture of the species at a colony, not of one place.",
+  "reference": {
+   "file": "the story's source pack",
+   "url": "",
+   "licence": ""
+  }
  }
 }

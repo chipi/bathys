@@ -640,5 +640,13 @@
   "check": "By eye: the cloud leaves the front of the shrimp's head; the copepod has one eye spot, long antennae held sideways and a forked tail; it is drawn as large as the fish, which the key says. Not seen by the reviewer.",
   "checked_by": "the coordinating session",
   "modifications": "PNG to JPEG"
+ },
+ "story-murres-open": {
+  "model": "nano_banana_3",
+  "job_id": "17e86303-9bdc-426e-9b38-e90df8f1d300",
+  "prompt": "Common murres (Uria aalge) crowded on a narrow sea-cliff ledge in Alaska, seen from slightly below, grey sea and overcast sky; upright birds with dark chocolate-brown head, neck and back, white breast and belly, slender straight pointed black bill; breeding plumage; about fifteen on the main ledge, a few beyond, two in flight; then the ink-and-wash words of the house style with a pale grey-blue second wash; daylight; no text.",
+  "check": "By eye against the brief: brown and white upright birds with slender pointed bills on a ledge, more beyond, two in flight, no text. Not compared with a reference photograph and not seen by a reviewer: bill shape, the flying birds' proportions and the feet are unchecked.",
+  "checked_by": "the coordinating session",
+  "modifications": "PNG to JPEG"
  }
 }
