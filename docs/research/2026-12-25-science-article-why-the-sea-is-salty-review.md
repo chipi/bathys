@@ -5,8 +5,9 @@ verdict, as written, is "not publishable as it is", publishable after the fixes 
 71 supported, 8 overstated, 1 unsupported and 2 wrong. Applied afterwards: every replacement for a statement marked
 overstated, unsupported or wrong, the two omissions on chloride and on the mix of river water and seawater, the sentence
 that the mix has changed, and the fixes to the opening picture's brief and the diagram. Both notes on statements marked
-supported (3.6 "by weight", 7.3 the other side's reason) are not applied. With the additions the article counts 979
-words against a limit of 900, nothing has been cut, and it stays a draft.
+supported (3.6 "by weight", 7.3 the other side's reason) are left for the second pass. After those first changes the
+article counts 979 words against a limit of 900, with nothing cut, and is still a draft; the second pass, below, records
+what changes after that.
 
 > Independent review, statement by statement, against its [source pack](2026-12-25-science-article-why-the-sea-is-salty.md) and pages opened on 25 December 2026. Verdict as written: **not publishable as it is**.
 
@@ -152,3 +153,120 @@ Counts over the 82 statements of section 2 (the eight table rows counted singly)
 - PDFs other than the three short ones were searched through a rough text extraction, not read.
 - No picture exists yet. The mock-up page was not opened in a browser.
 - The square ranges in T0 use rectangles I drew, not official sea boundaries.
+
+## Second pass
+
+The second pass covers the statements new or reworded since the first review, the two notes then unapplied and the first
+sentence of the short version: 18 statements, of which 11 are supported, 6 overstated, none unsupported and 1 wrong.
+Applied afterwards, word for word: the new first sentence of the short version, edits E1 to E12, the removal of `LEB20`,
+the labels on `HAY04`, `LOW01` and `MAR18`, the cycle picture's alt text, and in the source pack the captions of the
+opening picture and the diagram. The article counts 896 words and is marked reviewed. Its pictures and its diagram are
+still to be made. The link for `SHA19`, which answers 403 to the reviewer's requests, is unchanged and is to be checked
+in a browser.
+
+Verdict: **publishable as a reviewed text after the edits below** (E1 to E12, the short version, the source list).
+No central claim is false. One sentence contradicts itself (the 150 m layer) and the prose is over length.
+With E1 to E12 the prose counts **896 words** (from 979), by the same rule as before (paragraphs and list items).
+
+### 1. Rows that are not supported
+
+| Where | Mark | What settles it | Replacement |
+|---|---|---|---|
+| Short version, sentence 1 | O | Chloride is about 55 % of the salt. CSL89: chlorine "extensively outgassed from the interior of the earth"; Siever 1974 there: "All of the chlorine that has appeared at the surface of the earth through geologic time, ultimately derived from outgassed hydrogen chloride". | "Rain and rivers wash some of the salt out of rocks, but more than half first came from inside the Earth as volcanic gas." |
+| "Spread over all the land ... about 150 metres thick: more than 500 feet" | W | 150 m is 492 ft, so it is not "more than 500 feet"; the USGS attribution also lands on a figure USGS does not give. Recomputed: 1.35 to 1.4e21 kg seawater x 0.0352 / 2165 kg/m3 (solid rock salt, no pores) / 1.49e14 m2 land = 147 to 153 m. | E1 |
+| "Volcanoes add more ... The biggest part of the salt is not mainly washed out of rocks by rain ... mostly long ago." | O | "The biggest part" never says chloride; "not mainly washed out" is hard to parse. "Mostly long ago" is not in CSL89's words ("through geologic time"). NWHY, also listed, calls rocks on land "the major source" of dissolved salts, so the sentence must be about where chloride first came from. | E2 |
+| "Calcium and bicarbonate make up more than half of what rivers carry" (first review 3.6) | O | True by weight: (58.4 + 15) / 120 = 61 % (LIV63). "Bicarbonate" is also never explained. **Decision: apply "by weight".** | E3 |
+| "sodium and chloride stay for tens of millions of years and pile up" | O | "Pile up" reads as still growing; the next part and NRIV say in and out are probably equal. | E4 |
+| "A 2018 study ... found the sea about as salty as today" | O | Marty, abstract: "suggests that the salinity ... was comparable to the modern one"; conclusion: "These uncertainties leave room for the case". | E9 |
+| Magnesium bullet (first review 7.3) | O | SHA19, full text: the 40 to 60 % is "in the last 20 Ma"; the sentence says "goes" and attaches the period only to the other view. The other side gets no reason; SHA19: "Modern dolomite formation is considered to be very rare". **Decision: apply.** | E10 |
+
+#### Exact edits (old, then new), with the change in word count
+
+- **E1 (-9)** "Spread over all the land, the sea's salt would make a layer about 150 metres thick: more than 500 feet, by an estimate the US Geological Survey gives." -> "Spread over all the land, the sea's salt would make a layer about 150 metres, or 500 feet, thick."
+- **E2 (+6)** "Volcanoes add more, including chloride and sulfate. The biggest part of the salt is not mainly washed out of rocks by rain. It left the Earth's interior as volcanic gas, mostly long ago." -> "Volcanoes give off gases that add sulfate and chloride. Chloride is more than half the salt, and most of it first came from inside the Earth this way, over the planet's long history, not from rain wearing down rock."
+- **E3 (+7)** "Calcium and bicarbonate make up more than half of what rivers carry, while" -> "By weight, calcium and bicarbonate, a dissolved form of carbon, make up more than half of what rivers carry, while"
+- **E4 (+1)** "stay for tens of millions of years and pile up." -> "stay for tens of millions of years, so they build up."
+- **E5 (-15, cut)** delete "Iron stays only a few hundred years. Other accounts differ, for iron by a lot."
+- **E6 (+4)** "which keeps their mix even. Over hundreds of millions of years the mix itself has changed." -> "which keeps their mix even from place to place. Over hundreds of millions of years, though, the mix has changed." (As it stands, "even" and "changed" seem to collide.)
+- **E7 (-29, cut)** "The result, called practical salinity, is a number with no unit. Since 2010 scientists have also used absolute salinity, the grams of dissolved material in a kilogram. Seawater that reads 35 on the first holds about 35.17 grams per kilogram." -> "The result, called practical salinity, is close to grams per kilogram."
+- **E8 (-7)** "The pattern is changing. The world's climate panel judges ... changes in surface salinity." -> "Salinity is changing, too. The world's climate panel judges it virtually certain that, since 1950, salty and fresher parts of the surface ocean have come to differ more, and extremely likely that people contributed." ("The pattern" had no noun. AR6 chapter 9 and SPM A.1.4 carry both likelihood terms.)
+- **E9 (+1)** "found the sea about as salty" -> "suggested the sea was about as salty"
+- **E10 (+7)** "A 2019 study argued that 40 to 60 percent ... in the recent geological past." -> "A 2019 study argued that about half of the magnesium leaving the sea over the last 20 million years went into the rock dolomite. The usual view is that little did, since little dolomite is seen forming today."
+- **E11 (-29, cut)** delete the third bullet, "How even the mix really is. A 2020 study ... than had been assumed." Part 2 and the Millero quotation already say the mix is not perfectly even; strontium appears nowhere else. Remove `LEB20` from `sources` and from the sources object.
+- **E12 (-20, cut)** delete "Sea spray throws salt into the air, but most falls straight back, and much of the rest returns in rivers." (`CSL89` stays, for chloride.)
+
+Deletions alone (E1, E5, E7, E11, E12) are 102 words. Cuts net of additions: 83.
+
+| Part | Now | After |
+|---|---|---|
+| What the salt is | 113 | 104 |
+| The same mix, far and wide | 118 | 118 |
+| Where it comes from | 176 | 190 |
+| Where it goes, and how long it stays | 219 | 188 |
+| Why one sea is saltier than another | 80 | 80 |
+| Measuring it, and why it matters | 147 | 111 |
+| What is still argued | 126 | 105 |
+| **Total** | **979** | **896** |
+
+The table, note, short version, captions and keys are not counted.
+
+### 2. First-review marks
+
+- Resolved: 4.1, 1.7 (but with the new fault above), 7.2 (but "found", E9), the quotation (Millero 2010, word for word in the PDF), S2, 1.3, 2.3, 4.11, T0 and its note, 6.6, the cycle caption, omission 5.
+- Not resolved: 3.6 (E3), 7.3 (E10).
+- Omission 1 (chloride): in the body with muddled wording (E2); the short version was not changed (above).
+- Omission 3 (why the mixes differ): in; wording fixed by E4.
+- Omission 4 (age of the sea): no edit needed; `MAR18`, now listed, deals with oceans 3,000 million years old and more, which carries "The sea is far older than that".
+- Omission 2 (why sodium and chloride stay: very soluble, life takes little) and 6 (clays, salt lakes): still absent. Not required; no room.
+
+### 3. Read-through, as a reader of twelve
+
+Faults found, all dealt with above: "biggest part of the salt" (E2), "bicarbonate" unexplained (E3), "pile up" against "stays about the same" (E4), "even" against "changed" (E6), "The pattern" with no noun (E8).
+No figure disagrees with another in the article. No disagreement seen with what `argo.js` and `how-sound-travels.js` say on salinity (searched by keyword, not read through).
+
+### 4. Source list
+
+Opened today with a plain request, status 200: TEOS10, IAPW08, MIL10, SALM, NRIV, NWHY, WHOIS, LIV63, CSL89, UWL22, VIUR, SOE17, MBPT, HAY04, NCONV, NJSW, NSIDC, NASAS, WOA23, AR6 (SPM), AR6C9. Long PDFs were searched, not read through.
+
+| Key | How it opens | How it was read | Label |
+|---|---|---|---|
+| MAR18 | DOI redirects to the publisher; PDF opens | Abstract and conclusion, plus searched passages of the full PDF. Supports: salinity about 3.5 to 3.0 billion years ago "comparable to the modern one"; against earlier 1.2 to 2 times | add "(full text)" or leave unmarked |
+| LOW01 | DOI redirects to science.org, which answers 403 | Abstract only, from the Europe PMC record (PMID 11691988). Supports: "seawater chemistry has fluctuated during the Phanerozoic" (Mg/Ca and Na), so the mix has changed. In so many words | add "(abstract)" |
+| HAY04 | opens | Conference abstract; "most probable values are betwee 48 and 52 g/kg in the Early Paleozoic" | add "(conference abstract)" |
+| SHA19 | The listed europepmc.org/articles link answered 403 to curl and to the fetch tool | Full text read by search through Europe PMC's XML service. DOI 10.1038/s41467-019-13514-6 | check the link in a browser, or use the DOI (DOI link not opened) |
+| LEB20 | same 403 | Abstract, through Europe PMC | removed by E11 |
+| USGSS | 403 to curl; opens through the fetch tool, which cut the thickness sentence short | Summary only; I did not see "500 feet (166 meters)" myself | unchanged |
+| BER87, BRP82 | point to MBARI's table | not opened, and labelled so | unchanged |
+
+### 5. Picture and diagram briefs
+
+No picture exists and the diagram is not in the page code, as far as a search of `science-article-data.js` shows.
+
+- **Opening picture.** The caption "Salt reaches the sea from the land and spreads through it" still teaches that all of it comes from land or vents. Corrected: "Rivers and seafloor vents are two ways dissolved substances reach the sea; much of its chloride came long ago as volcanic gas, which is not shown. Some leaves again into the seafloor, and vents take some substances out as well as adding others. The specks stand for dissolved ions, which cannot be seen. Distances are squeezed together."
+- **Cycle.** The `alt` says "an erupting volcano"; the brief asks for a grey gas plume and no lava in the sea. Corrected alt: "... a volcano giving off grey gas ...". The caption stands.
+- **Places.** Nothing untrue found.
+- **Diagram.** Numbers agree with the text (48.7 + 12.5 = 61.2 %). Add to the caption: "Bicarbonate is a dissolved form of carbon." The bars are by weight, as the caption says.
+
+### 6. Verdict and counts
+
+Statements checked (new or reworded since the first review, plus the two unapplied notes and the short version's first sentence): 18.
+**Supported 11, overstated 6, unsupported 0, wrong 1.**
+
+Supported: short sentence 2; "Some of the ways" (cycle caption); "Nearly all of it"; Forchhammer "much of it from the surface" (his abstract, "from the surface and from different depths"; Millero, "surface seawater"); Millero quotation; "well under 100 million years" (VIUR 70, MBPT 55 million); "Iron stays only a few hundred years" (MBPT 500; cut for length only); "the mix itself has changed" (LOW01 abstract); "35.17 grams per kilogram" (cut for length only); table head; "about 37 to 40 in the Red Sea" (recomputed from the atlas file: 37.07 to 40.18, median 38.68, my own box 12.6 to 30 N, 32 to 43.6 E). The eight table values also re-read and match.
+
+Before `reviewed: true`:
+
+1. Apply E1 to E12 and the new first sentence of the short version.
+2. Update the source list (LEB20 out; labels on HAY04, LOW01).
+3. Recount (expected 896).
+
+Pictures, the diagram and the SHA19 link are publication matters, not marks on the text; the diagram caption and picture briefs go to whoever makes them.
+
+### 7. Not checked
+
+- The page was not opened in a browser (layout, phone width, links as clicked).
+- `make docs-check` not run; no repository file changed.
+- LOW01 full text; LEB20 full text; Berner and Berner; Broecker and Peng; Marcet 1819; Dittmar 1884.
+- The USGS sentence with its figure (see above).
+- Statements unchanged since the first review and marked supported there were not re-verified one by one.
+- The replacement wordings are mine and have had no independent review.

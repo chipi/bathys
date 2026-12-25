@@ -5,16 +5,16 @@
     section: "chemistry",
     title: "Why the sea is salty",
     state: "full",
-    reviewed: false, checked: "25 December 2026",
+    reviewed: true, checked: "25 December 2026",
     line: "The sea's salt is a mix of dissolved particles that arrives slowly, leaves slowly and is stirred through the whole ocean.",
     short: [
-      "Rain and rivers wash tiny amounts of material out of rocks into the sea, and vents and volcanoes add more.",
+      "Rain and rivers wash some of the salt out of rocks, but more than half first came from inside the Earth as volcanic gas.",
       "Some of it also leaves, into the mud and rock of the seafloor, so the sea's store of salt probably stays about the same.",
       "Some seas are saltier than others, yet across the open ocean the salt is almost the same mix."
     ],
     figs: {
       cycle: {
-        alt: "A cutaway from mountains to the deep seafloor: rain on rock, a river reaching the sea, an erupting volcano, hot vents on a ridge, a shallow lagoon drying into white salt and layers of mud on the sea floor",
+        alt: "A cutaway from mountains to the deep seafloor: rain on rock, a river reaching the sea, a volcano giving off grey gas, hot vents on a ridge, a shallow lagoon drying into white salt and layers of mud on the sea floor",
         marks: [[14, 38], [62, 80], [30, 20], [46, 56], [82, 86]],
         keys: [
           ["Rain and rivers", "carry what they dissolve from rock."],
@@ -42,7 +42,7 @@
         h: "What the salt is",
         ps: [
           "Salinity is the amount of dissolved material in seawater. Average seawater holds about 35 grams in every kilogram, or 3.5 percent. Nearly all of it has come apart into ions: atoms or small groups of atoms that carry an electric charge.",
-          "Six ions make up more than 99 percent of it. By weight, chloride is about 55 percent, sodium 31, sulfate 8, magnesium 4, and calcium and potassium about 1 each. Sodium and chloride, the two that make table salt, come to about 86 percent. Spread over all the land, the sea's salt would make a layer about 150 metres thick: more than 500 feet, by an estimate the US Geological Survey gives."
+          "Six ions make up more than 99 percent of it. By weight, chloride is about 55 percent, sodium 31, sulfate 8, magnesium 4, and calcium and potassium about 1 each. Sodium and chloride, the two that make table salt, come to about 86 percent. Spread over all the land, the sea's salt would make a layer about 150 metres, or 500 feet, thick."
         ]
       },
       {
@@ -61,17 +61,17 @@
       {
         h: "Where it comes from",
         ps: [
-          "Slightly acid rain dissolves a little from the rock it runs over, and rivers carry the ions to the sea. At hot vents on the seafloor, seawater that has seeped into the crust comes out heated, carrying metals, but with less magnesium and sulfate than it took in. Volcanoes add more, including chloride and sulfate. The biggest part of the salt is not mainly washed out of rocks by rain. It left the Earth's interior as volcanic gas, mostly long ago.",
-          "It is often thought that river water holds no salt, or that the sea is simply river water grown strong. Neither is right. A world average from 1963 gives river water about 0.12 grams of dissolved material per kilogram, some 300 times less than the sea, but not nothing. The mix differs too. Calcium and bicarbonate make up more than half of what rivers carry, while the sea is mostly sodium and chloride. Shell makers keep taking out calcium and bicarbonate, while sodium and chloride stay for tens of millions of years and pile up."
+          "Slightly acid rain dissolves a little from the rock it runs over, and rivers carry the ions to the sea. At hot vents on the seafloor, seawater that has seeped into the crust comes out heated, carrying metals, but with less magnesium and sulfate than it took in. Volcanoes give off gases that add sulfate and chloride. Chloride is more than half the salt, and most of it first came from inside the Earth this way, over the planet's long history, not from rain wearing down rock.",
+          "It is often thought that river water holds no salt, or that the sea is simply river water grown strong. Neither is right. A world average from 1963 gives river water about 0.12 grams of dissolved material per kilogram, some 300 times less than the sea, but not nothing. The mix differs too. By weight, calcium and bicarbonate, a dissolved form of carbon, make up more than half of what rivers carry, while the sea is mostly sodium and chloride. Shell makers keep taking out calcium and bicarbonate, while sodium and chloride stay for tens of millions of years, so they build up."
         ]
       },
       {
         h: "Where it goes, and how long it stays",
         ps: [
           "At today's rate, rivers would bring as much sodium as the sea now holds in well under 100 million years. The sea is far older than that, so material must be leaving.",
-          "Living things take up calcium for shells, which can sink and become rock. Water trapped in seafloor mud carries salt down with it. Hot rock at the ridges takes up magnesium. Where a shallow arm of the sea dries out, it can leave beds of salt. Sea spray throws salt into the air, but most falls straight back, and much of the rest returns in rivers. By NOAA's account, what comes in and what goes out are probably about equal today.",
-          "An ion's average stay is its residence time: the amount in the sea divided by the amount arriving or leaving each year. One compilation, from the Monterey Bay Aquarium Research Institute, gives chloride about 87 million years, sodium 55 million, magnesium 13 million and calcium about 1 million. Iron stays only a few hundred years. Other accounts differ, for iron by a lot.",
-          "Water takes about 1,000 years to travel round the great deep circulation. Ions that stay for millions of years are stirred through the ocean many times over, which keeps their mix even. Over hundreds of millions of years the mix itself has changed."
+          "Living things take up calcium for shells, which can sink and become rock. Water trapped in seafloor mud carries salt down with it. Hot rock at the ridges takes up magnesium. Where a shallow arm of the sea dries out, it can leave beds of salt. By NOAA's account, what comes in and what goes out are probably about equal today.",
+          "An ion's average stay is its residence time: the amount in the sea divided by the amount arriving or leaving each year. One compilation, from the Monterey Bay Aquarium Research Institute, gives chloride about 87 million years, sodium 55 million, magnesium 13 million and calcium about 1 million.",
+          "Water takes about 1,000 years to travel round the great deep circulation. Ions that stay for millions of years are stirred through the ocean many times over, which keeps their mix even from place to place. Over hundreds of millions of years, though, the mix has changed."
         ],
         fig: "cycle"
       },
@@ -98,17 +98,16 @@
       {
         h: "Measuring it, and why it matters",
         ps: [
-          "Today salinity is mostly found from how well seawater conducts electricity: saltier water conducts better. Argo floats do this far out at sea, and satellites can estimate it at the surface. The result, called practical salinity, is a number with no unit. Since 2010 scientists have also used absolute salinity, the grams of dissolved material in a kilogram. Seawater that reads 35 on the first holds about 35.17 grams per kilogram.",
+          "Today salinity is mostly found from how well seawater conducts electricity: saltier water conducts better. Argo floats do this far out at sea, and satellites can estimate it at the surface. The result, called practical salinity, is close to grams per kilogram.",
           "Salt makes water denser, and cold, salty water can sink, which helps to drive the slow circulation of the deep. Salt also lowers the freezing point: average seawater starts to freeze at about −1.9 °C.",
-          "The pattern is changing. The world's climate panel judges it virtually certain that the contrast between salty and less salty surface water has grown, comparing 1950 to 2019, and extremely likely that human influence contributed to the changes in surface salinity."
+          "Salinity is changing, too. The world's climate panel judges it virtually certain that, since 1950, salty and fresher parts of the surface ocean have come to differ more, and extremely likely that people contributed."
         ]
       },
       {
         h: "What is still argued",
         list: [
-          "How salty the ancient sea was. A 2004 modelling study led by William Hay put it most probably at 48 to 52 grams per kilogram about 500 million years ago. A 2018 study of water trapped in old quartz found the sea about as salty as today more than 3,000 million years ago, against earlier estimates of up to twice as salty.",
-          "Where the magnesium goes. A 2019 study argued that 40 to 60 percent of what leaves the sea goes into the rock dolomite, against the usual view that little has in the recent geological past.",
-          "How even the mix really is. A 2020 study found that the proportions of magnesium and strontium to calcium vary more from place to place than had been assumed."
+          "How salty the ancient sea was. A 2004 modelling study led by William Hay put it most probably at 48 to 52 grams per kilogram about 500 million years ago. A 2018 study of water trapped in old quartz suggested the sea was about as salty as today more than 3,000 million years ago, against earlier estimates of up to twice as salty.",
+          "Where the magnesium goes. A 2019 study argued that about half of the magnesium leaving the sea over the last 20 million years went into the rock dolomite. The usual view is that little did, since little dolomite is seen forming today."
         ]
       }
     ],
@@ -117,7 +116,7 @@
     ],
     terms: ["gl-argo-program", "gl-hydrothermal-vent", "gl-thermohaline-circulation"],
     more: ["argo", "vents", "how-sound-travels", "sst"],
-    sources: ["TEOS10", "IAPW08", "MIL10", "SALM", "NRIV", "NWHY", "WHOIS", "LIV63", "CSL89", "UWL22", "VIUR", "SOE17", "MBPT", "BER87", "BRP82", "USGSS", "HAY04", "MAR18", "LOW01", "SHA19", "LEB20", "NCONV", "NJSW", "NSIDC", "NASAS", "WOA23", "AR6", "AR6C9"]
+    sources: ["TEOS10", "IAPW08", "MIL10", "SALM", "NRIV", "NWHY", "WHOIS", "LIV63", "CSL89", "UWL22", "VIUR", "SOE17", "MBPT", "BER87", "BRP82", "USGSS", "HAY04", "MAR18", "LOW01", "SHA19", "NCONV", "NJSW", "NSIDC", "NASAS", "WOA23", "AR6", "AR6C9"]
   },
   sources: {
     TEOS10: ["IOC, SCOR and IAPSO 2010: the international seawater standard, TEOS-10 manual", "https://www.teos-10.org/pubs/TEOS-10_Manual.pdf"],
@@ -136,11 +135,10 @@
     BER87: ["Berner and Berner 1987, The Global Water Cycle: cited by MBARI for chloride and sodium (not opened; the link goes to MBARI's table)", "https://www.mbari.org/know-your-ocean/periodic-table-of-elements-in-the-ocean/summary-table/"],
     BRP82: ["Broecker and Peng 1982, Tracers in the Sea: cited by MBARI for magnesium and calcium (not opened; the link goes to MBARI's table)", "https://www.mbari.org/know-your-ocean/periodic-table-of-elements-in-the-ocean/summary-table/"],
     USGSS: ["US Geological Survey: why is the ocean salty?", "https://www.usgs.gov/water-science-school/science/why-ocean-salty"],
-    HAY04: ["Hay, Floegel and Wold 2004, Geological Society of America: possible range of past ocean salinity", "https://gsa.confex.com/gsa/2004AM/webprogram/Paper77618.html"],
-    MAR18: ["Marty et al. 2018, Comptes Rendus Geoscience: the salinity of the ancient oceans", "https://doi.org/10.1016/j.crte.2017.12.002"],
-    LOW01: ["Lowenstein et al. 2001, Science: how the mix of seawater has changed", "https://doi.org/10.1126/science.1064280"],
+    HAY04: ["Hay, Floegel and Wold 2004, Geological Society of America: possible range of past ocean salinity (conference abstract)", "https://gsa.confex.com/gsa/2004AM/webprogram/Paper77618.html"],
+    MAR18: ["Marty et al. 2018, Comptes Rendus Geoscience: the salinity of the ancient oceans (full text)", "https://doi.org/10.1016/j.crte.2017.12.002"],
+    LOW01: ["Lowenstein et al. 2001, Science: how the mix of seawater has changed (abstract)", "https://doi.org/10.1126/science.1064280"],
     SHA19: ["Shalev et al. 2019, Nature Communications: the sea's magnesium budget", "https://europepmc.org/articles/PMC6906300"],
-    LEB20: ["Lebrato et al. 2020, PNAS: magnesium, strontium and calcium ratios in today's ocean", "https://europepmc.org/articles/PMC7486706"],
     NCONV: ["NOAA: the global conveyor belt", "https://oceanservice.noaa.gov/education/tutorial_currents/05conveyor2.html"],
     NJSW: ["NOAA JetStream: sea water", "https://www.noaa.gov/jetstream/ocean/sea-water"],
     NSIDC: ["National Snow and Ice Data Center: the science of sea ice", "https://nsidc.org/learn/parts-cryosphere/sea-ice/science-sea-ice"],

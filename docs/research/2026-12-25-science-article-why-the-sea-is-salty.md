@@ -1,7 +1,7 @@
 # Science article: why the sea is salty, source pack
 
 The sources behind the [science article](../recipes/science-article.md) `why-the-sea-is-salty`, the first in the Chemistry
-section. Gathered 25 December 2026. A draft, [reviewed](2026-12-25-science-article-why-the-sea-is-salty-review.md) the same day;
+section. Gathered 25 December 2026. Twice [reviewed](2026-12-25-science-article-why-the-sea-is-salty-review.md) the same day;
 see "After the review".
 
 Marks: `[read]` the page or paper was opened and the words seen; `[abstract]` only an abstract was read; `[searched]`
@@ -166,7 +166,7 @@ River shares are each value over the sum of the listed values, 119.87 (others: n
 One colour per substance across both bars; labels on the large segments. It is wrong if the bars differ in length in a
 way a reader takes for amount, or if silica is drawn as an ion in the sea's bar. Caption: "What is dissolved, by
 weight. River water is a 1963 world average; single rivers differ greatly. Some of the river's salt is sea spray on its
-way home."
+way home. Bicarbonate is a dissolved form of carbon."
 
 ## Pictures
 
@@ -193,9 +193,9 @@ glance. No text, no letters, no numbers, no labels, no arrows, no border, no log
   as a source of salt equal to the river; a sea where salt only arrives.
 - Alt: "Rain on mountains, a river running into the sea and, far off on the deep floor, small dark chimneys, with fine
   specks spread through the water and some settling faintly into layered mud."
-- Caption: "Salt reaches the sea from the land and spreads through it, and some leaves again into the seafloor; vents
-  add some substances and take others out. The specks stand for dissolved ions, which cannot be seen. Distances are
-  squeezed together."
+- Caption: "Rivers and seafloor vents are two ways dissolved substances reach the sea; much of its chloride came long ago as
+  volcanic gas, which is not shown. Some leaves again into the seafloor, and vents take some substances out as well as
+  adding others. The specks stand for dissolved ions, which cannot be seen. Distances are squeezed together."
 
 ### Explainer "cycle", 16:9, part "Where it goes, and how long it stays"
 
