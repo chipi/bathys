@@ -1,7 +1,7 @@
 # Review: the Sealab II story, first version and rewrite
 
 An independent review of the first version of the Sealab II story, "Slow hands at 205 feet", as an agent wrote
-it from the recipe; the review of the rewrite, "The short day at 205 feet", is at the end. 25 December 2026.
+it from the recipe; the review of the rewrite, "The short day at 205 feet", follows it, and the second pass on the rewrite is at the end. 25 December 2026.
 Science: not publishable as it stands (58 supported, 22 overstated, 1 unsupported, 7 wrong); the reviewer
 found the testers' own 1966 report, which the writer had not opened, and it changes several statements. Form:
 it passes the gate only on a generous count, and the reviewer recommends a rewrite around why the men got less
@@ -260,8 +260,8 @@ reviewed until the time exhibit is replaced. Applied: the replacements for the 4
 overstated ones, except row 24, a caption that left the page with the bar chart it belonged to. The chart is now
 the table the review specifies; its caption adds that the first row is our arithmetic on the testers' table and
 gives the review's caveat about the 84 hours in wording adapted for a reader. The four-hour mark went with the
-chart. The paragraphs now count 1,640 words against a limit of 1,600, the review names no cut and none was made,
-so the story is not marked reviewed.
+chart. The paragraphs then counted 1,640 words against a limit of 1,600, the review named no cut and none was made,
+so the story was not marked reviewed until the second pass, filed at the end.
 
 25 December 2026. Independent review of `web/mockup/stories/sealab.js`. Marks: S supported, O overstated, U unsupported, W wrong.
 
@@ -532,3 +532,140 @@ The weak point to know: the largest suspect for the short day, gear and doorway,
 - TR: text layer read whole; images looked at closely for Figure 1, Table 4 and Table 6, and the rest seen as thumbnails. Bar readings are by eye.
 - I found no per-man diving log, so the disagreement over time outside stays unresolved.
 - Follow links not clicked. No opening picture exists.
+
+## Second pass on the rewrite
+
+The second pass covered 34 statements that had changed, were new or read differently: 26 supported, 6
+overstated, 1 unsupported, 1 wrong. It also named three cuts, a new table and seven read-through faults. Applied:
+the eight rows (row 6 in both the verdict line and the scorecard), the three source additions, the three cuts,
+the table's three rows and caption, and the read-through replacements. The paragraphs now count 1,591 words
+and the story is marked reviewed. The remark that the story never says the Navy report named fatigue is left
+to the owner and is not in the story. The phone-width fault in the table styles that the pass describes is
+already fixed.
+
+25 December 2026. Marks: S supported, O overstated, U unsupported, W wrong.
+TR = Bowen, Andersen and Promisel 1966. REP = Project Sealab Report 1967. HELM = Helmreich 1966.
+
+### Rows that are not S (second pass)
+
+| # | Where and statement | Mark | What the source says | Replacement |
+|---|---|---|---|---|
+| 1 | Table caption: "Both reports agree only that no team came near four hours." | W | TR names no four hours anywhere (text layer read whole). The figure is REP p. 362, one chapter. "Agree only" is also false. The sentence came from the previous review's own proposal. | "No average here reaches the four hours a day that two aquanauts, W. H. Tolbert and G. B. Dowling, thought oceanography needed (Project Sealab Report, p. 362); they wrote that even two were hard to get." |
+| 2 | Table row "Project report, Team 2's hours / 46 per diving day" | O | REP p. 95 prints "some 98 hours 50 minutes" and "13 diving days"; 46 is our division by ten men and 13 days, and is not labelled, unlike rows 1 and 3. | "46 a diving day (ours)" |
+| 3 | Table caption: "Teams did not count dives the same way." | O | REP ch. 27: "There appears to have been some change in the definition of a sortie from team to team." Said of the diving log. | "Teams seem to have counted dives differently." |
+| 4 | Gear ¶3: "though the teams did not count dives quite alike" | O | Same sentence of REP ch. 27. | "though teams may not have counted dives alike" |
+| 5 | Bottom ¶1: "(The report itself prints 37, taking the rise as a share of the longer time.)" | O | REP p. 259 prints "a 37-percent increase" and gives no method. The base is our inference (44.5 / 120.8 = 36.8%). | Cut from the paragraph (see cuts). Add to the triangle caption: "The report prints 37 percent for land to seabed, which is what the rise comes to as a share of the seabed time (our arithmetic)." |
+| 6 | Head verdict and scorecard row 5: "Tests elsewhere did find poorer addition, at about the same depth and in cold water." | O | Both tests were read as abstracts; the runbook makes the verdict say so (the cold verdict does). | "Not found. No loss in multiplication sums done inside the habitat. Tests elsewhere, read as abstracts, found poorer addition, at about the same depth and in cold water." (change both places) |
+| 7 | Evidence `sorties`, observed: "... the minutes are our product." | O | The claim above it gives 41, 44 and 62 minutes, which are printed in TR Table 4 and are not ours. The counting caveat is from REP, not the cited table. | "Averages for 10 men a team over 15 days; teams may not have counted sorties alike; the minutes per day are our product of the two." Source: "Bowen, Andersen and Promisel 1966, Table 4; Project Sealab Report, chapter 27" |
+| 8 | Bottom ¶4: "Elsewhere, Bowen later set divers ..." (not changed; marked S before) | U | The abstract gives no date for the tests. Only the publication (1968) is later. | "Elsewhere, Bowen set divers with bare hands in water from 44 to 72 °F and reported in 1968 that dexterity fell as the water cooled." |
+
+Two source fields are incomplete (claims S): evidence `heated` should add "; chapter 36" for the leaking fits (REP p. 266); evidence `weeks` should add "; Bowen, Andersen and Promisel 1966, Table 4" for its second sentence.
+
+### The five open points (second pass)
+
+#### 1. The cut (paragraphs 1,640, limit 1,600) (second pass)
+
+Cut these three, 64 words, leaving 1,576:
+
+1. Fear chapter, last paragraph, whole (31 words): "Those who did go out took the worry with them. \"You're spread pretty thin,\" said one, describing a mind taken up with his breathing set, his way home and his tools." It tests nothing, is about work rather than time out, and "a constant need to watch for danger" already says it.
+2. Bottom ¶1 (15 words): "(The report itself prints 37, taking the rise as a share of the longer time.)" It moves to the caption (row 5).
+3. Gear, last paragraph (18 words): "One said it made him impatient, more ready to leave jobs unfinished and get back to the warmth." The sentence before already says cold cut some dives short.
+
+With the replacements in this review applied as well, the count is 1,591 (scripted). The third cut is what keeps it under: with only the first two it would be 1,609.
+
+#### 2. The table (second pass)
+
+Arithmetic, all correct against page images:
+
+- Row 1: TR p. 28, Table 4: 1.05 × 40.79 = 42.8; 1.38 × 43.90 = 60.6; 1.69 × 62.42 = 105.5. Gives 43, 61, 105. S.
+- Row 2: REP p. 95: 98 h 50 min = 5,930 min / 10 / 13 = 45.6. Gives 46. Unlabelled (row 2 above).
+- Row 3: REP p. 419: Mk-VI "approximately 210 hours of diving during the 45 days", Arawak "approximately 84", open circuit "approximately 21". 315 h × 60 / (10 × 45) = 42.0. S. Row 3 is per day of stay, row 2 per diving day; both say so.
+- 84 hours: REP p. 95, under "Arawak evaluation, Team 3", prints the quoted sentence word for word. The sentence before it says "Team average was three dives". About 30 dives in 84 hours would be 2.8 hours each, so Team 3 alone is very unlikely. The caption can say which reading it takes instead of leaving "if".
+
+The 315 hours: today it is only in the caption, and "the report's total hours" in the text points at nothing visible. Put it in row 3.
+
+Row labels (header "Account" stays):
+
+| Label | Value |
+|---|---|
+| Testers | Team 1: 43; Team 2: 61; Team 3: 105 |
+| Report: Team 2 | 46 a diving day (ours) |
+| Report: all | about 42 a day: 315 hours over 45 days and ten men (ours) |
+
+At 390 px these wrap to 1, 2 and 1 lines (the present ones: 4, 3, 4). **The real cause is CSS, not the labels:** `web/mockup/flavors.css` line 207, `.s-score tbody th { ... width: 26% }`, outranks the phone rule's `width: auto` (line 218), so the stacked label gets a 93 px column. It hits the scorecard too (3 to 4 lines a label). Adding `.s-score tbody th { width: auto; }` inside that media block fixes every story; with it even long labels take one line (tested by injecting the rule in the browser).
+
+Full caption (the renderer prints no source line for a table, confirmed in `web/mockup/story.js`):
+
+> All three rows are our arithmetic. Testers: dives per man per day times minutes per dive, from Table 4 of Bowen, Andersen and Promisel 1966. Team 2: 98 hours 50 minutes over ten men and 13 diving days, from the Project Sealab Report, p. 95. All: 210, 84 and 21 hours on the three breathing rigs, from the same report, p. 419. Its p. 95 also prints the 84 hours under Team 3; we read it as the total for all teams, since Team 3's average of three hose dives a man would otherwise make each dive nearly three hours long. Teams seem to have counted dives differently (chapter 27). No average here reaches the four hours a day that two aquanauts, W. H. Tolbert and G. B. Dowling, thought oceanography needed (p. 362); they wrote that even two were hard to get.
+
+#### 3. Four hours (second pass)
+
+Source, REP p. 362 (page image), chapter 39, Tolbert and Dowling: "as far as doing oceanographic research is concerned, diving time should be at least four hours per day. In Sealab II it was difficult to attain even two hours per day, and much of this time was devoted to logistics and housekeeping." The restoring sentence is row 1's replacement, placed in the caption (no word cost). The first version's "minimum wished for" was right.
+
+#### 4. Verdict lines and scorecard (second pass)
+
+"The more fearful went out less" is now a fair label for "Holds": it claims only the association. See the scorecard check.
+
+### Earlier marks (second pass)
+
+All 4 W and 19 O rows of the rewrite review that were to be applied are applied; row 24's caption left with its chart, and its substance is table row 3. The first version's marks stay resolved.
+
+New faults brought in with the fixes: rows 1, 2, 5 and 7 above, and "allowed for stress but stressed" (below).
+
+### Read-through (second pass)
+
+Each with a replacement; all are counted in the 1,591.
+
+1. "The testers" are used (Short days ¶2, table) before anyone is introduced; Bowen arrives two paragraphs later. ¶2: "Hugh Bowen and two colleagues tested the divers for the Office of Naval Research. Multiplying their averages gives that team an hour and Team 3 an hour and three quarters, but the project report's total hours suggest far less." ¶4: "These testers, who set the men timed jobs to do, named as limits a short time at the work site, ..." This also fixes faults 2 and 3.
+2. "the report's total hours": two reports are in play. "the project report's".
+3. "named a short time ..., the diver's own slow motion and a constant need": named them as what? "named as limits".
+4. "What could bias it" (bottom, last paragraph) follows the Baddeley paragraph, so "it" reads as his experiment. "What could bias the Sealab figures:".
+5. "And the third team, with its refill hose, stayed out far longer" does not say why that is a bias. "And teams differed: the third, ..."
+6. "A two-handed steering test rose too": a test does not rise. "Times on a two-handed steering test rose too".
+7. "allowed for stress but stressed the load of details": a pun by accident, and "the mistakes" has lost its referent. "The project's behaviour team named stress, the load of details, unpractised routines and lost sleep, and tested none of them against the mistakes men reported." (REP p. 268.)
+
+Not a mark, for the owner: REP p. 263 answers the story's question directly, naming the entrance area, fatigue and housekeeping chores as what limited work. The story has the hatch and chores but never says the report named fatigue. TR p. 45 (mobility and moving equipment slow work as much as slow hands) is also still unused. Both would cost words.
+
+### Scorecard against verdict lines (second pass)
+
+String for string equal, all five (scripted). Every `{ev:key}` has an entry and every entry is used.
+
+| Verdict | Word | Scope and kind |
+|---|---|---|
+| Gear | Open, right | "Observed, not tested, this project". Good. |
+| Fear | Holds, right for a correlation | Measured here, 28 men, cause not shown. HELM reports no team correction and Team 3 differed; the text names this. |
+| Water | Holds, acceptable as the project's own trial | Says measured, where, barehanded, no margin. |
+| Cold | Open, right | Says no test at Sealab; elsewhere, as abstracts. |
+| Head | Not found, right | Needs "read as abstracts" (row 6). |
+
+### Sources (second pass)
+
+| Source | Opens | Marked as read |
+|---|---|---|
+| TR, web archive | yes (206, PDF) | read; S |
+| REP, archive.org | yes (200) | read in part; no mark needed |
+| HELM, web archive | yes (206, PDF); title page confirms University of Texas | read in part |
+| Bowen 1968, Davis 1975, Baddeley and Flemming 1967 | PubMed answered 203 to my script; the records and abstracts came from NCBI and OpenAlex | "abstract", correct |
+
+Abstract claims: all numbers are stated (44 to 72 °F, bare hands, dexterity losses proportionate to temperature; 15 divers, 20 and 5 °C, 17% and 13%; eight divers, 31.8%, 14.8%, 10% in the chamber). Only "later" is not (row 8).
+
+### Verdict (second pass)
+
+Statements checked (changed, new or reading differently): 34. **S 26, O 6 (rows 2 to 7), U 1 (row 8), W 1 (row 1).**
+
+Before `reviewed: true`:
+
+1. The eight rows above (row 6 in both places).
+2. The three cuts.
+3. The table rows and caption.
+
+The CSS fix and the read-through changes are not marks; the CSS one is worth doing first.
+
+### Not checked (second pass)
+
+- Bowen 1968, Davis 1975, Baddeley and Flemming 1967: abstracts only.
+- REP in passages only; page images seen for pp. 95, 112, 186, 259, 362, 363, 419. Other REP and all HELM passages from OCR text.
+- TR: text layer read whole; images seen for Figure 1, Table 4 and p. 31.
+- Statements the previous reviews marked S and that have not changed were not re-verified, apart from those I met in the passages above.
+- The 84-hour reading is inference: Team 1's hose hours were never recorded (REP gives "about 50 percent" of its outside time), so it cannot be totalled.
+- Follow links not clicked. The opening picture does not exist. No 1440 px render this pass; at 390 px there is no page error and no sideways scroll.
