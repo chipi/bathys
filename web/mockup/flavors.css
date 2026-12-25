@@ -216,6 +216,7 @@ main { position: relative; }
   .s-score thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .s-score tr { display: block; padding: 10px 0; border-top: 1px solid var(--rule); }
   .s-score th, .s-score td { display: block; border: 0; padding: 2px 0; width: auto; }
+  .s-score tbody th { width: auto; }
   .s-score td::before { content: attr(data-h) ": "; font: 11px var(--mono-font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
   .s-bars li, .s-bars li:has(small) { grid-template-columns: minmax(0, 6.2em) minmax(0, 1fr) 5.4em; gap: 8px; }
 }
