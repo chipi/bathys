@@ -22,6 +22,14 @@ that no daylight, only light that animals and other living things make.
 - MOR07, Morel and others 2007, [optical properties of the clearest natural waters](https://www.obs-vlfr.fr/proof/ftpv/biosope/prj_life/others_papers/accepted/Morel_et_al_LO_07.pdf). `[read]` (abstract, introduction, Table 1, discussion)
 - MAR23, Marra and others 2023, [the depth of the ocean's productive layer](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2023.1052307/full). `[searched]`, abstract and introduction read
 - STW, Stewart, [Introduction to Physical Oceanography, 6.10](https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Physical_Oceanography_(Stewart)/06%3A_Temperature_Salinity_and_Density/6.10%3A_Light_in_the_Ocean_and_Absorption_of_Light). `[read]` (a textbook)
+- EFOE, University of Hawaii, Exploring Our Fluid Earth,
+  [light in the ocean](https://manoa.hawaii.edu/exploringourfluidearth/physical/ocean-depths/light-ocean).
+  `[searched]` Added after the review.
+- LIT85, Littler and others 1985,
+  [deepest known plant life, on an uncharted seamount](https://doi.org/10.1126/science.227.4682.57). `[abstract]`
+  Added after the review.
+- UPI84, [UPI, 27 December 1984](https://www.upi.com/Archives/1984/12/27/Plant-discovery-could-open-up-new-science/6538472971600/).
+  `[searched]` Added after the review.
 - LIT86, Littler and others 1986, [deep-water plant communities off San Salvador](https://www.mesophotic.org/publications/197). `[abstract]`
 - HOP24, Hoppe and others 2024, [photosynthetic light requirement in Arctic microalgae](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11375000/). `[searched]`, abstract read
 - WL04, Warrant and Locket 2004, [vision in the deep sea](https://doi.org/10.1017/S1464793103006420). `[abstract]`
@@ -33,7 +41,7 @@ that no daylight, only light that animals and other living things make.
 - WSOP, California State Water Resources Control Board, [measuring with a Secchi disk](https://www.waterboards.ca.gov/water_issues/programs/swamp/docs/cwt/guidance/3151.pdf). `[read]`
 - BGCA, Biogeochemical-Argo, [measured variables](https://biogeochemical-argo.org/measured-variables-general-context.php). `[read]`
 - Guinness World Records, [deepest alga](https://www.guinnessworldrecords.com/world-records/66419-deepest-plant). `[read]` Not a source of the article.
-- DAVS25, Davies and Smyth 2025, [darkening of the global ocean](https://doi.org/10.1111/gcb.70227). `[abstract]`
+- DAVS25, Davies and Smyth 2025, [darkening of the global ocean](https://doi.org/10.1111/gcb.70227). `[abstract]`; the reviewer read the full text.
 
 ## What it is, exactly
 
@@ -143,13 +151,24 @@ It belongs to the part "How the light goes". The article file has no `fig` key f
 - Formula: share in percent = 100 × exp(−K × z), z in metres.
 - Curves: blue (475 nm) K = 0.0184; green (550 nm) K = 0.0648; red (620 nm) K = 0.310. Source: SB81 Table I, blue
   as the mean of 470 and 480 nm. Each curve stops where it leaves the axis at 0.01%: blue at 500 m, green at
-  142 m, red at 30 m. Blue is solid to 250 m and dashed below, labelled "carried on from the formula".
+  142 m, red at 30 m. Blue is solid to 250 m and dashed below, labelled "carried on from the formula". Where it
+  leaves the chart at 500 m, label it "carries on, too faint for this chart", so that it does not read as the end of
+  blue light.
+- The solid blue line is less certain than the others, and the chart says so: the paper puts its uncertainty at
+  +25/-5% from 300 to 480 nm and +10/-15% above.
+- A fourth curve, for all visible light (400 to 700 nm), our arithmetic on SB81 Table I, with equal energy assumed
+  at each wavelength: about 45% left at 10 m, 15% at 50 m, 5% at 100 m, 0.8% at 200 m, and 1% near 190 m. It bends,
+  which shows why one exponential does not do for daylight.
+- The share is of the light just below the surface, and the axis says so.
+- One kind of water only. A second panel or a coastal curve needs a sourced coefficient, and this pack has none.
 - A dashed vertical line at 1%, labelled "1 percent light level".
-- One point on that line at 170 m: "all light for plant growth, clearest South Pacific, measured" (MOR07).
+- One point on that line at 170 m: "all light for plant growth, clearest South Pacific, measured" (MOR07). It is
+  all plant-usable light among single-colour curves, so it has its own kind of mark and keeps its label.
 - Horizontal bands: sunlit 0 to 200 m, twilight 200 to 1,000 m, midnight below 1,000 m, with soft edges. No curve
   goes into the midnight band; a label there says "no daylight left".
 - Caption: "Calculated from published values for the clearest ocean water, not measured at one place. Coastal water
-  takes light far sooner. The zone depths are conventions."
+  takes light far sooner. The zone depths are conventions." Add: "The coloured curves show one colour at a time, in
+  one kind of water. The sunlit band ends at 200 m by custom, not where any curve ends."
 - What would make it wrong: a curve read as all daylight; hard zone edges; the blue exponential carried to 1,000 m
   as if measured (it would give about 0.000001% there, a value no source here checked).
 
@@ -159,10 +178,11 @@ The section's one other opening is dark, so this one asks for daylight. Marks in
 moved onto the made pictures.
 
 **Opening, 21:9** (`light-zones-open.jpg`). "A luminous scientific cross-section illustration of the open ocean in
-clear daylight, pale sky and low swell above, side view cut through the water: bright blue-green water at the top,
-fading smoothly through deep blue into near black at the bottom. Drifting single-celled plankton as tiny motes only
-near the top; a few small silvery lanternfish, each a slender fish with large eyes and a short blunt snout, in the
-dim middle; two or three minute blue points of living light in the dark at the bottom. Fine luminous linework with
+clear daylight, pale sky and low swell above, side view cut through the water: bright blue water at the top,
+fading smoothly through deep blue into near black at the bottom. Drifting single-celled plant-like plankton as
+tiny motes only near the top; a few small silvery lanternfish, each a slender fish with large eyes and a short blunt snout, in the
+dim middle; a minute blue point or two of living light in
+the middle and two or three in the dark at the bottom. Fine luminous linework with
 soft painted glows, like a modern planetarium or science-museum illustration; precise, calm, readable at a glance.
 No text, no letters, no numbers, no labels, no arrows, no border, no logo."
 
@@ -173,9 +193,9 @@ No text, no letters, no numbers, no labels, no arrows, no border, no logo."
 - False if: the fade has steps; plankton appear as animals with faces; lanternfish are near the bright surface by
   day; the dark part is lit.
 - Caption for `hero`: "Daylight fading through the open ocean. The depths are squeezed together, the living things
-  are drawn far too large, and the zones have no edges."
-- Alt: "A cut through the open ocean in daylight: bright blue-green water at the top fading to near black, small
-  fish in the dim middle and a few points of living light at the bottom".
+  are drawn far too large, and the zones have no edges. The light really falls much faster near the top."
+- Alt: "A cut through the open ocean in daylight: bright blue water at the top fading to near black, small fish in
+  the dim middle and a few points of living light in the middle and at the bottom".
 
 **Explainer `waters`, 16:9.** "A classic illustrated-encyclopedia cutaway painting on flat cream paper (#f4efe4),
 showing two equal blocks of sea side by side under the same midday sun. Left, clear open ocean: the blue light
@@ -185,14 +205,16 @@ in the tradition of twentieth-century natural-history encyclopedias: soft even l
 No text, no letters, no numbers, no labels, no arrows, no border, no logo."
 
 - Scale: both blocks the same size and depth. No animals at all. No seabed under the left block.
+- The right block is one kind of coast, off a river mouth, so the caption adds: "Many coasts, such as some coral
+  coasts, are clear."
 - Must not be drawn: fish, corals, seaweed, boats, sharp horizontal bands of colour.
 - False if: the two seas get different sunlight; the coastal block is as deep-lit as the open one.
 
 **Explainer `nightly`, 16:9.** "A classic illustrated-encyclopedia cutaway painting on flat cream paper (#f4efe4),
 showing the same block of open ocean twice, side by side. Left, day: bright water above, a loose layer of small
 lanternfish (slender, large-eyed, short blunt snout, forked tail) and small red shrimps deep in dim blue. Right,
-just after dusk: a dark blue surface under a pale evening sky, most of the same animals now near the top, a few
-still deep. Detailed, realistic gouache and airbrush painting in the tradition of twentieth-century natural-history
+just after dusk: a dark blue surface under a pale evening sky, many of them near the top, a good number still
+deep. Detailed, realistic gouache and airbrush painting in the tradition of twentieth-century natural-history
 encyclopedias: soft even light, natural colour, crisp edges. No text, no letters, no numbers, no labels, no arrows,
 no border, no logo."
 
@@ -250,3 +272,25 @@ No printed claim rests on a snippet.
 - No measured 1% depth for a named coastal site.
 - Ultraviolet light, the polar day, light under ice beyond one study, and artificial light at night.
 - Whether an independent study confirms the darkening.
+
+## After the review
+
+An independent reviewer read the article against this pack on 25 December 2026. What it found wrong or missing in the
+pack:
+
+- The briefs asked for blue-green water in a clear open ocean, which reads as rich in plankton; put living light only
+  at the bottom; did not say that the plankton near the top are the plant-like ones; and let the night picture show
+  most animals at the surface, where the sources say many. The briefs above are corrected.
+- A smooth fade suggests that half the light is left halfway down, and one muddy coast stands for all coasts. Both
+  captions now say otherwise.
+- The diagram showed three colours and no daylight, one kind of water without saying so, and a blue curve that
+  seemed to end where the chart does. Its specification above is corrected.
+- The exponential fall holds for one colour, not for all sunlight together.
+- "The 1 percent rule has been widely criticised" gave one side: MAR23 goes on to defend a percentage depth.
+- The darkening figures left out that light faded more slowly across 10 percent of the ocean. The full text of DAVS25
+  also names warming and climate-driven changes in circulation as possible causes in the open ocean.
+- The deepest seaweed was found in 1984 and first published in January 1985, not only in 1986.
+- The yellow depth in the instrument, 45 m, was wrong; it now reads 49 m, and orange 19 m.
+- The Light 101's sentence about 100 m is true of all visible light together: about 5 percent is left there in the
+  clearest water, by the reviewer's arithmetic on SB81.
+- The article has no diagram yet: the page does not draw the one specified here.
