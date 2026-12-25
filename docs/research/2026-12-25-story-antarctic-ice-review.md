@@ -6,9 +6,10 @@ publishable as it stands, with 67 statements supported, 22 overstated, 1
 unsupported and 1 wrong out of 91, and it recommends publishing as a story after
 corrections, without a rewrite. The replacements for all 24 rows not marked
 supported were then applied, with the paragraph on 2022 and 2023, the label on
-the yearly chart and the corrections to the picture brief. The chart still
-starts in 2005, and the story stays a draft until the sentences written in
-applying the review have had a second reading.
+the yearly chart and the corrections to the picture brief. At that stage the
+chart still started in 2005, and the story stayed a draft until the sentences
+written in applying the review had had a second reading, which is recorded under
+"Second pass" at the end of this file.
 
 Independent review of `web/mockup/stories/antarctic-ice.js` and its pack, 25 December 2026. Marks: S supported, O overstated, U unsupported, W wrong.
 
@@ -284,3 +285,171 @@ Yes: dated scene, named observer, a number, a question, verdict lines copied int
 - Exact shared-fact count: hand estimate.
 - Whether NSIDC publishes annual means elsewhere; the legal standing of redistributing its figures.
 - Whether the story's links open in a reader's browser (Wiley, Springer and awi.de refused or failed for me).
+
+## Second pass
+
+This second reading, dated 25 December 2026, covered the statements that were
+new, reworded or read differently after the first corrections: 41 in all, with
+24 supported, 15 overstated, 1 unsupported and 1 wrong. Its replacements for the
+17 rows not marked supported were then applied word for word, as were its
+read-through faults (the one in the old chart caption fell away with that
+caption), the suggestions it says to put in and its two new source lines. The
+Haumann DOI, for which it gives no title, is listed under the title of the
+evidence entry. The yearly chart is now a line from 1979 to 2025 with the
+title, unit line and caption of its section 7, and the page code now breaks the
+line at years without a value. The optional sentence on the institute's
+explanation and the change of heading were not made. The story is now marked
+reviewed.
+
+### 1. Every row that is not S
+
+| # | Where | Statement | Mark | What settles it | Replacement |
+|---|---|---|---|---|---|
+| 1 | Stir, para 3 | "A model study led by Aditya Narayanan agrees for East Antarctica, but not for the West..." It follows "steady lifting mattered more than stirring by wind". | W | Narayanan: "strong winds in 2015-2016 enhanced the mixing of CDW into the upper ocean, thereby initiating sea ice loss, particularly in East Antarctica". It credits mixing, so it does not agree with the sentence before it. | Another model study, led by Aditya Narayanan, finds that strong winds did the stirring that began the loss in East Antarctica, the Weddell Sea included; in the West it gives clouds and warm air a part. |
+| 2 | Further off | "Storms have also been proposed." It follows reasons for the growth. | U | No source opened proposes storms as a reason for the growth. Wilson and Narayanan raise storms for the loss. | Storms have been proposed as part of the loss. (or delete) |
+| 3 | Further off | "Two suspects sit further from the ice." The paragraph then names tropical seas, outside forcing, ozone, meltwater and storms. | O | Count. | Other suspects sit further off. |
+| 4 | Further off | "One model study gives slow swings in tropical sea temperatures... a large part through the winds, and warming from outside forces perhaps a small one." | O | "A large part" of nothing is stated. Wu: "at least 40% of observed annual Antarctic SIE decline is attributed to Pacific and relevant Atlantic and Indian Ocean sub-decadal SST variations"; the experiments prescribe temperatures from 60°S to 60°N, not only tropical; the period is June 2013 to May 2023. | One study gives swings in sea temperature over several years, mainly the Pacific's, a large part of the fall since 2013, acting through the winds, and greenhouse gases, ozone and other outside influences perhaps a small one. |
+| 5 | ev:pacific | "swings in tropical sea temperatures, mainly the Pacific's, at least 40 percent" | O | As row 4. "Tropical-polar teleconnections" is how the effect travels. | Model experiments give swings in sea temperature, mainly the Pacific's, acting through the tropics, at least 40 percent of the decline; other models put outside forcing at about 12 percent. |
+| 6 | Further off | "ozone gave less ice, not more, and meltwater's part is disputed" | O | Sigmond and Fyfe are one model. | Ozone loss and meltwater were tried in models as reasons for the growth: with ozone loss one model lost ice instead, and on meltwater the studies disagree. |
+| 7 | Further off, para 2 | "The deepest lows came later, in 2022 and 2023" | O | By yearly mean (the story's chart) the four lowest are 2023 (9.89), 2024 (10.44), 2025 (10.58), 2022 (10.68). 2022 and 2023 hold as record summer lows (daily minimum 1.96, then 1.85). "Later" has nothing to be later than. | Record summer lows followed in 2022 and 2023, and 2023 was the lowest year of all, but no chapter here tests them on their own. |
+| 8 | Blow, para 2 | "the westerlies near the ice weakened more than in any such months on record" | O | Wang: the anomalies at 60-65°S "was record strong in Nov-Dec since 1979"; "record weakening of the surface circumpolar westerlies during Nov-Dec". The record months are November and December. | Then the high, cold whirl of wind over the continent broke down early, and in November and December the westerlies near the ice weakened more than in those months of any year since 1979. |
+| 9 | Blow, para 2 | "Guomin Wang's team traced a chain." | O | Wang: "sequential occurrence of tropical and stratospheric forcing". The second is not shown to follow from the first. | Guomin Wang's team traced two blows, one after the other. |
+| 10 | ev:winds | "Record tropical convection, then a collapse of the winds high over Antarctica..." | O | First-review row 44, corrected in the paragraph and not here. Wang: "a tri-pole pattern of suppressed-enhanced-suppressed convection". | A record east-west shift in tropical rainfall, then an early breakdown of the winds high over Antarctica, produced winds that cut back the ice. |
+| 11 | Stir, para 2 | "What followed can be seen from space. From 2015 the surface... turned saltier and its layers weaker" | O | Silvano: the satellite gives surface salinity; stratification is "estimated from Argo floats". The paragraph now contradicts ev:salt. | What followed shows partly from space. From 2015 satellites saw the surface of the Southern Ocean turn saltier, and floats saw its layers weaken, as mixing in deep water would do. |
+| 12 | Store, para 3 | "A model of one column of the Weddell Sea supports them." | O | It is Wilson's own model, not independent support. | Their support is a model of one column of the Weddell Sea. |
+| 13 | Blow, para 4 | "Models have their faults: these forecasts brought the ice down only to about average" | O | Zhang give this as a limit of what deeper warmth can do: it "can drop the high sea ice states to average level but is not enough to trigger tremendous sea ice declines". They do not call it a model fault. | Started before the fall, the forecasts brought the ice down only to about average, not as low as it really went. |
+| 14 | Held, para 1 | "If the weather struck once and the ice stayed down" | O | Contradicts "climbed back close to its usual level in 2020 and 2021", here and in the chart. | If the weather struck once and the ice has mostly stayed down since, something may be holding it. |
+| 15 | Held, para 2 | "the summer ice now swings about twice as widely as before 2007" (first review marked S, noting "now" means up to 2022) | O | Hobbs: "0.31 million km2 in 1979-2006 to 0.76 million km2 for 2007-22". Today is the end of 2026. | the summer ice swung about twice as widely from 2007 to 2022 as before, and a bad season lingered. |
+| 16 | ev:memory | "has varied about twice as much since 2007" | O | As row 15. | The summer ice varied about twice as much from 2007 to 2022 as before, and unusual seasons lasted longer. |
+| 17 | ev:stir (first review S) | "against less than 6 in the winters of 2005 to 2010" | O | Spira: "Wintertime averages were typically below 6 W m-2". | ...against typically less than 6 in the winters of 2005 to 2010. |
+
+### 2. First-review marks
+
+23 of the 24 rows are resolved where they were raised. Not resolved:
+
+- Row 44 (tropical convection): fixed in the paragraph, not in ev:winds (row 10 above).
+
+Resolved, with a new fault:
+
+| First row | New fault |
+|---|---|
+| 25 | The next sentence now reads as outside support (row 12). |
+| 50 | Recast as a model fault (row 13). |
+| 60 | "A few years are too few to tell" lost its object; February 2026 is told three times (section 3). |
+| 63 | "a large part" lost "of the decline" (row 4). |
+| 65 | "Two suspects" and "Storms" (rows 2, 3). |
+| 90 | ev:salt is right; the paragraph still says both are seen from space (row 11). |
+| New 2022-2023 paragraph | "later", "deepest lows" (row 7). |
+
+The first review's Part B also asked for the chart to start in 1979 (not done; the caption says where it starts) and listed the institute's own explanation of 2023 as missing (not added).
+
+### 3. Read-through
+
+| Fault | Replacement |
+|---|---|
+| Blow: "In Zhang's forecasts": no forecasts have been introduced, only an experiment with a swapped ocean. | Zhang's team also ran forecasts from past states of the ocean. In these, warmth below the surface accounts for about half of the drop that lasted, and the rest came from what air and sea did at the time. |
+| Chart caption: "they lay between 11.04 and 11.94": "they" has no noun. | the yearly means lay between 11.04 and 11.94. |
+| Store: "so floats alone cannot say which came first": first of what? The sentence before is about wind-driven ice. | so floats alone cannot say whether fresher water made more ice or more ice made fresher water. |
+| Stir: "The hardest objection is...": objection to what? | The hardest objection to heat from below is that another model study... |
+| Stir: Wilson's "steady lifting mattered more than stirring by wind" contradicts Spira two paragraphs up without saying so. | In their model that steady lifting mattered more than the wind stirring Spira's team describe, though they say... |
+| Held: "Against it, ... came close to it again": two different "it". February 2026 then returns in this paragraph and again in "Where it stood". | Against a new state, the ice was near its usual level in 2020 and 2021, and in February 2026. The winter that followed was still among the lowest on record. |
+| Held: "that contest with upwelling": no contest has been named. | on a contest between that freshening and upwelling |
+| Held: "One near-average February does not end... A few years are too few to tell." | January to November 2026 was still the fourth lowest such span on record. The record is too short to tell a new state from a long spell. |
+
+Not marked, for the owner: the heading "Why it has not come back" sits against 2020 and 2021. The opening shelf is still never explained. The release quoted in the opening says of that melt that it "could be due to unusually high air temperatures to the west and east of the Antarctic Peninsula" (about 1.5 °C) and notes a strongly positive Southern Annular Mode. A sentence for the first chapter: "His institute suggested that warm air beside the Antarctic Peninsula was one cause, with a strong phase of the westerly winds."
+
+### 4. Scorecard
+
+Compared by script (node, loading the story file): 7 verdicts, 7 rows, every word and rest of line IDENTICAL.
+
+The words fit the runbook's definitions. Each line gives measured, modelled, inferred or proposed; scope is stated or clear from the sentence. "Weakened" for weather alone rests on one model and says "in a model". No change required. If the suggestion on "half" is taken, change line and row together.
+
+### 5. Sources
+
+15 entries, 21 evidence keys, all used; 1,494 paragraph words (my count), inside 1,000 to 1,600.
+
+| Source | Opens (curl, 25 Dec) | Marked as read |
+|---|---|---|
+| Sea Ice Index DOI, ScienceDaily 2023 and 2016, Research Square, AAPP, NOAA repository, six PMC papers plus Wu | 200 | Yes |
+| Kusahara DOI; Diamond DOI | 403 from Wiley to an automated client; record confirmed in OpenAlex | Marked "(abstract)" |
+
+Claims on abstracts, all stated there: Kusahara (surface temperatures north of the edge "the dominant drivers"; wind stress "partly contributes to the variability in summer SIE"); Hobbs (0.31 to 0.76, longer memory, "difficult without a complete understanding"); Haumann ("20 ± 10 per cent between 1982 and 2008", Europe PMC); Diamond (return period 2,650 years without forcing, 580 with strong forcing); Fogt published ("unique in the context of the 20th century", as is the preprint).
+
+Missing, and required: the two studies behind the ozone and meltwater sentence.
+
+    ["Sigmond and Fyfe 2010, Geophysical Research Letters: ozone loss and the ice (abstract)", "https://doi.org/10.1029/2010GL044301"],
+    ["Swart and Fyfe 2013, Geophysical Research Letters: meltwater and the ice (abstract)", "https://doi.org/10.1002/grl.50820"],
+
+- Sigmond and Fyfe: with observed ozone depletion 1979 to 2005, "our model simulates a year-round decrease in Antarctic sea ice".
+- Swart and Fyfe: "In contrast to a previous study, our simulations show that the freshwater effect on sea ice trends over the historical period is small and fails to reproduce the observed regional pattern of trends".
+
+Both abstracts read through OpenAlex; both DOIs return 403 to curl at Wiley.
+
+### 6. The five small suggestions
+
+I find seven suggested edits on rows marked S that are not in the story (the brief says five). Rows 56 and 80 are cautions, not edits (56 is rows 15 and 16 above; 80 needs nothing).
+
+| First row | Suggestion | Go in? |
+|---|---|---|
+| 17 | Reconstructions also show falls earlier in the century | Yes, in ev:century: "The same reconstructions show significant falls through much of the early and middle century." (in the abstract) |
+| 38 | Kusahara tie the surface warmth to a warming atmosphere | Yes: "...to be the main cause, which its authors tie to a warming atmosphere." Without it the reader takes it for a natural cause. |
+| 52 | "about half of the drop" in the Weakened verdict | Yes, in line and row together: "That weather alone explains the low years after: in one model, the ocean gave about half of the drop." |
+| 82 | Point ev:gohl at the institute's own release | No. awi.de refused my connection; EurekAlert answers 403 to curl (it opened through a fetch tool). ScienceDaily opens and carries the words exactly. |
+| 87 | ev:weddell: "then settled near 300 metres" | Yes: an evidence entry is read alone. |
+| 97 | ev:persist: "about half of the lasting drop" | Yes: "warmth below the surface gave about half of the drop that lasted from 2017 to 2020." |
+| 99 | Add the Hobbs paper's DOI | Yes: ["Hobbs and others 2024, Journal of Climate: the changed record (abstract)", "https://doi.org/10.1175/JCLI-D-23-0479.1"]. The same for Haumann: "<https://doi.org/10.1038/nature19101>", "(abstract)". |
+
+### 7. The chart from 1979
+
+Method: the twelve monthly south files of Sea Ice Index v4, fetched again from noaadata.apps.nsidc.org on 25 December 2026 and byte-identical to the applier's copies. A year's value is the unweighted mean of its twelve monthly extents; a year lacking any month gets none. Million km2. Weighting by days adds about 0.04.
+
+| Year | Mean | Year | Mean | Year | Mean | Year | Mean |
+|---|---|---|---|---|---|---|---|
+| 1979 | 11.66 | 1991 | 11.50 | 2003 | 11.92 | 2015 | 12.37 |
+| 1980 | 11.21 | 1992 | 11.37 | 2004 | 11.94 | 2016 | 11.18 |
+| 1981 | 11.39 | 1993 | 11.37 | 2005 | 11.65 | 2017 | 10.70 |
+| 1982 | 11.59 | 1994 | 11.73 | 2006 | 11.41 | 2018 | 10.95 |
+| 1983 | 11.34 | 1995 | 11.75 | 2007 | 11.64 | 2019 | 10.83 |
+| 1984 | 11.43 | 1996 | 11.74 | 2008 | 12.21 | 2020 | 11.58 |
+| 1985 | 11.57 | 1997 | 11.34 | 2009 | 12.00 | 2021 | 11.53 |
+| 1986 | 11.04 | 1998 | 11.69 | 2010 | 12.06 | 2022 | 10.68 |
+| 1987 | gap | 1999 | 11.71 | 2011 | 11.45 | 2023 | 9.89 |
+| 1988 | gap | 2000 | 11.72 | 2012 | 11.98 | 2024 | 10.44 |
+| 1989 | 11.38 | 2001 | 11.63 | 2013 | 12.47 | 2025 | 10.58 |
+| 1990 | 11.37 | 2002 | 11.18 | 2014 | 12.73 | | |
+
+Gap years: 1987 lacks December and 1988 lacks January (both -9999 in the files). The daily file jumps from 2 December 1987 to 13 January 1988. A NASA Goddard readme records the same gap; I found no statement of its cause. 1978 (November and December only) and 2026 (December not complete) are also left out.
+
+The story's 21 bars, the mark (11.595), the range 11.04 to 11.94 and the trend (+0.223 a decade, 1979 to 2014) all reproduce.
+
+How to draw it: type "line", 1979 to 2025, 47 positions. Keep 1987 and 1988 in place with no value: break the line, do not join, interpolate or draw zero. The page's lineChart (story.js) cannot do this today: a null is plotted as zero and drags the axis down, so it needs a small code change (split the line at nulls; list "no value"). Without that change, keep the present bars.
+
+- title: "Antarctic sea ice, year by year, 1979 to 2025"
+- unit: "average extent over the year, million square kilometres; the axis starts at 9, not zero" (min 9, max 13)
+- mark: 11.6, "the mean of our 1981-2010 yearly figures, without 1987 and 1988"
+- caption: "Our arithmetic on the National Snow and Ice Data Center's Sea Ice Index, version 4, monthly extent for the south, read 25 December 2026: the unweighted mean of the twelve months. The line breaks at 1987 and 1988: the record has no data from 3 December 1987 to 12 January 1988, so each year lacks a month. Extent is not thickness or volume, and one number for the whole ring hides regions that moved apart. The data set changed satellite sensor for its recent years."
+
+### 8. Verdict
+
+**Not yet `reviewed: true`; close to it. Publish as a story after these corrections, no rewrite.**
+
+Counts over 41 statements that were new, reworded or read differently: **S 24, O 15, U 1, W 1.**
+
+S: the question "until 2014?"; the chart's mark label; the two Spira sentences; Wilson's warm-water sentence; "grew partly because"; the patchy-store sentence; the store verdict; heading "The lid weakens"; the tropical rainstorm sentence; the Zhang "half" sentence (its fault is in section 3); "One near-average February"; "A few years are too few" (section 3); the held verdict; the Diamond sentence; "The year 2026 stayed low"; the 2026 table caption and its six left-out ranks; the chart caption (section 3); scorecard label "turned saltier"; ev:lid; ev:model; ev:salt; ev:cold; ev:edge.
+
+What stands before `reviewed: true`:
+
+1. Apply rows 1 to 17.
+2. Add the two source lines (section 5).
+3. Fix the read-through faults (section 3).
+
+Replacements applied word for word need no further pass; anything reworded does. The chart from 1979, the seven suggestions and the AWI sentence are improvements, not conditions. Separately: the story has no `hero`, so the page says the opening picture is not made.
+
+### 9. What I could not check
+
+- Full text of Kusahara, Hobbs, Haumann, Diamond, Sigmond and Fyfe, Swart and Fyfe, and the published Fogt: abstracts only.
+- awi.de (connection refused).
+- Appendices and supplements of every paper. Narayanan, Meehl and Wu were read in the passages that bear on the claims, not necessarily end to end.
+- Zhang: text extracted from the repository PDF by my own script; figures not seen.
+- The rendered page: it answers 200, but I did not view it at 1440 or 390 px.
+- `make docs-check` and `scripts/mockup_provenance.py` were not run; no repository file was changed.
