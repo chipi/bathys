@@ -1,0 +1,345 @@
+// The search index of RFC-012, made from the same files as the pages: one record for every page a
+// visitor can reach and for every glossary term, the words of each, and its passages.
+import { createHash } from 'node:crypto';
+import { building } from '$app/env';
+import {
+	articleAddress,
+	entryAddress,
+	featureAddress,
+	sectionAddress,
+	storyAddress,
+	termAddress
+} from '#lib/address.ts';
+import { catalogueAddress, KINDS, type CatalogueKind } from '#lib/components/atlas/kinds.ts';
+import { tokens } from '#lib/search/text.ts';
+import type { Group, NamesFile, SearchRecord, WordsFile } from '#lib/search/types.ts';
+import { atlas } from '#lib/strings/atlas.ts';
+import { data } from '#lib/strings/data.ts';
+import { home } from '#lib/strings/home.ts';
+import { science } from '#lib/strings/science.ts';
+import { shell } from '#lib/strings/shell.ts';
+import { stories as storyWords } from '#lib/strings/stories.ts';
+import { entries as features } from '../../routes/atlas/[kind]/[id]/story/+page.server';
+import { fullArticles, sectionView } from '../../routes/science/views.server';
+import { listEntries } from './catalogue';
+import type { Entry } from './content';
+import {
+	featureArticle,
+	scienceArticle,
+	scienceSections,
+	stories,
+	type Exhibit
+} from './editorial';
+import { files } from './files';
+import { glossary } from './glossary';
+import { parseInline } from './refs';
+
+export const WORD_FILES = 8;
+
+export interface Document {
+	g: Group;
+	t: string;
+	a?: string[];
+	l: string;
+	h: string;
+	passages: string[];
+}
+
+export interface SearchIndex {
+	names: string;
+	// File name to content.
+	words: Map<string, string>;
+	passages: Map<string, string>;
+}
+
+// A paragraph as a reader sees it: a link by its words, no evidence marker.
+function plain(text: string): string {
+	return parseInline(text)
+		.map((segment) => (segment.type === 'evidence' ? '' : segment.text))
+		.join('')
+		.replace(/\s+([.,;:!?])/g, '$1')
+		.trim();
+}
+
+function text(...parts: (string | undefined | null)[]): string[] {
+	return [...new Set(parts.flatMap((part) => (part ? plain(part) || [] : [])))];
+}
+
+const firstSentence = (of: string) => of.match(/^.*?[.!?](?=\s|$)/s)?.[0] ?? of;
+
+type Full = Entry & {
+	short?: string;
+	about?: string[];
+	why?: string;
+	sensitive?: string;
+	where?: string;
+	no_operator?: string;
+	scientific_name?: { value: string };
+	story?: { beats?: { when: string; title: string; text: string }[]; note?: string };
+};
+
+function entry(kind: CatalogueKind, found: Full): Document {
+	const journey = kind === 'place' && (found.kind === 'migration' || found.kind === 'range');
+	const scientific = found.scientific_name?.value;
+	const aliases = [
+		found.short !== found.name ? found.short : undefined,
+		scientific,
+		// The name without its authority.
+		scientific?.replace(/\s*\(.*\)$/, '')
+	].filter((alias) => alias !== undefined);
+	// As the entry page chooses its prose.
+	const prose = found.about ?? [found.why, found.sensitive];
+	const facts = found.facts.map((fact) => `${fact.label}: ${fact.value}.`);
+	return {
+		g: journey ? 'journey' : kind,
+		t: found.name,
+		...(aliases.length && { a: [...new Set(aliases)] }),
+		l: found.curio || firstSentence(found.lede),
+		h: entryAddress(kind, found.id),
+		passages: text(
+			found.curio,
+			found.lede,
+			...prose,
+			found.no_operator,
+			[found.type, found.years].filter(Boolean).join(', '),
+			facts.join(' '),
+			found.where,
+			scientific,
+			...(found.story?.beats ?? []).map((beat) => `${beat.when}. ${beat.title}. ${beat.text}`),
+			found.story?.note
+		)
+	};
+}
+
+const entryDocuments = () =>
+	KINDS.flatMap(({ url, folder }) => listEntries(folder).map((found) => entry(url, found)));
+
+function featureDocuments(): Document[] {
+	// The route's own list of pages, so that a release leaves out what has none.
+	return (features() as { id: string }[]).map(({ id }) => {
+		const article = featureArticle(id)!;
+		const place = listEntries('place').find((found) => found.id === id) as Full & { data?: string };
+		return {
+			g: 'feature',
+			t: article.title,
+			l: article.dek,
+			h: featureAddress(id),
+			passages: text(
+				article.kicker,
+				article.dek,
+				...article.body.map((block) => {
+					if (block.type === 'p' || block.type === 'h') return block.text;
+					if (block.type === 'quote') return `${block.text} ${block.who}`;
+					return undefined;
+				}),
+				place.data
+			)
+		};
+	});
+}
+
+function exhibitText(exhibit: Exhibit | undefined): string[] {
+	if (!exhibit) return [];
+	const rows =
+		exhibit.type === 'table'
+			? [exhibit.head, ...exhibit.rows].map((row) => row.join(', '))
+			: exhibit.type === 'bars' || exhibit.type === 'line'
+				? [exhibit.rows.map((row) => row[0]).join(', ')]
+				: [];
+	return [exhibit.title, ...rows, exhibit.caption];
+}
+
+function storyDocuments(): Document[] {
+	return stories().map((story) => ({
+		g: 'story',
+		t: story.title,
+		l: story.dek,
+		h: storyAddress(story.id),
+		passages: text(
+			story.question,
+			story.dek,
+			...story.chapters.flatMap((chapter) => [
+				chapter.h,
+				...chapter.ps,
+				chapter.note,
+				...(chapter.verdicts ?? []).map((v) => `${v.idea} ${v.word}. ${v.scope}`),
+				...exhibitText(chapter.exhibit)
+			]),
+			...Object.values(story.evidence).map(
+				(note) => `${note.claim} ${note.observed}. ${note.source_text}.`
+			)
+		)
+	}));
+}
+
+function sectionDocuments(): Document[] {
+	return scienceSections().map((section) => ({
+		g: 'science',
+		t: section.name,
+		l: section.line,
+		h: sectionAddress(section.id),
+		// The rows the section page lists, so a release leaves out what that page leaves out.
+		passages: text(
+			section.line,
+			...(section.opener ?? []),
+			...sectionView(section.id)!.rows.map((row) =>
+				[row.title, row.line].filter(Boolean).join('. ')
+			)
+		)
+	}));
+}
+
+function articleDocuments(): Document[] {
+	return fullArticles().map(({ section, article: id }) => {
+		const article = scienceArticle(id)!;
+		return {
+			g: 'science',
+			t: article.title,
+			l: article.line ?? '',
+			h: articleAddress(section, id),
+			passages: text(
+				article.line,
+				...(article.short ?? []),
+				...(article.parts ?? []).flatMap((part) => [
+					part.h,
+					...(part.ps ?? []),
+					...(part.list ?? []),
+					part.quote?.join(' '),
+					...(part.cases ? [part.head ?? [], ...part.cases].map((row) => row.join(', ')) : []),
+					part.note,
+					...(article.figs?.[part.fig ?? '']?.keys ?? []).map((key) => key.join(' '))
+				]),
+				article.live?.h,
+				...(article.live?.rows ?? []).map((row) => row.label),
+				article.live?.note
+			)
+		};
+	});
+}
+
+// "AUV (Autonomous Underwater Vehicle)" is asked for by either half; a one-word bracket only
+// says which sense is meant.
+function termAliases(name: string, short?: string): string[] {
+	const [, head, inside] = name.match(/^(.*?)\s*\((.*)\)$/) ?? [];
+	const found = [short, head, inside?.includes(' ') ? inside : undefined];
+	return [...new Set(found.filter((alias) => alias !== undefined && alias !== name))] as string[];
+}
+
+function termDocuments(): Document[] {
+	return glossary().map((term) => {
+		const aliases = termAliases(term.t, term.short);
+		return {
+			g: 'term',
+			t: term.t,
+			...(aliases.length && { a: aliases }),
+			l: firstSentence(term.d),
+			h: termAddress(term.id),
+			passages: text(term.d)
+		};
+	});
+}
+
+// The pages that are no record's. An event's page is one shell for addresses that no record names.
+function pageDocuments(): Document[] {
+	const colophon = data.colophon;
+	const made = [
+		colophon.charts,
+		colophon.diagrams,
+		colophon.depth,
+		colophon.font,
+		colophon.code,
+		colophon.writing
+	].flatMap((item) => [item.what, item.made]);
+	const pages: [string, string, (string | undefined)[]][] = [
+		['/', 'Home', [home.headline, home.line]],
+		['/globe', shell.nav.globe, [shell.placeholder.globe]],
+		['/pulse', shell.nav.pulse, [shell.placeholder.pulse]],
+		['/stories', storyWords.name, [storyWords.line]],
+		['/atlas', atlas.name, [atlas.line]],
+		...KINDS.map(({ url }): [string, string, string[]] => [
+			catalogueAddress(url),
+			atlas.kinds[url].name,
+			[atlas.kinds[url].intro]
+		]),
+		['/science', science.name, [science.line, science.sectionsLine, science.glossaryLine]],
+		['/data', data.pages.sources, [data.sources.line]],
+		['/credits', data.pages.credits, [data.credits.line, data.credits.endorsement]],
+		['/colophon', data.pages.colophon, [colophon.line, colophon.summary, ...made]],
+		['/library', data.pages.library, [data.library.line, data.library.original]]
+	];
+	return pages.map(([h, t, parts]) => ({
+		g: 'page',
+		t,
+		l: 'Page',
+		h,
+		passages: text(...parts)
+	}));
+}
+
+export function documents(): Document[] {
+	return [
+		...entryDocuments(),
+		...featureDocuments(),
+		...storyDocuments(),
+		...sectionDocuments(),
+		...articleDocuments(),
+		...termDocuments(),
+		...pageDocuments()
+	];
+}
+
+const hash = (content: string) => createHash('sha256').update(content).digest('hex').slice(0, 12);
+
+// FNV-1a: the file a word is in depends on the whole word, not on how it begins.
+function shard(word: string): number {
+	let value = 0x811c9dc5;
+	for (let i = 0; i < word.length; i++) {
+		value = Math.imul(value ^ word.charCodeAt(i), 0x01000193) >>> 0;
+	}
+	return value % WORD_FILES;
+}
+
+export function indexOf(made: Document[]): SearchIndex {
+	const passages = new Map<string, string>();
+	const found = new Map<string, Map<number, number[]>>();
+	const records: SearchRecord[] = made.map(({ passages: own, ...record }, id) => {
+		const content = JSON.stringify(own);
+		const file = `${hash(content)}.json`;
+		passages.set(file, content);
+		own.forEach((passage, at) => {
+			for (const { word } of tokens(passage)) {
+				let holders = found.get(word);
+				if (!holders) found.set(word, (holders = new Map()));
+				const held = holders.get(id);
+				if (held) held.push(at);
+				else holders.set(id, [at]);
+			}
+		});
+		return { ...record, p: file };
+	});
+
+	const shards: WordsFile[] = Array.from({ length: WORD_FILES }, () => ({}));
+	for (const word of [...found.keys()].sort()) {
+		shards[shard(word)][word] = [...found.get(word)!].map(([id, at]) => [id, ...at]);
+	}
+	const words = new Map(
+		shards.map((held, i) => {
+			const content = JSON.stringify(held);
+			return [`${i}-${hash(content)}.json`, content];
+		})
+	);
+	const names: NamesFile = { records, words: [...words.keys()] };
+	return { names: JSON.stringify(names), words, passages };
+}
+
+const perFiles = new WeakMap<object, SearchIndex>();
+let built: SearchIndex | undefined;
+
+// A build makes it once; the dev server again when a file under content/ changes.
+export function searchIndex(): SearchIndex {
+	if (building) return (built ??= indexOf(documents()));
+	const source = files();
+	let made = perFiles.get(source);
+	if (!made) perFiles.set(source, (made = indexOf(documents())));
+	return made;
+}
