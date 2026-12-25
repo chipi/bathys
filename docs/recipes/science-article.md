@@ -24,10 +24,17 @@ article: "Blue whale" is the Atlas, "How whales dive deep" is Science.
 
 An article is not finished until step 6 is done by someone who did not write it.
 
-Who does what when the writing is delegated: the writer does steps 1 to 3, 5 and 7, writes the briefs for the
-pictures into the pack, and sets `reviewed: false`; the coordinating session makes the pictures, because they cost
-credits, and sends the article to a reviewer. A picture that is not made yet is left as a figure key with no entry,
-or as no `hero`: the page then says a picture goes there.
+Who does what when the writing is delegated.
+
+| Who | Does | Files |
+|---|---|---|
+| The writer | Steps 1 to 3 and 7; the article's own links of step 5; the briefs for the pictures, with each explainer's alt text, marks, key and caption filled into `figs` | The pack, `science-article-data.js`, the `line` in `science-data.js`, the research README, `mkdocs.yml` |
+| The coordinating session | The pictures, because they cost credits; new glossary terms; the links back from data views, Atlas entries and the Science Lens; sending the article to a reviewer | `img/science/`, the two graphics records, `mockup.js`, BA-00 |
+| The reviewer | Step 6 | The review file |
+
+The writer lists in the pack what it needs from the coordinating session: terms to add to the glossary, links back
+to make. A picture that is not made yet has no `src` (or the article has no `hero`): the page then says a picture
+goes there and still shows its key and caption.
 
 ## Steps
 
@@ -56,22 +63,32 @@ Write the pack before the article, as `docs/research/YYYY-MM-DD-science-article-
 - What is wrong in what the site says today, and what the pack did not cover.
 
 Every fact carries a mark: `[read]` the page or paper was opened and the words seen (say "full text" or "abstract"
-for a paper), `[snippet]` a search result only, `[single]` one source, `[computed]` a number worked out, with how.
+for a paper), `[abstract]` only a paper's abstract was read, `[searched]` the full text was searched for the passage and not read
+through, `[snippet]` a search result only, `[single]` one source, `[computed]` a number worked out, with how.
 One source of any kind is enough for a fact, a primary source preferred (owner, D11). A `[snippet]` is never printed
-as settled.
+as settled. An `[abstract]` may carry a printed claim only when the abstract states it in so many words; the pack
+lists every such claim for the reviewer. When the standard review of a subject cannot be opened, say so in the pack
+and build on what could be read.
+
+Not every subject has every part. A subject that is a capability, not an event, has "how it works" in place of "why
+it happens". Where nobody has measured a trend, the pack says so and the article says so in a sentence. Cases may be
+examples of different kinds; the table's note then says they are.
 
 ### 3. Write it in the one shape
 
 An entry of `SCIENCE_FULL`, keyed by the article's id:
 
 ```js
-{ id, section, title, state: "full", checked: "25 December 2026",
+{ id, section, title, state: "full", reviewed: false, checked: "25 December 2026",
   line: "One sentence that says what the thing is.",
   short: ["Three sentences", "a child can follow,", "and that are still true."],
   hero: ["img/science/<id>-open.jpg", "alt text that says what the picture shows", "A caption that says what it shows and what it does not."],
+  figs: { "<key>": { src: "img/science/<id>-<key>.jpg", alt: "…", marks: [[x, y], …], keys: [["Bold words.", "The rest."], …],
+                     caption: "What it shows and what it simplifies." } },   // an explainer; marks are percentages of its width and height
   parts: [ { h: "A plain heading", ps: ["A short paragraph.", "Another."], fig: "<a figure's key>" },
            { h: "…", ps: […], quoteAfter: 1, quote: ["Word for word.", "Name, institution, month and year"] },
-           { h: "…", cases: [["Name", "Where and when", "How much, how long", "Category"]], note: "What the rows share and do not." },
+           { h: "…", head: ["Case", "Where and when", "What was found", "How it is known"],
+             cases: [["Name", "…", "…", "…"]], note: "What the rows share and do not." },
            { h: "What is still argued", list: ["One open question.", "Another."] } ],
   live: { h: "See it now", rows: [["What the figure is, and of what area", "value", "its date, source and baseline", "sample"]],
           links: [["pulse.html", "Today's … on Pulse"]], note: "What the reader should know about the figure." },
@@ -80,10 +97,17 @@ An entry of `SCIENCE_FULL`, keyed by the article's id:
   sources: ["KEY", …] }       // every key is in SCIENCE_SOURCES; every claim's source is in this list
 ```
 
-- 600 to 900 words of prose. Five to seven parts. The usual order: what it is, why it happens, what it does, cases,
+- 600 to 900 words, counting the paragraphs and list items and not the table, captions or keys. Five to seven parts.
+  One figure to a part. The usual order: what it is, why it happens, what it does, cases,
   whether it is changing, how we know and what we cannot see, what is still argued.
 - Plain words first. A term is used once it has been said in plain words, and it is in the glossary
   (`docs/concept/BA-00-introduction.md` §7; add it there first).
+- A term's chip needs its label in `SCIENCE_TERMS`; a term not yet in the glossary is used as plain words and listed
+  in the pack for the coordinating session.
+- A quotation is word for word, with who said it and when as far as the page gives them; an institution alone is
+  enough when the page names no author. A capital at its start may be changed, nothing else.
+- Source keys are short capitals and are shared by all science articles: check a key is free in `SCIENCE_SOURCES`.
+- `atlas: []` and no `live` are right when nothing fits. Do not invent a link or a figure.
 - Write "science article" and "science section", never "article" or "chapter" alone.
 - The voice of `AGENTS.md`: present tense, declarative, specific.
 
@@ -115,7 +139,8 @@ The kit (owner, D66). At most three generated pictures an article.
 | Instrument | Code | The instrument card | Where a reader can change one thing and see what follows |
 | Photograph | The owner's, or a licensed one | As it is | By the [picking pictures](picking-pictures.md) recipe |
 
-The two generated styles, as their briefs begin and end. Keep these words; change only the middle.
+The two generated styles, as their briefs begin and end. Keep these words; change the middle, and the palette where
+the subject's own colours differ (living light is blue-green, not amber).
 
 - Opening: "A luminous scientific cross-section illustration of … , on a deep navy, almost black ground. Side view
   cut through the water: … Fine luminous linework with soft painted glows, like a modern planetarium or
@@ -162,7 +187,8 @@ Every mark other than "supported" is resolved, by the replacement, a source or a
 
 - `science-data.js`: the entry's `state` becomes `full` by the merge at the top of `science-article-data.js`; give
   it a `line` so its row in the section shows one.
-- A new figure key is added to `FIG` in `renderScienceArticle`.
+- Only a diagram drawn by code is added to `FIG` in `renderScienceArticle`, with the classes of the existing ones
+  (`sa-fig`, `yf-l`); an explainer needs no code, only its entry in `figs`.
 - The research README and `mkdocs.yml` list the pack and the review.
 
 ## Verification
@@ -172,7 +198,8 @@ python3 scripts/mockup_provenance.py
 make docs-check
 ```
 
-Open `science-article.html?id=<id>` at 1440px and at 390px: no page error, no sideways scroll, no broken picture,
+`mockup_provenance.py` rewrites the files in `web/mockup/data/`; that is expected. Open
+`science-article.html?id=<id>` at 1440px and at 390px (the repository's Playwright does it from a ten-line script): no page error, no sideways scroll, no broken picture,
 the table scrolls inside its box on a phone. Open its science section: the row shows the title and the line.
 
 Before the review, count: every key in `sources` is in `SCIENCE_SOURCES`; every paper named in the text is in

@@ -120,6 +120,7 @@ nav:
       - "Findings: revision 4, the other RFCs": wip/findings/r4-rfc.md
       - "Findings: revision 5, visual contracts": wip/findings/r5-uxs.md
       - "Findings: revision 5, leftovers": wip/findings/r5-leftovers.md
+      - "Findings: revision 6, Science": wip/findings/r6-science.md
       - "Build backlog": wip/2026-12-24-build-backlog.md
       - "Mockup completion plan": wip/2026-12-24-mockup-completion-plan.md
       - "Next phase plan": wip/2026-12-23-next-phase-plan.md
@@ -164,6 +165,7 @@ nav:
       - "Science openers: scientific review": research/2026-12-25-science-openers-review.md
       - "Science article: marine heatwaves, source pack": research/2026-12-25-science-article-marine-heatwaves.md
       - "Science article: marine heatwaves, scientific review": research/2026-12-25-science-article-marine-heatwaves-review.md
+      - "Science article: bioluminescence, source pack": research/2026-12-25-science-article-bioluminescence.md
       - "CesiumJS best practices": research/2026-12-23-cesium-best-practices.md
       - "Rights check": research/2026-12-23-rights-check.md
       - "RFC-141 review": research/2026-12-23-rfc-141-review.md

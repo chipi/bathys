@@ -21,6 +21,16 @@ plates ("D as you recommended", ink and wash), and set aside gouache and
 engraving. For story drawings the styles are blueprint (machines and dives)
 and logbook (historical voyages): "I love the whole concept of a blueprint
 and logbook, like a bit of old school."
+
+Science articles have two styles of their own (D65). The opening picture is
+a luminous cross-section on a deep navy ground. An explainer that carries
+labels is an encyclopedia cutaway on flat cream paper, with no text in the
+picture: the page sets numbered marks and a key. The kit of a science article
+(D66) is one opening picture, up to two explainers, one live chart or figure
+from Bathys's data where the subject is measured, one instrument where one
+fits, a photograph when the owner has one, and small comparisons drawn by
+code. At most three pictures of a science article are generated.
+
  A page's caption says "Bathys illustration" and what it was
 checked against. That the pictures are generated from written briefs and
 checked against references is said on the Colophon, once per section, without
@@ -42,6 +52,8 @@ illustration of an animal is a claim about that animal, so it is checked.
 - Gouache: its colour changes with each animal, so plates do not read as a
   set.
 - Engraving: set aside by the owner; no reason is recorded.
+- For science articles, cut paper and ink and wash, shown with the two chosen
+  styles as samples of one scene (D65): not chosen.
 - Saying "generated" in each caption and naming the tool: the owner's
   instruction rules it out.
 
@@ -72,6 +84,8 @@ with its brief, date and check; the served and unserved records are in TA
 
 ## Changelog
 
+- 2026-12-25 · Corrected in place (D21): the two styles of science articles and
+  their kit of pictures (D65, D66).
 - 2026-12-25 · Corrected in place (D21): one statement per section on the
   Colophon and no briefs on the site (D49).
 - 2026-12-24 · Corrected in place (D21): the served record names no model or

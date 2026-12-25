@@ -1,6 +1,6 @@
 # RFC-015 — The web application: prerendering, routing, the shell, the globe's loading
 
-> **Status** · Draft v0.5  
+> **Status** · Draft v0.6  
 > **TA anchor** · TA §components/web-app · TA §components/science-lens · TA §constraints/hermetic-build · TA §components/globe-engine · TA §components/search-index · TA §contracts/curated-files · TA §contracts/route-table · TA §constraints/no-browser-storage · TA §constraints/performance-gate · TA §stack  
 > **Related** · [ADR-003](../adr/ADR-003-prerendered-pages-own-origin-no-accounts.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [RFC-002](RFC-002-pages-api-conventions.md), RFC-004 (content model), [RFC-011](RFC-011-tiles.md), [RFC-012](RFC-012-search.md), [RFC-017](RFC-017-the-spike.md)  
 > **Closes into** · ADR (pending)  
@@ -17,7 +17,8 @@ addresses are
 decided: Home at `/`, the Globe at `/globe` (owner decision D2), every
 Atlas entry a page of its own shown as the panel on its catalogue, its
 feature article at `/atlas/{kind}/{id}/story` (D3). V1 is in English (D1).
-It has no `/lab`: the two instruments sit inside Science (D44).
+It has no `/lab`: the two instruments sit inside Science (D44). Science is an
+encyclopedia of science sections and science articles (D60).
 D-numbers and O-numbers are rows of the
 [owner's decisions](../wip/2026-12-24-owner-decisions.md).
 
@@ -78,13 +79,41 @@ fails the build.
 | `/atlas/{kind}/{id}` | One file | The entry's data blocks |
 | `/atlas/{kind}/{id}/story` | The article file and the entry | None |
 | `/atlas/event/{id}` | One shell for all events, and a share picture per event (§3) | The whole event |
-| `/science` (chapters, seven "101" openers, the two instruments) | Files | None |
+| `/science` (the landing) | Science files and the glossary | None |
+| `/science/{section}` (proposed) | The section's file and the titles of its science articles | None |
+| `/science/{section}/{article}` (proposed) | The science article's file | The "See it now" figure, where it has one |
 | `/credits`, `/colophon`, `/library` | Files and `datasets.json` | None |
 | `/data` | Files and `datasets.json` | Freshness per dataset (route 21) |
 
-The two instruments are components inside Science pages, not a page of their
-own (D44; RFC-018). The Science page carries a "101" opener for each of
-Light, Pressure, Temperature, Currents, Chemistry, Life and Sound (D45, D58).
+The two instruments, and the echo timer, are components inside the science
+section pages, not a page of their own (D44; RFC-018).
+
+**Science is built from files** (D60; the shapes are RFC-004 §3). One file per
+science section holds its name, its line, its 101, its instrument where it has
+one and the ordered list of its science articles; one file per science article
+holds its content and its relations. The loader reads both, and each route
+lists its addresses to the prerenderer: the ten sections and every science
+article under its section. The check fails the build when a section lists a
+science article that has no file, when a file's section does not list it, or
+when a related entry, term or data view does not exist. Proposed: a release
+build also fails on a science section with no 101, and on a science article
+that is not full (the mock-up's "short piece" and "planned" states, UXS-007),
+because V1 ships neither. The addresses are the V1 scope note's proposal, on
+the model of the sister project Orrery, and are not decided.
+
+The "See it now" box is the one part of a science article filled at run time.
+It is a data block like any other (§5), with its state, date, source and
+baseline; the text around it is whole without it. Which route gives each
+figure is open: the mock-up's figure, the share of ocean area in a heatwave, has
+no route in TA (question 9). A science article whose subject Bathys does not
+measure has no box.
+
+**Old addresses redirect.** An address into the former single page,
+`/science#{id}` naming a science section or a science article, goes to that
+page. A fragment never reaches the server, so the landing does it in the
+browser, from a list of ids the build writes into it, replacing the history
+entry. With scripts off the reader is left on the landing. The mock-up does
+this in `science.js`; its zone and glossary fragments stay on the landing.
 
 **Locale prefixes come later** (D52): `/{locale}/...`, with English
 unprefixed. This RFC proposes that V1's routing already allows it: every
@@ -155,8 +184,9 @@ an event's page and the Globe's heatwave layer open on 1982-2011, a choice of
 1991-2020 is a query as `lens=on` is, and the Globe follows it. Proposed: the
 query is `baseline`, the links on a page keep it, and a prerendered page reads
 it once it is in the browser. `tour`, `ep` and `t` belong to the tour player, and V1 has none
-(D18). Science uses fragments. Parameters are read once the page is in the
-browser, since a prerendered file is the same for every query. Filters, view, layers, zoom
+(D18). Science uses paths for a science section and a science article, and fragments
+only for the landing's zones and glossary terms. Parameters are read once the
+page is in the browser, since a prerendered file is the same for every query. Filters, view, layers, zoom
 and time are not in the address and reset on reload, as IA has it. The
 quality tier is detected on each visit. A value read from the address that
 matches nothing is ignored.
@@ -306,7 +336,9 @@ position (no browser storage), and its 3D code.
 | HTML pages and their scripts | Rewritten as routes and components; the mock-up stays as the reference |
 | `*-data.js` | One file per entry (RFC-004) |
 | The two sliders of `lab.html`, also in `science.html` | Two components inside Science; no Lab page (D44) |
-| Stories and Science written into HTML | Extracted into files; no data file exists for them |
+| Stories written into HTML | Extracted into files; no data file exists for them |
+| `science-data.js`, `science-article-data.js` | One file per science section and per science article (RFC-004) |
+| `science.js`, the three Science pages | Three route templates: the landing, a science section, a science article; the fragment redirect on the landing |
 | `articles-data.js` and `feature.js` | Article files, and one component per block type |
 | The tour player | Not built: guided tours are after V1 (D18) |
 | `base.css`, the chosen flavour in `flavors.css`, `feature.css` | Tokens of IA §shared-tokens and each surface's styles |
@@ -361,6 +393,8 @@ position (no browser storage), and its 3D code.
 7. Which page does the Lighthouse gate measure, and does `/globe` have a
    budget of its own?
 8. What is the address of the Atlas panel opened over the Globe (D17)?
+9. Which route gives each "See it now" figure of a science article (D63)?
+10. Do the addresses `/science/{section}/{article}` stand (the V1 scope note)?
 
 ## Closing evidence
 
@@ -394,6 +428,9 @@ not hold this RFC open.
 
 ## Changelog
 
+- v0.6 · 2026-12-25 · Science as an encyclopedia (D60 to D63): a route per science section and per science article,
+  built from files; old addresses into the single page redirect in the browser; the "See it now" box as the one
+  run-time block; the data views and science articles link both ways.
 - v0.5 · 2026-12-25 · The address carries the reader's choice of heatwave
   baseline, 1982-2011 by default (D59); seven "101" openers (D58).
 - v0.4 · 2026-12-25 · An event's page is one shell with a share picture per

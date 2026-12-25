@@ -47,7 +47,7 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D37 | The heatwave baseline | After the research ([note](../research/2026-12-25-heatwave-baselines.md)) and one question back from the owner on what a baseline is: "Reader can switch: 1982-2011 or 1991-2020". Detection runs against both; a switch on Pulse and the event page chooses; every figure names its baseline. The anomaly maps keep the provider's 1971 to 2000. Closes O30 | RFC-014, TA, PRD-002, UXS-005, the mock-up |
 | D38 | Stories in V1 | "All eighteen", then, asked how that sits with D39: "Yes: six of each first, reassess, then on to eighteen". V1's goal is all eighteen stories; six stories and six feature articles are written first in their two forms and reviewed side by side before the other twelve. Closes O40 | PRD-003, the writing plan |
 | D39 | Story and feature article: one form or two? | In the owner's words: "Lets make actually first set differently with maybe 6 each and then re-assess". Two forms for the first set; the form of the rest is decided at the reassessment. O42 stays open until then | UXS-006, UXS-001 |
-| D40 | Operators with no organization entry | "Every operator gets an entry": a person and the partnerships included. My question said seven; the data files have nine operators without an entry. Closes O51 | RFC-004, the catalogue |
+| D40 | Operators with no organization entry | "Every operator gets an entry": a person and the partnerships included. My question said seven and I later said nine; both counts were wrong. Seven keys lacked an entry: five are now written (OceanX, Cameron's partnership with National Geographic, Coriolis, Florida International University, the Argo programme); `intl` and `uaf` remain (O98). Closes O51 | RFC-004, the catalogue |
 | D41 | The address when the platform gives an object its own id | "Our address stays forever": the platform's id is stored beside the entry as a second key. Closes O52 | RFC-004, TA §contracts/atlas-id |
 | D42 | What a reader sees of a correction | "Checked date only": an entry shows when it was last checked; the history is in the public repository. Closes O53 | RFC-004, RFC-007, UXS-002 |
 | D43 | The Science Lens on a page with nothing to mark | "Every page gets at least one note before V1": the empty message stays as a safety net; an empty Lens on a launch page is a gap to fill. Closes O60 | PRD-005, UXS-003 |
@@ -132,6 +132,7 @@ same thing. Grouped by what they hold up; asked in this order.
 |---|---|---|
 | O95 | The second sea imagery set: waits for the side-by-side comparison (D55) | RFC-011 |
 | O96 | How far back are surface currents and chlorophyll loaded? D31's "whole record since 1981" is read as the sea surface temperature record | RFC-014, RFC-011 |
+| O98 | Two operator keys still have no entry. `intl` ("International partners") is a catch-all on two missions, ocean drilling and GO-SHIP: which body should each name? `uaf` (the University of Alaska Fairbanks) only needs writing. And is `cameron` the person, or his partnership with National Geographic as written? | RFC-004, the catalogue |
 | O97 | Are past heatwaves detected across the whole record since 1982, or only from the launch on? | RFC-014, PRD-002 |
 
 ## Changelog
