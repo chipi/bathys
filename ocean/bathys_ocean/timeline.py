@@ -7,7 +7,7 @@ from datetime import date, datetime
 from typing import Any, Callable, Literal, TypeVar
 
 from fastapi import APIRouter, HTTPException, Request, Response
-from pydantic import BaseModel
+from pydantic import BaseModel, model_serializer
 from sqlalchemy import and_, select
 from sqlalchemy.engine import Connection, RowMapping
 from sqlalchemy.exc import InterfaceError, OperationalError
@@ -58,6 +58,15 @@ class Entry(BaseModel):
     kind: str
     ref_id: str
     evidence_id: int | None
+    # Set only when the day stands for a whole year: the record carries years, not days (D91).
+    precision: Literal["year"] | None = None
+
+    @model_serializer(mode="wrap")
+    def _without_empty_precision(self, handler: Any) -> dict[str, Any]:
+        values: dict[str, Any] = handler(self)
+        if values.get("precision") is None:
+            values.pop("precision", None)
+        return values
 
 
 class Timeline(BaseModel):
@@ -114,7 +123,13 @@ def _curated_entries(conn: Connection, place_id: str) -> list[Entry]:
         if day is None:
             continue
         key = (day, row["from_kind"], row["from_id"])
-        found[key] = Entry(day=day, kind=key[1], ref_id=key[2], evidence_id=None)
+        found[key] = Entry(
+            day=day,
+            kind=key[1],
+            ref_id=key[2],
+            evidence_id=None,
+            precision=None if row["on"] else "year",
+        )
     return list(found.values())
 
 
