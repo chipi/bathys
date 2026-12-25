@@ -7,9 +7,10 @@ supported, 29 overstated, 0 unsupported and 5 wrong of 115. Applied afterwards:
 the replacements for the rows not marked supported, with small changes where a
 replacement did not fit its sentence; "Air, not sea" on the unit line of the air
 temperature chart; the study by Dong et al. and the missing ideas, a sentence
-each; the rebuilt scorecard; and the corrected picture brief. The line chart is
-not added, because no published series is at hand, and Dong et al. is still read
-as an abstract only, so the story remains a draft.
+each; the rebuilt scorecard; and the corrected picture brief. At that point the line chart was not
+added, because no published series was at hand, and Dong et al. was read as an
+abstract only, so the story remained a draft; the second pass, at the end of this
+file, changed both.
 
 An independent review, 25 December 2026. Marks: **S** supported, **O** overstated, **U** unsupported, **W** wrong.
 
@@ -322,3 +323,172 @@ Science: not publishable as it stands. Counts over 115 rows: 81 supported, 29 ov
 - No systematic literature search; the missing ideas are those met on the way.
 - The page: opened at 1440 and 390 px (no script errors, no sideways scroll); evidence drawers, keyboard, screen reader
   and light theme not tried.
+
+## Second pass
+
+The second pass covered the corrections made after the first review, the two
+studies of the 2023 marine heatwaves now read in full, and a series for the
+missing line chart. It checked over 45 statements: 33 supported, 10 overstated,
+0 unsupported and 2 wrong. Applied afterwards: all 12 replacements, with the two
+scorecard rows recopied; the line chart, in the first chapter; the read-through
+replacements and cuts, including "Two ocean ideas are also proposed."; the
+clear-sky wording for the Hunga study; and the source labels and addresses, with
+the address of the daily series added. Explaining low cloud, which the pass calls
+worth doing and not blocking, is not done, and the sixth read-through point, which
+it calls tolerable, is left. The paragraphs count 1,579 words. The story is now
+marked reviewed.
+
+Marks: S supported, O overstated, U unsupported, W wrong. Now read in full: Dong et al. 2025 (accepted
+manuscript, <https://hal.science/hal-05216966v1/file/Accepted-manuscript.pdf>, main text; not its supplement) and
+Huang et al. 2024 (<https://repository.library.noaa.gov/view/noaa/61836/noaa_61836_DS1.pdf>).
+
+### 1. Rows that are not S
+
+| # | Where and present text | Mark | Source words | Replacement |
+|---|---|---|---|---|
+| 1 | ch "line": "Each record is stitched from satellites, ships and floating instruments ... leave out the polar seas" | W | The European record used for the 450 days is satellite only. Merchant: "a daily, gap-filled satellite-derived climate data record" | "Each record is built from satellites, some with ships and floating instruments too, reads a slightly different depth and, as used here, leaves out the polar seas. They agree that the jump was large, not on every decimal, and their figures should not be mixed." |
+| 2 | ch "warming": "What does not fit: a global and a North Atlantic jump ... are not found in the 11,070 model years." | O | Terhaar goes on: "An even larger model ensemble would be necessary to see whether climate models can simulate the combination" | "What does not fit: the study's model runs never make a global and a North Atlantic jump of the observed size together, though its authors say more runs are needed to tell." |
+| 3 | ch "warming": "Another team finds that steady warming could be enough, for air temperature ..." | O | Samset: "consistent with a combination of steady, anthropogenic global warming and ocean surface temperature variability". Warming alone is not their claim | "Samset and colleagues find that steady warming plus the sea's own swings could be enough, for air temperature, without ruling a speed-up out." |
+| 4 | Verdict Open, speed-up (and scorecard row 2): "... the odds above already use a recent, fast rate." | O | Gives no method, and "above" points at nothing in the scorecard. Merchant: "a statistical model"; Terhaar: "0.269 °C per decade" | "Whether the warming of the sea has itself sped up is argued, though a fit to satellite data finds it has; the 1-in-512 odds already use a recent, fast rate." |
+| 5 | ch "nino": "The first team above says El Niño is enough." | O | The team is Raghuraman's ("without needing to invoke anthropogenic forcing"); "the first team above" reads as Terhaar's or Merchant's | "Raghuraman's team says El Niño is enough." |
+| 6 | ch "wind": "It was the layer. {ev:budget}" | O | England's answer only. Dong, same ocean and year: "primarily driven by the combined effects of enhanced net downward shortwave flux ... and horizontal advection", with a shallower mixed layer beside them | "England's answer was the layer. {ev:budget}" and, after "extra sunshine mattered more.": "A later study also finds a shallow layer, but puts this ocean's warming down mainly to extra sunshine and currents." |
+| 7 | Verdict Open, elsewhere (and scorecard row 6): "A global study, read only as its abstract, names ..." | O | Now read. A modelled budget (ECCO2 reanalysis) of four regions, not a global share-out; it does not isolate the winds. North Pacific: "net downward heat flux ... over the shallower mixed layer"; Southwest Pacific: low cloud and advection; eastern tropical Pacific: "three-dimensional oceanic advections" | "England's study tested one ocean. A modelled budget elsewhere finds heat from above into a shallow layer in the North Pacific, but mostly currents, or cloud and currents, in two other regions." |
+| 8 | ch "sun": "... half of the recent speed-up {ev:air}; one study of the 2020 ship-fuel rule alone gets about 0.16 °C, which Goessling's team says ignores the sea's slow response." | O | Wang's speed-up is of air temperature ("warming acceleration (0.084 °C/decade)"), while "speed-up" earlier in the story means the sea. Yuan: "around 0.16 K of warming with a timescale of 7 years", so it is not a figure for 2023 | "... half of the recent speed-up in air warming {ev:air}; one study of the 2020 ship-fuel rule alone gets about 0.16 °C, built up over some seven years, which Goessling's team says ignores the sea's slow response." |
+| 9 | ch "after": "though through 2024 they stayed above any year before 2023" | W | Terhaar (accepted January 2025) says "still remain warmer than in any year before the jump", not "through 2024". In the ERA5 daily file, 13 days of December 2024, from the 15th, are not above the same date in 2015 | "though for months afterwards they stayed above any year before 2023" |
+| 10 | ch "settle": "One study has made such budgets for the world's marine heatwaves; we found none that shares out the whole jump." | O | Dong budgets four named regions, and not "from thin layers ... from sunlight and ... from the Pacific's swing" | "One study has made heat budgets for four regions of the 2023 marine heatwaves; we found none that covers every ocean or shares out the whole jump." |
+| 11 | ch "smaller": heading, and "Boyin Huang and colleagues, read only as their abstract, give three causes ..." | O | In full: of August 2023, warming 19%, the slow northern swing (PAA) 24%, El Niño 8%. So it is not "smaller". Their own caution: with a curved warming trend since 1950 "the low-frequency mode is damped greatly after 2000". The quotation itself is accurate | Heading "Other suspects". "Boyin Huang and colleagues add a slow swing of the northern oceans, which in their split of August 2023 outweighs El Niño, though it largely fades if warming is taken as curved." |
+| 12 | evidence `air`: "... about half of the recent speed-up." | O | As row 8 | "... about half of the recent speed-up in air warming." |
+
+#### The brief's particular questions
+
+- **11,070 model years**: the number and the finding are Terhaar's; the authors' caveat is missing (row 2).
+- **"Two ocean ideas"**: Merchant's quotation is word for word (section 5.1; they offer it for a small residual, 0.03 K, between two El Niño peaks). Huang's quotation is word for word; see row 11.
+- **England's shoaling**: supported. "The record shallow mixed layers seen in 2023 seem to have been bolstered by a long-term mixed layer shoaling trend".
+- **0.16 °C**: Yuan et al., body text (Europe PMC full text, not the abstract): "0.2 W m−2 translates to around 0.16 K of warming with a timescale of 7 years".
+- **Goessling's objection**: accepted version, introduction: the combined effect of the three factors "is below 0.1K (3). This contradicts claims of a much stronger shipping-related effect (13) that neglected the delayed response to forcing", (13) being Yuan. "The sea's slow response" is a fair paraphrase: Yuan writes "we ignore the heat uptake by the deep ocean".
+
+#### Checked and S (33)
+
+"worked for over a decade" (CRF: "we've been working at for over a decade"); "figures here leave out the polar seas";
+models "given rising greenhouse gases but nothing about 2023", half as often (1,006 against 512); Terhaar's 0.27;
+Merchant's "same rate" (0.27 K a decade, 2019-23); warming verdict, Holds; "pushed air temperature up strongly"
+(Samset: "not an unprecedented one"); four switches, two spikes, one 2023 (Raghuraman); 0.07 K and Mex's "most of
+this temperature jump"; evidence `most`; nino Holds; nino Weakened; "a thin top layer"; 20.6 m against 25.1 m;
+the shoaling quotation; wind Holds; "A thin layer warms fast even in ordinary summer sun" with Goessling's question;
+"apparently because there was less low cloud ... Atlantic"; sun Holds; Merchant's stored heat; one record passed
+August 2023 and then monthly records August to November 2026 (21.07; September and October releases, 20.95 for
+October; 20.92 November); "Known ... Not known"; table caption's 2022, 2013, 1996; evidence `faster`; `pattern`;
+`albedo` claim; `albedo` observed; `air` observed; `ships` claim; `ships` observed; `again`; the air chart's "Air,
+not sea" unit line; scorecard strings.
+
+### 2. First-review marks not resolved, or resolved with a new fault
+
+- Row 19 ("leaves out the polar seas"): the replacement makes "the figures here" come twice in one paragraph (fixed by row 1 above).
+- Row 32: the replacement's "Another team" is Samset's, which the next chapter then calls "A second team" (row 3; also change that to "Samset's team also found").
+- Row 34: "the odds above" lands in the scorecard (row 4).
+- Row 44: "The first team above" (row 5).
+- Row 59: "looks at the whole planet ... asked that of the whole planet", said twice.
+- Row 81: "such budgets for the world's marine heatwaves" (row 10).
+- Row 111 (marked S with "Add 'clear skies only'"): not added. Gupta's losses are "clear-sky". Suggested observed line: "Satellite measurements fed into radiation calculations for cloudless skies, and a simple climate model, 2022 and 2023".
+- **The line**: still not drawn. Resolved by section 6 below.
+- **Dong to be read**: read now; rows 6, 7, 10.
+- **"Low cloud" never explained as reflecting sunlight** (form): still so. "apparently because there was less low cloud" comes before anything says low cloud reflects.
+
+### 3. Read-through faults
+
+1. ch "line": "yet in that first record" has no record near it (two others have been used since). Cutting the two calendar sentences removes it (see word count below); otherwise write "in the record quoted at the reef".
+2. ch "nino": "El Niño set it off, but that nearly half of its excess over the 2015–16 peak": "it" is the jump and "its" reads as El Niño. Write "nearly half of the 2023–24 peak's excess over the 2015–16 one".
+3. ch "nino": "A second team" (Samset, already met and unnamed): "Samset's team also found".
+4. ch "wind": "mixed layer shoaling trend" is two terms the story never explains; it says "top layer" elsewhere. Write: "England's team also writes that the top layer there had been thinning for decades, which seems to have helped."
+5. ch "sun": change "asked that of the whole planet" to "went to find out".
+6. ch "nino": "one gives El Niño 0.07 °C" is Goessling's figure, before Goessling is introduced. Tolerable, as no name is used.
+
+**Words.** The paragraphs count 1,589 (script), limit 1,600; "smaller" is at its cap of 120. The replacements add about
+55. Cut the two sentences "It did not even follow the calendar. ... March 2016." and "No single thermometer says this."
+(about 50 words). The `peak` marker stays in the reef chapter. Recount after applying; in "smaller", row 11 also needs
+"Two ocean ideas are also proposed." cut, or a few words trimmed.
+
+### 4. Scorecard against verdict lines
+
+Script comparison: 8 verdicts, 8 rows, 0 mismatched. Every evidence key is used and none is missing.
+Words: Holds (warming, switch, winds, sunlight), Weakened (whole explanation) and Open (elsewhere, cloud cause) fit
+the runbook's definitions. "The warming has sped up: Open" is the arguable one: a test was made here (Merchant), so
+by the letter it is not "no test"; keeping Open is the cautious reading, provided the line names the test (row 4).
+Scope and method: the speed-up line had no method (row 4); the elsewhere line had no "modelled" (row 7). The others say both.
+After rows 4 and 7, recopy rows 2 and 6 of the table.
+
+### 5. Sources (17)
+
+- Opened here (200): Terhaar PDF, Merchant DOI, Raghuraman, Samset (CentAUR; its PDF is
+  .../118571/1/Samset_2024_2023temp.pdf), England (PMC), Goessling PDF, the four Copernicus releases, the foundation's post.
+- Wang, Mex, Yuan, Gupta: the Europe PMC web pages refuse this client (403); the full texts were read through Europe
+  PMC's full-text service. Not seen as web pages in either review.
+- Dong and Huang: the DOIs refuse automated requests (403). Both are now readable elsewhere and were read, so drop
+  "(abstract)" and link, or add, the copies above: "(accepted manuscript)" for Dong; Huang is CC BY.
+- Claims on an abstract: what the story said of Dong and Huang was in their abstracts in so many words. Yuan's 80% and
+  "heat uptake" are in its abstract; its 0.16 °C is not (body text).
+
+### 6. The line: a series that can be reprinted
+
+**Series.** Copernicus Climate Pulse, ERA5 daily sea surface temperature, 60°S to 60°N, 1979 to present:
+<https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_sst_60S-60N_ocean.csv>
+(file "Last updated: 24 Dec 2026"). Area: the ocean outside the polar regions. Depth: ERA5's sea surface temperature,
+which the story already gives as about 10 m (not re-verified here).
+
+**Terms, in the provider's words.** Copernicus press resources (<https://climate.copernicus.eu/cop31-press-resources>):
+"ECMWF Open Data and Copernicus data are free to use for any purpose, including commercial, under their published
+licences (CC-BY-4.0)." The ERA5 catalogue page says "CC-BY licence". The licence text served at
+cds.climate.copernicus.eu/licences/licence-to-use-copernicus-products asks, for adapted data, for "Contains modified
+Copernicus Climate Change Service information [Year]" and a statement that "neither the European Commission nor ECMWF
+is responsible for any use"; both are in the caption below. Climate Pulse's own page carries no licence statement.
+
+**Values** (°C, calendar years). All are **our arithmetic** (mean of the daily values).
+
+| | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1979 | | | | | | | | | | 20.16 |
+| 1980s | 20.16 | 20.11 | 20.14 | 20.20 | 20.06 | 20.01 | 20.06 | 20.23 | 20.14 | 20.09 |
+| 1990s | 20.23 | 20.23 | 20.09 | 20.12 | 20.12 | 20.21 | 20.15 | 20.33 | 20.40 | 20.19 |
+| 2000s | 20.22 | 20.34 | 20.34 | 20.37 | 20.36 | 20.38 | 20.36 | 20.28 | 20.29 | 20.43 |
+| 2010s | 20.42 | 20.29 | 20.37 | 20.39 | 20.47 | 20.57 | 20.61 | 20.55 | 20.51 | 20.60 |
+| 2020s | 20.60 | 20.54 | 20.54 | 20.80 | 20.87 | 20.73 | | | | |
+
+**Provider's own figures** to check them against: Global Climate Highlights 2025
+(<https://climate.copernicus.eu/sites/default/files/custom-uploads/GCH-2025/GCH2025-full-report.pdf>): "The annual
+average SST for 2025 was 20.73°C ... 0.13°C below the record set in 2024 and 0.07°C below 2023". That gives 2025 20.73
+(stated), 2023 20.80 and 2024 20.86 (from its differences). Ours agree, 2024 within 0.01 by rounding (20.8657).
+
+**Exhibit.** `type: "line"`, in chapter "reef" (chapter "line" already has its one exhibit), which makes four exhibits.
+
+- title: "The sea outside the polar regions, year by year"
+- unit: "°C, yearly mean sea surface temperature, 60°S to 60°N · the axis starts at 19.9"; min 19.9, max 21.0
+- alt: "The yearly mean rises unevenly from about 20.2 °C in 1979 to 20.54 in 2022, then steps to 20.80 in 2023 and 20.87 in 2024, and falls to 20.73 in 2025."
+- caption: "Calendar years 1979 to 2025; 2026 is not over and is left out. ERA5, a computer reconstruction from observations; the polar seas are not in it. The margins in the next chapter run April to March in another record, so they differ. Our arithmetic on Copernicus daily values. Contains modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use of it. CC BY 4.0."
+- source: "Copernicus Climate Change Service / ECMWF, Climate Pulse", and add the CSV address to `sources`.
+
+With it, the title can stay.
+
+### Verdict of the second pass
+
+Not yet `reviewed: true`; the faults are local. Over 45 statements checked: 33 S, 10 O, 0 U, 2 W.
+
+What still stands:
+
+1. The 12 rows of section 1, with scorecard rows 2 and 6 recopied.
+2. The line chart of section 6.
+3. The read-through fixes and the cuts that keep the words under 1,600.
+4. The Dong and Huang source labels.
+
+The clear-sky note on Hunga and explaining low cloud are worth doing and do not block.
+
+### What the second pass could not check
+
+- Dong's supplement (its budget method and figures) and the figures themselves, which the text extraction does not give;
+  the published Science version.
+- Europe PMC web pages for four sources (403); publisher pages for Nature, PNAS, Science and Wiley.
+- The terms of the Climate Pulse file specifically: inferred from Copernicus's general statement and the ERA5 catalogue.
+- The ERA5 SST depth; the page with the new chart (not drawn, not rendered).
+- NOAA OISST daily or monthly files: no margin was recomputed from them. ERA5 April-to-March margins computed here
+  (0.253 for 2023-24, 0.155, 0.139, 0.059) agree in shape with the bars, which are NOAA's.
+- Text unchanged since the first review's S marks was read through but not re-sourced line by line.
+- Gettelman 2024 and Forster et al. (behind Goessling's "below 0.1 K") were not opened.

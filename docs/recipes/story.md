@@ -45,7 +45,8 @@ A subject becomes a story only if all of these hold. If one fails, it is a featu
   also prints, and divide; where and when the story is set do not count. The pack lists the shared ones.
 
 "Tested" means a study, at this place or another, that could have found the idea false. A test elsewhere counts,
-and the verdict says where it was made. A comparison the writer makes of two published figures is not a test.
+and the verdict says where it was made. For the gate's two, a test made at the story's own place counts whenever
+it was made, before or after the event the story opens on (owner, 2026-12-25); its verdict line says when. A comparison the writer makes of two published figures is not a test.
 
 When the gate is not met, the writer narrows the question once and tries again. If it is still not met, or is met
 only on a generous count, the writer stops after the pack and says so: whether to go on is the owner's decision,
@@ -160,8 +161,10 @@ What the reviews of the first two stories found. Check each before handing over:
 
 Two to four exhibits, at least two of real published data, each drawn by the page from numbers in the file.
 
-A table counts as an exhibit of real data when every cell is a published value; a rearrangement of a paper's
-figures says in its caption that the arrangement is ours.
+A table or chart counts as an exhibit of real data when every value is published, or is our arithmetic on a
+provider's published files (owner, 2026-12-25): its caption then says "our arithmetic on" the source, with the
+data set, its version and the date read, and the reviewer recomputes it. A rearrangement of a paper's figures says
+in its caption that the arrangement is ours.
 
 | Kind | Fields | Rule |
 |---|---|---|
