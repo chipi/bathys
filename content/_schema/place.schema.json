@@ -91,13 +91,22 @@
     },
     "size": {
       "type": "array",
-      "prefixItems": [
-        { "type": "number" },
-        { "$ref": "bathys:common#/$defs/text" },
-        { "$ref": "bathys:common#/$defs/text" }
-      ],
-      "items": false,
-      "minItems": 3
+      "oneOf": [
+        {
+          "prefixItems": [{ "type": "number" }, { "$ref": "bathys:common#/$defs/text" }],
+          "items": false,
+          "minItems": 2
+        },
+        {
+          "prefixItems": [
+            { "type": "number" },
+            { "$ref": "bathys:common#/$defs/text" },
+            { "$ref": "bathys:common#/$defs/text" }
+          ],
+          "items": false,
+          "minItems": 3
+        }
+      ]
     }
   },
   "unevaluatedProperties": false
