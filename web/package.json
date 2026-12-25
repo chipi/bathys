@@ -1,0 +1,23 @@
+{
+  "name": "bathys-web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "prepare": "svelte-kit sync",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^3.0.10",
+    "@sveltejs/kit": "^2.70.4",
+    "@sveltejs/vite-plugin-svelte": "4.0.4",
+    "svelte": "^5.55.6",
+    "typescript": "5.7.2",
+    "vite": "5.4.21"
+  }
+}
