@@ -243,19 +243,20 @@ wash.
 **Subject:** the edge of the Antarctic continent on the Weddell Sea or East
 Antarctic side in late winter, cut from the side. On top, a broken cover of sea
 ice with a dark lead of open water, snow on the floes, a low polar sun. Under
-it, a thin band of very cold water, and close beneath that a broad body of
-slightly warmer water, shown by a gentle change of hue, with soft upward
-tongues where it breaks into the cold band. One Argo float, a slim cylinder
-with a small antenna, drifts below the ice. The continental shelf and slope at
-one side. No ship, no animals, no labels, no arrows, no text. Not red or fiery:
-the "warm" water is barely above freezing.
+it, a deep layer of very cold water, several times the depth of the ice and snow
+by a wide margin, and below it a broad body of slightly warmer water, shown by a
+gentle change of hue. The boundary between them is level and sits high, with at
+most gentle doming; no tongues or plumes. One Argo float, a slim cylinder with a
+small antenna, drifts below the ice. The continental shelf and slope at one
+side: the warmer water stops at the slope and does not flood the shelf. No ship,
+no animals, no labels, no arrows, no text. Not red or fiery: the "warm" water is
+barely above freezing.
 
 **Alt text:** A cut through the Southern Ocean in winter: broken sea ice on top,
-a thin cold layer, and slightly warmer water rising close beneath it, with one
-float.
+a deep cold layer, and slightly warmer water below it, with one float.
 
-**Caption:** Under the winter ice, off the Weddell Sea side of Antarctica: cold
-water over warmer. Bathys illustration, not to scale.
+**Caption:** Winter, off the Weddell Sea side of Antarctica: cold, fresher water
+lies over warmer, saltier water. Bathys illustration, not to scale.
 
 The picture does not show the opening scene (summer, Bellingshausen Sea): the
 heat did not rise there, and drawing it so would be wrong.
@@ -276,3 +277,31 @@ heat did not rise there, and drawing it so would be wrong.
 - Josey and others 2024 (heat loss in 2023) was looked at and not used: it is
   about effects, not causes.
 - No scientist has reviewed this pack.
+
+## After the review
+
+The [review of the story](2026-12-25-story-antarctic-ice-review.md) reproduces
+the numbers and finds these faults in this pack.
+
+- Idea 1: "measured, Weddell and East Antarctica" is too broad. It holds for
+  much of the Weddell Sea and parts of East Antarctica. Wilson's warm water
+  settles near 300 m after 2016, which the pack leaves out.
+- Idea 2: what is measured is salinity and layering; mixing is calculated or
+  modelled.
+- Idea 3: the tropical convection was shifted, heavy over the eastern Indian
+  Ocean and weak to either side, not record activity over the whole region.
+- Idea 4: Zhang and others give warmth below the surface about half of the
+  lasting drop. The pack leaves the other half out.
+- Further off: Wu and others' "at least 40%" covers Pacific and related
+  Atlantic and Indian Ocean temperatures, and the 12% is a 17-model average,
+  not their experiment.
+- Ozone loss and meltwater were tried in models as causes of the growth
+  (Sigmond and Fyfe 2010, seen by the reviewer in search summaries only; Swart
+  and Fyfe 2013, abstract). The pack says nothing read tests them.
+- Missing: Diamond and others 2024 on the winter of 2023
+  (<https://doi.org/10.1029/2024GL109265>, abstract); the Alfred Wegener
+  Institute's own explanation of 2023 in the release quoted for the opening.
+- The yearly means for 1979 to 2004 are given only as a range, so a chart of
+  the whole series cannot be drawn from this pack or from the review.
+- The picture brief drew plumes, a shallow warm layer and no limit at the
+  slope. It is corrected above.

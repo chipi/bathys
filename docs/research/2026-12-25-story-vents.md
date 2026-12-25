@@ -252,15 +252,40 @@ No printed claim rests only on a search result.
 ## The opening picture: brief
 
 Style: the luminous cross-section on a dark ground. The murre story uses ink and
-wash; this subject is a place without daylight whose open question is what lies
-under the floor, which a cutaway can show.
+wash; this subject is a place without daylight.
 
 Subject: the seafloor at about 2,500 m, some months after an eruption. Glossy
 black lobate lava, fresh and nearly bare, with shimmering warm water rising from
-cracks, thin white bacterial films, the first small white tubes and a few limpets
-and crabs. In the cut face below, one flat water-filled cavity about a hand high
-under a slab, with a few slender tubeworms hanging from its roof. No sunlight, no
-black smoker chimneys, no tall thickets of red plumes (those come later), no
-people, no text. Caption: "Bare lava and the first settlers at a deep vent, with
-a cavity under the floor cut open. Bathys illustration · not a view of one place;
-the cavity was found elsewhere on this ridge, years after an eruption".
+cracks, thin white bacterial films, the first small tubeworms (the pioneer
+*Tevnia*, small white tubes with small red plumes) and a few limpets and crabs.
+No cavity is cut open under the slab, and no tubeworms hang beneath it: the
+cavities were seen in 2023, and whether that spot was covered in 2006 is not
+stated. A visible lamp beam lights the scene. No sunlight, no black smoker
+chimneys, no tall thickets of red plumes (those come later), no people, no text.
+Caption: "Bare lava and the first settlers at a deep vent, lit by a lamp. Bathys
+illustration · not a view of one place".
+
+## After the review
+
+The review of 25 December 2026 is in
+[2026-12-25-story-vents-review.md](2026-12-25-story-vents-review.md). The
+sections above stand as written before it, except the picture brief. It found
+this wrong in the pack:
+
+- **The newcomers' share** (ledger, "The puzzle, measured" and exhibit 1). The
+  rule counts only limpets named to species as *Lepetodrilus tevnianus* and puts
+  those named only to genus in the denominator as something else. The collapse
+  from 55.6% to 3.9% is mostly a change in how many limpets could be named.
+- **Nine months** (ledger). The six stacks are two places: three hot stacks at
+  P-vent and three warm stacks at Ty/Io, whose venting collapsed and which the
+  authors dropped from their 2012 analysis.
+- **The cavity area** (ledger and idea 4). Table 1 coordinates span about 26 by
+  18 m: within about 30 by 20 m, not 20 by 20 m.
+- **The jets** (untested ideas). A later model found jets along the ridge's
+  flanks could nearly double the 100 km reach, to about 200 kilometres; the pack
+  records McGillicuddy and others only for the plume.
+- **The picture brief** showed a cavity under lava months after an eruption.
+- **The gate.** The review counts it met only generously: eddies are a way of
+  coming from far away, not its rival.
+- **Exhibits.** A table of our own sums is not an exhibit of published values as
+  the story recipe stands, so only the cavity table is one.
