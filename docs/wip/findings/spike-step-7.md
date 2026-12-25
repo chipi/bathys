@@ -293,3 +293,28 @@ log line when the record is not configured).
 
 Not settled by reading: whether `/api/jobs` answers 404 when the corpus is served from rows; the duplicate
 operation id; where raw SQL lands. Open: who owns the platform's scheduler today.
+
+## What the platform decided
+
+On 25 December 2026 the platform's database owner answered issue 2836, as the owner relayed it. RFC-141 section 7
+phase 1a is built on the platform's `batch-4/public` branch, the branch Bathys is pinned to.
+
+- **Where job rows go.** They stay in `corpus.ingestion_runs`, marked by a new nullable `job_kind` column; a row
+  without it is a pipeline run. The natural id is `job:{entry name}:{slot as UTC ISO-8601}:{attempt}`. A run is
+  claimed by insert-or-nothing on that id, so a duplicate attempt cannot overwrite a record. Readers of pipeline
+  runs filter job rows out.
+- **The sweep at start** marks stale only running rows that carry a `job_kind` and whose entry is in the worker's
+  own schedule file.
+- **In scope:** `max_attempts` and `backoff_s` on `DataJob`; a UTC slot and a run id in `JobRun`; the job kind in
+  the run summary; the worker's own schedule file; a platform `jobs` command with no port, a heartbeat and a
+  clean termination. The worker refuses to start, exiting non-zero, with no scheduling library, no enabled job or
+  no database engine.
+- **Left out:** the narrower database role and the not-configured warning.
+- **Done when:** on that branch, with the server in the public posture, a fixture extension declaring a data job
+  gets it run on schedule by the worker, with one row per attempt, a retry after a failure and a stale mark after a
+  restart.
+
+What follows here when it lands: the job moves from `job_kinds` to `data_jobs`; `worker.py`, most of `runs.py` and
+our natural-id format are deleted; `ocean_run` keeps only what TA still assigns to it; step 7 of the spike is run
+again against the platform's worker, and RFC-001 is revised from the result. Until then the trigger stays as it
+is, behind one module, and no further work is done on scheduled jobs.
