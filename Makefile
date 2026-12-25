@@ -22,6 +22,7 @@ OCEAN_TEST_ENV := env -u PODCAST_DATABASE_PIPELINE_RW_URL -u PODCAST_SERVE_APP_O
 .PHONY: help docs-install docs-build docs-serve lint-markdown docs-checklist docs-check mockup-install mockup-shots
 .PHONY: ci ci-fast secret-scan format format-check lint
 .PHONY: web-install web-check content-check ocean-venv test-db-up test-db-down ocean-check stack-test
+.PHONY: release-check release-build
 
 ROUND ?= $(shell date +%Y-%m-%d)
 
@@ -41,6 +42,8 @@ help:
 	@echo "make web-install    Install the web app's pinned dependencies (npm ci in web/)"
 	@echo "make web-check      Format check, lint, type check, unit tests and production build of web/"
 	@echo "make content-check  Check content/ (source check off: the mock-up names sources per entry, not per fact)"
+	@echo "make release-check  Check content/ with the source check on; fails until every fact has a source"
+	@echo "make release-build  release-check, then the site build with BATHYS_RELEASE=1"
 	@echo "make test-db-up     Start the throwaway Postgres of the tests (port 55434); test-db-down removes it"
 	@echo "make ocean-check    format-check, lint, then extension tests and migration check on a throwaway Postgres"
 	@echo "make stack-test     Build the site, run the local stack and check it in a browser"
@@ -106,6 +109,12 @@ lint: ocean-venv
 content-check:
 	$(CONTENT_PYTHON) scripts/content_check.py --no-source-check
 	$(CONTENT_PYTHON) -m pytest scripts/tests -q -p no:cacheprovider
+
+release-check:
+	$(CONTENT_PYTHON) scripts/content_check.py
+
+release-build: release-check $(WEB_DEPS)
+	cd web && env -u NODE_OPTIONS BATHYS_RELEASE=1 npm run build
 
 ocean-venv:
 	@test -x $(OCEAN_PY) || { echo "$(OCEAN_PY) is missing; make it as ocean/README.md says"; exit 1; }
