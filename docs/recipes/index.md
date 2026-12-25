@@ -7,6 +7,7 @@ page; the skills in `.claude/skills/` are thin pointers to these recipes.
 | Recipe | For |
 |---|---|
 | [Feature article](feature-article.md) | Writing an Atlas feature article: research, route, photos, map, drawing, text, checks |
+| [Science article](science-article.md) | Writing a science article for the encyclopedia: source pack, the one shape, the kit of pictures, links to the data, the scientific review |
 | [Catalogue entry](catalogue-entry.md) | Adding a research asset, a mission or an organization to the one card-and-panel pattern |
 | [House graphics](house-graphics.md) | Making an illustration in the house style with an image model, and recording how it was made |
 | [Picking pictures](picking-pictures.md) | Choosing a hero picture and a gallery: candidates, scores from a local vision model, the bar, the record |
