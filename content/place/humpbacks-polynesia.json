@@ -27,31 +27,41 @@
       "key": "adult",
       "label": "Adult",
       "value": "about 15 m, up to 40 t",
-      "sources": []
+      "sources": [
+        "s14"
+      ]
     },
     {
       "key": "oceania_whales",
       "label": "Oceania whales",
       "value": "about 6,400 (2015, modelled)",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "status",
       "label": "Status",
       "value": "Oceania: Endangered",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "seen_near_shore",
       "label": "Seen near shore",
       "value": "83% within 2 km (inshore survey)",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "sanctuary",
       "label": "Sanctuary",
       "value": "since 13 May 2002",
-      "sources": []
+      "sources": [
+        "s16"
+      ]
     }
   ],
   "card": [
@@ -147,6 +157,18 @@
       "id": "s15",
       "label": "Garrigue et al. 2011, Journal of Cetacean Research and Management",
       "url": "https://journal.iwc.int/index.php/jcrm/article/download/311/76/2922",
+      "kind": "source"
+    },
+    {
+      "id": "s16",
+      "label": "Outre-mer La 1ère: stamps for 20 years of French Polynesia's marine sanctuary (in French)",
+      "url": "https://la1ere.franceinfo.fr/polynesie/tahiti/polynesie-francaise/de-nouveaux-timbres-en-l-honneur-des-20-ans-du-sanctuaire-des-cetaces-de-polynesie-1324512.html",
+      "kind": "source"
+    },
+    {
+      "id": "s17",
+      "label": "Te Mana o Te Moana: humpback whales are back in French Polynesia (archive copy)",
+      "url": "https://web.archive.org/web/20260906000929/https://www.temanaotemoana.org/en/humpback-whales-are-back-in-french-polynesia/",
       "kind": "source"
     }
   ],

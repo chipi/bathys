@@ -11,31 +11,43 @@
       "key": "built",
       "label": "Built",
       "value": "1942",
-      "sources": []
+      "sources": [
+        "s2",
+        "s1"
+      ]
     },
     {
       "key": "sunk",
       "label": "Sunk",
       "value": "9 July 1968, as a target",
-      "sources": []
+      "sources": [
+        "s2",
+        "s1"
+      ]
     },
     {
       "key": "depth",
       "label": "Depth",
       "value": "635 m",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "surveyed",
       "label": "Surveyed",
       "value": "EX2103 dive 11, 2021",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "model",
       "label": "Model",
       "value": "5.6 million faces",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     }
   ],
   "card": [
@@ -47,6 +59,18 @@
       "id": "s1",
       "label": "NOAA Ocean Exploration: USS Muskallunge model",
       "url": "https://oceanexplorer.noaa.gov/photogrammetry/muskallunge/",
+      "kind": "source"
+    },
+    {
+      "id": "s2",
+      "label": "NOAA Ocean Exploration: exploring history, Humaitá (ex-USS Muskallunge)",
+      "url": "https://oceanexplorer.noaa.gov/expedition-feature/okeanos-ex2103-features-history/",
+      "kind": "source"
+    },
+    {
+      "id": "s3",
+      "label": "Construkted Reality: NOAA Ocean Exploration's USS Muskallunge model",
+      "url": "https://construkted.com/asset/adxpborbdog/",
       "kind": "source"
     }
   ],

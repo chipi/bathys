@@ -21,37 +21,50 @@
       "key": "lives",
       "label": "Lives",
       "value": "Galápagos only",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "eats",
       "label": "Eats",
       "value": "red and green seaweed",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "dives",
       "label": "Dives",
       "value": "to about 30 m",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "largest_males",
       "label": "Largest males",
       "value": "about 1 kg (Genovesa) to 12 kg (southern Isabela)",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     },
     {
       "key": "status",
       "label": "Status",
       "value": "Vulnerable; 11 subspecies",
-      "sources": []
+      "sources": [
+        "s8",
+        "s11"
+      ]
     },
     {
       "key": "numbers",
       "label": "Numbers",
       "value": "37,000–280,000 (2004, very rough)",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     }
   ],
   "card": [
@@ -79,7 +92,7 @@
     },
     {
       "id": "s4",
-      "label": "Vitousek, Rubenstein and Wikelski 2007, book chapter",
+      "label": "Vitousek, Rubenstein and Wikelski 2007: The evolution of foraging behavior in the Galapagos marine iguana (book chapter)",
       "url": "https://www.columbia.edu/~dr2497/download/vitousek-et-al.-2007-bookchap.pdf",
       "kind": "source"
     },

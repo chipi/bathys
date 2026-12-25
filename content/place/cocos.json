@@ -19,13 +19,17 @@
       "key": "records",
       "label": "Records",
       "value": "103 of the species",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     },
     {
       "key": "from_gal_pagos",
       "label": "From Galápagos",
       "value": "about 710 km",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     }
   ],
   "card": [
@@ -43,6 +47,18 @@
       "id": "s2",
       "label": "UNESCO World Heritage List dataset, record 820",
       "url": "https://data.unesco.org/explore/dataset/whc001/",
+      "kind": "source"
+    },
+    {
+      "id": "s3",
+      "label": "Nalesso et al. 2019, PLoS ONE",
+      "url": "https://doi.org/10.1371/journal.pone.0213741",
+      "kind": "source"
+    },
+    {
+      "id": "s4",
+      "label": "OBIS API statistics: Sphyrna lewini in a two-degree box around Cocos Island",
+      "url": "https://api.obis.org/v3/statistics?scientificname=Sphyrna%20lewini&geometry=POLYGON((-88%204.5,-86%204.5,-86%206.5,-88%206.5,-88%204.5))",
       "kind": "source"
     }
   ],

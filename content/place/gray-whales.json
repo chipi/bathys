@@ -21,37 +21,51 @@
       "key": "round_trip",
       "label": "Round trip",
       "value": "16,000–19,000 km; some over 22,000",
-      "sources": []
+      "sources": [
+        "s1",
+        "s24"
+      ]
     },
     {
       "key": "whales",
       "label": "Whales",
       "value": "about 17,750 (2025/26, doubted)",
-      "sources": []
+      "sources": [
+        "s7",
+        "s2"
+      ]
     },
     {
       "key": "calves",
       "label": "Calves",
       "value": "89 in 2026; 60 in 2025, the lowest since 1994",
-      "sources": []
+      "sources": [
+        "s25"
+      ]
     },
     {
       "key": "found_stranded",
       "label": "Found stranded, 2019–2023",
       "value": "690",
-      "sources": []
+      "sources": [
+        "s5"
+      ]
     },
     {
       "key": "feeding",
       "label": "Feeding",
       "value": "Bering and Chukchi seas",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "lagoons",
       "label": "Lagoons",
       "value": "Ojo de Liebre, San Ignacio, Santo Domingo",
-      "sources": []
+      "sources": [
+        "s9"
+      ]
     }
   ],
   "card": [
@@ -195,6 +209,18 @@
       "id": "s23",
       "label": "UNESCO World Heritage List dataset, record 554",
       "url": "https://data.unesco.org/explore/dataset/whc001/",
+      "kind": "source"
+    },
+    {
+      "id": "s24",
+      "label": "NOAA Fisheries: gray whales in the eastern North Pacific",
+      "url": "https://www.fisheries.noaa.gov/west-coast/science-data/gray-whales-eastern-north-pacific",
+      "kind": "source"
+    },
+    {
+      "id": "s25",
+      "label": "Eguchi, Lang and Weller 2026, NOAA-TM-NMFS-SWFSC-742: gray whale calf production 1994–2026",
+      "url": "https://library.oarcloud.noaa.gov/noaa_documents.lib/NMFS/SWFSC/TM_NMFS_SWFSC/NOAA-TM-NMFS-SWFSC-742.pdf",
       "kind": "source"
     }
   ],

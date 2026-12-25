@@ -19,19 +19,25 @@
       "key": "sunk",
       "label": "Sunk",
       "value": "6 October 1941",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "depth",
       "label": "Depth",
       "value": "about 30 m",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "cause",
       "label": "Cause",
       "value": "air attack",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     }
   ],
   "card": [

@@ -21,37 +21,51 @@
       "key": "whales",
       "label": "Whales",
       "value": "1,898 (2015–2018)",
-      "sources": []
+      "sources": [
+        "s5"
+      ]
     },
     {
       "key": "status",
       "label": "Status",
       "value": "Endangered (US law)",
-      "sources": []
+      "sources": [
+        "s1",
+        "s5"
+      ]
     },
     {
       "key": "tagged",
       "label": "Tagged",
       "value": "159, 1993–2007",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "one_whale",
       "label": "One whale",
       "value": "2,959 km in 30 days",
-      "sources": []
+      "sources": [
+        "s31"
+      ]
     },
     {
       "key": "ship_deaths",
       "label": "Ship deaths",
       "value": "18 a year modelled (US waters, Jul–Nov); 3 found in 2017–21",
-      "sources": []
+      "sources": [
+        "s5"
+      ]
     },
     {
       "key": "song",
       "label": "Song",
       "value": "pitch falling since the 1960s",
-      "sources": []
+      "sources": [
+        "s15",
+        "s16"
+      ]
     }
   ],
   "card": [
@@ -237,6 +251,12 @@
       "id": "s30",
       "label": "Landry et al. 2016, Journal of Plankton Research: the Costa Rica Dome",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4889988",
+      "kind": "source"
+    },
+    {
+      "id": "s31",
+      "label": "Cascadia Research: Mate et al. 1999, movements of North Pacific blue whales (abstract)",
+      "url": "https://cascadiaresearch.org/publications/movements-north-pacific-blue-whales-during-feeding-season-southern-california-and/",
       "kind": "source"
     }
   ],

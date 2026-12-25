@@ -21,37 +21,52 @@
       "key": "season",
       "label": "Season",
       "value": "late May to July",
-      "sources": []
+      "sources": [
+        "s2",
+        "s19"
+      ]
     },
     {
       "key": "route",
       "label": "Route",
       "value": "Agulhas Bank to Durban",
-      "sources": []
+      "sources": [
+        "s2",
+        "s27"
+      ]
     },
     {
       "key": "run_fish",
       "label": "Run fish",
       "value": "17.4 cm, mostly 1 to 3 years",
-      "sources": []
+      "sources": [
+        "s9"
+      ]
     },
     {
       "key": "share_that_goes",
       "label": "Share that goes",
       "value": "under 10%",
-      "sources": []
+      "sources": [
+        "s5"
+      ]
     },
     {
       "key": "first_arrival",
       "label": "First arrival",
       "value": "10 → 22 June, 1947–2012 (not significant)",
-      "sources": []
+      "sources": [
+        "s27"
+      ]
     },
     {
       "key": "2026",
       "label": "2026",
       "value": "die-off Jul–Sep; fishing resumed 5 Nov under limits",
-      "sources": []
+      "sources": [
+        "s14",
+        "s16"
+      ]
     }
   ],
   "card": [
@@ -213,6 +228,12 @@
       "id": "s26",
       "label": "CFOO Sea Atlas: Waterfall Bluff",
       "url": "https://cfoo.co.za/seaatlas/PDF/Waterfall%20bluff.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s27",
+      "label": "Fitchett et al. 2019, South African Journal of Science 115: full text",
+      "url": "https://sajs.co.za/article/download/5887/7958",
       "kind": "source"
     }
   ],

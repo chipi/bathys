@@ -21,37 +21,49 @@
       "key": "darwin_wolf",
       "label": "Darwin–Wolf",
       "value": "38 km",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     },
     {
       "key": "to_cocos",
       "label": "To Cocos",
       "value": "about 710 km",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "to_panama_s_nurseries",
       "label": "To Panama's nurseries",
       "value": "about 1,500 km",
-      "sources": []
+      "sources": [
+        "s6"
+      ]
     },
     {
       "key": "likely_pregnant_females_that_went",
       "label": "Likely pregnant females that went",
       "value": "27 of 60",
-      "sources": []
+      "sources": [
+        "s6"
+      ]
     },
     {
       "key": "status",
       "label": "Status",
       "value": "Critically Endangered",
-      "sources": []
+      "sources": [
+        "s6"
+      ]
     },
     {
       "key": "fewest_sharks",
       "label": "Fewest sharks",
       "value": "March to May",
-      "sources": []
+      "sources": [
+        "s1"
+      ]
     }
   ],
   "card": [

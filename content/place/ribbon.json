@@ -18,7 +18,9 @@
       "key": "reef",
       "label": "Reef",
       "value": "Great Barrier Reef",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     },
     {
       "key": "imagery",
@@ -54,6 +56,12 @@
       "id": "s3",
       "label": "Queensland Place Names Gazetteer: Ribbon Reefs",
       "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Location/QldPlaceNames/MapServer/1",
+      "kind": "source"
+    },
+    {
+      "id": "s4",
+      "label": "Beaman, The Great Barrier Reef: a world treasure (deepreef.org)",
+      "url": "https://www.deepreef.org/wp-content/uploads/2008/01/GBRWorldTreasure2008.pdf",
       "kind": "source"
     }
   ],

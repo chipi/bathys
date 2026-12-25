@@ -20,13 +20,17 @@
       "key": "kind",
       "label": "Kind",
       "value": "research institution",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     },
     {
       "key": "where",
       "label": "Where",
       "value": "Woods Hole, MA",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     }
   ],
   "card": [
@@ -50,6 +54,12 @@
       "id": "s3",
       "label": "WHOI: directions and maps",
       "url": "https://www.whoi.edu/who-we-are/visit-whoi/directions",
+      "kind": "source"
+    },
+    {
+      "id": "s4",
+      "label": "WHOI: who we are",
+      "url": "https://www.whoi.edu/who-we-are/",
       "kind": "source"
     }
   ],

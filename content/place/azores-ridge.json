@@ -16,6 +16,13 @@
   "card": [
     "depth"
   ],
-  "sources": [],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "CBD EBSA template: South of the Azores Area",
+      "url": "https://www.cbd.int/doc/c/a5c1/70ba/ee694c1b0f27124a412f0ba0/template-5-south-of-the-azores-area-en.pdf",
+      "kind": "source"
+    }
+  ],
   "relations": []
 }

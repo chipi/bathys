@@ -18,19 +18,26 @@
       "key": "depth",
       "label": "Depth",
       "value": "10,935 m",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "first_reached",
       "label": "First reached",
       "value": "1960",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     },
     {
       "key": "limiting_factor",
       "label": "Limiting Factor",
       "value": "2019: Victor Vescovo, the first of many dives",
-      "sources": []
+      "sources": [
+        "s4",
+        "s5"
+      ]
     }
   ],
   "card": [
@@ -48,6 +55,24 @@
       "id": "s2",
       "label": "GEBCO Gazetteer of Undersea Feature Names: Challenger Deep",
       "url": "https://www.ngdc.noaa.gov/gazetteer/api/v1/feature?nameContains=Challenger",
+      "kind": "source"
+    },
+    {
+      "id": "s3",
+      "label": "Greenaway et al. 2021, Deep-Sea Research I 178: revised depth of the Challenger Deep (NOAA repository, archive copy)",
+      "url": "https://web.archive.org/web/20251219013941id_/https://repository.library.noaa.gov/view/noaa/33477/noaa_33477_DS1.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s4",
+      "label": "US Navy history, H-gram 041-6: Trieste and the first dive to the deepest part of the oceans (archive copy)",
+      "url": "https://web.archive.org/web/20230206005014/https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-041/h-041-6.html",
+      "kind": "source"
+    },
+    {
+      "id": "s5",
+      "label": "The Maritime Executive: deepest ever submarine dive made by Five Deeps Expedition",
+      "url": "https://maritime-executive.com/article/deepest-ever-submarine-dive-made-by-five-deeps-expedition",
       "kind": "source"
     }
   ],

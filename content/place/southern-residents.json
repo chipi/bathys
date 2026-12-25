@@ -21,37 +21,51 @@
       "key": "whales",
       "label": "Whales",
       "value": "76 (1 July 2026)",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     },
     {
       "key": "pods",
       "label": "Pods",
       "value": "J 27 · K 15 · L 34",
-      "sources": []
+      "sources": [
+        "s4"
+      ]
     },
     {
       "key": "status",
       "label": "Status",
       "value": "Endangered: US 2005, Canada 2003",
-      "sources": []
+      "sources": [
+        "s2",
+        "s21"
+      ]
     },
     {
       "key": "first_count",
       "label": "First count",
       "value": "71 in 1974; peak 98 in 1995",
-      "sources": []
+      "sources": [
+        "s28"
+      ]
     },
     {
       "key": "diet",
       "label": "Diet",
       "value": "mostly Chinook salmon",
-      "sources": []
+      "sources": [
+        "s3"
+      ]
     },
     {
       "key": "boats_distance_with_exemptions",
       "label": "Boats' distance (with exemptions)",
       "value": "1,000 m (Canada) · 1,000 yd (Washington)",
-      "sources": []
+      "sources": [
+        "s21",
+        "s22"
+      ]
     }
   ],
   "card": [
@@ -219,6 +233,12 @@
       "id": "s27",
       "label": "BC Geographical Names Office: Salish Sea",
       "url": "https://apps.gov.bc.ca/pub/bcgnws/names/53200.json?outputSRS=4326",
+      "kind": "source"
+    },
+    {
+      "id": "s28",
+      "label": "NOAA Fisheries: killer whale",
+      "url": "https://www.fisheries.noaa.gov/species/killer-whale",
       "kind": "source"
     }
   ],

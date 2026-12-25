@@ -11,13 +11,17 @@
       "key": "surfaced",
       "label": "Surfaced",
       "value": "21 Dec 2026",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     },
     {
       "key": "profile_to",
       "label": "Profile to",
       "value": "2,000 m",
-      "sources": []
+      "sources": [
+        "s2"
+      ]
     }
   ],
   "card": [
@@ -29,6 +33,12 @@
       "id": "s1",
       "label": "Argo",
       "url": "https://argo.ucsd.edu/",
+      "kind": "source"
+    },
+    {
+      "id": "s2",
+      "label": "Argo GDAC (Ifremer): float 3902586, profile file R3902586_097.nc",
+      "url": "https://data-argo.ifremer.fr/dac/coriolis/3902586/profiles/R3902586_097.nc",
       "kind": "source"
     }
   ],

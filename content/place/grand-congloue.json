@@ -21,37 +21,55 @@
       "key": "wrecks",
       "label": "Wrecks",
       "value": "two, one on the other",
-      "sources": []
+      "sources": [
+        "s3",
+        "s1"
+      ]
     },
     {
       "key": "depth",
       "label": "Depth",
       "value": "32 to 45 m",
-      "sources": []
+      "sources": [
+        "s3",
+        "s1"
+      ]
     },
     {
       "key": "earlier_ship",
       "label": "Earlier ship",
       "value": "sank 210–180 BC (Long); 200–190 BC (Atlas PALM)",
-      "sources": []
+      "sources": [
+        "s1",
+        "s3"
+      ]
     },
     {
       "key": "later_ship",
       "label": "Later ship",
       "value": "sank 110–70 BC",
-      "sources": []
+      "sources": [
+        "s3",
+        "s1"
+      ]
     },
     {
       "key": "excavated",
       "label": "Excavated",
       "value": "1952–1957, resumed 1961",
-      "sources": []
+      "sources": [
+        "s1",
+        "s3"
+      ]
     },
     {
       "key": "today",
       "label": "Today",
       "value": "closed to diving; wrecks looted",
-      "sources": []
+      "sources": [
+        "s3",
+        "s5"
+      ]
     }
   ],
   "card": [
@@ -86,7 +104,7 @@
     {
       "id": "s5",
       "label": "Pomey, ADLFI: tree-ring study of ancient Mediterranean wrecks, the 1994 campaign (in French)",
-      "url": "https://journals.openedition.org/adlfi/135381",
+      "url": "https://web.archive.org/web/20260114093536/https://journals.openedition.org/adlfi/135381",
       "kind": "source"
     },
     {
