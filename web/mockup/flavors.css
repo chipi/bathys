@@ -187,14 +187,6 @@ main { position: relative; }
 .s-bars i s::after { right: 0; }
 .s-bars i u { position: absolute; left: var(--mark); top: -4px; bottom: -4px; width: 0; border-left: 1px dashed var(--ink); }
 .s-mark { margin: 0 0 6px; }
-@media (max-width: 640px) {
-  .s-score table { min-width: 0; }
-  .s-score thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .s-score tr { display: block; padding: 10px 0; border-top: 1px solid var(--rule); }
-  .s-score th, .s-score td { display: block; border: 0; padding: 2px 0; width: auto; }
-  .s-score td::before { content: attr(data-h) ": "; font: 11px var(--mono-font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-  .s-bars li, .s-bars li:has(small) { grid-template-columns: minmax(0, 6.2em) minmax(0, 1fr) 5.4em; gap: 8px; }
-}
 .s-bars li:has(small) { grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr) 6.6em; }
 .s-bars ul { list-style: none; margin: 12px 0 10px; padding: 0; display: grid; gap: 8px; font-family: var(--text-font); font-size: 0.92rem; }
 .s-bars li { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) 3.2em; gap: 12px; align-items: center; }
@@ -212,6 +204,14 @@ main { position: relative; }
 .s-end ul, .s-sources { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .s-end ul { list-style: none; padding: 0; }
 .s-end h3 { margin: 0; }
+@media (max-width: 640px) {
+  .s-score table { min-width: 0; }
+  .s-score thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .s-score tr { display: block; padding: 10px 0; border-top: 1px solid var(--rule); }
+  .s-score th, .s-score td { display: block; border: 0; padding: 2px 0; width: auto; }
+  .s-score td::before { content: attr(data-h) ": "; font: 11px var(--mono-font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .s-bars li, .s-bars li:has(small) { grid-template-columns: minmax(0, 6.2em) minmax(0, 1fr) 5.4em; gap: 8px; }
+}
 .player { position: fixed; left: 50%; transform: translateX(-50%); bottom: 76px; z-index: 120; width: min(640px, calc(100% - 24px)); display: flex; gap: 14px; align-items: center; padding: 8px 16px 8px 8px; background: var(--ui-bg); color: var(--ink); border-radius: var(--radius-ctl, 999px); border: var(--ui-border, 0); backdrop-filter: var(--ui-blur, none); }
 @media (min-width: 900px) { .player { bottom: 20px; } }
 .p-track { position: relative; flex: 1; height: 4px; background: var(--rule); border-radius: 2px; }

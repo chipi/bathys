@@ -569,3 +569,41 @@ Each was seen on the page named.
 - Image rights were not examined. News quotations are short; reuse of photos
   from any source named here is to verify.
 - No scientist has reviewed this pack.
+
+## After the review
+
+The review of the story, [2026-12-25-story-murres-review.md](2026-12-25-story-murres-review.md),
+found these faults in this pack or gaps it let through. Where the pack above
+differs, this section is right.
+
+- **Who counted.** The pack does not give the volunteers' share. Of 62,035
+  murres, the volunteer programmes' surveys hold 16,112 (26%); federal
+  agencies' surveys hold 20,240, the public reported 22,318 and rescue centres
+  took in 3,365.
+- **The Whittier figure.** "Print about 8,000" is wrong as advice. The
+  University of Washington, January 2020, gives 6,540 carcasses, about 8,000
+  per mile of shoreline
+  (<https://www.washington.edu/news/2020/01/15/the-blob-food-supply-squeeze-to-blame-for-largest-seabird-die-off/>).
+  Three news accounts give about 8,000 as a count. Which was counted is not
+  settled.
+- **Sand lance.** The energy lost per fish is mostly size: by 2016 year-old
+  fish were 38% shorter and 13% lower in energy density. They are not "far
+  leaner", and their abundance was never surveyed.
+- **Three forage fish.** They did not fail at once: capelin fell in 2014,
+  herring a year later, and sand lance followed a different course.
+- **Cod stomachs.** Capelin vanished from them. It is the one direct diet
+  measure, and it shows the big fish eating fewer of that fish, not more.
+- **Pollock.** The near doubling, 2013 to 2015, came during the heat, not
+  before it.
+- **Crustaceans.** Copepods were above average on the shelf, but in Prince
+  William Sound the dominant large one fell in spring 2015. "As numerous as
+  ever" cannot be said of the fish's food, which includes krill.
+- **California.** Domoic acid was in more than 80% of birds tested there, and
+  its authors allow it a secondary part. The pack gives this one line.
+- **The fish moving.** Prey going deeper or north is a rival idea in the
+  literature that the pack's four ideas leave out.
+- **The multipliers.** The 1989 spill factors were used for the Gulf of Alaska
+  only; the West Coast used factors from experiments.
+- **Rescue birds.** The 683 g mean is for south and south-central California
+  only.
+- **The baseline.** January to April have 2007 to 2014 only, eight years.
