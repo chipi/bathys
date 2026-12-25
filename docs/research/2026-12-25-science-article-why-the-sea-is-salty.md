@@ -1,7 +1,8 @@
 # Science article: why the sea is salty, source pack
 
 The sources behind the [science article](../recipes/science-article.md) `why-the-sea-is-salty`, the first in the Chemistry
-section. Gathered 25 December 2026. A draft: no independent reviewer has read it.
+section. Gathered 25 December 2026. A draft, [reviewed](2026-12-25-science-article-why-the-sea-is-salty-review.md) the same day;
+see "After the review".
 
 Marks: `[read]` the page or paper was opened and the words seen; `[abstract]` only an abstract was read; `[searched]`
 a full text was searched for the passage, not read through; `[summary]` seen only through a summarising fetch tool;
@@ -158,13 +159,14 @@ kilogram.
 
 | Bar | Segments, percent |
 |---|---|
-| River water (Livingstone 1963, world mean) | bicarbonate 48.7, calcium 12.5, silica 10.9, sulfate 9.3, chloride 6.5, sodium 5.3, magnesium 3.4, others 3.3 |
-| Seawater (TEOS-10 Reference Composition) | chloride 55.0, sodium 30.7, sulfate 7.7, magnesium 3.7, calcium 1.2, potassium 1.1, others 0.6 |
+| River water (Livingstone 1963, world mean) | bicarbonate 48.7, calcium 12.5, silica 10.9, sulfate 9.3, chloride 6.5, sodium 5.3, magnesium 3.4, potassium 1.9, others 1.4 |
+| Seawater (TEOS-10 Reference Composition) | chloride 55.0, sodium 30.7, sulfate 7.7, magnesium 3.7, calcium 1.2, potassium 1.1, bicarbonate 0.3, others 0.3 |
 
-River shares are each value over the sum of the listed values, 119.87 (others: nitrate, potassium, iron). `[computed]`
+River shares are each value over the sum of the listed values, 119.87 (others: nitrate, iron). `[computed]`
 One colour per substance across both bars; labels on the large segments. It is wrong if the bars differ in length in a
 way a reader takes for amount, or if silica is drawn as an ion in the sea's bar. Caption: "What is dissolved, by
-weight. River water is a 1963 world average; single rivers differ greatly."
+weight. River water is a 1963 world average; single rivers differ greatly. Some of the river's salt is sea spray on its
+way home."
 
 ## Pictures
 
@@ -176,8 +178,9 @@ The marks in `figs` are planned positions; set them again once each picture exis
 "A luminous scientific cross-section illustration of land meeting the open sea in clear daylight, pale sky, sunlit
 blue-green water. Side view cut through the ground and the water: on the left, grey-brown rocky mountains under a rain
 cloud, one river running down to the coast; then the sea deepening to the right over a sediment floor; far right, on a
-low ridge on the floor, a few dark mineral chimneys giving off dark cloudy water. Very fine, sparse pale specks drift
-from the river mouth and from the chimneys and spread evenly through the whole sea. Fine luminous linework with soft
+low ridge on the floor, a few small dark mineral chimneys giving off dark cloudy water. Very fine, sparse pale specks
+drift from the river mouth and, fewer of them, from the chimneys and spread evenly through the whole sea; faintly, some
+material settles into the layered mud of the seafloor. Fine luminous linework with soft
 painted glows, like a modern planetarium or science-museum illustration; precise, calm, beautiful, readable at a
 glance. No text, no letters, no numbers, no labels, no arrows, no border, no logo."
 
@@ -186,11 +189,13 @@ glance. No text, no letters, no numbers, no labels, no arrows, no border, no log
 - Must not be drawn: salt crystals or white grains in the water; any animals, coral, kelp or ships; a volcano erupting
   into the chimneys; chimneys near the shore or in shallow sunlit water.
 - What would teach something false: visible lumps of salt; specks thicker near the floor (salt does not sink out);
-  a river mouth saltier than the open sea.
-- Alt: "Rain on mountains, a river running into the sea and, far off on the deep floor, dark chimneys, with fine
-  specks spread through the water."
-- Caption: "Salt reaches the sea from the land and from the seafloor, and spreads through it. The specks stand for
-  dissolved ions, which cannot be seen. Distances are squeezed together."
+  a river mouth saltier than the open sea; specks crowding near the floor where the material settles; vents that read
+  as a source of salt equal to the river; a sea where salt only arrives.
+- Alt: "Rain on mountains, a river running into the sea and, far off on the deep floor, small dark chimneys, with fine
+  specks spread through the water and some settling faintly into layered mud."
+- Caption: "Salt reaches the sea from the land and spreads through it, and some leaves again into the seafloor; vents
+  add some substances and take others out. The specks stand for dissolved ions, which cannot be seen. Distances are
+  squeezed together."
 
 ### Explainer "cycle", 16:9, part "Where it goes, and how long it stays"
 
@@ -208,6 +213,7 @@ labels, no arrows, no border, no logo."
   seafloor; factories, pipes, salt pans with walls.
 - False if: the chimneys stand in shallow water; the lagoon is open to the sea on a broad front; shells are giant.
 - Planned marks: 1 the hills and river, 2 the chimneys, 3 the volcano, 4 the lagoon, 5 the mud.
+- The picture has no clay and no ridge-flank exit, so its caption says "some of the ways", not "the main ways".
 
 ### Explainer "places", 16:9, part "Why one sea is saltier than another"
 
@@ -239,9 +245,9 @@ no border, no logo."
 ## Quotations
 
 - "The chemical composition of sea salt is very similar in all oceans, and varies negligibly with time." IAPWS release,
-  September 2008. Used.
+  September 2008. Not used since the review.
 - "The composition of the dissolved material in seawater is not totally constant; rather, it varies a little from one
-  ocean basin to another." Millero 2010.
+  ocean basin to another." Millero 2010. Used.
 
 ## What is wrong in what the site says today, and what this pack did not cover
 
@@ -252,3 +258,32 @@ keeps filling. Nothing else in them was found wrong.
 Not covered: the first ocean's salt and where its chloride came from in the Earth's early history; reverse weathering
 into clays; the size of each river and vent flux; brine pools; salt lakes; how salinity affects living things;
 desalination; whether land ice melt is measurably diluting the ocean; Dittmar's and Marcet's own papers.
+
+## After the review
+
+The [scientific review](2026-12-25-science-article-why-the-sea-is-salty-review.md) finds these faults in the pack. The
+sections above that carry facts are left as gathered, except the picture briefs and the diagram.
+
+- "20 million years" is for all dissolved solids, mostly calcium and bicarbonate in rivers, not for the sea's salt. For
+  sodium the river input gives well under 100 million years.
+- "500 feet (166 meters)" carries a wrong conversion: 500 feet is 152 m, and the reviewer's own check gives about 150 m.
+- The 1.5 billion years rests on one teaching slide with no study behind it. The slide set also gives the ocean's salt
+  mass, sulfate and magnesium wrongly, so it carries no number.
+- The IAPWS quotation describes present-day seawater; set beside geological time it says the mix never changes. The
+  Millero 2010 quotation replaces it.
+- Forchhammer's samples are from the surface and from depths, not surface water only.
+- The diagram hid bicarbonate inside "others" and treated potassium differently in the two bars.
+- The opening picture showed salt only arriving, and vents as a main source of salt.
+- The practical scale of the World Ocean Atlas values, not seen stated here, is confirmed by the reviewer in the
+  atlas's Volume 2.
+- Missing: that most chloride comes from volcanic gas from inside the Earth, mostly long ago (`CSL89`, quoting Siever
+  1974), and why river water and seawater differ in their mix.
+
+Sources the article gains from the review:
+
+- Marty and others 2018, Comptes Rendus Geoscience, "Salinity of the Archaean oceans from analysis of fluid inclusions
+  in quartz", <https://doi.org/10.1016/j.crte.2017.12.002>: abstract and introduction, `[summary]`, read by the reviewer.
+- Lowenstein and others 2001, Science 294, <https://doi.org/10.1126/science.1064280>: as the reviewer cites it; the
+  review does not say how much was opened.
+- Berner and Berner 1987 (chloride, sodium) and Broecker and Peng 1982 (magnesium, calcium): the sources MBARI's
+  element pages cite, not opened.
