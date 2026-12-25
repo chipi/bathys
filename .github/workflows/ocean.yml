@@ -1,0 +1,48 @@
+name: Ocean
+
+# The extension's gate: `make ocean-check`.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ocean/**'
+      - 'content/**'
+      - 'PLATFORM_REF'
+      - 'Makefile'
+      - '.github/workflows/ocean.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'ocean/**'
+      - 'content/**'
+      - 'PLATFORM_REF'
+      - 'Makefile'
+      - '.github/workflows/ocean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ocean-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ocean:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Make ocean/.venv with the platform at PLATFORM_REF
+        run: |
+          python -m venv ocean/.venv
+          ocean/.venv/bin/pip install \
+            "podcast-scraper @ git+https://github.com/chipi/podcast_scraper.git@$(cat PLATFORM_REF)" \
+            "fastapi>=0.141.1,<0.142.0" "uvicorn[standard]>=0.49.0,<1.0.0" \
+            "prometheus-fastapi-instrumentator>=8.0.1,<9.0.0" "apscheduler>=3.11.2,<4.0.0" \
+            "httpx>=0.28.1,<1.0.0" python-multipart pytest
+          ocean/.venv/bin/pip install -e ocean
+      - run: make ocean-check

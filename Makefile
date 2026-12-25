@@ -4,7 +4,21 @@
 DOCS_VENV := .venv-docs
 MKDOCS := $(DOCS_VENV)/bin/mkdocs
 
+# The build's gates (RFC-016 section 2). Each CI workflow calls one of them.
+DOCKER ?= docker
+OCEAN_PY := ocean/.venv/bin/python
+CONTENT_PYTHON ?= $(if $(wildcard $(OCEAN_PY)),$(OCEAN_PY),python3)
+WEB_DEPS := web/node_modules/.package-lock.json
+TEST_DB := $(DOCKER) compose -f ocean/compose.test.yml
+CHECK_DIR := $(CURDIR)/.build/ocean-check
+# The developer's own settings are dropped, so that no test can reach another database.
+OCEAN_TEST_ENV := env -u PODCAST_DATABASE_PIPELINE_RW_URL -u PODCAST_SERVE_APP_ONLY \
+	-u PODCAST_CORPUS_SERVED_FROM_ROWS \
+	PODCAST_DATABASE_URL=postgresql://bathys:local-only@127.0.0.1:55434/bathys_test \
+	PODCAST_DB_PLANE=player OCEAN_DATA_DIR=$(CHECK_DIR)/data APP_DATA_DIR=$(CHECK_DIR)/app
+
 .PHONY: help docs-install docs-build docs-serve lint-markdown docs-checklist docs-check mockup-install mockup-shots
+.PHONY: ci web-install web-check content-check ocean-venv test-db-up test-db-down ocean-check stack-test
 
 ROUND ?= $(shell date +%Y-%m-%d)
 
@@ -17,6 +31,13 @@ help:
 	@echo "make docs-check     Lint, checklist and strict build (what CI runs)"
 	@echo "make mockup-install Install the pinned Playwright and its Chromium"
 	@echo "make mockup-shots   Screenshot every mockup page into .build/mockup-shots/\$$ROUND"
+	@echo "make web-install    Install the web app's pinned dependencies (npm ci in web/)"
+	@echo "make web-check      Format check, lint, type check, unit tests and production build of web/"
+	@echo "make content-check  Check content/ (source check off: the mock-up names sources per entry, not per fact)"
+	@echo "make test-db-up     Start the throwaway Postgres of the tests (port 55434); test-db-down removes it"
+	@echo "make ocean-check    Extension tests and migration check on a throwaway Postgres (no Python lint yet)"
+	@echo "make stack-test     Build the site, run the local stack and check it in a browser"
+	@echo "make ci             content-check, docs-check, web-check, stack-test, ocean-check (-k runs all)"
 
 $(MKDOCS):
 	python3 -m venv $(DOCS_VENV)
@@ -44,3 +65,40 @@ mockup-install:
 
 mockup-shots:
 	env -u NODE_OPTIONS node scripts/mockup-shots.mjs $(ROUND)
+
+$(WEB_DEPS): web/package.json web/package-lock.json
+	cd web && env -u NODE_OPTIONS npm ci
+
+web-install: $(WEB_DEPS)
+
+web-check: $(WEB_DEPS)
+	cd web && env -u NODE_OPTIONS npm run format-check
+	cd web && env -u NODE_OPTIONS npm run lint
+	cd web && env -u NODE_OPTIONS npm run check
+	cd web && env -u NODE_OPTIONS npm test
+	cd web && env -u NODE_OPTIONS npm run build
+
+content-check:
+	$(CONTENT_PYTHON) scripts/content_check.py --no-source-check
+
+ocean-venv:
+	@test -x $(OCEAN_PY) || { echo "$(OCEAN_PY) is missing; make it as ocean/README.md says"; exit 1; }
+
+test-db-up:
+	$(TEST_DB) up -d --wait
+
+test-db-down:
+	$(TEST_DB) down
+
+ocean-check: ocean-venv test-db-up
+	mkdir -p $(CHECK_DIR)/data $(CHECK_DIR)/app
+	$(OCEAN_TEST_ENV) $(OCEAN_PY) -m pytest ocean/tests -q $(PYTEST_ARGS); status=$$?; \
+		$(MAKE) test-db-down; exit $$status
+
+stack-test: ocean-venv $(WEB_DEPS)
+	@test -d node_modules/@playwright/test || { echo "Playwright is missing: make mockup-install"; exit 1; }
+	cd web && env -u NODE_OPTIONS npm run build
+	DOCKER="$(DOCKER)" bash scripts/stack_test.sh
+
+# Quickest first, so that a failure shows early.
+ci: content-check docs-check web-check stack-test ocean-check

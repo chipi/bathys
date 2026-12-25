@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { building } from '$app/environment';
+import { schemaCheck } from './schema';
 
 export interface Entry {
 	id: string;
@@ -40,12 +41,14 @@ function commitOf(root: string): string | null {
 function read(): Content {
 	const root = resolve(process.env.BATHYS_CONTENT_DIR || '../content');
 	const kinds: Content['kinds'] = new Map();
+	const check = schemaCheck(root);
 	for (const folder of readdirSync(root, { withFileTypes: true })) {
 		if (!folder.isDirectory() || folder.name.startsWith('_')) continue;
 		const entries = new Map<string, Entry>();
 		for (const file of readdirSync(join(root, folder.name)).sort()) {
 			if (!file.endsWith('.json')) continue;
 			const entry = readJson<Entry>(join(root, folder.name, file));
+			check(folder.name, `${folder.name}/${file}`, entry);
 			if (`${entry.id}.json` !== file) {
 				throw new Error(`${folder.name}/${file}: id '${entry.id}' is not the file's name`);
 			}

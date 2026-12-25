@@ -1,0 +1,20 @@
+# A database that lives as long as one check. Nothing here is deployment.
+name: bathys-test
+
+services:
+  postgres:
+    image: postgres:18.7
+    environment:
+      POSTGRES_USER: bathys
+      POSTGRES_PASSWORD: local-only
+      POSTGRES_DB: bathys_test
+    ports:
+      - "127.0.0.1:55434:5432"
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      # Over TCP: the socket answers during the first start, before the server restarts.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U bathys -d bathys_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30

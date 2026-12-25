@@ -28,7 +28,7 @@
 		{#if data.relations.length}
 			<h2>Relations</h2>
 			<ul>
-				{#each data.relations as relation}
+				{#each data.relations as relation, index (index)}
 					<li>
 						{relation.phrase}
 						{#if relation.href}

@@ -57,6 +57,22 @@ make docs-serve     # serve the site locally with live reload
 is `scripts/docs_check.sh`; run it alone with `make docs-checklist`.
 Pushes to `main` publish the site to GitHub Pages.
 
+## Build and check the code
+
+Each gate is a make target, and each CI workflow calls one of them.
+
+```bash
+make web-check      # the web app: format, lint, types, unit tests, build (web/README.md)
+make content-check  # the data files in content/
+make ocean-check    # the extension's tests on a throwaway Postgres (ocean/README.md)
+make stack-test     # the built site and the server, checked in a browser (stack/README.md)
+make ci             # all of them and docs-check; make -k ci runs past a failure
+```
+
+They need Node 22.13 or later, Python 3.12, Docker, and `ocean/.venv` as `ocean/README.md` makes it.
+`content-check` needs a Python with `jsonschema`, which that environment has. It runs without the source
+check, because the mock-up names where an entry's facts come from once per entry and not per fact.
+
 ## Prototypes
 
 `prototypes/` holds throwaway code kept as evidence for decisions, not

@@ -1,0 +1,7 @@
+.svelte-kit/
+build/
+mockup/
+node_modules/
+package-lock.json
+# npm writes it
+package.json

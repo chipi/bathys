@@ -20,7 +20,9 @@ export const load: PageServerLoad = ({ params }) => {
 	const relations = entry.relations.map((r) => {
 		const phrase = phrases.get(r.relation);
 		if (!phrase) {
-			throw new Error(`${params.kind}/${entry.id}: relation '${r.relation}' is not in the vocabulary`);
+			throw new Error(
+				`${params.kind}/${entry.id}: relation '${r.relation}' is not in the vocabulary`
+			);
 		}
 		// A kind with no folder has no files yet (organizations): its target is text, not a link.
 		const files = kinds.get(r.to_kind);

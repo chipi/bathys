@@ -5,6 +5,20 @@ under `/api/app/ocean/` to a server on the host at port 18770. Every other `/api
 cross-origin header leaves, text and JSON are compressed, and every address under `/atlas/event/` is answered
 with the one event shell.
 
+## Check it
+
+```bash
+make mockup-install     # once: the pinned Playwright and its Chromium
+make stack-test
+```
+
+`stack-test` builds the site, starts the throwaway database of the tests, the server in the public posture and
+the edge, runs the browser checks in `tests/` through the edge, and stops all of it. It needs `ocean/.venv`
+(`ocean/README.md`), ports 18770, 18780 and 55434 free, and refuses to start over a stack that is already up.
+On Linux, pass `STACK_SERVER_HOST=0.0.0.0` so that the container can reach the server.
+
+## Run it by hand
+
 Run these from the repository root. The server's environment is in `ocean/README.md`; the public posture adds two
 settings, and without the second every route of the extension answers 503.
 
