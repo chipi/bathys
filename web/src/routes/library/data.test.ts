@@ -1,0 +1,159 @@
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { render } from 'svelte/server';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { served } from '#lib/components/atlas/routes.ts';
+import { data as words } from '#lib/strings/index.ts';
+import { entries as entryPages } from '../atlas/[kind]/[id]/+page.server';
+import { entries as featurePages } from '../atlas/[kind]/[id]/story/+page.server';
+import * as colophonRoute from '../colophon/+page.server';
+import Colophon from '../colophon/+page.svelte';
+import * as creditsRoute from '../credits/+page.server';
+import Credits from '../credits/+page.svelte';
+import * as dataRoute from '../data/+page';
+import Sources from '../data/+page.svelte';
+import * as libraryRoute from './+page.server';
+import Library from './+page.svelte';
+
+const env = vi.hoisted(() => ({ building: true }));
+vi.mock('$app/env', () => ({
+	get building() {
+		return env.building;
+	}
+}));
+
+type Load = (event: never) => unknown;
+const loaded = <T>(load: Load) => load(undefined as never) as T;
+
+const credits = () => loaded<Parameters<typeof Credits>[1]['data']>(creditsRoute.load as Load);
+const library = () => loaded<Parameters<typeof Library>[1]['data']>(libraryRoute.load as Load);
+const colophon = () => loaded<Parameters<typeof Colophon>[1]['data']>(colophonRoute.load as Load);
+
+function four() {
+	const made = { credits: credits(), library: library(), colophon: colophon() };
+	return {
+		data: JSON.stringify(made),
+		html: {
+			sources: render(Sources).body,
+			credits: render(Credits, { props: { data: made.credits } }).body,
+			library: render(Library, { props: { data: made.library } }).body,
+			colophon: render(Colophon, { props: { data: made.colophon } }).body
+		}
+	};
+}
+
+const graphics = () =>
+	Object.values(
+		JSON.parse(readFileSync('../content/graphics.json', 'utf8')) as Record<string, { tool: string }>
+	);
+
+afterEach(() => {
+	env.building = true;
+	vi.unstubAllEnvs();
+});
+
+describe('the pages for sources and credits', () => {
+	it('are generated', () => {
+		for (const route of [creditsRoute, libraryRoute, colophonRoute, dataRoute]) {
+			expect(route.prerender).toBe(true);
+		}
+	});
+
+	it('type no dataset by hand', () => {
+		const { sources } = four().html;
+		expect(sources).toContain(words.sources.empty);
+		expect(sources).not.toContain('<td');
+	});
+
+	it('link a citing page or a picture use only where a page is generated', async () => {
+		const generated = new Set([
+			...(await entryPages()).map(({ kind, id }) => `/atlas/${kind}/${id}`),
+			...(await featurePages()).map(({ kind, id }) => `/atlas/${kind}/${id}/story`)
+		]);
+		const { html } = four();
+		for (const [name, body] of Object.entries(html)) {
+			for (const [, address] of body.matchAll(/href="(\/[^"#?]*)/g)) {
+				expect(served(address), `${name}: ${address}`).toBe(address);
+				if (/^\/atlas\/[^/]+\/.+/.test(address)) expect(generated).toContain(address);
+			}
+		}
+	});
+
+	it('give a contents pill to every section and a section to every pill', () => {
+		const { html } = four();
+		for (const body of [html.credits, html.library, html.colophon]) {
+			const pills = [...body.matchAll(/<a href="#([^"]+)"/g)].map((found) => found[1]);
+			const sections = [...body.matchAll(/<section class="pv-src" id="([^"]+)"/g)].map(
+				(found) => found[1]
+			);
+			expect(pills).toEqual(sections);
+			expect(new Set(sections).size).toBe(sections.length);
+		}
+	});
+
+	it('list each typeface the stylesheet declares', () => {
+		const fonts = colophon().sections.find((section) => section.id === 'fonts');
+		expect(fonts?.items.map((font) => font.name)).toContain('Figtree');
+	});
+
+	it('name no model or product and print no brief', () => {
+		const root = mkdtempSync(join(tmpdir(), 'bathys-content-'));
+		cpSync('../content', root, { recursive: true });
+		const file = join(root, 'graphics.json');
+		const records = JSON.parse(readFileSync(file, 'utf8')) as Record<string, object>;
+		for (const record of Object.values(records)) {
+			Object.assign(record, { tool: 'Planted-Model-9', look: 'planted brief' });
+		}
+		writeFileSync(file, JSON.stringify(records));
+		vi.stubEnv('BATHYS_CONTENT_DIR', root);
+		env.building = false;
+		try {
+			const { data, html } = four();
+			for (const text of [data, ...Object.values(html)]) {
+				expect(text).not.toContain('Planted-Model-9');
+				expect(text).not.toContain('planted brief');
+			}
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	}, 120_000);
+
+	it('show a tool only in the general words', () => {
+		const { html } = four();
+		const named = graphics()
+			.map((record) => record.tool)
+			.filter((tool) => tool !== 'image model');
+		for (const body of Object.values(html)) {
+			for (const tool of named) expect(body).not.toContain(tool);
+		}
+		expect(html.colophon.split('image model')).toHaveLength(2);
+		expect(html.credits).not.toContain('image model');
+	});
+
+	it('count on the Colophon the illustrations Credits lists', () => {
+		const listed = credits().sections.find((section) => section.id === 'bathys-illustrations');
+		const [set] = colophon().sections.find((s) => s.id === 'generated-illustrations')!.items;
+		expect(set.name).toBe(words.colophon.illustrations.name(listed!.items.length));
+	});
+
+	it('mark a picture whose licence forbids money or changes, whatever its name says', () => {
+		const root = mkdtempSync(join(tmpdir(), 'bathys-content-'));
+		cpSync('../content', root, { recursive: true });
+		const file = join(root, 'pictures.json');
+		const records = JSON.parse(readFileSync(file, 'utf8'));
+		Object.assign(records.nautilus, { licence: 'Operator terms', licence_id: 'CC-BY-NC-ND-4.0' });
+		delete records.nautilus.licence_url;
+		writeFileSync(file, JSON.stringify(records));
+		vi.stubEnv('BATHYS_CONTENT_DIR', root);
+		env.building = false;
+		try {
+			const item = credits()
+				.sections.flatMap((section) => section.items)
+				.find((found) => found.key === 'pictures-nautilus');
+			expect(item?.licence).toBe('Operator terms, non-commercial, no derivatives');
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	}, 120_000);
+});

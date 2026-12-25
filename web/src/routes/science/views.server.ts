@@ -19,21 +19,28 @@ import {
 import { files } from '#lib/server/files.ts';
 import { glossary } from '#lib/server/glossary.ts';
 import { graphic, picture } from '#lib/server/media.ts';
+import { release } from '#lib/server/release.ts';
 import { resolveRef } from '#lib/server/refs.ts';
 import { science as words } from '#lib/strings/science.ts';
 
+// A release shows no title still to be written and no article without a recorded review.
+function shown(article: ScienceArticle): boolean {
+	return !release || (article.state === 'full' && !!article.reviewed);
+}
+
 function listed(section: ScienceSection): ScienceArticle[] {
-	return section.articles.map((id) => {
-		const found = scienceArticle(id);
-		if (!found) throw new Error(`science-section/${section.id}: no file for ${id}`);
-		return found;
+	const found = section.articles.map((id) => {
+		const article = scienceArticle(id);
+		if (!article) throw new Error(`science-section/${section.id}: no file for ${id}`);
+		return article;
 	});
+	return found.filter(shown);
 }
 
 export function fullArticles(): { section: string; article: string }[] {
 	const all = (files().written.get('science-article') ?? new Map()) as Map<string, ScienceArticle>;
 	return [...all.values()]
-		.filter((a) => a.state === 'full')
+		.filter((a) => a.state === 'full' && shown(a))
 		.map((a) => ({ section: a.section, article: a.id }));
 }
 
@@ -160,7 +167,9 @@ function day(iso: string): string {
 
 export function articleView(sectionId: string, id: string): ArticleView | undefined {
 	const article = scienceArticle(id);
-	if (article?.state !== 'full' || article.section !== sectionId) return undefined;
+	if (article?.state !== 'full' || article.section !== sectionId || !shown(article)) {
+		return undefined;
+	}
 	const section = scienceSections().find((s) => s.id === sectionId);
 	if (!section) return undefined;
 
@@ -199,9 +208,11 @@ export function articleView(sectionId: string, id: string): ArticleView | undefi
 			const { href, label } = resolveRef({ kind: 'term', id: term });
 			return { href, label: glossary().find((t) => t.id === term)?.short ?? label };
 		}),
-		more: (article.more ?? []).map((other) => {
+		more: (article.more ?? []).flatMap((other) => {
 			const { href, label } = resolveRef({ kind: 'science-article', id: other });
-			return { label, href: scienceArticle(other)?.state === 'full' ? href : null };
+			const next = scienceArticle(other)!;
+			if (!shown(next)) return [];
+			return { label, href: next.state === 'full' ? href : null };
 		}),
 		sources: (article.sources ?? []).map(({ label, url }) => ({ label, url })),
 		reviewed: article.reviewed ? day(article.reviewed.on) : null,

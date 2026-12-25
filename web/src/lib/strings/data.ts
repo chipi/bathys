@@ -1,0 +1,133 @@
+const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+export const data = {
+	leavesLabel: (what: string) => `${what}, leaves Bathys`,
+	leaves: '↗',
+	contents: 'Contents',
+	pages: {
+		sources: 'Sources and credits',
+		credits: 'Credits',
+		colophon: 'Colophon',
+		library: 'Library'
+	},
+	sources: {
+		title: 'Sources and credits · Bathys',
+		line: 'Every dataset Bathys shows, who made it, under which licence, and where to get it from its provider. Bathys shows and credits; it never redistributes.',
+		table: 'Datasets',
+		columns: ['Source', 'Provider', 'Licence', 'Cadence', 'Freshness', 'Get it'],
+		empty: 'The list of datasets is not available yet.'
+	},
+	credits: {
+		title: 'Credits · Bathys',
+		line: 'Every picture and drawing Bathys shows, with its author, its licence and where it is used.',
+		images: (n: number) => (n === 1 ? 'image' : 'images'),
+		sources: (n: number) => (n === 1 ? 'source' : 'sources'),
+		from: 'from',
+		endorsement:
+			"Use of an agency's or institution's imagery does not imply its endorsement; trademarks belong to their owners.",
+		commons: 'Wikimedia Commons',
+		photographs: 'Our own photographs',
+		illustrations: 'Bathys illustrations',
+		perFile: (licences: string) => `Per file: ${licences}`,
+		original: 'original',
+		originalOf: (title: string) => `original of ${title}`,
+		licenceOf: (licence: string) => `${licence}, the licence`,
+		changed: (what: string) => `changed: ${what}`,
+		usedOn: 'Used on',
+		nonCommercial: 'non-commercial',
+		noDerivatives: 'no derivatives',
+		illustration: 'Bathys illustration',
+		illustrationLicence: 'CC BY 4.0',
+		illustrationLicenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		checkedAgainst: 'checked against',
+		drawingFor: (title: string) => `Drawing for ${title}`,
+		standIn: (kind: string) => `Stand-in drawing: ${kind}`,
+		standKinds: {
+			ship: 'ship',
+			hov: 'crewed submersible',
+			rov: 'remotely operated vehicle',
+			auv: 'autonomous vehicle',
+			habitat: 'habitat',
+			tow: 'towed system',
+			exp: 'expedition',
+			prog: 'programme',
+			org: 'organization'
+		} as Record<string, string>
+	},
+	library: {
+		title: 'Library · Bathys',
+		line: 'Every source our pages cite, grouped by kind, with the pages that cite it.',
+		sources: (n: number) => (n === 1 ? 'source' : 'sources'),
+		kinds: (n: number) => (n === 1 ? 'kind' : 'kinds'),
+		in: 'in',
+		original: 'We send you to the original wherever we can.',
+		unchecked: 'no check date recorded',
+		from: 'From',
+		unsorted: 'Unsorted',
+		names: {
+			agency: 'Agencies',
+			institute: 'Institutes',
+			interview: 'Interviews',
+			museum: 'Museums',
+			operator: "Operators' own pages",
+			paper: 'Papers',
+			participant: "Participants' pages",
+			partner: "Partners' pages",
+			pointer: 'Encyclopedias',
+			programme: 'Programmes',
+			report: 'Reports'
+		} as Record<string, string>
+	},
+	colophon: {
+		title: 'Colophon · Bathys',
+		line: 'How Bathys is made: our diagrams, illustrations, writing, fonts and code.',
+		summary: 'What Bathys makes itself, and how.',
+		reused: 'Reused material is on',
+		cited: 'every source our pages cite is in the',
+		on: 'On',
+		more: (n: number) => count(n, 'more page', 'more pages'),
+		and: 'and',
+		sections: {
+			charts: 'Profiles and charts',
+			diagrams: 'Diagrams',
+			illustrations: 'Generated illustrations',
+			writing: 'Writing',
+			fonts: 'Fonts',
+			code: 'Code'
+		},
+		charts: {
+			name: 'Charts in the stories',
+			what: 'Bars and lines beside the text of a story',
+			made: 'Drawn by the pages in SVG from the numbers in each story'
+		},
+		diagrams: {
+			name: 'Science diagrams',
+			what: 'Diagrams in the Science articles',
+			made: 'Drawn for Bathys in SVG'
+		},
+		depth: {
+			name: 'Depth ladder',
+			what: 'Research assets at their depth',
+			made: 'Drawn by the page from their own data'
+		},
+		illustrations: {
+			name: (n: number) => count(n, 'illustration', 'illustrations'),
+			what: 'Species plates, diagrams, scale silhouettes, story drawings and the stand-in for each kind of entry',
+			made: 'Generated with an image model from written briefs and checked against reference photographs or descriptions'
+		},
+		writing: {
+			name: "The pages' text",
+			what: 'Science articles, stories, feature articles, catalogue entries, captions',
+			made: 'Drafted with a language model. An independent scientific review, by a reviewer who did not write the piece, is the release gate.'
+		},
+		font: {
+			what: 'Typeface',
+			made: 'SIL Open Font License 1.1; self-hosted'
+		},
+		code: {
+			name: 'This site',
+			what: 'Pages built with SvelteKit and Svelte',
+			made: 'MIT licence'
+		}
+	}
+} as const;

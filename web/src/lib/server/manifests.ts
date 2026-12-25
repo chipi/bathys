@@ -1,0 +1,325 @@
+// What the pages for sources and credits are drawn from: every picture and drawing the site shows,
+// with where it is shown, and every source a piece cites, with the pieces that cite it.
+import {
+	articleAddress,
+	entryAddress,
+	featureAddress,
+	sectionAddress,
+	storyAddress
+} from '#lib/address.ts';
+import { catalogueAddress, KINDS } from '#lib/components/atlas/kinds.ts';
+import { served } from '#lib/components/atlas/routes.ts';
+import { atlas } from '#lib/strings/atlas.ts';
+import { stories as storyWords } from '#lib/strings/stories.ts';
+import { content, type Entry, type EntryKind, type Source } from './content';
+import { featureArticles, scienceSections, stories, type ScienceArticle } from './editorial';
+import { files, single } from './files';
+import { graphic, picture, type Graphic, type Picture } from './media';
+import { release } from './release';
+
+export interface Page {
+	title: string;
+	// Null where no route serves the piece: it is named in text.
+	href: string | null;
+}
+
+export interface Shown {
+	id: string;
+	from: 'pictures' | 'graphics';
+	own: boolean;
+	record: Picture | Graphic;
+	src: string | null;
+	usedOn: Page[];
+}
+
+export interface Cited {
+	url: string;
+	label: string;
+	// Null where no piece names a kind, or only the generic "source".
+	kind: string | null;
+	citedBy: Page[];
+}
+
+export interface Manifests {
+	shown: Shown[];
+	sources: Cited[];
+	ownWork: Shown[];
+}
+
+type Full = Entry & {
+	story?: { art?: { path: string } };
+	route?: string;
+	size?: unknown[];
+};
+
+// The site's own names for the pages that are no record's.
+export const PAGE_NAMES = { atlas: 'Atlas', stories: storyWords.name, glossary: 'Glossary' };
+
+// The drawing that stands in for a thing with no photograph, as the Atlas picks it.
+const STAND: Record<string, string> = {
+	ship: 'ship',
+	hov: 'hov',
+	rov: 'rov',
+	auv: 'auv',
+	habitat: 'habitat',
+	tow: 'tow',
+	exp: 'exp',
+	cruise: 'exp',
+	prog: 'prog'
+};
+
+const page = (title: string, address: string): Page => ({ title, href: served(address) });
+
+function addPage(pages: Page[], next: Page) {
+	if (!pages.some((p) => p.title === next.title && p.href === next.href)) pages.push(next);
+}
+
+type Lookup = 'pictures' | 'graphics';
+
+// A page asks one record list first and the other next; `first` says which.
+function uses() {
+	const found = new Map<string, Shown>();
+	const lists = {
+		pictures: single<Record<string, Picture>>('pictures') ?? {},
+		graphics: single<Record<string, Graphic>>('graphics') ?? {}
+	};
+	function key(id: string, first: Lookup = 'pictures'): string | undefined {
+		const order: Lookup[] =
+			first === 'pictures' ? ['pictures', 'graphics'] : ['graphics', 'pictures'];
+		const from = order.find((name) => Object.hasOwn(lists[name], id));
+		return from && `${from}:${id}`;
+	}
+	function use(id: string | undefined, on: Page | Page[], first?: Lookup) {
+		const at = id ? key(id, first) : undefined;
+		if (!at) return;
+		let shown = found.get(at);
+		if (!shown) {
+			const from = at.split(':')[0] as Lookup;
+			const { src, ...record } = (from === 'pictures' ? picture(id!) : graphic(id!))!;
+			const own = from === 'graphics' || (record as Picture).own === true;
+			found.set(at, (shown = { id: id!, from, own, record, src, usedOn: [] }));
+		}
+		for (const one of [on].flat()) addPage(shown.usedOn, one);
+	}
+	return { found, key, use, lists };
+}
+
+type Uses = ReturnType<typeof uses>;
+
+const pictureId = (kind: EntryKind, entry: Full) =>
+	entry.pic ?? (kind === 'asset' ? entry.id : entry.gallery?.[0]);
+
+function frameId(u: Uses, kind: EntryKind, entry: Full): string | undefined {
+	const id = pictureId(kind, entry);
+	if (id && u.key(id)) return id;
+	if (kind === 'place' || kind === 'species') return undefined;
+	return `kind-${STAND[entry.kind] ?? 'org'}`;
+}
+
+interface Linked {
+	assets: Full[];
+	aboard: Full[];
+	carries: Full[];
+	missions: Full[];
+}
+
+// The entries whose pictures an entry page shows because of a relation, either way round.
+function linked(
+	kinds: Map<string, Map<string, Entry>>,
+	kind: EntryKind,
+	entry: Entry
+): Linked & { cards: Full[] } {
+	const out: Linked = { assets: [], aboard: [], carries: [], missions: [] };
+	const get = (folder: string, id: string) => kinds.get(folder)?.get(id) as Full | undefined;
+	const put = (list: Full[], found: Full | undefined) => {
+		if (found && !list.includes(found)) list.push(found);
+	};
+	for (const r of entry.relations) {
+		if (kind === 'mission' && r.relation === 'used') put(out.assets, get('asset', r.to_id));
+		if (r.relation === 'carried_by') put(out.aboard, get('asset', r.to_id));
+	}
+	for (const [from, others] of kinds) {
+		for (const other of others.values()) {
+			for (const r of other.relations) {
+				if (r.to_kind !== kind || r.to_id !== entry.id) continue;
+				if (kind === 'asset' && r.relation === 'used') put(out.missions, other);
+				if (kind === 'organization' && r.relation === 'run_by') put(out.missions, other);
+				if (kind === 'organization' && r.relation === 'operated_by' && from === 'asset') {
+					put(out.assets, other);
+				}
+				if (r.relation === 'carried_by' && from === 'asset') put(out.carries, other);
+			}
+		}
+	}
+	return { ...out, cards: [...out.assets, ...out.aboard, ...out.carries] };
+}
+
+function atlasUses(u: Uses) {
+	const { kinds } = content();
+	for (const { url, folder } of KINDS) {
+		const catalogue = page(atlas.kinds[url].name, catalogueAddress(url));
+		for (const entry of (kinds.get(folder)?.values() ?? []) as Iterable<Full>) {
+			const own = page(entry.name, entryAddress(url, entry.id));
+			u.use(frameId(u, folder, entry), [own, catalogue]);
+
+			const art = entry.story?.art?.path;
+			if (art) {
+				const id = art.replace(/^.*\/|\.[a-z]+$/g, '');
+				if (u.lists.graphics[id]?.file === art) u.use(id, own, 'graphics');
+			}
+
+			const { cards, missions } = linked(kinds, folder, entry);
+			for (const asset of cards) u.use(frameId(u, 'asset', asset), own);
+			for (const mission of missions) u.use(frameId(u, 'mission', mission), own);
+
+			// The gallery: the entry's pictures, then those of the linked assets, five at most.
+			const shots = [
+				pictureId(folder, entry),
+				...(entry.gallery ?? []),
+				...cards.map((asset) => pictureId('asset', asset))
+			];
+			const seen = new Set<string>();
+			for (const id of shots) {
+				const at = id ? u.key(id) : undefined;
+				if (!at || seen.size === 5) continue;
+				seen.add(at);
+				u.use(id, own);
+			}
+		}
+	}
+}
+
+// A release has no page for a piece with no recorded review, so it uses nothing and cites nothing.
+const features = () => featureArticles().filter((a) => !release || a.reviewed);
+
+function featureUses(u: Uses) {
+	const articles = features();
+	const places = content().kinds.get('place');
+	for (const article of articles) {
+		const on = page(article.title, featureAddress(article.id));
+		const place = places?.get(article.id) as Full | undefined;
+		u.use(article.hero, on);
+		for (const block of article.body) {
+			if (block.type === 'fig' || block.type === 'afig') u.use(block.picture, on);
+			if (block.type === 'sketch') u.use(`sketch-${article.id}`, on, 'graphics');
+			if (block.type === 'scale' && place?.size) {
+				const animal = `sil-${place.route}`;
+				if (u.lists.graphics[animal] && u.lists.graphics.diver?.length_m) {
+					u.use(animal, on, 'graphics');
+					u.use('diver', on, 'graphics');
+				}
+			}
+		}
+		if (place?.route) {
+			u.use(`plate-${place.route}`, on, 'graphics');
+			u.use(`map-${place.route}`, on);
+		}
+		if (place && (place.kind === 'migration' || place.kind === 'range')) {
+			u.use(frameId(u, 'place', place), page(PAGE_NAMES.atlas, '/atlas'));
+		}
+		for (const other of articles) {
+			if (other.id !== article.id) u.use(other.hero, on);
+		}
+	}
+}
+
+export const publishedArticles = (): ScienceArticle[] =>
+	[
+		...((files().written.get('science-article')?.values() ?? []) as Iterable<ScienceArticle>)
+	].filter((a) => !release || (a.state === 'full' && a.reviewed));
+
+const articlePage = (article: ScienceArticle): Page =>
+	article.state === 'full'
+		? page(article.title, articleAddress(article.section, article.id))
+		: { title: article.title, href: null };
+
+function scienceUses(u: Uses) {
+	const sections = scienceSections();
+	for (const article of publishedArticles()) {
+		if (article.state !== 'full') continue;
+		const on = articlePage(article);
+		const section = sections.find((s) => s.id === article.section);
+		if (article.hero) {
+			u.use(article.hero.picture, on, 'graphics');
+			if (section?.articles.includes(article.id)) {
+				u.use(article.hero.picture, page(section.name, sectionAddress(section.id)), 'graphics');
+			}
+		}
+		for (const { fig } of article.parts ?? []) {
+			// The year and below-the-surface diagrams are drawn by the page and name no picture.
+			if (fig && fig !== 'year' && fig !== 'below') {
+				u.use(article.figs?.[fig]?.picture, on, 'graphics');
+			}
+		}
+	}
+}
+
+function storyUses(u: Uses) {
+	for (const story of stories()) {
+		u.use(
+			story.hero?.picture,
+			[page(story.title, storyAddress(story.id)), page(PAGE_NAMES.stories, '/stories')],
+			'graphics'
+		);
+	}
+}
+
+function citing(): { page: Page; sources: Source[] }[] {
+	const pieces: { page: Page; sources: Source[] }[] = [];
+	const add = (on: Page, sources: Source[] | undefined) => {
+		if (sources?.length) pieces.push({ page: on, sources });
+	};
+	const { kinds } = content();
+	for (const { url, folder } of KINDS) {
+		for (const entry of kinds.get(folder)?.values() ?? []) {
+			add(page(entry.name, entryAddress(url, entry.id)), entry.sources);
+		}
+	}
+	for (const section of scienceSections()) {
+		add(page(section.name, sectionAddress(section.id)), section.sources);
+	}
+	for (const article of publishedArticles()) add(articlePage(article), article.sources);
+	for (const story of stories()) add(page(story.title, storyAddress(story.id)), story.sources);
+	for (const article of features()) {
+		add(page(article.title, featureAddress(article.id)), article.sources);
+	}
+	add(page(PAGE_NAMES.glossary, '/science'), single<{ sources: Source[] }>('glossary')?.sources);
+	return pieces;
+}
+
+// The most frequent value; a tie goes to the one that sorts first.
+function usual(values: string[]): string | null {
+	const counts = new Map<string, number>();
+	for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
+	const sorted = [...counts].sort(([a, m], [b, n]) => n - m || a.localeCompare(b, 'en'));
+	return sorted[0]?.[0] ?? null;
+}
+
+function cited(): Cited[] {
+	const found = new Map<string, { labels: string[]; kinds: string[]; citedBy: Page[] }>();
+	for (const piece of citing()) {
+		for (const { url, label, kind } of piece.sources) {
+			let held = found.get(url);
+			if (!held) found.set(url, (held = { labels: [], kinds: [], citedBy: [] }));
+			held.labels.push(label);
+			if (kind && kind !== 'source') held.kinds.push(kind);
+			addPage(held.citedBy, piece.page);
+		}
+	}
+	return [...found].map(([url, { labels, kinds, citedBy }]) => ({
+		url,
+		label: usual(labels)!,
+		kind: usual(kinds),
+		citedBy
+	}));
+}
+
+export function manifests(): Manifests {
+	const u = uses();
+	atlasUses(u);
+	featureUses(u);
+	scienceUses(u);
+	storyUses(u);
+	const shown = [...u.found.values()].sort((a, b) => a.id.localeCompare(b.id, 'en'));
+	return { shown, sources: cited(), ownWork: shown.filter((one) => one.own) };
+}

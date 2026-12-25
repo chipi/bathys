@@ -19,6 +19,7 @@ import {
 	type FeatureArticle
 } from '#lib/server/editorial.ts';
 import { graphic, picture } from '#lib/server/media.ts';
+import { release } from '#lib/server/release.ts';
 // The dots' places on the base map stayed with the mock-up when the places moved to content/.
 import routeMaps from '../../../../../../mockup/data/route-maps.json';
 
@@ -151,6 +152,13 @@ function blocks(article: FeatureArticle, place: FeaturePlace, mapped: boolean): 
 	});
 }
 
+// A release lists no science article that has no page.
+function offered({ kind, id }: { kind: string; id: string }): boolean {
+	if (!release || kind !== 'science-article') return true;
+	const article = scienceArticle(id);
+	return article?.state === 'full' && !!article.reviewed;
+}
+
 function related(id: string): Pick<ArticleView, 'science' | 'related'> {
 	const { out, in: inward } = linksOf('place', id);
 	const links = new Map(
@@ -163,7 +171,7 @@ function related(id: string): Pick<ArticleView, 'science' | 'related'> {
 	);
 	return {
 		science: sorted[0]?.kind === 'science-article',
-		related: sorted.map((link) => ({
+		related: sorted.filter(offered).map((link) => ({
 			name: link.name,
 			// A planned science article has no page.
 			href:
@@ -197,7 +205,7 @@ export function articleView(article: FeatureArticle, place: FeaturePlace): Artic
 		data: place.data ?? null,
 		sources: place.sources.map(({ label, url }) => ({ label, url })),
 		more: featureArticles().flatMap((other) => {
-			if (other.id === id || !other.hero) return [];
+			if (other.id === id || !other.hero || (release && !other.reviewed)) return [];
 			return {
 				href: featureAddress(other.id),
 				src: photo(other.hero)?.src ?? null,
