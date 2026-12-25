@@ -84,6 +84,7 @@ these notes hold the evidence behind them. The decision record is
 | [2026-12-25-story-murres.md](2026-12-25-story-murres.md) | Source pack for a story on why the common murres starved in 2015 to 2016: the counts, four ideas with verdicts, five exhibits, what is not known | The story "The winter the murres starved" |
 | [2026-12-25-story-murres-review.md](2026-12-25-story-murres-review.md) | The review of the murre story: its science statement by statement, and its form | The story "The winter the murres starved"; the story recipe |
 | [2026-12-25-science-article-upwelling.md](2026-12-25-science-article-upwelling.md) | Source pack for the science article "Upwelling": the wind and the turning Earth, speed and depth, nutrients, the four great coasts, El Niño, what is argued, diagram and picture briefs | Science article "Upwelling" |
+| [2026-12-25-science-article-why-the-sea-is-salty.md](2026-12-25-science-article-why-the-sea-is-salty.md) | Source pack for the science article "Why the sea is salty": the ions and their shares, sources and sinks, residence times, surface salinity at eight points, what is argued, diagram and picture briefs | Science article "Why the sea is salty" |
 
 Repo analyses were made by subagents reading code and docs; none of the
 repos was built or run. Their reports are kept as written, so they
