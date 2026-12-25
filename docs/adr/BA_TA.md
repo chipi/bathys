@@ -33,7 +33,7 @@ lines read at `d518d9317` are not all re-read there. What the spike ran and
 what it found is in the results table of RFC-017 and in the findings notes it
 links. V1 is everything the mock-up
 shows: one V1 and one release, built in three parts after the spike (D20;
-§map). D1 to D80 are the answered rows of the
+§map). D1 to D81 are the answered rows of the
 [owner's decisions](../wip/2026-12-24-owner-decisions.md). Its open rows are
 O42, O50 and O95 to O101.
 
@@ -457,8 +457,9 @@ What the served routes share (run, steps 6 and 9):
 - the JSON answers carry `ETag` and `Cache-Control` and answer 304 to
   `If-None-Match`, route 17 excepted (`no-store`). Daily is
   `public, max-age=300, s-maxage=900`;
-- a 404 or 503 says `no-store`; a 422 carries no cache header, since the
-  platform writes it;
+- a 404 or 503 says `no-store`. A 422 the platform writes, for a parameter
+  of the wrong type, carries no cache header; the one 422 the extension
+  raises itself, route 20's window over 366 days, says `no-store`;
 - no compression and no rate limit; `HEAD` is answered 405
   (§contracts/public-posture).
 
@@ -1290,8 +1291,8 @@ used.
 
 | RFC | Title | Status | Closes into | Closing slice | Questions |
 |---|---|---|---|---|---|
-| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.4 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
-| RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.4 | ADR (pending) | Part 2, the data side | OQ-39 |
+| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.5 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
+| RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.5 | ADR (pending) | Part 2, the data side | OQ-39 |
 | RFC-003 | Observation uncertainty: stored and shown | Draft v0.3 | ADR (pending) | Part 2, the data side | OQ-40 |
 | RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.5 | ADRs (pending) | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
 | RFC-006 | MCP: explain, not export (deferred) | Draft v0.2 | ADRs (pending) | After V1 | OQ-16, OQ-17 |
@@ -1299,13 +1300,13 @@ used.
 | RFC-008 | Guided tours and narration | Draft v0.4 | ADRs (pending) | After V1 | none |
 | RFC-009 | Usage analytics | Draft v0.4 | ADR (pending) | Part 1, the static site | none |
 | RFC-010 | Places of interest on the Globe | Draft v0.6 | ADRs (pending) | Part 3, the Globe | none |
-| RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.3 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
+| RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.4 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
 | RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.5 | ADR (pending) | Part 1, the static site | none |
 | RFC-013 | Translation at build time | Draft v0.4 | ADR (pending) | After V1 | none |
 | RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.4 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
-| RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.6 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
-| RFC-016 | Development and operations | Draft v0.4 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
-| RFC-017 | The spike: one kind end to end, with an exit test of measured results | Draft v0.5 | ADR (pending) | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
+| RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.7 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
+| RFC-016 | Development and operations | Draft v0.5 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
+| RFC-017 | The spike: one kind end to end, with an exit test of measured results | Draft v0.6 | ADR (pending) | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.4 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 
 ### Questions closed by a part of the build or a test
@@ -1368,6 +1369,8 @@ RFC row here.
   D80). Corrected: `pic` names a picture and not an asset. Open points: the
   plane, the spatial test and the run record closed; O99 to O101 and the
   spike's other points added.
+  `map` updated after it, with no new TA version: RFC-001, RFC-002 and RFC-016
+  are v0.5, RFC-011 v0.4, RFC-015 v0.7 and RFC-017 v0.6.
 - v0.11 · 2026-12-25 · `map`: RFC-004 is v0.4 and RFC-015 is v0.6, after
   Science became an encyclopedia of science sections and science articles
   (D60 to D66). The nine changes they propose to `contracts` are listed in

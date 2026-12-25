@@ -1,6 +1,6 @@
 # RFC-016 — Development and operations: layout, gates, local environment and the platform pin
 
-> **Status** · Draft v0.4  
+> **Status** · Draft v0.5  
 > **TA anchor** · TA §components/stack-folder · TA §components/ocean-extension · TA §components/web-app · TA §constraints/public-only · TA §constraints/one-way-dependency · TA §stack  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-004](RFC-004-content-model.md), [RFC-017](RFC-017-the-spike.md), RFC-015 (the web application), ADR-003, [path to build](../wip/2026-12-24-path-to-build.md) §7.2  
 > **Closes into** · ADR (pending)  
@@ -9,9 +9,9 @@
 
 ## The question
 
-Today the repository builds documents and screenshots a mock-up. It will hold
-a Python extension, a web app, content files and a stack, all against a
-platform that lives elsewhere and moves.
+The repository holds documents, a mock-up, a Python extension, a web app,
+content files and a local stack, all against a platform that lives elsewhere
+and moves.
 
 The owner's rules (2026-12-24): local development is based on Bathys's own
 branches of the two repositories it builds on, the platform and the sister
@@ -30,7 +30,8 @@ D-numbers and O-numbers are rows of the
 [owner's decisions](../wip/2026-12-24-owner-decisions.md).
 
 Claims about the platform below are readings, not runs, at its commit
-`d518d9317`. The sister product's player is not public; what is said of it here
+`d518d9317`, unless a step of the spike
+([RFC-017](RFC-017-the-spike.md)) is named. The sister product's player is not public; what is said of it here
 is its practice in general terms, with no file, line or commit.
 
 ## Use cases
@@ -51,10 +52,13 @@ is its practice in general terms, with no file, line or commit.
 ## Constraints
 
 - Public repository: no host names, keys or deployment configuration.
-- No new dependency without the owner's approval. D23 approves the web
+- No new dependency without the owner's approval. Approved: the web
   framework (SvelteKit with its static adapter) and what the extension needs
-  to install into the platform. Anything beyond these needs approval, the
-  tools of TA §stack marked Proposed among them.
+  to install into the platform (D23); a local web server (Caddy, as a
+  container) and an image library (Pillow) (D78); and, as development
+  dependencies of the web app only, ESLint and Prettier with their Svelte
+  plugins, svelte-check with Node's type definitions, Vitest and Ajv (D81).
+  Anything beyond these needs approval.
 - No provider data in the repository or in test fixtures. A finished picture
   Bathys rendered for a page is committed with its sources credited; tile sets
   and data grids never are (D56).
@@ -62,31 +66,35 @@ is its practice in general terms, with no file, line or commit.
 
 ## What exists
 
+- `ocean/`, `web/`, `content/` and `stack/`, as section 1 lists them, left by
+  the spike.
 - `make docs-check` (lint, `scripts/docs_check.sh`, strict build),
   `docs-serve`, `mockup-install`, `mockup-shots` (`Makefile`).
 - One workflow, `.github/workflows/docs.yml`, on a GitHub-hosted runner.
-- `scripts/mockup_provenance.py` and `scripts/score_images.py`, with no make
-  target and no CI step.
-- A prototype extension with three offline tests that need a Postgres
-  (`prototypes/02-platform-data`).
+- `scripts/content_check.py` and `scripts/content_from_mockup.mjs`,
+  `scripts/mockup_provenance.py` and `scripts/score_images.py`.
+- The spike left no make target and no CI job for the extension, the web app,
+  the content or the stack. The toolchain, the first step of the
+  [plan](../wip/2026-12-25-after-the-pilot.md) after the pilot, is approved
+  (D81) and being built. It is not built.
 
 ## Proposed approach
 
 ### 1. Layout
 
-| Folder | Holds |
+| Folder or file | Holds |
 |---|---|
-| `ocean/` | The extension: package, its own `pyproject.toml`, job definitions and the command that triggers them, migrations, tests |
+| `ocean/` | The extension: the package `bathys_ocean`, its own `pyproject.toml`, migrations, commands, tests, and the compose file of its development database |
 | `web/` | The web app. `web/mockup/` stays as the reference, outside the app's build and lint |
-| the content folder | The curated files (RFC-004 names it) |
-| `stack/` | The platform lock file, the compose stack for local use and tests, the stack tests. No product code |
-| `scripts/`, `docs/`, `prototypes/` | As today |
+| `content/` | The curated files, one folder per kind, and their schemas in `_schema/` |
+| `stack/` | The local stand-in for the public edge: a web server configuration and its compose file. No product code |
+| `PLATFORM_REF` | The platform commit (section 5) |
+| `scripts/`, `docs/`, `prototypes/` | Checks and converters, documents, prototypes |
 
-The names are those of BA-04 §13.1, where they are proposed.
-
-The first scaffold is the spike's ([RFC-017](RFC-017-the-spike.md)): `web/` on
+The scaffold is the spike's ([RFC-017](RFC-017-the-spike.md)): `web/` on
 the stack of the sister project Orrery, SvelteKit with its static adapter, and
-`ocean/`. Its code is kept and is the first commit of part 1 (D23).
+`ocean/`. Its code is kept and is the first commit of part 1 (D23). BA-04 §13.1
+proposes a lock file and stack tests in `stack/`; the spike left neither.
 
 `datasets.json` (TA §contracts/dataset-snapshot) is committed (proposed here),
 so CI needs no running platform. D24 is about pictures and does not decide
@@ -97,8 +105,8 @@ this.
 | Target | Covers | Needs |
 |---|---|---|
 | `docs-check` | Documents, as today | Nothing new |
-| `ocean-check` | Format, lint, types and tests of the extension, including an upgrade from an empty database | A throwaway Postgres (`test-db-up`, `test-db-down`) |
-| `web-check` | Lint, type check, unit tests including the two instruments' (RFC-018), production build | No platform |
+| `ocean-check` | Format, lint, types and tests of the extension, including an upgrade from an empty database | A throwaway Postgres (`test-db-up`, `test-db-down`); format, lint and type tools for Python are not approved |
+| `web-check` | Lint, type check, unit tests including the two instruments' (RFC-018), production build, with the tools of D81 | No platform |
 | `content-check` | Schemas and cross-file checks, a missing source among them (RFC-004), provenance and credits (RFC-007); translation staleness (RFC-013) once a second language is built, after V1 | No platform |
 | `stack-test` | The pinned platform with the extension, the built site and a browser | A container engine |
 | `lighthouse` | The mobile performance gate on the production build | A browser |
@@ -111,6 +119,8 @@ application targets in a file of their own.
 
 A target is added with the code it checks, not before. The player's lint and
 format configuration is copied where it names nothing of the player (D25).
+The targets of this table are the proposal; the toolchain that builds them for
+the extension, the web app, the content and the stack is being built (D81).
 
 ### 3. CI
 
@@ -128,38 +138,50 @@ carries over.
 
 ### 4. The local environment
 
-1. The platform checked out beside this repository, on Bathys's branch, with a
-   variable naming its path, as the player does.
-2. A virtual environment with the platform and `ocean/` installed, so the
-   extension loads through its entry point.
-3. A Postgres 18 container of its own, then the platform's `db upgrade`
-   (`src/podcast_scraper/db/cli_handlers.py:102`), as prototype 02 ran it.
-4. The platform's server, and the web app's dev server forwarding `/api` to it,
-   as the player's does.
-5. The jobs are the platform's own job definitions and write its run records
-   (D54). The platform does not schedule them in its public mode, since its
-   scheduler needs a flag that a public deployment forces off (RFC-001). Until
-   it does, a small process of ours triggers them: a subcommand of the `ocean`
-   extension ([RFC-001](RFC-001-scheduled-jobs-and-run-record.md) §1),
-   started by one command beside the server, and a service of its own in the
-   compose stack under `stack/`. It opens no port and holds no job of its own.
-   A single job still runs by command.
+What the spike used, written out in `ocean/README.md` and `stack/README.md`:
 
-Prototype 02 could not install the platform from a `git+file` address and
-copied its tree instead. The spike records what works.
+1. A checkout of the platform at the pinned commit, its path given to the
+   install.
+2. A virtual environment in `ocean/` with the platform and the extension
+   installed, so the extension loads through its entry point.
+3. A Postgres 18 container of its own (`ocean/compose.yml`), then the
+   platform's `db upgrade` for the plane `player`.
+4. The platform's server, run on the host. The web app's dev server has no way
+   to it: `vite.config.ts` forwards nothing. The built site and the routes are
+   seen together behind the web server of `stack/`, which serves `web/build`
+   and forwards the `ocean` routes to the server.
+5. No job runs on a schedule until the platform's data jobs land (D80). A job
+   is run by hand with its one-shot command
+   ([RFC-001](RFC-001-scheduled-jobs-and-run-record.md) §1). The compose stack
+   holds no server and no worker.
+
+Step 1 of the spike went from environment to a healthy server with the
+extension loaded in six commands and no manual fix, with a warm package cache;
+a cold one was not timed.
+
+Proposed: the web app's dev server forwards `/api` to the platform's server.
 
 ### 5. Pinning the platform
 
-A file in `stack/` holds the full commit id of the public platform. CI, the
-stack test and a release build from that commit. Moving it is a commit of its
-own that runs every gate. Local work may point at another checkout, and a gate
-says which commit it ran against.
+`PLATFORM_REF`, one line at the repository root, holds the full commit id of
+the public platform: the tip of the platform's `batch-4/public` branch, the
+branch the owner named to build on (D72). CI, the stack test and a release
+build from that commit. Moving it is a commit of its own that runs every gate.
+Local work may point at another checkout, and a gate says which commit it ran
+against.
 
-A release pin is a commit on the platform's main branch, since the platform
-publishes its images from main only (not verified here). The player holds its
-pin in a one-line file that its workflows read.
+The pin has moved once, during the spike, from the tip of the next batch's
+branch to this one: the migrations applied nothing new, the extension's tests
+passed and the import verified with no difference. Steps 2 to 7 were not run
+again on it.
+
+The pinned commit is on a batch branch and not on the platform's main. The
+platform publishes its images from main only (not verified here), so where a
+release image comes from is open (question 2).
 
 ### 6. A change to the platform
+
+The owner's rule:
 
 1. An issue on the platform: what Bathys needs, in ocean-neutral words.
 2. Review by the player's own working session.
@@ -168,6 +190,15 @@ pin in a one-line file that its workflows read.
 4. Merged on the platform; then the pin moves.
 
 Bathys carries no patch of its own on a release.
+
+**How the first one went**, scheduled data jobs for an extension. The spike
+wrote down the missing seams. The session that works on the player was asked
+for its opinion, which it gave as an opinion and not a decision: no new design,
+since the platform already holds an accepted one. One issue followed, written
+as a review of that design by its first outside user (platform issue 2836).
+The platform's owners then decided: they build the first phase in their own
+batch (D77). Step 3 of the rule is therefore the platform's when its owners
+take the work.
 
 ### 7. The parts of the build, and done
 
@@ -223,6 +254,8 @@ edge. Configuration of any real deployment lives outside this repository.
 
 ## Trade-offs
 
+- A pin on a batch branch follows a branch that is rewritten or merged by
+  others.
 - Files and practice copied from the player drift from it, with nothing to
   report it.
 - A file judged generic can still carry a name of the player, so each copied
@@ -233,21 +266,25 @@ edge. Configuration of any real deployment lives outside this repository.
 
 ## Open questions
 
-1. What the branches of the two repositories are called and how long they live.
-2. May the pin name a commit that is not yet on the platform's main, during
-   development? (no register number)
-3. Which development dependencies beyond the framework and the extension's
-   needs are approved (TA §stack, "Tooling"; D23).
+1. What Bathys's own branches of the two repositories are called and how long
+   they live.
+2. Where does a release image of the platform come from while the pin names a
+   commit that is not on its main? (no register number)
+3. Which format, lint and type tools check the extension? D81 covers the web
+   app only.
 4. What the sister project's experience changes here. It has not been asked.
 5. Are stack tests run on every pull request or before a release only?
 6. At which path `datasets.json` is committed (§1;
    TA §contracts/dataset-snapshot).
+7. What is done about the 7 audit findings in the web toolchain (2 low, 3
+   moderate, 1 high, 1 critical), whose fixes are new major versions?
+   (open: O101)
 
 ## Closing evidence
 
-From the spike (steps 0, 1 and 7): the pinned commit; commands and time from a
-clean checkout to a healthy server with the extension loaded; every manual
-fix.
+Produced by the spike (steps 0 and 1): the pinned commit; commands and time to
+a healthy server with the extension loaded; every manual fix. The layout of
+section 1 is in the tree.
 
 Then, at the gate of part 1, the static site: the `web` and content targets
 green locally and in CI on one commit, with their run times; a deliberately
@@ -266,6 +303,10 @@ that need the platform are shown green on real code at part 2.
 
 ## Changelog
 
+- v0.5 · 2026-12-25 · From spike steps 0, 1, 8 and 9: the layout as it is; the pin in `PLATFORM_REF` on the platform's
+  `batch-4/public` branch (D72); how the first platform change went, through issue 2836 to the platform's own batch
+  (D77); the local environment with nothing scheduled (D80); Caddy and Pillow approved (D78) and the web app's tools
+  (D81), with the toolchain being built and not built.
 - v0.4 · 2026-12-25 · The jobs are the platform's job definitions, triggered
   by a small process of ours until the platform schedules them in its public
   mode, with its place in the layout and the local environment (D54, closes

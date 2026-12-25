@@ -1,7 +1,7 @@
 # RFC-002 — The pages' API: conventions, errors, paging, caching, versioning
 
-> **Status** · Draft v0.4  
-> **TA anchor** · TA §contracts/read-api · TA §contracts/route-table · TA §contracts/evidence-record · TA §constraints/rights-never-inferred · TA §constraints/own-origin-only  
+> **Status** · Draft v0.5  
+> **TA anchor** · TA §contracts/read-api · TA §contracts/route-table · TA §contracts/public-posture · TA §contracts/evidence-record · TA §constraints/rights-never-inferred · TA §constraints/own-origin-only  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-017](RFC-017-the-spike.md), RFC-011 (tiles), RFC-014 (sources), RFC-015 (the web application), ADR-003, PA §promises/open-data-with-terms  
 > **Closes into** · ADR (pending)  
 > **Closing slice** · Part 2, the data side  
@@ -24,7 +24,9 @@ caching part of the contract, not a later tuning. D-numbers are rows of the
 
 Paths to platform code below are relative to `src/podcast_scraper/` in
 the platform repository at commit `d518d9317`. They are readings, not
-runs.
+runs. What has run is the spike's ([RFC-017](RFC-017-the-spike.md), steps 6,
+8, 9, 11 and 13), and TA §contracts/route-table holds what the served routes
+send.
 
 ## Use cases
 
@@ -76,6 +78,10 @@ The platform's shape is kept: a JSON body with `detail`.
 | A filtered collection matches nothing | 200 with an empty list |
 | A parameter is malformed or out of bounds | 422, with the platform's list of errors (`server/app.py:730-740`) |
 | The database is not reachable | 503 |
+| The public posture without the platform's served-from-rows setting | 503 from the platform, on every route (section 10) |
+
+The built routes' own 404 and 503 say `no-store`. A 422 that the platform
+writes, for a parameter that fails validation, carries no cache header.
 
 A page treats any other answer than 200 as "data unavailable", so no
 error codes of Bathys's own are needed.
@@ -160,6 +166,10 @@ of this RFC.
 A layer that shows the whole Earth draws density, not a million points.
 The cap and the cells are what make that so.
 
+Two built routes cap without saying so: route 8 and route 14 return at most
+a count fixed in code and have no `truncated` field (TA
+§contracts/route-table, "The served routes").
+
 ### 5. Daily maps: picture tiles and a value
 
 The map does not travel as data. At the fine grid it is about 90 MB a day
@@ -168,7 +178,7 @@ The map does not travel as data. At the fine grid it is about 90 MB a day
 - route 3 is the day's frame: the revision, the unit, the product state,
   the colour scale and the evidence, because a picture carries none;
 - route 18 serves the picture tiles of that revision, which the daily job
-  rendered;
+  renders (as built, a command run by hand, D80);
 - route 19 answers the value under the cursor, one cell at a time;
 - route 20 says which days exist;
 - route 22 serves the globe picture of Pulse for a revision (proposed in
@@ -176,13 +186,13 @@ The map does not travel as data. At the fine grid it is about 90 MB a day
 
 One OISST variable and one day are 42 tiles
 ([RFC-011](RFC-011-tiles.md) §3). Surface currents and chlorophyll travel the
-same way once their sources' terms are read (D30; D19). Their size in bytes and the latency of
-the calls are not measured; the spike measures them
-([RFC-017](RFC-017-the-spike.md), step 9).
+same way once their sources' terms are read (D30; D19). Sizes, latencies and a
+30-day scrub of temperature are measured on a laptop
+([RFC-017](RFC-017-the-spike.md), step 9, and its
+[findings](../wip/findings/spike-step-9.md)); no phone, slow link or shared
+cache is.
 
-The platform installs no compression middleware (`server/app.py`,
-searched for `GZip`, none found). The web server or the delivery network
-compresses the JSON answers, and the spike checks that it does. A PNG tile
+The platform compresses nothing, and the web server does (step 8). A PNG tile
 is already compressed.
 
 ### 6. Cache headers
@@ -212,9 +222,19 @@ from a cache ([RFC-011](RFC-011-tiles.md) §3).
 
 The frame and the value of a final day are not `immutable`: their
 addresses have no revision, and a correction reaches them.
-`stale-while-revalidate` covers the daily classes, so a reader never waits on a refresh. A retraction or correction is
-visible within the shared lifetime; a purge on write is a delivery
+`stale-while-revalidate` is proposed for the daily classes, so that a reader
+never waits on a refresh; no served route sends it. A retraction or correction
+is visible within the shared lifetime; a purge on write is a delivery
 network matter and is not assumed.
+
+**As built** (TA §contracts/route-table): the served JSON answers carry `ETag`
+and `Cache-Control` in the classes above and answer 304 to `If-None-Match`.
+Route 17 says `no-store`. A route's own errors say `no-store`; a validation
+422 written by the platform does not (section 2). One served path departs from
+all of this: the prototype's temperature read, `/oisst/{day}`, which is not a
+route of the contract. It checks no dataset's `show` and sends neither
+`Cache-Control` nor `ETag`. It is removed before anything is public (TA
+§contracts/open-points).
 
 An `ETag` computed from the body saves bytes and not database reads. The
 shared cache is what saves the reads.
@@ -247,7 +267,10 @@ value without them to hand.
 
 ### 9. The OpenAPI description
 
-The description is generated from the code, never written by hand:
+The description is generated from the code, never written by hand. The spike
+generated it once and compared its paths, parameters and field names with TA
+by a script ([findings](../wip/findings/spike-step-9.md)); no committed
+description and no contract test exist. The proposal:
 
 - every route declares a response model, which prototype 02's route does
   not yet do;
@@ -261,20 +284,33 @@ The description is generated from the code, never written by hand:
 The application serves its schema at FastAPI's default address
 (`server/app.py:888` sets none). The edge does not forward it.
 
-### 10. What the edge forwards
+### 10. The public posture, and what the edge forwards
 
-`GET` requests under `/api/app/ocean/`, and nothing else of the
-platform's API (owner, 2026-12-24), with one proposed addition that D33
-needs: the share pictures of events, which the platform draws outside that
-prefix (under `/og/`; TA §contracts/event-share-picture). Such a picture is
-one per event and shows no more than the event's page does. Its cache
-lifetime has to let a retraction through, so it is not `immutable` unless its
-address carries a revision. How the platform's seam addresses and caches it
-is not verified. The public posture also mounts
-health, version and account routes (`server/app.py:259-300`), and a
-metrics endpoint when metrics are on (`server/app.py:628-690`); none of
-them, nor the schema, is forwarded. Analytics (RFC-009) is another
-service and another line of the edge's list.
+The server runs in the platform's public posture with one setting that states
+its corpus is served from rows; without it every route of the extension
+answers 503, from a platform guard that an extension cannot opt out of. TA
+§contracts/public-posture holds the settings and what they cost, and step 8
+and step 12 ran them.
+
+The edge forwards `GET` under `/api/app/ocean/`, and nothing else of the
+platform's API (owner, 2026-12-24). Every other path under `/api/` and `/og/`
+answers 404 there: the schema, account, health, version and metrics addresses
+answer on the server itself. The local web server also lets `HEAD` through,
+which the platform answers 405. Besides forwarding, the web server does what
+the platform does not (step 8):
+
+- it strips the cross-origin headers, since the platform grants `localhost`
+  and other local origins;
+- it compresses;
+- it answers the one event shell for every address under `/atlas/event/`
+  ([RFC-015](RFC-015-web-application.md) §3).
+
+An event's share picture is route 24, under the `ocean` prefix that the edge
+already forwards (D79; TA §contracts/event-share-picture). It shows no more
+than the event's page does. Its cache lifetime has to let a retraction
+through, so it is not `immutable` unless its address carries a revision. It is
+not built. Analytics (RFC-009) is another service and another line of the
+edge's list.
 
 ## Who may call the routes
 
@@ -305,7 +341,7 @@ The platform installs its cross-origin middleware on the whole
 application, with a configured list of web origins plus three fixed
 origins of a native app shell, all on the local host
 (`server/app.py:570-586`, `:600-625`). Bathys needs none of them, so the
-edge removes cross-origin headers from what it forwards. The platform's
+edge removes cross-origin headers from what it forwards (run, step 8). The platform's
 cross-site check covers writes made with a session cookie, not `GET`
 (`server/app_csrf.py`). No rate limit on reads was found in the platform.
 
@@ -316,7 +352,8 @@ a source only where its `show` field allows it. A limit slows a copier; a
 route that never holds the data ends the matter. So:
 
 - a record or value whose dataset is `no` or `to_verify` is not returned,
-  whatever the request;
+  whatever the request (the built routes return only `yes`, so `conditional`
+  is left out too);
 - derived figures (regional means, detections, record counts) are
   returned in place of source rows wherever a page draws no more than
   that;
@@ -345,7 +382,7 @@ The limits are by design:
 7. No token and no bot challenge in V1.
 
 This RFC adds how: the edge forwards `GET` under `/api/app/ocean/` only
-and sends no cross-origin headers; the caps of section 4; a rights check
+and sends no cross-origin headers (section 10); the caps of section 4; a rights check
 that reads the dataset's `show` field; the cache classes of section 6; and
 a rate and burst limit per address set from measurement. It proposes no
 `Origin` or `Referer` check.
@@ -403,6 +440,8 @@ what it can against a local edge.
 
 ## Trade-offs
 
+- Bathys states a setting about a corpus it does not have, so that its routes
+  answer in the public posture (section 10).
 - A retraction can stay visible for the shared lifetime.
 - Caps and cells make the record layers coarser than the data held.
 - Without a token or challenge, a patient script copies what the routes
@@ -423,20 +462,23 @@ what it can against a local edge.
 3. Who may call the routes beyond Bathys's pages is still to be decided
    (OQ-15). This proposal offers no one else support.
 4. Are types for the web app generated from the schema? That needs a new
-   development dependency and its approval; D23 covers the web framework and
-   what the extension needs.
+   development dependency and its approval; D23 and D81 do not name one.
+5. Is the served-from-rows setting kept for good, or does the platform let an
+   extension's routes pass its guard? No issue is open
+   (TA §contracts/open-points).
 
 ## Closing evidence
 
-From the spike ([RFC-017](RFC-017-the-spike.md), steps 8 and 9): the
+Produced by the spike ([RFC-017](RFC-017-the-spike.md), steps 8 and 9): the
 routes that answer in the public posture, the cross-origin and
 compression headers as sent, routes 3, 18, 19 and 20 served for stored
 days with their sizes and latencies, a timed 30-day scrub with its request
-count, and a schema generated and compared.
+count, and a schema generated and compared once.
 
-From Part 2: the contract test green for every route; size and latency
-per route on the gating phone over a slow link; and the measurements under
-"What must be measured".
+From Part 2: the contract test green for every route, from a committed
+description; the prototype's path removed; size and latency per route on the
+gating phone over a slow link; and the measurements under "What must be
+measured".
 
 ## How this closes
 
@@ -454,6 +496,11 @@ per route on the gating phone over a slow link; and the measurements under
 
 ## Changelog
 
+- v0.5 · 2026-12-25 · From spike steps 6, 8, 9, 11, 12 and 13: the public posture needs the served-from-rows setting; the
+  web server forwards only the `ocean` routes, strips cross-origin headers and compresses; `GET`, with `HEAD` passing
+  locally; errors and caching as the built routes send them, a validation 422 without `no-store`; the prototype's path
+  departs and is removed before anything is public. The share picture is route 24 under the `ocean` prefix (D79); no
+  committed schema or contract test exists.
 - v0.4 · 2026-12-25 · `1982-2011` is the default baseline, the reader's choice
   travels in the address, and routes 6, 7 and 8 take the parameter (D59); the
   open question on the default removed.
