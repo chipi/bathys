@@ -14,7 +14,7 @@
   "curio": "Tagged whales timed their migration to the ten-year average of the spring bloom, not to that year's.",
   "lede": "Blue whales of the eastern North Pacific feed on krill along the west coast of North America from about May to November, some as far as British Columbia and the Gulf of Alaska. In winter many move south along Baja California to the Gulf of California and toward the Costa Rica Dome, a permanent upwelling off Central America. Some stay south all year. They do not travel between the Arctic and the Antarctic.",
   "why": "Tagged whales time their journey to the long-term average of the spring bloom, which suggests memory (Abrahms et al. 2019); hydrophones show arrival shifting with the previous season's temperature and krill (Szesciorka et al. 2020). We have found no study that reconciles them. Winter movements suggest the whales feed all year, unlike gray and humpback whales, though that is not established.",
-  "data": "Satellite-tag tracks are published on Movebank (DOI 10.5441/001/1.5ph88fk2, CC0 per its DataCite record): a real track can replace this corridor.",
+  "data": "The route drawn is a schematic corridor of whales tagged off California, not a track. Satellite-tag tracks from 1993 to 2007 are published on Movebank (DOI 10.5441/001/1.5ph88fk2, CC0 per its DataCite record) and are not drawn here.",
   "pic": "blue",
   "facts": [
     {
@@ -258,6 +258,18 @@
       "label": "Cascadia Research: Mate et al. 1999, movements of North Pacific blue whales (abstract)",
       "url": "https://cascadiaresearch.org/publications/movements-north-pacific-blue-whales-during-feeding-season-southern-california-and/",
       "kind": "source"
+    },
+    {
+      "id": "s32",
+      "label": "Bay Nature, 16 June 2020: a possible record number of blue whales at the Farallones",
+      "url": "https://baynature.org/2020/06/16/a-possible-record-number-of-blue-whales-visit-the-farallones/",
+      "kind": "source"
+    },
+    {
+      "id": "s33",
+      "label": "Mate et al., Movebank data: blue whale satellite tracks in the Northeast Pacific (DataCite record)",
+      "url": "https://api.datacite.org/dois/10.5441/001/1.5ph88fk2",
+      "kind": "source"
     }
   ],
   "relations": [],
@@ -271,8 +283,8 @@
     "6": "Southern California Bight",
     "7": "Southern and central California",
     "8": "Peak feeding off California",
-    "9": "Peak feeding, some to Oregon and Washington",
-    "10": "Peak feeding, some to Oregon and Washington",
+    "9": "Peak feeding, some to Oregon, Washington and farther north",
+    "10": "Peak feeding, some to Oregon, Washington and farther north",
     "11": "Departure, mid-October to mid-November, varying by whale",
     "12": "Gulf of California: whales with young calves from December"
   },

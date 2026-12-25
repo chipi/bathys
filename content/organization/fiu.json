@@ -7,12 +7,12 @@
   "years": "1965–",
   "colour": "#f78fb3",
   "short": "FIU",
-  "curio": "Owns an underwater laboratory, 60 feet down off the Florida Keys.",
+  "curio": "Owns an underwater laboratory, 63 feet down off the Florida Keys.",
   "lede": "A public research university with its main campus in Westchester, Florida. It runs Aquarius, an underwater laboratory in the Florida Keys.",
   "about": [
     "Florida International University is a public research university. The Florida Legislature founded it in 1965, and it opened to students in 1972.",
     "Aquarius was deployed by the National Oceanic and Atmospheric Administration in 1993. In 2012 planned federal budget cuts threatened to bring it to the surface. The university stepped in to run it in 2013 and took full ownership a year later.",
-    "The laboratory rests about 60 feet down in the Florida Keys, where aquanauts make it a temporary home. The university describes it as an underwater observatory for monitoring the health of the ocean."
+    "The laboratory rests about 63 feet down in the Florida Keys, where aquanauts make it a temporary home. The university describes it as an underwater observatory for monitoring the health of the ocean."
   ],
   "facts": [
     {
@@ -98,6 +98,12 @@
       "label": "US Census Bureau Geocoder: geographies of 11200 SW 8th St, Miami",
       "url": "https://geocoding.geo.census.gov/geocoder/geographies/address?street=11200+SW+8th+St&city=Miami&state=FL&zip=33199&benchmark=Public_AR_Current&vintage=Current_Current&layers=all&format=json",
       "kind": "agency"
+    },
+    {
+      "id": "s9",
+      "label": "FIU: Aquarius User Manual",
+      "url": "https://environment.fiu.edu/aquarius/missions-research/_assets/aquarius-user-manual.pdf",
+      "kind": "operator"
     }
   ],
   "relations": []

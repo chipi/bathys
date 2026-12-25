@@ -203,6 +203,12 @@
       "label": "UNESCO World Heritage List dataset, record 1",
       "url": "https://data.unesco.org/explore/dataset/whc001/",
       "kind": "source"
+    },
+    {
+      "id": "s23",
+      "label": "Galapagos Conservation Trust: the impact of El Niño on marine iguanas, part 2",
+      "url": "https://galapagosconservation.org.uk/investigating-the-impact-of-el-nino-on-marine-iguanas-part-2/",
+      "kind": "source"
     }
   ],
   "relations": [

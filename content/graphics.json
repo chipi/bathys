@@ -77,7 +77,7 @@
     "style": "ink and wash",
     "name": "Humpback whale",
     "sci": "Megaptera novaeangliae",
-    "look": "Pectoral fins up to 30 percent of the body's length, knobs on the head, a small dorsal fin on a hump.",
+    "look": "Pectoral fins up to about 30 percent of the body's length, knobs on the head, a small dorsal fin on a hump.",
     "tool": "image model",
     "date": "2026-12-24",
     "reference": {
@@ -171,13 +171,13 @@
       [
         3,
         4,
-        "Antarctica · January to March",
+        "Antarctica · the southern summer",
         "The feast: krill in cold water, building fat for the year"
       ],
       [
         53,
         4,
-        "French Polynesia · July to November",
+        "French Polynesia · from July",
         "The fast: warm, calm water close to shore, a calf, and little food"
       ]
     ],
@@ -252,7 +252,7 @@
       [
         0,
         0,
-        "Summer, inland",
+        "Summer, inland (the long-standing pattern)",
         "Haro Strait and the San Juan Islands: hunting Chinook salmon bound for the Fraser River"
       ],
       [

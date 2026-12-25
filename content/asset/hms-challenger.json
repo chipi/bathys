@@ -6,8 +6,10 @@
   "status": "historic",
   "years": "1858–1921",
   "start_year": {
-    "year": 1861,
-    "sources": []
+    "year": 1858,
+    "sources": [
+      "s6"
+    ]
   },
   "end_year": {
     "year": 1921,
@@ -77,6 +79,12 @@
       "id": "s5",
       "label": "Science Museum Group: HMS Challenger",
       "url": "https://collection.sciencemuseumgroup.org.uk/people/cp78215",
+      "kind": "museum"
+    },
+    {
+      "id": "s6",
+      "label": "Royal Museums Greenwich: HMS Challenger, how to design a research ship",
+      "url": "https://www.rmg.co.uk/stories/maritime-history/how-design-research-ship-building-hms-challenger",
       "kind": "museum"
     }
   ],

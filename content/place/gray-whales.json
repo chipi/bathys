@@ -12,9 +12,9 @@
     ]
   },
   "curio": "About 840 calves passed the counting point in 2018; 60 in 2025; 89 in 2026.",
-  "lede": "Eastern North Pacific gray whales feed on the shallow seafloor of the northern Bering and Chukchi Seas in summer, then swim the length of the North American coast to give birth in the warm, sheltered lagoons of Baja California. NOAA gives the round trip as about 10,000 miles, in some cases upwards of 14,000. They travel close to shore, which is how they are counted each winter from Granite Canyon, south of Monterey.",
+  "lede": "Eastern North Pacific gray whales feed on the shallow seafloor of the northern Bering and Chukchi Seas in summer, then swim the length of the North American coast to give birth in the warm, sheltered lagoons of Baja California. NOAA's figures for the round trip run from about 16,000 to 19,000 km, and in some cases more than 22,000. They travel close to shore, which is how they are counted each winter from Granite Canyon, south of Monterey.",
   "why": "The Arctic shelf in summer feeds a bottom feeder for the whole year. Why the whales winter so far south is not settled: warm calm water for calves and distance from killer whales are among the ideas. The population fell from about 27,000 in 2015/16 to about 13,000 in 2024/25; a 2023 study ties its swings up to 2022 to food on the Arctic seafloor and to sea ice; the 2025/26 estimate is higher, and the agency itself treats the rise with caution.",
-  "data": "No open track file found; one northbound track to the Bering Sea, of the whale María (sex unknown), is published as a figure. NOAA's pages give about 10,000 to 14,000 miles for the round trip. Abundance and calf numbers are model estimates with wide ranges.",
+  "data": "No open track file found; one northbound track to the Bering Sea, of the whale María (sex unknown), is published as a figure. NOAA's pages give about 16,000 to 19,000 km for the round trip, in some cases more than 22,000. Abundance and calf numbers are model estimates with wide ranges.",
   "pic": "gray",
   "facts": [
     {
@@ -128,12 +128,6 @@
       "kind": "source"
     },
     {
-      "id": "s10",
-      "label": "Urbán et al. 2021, the whale María",
-      "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.619290/full",
-      "kind": "source"
-    },
-    {
       "id": "s11",
       "label": "McInnes et al. 2024, killer whales in Monterey Bay",
       "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0299291",
@@ -221,6 +215,18 @@
       "id": "s25",
       "label": "Eguchi, Lang and Weller 2026, NOAA-TM-NMFS-SWFSC-742: gray whale calf production 1994–2026",
       "url": "https://library.oarcloud.noaa.gov/noaa_documents.lib/NMFS/SWFSC/TM_NMFS_SWFSC/NOAA-TM-NMFS-SWFSC-742.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s26",
+      "label": "Lang, Eguchi and Weller 2026, NOAA-TM-NMFS-SWFSC-737: abundance of eastern North Pacific gray whales 2025/2026",
+      "url": "https://www.fisheries.noaa.gov/s3/2026-07/lang-2026-abundance-gray-whales.pdf",
+      "kind": "source"
+    },
+    {
+      "id": "s27",
+      "label": "US Marine Mammal Commission: western North Pacific gray whales",
+      "url": "https://www.mmc.gov/priority-topics/species-of-concern/western-north-pacific-gray-whales/",
       "kind": "source"
     }
   ],

@@ -423,13 +423,18 @@
       "id": "s84",
       "label": "Araya and Gooday 2018, Zootaxa: a xenophyophore on the Chilean margin (abstract, Europe PMC record)",
       "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=xenophyophore%20AND%20%22500%20m%22&resultType=core&format=json&pageSize=50"
+    },
+    {
+      "id": "s85",
+      "label": "NOAA Ocean Exploration: From data to discovery, unlocking ocean secrets with eDNA",
+      "url": "https://oceanexplorer.noaa.gov/news/from-data-to-discovery-unlocking-ocean-secrets-with-edna/"
     }
   ],
   "terms": [
     {
       "id": "gl-abyssal-plain",
       "t": "Abyssal plain",
-      "d": "The flat, sediment-covered floor of the deep ocean, mostly 3,000 to 6,000 m down. With the hills around them, these plains make up much of the deep seafloor."
+      "d": "The flat, sediment-covered floor of the deep ocean, mostly 4,000 to 6,000 m down. With the hills around them, these plains make up much of the deep seafloor."
     },
     {
       "id": "gl-abyssal-zone",
@@ -455,7 +460,7 @@
       "id": "gl-argo-program",
       "t": "Argo program",
       "short": "Argo programme",
-      "d": "Approximately 4,000 autonomous profiling floats distributed across the global ocean. Each dives to 2,000m, collects temperature and salinity profiles, surfaces to transmit data via satellite, repeats every 10 days. 30+ contributing nations."
+      "d": "Approximately 4,000 autonomous profiling floats distributed across the global ocean. Each dives to 2,000m, collects temperature and salinity profiles, surfaces to transmit data via satellite, repeats every 10 days. 30 countries operate floats."
     },
     {
       "id": "gl-auv",
@@ -479,7 +484,7 @@
       "id": "gl-bathypelagic-zone",
       "t": "Bathypelagic zone",
       "short": "Midnight zone",
-      "d": "The ocean depth zone from 1,000m to 4,000m. The midnight zone. No sunlight. Bioluminescence is the primary light source. Anglerfish, dragonfish, giant squid.",
+      "d": "The ocean depth zone from 1,000m to 4,000m. The midnight zone. No sunlight. Bioluminescence is the primary light source. Anglerfish, dragonfish.",
       "see": [
         "gl-depth-zone"
       ]
@@ -487,7 +492,7 @@
     {
       "id": "gl-biological-pump",
       "t": "Biological pump",
-      "d": "The process by which carbon transfers from the ocean surface to the deep ocean via sinking organic matter. One of the most important climate-regulating mechanisms on Earth."
+      "d": "The process by which carbon transfers from the ocean surface to the deep ocean via sinking organic matter. It helps regulate the amount of carbon dioxide in the atmosphere."
     },
     {
       "id": "gl-bioluminescence",
@@ -522,7 +527,7 @@
     {
       "id": "gl-coral-triangle",
       "t": "Coral Triangle",
-      "d": "Tropical Indo-Pacific region covering Indonesia, Malaysia, Philippines, Papua New Guinea, Timor-Leste, Solomon Islands. Over 75% of all known coral species and 3,000+ fish species. The most biodiverse marine region on Earth."
+      "d": "Tropical Indo-Pacific region covering Indonesia, Malaysia, Philippines, Papua New Guinea, Timor-Leste, Solomon Islands. Over 75% of all known coral species and 3,000+ reef fish species. The most biodiverse marine region on Earth."
     },
     {
       "id": "gl-depth-zone",
@@ -538,7 +543,7 @@
     {
       "id": "gl-edna",
       "t": "eDNA (Environmental DNA)",
-      "d": "Genetic material taken from water, sediment or air rather than from an organism. It can show many species that are present without catching any, though not all."
+      "d": "Genetic material taken from water, sediment, soil or air rather than from an organism. It can show many species that are present without catching any, though not all."
     },
     {
       "id": "gl-endemic",
@@ -549,7 +554,7 @@
       "id": "gl-epipelagic-zone",
       "t": "Epipelagic zone",
       "short": "Sunlit zone",
-      "d": "The ocean depth zone 0–200m. The sunlit zone. Where almost all marine photosynthesis occurs. Home to coral reefs, most commercial fish, and the phytoplankton producing half of Earth's oxygen."
+      "d": "The ocean depth zone 0–200m. The sunlit zone. Where almost all marine photosynthesis occurs. Home to coral reefs and to the phytoplankton that produce about half of Earth's oxygen. It is essential for fisheries."
     },
     {
       "id": "gl-gebco",
@@ -647,7 +652,7 @@
     {
       "id": "gl-xenophyophore",
       "t": "Xenophyophore",
-      "d": "A giant single-celled foraminiferan of the deep seafloor, up to 20 cm across, among the largest single cells known. Found from about 500 m to the trenches."
+      "d": "A giant single-celled foraminiferan of the deep seafloor, up to 25 cm across, among the largest single cells known. Found from about 500 m to the trenches."
     }
   ]
 }

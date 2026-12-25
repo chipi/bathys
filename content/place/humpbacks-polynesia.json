@@ -12,9 +12,9 @@
     ]
   },
   "curio": "A survey that searched mostly inshore saw 83 percent of its whales within 2 km of the shore.",
-  "lede": "Humpbacks that feed in Antarctic waters through the southern summer swim north to breed and calve in the warm, clear lagoons of Moorea, Tahiti and Rurutu from about July to November. Photo-identification has matched whales from Moorea and Rurutu with New Caledonia, Tonga and the Cook Islands. No satellite track from French Polynesia has been published, so the southern leg is drawn as a schematic.",
+  "lede": "Humpbacks that feed in Antarctic waters through the southern summer swim north to breed and calve in the warm waters around the Society, Austral and Tuamotu-Gambier islands. The government's leaflet has them arriving from July to the end of October, and its season for approaching them runs from 20 July to 20 November. Photo-identification has matched whales from Moorea and Rurutu with New Caledonia, Tonga and the Cook Islands. We found no published satellite track from French Polynesia, so the southern leg is drawn as a schematic.",
   "why": "Why they travel so far to breed is not settled. Warm water may let a calf put more energy into growth, and killer whales are scarcer in the tropics. The Oceania whales are recovering slowly from whaling, and French Polynesia's waters have been a marine mammal sanctuary since 2002.",
-  "data": "Only the breeding grounds are tied to sources; the southern leg is a schematic. The owner's own photos from French Polynesia will replace this one.",
+  "data": "Only the breeding grounds are tied to sources; the southern leg is a schematic.",
   "pic": "humpback",
   "facts": [
     {
@@ -44,7 +44,7 @@
     {
       "key": "status",
       "label": "Status",
-      "value": "Oceania: Endangered",
+      "value": "Oceania: Endangered (assessed 2008)",
       "sources": [
         "s3"
       ]
@@ -172,23 +172,41 @@
       "label": "Te Mana o Te Moana: humpback whales are back in French Polynesia (archive copy)",
       "url": "https://web.archive.org/web/20260906000929/https://www.temanaotemoana.org/en/humpback-whales-are-back-in-french-polynesia/",
       "kind": "source"
+    },
+    {
+      "id": "s18",
+      "label": "XTERRA Planet: Following the Call of Moorea's Humpback Whales (Michael Poole interview, undated)",
+      "url": "https://xterraplanet.com/story/following-the-call-of-the-humpback-in-moorea",
+      "kind": "source"
+    },
+    {
+      "id": "s19",
+      "label": "Griffith University, 2024: future climate impacts put whale diet at risk",
+      "url": "https://news.griffith.edu.au/2024/05/20/future-climate-impacts-put-whale-diet-at-risk/",
+      "kind": "source"
+    },
+    {
+      "id": "s20",
+      "label": "Capella et al. 2018, Endangered Species Research: killer whale attacks on humpback whales (abstract)",
+      "url": "https://int-res.com/abstracts/esr/v37/p207-218",
+      "kind": "source"
     }
   ],
   "relations": [],
   "route": "humpback",
   "months": {
-    "1": "Feeding in Antarctic waters",
-    "2": "Feeding in Antarctic waters",
-    "3": "Feeding in Antarctic waters",
+    "1": "Feeding in Antarctic waters (inferred)",
+    "2": "Feeding in Antarctic waters (inferred)",
+    "3": "Feeding in Antarctic waters (inferred)",
     "4": "North through the Southern Ocean (inferred)",
     "5": "North through the Southern Ocean (inferred)",
-    "6": "First arrivals at Rurutu",
+    "6": "North through the Southern Ocean (inferred)",
     "7": "Arrivals in the Society Islands",
     "8": "Breeding and calving, Moorea, Tahiti, Rurutu",
     "9": "Breeding and calving",
     "10": "Breeding and calving",
-    "11": "Leaving south",
-    "12": "In transit south"
+    "11": "Approach season ends 20 November; departure south (inferred)",
+    "12": "In transit south (inferred)"
   },
   "phases": [
     [
@@ -220,7 +238,7 @@
       ]
     ],
     [
-      "South",
+      "South (inferred)",
       "#8a7fb0",
       [
         11,
@@ -239,7 +257,7 @@
     [
       5,
       "The leg we cannot draw",
-      "No track from French Polynesia has been published.",
+      "We found no published satellite track from French Polynesia.",
       8,
       0
     ]
@@ -277,11 +295,11 @@
       11
     ],
     [
-      6,
       7,
       8,
       9,
-      10
+      10,
+      11
     ],
     [
       11

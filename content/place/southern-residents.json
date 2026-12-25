@@ -116,12 +116,6 @@
       "kind": "source"
     },
     {
-      "id": "s8",
-      "label": "Hanson et al. 2021, PLoS ONE: winter diet",
-      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0247031",
-      "kind": "source"
-    },
-    {
       "id": "s9",
       "label": "Fearnbach et al. 2011: size from the air",
       "url": "https://www.int-res.com/journals/esr/articles/esr00330",
@@ -285,6 +279,14 @@
         3,
         4,
         5
+      ]
+    ],
+    [
+      "Outer approaches and shifting",
+      "#8a7fb0",
+      [
+        6,
+        7
       ]
     ]
   ],
