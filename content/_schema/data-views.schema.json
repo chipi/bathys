@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bathys:data-views",
+  "title": "Data views",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "name"],
+    "additionalProperties": false,
+    "properties": {
+      "id": { "$ref": "bathys:common#/$defs/slug" },
+      "name": { "$ref": "bathys:common#/$defs/text" }
+    }
+  }
+}

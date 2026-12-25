@@ -1,0 +1,32 @@
+{
+	"plate-fish": {
+		"file": "img/graphics/plate-fish.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"reference": {
+			"file": "a research note"
+		}
+	},
+	"science-test-open": {
+		"file": "img/graphics/science-test-open.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"reference": {
+			"file": "a research note"
+		}
+	},
+	"story-test-open": {
+		"file": "img/graphics/story-test-open.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"reference": {
+			"file": "a research note"
+		}
+	}
+}

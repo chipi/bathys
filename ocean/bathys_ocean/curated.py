@@ -59,6 +59,10 @@ def _date(value: str | None) -> date | None:
     return None if value is None else date.fromisoformat(value)
 
 
+def _year(value: dict[str, Any] | None, month: int, day: int) -> date | None:
+    return None if value is None else date(value["year"], month, day)
+
+
 def _record(kind: str, document: dict[str, Any]) -> dict[str, Any]:
     position = document.get("position") or {}
     geometry = document.get("geometry")
@@ -72,11 +76,26 @@ def _record(kind: str, document: dict[str, Any]) -> dict[str, Any]:
         **_bounds(geometry),
         "depth_m": document.get("depth_m", document.get("depth")),
         "position_precision": position.get("precision"),
-        "date_start": _date(document.get("date_start")),
-        "date_end": _date(document.get("date_end")),
+        # The columns hold days: a year is stored as its first and its last.
+        "date_start": _year(document.get("start_year"), 1, 1),
+        "date_end": _year(document.get("end_year"), 12, 31),
         "record_hash": record_hash(document),
         "external_id": document.get("external_id"),
     }
+
+
+def _folders(root: Path) -> list[Path]:
+    """The folders whose files become rows."""
+    folders = sorted(p for p in root.iterdir() if p.is_dir() and p.name[0] not in "_.")
+    kinds_file = root / "_schema" / "kinds.json"
+    if not kinds_file.is_file():
+        return folders
+    kinds = json.loads(kinds_file.read_text("utf-8"))
+    unknown = [p.name for p in folders if p.name not in kinds["catalogue"] + kinds["written"]]
+    if unknown:
+        raise ContentError(f"{root}: folder {unknown[0]!r} is not listed in _schema/kinds.json")
+    # Only the written kinds are left out, by name: a kind left out by mistake would lose its rows.
+    return [p for p in folders if p.name not in kinds["written"]]
 
 
 def read_content(root: Path) -> Content:
@@ -88,7 +107,7 @@ def read_content(root: Path) -> Content:
 
     records: Rows = {}
     relations: Rows = {}
-    for folder in sorted(p for p in root.iterdir() if p.is_dir() and p.name[0] not in "_."):
+    for folder in _folders(root):
         for path in sorted(folder.glob("*.json")):
             name = f"{folder.name}/{path.name}"
             try:

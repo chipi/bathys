@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bathys:feature-article",
+  "title": "Feature article",
+  "allOf": [{"$ref": "bathys:written"}],
+  "required": ["kicker", "title", "dek", "body", "relations", "reviewed"],
+  "properties": {
+    "kicker": { "$ref": "bathys:common#/$defs/text" },
+    "title": { "$ref": "bathys:common#/$defs/text" },
+    "dek": { "$ref": "bathys:common#/$defs/text" },
+    "hero": { "$ref": "bathys:common#/$defs/slug" },
+    "body": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "enum": ["p", "h", "quote", "fig", "afig", "sketch", "chart", "scale", "plate", "map", "season"]
+          }
+        },
+        "allOf": [
+          {
+            "if": { "properties": {"type": {"enum": ["p", "h"]}} },
+            "then": {
+              "type": "object",
+              "required": ["text"],
+              "additionalProperties": false,
+              "properties": { "type": true, "text": {"$ref": "bathys:common#/$defs/text"} }
+            }
+          },
+          {
+            "if": { "properties": {"type": {"enum": ["quote"]}} },
+            "then": {
+              "type": "object",
+              "required": ["text", "who"],
+              "additionalProperties": false,
+              "properties": {
+                "type": true,
+                "text": { "$ref": "bathys:common#/$defs/text" },
+                "who": { "$ref": "bathys:common#/$defs/text" }
+              }
+            }
+          },
+          {
+            "if": { "properties": {"type": {"enum": ["fig"]}} },
+            "then": {
+              "type": "object",
+              "required": ["picture", "caption"],
+              "additionalProperties": false,
+              "properties": {
+                "type": true,
+                "picture": { "$ref": "bathys:common#/$defs/slug" },
+                "caption": { "$ref": "bathys:common#/$defs/text" }
+              }
+            }
+          },
+          {
+            "if": { "properties": {"type": {"enum": ["afig"]}} },
+            "then": {
+              "type": "object",
+              "required": ["picture", "caption", "labels"],
+              "additionalProperties": false,
+              "properties": {
+                "type": true,
+                "picture": { "$ref": "bathys:common#/$defs/slug" },
+                "caption": { "$ref": "bathys:common#/$defs/text" },
+                "labels": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "prefixItems": [
+                      { "type": "number" },
+                      { "type": "number" },
+                      { "$ref": "bathys:common#/$defs/text" },
+                      { "$ref": "bathys:common#/$defs/text" },
+                      { "enum": ["l", "r"] }
+                    ],
+                    "items": false,
+                    "minItems": 5
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": { "properties": {"type": {"enum": ["sketch", "chart", "scale", "plate", "map", "season"]}} },
+            "then": { "type": "object", "additionalProperties": false, "properties": {"type": true} }
+          }
+        ]
+      },
+      "minItems": 1,
+      "contains": { "properties": {"type": {"const": "quote"}} },
+      "minContains": 0,
+      "maxContains": 2
+    },
+    "relations": {
+      "allOf": [{"$ref": "bathys:common#/$defs/relations"}],
+      "contains": { "properties": {"relation": {"const": "about"}, "to_kind": {"const": "place"}} }
+    }
+  },
+  "unevaluatedProperties": false
+}

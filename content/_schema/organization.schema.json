@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bathys:organization",
+  "title": "Organization",
+  "allOf": [{"$ref": "bathys:entry"}],
+  "required": ["type", "status", "years", "colour"],
+  "properties": {
+    "kind": { "enum": ["igo", "gov", "inst", "found", "net", "co"] },
+    "type": { "$ref": "bathys:common#/$defs/text" },
+    "status": { "enum": ["active", "historic"] },
+    "years": { "type": "string" },
+    "colour": { "type": "string", "pattern": "^#[0-9a-f]{6}$" },
+    "short": { "$ref": "bathys:common#/$defs/text" },
+    "about": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"} },
+    "pic": { "$ref": "bathys:common#/$defs/slug" },
+    "position": { "$ref": "bathys:common#/$defs/position" }
+  },
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,10 @@
+[
+	{
+		"term": "gl-reef",
+		"match": ["reefs?"],
+		"target": {
+			"kind": "science-section",
+			"id": "light"
+		}
+	}
+]

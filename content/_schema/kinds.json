@@ -1,0 +1,4 @@
+{
+  "catalogue": ["mission", "asset", "place", "organization", "species"],
+  "written": ["science-section", "science-article", "story", "feature-article"]
+}

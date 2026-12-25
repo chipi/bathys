@@ -1,0 +1,37 @@
+{
+	"id": "test-fish",
+	"name": "Test Fish",
+	"kind": "fish",
+	"curio": "A curious sentence.",
+	"lede": "A short description.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "20 m",
+			"sources": ["s1"]
+		}
+	],
+	"card": ["depth"],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/",
+			"kind": "report"
+		}
+	],
+	"relations": [
+		{
+			"relation": "lives_at",
+			"to_kind": "place",
+			"to_id": "test-reef"
+		}
+	],
+	"type": "Fish",
+	"scientific_name": {
+		"value": "Piscis probatus",
+		"sources": ["s1"]
+	},
+	"gallery": ["plate-fish", "reef-photo"]
+}

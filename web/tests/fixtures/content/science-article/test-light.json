@@ -1,0 +1,79 @@
+{
+	"id": "test-light",
+	"section": "light",
+	"title": "Light in the test sea",
+	"state": "full",
+	"line": "What light does.",
+	"short": ["One.", "Two.", "Three."],
+	"hero": {
+		"picture": "science-test-open",
+		"alt": "A drawing",
+		"caption": "A caption"
+	},
+	"figs": {
+		"beam": {
+			"alt": "A beam",
+			"marks": [[1, 2]],
+			"keys": [["Beam.", "Light."]],
+			"caption": "A beam of light."
+		}
+	},
+	"parts": [
+		{
+			"h": "Part 1",
+			"ps": ["A paragraph."]
+		},
+		{
+			"h": "Part 2",
+			"ps": ["A paragraph."]
+		},
+		{
+			"h": "Part 3",
+			"ps": ["A paragraph."]
+		},
+		{
+			"h": "Part 4",
+			"ps": ["A paragraph."]
+		},
+		{
+			"h": "Part 5",
+			"fig": "beam"
+		}
+	],
+	"live": {
+		"h": "See it now",
+		"rows": [
+			{
+				"label": "Heat"
+			}
+		],
+		"links": [
+			{
+				"kind": "view",
+				"id": "pulse",
+				"text": "Pulse"
+			}
+		]
+	},
+	"relations": [
+		{
+			"relation": "explains",
+			"to_kind": "place",
+			"to_id": "test-reef"
+		}
+	],
+	"terms": ["gl-reef"],
+	"more": ["test-planned", "test-later"],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/",
+			"kind": "report"
+		}
+	],
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	}
+}

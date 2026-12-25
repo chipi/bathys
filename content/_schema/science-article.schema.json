@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bathys:science-article",
+  "title": "Science article",
+  "allOf": [{"$ref": "bathys:written"}],
+  "required": ["section", "title", "state"],
+  "properties": {
+    "section": { "$ref": "bathys:common#/$defs/slug" },
+    "title": { "$ref": "bathys:common#/$defs/text" },
+    "state": { "enum": ["full", "planned"] },
+    "line": { "$ref": "bathys:common#/$defs/text" },
+    "short": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"}, "minItems": 3, "maxItems": 3 },
+    "hero": {
+      "type": "object",
+      "required": ["picture", "alt", "caption"],
+      "additionalProperties": false,
+      "properties": {
+        "picture": { "$ref": "bathys:common#/$defs/slug" },
+        "alt": { "$ref": "bathys:common#/$defs/text" },
+        "caption": { "$ref": "bathys:common#/$defs/text" }
+      }
+    },
+    "figs": {
+      "type": "object",
+      "maxProperties": 2,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["alt", "marks", "keys", "caption"],
+        "additionalProperties": false,
+        "properties": {
+          "picture": { "$ref": "bathys:common#/$defs/slug" },
+          "alt": { "$ref": "bathys:common#/$defs/text" },
+          "marks": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [{"type": "number"}, {"type": "number"}],
+              "items": false,
+              "minItems": 2
+            }
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [{"$ref": "bathys:common#/$defs/text"}, {"$ref": "bathys:common#/$defs/text"}],
+              "items": false,
+              "minItems": 2
+            }
+          },
+          "caption": { "$ref": "bathys:common#/$defs/text" }
+        }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["h"],
+        "additionalProperties": false,
+        "properties": {
+          "h": { "$ref": "bathys:common#/$defs/text" },
+          "ps": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"} },
+          "list": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"} },
+          "fig": { "$ref": "bathys:common#/$defs/slug" },
+          "quote": {
+            "type": "array",
+            "prefixItems": [{"$ref": "bathys:common#/$defs/text"}, {"$ref": "bathys:common#/$defs/text"}],
+            "items": false,
+            "minItems": 2
+          },
+          "quoteAfter": { "type": "integer" },
+          "head": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"} },
+          "cases": {
+            "type": "array",
+            "items": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"} }
+          },
+          "note": { "$ref": "bathys:common#/$defs/text" }
+        }
+      },
+      "minItems": 5,
+      "maxItems": 7
+    },
+    "live": {
+      "type": "object",
+      "required": ["h", "rows", "links"],
+      "additionalProperties": false,
+      "properties": {
+        "h": { "$ref": "bathys:common#/$defs/text" },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label"],
+            "additionalProperties": false,
+            "properties": { "label": {"$ref": "bathys:common#/$defs/text"} }
+          }
+        },
+        "links": { "$ref": "bathys:common#/$defs/refs" },
+        "note": { "$ref": "bathys:common#/$defs/text" }
+      }
+    },
+    "relations": { "$ref": "bathys:common#/$defs/relations" },
+    "sources": { "minItems": 1 },
+    "terms": { "type": "array", "items": {"$ref": "bathys:common#/$defs/slug"} },
+    "more": { "type": "array", "items": {"$ref": "bathys:common#/$defs/slug"}, "minItems": 2, "maxItems": 4 }
+  },
+  "if": { "required": ["state"], "properties": {"state": {"const": "planned"}} },
+  "then": { "propertyNames": {"enum": ["id", "section", "title", "state", "line"]} },
+  "else": { "required": ["line", "short", "parts", "terms", "more", "sources", "reviewed"] },
+  "unevaluatedProperties": false
+}

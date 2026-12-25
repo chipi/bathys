@@ -1,0 +1,39 @@
+{
+	"id": "test-reef",
+	"name": "Test Reef",
+	"kind": "reef",
+	"curio": "A curious sentence.",
+	"lede": "A short description.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "20 m",
+			"sources": ["s1"]
+		}
+	],
+	"card": ["depth"],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/",
+			"kind": "report"
+		}
+	],
+	"relations": [
+		{
+			"relation": "see_also",
+			"to_kind": "science-article",
+			"to_id": "test-light"
+		}
+	],
+	"where": "Test sea",
+	"pic": "reef-photo",
+	"position": {
+		"lon": 10,
+		"lat": 20,
+		"precision": "approximate",
+		"sources": ["s1"]
+	}
+}

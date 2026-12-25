@@ -2,11 +2,33 @@
 
 import argparse
 import json
+import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
+
+SINGLE_FILES = ("glossary", "pictures", "graphics", "order", "lens", "data-views")
+INLINE_LINK = re.compile(r"\[[^\]]+\]\(([^)]*)\)")
+MARKER = re.compile(r"\{ev:([^}]*)\}")
+SOURCED_VALUES = ("start_year", "end_year", "position", "scientific_name")
+GROUPS = (
+    ("schema", "schema"),
+    ("relation", "reference"),
+    ("fact", "facts with no source"),
+    ("source", "entries with no source"),
+    ("sample", "sample marks"),
+    ("value", "values with no source"),
+    ("where", "places with no 'where'"),
+    ("position", "missing positions"),
+    ("years", "missing years"),
+    ("name", "missing scientific names"),
+    ("review", "pieces not reviewed"),
+    ("piece", "pieces with no source"),
+    ("licence", "missing picture licence fields"),
+)
 
 
 def load(path, faults, where):
@@ -25,12 +47,33 @@ def validators(schema_dir):
     registry = Registry().with_resources(
         (s["$id"], Resource.from_contents(s)) for s in schemas.values()
     )
-    # A kind is a schema file beside the shared "entry" one, so a new kind needs no code.
-    return {
-        kind: Draft202012Validator(s, registry=registry)
-        for kind, s in schemas.items()
-        if kind != "entry"
-    }
+    return {name: Draft202012Validator(s, registry=registry) for name, s in schemas.items()}
+
+
+def schema_faults(validator, document):
+    errors = sorted(validator.iter_errors(document), key=lambda e: list(map(str, e.path)))
+    # A failing shared schema drops what it had evaluated, so every field then also reads as
+    # unexpected.
+    shown = [e for e in errors if e.validator != "unevaluatedProperties"] or errors
+    for error in shown:
+        at = "/".join(map(str, error.path)) or "(root)"
+        message = error.message if len(error.message) < 160 else f"fails '{error.validator}'"
+        yield f"schema: {at}: {message}"
+
+
+def repeats(values):
+    return sorted(value for value, n in Counter(values).items() if n > 1)
+
+
+def strings(node):
+    if isinstance(node, str):
+        yield node
+    elif isinstance(node, dict):
+        for value in node.values():
+            yield from strings(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from strings(value)
 
 
 def sources_faults(entry):
@@ -45,6 +88,351 @@ def sources_faults(entry):
             yield "sample", f"video '{video['title']}' is marked sample"
 
 
+def release_faults(kind, entry):
+    """What a catalogue entry may lack while it is being written, and not in a release."""
+    if kind == "place":
+        if "where" not in entry:
+            yield "where", "the place does not say where it is"
+        if "position" not in entry and "geometry" not in entry:
+            yield "position", "the place has no position or geometry"
+    if kind in ("mission", "asset"):
+        for field in ("start_year", "end_year"):
+            if field not in entry:
+                yield "years", f"no {field}"
+    if kind == "species" and "scientific_name" not in entry:
+        yield "name", "no scientific_name"
+    for field in SOURCED_VALUES:
+        if entry.get(field) and not entry[field]["sources"]:
+            yield "value", f"{field} has no source"
+
+
+def review_faults(document):
+    if not document.get("reviewed"):
+        yield "review", "no review is recorded"
+
+
+def piece_faults(kind, document):
+    if kind == "science-article" and document["state"] == "planned":
+        return
+    if kind == "science-section" and "opener" not in document:
+        return
+    yield from review_faults(document)
+    # A feature article has no list of its own: its sources are its place's.
+    if kind != "feature-article" and not document.get("sources"):
+        yield "piece", "no source is listed"
+
+
+def picture_faults(ident, record):
+    if record.get("own"):
+        return
+    if record["licence_id"].upper().startswith("CC-BY") and "licence_url" not in record:
+        yield "licence", f"{ident}: the licence asks attribution and has no licence_url"
+    if "sha256" not in record:
+        yield "licence", f"{ident}: a picture by others has no sha256"
+    if not record["source_page_url"]:
+        yield "licence", f"{ident}: a picture by others has no source_page_url"
+
+
+def graphic_faults(ident, record):
+    for label in record.get("labels", []):
+        if len(label) < 4 or (label[0] == 0 and label[1] == 0):
+            yield "position", f"{ident}: a label has no position"
+            return
+
+
+class Check:
+    def __init__(self, content, strict):
+        self.content, self.strict = content, strict
+        self.faults, self.counts = [], Counter()
+        schema_dir = content / "_schema"
+        self.schemas = validators(schema_dir)
+        kinds = json.loads((schema_dir / "kinds.json").read_text(encoding="utf-8"))
+        self.catalogue, self.written = kinds["catalogue"], kinds["written"]
+        self.vocabulary = {
+            r["name"]: r
+            for r in json.loads((schema_dir / "relations.json").read_text(encoding="utf-8"))
+        }
+        self.external = (
+            load(schema_dir / "external-ids.json", self.faults, "content/_schema/external-ids.json")
+            or {}
+        )
+        # Every file that is there, and the ones that validate. A file counts as present even when
+        # it does not load, so one fault does not cascade.
+        self.entries, self.singles, self.files = {}, {}, 0
+        self.links = self.facts = 0
+
+    def fault(self, where, message, group=None):
+        self.faults.append(f"{where}: {message}")
+        if group:
+            self.counts[group] += 1
+
+    def read(self, path, schema, where):
+        self.files += 1
+        document = load(path, self.faults, where)
+        if document is None:
+            return None
+        messages = list(schema_faults(self.schemas[schema], document))
+        for message in messages:
+            self.fault(where, message, "schema")
+        return None if messages else document
+
+    def read_all(self):
+        folders = (p for p in self.content.iterdir() if p.is_dir() and p.name != "_schema")
+        for folder in sorted(folders):
+            if folder.name not in self.catalogue + self.written or folder.name not in self.schemas:
+                self.fault(f"content/{folder.name}", "folder has no schema", "schema")
+                continue
+            for path in sorted(folder.glob("*.json")):
+                where = f"content/{folder.name}/{path.name}"
+                self.entries[folder.name, path.stem] = self.read(path, folder.name, where)
+        for name in SINGLE_FILES:
+            path = self.content / f"{name}.json"
+            if path.is_file():
+                self.singles[name] = self.read(path, name, f"content/{name}.json")
+
+    def items(self, name):
+        """The ids a single file holds."""
+        document = self.singles.get(name)
+        if document is None:
+            return set()
+        if name == "glossary":
+            return {term["id"] for term in document["terms"]}
+        if name == "data-views":
+            return {view["id"] for view in document}
+        return set(document)
+
+    def exists(self, kind, ident):
+        if kind == "picture":
+            return ident in self.external.get(kind, []) or ident in self.items("pictures")
+        if kind == "graphic":
+            return ident in self.items("graphics")
+        if kind == "term":
+            return ident in self.items("glossary")
+        if kind == "view":
+            return ident in self.items("data-views")
+        return (kind, ident) in self.entries or ident in self.external.get(kind, [])
+
+    def need(self, where, kind, ident, what=None):
+        if not self.exists(kind, ident):
+            self.fault(where, f"{what or kind} -> {kind}/{ident}: no such record", "relation")
+
+    def picture(self, where, ident, drawings):
+        self.links += 1
+        if self.exists("picture", ident) or (drawings and self.exists("graphic", ident)):
+            return
+        self.fault(where, f"picture '{ident}' has no credit record", "relation")
+
+    def ref(self, where, ref):
+        self.links += 1
+        self.need(where, ref["kind"], ref["id"], "reference")
+
+    def relations(self, where, kind, document):
+        for relation in document.get("relations", []):
+            self.links += 1
+            name, to_kind, to_id = relation["relation"], relation["to_kind"], relation["to_id"]
+            rule = self.vocabulary.get(name)
+            if rule is None:
+                self.fault(where, f"relation '{name}' is not in the vocabulary", "relation")
+            elif not ({kind, "*"} & set(rule["from"]) and {to_kind, "*"} & set(rule["to"])):
+                self.fault(
+                    where, f"relation '{name}' does not join {kind} to {to_kind}", "relation"
+                )
+            if not self.exists(to_kind, to_id):
+                self.fault(
+                    where, f"relation '{name}' -> {to_kind}/{to_id}: no such record", "relation"
+                )
+
+    def repeated(self, where, what, values):
+        for value in repeats(values):
+            self.fault(where, f"{what} '{value}' repeats", "schema")
+
+    def listed_sources(self, where, what, named, listed):
+        for source in named:
+            if source not in listed:
+                self.fault(
+                    where,
+                    f"{what} names source '{source}', which the file does not list",
+                    "relation",
+                )
+
+    def reviewed_file(self, where, document):
+        review = document.get("reviewed")
+        if review and not (self.content.parent / "docs" / "research" / review["file"]).is_file():
+            self.fault(where, f"review file '{review['file']}' is not in docs/research", "relation")
+
+    def inline(self, where, document):
+        for text in strings(document):
+            for target in INLINE_LINK.findall(text):
+                self.links += 1
+                kind, colon, ident = target.partition(":")
+                if not colon or not self.exists(kind, ident):
+                    self.fault(where, f"link ({target}): no such record", "relation")
+
+    def release(self, where, found):
+        if self.strict:
+            for group, message in found:
+                self.fault(where, message, group)
+
+    def entry(self, where, kind, entry):
+        self.repeated(where, "fact key", [f["key"] for f in entry["facts"]])
+        self.repeated(where, "source id", [s["id"] for s in entry["sources"]])
+        keys, listed = {f["key"] for f in entry["facts"]}, {s["id"] for s in entry["sources"]}
+        self.facts += len(entry["facts"])
+        for key in entry["card"]:
+            if key not in keys:
+                self.fault(
+                    where, f"card names fact '{key}', which the entry does not have", "relation"
+                )
+        for fact in entry["facts"]:
+            self.listed_sources(where, f"fact '{fact['key']}'", fact["sources"], listed)
+        for field in SOURCED_VALUES:
+            if entry.get(field):
+                self.listed_sources(where, field, entry[field]["sources"], listed)
+        if "pts" in entry and len(entry.get("labels", [])) != len(entry["pts"]):
+            self.fault(where, "labels and pts differ in number", "relation")
+        self.relations(where, kind, entry)
+        # A choice of picture is a link by id to a credit record, not a relation (RFC-004 §4).
+        if "pic" in entry:
+            self.picture(where, entry["pic"], drawings=False)
+        for picture in entry.get("gallery", []):
+            self.picture(where, picture, drawings=kind == "species")
+        if self.strict:
+            self.release(where, sources_faults(entry))
+            self.release(where, release_faults(kind, entry))
+
+    def piece(self, where, kind, document):
+        listed = [s["id"] for s in document.get("sources", [])]
+        self.repeated(where, "source id", listed)
+        self.relations(where, kind, document)
+        self.reviewed_file(where, document)
+        self.inline(where, document)
+        hero = document.get("hero")
+        if hero:
+            self.picture(where, hero if isinstance(hero, str) else hero["picture"], drawings=True)
+        getattr(self, kind.replace("-", "_"))(where, document, set(listed))
+        self.release(where, piece_faults(kind, document))
+
+    def science_section(self, where, section, listed):
+        for article in section["articles"]:
+            self.links += 1
+            self.need(where, "science-article", article)
+            found = self.entries.get(("science-article", article))
+            if found and found["section"] != section["id"]:
+                self.fault(where, f"article '{article}' names another section", "relation")
+
+    def science_article(self, where, article, listed):
+        self.links += 1
+        self.need(where, "science-section", article["section"], "section")
+        section = self.entries.get(("science-section", article["section"]))
+        if section and article["id"] not in section["articles"]:
+            self.fault(where, f"section '{section['id']}' does not list the article", "relation")
+        for term in article.get("terms", []):
+            self.links += 1
+            self.need(where, "term", term)
+        for other in article.get("more", []):
+            self.links += 1
+            self.need(where, "science-article", other, "more")
+        for figure in article.get("figs", {}).values():
+            if "picture" in figure:
+                self.picture(where, figure["picture"], drawings=True)
+        for ref in article.get("live", {}).get("links", []):
+            self.ref(where, ref)
+
+    def story(self, where, story, listed):
+        order = self.singles.get("order")
+        if order is None or story["collection"] not in [c["id"] for c in order["collections"]]:
+            self.fault(
+                where, f"collection '{story['collection']}' is not in order.json", "relation"
+            )
+        self.repeated(where, "chapter id", [c["id"] for c in story["chapters"]])
+        for key, evidence in story["evidence"].items():
+            self.listed_sources(where, f"evidence '{key}'", evidence["sources"], listed)
+        marked = {key for text in strings(story["chapters"]) for key in MARKER.findall(text)}
+        for key in sorted(marked - story["evidence"].keys()):
+            self.fault(where, f"marker {{ev:{key}}} has no evidence", "relation")
+        for key in sorted(story["evidence"].keys() - marked):
+            self.fault(where, f"evidence '{key}' is marked nowhere", "relation")
+        for refs in story["follow"].values():
+            for ref in refs:
+                self.ref(where, ref)
+
+    def feature_article(self, where, article, listed):
+        place = article["id"]
+        self.need(where, "place", place)
+        about = [
+            (r["to_kind"], r["to_id"]) for r in article["relations"] if r["relation"] == "about"
+        ]
+        if ("place", place) not in about:
+            self.fault(where, f"the article is not about place/{place}", "relation")
+        for block in article["body"]:
+            if "picture" in block:
+                self.picture(where, block["picture"], drawings=True)
+
+    def glossary(self, where, document):
+        ids = [term["id"] for term in document["terms"]]
+        self.repeated(where, "term id", ids)
+        self.repeated(where, "source id", [s["id"] for s in document["sources"]])
+        for term in document["terms"]:
+            for other in term.get("see", []):
+                self.links += 1
+                self.need(where, "term", other, "see")
+        self.reviewed_file(where, document)
+        self.inline(where, document)
+        self.release(where, review_faults(document))
+        if not document["sources"]:
+            self.release(where, [("piece", "no source is listed")])
+
+    def pictures(self, where, document):
+        for ident, record in document.items():
+            self.release(where, picture_faults(ident, record))
+
+    def graphics(self, where, document):
+        for ident, record in document.items():
+            self.release(where, graphic_faults(ident, record))
+
+    def order(self, where, document):
+        for section in document["sections"]:
+            self.need(where, "science-section", section)
+        self.need(where, "story", document["lead_story"], "lead_story")
+        self.repeated(where, "collection id", [c["id"] for c in document["collections"]])
+        for collection in document["collections"]:
+            for story in collection["stories"]:
+                self.need(where, "story", story)
+
+    def lens(self, where, document):
+        for item in document:
+            self.links += 1
+            self.need(where, "term", item["term"])
+            if "target" in item:
+                self.ref(where, item["target"])
+
+    def data_views(self, where, document):
+        self.repeated(where, "view id", [view["id"] for view in document])
+
+    def run(self):
+        self.read_all()
+        for (kind, stem), document in self.entries.items():
+            if document is None:
+                continue
+            where = f"content/{kind}/{stem}.json"
+            if document["id"] != stem:
+                self.fault(where, f"id '{document['id']}' differs from the file name", "schema")
+            if kind in self.catalogue:
+                self.entry(where, kind, document)
+            else:
+                self.piece(where, kind, document)
+        for name, document in self.singles.items():
+            if document is not None:
+                getattr(self, name.replace("-", "_"))(f"content/{name}.json", document)
+
+    def summary(self):
+        counts = ", ".join(f"{label} {self.counts[group]}" for group, label in GROUPS)
+        return (
+            f"{self.files} files, {self.facts} facts, {self.links} links by id; "
+            f"faults: {len(self.faults)} ({counts}); source check {'on' if self.strict else 'off'}"
+        )
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--no-source-check", action="store_true")
@@ -53,111 +441,12 @@ def main():
     )
     args = parser.parse_args()
 
-    faults, counts = [], {"schema": 0, "relation": 0, "source": 0, "fact": 0, "sample": 0}
-
-    def fault(where, message, group=None):
-        faults.append(f"{where}: {message}")
-        if group:
-            counts[group] += 1
-
-    schema_dir = args.content / "_schema"
-    kinds = validators(schema_dir)
-    vocabulary = {
-        r["name"]: r
-        for r in json.loads((schema_dir / "relations.json").read_text(encoding="utf-8"))
-    }
-    external = (
-        load(schema_dir / "external-ids.json", faults, "content/_schema/external-ids.json") or {}
-    )
-
-    entries, files = {}, 0
-    for folder in sorted(p for p in args.content.iterdir() if p.is_dir() and p.name != "_schema"):
-        if folder.name not in kinds:
-            fault(f"content/{folder.name}", "folder has no schema", "schema")
-            continue
-        for path in sorted(folder.glob("*.json")):
-            files += 1
-            where = f"content/{folder.name}/{path.name}"
-            # The file counts as present even when it does not load or validate, so one fault does
-            # not cascade.
-            entries[folder.name, path.stem] = None
-            entry = load(path, faults, where)
-            if entry is None:
-                continue
-            errors = sorted(
-                kinds[folder.name].iter_errors(entry), key=lambda e: list(map(str, e.path))
-            )
-            # A failing shared schema drops what it had evaluated, so every field then also reads as
-            # unexpected.
-            shown = [e for e in errors if e.validator != "unevaluatedProperties"] or errors
-            for error in shown:
-                at = "/".join(map(str, error.path)) or "(root)"
-                message = (
-                    error.message if len(error.message) < 160 else f"fails '{error.validator}'"
-                )
-                fault(where, f"schema: {at}: {message}", "schema")
-            if not errors:
-                entries[folder.name, path.stem] = entry
-
-    def exists(kind, ident):
-        return (kind, ident) in entries or ident in external.get(kind, [])
-
-    links = facts = 0
-    for (kind, stem), entry in entries.items():
-        if entry is None:
-            continue
-        where = f"content/{kind}/{stem}.json"
-        if entry["id"] != stem:
-            fault(where, f"id '{entry['id']}' differs from the file name", "schema")
-        for what, values in (
-            ("fact key", [f["key"] for f in entry["facts"]]),
-            ("source id", [s["id"] for s in entry["sources"]]),
-        ):
-            for value in sorted({v for v in values if values.count(v) > 1}):
-                fault(where, f"{what} '{value}' repeats", "schema")
-        keys, listed = {f["key"] for f in entry["facts"]}, {s["id"] for s in entry["sources"]}
-        facts += len(entry["facts"])
-        for key in entry["card"]:
-            if key not in keys:
-                fault(where, f"card names fact '{key}', which the entry does not have", "relation")
-        for fact in entry["facts"]:
-            for source in fact["sources"]:
-                if source not in listed:
-                    fault(
-                        where,
-                        f"fact '{fact['key']}' names source '{source}', "
-                        "which the file does not list",
-                        "relation",
-                    )
-        for relation in entry["relations"]:
-            links += 1
-            name, to_kind, to_id = relation["relation"], relation["to_kind"], relation["to_id"]
-            rule = vocabulary.get(name)
-            if rule is None:
-                fault(where, f"relation '{name}' is not in the vocabulary", "relation")
-            elif not ({kind, "*"} & set(rule["from"]) and {to_kind, "*"} & set(rule["to"])):
-                fault(where, f"relation '{name}' does not join {kind} to {to_kind}", "relation")
-            if not exists(to_kind, to_id):
-                fault(where, f"relation '{name}' -> {to_kind}/{to_id}: no such record", "relation")
-        # A choice of picture is a link by id to a credit record, not a relation (RFC-004 §4).
-        for picture in [entry[f] for f in ("pic",) if f in entry] + entry.get("gallery", []):
-            links += 1
-            if not exists("picture", picture):
-                fault(where, f"picture '{picture}' has no credit record", "relation")
-        if not args.no_source_check:
-            for group, message in sources_faults(entry):
-                fault(where, message, group)
-
-    for line in faults:
+    check = Check(args.content.resolve(), strict=not args.no_source_check)
+    check.run()
+    for line in check.faults:
         print(line)
-    source_note = "off" if args.no_source_check else "on"
-    print(
-        f"{files} files, {facts} facts, {links} links by id; faults: {len(faults)} "
-        f"(schema {counts['schema']}, reference {counts['relation']}, "
-        f"facts with no source {counts['fact']}, entries with no source {counts['source']}, "
-        f"sample marks {counts['sample']}); source check {source_note}"
-    )
-    return 1 if faults else 0
+    print(check.summary())
+    return 1 if check.faults else 0
 
 
 if __name__ == "__main__":

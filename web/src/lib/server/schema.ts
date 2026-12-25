@@ -4,10 +4,24 @@ import { Ajv2020, type ValidateFunction } from 'ajv/dist/2020.js';
 
 const SUFFIX = '.schema.json';
 
-export type Check = (kind: string, where: string, entry: unknown) => void;
+export const SINGLE_FILES = [
+	'glossary',
+	'pictures',
+	'graphics',
+	'order',
+	'lens',
+	'data-views'
+] as const;
 
-// The same files and the same rule as scripts/content_check.py: a kind is a schema beside "entry".
-export function schemaCheck(contentRoot: string): Check {
+export interface Kinds {
+	catalogue: string[];
+	written: string[];
+}
+
+export type Check = (name: string, where: string, document: unknown) => void;
+
+// The same files and the same rule as scripts/content_check.py: kinds.json says what a folder may be.
+export function schemaCheck(contentRoot: string): { kinds: Kinds; check: Check } {
 	const folder = join(contentRoot, '_schema');
 	const ajv = new Ajv2020({ allErrors: true, strict: false });
 	const ids = new Map<string, string>();
@@ -17,13 +31,13 @@ export function schemaCheck(contentRoot: string): Check {
 		ajv.addSchema(schema);
 		ids.set(file.slice(0, -SUFFIX.length), schema.$id);
 	}
-	ids.delete('entry');
+	const kinds: Kinds = JSON.parse(readFileSync(join(folder, 'kinds.json'), 'utf8'));
 
-	return (kind, where, entry) => {
-		const id = ids.get(kind);
+	const check: Check = (name, where, document) => {
+		const id = ids.get(name);
 		const validate: ValidateFunction | undefined = id ? ajv.getSchema(id) : undefined;
-		if (!validate) throw new Error(`${where}: folder '${kind}' has no schema`);
-		if (validate(entry)) return;
+		if (!validate) throw new Error(`${where}: folder '${name}' has no schema`);
+		if (validate(document)) return;
 		const errors = validate.errors ?? [];
 		// A failing shared schema drops what it had evaluated, so every field then reads as unexpected.
 		const own = errors.filter((e) => e.keyword !== 'unevaluatedProperties');
@@ -32,4 +46,5 @@ export function schemaCheck(contentRoot: string): Check {
 		);
 		throw new Error(`${where}: schema: ${lines.join('; ')}`);
 	};
+	return { kinds, check };
 }

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bathys:pictures",
+  "title": "Picture credit records",
+  "type": "object",
+  "propertyNames": { "$ref": "bathys:common#/$defs/slug" },
+  "additionalProperties": {
+    "type": "object",
+    "required": ["file", "title", "author_or_credit", "licence", "licence_id", "source_page_url"],
+    "additionalProperties": false,
+    "properties": {
+      "file": { "$ref": "bathys:common#/$defs/text" },
+      "title": { "$ref": "bathys:common#/$defs/text" },
+      "author_or_credit": { "$ref": "bathys:common#/$defs/text" },
+      "licence": { "$ref": "bathys:common#/$defs/text" },
+      "licence_id": { "$ref": "bathys:common#/$defs/text" },
+      "source_page_url": { "type": "string" },
+      "licence_url": { "$ref": "bathys:common#/$defs/text" },
+      "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+      "own": { "const": true },
+      "non_commercial": { "type": "boolean" },
+      "no_derivatives": { "type": "boolean" },
+      "caption": { "$ref": "bathys:common#/$defs/text" },
+      "image_url": { "$ref": "bathys:common#/$defs/text" },
+      "focal": {
+        "type": "array",
+        "prefixItems": [{"type": "number"}, {"type": "number"}],
+        "items": false,
+        "minItems": 2
+      },
+      "score": { "type": "number" },
+      "model_score": { "type": "number" },
+      "picked": { "$ref": "bathys:common#/$defs/text" },
+      "why": { "$ref": "bathys:common#/$defs/text" },
+      "subject": { "$ref": "bathys:common#/$defs/text" },
+      "rejected": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["page", "reason"],
+          "additionalProperties": false,
+          "properties": {
+            "page": { "$ref": "bathys:common#/$defs/text" },
+            "score": { "type": "number" },
+            "reason": { "$ref": "bathys:common#/$defs/text" }
+          }
+        }
+      }
+    }
+  }
+}

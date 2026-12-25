@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bathys:order",
+  "title": "Reading order",
+  "type": "object",
+  "required": ["sections", "lead_story", "collections"],
+  "additionalProperties": false,
+  "properties": {
+    "sections": { "type": "array", "items": {"$ref": "bathys:common#/$defs/slug"}, "uniqueItems": true },
+    "lead_story": { "$ref": "bathys:common#/$defs/slug" },
+    "collections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "line", "stories"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "bathys:common#/$defs/slug" },
+          "title": { "$ref": "bathys:common#/$defs/text" },
+          "line": { "$ref": "bathys:common#/$defs/text" },
+          "stories": { "type": "array", "items": {"$ref": "bathys:common#/$defs/slug"}, "uniqueItems": true }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+	"id": "light",
+	"name": "Light",
+	"line": "How far sunlight reaches",
+	"opener": ["The first paragraph.", "The second, on the [reef](place:test-reef)."],
+	"tool": "light",
+	"articles": ["test-light", "test-planned", "test-later"],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/",
+			"kind": "report"
+		}
+	],
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	}
+}

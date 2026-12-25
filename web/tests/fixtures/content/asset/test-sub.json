@@ -1,0 +1,40 @@
+{
+	"id": "test-sub",
+	"name": "Test Sub",
+	"kind": "hov",
+	"curio": "A curious sentence.",
+	"lede": "A short description.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "20 m",
+			"sources": ["s1"]
+		}
+	],
+	"card": ["depth"],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/",
+			"kind": "report"
+		}
+	],
+	"relations": [
+		{
+			"relation": "operated_by",
+			"to_kind": "organization",
+			"to_id": "test-institute"
+		}
+	],
+	"type": "Submersible",
+	"status": "active",
+	"years": "from 1990",
+	"depth": 1000,
+	"start_year": {
+		"year": 1990,
+		"sources": ["s1"]
+	},
+	"end_year": null
+}

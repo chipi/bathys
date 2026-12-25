@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bathys:story",
+  "title": "Story",
+  "allOf": [{"$ref": "bathys:written"}],
+  "required": [
+    "title",
+    "question",
+    "dek",
+    "collection",
+    "published",
+    "evidence",
+    "chapters",
+    "follow",
+    "sources",
+    "reviewed"
+  ],
+  "properties": {
+    "title": { "$ref": "bathys:common#/$defs/text" },
+    "question": { "$ref": "bathys:common#/$defs/text" },
+    "dek": { "$ref": "bathys:common#/$defs/text" },
+    "collection": { "$ref": "bathys:common#/$defs/slug" },
+    "published": { "$ref": "bathys:common#/$defs/date" },
+    "hero": {
+      "type": "object",
+      "required": ["picture", "alt", "caption"],
+      "additionalProperties": false,
+      "properties": {
+        "picture": { "$ref": "bathys:common#/$defs/slug" },
+        "alt": { "$ref": "bathys:common#/$defs/text" },
+        "caption": { "$ref": "bathys:common#/$defs/text" }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["claim", "observed", "source_text", "sources"],
+        "additionalProperties": false,
+        "properties": {
+          "claim": { "$ref": "bathys:common#/$defs/text" },
+          "observed": { "$ref": "bathys:common#/$defs/text" },
+          "source_text": { "$ref": "bathys:common#/$defs/text" },
+          "sources": { "type": "array", "items": {"type": "string"}, "uniqueItems": true, "minItems": 1 }
+        }
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "h", "ps"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "bathys:common#/$defs/slug" },
+          "h": { "$ref": "bathys:common#/$defs/text" },
+          "ps": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"} },
+          "note": { "$ref": "bathys:common#/$defs/text" },
+          "verdicts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["idea", "word", "scope"],
+              "additionalProperties": false,
+              "properties": {
+                "idea": { "$ref": "bathys:common#/$defs/text" },
+                "word": { "enum": ["Holds", "Weakened", "Open", "Not found", "Ruled out"] },
+                "scope": { "$ref": "bathys:common#/$defs/text" }
+              }
+            }
+          },
+          "exhibit": {
+            "type": "object",
+            "required": ["type"],
+            "oneOf": [
+              {
+                "type": "object",
+                "required": ["type", "title", "caption", "unit", "max", "rows", "source"],
+                "additionalProperties": false,
+                "properties": {
+                  "type": { "const": "bars" },
+                  "title": { "$ref": "bathys:common#/$defs/text" },
+                  "caption": { "$ref": "bathys:common#/$defs/text" },
+                  "unit": { "$ref": "bathys:common#/$defs/text" },
+                  "max": { "type": "number" },
+                  "rows": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "prefixItems": [
+                        { "$ref": "bathys:common#/$defs/text" },
+                        { "type": "number" },
+                        {
+                          "anyOf": [
+                            {
+                              "type": "array",
+                              "prefixItems": [{"type": "number"}, {"type": "number"}],
+                              "items": false,
+                              "minItems": 2
+                            },
+                            { "type": "string" }
+                          ]
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2
+                    }
+                  },
+                  "mark": {
+                    "type": "array",
+                    "prefixItems": [{"type": "number"}, {"$ref": "bathys:common#/$defs/text"}],
+                    "items": false,
+                    "minItems": 2
+                  },
+                  "source": { "$ref": "bathys:common#/$defs/text" }
+                }
+              },
+              {
+                "type": "object",
+                "required": ["type", "title", "caption", "unit", "rows", "source"],
+                "additionalProperties": false,
+                "properties": {
+                  "type": { "const": "line" },
+                  "title": { "$ref": "bathys:common#/$defs/text" },
+                  "caption": { "$ref": "bathys:common#/$defs/text" },
+                  "unit": { "$ref": "bathys:common#/$defs/text" },
+                  "rows": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "prefixItems": [{"$ref": "bathys:common#/$defs/text"}, {"type": ["number", "null"]}],
+                      "items": false,
+                      "minItems": 2
+                    }
+                  },
+                  "min": { "type": "number" },
+                  "max": { "type": "number" },
+                  "mark": {
+                    "type": "array",
+                    "prefixItems": [{"type": "number"}, {"$ref": "bathys:common#/$defs/text"}],
+                    "items": false,
+                    "minItems": 2
+                  },
+                  "alt": { "$ref": "bathys:common#/$defs/text" },
+                  "source": { "$ref": "bathys:common#/$defs/text" }
+                }
+              },
+              {
+                "type": "object",
+                "required": ["type", "title", "caption", "head", "rows"],
+                "additionalProperties": false,
+                "properties": {
+                  "type": { "const": "table" },
+                  "title": { "$ref": "bathys:common#/$defs/text" },
+                  "caption": { "$ref": "bathys:common#/$defs/text" },
+                  "head": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"} },
+                  "rows": { "type": "array", "items": {"type": "array", "items": {"type": "string"}} }
+                }
+              },
+              {
+                "type": "object",
+                "required": ["type", "title", "caption"],
+                "additionalProperties": false,
+                "properties": {
+                  "type": { "const": "scorecard" },
+                  "title": { "$ref": "bathys:common#/$defs/text" },
+                  "caption": { "$ref": "bathys:common#/$defs/text" }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "follow": {
+      "type": "object",
+      "required": ["atlas", "science", "data"],
+      "additionalProperties": false,
+      "properties": {
+        "atlas": { "$ref": "bathys:common#/$defs/refs" },
+        "science": { "$ref": "bathys:common#/$defs/refs" },
+        "data": { "$ref": "bathys:common#/$defs/refs" }
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}

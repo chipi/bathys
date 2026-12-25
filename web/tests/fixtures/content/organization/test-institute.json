@@ -1,0 +1,29 @@
+{
+	"id": "test-institute",
+	"name": "Test Institute",
+	"kind": "inst",
+	"curio": "A curious sentence.",
+	"lede": "A short description.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "20 m",
+			"sources": ["s1"]
+		}
+	],
+	"card": ["depth"],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/",
+			"kind": "report"
+		}
+	],
+	"relations": [],
+	"type": "Institute",
+	"status": "active",
+	"years": "",
+	"colour": "#6fb7ff"
+}

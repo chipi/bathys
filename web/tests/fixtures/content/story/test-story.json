@@ -1,0 +1,76 @@
+{
+	"id": "test-story",
+	"title": "A test story",
+	"question": "Why?",
+	"dek": "Because.",
+	"collection": "the-deep",
+	"published": "2026-01-03",
+	"hero": {
+		"picture": "story-test-open",
+		"alt": "A drawing",
+		"caption": "A caption"
+	},
+	"evidence": {
+		"count": {
+			"claim": "Fish were counted.",
+			"observed": "A survey.",
+			"source_text": "Test source",
+			"sources": ["s1"]
+		}
+	},
+	"chapters": [
+		{
+			"id": "first",
+			"h": "The first chapter",
+			"ps": ["They met at the [reef](place:test-reef) and counted.{ev:count}"],
+			"verdicts": [
+				{
+					"idea": "Fish live there",
+					"word": "Holds",
+					"scope": "In the test sea."
+				}
+			],
+			"exhibit": {
+				"type": "bars",
+				"title": "Fish",
+				"unit": "fish",
+				"max": 10,
+				"rows": [["One year", 4, [2, 6]]],
+				"caption": "Counted.",
+				"source": "Test"
+			}
+		},
+		{
+			"id": "last",
+			"h": "Scorecard",
+			"ps": [],
+			"exhibit": {
+				"type": "scorecard",
+				"title": "Ideas",
+				"caption": "As above."
+			}
+		}
+	],
+	"follow": {
+		"atlas": [
+			{
+				"kind": "species",
+				"id": "test-fish"
+			}
+		],
+		"science": [],
+		"data": []
+	},
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/",
+			"kind": "report"
+		}
+	],
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	}
+}
