@@ -1,0 +1,124 @@
+<script lang="ts">
+	import { science as words } from '#lib/strings/index.ts';
+	import Neighbours from './Neighbours.svelte';
+	import Part from './Part.svelte';
+	import SeeItNow from './SeeItNow.svelte';
+	import type { ArticleView } from './types.ts';
+
+	let { article }: { article: ArticleView } = $props();
+</script>
+
+<p class="crumb">
+	<a href="/science">{words.name}</a> / <a href={article.section.href}>{article.section.label}</a> /
+	{article.title}
+</p>
+<article class="sa sa-full">
+	<header class="ai-head">
+		<p class="sci-kick mono">{words.kicker(article.section.label)}</p>
+		<h1>{article.title}</h1>
+		<p class="sa-line">{article.line}</p>
+	</header>
+
+	{#if article.hero}
+		<figure class="sa-hero">
+			<img src={article.hero.src} alt={article.hero.alt} />
+			<figcaption class="stamp">{article.hero.caption} {words.illustration}</figcaption>
+		</figure>
+	{/if}
+
+	<div class="sa-cols">
+		<div class="sa-main">
+			<aside class="sa-short" aria-label={words.short}>
+				<h2>{words.short}</h2>
+				<p>{article.short.join(' ')}</p>
+			</aside>
+			{#each article.parts as part (part.h)}
+				<Part {part} />
+			{/each}
+		</div>
+		<aside class="sa-side">
+			{#if article.live}<SeeItNow live={article.live} />{/if}
+			{#if article.atlas.length}
+				<section>
+					<h2>{words.inAtlas}</h2>
+					<ul class="sa-links">
+						{#each article.atlas as link (link.href)}
+							<li><a href={link.href}>{link.label}</a></li>
+						{/each}
+					</ul>
+				</section>
+			{/if}
+			{#if article.terms.length}
+				<section>
+					<h2>{words.words}</h2>
+					<p class="sa-terms">
+						{#each article.terms as term (term.href)}
+							<a href={term.href}>{term.label}</a>
+						{/each}
+					</p>
+				</section>
+			{/if}
+			{#if article.more.length}
+				<section>
+					<h2>{words.goOn}</h2>
+					<ul class="sa-links">
+						{#each article.more as other (other.label)}
+							<li>
+								{#if other.href}
+									<a href={other.href}>{other.label}</a>
+								{:else}
+									<span class="unwritten">{other.label}</span>
+									<span class="sample">{words.toWrite}</span>
+								{/if}
+							</li>
+						{/each}
+					</ul>
+				</section>
+			{/if}
+		</aside>
+	</div>
+
+	<section class="sa-src">
+		<h2>{words.sources}</h2>
+		<ol>
+			{#each article.sources as source (source.url)}
+				<li>
+					<a href={source.url} target="_blank" rel="noopener noreferrer external"
+						>{source.label} ↗</a
+					>
+				</li>
+			{/each}
+		</ol>
+		<p class="stamp">{article.reviewed ? words.reviewed(article.reviewed) : words.unreviewed}</p>
+	</section>
+</article>
+<Neighbours
+	label={words.moreIn(article.section.label)}
+	previous={article.previous}
+	next={article.next}
+/>
+
+<style>
+	a:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
+	}
+
+	.unwritten {
+		color: var(--muted);
+		font-size: 0.95rem;
+	}
+
+	@media (max-width: 699px) {
+		.sa-terms a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+		}
+
+		.sa-links a {
+			display: inline-block;
+			padding-block: 11px;
+		}
+	}
+</style>

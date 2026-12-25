@@ -1,0 +1,50 @@
+<script lang="ts">
+	import CreditLine from './CreditLine.svelte';
+	import type { Photo } from './types.ts';
+
+	interface Props {
+		photo: Photo;
+		caption: string;
+		labels: [number, number, string, string, 'l' | 'r'][];
+	}
+
+	let { photo, caption, labels }: Props = $props();
+
+	const ends = $derived(
+		labels.map(([x, y, title, text, side]) => ({
+			x,
+			y,
+			title,
+			text,
+			side,
+			to: side === 'l' ? x - 14 : x + 14
+		}))
+	);
+</script>
+
+<figure class="ft-fig ft-wide ft-afig">
+	<div class="af">
+		<img src={photo.src} alt={photo.alt} loading="lazy" />
+		<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+			{#each ends as label, i (i)}
+				<line
+					x1={label.x}
+					y1={label.y}
+					x2={label.to}
+					y2={label.y - 8}
+					vector-effect="non-scaling-stroke"
+				/>
+				<circle cx={label.x} cy={label.y} r="0.7" />
+			{/each}
+		</svg>
+		{#each ends as label, i (i)}
+			<div class="an an-{label.side}" style="left:{label.to}%;top:{label.y - 8}%">
+				<b>{label.title}</b>{label.text}
+			</div>
+		{/each}
+	</div>
+	<figcaption>
+		{caption}
+		{#if photo.credit}<span class="stamp"><CreditLine credit={photo.credit} /></span>{/if}
+	</figcaption>
+</figure>
