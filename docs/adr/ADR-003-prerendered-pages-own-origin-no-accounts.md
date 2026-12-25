@@ -1,6 +1,6 @@
 # ADR-003 — Pages are prerendered from authored files; the browser calls its own origin only; there are no accounts
 
-> **Status** · Accepted  
+> **Status** · Superseded by [ADR-013](ADR-013-prerendered-pages-own-origin-and-event-share-picture.md)  
 > **Date** · 2026-12-24  
 > **Decider** · the owner  
 > **TA anchor** · TA §components/web-app · TA §constraints/own-origin-only  

@@ -1,9 +1,9 @@
 # RFC-017 — The spike: one kind end to end, with measured results
 
-> **Status** · Draft v0.6  
+> **Status** · Closed v0.7 into [ADR-015](../adr/ADR-015-bathys-builds-on-the-seams-the-spike-ran.md)  
 > **TA anchor** · TA §components/ocean-extension · TA §components/web-app · TA §components/rendered-assets · TA §contracts/curated-import · TA §contracts/route-table · TA §contracts/data-dictionary  
-> **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-004](RFC-004-content-model.md), [RFC-011](RFC-011-tiles.md), [RFC-015](RFC-015-web-application.md), RFC-016 (development and operations), ADR-005, ADR-011  
-> **Closes into** · ADR (pending)  
+> **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-004](RFC-004-content-model.md), [RFC-011](RFC-011-tiles.md), [RFC-015](RFC-015-web-application.md), RFC-016 (development and operations), ADR-011, ADR-014  
+> **Closes into** · [ADR-015](../adr/ADR-015-bathys-builds-on-the-seams-the-spike-ran.md)  
 > **Closing slice** · The spike (RFC-017)  
 > **Why this is an RFC** · The definition set rests on readings of the platform's code, and which of them to test, how far to carry one kind and what counts as passing are choices with real alternatives.
 
@@ -315,7 +315,7 @@ filled for that code.
 
 ## What the spike changed
 
-| Document | Now | What the spike changed in it |
+| Document | Version revised from it | What the spike changed in it |
 |---|---|---|
 | [TA](../adr/BA_TA.md) | v0.12 | §contracts says what was run and what is proposed: the built tables and served routes, the curated files and the import, the daily map files, the point lookup, the plane, the public posture, route 24 and scheduled jobs |
 | [RFC-004](RFC-004-content-model.md) | v0.5 | The content files and the import as built |
@@ -376,7 +376,7 @@ What remains:
 1. Answered: the pinned commit is in step 0 of the results (D72).
 2. Answered: step 9 uses Pillow, approved by D78.
 3. Is there a build time above which prerendering every entry is
-   reconsidered (ADR-003 names build time as a reason to revisit)?
+   reconsidered (ADR-013 names build time as a reason to revisit)?
 
 ## Closing evidence
 
@@ -391,6 +391,11 @@ also give [RFC-001](RFC-001-scheduled-jobs-and-run-record.md),
 [RFC-002](RFC-002-pages-api-conventions.md), RFC-004, RFC-011, RFC-015
 and RFC-016 their first evidence.
 
+Closed on 2026-12-25 into [ADR-015](../adr/ADR-015-bathys-builds-on-the-seams-the-spike-ran.md). The closing
+evidence is the table above with the pinned commit in its row of step 0; the
+failed rows of steps 2 and 14 name what changes. Steps 1 to 7 ran at the
+commit before the pin moved, as that row says.
+
 ## Links
 
 - [TA](../adr/BA_TA.md)
@@ -401,6 +406,8 @@ and RFC-016 their first evidence.
 
 ## Changelog
 
+- v0.7 · 2026-12-25 · Closed into ADR-015: the results table is filled, with the pinned commit. References to superseded
+  ADRs repointed.
 - v0.6 · 2026-12-25 · The results table is filled for steps 0 to 14. New section "What the spike changed": the documents
   revised from it and what remains, step 7 again (D77, D80), step 2's failed line (O98), step 14 answered by D79 and
   step 9's read-only line. The two open questions answered by D72 and D78 are marked.

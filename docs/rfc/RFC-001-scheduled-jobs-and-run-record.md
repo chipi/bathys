@@ -1,8 +1,8 @@
 # RFC-001 — Scheduled jobs of the extension and their run record
 
-> **Status** · Draft v0.5  
+> **Status** · Draft v0.6  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/data-dictionary · TA §constraints/idempotent-jobs · TA §constraints/raw-files-immutable  
-> **Related** · [RFC-017](RFC-017-the-spike.md) (the spike), [RFC-002](RFC-002-pages-api-conventions.md) (the pages' API), RFC-014 (sources), ADR-005  
+> **Related** · [RFC-017](RFC-017-the-spike.md) (the spike), [RFC-002](RFC-002-pages-api-conventions.md) (the pages' API), RFC-014 (sources), ADR-014  
 > **Closes into** · ADR (pending)  
 > **Closing slice** · The spike (RFC-017), then Part 2, the data side  
 > **Why this is an RFC** · The platform does not yet run a scheduled extension job in a public deployment, and what Bathys records beside the platform's run record, how it repeats a run safely and when a value counts as late each have more than one honest answer.
@@ -385,13 +385,14 @@ the same commit.
 
 ## Links
 
-- [TA](../adr/BA_TA.md), [ADR-005](../adr/ADR-005-extension-owned-tables.md)
+- [TA](../adr/BA_TA.md), [ADR-014](../adr/ADR-014-extension-owned-tables-and-platform-run-jobs.md)
 - [RFC-017](RFC-017-the-spike.md), [RFC-002](RFC-002-pages-api-conventions.md)
 - [Findings of spike step 7](../wip/findings/spike-step-7.md)
 - BA-04 §14.2, §18; OQ-07
 
 ## Changelog
 
+- v0.6 · 2026-12-25 · References repointed: ADR-014 supersedes ADR-005 (D77, D80).
 - v0.5 · 2026-12-25 · From spike step 7: nothing schedules an extension's job in the public posture, and the trigger that
   worked stands on internals that are public nowhere. The platform builds its data jobs (D77, issue 2836); until then
   nothing is scheduled and jobs run by hand (D80), and the trigger and wrapper are on hold. New: what `ocean_run` keeps;

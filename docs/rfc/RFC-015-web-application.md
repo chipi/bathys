@@ -1,8 +1,8 @@
 # RFC-015 — The web application: prerendering, routing, the shell, the globe's loading
 
-> **Status** · Draft v0.7  
+> **Status** · Draft v0.8  
 > **TA anchor** · TA §components/web-app · TA §components/science-lens · TA §constraints/hermetic-build · TA §components/globe-engine · TA §components/search-index · TA §contracts/curated-files · TA §contracts/route-table · TA §constraints/no-browser-storage · TA §constraints/performance-gate · TA §stack  
-> **Related** · [ADR-003](../adr/ADR-003-prerendered-pages-own-origin-no-accounts.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [RFC-002](RFC-002-pages-api-conventions.md), RFC-004 (content model), [RFC-011](RFC-011-tiles.md), [RFC-012](RFC-012-search.md), [RFC-017](RFC-017-the-spike.md)  
+> **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [RFC-002](RFC-002-pages-api-conventions.md), RFC-004 (content model), [RFC-011](RFC-011-tiles.md), [RFC-012](RFC-012-search.md), [RFC-017](RFC-017-the-spike.md)  
 > **Closes into** · ADR (pending)  
 > **Closing slice** · The spike (RFC-017) for build time and routing, then Part 1, the static site  
 > **Why this is an RFC** · One address has to be both a page and a panel, some entries do not exist at build time, and a phone budget has to hold with a large 3D engine on one of the pages.
@@ -12,7 +12,7 @@
 The stack is decided: SvelteKit with Svelte 5 and TypeScript, built by the
 static adapter, the stack of the sister project Orrery (D23; TA §stack). The
 spike's code is the start of the app (RFC-017). Pages are prerendered from
-authored files and call own-origin routes for what changes (ADR-003). The
+authored files and call own-origin routes for what changes (ADR-013). The
 addresses are
 decided: Home at `/`, the Globe at `/globe` (owner decision D2), every
 Atlas entry a page of its own shown as the panel on its catalogue, its
@@ -44,7 +44,13 @@ holds the list; in short:
 - one event shell, which the web server answers for every address under
   `/atlas/event/`. Without scripts it reads as a heading and a line saying that
   it needs them;
-- `release.json`, the commit the content was read at, to compare with route 17.
+- `release.json`, the commit the content was read at, to compare with route 17;
+- a schema check of every data file in the build, with Ajv
+  (`web/src/lib/server/schema.ts`), and a test that builds the site on a file
+  that breaks its schema and expects the build to fail
+  (`web/tests/build.test.ts`);
+- the gate `make web-check`: format, lint, type check, unit tests and the
+  production build (RFC-016 §2).
 
 No other page of the mock-up is built.
 
@@ -68,7 +74,7 @@ No other page of the mock-up is built.
 
 ## Constraints
 
-- No accounts, no third-party call from the browser (ADR-003).
+- No accounts, no third-party call from the browser (ADR-013).
 - No cookies, localStorage or sessionStorage
   (TA §constraints/no-browser-storage).
 - No route is needed at build time (TA §contracts/route-table).
@@ -89,12 +95,12 @@ show, and each route lists its own addresses to the prerenderer, so a
 file that no page links to is still built. A file that fails the check
 fails the build.
 
-The loader of the spike does less. It checks that a file's id is its name, that
-a relation is in the vocabulary and that a target of a kind that has files
-exists; an organization has no file, so its relation reads as the bare id.
-Checking each file against its schema in the build is the toolchain's job, the
-first step of the [plan](../wip/2026-12-25-after-the-pilot.md) after the pilot,
-with the tool D81 approves.
+As built, the loader checks each file against its kind's schema with Ajv (D81),
+the same files and the same rule as `scripts/content_check.py`, and fails on a
+folder with no schema, on an id that is not the file's name and on a relation to
+a missing file of a kind that has files. An organization has no file, so its
+relation reads as the bare id. The build does not check that a fact has a
+source; that is `content-check`'s ([findings](../wip/findings/toolchain.md)).
 
 | Address | Built from | Data at run time |
 |---|---|---|
@@ -385,7 +391,7 @@ position (no browser storage), and its 3D code.
 ## Alternatives considered
 
 - **Render pages on a server at request time.** It solves events and
-  previews. Set aside: ADR-003 decides prerendering, and it adds a running
+  previews. Set aside: ADR-013 decides prerendering, and it adds a running
   service to the public surface.
 - **A single-page application with no prerender.** One build artefact.
   Set aside for the same reason: nothing to read without scripts.
@@ -413,7 +419,8 @@ position (no browser storage), and its 3D code.
 - The web server needs one rule of its own for events.
 - The share picture and its tags are code of Bathys's own to keep, and one of
   the two ways of adding the tags makes an event's page need the server.
-- The web toolchain that was run carries 7 audit findings (open question 11).
+- The web toolchain carries 10 audit findings, all in tools of the build and the
+  tests (open question 11).
 
 ## Open questions
 
@@ -432,9 +439,10 @@ position (no browser storage), and its 3D code.
 8. What is the address of the Atlas panel opened over the Globe (D17)?
 9. Which route gives each "See it now" figure of a science article (D63)?
 10. Do the addresses `/science/{section}/{article}` stand (the V1 scope note)?
-11. What is done about the audit's 7 findings in the web toolchain (2 low, 3
-    moderate, 1 high, 1 critical)? The fixes offered are new major versions, and
-    the findings were not assessed one by one (open: O101).
+11. What is done about the audit findings in the web toolchain? O101 names 7;
+    since the tools of D81 were installed there are 10 (2 low, 4 moderate, 1
+    high, 3 critical). The fixes are new major versions, and the findings were
+    not assessed one by one (open: O101).
 12. Which of the two ways adds an event's preview tags
     (TA §contracts/event-share-picture)?
 
@@ -467,11 +475,13 @@ not hold this RFC open.
 ## Links
 
 - [TA](../adr/BA_TA.md), [IA](../uxs/BA_IA.md),
-  [ADR-003](../adr/ADR-003-prerendered-pages-own-origin-no-accounts.md)
+  [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md)
 - BA-04 §4, §7, §10, §12
 
 ## Changelog
 
+- v0.8 · 2026-12-25 · The toolchain is built (D81): the build validates each data file against its schema, with a
+  test, and `web-check` is its gate. The audit now counts 10 findings. ADR-013 supersedes ADR-003.
 - v0.7 · 2026-12-25 · The app as spike steps 3, 4, 6 and 13 built it: versions, the entry and place pages, the one
   event shell and `release.json`. Schema checks in the build are the toolchain's job (D81). An event's picture and
   preview tags are the extension's, since step 14 failed (D79). The audit findings are an open point (O101).

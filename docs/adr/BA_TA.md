@@ -1,11 +1,11 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.12 · 2026-12-25  
+> **Status** · v0.13 · 2026-12-25  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
 > [owner's decisions](../wip/2026-12-24-owner-decisions.md), ADR-001 to
-> ADR-012, the draft RFCs, the mock-up in `web/mockup/`, prototype 02
+> ADR-015, the draft RFCs, the mock-up in `web/mockup/`, prototype 02
 
 TA holds what is true about the architecture: the components, the data
 shapes between them, the non-negotiable constraints, the locked stack
@@ -49,7 +49,8 @@ and the operator and app APIs. A separate public repository; its name is
 changing and no Bathys schema, route or identifier may contain it.
 Locked (BA-04 §1.1, §13.2). Bathys changes nothing for a platform
 without the extension. A change Bathys needs is proposed through an
-issue, reviewed, then made by Bathys (owner, 2026-12-24).
+issue and reviewed, then made by Bathys (owner, 2026-12-24), or by the
+platform's owners when they take it, as they did with data jobs (D77).
 
 The platform has accepted a design for items with no text body, its
 RFC-141 (`docs/rfc/RFC-141-non-text-content-types.md:3`). It is not
@@ -89,7 +90,7 @@ browser. It has no accounts and stores nothing in the browser. It talks
 to the platform over HTTP and imports neither the platform nor the
 extension. The clickable mock-up in `web/mockup/` is the reference for
 each screen; its code is not carried into the build. Locked (BA-04 §2,
-§7; ADR-003).
+§7; ADR-013).
 
 A prerendered page shows its authored content without any route. A panel
 that cannot reach its route says the data is unavailable (BA-04 §7.3;
@@ -107,10 +108,13 @@ Built so far (run, steps 3, 4, 6 and 13):
   `baseline=1982-2011`: reading the reader's choice from the address is not
   built.
 
-The web build validates no file against a schema: it checks that the id is the
-file's name, that a relation is in the vocabulary and that a target of a kind
-that has files exists (§contracts/curated-files). An organization has no file,
-so its relation reads as the bare id. With scripts off the event shell says it
+The web build validates each data file against its kind's schema with Ajv
+(`web/src/lib/server/schema.ts`), and a file that breaks its schema, or a
+folder with no schema, fails it (tests in `web/tests/build.test.ts` and
+`web/src/lib/server/content.test.ts`; `make web-check`). It also checks that the
+id is the file's name and that a relation's target exists where the target's
+kind has files (§contracts/curated-files). An organization has no file, so its
+relation reads as the bare id. With scripts off the event shell says it
 needs them, and a place's timeline is a heading over an empty space.
 
 | Address or behaviour | Rule |
@@ -268,8 +272,10 @@ data is committed to the repository.
 
 `stack/`: the local stand-in for the public edge, a Caddy configuration and
 its compose file (run, step 8). No product code. The platform commit is
-pinned in `PLATFORM_REF` at the repository root (D72). Proposed (BA-04 §13.1;
-RFC-016): a lock file and stack tests in the folder; neither exists. The
+pinned in `PLATFORM_REF` at the repository root (D72). `stack/tests/` holds
+three browser checks of the built site behind the server and the web server,
+run by `make stack-test`. Proposed (BA-04 §13.1; RFC-016): a lock file in the
+folder; none exists. The
 public edge forwards only the extension's routes of
 the platform (owner, 2026-12-24; §contracts/public-posture).
 
@@ -588,7 +594,7 @@ the record kind of evidence), `ocean_0004_run`, `ocean_0005_area` and
 been run. Tables are named with the module prefix and no schema, and are reached
 through SQLAlchemy Core only (`extensions.py:153-170`). Columns follow the
 platform's RFC-141 shapes where it has one, so rows can move without
-changing ids (ADR-005). Job names other than `oisst.daily` are proposed
+changing ids (ADR-014). Job names other than `oisst.daily` are proposed
 (RFC-014). Every attempt of a job writes a run record of the platform (D54);
 `ocean_run` holds beside it what Bathys's routes read (RFC-001).
 
@@ -1061,7 +1067,7 @@ of the owner's decisions; the others are not in that register.
 | Which body each of the two missions with the catch-all operator `intl` names, and the other operator keys with no entry | O98 |
 | Whether OISST's terms are read again, and by whom, before any map is shown publicly. BA-03 §1.3 records them as read on 2026-12-23 and showable; the spike set `show` to `yes` on the development database on that record | O99 |
 | Whether days are added to mission and asset files by hand or derived (§contracts/curated-files) | O100 |
-| What is done about the 7 audit findings in the web toolchain (2 low, 3 moderate, 1 high, 1 critical, in SvelteKit, `cookie`, `esbuild`, `vite` and the Svelte plugin); the fixes offered are new major versions, and the findings were not assessed one by one (step 3) | O101 |
+| What is done about the audit findings in the web toolchain. The register names 7 (2 low, 3 moderate, 1 high, 1 critical; step 3); after the tools of D81 there are 10 (2 low, 4 moderate, 1 high, 3 critical), the three added in `vitest` and what it brings ([findings](../wip/findings/toolchain.md)). The fixes are new major versions, and the findings were not assessed one by one | O101 |
 | Which of the two ways adds an event's preview tags (§contracts/event-share-picture) | not listed |
 | The place schema split from the shared entry; a relation from a place to a region; `on` in a relation's key | not listed |
 | Route 5's `place_id` with several places: the code gives the first, the rule gives none | not listed |
@@ -1072,8 +1078,7 @@ of the owner's decisions; the others are not in that register.
 | The grids' compressed format, the removal of old revisions, and the colour ramp's clipping (RFC-011) | not listed |
 | A read-only tile directory has not been shown (step 9) | not listed |
 | A platform change that lets an extension's routes pass the files guard, or the setting for good (§contracts/public-posture) | not listed |
-| The web build validates no file against a schema: the library is not approved, and the check is a separate script | not listed |
-| The web code is not type-checked: `@types/node` and `svelte-check` are not installed (step 3) | not listed |
+| The Python code has no format, lint or type check, since no tool is installed (RFC-016) | not listed |
 | The heatwave method's remaining numbers, its category scale and its region set (RFC-014) | not listed |
 | Whether heatwaves are detected across the whole record since 1982, or only from the first load on (RFC-014) | O97 |
 | How far back currents, chlorophyll and the other layers are loaded; D31's whole record since 1981 is the sea surface temperature record (RFC-014) | O96 |
@@ -1102,7 +1107,7 @@ repository or package, and no private data in this repository.
 
 Bathys has no accounts and no sign-in; everything is open. The public
 edge forwards only the `ocean` routes of the platform. (Owner,
-2026-12-24; ADR-003.) It forwards `GET` under `/api/app/ocean/` and no
+2026-12-24; ADR-013.) It forwards `GET` under `/api/app/ocean/` and no
 health, version or schema address (RFC-002; run, step 8;
 §contracts/public-posture); an event's share picture is under that prefix
 (D79). Proposed: the event's own address also reaches the server if the
@@ -1118,7 +1123,8 @@ dropped, so a fact with no source, or marked "to verify" or "sample",
 fails the build until it has one. A layer or figure with no source, or
 with unread terms, is absent from V1 and never shown with sample data; it
 stays in the plan. (Owner, 2026-12-24, D11 and D19; ADR-011.) The check is
-`scripts/content_check.py` (run, step 2); the web build does not run it. No
+`scripts/content_check.py` (run, step 2; `make content-check`, which runs it
+with the source check off). The web build checks schemas and not sources. No
 fact of the 43 mission and asset files has a source of its own yet: 164 of
 164, since the mock-up sources an entry and not a fact, and three assets have no
 source at all.
@@ -1192,7 +1198,7 @@ records its run. (BA-04 §14.2.)
 The browser calls its own origin and no third party: pages, routes,
 tiles and analytics all answer there, and the delivery network sits in
 front of that origin without changing an address. Provider tokens stay
-server-side. (BA-04 §4.1; ADR-003, ADR-010.) One exception: a video in a
+server-side. (BA-04 §4.1; ADR-013, ADR-010.) One exception: a video in a
 gallery plays in an embedded player, which loads when the reader chooses
 it (owner, 2026-12-24).
 
@@ -1245,25 +1251,30 @@ BA-04 §2.
 | Area | Choice | Status | Record |
 |---|---|---|---|
 | Globe and explorer engine | CesiumJS, no Cesium ion | Locked | ADR-001 |
-| Web framework | SvelteKit 2 with its static adapter, Svelte 5, TypeScript, Vite 5: the major versions of the sister project Orrery (run at SvelteKit 2.70, adapter 3.0, Svelte 5.63, Vite 5.4; `web/package.json`; no Node version pinned beyond 20) | Locked (framework); run | BA-04 §2.1; D23; RFC-017 steps 3 and 4 |
+| Web framework | SvelteKit 2 with its static adapter, Svelte 5, TypeScript, Vite 5: the major versions of the sister project Orrery (run at SvelteKit 2.70, adapter 3.0, Svelte 5.63, Vite 5.4; `web/package.json`, which asks for Node 22.13 or later; CI runs Node 24) | Locked (framework); run | BA-04 §2.1; D23; RFC-017 steps 3 and 4 |
 | Client state | Svelte runes; display modes as an attribute on the root element | Locked | BA-04 §2.4 |
-| Page rendering | Prerendered from authored files; panels call own-origin routes | Locked | ADR-003 |
+| Page rendering | Prerendered from authored files; panels call own-origin routes | Locked | ADR-013 |
 | Content source | Files in the web repository, reviewed by commit | Locked | ADR-004 |
-| Data store | Tables the `ocean` extension owns, in the platform's Postgres; platform content types where each fits, once they exist | Locked | ADR-005 |
+| Data store | Tables the `ocean` extension owns, in the platform's Postgres; platform content types where each fits, once they exist | Locked | ADR-014 |
 | Platform language | Python extension on the platform (Python 3.12) | Locked | BA-04 §13.2 |
 | Platform pin | Commit `096aa54ef223` of the platform's `batch-4/public` branch, in `PLATFORM_REF` | Locked (branch); run | D72 |
 | Image library | Pillow, declared by the extension | In place | D78; RFC-017 step 9 |
 | Tiles | Static files on the site's origin behind a delivery network | Locked | ADR-010 |
 | Daily maps | Picture tiles rendered by the daily job and served by a route | Locked | D14 |
 | Protected areas | Static tiles; the shapes never reach the browser | Locked | D15 |
-| Scheduling | The platform's job definitions and run records, no Prefect; until its data jobs land, nothing is scheduled and jobs run by hand | Locked | D54, D77, D80; RFC-001 |
+| Scheduling | The platform's job definitions and run records, no Prefect; until its data jobs land, nothing is scheduled and jobs run by hand | Locked | ADR-014; D54, D77, D80 |
 | Raw data layout | Raw provider files, region aggregates in Postgres | Locked (raw, Postgres); Proposed (grids) | BA-04 §14.3 |
-| Web server, local | Caddy (`caddy:2`) in `stack/`: the built site, the forwarded routes, compression | In place | D78; RFC-017 step 8 |
+| Web server, local | Caddy (the image `caddy:2.11.9`, `stack/compose.yml`) in `stack/`: the built site, the forwarded routes, compression | In place | D78; RFC-017 step 8 |
 | Web server, deployment | nginx serving the static build and the tiles; whatever serves must do what §contracts/public-posture lists | Proposed | BA-04 §8 |
 | Search | Static full-text index built with the site; platform search after V1 | Locked (V1) | D7, D27; RFC-012 |
 | Translation | The owner's translation service at build time, fourteen locales | Locked | ADR-012 |
 | Internationalisation library | Paraglide-js | Proposed | BA-04 §12.2 |
-| Tooling | ESLint, Prettier, Vitest, Playwright, svelte-check | Proposed | BA-04 §2.3 |
+| Lint and format, web app | ESLint `eslint` 10.17.0, `eslint-plugin-svelte` 3.24.1, `@eslint/js` 10.0.1, `typescript-eslint` 8.77.0, `eslint-config-prettier` 10.2.0, `globals` 17.15.1; `prettier` 3.10.3, `prettier-plugin-svelte` 3.5.2 | In place | D81; `web/package.json` |
+| Type check, web app | `svelte-check` 4.8.2, `@types/node` 24.19.5, `typescript` 5.7.2 | In place | D81; `web/package.json` |
+| Unit tests, web app | `vitest` 3.2.7 | In place | D81; `web/package.json` |
+| Schema check in the web build | Ajv (`ajv` 8.20.0) | In place | D81; `web/package.json` |
+| Browser tests and screenshots | `@playwright/test` 1.66.1 | In place | `package.json` |
+| Format, lint and type check, Python | No tool is installed or approved | Open | RFC-016 |
 | 2D analytical maps | CesiumJS 2D, MapLibre with deck.gl, or none | Open | OQ-34 |
 | Charts | D3 or Observable Plot | Open | BA-04 §2.2 |
 | Image delivery | Build-time image pipeline, sized WebP and AVIF, served through Cloudflare | Proposed (CDN chosen by the owner, 2026-12-23) | BA-04 §4.3 |
@@ -1291,22 +1302,22 @@ used.
 
 | RFC | Title | Status | Closes into | Closing slice | Questions |
 |---|---|---|---|---|---|
-| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.5 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
-| RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.5 | ADR (pending) | Part 2, the data side | OQ-39 |
+| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.6 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
+| RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.6 | ADR (pending) | Part 2, the data side | OQ-39 |
 | RFC-003 | Observation uncertainty: stored and shown | Draft v0.3 | ADR (pending) | Part 2, the data side | OQ-40 |
-| RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.5 | ADRs (pending) | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
+| RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.6 | ADRs (pending) | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
 | RFC-006 | MCP: explain, not export (deferred) | Draft v0.2 | ADRs (pending) | After V1 | OQ-16, OQ-17 |
 | RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.8 | ADRs (pending) | Part 1, the static site | none |
-| RFC-008 | Guided tours and narration | Draft v0.4 | ADRs (pending) | After V1 | none |
-| RFC-009 | Usage analytics | Draft v0.4 | ADR (pending) | Part 1, the static site | none |
+| RFC-008 | Guided tours and narration | Draft v0.5 | ADRs (pending) | After V1 | none |
+| RFC-009 | Usage analytics | Draft v0.5 | ADR (pending) | Part 1, the static site | none |
 | RFC-010 | Places of interest on the Globe | Draft v0.6 | ADRs (pending) | Part 3, the Globe | none |
 | RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.4 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
-| RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.5 | ADR (pending) | Part 1, the static site | none |
+| RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.6 | ADR (pending) | Part 1, the static site | none |
 | RFC-013 | Translation at build time | Draft v0.4 | ADR (pending) | After V1 | none |
-| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.4 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
-| RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.7 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
-| RFC-016 | Development and operations | Draft v0.5 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
-| RFC-017 | The spike: one kind end to end, with an exit test of measured results | Draft v0.6 | ADR (pending) | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
+| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.5 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
+| RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.8 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
+| RFC-016 | Development and operations | Draft v0.6 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
+| RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.7 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.4 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 
 ### Questions closed by a part of the build or a test
@@ -1331,9 +1342,9 @@ those that wait on the platform. An ADR then records the result.
 |---|---|---|
 | ADR-001 | CesiumJS renders the globe and the seafloor and water explorer | Accepted |
 | ADR-002 | Machine translation and AI-drafted text are allowed and disclosed; claims about the ocean still come from data | Accepted |
-| ADR-003 | Pages are prerendered from authored files; the browser calls its own origin only; there are no accounts | Accepted |
+| ADR-003 | Pages are prerendered from authored files; the browser calls its own origin only; there are no accounts | Superseded by ADR-013 |
 | ADR-004 | Curated content is written as files in the web repository and reviewed by commit | Accepted |
-| ADR-005 | Data lives in tables the `ocean` extension owns, shaped to the platform's accepted design for non-text content | Accepted |
+| ADR-005 | Data lives in tables the `ocean` extension owns, shaped to the platform's accepted design for non-text content | Superseded by ADR-014 |
 | ADR-006 | One card-and-panel pattern for every Atlas kind; the feature article is the only exception | Accepted |
 | ADR-007 | A picture is chosen from scored candidates: a hero aims at 4 of 5, and a real photograph at 3 stays | Accepted |
 | ADR-008 | Bathys draws in fixed house styles, and says "generated" once, on the Colophon | Accepted |
@@ -1341,6 +1352,9 @@ those that wait on the platform. An ADR then records the result.
 | ADR-010 | Tiles are static files beside the site, on the same origin, behind a delivery network | Accepted |
 | ADR-011 | V1 is everything the mock-up shows, built in one pass, and shows only sourced entries | Accepted |
 | ADR-012 | Fourteen languages, translated at build time by the owner's own service | Accepted |
+| ADR-013 | Pages are prerendered from authored files, the browser calls its own origin only, there are no accounts, and an event's share picture is the extension's | Accepted |
+| ADR-014 | Data lives in tables the `ocean` extension owns, and the platform's worker runs the jobs that fill them | Accepted |
+| ADR-015 | Bathys builds on the platform's extension seams as the spike ran them | Accepted |
 
 ### External dependencies
 
@@ -1349,7 +1363,7 @@ RFC row here.
 
 | Dependency | State | Needed by | Questions |
 |---|---|---|---|
-| Platform RFC-141, non-text content types: datasets, evidence, artefacts, items, places and events | Accepted 2026-12-23, not built. Extension tables are the bridge (ADR-005). Requirements: `docs/wip/2026-12-23-platform-data-types-requirements.md` | Moving `ocean` tables onto the platform | OQ-48, OQ-49 |
+| Platform RFC-141, non-text content types: datasets, evidence, artefacts, items, places and events | Accepted 2026-12-23, not built. Extension tables are the bridge (ADR-014). Requirements: `docs/wip/2026-12-23-platform-data-types-requirements.md` | Moving `ocean` tables onto the platform | OQ-48, OQ-49 |
 | Platform RFC-141 phase 1a: data jobs, the worker process and run records | Being built in the platform's batch 4, issue 2836 (D77); not at the pinned commit | Any schedule at all (D80); the run records (D54; RFC-001) | OQ-07 |
 | Card kinds contributed by an extension | Not there (run, step 14) | Nothing in V1: a later convenience (D79) | none |
 | An extension's routes outside the files guard | Not there; one setting answers it (§contracts/public-posture); no issue opened | Nothing while the setting is used | none |
@@ -1359,6 +1373,12 @@ RFC row here.
 
 ## Changelog
 
+- v0.13 · 2026-12-25 · ADR-013 and ADR-014 supersede ADR-003 (D79) and ADR-005
+  (D77, D80), and ADR-015 closes RFC-017; `map` and the references follow. The
+  toolchain is built: §stack holds its tools and versions (D81) and the pinned
+  web server image, §components says the web build validates schemas and the
+  stack has browser checks, and two open points close. Who makes a platform
+  change takes D77.
 - v0.12 · 2026-12-25 · The spike's findings are folded in (RFC-017, steps 0 to
   14), with D72 to D80. §contracts says what was run and what is still
   proposed: the ten built tables and their nullability, the eight served routes

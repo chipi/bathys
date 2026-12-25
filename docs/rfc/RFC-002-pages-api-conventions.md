@@ -1,8 +1,8 @@
 # RFC-002 — The pages' API: conventions, errors, paging, caching, versioning
 
-> **Status** · Draft v0.5  
+> **Status** · Draft v0.6  
 > **TA anchor** · TA §contracts/read-api · TA §contracts/route-table · TA §contracts/public-posture · TA §contracts/evidence-record · TA §constraints/rights-never-inferred · TA §constraints/own-origin-only  
-> **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-017](RFC-017-the-spike.md), RFC-011 (tiles), RFC-014 (sources), RFC-015 (the web application), ADR-003, PA §promises/open-data-with-terms  
+> **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-017](RFC-017-the-spike.md), RFC-011 (tiles), RFC-014 (sources), RFC-015 (the web application), ADR-013, PA §promises/open-data-with-terms  
 > **Closes into** · ADR (pending)  
 > **Closing slice** · Part 2, the data side  
 > **Why this is an RFC** · Every route that a page calls needs the same rules for caching, size, errors and access, and several of the choices trade load against freshness or openness against reach.
@@ -47,7 +47,7 @@ send.
 
 ## Constraints
 
-- Bathys has no accounts (ADR-003), and is not an API hub: the routes are
+- Bathys has no accounts (ADR-013), and is not an API hub: the routes are
   the internal contract of its own pages (owner, 2026-12-23).
 - The browser calls its own origin only
   (TA §constraints/own-origin-only).
@@ -435,7 +435,7 @@ what it can against a local edge.
   end, and it is a tool for copying.
 - **Types written by hand in the web app.** Set aside: two descriptions
   of one contract drift.
-- **Accounts or keys.** Set aside: Bathys has no accounts (ADR-003), and
+- **Accounts or keys.** Set aside: Bathys has no accounts (ADR-013), and
   a key inside a public page is public.
 
 ## Trade-offs
@@ -496,6 +496,7 @@ measured".
 
 ## Changelog
 
+- v0.6 · 2026-12-25 · References repointed: ADR-013 supersedes ADR-003 (D79).
 - v0.5 · 2026-12-25 · From spike steps 6, 8, 9, 11, 12 and 13: the public posture needs the served-from-rows setting; the
   web server forwards only the `ocean` routes, strips cross-origin headers and compresses; `GET`, with `HEAD` passing
   locally; errors and caching as the built routes send them, a validation 422 without `no-store`; the prototype's path

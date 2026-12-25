@@ -15,12 +15,12 @@ The site is at <https://chipi.github.io/bathys/>.
 
 ## Status
 
-Concept package v0.4 is written and its audit is closed. Two prototypes
-have run: a CesiumJS seafloor and water explorer (decision in
-[ADR-001](docs/adr/ADR-001-globe-engine-cesiumjs.md)) and a proof that an
-extension can fetch a day of ocean data into the platform. The product
-code (`ocean/`, `web/`, `stack/`) is not started. The definition documents
-(PRDs, RFCs, UXS) are being set up; none is written yet.
+A pilot has run: it took curated files and one day-by-day ocean dataset
+through to pages and routes, with the results in
+[RFC-017](docs/rfc/RFC-017-the-spike.md). It left an extension of the platform
+(`ocean/`), a web app that prerenders one kind of page, the Atlas entry, with a
+shell for events (`web/`), data files (`content/`), a local stack (`stack/`)
+and a toolchain with CI. The site itself is not built.
 
 ## The documentation tree
 

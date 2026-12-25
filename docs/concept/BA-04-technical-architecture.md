@@ -2,7 +2,9 @@
 
 ## BA-04 · Technical Architecture
 
-> v0.8 · Draft · December 2026
+> v0.9 · Draft · December 2026
+> What changed in v0.9 (2026-12-25): who draws an event's share picture
+> and who runs the jobs. See the Changelog.
 > What changed in v0.8 (2026-12-25): two rows of §21, on scheduled jobs.
 > See the Changelog.
 > What changed in v0.7 (2026-12-25): the owner's answers D23 to D59
@@ -82,7 +84,7 @@ Multi-tenancy, customer-private data, paid tiers, analyst
 watchlists and alerts, cyber, brand and finance domains, a graph
 database, Kubernetes. These come from the general intelligence
 platform notes and do not apply to Bathys. There are no accounts and no
-sign-in: everything is open (owner, 2026-12-24; ADR-003).
+sign-in: everything is open (owner, 2026-12-24; ADR-013).
 
 Also out of scope from v0.4 (scope note, 2026-12-22): news of any
 kind and anything derived from it; incidents extracted from news or
@@ -551,9 +553,10 @@ own, which is stored beside the entry as a second key (D41).
 Content routes (stories, Atlas pages for curated entities, Science)
 are prerendered. Routes that depend on data that changes (Pulse,
 event pages) fetch from the platform API at runtime. All events share one
-prebuilt page filled in the browser, and the platform draws a share picture per
-event, so a shared link previews properly (D33; the platform's seam for this is
-not verified, TA §contracts/event-share-picture).
+prebuilt page filled in the browser, and each event has a share picture, so a
+shared link previews properly (D33). Bathys's own extension makes the picture
+and the preview tags, since the platform's share-card seam cannot (D79;
+ADR-013; TA §contracts/event-share-picture). It is not built.
 
 The Science page has seven openers: Light, Pressure, Temperature, Currents,
 Chemistry, Life and Sound (D45, D58).
@@ -921,7 +924,7 @@ The platform's RFC-141 on non-text content types is accepted
 (2026-12-23) and not built. Bathys reviewed it
 (`docs/research/2026-12-23-rfc-141-review.md`). The `ocean` extension
 keeps its data in its own tables, shaped to that design, while its
-phases are unbuilt (owner, 2026-12-24; ADR-005). As the review records it, the
+phases are unbuilt (owner, 2026-12-24; ADR-014). As the review records it, the
 accepted design holds places and events as `object` entities and adds no
 new entity kinds. Nothing in it has been run for Bathys.
 
@@ -944,7 +947,7 @@ content type needs a platform change. The platform takes a shape as an
 ocean-neutral ADR if it wants it.
 
 **Curated entities** ✅ LOCKED (files and import, owner, 2026-12-24;
-ADR-003, ADR-004).
+ADR-013, ADR-004).
 Curated content (missions, research assets, organizations, people,
 species, places including dive sites; BA-03 §6) is authored as files in
 the web repository, which is its source of truth, and reviewed by
@@ -1050,16 +1053,16 @@ Ingestion jobs run on the platform scheduler as extension job kinds
 (its ADR-001), which brings a Prefect server with its own database.
 Bathys keeps one orchestrator and one database: the OceanCanvas task
 functions are lifted out of their Prefect decorators and run as job
-kinds. The jobs are the platform's job definitions and write its run records;
-until the platform schedules them in its public mode, a small process of ours
-triggers them (D54; RFC-001). Whether an extension's job can write the
-platform's run record is not verified.
+kinds. The jobs are the platform's job definitions and write its run records
+(D54), and the platform's own worker runs them once its data jobs are on the
+branch Bathys is pinned to (D77; ADR-014). Until then nothing is scheduled: the
+jobs are run by hand (D80).
 
 The platform's RFC-141 designs a worker process, a job declaration and
 run records, which answer most of the question; it is accepted and not
-built. A scheduled extension job does not run in the public process
-today (prototype 02, read from code), so a process of ours triggers the daily
-job meanwhile (D54).
+built at the pinned commit, and its data jobs are being built (D77). A
+scheduled extension job does not run in the public process today (run, step 7
+of RFC-017).
 
 Every job:
 
@@ -1078,9 +1081,9 @@ not tested on a deployment shape):
 - A job runner gets `(name, corpus_root, app)` only: no run record, no
   retry, no status. A failure shows only in the log.
 
-The process shape is decided: our own process triggers the platform's job
-definitions until the platform does (D54). RFC-001 carries the run record until
-the platform's worker exists.
+The process shape is decided: the platform's worker triggers the jobs, and no
+process of ours does (D77, D80; ADR-014). RFC-001 carries what is left open,
+among it how a run by hand is recorded once Bathys's wrapper is deleted.
 The platform requirement is R7 in
 `docs/wip/2026-12-23-platform-data-types-requirements.md`.
 
@@ -1657,6 +1660,9 @@ public platform first, and Bathys uses them only after that (§16.2).
 
 ## Changelog
 
+- v0.9 · 2026-12-25 · An event's share picture and preview tags are the extension's (D79; §7.1); the platform's
+  worker runs the jobs and until then they are run by hand (D77, D80; §14.2). References to ADR-003 and ADR-005
+  repointed to ADR-013 and ADR-014.
 - v0.8 · 2026-12-25 · §21: OQ-07 carries what the spike ran (step 7) and the decisions on data jobs (D77, D80); OQ-49
   says the platform's data jobs are being built.
 - v0.7 · 2026-12-25 · Brought to D23 to D59 where a statement was wrong: two

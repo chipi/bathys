@@ -1,8 +1,8 @@
 # RFC-012 — Search: a static index in V1, and what platform search needs after it
 
-> **Status** · Draft v0.5  
+> **Status** · Draft v0.6  
 > **TA anchor** · TA §components/search-index · TA §components/web-app · TA §components/translation-step · TA §constraints/own-origin-only · TA §constraints/no-browser-storage  
-> **Related** · [ADR-003](../adr/ADR-003-prerendered-pages-own-origin-no-accounts.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), RFC-004 (the content model), RFC-013 (translation), RFC-015 (the web application), BA-04 §7.1  
+> **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), RFC-004 (the content model), RFC-013 (translation), RFC-015 (the web application), BA-04 §7.1  
 > **Closes into** · ADR (pending): the static search index  
 > **Closing slice** · Part 1, the static site  
 > **Why this is an RFC** · The owner has decided that V1 searches the full text with a static index; how that index is built, split, loaded and ranked, how it carries languages and what platform search needs afterwards have alternatives.
@@ -316,6 +316,7 @@ index an extension's records and one place or event is found by a run.
 
 ## Changelog
 
+- v0.6 · 2026-12-25 · References repointed: ADR-013 supersedes ADR-003 (D79).
 - v0.5 · 2026-12-25 · The word files are split by a hash and all fetched once search is opened, so no request depends on what is typed (D50); a split by first letters is set aside for showing them to the server's log. The closing measurement now includes the size of the whole word set on a phone.
 - v0.4 · 2026-12-25 · No search word leaves the browser, with what the word
   files' names still show (D50); full text beyond articles and entries stated
