@@ -20,7 +20,7 @@ const PAGES = [
   { href: "ships.html", name: "Ships" },
   { href: "missions.html", name: "Missions" },
   { href: "organizations.html", name: "Organizations" },
-  { href: "science.html", name: "Science" },
+  { href: "science.html", name: "Science", also: ["science-section.html", "science-article.html"] },
   { href: "uses.html", name: "Map uses" },
   { href: "sources.html", name: "Data" },
   { href: "credits.html", name: "Credits" },
@@ -33,7 +33,7 @@ const NAV = [
   { href: "pulse.html", name: "Pulse", also: ["event.html"] },
   { href: "stories-index.html", name: "Stories", also: ["stories.html"] },
   { href: "atlas.html", name: "Atlas", also: ["species.html", "vessels.html", "place.html", "places.html", "missions.html", "organizations.html", "ships.html"] },
-  { href: "science.html", name: "Science" },
+  { href: "science.html", name: "Science", also: ["science-section.html", "science-article.html"] },
   { href: "sources.html", name: "Data" },
 ];
 
@@ -42,8 +42,8 @@ const BOTTOM = [
   { href: "pulse.html", name: "Pulse", also: ["event.html"], icon: "M3 12h4l2-5 4 10 2-5h6" },
   { href: "stories-index.html", name: "Stories", also: ["stories.html"], icon: "M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4V4Zm4 5h6M9 13h6" },
   { href: "atlas.html", name: "Atlas", also: ["species.html", "vessels.html", "place.html", "places.html", "missions.html", "organizations.html", "ships.html"], icon: "M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2V6Zm5-2v14m6-12v14" },
-  { more: [["science.html", "Science", "Chapters, instruments and the glossary"], ["sources.html", "Sources and credits", "Where every number and picture comes from"]],
-    name: "More", also: ["science.html", "sources.html", "credits.html", "colophon.html", "library.html"], icon: "M5 12h.01M12 12h.01M19 12h.01" },
+  { more: [["science.html", "Science", "Science sections, science articles, the glossary"], ["sources.html", "Sources and credits", "Where every number and picture comes from"]],
+    name: "More", also: ["science.html", "science-section.html", "science-article.html", "sources.html", "credits.html", "colophon.html", "library.html"], icon: "M5 12h.01M12 12h.01M19 12h.01" },
 ];
 
 const params = new URLSearchParams(location.search);
@@ -455,7 +455,7 @@ function scienceLens() {
   const scan = () => {
     unmark();
     notes = [];
-    if (here === "science.html") return;
+    if (here.startsWith("science")) return;
     // The page, and an entry's panel when one is open.
     const roots = [document.querySelector(".cat-panel:not([hidden])"), document.querySelector("main") || document.body].filter(Boolean);
     const cands = roots.flatMap((root) => [...root.querySelectorAll("h1,h2,h3,h4,th,dt,label,summary,button,b,i,span,a,li")]).filter((x) => !x.children.length && x.offsetParent && !x.closest(".lens-panel") && x.textContent.trim().length > 2 && x.textContent.trim().length < 64);
@@ -475,7 +475,7 @@ function scienceLens() {
     if (!lensOn) return;
     const head = `<p class="lens-k"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg>Science Lens<button type="button" class="lens-x" aria-label="Turn the Lens off">×</button></p>`;
     if (!notes.length) {
-      panel.innerHTML = head + (here === "science.html" ? `<p class="lens-d">You are in Science. The Lens marks, on every other page, what these chapters explain.</p>` : `<p class="lens-d">Nothing on this page has a note yet.</p><p class="lens-go"><a href="${withFlavor("science.html")}">Open Science →</a></p>`);
+      panel.innerHTML = head + (here.startsWith("science") ? `<p class="lens-d">You are in Science. The Lens marks, on every other page, what these chapters explain.</p>` : `<p class="lens-d">Nothing on this page has a note yet.</p><p class="lens-go"><a href="${withFlavor("science.html")}">Open Science →</a></p>`);
     } else {
       cur = Math.max(0, Math.min(cur, notes.length - 1)); const n = notes[cur];
       notes.forEach((x, k) => x.hit.classList.toggle("is-cur", k === cur));

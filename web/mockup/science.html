@@ -1,253 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-f="lumen">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bathys mockup: Science</title>
+<title>Science · Bathys</title>
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="flavors.css">
 <script type="module" src="mockup.js"></script>
 </head>
 <body class="p-science">
 <div data-site-header></div>
-<main class="atlas" data-reg="2">
+<main class="atlas sci" data-reg="2">
   <header class="ai-head">
     <h1>Science</h1>
-    <p class="ai-sub">How the ocean works, zone by zone, with the data behind each chart.</p>
+    <p class="ai-sub">An encyclopedia of how the ocean works, from the light at its surface to the life at its floor, with the data behind each claim.</p>
   </header>
 
   <section class="xs" aria-labelledby="xs-h">
     <h2 id="xs-h" class="vh">The ocean in section</h2>
     <div class="xs-col" role="list">
-      <a role="listitem" id="sunlit" class="xs-z xs-1" href="#light"><span class="xs-n">Sunlit</span><span class="xs-d mono">0–200 m</span><span class="xs-w">Light enough to photosynthesise; most life you know</span></a>
-      <a role="listitem" id="twilight" class="xs-z xs-2" href="#light"><span class="xs-n">Twilight</span><span class="xs-d mono">200–1,000 m</span><span class="xs-w">Blue light fades out; animals rise each night to feed</span></a>
-      <a role="listitem" id="midnight" class="xs-z xs-3" href="#light"><span class="xs-n">Midnight</span><span class="xs-d mono">1,000–4,000 m</span><span class="xs-w">No sunlight; most light is made by animals</span></a>
-      <a role="listitem" id="abyss" class="xs-z xs-4" href="#light"><span class="xs-n">Abyss and trenches</span><span class="xs-d mono">4,000–10,935 m</span><span class="xs-w">Near freezing, crushing pressure, soft sediment plains</span></a>
+      <a role="listitem" id="sunlit" class="xs-z xs-1" href="science-section.html?id=light"><span class="xs-n">Sunlit</span><span class="xs-d mono">0–200 m</span><span class="xs-w">Light enough to photosynthesise; most life you know</span></a>
+      <a role="listitem" id="twilight" class="xs-z xs-2" href="science-section.html?id=light"><span class="xs-n">Twilight</span><span class="xs-d mono">200–1,000 m</span><span class="xs-w">Blue light fades out; animals rise each night to feed</span></a>
+      <a role="listitem" id="midnight" class="xs-z xs-3" href="science-section.html?id=light"><span class="xs-n">Midnight</span><span class="xs-d mono">1,000–4,000 m</span><span class="xs-w">No sunlight; most light is made by animals</span></a>
+      <a role="listitem" id="abyss" class="xs-z xs-4" href="science-section.html?id=light"><span class="xs-n">Abyss and trenches</span><span class="xs-d mono">4,000–10,935 m</span><span class="xs-w">Near freezing, crushing pressure, soft sediment plains</span></a>
     </div>
     <p class="stamp">Zone depths are conventional bands; real boundaries move with light and season.</p>
   </section>
 
-  <nav class="pillars" aria-label="Pillars">
-    <a href="#light">Light</a><a href="#pressure">Pressure</a><a href="#temperature">Temperature</a><a href="#currents">Currents</a><a href="#chemistry">Chemistry</a><a href="#life">Life</a><a href="#sound">Sound</a>
-  </nav>
+  <div data-sci="landing"></div>
 
-  <section class="sc-101" id="light" aria-labelledby="l-h">
-    <div class="sc-text">
-      <h2 id="l-h">Light, 101</h2>
-      <p>Water absorbs sunlight colour by colour. In the clearest open ocean, red is down to 1 % by about 15 m; orange and yellow follow, then green, while 1 % of blue is still left near 250 m. By 100 m only a few percent at most of the sunlight is left, nearly all blue and violet, and below about 1,000 m there is none that any eye can see.</p>
-      <p>The blue light that water scatters back is why the open sea looks blue. With no red light at depth a red fish looks black, so in the deep red hides as well as black does, and many deep animals are red.</p>
-      <div class="lab-tool sc-tool" aria-labelledby="lt1">
-        <h3 id="lt1">Try it: light at depth</h3>
-        <label class="lab-l" for="d1">Depth <output id="o1" class="mono">10 m</output></label>
-        <input id="d1" type="range" min="0" max="300" value="10" step="1">
-        <div class="lab-swatches" id="sw" aria-live="polite">
-          <span data-r="15" style="--c:#ff5a4a">red</span><span data-r="20" style="--c:#ff9a3c">orange</span><span data-r="45" style="--c:#ffd84a">yellow</span><span data-r="70" style="--c:#5ef2a0">green</span><span data-r="250" style="--c:#3fa0ff">blue</span>
-        </div>
-        <p class="stamp">A colour is shown while more than about 1 % of it is left, in the clearest ocean water. Faint blue goes on far deeper. Coastal water takes the colours sooner and in a different order.</p>
-      </div>
-    </div>
-    <figure class="sc-chart">
-      <div class="absorb" role="img" aria-label="Depth at which about 1 % of each colour of sunlight is left in the clearest ocean water: red about 15 m, orange 20 m, yellow 45 m, green 70 m, blue 250 m">
-        <span style="--c:#ff5a4a;--d:5%">red</span><span style="--c:#ff9a3c;--d:7%">orange</span><span style="--c:#ffd84a;--d:15%">yellow</span><span style="--c:#5ef2a0;--d:23%">green</span><span style="--c:#3fa0ff;--d:83%">blue</span>
-      </div>
-      <div class="axis"><span>0 m</span><span>150 m</span><span>300 m</span></div>
-      <figcaption class="stamp">Depth at which about 1 % of each colour is left in the clearest ocean water (at 620, 600, 575, 550 and 475 nm). Our calculation from the values compiled by Smith and Baker (1981); approximate, and shallower near coasts.</figcaption>
-    </figure>
-  </section>
-  <section class="sc-101" id="pressure" aria-labelledby="pressure-h">
-    <div class="sc-text">
-      <h2 id="pressure-h">Pressure, 101</h2>
-      <p>Water is heavy. Every 10 m of seawater adds about 1 bar, the pressure of the whole atmosphere, to the 1 bar of air already pressing on the surface. At the deepest known point, 10,935 m down in the Challenger Deep, that comes to more than 1,100 bar.</p>
-      <p>Pressure squeezes gas far more than it squeezes water. A lungful of air is half its size at 10 m and a quarter at 30 m, while water, and flesh that is mostly water, barely change. A snailfish has no air to crush and special molecules that protect its proteins, and has been filmed beyond 8,000 m; a diver's ears feel the first few metres most.</p>
-    </div>
-    <div class="lab-tool sc-tool" aria-labelledby="lt2">
-      <h3 id="lt2">Try it: pressure at depth</h3>
-      <label class="lab-l" for="d2">Depth <output id="o2" class="mono">10 m</output></label>
-      <input id="d2" type="range" min="0" max="10935" value="10" step="5">
-      <p class="lab-big mono" id="p2" aria-live="polite">2 bar</p>
-      <p class="stamp">About 1 bar for every 10 m of seawater, plus 1 bar of air at the surface, and a little more with depth as the water gets denser: about 3 % more at the deepest point.</p>
-    </div>
-  </section>
-  <section class="sc-101" id="temperature" aria-labelledby="temperature-h">
-    <div class="sc-text">
-      <h2 id="temperature-h">Temperature, 101</h2>
-      <p>The ocean is a thin warm lid on a very large cold body of water. Sunlight warms only the top few tens of metres; wind and waves mix that warmth through the top few hundred. Outside the polar seas the temperature then falls fast, across a layer called the thermocline; the deep ocean is mostly about 0 to 4 °C.</p>
-      <p>Water holds far more heat than air: warming the top few metres of the ocean takes as much as warming the whole atmosphere by the same amount. About 90 percent of the extra heat of global warming has gone into the sea. Bathys begins at its surface, with the temperature and its difference from the long-term average.</p>
-    </div>
-    <p class="sc-go stamp">Go on: <a href="#sst">Sea surface temperature</a> · <a href="#heatwaves">Marine heatwaves</a> · <a href="#below">Below the surface</a></p>
-  </section>
-  <section class="sc-101" id="currents" aria-labelledby="currents-h">
-    <div class="sc-text">
-      <h2 id="currents-h">Currents, 101</h2>
-      <p>Wind drives the surface. The great wind belts push the water, the turning Earth and the continents steer it, and five great subtropical loops called gyres result: two in the Pacific, two in the Atlantic, one in the Indian Ocean. The Gulf Stream is the fast western side of one of them, reaching about 9 km/h at the surface at its quickest.</p>
-      <p>In the deep, differences of cold and salt, helped by winds and tides, move the water. Cold, salty water sinks in the far North Atlantic and around Antarctica and creeps through the deep at a few centimetres a second; a full round takes very roughly a thousand years. Where wind pushes surface water away from a coast, cold water rich in nutrients rises in its place, and some of the richest fishing grounds are found there.</p>
-    </div>
-    <p class="sc-go stamp">Go on: <a href="#argo">Argo</a> · <a href="#migrations">Migrations</a></p>
-  </section>
-  <section class="sc-101" id="chemistry" aria-labelledby="chemistry-h">
-    <div class="sc-text">
-      <h2 id="chemistry-h">Chemistry, 101</h2>
-      <p>Seawater is about 3.5 percent salt, 35 g in every kilogram, mostly the sodium and chloride of table salt, gathered over a very long time from weathered rock, volcanoes and seafloor vents.</p>
-      <p>The sea also holds dissolved gas. It takes up about 30 percent of the carbon dioxide people release, and that makes it less alkaline: the pH of surface water has fallen by more than 0.1 since industry began, to about 8.05, which is at least 30 percent more acidity. It is not acid, but the change already makes shell-building harder for some animals. On the seafloor, at hot vents, chemistry does the work that sunlight does above: microbes make food from the vent's chemicals, and whole communities live on them.</p>
-    </div>
-    <p class="sc-go stamp">Go on: <a href="#vents">Vents</a> · <a href="#bleaching">Bleaching</a></p>
-  </section>
-  <section class="sc-101" id="life" aria-labelledby="life-h">
-    <div class="sc-text">
-      <h2 id="life-h">Life, 101</h2>
-      <p>Most food chains in the sea start with phytoplankton: microscopic drifting algae and bacteria that live on light and nutrients in the sunlit layer. They make about half of the oxygen produced on Earth each year, and the life of the sea uses up roughly all of it.</p>
-      <p>Most of the ocean below depends on what sinks or is carried down from that layer. Every night animals rise hundreds of metres from the twilight zone to feed near the surface, and sink back before sunrise. A slow fall of dead plankton and droppings, called marine snow, feeds much of the deep. About 250,000 marine species have names; estimates of the share still unnamed run from about a third to nine in ten.</p>
-    </div>
-    <p class="sc-go stamp">Go on: <a href="#ch-life">the Life chapters</a> · <a href="#vents">Vents</a></p>
-  </section>
-  <section class="sc-101" id="sound" aria-labelledby="sound-h">
-    <div class="sc-text">
-      <h2 id="sound-h">Sound, 101</h2>
-      <p>Sunlight fades within a few hundred metres of water; sound carries far further. It travels at about 1,500 m/s in the sea, more than four times its speed in air, and low notes, which water absorbs very little, can carry enormous distances. In 1960, explosions set off near Perth were detected at Bermuda, almost 20,000 km away.</p>
-      <p>So the sea is a world of sound. Toothed whales find their prey by clicking and timing the echoes; a blue whale's call, mostly too low for us to hear, has been located from 200 km. People do the same to see the bottom: a ship sends down a fan of sound and times its return. That is how detailed seafloor maps are made, and a little under 29 percent is mapped in such detail so far.</p>
-      <p class="sc-go stamp">Go on: <a href="#mapping">Mapping the seafloor</a> · <a href="#tracking">Tracking</a></p>
-    </div>
-    <div class="lab-tool sc-tool" aria-labelledby="lt3">
-      <h3 id="lt3">Try it: time an echo</h3>
-      <label class="lab-l" for="d3">Depth of the seafloor <output id="o3" class="mono">1,000 m</output></label>
-      <input id="d3" type="range" min="10" max="10935" value="1000" step="5">
-      <p class="lab-big mono" id="p3" aria-live="polite">1.3 s</p>
-      <p class="stamp">The time for a sound to reach the bottom straight below the ship and return, at 1,500 m/s. A real survey measures the speed of sound in the water, which varies by a few percent.</p>
-    </div>
-  </section>
-  <section class="chapters" aria-labelledby="ch-h">
-    <h2 id="ch-h">Chapters</h2>
-    <p class="ai-sub">Short articles on what Bathys already shows, each with its picture and where the facts come from. More chapters follow.</p>
-    <nav class="ch-index" aria-label="Chapters"><a href="#ch-floor">The seafloor</a><a href="#ch-heat">Ocean heat</a><a href="#ch-watch">Watching the ocean</a><a href="#ch-life">Life</a></nav>
-    <section class="ch" id="ch-floor" aria-labelledby="ch-floor-h">
-      <h3 class="ch-title" id="ch-floor-h">The seafloor</h3>
-      <p class="ch-intro">The ground under the water: how it is measured, what grows on it, and what has sunk to it.</p>
-      <div class="ch-list">
-        <article class="ch-art" id="mapping">
-          <figure class="ch-fig"><img src="img/globe-pico.png" alt="Pico and Faial seen from 30 km, with the seafloor's relief around them" loading="lazy"><figcaption class="stamp">Our render: EMODnet 2024 seafloor, Sentinel-2 land</figcaption></figure>
-          <div class="ch-text">
-            <h3>How the seafloor is mapped</h3>
-            <p>Ships map the seafloor with multibeam sonar: a fan of sound beams that measures a strip of seabed several kilometres wide on every pass. Where no ship has been, depth is estimated from the shape of the sea surface seen by satellites. Grids like GEBCO and EMODnet join both.</p>
-            <p class="ch-links"><a href="explore.html">See it on the globe</a><span class="stamp">GEBCO 2026 · EMODnet DTM 2024</span></p>
-          </div>
-        </article>
-        <article class="ch-art" id="vents">
-          <figure class="ch-fig"><img src="img/globe-azores.png" alt="The Azores islands and the seafloor around them seen from 700 km" loading="lazy"><figcaption class="stamp">Our render: EMODnet 2024 and GEBCO 2026</figcaption></figure>
-          <div class="ch-text">
-            <h3>Ridges and hydrothermal vents</h3>
-            <p>Along mid-ocean ridges the seafloor pulls apart. Seawater sinks into the cracks, is heated by the rock below and rises again, rich in metals, as black smokers. At Lucky Strike, 1,700 m down, mussels and shrimp live on that chemistry instead of sunlight.</p>
-            <p class="ch-links"><a href="place.html">Open Lucky Strike</a><span class="stamp">InterRidge vents database (to verify)</span></p>
-          </div>
-        </article>
-        <article class="ch-art" id="wrecks">
-          <figure class="ch-fig"><img src="img/site/wrecks/13.jpg" alt="The cab of a truck inside a wreck, with red fish around it" loading="lazy"><figcaption class="stamp">Photo © Marko Dragoljevic · <a href="https://markodragoljevic.com">markodragoljevic.com</a></figcaption></figure>
-          <div class="ch-text">
-            <h3>Wrecks as reefs</h3>
-            <p>A sunken ship becomes hard ground in open sand: corals and sponges settle on it, and fish shelter inside. The SS Thistlegorm, sunk by air attack in the Strait of Gubal in October 1941 with a cargo of trucks and motorcycles, lies at about 30 m and is one of the most dived wrecks in the world.</p>
-            <p class="ch-links"><a href="missions.html">Expeditions and dives</a><span class="stamp">Red Sea wreck records (to verify)</span></p>
-          </div>
-        </article>
-      </div>
-    </section>
-    <section class="ch" id="ch-heat" aria-labelledby="ch-heat-h">
-      <h3 class="ch-title" id="ch-heat-h">Ocean heat</h3>
-      <p class="ch-intro">What the thermometer says about the ocean today, and what it does to life.</p>
-      <div class="ch-list">
-        <article class="ch-art" id="sst">
-          
-          <div class="ch-text">
-            <h3>Sea surface temperature and the anomaly</h3>
-            <p>Satellites and buoys measure the temperature of the sea surface every day; NOAA's OISST joins them on a quarter-degree grid that starts in September 1981. The anomaly is the difference from what is normal for that place and day, here against 1971–2000.</p>
-            <p class="ch-links"><a href="pulse.html">Open Pulse</a><span class="stamp">NOAA OISST v2.1</span></p>
-          </div>
-        </article>
-        <article class="ch-art" id="heatwaves">
-          
-          <div class="ch-text">
-            <h3>Marine heatwaves</h3>
-            <p>A marine heatwave is a stretch of at least five days when the water is warmer than 90 % of past years at that place and time of year. Bathys detects them in the OISST record with that definition.</p>
-            <p class="ch-links"><a href="event.html">Open a heatwave</a><span class="stamp">Hobday et al. 2016</span></p>
-          </div>
-        </article>
-        <article class="ch-art" id="bleaching">
-          <figure class="ch-fig"><svg viewBox="0 0 240 150" role="img" aria-label="Degree heating weeks scale: under 4 no bleaching expected, from 4 significant bleaching likely, from 8 severe bleaching and mortality likely"><rect width="240" height="150" fill="#061626"/><rect x="12" y="60" width="72" height="26" fill="#0b3550"/><rect x="84" y="60" width="72" height="26" fill="#7a5a1e"/><rect x="156" y="60" width="72" height="26" fill="#8a2f2f"/><text x="12" y="52" fill="#9db3bf" font-size="8">0</text><text x="80" y="52" fill="#9db3bf" font-size="8">4</text><text x="152" y="52" fill="#9db3bf" font-size="8">8 °C-weeks</text><text x="16" y="102" fill="#e6f4f7" font-size="8">no bleaching</text><text x="88" y="102" fill="#e6f4f7" font-size="8">bleaching likely</text><text x="160" y="102" fill="#e6f4f7" font-size="8">severe, deaths</text></svg><figcaption class="stamp">Thresholds of NOAA Coral Reef Watch</figcaption></figure>
-          <div class="ch-text">
-            <h3>Coral bleaching</h3>
-            <p>Corals live with algae that feed them. Heat stress makes them expel the algae and turn white. Coral Reef Watch counts heat stress in degree heating weeks: from 4, significant bleaching is likely; from 8, severe bleaching and deaths.</p>
-            <p class="ch-links"><a href="pulse.html">Bleaching alerts on Pulse</a><span class="stamp">NOAA Coral Reef Watch</span></p>
-          </div>
-        </article>
-        <article class="ch-art" id="below">
-          <figure class="ch-fig"><img src="img/globe-temp.png" alt="A temperature slice at 454 m over the Azores" loading="lazy"><figcaption class="stamp">Our render · Generated using E.U. Copernicus Marine Service Information</figcaption></figure>
-          <div class="ch-text">
-            <h3>Temperature below the surface</h3>
-            <p>The surface is only the top of the story. An ocean model fills in the water column day by day, here at one twelfth of a degree and 50 levels down to 5,728 m. The picture shows one of those levels, 454 m, around the Azores on 20 December 2026.</p>
-            <p class="ch-links"><a href="explore.html">See it on the globe (zoom in)</a><span class="stamp">Copernicus Marine GLOBAL_ANALYSISFORECAST_PHY_001_024</span></p>
-          </div>
-        </article>
-      </div>
-    </section>
-    <section class="ch" id="ch-watch" aria-labelledby="ch-watch-h">
-      <h3 class="ch-title" id="ch-watch-h">Watching the ocean</h3>
-      <p class="ch-intro">The instruments and people behind every number in Bathys.</p>
-      <div class="ch-list">
-        <article class="ch-art" id="argo">
-          <figure class="ch-fig"><svg viewBox="0 0 240 150" role="img" aria-label="An Argo float's ten-day cycle: it drifts at 1,000 m, sinks to 2,000 m, rises to the surface measuring, sends its data by satellite, and sinks again"><rect width="240" height="150" fill="#061626"/><line x1="0" y1="18" x2="240" y2="18" stroke="#f2b84b" stroke-width="1"/><text x="6" y="12" fill="#9db3bf" font-size="8">surface · data by satellite</text><path d="M30 18 L30 70 L150 70 L150 130 L200 18" fill="none" stroke="#8fd17a" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="200" cy="18" r="4" fill="#ffb86b"/><text x="36" y="66" fill="#9db3bf" font-size="8">drifts at 1,000 m</text><text x="154" y="140" fill="#9db3bf" font-size="8">sinks to 2,000 m</text><text x="166" y="80" fill="#9db3bf" font-size="8">rises, measuring</text></svg><figcaption class="stamp">Diagram: Bathys</figcaption></figure>
-          <div class="ch-text">
-            <h3>Argo floats</h3>
-            <p>About 4,000 floats drift through the world ocean. Every ten days each one sinks to 2,000 m, rises to the surface measuring temperature and salinity on the way, sends its profile by satellite, and sinks again.</p>
-            <p class="ch-links"><a href="vessels.html">Research assets</a><span class="stamp">Argo GDAC (CC BY 4.0)</span></p>
-          </div>
-        </article>
-        <article class="ch-art" id="ships">
-          <figure class="ch-fig"><img src="img/vessel.png" alt="A white research vessel with an A-frame crane at the stern and a yellow robot on deck" loading="lazy"><figcaption class="stamp">Bathys illustration · a stand-in</figcaption></figure>
-          <div class="ch-text">
-            <h3>Research ships and their robots</h3>
-            <p>A research ship is a floating laboratory and a launch pad: it lowers robots on a cable to the seafloor, sends autonomous vehicles on mapping runs, and carries crewed submersibles to the deep. Each mission in Bathys links to the ship and the organization behind it.</p>
-            <p class="ch-links"><a href="missions.html">Missions</a><span class="stamp">R2R, ICES platform codes</span></p>
-          </div>
-        </article>
-      </div>
-    </section>
-    <section class="ch" id="ch-life" aria-labelledby="ch-life-h">
-      <h3 class="ch-title" id="ch-life-h">Life</h3>
-      <p class="ch-intro">The animals the data is for.</p>
-      <div class="ch-list">
-        <article class="ch-art" id="hammerheads">
-          <figure class="ch-fig"><img src="img/p03.jpg" alt="A hammerhead seen from below against the light, among a school of fish" loading="lazy"><figcaption class="stamp">Photo © Marko Dragoljevic · <a href="https://markodragoljevic.com">markodragoljevic.com</a></figcaption></figure>
-          <div class="ch-text">
-            <h3>Hammerheads</h3>
-            <p>Scalloped hammerheads gather by the hundred over seamounts and islands such as Cocos and the Galápagos by day, and hunt alone at night. They are listed as Critically Endangered.</p>
-            <p class="ch-links"><a href="species.html">Open the scalloped hammerhead</a><span class="stamp">IUCN Red List (2019)</span></p>
-          </div>
-        </article>
-        <article class="ch-art" id="migrations">
-          <figure class="ch-fig"><img src="img/places/humpback.jpg" alt="A humpback whale's tail above the water in a bay on Moorea, mountains behind" loading="lazy"><figcaption class="stamp">Fanny Martre · CC BY-SA 4.0 · Wikimedia Commons</figcaption></figure>
-          <div class="ch-text">
-            <h3>Why animals migrate</h3>
-            <p>Food and safe places to breed are rarely in the same water. Humpbacks feed on Antarctic krill and give birth in warm tropical lagoons; gray whales feed on the Arctic seafloor and calve in Baja California. Others follow a moving table: blue whales arrive where the spring bloom usually is, and South Africa's sardines travel in a band of cool coastal water the warm Agulhas Current leaves them.</p>
-            <p class="ch-links"><a href="migration.html?id=humpbacks-polynesia">Humpbacks</a> · <a href="migration.html?id=gray-whales">Gray whales</a> · <a href="migration.html?id=blue-whales">Blue whales</a> · <a href="migration.html?id=sardine-run">The sardine run</a></p>
-          </div>
-        </article>
-        <article class="ch-art" id="tracking">
-          <figure class="ch-fig"><img src="img/places/orca-2.jpg" alt="A killer whale surfacing beside a small research boat" loading="lazy"><figcaption class="stamp">NOAA Photo Library · public domain · Wikimedia Commons</figcaption></figure>
-          <div class="ch-text">
-            <h3>How animals are followed</h3>
-            <p>Satellite tags report a whale's position when it surfaces; 159 blue whales were tracked this way off California. Acoustic tags are heard by receivers moored at islands, which is how a hammerhead tagged in the Galápagos is known to have reached Cocos. Photographs identify individuals by a fin or a fluke: every Southern Resident orca is known by name. Each method sees a different part of the journey, and our maps say which parts were seen.</p>
-            <p class="ch-links"><a href="migration.html?id=southern-residents">The Southern Residents</a> · <a href="migration.html?id=galapagos-hammerheads">Galápagos hammerheads</a></p>
-          </div>
-        </article>
-        <article class="ch-art" id="mantas">
-          <figure class="ch-fig"><img src="img/p11.jpg" alt="A manta ray seen from below against the light" loading="lazy"><figcaption class="stamp">Photo © Marko Dragoljevic · <a href="https://markodragoljevic.com">markodragoljevic.com</a></figcaption></figure>
-          <div class="ch-text">
-            <h3>Mantas</h3>
-            <p>Oceanic mantas can span about seven metres. They feed on plankton, filtering it through their gills, and return to cleaning stations on reefs. They are listed as Endangered.</p>
-            <p class="ch-links"><a href="species.html">Species</a><span class="stamp">IUCN Red List (2020)</span></p>
-          </div>
-        </article>
-      </div>
-    </section>
-  </section>
   <section class="glossary" aria-labelledby="gl-h">
     <h2 id="gl-h">Glossary</h2>
     <p class="ai-sub">The words Bathys uses for the ocean, one meaning each. Every term is also in search.</p>
@@ -255,16 +36,7 @@
   </section>
 </main>
 <div data-site-footer></div>
-<script>
-  const d1 = document.getElementById("d1"), o1 = document.getElementById("o1");
-  const upd1 = () => { o1.textContent = d1.value + " m"; document.querySelectorAll("#sw span").forEach((s) => s.classList.toggle("gone", Number(d1.value) > Number(s.dataset.r))); };
-  d1.addEventListener("input", upd1); upd1();
-  const d2 = document.getElementById("d2"), o2 = document.getElementById("o2"), p2 = document.getElementById("p2");
-  const upd2 = () => { const m = Number(d2.value); o2.textContent = m.toLocaleString("en") + " m"; p2.textContent = (1 + m / 10 * (1 + m * 2.8e-6)).toLocaleString("en", { maximumFractionDigits: m < 100 ? 1 : 0 }) + " bar"; };
-  d2.addEventListener("input", upd2); upd2();
-  const d3 = document.getElementById("d3"), o3 = document.getElementById("o3"), p3 = document.getElementById("p3");
-  const upd3 = () => { const m = Number(d3.value); o3.textContent = m.toLocaleString("en") + " m"; p3.textContent = (2 * m / 1500).toLocaleString("en", { maximumFractionDigits: m < 750 ? 2 : 1 }) + " s"; };
-  d3.addEventListener("input", upd3); upd3();
-</script>
+<script src="science-data.js"></script>
+<script src="science.js"></script>
 </body>
 </html>
