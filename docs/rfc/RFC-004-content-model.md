@@ -1,6 +1,6 @@
 # RFC-004 — The content model: kinds, relations, file schemas, the import, and how a kind is added
 
-> **Status** · Draft v0.4  
+> **Status** · Draft v0.5  
 > **TA anchor** · TA §components/ocean-extension · TA §components/web-app · TA §contracts/curated-files · TA §contracts/curated-import · TA §contracts/data-dictionary · TA §contracts/atlas-id · TA §constraints/every-fact-has-a-source  
 > **Related** · [ADR-003](../adr/ADR-003-prerendered-pages-own-origin-no-accounts.md), [ADR-004](../adr/ADR-004-curated-content-as-files.md), [ADR-005](../adr/ADR-005-extension-owned-tables.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-011](../adr/ADR-011-v1-scope.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-010](RFC-010-map-places-of-interest.md), RFC-014 (sources), RFC-017 (the spike), [the catalogue runbook](../recipes/catalogue-entry.md)  
 > **Closes into** · ADR (pending): kinds, relations and file schemas; ADR (pending): the import of keys  
@@ -25,6 +25,15 @@ The shapes of the files and tables are written once, in
 [TA §contracts](../adr/BA_TA.md). This RFC cites them. Where it needs a
 field or a column that TA lacks, the change is listed in the pass's findings
 and made in TA.
+
+The spike ([RFC-017](RFC-017-the-spike.md), steps 2, 5 and 6) has run part of
+this model on the mock-up's missions and assets: the files in `content/`, the
+schemas and the relation vocabulary in `content/_schema/`, the check
+`scripts/content_check.py` and the import. Where the build differs from the
+proposal below, the section says so. Its findings are in
+[step 2](../wip/findings/spike-step-2.md),
+[step 5](../wip/findings/spike-step-5.md) and
+[step 6](../wip/findings/spike-step-6.md).
 
 ## Use cases
 
@@ -125,27 +134,42 @@ data file that states:
 - which file fields are the keys the import reads (position, dates, depth,
   external identifiers), and nothing else.
 
-Folder names are settled with the first files.
+The folders built are `content/mission/`, `content/asset/` and, as test data
+only, `content/place/`; the import takes a folder's name as the kind. **No
+descriptor is written.** No label is shared by all missions or all assets, so a
+kind-wide list of card facts does not work for them: each entry carries a
+`card` list of fact keys instead (TA §contracts/curated-files), and the import
+holds the names of the fields it reads.
 
 ### 3. The check at build time
 
 The proposal is one JSON Schema per kind, over a shared schema for what every
 entry has, followed by a cross-file check that a schema cannot express.
 
-The shared part of an entry:
+The shared part of an entry (the shapes are TA §contracts/curated-files):
 
-- **Sources.** A list in the file, each with its own short id, label, address
-  and kind.
-- **Facts.** Objects with a stable `key`, a display `label`, a `value` and
-  the ids of the sources that support it. The label is free to change; only
-  the key is referenced.
-- **Verification.** The field `checked`, `{on, by}` (TA
-  §contracts/curated-files): the day the entry was last checked and by whom.
-  A reader sees the date (D42). It replaces
+- **Sources.** A list in the file, which replaces the mock-up's links.
+- **Facts.** A stable key, a label that is free to change, a value and the ids
+  of the sources that support it. Only the key is referenced. A card names the
+  keys it shows.
+- **Verification.** The field `checked`: the day the entry was last checked
+  and by whom. A reader sees the date (D42). It replaces
   the mock-up's `v` flag, which a script can set without any check:
   `species-data.js` sets `v: true` on every species it builds, and
-  `atlas-places-data.js` derives it from the absence of a `sample` mark.
+  `atlas-places-data.js` derives it from the absence of a `sample` mark. It is
+  optional today, and no file has it, since `v` carries neither date nor name.
 - **Relations.** One list, described in §4.
+
+The schemas as built reject a field they do not list, and the shared schema
+requires `status`, `years` and `type`. The mock-up's places have no `status`
+and no `years`, so the shared schema is split before real place files are
+written. The place kind has a schema of its own (sub-kinds, `position` or
+`geometry`, `depth_m`); its only file so far is test data.
+
+**Dates.** No mission or asset file has a date, and no schema allows
+`date_start` or `date_end`, so a place's timeline shows no curated entry. The
+proposed rule is TA §contracts/curated-files, "Dates"; who writes the days is
+the owner's (O100).
 
 Prose (the lede, the overview, a story's beats) is sourced by the entry's
 source list and reviewed by a person. A schema cannot tell whether a
@@ -161,10 +185,25 @@ The cross-file check fails the build when:
 - a picture id has no credit record (RFC-007);
 - an entry is marked unverified or sample.
 
-The validator is a library in the web toolchain and needs the owner's
-approval as a new dependency. The import does not validate a second time: it
-runs from the same commit (rule 5) and fails when a key its descriptor names
-is missing.
+As built (run, step 2) the check is a separate script,
+`scripts/content_check.py`, with the Python `jsonschema` library of the
+platform's environment. The web build does not run it and validates no file
+against a schema: it checks only that the id is the file's name, that a
+relation is in the vocabulary and that a target of a kind that has files
+exists. A validator in the web toolchain is a new dependency and needs the
+owner's approval. The script has a `--no-source-check` switch, fails on a
+video marked sample, resolves `pic` and `gallery` against picture credit ids,
+and takes organization and picture ids from `_schema/external-ids.json`.
+
+**What the check does not catch.** A renamed fact key fails only where
+something refers to it, and today only `card` does: 22 of the 32 assets have an
+empty one, and on every entry the facts outside `card` can be renamed with no
+fault. It does not require `checked`, does not fetch a source or read one
+against its fact, and does not check story art or video addresses. It does not
+reject a relation stated twice in one file; the import does.
+
+The import does not validate a second time: it runs from the same commit
+(rule 5) and fails when a key it reads is missing.
 
 The mock-up's faults, and what rules each out:
 
@@ -207,39 +246,57 @@ the choice as open.
 running the mission, are not distinguished by the data and are not given a
 relation of their own.
 
-The vocabulary is one data file: for each relation its name, the kinds it
-joins, its two display phrases (one per direction) and whether it is
-imported. A relation is imported when a query reads it. This is the answer
-this RFC proposes to OQ-43.
+The vocabulary is one data file, `content/_schema/relations.json` (built, with
+the ten relations above): for each relation its name, the kinds it joins, its
+two display phrases (one per direction) and whether it is imported. A relation
+is imported when a query reads it. This is the answer this RFC proposes to
+OQ-43. Adding one relation to the file validates with no change to code (run,
+step 2).
 
-A `mission.pic` or `organization.pic` is a choice of picture, not a relation.
+A `mission.pic` or `organization.pic` is a choice of picture, not a relation:
+it names a picture credit record, not an asset.
+
+Three things the run leaves open:
+
+- the vocabulary has **no relation from a place to a region**, which route 8
+  and an event's `place_id` need (TA §contracts/curated-import);
+- **a date is not part of a relation's key**, so the same relation cannot be
+  stated twice between two records, such as two dives of one asset at one
+  place;
+- the build shows only an entry's own relations: the inverse phrases are read
+  by nothing yet.
 
 ### 5. The import of keys
 
-The mechanism proposed is a command of the extension, registered through
-`cli_commands` (`extensions.py:220`; the platform's command line dispatches
-it, `cli.py:3295-3299`). Prototype 02 ran one of its extension commands this
-way. It takes the content folder of a checkout and writes
-`ocean_curated_record`, `ocean_curated_relation` and `ocean_import`.
+The mechanism is a command of the extension, `curated-import`, registered
+through `cli_commands` (`extensions.py:220`; the platform's command line
+dispatches it, `cli.py:3295-3299`). It takes the content folder of a checkout
+and writes `ocean_curated_record`, `ocean_curated_relation` and
+`ocean_import`. It is built and run (step 5); its behaviour in detail, the
+canonical form included, is TA §contracts/curated-import.
 
 Platform references are read at commit `d518d9317`, with paths relative to
-the platform's package; none of the import behaviour has been run.
+the platform's package.
 
 How it meets the six rules:
 
 1. **One direction.** It only reads files.
-2. **Keys, not prose.** It reads only the fields a descriptor names.
-3. **Full reconcile.** In one transaction it replaces the curated rows with
-   what the files hold, so a deleted file has no row afterwards.
-4. **Verifies.** Before committing, it compares the count per kind with the
-   files and the stored `record_hash` of each record with a hash of the
-   file's canonical form, and rolls back on a mismatch.
-5. **One commit.** It records the commit it ran from in `ocean_import`,
-   which route 17 reports.
+2. **Keys, not prose.** It reads a fixed list of fields, since no descriptor
+   exists.
+3. **Full reconcile.** In one transaction it inserts, updates and deletes what
+   differs from the files, so a deleted file has no row afterwards and a second
+   run changes nothing. Relations that other files state to the deleted record
+   stay.
+4. **Verifies.** Before committing, it compares every column of every record
+   and every relation with the files, not a count and a hash alone, and rolls
+   back on a difference.
+5. **One commit.** It records the `HEAD` of the content's checkout in
+   `ocean_import`, which route 17 reports. Uncommitted changes do not show in
+   it.
 6. **One id authority.** See §6.
 
-It reads no kind by name. A new kind reaches it through its descriptor, and a
-new relation through the vocabulary.
+It reads no kind by name: a folder is a kind, and a new relation reaches it
+through the vocabulary.
 
 ### 6. The id authority
 
@@ -419,6 +476,9 @@ article with a source missing fails as an entry does (D11).
   this is cheap; at many thousands it may not be.
 - A generic catalogue template limits what one kind can do differently.
 - The check proves that a fact names a source, not that the source says it.
+- A key derived from a mission's title can look like a secret to a scanner:
+  the spike's scan reported seven such keys in the asset files, all false
+  (step 2).
 
 ## Open questions
 
@@ -435,6 +495,11 @@ article with a source missing fails as an entry does (D11).
 6. Whether the cases table of a science article has fixed columns for each
    subject or names its own: the mock-up's column headings are those of
    heatwaves.
+7. Whether days are written into mission and asset files by hand or derived
+   (O100).
+8. The relation from a place to a region, and a date in a relation's key (§4).
+9. Whether a kind's descriptor is still wanted now that the card's facts are
+   named per entry (§2).
 
 ## Closing evidence
 
@@ -457,7 +522,14 @@ At the spike (RFC-017), with missions and assets carried end to end:
 - one read route joining a mission to stored data, and its page calling it;
 - one relation added to the vocabulary with no change to code.
 
-The spike does not exercise places, so position and geometry stay unproven
+What the run gave (RFC-017, results): the 43 files with no schema error, two
+unresolved references, both to `intl` (O98), so that line fails; 164 of 164
+facts with no source of their own; the three planted faults each exiting
+non-zero, the renamed key with the limit of §3; the import twice with no
+change, a deleted file gone and an altered row detected; the two commits equal;
+and route 8 with its page on test data. The operators' files are not written.
+
+The spike does not exercise real places, so position and geometry stay unproven
 until the gate of part 1, the static site, which builds the Atlas with its
 five catalogues: every entry of the mock-up passes the check there, with a
 source for every fact.
@@ -479,6 +551,12 @@ source for every fact.
 
 ## Changelog
 
+- v0.5 · 2026-12-25 · The spike's findings (steps 2, 5 and 6): a `card` list
+  per entry in place of descriptors, none written; the check as a separate
+  script and what it does not catch; the vocabulary as built, with no relation
+  from a place to a region and no date in the key; `pic` names a picture; the
+  place schema and the split it needs; dates (O100); the import as built. D80
+  and D79 do not touch this model.
 - v0.4 · 2026-12-25 · The science section and the science article as kinds of
   authored file, their fields, and their relations to Atlas entries, glossary
   terms and data views (D60 to D63); `explains` replaces `explained_by`.
