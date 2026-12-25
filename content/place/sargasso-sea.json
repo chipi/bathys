@@ -20,13 +20,13 @@
       "id": "s1",
       "label": "Marine Regions, MRGID 15273: Sargasso Sea",
       "url": "https://www.marineregions.org/rest/getGazetteerRecordsByName.json/Sargasso%20Sea/",
-      "kind": "source"
+      "kind": "programme"
     },
     {
       "id": "s2",
       "label": "NOAA Ocean Service: what is the Sargasso Sea?",
       "url": "https://oceanservice.noaa.gov/facts/sargassosea.html",
-      "kind": "source"
+      "kind": "agency"
     }
   ],
   "relations": []

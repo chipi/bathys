@@ -81,37 +81,37 @@
       "id": "s1",
       "label": "Long 1987, Archaeonautica 7: the two wrecks of Grand Congloué, a study of the dig's logbook (in French)",
       "url": "https://www.persee.fr/doc/nauti_0154-1854_1987_num_7_1_896",
-      "kind": "source"
+      "kind": "paper"
     },
     {
       "id": "s2",
       "label": "Benoit 1954, Gallia 12: the amphorae and pottery, the first study (in French)",
       "url": "https://www.persee.fr/doc/galia_0016-4119_1954_num_12_1_1361",
-      "kind": "source"
+      "kind": "paper"
     },
     {
       "id": "s3",
       "label": "Atlas PALM: the wreck Grand Congloué 1 (in French)",
       "url": "https://www.atlaspalm.fr/s47_grdcongloue1.htm",
-      "kind": "source"
+      "kind": "report"
     },
     {
       "id": "s4",
       "label": "Atlas PALM: the wreck Grand Congloué 2 (in French)",
       "url": "https://www.atlaspalm.fr/s48_grdcongloue2.htm",
-      "kind": "source"
+      "kind": "report"
     },
     {
       "id": "s5",
       "label": "Pomey, ADLFI: tree-ring study of ancient Mediterranean wrecks, the 1994 campaign (in French)",
       "url": "https://web.archive.org/web/20260114093536/https://journals.openedition.org/adlfi/135381",
-      "kind": "source"
+      "kind": "paper"
     },
     {
       "id": "s6",
       "label": "IGN Géoplateforme place-name search: le Grand Congloué",
       "url": "https://data.geopf.fr/geocodage/search?q=Grand+Conglou%C3%A9&index=poi",
-      "kind": "source"
+      "kind": "agency"
     },
     {
       "id": "s7",

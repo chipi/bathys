@@ -239,166 +239,199 @@
     {
       "id": "s1",
       "label": "NOAA: what is upwelling",
+      "kind": "agency",
       "url": "https://oceanservice.noaa.gov/facts/upwelling.html"
     },
     {
       "id": "s2",
       "label": "NOAA National Ocean Service tutorial: upwelling",
+      "kind": "agency",
       "url": "https://oceanservice.noaa.gov/education/tutorial_currents/03coastal4.html"
     },
     {
       "id": "s3",
       "label": "NOAA National Ocean Service tutorial: the Ekman spiral",
+      "kind": "agency",
       "url": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents4.html"
     },
     {
       "id": "s4",
       "label": "University of Hawaiʻi, Exploring Our Fluid Earth: wind and surface currents",
+      "kind": "institute",
       "url": "https://manoa.hawaii.edu/exploringourfluidearth/physical/atmospheric-effects/effect-surface-currents"
     },
     {
       "id": "s5",
       "label": "Steinfeldt et al. 2015, Biogeosciences: upwelling speeds off Peru and Mauritania (abstract)",
+      "kind": "paper",
       "url": "https://bg.copernicus.org/articles/12/7519/2015/bg-12-7519-2015.html"
     },
     {
       "id": "s6",
       "label": "Johnson, McPhaden and Firing 2001, Journal of Physical Oceanography: upwelling at the Equator (abstract)",
+      "kind": "paper",
       "url": "https://doi.org/10.1175/1520-0485(2001)031%3C0839:EPOHVD%3E2.0.CO;2"
     },
     {
       "id": "s7",
       "label": "Monterey Bay Aquarium Research Institute: nitrate supply in upwelling systems",
+      "kind": "institute",
       "url": "https://www.mbari.org/data/nitrate-supply-estimates-in-upwelling-systems/"
     },
     {
       "id": "s8",
       "label": "Stewart, Introduction to Physical Oceanography: equatorial processes",
+      "kind": "paper",
       "url": "https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Physical_Oceanography_(Stewart)/14%3A_Equatorial_Processes/14.1%3A_Equatorial_Processes"
     },
     {
       "id": "s9",
       "label": "NASA Earth Observatory: chlorophyll maps",
+      "kind": "agency",
       "url": "https://science.nasa.gov/earth/earth-observatory/global-maps/chlorophyll/"
     },
     {
       "id": "s10",
       "label": "Marshall and Speer 2012, Nature Geoscience: upwelling in the Southern Ocean (abstract)",
+      "kind": "paper",
       "url": "https://doi.org/10.1038/ngeo1391"
     },
     {
       "id": "s11",
       "label": "Scripps Institution of Oceanography, Earthguide: the biological carbon pump",
+      "kind": "institute",
       "url": "https://earthguide.ucsd.edu/virtualmuseum/content/biologicalcarbonpump.html"
     },
     {
       "id": "s12",
       "label": "NOAA Ocean Exploration: what is upwelling",
+      "kind": "agency",
       "url": "https://oceanexplorer.noaa.gov/facts/upwelling.html"
     },
     {
       "id": "s13",
       "label": "IPCC Sixth Assessment, Working Group I, chapter 9: ocean",
+      "kind": "agency",
       "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter09.pdf"
     },
     {
       "id": "s14",
       "label": "García-Reyes et al. 2015, Frontiers in Marine Science: climate change and the four upwelling systems",
+      "kind": "paper",
       "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2015.00109/full"
     },
     {
       "id": "s15",
       "label": "Bograd et al. 2023, Annual Review of Marine Science: eastern boundary upwelling systems",
+      "kind": "paper",
       "url": "https://par.nsf.gov/servlets/purl/10431834"
     },
     {
       "id": "s16",
       "label": "Bertrand et al. 2017, PICES symposium: why the northern Humboldt is so productive",
+      "kind": "paper",
       "url": "https://dev.pices.int/Publications/Presentations/2017-Pelagics/S3-D1-Bertrand.pdf"
     },
     {
       "id": "s17",
       "label": "Chavez et al. 2008, Progress in Oceanography: the northern Humboldt Current system (not opened)",
+      "kind": "paper",
       "url": "https://doi.org/10.1016/j.pocean.2008.10.012"
     },
     {
       "id": "s18",
       "label": "Hearn et al. 2010, Marine Biology: hammerhead movements around Wolf Island, Galápagos",
+      "kind": "paper",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3873083/"
     },
     {
       "id": "s19",
       "label": "Salinas-de-León et al. 2016, PeerJ: shark biomass at Darwin and Wolf",
+      "kind": "paper",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4867720/"
     },
     {
       "id": "s20",
       "label": "FAO Working Group on small pelagic fish off north-west Africa, 2023: summary",
+      "kind": "agency",
       "url": "https://openknowledge.fao.org/server/api/core/bitstreams/402e8343-87d0-471a-b288-4397f5e7af32/content"
     },
     {
       "id": "s21",
       "label": "FAO: Butterworth, the pelagic fish stocks of the southern Benguela",
+      "kind": "agency",
       "url": "https://www.fao.org/4/X6850B/X6850B14.htm"
     },
     {
       "id": "s22",
       "label": "NOAA Pacific Marine Environmental Laboratory: what is El Niño",
+      "kind": "agency",
       "url": "https://www.pmel.noaa.gov/elnino/what-is-el-nino"
     },
     {
       "id": "s23",
       "label": "FAO, The State of World Fisheries and Aquaculture 2024: climate and fisheries",
+      "kind": "agency",
       "url": "https://openknowledge.fao.org/server/api/core/bitstreams/1273bc36-339b-43d2-8163-af4d805f2ad2/content/sofia/2024/impacts-marine-fisheries-aquaculture.html"
     },
     {
       "id": "s24",
       "label": "NOAA Climate Prediction Center, 10 December 2026: El Niño discussion",
+      "kind": "agency",
       "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml"
     },
     {
       "id": "s25",
       "label": "Bakun 1990, Science: global warming and coastal upwelling (abstract)",
+      "kind": "paper",
       "url": "https://doi.org/10.1126/science.247.4939.198"
     },
     {
       "id": "s26",
       "label": "Sydeman et al. 2014, Science: upwelling winds in four systems (abstract)",
+      "kind": "paper",
       "url": "https://doi.org/10.1126/science.1251635"
     },
     {
       "id": "s27",
       "label": "Rykaczewski et al. 2015, Geophysical Research Letters: upwelling winds move polewards (abstract)",
+      "kind": "paper",
       "url": "https://doi.org/10.1002/2015GL064694"
     },
     {
       "id": "s28",
       "label": "Banzon et al. 2016, Earth System Science Data: the blended daily record",
+      "kind": "paper",
       "url": "https://essd.copernicus.org/articles/8/165/2016/essd-8-165-2016.pdf"
     },
     {
       "id": "s29",
       "label": "Scripps Institution of Oceanography, Earthguide: upwelling and climate",
+      "kind": "institute",
       "url": "https://earthguide.ucsd.edu/virtualmuseum/content/upwellingandclimate.html"
     },
     {
       "id": "s30",
       "label": "NOAA Fisheries: oceanography of the northern California Current",
+      "kind": "agency",
       "url": "https://www.fisheries.noaa.gov/west-coast/science-data/oceanography-northern-california-current-study-area"
     },
     {
       "id": "s31",
       "label": "NASA Earth Observatory 2006: winds connect snow to sea",
+      "kind": "agency",
       "url": "https://science.nasa.gov/earth/earth-observatory/winds-connect-snow-to-sea/"
     },
     {
       "id": "s32",
       "label": "Jacox et al. 2018, Journal of Geophysical Research Oceans: estimating upwelling from the wind",
+      "kind": "paper",
       "url": "https://repository.library.noaa.gov/view/noaa/53525/noaa_53525_DS1.pdf"
     },
     {
       "id": "s33",
       "label": "NOAA Ocean Exploration fact sheet: seamounts",
+      "kind": "agency",
       "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2025/04/seamounts-oases-of-life-fact-sheet.pdf"
     }
   ],

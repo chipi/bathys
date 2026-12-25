@@ -218,126 +218,151 @@
     {
       "id": "s1",
       "label": "Hobday et al. 2016, Progress in Oceanography: the definition",
+      "kind": "paper",
       "url": "https://pure.aber.ac.uk/ws/files/6834954/hierarchical.pdf"
     },
     {
       "id": "s2",
       "label": "Hobday et al. 2018, Oceanography: the categories",
+      "kind": "paper",
       "url": "https://tos.org/oceanography/assets/docs/31-2_hobday.pdf"
     },
     {
       "id": "s3",
       "label": "Holbrook et al. 2019, Nature Communications: the causes",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC6570771"
     },
     {
       "id": "s4",
       "label": "IPCC Sixth Assessment, Working Group I, Summary for Policymakers",
+      "kind": "agency",
       "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf"
     },
     {
       "id": "s5",
       "label": "IPCC Special Report on the Ocean and Cryosphere, chapter 6",
+      "kind": "agency",
       "url": "https://www.ipcc.ch/site/assets/uploads/sites/3/2022/03/08_SROCC_Ch06_FINAL.pdf"
     },
     {
       "id": "s6",
       "label": "Oliver et al. 2018, Nature Communications: a century of marine heatwaves",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC5893591"
     },
     {
       "id": "s7",
       "label": "Xu et al. 2022, Nature Communications: the rise comes from the mean",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC9715661"
     },
     {
       "id": "s8",
       "label": "Oliver et al. 2021, Annual Review of Marine Science",
+      "kind": "paper",
       "url": "http://passage.phys.ocean.dal.ca/~olivere/docs/Oliver_2021_ARMS_MarineHeatwaves.pdf"
     },
     {
       "id": "s9",
       "label": "Amaya et al. 2023, Nature: two definitions",
+      "kind": "paper",
       "url": "https://www.mjacox.com/wp-content/uploads/2023/04/Amaya_Nature_2023.pdf"
     },
     {
       "id": "s10",
       "label": "NOAA: the daily sea surface temperature record",
+      "kind": "agency",
       "url": "https://www.ncei.noaa.gov/products/optimum-interpolation-sst"
     },
     {
       "id": "s11",
       "label": "NOAA: what is coral bleaching",
+      "kind": "agency",
       "url": "https://oceanservice.noaa.gov/facts/coral_bleach.html"
     },
     {
       "id": "s12",
       "label": "Hughes et al. 2018, Nature: the Great Barrier Reef in 2016",
+      "kind": "paper",
       "url": "https://doi.org/10.1038/s41586-018-0041-2"
     },
     {
       "id": "s13",
       "label": "Frade et al. 2018, Nature Communications: bleaching at depth in 2016",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC6123414"
     },
     {
       "id": "s14",
       "label": "NOAA, June 2026: the fourth global coral bleaching event",
+      "kind": "agency",
       "url": "https://www.nesdis.noaa.gov/news/worlds-fourth-mass-coral-bleaching-event-likely-ended-2025"
     },
     {
       "id": "s15",
       "label": "Wernberg et al. 2016, Science: kelp forests of Western Australia",
+      "kind": "paper",
       "url": "https://doi.org/10.1126/science.aad8745"
     },
     {
       "id": "s16",
       "label": "Renner et al. 2024, Science: common murres",
+      "kind": "paper",
       "url": "https://doi.org/10.1126/science.adq4330"
     },
     {
       "id": "s17",
       "label": "Piatt et al. 2020, PLOS ONE: the murre die-off",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC6961838"
     },
     {
       "id": "s18",
       "label": "University of Washington News, 12 December 2024",
+      "kind": "institute",
       "url": "https://www.washington.edu/news/2024/12/12/surveys-show-full-scale-of-massive-die-off-of-common-murres-following-the-warm-blob-in-the-pacific-ocean"
     },
     {
       "id": "s19",
       "label": "Fredston et al. 2023, Nature: fish on continental shelves",
+      "kind": "paper",
       "url": "https://doi.org/10.1038/s41586-023-06449-y"
     },
     {
       "id": "s20",
       "label": "Feng et al. 2013, Scientific Reports: Western Australia 2011",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC3572450"
     },
     {
       "id": "s21",
       "label": "Oliver et al. 2017, Nature Communications: the Tasman Sea",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC5519980"
     },
     {
       "id": "s22",
       "label": "Berthou et al. 2024, Communications Earth and Environment: the shelf in June 2023",
+      "kind": "paper",
       "url": "https://nora.nerc.ac.uk/537630/1/s43247-024-01413-8.pdf"
     },
     {
       "id": "s23",
       "label": "Garrabou et al. 2022, Global Change Biology: the Mediterranean, 2015 to 2019",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC9543131"
     },
     {
       "id": "s24",
       "label": "Sun et al. 2023, Nature Communications: heatwaves below the surface",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC10576754"
     },
     {
       "id": "s25",
       "label": "Argo: how floats work",
+      "kind": "programme",
       "url": "https://argo.ucsd.edu/how-do-floats-work/"
     }
   ],

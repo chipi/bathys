@@ -21,51 +21,61 @@
     {
       "id": "s1",
       "label": "NOAA National Ocean Service: how far does light travel in the ocean?",
+      "kind": "agency",
       "url": "https://oceanservice.noaa.gov/facts/light_travel.html"
     },
     {
       "id": "s2",
       "label": "NOAA National Ocean Service: what is SOFAR?",
+      "kind": "agency",
       "url": "https://oceanservice.noaa.gov/facts/sofar.html"
     },
     {
       "id": "s3",
       "label": "NOAA Ocean Explorer: understanding ocean acoustics",
+      "kind": "agency",
       "url": "https://archive.oceanexplorer.noaa.gov/explorations/sound01/background/acoustics/acoustics.html"
     },
     {
       "id": "s4",
       "label": "University of Washington: the Heard Island Feasibility Test",
+      "kind": "institute",
       "url": "https://staff.washington.edu/dushaw/heard/index.shtml"
     },
     {
       "id": "s5",
       "label": "NOAA Fisheries: marine mammal acoustics",
+      "kind": "agency",
       "url": "https://www.fisheries.noaa.gov/new-england-mid-atlantic/science-data/marine-mammal-acoustics"
     },
     {
       "id": "s6",
       "label": "NOAA Fisheries: a sound strategy, hunting with the Southern Residents",
+      "kind": "agency",
       "url": "https://www.fisheries.noaa.gov/feature-story/sound-strategy-hunting-southern-residents-part-2"
     },
     {
       "id": "s7",
       "label": "NOAA Fisheries: why we look at sound",
+      "kind": "agency",
       "url": "https://www.fisheries.noaa.gov/science-blog/sound-bytes-why-we-look-sound-and-how-you-can-help"
     },
     {
       "id": "s8",
       "label": "Sirovic et al. 2007, Journal of the Acoustical Society of America: blue and fin whale call range (abstract, Europe PMC record)",
+      "kind": "paper",
       "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:17672667&resultType=core&format=json"
     },
     {
       "id": "s9",
       "label": "NOAA Ocean Exploration: multibeam sonar",
+      "kind": "agency",
       "url": "https://oceanexplorer.noaa.gov/technology/sonar/multibeam.html"
     },
     {
       "id": "s10",
       "label": "NOAA Ocean Exploration: how much of the ocean has been explored?",
+      "kind": "agency",
       "url": "https://oceanexplorer.noaa.gov/facts/explored.html"
     }
   ]

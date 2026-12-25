@@ -21,31 +21,37 @@
     {
       "id": "s1",
       "label": "NOAA National Ocean Service: why is the ocean salty?",
+      "kind": "agency",
       "url": "https://oceanservice.noaa.gov/facts/whysalty.html"
     },
     {
       "id": "s2",
       "label": "Woods Hole Oceanographic Institution: what makes the ocean salty?",
+      "kind": "institute",
       "url": "https://www.whoi.edu/ocean-learning-hub/ocean-facts/what-makes-the-ocean-salty/"
     },
     {
       "id": "s3",
       "label": "NOAA: ocean acidification",
+      "kind": "agency",
       "url": "https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification"
     },
     {
       "id": "s4",
       "label": "European Environment Agency: ocean acidification indicator",
+      "kind": "agency",
       "url": "https://www.eea.europa.eu/en/analysis/indicators/ocean-acidification"
     },
     {
       "id": "s5",
       "label": "NOAA National Ocean Service: what is ocean acidification?",
+      "kind": "agency",
       "url": "https://oceanservice.noaa.gov/facts/acidification.html"
     },
     {
       "id": "s6",
       "label": "NOAA Ocean Exploration: photosynthesis and chemosynthesis",
+      "kind": "agency",
       "url": "https://oceanexplorer.noaa.gov/facts/photochemo.html"
     }
   ]

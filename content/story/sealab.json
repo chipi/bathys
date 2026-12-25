@@ -411,31 +411,37 @@
     {
       "id": "s1",
       "label": "Bowen, Andersen and Promisel 1966, Studies of Divers' Performance during the Sealab II Project, report to the Office of Naval Research (archive copy)",
+      "kind": "agency",
       "url": "http://web.archive.org/web/20251207002658/https://apps.dtic.mil/sti/tr/pdf/AD0630518.pdf"
     },
     {
       "id": "s2",
       "label": "Pauli and Clapper (eds) 1967, Project Sealab Report, Office of Naval Research",
+      "kind": "agency",
       "url": "https://archive.org/details/projectsealabrep00paul"
     },
     {
       "id": "s3",
       "label": "Helmreich, Prolonged Stress in Sealab II, University of Texas technical report (archive copy)",
+      "kind": "paper",
       "url": "https://web.archive.org/web/20240714181513/https://apps.dtic.mil/sti/pdfs/AD0651974.pdf"
     },
     {
       "id": "s4",
       "label": "Bowen 1968, Human Factors: divers and cold (abstract, read in the OpenAlex index)",
+      "kind": "paper",
       "url": "https://pubmed.ncbi.nlm.nih.gov/5717310/"
     },
     {
       "id": "s5",
       "label": "Davis, Baddeley and Hancock 1975, Undersea Biomedical Research: divers and cold (abstract)",
+      "kind": "paper",
       "url": "https://pubmed.ncbi.nlm.nih.gov/15622739/"
     },
     {
       "id": "s6",
       "label": "Baddeley and Flemming 1967, Ergonomics: divers on helium at depth (abstract, read in the OpenAlex index)",
+      "kind": "paper",
       "url": "https://pubmed.ncbi.nlm.nih.gov/6077519/"
     }
   ]

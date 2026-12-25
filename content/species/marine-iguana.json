@@ -79,133 +79,133 @@
       "id": "s1",
       "label": "Trillmich and Trillmich 1986, foraging by size",
       "url": "http://library.iucn-isg.org/documents/1986/Trillmich_1986_Behavioral_Ecology_and_Sociobiology.pdf",
-      "kind": "source"
+      "kind": "paper"
     },
     {
       "id": "s2",
       "label": "Wikelski and Thom 2000, Nature: shrinking",
       "url": "http://umdberg.pbworks.com/w/file/fetch/47150934/wikelski%202002.pdf",
-      "kind": "source"
+      "kind": "paper"
     },
     {
       "id": "s3",
       "label": "Wikelski and Nelson 2004, Iguana: conservation",
       "url": "https://journals.ku.edu/iguana/article/download/17148/15423/41559",
-      "kind": "source"
+      "kind": "paper"
     },
     {
       "id": "s4",
       "label": "Vitousek, Rubenstein and Wikelski 2007, book chapter",
       "url": "https://www.columbia.edu/~dr2497/download/vitousek-et-al.-2007-bookchap.pdf",
-      "kind": "source"
+      "kind": "paper"
     },
     {
       "id": "s5",
       "label": "Darwin, Journal of Researches",
       "url": "https://www.gutenberg.org/cache/epub/3704/pg3704.txt",
-      "kind": "source"
+      "kind": "participant"
     },
     {
       "id": "s6",
       "label": "Darwin's Beagle Diary",
       "url": "https://darwin-online.org.uk/converted/manuscripts/Darwin_C_R_BeagleDiary_EHBeagleDiary.html",
-      "kind": "source"
+      "kind": "participant"
     },
     {
       "id": "s7",
       "label": "Dubiner et al. 2025, Journal of Experimental Biology",
       "url": "https://journals.biologists.com/jeb/article/228/17/jeb250907/369070/",
-      "kind": "source"
+      "kind": "paper"
     },
     {
       "id": "s8",
       "label": "Varela-Jaramillo et al. 2023, counting by drone",
       "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9878759/fullTextXML",
-      "kind": "source"
+      "kind": "paper"
     },
     {
       "id": "s9",
       "label": "Varela-Jaramillo et al. 2026, Frontiers in Zoology",
       "url": "https://link.springer.com/article/10.1186/s12983-026-00623-4",
-      "kind": "source"
+      "kind": "paper"
     },
     {
       "id": "s10",
       "label": "Miralles et al. 2017, the subspecies",
       "url": "https://academic.oup.com/zoolinnean/article-abstract/181/3/678/3795677",
-      "kind": "source"
+      "kind": "paper"
     },
     {
       "id": "s11",
       "label": "IUCN Iguana Specialist Group: Red List assessments",
       "url": "https://www.iucn-isg.org/publications/recent-red-list-assessments/",
-      "kind": "source"
+      "kind": "agency"
     },
     {
       "id": "s12",
       "label": "MacLeod et al. 2015, the split from land iguanas",
       "url": "https://doi.org/10.1098/rspb.2015.0425",
-      "kind": "source"
+      "kind": "paper"
     },
     {
       "id": "s13",
       "label": "Paradiso et al. 2025, arrival in the Galápagos",
       "url": "https://doi.org/10.1016/j.ympev.2025.108294",
-      "kind": "source"
+      "kind": "paper"
     },
     {
       "id": "s14",
       "label": "López-Delgado et al., genomes (preprint)",
       "url": "https://doi.org/10.1101/2025.04.13.648612",
-      "kind": "source"
+      "kind": "paper"
     },
     {
       "id": "s15",
       "label": "Wikelski et al. 2002, Nature: the Jessica spill",
       "url": "https://doi.org/10.1038/417607a",
-      "kind": "source"
+      "kind": "paper"
     },
     {
       "id": "s16",
       "label": "Galapagos Conservation Trust: the hybrid zone",
       "url": "https://galapagosconservation.org.uk/welcome-to-the-hybrid-zone/",
-      "kind": "source"
+      "kind": "report"
     },
     {
       "id": "s17",
       "label": "NOAA Climate Prediction Center, 10 December 2026",
       "url": "https://cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.pdf",
-      "kind": "source"
+      "kind": "agency"
     },
     {
       "id": "s18",
       "label": "Charles Darwin Foundation: El Niño 2026 in Galápagos",
       "url": "https://www.darwinfoundation.org/en/news/all-news-stories/el-nino-2026-in-galapagos/",
-      "kind": "source"
+      "kind": "institute"
     },
     {
       "id": "s19",
       "label": "Simon Fraser University, October 2026: trafficking",
       "url": "https://www.sfu.ca/sfunews/stories/2026/10/scientists-alarmed-as-super-el-nino-collides-with--strange-uptic.html",
-      "kind": "source"
+      "kind": "institute"
     },
     {
       "id": "s20",
       "label": "WCS: trade ban, December 2025",
       "url": "https://newsroom.wcs.org/News-Releases/articleType/ArticleView/articleId/25678/Governments-From-Around-the-World-Agree-to-Ban-Commercial-Trade-of-Galapagos-Iguanas.aspx",
-      "kind": "source"
+      "kind": "report"
     },
     {
       "id": "s21",
       "label": "Galápagos visitor code of conduct",
       "url": "https://galapagos.gob.ec/wp-content/uploads/2026/09/Galapagos-Islands-Visitor-Code-of-Conduct-EN-Full-version.pdf",
-      "kind": "source"
+      "kind": "agency"
     },
     {
       "id": "s22",
       "label": "World Register of Marine Species: Amblyrhynchus cristatus Bell, 1825",
       "url": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=344019",
-      "kind": "source"
+      "kind": "programme"
     }
   ],
   "relations": [

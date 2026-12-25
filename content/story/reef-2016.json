@@ -391,56 +391,67 @@
     {
       "id": "s1",
       "label": "Hughes et al. 2017, Nature: recurrent mass bleaching (accepted manuscript)",
+      "kind": "paper",
       "url": "https://eprints.whiterose.ac.uk/id/eprint/123989/"
     },
     {
       "id": "s2",
       "label": "Hughes et al. 2018, Nature: coral deaths and the change in the mix (accepted manuscript)",
+      "kind": "paper",
       "url": "https://repository.library.noaa.gov/view/noaa/17695/noaa_17695_DS1.pdf"
     },
     {
       "id": "s3",
       "label": "Hughes et al. 2021, Current Biology: five bleachings (accepted manuscript)",
+      "kind": "paper",
       "url": "https://repository.library.noaa.gov/view/noaa/48937/noaa_48937_DS1.pdf"
     },
     {
       "id": "s4",
       "label": "Frade et al. 2018, Nature Communications: bleaching at depth",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC6123414"
     },
     {
       "id": "s5",
       "label": "Morgan et al. 2017, Frontiers in Marine Science: the muddy reefs",
+      "kind": "paper",
       "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2017.00224/full"
     },
     {
       "id": "s6",
       "label": "MacNeil et al. 2019, Nature Ecology and Evolution: water quality (abstract)",
+      "kind": "paper",
       "url": "https://doi.org/10.1038/s41559-019-0832-3"
     },
     {
       "id": "s7",
       "label": "Safaie et al. 2018, Nature Communications: daily temperature swings",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC5920114"
     },
     {
       "id": "s8",
       "label": "Ainsworth et al. 2016, Science: protective warming before bleaching (abstract)",
+      "kind": "paper",
       "url": "https://doi.org/10.1126/science.aac7125"
     },
     {
       "id": "s9",
       "label": "Sully and van Woesik 2020, Global Change Biology: turbid reefs (abstract)",
+      "kind": "paper",
       "url": "https://doi.org/10.1111/gcb.14948"
     },
     {
       "id": "s10",
       "label": "ARC Centre of Excellence for Coral Reef Studies, 29 March 2016: the aerial survey (archived copy)",
+      "kind": "institute",
       "url": "https://web.archive.org/web/20160331020308/http://www.coralcoe.org.au/media-releases/coral-bleaching-taskforce-documents-most-severe-bleaching-on-record"
     },
     {
       "id": "s11",
       "label": "NOAA Coral Reef Watch's DHW page",
+      "kind": "agency",
       "url": "https://coralreefwatch.noaa.gov/product/5km/index_5km_dhw.php"
     }
   ]

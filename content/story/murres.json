@@ -456,81 +456,97 @@
     {
       "id": "s1",
       "label": "Piatt et al. 2020, PLOS ONE: the die-off, the bodies and the hypothesis",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC6961838"
     },
     {
       "id": "s2",
       "label": "Renner et al. 2024, Science: the colonies before and after (abstract)",
+      "kind": "paper",
       "url": "https://doi.org/10.1126/science.adq4330"
     },
     {
       "id": "s3",
       "label": "University of Washington, December 2024: the colony study",
+      "kind": "institute",
       "url": "https://www.washington.edu/news/2024/12/12/surveys-show-full-scale-of-massive-die-off-of-common-murres-following-the-warm-blob-in-the-pacific-ocean"
     },
     {
       "id": "s4",
       "label": "Arimitsu et al. 2021, Global Change Biology: forage fish and plankton",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC8048560"
     },
     {
       "id": "s5",
       "label": "von Biela et al. 2019, Marine Ecology Progress Series: sand lance",
+      "kind": "paper",
       "url": "https://pubs.usgs.gov/publication/70203367"
     },
     {
       "id": "s6",
       "label": "Van Hemert et al. 2020, Harmful Algae: the toxins",
+      "kind": "paper",
       "url": "https://doi.org/10.1016/j.hal.2019.101730"
     },
     {
       "id": "s7",
       "label": "Gibble et al. 2018, Journal of Wildlife Diseases: murres in California, 2015 (abstract)",
+      "kind": "paper",
       "url": "https://doi.org/10.7589/2017-07-179"
     },
     {
       "id": "s8",
       "label": "Suryan et al. 2021, Scientific Reports: the ecosystem after the heatwave",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC7973763"
     },
     {
       "id": "s9",
       "label": "Holsman and Aydin 2015, Marine Ecology Progress Series: how much fish eat as water warms (abstract)",
+      "kind": "paper",
       "url": "https://int-res.com/abstracts/meps/v521/p217-235"
     },
     {
       "id": "s10",
       "label": "Barbeaux, Holsman and Zador 2020, Frontiers in Marine Science: the cod",
+      "kind": "paper",
       "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00703/pdf"
     },
     {
       "id": "s11",
       "label": "Jones et al. 2018, Geophysical Research Letters: the auklets, the winter before",
+      "kind": "paper",
       "url": "https://www.sfu.ca/biology/wildberg/NewCWEPage/papers/JonesetalGeophysResLet2018.pdf"
     },
     {
       "id": "s12",
       "label": "University of Washington, January 2020: the die-off study and the Whittier count",
+      "kind": "institute",
       "url": "https://www.washington.edu/news/2020/01/15/the-blob-food-supply-squeeze-to-blame-for-largest-seabird-die-off/"
     },
     {
       "id": "s13",
       "label": "Inside Climate News, January 2020: the die-off study",
+      "kind": "report",
       "url": "https://insideclimatenews.org/news/15012020/seabird-death-ocean-heat-wave-blob-pacific-alaska-common-murre/"
     },
     {
       "id": "s14",
       "label": "Anchorage Daily News, 6 January 2016: the Whittier beach",
+      "kind": "report",
       "url": "https://www.adn.com/wildlife/article/massive-murre-die-leaves-prince-william-sound-beaches-lined-seabird-bodies/2016/01/06/"
     },
     {
       "id": "s15",
       "label": "Peninsula Clarion, 8 January 2016: Cook Inlet beaches",
+      "kind": "report",
       "url": "https://www.peninsulaclarion.com/2016/01/08/huge-seabird-die-off-seen-on-cook-inlet-beaches/"
     },
     {
       "id": "s16",
       "label": "CNN, 21 January 2016: David Irons on the count",
+      "kind": "report",
       "url": "https://www.cnn.com/2016/01/21/us/alaska-bird-die-off/index.html"
     }
   ]

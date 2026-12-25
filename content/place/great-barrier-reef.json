@@ -31,19 +31,19 @@
       "id": "s1",
       "label": "UNESCO World Heritage List dataset, record 154",
       "url": "https://data.unesco.org/explore/dataset/whc001/",
-      "kind": "source"
+      "kind": "agency"
     },
     {
       "id": "s2",
       "label": "UNESCO World Heritage Centre: Great Barrier Reef (archive copy)",
       "url": "https://web.archive.org/web/20260102055706/https://whc.unesco.org/en/list/154",
-      "kind": "source"
+      "kind": "agency"
     },
     {
       "id": "s3",
       "label": "NOAA Ocean Service: what is the largest living structure on Earth?",
       "url": "https://oceanservice.noaa.gov/facts/gbrlargeststructure.html",
-      "kind": "source"
+      "kind": "agency"
     }
   ],
   "relations": []

@@ -212,116 +212,139 @@
     {
       "id": "s1",
       "label": "NOAA National Ocean Service: how far does light travel in the ocean?",
+      "kind": "agency",
       "url": "https://oceanservice.noaa.gov/facts/light_travel.html"
     },
     {
       "id": "s2",
       "label": "NOAA Ocean Exploration: how far does light travel in the ocean?",
+      "kind": "agency",
       "url": "https://oceanexplorer.noaa.gov/ocean-fact/light-distributed/"
     },
     {
       "id": "s3",
       "label": "Smith and Baker 1981, Applied Optics: light in the clearest natural waters",
+      "kind": "paper",
       "url": "https://frouingroup.ucsd.edu/Aw_Chl/REFRENCES/Smith-Baker-1981.pdf"
     },
     {
       "id": "s4",
       "label": "Stewart, Introduction to Physical Oceanography: light in the ocean and absorption of light",
+      "kind": "paper",
       "url": "https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Physical_Oceanography_(Stewart)/06%3A_Temperature_Salinity_and_Density/6.10%3A_Light_in_the_Ocean_and_Absorption_of_Light"
     },
     {
       "id": "s5",
       "label": "Morel and others 2007, Limnology and Oceanography: optical properties of the clearest natural waters",
+      "kind": "paper",
       "url": "https://www.obs-vlfr.fr/proof/ftpv/biosope/prj_life/others_papers/accepted/Morel_et_al_LO_07.pdf"
     },
     {
       "id": "s6",
       "label": "Marra and others 2023, Frontiers in Marine Science: the depth of the ocean's productive layer",
+      "kind": "paper",
       "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2023.1052307/full"
     },
     {
       "id": "s7",
       "label": "University of Hawaii, Exploring Our Fluid Earth: light in the ocean",
+      "kind": "institute",
       "url": "https://manoa.hawaii.edu/exploringourfluidearth/physical/ocean-depths/light-ocean"
     },
     {
       "id": "s8",
       "label": "Hale and Querry 1973: absorption of light by pure water (for our calculation of the infrared)",
+      "kind": "paper",
       "url": "https://omlc.org/spectra/water/data/hale73.txt"
     },
     {
       "id": "s9",
       "label": "ASTM G173 reference solar spectrum (for our calculation of the infrared)",
+      "kind": "institute",
       "url": "https://www.nlr.gov/grid/solar-resource/spectra-am1.5"
     },
     {
       "id": "s10",
       "label": "Littler and others 1985, Science: deepest known plant life, on an uncharted seamount (abstract)",
+      "kind": "paper",
       "url": "https://doi.org/10.1126/science.227.4682.57"
     },
     {
       "id": "s11",
       "label": "UPI, 28 December 1984: the plant found on a seamount off the Bahamas",
+      "kind": "report",
       "url": "https://www.upi.com/Archives/1984/12/28/Plant-discovery-could-open-up-new-science/5424473058000/"
     },
     {
       "id": "s12",
       "label": "Littler and others 1986, Deep Sea Research: deep-water plant communities off San Salvador (abstract)",
+      "kind": "paper",
       "url": "https://www.mesophotic.org/publications/197"
     },
     {
       "id": "s13",
       "label": "Hoppe and others 2024, Nature Communications: photosynthetic light requirement in Arctic microalgae (abstract)",
+      "kind": "paper",
       "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11375000/"
     },
     {
       "id": "s14",
       "label": "Warrant and Locket 2004, Biological Reviews: vision in the deep sea (abstract)",
+      "kind": "paper",
       "url": "https://doi.org/10.1017/S1464793103006420"
     },
     {
       "id": "s15",
       "label": "MBARI: the deep-sea fish with tubular eyes and a transparent head",
+      "kind": "institute",
       "url": "https://www.mbari.org/news/researchers-solve-mystery-of-deep-sea-fish-with-tubular-eyes-and-transparent-head/"
     },
     {
       "id": "s16",
       "label": "WHOI Ocean Twilight Zone: migration",
+      "kind": "institute",
       "url": "https://twilightzone.whoi.edu/explore-the-otz/migration"
     },
     {
       "id": "s17",
       "label": "NOAA Ocean Exploration: life in the deep scattering layers, 2021",
+      "kind": "agency",
       "url": "https://oceanexplorer.noaa.gov/expedition-feature/technology-development-partnerships-21scattering-layer-features-scattering-layer/"
     },
     {
       "id": "s18",
       "label": "NOAA Ocean Exploration: the midnight zone",
+      "kind": "agency",
       "url": "https://oceanexplorer.noaa.gov/expedition-feature/19biolum-background-midnight-zone/"
     },
     {
       "id": "s19",
       "label": "Last and others 2016, Current Biology: moonlight and Arctic winter migration (abstract)",
+      "kind": "paper",
       "url": "https://doi.org/10.1016/j.cub.2015.11.038"
     },
     {
       "id": "s20",
       "label": "Aksnes and others 2017, Science Advances: light and the deep scattering layers (abstract)",
+      "kind": "paper",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5451191"
     },
     {
       "id": "s21",
       "label": "California State Water Resources Control Board: measuring with a Secchi disk",
+      "kind": "agency",
       "url": "https://www.waterboards.ca.gov/water_issues/programs/swamp/docs/cwt/guidance/3151.pdf"
     },
     {
       "id": "s22",
       "label": "Biogeochemical-Argo: measured variables",
+      "kind": "programme",
       "url": "https://biogeochemical-argo.org/measured-variables-general-context.php"
     },
     {
       "id": "s23",
       "label": "Davies and Smyth 2025, Global Change Biology: darkening of the global ocean (abstract and full text)",
+      "kind": "paper",
       "url": "https://doi.org/10.1111/gcb.70227"
     }
   ],

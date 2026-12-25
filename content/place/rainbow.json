@@ -20,13 +20,13 @@
       "id": "s1",
       "label": "Beaulieu and Szafrański 2020, InterRidge vent fields database 3.4, PANGAEA (CC BY-NC-SA 4.0)",
       "url": "https://doi.org/10.1594/PANGAEA.917894",
-      "kind": "source"
+      "kind": "programme"
     },
     {
       "id": "s2",
       "label": "OSPAR Commission 2008, case report: Oceanic ridges with hydrothermal vents/fields",
       "url": "https://www.ospar.org/site/assets/files/1892/oceanic_ridges_hydrothermal_vents.pdf",
-      "kind": "source"
+      "kind": "agency"
     }
   ],
   "relations": []

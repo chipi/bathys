@@ -42,25 +42,25 @@
       "id": "s1",
       "label": "WHOI",
       "url": "https://www.whoi.edu/",
-      "kind": "source"
+      "kind": "operator"
     },
     {
       "id": "s2",
       "label": "US Census Bureau geocoder: 98 Water Street, Woods Hole",
       "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=json&address=98+Water+Street%2C+Woods+Hole%2C+MA+02543",
-      "kind": "source"
+      "kind": "agency"
     },
     {
       "id": "s3",
       "label": "WHOI: directions and maps",
       "url": "https://www.whoi.edu/who-we-are/visit-whoi/directions",
-      "kind": "source"
+      "kind": "institute"
     },
     {
       "id": "s4",
       "label": "WHOI: who we are",
       "url": "https://www.whoi.edu/who-we-are/",
-      "kind": "source"
+      "kind": "report"
     }
   ],
   "relations": []

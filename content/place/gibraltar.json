@@ -40,19 +40,19 @@
       "id": "s1",
       "label": "Copernicus Marine Service",
       "url": "https://marine.copernicus.eu/",
-      "kind": "source"
+      "kind": "agency"
     },
     {
       "id": "s2",
       "label": "García-Lafuente et al. 2016, PANGAEA: current profiles at Camarinal Sill South",
       "url": "https://doi.org/10.1594/PANGAEA.864964",
-      "kind": "source"
+      "kind": "programme"
     },
     {
       "id": "s3",
       "label": "Sánchez-Román et al. 2018, Ocean Science 14: exchange flows along the Strait of Gibraltar",
       "url": "https://os.copernicus.org/articles/14/1547/2018/os-14-1547-2018.pdf",
-      "kind": "source"
+      "kind": "paper"
     }
   ],
   "relations": []

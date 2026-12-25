@@ -173,81 +173,97 @@
     {
       "id": "s1",
       "label": "Martini and Haddock 2017, Scientific Reports: how many animals can make light",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC5379559"
     },
     {
       "id": "s2",
       "label": "Duchatelet and Dupont 2025, Marine Life Science and Technology: a review of luminous species",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC12102453"
     },
     {
       "id": "s3",
       "label": "Davis et al. 2016, PLOS ONE: how often fishes evolved light",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC4898709"
     },
     {
       "id": "s4",
       "label": "Haddock et al. 2001, PNAS: a jellyfish that needs its light chemical from food",
+      "kind": "paper",
       "url": "https://doi.org/10.1073/pnas.201329798"
     },
     {
       "id": "s5",
       "label": "Douglas et al. 2016, Scientific Reports: a dragonfish that sees red",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC5171636"
     },
     {
       "id": "s6",
       "label": "The Bioluminescence Web Page, University of California: red light in dragonfishes",
+      "kind": "institute",
       "url": "https://biolum.eemb.ucsb.edu/organism/dragon.html"
     },
     {
       "id": "s7",
       "label": "NOAA Ocean Exploration: what is bioluminescence",
+      "kind": "agency",
       "url": "https://oceanexplorer.noaa.gov/facts/bioluminescence.html"
     },
     {
       "id": "s8",
       "label": "Bracken-Grissom et al. 2020, Scientific Reports: light organs of deep-sea shrimp",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC7066151"
     },
     {
       "id": "s9",
       "label": "Lindström et al. 2017, Scientific Reports: plankton that flash at grazers",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC5638803"
     },
     {
       "id": "s10",
       "label": "Haddock et al. 2005, Science: a siphonophore with glowing lures",
+      "kind": "paper",
       "url": "https://doi.org/10.1126/science.1110441"
     },
     {
       "id": "s11",
       "label": "Baker et al. 2019, eLife: the bacteria in anglerfish lures",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC6773444"
     },
     {
       "id": "s12",
       "label": "Miller et al. 2021, Scientific Reports: milky seas from space",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC8322353"
     },
     {
       "id": "s13",
       "label": "Miller et al. 2022, PNAS: a boat in a milky sea",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC9303900"
     },
     {
       "id": "s14",
       "label": "Mallefet et al. 2021, Frontiers in Marine Science: glowing sharks",
+      "kind": "paper",
       "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.633582/full"
     },
     {
       "id": "s15",
       "label": "DeLeo et al. 2024, Proceedings of the Royal Society B: light in soft corals",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC11040251"
     },
     {
       "id": "s16",
       "label": "Luminescence, 2022: a fall in the light of the tropical Atlantic",
+      "kind": "paper",
       "url": "https://doi.org/10.1002/bio.4188"
     }
   ],

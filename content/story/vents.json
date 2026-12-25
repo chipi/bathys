@@ -451,56 +451,67 @@
     {
       "id": "s1",
       "label": "University of Delaware, May 2025: the eruption at Tica",
+      "kind": "institute",
       "url": "https://www.udel.edu/udaily/2025/may/rare-tica-deep-ocean-volcanic-eruption/"
     },
     {
       "id": "s2",
       "label": "Mullineaux et al. 2010, PNAS: larvae from afar (abstract)",
+      "kind": "paper",
       "url": "https://doi.org/10.1073/pnas.0913187107"
     },
     {
       "id": "s3",
       "label": "Woods Hole Oceanographic Institution, April 2010: the same study",
+      "kind": "institute",
       "url": "https://www.whoi.edu/press-room/news-release/long-distance-larvae-speed-to-new-undersea-vent-homes/"
     },
     {
       "id": "s4",
       "label": "Mullineaux et al. 2012, PLOS ONE: the first two years of settlers",
+      "kind": "paper",
       "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0050015"
     },
     {
       "id": "s5",
       "label": "Mullineaux et al. 2020, Proceedings of the Royal Society B: eleven years of recovery",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC7779506"
     },
     {
       "id": "s6",
       "label": "BCO-DMO dataset 733173: counts of settlers, 1998 to 2017",
+      "kind": "programme",
       "url": "https://www.bco-dmo.org/dataset/733173"
     },
     {
       "id": "s7",
       "label": "BCO-DMO dataset 986309: plankton pump catches, 1998 to 2025",
+      "kind": "programme",
       "url": "https://www.bco-dmo.org/dataset/986309"
     },
     {
       "id": "s8",
       "label": "Adams et al. 2011, Science: eddies (authors' copy)",
+      "kind": "paper",
       "url": "https://insu.hal.science/insu-00609685/file/science-adams.pdf"
     },
     {
       "id": "s9",
       "label": "Marsh et al. 2001, Nature: how far tubeworm larvae can go (abstract)",
+      "kind": "paper",
       "url": "https://doi.org/10.1038/35075063"
     },
     {
       "id": "s10",
       "label": "Bright et al. 2024, Nature Communications: animals under the floor",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC11480316"
     },
     {
       "id": "s11",
       "label": "Adams, Arellano and Govenar 2012, Oceanography: larval dispersal",
+      "kind": "paper",
       "url": "https://tos.org/oceanography/article/larval-dispersal-vent-life-in-the-water-column"
     }
   ]

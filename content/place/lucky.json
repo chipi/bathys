@@ -49,25 +49,25 @@
       "id": "s1",
       "label": "EMODnet bathymetry",
       "url": "https://emodnet.ec.europa.eu/en/bathymetry",
-      "kind": "source"
+      "kind": "programme"
     },
     {
       "id": "s2",
       "label": "Beaulieu and Szafrański 2020, InterRidge vent fields database 3.4, PANGAEA (CC BY-NC-SA 4.0)",
       "url": "https://doi.org/10.1594/PANGAEA.917894",
-      "kind": "source"
+      "kind": "programme"
     },
     {
       "id": "s3",
       "label": "Langmuir and others (Lucky Strike Team) 1993, RIDGE Events: a newly discovered hydrothermal site on the Azores Platform",
       "url": "https://archimer.ifremer.fr/doc/00070/18096/15644.pdf",
-      "kind": "source"
+      "kind": "paper"
     },
     {
       "id": "s4",
       "label": "Asimow, Engineering & Science (Caltech): Lucky Strike smokers are different",
       "url": "https://calteches.library.caltech.edu/694/2/Lucky.pdf",
-      "kind": "source"
+      "kind": "institute"
     }
   ],
   "relations": []

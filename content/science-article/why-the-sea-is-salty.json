@@ -237,136 +237,163 @@
     {
       "id": "s1",
       "label": "IOC, SCOR and IAPSO 2010: the international seawater standard, TEOS-10 manual",
+      "kind": "agency",
       "url": "https://www.teos-10.org/pubs/TEOS-10_Manual.pdf"
     },
     {
       "id": "s2",
       "label": "International Association for the Properties of Water and Steam, 2008: release on seawater",
+      "kind": "agency",
       "url": "https://iapws.org/documents/release/Seawater.download"
     },
     {
       "id": "s3",
       "label": "Millero 2010, Oceanography: history of the equation of state of seawater",
+      "kind": "paper",
       "url": "https://tos.org/oceanography/assets/docs/23-3_millero.pdf"
     },
     {
       "id": "s4",
       "label": "Salinometry: early determination of salinity, to the Challenger results",
+      "kind": "report",
       "url": "https://salinometry.com/early-determination-of-salinity-from-ancient-concepts-to-challenger-results/4/"
     },
     {
       "id": "s5",
       "label": "NOAA: why is the ocean salty, but rivers flowing into it are not?",
+      "kind": "agency",
       "url": "https://oceanservice.noaa.gov/facts/riversnotsalty.html"
     },
     {
       "id": "s6",
       "label": "NOAA: why is the ocean salty?",
+      "kind": "agency",
       "url": "https://oceanservice.noaa.gov/facts/whysalty.html"
     },
     {
       "id": "s7",
       "label": "Woods Hole Oceanographic Institution: what makes the ocean salty?",
+      "kind": "institute",
       "url": "https://www.whoi.edu/ocean-learning-hub/ocean-facts/what-makes-the-ocean-salty/"
     },
     {
       "id": "s8",
       "label": "Livingstone 1963, US Geological Survey: chemical composition of rivers and lakes",
+      "kind": "agency",
       "url": "https://pubs.usgs.gov/pp/0440g/report.pdf"
     },
     {
       "id": "s9",
       "label": "NOAA and others, 1989 ozone assessment: the cycle of sea salt",
+      "kind": "agency",
       "url": "https://csl.noaa.gov/assessments/ozone/1989/vol2/section11.pdf"
     },
     {
       "id": "s10",
       "label": "University of Washington, Oceanography 101: sources and sinks of sea salt",
+      "kind": "institute",
       "url": "https://courses.washington.edu/ocean101/Lex/Lecture22.pdf"
     },
     {
       "id": "s11",
       "label": "Vancouver Island University: ions in rivers and sea, and residence times",
+      "kind": "institute",
       "url": "https://web.viu.ca/krogh/chem301/typical%20ion%20concentrations.pdf"
     },
     {
       "id": "s12",
       "label": "University of Hawaii, OCN 623: salinity and Marcet's principle",
+      "kind": "institute",
       "url": "https://www.soest.hawaii.edu/oceanography/courses/OCN623/Spring2017/05-Salinity2017.pdf"
     },
     {
       "id": "s13",
       "label": "Monterey Bay Aquarium Research Institute: elements in the ocean, summary table",
+      "kind": "institute",
       "url": "https://www.mbari.org/know-your-ocean/periodic-table-of-elements-in-the-ocean/summary-table/"
     },
     {
       "id": "s14",
       "label": "Berner and Berner 1987, The Global Water Cycle: cited by MBARI for chloride and sodium (not opened; the link goes to MBARI's table)",
+      "kind": "institute",
       "url": "https://www.mbari.org/know-your-ocean/periodic-table-of-elements-in-the-ocean/summary-table/"
     },
     {
       "id": "s15",
       "label": "Broecker and Peng 1982, Tracers in the Sea: cited by MBARI for magnesium and calcium (not opened; the link goes to MBARI's table)",
+      "kind": "institute",
       "url": "https://www.mbari.org/know-your-ocean/periodic-table-of-elements-in-the-ocean/summary-table/"
     },
     {
       "id": "s16",
       "label": "US Geological Survey: why is the ocean salty?",
+      "kind": "agency",
       "url": "https://www.usgs.gov/water-science-school/science/why-ocean-salty"
     },
     {
       "id": "s17",
       "label": "Hay, Floegel and Wold 2004, Geological Society of America: possible range of past ocean salinity (conference abstract)",
+      "kind": "paper",
       "url": "https://gsa.confex.com/gsa/2004AM/webprogram/Paper77618.html"
     },
     {
       "id": "s18",
       "label": "Marty et al. 2018, Comptes Rendus Geoscience: the salinity of the ancient oceans (full text)",
+      "kind": "paper",
       "url": "https://doi.org/10.1016/j.crte.2017.12.002"
     },
     {
       "id": "s19",
       "label": "Lowenstein et al. 2001, Science: how the mix of seawater has changed (abstract)",
+      "kind": "paper",
       "url": "https://doi.org/10.1126/science.1064280"
     },
     {
       "id": "s20",
       "label": "Shalev et al. 2019, Nature Communications: the sea's magnesium budget",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC6906300"
     },
     {
       "id": "s21",
       "label": "NOAA: the global conveyor belt",
+      "kind": "agency",
       "url": "https://oceanservice.noaa.gov/education/tutorial_currents/05conveyor2.html"
     },
     {
       "id": "s22",
       "label": "NOAA JetStream: sea water",
+      "kind": "agency",
       "url": "https://www.noaa.gov/jetstream/ocean/sea-water"
     },
     {
       "id": "s23",
       "label": "National Snow and Ice Data Center: the science of sea ice",
+      "kind": "institute",
       "url": "https://nsidc.org/learn/parts-cryosphere/sea-ice/science-sea-ice"
     },
     {
       "id": "s24",
       "label": "NASA Salinity: salinity explained",
+      "kind": "agency",
       "url": "https://salinity.oceansciences.org/science-salinity.htm"
     },
     {
       "id": "s25",
       "label": "NOAA World Ocean Atlas 2023: one-degree annual means",
+      "kind": "agency",
       "url": "https://www.ncei.noaa.gov/products/world-ocean-atlas"
     },
     {
       "id": "s26",
       "label": "IPCC Sixth Assessment, Working Group I, Summary for Policymakers",
+      "kind": "agency",
       "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf"
     },
     {
       "id": "s27",
       "label": "IPCC Sixth Assessment, Working Group I, chapter 9: ocean",
+      "kind": "agency",
       "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter09.pdf"
     }
   ],

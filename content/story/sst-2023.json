@@ -625,91 +625,109 @@
     {
       "id": "s1",
       "label": "Terhaar et al. 2025, Nature: how unlikely the jump was",
+      "kind": "paper",
       "url": "https://www.vliz.be/imisdocs/publications/ocrd/412106.pdf"
     },
     {
       "id": "s2",
       "label": "Merchant et al. 2025, Environmental Research Letters: a faster warming of the sea surface",
+      "kind": "paper",
       "url": "https://doi.org/10.1088/1748-9326/adaa8a"
     },
     {
       "id": "s3",
       "label": "Raghuraman et al. 2024, Atmospheric Chemistry and Physics: the El Niño switch",
+      "kind": "paper",
       "url": "https://acp.copernicus.org/articles/24/11275/2024/"
     },
     {
       "id": "s4",
       "label": "Samset et al. 2024, Communications Earth & Environment: steady warming and sea temperature patterns",
+      "kind": "paper",
       "url": "https://centaur.reading.ac.uk/118571/"
     },
     {
       "id": "s5",
       "label": "England et al. 2025, Nature: the North Atlantic summer",
+      "kind": "paper",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12176657/"
     },
     {
       "id": "s6",
       "label": "Goessling, Rackow and Jung 2025, Science: less reflected sunlight (accepted author version)",
+      "kind": "paper",
       "url": "https://epic.awi.de/59831/1/adq7280_Merged_AcceptedVersion_v20241206.pdf"
     },
     {
       "id": "s7",
       "label": "Wang et al. 2026, PNAS: what cleaner air added",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC13214044"
     },
     {
       "id": "s8",
       "label": "Mex et al. 2026, Communications Earth & Environment: El Niño and the jump in air temperature",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC13167450"
     },
     {
       "id": "s9",
       "label": "Yuan et al. 2024, Communications Earth & Environment: the sulphur cut from ships",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC11139642"
     },
     {
       "id": "s10",
       "label": "Gupta et al. 2025, Communications Earth & Environment: the Hunga eruption",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC11949836"
     },
     {
       "id": "s11",
       "label": "Copernicus Climate Change Service, August 2023: the July record",
+      "kind": "agency",
       "url": "https://climate.copernicus.eu/global-sea-surface-temperature-reaches-record-high"
     },
     {
       "id": "s12",
       "label": "Copernicus Climate Change Service, September 2023: the August record",
+      "kind": "agency",
       "url": "https://climate.copernicus.eu/record-high-global-sea-surface-temperatures-continue-august"
     },
     {
       "id": "s13",
       "label": "Copernicus Climate Change Service, September 2026: August 2026",
+      "kind": "agency",
       "url": "https://climate.copernicus.eu/copernicus-august-was-worlds-joint-hottest-month-record-pushing-global-temperatures-back-above"
     },
     {
       "id": "s14",
       "label": "Copernicus Climate Change Service, December 2026: November 2026",
+      "kind": "agency",
       "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels"
     },
     {
       "id": "s15",
       "label": "Dong et al. 2025, Science: record-breaking 2023 marine heatwaves (accepted manuscript)",
+      "kind": "paper",
       "url": "https://hal.science/hal-05216966v1/file/Accepted-manuscript.pdf"
     },
     {
       "id": "s16",
       "label": "Huang et al. 2024, Geophysical Research Letters: record high sea surface temperatures in 2023",
+      "kind": "paper",
       "url": "https://repository.library.noaa.gov/view/noaa/61836/noaa_61836_DS1.pdf"
     },
     {
       "id": "s17",
       "label": "Copernicus Climate Change Service / ECMWF, Climate Pulse",
+      "kind": "agency",
       "url": "https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_sst_60S-60N_ocean.csv"
     },
     {
       "id": "s18",
       "label": "Coral Restoration Foundation, July 2023: Sombrero Reef",
+      "kind": "report",
       "url": "https://coralrestoration.org/post/historic-heatwave-triggering-coral-die-off-in-florida"
     }
   ]

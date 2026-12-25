@@ -599,96 +599,115 @@
     {
       "id": "s1",
       "label": "National Snow and Ice Data Center: Sea Ice Index, version 4",
+      "kind": "institute",
       "url": "https://doi.org/10.7265/a98x-0f50"
     },
     {
       "id": "s2",
       "label": "Alfred Wegener Institute, February 2023, in ScienceDaily: the record low",
+      "kind": "institute",
       "url": "https://www.sciencedaily.com/releases/2023/02/230210115551.htm"
     },
     {
       "id": "s3",
       "label": "Fogt and others 2022, Nature Climate Change: the twentieth century (preprint)",
+      "kind": "paper",
       "url": "https://www.researchsquare.com/article/rs-828060/v1"
     },
     {
       "id": "s4",
       "label": "Spira and others 2026, Nature Climate Change: the thinning cold layer",
+      "kind": "paper",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13160833/"
     },
     {
       "id": "s5",
       "label": "Wilson and others 2026, PNAS: floats under the ice",
+      "kind": "paper",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13056085/"
     },
     {
       "id": "s6",
       "label": "Silvano and others 2025, PNAS: salinity from space",
+      "kind": "paper",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12260588/"
     },
     {
       "id": "s7",
       "label": "Narayanan and others 2026, Science Advances: East and West",
+      "kind": "paper",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13155358/"
     },
     {
       "id": "s8",
       "label": "Wang and others 2019, Nature Communications: the winds of 2016",
+      "kind": "paper",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6312885/"
     },
     {
       "id": "s9",
       "label": "Meehl and others 2019, Nature Communications: the tropics and the warmer ocean",
+      "kind": "paper",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6312884/"
     },
     {
       "id": "s10",
       "label": "Zhang and others 2022, Communications Earth and Environment: atmosphere or ocean",
+      "kind": "paper",
       "url": "https://repository.library.noaa.gov/view/noaa/59134"
     },
     {
       "id": "s11",
       "label": "Kusahara and others 2025, Geophysical Research Letters: the ice edge (abstract)",
+      "kind": "paper",
       "url": "https://doi.org/10.1029/2025GL115256"
     },
     {
       "id": "s12",
       "label": "Australian Antarctic Program Partnership, February 2024: Hobbs on the changed record",
+      "kind": "institute",
       "url": "https://aappartnership.org.au/good-things-dont-come-in-threes-for-antarctic-sea-ice"
     },
     {
       "id": "s13",
       "label": "Hobbs and others 2024, Journal of Climate: the changed record (abstract)",
+      "kind": "paper",
       "url": "https://doi.org/10.1175/JCLI-D-23-0479.1"
     },
     {
       "id": "s14",
       "label": "Wu and others 2025, Nature Communications: the Pacific",
+      "kind": "paper",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11982556/"
     },
     {
       "id": "s15",
       "label": "Diamond and others 2024, Geophysical Research Letters: the winter of 2023 (abstract)",
+      "kind": "paper",
       "url": "https://doi.org/10.1029/2024GL109265"
     },
     {
       "id": "s16",
       "label": "ETH Zurich, September 2016, in ScienceDaily: ice carrying fresh water north (Haumann and others)",
+      "kind": "institute",
       "url": "https://www.sciencedaily.com/releases/2016/09/160901102740.htm"
     },
     {
       "id": "s17",
       "label": "Haumann and others 2016, Nature (abstract)",
+      "kind": "paper",
       "url": "https://doi.org/10.1038/nature19101"
     },
     {
       "id": "s18",
       "label": "Sigmond and Fyfe 2010, Geophysical Research Letters: ozone loss and the ice (abstract)",
+      "kind": "paper",
       "url": "https://doi.org/10.1029/2010GL044301"
     },
     {
       "id": "s19",
       "label": "Swart and Fyfe 2013, Geophysical Research Letters: meltwater and the ice (abstract)",
+      "kind": "paper",
       "url": "https://doi.org/10.1002/grl.50820"
     }
   ]

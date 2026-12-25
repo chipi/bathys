@@ -247,126 +247,151 @@
     {
       "id": "s1",
       "label": "Argo: how floats work",
+      "kind": "programme",
       "url": "https://argo.ucsd.edu/how-do-floats-work/"
     },
     {
       "id": "s2",
       "label": "Argo: about the programme",
+      "kind": "programme",
       "url": "https://argo.ucsd.edu/about/"
     },
     {
       "id": "s3",
       "label": "Argo: implementation status",
+      "kind": "programme",
       "url": "https://argo.ucsd.edu/about/status/"
     },
     {
       "id": "s4",
       "label": "Argo: frequently asked questions",
+      "kind": "programme",
       "url": "https://argo.ucsd.edu/faq/"
     },
     {
       "id": "s5",
       "label": "Argo: questions about the data",
+      "kind": "programme",
       "url": "https://argo.ucsd.edu/data/data-faq/"
     },
     {
       "id": "s6",
       "label": "Wong et al. 2020, Frontiers in Marine Science: Argo data, 1999 to 2019",
+      "kind": "paper",
       "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00700/full"
     },
     {
       "id": "s7",
       "label": "Johnson et al. 2022, Annual Review of Marine Science: Argo, two decades",
+      "kind": "paper",
       "url": "https://doi.org/10.1146/annurev-marine-022521-102008"
     },
     {
       "id": "s8",
       "label": "Roemmich et al. 2019, Frontiers in Marine Science: the future of Argo",
+      "kind": "paper",
       "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2019.00439/full"
     },
     {
       "id": "s9",
       "label": "Argo: floats in the polar seas",
+      "kind": "programme",
       "url": "https://argo.ucsd.edu/expansion/polar-argo/"
     },
     {
       "id": "s10",
       "label": "Argo: the Deep Argo mission",
+      "kind": "programme",
       "url": "https://argo.ucsd.edu/expansion/deep-argo-mission/"
     },
     {
       "id": "s11",
       "label": "Argo: the biogeochemical mission",
+      "kind": "programme",
       "url": "https://argo.ucsd.edu/expansion/biogeochemical-argo-mission/"
     },
     {
       "id": "s12",
       "label": "Argo: the OneArgo design",
+      "kind": "programme",
       "url": "https://argo.ucsd.edu/oneargo/"
     },
     {
       "id": "s13",
       "label": "IPCC Sixth Assessment, Working Group I, Summary for Policymakers",
+      "kind": "agency",
       "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf"
     },
     {
       "id": "s14",
       "label": "Argo Global Data Assembly Center: index of all profiles",
+      "kind": "programme",
       "url": "https://data-argo.ifremer.fr/"
     },
     {
       "id": "s15",
       "label": "Lea, Martin and Oke 2014, Quarterly Journal of the Royal Meteorological Society: observations in an ocean forecasting system",
+      "kind": "paper",
       "url": "https://doi.org/10.1002/qj.2281"
     },
     {
       "id": "s16",
       "label": "Johnson, Lyman and Loeb 2016, Nature Climate Change: Earth's energy imbalance",
+      "kind": "paper",
       "url": "https://doi.org/10.1038/nclimate3043"
     },
     {
       "id": "s17",
       "label": "Cravatte et al. 2017, Journal of Physical Oceanography: deep zonal currents in the tropical Pacific",
+      "kind": "paper",
       "url": "https://doi.org/10.1175/jpo-d-17-0043.1"
     },
     {
       "id": "s18",
       "label": "Hosoda et al. 2009, Journal of Oceanography: surface salinity change seen by Argo",
+      "kind": "paper",
       "url": "https://doi.org/10.1007/s10872-009-0049-1"
     },
     {
       "id": "s19",
       "label": "Scannell et al. 2020, Geophysical Research Letters: marine heatwaves below the surface",
+      "kind": "paper",
       "url": "https://doi.org/10.1029/2020gl090548"
     },
     {
       "id": "s20",
       "label": "US Argo national report, 2025",
+      "kind": "programme",
       "url": "https://argo.ucsd.edu/wp-content/uploads/sites/361/2025/04/US_Argo_National_Report_AST26.pdf"
     },
     {
       "id": "s21",
       "label": "Argo: status of float deployments",
+      "kind": "programme",
       "url": "https://argo.ucsd.edu/?p=6104"
     },
     {
       "id": "s22",
       "label": "Scripps Institution of Oceanography: the Deep SOLO float",
+      "kind": "institute",
       "url": "https://idg.ucsd.edu/instruments/deep-solo/"
     },
     {
       "id": "s23",
       "label": "Eos, July 2026: funding and ocean heat content data",
+      "kind": "report",
       "url": "https://eos.org/articles/changes-in-funding-could-tank-quality-of-ocean-heat-content-data"
     },
     {
       "id": "s24",
       "label": "Bif and Jones, Eos, November 2026: the floats that watch ocean chemistry",
+      "kind": "report",
       "url": "https://eos.org/opinions/these-ocean-floats-offer-unique-early-warning-capabilities-we-shouldnt-let-them-go"
     },
     {
       "id": "s25",
       "label": "GO-BGC, August 2026: notice of a change to how its floats dive",
+      "kind": "programme",
       "url": "https://argo.ucsd.edu/wp-content/uploads/sites/361/2026/08/GOBGC_float_mission_change.pdf"
     }
   ],

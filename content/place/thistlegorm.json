@@ -49,13 +49,13 @@
       "id": "s1",
       "label": "Our seafloor: EMODnet bathymetry",
       "url": "https://emodnet.ec.europa.eu/en/bathymetry",
-      "kind": "source"
+      "kind": "programme"
     },
     {
       "id": "s2",
       "label": "Brown and Henderson 2025, Heritage 8(12): the SS Thistlegorm",
       "url": "https://www.mdpi.com/2571-9408/8/12/504",
-      "kind": "source"
+      "kind": "paper"
     }
   ],
   "relations": [

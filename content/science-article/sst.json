@@ -249,81 +249,97 @@
     {
       "id": "s1",
       "label": "Ifremer CERSAT: defining sea surface temperature",
+      "kind": "institute",
       "url": "https://cersat.ifremer.fr/Thematics/Sea-Surface-Temperature/Defining-sea-surface-temperature"
     },
     {
       "id": "s2",
       "label": "Minnett et al. 2019, Remote Sensing of Environment: half a century of satellite sea surface temperature",
+      "kind": "paper",
       "url": "https://repository.library.noaa.gov/view/noaa/45265"
     },
     {
       "id": "s3",
       "label": "Huang et al. 2021, Journal of Climate: the improved daily record, version 2.1",
+      "kind": "paper",
       "url": "https://repository.library.noaa.gov/view/noaa/33412"
     },
     {
       "id": "s4",
       "label": "Banzon et al. 2016, Earth System Science Data: the blended daily record",
+      "kind": "paper",
       "url": "https://essd.copernicus.org/articles/8/165/2016/essd-8-165-2016.pdf"
     },
     {
       "id": "s5",
       "label": "NOAA: the daily sea surface temperature record",
+      "kind": "agency",
       "url": "https://www.ncei.noaa.gov/products/optimum-interpolation-sst"
     },
     {
       "id": "s6",
       "label": "NOAA CoastWatch: the daily record's data description and baseline",
+      "kind": "agency",
       "url": "https://coastwatch.pfeg.noaa.gov/erddap/info/ncdcOisst21Agg_LonPM180/index.html"
     },
     {
       "id": "s7",
       "label": "NOAA: ocean circulations",
+      "kind": "agency",
       "url": "https://www.noaa.gov/jetstream/ocean/circulations"
     },
     {
       "id": "s8",
       "label": "NOAA: global atmospheric circulations",
+      "kind": "agency",
       "url": "https://www.noaa.gov/jetstream/global/global-atmospheric-circulations"
     },
     {
       "id": "s9",
       "label": "NASA Earth Observatory: sea surface temperature maps",
+      "kind": "agency",
       "url": "https://science.nasa.gov/earth/earth-observatory/global-maps/sea-surface-temperature/"
     },
     {
       "id": "s10",
       "label": "NOAA Pacific Marine Environmental Laboratory: what is El Niño",
+      "kind": "agency",
       "url": "https://www.pmel.noaa.gov/elnino/what-is-el-nino"
     },
     {
       "id": "s11",
       "label": "NOAA: what is upwelling",
+      "kind": "agency",
       "url": "https://oceanservice.noaa.gov/facts/upwelling.html"
     },
     {
       "id": "s12",
       "label": "Inside Science, 2014: why the coldest days are still to come",
+      "kind": "report",
       "url": "https://www.aip.org/inside-science/solstice-shmolstice-why-the-coldest-days-are-still-to-come"
     },
     {
       "id": "s13",
       "label": "IPCC Sixth Assessment, Working Group I, chapter 9: ocean",
+      "kind": "agency",
       "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter09.pdf"
     },
     {
       "id": "s14",
       "label": "IPCC Sixth Assessment, Working Group I, Summary for Policymakers",
+      "kind": "agency",
       "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf"
     },
     {
       "id": "s15",
       "label": "Copernicus Climate Change Service: Global Climate Highlights 2025",
+      "kind": "agency",
       "url": "https://climate.copernicus.eu/sites/default/files/custom-uploads/GCH-2025/GCH2025-full-report.pdf"
     },
     {
       "id": "s16",
       "label": "NOAA Arctic Report Card 2025: sea surface temperature, and how the record treats sea ice",
+      "kind": "agency",
       "url": "https://arctic.noaa.gov/report-card/report-card-2025/sea-surface-temperature-2025/"
     }
   ],

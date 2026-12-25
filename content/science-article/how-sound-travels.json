@@ -204,96 +204,115 @@
     {
       "id": "s1",
       "label": "Webb, Introduction to Oceanography, 6.4 Sound (open textbook)",
+      "kind": "paper",
       "url": "https://geo.libretexts.org/Bookshelves/Oceanography/Book%3A_Introduction_to_Oceanography_(Webb)/06%3A_Physical_Oceanography/6.04%3A_Sound"
     },
     {
       "id": "s2",
       "label": "Discovery of Sound in the Sea: how fast sound travels",
+      "kind": "institute",
       "url": "https://dosits.org/science/movement/how-fast-does-sound-travel/"
     },
     {
       "id": "s3",
       "label": "Smith and Baker 1981, Applied Optics: light in the clearest natural waters",
+      "kind": "paper",
       "url": "https://frouingroup.ucsd.edu/Aw_Chl/REFRENCES/Smith-Baker-1981.pdf"
     },
     {
       "id": "s4",
       "label": "Mackenzie 1981, the nine-term equation for the speed of sound, as transcribed",
+      "kind": "report",
       "url": "https://gorbatschow.github.io/SonarDocs/sound_speed_sea_mackenzie.en/"
     },
     {
       "id": "s5",
       "label": "NOAA World Ocean Atlas 2023: average temperature and salinity",
+      "kind": "agency",
       "url": "https://www.ncei.noaa.gov/products/world-ocean-atlas"
     },
     {
       "id": "s6",
       "label": "Ainslie and McColm 1998 absorption formula, as written in the echopype library",
+      "kind": "report",
       "url": "https://github.com/OSOceanAcoustics/echopype/blob/main/echopype/utils/uwa.py"
     },
     {
       "id": "s7",
       "label": "Macaulay et al. 2020, Journal of the Acoustical Society of America: absorption in seawater",
+      "kind": "paper",
       "url": "https://repository.library.noaa.gov/view/noaa/53948/noaa_53948_DS1.pdf"
     },
     {
       "id": "s8",
       "label": "Raick, University of Liège: introduction to acoustic propagation in the ocean",
+      "kind": "paper",
       "url": "https://orbi.uliege.be/bitstream/2268/312035/1/Introduction%20to%20acoustic%20propagation%20in%20the%20ocean.pdf"
     },
     {
       "id": "s9",
       "label": "NOAA Ocean Explorer: understanding ocean acoustics",
+      "kind": "agency",
       "url": "https://archive.oceanexplorer.noaa.gov/explorations/sound01/background/acoustics/acoustics.html"
     },
     {
       "id": "s10",
       "label": "NOAA Ocean Exploration: multibeam sonar",
+      "kind": "agency",
       "url": "https://oceanexplorer.noaa.gov/technology/sonar/multibeam.html"
     },
     {
       "id": "s11",
       "label": "GEBCO: frequently asked questions",
+      "kind": "programme",
       "url": "https://www.gebco.net/about-us/faq"
     },
     {
       "id": "s12",
       "label": "GEBCO: how the grid is developed",
+      "kind": "programme",
       "url": "https://www.gebco.net/data-products/gridded-bathymetry-data/grid-development"
     },
     {
       "id": "s13",
       "label": "Tønnesen et al. 2020, Biology Letters: what a sperm whale hears back",
+      "kind": "paper",
       "url": "https://europepmc.org/articles/PMC7480161"
     },
     {
       "id": "s14",
       "label": "NOAA Ocean Service: what is sonar",
+      "kind": "agency",
       "url": "https://oceanservice.noaa.gov/facts/sonar.html"
     },
     {
       "id": "s15",
       "label": "University of Washington: the Heard Island Feasibility Test",
+      "kind": "institute",
       "url": "https://staff.washington.edu/dushaw/heard/index.shtml"
     },
     {
       "id": "s16",
       "label": "Bowles et al. 1994: marine mammals and the Heard Island test",
+      "kind": "paper",
       "url": "https://pubmed.ncbi.nlm.nih.gov/7963037/"
     },
     {
       "id": "s17",
       "label": "Širović et al. 2007: how far blue and fin whale calls are located",
+      "kind": "paper",
       "url": "https://pubmed.ncbi.nlm.nih.gov/17672667/"
     },
     {
       "id": "s18",
       "label": "Hester et al. 2008, Geophysical Research Letters: a noisier ocean at lower pH",
+      "kind": "paper",
       "url": "https://doi.org/10.1029/2008GL034913"
     },
     {
       "id": "s19",
       "label": "Joseph and Chiu 2010, Journal of the Acoustical Society of America: noise and acidification",
+      "kind": "paper",
       "url": "https://doi.org/10.1121/1.3425738"
     }
   ],

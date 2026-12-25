@@ -60,19 +60,19 @@
       "id": "s1",
       "label": "NOAA Ocean Exploration: USS Muskallunge model",
       "url": "https://oceanexplorer.noaa.gov/photogrammetry/muskallunge/",
-      "kind": "source"
+      "kind": "agency"
     },
     {
       "id": "s2",
       "label": "NOAA Ocean Exploration: exploring history, Humaitá (ex-USS Muskallunge)",
       "url": "https://oceanexplorer.noaa.gov/expedition-feature/okeanos-ex2103-features-history/",
-      "kind": "source"
+      "kind": "agency"
     },
     {
       "id": "s3",
       "label": "Construkted Reality: NOAA Ocean Exploration's USS Muskallunge model",
       "url": "https://construkted.com/asset/adxpborbdog/",
-      "kind": "source"
+      "kind": "report"
     }
   ],
   "relations": [
