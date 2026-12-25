@@ -39,6 +39,12 @@ def content(database: None, tmp_path: Path) -> Path:
     for name in (*FILES, "_schema/relations.json"):
         (root / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(CONTENT / name, root / name)
+        # The real files gain years as they are sourced; each test states the years it needs.
+        if name.endswith(".json") and not name.startswith("_schema"):
+            document = json.loads((root / name).read_text())
+            for field in ("start_year", "end_year"):
+                document.pop(field, None)
+            (root / name).write_text(json.dumps(document))
     return root
 
 
