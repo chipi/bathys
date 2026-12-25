@@ -11,6 +11,7 @@ from sqlalchemy import (
     Float,
     ForeignKey,
     Integer,
+    JSON,
     MetaData,
     SmallInteger,
     Table,
@@ -50,4 +51,47 @@ ocean_observation = Table(
     Column("n_valid", Integer, nullable=False),
     Column("coverage", Float, nullable=False),
     Column("evidence_id", Integer, ForeignKey("ocean_evidence.id"), nullable=False),
+)
+
+ocean_import = Table(
+    "ocean_import",
+    metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("commit", Text),
+    Column("imported_at", DateTime(timezone=True), nullable=False),
+    Column("status", Text, nullable=False),
+    Column("counts", JSON, nullable=False),
+)
+
+ocean_curated_record = Table(
+    "ocean_curated_record",
+    metadata,
+    Column("kind", Text, primary_key=True),
+    Column("id", Text, primary_key=True),
+    Column("subkind", Text, nullable=False),
+    Column("lon", Float),
+    Column("lat", Float),
+    Column("geometry", JSON(none_as_null=True)),
+    Column("min_lon", Float),
+    Column("min_lat", Float),
+    Column("max_lon", Float),
+    Column("max_lat", Float),
+    Column("depth_m", Float),
+    Column("position_precision", Text),
+    Column("date_start", Date),
+    Column("date_end", Date),
+    Column("record_hash", Text, nullable=False),
+    Column("import_id", Integer, ForeignKey("ocean_import.id"), nullable=False),
+    Column("external_id", Text),
+)
+
+ocean_curated_relation = Table(
+    "ocean_curated_relation",
+    metadata,
+    Column("from_kind", Text, primary_key=True),
+    Column("from_id", Text, primary_key=True),
+    Column("relation", Text, primary_key=True),
+    Column("to_kind", Text, primary_key=True),
+    Column("to_id", Text, primary_key=True),
+    Column("on", Date),
 )

@@ -27,10 +27,15 @@ mkdir -p .data/app .data/corpus
 
 .venv/bin/python -m podcast_scraper.cli db upgrade --plane player     # platform and ocean tables
 .venv/bin/python -m pytest tests -q                                   # offline tests, real Postgres
+.venv/bin/python -m podcast_scraper.cli curated-import --content ../content             # keys to rows
+.venv/bin/python -m podcast_scraper.cli curated-import --content ../content --verify    # compare only
 .venv/bin/python -m podcast_scraper.cli serve --output-dir .data/corpus --port 18770 --no-static
 
 docker compose -f compose.yml down                    # your own containers only
 ```
+
+`curated-import` reconciles in full: a row with no file is deleted. With `--verify` it changes nothing and
+exits 1, naming each difference. The tests create a database of their own on the same server and drop it.
 
 The database password in `compose.yml` is for the local container only and protects nothing.
 No provider data is committed: downloads go to `.data/`, which is ignored.
