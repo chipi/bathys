@@ -1,0 +1,92 @@
+<script lang="ts">
+	import { science as words } from '#lib/strings/index.ts';
+	import EchoTimer from './EchoTimer.svelte';
+	import LightAtDepth from './LightAtDepth.svelte';
+	import Neighbours from './Neighbours.svelte';
+	import PressureAtDepth from './PressureAtDepth.svelte';
+	import type { SectionView } from './types.ts';
+
+	let { section }: { section: SectionView } = $props();
+</script>
+
+<p class="crumb"><a href="/science">{words.name}</a> / {section.name}</p>
+<nav class="sci-rail" aria-label={words.rail}>
+	{#each section.rail as pill (pill.href)}
+		<a href={pill.href} aria-current={pill.current ? 'page' : undefined}>{pill.label}</a>
+	{/each}
+</nav>
+<header class="ai-head">
+	<h1>{section.name}</h1>
+	<p class="ai-sub">{section.line}</p>
+</header>
+
+<section class="sci-101" aria-labelledby="o-h">
+	<div class="sc-text">
+		<h2 id="o-h">
+			<span class="sci-badge">{words.badge}</span>
+			{words.firstLesson(section.subject)}
+		</h2>
+		{#if section.opener}
+			{#each section.opener as paragraph (paragraph)}
+				<p>{paragraph}</p>
+			{/each}
+		{:else}
+			<p class="sc-stub stamp">{words.openerStub} <span class="sample">{words.toWrite}</span></p>
+		{/if}
+	</div>
+	{#if section.tool}
+		<div class="sci-tool">
+			{#if section.tool === 'light'}
+				<LightAtDepth />
+			{:else if section.tool === 'pressure'}
+				<PressureAtDepth />
+			{:else}
+				<EchoTimer />
+			{/if}
+		</div>
+	{/if}
+</section>
+
+<section aria-labelledby="a-h">
+	<h2 id="a-h" class="sci-h">{words.articles}</h2>
+	<p class="stamp">{section.count}</p>
+	<ul class="sci-list" role="list">
+		{#each section.rows as row (row.title)}
+			<li class="sci-row is-{row.href ? 'full' : 'planned'}">
+				<!-- A planned title is an anchor with no address: it takes the row's look and is no link. -->
+				<a href={row.href}>
+					{#if row.thumb}
+						<img src={row.thumb} alt="" loading="lazy" />
+					{:else}
+						<span class="sci-ph" aria-hidden="true"></span>
+					{/if}
+					<span class="sci-row-t">
+						<b>{row.title}</b>
+						{#if row.line}<span>{row.line}</span>{/if}
+					</span>
+					{#if !row.href}<span class="sample">{words.toWrite}</span>{/if}
+				</a>
+			</li>
+		{/each}
+	</ul>
+</section>
+
+<Neighbours label={words.neighbours} previous={section.previous} next={section.next} />
+
+<style>
+	a:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
+	}
+
+	.sci-row a:not([href]):hover {
+		border-color: var(--rule);
+	}
+
+	@media (max-width: 699px) {
+		.sci-rail a {
+			min-height: 44px;
+			flex: none;
+		}
+	}
+</style>

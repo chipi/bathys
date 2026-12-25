@@ -1,0 +1,113 @@
+export const science = {
+	name: 'Science',
+	title: 'Science · Bathys',
+	line: 'An encyclopedia of how the ocean works, from the light at its surface to the life at its floor, with the data behind each claim.',
+	crossSection: 'The ocean in section',
+	zones: [
+		{
+			id: 'sunlit',
+			name: 'Sunlit',
+			depth: '0–200 m',
+			line: 'Light enough to photosynthesise; most life you know'
+		},
+		{
+			id: 'twilight',
+			name: 'Twilight',
+			depth: '200–1,000 m',
+			line: 'Blue light fades out; animals rise each night to feed'
+		},
+		{
+			id: 'midnight',
+			name: 'Midnight',
+			depth: '1,000–4,000 m',
+			line: 'No sunlight; most light is made by animals'
+		},
+		{
+			id: 'abyss',
+			name: 'Abyss and trenches',
+			depth: '4,000–10,935 m',
+			line: 'Near freezing, crushing pressure, soft sediment plains'
+		}
+	],
+	zonesStamp: 'Zone depths are conventional bands; real boundaries move with light and season.',
+	sections: 'Science sections',
+	sectionsLine:
+		'Ten ways into how the ocean works. Each opens with a first lesson, its 101, and holds its science articles.',
+	count: (all: number, written: number) =>
+		`${all} science articles` + (written < all ? ` · ${written} written` : ''),
+	glossary: 'Glossary',
+	glossaryLine:
+		'The words Bathys uses for the ocean, one meaning each. Every term is also in search.',
+	letters: 'Glossary letters',
+	seeAlso: (words: string) => ` See also: ${words}.`,
+	rail: 'Science sections',
+	badge: '101',
+	firstLesson: (subject: string) => `${subject}, the first lesson`,
+	openerStub: 'This section’s 101 is being written',
+	toWrite: 'to write',
+	articles: 'Science articles',
+	neighbours: 'Other science sections',
+	moreIn: (section: string) => `More in ${section}`,
+	kicker: (section: string) => `Science article · ${section}`,
+	illustration: 'Bathys illustration.',
+	notToScale: 'Bathys illustration; not to scale.',
+	short: 'The short version',
+	diagram: 'Diagram',
+	cases: 'Cases',
+	liveMissing:
+		'Live values are not available yet. The rest of this science article does not depend on them.',
+	inAtlas: 'In the Atlas',
+	words: 'Words used here',
+	goOn: 'Go on in Science',
+	sources: 'Sources',
+	reviewed: (date: string) =>
+		`Checked ${date}. Drafted with a language model from these sources and reviewed by an independent scientific reviewer (ADR-002).`,
+	unreviewed:
+		'Drafted with a language model from these sources; a draft, not yet reviewed (ADR-002).',
+	light: {
+		colours: [
+			{ name: 'red', colour: '#ff5a4a', bar: '5%', gone: 15 },
+			{ name: 'orange', colour: '#ff9a3c', bar: '6.3%', gone: 19 },
+			{ name: 'yellow', colour: '#ffd84a', bar: '16.3%', gone: 49 },
+			{ name: 'green', colour: '#5ef2a0', bar: '23.3%', gone: 70 },
+			{ name: 'blue', colour: '#3fa0ff', bar: '83%', gone: 250 }
+		],
+		picture:
+			'Depth at which about 1 % of each colour of sunlight is left in the clearest ocean water: red about 15 m, orange 19 m, yellow 49 m, green 70 m, blue 250 m',
+		axis: ['0 m', '150 m', '300 m'],
+		caption:
+			'Depth at which about 1 % of each colour is left in the clearest ocean water (at 620, 600, 575, 550 and 475 nm). Our calculation from the values compiled by Smith and Baker (1981); approximate, and shallower near coasts.',
+		title: 'Try it: light at depth',
+		slider: 'Depth for the light instrument, in metres',
+		stamp:
+			'A colour is shown while more than about 1 % of it is left, in the clearest ocean water. Faint blue goes on far deeper. Coastal water takes the colours sooner and in a different order.'
+	},
+	pressure: {
+		title: 'Try it: pressure at depth',
+		slider: 'Depth for the pressure instrument, in metres',
+		stamp:
+			'About 1 bar for every 10 m of seawater, plus 1 bar of air at the surface, and a little more with depth as the water gets denser: about 3 % more at the deepest point.'
+	},
+	sound: {
+		title: 'Try it: time an echo',
+		label: 'Depth of the seafloor',
+		slider: 'Depth of the seafloor for the echo timer, in metres',
+		stamp:
+			'The time for a sound to reach the bottom straight below the ship and return, at 1,500 m/s. A real survey measures the speed of sound in the water, which varies by a few percent.'
+	},
+	depth: 'Depth',
+	year: {
+		months: ['Jan', 'Mar', 'May', 'Jul', 'Sep', 'Nov'],
+		usual: 'usual for the date',
+		threshold: 'threshold',
+		heatwave: 'one marine heatwave, 47 days',
+		short: '3 days: too short',
+		peak: 'peak, measured from usual',
+		strong: 'strong',
+		severe: 'severe'
+	},
+	below: {
+		unlit: 'no lights: a clear shadow',
+		lit: 'lights on: the shadow fades'
+	}
+} as const;

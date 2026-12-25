@@ -1,0 +1,235 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import type { ComponentProps } from 'svelte';
+import { render } from 'svelte/server';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { served } from '#lib/components/atlas/routes.ts';
+import Article from '#lib/components/science/Article.svelte';
+import { echoTime, pressureAt } from '#lib/components/science/instruments.ts';
+import Landing from '#lib/components/science/Landing.svelte';
+import Part from '#lib/components/science/Part.svelte';
+import Section from '#lib/components/science/Section.svelte';
+import { entries as articleEntries, load as articleLoad } from './[section]/[article]/+page.server';
+import { entries as sectionEntries, load as sectionLoad } from './[section]/+page.server';
+import { load as landingLoad } from './+page.server';
+
+vi.mock('$app/env', () => ({ building: true }));
+
+interface ArticleFile {
+	id: string;
+	section: string;
+	title: string;
+	state: 'full' | 'planned';
+	parts?: { h: string }[];
+	sources?: { url: string }[];
+	terms?: string[];
+	more?: string[];
+	relations?: { to_kind: string; to_id: string }[];
+}
+
+const read = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8'));
+const folder = <T>(name: string) =>
+	new Map(
+		readdirSync(`../content/${name}`)
+			.filter((file) => file.endsWith('.json'))
+			.map((file) => [file.slice(0, -5), read<T>(`../content/${name}/${file}`)])
+	);
+
+const articles = folder<ArticleFile>('science-article');
+const sections = folder<{ name: string; articles: string[] }>('science-section');
+const order = read<{ sections: string[] }>('../content/order.json').sections;
+const full = [...articles.values()].filter((a) => a.state === 'full');
+const planned = [...articles.values()].filter((a) => a.state === 'planned');
+
+const escaped = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
+const hrefs = (html: string) => [...html.matchAll(/<a[^>]*?\shref="([^"]*)"/g)].map((m) => m[1]);
+
+let landing: string;
+const sectionPages = new Map<string, string>();
+const articlePages = new Map<string, string>();
+
+beforeAll(async () => {
+	const data = (await landingLoad({} as Parameters<typeof landingLoad>[0])) as ComponentProps<
+		typeof Landing
+	>;
+	landing = render(Landing, {
+		props: data
+	}).body;
+	for (const params of await sectionEntries()) {
+		const found = (await sectionLoad({ params } as Parameters<
+			typeof sectionLoad
+		>[0])) as ComponentProps<typeof Section>;
+		sectionPages.set(params.section, render(Section, { props: found }).body);
+	}
+	for (const params of await articleEntries()) {
+		const found = (await articleLoad({ params } as Parameters<
+			typeof articleLoad
+		>[0])) as ComponentProps<typeof Article>;
+		articlePages.set(params.article, render(Article, { props: found }).body);
+	}
+}, 120_000);
+
+describe('the landing', () => {
+	it('lists the sections in the order of order.json', () => {
+		const cards = [...landing.matchAll(/class="sci-card[^"]*" href="\/science\/([^"]+)"/g)].map(
+			(m) => m[1]
+		);
+
+		expect(cards).toHaveLength(10);
+		expect(cards).toEqual(order);
+	});
+
+	it('anchors every glossary term', () => {
+		const { terms } = read<{ terms: { id: string }[] }>('../content/glossary.json');
+
+		for (const { id } of terms) expect(landing).toContain(`id="${id}"`);
+	});
+});
+
+describe('section pages', () => {
+	it('list exactly their articles, in order, and link only the full ones', () => {
+		expect([...sectionPages.keys()].sort()).toEqual([...sections.keys()].sort());
+		for (const [id, section] of sections) {
+			const html = sectionPages.get(id)!;
+			const titles = [...html.matchAll(/<span class="sci-row-t[^"]*"><b[^>]*>([^<]*)<\/b>/g)];
+
+			expect(
+				titles.map((m) => m[1]),
+				id
+			).toEqual(section.articles.map((a) => escaped(articles.get(a)!.title)));
+			expect(
+				hrefs(html).filter((href) => href.startsWith(`/science/${id}/`)),
+				id
+			).toEqual(
+				section.articles
+					.filter((a) => articles.get(a)!.state === 'full')
+					.map((a) => `/science/${id}/${a}`)
+			);
+		}
+	});
+});
+
+describe('article pages', () => {
+	it('exist for every full article and for no planned one', () => {
+		expect([...articlePages.keys()].sort()).toEqual(full.map((a) => a.id).sort());
+		expect(planned.length).toBeGreaterThan(0);
+		for (const { section, id } of planned) {
+			expect(() =>
+				articleLoad({ params: { section, article: id } } as Parameters<typeof articleLoad>[0])
+			).toThrowError(expect.objectContaining({ status: 404 }));
+		}
+	});
+
+	it('render the title, each part heading and each source', () => {
+		for (const file of full) {
+			const html = articlePages.get(file.id)!;
+
+			expect(html).toContain(`>${escaped(file.title)}</h1>`);
+			for (const { h } of file.parts!) expect(html, file.id).toContain(`>${escaped(h)}</h2>`);
+			for (const { url } of file.sources!) {
+				expect(hrefs(html), file.id).toContain(url.replaceAll('&', '&amp;'));
+			}
+			expect(html).not.toContain('-review.md');
+		}
+	});
+
+	it('show no value under "See it now"', () => {
+		let rows = 0;
+		for (const [id, html] of articlePages) {
+			for (const [, value] of html.matchAll(/<dd[^>]*>(.*?)<\/dd>/gs)) {
+				rows += 1;
+				expect(value.replace(/<[^>]*>/g, ''), id).toBe('unavailable');
+			}
+		}
+		expect(rows).toBeGreaterThan(0);
+		expect(articlePages.get('heatwaves')).not.toContain('21 %');
+	});
+
+	it('link only to pages and anchors that are generated', () => {
+		const pages = new Set([
+			'/science',
+			...[...sectionPages.keys()].map((id) => `/science/${id}`),
+			...full.map((a) => `/science/${a.section}/${a.id}`)
+		]);
+		let checked = 0;
+		for (const html of [landing, ...sectionPages.values(), ...articlePages.values()]) {
+			for (const href of hrefs(html)) {
+				if (!href.startsWith('/science')) continue;
+				const [path, anchor] = href.split('#');
+				expect(pages, href).toContain(path);
+				if (anchor) expect(landing, href).toContain(`id="${anchor}"`);
+				checked += 1;
+			}
+		}
+		expect(checked).toBeGreaterThan(0);
+		for (const file of full) {
+			const links = hrefs(articlePages.get(file.id)!);
+			for (const term of file.terms ?? []) expect(links).toContain(`/science#${term}`);
+			for (const other of file.more ?? []) {
+				const target = articles.get(other)!;
+				const address = `/science/${target.section}/${other}`;
+				if (target.state === 'full') expect(links).toContain(address);
+				else expect(links).not.toContain(address);
+			}
+			for (const { to_kind, to_id } of file.relations ?? []) {
+				expect(readdirSync(`../content/${to_kind}`)).toContain(`${to_id}.json`);
+				expect(links).toContain(`/atlas/${to_kind}/${to_id}`);
+			}
+		}
+	});
+
+	it('show the keys and caption of an explainer without a picture, and no picture', () => {
+		const html = render(Part, {
+			props: {
+				part: {
+					h: 'A part',
+					ps: [],
+					quote: null,
+					quoteAfter: null,
+					list: null,
+					table: null,
+					figure: {
+						type: 'explainer',
+						src: null,
+						alt: 'What it would show',
+						marks: [[10, 10]],
+						keys: [['A key.', 'What it names.']],
+						caption: 'The caption.'
+					}
+				}
+			}
+		}).body;
+
+		expect(html).toContain('The caption.');
+		expect(html).toContain('A key.');
+		expect(html).not.toContain('<img');
+		expect(html).not.toContain('sa-mk');
+	});
+});
+
+describe('captions', () => {
+	it('name the illustration once', () => {
+		for (const [id, html] of articlePages) {
+			for (const [caption] of html.matchAll(/<figcaption[^>]*>.*?<\/figcaption>/gs)) {
+				expect(caption.split('Bathys illustration').length, id).toBeLessThanOrEqual(2);
+			}
+		}
+	});
+});
+
+describe('the instruments', () => {
+	it('answer as the mock-up does', () => {
+		expect([pressureAt(10), pressureAt(10935)]).toEqual(['2 bar', '1,128 bar']);
+		expect([echoTime(1000), echoTime(100)]).toEqual(['1.3 s', '0.13 s']);
+	});
+});
+
+describe('links from the Atlas', () => {
+	it('reach sections and full articles only', () => {
+		const [a] = full;
+		const [b] = planned;
+
+		expect(served('/science/light')).toBe('/science/light');
+		expect(served(`/science/${a.section}/${a.id}`)).toBe(`/science/${a.section}/${a.id}`);
+		expect(served(`/science/${b.section}/${b.id}`)).toBeNull();
+	});
+});

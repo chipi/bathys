@@ -1,0 +1,211 @@
+import { articleAddress, sectionAddress } from '#lib/address.ts';
+import { served } from '#lib/components/atlas/routes.ts';
+import type {
+	Address,
+	ArticleView,
+	Figure,
+	GlossaryLetter,
+	Row,
+	SectionCard,
+	SectionView
+} from '#lib/components/science/types.ts';
+import {
+	scienceArticle,
+	scienceSections,
+	type Part,
+	type ScienceArticle,
+	type ScienceSection
+} from '#lib/server/editorial.ts';
+import { files } from '#lib/server/files.ts';
+import { glossary } from '#lib/server/glossary.ts';
+import { graphic, picture } from '#lib/server/media.ts';
+import { resolveRef } from '#lib/server/refs.ts';
+import { science as words } from '#lib/strings/science.ts';
+
+function listed(section: ScienceSection): ScienceArticle[] {
+	return section.articles.map((id) => {
+		const found = scienceArticle(id);
+		if (!found) throw new Error(`science-section/${section.id}: no file for ${id}`);
+		return found;
+	});
+}
+
+export function fullArticles(): { section: string; article: string }[] {
+	const all = (files().written.get('science-article') ?? new Map()) as Map<string, ScienceArticle>;
+	return [...all.values()]
+		.filter((a) => a.state === 'full')
+		.map((a) => ({ section: a.section, article: a.id }));
+}
+
+function countOf(articles: ScienceArticle[]): string {
+	return words.count(articles.length, articles.filter((a) => a.state === 'full').length);
+}
+
+export function sectionCards(): SectionCard[] {
+	return scienceSections().map((section, k) => ({
+		number: String(k + 1).padStart(2, '0'),
+		name: section.name,
+		line: section.line,
+		href: sectionAddress(section.id),
+		count: countOf(listed(section))
+	}));
+}
+
+// Terms are named in running words, so a capital goes unless it starts an abbreviation.
+function asWords(name: string): string {
+	return /^[A-Z][a-z]/.test(name) ? name[0].toLowerCase() + name.slice(1) : name;
+}
+
+export function glossaryLetters(): GlossaryLetter[] {
+	const terms = glossary();
+	const names = new Map(terms.map((t) => [t.id, asWords(t.short ?? t.t)]));
+	const letters = new Map<string, GlossaryLetter['terms']>();
+	for (const term of [...terms].sort((a, b) => a.t.localeCompare(b.t, 'en'))) {
+		const letter = term.t[0].toUpperCase();
+		const see = (term.see ?? []).map((id) => {
+			const name = names.get(id);
+			if (!name) throw new Error(`glossary/${term.id}: no term ${id}`);
+			return name;
+		});
+		if (!letters.has(letter)) letters.set(letter, []);
+		letters.get(letter)!.push({
+			id: term.id,
+			t: term.t,
+			d: term.d,
+			see: see.length ? words.seeAlso(see.join(', ')) : ''
+		});
+	}
+	return [...letters].map(([letter, found]) => ({ letter, terms: found }));
+}
+
+// Where an address into the former single page, `/science#{id}`, now leads.
+export function formerAnchors(): Record<string, string> {
+	return Object.fromEntries([
+		...scienceSections().map((s) => [s.id, sectionAddress(s.id)]),
+		...fullArticles().map((a) => [a.article, articleAddress(a.section, a.article)])
+	]);
+}
+
+function frame(id: string) {
+	const found = graphic(id) ?? picture(id);
+	if (!found) throw new Error(`no picture record ${id}`);
+	return found;
+}
+
+function row(article: ScienceArticle): Row {
+	return {
+		title: article.title,
+		line: article.line,
+		href: article.state === 'full' ? articleAddress(article.section, article.id) : null,
+		thumb: article.hero ? frame(article.hero.picture).src : null
+	};
+}
+
+function neighbour(section: ScienceSection | undefined): Address | null {
+	return section ? { href: sectionAddress(section.id), label: section.name } : null;
+}
+
+export function sectionView(id: string): SectionView | undefined {
+	const sections = scienceSections();
+	const k = sections.findIndex((s) => s.id === id);
+	const section = sections[k];
+	if (!section) return undefined;
+	const articles = listed(section);
+	const subject = section.name.replace(/^Life: /, '').replace(/^The /, '');
+	return {
+		id: section.id,
+		name: section.name,
+		line: section.line,
+		subject: subject[0].toUpperCase() + subject.slice(1),
+		opener: section.opener ?? null,
+		tool: section.tool,
+		rail: sections.map((s) => ({
+			href: sectionAddress(s.id),
+			label: s.name,
+			current: s.id === id
+		})),
+		count: countOf(articles),
+		rows: articles.map(row),
+		previous: neighbour(sections[k - 1]),
+		next: neighbour(sections[k + 1])
+	};
+}
+
+function figureOf(article: ScienceArticle, key: string | undefined): Figure | null {
+	const found = key ? article.figs?.[key] : undefined;
+	if (!found) return null;
+	const { alt, caption, marks, keys } = found;
+	if (key === 'year' || key === 'below') return { type: key, alt, caption };
+	const src = found.picture ? frame(found.picture).src : null;
+	return { type: 'explainer', src, alt, marks, keys, caption };
+}
+
+function partOf(article: ScienceArticle, part: Part) {
+	return {
+		h: part.h,
+		ps: part.ps ?? [],
+		quote: part.quote ?? null,
+		quoteAfter: part.quoteAfter ?? null,
+		list: part.list ?? null,
+		table: part.cases ? { head: part.head ?? [], rows: part.cases, note: part.note } : null,
+		figure: figureOf(article, part.fig)
+	};
+}
+
+function day(iso: string): string {
+	return new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(
+		new Date(`${iso}T00:00:00Z`)
+	);
+}
+
+export function articleView(sectionId: string, id: string): ArticleView | undefined {
+	const article = scienceArticle(id);
+	if (article?.state !== 'full' || article.section !== sectionId) return undefined;
+	const section = scienceSections().find((s) => s.id === sectionId);
+	if (!section) return undefined;
+
+	const siblings = listed(section);
+	const at = siblings.findIndex((a) => a.id === id);
+	const written = (from: ScienceArticle[]): Address | null => {
+		const found = from.find((a) => a.state === 'full');
+		return found ? { href: articleAddress(found.section, found.id), label: found.title } : null;
+	};
+
+	const hero = article.hero && { ...article.hero, src: frame(article.hero.picture).src };
+
+	return {
+		title: article.title,
+		line: article.line ?? '',
+		section: { href: sectionAddress(section.id), label: section.name },
+		hero: hero?.src ? { src: hero.src, alt: hero.alt, caption: hero.caption } : null,
+		short: article.short ?? [],
+		parts: (article.parts ?? []).map((part) => partOf(article, part)),
+		live: article.live
+			? {
+					h: article.live.h,
+					rows: article.live.rows.map((r) => r.label),
+					links: article.live.links.map((ref) => {
+						const { href, label } = resolveRef(ref);
+						return { label, href: served(href) };
+					}),
+					note: article.live.note
+				}
+			: null,
+		atlas: (article.relations ?? []).map((r) => {
+			const { href, label } = resolveRef({ kind: r.to_kind, id: r.to_id, text: r.note });
+			return { href, label };
+		}),
+		terms: (article.terms ?? []).map((term) => {
+			const { href, label } = resolveRef({ kind: 'term', id: term });
+			return { href, label: glossary().find((t) => t.id === term)?.short ?? label };
+		}),
+		more: (article.more ?? []).map((other) => {
+			const { href, label } = resolveRef({ kind: 'science-article', id: other });
+			return { label, href: scienceArticle(other)?.state === 'full' ? href : null };
+		}),
+		sources: (article.sources ?? []).map(({ label, url }) => ({ label, url })),
+		reviewed: article.reviewed ? day(article.reviewed.on) : null,
+		previous: written(siblings.slice(0, at).reverse()),
+		next: written(siblings.slice(at + 1))
+	};
+}

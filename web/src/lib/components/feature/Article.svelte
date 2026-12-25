@@ -1,0 +1,117 @@
+<script lang="ts">
+	import { feature } from '#lib/strings/index.ts';
+	import Blocks from './Blocks.svelte';
+	import CreditLine from './CreditLine.svelte';
+	import Plate from './Plate.svelte';
+	import RouteMap from './RouteMap.svelte';
+	import type { ArticleView } from './types.ts';
+
+	let { view }: { view: ArticleView } = $props();
+
+	const photos = $derived.by(() => {
+		const shown = [view.hero, ...view.blocks.map((b) => ('photo' in b ? b.photo : null))];
+		const credits = shown.flatMap((p) => (p?.credit ? [p.credit] : []));
+		return [...new Set(credits.map((c) => `${c.author} (${c.licence})`))].join('; ');
+	});
+	const drawn = $derived(view.blocks.some((b) => b.type === 'sketch'));
+</script>
+
+<main class="ft" data-reg="1">
+	<header class="ft-open">
+		{#if view.hero}<img src={view.hero.src} alt={view.hero.alt} />{/if}
+		<div class="ft-open-t">
+			<span class="ft-kicker">{view.kicker}</span>
+			<h1>{view.title}</h1>
+			<p class="ft-dek">{view.dek}</p>
+		</div>
+		{#if view.hero?.credit}
+			<p class="ft-credit stamp"><CreditLine credit={view.hero.credit} /></p>
+		{/if}
+	</header>
+	<div class="ft-paper">
+		<article class="ft-body">
+			{#if view.plate}<Plate plate={view.plate} colophonHref={view.colophonHref} />{/if}
+			<section class="ft-glance ft-margin" aria-label={feature.glance}>
+				<dl>
+					{#each view.facts as fact, i (i)}
+						<div>
+							<dt>{fact.label}</dt>
+							<dd>{fact.value}</dd>
+						</div>
+					{/each}
+				</dl>
+				{#if view.globeHref}<a class="ft-btn" href={view.globeHref}>{feature.globe}</a>{/if}
+			</section>
+			{#if view.route}<RouteMap route={view.route} />{/if}
+			<p class="ft-byline">{feature.atlas} · <a href={view.place.href}>{view.place.name}</a></p>
+			<Blocks {view} />
+			<aside class="ft-aside ft-wide">
+				{#if view.related.length}
+					<div class="ft-box">
+						<h3>{view.science ? feature.science : feature.inAtlas}</h3>
+						<ul>
+							{#each view.related as link, i (i)}
+								<li>
+									{#if link.href}<a href={link.href}>{link.name}</a>{:else}{link.name}{/if}
+								</li>
+							{/each}
+						</ul>
+					</div>
+				{/if}
+				{#if view.data}
+					<div class="ft-box">
+						<h3>{feature.data}</h3>
+						<p>{view.data}</p>
+					</div>
+				{/if}
+			</aside>
+		</article>
+		<section class="ft-notes">
+			<h3>{feature.sources}</h3>
+			<ol>
+				{#each view.sources as source, i (i)}
+					<li>
+						<a href={source.url} target="_blank" rel="noopener noreferrer external">
+							{source.label} ↗
+						</a>
+					</li>
+				{/each}
+			</ol>
+			<p>{view.reviewed ? feature.reviewedOn(view.reviewed) : feature.notReviewed}</p>
+			<p>
+				{#if photos}{feature.photos(photos)}{/if}
+				{#if view.route?.base}{feature.ourMap}{/if}
+				{#if drawn}{feature.sketches}{/if}
+				{feature.drafted}
+				{#if view.creditsHref}<a href={view.creditsHref}>{feature.credits}</a>{/if}
+			</p>
+		</section>
+		{#if view.more.length}
+			<section class="ft-more">
+				<h3>{view.hero ? feature.more : feature.journeys}</h3>
+				<div class="ft-more-row">
+					{#each view.more as other (other.href)}
+						<a href={other.href}>
+							{#if other.src}<img src={other.src} alt="" loading="lazy" />{/if}
+							<span>{other.kicker}</span>
+							<b>{other.title}</b>
+						</a>
+					{/each}
+				</div>
+			</section>
+		{/if}
+	</div>
+</main>
+
+<style>
+	/* No gallery opens from a picture here yet, so none offers to zoom. */
+	.ft :global(.ft-fig img) {
+		cursor: auto;
+	}
+	.ft-byline a {
+		color: inherit;
+	}
+	.ft-box p {
+		margin: 0;
+	}
+</style>
