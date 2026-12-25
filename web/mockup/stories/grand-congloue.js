@@ -6,6 +6,7 @@
   dek: "From 1952 to 1957 the Calypso's divers emptied what was published as one ancient ship. It is now read as two, about a century apart, one lying on the other. The clue was in the dig's own logbook. What misled its readers can be traced in part; which piece of wood belonged to which ship cannot.",
   collection: "Cousteau",
   published: "25 December 2026",
+  reviewed: false,
   evidence: {
     log: ["The dig's logbook records a layer of amphorae under timber that had been taken for the keel.", "Fernand Benoit's entry of 5 March 1953, as copied by Luc Long from the logbook held in Avignon", "Long 1987, Archaeonautica 7"],
     sorted: ["The finds fall into two groups, one of about 200 BC and one of about 100 BC.", "The objects and stamps recorded from the dig, sorted by Long with the dates current in 1961; some objects cannot be placed in either group", "Long 1987, Archaeonautica 7"],
