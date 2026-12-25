@@ -293,4 +293,3 @@ log line when the record is not configured).
 
 Not settled by reading: whether `/api/jobs` answers 404 when the corpus is served from rows; the duplicate
 operation id; where raw SQL lands. Open: who owns the platform's scheduler today.
-
