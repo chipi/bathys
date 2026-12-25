@@ -289,10 +289,10 @@
   },
   "sketch-blue-whales": {
     "file": "img/graphics/sketch-blue-whales.jpg",
-    "aspect": 2.431,
+    "aspect": 2.43,
     "style": "ink and wash diagram",
     "tool": "image model",
-    "date": "2026-12-24",
+    "date": "2026-12-26",
     "labels": [
       [
         0,
@@ -306,7 +306,10 @@
       "file": "Balaenoptera musculus NOAA.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:Balaenoptera_musculus_NOAA.jpg",
       "licence": "Public domain"
-    }
+    },
+    "modifications": [
+      "Corrected on 2026-12-26 from the drawing of 2026-12-24: the krill are redrawn below the surface, in front of the feeding whale, and no longer at the surface above the dome."
+    ]
   },
   "diver": {
     "file": "img/graphics/sil-diver.png",

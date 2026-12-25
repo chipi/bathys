@@ -287,10 +287,10 @@
   },
   "sketch-blue-whales": {
     "model": "nano_banana_3",
-    "job_id": "45ab321f-c352-42d3-af49-7020599e2a26",
+    "job_id": "5d41032b-9eb0-43fd-adc2-3396c165926d",
     "prompt": "A single wide explanatory natural-history illustration: an underwater cross-section of the open tropical ocean showing an upwelling dome, in fine dark ink line drawing with a restrained two-colour wash of deep ocean blue-grey and soft pale teal, with small accents of warm coral-orange, in the manner of a modern editorial magazine science plate. A thin layer of warm pale-teal surface water lies over cold deep blue-grey water; in the centre the boundary between them bulges upward into a broad smooth dome that almost reaches the surface. Where the dome nears the surface the water is filled with a dense cloud of tiny coral-orange krill. Two adult blue whales (Balaenoptera musculus: very long slender mottled blue-grey bodies, tiny dorsal fins set far back, broad flat heads) seen from the side, one lunging open-mouthed with expanded throat pleats into the krill, the other approaching. Calm sea surface and open sky above, no land. Soft irregular watercolour edges fading into plain flat cream paper (#f4efe4). Absolutely no text, no letters, no numbers, no labels, no arrows, no frames, no border.",
-    "check": "Cold water doming up under a warm surface layer with krill at its top and blue whales feeding: matches the brief (Fiedler 2002, by way of the research note). The whales are slender and mottled with small dorsal fins set back.",
-    "checked_by": "A language model, by eye against the brief and the species reference; the owner's review is pending",
+    "check": "Corrected version. By eye: the surface is clear; the krill form a cloud below the surface on the dome, in front of the lunging whale's mouth. They sit on the crest, not clearly west of it. Lower resolution than the earlier file (1555 px wide against 2200). Not yet checked independently.",
+    "checked_by": "The coordinating session, by eye, 2026-12-26",
     "modifications": [
       "trimmed top and bottom",
       "resized to 2200 px wide"
@@ -299,7 +299,12 @@
       "file": "Balaenoptera musculus NOAA.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:Balaenoptera_musculus_NOAA.jpg",
       "licence": "Public domain"
-    }
+    },
+    "corrected_from_job_id": "45ab321f-c352-42d3-af49-7020599e2a26",
+    "correction_job_ids": [
+      "5d41032b-9eb0-43fd-adc2-3396c165926d"
+    ],
+    "correction": "The krill were drawn at the sea surface above the dome; the first review says they live mostly 50 to 200 m down and west of the crest. Corrected by editing the earlier drawing with an instruction naming only this fault (D117)."
   },
   "diver": {
     "model": "nano_banana_3",
@@ -586,6 +591,11 @@
       "file": "Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)",
       "url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(A._c._cristatis),_male,_Fernandina_Island.jpg",
       "licence": "CC BY-SA 3.0"
+    },
+    "correction_attempt": {
+      "job_id": "7543b856-0a77-47cc-a435-9f5be1a25847",
+      "date": "2026-12-26",
+      "result": "Not used. Asked to lengthen and flatten the tail; the result's tail is flatter and carries its crest, but its length is still about 1.1 times head and body, against about 1.5 from published lengths. The earlier drawing stays in use."
     }
   },
   "iguana": {
