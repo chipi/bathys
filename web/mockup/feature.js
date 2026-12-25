@@ -10,8 +10,10 @@
   try { RM = await (await fetch("data/route-maps.json")).json(); } catch {}
   try { HV = await (await fetch("data/heroes-views.json")).json(); } catch {}
   let GR = null; try { GR = await (await fetch("data/graphics.json")).json(); } catch {}
+  Object.assign(credits, A.credits);
   const cr = (k) => credits[k] || {};
-  const credit = (k) => { const c = cr(k); return c.author_or_credit ? `${esc(c.author_or_credit)} · ${esc(c.licence)} · <a href="${esc(c.source_page_url)}" target="_blank" rel="noopener noreferrer external">Wikimedia Commons ↗</a>` : ""; };
+  const from = (url) => /wikimedia\.org/.test(url) ? "Wikimedia Commons" : String(url).replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
+  const credit = (k) => { const c = cr(k); return c.author_or_credit ? `${esc(c.author_or_credit)} · ${esc(c.licence)} · <a href="${esc(c.source_page_url)}" target="_blank" rel="noopener noreferrer external">${esc(from(c.source_page_url))} ↗</a>` : ""; };
   document.title = `Bathys mockup: ${A.title}`;
   const photos = [...new Set([A.hero, ...A.body.filter((b) => b[0] === "fig" || b[0] === "afig").map((b) => b[1])])];
 

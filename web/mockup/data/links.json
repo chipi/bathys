@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T12:15:57+00:00",
+ "generated_at": "2026-12-25T12:18:17+00:00",
  "generator": "scripts/mockup_provenance.py",
  "entries": [
   {
@@ -796,6 +796,57 @@
   {
    "url": "https://doi.org/10.1002/ecog.07878",
    "label": "Whittome et al. 2025, Ecography: no overall trend",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1007/BF00310214",
+   "label": "Klimley and Nelson 1984, swimming direction and current (abstract)",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1007/BF00346421",
+   "label": "Klimley 1993, night paths and the magnetic field (abstract)",
+   "host": "doi.org",
+   "source": "other",
+   "kind": "unclassified",
+   "tier": "core",
+   "language": "en",
+   "pages": [
+    {
+     "page": "migration.html",
+     "title": "Atlas feature articles"
+    }
+   ],
+   "last_checked": null,
+   "status": null
+  },
+  {
+   "url": "https://doi.org/10.1007/s00227-013-2375-5",
+   "label": "Ketchum et al. 2014, habitat of the sharks at Wolf (abstract)",
    "host": "doi.org",
    "source": "other",
    "kind": "unclassified",
