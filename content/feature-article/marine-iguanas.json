@@ -119,7 +119,7 @@
     },
     {
       "type": "p",
-      "text": "Every few years El Niño shuts off the cold, rich water that rises around the islands. The sea warms, the red and green algae die back, and brown algae that the iguanas digest badly take their place. The animals starve, and the largest and the very smallest die first. In 1982 and 1983 about 60 percent of all marine iguanas died. On Genovesa the population fell from about 15,000 to about 900 in the early 1990s. On Seymour Norte in 1997 and 1998, about 90 percent were lost. It happened again in 2024: on Española researchers found dead iguanas and many adults looking small and malnourished."
+      "text": "Every few years El Niño shuts off the cold, rich water that rises around the islands. The sea warms, the red and green algae die back, and brown algae that the iguanas digest badly take their place. The animals starve, and the losses are heaviest among the largest and the very smallest. In 1982 and 1983 about 60 percent of all marine iguanas died. On Genovesa the population fell from about 15,000 to about 900 in the early 1990s. On Seymour Norte in 1997 and 1998, about 90 percent were lost. In 2024, during another El Niño, a research team on Española found dead iguanas along the coast and many adults looking small and malnourished."
     },
     {
       "type": "p",
@@ -185,5 +185,8 @@
       "to_id": "marine-iguana"
     }
   ],
-  "reviewed": false
+  "reviewed": {
+    "on": "2026-12-26",
+    "file": "2026-12-26-feature-articles-second-pass.md"
+  }
 }

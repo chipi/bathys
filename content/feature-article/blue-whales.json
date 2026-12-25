@@ -80,7 +80,7 @@
     },
     {
       "type": "p",
-      "text": "Not every whale makes the journey. Chemical traces in the skin suggest that a subset spends most of the year in the Gulf of California or at the dome. Baleen plates, which keep a record of years, show other ways of not making the journey: of six, a very small sample, three swung yearly between regions, while three, all from males, stayed in the California Current for years."
+      "text": "Not every whale makes the journey. Chemical traces in the skin suggest that a subset spends most of the year in the Gulf of California or at the dome. Baleen plates, which keep a record of years, show both habits: of six, a very small sample, three moved between regions, while three, all from males, stayed in the California Current for years."
     },
     {
       "type": "h",
@@ -97,7 +97,7 @@
     },
     {
       "type": "p",
-      "text": "The hydrophone record says something a little different. Over ten years the whales arrived more than a month earlier, and they came earlier after colder seasons with more krill: what that study calls a “plastic response”. Both can be true, if memory sets the usual date and conditions shift it, but we have found no study that joins the two. Autumn departure is flexible too: in six years of recordings it varied by about four months, later when feeding was better. A third idea concerns the other journey, the autumn departure south, and comes from a computer model, not observation: simulated whales reproduced the real timing only when they could also use one another's songs."
+      "text": "The hydrophone record says something a little different. Over ten years the whales arrived more than a month earlier, and they came earlier after colder seasons with more krill: what that study calls a “plastic response”. Both can be true, if memory sets the usual date and conditions shift it, but we have found no study that joins the two. Autumn departure is flexible too: in six years of recordings it varied by about four months, later when feeding was better. A third idea also concerns the autumn departure, and comes from a computer model, not observation: simulated whales reproduced the real timing only when they could also use one another's songs."
     },
     {
       "type": "h",
@@ -133,7 +133,7 @@
     },
     {
       "type": "p",
-      "text": "From 2017 to 2021, three blue whales on this coast were known to have been killed by ships. Most struck whales are never found. A model that works instead from where whales and ships are puts the toll in US West Coast waters at about 18 a year from July to November alone, assuming whales dodge a little over half the time, and 40 if they never do. The limit that United States law treats as sustainable for US waters is 4.1 a year. The modelled toll is more than four times that limit, yet the team whose model gives the 97 percent found that ship strikes are not what holds the numbers level. Researchers watched nine whales through 20 ship passes: in a little over half the whale made a shallow dive, and they found no sign of any moving sideways out of the way. “Why would they think to react,” asked John Calambokidis of Cascadia Research in 2020, “given this is something new they are facing that hasn't been a threat to them through their evolution?” Ships are not the only direct threat: the agency's observed figure for entanglement in fishing gear, 2017 to 2021, is 0.61 blue whales a year, a minimum."
+      "text": "From 2017 to 2021, three blue whales on this coast were known to have been killed by ships. Most struck whales are never found. A model that works instead from where whales and ships are puts the toll in US West Coast waters at about 18 a year from July to November alone, assuming whales dodge a little over half the time, and 40 if they never do. The limit that United States law treats as sustainable for US waters is 4.1 a year. The modelled toll is more than four times that limit, yet the team whose model gives the 97 percent concluded that crowding near the environment's limit, not ship strikes, is the key reason no increase has been seen. Researchers watched nine whales through 20 ship passes: in a little over half the whale made a shallow dive, and they found no sign of any moving sideways out of the way. “Why would they think to react,” asked John Calambokidis of Cascadia Research in 2020, “given this is something new they are facing that hasn't been a threat to them through their evolution?” Ships are not the only direct threat: the agency's observed figure for entanglement in fishing gear, 2017 to 2021, is 0.61 blue whales a year, a minimum."
     },
     {
       "type": "p",
@@ -158,5 +158,8 @@
       "to_id": "blue-whale"
     }
   ],
-  "reviewed": false
+  "reviewed": {
+    "on": "2026-12-26",
+    "file": "2026-12-26-feature-articles-second-pass.md"
+  }
 }

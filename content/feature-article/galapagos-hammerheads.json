@@ -81,7 +81,7 @@
     },
     {
       "type": "p",
-      "text": "Five ideas each have something in their favour, and no one we know of has tested most of them at Wolf. Food has lost ground. Counting sharks, fish at Darwin and Wolf weighed six times more on the south-east sides; leave the sharks out and the gap was far smaller, too uncertain to call real. So the fish the hammerheads might follow were not clearly more plentiful on the current side, and nobody has seen them eat at Wolf. The researchers also proposed an easy place to hold position, and doubted it in the same passage. The one test we found was at a seamount in the Gulf of California, where 13 tracked hammerheads did not change direction to save effort when the current swung across their path."
+      "text": "Five ideas each have something in their favour, and no one we know of has tested most of them at Wolf. Food has lost ground. Counting sharks, fish at Darwin and Wolf weighed six times more on the south-east sides; leave the sharks out and the gap was far smaller, too uncertain to call real. So the fish the hammerheads might follow were not clearly more plentiful on the current side, and nobody has seen them eat at Wolf. The researchers also proposed an easy place to hold position, and doubted it in the same passage. The one test we found was at a seamount in the Gulf of California, where 13 tracked hammerheads did not appear to shift position to save effort when the current swung from along the ridge to across it."
     },
     {
       "type": "p",
@@ -121,7 +121,7 @@
     },
     {
       "type": "p",
-      "text": "The islands are linked, but thinly. Of 210 hammerheads tagged in the Galápagos, five were later heard at Cocos; of 83 tagged at Malpelo, four. The median of the five trips from the Galápagos to Cocos took 52 days and the fastest 15. Most arrivals came in April and May and stayed one to five days. One Galápagos shark turned up at Cocos 1,298 days after it was last heard. Between the Galápagos and Cocos runs a chain of drowned mountains, the Cocos Ridge, and some of its seamounts are gathering places in their own right."
+      "text": "The islands are linked, but thinly. Of 210 hammerheads tagged in the Galápagos, five were later heard at Cocos; of 83 tagged at Malpelo, four. The five trips from the Galápagos to Cocos took a median of 52 days, and the fastest 15. Most arrivals came in April and May and stayed one to five days. One shark turned up at Cocos 1,298 days after it was last heard in the Galápagos. Between the Galápagos and Cocos runs a chain of drowned mountains, the Cocos Ridge, and some of its seamounts are gathering places in their own right."
     },
     {
       "type": "fig",
@@ -196,5 +196,8 @@
       "to_id": "scalloped-hammerhead"
     }
   ],
-  "reviewed": false
+  "reviewed": {
+    "on": "2026-12-26",
+    "file": "2026-12-26-feature-articles-second-pass.md"
+  }
 }

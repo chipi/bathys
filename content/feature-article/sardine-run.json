@@ -127,7 +127,7 @@
     },
     {
       "type": "p",
-      "text": "The egg record is the quiet centre of the evidence. In those years eggs appeared suddenly at Park Rynie every June and lasted until early summer. The way they spread across the shelf suggests that the shoals come inshore in June, scatter offshore, and gather inshore again before they leave for the south. Between 2001 and 2007 there were significantly fewer eggs than in the fourteen years before."
+      "text": "The egg record is the quiet centre of the evidence. From 1987 to 2007 eggs appeared suddenly at Park Rynie every June and lasted until early summer. The way they spread across the shelf suggests that the shoals come inshore in June, scatter offshore, and gather inshore again before they leave for the south. Between 2001 and 2007 there were significantly fewer eggs than in the fourteen years before."
     },
     {
       "type": "p",
@@ -139,7 +139,7 @@
     },
     {
       "type": "p",
-      "text": "Beach-seining began at Durban in the 1860s, by the account of the province's coastal report, “when Indian labourers with netting skills started catching and selling fish”, and turned to sardines as other species declined. In 2022 about 25 permits were issued for it each year. In some years the crews catch nothing at all, and in every year their catch is a tiny fraction of the Cape fishery's. When shoals strand on the sand, people fill baskets, hand nets “or even skirts”."
+      "text": "Beach-seining began at Durban in the 1860s, by the account of the province's coastal report, “when Indian labourers with netting skills started catching and selling fish”, and turned to sardines as other species declined. A report of 2022 put the number issued for it at about 25 a year. In some years the crews catch nothing at all, and in every year their catch is a tiny fraction of the Cape fishery's. When shoals strand on the sand, people fill baskets, hand nets “or even skirts”."
     },
     {
       "type": "p",
@@ -196,5 +196,8 @@
       "to_id": "sardine"
     }
   ],
-  "reviewed": false
+  "reviewed": {
+    "on": "2026-12-26",
+    "file": "2026-12-26-feature-articles-second-pass.md"
+  }
 }

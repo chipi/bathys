@@ -42,14 +42,14 @@
     },
     {
       "type": "p",
-      "text": "One whale has shown the northbound road in detail. María, of unknown sex despite the name, was tagged at San José del Cabo in February 2017. The whale averaged 5.5 kilometres an hour from Ojo de Liebre to the northern Bering Sea, 8,863 kilometres in about two months of travel, not counting a two-week stop to feed off Kodiak Island, and kept within 23 kilometres of the shore from February to April. It then spent from late May in the Chirikov Basin, feeding, until the tag stopped in July."
+      "text": "One whale has shown the northbound road in detail. María, of unknown sex despite the name, was tagged at San José del Cabo in February 2017. The whale averaged 5.5 kilometres an hour from Ojo de Liebre to the northern Bering Sea, 8,863 kilometres in about two months of travel, not counting a two-week stop to feed off Kodiak Island, and kept within 23 kilometres of the shore from February to April. From late May the whale was in the Chirikov Basin, feeding, until the tag stopped in July."
     },
     {
       "type": "map"
     },
     {
       "type": "p",
-      "text": "Not every whale goes all the way. A few hundred, the Pacific Coast Feeding Group, spend the summer between northern California and south-east Alaska and skip the Arctic leg. Drone measurements suggest they grow less long than other eastern gray whales measured in earlier decades: full-grown females by almost a metre. The word eastern sets all of these whales apart from a far smaller western population, which feeds off Sakhalin in Russia."
+      "text": "Not every whale goes all the way. A few hundred, the Pacific Coast Feeding Group, spend the summer between northern California and south-east Alaska and skip the Arctic leg. Drone measurements suggest they grow less long than other eastern gray whales measured in earlier decades: full-grown females by almost a metre. The whales in this story are called eastern to set them apart from a far smaller western population, which feeds off Sakhalin in Russia."
     },
     {
       "type": "h",
@@ -155,5 +155,8 @@
       "to_id": "gray-whale"
     }
   ],
-  "reviewed": false
+  "reviewed": {
+    "on": "2026-12-26",
+    "file": "2026-12-26-feature-articles-second-pass.md"
+  }
 }
