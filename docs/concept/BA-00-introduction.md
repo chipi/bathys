@@ -483,8 +483,9 @@ important climate-regulating mechanisms on Earth.
 
 **Bioluminescence**
 Light made by living things through a chemical reaction. Off
-California, about three quarters of the animals seen drifting or
-swimming, from the surface to 3,900 m, can make it. In Bathys, the
+California, about three quarters of the animals whose kind could be
+judged, drifting or swimming from the surface to 3,900 m, can or
+probably can make it. In Bathys, the
 visual language of deep registers incorporates bioluminescent
 accent colours.
 

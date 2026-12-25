@@ -266,7 +266,6 @@ window.SCIENCE_FULL = {
   "section": "light",
   "title": "Bioluminescence",
   "state": "full",
-  "reviewed": false,
   "checked": "25 December 2026",
   "line": "Light that living things make themselves, by a chemical reaction.",
   "short": [
@@ -274,30 +273,30 @@ window.SCIENCE_FULL = {
    "Most of this light is blue or green.",
    "Animals use it to hide, to startle hunters, to catch food and to find one another, though for many of them nobody yet knows what it is for."
   ],
-  "hero": ["img/science/bioluminescence-open.jpg", "A cut through the night ocean: sparkling plankton at a breaking wave, small fish with lit bellies, a comb jelly, a long siphonophore, a red shrimp spewing a glowing cloud at a fish and, deepest, an anglerfish with its lit lure", "Animals that make their own light, gathered into one view. In the sea they live hundreds of metres apart in depth and are not this size beside each other, and the darkness between them is far wider."],
-  "figs": {"defences": {"src": "img/science/bioluminescence-defences.jpg", "alt": "Two scenes in dark water: a red shrimp squirts a glowing blue cloud at a fish; a small grazer among flashing blue points with a larger fish turning toward it", "marks": [[27, 66], [12, 46], [64, 72], [86, 44]], "keys": [["A glowing cloud.", "The shrimp squirts light into the water."], ["The shrimp slips away", "while the hunter faces the cloud."], ["Plankton flash", "when a grazer disturbs them."], ["A larger hunter", "may now see the grazer. This is a proposed use, shown in experiments for some species only."]], "caption": "Two ways light may protect its maker."}},
+  "hero": ["img/science/bioluminescence-open.jpg", "A cut through the night ocean: sparkling plankton at a breaking wave, small fish with a row of lights along the belly, a red shrimp spitting a glowing cloud at a fish and, deepest, an anglerfish with its lit lure", "Living things that shine, gathered into one view; the anglerfish's glow comes from bacteria. In the sea they do not share one depth or this size, and the darkness between them is far wider."],
+  "figs": {"defences": {"src": "img/science/bioluminescence-defences.jpg", "alt": "Two scenes in dark water: a red shrimp spits a glowing blue cloud at a fish; a copepod, a tiny grazer with long feelers, among flashing blue points with a larger fish turning toward it", "marks": [[34, 36], [10, 52], [70, 72], [88, 40]], "keys": [["A glowing cloud.", "The shrimp squirts light into the water."], ["The shrimp may slip away", "while the cloud holds the hunter's eye."], ["Some plankton flash", "when a grazer disturbs them. The grazer here is a copepod, about a millimetre long, drawn far too large."], ["A larger hunter", "may now see the grazer. This is a proposed use, shown in experiments for some species only."]], "caption": "Two ways light may protect its maker."}},
   "parts": [
    {
     "h": "Light made by living things",
     "ps": [
-     "Bioluminescence is light that a living thing gives out through a chemical reaction. It is cold light, made without a flame or a hot wire. It is also not the same as fluorescence, where something takes in light and gives it back in another colour. A luminous animal can shine in complete darkness.",
-     "In the sea it is common. Off central California, scientists sorted more than 350,000 sightings of animals in open water, from the surface to 3,900 metres. About 76 percent of the animals seen belong to kinds that can, or very probably can, make light. The share stayed much the same at all depths. The count covers animals larger than about a centimetre, not those living on the seabed."
+     "Bioluminescence is light that a living thing gives out through a chemical reaction. It is cold light, made without a flame or a hot wire. It is also not the same as fluorescence, where something takes in light and gives it back in another colour. A luminous animal can shine in complete darkness. On land the ability is rare, fireflies and a few fungi; in the sea, fish, squid, jellies, shrimps, worms and bacteria all have it.",
+     "In the sea it is common. Off central California, scientists sorted more than 350,000 sightings of animals in open water, from the surface to 3,900 metres. Of the animals whose kind could be judged, about 76 in 100 can, or probably can, make light. Counting the rest too, it is at least 69. The share stayed much the same at all depths. The count covers animals larger than about a centimetre, not those living on the seabed."
     ]
    },
    {
     "h": "How the light is made",
     "ps": [
-     "A small molecule reacts with oxygen, helped by a protein, and the product of the reaction gives off its spare energy as light. Different groups of creatures use different molecules and proteins. Fishes alone have gained the ability at least 27 separate times in their history.",
-     "Some animals get help with the ingredients. One jellyfish, Aequorea victoria, cannot make its own light molecule and must eat it. Other creatures borrow the whole light: they house glowing bacteria in special organs. In a catalogue of 1,718 luminous species, about four in five make their own light and about one in five rely on bacteria.",
-     "Most of the light is blue or blue-green, the colours that travel farthest through seawater. A few dragonfishes also shine deep red. They can see it, while most deep-sea animals cannot, so it works like a private torch."
+     "A small molecule reacts with oxygen, helped by a protein, and the product of the reaction gives off its spare energy as light. The molecule is called a luciferin and the protein a luciferase. Different groups of creatures use different ones, and many can switch the light on and off through nerves, or hide it behind a flap of skin. Fishes alone have gained the ability at least 27 separate times in their history.",
+     "Some animals get help with the ingredients. One jellyfish, Aequorea victoria, cannot make its own light molecule and must eat it. Other creatures borrow the whole light: they house glowing bacteria in special organs. In a list of 1,718 kinds of glowing sea life (bacteria not counted), about four in five make their own light and one in five rely on bacteria.",
+     "Most of the light is blue or blue-green, the colours that travel farthest through clear ocean water. A few dragonfishes also shine deep red. They can see it, while most deep-sea animals cannot, so it may work like a private torch."
     ],
-    "fig": "lure"
+    "fig": null
    },
    {
     "h": "What it does",
     "ps": [
-     "Some uses are for defence. Seen from below, a fish is a dark shape against the faint light from above. Small lights on its belly, matched to that glow, can blur the shape. A deep-sea shrimp spews a glowing liquid from near its mouth. Single-celled plankton flash when disturbed, and the flashes can reduce how many of them small grazers eat. One proposed reason is a burglar alarm: the light shows the grazer to its own hunters.",
-     "Other uses are for getting food or a mate. A deep-sea siphonophore, a long chain-like relative of jellyfish, twitches glowing lures that draw fish. Many female anglerfishes carry a lure full of glowing bacteria. In some animals, flashes are a courtship signal. One animal can use light in more than one way: certain dragonfishes wear blue lights underneath, for hiding, and red lights near the eyes, for finding prey."
+     "Some uses are for defence. Seen from below, a fish is a dark shape against the faint light from above. Small lights on its belly, matched to that glow, can blur the shape. A deep-sea shrimp spews a glowing liquid from near its mouth. Some single-celled plankton flash when disturbed, and this can mean fewer of them are eaten by tiny grazers. They are the sparks in a wave breaking at night. One proposed reason is a burglar alarm: the light shows the grazer to its own hunters.",
+     "Other uses are for getting food or a mate. A deep-sea siphonophore, a long chain-like relative of jellyfish, twitches glowing lures that seem made to draw fish. Many female anglerfishes carry a lure full of glowing bacteria. In some animals, flashes are a courtship signal. One animal can use light in more than one way: certain dragonfishes wear blue lights underneath, thought to be for hiding, and red lights near the eyes, thought to help find prey."
     ],
     "fig": "below"
    },
@@ -305,11 +304,11 @@ window.SCIENCE_FULL = {
     "h": "Five glimpses of living light",
     "head": ["Case", "Where and when", "What was found", "How it is known"],
     "cases": [
-     ["A milky sea", "South of Java, mid 2019", "A steady glow over more than 100,000 square kilometres", "Satellite, and the crew of a yacht that sailed through it"],
-     ["A count of animals", "Off California, 1999 to 2016", "About 76 percent of animals seen can probably make light", "Video from underwater robots"],
+     ["A milky sea", "South of Java, mid 2019", "The water itself glowed white, steadily, over more than 100,000 square kilometres", "Satellite, and the crew of a yacht that sailed through it"],
+     ["A count of animals", "Off California, 1999 to 2016", "About 76 in 100 of the animals that could be judged", "Video from underwater robots"],
      ["Anglerfish lures", "Gulf of Mexico and North Atlantic, reported 2019", "Five of six groups of anglerfishes studied share one kind of bacterium", "Genetic study of the lures"],
      ["Glowing sharks", "Off New Zealand, January 2020", "Three species glow; one grows to 180 centimetres", "Sharks caught on a survey"],
-     ["Soft corals", "About 540 million years ago", "Their ancestor probably already made light", "Inferred from the family tree of living species"]
+     ["Octocorals (soft corals, sea pens and kin)", "About 540 million years ago", "Their shared ancestor probably already made light", "Inferred from the family tree of living species"]
     ],
     "note": "These are five different kinds of finding: an area, a share, a shared partner, a body length and an estimated age. They cannot be ranked against one another.",
     "fig": "defences"
@@ -317,13 +316,13 @@ window.SCIENCE_FULL = {
    {
     "h": "Is it changing",
     "ps": [
-     "Nobody knows for the ocean as a whole. One study of research cruises in the tropical and subtropical Atlantic estimated that the light the water could give fell about tenfold between 1970 and 2016. The amount of drifting animals fell too. The authors linked the decline to fewer luminous animals and to rising temperatures. It is one study of one ocean region, and the sources read for this science article hold no comparable record for the world."
+     "We found no answer for the ocean as a whole. One study of research cruises in the tropical and subtropical Atlantic estimated that the light the water could give fell about tenfold between 1970 and 2016. The amount of drifting animals fell too. The authors linked the decline to fewer luminous animals and to rising temperatures. It is one study of one ocean region, and the sources read for this science article hold no comparable record for the world."
     ]
    },
    {
     "h": "How we know, and what we cannot see",
     "ps": [
-     "Much of the knowledge comes from cameras on remotely operated vehicles, which film animals where they live. Nets often damage delicate bodies, and bright lamps can drive animals away or hide their faint glow. The California count was made by day, and it judged each animal by what was already known about its kind, not by watching it shine.",
+     "Much is learned from caught animals, from sensitive light meters and from cameras on robot submarines. Catching them is very hard, and bright lamps can drive animals away or hide their faint glow. The California count was made by day, and it judged each animal by what was already known about its kind, not by watching it shine.",
      "Very large glows can be seen from orbit. In 2019 a satellite sensor built to see faint light at night picked up a milky sea south of Java. The crew of a small yacht had crossed it without knowing what it was, and later confirmed it. Such seas are thought to be the work of bacteria, glowing together once there are enough of them."
     ],
     "quoteAfter": 0,
@@ -355,13 +354,14 @@ for (const [id, a] of Object.entries(window.SCIENCE_FULL)) Object.assign(window.
 // A schematic year at one place: the usual temperature, the threshold, the daily line, and what counts as a heatwave.
 // A schematic of hiding against the light from above, seen from below. Shapes only, no data.
 function belowFigure() {
-  const fish = (cx) => `M${cx - 90} 95 Q${cx - 30} 55 ${cx + 45} 88 L${cx + 90} 62 L${cx + 90} 128 L${cx + 45} 102 Q${cx - 30} 135 ${cx - 90} 95 Z`;
-  const lamps = Array.from({ length: 27 }, (_, k) => `<circle cx="${350 + (k % 9) * 14}" cy="${83 + Math.floor(k / 9) * 12}" r="4.5" fill="#2b6f9e"/>`).join("");
-  return `<figure class="sa-fig"><svg viewBox="0 0 520 190" role="img" aria-label="Two fish seen from below against dim blue water. The unlit fish is a sharp dark shape. The fish with small blue lights on its belly blends partly into the water.">
+  const body = (cx) => `M${cx - 95} 82 Q${cx - 40} 58 ${cx + 30} 74 L${cx + 92} 81 L${cx + 92} 84 L${cx + 30} 91 Q${cx - 40} 107 ${cx - 95} 82 Z`;
+  const fins = (cx) => `M${cx - 38} 66 L${cx - 22} 40 L${cx - 12} 66 Z M${cx - 38} 99 L${cx - 22} 125 L${cx - 12} 99 Z`;
+  const lamps = Array.from({ length: 22 }, (_, k) => { const t = k / 21, x = 300 + t * 160, h = 15 * Math.sin(Math.PI * Math.min(1, t * 1.25)) ** 0.7; return [-0.5, 0.5].map((q) => `<circle cx="${x.toFixed(1)}" cy="${(82.5 + q * h).toFixed(1)}" r="3.6" fill="#2b6f9e"/>`).join(""); }).join("");
+  return `<figure class="sa-fig"><svg viewBox="0 0 520 190" role="img" aria-label="Two fish seen from directly below against dim blue water: a narrow body with a fin on each side. The unlit fish is a sharp dark shape. The fish with small blue lights all along its belly blends partly into the water.">
       <rect x="10" y="10" width="245" height="145" fill="#1d5278"/><rect x="265" y="10" width="245" height="145" fill="#1d5278"/>
-      <path d="${fish(132)}" fill="#03080f"/><path d="${fish(387)}" fill="#153d5c"/>${lamps}
+      <path d="${body(132)} ${fins(132)}" fill="#03080f"/><path d="${body(387)} ${fins(387)}" fill="#153d5c"/>${lamps}
       <text x="132" y="177" text-anchor="middle" class="yf-l">no lights: a clear shadow</text><text x="387" y="177" text-anchor="middle" class="yf-l">lights on: the shadow fades</text></svg>
-    <figcaption class="stamp">Looking up at a fish from underneath. A schematic of the idea, not of a real species and not a measurement. Real light organs hide the outline only partly, and only while their brightness and colour match the light from above.</figcaption></figure>`;
+    <figcaption class="stamp">Looking up at a fish from directly underneath. A schematic of the idea, not of a real species and not a measurement. Real light organs hide the outline only partly, and only while their brightness and colour match the light from above.</figcaption></figure>`;
 }
 
 // Drawn from a formula, not from a measurement, and says so.

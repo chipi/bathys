@@ -627,17 +627,17 @@
  },
  "science-bioluminescence-open": {
   "model": "nano_banana_3",
-  "job_id": "85a8881c-ce63-4534-8729-9a5f5b94cb19",
-  "prompt": "The opening brief in the article's source pack, with the palette line changed to navy, indigo and cool blue-green light with only the shrimp in deep red, and one added sentence: all the light the animals make is blue to blue-green; nothing lights the water like a torch beam.",
-  "check": "By eye against the brief: wave with blue points, lanternfish with belly spots (faint), comb jelly, siphonophore, red shrimp with a blue cloud before a fish, anglerfish with one lure; all light blue to blue-green; no seabed, no text. The siphonophore and comb jelly are far too large beside the fish, and all depths share one frame: the caption says so. Not checked by a scientific reviewer yet.",
+  "job_id": "70f67809-256d-4e01-9fe9-29196f7da456",
+  "prompt": "Second version, after the scientific review found invented anatomy in the first (a siphonophore with bells along a branching stem, a comb jelly with trailing threads, lanternfish with a second row of lights on the flank): four subjects only, a breaking wave with blue points, stubby lanternfish with one row of lights along the belly, a red shrimp spitting a blue cloud from its mouth at a fish, one female anglerfish with one lure; no jellyfish, siphonophore or squid; all light blue to blue-green.",
+  "check": "By eye against the brief and the review's faults: four subjects; the lanternfish have one row of lights low on the body; the cloud leaves the shrimp's head; one lure; no jelly or siphonophore; no text. Not seen by the reviewer.",
   "checked_by": "the coordinating session",
   "modifications": "PNG to JPEG"
  },
  "science-bioluminescence-defences": {
   "model": "nano_banana_3",
-  "job_id": "31124f74-80dd-4616-9b1e-309ea0bcaa7c",
-  "prompt": "The first explainer brief in the article's source pack, with the two panels asked for as rectangles of the same size with a gap.",
-  "check": "By eye against the brief: left, a red shrimp and a blue cloud between it and a fish; right, a small grazer among blue points and a larger fish turned toward it; no text. The grazer is drawn more like a krill than a copepod; the key calls it a grazer. Not checked by a scientific reviewer yet.",
+  "job_id": "f36cce3b-3835-4cbb-9ae7-e2f310f19c30",
+  "prompt": "Second version, after the review found the cloud leaving the shrimp's belly and a grazer that was not a copepod: the cloud is spat from the mouth at the front of the head; the copepod is asked for as a teardrop body with one red eye spot, one pair of very long antennae held sideways, a narrow tail with two bristles, no compound eyes, no claws, no tail fan.",
+  "check": "By eye: the cloud leaves the front of the shrimp's head; the copepod has one eye spot, long antennae held sideways and a forked tail; it is drawn as large as the fish, which the key says. Not seen by the reviewer.",
   "checked_by": "the coordinating session",
   "modifications": "PNG to JPEG"
  }
