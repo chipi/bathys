@@ -129,6 +129,10 @@ own bytes; older revisions stay on disk and stay served.
 The command adds the dataset's row with `show` at `to_verify`, and the route answers 404 until `dataset-show`
 clears it. `GET /api/app/ocean/day-files/{day}` answers the newest file and, with `?rev=`, a given one for good.
 
+A page asks `/days/{day}` for the revision and the evidence of its values, then the file with that `rev`. Both
+come from the day's `current.json`, so they agree while the day is being written again. A day whose `current.json`
+is missing or cannot be read, or whose dataset is not cleared, is not held.
+
 The public server only reads `maps/`; a deployment mounts it read-only there.
 
 ## Routes
@@ -137,8 +141,9 @@ All are `GET` under `/api/app/ocean` (TA §contracts/route-table): `/today` (rou
 temperature and anomaly), `/series/{sst_global|sst_anomaly_global}?from=&to=` (route 2),
 `/places/{place_id}/timeline` (route 8),
 `/events/{event_id}` (route 5, without the lists whose tables do not exist),
-`/release` (route 17), `/protected-areas/at?lat=&lon=` (route 14), the datasets and their freshness (`/datasets`, route 21)
-and the day file (`/day-files/{day}?rev=`).
+`/release` (route 17), `/protected-areas/at?lat=&lon=` (route 14), the datasets and their freshness (`/datasets`,
+route 21), the day file (`/day-files/{day}?rev=`), the days held (`/days?from=&to=`, route 26) and one day's revision
+and evidence (`/days/{day}`, route 27).
 The server refuses to open a database that is behind the newest migration, so run `db upgrade` after pulling.
 
 In the public posture (`PODCAST_SERVE_APP_ONLY=1`) the platform answers every route here with 503 unless

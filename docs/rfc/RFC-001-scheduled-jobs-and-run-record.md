@@ -1,6 +1,6 @@
 # RFC-001 — Scheduled jobs of the extension and their run record
 
-> **Status** · Draft v0.10  
+> **Status** · Draft v0.11  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/data-dictionary · TA §constraints/idempotent-jobs · TA §constraints/raw-files-immutable  
 > **Related** · [RFC-017](RFC-017-the-spike.md) (the spike), [RFC-002](RFC-002-pages-api-conventions.md) (the pages' API), RFC-014 (sources), ADR-014  
 > **Closes into** · ADR (pending)  
@@ -250,8 +250,8 @@ starts later, from there. Records that carry their own dates are open (O109).
 Every block of data shows one of three states (D35). A route computes it when
 it answers, from the value's date and the run records, and returns it as
 `state` (TA §contracts/route-table). The rule is proposed. Its thresholds for
-OISST are built, and routes 1, 2 and 21 answer by it; routes 5, 8 and 14 do not
-yet.
+OISST are built, and routes 1, 2, 21, 26 and 27 answer by it; routes 5, 8 and 14
+do not yet.
 
 | State | When |
 |---|---|
@@ -275,7 +275,8 @@ constants declared with the job:
 - A block built from several sources takes the worst of their states.
 - A value asked for by its own past day (a map of 2021, the value under the
   cursor on it) is `current` or `unavailable`, never `late`; lateness belongs
-  to the newest value. No route reports the newest day held of the maps (D96).
+  to the newest value. Route 26 gives the last day held of the maps in its window,
+  and without a window that is the newest day held.
 - A dataset with no source or unread terms is absent, not `unavailable`
   (D19).
 - A preliminary value is `current` when on time; `product_state` says what it
@@ -395,6 +396,7 @@ the same commit.
 
 ## Changelog
 
+- v0.11 · 2026-12-26 · §6's rule is read by routes 26 and 27 too, and route 26 reports the newest day held of the maps.
 - v0.10 · 2026-12-26 · Built: `days-load`, the range load that works out the gap and replaces a day's rows;
   `series-build` and `heatwave-climatology`. §6's rule is read by routes 1, 2 and 21.
 - v0.9 · 2026-12-25 · The tile job and the days-held route are removed (D96); `day-file` writes a day's map. The owner

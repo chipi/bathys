@@ -435,8 +435,8 @@ in V1.
 ### route-table
 
 Every route of the `ocean` extension that a page calls. Routes 5, 8, 14, 17
-and 25 are served (run), routes 1, 2 and 21 are served (built, not run by the
-spike); the others are Proposed: their paths and
+and 25 are served (run), routes 1, 2, 21, 26 and 27 are served (built, not run
+by the spike); the others are Proposed: their paths and
 shapes follow the mock-up and RFC-002 may rename them. All are
 `GET`, under `/api/app/ocean`, and called at run time from the browser.
 No page needs a route at build time (§constraints/hermetic-build). The
@@ -445,8 +445,7 @@ and 20 are retired (the pilot's picture-tile routes, removed by D96), 27 is
 the newest, and no number is reused. Every Globe data layer comes from a
 route, except that protected-area outlines are static tiles (D8, D15). A
 day's map is a data file from route 25 (D95, D96). Which days are held is
-route 26's answer, and a day's evidence reaches the page through route 27; both
-are Proposed and not built. A day served is from 2020 (D93). A
+route 26's answer, and a day's evidence reaches the page through route 27. A day served is from 2020 (D93). A
 part of a page that is served from files has no route: articles,
 Science, glossary, Atlas card text, pictures and links between curated
 entries, species cards, stories, organizations, the Lab, Credits, Colophon
@@ -476,11 +475,11 @@ Rules for every route:
   never returned (§constraints/rights-never-inferred).
 - A picture (22) and the day file (25) carry no evidence in their answer. A
   value read from a day file is shown only with its evidence
-  (§constraints/every-number-has-evidence). Proposed: the page asks route 27 for
-  the day's revision and evidence, then route 25 for the file with that `rev`.
-  Route 27 takes `rev` and `evidence_id` from one read of the day's
-  `current.json`, never the evidence from the database alone, so the two cannot
-  disagree while the day is written again.
+  (§constraints/every-number-has-evidence): the page asks route 27 for the day's
+  revision and evidence, then route 25 for the file with that `rev`. Route 27
+  takes `rev` and `evidence_id` from one read of the day's `current.json`, never
+  the evidence from the database alone, so the two cannot disagree while the day
+  is written again.
 - A route that returns a dated value says its `state`: `current`, `late` or
   `unavailable` (D35). The rule and its thresholds are RFC-001's, Proposed.
   `unavailable` is the state of a value whose source is in V1 and did not
@@ -520,8 +519,8 @@ Cache column: how often the answer can change. Headers are RFC-002's.
 | 23 | `/month` | Pulse, "This month in the ocean": the strip of six sources (D34) | `ocean_month_item`, `ocean_event`, `ocean_run` | daily | Proposed |
 | 24 | `/events/{event_id}/card.png` | A link preview: the event's share picture (D79) | `ocean_event`, `ocean_evidence`, `ocean_dataset` | when the event changes | Proposed |
 | 25 | `/day-files/{day}` | The Globe's daily layers and the value under the cursor (no page of the app calls it yet) | the day's files, `ocean_evidence`, `ocean_dataset` | when a day is written again | Run (D95) |
-| 26 | `/days` | The day controls of the Globe's daily layers and of Pulse's map | the days' files, `ocean_evidence`, `ocean_dataset`, `ocean_run` | daily | Proposed |
-| 27 | `/days/{day}` | The evidence and state of a day's file, asked before route 25 | the day's `current.json`, `ocean_evidence`, `ocean_dataset`, `ocean_run` | daily | Proposed |
+| 26 | `/days` | The day controls of the Globe's daily layers and of Pulse's map (no page of the app calls it yet) | the days' files, `ocean_evidence`, `ocean_dataset`, `ocean_run` | daily | Built |
+| 27 | `/days/{day}` | The evidence and state of a day's file, asked before route 25 (no page of the app calls it yet) | the day's `current.json`, `ocean_evidence`, `ocean_dataset`, `ocean_run` | daily | Built |
 
 What the served routes share (run, steps 6 and 9; route 25 as the code has it):
 
@@ -557,8 +556,8 @@ What the served routes share (run, steps 6 and 9; route 25 as the code has it):
 | 23 | none | `items[]`: `source` string, `kind` (`expedition_dive`, `new_species`, `red_list_change`, `protected_area_change`, `vessel_position`), `on` date, `label` string, `old` string?, `new` string?, `lon` number?, `lat` number?, `url` string, `atlas_kind` string?, `atlas_id` string?, `evidence_id` int; `sources[]`: `source` string, `state` string, `as_of` date?; `truncated` bool. The sixth source, Coral Reef Watch, has no item here: its alerts are events of route 4. Only a source that is in V1 is listed in `sources[]` or has items; the others are absent and have no card (D19). Proposed, and provisional until each provider's record is read (RFC-014) |
 | 24 | path `event_id` | `image/png`, naming the baseline of any figure it prints (D37). Proposed (D79; §contracts/event-share-picture) |
 | 25 | path `day`; `rev`? | `application/octet-stream`, `Content-Encoding: gzip`: the day file (§contracts/daily-map-files). No JSON and no evidence |
-| 26 | `from` date?, `to` date? | `state` string, `first_day` date?, `last_day` date? (the first and last day held in the window), `missing` date[] (the days between them with no file). A window is at most 366 days; a longer one is a 422. Without `from` and `to`, the 366 days that end at the newest day held. Only days of a cleared dataset count. Proposed |
-| 27 | path `day` | `day` date, `rev` string, `evidence_id` int, `product_state` string, `state` string, `evidence[]`. `rev` and `evidence_id` come from one read of `current.json`. A past day is `current`; the newest one can be `late` (RFC-001 §6). 404 for a day not held or of a dataset not cleared. Proposed |
+| 26 | `from` date?, `to` date? | `state` string, `first_day` date?, `last_day` date? (the first and last day held in the window), `missing` date[] (the days between them that are not held). A window is at most 366 days; a longer one, or a `to` before `from`, is a 422. With only one of the two, the window is the 366 days that start at `from` or end at `to`; with neither, the 366 days that end at the newest day held. No evidence: the answer carries no value |
+| 27 | path `day` | `day` date, `rev` string, `evidence_id` int, `product_state` string?, `state` string, `evidence[]` (the one record `evidence_id` names) |
 
 #### The served routes
 
@@ -574,6 +573,8 @@ As the code serves them. A 404 body is `{"detail": ...}`.
 | 17 | The newest import run that `succeeded`; a failed run also leaves a row and is skipped. 404 when none has succeeded. `no-store` |
 | 21 | One entry per dataset row whose `show` is `yes` and that has evidence, ordered by `provider` and `dataset_id`; any other dataset is absent. `retrieved_at` is the newest of its evidence, `period_end` the latest `period_end`, or `obs_date` where a record has none. `state` of OISST is RFC-001's rule for daily sources, asking the runs of `oisst.daily`. No rule is written here for any other source, so it is `current` while it is held. Daily class, `ETag` and 304; 503 with `no-store` when the database is unreachable |
 | 25 | The day's newest file (`ETag` the revision, daily class); with `rev`, that file (`public, max-age=31536000, immutable`). 304 to `If-None-Match`. 404 with `no-store` for a day not written, a `rev` that is not 16 hex digits or not on disk, a dataset whose `show` is not `yes`, or a day whose evidence record is gone; 503 when the file cannot be read |
+| 26 | A day is held when its `current.json` names a revision that is on disk and the evidence of that day, of a dataset whose `show` is `yes`; any other day is not held, and a `current.json` that cannot be read is no error. With no day held in the window, `state` is `unavailable`, the days are null and `missing` is empty. A window that ends at the newest day held has the state of that day under RFC-001's rule for daily sources, asking the runs of `oisst.daily`, under which `days-load` writes day files; an earlier window is `current`. Daily class, `ETag` and 304; 503 when the database is unreachable or the folder of day files cannot be listed |
+| 27 | Held as for route 26, else 404 with `no-store`. `rev` and `evidence_id` are what one read of `current.json` names, and `product_state` is that record's, so a later record of the day in the database changes nothing until its file is written. A past day is `current`; the newest day held is `current` or `late`. Daily class and never immutable, as a final file replaces a preliminary one; `ETag` and 304; 503 as route 26 |
 
 For routes 10 and 11, proposed (RFC-002): below a zoom that
 measurement sets, `cells[]` is given in place of the records, each
@@ -610,7 +611,6 @@ and licence are read.
 | 7, 9 | What counts as inside a place that is only a point (§contracts/point-lookup settles the test itself) |
 | 7, 14 | The protected-areas layer, and `protected` of route 7, are absent until the provider's current terms are read in full and the reading is written down (D51) |
 | 22, 25 | How long a superseded `rev` stays for a page that holds the old one |
-| 26, 27 | How a day's evidence reaches the page and how a page learns which days are held are Proposed as these two routes; neither is built (D96) |
 
 Shown in the mock-up and without a route:
 
@@ -704,7 +704,7 @@ one Bathys deployment nothing.
 | `ocean_place_record` | Record count per curated place | `obis.occurrences` | 9 | Proposed |
 | `ocean_protected_area` | Protected-area outlines | `wdpa.monthly`; today no job, only test data | 7, 14, and the job that draws the tiles | Built |
 | `ocean_month_item` | The strip's items: structured records and their short text (§constraints/structured-records-no-text-stages) | `expeditions.update`, `vessels.update`, `worms.new`, `redlist.changes`, `wdpa.monthly` | 23 | Proposed |
-| `ocean_run` | What a run did for one source period, beside the platform's run record | every job | 6, and every route that says a `state`; read by 1, 2 and 21 | Built |
+| `ocean_run` | What a run did for one source period, beside the platform's run record | every job | 6, and every route that says a `state`; read by 1, 2, 21, 26 and 27 | Built |
 
 #### Columns
 
@@ -1368,7 +1368,6 @@ of the owner's decisions; the others are not in that register.
 | Two DOIs for OISST in one answer: the credit cites `10.7289/V5SQ8XB5`, `dataset_doi` and the file's own metadata give `10.25921/RE9P-PT57` | not listed |
 | The error estimate in the rows and in evidence `variables` (D36); the day file carries it for the cursor (D95) | not listed |
 | The removal of old revisions and the colour ramp's clipping (RFC-011) | not listed |
-| Whether routes 26 and 27 are how a day's evidence reaches the page and how a page learns which days are held (§contracts/route-table) | not listed |
 | Where it is recorded that a dataset's values may be passed on, beside `show` (D95) | not listed |
 | Three vent positions come from a source whose licence, CC BY-NC-SA 4.0, bars commercial use ([findings](../wip/findings/m2-migration.md)) | not listed |
 | How Pulse's globe picture is made when the job draws nothing (D95; §components/rendered-assets) | O108 |
@@ -1615,8 +1614,8 @@ used.
 
 | RFC | Title | Status | Closes into | Closing slice | Questions |
 |---|---|---|---|---|---|
-| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.10 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
-| RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.9 | ADR (pending) | Part 2, the data side | OQ-39 |
+| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.11 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
+| RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.10 | ADR (pending) | Part 2, the data side | OQ-39 |
 | RFC-003 | Observation uncertainty: stored and shown | Draft v0.5 | ADR (pending) | Part 2, the data side | OQ-40 |
 | RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.11 | ADRs (pending); ADR-019 settles layout and release | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
 | RFC-006 | MCP: explain, not export (deferred) | Draft v0.2 | ADRs (pending) | After V1 | OQ-16, OQ-17 |
@@ -1624,7 +1623,7 @@ used.
 | RFC-008 | Guided tours and narration | Draft v0.6 | ADRs (pending) | After V1 | none |
 | RFC-009 | Usage analytics | Draft v0.5 | ADR (pending) | Part 1, the static site | none |
 | RFC-010 | Places of interest on the Globe | Draft v0.9 | ADRs (pending) | Part 3, the Globe | none |
-| RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.7 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
+| RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.8 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
 | RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.8 | ADR (pending) | Part 1, the static site | none |
 | RFC-013 | Translation at build time | Draft v0.5 | ADR (pending) | After V1 | none |
 | RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.10 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
@@ -1690,6 +1689,9 @@ RFC row here.
 
 ## Changelog
 
+- v0.20 · 2026-12-26 · Built: route 26 (the days held) and route 27 (a day's revision and evidence), which no page
+  calls yet. A window given by one end is 366 days from that end; `product_state` of route 27 can be null, as in the
+  evidence record. The two open rows about them are gone.
 - v0.20 · 2026-12-26 · Built since: `days-load` and `heatwave-climatology`, which write `err_mean` and the
   thresholds; `ocean_region` with the one row `global-60` and `ocean_region_value`, keyed without the evidence,
   with `product_state` and `days` and without `anom_mean`, `anom_max` and `is_current`; `series-build`; routes 1

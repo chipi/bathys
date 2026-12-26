@@ -1,11 +1,11 @@
 # RFC-011 — Tiles: format, pipeline, versioned paths, cache rules
 
-> **Status** · Draft v0.7  
+> **Status** · Draft v0.8  
 > **TA anchor** · TA §components/tile-set · TA §components/rendered-assets · TA §contracts/texture-route · TA §contracts/daily-map-files · TA §contracts/route-table · TA §constraints/own-origin-only · TA §constraints/performance-gate  
 > **Related** · [ADR-001](../adr/ADR-001-globe-engine-cesiumjs.md), [ADR-016](../adr/ADR-016-day-file-and-static-ground-tiles.md), [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-014](RFC-014-sources.md), [RFC-015](RFC-015-web-application.md)  
 > **Closes into** · ADR (pending)  
 > **Closing slice** · Part 2, the data side, for the daily maps; Part 3, the Globe, for the ground and protected-area tiles  
-> **Why this is an RFC** · Where tiles and day files live is decided, but the ground's formats, how a new set replaces an old one, how a day's evidence and the list of days reach a page and what a phone can carry each have real alternatives.
+> **Why this is an RFC** · Where tiles and day files live is decided, but the ground's formats, how a new set replaces an old one and what a phone can carry each have real alternatives.
 
 ## The question
 
@@ -134,15 +134,20 @@ address never changes its content, and the newest of a day is named in a file
 beside it. The format is TA §contracts/daily-map-files. No job writes day
 files, and no page of the app draws one.
 
+**The days held and a day's evidence.** Route 26 answers which days are held,
+and route 27 the revision of a day's file with the evidence of its values, both
+from `current.json` (TA §contracts/route-table). The page asks route 27, then
+route 25 with that `rev`. Set aside: headers on route 25, whose answer under a
+`rev` is cached for a year and would freeze the credit and `show` with it, and
+serving `current.json` as a file, which passes by the `show` check. No page asks
+either route yet.
+
 **Removed (D96).** The pilot's picture tiles, their command, their table and
 their routes, the one-day and days-held routes among them, which read only that
 table.
 
 **What is left to this RFC.**
 
-- **Which days are held.** No route says, and the time scrubber needs it.
-- **How a day's evidence reaches the page.** A value shown needs it (goal 4),
-  and neither the file nor the route's answer carries it.
 - The colour ramps for temperature and for the difference from normal.
 - Currents: the Copernicus global field is 4,320 x 2,041 cells (BA-03 §1.2),
   about eight times OISST's cells. Whether it fits one file that a phone can
@@ -359,11 +364,9 @@ packed into colours.
 7. How long is a superseded ground version kept?
 8. EMODnet heights refer to the lowest astronomical tide and GEBCO to
    mean sea level. Does the depth readout say which?
-9. How a page learns which days are held.
-10. Which colour ramp is the product's, and does it clip?
-11. How a day file's evidence reaches the page.
-12. When is a superseded daily revision removed?
-13. Where is it recorded that a dataset's values may be passed on, beside `show`
+9. Which colour ramp is the product's, and does it clip?
+10. When is a superseded daily revision removed?
+11. Where is it recorded that a dataset's values may be passed on, beside `show`
     (D95)?
 
 ## Closing evidence
@@ -404,6 +407,8 @@ shape.
 
 ## Changelog
 
+- v0.8 · 2026-12-26 · Routes 26 and 27 are built: the days held, and a day's revision with its evidence. The two open
+  questions about them are gone.
 - v0.7 · 2026-12-25 · ADR-016 supersedes ADR-010: the day file is built and is the daily map, the pilot's tiles and
   their
   routes are removed (D96), 0.93 MB a day stands (O111 closed). Not designed: the days held and a day's evidence.
