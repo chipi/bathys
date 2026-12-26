@@ -1,6 +1,6 @@
 # RFC-014 — Sources: each dataset, what is fetched, how often, into which table
 
-> **Status** · Draft v0.8  
+> **Status** · Draft v0.9  
 > **TA anchor** · TA §components/ocean-extension · TA §components/raw-store · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/dataset-snapshot · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-011](RFC-011-tiles.md), [RFC-017](RFC-017-the-spike.md), [ADR-011](../adr/ADR-011-v1-scope.md)  
 > **Closes into** · ADR (pending)  
@@ -242,30 +242,62 @@ definition: a connected area, a box, an area in km², a share of the ocean, a
 category, and a day-by-day line with a threshold that starts before the event
 does.
 
-**Grid.** Detection runs on each ocean cell of the 0.25° OISST grid, 1,440 by
-720 cells of which about 695,000 are ocean (BA-04 §14.3.1, an assumption to
-count from the land mask). The 5° cells of `ocean_observation` are not used:
-a mean over 5° hides the warm water the method looks for, and gives no usable
-area or box.
+The papers are read and set beside this section in the
+[note on the two papers](../research/2026-12-26-hobday-papers-read.md) (the 2016 one as its accepted manuscript;
+the published, typeset text is not read). Where the papers are silent, the job follows a public implementation and
+says which: Oliver's `marineHeatWaves` (Python) or heatwaveR (R). What neither gives is Bathys's own.
 
-**Climatology and threshold.** For each baseline, cell and day of year, the
-mean and the 90th percentile of the daily values within an 11-day window
-centred on that day, over the baseline's 30 years (D37). They are computed
-once per method version by `heatwave.climatology`, kept as grid files and
-registered in `ocean_climatology` (TA §contracts/data-dictionary). At two
-16-bit values for each of 695,000 cells and 366 days they are about 1 GB
-before compression for each baseline, 2 GB for the two. The definition's
-smoothing of both curves is reported as a 30-day window from one source and
-31 days in implementations, seen only as a search result (§1 of the note);
-the width and the treatment of 29 February are checked in the published
-paper before the job is written.
+**Grid.** Detection runs on each ocean cell of the 0.25° OISST grid, 1,440 by 720 cells of which 691,150 are
+ocean, the same cells in every file of 1982 to 1990. The 5° cells of `ocean_observation` are not used: a mean over
+5° hides the warm water the method looks for, and gives no usable area or box.
 
-**A cell in heatwave.** A cell is in heatwave from its first day above the
-threshold, once it has stayed above for five days. A gap of two days or less,
-followed by another spell of five days or more, joins the two into one (§1 of
-the note). Because a day qualifies only afterwards, and a gap closes only
-afterwards, each run recomputes the last days, so an event starts before the
-day it is detected.
+**What the papers fix.**
+
+- The mean and the 90th percentile of each day of the year come from all values in an 11-day window centred on
+  that day, pooled over the baseline's years (2016, section 2 and Table 2).
+- A heatwave is at least five days in a row above the 90th percentile; two such spells with two days or less
+  between them are one event, the days between counting in its duration (2016, section 2).
+- The 2016 paper says smoothing may be needed and names a 30-day moving window (section 4).
+- Intensity is measured against the climatological mean (2016, Table 2).
+- Categories are multiples of the local difference between the mean and the 90th percentile: I moderate (1 to 2),
+  II strong (2 to 3), III severe (3 to 4), IV extreme (more than 4). Days inside a gap have no category (2018).
+
+**What is convention.**
+
+| Choice | Rule | Source |
+|---|---|---|
+| The baseline's two ends | The window takes no day outside the baseline's years | heatwaveR. Oliver's code cuts only at the ends of the series it is given |
+| The window beside 29 February | 11 consecutive calendar days | Oliver |
+| 29 February | The mean of the values of 28 February and 1 March, before smoothing | Oliver. Both papers say nothing on leap years |
+| Smoothing | A uniform, centred mean of 31 days, wrapping the year, of the mean and the threshold alike | Oliver. The paper's 30 days cannot be run by the code, whose window must be odd |
+| Percentile | Linear interpolation | The reference code's default |
+| Above | Strictly; a value equal to the threshold is not above | 2016 Table 2 to start an event; Oliver for equality |
+| Exactly 2, 3 and 4 multiples | The higher category | Oliver |
+| Threshold not above the mean, as beside sea ice | A day above the threshold is category I | Bathys's own |
+
+For a cell and a day above its threshold the category is `floor(1 + (sst - p90) / (p90 - mean))`, at most 4.
+
+**Climatology and threshold.** `heatwave.climatology` builds them in two stages for each baseline, as grid files
+registered in `ocean_climatology` (TA §contracts/data-dictionary):
+
+1. For each day of the year but 29 February, the unsmoothed mean and 90th percentile, computed in float64 from the
+   raw files, both baselines in one pass.
+2. From those files alone: 29 February is filled, both curves are smoothed, and the 366 final files are written.
+   Another width or another rule for 29 February costs this stage only.
+
+Both stages store float32, not 16-bit hundredths: a rounded threshold moves the days that tie with it. On three
+days of the year of a trial baseline one file is about 3.5 MB, which by arithmetic is about 5 GB for both stages of
+both baselines. Each baseline has one evidence record, whose file lists every input with its size, checksum and
+retrieval time.
+
+**The method version** is `hobday2016-v1-draft` until the method's ADR is accepted. A draft may be rebuilt in
+place, and nothing under it is a published figure. The ADR issues `hobday2016-v1`; after that a change of a number,
+a convention or an input is a new version.
+
+**A cell in heatwave.** A cell is in heatwave from its first day above the threshold, once it has stayed above for
+five days. A gap of two days or less, followed by another spell of five days or more, joins the two into one.
+Spells join in a chain, as in Oliver's code. Because a day qualifies only afterwards, and a gap closes only
+afterwards, each run recomputes the last days, so an event starts before the day it is detected.
 
 **From cells to an event.** On each day, cells in heatwave that touch by an
 edge or a corner, across the antimeridian too, form one area. An area below a
@@ -303,10 +335,8 @@ gives the same result.
   days before the start use the first day's cells, and carry `in_event`
   false. Their number is fixed in code.
 - Peak: the day with the highest of those means.
-- Category: proposed from Hobday et al. (2018): multiples of the local
-  difference between the mean and the 90th percentile, I moderate (1 to 2),
-  II strong (2 to 3), III severe (3 to 4), IV extreme (more than 4) (§1 of
-  the note). How one category is given to an area of many cells is open.
+- Category: each cell has the category of its day, as above. How one category
+  is given to an area of many cells is open.
 
 **Share of the ocean** (route 1). The area of all cells in heatwave on the
 day, small areas included, divided by the ocean area, written to
@@ -435,8 +465,9 @@ two agree.
 5. Who reads IBTrACS's Resolution 40, NSIDC's, NASA Ocean Colour's and the
    strip's unread terms, and by when in the build?
 6. The heatwave method's open numbers and choices: the smallest area that is
-   an event, the lead-in's length, the smoothing width, how an area takes one
-   category, the band of the share figure, and the region list.
+   an event, the lead-in's length, whether the draft's 31-day smoothing stands,
+   how an area takes one category, the band of the share figure, and the region
+   list.
 7. For V2: are heatwaves then detected back to 1982, under both baselines
    (O97; V1 detects from 2020, D93)?
 8. For V2: how far back are currents, chlorophyll and the other layers loaded
@@ -480,6 +511,9 @@ events a day at several minimum areas and the measured size of the grids.
 
 ## Changelog
 
+- v0.9 · 2026-12-26 · The two papers are read: the method states what they fix and names the source of each
+  convention, 29 February and the baseline's ends among them. Thresholds are float32, built in two stages, and the
+  method version is a draft until its ADR.
 - v0.8 · 2026-12-25 · The daily map is the day file, route 25; the tile table and routes are gone (D96, ADR-016). Argo
   floats stay in V1's data, a Globe layer off by default (D105). The owner confirmed the reading of D94.
 - v0.7 · 2026-12-25 · V1 loads from 2020 and the long record is V2 (D93, replacing D31 for V1); heatwaves stay, with

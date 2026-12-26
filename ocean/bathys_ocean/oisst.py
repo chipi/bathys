@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import tempfile
 import time
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
@@ -19,6 +20,9 @@ BASE_URL = (
 DATASET_ID = "noaa-oisst-v2.1-avhrr"
 DATASET_DOI = "10.25921/RE9P-PT57"
 CELL_DEG = 5
+VERSION = "v02r01"
+#: What an evidence record says was read from its file.
+VARIABLES = "sst,anom,err"
 USER_AGENT = "bathys-prototype-02 (research prototype)"
 
 
@@ -48,8 +52,8 @@ def data_dir(corpus_root: Path | None = None) -> Path:
 def _names(day: date) -> list[tuple[str, str]]:
     stamp = day.strftime("%Y%m%d")
     return [
-        (f"oisst-avhrr-v02r01.{stamp}.nc", "final"),
-        (f"oisst-avhrr-v02r01.{stamp}_preliminary.nc", "preliminary"),
+        (f"oisst-avhrr-{VERSION}.{stamp}.nc", "final"),
+        (f"oisst-avhrr-{VERSION}.{stamp}_preliminary.nc", "preliminary"),
     ]
 
 
@@ -65,38 +69,70 @@ def _get(http: httpx.Client, url: str, attempts: int = 4) -> httpx.Response:
     raise AssertionError("unreachable")
 
 
+def file_name(day: date, state: str) -> str:
+    return next(name for name, held in _names(day) if held == state)
+
+
+def places(folder: Path, name: str, sha256: str) -> tuple[Path, Path]:
+    """Where a file of these bytes is kept: under its own name, or beside other bytes under it."""
+    return folder / name, folder / f"{name[:-3]}.{sha256[:12]}.nc"
+
+
+def _keep(folder: Path, name: str, body: bytes, digest: str) -> Path:
+    """Write to a temporary name and link it into place: a file appears whole or not at all, and a
+    link, unlike a rename, never takes the place of a file another writer made."""
+    handle, temp = tempfile.mkstemp(prefix=".tmp-", dir=folder)
+    try:
+        with os.fdopen(handle, "wb") as out:
+            out.write(body)
+        os.chmod(temp, 0o644)
+        for target in places(folder, name, digest):
+            try:
+                os.link(temp, target)
+                return target
+            except FileExistsError:
+                if hashlib.sha256(target.read_bytes()).hexdigest() == digest:
+                    return target
+        raise RuntimeError(f"other bytes are kept under both names of {name}")
+    finally:
+        os.unlink(temp)
+
+
+def fetch(day: date, state: str, root: Path, http: httpx.Client) -> RawFile | None:
+    """The day's file of one product state, kept unchanged under ``root/raw/oisst/YYYYMM/``; a
+    same-named file with different bytes is kept beside it. ``None`` when NCEI has none."""
+    name = file_name(day, state)
+    url = f"{BASE_URL}/{day.strftime('%Y%m')}/{name}"
+    resp = _get(http, url)
+    if resp.status_code == 404:
+        return None
+    resp.raise_for_status()
+    body = resp.content
+    retrieved = datetime.now(timezone.utc)
+    digest = hashlib.sha256(body).hexdigest()
+    folder = root / "raw" / "oisst" / day.strftime("%Y%m")
+    folder.mkdir(parents=True, exist_ok=True)
+    return RawFile(
+        path=_keep(folder, name, body, digest),
+        file_name=name,
+        source_url=url,
+        product_state=state,
+        retrieved_at=retrieved,
+        size_bytes=len(body),
+        sha256=digest,
+        dataset_version=VERSION,
+    )
+
+
 def download(day: date, root: Path, client: httpx.Client | None = None) -> RawFile:
-    """Final file if NCEI has it, else the preliminary one. The raw file is kept unchanged under
-    ``root/raw/oisst/YYYYMM/``; a same-named file with different bytes is kept beside it."""
+    """Final file if NCEI has it, else the preliminary one."""
     own = client is None
     http = client or httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=120)
     try:
-        for name, state in _names(day):
-            url = f"{BASE_URL}/{day.strftime('%Y%m')}/{name}"
-            resp = _get(http, url)
-            if resp.status_code == 404:
-                continue
-            resp.raise_for_status()
-            body = resp.content
-            retrieved = datetime.now(timezone.utc)
-            digest = hashlib.sha256(body).hexdigest()
-            folder = root / "raw" / "oisst" / day.strftime("%Y%m")
-            folder.mkdir(parents=True, exist_ok=True)
-            target = folder / name
-            if target.exists() and hashlib.sha256(target.read_bytes()).hexdigest() != digest:
-                target = folder / f"{name[:-3]}.{digest[:12]}.nc"
-            if not target.exists():
-                target.write_bytes(body)
-            return RawFile(
-                path=target,
-                file_name=name,
-                source_url=url,
-                product_state=state,
-                retrieved_at=retrieved,
-                size_bytes=len(body),
-                sha256=digest,
-                dataset_version="v02r01",
-            )
+        for _name, state in _names(day):
+            raw = fetch(day, state, root, http)
+            if raw is not None:
+                return raw
     finally:
         if own:
             http.close()
@@ -108,13 +144,18 @@ def cell_id(lat0: int, lon0: int) -> str:
 
 
 def aggregate_cells(nc_path: Path) -> list[dict]:
-    """Mean ``sst`` and ``anom`` per 5 degree cell (south-west corner id). A cell with no valid
-    ocean point (land) is left out. Returns plain dicts."""
+    """Mean ``sst``, ``anom`` and ``err`` per 5 degree cell (south-west corner id). A cell with no
+    valid ocean point (land) is left out. Returns plain dicts."""
     import xarray as xr
 
     with xr.open_dataset(nc_path) as ds:
         sst = np.asarray(ds["sst"].isel(time=0, zlev=0).values, dtype="float64")
         anom = np.asarray(ds["anom"].isel(time=0, zlev=0).values, dtype="float64")
+        err = (
+            np.asarray(ds["err"].isel(time=0, zlev=0).values, dtype="float64")
+            if "err" in ds
+            else np.full(sst.shape, np.nan)
+        )
         lat = np.asarray(ds["lat"].values)
         lon = np.asarray(ds["lon"].values)
     step = round(CELL_DEG / 0.25)
@@ -126,11 +167,14 @@ def aggregate_cells(nc_path: Path) -> list[dict]:
         return a.reshape(rows, step, cols, step).transpose(0, 2, 1, 3).reshape(rows, cols, -1)
 
     s, a = blocks(sst), blocks(anom)
+    e = np.where(np.isfinite(s), blocks(err), np.nan)
     n_sst = np.isfinite(s).sum(axis=2)
     n_anom = np.isfinite(a).sum(axis=2)
+    n_err = np.isfinite(e).sum(axis=2)
     with np.errstate(invalid="ignore"):
         sum_s = np.nansum(s, axis=2)
         sum_a = np.nansum(a, axis=2)
+        sum_e = np.nansum(e, axis=2)
     out: list[dict] = []
     for r in range(rows):
         lat0 = -90 + r * CELL_DEG
@@ -147,6 +191,7 @@ def aggregate_cells(nc_path: Path) -> list[dict]:
                     "lon0": lon0,
                     "sst_mean": float(sum_s[r, c] / n_sst[r, c]),
                     "anom_mean": float(sum_a[r, c] / n_anom[r, c]) if n_anom[r, c] else None,
+                    "err_mean": float(sum_e[r, c] / n_err[r, c]) if n_err[r, c] else None,
                     "n_valid": int(n_sst[r, c]),
                     "coverage": float(n_sst[r, c] / (step * step)),
                 }
@@ -155,61 +200,70 @@ def aggregate_cells(nc_path: Path) -> list[dict]:
 
 
 def store(day: date, raw: RawFile, cells: list[dict]) -> dict:
-    """One transaction: the evidence row, then every cell (a final file replaces the preliminary
-    one's values for the day; the preliminary evidence row stays)."""
+    """One transaction: the evidence row, then the day's rows in place of any held, so that every
+    row of a day names one file. A day held from a final file, or from a newer one of the same
+    state, is left as it is and reported with 0 cells. Older evidence rows stay."""
     from podcast_scraper.db.engines import rw_engine
+    from sqlalchemy import select
     from sqlalchemy.dialects.postgresql import insert
 
-    from .tables import ocean_evidence, ocean_observation
+    from .tables import ocean_evidence as evidence, ocean_observation as observation
 
+    if not cells:
+        raise ValueError(f"{raw.file_name} has no cell of sea")
     with rw_engine().begin() as conn:
-        conn.execute(
-            insert(ocean_evidence)
-            .values(
-                dataset_id=DATASET_ID,
-                dataset_version=raw.dataset_version,
-                dataset_doi=DATASET_DOI,
-                variables="sst,anom",
-                obs_date=day,
-                file_name=raw.file_name,
-                source_url=raw.source_url,
-                product_state=raw.product_state,
-                retrieved_at=raw.retrieved_at,
-                size_bytes=raw.size_bytes,
-                sha256=raw.sha256,
+        held = conn.execute(
+            select(evidence.c.id, evidence.c.product_state, evidence.c.retrieved_at)
+            .join(observation, observation.c.evidence_id == evidence.c.id)
+            .where(observation.c.obs_date == day)
+            .limit(1)
+        ).first()
+        known = conn.execute(
+            select(evidence.c.id, evidence.c.retrieved_at)
+            .where(evidence.c.file_name == raw.file_name)
+            .where(evidence.c.sha256 == raw.sha256)
+        ).first()
+        retrieved = known.retrieved_at if known else raw.retrieved_at
+        final = raw.product_state == "final"
+        kept = (
+            held is not None
+            and (known is None or held.id != known.id)
+            and (held.product_state == "final", held.retrieved_at) > (final, retrieved)
+        )
+        if kept:
+            evidence_id, written = held.id, 0
+        else:
+            evidence_id = conn.execute(
+                insert(evidence)
+                .values(
+                    dataset_id=DATASET_ID,
+                    dataset_version=raw.dataset_version,
+                    dataset_doi=DATASET_DOI,
+                    variables=VARIABLES,
+                    obs_date=day,
+                    file_name=raw.file_name,
+                    source_url=raw.source_url,
+                    product_state=raw.product_state,
+                    retrieved_at=raw.retrieved_at,
+                    size_bytes=raw.size_bytes,
+                    sha256=raw.sha256,
+                    supersedes_id=held.id if held is not None and final else None,
+                )
+                .on_conflict_do_update(
+                    constraint="ocean_evidence_file_sha", set_={"variables": VARIABLES}
+                )
+                .returning(evidence.c.id)
+            ).scalar_one()
+            conn.execute(observation.delete().where(observation.c.obs_date == day))
+            conn.execute(
+                observation.insert(),
+                [{"obs_date": day, "evidence_id": evidence_id, **c} for c in cells],
             )
-            .on_conflict_do_nothing(constraint="ocean_evidence_file_sha")
-        )
-        evidence_id = conn.execute(
-            ocean_evidence.select()
-            .with_only_columns(ocean_evidence.c.id)
-            .where(ocean_evidence.c.file_name == raw.file_name)
-            .where(ocean_evidence.c.sha256 == raw.sha256)
-        ).scalar_one()
-        rows = [{"obs_date": day, "evidence_id": evidence_id, **c} for c in cells]
-        ins = insert(ocean_observation)
-        conn.execute(
-            ins.on_conflict_do_update(
-                index_elements=["obs_date", "cell_id"],
-                set_={
-                    k: ins.excluded[k]
-                    for k in (
-                        "lat0",
-                        "lon0",
-                        "sst_mean",
-                        "anom_mean",
-                        "n_valid",
-                        "coverage",
-                        "evidence_id",
-                    )
-                },
-            ),
-            rows,
-        )
+            written = len(cells)
     return {
         "date": day.isoformat(),
         "evidence_id": evidence_id,
-        "cells": len(cells),
+        "cells": written,
         "file_name": raw.file_name,
         "product_state": raw.product_state,
         "sha256": raw.sha256,

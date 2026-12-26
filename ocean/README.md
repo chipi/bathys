@@ -93,7 +93,21 @@ These commands are registered and not built yet. Each says so and exits 1:
 |---|---|
 | `days-load [--from DAY] [--to DAY]` | Load a range of days: rows, evidence and day files |
 | `heatwave-climatology [--baseline B] [--check]` | Build the heatwave thresholds of the baselines |
-| `datasets-export --out FILE` | Write the datasets and their rights as `datasets.json` |
+
+## Datasets
+
+A dataset's row starts with `show` at `to_verify`. Two commands act on it:
+
+```bash
+.venv/bin/python -m podcast_scraper.cli dataset-show --dataset noaa-oisst-v2.1-avhrr --show yes \
+  --basis "BA-03 §1.3"
+.venv/bin/python -m podcast_scraper.cli datasets-export --out datasets.json
+```
+
+`dataset-show` is the only thing that changes `show`. `datasets-export` reads the database and writes the
+one file named: every dataset with its licence, credit, `show` and newest retrieval day, the same bytes for
+the same rows (TA §contracts/dataset-snapshot). It exits 1 when it cannot write and 2 on bad arguments.
+No exported file is committed.
 
 ## Day files
 
@@ -117,7 +131,8 @@ The public server only reads `maps/`; a deployment mounts it read-only there.
 
 All are `GET` under `/api/app/ocean` (TA §contracts/route-table): `/places/{place_id}/timeline` (route 8),
 `/events/{event_id}` (route 5, without the lists whose tables do not exist),
-`/release` (route 17), `/protected-areas/at?lat=&lon=` (route 14) and the day file (`/day-files/{day}?rev=`).
+`/release` (route 17), `/protected-areas/at?lat=&lon=` (route 14), the datasets and their freshness (`/datasets`, route 21)
+and the day file (`/day-files/{day}?rev=`).
 The server refuses to open a database that is behind the newest migration, so run `db upgrade` after pulling.
 
 In the public posture (`PODCAST_SERVE_APP_ONLY=1`) the platform answers every route here with 503 unless

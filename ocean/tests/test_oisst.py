@@ -10,6 +10,7 @@ import httpx
 import numpy as np
 import pytest
 import xarray as xr
+from synthetic import FULL_GRID, source_file
 
 from bathys_ocean import oisst
 
@@ -118,3 +119,40 @@ def test_fetch_stores_evidence_and_final_supersedes_preliminary(
         "oisst-avhrr-v02r01.19990304.nc",
         "oisst-avhrr-v02r01.19990304_preliminary.nc",
     ]
+
+
+def test_aggregate_averages_the_error_over_the_points_of_the_temperature(tmp_path: Path) -> None:
+    sst = np.full(FULL_GRID, np.nan)
+    err = np.full(FULL_GRID, np.nan)
+    sst[360:380, 0:10] = 10.0  # the west half of one cell is sea
+    err[360:380, 0:5] = 0.2
+    err[360:380, 5:10] = 0.6
+    err[360:380, 10:20] = 9.0  # on land: no point of the temperature, so none of the error
+    sst[360:380, 20:40] = 10.0  # a cell with no error estimate at all
+    f = source_file(tmp_path / "e.nc", DAY, sst, err=err)
+
+    cells = {c["cell_id"]: c for c in oisst.aggregate_cells(f)}
+
+    assert cells["+00+000"]["err_mean"] == pytest.approx(0.4)
+    assert cells["+00+005"]["err_mean"] is None
+
+
+def test_aggregate_gives_no_error_for_a_file_without_one(tmp_path: Path) -> None:
+    f = tmp_path / "x.nc"
+    synthetic_nc(f, 10.0)
+
+    assert {c["err_mean"] for c in oisst.aggregate_cells(f)} == {None}
+
+
+def test_a_download_never_writes_over_a_file_and_leaves_no_part_file(tmp_path: Path) -> None:
+    folder = tmp_path / "raw" / "oisst" / "199903"
+    folder.mkdir(parents=True)
+    held = folder / "oisst-avhrr-v02r01.19990304.nc"
+    held.write_bytes(b"another writer's file")
+
+    raw = oisst.download(DAY, tmp_path, client_serving(b"the provider's bytes", "final"))
+
+    assert held.read_bytes() == b"another writer's file"
+    assert raw.path != held and raw.path.read_bytes() == b"the provider's bytes"
+    assert sorted(p.name for p in folder.iterdir()) == sorted([held.name, raw.path.name])
+    assert raw.path.stat().st_mode & 0o777 == 0o644
