@@ -225,6 +225,7 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D215 | 2026-12-26 | The Stack test of the room Pulse holds for its figures asks for 390 px, not 540: the block is shorter now that a figure shows only its source's name (D206), and it holds the same height waiting and loaded | `stack/tests/stack.spec.mjs` |
 | D216 | 2026-12-26 | Picture files that are not ours to publish live in a private repository on GitHub, one for each project, and the existing build and deploy flow takes them from there. Bathys is the pilot and the design also fits Orrery. Masters are kept from now on. An RFC compares the ways and the tools first, and an independent review reads it | RFC-019; ADR-004; D24; the picture recipes |
 | D217 | 2026-12-26 | The public repository holds code only. All content leaves it for the private side: the texts and records, the owner's artwork, the picture files and their masters. The owner pays for storage where it is needed | RFC-019; ADR-004; ADR-019; `CONTENT-LICENSE.md` |
+| D218 | 2026-12-26 | RFC-019 is built. The public history is rewritten to remove the content already in it (a forced push to the main branch, once everything is moved, verified and backed up). The mock-up moves to the private side with the content. If private CI costs too much, the owner's own runners take it over later | RFC-019 |
 
 ## Already said by the owner, found when the writers asked
 
