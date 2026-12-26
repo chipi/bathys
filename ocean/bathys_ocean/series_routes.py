@@ -14,7 +14,7 @@ from pydantic import BaseModel, model_serializer
 from sqlalchemy import and_, func, Select, select
 from sqlalchemy.engine import Connection
 
-from . import jobs, oisst, series
+from . import oisst, series
 from .common import answer, as_evidence, Evidence, NO_STORE, read
 from .state import state_for
 from .tables import (
@@ -147,7 +147,7 @@ def _figure(
         delta_basis="week" if prior else None,
         err=now["err_mean"] if now else None,
         as_of=newest,
-        state=state_for(conn, jobs.JOB_KIND, newest, today=_today()),
+        state=state_for(conn, series.JOB, newest, today=_today()),
         dataset_id=oisst.DATASET_ID,
         evidence_id=[row["id"] for row in (now, prior) if row is not None],
     )
@@ -212,7 +212,7 @@ def one_series(
         if not points:
             state = "unavailable"
         elif low <= (newest if step == "day" else newest.replace(day=1)) <= end:
-            state = state_for(conn, jobs.JOB_KIND, newest, today=_today())
+            state = state_for(conn, series.JOB, newest, today=_today())
         else:
             # Lateness belongs to the newest value (RFC-001 section 6).
             state = "current"

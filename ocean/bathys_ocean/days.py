@@ -25,6 +25,8 @@ from .tables import ocean_dataset as dataset, ocean_evidence as evidence
 # The longest window of the index, and the one it answers without ``from`` and ``to``.
 WINDOW = 366
 _REV = re.compile(r"[0-9a-f]{16}")
+# ``days-load`` records its runs under the fetch's job, ``day-file`` under its own.
+_WRITERS = (jobs.JOB_KIND, dayfile.JOB)
 
 router = APIRouter()
 
@@ -77,7 +79,8 @@ def _folders(root: Path) -> list[date]:
 
 
 def _pointer(root: Path, day: date) -> Pointer | None:
-    """The one read of the day's ``current.json``: ``None`` when there is none to go by."""
+    """The one read of the day's ``current.json``: ``None`` when it is absent or malformed, and a
+    503 when it is there and cannot be read."""
     try:
         held = dayfile.current(root, day)
         if held is None:
@@ -87,8 +90,10 @@ def _pointer(root: Path, day: date) -> Pointer | None:
             return None
         if not (dayfile.day_dir(root, day) / f"{rev}.bin.gz").is_file():
             return None
-    except (OSError, ValueError, KeyError, TypeError):
+    except (FileNotFoundError, NotADirectoryError, ValueError, KeyError, TypeError):
         return None
+    except OSError as exc:
+        raise _unreadable(exc) from exc
     return Pointer(rev, evidence_id)
 
 
@@ -153,7 +158,7 @@ def held_days(
         return Days(
             # Lateness belongs to the newest day (RFC-001 section 6).
             state=(
-                state_for(conn, jobs.JOB_KIND, newest, today=_today())
+                state_for(conn, _WRITERS, newest, today=_today())
                 if found[-1] == newest
                 else "current"
             ),
@@ -182,7 +187,7 @@ def one_day(request: Request, day: date) -> Response:
             evidence_id=pointer.evidence_id,
             product_state=row["product_state"],
             state=(
-                state_for(conn, jobs.JOB_KIND, day, today=_today())
+                state_for(conn, _WRITERS, day, today=_today())
                 if _newest(conn, root, newer) is None
                 else "current"
             ),

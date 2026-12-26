@@ -57,7 +57,7 @@ def held(conn: Any, root: Path, day: date, state: str = "final", show: str = "ye
     return evidence_id
 
 
-def ran(conn: Any, day: date, job: str = "oisst.daily") -> None:
+def ran(conn: Any, day: date, job: str = "oisst.daily", status: str = "succeeded") -> None:
     at = datetime(day.year, day.month, day.day, 12, tzinfo=timezone.utc)
     conn.execute(
         ocean_run.insert().values(
@@ -66,7 +66,7 @@ def ran(conn: Any, day: date, job: str = "oisst.daily") -> None:
             attempt=1,
             started_at=at,
             finished_at=at,
-            status="succeeded",
+            status=status,
             source_period=day.isoformat(),
         )
     )
@@ -182,6 +182,89 @@ def test_the_state_follows_the_clock_and_the_runs(
 
     assert http.get(INDEX).json()["state"] == state
     assert http.get(ONE).json()["state"] == state
+
+
+def states(http: TestClient) -> set[str]:
+    return {http.get(INDEX).json()["state"], http.get(ONE).json()["state"]}
+
+
+@pytest.mark.parametrize("writer", ["oisst.daily", "dayfile.write"])
+def test_either_writer_of_day_files_keeps_them_current(
+    conn: Any, root: Path, http: TestClient, writer: str
+) -> None:
+    held(conn, root, NEWEST)
+    other = "dayfile.write" if writer == "oisst.daily" else "oisst.daily"
+    ran(conn, NEWEST, job=other, status="failed")
+    ran(conn, NEWEST, job=writer)
+
+    assert states(http) == {"current"}
+
+
+def test_days_are_late_when_both_writers_fail_however_well_another_job_does(
+    conn: Any, root: Path, http: TestClient
+) -> None:
+    held(conn, root, NEWEST)
+    ran(conn, NEWEST, job="oisst.daily", status="failed")
+    ran(conn, NEWEST, job="dayfile.write", status="failed")
+    ran(conn, NEWEST, job="oisst.aggregate")
+
+    assert states(http) == {"late"}
+
+
+def test_a_backfill_of_old_days_does_not_make_an_old_newest_day_current(
+    conn: Any, root: Path, http: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    held(conn, root, NEWEST)
+    monkeypatch.setattr(days, "_today", lambda: NEWEST + timedelta(days=10))
+    ran(conn, NEWEST + timedelta(days=10))
+    ran(conn, NEWEST + timedelta(days=10), job="dayfile.write")
+
+    assert states(http) == {"late"}
+
+
+@pytest.mark.parametrize("error", [PermissionError(13, "denied"), OSError(5, "input/output")])
+@pytest.mark.parametrize("url", [INDEX, ONE])
+def test_a_pointer_that_cannot_be_read_is_a_503(
+    conn: Any,
+    root: Path,
+    http: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
+    url: str,
+    error: OSError,
+) -> None:
+    held(conn, root, NEWEST)
+
+    def fails(_root: Path, _day: date) -> None:
+        raise error
+
+    monkeypatch.setattr(dayfile, "current", fails)
+
+    response = http.get(url)
+
+    assert (response.status_code, response.headers["cache-control"]) == (503, "no-store")
+
+
+def test_a_folder_where_the_pointer_should_be_is_a_503(
+    conn: Any, root: Path, http: TestClient
+) -> None:
+    held(conn, root, NEWEST)
+    path = folder(root, NEWEST) / "current.json"
+    path.unlink()
+    path.mkdir()
+
+    for url in (INDEX, ONE):
+        response = http.get(url)
+        assert (response.status_code, response.headers["cache-control"]) == (503, "no-store")
+
+
+def test_a_file_where_a_days_folder_should_be_is_not_held(
+    conn: Any, root: Path, http: TestClient
+) -> None:
+    held(conn, root, before(1))
+    (folder(root, before(1)).parent / str(NEWEST)).write_bytes(b"not a folder")
+
+    assert http.get(INDEX).json()["last_day"] == str(before(1))
+    assert http.get(ONE).status_code == 404
 
 
 def test_a_past_day_and_a_past_window_are_never_late(

@@ -23,22 +23,25 @@ RUN_DAYS = 2
 
 
 def state_for(
-    conn: Connection, job: str, newest: date | None, *, today: date
+    conn: Connection, job: str | tuple[str, ...], newest: date | None, *, today: date
 ) -> Literal["current", "late", "unavailable"]:
-    """The state of the newest value held of ``job``'s data.
+    """The state of the newest value held of the data ``job`` writes.
 
-    ``newest`` is the day of that value, ``None`` when no value may be shown: ``unavailable``.
-    It is ``late`` when ``newest`` is more than 3 days before ``today``, or when no run of ``job``
-    has succeeded in the last 2 days; a run that stored nothing still counts as succeeded. Days
-    are UTC days. A value asked for by its own past day is never ``late``: do not ask here.
+    ``job`` is the job that writes the data served, or each of the jobs that can, and never one
+    that only feeds it. ``newest`` is the day of that value, ``None`` when no value may be shown:
+    ``unavailable``. It is ``late`` when ``newest`` is more than 3 days before ``today``, or when
+    no run of any of those jobs has succeeded in the last 2 days; a run that stored nothing still
+    counts as succeeded. Days are UTC days. A value asked for by its own past day is never
+    ``late``: do not ask here.
     """
     if newest is None:
         return "unavailable"
     if (today - newest).days > VALUE_DAYS:
         return "late"
+    jobs = (job,) if isinstance(job, str) else job
     ran = conn.execute(
         select(func.max(ocean_run.c.finished_at)).where(
-            ocean_run.c.job == job, ocean_run.c.status == "succeeded"
+            ocean_run.c.job.in_(jobs), ocean_run.c.status == "succeeded"
         )
     ).scalar_one()
     if ran is None or (today - ran.astimezone(timezone.utc).date()).days > RUN_DAYS:

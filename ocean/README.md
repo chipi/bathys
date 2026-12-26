@@ -124,9 +124,30 @@ A dataset's row starts with `show` at `to_verify`. Two commands act on it:
 ```
 
 `dataset-show` is the only thing that changes `show`. `datasets-export` reads the database and writes the
-one file named: every dataset with its licence, credit, `show` and newest retrieval day, the same bytes for
-the same rows (TA §contracts/dataset-snapshot). It exits 1 when it cannot write and 2 on bad arguments.
-No exported file is committed.
+one file named: every dataset with its `show`, and for one whose `show` is `yes` its licence, credit, basis and
+newest retrieval day; of any other only the provider, id and title. The same rows give the same bytes
+(TA §contracts/dataset-snapshot). It exits 1 when it cannot write and 2 on bad arguments. No exported file is
+committed.
+
+### Withdrawing a dataset
+
+`dataset-show --show no` stops the server answering with the dataset: the routes leave it out, and the day-file
+route answers 404 for every revision. It does not reach copies already handed out:
+
+- A file fetched with a revision (`/day-files/{day}?rev=`) is cached for up to a year, by browsers and by any
+  cache in front of the server.
+- A JSON answer, and a day file fetched without a revision, is cached for up to fifteen minutes.
+- A built site holds the snapshot it was built from.
+
+To withdraw:
+
+1. Run `dataset-show --dataset ID --show no --basis "why"`.
+2. Purge every cache in front of the server of the paths under `/api/app/ocean/`. A browser's own cache cannot
+   be purged; its copy stays until it expires.
+3. Run `datasets-export` again and rebuild the site.
+4. If the withdrawal must be complete, remove the revision files by hand: they stay under
+   `$OCEAN_DATA_DIR/maps/day/{day}/` until then. Remove each day's folder whole, `current.json` with it, and
+   never while `days-load` or `day-file` runs.
 
 ## Day files
 
@@ -147,7 +168,8 @@ clears it. `GET /api/app/ocean/day-files/{day}` answers the newest file and, wit
 
 A page asks `/days/{day}` for the revision and the evidence of its values, then the file with that `rev`. Both
 come from the day's `current.json`, so they agree while the day is being written again. A day whose `current.json`
-is missing or cannot be read, or whose dataset is not cleared, is not held.
+is missing or malformed, or whose dataset is not cleared, is not held. A `current.json` that is there and cannot
+be read is the server's fault: both routes answer 503, not to be cached.
 
 The public server only reads `maps/`; a deployment mounts it read-only there.
 
@@ -160,6 +182,11 @@ temperature and anomaly), `/series/{sst_global|sst_anomaly_global}?from=&to=` (r
 `/release` (route 17), `/protected-areas/at?lat=&lon=` (route 14), the datasets and their freshness (`/datasets`,
 route 21), the day file (`/day-files/{day}?rev=`), the days held (`/days?from=&to=`, route 26) and one day's revision
 and evidence (`/days/{day}`, route 27).
+A value's `state` is `late` when its day is more than 3 days old, or when the job that writes what is served has
+not succeeded for more than 2 days (RFC-001 §6): `series-build` (`oisst.aggregate`) for `/today` and `/series`;
+`days-load` (`oisst.daily`) or `day-file` (`dayfile.write`) for `/days`; the fetch (`oisst.daily`) for
+`/datasets`. `series-build` with nothing to build writes no run row, so it does not count as a success.
+
 The server refuses to open a database that is behind the newest migration, so run `db upgrade` after pulling.
 
 In the public posture (`PODCAST_SERVE_APP_ONLY=1`) the platform answers every route here with 503 unless

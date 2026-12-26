@@ -44,12 +44,16 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
     return 0
 
 
+_ALWAYS = ("provider", "dataset_id", "title", "show")
+
+
 def snapshot(conn: Connection) -> list[dict]:
     """One entry per dataset, ordered by ``provider`` and ``dataset_id``: ``provider``,
     ``dataset_id``, ``title``, ``licence``, ``licence_url``, ``credit_text``, ``landing_url``,
     ``cadence``, ``show``, ``show_basis``, ``show_decided_on`` and ``retrieved_at``, the UTC day of
     the newest retrieval among its evidence or ``None``. Every dataset is listed with its ``show``:
-    the export carries no value."""
+    the export carries no value. One whose ``show`` is not ``yes`` has only ``provider``,
+    ``dataset_id``, ``title`` and ``show``; its other fields are null."""
     from .tables import ocean_dataset as dataset, ocean_evidence as evidence
 
     fields = (
@@ -72,14 +76,16 @@ def snapshot(conn: Connection) -> list[dict]:
     entries = []
     for row in conn.execute(select(*fields, newest.label("retrieved_at"))).mappings():
         at = row["retrieved_at"]
-        entries.append(
-            {
-                **row,
-                # No column records when ``dataset-show`` was run.
-                "show_decided_on": None,
-                "retrieved_at": at.astimezone(timezone.utc).date().isoformat() if at else None,
-            }
-        )
+        entry = {
+            **row,
+            # No column records when ``dataset-show`` was run.
+            "show_decided_on": None,
+            "retrieved_at": at.astimezone(timezone.utc).date().isoformat() if at else None,
+        }
+        if row["show"] != "yes":
+            # The basis is the operator's own free text, and the site build reads this file.
+            entry = {key: value if key in _ALWAYS else None for key, value in entry.items()}
+        entries.append(entry)
     return sorted(entries, key=lambda e: (e["provider"], e["dataset_id"]))
 
 
