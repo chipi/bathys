@@ -29,7 +29,7 @@ It needs Docker, Node (the versions in `web/package.json`), `curl`, `rsync`, and
 repository root:
 
 ```bash
-make serve          # then open http://127.0.0.1:8480/
+make serve          # then open http://127.0.0.1:8480/ (or, from a phone on the same network, the address it prints)
 ```
 
 It starts the local database (port 55433), brings its tables up to date, imports `content/`, builds the site and

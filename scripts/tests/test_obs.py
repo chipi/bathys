@@ -66,14 +66,16 @@ case "$*" in
   *" serve "*) name=server ;;
   *) name=command ;;
 esac
-env >"$FAKE_OUT/$name.env"
+# A test can make the stand-in server slow to come up, as on a loaded runner.
+[ "$name" != server ] || sleep "${FAKE_SERVER_DELAY:-0}"
+env >"$FAKE_OUT/$name.tmp"
+mv "$FAKE_OUT/$name.tmp" "$FAKE_OUT/$name.env"
 """
 
-# The first answer is "nothing listens", so that the script starts a server.
+# The port answers only once the stand-in server has recorded itself, as a real one listens only
+# when it runs: the script waits for that, so what the test then reads is there.
 FAKE_CURL = """#!/bin/sh
-[ -f "$FAKE_OUT/asked" ] && exit 0
-: >"$FAKE_OUT/asked"
-exit 7
+[ -f "$FAKE_OUT/server.env" ] || exit 7
 """
 
 
@@ -98,7 +100,7 @@ def tree(tmp_path):
     (tmp_path / "out").mkdir()
 
     def run(step, **env):
-        subprocess.run(
+        done = subprocess.run(
             ["bash", str(root / "scripts" / "serve_local.sh"), step],
             env=clean_env(
                 PATH=f"{tmp_path / 'bin'}:{os.environ['PATH']}",
@@ -106,10 +108,10 @@ def tree(tmp_path):
                 FAKE_OUT=str(tmp_path / "out"),
                 **env,
             ),
-            check=True,
             capture_output=True,
             text=True,
         )
+        assert done.returncode == 0, f"serve_local.sh {step} failed:\n{done.stdout}{done.stderr}"
 
     def seen(name):
         text = (tmp_path / "out" / f"{name}.env").read_text(encoding="utf-8")
@@ -148,6 +150,11 @@ def test_the_server_and_the_commands_get_their_identity(tree, step, name, servic
     tree(step)
     want = expected(tree.sha, service)
     assert {k: tree.seen(name).get(k) for k in want} == want
+
+
+def test_start_returns_only_once_the_server_is_up(tree):
+    tree("start", FAKE_SERVER_DELAY="1")
+    assert tree.seen("server")["OTEL_SERVICE_NAME"] == "bathys-api"
 
 
 def test_the_caller_can_override_the_identity(tree):

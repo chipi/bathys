@@ -199,6 +199,10 @@ print("{key} {value} {unit} on {as_of}, state {state}".format(**f))
       say "the report on what is sent failed (above); the servers are up"
     echo
     echo "Bathys is at $address/"
+    if [ "${BATHYS_SERVE_BIND:-0.0.0.0}" != 127.0.0.1 ]; then
+      lan=$(ipconfig getifaddr en0 2>/dev/null || hostname -I 2>/dev/null | cut -d' ' -f1 || true)
+      [ -z "$lan" ] || echo "From a phone on the same network: http://$lan:${address##*:}/"
+    fi
     echo "This loaded no data. To refresh it, once a day: make refresh"
     echo "(days-load, series-build, heatwave-detect, argo-index, then the site). To stop: make serve-stop"
     ;;

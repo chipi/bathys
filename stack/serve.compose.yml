@@ -7,7 +7,9 @@ services:
     image: caddy:2.11.9
     container_name: bathys-serve-web
     ports:
-      - "127.0.0.1:8480:80"
+      # Reachable from other devices on the same network, so a phone can open it; BATHYS_SERVE_BIND=127.0.0.1
+      # keeps it to this machine. No TLS and no limit per address: for a network you trust.
+      - "${BATHYS_SERVE_BIND:-0.0.0.0}:8480:80"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ../.build/serve/site:/srv:ro
