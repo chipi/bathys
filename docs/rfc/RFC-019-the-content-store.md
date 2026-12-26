@@ -1,6 +1,6 @@
 # RFC-019 — The content store: where content, media and masters live, and how a build gets them
 
-> **Status** · Draft v0.3  
+> **Status** · Draft v0.4  
 > **TA anchor** · TA §constraints/hermetic-build · TA §constraints/no-provider-data-in-repo · TA §contracts/curated-files · TA §components/picture-ladder  
 > **Related** · [ADR-004](../adr/ADR-004-curated-content-as-files.md), [ADR-007](../adr/ADR-007-how-a-picture-is-chosen.md), [ADR-019](../adr/ADR-019-content-is-files-in-two-families.md), RFC-016 (development and operations)  
 > **Closes into** · ADR (pending)  
@@ -47,9 +47,12 @@ build, and the tool, if any, that drives it.
 - No editing interface, accounts or workflow engine. Content stays files that
   agents write and reviews read by commit (ADR-004, ADR-019); only the
   repository they sit in changes.
-- Nothing already published is unpublished by moving a file. Rewriting the
-  public history is a forced push, a separate decision of the owner's (Open
-  questions).
+- Moving a file unpublishes nothing already taken. The public history is
+  rewritten last (D218), and what that does and does not achieve is stated
+  under Trade-offs.
+- No private build of the documentation site. The source packs and reviews
+  leave the public documentation with the content.
+- The words of the interface (`web/src/lib/strings/`) are code and stay.
 
 ## Use cases
 
@@ -104,23 +107,42 @@ build, and the tool, if any, that drives it.
 
 | Repository | Holds | History |
 |---|---|---|
-| Content | texts, records, source packs, reviews, the mock-up | kept for ever: it is the review trail |
-| Served media | every file the site serves that is not code: photographs, our drawings, renders, later audio | disposable: squashed or rebuilt at will |
+| Content | texts and records, the drawings' records and their generation records, source packs and reviews, the mock-up's pages and data | kept for ever: it is the review trail |
+| Served media | every file the site serves that is not code: photographs, our drawings, the mock-up's images, renders, later audio | disposable: squashed or rebuilt at will |
 | Masters | the master of each picture | append-only; no build ever holds a credential for it |
 
 All plain git for Bathys: every file is under 100 MB.
 
-**2. The public repository keeps the machine and a sample.** Code, schemas,
-the checks, and a small set of made-up sample content with a few of our own
-drawings, enough to build every kind of page. Public tests read the sample.
-The design documents stay: decisions, RFCs, visual contracts, recipes.
+**2. The public repository keeps the machine and a sample.** Code, the
+schemas in a folder of their own, the checks, and a sample: made-up content
+that builds every kind of page, with placeholder images made at test time. A
+coverage test walks the schemas and fails when a kind, a property or a listed
+value never appears in the sample, or an optional field is never absent. Named
+cases keep past faults caught: two table rows that begin alike, a story with
+no picture, a planned article, an unreviewed piece hidden in a release, a
+record whose file is missing. Every fault the private checks find becomes a
+made-up sample case in the same fix. The design documents stay: decisions,
+RFCs, visual contracts, recipes, the engineering research.
 
-**3. The content repository pins the code, not the reverse.** One file in it
+**One suite, two bodies of content.** No test lives in the content repository.
+A test whose claim holds for any valid content runs on the sample in public
+and again on the real content in private. A claim that is a fact about the
+real content becomes a rule of the content check.
+
+**3. The content repository records the pair last verified.** One file in it
 names the commit of the public code its checks last passed against. Its own
 CI checks that code out, which needs no credential, brings the served media,
-and runs the content check, the release check, the build and the tests that
-need real pages and pictures. Every check that needs content therefore runs,
-on every content change, where the content is. A deploy builds that pair.
+and runs the content check, the release check, the curated import's parse,
+the build and the suite on real pages and pictures. A deploy builds a
+verified pair.
+
+The record is not a lock on the code. Two things keep the real pair honest.
+A change that needs both sides goes branch first: the code on a pushed
+branch, the content on a branch whose record names that commit, the private
+checks green, then the code landed unchanged and the content after it. And a
+scheduled run in the content repository checks the content against the
+public head, so a code change that breaks real content shows within a day
+though the public checks, on the sample, stayed green.
 
 **4. The content repository holds the media checksums.** Each picture record
 carries the served file's SHA-256 and size and the master's SHA-256. These are
@@ -131,12 +153,16 @@ every checksum has succeeded.
 
 | Command | What it does |
 |---|---|
-| `make content-pull` | Brings the content and the served media into ignored folders and checks every media file against its checksum. With no access it says so and exits clean: the build then uses the sample |
+| `make content-pull` | Brings the content and the served media into one ignored folder, fast-forward only, and checks every media file against its checksum. Where no store is configured it says so and exits clean. A configured store that cannot be read is an error |
 | `make content-push` | Pushes media to the stores first, confirms the remote holds them, then the records. It refuses a file with no record |
 | `make content-verify` | Clones the stores afresh, checks every file, and checks that every master is present on the remote |
 
-The script lives in the public repository, with its tests. `make serve` runs
-the pull before the build.
+The script lives in the public repository, with its tests. It reads the
+stores' address from an untracked setting; unset means no store. A build
+uses the private checkout where one is present and the sample where none is,
+and its first line says which. A release build refuses the sample. `make
+serve` builds the two working copies as they stand and prints the pair; it
+never pulls, since a pull could collide with uncommitted work.
 
 **6. What a master is.**
 
@@ -149,9 +175,11 @@ the pull before the build.
 
 The tie between a master and its served file is the pair of checksums.
 
-**7. Withdrawal.** A withdrawn picture leaves its record, both media stores and
-their histories. The served store is squashed; the masters store has the one
-file's history removed.
+**7. Withdrawal.** A withdrawn picture leaves its record and both media
+stores. A squash leaves unreachable objects on the host, so where the file
+must truly go the served store is deleted and made again from a working
+copy: it is disposable for this reason. The record's own history stays in the
+content repository, which says what was withdrawn and why.
 
 **8. Orrery, by the same contract.** The contract is the three kinds of
 repository, the checksums and the three behaviours; the transport may differ.
@@ -178,9 +206,11 @@ are content.
 
 ## Trade-offs
 
-- **Public tests stop reading real content.** Between 15 test files that open
-  content files by path and about 43 that name real entries are rewritten onto
-  the sample. This is most of the work.
+- **Public tests stop reading real content.** Nineteen test files open content
+  files by path today, and others name real entries. Each is sorted by the
+  rule above. This is most of the work, and its failure is silent: a claim
+  about 261 real files becomes a claim about a handful of made-up ones and
+  passes. The defence is to run both bodies of content until the cutover.
 - **Checks on real content move to private CI**, which is metered. They are
   light; the cost is to be measured (Closing evidence 8).
 - **A public pull request never sees real content.** A fault that only real
@@ -190,33 +220,42 @@ are content.
 - **Four repositories move together.** The pins and checksums make a mismatch a
   failed check; an agent still makes several commits where it made one.
 - **The published text was offered under CC BY 4.0.** That offer stands for
-  every copy already taken, and the site's own licence statement is a separate
-  choice from where the files sit.
+  every copy already taken. While the site states CC BY 4.0, anyone may copy
+  its text and drawings from the pages, with credit: a private repository then
+  protects the photographs, others' pictures, the packs and the masters, and
+  nothing else.
+- **What the rewrite does not do.** The site still publishes every page.
+  Copies, clones and archives already made are untouched. Commit messages
+  stay, and many name content. Old commits stay fetchable by their hash on the
+  host until it collects them, on no published schedule; an old clone that
+  merges and pushes would put the history back. Old commits no longer build.
 - **An old code commit is not promised its exact content for ever**: a
   withdrawn file is gone, on purpose.
 
 ## Open questions
 
-1. Whether the public history is rewritten to remove the content already in
-   it. The repository has no forks and little history; it is as cheap now as it
-   will be. It is a forced push to the main branch.
-2. Whether the mock-up moves with the content or stays as a public prototype.
-3. Whether the recipes, which say how a piece is written, are method (public,
-   proposed) or content.
-4. What licence the published site states for its text and drawings once the
-   files are private: CC BY 4.0 as now (proposed), or another.
-5. Whether our drawings' masters still exist at the generator.
-6. Whether every past pair must rebuild exactly, or the current one
-   (proposed).
+1. What the published site states for its text and drawings: CC BY 4.0 as
+   now, or all rights reserved from a stated date. It decides what the private
+   side protects.
+2. Whether the decisions register goes on quoting titles of content, since it
+   stays public.
+3. Whether our drawings' masters still exist at the generator.
+4. Whether the masters store's "append-only" is a habit or a rule the host
+   enforces, which depends on the account's plan.
+
+Decided since v0.3 (D218): the public history is rewritten, last; the mock-up
+moves. The recipes are method and stay, with their examples pointing at the
+sample.
 
 ## Closing evidence
 
 At the gate of part 1, the static site, each as a command and its output:
 
-1. The public repository's `content/` holds only the sample; no stored media
-   checksum and no real entry id appears among its files.
-2. From a fresh public clone with no access, every public check passes and the
-   sample site builds. A pull request from a fork passes.
+1. The public repository holds no content: the paths of the boundary list are
+   absent, and no stored media checksum appears among its files.
+2. From a fresh public clone with no store configured, every public check
+   passes and the sample site builds. A run that holds no secret passes. The
+   coverage test fails when a schema property is dropped from the sample.
 3. With access, one command brings content and media, every media file
    matching its checksum, and the real site builds.
 4. The content repository's CI passes against the pinned code: content check,
@@ -233,6 +272,29 @@ At the gate of part 1, the static site, each as a command and its output:
    alone or needing files; and the time and bytes of a pull, measured on a
    stand-in of 2.6 GB with three re-encodes in its history, as a shallow clone
    and as archives.
+
+## The boundary and the order of work
+
+What moves, as paths of today:
+
+| To | Paths |
+|---|---|
+| Content | `content/` except the schemas; the source packs and reviews under `docs/research/` that a content record or a piece cites; `web/mockup/` except its images; the drawings' generation records; the generated TODO list |
+| Served media | `web/mockup/img/` and the ignored picture folder |
+| Stays public | the schemas, moved to a folder of their own; the engineering research; recipes; the decisions register; interface strings |
+
+Slices, each ended by its gate; the public repository stays the only place
+content is written until slice 5:
+
+| # | Slice | Gate |
+|---|---|---|
+| 1 | The private repositories are filled by a rehearsal extraction | each folder's tree hash equals the public one; the verify command passes |
+| 2 | The site, the checks and the scripts read content, schemas, research and media from settable roots, defaults unchanged | every check green with the content folder moved outside the tree |
+| 3 | The sample and its coverage test; tests sorted family by family; public CI runs the suite on both bodies of content | green on both; no test's count on the real content has dropped |
+| 4 | The content repository's checks run on the rehearsal copy | green; a broken content commit goes red; the scheduled run works; minutes measured |
+| 5 | The cutover, in one sitting: re-extract, remove from the public head, relink, and the ADR, in the same commit | a fresh clone with no store is green; the real build matches the build before the cutover, file for file |
+| 6 | The drills of the closing evidence | each drill's output |
+| 7 | The rewrite of the public history | the new head's tree equals the old head's; no moved path remains in any commit |
 
 ## How this closes
 
@@ -254,6 +316,13 @@ At the gate of part 1, the static site, each as a command and its output:
 
 ## Changelog
 
+- v0.4 · 2026-12-26 · After a second independent review, and D218. The record
+  in the content repository is the pair last verified, with a branch-first
+  order for changes on both sides and a scheduled run against the public
+  head; a release refuses the sample and a configured store that fails is an
+  error; the sample is made-up, with a coverage test and placeholder images;
+  one suite runs on two bodies of content; the boundary as paths and the
+  order of work as slices; what withdrawal and the rewrite do not achieve.
 - v0.3 · 2026-12-26 · The owner rules that the public repository holds code
   only (D217). Texts, records, source packs and our drawings join the private
   side; a content repository keeps their history and pins the code it is

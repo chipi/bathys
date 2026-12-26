@@ -1747,7 +1747,7 @@ used.
 | RFC-016 | Development and operations | Draft v0.11 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.8 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.5 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
-| RFC-019 | The content store: where content, media and masters live, and how a build gets them | Draft v0.3 | ADR (pending) | Part 1, the static site | none |
+| RFC-019 | The content store: where content, media and masters live, and how a build gets them | Draft v0.4 | ADR (pending) | Part 1, the static site | none |
 
 ### Questions closed by a part of the build or a test
 
