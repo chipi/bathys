@@ -25,7 +25,7 @@ RFC-005 is not used.
 | [RFC-003](RFC-003-observation-uncertainty.md) | Observation uncertainty: stored and shown | Draft v0.6 |
 | [RFC-004](RFC-004-content-model.md) | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.11 |
 | [RFC-006](RFC-006-mcp.md) | MCP: explain, not export (deferred) | Draft v0.2 |
-| [RFC-007](RFC-007-provenance-manifests-and-credits.md) | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.11 |
+| [RFC-007](RFC-007-provenance-manifests-and-credits.md) | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.12 |
 | [RFC-008](RFC-008-guided-tours-and-narration.md) | Guided tours and narration | Draft v0.6 |
 | [RFC-009](RFC-009-usage-analytics.md) | Usage analytics | Draft v0.5 |
 | [RFC-010](RFC-010-map-places-of-interest.md) | Places of interest on the Globe | Draft v0.9 |
