@@ -1,8 +1,8 @@
 """Whether a served value is current, late or unavailable (D35; RFC-001 §6).
 
 Routes 1 and 2 (``series_routes.py``), 10 (``floats_routes.py``), 21 (``datasets_routes.py``), 26
-and 27 (``days.py``) read this rule. ``events.py`` and ``timeline.py`` still answer ``current``: the
-rule replaces those two constants when their tests move to it. ``areas.py`` serves monthly data,
+and 27 (``days.py``) read this rule. Routes 4, 5 and 8 (``event_list.py``, ``events.py``,
+``timeline.py``) read it once a detected day is held. ``areas.py`` serves monthly data,
 which this rule does not cover.
 """
 

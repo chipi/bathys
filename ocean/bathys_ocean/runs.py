@@ -251,6 +251,15 @@ def _newest_region_day() -> Optional[date]:
     return series.newest_day()
 
 
+def _newest_detection_day() -> Optional[date]:
+    from podcast_scraper.db.engines import rw_engine
+
+    from .tables import ocean_detection_day
+
+    with rw_engine().connect() as conn:
+        return conn.execute(select(func.max(ocean_detection_day.c.day))).scalar_one()
+
+
 def _newest_float_day() -> Optional[date]:
     from . import argo
 
@@ -263,6 +272,7 @@ NEWEST_DAY: dict[str, Callable[[], Optional[date]]] = {
     "dayfile.write": _newest_day_file,
     "oisst.aggregate": _newest_region_day,
     "argo.index": _newest_float_day,
+    "heatwave.detect": _newest_detection_day,
 }
 
 

@@ -32,7 +32,7 @@ def _job_kinds() -> dict:
 
 
 def _cli() -> dict:
-    from . import argo, climatology, curated, datasets, dayfile, jobs, load, series, worker
+    from . import argo, climatology, curated, datasets, dayfile, jobs, load, measure, series, worker
 
     return {
         "argo-index": CliCommand(parse=argo.parse, run=argo.run_cli),
@@ -44,6 +44,7 @@ def _cli() -> dict:
         "days-load": CliCommand(parse=load.parse, run=load.run_cli),
         "heatwave-climatology": CliCommand(parse=climatology.parse, run=climatology.run_cli),
         "series-build": CliCommand(parse=series.parse, run=series.run_cli),
+        "heatwave-measure": CliCommand(parse=measure.parse, run=measure.run_cli),
         "datasets-export": CliCommand(parse=datasets.parse_export, run=datasets.run_export_cli),
     }
 

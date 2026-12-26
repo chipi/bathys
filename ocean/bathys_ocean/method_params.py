@@ -38,5 +38,5 @@ CURRENT = Params(
     min_gap_degc=None,
     share_south=None,
     share_north=None,
-    final_lag_days=6,
+    final_lag_days=7,
 )
