@@ -212,6 +212,16 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D202 | 2026-12-26 | The owner's own photographs are not CC BY: all rights are reserved, and nobody may use them without the owner's acknowledgement. The owner grants Bathys the right to use them on this site, and that permission passes to nobody else; the records, the credit lines and every page that states a licence say so | `content/pictures.json`; Credits; the footer, About and Colophon; the picking-pictures recipe |
 | D203 | 2026-12-26 | Two stories on schooling are written although neither has a place or event of its own: "Why do fish crowd together where hunters can find them?" and "Does swimming in a school save a fish any effort?". The story recipe's rule that ideas be tested at the story's own place is waived for a question about fish in general | `content/story/`; the story recipe |
 | D204 | 2026-12-26 | The content check gains a rule: a photograph taken by the owner must be recorded as all rights reserved, and no other picture may be; a record that breaks it fails the check | `scripts/content_check.py` |
+| D205 | 2026-12-26 | Where the owner's photographs were taken is what the owner's own site says. So the hammerhead photograph that opened the Cocos place was taken in the Galápagos in 2016, and the photograph of three hammerheads was taken in the Red Sea in 2015 | `content/pictures.json`; the Cocos and Galápagos hammerheads entries |
+| D206 | 2026-12-26 | A live value shows the short name of its dataset and its date; the full citation and licence are one press away in the evidence drawer | TA; UXS-002, UXS-004, UXS-005, UXS-010; `LiveFigure.svelte` |
+| D207 | 2026-12-26 | On a desktop the empty half of the Home opening holds a still picture of our own Globe, with its map credits, that leads to the Globe | UXS-010; `content/graphics.json` |
+| D208 | 2026-12-26 | The head of an Atlas entry's panel carries a Science Lens switch | UXS-002 |
+| D209 | 2026-12-26 | A "See it now" row for something Bathys does not measure stays, marked unavailable, and is recorded as a TODO of the data side | UXS-007; the TODO list |
+| D210 | 2026-12-26 | Planned science articles stay visible in the development build and hidden in a release (no change) | ADR-019 |
+| D211 | 2026-12-26 | Each source records the date it was last checked, as data; the Library does not show it | the content shapes; UXS-009 |
+| D212 | 2026-12-26 | Section labels and bylines on the cream page of a feature article use a darker colour that meets a contrast of 4.5 to 1 | UXS-001; IA §shared-tokens |
+| D213 | 2026-12-26 | Unfinished things are marked in one way: the word TODO in capitals, then what has to be done. Every such note on the site and in the content is reworded to that form and given a category. All of them are then solved in one pass: it is not acceptable to leave them | every surface; a TODO list |
+| D214 | 2026-12-26 | The owner's photographs are placed from what the owner's site gives (the trip: a region and a year) and from what is seen in the picture. The owner is asked only where there is real doubt, not photograph by photograph | `content/pictures.json`; `docs/recipes/picking-pictures.md` |
 
 ## Already said by the owner, found when the writers asked
 
