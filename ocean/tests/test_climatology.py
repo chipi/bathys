@@ -39,6 +39,7 @@ def small() -> Iterator[None]:
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr(clim, "BASELINES", {A: (2001, 2003), B: (2002, 2004)})
         patch.setattr(clim, "CHUNK", 1000)
+        patch.setattr(clim, "GRID", SHAPE, raising=False)
         yield
 
 
@@ -55,8 +56,14 @@ def built(raw: Path, small: None) -> Path:
     return raw
 
 
+def current_set(root: Path, baseline: str) -> Path:
+    folder = clim.method_dir(root, baseline)
+    return folder / "sets" / json.loads((folder / "manifest.json").read_text())["set"]
+
+
 def stored(root: Path, baseline: str, stage: str, doy: int) -> tuple[np.ndarray, np.ndarray]:
-    with np.load(clim.method_dir(root, baseline) / stage / f"{doy:03d}.npz") as held:
+    folder = current_set(root, baseline) if stage == "clim" else clim.method_dir(root, baseline)
+    with np.load(folder / stage / f"{doy:03d}.npz") as held:
         return held["mean"], held["p90"]
 
 
@@ -300,7 +307,7 @@ def test_stage_2_fills_29_february_then_smooths_round_the_year(built: Path, tmp_
             stored(root, A, "clim", 366)[name][SEA], (sum(three) / 3)[SEA], rtol=1e-6
         )
         assert np.isnan(stored(root, A, "clim", 366)[name][~SEA]).all()
-    assert len(list((clim.method_dir(root, A) / "clim").iterdir())) == 366
+    assert len(list((current_set(root, A) / "clim").iterdir())) == 366
 
 
 def test_stage_2_refuses_an_unfinished_stage_1(built: Path, tmp_path: Path) -> None:
@@ -311,7 +318,7 @@ def test_stage_2_refuses_an_unfinished_stage_1(built: Path, tmp_path: Path) -> N
     with pytest.raises(RuntimeError, match="363 days of year"):
         clim.write_thresholds(root, A, 31)
 
-    assert not (clim.method_dir(root, A) / "clim").exists()
+    assert not (clim.method_dir(root, A) / "sets").exists()
 
 
 def test_check_finds_the_invariants_of_a_built_baseline(built: Path) -> None:
@@ -336,11 +343,11 @@ def test_check_counts_a_missing_value_on_a_sea_cell(built: Path, tmp_path: Path)
     shutil.copytree(built / "raw", root / "raw")
     shutil.copytree(built / "heatwave", root / "heatwave")
     clim.write_thresholds(root, A, 31)
-    path = clim.method_dir(root, A) / "clim" / "100.npz"
-    with np.load(path) as held:
-        arrays = dict(held)
-    arrays["p90"][2, 9] = np.nan
-    np.savez_compressed(path, **arrays)
+
+    def one_value_gone(arrays: dict) -> None:
+        arrays["p90"][2, 9] = np.nan
+
+    change(root, A, "clim/100.npz", one_value_gone, record=True)
 
     assert clim.check(root, A)["missing"] == 1
 
@@ -379,7 +386,8 @@ def test_the_rows_and_the_evidence_of_one_baseline(
     assert [r.doy for r in rows] == list(range(1, 367))
     assert {(r.method_version, r.percentile) for r in rows} == {(clim.METHOD_VERSION, 90)}
     for row in (rows[0], rows[58], rows[365]):
-        assert row.file_name == f"heatwave/{clim.METHOD_VERSION}/{A}/clim/{row.doy:03d}.npz"
+        folder = current_set(root, A).relative_to(root).as_posix()
+        assert row.file_name == f"{folder}/clim/{row.doy:03d}.npz"
         assert hashlib.sha256((root / row.file_name).read_bytes()).hexdigest() == row.sha256
         unsmoothed = root / row.unsmoothed_file_name
         assert hashlib.sha256(unsmoothed.read_bytes()).hexdigest() == row.unsmoothed_sha256
@@ -448,3 +456,282 @@ def test_the_command_builds_both_baselines_and_leaves_a_run_row(
     missing(root, date(2002, 3, 4))
     assert clim.run_cli(clim.parse(["--baseline", A]), log) == 1
     assert "2002-03-04" in caplog.text
+
+
+def copied(built: Path, tmp_path: Path) -> Path:
+    root = tmp_path / "root"
+    shutil.copytree(built / "raw", root / "raw")
+    shutil.copytree(
+        built / "heatwave" / clim.METHOD_VERSION,
+        root / "heatwave" / clim.METHOD_VERSION,
+        ignore=shutil.ignore_patterns("sets", "manifest.json"),
+    )
+    return root
+
+
+def change(root: Path, baseline: str, name: str, how, *, record: bool) -> None:
+    """Alter one file of the current set; with ``record``, its checksum in the manifest too."""
+    path = current_set(root, baseline) / name
+    with np.load(path) as held:
+        arrays = dict(held)
+    how(arrays)
+    np.savez_compressed(path, **arrays)
+    if record:
+        manifest = clim.method_dir(root, baseline) / "manifest.json"
+        document = json.loads(manifest.read_text())
+        document["files"][name] = hashlib.sha256(path.read_bytes()).hexdigest()
+        manifest.write_text(json.dumps(document))
+
+
+def append_line(root: Path, day: date, **changes) -> None:
+    manifest = root / "raw" / "oisst" / "baseline-manifest.jsonl"
+    lines = [json.loads(line) for line in manifest.read_text().splitlines()]
+    line = next(line for line in lines if line["day"] == day.isoformat())
+    with manifest.open("a") as out:
+        out.write(json.dumps(line | changes) + "\n")
+
+
+@pytest.mark.parametrize(
+    "owner,name,value",
+    [
+        (hm, "PERCENTILE", 95),
+        (hm, "INTERPOLATION", "lower"),
+        (hm, "METHOD_REVISION", "next"),
+        (hm, "FEB29_RULE", "another"),
+        (hm, "EDGE_RULE", "another"),
+    ],
+)
+def test_stage_1_is_computed_again_when_what_decides_its_values_changes(
+    built: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, owner, name: str, value
+) -> None:
+    root = copied(built, tmp_path)
+    assert clim.build_unsmoothed(root, [A], doys=[100]) == 0
+    monkeypatch.setattr(owner, name, value, raising=False)
+
+    assert clim.build_unsmoothed(root, [A], doys=[100]) == 1
+
+
+def test_a_new_percentile_gives_new_values(
+    built: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = copied(built, tmp_path)
+    before = stored(root, A, "unsmoothed", 100)[1]
+    monkeypatch.setattr(hm, "PERCENTILE", 95)
+
+    clim.build_unsmoothed(root, [A], doys=[100])
+
+    assert (stored(root, A, "unsmoothed", 100)[1][SEA] > before[SEA]).all()
+
+
+def test_the_key_holds_the_method_version_and_the_baselines_years(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    window, sha = [date(2001, 1, 1)], {date(2001, 1, 1): "0" * 64}
+    key = clim._inputs_key(A, 1, window, sha)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(clim, "METHOD_VERSION", "another")
+        assert clim._inputs_key(A, 1, window, sha) != key
+    monkeypatch.setattr(clim, "BASELINES", {A: (2001, 2004)})
+    assert clim._inputs_key(A, 1, window, sha) != key
+
+
+def assert_rows_hold(root: Path, rows: list[dict]) -> None:
+    for row in rows:
+        for stage in ("", "unsmoothed_"):
+            name = row[f"{stage}file_name"]
+            if name is not None:
+                found = hashlib.sha256((root / name).read_bytes()).hexdigest()
+                assert found == row[f"{stage}sha256"], name
+
+
+@pytest.mark.parametrize("new_inputs", [False, True])
+def test_an_interrupted_stage_2_leaves_the_old_set_whole(
+    built: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, new_inputs: bool
+) -> None:
+    root = copied(built, tmp_path)
+    rows = clim.write_thresholds(root, A, 31)
+    manifest = (clim.method_dir(root, A) / "manifest.json").read_bytes()
+    if new_inputs:
+        relist(root, date(2002, 7, 1), values(date(2002, 7, 1)) + 1)
+        clim.build_unsmoothed(root, [A])
+    write, written = clim._write, []
+
+    def stop_after_100(path: Path, content: bytes) -> None:
+        if len(written) == 100:
+            raise KeyboardInterrupt
+        written.append(path)
+        write(path, content)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(clim, "_write", stop_after_100)
+        with pytest.raises(KeyboardInterrupt):
+            clim.write_thresholds(root, A, 5)
+
+    assert (clim.method_dir(root, A) / "manifest.json").read_bytes() == manifest
+    assert_rows_hold(root, rows)
+
+    again = clim.write_thresholds(root, A, 5)
+
+    assert again[0]["file_name"] != rows[0]["file_name"]
+    assert_rows_hold(root, rows)
+    assert_rows_hold(root, again)
+    assert not clim.check(root, A)["failures"]
+
+
+def test_a_second_stage_2_keeps_the_set_and_repairs_a_damaged_file(
+    built: Path, tmp_path: Path
+) -> None:
+    root = copied(built, tmp_path)
+    rows = clim.write_thresholds(root, A, 31)
+    (root / rows[0]["file_name"]).write_bytes(b"damaged")
+
+    assert clim.write_thresholds(root, A, 31) == rows
+    assert_rows_hold(root, rows)
+    assert len(list((clim.method_dir(root, A) / "sets").iterdir())) == 1
+
+
+def test_a_write_that_fails_part_way_leaves_no_trusted_partial_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    target = tmp_path / "001.npz"
+    clim._write(target, b"the old content")
+    plain = Path.write_bytes
+
+    def half(path: Path, content: bytes) -> None:
+        plain(path, content[: len(content) // 2])
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(Path, "write_bytes", half)
+    for path in (target, tmp_path / "002.npz"):
+        with pytest.raises(KeyboardInterrupt):
+            clim._write(path, b"the new content")
+
+    assert target.read_bytes() == b"the old content"
+    assert not (tmp_path / "002.npz").exists()
+
+
+def test_stage_2_refuses_a_stale_stage_1_file(built: Path, tmp_path: Path) -> None:
+    root = copied(built, tmp_path)
+    relist(root, date(2002, 7, 1), values(date(2002, 7, 1)) + 1)
+
+    with pytest.raises(RuntimeError, match="lacks 11 days of year"):
+        clim.write_thresholds(root, A, 31)
+
+
+def test_check_reports_a_build_whose_inputs_changed(built: Path, tmp_path: Path) -> None:
+    root = copied(built, tmp_path)
+    clim.write_thresholds(root, A, 31)
+    relist(root, date(2002, 7, 1), values(date(2002, 7, 1)) + 1)
+
+    failures = clim.check(root, A)["failures"]
+
+    # 11 days of year, the working file and the set's copy of each.
+    assert len(failures) == 22
+    assert all("unsmoothed" in failure for failure in failures)
+
+
+@pytest.mark.parametrize("name", ["clim/100.npz", "unsmoothed/100.npz"])
+def test_check_reports_a_file_that_does_not_match_its_checksum(
+    built: Path, tmp_path: Path, name: str
+) -> None:
+    root = copied(built, tmp_path)
+    clim.write_thresholds(root, A, 31)
+
+    def shifted(arrays: dict) -> None:
+        arrays["p90"] = arrays["p90"] + 1
+
+    change(root, A, name, shifted, record=False)
+
+    assert any(name in failure for failure in clim.check(root, A)["failures"])
+
+
+def test_check_counts_a_threshold_below_the_mean(built: Path, tmp_path: Path) -> None:
+    root = copied(built, tmp_path)
+    clim.write_thresholds(root, A, 31)
+
+    def below(arrays: dict) -> None:
+        arrays["p90"][2, 9] = arrays["mean"][2, 9] - 0.5
+
+    change(root, A, "clim/100.npz", below, record=True)
+    found = clim.check(root, A)
+
+    assert found["p90_below_mean"] == 1
+    assert found["largest_shortfall"] == pytest.approx(0.5, abs=1e-5)
+
+
+def test_the_job_smooths_31_days(built: Path, tmp_path: Path) -> None:
+    root = copied(built, tmp_path)
+
+    clim.write_thresholds(root, A)
+
+    document = json.loads((clim.method_dir(root, A) / "manifest.json").read_text())
+    assert document["smooth_width"] == 31
+    assert document["interpolation"] == "linear"
+    assert document["method_revision"] == hm.METHOD_REVISION
+    assert document["feb29"] == hm.FEB29_RULE and document["baseline_edges"] == hm.EDGE_RULE
+
+
+def test_the_small_gaps_of_a_threshold_product(tmp_path: Path) -> None:
+    mean = np.array([[10.0, 10.0, 10.0, np.nan]], dtype=np.float32)
+    p90 = np.array([[10.005, 10.5, 9.9, np.nan]], dtype=np.float32)
+    np.savez_compressed(tmp_path / "007.npz", mean=mean, p90=p90)
+
+    assert clim.small_gaps(tmp_path, 0.01) == {7: {"ocean_cells": 3, "below": 2, "not_positive": 1}}
+
+
+def test_both_stages_take_the_last_final_line_of_a_day(built: Path, tmp_path: Path) -> None:
+    root, days = few(tmp_path)
+    append_line(root, days[1], retrieved_at="2002-01-01T00:00:00+00:00")
+    append_line(root, days[2], state="preliminary", url="https://example.org/preliminary")
+
+    chosen = clim.verify_inputs(root, days)
+
+    assert chosen == clim._listed(root, days)
+    assert chosen[1]["retrieved_at"].startswith("2002")
+    assert chosen[2]["state"] == "final"
+
+
+def test_a_bad_newest_line_is_refused_and_no_older_one_stands_in(tmp_path: Path) -> None:
+    root, days = few(tmp_path)
+    append_line(root, days[2], sha256="0" * 64)
+
+    with pytest.raises(clim.InputError, match="do not match.*2001-01-03"):
+        clim.verify_inputs(root, days)
+
+
+def of_another_day(root: Path, day: date) -> None:
+    synthetic.source_file(raw_file(root, day), day + timedelta(days=1), values(day))
+    relist(root, day)
+
+
+def of_another_grid(root: Path, day: date) -> None:
+    import netCDF4
+
+    with netCDF4.Dataset(raw_file(root, day), "a") as ds:
+        ds.variables["lat"][:] = ds.variables["lat"][:] + 0.25
+    relist(root, day)
+
+
+def of_another_packing(root: Path, day: date) -> None:
+    import netCDF4
+
+    with netCDF4.Dataset(raw_file(root, day), "a") as ds:
+        ds.variables["sst"].setncattr("scale_factor", np.float32(0.1))
+    relist(root, day)
+
+
+@pytest.mark.parametrize(
+    "spoil,reason",
+    [
+        (of_another_day, "another day"),
+        (of_another_grid, "grid"),
+        (of_another_packing, "int16 hundredths"),
+    ],
+)
+def test_a_file_that_is_not_the_days_own_is_refused(tmp_path: Path, spoil, reason: str) -> None:
+    root, days = few(tmp_path)
+    spoil(root, days[2])
+
+    with pytest.raises(clim.InputError, match=rf"{reason}.*2001-01-03"):
+        clim.verify_inputs(root, days)
