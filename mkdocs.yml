@@ -62,7 +62,7 @@ nav:
       - "RFC-016 Development and operations": rfc/RFC-016-development-and-operations.md
       - "RFC-017 The spike": rfc/RFC-017-the-spike.md
       - "RFC-018 The Lab's engines": rfc/RFC-018-lab-engines.md
-      - "RFC-019 The media store": rfc/RFC-019-the-media-store.md
+      - "RFC-019 The content store": rfc/RFC-019-the-content-store.md
       - "RFC template": rfc/RFC_TEMPLATE.md
   - Decisions (ADRs):
       - adr/index.md
