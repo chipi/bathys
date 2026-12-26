@@ -4,7 +4,7 @@
 	import { degrees, shortDay, years } from '#lib/components/ui/format.ts';
 	import StateMark from '#lib/components/ui/StateMark.svelte';
 	import { live, pulse as words } from '#lib/strings/index.ts';
-	import { draw, HEIGHT, WIDTH } from './chart.ts';
+	import { draw, HEIGHT, isPartial, WIDTH } from './chart.ts';
 	import Choices from './Choices.svelte';
 	import {
 		addressOf,
@@ -65,16 +65,19 @@
 			const day = shortDay(point.day);
 			return monthly ? day.slice(day.indexOf(' ') + 1) : day;
 		};
+		const [first, last] = [points[0], points[points.length - 1]];
+		const unfinished = isPartial(last, answer.step) ? last : null;
+		const named = (point: SeriesPoint) =>
+			point === unfinished ? words.soFar(when(point)) : when(point);
 		const value = (point: SeriesPoint) => degrees(point.value, 2, answer.climatology !== null);
 		const drawn = draw(points, answer.step);
-		const [first, last] = [points[0], points[points.length - 1]];
 		const used = points.map((point) => records.get(point.evidence_id)!);
 		return {
 			drawn,
 			monthly,
 			state: answer.state,
 			title: (monthly ? words.monthly : words.charts)[kind],
-			direction: words.direction(value(first), when(first), value(last), when(last)),
+			direction: words.direction(value(first), named(first), value(last), named(last)),
 			rows: (
 				[
 					['first', first],
@@ -82,7 +85,9 @@
 					['lowest', drawn.lowest],
 					['highest', drawn.highest]
 				] as const
-			).map(([name, point]) => ({ name, when: when(point), value: value(point) })),
+			).flatMap(([name, point]) =>
+				point ? [{ name, when: named(point), value: value(point) }] : []
+			),
 			ticks: drawn.ticks.map((tick) => ({
 				y: (tick.y / HEIGHT) * 100,
 				text: degrees(tick.value, tick.digits, answer.climatology !== null)
@@ -95,7 +100,9 @@
 			unit: answer.climatology ? words.against(years(answer.climatology)) : words.celsius,
 			asOf: live.asOf(when(last)),
 			sources: [...new Set(used.map((r) => `${r.dataset_id} · ${r.credit_text}`))],
-			early: drawn.preliminary !== ''
+			early: points.some((point) => point.product_state === 'preliminary'),
+			partial: unfinished && words.partial(named(unfinished), unfinished.days!),
+			wholeOnly: points.some((point) => isPartial(point, answer.step))
 		};
 	});
 
@@ -181,6 +188,8 @@
 				{words.area}
 				{#if shown.monthly}{words.months}{/if}
 				{#if shown.early}{words.preliminary}{/if}
+				{#if shown.partial}{shown.partial}{/if}
+				{#if shown.wholeOnly}{words.wholeOnly}{/if}
 			</span>
 			<span class="stamp">
 				<StateMark state={shown.state} />

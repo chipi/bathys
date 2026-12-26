@@ -90,6 +90,34 @@ describe('a figure that arrives at run time', () => {
 	});
 });
 
+describe('rounding and the sign', () => {
+	const signed = (value: number) => degrees(value, 1, true);
+	const plain = (value: number) => degrees(value, 1, false);
+
+	it('rounds half away from zero and signs only what is not zero', () => {
+		expect([-0.05, -0.04, 0, -0, 0.04, 0.049, 0.05].map(signed)).toEqual([
+			'−0.1 °C',
+			'0.0 °C',
+			'0.0 °C',
+			'0.0 °C',
+			'0.0 °C',
+			'0.0 °C',
+			'+0.1 °C'
+		]);
+		expect([-0.05, -0.04, -0, 0.05].map(plain)).toEqual(['−0.1 °C', '0.0 °C', '0.0 °C', '0.1 °C']);
+	});
+
+	it('never writes a signed zero in a figure', () => {
+		for (const value of [-0.04, -0, 0, 0.04]) {
+			const figure = { ...anomaly, value, delta: value / 10 };
+			const shown = text(html({ figure, evidence: today.evidence }));
+
+			expect(shown).toContain('0.0 °C');
+			expect(shown).not.toMatch(/[-−+]0\.0+ /);
+		}
+	});
+});
+
 describe('asking a route', () => {
 	const settle = () => new Promise((done) => setTimeout(done, 0));
 

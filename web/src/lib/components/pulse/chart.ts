@@ -17,8 +17,9 @@ export interface Drawn {
 	zero: number | null;
 	// Indexes of the points whose dates are written under the chart.
 	dated: number[];
-	lowest: SeriesPoint;
-	highest: SeriesPoint;
+	// Of whole days and months; none where the only month held is not over.
+	lowest?: SeriesPoint;
+	highest?: SeriesPoint;
 }
 
 // Adding zero turns a rounded -0 into 0.
@@ -38,6 +39,13 @@ function ticksBetween(low: number, high: number): { value: number; digits: numbe
 	return found.length > 1 ? found : [low, high].map((value) => ({ value, digits: 2 }));
 }
 
+export function isPartial(point: SeriesPoint, step: 'day' | 'month'): boolean {
+	if (step !== 'month' || point.days === undefined) return false;
+	const month = new Date(point.day);
+	const length = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + 1, 0));
+	return point.days < length.getUTCDate();
+}
+
 export function draw(points: SeriesPoint[], step: 'day' | 'month'): Drawn {
 	const times = points.map((point) => Date.parse(point.day));
 	const span = times[times.length - 1] - times[0];
@@ -53,7 +61,9 @@ export function draw(points: SeriesPoint[], step: 'day' | 'month'): Drawn {
 	// A day or month that is not held is a break in the line, never a line across it.
 	const longest = (step === 'day' ? 1 : 31) * 86_400_000;
 	const joined = (i: number) => i > 0 && times[i] - times[i - 1] <= longest;
-	const early = (i: number) => points[i].product_state === 'preliminary';
+	const last = points.length - 1;
+	const early = (i: number) =>
+		points[i].product_state === 'preliminary' || (i === last && isPartial(points[i], step));
 
 	function path(light: boolean): string {
 		const parts: string[] = [];
@@ -70,15 +80,16 @@ export function draw(points: SeriesPoint[], step: 'day' | 'month'): Drawn {
 		return parts.join('');
 	}
 
-	const lowest = points[values.indexOf(Math.min(...values))];
-	const highest = points[values.indexOf(Math.max(...values))];
-	const last = points.length - 1;
+	const whole = points.filter((point) => !isPartial(point, step));
+	const wholeValues = whole.map((point) => point.value);
+	const lowest = whole[wholeValues.indexOf(Math.min(...wholeValues))];
+	const highest = whole[wholeValues.indexOf(Math.max(...wholeValues))];
 
 	return {
 		at,
 		line: path(false),
 		preliminary: path(true),
-		ticks: ticksBetween(lowest.value, highest.value).map((tick) => ({
+		ticks: ticksBetween(Math.min(...values), Math.max(...values)).map((tick) => ({
 			...tick,
 			y: y(tick.value)
 		})),

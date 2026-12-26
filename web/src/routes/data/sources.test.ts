@@ -3,9 +3,9 @@ import { describe, expect, it, vi } from 'vitest';
 import type { Datasets } from '#lib/api.ts';
 import type { Asked } from '#lib/components/ui/ask.ts';
 import { datasets } from '../../../tests/fixtures/ocean.ts';
-import { load } from './+page';
+import { load } from './+page.server';
 import Sources from './+page.svelte';
-import { listed, type SnapshotDataset } from './snapshot.ts';
+import { listed, type ShownDataset, type SnapshotDataset } from './snapshot.ts';
 
 // The two entries test_datasets.py expects of the export.
 const unread: SnapshotDataset = {
@@ -36,7 +36,7 @@ const sea: SnapshotDataset = {
 };
 
 const answered = (answer: Datasets): Asked<Datasets> => ({ phase: 'answered', answer });
-const page = (initial?: Asked<Datasets>, snapshot: SnapshotDataset[] = []) =>
+const page = (initial?: Asked<Datasets>, snapshot: ShownDataset[] = []) =>
 	render(Sources, { props: { data: { snapshot, initial } } }).body;
 const cells = (body: string) =>
 	[...body.matchAll(/<td[^>]*>(.*?)<\/td>/gs)].map((found) =>
@@ -45,6 +45,9 @@ const cells = (body: string) =>
 			.replace(/\s+/g, ' ')
 			.trim()
 	);
+const text = (body: string) => body.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+const headings = (body: string) =>
+	[...body.matchAll(/<th(?:\s[^>]*)?>(.*?)<\/th>/gs)].map((found) => found[1].trim());
 const EMPTY = 'The list of datasets is not available yet.';
 
 describe('the table of datasets', () => {
@@ -64,14 +67,7 @@ describe('the table of datasets', () => {
 	it('shows what the route answers where there is no snapshot', () => {
 		const body = page(answered(datasets));
 
-		expect(cells(body)).toEqual([
-			'sea',
-			'B',
-			'not listed',
-			'not listed',
-			'current 5 Mar 1999',
-			'not listed'
-		]);
+		expect(cells(body)).toEqual(['sea', 'B', 'current to 4 Mar 1999']);
 		expect(body).not.toContain(EMPTY);
 	});
 
@@ -80,7 +76,7 @@ describe('the table of datasets', () => {
 			const [held] = datasets.datasets;
 			const body = page(answered({ datasets: [{ ...held, state }] }));
 
-			expect(cells(body)[4]).toBe(`${state} 5 Mar 1999`);
+			expect(cells(body)[2]).toBe(`${state} to 4 Mar 1999`);
 		}
 	});
 
@@ -103,7 +99,7 @@ describe('the table of datasets', () => {
 			'B',
 			'test licence ↗',
 			'daily',
-			'current 5 Mar 1999',
+			'current to 4 Mar 1999',
 			'provider ↗'
 		]);
 		expect(body).toContain('href="https://example.org/sea"');
@@ -118,5 +114,47 @@ describe('the table of datasets', () => {
 	it('reads no snapshot where the file is not there', () => {
 		expect(listed({})).toEqual([]);
 		expect(load()).toEqual({ snapshot: [] });
+	});
+
+	it('dates freshness by the end of the period held, not by the retrieval', () => {
+		const [held] = datasets.datasets;
+		const late = { ...held, state: 'late' as const, retrieved_at: '1999-09-09T00:00:00Z' };
+
+		for (const snapshot of [[], [sea]]) {
+			const body = page(answered({ datasets: [late] }), snapshot);
+
+			expect(text(body)).toContain('late to 4 Mar 1999');
+			expect(body).not.toContain('9 Sept');
+			expect(body).not.toContain('9 Sep');
+		}
+	});
+
+	it('says retrieved where the route gives no period', () => {
+		const [held] = datasets.datasets;
+		const body = page(answered({ datasets: [{ ...held, period_end: null }] }));
+
+		expect(text(body)).toContain('current retrieved 5 Mar 1999');
+	});
+
+	it('has the columns the route can fill, and promises no more, without a snapshot', () => {
+		const body = page(answered(datasets));
+
+		expect(headings(body)).toEqual(['Source', 'Provider', 'Freshness']);
+		expect(cells(body)).toHaveLength(3);
+		expect(body).not.toMatch(/licence|where to get it|not listed/);
+	});
+
+	it('has all six columns and the whole promise with one', () => {
+		const body = page(answered(datasets), [sea]);
+
+		expect(headings(body)).toEqual([
+			'Source',
+			'Provider',
+			'Licence',
+			'Cadence',
+			'Freshness',
+			'Get it'
+		]);
+		expect(body).toContain('under which licence, and where to get it');
 	});
 });

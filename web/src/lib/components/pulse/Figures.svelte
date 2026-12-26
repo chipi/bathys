@@ -39,6 +39,7 @@
 					evidence={asked.phase === 'answered' ? asked.answer.evidence : []}
 					source={words.source}
 					baseline
+					band={live.band}
 					onretry={at === 0 ? () => attempt++ : undefined}
 				/>
 			</li>

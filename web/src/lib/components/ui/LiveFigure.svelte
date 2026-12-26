@@ -14,10 +14,21 @@
 		source?: string;
 		// Where the label does not already name the period an anomaly is measured against.
 		baseline?: boolean;
+		// The area a mean is over, where the label does not name it.
+		band?: string;
 		onretry?: () => void;
 	}
 
-	let { phase, label, figure, evidence = [], source, baseline = false, onretry }: Props = $props();
+	let {
+		phase,
+		label,
+		figure,
+		evidence = [],
+		source,
+		baseline = false,
+		band,
+		onretry
+	}: Props = $props();
 
 	const id = $props.id();
 
@@ -74,6 +85,7 @@
 		{words.asOf(shown.day)}{baseline && shown.against ? ` · ${shown.against}` : ''}
 		· {shown.source.dataset_id} · {shown.source.credit_text}
 	</span>
+	{#if band}<span class="stamp">{band}</span>{/if}
 	<div class="drawer open" popover="auto" {id} role="dialog" aria-label={words.drawer}>
 		<div class="drawer-in">
 			<button

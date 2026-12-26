@@ -7,6 +7,8 @@ export function shortDay(iso: string): string {
 	}).format(new Date(iso.length === 10 ? `${iso}T00:00:00Z` : iso));
 }
 
+// Halves round away from zero, and a sign is written only for what does not round to zero: "−0.0"
+// would claim a direction that the digits shown do not.
 export function degrees(value: number, digits: number, signed: boolean): string {
 	const text = new Intl.NumberFormat('en-GB', {
 		minimumFractionDigits: digits,

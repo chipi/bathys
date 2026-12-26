@@ -14,9 +14,24 @@ export interface SnapshotDataset {
 	retrieved_at: string | null;
 }
 
+// What the table shows of an entry, and so all that a page may carry of it.
+export type ShownDataset = Pick<
+	SnapshotDataset,
+	'provider' | 'dataset_id' | 'title' | 'licence' | 'licence_url' | 'cadence' | 'landing_url'
+>;
+
 // A row stands in the table only for a source whose terms are read (UXS-009).
-export function listed(found: Record<string, SnapshotDataset[]>): SnapshotDataset[] {
+export function listed(found: Record<string, SnapshotDataset[]>): ShownDataset[] {
 	return Object.values(found)
 		.flat()
-		.filter((entry) => entry.show === 'yes');
+		.filter((entry) => entry.show === 'yes')
+		.map(({ provider, dataset_id, title, licence, licence_url, cadence, landing_url }) => ({
+			provider,
+			dataset_id,
+			title,
+			licence,
+			licence_url,
+			cadence,
+			landing_url
+		}));
 }

@@ -71,4 +71,8 @@ describe('the ocean today', () => {
 		expect(order(none)).toEqual([]);
 		expect(text(none)).toContain('No figure is loaded yet.');
 	});
+
+	it('names the band each mean is over', () => {
+		expect(text(block(answered(today))).match(/Mean, 60°S to 60°N/g)).toHaveLength(2);
+	});
 });

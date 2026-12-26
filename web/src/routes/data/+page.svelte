@@ -4,14 +4,19 @@
 	import { shortDay } from '#lib/components/ui/format.ts';
 	import StateMark from '#lib/components/ui/StateMark.svelte';
 	import { data as words, live as liveWords } from '#lib/strings/index.ts';
-	import type { SnapshotDataset } from './snapshot.ts';
+	import type { ShownDataset } from './snapshot.ts';
 
 	const text = words.sources;
 
 	// `initial` is what a test renders in place of an answer: no request runs on the server.
 	let {
 		data = { snapshot: [] }
-	}: { data?: { snapshot: SnapshotDataset[]; initial?: Asked<Datasets> } } = $props();
+	}: { data?: { snapshot: ShownDataset[]; initial?: Asked<Datasets> } } = $props();
+
+	// Only the snapshot knows a licence, a cadence and a provider's page.
+	const whole = $derived(data.snapshot.length > 0);
+	const line = $derived(whole ? text.line : text.bareLine);
+	const columns = $derived(whole ? text.columns : text.bareColumns);
 
 	let answered = $state<Asked<Datasets> | null>(null);
 	let attempt = $state(0);
@@ -46,13 +51,13 @@
 
 <svelte:head>
 	<title>{text.title}</title>
-	<meta name="description" content={text.line} />
+	<meta name="description" content={line} />
 </svelte:head>
 
 <main class="sources" data-reg="3">
 	<header class="src-head">
 		<h1>{words.pages.sources}</h1>
-		<p>{text.line}</p>
+		<p>{line}</p>
 	</header>
 
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex (the keyboard has to reach a box that scrolls) -->
@@ -60,7 +65,7 @@
 		<table class="data src-table">
 			<thead>
 				<tr>
-					{#each text.columns as column (column)}
+					{#each columns as column (column)}
 						<th>{column}</th>
 					{/each}
 				</tr>
@@ -71,34 +76,48 @@
 						<tr>
 							<td>{source}</td>
 							<td>{provider}</td>
-							<td>
-								{#if entry?.licence_url}
-									<a href={entry.licence_url} rel="noopener">{entry.licence} {words.leaves}</a>
-								{:else}
-									{entry?.licence ?? text.notListed}
-								{/if}
-							</td>
-							<td class="mono">{entry?.cadence ?? text.notListed}</td>
+							{#if whole}
+								<td>
+									{#if entry?.licence_url}
+										<a href={entry.licence_url} rel="noopener">{entry.licence} {words.leaves}</a>
+									{:else}
+										{entry?.licence ?? text.notListed}
+									{/if}
+								</td>
+								<td class="mono">{entry?.cadence ?? text.notListed}</td>
+							{/if}
 							<td class="mono">
 								{#if held}
 									<StateMark state={held.state} />
-									<time datetime={held.retrieved_at}>{shortDay(held.retrieved_at)}</time>
+									{#if held.period_end}
+										<span
+											>{text.upTo}
+											<time datetime={held.period_end}>{shortDay(held.period_end)}</time></span
+										>
+									{:else}
+										<span
+											>{text.retrieved}
+											<time datetime={held.retrieved_at}>{shortDay(held.retrieved_at)}</time></span
+										>
+									{/if}
 								{:else}
 									<StateMark state="unavailable" />
 								{/if}
 							</td>
-							<td>
-								{#if entry?.landing_url}
-									<a
-										href={entry.landing_url}
-										rel="noopener"
-										aria-label={words.leavesLabel(text.getFrom(source))}
-										>{text.getIt} {words.leaves}</a
-									>
-								{:else}
-									{text.notListed}
-								{/if}
-							</td>
+							{#if whole}
+								<td>
+									{#if entry?.landing_url}
+										<a
+											href={entry.landing_url}
+											rel="noopener"
+											aria-label={words.leavesLabel(text.getFrom(source))}
+											>{text.getIt} {words.leaves}</a
+										>
+									{:else}
+										{text.notListed}
+									{/if}
+								</td>
+							{/if}
 						</tr>
 					{/each}
 				</tbody>

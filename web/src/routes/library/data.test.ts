@@ -11,7 +11,7 @@ import * as colophonRoute from '../colophon/+page.server';
 import Colophon from '../colophon/+page.svelte';
 import * as creditsRoute from '../credits/+page.server';
 import Credits from '../credits/+page.svelte';
-import * as dataRoute from '../data/+page';
+import * as dataRoute from '../data/+page.server';
 import Sources from '../data/+page.svelte';
 import * as libraryRoute from './+page.server';
 import Library from './+page.svelte';

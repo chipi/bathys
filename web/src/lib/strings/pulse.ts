@@ -1,6 +1,7 @@
 export const pulse = {
 	line: 'The ocean now, set in its record since 2020.',
 	orbit: 'Sea surface anomaly',
+	orbitSst: 'Sea surface temperature',
 	figures: {
 		sst_anomaly: 'Global mean anomaly',
 		sst: 'Global mean sea surface temperature'
@@ -11,12 +12,12 @@ export const pulse = {
 	seriesName: 'Series',
 	series: { anomaly: 'Anomaly', sst: 'Temperature' },
 	charts: {
-		anomaly: 'Global mean anomaly, day by day',
-		sst: 'Global mean sea surface temperature, day by day'
+		anomaly: 'Global mean anomaly, day by day, 60°S\u00a0to\u00a060°N',
+		sst: 'Global mean sea surface temperature, day by day, 60°S\u00a0to\u00a060°N'
 	},
 	monthly: {
-		anomaly: 'Global mean anomaly, month by month',
-		sst: 'Global mean sea surface temperature, month by month'
+		anomaly: 'Global mean anomaly, month by month, 60°S\u00a0to\u00a060°N',
+		sst: 'Global mean sea surface temperature, month by month, 60°S\u00a0to\u00a060°N'
 	},
 	noPoints: 'No values are held for this range.',
 	area: 'Mean of the ocean from 60°S to 60°N, weighted by area.',
@@ -24,6 +25,10 @@ export const pulse = {
 	celsius: '°C.',
 	preliminary: 'The lighter line is preliminary data.',
 	months: 'One point for each calendar month, the mean of the days held in it.',
+	soFar: (month: string) => `${month} so far`,
+	partial: (month: string, days: number) =>
+		`${month}: the lighter end of the line, the mean of ${days} ${days === 1 ? 'day' : 'days'}.`,
+	wholeOnly: 'Highest and lowest are of whole months.',
 	summary: (of: string, direction: string) => `${of}. ${direction}`,
 	direction: (first: string, from: string, last: string, to: string) =>
 		`It begins at ${first} (${from}) and ends at ${last} (${to}).`,
