@@ -90,6 +90,9 @@ these notes hold the evidence behind them. The decision record is
 | [2026-12-25-science-article-why-the-sea-is-salty-review.md](2026-12-25-science-article-why-the-sea-is-salty-review.md) | Scientific review of the science article "Why the sea is salty": statement-by-statement verdicts, replacements, omissions, pictures | Science article "Why the sea is salty" |
 | [2026-12-26-story-coral-triangle.md](2026-12-26-story-coral-triangle.md) | Source pack for a story on why the shallow seas of the Coral Triangle hold more kinds of life than any others: the gate, a numbers ledger, five linked ideas with verdicts, the exhibits, what is not known | The story, not yet written |
 | [2026-12-26-story-heatwave-baseline.md](2026-12-26-story-heatwave-baseline.md) | Source pack for a possible story on whether the temperature at which heat harms sea life has moved with the warming; the gate is met only on a generous count; a companion article on baselines | The owner's decision on the story |
+| [2026-12-26-story-galapagos-endemics.md](2026-12-26-story-galapagos-endemics.md) | Source pack for a story from the Galápagos endemic species: the gate passes on what decides how far the Galápagos penguin climbs back after an El Niño. | The Galápagos penguin story |
+| [2026-12-26-mobula-sea-of-cortez.md](2026-12-26-mobula-sea-of-cortez.md) | Source pack on Munk's devil rays in the Sea of Cortez: the gate fails, so a feature article; what is counted and what is only suggested about the gatherings and the leaping. | A feature article on the devil rays |
+| [2026-12-26-marlin-magdalena-bay.md](2026-12-26-marlin-magdalena-bay.md) | Source pack on striped marlin hunting sardine schools off Magdalena Bay: a narrow pass at the gate on what decides whose turn it is. | The Magdalena Bay piece |
 
 Repo analyses were made by subagents reading code and docs; none of the
 repos was built or run. Their reports are kept as written, so they
