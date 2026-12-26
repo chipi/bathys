@@ -1,5 +1,9 @@
 # A sourced position for every place in the Atlas
 
+> 2026-12-26 · The three vent positions no longer come from InterRidge (D134): Lucky Strike and Menez Gwen cite
+> Duperron et al. 2006, Rainbow cites Fouquet et al. 1998. The rows below record the earlier state; the sources are in
+> [the positions note](../../research/2026-12-26-vent-positions-sources.md).
+
 The mock-up holds 23 places: 18 full records and 5 places that are named only. One full record, `heatwave`, is marked
 `sample: true` and is left out. Of the other 22, 19 have a sourced position, one is a moving float with no single
 position, and two are not sourced. Every source was opened and read on 2026-12-25, as a page, a file or an API

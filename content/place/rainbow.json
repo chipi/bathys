@@ -8,7 +8,7 @@
     "lat": 36.23,
     "precision": "The vent field",
     "sources": [
-      "s1"
+      "s3"
     ]
   },
   "curio": "Named beside Lucky Strike.",
@@ -17,16 +17,16 @@
   "card": [],
   "sources": [
     {
-      "id": "s1",
-      "label": "Beaulieu and Szafrański 2020, InterRidge vent fields database 3.4, PANGAEA (CC BY-NC-SA 4.0)",
-      "url": "https://doi.org/10.1594/PANGAEA.917894",
-      "kind": "programme"
-    },
-    {
       "id": "s2",
       "label": "OSPAR Commission 2008, case report: Oceanic ridges with hydrothermal vents/fields",
       "url": "https://www.ospar.org/site/assets/files/1892/oceanic_ridges_hydrothermal_vents.pdf",
       "kind": "agency"
+    },
+    {
+      "id": "s3",
+      "label": "Fouquet and others (Flores scientific team) 1998, InterRidge News: FLORES diving cruise with the Nautile near the Azores, first dives on the Rainbow field",
+      "url": "https://archimer.ifremer.fr/doc/00070/18133/15681.pdf",
+      "kind": "paper"
     }
   ],
   "relations": []

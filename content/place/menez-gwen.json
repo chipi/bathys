@@ -4,11 +4,11 @@
   "kind": "vent",
   "where": "South-west of the Azores",
   "position": {
-    "lon": -31.525,
-    "lat": 37.8417,
-    "precision": "The vent field; a gazetteer's landform of the same name lies about 4.7 km away",
+    "lon": -31.52,
+    "lat": 37.85,
+    "precision": "The vent field, given to the nearest minute of arc; a gazetteer's landform of the same name lies about 5.7 km away",
     "sources": [
-      "s1"
+      "s3"
     ]
   },
   "curio": "Named beside Lucky Strike.",
@@ -17,16 +17,16 @@
   "card": [],
   "sources": [
     {
-      "id": "s1",
-      "label": "Beaulieu and Szafrański 2020, InterRidge vent fields database 3.4, PANGAEA (CC BY-NC-SA 4.0)",
-      "url": "https://doi.org/10.1594/PANGAEA.917894",
-      "kind": "programme"
-    },
-    {
       "id": "s2",
       "label": "OSPAR Commission 2008, case report: Oceanic ridges with hydrothermal vents/fields",
       "url": "https://www.ospar.org/site/assets/files/1892/oceanic_ridges_hydrothermal_vents.pdf",
       "kind": "agency"
+    },
+    {
+      "id": "s3",
+      "label": "Duperron and others 2006, Environmental Microbiology: A dual symbiosis shared by two mussel species from hydrothermal vents along the northern Mid-Atlantic Ridge",
+      "url": "https://archimer.ifremer.fr/doc/00000/1864/1494.pdf",
+      "kind": "paper"
     }
   ],
   "relations": []

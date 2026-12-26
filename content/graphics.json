@@ -289,7 +289,7 @@
   },
   "sketch-blue-whales": {
     "file": "img/graphics/sketch-blue-whales.jpg",
-    "aspect": 2.43,
+    "aspect": 2.326,
     "style": "ink and wash diagram",
     "tool": "image model",
     "date": "2026-12-26",
@@ -301,14 +301,14 @@
         "Cold, rich water bulges up under a thin warm layer. Blue whales gather mostly on its western side, where krill are thick"
       ]
     ],
-    "note": "Schematic, not to scale: the dome is hundreds of kilometres across, and krill are drawn far larger than life. The krill and the whales are drawn over the crest to fit the frame; in the sea, krill live mostly 50 to 200 m down and gather west of the crest.",
+    "note": "Schematic, not to scale. West is on the left. The dome is hundreds of kilometres across, krill are drawn far larger than life and live mostly 50 to 200 m down, and a blue whale's baleen is black, not pale as drawn.",
     "reference": {
       "file": "Balaenoptera musculus NOAA.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:Balaenoptera_musculus_NOAA.jpg",
       "licence": "Public domain"
     },
     "modifications": [
-      "Corrected on 2026-12-26 from the drawing of 2026-12-24: the krill are redrawn below the surface, in front of the feeding whale, and no longer at the surface above the dome."
+      "Corrected on 2026-12-26 from the drawing of 2026-12-24: the krill are redrawn below the surface, in front of the feeding whale, and no longer at the surface above the dome. Corrected again the same day: the krill and the feeding whale are moved to the western flank of the dome, and the drawing is enlarged."
     ]
   },
   "diver": {

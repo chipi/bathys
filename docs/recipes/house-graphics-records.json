@@ -299,12 +299,12 @@
   },
   "sketch-blue-whales": {
     "model": "nano_banana_3",
-    "job_id": "5d41032b-9eb0-43fd-adc2-3396c165926d",
+    "job_id": "a696f77d-cfb7-49e4-ac11-32783c3a89b3",
     "prompt": "A single wide explanatory natural-history illustration: an underwater cross-section of the open tropical ocean showing an upwelling dome, in fine dark ink line drawing with a restrained two-colour wash of deep ocean blue-grey and soft pale teal, with small accents of warm coral-orange, in the manner of a modern editorial magazine science plate. A thin layer of warm pale-teal surface water lies over cold deep blue-grey water; in the centre the boundary between them bulges upward into a broad smooth dome that almost reaches the surface. Where the dome nears the surface the water is filled with a dense cloud of tiny coral-orange krill. Two adult blue whales (Balaenoptera musculus: very long slender mottled blue-grey bodies, tiny dorsal fins set far back, broad flat heads) seen from the side, one lunging open-mouthed with expanded throat pleats into the krill, the other approaching. Calm sea surface and open sky above, no land. Soft irregular watercolour edges fading into plain flat cream paper (#f4efe4). Absolutely no text, no letters, no numbers, no labels, no arrows, no frames, no border.",
-    "check": "Corrected version. By eye: the surface is clear; the krill form a cloud below the surface on the dome, in front of the lunging whale's mouth. They sit on the crest, not clearly west of it. Lower resolution than the earlier file (1555 px wide against 2200). Not yet checked independently. Independent check, 2026-12-26: fails on where the krill are: the swarm and the feeding whale sit on the crest of the dome, while krill gather west of it. Not redrawn; the served note now says the animals are drawn over the crest to fit the frame. Both lobes of the flukes show, as in the agency's own illustration, and are accepted as drawn.",
+    "check": "Second correction. Independent check, 2026-12-26: use with a note. The krill swarm sits below the surface on the western flank (99% of it left of the crest), the whale lunges into it, the surface is clear and the dome stays under a thin warm layer. Long slender bodies, small dorsal fins about 72% of the way back, mottled blue-grey: match the agency's illustration. Weak points: the baleen is tan where it is black in life (the served note says so); the throat pouch and gape are smaller than a real lunge; the lunging whale's head alone could pass for a fin or minke whale; both fluke lobes show, as in the reference; the flippers are a little long. Not judged: the head from above.",
     "checked_by": "An independent reader, 2026-12-26",
     "modifications": [
-      "trimmed top and bottom",
+      "enlarged",
       "resized to 2200 px wide"
     ],
     "reference": {
@@ -314,13 +314,16 @@
     },
     "corrected_from_job_id": "45ab321f-c352-42d3-af49-7020599e2a26",
     "correction_job_ids": [
-      "5d41032b-9eb0-43fd-adc2-3396c165926d"
+      "5d41032b-9eb0-43fd-adc2-3396c165926d",
+      "a696f77d-cfb7-49e4-ac11-32783c3a89b3"
     ],
     "correction": "The krill were drawn at the sea surface above the dome; the first review says they live mostly 50 to 200 m down and west of the crest. Corrected by editing the earlier drawing with an instruction naming only this fault (D117).",
-    "correction_attempt_2": {
-      "job_id": "a696f77d-cfb7-49e4-ac11-32783c3a89b3",
+    "corrected_from_job_id_2": "5d41032b-9eb0-43fd-adc2-3396c165926d",
+    "correction_2": "The krill and the feeding whale sat on the crest of the dome. Corrected by editing the drawing with an instruction naming only this fault (D145).",
+    "enlargement": {
+      "job_id": "e64be8a8-b9ab-4f6c-b5e6-7be1abb99c9b",
       "date": "2026-12-26",
-      "result": "Not yet in use. Asked to move the krill and the lunging whale to the left flank of the dome; by eye both now sit left of the crest and the crest is empty. Waits for an independent check before it replaces the served file."
+      "result": "Enlarged and resized to 2200 px wide (D146). The enlarged file itself has not been checked independently; the check below was made on the corrected drawing before enlargement."
     }
   },
   "diver": {
