@@ -168,6 +168,11 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D158 | May the old unnamed volume of the development database be deleted, the data being verified on the named one and backed up? | "Yes" (owner, 2026-12-26). Deleted; the observation table reads the same 5,171,400 rows after it | `ocean/compose.yml` |
 | D159 | Which of the two official wordings of the Argo acknowledgement? | "On Argo go with suggestion" (owner, 2026-12-26): the programme's own page, "International Argo Program", with the DOI after it | RFC-014, "The Argo credit"; `ocean/bathys_ocean/argo.py` |
 | D160 | What settles the licence of Bathys's drawings (D143)? | "let's make sure our drawings are not full copies of some photos and we are good" (owner, 2026-12-26): each drawing is compared with the photographs it was checked against; one that does not copy a photograph is recorded as CC BY 4.0 and committed. The coordinating session's reading: a drawing that does copy one, or was made from one as input, is redrawn or relicensed, and is put to the owner | `content/graphics.json`; house-graphics recipe |
+| D161 | May the one migration test change for the detection tables, as it did for the floats (D156)? | "Yes to changing that migration test" (owner, 2026-12-26) | `ocean/tests/test_migrations.py` |
+| D162 | Which reefs do bleaching alerts cover, after the two reads on reef inventories (D131)? | "1 ok, but then let's revisit our own list and make it somewhat extended" (owner, 2026-12-26): alerts cover Bathys's own reef places in V1, and that list, two reefs today, is extended; a combined open list of the world's reefs is V2 work | RFC-012; `content/place/` |
+| D163 | The heatwave share is dated some days back because the newest days are not final (D122). How far, and what is said? | "2 yes, why not say week back?" (owner, 2026-12-26): the figure is the one for the day a week back, seven days and not six, and its evidence says it can change once when the provider's final file replaces a preliminary one. Replaces the six days of D122 | RFC-003; `ocean/bathys_ocean/method_params.py`; UXS-003; UXS-007 |
+| D164 | An event that began before 2020 (D121): what is shown? | "3 yes" (owner, 2026-12-26): its true start and its day count; the day-by-day line starts on 1 January 2020 | RFC-003; TA §contracts |
+| D165 | The marine iguana plate and the scalloped hammerhead plate, whose corrections missed (D145, D157) | "4 draw them again" (owner, 2026-12-26): both are drawn afresh, checked against their references before use | house-graphics records |
 
 ## Already said by the owner, found when the writers asked
 
@@ -235,6 +240,7 @@ same thing. Grouped by what they hold up; asked in this order.
 
 ## Changelog
 
+- 2026-12-26 · D161 to D165: the migration test, the reef list, a week back for the heatwave share, events from before 2020, two plates drawn again.
 - 2026-12-26 · D158 to D160: the old database volume, the Argo wording, and what settles the drawings' licence.
 - 2026-12-26 · D119 to D157: the owner answered the morning list of 26 December as ten surveys. O104, O108, O109 and O110 are decided by D119, D127, D129 and D128 and leave the open list.
 - 2026-12-25 · D89 to D95 written into the documents. Closed: O100 (D91), O101 (D89), O103 (D94). O96 and O97 answered
