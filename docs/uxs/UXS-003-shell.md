@@ -1,6 +1,6 @@
 # UXS-003 — The shell and the Science Lens
 
-> **Status** · Draft v0.6 · 2026-12-26  
+> **Status** · Draft v0.7 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/mockup.js`, `base.css`, `flavors.css`,
 > read on the pages of `web/mockup/`)  
 > **IA anchor** · IA §topbar-patterns/global-bar · IA §topbar-patterns/mobile-bottom-bar · IA §shell-regions ·
@@ -215,7 +215,8 @@ The pages Part 1 builds differ from this contract as listed. The list is what th
 of 2026-12-25) and the code shows; the document has not been verified against the built pages.
 
 - One flavour of the mock-up's styles is carried over; the other two and the tour player are not.
-- Globe and Pulse are placeholder pages. A destination no route serves is shown without a link.
+- Globe is a placeholder page. Pulse is built in part: two figures and a series chart, with no events listed
+  (TA §components/web-app). A destination no route serves is shown without a link.
 - Search is built (RFC-012); with scripts off the header's search button does nothing.
 - The Science Lens marks the first occurrence of each term, on no Science page; 32 pages have no mark and 21 entry
   pages have marks only behind the open panel (D43 not met; TA §components/science-lens).
@@ -224,6 +225,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.7 · 2026-12-26 · "As built": Pulse is built in part and no longer a placeholder. The contract is unchanged.
 - v0.6 · 2026-12-26 · "As built": where Part 1's pages differ. The contract is unchanged.
 - v0.5 · 2026-12-25 · Consolidation (D60): the Lens note leads to a science
   article; the mock-up's strings still say "chapter".

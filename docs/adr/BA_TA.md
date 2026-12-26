@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.21 · 2026-12-26  
+> **Status** · v0.22 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -109,8 +109,9 @@ serves, every page prerendered:
 
 | Address | What it is |
 |---|---|
-| `/` | Home: the lead story, featured pieces chosen by the most linked entry of a kind, real counts, and the ocean-today figures in their unavailable state. No globe picture: it has no record |
-| `/globe`, `/pulse` | A page that says the surface comes in a later part |
+| `/` | Home: the lead story, featured pieces chosen by the most linked entry of a kind, real counts, and "The ocean today", read from route 1 in the browser. No globe picture: it has no record |
+| `/globe` | A page that says the surface comes in a later part |
+| `/pulse` | The first half of Pulse: two figures from route 1, one series chart from route 2 with its range and series choices, and a line saying marine heatwaves are not listed yet |
 | `/atlas`, `/atlas/{kind}` | The index and the five catalogues. An entry reached directly fetches its catalogue's cards from `/index/{kind}.json` |
 | `/atlas/{kind}/{id}` | One page per catalogue file, shown as the panel: facts, relations, pictures, sources; a place page also calls route 8 |
 | `/atlas/place/{id}/story` | A feature article: plate, sketch, scale figure, month strip and route map on a plain ground |
@@ -125,9 +126,29 @@ serves, every page prerendered:
 
 Not built of Part 1's surfaces: the full-screen gallery, videos, "Here today",
 record counts, the Atlas index's ocean and depth filters, picture zoom, and the
-locator globe beside a route map. A "See it now" box of a science article says
-its figure is unavailable and shows no sample. A destination no route serves is
-shown without a link, since a dead link fails the prerender.
+locator globe beside a route map. A destination no route serves is shown
+without a link, since a dead link fails the prerender.
+
+**Figures read at run time.** The files named are in `web/src/lib/components/`.
+None of these calls sends a baseline.
+
+| Where | Reads | Shows | Not there |
+|---|---|---|---|
+| Home, "The ocean today" (`home/OceanToday.svelte`) | Route 1 | The anomaly and the temperature, and a link to Pulse | The heatwave area share is always marked unavailable; no chart of the record |
+| Pulse, figures (`pulse/Figures.svelte`) | Route 1 | The same two figures, each with its baseline where it has one | Any third or fourth figure |
+| Pulse, chart (`pulse/SeriesChart.svelte`) | Route 2, `sst_anomaly_global` or `sst_global` | 30 days, 1 year (the default) or since 2020, of the anomaly (the default) or the temperature, chosen by `range` and `series` in the address. Since 2020 asks from 2020-01-01; the others ask for no window, and 30 days is cut in the browser. Preliminary data and an unfinished month are drawn lighter | The globe picture, whose place the chart takes; the events table and its baseline switch; "This month in the ocean"; the method block |
+| "See it now" of a science article (`science/SeeItNow.svelte`) | Route 1, only for a row whose label is exactly one of two: the temperature and the anomaly, 60°S to 60°N | Those two figures | Every other row is marked unavailable, with no value |
+
+The two figures of a block are one `ui/LiveFigure.svelte` each, and they and the
+chart show:
+
+| State | A figure | The chart |
+|---|---|---|
+| Prerendered, or no script | The unavailable mark; on Home and Pulse also "OISST v2.1" | The unavailable mark and "OISST v2.1" |
+| Loading | "Loading" | "Loading" |
+| Error: no answer in time, an error status, or an answer of another shape | "Data unavailable"; one "Try again" for the block | "Data unavailable" and "Try again" |
+| Current or late | Value, the change on a week earlier where served, the state mark, date, dataset and credit, and the evidence drawer | The line, the state mark, date, datasets and credits |
+| Unavailable | "No value is held." (also without the value's evidence record), or "No value is served." | "No values are held for this range." |
 
 The loaders are `web/src/lib/server/`: `files.ts` reads `content/` (or
 `BATHYS_CONTENT_DIR`) once per build and fails on a folder `kinds.json` does not
@@ -144,8 +165,9 @@ still to be written, and gives a science article, story or feature article with
 no recorded review no page, link or search record.
 
 One module calls routes (`web/src/lib/api.ts`), always on the page's own origin,
-with an 8 s limit and a "Try again" button. It always sends
-`baseline=1982-2011`: reading the reader's choice from the address is not built.
+with an 8 s limit, and a failed call offers a "Try again" button. The calls for a
+place's timeline and for an event send `baseline=1982-2011`: reading the
+reader's choice from the address is not built.
 
 A file that breaks its schema, or a folder with no schema, fails the web build
 (tests in `web/tests/build.test.ts` and
@@ -1699,6 +1721,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.22 · 2026-12-26 · §components/web-app follows the pages that read live routes: Home's "The ocean today", the
+  first half of `/pulse` and two rows of "See it now", with what each shows in each state; which calls send a baseline.
 - v0.21 · 2026-12-26 · Brought to the code: route 21 names the job of each of its two daily datasets; route 10 is
   in the served list and reads `ocean_run`; the counts of tables, revisions and routes; `argo-index` in the
   commands and `argo.index` in the job names; how the Sources page reads route 21 and the snapshot; what search
