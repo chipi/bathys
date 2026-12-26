@@ -94,6 +94,8 @@ nav:
       - "House graphics": recipes/house-graphics.md
       - "Catalogue entry": recipes/catalogue-entry.md
       - "Picking pictures": recipes/picking-pictures.md
+      - "Glossary term": recipes/glossary-term.md
+      - "Connecting content": recipes/connecting-content.md
   - Prototypes: prototypes.md
   - Work in progress:
       - wip/index.md
