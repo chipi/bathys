@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.38 · 2026-12-26  
+> **Status** · v0.39 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -1747,6 +1747,7 @@ used.
 | RFC-016 | Development and operations | Draft v0.11 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.8 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.5 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
+| RFC-019 | The media store: where picture files and their masters live, and how a build gets them | Draft v0.2 | ADR (pending) | Part 1, the static site | none |
 
 ### Questions closed by a part of the build or a test
 
@@ -1805,6 +1806,7 @@ RFC row here.
 
 ## Changelog
 
+- v0.39 · 2026-12-26 · §map: RFC-019, the media store.
 - v0.38 · 2026-12-26 · A dataset holds a short name (`short_name`, migration `ocean_0014`): the evidence record, route
   21, the dataset snapshot and the `ocean_dataset` table carry it, and a live figure prints it (D206).
 - v0.37 · 2026-12-26 · §contracts/curated-files and §constraints/every-fact-has-a-source: the Content workflow runs the

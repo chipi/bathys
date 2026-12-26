@@ -223,6 +223,7 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D213 | 2026-12-26 | Unfinished things are marked in one way: the word TODO in capitals, then what has to be done. Every such note on the site and in the content is reworded to that form and given a category. All of them are then solved in one pass: it is not acceptable to leave them | every surface; a TODO list |
 | D214 | 2026-12-26 | The owner's photographs are placed from what the owner's site gives (the trip: a region and a year) and from what is seen in the picture. The owner is asked only where there is real doubt, not photograph by photograph | `content/pictures.json`; `docs/recipes/picking-pictures.md` |
 | D215 | 2026-12-26 | The Stack test of the room Pulse holds for its figures asks for 390 px, not 540: the block is shorter now that a figure shows only its source's name (D206), and it holds the same height waiting and loaded | `stack/tests/stack.spec.mjs` |
+| D216 | 2026-12-26 | Picture files that are not ours to publish live in a private repository on GitHub, one for each project, and the existing build and deploy flow takes them from there. Bathys is the pilot and the design also fits Orrery. Masters are kept from now on. An RFC compares the ways and the tools first, and an independent review reads it | RFC-019; ADR-004; D24; the picture recipes |
 
 ## Already said by the owner, found when the writers asked
 
