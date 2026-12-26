@@ -8,6 +8,7 @@ from . import (
     areas,
     datasets_routes,
     days,
+    event_list,
     events,
     floats_routes,
     maps,
@@ -19,6 +20,7 @@ router = APIRouter(prefix="/ocean", tags=["ocean"])
 router.include_router(maps.router)
 router.include_router(timeline.router)
 router.include_router(areas.router)
+router.include_router(event_list.router)
 router.include_router(events.router)
 router.include_router(datasets_routes.router)
 router.include_router(series_routes.router)

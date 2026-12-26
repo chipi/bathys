@@ -7,7 +7,7 @@ from typing import Any, Literal
 
 from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, model_serializer
-from sqlalchemy import and_, select
+from sqlalchemy import and_, or_, select
 from sqlalchemy.engine import Connection
 
 # Other modules and tests import these from here.
@@ -19,11 +19,13 @@ from .common import (  # noqa: F401
     NO_STORE,
     read,
 )
+from .events import detected_state
 from .tables import (
     ocean_curated_record as record,
     ocean_curated_relation as relation,
     ocean_dataset as dataset,
     ocean_event as event,
+    ocean_event_place as event_place,
     ocean_evidence as evidence,
     ocean_import,
 )
@@ -102,6 +104,7 @@ def _events(conn: Connection, place_id: str, baseline: str) -> tuple[list[Entry]
         relation.c.from_id == place_id,
         relation.c.to_kind == "region",
     )
+    found = select(event_place.c.event_id).where(event_place.c.place_id == place_id)
     stmt = (
         select(
             event.c.event_id,
@@ -114,7 +117,7 @@ def _events(conn: Connection, place_id: str, baseline: str) -> tuple[list[Entry]
         # A dataset with no row, or one not cleared, is never returned (rights-never-inferred).
         .join(dataset, and_(dataset.c.dataset_id == evidence.c.dataset_id, dataset.c.show == "yes"))
         .where(
-            event.c.region_id.in_(regions),
+            or_(event.c.region_id.in_(regions), event.c.event_id.in_(found)),
             event.c.baseline.in_((baseline, "")),
             event.c.status != "retracted",
         )
@@ -144,10 +147,9 @@ def place_timeline(
             _curated_entries(conn, place_id) + events, key=lambda e: (e.day, e.kind, e.ref_id)
         )[-MAX_ENTRIES:]
         shown = {e.evidence_id for e in entries}
-        # "late" needs the run record of RFC-001, which does not exist yet.
         return Timeline(
             baseline=baseline,
-            state="current",
+            state=detected_state(conn, baseline),
             entries=entries,
             evidence=[item for item in used if item.id in shown],
         )

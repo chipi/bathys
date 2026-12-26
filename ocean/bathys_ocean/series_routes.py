@@ -1,7 +1,7 @@
 """Route 1 (today's figures) and route 2 (a series) of TA §contracts/route-table.
 
-The figures and series are those of the global band (``series.py``). No heatwave figure is here:
-nothing detects one yet.
+The series and the temperature figures are those of the global band (``series.py``). The share of
+the ocean in a marine heatwave is read from the detected days.
 """
 
 from __future__ import annotations
@@ -14,16 +14,19 @@ from pydantic import BaseModel, model_serializer
 from sqlalchemy import and_, func, Select, select
 from sqlalchemy.engine import Connection
 
-from . import oisst, series
+from . import method_params, oisst, series
 from .common import answer, as_evidence, Evidence, NO_STORE, read
+from .events import cleared_evidence, JOB as DETECTION_JOB, newest_detected
 from .state import state_for
 from .tables import (
     ocean_dataset as dataset,
+    ocean_detection_day as detection,
     ocean_evidence as evidence,
     ocean_region_value as value,
 )
 
 UNIT = "degC"
+SHARE_KEY = "heatwave_area_share"
 # RFC-002: the window without ``from``, and the longest one answered day by day.
 DEFAULT_DAYS = 365
 DAILY_DAYS = 366
@@ -37,7 +40,7 @@ router = APIRouter()
 
 
 class Figure(BaseModel):
-    key: Literal["sst", "sst_anomaly"]
+    key: Literal["sst", "sst_anomaly", "heatwave_area_share"]
     value: float | None
     unit: str
     baseline: str | None
@@ -53,7 +56,15 @@ class Figure(BaseModel):
 class Today(BaseModel):
     baseline: str
     figures: list[Figure]
+    events_open: int | None = None
     evidence: list[Evidence]
+
+    @model_serializer(mode="wrap")
+    def _without_empty_count(self, handler: Any) -> dict[str, Any]:
+        values: dict[str, Any] = handler(self)
+        if values.get("events_open") is None:
+            values.pop("events_open", None)
+        return values
 
 
 class Point(BaseModel):
@@ -153,6 +164,53 @@ def _figure(
     )
 
 
+def _share(
+    conn: Connection, baseline: str, used: dict[int, Evidence]
+) -> tuple[Figure, int | None] | None:
+    """The share of the newest day that further days can no longer change, and the events open on
+    it; ``None`` when the baseline has no detected day."""
+    newest = newest_detected(conn, baseline)[1]
+    if newest is None:
+        return None
+    rows = (
+        cleared_evidence()
+        .add_columns(
+            detection.c.day.label("value_day"), detection.c.share_percent, detection.c.events_open
+        )
+        .join(detection, detection.c.evidence_id == evidence.c.id)
+        .where(
+            detection.c.method_version == method_params.CURRENT.method_version,
+            detection.c.baseline == baseline,
+            detection.c.day >= method_params.CURRENT.show_from,
+        )
+    )
+    final = newest - timedelta(days=method_params.CURRENT.final_lag_days)
+    latest = rows.where(detection.c.day <= final).order_by(detection.c.day.desc()).limit(1)
+    now = conn.execute(latest).mappings().first()
+    prior = None
+    if now is not None:
+        week = rows.where(detection.c.day == now["value_day"] - timedelta(days=7))
+        prior = conn.execute(week).mappings().first()
+    for row in (now, prior):
+        if row is not None:
+            used[row["id"]] = as_evidence(row)
+    figure = Figure(
+        key=SHARE_KEY,
+        value=now["share_percent"] if now else None,
+        unit="%",
+        baseline=baseline,
+        delta=now["share_percent"] - prior["share_percent"] if prior else None,
+        delta_basis="week" if prior else None,
+        err=None,
+        as_of=now["value_day"] if now else None,
+        # The day shown is days old by design, so lateness is that of the newest detected day.
+        state=(state_for(conn, DETECTION_JOB, newest, today=_today()) if now else "unavailable"),
+        dataset_id=oisst.DATASET_ID,
+        evidence_id=[row["id"] for row in (now, prior) if row is not None],
+    )
+    return figure, now["events_open"] if now else None
+
+
 @router.get("/today", response_model=Today)
 def today(request: Request, baseline: Literal["1982-2011", "1991-2020"] = "1982-2011") -> Response:
     def query(conn: Connection) -> Today:
@@ -162,7 +220,17 @@ def today(request: Request, baseline: Literal["1982-2011", "1991-2020"] = "1982-
             if _cleared(conn)
             else []
         )
-        return Today(baseline=baseline, figures=figures, evidence=list(used.values()))
+        share = _share(conn, baseline, used)
+        events_open = None
+        if share:
+            figures.append(share[0])
+            events_open = share[1]
+        return Today(
+            baseline=baseline,
+            figures=figures,
+            events_open=events_open,
+            evidence=list(used.values()),
+        )
 
     return answer(request, read(query))
 
