@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.25 · 2026-12-26  
+> **Status** · v0.26 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -1020,8 +1020,8 @@ decided (RFC-004). Assets state `operated_by` and missions `run_by` or
 #### Species
 
 As built (`species.schema.json`; 7 files). Curated cards only: one for each
-species an article, place or story names. `kind` is `fish`, `shark`, `whale` or
-`reptile`. `scientific_name` carries its own sources and is shown beside the
+species an article, place or story names. `kind` is `fish`, `shark`, `ray`,
+`whale`, `seal`, `bird` or `reptile`. `scientific_name` carries its own sources and is shown beside the
 animal's name (D53); each of the seven names a source. A
 species keeps its own copy of the facts it shares with a place, with their
 sources (D101), and states `lives_at` to a place. Its feature articles are
@@ -1721,6 +1721,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.26 · 2026-12-26 · §contracts/curated-files: a species may be a ray, a seal or sea lion, or a seabird (the
+  pieces of D170 and D171 need them).
 - v0.25 · 2026-12-26 · §contracts and §contracts/curated-files: eleven science sections and 60 science article files,
   with the coral reef section (D173, D177).
 - v0.24 · 2026-12-26 · §contracts/open-points: the release check runs in CI (D142), the Lens gap is 14 pages and one

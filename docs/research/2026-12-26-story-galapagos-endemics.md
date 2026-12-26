@@ -427,3 +427,68 @@ share of endemic marine species for the Galápagos that this pack did not check.
 The science article on upwelling, at its Cromwell and El Niño passages; the
 marine iguana feature and place entry; the Galápagos hammerhead place entry
 (`see_also`).
+
+## Added by the writer on 26 December 2026
+
+The story is drafted as `content/story/galapagos-penguin.json`, 7 verdicts,
+not yet reviewed. This part records what was opened beyond the pack, what the
+draft leaves out and why, and the sources of its links.
+
+### Opened since the pack
+
+| Source | What was seen | The source's words |
+|---|---|---|
+| V05 | Abstract through the OpenAlex record [read, abstract] | "we estimated 1198 individuals [...] and estimated that approximately 57% of the total population was counted in an annual census"; "relatively smaller populations and a slow recovery rate in 1983–2003" |
+| V06 | The Oxford archive record through a fetch tool, which paraphrased the abstract [summary] | Paraphrase only: two strong events each followed by a steep crash; the authors suggest more frequent weak events slowed recovery |
+| V07 | A search result's account of the abstract [summary]; the publisher and faculty pages gave no abstract | The 30% figure is also in CHAP, read in full: "has been estimated to be 30% within the next century". The "above 80%" figure rests on the summary alone |
+| B98 | Abstract through the OpenAlex record [read, abstract]; the repository refused the full text (403) | "Body condition as evidenced by weight is enhanced during cold surface water conditions, La Niña, and deteriorates when surface waters are warmed, El Niño, and under the most severe conditions, penguins starve" |
+| Levin 2009 | Abstract through Europe PMC [read, abstract], <https://doi.org/10.1016/j.biocon.2009.06.017> | "This is the first report of a Plasmodium blood parasite found in the Galapagos Archipelago"; "extinctions due to avian pox and avian malaria (Plasmodium relictum) have been well documented in Hawaiian avifauna"; "possible that this parasite arrived with or shortly after the recent arrival of an introduced mosquito" |
+| PAL | Abstract [read, abstract]. The paper was not opened; a thesis of the same title refused the request (403) | Antibodies 97.2%, DNA 9.2%, "which suggests high exposure to the parasite and low Plasmodium-induced mortality". A student paper seen only in a search result gives 181 penguins: not used |
+| MEI | The article page through a fetch tool, <https://academic.oup.com/auk/article/130/3/440-448/5148840> [summary with short quotations] | "The scenario that best fit the census growth rates was the scenario that did not include any effect"; "10 individuals have been found and recaptured that were PCR-positive for Plasmodium at both times"; "Five of these individuals have survived for ≥3 years"; Figure 4 gives 0 to 15% for the case without relapses, the abstract 0 to 5 and 0 to 10% |
+| S08 | Full text, abstract and study site [read] | "mean = 5.2 ± 4.9 km [...] concentrating foraging in a strip of sea within 1.0 km of the shore"; "90% of their time underwater at depths less than 6 m"; "Iguana (0.98° S, 91.45° W)" |
+| CHAP | Full text, read again through table 16.3 | "Caleta Iguana now supporting the largest breeding colony" |
+| NG22 | Fetch tool [summary with a quotation] | "as long as they have a lot of good-quality nests, then the population should build back up" |
+| KAR | Abstract only this time (the publisher refused the full text); the October line and the link to penguin numbers rest on the pack's full-text reading | "The linear cooling trend of 0.8°C/33 yr" |
+| NOAA CPC, 10 December 2026 | <https://cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml> [summary with quotations] | "A strong-to-very strong El Niño is likely through January-March 2027 (remaining greater than an 81% chance)" |
+| NOAA PMEL | <http://www.pmel.noaa.gov/elnino/what-is-el-nino/> [summary with quotations] | "the trade winds relax in the central and western Pacific leading to a flattening of the thermocline" |
+
+The university, park and foundation pages (UW10, UW15, SEN, PNG20, PNG21,
+PNG24, CDF24) were opened again and their words match the ledger.
+
+### Choices in the draft
+
+- Exhibit E3 (antibodies and DNA) is left out: the number of birds was not read
+  from the paper.
+- The exhibits are E1, E2 and the scorecard.
+- Nests and predators are two chapters, one idea each.
+- No body size is printed, because the foundation and the park differ.
+
+### The point on the map
+
+The colony point, 0.98° S, 91.45° W, falls in a cell of the sea surface
+temperature grid that is land (cell centre 0.875° S, 91.375° W). The nearest sea
+cell has its centre at 1.125° S, 91.375° W, about 18 km from the point. The
+point is kept as the study gives it.
+
+### Links, and what supports each
+
+| Link | Support |
+|---|---|
+| Place to `upwelling` | CHAP: El Niño and La Niña events "influence the upwelling system and availability of prey for penguins" |
+| Place to the marine iguanas | Both are Galápagos animals that starve in El Niño years (B98 for penguins; the iguana article's sources) |
+| Place to the Galápagos hammerheads | Neighbours in the same islands, as the pack lists; no study of a tie between the animals was read |
+| Story to the three places and to `upwelling`, `sst`, `heatwaves`, `tracking` | The subject, its science, and marked birds in the last chapter |
+| Story to the Pulse view | Bathys measures sea surface temperature; it does not count penguins |
+
+A Galápagos penguin species entry is not written: the species schema's `kind`
+list has no value for a bird. What a source supports for it is in the table of
+Atlas entries above.
+
+### Brief for the opening picture
+
+Wide. A few Galápagos penguins at a shaded crevice in black lava at the water's
+edge, hard equatorial light, cool green water below, a Sally Lightfoot crab for
+scale. No built nest with straight edges: they look like natural holes. First
+choice is one of the owner's own photographs, with place and date in the
+caption if known. If there is none, a house style the neighbouring stories do
+not use. Caption a drawing as Bathys illustration.

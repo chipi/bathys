@@ -1,0 +1,149 @@
+{
+  "id": "krill",
+  "section": "life",
+  "title": "Krill",
+  "state": "full",
+  "line": "Small, shrimp-like animals of the open ocean that feed on drifting life and are food for whales, seals, seabirds, fish and squid.",
+  "short": [
+    "Krill are small animals that look like tiny, see-through shrimps.",
+    "The best known kind, in Antarctica, eats mostly microscopic drifting plants and crowds into huge swarms.",
+    "Whales, penguins, seals and fish eat them, and people catch them too."
+  ],
+  "figs": {
+    "lunge": {
+      "alt": "A blue whale with its mouth wide open and its throat ballooned, driving into a swarm of small krill in blue water",
+      "marks": [
+        [30, 45],
+        [55, 68],
+        [52, 38]
+      ],
+      "keys": [
+        ["The swarm,", "thick enough to be worth a mouthful."],
+        ["The throat,", "which stretches to take in water and krill together."],
+        ["The baleen,", "which holds the krill back as the water is pushed out."]
+      ],
+      "caption": "A blue whale feeding by lunging. The krill are drawn larger than life."
+    },
+    "winter": {
+      "alt": "A cut through pack ice in winter: young krill feeding on the rough underside of the ice, and others in the water just below",
+      "marks": [
+        [35, 22],
+        [50, 42],
+        [68, 68]
+      ],
+      "keys": [
+        ["Under the ice,", "rough hollows give young krill somewhere to hide."],
+        ["By day", "they feed on the sparse food on the ice."],
+        ["After sunset", "they move into the water below and drift away from where they fed."]
+      ],
+      "caption": "Young Antarctic krill in winter pack ice, as one winter cruise in the south-west Atlantic found them. The animals are drawn far larger than life."
+    }
+  },
+  "parts": [
+    {
+      "h": "Not one animal but many",
+      "ps": [
+        "Krill are crustaceans, like shrimps, but form their own group. There are about 85 species in the world's oceans. The best known is Antarctic krill, Euphausia superba, one of five species in the Southern Ocean. An adult is about 6 centimetres long and weighs a little over a gram.",
+        "Off central and northern California, two species, each under 2.5 centimetres long, are the main ones. In the Barents Sea, north of Norway, krill can make up as much as 60 percent of the food of a small fish, the capelin, where the two overlap. Far off Central America, at the Costa Rica Dome, blue whales gather over wide patches of krill, mostly 50 to 200 metres down.",
+        "An Antarctic krill's age is hard to tell, because a hungry one can shrink when it sheds its shell. Estimates of how long it lives in the wild run from three or four years to as many as ten."
+      ]
+    },
+    {
+      "h": "Eating, and being eaten",
+      "ps": [
+        "Antarctic krill eat mostly phytoplankton, the microscopic plant-like life that drifts in sunlit water. When that is scarce they also take algae from the underside of sea ice, scraps from the sea floor and other small animals. In the laboratory they can survive about 200 days without food.",
+        "Most larger Antarctic animals depend on them, directly or indirectly. Scientists' estimates of the Antarctic krill eaten each year run from about 130 to 470 million tonnes.",
+        "A blue whale eats almost nothing else. In 2021 a study combined recording tags on baleen whales with echo-sounder measurements of their prey. It estimated about 16 tonnes of krill on a feeding day for an adult blue whale of the eastern North Pacific. The US fisheries agency gives up to about 5.4."
+      ],
+      "fig": "lunge"
+    },
+    {
+      "h": "Swarms, nights and winters",
+      "ps": [
+        "Antarctic krill gather in swarms of up to 30,000 animals in a cubic metre, sometimes enough to colour the sea reddish brown.",
+        "Many krill swim up to feed near the surface at night and sink deeper by day. Young Antarctic krill can make long daily journeys, but adults vary, some staying at one depth.",
+        "Females lay thousands of eggs, which sink as they develop and hatch far down. The larvae swim back up. In winter they shelter under sea ice. A winter cruise reported in 2017 found the pack ice a poor feeding ground, against what was widely thought, but its rough underside vital when there is little light in the water: it gives larvae shelter from hunters and catches scraps of food."
+      ],
+      "fig": "winter"
+    },
+    {
+      "h": "How much krill there is",
+      "ps": [
+        "Scientists tow nets, or send sound into the water from a ship and measure the echo from the swarms. Nets can miss animals that dodge them. Echo sounders miss the top 20 metres and the deep water, where some krill are. These figures for Antarctic krill do not measure the same thing."
+      ],
+      "head": ["Estimate", "Area and time", "Method", "What it is"],
+      "cases": [
+        ["379 million tonnes", "Around Antarctica, samples from 1926 to 2004", "Nets", "A long-term summer average, with the net hauls adjusted to compare like with like"],
+        ["About 60 million tonnes", "South-west Atlantic, 2000", "Echo sounders", "A survey of the main fishing region"],
+        ["62.6 million tonnes", "South-west Atlantic, summer of 2018–19", "Echo sounders", "The repeat of that survey"]
+      ],
+      "quoteAfter": 0,
+      "quote": ["Despite much research on Euphausia superba, estimates of their total biomass and production are still very uncertain.", "Angus Atkinson and colleagues, Deep-Sea Research, 2009"],
+      "note": "The first covers the whole Southern Ocean, the other two only one part of it. The two surveys of that part do not by themselves show a trend."
+    },
+    {
+      "h": "Krill and carbon",
+      "ps": [
+        "Phytoplankton take up carbon as they grow. Krill eat them and drop heavy strings of waste that sink fast. They also shed their shells as they grow, and those sink too. In 2017, in a trap 300 metres down near South Georgia, krill waste and shed shells made up 87 percent of the sinking carbon it caught.",
+        "One model estimates that, from October to March, krill waste near the ice edges around Antarctica carries 39 million tonnes of carbon below 100 metres. Other settings gave 8 to 79 million. Krill also break food into slow-sinking crumbs and breathe carbon back out as carbon dioxide. A 2019 review called their part significant but uncertain."
+      ]
+    },
+    {
+      "h": "Fishing for krill",
+      "ps": [
+        "Ships catch Antarctic krill mainly to feed farmed fish and pets, and to make omega-3 oil capsules. The catch is managed by an international commission, known as CCAMLR, with 27 members.",
+        "In the south-west Atlantic it has set a catch limit of 5.61 million tonnes a year. But fishing stops at a much lower trigger level of 620,000 tonnes. The fleet reached that level for the first time on 1 August 2025, and again on 12 August 2026.",
+        "The commission treats this as a cautious limit: it is about one percent of the krill that the 2018–19 survey found there. The concern is where the catch is taken. A rule that spread it between areas lapsed in 2024, and fishing has crowded into places where penguins, seals and whales feed. The effect on them is unknown. In October 2026 the members agreed no new rule for krill fishing."
+      ]
+    },
+    {
+      "h": "Are krill moving south?",
+      "ps": [
+        "The south-west Atlantic, which has warmed, holds over half of the Southern Ocean's krill. Their fate there is argued."
+      ],
+      "list": [
+        "In 2004 a team working from net samples reported that krill density there had fallen since the 1970s. In 2019 some of the same scientists reported that krill there had drawn about 440 kilometres south since the 1920s. In 2022 they added that the krill stayed put until the 1990s, then moved while warming paused.",
+        "In 2018 another team reanalysed a later version of that collection of samples, allowing for differences in how and where they were taken. It found no significant decline from 1976 to 2016, only large swings from year to year, and noted that little sign of a matching mass fall in krill-eating animals had been found.",
+        "The first team replied that the reanalysis left out usable data and could miss a real fall. The second team stood by its result.",
+        "In this region, summers with more krill followed winters with more sea ice. That link alone does not say what krill will do next."
+      ]
+    }
+  ],
+  "relations": [
+    { "relation": "explains", "to_kind": "place", "to_id": "blue-whales", "note": "Blue whales that feed on krill, from California to the Costa Rica Dome" },
+    { "relation": "explains", "to_kind": "species", "to_id": "blue-whale", "note": "The blue whale, which eats almost nothing but krill" },
+    { "relation": "explains", "to_kind": "species", "to_id": "humpback-whale", "note": "The humpback whale, which eats krill and small fish" }
+  ],
+  "terms": ["gl-krill", "gl-phytoplankton", "gl-sonar"],
+  "more": ["plankton-and-the-food-web", "marine-snow", "nightly-migration", "how-whales-dive-deep"],
+  "sources": [
+    { "id": "s1", "label": "Australian Antarctic Program: Antarctic krill", "kind": "agency", "url": "https://www.antarctica.gov.au/about-antarctica/animals/krill/" },
+    { "id": "s2", "label": "US National Marine Sanctuaries: krill off California", "kind": "agency", "url": "https://sanctuaries.noaa.gov/news/features/1007_krill.html" },
+    { "id": "s3", "label": "Orlova and colleagues 2014, Frontiers in Marine Science: krill in the Barents Sea", "kind": "paper", "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2014.00074/full" },
+    { "id": "s4", "label": "CCAMLR: krill fisheries and sustainability", "kind": "agency", "url": "https://www.ccamlr.org/en/fisheries/krill-fisheries-and-sustainability" },
+    { "id": "s5", "label": "NOAA Fisheries: blue whale", "kind": "agency", "url": "https://www.fisheries.noaa.gov/species/blue-whale" },
+    { "id": "s6", "label": "Savoca and colleagues 2021, Nature: what baleen whales eat (abstract)", "kind": "paper", "url": "https://doi.org/10.1038/s41586-021-03991-5" },
+    { "id": "s7", "label": "Smithsonian release on the 2021 study (EurekAlert)", "kind": "institute", "url": "https://www.eurekalert.org/news-releases/933143" },
+    { "id": "s8", "label": "Cavan and colleagues 2019, Nature Communications: Antarctic krill in biogeochemical cycles", "kind": "paper", "url": "https://doi.org/10.1038/s41467-019-12668-7" },
+    { "id": "s9", "label": "Meyer and colleagues 2017, Nature Ecology and Evolution: larval krill in winter pack ice (abstract)", "kind": "paper", "url": "https://doi.org/10.1038/s41559-017-0368-3" },
+    { "id": "s10", "label": "Atkinson and colleagues 2009, Deep-Sea Research: total biomass of Antarctic krill (abstract)", "kind": "paper", "url": "https://nora.nerc.ac.uk/id/eprint/10186/" },
+    { "id": "s11", "label": "Krafft and colleagues 2021, Journal of Crustacean Biology: the 2018–19 krill survey (abstract)", "kind": "paper", "url": "https://doi.org/10.1093/jcbiol/ruab046" },
+    { "id": "s12", "label": "Manno and colleagues 2020, Nature Communications: moulting and carbon export", "kind": "paper", "url": "https://doi.org/10.1038/s41467-020-19956-7" },
+    { "id": "s13", "label": "Belcher and colleagues 2019, Nature Communications: krill pellets near the ice edge (abstract)", "kind": "paper", "url": "https://doi.org/10.1038/s41467-019-08847-1" },
+    { "id": "s14", "label": "The Fish Site, August 2026: the krill fishery closes", "kind": "report", "url": "https://thefishsite.com/articles/antarctic-krill-fishery-closes-for-2026" },
+    { "id": "s15", "label": "Mongabay, August 2026: the krill fishery closes early", "kind": "report", "url": "https://news.mongabay.com/2026/08/antarctic-krill-fishery-closes-months-early-amid-increasing-fishing-pressure/" },
+    { "id": "s16", "label": "Mongabay, November 2026: the CCAMLR meeting", "kind": "report", "url": "https://news.mongabay.com/2026/11/high-expectations-but-no-agreement-on-antarctic-marine-protection-krill-fishing/" },
+    { "id": "s17", "label": "Atkinson and colleagues 2004, Nature: decline in krill stock (abstract)", "kind": "paper", "url": "https://doi.org/10.1038/nature02996" },
+    { "id": "s18", "label": "Atkinson and colleagues 2019, Nature Climate Change: southward contraction (abstract)", "kind": "paper", "url": "https://plymsea.ac.uk/id/eprint/8107/" },
+    { "id": "s19", "label": "Virginia Institute of Marine Science: krill range shrinks poleward", "kind": "institute", "url": "https://www.vims.edu/newsandevents/topstories/2019/krill_range.php" },
+    { "id": "s20", "label": "Cox and colleagues 2018, Journal of Crustacean Biology: no evidence for a decline (abstract)", "kind": "paper", "url": "https://doi.org/10.1093/jcbiol/ruy072" },
+    { "id": "s21", "label": "Hill and colleagues 2019, Journal of Crustacean Biology: the decline still stands (abstract)", "kind": "paper", "url": "https://doi.org/10.1093/jcbiol/ruz004" },
+    { "id": "s22", "label": "Cox and colleagues 2019, Journal of Crustacean Biology: response (abstract)", "kind": "paper", "url": "https://doi.org/10.1093/jcbiol/ruz010" },
+    { "id": "s23", "label": "IMMA factsheet: Costa Rica Thermal Dome", "kind": "programme", "url": "https://marinemammalhabitat.org/wp-content/uploads/imma-factsheets/SouthEastTropicalTemperatePacificOcean/Costa-Rica-Thermal-Dome-SouthEastTropicalTemperatePacificOcean.pdf" },
+    { "id": "s24", "label": "Hazen and colleagues 2015, Science Advances: how blue whales choose swarms", "kind": "paper", "url": "https://doi.org/10.1126/sciadv.1500469" },
+    { "id": "s25", "label": "CCAMLR Secretariat: Fishery Report 2025, krill in Area 48", "kind": "agency", "url": "https://fishdocs.ccamlr.org/FishRep_48_KRI_2025.html" },
+    { "id": "s26", "label": "Antarctic and Southern Ocean Coalition, 31 October 2026: the CCAMLR meeting", "kind": "report", "url": "https://www.asoc.org/news/ccamlr-2026-closing-press-release/" },
+    { "id": "s27", "label": "Atkinson and colleagues 2022, Global Change Biology: an abrupt range shift", "kind": "paper", "url": "https://doi.org/10.1111/gcb.16009" }
+  ],
+  "reviewed": {"on": "2026-12-26", "file": "2026-12-26-science-article-krill-review.md"}
+}

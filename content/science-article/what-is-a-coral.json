@@ -2,6 +2,226 @@
   "id": "what-is-a-coral",
   "section": "reefs",
   "title": "What a coral is",
-  "state": "planned",
-  "line": "A coral is an animal, and often a colony of them"
+  "state": "full",
+  "line": "A coral is an animal related to the sea anemone, and what looks like one coral is often many small animals joined together.",
+  "short": [
+    "A coral may look like a rock or a plant, but it is an animal.",
+    "One small coral animal, called a polyp, has a mouth with a ring of stinging arms around it.",
+    "Many polyps can grow joined together, and some kinds build hard skeletons that add up to reefs."
+  ],
+  "figs": {
+    "polyp": {
+      "alt": "A cutaway of one hard coral polyp: a soft tube with a mouth at the top ringed by tentacles, a bag-like stomach inside, a cup of skeleton under it, and a link of soft tissue to the polyp next door",
+      "marks": [
+        [50, 16],
+        [50, 34],
+        [50, 52],
+        [50, 76],
+        [78, 55]
+      ],
+      "keys": [
+        ["Tentacles,", "armed with stinging cells."],
+        ["Mouth,", "the only opening."],
+        ["Stomach,", "where food is digested."],
+        ["Cup of skeleton,", "made of limestone by the polyp itself."],
+        ["Link to the next polyp,", "through which water and food can pass."]
+      ],
+      "caption": "One polyp of a hard coral that lives in a colony, cut in half. It is simplified and much enlarged: many are only a few millimetres across. Soft corals have no such stony cup."
+    },
+    "shapes": {
+      "alt": "Five hard coral colonies side by side: a branching one, a flat-topped table, a rounded boulder, broad thin plates and a thin crust over a rock",
+      "marks": [
+        [10, 45],
+        [30, 45],
+        [50, 45],
+        [70, 45],
+        [90, 68]
+      ],
+      "keys": [
+        ["Branching.", "Stems that fork again and again."],
+        ["Table.", "A broad, flat top like a table."],
+        ["Massive.", "A solid dome or boulder."],
+        ["Plates.", "Broad, thin sheets."],
+        ["Encrusting.", "A thin layer over rock."]
+      ],
+      "caption": "Some shapes of hard coral colonies, set side by side for comparison. They are not drawn to one scale."
+    }
+  },
+  "parts": [
+    {
+      "h": "An animal that stays put",
+      "ps": [
+        "Most grown corals are fixed to the sea floor. They do not swim or walk, and they can look like stones or bushes. Yet a coral is an animal. It is built much like a sea anemone, and the jellyfish is a relative too. All have the same simple plan: a soft body like a bag, with one opening that takes food in and lets waste out, ringed by arms called tentacles."
+      ],
+      "quoteAfter": 0,
+      "quote": [
+        "Adult corals are basically anemone-like animals that secrete a skeleton.",
+        "Corals of the World, a reference website, writing of hard corals"
+      ]
+    },
+    {
+      "h": "Meet the polyp",
+      "ps": [
+        "One coral animal is called a polyp. Its mouth leads into a bag-like stomach. In most corals the tentacles around the mouth carry stinging cells, which the polyp uses to defend itself and to catch food, from tiny drifting animals to small fish if the polyp is big enough. It also uses its tentacles to clear away dirt.",
+        "A hard coral polyp also makes its own house. Its lower part lays down limestone, a kind of rock, as a cup with thin upright walls inside. The polyp sits in this cup. When disturbed, it can pull itself down until almost nothing shows above the stone. In colonies the polyps are mostly small, often only a few millimetres across. Some corals that live alone, such as mushroom corals, grow wider than 20 centimetres."
+      ],
+      "fig": "polyp"
+    },
+    {
+      "h": "Many mouths, one colony",
+      "ps": [
+        "A hard coral can begin life as a larva, a tiny young animal that swims or drifts. It settles on rock, turns into a polyp and starts its first cup. Some kinds stay that way, one polyp living alone.",
+        "Many others bud. The polyp splits, or grows a new polyp at its side, and each new one can do the same. The group that results is a colony. A colony can hold hundreds of thousands of polyps, and most of what people call a coral on a reef is one of these.",
+        "In most colonies the polyps are not just neighbours. Tubes and living tissue join them, and food can pass from one to another. They can pass signals too: touch one side of some colonies, and the polyps pull in one after another."
+      ]
+    },
+    {
+      "h": "Hard corals and soft corals",
+      "ps": [
+        "A hard coral, also called a stony coral, has a rigid limestone skeleton. In a colony, the cups are cemented together. As polyps build new floors beneath themselves, they are lifted higher and the skeleton grows.",
+        "A soft coral has no rigid skeleton. Its support is bendy, stiffened in many kinds with tiny spikes of limestone, so sea fans and their relatives can sway in the current. A soft coral polyp has eight tentacles, which is one way to tell it from most hard corals. A few corals with hard skeletons, such as the blue coral, have eight too.",
+        "Only some corals build reefs, great rocky banks in the sea. The main builders are hard corals of warm, sunlit water, most of them living in colonies. Most of them also have algae, tiny plant-like living things, inside them. Soft corals live on reefs but add little to the rock. Other hard corals live in cold, dark water, many of them alone, although a few kinds build large mounds there."
+      ]
+    },
+    {
+      "h": "Shapes of a coral",
+      "ps": [
+        "Hard corals come in many shapes, and most of them are colonies. Both the kind of coral and the place where it grows play a part."
+      ],
+      "fig": "shapes",
+      "head": ["Shape", "What it looks like"],
+      "cases": [
+        ["Branching", "Stems that fork again and again"],
+        ["Finger", "Fingers or stubby clumps, with no side branches"],
+        ["Table", "A broad flat top, often of joined branches"],
+        ["Plates", "Wide, thin sheets, rising in whorls"],
+        ["Massive", "A solid ball or boulder, from the size of an egg to that of a house"],
+        ["Encrusting", "A thin layer spread over rock"],
+        ["Mushroom", "The top of a mushroom; some are a single polyp"]
+      ],
+      "note": "These are words for shape, not family names. \"Massive\" means solid, not always big."
+    },
+    {
+      "h": "Very old colonies",
+      "ps": [
+        "Polyps grow and die and new ones are added, so a colony can go on for a very long time. Some are hundreds of years old.",
+        "One is nicknamed Big Momma. It is a great mound of hard coral off Ta'u, an island of American Samoa in the South Pacific, more than 6 metres tall. In 2011 scientists drilled a core, a long thin sample, out of its skeleton. The skeleton holds bands, one for each year of growth, much like the rings of a tree. From these growth patterns they judged the colony to be roughly 500 years old."
+      ]
+    },
+    {
+      "h": "Where the edges blur",
+      "list": [
+        "Where one animal ends. In some mushroom corals it is hard to say whether a long body with many mouths is one animal or a colony.",
+        "How many kinds, or species, there are. The website Corals of the World describes more than 830 kinds of reef-building coral. A 2024 assessment by the International Union for Conservation of Nature covered 892 kinds of reef-building coral in warm water. The two counts do not match. Hard corals without the algae, mostly in deep water, are about as many again as those with them.",
+        "Where one kind ends. In 2025 Charlie Veron and colleagues argued that most coral species are not neatly separate, but blur into one another. In 2026 Peter Cowman and colleagues answered that most of the evidence does not show this, and that what experts see by eye must be checked by testing genes, the inherited instructions inside living things. Veron's team replied that such tests have often sampled too few places to change the names."
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "relation": "explains",
+      "to_kind": "place",
+      "to_id": "raja-ampat",
+      "note": "Raja Ampat, whose reefs hold many kinds of hard coral"
+    }
+  ],
+  "terms": [
+    "gl-coral-reef"
+  ],
+  "more": [
+    "how-corals-feed",
+    "how-corals-breed",
+    "how-corals-build-reefs",
+    "cold-water-corals"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "NOAA Ocean Service coral tutorial: what are corals?",
+      "kind": "agency",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_corals/coral01_intro.html"
+    },
+    {
+      "id": "s2",
+      "label": "NOAA Ocean Service coral tutorial: how do corals grow?",
+      "kind": "agency",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_corals/coral03_growth.html"
+    },
+    {
+      "id": "s3",
+      "label": "NOAA Ocean Service: are corals animals or plants?",
+      "kind": "agency",
+      "url": "https://oceanservice.noaa.gov/facts/coral.html"
+    },
+    {
+      "id": "s4",
+      "label": "Corals of the World: coral structure and growth",
+      "kind": "institute",
+      "url": "https://www.coralsoftheworld.org/page/structure-and-growth/"
+    },
+    {
+      "id": "s5",
+      "label": "Corals of the World: classification",
+      "kind": "institute",
+      "url": "https://www.coralsoftheworld.org/page/classification/"
+    },
+    {
+      "id": "s6",
+      "label": "NOAA Ocean Exploration: a sea fan and its eight tentacles",
+      "kind": "agency",
+      "url": "https://oceanexplorer.noaa.gov/multimedia/okeanos-explorations-ex1907-dailyupdates-nov6-media-seafan/"
+    },
+    {
+      "id": "s7",
+      "label": "NOAA National Marine Sanctuaries, April 2023 (revised 2025): colossal corals of American Samoa",
+      "kind": "agency",
+      "url": "https://sanctuaries.noaa.gov/news/apr23/colossal-corals.html"
+    },
+    {
+      "id": "s8",
+      "label": "National Marine Sanctuary of American Samoa: big corals",
+      "kind": "agency",
+      "url": "https://americansamoa.noaa.gov/science/corals.html"
+    },
+    {
+      "id": "s9",
+      "label": "IUCN, November 2024: the assessment of reef-building corals",
+      "kind": "agency",
+      "url": "https://iucn.org/press-release/202411/over-40-coral-species-face-extinction-iucn-red-list"
+    },
+    {
+      "id": "s10",
+      "label": "Veron et al. 2025, Diversity: review of coral taxonomy (abstract)",
+      "kind": "paper",
+      "url": "https://doi.org/10.3390/d17120823"
+    },
+    {
+      "id": "s11",
+      "label": "Cowman et al. 2026, Diversity: comments on that review (abstract)",
+      "kind": "paper",
+      "url": "https://doi.org/10.3390/d18020060"
+    },
+    {
+      "id": "s12",
+      "label": "Veron et al. 2026, Diversity: the reply (abstract)",
+      "kind": "paper",
+      "url": "https://doi.org/10.3390/d18060358"
+    },
+    {
+      "id": "s13",
+      "label": "Grinblat et al. 2023, Frontiers in Marine Science: mushroom corals collected at sizes up to 26 cm across",
+      "kind": "paper",
+      "url": "https://doi.org/10.3389/fmars.2023.1113987"
+    },
+    {
+      "id": "s14",
+      "label": "World Register of Marine Species: Octocorallia",
+      "kind": "institute",
+      "url": "https://www.marinespecies.org/octocorallia"
+    }
+  ],
+  "reviewed": {
+    "on": "2026-12-26",
+    "file": "2026-12-26-science-article-what-is-a-coral-review.md"
+  }
 }

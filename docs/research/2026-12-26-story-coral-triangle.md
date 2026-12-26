@@ -472,3 +472,65 @@ illustration, not a record of the 2001 dive.
   visual check against the figure.
 - Picture rights were not examined. No scientist has reviewed this pack.
 - This is not a systematic review.
+
+## Added while writing the story (26 December 2026)
+
+The story is `content/story/coral-triangle.json`, a draft awaiting review. This
+section records what was opened after the pack above, and where the story
+departs from it.
+
+### The three things to settle
+
+- **E1 counts.** Checked by eye against page 94 of VERON, where Fig. 2's legend
+  prints the count for each region. All ten values agree. [read, full text]
+- **The day of the dive.** Found: the survey's site table (RAP, Table 1) dates
+  Site 2a, Cape Kri, to 27 March 2001; the lagoon beside it (2b) to 31 March.
+  The fish chapter is Allen's own, and the story quotes it: the totals for sites
+  2a and 25 "are the highest recorded by the author for a single dive anywhere
+  in the Indo-Pacific". The method: "a single, 60–90 minute dive at each site",
+  each species "recorded in pencil on a plastic sheet", usually a "rapid descent
+  to 20–46 m, then a slow, meandering ascent". [read, passages] RAP
+- **Verdicts on ideas 3 and 4.** Split. Lower loss "Holds" for the two fossil
+  groups only; refuges for corals and fishes "Open". The largest shallow sea
+  being the richest is "Weakened" (SANC); room and broken coasts as the cause
+  "Open". The pack's "Holds" for more shallow habitat is not used: it is a
+  correlation.
+
+### Sources opened now
+
+| Key | Source and what was read | The source's words |
+|---|---|---|
+| BH01 | Bellwood and Hughes 2001, Science 292, <https://doi.org/10.1126/science.1058635>. [read, abstract] | "Regional-scale variation in reef biodiversity is best explained by large-scale patterns in the availability of shallow-water habitat." |
+| HUANG | The abstract, seen again | "the high diversity of reef corals in the CT is largely due to range expansions into this region of species that evolved elsewhere" |
+| BOWEN | [read, abstract]; not used in the story | Hotspots "produce and export species, but can also accumulate biodiversity produced in peripheral habitats" |
+| DIM | The abstract, seen again | "cheilostome diversity was strikingly similar until the end of the Miocene 5.3 million years ago"; the Miocene faunas were "ecologically very different" |
+
+The abstracts of MORA, CB11, HALAS and REN were also seen again and agree with
+the pack. First names printed in the story were checked against the publishers'
+deposited records; EVANS's first author is Sean M. Evans.
+
+The dates of two ledger rows are read more narrowly in the story: the CB11
+burst is told as "between 34 and 5 million years ago" [computed: the Oligocene
+and Miocene], and the DIM similarity as holding until about 5 million years
+ago.
+
+### Still not opened
+
+- Bellwood, Renema and Rosen 2012: the university repository's copy is for
+  staff only. Known here through COWMAN14.
+- Carpenter and Springer 2005: the open repository refused the fetch.
+- Full texts of BELL05, HUANG, MORA, CB11, GAITHER, HALAS, REN, BOWEN and
+  BH01: publishers refused or no open copy was found.
+- CARP could not be fetched again; the story does not lean on it beyond the
+  pack's statement that collision built shallow seas, which TIAN also states.
+
+### Links and pictures
+
+- Atlas: `raja-ampat` (RAP, the dive); `tubbataha` (Sulu Sea) and `komodo`
+  (Lesser Sunda islands), both inside regions VERON maps within the Triangle.
+- Science: `what-is-a-coral`, `how-corals-breed`, `where-reefs-grow`,
+  `plates-and-ridges`.
+- Picture brief: the one under "Brief for the opening picture" above. The story
+  carries no `hero` yet. Alt text to start from: "A reef flat of branching and
+  table corals dropping steeply into blue water, crowded with fishes of many
+  shapes and sizes".

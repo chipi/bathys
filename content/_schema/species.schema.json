@@ -5,7 +5,7 @@
   "allOf": [{"$ref": "bathys:entry"}],
   "required": ["type"],
   "properties": {
-    "kind": { "enum": ["fish", "shark", "whale", "reptile"] },
+    "kind": { "enum": ["fish", "shark", "ray", "whale", "seal", "bird", "reptile"] },
     "type": { "$ref": "bathys:common#/$defs/text" },
     "scientific_name": {
       "type": "object",
