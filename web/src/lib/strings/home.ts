@@ -16,10 +16,6 @@ export const home = {
 		sst: 'Sea surface temperature'
 	},
 	figureSource: 'OISST v2.1',
-	heatwave: {
-		label: 'Ocean area in marine heatwave',
-		source: 'Bathys detection on OISST, against 1982–2011'
-	},
 	todayMissing: 'No figure is loaded yet.',
 	goDown: 'Go down',
 	zoneLines: {

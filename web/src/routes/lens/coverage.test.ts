@@ -157,32 +157,15 @@ async function pages() {
 const UNCOVERED = [
 	'/atlas/event',
 	'/atlas/mission',
-	'/atlas/mission/conshelf-two',
-	'/atlas/mission/deepsea-challenge',
-	'/atlas/mission/go-ship',
 	'/atlas/mission/ocean-decade',
-	'/atlas/mission/titanic-1985',
-	'/atlas/mission/trieste-challenger-deep',
 	'/atlas/organization',
 	'/atlas/organization/cousteau',
 	'/atlas/organization/cousteausoc',
-	'/atlas/organization/deep',
-	'/atlas/organization/fiu',
 	'/atlas/organization/noaa',
 	'/atlas/organization/oet',
 	'/atlas/organization/pogo',
-	'/atlas/organization/rn',
-	'/atlas/organization/rs',
-	'/atlas/organization/sbma',
-	'/atlas/organization/soi',
-	'/atlas/organization/tamu',
-	'/atlas/place/blue-whales/story',
 	'/atlas/species',
-	'/atlas/species/blue-whale',
 	'/atlas/species/humpback-whale',
-	'/atlas/species/marine-iguana',
-	'/atlas/species/orca',
-	'/atlas/species/sardine',
 	'/colophon',
 	'/data',
 	'/globe'
@@ -190,29 +173,7 @@ const UNCOVERED = [
 
 // Entries whose panel holds no term: their only marks stand on the catalogue behind it, where the
 // scrim keeps a reader from them.
-const BEHIND_ONLY = [
-	'/atlas/asset/angus',
-	'/atlas/asset/aquarius',
-	'/atlas/asset/atlantis-ii',
-	'/atlas/asset/calypso',
-	'/atlas/asset/deep-cabin',
-	'/atlas/asset/le-suroit',
-	'/atlas/asset/saucer-hangar',
-	'/atlas/asset/seirios',
-	'/atlas/asset/starfish-house',
-	'/atlas/place/blue-whales',
-	'/atlas/place/challenger',
-	'/atlas/place/galapagos-hammerheads',
-	'/atlas/place/gibraltar',
-	'/atlas/place/great-barrier-reef',
-	'/atlas/place/humpbacks-polynesia',
-	'/atlas/place/marine-iguanas',
-	'/atlas/place/sardine-run',
-	'/atlas/place/sargasso-sea',
-	'/atlas/place/southern-residents',
-	'/atlas/place/thistlegorm',
-	'/atlas/place/whoi'
-];
+const BEHIND_ONLY = ['/atlas/place/sargasso-sea'];
 
 let notes: LensNote[];
 let found: Map<string, string[]>;

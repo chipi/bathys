@@ -1,6 +1,6 @@
 name: Content
 
-# The data files' gate: `make content-check`.
+# The data files' gates: `make content-check` and `make release-check`.
 
 on:
   push:
@@ -40,3 +40,4 @@ jobs:
           python-version: '3.12'
       - run: pip install jsonschema==4.26.0 referencing==0.37.0 pytest==9.2.0
       - run: make content-check
+      - run: make release-check

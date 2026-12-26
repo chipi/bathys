@@ -2,7 +2,7 @@
 
 ## BA-00 · Introduction
 
-> v0.11 · Draft · December 2026
+> v0.12 · Draft · December 2026
 > Written last, read first. Entry point to the Bathys concept
 > package. Seven documents total.
 > What changed in v0.4: scope is narrowed to the ocean. News,
@@ -144,7 +144,7 @@ ADR are marked 🔶 PROPOSED. Every open question is in one list, BA-04
 
 | Document | Version | Status |
 |----------|---------|--------|
-| BA-00 Introduction | v0.11 | The owner's answers to D57 written in; glossary corrected |
+| BA-00 Introduction | v0.12 | Glossary: thirteen terms added and six reworded after an independent review |
 | BA-01 Vision | v0.6 | News, incidents and corpus removed; MCP deferred |
 | BA-02 Project Concept | v0.12 | The Lab after V1, the Globe's V1 layers, Pulse's strip and baselines, stories, search and credits brought to D26 to D57 |
 | BA-03 Data Catalog | v0.7 | Six ocean-specific sources added; text sources removed |
@@ -346,7 +346,7 @@ paragraphs that assume nothing (D45, D60).
 ### A
 
 **Abyssal plain**
-The flat, sediment-covered floor of the deep ocean, mostly 4,000
+The flat, sediment-covered floor of the deep ocean, mostly 3,500
 to 6,000 m down. With the hills around them, these plains make up
 much of the deep seafloor.
 
@@ -384,10 +384,10 @@ The open-circuit scuba regulator co-invented by Cousteau and
 accessible.
 
 **Argo program**
-Approximately 4,000 autonomous profiling floats distributed across
-the global ocean. Each dives to 2,000m, collects temperature and
-salinity profiles, surfaces to transmit data via satellite, repeats
-every 10 days. 30 countries operate floats.
+About 4,000 robot floats drift through the world's ocean,
+measuring its temperature and saltiness. Most dive to 2,000 m and
+come back up every 10 days to send their readings by satellite.
+Thirty countries operate floats.
 
 **Artefact**
 A file that belongs to an item: a raw provider file (NetCDF, GeoTIFF) or a rendered output such as a tile or texture. It has a checksum and is not a text body. See BA-06 §3.12.
@@ -537,6 +537,10 @@ In decompression diving, the minimum depth for safe ascent at
 any moment. Calculated from tissue saturation state. Shown
 real-time in the Bathys decompression simulator.
 
+**Challenger expedition**
+A voyage of the British ship HMS Challenger from 1872 to 1876 to
+study the ocean. It is seen as the start of modern ocean science.
+
 **Chapter (Science)**
 Not used. What the Science page once called a chapter is now a science
 section holding science articles (D60). See: science article.
@@ -561,10 +565,10 @@ computed from data, never extracted from text by a model. See
 BA-06.
 
 **Climatology**
-A long-term average (typically 30 years) of an ocean variable
-for each place and day of year, over the years of a baseline. The
-anomaly maps and the two heatwave detections each use their own, and each
-is named (D37). See also: baseline.
+The usual conditions for a place and time of year, worked out by
+averaging many years of measurements, often 30. Those years are
+called the baseline. The anomaly maps and the two heatwave
+detections each use their own baseline, and each is named.
 
 **CMEMS (Copernicus Marine Environment Monitoring Service)**
 European ocean data service providing currents, temperature,
@@ -596,10 +600,16 @@ collection.
 **Content type**
 A kind of item the platform knows how to store and process. A type names its transports, its stages and its own fields (platform ADR-177, ADR-181). Bathys uses extension tables and platform content types, each where it fits (owner, 2026-12-24). By two readings of the platform's code, not verified by a run, a new content type needs a platform change, and extension tables work today.
 
+**Coral reef**
+A structure built up over a very long time from the limestone
+skeletons of hard corals. Most corals are made of many tiny, soft-
+bodied animals called polyps.
+
 **Coral Triangle**
-Tropical Indo-Pacific region covering Indonesia, Malaysia,
-Philippines, Papua New Guinea, Timor-Leste, Solomon Islands. Over
-75% of all known coral species and 3,000+ reef fish species. The
+A region of tropical seas around Indonesia, Malaysia, the
+Philippines, Papua New Guinea, Timor-Leste and Solomon Islands.
+About three quarters of the world's kinds of reef-building coral
+live there, with more than 3,000 kinds of reef fish. It is the
 most biodiverse marine region on Earth.
 
 **Correction history**
@@ -702,10 +712,9 @@ Coiba (Panama), Gorgona (Colombia). A highway for hammerheads,
 whale sharks, and sea turtles tracked by satellite. Globe, Atlas.
 
 **eDNA (Environmental DNA)**
-Genetic material taken from water, sediment, soil or air rather than
-from an organism. It can show many species that are present without
-catching any, though not all. Science (Ocean Technology), Atlas
-(species).
+Genetic material that living things leave behind, collected from
+water, sediment, soil or air. It can show many species that are
+present without catching any, though not all.
 
 **Endemic**
 A species found naturally only in one specific location. The
@@ -719,10 +728,11 @@ place, observation or event. Pages are not called entity pages;
 they are Atlas pages.
 
 **Epipelagic zone**
-The ocean depth zone 0–200m. The sunlit zone. Where almost all
-marine photosynthesis occurs. Home to coral reefs and to the
-phytoplankton that produce about half of Earth's oxygen. It is
-essential for fisheries.
+The top layer of the ocean, from the surface to 200 m down, also
+called the sunlit zone. Almost all photosynthesis in the sea
+happens here. It is home to shallow coral reefs and to
+phytoplankton, which make about half of the oxygen produced on
+Earth each year. The zone is essential for fisheries.
 
 **Essay**
 A story form: a long illustrated piece read in sequence, linking
@@ -964,6 +974,11 @@ Kairei. World-class deep-sea capability.
 **Kind tile**
 One of the tiles at the top of a catalogue page, one per kind that has
 an entry, with a picture, the kind's name and its count.
+
+**Krill**
+Small shrimp-like animals of the open ocean. In the Antarctic,
+most larger animals, from fish to whales, depend on them for food,
+directly or indirectly.
 
 ---
 
@@ -1214,6 +1229,11 @@ The intelligence platform Bathys runs on: the public
 enriches and serves content through extensions. Bathys uses it
 for structured ocean data only. See BA-04.
 
+**Pod**
+A group of whales swimming close together. Among killer whales, a
+pod is usually a lasting family group, related through their
+mothers.
+
 **PRD (Product Requirements Document)**
 A Phase 2 document type. Makes the user-value argument for one
 user-facing surface. Written as an argument for an experience, not
@@ -1281,6 +1301,11 @@ for which the platform stores daily aggregates (BA-04 §14.3.1).
 **Register**
 See: depth register.
 
+**Repeat hydrography**
+Measuring the sea from a ship, from surface to seabed, along the
+same lines again and again over the years. It shows changes in the
+deep ocean, much of it below the reach of most drifting floats.
+
 **Research asset**
 An Atlas kind (route `asset`): a thing that carries instruments into
 or onto the ocean, whether it moves or not: a ship, a crewed
@@ -1325,6 +1350,10 @@ Contributed to protection of 6.6 million km² of ocean. Key
 figure in Galápagos-Cocos Swimway and Revillagigedo National
 Park protections. Atlas (people).
 
+**Salinity**
+The amount of salt dissolved in water. On average, seawater holds
+about 35 grams of salt in each kilogram.
+
 **Science article**
 One page of Science about how one thing works, in one shape, inside one
 science section (D60; UXS-007). A particular animal, place or ship is an
@@ -1351,11 +1380,26 @@ the Atlas (D62). The six pillars with live charts come after V1 (D5; BA-02
 One of the parts of Science, such as Light or Currents: its 101 and its
 science articles (D60).
 
+**Scientific ocean drilling**
+Drilling into the seafloor from a ship or platform to bring up
+samples of sediment and rock for research. These samples record
+how Earth and its climate have changed.
+
 **Scientific review**
 The check of a feature article or a mission story by a reviewer who did
 not write it: each claim marked supported, unsupported, overstated or
 wrong against its source. Every mark other than supported is resolved
 before the piece is finished.
+
+**Sea surface temperature**
+The temperature of the water at or near the top of the ocean. Maps
+of it are built from readings by satellites, ships, buoys and
+floats.
+
+**Seabed minerals**
+Metal-rich deposits on the deep seafloor, such as the lumps called
+manganese nodules. The nodules form over millions of years on the
+sediment of the abyssal plains.
 
 **Seamount**
 An underwater mountain, usually volcanic, that rises from the seafloor
@@ -1387,6 +1431,11 @@ explorer with Copernicus water. The parts of the build replace slices
 A layer where sound travels slowest, often 600 to 1,200 m down and
 near the surface towards the poles. It can carry low sounds
 thousands of kilometres; whales may use it.
+
+**Sonar**
+A way of using sound to find and map things under water. Some
+sonar sends out a pulse and times its echo, while other sonar only
+listens.
 
 **Source**
 A catalogued product Bathys ingests or cites, with its ingest
@@ -1476,6 +1525,12 @@ gas uptake and release. Bühlmann ZHL-16C uses 16 compartments
 with half-times from 4 to 635 minutes. Shown as vertical bars
 in the Bathys decompression simulator.
 
+**Tracking tag**
+A device fixed on or in an animal to follow where it goes; many
+tags also record what its surroundings are like. Some send their
+readings by radio, sound or satellite, while others must be got
+back to be read.
+
 **Transport**
 The part of a platform content type that brings items in: a fetcher or reader that returns a record or a file reference, with its metadata. Each source in BA-03 has one (platform ADR-177). Bathys's transports are registered by the `ocean` extension.
 
@@ -1493,6 +1548,16 @@ decompression simulator.
 ---
 
 ### U
+
+**Underwater habitat**
+A structure under water where people live and work for days at a
+time. Divers based there can spend far longer working in the sea
+than divers who start from the surface.
+
+**Upwelling**
+The rise of deep, cold water towards the surface. Winds can cause
+it by pushing surface water away, so that water from below takes
+its place.
 
 **UXS**
 A Phase 2 document type: the static visual contract of one
@@ -1576,6 +1641,10 @@ See Bühlmann ZHL-16C.
 
 ## Changelog
 
+- v0.12 · 2026-12-26 · Glossary, as `content/glossary.json` after the review of 26 December (D139, D153): added
+  Sea surface temperature, Coral reef, Tracking tag, Pod, Salinity, Scientific ocean drilling, Repeat
+  hydrography, Underwater habitat, Upwelling, Sonar, Krill, Challenger expedition, Seabed minerals; reworded
+  Abyssal plain, Argo program, Coral Triangle, eDNA (Environmental DNA), Epipelagic zone, Climatology.
 - v0.11 · 2026-12-26 · Glossary: the eight wordings of `content/glossary.json` (D116): abyssal plain, Argo program,
   bathypelagic zone, biological pump, Coral Triangle, eDNA, epipelagic zone and xenophyophore. "Redistributes no
   provider data" corrected to what D95 and ADR-016 allow. Document versions in §4.

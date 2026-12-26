@@ -3,7 +3,6 @@
 	import { pageHref } from '#lib/components/shell/links.ts';
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
 	import LiveFigure from '#lib/components/ui/LiveFigure.svelte';
-	import StateMark from '#lib/components/ui/StateMark.svelte';
 	import { home as words, live } from '#lib/strings/index.ts';
 
 	const ORDER: FigureKey[] = ['sst_anomaly', 'sst'];
@@ -27,7 +26,7 @@
 				return figure ? [{ key, figure }] : [];
 			});
 		}
-		// The prerendered block names the figure the page leads with and the heatwave share.
+		// The prerendered block names the figure the page leads with.
 		return (asked.phase === 'before' ? ORDER.slice(0, 1) : ORDER).map((key) => ({
 			key,
 			figure: undefined
@@ -59,10 +58,6 @@
 				/>
 			</li>
 		{/each}
-		<li>
-			<span class="label">{words.heatwave.label}</span>
-			<span class="stamp"><StateMark state="unavailable" /> {words.heatwave.source}</span>
-		</li>
 	</ul>
 	{#if !loaded && (asked.phase === 'before' || asked.phase === 'answered')}
 		<p class="stamp">{words.todayMissing}</p>

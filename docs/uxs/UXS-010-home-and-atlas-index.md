@@ -1,6 +1,6 @@
 # UXS-010 — Home and the Atlas index
 
-> **Status** · Draft v0.6 · 2026-12-26  
+> **Status** · Draft v0.7 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/index.html`, `atlas.html`, `mockup.js`,
 > `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/home · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
@@ -181,13 +181,14 @@ The pages Part 1 builds differ from this contract as listed. The list is what th
 of 2026-12-25) and the code shows; the document has not been verified against the built pages.
 
 - Home has no globe picture, since none has a record, and no sample figure: "The ocean today" reads the
-  temperature and its anomaly from route 1 in the browser and marks the heatwave share unavailable.
+  temperature and its anomaly from route 1 in the browser. The heatwave share is absent until detection exists (D138).
 - Home features a piece of each kind by a stated rule, the most linked entry, and shows real counts.
 - The Atlas index has no ocean or depth filter; "Here today", record counts, the full-screen gallery and videos are
   not built on the entry pages.
 
 ## Changelog
 
+- v0.7 · 2026-12-26 · "As built": Home shows no heatwave share until detection exists (D138).
 - v0.6 · 2026-12-26 · "As built": "The ocean today" reads route 1; the heatwave share stays unavailable.
 - v0.5 · 2026-12-26 · "As built": where Part 1's pages differ. The contract is unchanged.
 - v0.4 · 2026-12-25 · Home's anomaly chart starts in 2020 (D93); the mock-up draws it since 1981.
