@@ -122,7 +122,9 @@ these notes hold the evidence behind them. The decision record is
 | [2026-12-26-oceanic-whitetip-review.md](2026-12-26-oceanic-whitetip-review.md) | Scientific review of "It Comes to Look", its place record and the oceanic whitetip entry: pass with changes | Feature article `brothers-islands` |
 | [2026-12-26-why-fish-school.md](2026-12-26-why-fish-school.md) | Source pack on why and how fish school, unpacked into five pieces with a gate result for each: two science articles, two stories and a place whose published record is still thin | Science articles and stories on schooling |
 | [2026-12-26-science-article-how-a-school-moves.md](2026-12-26-science-article-how-a-school-moves.md) | Source pack for the science article on how a school moves: shoal and school, the tracking studies, the senses, the measured waves, the herring count, picture briefs | Science article `how-a-school-moves` |
+| [2026-12-26-science-article-how-a-school-moves-review.md](2026-12-26-science-article-how-a-school-moves-review.md) | Independent scientific review of the science article on how a school moves: pass with changes | Science article `how-a-school-moves` |
 | [2026-12-26-science-article-spawning-aggregations.md](2026-12-26-science-article-spawning-aggregations.md) | Source pack for the science article "Why reef fish gather to spawn": what an aggregation is, counted cases, why there and then, losses and recovery, Ras Mohammed, picture briefs | Science article `spawning-aggregations` |
+| [2026-12-26-science-article-spawning-aggregations-review.md](2026-12-26-science-article-spawning-aggregations-review.md) | Independent scientific review of the science article on spawning aggregations: pass with changes | Science article `spawning-aggregations` |
 
 Repo analyses were made by subagents reading code and docs; none of the
 repos was built or run. Their reports are kept as written, so they
