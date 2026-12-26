@@ -2,6 +2,9 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { contentDir } from '#roots';
+
+const CONTENT = contentDir();
 
 vi.mock('$app/env', () => ({ building: true }));
 
@@ -19,7 +22,7 @@ function change(path: string, changes: object) {
 // Content of our own, so that a review recorded in the real files changes nothing here.
 beforeAll(() => {
 	root = mkdtempSync(join(tmpdir(), 'release-content-'));
-	cpSync('../content', root, { recursive: true });
+	cpSync(CONTENT, root, { recursive: true });
 	change('feature-article/blue-whales.json', { reviewed: REVIEW });
 	change('feature-article/gray-whales.json', { reviewed: false });
 	change('science-article/sst.json', { reviewed: REVIEW });

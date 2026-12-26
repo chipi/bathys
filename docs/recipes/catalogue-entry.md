@@ -12,7 +12,7 @@ any catalogue built on it: research assets, missions, organizations, places, spe
 An entry is a file in `content/`, one folder per kind, named by its id. The files are the only home of the entries
 (D84, D101): a fact is changed there, and nothing is converted from the mock-up.
 
-| Catalogue | Folder | Sub-kinds (`kind`) | Schema, in `content/_schema/` |
+| Catalogue | Folder | Sub-kinds (`kind`) | Schema, in `schema/` |
 |---|---|---|---|
 | Research assets | `content/asset/` | ship, hov, rov, auv, habitat, tow | `asset.schema.json` |
 | Missions | `content/mission/` | exp, cruise, prog | `mission.schema.json` |
@@ -88,7 +88,7 @@ a file".
 - **Say when you checked it** (D42): `checked: { "on": "YYYY-MM-DD", "by": "…" }`, the day you read the sources. The
   build's entry shows that date to the reader and no list of corrections.
 - **Links are by id**, stored on one side: a mission lists the assets it `used`; an asset states `dived_at` and a
-  mission `visited` for a place. The vocabulary is `content/_schema/relations.json`. Nothing is listed twice.
+  mission `visited` for a place. The vocabulary is `schema/relations.json`. Nothing is listed twice.
 - A feature article states what it is about, so an entry lists no article.
 - `about` (assets, organizations, species) is the overview: paragraphs, sourced. Without it the short `lede` shows.
 - A status says what is true today. Announced plans are worded as announced, and a thing that is not built has no
@@ -216,7 +216,7 @@ checks see that a fact names a source, not that the page says it: that is step 3
 
 ## Troubleshooting
 
-- **`folder has no schema`.** The folder is not a kind of `_schema/kinds.json`.
+- **`folder has no schema`.** The folder is not a kind of `schema/kinds.json`.
 - **A field is reported as unexpected.** The kind's schema does not list it; the shared schema and the kind's schema
   are read together.
 - **A relation is refused.** The vocabulary does not list it, or does not join those two kinds, or its target has no

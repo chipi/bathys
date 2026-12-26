@@ -228,6 +228,9 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D218 | 2026-12-26 | RFC-019 is built. The public history is rewritten to remove the content already in it (a forced push to the main branch, once everything is moved, verified and backed up). The mock-up moves to the private side with the content. If private CI costs too much, the owner's own runners take it over later | RFC-019 |
 | D219 | 2026-12-26 | Superseded the same day by D220. (It put Bathys's served picture files in the same private repository as its texts.) | RFC-019 |
 | D220 | 2026-12-26 | One layout for both sites: texts and records, pictures, and masters each in a private repository of their own, on Bathys as on Orrery. Pictures are apart from text because the site grows to fourteen languages and many more pictures | RFC-019 |
+| D221 | 2026-12-26 | Bathys stores every size of a picture in the pictures repository, made once when the picture is added, as Orrery does; a build encodes nothing | RFC-019; TA §components/picture-ladder |
+| D222 | 2026-12-26 | The Content, Web, Stack and Ocean workflows also watch the schema folder, now that the schemas sit outside the content folder; the Content workflow also watches the two helpers that find the folders | `.github/workflows/`; RFC-019 slice 2 |
+| D223 | 2026-12-26 | The independent check on real content is a silent job in the public repository, which the host does not meter: it brings the private content with a read-only credential and shows only pass or fail. The private repositories run nothing | RFC-019 |
 
 ## Already said by the owner, found when the writers asked
 

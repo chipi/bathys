@@ -12,7 +12,7 @@ const patterns = Object.keys(import.meta.glob('/src/routes/**/+page*.svelte')).m
 const written = new Set(
 	Object.values(
 		import.meta.glob<{ id: string; section: string; state: string; reviewed?: unknown }>(
-			'../../../../../content/science-article/*.json',
+			'@content/science-article/*.json',
 			{ eager: true, import: 'default' }
 		)
 	)

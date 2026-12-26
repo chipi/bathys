@@ -1,16 +1,19 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { render } from 'svelte/server';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { contentDir } from '#roots';
 import Card from '#lib/components/globe/Card.svelte';
 import Points from '#lib/components/globe/Points.svelte';
 import { globe } from '#lib/strings/index.ts';
 import { load } from './+page.server';
 
+const CONTENT = contentDir();
+
 vi.mock('$app/env', () => ({ building: true }));
 
-const places = readdirSync('../content/place')
+const places = readdirSync(`${CONTENT}/place`)
 	.filter((file) => file.endsWith('.json'))
-	.map((file) => JSON.parse(readFileSync(`../content/place/${file}`, 'utf8')));
+	.map((file) => JSON.parse(readFileSync(`${CONTENT}/place/${file}`, 'utf8')));
 
 type Data = { points: import('#lib/globe/labels.ts').PlacePoint[] };
 let points: Data['points'];

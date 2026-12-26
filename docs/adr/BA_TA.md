@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.40 · 2026-12-26  
+> **Status** · v0.41 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -162,9 +162,9 @@ chart show:
 | Current or late | Value, the change on a week earlier where served, the state mark, date and the dataset's short name, which opens the evidence drawer | The line, the state mark, date and datasets, with the citations in a disclosure |
 | Unavailable | "No value is held." (also without the value's evidence record), or "No value is served." | "No values are held for this range." |
 
-The loaders are `web/src/lib/server/`: `files.ts` reads `content/` (or
-`BATHYS_CONTENT_DIR`) once per build and fails on a folder `kinds.json` does not
-list; `schema.ts` validates each file with Ajv; `content.ts`, `catalogue.ts`,
+The loaders are `web/src/lib/server/`: `files.ts` reads the content folder
+(§contracts/curated-files, "Where they are read from") once per build and fails on
+a folder `kinds.json` does not list; `schema.ts` validates each file with Ajv; `content.ts`, `catalogue.ts`,
 `editorial.ts`, `glossary.ts`, `media.ts` and `refs.ts` give the routes their
 records; `manifests.ts` and `search-index.ts` make the generated pages and the
 index from the same views. A picture whose record names a file that is not in
@@ -885,10 +885,11 @@ As built (run, step 5):
 
 - A command of the extension (`cli_commands`, `extensions.py:220`). It reads
   the folders of the content folder; the folder name is the kind. With
-  `_schema/kinds.json` present, a folder it does not list fails the run and the
+  `schema/kinds.json` present, a folder it does not list fails the run and the
   folders of written kinds are left out. No descriptor exists, so the fields it
-  reads are fixed in the importer. It refuses a folder with no `_schema/relations.json`,
-  so a mistyped `--content` does not delete every row.
+  reads are fixed in the importer. It refuses a folder that holds no record, so a
+  mistyped `--content` does not delete every row, and reads the vocabulary from
+  `schema/relations.json`.
 - **The canonical form** is the parsed file written again as JSON with sorted
   keys, separators `,` and `:` and no ASCII escaping, in UTF-8. `record_hash`
   is the SHA-256 of those bytes, over the whole file, so a change to prose
@@ -935,7 +936,7 @@ records on a conflict. Locked (BA-04 §9; BA-06 §3; ADR-004).
 
 ### curated-files
 
-Authored files live in `content/`, their schemas in `content/_schema/`. Every
+Authored files live in `content/`, their schemas in `schema/`. Every
 entry is shown only when every fact in it has a source (ADR-011; what a build
 and a release each do about it is §constraints/every-fact-has-a-source).
 Sourced means **per fact in the catalogue, per piece in writing** (D83): each
@@ -946,9 +947,30 @@ that each statement was checked. The files are the only home of what has moved
 those records. The converter from the mock-up and `_schema/external-ids.json`
 are removed.
 
+#### Where they are read from
+
+The site, the checks, the scripts, the import and the tests take five folders from
+one helper per language (`web/scripts/roots.mjs`,
+`ocean/bathys_ocean/roots.py`, which `scripts/roots.py` loads). Each has a
+setting, and each is this repository's own folder unless the setting says
+otherwise (RFC-019, slice 2). A relative setting is read from the repository root.
+A build or a check that uses another folder says so in a line that starts
+`roots:`.
+
+| Setting | Holds | Default |
+|---|---|---|
+| `BATHYS_CONTENT_DIR` | The curated files | `content/` |
+| `BATHYS_SCHEMA_DIR` | Their schemas, `kinds.json` and the relation vocabulary | `schema/` |
+| `BATHYS_RESEARCH_DIR` | The source packs and reviews | `docs/research/`; the content check, unset, looks for `docs/research/` beside the content folder |
+| `BATHYS_PICTURES_DIR` | The picture files, before `web/scripts/pictures.mjs` copies them to `web/static/media/` | `web/mockup/` |
+| `BATHYS_MOCKUP_DIR` | The mock-up's pages and data | `web/mockup/` |
+
+`BATHYS_MEDIA_DIR` is another thing: the served folder in which the loaders look
+for a picture, `web/static/media/` unless set.
+
 #### The layout
 
-`_schema/kinds.json` names the two families of kinds, and a folder of
+`schema/kinds.json` names the two families of kinds, and a folder of
 `content/` is one of them or the build fails (D101):
 
 | Family | Kinds | Shared schema | Imported into rows |
@@ -1138,7 +1160,7 @@ The Content workflow (`.github/workflows/content.yml`) runs both: `make
 content-check`, with the source check off, and then `make release-check`, with
 it on (D142). It runs on a push or a pull request to `main` that touches
 `content/`, the script, its tests, the web test fixtures, the `Makefile` or the
-workflow itself, and when started by hand. An unsourced fact or an unreviewed
+workflow itself (`schema/` is not among the paths), and when started by hand. An unsourced fact or an unreviewed
 piece in such a change turns CI red. `make ci` runs both too. `make
 release-build` runs the release check before a web build with
 `BATHYS_RELEASE=1` (ADR-019), and no workflow runs that target. The number of
@@ -1158,7 +1180,7 @@ statement was checked (ADR-018).
 Proposed (RFC-004): each kind has one descriptor, a data file: its name,
 sub-kinds, schema, the facts its card shows, its tabs, which fields are
 translatable text and which the import reads. None is written. One vocabulary
-file, `_schema/relations.json` (built), names each relation, the kinds it
+file, `schema/relations.json` (built), names each relation, the kinds it
 joins, its two phrases and whether it is imported: `operated_by`, `run_by`,
 `used`, `carried_by`, `dived_at`, `visited`, `lives_at` (imported), `about`,
 `explains`, `see_also` (not). Every operator is an organization entry,
@@ -1733,7 +1755,7 @@ used.
 | RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.13 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
 | RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.10 | ADR (pending) | Part 2, the data side | OQ-39 |
 | RFC-003 | Observation uncertainty: stored and shown | Draft v0.6 | ADR (pending) | Part 2, the data side | OQ-40 |
-| RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.11 | ADRs (pending); ADR-019 settles layout and release | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
+| RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.12 | ADRs (pending); ADR-019 settles layout and release | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
 | RFC-006 | MCP: explain, not export (deferred) | Draft v0.2 | ADRs (pending) | After V1 | OQ-16, OQ-17 |
 | RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.13 | ADRs (pending) | Part 1, the static site | none |
 | RFC-008 | Guided tours and narration | Draft v0.6 | ADRs (pending) | After V1 | none |
@@ -1744,10 +1766,10 @@ used.
 | RFC-013 | Translation at build time | Draft v0.5 | ADR (pending) | After V1 | none |
 | RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.13 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
 | RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.12 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
-| RFC-016 | Development and operations | Draft v0.11 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
+| RFC-016 | Development and operations | Draft v0.12 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.8 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.5 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
-| RFC-019 | The content store: where content, media and masters live, and how a build gets them | Draft v0.5 | ADR (pending) | Part 1, the static site | none |
+| RFC-019 | The content store: where content, media and masters live, and how a build gets them | Draft v0.6 | ADR (pending) | Part 1, the static site | none |
 
 ### Questions closed by a part of the build or a test
 
@@ -1785,9 +1807,9 @@ those that wait on the platform. An ADR then records the result.
 | ADR-014 | Data lives in tables the `ocean` extension owns, and nothing is scheduled until the platform's data jobs land | Accepted |
 | ADR-015 | Bathys builds on the platform's extension seams as the spike ran them | Accepted |
 | ADR-016 | A day's map is one data file coloured in the browser; the ground stays static tiles on our origin | Accepted |
-| ADR-017 | V1 needs twelve stories, and Cousteau's material is told as feature articles | Accepted |
+| ADR-017 | V1 needs twelve stories, and Cousteau's material is told as feature articles | Accepted; the schemas it names under `content/_schema/` are in `schema/` |
 | ADR-018 | The independent scientific review is the release gate for machine-drafted text | Accepted |
-| ADR-019 | Content is files in two families, and a release is a stricter build of the same files | Accepted; its consequence that no workflow runs the release check overtaken by D142 |
+| ADR-019 | Content is files in two families, and a release is a stricter build of the same files | Accepted; its consequence that no workflow runs the release check overtaken by D142; the schemas it names under `content/_schema/` are in `schema/` |
 
 ### External dependencies
 
@@ -1806,6 +1828,9 @@ RFC row here.
 
 ## Changelog
 
+- v0.41 · 2026-12-26 · §contracts/curated-files: the five settable folders content, schemas, source packs and
+  pictures are read from, defaults unchanged (RFC-019, slice 2); the schemas move from `content/_schema/` to
+  `schema/`. §contracts/curated-import and §components/web-app follow. §map: ADR-017 and ADR-019 name the old path.
 - v0.40 · 2026-12-26 · §map: RFC-019 is the content store, draft v0.3 (D217).
 - v0.39 · 2026-12-26 · §map: RFC-019, the media store.
 - v0.38 · 2026-12-26 · A dataset holds a short name (`short_name`, migration `ocean_0014`): the evidence record, route

@@ -5,6 +5,9 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { createReadStream } from 'node:fs';
 import { join, normalize, resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
+import { contentDir, reportRoots } from './scripts/roots.mjs';
+
+reportRoots();
 
 // `npm run dev` only: the Globe's base map from the directory `make serve` mounts at /tiles.
 const tiles = resolve(process.env.BATHYS_TILES ?? '../prototypes/01-explorer/data/tiles');
@@ -29,6 +32,8 @@ const devTiles: Plugin = {
 export default defineConfig({
 	define: { __BATHYS_RELEASE__: JSON.stringify(process.env.BATHYS_RELEASE === '1') },
 	server: { proxy: { '/api': 'http://127.0.0.1:18770' } },
+	// A pattern of `import.meta.glob` cannot read a setting; an alias can.
+	resolve: { alias: { '@content': contentDir() } },
 	plugins: [
 		devTiles,
 		sveltekit({

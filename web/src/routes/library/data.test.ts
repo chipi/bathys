@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { render } from 'svelte/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { contentDir } from '#roots';
 import { served } from '#lib/components/atlas/routes.ts';
 import { data as words } from '#lib/strings/index.ts';
 import { entries as entryPages } from '../atlas/[kind]/[id]/+page.server';
@@ -15,6 +16,8 @@ import * as dataRoute from '../data/+page.server';
 import Sources from '../data/+page.svelte';
 import * as libraryRoute from './+page.server';
 import Library from './+page.svelte';
+
+const CONTENT = contentDir();
 
 const env = vi.hoisted(() => ({ building: true }));
 vi.mock('$app/env', () => ({
@@ -45,7 +48,7 @@ function four() {
 
 const graphics = () =>
 	Object.values(
-		JSON.parse(readFileSync('../content/graphics.json', 'utf8')) as Record<string, { tool: string }>
+		JSON.parse(readFileSync(`${CONTENT}/graphics.json`, 'utf8')) as Record<string, { tool: string }>
 	);
 
 afterEach(() => {
@@ -99,7 +102,7 @@ describe('the pages for sources and credits', () => {
 
 	it('name no model or product and print no brief', () => {
 		const root = mkdtempSync(join(tmpdir(), 'bathys-content-'));
-		cpSync('../content', root, { recursive: true });
+		cpSync(CONTENT, root, { recursive: true });
 		const file = join(root, 'graphics.json');
 		const records = JSON.parse(readFileSync(file, 'utf8')) as Record<string, object>;
 		for (const record of Object.values(records)) {
@@ -139,7 +142,7 @@ describe('the pages for sources and credits', () => {
 
 	it('mark a picture whose licence forbids money or changes, whatever its name says', () => {
 		const root = mkdtempSync(join(tmpdir(), 'bathys-content-'));
-		cpSync('../content', root, { recursive: true });
+		cpSync(CONTENT, root, { recursive: true });
 		const file = join(root, 'pictures.json');
 		const records = JSON.parse(readFileSync(file, 'utf8'));
 		Object.assign(records.nautilus, { licence: 'Operator terms', licence_id: 'CC-BY-NC-ND-4.0' });
@@ -160,7 +163,7 @@ describe('the pages for sources and credits', () => {
 	it('show our own photographs as all rights reserved, apart from the openly licensed', () => {
 		const terms = 'All rights reserved, shown with the photographer’s permission';
 		const own = Object.entries(
-			JSON.parse(readFileSync('../content/pictures.json', 'utf8')) as Record<
+			JSON.parse(readFileSync(`${CONTENT}/pictures.json`, 'utf8')) as Record<
 				string,
 				{ own?: boolean; author_or_credit: string }
 			>

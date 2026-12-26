@@ -79,7 +79,7 @@ sources without one.
 }
 ```
 
-The shape is `content/_schema/glossary.schema.json`; `id`, `t` and `d` are required. `short` labels the chip on a
+The shape is `schema/glossary.schema.json`; `id`, `t` and `d` are required. `short` labels the chip on a
 science article and the "see" line of another term. `see` shows as a line of names without links, on this term only:
 to have two terms name each other, write it in both.
 
@@ -130,7 +130,7 @@ const plain = (s) => s.normalize('NFD').replace(/\p{M}/gu, '');
 const strings = (node) =>
   typeof node === 'string' ? [node]
   : Object.entries(node ?? {}).flatMap(([key, value]) => (key === 'url' ? [] : strings(value)));
-const skipped = /_schema|glossary\.json|lens\.json/;
+const skipped = /glossary\.json|lens\.json/;
 for (const dir of ['content', 'web/src/lib/strings']) {
   for (const name of readdirSync(dir, { recursive: true })) {
     const file = `${dir}/${name}`;

@@ -173,7 +173,7 @@ In `content/pictures.json`, keyed by picture id, beside the credit of each pictu
 person's). Rejected candidates go in `rejected`, a list on the entry's hero record: the page address, the score and the
 reason. A picture the owner flags as bad goes there too, with the owner's reason, and stays out. A record also carries
 `licence_id`, `licence_url` where the licence asks attribution, `sha256` for a picture by others and `own: true` for
-ours; the shape is `content/_schema/pictures.schema.json`.
+ours; the shape is `schema/pictures.schema.json`.
 
 A picture licensed for non-commercial use keeps that licence in `licence`, which the page prints on the credit line,
 and its record is the list the removal pass reads (D16). The fields for it are `licence_id` and, where the basis is a

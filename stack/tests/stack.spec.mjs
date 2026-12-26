@@ -1,9 +1,11 @@
 import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
+import { contentDir } from '../../web/scripts/roots.mjs';
 
 const alvin = JSON.parse(
-  readFileSync(new URL('../../content/asset/alvin.json', import.meta.url), 'utf8')
+  readFileSync(join(contentDir(), 'asset', 'alvin.json'), 'utf8')
 );
 
 const engineFile = '/cesium/1.148.1/Assets/approximateTerrainHeights.json';

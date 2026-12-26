@@ -15,6 +15,13 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
 
+from bathys_ocean import roots
+
+
+# Not as a report header: `-q` leaves those out.
+def pytest_sessionstart() -> None:
+    roots.report()
+
 
 @pytest.fixture(scope="module")
 def database() -> Iterator[None]:

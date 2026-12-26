@@ -36,6 +36,7 @@ from . import (
     tracking,
 )
 from .measure_events import markdown_table as _table, number as _f
+from .roots import content_dir
 
 #: The tables a run makes when none is named.
 LETTERS = "ABCDEFG"
@@ -1053,7 +1054,7 @@ def parse(argv) -> argparse.Namespace:
     p.add_argument(
         "--places",
         type=Path,
-        default=Path(__file__).resolve().parents[2] / "content" / "place",
+        default=content_dir() / "place",
     )
     ns = p.parse_args(list(argv))
     ns.command = "heatwave-measure"

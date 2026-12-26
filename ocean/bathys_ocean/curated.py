@@ -17,6 +17,7 @@ from typing import Any, Iterator, Sequence
 from sqlalchemy import and_, select
 from sqlalchemy.engine import Connection
 
+from .roots import line as roots_line, schema_dir
 from .tables import ocean_curated_record, ocean_curated_relation, ocean_import
 
 RECORD_KEY = ("kind", "id")
@@ -87,22 +88,24 @@ def _record(kind: str, document: dict[str, Any]) -> dict[str, Any]:
 def _folders(root: Path) -> list[Path]:
     """The folders whose files become rows."""
     folders = sorted(p for p in root.iterdir() if p.is_dir() and p.name[0] not in "_.")
-    kinds_file = root / "_schema" / "kinds.json"
+    kinds_file = schema_dir() / "kinds.json"
     if not kinds_file.is_file():
         return folders
     kinds = json.loads(kinds_file.read_text("utf-8"))
     unknown = [p.name for p in folders if p.name not in kinds["catalogue"] + kinds["written"]]
     if unknown:
-        raise ContentError(f"{root}: folder {unknown[0]!r} is not listed in _schema/kinds.json")
+        raise ContentError(f"{root}: folder {unknown[0]!r} is not listed in {kinds_file}")
     # Only the written kinds are left out, by name: a kind left out by mistake would lose its rows.
     return [p for p in folders if p.name not in kinds["written"]]
 
 
 def read_content(root: Path) -> Content:
-    # Requiring the vocabulary also stops a mistyped --content from reconciling every row away.
-    vocabulary_file = root / "_schema" / "relations.json"
+    vocabulary_file = schema_dir() / "relations.json"
     if not vocabulary_file.is_file():
-        raise ContentError(f"{root}: no _schema/relations.json, so this is no content folder")
+        raise ContentError(f"{vocabulary_file}: no vocabulary of relations")
+    # A mistyped --content must not reconcile every row away: it holds no record.
+    if not root.is_dir() or not any(any(f.glob("*.json")) for f in _folders(root)):
+        raise ContentError(f"{root}: no record, so this is no content folder")
     imported = {r["name"]: r["imported"] for r in json.loads(vocabulary_file.read_text("utf-8"))}
 
     records: Rows = {}
@@ -282,6 +285,9 @@ def parse(argv: Sequence[str]) -> argparse.Namespace:
 
 def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
     started = time.perf_counter()
+    moved = roots_line(content=args.content)
+    if moved:
+        log.warning("%s", moved)
     try:
         if args.verify:
             content, found = verify_content(args.content)

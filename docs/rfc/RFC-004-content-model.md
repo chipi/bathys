@@ -1,6 +1,6 @@
 # RFC-004 — The content model: kinds, relations, file schemas, the import, and how a kind is added
 
-> **Status** · Draft v0.11  
+> **Status** · Draft v0.12  
 > **TA anchor** · TA §components/ocean-extension · TA §components/web-app · TA §contracts/curated-files · TA §contracts/curated-import · TA §contracts/data-dictionary · TA §contracts/atlas-id · TA §constraints/every-fact-has-a-source  
 > **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-004](../adr/ADR-004-curated-content-as-files.md), [ADR-014](../adr/ADR-014-extension-owned-tables-nothing-scheduled.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-011](../adr/ADR-011-v1-scope.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-010](RFC-010-map-places-of-interest.md), RFC-014 (sources), RFC-017 (the spike), [the catalogue runbook](../recipes/catalogue-entry.md)  
 > **Closes into** · ADR (pending): kinds, relations and file schemas; ADR (pending): the import of keys. [ADR-019](../adr/ADR-019-content-is-files-in-two-families.md) settles the layout, the two families and the release  
@@ -28,7 +28,7 @@ settled.
 
 The spike ([RFC-017](RFC-017-the-spike.md), steps 2, 5 and 6) has run part of
 this model on the mock-up's missions and assets: the files in `content/`, the
-schemas and the relation vocabulary in `content/_schema/`, the check
+schemas and the relation vocabulary in `schema/`, the check
 `scripts/content_check.py` and the import. Where the build differs from the
 proposal below, the section says so. Its findings are in
 [step 2](../wip/findings/spike-step-2.md),
@@ -147,7 +147,7 @@ data file that states:
   external identifiers), and nothing else.
 
 The folders built are those of the five catalogue kinds (D101).
-`_schema/kinds.json` names them and the four written kinds, a folder it does not
+`schema/kinds.json` names them and the four written kinds, a folder it does not
 list fails the build, and the import takes a catalogue folder's name as the
 kind. **No descriptor is written.** No label is shared by all missions or all assets, so a
 kind-wide list of card facts does not work for them: each entry carries a
@@ -264,7 +264,7 @@ the choice as open.
 running the mission, are not distinguished by the data and are not given a
 relation of their own.
 
-The vocabulary is one data file, `content/_schema/relations.json` (built, with
+The vocabulary is one data file, `schema/relations.json` (built, with
 the ten relations above): for each relation its name, the kinds it joins, its
 two display phrases (one per direction) and whether it is imported. A relation
 is imported when a query reads it. This is the answer this RFC proposes to
@@ -351,7 +351,7 @@ names this cost); a new query and its route (RFC-002); a key that
 Science is an encyclopedia of science sections, each opened by its 101, holding
 science articles (D60, D61). Each is an authored JSON file in the web
 repository with its own schema, checked at build time like an entry and never
-imported: no query reads them. Both are written kinds of `_schema/kinds.json`
+imported: no query reads them. Both are written kinds of `schema/kinds.json`
 (D101), with 10 section files and 48 article files. The file name equals the id. The two shapes,
 with what is built and what is proposed, are TA §contracts/curated-files,
 "Science section" and "Science article".
@@ -519,6 +519,8 @@ source for every fact.
 
 ## Changelog
 
+- v0.12 · 2026-12-26 · The schemas and the vocabulary move from `content/_schema/` to `schema/` (RFC-019,
+  slice 2).
 - v0.11 · 2026-12-26 · ADR-019 records the layout, the two families and the release; the rest stays open. Every
   catalogue fact names a source; `end_year_unknown` and `no_position` (D107, D108).
 - v0.10 · 2026-12-25 · The model as built (D101): two families, `kinds.json`, nine new kinds, years as `{year,

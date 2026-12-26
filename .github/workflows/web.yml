@@ -9,6 +9,7 @@ on:
       - 'web/**'
       - '!web/mockup/**'
       - 'content/**'
+      - 'schema/**'
       - 'Makefile'
       - '.github/workflows/web.yml'
   pull_request:
@@ -17,6 +18,7 @@ on:
       - 'web/**'
       - '!web/mockup/**'
       - 'content/**'
+      - 'schema/**'
       - 'Makefile'
       - '.github/workflows/web.yml'
   workflow_dispatch:

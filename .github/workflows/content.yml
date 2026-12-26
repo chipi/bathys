@@ -7,6 +7,9 @@ on:
     branches: [main]
     paths:
       - 'content/**'
+      - 'schema/**'
+      - 'scripts/roots.py'
+      - 'ocean/bathys_ocean/roots.py'
       - 'scripts/content_check.py'
       - 'scripts/tests/**'
       - 'web/tests/fixtures/**'
@@ -16,6 +19,9 @@ on:
     branches: [main]
     paths:
       - 'content/**'
+      - 'schema/**'
+      - 'scripts/roots.py'
+      - 'ocean/bathys_ocean/roots.py'
       - 'scripts/content_check.py'
       - 'scripts/tests/**'
       - 'web/tests/fixtures/**'

@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { building } from '$app/env';
+import { contentDir, schemaDir } from '#roots';
 import { schemaCheck, SINGLE_FILES } from './schema';
 
 export type Folders = Map<string, Map<string, unknown>>;
@@ -21,12 +22,12 @@ export function readJson<T>(path: string): T {
 
 function read(): Files {
 	const found: Files = {
-		root: root(),
+		root: contentDir(),
 		catalogue: new Map(),
 		written: new Map(),
 		singles: new Map()
 	};
-	const { kinds, check } = schemaCheck(found.root);
+	const { kinds, check } = schemaCheck();
 	for (const folder of readdirSync(found.root, { withFileTypes: true })) {
 		if (!folder.isDirectory() || folder.name.startsWith('_')) continue;
 		const family = kinds.catalogue.includes(folder.name)
@@ -57,11 +58,7 @@ function read(): Files {
 	return found;
 }
 
-function root(): string {
-	return resolve(process.env.BATHYS_CONTENT_DIR || '../content');
-}
-
-// Every byte under the content folder, schemas included: an edited file gives another print.
+// Every byte under a folder, the content's or the schemas': an edited file gives another print.
 function print(dir: string): string {
 	const hash = createHash('sha256');
 	const walk = (path: string) => {
@@ -83,7 +80,7 @@ let seen: { print: string; files: Files } | undefined;
 // its schema on each call is slow, so the result is kept until a file changes.
 export function files(): Files {
 	if (building) return (cached ??= read());
-	const now = `${root()}:${print(root())}`;
+	const now = [contentDir(), schemaDir()].map((dir) => `${dir}:${print(dir)}`).join(' ');
 	if (seen?.print !== now) seen = { print: now, files: read() };
 	return seen.files;
 }

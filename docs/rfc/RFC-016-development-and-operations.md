@@ -1,6 +1,6 @@
 # RFC-016 — Development and operations: layout, gates, local environment and the platform pin
 
-> **Status** · Draft v0.11  
+> **Status** · Draft v0.12  
 > **TA anchor** · TA §components/stack-folder · TA §components/ocean-extension · TA §components/web-app · TA §constraints/public-only · TA §constraints/one-way-dependency · TA §stack  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-004](RFC-004-content-model.md), [RFC-017](RFC-017-the-spike.md), RFC-015 (the web application), ADR-013, ADR-015, [path to build](../wip/2026-12-24-path-to-build.md) §7.2  
 > **Closes into** · ADR (pending)  
@@ -95,7 +95,8 @@ Not built:
 |---|---|
 | `ocean/` | The extension: the package `bathys_ocean`, its own `pyproject.toml`, migrations, commands, tests, and the compose file of its development database |
 | `web/` | The web app. `web/mockup/` stays as the reference, outside the app's build and lint |
-| `content/` | The curated files, one folder per kind, and their schemas in `_schema/` |
+| `content/` | The curated files, one folder per kind |
+| `schema/` | Their schemas, the kinds and the relation vocabulary |
 | `stack/` | The local stand-in for the public edge: a web server configuration, its compose file and the browser checks. No product code |
 | `PLATFORM_REF` | The platform commit (section 5) |
 | `scripts/`, `docs/`, `prototypes/` | Checks and converters, documents, prototypes |
@@ -359,6 +360,7 @@ that need the platform are shown green on real code at part 2.
 
 ## Changelog
 
+- v0.12 · 2026-12-26 · §1: the schemas move from `content/_schema/` to `schema/` (RFC-019, slice 2).
 - v0.11 · 2026-12-26 · `release-check` and `release-build` exist and no workflow runs them (D99, ADR-019); Part 1
   against the definition of done, line by line. Not closed.
 - v0.10 · 2026-12-25 · A release build refuses unsourced facts while the build shows them; part 1 is done when it passes

@@ -3,12 +3,15 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
+import { contentDir } from '#roots';
 import { bandPosition, metresOf, spread } from '#lib/components/atlas/depth.ts';
 import EntryPanel from '#lib/components/atlas/EntryPanel.svelte';
 import { KINDS } from '#lib/components/atlas/kinds.ts';
 import { served } from '#lib/components/atlas/routes.ts';
 import { entries, load } from './[kind]/[id]/+page.server';
 import { catalogueCards, tilesOf } from './views.server';
+
+const CONTENT = contentDir();
 
 // Read the files once, as a build does; unbuilt, every loader call reads them all again.
 vi.mock('$app/env', () => ({ building: true }));
@@ -26,10 +29,10 @@ interface File {
 
 const files = new Map<string, File>(
 	KINDS.flatMap(({ folder }) =>
-		readdirSync(`../content/${folder}`)
+		readdirSync(`${CONTENT}/${folder}`)
 			.filter((name) => name.endsWith('.json'))
 			.map((name) => {
-				const file: File = JSON.parse(readFileSync(`../content/${folder}/${name}`, 'utf8'));
+				const file: File = JSON.parse(readFileSync(`${CONTENT}/${folder}/${name}`, 'utf8'));
 				return [`${folder}/${file.id}`, file] as const;
 			})
 	)

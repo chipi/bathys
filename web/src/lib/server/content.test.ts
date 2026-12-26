@@ -2,15 +2,18 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { contentDir } from '#roots';
 import { load } from '../../routes/atlas/[kind]/[id]/+page.server';
 import { content } from './content';
+
+const CONTENT = contentDir();
 
 const copies: string[] = [];
 
 function copyOfContent(): string {
 	const root = mkdtempSync(join(tmpdir(), 'bathys-content-'));
 	copies.push(root);
-	cpSync('../content', root, { recursive: true });
+	cpSync(CONTENT, root, { recursive: true });
 	vi.stubEnv('BATHYS_CONTENT_DIR', root);
 	return root;
 }

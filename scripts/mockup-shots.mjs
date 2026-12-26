@@ -10,9 +10,11 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
+import { mockupDir, reportRoots } from "../web/scripts/roots.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const mockup = join(root, "web", "mockup");
+reportRoots();
+const mockup = mockupDir();
 const round = process.argv[2] || new Date().toISOString().slice(0, 10);
 const flavor = process.env.FLAVOR || "lumen";
 const out = join(root, ".build", "mockup-shots", round);

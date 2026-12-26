@@ -1,4 +1,5 @@
 import { join } from 'node:path';
+import { schemaDir } from '#roots';
 import { content, type Entry, type EntryKind, type Relation } from './content';
 import { files, readJson } from './files';
 import { resolveRef } from './refs';
@@ -44,7 +45,7 @@ export function getEntry(kind: string, id: string): Entry | undefined {
 }
 
 function rule(name: string): Rule {
-	const vocabulary = readJson<Rule[]>(join(files().root, '_schema', 'relations.json'));
+	const vocabulary = readJson<Rule[]>(join(schemaDir(), 'relations.json'));
 	const found = vocabulary.find((r) => r.name === name);
 	if (!found) throw new Error(`relation '${name}' is not in the vocabulary`);
 	return found;

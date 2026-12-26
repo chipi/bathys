@@ -1,5 +1,7 @@
 """List everything that is not finished: python scripts/todo_list.py [--root DIR] [--out FILE].
 
+The content is the folder of scripts/roots.py; with --root, the content/ of that tree.
+
 Two readings. The gaps the pages print a TODO note for are found in the content, and a TODO written
 by hand is found in the content and the source. The notes' words are
 web/src/lib/strings/todo.json, which the pages read too.
@@ -14,7 +16,10 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import roots  # noqa: E402
+
+REPO = roots.REPO
 WORDS = json.loads((REPO / "web/src/lib/strings/todo.json").read_text("utf-8"))
 # The "See it now" rows that a route serves; every other row has nothing measured behind it.
 MEASURED = json.loads((REPO / "web/src/lib/components/science/measured.json").read_text("utf-8"))
@@ -39,6 +44,10 @@ WRITTEN = re.compile(r"\bTODO\b(?:\s*·\s*([a-z]+)\s*:)?[\s:]*(.*)")
 
 
 class Items(list):
+    def __init__(self, content: Path):
+        super().__init__()
+        self.content = content
+
     def note(self, key, what, page, file, **values):
         note = WORDS["notes"][key]
         action = re.sub(r"\{(\w+)\}", lambda m: str(values.get(m[1], "")), note["action"])
@@ -49,21 +58,29 @@ def read(path: Path):
     return json.loads(path.read_text("utf-8"))
 
 
-def pieces(root: Path, folder: str):
-    for path in sorted((root / "content" / folder).glob("*.json")):
-        yield path.stem, read(path), path.relative_to(root).as_posix()
+def listed_as(root: Path, content: Path, path: Path) -> str:
+    """The name a row gives a file: a content file's is content/..., wherever that folder is."""
+    if path.is_relative_to(content):
+        return f"content/{path.relative_to(content).as_posix()}"
+    return path.relative_to(root).as_posix()
 
 
-def single(root: Path, name: str) -> dict:
-    path = root / "content" / f"{name}.json"
+def pieces(content: Path, folder: str):
+    for path in sorted((content / folder).glob("*.json")):
+        yield path.stem, read(path), f"content/{folder}/{path.name}"
+
+
+def single(content: Path, name: str) -> dict:
+    path = content / f"{name}.json"
     return read(path) if path.exists() else {}
 
 
-def entries(root: Path, items: Items) -> None:
-    records = {**single(root, "pictures"), **single(root, "graphics")}
-    missions = {ident: d for ident, d, _ in pieces(root, "mission")}
+def entries(items: Items) -> None:
+    content = items.content
+    records = {**single(content, "pictures"), **single(content, "graphics")}
+    missions = {ident: d for ident, d, _ in pieces(content, "mission")}
     for kind in ENTRY_KINDS:
-        for ident, d, file in pieces(root, kind):
+        for ident, d, file in pieces(content, kind):
             page = f"/atlas/{kind}/{ident}"
             name = d["name"]
             picture = d.get("pic") or (
@@ -91,16 +108,17 @@ def review(items: Items, d: dict, what: str, page: str, file: str) -> None:
         items.note("review", what, page, file)
 
 
-def written_pieces(root: Path, items: Items) -> None:
-    for ident, d, file in pieces(root, "story"):
+def written_pieces(items: Items) -> None:
+    content = items.content
+    for ident, d, file in pieces(content, "story"):
         page = f"/stories/{ident}"
         if not d.get("hero"):
             items.note("storyOpening", d["title"], page, file)
         review(items, d, d["title"], page, file)
-    for ident, d, file in pieces(root, "science-section"):
+    for ident, d, file in pieces(content, "science-section"):
         if not d.get("opener"):
             items.note("sectionOpener", d["name"], f"/science/{ident}", file)
-    for ident, d, file in pieces(root, "science-article"):
+    for ident, d, file in pieces(content, "science-article"):
         section = f"/science/{d['section']}"
         title = d["title"]
         if d["state"] == "planned":
@@ -118,8 +136,8 @@ def written_pieces(root: Path, items: Items) -> None:
             if row["label"] not in MEASURED:
                 items.note("measure", f"{title}: {row['label']}", page, file)
         review(items, d, title, page, file)
-    places = {ident: d for ident, d, _ in pieces(root, "place")}
-    for ident, d, file in pieces(root, "feature-article"):
+    places = {ident: d for ident, d, _ in pieces(content, "place")}
+    for ident, d, file in pieces(content, "feature-article"):
         page = f"/atlas/place/{ident}/story"
         if not d.get("hero"):
             items.note("featureOpening", d["title"], page, file)
@@ -127,7 +145,7 @@ def written_pieces(root: Path, items: Items) -> None:
         if len(size) == 3 and size[1] and any(b["type"] == "scale" for b in d.get("body", [])):
             items.note("scaleLength", d["title"], page, f"content/place/{ident}.json")
         review(items, d, d["title"], page, file)
-    glossary = single(root, "glossary")
+    glossary = single(content, "glossary")
     if glossary:
         review(items, glossary, "Glossary", "/science", "content/glossary.json")
 
@@ -142,14 +160,12 @@ def unchecked(value) -> int:
     return own + sum(unchecked(v) for v in value.values())
 
 
-def content_files(root: Path):
-    for path in sorted((root / "content").rglob("*.json")):
-        if "_schema" not in path.parts:
-            yield path
+def content_files(content: Path):
+    yield from sorted(content.rglob("*.json"))
 
 
-def source_files(root: Path):
-    yield from content_files(root)
+def source_files(root: Path, content: Path):
+    yield from content_files(content)
     for tree, suffixes in SOURCE_TREES:
         for path in sorted((root / tree).rglob("*")):
             parts = path.relative_to(root).parts
@@ -164,8 +180,8 @@ def source_files(root: Path):
 
 
 def by_hand(root: Path, items: Items) -> None:
-    for path in source_files(root):
-        file = path.relative_to(root).as_posix()
+    for path in source_files(root, items.content):
+        file = listed_as(root, items.content, path)
         for number, line in enumerate(path.read_text("utf-8").splitlines(), 1):
             found = WRITTEN.search(line)
             if found:
@@ -175,11 +191,11 @@ def by_hand(root: Path, items: Items) -> None:
                 )
 
 
-def collect(root: Path) -> Items:
-    items = Items()
-    entries(root, items)
-    written_pieces(root, items)
-    count = sum(unchecked(read(path)) for path in content_files(root))
+def collect(root: Path, content: Path) -> Items:
+    items = Items(content)
+    entries(items)
+    written_pieces(items)
+    count = sum(unchecked(read(path)) for path in content_files(content))
     if count:
         items.note("checkDates", "Every list of sources", "/library", "content/", count=count)
     for key, note in WORDS["notes"].items():
@@ -222,11 +238,15 @@ def render(items: Items) -> str:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--root", type=Path, default=REPO)
+    parser.add_argument("--root", type=Path)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args(argv)
-    text = render(collect(args.root))
-    out = args.out or args.root / OUT
+    root = (args.root or REPO).resolve()
+    content = (args.root / "content") if args.root else roots.content_dir()
+    # On the error stream: the output is the list itself.
+    roots.report(sys.stderr, content=content)
+    text = render(collect(root, content.resolve()))
+    out = args.out or root / OUT
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text, encoding="utf-8")
     sys.stdout.write(text)

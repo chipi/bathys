@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { building } from '$app/env';
+import { schemaDir } from '#roots';
 import { files, readJson } from './files';
 
 export type EntryKind = 'mission' | 'asset' | 'place' | 'organization' | 'species';
@@ -76,7 +77,7 @@ function read(): Content {
 		}
 	}
 	const vocabulary = readJson<{ name: string; phrase: string }[]>(
-		join(root, '_schema', 'relations.json')
+		join(schemaDir(), 'relations.json')
 	);
 	return {
 		kinds,

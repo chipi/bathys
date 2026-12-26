@@ -1,4 +1,7 @@
+import { reportRoots } from '../web/scripts/roots.mjs';
 import { defineConfig } from '@playwright/test';
+
+reportRoots();
 
 export default defineConfig({
   testDir: './tests',

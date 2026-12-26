@@ -1,8 +1,11 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { render } from 'svelte/server';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { contentDir } from '#roots';
 import Page from './+page.svelte';
 import { load } from './+page.server';
+
+const CONTENT = contentDir();
 
 vi.mock('$app/env', () => ({ building: true }));
 
@@ -20,9 +23,9 @@ vi.mock('#lib/components/shell/links.ts', async (original) => {
 const WAYS = ['/globe', '/pulse', '/stories', '/atlas', '/science', '/data'];
 
 const files = (name: string) =>
-	readdirSync(`../content/${name}`)
+	readdirSync(`${CONTENT}/${name}`)
 		.filter((file) => file.endsWith('.json'))
-		.map((file) => JSON.parse(readFileSync(`../content/${name}/${file}`, 'utf8')));
+		.map((file) => JSON.parse(readFileSync(`${CONTENT}/${name}/${file}`, 'utf8')));
 
 type Data = Parameters<typeof Page>[1]['data'];
 let data: Data;
@@ -68,7 +71,7 @@ describe('home', () => {
 	});
 
 	it('counts each cited source once, on the way to the library', () => {
-		const glossary = JSON.parse(readFileSync('../content/glossary.json', 'utf8'));
+		const glossary = JSON.parse(readFileSync(`${CONTENT}/glossary.json`, 'utf8'));
 		const cited = new Set(
 			[
 				'place',
@@ -93,7 +96,7 @@ describe('home', () => {
 	});
 
 	it('features the lead story of the order file', () => {
-		const { lead_story } = JSON.parse(readFileSync('../content/order.json', 'utf8'));
+		const { lead_story } = JSON.parse(readFileSync(`${CONTENT}/order.json`, 'utf8'));
 
 		expect(data.pieces[0].path).toBe(`/stories/${lead_story}`);
 	});

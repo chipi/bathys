@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import type { ComponentProps } from 'svelte';
 import { render } from 'svelte/server';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { contentDir } from '#roots';
 import { served } from '#lib/components/atlas/routes.ts';
 import Article from '#lib/components/science/Article.svelte';
 import { echoTime, pressureAt } from '#lib/components/science/instruments.ts';
@@ -11,6 +12,8 @@ import Section from '#lib/components/science/Section.svelte';
 import { entries as articleEntries, load as articleLoad } from './[section]/[article]/+page.server';
 import { entries as sectionEntries, load as sectionLoad } from './[section]/+page.server';
 import { load as landingLoad } from './+page.server';
+
+const CONTENT = contentDir();
 
 vi.mock('$app/env', () => ({ building: true }));
 
@@ -29,14 +32,14 @@ interface ArticleFile {
 const read = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8'));
 const folder = <T>(name: string) =>
 	new Map(
-		readdirSync(`../content/${name}`)
+		readdirSync(`${CONTENT}/${name}`)
 			.filter((file) => file.endsWith('.json'))
-			.map((file) => [file.slice(0, -5), read<T>(`../content/${name}/${file}`)])
+			.map((file) => [file.slice(0, -5), read<T>(`${CONTENT}/${name}/${file}`)])
 	);
 
 const articles = folder<ArticleFile>('science-article');
 const sections = folder<{ name: string; articles: string[] }>('science-section');
-const order = read<{ sections: string[] }>('../content/order.json').sections;
+const order = read<{ sections: string[] }>(`${CONTENT}/order.json`).sections;
 const full = [...articles.values()].filter((a) => a.state === 'full');
 const planned = [...articles.values()].filter((a) => a.state === 'planned');
 
@@ -79,7 +82,7 @@ describe('the landing', () => {
 	});
 
 	it('anchors every glossary term', () => {
-		const { terms } = read<{ terms: { id: string }[] }>('../content/glossary.json');
+		const { terms } = read<{ terms: { id: string }[] }>(`${CONTENT}/glossary.json`);
 
 		for (const { id } of terms) expect(landing).toContain(`id="${id}"`);
 	});
@@ -174,7 +177,7 @@ describe('article pages', () => {
 				else expect(links).not.toContain(address);
 			}
 			for (const { to_kind, to_id } of file.relations ?? []) {
-				expect(readdirSync(`../content/${to_kind}`)).toContain(`${to_id}.json`);
+				expect(readdirSync(`${CONTENT}/${to_kind}`)).toContain(`${to_id}.json`);
 				expect(links).toContain(`/atlas/${to_kind}/${to_id}`);
 			}
 		}

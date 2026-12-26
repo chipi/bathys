@@ -1,13 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
+import { contentDir } from '#roots';
 import type { Today } from '#lib/api.ts';
 import type { Asked } from '#lib/components/ui/ask.ts';
 import { anomaly, today, todayWith, unheld } from '../../../../tests/fixtures/ocean.ts';
 import SeeItNow from './SeeItNow.svelte';
 
+const CONTENT = contentDir();
+
 const authored = (id: string) =>
-	JSON.parse(readFileSync(`../content/science-article/${id}.json`, 'utf8')).live as {
+	JSON.parse(readFileSync(`${CONTENT}/science-article/${id}.json`, 'utf8')).live as {
 		h: string;
 		rows: { label: string }[];
 	};

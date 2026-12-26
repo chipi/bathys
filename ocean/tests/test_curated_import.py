@@ -12,14 +12,14 @@ from pathlib import Path
 import pytest
 from sqlalchemy import select
 
-from bathys_ocean import curated
+from bathys_ocean import curated, roots
 from bathys_ocean.tables import ocean_curated_record, ocean_curated_relation, ocean_import
 
 pytestmark = pytest.mark.skipif(
     not os.environ.get("PODCAST_DATABASE_URL"), reason="needs the compose Postgres (README)"
 )
 
-CONTENT = Path(__file__).resolve().parents[2] / "content"
+CONTENT = roots.content_dir()
 FILES = (
     "asset/alvin.json",
     "asset/knorr.json",
@@ -36,15 +36,14 @@ def content(database: None, tmp_path: Path) -> Path:
         for table in (ocean_curated_relation, ocean_curated_record, ocean_import):
             c.execute(table.delete())
     root = tmp_path / "content"
-    for name in (*FILES, "_schema/relations.json"):
+    for name in FILES:
         (root / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(CONTENT / name, root / name)
         # The real files gain years as they are sourced; each test states the years it needs.
-        if name.endswith(".json") and not name.startswith("_schema"):
-            document = json.loads((root / name).read_text())
-            for field in ("start_year", "end_year"):
-                document.pop(field, None)
-            (root / name).write_text(json.dumps(document))
+        document = json.loads((root / name).read_text())
+        for field in ("start_year", "end_year"):
+            document.pop(field, None)
+        (root / name).write_text(json.dumps(document))
     return root
 
 
@@ -176,17 +175,12 @@ def test_a_failed_import_leaves_the_rows_and_records_the_run(content: Path) -> N
     assert rows(ocean_curated_record) == before
 
 
-def with_kinds(root: Path) -> None:
-    shutil.copy(CONTENT / "_schema" / "kinds.json", root / "_schema" / "kinds.json")
-
-
 def write(root: Path, name: str, document: dict) -> None:
     (root / name).parent.mkdir(parents=True, exist_ok=True)
     (root / name).write_text(json.dumps(document))
 
 
 def test_written_pieces_are_not_imported(content: Path) -> None:
-    with_kinds(content)
     write(content, "science-article/test-piece.json", {"id": "test-piece"})
     result = curated.import_content(content)
     assert result["files"] == 4
@@ -195,7 +189,6 @@ def test_written_pieces_are_not_imported(content: Path) -> None:
 
 
 def test_a_folder_of_no_listed_kind_fails_and_keeps_the_rows(content: Path) -> None:
-    with_kinds(content)
     curated.import_content(content)
     before = rows(ocean_curated_record)
     (content / "asset").rename(content / "asett")
@@ -234,3 +227,12 @@ def test_an_end_year_not_known_is_no_end_date(content: Path) -> None:
     row = next(r for r in rows(ocean_curated_record) if r["id"] == "knorr")
     assert (row["date_start"], row["date_end"]) == (date(1970, 1, 1), None)
     assert run(content, "--verify") == 0
+
+
+def test_a_folder_with_no_record_fails_and_keeps_the_rows(content: Path, tmp_path: Path) -> None:
+    curated.import_content(content)
+    before = rows(ocean_curated_record)
+    (tmp_path / "empty" / "asset").mkdir(parents=True)
+    assert run(tmp_path / "empty") == 1
+    assert run(tmp_path / "no-such-folder") == 1
+    assert rows(ocean_curated_record) == before

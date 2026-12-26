@@ -1,8 +1,10 @@
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { contentDir, reportRoots } from './roots.mjs';
 
-const source = fileURLToPath(new URL('../../content', import.meta.url));
+reportRoots();
+const source = contentDir();
 const repo = fileURLToPath(new URL('../..', import.meta.url));
 const [count, out] = [Number(process.argv[2]), process.argv[3]];
 
@@ -41,7 +43,6 @@ const made = new Set(copies.map((c) => `${c.kind}/${c.entry.id}-${c.round}`));
 const kinds = new Set(real.map((r) => r.kind));
 
 mkdirSync(target, { recursive: true });
-cpSync(join(source, '_schema'), join(target, '_schema'), { recursive: true });
 for (const kind of kinds) mkdirSync(join(target, kind));
 
 for (const { kind, entry, round } of copies) {

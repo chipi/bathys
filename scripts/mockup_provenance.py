@@ -24,7 +24,13 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-M = Path(__file__).resolve().parents[1] / "web" / "mockup"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import roots  # noqa: E402
+
+roots.report()
+M = roots.mockup_dir()
+# The image files, and the credits recorded beside them.
+P = roots.pictures_dir()
 OUT = M / "data"
 PAGES = sorted(p.name for p in M.glob("*.html") if p.name != "logo.html")
 TITLES = {
@@ -139,7 +145,7 @@ def used_on(src):
 
 def images():
     out = []
-    cred = json.loads((M / "img" / "assets" / "credits.json").read_text())
+    cred = json.loads((P / "img" / "assets" / "credits.json").read_text())
     for slug, c in cred.items():
         if not c.get("file"):
             continue
@@ -160,7 +166,7 @@ def images():
         )
     # feature-article photos (img/places/credits.json), used by the migration articles and the
     # Science chapters
-    for slug, c in json.loads((M / "img" / "places" / "credits.json").read_text()).items():
+    for slug, c in json.loads((P / "img" / "places" / "credits.json").read_text()).items():
         out.append(
             dict(
                 id="place-" + slug,
@@ -179,9 +185,9 @@ def images():
             )
         )
     for f in sorted(
-        list((M / "img").glob("p[0-9][0-9].jpg")) + list((M / "img" / "site").glob("*/*.jpg"))
+        list((P / "img").glob("p[0-9][0-9].jpg")) + list((P / "img" / "site").glob("*/*.jpg"))
     ):
-        rel = f.relative_to(M).as_posix()
+        rel = f.relative_to(P).as_posix()
         u = used_on(rel)
         if not u:
             continue

@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
+import { contentDir } from '#roots';
 import { viewAddress } from '#lib/address.ts';
 import Shot from '#lib/components/atlas/Shot.svelte';
 import Article from '#lib/components/feature/Article.svelte';
@@ -10,6 +11,8 @@ import { featureArticle } from '#lib/server/editorial.ts';
 import { getEntry } from '#lib/server/catalogue.ts';
 import { articleView, type FeaturePlace } from '../src/routes/atlas/[kind]/[id]/story/view.server';
 import { load as credits } from '../src/routes/credits/+page.server';
+
+const CONTENT = contentDir();
 
 vi.mock('$app/env', () => ({ building: true }));
 
@@ -91,7 +94,7 @@ describe('a line chart of a story', () => {
 describe('a link to heatwaves', () => {
 	it('leads to the list on Pulse, since the Globe has no heatwave layer', () => {
 		expect(viewAddress('pulse-heatwaves')).toBe('/pulse#ev-h');
-		const views = JSON.parse(readFileSync('../content/data-views.json', 'utf8')) as {
+		const views = JSON.parse(readFileSync(`${CONTENT}/data-views.json`, 'utf8')) as {
 			id: string;
 		}[];
 		expect(views.map((view) => view.id)).not.toContain('globe-heatwaves');

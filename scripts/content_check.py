@@ -1,7 +1,9 @@
-"""Check the curated files: python scripts/content_check.py [--no-source-check] [--content DIR]."""
+"""Check the curated files: python scripts/content_check.py [--no-source-check] [--content DIR]
+[--research DIR]. The folders are those of scripts/roots.py."""
 
 import argparse
 import json
+import os
 import re
 import sys
 from collections import Counter
@@ -9,6 +11,9 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import roots  # noqa: E402
 
 SINGLE_FILES = ("glossary", "pictures", "graphics", "order", "lens", "data-views")
 RESERVED = "all-rights-reserved"
@@ -153,10 +158,10 @@ def picture_faults(ident, record):
 
 
 class Check:
-    def __init__(self, content, strict):
-        self.content, self.strict = content, strict
+    def __init__(self, content, strict, research):
+        self.content, self.strict, self.research = content, strict, research
         self.faults, self.counts = [], Counter()
-        schema_dir = content / "_schema"
+        schema_dir = roots.schema_dir()
         self.schemas = validators(schema_dir)
         kinds = json.loads((schema_dir / "kinds.json").read_text(encoding="utf-8"))
         self.catalogue, self.written = kinds["catalogue"], kinds["written"]
@@ -185,7 +190,7 @@ class Check:
         return None if messages else document
 
     def read_all(self):
-        folders = (p for p in self.content.iterdir() if p.is_dir() and p.name != "_schema")
+        folders = (p for p in self.content.iterdir() if p.is_dir())
         for folder in sorted(folders):
             if folder.name not in self.catalogue + self.written or folder.name not in self.schemas:
                 self.fault(f"content/{folder.name}", "folder has no schema", "schema")
@@ -265,7 +270,7 @@ class Check:
 
     def reviewed_file(self, where, document):
         review = document.get("reviewed")
-        if review and not (self.content.parent / "docs" / "research" / review["file"]).is_file():
+        if review and not (self.research / review["file"]).is_file():
             self.fault(where, f"review file '{review['file']}' is not in docs/research", "relation")
 
     def inline(self, where, document):
@@ -445,12 +450,20 @@ class Check:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--no-source-check", action="store_true")
-    parser.add_argument(
-        "--content", type=Path, default=Path(__file__).resolve().parent.parent / "content"
-    )
+    parser.add_argument("--content", type=Path, default=roots.content_dir())
+    parser.add_argument("--research", type=Path, help="default: docs/research beside the content")
     args = parser.parse_args()
 
-    check = Check(args.content.resolve(), strict=not args.no_source_check)
+    content = args.content.resolve()
+    # Unnamed, the source packs are the ones that stand beside the content.
+    research = args.research or (
+        roots.research_dir()
+        if os.environ.get("BATHYS_RESEARCH_DIR")
+        else content.parent / "docs" / "research"
+    )
+    research = research.resolve()
+    roots.report(content=content, research=research)
+    check = Check(content, strict=not args.no_source_check, research=research)
     check.run()
     for line in check.faults:
         print(line)

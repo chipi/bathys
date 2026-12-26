@@ -96,7 +96,7 @@ are in TA §contracts/curated-files and RFC-007):
 | `docs/recipes/house-graphics-records.json` | No | `model`, `job_id`, `prompt` (the full brief), `check` (the check note), `checked_by` |
 
 The served file names no model, tool product or job, and carries no brief and no check note. A new drawing gets both
-records. The served shape is `content/_schema/graphics.schema.json`, which takes no brief and no check note. A label
+records. The served shape is `schema/graphics.schema.json`, which takes no brief and no check note. A label
 is `[title, text]`; a position `[x, y, …]` in percent is allowed and no release asks for one, since the page shows a
 label as a titled line above the drawing (D113). The mock-up's `web/mockup/data/graphics.json` is not the record any
 more. D-numbers are rows of the

@@ -5,11 +5,10 @@ import { vi } from 'vitest';
 
 const copies: string[] = [];
 
-// The schemas are the real ones; the data files are the small set beside this file, or none.
+// The data files are the small set beside this file, or none; the schemas are the real ones.
 export function fixtureContent({ empty = false } = {}): string {
 	const root = mkdtempSync(join(tmpdir(), 'bathys-content-'));
 	copies.push(root);
-	cpSync('../content/_schema', join(root, '_schema'), { recursive: true });
 	if (!empty) cpSync('tests/fixtures/content', root, { recursive: true });
 	vi.stubEnv('BATHYS_CONTENT_DIR', root);
 	return root;

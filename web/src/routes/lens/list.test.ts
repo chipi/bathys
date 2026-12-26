@@ -3,10 +3,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { render } from 'svelte/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { contentDir } from '#roots';
 import BottomBar from '#lib/components/shell/BottomBar.svelte';
 import SiteFooter from '#lib/components/shell/SiteFooter.svelte';
 import SiteHeader from '#lib/components/shell/SiteHeader.svelte';
 import { wholeWords } from '#lib/lens.ts';
+
+const CONTENT = contentDir();
 
 vi.mock('$app/env', () => ({ building: true }));
 
@@ -20,7 +23,7 @@ function change(path: string, changes: object) {
 
 beforeAll(() => {
 	root = mkdtempSync(join(tmpdir(), 'lens-content-'));
-	cpSync('../content', root, { recursive: true });
+	cpSync(CONTENT, root, { recursive: true });
 	change('science-article/sst.json', { reviewed: REVIEW });
 	change('science-article/heatwaves.json', { reviewed: false });
 });
@@ -41,7 +44,7 @@ async function served(release = false, lens?: object[]) {
 	return (await answer.json()) as import('#lib/lens.ts').LensNote[];
 }
 
-const content = (path: string) => JSON.parse(readFileSync(`../content/${path}.json`, 'utf8'));
+const content = (path: string) => JSON.parse(readFileSync(`${CONTENT}/${path}.json`, 'utf8'));
 const sentences = (of: string) =>
 	of
 		.split(/(?<=[.!?])\s+/)

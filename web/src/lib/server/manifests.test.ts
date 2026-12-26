@@ -2,6 +2,7 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { contentDir } from '#roots';
 import { KINDS } from '#lib/components/atlas/kinds.ts';
 import {
 	articleView as feature,
@@ -14,16 +15,18 @@ import { getEntry, listEntries } from './catalogue';
 import { featureArticles, scienceArticle, scienceSections, stories } from './editorial';
 import { manifests, type Manifests } from './manifests';
 
+const CONTENT = contentDir();
+
 vi.mock('$app/env', () => ({ building: true }));
 
 const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const records = {
-	...json('../content/pictures.json'),
-	...json('../content/graphics.json')
+	...json(`${CONTENT}/pictures.json`),
+	...json(`${CONTENT}/graphics.json`)
 } as Record<string, { file: string }>;
 
 // Every file under content/ with a list of sources, read without the loaders.
-function citedInFiles(folder = '../content'): Set<string> {
+function citedInFiles(folder = CONTENT): Set<string> {
 	const urls = new Set<string>();
 	const walk = (value: unknown) => {
 		if (!value || typeof value !== 'object') return;
@@ -36,7 +39,7 @@ function citedInFiles(folder = '../content'): Set<string> {
 	};
 	for (const item of readdirSync(folder, { withFileTypes: true, recursive: true })) {
 		const path = join(item.parentPath, item.name);
-		if (item.isFile() && item.name.endsWith('.json') && !path.includes('_schema')) walk(json(path));
+		if (item.isFile() && item.name.endsWith('.json')) walk(json(path));
 	}
 	return urls;
 }

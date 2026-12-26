@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { render } from 'svelte/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { contentDir } from '#roots';
 import { served } from '#lib/components/atlas/routes.ts';
 import Article from '#lib/components/feature/Article.svelte';
 import { drawScale, lengthText } from '#lib/components/feature/scale.ts';
@@ -15,6 +16,8 @@ import { entryView } from '../../../views.server';
 import { entries, load } from './+page.server';
 import { articleView, type FeaturePlace } from './view.server';
 
+const CONTENT = contentDir();
+
 vi.mock('$app/env', () => ({ building: true }));
 
 interface File {
@@ -23,11 +26,11 @@ interface File {
 	body: { type: string; text?: string }[];
 }
 
-const folder = '../content/feature-article';
+const folder = `${CONTENT}/feature-article`;
 const files: File[] = readdirSync(folder).map((name) =>
 	JSON.parse(readFileSync(`${folder}/${name}`, 'utf8'))
 );
-const graphics = JSON.parse(readFileSync('../content/graphics.json', 'utf8'));
+const graphics = JSON.parse(readFileSync(`${CONTENT}/graphics.json`, 'utf8'));
 
 const escaped = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 

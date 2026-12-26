@@ -9,8 +9,11 @@ import {
 	writeFileSync
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { contentDir } from '#roots';
+
+const CONTENT = contentDir();
 
 function build(contentDir: string, more: NodeJS.ProcessEnv = {}) {
 	const env: NodeJS.ProcessEnv = { ...process.env, BATHYS_CONTENT_DIR: contentDir, ...more };
@@ -28,7 +31,7 @@ describe('production build', () => {
 	it('fails on a file that breaks its schema', () => {
 		const root = mkdtempSync(join(tmpdir(), 'bathys-content-'));
 		try {
-			cpSync('../content', root, { recursive: true });
+			cpSync(CONTENT, root, { recursive: true });
 			const file = join(root, 'asset', 'alvin.json');
 			const entry = JSON.parse(readFileSync(file, 'utf8'));
 			writeFileSync(file, JSON.stringify({ ...entry, surprise: true }));
@@ -71,7 +74,7 @@ describe('production build', () => {
 				])
 			);
 
-			const result = build(resolve('../content'), { BATHYS_DATASETS: file });
+			const result = build(CONTENT, { BATHYS_DATASETS: file });
 
 			expect(result.status, result.stderr).toBe(0);
 			const built = (readdirSync('build', { recursive: true }) as string[])

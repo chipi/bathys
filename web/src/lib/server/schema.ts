@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Ajv2020, type ValidateFunction } from 'ajv/dist/2020.js';
+import { schemaDir } from '#roots';
 
 const SUFFIX = '.schema.json';
 
@@ -21,8 +22,7 @@ export interface Kinds {
 export type Check = (name: string, where: string, document: unknown) => void;
 
 // The same files and the same rule as scripts/content_check.py: kinds.json says what a folder may be.
-export function schemaCheck(contentRoot: string): { kinds: Kinds; check: Check } {
-	const folder = join(contentRoot, '_schema');
+export function schemaCheck(folder = schemaDir()): { kinds: Kinds; check: Check } {
 	const ajv = new Ajv2020({ allErrors: true, strict: false });
 	const ids = new Map<string, string>();
 	for (const file of readdirSync(folder).sort()) {

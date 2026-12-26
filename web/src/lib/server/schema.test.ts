@@ -15,7 +15,7 @@ describe('schemas', () => {
 	it.each(examples)(
 		'$schema accepts its example and rejects a broken one',
 		({ schema, example, broken }) => {
-			const { check } = schemaCheck('../content');
+			const { check } = schemaCheck();
 			expect(() => check(schema, schema, example)).not.toThrow();
 			expect(() => check(schema, schema, broken)).toThrowError(`${schema}: schema:`);
 		}
@@ -79,7 +79,7 @@ describe('a stated absence', () => {
 		['mission', 'mission/test-cruise.json', 'end_year', { end_year_unknown: unknown }],
 		['place', 'place/test-reef.json', 'position', { no_position: reason }]
 	])('%s: stands alone and never beside the value', (name, path, value, stated) => {
-		const { check } = schemaCheck('../content');
+		const { check } = schemaCheck();
 		const document = read(path);
 		expect(() => check(name, name, { ...document, ...stated })).toThrowError('schema:');
 		delete document[value];
@@ -106,7 +106,7 @@ describe('conditional schemas', () => {
 		['science-article', planned],
 		['science-article', { ...planned, line: 'A line.' }]
 	])('%s: takes the valid form and refuses an unknown field', (name, document) => {
-		const { check } = schemaCheck('../content');
+		const { check } = schemaCheck();
 		const plain = JSON.parse(JSON.stringify(document));
 		expect(() => check(name, name, plain)).not.toThrow();
 		expect(() => check(name, name, { ...plain, surprise: true })).toThrowError('schema:');
@@ -118,6 +118,6 @@ describe('conditional schemas', () => {
 		['science-article', { ...full, sources: [] }],
 		['science-article', { ...full, reviewed: true }]
 	])('%s: refuses what the condition forbids', (name, document) => {
-		expect(() => schemaCheck('../content').check(name, name, document)).toThrowError('schema:');
+		expect(() => schemaCheck().check(name, name, document)).toThrowError('schema:');
 	});
 });

@@ -1,5 +1,5 @@
-// Brings the pictures that content/pictures.json and content/graphics.json name from the mock-up into
-// static/media/, which git ignores. A file the mock-up does not hold is skipped and counted. Then
+// Brings the pictures that content/pictures.json and content/graphics.json name from the pictures folder
+// (the mock-up, unless set otherwise) into static/media/, which git ignores. A file that folder does not hold is skipped and counted. Then
 // scripts/picture_ladder.py makes the smaller copies; without it the site shows the originals.
 //
 //   node web/scripts/pictures.mjs
@@ -8,15 +8,17 @@ import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { contentDir, picturesDir, reportRoots } from './roots.mjs';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
-const from = join(web, 'mockup');
+reportRoots();
+const from = picturesDir();
 const to = join(web, 'static', 'media');
 const manifest = join(web, 'src', 'lib', 'pictures.gen.json');
 
 const files = new Set(
 	['pictures', 'graphics'].flatMap((name) =>
-		Object.values(JSON.parse(readFileSync(join(web, '..', 'content', `${name}.json`), 'utf8'))).map(
+		Object.values(JSON.parse(readFileSync(join(contentDir(), `${name}.json`), 'utf8'))).map(
 			(record) => record.file
 		)
 	)

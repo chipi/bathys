@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { render } from 'svelte/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { contentDir } from '#roots';
 import EntryPanel from '#lib/components/atlas/EntryPanel.svelte';
 import Feature from '#lib/components/feature/Article.svelte';
 import Science from '#lib/components/science/Article.svelte';
@@ -17,10 +18,12 @@ import StoryPage from '../routes/stories/[id]/+page.svelte';
 import { load as story } from '../routes/stories/[id]/+page.server';
 import { imageAttrs, rung, sizes } from './pictures.ts';
 
+const CONTENT = contentDir();
+
 vi.mock('$app/env', () => ({ building: true }));
 
 const records: { file: string }[] = ['pictures', 'graphics'].flatMap((name) =>
-	Object.values(JSON.parse(readFileSync(`../content/${name}.json`, 'utf8')))
+	Object.values(JSON.parse(readFileSync(`${CONTENT}/${name}.json`, 'utf8')))
 ) as { file: string }[];
 
 let media: string;

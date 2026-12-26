@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
+import { contentDir } from '#roots';
 import { served } from '#lib/components/atlas/routes.ts';
 import { entries as entryParams } from '../atlas/[kind]/[id]/+page.server';
 import * as storyRoute from './[id]/+page.server';
@@ -8,6 +9,8 @@ import * as indexRoute from './+page.server';
 import StoryPage from './[id]/+page.svelte';
 import IndexPage from './+page.svelte';
 import { index } from './views.server';
+
+const CONTENT = contentDir();
 
 const { entries, load } = storyRoute;
 
@@ -30,9 +33,9 @@ interface File {
 
 const json = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8'));
 
-const files = readdirSync('../content/story').map((name) => json<File>(`../content/story/${name}`));
+const files = readdirSync(`${CONTENT}/story`).map((name) => json<File>(`${CONTENT}/story/${name}`));
 const order = json<{ lead_story: string; collections: { stories: string[] }[] }>(
-	'../content/order.json'
+	`${CONTENT}/order.json`
 );
 
 const text = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
@@ -185,9 +188,9 @@ describe('story pages', () => {
 			...files.map((f) => `/stories/${f.id}`),
 			...(await entryParams()).map(({ kind, id }) => `/atlas/${kind}/${id}`)
 		]);
-		const planned = readdirSync('../content/science-article')
+		const planned = readdirSync(`${CONTENT}/science-article`)
 			.map((name) =>
-				json<{ id: string; section: string; state: string }>(`../content/science-article/${name}`)
+				json<{ id: string; section: string; state: string }>(`${CONTENT}/science-article/${name}`)
 			)
 			.filter((article) => article.state === 'planned')
 			.map((article) => `/science/${article.section}/${article.id}`);

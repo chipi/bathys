@@ -19,7 +19,7 @@ A pilot has run: it took curated files and one day-by-day ocean dataset
 through to pages and routes, with the results in
 [RFC-017](docs/rfc/RFC-017-the-spike.md). It left an extension of the platform
 (`ocean/`), a web app that prerenders one kind of page, the Atlas entry, with a
-shell for events (`web/`), data files (`content/`), a local stack (`stack/`)
+shell for events (`web/`), data files (`content/`, their schemas in `schema/`), a local stack (`stack/`)
 and a toolchain with CI. The site itself is not built.
 
 ## Run it on your machine

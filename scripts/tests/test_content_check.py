@@ -11,18 +11,25 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[2]
-CONTENT = REPO / "content"
+sys.path.insert(0, str(REPO / "scripts"))
+import roots  # noqa: E402
+
+CONTENT = roots.content_dir()
 FIXTURES = REPO / "web" / "tests" / "fixtures"
 EXAMPLES = json.loads((FIXTURES / "examples.json").read_text("utf-8"))
 
 
-def run(root: Path, *extra: str) -> subprocess.CompletedProcess:
+def run(root: Path, *extra: str, research: Path | None = None) -> subprocess.CompletedProcess:
+    # Named, so that a setting of the caller's never reaches the made-up content.
+    research = research or root.parent / "docs" / "research"
     return subprocess.run(
         [
             sys.executable,
             str(REPO / "scripts" / "content_check.py"),
             "--content",
             str(root),
+            "--research",
+            str(research),
             *extra,
         ],
         capture_output=True,
@@ -33,8 +40,7 @@ def run(root: Path, *extra: str) -> subprocess.CompletedProcess:
 @pytest.fixture
 def content(tmp_path: Path) -> Path:
     root = tmp_path / "content"
-    shutil.copytree(CONTENT / "_schema", root / "_schema")
-    shutil.copytree(FIXTURES / "content", root, dirs_exist_ok=True)
+    shutil.copytree(FIXTURES / "content", root)
     review = tmp_path / "docs" / "research" / "test-review.md"
     review.parent.mkdir(parents=True)
     review.write_text("A review.\n")
@@ -57,7 +63,7 @@ def test_the_fixtures_pass_the_release_check(content: Path) -> None:
 def test_the_curated_files_still_pass() -> None:
     assert len(list(CONTENT.glob("mission/*.json"))) >= 11
     assert len(list(CONTENT.glob("asset/*.json"))) >= 32
-    done = run(CONTENT, "--no-source-check")
+    done = run(CONTENT, "--no-source-check", research=roots.research_dir())
     assert done.returncode == 0, done.stdout + done.stderr
 
 
@@ -79,12 +85,9 @@ def test_a_folder_that_is_no_listed_kind_fails(content: Path, folder: str) -> No
 
 @pytest.mark.parametrize("case", EXAMPLES, ids=[c["schema"] for c in EXAMPLES])
 def test_each_schema_accepts_its_example_and_rejects_a_broken_one(case: dict) -> None:
-    sys.path.insert(0, str(REPO / "scripts"))
-    try:
-        import content_check
-    finally:
-        sys.path.pop(0)
-    validator = content_check.validators(CONTENT / "_schema")[case["schema"]]
+    import content_check
+
+    validator = content_check.validators(roots.schema_dir())[case["schema"]]
     assert list(content_check.schema_faults(validator, case["example"])) == []
     assert list(content_check.schema_faults(validator, case["broken"]))
 

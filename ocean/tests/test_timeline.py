@@ -15,14 +15,14 @@ import synthetic
 from fastapi.testclient import TestClient
 from sqlalchemy.exc import OperationalError
 
-from bathys_ocean import curated, timeline
+from bathys_ocean import curated, roots, timeline
 from bathys_ocean.tables import ocean_curated_record, ocean_curated_relation, ocean_import
 
 pytestmark = pytest.mark.skipif(
     not os.environ.get("PODCAST_DATABASE_URL"), reason="needs the compose Postgres (README)"
 )
 
-CONTENT = Path(__file__).resolve().parents[2] / "content"
+CONTENT = roots.content_dir()
 PLACE = "test-place"
 TIMELINE = f"/api/app/ocean/places/{PLACE}/timeline"
 RELEASE = "/api/app/ocean/release"
@@ -58,20 +58,20 @@ def clean(database: None) -> Iterator[None]:
 
 
 @pytest.fixture
-def content(clean: None, tmp_path: Path) -> Path:
+def content(clean: None, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     root = tmp_path / "content"
     for name in ("asset/knorr.json", "mission/titanic-1985.json", "mission/go-ship.json"):
         (root / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(CONTENT / name, root / name)
         # The real files gain years as they are sourced; each test states the years it needs.
-        if name.endswith(".json") and not name.startswith("_schema"):
-            document = json.loads((root / name).read_text())
-            for field in ("start_year", "end_year"):
-                document.pop(field, None)
-            (root / name).write_text(json.dumps(document))
-    (root / "_schema").mkdir()
-    shutil.copy(CONTENT / "_schema" / "relations.json", root / "_schema" / "relations.json")
-    vocabulary = root / "_schema" / "relations.json"
+        document = json.loads((root / name).read_text())
+        for field in ("start_year", "end_year"):
+            document.pop(field, None)
+        (root / name).write_text(json.dumps(document))
+    schemas = tmp_path / "schema"
+    shutil.copytree(roots.schema_dir(), schemas)
+    monkeypatch.setenv("BATHYS_SCHEMA_DIR", str(schemas))
+    vocabulary = schemas / "relations.json"
     vocabulary.write_text(
         json.dumps(
             json.loads(vocabulary.read_text())

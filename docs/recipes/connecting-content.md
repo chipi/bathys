@@ -48,7 +48,7 @@ some on one end only, and the content check proves that a link resolves, not tha
 | Lens pattern | Term, and `target` | `content/lens.json` | A note on any page whose words match | **No** |
 | Term | Term | `see` | A line of names, not links, under the term | **No**: write it in both |
 
-The vocabulary and the kinds each relation joins are in `content/_schema/relations.json`; the content check refuses
+The vocabulary and the kinds each relation joins are in `schema/relations.json`; the content check refuses
 a pair it does not list. The code is `linksOf` in `web/src/lib/server/catalogue.ts`, and `resolveRef` and
 `parseInline` in `web/src/lib/server/refs.ts`.
 
@@ -77,7 +77,7 @@ def inline(a, node):
         for v in node.values() if isinstance(node, dict) else node:
             inline(a, v)
 for folder in root.iterdir():
-    if not folder.is_dir() or folder.name == "_schema":
+    if not folder.is_dir():
         continue
     for p in folder.glob("*.json"):
         d = load(p)

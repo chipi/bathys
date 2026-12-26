@@ -3,11 +3,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { render } from 'svelte/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { contentDir } from '#roots';
 import { loader } from '#lib/search/load.ts';
 import { grouped, match } from '#lib/search/match.ts';
 import { snippet } from '#lib/search/snippet.ts';
 import { load } from '../../routes/data/+page.server';
 import Sources from '../../routes/data/+page.svelte';
+
+const CONTENT = contentDir();
 
 vi.mock('$app/env', () => ({ building: true }));
 
@@ -165,7 +168,7 @@ describe('content of our own', () => {
 
 	beforeAll(() => {
 		root = mkdtempSync(join(tmpdir(), 'search-content-'));
-		cpSync('../content', root, { recursive: true });
+		cpSync(CONTENT, root, { recursive: true });
 		change('feature-article/blue-whales.json', (d: Article) => (d.reviewed = REVIEW));
 		change('feature-article/gray-whales.json', (d: Article) => {
 			d.reviewed = false;
