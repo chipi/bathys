@@ -173,6 +173,7 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D163 | The heatwave share is dated some days back because the newest days are not final (D122). How far, and what is said? | "2 yes, why not say week back?" (owner, 2026-12-26): the figure is the one for the day a week back, seven days and not six, and its evidence says it can change once when the provider's final file replaces a preliminary one. Replaces the six days of D122 | RFC-003; `ocean/bathys_ocean/method_params.py`; UXS-003; UXS-007 |
 | D164 | An event that began before 2020 (D121): what is shown? | "3 yes" (owner, 2026-12-26): its true start and its day count; the day-by-day line starts on 1 January 2020 | RFC-003; TA §contracts |
 | D165 | The marine iguana plate and the scalloped hammerhead plate, whose corrections missed (D145, D157) | "4 draw them again" (owner, 2026-12-26): both are drawn afresh, checked against their references before use | house-graphics records |
+| D166 | Which of the new drawings of the two plates is used, after the independent check passed the iguana with a note and failed the hammerhead? | "First photos are fine" and "drawings cannot be perfect" (owner, 2026-12-26): the first pair shown is used for both plates; the check's faults are kept in the making record. No further attempts | `content/graphics.json`; house-graphics records |
 
 ## Already said by the owner, found when the writers asked
 
