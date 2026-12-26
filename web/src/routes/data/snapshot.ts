@@ -1,3 +1,5 @@
+import { data } from '#lib/strings/data.ts';
+
 // One entry of the file `datasets-export` writes (TA §contracts/dataset-snapshot).
 export interface SnapshotDataset {
 	provider: string;
@@ -35,3 +37,7 @@ export function listed(found: Record<string, SnapshotDataset[]>): ShownDataset[]
 			landing_url
 		}));
 }
+
+// The page and its record in the search index say the same.
+export const sourcesLine = (snapshot: ShownDataset[]) =>
+	snapshot.length > 0 ? data.sources.line : data.sources.bareLine;

@@ -22,6 +22,8 @@ import { shell } from '#lib/strings/shell.ts';
 import { stories as storyWords } from '#lib/strings/stories.ts';
 import { entries as features } from '../../routes/atlas/[kind]/[id]/story/+page.server';
 import { fullArticles, sectionView } from '../../routes/science/views.server';
+import { load as sources } from '../../routes/data/+page.server';
+import { sourcesLine } from '../../routes/data/snapshot.ts';
 import { told } from '../../routes/stories/views.server';
 import { listEntries } from './catalogue';
 import type { Entry } from './content';
@@ -262,7 +264,7 @@ function pageDocuments(): Document[] {
 			[atlas.kinds[url].intro]
 		]),
 		['/science', science.name, [science.line, science.sectionsLine, science.glossaryLine]],
-		['/data', data.pages.sources, [data.sources.line]],
+		['/data', data.pages.sources, [sourcesLine(sources().snapshot)]],
 		['/credits', data.pages.credits, [data.credits.line, data.credits.endorsement]],
 		['/colophon', data.pages.colophon, [colophon.line, colophon.summary, ...made]],
 		['/library', data.pages.library, [data.library.line, data.library.original]]

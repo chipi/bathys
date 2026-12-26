@@ -1,10 +1,13 @@
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { render } from 'svelte/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { loader } from '#lib/search/load.ts';
 import { grouped, match } from '#lib/search/match.ts';
 import { snippet } from '#lib/search/snippet.ts';
+import { load } from '../../routes/data/+page.server';
+import Sources from '../../routes/data/+page.svelte';
 
 vi.mock('$app/env', () => ({ building: true }));
 
@@ -201,4 +204,35 @@ describe('content of our own', () => {
 		expect(find('zyzzyva')).toEqual([]);
 		expect(find('quetzalcoatl')[0].hits[0].record.h).toBe('/science/temperature/sst');
 	}, 60_000);
+});
+
+describe('the line of the Sources page', () => {
+	const listed = { provider: 'B', dataset_id: 'sea', show: 'yes' };
+	let folder: string;
+
+	beforeAll(() => {
+		vi.unstubAllEnvs();
+		folder = mkdtempSync(join(tmpdir(), 'search-datasets-'));
+	});
+
+	afterAll(() => rmSync(folder, { recursive: true }));
+
+	it.each([
+		['with no dataset listed', []],
+		['with a dataset listed', [listed]]
+	])(
+		'is in the index as the page renders it, %s',
+		async (name, snapshot) => {
+			const file = join(folder, `${name}.json`);
+			writeFileSync(file, JSON.stringify(snapshot));
+			const { records, index } = await build({ BATHYS_DATASETS: file });
+
+			const { head } = render(Sources, { props: { data: load() } });
+			const record = records.find((one) => one.h === '/data')!;
+			const [passage] = await index.passages(record.p);
+
+			expect(head).toContain(`<meta name="description" content="${passage}"`);
+		},
+		60_000
+	);
 });

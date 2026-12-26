@@ -126,7 +126,7 @@ export const load: PageServerLoad = (): HomeView => {
 			{ path: '/stories', name: shell.nav.stories, count: words.stories(told.length) },
 			{ path: '/atlas', name: shell.nav.atlas, count: words.entries(entries) },
 			{ path: '/science', name: shell.nav.science, count: words.articles(written.length) },
-			// Its list of datasets is empty until the data side is built.
+			// No count: the build knows only the datasets a snapshot lists, and there may be none.
 			{ path: '/data', name: shell.nav.data }
 		]
 	};
