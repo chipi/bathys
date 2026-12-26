@@ -70,7 +70,7 @@ ColorBrewer blues and reds around a light grey. Both clip at their ends, and the
 ```text
 1280px and up
 ┌──────────────────────────────────────────────────────────────────┐
-│ [☐ temperature][☐ difference]  height  (six views)  + − ⟲ N      │
+│ [ ] temperature [ ] difference height  (six views)  + − ⟲ N      │
 │ read-out    │              ______                                │
 │ ─────────   │            /        \                              │
 │ legend      │           |  planet  |  • name                     │
