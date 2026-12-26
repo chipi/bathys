@@ -185,8 +185,7 @@ const UNCOVERED = [
 	'/atlas/species/sardine',
 	'/colophon',
 	'/data',
-	'/globe',
-	'/pulse'
+	'/globe'
 ];
 
 // Entries whose panel holds no term: their only marks stand on the catalogue behind it, where the
