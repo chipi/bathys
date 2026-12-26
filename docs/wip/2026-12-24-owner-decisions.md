@@ -202,6 +202,8 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D192 | 2026-12-26 | Browser error reporter: `@sentry/browser` is approved as a dependency (MIT), loaded lazily, errors only | `web/package.json`; RFC-009 |
 | D193 | 2026-12-26 | The About page shows the owner's name, the way Orrery shows it. A contact address for About and Privacy is not decided yet (owner is thinking): the pages ship without one | `/about`, `/privacy` |
 | D194 | 2026-12-26 | The Globe's credits are one small line of short provider names at the foot of the stage, each linked to its full wording on Sources and credits; on a phone the globe sits in the centre and the line just above the bottom bar | `Stage.svelte`; `/data`; UXS-004 (to revise) |
+| D195 | 2026-12-26 | Pictures for everything written today: reusable photographs are sourced as before (the picking-pictures recipe, the owner's own photographs first), and new house graphics are made where a piece calls for one (plates, sketches, diagrams), with the cost quoted first | `content/pictures.json`; `content/graphics.json`; the house-graphics recipe |
+| D196 | 2026-12-26 | The Globe's base-map tiles (5.2 GB, the only copy) are backed up to the X3 under `backups/bathys-tiles` in the owner's home | outside this repository |
 
 ## Already said by the owner, found when the writers asked
 
