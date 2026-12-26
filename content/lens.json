@@ -91,7 +91,7 @@
     "match": [
       "protected area",
       "protected areas",
-      "marine sanctuar(?:y|ies)"
+      "marine (?:mammal )?sanctuar(?:y|ies)"
     ],
     "target": {
       "kind": "term",
@@ -114,7 +114,10 @@
     "match": [
       "robots? on a cable",
       "\\bROV\\b",
-      "tethered robot"
+      "tethered robot",
+      "robot SuBastian",
+      "robot Jason",
+      "Deep Discoverer"
     ],
     "target": {
       "kind": "science-section",
@@ -137,7 +140,11 @@
     "match": [
       "crewed submersible",
       "\\bHOV\\b",
-      "submersibles?"
+      "submersibles?",
+      "bathyscaphes?",
+      "diving saucer",
+      "crewed dives?",
+      "Alvin"
     ],
     "target": {
       "kind": "science-section",
@@ -177,6 +184,179 @@
     "target": {
       "kind": "term",
       "id": "gl-iucn-red-list"
+    }
+  },
+  {
+    "term": "gl-sea-surface-temperature",
+    "match": [
+      "sea surface(?! (?:height|salinity|level))",
+      "sea surface temperatures?"
+    ],
+    "target": {
+      "kind": "science-article",
+      "id": "sst",
+      "text": "Sea surface temperature"
+    }
+  },
+  {
+    "term": "gl-underwater-habitat",
+    "match": [
+      "underwater habitats?",
+      "underwater laboratory",
+      "Starfish House",
+      "Deep Cabin"
+    ],
+    "target": {
+      "kind": "term",
+      "id": "gl-underwater-habitat"
+    }
+  },
+  {
+    "term": "gl-coral-reef",
+    "match": [
+      "coral reefs?(?! (?:watch|studies|alert))",
+      "(?<!soft |deep-sea |cold-water )corals?(?! (?:reef|triangle|restoration|and sponges))",
+      "reef system"
+    ],
+    "target": {
+      "kind": "science-section",
+      "id": "journeys"
+    }
+  },
+  {
+    "term": "gl-tracking-tag",
+    "match": [
+      "tagged",
+      "satellite tags?",
+      "acoustic tags?"
+    ],
+    "target": {
+      "kind": "term",
+      "id": "gl-tracking-tag"
+    }
+  },
+  {
+    "term": "gl-upwelling",
+    "match": [
+      "upwellings?"
+    ],
+    "target": {
+      "kind": "science-article",
+      "id": "upwelling",
+      "text": "Upwelling"
+    }
+  },
+  {
+    "term": "gl-sonar",
+    "match": [
+      "sonar"
+    ],
+    "target": {
+      "kind": "term",
+      "id": "gl-sonar"
+    }
+  },
+  {
+    "term": "gl-krill",
+    "match": [
+      "krill"
+    ],
+    "target": {
+      "kind": "term",
+      "id": "gl-krill"
+    }
+  },
+  {
+    "term": "gl-challenger-expedition",
+    "match": [
+      "Challenger expedition",
+      "HMS Challenger"
+    ],
+    "target": {
+      "kind": "term",
+      "id": "gl-challenger-expedition"
+    }
+  },
+  {
+    "term": "gl-pod",
+    "match": [
+      "pods?"
+    ],
+    "target": {
+      "kind": "term",
+      "id": "gl-pod"
+    }
+  },
+  {
+    "term": "gl-salinity",
+    "match": [
+      "salinity(?!\\.\\w)",
+      "saltier"
+    ],
+    "target": {
+      "kind": "science-article",
+      "id": "why-the-sea-is-salty",
+      "text": "Why the sea is salty"
+    }
+  },
+  {
+    "term": "gl-scientific-ocean-drilling",
+    "match": [
+      "drilling ship",
+      "ocean drilling"
+    ],
+    "target": {
+      "kind": "term",
+      "id": "gl-scientific-ocean-drilling"
+    }
+  },
+  {
+    "term": "gl-repeat-hydrography",
+    "match": [
+      "repeat (?:ship )?sections?",
+      "repeat hydrography"
+    ],
+    "target": {
+      "kind": "term",
+      "id": "gl-repeat-hydrography"
+    }
+  },
+  {
+    "term": "gl-seabed-minerals",
+    "match": [
+      "seabed minerals?(?! authority)",
+      "minerals of its seabed",
+      "manganese nodules?",
+      "polymetallic nodules?"
+    ],
+    "target": {
+      "kind": "term",
+      "id": "gl-seabed-minerals"
+    }
+  },
+  {
+    "term": "gl-hadal-zone",
+    "match": [
+      "hadal",
+      "ocean trench(?:es)?",
+      "Mariana Trench",
+      "Challenger Deep"
+    ],
+    "target": {
+      "kind": "term",
+      "id": "gl-hadal-zone"
+    }
+  },
+  {
+    "term": "gl-endemic",
+    "match": [
+      "endemic",
+      "(?:Galápagos and|found|lives?) nowhere else",
+      "Galápagos only"
+    ],
+    "target": {
+      "kind": "term",
+      "id": "gl-endemic"
     }
   }
 ]

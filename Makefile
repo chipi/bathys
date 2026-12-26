@@ -48,7 +48,7 @@ help:
 	@echo "make ocean-check    format-check, lint, then extension tests and migration check on a throwaway Postgres"
 	@echo "make stack-test     Build the site, run the local stack and check it in a browser"
 	@echo "make ci-fast        No container: secret-scan, content-check, format-check, lint, docs-check, web-check"
-	@echo "make ci             ci-fast, then stack-test and ocean-check (-k runs past a failure)"
+	@echo "make ci             ci-fast, then release-check, stack-test and ocean-check (-k runs past a failure)"
 
 $(MKDOCS):
 	python3 -m venv $(DOCS_VENV)
@@ -138,4 +138,4 @@ stack-test: ocean-venv $(WEB_DEPS)
 # Quickest first, so that a failure shows early. ci-fast needs no container.
 ci-fast: secret-scan content-check format-check lint docs-check web-check
 
-ci: ci-fast stack-test ocean-check
+ci: ci-fast release-check stack-test ocean-check

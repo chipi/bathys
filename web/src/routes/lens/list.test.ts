@@ -42,29 +42,38 @@ async function served(release = false, lens?: object[]) {
 }
 
 const content = (path: string) => JSON.parse(readFileSync(`../content/${path}.json`, 'utf8'));
-const sentence = (of: string) => of.match(/^.*?[.!?](?=\s|$)/s)![0];
+const sentences = (of: string) =>
+	of
+		.split(/(?<=[.!?])\s+/)
+		.slice(0, 2)
+		.join(' ');
 const definition = (id: string) =>
 	(content('glossary').terms as { id: string; d: string }[]).find((term) => term.id === id)!.d;
 
 describe('the list of terms', () => {
-	it('takes each note’s line from the piece it leads to', async () => {
+	it('says the glossary’s sentences and leads to the piece', async () => {
 		const notes = new Map((await served()).map((note) => [note.id, note]));
 
 		expect(notes.get('gl-marine-heatwave')).toMatchObject({
-			line: content('science-article/heatwaves').line,
+			line: sentences(definition('gl-marine-heatwave')),
 			href: '/science/temperature/heatwaves',
 			link: 'Read the science article: Marine heatwaves'
 		});
 		expect(notes.get('gl-thermocline')).toMatchObject({
-			line: content('science-section/temperature').line,
+			line: sentences(definition('gl-thermocline')),
 			href: '/science/temperature',
 			link: 'Read the science section: Temperature'
 		});
 		expect(notes.get('gl-mpa')).toMatchObject({
-			line: sentence(definition('gl-mpa')),
+			line: sentences(definition('gl-mpa')),
 			href: '/science#gl-mpa',
 			link: 'In the glossary'
 		});
+		// The definition has a third sentence, which the note leaves out.
+		expect(notes.get('gl-argo-program')?.line).toBe(
+			"About 4,000 robot floats drift through the world's ocean, measuring its temperature and saltiness. " +
+				'Most dive to 2,000 m and come back up every 10 days to send their readings by satellite.'
+		);
 	}, 60_000);
 
 	it('has patterns that are all readable', async () => {

@@ -23,7 +23,7 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
 export const stories = {
 	name: 'Stories',
 	title: 'Stories · Bathys',
-	line: 'Long reads about the ocean, every claim cited, every chart with its source.',
+	line: 'Long reads about the ocean, every story with its sources, every chart with its source.',
 	more: 'More stories',
 	collections: 'Collections',
 	chapters: (n: number) => count(n, 'chapter', 'chapters'),

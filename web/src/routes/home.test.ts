@@ -101,8 +101,8 @@ describe('home', () => {
 	it('shows the ocean today as unavailable, with no sample number', () => {
 		const block = today(html()).replace(/<[^>]*>/g, ' ');
 
-		expect(block.match(/unavailable/g)).toHaveLength(2);
-		expect(block).toContain('1982–2011');
+		expect(block.match(/unavailable/g)).toHaveLength(1);
+		expect(block).not.toContain('marine heatwave');
 		for (const sample of ['0.6', '°C', '21 %', '11.2', 'km²', '2026', 'Dec']) {
 			expect(block).not.toContain(sample);
 		}
