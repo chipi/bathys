@@ -1,6 +1,6 @@
 # RFC-007 — Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages
 
-> **Status** · Draft v0.10
+> **Status** · Draft v0.11
 > **TA anchor** · TA §contracts/curated-files · TA §contracts/curated-json · TA §contracts/dataset-snapshot · TA §components/rendered-assets · TA §constraints/every-fact-has-a-source · TA §constraints/rights-never-inferred · TA §constraints/no-provider-data-in-repo · TA §constraints/no-machine-made-text
 > **Related** · BA-06 (the provenance principle and record shapes), BA-04 §10.3, ADR-004, ADR-007, ADR-008, PRD-007, RFC-004 (verification status), the mock-up's Credits, Colophon and Library pages
 > **Closes into** · ADR-NNN (pending): provenance manifests and the build gate; ADR-NNN (pending): the Credits and Colophon pages
@@ -42,11 +42,12 @@ in terms the real build can implement in whatever language it uses.
 build time from the content files by `web/src/lib/server/manifests.ts`; no manifest file, manifest schema, licence
 allowlist, waiver, link checker or diff report exists.
 
-`/library` lists every source that a content file cites, once by address, under the pages that cite it, grouped by
-the source's `kind`. A source with no kind, or only the generic `source`, stands under "Unsorted", last. A build of
-commit `42c6b58` lists 841 sources in 12 groups, and 572 of them are unsorted. Each link says "no check date
-recorded". So the closing line "no unclassified link" is not met. A release build lists no source of a piece it
-gives no page.
+`/library` lists every source that a content file cites, once by address, under the pages that cite it, grouped by the
+source's `kind`. A source with no kind, or only the generic `source`, stands under "Unsorted", last. At commit
+`2ef8a11` the content files cite 848 addresses, each with one or more of the eleven kinds the page names (§9), so none
+stands there (counted from the files, not from a build). Nothing enforces this: the source schema takes any text as
+`kind` and does not require one, and `scripts/content_check.py` does not look at it. Each link says "no check date
+recorded". A release build lists no source of a piece it gives no page.
 
 ## Use cases
 
@@ -158,9 +159,8 @@ the credits, not by the build. Its output is committed (proposed,
 RFC-016), and the build reads the committed file. D24 is about pictures and
 does not decide where this file lives. Credits, the Sources and credits
 page and `records.json` take title, licence and credit line from it. The
-freshness that page shows comes from route 21 when the site runs, with the
-file's date when the route does not answer (TA §contracts/dataset-snapshot,
-proposed there).
+freshness that page shows comes from route 21 when the site runs; where the route does not answer it shows none,
+and no date of the file (TA §contracts/dataset-snapshot).
 
 ### 2. Where pictures come from
 
@@ -361,8 +361,9 @@ next to Credits. The page groups every source by kind, and every link is
 sorted into its source and kind before V1: none ships as unclassified (D47).
 Under a source the newest checked comes first. A link entry
 carries `id`, `entry` (the Atlas id or page it appears on), `url`,
-`label`, `source` (a masthead in `sources.json`), `kind` (operator,
-agency, mission site, data provider, publisher, encyclopedia, community),
+`label`, `source` (a masthead in `sources.json`), `kind` (as the content files have it:
+`agency`, `institute`, `interview`, `museum`, `operator`, `paper`, `participant`, `partner`, `pointer`,
+`programme` or `report`),
 `tier` (intro, core, deep), `language` and `last_checked`. The tier and the
 checker's answer are the audit's codes: they stay in the file and its report
 and are not printed on the page (D47).
@@ -475,6 +476,8 @@ visual reference, not the evidence.
 
 ## Changelog
 
+- v0.11 · 2026-12-26 · Every cited source has a kind, so none is unsorted; §9 names the content's eleven kinds; the
+  Sources page shows no date of the snapshot in place of route 21.
 - v0.10 · 2026-12-26 · What Part 1 builds of the three pages and what of the machinery does not exist; 572 of 841
   cited sources have no kind. Not closed.
 - v0.9 · 2026-12-25 · Consolidation: the served record of a drawing lists

@@ -1,6 +1,6 @@
 # RFC-012 — Search: a static index in V1, and what platform search needs after it
 
-> **Status** · Draft v0.8  
+> **Status** · Draft v0.9  
 > **TA anchor** · TA §components/search-index · TA §components/web-app · TA §components/translation-step · TA §constraints/own-origin-only · TA §constraints/no-browser-storage  
 > **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), RFC-004 (the content model), RFC-013 (translation), RFC-015 (the web application), BA-04 §7.1  
 > **Closes into** · ADR (pending): the static search index  
@@ -286,7 +286,9 @@ The index of §1 to §4 is built (commit `5db4bf7`;
 
 - A record is made for every Atlas entry, feature article, story, science
   section, full science article, glossary term and page. None is made for a data
-  source, since no dataset list exists.
+  source. `/data` has a page record whose text is the page's opening line alone: no name, provider or licence in
+  its table is searchable. The line indexed (`data.sources.line`) is the one the page shows with a dataset
+  snapshot; a build without one shows a shorter line.
 - Aliases are a short name, a scientific name with and without its authority,
   and the halves of a glossary term such as "AUV (Autonomous Underwater
   Vehicle)". No kind descriptor states what is text; the code does.
@@ -366,6 +368,8 @@ index an extension's records and one place or event is found by a run.
 
 ## Changelog
 
+- v0.9 · 2026-12-26 · What the index holds of `/data`: its opening line alone, in the wording of a build with a
+  dataset snapshot.
 - v0.8 · 2026-12-26 · What the Part 1 build does and where it differs from the proposal, the sizes of one build,
   and which closing evidence exists. No phone was tried; not closed.
 - v0.7 · 2026-12-25 · Consolidation (D60): science sections and science articles

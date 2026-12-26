@@ -1,6 +1,6 @@
 # RFC-003 — Observation uncertainty: stored and shown
 
-> **Status** · Draft v0.5  
+> **Status** · Draft v0.6  
 > **TA anchor** · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/evidence-record · TA §constraints/every-number-has-evidence · TA §constraints/raw-files-immutable  
 > **Related** · [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-017](RFC-017-the-spike.md), RFC-014 (sources), PRD-002 (Pulse), UXS-005 (Pulse and an event's page)  
 > **Closes into** · ADR (pending), the observation ADR  
@@ -151,11 +151,9 @@ What follows from that reading:
   "the longest" or "the strongest" is true only of the days from 2020, and says
   so.
 - **The baseline fetch is one large run.** The two baselines together are 1982
-  to 2020, 14,245 days. At the pilot's rates, 2.4 s a day and 44,811,392 bytes
-  for 29 days ([findings](../wip/findings/spike-step-9.md)), that is about 9.5
-  hours and 22 GB of temporary files. It is arithmetic on a busy laptop's
-  rates, not a measurement. The 11 hours and 26 GB of the same rates are for the
-  whole record from 1981, which V1 does not load.
+  to 2020, 14,245 days. Measured on 26 December 2026 on the development machine,
+  the download took about 3.5 hours and holds 23.9 GB
+  ([findings](../wip/findings/2026-12-26-real-load.md)).
 - **Nothing of the baseline years is kept** but the thresholds. That sits
   against the rule that raw files are kept unchanged
   (TA §constraints/raw-files-immutable) and leaves open what the thresholds'
@@ -231,6 +229,7 @@ without an error, checked against the stored row by a test.
 
 ## Changelog
 
+- v0.6 · 2026-12-26 · §4 gives the measured time and size of the baseline download in place of arithmetic.
 - v0.5 · 2026-12-25 · The owner confirmed the reading of D94 (the baseline years read once); whether the raw files are
   discarded stays open (O104). The day file is built and carries the error estimate (D96).
 - v0.4 · 2026-12-25 · V1 loads from 2020 (D93), and heatwaves stay (D94), with the coordinating session's

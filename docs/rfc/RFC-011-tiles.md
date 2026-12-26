@@ -1,6 +1,6 @@
 # RFC-011 — Tiles: format, pipeline, versioned paths, cache rules
 
-> **Status** · Draft v0.8  
+> **Status** · Draft v0.9  
 > **TA anchor** · TA §components/tile-set · TA §components/rendered-assets · TA §contracts/texture-route · TA §contracts/daily-map-files · TA §contracts/route-table · TA §constraints/own-origin-only · TA §constraints/performance-gate  
 > **Related** · [ADR-001](../adr/ADR-001-globe-engine-cesiumjs.md), [ADR-016](../adr/ADR-016-day-file-and-static-ground-tiles.md), [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-014](RFC-014-sources.md), [RFC-015](RFC-015-web-application.md)  
 > **Closes into** · ADR (pending)  
@@ -181,6 +181,11 @@ a busy laptop.
 | Source files | 44,811,392 bytes for 29 days (step 9) | about 3.9 GB |
 | Day files | 932,290 bytes, the median ([findings](../wip/findings/day-file.md)) | about 2.4 GB |
 | Writing a day file by the command | 2.82 s, the median, at a load above 200 (the same) | about 2 hours |
+
+The load was run on 26 December 2026 and measured
+([findings](../wip/findings/2026-12-26-real-load.md)): 2,550 days in 73 minutes,
+fetching, storing and writing day files together, with the first 366 days read
+from disk, and 2.4 GB of day files.
 
 The pilot's tiles and uncompressed grids, which D96 removes,
 would have been about 1.5 GB and 10.6 GB over the same days. The heatwave
@@ -407,6 +412,7 @@ shape.
 
 ## Changelog
 
+- v0.9 · 2026-12-26 · §4 adds the measured time and size of the load from 2020.
 - v0.8 · 2026-12-26 · Routes 26 and 27 are built: the days held, and a day's revision with its evidence. The two open
   questions about them are gone.
 - v0.7 · 2026-12-25 · ADR-016 supersedes ADR-010: the day file is built and is the daily map, the pilot's tiles and
