@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.14 · 2026-12-26  
+> **Status** · v0.15 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -150,11 +150,11 @@ page for one event and one on four research ships.
 ### science
 
 An encyclopedia of how the ocean works, for readers from 7 to 77 (D60), on three levels. The landing: the ocean
-cross-section with its four depth zones, ten science section cards and the glossary with its letter index. A science
-section: a rail of the ten, its 101 (the first lesson, with an instrument on light, pressure and sound), the rows of
+cross-section with its four depth zones, eleven science section cards and the glossary with its letter index. A science
+section: a rail of the eleven, its 101 (the first lesson, with an instrument on light, pressure and sound), the rows of
 its science articles and the sections before and after. A science article: one page in one shape, with its pictures,
-"See it now", the Atlas entries, the words used, the way on and its sources (UXS-007). V1 holds ten science sections
-and 30 to 50 science articles (D61). It explains how things work, life included; the animals themselves and groups of
+"See it now", the Atlas entries, the words used, the way on and its sources (UXS-007). V1 holds eleven science sections,
+Coral reefs among them, and some sixty science articles (D61, D173, D177). It explains how things work, life included; the animals themselves and groups of
 animals are in the Atlas (D62). Science articles and the data views link both ways (D63). The six pillars of BA-02
 come after V1 (D5). A dive profile and the simulator are not on Science.
 
@@ -507,6 +507,8 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.15 · 2026-12-26 · §surfaces/science: eleven science sections, Coral reefs added, and some sixty science articles
+  (D173, D177).
 - v0.14 · 2026-12-26 · §state-persistence names the one accepted use of sessionStorage, the router's scroll
   position (D141).
 - v0.13 · 2026-12-25 · The time control and the range reach back to 2020 (D93); three story collections and no

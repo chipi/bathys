@@ -74,7 +74,7 @@ describe('the landing', () => {
 			(m) => m[1]
 		);
 
-		expect(cards).toHaveLength(10);
+		expect(cards).toHaveLength(order.length);
 		expect(cards).toEqual(order);
 	});
 

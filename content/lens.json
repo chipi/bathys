@@ -31,7 +31,7 @@
     ],
     "target": {
       "kind": "science-section",
-      "id": "journeys"
+      "id": "reefs"
     }
   },
   {
@@ -219,11 +219,12 @@
       "reef system",
       "atolls?",
       "barrier reefs?",
-      "fringing reefs?"
+      "fringing reefs?",
+      "reef pinnacles?"
     ],
     "target": {
       "kind": "science-section",
-      "id": "journeys"
+      "id": "reefs"
     }
   },
   {

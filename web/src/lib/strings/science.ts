@@ -32,7 +32,7 @@ export const science = {
 	zonesStamp: 'Zone depths are conventional bands; real boundaries move with light and season.',
 	sections: 'Science sections',
 	sectionsLine:
-		'Ten ways into how the ocean works. Each opens with a first lesson, its 101, and holds its science articles.',
+		'Ways into how the ocean works. Each opens with a first lesson, its 101, and holds its science articles.',
 	count: (all: number, written: number) =>
 		`${all} science articles` + (written < all ? ` · ${written} written` : ''),
 	glossary: 'Glossary',

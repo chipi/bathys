@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.7 · 2026-12-26  
+> **Status** · Draft v0.8 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/science.html`, `science-section.html`,
 > `science-article.html`, `science.js`, `science-data.js`, `science-article-data.js`, the glossary in `mockup.js`,
 > `base.css`, `flavors.css`, all read as code)  
@@ -13,8 +13,8 @@
 ## Why this UXS exists
 
 Science is an encyclopedia for readers from 7 to 77 (D60). This contract fixes how its three levels look, the landing,
-a science section and a science article, so that thirty to fifty science articles written by different hands read as
-one work (D61, D64).
+a science section and a science article, so that some sixty science articles written by different hands read as one
+work (D61, D64, D177).
 
 ## Principles
 
@@ -27,7 +27,7 @@ one work (D61, D64).
 
 ## Scope
 
-In scope · the landing (head, ocean in section, the ten science section cards, the glossary); a science section (rail,
+In scope · the landing (head, ocean in section, the eleven science section cards, the glossary); a science section (rail,
 101 with its instrument, rows of science articles, neighbours); a science article in its one shape, with its figures,
 side column and sources; the "short piece" and "planned" states; the glossary and the page as it looks on arrival at a
 term or zone.  
@@ -92,7 +92,7 @@ THE LANDING, 960px and up
 │ └ Abyss and trenches  4,000–10,935 m   one line          ┘ │
 │ zone depths are conventional bands …                       │
 │ Science sections                                           │
-│ ┌ 01 Light ───┐ ┌ 02 Pressure ┐ ┌ 03 … ──────┐ ┌ 04 … ──┐ │  ten cards
+│ ┌ 01 Light ───┐ ┌ 02 Pressure ┐ ┌ 03 … ──────┐ ┌ 04 … ──┐ │  eleven cards
 │ │ one line    │ │             │ │            │ │        │ │
 │ │ 4 science … │ │             │ │            │ │        │ │
 │ Glossary · A B C … · term (240px)  definition              │
@@ -101,7 +101,7 @@ THE LANDING, 960px and up
 A SCIENCE SECTION
 ┌────────────────────────────────────────────────────────────┐
 │ Science / Light                                            │
-│ (Light)(Pressure)(Temperature) … the rail of ten sections  │
+│ (Light)(Pressure)(Temperature) … the rail of 11 sections   │
 │ Light                                                      │
 │ one line                                                   │
 │ ┌ [101] Light, the first lesson │ light picture          ┐ │
@@ -137,20 +137,20 @@ A SCIENCE ARTICLE, 1000px and up
 | Head | "Science" at `clamp(2.3rem, 5vw, 3.6rem)`; one line in `--muted`, at most 60 characters wide. |
 | Ocean in section | Four bands in one block with 18px corners, each a link, padding 26px by 24px, at least 110, 140, 170 and 200px high. Zone name in the display family at 1.5rem; depth in mono; one line. From 760px the columns are 16rem, 10rem and the rest; below, name and depth share a row and the line runs under both. A stamp under the block says that the bands are conventional. All four bands lead to the science section on light. |
 | "Science sections" | Heading 1.6rem, 56px above; one line in `--muted`. |
-| Section cards | A grid of cards at least 230px wide, 14px apart. Each card: its number, 01 to 10, in mono `--accent`; the name at 1.3rem; its line in second text; a stamp "N science articles", with "· M written" where not all are. Padding 18px, radius 14px, card ground, hairline border. The whole card is the link. |
+| Section cards | A grid of cards at least 230px wide, 14px apart. Each card: its number, 01 to 11, in mono `--accent`; the name at 1.3rem; its line in second text; a stamp "N science articles", with "· M written" where not all are. Padding 18px, radius 14px, card ground, hairline border. The whole card is the link. |
 | Glossary | Heading 1.8rem, one line in `--muted`, 72px above it. A letter index in mono, wrapping. Each letter a heading in `--accent`, display family 1.3rem. |
 | Term | From 700px a 240px column for the term, weight 600, and the definition at most 66 characters wide, 22px apart; below, one above the other. Terms 14px apart. "See also" ends a definition in `--muted`, as words. |
 
-The ten science sections are Light, Pressure, Temperature, Currents, Chemistry, Sound, The seafloor, Life: how it
-works, Life: journeys and reefs, and How we know (the list is `science-data.js`; the final list of sections and
-science articles is open).
+The eleven science sections are Light, Pressure, Temperature, Currents, Chemistry, Sound, The seafloor, Life: how it
+works, Coral reefs, Life: journeys and dives, and How we know (D177). The list is `content/order.json` (ADR-019); the
+mock-up's `science-data.js` draws ten, without Coral reefs. The final list of sections and science articles is open.
 
 ### A science section
 
 | Region | Rule |
 |---|---|
 | Crumb | "Science / Name" at 0.85rem in `--muted`; "Science" is a link. |
-| Rail | Ten pills naming the science sections, at least 36px high, 6px apart, hairline border, `--muted`; the current one in `--ink` with an `--accent` border. They wrap; below 700px they are one row that scrolls sideways to the screen edge. |
+| Rail | Eleven pills naming the science sections, at least 36px high, 6px apart, hairline border, `--muted`; the current one in `--ink` with an `--accent` border. They wrap; below 700px they are one row that scrolls sideways to the screen edge. |
 | Head | The name as the page title and its one line. |
 | 101 | A box with 18px corners, 24px padding, lesson ground. A heading at 1.5rem with the badge "101": the section's name without "Life: " or "The ", then ", the first lesson". Paragraphs at most 60 characters wide. Where the section has an instrument, from 960px two equal columns, 28px apart; below, the instrument under the text. |
 | Instrument column | Light: the light picture, then the instrument "Try it: light at depth". Pressure: "Try it: pressure at depth". Sound: "Try it: time an echo". A small heading in mono capitals 0.72rem weight 600, `--muted`, 10px under it. All three stand in one kind of card, as UXS-008 draws it. |
@@ -236,7 +236,7 @@ Static appearance per state. No timing and no transitions.
 ## Acceptance criteria
 
 - [ ] The landing shows the four zones with the names and depths of Home, each band taller than the one above, then
-  ten science section cards, then the glossary.
+  eleven science section cards, then the glossary.
 - [ ] Every science section has its 101 (D60) and lists its science articles.
 - [ ] No V1 page shows a short piece, a planned title, a missing-picture note or a "sample" figure.
 - [ ] Every science article has its parts in the order of this contract: kicker, title, line, opening picture,
@@ -266,6 +266,9 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.8 · 2026-12-26 · Eleven science sections: Coral reefs added, "Life: journeys and reefs" renamed "Life: journeys
+  and dives", and more science articles than D61's 30 to 50 (D173, D177). The list is `content/order.json`; the
+  mock-up draws ten.
 - v0.7 · 2026-12-26 · "As built": "See it now" reads route 1 for its two sea surface temperature rows.
 - v0.6 · 2026-12-26 · "As built": where Part 1's pages differ. The contract is unchanged.
 - v0.5 · 2026-12-25 · Rewritten for Science as an encyclopedia on three levels: the landing, a science section opened

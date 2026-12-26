@@ -2,7 +2,7 @@
 
 ## BA-00 · Introduction
 
-> v0.12 · Draft · December 2026
+> v0.13 · Draft · December 2026
 > Written last, read first. Entry point to the Bathys concept
 > package. Seven documents total.
 > What changed in v0.4: scope is narrowed to the ocean. News,
@@ -144,9 +144,9 @@ ADR are marked 🔶 PROPOSED. Every open question is in one list, BA-04
 
 | Document | Version | Status |
 |----------|---------|--------|
-| BA-00 Introduction | v0.12 | Glossary: thirteen terms added and six reworded after an independent review |
+| BA-00 Introduction | v0.13 | Glossary: Science (surface) counts eleven sections, with the coral reef section |
 | BA-01 Vision | v0.6 | News, incidents and corpus removed; MCP deferred |
-| BA-02 Project Concept | v0.12 | The Lab after V1, the Globe's V1 layers, Pulse's strip and baselines, stories, search and credits brought to D26 to D57 |
+| BA-02 Project Concept | v0.13 | Science holds eleven sections, the coral reef section among them |
 | BA-03 Data Catalog | v0.7 | Six ocean-specific sources added; text sources removed |
 | BA-04 Technical Architecture | v0.6 | Routes for the Globe's layers, static search, no error report, the parts of the build |
 | BA-05 Design System | v0.4 | Machine-generated label and news items removed; evidence drawer limited to data and curated evidence |
@@ -1371,7 +1371,8 @@ travels in the address as `lens=on` and is not stored (TA
 **Science (surface)**
 The Bathys encyclopedia of how the ocean works, for readers from 7 to 77
 (D60): a landing, science sections each opened by its 101, and their
-science articles, ten sections and 30 to 50 science articles in V1 (D61).
+science articles, eleven sections and some sixty science articles in V1
+(D61, D173, D177).
 It explains how things work, life included; the animals themselves are in
 the Atlas (D62). The six pillars with live charts come after V1 (D5; BA-02
 §7). See also: Science Lens.
@@ -1641,6 +1642,8 @@ See Bühlmann ZHL-16C.
 
 ## Changelog
 
+- v0.13 · 2026-12-26 · Glossary, Science (surface): eleven sections and some sixty science articles (D173, D177).
+  Document versions in §4.
 - v0.12 · 2026-12-26 · Glossary, as `content/glossary.json` after the review of 26 December (D139, D153): added
   Sea surface temperature, Coral reef, Tracking tag, Pod, Salinity, Scientific ocean drilling, Repeat
   hydrography, Underwater habitat, Upwelling, Sonar, Krill, Challenger expedition, Seabed minerals; reworded
@@ -1658,5 +1661,5 @@ See Bühlmann ZHL-16C.
 
 ---
 
-*Bathys — BA-00 Introduction · v0.8 · December 2026*
+*Bathys — BA-00 Introduction · v0.13 · December 2026*
 *Concept Package · Seven documents · December 2026*

@@ -107,7 +107,7 @@ section pages, not a page of their own (D44; RFC-018).
 
 **Science is built from files** (D60; the shapes are TA
 §contracts/curated-files, "Science section" and "Science article"). The loader
-reads both, and each route lists its addresses to the prerenderer: the ten
+reads both, and each route lists its addresses to the prerenderer: the
 sections and every science article under its section. The check fails the
 build when a section lists a science article that has no file, when a file's
 section does not list it, or when a related entry, term or data view does not

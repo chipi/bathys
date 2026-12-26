@@ -2,7 +2,9 @@
 
 ## BA-02 · Project Concept
 
-> v0.12 · Draft · December 2026
+> v0.13 · Draft · December 2026
+> What changed in v0.13 (2026-12-26): the coral reef section
+> (D173, D177).
 > What changed in v0.12 (2026-12-26): what Bathys passes on (D95).
 > What changed in v0.11 (2026-12-25): the release gate for drafted text (D102).
 > What changed in v0.10 (2026-12-25): data from 2020, a day's map as
@@ -887,14 +889,14 @@ The knowledge engine of Bathys, and an encyclopedia of how the ocean works for
 anyone from 7 to 77 (D60). It is cohesive, navigable and full of pictures. It is
 made of **science sections**, each opened by its **101**, the first lesson, and
 each holding **science articles**; they have nothing to do with stories. V1 holds
-ten science sections and 30 to 50 science articles, from physics down to life in
-the sea (D61). Science explains how something works; a particular thing that
+eleven science sections, Coral reefs among them, and some sixty science
+articles, from physics down to life in the sea (D61, D173, D177). Science explains how something works; a particular thing that
 exists, and every animal or group of animals, is in the Atlas (D62). A science
 article whose subject Bathys measures leads to where it can be seen today, and
 each data view leads back to the science article that explains it; charts from
 collected data and the platform's analysis come in along the way (D63).
 
-The reader meets three levels: the landing, with the ocean in section, the ten
+The reader meets three levels: the landing, with the ocean in section, the eleven
 sections and the glossary; a science section, with its 101, its instrument and
 its science articles; and a science article, in one shape. The instruments on
 light and pressure (section 8, D44) and an echo timer stand in their sections'
@@ -1131,6 +1133,8 @@ assistants comes later and explains with citations (BA-04 section 16).
 
 ## Changelog
 
+- v0.13 · 2026-12-26 · Section 7: eleven science sections, Coral reefs added, and some sixty science articles (D173,
+  D177).
 - v0.12 · 2026-12-26 · "Redistributes no provider data" corrected to what D95 and ADR-016 allow.
 - v0.11 · 2026-12-25 · Drafted stories pass an independent scientific review, not the owner's (D102, ADR-018; §5).
 - v0.10 · 2026-12-25 · Data from 2020 and the long record in V2 (D93); a day's map is one data file (D95); twelve
@@ -1146,4 +1150,4 @@ assistants comes later and explains with citations (BA-04 section 16).
 
 ---
 
-*Bathys — BA-02 Project Concept · v0.12 · December 2026*
+*Bathys — BA-02 Project Concept · v0.13 · December 2026*

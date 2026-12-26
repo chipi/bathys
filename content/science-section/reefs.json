@@ -1,0 +1,22 @@
+{
+  "id": "reefs",
+  "name": "Coral reefs",
+  "line": "Animals that build rock, what keeps them alive and what harms them",
+  "tool": null,
+  "articles": [
+    "what-is-a-coral",
+    "how-corals-feed",
+    "how-corals-breed",
+    "how-corals-build-reefs",
+    "kinds-of-reef",
+    "where-reefs-grow",
+    "life-on-a-reef",
+    "bleaching",
+    "reef-heat-stress",
+    "other-harms-to-reefs",
+    "reef-recovery",
+    "reefs-and-people",
+    "cold-water-corals",
+    "reefs-through-time"
+  ]
+}

@@ -1,6 +1,6 @@
 # PRD-005 — Science
 
-> **Status** · Draft v0.4 · 2026-12-25  
+> **Status** · Draft v0.5 · 2026-12-26  
 > **Sources** · BA-02 §2, §7, §9; the mock-up (`web/mockup/science.html`, `science-section.html`,
 > `science-article.html`, the Lens in `mockup.js`); the owner's decisions D5, D10, D19, D37, D43, D44, D60 to D66;
 > ADR-002, ADR-011  
@@ -11,7 +11,7 @@
 > pictures and evidence, and can step from the explanation to the ocean as it is today and back.
 
 A girl of nine asks why the sea turns dark. Her grandfather, who dives on holidays, opens Science and finds the ocean
-drawn in section, four bands going down from Sunlit to the abyss and trenches. Below it are ten cards, and the first
+drawn in section, four bands going down from Sunlit to the abyss and trenches. Below it are eleven cards, and the first
 says Light. Its first lesson says it in two short paragraphs: water takes the colours of sunlight one by one, red
 first. Beside the text five coloured bars stop at five depths. Under them is a slider. She drags it down and watches
 red leave. Under the lesson wait the pages that go further: colours at depth, the light zones, why deep animals are
@@ -31,8 +31,8 @@ and easy to move through, and it is full of pictures. It is made of **science se
 the first lesson, and each holding **science articles**. These are its only words for its parts, and they have nothing
 to do with stories.
 
-**Three levels.** The landing is the ocean, 101: the water cut from surface to trench floor, then ten science
-sections, from light and pressure to the seafloor, life and how we know. A science section opens with its 101, which
+**Three levels.** The landing is the ocean, 101: the water cut from surface to trench floor, then eleven science
+sections, from light and pressure to the seafloor, life, coral reefs and how we know. A science section opens with its 101, which
 assumes nothing, and then lists what it holds, with a way to the section before and after. A science article is one
 page about one thing. A reader can read a section through, or walk in from anywhere and go on.
 
@@ -44,8 +44,8 @@ explains better than a sentence, an instrument where changing one thing shows wh
 see it now, the entries of the Atlas that show it, the words used, where to go on. Below it, its sources and the date
 it was checked.
 
-**Thirty to fifty of them.** V1 holds ten science sections and 30 to 50 science articles, working out the key ideas of
-the ocean from physics down to life in it.
+**Some sixty of them.** V1 holds eleven science sections and some sixty science articles, working out the key ideas of
+the ocean from physics down to life in it (D61, D177). Coral reefs have a section of their own (D173).
 
 **Try it.** Three of the first lessons hand the reader a dial: the depth of light, the depth of pressure and the time
 an echo takes to return. The two that were the Lab's are argued in [PRD-006](PRD-006-lab.md).
@@ -106,7 +106,7 @@ how, and no claim or number about the ocean comes from a model (ADR-002).
 
 ## The sharpest threat
 
-The frame assumes that thirty to fifty science articles can be written to one standard: true at every level a child
+The frame assumes that some sixty science articles can be written to one standard: true at every level a child
 or a student reads them, sourced, reviewed, each with its pictures. If they cannot, the encyclopedia is a handful of
 good pages among stubs, a reader meets an unwritten title, concludes it is unfinished and does not come back, and the
 Science Lens leads to nothing. Drafting is cheap; the review and the pictures are not, and the first science article's
@@ -114,9 +114,9 @@ review found claims that each sounded right.
 
 ## Open threads
 
-- The final list of science sections and science articles. The mock-up carries ten sections and a baseline of titles;
+- The final list of science sections and science articles. `content/` holds eleven sections and a baseline of titles;
   most are not written.
-- Three science sections, the seafloor, journeys and reefs, and how we know, have no 101 yet.
+- Four science sections, the seafloor, coral reefs, journeys and dives, and how we know, have no 101 yet.
 - Whether "Wrecks as reefs" is a science article or belongs to the Atlas.
 - Which science articles show a live chart in V1, and what the platform's analysis adds to one after V1.
 - The data views do not link back to their science articles in the mock-up.
@@ -137,6 +137,8 @@ review found claims that each sounded right.
 
 ## Changelog
 
+- v0.5 · 2026-12-26 · An eleventh science section, Coral reefs; "journeys and reefs" is "journeys and dives"; some
+  sixty science articles in place of D61's 30 to 50 (D173, D177).
 - v0.4 · 2026-12-25 · Science is an encyclopedia of ten science sections, each opened by its 101, and 30 to 50 science
   articles for readers from 7 to 77 (D60, D61); the line with the Atlas (D62); science articles and the data views link
   both ways (D63); written and reviewed one first, then by recipe (D64); pictures in two styles and a kit (D65, D66).
