@@ -143,9 +143,10 @@ def test_smoothing_has_no_default_width() -> None:
 
 
 def test_a_value_at_the_threshold_is_not_above_it() -> None:
-    # 2.73 as float32 lies below 2.73 as float64: compared as they come, the tie would pass.
-    assert not hm.exceeds(np.array([2.73]), np.array([2.73], dtype=np.float32))[0]
-    assert hm.exceeds(np.array([2.74]), np.array([2.73], dtype=np.float32))[0]
+    # 0.01 as float32 lies below 0.01 as float64: compared in float64, the tie would pass.
+    assert np.float64(np.float32(0.01)) < 0.01
+    assert not hm.exceeds(np.array([0.01]), np.array([0.01], dtype=np.float32))[0]
+    assert hm.exceeds(np.array([0.02]), np.array([0.01], dtype=np.float32))[0]
     assert not hm.exceeds(np.array([np.nan]), np.array([np.nan]))[0]
 
 
@@ -191,7 +192,7 @@ def test_each_cell_has_its_own_spells() -> None:
 
 @pytest.mark.parametrize(
     "multiple,expected",
-    [(0.5, 0), (1.0, 0), (1.01, 1), (1.99, 1), (2.0, 2), (3.0, 3), (4.0, 4), (4.5, 4)],
+    [(0.5, 0), (1.0, 0), (1.01, 1), (1.99, 1), (2.0, 2), (3.0, 3), (4.0, 4), (4.5, 4), (6.0, 4)],
 )
 def test_category_counts_multiples_of_the_gap_from_the_mean(multiple: float, expected: int) -> None:
     mean, p90 = np.array([20.0]), np.array([21.0])
@@ -211,6 +212,36 @@ def test_category_where_the_threshold_does_not_exceed_the_mean_is_1_above_it() -
         out = hm.category(sst, mean, p90)
 
     assert out.tolist() == [0, 1, 1, 0]
+
+
+@pytest.mark.parametrize("multiple", [2, 3, 4])
+def test_an_exact_multiple_of_hundredths_takes_the_higher_category(multiple: int) -> None:
+    rng = np.random.default_rng(multiple)
+    mean = rng.integers(-180, 3000, 200_000)
+    gap = rng.integers(1, 500, 200_000)
+    tie = mean + multiple * gap
+
+    def single(hundredths: np.ndarray) -> np.ndarray:
+        return (hundredths / 100).astype(np.float32)
+
+    at = hm.category(single(tie), single(mean), single(mean + gap))
+    below = hm.category(single(tie - 1), single(mean), single(mean + gap))
+
+    assert np.unique(at).tolist() == [multiple]
+    # One hundredth under the tie is the category below, unless the gap is that hundredth itself.
+    assert (below[gap > 1] == multiple - 1).all()
+
+
+def test_the_tie_that_fell_short_in_the_review() -> None:
+    values = (np.array([v], dtype=np.float32) for v in (20.72, 20.0, 20.36))
+
+    assert hm.category(*values).tolist() == [2]
+
+
+def test_a_cell_with_one_sample_missing_has_no_statistics() -> None:
+    mean, p90 = hm.climatology(np.array([[1.0, 1.0], [np.nan, 2.0], [3.0, 3.0]]))
+
+    assert np.isnan(mean[0]) and np.isnan(p90[0]) and np.isfinite([mean[1], p90[1]]).all()
 
 
 def test_intensity_is_measured_from_the_mean() -> None:

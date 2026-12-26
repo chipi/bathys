@@ -1,6 +1,6 @@
 # RFC-014 — Sources: each dataset, what is fetched, how often, into which table
 
-> **Status** · Draft v0.9  
+> **Status** · Draft v0.10  
 > **TA anchor** · TA §components/ocean-extension · TA §components/raw-store · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/dataset-snapshot · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-011](RFC-011-tiles.md), [RFC-017](RFC-017-the-spike.md), [ADR-011](../adr/ADR-011-v1-scope.md)  
 > **Closes into** · ADR (pending)  
@@ -266,13 +266,13 @@ ocean, the same cells in every file of 1982 to 1990. The 5° cells of `ocean_obs
 
 | Choice | Rule | Source |
 |---|---|---|
-| The baseline's two ends | The window takes no day outside the baseline's years | heatwaveR. Oliver's code cuts only at the ends of the series it is given |
+| The baseline's two ends | The window takes no day outside the baseline's years | heatwaveR. Oliver's code cuts only at the ends of the series it is given. The 2016 paper says a bootstrapping procedure against bias at these ends "might be employed"; Bathys does not use it |
 | The window beside 29 February | 11 consecutive calendar days | Oliver |
 | 29 February | The mean of the values of 28 February and 1 March, before smoothing | Oliver. Both papers say nothing on leap years |
-| Smoothing | A uniform, centred mean of 31 days, wrapping the year, of the mean and the threshold alike | Oliver. The paper's 30 days cannot be run by the code, whose window must be odd |
+| Smoothing | A uniform, centred mean of 31 days, wrapping the year, of the mean and the threshold alike | Oliver. The paper's 30 days cannot be run by the code, whose window must be odd; the code states no reason for 31 |
 | Percentile | Linear interpolation | The reference code's default |
 | Above | Strictly; a value equal to the threshold is not above | 2016 Table 2 to start an event; Oliver for equality |
-| Exactly 2, 3 and 4 multiples | The higher category | Oliver |
+| Exactly 2, 3 and 4 multiples | The higher category, also when float32 rounding leaves the value a hair short: within half a float32 step of each term it counts as the multiple | Oliver; the allowance for rounding is Bathys's own |
 | Threshold not above the mean, as beside sea ice | A day above the threshold is category I | Bathys's own |
 
 For a cell and a day above its threshold the category is `floor(1 + (sst - p90) / (p90 - mean))`, at most 4.
@@ -283,7 +283,13 @@ registered in `ocean_climatology` (TA §contracts/data-dictionary):
 1. For each day of the year but 29 February, the unsmoothed mean and 90th percentile, computed in float64 from the
    raw files, both baselines in one pass.
 2. From those files alone: 29 February is filled, both curves are smoothed, and the 366 final files are written.
-   Another width or another rule for 29 February costs this stage only.
+   Another width costs this stage only.
+
+A stage 1 file is kept only while what decides its values is unchanged: its inputs, the baseline's years, the
+percentile, the window, the interpolation, the rules for 29 February and the baseline's ends, and a revision number
+of the computation. A change to any of them computes it again. Stage 2 writes its files as a new set beside the
+old ones, reads them back against their checksums and only then points the rows and the baseline's manifest to
+them, so an interrupted run leaves the earlier set whole. No set is removed.
 
 Both stages store float32, not 16-bit hundredths: a rounded threshold moves the days that tie with it. On three
 days of the year of a trial baseline one file is about 3.5 MB, which by arithmetic is about 5 GB for both stages of
@@ -511,6 +517,10 @@ events a day at several minimum areas and the measured size of the grids.
 
 ## Changelog
 
+- v0.10 · 2026-12-26 · After an independent review of the threshold build: the 2016 paper's bootstrapping
+  procedure for the baseline's ends is named as not used, and no reason is given for the code's 31 days. An exact
+  multiple takes the higher category despite float32 rounding. The stage 1 files are computed again when anything
+  that decides them changes, and stage 2 writes a new set beside the old one.
 - v0.9 · 2026-12-26 · The two papers are read: the method states what they fix and names the source of each
   convention, 29 February and the baseline's ends among them. Thresholds are float32, built in two stages, and the
   method version is a draft until its ADR.

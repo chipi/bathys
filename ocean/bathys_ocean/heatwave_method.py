@@ -4,8 +4,9 @@ What the two papers fix, and what they leave open, is in
 ``docs/research/2026-12-26-hobday-papers-read.md`` (the 2016 one read as its accepted manuscript).
 Each function says where its rule comes from: a paper with its section (H16 is the 2016 one, H18
 the 2018 one), a convention of a reference implementation (Oliver's ``marineHeatWaves``, Python;
-heatwaveR, R), or a choice of Bathys's own. The papers say nothing on 29 February or on the edges
-of the baseline years.
+heatwaveR, R), or a choice of Bathys's own. The papers say nothing on 29 February. For the ends of
+the baseline years the 2016 paper says a bootstrapping procedure against bias "might be employed";
+Bathys does not use it.
 
 Intensity is measured against the climatological mean, not the threshold.
 
@@ -28,6 +29,13 @@ PERCENTILE = 90
 MIN_DAYS = 5
 #: H16 section 2, "discrete".
 MAX_GAP = 2
+#: numpy's name for the percentile's interpolation.
+INTERPOLATION = "linear"
+FEB29_RULE = "mean of the values of 28 February and 1 March, before smoothing"
+EDGE_RULE = "window cut at 1 January of the first year and 31 December of the last"
+#: Raise it with every change to what the thresholds' files hold, the three rules above among
+#: them: a file built under another value is computed again.
+METHOD_REVISION = "1"
 FEB29 = 60
 DAYS_OF_YEAR = 366
 #: Any leap year: it carries the numbering of a day of year.
@@ -74,7 +82,7 @@ def climatology(samples: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     # Each cell's samples lie together: the percentile reads them several times faster so.
     values = np.ascontiguousarray(np.moveaxis(np.asarray(samples, dtype=np.float64), 0, -1))
     mean = values.mean(axis=-1)
-    p90 = np.percentile(values, PERCENTILE, axis=-1, method="linear")
+    p90 = np.percentile(values, PERCENTILE, axis=-1, method=INTERPOLATION)
     return mean.astype(np.float32), p90.astype(np.float32)
 
 
@@ -97,10 +105,11 @@ def smooth(curve: np.ndarray, width: int) -> np.ndarray:
     which average, whether it wraps the year or whether the mean is smoothed too. Uniform,
     periodic and both curves are Oliver's.
 
-    The caller chooses ``width``. It must be odd: the reference implementation uses 31, because it
-    requires an odd width. A centred window of an even width would reach ``width / 2`` days to each
-    side and give the two end days half a weight each, a choice neither the paper nor the reference
-    makes, so an even width raises ``ValueError``."""
+    The caller chooses ``width``. It must be odd, as the reference implementation requires; that
+    one uses 31 unless told otherwise and states no reason for the number. A centred window of an
+    even width would reach ``width / 2`` days to each side and give the two end days half a weight
+    each, a choice neither the paper nor the reference makes, so an even width raises
+    ``ValueError``."""
     if width % 2 != 1 or not 1 <= width <= DAYS_OF_YEAR:
         raise ValueError(f"the smoothing width must be an odd number of days, not {width}")
     if curve.shape[0] != DAYS_OF_YEAR:
@@ -164,15 +173,25 @@ def category(sst: np.ndarray, mean: np.ndarray, p90: np.ndarray) -> np.ndarray:
     marine heatwaves"; which category takes exactly 2, 3 or 4 is not fixed there, and ``floor``,
     Oliver's, gives the higher.
 
+    The three values are float32, the precision they are kept in, so a value that is an exact
+    multiple in decimals can fall a hair short of it. A value within what that rounding can move
+    the comparison, half a float32 step of each term, counts as the multiple itself. That is
+    Bathys's own.
+
     Defined only where ``sst`` is strictly above ``p90``, else 0, so a gap day inside an event
     carries no category (H18 Table 2, caption). Where ``p90`` does not exceed ``mean``, as under
-    ice, the multiple is undefined: a day above the threshold is then 1, and nothing divides by
-    zero. That guard is Bathys's own."""
+    ice, the multiple is undefined: a day above the threshold is then 1. That guard is Bathys's
+    own."""
     above = exceeds(sst, p90)
-    over = np.asarray(sst, dtype=np.float32).astype(np.float64) - np.asarray(p90, dtype=np.float32)
-    gap = np.asarray(p90, dtype=np.float64) - np.asarray(mean, dtype=np.float64)
-    ratio = np.divide(over, gap, out=np.zeros(np.shape(over)), where=above & (gap > 0))
-    return np.where(above, np.minimum(np.floor(1 + ratio), 4), 0).astype(np.uint8)
+    single = [np.asarray(values, dtype=np.float32) for values in (sst, mean, p90)]
+    value, centre, threshold = (values.astype(np.float64) for values in single)
+    steps = [np.spacing(np.abs(values)).astype(np.float64) for values in single]
+    gap = threshold - centre
+    out = above.astype(np.uint8)
+    for multiple in (2, 3, 4):
+        rounding = (steps[0] + (multiple - 1) * steps[1] + multiple * steps[2]) / 2
+        out += above & (gap > 0) & (value - centre >= multiple * gap - rounding)
+    return out
 
 
 def intensity(sst: np.ndarray, mean: np.ndarray) -> np.ndarray:

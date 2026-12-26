@@ -4,18 +4,27 @@
 Under ``$OCEAN_DATA_DIR/heatwave/{method_version}/{baseline}/``, on the grid of the raw files:
 
 - ``unsmoothed/{doy:03d}.npz``: stage 1, ``mean`` and ``p90`` as float32 from the raw files, with
-  ``inputs``, a digest of the SHA-256 of the files of the window. None for day 60.
-- ``clim/{doy:03d}.npz``: stage 2, the same two after ``heatwave_method.fill_feb29`` and
-  ``smooth``, all 366.
-- ``manifest.json``: the method's numbers and every input's name, URL, size, SHA-256, product state
-  and retrieval time, from the fetch's own manifest.
+  ``inputs``, the key of everything that decides them (``_inputs_key``). None for day 60.
+- ``sets/w{width}-r{revision}-{digest}/``: one product of stage 2, never changed once it is there.
+  ``clim/{doy:03d}.npz`` holds the same two values after ``heatwave_method.fill_feb29`` and
+  ``smooth``, all 366; ``unsmoothed/`` the stage 1 files it is made of, as hard links;
+  ``manifest.json`` the method's numbers, every file's SHA-256 and every input's name, URL, size,
+  SHA-256, product state and retrieval time, from the fetch's own manifest.
+- ``manifest.json``: a copy of the current set's.
 
-Each file is written whole or not at all, and a stopped stage 1 passes over the files already
-written from the same inputs. Stage 2 reads no raw file, so another width or 29 February rule runs
-it alone. It writes the rows of ``ocean_climatology``, file names relative to
-``$OCEAN_DATA_DIR``, and one ``ocean_evidence`` row per baseline: kind ``observation``, file
-``manifest.json``, with ``period_start``, ``period_end``, ``method_version`` and ``climatology``.
-No raw file is deleted or rewritten.
+A stopped stage 1 passes over the files already written under the same key. Stage 2 reads no raw
+file, so another width or 29 February rule needs no new statistics unless it raises
+``METHOD_REVISION``. It writes a set beside the others, reads it back against its checksums, and
+only then switches: the rows of ``ocean_climatology`` in one transaction, with one
+``ocean_evidence`` row per baseline (kind ``observation``, file ``manifest.json``, with
+``period_start``, ``period_end``, ``method_version`` and ``climatology``), and then the baseline's
+``manifest.json``.
+The rows are what a reader of the database follows; file names in them are relative to
+``$OCEAN_DATA_DIR``. No set and no raw file is deleted or rewritten; a set's damaged file is
+written again.
+
+A day's inputs are one line of the fetch's manifest, the same for both stages: a final file's
+before a preliminary one's, and of those the last appended.
 """
 
 from __future__ import annotations
@@ -26,6 +35,7 @@ import io
 import json
 import logging
 import os
+import shutil
 import zipfile
 import zlib
 from datetime import date, datetime, timedelta
@@ -46,6 +56,8 @@ BASELINES = {"1982-2011": (1982, 2011), "1991-2020": (1991, 2020)}
 SMOOTH_WIDTH = 31
 #: Cells whose statistics are computed at once, which bounds the memory of one day of year.
 CHUNK = 65536
+#: Rows and columns of a daily file, cell centres from 89.875 S and 0.125 E.
+GRID = (720, 1440)
 _INPUT_FIELDS = ("day", "file", "url", "bytes", "sha256", "state", "retrieved_at")
 
 
@@ -73,19 +85,20 @@ def method_dir(root: Path, baseline: str) -> Path:
     return root / "heatwave" / METHOD_VERSION / baseline
 
 
-def _manifest(root: Path) -> dict[date, list[dict]]:
-    """The fetch's lines by day, a final file before a preliminary one, the newest first."""
-    out: dict[date, list[dict]] = {}
+def _manifest(root: Path) -> dict[date, dict]:
+    """The one line of each day that both stages use: a final file's before a preliminary one's,
+    and of those the last appended."""
+    out: dict[date, dict] = {}
     text = (root / "raw" / "oisst" / "baseline-manifest.jsonl").read_text(encoding="utf-8")
-    for row in reversed(text.splitlines()):
+    for row in text.splitlines():
         try:
             line = json.loads(row)
             day = date.fromisoformat(line["day"])
+            final = line["state"] == "final"
         except (ValueError, KeyError, TypeError):
             continue  # a line cut short lists no day, so its day is refused as not listed
-        out.setdefault(day, []).append(line)
-    for lines in out.values():
-        lines.sort(key=lambda line: line["state"] != "final")
+        if final or out.get(day, {}).get("state") != "final":
+            out[day] = line
     return out
 
 
@@ -93,11 +106,24 @@ def _raw_path(root: Path, day: date, name: str) -> Path:
     return root / "raw" / "oisst" / f"{day:%Y%m}" / name
 
 
-def _sst(source: Path, content: bytes | None = None) -> np.ndarray:
-    """The file's ``sst`` as it is packed: int16 hundredths, -999 on land."""
+class Unfit(ValueError):
+    """A readable file that is not the daily file of the day it is taken for."""
+
+
+def read_sst(source: Path, day: date, content: bytes | None = None) -> np.ndarray:
+    """The file's ``sst`` as it is packed, int16 hundredths with -999 on land, after checking
+    that the file is of ``day``, on ``GRID`` and so packed."""
     import netCDF4
 
     with netCDF4.Dataset(str(source), memory=content) as ds:
+        time = ds.variables["time"]
+        stamps = netCDF4.num2date(time[:], time.units)
+        if [(s.year, s.month, s.day) for s in stamps] != [(day.year, day.month, day.day)]:
+            raise Unfit("file of another day")
+        for name, size, start in zip(("lat", "lon"), GRID, (-89.875, 0.125)):
+            found = np.asarray(ds.variables[name][:])
+            if found.shape != (size,) or not np.allclose(found, start + 0.25 * np.arange(size)):
+                raise Unfit("not the expected grid")
         variable = ds.variables["sst"]
         variable.set_auto_maskandscale(False)
         packing = (
@@ -107,14 +133,14 @@ def _sst(source: Path, content: bytes | None = None) -> np.ndarray:
             and getattr(variable, "add_offset", 0) == 0
         )
         if not packing:
-            raise ValueError(f"{source.name}: sst is not int16 hundredths with fill -999")
+            raise Unfit("sst is not int16 hundredths with fill -999")
         return np.asarray(variable[0, 0])
 
 
 def verify_inputs(root: Path, days: Sequence[date]) -> list[dict]:
     """The manifest lines of ``days``, after checking that each file is there with that size and
-    SHA-256 and that every file has the same ocean mask. Raises ``InputError``, naming every day
-    that does not; a missing day is never skipped."""
+    SHA-256, is of its day and grid, and has the same ocean mask as the others. Raises
+    ``InputError``, naming every day that does not; a missing day is never skipped."""
     listed = _manifest(root)
     found: list[dict] = []
     problems: dict[str, list[date]] = {}
@@ -122,31 +148,37 @@ def verify_inputs(root: Path, days: Sequence[date]) -> list[dict]:
     for count, day in enumerate(days, 1):
         if count % 1000 == 0:
             logger.info("job %s: verified %d of %d inputs", JOB, count, len(days))
-        reason = "not listed in the manifest"
-        for line in listed.get(day, []):
-            path = _raw_path(root, day, line["file"])
-            if not path.is_file():
-                reason = "missing file"
-                continue
-            content = path.read_bytes()
-            recorded = line["bytes"], line["sha256"]
-            if (len(content), hashlib.sha256(content).hexdigest()) != recorded:
-                reason = "size or SHA-256 do not match the manifest"
-                continue
-            try:
-                mask = _sst(path, content) != -999
-            except (OSError, RuntimeError, ValueError, KeyError, IndexError, AttributeError):
-                reason = "unreadable file"
-                continue
-            if sea is None:
-                sea = mask
-            if not np.array_equal(mask, sea):
-                reason = f"ocean mask differs from that of {found[0]['day']}"
-                continue
-            found.append(line)
-            break
-        else:
+
+        def refuse(reason: str) -> None:
             problems.setdefault(reason, []).append(day)
+
+        if day not in listed:
+            refuse("not listed in the manifest")
+            continue
+        line = listed[day]
+        path = _raw_path(root, day, line["file"])
+        if not path.is_file():
+            refuse("missing file")
+            continue
+        content = path.read_bytes()
+        recorded = line["bytes"], line["sha256"]
+        if (len(content), hashlib.sha256(content).hexdigest()) != recorded:
+            refuse("size or SHA-256 do not match the manifest")
+            continue
+        try:
+            mask = read_sst(path, day, content) != -999
+        except Unfit as unfit:
+            refuse(str(unfit))
+            continue
+        except (OSError, RuntimeError, ValueError, KeyError, IndexError, AttributeError):
+            refuse("unreadable file")
+            continue
+        if sea is None:
+            sea = mask
+        if not np.array_equal(mask, sea):
+            refuse(f"ocean mask differs from that of {found[0]['day']}")
+            continue
+        found.append(line)
     if problems:
         raise InputError(problems)
     return found
@@ -158,11 +190,26 @@ def _listed(root: Path, days: Sequence[date]) -> list[dict]:
     unlisted = [day for day in days if day not in listed]
     if unlisted:
         raise InputError({"not listed in the manifest": unlisted})
-    return [listed[day][0] for day in days]
+    return [listed[day] for day in days]
+
+
+def method_record() -> dict:
+    """What decides the values of a stage 1 file besides its inputs and years."""
+    return {
+        "method_version": METHOD_VERSION,
+        "method_revision": hm.METHOD_REVISION,
+        "window_days": 2 * hm.WINDOW_HALF + 1,
+        "percentile": hm.PERCENTILE,
+        "interpolation": hm.INTERPOLATION,
+        "feb29": hm.FEB29_RULE,
+        "baseline_edges": hm.EDGE_RULE,
+    }
 
 
 def _inputs_key(baseline: str, doy: int, window: Sequence[date], sha: dict[date, str]) -> str:
-    parts = [METHOD_VERSION, baseline, str(doy)] + [f"{day} {sha[day]}" for day in window]
+    first, last = BASELINES[baseline]
+    parts = [json.dumps(method_record(), sort_keys=True), baseline, f"{first}-{last}", str(doy)]
+    parts += [f"{day} {sha[day]}" for day in window]
     return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()
 
 
@@ -215,7 +262,7 @@ def build_unsmoothed(
     sha = {day: line["sha256"] for day, line in lines.items()}
 
     def read(day: date) -> np.ndarray:
-        return _sst(_raw_path(root, day, lines[day]["file"]))
+        return read_sst(_raw_path(root, day, lines[day]["file"]), day)
 
     first = read(days[0])
     shape, cells = first.shape, np.flatnonzero(first != -999)
@@ -258,16 +305,26 @@ def build_unsmoothed(
     return written
 
 
-def write_thresholds(root: Path, baseline: str, width: int = SMOOTH_WIDTH) -> list[dict]:
-    """The files of stage 2 for one baseline, from stage 1's; returns the values of its rows of
-    ``ocean_climatology`` but for the time and the evidence."""
-    lines = _listed(root, baseline_days(baseline))
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _link(source: Path, target: Path) -> None:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    os.link(source, target)
+
+
+def _smoothed(
+    root: Path, baseline: str, width: int, lines: Sequence[dict]
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, tuple[int, ...]]:
+    """``(mean, p90, cells, shape)`` of the 366 final curves on the ocean cells, from stage 1."""
     sha = {date.fromisoformat(line["day"]): line["sha256"] for line in lines}
     folder = method_dir(root, baseline)
-    doys = [doy for doy in range(1, hm.DAYS_OF_YEAR + 1) if doy != hm.FEB29]
     cells: np.ndarray | None = None
     stale = []
-    for at, doy in enumerate(doys):
+    for doy in range(1, hm.DAYS_OF_YEAR + 1):
+        if doy == hm.FEB29:
+            continue
         window = hm.window_days(doy, *BASELINES[baseline])
         arrays = _held(
             folder / "unsmoothed" / f"{doy:03d}.npz", _inputs_key(baseline, doy, window, sha)
@@ -292,50 +349,104 @@ def write_thresholds(root: Path, baseline: str, width: int = SMOOTH_WIDTH) -> li
         filled = hm.fill_feb29(curve)
         for start in range(0, cells.size, CHUNK):
             curve[:, start : start + CHUNK] = hm.smooth(filled[:, start : start + CHUNK], width)
+    return mean, p90, cells, shape
 
-    rows = []
+
+def _write_set(root: Path, baseline: str, width: int) -> tuple[str, list[dict]]:
+    """Stage 2's set, written aside, read back and renamed into place; returns its name and the
+    values of its rows of ``ocean_climatology`` but for the time and the evidence. Changes
+    nothing that a row or the baseline's manifest names."""
+    lines = _listed(root, baseline_days(baseline))
+    mean, p90, cells, shape = _smoothed(root, baseline, width, lines)
+    folder = method_dir(root, baseline)
+    staging = folder / "sets" / ".building"
+    shutil.rmtree(staging, ignore_errors=True)
+
+    files: dict[str, str] = {}
     for doy in range(1, hm.DAYS_OF_YEAR + 1):
-        path = folder / "clim" / f"{doy:03d}.npz"
+        name = f"clim/{doy:03d}.npz"
         content = _npz(
             mean=_on_grid(mean[doy - 1], cells, shape), p90=_on_grid(p90[doy - 1], cells, shape)
         )
-        if not path.is_file() or path.read_bytes() != content:
-            _write(path, content)
-        unsmoothed = None if doy == hm.FEB29 else folder / "unsmoothed" / f"{doy:03d}.npz"
+        _write(staging / name, content)
+        files[name] = hashlib.sha256(content).hexdigest()
+        if doy != hm.FEB29:
+            name = f"unsmoothed/{doy:03d}.npz"
+            _link(folder / name, staging / name)
+            files[name] = _sha256(staging / name)
+    broken = [name for name, sha in files.items() if _sha256(staging / name) != sha]
+    if broken:
+        raise RuntimeError(f"{len(broken)} files of {baseline} do not read back, {broken[0]} first")
+
+    document = method_record() | {
+        "climatology": baseline,
+        "smooth_width": width,
+        "files": files,
+        "inputs": [{name: line[name] for name in _INPUT_FIELDS} for line in lines],
+    }
+    digest = hashlib.sha256(json.dumps(document, sort_keys=True).encode("utf-8")).hexdigest()
+    set_name = f"w{width}-r{hm.METHOD_REVISION}-{digest[:12]}"
+    document["set"] = set_name
+    _write(staging / "manifest.json", (json.dumps(document, indent=1) + "\n").encode("utf-8"))
+
+    target = folder / "sets" / set_name
+    if target.exists():
+        for name in [*files, "manifest.json"]:
+            made, held = staging / name, target / name
+            if not held.is_file() or held.read_bytes() != made.read_bytes():
+                held.parent.mkdir(parents=True, exist_ok=True)
+                os.replace(made, held)
+        shutil.rmtree(staging)
+    else:
+        os.rename(staging, target)
+
+    def named(name: str) -> str:
+        return (target / name).relative_to(root).as_posix()
+
+    rows = []
+    for doy in range(1, hm.DAYS_OF_YEAR + 1):
+        clim, unsmoothed = f"clim/{doy:03d}.npz", f"unsmoothed/{doy:03d}.npz"
         rows.append(
             {
                 "doy": doy,
                 "percentile": hm.PERCENTILE,
-                "file_name": path.relative_to(root).as_posix(),
-                "sha256": hashlib.sha256(content).hexdigest(),
-                "unsmoothed_file_name": unsmoothed and unsmoothed.relative_to(root).as_posix(),
-                "unsmoothed_sha256": unsmoothed
-                and hashlib.sha256(unsmoothed.read_bytes()).hexdigest(),
+                "file_name": named(clim),
+                "sha256": files[clim],
+                "unsmoothed_file_name": None if doy == hm.FEB29 else named(unsmoothed),
+                "unsmoothed_sha256": files.get(unsmoothed),
             }
         )
-    document = {
-        "method_version": METHOD_VERSION,
-        "climatology": baseline,
-        "window_days": 2 * hm.WINDOW_HALF + 1,
-        "percentile": hm.PERCENTILE,
-        "smooth_width": width,
-        "inputs": [{name: line[name] for name in _INPUT_FIELDS} for line in lines],
-    }
-    _write(folder / "manifest.json", (json.dumps(document, indent=1) + "\n").encode("utf-8"))
+    return set_name, rows
+
+
+def _publish(root: Path, baseline: str, set_name: str) -> None:
+    folder = method_dir(root, baseline)
+    content = (folder / "sets" / set_name / "manifest.json").read_bytes()
+    current = folder / "manifest.json"
+    if not current.is_file() or current.read_bytes() != content:
+        _write(current, content)
+
+
+def write_thresholds(root: Path, baseline: str, width: int = SMOOTH_WIDTH) -> list[dict]:
+    """The files of stage 2 for one baseline and the switch of its ``manifest.json``, without the
+    database; returns the values of its rows of ``ocean_climatology`` but for the time and the
+    evidence."""
+    set_name, rows = _write_set(root, baseline, width)
+    _publish(root, baseline, set_name)
     return rows
 
 
 def build_thresholds(root: Path, baseline: str, width: int = SMOOTH_WIDTH) -> int:
-    """Stage 2 of one baseline: files, evidence and rows; returns the rows written, 0 when the
-    files and rows are already as they would be."""
+    """Stage 2 of one baseline: files, evidence, rows and then the baseline's manifest; returns
+    the rows written, 0 when the rows are already as they would be."""
     from podcast_scraper.db.engines import rw_engine
     from sqlalchemy import func, select
     from sqlalchemy.dialects.postgresql import insert
 
     from .tables import ocean_climatology, ocean_evidence
 
-    rows = write_thresholds(root, baseline, width)
-    manifest = method_dir(root, baseline) / "manifest.json"
+    set_name, rows = _write_set(root, baseline, width)
+    manifest = method_dir(root, baseline) / "sets" / set_name / "manifest.json"
     content = manifest.read_bytes()
     inputs = json.loads(content)["inputs"]
     digest = hashlib.sha256(content).hexdigest()
@@ -343,6 +454,7 @@ def build_thresholds(root: Path, baseline: str, width: int = SMOOTH_WIDTH) -> in
     preliminary = any(line["state"] != "final" for line in inputs)
     t = ocean_climatology.c
     ours = (t.method_version == METHOD_VERSION) & (t.baseline == baseline)
+    written = 0
     with rw_engine().begin() as conn:
         conn.execute(
             insert(ocean_evidence)
@@ -375,41 +487,63 @@ def build_thresholds(root: Path, baseline: str, width: int = SMOOTH_WIDTH) -> in
             values["evidence_id"] = evidence_id
         names = tuple(rows[0])
         held = conn.execute(select(*(t[n] for n in names)).where(ours).order_by(t.doy))
-        if [dict(row._mapping) for row in held] == rows:
-            return 0
-        conn.execute(ocean_climatology.delete().where(ours))
-        conn.execute(
-            ocean_climatology.insert().values(built_at=func.now()),
-            [{"method_version": METHOD_VERSION, "baseline": baseline, **v} for v in rows],
-        )
-    return len(rows)
+        if [dict(row._mapping) for row in held] != rows:
+            conn.execute(ocean_climatology.delete().where(ours))
+            conn.execute(
+                ocean_climatology.insert().values(built_at=func.now()),
+                [{"method_version": METHOD_VERSION, "baseline": baseline, **v} for v in rows],
+            )
+            written = len(rows)
+    _publish(root, baseline, set_name)
+    return written
 
 
 def check(root: Path, baseline: str) -> dict:
     """The invariants of a built baseline over the whole grid; builds nothing.
 
-    ``missing`` counts the values absent on an ocean cell in all files of both stages: any is a
-    fault. ``p90_below_mean`` counts the cells and days of year with the threshold under the mean,
-    which samples can produce: where fewer than one in ten lie above a floor, as beside sea ice.
+    ``failures`` names each file that is not to be trusted: a stage 1 file not built from the
+    inputs and method of now, in ``unsmoothed/`` or in the current set, and a file of the set that
+    is absent or does not match the checksum the set's manifest records. Such a file is left out
+    of the figures below. ``missing`` counts the values absent on an ocean cell: any is a fault.
+    ``p90_below_mean`` counts the cells and days of year with the threshold under the mean, which
+    samples can produce: where fewer than one in ten lie above a floor, as beside sea ice.
     ``exceedance`` is, over the ocean cells, the distribution of the share of each cell's baseline
-    days (29 February left out) above its unsmoothed threshold."""
+    days (29 February left out) above its unsmoothed threshold, ``None`` with no day counted."""
     days = baseline_days(baseline)
     lines = {date.fromisoformat(line["day"]): line for line in verify_inputs(root, days)}
+    sha = {day: line["sha256"] for day, line in lines.items()}
     folder = method_dir(root, baseline)
+    current = folder / "manifest.json"
+    if not current.is_file():
+        raise RuntimeError(f"{baseline} is not built")
+    document = json.loads(current.read_bytes())
+    made = folder / "sets" / document["set"]
     of_doy: dict[int, list[date]] = {}
     for day in days:
         of_doy.setdefault(hm.day_of_year(day), []).append(day)
-    first = _sst(_raw_path(root, days[0], lines[days[0]]["file"]))
+    first = read_sst(_raw_path(root, days[0], lines[days[0]]["file"]), days[0])
     cells = np.flatnonzero(first != -999)
     above = np.zeros(cells.size, dtype=np.int32)
     counted = missing = below = 0
     shortfall = 0.0
+    failures: list[str] = []
     for doy in range(1, hm.DAYS_OF_YEAR + 1):
         stages = ["clim"] if doy == hm.FEB29 else ["unsmoothed", "clim"]
+        key = None
+        if doy != hm.FEB29:
+            key = _inputs_key(baseline, doy, hm.window_days(doy, *BASELINES[baseline]), sha)
+            if _held(folder / "unsmoothed" / f"{doy:03d}.npz", key) is None:
+                failures.append(f"unsmoothed/{doy:03d}.npz: stale or unreadable")
         for stage in stages:
-            arrays = _held(folder / stage / f"{doy:03d}.npz")
+            name = f"{stage}/{doy:03d}.npz"
+            path = made / name
+            if not path.is_file() or _sha256(path) != document["files"].get(name):
+                failures.append(f"{made.name}/{name}: absent or not its checksum")
+                continue
+            arrays = _held(path, key if stage == "unsmoothed" else None)
             if arrays is None:
-                raise RuntimeError(f"{stage}/{doy:03d}.npz of {baseline} is not built")
+                failures.append(f"{made.name}/{name}: stale or unreadable")
+                continue
             mean, p90 = (values.flat[cells] for values in arrays)
             missing += int(np.isnan(mean).sum() + np.isnan(p90).sum())
             below += int((p90 < mean).sum())
@@ -417,23 +551,43 @@ def check(root: Path, baseline: str) -> dict:
             if stage != "unsmoothed":
                 continue
             for day in of_doy.get(doy, []):
-                sst = _sst(_raw_path(root, day, lines[day]["file"])).ravel()[cells]
+                sst = read_sst(_raw_path(root, day, lines[day]["file"]), day).ravel()[cells]
                 above += hm.exceeds(sst / 100.0, p90)
                 counted += 1
-    share = above / counted
-    points = {"min": 0.0, "p01": 0.01, "p10": 0.1, "median": 0.5, "p90": 0.9, "p99": 0.99}
-    points["max"] = 1.0
-    exceedance = {name: float(np.quantile(share, q)) for name, q in points.items()}
-    exceedance["mean"] = float(share.mean())
+    exceedance = None
+    if counted:
+        share = above / counted
+        points = {"min": 0.0, "p01": 0.01, "p10": 0.1, "median": 0.5, "p90": 0.9, "p99": 0.99}
+        points["max"] = 1.0
+        exceedance = {name: float(np.quantile(share, q)) for name, q in points.items()}
+        exceedance["mean"] = float(share.mean())
     return {
         "baseline": baseline,
         "ocean_cells": int(cells.size),
         "days_counted": counted,
+        "failures": failures,
         "missing": missing,
         "p90_below_mean": below,
         "largest_shortfall": shortfall,
         "exceedance": exceedance,
     }
+
+
+def small_gaps(folder: Path, below: float) -> dict[int, dict[str, int]]:
+    """For each day of year with a file in ``folder`` (a set's ``clim``, or an ``unsmoothed``),
+    how many ocean cells have ``p90 - mean`` under ``below``, and of those how many have none
+    above zero, which ``heatwave_method.category`` holds at 1. Reports; changes no rule."""
+    out = {}
+    for path in sorted(folder.glob("[0-9][0-9][0-9].npz")):
+        with np.load(path) as arrays:
+            gap = arrays["p90"].astype(np.float64) - arrays["mean"]
+        gap = gap[np.isfinite(gap)]
+        out[int(path.stem)] = {
+            "ocean_cells": int(gap.size),
+            "below": int((gap < below).sum()),
+            "not_positive": int((gap <= 0).sum()),
+        }
+    return out
 
 
 def parse(argv: Sequence[str]) -> argparse.Namespace:
@@ -458,7 +612,7 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
             found = [check(root, baseline) for baseline in baselines]
             for result in found:
                 print(json.dumps(result))
-            return 1 if any(result["missing"] for result in found) else 0
+            return 1 if any(result["missing"] or result["failures"] for result in found) else 0
         job = runs.Job(name=JOB, dataset_id=oisst.DATASET_ID, work=work, max_attempts=1)
         newest = date(max(BASELINES[baseline][1] for baseline in baselines), 12, 31)
         done = runs.run(job, [newest])
