@@ -10,7 +10,7 @@ from pydantic import BaseModel
 from sqlalchemy import and_, func, select
 from sqlalchemy.engine import Connection
 
-from . import jobs, oisst
+from . import argo, jobs, oisst
 from .common import answer, read
 from .state import state_for
 from .tables import ocean_dataset as dataset, ocean_evidence as evidence
@@ -19,7 +19,7 @@ router = APIRouter()
 
 #: The job that asks a daily source for new values. ``state_for`` holds the rule of daily sources
 #: only, so a dataset not listed is ``current`` for as long as it is held.
-DAILY_JOBS = {oisst.DATASET_ID: jobs.JOB_KIND}
+DAILY_JOBS = {oisst.DATASET_ID: jobs.JOB_KIND, argo.DATASET_ID: argo.JOB}
 
 
 class Held(BaseModel):

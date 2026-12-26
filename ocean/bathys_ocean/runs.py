@@ -251,11 +251,18 @@ def _newest_region_day() -> Optional[date]:
     return series.newest_day()
 
 
+def _newest_float_day() -> Optional[date]:
+    from . import argo
+
+    return argo.newest_day()
+
+
 #: The newest day of value each job holds. A job not listed here has none, and its run rows say so.
 NEWEST_DAY: dict[str, Callable[[], Optional[date]]] = {
     "oisst.daily": _newest_observation,
     "dayfile.write": _newest_day_file,
     "oisst.aggregate": _newest_region_day,
+    "argo.index": _newest_float_day,
 }
 
 

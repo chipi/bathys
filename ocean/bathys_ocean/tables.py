@@ -203,6 +203,17 @@ ocean_event = Table(
     UniqueConstraint("event_id", name="ocean_event_event_id"),
 )
 
+# The latest profile of each float in the newest index loaded; no history.
+ocean_float = Table(
+    "ocean_float",
+    metadata,
+    Column("platform_id", Text, primary_key=True),
+    Column("profiled_at", DateTime(timezone=True), nullable=False),
+    Column("lon", Float, nullable=False),
+    Column("lat", Float, nullable=False),
+    Column("evidence_id", Integer, ForeignKey("ocean_evidence.id"), nullable=False),
+)
+
 ocean_protected_area = Table(
     "ocean_protected_area",
     metadata,

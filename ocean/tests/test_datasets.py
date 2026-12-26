@@ -12,7 +12,7 @@ from typing import Any, Iterator
 import pytest
 from fastapi.testclient import TestClient
 
-from bathys_ocean import datasets_routes, oisst
+from bathys_ocean import argo, datasets_routes, oisst
 from bathys_ocean.tables import (
     ocean_climatology,
     ocean_dataset,
@@ -157,6 +157,21 @@ def test_the_daily_source_is_late_when_no_load_of_it_succeeded(
     monkeypatch.setattr(datasets_routes, "_today", lambda: RAN)
 
     assert http.get(URL).json()["datasets"][0]["state"] == "late"
+
+
+def test_the_floats_are_judged_by_their_own_job(
+    conn: Any, http: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    dataset(conn, argo.DATASET_ID)
+    evidence(conn, argo.DATASET_ID, at(10), obs_date=RAN)
+    ran(conn, RAN)
+    monkeypatch.setattr(datasets_routes, "_today", lambda: RAN)
+
+    assert http.get(URL).json()["datasets"][0]["state"] == "late"
+
+    ran(conn, RAN, job=argo.JOB)
+
+    assert http.get(URL).json()["datasets"][0]["state"] == "current"
 
 
 def test_the_daily_source_is_unavailable_with_no_dated_value(conn: Any, http: TestClient) -> None:
