@@ -15,9 +15,20 @@
 		onclose?: () => void;
 		// The lines of a place, which come from a route at run time.
 		timeline?: Snippet;
+		// "Here today" of a place with a position, from a route at run time.
+		today?: Snippet;
 	}
 
-	let { entry, links, pictures, closeHref, headingLevel = 1, onclose, timeline }: Props = $props();
+	let {
+		entry,
+		links,
+		pictures,
+		closeHref,
+		headingLevel = 1,
+		onclose,
+		timeline,
+		today
+	}: Props = $props();
 
 	const words = atlas.panel;
 	const count = $derived(entry.missions.length + entry.looseMissions.length);
@@ -196,6 +207,7 @@
 			<p class="stamp cp-ref">{words.noPosition} {entry.noPosition}</p>
 		{/if}
 		{#each entry.about as paragraph, index (index)}<p class="cp-lede">{paragraph}</p>{/each}
+		{@render today?.()}
 		<LinkedEntries {links} />
 	</section>
 

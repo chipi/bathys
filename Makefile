@@ -16,6 +16,7 @@ GITLEAKS := gitleaks git -c .gitleaks.toml --no-banner --redact -v
 # The developer's own settings are dropped, so that no test can reach another database.
 OCEAN_TEST_ENV := env -u PODCAST_DATABASE_PIPELINE_RW_URL -u PODCAST_SERVE_APP_ONLY \
 	-u PODCAST_CORPUS_SERVED_FROM_ROWS \
+	PODCAST_DEV_OBS_ENV=0 \
 	PODCAST_DATABASE_URL=postgresql://bathys:local-only@127.0.0.1:55434/bathys_test \
 	PODCAST_DB_PLANE=player OCEAN_DATA_DIR=$(CHECK_DIR)/data APP_DATA_DIR=$(CHECK_DIR)/app
 
@@ -151,12 +152,15 @@ serve: ocean-venv $(WEB_DEPS)
 	@$(SERVE) snapshot
 	@$(SERVE) pictures
 	@$(SERVE) site
+	@$(SERVE) tiles
 	@$(SERVE) start
 	@$(SERVE) check
 
 serve-stop:
 	@$(SERVE) stop
 
+# One id for the run events of all the steps of one refresh.
+refresh: export BATHYS_REFRESH_ID := refresh-$(shell date -u +%Y%m%dT%H%M%SZ)
 refresh: ocean-venv $(WEB_DEPS)
 	@$(SERVE) database
 	@$(SERVE) days

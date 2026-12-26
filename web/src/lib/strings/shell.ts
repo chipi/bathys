@@ -47,7 +47,6 @@ export const shell = {
 		unavailable: 'unavailable'
 	},
 	placeholder: {
-		globe: 'The Globe is built in a later part.',
 		pulse: 'Pulse is built in a later part.'
 	}
 } as const;

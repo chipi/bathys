@@ -15,6 +15,7 @@ import { tokens } from '#lib/search/text.ts';
 import type { Group, NamesFile, SearchRecord, WordsFile } from '#lib/search/types.ts';
 import { atlas } from '#lib/strings/atlas.ts';
 import { data } from '#lib/strings/data.ts';
+import { globe } from '#lib/strings/globe.ts';
 import { home } from '#lib/strings/home.ts';
 import { pulse } from '#lib/strings/pulse.ts';
 import { science } from '#lib/strings/science.ts';
@@ -254,7 +255,7 @@ function pageDocuments(): Document[] {
 	].flatMap((item) => [item.what, item.made]);
 	const pages: [string, string, (string | undefined)[]][] = [
 		['/', 'Home', [home.headline, home.line]],
-		['/globe', shell.nav.globe, [shell.placeholder.globe]],
+		['/globe', shell.nav.globe, [globe.about]],
 		['/pulse', shell.nav.pulse, [pulse.orbit, pulse.line]],
 		['/stories', storyWords.name, [storyWords.line]],
 		['/atlas', atlas.name, [atlas.line]],

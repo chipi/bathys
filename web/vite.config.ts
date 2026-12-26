@@ -2,10 +2,34 @@
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-import { defineConfig } from 'vite';
+import { createReadStream } from 'node:fs';
+import { join, normalize, resolve } from 'node:path';
+import { defineConfig, type Plugin } from 'vite';
+
+// `npm run dev` only: the Globe's base map from the directory `make serve` mounts at /tiles.
+const tiles = resolve(process.env.BATHYS_TILES ?? '../prototypes/01-explorer/data/tiles');
+const devTiles: Plugin = {
+	name: 'bathys-dev-tiles',
+	apply: 'serve',
+	configureServer(server) {
+		server.middlewares.use('/tiles', (request, response) => {
+			const file = join(tiles, normalize(decodeURIComponent(request.url!.split('?')[0])));
+			const type = file.endsWith('.webp') ? 'image/webp' : 'application/json';
+			createReadStream(file)
+				.on('open', () => response.setHeader('Content-Type', type))
+				.on('error', () => {
+					response.statusCode = 404;
+					response.end();
+				})
+				.pipe(response);
+		});
+	}
+};
 
 export default defineConfig({
+	server: { proxy: { '/api': 'http://127.0.0.1:18770' } },
 	plugins: [
+		devTiles,
 		sveltekit({
 			preprocess: vitePreprocess(),
 			adapter: adapter({

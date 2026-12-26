@@ -1,6 +1,8 @@
 .svelte-kit/
 build/
 mockup/
+# The engine's runtime files, copied by scripts/cesium-assets.mjs
+static/cesium/
 node_modules/
 package-lock.json
 # npm writes it

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import EntryPanel from '#lib/components/atlas/EntryPanel.svelte';
+	import HereToday from '#lib/components/atlas/HereToday.svelte';
 	import { catalogueAddress } from '#lib/components/atlas/kinds.ts';
 	import Timeline from '#lib/Timeline.svelte';
 	import type { PageData } from './$types';
@@ -26,6 +27,10 @@
 	{#if data.placeId}<Timeline placeId={data.placeId} authored={data.authored} />{/if}
 {/snippet}
 
+{#snippet here()}
+	{#if data.placeId}<HereToday placeId={data.placeId} />{/if}
+{/snippet}
+
 <!-- The mock-up's rules for a plate and for a place's tiles hang on these classes. -->
 <div
 	class={[data.entry.kind === 'place' && 'p-places', data.entry.kind === 'species' && 'p-species']}
@@ -38,6 +43,7 @@
 			closeHref={back}
 			onclose={close}
 			timeline={data.placeId ? lines : undefined}
+			today={data.measured ? here : undefined}
 		/>
 	{/key}
 </div>

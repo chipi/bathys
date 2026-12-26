@@ -1,12 +1,23 @@
 <script lang="ts">
+	import LayerPanel from '#lib/components/globe/LayerPanel.svelte';
+	import Points from '#lib/components/globe/Points.svelte';
+	import Stage from '#lib/components/globe/Stage.svelte';
+	import TimeBar from '#lib/components/globe/TimeBar.svelte';
+	import type { GlobeHandle } from '#lib/globe/engine.ts';
 	import { shell } from '#lib/strings/index.ts';
+
+	let handle = $state<GlobeHandle | null>(null);
 </script>
 
 <svelte:head>
 	<title>{shell.nav.globe} · Bathys</title>
 </svelte:head>
 
-<main class="stub">
-	<h1>{shell.nav.globe}</h1>
-	<p>{shell.placeholder.globe}</p>
+<main class="globe-app">
+	<h1 class="vh">{shell.nav.globe}</h1>
+	<Stage bind:handle>
+		<Points />
+	</Stage>
+	<LayerPanel />
+	<TimeBar />
 </main>

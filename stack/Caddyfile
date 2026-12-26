@@ -23,6 +23,11 @@
 	handle @closed {
 		respond 404
 	}
+	# The Globe's base map, mounted by `make serve`; where nothing is mounted, a 404.
+	handle_path /tiles/* {
+		root * /tiles
+		file_server
+	}
 	# One prerendered shell answers for every event.
 	handle @event {
 		root * /srv

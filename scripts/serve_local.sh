@@ -14,12 +14,33 @@ work=$PWD/.build/serve
 pid_file=$work/server.pid
 corpus=$PWD/ocean/.data/corpus
 python=ocean/.venv/bin/python
+# The Globe's base map: tiles already on this machine, served read-only and never built or fetched
+# here. Every step settles the path, since the compose file reads it.
+tiles=${BATHYS_TILES:-$PWD/prototypes/01-explorer/data/tiles}
+[[ $tiles == /* ]] || tiles=$PWD/$tiles
+if [ -f "$tiles/manifest.json" ]; then
+  export BATHYS_TILES=$tiles
+else
+  export BATHYS_TILES=$work/tiles
+fi
 
 export PODCAST_DATABASE_URL=postgresql://bathys:local-only@127.0.0.1:55433/bathys_dev
 export PODCAST_DB_PLANE=player OCEAN_DATA_DIR=$PWD/ocean/.data APP_DATA_DIR=$PWD/ocean/.data/app
 unset PODCAST_DATABASE_PIPELINE_RW_URL PODCAST_SERVE_APP_ONLY PODCAST_CORPUS_SERVED_FROM_ROWS
 
-mkdir -p "$work/site" "$APP_DATA_DIR" "$corpus"
+# What the server and the commands say about themselves (ocean/README.md, "What it reports"); a
+# value the caller set stays. The commands' service name is exported, the server takes its own.
+export PODCAST_ENV=${PODCAST_ENV:-dev}
+export PODCAST_RELEASE=${PODCAST_RELEASE:-sha-$(git rev-parse --short=7 HEAD 2>/dev/null || echo unknown)}
+attributes=deployment.environment=$PODCAST_ENV,service.namespace=bathys,service.version=$PODCAST_RELEASE
+export OTEL_RESOURCE_ATTRIBUTES=${OTEL_RESOURCE_ATTRIBUTES:-$attributes}
+server_service=${OTEL_SERVICE_NAME:-bathys-api}
+export OTEL_SERVICE_NAME=${OTEL_SERVICE_NAME:-bathys-pipeline}
+export PODCAST_METRICS_ENABLED=${PODCAST_METRICS_ENABLED:-1}
+export PODCAST_OBS_PORT=${PODCAST_OBS_PORT:-$api_port}
+export PODCAST_RUN_TRIGGER=${PODCAST_RUN_TRIGGER:-manual}
+
+mkdir -p "$work/site" "$work/tiles" "$APP_DATA_DIR" "$corpus"
 
 say() { echo "serve: $*"; }
 fail() {
@@ -38,6 +59,13 @@ logged() {
 }
 
 ocean() { "$python" -m podcast_scraper.cli "$@"; }
+
+# A step that is no command of the extension still reports as a run.
+observed() {
+  local name=$1
+  shift
+  "$python" -m bathys_ocean.report step "$name" -- "$@"
+}
 
 # The recorded process, only while it is still the server this script started: a process id is reused.
 server_pid() {
@@ -81,7 +109,7 @@ case "${1:-}" in
   tables)
     logged upgrade ocean db upgrade --plane player
     logged import ocean curated-import --content "$PWD/content"
-    say "tables at the newest migration; content imported $(tail -n 1 "$work/import.log")"
+    say "tables at the newest migration; content imported $(grep '^{' "$work/import.log" | tail -n 1)"
     ;;
   snapshot)
     # Kept outside the web tree: a file there fails the format check and a test that expects none.
@@ -89,8 +117,9 @@ case "${1:-}" in
     say "dataset snapshot written for the Sources page"
     ;;
   pictures)
-    logged pictures env -u NODE_OPTIONS node web/scripts/pictures.mjs
-    say "$(tail -n 1 "$work/pictures.log")"
+    logged pictures observed pictures env -u NODE_OPTIONS node web/scripts/pictures.mjs
+    # The script's own last line: the run events around it start with their time.
+    say "$(grep -vE '^[0-9]{4}-[0-9]{2}-[0-9]{2} ' "$work/pictures.log" | tail -n 1)"
     ;;
   site)
     release=${RELEASE:-}
@@ -101,10 +130,10 @@ case "${1:-}" in
     started=$SECONDS
     if [ "$release" = 1 ]; then
       kind="release build"
-      logged build env BATHYS_DATASETS="$work/datasets.json" make release-build
+      logged build observed site env BATHYS_DATASETS="$work/datasets.json" make release-build
     else
       kind="development build"
-      logged build env -u NODE_OPTIONS BATHYS_RELEASE= BATHYS_DATASETS="$work/datasets.json" npm --prefix web run build
+      logged build observed site env -u NODE_OPTIONS BATHYS_RELEASE= BATHYS_DATASETS="$work/datasets.json" npm --prefix web run build
     fi
     echo "$release" >"$work/release"
     # Copied into a directory that stays: a build replaces web/build, which would leave the
@@ -112,13 +141,24 @@ case "${1:-}" in
     rsync -a --delete web/build/ "$work/site/"
     say "site built ($kind, $((SECONDS - started)) s)"
     ;;
+  tiles)
+    if [ "$BATHYS_TILES" = "$work/tiles" ]; then
+      say "base map: none, the globe draws a plain sphere (no manifest.json in $tiles)"
+    else
+      levels=("$BATHYS_TILES"/img/*/)
+      say "base map: ${#levels[@]} levels from $BATHYS_TILES"
+    fi
+    ;;
   start)
     if pid=$(server_pid); then
-      say "API server already running (process $pid); it keeps the code it started with"
+      say "API server already running (process $pid); it keeps the code and settings it started with"
     else
       if listening "$api_port"; then fail "something else answers on port $api_port"; fi
-      PODCAST_SERVE_APP_ONLY=1 PODCAST_CORPUS_SERVED_FROM_ROWS=1 nohup "$python" -m podcast_scraper.cli \
-        serve --output-dir "$corpus" --host "$server_host" --port "$api_port" --no-static \
+      # Under the tracing launcher only when traces have somewhere to go; it ends as the same command.
+      launch=("$python" -m podcast_scraper.cli)
+      if "$python" -m bathys_ocean.report tracing; then launch=("$python" -m bathys_ocean.report launch); fi
+      OTEL_SERVICE_NAME=$server_service PODCAST_SERVE_APP_ONLY=1 PODCAST_CORPUS_SERVED_FROM_ROWS=1 \
+        nohup "${launch[@]}" serve --output-dir "$corpus" --host "$server_host" --port "$api_port" --no-static \
         >"$work/server.log" 2>&1 </dev/null &
       pid=$!
       echo "$pid" >"$pid_file"
@@ -155,6 +195,8 @@ f = held[0]
 print("{key} {value} {unit} on {as_of}, state {state}".format(**f))
 ') || fail "today holds no value: load the data first (ocean/README.md, Jobs); the servers stay up"
     say "site answers; today: $found"
+    "$python" -m bathys_ocean.report lines --health "http://127.0.0.1:$api_port/api/health/ready" ||
+      say "the report on what is sent failed (above); the servers are up"
     echo
     echo "Bathys is at $address/"
     echo "This loaded no data. To refresh it, once a day: make refresh"
@@ -202,6 +244,6 @@ print("heatwave-detect" in EXTENSION.cli_commands)') || fail "the extension cann
     say "the database is left running"
     ;;
   *)
-    fail "usage: serve_local.sh ports|database|tables|snapshot|pictures|site [again]|start|check|days|series|heatwaves|argo|stop"
+    fail "usage: serve_local.sh ports|database|tables|snapshot|pictures|site [again]|tiles|start|check|days|series|heatwaves|argo|stop"
     ;;
 esac

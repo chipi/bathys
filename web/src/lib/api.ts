@@ -146,6 +146,22 @@ export interface Datasets {
 	datasets: HeldDataset[];
 }
 
+export interface PlaceToday {
+	baseline: string;
+	as_of?: string | null;
+	surface_temperature?: number | null;
+	surface_anomaly?: number | null;
+	surface_climatology?: string | null;
+	surface_err?: number | null;
+	surface_state?: ValueState;
+	surface_dataset_id?: string;
+	surface_evidence_id?: number | null;
+	surface_cell?: { lon: number; lat: number } | null;
+	surface_offset_km?: number | null;
+	surface_reason?: 'inland' | null;
+	evidence: EvidenceRecord[];
+}
+
 // A 200 of another shape is a failed request: a page that trusted it would throw while it draws.
 type Check = (value: unknown) => boolean;
 
@@ -221,6 +237,24 @@ const seriesShape = shape({
 	evidence: listOf(record)
 });
 
+const optional =
+	(check: Check): Check =>
+	(value) =>
+		value === undefined || check(value);
+
+// A place with no position, or a dataset not cleared, has no surface group at all.
+const placeTodayShape = shape({
+	as_of: optional(orNull(day)),
+	surface_temperature: optional(orNull(number)),
+	surface_anomaly: optional(orNull(number)),
+	surface_climatology: optional(orNull(text)),
+	surface_state: optional(state),
+	surface_evidence_id: optional(orNull(number)),
+	surface_offset_km: optional(orNull(number)),
+	surface_reason: optional(orNull(oneOf('inland'))),
+	evidence: listOf(record)
+});
+
 const datasetsShape = shape({
 	datasets: listOf(
 		shape({
@@ -254,4 +288,94 @@ export function oceanSeries(
 
 export function heldDatasets(leave: AbortSignal): Promise<Datasets> {
 	return getShaped('/datasets', datasetsShape, leave);
+}
+
+export function placeToday(placeId: string, leave: AbortSignal): Promise<PlaceToday> {
+	return getShaped(`/places/${encodeURIComponent(placeId)}/today`, placeTodayShape, leave);
+}
+
+// The day files of the Globe, routes 25 to 27. A day that is not held and a platform that cannot
+// read its files are answers a page words differently; every other failure throws.
+export type Absent = 'not held' | 'unavailable';
+
+export interface HeldDays {
+	state: ValueState;
+	first_day: string | null;
+	last_day: string | null;
+	missing: string[];
+}
+
+export interface OneDay {
+	day: string;
+	rev: string;
+	evidence_id: number;
+	product_state: string | null;
+	state: 'current' | 'late';
+	evidence: EvidenceRecord[];
+}
+
+const heldDaysShape = shape({
+	state,
+	first_day: orNull(day),
+	last_day: orNull(day),
+	missing: listOf(day)
+});
+
+const oneDayShape = shape({
+	day,
+	rev: (value) => typeof value === 'string' && /^[0-9a-f]{16}$/.test(value),
+	evidence_id: number,
+	product_state: orNull(text),
+	state: oneOf('current', 'late'),
+	evidence: listOf(record)
+});
+
+// About 1 MB, so a slow phone gets longer than for the other answers.
+const FILE_TIME_LIMIT_MS = 30000;
+
+export async function heldDays(
+	window: { from?: string; to?: string },
+	leave: AbortSignal
+): Promise<HeldDays | 'unavailable'> {
+	const query = new URLSearchParams(window).toString();
+	const path = `/days${query && `?${query}`}`;
+	const response = await call(path, leave);
+	if (response.status === 503) return 'unavailable';
+	if (!response.ok) throw new Error(`${path}: ${response.status}`);
+	const answer = await response.json();
+	if (!heldDaysShape(answer)) throw new Error(`${path}: an answer of another shape`);
+	return answer;
+}
+
+export async function oneDay(date: string, leave: AbortSignal): Promise<OneDay | Absent> {
+	const path = `/days/${encodeURIComponent(date)}`;
+	const response = await call(path, leave);
+	if (response.status === 404) return 'not held';
+	if (response.status === 503) return 'unavailable';
+	if (!response.ok) throw new Error(`${path}: ${response.status}`);
+	const answer = await response.json();
+	if (!oneDayShape(answer)) throw new Error(`${path}: an answer of another shape`);
+	return answer;
+}
+
+// The file's bytes, for `decode`; `rev` is the one `oneDay` named.
+export async function dayFile(
+	date: string,
+	rev: string,
+	leave: AbortSignal
+): Promise<ArrayBuffer | Absent> {
+	const path = `/day-files/${encodeURIComponent(date)}?rev=${encodeURIComponent(rev)}`;
+	const response = await fetch(BASE + path, {
+		signal: AbortSignal.any([leave, AbortSignal.timeout(FILE_TIME_LIMIT_MS)])
+	});
+	if (response.status === 404) return 'not held';
+	if (response.status === 503) return 'unavailable';
+	if (!response.ok) throw new Error(`${path}: ${response.status}`);
+	const body = await response.arrayBuffer();
+	const head = String.fromCharCode(...new Uint8Array(body.slice(0, 4)));
+	// The file, or its gzip stream when a server did not say that it is one.
+	if (head !== 'BSST' && !head.startsWith('\x1f\x8b')) {
+		throw new Error(`${path}: an answer of another shape`);
+	}
+	return body;
 }

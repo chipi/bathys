@@ -24,6 +24,7 @@ def test_serve_runs_its_steps_in_order_and_loads_no_data():
         "snapshot",
         "pictures",
         "site",
+        "tiles",
         "start",
         "check",
     ]

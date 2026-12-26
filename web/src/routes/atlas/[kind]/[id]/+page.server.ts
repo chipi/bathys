@@ -47,6 +47,8 @@ export const load: PageServerLoad = ({ params }) => {
 
 	return {
 		placeId: params.kind === 'place' ? entry.id : null,
+		// A place with no position has nothing measured at it.
+		measured: params.kind === 'place' && 'position' in entry,
 		authored,
 		summary: entry.curio || firstSentence(entry.lede),
 		...entryView(kind.url, entry.id)

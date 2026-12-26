@@ -2,6 +2,8 @@ export { shell } from './shell.ts';
 export { atlas } from './atlas.ts';
 export { data } from './data.ts';
 export { feature } from './feature.ts';
+export { globe } from './globe.ts';
+export { here } from './here.ts';
 export { home } from './home.ts';
 export { lens } from './lens.ts';
 export { search } from './search.ts';

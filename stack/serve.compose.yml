@@ -11,5 +11,7 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ../.build/serve/site:/srv:ro
+      # The base map of the Globe; scripts/serve_local.sh names the directory, empty when none is held.
+      - ${BATHYS_TILES:-../.build/serve/tiles}:/tiles:ro
     extra_hosts:
       - "host.docker.internal:host-gateway"
