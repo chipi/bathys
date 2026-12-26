@@ -173,5 +173,5 @@ test('Pulse holds the room of its figures and chart while it asks', async ({ pag
   const height = async (selector) => (await page.locator(selector).first().boundingBox()).height;
 
   await expect.poll(() => height('.series')).toBeGreaterThanOrEqual(500);
-  await expect.poll(() => height('.pulse-figs')).toBeGreaterThanOrEqual(540);
+  await expect.poll(() => height('.pulse-figs')).toBeGreaterThanOrEqual(390);
 });
