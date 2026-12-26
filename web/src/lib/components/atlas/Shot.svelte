@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { imageAttrs } from '#lib/pictures.ts';
 	import { ICONS } from './icons.ts';
 	import type { Frame } from './types.ts';
 
@@ -8,17 +9,20 @@
 		colour?: string;
 		// A decorative copy beside its own name.
 		silent?: boolean;
+		// The `sizes` of its place.
+		sizes: string;
+		priority?: boolean;
 	}
 
-	let { frame, class: name, colour, silent = false }: Props = $props();
+	let { frame, class: name, colour, silent = false, sizes, priority = false }: Props = $props();
 </script>
 
 {#if frame?.type === 'picture'}
 	<img
 		class={name}
+		{...imageAttrs(frame.src, sizes, priority)}
 		src={frame.src}
 		alt={silent ? '' : frame.alt}
-		loading="lazy"
 		style:object-position={frame.focal &&
 			`${Math.round(frame.focal[0] * 100)}% ${Math.round(frame.focal[1] * 100)}%`}
 	/>

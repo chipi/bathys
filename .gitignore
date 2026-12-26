@@ -48,6 +48,8 @@ web/build/
 web/.svelte-kit/
 # Copies of the mock-up pictures that web/scripts/pictures.mjs brings for a build
 web/static/media/
+# The sizes of those copies and of their smaller versions (scripts/picture_ladder.py)
+web/src/lib/pictures.gen.json
 # The engine's runtime files that web/scripts/cesium-assets.mjs copies for dev and build
 web/static/cesium/
 web/src/lib/data/datasets.json

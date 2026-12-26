@@ -1,0 +1,40 @@
+// What an <img> says about its file. The sizes come from pictures.gen.json, which
+// web/scripts/pictures.mjs writes beside the smaller copies; a build without it shows the originals.
+
+import type { HTMLImgAttributes } from 'svelte/elements';
+
+// Width and height of the original, and the widths of its copies.
+type Size = [number, number, number[]];
+
+const made = import.meta.glob<Record<string, Size>>('./pictures.gen.json', {
+	eager: true,
+	import: 'default'
+});
+
+export const sizes: Record<string, Size> = { ...Object.values(made)[0] };
+
+const copy = (src: string, width: number) => `${encodeURI(src)}.${width}.webp`;
+
+// `slot` is the `sizes` attribute: how wide the place is that shows the picture. `priority` marks the
+// one main picture of a page.
+export function imageAttrs(src: string, slot: string, priority = false): HTMLImgAttributes {
+	const found = Object.hasOwn(sizes, src) ? sizes[src] : undefined;
+	return {
+		...(found && {
+			sizes: slot,
+			srcset: found[2].map((width) => `${copy(src, width)} ${width}w`).join(', '),
+			width: found[0],
+			height: found[1]
+		}),
+		...(priority
+			? { fetchpriority: 'high' as const }
+			: { loading: 'lazy' as const, decoding: 'async' as const })
+	};
+}
+
+// One copy, for a picture in a drawing, which takes no `srcset`: the narrowest that fills `width`.
+export function rung(src: string, width: number): string {
+	const widths = Object.hasOwn(sizes, src) ? sizes[src][2] : [];
+	const found = widths.find((made) => made >= width) ?? widths.at(-1);
+	return found ? copy(src, found) : src;
+}

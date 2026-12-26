@@ -20,3 +20,156 @@ test('an /api/ path that is not ours answers 404', async ({ request }) => {
   const response = await request.get('/api/health');
   expect(response.status()).toBe(404);
 });
+
+const short = 'public, max-age=3600, stale-while-revalidate=86400';
+const forever = 'public, max-age=31536000, immutable';
+
+test('each kind of file says how long it may be kept', async ({ request }) => {
+  const header = async (path) => (await request.get(path)).headers()['cache-control'];
+  const home = await (await request.get('/')).text();
+  const chunk = home.match(/\/_app\/immutable\/[^"]+\.js/)[0];
+  const names = await (await request.get('/search/names.json')).json();
+  const atlas = await (await request.get('/atlas')).text();
+
+  for (const path of [chunk, `/search/words/${names.words[0]}`]) {
+    expect(await header(path), path).toBe(forever);
+  }
+  // A checkout that has not made its pictures has none to ask for.
+  for (const path of [
+    ...(atlas.match(/\/media\/[^" ]+\.(?:jpg|png|webp)/) ?? []),
+    '/fonts/figtree-var.woff2',
+    '/cesium/Assets/approximateTerrainHeights.json'
+  ]) {
+    expect(await header(path), path).toBe(short);
+  }
+  for (const path of [
+    '/',
+    '/atlas/asset/alvin',
+    '/atlas/event/no-such-event',
+    '/search/names.json',
+    '/index/place.json',
+    '/release.json'
+  ]) {
+    expect(await header(path), path).toBe('no-cache');
+  }
+});
+
+test("the API's own cache headers pass through unchanged", async ({ request }) => {
+  for (const path of ['/api/app/ocean/today', '/api/app/ocean/events/no-such-event']) {
+    const edge = await request.get(path);
+    const server = await request.get(`http://127.0.0.1:18770${path}`);
+    expect(edge.headers()['cache-control'], path).toBe(server.headers()['cache-control']);
+  }
+});
+
+test('an unknown address answers 404 with the not-found page', async ({ request }) => {
+  const made = await (await request.get('/404.html')).text();
+  for (const path of ['/no-such-page', '/_app/immutable/no-such-file.js']) {
+    const response = await request.get(path);
+    expect(response.status(), path).toBe(404);
+    expect(response.headers()['cache-control'], path).toBe('no-cache');
+    expect(await response.text(), path).toBe(made);
+  }
+});
+
+test('text files are served as the build compressed them', async ({ request }) => {
+  const home = await (await request.get('/')).text();
+  const chunk = home.match(/\/_app\/immutable\/[^"]+\/app\.[^"]+\.js/)[0];
+  const encoding = async (path, accept) =>
+    (await request.get(path, { headers: { 'accept-encoding': accept } })).headers()[
+      'content-encoding'
+    ];
+
+  for (const path of ['/', chunk, '/cesium/Assets/approximateTerrainHeights.json']) {
+    expect(await encoding(path, 'gzip, br, zstd'), path).toBe('br');
+    expect(await encoding(path, 'gzip'), path).toBe('gzip');
+  }
+  expect(await encoding(chunk, 'zstd')).toBe('zstd');
+});
+
+test('hovering a link fetches its page and asks the API for nothing', async ({ page }) => {
+  const asked = [];
+  await page.goto('/atlas/place', { waitUntil: 'networkidle' });
+  page.on('request', (request) => asked.push(new URL(request.url()).pathname));
+  await page.locator('.cat-card[data-id="cocos"]').hover();
+  await expect.poll(() => asked).toContain('/atlas/place/cocos/__data.json');
+  await page.waitForLoadState('networkidle');
+  expect(asked.filter((path) => path.startsWith('/api/'))).toEqual([]);
+});
+
+// The pictures of the list behind an entry's panel that the browser has asked for, the panel's own apart.
+async function listPictures(page, asked) {
+  const [list, hero] = await page.evaluate(() => {
+    const paths = (selector) =>
+      [...document.querySelectorAll(selector)].flatMap(
+        (img) => `${img.getAttribute('src')} ${img.srcset}`.match(/\/media\/[^\s,]+/g) ?? []
+      );
+    return [paths('.cat-tiles img, .cat-grid img'), paths('.cp-fig img')];
+  });
+  return list.filter((path) => asked.has(path) && !hero.includes(path)).length;
+}
+
+// The two tests below need a build made with its pictures (web/scripts/pictures.mjs).
+async function needsPictures(request) {
+  const html = await (await request.get('/atlas/place/cocos')).text();
+  test.skip(!/<img[^>]*class="cp-img/.test(html), 'this build holds no pictures');
+  return html;
+}
+
+function watch(page) {
+  const asked = new Set();
+  page.on('request', (request) => asked.add(new URL(request.url()).pathname));
+  return asked;
+}
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('an entry reached directly asks for no list picture until it closes', async ({
+    page,
+    request
+  }) => {
+    await needsPictures(request);
+    const asked = watch(page);
+    await page.goto('/atlas/place/cocos', { waitUntil: 'networkidle' });
+    await expect(page.locator('.cat-grid a[data-id="cocos"]')).toBeAttached();
+    expect(await listPictures(page, asked)).toBe(0);
+
+    await page.locator('.cp-close').click();
+    await expect.poll(() => listPictures(page, asked)).toBeGreaterThan(0);
+  });
+});
+
+test('on a wide screen the list behind a panel gets its pictures after the panel', async ({
+  page,
+  request
+}) => {
+  const html = await needsPictures(request);
+  const hero = html.match(/<img[^>]*class="cp-img[^>]*>/)[0].match(/\/media\/[^\s",]+/g);
+  let release;
+  const held = new Promise((done) => (release = done));
+  await page.route(
+    (url) => hero.includes(url.pathname),
+    async (route) => {
+      await held;
+      await route.continue();
+    }
+  );
+  const asked = watch(page);
+  await page.goto('/atlas/place/cocos', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.cat-grid a[data-id="cocos"]')).toBeAttached();
+  await page.waitForTimeout(1000);
+  expect(await listPictures(page, asked)).toBe(0);
+
+  release();
+  await expect.poll(() => listPictures(page, asked)).toBeGreaterThan(0);
+});
+
+test('Pulse holds the room of its figures and chart while it asks', async ({ page }) => {
+  await page.route('**/api/app/ocean/**', () => {});
+  await page.goto('/pulse');
+  const height = async (selector) => (await page.locator(selector).first().boundingBox()).height;
+
+  await expect.poll(() => height('.series')).toBeGreaterThanOrEqual(500);
+  await expect.poll(() => height('.pulse-figs')).toBeGreaterThanOrEqual(540);
+});

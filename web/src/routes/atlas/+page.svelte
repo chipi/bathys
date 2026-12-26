@@ -51,7 +51,11 @@
 				<div class="aj-row">
 					{#each data.journeys as journey (journey.id)}
 						<a href={journey.href}>
-							{#if journey.frame?.type === 'picture'}<Shot frame={journey.frame} silent />{/if}
+							{#if journey.frame?.type === 'picture'}<Shot
+									frame={journey.frame}
+									sizes="(max-width: 599px) 100vw, 360px"
+									silent
+								/>{/if}
 							<span class="mono">{journey.region}</span><b>{journey.title}</b>
 						</a>
 					{/each}

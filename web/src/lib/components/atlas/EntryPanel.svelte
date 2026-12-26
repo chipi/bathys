@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { imageAttrs } from '#lib/pictures.ts';
 	import { onMount, type Snippet } from 'svelte';
 	import { pageHref } from '#lib/components/shell/links.ts';
 	import { atlas } from '#lib/strings/index.ts';
@@ -31,6 +32,8 @@
 	}: Props = $props();
 
 	const words = atlas.panel;
+	// The `sizes` of a picture as wide as the panel.
+	const wide = '(max-width: 599px) 100vw, 480px';
 	const count = $derived(entry.missions.length + entry.looseMissions.length);
 	const tabs = $derived(
 		(
@@ -141,9 +144,9 @@
 	{#if heroCredit}
 		<figure class="cp-fig">
 			{#if hero}
-				<img class="cp-img" src={hero.src} alt={hero.alt} />
+				<img class="cp-img" {...imageAttrs(hero.src, wide, true)} src={hero.src} alt={hero.alt} />
 			{:else}
-				<Shot frame={entry.frame} class="cp-img" colour={entry.colour} />
+				<Shot frame={entry.frame} class="cp-img" colour={entry.colour} sizes={wide} priority />
 			{/if}
 			<figcaption class="stamp">
 				{heroCredit.text}
@@ -221,7 +224,11 @@
 		>
 			{#if entry.story.art}
 				<figure class="cp-story-art">
-					<img src={entry.story.art.src} alt={entry.story.art.alt} loading="lazy" />
+					<img
+						{...imageAttrs(entry.story.art.src, wide)}
+						src={entry.story.art.src}
+						alt={entry.story.art.alt}
+					/>
 					<figcaption class="stamp">{entry.story.art.credit}</figcaption>
 				</figure>
 			{/if}
@@ -249,7 +256,7 @@
 				{#each entry.missions as mission (mission.key)}
 					<a class="cp-mrow" href={mission.href}>
 						{#if mission.frame}
-							<Shot frame={mission.frame} class="cp-asset-art" silent />
+							<Shot frame={mission.frame} class="cp-asset-art" sizes="96px" silent />
 						{:else}
 							<span class="cp-asset-art"></span>
 						{/if}
@@ -296,7 +303,11 @@
 						aria-label={words.showPicture(picture.title)}
 						onclick={() => show(index)}
 					>
-						<img src={picture.src} alt="" loading="lazy" />
+						<img
+							{...imageAttrs(picture.src, '(max-width: 599px) 45vw, 160px')}
+							src={picture.src}
+							alt=""
+						/>
 					</button>
 				{/each}
 			</div>

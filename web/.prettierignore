@@ -3,6 +3,8 @@ build/
 mockup/
 # The engine's runtime files, copied by scripts/cesium-assets.mjs
 static/cesium/
+# Written by scripts/picture_ladder.py
+src/lib/pictures.gen.json
 node_modules/
 package-lock.json
 # npm writes it

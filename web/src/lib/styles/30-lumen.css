@@ -6,13 +6,13 @@
 	--rule: rgba(230, 244, 247, 0.12);
 	--accent: #f2b84b;
 	--link: #f6d999;
-	--display-font: 'Figtree', system-ui, sans-serif;
+	--display-font: 'Figtree', 'Figtree Fallback', system-ui, sans-serif;
 	--display-weight: 300;
 	--display-track: -0.02em;
-	--text-font: 'Figtree', system-ui, sans-serif;
-	--name-font: 'Bodoni Moda', Georgia, serif;
-	--label-font: 'Figtree', sans-serif;
-	--mark-font: 'Figtree', sans-serif;
+	--text-font: 'Figtree', 'Figtree Fallback', system-ui, sans-serif;
+	--name-font: 'Bodoni Moda', 'Bodoni Moda Fallback', Georgia, serif;
+	--label-font: 'Figtree', 'Figtree Fallback', sans-serif;
+	--mark-font: 'Figtree', 'Figtree Fallback', sans-serif;
 	--mark-weight: 300;
 	--mark-track: 0.06em;
 	--c-place: #f2b84b;

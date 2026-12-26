@@ -64,6 +64,22 @@
 		align-items: flex-start;
 		overflow-wrap: anywhere;
 	}
+	/* The room of an answered figure, held from the start so that the page does not move (RFC-015 §5). */
+	@media (scripting: enabled) {
+		.of {
+			min-block-size: 416px;
+		}
+		@media (min-width: 600px) {
+			.of {
+				min-block-size: 222px;
+			}
+		}
+		@media (min-width: 900px) {
+			.of {
+				min-block-size: 272px;
+			}
+		}
+	}
 	@media (min-width: 900px) {
 		.pulse-figs {
 			grid-template-columns: minmax(0, 1fr);

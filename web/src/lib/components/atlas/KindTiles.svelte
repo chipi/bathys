@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { imageAttrs } from '#lib/pictures.ts';
 	import Shot from './Shot.svelte';
 	import type { Tile } from './types.ts';
 
@@ -22,10 +23,20 @@
 		>
 			{#if tile.mosaic?.length}
 				<span class="ct-img ct-mosaic">
-					{#each tile.mosaic as src (src)}<img {src} alt="" loading="lazy" />{/each}
+					{#each tile.mosaic as src (src)}<img
+							{...imageAttrs(src, '(max-width: 599px) 25vw, 100px')}
+							{src}
+							alt=""
+						/>{/each}
 				</span>
 			{:else if tile.frame}
-				<Shot frame={tile.frame} class="ct-img" colour={tile.dots?.[0]} silent />
+				<Shot
+					frame={tile.frame}
+					class="ct-img"
+					colour={tile.dots?.[0]}
+					sizes="(max-width: 599px) 50vw, 200px"
+					silent
+				/>
 			{/if}
 			<span class="ct-name">{tile.name}</span>
 			<span class="ct-n">

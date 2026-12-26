@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { imageAttrs } from '#lib/pictures.ts';
 	import { tick } from 'svelte';
 	import Chapter from '#lib/components/stories/Chapter.svelte';
 	import Evidence from '#lib/components/stories/Evidence.svelte';
@@ -35,7 +36,17 @@
 	<header class="s-open">
 		{#if story.picture?.src}
 			<figure class="s-open-fig">
-				<img src={story.picture.src} alt={story.picture.alt} width="900" height="599" />
+				<img
+					width="900"
+					height="599"
+					{...imageAttrs(
+						story.picture.src,
+						'(min-width: 960px) 300px, (max-width: 420px) 100vw, 420px',
+						true
+					)}
+					src={story.picture.src}
+					alt={story.picture.alt}
+				/>
 				<figcaption>
 					{story.picture.caption}{#if story.picture.page}
 						· <a href={story.picture.page}>{story.picture.page.replace(/^https?:\/\//, '')}</a>{/if}

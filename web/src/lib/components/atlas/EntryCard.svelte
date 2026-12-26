@@ -14,7 +14,12 @@
 	data-sveltekit-replacestate
 	data-sveltekit-reset="false"
 >
-	<Shot frame={card.frame} class="cat-img" colour={card.colour} />
+	<Shot
+		frame={card.frame}
+		class="cat-img"
+		colour={card.colour}
+		sizes="(max-width: 599px) 92vw, 380px"
+	/>
 	<span class="cat-body">
 		<span class="cat-title"><b>{card.name}</b><em>{card.years}</em></span>
 		<span class="cat-chips">

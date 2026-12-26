@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { imageAttrs } from '#lib/pictures.ts';
 	import Contents from '#lib/components/data/Contents.svelte';
 	import Head from '#lib/components/data/Head.svelte';
 	import Out from '#lib/components/data/Out.svelte';
@@ -42,11 +43,11 @@
 						<li class="pv-img" id={item.key}>
 							{#if item.thumb}
 								<img
-									src={item.thumb}
-									alt=""
 									width="96"
 									height="64"
-									loading="lazy"
+									{...imageAttrs(item.thumb, '96px')}
+									src={item.thumb}
+									alt=""
 									style:object-position={item.focal &&
 										`${item.focal[0] * 100}% ${item.focal[1] * 100}%`}
 								/>

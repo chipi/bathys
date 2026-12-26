@@ -26,17 +26,45 @@
 	# The Globe's base map, mounted by `make serve`; where nothing is mounted, a 404.
 	handle_path /tiles/* {
 		root * /tiles
+		@manifest path /manifest.json
+		header @manifest Cache-Control "no-cache"
+		@tile not path /manifest.json
+		header @tile Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
 		file_server
 	}
 	# One prerendered shell answers for every event.
 	handle @event {
 		root * /srv
 		rewrite * /atlas/event.html
-		file_server
+		header Cache-Control "no-cache"
+		file_server {
+			precompressed br gzip
+		}
 	}
 	handle {
 		root * /srv
+		# The name changes with the content: the build's files and the search index's parts.
+		@hashed path /_app/immutable/* /search/words/* /search/passages/*
+		header @hashed Cache-Control "public, max-age=31536000, immutable"
+		# Fixed names whose content a deploy may change, and which can be an hour old without harm.
+		@media path /media/* /fonts/* /cesium/*
+		header @media Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
+		# Pages, their data and every index: asked about each time, answered 304 while unchanged.
+		@rest not path /_app/immutable/* /search/words/* /search/passages/* /media/* /fonts/* /cesium/*
+		header @rest Cache-Control "no-cache"
 		try_files {path} {path}.html
-		file_server
+		file_server {
+			precompressed br gzip
+		}
+	}
+
+	handle_errors 404 {
+		root * /srv
+		rewrite * /404.html
+		# Over what was set for the address that was asked: a missing file is never kept.
+		header Cache-Control "no-cache"
+		file_server {
+			precompressed br gzip
+		}
 	}
 }

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { imageAttrs } from '#lib/pictures.ts';
 	import { feature } from '#lib/strings/index.ts';
 	import Blocks from './Blocks.svelte';
 	import CreditLine from './CreditLine.svelte';
@@ -18,7 +19,13 @@
 
 <main class="ft" data-reg="1">
 	<header class="ft-open">
-		{#if view.hero}<img src={view.hero.src} alt={view.hero.alt} />{/if}
+		{#if view.hero}
+			<img
+				{...imageAttrs(view.hero.src, '(orientation: portrait) 130vh, 100vw', true)}
+				src={view.hero.src}
+				alt={view.hero.alt}
+			/>
+		{/if}
 		<div class="ft-open-t">
 			<span class="ft-kicker">{view.kicker}</span>
 			<h1>{view.title}</h1>
@@ -30,7 +37,11 @@
 	</header>
 	<div class="ft-paper">
 		<article class="ft-body">
-			{#if view.plate}<Plate plate={view.plate} colophonHref={view.colophonHref} />{/if}
+			{#if view.plate}<Plate
+					plate={view.plate}
+					colophonHref={view.colophonHref}
+					priority={!view.hero}
+				/>{/if}
 			<section class="ft-glance ft-margin" aria-label={feature.glance}>
 				<dl>
 					{#each view.facts as fact, i (i)}
@@ -92,7 +103,13 @@
 				<div class="ft-more-row">
 					{#each view.more as other (other.href)}
 						<a href={other.href}>
-							{#if other.src}<img src={other.src} alt="" loading="lazy" />{/if}
+							{#if other.src}
+								<img
+									{...imageAttrs(other.src, '(max-width: 499px) 100vw, 260px')}
+									src={other.src}
+									alt=""
+								/>
+							{/if}
 							<span>{other.kicker}</span>
 							<b>{other.title}</b>
 						</a>

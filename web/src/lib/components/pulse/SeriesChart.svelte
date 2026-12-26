@@ -204,6 +204,22 @@
 		margin: 0;
 		min-inline-size: 0;
 	}
+	/* The room of the drawn chart and its lines, held from the start (RFC-015 §5). */
+	@media (scripting: enabled) {
+		.series {
+			min-block-size: 516px;
+		}
+		@media (min-width: 600px) {
+			.series {
+				min-block-size: 400px;
+			}
+		}
+		@media (min-width: 900px) {
+			.series {
+				min-block-size: 502px;
+			}
+		}
+	}
 	.head {
 		display: flex;
 		flex-wrap: wrap;

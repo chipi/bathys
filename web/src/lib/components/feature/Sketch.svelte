@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { imageAttrs } from '#lib/pictures.ts';
 	import { feature } from '#lib/strings/index.ts';
 	import Made from './Made.svelte';
 	import type { Sketch } from './types.ts';
@@ -12,7 +13,12 @@
 
 <figure class="ft-fig ft-wide ft-gsketch">
 	<div class="gs">
-		<img src={sketch.src} {alt} loading="lazy" style:aspect-ratio={sketch.aspect} />
+		<img
+			{...imageAttrs(sketch.src, '(min-width: 1200px) 1160px, 100vw')}
+			src={sketch.src}
+			{alt}
+			style:aspect-ratio={sketch.aspect}
+		/>
 		{#each sketch.placed as label, i (i)}
 			<div class="gs-l" style:grid-column={sketch.placed.length === 1 ? '1 / -1' : undefined}>
 				<b>{label.title}</b>{label.text}

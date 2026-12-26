@@ -1,5 +1,5 @@
-// One layer of the newest day on the globe: routes 26, 27 and 25 in that order, and the states a
-// reader is told. Nothing is drawn without the day's evidence record.
+// One day's layer on the globe: routes 26, 27 and 25 in that order (26 only to find the newest
+// day), and the states a reader is told. Nothing is drawn without the day's evidence record.
 import { dayFile, heldDays, oneDay, type EvidenceRecord } from '#lib/api.ts';
 import { decode, type DayData } from '#lib/dayfile/decode.ts';
 import type { Variable } from '#lib/dayfile/ramps.ts';
@@ -29,16 +29,23 @@ export function createDayLayer(tell: (next: DayLayer) => void) {
 		if (kept.size > KEPT) kept.delete(kept.keys().next().value!);
 	}
 
-	async function load(variable: Variable, signal: AbortSignal): Promise<DayLayer> {
+	async function load(
+		variable: Variable,
+		date: string | null,
+		signal: AbortSignal
+	): Promise<DayLayer> {
 		const failed = { phase: 'failed', variable } as const;
 		const notServed = { phase: 'notServed', variable } as const;
 		const noValue = { phase: 'noValue', variable } as const;
 
-		const days = await heldDays({}, signal);
-		if (days === 'unavailable') return failed;
-		if (days.state === 'unavailable' || !days.last_day) return notServed;
+		if (!date) {
+			const days = await heldDays({}, signal);
+			if (days === 'unavailable') return failed;
+			if (days.state === 'unavailable' || !days.last_day) return notServed;
+			date = days.last_day;
+		}
 
-		const one = await oneDay(days.last_day, signal);
+		const one = await oneDay(date, signal);
 		if (one === 'not held') return noValue;
 		if (one === 'unavailable') return failed;
 		const record = one.evidence.find((item) => item.id === one.evidence_id);
@@ -65,8 +72,8 @@ export function createDayLayer(tell: (next: DayLayer) => void) {
 	}
 
 	return {
-		// A newer choice aborts the older one, whose answer is then never told.
-		choose(variable: Variable | null) {
+		// A newer choice aborts the older one, whose answer is then never told. No date is the newest.
+		choose(variable: Variable | null, date: string | null = null) {
 			leave?.abort();
 			if (!variable) return tell({ phase: 'off' });
 			const mine = (leave = new AbortController());
@@ -74,7 +81,7 @@ export function createDayLayer(tell: (next: DayLayer) => void) {
 				if (!mine.signal.aborted) tell(next);
 			};
 			tell({ phase: 'asking', variable });
-			load(variable, mine.signal).then(answer, () => answer({ phase: 'failed', variable }));
+			load(variable, date, mine.signal).then(answer, () => answer({ phase: 'failed', variable }));
 		}
 	};
 }

@@ -2,8 +2,9 @@
 
 Caddy on `127.0.0.1:18780` serves the built site from `web/build` (read-only) and forwards only `GET` and `HEAD`
 under `/api/app/ocean/` to a server on the host at port 18770. Every other `/api/` and `/og/` path is 404, no
-cross-origin header leaves, text and JSON are compressed, and every address under `/atlas/event/` is answered
-with the one event shell.
+cross-origin header leaves, text and JSON are compressed (the build's `.br` and `.gz` copies where there are
+any), every static file says how long it may be kept, an unknown address gets the not-found page, and every
+address under `/atlas/event/` is answered with the one event shell.
 
 ## Check it
 

@@ -1,15 +1,18 @@
 // Brings the pictures that content/pictures.json and content/graphics.json name from the mock-up into
-// static/media/, which git ignores. A file the mock-up does not hold is skipped and counted.
+// static/media/, which git ignores. A file the mock-up does not hold is skipped and counted. Then
+// scripts/picture_ladder.py makes the smaller copies; without it the site shows the originals.
 //
 //   node web/scripts/pictures.mjs
 
-import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 const from = join(web, 'mockup');
 const to = join(web, 'static', 'media');
+const manifest = join(web, 'src', 'lib', 'pictures.gen.json');
 
 const files = new Set(
 	['pictures', 'graphics'].flatMap((name) =>
@@ -26,7 +29,20 @@ for (const file of files) {
 		skipped += 1;
 		continue;
 	}
-	mkdirSync(dirname(join(to, file)), { recursive: true });
-	copyFileSync(source, join(to, file));
+	const copy = join(to, file);
+	// A copy that is already the same keeps its time, so that its smaller copies are not made again.
+	if (existsSync(copy) && readFileSync(copy).equals(readFileSync(source))) continue;
+	mkdirSync(dirname(copy), { recursive: true });
+	copyFileSync(source, copy);
 }
-console.log(`pictures: ${files.size - skipped} copied, ${skipped} missing`);
+
+const venv = join(web, '..', 'ocean', '.venv', 'bin', 'python');
+const python = process.env.BATHYS_PYTHON || (existsSync(venv) ? venv : 'python3');
+const ladder = spawnSync(python, [join(web, '..', 'scripts', 'picture_ladder.py'), to, manifest], {
+	stdio: 'inherit'
+});
+if (ladder.status !== 0) {
+	rmSync(manifest, { force: true });
+	console.log('pictures: the ladder step failed; the pages show the originals');
+}
+console.log(`pictures: ${files.size - skipped} brought, ${skipped} missing`);

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { imageAttrs } from '#lib/pictures.ts';
 	import CreditLine from './CreditLine.svelte';
 	import type { Photo } from './types.ts';
 
@@ -6,7 +7,11 @@
 </script>
 
 <figure class="ft-fig">
-	<img src={photo.src} alt={photo.alt} loading="lazy" />
+	<img
+		{...imageAttrs(photo.src, '(min-width: 900px) 860px, 100vw')}
+		src={photo.src}
+		alt={photo.alt}
+	/>
 	<figcaption>
 		{caption}
 		{#if photo.credit}<span class="stamp"><CreditLine credit={photo.credit} /></span>{/if}

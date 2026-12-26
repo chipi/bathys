@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import { passDrag } from '#lib/globe/drag.ts';
 	import type { GlobeHandle } from '#lib/globe/engine.ts';
 	import {
 		KIND_COLOURS,
@@ -134,6 +135,11 @@
 		goto(url, { replace: true, shallow: true, state: page.state });
 	}
 
+	function grab(e: PointerEvent) {
+		const canvas = layer?.closest('.g-wrap')?.querySelector('canvas');
+		if (canvas) passDrag(e, canvas);
+	}
+
 	const button = (id: string) => layer?.querySelector<HTMLElement>(`[data-id="${id}"]`);
 
 	function press(e: MouseEvent, id: string) {
@@ -248,6 +254,7 @@
 			style:top="{p.at?.y ?? 0}px"
 			style:--kind={KIND_COLOURS[p.kind]}
 			onclick={(e) => press(e, p.id)}
+			onpointerdown={grab}
 		>
 			<span class="name" aria-hidden="true">{p.name}</span>
 		</button>
@@ -284,6 +291,8 @@
 		box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55);
 		cursor: pointer;
 		pointer-events: auto;
+		/* A finger dragged from a point turns the globe, and does not scroll the page. */
+		touch-action: none;
 	}
 	.point[hidden] {
 		display: none;

@@ -94,6 +94,29 @@ describe('a day layer', () => {
 		expect(shown).toMatchObject({ day: { day: '1999-03-04', cols: 1440 } });
 	});
 
+	it('asks a named day straight for its record', async () => {
+		const { set, paths } = platform();
+		const { layer, settled } = await ready();
+		set.last = '1999-03-02';
+
+		layer.choose('sst', '1999-03-02');
+
+		expect((await settled()).phase).toBe('shown');
+		expect(paths()).toEqual(['/days/1999-03-02', `/day-files/1999-03-02?rev=${REV}`]);
+	});
+
+	it('aborts the fetch of an older day when another is chosen', async () => {
+		const { asked } = platform();
+		const { told, layer, settled } = await ready();
+
+		layer.choose('sst', '1999-03-04');
+		layer.choose('sst', '1999-03-04');
+
+		await settled();
+		expect(asked[0].signal.aborted).toBe(true);
+		expect(told.filter((s) => s.phase === 'shown')).toHaveLength(1);
+	});
+
 	it('aborts the older choice and never tells its answer', async () => {
 		const { asked } = platform();
 		const { told, layer, settled } = await ready();

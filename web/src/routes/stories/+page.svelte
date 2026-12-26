@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { imageAttrs } from '#lib/pictures.ts';
 	import { stories as words } from '#lib/strings/index.ts';
 	import type { PageData } from './$types';
 
@@ -15,15 +16,15 @@
 	<meta name="description" content={words.line} />
 </svelte:head>
 
-{#snippet shot(card: Card)}
+{#snippet shot(card: Card, priority = false)}
 	{#if card.picture?.src}
 		<img
 			class="shot"
-			src={card.picture.src}
-			alt={card.picture.alt}
 			width="900"
 			height="599"
-			loading="lazy"
+			{...imageAttrs(card.picture.src, '(min-width: 720px) 220px, 300px', priority)}
+			src={card.picture.src}
+			alt={card.picture.alt}
 		/>
 	{/if}
 {/snippet}
@@ -43,7 +44,7 @@
 					<h2 id="lead-h">{data.lead.title}</h2>
 					<span class="si-q">{data.lead.question}</span>
 					<span class="si-dek">{data.lead.dek}</span>
-					{@render shot(data.lead)}
+					{@render shot(data.lead, true)}
 					<span class="stamp">{words.shortDate(data.lead.published)}</span>
 				</span>
 			</a>

@@ -436,6 +436,11 @@ Bremerhaven. Operates RV Polarstern. Home of Antje Boetius.
 
 ### B
 
+**Bait ball**
+A tight crowd of small fish that have packed together to protect
+themselves. Hunters such as dolphins, sharks, tuna and seabirds
+come to feed on it.
+
 **Ballesta, Laurent**
 French marine biologist, extreme diver, underwater photographer.
 Born 1974. Leads the Gombessa Expeditions. First to photograph
@@ -466,9 +471,23 @@ dragonfish. See also: depth zone.
 This project. Named from the Greek root *bathys*, meaning deep.
 The root of bathyscaphe, bathymetry, the bathypelagic zone.
 
+**Bill (of a fish)**
+The long upper jaw of a fish such as a marlin or a swordfish,
+shaped like a spear or a sword. Striped marlin can use it to tap
+the fish they hunt.
+
+**Breaching**
+Leaping out of the water. Some whales do it, and so do devil rays.
+
 **Brief (refocus brief)**
 The v0.3 decision record, `docs/wip/2026-12-22-refocus-brief.md`.
 BA-02 to BA-06 cite it as "the brief"; scope v0.4 amends it.
+
+**By-product mutualism**
+When living things gain from each other only as a side effect of
+what each does for itself. When striped marlin hunt together, one
+marlin's attack can cut a fish off from its school, and another
+marlin catches it.
 
 **Bühlmann ZHL-16C**
 The dissolved gas decompression algorithm published by Albert
@@ -575,6 +594,11 @@ European ocean data service providing currents, temperature,
 salinity, chlorophyll, sea level. Current vector data and
 temperature fields, fetched by platform jobs. Licence: see BA-03.
 
+**Coda**
+A short pattern of clicks made by sperm whales. Scientists sort
+codas into types by the number of clicks and the gaps between
+them.
+
 **Cold seep**
 Seafloor environment where hydrocarbon-rich fluid seeps through
 sediment, supporting chemosynthetic communities. Parallel
@@ -600,6 +624,11 @@ collection.
 **Content type**
 A kind of item the platform knows how to store and process. A type names its transports, its stages and its own fields (platform ADR-177, ADR-181). Bathys uses extension tables and platform content types, each where it fits (owner, 2026-12-24). By two readings of the platform's code, not verified by a run, a new content type needs a platform change, and extension tables work today.
 
+**Coral colony**
+A group of coral polyps that grew from a first one, each new one
+budding from another, and stayed together. In most hard coral
+colonies, living tissue joins them.
+
 **Coral reef**
 A structure built up over a very long time from the limestone
 skeletons of hard corals. Most corals are made of many tiny, soft-
@@ -609,8 +638,8 @@ bodied animals called polyps.
 A region of tropical seas around Indonesia, Malaysia, the
 Philippines, Papua New Guinea, Timor-Leste and Solomon Islands.
 About three quarters of the world's kinds of reef-building coral
-live there, with more than 3,000 kinds of reef fish. It is the
-most biodiverse marine region on Earth.
+live there, with more than 3,000 kinds of reef fish. Its shallow
+seas hold more kinds of life than any others.
 
 **Correction history**
 The visible list of corrections and retractions that every record
@@ -681,6 +710,11 @@ UK-based company building underwater habitats. Vanguard
 years. Sentinel (planned 2027) targets 225m depth, 8–50 crew.
 See the habitat story collections in BA-02.
 
+**Deep scattering layer**
+A layer in the sea, crowded with animals, that bounces back the
+sound of a ship's echo sounder. Many of its animals swim up
+towards the surface at night and go back down at dawn.
+
 **DEEPSEA CHALLENGER**
 Submersible built by the Acheron Project in Sydney, used by
 James Cameron for his solo dive to Challenger Deep on 26 March
@@ -697,6 +731,10 @@ property sets. Full specification in BA-05.
 One of five standard ocean depth classifications: epipelagic,
 mesopelagic, bathypelagic, abyssal, hadal. See individual entries.
 
+**Devil ray**
+A fish with a flat body, related to sharks, that filters its food
+from the water. Devil rays are close relatives of the manta rays.
+
 **DHW (degree heating weeks)**
 Coral Reef Watch's accumulated heat-stress measure for a reef.
 Alert Level 2 starts at 8 (BA-02 §5).
@@ -711,15 +749,31 @@ The ecological network linking Galápagos (Ecuador), Cocos
 Coiba (Panama), Gorgona (Colombia). A highway for hammerheads,
 whale sharks, and sea turtles tracked by satellite. Globe, Atlas.
 
+**Echolocation**
+Finding things by sending out sounds and listening for the echoes.
+Some whales and dolphins use it to find objects under water and to
+help find food.
+
 **eDNA (Environmental DNA)**
 Genetic material that living things leave behind, collected from
 water, sediment, soil or air. It can show many species that are
 present without catching any, though not all.
 
+**El Niño**
+A change in the winds and the water of the Pacific Ocean that
+returns every two to seven years, on average. The winds that blow
+from east to west along the equator, called trade winds, weaken,
+and warm water moves back east, towards the Americas.
+
 **Endemic**
 A species found naturally only in one specific location. The
 Galápagos Marine Reserve has 18.2% endemic marine species.
 Shown with a gold badge on Atlas species pages.
+
+**Entanglement**
+Getting caught or wrapped in fishing gear or rubbish in the sea.
+It can tire an animal, stop it feeding properly, badly hurt it or
+kill it.
 
 **Entity**
 A data-model term (BA-04 §13.4): an Atlas object that is a person,
@@ -794,6 +848,10 @@ deepest point in each of the world's five oceans. Used the
 Limiting Factor. Set the deepest manned dive record at 10,928m
 in Challenger Deep.
 
+**Flukes**
+The two halves of a whale's tail. Their shapes and marks help
+people tell one whale from another.
+
 **Focal point**
 The point recorded with a picture that stays in view when a frame crops
 it.
@@ -824,6 +882,10 @@ resolution. Data backbone of the Bathys globe. Licence: see BA-03.
 **GEOMAR**
 Helmholtz Centre for Ocean Research, Kiel, Germany. Operates
 RV Sonne and RV Meteor.
+
+**Gill net**
+A wall of netting that hangs in the water to catch fish. Other
+animals, such as sea turtles, can get caught in it too.
 
 **Globe**
 The Bathys surface at `/globe` (D2): a 3D globe with data layers and
@@ -867,6 +929,11 @@ Austrian marine biologist and diving pioneer. Born 1919, died
 independently of Cousteau in the 1940s. The forgotten pioneer.
 Atlas (people).
 
+**Haul-out**
+To haul out is to leave the water and come onto land or ice. A
+place where sea lions come ashore to rest, without breeding there,
+is also called a haul-out.
+
 **"Here today"**
 The block of an entry's panel that shows today's values at a place and its
 record count. A route answers it at run time, and it says so when the
@@ -908,6 +975,10 @@ plates, diagrams, blueprint and logbook story drawings. A caption says
 A crewed submersible for deep-sea research. Examples: Alvin,
 Nautile, Shinkai 6500, Fendouzhe, Bakunawa (formerly Limiting
 Factor).
+
+**Hydrophone**
+A microphone for use under water. It picks up and records sounds
+coming from all directions.
 
 **Hydrothermal vent**
 A seafloor fissure from which geothermally heated water emerges.
@@ -1013,6 +1084,11 @@ Challenger Deep (10,928m) in 2019.
 
 ### M
 
+**Magnetoreception**
+The sense that lets an animal feel the Earth's magnetic field. Sea
+turtles, salmon and a few other animals use it to find their way
+on long journeys.
+
 **Marine heatwave**
 A period when ocean temperature stays unusually warm for its place
 and season for several days or more. Bathys states the definition
@@ -1103,6 +1179,10 @@ In decompression theory, the maximum allowable supersaturation
 pressure in a tissue compartment at a given depth. Defined by
 the Bühlmann ZHL-16C a and b coefficients per compartment.
 
+**Mysid**
+A small animal that looks like a shrimp. The females carry their
+eggs in a pouch, and the young come out looking like small adults.
+
 ---
 
 ### N
@@ -1115,6 +1195,11 @@ limits at moderate depths. Supported in the Bathys simulator.
 **NOC (National Oceanography Centre)**
 UK's primary ocean research institution, Southampton. Operates
 RRS Discovery and RRS James Cook.
+
+**Nursery area**
+A place where young sharks or rays are found more often than
+elsewhere. They stay or come back for long periods, and the place
+is used year after year.
 
 ---
 
@@ -1197,6 +1282,10 @@ Phase 1 is the concept package (this folder). Phase 2 is the
 definition documents: PRD, RFC, ADR and UXS, with the reference
 documents PA, IA and TA (`AGENTS.md`).
 
+**Photo-identification**
+Telling animals apart by photographing the natural marks on their
+bodies. No tag or mark has to be put on the animal.
+
 **Phytoplankton**
 Microscopic drifting photosynthetic organisms of the sunlit ocean.
 They make most of the ocean's share, about half, of Earth's yearly
@@ -1233,6 +1322,10 @@ for structured ocean data only. See BA-04.
 A group of whales swimming close together. Among killer whales, a
 pod is usually a lasting family group, related through their
 mothers.
+
+**Polyp**
+A soft animal shaped like a bag, with one opening ringed by
+tentacles. A coral is one polyp or, more often, a colony of many.
 
 **PRD (Product Requirements Document)**
 A Phase 2 document type. Makes the user-value argument for one
@@ -1301,6 +1394,10 @@ for which the platform stores daily aggregates (BA-04 §14.3.1).
 **Register**
 See: depth register.
 
+**Remora**
+A fish with a sucker on the top of its head. It uses the sucker to
+hold on to larger animals and ride along with them.
+
 **Repeat hydrography**
 Measuring the sea from a ship, from surface to seabed, along the
 same lines again and again over the years. It shows changes in the
@@ -1333,6 +1430,11 @@ model in the Bathys decompression simulator.
 **Robustness table**
 The table inside a method block rating each criterion STRONG,
 MODERATE or WEAK with a reason (BA-05 §8).
+
+**Rookery**
+A place on land where animals such as sea lions gather to breed.
+Sea lions often come back to the rookery where they were born to
+mate.
 
 **ROV (Remotely Operated Vehicle)**
 An unmanned underwater vehicle tethered to a surface ship.
@@ -1403,8 +1505,9 @@ manganese nodules. The nodules form over millions of years on the
 sediment of the abyssal plains.
 
 **Seamount**
-An underwater mountain, usually volcanic, that rises from the seafloor
-without reaching the surface.
+An underwater mountain with steep sides that rises from the sea
+floor. Most seamounts are what is left of old volcanoes that no
+longer erupt.
 
 **Shinkai 6500**
 JAMSTEC's primary manned deep-sea submersible. Depth rating
@@ -1427,6 +1530,11 @@ A unit of delivery that ends at a gate of acceptance checks. Decision
 D2 (2026-12-23) named slice 1, the data path, and slice 2, the 3D
 explorer with Copernicus water. The parts of the build replace slices
 (D20). See: parts of the build.
+
+**Social unit**
+A lasting group of female sperm whales and their young that live
+together. In the eastern Caribbean, most whales tested in these
+units had their mother or one of their own young in the same unit.
 
 **SOFAR channel**
 A layer where sound travels slowest, often 600 to 1,200 m down and
@@ -1589,6 +1697,11 @@ the event itself), detected (Bathys's own method found it in
 provider data) or retracted (withdrawn, or its input data was
 revised). See BA-06 §3.11.
 
+**Vocal clan**
+A set of sperm whale families that use a similar set of codas,
+their patterns of clicks. Off Dominica, families were seen
+together only with families of their own clan.
+
 **VPM-B (Varying Permeability Model with Boyle's Law compensation)**
 Decompression model by David Yount modelling bubble nuclei
 formation rather than dissolved gas alone. Produces deeper
@@ -1642,6 +1755,14 @@ See Bühlmann ZHL-16C.
 
 ## Changelog
 
+- v0.13 · 2026-12-26 · Glossary, after the second review of 26 December
+  (`docs/research/2026-12-26-glossary-review-2.md`): reworded Flukes, Social unit, Vocal clan, Devil ray,
+  By-product mutualism, El Niño, Entanglement and Rookery.
+- v0.13 · 2026-12-26 · Glossary, as `content/glossary.json`: added Coda, Vocal clan,
+  Social unit, Flukes, Echolocation, Hydrophone, Photo-identification, Seamount, Remora, Deep scattering layer,
+  Magnetoreception, Devil ray, Breaching, Nursery area, Mysid, Gill net, Bait ball, Bill (of a fish), By-product
+  mutualism, Haul-out, Rookery, Entanglement, Polyp, Coral colony, El Niño; Coral Triangle's last sentence
+  reworded.
 - v0.13 · 2026-12-26 · Glossary, Science (surface): eleven sections and some sixty science articles (D173, D177).
   Document versions in §4.
 - v0.12 · 2026-12-26 · Glossary, as `content/glossary.json` after the review of 26 December (D139, D153): added

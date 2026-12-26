@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.29 · 2026-12-26  
+> **Status** · v0.31 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -306,6 +306,20 @@ platform, not run, it indexes podcast items, news items and storylines
 (`search/two_tier_rows.py:254-262`, `:661-665`, `:433`) and has no way in
 for an extension's own records. An extension's route can call the
 platform's search (`server/app.py:315-316`, `search/capability.py:34`).
+
+### picture-ladder
+
+`scripts/picture_ladder.py`, which `web/scripts/pictures.mjs` runs after it
+brings the pictures. Beside each served picture it writes WebP copies 320,
+480, 960, 1200 and 1600 pixels wide, never wider than the picture, at quality
+80, and it writes the size of each picture to `web/src/lib/pictures.gen.json`.
+The components name the copies in `srcset` and give every `img` its width and
+height; the one main picture of a page loads first. The picture itself is the
+`src` and is not changed. A copy carries the credit and licence of its
+picture: it is the same picture, resized and re-encoded. Copies and manifest
+are ignored by git. A second run makes only what is older than its picture.
+Without Pillow, or in a build that did not run the step, the pages show the
+originals and state no size. In place.
 
 ### translation-step
 
@@ -1344,7 +1358,15 @@ which means nothing for Bathys. With it, `/api/health` logs two warnings while
   `Vary: Origin` still leaves;
 - compresses: the platform compresses nothing (a 255 KB answer left as 33 KB);
 - answers every address under `/atlas/event/` with the one event shell, until
-  the tags of §contracts/event-share-picture change that rule.
+  the tags of §contracts/event-share-picture change that rule;
+- says how long each static file may be kept: a year and `immutable` for the
+  files whose name changes with their content (`/_app/immutable/`,
+  `/search/words/`, `/search/passages/`); an hour, and a day more while it asks
+  again (`stale-while-revalidate`), for `/media/`, `/fonts/`, `/cesium/` and the
+  base map's tiles; `no-cache` for everything else. The API's own cache headers
+  pass through unchanged;
+- serves the `.br` and `.gz` copies the build writes beside each text file;
+- answers an unknown address with status 404 and the site's `404.html`.
 
 The local stack sets no limit per address, no TLS and no shared cache.
 
@@ -1733,6 +1755,10 @@ RFC row here.
 
 ## Changelog
 
+- v0.31 · 2026-12-26 · §components/picture-ladder: smaller WebP copies of the served pictures and the manifest of
+  their sizes.
+- v0.30 · 2026-12-26 · §contracts/public-posture: cache lifetimes, the build's compressed copies and the
+  not-found page.
 - v0.29 · 2026-12-26 · §components/web-app lists `/about` and `/privacy`; §constraints/no-browser-storage names
   the test that holds it.
 - v0.28 · 2026-12-26 · §components/ocean-extension and §stack: the server and the data commands report through the

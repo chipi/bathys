@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { imageAttrs } from '#lib/pictures.ts';
 	import CreditLine from './CreditLine.svelte';
 	import type { Photo } from './types.ts';
 
@@ -24,7 +25,11 @@
 
 <figure class="ft-fig ft-wide ft-afig">
 	<div class="af">
-		<img src={photo.src} alt={photo.alt} loading="lazy" />
+		<img
+			{...imageAttrs(photo.src, '(min-width: 1200px) 1160px, 100vw')}
+			src={photo.src}
+			alt={photo.alt}
+		/>
 		<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
 			{#each ends as label, i (i)}
 				<line

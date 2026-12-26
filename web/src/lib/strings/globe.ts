@@ -38,6 +38,17 @@ export const globe = {
 		ice: (percent: number) => `Ice cover ${percent}%`,
 		square: 'For the sea surface over a square about 25 km across.'
 	},
+	time: {
+		bar: 'Day',
+		label: 'Day shown',
+		choose: 'Choose a day',
+		back: 'Day before',
+		forward: 'Day after',
+		monthBack: 'Month before',
+		monthForward: 'Month after',
+		latest: 'Latest day',
+		latestMark: 'Latest'
+	},
 	noWebgl:
 		'This browser cannot draw the globe, which needs WebGL 2. Every other page works without it.',
 	failed: 'The globe could not be drawn. Reload the page to try again.',

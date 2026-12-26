@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { imageAttrs } from '#lib/pictures.ts';
 	import { science as words } from '#lib/strings/index.ts';
 	import EchoTimer from './EchoTimer.svelte';
 	import LightAtDepth from './LightAtDepth.svelte';
@@ -56,7 +57,11 @@
 				<!-- A planned title is an anchor with no address: it takes the row's look and is no link. -->
 				<a href={row.href}>
 					{#if row.thumb}
-						<img src={row.thumb} alt="" loading="lazy" />
+						<img
+							{...imageAttrs(row.thumb, '(max-width: 520px) 64px, 96px')}
+							src={row.thumb}
+							alt=""
+						/>
 					{:else}
 						<span class="sci-ph" aria-hidden="true"></span>
 					{/if}

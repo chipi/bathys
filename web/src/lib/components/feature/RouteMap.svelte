@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { rung } from '#lib/pictures.ts';
 	import { feature } from '#lib/strings/index.ts';
 	import { drawRoute } from './map.ts';
 	import SeasonStrip from './SeasonStrip.svelte';
@@ -18,7 +19,7 @@
 			<svg viewBox={map.viewBox} role="img" aria-label={feature.mapAlt(route.name)}>
 				{#if route.base}
 					<image
-						href={route.base}
+						href={rung(route.base, 1600)}
 						x="0"
 						y="0"
 						width="100"

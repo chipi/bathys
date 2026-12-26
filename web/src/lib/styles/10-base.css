@@ -59,7 +59,7 @@ p {
 }
 :root {
 	--gutter: clamp(16px, 4vw, 40px);
-	--mono-font: 'JetBrains Mono', ui-monospace, monospace;
+	--mono-font: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
 }
 .mono,
 .num,

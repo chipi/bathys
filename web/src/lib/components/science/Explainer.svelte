@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { imageAttrs } from '#lib/pictures.ts';
 	import { science as words } from '#lib/strings/index.ts';
 	import type { Figure } from './types.ts';
 
@@ -13,7 +14,11 @@
 <figure class="sa-fig sa-explainer">
 	{#if figure.src}
 		<div class="sa-ex-wrap">
-			<img src={figure.src} alt={figure.alt} loading="lazy" />
+			<img
+				{...imageAttrs(figure.src, '(min-width: 1000px) 720px, 100vw')}
+				src={figure.src}
+				alt={figure.alt}
+			/>
 			{#each figure.marks as [x, y], k (k)}
 				<span class="sa-mk" style="left:{x}%;top:{y}%">{k + 1}</span>
 			{/each}

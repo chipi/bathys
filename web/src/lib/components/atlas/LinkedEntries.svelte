@@ -11,7 +11,12 @@
 		<div class="cp-fleet">
 			{#each group.items as item (item.key)}
 				<a class="cp-asset" href={item.href}>
-					<Shot frame={item.frame ?? null} class="cp-asset-art" silent />
+					<Shot
+						frame={item.frame ?? null}
+						class="cp-asset-art"
+						sizes="(max-width: 599px) 45vw, 160px"
+						silent
+					/>
 					<b>{item.name}</b>
 					<span>{item.sub}</span>
 				</a>

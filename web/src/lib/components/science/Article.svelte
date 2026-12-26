@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { imageAttrs } from '#lib/pictures.ts';
 	import { science as words } from '#lib/strings/index.ts';
 	import Neighbours from './Neighbours.svelte';
 	import Part from './Part.svelte';
@@ -21,7 +22,11 @@
 
 	{#if article.hero}
 		<figure class="sa-hero">
-			<img src={article.hero.src} alt={article.hero.alt} />
+			<img
+				{...imageAttrs(article.hero.src, '(min-width: 1200px) 1160px, 100vw', true)}
+				src={article.hero.src}
+				alt={article.hero.alt}
+			/>
 			<figcaption class="stamp">{article.hero.caption} {words.illustration}</figcaption>
 		</figure>
 	{/if}

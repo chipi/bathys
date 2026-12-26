@@ -20,12 +20,34 @@
 	let held = $state.raw<{ kind: string; cards: CardData[] }>();
 	const cards = $derived<CardData[]>(page.data.cards ?? (held?.kind === kind ? held.cards : []));
 
+	// An entry reached directly opens over a list nobody sees yet: the list keeps its markup and asks
+	// for no picture until the panel closes or, where the list shows beside it, the panel's picture is in.
+	let holding = $state(untrack(() => !!page.params.id));
+	$effect(() => {
+		if (!holding) return;
+		const release = () => {
+			holding = false;
+		};
+		if (!open) return release();
+		// The panel is the whole screen at this width (UXS-002, Panel).
+		if (matchMedia('(max-width: 599px)').matches) return;
+		const hero = document.querySelector<HTMLImageElement>('.cat-panel .cp-fig img');
+		if (!hero || hero.complete) return release();
+		hero.addEventListener('load', release);
+		hero.addEventListener('error', release);
+		return () => {
+			hero.removeEventListener('load', release);
+			hero.removeEventListener('error', release);
+		};
+	});
+
 	$effect(() => {
 		const carried: CardData[] | undefined = page.data.cards;
 		const wanted = kind;
 		if (carried) {
 			held = { kind: wanted, cards: carried };
 		} else if (untrack(() => held?.kind) !== wanted) {
+			holding = untrack(() => !!open);
 			fetch(`/index/${wanted}.json`)
 				.then((answer) => (answer.ok ? answer.json() : undefined))
 				.then((found) => {
@@ -80,7 +102,13 @@
 </script>
 
 <div
-	class={['p-vessels', kind === 'place' && 'p-places', kind === 'species' && 'p-species']}
+	class={[
+		'p-vessels',
+		kind === 'place' && 'p-places',
+		kind === 'species' && 'p-species',
+		holding && 'cat-hold',
+		open && !cards.length && 'cat-waiting'
+	]}
 	inert={mounted && !!open}
 >
 	<main class="vessels cat" data-reg="1">
@@ -135,5 +163,16 @@
 <style>
 	.title {
 		font-size: 2em;
+	}
+	/* With scripts off nothing would release a picture or fill the room. */
+	@media (scripting: enabled) {
+		/* A lazy picture moved out of sight is not asked for; its box stays, so nothing moves. */
+		.cat-hold :global(:is(.cat-tiles, .cat-grid) img) {
+			transform: translateY(-100000px);
+		}
+		/* The cards arrive below the screen, not over the footer. */
+		.cat-waiting .cat-grid {
+			min-block-size: 100vh;
+		}
 	}
 </style>

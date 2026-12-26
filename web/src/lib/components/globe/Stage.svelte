@@ -164,11 +164,10 @@
 				</div>
 			</div>
 		</div>
+		<div class="globe-time" data-place="time">{@render time?.()}</div>
 		<div class="globe-legend" data-place="legend">{@render legend?.()}</div>
 	</div>
 	{#if handle && !mapped}<p class="vh">{globe.plain}</p>{/if}
-
-	<div class="globe-time" data-place="time">{@render time?.()}</div>
 
 	<!-- One line of names along the foot; each leads to its provider's full wording. -->
 	<p class="globe-credit">
@@ -194,8 +193,7 @@
 	.globe-viewing {
 		display: contents;
 	}
-	.globe-layers:empty,
-	.globe-time:empty {
+	.globe-layers:empty {
 		display: none;
 	}
 	.hud-alt {
@@ -236,23 +234,34 @@
 		fill: none;
 		stroke-width: 1.6;
 	}
+	/* The legend's column, and beside it the globe with the time bar under it. */
 	.globe-body {
 		flex: 1;
 		min-height: 0;
-		display: flex;
+		display: grid;
+		grid-template-columns: var(--legend-w) minmax(0, 1fr);
+		grid-template-rows: minmax(0, 1fr) auto;
 	}
 	.globe-area {
-		flex: 1;
+		grid-area: 1 / 2;
 		min-width: 0;
 		min-height: 0;
 		container-type: size;
 	}
+	/* Kept while empty, for the same reason as the legend's column. */
+	.globe-time {
+		grid-area: 2 / 2;
+		/* Above the halo, which reaches past the globe's box and would take the press. */
+		position: relative;
+		z-index: 2;
+		min-height: 48px;
+		padding-inline: 8px var(--legend-w);
+	}
 	/* The legend's column is kept while empty, so that the globe does not move when a layer is
 	   switched on. */
 	.globe-legend {
-		order: -1;
-		flex: none;
-		width: var(--legend-w);
+		grid-area: 1 / 1 / span 2;
+		min-height: 0;
 		overflow-y: auto;
 		padding: 4px 16px 12px;
 	}
@@ -365,21 +374,29 @@
 		.globe-body {
 			--globe: min(94vw, 560px, max(280px, 100dvh - 370px));
 		}
+		/* A low screen gives the time bar its room from the globe, and not from under the bottom bar. */
+		.globe-body:has(.globe-time > :global(*)) {
+			--globe: min(94vw, 560px, max(280px, 100dvh - 462px));
+		}
 		/* As much above the globe's space as below it, where the names lie, so that the globe is in
 		   the middle of what is between the toolbar and the foot. */
 		.globe-body {
+			display: flex;
 			flex: 1 0 auto;
 			flex-direction: column;
 			margin-block: var(--foot);
 		}
-		/* Below the globe, and no room at all while no layer is on. */
+		/* Below the first screen, which the globe and the time bar keep: scrolled to, and never
+		   moving the globe. */
 		.globe-legend {
-			order: 0;
-			width: auto;
+			position: absolute;
+			inset-inline: 0;
+			inset-block-start: 100%;
 			max-width: 30rem;
 			margin-inline: auto;
 		}
-		.globe-legend:not(:has(*)) {
+		.globe-legend:not(:has(*)),
+		.globe-time:not(:has(*)) {
 			display: none;
 		}
 		.globe-layers {
@@ -405,9 +422,10 @@
 			width: var(--globe);
 		}
 		.globe-time {
-			position: absolute;
-			inset-inline: 0;
-			inset-block-end: var(--foot);
+			min-height: 0;
+			padding-inline: 8px;
+			/* The credit's two lines stand a little higher than the room kept for them. */
+			margin-block-end: 4px;
 		}
 		.globe-credit {
 			position: absolute;
