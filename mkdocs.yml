@@ -163,6 +163,7 @@ nav:
       - "Heatwave detection measured, 1982-2011": wip/findings/2026-12-26-heatwave-measurement-1982-2011.md
       - "Heatwave detection measured, 1991-2020": wip/findings/2026-12-26-heatwave-measurement-1991-2020.md
       - "Web performance, measured": wip/findings/2026-12-26-web-performance.md
+      - "Findings: the page-by-page review": wip/findings/2026-12-26-page-review.md
       - "Build backlog": wip/2026-12-24-build-backlog.md
       - "Mockup completion plan": wip/2026-12-24-mockup-completion-plan.md
       - "Next phase plan": wip/2026-12-23-next-phase-plan.md
@@ -305,6 +306,11 @@ nav:
       - "Feature article: the devil rays of La Ventana, review": research/2026-12-26-mobulas-la-ventana-review.md
       - "Feature article: Princess Alice Bank, review": research/2026-12-26-princess-alice-bank-review.md
       - "Feature article: the Dominica sperm whales, review": research/2026-12-26-dominica-sperm-whales-review.md
+      - "Feature article: the oceanic whitetip, source pack": research/2026-12-26-oceanic-whitetip.md
+      - "Feature article: the oceanic whitetip, review": research/2026-12-26-oceanic-whitetip-review.md
+      - "Why fish school: the gate and source pack": research/2026-12-26-why-fish-school.md
+      - "Science article: how a school moves, source pack": research/2026-12-26-science-article-how-a-school-moves.md
+      - "Science article: why reef fish gather to spawn, source pack": research/2026-12-26-science-article-spawning-aggregations.md
       - "CesiumJS best practices": research/2026-12-23-cesium-best-practices.md
       - "Rights check": research/2026-12-23-rights-check.md
       - "RFC-141 review": research/2026-12-23-rfc-141-review.md
