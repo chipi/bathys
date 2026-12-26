@@ -197,7 +197,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead_(Duane_Raver).png",
       "licence": "Public domain"
     },
-    "repair": "2026-12-26: see-through patches inside the animal, left by the removal of the paper ground, filled with the paper colour. Independent check: no holes on a dark ground; a pale fringe about one pixel wide remains along the outline."
+    "repair": "2026-12-26: see-through patches inside the animal, left by the removal of the paper ground, filled with the paper colour. Independent check: no holes on a dark ground; a pale fringe about one pixel wide remains along the outline.",
+    "correction_attempt": {
+      "job_id": "23f5659a-026a-4432-b026-74c47a81ec17",
+      "date": "2026-12-26",
+      "result": "Not used. Asked for a head that reads as a wide crosswise blade with an eye at each tip; the result's head is unchanged in shape. The earlier drawing stays in use."
+    }
   },
   "plate-sardine": {
     "model": "nano_banana_3",
@@ -272,7 +277,7 @@
     "check": "Corrected version, second attempt. By eye: the fish are silver with no pink stripe; the winter panel has six whales of different sizes; each tail is a single thin blade. Whether the fish read as Chinook was not checked against a plate. Lower resolution than the earlier file (1493 px wide against 2200). Independent check, 2026-12-26: passes with a note: no pink stripe and tails correct; the salmon show no readable spots, so they cannot be told as Chinook; the winter group (six) outnumbers the summer group (four), which the caption must not present as counts.",
     "checked_by": "An independent reader, against agency and reference photographs, 2026-12-26",
     "modifications": [
-      "trimmed top and bottom",
+      "enlarged",
       "resized to 2200 px wide"
     ],
     "reference": {
@@ -285,7 +290,12 @@
       "c14d79e4-609e-44ed-ba4a-38f326067107",
       "17111d13-1be2-4cea-92d8-11b2b184c219"
     ],
-    "correction": "Corrected on 2026-12-26 from the drawing of 2026-12-24: the salmon are redrawn silver without a pink stripe, the winter group is a different and larger group, and the whales' flukes are drawn edge-on. Made by editing the earlier drawing with an instruction that names only this fault and asks for everything else to stay as it is (D117)."
+    "correction": "Corrected on 2026-12-26 from the drawing of 2026-12-24: the salmon are redrawn silver without a pink stripe, the winter group is a different and larger group, and the whales' flukes are drawn edge-on. Made by editing the earlier drawing with an instruction that names only this fault and asks for everything else to stay as it is (D117).",
+    "enlargement": {
+      "job_id": "2994f692-5119-4a6a-bb52-05b3935b3952",
+      "date": "2026-12-26",
+      "result": "Enlarged from the corrected drawing and resized to 2200 px wide (D146). By eye against the earlier file, side by side on one crop: the same figures in the same places, with finer line and wash texture; the enlarging step draws small detail of its own (for example spines along the iguanas' backs), which has not been checked independently."
+    }
   },
   "sketch-blue-whales": {
     "model": "nano_banana_3",
@@ -306,7 +316,12 @@
     "correction_job_ids": [
       "5d41032b-9eb0-43fd-adc2-3396c165926d"
     ],
-    "correction": "The krill were drawn at the sea surface above the dome; the first review says they live mostly 50 to 200 m down and west of the crest. Corrected by editing the earlier drawing with an instruction naming only this fault (D117)."
+    "correction": "The krill were drawn at the sea surface above the dome; the first review says they live mostly 50 to 200 m down and west of the crest. Corrected by editing the earlier drawing with an instruction naming only this fault (D117).",
+    "correction_attempt_2": {
+      "job_id": "a696f77d-cfb7-49e4-ac11-32783c3a89b3",
+      "date": "2026-12-26",
+      "result": "Not yet in use. Asked to move the krill and the lunging whale to the left flank of the dome; by eye both now sit left of the crest and the crest is empty. Waits for an independent check before it replaces the served file."
+    }
   },
   "diver": {
     "model": "nano_banana_3",
@@ -598,6 +613,11 @@
       "job_id": "7543b856-0a77-47cc-a435-9f5be1a25847",
       "date": "2026-12-26",
       "result": "Not used. Asked to lengthen and flatten the tail; the result's tail is flatter and carries its crest, but its length is still about 1.1 times head and body, against about 1.5 from published lengths. The earlier drawing stays in use."
+    },
+    "correction_attempt_2": {
+      "job_id": "e1553362-d6be-4d8e-bd97-5f8959a78bed",
+      "date": "2026-12-26",
+      "result": "Not used. Asked for a tail one and a half times head and body; measured on the result the tail is about 1.2 times. Second miss on the same fault; the earlier drawing stays in use."
     }
   },
   "iguana": {
@@ -624,7 +644,7 @@
     "check": "Third correction, after an independent check failed the second on the surface swimmer's legs. By eye: both swimmers are streamlined, legs laid back; a faint shape shows under the surface animal. The third version has not been checked independently. Lower resolution than the first file (1344 px wide against 2200). Second independent check, 2026-12-26: passes with a note: both swimmers' legs are folded or trailing; a side view cannot show the sideways swimming wave, and the tail reads slender and round, not flattened.",
     "checked_by": "An independent reader, 2026-12-26",
     "modifications": [
-      "trimmed to the drawing",
+      "enlarged",
       "resized to 2200 px wide"
     ],
     "reference": {
@@ -638,7 +658,12 @@
       "9a5a3544-75a6-4c7d-8550-8e44694f57b6",
       "1087d149-5a8d-4bea-a50f-328ec341c6c6"
     ],
-    "correction": "Corrected on 2026-12-26 from the drawing of 2026-12-24: the swimming iguana is redrawn with its legs folded against its sides, and the second swims at the surface. Made by editing the earlier drawing with an instruction that names only this fault and asks for everything else to stay as it is (D117)."
+    "correction": "Corrected on 2026-12-26 from the drawing of 2026-12-24: the swimming iguana is redrawn with its legs folded against its sides, and the second swims at the surface. Made by editing the earlier drawing with an instruction that names only this fault and asks for everything else to stay as it is (D117).",
+    "enlargement": {
+      "job_id": "04c2425a-8dfe-4dda-8d73-cff361f72d35",
+      "date": "2026-12-26",
+      "result": "Enlarged from the corrected drawing and resized to 2200 px wide (D146). By eye against the earlier file, side by side on one crop: the same figures in the same places, with finer line and wash texture; the enlarging step draws small detail of its own (for example spines along the iguanas' backs), which has not been checked independently."
+    }
   },
   "science-heatwaves-open": {
     "model": "nano_banana_3",
