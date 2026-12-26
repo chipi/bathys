@@ -534,3 +534,12 @@ ago.
   carries no `hero` yet. Alt text to start from: "A reef flat of branching and
   table corals dropping steeply into blue water, crowded with fishes of many
   shapes and sizes".
+
+### Added when the review was applied
+
+| Key | Source and what was read | The source's words |
+|---|---|---|
+| TITT | Tittensor et al. 2010, Nature 466, <https://doi.org/10.1038/nature09329>. [read, abstract] | "coastal species showed maximum diversity in the Western Pacific, whereas oceanic groups consistently peaked across broad mid-latitudinal bands in all oceans" |
+
+TITT replaces the introductory sentence of TIAN as the story's source on
+open-ocean animals.

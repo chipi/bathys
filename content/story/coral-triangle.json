@@ -1,0 +1,543 @@
+{
+  "id": "coral-triangle",
+  "title": "Why here?",
+  "question": "Why do the shallow seas of the Coral Triangle hold more kinds of life than any others?",
+  "dek": "Around Indonesia and its neighbours, shallow water holds more kinds of life than any other. Chance, birth, meeting, survival and room have all been put forward. Each has some evidence behind it. None of the studies read here measures how much each added.",
+  "collection": "life-in-the-sea",
+  "published": "2026-12-26",
+  "reviewed": {
+    "on": "2026-12-26",
+    "file": "2026-12-26-story-coral-triangle-review.md"
+  },
+  "evidence": {
+    "dive": {
+      "claim": "Gerald Allen noted 283 fish species on one dive at Cape Kri, Raja Ampat, the most Allen had recorded on a single dive anywhere in the Indo-Pacific.",
+      "observed": "A rapid survey of 45 sites, 27 March to 10 April 2001, one dive of 60 to 90 minutes a site, counted by eye by one observer; the survey's site table dates Cape Kri to 27 March",
+      "source_text": "Allen, in Conservation International's assessment of the Raja Ampat Islands, 2002",
+      "sources": ["s1"]
+    },
+    "later": {
+      "claim": "A higher count, 374 species on a single 90-minute dive by Allen, was reported later, made partly on this reef.",
+      "observed": "A later trip report, which gives no date for the count and calls it part of a record",
+      "source_text": "Reef Life Survey, trip page on Raja Ampat",
+      "sources": ["s2"]
+    },
+    "share": {
+      "claim": "The Coral Triangle has 605 species of reef-building coral, 76% of the world's total.",
+      "observed": "A compiled database of 798 species maps across 141 regions; the Triangle is the 16 regions with more than 500 species each",
+      "source_text": "Veron et al. 2009, Galaxea",
+      "sources": ["s3"]
+    },
+    "groups": {
+      "claim": "Fishes, molluscs and crustaceans, corals, seagrasses and mangroves each peak in the Coral Triangle.",
+      "observed": "Expert range maps of 10,446 species in the tropical Indian and Pacific Oceans, most of them coastal fishes",
+      "source_text": "Sanciangco et al. 2013, PLOS ONE",
+      "sources": ["s4"]
+    },
+    "open": {
+      "claim": "Groups of the open ocean are richest in broad bands of the middle latitudes in all oceans, unlike coastal species, which peak in the western Pacific.",
+      "observed": "Species richness compared across 13 major groups, from zooplankton to marine mammals; only the abstract was read",
+      "source_text": "Tittensor et al. 2010, Nature",
+      "sources": ["s20"]
+    },
+    "chance": {
+      "claim": "The real pattern of coral and reef fish species differs sharply from what randomly placed ranges would give.",
+      "observed": "727 coral and 1,766 fish species, ranges placed at random 1,000 times between the edges of the Indian and Pacific Oceans; a model on measured range limits",
+      "source_text": "Connolly, Bellwood and Hughes 2003, Ecology",
+      "sources": ["s6"]
+    },
+    "chanceroom": {
+      "claim": "In a later comparison, the best model kept both the middle-of-the-map effect and reef area, and no effect of the sun's energy.",
+      "observed": "A statistical comparison of models across the Indian and Pacific Oceans; only the abstract was read",
+      "source_text": "Bellwood et al. 2005, Ecology Letters",
+      "sources": ["s7"]
+    },
+    "origin": {
+      "claim": "New coral species arose less often inside the Coral Triangle than around it, and the corals found only there are old; the authors conclude that most of its corals moved in.",
+      "observed": "A dated family tree of living reef corals, their present ranges and modelled rates; only the abstract was read",
+      "source_text": "Huang et al. 2018, Evolution",
+      "sources": ["s8"]
+    },
+    "dispersal": {
+      "claim": "For reef fishes, spread from one main centre where species are born can account for the pattern.",
+      "observed": "Ideas about new species and their spread, compared for reef fishes of the Indian and Pacific Oceans; only the abstract was read",
+      "source_text": "Mora et al. 2003, Nature",
+      "sources": ["s9"]
+    },
+    "splitting": {
+      "claim": "Four reef fish families split into new species unusually fast 34 to 5 million years ago, and the authors say the region's mix of reef habitats appears to have driven this.",
+      "observed": "Modelled rates from dated family trees of four fish families; only the abstract was read",
+      "source_text": "Cowman and Bellwood 2011, Journal of Evolutionary Biology",
+      "sources": ["s10"]
+    },
+    "ages": {
+      "claim": "In several reef fish families, species with small ranges are not clearly younger or older than widespread ones.",
+      "observed": "A review's report of a study that was not opened",
+      "source_text": "Cowman 2014, Frontiers in Genetics",
+      "sources": ["s11"]
+    },
+    "barcodes": {
+      "claim": "Of 141 reef fish species sampled in both oceans, 79 proved to be two or more genetic lines; of the 165 units they became, 162 were in one ocean only.",
+      "observed": "DNA barcodes, one gene, of 2,276 fishes from Réunion, Madagascar and French Polynesia; none from inside the Coral Triangle",
+      "source_text": "Hubert et al. 2012, PLOS ONE",
+      "sources": ["s12"]
+    },
+    "midpoints": {
+      "claim": "The same DNA did not fit the birthplace idea's prediction that the middles of widespread species' ranges meet in the Coral Triangle's wider region: many of the smaller ranges have their middles to one side or the other.",
+      "observed": "The same barcodes; the region in that study is the Indo-Malay-Philippine Archipelago",
+      "source_text": "Hubert et al. 2012, PLOS ONE",
+      "sources": ["s12"]
+    },
+    "excess": {
+      "claim": "Across the longitudes of the region there are markedly more range middles of corals and fishes than the random model gives.",
+      "observed": "Range limits of 727 coral and 1,766 fish species known by name, against random placement; the region is the Indo-Australian Archipelago",
+      "source_text": "Connolly, Bellwood and Hughes 2003, Ecology",
+      "sources": ["s6"]
+    },
+    "wide": {
+      "claim": "Species found only in the Triangle are 2.5% of its corals, and its authors put the richness down to wide ranges overlapping.",
+      "observed": "The same compiled coral maps; the authors' reading of the pattern, not a test of where species arose",
+      "source_text": "Veron et al. 2009, Galaxea",
+      "sources": ["s3"]
+    },
+    "halas": {
+      "claim": "A test of four ideas on 13 groups of fishes, corals and molluscs found the patterns agreed with none of them.",
+      "observed": "95 species, comparing how the groups' family trees link one area to another; only the abstract was read",
+      "source_text": "Halas and Winterbottom 2009, Journal of Biogeography",
+      "sources": ["s13"]
+    },
+    "refuges": {
+      "claim": "Nearness to places where reefs could last through the ice ages goes with 62% of the variation in reef fish species around the world.",
+      "observed": "6,316 fish species in squares of 5 degrees; the refuges are modelled from past temperature and sea level",
+      "source_text": "Pellissier et al. 2014, Science",
+      "sources": ["s14"]
+    },
+    "oldest": {
+      "claim": "In 30 of 45 species of fishes and invertebrates, the oldest populations were those nearest the centre of the Triangle; the authors suggest the region has acted primarily as a centre of survival, a centre of origin or both.",
+      "observed": "314 populations, public DNA; relative timing from a model, mostly over the last million years",
+      "source_text": "Evans et al. 2016, Biology Letters",
+      "sources": ["s15"]
+    },
+    "shrimps": {
+      "claim": "In the fossil record of seed shrimps from the region, species were lost at comparatively low rates, with no mass extinction.",
+      "observed": "47,727 specimens in 216 samples from the Philippines and Indonesia; rates modelled from the fossils",
+      "source_text": "Tian et al. 2024, Nature",
+      "sources": ["s5"]
+    },
+    "bryozoans": {
+      "claim": "Indonesia and the Caribbean held strikingly similar numbers of moss animal species until about 5.3 million years ago, unlike today.",
+      "observed": "107 species from Indonesia, 151 from the Caribbean (there from 18 million years ago), with a correction for how hard each was searched",
+      "source_text": "Di Martino et al. 2018, Science Advances",
+      "sources": ["s16"]
+    },
+    "shelves": {
+      "claim": "More shallow water goes with more species, but the largest shallow seas, the Sunda and Arafura shelves, are not the richest places; coastline length explained more.",
+      "observed": "The same 10,446 range maps against coastline, shallow area, habitats and temperature; correlations",
+      "source_text": "Sanciangco et al. 2013, PLOS ONE",
+      "sources": ["s4"]
+    },
+    "habitat": {
+      "claim": "Across the Indian and Pacific Oceans, regional differences in reef fishes and corals are best explained by how much shallow habitat there is.",
+      "observed": "A regional comparison of reef fishes and corals; only the abstract was read",
+      "source_text": "Bellwood and Hughes 2001, Science",
+      "sources": ["s17"]
+    },
+    "plates": {
+      "claim": "Seed shrimps diversified as Australia's collision with south-east Asia made wide shallow seas; shelf area had a weak positive effect and coastline length none.",
+      "observed": "Modelled rates from fossils against maps of past coasts",
+      "source_text": "Tian et al. 2024, Nature",
+      "sources": ["s5"]
+    },
+    "model": {
+      "claim": "A model in which only moving reef habitat drives new species and their spread reproduces 36% to 46% of today's variation in one coral family and in wrasses.",
+      "observed": "140 million years of simulated habitat, with the model's settings chosen against today's pattern",
+      "source_text": "Leprieur et al. 2016, Nature Communications",
+      "sources": ["s18"]
+    },
+    "hopping": {
+      "claim": "There have been at least three marine hotspots in the past 50 million years, in different parts of the world.",
+      "observed": "A review of fossil and genetic evidence; only the abstract was read",
+      "source_text": "Renema et al. 2008, Science",
+      "sources": ["s19"]
+    },
+    "currents": {
+      "claim": "Range ends in the study's data fit the idea that currents carry Pacific species westwards, where they pile up.",
+      "observed": "An older idea (Ladd 1960; Jokiel and Martinelli 1992), not the authors' own; they found the pattern of their coral and fish ranges congruent with it",
+      "source_text": "Connolly, Bellwood and Hughes 2003, Ecology",
+      "sources": ["s6"]
+    },
+    "warmth": {
+      "claim": "Tests of whether warm water explains the richness disagree; in the seed shrimp fossils, growth in diversity was also helped by relief from heat stress as the climate cooled.",
+      "observed": "One study of range maps keeps sea temperature as a predictor; a model comparison drops energy from the sun; rates modelled from fossil seed shrimps",
+      "source_text": "Sanciangco et al. 2013; Bellwood et al. 2005; Tian et al. 2024",
+      "sources": ["s4", "s7", "s5"]
+    },
+    "blur": {
+      "claim": "Some coral specialists propose that species split and merge again as currents change.",
+      "observed": "A proposal; no test of it was read",
+      "source_text": "Veron et al. 2009, Galaxea",
+      "sources": ["s3"]
+    },
+    "trees": {
+      "claim": "Fully sampled family trees for important groups were still out of reach.",
+      "observed": "A review of reef fish evidence, 2014",
+      "source_text": "Cowman 2014, Frontiers in Genetics",
+      "sources": ["s11"]
+    }
+  },
+  "chapters": [
+    {
+      "id": "dive",
+      "h": "One dive",
+      "ps": [
+        "On 27 March 2001 Gerald Allen, a fish scientist, dived off Cape Kri, a reef off the end of a small island in [Raja Ampat](place:raja-ampat), Indonesia. Allen's usual way on that survey was to drop fast, then wander slowly back up, writing the name of every kind of fish seen in pencil on a plastic sheet. By the end of the dive the list held 283 species, or kinds. Allen wrote that it and one other site had the highest totals \"recorded by the author for a single dive anywhere in the Indo-Pacific\". {ev:dive} A higher count, 374, was reported later. {ev:later}",
+        "Cape Kri lies in the Coral Triangle, the seas around Indonesia, the Philippines and their neighbours. Why do the shallow waters here hold more kinds of life than any others?"
+      ]
+    },
+    {
+      "id": "observed",
+      "h": "Three quarters of the corals",
+      "ps": [
+        "Start with the [corals](science-article:what-is-a-coral) that build reefs with the help of tiny algae living inside them. A team led by Charlie Veron mapped them region by region. The Triangle had 605 species, 76% of all those in the world. {ev:share} It is not only corals. Fishes, shellfish, crabs and their relatives, seagrasses and mangroves all peak here too. {ev:groups} This is about life on coasts and the sea floor. Animals of the open ocean do not crowd into one centre like this. {ev:open}",
+        "Could it be luck? Drop ranges of different sizes at random onto a map with edges, and more of them overlap in the middle. Sean Connolly, David Bellwood and Terry Hughes tried it with 727 corals and 1,766 fishes across the Indian and Pacific Oceans. The real pattern was very different from the random one. {ev:chance} The Triangle was richer than chance from west to east, though not from north to south. Africa's coast was richer than chance too, and the middle Pacific far poorer.",
+        "That does not remove the middle of the map altogether. A later comparison found that a model with both this effect and the amount of reef fitted best. {ev:chanceroom}"
+      ],
+      "exhibit": {
+        "type": "bars",
+        "title": "Where the reef-building corals are",
+        "unit": "species of reef-building coral recorded in a region",
+        "max": 600,
+        "rows": [
+          ["Raja Ampat, Bird's Head", 553],
+          ["Banda Sea and the Moluccas", 533],
+          ["Java Sea", 454],
+          ["Central and northern Great Barrier Reef", 402],
+          ["Fiji", 366],
+          ["Andaman Sea", 339],
+          ["North and central Red Sea", 289],
+          ["Hawaii, greater islands", 62],
+          ["Jamaica", 55],
+          ["Galapagos Islands", 26]
+        ],
+        "caption": "Ten of 141 regions; the choice of ten is ours. Counts for whole regions, not for one reef, as compiled in 2009. Regions differ in size and in how well they have been searched.",
+        "source": "Veron et al. 2009, Galaxea, Fig. 2"
+      },
+      "verdicts": [
+        {
+          "idea": "Chance alone explains the peak",
+          "word": "Weakened",
+          "scope": "A model on measured ranges of corals and fishes, Indian and Pacific Oceans."
+        },
+        {
+          "idea": "Chance adds part of it",
+          "word": "Open",
+          "scope": "A model keeps it beside reef area; its share was not read here."
+        }
+      ]
+    },
+    {
+      "id": "born",
+      "h": "First idea: born here",
+      "ps": [
+        "If chance is not enough, something put all these species here. The obvious answer is birth: perhaps this is where new species mostly begin, before spreading outwards.",
+        "For corals, Danwei Huang and colleagues tested it with a dated family tree of living species and a model of where they arose and moved. By that model, new species arose less often inside the Triangle than around it, and the corals found only here turned out to be old. Their conclusion is that most of the Triangle's corals evolved somewhere else and spread in. {ev:origin}",
+        "Fishes give another picture. Camilo Mora and colleagues found that spread from one great birthplace could account for the pattern. {ev:dispersal} Peter Cowman and Bellwood found four fish families splitting unusually fast between 34 and 5 million years ago, and the mix of reef habitats here appears to have been one cause. {ev:splitting}",
+        "What could bias this? All of it is worked out backwards from living species. Species that died out leave no DNA, so rates of birth and loss are hard to separate. Huang's study covers corals only.",
+        "What does not fit? Ages of small-range fishes might point to a birthplace. They do not: in several families they are not clearly younger or older than widespread ones, inside this region or out. {ev:ages}"
+      ],
+      "verdicts": [
+        {
+          "idea": "Its corals were mostly born here",
+          "word": "Weakened",
+          "scope": "Modelled from living species; only the abstract was read."
+        },
+        {
+          "idea": "Its reef fishes were mostly born here",
+          "word": "Open",
+          "scope": "Modelled; studies of different fishes and methods do not settle it."
+        }
+      ]
+    },
+    {
+      "id": "meet",
+      "h": "Second idea: where two oceans meet",
+      "ps": [
+        "If many of the corals came from elsewhere, where from? The Triangle sits between the Indian and Pacific Oceans. When sea level fell in ice ages, more land showed there and divided them more. Perhaps separate species formed on each side and then both moved in.",
+        "Nicolas Hubert and colleagues read a short stretch of DNA from reef fishes on both sides. Of 141 species found in both oceans, 79 turned out to be two or more separate genetic lines. {ev:barcodes} One name had often hidden an Indian Ocean form and a Pacific one.",
+        "Corals also point to overlap. Species found only in the Triangle make up just 2.5% of its corals, and Veron's team concluded that its richness comes from wide ranges lying on top of one another. {ev:wide}",
+        "What could bias this? Hubert's team sampled no fish inside the Triangle, so the meeting there is inferred. It is also one gene. And a species born here that spread widely would look much the same on Veron's maps.",
+        "What fits? The middles of many of these smaller ranges lie to one side or the other, as this idea expects. {ev:midpoints} What does not fit? Connolly's team, counting names and not DNA, found more range middles in the Triangle's longitudes than chance would give. {ev:excess} A wider test, of 13 groups, found a muddle that matched none of four ideas, this one included. {ev:halas}"
+      ],
+      "verdicts": [
+        {
+          "idea": "Many reef fishes split between the oceans",
+          "word": "Holds",
+          "scope": "Measured in DNA from both oceans, none from inside the Triangle."
+        },
+        {
+          "idea": "Their overlap is why the Triangle is rich",
+          "word": "Open",
+          "scope": "Inferred from the pattern; no study read counts its share."
+        }
+      ],
+      "exhibit": {
+        "type": "bars",
+        "title": "One species, or two?",
+        "unit": "reef fish species, of 141 sampled in both oceans",
+        "max": 70,
+        "rows": [
+          ["No split", 62],
+          ["One genetic line in each ocean", 67],
+          ["Several genetic lines", 12]
+        ],
+        "caption": "DNA of reef fishes from the Indian and Pacific Oceans. None was sampled inside the Coral Triangle.",
+        "source": "Hubert et al. 2012, PLOS ONE (CC BY)"
+      }
+    },
+    {
+      "id": "kept",
+      "h": "Third idea: fewer were lost",
+      "ps": [
+        "Arriving is not enough. A species has to last, through ice ages and long before them. Perhaps the Triangle simply lost fewer.",
+        "Loïc Pellissier and colleagues modelled where reefs could have hung on through the last three million years. Across the world, nearness to those refuges went with fish richness better than anything else they tried. {ev:refuges} Sean Evans and colleagues compared DNA from 45 species of fishes and invertebrates. In 30, the oldest populations lay nearest the Triangle's centre, mostly on a scale of the last million years. They read this as the Triangle sending life outwards, as a place of survival, of birth, or both. {ev:oldest}",
+        "Fossils can show losses that DNA cannot. Skye Yunshu Tian and colleagues followed seed shrimps, tiny animals in shells, through 66 million years of rock from the Philippines and Indonesia. They lost species at comparatively low rates, with no mass die-off. {ev:shrimps} Emanuela Di Martino and colleagues compared moss animals: until about 5 million years ago, Indonesia and the Caribbean had strikingly similar numbers of species, so today's great gap came later. They link it to losses in the Caribbean. {ev:bryozoans}",
+        "What could bias this? The refuges are modelled, not observed, though the result held without the Atlantic. Di Martino's Indonesian fossils come from one basin, and the two ancient sets of moss animals lived in rather different ways.",
+        "What does not fit? The ice ages came late. By Tian's fossils, the great rise in kinds was already over when they began. Neither fossil group is a coral or a fish, and the moss animals compare Indonesia only with the Caribbean."
+      ],
+      "verdicts": [
+        {
+          "idea": "Fewer were lost here than in the Caribbean",
+          "word": "Holds",
+          "scope": "Fossil moss animals. Seed shrimps' low losses are modelled, with no region beside them."
+        },
+        {
+          "idea": "Refuges saved its corals and fishes",
+          "word": "Open",
+          "scope": "A correlation with modelled refuges worldwide, and dates modelled from DNA."
+        }
+      ],
+      "exhibit": {
+        "type": "bars",
+        "title": "What goes with many fish species",
+        "unit": "% of the difference between places that goes with one factor alone",
+        "max": 100,
+        "rows": [
+          ["Nearness to ice-age reef refuges (modelled)", 62],
+          ["Coral reef area today", 33],
+          ["Past reef area (modelled)", 32],
+          ["Isolation today", 30],
+          ["Sea surface temperature today", 25]
+        ],
+        "caption": "Each factor tested alone, comparing squares of sea 5 degrees across around the world's reefs. The shares overlap and do not add up, and none proves a cause.",
+        "source": "Pellissier et al. 2014, Science, text and Table S1"
+      }
+    },
+    {
+      "id": "room",
+      "h": "Fourth idea: room",
+      "ps": [
+        "To survive, a species needs somewhere to live, and the Triangle has a great deal of [shallow sea](science-article:where-reefs-grow). Over tens of millions of years Australia [pushed into south-east Asia](science-article:plates-and-ridges), making islands and shallows where deeper water had been.",
+        "David Bellwood and Terry Hughes found that the amount of shallow habitat best explained differences in reef fishes and corals across two oceans. {ev:habitat} Jonnell Sanciangco and colleagues also found more species where there was more shallow water. But the two biggest shallow shelves in the tropics, both in this region, are not where richness peaks. A long, broken coastline explained more. {ev:shelves} They suggest one reason: those shelves ran dry again and again in the ice ages.",
+        "Tian's seed shrimps tell it differently. Room was one of the main things that set how fast kinds built up, but the team found no effect of coastline length. {ev:plates} A computer model driven only by how shallow reef seas moved also rebuilt part of today's pattern, 36% to 46% of the variation in two groups. {ev:model}",
+        "The shallows had a history before this. There have been at least three great hotspots in 50 million years, this one included, spread over almost half the globe. {ev:hopping} Some groups here came from an older sea that once ran from the Mediterranean to the Indian Ocean, and Tian found those groups declining later as others grew.",
+        "What could bias this? Most of these results are correlations. Old coastlines are uncertain, and the model was tuned to match the present. Room also goes with refuge, so one can hide inside the other."
+      ],
+      "verdicts": [
+        {
+          "idea": "The biggest shallow sea is the richest spot",
+          "word": "Weakened",
+          "scope": "Measured from range maps: the largest shelves are not the richest places."
+        },
+        {
+          "idea": "Room and broken coasts are why",
+          "word": "Open",
+          "scope": "Correlations and models; two tests disagree about coastlines."
+        }
+      ]
+    },
+    {
+      "id": "others",
+      "h": "Three more, briefly",
+      "ps": [
+        "An older idea says currents carry Pacific species westwards until they pile up here, and the coral and fish ranges fit it. {ev:currents} Warm water may matter, but tests disagree, and the seed shrimps suggest that cooling from hotter seas helped. {ev:warmth} And coral species may split and merge again as currents shift, an idea we saw no test of. {ev:blur}"
+      ]
+    },
+    {
+      "id": "settle",
+      "h": "What would settle it",
+      "ps": [
+        "What is missing is a way to count the three things that change a region's list: species born, species lost and species arriving. It would take family trees holding nearly every species of several groups, set beside fossils of the same groups from the region. Cowman wrote in 2014 that fully sampled trees for important groups were still out of reach. {ev:trees} Di Martino's team wrote: \"New collections from the Coral Triangle are needed to determine when the regional differences arose.\"",
+        "What is known is that the peak is real, and that chance alone does not match it. Each large idea has some evidence behind it. What is not known is how much each one added, or when. The answer for corals may not be the answer for fishes, and neither may be the answer for a seed shrimp. So the answer, for now, is several of these, working at different times, in amounts that no study we read has measured."
+      ],
+      "exhibit": {
+        "type": "scorecard",
+        "title": "The ideas, one by one",
+        "caption": "Our summary of the studies cited below, not a table from any one of them."
+      }
+    }
+  ],
+  "follow": {
+    "atlas": [
+      {
+        "kind": "place",
+        "id": "raja-ampat",
+        "text": "Raja Ampat, where the dive was made"
+      },
+      {
+        "kind": "place",
+        "id": "tubbataha",
+        "text": "Tubbataha Reefs, in the Sulu Sea"
+      },
+      {
+        "kind": "place",
+        "id": "komodo",
+        "text": "Komodo, where coral reefs meet strong currents"
+      }
+    ],
+    "science": [
+      {
+        "kind": "science-article",
+        "id": "what-is-a-coral",
+        "text": "What a coral is"
+      },
+      {
+        "kind": "science-article",
+        "id": "how-corals-breed",
+        "text": "How corals breed"
+      },
+      {
+        "kind": "science-article",
+        "id": "where-reefs-grow",
+        "text": "Where reefs can grow"
+      },
+      {
+        "kind": "science-article",
+        "id": "plates-and-ridges",
+        "text": "Plates and ridges"
+      }
+    ],
+    "data": []
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "label": "McKenna, Allen and Suryadi (eds) 2002: marine rapid assessment of the Raja Ampat Islands, Conservation International",
+      "kind": "programme",
+      "url": "https://www.indopacificimages.com/wp-content/uploads/2013/07/CI_RAP_Raja-Ampat_2002.pdf"
+    },
+    {
+      "id": "s2",
+      "label": "Reef Life Survey: trip page on Raja Ampat",
+      "kind": "programme",
+      "url": "https://reeflifesurvey.com/?p=2734"
+    },
+    {
+      "id": "s3",
+      "label": "Veron et al. 2009, Galaxea: Delineating the Coral Triangle",
+      "kind": "paper",
+      "url": "https://www.jstage.jst.go.jp/article/galaxea/11/2/11_2_91/_article"
+    },
+    {
+      "id": "s4",
+      "label": "Sanciangco et al. 2013, PLOS ONE: habitat and species richness",
+      "kind": "paper",
+      "url": "https://doi.org/10.1371/journal.pone.0056245"
+    },
+    {
+      "id": "s5",
+      "label": "Tian et al. 2024, Nature: fossil seed shrimps over 66 million years",
+      "kind": "paper",
+      "url": "https://doi.org/10.1038/s41586-024-07617-4"
+    },
+    {
+      "id": "s6",
+      "label": "Connolly, Bellwood and Hughes 2003, Ecology: the middle-of-the-map test",
+      "kind": "paper",
+      "url": "https://researchonline.jcu.edu.au/6237/1/6237_Connolly_et_al._2003.pdf"
+    },
+    {
+      "id": "s7",
+      "label": "Bellwood et al. 2005, Ecology Letters: area, energy and the middle of the map (abstract)",
+      "kind": "paper",
+      "url": "https://doi.org/10.1111/j.1461-0248.2005.00763.x"
+    },
+    {
+      "id": "s8",
+      "label": "Huang et al. 2018, Evolution: where coral species arise (abstract)",
+      "kind": "paper",
+      "url": "https://doi.org/10.1111/evo.13402"
+    },
+    {
+      "id": "s9",
+      "label": "Mora et al. 2003, Nature: reef fish dispersal (abstract)",
+      "kind": "paper",
+      "url": "https://doi.org/10.1038/nature01393"
+    },
+    {
+      "id": "s10",
+      "label": "Cowman and Bellwood 2011, Journal of Evolutionary Biology: fish families and reefs (abstract)",
+      "kind": "paper",
+      "url": "https://doi.org/10.1111/j.1420-9101.2011.02391.x"
+    },
+    {
+      "id": "s11",
+      "label": "Cowman 2014, Frontiers in Genetics: review of reef fish evidence",
+      "kind": "paper",
+      "url": "https://doi.org/10.3389/fgene.2014.00394"
+    },
+    {
+      "id": "s12",
+      "label": "Hubert et al. 2012, PLOS ONE: DNA barcodes of reef fishes",
+      "kind": "paper",
+      "url": "https://doi.org/10.1371/journal.pone.0028987"
+    },
+    {
+      "id": "s13",
+      "label": "Halas and Winterbottom 2009, Journal of Biogeography: four ideas tested (abstract)",
+      "kind": "paper",
+      "url": "https://doi.org/10.1111/j.1365-2699.2009.02103.x"
+    },
+    {
+      "id": "s14",
+      "label": "Pellissier et al. 2014, Science: ice-age reef refuges (authors' repository copy)",
+      "kind": "paper",
+      "url": "https://folia.unifr.ch/unifr/documents/303848"
+    },
+    {
+      "id": "s15",
+      "label": "Evans et al. 2016, Biology Letters: population histories",
+      "kind": "paper",
+      "url": "https://doi.org/10.1098/rsbl.2016.0090"
+    },
+    {
+      "id": "s16",
+      "label": "Di Martino et al. 2018, Science Advances: fossil moss animals",
+      "kind": "paper",
+      "url": "https://doi.org/10.1126/sciadv.aaq1508"
+    },
+    {
+      "id": "s17",
+      "label": "Bellwood and Hughes 2001, Science: shallow habitat and reef diversity (abstract)",
+      "kind": "paper",
+      "url": "https://doi.org/10.1126/science.1058635"
+    },
+    {
+      "id": "s18",
+      "label": "Leprieur et al. 2016, Nature Communications: a model of moving coasts",
+      "kind": "paper",
+      "url": "https://doi.org/10.1038/ncomms11461"
+    },
+    {
+      "id": "s19",
+      "label": "Renema et al. 2008, Science: hopping hotspots (abstract)",
+      "kind": "paper",
+      "url": "https://doi.org/10.1126/science.1155674"
+    },
+    {
+      "id": "s20",
+      "label": "Tittensor et al. 2010, Nature: marine diversity across 13 groups (abstract)",
+      "kind": "paper",
+      "url": "https://doi.org/10.1038/nature09329"
+    }
+  ]
+}

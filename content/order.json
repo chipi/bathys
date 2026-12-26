@@ -26,6 +26,15 @@
       ]
     },
     {
+      "id": "life-in-the-sea",
+      "title": "Life in the sea",
+      "line": "Penguins, sea lions, reef fishes: why animals thrive in one place and fail in another",
+      "stories": [
+        "coral-triangle",
+        "galapagos-penguin"
+      ]
+    },
+    {
       "id": "the-deep",
       "title": "The deep",
       "line": "Vents, trenches, the midnight zone",

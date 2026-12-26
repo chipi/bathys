@@ -1,0 +1,50 @@
+{
+  "id": "galapagos-penguins",
+  "name": "Galápagos penguins",
+  "kind": "range",
+  "where": "Mainly the coasts of Isabela and Fernandina, in the western Galápagos",
+  "position": {
+    "lon": -91.45,
+    "lat": -0.98,
+    "precision": "The breeding colony at Caleta Iguana, on south-western Isabela; one colony, not the whole range",
+    "sources": ["s1"]
+  },
+  "curio": "A penguin that nests almost on the Equator, in shady holes in the lava.",
+  "lede": "The Galápagos penguin lives nowhere else. About 95% of the birds are on Isabela and Fernandina, where cold water rises against the islands and feeds the small fish they eat. In the strong El Niño years of 1982 to 1983 and 1997 to 1998 their counted numbers crashed.",
+  "why": "They depend on cold, rich water at the surface. When El Niño warms it, food runs short and the birds lose weight, stop breeding and can starve. What decides how far their numbers recover afterwards is not settled.",
+  "data": "The point is one colony. No range polygon or colony census is drawn.",
+  "facts": [
+    { "key": "lives", "label": "Lives", "value": "Galápagos only", "sources": ["s2"] },
+    { "key": "where_most", "label": "Where most are", "value": "about 95% on Isabela and Fernandina", "sources": ["s2"] },
+    { "key": "nests", "label": "Nests", "value": "in lava tubes, caves and crevices, in shade", "sources": ["s2"] },
+    { "key": "feeds", "label": "Feeds", "value": "mostly within 1 km of shore, in one study of south-western Isabela", "sources": ["s1"] },
+    { "key": "status", "label": "Status", "value": "Endangered", "sources": ["s2", "s3"] }
+  ],
+  "card": ["lives", "status"],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Steinfurth et al. 2008, Endangered Species Research: foraging ranges and dive depths",
+      "url": "https://doi.org/10.3354/esr00046",
+      "kind": "paper"
+    },
+    {
+      "id": "s2",
+      "label": "Boersma et al. 2013, Galápagos Penguin, in Penguins: Natural History and Conservation",
+      "url": "https://assets.peregrinefund.org/docs/pdf/research-library/2013/2013-Boersma-Galapagos-penguins.pdf",
+      "kind": "paper"
+    },
+    {
+      "id": "s3",
+      "label": "Charles Darwin Foundation, December 2024: penguins and cormorants",
+      "url": "https://www.darwinfoundation.org/en/news/all-news-stories/science-behind-conservation-penguins-and-cormorants/",
+      "kind": "institute"
+    }
+  ],
+  "checked": { "on": "2026-12-26", "by": "Claude, drafting the Galápagos penguin story" },
+  "relations": [
+    { "relation": "see_also", "to_kind": "science-article", "to_id": "upwelling" },
+    { "relation": "see_also", "to_kind": "place", "to_id": "marine-iguanas" },
+    { "relation": "see_also", "to_kind": "place", "to_id": "galapagos-hammerheads" }
+  ]
+}

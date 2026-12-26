@@ -1,6 +1,6 @@
 # UXS-006 — Stories: the index and the written story
 
-> **Status** · Draft v0.6 · 2026-12-26  
+> **Status** · Draft v0.7 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/stories-index.html`, `stories.html`,
 > `mockup.js`, `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/stories · IA §url-structure · IA §shell-regions · IA §shared-tokens  
@@ -29,7 +29,7 @@ Boundary note · Behaviour rules belong in an RFC, not here. How the page moves 
 chapter follows the reader belong to RFC-015.
 
 Not drawn, so not specified: a collection's own page and its list of stories; the end of a story and its list of
-sources; the index while fewer than twelve stories are written; the index with three collections.
+sources; the index while fewer than twelve stories are written; the index with its collections, four since D185.
 
 V1 needs twelve stories (D90); six are written first (D38). Cousteau's material is told as feature articles in the
 Atlas and holds no story (D90). The mock-up still draws a Cousteau collection row; whether the index keeps it as a row
@@ -139,6 +139,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.7 · 2026-12-26 · A fourth collection, "Life in the sea" (D185).
 - v0.6 · 2026-12-26 · "As built": where Part 1's pages differ. The contract is unchanged.
 - v0.5 · 2026-12-25 · ADR-017 records twelve stories and Cousteau as feature articles (D90). The row stays open (O105).
 - v0.4 · 2026-12-25 · Twelve stories; no Cousteau stories, the row open (D90; O105). The index as drawn has four rows.

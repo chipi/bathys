@@ -1,0 +1,351 @@
+{
+  "id": "galapagos-penguin",
+  "title": "The penguin on the Equator",
+  "question": "When El Niño cuts the Galápagos penguin down, what decides how far it climbs back?",
+  "dek": "Twice in sixteen years, warm water was followed by the loss of most of the Galápagos penguins that could be counted. That the warm years cut them down is well supported. What settles how far they recover between the blows is not.",
+  "collection": "life-in-the-sea",
+  "published": "2026-12-26",
+  "reviewed": {
+    "on": "2026-12-26",
+    "file": "2026-12-26-story-galapagos-penguin-review.md"
+  },
+  "evidence": {
+    "nowhere": {
+      "claim": "The Galápagos penguin, the flightless cormorant and the marine iguana live nowhere else on Earth.",
+      "observed": "A conservation foundation's account of its yearly census, December 2024; the penguin's range is also given in the species chapter of 2013, and the iguana's in a 2004 conservation review",
+      "source_text": "Charles Darwin Foundation, 2024; Boersma and others 2013; Wikelski and Nelson 2004",
+      "sources": ["s1", "s2", "s21"]
+    },
+    "nests": {
+      "claim": "In late September 2010 a team built 120 shaded nests from local lava for Galápagos penguins.",
+      "observed": "100 nests in clusters and 20 farther apart, on three islands and several islets",
+      "source_text": "University of Washington News, October 2010",
+      "sources": ["s3"]
+    },
+    "west": {
+      "claim": "About 95% of Galápagos penguins are on the western islands of Isabela and Fernandina, where cold water rises.",
+      "observed": "The species chapter of 2013, from boat counts; the rising water from satellite and ship temperatures, 1982 to 2014",
+      "source_text": "Boersma and others 2013; Karnauskas and others 2015",
+      "sources": ["s2", "s4"]
+    },
+    "seen": {
+      "claim": "In 1999 a single yearly count was estimated to see about 57% of the penguins.",
+      "observed": "Penguins marked and looked for again two weeks later: 80 of 141 were seen. The estimate was 1,198 birds, between 1,054 and 1,403",
+      "source_text": "Vargas, Lougheed and Snell 2005 (abstract); Boersma and others 2013",
+      "sources": ["s5", "s2"]
+    },
+    "close": {
+      "claim": "Penguins rearing chicks fed mostly within 1 km of the shore and spent, on average, 90% of their time under water less than 6 m down.",
+      "observed": "23 adults carrying recorders at three colonies on south-western Isabela, 2004 to 2005",
+      "source_text": "Steinfurth and others 2008",
+      "sources": ["s19"]
+    },
+    "crashes": {
+      "claim": "Penguin numbers crashed by 77% from 1982 to 1983 and by 65% from 1997 to 1998.",
+      "observed": "Census counts set beside sea temperature records, 1965 to 2004; the same falls come out of the counts for 1980 and 1983, and for 1997 and 1998",
+      "source_text": "Vargas and others 2006 (abstract, seen as a summary); Boersma and others 2013, table 16.3",
+      "sources": ["s6", "s2"]
+    },
+    "elnino": {
+      "claim": "In an El Niño the trade winds relax, the warm layer in the eastern Pacific deepens and the water brought to the surface carries fewer nutrients.",
+      "observed": "The standing explanation of El Niño from a research laboratory; not a finding about penguins",
+      "source_text": "NOAA Pacific Marine Environmental Laboratory",
+      "sources": ["s20"]
+    },
+    "starve": {
+      "claim": "Penguins weigh more when the sea is cold and less when it is warm, and in the worst warm spells they starve.",
+      "observed": "Weights and counts from a long series of visits; only the abstract was read",
+      "source_text": "Boersma 1998",
+      "sources": ["s7"]
+    },
+    "warmbreed": {
+      "claim": "Galápagos penguins were not seen to breed when the sea surface was above 25 °C.",
+      "observed": "Field observations from the 1970s, as the species chapter reports them",
+      "source_text": "Boersma 1978, as reported by Boersma and others 2013",
+      "sources": ["s2"]
+    },
+    "model": {
+      "claim": "A model puts the chance of the penguin dying out within 100 years at about 30%, and above 80% if strong El Niños became twice as common.",
+      "observed": "A computer model of the population, built on counts from 1970 to 2004; not a measurement; only the abstract was seen, as a summary",
+      "source_text": "Vargas and others 2007",
+      "sources": ["s8", "s2"]
+    },
+    "cool": {
+      "claim": "The pool of cold water west of the islands cooled by 0.8 °C over 33 years and spread north.",
+      "observed": "High-resolution sea surface temperatures, 1982 to 2014",
+      "source_text": "Karnauskas and others 2015",
+      "sources": ["s4"]
+    },
+    "built": {
+      "claim": "From 2010 to 2017, 32% of occupied nests were ones the project had built, although most penguins did not nest in those years; by November 2015 nine penguins had bred successfully in built nests.",
+      "observed": "Visits to built and natural nests with the national park; a project page, not a journal paper",
+      "source_text": "Ecosystem Sentinels, Galápagos Penguin Project; University of Washington, November 2015",
+      "sources": ["s9", "s17"]
+    },
+    "forecast": {
+      "claim": "Boersma said that as long as the penguins have a lot of good-quality nests, the population should build back up.",
+      "observed": "A scientist's expectation, not a measurement",
+      "source_text": "National Geographic, 13 October 2022",
+      "sources": ["s18"]
+    },
+    "earlier": {
+      "claim": "In 2015 Boersma said the penguins had never got back to their numbers of the 1970s: over 2,000 then, fewer than 1,000 now.",
+      "observed": "A statement in a university article; the method behind the two figures is not given",
+      "source_text": "University of Washington, November 2015",
+      "sources": ["s17"]
+    },
+    "cats": {
+      "claim": "At Caleta Iguana in 2005, it was calculated that one cat could raise the yearly death rate of adult penguins by 49%.",
+      "observed": "Predation recorded at one colony in one year and a calculation from it; the thesis behind it was not opened",
+      "source_text": "Steinfurth 2007, as reported by Boersma and others 2013",
+      "sources": ["s2"]
+    },
+    "found": {
+      "claim": "A malaria parasite new to the Galápagos was reported in its penguins in 2009, related to kinds that have killed penguins in zoos.",
+      "observed": "Blood parasite identified from its DNA; only the abstract was read",
+      "source_text": "Levin and others 2009",
+      "sources": ["s10"]
+    },
+    "blood": {
+      "claim": "Antibodies to malaria parasites were found in 97.2% of penguins' blood samples, and parasite DNA in 9.2%.",
+      "observed": "Blood from adults and juveniles, 2004 to 2009; only the abstract was read, and it gives no number of birds",
+      "source_text": "Palmer and others 2013",
+      "sources": ["s11"]
+    },
+    "toll": {
+      "claim": "In a model fitted to counts from 1998 to 2009, the version with no effect of the parasite fitted best, and a large yearly toll fitted badly.",
+      "observed": "A population model with infection added. Its abstract gives a plausible added death rate of up to 5 to 10% a year, one figure caption up to 15%",
+      "source_text": "Meile and others 2013",
+      "sources": ["s12"]
+    },
+    "later": {
+      "claim": "The national park estimated 1,940 penguins in 2020 and 2,094 in 2021, its highest since 2006.",
+      "observed": "Estimates for the main western colonies; a different kind of number from the boat counts in the chart",
+      "source_text": "Galápagos National Park Directorate",
+      "sources": ["s13", "s14"]
+    },
+    "low": {
+      "claim": "A census in 2024 counted 413 penguins, 96% of them adults and 1% juveniles.",
+      "observed": "Eight days by boat around Isabela, Fernandina and the Marielas islets; a count, not an estimate",
+      "source_text": "Galápagos National Park Directorate and Charles Darwin Foundation, 2024",
+      "sources": ["s15", "s1"]
+    },
+    "now": {
+      "claim": "On 10 December 2026, US forecasters gave better than an 81% chance that a strong or very strong El Niño lasts through January to March 2027.",
+      "observed": "A forecast, not a measurement",
+      "source_text": "NOAA Climate Prediction Center",
+      "sources": ["s16"]
+    },
+    "july": {
+      "claim": "In July 2026 a team counted 41 Galápagos penguins by eye and found no new young.",
+      "observed": "A short trip to Bartolomé, Isabela, Fernandina and Floreana, told by one team member; not a census",
+      "source_text": "Mongabay Latam, August 2026",
+      "sources": ["s22"]
+    }
+  },
+  "chapters": [
+    {
+      "id": "nests",
+      "h": "A hundred and twenty holes in the lava",
+      "ps": [
+        "The Galápagos are full of animals found nowhere else: [a lizard that feeds in the sea](place:marine-iguanas), a cormorant that cannot fly, and a small penguin, living almost on the Equator. {ev:nowhere}",
+        "In late September 2010 Dee Boersma, a penguin biologist from the University of Washington, worked along the islands' shores with Burr Heneman, the boat captain Godfrey Merlen and Merlen's crew. With the national park, they built 120 shady holes out of lava for penguins to nest in. {ev:nests} The sea was cold just then, and food was good. \"The question is will they find these new nest sites in time,\" Boersma said.",
+        "In time for what? When El Niño cuts the Galápagos penguin down, what decides how far it climbs back?"
+      ]
+    },
+    {
+      "id": "count",
+      "h": "A penguin that depends on cold water",
+      "ps": [
+        "A penguin can live here because the sea is colder than you would expect on the Equator. A current flowing east, deep down, is forced up against the western islands. This [upwelling](science-article:upwelling) feeds tiny drifting plants, which feed the chain up to the small fish that penguins eat. Nearly all the penguins live there. {ev:west} They hunt close to the shore and mostly in shallow water. {ev:close}",
+        "Counting them is hard. People in a small boat go along the shore, and a penguin in the water is easy to miss. {ev:seen} So a count is the number of birds seen, and an estimate is a reckoning of how many there are. The two cannot be compared.",
+        "The chart shows one series of boat counts from 1970 to 2009. It is not a perfect ruler: before 2005 the area covered, the boats, the weather and the people changed from count to count. Its authors judged that the penguin had likely fallen to less than half of its numbers of the 1970s, with about 1,500 to 4,700 left around 2009."
+      ],
+      "exhibit": {
+        "type": "line",
+        "title": "Penguins counted from a small boat, 1970 to 2009",
+        "unit": "penguins counted",
+        "min": 0,
+        "rows": [
+          ["1970", 1584], ["1971", 1931], ["1972", null], ["1973", null], ["1974", null], ["1975", null],
+          ["1976", null], ["1977", null], ["1978", null], ["1979", null], ["1980", 1720], ["1981", null],
+          ["1982", null], ["1983", 398], ["1984", 463], ["1985", 665], ["1986", 584], ["1987", null],
+          ["1988", null], ["1989", 692], ["1990", null], ["1991", null], ["1992", null], ["1993", 662],
+          ["1994", 873], ["1995", 844], ["1996", 933], ["1997", 1284], ["1998", 444], ["1999", 650],
+          ["2000", 802], ["2001", 780], ["2002", 848], ["2003", 770], ["2004", 858], ["2005", 1087],
+          ["2006", 1144], ["2007", 1009], ["2008", 877], ["2009", 1042]
+        ],
+        "alt": "A broken line of yearly penguin counts: high in the 1970s and 1980, a deep drop in 1983, a slow climb to 1997, another drop in 1998, then a climb to about a thousand",
+        "caption": "Counts, not the population: many birds are missed. In 1970 and 1971 part of the coast was not counted, and methods changed over the years; gaps are years with no figure listed. For 1984 the January count is shown. After Boersma and others 2013, table 16.3; the arrangement is ours.",
+        "source": "Boersma et al. 2013, Penguins: Natural History and Conservation, table 16.3"
+      }
+    },
+    {
+      "id": "nino",
+      "h": "First idea: El Niño",
+      "ps": [
+        "The two cliffs in the line have the same name. In an El Niño year the winds that normally pile warm water in the western Pacific slacken, and the warm layer in the east grows deeper. The water that rises around the Galápagos is then warm and poor in food. {ev:elnino}",
+        "Boersma's weights showed what that does to a bird. {ev:starve} Breeding stops too. {ev:warmbreed} In the two strong El Niños of 1982 to 1983 and 1997 to 1998, the counts collapsed. {ev:crashes} The falls may look worse than they were, because in warm years more penguins are away hunting and get missed.",
+        "The blows are clear. The climb is less so. After 1983 it took until the late 1990s to get partway back, and then came the second blow. The authors of the census study suggest that weak El Niños, which have become more frequent, also hold the birds back. A second study, by the same lead author, modelled the future. {ev:model} A model shows what would follow if its rules are right; it does not show that weak warm spells have been the brake."
+      ],
+      "verdicts": [
+        {
+          "idea": "Strong El Niños cut the penguins down",
+          "word": "Holds",
+          "scope": "Counted here, 1983 and 1998, with weights from the same islands."
+        },
+        {
+          "idea": "Frequent weak El Niños keep them down",
+          "word": "Open",
+          "scope": "Proposed from census counts; no test of it was read."
+        }
+      ],
+      "exhibit": {
+        "type": "bars",
+        "title": "Two El Niños",
+        "unit": "penguins counted from a small boat",
+        "max": 1800,
+        "rows": [
+          ["1980, before", 1720],
+          ["September 1983, after", 398],
+          ["1997, before", 1284],
+          ["1998, after", 444]
+        ],
+        "caption": "Falls of 77% and 65%, as Vargas and others 2006 give them. In El Niño years more birds are at sea and are missed. Counts from Boersma and others 2013, table 16.3.",
+        "source": "Boersma et al. 2013, table 16.3"
+      }
+    },
+    {
+      "id": "cold",
+      "h": "Second idea: more cold water is lifting them",
+      "ps": [
+        "If warm water knocks the penguin down, more cold water might lift it. In 2015 Kristopher Karnauskas and colleagues looked at sea temperatures measured from satellites and ships and found something unexpected in a warming world. {ev:cool} They put it down, probably, to long-term changes in how the ocean circulates along the Equator. The cooling was strongest along the northern edge of the cold pool.",
+        "Then they laid the penguin counts beside the temperatures. Penguins usually breed when the sea is between 15 and 22 °C, so cooler water ought to suit them. Numbers had risen over much the same years, and seemed to follow the strength of the upwelling more closely than the temperature itself.",
+        "This is two lines that rise together, not an experiment. A population climbing out of a crash can rise for reasons of its own, and the later counts also covered more coast. The cooling is measured. That it adds penguins is the authors' proposal. Nor does a cooler average stop a warm year from arriving."
+      ],
+      "verdicts": [
+        {
+          "idea": "Stronger upwelling is bringing them back",
+          "word": "Open",
+          "scope": "The cooling is measured, 1982 to 2014; its effect on penguin numbers is proposed."
+        }
+      ]
+    },
+    {
+      "id": "room",
+      "h": "Third idea: too few shady nests",
+      "ps": [
+        "Suppose the fish come back. A pair still needs a place for its eggs, out of the Sun: a crack or a tube in the lava. Some old nest sites have been lost to erosion and volcanoes, and the species' specialists wrote that breeding may be limited by a lack of good ones. That was the reason for the 120 holes of 2010.",
+        "Did the birds use them? Yes. By November 2015, nine penguins had bred successfully in them. {ev:built}",
+        "Using a nest is not the same as there being more penguins. A bird in a new hole might otherwise have found an old one. We found no published comparison with similar shores where nothing was built, and no change in the population that can be put down to the nests. In 2022 Boersma told National Geographic that with enough good nests the population should build back up. {ev:forecast} That is a forecast, and a fair one to test."
+      ],
+      "verdicts": [
+        {
+          "idea": "A shortage of good nests limits the climb",
+          "word": "Open",
+          "scope": "Use of built nests was seen, here; a rise in numbers because of them was not tested."
+        }
+      ]
+    },
+    {
+      "id": "hunters",
+      "h": "Fourth idea: animals that people brought",
+      "ps": [
+        "A good nest is no help if something gets into it. People carried rats, cats and dogs to the islands, and these kill chicks; cats and dogs can kill grown penguins too. That is why the new nests were placed on shores without them. The centre of penguin breeding has even moved: from the Marielas islets, where rats arrived in the 1990s, to Caleta Iguana on Isabela, where dogs had been removed. The specialists think rats likely caused the move, and clearing dogs likely helped.",
+        "The clearest number comes from one colony. {ev:cats} It is a calculation for one place and one year, not a count of penguins lost across the islands.",
+        "There has been action too. Rats that reached the Marielas in the 1990s were removed, and dogs were cleared from south-west Isabela. On its census trip of 2021 the park also worked against introduced animals in the colonies. We found nothing that measures how many more penguins there are as a result. The specialists also list introduced predators among the causes of the long fall, without saying how big a share."
+      ],
+      "verdicts": [
+        {
+          "idea": "Introduced predators hold the numbers down",
+          "word": "Open",
+          "scope": "Harm recorded and calculated at one colony, 2005; the effect on the whole population was not measured."
+        }
+      ]
+    },
+    {
+      "id": "parasite",
+      "h": "Fifth idea: a new disease",
+      "ps": [
+        "The last suspect would be invisible from a boat. {ev:found} A mosquito that people had brought could pass it on, and in Hawaii another kind of bird malaria has helped wipe out native species.",
+        "Researchers also tested penguins' blood. Antibodies show that a body has met something before; DNA shows that it is there now, in a form the test can catch. {ev:blood} The authors read this as wide exposure and few deaths, with some infections probably slipping past the DNA test.",
+        "Another team added infection to the model of the population and compared it with the counts. {ev:toll} They also caught ten birds again that carried parasite DNA both times; five of them lived at least three more years.",
+        "So a heavy yearly toll does not fit. A small one could still matter over a century, the modellers warned, and no blood study that we saw covers a strong El Niño, when a hungry bird might not hold the parasite in check."
+      ],
+      "verdicts": [
+        {
+          "idea": "Malaria held the numbers down, 1998 to 2009",
+          "word": "Weakened",
+          "scope": "Blood measured and counts modelled, here; a small toll is not excluded."
+        },
+        {
+          "idea": "Malaria kills birds that El Niño has starved",
+          "word": "Open",
+          "scope": "Proposed; we found no test."
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "h": "Since then",
+      "ps": [
+        "In 2015 Boersma said the penguins had never got back to their numbers of the 1970s. {ev:earlier} Later the park reported a rise. {ev:later} Those are estimates, not boat counts, so they do not join the line above, and cannot say whether the penguin has recovered.",
+        "Then the sea warmed again. {ev:low} That is one trip's count, not an estimate, and cannot measure a fall from the figures above. The foundation says the lack of young is likely linked to the El Niño of 2023 to 2024. And another is here. {ev:now} In July 2026, in water of 25 and 26 °C, Boersma's team counted 41 penguins on a short trip, saw no new young and found one young bird dead. {ev:july} A short trip is not a census.",
+        "Other worries have had even less testing. A small range and repeated crashes have probably left the birds with very little genetic variety, which may make a new disease harder to resist. Boersma has pointed to fishing for the small fish they eat. Gill nets have been seen to kill penguins, and an oil spill would be a threat."
+      ]
+    },
+    {
+      "id": "settle",
+      "h": "What would settle it",
+      "ps": [
+        "The species' specialists asked in 2013 for a cheap, sturdy way to follow the population, along with its food, its health and its breeding. To answer the question here, we would add this: mark birds and follow them through this El Niño and the years after it; compare shores with and without built nests, and with and without cats; and count the same way every time. A [tag on each bird](science-article:tracking) says which one came back.",
+        "What is known is that a strong El Niño starves penguins and cuts their numbers. What is not known is what sets the height of the climb afterwards. More cold water, fewer warm spells, more nests, fewer hunters and good health could each play a part, and none has yet been shown to decide it."
+      ],
+      "exhibit": {
+        "type": "scorecard",
+        "title": "The ideas, one by one",
+        "caption": "Our summary of the studies cited below, not a table from any one of them."
+      }
+    }
+  ],
+  "follow": {
+    "atlas": [
+      { "kind": "place", "id": "galapagos-penguins", "text": "Galápagos penguins" },
+      { "kind": "place", "id": "marine-iguanas", "text": "Marine iguanas, also starved by El Niño" },
+      { "kind": "place", "id": "galapagos-hammerheads", "text": "Hammerheads in the north of the same islands" }
+    ],
+    "science": [
+      { "kind": "science-article", "id": "upwelling", "text": "Upwelling" },
+      { "kind": "science-article", "id": "sst", "text": "Sea surface temperature and the anomaly" },
+      { "kind": "science-article", "id": "heatwaves", "text": "Marine heatwaves" },
+      { "kind": "science-article", "id": "tracking", "text": "Tagging and tracking animals" }
+    ],
+    "data": [
+      { "kind": "view", "id": "pulse", "text": "The sea's temperature today, on Pulse" }
+    ]
+  },
+  "sources": [
+    { "id": "s1", "label": "Charles Darwin Foundation, December 2024: penguins and cormorants", "kind": "institute", "url": "https://www.darwinfoundation.org/en/news/all-news-stories/science-behind-conservation-penguins-and-cormorants/" },
+    { "id": "s2", "label": "Boersma et al. 2013, Galápagos Penguin, in Penguins: Natural History and Conservation", "kind": "paper", "url": "https://assets.peregrinefund.org/docs/pdf/research-library/2013/2013-Boersma-Galapagos-penguins.pdf" },
+    { "id": "s3", "label": "University of Washington News, October 2010: new nests for Galápagos penguins", "kind": "institute", "url": "https://www.washington.edu/news/2010/10/19/biologist-hopes-new-condos-will-help-galapagos-penguins-stave-off-extinction/" },
+    { "id": "s4", "label": "Karnauskas et al. 2015, Geophysical Research Letters: the growing cold pool", "kind": "paper", "url": "https://doi.org/10.1002/2015GL064456" },
+    { "id": "s5", "label": "Vargas, Lougheed and Snell 2005, Ibis: population size and trends (abstract)", "kind": "paper", "url": "https://doi.org/10.1111/j.1474-919x.2005.00412.x" },
+    { "id": "s6", "label": "Vargas et al. 2006, Biological Conservation: El Niño and the penguin (abstract, summarised)", "kind": "paper", "url": "https://ora.ox.ac.uk/objects/uuid:7cd61751-428c-4205-ba69-c4e617efac1d" },
+    { "id": "s7", "label": "Boersma 1998, Condor: El Niño and La Niña (abstract)", "kind": "paper", "url": "https://doi.org/10.2307/1370265" },
+    { "id": "s8", "label": "Vargas et al. 2007, Biological Conservation: a population model (abstract, summarised)", "kind": "paper", "url": "https://doi.org/10.1016/j.biocon.2007.02.005" },
+    { "id": "s9", "label": "Ecosystem Sentinels: Galápagos Penguin Project", "kind": "institute", "url": "https://ecosystemsentinels.org/galapagos-penguin-project/" },
+    { "id": "s10", "label": "Levin et al. 2009, Biological Conservation: the parasite found (abstract)", "kind": "paper", "url": "https://doi.org/10.1016/j.biocon.2009.06.017" },
+    { "id": "s11", "label": "Palmer et al. 2013, Journal of Parasitology: antibodies (abstract)", "kind": "paper", "url": "https://doi.org/10.1645/12-57.1" },
+    { "id": "s12", "label": "Meile et al. 2013, The Auk: the parasite in a population model", "kind": "paper", "url": "https://doi.org/10.1525/auk.2013.12147" },
+    { "id": "s13", "label": "Galápagos National Park: the 2020 census (in Spanish)", "kind": "agency", "url": "https://galapagos.gob.ec/censo-de-pinguinos-y-cormoranes-no-voladores-de-galapagos-registro-cifra-record/" },
+    { "id": "s14", "label": "Galápagos National Park: the 2021 census (in Spanish)", "kind": "agency", "url": "https://galapagos.gob.ec/censo-de-pinguinos-revela-aumento-de-la-poblacion/" },
+    { "id": "s15", "label": "Galápagos National Park: the 2024 census (in Spanish)", "kind": "agency", "url": "https://galapagos.gob.ec/413-pinguinos-y-762-cormoranes-fueron-contabilizados-en-un-censo-poblacional-realizado-por-el-parque-nacional-galapagos/" },
+    { "id": "s16", "label": "NOAA Climate Prediction Center, 10 December 2026: El Niño discussion", "kind": "agency", "url": "https://cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml" },
+    { "id": "s17", "label": "University of Washington, November 2015: the Galápagos penguins and photographs", "kind": "institute", "url": "https://sustainability.uw.edu/blog/2015-11/photos-may-be-key-saving-endangered-galapagos-penguins" },
+    { "id": "s18", "label": "National Geographic, October 2022: the penguins' breeding season", "kind": "report", "url": "https://www.nationalgeographic.com/animals/article/galapagos-penguin-sees-a-glimmer-of-hope" },
+    { "id": "s19", "label": "Steinfurth et al. 2008, Endangered Species Research: foraging ranges and dive depths", "kind": "paper", "url": "https://doi.org/10.3354/esr00046" },
+    { "id": "s20", "label": "NOAA Pacific Marine Environmental Laboratory: what is El Niño", "kind": "agency", "url": "https://www.pmel.noaa.gov/elnino/what-is-el-nino" },
+    { "id": "s21", "label": "Wikelski and Nelson 2004, Iguana: conservation of the marine iguana", "kind": "paper", "url": "https://journals.ku.edu/iguana/article/download/17148/15423/41559" },
+    { "id": "s22", "label": "Mongabay Latam, 18 August 2026: interview on the July expedition (in Spanish)", "kind": "report", "url": "https://es.mongabay.com/2026/08/fenomeno-el-nino-pinguinos-galapagos-no-van-sobrevivir-entrevista/" }
+  ]
+}
