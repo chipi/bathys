@@ -152,21 +152,21 @@
   },
   "plate-hammer": {
     "file": "img/graphics/plate-hammer.png",
-    "aspect": 2.429,
+    "aspect": 1.875,
     "style": "ink and wash",
     "name": "Scalloped hammerhead",
     "sci": "Sphyrna lewini",
-    "look": "A wide, flat head with a scalloped front edge and an eye at each tip.",
+    "look": "A wide, flat head with a scalloped front edge and an eye at each tip, seen here from in front and above.",
     "tool": "image model",
     "licence": "CC BY 4.0",
-    "date": "2026-12-24",
+    "date": "2026-12-26",
     "reference": {
       "file": "Scalloped hammerhead (Duane Raver).png",
       "url": "https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead_(Duane_Raver).png",
       "licence": "Public domain"
     },
     "modifications": [
-      "Repaired on 2026-12-26: see-through patches inside the shark, left by the removal of the paper ground, are filled with the paper colour. The drawing is unchanged."
+      "Drawn again on 2026-12-26; the paper ground removed and the drawing cropped to the animal."
     ]
   },
   "plate-sardine": {
@@ -560,14 +560,14 @@
   },
   "plate-iguana": {
     "file": "img/graphics/plate-iguana.png",
-    "aspect": 3.163,
+    "aspect": 3.797,
     "style": "ink and wash",
     "name": "Marine iguana",
     "sci": "Amblyrhynchus cristatus",
     "look": "A blunt, armoured head, a crest of spines and a long tail flattened from side to side.",
     "tool": "image model",
     "licence": "CC BY 4.0",
-    "date": "2026-12-24",
+    "date": "2026-12-26",
     "reference": {
       "file": "Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)",
       "url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(A._c._cristatis),_male,_Fernandina_Island.jpg",

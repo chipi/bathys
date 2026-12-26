@@ -182,11 +182,11 @@
     "correction": "Corrected on 2026-12-26 from the drawing of 2026-12-24: the flukes are redrawn edge-on, as a whale's flukes lie flat. Made by editing the earlier drawing with an instruction that names only this fault and asks for everything else to stay as it is (D117)."
   },
   "plate-hammer": {
-    "model": "nano_banana_3",
-    "job_id": "bc43ef26-7fb0-4836-937d-329b8640dcf9",
-    "prompt": "Scientific illustration of a single adult scalloped hammerhead shark (Sphyrna lewini) in side profile swimming left, with the head turned slightly toward the viewer so the wide flat hammer-shaped head is clearly visible, mouth closed, whole animal in frame with clear margin. Fine dark ink line drawing with a restrained two-colour wash: deep ocean blue-grey for the body and a soft pale teal for highlights, pale belly, in the manner of a modern editorial natural-history plate. Anatomically accurate, with exactly these fins and no others: one tall pointed first dorsal fin above the pectoral fins, one small second dorsal fin near the tail, a pair of long sickle-shaped pectoral fins, a pair of small pelvic fins, one small anal fin below the second dorsal fin, and a tail with a very long upper lobe and a short lower lobe. Five gill slits. The front edge of the head is arched with a central notch and scalloped indentations, an eye at each tip. Plain flat cream paper background (#f4efe4). No text, no labels, no border, no cast shadow, no water.",
-    "check": "First and second dorsal fins, pectoral, pelvic and anal fins, long upper tail lobe, five gill slits: match. The head is turned toward the viewer on purpose; its scalloped edge is faint.",
-    "checked_by": "A language model, by eye against the reference; the owner's review is pending",
+    "model": "gpt_image_2_6",
+    "job_id": "ac6813b2-9b5d-4ded-9efc-b25db217d84f",
+    "prompt": "A written brief only, no input picture: the species in the named view, ink line and two-colour wash, the anatomy listed feature by feature, plain cream ground, no text.",
+    "check": "Drawn again (D165) and chosen by the owner, 2026-12-26, against the independent check's verdict of do not use. The check's faults, which stand: the middle of the head's front edge juts forward as a point where the species has a notch; three small fins sit in a row under the rear body where the two pelvic fins lie side by side; a toothed mouth shows in a view from above; the second dorsal fin lacks its long rear tip. Passes: the hammer with an eye at each tip, the scalloped edge, the fin count, five gill slits. The head is drawn 0.59 of the length in a foreshortened view, against 0.24 to 0.30 published.",
+    "checked_by": "An independent reader, 2026-12-26; the owner chose the drawing",
     "modifications": [
       "cream ground removed",
       "cropped to the animal",
@@ -197,12 +197,17 @@
       "url": "https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead_(Duane_Raver).png",
       "licence": "Public domain"
     },
-    "repair": "2026-12-26: see-through patches inside the animal, left by the removal of the paper ground, filled with the paper colour. Independent check: no holes on a dark ground; a pale fringe about one pixel wide remains along the outline.",
-    "correction_attempt": {
-      "job_id": "23f5659a-026a-4432-b026-74c47a81ec17",
-      "date": "2026-12-26",
-      "result": "Not used. Asked for a head that reads as a wide crosswise blade with an eye at each tip; the result's head is unchanged in shape. The earlier drawing stays in use."
-    }
+    "earlier": {
+      "job_id": "bc43ef26-7fb0-4836-937d-329b8640dcf9",
+      "check": "First and second dorsal fins, pectoral, pelvic and anal fins, long upper tail lobe, five gill slits: match. The head is turned toward the viewer on purpose; its scalloped edge is faint.",
+      "repair": "2026-12-26: see-through patches inside the animal, left by the removal of the paper ground, filled with the paper colour. Independent check: no holes on a dark ground; a pale fringe about one pixel wide remains along the outline.",
+      "correction_attempt": {
+        "job_id": "23f5659a-026a-4432-b026-74c47a81ec17",
+        "date": "2026-12-26",
+        "result": "Not used. Asked for a head that reads as a wide crosswise blade with an eye at each tip; the result's head is unchanged in shape. The earlier drawing stays in use."
+      }
+    },
+    "other_attempts": "2026-12-26: two more on the first model and one more on this one were not used."
   },
   "plate-sardine": {
     "model": "nano_banana_3",
@@ -596,14 +601,13 @@
     }
   },
   "plate-iguana": {
-    "model": "nano_banana_3",
-    "job_id": "57c68702-931e-4953-9d55-099845914308",
-    "prompt": "Scientific illustration of a single adult male Galápagos marine iguana in exact side profile, ink and watercolour wash, with the anatomy from the research note's paragraph for the illustrator; cream ground, no text.",
-    "check": "Redrawn after review with a longer tail. Blunt square snout, knobbed pale crown, crest tallest on the neck, throat folds, clawed sprawled legs: match the photographs. The tail is now longer than head and body; it still reads only slightly deeper than round.",
-    "checked_by": "A language model, by eye against the reference photographs after an independent review; the redraw itself has had no second review",
+    "model": "gpt_image_2_6",
+    "job_id": "4cf4eb1a-c651-4b30-a991-e702ff9a98a9",
+    "prompt": "A written brief only, no input picture: the species in the named view, ink line and two-colour wash, the anatomy listed feature by feature, plain cream ground, no text.",
+    "check": "Drawn again (D165) and chosen by the owner, 2026-12-26. Independent check: use with a note. Blunt snout, pale knobbed crown, crest tallest on the neck, throat folds, sprawled clawed legs: pass. The tail measures about 1.35 times head and body (1.23 to 1.48 by where its base is placed), against about 1.5 published; the hind foot shows five claws, each front foot four with a ridge that may be the fifth; the crest along the back is lower than in the photograph. The line is thinner and the scales denser than on the other plates.",
+    "checked_by": "An independent reader, 2026-12-26; the owner chose the drawing",
     "modifications": [
       "cream ground removed",
-      "specks removed",
       "cropped to the animal",
       "resized to 1800 px wide"
     ],
@@ -612,16 +616,21 @@
       "url": "https://commons.wikimedia.org/wiki/File:Marine_Iguana_(A._c._cristatis),_male,_Fernandina_Island.jpg",
       "licence": "CC BY-SA 3.0"
     },
-    "correction_attempt": {
-      "job_id": "7543b856-0a77-47cc-a435-9f5be1a25847",
-      "date": "2026-12-26",
-      "result": "Not used. Asked to lengthen and flatten the tail; the result's tail is flatter and carries its crest, but its length is still about 1.1 times head and body, against about 1.5 from published lengths. The earlier drawing stays in use."
+    "earlier": {
+      "job_id": "57c68702-931e-4953-9d55-099845914308",
+      "check": "Redrawn after review with a longer tail. Blunt square snout, knobbed pale crown, crest tallest on the neck, throat folds, clawed sprawled legs: match the photographs. The tail is now longer than head and body; it still reads only slightly deeper than round.",
+      "correction_attempt": {
+        "job_id": "7543b856-0a77-47cc-a435-9f5be1a25847",
+        "date": "2026-12-26",
+        "result": "Not used. Asked to lengthen and flatten the tail; the result's tail is flatter and carries its crest, but its length is still about 1.1 times head and body, against about 1.5 from published lengths. The earlier drawing stays in use."
+      },
+      "correction_attempt_2": {
+        "job_id": "e1553362-d6be-4d8e-bd97-5f8959a78bed",
+        "date": "2026-12-26",
+        "result": "Not used. Asked for a tail one and a half times head and body; measured on the result the tail is about 1.2 times. Second miss on the same fault; the earlier drawing stays in use."
+      }
     },
-    "correction_attempt_2": {
-      "job_id": "e1553362-d6be-4d8e-bd97-5f8959a78bed",
-      "date": "2026-12-26",
-      "result": "Not used. Asked for a tail one and a half times head and body; measured on the result the tail is about 1.2 times. Second miss on the same fault; the earlier drawing stays in use."
-    }
+    "other_attempts": "2026-12-26: two more on the first model and one more on this one were not used."
   },
   "iguana": {
     "model": "nano_banana_3",
