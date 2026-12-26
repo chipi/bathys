@@ -15,6 +15,8 @@ from typing import Callable, Iterator, Optional, Sequence
 
 from sqlalchemy import func, select
 
+from . import obs
+
 logger = logging.getLogger(__name__)
 
 FAIL_FIRST_ENV = "OCEAN_TEST_FAIL_FIRST_ATTEMPT"
@@ -125,12 +127,14 @@ def run_range(job: Job, periods: Sequence[date], batch: int = BATCH) -> RangeRun
         with job_lock(job.name) as got:
             if not got:
                 logger.info("job %s: another process is running it", job.name)
+                obs.not_started(len(todo) - start)
                 return RangeRun(done, left=todo[start:], held=True)
             close_stale(job.name)
             for at, period in enumerate(todo[start : start + batch], start):
                 try:
                     done[period] = _attempts(job, fire, period)
                 except Exception as exc:
+                    obs.not_started(len(todo) - at - 1)
                     return RangeRun(done, left=todo[at:], failed=period, error=_short(exc))
     return RangeRun(done)
 
@@ -154,8 +158,14 @@ def run(job: Job, periods: Sequence[date]) -> Optional[tuple[date, int]]:
 
 
 def _attempts(job: Job, fire: Fire, period: date) -> int:
+    with obs.stage(job.name, period) as stage:
+        return stage.done(_retry(job, fire, period, stage))
+
+
+def _retry(job: Job, fire: Fire, period: date, stage: obs.Stage) -> int:
     attempt = 1
     while True:
+        stage.attempts = attempt
         row_id, record = _open(job, fire, period, attempt)
         try:
             if attempt == 1 and os.environ.get(FAIL_FIRST_ENV):

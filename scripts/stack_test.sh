@@ -44,6 +44,8 @@ started=1
 make test-db-up
 
 unset PODCAST_DATABASE_PIPELINE_RW_URL
+# No developer's settings file: a test server reports nowhere.
+export PODCAST_DEV_OBS_ENV=0
 export PODCAST_DATABASE_URL=postgresql://bathys:local-only@127.0.0.1:55434/bathys_test
 export PODCAST_DB_PLANE=player OCEAN_DATA_DIR=$work/data APP_DATA_DIR=$work/app
 ocean/.venv/bin/python -m podcast_scraper.cli db upgrade --plane player

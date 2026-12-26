@@ -7,7 +7,12 @@ name = "bathys-ocean"
 version = "0.0.1"
 description = "Bathys: the ocean extension of the platform (tables, routes, jobs)"
 requires-python = ">=3.12"
-dependencies = ["httpx>=0.28.1,<1.0.0", "numpy", "xarray", "netcdf4", "scipy>=1.18.1,<2.0.0"]
+dependencies = ["httpx>=0.28.1,<1.0.0", "numpy", "xarray", "netcdf4", "scipy>=1.18.1,<2.0.0",
+  # Traces of the server's requests and queries. The tracer and the error tracker come with the
+  # platform's `otel` and `sentry` extras, which the install lines name.
+  "opentelemetry-instrumentation-fastapi>=0.67b2,<1.0.0",
+  "opentelemetry-instrumentation-sqlalchemy>=0.67b2,<1.0.0",
+  "opentelemetry-instrumentation-psycopg>=0.67b2,<1.0.0"]
 
 [project.entry-points."podcast_scraper.extensions"]
 ocean = "bathys_ocean:EXTENSION"

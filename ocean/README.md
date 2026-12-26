@@ -17,7 +17,7 @@ serves the site too; `make serve-stop` stops it and `make refresh` runs the dail
 ```bash
 cd ocean
 uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python "$PLATFORM" \
+uv pip install --python .venv/bin/python "$PLATFORM[sentry,otel]" \
   "fastapi>=0.141.1,<0.142.0" "uvicorn[standard]>=0.49.0,<1.0.0" \
   "prometheus-fastapi-instrumentator>=8.0.1,<9.0.0" "apscheduler>=3.11.2,<4.0.0" \
   "httpx>=0.28.1,<1.0.0" python-multipart pytest
@@ -63,6 +63,37 @@ repository root, at 100 columns. No Python type checker runs.
 
 The database password in `compose.yml` is for the local container only and protects nothing.
 No provider data is committed: downloads go to `.data/`, which is ignored.
+
+## What it reports
+
+The server and the data commands report through the platform, as its other products do. Nothing leaves the
+machine until a setting names a destination. `make serve` ends with one line per signal, saying whether it is
+reporting and, if not, why; it names settings and never prints a value.
+
+| Signal | Sent when | Without that |
+|---|---|---|
+| Log lines | never from here | `.build/serve/server.log`, and each command's own output |
+| Run events | `PODCAST_LOGS_PUSH_URL` | printed with the command's log lines |
+| Errors | `PODCAST_SENTRY_DSN_API` (server), `PODCAST_SENTRY_DSN_PIPELINE` (commands) | the log |
+| Traces | `OTEL_TRACES_EXPORTER=otlp` and `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` | none |
+| Metrics | `PODCAST_METRICS_PUSH_URL` | the server's own `/metrics`, which the edge does not forward |
+| Health | always | `/api/health/ready` on the server's port |
+
+The values come from the operator's private settings file, `ocean/.env.obs.dev`, which git ignores;
+`ocean/.env.obs.dev.example` names the settings with empty values. The platform loads that file by itself, and
+`PODCAST_DEV_OBS_ENV=0` skips it, as the tests do.
+
+`make serve` and `make refresh` set the rest, and a value of your own wins: `PODCAST_ENV=dev`, the service name
+`OTEL_SERVICE_NAME` (`bathys-api` for the server, `bathys-pipeline` for commands), `OTEL_RESOURCE_ATTRIBUTES`
+(environment, the namespace `bathys`, the version), `PODCAST_RELEASE` (`sha-` and the checkout's commit),
+`PODCAST_METRICS_ENABLED=1`, `PODCAST_OBS_PORT` and `PODCAST_RUN_TRIGGER=manual`. A running server keeps what it
+started with.
+
+Every command of the extension emits `pipeline_run.started`, `pipeline_run.completed` (status, duration and, on
+failure, the error class) and `run_timing`, under the platform pipeline's event names. A job adds one
+`pipeline_stage` for each period it works on, and a period that fails after its retries goes to the error
+tracker too. The commands of one `make refresh` carry the same `refresh_id`. The picture and site steps of the
+script report as runs named `pictures` and `site`.
 
 ## Jobs
 

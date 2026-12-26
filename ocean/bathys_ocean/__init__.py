@@ -32,9 +32,21 @@ def _job_kinds() -> dict:
 
 
 def _cli() -> dict:
-    from . import argo, climatology, curated, datasets, dayfile, jobs, load, measure, series, worker
+    from . import (
+        argo,
+        climatology,
+        curated,
+        datasets,
+        dayfile,
+        jobs,
+        load,
+        measure,
+        obs,
+        series,
+        worker,
+    )
 
-    return {
+    commands = {
         "argo-index": CliCommand(parse=argo.parse, run=argo.run_cli),
         "day-file": CliCommand(parse=dayfile.parse, run=dayfile.run_cli),
         "dataset-show": CliCommand(parse=datasets.parse, run=datasets.run_cli),
@@ -47,6 +59,7 @@ def _cli() -> dict:
         "heatwave-measure": CliCommand(parse=measure.parse, run=measure.run_cli),
         "datasets-export": CliCommand(parse=datasets.parse_export, run=datasets.run_export_cli),
     }
+    return obs.observed(commands)
 
 
 EXTENSION = Extension(
