@@ -9,6 +9,8 @@ export type Frame =
 			focal?: [number, number];
 			credit: string;
 			source?: string;
+			// A drawing of its kind stands where the entry has no picture of its own.
+			standIn?: true;
 	  }
 	| { type: 'art'; icon: string; alt: string }
 	| null;
@@ -110,5 +112,7 @@ export interface EntryView {
 	missions: MissionRow[];
 	looseMissions: string[];
 	recorded: boolean;
+	// The file holds a placeholder where the entry's text should be.
+	noEntry?: true;
 	sources: { id: string; label: string; url: string; host: string; kind?: string }[];
 }

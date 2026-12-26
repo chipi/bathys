@@ -27,5 +27,7 @@ export const live = {
 	shareMade: (period: string) =>
 		`Worked out by Bathys from the provider’s daily sea surface temperature, by the 2016 definition, against ${period}. It can change once, when the provider’s final file replaces a preliminary one.`,
 	licence: (licence: string) => `Licence: ${licence}`,
-	provider: 'The source file'
+	provider: 'The source file',
+	citation: 'citation and licence',
+	citationShown: 'Citation and licence'
 } as const;

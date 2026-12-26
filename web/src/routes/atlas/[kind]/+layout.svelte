@@ -93,8 +93,10 @@
 	let last: string | undefined;
 	afterNavigate(async () => {
 		await tick();
-		if (open) document.querySelector<HTMLElement>('.cat-panel .cp-close')?.focus();
-		else if (last) {
+		// The Lens's switch changes the address and not the entry: the focus stays where it is.
+		if (open) {
+			if (open !== last) document.querySelector<HTMLElement>('.cat-panel .cp-close')?.focus();
+		} else if (last) {
 			document.querySelector<HTMLElement>(`[data-id="${last}"]`)?.focus({ preventScroll: true });
 		}
 		last = open;

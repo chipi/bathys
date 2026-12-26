@@ -2,6 +2,7 @@
 	import { strongAreas, type ListedEvent, type OceanEvents } from '#lib/api.ts';
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
 	import { position, shortDay, squareKm, years } from '#lib/components/ui/format.ts';
+	import Citation from '#lib/components/ui/Citation.svelte';
 	import StateMark from '#lib/components/ui/StateMark.svelte';
 	import { heatwave as words, live, pulse } from '#lib/strings/index.ts';
 
@@ -34,7 +35,8 @@
 			state: answer.state,
 			day: shortDay(answer.open_on),
 			against: live.against(years(answer.baseline)),
-			sources: [...new Set(used.map((r) => `${r.dataset_id} · ${r.credit_text}`))],
+			records: used,
+			sources: [...new Set(used.map((r) => r.dataset_id))],
 			early: used.some((record) => record.product_state === 'preliminary')
 		};
 	});
@@ -87,6 +89,7 @@
 		{#if shown.early}· {live.preliminary}{/if}
 		{#if shown.state === 'late'}· {words.late}{/if}
 	</p>
+	{#if shown.records.length}<Citation records={shown.records} named />{/if}
 	{#if !shown.events.length}
 		<p>{words.none(shown.day)}</p>
 	{:else}

@@ -4,6 +4,7 @@
 	import Chapter from '#lib/components/stories/Chapter.svelte';
 	import Evidence from '#lib/components/stories/Evidence.svelte';
 	import FollowLinks from '#lib/components/stories/FollowLinks.svelte';
+	import Todo from '#lib/components/ui/Todo.svelte';
 	import { stories as words } from '#lib/strings/index.ts';
 	import type { PageData } from './$types';
 
@@ -53,7 +54,7 @@
 				</figcaption>
 			</figure>
 		{:else if !story.picture}
-			<p class="sc-stub stamp">{words.noOpening}</p>
+			<p><Todo note="storyOpening" /></p>
 		{/if}
 		<div class="s-open-t">
 			<p class="label s-meta">{words.story} · {story.collection}</p>
@@ -64,6 +65,7 @@
 					story.published
 				)}{story.reviewedOn ? '' : ` · ${words.draft}`}
 			</p>
+			{#if !story.reviewedOn}<Todo note="review" />{/if}
 		</div>
 	</header>
 	<nav class="s-chapters" aria-label={words.chapterNav}>

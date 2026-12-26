@@ -43,8 +43,6 @@ export const science = {
 	rail: 'Science sections',
 	badge: '101',
 	firstLesson: (subject: string) => `${subject}, the first lesson`,
-	openerStub: 'This section’s 101 is being written',
-	toWrite: 'to write',
 	articles: 'Science articles',
 	neighbours: 'Other science sections',
 	moreIn: (section: string) => `More in ${section}`,
@@ -62,8 +60,7 @@ export const science = {
 	sources: 'Sources',
 	reviewed: (date: string) =>
 		`Checked ${date}. Drafted with a language model from these sources and reviewed by an independent scientific reviewer (ADR-002).`,
-	unreviewed:
-		'Drafted with a language model from these sources; a draft, not yet reviewed (ADR-002).',
+	unreviewed: 'Drafted with a language model from these sources; a draft (ADR-002).',
 	light: {
 		colours: [
 			{ name: 'red', colour: '#ff5a4a', bar: '5%', gone: 15 },

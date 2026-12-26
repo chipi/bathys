@@ -1,6 +1,6 @@
 # UXS-005 — Pulse and an event's page
 
-> **Status** · Draft v0.5 · 2026-12-26  
+> **Status** · Draft v0.6 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/pulse.html`, `event.html`, `mockup.js`,
 > `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/pulse · IA §url-structure · IA §shell-regions · IA §state-persistence ·
@@ -115,7 +115,7 @@ An event, 960px and up
 | Orbit | From 900px: three columns, the globe in the middle (320 to 420px), 32px apart, vertically centred. The left pair of figures is right-aligned. The upper figure of each side rises and the lower drops by 30% of its height, so the four sit around the disc. Below 900px: the globe first, then the four figures two to a row. |
 | A figure with no cleared source | It is absent: no greyed box, no dash, no empty place held for it (D19). |
 | Two figures | From 900px both stand in the left column, right-aligned, one raised and one dropped as before; the globe keeps the middle column and the right column is empty. Below 900px the globe comes first, then the two figures in one row. |
-| Figure | Label; the value at `clamp(2rem, 4vw, 2.8rem)`, in the display family at weight 300 with tabular numerals; the change in mono 0.82rem `--muted`; the stamp in mono 13px `--muted`: the state mark of UXS-003 (D35), then "as of date · source". A figure that depends on the baseline ends its stamp "against 1982–2011" or "against 1991–2020" (D37). |
+| Figure | Label; the value at `clamp(2rem, 4vw, 2.8rem)`, in the display family at weight 300 with tabular numerals; the change in mono 0.82rem `--muted`; the stamp in mono 13px `--muted`: the state mark of UXS-003 (D35), then "as of date · source", the source the short name of the dataset, which opens the evidence drawer (UXS-003, D206). A figure that depends on the baseline ends its stamp "against 1982–2011" or "against 1991–2020" (D37). |
 | Baseline switch | A label in mono capitals 0.7rem `--muted` ("Heatwaves against" on Pulse, "Measured against" on an event), then two pills like the range control's: 1982–2011 and 1991–2020. 1982–2011 is pressed when a page opens (D59). It wraps as a whole where there is no room. |
 | Anomaly globe | The render clipped to a circle, warm and cool washes over it at 75% opacity with soft edges, an amber halo around it. Under it the legend (title naming the baseline, 8px bar, three ticks) and a caption with product, day, grid and the render's credit, each at most 320px wide and centred. |
 | Events head | "Events", the count of open events in the stamp style, and the baseline switch. The count is the count against the chosen baseline. |
@@ -194,7 +194,7 @@ part of this has been verified against the mock-up, which draws neither.
   baselines article, beside the same chart as the temperature's, in per cent, over the range chosen above, with no
   switch of series. From 900px the figure stands left of the chart; below, the chart comes first.
 - "Strong heatwave areas": a line saying that moderate heatwaves are not listed and why; a stamp with the state mark,
-  the day, the baseline, dataset and credit; the count; then one row for each area, the largest first: its centre in
+  the day, the baseline and the short name of the dataset, then the citation and licence in a disclosure (UXS-003); the count; then one row for each area, the largest first: its centre in
   degrees in mono 0.95rem, and under it in the stamp style "Since date · days · peak area · category". A row is one
   link of at least 44px to the event's page. Ten rows show; the rest open from a summary.
 - Its states: loading; none ("No strong heatwave area on" the day); late (the mark, and "Newer days are not in
@@ -206,6 +206,8 @@ part of this has been verified against the mock-up, which draws neither.
 
 ## Changelog
 
+- v0.6 · 2026-12-26 · A figure, a chart and the list of strong areas name the dataset by its short name; the citation and
+  licence are one press away (D206).
 - v0.5 · 2026-12-26 · "As built": the share, the list of strong heatwave areas and the event page (D175).
 - v0.4 · 2026-12-25 · The title line and the range reach back to 2020, not 1981 (D93). Open: O110. An event already
   running when the days held begin is not drawn (D94).

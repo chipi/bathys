@@ -2,7 +2,10 @@
 	import { placeToday, type PlaceToday } from '#lib/api.ts';
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
 	import { degrees, shortDay, years } from '#lib/components/ui/format.ts';
+	import Citation from '#lib/components/ui/Citation.svelte';
 	import StateMark from '#lib/components/ui/StateMark.svelte';
+	import { released } from '#lib/components/ui/release.ts';
+	import Todo from '#lib/components/ui/Todo.svelte';
 	import { heatwave as hw, here as words, live } from '#lib/strings/index.ts';
 
 	let { placeId, initial = { phase: 'before' } }: { placeId: string; initial?: Asked<PlaceToday> } =
@@ -28,8 +31,10 @@
 	const heat = $derived.by(() => {
 		const held = answer?.heatwave;
 		if (!held) return null;
-		const nothing = held.reason === 'no_sea_cell' ? hw.noSea : hw.notComputed;
-		if (held.reason) return { line: nothing, state: held.state, seen: null };
+		// A state not worked out is ours to do; a release says it in a sentence.
+		const todo = held.reason === 'not_computed' && !released();
+		const nothing = held.reason === 'no_sea_cell' ? hw.noSea : todo ? '' : hw.notComputed;
+		if (held.reason) return { line: nothing, state: held.state, seen: null, todo };
 		const record = answer.evidence.find((item) => item.id === held.evidence_id);
 		// A value without its evidence record is not shown (TA §contracts/evidence-record).
 		if (!record || !held.as_of || held.in_heatwave === null) {
@@ -108,7 +113,7 @@
 							{value}
 							<span class="stamp">
 								<StateMark state={shown.state} />
-								{live.asOf(shown.day)} · {shown.record.dataset_id} · {shown.record.credit_text}
+								{live.asOf(shown.day)} · {shown.record.dataset_id}
 								{#if shown.record.product_state === 'preliminary'}
 									· {live.preliminary}
 								{/if}
@@ -119,12 +124,7 @@
 			</dl>
 			{#if shown.offset}<p class="stamp cp-ref">{shown.offset}</p>{/if}
 			<p class="stamp cp-ref">{words.square}</p>
-			<p class="stamp cp-ref">
-				<a href={shown.record.source_url} target="_blank" rel="noopener noreferrer external">
-					{live.provider}: {shown.record.file_name}
-				</a>
-				· {live.licence(shown.record.licence)}
-			</p>
+			<Citation records={[shown.record]} named />
 		{:else}
 			<p class="cp-down">
 				<StateMark state="unavailable" />
@@ -146,30 +146,21 @@
 					<dt>{hw.label}</dt>
 					<dd>
 						{heat.line}
+						{#if heat.todo}<Todo note="heatwaveState" />{/if}
 						<span class="stamp">
 							<StateMark state={heat.state} />
 							{#if heat.seen}
-								{live.asOf(heat.seen.day)} · {heat.seen.against} · {heat.seen.record.dataset_id} ·
-								{heat.seen.record.credit_text}
+								{live.asOf(heat.seen.day)} · {heat.seen.against} · {heat.seen.record.dataset_id}
 								{#if heat.seen.record.product_state === 'preliminary'}
 									· {live.preliminary}
 								{/if}
 							{/if}
 						</span>
 						{#if heat.seen?.offset}<span class="stamp">{heat.seen.offset}</span>{/if}
-						{#if heat.seen}
-							<span class="stamp">
-								<a
-									href={heat.seen.record.source_url}
-									target="_blank"
-									rel="noopener noreferrer external">{live.provider}</a
-								>
-								· {live.licence(heat.seen.record.licence)}
-							</span>
-						{/if}
 					</dd>
 				</div>
 			</dl>
+			{#if heat.seen}<Citation records={[heat.seen.record]} named />{/if}
 		{/if}
 	</section>
 {/if}

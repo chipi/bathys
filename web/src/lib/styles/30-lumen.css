@@ -6,6 +6,8 @@
 	--rule: rgba(230, 244, 247, 0.12);
 	--accent: #f2b84b;
 	--link: #f6d999;
+	/* The highlight as TEXT on a cream ground; the amber itself is too light to read there. */
+	--hl-ink: #7f5a12;
 	--display-font: 'Figtree', 'Figtree Fallback', system-ui, sans-serif;
 	--display-weight: 300;
 	--display-track: -0.02em;

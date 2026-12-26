@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { imageAttrs } from '#lib/pictures.ts';
+	import Todo from '#lib/components/ui/Todo.svelte';
 	import { science as words } from '#lib/strings/index.ts';
 	import type { Figure } from './types.ts';
 
@@ -23,6 +24,8 @@
 				<span class="sa-mk" style="left:{x}%;top:{y}%">{k + 1}</span>
 			{/each}
 		</div>
+	{:else}
+		<Todo note="figure" />
 	{/if}
 	{#if figure.keys.length}
 		<ol class="sa-keys">

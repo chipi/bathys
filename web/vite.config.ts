@@ -27,6 +27,7 @@ const devTiles: Plugin = {
 };
 
 export default defineConfig({
+	define: { __BATHYS_RELEASE__: JSON.stringify(process.env.BATHYS_RELEASE === '1') },
 	server: { proxy: { '/api': 'http://127.0.0.1:18770' } },
 	plugins: [
 		devTiles,

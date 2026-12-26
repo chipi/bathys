@@ -1,6 +1,6 @@
 # UXS-003 — The shell and the Science Lens
 
-> **Status** · Draft v0.8 · 2026-12-26  
+> **Status** · Draft v0.9 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/mockup.js`, `base.css`, `flavors.css`,
 > read on the pages of `web/mockup/`)  
 > **IA anchor** · IA §topbar-patterns/global-bar · IA §topbar-patterns/mobile-bottom-bar · IA §shell-regions ·
@@ -27,7 +27,8 @@ into the science.
 In scope · the top bar (wordmark, six surface labels, Lens button, search button, and after V1 the language
 button), the phone's bottom bar and its "More" sheet, the search dialog, the language menu (after V1), the evidence
 drawer and its marker, the footer, the state mark for dated values that every surface uses,
-and the Science Lens: its button, its marks and its note panel.  
+and the Science Lens: its button, its marks and its note panel; the TODO note and the citation
+of a live value, which every surface uses.  
 Non-goals · anything inside a page; the Globe's controls (UXS-004); the Atlas entry panel and the gallery (UXS-002);
 how Science looks when a reader arrives from a Lens note (UXS-007). The strip at the top of each mock-up page that
 lists pages and design flavours (classes `mk-`) is a review aid and is not part of the product.  
@@ -157,6 +158,42 @@ nothing to it.
 
 The word carries the state and the colour repeats it.
 
+A second switch stands in the head of an Atlas entry's panel, which covers the bar (UXS-002, D208). It is the same
+button with the same state: pressed, filled, `lens=on` in the address. From 900px it carries the word "Lens"; below,
+the sign alone. The focus stays on it when it is pressed. Turning the Lens off from its note gives the focus to the
+panel's switch while a panel is open.
+
+### The TODO note
+
+What is not finished is marked in one way (D213), on every surface and in the generated TODO list: "TODO", a middle
+dot, the category, a colon and what has to be done, as an action: "TODO · picture: make the opening picture of this
+story". There are four categories.
+
+| Category | What is missing |
+|---|---|
+| picture | A photograph, an opening picture or a drawing |
+| text | A piece, an entry or a section's 101 that is not written, or a draft nobody has reviewed |
+| data | A value Bathys does not measure or has not worked out |
+| source | A check of a number or a record of when a source was read |
+
+| Part | Rule |
+|---|---|
+| Note | Mono 0.8125rem, sentence case, `--muted` (the muted ink of paper on a feature article), padding 3px 8px, a 1px dashed border in the text's colour, radius 6px, no fill. It is as wide as its text and never wider than its column; it wraps anywhere. |
+| Where | Where the missing thing would be. |
+| Never | On a value that is late or has failed: that is the state mark's. In a release build: no note is printed. |
+
+A TODO note is no error: it takes none of the state colours, and the Science Lens marks nothing inside it.
+
+### A live value's source
+
+A live value shows the short name of its dataset and its date, never the citation (D206). The short name is the
+dataset's identifier as its record holds it. The citation and the licence are one press away.
+
+| Where | Rule |
+|---|---|
+| A figure with an evidence drawer | The short name is underlined text in the stamp and opens the drawer, which holds the citation, the licence and the source files. |
+| A block with no drawer | A disclosure in mono 0.75rem `--muted` with a 44px summary: the short name, or "Citation and licence" where the block prints the name already. It opens on the citation, the licence and the source files. |
+
 ## Component states
 
 Static appearance per state. No timing and no transitions.
@@ -231,6 +268,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.9 · 2026-12-26 · The TODO note (D213), the source of a live value (D206) and the Lens switch in an entry panel's head
+  (D208). Checked on the built pages.
 - v0.8 · 2026-12-26 · The footer has two rows of links, with About this project, Privacy and Source code; the
   "More" sheet gains About this project and Privacy.
 - v0.7 · 2026-12-26 · "As built": Pulse is built in part and no longer a placeholder. The contract is unchanged.

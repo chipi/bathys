@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { imageAttrs } from '#lib/pictures.ts';
+	import Todo from '#lib/components/ui/Todo.svelte';
 	import { science as words } from '#lib/strings/index.ts';
 	import EchoTimer from './EchoTimer.svelte';
 	import LightAtDepth from './LightAtDepth.svelte';
@@ -32,7 +33,7 @@
 				<p>{paragraph}</p>
 			{/each}
 		{:else}
-			<p class="sc-stub stamp">{words.openerStub} <span class="sample">{words.toWrite}</span></p>
+			<p><Todo note="sectionOpener" /></p>
 		{/if}
 	</div>
 	{#if section.tool}
@@ -69,7 +70,7 @@
 						<b>{row.title}</b>
 						{#if row.line}<span>{row.line}</span>{/if}
 					</span>
-					{#if !row.href}<span class="sample">{words.toWrite}</span>{/if}
+					{#if !row.href}<Todo note="plannedArticle" />{/if}
 				</a>
 			</li>
 		{/each}

@@ -67,16 +67,21 @@
 	/* The room of an answered figure, held from the start so that the page does not move (RFC-015 §5). */
 	@media (scripting: enabled) {
 		.of {
-			min-block-size: 416px;
+			min-block-size: 340px;
+		}
+		@media (min-width: 360px) {
+			.of {
+				min-block-size: 270px;
+			}
+		}
+		@media (min-width: 390px) {
+			.of {
+				min-block-size: 240px;
+			}
 		}
 		@media (min-width: 600px) {
 			.of {
-				min-block-size: 222px;
-			}
-		}
-		@media (min-width: 900px) {
-			.of {
-				min-block-size: 272px;
+				min-block-size: 185px;
 			}
 		}
 	}

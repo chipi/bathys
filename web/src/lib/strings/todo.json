@@ -1,0 +1,37 @@
+{
+	"marker": "TODO",
+	"noEntry": "No entry has been written for this place yet.",
+	"categories": ["picture", "text", "data", "source"],
+	"notes": {
+		"entryPicture": { "category": "picture", "action": "find a picture of {name}" },
+		"storyOpening": { "category": "picture", "action": "make the opening picture of this story" },
+		"featureOpening": {
+			"category": "picture",
+			"action": "find the opening picture of this article"
+		},
+		"articleOpening": {
+			"category": "picture",
+			"action": "draw the opening picture of this article"
+		},
+		"figure": { "category": "picture", "action": "draw the figure that this key describes" },
+		"missionEntry": { "category": "text", "action": "write the catalogue entry of this mission" },
+		"placeEntry": { "category": "text", "action": "write the entry for this place" },
+		"sectionOpener": { "category": "text", "action": "write the 101 of this section" },
+		"plannedArticle": { "category": "text", "action": "write this science article" },
+		"review": { "category": "text", "action": "have an independent reviewer read this draft" },
+		"measure": { "category": "data", "action": "measure this and show it here" },
+		"heatwaveState": {
+			"category": "data",
+			"action": "work out a heatwave state for every place that lacks one",
+			"runtime": "An entry panel of a place, Here today"
+		},
+		"scaleLength": {
+			"category": "source",
+			"action": "check this length against a published measurement"
+		},
+		"checkDates": {
+			"category": "source",
+			"action": "back-fill the check date of the {count} sources that have none"
+		}
+	}
+}

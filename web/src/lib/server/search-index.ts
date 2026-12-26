@@ -14,6 +14,7 @@ import { catalogueAddress, KINDS, type CatalogueKind } from '#lib/components/atl
 import { tokens } from '#lib/search/text.ts';
 import type { Group, NamesFile, SearchRecord, WordsFile } from '#lib/search/types.ts';
 import { about, privacy } from '#lib/strings/about.ts';
+import { NO_ENTRY } from '#lib/strings/todo.ts';
 import { atlas } from '#lib/strings/atlas.ts';
 import { data } from '#lib/strings/data.ts';
 import { globe } from '#lib/strings/globe.ts';
@@ -100,7 +101,7 @@ function entry(kind: CatalogueKind, found: Full): Document {
 		h: entryAddress(kind, found.id),
 		passages: text(
 			found.curio,
-			found.lede,
+			found.lede === NO_ENTRY ? undefined : found.lede,
 			...prose,
 			found.no_operator,
 			found.end_year_unknown?.reason,

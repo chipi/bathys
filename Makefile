@@ -22,7 +22,7 @@ OCEAN_TEST_ENV := env -u PODCAST_DATABASE_PIPELINE_RW_URL -u PODCAST_SERVE_APP_O
 
 .PHONY: help docs-install docs-build docs-serve lint-markdown docs-checklist docs-check mockup-install mockup-shots
 .PHONY: ci ci-fast secret-scan format format-check lint
-.PHONY: web-install web-check content-check ocean-venv test-db-up test-db-down ocean-check stack-test
+.PHONY: web-install web-check content-check todo ocean-venv test-db-up test-db-down ocean-check stack-test
 .PHONY: release-check release-build
 .PHONY: serve serve-stop refresh
 
@@ -48,6 +48,7 @@ help:
 	@echo "make web-install    Install the web app's pinned dependencies (npm ci in web/)"
 	@echo "make web-check      Format check, lint, type check, unit tests and production build of web/"
 	@echo "make content-check  Check content/ (source check off: the mock-up names sources per entry, not per fact)"
+	@echo "make todo           List everything not finished and write docs/wip/todo.md"
 	@echo "make release-check  Check content/ with the source check on; fails until every fact has a source"
 	@echo "make release-build  release-check, then the site build with BATHYS_RELEASE=1"
 	@echo "make test-db-up     Start the throwaway Postgres of the tests (port 55434); test-db-down removes it"
@@ -118,6 +119,9 @@ lint: ocean-venv
 content-check:
 	$(CONTENT_PYTHON) scripts/content_check.py --no-source-check
 	$(CONTENT_PYTHON) -m pytest scripts/tests -q -p no:cacheprovider
+
+todo:
+	@$(CONTENT_PYTHON) scripts/todo_list.py
 
 release-check:
 	$(CONTENT_PYTHON) scripts/content_check.py

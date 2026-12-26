@@ -43,6 +43,10 @@ search result only), single (one source). A fact measured on
 another population or place is labelled as such. A 2,000-word article needs a deep note; the first six needed a
 second research pass.
 
+**The day a source was opened** is written in the place record, `"checked": "2026-12-26"`, by the writer or reviewer who opened and
+read it that day. No page shows the date. A source nobody opened that day gets none, and `make todo` counts the
+sources without one.
+
 ### 2. The place record
 
 The record is `content/place/{id}.json`, one file per subject (TA §contracts/curated-files, "Place"); its facts are

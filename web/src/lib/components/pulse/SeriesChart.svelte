@@ -2,6 +2,7 @@
 	import type { Series, SeriesPoint } from '#lib/api.ts';
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
 	import { degrees, percent, shortDay, years } from '#lib/components/ui/format.ts';
+	import Citation from '#lib/components/ui/Citation.svelte';
 	import StateMark from '#lib/components/ui/StateMark.svelte';
 	import { live, pulse as words } from '#lib/strings/index.ts';
 	import { draw, HEIGHT, isPartial, WIDTH } from './chart.ts';
@@ -107,7 +108,8 @@
 					: words.celsius,
 			area: share ? live.shareArea : words.area,
 			asOf: live.asOf(when(last)),
-			sources: [...new Set(used.map((r) => `${r.dataset_id} · ${r.credit_text}`))],
+			records: used,
+			sources: [...new Set(used.map((r) => r.dataset_id))],
 			early: points.some((point) => point.product_state === 'preliminary'),
 			partial: unfinished && words.partial(named(unfinished), unfinished.days!),
 			wholeOnly: points.some((point) => isPartial(point, answer.step))
@@ -203,6 +205,7 @@
 				<StateMark state={shown.state} />
 				{shown.asOf} · {shown.sources.join(' · ')}
 			</span>
+			<Citation records={shown.records} named />
 		</figcaption>
 	{/if}
 </figure>
@@ -215,16 +218,21 @@
 	/* The room of the drawn chart and its lines, held from the start (RFC-015 §5). */
 	@media (scripting: enabled) {
 		.series {
-			min-block-size: 516px;
+			min-block-size: 545px;
+		}
+		@media (min-width: 390px) {
+			.series {
+				min-block-size: 505px;
+			}
 		}
 		@media (min-width: 600px) {
 			.series {
-				min-block-size: 400px;
+				min-block-size: 465px;
 			}
 		}
 		@media (min-width: 900px) {
 			.series {
-				min-block-size: 502px;
+				min-block-size: 510px;
 			}
 		}
 	}

@@ -137,7 +137,10 @@ describe('article pages', () => {
 		for (const [id, html] of articlePages) {
 			for (const [, value] of html.matchAll(/<dd[^>]*>(.*?)<\/dd>/gs)) {
 				rows += 1;
-				expect(value.replace(/<[^>]*>/g, ''), id).toBe('unavailable');
+				// A row Bathys measures nothing for also says what has to be done.
+				expect(value.replace(/<[^>]*>/g, ''), id).toMatch(
+					/^unavailable( TODO · data: measure this and show it here)?$/
+				);
 			}
 		}
 		expect(rows).toBeGreaterThan(0);

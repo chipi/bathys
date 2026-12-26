@@ -63,6 +63,10 @@ Add each new source to `sources` with the next free `s` id, a `label` with the p
 `url`, and a `kind` that the list already uses (`agency`, `institute`, `paper`, `programme`, `report`, `operator`).
 A source that was not opened does not carry a claim.
 
+**The day a source was opened** is written on it, `"checked": "2026-12-26"`, by the writer or reviewer who opened and
+read it that day. No page shows the date. A source nobody opened that day gets none, and `make todo` counts the
+sources without one.
+
 ### 3. Write the term
 
 ```json

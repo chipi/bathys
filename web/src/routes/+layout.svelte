@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { afterNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import { setContext } from 'svelte';
+	import { LENS, type LensSwitch } from '#lib/components/shell/lens.ts';
 	import BottomBar from '#lib/components/shell/BottomBar.svelte';
 	import ScienceLens from '#lib/components/shell/ScienceLens.svelte';
 	import SearchDialog from '#lib/components/shell/SearchDialog.svelte';
@@ -34,6 +36,13 @@
 		lensOn = on;
 		goto(withLens(location.href), { replace: true, shallow: true, state: page.state });
 	}
+
+	setContext<LensSwitch>(LENS, {
+		get on() {
+			return lensOn;
+		},
+		toggle: () => setLens(!lensOn)
+	});
 
 	// The Lens stays on across every link a reader takes, including those inside a page.
 	function keepLens(e: MouseEvent) {

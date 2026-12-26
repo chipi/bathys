@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.9 · 2026-12-26  
+> **Status** · Draft v0.10 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/science.html`, `science-section.html`,
 > `science-article.html`, `science.js`, `science-data.js`, `science-article-data.js`, the glossary in `mockup.js`,
 > `base.css`, `flavors.css`, all read as code)  
@@ -173,7 +173,7 @@ mock-up's `science-data.js` draws ten, without Coral reefs. The final list of se
 | List | Bulleted, at most 66 characters wide, 6px apart. |
 | Table of cases | Four columns, the first as the row's heading, cells aligned to the top, then a stamp that says what the rows share and do not. On a phone the table scrolls inside its box and fades at its right edge. |
 | Quotation | Display family at 1.3rem with a hairline left edge, and who said it, where and when as a stamp. It stands after the paragraph it belongs to. |
-| "See it now" | A box with an `--accent` border, radius 14px: a small heading in `--accent`; each row a label in mono capitals, a value at 1.5rem, and a stamp with its date, source and baseline, carrying the state mark "current" when the value is real; a list of links with arrows; a stamp on what the reader should know. A sample value carries a "sample" chip and no state mark. A subject Bathys does not measure has no box. |
+| "See it now" | A box with an `--accent` border, radius 14px: a small heading in `--accent`; each row a label in mono capitals, a value at 1.5rem, and a stamp with its date, source and baseline, carrying the state mark "current" when the value is real; a list of links with arrows; a stamp on what the reader should know. A sample value carries a "sample" chip and no state mark. A row Bathys measures nothing for stays, marked unavailable, with a TODO note of category data under the mark, once in each row (D209). |
 | "In the Atlas" | Links to the entries that show the subject. |
 | "Words used here" | Pills, one per glossary term, each leading to the term on the landing. |
 | "Go on in Science" | Links to other science articles. |
@@ -214,7 +214,7 @@ Static appearance per state. No timing and no transitions.
 | Focus | A 2px `--accent` outline, offset 3px, on zones, links, pills and the sliders; a card and a row also take the `--accent` border. |
 | Disabled | No control is drawn disabled. |
 | Loading | A row's thumbnail and the explainer load as they come near; no placeholder is drawn for them. The opening picture loads with the page. The instruments wait for no data. The loading of "See it now" is not drawn (RFC-015). |
-| Empty | V1 ships none of these (D11, D45). A **short piece** is a science article of one or two paragraphs with its picture, and the dashed note "A short piece, written before the encyclopedia was planned. The full science article is to be written" with a "short piece" chip. A **planned** one is the crumb, kicker, title, the dashed note "This science article is not written yet" and the neighbours. A section with no 101 shows a dashed note "This section's 101 is being written". A missing opening picture or explainer shows a dashed note with a "to draw" chip. |
+| Empty | What is not written or not drawn is a TODO note (UXS-003): a planned science article in its section's list and under "Go on in Science", a science section with no 101, a science article with no opening picture, an explainer with no drawing, a draft nobody has reviewed. A release build lists no planned title and prints no note. |
 | Error | Not drawn: a failed picture, an address that names no science section or science article, a failed "See it now". |
 
 ## Accessibility
@@ -266,6 +266,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.10 · 2026-12-26 · Every note of something unfinished is a TODO note (D213); a "See it now" row with nothing measured
+  carries one (D209).
 - v0.9 · 2026-12-26 · "As built": "See it now" also fills the share of the ocean in a marine heatwave.
 - v0.8 · 2026-12-26 · Eleven science sections: Coral reefs added, "Life: journeys and reefs" renamed "Life: journeys
   and dives", and more science articles than D61's 30 to 50 (D173, D177). The list is `content/order.json`; the

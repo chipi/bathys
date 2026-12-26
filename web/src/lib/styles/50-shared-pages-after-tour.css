@@ -916,13 +916,6 @@ html.embed .lens-panel {
 	text-transform: uppercase;
 	color: var(--muted);
 }
-.sc-stub {
-	align-self: start;
-	margin: 0;
-	padding: 14px 16px;
-	border: 1px dashed var(--rule);
-	border-radius: 12px;
-}
 .sc-101 .sc-text:empty {
 	display: none;
 }
@@ -1178,7 +1171,7 @@ html.embed .lens-panel {
 	.sci-ph {
 		width: 64px;
 	}
-	.sci-row .sample {
+	.sci-row .todo {
 		grid-column: 2;
 		justify-self: start;
 	}
@@ -1556,4 +1549,23 @@ a.ev::after {
 	content: '';
 	position: absolute;
 	inset: -10px;
+}
+
+/* The Lens's switch in a panel's head, left of the close button (UXS-002, Panel head). */
+.cp-lens {
+	position: absolute;
+	top: 0;
+	right: 52px;
+	display: flex;
+}
+.cp-head:has(.cp-lens) .cat-chips {
+	min-block-size: 44px;
+	align-items: center;
+	align-content: center;
+	padding-right: 104px;
+}
+@media (min-width: 900px) {
+	.cp-head:has(.cp-lens) .cat-chips {
+		padding-right: 148px;
+	}
 }

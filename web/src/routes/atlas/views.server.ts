@@ -17,6 +17,7 @@ import { cardsOf, linksOf, listEntries, type Link } from '#lib/server/catalogue.
 import { content, type Content, type Entry } from '#lib/server/content.ts';
 import { featureArticles } from '#lib/server/editorial.ts';
 import { graphic, picture, type Graphic, type Picture } from '#lib/server/media.ts';
+import { NO_ENTRY } from '#lib/strings/todo.ts';
 import { atlas } from '#lib/strings/index.ts';
 
 // The fields a kind's schema adds to what every entry has.
@@ -135,7 +136,8 @@ export function frameOf(kind: CatalogueKind, entry: FullEntry): Frame {
 		type: 'picture',
 		src: stand.src,
 		alt: words.standAlt(one, entry.name),
-		credit: words.standCredit(one, entry.name)
+		credit: words.standCredit(one, entry.name),
+		standIn: true
 	};
 }
 
@@ -410,8 +412,9 @@ function viewOf(
 		.map((f) => f.value)
 		.filter((name) => !rows.some((row) => row.name === name));
 	const beats = entry.story?.beats ?? [];
-	const about =
+	const written =
 		entry.about ?? [entry.lede, entry.why, entry.sensitive].filter((p) => p !== undefined);
+	const about = written.filter((p) => p !== NO_ENTRY);
 	return {
 		entry: {
 			kind,
@@ -426,6 +429,7 @@ function viewOf(
 			frame: frameOf(kind, entry),
 			...tilesAndTable(kind, entry, operator),
 			about,
+			...(about.length < written.length && { noEntry: true as const }),
 			runBy: kind === 'mission' && run.length > 1 ? run : [],
 			noOperator: entry.no_operator,
 			endYearUnknown: entry.end_year_unknown?.reason,

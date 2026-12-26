@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { imageAttrs } from '#lib/pictures.ts';
+	import Todo from '#lib/components/ui/Todo.svelte';
 	import { feature } from '#lib/strings/index.ts';
 	import Blocks from './Blocks.svelte';
 	import CreditLine from './CreditLine.svelte';
@@ -32,6 +33,7 @@
 			<span class="ft-kicker">{view.kicker}</span>
 			<h1>{view.title}</h1>
 			<p class="ft-dek">{view.dek}</p>
+			{#if !view.hero}<span><Todo note="featureOpening" /></span>{/if}
 		</div>
 		{#if view.hero?.credit}
 			<p class="ft-credit stamp"><CreditLine credit={view.hero.credit} /></p>
@@ -91,6 +93,7 @@
 				{/each}
 			</ol>
 			<p>{view.reviewed ? feature.reviewedOn(view.reviewed) : feature.notReviewed}</p>
+			{#if !view.reviewed}<Todo note="review" />{/if}
 			<p>
 				{#if photos}{feature.photos(photos)}{/if}
 				{#if view.route?.base}{feature.ourMap}{/if}

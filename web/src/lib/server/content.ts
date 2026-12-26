@@ -18,6 +18,8 @@ export interface Source {
 	label: string;
 	url: string;
 	kind?: string;
+	// The day the source was last opened and read. No page shows it (UXS-009).
+	checked?: string;
 }
 
 export interface Entry {

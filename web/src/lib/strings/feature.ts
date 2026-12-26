@@ -12,7 +12,7 @@ export const feature = {
 	scaleAlt: (name: string, length: string) =>
 		`${name}, ${length} long, and a diver 1.8 m tall, at one scale`,
 	diver: 'A diver, 1.8 m tall',
-	unverified: ' * As commonly published, to verify.',
+	unverified: ' * As commonly published.',
 	centimetres: (value: number) => `${value} cm`,
 	metres: (value: number) => `${value} m`,
 	mapAlt: (name: string) => `Map: the route of ${name}, coloured by season`,
@@ -30,7 +30,7 @@ export const feature = {
 	inAtlas: 'In the Atlas',
 	data: 'The data',
 	sources: 'Sources',
-	notReviewed: 'This article is not yet reviewed.',
+	notReviewed: 'This article is a draft.',
 	reviewedOn: (date: string) => `Reviewed on ${date}.`,
 	photos: (list: string) => `Photos: ${list}.`,
 	ourMap: 'Map: our render.',

@@ -1,6 +1,6 @@
 # UXS-004 — Globe
 
-> **Status** · Draft v0.7 · 2026-12-26  
+> **Status** · Draft v0.8 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype: here the built page at `/globe`, in headless Chromium with software
 > rendering at 320, 390, 900, 1280 and 1600 px. Not checked on a phone or in another browser. The mock-up's Globe
 > draws more than this and differs.  
@@ -91,8 +91,8 @@ below 900px: one column
 | Views | Segmented pills: Atlantic, Americas, North Pacific, South Pacific, Indo-Pacific, Africa (D32). |
 | Layer switch | A bordered chip at least 40px high (44px on a phone): a 16px checkbox in `--accent`, the layer's name, and under it its source in mono 11px `--muted`. "Difference from normal" adds its years. At most one is ticked; none is when the page opens. |
 | Legend column | From 900px: a column of `clamp(12rem, 20vw, 17rem)` at the start side, kept while empty so that the globe does not move when a layer goes on, scrolling inside where the screen is low. Below 900px it follows the first screen in the page's flow, at most 30rem wide. |
-| Read-out | Above the legend. Before a tap: one line inviting it. After: the sea square's centre in mono; sea surface temperature and difference from normal, signed; ice cover where there is ice; the state mark, day, dataset and credit; that the square is about 25 km across. Land says that the map holds values of the sea only. |
-| Legend | The measure and its baseline with the unit; an 8px bar painted from the scale's own stops; three figures in mono at their places, the outer two saying "or less" and "or more"; the state mark and day; dataset and credit; the source file and licence; the colour scale's credit. |
+| Read-out | Above the legend. Before a tap: one line inviting it. After: the sea square's centre in mono; sea surface temperature and difference from normal, signed; ice cover where there is ice; the state mark, day and the dataset's short name, its citation being in the legend below; that the square is about 25 km across. Land says that the map holds values of the sea only. |
+| Legend | The measure and its baseline with the unit; an 8px bar painted from the scale's own stops; three figures in mono at their places, the outer two saying "or less" and "or more"; the state mark and day; a disclosure named by the dataset's short name that holds the citation, the licence and the source file (UXS-003); the colour scale's credit. |
 | Time bar | Under the globe while a layer is on, absent otherwise; its height (48px) is kept from 900px. Month back, day back, the date in the house format in a bordered pill (it opens the native date picker), day forward, month forward, "Latest", and one slider over the held days with days not held marked on its track. No play button, year ticks or ranges. Below 1100px it may take two rows; below 900px the slider is always on its own row and every button is at least 44px. |
 | Point | An 11px dot in the kind's colour with a 2px dark border and a white hairline ring, its name at 0.72rem semibold on the label ground beside it. A name stands to the right of its dot, to the left past 62% of the width. A name that would cover another name or a dot is hidden and its dot stays. Below 700px only the chosen point is named. |
 | Card | 360px wide on the card ground, hairline border, 14px corners, placed in a corner of the stage above the time bar that leaves its point uncovered, the bottom of the start side first, or of the end side where the legend column holds the start side. In order: one picture across the width at 16:9, cropped to fill; the kind in mono capitals in its colour with a 10px dot; the name in the display family at 1.5rem; one line in the card line colour; the primary button "Open in the Atlas". A 34px square close button lies over the top right. A place with no picture starts at its kind. |
@@ -149,6 +149,9 @@ The state mark (current, late) stands on the newest day held only: an older day 
 
 ## Changelog
 
+- v0.8 · 2026-12-26 · The legend and the read-out name the dataset by its short name; the citation and licence are in a
+  disclosure (D206). On a phone the legend ends 88px below its last line, so that the disclosure scrolls clear of the
+  bottom bar.
 - v0.7 · 2026-12-26 · The card keeps above the time bar and, beside a legend, takes the end side; on a phone the credit
   line's two rows stand further apart, for a finger.
 - v0.6 · 2026-12-26 · Rewritten to the Globe as built: the toolbar row, two layer switches, the legend column and its

@@ -15,7 +15,8 @@
         "id": { "$ref": "bathys:common#/$defs/text" },
         "label": { "$ref": "bathys:common#/$defs/text" },
         "url": { "type": "string", "pattern": "^https?://" },
-        "kind": { "$ref": "bathys:common#/$defs/text" }
+        "kind": { "$ref": "bathys:common#/$defs/text" },
+        "checked": { "$ref": "bathys:common#/$defs/date" }
       }
     },
     "sources": { "type": "array", "items": {"$ref": "bathys:common#/$defs/source"} },

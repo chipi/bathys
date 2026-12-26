@@ -99,7 +99,7 @@ describe('See it now', () => {
 	it('leaves every row no route serves as it was', () => {
 		for (const id of ['argo', 'upwelling']) {
 			for (const value of values(box(id, answered(today)))) {
-				expect(value, id).toBe('unavailable');
+				expect(value, id).toBe('unavailable TODO · data: measure this and show it here');
 			}
 		}
 	});

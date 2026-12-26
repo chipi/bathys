@@ -37,8 +37,7 @@
 				{#if cell.ice}<p class="stamp">{words.ice(cell.ice)}</p>{/if}
 				<p class="stamp">
 					{#if !past}<StateMark state={layer.state} />{/if}
-					{live.asOf(shortDay(layer.day.day))} · {layer.record.dataset_id} · {layer.record
-						.credit_text}
+					{live.asOf(shortDay(layer.day.day))} · {layer.record.dataset_id}
 				</p>
 				<p class="stamp">{words.square}</p>
 			{/if}

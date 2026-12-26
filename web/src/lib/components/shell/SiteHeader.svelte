@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { shell } from '#lib/strings/index.ts';
+	import LensButton from './LensButton.svelte';
 	import { pageHref, under } from './links.ts';
 
 	interface Props {
@@ -35,19 +36,7 @@
 			{/each}
 		</ul>
 	</nav>
-	<button
-		class="lens-btn"
-		type="button"
-		aria-pressed={lensOn}
-		aria-label={shell.lens.buttonLabel}
-		onclick={onLens}
-	>
-		<svg viewBox="0 0 24 24" aria-hidden="true">
-			<circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="3" />
-			<path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" />
-		</svg>
-		<span class="lens-hint">{shell.lens.button}</span>
-	</button>
+	<LensButton {lensOn} {onLens} />
 	<button class="search" type="button" aria-label={shell.search.name} onclick={onSearch}>
 		<svg viewBox="0 0 24 24" aria-hidden="true">
 			<circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" />

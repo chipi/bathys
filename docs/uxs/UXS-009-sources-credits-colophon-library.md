@@ -1,6 +1,6 @@
 # UXS-009 — Sources and credits, Credits, Colophon and Library
 
-> **Status** · Draft v0.8 · 2026-12-26  
+> **Status** · Draft v0.9 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/sources.html`, `credits.html`,
 > `colophon.html`, `library.html`, `prov.js`, `mockup.js`, `base.css`, `flavors.css`, and the records in `data/`)  
 > **IA anchor** · IA §surfaces/data · IA §url-structure · IA §shell-regions · IA §shared-tokens  
@@ -165,9 +165,9 @@ A row stands in the table only for a source whose terms are read.
 
 | Region | Rule |
 |---|---|
-| Summary | The number of links and of sources, then: links go to the original wherever possible, the operator's own page first, and each is shown with the date it was last checked. |
+| Summary | The number of links and of sources, then: links go to the original wherever possible, the operator's own page first. |
 | Section | One per kind of source, every source sorted into one before V1 (D47). Its heading is the kind, with a contents pill like any section. |
-| Item | The link's label in weight 600, marked ↗; a stamp with host, language and "checked {date}" or "not checked yet"; then "From" and the pages it stands on. No tier, no answer code and no "unclassified" (D47). No thumbnail. |
+| Item | The link's label in weight 600, marked ↗; a stamp with host and language; then "From" and the pages it stands on. No tier, no answer code and no "unclassified" (D47). No thumbnail. |
 
 ## Component states
 
@@ -181,7 +181,7 @@ Static appearance per state. No timing and no transitions.
 | Focus | A 2px outline in `--accent`, offset 3px, on every link and pill. |
 | Disabled | No control is drawn disabled. |
 | Loading | On Credits, Colophon and Library the head stands alone and the space under it is empty until the records arrive. On Sources and credits a table with no row yet has a stamp under it saying it is loading. |
-| Empty | A section exists only when it has an item. An item with no page lists none; a licence with no address is plain text; an unchecked link reads "not checked yet". A page with no records at all is not drawn. |
+| Empty | A section exists only when it has an item. An item with no page lists none; a licence with no address is plain text. A page with no records at all is not drawn. |
 | Error | Credits, Colophon and Library keep the head and replace the rest with one line in body text: "The records could not be read:" and the reason. A thumbnail that fails leaves its text. Where route 21 fails, Sources and credits offers "Try again" under the table. |
 
 ## Accessibility
@@ -211,7 +211,8 @@ Static appearance per state. No timing and no transitions.
 - [ ] Every contents pill matches a section and every section, "What we measure" included, has a pill.
 - [ ] The Library has one section per kind of source, every source is in one, and no item shows a code of the link
   audit (D47).
-- [ ] Every Library item shows its host and the date it was checked or says that it was not.
+- [ ] Every Library item shows its host and no date: a source records the day it was checked, and the Library does not
+  show it (D211).
 - [ ] No strong turquoise is used; pale mint text and dark teal-leaning grounds stay (D46).
 - [ ] No console errors, and no horizontal page scroll at 390px.
 - [ ] Each of the eight states above matches the mock-up.
@@ -229,11 +230,12 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 - Credits, Colophon and Library are generated from the content.
 - The Colophon says only what holds today.
 - The Library's groups are the sources' kinds, by name. A source with no kind would stand under "Unsorted", last, and
-  no source in the content is without one. Each link says no check date is recorded.
+  no source in the content is without one. No link shows a check date (D211).
 - Our drawings are shown on Credits as CC BY 4.0, from the footer's statement; their records hold no licence.
 
 ## Changelog
 
+- v0.9 · 2026-12-26 · The Library shows no check date and no phrase about one (D211).
 - v0.8 · 2026-12-26 · The photographer's own photographs: all rights reserved, a section of Credits with its
   sentence, and a Photographs section on the Colophon (D202). Not verified against a prototype.
 - v0.7 · 2026-12-26 · The head of Credits, Colophon and Library (About and Privacy share it) stands 34px below the bar.

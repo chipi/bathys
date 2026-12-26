@@ -55,6 +55,10 @@ of the [owner's decisions](../wip/2026-12-24-owner-decisions.md).
 }
 ```
 
+**The day a source was opened** is written on it, `"checked": "2026-12-26"`, by the writer or reviewer who opened and
+read it that day. No page shows the date. A source nobody opened that day gets none, and `make todo` counts the
+sources without one.
+
 That is an asset without its `depth` (a number or `null`), which an asset also needs. A schema rejects a field it
 does not list. The example of each kind's required and optional fields is TA §contracts/curated-files, "The entry as
 a file".

@@ -328,3 +328,11 @@ def test_a_picture_by_others_with_all_rights_reserved_fails(content: Path) -> No
     done = run(content, "--no-source-check")
     assert done.returncode == 1
     assert "only our own photograph is shown with all rights reserved" in done.stdout
+
+
+@pytest.mark.parametrize("day, fails", [("2026-12-26", False), ("last week", True)])
+def test_a_source_may_record_the_day_it_was_checked(content: Path, day: str, fails: bool) -> None:
+    name = next(p for p in sorted((content / "place").glob("*.json"))).name
+    edit(content, f"place/{name}", lambda d: d["sources"][0].update(checked=day))
+
+    assert ("checked" in run(content, "--no-source-check").stdout) is fails

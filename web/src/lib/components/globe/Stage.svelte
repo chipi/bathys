@@ -438,6 +438,8 @@
 			inset-block-start: 100%;
 			max-width: 30rem;
 			margin-inline: auto;
+			/* Its last control, the citation, scrolls clear of the bottom bar. */
+			padding-block-end: 88px;
 		}
 		.globe-legend:not(:has(*)),
 		.globe-time:not(:has(*)) {

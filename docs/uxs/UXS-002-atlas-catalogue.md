@@ -1,6 +1,6 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.7 · 2026-12-26  
+> **Status** · Draft v0.8 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `vessels.html`, `missions.html`,
 > `organizations.html`, `places.html`, `species.html`, with `catalog.js`, `atlas-places-data.js`, `assets-data.js`,
 > `orgs-data.js`, `base.css` and `flavors.css` in `web/mockup/`)  
@@ -107,17 +107,17 @@ counts and every reference line in the mono family, upper case where they are la
 | Count | The number in ink at 1.4rem, the noun in mono capitals beside it. |
 | Grid | Cards at least 260px wide filling the row, 16px apart. |
 | Card | A picture at 16:10, cropped on its recorded focal point; then the name with its years at the right; chips for the operator, where there is one, and the status; a row of figures over a hairline (three for assets, two elsewhere); the curio line. Corner radius 14px, one hairline border. |
-| Stand-in picture | An entry with no picture at the bar shows the blueprint drawing of its kind, with a caption in the panel saying it is a typical one and not the entry itself. Places and species never show one: a place with no picture shows a line icon on a tint of its colour, captioned "No picture yet". |
+| Stand-in picture | An entry with no picture at the bar shows the blueprint drawing of its kind, with a caption in the panel saying it is a typical one and not the entry itself. Places and species never show one: a place with no picture shows a line icon on a tint of its colour, with a TODO note under it (UXS-003). A stand-in drawing carries the same note under its caption. |
 | Panel | Fixed to the right edge, full height, 520px wide or the viewport if narrower, scrolling inside itself, over a scrim. Below 600px it is the whole screen with no left border. |
 | Panel over the Globe | The same panel, at the same place and size, with the same scrim, over the Globe and its bars (UXS-004). |
 | Lens in the panel | With the Science Lens on, what Science explains is marked inside an open panel, before anything on the page behind it (UXS-003). |
-| Panel head | Chips first: the operator, linking to its own entry (every operator has one, D40), then the kind and the status. Then the name, the curio line, and a square close button at the top right. No copy-link button and no "Run by" section. |
+| Panel head | Chips first: the operator, linking to its own entry (every operator has one, D40), then the kind and the status. Then the name, the curio line, a square close button at the top right and, at its left, the Science Lens switch (UXS-003, D208). No copy-link button and no "Run by" section. |
 | Panel picture | One picture at 16:10 (16:9 below 560px), radius 12px, with its credit line under it in the reference style. A picture or video under a non-commercial or no-derivatives licence is shown like any other, its licence named on that line (D48). |
 | Tabs | One row, never wrapping: Overview, Story, Missions, Timeline, Pictures, Data, Sources. Story, Missions and Timeline exist only when the entry has one; Missions and Pictures carry a count. The chosen tab is in the accent with a 2px underline. Below 560px the labels tighten, each at least 44px high, and the row scrolls sideways and fades at its right edge when they do not fit. |
 | Overview | One row of exactly three tiles (for an asset: depth, built, in service), then the overview paragraphs, then "Here today" where the entry has one, then a "Read" block with tinted links when a feature article exists, then the linked assets as photo cards at least 140px wide, under their own heading. |
-| Here today | A heading in the panel's small capitals (mono 0.7rem weight 600 `--muted`), then one ruled box, 10px corners and a hairline border. A row is two columns, 0.8 to 1.2, 12px apart, padding 10px by 12px, a hairline between rows: the label in mono capitals 0.66rem `--muted`, and the value in mono 0.95rem with its stamp under it at 0.68rem: the state mark of UXS-003 (D35), then "as of date · source". The last row counts the records nearby and carries no mark; with none it reads "none yet" and says why. A value whose source's terms are not read has no row (D19). The marine heatwave line stands in a second box of the same make, 8px under the first (D175). |
+| Here today | A heading in the panel's small capitals (mono 0.7rem weight 600 `--muted`), then one ruled box, 10px corners and a hairline border. A row is two columns, 0.8 to 1.2, 12px apart, padding 10px by 12px, a hairline between rows: the label in mono capitals 0.66rem `--muted`, and the value in mono 0.95rem with its stamp under it at 0.68rem: the state mark of UXS-003 (D35), then "as of date · source", the source the short name of the dataset, with its citation and licence in a disclosure under the box (UXS-003). The last row counts the records nearby and carries no mark; with none it reads "none yet" and says why. A value whose source's terms are not read has no row (D19). The marine heatwave line stands in a second box of the same make, 8px under the first (D175). |
 | Story | For an expedition or a dive: one drawing in a story style with its caption, then six to eight dated beats, each a date in mono, a short title and two or three sentences. |
-| Missions | One row per mission, when an entry has any. |
+| Missions | One row per mission, when an entry has any. A mission with no entry is its name and a TODO note. |
 | Pictures | Thumbnails only: the entry's own, then those of what it links to, then videos marked with a play sign. Five items at most. |
 | Timeline | Dated lines on a 2px rule, each with an amber 10px dot: the date in mono capitals `--muted`, one sentence under it, 2px apart. A line for a mission or an asset shows its year or years and no day (D91); whether it is one line or two is open (O107). A stamp at the foot, in the reference style, says where the lines come from. |
 | Data | A table of every figure, label left and value right. |
@@ -136,7 +136,7 @@ Static appearance per state. No timing and no transitions.
 | Focus | A 2px outline in the accent, offset 3px, on every tile, card, tab, link and the close button. A focused card also takes the hover appearance. |
 | Disabled | No control is shown disabled: a tile for a kind with no entry, and a Story, Missions or Timeline tab with nothing behind it, are absent. |
 | Loading | A picture holds its 16:10 box on the card ground until it arrives. A video shows its poster until the reader chooses it. In "Here today" each row keeps its label and shows, for its value, a bar 14px high and 60% wide with 4px corners in `rgba(255, 255, 255, 0.08)`; the record row is absent until it arrives. Over the Globe the scrim stands alone until the panel is drawn. |
-| Empty | A filter cannot be empty, because a tile exists only for a kind with entries. An entry with no pictures keeps its Pictures tab, which reads "No openly licensed picture yet." One with no source links shows only the note on how its facts were read. An entry with nothing measured at run time has no "Here today" block; a record count with nothing to count reads "none yet". |
+| Empty | A filter cannot be empty, because a tile exists only for a kind with entries. An entry with no pictures keeps its Pictures tab, which holds a TODO note to find one. One with no source links shows only the note on how its facts were read. An entry with nothing measured at run time has no "Here today" block; a record count with nothing to count reads "none yet". |
 | Error | A picture that fails leaves its box and its credit line. An address that names no entry shows the catalogue with no panel. When the run-time values cannot be had, "Here today" keeps its heading over one box with a dashed hairline, 10px corners, padding 12px, in `--muted` 0.9rem: the "unavailable" state mark, then "Today's values are not available right now. The rest of this entry does not depend on them." The record row is absent. |
 
 A status says what is true today and takes one of four colours. Every fact shown has a source: one of any kind is
@@ -180,6 +180,8 @@ verify" and
 
 ## Changelog
 
+- v0.8 · 2026-12-26 · The panel head carries the Lens switch (D208). A missing picture, entry or mission is a TODO note (D213).
+  "Here today" names the dataset, with the citation and licence one press away (D206).
 - v0.7 · 2026-12-26 · A card and a panel open in the order of the picking-pictures recipe, "What a page opens with"
   (D200). The mock-up's species cards still open on the plate.
 - v0.6 · 2026-12-26 · "Here today" has a marine heatwave line, in its own ruled box under the temperature rows: "In a

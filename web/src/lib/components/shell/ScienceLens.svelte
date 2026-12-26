@@ -190,7 +190,11 @@
 	async function turnOff() {
 		onClose();
 		await tick();
-		document.querySelector<HTMLElement>('.lens-btn')?.focus();
+		// An open panel covers the bar: its own switch takes the focus.
+		(
+			document.querySelector<HTMLElement>('.cat-panel .lens-btn') ??
+			document.querySelector<HTMLElement>('.lens-btn')
+		)?.focus();
 	}
 
 	function escape(event: KeyboardEvent) {

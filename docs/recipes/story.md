@@ -113,6 +113,10 @@ reported, not given a new one. Every address linked is opened first, to see that
 }
 ```
 
+**The day a source was opened** is written on it, `"checked": "2026-12-26"`, by the writer or reviewer who opened and
+read it that day. No page shows the date. A source nobody opened that day gets none, and `make todo` counts the
+sources without one.
+
 The shape is checked against `content/_schema/story.schema.json` by `make content-check`. In a paragraph,
 `[words](kind:id)` links to an entry and `{ev:key}` places an evidence marker. A picture is named by its record id.
 `note`, `verdicts` and `exhibit` are left out where a chapter has none.

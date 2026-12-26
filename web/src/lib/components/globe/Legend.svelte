@@ -1,5 +1,6 @@
 <!-- What the drawn layer means: the scale the map is painted with, its day, state and source. -->
 <script lang="ts">
+	import Citation from '#lib/components/ui/Citation.svelte';
 	import StateMark from '#lib/components/ui/StateMark.svelte';
 	import { shortDay, years } from '#lib/components/ui/format.ts';
 	import { gradient, SCALES } from '#lib/dayfile/ramps.ts';
@@ -35,13 +36,7 @@
 			{live.asOf(shortDay(layer.day.day))}
 			{#if layer.productState === 'preliminary'}· {live.preliminary}{/if}
 		</p>
-		<p class="stamp">{layer.record.dataset_id} · {layer.record.credit_text}</p>
-		<p class="stamp">
-			<a href={layer.record.source_url} target="_blank" rel="noopener noreferrer external"
-				>{live.provider}: {layer.record.file_name}</a
-			>
-			· {live.licence(layer.record.licence)}
-		</p>
+		<Citation records={[layer.record]} />
 		<p class="stamp">{scale.colourCredit}</p>
 	</section>
 {:else if layer.phase !== 'off' && layer.phase !== 'shown'}
@@ -85,9 +80,6 @@
 		font-size: 0.7rem;
 		line-height: 1.4;
 		overflow-wrap: anywhere;
-	}
-	a {
-		color: inherit;
 	}
 	.retry {
 		margin-block-start: 8px;

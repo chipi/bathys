@@ -13,16 +13,14 @@ export const shell = {
 		button: 'Lens',
 		buttonLabel: 'Science Lens: the science behind what is on this page',
 		name: 'Science Lens',
-		close: 'Turn the Lens off',
-		unbuilt: 'The notes of the Lens are built in a later part. Nothing on this page is marked yet.'
+		close: 'Turn the Lens off'
 	},
 	search: {
 		button: 'Search',
 		name: 'Search Bathys',
 		placeholder: 'A place, a species, a ship, a mission, a source',
 		escape: 'Esc',
-		close: 'Close search',
-		unbuilt: 'Search is built in a later part. Nothing is searched yet.'
+		close: 'Close search'
 	},
 	bottom: {
 		label: 'Main, mobile',
@@ -52,8 +50,5 @@ export const shell = {
 		current: 'current',
 		late: 'late',
 		unavailable: 'unavailable'
-	},
-	placeholder: {
-		pulse: 'Pulse is built in a later part.'
 	}
 } as const;

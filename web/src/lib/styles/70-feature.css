@@ -105,6 +105,7 @@
 .ft-paper {
 	/* The page's pale amber link cannot be read on cream; a link here is ink, underlined. */
 	--link: var(--ink-p);
+	--todo-ink: var(--muted-p);
 	background: var(--paper);
 	color: var(--ink-p);
 	padding: clamp(32px, 6vw, 72px) var(--gutter) 64px;
@@ -134,7 +135,7 @@
 		Georgia,
 		serif;
 	padding: 6px 10px 0 0;
-	color: var(--hl);
+	color: var(--hl-ink);
 }
 .ft-byline {
 	font: 600 0.72rem var(--mono-font);
@@ -672,7 +673,7 @@
 	font: 700 0.66rem var(--mono-font);
 	letter-spacing: 0.22em;
 	text-transform: uppercase;
-	color: var(--hl);
+	color: var(--hl-ink);
 	margin-bottom: 6px;
 	font-style: normal;
 }
@@ -1233,7 +1234,7 @@
 		Georgia,
 		serif;
 	padding: 8px 12px 0 0;
-	color: var(--hl);
+	color: var(--hl-ink);
 }
 .ft-body h2 {
 	font-size: 2.3rem;
@@ -1264,7 +1265,7 @@
 	font: 700 0.78rem var(--mono-font);
 	letter-spacing: 0.18em;
 	text-transform: uppercase;
-	color: var(--hl);
+	color: var(--hl-ink);
 	border-top: 4px solid var(--hl);
 	padding-top: 12px;
 }
@@ -1380,7 +1381,7 @@
 		Georgia,
 		serif;
 	padding: 0 6px 0 0;
-	color: var(--hl);
+	color: var(--hl-ink);
 }
 
 /* Owner's review of the margin layout (2026-12-24): a wider page with equal gutters, a narrower margin column that
@@ -1398,7 +1399,7 @@
 	border-bottom: 0;
 	border-top: 4px solid var(--hl);
 	padding: 12px 0 0;
-	color: var(--hl);
+	color: var(--hl-ink);
 	letter-spacing: 0.18em;
 	font-size: 0.78rem;
 	margin-left: 0;
@@ -1409,7 +1410,7 @@
 		Georgia,
 		serif;
 	padding: 0 6px 0 0;
-	color: var(--hl);
+	color: var(--hl-ink);
 }
 .ft-mapfig + p::first-letter {
 	font: inherit;
@@ -1449,7 +1450,7 @@
 		Georgia,
 		serif;
 	padding: 0 6px 0 0;
-	color: var(--hl);
+	color: var(--hl-ink);
 }
 
 /* A generated diagram: the picture on the paper, its labels set by the page */
@@ -1479,7 +1480,7 @@
 	letter-spacing: 0.18em;
 	text-transform: uppercase;
 	font-style: normal;
-	color: var(--hl);
+	color: var(--hl-ink);
 	margin-bottom: 2px;
 }
 @media (max-width: 699px) {

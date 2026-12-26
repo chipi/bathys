@@ -1,6 +1,6 @@
 # UXS-001 — Atlas feature article
 
-> **Status** · Draft v0.4 · 2026-12-26  
+> **Status** · Draft v0.5 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up, `web/mockup/migration.html`)  
 > **IA anchor** · IA §surfaces/atlas · IA §topbar-patterns/global-bar · IA §shared-tokens  
 > **Related PRD** · PRD-004  
@@ -50,7 +50,8 @@ light or dark setting; it is the Atlas's reading mode.
 | `--ink-p` | `#1d1b17` | Text on paper |
 | `--muted-p` | `#6b6355` | Stamps, axis labels |
 | `--rule-p` | `#d6ccb8` | Hairlines |
-| `--hl` | `#b8862b` | Drop cap, section labels, the rule over the fact band |
+| `--hl` | `#b8862b` | The rules over the columns and the fact band |
+| `--hl-ink` | IA §shared-tokens | Text in the highlight colour on paper: the drop cap, section labels, the byline, the place line |
 | `--sk-route` | `#8a4fb8` | The subject's line in a sketch |
 | marker yellow | `#f7d154` | Kicker, numbered markers |
 | detail red | `#c0392b` | The locator's detail box |
@@ -90,7 +91,7 @@ in the mono family, upper case, letter-spaced 0.1em to 0.22em; map place names i
 |---|---|
 | Page | Paper up to 1340px wide with equal gutters left and right. From 1000px up: a 340px margin column, a 48px gap, and the text column on the rest. Both columns start at the top of the paper under a 4px rule in `--hl`. |
 | Margin column, in order | The plate with its label; six facts in two columns; the link to the globe; the map with its key; the scale figure. Nothing else. |
-| Text column | One intro line in mono capitals, "Bathys Atlas · subject", never wrapping. Body in Source Serif 4 at 1.3rem. The first paragraph opens on a raised italic initial in `--hl`. |
+| Text column | One intro line in mono capitals, "Bathys Atlas · subject", never wrapping. Body in Source Serif 4 at 1.3rem. The first paragraph opens on a raised italic initial in `--hl-ink`. |
 | Figures in the text column | Each takes the full column width: a diagram, a photo, an annotated photo, a chart, a pull quote. No two sit next to each other; at least three paragraphs separate them. |
 | Plate | One ink and wash illustration of the subject on the paper, with no ground of its own. Under it, centred: the common name in mono capitals, the scientific name in display italic, one line on what to look for, and a stamp reading "Bathys illustration" with what it was checked against. That it is generated is said on the Colophon, not here. |
 | Map | The route's bounding box with margin, between 0.8 and 1.25 wide to high, north up, at the margin's width. |
@@ -115,12 +116,13 @@ Static appearance per state. No timing and no transitions.
 | Focus | A 2px outline in the ink colour on paper, in white on the opening photo. |
 | Disabled | A month with no published record is chosen like any other; its line reads "No published record for this month." Nothing is hidden. |
 | Loading | The opening holds its height on the dark ground; figures hold their aspect ratio on `--paper-2`. |
-| Empty | An article with no route has no map figure; one with no drawing has no sketch. No placeholder stands in. |
+| Empty | An article with no route has no map figure; one with no drawing has no sketch. An article with no opening picture carries a TODO note under its standfirst, which a release does not print. |
 | Error | A photo that fails to load leaves its caption and credit in place. A failed map leaves the legend, calendar and notes. |
 
 ## Accessibility
 
-- Body text on paper is `--ink-p` on `--paper`, above 12:1. Band labels are white on the phase colour at full strength.
+- Body text on paper is `--ink-p` on `--paper`, above 12:1. Text in the highlight colour is `--hl-ink`, above 4.5:1 on
+  `--paper` and on `--paper-2`. Band labels are white on the phase colour at full strength.
 - Every map, sketch and chart has a text alternative that states its content, not its type.
 - The month row is a group of buttons with a pressed state; the month line is a polite live region.
 - The numbered notes repeat in text what the markers mark, so nothing depends on seeing the map.
@@ -152,6 +154,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.5 · 2026-12-26 · Text in the highlight colour on paper is `--hl-ink` (D212). A missing opening picture and an unreviewed
+  draft are TODO notes (D213).
 - v0.4 · 2026-12-26 · "As built": where Part 1's pages differ. The contract is unchanged.
 - v0.3 · 2026-12-24 · The owner's review: a margin column (plate, facts, small map, scale) beside the text; one intro
   line; the scale figure shows the subject and a diver only; diagrams are generated in the house style.

@@ -90,7 +90,8 @@
 	<span class="stamp">
 		<StateMark state={shown.state} />
 		{words.asOf(shown.day)}{baseline && shown.against ? ` · ${shown.against}` : ''}
-		· {shown.source.dataset_id} · {shown.source.credit_text}
+		·
+		<button type="button" class="src" popovertarget={id}>{shown.source.dataset_id}</button>
 	</span>
 	{#if band}<span class="stamp">{band}</span>{/if}
 	<div class="drawer open" popover="auto" {id} role="dialog" aria-label={words.drawer}>
@@ -174,8 +175,27 @@
 		border-radius: var(--radius-ctl, 10px);
 		cursor: pointer;
 	}
-	.ev {
+	.ev,
+	.src {
 		position: relative;
+	}
+	/* The dataset's short name; a press opens its citation and licence in the drawer (UXS-003). */
+	.src {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-align: start;
+		text-decoration: underline;
+		text-underline-offset: 0.22em;
+		overflow-wrap: anywhere;
+		cursor: pointer;
+	}
+	.src::after {
+		content: '';
+		position: absolute;
+		inset: -12px 0;
 	}
 	/* The mark is 24px; a finger gets 44px. */
 	.ev::after {

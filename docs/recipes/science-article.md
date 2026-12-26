@@ -104,6 +104,10 @@ shape is `content/_schema/science-article.schema.json`, and its section lists it
 }
 ```
 
+**The day a source was opened** is written on it, `"checked": "2026-12-26"`, by the writer or reviewer who opened and
+read it that day. No page shows the date. A source nobody opened that day gets none, and `make todo` counts the
+sources without one.
+
 `marks` are percentages of the picture's width and height. A diagram drawn by code has its entry in `figs` too,
 with its alt text and caption, empty `marks` and `keys`, and no `picture`. A `planned` article holds only `id`,
 `section`, `title`, `state` and perhaps `line`.

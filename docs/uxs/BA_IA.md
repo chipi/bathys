@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.18 · 2026-12-26  
+> **Status** · v0.19 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -424,6 +424,12 @@ dark grounds that lean teal stay (D46).
 | `--chart` | `#8fd17a` | A chart's data line |
 | `--chart-fill` | `rgba(143, 209, 122, 0.07)` | Under the line |
 
+### paper-tokens
+
+| Token | Value | Purpose |
+|---|---|---|
+| `--hl-ink` | `#7f5a12` | Text in the highlight colour on a cream ground (D212): at least 4.5 to 1 on `#f4efe4` and on `#ebe4d4`. The amber highlight itself is for rules and fills there |
+
 ### depth-register-tokens
 
 A register changes the page ground and nothing else: text, accent and
@@ -517,6 +523,7 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.19 · 2026-12-26 · §shared-tokens: `--hl-ink`, the highlight colour for text on cream (D212).
 - v0.18 · 2026-12-26 · §surfaces/globe: the Globe as built and what is left for later. §url-structure: `panel`,
   `date` and `layer`; the panel over the Globe has an address. §shell-regions: the Globe's card, switches, legend
   column, view controls and time bar. §state-persistence and §entry-points follow.

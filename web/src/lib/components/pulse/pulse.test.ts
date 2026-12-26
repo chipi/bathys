@@ -93,7 +93,7 @@ describe('the chart of a series', () => {
 
 		expect(shown).toContain('Global mean anomaly, day by day');
 		expect(shown).toContain('°C against the 1971–2000 average.');
-		expect(shown).toContain('current as of 10 Mar 1999 · noaa-oisst-v2.1-avhrr · TEST DATA');
+		expect(shown).toContain('current as of 10 Mar 1999 · noaa-oisst-v2.1-avhrr');
 		expect(shown).toContain('The lighter line is preliminary data.');
 		expect(shown).toContain('First 8 Mar 1999 +0.40 °C');
 		expect(shown).toContain('Last 10 Mar 1999 +0.60 °C');

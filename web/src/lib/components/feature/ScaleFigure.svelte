@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { rung } from '#lib/pictures.ts';
+	import Todo from '#lib/components/ui/Todo.svelte';
 	import { feature } from '#lib/strings/index.ts';
 	import Made from './Made.svelte';
 	import { drawScale, lengthText } from './scale.ts';
@@ -37,5 +38,6 @@
 			{feature.illustration}
 			<Made href={colophonHref} words={feature.howAllMade} />
 		</span>
+		{#if scale.unverified}<Todo note="scaleLength" />{/if}
 	</figcaption>
 </figure>

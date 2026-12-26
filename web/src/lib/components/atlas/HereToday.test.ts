@@ -213,7 +213,9 @@ describe('the heatwave line of here today', () => {
 		const none = { state: 'unavailable' as const, evidence_id: null, in_heatwave: null };
 
 		expect(line({ ...none, reason: 'no_sea_cell' })).toContain('No sea square within 30 km');
-		expect(line({ ...none, reason: 'not_computed' })).toContain('not been worked out');
+		expect(line({ ...none, reason: 'not_computed' })).toContain(
+			'TODO · data: work out a heatwave state'
+		);
 	});
 
 	it('shows no state without its evidence record', () => {

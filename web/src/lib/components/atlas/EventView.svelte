@@ -2,6 +2,7 @@
 	import { entryAddress } from '#lib/address.ts';
 	import type { OceanEvent } from '#lib/api.ts';
 	import { degrees, position, shortDay, squareKm, years } from '#lib/components/ui/format.ts';
+	import Citation from '#lib/components/ui/Citation.svelte';
 	import StateMark from '#lib/components/ui/StateMark.svelte';
 	import { heatwave as words, live } from '#lib/strings/index.ts';
 
@@ -67,15 +68,10 @@
 	<p class="stamp">
 		<StateMark state={event.state} />
 		{#if event.as_of}{live.asOf(shortDay(event.as_of))} ·{/if}
-		{record.dataset_id} · {record.credit_text}
+		{record.dataset_id}
 		{#if record.product_state === 'preliminary'}· {live.preliminary}{/if}
 	</p>
-	<p class="stamp">
-		<a href={record.source_url} target="_blank" rel="noopener noreferrer external"
-			>{live.provider}</a
-		>
-		· {live.licence(record.licence)}
-	</p>
+	<Citation records={[record]} named />
 {:else}
 	<p class="stamp"><StateMark state="unavailable" /> {live.failed}</p>
 {/if}

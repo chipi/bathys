@@ -36,8 +36,7 @@ export const stories = {
 	note: 'Note',
 	verdict: 'Verdict',
 	chapterNav: 'Chapters',
-	draft: 'a draft, not yet reviewed',
-	noOpening: 'The opening picture is not made yet',
+	draft: 'a draft',
 	evidence: {
 		marker: 'Evidence',
 		title: 'Evidence',
@@ -58,6 +57,6 @@ export const stories = {
 		`Drafted with a language model from these sources${
 			reviewedOn
 				? ` and reviewed by an independent scientific reviewer on ${longDate(reviewedOn)}`
-				: '; a draft, not yet reviewed'
+				: '; a draft'
 		} (ADR-002).`
 };

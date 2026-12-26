@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.35 · 2026-12-26  
+> **Status** · v0.36 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -142,14 +142,14 @@ None of these calls sends a baseline.
 
 | Where | Reads | Shows | Not there |
 |---|---|---|---|
-| A place's panel, "Here today" (`atlas/HereToday.svelte`) | Route 7 | The sea surface temperature and the difference from 1971-2000, each with its state, day, dataset and credit; how far the square is when it is not the place's own; a link to the source file; a line for a place inland of the grid. The marine heatwave line: in one or not, since when, for how many days and how strong, against 1982-2011, or why there is no state. No block for a place with no position or for a dataset not cleared | Record count, protection and bottom temperature; the evidence drawer |
+| A place's panel, "Here today" (`atlas/HereToday.svelte`) | Route 7 | The sea surface temperature and the difference from 1971-2000, each with its state, day and dataset's short name; how far the square is when it is not the place's own; a disclosure with the citation, licence and source file; a line for a place inland of the grid. The marine heatwave line: in one or not, since when, for how many days and how strong, against 1982-2011, or why there is no state. No block for a place with no position or for a dataset not cleared | Record count, protection and bottom temperature; the evidence drawer |
 | Home, "The ocean today" (`home/OceanToday.svelte`) | Route 1 | The anomaly, the temperature and the share of the ocean in a marine heatwave, with its baseline and a link to the baselines article; a link to Pulse | No chart of the record |
 | Pulse, figures (`pulse/Figures.svelte`) | Route 1 | The same two figures, each with its baseline where it has one | Any third or fourth figure |
 | Pulse, chart (`pulse/SeriesChart.svelte`) | Route 2, `sst_anomaly_global` or `sst_global` | 30 days, 1 year (the default) or since 2020, of the anomaly (the default) or the temperature, chosen by `range` and `series` in the address. Since 2020 asks from 2020-01-01; the others ask for no window, and 30 days is cut in the browser. Preliminary data and an unfinished month are drawn lighter | The globe picture, whose place the chart takes; the baseline switch; "This month in the ocean"; the method block |
 | Pulse, heatwaves (`pulse/ShareNow.svelte`, `pulse/SeriesChart.svelte`) | Route 1; route 2, `heatwave_area_share` | The share a week back with its baseline, and its days over the chart's range | The yearly means are served and not drawn |
 | Pulse, strong areas (`pulse/StrongAreas.svelte`) | Route 4, open marine heatwaves | The areas alive on the shown day, largest first: centre, since when, days, peak area and category, each leading to its event page; a line that moderate heatwaves are not listed | The baseline switch |
 | An event's page (`atlas/EventView.svelte`) | Route 5 | Centre, place, since, last day or still going, days, peak area, category, peak warmth, baseline, method version, state and source | The day-by-day chart, verification and corrections |
-| "See it now" of a science article (`science/SeeItNow.svelte`) | Route 1, only for a row whose label is exactly one of three: the temperature, the anomaly and the share of the ocean in a marine heatwave, 60°S to 60°N | Those three figures | Every other row is marked unavailable, with no value |
+| "See it now" of a science article (`science/SeeItNow.svelte`) | Route 1, only for a row whose label is exactly one of three: the temperature, the anomaly and the share of the ocean in a marine heatwave, 60°S to 60°N | Those three figures | Every other row is marked unavailable, with no value, and is a TODO of category data |
 
 The two figures of a block are one `ui/LiveFigure.svelte` each, and they and the
 chart show:
@@ -159,7 +159,7 @@ chart show:
 | Prerendered, or no script | The unavailable mark; on Home and Pulse also "OISST v2.1" | The unavailable mark and "OISST v2.1" |
 | Loading | "Loading" | "Loading" |
 | Error: no answer in time, an error status, or an answer of another shape | "Data unavailable"; one "Try again" for the block | "Data unavailable" and "Try again" |
-| Current or late | Value, the change on a week earlier where served, the state mark, date, dataset and credit, and the evidence drawer | The line, the state mark, date, datasets and credits |
+| Current or late | Value, the change on a week earlier where served, the state mark, date and the dataset's short name, which opens the evidence drawer | The line, the state mark, date and datasets, with the citations in a disclosure |
 | Unavailable | "No value is held." (also without the value's evidence record), or "No value is served." | "No values are held for this range." |
 
 The loaders are `web/src/lib/server/`: `files.ts` reads `content/` (or
@@ -171,6 +171,22 @@ index from the same views. A picture whose record names a file that is not in
 the media folder renders nothing. The route maps' dot positions are not in
 `content/`: they are `web/src/lib/components/feature/route-maps.json`. The build
 reads no file of the mock-up.
+
+**What a live figure shows.** The value, its date, its state and the short name
+of its dataset, which is `dataset_id` of the evidence record. `credit_text` and
+`licence` are never printed beside a value; they are one press away, in the
+evidence drawer or, where a block has none, in a disclosure (D206). No field of
+the dataset's record holds a shorter readable name.
+
+**The TODO notes.** What is not finished is printed as "TODO · category: action"
+(UXS-003). The words are `web/src/lib/strings/todo.json`; the "See it now" rows
+that a route serves are `web/src/lib/components/science/measured.json`. A
+release build prints none (`ui/release.ts`, set by `vite.config.ts`).
+
+**The TODO list.** `docs/wip/todo.md` is generated by `scripts/todo_list.py`
+(`make todo`) from the content, those two files and the word `TODO` written
+anywhere in `content/`, `web/src/`, `ocean/bathys_ocean/` and `scripts/`. It is
+not edited by hand, and no check fails on it.
 
 **The release flag.** `BATHYS_RELEASE=1` (`release.ts`; ADR-019) names no title
 still to be written, and gives a science article, story or feature article with
@@ -995,7 +1011,7 @@ rejects a field it does not list.
 | Field, every catalogue kind | Shape |
 |---|---|
 | `id`, `name`, `kind` (the sub-kind), `curio`, `lede` | required strings |
-| `sources` | required list of `{id, label, url, kind}`; `url` starts `http`; `kind` is a free string. The mock-up's `links` are these |
+| `sources` | required list of `{id, label, url, kind, checked?}`; `url` starts `http`; `kind` is a free string; `checked` is the date (`YYYY-MM-DD`) the source was last opened and read, which no page shows (D211). A written piece's sources have the same shape, `kind` optional. The mock-up's `links` are these |
 | `facts`, replacing `specs` and `facts` | required list of `{key, label, value, sources[]}`; only the `key` is referenced; `value` is a string |
 | `card` | required list of fact keys, what the card shows |
 | `relations` | required list of `{relation, to_kind, to_id, on?, note?}`, stored on one side and derived on the other |
@@ -1783,6 +1799,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.36 · 2026-12-26 · §components/web-app: what a live figure shows (D206), the TODO notes and the generated TODO
+  list (D213, D209). §contracts/curated-files: a source records the day it was checked (D211).
 - v0.35 · 2026-12-26 · The owner's photographs are all rights reserved (D202): the licence row of §stack, and RFC-007 v0.13.
 - v0.34 · 2026-12-26 · A place may be a `bay`; "See it now" reads the heatwave share as well.
 - v0.33 · 2026-12-26 · The Globe is built: §components/globe-engine names the engine's version and how it is used,

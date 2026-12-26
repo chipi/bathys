@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { imageAttrs } from '#lib/pictures.ts';
+	import Todo from '#lib/components/ui/Todo.svelte';
 	import { science as words } from '#lib/strings/index.ts';
 	import Neighbours from './Neighbours.svelte';
 	import Part from './Part.svelte';
@@ -29,6 +30,8 @@
 			/>
 			<figcaption class="stamp">{article.hero.caption} {words.illustration}</figcaption>
 		</figure>
+	{:else}
+		<p><Todo note="articleOpening" /></p>
 	{/if}
 
 	<div class="sa-cols">
@@ -73,7 +76,7 @@
 									<a href={other.href}>{other.label}</a>
 								{:else}
 									<span class="unwritten">{other.label}</span>
-									<span class="sample">{words.toWrite}</span>
+									<Todo note="plannedArticle" />
 								{/if}
 							</li>
 						{/each}
@@ -95,6 +98,7 @@
 			{/each}
 		</ol>
 		<p class="stamp">{article.reviewed ? words.reviewed(article.reviewed) : words.unreviewed}</p>
+		{#if !article.reviewed}<Todo note="review" />{/if}
 	</section>
 </article>
 <Neighbours

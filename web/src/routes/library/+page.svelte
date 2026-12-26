@@ -36,7 +36,7 @@
 						<li>
 							<div>
 								<Out href={item.url} text={item.label} class="pv-out" />
-								<span class="stamp">{item.host} · {text.unchecked}</span>
+								<span class="stamp">{item.host}</span>
 								<span class="pv-used">{text.from} <Pages pages={item.citedBy} /></span>
 							</div>
 						</li>

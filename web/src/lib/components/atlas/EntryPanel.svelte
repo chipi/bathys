@@ -1,7 +1,10 @@
 <script lang="ts">
 	import { imageAttrs } from '#lib/pictures.ts';
-	import { onMount, type Snippet } from 'svelte';
+	import { getContext, onMount, type Snippet } from 'svelte';
+	import LensButton from '#lib/components/shell/LensButton.svelte';
+	import { LENS, type LensSwitch } from '#lib/components/shell/lens.ts';
 	import { pageHref } from '#lib/components/shell/links.ts';
+	import Todo from '#lib/components/ui/Todo.svelte';
 	import { atlas } from '#lib/strings/index.ts';
 	import LinkedEntries from './LinkedEntries.svelte';
 	import Shot from './Shot.svelte';
@@ -32,6 +35,8 @@
 	}: Props = $props();
 
 	const words = atlas.panel;
+	// Absent where no layout holds the Lens.
+	const lens = getContext<LensSwitch | undefined>(LENS);
 	// The `sizes` of a picture as wide as the panel.
 	const wide = '(max-width: 599px) 100vw, 480px';
 	const count = $derived(entry.missions.length + entry.looseMissions.length);
@@ -69,8 +74,13 @@
 			: entry.frame?.type === 'picture'
 				? { text: entry.frame.credit, source: entry.frame.source }
 				: entry.frame?.type === 'art'
-					? { text: words.noPicture, source: undefined }
+					? { text: undefined, source: undefined }
 					: undefined
+	);
+	// The picture shown is not one of this entry's own, because it has none.
+	const unpictured = $derived(
+		!hero &&
+			(entry.frame?.type === 'art' || (entry.frame?.type === 'picture' && !!entry.frame.standIn))
 	);
 
 	function show(index: number) {
@@ -134,6 +144,9 @@
 			{/if}
 			{#if entry.type}<span class="cat-kind">{entry.type}</span>{/if}
 		</span>
+		{#if lens}
+			<span class="cp-lens"><LensButton lensOn={lens.on} onLens={lens.toggle} /></span>
+		{/if}
 		<a class="cp-close" href={closeHref} aria-label={words.close}>×</a>
 		<svelte:element this={headingLevel === 1 ? 'h1' : 'h2'} class="name"
 			>{entry.name}</svelte:element
@@ -150,6 +163,7 @@
 			{/if}
 			<figcaption class="stamp">
 				{heroCredit.text}
+				{#if unpictured}<Todo note="entryPicture" values={{ name: entry.name }} />{/if}
 				{#if heroCredit.source}
 					·
 					<a href={heroCredit.source} target="_blank" rel="noopener noreferrer external">
@@ -210,6 +224,7 @@
 			<p class="stamp cp-ref">{words.noPosition} {entry.noPosition}</p>
 		{/if}
 		{#each entry.about as paragraph, index (index)}<p class="cp-lede">{paragraph}</p>{/each}
+		{#if entry.noEntry}<p><Todo note="placeEntry" /></p>{/if}
 		{@render today?.()}
 		<LinkedEntries {links} />
 	</section>
@@ -268,7 +283,7 @@
 				{/each}
 				{#each entry.looseMissions as name (name)}
 					<div class="cp-mrow cp-mrow-plain">
-						<span><b>{name}</b><em>{words.noMissionEntry}</em></span>
+						<span><b>{name}</b><Todo note="missionEntry" /></span>
 					</div>
 				{/each}
 			</div>
@@ -312,7 +327,7 @@
 				{/each}
 			</div>
 		{:else if !entry.recorded}
-			<p class="stamp cp-ref">{words.noOpenPicture}</p>
+			<p class="cp-ref"><Todo note="entryPicture" values={{ name: entry.name }} /></p>
 		{/if}
 	</section>
 

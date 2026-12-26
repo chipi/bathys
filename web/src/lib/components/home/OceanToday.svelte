@@ -75,28 +75,40 @@
 	}
 
 	/* The room of the three answered figures, held from the start so that nothing below moves
-	   (RFC-015 §5). A narrower column sets each source over more lines. */
+	   (RFC-015 §5). A narrower column sets each figure's stamp over more lines. */
 	@media (scripting: enabled) {
 		.h-today {
-			min-block-size: max(400px, 1200px - 145vw, 2700px - 600vw);
+			min-block-size: 545px;
 		}
-	}
-
-	@media (scripting: enabled) and (min-width: 700px) {
-		.h-today {
-			min-block-size: 590px;
+		@media (min-width: 360px) {
+			.h-today {
+				min-block-size: 480px;
+			}
 		}
-	}
-
-	@media (scripting: enabled) and (min-width: 900px) {
-		.h-today {
-			min-block-size: 390px;
+		@media (min-width: 414px) {
+			.h-today {
+				min-block-size: 445px;
+			}
 		}
-	}
-
-	@media (scripting: enabled) and (min-width: 1200px) {
-		.h-today {
-			min-block-size: 365px;
+		@media (min-width: 480px) {
+			.h-today {
+				min-block-size: 420px;
+			}
+		}
+		@media (min-width: 800px) {
+			.h-today {
+				min-block-size: 315px;
+			}
+		}
+		@media (min-width: 900px) {
+			.h-today {
+				min-block-size: 300px;
+			}
+		}
+		@media (min-width: 1200px) {
+			.h-today {
+				min-block-size: 290px;
+			}
 		}
 	}
 </style>

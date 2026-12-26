@@ -1,6 +1,6 @@
 # UXS-010 — Home and the Atlas index
 
-> **Status** · Draft v0.8 · 2026-12-26  
+> **Status** · Draft v0.9 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/index.html`, `atlas.html`, `mockup.js`,
 > `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/home · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
@@ -109,7 +109,7 @@ Home, 640px and below          Atlas index
 | Line | `--muted`, `clamp(1.05rem, 1.6vw, 1.25rem)`, at most 46 characters wide. |
 | Search field | A pill up to 560px on `--field` with a hairline border: a magnifier, a borderless field at least 44px high with a placeholder, and the primary button "Open the globe". At 520px and below it wraps, radius 18px, the button full width. |
 | "Try" row | "Try" in `--muted` 0.9rem, then three linked names with kind dots, wrapping. |
-| Ocean today | On register 1, less tall than the other blocks: padding `clamp(22px, 3.5vw, 40px)`. Heading `clamp(1.15rem, 2vw, 1.4rem)` with "Open Pulse" at the right. Up to three figures in columns at least 220px wide: label, value in the mono family at weight 200, `clamp(1.5rem, 2.6vw, 2rem)`, an evidence marker where there is a claim, and the stamp: the state mark of UXS-003 (D35), then "as of date · source". The heatwave figure's stamp ends "against 1982–2011", the default baseline (D37, D59). Under them a chart 56px high (line in `--chart`, fill, dashed zero line, a dot today) with years in mono 12px. |
+| Ocean today | On register 1, less tall than the other blocks: padding `clamp(22px, 3.5vw, 40px)`. Heading `clamp(1.15rem, 2vw, 1.4rem)` with "Open Pulse" at the right. Up to three figures in columns at least 220px wide: label, value in the mono family at weight 200, `clamp(1.5rem, 2.6vw, 2rem)`, an evidence marker where there is a claim, and the stamp: the state mark of UXS-003 (D35), then "as of date · source", the source the short name of the dataset, which opens the evidence drawer (UXS-003, D206). The heatwave figure's stamp ends "against 1982–2011", the default baseline (D37, D59). Under them a chart 56px high (line in `--chart`, fill, dashed zero line, a dot today) with years in mono 12px. |
 | Ocean today, 640px and below | The first block of the page. One line in `--ink` 1.05rem above the heading; the figures three to a row, labels 11px, values 1.25rem, each still with its state, date and source in 0.68rem. |
 | Go down | Heading `clamp(1.35rem, 2.6vw, 1.9rem)`. Four rows with 16px corners, 6px apart, padding 18px, each on its register ground under its wash: zone name in the display family at 1.35rem, depth, one line. From 760px columns of 13rem, 11rem and the rest; below, the line under the other two. |
 | Changed in the data | Rows over hairlines: time in `--muted` mono 0.85rem (7rem column), what happened with its links, a status badge. Below 760px the badge sits under the text. |
@@ -191,6 +191,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.9 · 2026-12-26 · "The ocean today" shows the short name of each dataset and no citation (D206), and holds less room for
+  the block: 545px under 360px of width, 480px at 390px, 290px from 1200px.
 - v0.8 · 2026-12-26 · "As built": the heatwave share is back in "The ocean today" (D163, D175).
 - v0.7 · 2026-12-26 · "As built": Home shows no heatwave share until detection exists (D138).
 - v0.6 · 2026-12-26 · "As built": "The ocean today" reads route 1; the heatwave share stays unavailable.

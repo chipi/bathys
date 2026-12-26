@@ -75,7 +75,6 @@ export const data = {
 		kinds: (n: number) => (n === 1 ? 'kind' : 'kinds'),
 		in: 'in',
 		original: 'We send you to the original wherever we can.',
-		unchecked: 'no check date recorded',
 		from: 'From',
 		unsorted: 'Unsorted',
 		names: {

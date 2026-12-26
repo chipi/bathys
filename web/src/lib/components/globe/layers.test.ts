@@ -79,7 +79,7 @@ describe('the legend', () => {
 		expect(words).toContain('Difference from normal (1971–2000)');
 		expect(words).toContain('°C');
 		expect(words).toContain('current as of 4 Mar 1999');
-		expect(words).toContain('test-oisst · TEST CREDIT');
+		expect(words).toContain('test-oisst : citation and licence TEST CREDIT');
 		expect(legend(shown())).toContain('href="https://example.org/a.nc"');
 	});
 
@@ -118,7 +118,7 @@ describe('the read-out', () => {
 		expect(words).toContain('Difference from normal (1971–2000) −6.5 °C');
 		expect(words).toContain('0.125° N, 179.875° E');
 		expect(words).toContain('current as of 4 Mar 1999');
-		expect(words).toContain('test-oisst · TEST CREDIT');
+		expect(words).toContain('current as of 4 Mar 1999 · test-oisst');
 		expect(words).not.toContain('Ice');
 	});
 

@@ -3,17 +3,14 @@
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
 	import LiveFigure from '#lib/components/ui/LiveFigure.svelte';
 	import StateMark from '#lib/components/ui/StateMark.svelte';
+	import Todo from '#lib/components/ui/Todo.svelte';
 	import { science as words } from '#lib/strings/index.ts';
+	import measured from './measured.json' with { type: 'json' };
 	import type { Live } from './types.ts';
 
 	// A row is live only where its label asks for exactly what route 1 serves: a label that is
 	// reworded goes back to unavailable instead of taking a figure it may no longer mean.
-	const FIGURE_OF: Record<string, FigureKey> = {
-		'Sea surface temperature, average of the ocean from 60°S to 60°N': 'sst',
-		'Its anomaly, the same area, against 1971–2000': 'sst_anomaly',
-		'Ocean area in a marine heatwave a week ago, 60°S to 60°N, against 1982–2011':
-			'heatwave_area_share'
-	};
+	const FIGURE_OF = measured as Record<string, FigureKey>;
 
 	let { live, initial = { phase: 'before' } }: { live: Live; initial?: Asked<Today> } = $props();
 
@@ -59,7 +56,7 @@
 							onretry={row === wanted[0] ? () => attempt++ : undefined}
 						/>
 					{:else}
-						<span><StateMark state="unavailable" /></span>
+						<span><StateMark state="unavailable" /> <Todo note="measure" /></span>
 					{/if}
 				</dd>
 			</div>
