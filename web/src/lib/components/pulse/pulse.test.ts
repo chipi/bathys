@@ -1,0 +1,242 @@
+import { render } from 'svelte/server';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { Series, SeriesPoint, Today } from '#lib/api.ts';
+import type { Asked } from '#lib/components/ui/ask.ts';
+import {
+	anomaly,
+	anomalyDays,
+	anomalyMonths,
+	noPoints,
+	today,
+	todayWith,
+	unheld
+} from '../../../../tests/fixtures/ocean.ts';
+import Page from '../../../routes/pulse/+page.svelte';
+import { draw } from './chart.ts';
+import Figures from './Figures.svelte';
+import SeriesChart from './SeriesChart.svelte';
+import { inRange, loadSeries, readAddress, type Range } from './view.ts';
+
+// The evidence drawer is closed until asked for, so it is no part of what a page shows.
+const text = (body: string) =>
+	body
+		.replace(/<div[^>]*popover="auto".*?<\/ol>/gs, ' ')
+		.replace(/<[^>]*>/g, ' ')
+		.replace(/\s+/g, ' ');
+
+const answered = <T>(answer: T): Asked<T> => ({ phase: 'answered', answer });
+
+const chart = (initial?: Asked<Series>, range: Range = '1y') =>
+	render(SeriesChart, { props: { range, kind: 'anomaly', initial } }).body;
+
+const figures = (initial?: Asked<Today>) => render(Figures, { props: { initial } }).body;
+
+const point = (day: string, value: number, state = 'final'): SeriesPoint => ({
+	day,
+	value,
+	err: null,
+	product_state: state,
+	evidence_id: 1
+});
+
+afterEach(() => {
+	vi.unstubAllGlobals();
+});
+
+describe('the chart of a series', () => {
+	it('puts the days and values to scale, the preliminary tail apart', () => {
+		const drawn = draw(anomalyDays.points, 'day');
+
+		expect(drawn.at[0]).toEqual({ x: 0, y: 300 });
+		expect(drawn.at[2]).toEqual({ x: 1000, y: 0 });
+		expect(drawn.line).toBe('M0 300L500 150');
+		expect(drawn.preliminary).toBe('M500 150L1000 0');
+		expect(drawn.ticks.map((tick) => [tick.value.toFixed(tick.digits), tick.y])).toEqual([
+			['0.4', 300],
+			['0.5', 150],
+			['0.6', 0]
+		]);
+		expect(drawn.zero).toBeNull();
+	});
+
+	it('breaks the line at a day that is not held', () => {
+		const drawn = draw(
+			[point('1999-03-01', 0), point('1999-03-02', 1), point('1999-03-05', 1)],
+			'day'
+		);
+
+		expect(drawn.line).toBe('M0 300L250 0M1000 0h0');
+	});
+
+	it('joins months of different lengths', () => {
+		const drawn = draw(anomalyMonths.points, 'month');
+
+		expect(drawn.line.match(/M/g)).toHaveLength(1);
+		expect(drawn.line.match(/L/g)).toHaveLength(2);
+	});
+
+	it('draws one point as a dot in the middle', () => {
+		const drawn = draw([point('1999-03-01', 0.5, 'preliminary')], 'day');
+
+		expect(drawn.preliminary).toBe('M500 150h0');
+		expect(drawn.line).toBe('');
+		expect(drawn.ticks).toHaveLength(1);
+	});
+
+	it('names its source, its climatology and its ends', () => {
+		const shown = text(chart(answered(anomalyDays)));
+
+		expect(shown).toContain('Global mean anomaly, day by day');
+		expect(shown).toContain('°C against the 1971–2000 average.');
+		expect(shown).toContain('current as of 10 Mar 1999 · noaa-oisst-v2.1-avhrr · TEST DATA');
+		expect(shown).toContain('The lighter line is preliminary data.');
+		expect(shown).toContain('First 8 Mar 1999 +0.40 °C');
+		expect(shown).toContain('Last 10 Mar 1999 +0.60 °C');
+		expect(shown).toContain('Lowest 8 Mar 1999 +0.40 °C');
+		expect(shown).toContain('Highest 10 Mar 1999 +0.60 °C');
+		expect(chart(answered(anomalyDays))).toContain(
+			'It begins at +0.40 °C (8 Mar 1999) and ends at +0.60 °C (10 Mar 1999).'
+		);
+	});
+
+	it('carries no error estimate, as a value or as a band', () => {
+		const body = chart(answered(anomalyDays));
+		const wider = anomalyDays.points.map((point) => ({ ...point, err: 9.99 }));
+
+		expect(body).not.toMatch(/band|shaded|error|upper bound|±|0\.20/i);
+		// The estimate shapes nothing either, the scale included.
+		expect(chart(answered({ ...anomalyDays, points: wider }))).toBe(body);
+	});
+
+	it('says month by month, with months for dates, for a monthly answer', () => {
+		const shown = text(chart(answered(anomalyMonths), 'all'));
+
+		expect(shown).toContain('Global mean anomaly, month by month');
+		expect(shown).toContain('One point for each calendar month');
+		expect(shown).toContain('First Mar 1998 +0.30 °C');
+		expect(shown).not.toContain('1 Mar 1998');
+		expect(shown).not.toContain('preliminary');
+	});
+
+	it('leaves out a point whose evidence record is missing', () => {
+		const shown = text(chart(answered({ ...anomalyDays, evidence: [anomalyDays.evidence[0]] })));
+
+		expect(shown).toContain('Last 8 Mar 1999');
+		expect(shown).not.toContain('10 Mar 1999');
+	});
+
+	it('says so where no point is held', () => {
+		const body = chart(answered(noPoints));
+
+		expect(text(body)).toContain('No values are held for this range.');
+		expect(body).not.toContain('<path');
+	});
+
+	it('keeps its frame and offers a retry after a failed request', () => {
+		const shown = text(chart({ phase: 'failed' }));
+
+		expect(shown).toContain('Global mean anomaly, day by day');
+		expect(shown).toContain('Data unavailable');
+		expect(shown).toContain('Try again');
+	});
+
+	it('shows loading, the late state, and no answer of the other series', () => {
+		expect(text(chart({ phase: 'asking' }))).toContain('Loading');
+		expect(text(chart(answered({ ...anomalyDays, state: 'late' })))).toContain('late as of');
+		expect(text(chart(answered({ ...anomalyDays, series_id: 'sst_global' })))).toContain('Loading');
+	});
+});
+
+describe('the range', () => {
+	it('is read from the address, a year without one', () => {
+		expect(readAddress('?range=30d')).toEqual({ range: '30d', kind: 'anomaly' });
+		expect(readAddress('?range=all&series=sst&lens=on')).toEqual({ range: 'all', kind: 'sst' });
+		expect(readAddress('')).toEqual({ range: '1y', kind: 'anomaly' });
+		expect(readAddress('?range=1981')).toEqual({ range: '1y', kind: 'anomaly' });
+	});
+
+	it('cuts thirty days back from the newest day held', () => {
+		const points = ['1999-02-08', '1999-02-09', '1999-03-10'].map((day) => point(day, 0));
+
+		expect(inRange(points, '30d').map((p) => p.day)).toEqual(['1999-02-09', '1999-03-10']);
+		expect(inRange(points, '1y')).toHaveLength(3);
+	});
+
+	it('asks the page’s own origin, and from 2020 for the whole record', async () => {
+		const fetch = vi.fn().mockImplementation(async () => Response.json(anomalyDays));
+		vi.stubGlobal('fetch', fetch);
+		const leave = new AbortController().signal;
+
+		await loadSeries('anomaly', false, leave);
+		await loadSeries('sst', true, leave);
+
+		expect(fetch.mock.calls.map(([url]) => url)).toEqual([
+			'/api/app/ocean/series/sst_anomaly_global',
+			'/api/app/ocean/series/sst_global?from=2020-01-01'
+		]);
+	});
+});
+
+describe('the figures of Pulse', () => {
+	it('show value, change, day, state, baseline and source', () => {
+		const shown = text(figures(answered(today)));
+
+		expect(shown).toContain('Global mean anomaly +0.6 °C');
+		expect(shown).toContain('+0.21 °C on a week earlier');
+		expect(shown).toContain('current as of 10 Mar 1999 · against 1971–2000 · noaa-oisst');
+		expect(shown).toContain('Global mean sea surface temperature 18.5 °C');
+	});
+
+	it('are loading, late, unheld, or failed with one retry', () => {
+		expect(text(figures({ phase: 'asking' })).match(/Loading/g)).toHaveLength(2);
+		expect(text(figures(answered(todayWith({ state: 'late' })))).match(/late as of/g)).toHaveLength(
+			2
+		);
+		expect(text(figures(answered(unheld))).match(/No value is held\./g)).toHaveLength(2);
+		const failed = text(figures({ phase: 'failed' }));
+		expect(failed.match(/Data unavailable/g)).toHaveLength(2);
+		expect(failed.match(/Try again/g)).toHaveLength(1);
+	});
+
+	it('leave out what the route omits', () => {
+		const one = figures(answered({ ...today, figures: [anomaly] }));
+
+		expect(one.match(/data-figure=/g)).toHaveLength(1);
+		expect(text(figures(answered({ ...today, figures: [] })))).toContain('No value is served.');
+	});
+});
+
+describe('the prerendered page', () => {
+	it('says unavailable, shows no number of a route and asks nothing', () => {
+		const fetch = vi.fn();
+		vi.stubGlobal('fetch', fetch);
+
+		const body = render(Page).body;
+		const shown = text(body);
+
+		expect(shown).toContain('The ocean now, set in its record since 2020.');
+		expect(shown.match(/unavailable OISST v2\.1/g)).toHaveLength(3);
+		expect(shown).not.toMatch(/°C|as of|\d\.\d\d/);
+		expect(body).not.toMatch(/https?:\/\/(?!www\.w3\.org)/);
+		expect(fetch).not.toHaveBeenCalled();
+	});
+
+	it('links the three ranges by address, a year chosen', () => {
+		const body = render(Page).body;
+
+		for (const range of ['30d', '1y', 'all']) {
+			expect(body).toContain(`href="/pulse?range=${range}"`);
+		}
+		expect(body).toMatch(/href="\/pulse\?range=1y" aria-current="true"/);
+		expect(body).toContain('href="/pulse?range=1y&amp;series=sst"');
+		expect(body).not.toContain('1981');
+	});
+
+	it('says once that heatwaves are not listed, with no count and no event', () => {
+		const body = render(Page).body;
+
+		expect(body.match(/heatwave/gi)).toHaveLength(1);
+		expect(text(body)).toContain('unavailable Marine heatwaves are not listed yet.');
+		expect(body).not.toContain('/atlas/event');
+	});
+});

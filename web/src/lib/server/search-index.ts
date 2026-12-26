@@ -16,6 +16,7 @@ import type { Group, NamesFile, SearchRecord, WordsFile } from '#lib/search/type
 import { atlas } from '#lib/strings/atlas.ts';
 import { data } from '#lib/strings/data.ts';
 import { home } from '#lib/strings/home.ts';
+import { pulse } from '#lib/strings/pulse.ts';
 import { science } from '#lib/strings/science.ts';
 import { shell } from '#lib/strings/shell.ts';
 import { stories as storyWords } from '#lib/strings/stories.ts';
@@ -252,7 +253,7 @@ function pageDocuments(): Document[] {
 	const pages: [string, string, (string | undefined)[]][] = [
 		['/', 'Home', [home.headline, home.line]],
 		['/globe', shell.nav.globe, [shell.placeholder.globe]],
-		['/pulse', shell.nav.pulse, [shell.placeholder.pulse]],
+		['/pulse', shell.nav.pulse, [pulse.orbit, pulse.line]],
 		['/stories', storyWords.name, [storyWords.line]],
 		['/atlas', atlas.name, [atlas.line]],
 		...KINDS.map(({ url }): [string, string, string[]] => [

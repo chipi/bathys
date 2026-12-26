@@ -1,0 +1,304 @@
+<script lang="ts">
+	import type { Series, SeriesPoint } from '#lib/api.ts';
+	import { ask, type Asked } from '#lib/components/ui/ask.ts';
+	import { degrees, shortDay, years } from '#lib/components/ui/format.ts';
+	import StateMark from '#lib/components/ui/StateMark.svelte';
+	import { live, pulse as words } from '#lib/strings/index.ts';
+	import { draw, HEIGHT, WIDTH } from './chart.ts';
+	import Choices from './Choices.svelte';
+	import {
+		addressOf,
+		inRange,
+		KINDS,
+		loadSeries,
+		SERIES_ID,
+		type Kind,
+		type Range
+	} from './view.ts';
+
+	interface Props {
+		// Null until the browser has read the address: a prerendered page asks nothing.
+		range: Range | null;
+		kind: Kind;
+		initial?: Asked<Series>;
+	}
+
+	let { range, kind, initial = { phase: 'before' } }: Props = $props();
+
+	let answered = $state<Asked<Series> | null>(null);
+	let attempt = $state(0);
+
+	const ready = $derived(range !== null);
+	const all = $derived(range === 'all');
+
+	$effect(() => {
+		void attempt;
+		if (!ready) return;
+		const [of, whole] = [kind, all];
+		return ask(
+			(leave) => loadSeries(of, whole, leave),
+			(next) => (answered = next)
+		);
+	});
+
+	const asked = $derived.by((): Asked<Series> => {
+		const held = answered ?? initial;
+		// The other series' answer stays until the next request has begun.
+		return held.phase === 'answered' && held.answer.series_id !== SERIES_ID[kind]
+			? { phase: 'asking' }
+			: held;
+	});
+
+	const shown = $derived.by(() => {
+		if (asked.phase !== 'answered') return null;
+		const { answer } = asked;
+		const records = new Map(answer.evidence.map((record) => [record.id, record]));
+		// A value without its evidence record is not shown (TA §contracts/evidence-record).
+		const points = inRange(
+			answer.points.filter((point) => records.has(point.evidence_id)),
+			range ?? '1y'
+		);
+		if (!points.length) return null;
+
+		const monthly = answer.step === 'month';
+		const when = (point: SeriesPoint) => {
+			const day = shortDay(point.day);
+			return monthly ? day.slice(day.indexOf(' ') + 1) : day;
+		};
+		const value = (point: SeriesPoint) => degrees(point.value, 2, answer.climatology !== null);
+		const drawn = draw(points, answer.step);
+		const [first, last] = [points[0], points[points.length - 1]];
+		const used = points.map((point) => records.get(point.evidence_id)!);
+		return {
+			drawn,
+			monthly,
+			state: answer.state,
+			title: (monthly ? words.monthly : words.charts)[kind],
+			direction: words.direction(value(first), when(first), value(last), when(last)),
+			rows: (
+				[
+					['first', first],
+					['last', last],
+					['lowest', drawn.lowest],
+					['highest', drawn.highest]
+				] as const
+			).map(([name, point]) => ({ name, when: when(point), value: value(point) })),
+			ticks: drawn.ticks.map((tick) => ({
+				y: (tick.y / HEIGHT) * 100,
+				text: degrees(tick.value, tick.digits, answer.climatology !== null)
+			})),
+			dates: drawn.dated.map((i) => ({
+				x: (drawn.at[i].x / WIDTH) * 100,
+				text: when(points[i]),
+				edge: i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle'
+			})),
+			unit: answer.climatology ? words.against(years(answer.climatology)) : words.celsius,
+			asOf: live.asOf(when(last)),
+			sources: [...new Set(used.map((r) => `${r.dataset_id} · ${r.credit_text}`))],
+			early: drawn.preliminary !== ''
+		};
+	});
+
+	const title = $derived(shown?.title ?? (all ? words.monthly : words.charts)[kind]);
+	const switches = $derived(
+		KINDS.map((other) => ({
+			href: addressOf(range ?? '1y', other),
+			label: words.series[other],
+			chosen: other === kind
+		}))
+	);
+</script>
+
+<figure class="series">
+	<div class="head">
+		<h3>{title}</h3>
+		<Choices name={words.seriesName} choices={switches} />
+	</div>
+
+	{#if asked.phase === 'before'}
+		<p class="stamp hold"><StateMark state="unavailable" /> {words.source}</p>
+	{:else if asked.phase === 'asking'}
+		<p class="stamp hold" aria-busy="true">{live.loading}</p>
+	{:else if asked.phase === 'failed'}
+		<div class="hold">
+			<p class="stamp"><StateMark state="unavailable" /> {live.failed}</p>
+			<button type="button" class="retry" onclick={() => attempt++}>{live.retry}</button>
+		</div>
+	{:else if !shown}
+		<p class="stamp hold"><StateMark state="unavailable" /> {words.noPoints}</p>
+	{:else}
+		<div class="plot">
+			<div class="y-axis mono" aria-hidden="true">
+				{#each shown.ticks as tick (tick.y)}
+					<span style:top="{tick.y}%">{tick.text}</span>
+				{/each}
+			</div>
+			<svg
+				viewBox="0 0 {WIDTH} {HEIGHT}"
+				preserveAspectRatio="none"
+				role="img"
+				aria-label={words.summary(shown.title, shown.direction)}
+			>
+				{#each shown.ticks as tick (tick.y)}
+					<line class="grid" x1="0" x2={WIDTH} y1="{tick.y}%" y2="{tick.y}%" />
+				{/each}
+				{#if shown.drawn.zero !== null}
+					<line class="zero" x1="0" x2={WIDTH} y1={shown.drawn.zero} y2={shown.drawn.zero} />
+				{/if}
+				<path class="line" d={shown.drawn.line} />
+				<path class="line early" d={shown.drawn.preliminary} />
+			</svg>
+			<div class="x-axis mono" aria-hidden="true">
+				{#each shown.dates as date (date.x)}
+					<span class={date.edge} style:left="{date.x}%">{date.text}</span>
+				{/each}
+			</div>
+		</div>
+		<div class="vh">
+			<table>
+				<caption>{words.table}</caption>
+				<thead>
+					<tr>
+						<th scope="col">{words.columns.point}</th>
+						<th scope="col">{words.columns.when}</th>
+						<th scope="col">{words.columns.value}</th>
+					</tr>
+				</thead>
+				<tbody>
+					{#each shown.rows as row (row.name)}
+						<tr>
+							<th scope="row">{words.points[row.name]}</th>
+							<td>{row.when}</td>
+							<td>{row.value}</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		</div>
+		<figcaption>
+			<span class="stamp">
+				{shown.unit}
+				{words.area}
+				{#if shown.monthly}{words.months}{/if}
+				{#if shown.early}{words.preliminary}{/if}
+			</span>
+			<span class="stamp">
+				<StateMark state={shown.state} />
+				{shown.asOf} · {shown.sources.join(' · ')}
+			</span>
+		</figcaption>
+	{/if}
+</figure>
+
+<style>
+	.series {
+		margin: 0;
+		min-inline-size: 0;
+	}
+	.head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px 16px;
+		margin-block-end: 20px;
+	}
+	h3 {
+		font-size: 1.1rem;
+	}
+	.hold {
+		display: grid;
+		align-content: center;
+		justify-items: center;
+		gap: 8px;
+		min-block-size: 220px;
+		margin: 0;
+		border: 1px solid var(--rule);
+		border-radius: var(--radius-ctl, 10px);
+		text-align: center;
+	}
+	.hold p {
+		margin: 0;
+	}
+	.retry {
+		min-block-size: 44px;
+		padding: 0 14px;
+		font: 0.9rem var(--text-font);
+		color: var(--ink);
+		background: none;
+		border: 1px solid var(--rule);
+		border-radius: var(--radius-ctl, 10px);
+		cursor: pointer;
+	}
+	.plot {
+		display: grid;
+		grid-template-columns: 9ch minmax(0, 1fr);
+		column-gap: 8px;
+		font-size: 13px;
+		color: var(--muted);
+	}
+	.y-axis {
+		position: relative;
+	}
+	.y-axis span {
+		position: absolute;
+		right: 0;
+		transform: translateY(-50%);
+		white-space: nowrap;
+	}
+	svg {
+		display: block;
+		inline-size: 100%;
+		block-size: 220px;
+		overflow: visible;
+	}
+	@media (min-width: 900px) {
+		svg {
+			block-size: 300px;
+		}
+		.hold {
+			min-block-size: 300px;
+		}
+	}
+	line,
+	path {
+		fill: none;
+		vector-effect: non-scaling-stroke;
+	}
+	.grid {
+		stroke: var(--rule);
+	}
+	.zero {
+		stroke: var(--muted);
+		stroke-dasharray: 4 4;
+	}
+	.line {
+		stroke: var(--chart, var(--accent));
+		stroke-width: 1.8;
+		stroke-linejoin: round;
+		stroke-linecap: round;
+	}
+	.early {
+		stroke-opacity: 0.45;
+	}
+	.x-axis {
+		grid-column: 2;
+		position: relative;
+		block-size: 1.6em;
+		margin-block-start: 8px;
+	}
+	.x-axis span {
+		position: absolute;
+		white-space: nowrap;
+	}
+	.x-axis .middle {
+		transform: translateX(-50%);
+	}
+	.x-axis .end {
+		transform: translateX(-100%);
+	}
+	figcaption {
+		margin-block-start: 12px;
+		overflow-wrap: anywhere;
+	}
+</style>

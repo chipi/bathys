@@ -95,3 +95,37 @@ export const datasets: Datasets = {
 		}
 	]
 };
+
+// Route 2 as test_series_routes.py shapes it: a point a day, the newest one preliminary.
+export const anomalyDays: Series = {
+	series_id: 'sst_anomaly_global',
+	variable: 'anom',
+	unit: 'degC',
+	climatology: '1971-2000',
+	step: 'day',
+	state: 'current',
+	points: [
+		{ day: '1999-03-08', value: 0.4, err: 0.2, product_state: 'final', evidence_id: 1 },
+		{ day: '1999-03-09', value: 0.5, err: 0.2, product_state: 'final', evidence_id: 3 },
+		{ day: '1999-03-10', value: 0.6, err: 0.2, product_state: 'preliminary', evidence_id: 2 }
+	],
+	evidence: [
+		record(1, '1999-03-08'),
+		record(3, '1999-03-09'),
+		record(2, '1999-03-10', 'preliminary')
+	]
+};
+
+// A window over 366 days: a point for each month, with the days it is the mean of.
+export const anomalyMonths: Series = {
+	...anomalyDays,
+	step: 'month',
+	points: [
+		{ day: '1998-03-01', value: 0.3, err: 0.2, product_state: 'final', evidence_id: 1, days: 31 },
+		{ day: '1998-04-01', value: 0.4, err: 0.2, product_state: 'final', evidence_id: 1, days: 30 },
+		{ day: '1998-05-01', value: 0.2, err: 0.2, product_state: 'final', evidence_id: 1, days: 31 }
+	],
+	evidence: [record(1, '1998-03-01')]
+};
+
+export const noPoints: Series = { ...anomalyDays, state: 'unavailable', points: [], evidence: [] };
