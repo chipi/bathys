@@ -125,6 +125,8 @@ describe('story pages', () => {
 
 		expect(rows).toEqual({
 			'antarctic-ice': 7,
+			'coral-triangle': 10,
+			'galapagos-penguin': 7,
 			murres: 7,
 			'reef-2016': 5,
 			sealab: 5,

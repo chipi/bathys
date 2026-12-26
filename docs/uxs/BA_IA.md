@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.15 · 2026-12-26  
+> **Status** · v0.16 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -115,8 +115,8 @@ instrument panel.
 
 ### stories
 
-An index with one featured story and a card per collection (Living under
-the sea, The deep, Data stories), each with its story count and source
+An index with one featured story and a card per collection (Data stories,
+Life in the sea, The deep, Living under the sea), each with its story count and source
 credit. Cousteau's material is told as feature articles in the Atlas (D90);
 whether the index keeps a Cousteau row that leads to them is open (O105),
 though the mock-up draws one. A story page is long-form, with chapters, linked
@@ -507,6 +507,7 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.16 · 2026-12-26 · §surfaces/stories: a fourth collection, "Life in the sea" (D185).
 - v0.15 · 2026-12-26 · §surfaces/science: eleven science sections, Coral reefs added, and some sixty science articles
   (D173, D177).
 - v0.14 · 2026-12-26 · §state-persistence names the one accepted use of sessionStorage, the router's scroll
