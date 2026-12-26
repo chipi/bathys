@@ -16,8 +16,17 @@
 <main class="globe-app">
 	<h1 class="vh">{shell.nav.globe}</h1>
 	<Stage bind:handle>
+		{#snippet layers()}<LayerPanel />{/snippet}
+		{#snippet time()}<TimeBar />{/snippet}
 		<Points />
 	</Stage>
-	<LayerPanel />
-	<TimeBar />
 </main>
+
+<style>
+	.globe-app {
+		display: flex;
+		flex-direction: column;
+		/* The corner the credits keep, at most a third of the stage. */
+		--credit-w: min(28vw, 20rem);
+	}
+</style>

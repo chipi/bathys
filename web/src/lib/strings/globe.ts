@@ -4,6 +4,7 @@ export const globe = {
 	stage: 'Globe. Drag to turn it; plus and minus zoom.',
 	plain: 'The globe is a plain sphere: no map is held here.',
 	altitude: 'above the surface',
+	toolbar: 'Globe controls',
 	viewControls: 'View controls',
 	controls: {
 		zoomIn: 'Zoom in',
@@ -25,6 +26,7 @@ export const globe = {
 	failed: 'The globe could not be drawn. Reload the page to try again.',
 	credits: {
 		render: 'Our render, drawn with CesiumJS.',
+		sources: 'Sources',
 		gebco:
 			'GEBCO Compilation Group (2026) GEBCO 2026 Grid (doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa). Not for navigation.',
 		nasa: 'Land: NASA Earth Observatory, Blue Marble: Next Generation (July 2004).',

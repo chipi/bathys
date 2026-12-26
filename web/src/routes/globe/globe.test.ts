@@ -1,4 +1,5 @@
 import { readFileSync, readdirSync } from 'node:fs';
+import { parse, type AST } from 'svelte/compiler';
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
 import { globe } from '#lib/strings/index.ts';
@@ -45,6 +46,60 @@ describe('the Globe page as prerendered', () => {
 
 	it('carries none of the engine', () => {
 		expect(engine.loaded).toBe(false);
+	});
+});
+
+type Node = AST.Fragment['nodes'][number];
+
+const nodes = (from: Node[]): Node[] =>
+	from.flatMap((node) => [
+		node,
+		...(node.type === 'RegularElement' ? nodes(node.fragment.nodes) : [])
+	]);
+
+const attribute = (node: Node, name: string) => {
+	if (node.type !== 'RegularElement') return undefined;
+	const found = node.attributes.find((a) => a.type === 'Attribute' && a.name === name);
+	if (found?.type !== 'Attribute' || found.value === true) return undefined;
+	return [found.value]
+		.flat()
+		.map((part) => (part.type === 'Text' ? part.data : ''))
+		.join('');
+};
+
+const text = (node: Node): string =>
+	node.type === 'Text'
+		? node.data
+		: node.type === 'RegularElement'
+			? node.fragment.nodes.map(text).join('')
+			: '';
+
+describe('the layout of the Globe', () => {
+	const page = nodes(parse(render(Page).body, { modern: true }).fragment.nodes);
+	const at = (name: string, value: string) =>
+		page.findIndex((node) => attribute(node, name) === value);
+
+	it('holds the read-out, the six views and the four controls in one group, in that order', () => {
+		const toolbar = page[at('aria-label', globe.toolbar)];
+		const inside = nodes([toolbar]);
+		const buttons = inside
+			.filter((node) => node.type === 'RegularElement' && node.name === 'button')
+			.map((node) => attribute(node, 'aria-label') ?? text(node).trim());
+		const { zoomIn, zoomOut, reset, northUp } = globe.controls;
+
+		expect(attribute(toolbar, 'role')).toBe('group');
+		expect(text(toolbar).trim()).toMatch(/^11,800 km/);
+		expect(buttons).toEqual([...Object.values(globe.views), zoomIn, zoomOut, reset, northUp]);
+	});
+
+	it('keeps a place for the layers before the globe, and one for the time bar after it', () => {
+		const layers = at('data-place', 'layers');
+		const stage = at('role', 'application');
+		const time = at('data-place', 'time');
+
+		expect(layers).toBeGreaterThan(-1);
+		expect(stage).toBeGreaterThan(layers);
+		expect(time).toBeGreaterThan(stage);
 	});
 });
 
