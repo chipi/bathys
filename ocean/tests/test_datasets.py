@@ -228,9 +228,9 @@ def test_the_snapshot_lists_every_dataset_with_its_rights(conn: Any, tmp_path: P
             "provider": "A",
             "dataset_id": "unread",
             "title": None,
-            "licence": "test licence",
+            "licence": None,
             "licence_url": None,
-            "credit_text": "TEST DATA",
+            "credit_text": None,
             "landing_url": None,
             "cadence": None,
             "show": "to_verify",
@@ -254,6 +254,36 @@ def test_the_snapshot_lists_every_dataset_with_its_rights(conn: Any, tmp_path: P
             "retrieved_at": "1999-03-05",
         },
     ]
+
+
+@pytest.mark.parametrize("show", ["to_verify", "conditional", "no"])
+def test_the_snapshot_says_only_what_an_uncleared_dataset_is(
+    conn: Any, tmp_path: Path, show: str
+) -> None:
+    dataset(
+        conn,
+        "held-back",
+        show=show,
+        title="Held back",
+        landing_url="https://example.org/held-back",
+        licence_url="https://example.org/licence",
+        show_basis="a private note",
+        cadence="daily",
+    )
+    evidence(conn, "held-back", at(2))
+    out = tmp_path / "datasets.json"
+
+    done = export(out)
+
+    assert done.returncode == 0, done.stderr
+    (entry,) = json.loads(out.read_text(encoding="utf-8"))
+    assert {k: v for k, v in entry.items() if v is not None} == {
+        "provider": "A",
+        "dataset_id": "held-back",
+        "title": "Held back",
+        "show": show,
+    }
+    assert len(entry) == 12
 
 
 def test_the_same_rows_give_the_same_bytes(conn: Any, tmp_path: Path) -> None:

@@ -56,7 +56,7 @@ def held(conn: Any, day: date, sst: float, anom: float, show: str = "yes", **mor
     return evidence_id
 
 
-def ran(conn: Any, day: date, job: str = "oisst.daily") -> None:
+def ran(conn: Any, day: date, job: str = "oisst.aggregate", status: str = "succeeded") -> None:
     at = datetime(day.year, day.month, day.day, 12, tzinfo=timezone.utc)
     conn.execute(
         ocean_run.insert().values(
@@ -65,7 +65,7 @@ def ran(conn: Any, day: date, job: str = "oisst.daily") -> None:
             attempt=1,
             started_at=at,
             finished_at=at,
-            status="succeeded",
+            status=status,
             source_period=day.isoformat(),
         )
     )
@@ -133,6 +133,43 @@ def test_the_state_follows_the_clock_and_the_runs(
 
     assert figures(http)["sst"]["state"] == state
     assert http.get(ANOM).json()["state"] == state
+
+
+def states(http: TestClient) -> set[str]:
+    return {
+        figures(http)["sst"]["state"],
+        figures(http)["sst_anomaly"]["state"],
+        http.get(SST).json()["state"],
+        http.get(ANOM).json()["state"],
+    }
+
+
+def test_the_series_are_late_when_their_writer_fails_however_well_the_fetch_does(
+    conn: Any, http: TestClient
+) -> None:
+    held(conn, NEWEST, 18.5, 0.6)
+    ran(conn, NEWEST, job="oisst.daily")
+    ran(conn, NEWEST, job="dayfile.write")
+    ran(conn, NEWEST, status="failed")
+
+    assert states(http) == {"late"}
+
+
+def test_the_series_writer_alone_keeps_them_current(conn: Any, http: TestClient) -> None:
+    held(conn, NEWEST, 18.5, 0.6)
+    ran(conn, NEWEST)
+
+    assert states(http) == {"current"}
+
+
+def test_a_backfill_of_old_days_does_not_make_an_old_newest_day_current(
+    conn: Any, http: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    held(conn, NEWEST, 18.5, 0.6)
+    monkeypatch.setattr(series_routes, "_today", lambda: NEWEST + timedelta(days=10))
+    ran(conn, NEWEST + timedelta(days=10))
+
+    assert states(http) == {"late"}
 
 
 def test_with_no_value_held_the_state_is_unavailable(conn: Any, http: TestClient) -> None:

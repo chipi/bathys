@@ -78,3 +78,13 @@ def test_only_a_succeeded_run_of_the_job_itself_counts(conn) -> None:
     assert state_for(conn, JOB, RAN, today=RAN) == "late"
     record(conn, "succeeded", NOON + timedelta(seconds=1))
     assert state_for(conn, JOB, RAN, today=RAN) == "current"
+
+
+@needs_db
+def test_data_with_two_writers_takes_the_newest_success_of_either(conn) -> None:
+    jobs = (JOB, "t.other")
+    record(conn, "succeeded", NOON - timedelta(days=10))
+    record(conn, "succeeded", NOON, job="t.third")
+    assert state_for(conn, jobs, RAN, today=RAN) == "late"
+    record(conn, "succeeded", NOON, job="t.other")
+    assert state_for(conn, jobs, RAN, today=RAN) == "current"

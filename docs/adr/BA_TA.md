@@ -565,7 +565,7 @@ As the code serves them. A 404 body is `{"detail": ...}`.
 
 | # | Behaviour |
 |---|---|
-| 1 | The newest day held of the band `global-60`. `delta` is that value less the value seven days earlier, null when that day is not held. `baseline` is checked (another value is 422) and echoed, and chooses nothing. With the dataset not cleared, `figures` is empty; cleared and with no day held, each figure has a null `value` and `state` `unavailable`. `state` is RFC-001's rule for daily sources, asking the runs of `oisst.daily` |
+| 1 | The newest day held of the band `global-60`. `delta` is that value less the value seven days earlier, null when that day is not held. `baseline` is checked (another value is 422) and echoed, and chooses nothing. With the dataset not cleared, `figures` is empty; cleared and with no day held, each figure has a null `value` and `state` `unavailable`. `state` is RFC-001's rule for daily sources, asking the runs of `oisst.aggregate` (`series-build`), the job that writes the series |
 | 2 | An unknown `series_id`, or the dataset not cleared, is 404; `to` before `from` is 422. No point gives `state` `unavailable`. A window that holds the newest day has the state of that day, `current` or `late`; a window wholly before it is `current`. A day's answer carries one evidence record for each point, about 650 bytes a day |
 | 5 | `baseline` is checked (another value is 422) and chooses nothing: an event's id carries its baseline, so a shared link works without it. A retracted event is answered, `status` `retracted`. An id that is unknown, or whose dataset is not cleared, is 404. `state` is always `current`: `late` waits for a run record (RFC-001). `place_id` is the first place by id that has a relation to the event's region, which differs from §contracts/curated-import; see there |
 | 8 | A curated entry is every record with a relation to the place. Its day is the relation's `on`, else the record's `date_start`, which is 1 January of its `start_year`; an entry dated from a year carries `precision: "year"`, and no other entry has the field (D91). With neither it is not listed. Every mission and asset file carries a `start_year` (§contracts/curated-files). An event is one whose `region_id` is a region the place has a relation to, of the chosen baseline or none, not retracted, of a cleared dataset; `other_region_ids` and `merged_into` are not read, and the vocabulary has no relation from a place to a region, so no real event is listed either. At most 200 entries, the newest kept, with no `truncated` field. 404 for an id with no place record; 503 when the database is unreachable. `state` is always `current` |
@@ -573,7 +573,7 @@ As the code serves them. A 404 body is `{"detail": ...}`.
 | 17 | The newest import run that `succeeded`; a failed run also leaves a row and is skipped. 404 when none has succeeded. `no-store` |
 | 21 | One entry per dataset row whose `show` is `yes` and that has evidence, ordered by `provider` and `dataset_id`; any other dataset is absent. `retrieved_at` is the newest of its evidence, `period_end` the latest `period_end`, or `obs_date` where a record has none. `state` of OISST is RFC-001's rule for daily sources, asking the runs of `oisst.daily`. No rule is written here for any other source, so it is `current` while it is held. Daily class, `ETag` and 304; 503 with `no-store` when the database is unreachable |
 | 25 | The day's newest file (`ETag` the revision, daily class); with `rev`, that file (`public, max-age=31536000, immutable`). 304 to `If-None-Match`. 404 with `no-store` for a day not written, a `rev` that is not 16 hex digits or not on disk, a dataset whose `show` is not `yes`, or a day whose evidence record is gone; 503 when the file cannot be read |
-| 26 | A day is held when its `current.json` names a revision that is on disk and the evidence of that day, of a dataset whose `show` is `yes`; any other day is not held, and a `current.json` that cannot be read is no error. With no day held in the window, `state` is `unavailable`, the days are null and `missing` is empty. A window that ends at the newest day held has the state of that day under RFC-001's rule for daily sources, asking the runs of `oisst.daily`, under which `days-load` writes day files; an earlier window is `current`. Daily class, `ETag` and 304; 503 when the database is unreachable or the folder of day files cannot be listed |
+| 26 | A day is held when its `current.json` names a revision that is on disk and the evidence of that day, of a dataset whose `show` is `yes`; any other day is not held, and a `current.json` that is absent or malformed is no error; one that exists and cannot be read is 503 with no caching. With no day held in the window, `state` is `unavailable`, the days are null and `missing` is empty. A window that ends at the newest day held has the state of that day under RFC-001's rule for daily sources, asking the runs of both jobs that write day files, `oisst.daily` (`days-load`) and `dayfile.write` (`day-file`), and taking the newest success of either; an earlier window is `current`. Daily class, `ETag` and 304; 503 when the database is unreachable or the folder of day files cannot be listed |
 | 27 | Held as for route 26, else 404 with `no-store`. `rev` and `evidence_id` are what one read of `current.json` names, and `product_state` is that record's, so a later record of the day in the database changes nothing until its file is written. A past day is `current`; the newest day held is `current` or `late`. Daily class and never immutable, as a final file replaces a preliminary one; `ETag` and 304; 503 as route 26 |
 
 For routes 10 and 11, proposed (RFC-002): below a zoom that
@@ -1192,7 +1192,11 @@ product and record set, whatever its `show` says, ordered by `provider` and
 `dataset_id`, with `provider`, `dataset_id`, `title`, `licence`,
 `licence_url`, `credit_text`, `landing_url`, `cadence`, `show`,
 `show_basis`, `show_decided_on` and `retrieved_at`, the UTC day of the
-newest retrieval. A value not held is null; `show_decided_on` is always
+newest retrieval. Where `show` is not `yes`, only `provider`, `dataset_id`,
+`title` and `show` carry a value and every other field is null: the site build
+reads the file, `show_basis` is the operator's own free text, and nothing of
+an uncleared dataset's terms or retrievals leaves the database. A value not
+held is null; `show_decided_on` is always
 null, since no column records when `dataset-show` was run. The same rows
 give the same bytes, so the file carries no time of export. No snapshot is
 committed. Decided that it is
@@ -1689,6 +1693,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.20 · 2026-12-26 · §contracts/dataset-snapshot: an entry whose `show` is not `yes` carries only its
+  provider, id, title and `show`.
 - v0.20 · 2026-12-26 · Built: route 26 (the days held) and route 27 (a day's revision and evidence), which no page
   calls yet. A window given by one end is 366 days from that end; `product_state` of route 27 can be null, as in the
   evidence record. The two open rows about them are gone.
