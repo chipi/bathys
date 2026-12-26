@@ -126,6 +126,45 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D116 | May the 66 proposed changes to running text be committed as shown (D111)? | "Yes" (owner, 2026-12-26), after reading the list of every change, old and new, with the independent review's corrections applied | `docs/research/2026-12-25-prose-alignment-proposal.md` and its review |
 | D117 | May drawings the reviews question be remade? | "Ok on new images as fine-tuned versions of these" and, to putting the two corrected orca drawings into the site and trying once more on the gray whale plate, the orca diagram and the iguana diagram, "yes" (owner, 2026-12-26). Replaces D115. The drawings are corrected from the existing ones, not drawn afresh | house-graphics recipe; `content/graphics.json` |
 | D118 | How does the work go on while the owner is away? | "keep going, leave questions for me for tomorrow morning. Finish all you can finish" (owner, 2026-12-26): work continues on what is decided; anything that needs the owner is collected, not decided | this register |
+| D119 | A1: the baseline years' raw files once the thresholds exist (O104) | "Keep them" (owner, 2026-12-26) | RFC-003 §4 |
+| D120 | A2: may scipy be added to the extension? | "Yes, add scipy" (owner, 2026-12-26) | `ocean/` requirements; TA §stack |
+| D121 | A3: the start of a heatwave already running on 1 January 2020 | "Find the real start by detecting from late 2019": detection runs, unshown, over the last months of 2019, so such an event carries its true start. Dates before 2020 then appear on some events (owner, 2026-12-26) | RFC-003; the method ADR |
+| D122 | A4: which day's heatwave share is shown | "The day six days back, explained once" (owner, 2026-12-26) | RFC-003; UXS-003; UXS-007 |
+| D123 | A5: the smoothing window | "31 days, as the reference code" (owner, 2026-12-26) | the method ADR |
+| D124 | A6: cells where the threshold sits on or below the average | "A smallest gap: below it, no category"; the value is proposed from measured counts and shown to the owner as a table (owner, 2026-12-26) | the method ADR |
+| D125 | A7: when a heatwave is at a place | "When the heatwave's squares cover the place's position" (owner, 2026-12-26) | RFC-003; TA §contracts |
+| D126 | A8: the smallest area, the lead-in, one category for an area, the share's band | "You propose from measured counts, I see the table" (owner, 2026-12-26) | the method ADR |
+| D127 | B1: Pulse's globe picture (O108) | "The browser draws a flat map from the day's data file" (owner, 2026-12-26) | UXS-007; RFC-011 |
+| D128 | B2: Pulse's ranges (O110) | "Keep 30 days, one year, since 2020" (owner, 2026-12-26) | UXS-007 |
+| D129 | B3: the floats (O109) | "Keep latest positions only" (owner, 2026-12-26) | RFC-014 |
+| D130 | B4: the Argo dataset's credit | "The programme's own sentence, read from its page" (owner, 2026-12-26) | RFC-014 |
+| D131 | B5: which reefs bleaching alerts cover | "Another reef atlas", and "Research first; fall back to our own reef places": an agent reports candidate reef datasets with their terms, the owner picks, and with none usable the alerts cover the curated reef places (owner, 2026-12-26) | RFC-012 |
+| D132 | B6: the dataset list the Sources page reads | "Generate it before each build, never commit it" (owner, 2026-12-26) | TA §contracts/dataset-snapshot |
+| D133 | B7: the second reading of the temperature dataset's terms (O99) | "An agent re-reads and records, I accept" (owner, 2026-12-26) | RFC-014 |
+| D134 | B8: the three vent positions from a non-commercial database | "Replace them with positions from the discovery papers" (owner, 2026-12-26) | `content/place/` |
+| D135 | B9: a named volume for the development database | "Yes, add a named volume"; the old container is removed only after the owner confirms (owner, 2026-12-26) | the compose file; `ocean/README.md` |
+| D136 | B10: the share picture's font and an event's preview tags | "Yes: an open font, and a small route of ours" (owner, 2026-12-26) | RFC-012; TA §contracts |
+| D137 | C1: the label of the 60°S to 60°N mean | "Keep \"Global mean\"" (owner, 2026-12-26) | UXS-003; UXS-007 (unchanged) |
+| D138 | C2: Home's unavailable heatwave row | "Remove the row until detection exists"; its test changes to require the absence (owner, 2026-12-26) | UXS-003; `web/` |
+| D139 | C3: pages with no Lens note (D43) | "Add about a dozen glossary terms, then accept the rest" (owner, 2026-12-26) | `content/glossary`; UXS-010 |
+| D140 | C4: a Lens note's text | "The glossary's two sentences" (owner, 2026-12-26) | `web/`; UXS-010 (unchanged) |
+| D141 | C5: the router's session storage | "Accept it and say so in the constraint" (owner, 2026-12-26) | TA §constraints |
+| D142 | C6: may the release check join `make ci` and CI? | "Yes, add it to make ci and CI" (owner, 2026-12-26) | `Makefile`; the Content workflow |
+| D143 | C7 and C8: Bathys's drawings in git and their licence | "Take advice on the licence first, then commit them" (owner, 2026-12-26) | `content/graphics.json`; house-graphics recipe |
+| D144 | C9: the gray whales chart | "Give the chart block data and a source"; with no source for the counts the chart is left out (owner, 2026-12-26) | ADR-019's shapes; `scripts/content_check.py` |
+| D145 | D1 and D2: the blue whale diagram and the marine iguana plate | "One more correction of each"; the cost is quoted first and a miss is not used (owner, 2026-12-26) | house-graphics records |
+| D146 | D3: the two corrected diagrams at 1,400 pixels | "Enlarge both"; the cost is quoted first (owner, 2026-12-26) | house-graphics records |
+| D147 | E: southern residents, "forecast" | "when Chinook numbers fall below a set level" (owner, 2026-12-26) | the article |
+| D148 | E: humpbacks, both threats "serious" | "Ship collisions are a serious threat; entanglement is another" (owner, 2026-12-26) | the article |
+| D149 | E: sardine run, "Each early winter" | "In most years, in early winter" (owner, 2026-12-26) | the entry |
+| D150 | E: scalloped hammerhead, "hunt alone" | "at night they move offshore to feed" (owner, 2026-12-26) | the entry |
+| D151 | E: humpbacks entry, two island groups against four | "All four in both", where the sources carry all four (owner, 2026-12-26) | the entry |
+| D152 | E: Grand Congloué's three quotations | "Allow three in this article"; the recipe stays at two (owner, 2026-12-26) | feature-article recipe (an exception noted) |
+| D153 | E: the glossary's review predates eight definitions | "Review the eight now" (owner, 2026-12-26) | `content/glossary` |
+| D154 | E: Stories index, "every claim cited" | "every story with its sources" (owner, 2026-12-26) | `web/` strings |
+| D155 | F: the load test's moved start date | "Confirm" (owner, 2026-12-26) | `ocean/tests/` |
+| D156 | F: the downgrade test measured from below the floats migration | "Confirm" (owner, 2026-12-26) | `ocean/tests/` |
+| D157 | F: the scalloped hammerhead plate's head | "One correction, with the other two drawings" (owner, 2026-12-26) | house-graphics records |
 
 ## Already said by the owner, found when the writers asked
 
@@ -145,15 +184,11 @@ same thing. Grouped by what they hold up; asked in this order.
 
 | # | Question | What waits on it |
 |---|---|---|
-| O108 | A day's map is data coloured in the browser and the job draws nothing (D95). How is Pulse's globe picture, which the plan had the daily job render (route 22), made? | RFC-011, TA §components/rendered-assets, UXS-005 |
 
 ### Pulse and events
 
 | # | Question | What waits on it |
 |---|---|---|
-| O104 | The baseline years are read once and not kept (D94, the coordinating session's reading). Raw files are otherwise kept unchanged and derived data rebuilds from them: are these discarded, and what does a threshold's evidence name? | RFC-003, TA §constraints/raw-files-immutable |
-| O109 | V1 loads from 2020 (D93). Do records with their own dates, Argo floats, species sightings and record counts, also start at 2020? | RFC-014 |
-| O110 | What do the range controls offer and say on a record from 2020: Pulse's range pills (drawn "30 d, 1 y, 1981") and the Globe's "1 y, 10 y, All"? | UXS-005, UXS-004, IA |
 
 ### Stories
 
@@ -197,6 +232,7 @@ same thing. Grouped by what they hold up; asked in this order.
 
 ## Changelog
 
+- 2026-12-26 · D119 to D157: the owner answered the morning list of 26 December as ten surveys. O104, O108, O109 and O110 are decided by D119, D127, D129 and D128 and leave the open list.
 - 2026-12-25 · D89 to D95 written into the documents. Closed: O100 (D91), O101 (D89), O103 (D94). O96 and O97 answered
   for V1 (D93). Opened: O104 to O111.
 - 2026-12-25 · Consolidation: O98 narrowed by D82; O102 added.
