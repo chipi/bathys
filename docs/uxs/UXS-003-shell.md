@@ -221,7 +221,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 - The Science Lens marks the first occurrence of each term, on no Science page; 32 pages have no mark and 21 entry
   pages have marks only behind the open panel (D43 not met; TA §components/science-lens).
 - There is a styled not-found page.
-- The framework's router writes `sessionStorage` (TA §constraints/no-browser-storage).
+- The framework's router keeps the open tab's scroll position in `sessionStorage`, which the constraint now accepts
+  (TA §constraints/no-browser-storage; D141).
 
 ## Changelog
 

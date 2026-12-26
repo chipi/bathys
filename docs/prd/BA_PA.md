@@ -1,6 +1,6 @@
 # BA_PA — Product reference
 
-> **Status** · v0.7 · 2026-12-25  
+> **Status** · v0.8 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-01 Vision, BA-02 Project Concept, the owner's decisions of 2026-12-23 to 2026-12-25, ADR-002,
 > the mock-up (`web/mockup/`)
@@ -145,8 +145,9 @@ from"; BA-04 §16.)
 **Everything on Bathys is open without an account, and nothing is stored
 in your browser.** There are no sign-ins, no paid tiers, no private
 workspaces, no cookies and no notifications. The words a visitor types into
-search are never sent anywhere (D50). (BA-02 §1, §11; owner,
-2026-12-23 and 2026-12-24; TA §constraints/no-browser-storage.)
+search are never sent anywhere (D50). The one thing the browser keeps is how far
+the open tab is scrolled, and it forgets that when the tab closes (D141). (BA-02 §1, §11; owner,
+2026-12-23, 2026-12-24 and 2026-12-26; TA §constraints/no-browser-storage.)
 
 ### drafting-is-disclosed
 
@@ -247,6 +248,8 @@ no source at all is absent (D19), and neither shows a stand-in. (BA-02 §11; BA-
 
 ## Changelog
 
+- v0.8 · 2026-12-26 · §promises/open-to-everyone says what the one stored thing is: the open tab's scroll position
+  (D141).
 - v0.7 · 2026-12-25 · Drafted prose passes an independent scientific review before it ships; the owner's review of each
   piece is not required (D102, ADR-018). No downloads and no public API; values reach a page only where a
   dataset's terms allow it (D95).

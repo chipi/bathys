@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.22 · 2026-12-26  
+> **Status** · v0.23 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -87,7 +87,7 @@ closes that gap (D77). Until it lands, Bathys schedules nothing (D80;
 
 The SvelteKit app in `web/`: the surfaces of IA, prerendered from
 authored files, with panels that call §contracts/route-table from the
-browser. It has no accounts and stores nothing in the browser. It talks
+browser. It has no accounts and stores nothing of its own in the browser. It talks
 to the platform over HTTP and imports neither the platform nor the
 extension. The clickable mock-up in `web/mockup/` is the reference for
 each screen; its code is not carried into the build. Locked (BA-04 §2,
@@ -1383,7 +1383,6 @@ of the owner's decisions; the others are not in that register.
 | What sources a science section's 101 needs; D83 does not name it, and a release asks a list of a section that has a 101. The glossary is sourced as one file (D101) | not listed |
 | The review of catalogue entries' drafted prose: no field records it (ADR-018) | not listed |
 | No workflow runs the release check or the release build (D99; ADR-019) | not listed |
-| The built site writes `sessionStorage` through the framework's router, against §constraints/no-browser-storage | not listed |
 | 32 pages have no Lens note and 21 have one only behind the panel (§components/science-lens) | D43 |
 | The folder the site reads pictures from, `web/static/media/`, is ignored and holds no tracked file, our own drawings among them, and no fetch command exists, so a build from a clean checkout shows no picture (§constraints/hermetic-build; D24, D56) | not listed |
 | The line of the Sources page says Bathys "never redistributes" (`web/src/lib/strings/data.ts`), though values are passed on where a dataset's terms allow it (D95) | not listed |
@@ -1539,11 +1538,12 @@ it (owner, 2026-12-24).
 
 ### no-browser-storage
 
-The web app uses no cookies, no localStorage and no sessionStorage. The
-quality tier is detected again on each visit. Locked (owner, 2026-12-23;
-BA-04 §4.1, §20). No code of the app's own writes any of them; the framework's
-client router writes `sessionStorage` in the built site (open:
-§contracts/open-points).
+The web app uses no cookies and no localStorage, and no code of its own
+writes sessionStorage. The quality tier is detected again on each visit.
+Locked (owner, 2026-12-23; BA-04 §4.1, §20). One exception is accepted
+(owner, 2026-12-26; D141): the framework's client router writes three keys
+to `sessionStorage` that hold the scroll position of the open tab. They
+say nothing about the person and are gone when the tab closes.
 
 ### rights-never-inferred
 
@@ -1721,6 +1721,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.23 · 2026-12-26 · §constraints/no-browser-storage accepts the router's scroll position in `sessionStorage`
+  (D141); the open point leaves §contracts/open-points.
 - v0.22 · 2026-12-26 · §components/web-app follows the pages that read live routes: Home's "The ocean today", the
   first half of `/pulse` and two rows of "See it now", with what each shows in each state; which calls send a baseline.
 - v0.21 · 2026-12-26 · Brought to the code: route 21 names the job of each of its two daily datasets; route 10 is
