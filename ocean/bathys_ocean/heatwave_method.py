@@ -166,7 +166,9 @@ def spells(exceed: np.ndarray, min_days: int = MIN_DAYS, max_gap: int = MAX_GAP)
     return long | (quiet & between & (ahead + behind - 1 <= max_gap))
 
 
-def category(sst: np.ndarray, mean: np.ndarray, p90: np.ndarray) -> np.ndarray:
+def category(
+    sst: np.ndarray, mean: np.ndarray, p90: np.ndarray, min_gap: float | None = None
+) -> np.ndarray:
     """The category of one day in each cell as uint8, 1 to 4 (moderate, strong, severe, extreme):
     ``floor(1 + (sst - p90) / (p90 - mean))``, at most 4, which is
     ``floor((sst - mean) / (p90 - mean))``. The multiples and their names are H18, "Categories of
@@ -181,7 +183,11 @@ def category(sst: np.ndarray, mean: np.ndarray, p90: np.ndarray) -> np.ndarray:
     Defined only where ``sst`` is strictly above ``p90``, else 0, so a gap day inside an event
     carries no category (H18 Table 2, caption). Where ``p90`` does not exceed ``mean``, as under
     ice, the multiple is undefined: a day above the threshold is then 1. That guard is Bathys's
-    own."""
+    own.
+
+    With ``min_gap``, a cell whose ``p90 - mean`` is under it has no category, 0; a gap of exactly
+    ``min_gap`` keeps its category, within the same rounding. ``None`` and 0 ask for no smallest
+    gap. That is Bathys's own too."""
     above = exceeds(sst, p90)
     single = [np.asarray(values, dtype=np.float32) for values in (sst, mean, p90)]
     value, centre, threshold = (values.astype(np.float64) for values in single)
@@ -191,6 +197,8 @@ def category(sst: np.ndarray, mean: np.ndarray, p90: np.ndarray) -> np.ndarray:
     for multiple in (2, 3, 4):
         rounding = (steps[0] + (multiple - 1) * steps[1] + multiple * steps[2]) / 2
         out += above & (gap > 0) & (value - centre >= multiple * gap - rounding)
+    if min_gap:
+        out = np.where(gap < min_gap - (steps[1] + steps[2]) / 2, 0, out).astype(np.uint8)
     return out
 
 
