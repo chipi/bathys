@@ -735,3 +735,48 @@ def test_a_file_that_is_not_the_days_own_is_refused(tmp_path: Path, spoil, reaso
 
     with pytest.raises(clim.InputError, match=rf"{reason}.*2001-01-03"):
         clim.verify_inputs(root, days)
+
+
+def relisted_by_the_load(root: Path, day: date) -> None:
+    """Move the day's line to the manifest ``days-load`` writes, as when it fetched the file."""
+    manifest = root / "raw" / "oisst" / "baseline-manifest.jsonl"
+    lines = manifest.read_text().splitlines()
+    moved = [t for t in lines if json.loads(t)["day"] == day.isoformat()]
+    manifest.write_text("".join(f"{t}\n" for t in lines if t not in moved))
+    (manifest.parent / "days-manifest.jsonl").write_text("".join(f"{t}\n" for t in moved))
+
+
+def test_a_day_listed_only_by_the_load_is_an_input(tmp_path: Path) -> None:
+    root, days = few(tmp_path)
+    relisted_by_the_load(root, days[2])
+
+    chosen = clim.verify_inputs(root, days)
+
+    assert [line["day"] for line in chosen] == [d.isoformat() for d in days]
+    assert chosen == clim._listed(root, days)
+
+
+def test_a_newer_file_kept_beside_the_first_is_the_one_read(tmp_path: Path) -> None:
+    root, days = few(tmp_path)
+    first = raw_file(root, days[2])
+    other = synthetic.source_file(tmp_path / "other.nc", days[2], values(days[2]) + 1)
+    sha = hashlib.sha256(other.read_bytes()).hexdigest()
+    beside = first.with_name(f"{first.name[:-3]}.{sha[:12]}.nc")
+    shutil.copy(other, beside)
+    line = json.loads(
+        (root / "raw" / "oisst" / "baseline-manifest.jsonl").read_text().split("\n")[2]
+    )
+    line |= {
+        "sha256": sha,
+        "bytes": beside.stat().st_size,
+        "retrieved_at": "2003-01-01T00:00:00+00:00",
+    }
+    (root / "raw" / "oisst" / "days-manifest.jsonl").write_text(json.dumps(line) + "\n")
+
+    chosen = clim.verify_inputs(root, days)
+
+    assert chosen[2]["sha256"] == sha
+    np.testing.assert_array_equal(
+        clim.read_sst(clim._raw_path(root, days[2], chosen[2]), days[2]),
+        clim.read_sst(other, days[2]),
+    )

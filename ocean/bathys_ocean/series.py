@@ -14,7 +14,11 @@ evidence of its own: a manifest under ``series/`` listing each day's file and SH
 mean is the mean of its daily means, over the ``days`` held.
 
 The command redoes each day whose rows are missing or name other evidence than the day file's
-pointer, and each month whose rows are not what its days give. One run row per month.
+pointer, and each month whose rows are not what its days give. A month's manifest names the
+definition it was made under (``METHOD_VERSION``, the band's limits and ``SEA_CELLS``); under
+another one every day of the month is redone, also outside ``--from`` and ``--to``, so that no
+month is made of two. A change to ``band_figures`` therefore takes a new ``METHOD_VERSION``.
+One run row per month.
 """
 
 from __future__ import annotations
@@ -24,7 +28,7 @@ import hashlib
 import json
 import logging
 from dataclasses import asdict, dataclass
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Callable, Sequence
 
@@ -123,6 +127,16 @@ def _stale(conn: Connection, pointers: dict[date, dict]) -> list[date]:
     )
 
 
+def _definition() -> dict:
+    """What decides a day's figures besides its day file."""
+    return {
+        "method_version": METHOD_VERSION,
+        "south": SOUTH,
+        "north": NORTH,
+        "sea_cells": SEA_CELLS,
+    }
+
+
 def _month_inputs(conn: Connection, month: date) -> tuple[list, bytes]:
     """The month's daily rows with what their evidence says, and the manifest that lists them."""
     t, ev = ocean_region_value.c, ocean_evidence.c
@@ -147,7 +161,7 @@ def _month_inputs(conn: Connection, month: date) -> tuple[list, bytes]:
     manifest = {
         "region_id": REGION,
         "month": f"{month:%Y-%m}",
-        "method_version": METHOD_VERSION,
+        "definition": _definition(),
         "inputs": [
             {
                 "day": row.day.isoformat(),
@@ -162,15 +176,26 @@ def _month_inputs(conn: Connection, month: date) -> tuple[list, bytes]:
     return rows, (json.dumps(manifest, indent=1) + "\n").encode("utf-8")
 
 
-def _monthly_evidence_sha(conn: Connection, month: date) -> set[str]:
+def _monthly_evidence(conn: Connection, month: date) -> list:
     t, ev = ocean_region_value.c, ocean_evidence.c
-    return set(
-        conn.execute(
-            select(ev.sha256)
-            .join(ocean_region_value, t.evidence_id == ev.id)
-            .where(t.region_id == REGION, t.step == "month", t.day == month)
-        ).scalars()
-    )
+    return conn.execute(
+        select(ev.file_name, ev.sha256)
+        .join(ocean_region_value, t.evidence_id == ev.id)
+        .where(t.region_id == REGION, t.step == "month", t.day == month)
+        .distinct()
+    ).all()
+
+
+def _redefined(root: Path, evidence: list) -> bool:
+    """Whether a month's value was made under another definition, or its manifest is gone."""
+    for row in evidence:
+        try:
+            manifest = json.loads((root / "series" / REGION / row.file_name).read_bytes())
+        except FileNotFoundError:
+            return True
+        if manifest.get("definition") != _definition():
+            return True
+    return False
 
 
 def months_to_build(
@@ -186,8 +211,11 @@ def months_to_build(
     todo: dict[date, list[date]] = {}
     for month in sorted({_month(day) for day in [*pointers, *held]}):
         days = [day for day in stale if _month(day) == month]
+        evidence = _monthly_evidence(conn, month)
+        if _redefined(root, evidence):
+            days = sorted(_pointers(root, month, _next_month(month) - timedelta(days=1)))
         digest = hashlib.sha256(_month_inputs(conn, month)[1]).hexdigest()
-        if days or _monthly_evidence_sha(conn, month) != {digest}:
+        if days or {row.sha256 for row in evidence} != {digest}:
             todo[month] = days
     return todo
 

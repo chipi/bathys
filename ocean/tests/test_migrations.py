@@ -40,3 +40,41 @@ def test_upgrade_from_empty_matches_the_declared_tables(database: None) -> None:
             assert compare_metadata(context, metadata) == []
     finally:
         engine.dispose()
+
+
+def test_the_newest_migrations_downgrade_and_upgrade_again(database: None) -> None:
+    from alembic import command
+    from podcast_scraper.db import migrate
+    from sqlalchemy import inspect
+
+    history = migrate.module_history(EXTENSION.database)
+    url = make_url(os.environ["PODCAST_DATABASE_URL"]).set(drivername="postgresql+psycopg")
+    engine = create_engine(url, connect_args={"options": "-csearch_path=player"})
+
+    def move(step, revision: str) -> set[str]:
+        with engine.begin() as conn:
+            step(migrate._config("player", conn, history), revision)
+        return {n for n in inspect(engine).get_table_names("player") if n.startswith("ocean_")}
+
+    try:
+        head = {table.name for table in metadata.tables.values()}
+        held = move(command.upgrade, "head")
+        assert head <= held
+        below_0010 = move(command.downgrade, "ocean_0009_climatology")
+        assert held - below_0010 == {"ocean_region", "ocean_region_value"}
+        below_0009 = move(command.downgrade, "ocean_0008_err")
+        assert below_0010 - below_0009 == {"ocean_climatology"}
+        assert move(command.upgrade, "head") == held
+        with engine.connect() as conn:
+            context = MigrationContext.configure(
+                conn,
+                opts={
+                    "version_table": history.version_table,
+                    "compare_type": True,
+                    "include_name": lambda name, kind, parent: kind != "table"
+                    or name.startswith("ocean_"),
+                },
+            )
+            assert compare_metadata(context, metadata) == []
+    finally:
+        engine.dispose()

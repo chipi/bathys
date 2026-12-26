@@ -1,6 +1,6 @@
 # RFC-001 — Scheduled jobs of the extension and their run record
 
-> **Status** · Draft v0.11  
+> **Status** · Draft v0.12  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/data-dictionary · TA §constraints/idempotent-jobs · TA §constraints/raw-files-immutable  
 > **Related** · [RFC-017](RFC-017-the-spike.md) (the spike), [RFC-002](RFC-002-pages-api-conventions.md) (the pages' API), RFC-014 (sources), ADR-014  
 > **Closes into** · ADR (pending)  
@@ -230,6 +230,9 @@ writes its day file; `series-build` then makes the global band's values, and
 - It takes the job's lock for a bounded batch of days and gives it up
   between batches, so a daily run is not shut out for the length of the
   load.
+  Open: the range run takes the lock again at once, and a daily run only
+  tries for it, so it rarely gets in between batches; to be settled before
+  anything is scheduled.
 - It runs in order of work: the raw files and daily values, then the region
   series and the climatologies of both baselines (D37), then detection from
   2020 (D93), in date order under each baseline, since an event's identity
@@ -396,6 +399,8 @@ the same commit.
 
 ## Changelog
 
+- v0.12 · 2026-12-26 · §5 states an open point: the lock's hand-over between the batches of a load does not let a
+  daily run in.
 - v0.11 · 2026-12-26 · §6's rule is read by routes 26 and 27 too, and route 26 reports the newest day held of the maps.
 - v0.10 · 2026-12-26 · Built: `days-load`, the range load that works out the gap and replaces a day's rows;
   `series-build` and `heatwave-climatology`. §6's rule is read by routes 1, 2 and 21.

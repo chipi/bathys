@@ -14,6 +14,7 @@ from typing import Iterator
 import httpx
 import numpy as np
 import pytest
+import xarray as xr
 from sqlalchemy import select
 from synthetic import FULL_GRID, source_file, source_name
 
@@ -221,7 +222,7 @@ def test_a_second_run_writes_nothing(root: Path, provider: Provider) -> None:
 def test_every_preliminary_day_is_asked_for_again_however_old(
     root: Path, provider: Provider
 ) -> None:
-    old, new = date(1999, 1, 1), date(1999, 3, 4)
+    old, new = date(1999, 1, 1), date(1999, 1, 4)
     provider.publish(old, "preliminary", sea(10))
     go(root, provider, old, old)
     provider.publish(old, "final", sea(12))
@@ -445,3 +446,229 @@ def test_with_no_dates_the_range_is_2020_to_yesterday() -> None:
     args = load.parse([])
     assert args.first == date(2020, 1, 1)
     assert args.last == datetime.now(timezone.utc).date() - timedelta(days=1)
+
+
+def listed(root: Path) -> list[dict]:
+    path = root / "raw" / "oisst" / "days-manifest.jsonl"
+    return [json.loads(t) for t in path.read_text().splitlines()] if path.exists() else []
+
+
+def raw_names(root: Path, day: date = DAY) -> list[str]:
+    return sorted(p.name for p in (root / "raw" / "oisst" / f"{day:%Y%m}").glob("*"))
+
+
+def not_the_days_file(provider: Provider, kind: str) -> bytes:
+    """Bytes a 200 may answer with in place of the day's file."""
+    made = provider.folder / "other.nc"
+    if kind == "a page":
+        return b"<html><body>Down for maintenance</body></html>"
+    if kind == "cut short":
+        body = source_file(made, DAY, sea(20)).read_bytes()
+        return body[: len(body) // 2]
+    if kind == "no ice":
+        source_file(made, DAY, sea(20))
+        with xr.open_dataset(made) as ds:
+            ds.drop_vars("ice").to_netcdf(provider.folder / "no-ice.nc")
+        return (provider.folder / "no-ice.nc").read_bytes()
+    if kind == "another day":
+        return source_file(made, DAY + timedelta(days=1), sea(20)).read_bytes()
+    return source_file(made, DAY, np.full(FULL_GRID, np.nan)).read_bytes()
+
+
+UNFIT = ["a page", "cut short", "another day", "no sea", "no ice"]
+
+
+@pytest.mark.parametrize("kind", UNFIT)
+def test_a_download_that_is_not_the_days_file_is_neither_kept_nor_listed(
+    root: Path, provider: Provider, kind: str
+) -> None:
+    provider.files[source_name(DAY)] = not_the_days_file(provider, kind)
+
+    ran = load.load_days(DAY, DAY, root, provider.client)
+
+    assert ran.failed == DAY and ran.error.startswith("Unfit"), ran.error
+    assert source_name(DAY) in ran.error and str(DAY) in ran.error
+    assert listed(root) == [] and raw_names(root) == []
+    assert rows() == [] and evidence() == []
+
+    provider.publish(DAY, "final", sea(20))
+    again = go(root, provider)
+
+    assert again.done == {DAY: 1}
+    assert [line["sha256"] for line in listed(root)] == [evidence()[0].sha256]
+
+
+@pytest.mark.parametrize("kind", UNFIT)
+def test_a_listed_file_that_is_not_the_days_is_fetched_again_and_kept_as_it_is(
+    root: Path, provider: Provider, kind: str
+) -> None:
+    bad = not_the_days_file(provider, kind)
+    path = baseline_line(root, DAY, bad)
+    body = provider.publish(DAY, "final", sea(20))
+
+    ran = go(root, provider)
+
+    assert ran.done == {DAY: 1} and provider.asked == [source_name(DAY)]
+    assert path.read_bytes() == bad
+    assert evidence()[0].sha256 == hashlib.sha256(body).hexdigest()
+
+
+def test_the_load_pauses_after_each_request(
+    root: Path, provider: Provider, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    pauses: list[float] = []
+    monkeypatch.setattr(load.time, "sleep", pauses.append)
+    provider.publish(DAY, "preliminary", sea(20))
+
+    go(root, provider)
+
+    assert len(provider.asked) == 2 and pauses == [load.PAUSE_S] * 2
+
+
+def command(
+    root: Path,
+    provider: Provider,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    first: date,
+    last: date,
+) -> tuple[int, dict]:
+    monkeypatch.setattr(load, "_client", lambda: httpx.Client(transport=provider.transport))
+    args = load.parse(["--from", first.isoformat(), "--to", last.isoformat()])
+    code = load.run_cli(args, log)
+    return code, json.loads(capsys.readouterr().out.splitlines()[-1])
+
+
+def test_a_provider_that_has_no_old_day_stops_the_load_early(
+    root: Path,
+    provider: Provider,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    last = DAY + timedelta(days=3000)
+    limit = load.UNPUBLISHED_LIMIT
+
+    code, said = command(root, provider, monkeypatch, capsys, DAY, last)
+
+    stopped = DAY + timedelta(days=limit - 1)
+    assert code == 1 and said["failed"] == stopped.isoformat()
+    assert said["error"].startswith("ProviderSilent")
+    assert (said["unpublished"], said["first_unpublished"], said["last_unpublished"]) == (
+        limit,
+        DAY.isoformat(),
+        stopped.isoformat(),
+    )
+    assert said["days_left"] == 3001 - (limit - 1)
+    assert len(set(provider.asked)) == 2 * limit
+
+
+def test_old_days_missing_apart_from_each_other_do_not_stop_the_load(
+    root: Path, provider: Provider
+) -> None:
+    last = DAY + timedelta(days=2 * load.UNPUBLISHED_LIMIT + 1)
+    days = [DAY + timedelta(days=n) for n in range((last - DAY).days + 1)]
+    for day in days[1::2]:
+        provider.publish(day, "final", sea(20))
+    go(root, provider, DAY, last)
+
+    again = go(root, provider, DAY, last)
+
+    assert set(again.done) == set(days[0::2]) and len(again.done) > load.UNPUBLISHED_LIMIT
+
+
+def test_the_newest_days_not_yet_published_are_success(
+    root: Path,
+    provider: Provider,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    today = datetime.now(timezone.utc).date()
+    first = today - timedelta(days=load.PRELIMINARY_LAG_DAYS)
+
+    code, said = command(root, provider, monkeypatch, capsys, first, today + timedelta(days=9))
+
+    assert code == 0 and said["error"] is None and said["days_left"] == 0
+    assert said["unpublished"] == load.PRELIMINARY_LAG_DAYS + 10
+    assert said["first_unpublished"] == first.isoformat()
+
+
+def hold_newer_than_any_file(at: datetime) -> None:
+    """The day as held from a record with no raw file here, made at ``at``, without ``err``."""
+    from podcast_scraper.db.engines import rw_engine
+
+    with rw_engine().begin() as c:
+        c.execute(ev.update().values(variables="sst,anom", sha256="f" * 64, retrieved_at=at))
+        c.execute(ob.update().values(err_mean=None))
+
+
+def test_a_day_held_over_the_file_on_disk_takes_the_republished_file(
+    root: Path, provider: Provider
+) -> None:
+    provider.publish(DAY, "final", sea(20))
+    go(root, provider)
+    hold_newer_than_any_file(evidence()[0].retrieved_at + timedelta(microseconds=1))
+    provider.publish(DAY, "final", sea(21))
+    provider.asked.clear()
+
+    ran = go(root, provider)
+
+    assert ran.done == {DAY: 1} and provider.asked == [source_name(DAY)]
+    assert [(r.sst_mean, r.err_mean) for r in rows()] == [(21.0, 0.25)]
+    assert go(root, provider).done == {}
+
+
+@pytest.mark.parametrize("state", ["final", "preliminary"])
+def test_a_day_that_can_make_no_progress_is_reported_and_not_retried(
+    root: Path,
+    provider: Provider,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    state: str,
+) -> None:
+    provider.publish(DAY, state, sea(20))
+    go(root, provider)
+    hold_newer_than_any_file(datetime(2999, 1, 1, tzinfo=timezone.utc))
+    before = (rows(), evidence(), pointer(root))
+
+    code, said = command(root, provider, monkeypatch, capsys, DAY, DAY)
+
+    assert (code, said["stuck"], said["records"]) == (0, [DAY.isoformat()], 0)
+    provider.asked.clear()
+
+    code, said = command(root, provider, monkeypatch, capsys, DAY, DAY)
+
+    assert (code, said["stuck"], said["records"]) == (0, [DAY.isoformat()], 0)
+    # A preliminary day is still asked for its final file, which would replace it.
+    assert provider.asked == ([] if state == "final" else [source_name(DAY)])
+    assert (rows(), evidence(), pointer(root)) == before
+
+
+def test_an_insert_that_fails_leaves_the_day_as_it_was(root: Path, provider: Provider) -> None:
+    provider.publish(DAY, "preliminary", sea(20))
+    go(root, provider)
+    before = (rows(), evidence())
+    path = provider.folder / source_name(DAY)
+    path.write_bytes(provider.publish(DAY, "final", sea(30)))
+    raw = oisst.download(DAY, root, provider.client)
+    cells = oisst.aggregate_cells(path)
+
+    with pytest.raises(Exception, match="duplicate key"):
+        oisst.store(DAY, raw, cells + cells)
+
+    assert (rows(), evidence()) == before
+
+
+def test_a_republished_final_file_replaces_the_final_one(root: Path, provider: Provider) -> None:
+    provider.publish(DAY, "final", sea(20))
+    go(root, provider)
+    (first,) = evidence()
+    provider.publish(DAY, "final", sea(22))
+
+    stored = oisst.fetch_and_store(DAY, root, provider.client)
+    ran = go(root, provider)
+
+    assert stored["cells"] == 1 and ran.done == {DAY: 1}
+    old, new = evidence()
+    assert old == first and new.supersedes_id == first.id
+    assert [(r.sst_mean, r.evidence_id) for r in rows()] == [(22.0, new.id)]
+    assert pointer(root)["evidence_id"] == new.id and len(revisions(root)) == 2
