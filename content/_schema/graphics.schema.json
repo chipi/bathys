@@ -6,7 +6,7 @@
   "propertyNames": { "$ref": "bathys:common#/$defs/slug" },
   "additionalProperties": {
     "type": "object",
-    "required": ["file", "aspect", "style", "date", "tool", "reference"],
+    "required": ["file", "aspect", "style", "date", "tool", "licence", "reference"],
     "additionalProperties": false,
     "properties": {
       "file": { "$ref": "bathys:common#/$defs/text" },
@@ -14,6 +14,7 @@
       "style": { "$ref": "bathys:common#/$defs/text" },
       "date": { "$ref": "bathys:common#/$defs/date" },
       "tool": { "$ref": "bathys:common#/$defs/text" },
+      "licence": { "const": "CC BY 4.0" },
       "reference": {
         "type": "object",
         "required": ["file"],
