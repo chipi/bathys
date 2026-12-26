@@ -11,13 +11,15 @@ export const home = {
 	todayLead: 'Bathys follows the whole ocean, from the surface to the seabed.',
 	today: 'The ocean today',
 	openPulse: 'Open Pulse',
-	figures: [
-		{ label: 'Sea surface, against 1971–2000', source: 'OISST v2.1' },
-		{
-			label: 'Ocean area in marine heatwave',
-			source: 'Bathys detection on OISST, against 1982–2011'
-		}
-	],
+	figures: {
+		sst_anomaly: 'Sea surface, against 1971–2000',
+		sst: 'Sea surface temperature'
+	},
+	figureSource: 'OISST v2.1',
+	heatwave: {
+		label: 'Ocean area in marine heatwave',
+		source: 'Bathys detection on OISST, against 1982–2011'
+	},
 	todayMissing: 'No figure is loaded yet.',
 	goDown: 'Go down',
 	zoneLines: {

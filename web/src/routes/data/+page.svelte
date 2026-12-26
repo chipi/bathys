@@ -1,7 +1,47 @@
 <script lang="ts">
-	import { data as words } from '#lib/strings/index.ts';
+	import { heldDatasets, type Datasets } from '#lib/api.ts';
+	import { ask, type Asked } from '#lib/components/ui/ask.ts';
+	import { shortDay } from '#lib/components/ui/format.ts';
+	import StateMark from '#lib/components/ui/StateMark.svelte';
+	import { data as words, live as liveWords } from '#lib/strings/index.ts';
+	import type { SnapshotDataset } from './snapshot.ts';
 
 	const text = words.sources;
+
+	// `initial` is what a test renders in place of an answer: no request runs on the server.
+	let {
+		data = { snapshot: [] }
+	}: { data?: { snapshot: SnapshotDataset[]; initial?: Asked<Datasets> } } = $props();
+
+	let answered = $state<Asked<Datasets> | null>(null);
+	let attempt = $state(0);
+	const asked = $derived(answered ?? data.initial ?? { phase: 'before' as const });
+
+	$effect(() => {
+		void attempt;
+		return ask(heldDatasets, (next) => (answered = next));
+	});
+
+	const rows = $derived.by(() => {
+		const held = asked.phase === 'answered' ? asked.answer.datasets : [];
+		const key = (item: { provider: string; dataset_id: string }) =>
+			JSON.stringify([item.provider, item.dataset_id]);
+		const fresh = new Map(held.map((item) => [key(item), item]));
+		const known = new Set(data.snapshot.map(key));
+		return [
+			...data.snapshot.map((entry) => ({ entry, held: fresh.get(key(entry)) })),
+			...held.filter((item) => !known.has(key(item))).map((held) => ({ entry: undefined, held }))
+		].map(({ entry, held }) => {
+			const { provider, dataset_id } = (entry ?? held)!;
+			return {
+				key: key({ provider, dataset_id }),
+				source: entry?.title ?? dataset_id,
+				provider,
+				entry,
+				held
+			};
+		});
+	});
 </script>
 
 <svelte:head>
@@ -25,7 +65,65 @@
 					{/each}
 				</tr>
 			</thead>
+			{#if rows.length}
+				<tbody>
+					{#each rows as { key, source, provider, entry, held } (key)}
+						<tr>
+							<td>{source}</td>
+							<td>{provider}</td>
+							<td>
+								{#if entry?.licence_url}
+									<a href={entry.licence_url} rel="noopener">{entry.licence} {words.leaves}</a>
+								{:else}
+									{entry?.licence ?? text.notListed}
+								{/if}
+							</td>
+							<td class="mono">{entry?.cadence ?? text.notListed}</td>
+							<td class="mono">
+								{#if held}
+									<StateMark state={held.state} />
+									<time datetime={held.retrieved_at}>{shortDay(held.retrieved_at)}</time>
+								{:else}
+									<StateMark state="unavailable" />
+								{/if}
+							</td>
+							<td>
+								{#if entry?.landing_url}
+									<a
+										href={entry.landing_url}
+										rel="noopener"
+										aria-label={words.leavesLabel(text.getFrom(source))}
+										>{text.getIt} {words.leaves}</a
+									>
+								{:else}
+									{text.notListed}
+								{/if}
+							</td>
+						</tr>
+					{/each}
+				</tbody>
+			{/if}
 		</table>
 	</div>
-	<p class="stamp">{text.empty}</p>
+	{#if asked.phase === 'asking' && !rows.length}
+		<p class="stamp" aria-busy="true">{liveWords.loading}</p>
+	{:else if !rows.length}
+		<p class="stamp">{text.empty}</p>
+	{/if}
+	{#if asked.phase === 'failed'}
+		<p><button type="button" class="retry" onclick={() => attempt++}>{liveWords.retry}</button></p>
+	{/if}
 </main>
+
+<style>
+	.retry {
+		min-block-size: 44px;
+		padding: 0 14px;
+		font: 0.9rem var(--text-font);
+		color: var(--ink);
+		background: none;
+		border: 1px solid var(--rule);
+		border-radius: var(--radius-ctl, 10px);
+		cursor: pointer;
+	}
+</style>

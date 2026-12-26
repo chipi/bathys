@@ -15,7 +15,10 @@ export const data = {
 		line: "Every dataset Bathys shows, who made it, under which licence, and where to get it from its provider. Bathys shows and credits. A day's values reach your browser only where a dataset's terms allow it, and Bathys offers no downloads.",
 		table: 'Datasets',
 		columns: ['Source', 'Provider', 'Licence', 'Cadence', 'Freshness', 'Get it'],
-		empty: 'The list of datasets is not available yet.'
+		empty: 'The list of datasets is not available yet.',
+		notListed: 'not listed',
+		getIt: 'provider',
+		getFrom: (source: string) => `${source} from its provider`
 	},
 	credits: {
 		title: 'Credits · Bathys',
