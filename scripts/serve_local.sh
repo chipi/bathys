@@ -84,8 +84,8 @@ case "${1:-}" in
     say "tables at the newest migration; content imported $(tail -n 1 "$work/import.log")"
     ;;
   snapshot)
-    mkdir -p web/src/lib/data # not in a fresh clone, and the export does not make it
-    logged snapshot ocean datasets-export --out "$PWD/web/src/lib/data/datasets.json"
+    # Kept outside the web tree: a file there fails the format check and a test that expects none.
+    logged snapshot ocean datasets-export --out "$work/datasets.json"
     say "dataset snapshot written for the Sources page"
     ;;
   pictures)
@@ -101,10 +101,10 @@ case "${1:-}" in
     started=$SECONDS
     if [ "$release" = 1 ]; then
       kind="release build"
-      logged build make release-build
+      logged build env BATHYS_DATASETS="$work/datasets.json" make release-build
     else
       kind="development build"
-      logged build env -u NODE_OPTIONS BATHYS_RELEASE= npm --prefix web run build
+      logged build env -u NODE_OPTIONS BATHYS_RELEASE= BATHYS_DATASETS="$work/datasets.json" npm --prefix web run build
     fi
     echo "$release" >"$work/release"
     # Copied into a directory that stays: a build replaces web/build, which would leave the
