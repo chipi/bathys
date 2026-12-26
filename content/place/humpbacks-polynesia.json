@@ -2,7 +2,7 @@
   "id": "humpbacks-polynesia",
   "name": "Humpbacks of French Polynesia",
   "kind": "migration",
-  "where": "Antarctica to the Society and Austral Islands",
+  "where": "Antarctica to the Society, Austral and Tuamotu-Gambier Islands",
   "position": {
     "lon": -149.83,
     "lat": -17.5,

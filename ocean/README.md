@@ -20,7 +20,7 @@ uv pip install --python .venv/bin/python "$PLATFORM" \
 uv pip install --python .venv/bin/python -r requirements-lint.txt
 uv pip install --python .venv/bin/python -e .
 
-docker compose -f compose.yml up -d --wait            # project bathys-dev, port 55433
+docker compose -f compose.yml up -d --wait            # project bathys-dev, port 55433; data in the named volume pgdata
 
 export PODCAST_DATABASE_URL=postgresql://bathys:local-only@127.0.0.1:55433/bathys_dev
 export PODCAST_DB_PLANE=player OCEAN_DATA_DIR=$PWD/.data APP_DATA_DIR=$PWD/.data/app
