@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from sqlalchemy import (
     BigInteger,
+    Boolean,
     CheckConstraint,
     Column,
     Date,
@@ -201,6 +202,43 @@ ocean_event = Table(
     Column("method_version", Text, nullable=False),
     Column("evidence_id", Integer, ForeignKey("ocean_evidence.id"), nullable=False),
     UniqueConstraint("event_id", name="ocean_event_event_id"),
+)
+
+ocean_detection_day = Table(
+    "ocean_detection_day",
+    metadata,
+    Column("method_version", Text, primary_key=True),
+    Column("baseline", Text, primary_key=True),
+    Column("day", Date, primary_key=True),
+    Column("product_state", Text),
+    Column("file_name", Text, nullable=False),
+    Column("sha256", Text, nullable=False),
+    Column("area_km2", Float, nullable=False),
+    Column("share_percent", Float, nullable=False),
+    Column("events_open", Integer, nullable=False),
+    Column("evidence_id", Integer, ForeignKey("ocean_evidence.id"), nullable=False),
+)
+
+ocean_event_day = Table(
+    "ocean_event_day",
+    metadata,
+    Column("event_id", Text, ForeignKey("ocean_event.event_id"), primary_key=True),
+    Column("day", Date, primary_key=True),
+    Column("anomaly", Float, nullable=False),
+    Column("threshold", Float, nullable=False),
+    Column("in_event", Boolean, nullable=False),
+    Column("area_km2", Float),
+    Column("err_mean", Float),
+    Column("evidence_id", Integer, ForeignKey("ocean_evidence.id"), nullable=False),
+)
+
+ocean_event_place = Table(
+    "ocean_event_place",
+    metadata,
+    Column("event_id", Text, ForeignKey("ocean_event.event_id"), primary_key=True),
+    Column("place_id", Text, primary_key=True),
+    Column("first_day", Date, nullable=False),
+    Column("last_day", Date, nullable=False),
 )
 
 # The latest profile of each float in the newest index loaded; no history.

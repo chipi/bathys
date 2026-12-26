@@ -21,7 +21,10 @@ from sqlalchemy.engine import Connection
 from bathys_ocean import climatology, dayfile, oisst
 from bathys_ocean.tables import (
     ocean_dataset,
+    ocean_detection_day,
     ocean_event,
+    ocean_event_day,
+    ocean_event_place,
     ocean_evidence,
     ocean_protected_area,
 )
@@ -329,6 +332,140 @@ def insert_area(conn: Connection, *, area_id: str = AREA_ID, show: str = "yes") 
         )
     )
     return evidence_id
+
+
+def _detection_evidence(
+    conn: Connection,
+    name: str,
+    first: date,
+    last: date,
+    baseline: str,
+    method_version: str,
+    show: str,
+) -> int:
+    """The evidence of a made-up file of detection, credited to the source's dataset, whose row is
+    made or set to ``show``. It has no observed day, so no reader takes it for a day's raw file."""
+    of_source = ocean_dataset.c.dataset_id == oisst.DATASET_ID
+    if conn.execute(select(ocean_dataset).where(of_source)).first():
+        conn.execute(ocean_dataset.update().where(of_source).values(show=show))
+    else:
+        conn.execute(
+            ocean_dataset.insert().values(
+                provider=PROVIDER,
+                dataset_id=oisst.DATASET_ID,
+                licence="none: test data",
+                credit_text="TEST DATA: made up for a test, not an observation",
+                show=show,
+            )
+        )
+    return conn.execute(
+        ocean_evidence.insert()
+        .values(
+            dataset_id=oisst.DATASET_ID,
+            dataset_version="test",
+            file_name=name,
+            source_url="https://example.org/test-data",
+            retrieved_at=datetime(2000, 1, 1, tzinfo=timezone.utc),
+            size_bytes=0,
+            sha256=hashlib.sha256(name.encode()).hexdigest(),
+            period_start=first,
+            period_end=last,
+            method_version=method_version,
+            climatology=baseline,
+        )
+        .returning(ocean_evidence.c.id)
+    ).scalar_one()
+
+
+def insert_detection_day(
+    conn: Connection,
+    day: date,
+    *,
+    baseline: str = "1982-2011",
+    method_version: str = "test",
+    show: str = "yes",
+    **values: Any,
+) -> int:
+    """Insert one detected day with its evidence; returns the evidence id."""
+    name = f"test-detection-{method_version}-{baseline}-{day:%Y%m%d}.npz"
+    evidence_id = _detection_evidence(conn, name, day, day, baseline, method_version, show)
+    conn.execute(
+        ocean_detection_day.insert().values(
+            **{
+                "method_version": method_version,
+                "baseline": baseline,
+                "day": day,
+                "product_state": "final",
+                "file_name": name,
+                "sha256": hashlib.sha256(name.encode()).hexdigest(),
+                "area_km2": 1000.0,
+                "share_percent": 10.0,
+                "events_open": 1,
+                "evidence_id": evidence_id,
+                **values,
+            }
+        )
+    )
+    return evidence_id
+
+
+def insert_detected_event(
+    conn: Connection,
+    event_id: str,
+    days: Sequence[date],
+    *,
+    baseline: str = "1982-2011",
+    method_version: str = "test",
+    show: str = "yes",
+    **event: Any,
+) -> int:
+    """Insert one event and a row for each of ``days``, in order; returns the evidence id. The days
+    before ``started_on``, the first day when it is left out, are the lead-in: not in the event and
+    without an area."""
+    started = event.setdefault("started_on", days[0])
+    name = f"test-event-{method_version}-{baseline}-{event_id}.json"
+    evidence_id = _detection_evidence(conn, name, days[0], days[-1], baseline, method_version, show)
+    conn.execute(
+        ocean_event.insert().values(
+            **{
+                "baseline": baseline,
+                "event_id": event_id,
+                "kind": "marine_heatwave",
+                "status": "detected",
+                "method_version": method_version,
+                "evidence_id": evidence_id,
+                **event,
+            }
+        )
+    )
+    conn.execute(
+        ocean_event_day.insert(),
+        [
+            {
+                "event_id": event_id,
+                "day": day,
+                "anomaly": 2.0,
+                "threshold": 1.5,
+                "in_event": day >= started,
+                "area_km2": 1000.0 if day >= started else None,
+                "err_mean": 0.2,
+                "evidence_id": evidence_id,
+            }
+            for day in days
+        ],
+    )
+    return evidence_id
+
+
+def insert_event_place(
+    conn: Connection, event_id: str, place_id: str, first_day: date, last_day: date
+) -> None:
+    """The event must exist: insert it first."""
+    conn.execute(
+        ocean_event_place.insert().values(
+            event_id=event_id, place_id=place_id, first_day=first_day, last_day=last_day
+        )
+    )
 
 
 def remove(conn: Connection) -> None:
