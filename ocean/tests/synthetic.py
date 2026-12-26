@@ -17,6 +17,7 @@ import numpy as np
 from sqlalchemy import select
 from sqlalchemy.engine import Connection
 
+from bathys_ocean import dayfile, oisst
 from bathys_ocean.tables import (
     ocean_dataset,
     ocean_event,
@@ -137,6 +138,75 @@ def raw_days(root: Path, days: Sequence[date], stack: np.ndarray, state: str = "
         with manifest.open("a", encoding="utf-8") as out:
             out.write(json.dumps(line) + "\n")
     return manifest
+
+
+def band_grid(cells: dict[tuple[int, int], float]) -> np.ndarray:
+    """The source's full grid with ``{(row, column): value}``, the rest land."""
+    full = np.full(FULL_GRID, np.nan)
+    for (row, column), value in cells.items():
+        full[row, column] = value
+    return full
+
+
+def daily_evidence(
+    conn: Connection, day: date, state: str = "final", *, show: str = "yes", mark: str = ""
+) -> int:
+    """The evidence of one day of the source's dataset, whose row is made or set to ``show``."""
+    if conn.execute(
+        select(ocean_dataset).where(ocean_dataset.c.dataset_id == oisst.DATASET_ID)
+    ).first():
+        conn.execute(
+            ocean_dataset.update()
+            .where(ocean_dataset.c.dataset_id == oisst.DATASET_ID)
+            .values(show=show)
+        )
+    else:
+        conn.execute(
+            ocean_dataset.insert().values(
+                provider=PROVIDER,
+                dataset_id=oisst.DATASET_ID,
+                licence="none: test data",
+                credit_text="TEST DATA: made up for a test, not an observation",
+                show=show,
+            )
+        )
+    name = source_name(day, state)
+    return conn.execute(
+        ocean_evidence.insert()
+        .values(
+            dataset_id=oisst.DATASET_ID,
+            dataset_version="test",
+            variables="sst,anom,err",
+            obs_date=day,
+            file_name=name,
+            source_url=f"https://example.org/test-data/{name}",
+            product_state=state,
+            retrieved_at=datetime(2000, 1, 1, tzinfo=timezone.utc),
+            size_bytes=0,
+            sha256=hashlib.sha256(f"{name}{mark}".encode()).hexdigest(),
+        )
+        .returning(ocean_evidence.c.id)
+    ).scalar_one()
+
+
+def day_file(
+    data_root: Path,
+    day: date,
+    sst: np.ndarray,
+    evidence_id: int,
+    *,
+    anom: np.ndarray | None = None,
+    err: np.ndarray | None = None,
+) -> Path:
+    """A day file of the full grid under ``data_root``, with the ``current.json`` that names it."""
+    scratch = data_root / "test-source"
+    scratch.mkdir(parents=True, exist_ok=True)
+    source = source_file(scratch / source_name(day), day, sst, anom=anom, err=err)
+    maps = dayfile.maps_dir(data_root)
+    done = dayfile.write_file(source, maps, day)
+    pointer = {"rev": done.rev, "evidence_id": evidence_id}
+    (dayfile.day_dir(maps, day) / "current.json").write_text(json.dumps(pointer))
+    return done.path
 
 
 def _record_evidence(conn: Connection, name: str, show: str) -> int:

@@ -70,10 +70,10 @@ a layer (BA-04 §1.1, §13.2).
 
 | Part | What it is | Platform seam | State |
 |---|---|---|---|
-| Tables | §contracts/data-dictionary, all prefixed `ocean_`, with their own migration history of seven revisions | `DbModule` (`extensions.py:153`, field `:234`), on the `player` plane only | Nine built |
-| Routes | §contracts/route-table, on the app plane | `RouterMount`, `plane="app"` (`extensions.py:83`, prefix `:49`) | Six served |
-| Jobs | Fetch, aggregate, write the day's map file (D95), compute the climatology and detect, per source. `oisst.daily` is the one job registered with the platform; the command `day-file` records its run as `dayfile.write` and no job writes day files; the others are named by RFC-014 | `job_kinds` (`extensions.py:219`); `data_jobs` once the platform has it (D77) | One registered; nothing is scheduled (D80) |
-| Commands | `curated-import`, `oisst-fetch`, `day-file` (§contracts/daily-map-files), `dataset-show`, `datasets-export` (§contracts/dataset-snapshot), and `jobs-run`, the trigger on hold. `days-load` and `heatwave-climatology` are registered and not built: each says so and exits 1 | `cli_commands` (`extensions.py:220`) | Built |
+| Tables | §contracts/data-dictionary, all prefixed `ocean_`, with their own migration history of ten revisions | `DbModule` (`extensions.py:153`, field `:234`), on the `player` plane only | Twelve built |
+| Routes | §contracts/route-table, on the app plane | `RouterMount`, `plane="app"` (`extensions.py:83`, prefix `:49`) | Eight served |
+| Jobs | Fetch, aggregate, write the day's map file (D95), compute the climatology and detect, per source. `oisst.daily` is the one job registered with the platform; `day-file` records its run as `dayfile.write`, `series-build` as `oisst.aggregate` and `heatwave-climatology` as `heatwave.climatology`, and no scheduled job writes day files; the others are named by RFC-014 | `job_kinds` (`extensions.py:219`); `data_jobs` once the platform has it (D77) | One registered; nothing is scheduled (D80) |
+| Commands | `curated-import`, `oisst-fetch`, `days-load` (a range of days: rows, evidence and day files), `day-file` (§contracts/daily-map-files), `series-build` (the global band's days and months), `heatwave-climatology` (the thresholds of the baselines), `dataset-show`, `datasets-export` (§contracts/dataset-snapshot), and `jobs-run`, the trigger on hold | `cli_commands` (`extensions.py:220`) | Built |
 | Credits export | Writes `datasets.json` for the site build (§contracts/dataset-snapshot); the site does not read it yet | `cli_commands` | Built |
 
 The jobs are the platform's own job definitions and write its run records
@@ -400,9 +400,16 @@ is no field of `Evidence`: a route returns it beside the value, as `err`
 (§contracts/route-table), and the page draws it in that value's evidence
 panel (RFC-003). Null means that no estimate is held, never zero. The day file
 carries it beside the value (D95, D96), which serves D36 for the value under
-the cursor once a page reads it. `ocean_observation` has the column `err_mean`
-and no job writes it yet, and the evidence's `variables` read `sst,anom`, so
-D36 is not yet met for the rows.
+the cursor once a page reads it. `oisst-fetch` and `days-load` write it as
+`err_mean` of `ocean_observation`, with `variables` `sst,anom,err`; a day
+stored before that has a null until `days-load` reads it again.
+
+A value made from many files has an evidence record of its own: `file_name` is
+a manifest that lists each input's file and SHA-256, `source_url` the
+provider's folder, `retrieved_at` the newest of the inputs', `period_start` and
+`period_end` the first and last day used, and `product_state` `preliminary` if
+any input is. The heatwave thresholds and the monthly values of a region are
+such records.
 
 ### read-api
 
@@ -428,7 +435,8 @@ in V1.
 ### route-table
 
 Every route of the `ocean` extension that a page calls. Routes 5, 8, 14, 17
-and 25 are served (run); the others are Proposed: their paths and
+and 25 are served (run), routes 1, 2 and 21 are served (built, not run by the
+spike); the others are Proposed: their paths and
 shapes follow the mock-up and RFC-002 may rename them. All are
 `GET`, under `/api/app/ocean`, and called at run time from the browser.
 No page needs a route at build time (§constraints/hermetic-build). The
@@ -445,7 +453,8 @@ entries, species cards, stories, organizations, the Lab, Credits, Colophon
 and Library. One block of a science article is the exception: the figures of
 "See it now" are filled at run time (D63). The first one the mock-up shows, the
 share of ocean area in a marine heatwave, is route 1's figure
-`heatwave_area_share` (Proposed).
+`heatwave_area_share` (Proposed, and not served: nothing detects a heatwave
+yet).
 
 Rules for every route:
 
@@ -494,8 +503,8 @@ Cache column: how often the answer can change. Headers are RFC-002's.
 
 | # | Path | Called by | Reads | Changes | State |
 |---|---|---|---|---|---|
-| 1 | `/today` | Pulse headline figures; home, "The ocean today" | `ocean_region_value`, `ocean_event` | daily | Proposed |
-| 2 | `/series/{series_id}` | Home record since 2020 (D93); Pulse, the range control of the map section | `ocean_region_value` | daily | Proposed |
+| 1 | `/today` | Pulse headline figures; home, "The ocean today" | `ocean_region_value`, `ocean_dataset`, `ocean_evidence`, `ocean_run`; proposed also `ocean_event` | daily | Built in part |
+| 2 | `/series/{series_id}` | Home record since 2020 (D93); Pulse, the range control of the map section | `ocean_region_value`, `ocean_dataset`, `ocean_evidence`, `ocean_run` | daily | Built |
 | 4 | `/events` | Pulse events table; Globe events, heatwave and bleaching layers; home pin | `ocean_event`, `ocean_region`, `ocean_curated_relation` | daily | Proposed |
 | 5 | `/events/{event_id}` | Event page | `ocean_event`, `ocean_curated_relation`; proposed also `ocean_event_day`, `ocean_event_status`, `ocean_correction`, `ocean_region`, `ocean_climatology` | daily | Run in part, step 13 |
 | 6 | `/changes` | Home, "Changed in the data" | `ocean_run`, `ocean_event`, `ocean_region`, `ocean_event_status`, `ocean_correction` | daily | Proposed |
@@ -531,8 +540,8 @@ What the served routes share (run, steps 6 and 9; route 25 as the code has it):
 
 | # | Parameters | Response fields |
 |---|---|---|
-| 1 | `baseline`? | `baseline` string; `figures[]`: `key` (`sst_anomaly`, `heatwave_area_share`, `bleaching_alerts`, `arctic_ice_extent`) string, `value` number?, `unit` string, `baseline` string? (the period the value or its change is measured against, as `1971-2000`), `delta` number?, `delta_basis` (`week` or `climatology`)?, `err` number?, `as_of` date?, `state` string, `dataset_id` string, `evidence_id` int[]; `events_open` int, counted under `baseline`. A figure with no cleared source is left out (D19) |
-| 2 | path `series_id` (`sst_anomaly_global`); `from` date?, `to` date? | `series_id` string, `variable` string, `unit` string, `climatology` string, `step` (`day` or `month`), `state` string, `points[]`: `day` date, `value` number, `err` number?, `product_state` string?, `evidence_id` int. Proposed (RFC-002): without `from` and `to`, the 365 days that end at the newest day held; a window of at most 366 days has one value a day, a longer one a stored value for each calendar month |
+| 1 | `baseline`? | Served: `baseline` string; `figures[]`: `key` (`sst`, `sst_anomaly`) string, `value` number?, `unit` string, `baseline` string? (the period the value is measured against, `1971-2000` for the anomaly, null for the temperature), `delta` number?, `delta_basis` (`week`)?, `err` number?, `as_of` date?, `state` string, `dataset_id` string, `evidence_id` int[] (the value's record, then that of the day seven days earlier when there is a `delta`); `evidence[]`. A figure with no cleared source is left out (D19). Proposed, not served: the keys `heatwave_area_share`, `bleaching_alerts` and `arctic_ice_extent`, `delta_basis` `climatology`, and `events_open` int, counted under `baseline` |
+| 2 | path `series_id` (`sst_global`, `sst_anomaly_global`); `from` date?, `to` date? | `series_id` string, `variable` (`sst`, `anom`) string, `unit` string, `climatology` string? (null for the temperature), `step` (`day` or `month`), `state` string, `points[]`: `day` date, `value` number, `err` number?, `product_state` string?, `evidence_id` int, `days` int (a month's point only: the days its value is the mean of); `evidence[]`. Without `to`, the window ends at the newest day held; without `from`, it is the 365 days that end at `to`. A window of at most 366 days has one value a day, a longer one a stored value for each calendar month it touches, dated its first day and covering the whole month held |
 | 4 | `status` (`open` or `all`)?, `kind`?, `day` date?, `baseline`? | `baseline` string, `state` string, `count` int, `truncated` bool, `events[]`: `id` string, `baseline` string? (null for an event that no heatwave baseline applies to), `kind` (`marine_heatwave`, `bleaching_alert`, `tropical_cyclone`), `region_id` string?, `region_name` string?, `place_id` string?, `lon` number, `lat` number, `since` date, `until` date?, `day_count` int, `severity_level` int?, `status` (`detected`, `confirmed`, `retracted`), `evidence_id` int |
 | 5 | path `event_id`; `baseline`? | Served: `id` string, `baseline` string?, `kind` string, `region_id` string?, `place_id` string?, `lon` number?, `lat` number?, `since` date, `until` date?, `day_count` int? (null while the event is open), `severity_level` int?, `status` string, `evidence_id` int, `state` string, `counterpart_id` string? (the event under the other baseline; RFC-014), `peak_anomaly` number?, `peak_day` date?, `area_km2` number?, `method_version` string, `merged_into` string?, `split_from` string?, `evidence[]`. Proposed, not served, as their tables do not exist: `region_name` string?, `as_of` date, `climatology_evidence_id` int?; `days[]`, from the lead-in before `since` to `as_of`: `day` date, `anomaly` number, `threshold` number, `err` number?, `in_event` bool, `evidence_id` int; `verification[]`: `at` date, `status` string, `source` string?; `corrections[]`: `at` date, `field` string, `old` string, `new` string, `reason` string |
 | 6 | `limit` int?; `baseline`? | `baseline` string, `state` string; `changes[]`: `baseline` string?, `at` datetime, `kind` (`ingest`, `event_detected`, `correction`), `dataset_id` string?, `source_period` string?, `count` int?, `event_id` string?, `region_name` string?, `day_count` int?, `status` string? |
@@ -557,6 +566,8 @@ As the code serves them. A 404 body is `{"detail": ...}`.
 
 | # | Behaviour |
 |---|---|
+| 1 | The newest day held of the band `global-60`. `delta` is that value less the value seven days earlier, null when that day is not held. `baseline` is checked (another value is 422) and echoed, and chooses nothing. With the dataset not cleared, `figures` is empty; cleared and with no day held, each figure has a null `value` and `state` `unavailable`. `state` is RFC-001's rule for daily sources, asking the runs of `oisst.daily` |
+| 2 | An unknown `series_id`, or the dataset not cleared, is 404; `to` before `from` is 422. No point gives `state` `unavailable`. A window that holds the newest day has the state of that day, `current` or `late`; a window wholly before it is `current`. A day's answer carries one evidence record for each point, about 650 bytes a day |
 | 5 | `baseline` is checked (another value is 422) and chooses nothing: an event's id carries its baseline, so a shared link works without it. A retracted event is answered, `status` `retracted`. An id that is unknown, or whose dataset is not cleared, is 404. `state` is always `current`: `late` waits for a run record (RFC-001). `place_id` is the first place by id that has a relation to the event's region, which differs from §contracts/curated-import; see there |
 | 8 | A curated entry is every record with a relation to the place. Its day is the relation's `on`, else the record's `date_start`, which is 1 January of its `start_year`; an entry dated from a year carries `precision: "year"`, and no other entry has the field (D91). With neither it is not listed. Every mission and asset file carries a `start_year` (§contracts/curated-files). An event is one whose `region_id` is a region the place has a relation to, of the chosen baseline or none, not retracted, of a cleared dataset; `other_region_ids` and `merged_into` are not read, and the vocabulary has no relation from a place to a region, so no real event is listed either. At most 200 entries, the newest kept, with no `truncated` field. 404 for an id with no place record; 503 when the database is unreachable. `state` is always `current` |
 | 14 | §contracts/point-lookup. At most 50 areas, lowest id first, with no `truncated` mark. `state` is `unavailable` when no area of a cleared dataset is held at all, else `current`, so an empty list means no area here only where there are areas to look in. `public, max-age=3600, s-maxage=86400` |
@@ -643,18 +654,21 @@ Proposed, none of it built:
 
 ### data-dictionary
 
-The extension's tables. Ten are built by nine migrations; nine of the tables
+The extension's tables. Twelve are built by ten migrations; nine of the tables
 are run (steps 5, 6, 7, 11 and 13). The migrations are `ocean_0001_oisst` (evidence, observation), `ocean_0002_curated`
 (import, curated record and relation), `ocean_0003_events` (event, dataset, and
 the record kind of evidence), `ocean_0004_run`, `ocean_0005_area`,
 `ocean_0006_map`, `ocean_0007_drop_map_day`, which drops the table the sixth
-made (D96), `ocean_0008_err` (`err_mean` of an observation) and
-`ocean_0009_climatology`. The others are Proposed and have no table. Of the
-downgrades only those of the last two have been run, on a test database. Tables are named with the module prefix and no schema, and are reached
+made (D96), `ocean_0008_err` (`err_mean` of an observation),
+`ocean_0009_climatology` and `ocean_0010_series` (the regions and their
+values, with the row `global-60`). The others are Proposed and have no table.
+Of the downgrades only those of the last three have been run, on a test
+database. Tables are named with the module prefix and no schema, and are reached
 through SQLAlchemy Core only (`extensions.py:153-170`). Columns follow the
 platform's RFC-141 shapes where it has one, so rows can move without
-changing ids (ADR-014). `oisst.daily` and `dayfile.write` are the job names the
-code writes; the others are proposed (RFC-014). Every attempt of a job writes a
+changing ids (ADR-014). `oisst.daily`, `dayfile.write`, `oisst.aggregate` and
+`heatwave.climatology` are the job names the code writes; the others are
+proposed (RFC-014). Every attempt of a job writes a
 run record of the platform (D54); `ocean_run` holds beside it what Bathys's
 routes read (RFC-001). `curated-import` and `dataset-show` write no `ocean_run`
 row (`curated-import` records itself in `ocean_import`); whether they are jobs
@@ -672,13 +686,13 @@ one Bathys deployment nothing.
 | Table | Holds | Written by | Read by routes | State |
 |---|---|---|---|---|
 | `ocean_evidence` | Where each value came from | every job | every route with values | Built |
-| `ocean_dataset` | One row per data product or record set, with its rights | `day-file` adds the OISST row at `to_verify`; only `dataset-show`, the operator's command, sets `show` | every served route, for credit and rights; 21; the export | Built |
-| `ocean_observation` | Daily values per 5° cell | `oisst.daily`, `oisst-fetch` | no served route; the aggregation job (proposed) | Built |
-| `ocean_region` | Named seas, reef regions, global and Arctic areas | `regions.load` | 4, 5 | Proposed |
-| `ocean_region_value` | Daily series per region | `oisst.aggregate`, `heatwave.detect`, `crw.daily`, `seaice.daily` | 1, 2 | Proposed |
+| `ocean_dataset` | One row per data product or record set, with its rights | `day-file` and `days-load` add the OISST row at `to_verify`; only `dataset-show`, the operator's command, sets `show` | every served route, for credit and rights; 21; the export | Built |
+| `ocean_observation` | Daily values per 5° cell | `oisst.daily`, `oisst-fetch`, `days-load` | no served route | Built |
+| `ocean_region` | Named seas, reef regions, global and Arctic areas. Built with one row, the global band `global-60` (all sea cells from 60° S to 60° N) | the migration writes `global-60`; `regions.load`, proposed, the others | 4, 5 | Built |
+| `ocean_region_value` | Daily and monthly values per region | `oisst.aggregate` (`series-build`); proposed also `heatwave.detect`, `crw.daily`, `seaice.daily` | 1, 2 | Built |
 | `ocean_event` | Heatwaves, under each baseline; bleaching alerts, storms | `heatwave.detect`, `crw.daily`, `ibtracs.update`; today only test data | 1, 4, 5, 7, 8, 23, 24 | Built |
 | `ocean_event_day` | An event day by day, with its lead-in | `heatwave.detect` | 5 | Proposed |
-| `ocean_climatology` | The mean and threshold grids of each baseline, one row per day of year (RFC-014), computed from the baseline years read once (D94; RFC-003 §4; O104) | `heatwave.climatology`, not built | 5 | Built; no job writes it |
+| `ocean_climatology` | The mean and threshold grids of each baseline, one row per day of year (RFC-014), computed from the baseline years read once (D94; RFC-003 §4; O104) | `heatwave.climatology` (`heatwave-climatology`) | 5 | Built |
 | `ocean_detection_day` | The state and label grids of one detected day under one baseline (RFC-014) | `heatwave.detect` | the next day's detection | Proposed |
 | `ocean_event_status` | Verification history | jobs, operator | 5, 6 | Proposed |
 | `ocean_correction` | Corrections shown on a record | operator | 5, 6 | Proposed |
@@ -690,7 +704,7 @@ one Bathys deployment nothing.
 | `ocean_place_record` | Record count per curated place | `obis.occurrences` | 9 | Proposed |
 | `ocean_protected_area` | Protected-area outlines | `wdpa.monthly`; today no job, only test data | 7, 14, and the job that draws the tiles | Built |
 | `ocean_month_item` | The strip's items: structured records and their short text (§constraints/structured-records-no-text-stages) | `expeditions.update`, `vessels.update`, `worms.new`, `redlist.changes`, `wdpa.monthly` | 23 | Proposed |
-| `ocean_run` | What a run did for one source period, beside the platform's run record | every job | 6, and every route that says a `state`; no route reads it yet | Built |
+| `ocean_run` | What a run did for one source period, beside the platform's run record | every job | 6, and every route that says a `state`; read by 1, 2 and 21 | Built |
 
 #### Columns
 
@@ -702,9 +716,9 @@ and every other column is not null. A proposed table's row is a proposal.
 |---|---|
 | `ocean_evidence` | **`id`** (int). `dataset_id`, `dataset_version` (text), `dataset_doi` (text?), `variables` (text?, comma list), `obs_date` (date?), `file_name`, `source_url` (text), `product_state` (text?), `retrieved_at` (timestamptz), `size_bytes` (bigint), `sha256` (text), `kind` (text, `observation` or `record`, default `observation`), `provider_record_id` (text?), `period_start`, `period_end` (date?), `bbox` (text?), `method_version`, `climatology` (text?), `supersedes_id` (int?). Unique on `file_name`, `sha256`. The four columns that record evidence has no value for (`dataset_doi`, `variables`, `obs_date`, `product_state`) are nullable since `ocean_0003_events`; its downgrade deletes record evidence |
 | `ocean_dataset` | **`provider`, `dataset_id`** (text), `title`, `doi`, `landing_url`, `licence_url`, `show_basis`, `cadence` (text?), `licence`, `credit_text` (text), `show` (text, `yes`, `conditional`, `no` or `to_verify`, default `to_verify`) |
-| `ocean_observation` | **`obs_date`** (date), **`cell_id`** (text, south-west corner, `+10-030`), `lat0`, `lon0` (smallint), `sst_mean` (float), `anom_mean` (float?), `n_valid` (int), `coverage` (float), `evidence_id` (int). A final file upserts over a preliminary day. `err_mean` (float?; D36; the name is RFC-003's) is the mean of the source's error estimate over the cell, null where none is held; no job writes it yet. Proposed and not built: the minimum, maximum and maximum anomaly that BA-04 §14.3.1 lists |
-| `ocean_region` | **`region_id`** (text), `scheme`, `code`, `name` (provider's name), `geometry`, `min_lon`, `min_lat`, `max_lon`, `max_lat`, `evidence_id` |
-| `ocean_region_value` | **`region_id`**, **`day`** (date; the first of the month for a month), **`step`** (`day` or `month`), **`variable`** (text), **`evidence_id`**, `mean`, `min`, `max` (float?), `anom_mean`, `anom_max` (float?), `coverage` (float?), `is_current` (bool). Proposed (RFC-002): monthly rows are written by the job that writes the daily ones. `err_mean` (float?, D36). Proposed (RFC-014): **`baseline`** (text) in the key, for a value that depends on the heatwave baseline (D37); empty otherwise |
+| `ocean_observation` | **`obs_date`** (date), **`cell_id`** (text, south-west corner, `+10-030`), `lat0`, `lon0` (smallint), `sst_mean` (float), `anom_mean` (float?), `n_valid` (int), `coverage` (float), `evidence_id` (int). A day's rows are replaced in one transaction, so every row of a day names one file, and a final day is never replaced by a preliminary file. `err_mean` (float?; D36; the name is RFC-003's) is the mean of the source's error estimate over the cell's points, null where none is held. Proposed and not built: the minimum, maximum and maximum anomaly that BA-04 §14.3.1 lists |
+| `ocean_region` | **`region_id`** (text), `scheme`, `code`, `name` (text; a provider's name, or Bathys's own for `scheme` `bathys`), `geometry` (json, GeoJSON), `min_lon`, `min_lat`, `max_lon`, `max_lat` (float), `evidence_id` (int?; null for a region Bathys defines itself) |
+| `ocean_region_value` | **`region_id`**, **`day`** (date; the first of the month for a month), **`step`** (`day` or `month`), **`variable`** (text, `sst` or `anom`; `heatwave_area_share` proposed), **`baseline`** (text; the heatwave baseline of a value that depends on one, D37; empty otherwise), `mean`, `min`, `max` (float?), `coverage` (float?), `err_mean` (float?, D36), `product_state` (text?), `days` (smallint, the days the row is made from, 1 for a day), `evidence_id` (int). The evidence is no part of the key: a day's row names its day file's record, a month's the record of its manifest (§contracts/evidence-record), and a rebuild replaces the row and keeps the older record. Over the band, the mean and `err_mean` weigh each cell by the cosine of its latitude; `err_mean` is the mean of the cells' estimates, an upper bound and not the error of the mean (RFC-003 §2), and the anomaly's is the temperature's. `coverage` is the share of the band's 508,178 sea cells that hold a value. A month is the mean of its daily values and the least and greatest of its daily ones. The anomaly is the provider's own (1971-2000). No `is_current` column: nothing keeps a superseded row |
 | `ocean_event` | **`baseline`** (text; empty where no heatwave baseline applies, D37), **`event_id`** (text, unique across baselines), `kind` (text), `region_id` (text?), `other_region_ids` (json?), `started_on` (date), `ended_on` (date?), `severity_level` (smallint?), `status` (text), `peak_anomaly` (float?), `peak_on` (date?), `area_km2`, `lon`, `lat`, `min_lon`, `min_lat`, `max_lon`, `max_lat` (float?), `merged_into`, `split_from`, `counterpart_id` (text?), `method_version` (text), `evidence_id` (int). Proposed (RFC-014): the region is a name, not part of the key, `counterpart_id` is the event under the other baseline, and ids are assigned once, in lower-case letters, digits and hyphens; no job assigns any yet |
 | `ocean_event_day` | **`event_id`**, **`day`**, `anomaly`, `threshold` (float), `in_event` (bool; false in the lead-in), `area_km2` (float?), `err_mean` (float?, D36), `evidence_id` |
 | `ocean_climatology` | **`method_version`**, **`baseline`** (text, D37), **`doy`** (smallint, 1 to 366 in a leap year's numbering, so 29 February is 60), `percentile` (smallint), `file_name`, `sha256` (text; the smoothed grids that detection reads), `unsmoothed_file_name`, `unsmoothed_sha256` (text?; the grids before smoothing, null for day 60, which has none), `built_at` (timestamptz), `evidence_id` (int). One row holds both stages, so the key stays one day of one baseline and another smoothing width rewrites only the smoothed pair |
@@ -721,8 +735,7 @@ and every other column is not null. A proposed table's row is a proposal.
 | `ocean_month_item` | **`source`**, **`id`** (the provider's record id), `kind`, `on` (date), `label` (text), `old`, `new` (text?), `lon`, `lat` (float?), `url`, `atlas_kind`, `atlas_id` (text?), `evidence_id`. Proposed, and provisional until each provider's record is read |
 | `ocean_run` | **`id`** (int), `job` (text), `dataset_id` (text?), `scheduled_for` (timestamptz), `attempt` (int), `started_at` (timestamptz), `finished_at` (timestamptz?), `status` (text, `running`, `succeeded`, `failed` or `stale`, checked by the table), `source_period` (text), `records_written` (int, default 0), `error` (text?), `newest_value_day` (date?, the newest day of the job's own data held when the run ended, null for a job with no dated values; for the `state` of D35), `platform_run_id` (text?). Unique on `job`, `scheduled_for`, `attempt`, `source_period`. Which columns stay when the job moves to the platform's worker is decided then: what its record does not carry (§contracts/scheduled-jobs) |
 
-Listed here and backed by no table: `ocean_region`, `ocean_region_value`,
-`ocean_event_day`, `ocean_detection_day`, `ocean_event_status`,
+Listed here and backed by no table: `ocean_event_day`, `ocean_detection_day`, `ocean_event_status`,
 `ocean_correction`, `ocean_float`, `ocean_sighting`, `ocean_place_record` and
 `ocean_month_item`.
 
@@ -1212,7 +1225,7 @@ One file holds one day's map (D95, D96; ADR-016; `ocean/bathys_ocean/dayfile.py`
 | Coding | Each value is the residual against its west, south and south-west neighbours, zigzag coded, all low bytes then all high bytes; nothing is lost against the source |
 | Revision | 16 hex digits of SHA-256 of the file's own bytes. A file is never overwritten; older revisions stay and stay served |
 | Newest of a day | `current.json` beside the files: the revision and its evidence record's id |
-| Writing | The command `day-file --day`, run by hand, from a stored day's raw file, final before preliminary; one `ocean_run` row under `dayfile.write`. No job writes day files |
+| Writing | From a stored day's raw file, final before preliminary, by hand: `day-file --day`, with one `ocean_run` row under `dayfile.write`, or `days-load` for a range, under the run row of `oisst.daily`. No scheduled job writes day files |
 | Source | OISST only; a dataset is served when its `show` is `yes` |
 
 A day measured 0.93 MB (the median of 30 days, D96). It was measured on a
@@ -1226,8 +1239,8 @@ Values are passed on only where a dataset's terms allow it (D95): no field of
 The jobs are the platform's job definitions and write its run records (D54).
 **Until the platform's scheduled data jobs land, Bathys schedules nothing**:
 after an initial load the jobs are run by hand with the one-shot commands when
-needed (`oisst-fetch --date`, `day-file --day`, `dataset-show`,
-`curated-import`) (D80). The same holds for the release: no timer or scheduler
+needed (`curated-import`, `days-load`, `oisst-fetch --date`, `day-file --day`,
+`series-build`, `heatwave-climatology`, `dataset-show`) (D80). The same holds for the release: no timer or scheduler
 of Bathys's own is written, and the release does not wait for the platform's; a
 value reads `late` when a run is missed, which is accepted (D92). V1 loads the
 days from 2020 (D93) and reads the heatwave baseline years once (D94; RFC-014).
@@ -1258,7 +1271,8 @@ platform's scheduler records nothing for an extension's job
 writes it (`db/ingestion_runs.py:72`), under its own key
 `ocean:<job>:<entry>:<slot>:<period>:<attempt>`, with no summary and only with
 `PODCAST_DATABASE_PIPELINE_RW_URL` set. Both lines are read at `e7f64d117a61`.
-The one-shot `oisst-fetch` and `day-file` go through the same wrapper.
+The one-shot `oisst-fetch`, `day-file`, `days-load`, `series-build` and
+`heatwave-climatology` go through the same wrapper.
 
 ### public-posture
 
@@ -1601,7 +1615,7 @@ used.
 
 | RFC | Title | Status | Closes into | Closing slice | Questions |
 |---|---|---|---|---|---|
-| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.9 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
+| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.10 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
 | RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.9 | ADR (pending) | Part 2, the data side | OQ-39 |
 | RFC-003 | Observation uncertainty: stored and shown | Draft v0.5 | ADR (pending) | Part 2, the data side | OQ-40 |
 | RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.11 | ADRs (pending); ADR-019 settles layout and release | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
@@ -1676,6 +1690,10 @@ RFC row here.
 
 ## Changelog
 
+- v0.20 · 2026-12-26 · Built since: `days-load` and `heatwave-climatology`, which write `err_mean` and the
+  thresholds; `ocean_region` with the one row `global-60` and `ocean_region_value`, keyed without the evidence,
+  with `product_state` and `days` and without `anom_mean`, `anom_max` and `is_current`; `series-build`; routes 1
+  and 2 for the global band, without any heatwave figure.
 - v0.20 · 2026-12-26 · The data side's first contracts. Built: `err_mean` of `ocean_observation` and the
   table `ocean_climatology`, with their migrations. Proposed: route 26 (the days held) and route 27 (a day's
   revision and evidence). Corrected: route 1 does give the share of ocean in a heatwave, and a run row's

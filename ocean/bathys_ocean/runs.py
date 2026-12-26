@@ -245,10 +245,17 @@ def _newest_day_file() -> Optional[date]:
     return max((date.fromisoformat(path.parent.name) for path in held), default=None)
 
 
+def _newest_region_day() -> Optional[date]:
+    from . import series
+
+    return series.newest_day()
+
+
 #: The newest day of value each job holds. A job not listed here has none, and its run rows say so.
 NEWEST_DAY: dict[str, Callable[[], Optional[date]]] = {
     "oisst.daily": _newest_observation,
     "dayfile.write": _newest_day_file,
+    "oisst.aggregate": _newest_region_day,
 }
 
 
