@@ -1,6 +1,6 @@
 # RFC-002 — The pages' API: conventions, errors, paging, caching, versioning
 
-> **Status** · Draft v0.9  
+> **Status** · Draft v0.10  
 > **TA anchor** · TA §contracts/read-api · TA §contracts/route-table · TA §contracts/public-posture · TA §contracts/evidence-record · TA §constraints/rights-never-inferred · TA §constraints/own-origin-only  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-017](RFC-017-the-spike.md), RFC-011 (tiles), RFC-014 (sources), RFC-015 (the web application), ADR-013, PA §promises/open-data-with-terms  
 > **Closes into** · ADR (pending)  
@@ -129,7 +129,7 @@ a copier always does.
 | A map day (route 25) | One day: its file |
 | One event or one place (routes 5, 7, 8) | The thing asked for, and a count fixed in code on every list in it |
 | Record counts of places (route 9) | The ids the caller names, or every curated place up to a count fixed in code; the list is never longer than the curated places |
-| Days held (no route yet, D96) | Proposed: first and last day, and the missing days of a window of at most 366 days |
+| Days held (route 26) | First and last day, and the missing days of a window of at most 366 days |
 | Dataset freshness (route 21) | One row per dataset that may be shown |
 
 The series is the case that needs numbers. The values are proposals:
@@ -185,10 +185,10 @@ read and allow it, and surface chlorophyll from NASA Ocean Colour is to verify
 pictures, as D14 had it.
 
 The file and its route, route 25, are built (TA §contracts/daily-map-files;
-ADR-016). The pilot's routes 3, 18, 19 and 20 are removed (D96). Two things
-they did have no route now, and neither is designed: which days are held, and
-how a day's evidence reaches the page. Route 22, Pulse's picture, is open
-(O108). Sizes and timings of the day file are measured on a laptop
+ADR-016). The pilot's routes 3, 18, 19 and 20 are removed (D96). Route 26
+answers which days are held and route 27 how a day's evidence reaches the page
+(TA §contracts/route-table). Route 22, Pulse's picture, is open (O108). Sizes
+and timings of the day file are measured on a laptop
 ([findings](../wip/findings/day-file.md)); no phone, slow link or shared cache
 is.
 
@@ -456,6 +456,7 @@ measured".
 
 ## Changelog
 
+- v0.10 · 2026-12-26 · Routes 26 and 27, the days held and a day's evidence, are built.
 - v0.9 · 2026-12-25 · Route 25, the day file, replaces the pilot's routes 3 and 18 to 20, which are removed (D96). Not
   designed: the days held and a day's evidence.
 - v0.8 · 2026-12-25 · A day's map is one data file (D95, replacing D14 for data that may be passed on): conventions for
