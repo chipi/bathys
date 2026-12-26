@@ -1,9 +1,8 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { render } from 'svelte/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { contentDir } from '#roots';
 import EntryPanel from '#lib/components/atlas/EntryPanel.svelte';
 import Feature from '#lib/components/feature/Article.svelte';
 import Science from '#lib/components/science/Article.svelte';
@@ -17,14 +16,33 @@ import { load as storyIndex } from '../routes/stories/+page.server';
 import StoryPage from '../routes/stories/[id]/+page.svelte';
 import { load as story } from '../routes/stories/[id]/+page.server';
 import { imageAttrs, rung, sizes } from './pictures.ts';
-
-const CONTENT = contentDir();
+import { all, first, read } from '../../tests/body';
 
 vi.mock('$app/env', () => ({ building: true }));
 
-const records: { file: string }[] = ['pictures', 'graphics'].flatMap((name) =>
-	Object.values(JSON.parse(readFileSync(`${CONTENT}/${name}.json`, 'utf8')))
-) as { file: string }[];
+const named = {
+	...read<Record<string, { file: string }>>('pictures'),
+	...read<Record<string, { file: string }>>('graphics')
+};
+const records = Object.values(named);
+
+type Pictured = { id: string; section: string; pic?: string; gallery?: string[]; hero?: unknown };
+const SPECIES = first('species with a picture', all<Pictured>('species'), (one) =>
+	Object.hasOwn(named, one.gallery?.[0] ?? '')
+).id;
+const PLACE = first('place with a picture', all<Pictured>('place'), (one) =>
+	Object.hasOwn(named, one.pic ?? '')
+).id;
+const FEATURE = first(
+	'feature article with an opening picture',
+	all<Pictured>('feature-article'),
+	(one) => one.hero
+).id;
+const ARTICLE = first(
+	'science article with an opening picture',
+	all<Pictured>('science-article'),
+	(one) => one.hero
+);
 
 let media: string;
 
@@ -55,19 +73,19 @@ async function panel(kind: string, id: string): Promise<string> {
 }
 
 const pages: [string, () => Promise<string>, number][] = [
-	['a species', () => panel('species', 'orca'), 1],
-	['a place', () => panel('place', 'thistlegorm'), 1],
+	['a species', () => panel('species', SPECIES), 1],
+	['a place', () => panel('place', PLACE), 1],
 	[
 		'a feature article',
 		async () =>
-			render(Feature, { props: await data(feature, { kind: 'place', id: 'gray-whales' }) }).body,
+			render(Feature, { props: await data(feature, { kind: 'place', id: FEATURE }) }).body,
 		1
 	],
 	[
 		'a science article',
 		async () =>
 			render(Science, {
-				props: await data(science, { section: 'currents', article: 'upwelling' })
+				props: await data(science, { section: ARTICLE.section, article: ARTICLE.id })
 			}).body,
 		1
 	],

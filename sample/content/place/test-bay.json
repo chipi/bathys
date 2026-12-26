@@ -1,0 +1,53 @@
+{
+	"id": "test-bay",
+	"name": "Test Bay",
+	"kind": "bay",
+	"curio": "A made-up curiosity about Test Bay.",
+	"lede": "A made-up bay where made-up birds nest.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [],
+	"where": "Sample coast",
+	"position": {
+		"lon": 18,
+		"lat": -34,
+		"precision": "approximate",
+		"sources": [
+			"s1"
+		]
+	},
+	"months": {
+		"3": "They arrive.",
+		"9": "They leave."
+	},
+	"phases": [
+		[
+			"Nesting",
+			"#ffd166",
+			[
+				3,
+				4,
+				5
+			]
+		]
+	]
+}

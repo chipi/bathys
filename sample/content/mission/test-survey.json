@@ -1,0 +1,45 @@
+{
+	"id": "test-survey",
+	"name": "Test Bay Survey",
+	"kind": "cruise",
+	"curio": "A made-up curiosity about Test Bay Survey.",
+	"lede": "A made-up undertaking called Test Bay Survey.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [
+		{
+			"relation": "run_by",
+			"to_kind": "organization",
+			"to_id": "test-agency"
+		}
+	],
+	"type": "Programme",
+	"status": "complete",
+	"years": "from 1980",
+	"story": {
+		"note": "Only a note."
+	},
+	"end_year_unknown": {
+		"reason": "No made-up page says when it ended.",
+		"sources": []
+	}
+}

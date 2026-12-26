@@ -1,0 +1,119 @@
+{
+	"id": "test-migration",
+	"name": "Test Sardine Run",
+	"kind": "migration",
+	"curio": "A made-up curiosity about Test Sardine Run.",
+	"lede": "A made-up shoal that moves each year.",
+	"facts": [
+		{
+			"key": "length",
+			"label": "Length",
+			"value": "20 cm",
+			"sources": [
+				"s1"
+			]
+		},
+		{
+			"key": "season",
+			"label": "Season",
+			"value": "May to July",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"length",
+		"season"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [],
+	"where": "Sample coast",
+	"position": {
+		"lon": 30,
+		"lat": -32,
+		"precision": "approximate",
+		"sources": [
+			"s1"
+		]
+	},
+	"route": "sardine",
+	"pic": "reef-photo",
+	"size": [
+		0.2,
+		"Sample sardine"
+	],
+	"labels": [
+		"Start Bank",
+		"Middle Bank",
+		"End Bank"
+	],
+	"pts": [
+		[
+			5
+		],
+		[
+			6
+		],
+		[
+			7
+		]
+	],
+	"segs": [
+		[
+			0,
+			1
+		],
+		[
+			1,
+			2,
+			"dash"
+		]
+	],
+	"phases": [
+		[
+			"North",
+			"#6fb7ff",
+			[
+				5,
+				6
+			]
+		],
+		[
+			"South",
+			"#ffb86f",
+			[
+				7
+			]
+		]
+	],
+	"months": {
+		"5": "They gather.",
+		"6": "They travel.",
+		"7": "They turn."
+	},
+	"callouts": [
+		[
+			1,
+			"Halfway",
+			"The made-up shoal rests here.",
+			10,
+			20
+		]
+	],
+	"mapLabels": [
+		[
+			50,
+			50,
+			"Test Ocean",
+			"sea"
+		]
+	]
+}

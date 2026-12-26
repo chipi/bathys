@@ -2,14 +2,28 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { contentDir } from '#roots';
-
-const CONTENT = contentDir();
+import { all, CONTENT, first } from '../../tests/body';
 
 vi.mock('$app/env', () => ({ building: true }));
 
 const REVIEW = { on: '2026-12-25', file: 'review.md' };
 let root: string;
+
+// Two feature articles that "go on reading" offers to each other, and a section with a title that is
+// still to be written beside a full article.
+const [KEPT, HELD] = all<{ id: string; hero?: string }>('feature-article')
+	.filter((one) => one.hero)
+	.map((one) => one.id);
+const articles = all<{ id: string; section: string; state: string }>('science-article');
+const DRAFT = first(
+	'planned article beside a full one',
+	articles,
+	(one) =>
+		articles.some((other) => other.section === one.section && other.state === 'full') &&
+		one.state === 'planned'
+);
+const SECTION = DRAFT.section;
+const FULL = articles.find((one) => one.section === SECTION && one.state === 'full')!.id;
 
 function change(path: string, changes: object) {
 	const file = join(root, path);
@@ -23,9 +37,9 @@ function change(path: string, changes: object) {
 beforeAll(() => {
 	root = mkdtempSync(join(tmpdir(), 'release-content-'));
 	cpSync(CONTENT, root, { recursive: true });
-	change('feature-article/blue-whales.json', { reviewed: REVIEW });
-	change('feature-article/gray-whales.json', { reviewed: false });
-	change('science-article/sst.json', { reviewed: REVIEW });
+	change(`feature-article/${KEPT}.json`, { reviewed: REVIEW });
+	change(`feature-article/${HELD}.json`, { reviewed: false });
+	change(`science-article/${FULL}.json`, { reviewed: REVIEW });
 });
 
 afterAll(() => {
@@ -48,7 +62,7 @@ async function build(release: boolean) {
 }
 
 const planned = () => {
-	const section = JSON.parse(readFileSync(join(root, 'science-section/temperature.json'), 'utf8'));
+	const section = JSON.parse(readFileSync(join(root, `science-section/${SECTION}.json`), 'utf8'));
 	const found = (section.articles as string[])
 		.map((id) => JSON.parse(readFileSync(join(root, `science-article/${id}.json`), 'utf8')))
 		.find((article) => article.state === 'planned');
@@ -58,37 +72,35 @@ const planned = () => {
 describe('while the content is being written', () => {
 	it('lists a planned article and gives an unreviewed feature article its page', async () => {
 		const { science, pages, view, served } = await build(false);
-		const titles = science.sectionView('temperature')!.rows.map((row) => row.title);
+		const titles = science.sectionView(SECTION)!.rows.map((row) => row.title);
 
 		expect(titles).toContain(planned().title);
-		expect(pages).toContain('gray-whales');
-		expect(pages).toContain('blue-whales');
-		expect(view('blue-whales').more.map((m) => m.href)).toContain('/atlas/place/gray-whales/story');
-		expect(served('/atlas/place/gray-whales/story')).not.toBeNull();
+		expect(pages).toContain(HELD);
+		expect(pages).toContain(KEPT);
+		expect(view(KEPT).more.map((m) => m.href)).toContain(`/atlas/place/${HELD}/story`);
+		expect(served(`/atlas/place/${HELD}/story`)).not.toBeNull();
 	}, 60_000);
 });
 
 describe('a release', () => {
 	it('leaves a planned article off its section page and out of "go on reading"', async () => {
 		const { science } = await build(true);
-		const section = science.sectionView('temperature')!;
+		const section = science.sectionView(SECTION)!;
 
 		expect(section.rows.map((row) => row.title)).not.toContain(planned().title);
 		expect(section.rows.length).toBeGreaterThan(0);
 		expect(section.rows.every((row) => row.href)).toBe(true);
-		expect(science.articleView('temperature', 'sst')!.more.every((m) => m.href)).toBe(true);
+		expect(science.articleView(SECTION, FULL)!.more.every((m) => m.href)).toBe(true);
 	}, 60_000);
 
 	it('makes no page for an unreviewed feature article and links to none', async () => {
 		const { pages, open, view, served } = await build(true);
 
-		expect(pages).toContain('blue-whales');
-		expect(pages).not.toContain('gray-whales');
-		expect(() => open('gray-whales')).toThrow();
-		expect(view('blue-whales').more.map((m) => m.href)).not.toContain(
-			'/atlas/place/gray-whales/story'
-		);
-		expect(served('/atlas/place/gray-whales/story')).toBeNull();
-		expect(served('/atlas/place/blue-whales/story')).not.toBeNull();
+		expect(pages).toContain(KEPT);
+		expect(pages).not.toContain(HELD);
+		expect(() => open(HELD)).toThrow();
+		expect(view(KEPT).more.map((m) => m.href)).not.toContain(`/atlas/place/${HELD}/story`);
+		expect(served(`/atlas/place/${HELD}/story`)).toBeNull();
+		expect(served(`/atlas/place/${KEPT}/story`)).not.toBeNull();
 	}, 60_000);
 });

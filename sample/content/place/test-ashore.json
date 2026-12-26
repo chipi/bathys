@@ -1,0 +1,38 @@
+{
+	"id": "test-ashore",
+	"name": "Test Museum",
+	"kind": "ashore",
+	"curio": "A made-up curiosity about Test Museum.",
+	"lede": "A made-up museum on land.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [],
+	"where": "Sample town",
+	"position": {
+		"lon": 2.5,
+		"lat": 48.5,
+		"precision": "approximate",
+		"sources": [
+			"s1"
+		]
+	}
+}

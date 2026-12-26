@@ -1,0 +1,58 @@
+{
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	},
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/",
+			"kind": "report"
+		}
+	],
+	"terms": [
+		{
+			"id": "gl-reef",
+			"t": "Reef",
+			"d": "A ridge near the surface.",
+			"see": [
+				"gl-coral"
+			]
+		},
+		{
+			"id": "gl-coral",
+			"t": "Coral",
+			"short": "Corals",
+			"d": "An animal."
+		},
+		{
+			"id": "gl-eddy",
+			"t": "Eddy",
+			"d": "A turning patch of water.",
+			"see": [
+				"gl-reef"
+			]
+		},
+		{
+			"id": "gl-test-heatwave",
+			"t": "Test heatwave",
+			"d": "A spell of warm test water. It is made up."
+		},
+		{
+			"id": "gl-kelp",
+			"t": "Kelp",
+			"d": "A large brown seaweed."
+		},
+		{
+			"id": "gl-buoy",
+			"t": "Moored buoy (Test Anchored Gauge)",
+			"d": "A float held by a line. It measures 2,000 m of made-up water. This third sentence stays out of a note.",
+			"short": "TAG"
+		}
+	],
+	"checked": {
+		"on": "2026-01-02",
+		"by": "a test"
+	}
+}

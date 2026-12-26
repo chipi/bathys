@@ -2,7 +2,7 @@
 // changes that came with it: a short source name, a Lens switch in a panel, a readable label colour.
 import { readFileSync } from 'node:fs';
 import { render } from 'svelte/server';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import EntryPanel from '#lib/components/atlas/EntryPanel.svelte';
 import Section from '#lib/components/science/Section.svelte';
 import LiveFigure from '#lib/components/ui/LiveFigure.svelte';
@@ -13,9 +13,15 @@ import LibraryPage from '../src/routes/library/+page.svelte';
 import { load as storyLoad } from '../src/routes/stories/[id]/+page.server';
 import StoryPage from '../src/routes/stories/[id]/+page.svelte';
 import { sst, today } from './fixtures/ocean.ts';
+import { fixtureContent, removeCopies } from './fixtures/content-copy';
 
 vi.mock('$app/env', () => ({ building: true }));
 afterEach(() => vi.unstubAllGlobals());
+// A filled gap leaves nothing to show, so the gaps are the sample's, whatever body the suite runs on.
+beforeAll(() => {
+	fixtureContent();
+});
+afterAll(removeCopies);
 
 const text = (body: string) =>
 	body
@@ -26,14 +32,14 @@ const text = (body: string) =>
 const panel = (kind: 'place' | 'species', id: string, context?: Map<string, unknown>) =>
 	render(EntryPanel, { props: { ...entryView(kind, id), closeHref: '/atlas' }, context }).body;
 
-const section = () => render(Section, { props: { section: sectionView('reefs')! } }).body;
+const section = () => render(Section, { props: { section: sectionView('temperature')! } }).body;
 
 async function pages() {
-	const params = { id: 'line-that-hurts' };
+	const params = { id: 'test-bare-story' };
 	const story = await storyLoad({ params } as Parameters<typeof storyLoad>[0]);
 	const shelf = library({} as Parameters<typeof library>[0]);
 	return {
-		place: panel('place', 'rainbow'),
+		place: panel('place', 'test-vent'),
 		section: section(),
 		story: render(StoryPage, { props: { data: story as never } }).body,
 		library: render(LibraryPage, { props: { data: shelf as never } }).body
@@ -55,7 +61,7 @@ describe('a note that something is not finished', () => {
 	it('says TODO, its category and what has to be done', async () => {
 		const { place, story, section: reefs } = await pages();
 
-		expect(text(place)).toContain('TODO · picture: find a picture of Rainbow vent field');
+		expect(text(place)).toContain('TODO · picture: find a picture of Test Vent Field');
 		expect(text(place)).toContain('TODO · text: write the entry for this place');
 		expect(text(story)).toContain('TODO · picture: make the opening picture of this story');
 		expect(text(reefs)).toContain('TODO · text: write the 101 of this section');
@@ -72,7 +78,7 @@ describe('a note that something is not finished', () => {
 		vi.stubGlobal('__BATHYS_RELEASE__', true);
 
 		expect(section()).not.toContain('TODO');
-		expect(panel('place', 'rainbow')).not.toContain('TODO');
+		expect(panel('place', 'test-vent')).not.toContain('TODO');
 	});
 });
 
@@ -81,7 +87,7 @@ describe('a science section with no 101', () => {
 		const body = section();
 
 		expect(body).toContain('sci-101');
-		expect(text(body)).toContain('Coral reefs, the first lesson');
+		expect(text(body)).toContain('Test Temperature, the first lesson');
 		expect(text(body)).toContain('TODO · text: write the 101 of this section');
 	});
 
@@ -91,7 +97,7 @@ describe('a science section with no 101', () => {
 
 		expect(body).not.toContain('sci-101');
 		expect(body).not.toContain('the first lesson');
-		expect(body).toContain('Coral reefs');
+		expect(body).toContain('Test Temperature');
 	});
 });
 
@@ -121,7 +127,7 @@ describe('the head of an entry panel', () => {
 	it('carries the Lens switch, with the state of the bar', () => {
 		for (const on of [false, true]) {
 			const lens = new Map([['lens', { on, toggle: () => {} }]]);
-			const head = panel('place', 'rainbow', lens).split('class="cp-tabs"')[0];
+			const head = panel('place', 'test-vent', lens).split('class="cp-tabs"')[0];
 
 			expect(head).toMatch(new RegExp(`class="lens-btn[^>]*aria-pressed="${on}"`));
 		}

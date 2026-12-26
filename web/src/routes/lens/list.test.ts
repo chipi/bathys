@@ -3,18 +3,29 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { render } from 'svelte/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { contentDir } from '#roots';
 import BottomBar from '#lib/components/shell/BottomBar.svelte';
 import SiteFooter from '#lib/components/shell/SiteFooter.svelte';
 import SiteHeader from '#lib/components/shell/SiteHeader.svelte';
 import { wholeWords } from '#lib/lens.ts';
-
-const CONTENT = contentDir();
+import { all, checks, CONTENT, first, read } from '../../../tests/body';
 
 vi.mock('$app/env', () => ({ building: true }));
 
 const REVIEW = { on: '2026-12-25', file: 'review.md' };
 let root: string;
+
+type Article = { id: string; section: string; title: string; state: string };
+type Lensed = { term: string; target?: { kind: string; id: string } };
+const articles = all<Article>('science-article');
+const lens = read<Lensed[]>('lens');
+const to = (kind: string) =>
+	lens.filter((one) => one.target?.kind === kind).map((one) => ({ ...one, id: one.target!.id }));
+// Two terms that lead to full articles: one article is read by a reviewer, the other is not.
+const [open, shut] = to('science-article').filter(
+	(one) => articles.find((article) => article.id === one.id)?.state === 'full'
+);
+const article = (id: string) => articles.find((one) => one.id === id)!;
+const address = (id: string) => `/science/${article(id).section}/${id}`;
 
 function change(path: string, changes: object) {
 	const file = join(root, path);
@@ -24,8 +35,8 @@ function change(path: string, changes: object) {
 beforeAll(() => {
 	root = mkdtempSync(join(tmpdir(), 'lens-content-'));
 	cpSync(CONTENT, root, { recursive: true });
-	change('science-article/sst.json', { reviewed: REVIEW });
-	change('science-article/heatwaves.json', { reviewed: false });
+	change(`science-article/${open.id}.json`, { reviewed: REVIEW });
+	change(`science-article/${shut.id}.json`, { reviewed: false });
 });
 
 afterAll(() => {
@@ -44,39 +55,47 @@ async function served(release = false, lens?: object[]) {
 	return (await answer.json()) as import('#lib/lens.ts').LensNote[];
 }
 
-const content = (path: string) => JSON.parse(readFileSync(`${CONTENT}/${path}.json`, 'utf8'));
 const sentences = (of: string) =>
 	of
 		.split(/(?<=[.!?])\s+/)
 		.slice(0, 2)
 		.join(' ');
 const definition = (id: string) =>
-	(content('glossary').terms as { id: string; d: string }[]).find((term) => term.id === id)!.d;
+	read<{ terms: { id: string; d: string }[] }>('glossary').terms.find((term) => term.id === id)!.d;
 
 describe('the list of terms', () => {
 	it('says the glossary’s sentences and leads to the piece', async () => {
 		const notes = new Map((await served()).map((note) => [note.id, note]));
+		const section = first('term that leads to a section', to('science-section'));
+		const alone = first(
+			'term that leads to the glossary',
+			lens,
+			(one) => !one.target || one.target.kind === 'term'
+		);
+		const name = read<{ name: string }>(`science-section/${section.id}`).name;
 
-		expect(notes.get('gl-marine-heatwave')).toMatchObject({
-			line: sentences(definition('gl-marine-heatwave')),
-			href: '/science/temperature/heatwaves',
-			link: 'Read the science article: Marine heatwaves'
+		expect(notes.get(shut.term)).toMatchObject({
+			line: sentences(definition(shut.term)),
+			href: address(shut.id),
+			link: `Read the science article: ${article(shut.id).title}`
 		});
-		expect(notes.get('gl-thermocline')).toMatchObject({
-			line: sentences(definition('gl-thermocline')),
-			href: '/science/temperature',
-			link: 'Read the science section: Temperature'
+		expect(notes.get(section.term)).toMatchObject({
+			line: sentences(definition(section.term)),
+			href: `/science/${section.id}`,
+			link: `Read the science section: ${name}`
 		});
-		expect(notes.get('gl-mpa')).toMatchObject({
-			line: sentences(definition('gl-mpa')),
-			href: '/science#gl-mpa',
+		expect(notes.get(alone.term)).toMatchObject({
+			line: sentences(definition(alone.term)),
+			href: `/science#${alone.term}`,
 			link: 'In the glossary'
 		});
-		// The definition has a third sentence, which the note leaves out.
-		expect(notes.get('gl-argo-program')?.line).toBe(
-			"About 4,000 robot floats drift through the world's ocean, measuring its temperature and saltiness. " +
-				'Most dive to 2,000 m and come back up every 10 days to send their readings by satellite.'
-		);
+		// Definitions written out: the third sentence is left out, and "2,000 m." ends none.
+		const written = Object.entries(checks().lens_lines);
+		expect(written.length).toBeGreaterThan(0);
+		for (const [term, line] of written) {
+			expect(notes.get(term)?.line).toBe(line);
+			expect(definition(term).length).toBeGreaterThan(line.length);
+		}
 	}, 60_000);
 
 	it('has patterns that are all readable', async () => {
@@ -86,9 +105,13 @@ describe('the list of terms', () => {
 	}, 60_000);
 
 	it('offers no term whose article is planned', async () => {
-		const lens = content('lens');
+		const still = first('planned article', articles, (one) => one.state === 'planned');
 		const planned = [
-			{ term: 'gl-mpa', match: ['reserve'], target: { kind: 'science-article', id: 'vents' } }
+			{
+				term: open.term,
+				match: ['reserve'],
+				target: { kind: 'science-article', id: still.id }
+			}
 		];
 
 		expect(await served(false, planned)).toEqual([]);
@@ -96,16 +119,16 @@ describe('the list of terms', () => {
 	}, 60_000);
 
 	it('leads to no page a release withholds', async () => {
-		const open = (await served()).map((note) => note.href);
+		const before = (await served()).map((note) => note.href);
 		const held = await served(true);
 		const articles = held
 			.map((note) => note.href.split('/'))
 			.filter((path) => path.length === 4)
 			.map((path) => path[3]);
 
-		expect(open).toContain('/science/temperature/heatwaves');
-		expect(held.map((note) => note.id)).not.toContain('gl-marine-heatwave');
-		expect(held.map((note) => note.href)).toContain('/science/temperature/sst');
+		expect(before).toContain(address(shut.id));
+		expect(held.map((note) => note.id)).not.toContain(shut.term);
+		expect(held.map((note) => note.href)).toContain(address(open.id));
 		for (const id of articles) {
 			const file = join(root, `science-article/${id}.json`);
 			expect(JSON.parse(readFileSync(file, 'utf8')).reviewed, id).toBeTruthy();

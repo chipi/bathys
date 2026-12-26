@@ -4,6 +4,7 @@ import { createRawSnippet, type Component } from 'svelte';
 import { render } from 'svelte/server';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { findMarks, textRuns, type LensNote, type Tree } from '#lib/lens.ts';
+import { checks } from '../../../tests/body';
 
 vi.mock('$app/env', () => ({ building: true }));
 const state = vi.hoisted(() => ({
@@ -154,28 +155,11 @@ async function pages() {
 	return { pages: made, panels };
 }
 
-// Pages of the site that no pattern of content/lens.json finds anything on. The remedy is a pattern
-// for a term Science or the glossary explains, or text that uses one.
-const UNCOVERED = [
-	'/atlas/event',
-	'/atlas/mission',
-	'/atlas/mission/ocean-decade',
-	'/atlas/organization',
-	'/atlas/organization/cousteau',
-	'/atlas/organization/cousteausoc',
-	'/atlas/organization/noaa',
-	'/atlas/organization/oet',
-	'/atlas/organization/pogo',
-	'/atlas/species',
-	'/atlas/species/humpback-whale',
-	'/colophon',
-	'/globe',
-	'/privacy'
-];
-
-// Entries whose panel holds no term: their only marks stand on the catalogue behind it, where the
-// scrim keeps a reader from them.
-const BEHIND_ONLY = ['/atlas/place/sargasso-sea'];
+// Pages of the site that no pattern of the body's lens.json finds anything on, and entries whose panel
+// holds no term, so that their only marks stand on the catalogue behind it, where the scrim keeps a
+// reader from them. Both are facts of one body of content: its checks.json lists them.
+const UNCOVERED = checks().lens_uncovered;
+const BEHIND_ONLY = checks().lens_behind_only;
 
 let notes: LensNote[];
 let found: Map<string, string[]>;

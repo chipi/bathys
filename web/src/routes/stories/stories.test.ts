@@ -1,7 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
-import { contentDir } from '#roots';
 import { served } from '#lib/components/atlas/routes.ts';
 import { entries as entryParams } from '../atlas/[kind]/[id]/+page.server';
 import * as storyRoute from './[id]/+page.server';
@@ -9,8 +8,7 @@ import * as indexRoute from './+page.server';
 import StoryPage from './[id]/+page.svelte';
 import IndexPage from './+page.svelte';
 import { index } from './views.server';
-
-const CONTENT = contentDir();
+import { checks, CONTENT } from '../../../tests/body';
 
 const { entries, load } = storyRoute;
 
@@ -66,7 +64,9 @@ describe('stories index', () => {
 			expect(html).toContain(text(card.question));
 			expect(html).toContain(text(card.dek));
 		}
-		expect(html).not.toContain('Cousteau</span>');
+		const absent = checks().absent['/stories'];
+		expect(absent.length).toBeGreaterThan(0);
+		for (const words of absent) expect(html).not.toContain(words);
 	});
 });
 
@@ -117,6 +117,10 @@ describe('story pages', () => {
 		const rows: Record<string, number> = {};
 		for (const file of files) {
 			const { html } = await open(file.id);
+			if (!file.chapters.some((c) => c.exhibit?.type === 'scorecard')) {
+				expect(html, file.id).not.toContain('s-score');
+				continue;
+			}
 			const title = html.split('<figure class="s-chart s-score">').at(-1)!;
 			const body = title.split('<tbody>')[1].split('</tbody>')[0];
 			const ideas = [...body.matchAll(/<th scope="row">([^<]*)<\/th>/g)].map((found) => found[1]);
@@ -126,20 +130,11 @@ describe('story pages', () => {
 			rows[file.id] = ideas.length;
 		}
 
-		expect(rows).toEqual({
-			'antarctic-ice': 7,
-			'coral-triangle': 10,
-			'galapagos-penguin': 7,
-			'los-islotes': 6,
-			'safety-in-the-crowd': 8,
-			'swimming-for-less': 7,
-			'line-that-hurts': 7,
-			murres: 7,
-			'reef-2016': 5,
-			sealab: 5,
-			'sst-2023': 8,
-			vents: 5
-		});
+		const written = files
+			.filter((file) => file.chapters.some((c) => c.exhibit?.type === 'scorecard'))
+			.map((file) => [file.id, file.chapters.flatMap((c) => c.verdicts ?? []).length]);
+		expect(written.length).toBeGreaterThan(0);
+		expect(rows).toEqual(Object.fromEntries(written));
 	});
 
 	it('give a chapter one verdict line that holds each of its verdicts', async () => {

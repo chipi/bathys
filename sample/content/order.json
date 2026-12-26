@@ -1,0 +1,29 @@
+{
+	"sections": [
+		"light",
+		"test-pressure",
+		"temperature",
+		"test-sound"
+	],
+	"lead_story": "test-story",
+	"collections": [
+		{
+			"id": "the-deep",
+			"title": "The deep",
+			"line": "Far down.",
+			"stories": [
+				"test-story"
+			]
+		},
+		{
+			"id": "the-surface",
+			"title": "The surface",
+			"line": "Near the top.",
+			"stories": [
+				"test-line-story",
+				"test-bare-story",
+				"draft-story"
+			]
+		}
+	]
+}

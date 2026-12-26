@@ -1,0 +1,33 @@
+{
+	"id": "test-company",
+	"name": "Sample Diving Company",
+	"kind": "co",
+	"curio": "A made-up curiosity about Sample Diving Company.",
+	"lede": "Sample Diving Company is a body that does not exist.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [],
+	"type": "Institute",
+	"status": "historic",
+	"years": "1950–",
+	"colour": "#6fb7ff"
+}

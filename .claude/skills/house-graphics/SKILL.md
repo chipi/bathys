@@ -7,6 +7,8 @@ description: Make a Bathys illustration (an animal plate, a scale silhouette, a 
 
 Follow `docs/recipes/house-graphics.md`; it holds the style sentences, the ground sentence and the record to keep.
 
+**Where things live.** In the paths here `{mockup}` is the mock-up (`web/mockup/`, or `BATHYS_MOCKUP_DIR`).
+
 In short:
 
 1. Write the brief in four parts: subject and view, the style sentence unchanged, the anatomy that tells the species
@@ -14,7 +16,7 @@ In short:
 2. Quote the batch's cost and tell the owner before generating. Generation spends the owner's credits.
 3. Check each result against a named photograph or field-guide plate, feature by feature. A miss is regenerated,
    not retouched. An unchecked image is a placeholder and is marked as one.
-4. Record it twice under one graphic id: date and reference in `web/mockup/data/graphics.json`, which the site
+4. Record it twice under one graphic id: date and reference in `{mockup}/data/graphics.json`, which the site
    serves and which holds no brief, check note, model, product or job; `prompt`, `check`, `checked_by`, `model` and `job_id` in
    `docs/recipes/house-graphics-records.json`. No brief is printed on the site.
 

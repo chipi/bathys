@@ -1,17 +1,15 @@
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
-import { contentDir } from '#roots';
 import { bandPosition, metresOf, spread } from '#lib/components/atlas/depth.ts';
 import EntryPanel from '#lib/components/atlas/EntryPanel.svelte';
 import { KINDS } from '#lib/components/atlas/kinds.ts';
 import { served } from '#lib/components/atlas/routes.ts';
 import { entries, load } from './[kind]/[id]/+page.server';
 import { catalogueCards, tilesOf } from './views.server';
-
-const CONTENT = contentDir();
+import { all, CONTENT, first, read } from '../../../tests/body';
 
 // Read the files once, as a build does; unbuilt, every loader call reads them all again.
 vi.mock('$app/env', () => ({ building: true }));
@@ -73,16 +71,23 @@ describe('catalogues', () => {
 
 describe('pictures', () => {
 	it('lead an asset with its own picture and not with one of its gallery', () => {
+		const records = read<Record<string, { file: string }>>('pictures');
+		const asset = first(
+			'asset with a picture of its own and another in its gallery',
+			all<{ id: string; gallery?: string[] }>('asset'),
+			(one) => records[one.id] && one.gallery?.some((id) => id !== one.id && records[id])
+		);
+		const other = asset.gallery!.find((id) => id !== asset.id && records[id])!;
 		const media = mkdtempSync(join(tmpdir(), 'bathys-media-'));
-		mkdirSync(join(media, 'img', 'assets'), { recursive: true });
-		for (const name of ['sp-350', 'sp-350-1976']) {
-			writeFileSync(join(media, 'img', 'assets', `${name}.jpg`), '');
+		for (const id of [asset.id, other]) {
+			mkdirSync(dirname(join(media, records[id].file)), { recursive: true });
+			writeFileSync(join(media, records[id].file), '');
 		}
 		vi.stubEnv('BATHYS_MEDIA_DIR', media);
 		try {
-			const card = catalogueCards('asset').find((found) => found.id === 'sp-350');
+			const card = catalogueCards('asset').find((found) => found.id === asset.id);
 
-			expect(card?.frame).toMatchObject({ src: '/media/img/assets/sp-350.jpg' });
+			expect(card?.frame).toMatchObject({ src: `/media/${records[asset.id].file}` });
 		} finally {
 			vi.unstubAllEnvs();
 			rmSync(media, { recursive: true, force: true });
@@ -167,7 +172,8 @@ describe('the view by depth', () => {
 
 describe('links', () => {
 	it('are given only to addresses that a route serves', () => {
-		expect(served('/atlas/asset/alvin')).toBe('/atlas/asset/alvin');
+		const address = `/atlas/asset/${first('asset', all<{ id: string }>('asset')).id}`;
+		expect(served(address)).toBe(address);
 		expect(served('/globe?lens=on')).toBe('/globe?lens=on');
 		expect(served('/no-such-page')).toBeNull();
 		expect(served(null)).toBeNull();

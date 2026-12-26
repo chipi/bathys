@@ -1,0 +1,36 @@
+{
+	"id": "test-seal",
+	"name": "Test Seal",
+	"kind": "seal",
+	"curio": "A made-up curiosity about Test Seal.",
+	"lede": "A made-up seal.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [],
+	"type": "Seal",
+	"scientific_name": {
+		"value": "Phoca probata",
+		"sources": [
+			"s1"
+		]
+	}
+}

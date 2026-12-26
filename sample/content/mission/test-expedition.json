@@ -1,0 +1,77 @@
+{
+	"id": "test-expedition",
+	"name": "The Test Expedition",
+	"kind": "exp",
+	"curio": "A made-up curiosity about The Test Expedition.",
+	"lede": "A made-up undertaking called The Test Expedition.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [
+		{
+			"relation": "visited",
+			"to_kind": "place",
+			"to_id": "test-wreck"
+		},
+		{
+			"relation": "used",
+			"to_kind": "asset",
+			"to_id": "test-habitat"
+		}
+	],
+	"type": "Expedition",
+	"status": "historic",
+	"years": "1900–1903",
+	"start_year": {
+		"year": 1900,
+		"sources": [
+			"s1"
+		]
+	},
+	"end_year": {
+		"year": 1903,
+		"sources": [
+			"s1"
+		]
+	},
+	"pic": "test-expedition-photo",
+	"no_operator": "A made-up private venture that no organisation ran.",
+	"story": {
+		"art": {
+			"path": "img/sample/art-expedition.png",
+			"alt": "A made-up ship in ice",
+			"credit": "Bathys illustration"
+		},
+		"beats": [
+			{
+				"when": "1900",
+				"title": "Sailing",
+				"text": "They leave Sample Point."
+			},
+			{
+				"when": "1903",
+				"title": "Return",
+				"text": "They come home with nothing."
+			}
+		],
+		"note": "Every step of this is invented."
+	}
+}

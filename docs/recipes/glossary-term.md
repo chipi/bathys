@@ -4,6 +4,9 @@ This recipe adds or changes a glossary term, and the patterns that let the Scien
 whoever writes a term, a person or an agent. At the end the term is sourced, independently reviewed and marks only
 the words it defines.
 
+**Where things live.** In the paths here `{content}` is the content folder (`content/`, or `BATHYS_CONTENT_DIR`) and
+`{research}` is the source packs and reviews (`docs/research/`, or `BATHYS_RESEARCH_DIR`).
+
 ## Why this exists
 
 One definition is read in four places: the glossary under Science, the "Words used here" chips of a science article,
@@ -18,10 +21,10 @@ another meaning, and a review record older than definitions it stood for
 |---|---|---|
 | 1. Decide | A new term, or a new pattern on a term that exists | |
 | 2. Source | The sentence of a page that carries each sentence of the definition | A research note, then the review file |
-| 3. Write the term | `id`, `t`, `short`, `see`, `d`, and its sources | `content/glossary.json`; `docs/concept/BA-00-introduction.md` §7 |
-| 4. Patterns | A hit list read line by line, then the pattern | `content/lens.json` |
-| 5. Review | Every changed definition and pattern marked by someone who did not write it | `docs/research/YYYY-MM-DD-glossary-review.md` |
-| 6. Record | `reviewed`: the day and the review's file | `content/glossary.json` |
+| 3. Write the term | `id`, `t`, `short`, `see`, `d`, and its sources | `{content}/glossary.json`; `docs/concept/BA-00-introduction.md` §7 |
+| 4. Patterns | A hit list read line by line, then the pattern | `{content}/lens.json` |
+| 5. Review | Every changed definition and pattern marked by someone who did not write it | `{research}/YYYY-MM-DD-glossary-review.md` |
+| 6. Record | `reviewed`: the day and the review's file | `{content}/glossary.json` |
 | 7. Check | The content, Lens, web and docs checks | See Verification |
 
 ## Before you start
@@ -44,7 +47,7 @@ another meaning, and a review record older than definitions it stood for
 Look for the term first:
 
 ```bash
-grep -n -i '<word>' content/glossary.json content/lens.json docs/concept/BA-00-introduction.md
+grep -n -i '<word>' "${BATHYS_CONTENT_DIR:-content}"/{glossary,lens}.json docs/concept/BA-00-introduction.md
 ```
 
 A word that the documentation uses and BA-00 §7 lacks is added to §7 before it is used (`AGENTS.md`, Voice). A term
@@ -53,7 +56,7 @@ the site needs is in both places.
 ### 2. Source the definition
 
 For each sentence of the definition, open a page and copy the sentence on it that carries the claim, word for word,
-with the date read. A term has no source field of its own: `content/glossary.json` keeps one `sources` list for all
+with the date read. A term has no source field of its own: `{content}/glossary.json` keeps one `sources` list for all
 terms. So the pairing of claim and source is written in a research note, and the review file repeats it.
 
 | Term | Sentence of `d` | Source id | The source's words | Read on |
@@ -99,12 +102,12 @@ The definition:
 - **Plain text.** A link written `[words](kind:id)` shows as those characters.
 
 Then write the same definition in BA-00 §7, in alphabetical place, and add a line to its Changelog. BA-00 may carry
-project notes after the definition (the data source, a "See also"); the sentences `content/` holds are the same in
+project notes after the definition (the data source, a "See also"); the sentences `{content}/` holds are the same in
 both. No check compares them.
 
 ### 4. Patterns
 
-A pattern is a regular expression in the `match` list of the term's item in `content/lens.json`:
+A pattern is a regular expression in the `match` list of the term's item in `{content}/lens.json`:
 
 ```json
 { "term": "gl-…", "match": ["upwellings?"], "target": { "kind": "science-article", "id": "upwelling", "text": "Upwelling" } }
@@ -125,13 +128,14 @@ repository root with the pattern as its argument (Node 23.6 or later):
 env -u NODE_OPTIONS node --input-type=module - 'upwellings?' <<'EOF'
 import { readFileSync, readdirSync } from 'node:fs';
 import { wholeWords } from './web/src/lib/lens.ts';
+import { contentDir } from './web/scripts/roots.mjs';
 const pattern = wholeWords(process.argv[2]);
 const plain = (s) => s.normalize('NFD').replace(/\p{M}/gu, '');
 const strings = (node) =>
   typeof node === 'string' ? [node]
   : Object.entries(node ?? {}).flatMap(([key, value]) => (key === 'url' ? [] : strings(value)));
 const skipped = /glossary\.json|lens\.json/;
-for (const dir of ['content', 'web/src/lib/strings']) {
+for (const dir of [contentDir(), 'web/src/lib/strings']) {
   for (const name of readdirSync(dir, { recursive: true })) {
     const file = `${dir}/${name}`;
     if (skipped.test(file) || !/\.(json|ts)$/.test(name)) continue;
@@ -170,38 +174,42 @@ A reviewer who did not write the definition or the pattern opens every source ag
 - each sentence of each new or changed definition against the source's words, for scope as much as for truth;
 - the first two sentences alone, as a Lens note shows them;
 - the hit list of each new or changed pattern;
-- the definition in `content/` against BA-00 §7.
+- the definition in `{content}/` against BA-00 §7.
 
 Each definition gets PASS, PASS WITH CHANGE (with the replacement and its source) or FAIL; each pattern KEEP, NARROW
-or DROP. The file is `docs/research/YYYY-MM-DD-glossary-review.md` (add a distinguishing ending when the day already
-has one), listed in `docs/research/README.md` and in the Research part of `mkdocs.yml`.
+or DROP. The file is `{research}/YYYY-MM-DD-glossary-review.md` (add a distinguishing ending when the day already
+has one), listed in `{research}/README.md` and, while the source packs are in this repository, in the Research part of `mkdocs.yml`.
 
 The reviewer covers every definition that differs from the last reviewed state, not only the ones it is handed. This
 lists them, from the repository root:
 
 ```bash
 python3 - <<'EOF'
-import json, subprocess
-now = json.load(open("content/glossary.json"))
-record = "docs/research/" + now["reviewed"]["file"]
-git = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True, check=True).stdout
+import json, subprocess, sys
+sys.path.insert(0, "scripts")
+import roots
+
+content = roots.content_dir()
+now = json.load(open(content / "glossary.json"))
+record = str(roots.research_dir() / now["reviewed"]["file"])
+git = lambda *a: subprocess.run(["git", "-C", str(content), *a], capture_output=True, text=True, check=True).stdout
 base = git("log", "-1", "--format=%H", "--", record).strip()
 if not base:
     raise SystemExit(f"{record} is not committed yet: compare with the version before your change")
-then = {t["id"]: t["d"] for t in json.loads(git("show", f"{base}:content/glossary.json"))["terms"]}
+then = {t["id"]: t["d"] for t in json.loads(git("show", f"{base}:./glossary.json"))["terms"]}
 print("since", record, [t["id"] for t in now["terms"] if then.get(t["id"]) != t["d"]])
 EOF
 ```
 
 ### 6. Update the record
 
-Apply every change the review asks, in `content/glossary.json` and in BA-00. Then set the record:
+Apply every change the review asks, in `{content}/glossary.json` and in BA-00. Then set the record:
 
 ```json
 "reviewed": { "on": "YYYY-MM-DD", "file": "YYYY-MM-DD-glossary-review.md" }
 ```
 
-`file` is a name in `docs/research/`; the content check fails on a file that is not there. The record covers the
+`file` is a name in `{research}/`; the content check fails on a file that is not there. The record covers the
 whole glossary, so a definition changed after it is unreviewed although the record still shows. A change to `d` is
 finished when the record names a review that read it.
 
@@ -223,7 +231,7 @@ from its list, which the test also demands.
 
 ## Troubleshooting
 
-- **`lens: no term gl-…`.** The pattern names a term that is not in `content/glossary.json`.
+- **`lens: no term gl-…`.** The pattern names a term that is not in `{content}/glossary.json`.
 - **A term has no note on a page that uses the word.** The word is in a link or a heading, an earlier match took it,
   the target is a planned article, or the pattern lacks that ending.
 - **Two sources disagree on a number.** Write the range both support, or leave the number out, and say so in the

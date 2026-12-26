@@ -1,0 +1,75 @@
+{
+	"id": "test-range",
+	"name": "Test Whale Range",
+	"kind": "range",
+	"curio": "A made-up curiosity about Test Whale Range.",
+	"lede": "A made-up whale's made-up range.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [],
+	"where": "Test sea",
+	"position": {
+		"lon": -60,
+		"lat": -40,
+		"precision": "approximate",
+		"sources": [
+			"s1"
+		]
+	},
+	"route": "blue",
+	"pic": "reef-photo",
+	"size": [
+		24,
+		"about",
+		"Sample whale"
+	],
+	"labels": [
+		"Cold End",
+		"Warm End"
+	],
+	"pts": [
+		[
+			1
+		],
+		[
+			8
+		]
+	],
+	"segs": [
+		[
+			0,
+			1
+		]
+	],
+	"months": {
+		"1": "Feeding."
+	},
+	"phases": [
+		[
+			"Feeding",
+			"#9be15d",
+			[
+				1
+			]
+		]
+	]
+}

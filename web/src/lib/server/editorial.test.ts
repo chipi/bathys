@@ -15,13 +15,29 @@ afterEach(removeCopies);
 describe('editorial', () => {
 	it('reads the written pieces', () => {
 		fixtureContent();
-		expect(scienceSections().map((s) => s.id)).toEqual(['light']);
+		expect(scienceSections().map((s) => s.id)).toEqual([
+			'light',
+			'test-pressure',
+			'temperature',
+			'test-sound'
+		]);
 		expect(scienceArticle('test-light')?.parts).toHaveLength(5);
 		expect(scienceArticle('test-planned')?.state).toBe('planned');
-		expect(stories().map((s) => s.id)).toEqual(['test-story']);
+		expect(stories().map((s) => s.id)).toEqual([
+			'test-story',
+			'draft-story',
+			'test-bare-story',
+			'test-line-story'
+		]);
 		expect(story('test-story')?.question).toBe('Why?');
 		expect(featureArticle('test-reef')?.title).toBe('The Test Reef');
-		expect(featureArticles()).toHaveLength(1);
+		expect(featureArticles().map((a) => a.id)).toEqual([
+			'test-bay',
+			'test-migration',
+			'test-now',
+			'test-range',
+			'test-reef'
+		]);
 		expect(ordering()?.lead_story).toBe('test-story');
 	});
 

@@ -1,5 +1,5 @@
 // What an <img> says about its file. The sizes come from pictures.gen.json, which
-// web/scripts/pictures.mjs writes beside the smaller copies; a build without it shows the originals.
+// web/scripts/pictures.mjs writes from the stored sizes; a build without it shows the originals.
 
 import type { HTMLImgAttributes } from 'svelte/elements';
 

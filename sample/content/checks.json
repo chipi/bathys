@@ -1,0 +1,130 @@
+{
+	"minimum": {
+		"mission": 3,
+		"asset": 6
+	},
+	"pins": [
+		{
+			"record": "place/test-wreck",
+			"at": "name",
+			"is": "Test Wreck Marigold"
+		},
+		{
+			"record": "place/test-wreck",
+			"at": "position.lon",
+			"is": 12.5
+		},
+		{
+			"record": "place/test-wreck",
+			"at": "lede",
+			"holds": "tin whistles"
+		}
+	],
+	"story_verdicts": {
+		"test-line-story": 4,
+		"test-story": 1
+	},
+	"feature_articles_with_size": 2,
+	"figures_asked": {
+		"sst": [
+			"test-sst"
+		],
+		"sst_anomaly": [
+			"test-sst"
+		],
+		"heatwave_area_share": [
+			"baselines",
+			"test-heatwaves"
+		]
+	},
+	"web": {
+		"pages_over": 50,
+		"built_pages_over": 60,
+		"search_first": [
+			[
+				"test sub",
+				"/atlas/asset/test-sub"
+			],
+			[
+				"Squalus probatus",
+				"/atlas/species/test-shark"
+			],
+			[
+				"squal",
+				"/atlas/species/test-shark"
+			],
+			[
+				"δοκιμη",
+				"/atlas/place/test-sea"
+			],
+			[
+				"eddy",
+				"/science#gl-eddy"
+			],
+			[
+				"test anchored gauge",
+				"/science#gl-buoy"
+			],
+			[
+				"test heatwaves",
+				"/science/temperature/test-heatwaves"
+			],
+			[
+				"is the test water warming",
+				"/stories/test-line-story"
+			],
+			[
+				"test sardine run",
+				"/atlas/place/test-migration"
+			],
+			[
+				"library",
+				"/library"
+			]
+		],
+		"search_passage": [
+			[
+				"whistles",
+				"/atlas/place/test-wreck"
+			],
+			[
+				"quixotry",
+				"/science/temperature/test-sst"
+			]
+		],
+		"lens_uncovered": [
+			"/",
+			"/about",
+			"/atlas",
+			"/atlas/asset",
+			"/atlas/asset/test-sub",
+			"/atlas/event",
+			"/atlas/mission",
+			"/atlas/mission/test-cruise",
+			"/atlas/organization",
+			"/atlas/organization/test-institute",
+			"/atlas/place/test-now/story",
+			"/atlas/species",
+			"/atlas/species/test-fish",
+			"/colophon",
+			"/data",
+			"/globe",
+			"/library",
+			"/privacy",
+			"/stories",
+			"/stories/test-story"
+		],
+		"lens_behind_only": [],
+		"lens_lines": {
+			"gl-buoy": "A float held by a line. It measures 2,000 m of made-up water."
+		},
+		"absent": {
+			"/science/temperature/test-heatwaves": [
+				"21 %"
+			],
+			"/stories": [
+				"Sample Person</span>"
+			]
+		}
+	}
+}

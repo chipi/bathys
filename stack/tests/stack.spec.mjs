@@ -4,16 +4,24 @@ import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { contentDir } from '../../web/scripts/roots.mjs';
 
-const alvin = JSON.parse(
-  readFileSync(join(contentDir(), 'asset', 'alvin.json'), 'utf8')
-);
+// The records these tests open are taken from the body of content the site was built from.
+const read = (name) => JSON.parse(readFileSync(join(contentDir(), `${name}.json`), 'utf8'));
+const all = (folder) =>
+  readdirSync(join(contentDir(), folder))
+    .filter((file) => file.endsWith('.json'))
+    .sort()
+    .map((file) => read(`${folder}/${file.slice(0, -5)}`));
+
+const asset = all('asset')[0];
+const pictured = { ...read('pictures'), ...read('graphics') };
+const place = all('place').find((one) => pictured[one.pic]).id;
 
 const engineFile = '/cesium/1.148.1/Assets/approximateTerrainHeights.json';
 
 test('an Atlas entry page renders its summary', async ({ page }) => {
-  await page.goto('/atlas/asset/alvin');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(alvin.name);
-  await expect(page.getByText(alvin.curio, { exact: true })).toBeVisible();
+  await page.goto(`/atlas/asset/${asset.id}`);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(asset.name);
+  await expect(page.getByText(asset.curio, { exact: true })).toBeVisible();
 });
 
 test('the event shell says an unknown id is no event', async ({ page }) => {
@@ -49,7 +57,7 @@ test('each kind of file says how long it may be kept', async ({ request }) => {
   }
   for (const path of [
     '/',
-    '/atlas/asset/alvin',
+    `/atlas/asset/${asset.id}`,
     '/atlas/event/no-such-event',
     '/search/names.json',
     '/index/place.json',
@@ -96,8 +104,8 @@ test('hovering a link fetches its page and asks the API for nothing', async ({ p
   const asked = [];
   await page.goto('/atlas/place', { waitUntil: 'networkidle' });
   page.on('request', (request) => asked.push(new URL(request.url()).pathname));
-  await page.locator('.cat-card[data-id="cocos"]').hover();
-  await expect.poll(() => asked).toContain('/atlas/place/cocos/__data.json');
+  await page.locator(`.cat-card[data-id="${place}"]`).hover();
+  await expect.poll(() => asked).toContain(`/atlas/place/${place}/__data.json`);
   await page.waitForLoadState('networkidle');
   expect(asked.filter((path) => path.startsWith('/api/'))).toEqual([]);
 });
@@ -116,7 +124,7 @@ async function listPictures(page, asked) {
 
 // The two tests below need a build made with its pictures (web/scripts/pictures.mjs).
 async function needsPictures(request) {
-  const html = await (await request.get('/atlas/place/cocos')).text();
+  const html = await (await request.get(`/atlas/place/${place}`)).text();
   test.skip(!/<img[^>]*class="cp-img/.test(html), 'this build holds no pictures');
   return html;
 }
@@ -136,8 +144,8 @@ test.describe('on a phone', () => {
   }) => {
     await needsPictures(request);
     const asked = watch(page);
-    await page.goto('/atlas/place/cocos', { waitUntil: 'networkidle' });
-    await expect(page.locator('.cat-grid a[data-id="cocos"]')).toBeAttached();
+    await page.goto(`/atlas/place/${place}`, { waitUntil: 'networkidle' });
+    await expect(page.locator(`.cat-grid a[data-id="${place}"]`)).toBeAttached();
     expect(await listPictures(page, asked)).toBe(0);
 
     await page.locator('.cp-close').click();
@@ -161,8 +169,8 @@ test('on a wide screen the list behind a panel gets its pictures after the panel
     }
   );
   const asked = watch(page);
-  await page.goto('/atlas/place/cocos', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('.cat-grid a[data-id="cocos"]')).toBeAttached();
+  await page.goto(`/atlas/place/${place}`, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator(`.cat-grid a[data-id="${place}"]`)).toBeAttached();
   await page.waitForTimeout(1000);
   expect(await listPictures(page, asked)).toBe(0);
 
@@ -201,7 +209,7 @@ test('every built page still stands after its scripts have run', async ({ page }
     }
   });
   const pages = builtPages();
-  expect(pages.length).toBeGreaterThan(150);
+  expect(pages.length).toBeGreaterThan(read('checks').web.built_pages_over);
 
   for (const path of pages) {
     await page.goto(path, { waitUntil: 'load' });

@@ -1,0 +1,53 @@
+{
+	"id": "test-ship",
+	"name": "RV Test Petrel",
+	"kind": "ship",
+	"curio": "A made-up curiosity about RV Test Petrel.",
+	"lede": "A made-up research vessel that has never been to sea.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [
+		{
+			"relation": "operated_by",
+			"to_kind": "organization",
+			"to_id": "test-institute"
+		}
+	],
+	"type": "Research vessel",
+	"status": "active",
+	"depth": null,
+	"years": "1970–",
+	"start_year": {
+		"year": 1970,
+		"sources": [
+			"s1"
+		]
+	},
+	"end_year": null,
+	"gallery": [
+		"test-ship-deck"
+	],
+	"platform_id": "test:ship",
+	"aliases": [
+		"Испытатель"
+	]
+}

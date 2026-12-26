@@ -1,0 +1,229 @@
+{
+	"id": "test-line-story",
+	"title": "Is the test water warming",
+	"question": "Is the test water warming?",
+	"dek": "A made-up question, answered.",
+	"collection": "the-surface",
+	"published": "2026-02-01",
+	"evidence": {
+		"series": {
+			"claim": "Numbers were written.",
+			"observed": "By a test.",
+			"source_text": "Test source",
+			"sources": [
+				"s1",
+				"s2"
+			]
+		}
+	},
+	"chapters": [
+		{
+			"id": "series",
+			"h": "A made-up series",
+			"ps": [
+				"Numbers that were never measured.{ev:series}"
+			],
+			"note": "The series is invented.",
+			"verdicts": [
+				{
+					"idea": "It warmed",
+					"word": "Weakened",
+					"scope": "In the test sea."
+				},
+				{
+					"idea": "It cooled",
+					"word": "Ruled out",
+					"scope": "In the test sea."
+				}
+			],
+			"exhibit": {
+				"type": "line",
+				"title": "A made-up line",
+				"unit": "°C",
+				"caption": "Invented.",
+				"rows": [
+					[
+						"1990",
+						1.0
+					],
+					[
+						"1991",
+						null
+					],
+					[
+						"1992",
+						1.4
+					],
+					[
+						"1993",
+						1.5
+					]
+				],
+				"min": 0,
+				"max": 2,
+				"mark": [
+					1.2,
+					"a mark"
+				],
+				"alt": "A rising made-up line.",
+				"source": "Test source"
+			}
+		},
+		{
+			"id": "short-series",
+			"h": "A shorter series",
+			"ps": [],
+			"exhibit": {
+				"type": "line",
+				"title": "A bare line",
+				"unit": "m",
+				"caption": "Invented.",
+				"rows": [
+					[
+						"May",
+						3
+					],
+					[
+						"June",
+						4
+					]
+				],
+				"source": "Test source"
+			}
+		},
+		{
+			"id": "table",
+			"h": "A made-up table",
+			"ps": [
+				"Two of its rows begin alike."
+			],
+			"verdicts": [
+				{
+					"idea": "Nobody knows",
+					"word": "Open",
+					"scope": "In the test sea."
+				},
+				{
+					"idea": "It was seen",
+					"word": "Not found",
+					"scope": "In the test sea."
+				}
+			],
+			"exhibit": {
+				"type": "table",
+				"title": "Made-up counts",
+				"caption": "Invented.",
+				"head": [
+					"What",
+					"Count"
+				],
+				"rows": [
+					[
+						"Test fish",
+						"1"
+					],
+					[
+						"Test fish",
+						"2"
+					]
+				]
+			}
+		},
+		{
+			"id": "bars",
+			"h": "Made-up bars",
+			"ps": [
+				"Δοκιμή, 試験, проверка."
+			],
+			"exhibit": {
+				"type": "bars",
+				"title": "Bars",
+				"unit": "fish",
+				"max": 10,
+				"caption": "Invented.",
+				"rows": [
+					[
+						"One year",
+						3
+					],
+					[
+						"One year",
+						5,
+						"about"
+					],
+					[
+						"Next year",
+						6,
+						[
+							5,
+							7
+						]
+					]
+				],
+				"mark": [
+					4,
+					"a mark"
+				],
+				"source": "Test source"
+			}
+		},
+		{
+			"id": "last",
+			"h": "Scorecard",
+			"ps": [],
+			"exhibit": {
+				"type": "scorecard",
+				"title": "Ideas",
+				"caption": "As above."
+			}
+		}
+	],
+	"follow": {
+		"atlas": [
+			{
+				"kind": "place",
+				"id": "test-seamount"
+			}
+		],
+		"science": [
+			{
+				"kind": "science-article",
+				"id": "test-sst",
+				"text": "Surface warmth"
+			}
+		],
+		"data": [
+			{
+				"kind": "view",
+				"id": "pulse"
+			}
+		]
+	},
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		},
+		{
+			"id": "s2",
+			"label": "Test source",
+			"url": "https://example.org/second",
+			"kind": "report"
+		}
+	],
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	},
+	"checked": {
+		"on": "2026-01-02",
+		"by": "a test"
+	},
+	"hero": {
+		"picture": "story-test-open",
+		"alt": "A drawing",
+		"caption": "A caption"
+	}
+}

@@ -2,11 +2,11 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { contentDir } from '#roots';
 import { load } from '../../routes/atlas/[kind]/[id]/+page.server';
 import { content } from './content';
+import { all, CONTENT, first } from '../../../tests/body';
 
-const CONTENT = contentDir();
+const ID = first('asset', all<{ id: string }>('asset')).id;
 
 const copies: string[] = [];
 
@@ -36,8 +36,8 @@ afterEach(() => {
 
 describe('content', () => {
 	it('loads an entry', () => {
-		expect(content().kinds.get('asset')?.get('alvin')?.name).toBeTruthy();
-		expect(page('asset', 'alvin')).toMatchObject({ placeId: null });
+		expect(content().kinds.get('asset')?.get(ID)?.name).toBeTruthy();
+		expect(page('asset', ID)).toMatchObject({ placeId: null });
 	});
 
 	it('answers 404 for an unknown id', () => {
@@ -48,19 +48,19 @@ describe('content', () => {
 
 	it('refuses a relation to a missing file', () => {
 		const root = copyOfContent();
-		edit(root, 'asset/alvin.json', (entry) => {
+		edit(root, `asset/${ID}.json`, (entry) => {
 			const relations = entry.relations as object[];
 			relations.push({ relation: 'see_also', to_kind: 'asset', to_id: 'no-such-asset' });
 		});
-		expect(() => page('asset', 'alvin')).toThrowError('no file for asset/no-such-asset');
+		expect(() => page('asset', ID)).toThrowError('no file for asset/no-such-asset');
 	});
 
 	it('refuses a file that breaks its schema', () => {
 		const root = copyOfContent();
-		edit(root, 'asset/alvin.json', (entry) => {
+		edit(root, `asset/${ID}.json`, (entry) => {
 			entry.depth = 'deep';
 		});
-		expect(() => content()).toThrowError(/asset\/alvin\.json: schema: \/depth/);
+		expect(() => content()).toThrowError(`asset/${ID}.json: schema: /depth`);
 	});
 
 	it('refuses a folder that has no schema', () => {

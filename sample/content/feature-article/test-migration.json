@@ -1,0 +1,98 @@
+{
+	"id": "test-migration",
+	"kicker": "Made up · Test sea",
+	"title": "The Test Sardine Run",
+	"dek": "Nothing here happened.",
+	"body": [
+		{
+			"type": "p",
+			"text": "The made-up sardines gather."
+		},
+		{
+			"type": "h",
+			"text": "North"
+		},
+		{
+			"type": "quote",
+			"text": "So many of nothing.",
+			"who": "A made-up diver, 1991"
+		},
+		{
+			"type": "map"
+		},
+		{
+			"type": "plate"
+		},
+		{
+			"type": "scale"
+		},
+		{
+			"type": "season"
+		},
+		{
+			"type": "sketch"
+		},
+		{
+			"type": "chart"
+		},
+		{
+			"type": "fig",
+			"picture": "reef-photo",
+			"caption": "The bank."
+		},
+		{
+			"type": "afig",
+			"picture": "test-figure",
+			"caption": "A labelled drawing.",
+			"labels": [
+				[
+					30,
+					40,
+					"Head",
+					"The front.",
+					"l"
+				],
+				[
+					70,
+					40,
+					"Tail",
+					"The back.",
+					"r"
+				]
+			]
+		},
+		{
+			"type": "quote",
+			"text": "And then none.",
+			"who": "A made-up diver, 1991"
+		},
+		{
+			"type": "p",
+			"text": "The made-up sardines leave."
+		}
+	],
+	"relations": [
+		{
+			"relation": "about",
+			"to_kind": "place",
+			"to_id": "test-migration"
+		}
+	],
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	},
+	"hero": "reef-photo",
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"checked": {
+		"on": "2026-01-02",
+		"by": "a test"
+	}
+}

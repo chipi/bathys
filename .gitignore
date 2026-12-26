@@ -56,3 +56,7 @@ web/src/lib/data/datasets.json
 # A developer's private settings (push addresses, keys). Only the examples, with no values, are tracked.
 .env*
 !.env*.example
+# The index of the pictures' stored sizes (scripts/picture_ladder.py): kept with the pictures
+web/mockup/img/ladder.json
+# Where the content store is (scripts/content_store.py); the tracked example names the settings
+.content-store.env

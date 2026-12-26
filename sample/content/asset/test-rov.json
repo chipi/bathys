@@ -1,0 +1,75 @@
+{
+	"id": "test-rov",
+	"name": "ROV Test Claw",
+	"kind": "rov",
+	"curio": "A made-up curiosity about ROV Test Claw.",
+	"lede": "A made-up remote vehicle that has never been to sea.",
+	"facts": [
+		{
+			"key": "built",
+			"label": "Built",
+			"value": "1985",
+			"sources": [
+				"s1"
+			]
+		},
+		{
+			"key": "mission_1",
+			"label": "Mission",
+			"value": "The Test Lost Cruise",
+			"sources": [
+				"s1"
+			]
+		},
+		{
+			"key": "hull",
+			"label": "Hull",
+			"value": "Steel frame",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"built",
+		"mission_1"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [
+		{
+			"relation": "operated_by",
+			"to_kind": "organization",
+			"to_id": "test-agency"
+		},
+		{
+			"relation": "carried_by",
+			"to_kind": "asset",
+			"to_id": "test-ship"
+		}
+	],
+	"type": "Remote vehicle",
+	"status": "retired",
+	"depth": 3000,
+	"years": "1985–2001",
+	"start_year": {
+		"year": 1985,
+		"sources": [
+			"s1"
+		]
+	},
+	"end_year": {
+		"year": 2001,
+		"sources": [
+			"s1"
+		]
+	},
+	"dived": true,
+	"track": false
+}

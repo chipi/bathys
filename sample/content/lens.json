@@ -1,0 +1,58 @@
+[
+	{
+		"term": "gl-reef",
+		"match": [
+			"reefs?"
+		],
+		"target": {
+			"kind": "science-section",
+			"id": "light"
+		}
+	},
+	{
+		"term": "gl-eddy",
+		"match": [
+			"eddy",
+			"eddies"
+		]
+	},
+	{
+		"term": "gl-test-heatwave",
+		"match": [
+			"heatwaves?"
+		],
+		"target": {
+			"kind": "science-article",
+			"id": "test-heatwaves",
+			"text": "Test heatwaves"
+		}
+	},
+	{
+		"term": "gl-kelp",
+		"match": [
+			"kelp",
+			"warm"
+		],
+		"target": {
+			"kind": "science-article",
+			"id": "test-sst"
+		}
+	},
+	{
+		"term": "gl-buoy",
+		"match": [
+			"buoys?",
+			"made-up"
+		]
+	},
+	{
+		"term": "gl-coral",
+		"match": [
+			"corals?"
+		],
+		"target": {
+			"kind": "term",
+			"id": "gl-coral"
+		}
+	}
+]

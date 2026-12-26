@@ -1,0 +1,69 @@
+{
+	"id": "test-programme",
+	"name": "Test Watch Programme",
+	"kind": "prog",
+	"curio": "A made-up curiosity about Test Watch Programme.",
+	"lede": "A made-up undertaking called Test Watch Programme.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [
+		{
+			"relation": "run_by",
+			"to_kind": "organization",
+			"to_id": "test-council"
+		},
+		{
+			"relation": "run_by",
+			"to_kind": "organization",
+			"to_id": "test-agency"
+		},
+		{
+			"relation": "used",
+			"to_kind": "asset",
+			"to_id": "test-rov"
+		},
+		{
+			"relation": "visited",
+			"to_kind": "place",
+			"to_id": "test-vent"
+		}
+	],
+	"type": "Programme",
+	"status": "running",
+	"years": "2001–",
+	"start_year": {
+		"year": 2001,
+		"sources": [
+			"s1"
+		]
+	},
+	"end_year": null,
+	"story": {
+		"beats": [
+			{
+				"when": "2001",
+				"title": "Start",
+				"text": "The watch begins."
+			}
+		]
+	}
+}

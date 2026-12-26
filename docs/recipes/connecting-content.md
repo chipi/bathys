@@ -4,6 +4,8 @@ This recipe wires a new piece into the rest of Bathys, so that a reader reaches 
 whoever adds a place, a species, an organization, a science article, a story, a feature article or a glossary term.
 At the end every link a source supports is written once, in the right file, and a command shows it.
 
+**Where things live.** In the paths here `{content}` is the content folder (`content/`, or `BATHYS_CONTENT_DIR`).
+
 ## Why this exists
 
 A piece with no way in is read by nobody who did not search for it. Some links show on both ends by themselves and
@@ -44,8 +46,8 @@ some on one end only, and the content check proves that a link resolves, not tha
 | Story | Catalogue entry, science article, data view | `follow.atlas`, `follow.science`, `follow.data` | The end of the story | **No** |
 | Story | Any record | `[words](kind:id)` in a chapter's paragraph | In the paragraph | **No** |
 | Catalogue entry | Story | `relations`: `see_also` | "Read" on the entry | **No**: the story names the entry in `follow.atlas` |
-| Story | Collection | `collection`, and the collection's `stories` in `content/order.json` | The stories index | Written twice |
-| Lens pattern | Term, and `target` | `content/lens.json` | A note on any page whose words match | **No** |
+| Story | Collection | `collection`, and the collection's `stories` in `{content}/order.json` | The stories index | Written twice |
+| Lens pattern | Term, and `target` | `{content}/lens.json` | A note on any page whose words match | **No** |
 | Term | Term | `see` | A line of names, not links, under the term | **No**: write it in both |
 
 The vocabulary and the kinds each relation joins are in `schema/relations.json`; the content check refuses
@@ -59,13 +61,16 @@ relations, so a batch of new relations can change what it shows.
 ## See the links of one record
 
 Run this from the repository root with the kind and the id (`place ribbon`, `science-article sst`, `term gl-krill`).
-It prints every link written in `content/`: `out` lines are written by the record, `in` lines point at it.
+It prints every link written in `{content}/`: `out` lines are written by the record, `in` lines point at it.
 
 ```bash
 python3 - place ribbon <<'EOF'
 import json, pathlib, re, sys
+sys.path.insert(0, "scripts")
+import roots
+
 me = (sys.argv[1], sys.argv[2])
-root, links = pathlib.Path("content"), []
+root, links = roots.content_dir(), []
 load = lambda p: json.loads(p.read_text())
 def add(a, field, b):
     links.append((a, field, b))
@@ -131,7 +136,7 @@ is absent, and said to be absent in the research note, when no source does.
 | The ships and missions that went there, written on them, where a source supports it | `in dived_at asset/…`, `in visited mission/…` |
 | A neighbouring or related place, where a source supports it | `out see_also place/…` or `in see_also place/…` |
 | For every story that names it in `follow.atlas`, the way back (reviewed stories) | `in follow.atlas story/…` matched by `out see_also story/…` |
-| A full entry, not a stub | `grep -l 'No entry has been written' content/place/<id>.json` prints nothing |
+| A full entry, not a stub | `grep -l 'No entry has been written' {content}/place/<id>.json` prints nothing |
 
 ### Species
 

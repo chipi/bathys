@@ -2,23 +2,29 @@
 
 ## Why this exists
 
+**Where things live.** In the paths here `{content}` is the content folder (`content/`, or `BATHYS_CONTENT_DIR`),
+`{research}` is the source packs and reviews (`docs/research/`, or `BATHYS_RESEARCH_DIR`) and `{pictures}` is the
+pictures folder (`web/mockup/`, or `BATHYS_PICTURES_DIR`). A picture or drawing added or changed gets its stored sizes
+with `make pictures-sizes`, and its record the file's `sha256` and `bytes` and a `master` or a `no_master` reason;
+`make content-check` names what is missing.
+
 A story follows one question through its evidence. It is the third written form of Bathys, beside the feature
 article (one subject of the Atlas, told as a magazine piece) and the science article (one concept, the same in
 every sea). The first story written, on hammerheads, failed its review on exactly this point: it listed
 explanations side by side and read like the feature article on the same sharks. The second, "The winter the
 murres starved", was written to the shape below and passed on form. This recipe is that shape, and the order of
-work that fills it. Both reviews are in `docs/research/`.
+work that fills it. Both reviews are in `{research}/`.
 
 ## Quick reference
 
 | Step | Output | Where it lives |
 |---|---|---|
 | 1. The gate | A question, and three to five named ideas about its answer | The top of the source pack |
-| 2. Source pack | A numbers ledger, the tests of each idea, exhibits specified from published data | `docs/research/YYYY-MM-DD-story-<id>.md` |
-| 3. Write | The story in the one shape | `content/story/<id>.json` |
-| 4. Opening picture | One wide picture: a photograph, or a drawing where no good one is found | `web/static/media/`, the two graphics records |
-| 5. Review | Science statement by statement, and the form | `docs/research/…-review.md` |
-| 6. The index | The story's id in its collection; the card and its counts are built | `content/order.json` |
+| 2. Source pack | A numbers ledger, the tests of each idea, exhibits specified from published data | `{research}/YYYY-MM-DD-story-<id>.md` |
+| 3. Write | The story in the one shape | `{content}/story/<id>.json` |
+| 4. Opening picture | One wide picture: a photograph, or a drawing where no good one is found | `{pictures}/img/`, the two graphics records |
+| 5. Review | Science statement by statement, and the form | `{research}/…-review.md` |
+| 6. The index | The story's id in its collection; the card and its counts are built | `{content}/order.json` |
 | 7. Checks | No page error, no overflow, the content, web and docs checks | See Verification |
 
 Who does what when the writing is delegated: the writer does steps 1 to 3 and writes the brief for the opening
@@ -58,7 +64,7 @@ neither does a demonstration its own organisers called a success.
 
 ### 2. The source pack
 
-Written before the story, as `docs/research/YYYY-MM-DD-story-<id>.md`, listed in `docs/research/README.md` and in
+Written before the story, as `{research}/YYYY-MM-DD-story-<id>.md`, listed in `{research}/README.md` and, while the source packs are in this repository, in
 the Research part of `mkdocs.yml`. It holds, in this order:
 
 - The question in one line, and why it is a real question: what else could be the answer.
@@ -89,7 +95,7 @@ every paper a verdict rests on; an abstract may carry a printed claim only when 
 
 ### 3. Write it in the one shape
 
-One file, `content/story/<id>.json`, its id added to its collection in `content/order.json`. A rewrite keeps the
+One file, `{content}/story/<id>.json`, its id added to its collection in `{content}/order.json`. A rewrite keeps the
 story's id and address. `collection` is one of three ids: `living-under-the-sea`, `the-deep`, `data-stories`. No story is filed under Cousteau: that material is told as feature articles
 (D90, a row of the [owner's decisions](../wip/2026-12-24-owner-decisions.md)), and whether the index keeps a
 Cousteau row that leads to them is open (O105). V1 needs twelve stories

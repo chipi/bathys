@@ -1,0 +1,36 @@
+{
+	"id": "test-ray",
+	"name": "Test Ray",
+	"kind": "ray",
+	"curio": "A made-up curiosity about Test Ray.",
+	"lede": "A made-up ray.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [],
+	"type": "Ray",
+	"scientific_name": {
+		"value": "Raja probata",
+		"sources": [
+			"s1"
+		]
+	}
+}

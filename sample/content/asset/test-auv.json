@@ -1,0 +1,53 @@
+{
+	"id": "test-auv",
+	"name": "AUV Test Drifter",
+	"kind": "auv",
+	"curio": "A made-up curiosity about AUV Test Drifter.",
+	"lede": "A made-up autonomous vehicle that has never been to sea.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [
+		{
+			"relation": "operated_by",
+			"to_kind": "organization",
+			"to_id": "test-institute"
+		},
+		{
+			"relation": "carried_by",
+			"to_kind": "asset",
+			"to_id": "test-ship"
+		},
+		{
+			"relation": "dived_at",
+			"to_kind": "place",
+			"to_id": "sample-deep"
+		}
+	],
+	"type": "Autonomous vehicle",
+	"status": "commissioning",
+	"depth": 6000,
+	"years": "2026–",
+	"end_year": null,
+	"about": [
+		"A made-up vehicle still being fitted out."
+	]
+}

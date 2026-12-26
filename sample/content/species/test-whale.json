@@ -1,0 +1,51 @@
+{
+	"id": "test-whale",
+	"name": "Test Whale",
+	"kind": "whale",
+	"curio": "A made-up curiosity about Test Whale.",
+	"lede": "A made-up whale.",
+	"facts": [
+		{
+			"key": "status",
+			"label": "Status",
+			"value": "Invented",
+			"sources": [
+				"s1"
+			]
+		},
+		{
+			"key": "length",
+			"label": "Length",
+			"value": "24 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"status",
+		"length"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [
+		{
+			"relation": "lives_at",
+			"to_kind": "place",
+			"to_id": "test-range"
+		}
+	],
+	"type": "Whale",
+	"scientific_name": {
+		"value": "Balaena probata",
+		"sources": [
+			"s1"
+		]
+	}
+}

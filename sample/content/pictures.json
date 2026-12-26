@@ -1,0 +1,103 @@
+{
+	"reef-photo": {
+		"file": "img/sample/reef.png",
+		"title": "A reef",
+		"author_or_credit": "A photographer",
+		"licence": "CC BY 4.0",
+		"licence_id": "CC-BY-4.0",
+		"source_page_url": "https://example.org/reef",
+		"licence_url": "https://example.org/licence",
+		"sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+		"bytes": 1024,
+		"master": {
+			"sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+			"bytes": 2048,
+			"kind": "source-download"
+		}
+	},
+	"sample-diver-photo": {
+		"file": "img/sample/diver.png",
+		"title": "A made-up picture: diver",
+		"author_or_credit": "Photo © A Sample Diver",
+		"licence": "All rights reserved",
+		"licence_id": "all-rights-reserved",
+		"source_page_url": "https://example.org/diver",
+		"own": true,
+		"caption": "A made-up wreck.",
+		"master": {
+			"sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+			"bytes": 2048,
+			"kind": "camera-original"
+		}
+	},
+	"test-ship": {
+		"file": "img/sample/ship.png",
+		"title": "A made-up picture: ship",
+		"author_or_credit": "A photographer",
+		"licence": "CC BY 4.0",
+		"licence_id": "CC-BY-4.0",
+		"source_page_url": "https://example.org/ship",
+		"licence_url": "https://example.org/licence",
+		"sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+		"caption": "The made-up ship.",
+		"focal": [
+			0.5,
+			0.4
+		],
+		"score": 8,
+		"model_score": 7.5,
+		"picked": "2026-01-02",
+		"why": "The only one.",
+		"subject": "A ship",
+		"image_url": "https://example.org/ship.png",
+		"non_commercial": false,
+		"no_derivatives": false,
+		"rejected": [
+			{
+				"page": "https://example.org/r1",
+				"score": 2,
+				"reason": "Dark."
+			},
+			{
+				"page": "https://example.org/r2",
+				"reason": "Small."
+			}
+		],
+		"master": {
+			"sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+			"bytes": 2048,
+			"kind": "site-largest"
+		}
+	},
+	"test-ship-deck": {
+		"file": "img/sample/ship-deck.png",
+		"title": "A made-up picture: ship-deck",
+		"author_or_credit": "A photographer",
+		"licence": "CC BY-NC 4.0",
+		"licence_id": "CC-BY-NC-4.0",
+		"source_page_url": "https://example.org/ship-deck",
+		"licence_url": "https://example.org/licence",
+		"sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+		"non_commercial": true,
+		"no_master": "The made-up master was never kept."
+	},
+	"test-expedition-photo": {
+		"file": "img/sample/expedition.png",
+		"title": "File:Made up expedition.jpg",
+		"author_or_credit": "A photographer",
+		"licence": "Public domain",
+		"licence_id": "public-domain",
+		"source_page_url": "https://example.org/expedition",
+		"sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+	},
+	"test-agency-photo": {
+		"file": "img/sample/missing-agency.png",
+		"title": "A made-up picture: missing-agency",
+		"author_or_credit": "A photographer",
+		"licence": "CC BY 4.0",
+		"licence_id": "CC-BY-4.0",
+		"source_page_url": "https://example.org/missing-agency",
+		"licence_url": "https://example.org/licence",
+		"sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+	}
+}

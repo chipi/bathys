@@ -10,6 +10,10 @@
     "additionalProperties": false,
     "properties": {
       "file": { "$ref": "bathys:common#/$defs/text" },
+      "sha256": { "$ref": "bathys:common#/$defs/sha256" },
+      "bytes": { "$ref": "bathys:common#/$defs/bytes" },
+      "master": { "$ref": "bathys:common#/$defs/master" },
+      "no_master": { "$ref": "bathys:common#/$defs/text" },
       "aspect": { "type": "number", "exclusiveMinimum": 0 },
       "style": { "$ref": "bathys:common#/$defs/text" },
       "date": { "$ref": "bathys:common#/$defs/date" },

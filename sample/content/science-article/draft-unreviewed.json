@@ -1,0 +1,71 @@
+{
+	"id": "draft-unreviewed",
+	"section": "temperature",
+	"title": "Test draft that no reviewer read",
+	"state": "full",
+	"line": "A made-up line about test draft that no reviewer read.",
+	"short": [
+		"It is made up.",
+		"It tests a page.",
+		"It says nothing true."
+	],
+	"parts": [
+		{
+			"h": "Part 1",
+			"ps": [
+				"A made-up paragraph, number 1."
+			]
+		},
+		{
+			"h": "Part 2",
+			"ps": [
+				"A made-up paragraph, number 2."
+			]
+		},
+		{
+			"h": "Part 3",
+			"ps": [
+				"A made-up paragraph, number 3."
+			]
+		},
+		{
+			"h": "Part 4",
+			"ps": [
+				"A made-up paragraph, number 4."
+			]
+		},
+		{
+			"h": "Part 5",
+			"ps": [
+				"A made-up paragraph, number 5."
+			]
+		}
+	],
+	"terms": [
+		"gl-reef"
+	],
+	"more": [
+		"test-light",
+		"test-planned-current"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		},
+		{
+			"id": "s2",
+			"label": "Test source",
+			"url": "https://example.org/second",
+			"kind": "report"
+		}
+	],
+	"reviewed": false,
+	"hero": {
+		"picture": "reef-photo",
+		"alt": "A reef",
+		"caption": "A draft's caption"
+	}
+}

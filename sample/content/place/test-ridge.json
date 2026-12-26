@@ -1,0 +1,31 @@
+{
+	"id": "test-ridge",
+	"name": "Test Ridge",
+	"kind": "ridge",
+	"curio": "A made-up curiosity about Test Ridge.",
+	"lede": "A made-up ridge too long to pin to a point.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [],
+	"where": "Right across the test sea",
+	"no_position": "It runs right across the test sea, so it has no single position."
+}

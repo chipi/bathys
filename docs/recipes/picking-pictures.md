@@ -2,6 +2,10 @@
 
 ## Why this exists
 
+**Where things live.** In the paths here `{content}` is the content folder (`content/`, or `BATHYS_CONTENT_DIR`). A
+picture or drawing added or changed gets its stored sizes with `make pictures-sizes`, and its record the file's
+`sha256` and `bytes` and a `master` or a `no_master` reason; `make content-check` names what is missing.
+
 A card's main picture is the first thing a reader sees, and the first openly licensed picture found is rarely
 the best one. The first catalogue entries took the first picture and several were weak: a crane filling the frame
 with the submersible small beneath it, a faded snapshot with a city behind the ship, an upright drawing cut off
@@ -168,7 +172,7 @@ photograph only at 2 or below, or when there is none.
 
 ### 6. Record the choice
 
-In `content/pictures.json`, keyed by picture id, beside the credit of each picture in use: `score` (the final score),
+In `{content}/pictures.json`, keyed by picture id, beside the credit of each picture in use: `score` (the final score),
 `model_score`, `subject` (the model's sentence), `focal` (two numbers from 0 to 1), `picked` and `why` (one line, the
 person's). Rejected candidates go in `rejected`, a list on the entry's hero record: the page address, the score and the
 reason. A picture the owner flags as bad goes there too, with the owner's reason, and stays out. A record also carries

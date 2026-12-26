@@ -1,0 +1,51 @@
+{
+	"id": "test-wreck",
+	"name": "Test Wreck Marigold",
+	"kind": "wreck",
+	"curio": "A made-up curiosity about Test Wreck Marigold.",
+	"lede": "A made-up freighter on a made-up sandbank, with a hold full of tin whistles.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "18 to 24 m",
+			"sources": [
+				"s1"
+			]
+		},
+		{
+			"key": "built",
+			"label": "Built",
+			"value": "1921",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth",
+		"built"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [],
+	"where": "Test sea, off Sample Point",
+	"position": {
+		"lon": 12.5,
+		"lat": -8.25,
+		"precision": "approximate",
+		"sources": [
+			"s1"
+		]
+	},
+	"pic": "sample-diver-photo",
+	"depth_m": 24,
+	"why": "Invented so that a wreck has a page.",
+	"data": "No data set is measured here."
+}

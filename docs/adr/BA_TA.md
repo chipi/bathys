@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.41 · 2026-12-26  
+> **Status** · v0.43 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -347,17 +347,40 @@ platform's search (`server/app.py:315-316`, `search/capability.py:34`).
 
 ### picture-ladder
 
-`scripts/picture_ladder.py`, which `web/scripts/pictures.mjs` runs after it
-brings the pictures. Beside each served picture it writes WebP copies 320,
-480, 960, 1200 and 1600 pixels wide, never wider than the picture, at quality
-80, and it writes the size of each picture to `web/src/lib/pictures.gen.json`.
-The components name the copies in `srcset` and give every `img` its width and
+`scripts/picture_ladder.py`, run by `make pictures-sizes` when a picture is
+added or changed. Beside each picture a record names, in the pictures folder, it
+writes WebP copies 320, 480, 960, 1200 and 1600 pixels wide, never wider than
+the picture, at quality 80, and in `img/ladder.json` the picture's SHA-256, its
+size and the widths made. Every size is made once and kept with the pictures
+(D221). A build encodes nothing: `web/scripts/pictures.mjs` copies the pictures
+and their sizes to `web/static/media/` and writes
+`web/src/lib/pictures.gen.json`, and needs no Pillow. A picture whose sizes are
+missing, or whose checksum is no longer the recorded one, is named by the build
+step and faulted by the content check, and the site shows the original. The
+components name the copies in `srcset` and give every `img` its width and
 height; the one main picture of a page loads first. The picture itself is the
-`src` and is not changed. A copy carries the credit and licence of its
-picture: it is the same picture, resized and re-encoded. Copies and manifest
-are ignored by git. A second run makes only what is older than its picture.
-Without Pillow, or in a build that did not run the step, the pages show the
-originals and state no size. In place.
+`src` and is not changed. A copy carries the credit and licence of its picture:
+it is the same picture, resized and re-encoded. In the public repository the
+copies and the index are ignored by git. In place.
+
+### content-store
+
+`scripts/content_store.py`, run as four make targets (RFC-019, slices 3 and 4).
+It reads the addresses of the content, pictures and masters repositories and the
+sibling folders they are cloned into from `.content-store.env`, which git
+ignores, or from the environment; `.content-store.env.example` names the
+settings. With no address set there is no store.
+
+| Command | What it does |
+|---|---|
+| `make content-pull` | Clones the content and pictures repositories where absent; fast-forwards the content; brings the pictures to the tree the content records; checks each served file against its record. Refuses uncommitted work and unpushed pictures. Never touches the masters |
+| `make content-push` | Checks the records, the stored files and the content on this machine, then pushes masters (with `git lfs push`, asking the LFS batch interface for every master a record names), pictures, and content with the pictures tree |
+| `make content-verify` | Clones the pictures repository afresh, compares its tree and every checksum with the content, and asks for every master without downloading it |
+| `make pictures-remake` | Replaces the history of the pictures repository on the remote with one commit of the current files, pushed in parts to a side branch before `main` moves |
+
+The line that fixes the served files is `pictures.tree` in the content folder:
+the git tree id of `img/` in the pictures repository, written by the push.
+Built; the repositories are not yet where content is written (RFC-019, slice 7).
 
 ### translation-step
 
@@ -982,6 +1005,8 @@ Six single files stand at the root, each with a schema: `glossary.json`,
 `pictures.json`, `graphics.json`, `order.json`, `lens.json` and
 `data-views.json`. The import reads none of them; the check and the web build
 read those that exist.
+Beside them stand two files of the content store (§components/content-store):
+`pictures.exempt.json` and, once a push has written it, `pictures.tree`.
 
 | Shape | Place under `content/` | Today, 2026-12-26 | A fact, for D11, is |
 |---|---|---|---|
@@ -1156,6 +1181,25 @@ Without it, as `make release-check` runs it, the **release check** also refuses
 A planned science article and a science section with no 101 are not asked for a
 review.
 
+With the source check on or off, the script also holds the content to what its
+own `checks.json` declares, where it has one: a least number of records of a
+kind, the values of named fields, the verdicts of each story and the like. These
+are facts of one body of content and not of every valid one, so no test states
+them (RFC-019).
+
+#### The sample and the two bodies of content
+
+`sample/` is a body of made-up content laid out as a content checkout is, with
+no picture file: `web/scripts/sample-pictures.mjs` draws placeholders. A
+coverage test (`scripts/tests/test_sample_coverage.py`) walks the schemas and
+fails when a kind, a property or a listed value never appears in it, or an
+optional property is never absent. The test suite runs on the real content and
+on the sample, each named by the settings above; a test takes the records it
+needs by what they are, and what is true of one body only is in its
+`checks.json`. The fixtures of tests that plant a fault are copies of the
+sample. The CI workflows run the suite on the real content; none runs it on the
+sample.
+
 The Content workflow (`.github/workflows/content.yml`) runs both: `make
 content-check`, with the source check off, and then `make release-check`, with
 it on (D142). It runs on a push or a pull request to `main` that touches
@@ -1254,6 +1298,31 @@ The file shapes of guided tours belong to RFC-008, after V1.
 | Graphics, served (`content/graphics.json`; see "Graphics record"), keyed by graphic id | `file`, `aspect`, `style`, `date`, `tool`, `reference` | `name`, `sci`, `look`, `labels`, `note`, `length_m`, `modifications` (ADR-008) |
 | Graphics, not served (`docs/recipes/house-graphics-records.json`, beside the recipe), keyed by graphic id | `prompt` (the brief), `check` (the check note), `checked_by` (the checker), `model`, `job_id` (the job), `modifications`, `reference` | none |
 
+#### Stored files
+
+Every picture and drawing record also says what is stored (RFC-019, slice 3).
+The fields are optional in the schemas; where the pictures folder holds the
+index of the stored sizes and the content holds `pictures.exempt.json`, the
+content check requires them.
+
+| Field | Type | What it is |
+|---|---|---|
+| `sha256` | 64 hex characters | The served file's checksum |
+| `bytes` | integer | The served file's size |
+| `master` | `{sha256, bytes, kind}` | The master's checksum, which is also its LFS object id, its size, and `camera-original`, `site-largest`, `source-download` or `generated` |
+| `no_master` | string | In place of `master`: why there is none |
+
+A record has `master` or `no_master`, never both. A file under `img/` in the
+pictures folder has a record or an entry in `pictures.exempt.json`, keyed by its
+path, with `class` (`render`, `mock-up` or `unused`) and `reason`; an entry
+names a file that is there. The sizes and their index need neither. The check
+also faults a record whose file is absent, a checksum or size that differs, and
+stored sizes that are missing or stale. Without a pictures folder of that kind
+it says `not checked: no pictures` and passes these rules over.
+A body of content whose `checks.json` declares `records_complete` has these
+fields asked of every record with or without the files, and one that declares
+`pictures_exempt` fails without its list; the real content declares both.
+
 #### Graphics record
 
 Two records under one graphic id (D12, D49; house-graphics recipe). The served
@@ -1271,6 +1340,7 @@ one is `graphics.json`; the other stays beside the recipe,
 | `name`, `sci`, `look`, `note` | no | string |
 | `labels` | no | list of `[x, y, title, text]`, x and y in percent, or of `[title, text]`. A label needs no position: the page shows it as a titled line above the drawing (D113) |
 | `length_m` | no | number |
+| `sha256`, `bytes`, `master`, `no_master` | no | See "Stored files" |
 | `modifications` | no | string[]. The recipe puts it in the served record; no served record has it, and RFC-007 §6 does not list it |
 
 The record beside the recipe holds `prompt`, `check`, `checked_by`, `model`,
@@ -1828,6 +1898,11 @@ RFC row here.
 
 ## Changelog
 
+- v0.43 · 2026-12-26 · §contracts/curated-files: the made-up sample under `sample/`, its coverage test, the one
+  suite on two bodies of content and the `checks.json` of each (RFC-019, slice 5).
+- v0.42 · 2026-12-26 · §components/picture-ladder: the sizes are made once and stored beside the pictures, and a
+  build encodes nothing (D221). §components/content-store: the four commands. §contracts/curated-files: the stored
+  checksums, sizes and masters, the exemption list and the pictures tree (RFC-019, slices 3 and 4).
 - v0.41 · 2026-12-26 · §contracts/curated-files: the five settable folders content, schemas, source packs and
   pictures are read from, defaults unchanged (RFC-019, slice 2); the schemas move from `content/_schema/` to
   `schema/`. §contracts/curated-import and §components/web-app follow. §map: ADR-017 and ADR-019 name the old path.

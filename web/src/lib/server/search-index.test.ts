@@ -3,14 +3,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { render } from 'svelte/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { contentDir } from '#roots';
 import { loader } from '#lib/search/load.ts';
 import { grouped, match } from '#lib/search/match.ts';
 import { snippet } from '#lib/search/snippet.ts';
 import { load } from '../../routes/data/+page.server';
 import Sources from '../../routes/data/+page.svelte';
-
-const CONTENT = contentDir();
+import { all, checks, CONTENT, first as pick, read } from '../../../tests/body';
 
 vi.mock('$app/env', () => ({ building: true }));
 
@@ -74,7 +72,7 @@ const pagesOf = (records: { h: string }[]) =>
 
 afterAll(() => vi.unstubAllEnvs());
 
-describe('the index of the real content', () => {
+describe('the index of the content', () => {
 	let real: Build;
 
 	beforeAll(async () => {
@@ -84,7 +82,7 @@ describe('the index of the real content', () => {
 	it('holds every page a visitor can reach, and no other', async () => {
 		const pages = await reachable();
 
-		expect(pages.length).toBeGreaterThan(50);
+		expect(pages.length).toBeGreaterThan(checks().pages_over);
 		expect(pagesOf(real.records)).toEqual(pages);
 	}, 60_000);
 
@@ -96,37 +94,11 @@ describe('the index of the real content', () => {
 		);
 	});
 
-	it.each([
-		['alvin', '/atlas/asset/alvin'],
-		['WHOI', '/atlas/organization/whoi'],
-		['Sphyrna lewini', '/atlas/species/scalloped-hammerhead'],
-		['sphyrna', '/atlas/species/scalloped-hammerhead'],
-		['Congloue', '/atlas/place/grand-congloue'],
-		['galapag hammer', '/atlas/place/galapagos-hammerheads'],
-		['okean', '/atlas/asset/okeanos-explorer'],
-		['falkor', '/atlas/asset/falkor-too'],
-		['Lucky Strike', '/atlas/place/lucky'],
-		['challenger deep', '/atlas/place/challenger'],
-		['Trieste', '/atlas/asset/trieste'],
-		['anomaly', '/science#gl-anomaly'],
-		['thermocline', '/science#gl-thermocline'],
-		['chemosynth', '/science#gl-chemosynthesis'],
-		['autonomous underwater vehicle', '/science#gl-auv'],
-		['marine heatwaves', '/science/temperature/heatwaves'],
-		['why did the common murres', '/stories/murres'],
-		['following the bloom', '/atlas/place/blue-whales/story'],
-		['library', '/library']
-	])('puts the page asked for by "%s" first', (query, address) => {
+	it.each(checks().search_first)('puts the page asked for by "%s" first', (query, address) => {
 		expect(real.find(query)[0]?.hits[0].record.h).toBe(address);
 	});
 
-	it.each([
-		['hundredweight', '/atlas/mission/challenger-expedition'],
-		['astronaut', '/stories/sealab'],
-		['capelin', '/stories/murres'],
-		['luciferin', '/science/light/bioluminescence'],
-		['gannets', '/atlas/place/sardine-run/story']
-	])(
+	it.each(checks().search_passage)(
 		'finds "%s", a word of the text alone, with the passage that holds it',
 		async (word, address) => {
 			const [first] = real.find(word)[0].hits;
@@ -155,6 +127,16 @@ describe('the index of the real content', () => {
 
 describe('content of our own', () => {
 	let root: string;
+	type Written = { id: string; section: string; state: string };
+	const [kept, held] = all<{ id: string }>('feature-article').map((one) => one.id);
+	const full = all<Written>('science-article').filter((one) => one.state === 'full');
+	const [told, silent] = pick('science section with two full articles', full, (one) =>
+		full.some((other) => other !== one && other.section === one.section)
+	)
+		? full.filter((one, _, list) => list.filter((o) => o.section === one.section).length > 1)
+		: [];
+	const story = read<{ lead_story: string }>('order').lead_story;
+	const address = (article: Written) => `/science/${article.section}/${article.id}`;
 
 	function change<T>(path: string, edit: (document: T) => void) {
 		const file = join(root, path);
@@ -169,17 +151,17 @@ describe('content of our own', () => {
 	beforeAll(() => {
 		root = mkdtempSync(join(tmpdir(), 'search-content-'));
 		cpSync(CONTENT, root, { recursive: true });
-		change('feature-article/blue-whales.json', (d: Article) => (d.reviewed = REVIEW));
-		change('feature-article/gray-whales.json', (d: Article) => {
+		change(`feature-article/${kept}.json`, (d: Article) => (d.reviewed = REVIEW));
+		change(`feature-article/${held}.json`, (d: Article) => {
 			d.reviewed = false;
 			d.body.push({ type: 'p', text: 'The last block says zyzzyva.' });
 		});
-		change('science-article/sst.json', (d: Article) => {
+		change(`science-article/${told.id}.json`, (d: Article) => {
 			d.reviewed = REVIEW;
 			d.parts.at(-1)!.ps = [...(d.parts.at(-1)!.ps ?? []), 'The last part says quetzalcoatl.'];
 		});
-		change('science-article/heatwaves.json', (d: Article) => (d.reviewed = false));
-		change('story/vents.json', (d: Told) =>
+		change(`science-article/${silent.id}.json`, (d: Article) => (d.reviewed = false));
+		change(`story/${story}.json`, (d: Told) =>
 			d.chapters.at(-1)!.ps.push('The last chapter says xyloglot.')
 		);
 	});
@@ -190,9 +172,9 @@ describe('content of our own', () => {
 		const { find } = await build({ BATHYS_CONTENT_DIR: root, BATHYS_RELEASE: '' });
 		const first = (word: string) => find(word)[0]?.hits[0].record.h;
 
-		expect(first('zyzzyva')).toBe('/atlas/place/gray-whales/story');
-		expect(first('quetzalcoatl')).toBe('/science/temperature/sst');
-		expect(first('xyloglot')).toBe('/stories/vents');
+		expect(first('zyzzyva')).toBe(`/atlas/place/${held}/story`);
+		expect(first('quetzalcoatl')).toBe(address(told));
+		expect(first('xyloglot')).toBe(`/stories/${story}`);
 	}, 60_000);
 
 	it('holds in a release no page that the release withholds, and no word of one', async () => {
@@ -200,12 +182,12 @@ describe('content of our own', () => {
 
 		expect(pagesOf(records)).toEqual(await reachable());
 		const addresses = records.map((record) => record.h);
-		expect(addresses).toContain('/atlas/place/blue-whales/story');
-		expect(addresses).not.toContain('/atlas/place/gray-whales/story');
-		expect(addresses).toContain('/science/temperature/sst');
-		expect(addresses).not.toContain('/science/temperature/heatwaves');
+		expect(addresses).toContain(`/atlas/place/${kept}/story`);
+		expect(addresses).not.toContain(`/atlas/place/${held}/story`);
+		expect(addresses).toContain(address(told));
+		expect(addresses).not.toContain(address(silent));
 		expect(find('zyzzyva')).toEqual([]);
-		expect(find('quetzalcoatl')[0].hits[0].record.h).toBe('/science/temperature/sst');
+		expect(find('quetzalcoatl')[0].hits[0].record.h).toBe(address(told));
 	}, 60_000);
 });
 

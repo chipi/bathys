@@ -13,6 +13,7 @@ from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import content_store  # noqa: E402
 import roots  # noqa: E402
 
 SINGLE_FILES = ("glossary", "pictures", "graphics", "order", "lens", "data-views")
@@ -35,7 +36,23 @@ GROUPS = (
     ("review", "pieces not reviewed"),
     ("piece", "pieces with no source"),
     ("licence", "missing picture licence fields"),
+    ("store", "stored file faults"),
+    ("check", "declared facts not held"),
 )
+# The facts that are true of one body of content and not of every valid one: its checks.json
+# declares them. `web` is read by the web tests.
+CHECKS = (
+    "minimum",
+    "pins",
+    "story_verdicts",
+    "feature_articles_with_size",
+    "figures_asked",
+    "pictures_exempt",
+    "records_complete",
+    "web",
+)
+# The "See it now" labels a route serves, and the figure each asks for.
+MEASURED = roots.REPO / "web/src/lib/components/science/measured.json"
 
 
 def load(path, faults, where):
@@ -423,6 +440,92 @@ class Check:
     def data_views(self, where, document):
         self.repeated(where, "view id", [view["id"] for view in document])
 
+    def records(self, kind):
+        return {i: d for (k, i), d in self.entries.items() if k == kind and d is not None}
+
+    def held(self, message):
+        self.fault("content/checks.json", message, "check")
+
+    def declared(self):
+        path = self.content / "checks.json"
+        if not path.is_file():
+            return
+        checks = load(path, self.faults, "content/checks.json")
+        if checks is None:
+            return
+        for name in sorted(set(checks) - set(CHECKS)):
+            self.held(f"'{name}' is no check")
+        for kind, least in checks.get("minimum", {}).items():
+            if len(self.records(kind)) < least:
+                self.held(f"{len(self.records(kind))} records of {kind}, fewer than {least}")
+        for pin in checks.get("pins", []):
+            self.pin(pin)
+        if "story_verdicts" in checks:
+            found = {
+                ident: sum(len(c.get("verdicts", [])) for c in story["chapters"])
+                for ident, story in self.records("story").items()
+            }
+            found = {ident: n for ident, n in found.items() if n}
+            wanted = checks["story_verdicts"]
+            for ident in sorted(found.keys() | wanted.keys()):
+                if found.get(ident) != wanted.get(ident):
+                    self.held(
+                        f"story/{ident}: {found.get(ident, 0)} verdicts, "
+                        f"declared {wanted.get(ident, 0)}"
+                    )
+        if "feature_articles_with_size" in checks:
+            places = self.records("place")
+            sized = sum("size" in places.get(i, {}) for i in self.records("feature-article"))
+            if sized != checks["feature_articles_with_size"]:
+                self.held(
+                    f"{sized} feature articles have a length, "
+                    f"declared {checks['feature_articles_with_size']}"
+                )
+        if checks.get("pictures_exempt") and not (self.content / content_store.EXEMPT).is_file():
+            self.held(f"there is no {content_store.EXEMPT}")
+        if checks.get("records_complete"):
+            self.complete()
+        if "figures_asked" in checks:
+            measured = json.loads(MEASURED.read_text(encoding="utf-8"))
+            articles = self.records("science-article")
+            for figure, idents in checks["figures_asked"].items():
+                for ident in idents:
+                    rows = (articles.get(ident, {}).get("live") or {}).get("rows", [])
+                    if figure not in {measured.get(row["label"]) for row in rows}:
+                        self.held(f"science-article/{ident} asks for no '{figure}'")
+
+    def complete(self):
+        """Every picture and drawing record says what is stored, with or without the files."""
+        for name in ("pictures", "graphics"):
+            for ident, record in (self.singles.get(name) or {}).items():
+                missing = [field for field in ("sha256", "bytes") if field not in record]
+                if not {"master", "no_master"} & record.keys():
+                    missing.append("master or no_master")
+                for field in missing:
+                    self.held(f"content/{name}.json: {ident} has no {field}")
+
+    def pin(self, pin):
+        kind, _, ident = pin["record"].partition("/")
+        value = self.records(kind).get(ident)
+        for step in pin["at"].split("."):
+            value = value.get(step) if isinstance(value, dict) else None
+        name = f"{pin['record']} {pin['at']}"
+        if "is" in pin and value != pin["is"]:
+            self.held(f"{name} is not {pin['is']!r}")
+        if "holds" in pin and pin["holds"] not in (value or ""):
+            self.held(f"{name} does not hold {pin['holds']!r}")
+
+    def store(self, pictures):
+        """The rules of the content store (RFC-019): records, stored files and their sizes."""
+        content = self.content
+        # A record file that did not load is a fault already, and nothing can be held against it.
+        if any(self.singles.get(name, {}) is None for name in ("pictures", "graphics")):
+            return
+        if not content_store.has_store(content, pictures):
+            print("store: not checked: no pictures", file=sys.stderr)
+        for where, message in content_store.store_faults(content, pictures):
+            self.fault(where, message, "store")
+
     def run(self):
         self.read_all()
         for (kind, stem), document in self.entries.items():
@@ -438,6 +541,7 @@ class Check:
         for name, document in self.singles.items():
             if document is not None:
                 getattr(self, name.replace("-", "_"))(f"content/{name}.json", document)
+        self.declared()
 
     def summary(self):
         counts = ", ".join(f"{label} {self.counts[group]}" for group, label in GROUPS)
@@ -465,6 +569,7 @@ def main():
     roots.report(content=content, research=research)
     check = Check(content, strict=not args.no_source_check, research=research)
     check.run()
+    check.store(roots.pictures_dir())
     for line in check.faults:
         print(line)
     print(check.summary())

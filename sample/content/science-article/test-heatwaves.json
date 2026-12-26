@@ -1,0 +1,93 @@
+{
+	"id": "test-heatwaves",
+	"section": "temperature",
+	"title": "Test heatwaves",
+	"state": "full",
+	"line": "A made-up line about test heatwaves.",
+	"short": [
+		"It is made up.",
+		"It tests a page.",
+		"It says nothing true."
+	],
+	"parts": [
+		{
+			"h": "Part 1",
+			"ps": [
+				"A made-up paragraph, number 1."
+			]
+		},
+		{
+			"h": "Part 2",
+			"ps": [
+				"A made-up paragraph, number 2."
+			]
+		},
+		{
+			"h": "Part 3",
+			"ps": [
+				"A made-up paragraph, number 3."
+			]
+		},
+		{
+			"h": "Part 4",
+			"ps": [
+				"A made-up paragraph, number 4."
+			]
+		},
+		{
+			"h": "Part 5",
+			"ps": [
+				"A made-up paragraph, number 5."
+			]
+		}
+	],
+	"terms": [
+		"gl-reef"
+	],
+	"more": [
+		"test-light",
+		"test-planned-current"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		},
+		{
+			"id": "s2",
+			"label": "Test source",
+			"url": "https://example.org/second",
+			"kind": "report"
+		}
+	],
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	},
+	"live": {
+		"h": "See it now",
+		"rows": [
+			{
+				"label": "Ocean area in a marine heatwave a week ago, 60°S to 60°N, against 1982–2011"
+			},
+			{
+				"label": "Heat below the test surface"
+			}
+		],
+		"links": [
+			{
+				"kind": "view",
+				"id": "pulse-heatwaves"
+			}
+		]
+	},
+	"relations": [
+		{
+			"relation": "explains",
+			"to_kind": "place",
+			"to_id": "test-seamount"
+		}
+	]
+}

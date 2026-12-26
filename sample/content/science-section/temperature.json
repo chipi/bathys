@@ -1,0 +1,29 @@
+{
+	"id": "temperature",
+	"name": "Test Temperature",
+	"line": "Made-up matters of test temperature.",
+	"tool": null,
+	"articles": [
+		"test-sst",
+		"test-heatwaves",
+		"baselines",
+		"draft-unreviewed",
+		"test-planned-current"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	},
+	"checked": {
+		"on": "2026-01-02",
+		"by": "a test"
+	}
+}

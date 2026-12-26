@@ -3,7 +3,6 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { render } from 'svelte/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { contentDir } from '#roots';
 import { served } from '#lib/components/atlas/routes.ts';
 import Article from '#lib/components/feature/Article.svelte';
 import { drawScale, lengthText } from '#lib/components/feature/scale.ts';
@@ -15,8 +14,7 @@ import { feature } from '#lib/strings/index.ts';
 import { entryView } from '../../../views.server';
 import { entries, load } from './+page.server';
 import { articleView, type FeaturePlace } from './view.server';
-
-const CONTENT = contentDir();
+import { all, CONTENT, first } from '../../../../../../tests/body';
 
 vi.mock('$app/env', () => ({ building: true }));
 
@@ -31,6 +29,9 @@ const files: File[] = readdirSync(folder).map((name) =>
 	JSON.parse(readFileSync(`${folder}/${name}`, 'utf8'))
 );
 const graphics = JSON.parse(readFileSync(`${CONTENT}/graphics.json`, 'utf8'));
+
+// The article a changed copy is rendered from.
+const SOME = files[0].id;
 
 const escaped = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 
@@ -66,9 +67,14 @@ describe('feature articles', () => {
 		expect(made.map((e) => `${e.kind}/${e.id}`).sort()).toEqual(
 			files.map((f) => `place/${f.id}`).sort()
 		);
+		const without = first(
+			'place with no feature article',
+			all<{ id: string }>('place'),
+			(place) => !files.some((file) => file.id === place.id)
+		);
 		for (const params of [
-			{ kind: 'place', id: 'thistlegorm' },
-			{ kind: 'asset', id: 'gray-whales' }
+			{ kind: 'place', id: without.id },
+			{ kind: 'asset', id: SOME }
 		]) {
 			expect(() => load({ params } as Parameters<typeof load>[0])).toThrow();
 		}
@@ -89,7 +95,7 @@ describe('feature articles', () => {
 
 	it('draws the length each place records on one ruler with the diver', () => {
 		const sized = files.map((f) => place(f.id)).filter((p) => p.size);
-		expect(sized).toHaveLength(8);
+		expect(sized.length).toBeGreaterThan(0);
 		for (const found of sized) {
 			const root = media(`sil-${found.route}`, 'diver');
 			const [length] = found.size!;
@@ -116,18 +122,16 @@ describe('feature articles', () => {
 	});
 
 	it('says it is not reviewed exactly when the file says so', () => {
-		expect(html(fixture('gray-whales', { reviewed: false }))).toContain(feature.notReviewed);
-		const done = html(
-			fixture('gray-whales', { reviewed: { on: '2026-12-25', file: 'review.md' } })
-		);
+		expect(html(fixture(SOME, { reviewed: false }))).toContain(feature.notReviewed);
+		const done = html(fixture(SOME, { reviewed: { on: '2026-12-25', file: 'review.md' } }));
 		expect(done).not.toContain(feature.notReviewed);
 		expect(done).toContain('Reviewed on 25 December 2026.');
 	});
 
 	it('lists the sources of the place', () => {
-		expect(view('blue-whales').sources.map((s) => s.url)).toEqual(
-			place('blue-whales').sources.map((s) => s.url)
-		);
+		for (const { id } of files) {
+			expect(view(id).sources.map((s) => s.url)).toEqual(place(id).sources.map((s) => s.url));
+		}
 	});
 
 	it('links only to pages that are served, and back to its entry', () => {

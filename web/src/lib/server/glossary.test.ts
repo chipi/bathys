@@ -7,7 +7,14 @@ afterEach(removeCopies);
 describe('glossary', () => {
 	it('reads the terms and the Lens words', () => {
 		fixtureContent();
-		expect(glossary().map((t) => t.id)).toEqual(['gl-reef', 'gl-coral']);
+		expect(glossary().map((t) => t.id)).toEqual([
+			'gl-reef',
+			'gl-coral',
+			'gl-eddy',
+			'gl-test-heatwave',
+			'gl-kelp',
+			'gl-buoy'
+		]);
 		expect(lensTerms()[0]).toMatchObject({ term: 'gl-reef', match: ['reefs?'] });
 	});
 

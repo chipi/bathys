@@ -2,6 +2,12 @@
 
 ## Why this exists
 
+**Where things live.** In the paths here `{content}` is the content folder (`content/`, or `BATHYS_CONTENT_DIR`),
+`{research}` is the source packs and reviews (`docs/research/`, or `BATHYS_RESEARCH_DIR`) and `{pictures}` is the
+pictures folder (`web/mockup/`, or `BATHYS_PICTURES_DIR`). A picture or drawing added or changed gets its stored sizes
+with `make pictures-sizes`, and its record the file's `sha256` and `bytes` and a `master` or a `no_master` reason;
+`make content-check` names what is missing.
+
 Science is an encyclopedia for anyone from 7 to 77: eleven science sections, each opened by its 101, each holding
 science articles (owner, 2026-12-25 and 2026-12-26, D177). Every science article has one shape, so that some sixty of
 them read as one work and a writer who has never seen the others can add one. This recipe is the order of work that fills the
@@ -14,12 +20,12 @@ article: "Blue whale" is the Atlas, "How whales dive deep" is Science.
 
 | Step | Output | Where it lives |
 |---|---|---|
-| 1. Place it | Its science section, its id, its title | `content/science-section/<section>.json` |
-| 2. Source pack | Facts with a source and a read-mark each | `docs/research/YYYY-MM-DD-science-article-<id>.md` |
-| 3. Write | The article in the one shape | `content/science-article/<id>.json` |
-| 4. Pictures | One opening picture; up to two figures; a diagram by code | `web/static/media/`, `content/pictures.json` or the two graphics records |
+| 1. Place it | Its science section, its id, its title | `{content}/science-section/<section>.json` |
+| 2. Source pack | Facts with a source and a read-mark each | `{research}/YYYY-MM-DD-science-article-<id>.md` |
+| 3. Write | The article in the one shape | `{content}/science-article/<id>.json` |
+| 4. Pictures | One opening picture; up to two figures; a diagram by code | `{pictures}/img/`, `{content}/pictures.json` or the two graphics records |
 | 5. Links both ways | "See it now", the Atlas, the words, the way on | The article's `live`, `relations`, `terms` and `more` |
-| 6. Scientific review | A review file, every mark resolved | `docs/research/…-review.md` |
+| 6. Scientific review | A review file, every mark resolved | `{research}/…-review.md` |
 | 7. Checks | No page error, no overflow, the content, web and docs checks | See Verification |
 
 An article is not finished until step 6 is done by someone who did not write it.
@@ -28,8 +34,8 @@ Who does what when the writing is delegated.
 
 | Who | Does | Files |
 |---|---|---|
-| The writer | Steps 1 to 3 and 7; the article's own links of step 5; the briefs for the pictures, with each explainer's alt text, marks, key and caption filled into `figs` | The pack, `content/science-article/<id>.json`, the research README, `mkdocs.yml` |
-| The coordinating session | The pictures, because they cost credits; new glossary terms; the links back from data views, Atlas entries and the Science Lens; sending the article to a reviewer | `web/static/media/`, the two graphics records, `content/lens.json`, `content/data-views.json`, BA-00 |
+| The writer | Steps 1 to 3 and 7; the article's own links of step 5; the briefs for the pictures, with each explainer's alt text, marks, key and caption filled into `figs` | The pack, `{content}/science-article/<id>.json`, the research README, `mkdocs.yml` |
+| The coordinating session | The pictures, because they cost credits; new glossary terms; the links back from data views, Atlas entries and the Science Lens; sending the article to a reviewer | `{pictures}/img/`, the two graphics records, `{content}/lens.json`, `{content}/data-views.json`, BA-00 |
 | The reviewer | Step 6 | The review file |
 
 The writer lists in the pack what it needs from the coordinating session: terms to add to the glossary, links back
@@ -39,13 +45,13 @@ to make. A picture that is not made yet has no `picture` (or the article has no 
 
 ### 1. Place it
 
-Take a title that has a file in `content/science-article/` with `state: "planned"`. Keep its id and its
+Take a title that has a file in `{content}/science-article/` with `state: "planned"`. Keep its id and its
 section. A new title needs the owner's word; a title that names one animal or one place belongs in the Atlas.
 
 ### 2. The source pack
 
-Write the pack before the article, as `docs/research/YYYY-MM-DD-science-article-<id>.md`, and list it in
-`docs/research/README.md` and in the Research part of `mkdocs.yml`. Ask for the same parts every time:
+Write the pack before the article, as `{research}/YYYY-MM-DD-science-article-<id>.md`, and list it in
+`{research}/README.md` and, while the source packs are in this repository, in the Research part of `mkdocs.yml`. Ask for the same parts every time:
 
 - In one line, and a version a seven-year-old follows that is still true.
 - What it is, exactly: the definition in its authors' words, with its numbers.
@@ -75,7 +81,7 @@ examples of different kinds; the table's note then says they are.
 
 ### 3. Write it in the one shape
 
-Each science article is one file, `content/science-article/<id>.json`, so several can be written at once. Its
+Each science article is one file, `{content}/science-article/<id>.json`, so several can be written at once. Its
 shape is `schema/science-article.schema.json`, and its section lists its id in `articles`.
 
 ```json
@@ -108,8 +114,8 @@ shape is `schema/science-article.schema.json`, and its section lists its id in `
 read it that day. No page shows the date. A source nobody opened that day gets none, and `make todo` counts the
 sources without one.
 
-`picture`, in `hero` and in a figure, is the id of a photograph in `content/pictures.json` or of a drawing in
-`content/graphics.json`. The page looks at which file holds it: a photograph gets its credit line, a drawing
+`picture`, in `hero` and in a figure, is the id of a photograph in `{content}/pictures.json` or of a drawing in
+`{content}/graphics.json`. The page looks at which file holds it: a photograph gets its credit line, a drawing
 "Bathys illustration". One id is in one of the two files, never both; the build stops on an id in both. A figure
 that is a photograph may have empty `marks` and `keys`.
 
@@ -122,7 +128,7 @@ with its alt text and caption, empty `marks` and `keys`, and no `picture`. A `pl
   whether it is changing, how we know and what we cannot see, what is still argued.
 - Plain words first. A term is used once it has been said in plain words, and it is in the glossary
   (`docs/concept/BA-00-introduction.md` §7; add it there first).
-- A term's chip takes its label from `content/glossary.json`; a term not yet in the glossary is used as plain words
+- A term's chip takes its label from `{content}/glossary.json`; a term not yet in the glossary is used as plain words
   and listed in the pack for the coordinating session.
 - A quotation is word for word, with who said it and when as far as the page gives them; an institution alone is
   enough when the page names no author. A capital at its start may be changed, nothing else.
@@ -190,7 +196,7 @@ picture before using it, against the brief and against what the science says: a 
 where nature has none says so in its caption, or is drawn again.
 
 Each generated picture gets two records, as the [house graphics](house-graphics.md) recipe gives them: the served
-one in `content/graphics.json` without model, brief or job, and the full one in
+one in `{content}/graphics.json` without model, brief or job, and the full one in
 `docs/recipes/house-graphics-records.json`.
 
 ### 5. Links both ways
@@ -215,7 +221,7 @@ the pack as `…-review.md`.
 
 Every mark other than "supported" is resolved, by the replacement, a source or a cut. The article then says
 "reviewed by an independent scientific reviewer"; before that it says it is a draft. A science article is a draft
-until `reviewed` names the date and the review's file in `docs/research/`, `{ "on": "YYYY-MM-DD", "file": "…" }`;
+until `reviewed` names the date and the review's file in `{research}/`, `{ "on": "YYYY-MM-DD", "file": "…" }`;
 until then it is `false`.
 
 ### 7. Wire it in

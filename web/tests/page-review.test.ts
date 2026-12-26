@@ -2,17 +2,15 @@
 import { readFileSync } from 'node:fs';
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
-import { contentDir } from '#roots';
 import { viewAddress } from '#lib/address.ts';
 import Shot from '#lib/components/atlas/Shot.svelte';
 import Article from '#lib/components/feature/Article.svelte';
 import LineExhibit from '#lib/components/stories/LineExhibit.svelte';
-import { featureArticle } from '#lib/server/editorial.ts';
+import { featureArticles } from '#lib/server/editorial.ts';
 import { getEntry } from '#lib/server/catalogue.ts';
 import { articleView, type FeaturePlace } from '../src/routes/atlas/[kind]/[id]/story/view.server';
 import { load as credits } from '../src/routes/credits/+page.server';
-
-const CONTENT = contentDir();
+import { read as record } from './body';
 
 vi.mock('$app/env', () => ({ building: true }));
 
@@ -53,7 +51,7 @@ describe('links on the paper of a feature article', () => {
 
 describe('the opening picture of a feature article', () => {
 	it('is cropped about the focal point its record names', () => {
-		const article = featureArticle('dominica-sperm-whales')!;
+		const [article] = featureArticles();
 		const view = articleView(article, getEntry('place', article.id) as FeaturePlace);
 		const hero = { src: '/media/x.jpg', alt: 'x', credit: null };
 		const focal: [number, number] = [0.25, 0.5];
@@ -94,9 +92,7 @@ describe('a line chart of a story', () => {
 describe('a link to heatwaves', () => {
 	it('leads to the list on Pulse, since the Globe has no heatwave layer', () => {
 		expect(viewAddress('pulse-heatwaves')).toBe('/pulse#ev-h');
-		const views = JSON.parse(readFileSync(`${CONTENT}/data-views.json`, 'utf8')) as {
-			id: string;
-		}[];
+		const views = record<{ id: string }[]>('data-views');
 		expect(views.map((view) => view.id)).not.toContain('globe-heatwaves');
 	});
 });

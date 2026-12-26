@@ -1,0 +1,30 @@
+{
+	"id": "test-turtle",
+	"name": "Test Turtle",
+	"kind": "reptile",
+	"curio": "A made-up curiosity about Test Turtle.",
+	"lede": "A made-up turtle.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [],
+	"type": "Turtle"
+}

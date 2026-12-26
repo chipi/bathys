@@ -1,0 +1,38 @@
+{
+	"id": "test-now",
+	"name": "Test Now",
+	"kind": "now",
+	"curio": "A made-up curiosity about Test Now.",
+	"lede": "A made-up event of the present.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [],
+	"where": "Test sea",
+	"position": {
+		"lon": 5,
+		"lat": 5,
+		"precision": "approximate",
+		"sources": [
+			"s1"
+		]
+	}
+}

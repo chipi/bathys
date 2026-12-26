@@ -1,19 +1,26 @@
-import { readFileSync } from 'node:fs';
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
-import { contentDir } from '#roots';
 import type { Today } from '#lib/api.ts';
 import type { Asked } from '#lib/components/ui/ask.ts';
 import { anomaly, today, todayWith, unheld } from '../../../../tests/fixtures/ocean.ts';
+import { all, first, read } from '../../../../tests/body';
+import measured from './measured.json' with { type: 'json' };
 import SeeItNow from './SeeItNow.svelte';
 
-const CONTENT = contentDir();
+type Live = { h: string; rows: { label: string }[] };
+const authored = (id: string) => read<{ live: Live }>(`science-article/${id}`).live;
 
-const authored = (id: string) =>
-	JSON.parse(readFileSync(`${CONTENT}/science-article/${id}.json`, 'utf8')).live as {
-		h: string;
-		rows: { label: string }[];
-	};
+const FIGURE_OF = measured as Record<string, string>;
+const withRows = all<{ id: string; live?: Live }>('science-article').filter((one) => one.live);
+const figures = (live: Live) => live.rows.map((row) => FIGURE_OF[row.label]);
+// The article that asks for the sea's temperature and its anomaly, in that order, and nothing else.
+const SEA = first(
+	'article with the two temperature rows',
+	withRows,
+	(one) => figures(one.live!).join() === 'sst,sst_anomaly'
+).id;
+const SHARE = withRows.filter((one) => figures(one.live!)[0] === 'heatwave_area_share');
+const UNSERVED = withRows.filter((one) => figures(one.live!).some((figure) => !figure));
 
 function box(id: string, initial?: Asked<Today>) {
 	const { h, rows } = authored(id);
@@ -36,7 +43,7 @@ describe('See it now', () => {
 		const fetch = vi.fn();
 		vi.stubGlobal('fetch', fetch);
 
-		const body = box('sst');
+		const body = box(SEA);
 		vi.unstubAllGlobals();
 
 		expect(values(body)).toEqual(['unavailable', 'unavailable']);
@@ -45,7 +52,7 @@ describe('See it now', () => {
 	});
 
 	it('gives the two rows of the sea surface temperature their figures', () => {
-		const body = box('sst', answered(today));
+		const body = box(SEA, answered(today));
 		const [temperature, departure] = values(body);
 
 		expect(temperature).toContain('18.5 °C');
@@ -57,16 +64,16 @@ describe('See it now', () => {
 	});
 
 	it('marks late values, and shows none where none is held', () => {
-		for (const value of values(box('sst', answered(todayWith({ state: 'late' }))))) {
+		for (const value of values(box(SEA, answered(todayWith({ state: 'late' }))))) {
 			expect(value).toContain('late as of 10 Mar 1999');
 		}
-		const none = box('sst', answered(unheld));
+		const none = box(SEA, answered(unheld));
 		expect(values(none)).toEqual(Array(2).fill('unavailable No value is held.'));
 		expect(none).toContain('Live values are not available yet.');
 	});
 
 	it('offers one retry after a failed request', () => {
-		const body = box('sst', { phase: 'failed' });
+		const body = box(SEA, { phase: 'failed' });
 
 		expect(values(body)).toEqual([
 			'unavailable Data unavailable Try again',
@@ -75,7 +82,7 @@ describe('See it now', () => {
 	});
 
 	it('keeps the row of an omitted figure, without a number', () => {
-		const [temperature, departure] = values(box('sst', answered({ ...today, figures: [anomaly] })));
+		const [temperature, departure] = values(box(SEA, answered({ ...today, figures: [anomaly] })));
 
 		expect(temperature).toBe('unavailable No value is served.');
 		expect(departure).toContain('+0.6 °C');
@@ -92,18 +99,22 @@ describe('See it now', () => {
 		};
 		const answer = answered({ ...today, figures: [...today.figures, share] });
 
-		for (const id of ['heatwaves', 'baselines']) {
-			const [first] = values(box(id, answer));
-			expect(first, id).toContain('48.1%');
-			expect(first, id).toContain('against 1982–2011');
+		expect(SHARE.length).toBeGreaterThan(0);
+		for (const { id } of SHARE) {
+			const [share] = values(box(id, answer));
+			expect(share, id).toContain('48.1%');
+			expect(share, id).toContain('against 1982–2011');
 		}
 	});
 
 	it('leaves every row no route serves as it was', () => {
-		for (const id of ['argo', 'upwelling']) {
-			for (const value of values(box(id, answered(today)))) {
-				expect(value, id).toBe('unavailable TODO · data: measure this and show it here');
-			}
+		expect(UNSERVED.length).toBeGreaterThan(0);
+		for (const { id, live } of UNSERVED) {
+			const shown = values(box(id, answered(today)));
+			figures(live!).forEach((figure, k) => {
+				if (!figure)
+					expect(shown[k], id).toBe('unavailable TODO · data: measure this and show it here');
+			});
 		}
 	});
 });

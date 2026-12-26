@@ -2,6 +2,11 @@
 
 ## Why this exists
 
+**Where things live.** In the paths here `{content}` is the content folder (`content/`, or `BATHYS_CONTENT_DIR`) and
+`{mockup}` is the mock-up (`web/mockup/`, or `BATHYS_MOCKUP_DIR`). A picture or drawing added or changed gets its
+stored sizes with `make pictures-sizes`, and its record the file's `sha256` and `bytes` and a `master` or a
+`no_master` reason; `make content-check` names what is missing.
+
 Bathys draws its own illustrations: the animals, the scale figures, later the cutaways. They are made with an image
 model (Higgsfield) from a written brief, in a small set of fixed styles, so that a page made next year matches a page
 made today. An illustration of an animal is a claim about that animal, so each one is checked before it is used.
@@ -92,13 +97,13 @@ are in TA §contracts/curated-files and RFC-007):
 
 | Where | Served to readers | Holds |
 |---|---|---|
-| `content/graphics.json` | Yes | `file`, `aspect`, `style`, `tool` (the words "image model"), `date`, `modifications`, `reference` (file, and url and licence where there are any), and where the drawing needs them `name`, `sci`, `look`, `labels`, `note`, `length_m` |
+| `{content}/graphics.json` | Yes | `file`, `aspect`, `style`, `tool` (the words "image model"), `date`, `modifications`, `reference` (file, and url and licence where there are any), and where the drawing needs them `name`, `sci`, `look`, `labels`, `note`, `length_m` |
 | `docs/recipes/house-graphics-records.json` | No | `model`, `job_id`, `prompt` (the full brief), `check` (the check note), `checked_by` |
 
 The served file names no model, tool product or job, and carries no brief and no check note. A new drawing gets both
 records. The served shape is `schema/graphics.schema.json`, which takes no brief and no check note. A label
 is `[title, text]`; a position `[x, y, …]` in percent is allowed and no release asks for one, since the page shows a
-label as a titled line above the drawing (D113). The mock-up's `web/mockup/data/graphics.json` is not the record any
+label as a titled line above the drawing (D113). The mock-up's `{mockup}/data/graphics.json` is not the record any
 more. D-numbers are rows of the
 [owner's decisions](../wip/2026-12-24-owner-decisions.md).
 
@@ -115,7 +120,7 @@ figure with a caption and its record.
 
 ## Verification
 
-- `content/graphics.json` has a record with no brief, check note, model, product name or job id, and
+- `{content}/graphics.json` has a record with no brief, check note, model, product name or job id, and
   `make content-check` passes.
 - `docs/recipes/house-graphics-records.json` has the model, job id, brief, check note and checker under the same graphic
   id.

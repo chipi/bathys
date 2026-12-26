@@ -1,0 +1,50 @@
+{
+	"id": "test-shark",
+	"name": "Test Shark",
+	"kind": "shark",
+	"curio": "A made-up curiosity about Test Shark.",
+	"lede": "A made-up shark.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [
+		{
+			"relation": "lives_at",
+			"to_kind": "place",
+			"to_id": "test-seamount"
+		}
+	],
+	"type": "Shark",
+	"scientific_name": {
+		"value": "Squalus probatus (Sample, 1900)",
+		"sources": [
+			"s1"
+		]
+	},
+	"gallery": [
+		"sample-diver-photo"
+	],
+	"external_id": "test:1",
+	"about": [
+		"A made-up shark, described at length.",
+		"It does nothing real."
+	]
+}

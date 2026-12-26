@@ -18,7 +18,7 @@ const OWN = 'All rights reserved, shown with the photographer';
 function content(change: (article: Record<string, never>) => void = () => {}) {
 	const root = fixtureContent();
 	const media = join(root, '_media');
-	for (const file of ['reef.jpg', 'img/graphics/science-test-open.png']) {
+	for (const file of ['img/sample/reef.png', 'img/sample/science-test-open.png']) {
 		mkdirSync(dirname(join(media, file)), { recursive: true });
 		writeFileSync(join(media, file), '');
 	}
@@ -90,7 +90,7 @@ describe('the picture of a science article', () => {
 		const { sectionView } = await import('./views.server');
 
 		expect(sectionView('light')!.rows[0]).toMatchObject({
-			thumb: '/media/reef.jpg',
+			thumb: '/media/img/sample/reef.png',
 			focal: [0.2, 0.8]
 		});
 	});

@@ -15,3 +15,12 @@ runs the unit tests alone.
 
 The build validates every data file against its kind's schema in `schema/` and fails on a file that
 breaks it. `tests/build.test.ts` proves it with a broken copy. `make content-check` checks more, across files.
+
+## Tests and the content they run on
+
+One suite runs on two bodies of content: the real one, and the made-up sample under
+[`sample/`](../sample/README.md), chosen by `BATHYS_CONTENT_DIR` and the settings beside it. A test
+whose claim holds for any valid content reads the body it runs on, and takes the records it needs by
+what they are (`tests/body.ts`). A fact about one body is in its `checks.json`, never in a test. A
+test of a made-up case (`tests/sample.test.ts`, `tests/todo.test.ts` and those built on
+`tests/fixtures/content-copy.ts`) runs on the sample under either setting.

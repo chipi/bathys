@@ -25,6 +25,8 @@ OCEAN_TEST_ENV := env -u PODCAST_DATABASE_PIPELINE_RW_URL -u PODCAST_SERVE_APP_O
 .PHONY: web-install web-check content-check todo ocean-venv test-db-up test-db-down ocean-check stack-test
 .PHONY: release-check release-build
 .PHONY: serve serve-stop refresh
+.PHONY: pictures-sizes content-pull content-push content-verify pictures-remake
+.PHONY: sample-pictures content-check-sample web-check-sample ocean-check-sample stack-test-sample
 
 ROUND ?= $(shell date +%Y-%m-%d)
 
@@ -49,6 +51,11 @@ help:
 	@echo "make web-check      Format check, lint, type check, unit tests and production build of web/"
 	@echo "make content-check  Check content/ (source check off: the mock-up names sources per entry, not per fact)"
 	@echo "make todo           List everything not finished and write docs/wip/todo.md"
+	@echo "make pictures-sizes Make the stored sizes of new or changed pictures (a build encodes nothing)"
+	@echo "make content-pull   Clone or update the content and pictures repositories, where a store is configured"
+	@echo "make content-push   Push masters, pictures, then content, after the checks on this machine"
+	@echo "make content-verify Prove what the stores hold against the records (STORE_ARGS='--tmp DIR')"
+	@echo "make pictures-remake Replace the pictures repository's history on the remote with its current files"
 	@echo "make release-check  Check content/ with the source check on; fails until every fact has a source"
 	@echo "make release-build  release-check, then the site build with BATHYS_RELEASE=1"
 	@echo "make test-db-up     Start the throwaway Postgres of the tests (port 55434); test-db-down removes it"
@@ -57,6 +64,11 @@ help:
 	@echo "make serve          Bathys on this machine at http://127.0.0.1:8480/ (RELEASE=1: the release build)"
 	@echo "make serve-stop     Stop the API and web servers that serve started; the database stays up"
 	@echo "make refresh        Load the newest data by hand, once a day, and rebuild the site"
+	@echo "make sample-pictures    Draw the placeholder pictures of the made-up sample into .build/"
+	@echo "make content-check-sample  content-check on the sample instead of the real content"
+	@echo "make web-check-sample   web-check on the sample"
+	@echo "make ocean-check-sample ocean-check on the sample"
+	@echo "make stack-test-sample  stack-test on the sample"
 	@echo "make ci-fast        No container: secret-scan, content-check, format-check, lint, docs-check, web-check"
 	@echo "make ci             ci-fast, then release-check, stack-test and ocean-check (-k runs past a failure)"
 
@@ -123,6 +135,25 @@ content-check:
 todo:
 	@$(CONTENT_PYTHON) scripts/todo_list.py
 
+pictures-sizes:
+	$(CONTENT_PYTHON) scripts/picture_ladder.py
+
+# The content store (RFC-019). Settings: .content-store.env (names in .content-store.env.example).
+STORE := $(CONTENT_PYTHON) scripts/content_store.py
+STORE_ARGS ?=
+
+content-pull:
+	$(STORE) pull
+
+content-push:
+	$(STORE) push
+
+content-verify:
+	$(STORE) verify $(STORE_ARGS)
+
+pictures-remake:
+	$(STORE) remake $(STORE_ARGS)
+
 release-check:
 	$(CONTENT_PYTHON) scripts/content_check.py
 
@@ -147,6 +178,24 @@ stack-test: ocean-venv $(WEB_DEPS)
 	@test -d node_modules/@playwright/test || { echo "Playwright is missing: make mockup-install"; exit 1; }
 	cd web && env -u NODE_OPTIONS npm run build
 	DOCKER="$(DOCKER)" bash scripts/stack_test.sh
+
+# The same gates on the made-up sample (sample/README.md); its pictures are drawn first.
+SAMPLE_ENV := BATHYS_CONTENT_DIR=sample/content BATHYS_RESEARCH_DIR=sample/docs/research BATHYS_PICTURES_DIR=.build/sample-pictures
+
+sample-pictures:
+	$(SAMPLE_ENV) node web/scripts/sample-pictures.mjs
+
+content-check-sample:
+	$(SAMPLE_ENV) $(MAKE) content-check
+
+web-check-sample: $(WEB_DEPS)
+	$(SAMPLE_ENV) $(MAKE) web-check
+
+ocean-check-sample:
+	$(SAMPLE_ENV) $(MAKE) ocean-check
+
+stack-test-sample:
+	$(SAMPLE_ENV) $(MAKE) stack-test
 
 # Loads no data: `refresh` does, when a person runs it.
 serve: ocean-venv $(WEB_DEPS)

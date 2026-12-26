@@ -1,0 +1,27 @@
+{
+	"id": "test-range",
+	"kicker": "Made up · Test sea",
+	"title": "The Test Whale",
+	"dek": "Nothing here happened.",
+	"body": [
+		{
+			"type": "p",
+			"text": "A made-up whale swims."
+		},
+		{
+			"type": "scale"
+		}
+	],
+	"relations": [
+		{
+			"relation": "about",
+			"to_kind": "place",
+			"to_id": "test-range"
+		}
+	],
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	},
+	"hero": "reef-photo"
+}

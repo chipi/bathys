@@ -10,21 +10,23 @@ from datetime import date
 from pathlib import Path
 
 import pytest
+from body import CONTENT, DIVER, OTHER, related, RUN, SHIP
 from sqlalchemy import select
 
-from bathys_ocean import curated, roots
+from bathys_ocean import curated
 from bathys_ocean.tables import ocean_curated_record, ocean_curated_relation, ocean_import
 
 pytestmark = pytest.mark.skipif(
     not os.environ.get("PODCAST_DATABASE_URL"), reason="needs the compose Postgres (README)"
 )
 
-CONTENT = roots.content_dir()
+DIVER_ID, SHIP_ID, RUN_ID, OTHER_ID = DIVER["id"], SHIP["id"], RUN["id"], OTHER["id"]
+BODY = related(RUN, "run_by")[0]
 FILES = (
-    "asset/alvin.json",
-    "asset/knorr.json",
-    "mission/titanic-1985.json",
-    "mission/go-ship.json",
+    f"asset/{DIVER_ID}.json",
+    f"asset/{SHIP_ID}.json",
+    f"mission/{RUN_ID}.json",
+    f"mission/{OTHER_ID}.json",
 )
 
 
@@ -76,10 +78,10 @@ def test_first_import_holds_keys_and_hashes(content: Path) -> None:
         row = records[(name.split("/")[0], document["id"])]
         assert row["record_hash"] == curated.record_hash(document)
         assert row["subkind"] == document["kind"]
-    assert records[("asset", "alvin")]["depth_m"] == 6500
+    assert records[("asset", DIVER_ID)]["depth_m"] == DIVER["depth"]
     targets = {(r["from_id"], r["to_id"]) for r in rows(ocean_curated_relation)}
-    assert ("titanic-1985", "navy") in targets
-    assert ("organization", "navy") not in records
+    assert (RUN_ID, BODY) in targets
+    assert ("organization", BODY) not in records
     assert [r["status"] for r in rows(ocean_import)] == ["succeeded"]
 
 
@@ -100,14 +102,14 @@ def test_second_import_changes_nothing(content: Path) -> None:
 
 def test_a_deleted_file_loses_its_row_and_relations(content: Path) -> None:
     curated.import_content(content)
-    (content / "asset" / "alvin.json").unlink()
+    (content / "asset" / f"{DIVER_ID}.json").unlink()
     assert run(content, "--verify") == 1
     result = curated.import_content(content)
     assert result["deleted"] == 1
-    assert result["relations_deleted"] == relations_of(("asset/alvin.json",))
-    assert "alvin" not in {r["id"] for r in rows(ocean_curated_record)}
-    assert "alvin" not in {r["from_id"] for r in rows(ocean_curated_relation)}
-    assert "alvin" in {r["to_id"] for r in rows(ocean_curated_relation)}
+    assert result["relations_deleted"] == relations_of((f"asset/{DIVER_ID}.json",))
+    assert DIVER_ID not in {r["id"] for r in rows(ocean_curated_record)}
+    assert DIVER_ID not in {r["from_id"] for r in rows(ocean_curated_relation)}
+    assert DIVER_ID in {r["to_id"] for r in rows(ocean_curated_relation)}
     assert run(content, "--verify") == 0
 
 
@@ -120,15 +122,16 @@ def test_verify_names_a_row_changed_by_hand_and_a_reimport_repairs_it(
     assert run(content, "--verify") == 0
     record, relation = ocean_curated_record, ocean_curated_relation
     with rw_engine().begin() as c:
-        c.execute(record.update().where(record.c.id == "alvin").values(depth_m=1))
-        c.execute(relation.delete().where(relation.c.from_id == "titanic-1985"))
+        c.execute(record.update().where(record.c.id == DIVER_ID).values(depth_m=1))
+        c.execute(relation.delete().where(relation.c.from_id == RUN_ID))
     changed = rows(record)
     capsys.readouterr()
 
     assert run(content, "--verify") == 1
     out = capsys.readouterr().out
-    assert "record asset/alvin: depth_m is 1.0 in the row, 6500 in the files" in out
-    assert "relation mission/titanic-1985 run_by organization/navy: in the files, no row" in out
+    depth = DIVER["depth"]
+    assert f"record asset/{DIVER_ID}: depth_m is 1.0 in the row, {depth} in the files" in out
+    assert f"relation mission/{RUN_ID} run_by organization/{BODY}: in the files, no row" in out
     assert rows(record) == changed
     assert len(rows(ocean_import)) == 1
 
@@ -142,9 +145,9 @@ def test_position_geometry_date_and_unimported_relations(content: Path) -> None:
         "kind": "seamount",
         "position": {"lon": -10.5, "lat": 4, "precision": "approximate"},
         "geometry": {"type": "Polygon", "coordinates": [[[-11, 3], [-10, 3], [-10, 5], [-11, 3]]]},
-        "relations": [{"relation": "see_also", "to_kind": "asset", "to_id": "knorr"}],
+        "relations": [{"relation": "see_also", "to_kind": "asset", "to_id": SHIP_ID}],
     }
-    mission = content / "mission" / "go-ship.json"
+    mission = content / "mission" / f"{OTHER_ID}.json"
     document = json.loads(mission.read_text())
     document["relations"].append(
         {"relation": "visited", "to_kind": "place", "to_id": "test-place", "on": "1999-03-04"}
@@ -158,7 +161,11 @@ def test_position_geometry_date_and_unimported_relations(content: Path) -> None:
     assert (row["lon"], row["lat"], row["position_precision"]) == (-10.5, 4, "approximate")
     assert (row["min_lon"], row["min_lat"], row["max_lon"], row["max_lat"]) == (-11, 3, -10, 5)
     assert row["geometry"] == place["geometry"]
-    stored = {r["relation"]: r for r in rows(ocean_curated_relation)}
+    stored = {
+        r["relation"]: r
+        for r in rows(ocean_curated_relation)
+        if "test-place" in (r["from_id"], r["to_id"])
+    }
     assert stored["visited"]["on"].isoformat() == "1999-03-04"
     assert "see_also" not in stored
     assert run(content, "--verify") == 0
@@ -167,7 +174,7 @@ def test_position_geometry_date_and_unimported_relations(content: Path) -> None:
 def test_a_failed_import_leaves_the_rows_and_records_the_run(content: Path) -> None:
     curated.import_content(content)
     before = rows(ocean_curated_record)
-    (content / "asset" / "knorr.json").write_text("{")
+    (content / "asset" / f"{SHIP_ID}.json").write_text("{")
     assert run(content) == 1
     assert rows(ocean_curated_record) == before
     assert [r["status"] for r in rows(ocean_import)] == ["succeeded", "failed"]
@@ -197,12 +204,12 @@ def test_a_folder_of_no_listed_kind_fails_and_keeps_the_rows(content: Path) -> N
 
 
 def test_years_become_the_first_and_last_day(content: Path) -> None:
-    path = content / "asset" / "alvin.json"
+    path = content / "asset" / f"{DIVER_ID}.json"
     document = json.loads(path.read_text())
     document["start_year"] = {"year": 1964, "sources": ["s1"]}
     document["end_year"] = None
     path.write_text(json.dumps(document))
-    path = content / "asset" / "knorr.json"
+    path = content / "asset" / f"{SHIP_ID}.json"
     document = json.loads(path.read_text())
     document["start_year"] = {"year": 1970, "sources": ["s1"]}
     document["end_year"] = {"year": 2016, "sources": ["s1"]}
@@ -210,21 +217,21 @@ def test_years_become_the_first_and_last_day(content: Path) -> None:
 
     curated.import_content(content)
     dates = {r["id"]: (r["date_start"], r["date_end"]) for r in rows(ocean_curated_record)}
-    assert dates["alvin"] == (date(1964, 1, 1), None)
-    assert dates["knorr"] == (date(1970, 1, 1), date(2016, 12, 31))
-    assert dates["go-ship"] == (None, None)
+    assert dates[DIVER_ID] == (date(1964, 1, 1), None)
+    assert dates[SHIP_ID] == (date(1970, 1, 1), date(2016, 12, 31))
+    assert dates[OTHER_ID] == (None, None)
     assert run(content, "--verify") == 0
 
 
 def test_an_end_year_not_known_is_no_end_date(content: Path) -> None:
-    path = content / "asset" / "knorr.json"
+    path = content / "asset" / f"{SHIP_ID}.json"
     document = json.loads(path.read_text())
     document["start_year"] = {"year": 1970, "sources": ["s1"]}
     document["end_year_unknown"] = {"reason": "No page read says.", "sources": []}
     path.write_text(json.dumps(document))
 
     curated.import_content(content)
-    row = next(r for r in rows(ocean_curated_record) if r["id"] == "knorr")
+    row = next(r for r in rows(ocean_curated_record) if r["id"] == SHIP_ID)
     assert (row["date_start"], row["date_end"]) == (date(1970, 1, 1), None)
     assert run(content, "--verify") == 0
 

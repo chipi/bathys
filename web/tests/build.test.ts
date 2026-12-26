@@ -11,9 +11,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { contentDir } from '#roots';
-
-const CONTENT = contentDir();
+import { all, CONTENT, first } from './body';
 
 function build(contentDir: string, more: NodeJS.ProcessEnv = {}) {
 	const env: NodeJS.ProcessEnv = { ...process.env, BATHYS_CONTENT_DIR: contentDir, ...more };
@@ -32,14 +30,15 @@ describe('production build', () => {
 		const root = mkdtempSync(join(tmpdir(), 'bathys-content-'));
 		try {
 			cpSync(CONTENT, root, { recursive: true });
-			const file = join(root, 'asset', 'alvin.json');
+			const { id } = first('asset', all<{ id: string }>('asset'));
+			const file = join(root, 'asset', `${id}.json`);
 			const entry = JSON.parse(readFileSync(file, 'utf8'));
 			writeFileSync(file, JSON.stringify({ ...entry, surprise: true }));
 
 			const result = build(root);
 
 			expect(result.status).not.toBe(0);
-			expect(result.stderr).toContain('asset/alvin.json: schema:');
+			expect(result.stderr).toContain(`asset/${id}.json: schema:`);
 		} finally {
 			rmSync(root, { recursive: true, force: true });
 		}

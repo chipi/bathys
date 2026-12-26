@@ -1,11 +1,13 @@
-// Brings the pictures that content/pictures.json and content/graphics.json name from the pictures folder
-// (the mock-up, unless set otherwise) into static/media/, which git ignores. A file that folder does not hold is skipped and counted. Then
-// scripts/picture_ladder.py makes the smaller copies; without it the site shows the originals.
+// Brings the pictures that content/pictures.json and content/graphics.json name from the pictures
+// folder (the mock-up, unless set otherwise) into static/media/, which git ignores, with their stored
+// sizes. A file that folder does not hold is skipped and counted. Nothing is encoded here: the sizes
+// are made once by scripts/picture_ladder.py (make pictures-sizes) and kept beside the pictures. A
+// picture whose sizes are missing or out of date is named, and the site shows it as it is.
 //
 //   node web/scripts/pictures.mjs
 
-import { spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { contentDir, picturesDir, reportRoots } from './roots.mjs';
@@ -15,36 +17,66 @@ reportRoots();
 const from = picturesDir();
 const to = join(web, 'static', 'media');
 const manifest = join(web, 'src', 'lib', 'pictures.gen.json');
+const indexFile = join(from, 'img', 'ladder.json');
+const index = existsSync(indexFile) ? JSON.parse(readFileSync(indexFile, 'utf8')) : null;
 
-const files = new Set(
-	['pictures', 'graphics'].flatMap((name) =>
-		Object.values(JSON.parse(readFileSync(join(contentDir(), `${name}.json`), 'utf8'))).map(
-			(record) => record.file
+const files = [
+	...new Set(
+		['pictures', 'graphics'].flatMap((name) =>
+			Object.values(JSON.parse(readFileSync(join(contentDir(), `${name}.json`), 'utf8'))).map(
+				(record) => record.file
+			)
 		)
 	)
-);
+].sort();
 
-let skipped = 0;
-for (const file of files) {
+function bring(file) {
 	const source = join(from, file);
-	if (!existsSync(source)) {
-		skipped += 1;
-		continue;
-	}
 	const copy = join(to, file);
-	// A copy that is already the same keeps its time, so that its smaller copies are not made again.
-	if (existsSync(copy) && readFileSync(copy).equals(readFileSync(source))) continue;
+	if (existsSync(copy) && readFileSync(copy).equals(readFileSync(source))) return;
 	mkdirSync(dirname(copy), { recursive: true });
 	copyFileSync(source, copy);
 }
 
-const venv = join(web, '..', 'ocean', '.venv', 'bin', 'python');
-const python = process.env.BATHYS_PYTHON || (existsSync(venv) ? venv : 'python3');
-const ladder = spawnSync(python, [join(web, '..', 'scripts', 'picture_ladder.py'), to, manifest], {
-	stdio: 'inherit'
-});
-if (ladder.status !== 0) {
-	rmSync(manifest, { force: true });
-	console.log('pictures: the ladder step failed; the pages show the originals');
+const sizes = {};
+const stale = [];
+let skipped = 0;
+for (const file of files) {
+	if (!existsSync(join(from, file))) {
+		skipped += 1;
+		continue;
+	}
+	bring(file);
+	if (!index) continue;
+	const entry = index[file];
+	const current =
+		entry &&
+		entry.sha256 ===
+			createHash('sha256')
+				.update(readFileSync(join(from, file)))
+				.digest('hex') &&
+		entry.widths.every((width) => existsSync(join(from, `${file}.${width}.webp`)));
+	if (!current) {
+		stale.push(file);
+		continue;
+	}
+	for (const width of entry.widths) bring(`${file}.${width}.webp`);
+	sizes[`/media/${file}`] = [...entry.size, entry.widths];
 }
-console.log(`pictures: ${files.size - skipped} brought, ${skipped} missing`);
+
+if (index) {
+	if (stale.length) {
+		console.log(
+			`pictures: ${stale.length} without current sizes (make pictures-sizes): ${stale.join(', ')}`
+		);
+	}
+	mkdirSync(dirname(manifest), { recursive: true });
+	writeFileSync(manifest, `${JSON.stringify(sizes)}\n`);
+} else {
+	rmSync(manifest, { force: true });
+	console.log(
+		`pictures: no stored sizes in ${from} (make pictures-sizes); the pages show the originals`
+	);
+}
+const without = index ? `${stale.length} without current sizes` : 'no stored sizes';
+console.log(`pictures: ${files.length - skipped} brought, ${skipped} missing, ${without}`);

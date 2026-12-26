@@ -1,0 +1,23 @@
+{
+	"id": "test-pressure",
+	"name": "Test Pressure",
+	"line": "Made-up matters of test pressure.",
+	"tool": "pressure",
+	"articles": [],
+	"opener": [
+		"A made-up first paragraph.",
+		"And a second."
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	}
+}

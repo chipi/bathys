@@ -2,6 +2,12 @@
 
 ## Why this exists
 
+**Where things live.** In the paths here `{content}` is the content folder (`content/`, or `BATHYS_CONTENT_DIR`),
+`{research}` is the source packs and reviews (`docs/research/`, or `BATHYS_RESEARCH_DIR`) and `{mockup}` is the
+mock-up (`web/mockup/`, or `BATHYS_MOCKUP_DIR`). A picture or drawing added or changed gets its stored sizes with
+`make pictures-sizes`, and its record the file's `sha256` and `bytes` and a `master` or a `no_master` reason; `make
+content-check` names what is missing.
+
 Every kind of thing in the Atlas except a feature article uses one pattern (owner, 2026-12-24): a page of cards with
 kind tiles on top, and a side panel that opens on a card and has its own address. On a phone the panel is the whole
 screen, so one entry is one screen. One pattern is cheaper to keep and easier to learn. This recipe adds an entry to
@@ -9,19 +15,19 @@ any catalogue built on it: research assets, missions, organizations, places, spe
 
 ## Quick reference
 
-An entry is a file in `content/`, one folder per kind, named by its id. The files are the only home of the entries
+An entry is a file in `{content}/`, one folder per kind, named by its id. The files are the only home of the entries
 (D84, D101): a fact is changed there, and nothing is converted from the mock-up.
 
 | Catalogue | Folder | Sub-kinds (`kind`) | Schema, in `schema/` |
 |---|---|---|---|
-| Research assets | `content/asset/` | ship, hov, rov, auv, habitat, tow | `asset.schema.json` |
-| Missions | `content/mission/` | exp, cruise, prog | `mission.schema.json` |
-| Organizations | `content/organization/` | igo, gov, inst, found, net, co | `organization.schema.json` |
-| Places | `content/place/` | wreck, reef, seamount, migration, range, vent, deep, water, now, instrument, ashore, ridge, sea | `place.schema.json` |
-| Species | `content/species/` | fish, shark, ray, whale, seal, bird, reptile | `species.schema.json` |
+| Research assets | `{content}/asset/` | ship, hov, rov, auv, habitat, tow | `asset.schema.json` |
+| Missions | `{content}/mission/` | exp, cruise, prog | `mission.schema.json` |
+| Organizations | `{content}/organization/` | igo, gov, inst, found, net, co | `organization.schema.json` |
+| Places | `{content}/place/` | wreck, reef, seamount, migration, range, vent, deep, water, now, instrument, ashore, ridge, sea | `place.schema.json` |
+| Species | `{content}/species/` | fish, shark, ray, whale, seal, bird, reptile | `species.schema.json` |
 
 Every one also follows `entry.schema.json`. The shapes are written once, in TA §contracts/curated-files. The mock-up
-in `web/mockup/` draws the screens from its own script files and does not read `content/`: an edit to a file does
+in `{mockup}/` draws the screens from its own script files and does not read `{content}/`: an edit to a file does
 not show there.
 
 ## Steps
@@ -111,8 +117,8 @@ captioned as typical (UXS-002).
 
 The panel has three blocks whose content a route answers at run time in the product (TA §contracts/route-table,
 routes 7 to 9). No file holds them. The mock-up sets them by hand, on one place only, at the end of
-`web/mockup/atlas-places-data.js`,
-and `web/mockup/catalog.js` draws them:
+`{mockup}/atlas-places-data.js`,
+and `{mockup}/catalog.js` draws them:
 
 | Field | Shape | Where the panel shows it |
 |---|---|---|
@@ -128,22 +134,22 @@ Add `?state=loading` or `?state=down` to the entry's address to see the block wa
 A press on a highlight opens a card, and its one button opens the entry's own panel over the Globe; there is no
 separate side panel (D17). The card also carries a "Show all" link only where its layer is live in V1 (D57): add the
 highlight's id to `LIVE` in `heroes.js` only then. The panel is the entry's catalogue page shown in a frame, so the entry needs nothing of its own for
-it. The highlight needs, in `web/mockup/heroes.js` and its data:
+it. The highlight needs, in `{mockup}/heroes.js` and its data:
 
 - a catalogue entry to point at (a place, a research asset or an organization);
 - a record in `HEROES`: `name`, `kind`, `color`, `facts` (the first is the card's one line), `more`, `deeper`;
 - a line in `ENTRY`: the entry's address (`places.html?id=<id>`, `vessels.html?id=<id>` or
   `organizations.html?id=<id>`) and the card's picture;
-- a pin position in `web/mockup/data/heroes-views.json`.
+- a pin position in `{mockup}/data/heroes-views.json`.
 
 An event has a page and no panel (D6), so its `ENTRY` line is `[null, null]` and the card's button opens the page.
 
 ### 3. Source the facts
 
 This is the method of the sourcing runs of 2026-12-25, with what their independent reviews corrected. The records and
-reviews are the `…-facts-sources.md` and `…-facts-sources-review.md` files in `docs/research/`.
+reviews are the `…-facts-sources.md` and `…-facts-sources-review.md` files in `{research}/`.
 
-**The record.** Beside the citations, write one source record in `docs/research/`: for each fact, year and name, the
+**The record.** Beside the citations, write one source record in `{research}/`: for each fact, year and name, the
 page, the sentence or cell that states the value, word for word, the date read and a verdict (stated, composite,
 derived, differs, not found). Match each quote against the page's text by a script; type a quote from a scan from the
 page image.
@@ -192,7 +198,7 @@ Follow [Picking pictures](picking-pictures.md): ask the owner first, collect sev
 the local vision model, pick the opening picture in the order of
 [What a page opens with](picking-pictures.md#what-a-page-opens-with), and fill a gallery of two to five items, one of
 which may be a video. A picture licensed for non-commercial use is shown, marked on its
-credit line and recorded (D16). Each picture in use has a record in `content/pictures.json`, keyed by its id (`file`,
+credit line and recorded (D16). Each picture in use has a record in `{content}/pictures.json`, keyed by its id (`file`,
 `title`, `author_or_credit`, `licence`, `licence_id`, `source_page_url`, `licence_url` where the licence asks
 attribution, `sha256` for a picture by others, `own: true` for ours, and the score fields that recipe names). An
 entry names it in `pic` (missions, organizations, places) or `gallery` (assets, species), where the first id opens the page. An organization does not borrow the hero of something

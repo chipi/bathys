@@ -1,0 +1,47 @@
+{
+	"id": "test-vent",
+	"name": "Test Vent Field",
+	"kind": "vent",
+	"curio": "A made-up curiosity about Test Vent Field.",
+	"lede": "No entry has been written for this place yet.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "2,300 m",
+			"sources": [
+				"s1"
+			]
+		},
+		{
+			"key": "mission_1",
+			"label": "Mission",
+			"value": "The Test Lost Cruise",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth",
+		"mission_1"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [],
+	"where": "Test ridge",
+	"position": {
+		"lon": -33,
+		"lat": 36,
+		"precision": "approximate",
+		"sources": [
+			"s1"
+		]
+	}
+}

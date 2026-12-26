@@ -1,0 +1,83 @@
+{
+	"id": "test-water",
+	"name": "Test Dateline Water",
+	"kind": "water",
+	"curio": "A made-up curiosity about Test Dateline Water.",
+	"lede": "A made-up body of water on the antimeridian.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [],
+	"where": "Both sides of 180°",
+	"position": {
+		"lon": 180,
+		"lat": -17,
+		"precision": "approximate",
+		"sources": [
+			"s1"
+		]
+	},
+	"geometry": {
+		"type": "MultiPolygon",
+		"coordinates": [
+			[
+				[
+					[
+						179,
+						-18
+					],
+					[
+						180,
+						-18
+					],
+					[
+						180,
+						-16
+					],
+					[
+						179,
+						-18
+					]
+				]
+			],
+			[
+				[
+					[
+						-180,
+						-18
+					],
+					[
+						-179,
+						-18
+					],
+					[
+						-180,
+						-16
+					],
+					[
+						-180,
+						-18
+					]
+				]
+			]
+		]
+	}
+}

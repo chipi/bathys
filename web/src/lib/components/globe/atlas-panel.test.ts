@@ -5,14 +5,21 @@ import { globe } from '#lib/strings/index.ts';
 import { load } from '../../../routes/atlas/[kind]/[id]/+page.server';
 import Card from './Card.svelte';
 import Panel from './Panel.svelte';
+import { all, first } from '../../../../tests/body';
 
 vi.mock('$app/env', () => ({ building: true }));
 vi.mock('$app/state', () => ({ page: { url: new URL('https://x.test/globe'), state: {} } }));
 
+const PLACE = first(
+	'wreck',
+	all<{ id: string; name: string; kind: string }>('place'),
+	(one) => one.kind === 'wreck'
+);
+
 let data: Parameters<typeof Panel>[1]['data'];
 beforeAll(async () => {
 	data = (await load({
-		params: { kind: 'place', id: 'thistlegorm' }
+		params: { kind: 'place', id: PLACE.id }
 	} as unknown as Parameters<typeof load>[0])) as typeof data;
 }, 60_000);
 
@@ -24,14 +31,14 @@ describe('the panel over the Globe', () => {
 
 		expect(body).toContain('class="cat-panel"');
 		expect(body).toContain(data.entry.name);
-		expect(body).toMatch(/<h2[^>]*>SS Thistlegorm(<!---->)?<\/h2>/);
+		expect(body).toMatch(new RegExp(`<h2[^>]*>${PLACE.name}(<!---->)?</h2>`));
 		expect(body).toContain('class="cat-scrim"');
 		expect(body).toContain('p-places');
 	});
 
 	it('keeps a plain link to the full page, which leaves a way back', () => {
 		expect(html()).toMatch(
-			/<a[^>]*href="\/atlas\/place\/thistlegorm"[^>]*data-sveltekit-replacestate="false"/
+			new RegExp(`<a[^>]*href="/atlas/place/${PLACE.id}"[^>]*data-sveltekit-replacestate="false"`)
 		);
 		expect(html()).toContain(globe.fullPage);
 	});

@@ -1,11 +1,9 @@
-import { readdirSync, readFileSync } from 'node:fs';
 import { render } from 'svelte/server';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { contentDir } from '#roots';
+import { home as words } from '#lib/strings/home.ts';
+import { all as files, read } from '../../tests/body';
 import Page from './+page.svelte';
 import { load } from './+page.server';
-
-const CONTENT = contentDir();
 
 vi.mock('$app/env', () => ({ building: true }));
 
@@ -22,10 +20,7 @@ vi.mock('#lib/components/shell/links.ts', async (original) => {
 
 const WAYS = ['/globe', '/pulse', '/stories', '/atlas', '/science', '/data'];
 
-const files = (name: string) =>
-	readdirSync(`${CONTENT}/${name}`)
-		.filter((file) => file.endsWith('.json'))
-		.map((file) => JSON.parse(readFileSync(`${CONTENT}/${name}/${file}`, 'utf8')));
+type Piece = { state?: string; sources?: { url: string }[] };
 
 type Data = Parameters<typeof Page>[1]['data'];
 let data: Data;
@@ -61,17 +56,17 @@ describe('home', () => {
 			(sum, kind) => sum + files(kind).length,
 			0
 		);
-		const written = files('science-article').filter((a) => a.state === 'full').length;
+		const written = files<Piece>('science-article').filter((a) => a.state === 'full').length;
 		const counts = Object.fromEntries(data.ways.map((way) => [way.path, way.count]));
 
-		expect(counts['/atlas']).toBe(`${entries} entries`);
-		expect(counts['/stories']).toBe(`${files('story').length} stories`);
-		expect(counts['/science']).toBe(`${written} science articles`);
+		expect(counts['/atlas']).toBe(words.entries(entries));
+		expect(counts['/stories']).toBe(words.stories(files('story').length));
+		expect(counts['/science']).toBe(words.articles(written));
 		expect(counts['/data']).toBeUndefined();
 	});
 
 	it('counts each cited source once, on the way to the library', () => {
-		const glossary = JSON.parse(readFileSync(`${CONTENT}/glossary.json`, 'utf8'));
+		const glossary = read<Piece>('glossary');
 		const cited = new Set(
 			[
 				'place',
@@ -84,19 +79,19 @@ describe('home', () => {
 				'story',
 				'feature-article'
 			]
-				.flatMap(files)
+				.flatMap((folder) => files<Piece>(folder))
 				.concat(glossary)
 				.flatMap((piece) => piece.sources ?? [])
 				.map((source) => source.url)
 		);
 
 		expect(data.pieces.find((piece) => piece.path === '/library')?.meta).toBe(
-			`${cited.size} sources`
+			words.sources(cited.size)
 		);
 	});
 
 	it('features the lead story of the order file', () => {
-		const { lead_story } = JSON.parse(readFileSync(`${CONTENT}/order.json`, 'utf8'));
+		const { lead_story } = read<{ lead_story: string }>('order');
 
 		expect(data.pieces[0].path).toBe(`/stories/${lead_story}`);
 	});

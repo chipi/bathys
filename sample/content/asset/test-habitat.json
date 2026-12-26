@@ -1,0 +1,51 @@
+{
+	"id": "test-habitat",
+	"name": "Habitat Sample One",
+	"kind": "habitat",
+	"curio": "A made-up curiosity about Habitat Sample One.",
+	"lede": "A made-up undersea habitat that has never been to sea.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [
+		{
+			"relation": "operated_by",
+			"to_kind": "organization",
+			"to_id": "test-company"
+		}
+	],
+	"type": "Undersea habitat",
+	"status": "historic",
+	"depth": 12,
+	"years": "from 1965",
+	"start_year": {
+		"year": 1965,
+		"sources": [
+			"s1"
+		]
+	},
+	"end_year_unknown": {
+		"reason": "The made-up log stops without saying.",
+		"sources": [
+			"s1"
+		]
+	}
+}

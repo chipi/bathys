@@ -1,0 +1,42 @@
+{
+	"id": "test-bird",
+	"name": "Test Bird",
+	"kind": "bird",
+	"curio": "A made-up curiosity about Test Bird.",
+	"lede": "A made-up bird.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [
+		{
+			"relation": "lives_at",
+			"to_kind": "place",
+			"to_id": "test-bay"
+		}
+	],
+	"type": "Bird",
+	"scientific_name": {
+		"value": "Larus probatus",
+		"sources": [
+			"s1"
+		]
+	}
+}

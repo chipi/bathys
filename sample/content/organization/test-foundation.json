@@ -1,0 +1,33 @@
+{
+	"id": "test-foundation",
+	"name": "Sample Foundation",
+	"kind": "found",
+	"curio": "A made-up curiosity about Sample Foundation.",
+	"lede": "Sample Foundation is a body that does not exist.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [],
+	"type": "Institute",
+	"status": "active",
+	"years": "1950–",
+	"colour": "#6fb7ff"
+}

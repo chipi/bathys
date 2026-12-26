@@ -2,7 +2,6 @@ import { readdirSync, readFileSync } from 'node:fs';
 import type { ComponentProps } from 'svelte';
 import { render } from 'svelte/server';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { contentDir } from '#roots';
 import { served } from '#lib/components/atlas/routes.ts';
 import Article from '#lib/components/science/Article.svelte';
 import { echoTime, pressureAt } from '#lib/components/science/instruments.ts';
@@ -12,8 +11,7 @@ import Section from '#lib/components/science/Section.svelte';
 import { entries as articleEntries, load as articleLoad } from './[section]/[article]/+page.server';
 import { entries as sectionEntries, load as sectionLoad } from './[section]/+page.server';
 import { load as landingLoad } from './+page.server';
-
-const CONTENT = contentDir();
+import { checks, CONTENT } from '../../../tests/body';
 
 vi.mock('$app/env', () => ({ building: true }));
 
@@ -147,7 +145,12 @@ describe('article pages', () => {
 			}
 		}
 		expect(rows).toBeGreaterThan(0);
-		expect(articlePages.get('heatwaves')).not.toContain('21 %');
+		const absent = Object.entries(checks().absent).filter(([path]) => path.startsWith('/science/'));
+		expect(absent.length).toBeGreaterThan(0);
+		for (const [path, words] of absent) {
+			const html = articlePages.get(path.split('/').at(-1)!)!;
+			for (const one of words) expect(html, path).not.toContain(one);
+		}
 	});
 
 	it('link only to pages and anchors that are generated', () => {
@@ -234,7 +237,8 @@ describe('links from the Atlas', () => {
 		const [a] = full;
 		const [b] = planned;
 
-		expect(served('/science/light')).toBe('/science/light');
+		const section = `/science/${[...sections.keys()][0]}`;
+		expect(served(section)).toBe(section);
 		expect(served(`/science/${a.section}/${a.id}`)).toBe(`/science/${a.section}/${a.id}`);
 		expect(served(`/science/${b.section}/${b.id}`)).toBeNull();
 	});

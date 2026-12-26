@@ -1,0 +1,41 @@
+{
+	"id": "test-bare-story",
+	"title": "What a story with no picture looks like",
+	"question": "What a story with no picture looks like?",
+	"dek": "A made-up question, answered.",
+	"collection": "the-surface",
+	"published": "2026-02-01",
+	"evidence": {},
+	"chapters": [
+		{
+			"id": "only",
+			"h": "One chapter",
+			"ps": [
+				"It has no picture, no chart and no verdict."
+			]
+		}
+	],
+	"follow": {
+		"atlas": [],
+		"science": [],
+		"data": []
+	},
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		},
+		{
+			"id": "s2",
+			"label": "Test source",
+			"url": "https://example.org/second",
+			"kind": "report"
+		}
+	],
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	}
+}

@@ -1,0 +1,167 @@
+{
+	"id": "test-sst",
+	"section": "temperature",
+	"title": "Test surface warmth",
+	"state": "full",
+	"line": "A made-up line about test surface warmth.",
+	"short": [
+		"It is made up.",
+		"It tests a page.",
+		"It says nothing true."
+	],
+	"parts": [
+		{
+			"h": "A table",
+			"ps": [
+				"Two rows of it begin with the same words."
+			],
+			"head": [
+				"Water",
+				"Where"
+			],
+			"cases": [
+				[
+					"Warm water",
+					"at the top"
+				],
+				[
+					"Warm water",
+					"at the bottom"
+				]
+			],
+			"note": "The same first cell twice."
+		},
+		{
+			"h": "A list",
+			"list": [
+				"The same line.",
+				"The same line."
+			],
+			"quote": [
+				"A made-up saying.",
+				"Nobody, the test sea"
+			],
+			"quoteAfter": 0
+		},
+		{
+			"h": "A picture",
+			"ps": [
+				"A quixotry of test water is warm."
+			],
+			"fig": "drawn"
+		},
+		{
+			"h": "A missing picture",
+			"ps": [
+				"The figure of this part is not drawn yet."
+			],
+			"fig": "undrawn"
+		},
+		{
+			"h": "A year",
+			"ps": [
+				"The year, drawn by the page."
+			],
+			"fig": "year"
+		},
+		{
+			"h": "Below",
+			"ps": [
+				"Under the surface, drawn by the page."
+			],
+			"fig": "below"
+		}
+	],
+	"terms": [
+		"gl-reef"
+	],
+	"more": [
+		"test-light",
+		"test-planned-current"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		},
+		{
+			"id": "s2",
+			"label": "Test source",
+			"url": "https://example.org/second",
+			"kind": "report"
+		}
+	],
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	},
+	"figs": {
+		"drawn": {
+			"picture": "test-figure",
+			"alt": "A made-up diagram",
+			"marks": [
+				[
+					20,
+					30
+				]
+			],
+			"keys": [
+				[
+					"A mark.",
+					"What it shows."
+				]
+			],
+			"caption": "A made-up diagram."
+		},
+		"undrawn": {
+			"alt": "What it would show",
+			"marks": [
+				[
+					10,
+					10
+				]
+			],
+			"keys": [
+				[
+					"A key.",
+					"What it names."
+				]
+			],
+			"caption": "Not drawn yet."
+		}
+	},
+	"hero": {
+		"picture": "science-test-open",
+		"alt": "A drawing",
+		"caption": "A caption"
+	},
+	"live": {
+		"h": "See it now",
+		"rows": [
+			{
+				"label": "Sea surface temperature, average of the ocean from 60°S to 60°N"
+			},
+			{
+				"label": "Its anomaly, the same area, against 1971–2000"
+			}
+		],
+		"links": [
+			{
+				"kind": "view",
+				"id": "pulse",
+				"text": "Pulse"
+			},
+			{
+				"kind": "view",
+				"id": "sources"
+			}
+		],
+		"note": "No number here is real."
+	},
+	"checked": {
+		"on": "2026-01-02",
+		"by": "a test"
+	}
+}

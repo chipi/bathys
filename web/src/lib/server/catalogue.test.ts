@@ -7,7 +7,14 @@ afterEach(removeCopies);
 describe('catalogue', () => {
 	it('lists and finds entries', () => {
 		fixtureContent();
-		expect(listEntries('asset').map((e) => e.id)).toEqual(['test-sub']);
+		expect(listEntries('asset').map((e) => e.id)).toEqual([
+			'test-auv',
+			'test-habitat',
+			'test-rov',
+			'test-ship',
+			'test-sub',
+			'test-tow'
+		]);
 		expect(getEntry('place', 'test-reef')?.name).toBe('Test Reef');
 		expect(getEntry('place', 'none')).toBeUndefined();
 	});
@@ -35,7 +42,7 @@ describe('catalogue', () => {
 
 	it('makes a card', () => {
 		fixtureContent();
-		expect(cardsOf('asset')).toEqual([
+		expect(cardsOf('asset').filter((card) => card.id === 'test-sub')).toEqual([
 			{
 				kind: 'asset',
 				id: 'test-sub',
@@ -50,7 +57,7 @@ describe('catalogue', () => {
 				pic: null
 			}
 		]);
-		expect(cardsOf('species')[0].pic).toBe('plate-fish');
+		expect(cardsOf('species').find((card) => card.id === 'test-fish')?.pic).toBe('plate-fish');
 	});
 
 	it('is empty when there are no files', () => {

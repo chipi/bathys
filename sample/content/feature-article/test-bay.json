@@ -1,0 +1,26 @@
+{
+	"id": "test-bay",
+	"kicker": "Made up · Test sea",
+	"title": "The Test Bay",
+	"dek": "Nothing here happened.",
+	"body": [
+		{
+			"type": "p",
+			"text": "Made-up birds nest."
+		},
+		{
+			"type": "season"
+		}
+	],
+	"relations": [
+		{
+			"relation": "about",
+			"to_kind": "place",
+			"to_id": "test-bay"
+		}
+	],
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	}
+}

@@ -1,0 +1,21 @@
+{
+	"id": "test-now",
+	"kicker": "Made up · Test sea",
+	"title": "Draft article that no reviewer read",
+	"dek": "Nothing here happened.",
+	"body": [
+		{
+			"type": "p",
+			"text": "Nobody has read this."
+		}
+	],
+	"relations": [
+		{
+			"relation": "about",
+			"to_kind": "place",
+			"to_id": "test-now"
+		}
+	],
+	"reviewed": false,
+	"hero": "reef-photo"
+}

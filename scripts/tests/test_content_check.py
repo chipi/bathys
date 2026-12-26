@@ -15,8 +15,8 @@ sys.path.insert(0, str(REPO / "scripts"))
 import roots  # noqa: E402
 
 CONTENT = roots.content_dir()
-FIXTURES = REPO / "web" / "tests" / "fixtures"
-EXAMPLES = json.loads((FIXTURES / "examples.json").read_text("utf-8"))
+SAMPLE = REPO / "sample"
+EXAMPLES = json.loads((REPO / "web" / "tests" / "fixtures" / "examples.json").read_text("utf-8"))
 
 
 def run(root: Path, *extra: str, research: Path | None = None) -> subprocess.CompletedProcess:
@@ -40,11 +40,29 @@ def run(root: Path, *extra: str, research: Path | None = None) -> subprocess.Com
 @pytest.fixture
 def content(tmp_path: Path) -> Path:
     root = tmp_path / "content"
-    shutil.copytree(FIXTURES / "content", root)
-    review = tmp_path / "docs" / "research" / "test-review.md"
-    review.parent.mkdir(parents=True)
-    review.write_text("A review.\n")
+    shutil.copytree(SAMPLE / "content", root)
+    shutil.copytree(SAMPLE / "docs" / "research", tmp_path / "docs" / "research")
+    finish(root)
     return root
+
+
+def finish(root: Path) -> None:
+    """Fill what the sample leaves out on purpose, so that a release refuses nothing and each test
+    below sees the one fault it plants."""
+    review = {"on": "2026-01-02", "file": "test-review.md"}
+    for path in root.glob("*/*.json"):
+        kind, document = path.parent.name, json.loads(path.read_text("utf-8"))
+        if document.get("reviewed") is False:
+            document["reviewed"] = review
+        if kind == "place":
+            document.setdefault("where", "A made-up sea")
+            if not {"position", "geometry", "no_position"} & document.keys():
+                document["no_position"] = "It was never placed on a map."
+        if kind in ("mission", "asset") and "start_year" not in document:
+            document["start_year"] = {"year": 2000, "sources": ["s1"]}
+        if kind == "species":
+            document.setdefault("scientific_name", {"value": "Probatus", "sources": ["s1"]})
+        path.write_text(json.dumps(document))
 
 
 def edit(root: Path, name: str, change) -> None:
@@ -54,6 +72,43 @@ def edit(root: Path, name: str, change) -> None:
     path.write_text(json.dumps(document))
 
 
+def test_the_sample_as_it_is_fails_a_release_only_where_it_means_to() -> None:
+    done = run(SAMPLE / "content", research=SAMPLE / "docs" / "research")
+    assert done.returncode == 1
+    faults = [line for line in done.stdout.splitlines() if line.startswith("content/")]
+    assert faults == [
+        "content/asset/test-auv.json: no start_year",
+        "content/feature-article/test-now.json: no review is recorded",
+        "content/mission/test-survey.json: no start_year",
+        "content/place/test-sea.json: the place does not say where it is",
+        "content/place/test-sea.json: the place has no position or geometry",
+        "content/science-article/draft-unreviewed.json: no review is recorded",
+        "content/species/test-turtle.json: no scientific_name",
+        "content/story/draft-story.json: no review is recorded",
+    ]
+
+
+@pytest.mark.parametrize(
+    "checks, message",
+    [
+        ({"minimum": {"mission": 99}}, "fewer than 99"),
+        (
+            {"pins": [{"record": "place/test-wreck", "at": "position.lon", "is": 1}]},
+            "position.lon is not 1",
+        ),
+        ({"pins": [{"record": "place/none", "at": "lede", "holds": "x"}]}, "does not hold 'x'"),
+        ({"story_verdicts": {"test-story": 9}}, "story/test-story: 1 verdicts, declared 9"),
+        ({"feature_articles_with_size": 9}, "declared 9"),
+        ({"figures_asked": {"sst": ["test-light"]}}, "asks for no 'sst'"),
+        ({"minimun": {}}, "'minimun' is no check"),
+    ],
+)
+def test_a_declared_fact_that_is_not_held_fails(content: Path, checks: dict, message: str) -> None:
+    (content / "checks.json").write_text(json.dumps(checks))
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1 and message in done.stdout, done.stdout
+
+
 def test_the_fixtures_pass_the_release_check(content: Path) -> None:
     done = run(content)
     assert done.returncode == 0, done.stdout + done.stderr
@@ -61,8 +116,8 @@ def test_the_fixtures_pass_the_release_check(content: Path) -> None:
 
 
 def test_the_curated_files_still_pass() -> None:
-    assert len(list(CONTENT.glob("mission/*.json"))) >= 11
-    assert len(list(CONTENT.glob("asset/*.json"))) >= 32
+    declared = json.loads((CONTENT / "checks.json").read_text("utf-8"))
+    assert declared["minimum"]["mission"] and declared["minimum"]["asset"]
     done = run(CONTENT, "--no-source-check", research=roots.research_dir())
     assert done.returncode == 0, done.stdout + done.stderr
 

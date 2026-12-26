@@ -1,0 +1,53 @@
+{
+  "about": "What moves to the private side at the cutover (RFC-019) and what stays. A research page that is not listed under `stays` moves.",
+  "moves": {
+    "content": [
+      "content/",
+      "docs/research/ (every file not listed under stays)",
+      "web/mockup/ (without img/)",
+      "docs/recipes/house-graphics-records.json",
+      "docs/wip/todo.md"
+    ],
+    "pictures": [
+      "web/mockup/img/"
+    ]
+  },
+  "stays": {
+    "docs/research": [
+      "2026-12-22-advisor-review-session.md",
+      "2026-12-22-advisor-review-v0.3.md",
+      "2026-12-22-close-listening.md",
+      "2026-12-22-finance-concept-ruled-out.md",
+      "2026-12-22-noaa-coral-reef-watch.md",
+      "2026-12-22-ocean-data-bank.md",
+      "2026-12-22-oceancanvas-and-dive-app.md",
+      "2026-12-22-oisst-storage.md",
+      "2026-12-22-orrery.md",
+      "2026-12-22-project-inventory.md",
+      "2026-12-23-cesium-best-practices.md",
+      "2026-12-23-design-language-study.md",
+      "2026-12-23-ocean-incident-sources.md",
+      "2026-12-23-rfc-141-review.md",
+      "2026-12-23-rights-check.md",
+      "2026-12-23-why-other-globes-look-better.md",
+      "2026-12-24-3d-models-of-places.md",
+      "2026-12-24-advisor-review-definition-set.md",
+      "2026-12-24-atlas-catalogue-registries.md",
+      "2026-12-24-noaa-ocean-exploration.md",
+      "2026-12-25-heatwave-baselines.md",
+      "2026-12-25-prose-alignment-proposal-review.md",
+      "2026-12-25-prose-alignment-proposal.md",
+      "2026-12-26-argo-and-oisst-terms.md",
+      "2026-12-26-heatwave-thresholds-full-check.md",
+      "2026-12-26-heatwave-thresholds-review.md",
+      "2026-12-26-hobday-papers-read.md",
+      "2026-12-26-source-kinds.md",
+      "README.md"
+    ],
+    "other": [
+      "schema/",
+      "docs/recipes/ (the recipes)",
+      "web/src/lib/strings/"
+    ]
+  }
+}

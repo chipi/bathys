@@ -1,0 +1,272 @@
+{
+	"plate-fish": {
+		"file": "img/sample/plate-fish.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"reference": {
+			"file": "a research note"
+		},
+		"name": "Test Fish plate",
+		"sci": "Piscis probatus",
+		"note": "Invented.",
+		"modifications": [
+			"ground removed"
+		],
+		"sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+		"bytes": 1024,
+		"master": {
+			"sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+			"bytes": 2048,
+			"kind": "generated"
+		}
+	},
+	"science-test-open": {
+		"file": "img/sample/science-test-open.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"reference": {
+			"file": "a research note"
+		}
+	},
+	"story-test-open": {
+		"file": "img/sample/story-test-open.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"reference": {
+			"file": "a research note"
+		}
+	},
+	"kind-ship": {
+		"file": "img/sample/kind-ship.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"reference": {
+			"file": "a research note"
+		}
+	},
+	"kind-hov": {
+		"file": "img/sample/kind-hov.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"reference": {
+			"file": "a research note"
+		}
+	},
+	"kind-rov": {
+		"file": "img/sample/kind-rov.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"reference": {
+			"file": "a research note"
+		}
+	},
+	"kind-auv": {
+		"file": "img/sample/kind-auv.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"reference": {
+			"file": "a research note"
+		}
+	},
+	"kind-habitat": {
+		"file": "img/sample/kind-habitat.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"reference": {
+			"file": "a research note"
+		}
+	},
+	"kind-tow": {
+		"file": "img/sample/kind-tow.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"reference": {
+			"file": "a research note"
+		}
+	},
+	"kind-exp": {
+		"file": "img/sample/kind-exp.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"reference": {
+			"file": "a research note"
+		}
+	},
+	"kind-prog": {
+		"file": "img/sample/kind-prog.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"reference": {
+			"file": "a research note"
+		}
+	},
+	"kind-org": {
+		"file": "img/sample/kind-org.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"reference": {
+			"file": "a research note"
+		}
+	},
+	"art-expedition": {
+		"file": "img/sample/art-expedition.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"reference": {
+			"file": "a research note"
+		}
+	},
+	"test-figure": {
+		"file": "img/sample/figure.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"reference": {
+			"file": "a research note"
+		},
+		"labels": [
+			[
+				"Top",
+				"The upper part."
+			]
+		]
+	},
+	"plate-sardine": {
+		"file": "img/sample/plate-sardine.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"reference": {
+			"file": "a made-up plate.jpg",
+			"url": "https://example.org/plate",
+			"licence": "CC0"
+		},
+		"name": "Sample sardine",
+		"sci": "Sardina probata",
+		"look": "silver"
+	},
+	"map-sardine": {
+		"file": "img/sample/map-sardine.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"reference": {
+			"file": "a research note"
+		}
+	},
+	"map-blue": {
+		"file": "img/sample/map-blue.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"reference": {
+			"file": "a research note"
+		}
+	},
+	"sil-sardine": {
+		"file": "img/sample/sil-sardine.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"reference": {
+			"file": "a research note"
+		}
+	},
+	"sil-blue": {
+		"file": "img/sample/sil-blue.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"reference": {
+			"file": "a research note"
+		}
+	},
+	"diver": {
+		"file": "img/sample/diver.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"reference": {
+			"file": "a research note"
+		},
+		"length_m": 1.8,
+		"no_master": "The made-up master was never kept."
+	},
+	"sketch-test-migration": {
+		"file": "img/sample/sketch.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"reference": {
+			"file": "a research note"
+		},
+		"note": "A made-up sketch.",
+		"labels": [
+			[
+				10,
+				20,
+				"Fin",
+				"A fin."
+			],
+			[
+				"Tail",
+				"A tail."
+			]
+		]
+	}
+}

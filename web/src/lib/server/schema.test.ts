@@ -70,7 +70,7 @@ describe('schemas', () => {
 
 // The Python check's rule, as the build's own validator reads it.
 describe('a stated absence', () => {
-	const read = (path: string) => JSON.parse(readFileSync(`tests/fixtures/content/${path}`, 'utf8'));
+	const read = (path: string) => JSON.parse(readFileSync(`../sample/content/${path}`, 'utf8'));
 	const unknown = { reason: 'No page read says when it was retired.', sources: [] };
 	const reason = 'It drifts, so it has no fixed position.';
 
@@ -89,7 +89,7 @@ describe('a stated absence', () => {
 
 // Ajv tracks evaluated fields through a condition: each branch must take what it should and no more.
 describe('conditional schemas', () => {
-	const read = (path: string) => JSON.parse(readFileSync(`tests/fixtures/content/${path}`, 'utf8'));
+	const read = (path: string) => JSON.parse(readFileSync(`../sample/content/${path}`, 'utf8'));
 	const sub = read('asset/test-sub.json');
 	const cruise = read('mission/test-cruise.json');
 	const year = { year: 2000, sources: [] };

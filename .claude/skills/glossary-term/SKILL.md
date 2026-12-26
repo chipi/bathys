@@ -7,6 +7,8 @@ description: Write or change a Bathys glossary term and its Science Lens pattern
 
 Follow `docs/recipes/glossary-term.md`; it holds the term's shape, the hit-list script and the checks.
 
+**Where things live.** In the paths here `{content}` is the content folder (`content/`, or `BATHYS_CONTENT_DIR`).
+
 What goes wrong most:
 
 - **A definition wider than its source.** "Each", "all" and "whales" for what holds of most, or of one species.
@@ -15,7 +17,7 @@ What goes wrong most:
   read every line before adding or widening a pattern.
 - **A review record older than the definitions.** A changed `d` is not finished until `reviewed` names a review that
   read it.
-- **One place changed of two.** `content/glossary.json` and BA-00 §7 carry the same sentences.
+- **One place changed of two.** `{content}/glossary.json` and BA-00 §7 carry the same sentences.
 - **A coverage list edited to pass.** A page without a note gets a pattern or a term in its text.
 
 The writer does not review its own definition. Report the output of `make content-check`, of the Lens tests and of

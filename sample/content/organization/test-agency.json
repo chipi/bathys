@@ -1,0 +1,46 @@
+{
+	"id": "test-agency",
+	"name": "Test Ocean Agency",
+	"kind": "gov",
+	"curio": "A made-up curiosity about Test Ocean Agency.",
+	"lede": "Test Ocean Agency is a body that does not exist.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [],
+	"type": "Institute",
+	"status": "historic",
+	"years": "1950–",
+	"colour": "#ffb86f",
+	"short": "TOA",
+	"about": [
+		"A made-up agency."
+	],
+	"pic": "test-agency-photo",
+	"position": {
+		"lon": -77,
+		"lat": 39,
+		"precision": "approximate",
+		"sources": [
+			"s1"
+		]
+	}
+}

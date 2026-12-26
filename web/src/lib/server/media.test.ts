@@ -12,9 +12,9 @@ describe('media', () => {
 		vi.stubEnv('BATHYS_MEDIA_DIR', join(root, '_media'));
 		expect(picture('reef-photo')).toMatchObject({ title: 'A reef', src: null });
 
-		mkdirSync(join(root, '_media', 'img', 'graphics'), { recursive: true });
-		writeFileSync(join(root, '_media', 'img', 'graphics', 'plate-fish.png'), '');
-		expect(graphic('plate-fish')?.src).toBe('/media/img/graphics/plate-fish.png');
+		mkdirSync(join(root, '_media', 'img', 'sample'), { recursive: true });
+		writeFileSync(join(root, '_media', 'img', 'sample', 'plate-fish.png'), '');
+		expect(graphic('plate-fish')?.src).toBe('/media/img/sample/plate-fish.png');
 	});
 
 	it('knows nothing of an id it has no record for', () => {

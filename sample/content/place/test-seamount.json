@@ -1,0 +1,65 @@
+{
+	"id": "test-seamount",
+	"name": "Test Seamount",
+	"kind": "seamount",
+	"curio": "A made-up curiosity about Test Seamount.",
+	"lede": "A made-up mountain under the water.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [],
+	"where": "Test sea",
+	"position": {
+		"lon": -30,
+		"lat": 15,
+		"precision": "approximate",
+		"sources": [
+			"s1"
+		]
+	},
+	"geometry": {
+		"type": "Polygon",
+		"coordinates": [
+			[
+				[
+					-31,
+					14
+				],
+				[
+					-29,
+					14
+				],
+				[
+					-29,
+					16
+				],
+				[
+					-31,
+					14
+				]
+			]
+		]
+	},
+	"aliases": [
+		"Тестовая гора",
+		"テスト海山"
+	]
+}

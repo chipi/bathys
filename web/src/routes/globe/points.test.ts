@@ -1,19 +1,21 @@
-import { readFileSync, readdirSync } from 'node:fs';
 import { render } from 'svelte/server';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { contentDir } from '#roots';
 import Card from '#lib/components/globe/Card.svelte';
 import Points from '#lib/components/globe/Points.svelte';
 import { globe } from '#lib/strings/index.ts';
 import { load } from './+page.server';
-
-const CONTENT = contentDir();
+import { all, first } from '../../../tests/body';
 
 vi.mock('$app/env', () => ({ building: true }));
 
-const places = readdirSync(`${CONTENT}/place`)
-	.filter((file) => file.endsWith('.json'))
-	.map((file) => JSON.parse(readFileSync(`${CONTENT}/place/${file}`, 'utf8')));
+type Place = {
+	id: string;
+	name: string;
+	kind: string;
+	curio: string;
+	position?: { lon: number; lat: number };
+};
+const places = all<Place>('place');
 
 type Data = { points: import('#lib/globe/labels.ts').PlacePoint[] };
 let points: Data['points'];
@@ -31,17 +33,18 @@ describe('the places of the Globe', () => {
 	});
 
 	it('carry their position, their kind in words, their one line and their page', () => {
-		const wreck = points.find((p) => p.id === 'thistlegorm')!;
+		const record = first('wreck with a position', places, (p) => p.kind === 'wreck' && p.position);
+		const wreck = points.find((p) => p.id === record.id)!;
 
 		expect(wreck).toMatchObject({
-			name: 'SS Thistlegorm',
+			name: record.name,
 			kind: 'wreck',
 			kindName: 'wreck',
-			lon: 33.9211,
-			lat: 27.8144,
-			href: '/atlas/place/thistlegorm'
+			lon: record.position!.lon,
+			lat: record.position!.lat,
+			href: `/atlas/place/${record.id}`
 		});
-		expect(wreck.line).toContain('motorcycles');
+		expect(wreck.line).toBe(record.curio);
 	});
 });
 

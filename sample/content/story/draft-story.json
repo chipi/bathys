@@ -1,0 +1,38 @@
+{
+	"id": "draft-story",
+	"title": "Draft story that no reviewer read",
+	"question": "Draft story that no reviewer read?",
+	"dek": "A made-up question, answered.",
+	"collection": "the-surface",
+	"published": "2026-02-01",
+	"evidence": {},
+	"chapters": [
+		{
+			"id": "only",
+			"h": "One chapter",
+			"ps": [
+				"The word xenolith stands in a draft."
+			]
+		}
+	],
+	"follow": {
+		"atlas": [],
+		"science": [],
+		"data": []
+	},
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		},
+		{
+			"id": "s2",
+			"label": "Test source",
+			"url": "https://example.org/second",
+			"kind": "report"
+		}
+	],
+	"reviewed": false
+}

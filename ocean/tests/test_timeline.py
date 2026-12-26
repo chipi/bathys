@@ -12,6 +12,7 @@ from typing import Iterator
 
 import pytest
 import synthetic
+from body import CONTENT, OTHER, RUN, SHIP
 from fastapi.testclient import TestClient
 from sqlalchemy.exc import OperationalError
 
@@ -22,7 +23,7 @@ pytestmark = pytest.mark.skipif(
     not os.environ.get("PODCAST_DATABASE_URL"), reason="needs the compose Postgres (README)"
 )
 
-CONTENT = roots.content_dir()
+SHIP_ID, RUN_ID, OTHER_ID = SHIP["id"], RUN["id"], OTHER["id"]
 PLACE = "test-place"
 TIMELINE = f"/api/app/ocean/places/{PLACE}/timeline"
 RELEASE = "/api/app/ocean/release"
@@ -60,7 +61,11 @@ def clean(database: None) -> Iterator[None]:
 @pytest.fixture
 def content(clean: None, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     root = tmp_path / "content"
-    for name in ("asset/knorr.json", "mission/titanic-1985.json", "mission/go-ship.json"):
+    for name in (
+        f"asset/{SHIP_ID}.json",
+        f"mission/{RUN_ID}.json",
+        f"mission/{OTHER_ID}.json",
+    ):
         (root / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(CONTENT / name, root / name)
         # The real files gain years as they are sourced; each test states the years it needs.
@@ -88,14 +93,14 @@ def content(clean: None, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Pat
         to_id=synthetic.REGION,
     )
     link(
-        root / "mission" / "titanic-1985.json",
+        root / "mission" / f"{RUN_ID}.json",
         relation="visited",
         to_kind="place",
         to_id=PLACE,
         on="1985-09-01",
     )
     # No day, on the relation or on the record: not a line of a timeline.
-    link(root / "mission" / "go-ship.json", relation="visited", to_kind="place", to_id=PLACE)
+    link(root / "mission" / f"{OTHER_ID}.json", relation="visited", to_kind="place", to_id=PLACE)
     return root
 
 
@@ -115,7 +120,7 @@ def test_timeline_joins_curated_links_and_events(content: Path, http: TestClient
     body = answer.json()
     assert (body["baseline"], body["state"]) == ("1982-2011", "current")
     assert body["entries"] == [
-        {"day": "1985-09-01", "kind": "mission", "ref_id": "titanic-1985", "evidence_id": None},
+        {"day": "1985-09-01", "kind": "mission", "ref_id": RUN_ID, "evidence_id": None},
         {
             "day": "2000-07-01",
             "kind": "event",
@@ -178,7 +183,7 @@ def test_release_reports_the_last_succeeded_import(content: Path, http: TestClie
     assert http.get(RELEASE).status_code == 404
     head = commit(content)
     curated.import_content(content)
-    (content / "asset" / "knorr.json").write_text("{")
+    (content / "asset" / f"{SHIP_ID}.json").write_text("{")
     with pytest.raises(curated.ContentError):
         curated.import_content(content)
 
@@ -194,7 +199,7 @@ def test_release_reports_the_last_succeeded_import(content: Path, http: TestClie
 
 
 def test_a_line_from_a_year_says_it_is_a_year(content: Path, http: TestClient) -> None:
-    path = content / "mission" / "go-ship.json"
+    path = content / "mission" / f"{OTHER_ID}.json"
     document = json.loads(path.read_text())
     document["start_year"] = {"year": 1990, "sources": []}
     path.write_text(json.dumps(document))
@@ -202,11 +207,11 @@ def test_a_line_from_a_year_says_it_is_a_year(content: Path, http: TestClient) -
 
     entries = http.get(TIMELINE).json()["entries"]
     by_ref = {entry["ref_id"]: entry for entry in entries}
-    assert by_ref["go-ship"] == {
+    assert by_ref[OTHER_ID] == {
         "day": "1990-01-01",
         "kind": "mission",
-        "ref_id": "go-ship",
+        "ref_id": OTHER_ID,
         "evidence_id": None,
         "precision": "year",
     }
-    assert "precision" not in by_ref["titanic-1985"]
+    assert "precision" not in by_ref[RUN_ID]

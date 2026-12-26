@@ -1,0 +1,71 @@
+{
+	"id": "test-tow",
+	"name": "Test Camera Sled",
+	"kind": "tow",
+	"curio": "A made-up curiosity about Test Camera Sled.",
+	"lede": "A made-up towed camera that has never been to sea.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [
+		{
+			"relation": "operated_by",
+			"to_kind": "organization",
+			"to_id": "test-network"
+		}
+	],
+	"type": "Towed camera",
+	"status": "active",
+	"depth": 4000,
+	"years": "1999–",
+	"start_year": {
+		"year": 1999,
+		"sources": [
+			"s1"
+		]
+	},
+	"end_year": null,
+	"depthNote": "rated",
+	"service": "1999 to today",
+	"serviceLabel": "Towed",
+	"track": true,
+	"external_id": "test:sled",
+	"videos": [
+		{
+			"title": "A made-up dive",
+			"credit": "A test camera",
+			"licence": "CC BY 4.0",
+			"licence_id": "CC-BY-4.0",
+			"source": "https://example.org/video",
+			"embed": "https://example.org/embed",
+			"poster": "img/sample/poster.png",
+			"sample": false,
+			"non_commercial": false,
+			"no_derivatives": false
+		},
+		{
+			"title": "A second made-up dive",
+			"credit": "A test camera",
+			"licence": "CC0",
+			"source": "https://example.org/video2"
+		}
+	]
+}

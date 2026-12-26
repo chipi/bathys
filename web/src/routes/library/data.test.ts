@@ -3,7 +3,6 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { render } from 'svelte/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { contentDir } from '#roots';
 import { served } from '#lib/components/atlas/routes.ts';
 import { data as words } from '#lib/strings/index.ts';
 import { entries as entryPages } from '../atlas/[kind]/[id]/+page.server';
@@ -16,8 +15,7 @@ import * as dataRoute from '../data/+page.server';
 import Sources from '../data/+page.svelte';
 import * as libraryRoute from './+page.server';
 import Library from './+page.svelte';
-
-const CONTENT = contentDir();
+import { CONTENT } from '../../../tests/body';
 
 const env = vi.hoisted(() => ({ building: true }));
 vi.mock('$app/env', () => ({
@@ -145,15 +143,20 @@ describe('the pages for sources and credits', () => {
 		cpSync(CONTENT, root, { recursive: true });
 		const file = join(root, 'pictures.json');
 		const records = JSON.parse(readFileSync(file, 'utf8'));
-		Object.assign(records.nautilus, { licence: 'Operator terms', licence_id: 'CC-BY-NC-ND-4.0' });
-		delete records.nautilus.licence_url;
+		// A picture by others that the Credits page shows.
+		const shown = credits()
+			.sections.flatMap((section) => section.items)
+			.find((found) => found.key.startsWith('pictures-') && !records[found.key.slice(9)].own)!;
+		const picture = records[shown.key.slice(9)];
+		Object.assign(picture, { licence: 'Operator terms', licence_id: 'CC-BY-NC-ND-4.0' });
+		delete picture.licence_url;
 		writeFileSync(file, JSON.stringify(records));
 		vi.stubEnv('BATHYS_CONTENT_DIR', root);
 		env.building = false;
 		try {
 			const item = credits()
 				.sections.flatMap((section) => section.items)
-				.find((found) => found.key === 'pictures-nautilus');
+				.find((found) => found.key === shown.key);
 			expect(item?.licence).toBe('Operator terms, non-commercial, no derivatives');
 		} finally {
 			rmSync(root, { recursive: true, force: true });
