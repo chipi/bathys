@@ -79,6 +79,42 @@ ocean_climatology = Table(
     Column("evidence_id", Integer, ForeignKey("ocean_evidence.id"), nullable=False),
 )
 
+ocean_region = Table(
+    "ocean_region",
+    metadata,
+    Column("region_id", Text, primary_key=True),
+    Column("scheme", Text, nullable=False),
+    Column("code", Text, nullable=False),
+    Column("name", Text, nullable=False),
+    Column("geometry", JSON, nullable=False),
+    Column("min_lon", Float, nullable=False),
+    Column("min_lat", Float, nullable=False),
+    Column("max_lon", Float, nullable=False),
+    Column("max_lat", Float, nullable=False),
+    # Null for a region Bathys defines itself: no provider's file says where it is.
+    Column("evidence_id", Integer, ForeignKey("ocean_evidence.id")),
+)
+
+# The evidence is no part of the key: a region has one value for a day, and a rebuild replaces it.
+ocean_region_value = Table(
+    "ocean_region_value",
+    metadata,
+    Column("region_id", Text, ForeignKey("ocean_region.region_id"), primary_key=True),
+    Column("day", Date, primary_key=True),
+    Column("step", Text, primary_key=True),
+    Column("variable", Text, primary_key=True),
+    Column("baseline", Text, primary_key=True),
+    Column("mean", Float),
+    Column("min", Float),
+    Column("max", Float),
+    Column("coverage", Float),
+    Column("err_mean", Float),
+    Column("product_state", Text),
+    Column("days", SmallInteger, nullable=False),
+    Column("evidence_id", Integer, ForeignKey("ocean_evidence.id"), nullable=False),
+    CheckConstraint("step IN ('day', 'month')", name="ocean_region_value_step_check"),
+)
+
 ocean_import = Table(
     "ocean_import",
     metadata,

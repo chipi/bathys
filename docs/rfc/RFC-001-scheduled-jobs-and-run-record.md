@@ -1,6 +1,6 @@
 # RFC-001 — Scheduled jobs of the extension and their run record
 
-> **Status** · Draft v0.9  
+> **Status** · Draft v0.10  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/data-dictionary · TA §constraints/idempotent-jobs · TA §constraints/raw-files-immutable  
 > **Related** · [RFC-017](RFC-017-the-spike.md) (the spike), [RFC-002](RFC-002-pages-api-conventions.md) (the pages' API), RFC-014 (sources), ADR-014  
 > **Closes into** · ADR (pending)  
@@ -136,7 +136,8 @@ work and are deleted when the platform's worker exists.
 
 The daily temperature job also writes the day's map file to a directory that
 the public server reads ([RFC-011](RFC-011-tiles.md) §3; D95). As built, the
-command `day-file`, run by hand, writes it and no job does.
+commands `day-file` and `days-load`, run by hand, write it and no scheduled job
+does.
 
 ### 2. One registry, and a job defined by the gap
 
@@ -149,8 +150,10 @@ A job does not fetch "today's file". It works out which periods in its
 window are missing or not yet final, and fills those. A missed slot, a
 late publication and a failed attempt are then the same case, and the
 next run mends it. For the daily temperature the window includes the
-re-check for final files over the last 30 days (BA-04 §14.3.1). This is not
-built: the job takes one day.
+re-check for final files over the last 30 days (BA-04 §14.3.1). The job takes
+one day. The command `days-load` works out the gap: it asks for every day of its
+range that is missing or unfinished, and every day still held as preliminary,
+however old, since hand runs can be a month apart.
 
 The strip "This month in the ocean" (D34; TA route 23) adds jobs, their
 names proposed: `expeditions.update`, `vessels.update`, `worms.new` and
@@ -192,8 +195,9 @@ is open (question 2).
 - Evidence is unique on file name and checksum, so a second run finds the
   first row.
 - A period's rows are replaced in one transaction, not only upserted: a
-  cell or record that the newer file no longer has does not stay behind. The
-  code upserts.
+  cell or record that the newer file no longer has does not stay behind. So do
+  `oisst-fetch`, `days-load` and `series-build`; a day held from a final file is
+  never replaced by a preliminary one.
 - Correction history and superseded evidence stay. What a superseded
   daily value keeps is an open question below.
 - A one-shot run and the worker can meet on the same job. The wrapper takes a
@@ -215,7 +219,9 @@ and not kept (D94, the coordinating session's reading, which the owner
 confirmed; [RFC-003](RFC-003-observation-uncertainty.md) §4).
 
 The backfill is the job run over a range, by hand (D80), not a second program.
-It is not built: the one-shot commands take one day.
+It is the command `days-load`, which stores each day as `oisst-fetch` does and
+writes its day file; `series-build` then makes the global band's values, and
+`heatwave-climatology` the thresholds. Detection is not built.
 
 - It asks which days are missing or not final and fills those, so a stopped
   load carries on where it was, and a second run changes nothing.
@@ -243,8 +249,9 @@ starts later, from there. Records that carry their own dates are open (O109).
 
 Every block of data shows one of three states (D35). A route computes it when
 it answers, from the value's date and the run records, and returns it as
-`state` (TA §contracts/route-table). The rule is proposed and not built: the
-served routes wait for it.
+`state` (TA §contracts/route-table). The rule is proposed. Its thresholds for
+OISST are built, and routes 1, 2 and 21 answer by it; routes 5, 8 and 14 do not
+yet.
 
 | State | When |
 |---|---|
@@ -388,6 +395,8 @@ the same commit.
 
 ## Changelog
 
+- v0.10 · 2026-12-26 · Built: `days-load`, the range load that works out the gap and replaces a day's rows;
+  `series-build` and `heatwave-climatology`. §6's rule is read by routes 1, 2 and 21.
 - v0.9 · 2026-12-25 · The tile job and the days-held route are removed (D96); `day-file` writes a day's map. The owner
   confirmed the reading of D94.
 - v0.8 · 2026-12-25 · The load is the days from 2020 (D93, replacing D31 for V1) and the baseline years once (D94,

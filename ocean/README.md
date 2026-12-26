@@ -71,28 +71,31 @@ With the environment of "Run it locally":
 ```bash
 export PODCAST_DATABASE_PIPELINE_RW_URL=$PODCAST_DATABASE_URL    # the platform's run record is written here
 
-.venv/bin/python -m podcast_scraper.cli curated-import --content ../content
-.venv/bin/python -m podcast_scraper.cli oisst-fetch --date 2026-07-31
-.venv/bin/python -m podcast_scraper.cli day-file --day 2026-07-31
+.venv/bin/python -m podcast_scraper.cli curated-import --content ../content            # 1 content to rows
+.venv/bin/python -m podcast_scraper.cli days-load --from 2026-07-02 --to 2026-07-31    # 2 rows and day files
 .venv/bin/python -m podcast_scraper.cli dataset-show --dataset noaa-oisst-v2.1-avhrr --show yes \
-  --basis "BA-03 §1.3"
+  --basis "BA-03 §1.3"                                                                 # 3 once
+.venv/bin/python -m podcast_scraper.cli series-build                                   # 4 the global band
+.venv/bin/python -m podcast_scraper.cli heatwave-climatology                           # needs 1982-2020 on disk
+.venv/bin/python -m podcast_scraper.cli datasets-export --out datasets.json            # before a site build
 ```
 
-`oisst-fetch` and `day-file` write a row of `ocean_run` for each attempt and, with the pipeline URL set,
-one of the platform's `ingestion_runs`.
+| Command | Does |
+|---|---|
+| `days-load [--from DAY] [--to DAY]` | Loads the days that are missing, preliminary or unfinished: raw file, rows, evidence, day file. Without dates, from 2020-01-01 to yesterday |
+| `series-build [--from DAY] [--to DAY]` | From the day files, the global band (60° S to 60° N) by day and month. Without dates, every day held |
+| `heatwave-climatology [--baseline B] [--check]` | Builds the heatwave thresholds of the baselines from the raw files of their years; `--check` checks what is built |
+| `oisst-fetch --date DAY`, `day-file --day DAY` | One day's rows, and one day's map file |
+
+Each command but `curated-import`, `dataset-show` and `datasets-export` writes a row of `ocean_run` for each
+period it works on and, with the pipeline URL set, one of the platform's `ingestion_runs`. `days-load`,
+`series-build` and `heatwave-climatology` print one JSON line and, run again with nothing new, write nothing.
 
 A hand run is a command that a person starts: it goes through `runs.py`, so it takes the job's lock and
 leaves its run rows. A run of one period (`runs.run`) stops at the first period that writes. A run over a
 range (`runs.run_range`) takes every period, holds the lock for 30 at a time and stops at the first that
-fails; calling it again finishes the rest, if the job stores nothing for a period it already holds. No
-command calls it yet.
-
-These commands are registered and not built yet. Each says so and exits 1:
-
-| Command | Will do |
-|---|---|
-| `days-load [--from DAY] [--to DAY]` | Load a range of days: rows, evidence and day files |
-| `heatwave-climatology [--baseline B] [--check]` | Build the heatwave thresholds of the baselines |
+fails; calling it again finishes the rest, if the job stores nothing for a period it already holds.
+`days-load` and `series-build` run this way.
 
 ## Datasets
 
@@ -113,7 +116,8 @@ No exported file is committed.
 
 A day's map is one file of values, coloured in the browser; no pictures are drawn. `day-file` writes one stored
 day from its raw file as `$OCEAN_DATA_DIR/maps/day/{day}/{rev}.bin.gz` (the format is at the top of
-`bathys_ocean/dayfile.py`). It is run by hand; no job writes day files yet. The revision is a hash of the file's
+`bathys_ocean/dayfile.py`), and `days-load` does the same for a range. Both are run by hand; no scheduled
+job writes day files. The revision is a hash of the file's
 own bytes; older revisions stay on disk and stay served.
 
 ```bash
@@ -129,7 +133,9 @@ The public server only reads `maps/`; a deployment mounts it read-only there.
 
 ## Routes
 
-All are `GET` under `/api/app/ocean` (TA §contracts/route-table): `/places/{place_id}/timeline` (route 8),
+All are `GET` under `/api/app/ocean` (TA §contracts/route-table): `/today` (route 1, the global band's
+temperature and anomaly), `/series/{sst_global|sst_anomaly_global}?from=&to=` (route 2),
+`/places/{place_id}/timeline` (route 8),
 `/events/{event_id}` (route 5, without the lists whose tables do not exist),
 `/release` (route 17), `/protected-areas/at?lat=&lon=` (route 14), the datasets and their freshness (`/datasets`, route 21)
 and the day file (`/day-files/{day}?rev=`).
