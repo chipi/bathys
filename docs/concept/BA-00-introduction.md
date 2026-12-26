@@ -452,10 +452,11 @@ Stories (Cousteau collection).
 
 **Baseline**
 The reference a value is compared with, always named where it is
-shown. Temperature anomalies use OISST's 1971–2000, the provider's
-own; heatwaves use 1982–2011, the default, or 1991–2020, as the
-reader chooses (D37); Coral Reef Watch uses its own. See also:
-climatology.
+shown. Temperature anomalies use OISST's 1971–2000, the
+provider's own; heatwaves are detected against 1982–2011, the
+default, and against 1991–2020; the pages show the default, and
+none offers the choice yet (D37); Coral Reef Watch uses its own.
+See also: climatology.
 
 **Bathymetry**
 The measurement of ocean depth and mapping of the seafloor.
@@ -488,6 +489,11 @@ When living things gain from each other only as a side effect of
 what each does for itself. When striped marlin hunt together, one
 marlin's attack can cut a fish off from its school, and another
 marlin catches it.
+
+**Bycatch**
+Sea animals caught by accident by people who are fishing for
+something else. They can be fish, and also sea turtles, seabirds
+and sea mammals.
 
 **Bühlmann ZHL-16C**
 The dissolved gas decompression algorithm published by Albert
@@ -570,10 +576,23 @@ rather than light. The basis of life at hydrothermal vents and
 cold seeps. Known since the 1880s; in 1977 whole communities
 living on it were found at vents.
 
+**Chlorophyll**
+A colouring that plants and phytoplankton use to catch sunlight.
+From the colour of the sea, scientists using satellites can
+estimate how much of it is near the surface.
+
 **Cited source**
 A paper or report that Bathys cites, with its DOI or URI,
 publisher, language and licence. Cited, never ingested as content.
 Earlier drafts called it a source document.
+
+**CITES**
+An agreement between governments that sets rules for trade
+between countries in the wild animals and plants on its lists,
+so that this trade does not put their survival in danger. Its
+strictest list, called Appendix I, is for species in danger of
+dying out that trade affects or may affect, and they may be
+traded between countries only in exceptional cases.
 
 **Claim**
 A statement Bathys publishes about an object or event. Every
@@ -754,6 +773,10 @@ Finding things by sending out sounds and listening for the echoes.
 Some whales and dolphins use it to find objects under water and to
 help find food.
 
+**Eddy**
+A current of water that goes round in a circle. In the sea,
+eddies can bring nutrients up from colder, deeper water.
+
 **eDNA (Environmental DNA)**
 Genetic material that living things leave behind, collected from
 water, sediment, soil or air. It can show many species that are
@@ -907,6 +930,11 @@ stages that drive the interface (BA-02 §5, RFC-008). Also written
 "audio tour" in this package, which names the same thing. Not in V1;
 it comes after (D18).
 
+**Gyre**
+A large system of ocean currents that turn round together. There
+are five major ones: two in the Pacific, two in the Atlantic and
+one in the Indian Ocean.
+
 ---
 
 ### H
@@ -1023,6 +1051,11 @@ responsible for the extreme biodiversity of Raja Ampat.
 UN body for international ocean science cooperation. Hosts the
 Ocean Decade (2021–2030) and co-manages GEBCO.
 
+**Island mass effect**
+The extra phytoplankton, tiny plant-like drifters, found in the
+water close around an island or atoll. It is found around most
+coral islands and atolls that have been studied in the Pacific.
+
 **IUCN Red List**
 Global assessment of species conservation status. Categories
 from Least Concern through Extinct. Used in every Bathys
@@ -1055,11 +1088,28 @@ directly or indirectly.
 
 ### L
 
+**La Niña**
+The opposite of El Niño: a time when the trade winds blow harder
+than usual along the equator in the Pacific. They push more warm
+water towards Asia, and the eastern Pacific is cooler than
+usual.
+
 **Lab**
 The Bathys surface for interactive instruments: the decompression
 simulator, the freediving model, physics explorers (BA-02 §8). It comes
 after V1, with the simulator; in V1 the two instruments, light at depth
 and pressure at depth, sit inside Science (D4, D44).
+
+**Larva (plural larvae)**
+A young animal in an early form, often looking quite unlike the
+adult it will become. Many sea animals, such as corals and fish,
+drift in the water as larvae.
+
+**Lateral line**
+A system of tiny sense organs on a fish’s head and along both
+sides of its body, which feels movements in the water. It can
+help a fish find prey, keep away from hunters and swim in a
+school.
 
 **Layer (globe layer)**
 One toggleable data layer on the Globe, such as temperature
@@ -1080,6 +1130,10 @@ Submersible used by Victor Vescovo in the Five Deeps. Built by
 Triton Submarines. Set the record for deepest manned dive at
 Challenger Deep (10,928m) in 2019.
 
+**Longline**
+A long fishing line set with baited hooks. Sharks, sea turtles,
+whales and dolphins can get caught on it by mistake.
+
 ---
 
 ### M
@@ -1090,11 +1144,11 @@ turtles, salmon and a few other animals use it to find their way
 on long journeys.
 
 **Marine heatwave**
-A period when ocean temperature stays unusually warm for its place
-and season for several days or more. Bathys states the definition
-it uses when it labels one, and the baseline: it detects against
-1982–2011 and against 1991–2020, and the reader chooses which is shown
-(D37).
+A period when ocean temperature stays unusually warm for its
+place and season for several days or more. Bathys states the
+definition it uses when it labels one, and the baseline: it
+detects against 1982–2011, the default, and against 1991–2020.
+No page offers the reader that choice yet (D37).
 
 **Marine snow**
 The continuous shower of mostly organic material falling from
@@ -1218,6 +1272,11 @@ version, variable, time and area. Held in the `ocean` extension's own
 tables, shaped to the platform's RFC-141, which is accepted and not
 built (owner, 2026-12-24).
 
+**Ocean front**
+A boundary in the sea where two different kinds of water meet,
+such as warmer and colder water. Fronts can draw fish and other
+sea animals.
+
 **OceanCanvas**
 An earlier project of the same author: a daily pipeline that
 renders open ocean data (OISST, Argo, OBIS, GEBCO) as generative
@@ -1287,15 +1346,21 @@ Telling animals apart by photographing the natural marks on their
 bodies. No tag or mark has to be put on the animal.
 
 **Phytoplankton**
-Microscopic drifting photosynthetic organisms of the sunlit ocean.
-They make most of the ocean's share, about half, of Earth's yearly
-oxygen. Base of most marine food webs. Visualised in Bathys via
-NASA satellite chlorophyll.
+Tiny drifting living things in the sunlit sea that make their
+food from light, as plants do, and start many of the sea's food
+chains. About half of the oxygen made on Earth comes from the
+sea, and most of that half is made by them. Visualised in Bathys
+via NASA satellite chlorophyll.
 
 **Picture score**
 The 1 to 5 mark a picture gets when candidates are compared, from a
 local vision model, with a person deciding. A hero aims at 4; a real
 photograph at 3 stays where nothing better exists (D28).
+
+**Pilot fish**
+A striped fish of the open sea that lives alongside other
+animals, such as sharks, rays and turtles. It can feed on the
+scraps they leave, and on small fish and other small animals.
 
 **Place**
 An Atlas object of kind place: a region, dive site, protected
@@ -1307,6 +1372,11 @@ extension's own tables (BA-04 §13.4).
 A place on the Globe that opens a highlight card, whose button opens the
 Atlas panel (D17): a wreck, a reef, a vent field, a migration corridor
 (RFC-010, draft).
+
+**Plankton**
+Living things that drift with the water because they cannot swim
+well enough to move against it. Many are too small to see, but
+jellyfish can be plankton too.
 
 **Plate**
 A large ink and wash illustration of one subject, with no text in it;
@@ -1456,6 +1526,11 @@ Park protections. Atlas (people).
 The amount of salt dissolved in water. On average, seawater holds
 about 35 grams of salt in each kilogram.
 
+**School (of fish)**
+To fish biologists, a school is a group of fish that face the
+same way and move in step. The same fish can switch between a
+school and a looser group called a shoal.
+
 **Science article**
 One page of Science about how one thing works, in one shape, inside one
 science section (D60; UXS-007). A particular animal, place or ship is an
@@ -1517,6 +1592,11 @@ JAMSTEC's primary manned deep-sea submersible. Depth rating
 Russia's primary ocean research institution, Moscow. Home of
 the Mir submersible program.
 
+**Shoal**
+A group of fish that stay together. They do not have to face the
+same way; when they do, and move in step, the shoal is called a
+school.
+
 **Short version, the**
 The three sentences near the top of a science article that a child can
 follow and that are still true (D60).
@@ -1562,6 +1642,11 @@ The first underwater vehicle designed expressly for scientific
 exploration. Built by OFRS in France, operated by Cousteau
 from 1959. Diameter 2.85m, depth rating 350m, crew of two.
 Over 1,500 dives. Featured in the Cousteau story collection.
+
+**Spawning aggregation**
+A crowd of one kind of fish, packed closer than at other times,
+that has gathered to breed. It usually forms at the same places
+at about the same times each year.
 
 **Spike**
 A build that carries one kind end to end to turn readings of the
@@ -1639,6 +1724,11 @@ A device fixed on or in an animal to follow where it goes; many
 tags also record what its surroundings are like. Some send their
 readings by radio, sound or satellite, while others must be got
 back to be read.
+
+**Trade winds**
+Winds that blow most of the time from east to west near the
+equator, on both sides of it. In a usual year they pile up warm
+water on the Asian side of the Pacific.
 
 **Transport**
 The part of a platform content type that brings items in: a fetcher or reader that returns a record or a file reference, with its metadata. Each source in BA-03 has one (platform ADR-177). Bathys's transports are registered by the `ocean` extension.
@@ -1751,10 +1841,23 @@ cm across, among the largest single cells known. Found from about
 **ZHL-16C**
 See Bühlmann ZHL-16C.
 
+**Zooplankton**
+The animals among the plankton. Some drift all their lives, and
+others, such as many fish, only while they are young.
+
 ---
 
 ## Changelog
 
+- v0.13 · 2026-12-26 · Glossary, after the third review of 26 December
+  (`docs/research/2026-12-26-glossary-review-3.md`): reworded School (of fish), Lateral line,
+  Longline, Pilot fish, CITES, Phytoplankton, La Niña, Trade winds and Island mass effect; in Baseline
+  and Marine heatwave, no page offers the choice of heatwave baseline yet.
+- v0.13 · 2026-12-26 · Glossary, as `content/glossary.json`,
+  awaiting review: added Shoal, School (of fish), Lateral line,
+  Spawning aggregation, Larva (plural larvae), Bycatch, Longline,
+  Pilot fish, CITES, Plankton, Zooplankton, Chlorophyll, Gyre,
+  Ocean front, Eddy, Island mass effect, La Niña, Trade winds.
 - v0.13 · 2026-12-26 · Glossary, after the second review of 26 December
   (`docs/research/2026-12-26-glossary-review-2.md`): reworded Flukes, Social unit, Vocal clan, Devil ray,
   By-product mutualism, El Niño, Entanglement and Rookery.
