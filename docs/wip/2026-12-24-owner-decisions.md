@@ -174,6 +174,10 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D164 | An event that began before 2020 (D121): what is shown? | "3 yes" (owner, 2026-12-26): its true start and its day count; the day-by-day line starts on 1 January 2020 | RFC-003; TA §contracts |
 | D165 | The marine iguana plate and the scalloped hammerhead plate, whose corrections missed (D145, D157) | "4 draw them again" (owner, 2026-12-26): both are drawn afresh, checked against their references before use | house-graphics records |
 | D166 | Which of the new drawings of the two plates is used, after the independent check passed the iguana with a note and failed the hammerhead? | "First photos are fine" and "drawings cannot be perfect" (owner, 2026-12-26): the first pair shown is used for both plates; the check's faults are kept in the making record. No further attempts | `content/graphics.json`; house-graphics records |
+| D167 | What is a heatwave event in V1, after the measurement showed connected areas chain across a quarter of the ocean? | Not decided. The owner (2026-12-26): "there's a lot of heat waves right now, but also we don't want things to overly join where they don't need to join. I like the idea of the heat waves at our places, but that might make picture prettier than what the global picture is"; events must make sense, "not to make things alarmingly bigger, but also not to undermine how things really are". The coordinating session measures events from the stronger cells, our places against the whole ocean and the share against published figures, and shows the result | RFC-003; the method ADR |
+| D168 | A new story and article on the rising share of the ocean in a heatwave | The share "is on the rise year on year and good material for a new story and article that can refer to this and provide commentary" (owner, 2026-12-26). The subject goes through the story gate first; the site's own figures are used only after the check against published ones | `docs/research/2026-12-26-story-heatwave-baseline.md` |
+| D169 | The reef list after the first ten | "Let's fill the gaps as you suggest and get this number up; once we are done we need to get all new reefs to same standards as others and see what other content we need to create to somehow make them alive and useful" (owner, 2026-12-26): fourteen more reef places across the missing regions, then an audit of every reef against the standard of a full place and a proposal of what makes a reef page live | `content/place/`; RFC-012 |
+| D170 | Three more story subjects | "a story about Galapagos endemic species and story of Indonesia Coral Triangle as well, about mobula aggregations in Sea of Cortez" (owner, 2026-12-26). Each goes through the story gate; a subject that fails it becomes a feature article (D90's rule) | `docs/research/` |
 
 ## Already said by the owner, found when the writers asked
 
@@ -241,6 +245,7 @@ same thing. Grouped by what they hold up; asked in this order.
 
 ## Changelog
 
+- 2026-12-26 · D166 to D170: the two plates as chosen; what an event is, still open; a story on the rising heatwave share; more reefs and making them live; three more story subjects.
 - 2026-12-26 · D161 to D165: the migration test, the reef list, a week back for the heatwave share, events from before 2020, two plates drawn again.
 - 2026-12-26 · D158 to D160: the old database volume, the Argo wording, and what settles the drawings' licence.
 - 2026-12-26 · D119 to D157: the owner answered the morning list of 26 December as ten surveys. O104, O108, O109 and O110 are decided by D119, D127, D129 and D128 and leave the open list.
