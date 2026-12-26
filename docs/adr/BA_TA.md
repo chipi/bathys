@@ -71,10 +71,10 @@ a layer (BA-04 §1.1, §13.2).
 | Part | What it is | Platform seam | State |
 |---|---|---|---|
 | Tables | §contracts/data-dictionary, all prefixed `ocean_`, with their own migration history of seven revisions | `DbModule` (`extensions.py:153`, field `:234`), on the `player` plane only | Nine built |
-| Routes | §contracts/route-table, on the app plane | `RouterMount`, `plane="app"` (`extensions.py:83`, prefix `:49`) | Five served |
+| Routes | §contracts/route-table, on the app plane | `RouterMount`, `plane="app"` (`extensions.py:83`, prefix `:49`) | Six served |
 | Jobs | Fetch, aggregate, write the day's map file (D95), compute the climatology and detect, per source. `oisst.daily` is the one job registered with the platform; the command `day-file` records its run as `dayfile.write` and no job writes day files; the others are named by RFC-014 | `job_kinds` (`extensions.py:219`); `data_jobs` once the platform has it (D77) | One registered; nothing is scheduled (D80) |
-| Commands | `curated-import`, `oisst-fetch`, `day-file` (§contracts/daily-map-files), `dataset-show`, and `jobs-run`, the trigger on hold. `days-load`, `heatwave-climatology` and `datasets-export` are registered and not built: each says so and exits 1 | `cli_commands` (`extensions.py:220`) | Built |
-| Credits export | Writes `datasets.json`, which the site build reads (§contracts/dataset-snapshot) | `cli_commands` | Proposed |
+| Commands | `curated-import`, `oisst-fetch`, `day-file` (§contracts/daily-map-files), `dataset-show`, `datasets-export` (§contracts/dataset-snapshot), and `jobs-run`, the trigger on hold. `days-load` and `heatwave-climatology` are registered and not built: each says so and exits 1 | `cli_commands` (`extensions.py:220`) | Built |
+| Credits export | Writes `datasets.json` for the site build (§contracts/dataset-snapshot); the site does not read it yet | `cli_commands` | Built |
 
 The jobs are the platform's own job definitions and write its run records
 (D54). The platform's scheduler is built only when the jobs API is on
@@ -506,7 +506,7 @@ Cache column: how often the answer can change. Headers are RFC-002's.
 | 11 | `/layers/sightings` | Globe biodiversity layer | `ocean_sighting` | weekly | Proposed |
 | 14 | `/protected-areas/at` | A press on the Globe's protected-areas layer | `ocean_protected_area` | monthly | Run, step 11 |
 | 17 | `/release` | The deploy check that site and rows come from one commit | `ocean_import` | on import | Run, step 6 |
-| 21 | `/datasets` | Sources, the "Freshness" column | `ocean_dataset`, `ocean_evidence` | daily | Proposed |
+| 21 | `/datasets` | Sources, the "Freshness" column | `ocean_dataset`, `ocean_evidence`, `ocean_run` | daily | Built |
 | 22 | `/maps/{variable}/{day}/{rev}/globe.png` | Pulse's globe picture | rendered files | never under one `rev` | Proposed |
 | 23 | `/month` | Pulse, "This month in the ocean": the strip of six sources (D34) | `ocean_month_item`, `ocean_event`, `ocean_run` | daily | Proposed |
 | 24 | `/events/{event_id}/card.png` | A link preview: the event's share picture (D79) | `ocean_event`, `ocean_evidence`, `ocean_dataset` | when the event changes | Proposed |
@@ -543,7 +543,7 @@ What the served routes share (run, steps 6 and 9; route 25 as the code has it):
 | 11 | `bbox` string?, `zoom` int?, `species_id` string? | `state` string; `sightings[]`: `id` string, `species_id` string?, `scientific_name` string, `lon` number, `lat` number, `depth_m` number?, `observed_on` date?, `evidence_id` int; `truncated` bool; `cells[]` |
 | 14 | `lat` number, `lon` number (both required, in range) | `state` string; `areas[]`: `id` string, `name` string, `iucn_category` string?, `evidence_id` int; `evidence[]`. No geometry |
 | 17 | none | `commit` string? (null for content outside a git checkout), `imported_at` datetime, `counts[]`: `kind` string, `records` int |
-| 21 | none | `datasets[]`: `provider` string, `dataset_id` string, `retrieved_at` datetime, `period_end` date?, `state` string. Proposed (RFC-014); only datasets whose `show` allows them |
+| 21 | none | `datasets[]`: `provider` string, `dataset_id` string, `retrieved_at` datetime, `period_end` date?, `state` string. Only datasets whose `show` is `yes` and that hold evidence |
 | 22 | path `variable`, `day`, `rev` | `image/png`; 404 for an unknown `rev`. Proposed here |
 | 23 | none | `items[]`: `source` string, `kind` (`expedition_dive`, `new_species`, `red_list_change`, `protected_area_change`, `vessel_position`), `on` date, `label` string, `old` string?, `new` string?, `lon` number?, `lat` number?, `url` string, `atlas_kind` string?, `atlas_id` string?, `evidence_id` int; `sources[]`: `source` string, `state` string, `as_of` date?; `truncated` bool. The sixth source, Coral Reef Watch, has no item here: its alerts are events of route 4. Only a source that is in V1 is listed in `sources[]` or has items; the others are absent and have no card (D19). Proposed, and provisional until each provider's record is read (RFC-014) |
 | 24 | path `event_id` | `image/png`, naming the baseline of any figure it prints (D37). Proposed (D79; §contracts/event-share-picture) |
@@ -561,6 +561,7 @@ As the code serves them. A 404 body is `{"detail": ...}`.
 | 8 | A curated entry is every record with a relation to the place. Its day is the relation's `on`, else the record's `date_start`, which is 1 January of its `start_year`; an entry dated from a year carries `precision: "year"`, and no other entry has the field (D91). With neither it is not listed. Every mission and asset file carries a `start_year` (§contracts/curated-files). An event is one whose `region_id` is a region the place has a relation to, of the chosen baseline or none, not retracted, of a cleared dataset; `other_region_ids` and `merged_into` are not read, and the vocabulary has no relation from a place to a region, so no real event is listed either. At most 200 entries, the newest kept, with no `truncated` field. 404 for an id with no place record; 503 when the database is unreachable. `state` is always `current` |
 | 14 | §contracts/point-lookup. At most 50 areas, lowest id first, with no `truncated` mark. `state` is `unavailable` when no area of a cleared dataset is held at all, else `current`, so an empty list means no area here only where there are areas to look in. `public, max-age=3600, s-maxage=86400` |
 | 17 | The newest import run that `succeeded`; a failed run also leaves a row and is skipped. 404 when none has succeeded. `no-store` |
+| 21 | One entry per dataset row whose `show` is `yes` and that has evidence, ordered by `provider` and `dataset_id`; any other dataset is absent. `retrieved_at` is the newest of its evidence, `period_end` the latest `period_end`, or `obs_date` where a record has none. `state` of OISST is RFC-001's rule for daily sources, asking the runs of `oisst.daily`. No rule is written here for any other source, so it is `current` while it is held. Daily class, `ETag` and 304; 503 with `no-store` when the database is unreachable |
 | 25 | The day's newest file (`ETag` the revision, daily class); with `rev`, that file (`public, max-age=31536000, immutable`). 304 to `If-None-Match`. 404 with `no-store` for a day not written, a `rev` that is not 16 hex digits or not on disk, a dataset whose `show` is not `yes`, or a day whose evidence record is gone; 503 when the file cannot be read |
 
 For routes 10 and 11, proposed (RFC-002): below a zoom that
@@ -1172,17 +1173,22 @@ RFC-007 proposes manifest files (`images`, `links`, `sources`,
 ### dataset-snapshot
 
 `datasets.json`, exported by a command of its own, before the build and not
-by it (§constraints/hermetic-build), so CI needs no running platform:
-for each data product and record set, `provider`, `dataset_id`, `title`,
-`licence`, `licence_url`, `credit_text`, `show`, `cadence`,
-`landing_url` and the newest retrieval date. Decided that it is
+by it (§constraints/hermetic-build), so CI needs no running platform.
+`datasets-export --out FILE` writes it: a list with one entry for each data
+product and record set, whatever its `show` says, ordered by `provider` and
+`dataset_id`, with `provider`, `dataset_id`, `title`, `licence`,
+`licence_url`, `credit_text`, `landing_url`, `cadence`, `show`,
+`show_basis`, `show_decided_on` and `retrieved_at`, the UTC day of the
+newest retrieval. A value not held is null; `show_decided_on` is always
+null, since no column records when `dataset-show` was run. The same rows
+give the same bytes, so the file carries no time of export. No snapshot is
+committed. Decided that it is
 generated, not edited (owner, 2026-12-23, OQ-51; BA-04 §4.1, §9). The
 platform has no dataset records yet, so it is exported from
 `ocean_dataset`. Proposed (RFC-016): the export is committed to the
-repository. The file's date is as old as the export, so the Sources page takes
-freshness from route 21 and shows the file's date when the route does not
-answer (Proposed, RFC-014). Until the data side is built, the file's date is
-the only one.
+repository. A committed date is as old as the export, so the Sources page
+takes freshness from route 21 and shows the file's `retrieved_at` when the
+route does not answer (Proposed, RFC-014). The page reads neither yet.
 
 ### texture-route
 
@@ -1607,7 +1613,7 @@ used.
 | RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.7 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
 | RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.8 | ADR (pending) | Part 1, the static site | none |
 | RFC-013 | Translation at build time | Draft v0.5 | ADR (pending) | After V1 | none |
-| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.8 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
+| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.9 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
 | RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.11 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-016 | Development and operations | Draft v0.11 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.8 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
@@ -1673,7 +1679,8 @@ RFC row here.
 - v0.20 · 2026-12-26 · The data side's first contracts. Built: `err_mean` of `ocean_observation` and the
   table `ocean_climatology`, with their migrations. Proposed: route 26 (the days held) and route 27 (a day's
   revision and evidence). Corrected: route 1 does give the share of ocean in a heatwave, and a run row's
-  newest day is that of its own job's data.
+  newest day is that of its own job's data. Built: route 21 and the command `datasets-export`; the snapshot
+  lists every dataset with its `show`, the basis of that decision and a null date of it.
 - v0.19 · 2026-12-26 · §components/web-app as Part 1 built it: routes, loaders, the generated Sources pages and the
   release flag; search as built; the written pieces as files; the release check and what it reports, and why CI runs
   with the source check off; what a source means per fact and per piece (D83, D99); a label needs no position (D113);
