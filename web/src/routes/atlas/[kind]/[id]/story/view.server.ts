@@ -50,7 +50,8 @@ function photo(id: string, alt?: string): Photo | null {
 					from: from(found.source_page_url)
 				}
 			: null;
-		return { src: found.src, alt: alt ?? found.caption ?? found.title, credit };
+		const { src, focal } = found;
+		return { src, alt: alt ?? found.caption ?? found.title, credit, ...(focal && { focal }) };
 	}
 	const drawn = graphic(id);
 	return drawn?.src ? { src: drawn.src, alt: alt ?? drawn.name ?? '', credit: null } : null;
@@ -209,6 +210,7 @@ export function articleView(article: FeatureArticle, place: FeaturePlace): Artic
 			return {
 				href: featureAddress(other.id),
 				src: photo(other.hero)?.src ?? null,
+				focal: photo(other.hero)?.focal,
 				kicker: other.kicker,
 				title: other.title
 			};

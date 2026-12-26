@@ -59,6 +59,7 @@ export const atlas = {
 				vent: ['Vent fields', 'vent field'],
 				deep: ['The deepest place', 'deep place'],
 				water: ['Two seas meeting', 'strait'],
+				bay: ['Bays', 'bay'],
 				now: ['The ocean now', 'event'],
 				instrument: ['Instruments at work', 'instrument'],
 				ashore: ['Organizations ashore', 'place on land'],

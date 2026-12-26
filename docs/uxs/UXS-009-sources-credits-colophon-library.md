@@ -1,6 +1,6 @@
 # UXS-009 — Sources and credits, Credits, Colophon and Library
 
-> **Status** · Draft v0.6 · 2026-12-26  
+> **Status** · Draft v0.7 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/sources.html`, `credits.html`,
 > `colophon.html`, `library.html`, `prov.js`, `mockup.js`, `base.css`, `flavors.css`, and the records in `data/`)  
 > **IA anchor** · IA §surfaces/data · IA §url-structure · IA §shell-regions · IA §shared-tokens  
@@ -102,7 +102,7 @@ All four pages are centred, up to 1240px, with `--gutter` at each side and 72px 
 | Region | Rule |
 |---|---|
 | Head | 34px above, 24px below, at most 70 characters wide. Title in the display family, `clamp(2.3rem, 5vw, 3.6rem)`, 12px under it; the sentence in `--muted`. |
-| Source table | Six columns with a dataset snapshot: Source, Provider, Licence, Cadence, Freshness, Get it. Three without one: Source, Provider, Freshness. Headings in capitals 0.7rem weight 600 `--muted`, letter-spaced 0.1em, on one line each, over the table head rule. Cells 0.9rem, 11px above and below, aligned to the top, over the table hairline. The source name is weight 600 and does not wrap. Cadence and freshness are mono. "Get it" is a link to the provider. |
+| Source table | Six columns with a dataset snapshot: Source, Provider, Licence, Cadence, Freshness, Get it. Three without one: Source, Provider, Freshness. Headings in capitals 0.7rem weight 600 `--muted`, letter-spaced 0.1em, on one line each, over the table head rule. Cells 0.9rem, 11px above and below, aligned to the top, over the table hairline. The source name is weight 600 and does not wrap from 700px; below it wraps in a column 58% of the screen wide, and every other column is at least 9rem. Cadence and freshness are mono. "Get it" is a link to the provider. |
 | Table on a narrow screen | The table keeps its columns and scrolls sideways inside itself. Below 700px its right edge fades over 36px. |
 | Table stamp | One line in the stamp style under the table, saying when the licences were read. No "sample" mark. |
 | Reuse a chart | 56px below the table, on the panel light. Heading 1.5rem, one sentence in `--muted` at most 64 characters wide, then 18px and the kit. |
@@ -131,7 +131,7 @@ A row stands in the table only for a source whose terms are read.
 
 | Region | Rule |
 |---|---|
-| Head | Title in the display family at 2rem, weight 300, with no space above it; one line in `--muted` 6px under it, at most 62 characters wide. |
+| Head | 34px above, as on the other pages; title in the display family at 2rem, weight 300; one line in `--muted` 6px under it, at most 62 characters wide. |
 | Summary | Summary ink, at most 70 characters wide; the counts in bold. |
 | Contents | A wrapping row of pills, 8px apart, 18px above and 28px below: a section's name in `--ink` 0.85rem and its count in mono 0.75rem `--muted`, a 1px `--rule` border, fully rounded, at least 44px to touch. One pill for every section on the page. |
 | Section | A heading at 1.4rem, an optional stamp under it, a `--rule` hairline with 8px above and 12px below; 36px between sections. A pill's target stops 90px below the top of the window. |
@@ -231,6 +231,9 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.7 · 2026-12-26 · The head of Credits, Colophon and Library (About and Privacy share it) stands 34px below the bar.
+  On a phone the source name wraps and the other columns keep a width, so that a row is not stretched by a column
+  off the screen.
 - v0.6 · 2026-12-26 · The source table has six columns with a dataset snapshot and three without; the Sources page's
   loading and retry looks; "As built" brought to the pages as they are.
 - v0.5 · 2026-12-26 · "As built": where Part 1's pages differ. The contract is unchanged.

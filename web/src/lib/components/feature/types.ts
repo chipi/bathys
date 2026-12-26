@@ -9,6 +9,8 @@ export interface Photo {
 	src: string;
 	alt: string;
 	credit: Credit | null;
+	// The point that stays in view when a frame crops the picture, as fractions of its sides.
+	focal?: [number, number];
 }
 
 export interface Drawing {
@@ -87,5 +89,11 @@ export interface ArticleView {
 	related: { name: string; href: string | null }[];
 	data: string | null;
 	sources: { label: string; url: string }[];
-	more: { href: string; src: string | null; kicker: string; title: string }[];
+	more: {
+		href: string;
+		src: string | null;
+		focal?: [number, number];
+		kicker: string;
+		title: string;
+	}[];
 }

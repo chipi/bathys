@@ -1,6 +1,6 @@
 # UXS-004 — Globe
 
-> **Status** · Draft v0.6 · 2026-12-26  
+> **Status** · Draft v0.7 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype: here the built page at `/globe`, in headless Chromium with software
 > rendering at 320, 390, 900, 1280 and 1600 px. Not checked on a phone or in another browser. The mock-up's Globe
 > draws more than this and differs.  
@@ -95,7 +95,7 @@ below 900px: one column
 | Legend | The measure and its baseline with the unit; an 8px bar painted from the scale's own stops; three figures in mono at their places, the outer two saying "or less" and "or more"; the state mark and day; dataset and credit; the source file and licence; the colour scale's credit. |
 | Time bar | Under the globe while a layer is on, absent otherwise; its height (48px) is kept from 900px. Month back, day back, the date in the house format in a bordered pill (it opens the native date picker), day forward, month forward, "Latest", and one slider over the held days with days not held marked on its track. No play button, year ticks or ranges. Below 1100px it may take two rows; below 900px the slider is always on its own row and every button is at least 44px. |
 | Point | An 11px dot in the kind's colour with a 2px dark border and a white hairline ring, its name at 0.72rem semibold on the label ground beside it. A name stands to the right of its dot, to the left past 62% of the width. A name that would cover another name or a dot is hidden and its dot stays. Below 700px only the chosen point is named. |
-| Card | 360px wide on the card ground, hairline border, 14px corners, placed in a corner of the stage that leaves its point uncovered, the bottom of the start side first. In order: one picture across the width at 16:9, cropped to fill; the kind in mono capitals in its colour with a 10px dot; the name in the display family at 1.5rem; one line in the card line colour; the primary button "Open in the Atlas". A 34px square close button lies over the top right. A place with no picture starts at its kind. |
+| Card | 360px wide on the card ground, hairline border, 14px corners, placed in a corner of the stage above the time bar that leaves its point uncovered, the bottom of the start side first, or of the end side where the legend column holds the start side. In order: one picture across the width at 16:9, cropped to fill; the kind in mono capitals in its colour with a 10px dot; the name in the display family at 1.5rem; one line in the card line colour; the primary button "Open in the Atlas". A 34px square close button lies over the top right. A place with no picture starts at its kind. |
 | Card below 700px | Across the screen less 8px each side, under half the screen high, picture at 21:9, close button 44px; at the foot or the top, whichever misses its point. |
 | Panel over the Globe | The entry's panel of UXS-002 as it is, at the right edge, full height, 520px wide (the whole screen below 600px), over the panel scrim. In its overview, above "Here today", a link "Open the full page". The card waits under it. |
 | Credit line | One line of names at the foot in 0.6rem `--muted`, each linked to its full wording on Sources and credits or to its provider: the base map's makers where one is held, CesiumJS, then About and Privacy. |
@@ -129,6 +129,7 @@ The state mark (current, late) stands on the newest day held only: an older day 
 - With reduced motion the views cut instead of flying.
 - A sea square can be read by pointer only.
 - On a phone the controls are at least 44px; the names in the credit line and the link to the source file are smaller.
+  A name in the credit line has its line, 2.4 times its type size, and a few pixels more to touch.
 - No horizontal page scroll from 320px.
 
 ## Acceptance criteria
@@ -148,6 +149,8 @@ The state mark (current, late) stands on the newest day held only: an older day 
 
 ## Changelog
 
+- v0.7 · 2026-12-26 · The card keeps above the time bar and, beside a legend, takes the end side; on a phone the credit
+  line's two rows stand further apart, for a finger.
 - v0.6 · 2026-12-26 · Rewritten to the Globe as built: the toolbar row, two layer switches, the legend column and its
   place on a phone, the read-out, the time bar with no play button, year ticks or ranges, plain points and their label
   rule, the card, the panel, the one credit line with About and Privacy, what stands in the globe's place, and the

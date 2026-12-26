@@ -28,7 +28,7 @@
 	/>
 {:else if frame?.type === 'art'}
 	<span
-		class={name?.startsWith('cp-') ? name : ['cat-art', name]}
+		class={name?.startsWith('cp-asset') ? name : ['cat-art', name]}
 		style:--org={colour}
 		role={silent ? undefined : 'img'}
 		aria-label={silent ? undefined : frame.alt}

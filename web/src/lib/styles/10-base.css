@@ -81,7 +81,7 @@ p {
 	display: flex;
 	align-items: center;
 	gap: 24px;
-	padding: 10px var(--gutter);
+	padding: 8px var(--gutter);
 	min-height: 60px;
 	position: relative;
 	z-index: 20;
@@ -89,6 +89,9 @@ p {
 	border-bottom: 1px solid var(--rule);
 }
 .wordmark {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
 	font-family: var(--mark-font, var(--display-font));
 	font-weight: var(--mark-weight, 500);
 	font-size: 1.45rem;
@@ -171,6 +174,8 @@ p {
 	.search {
 		border: 0;
 		padding: 0 4px;
+		min-width: 44px;
+		justify-content: center;
 	}
 }
 

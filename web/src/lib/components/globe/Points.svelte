@@ -182,6 +182,9 @@
 			0
 		);
 		const under = toolbar?.bottom ?? main.top;
+		const time = stage.querySelector('.globe-time')?.getBoundingClientRect();
+		// From 700px the card keeps above the time bar, date and all.
+		const floor = Math.min(time?.height ? time.top : main.bottom, innerHeight);
 		// A sheet on a phone keeps below the toolbar, and reaches over it only to miss its point.
 		const sheet = (top: number) => ({
 			left: 0,
@@ -189,15 +192,16 @@
 			width: screen,
 			height: innerHeight - 64 - top
 		});
+		const whole = { left: main.left, top: under, width: main.width, height: floor - under };
+		// Where the legend takes the start side, the end side is tried first (UXS-004).
+		const legend = stage.querySelector('.globe-legend > *')?.getBoundingClientRect();
+		const end = { ...whole, left: main.right - cardWidth - 32, width: cardWidth + 32 };
 		const areas =
 			screen < 700
 				? [sheet(under), sheet(header)]
-				: {
-						left: main.left,
-						top: under,
-						width: main.width,
-						height: Math.min(main.bottom, innerHeight) - under
-					};
+				: legend?.width && legend.right < main.left + main.width / 2
+					? [end, whole]
+					: whole;
 		const next = placeCard(
 			spot ? { x: box.left + spot.x, y: box.top + spot.y } : null,
 			{ width: cardWidth, height: cardHeight },

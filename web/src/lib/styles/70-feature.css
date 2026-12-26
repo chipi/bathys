@@ -83,11 +83,35 @@
 .ft-credit a {
 	color: inherit;
 }
+/* A long credit takes its own line under the standfirst, so it can never print over text. */
+@media (max-width: 899px) {
+	.ft-open {
+		align-content: end;
+	}
+	.ft-open-t {
+		padding-bottom: 14px;
+	}
+	.ft-credit {
+		position: relative;
+		right: auto;
+		bottom: auto;
+		justify-self: stretch;
+		margin: 0;
+		padding: 0 var(--gutter) 12px;
+		overflow-wrap: anywhere;
+	}
+}
 
 .ft-paper {
+	/* The page's pale amber link cannot be read on cream; a link here is ink, underlined. */
+	--link: var(--ink-p);
 	background: var(--paper);
 	color: var(--ink-p);
 	padding: clamp(32px, 6vw, 72px) var(--gutter) 64px;
+}
+/* The shared hover is the same pale amber; on paper a link underlines and stays ink. */
+.ft-paper a:hover {
+	color: var(--ink-p);
 }
 .ft-body {
 	max-width: 680px;
@@ -290,6 +314,16 @@
 .ft-months button[aria-pressed='true'] {
 	background: var(--sk-route);
 	color: #fff;
+}
+/* The strip on its own has no map's grid, whose named areas would stack its two parts. */
+.ft-season > .ft-sbar,
+.ft-season > .ft-mtext {
+	grid-area: auto;
+}
+@media (max-width: 699px) {
+	.ft .ft-months button {
+		min-height: 44px;
+	}
 }
 .ft-season p {
 	margin: 0;

@@ -1501,3 +1501,59 @@ html.embed .lens-panel {
 		font-size: 14px;
 	}
 }
+
+/* A table on a phone scrolls inside its box: a column keeps a width its words can stand in, so that
+   one that is off the screen cannot stretch the rows. */
+@media (max-width: 699px) {
+	.src-table td {
+		min-width: 9rem;
+	}
+	.src-table td:first-child {
+		min-width: 58vw;
+		white-space: normal;
+	}
+	.sa-cases th[scope='row'] {
+		min-width: 8rem;
+	}
+	.sa-cases td {
+		min-width: 9rem;
+	}
+	/* The last column carries the sentences. */
+	.sa-cases td:last-child {
+		min-width: 18rem;
+	}
+}
+
+/* Three tiles stay on one row on a phone (UXS-002); their words are set so that one word fits. */
+@media (max-width: 599px) {
+	.cat-panel .cp-specs div {
+		padding: 10px 6px;
+	}
+	.cat-panel .cp-specs dd {
+		font-size: 0.72rem;
+		overflow-wrap: break-word;
+		hyphens: auto;
+	}
+}
+
+/* Touch targets drawn small (IA §shared-tokens/layout-tokens). */
+.cp-head .cat-chips {
+	padding-right: 52px;
+}
+.cp-tabs button {
+	min-width: 44px;
+}
+.sci .crumb a,
+.crumbs a {
+	display: inline-block;
+	padding-block: 12px;
+	margin-block: -12px;
+}
+a.ev {
+	position: relative;
+}
+a.ev::after {
+	content: '';
+	position: absolute;
+	inset: -10px;
+}

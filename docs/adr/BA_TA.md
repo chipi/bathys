@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.33 · 2026-12-26  
+> **Status** · v0.34 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -149,7 +149,7 @@ None of these calls sends a baseline.
 | Pulse, heatwaves (`pulse/ShareNow.svelte`, `pulse/SeriesChart.svelte`) | Route 1; route 2, `heatwave_area_share` | The share a week back with its baseline, and its days over the chart's range | The yearly means are served and not drawn |
 | Pulse, strong areas (`pulse/StrongAreas.svelte`) | Route 4, open marine heatwaves | The areas alive on the shown day, largest first: centre, since when, days, peak area and category, each leading to its event page; a line that moderate heatwaves are not listed | The baseline switch |
 | An event's page (`atlas/EventView.svelte`) | Route 5 | Centre, place, since, last day or still going, days, peak area, category, peak warmth, baseline, method version, state and source | The day-by-day chart, verification and corrections |
-| "See it now" of a science article (`science/SeeItNow.svelte`) | Route 1, only for a row whose label is exactly one of two: the temperature and the anomaly, 60°S to 60°N | Those two figures | Every other row is marked unavailable, with no value |
+| "See it now" of a science article (`science/SeeItNow.svelte`) | Route 1, only for a row whose label is exactly one of three: the temperature, the anomaly and the share of the ocean in a marine heatwave, 60°S to 60°N | Those three figures | Every other row is marked unavailable, with no value |
 
 The two figures of a block are one `ui/LiveFigure.svelte` each, and they and the
 chart show:
@@ -1022,8 +1022,8 @@ review (catalogue recipe), and no field records it.
 #### Place
 
 As built (`place.schema.json`; 21 files). `kind` is one of `wreck`, `reef`,
-`seamount`, `migration`, `range`, `vent`, `deep`, `water`, `now`, `instrument`,
-`ashore`, `ridge`, `sea`. Whether a heatwave, a float and an institute are
+`seamount`, `migration`, `range`, `vent`, `deep`, `water`, `bay`, `now`,
+`instrument`, `ashore`, `ridge`, `sea`. Whether a heatwave, a float and an institute are
 places is open (O50).
 
 | Field | Type |
@@ -1783,6 +1783,7 @@ RFC row here.
 
 ## Changelog
 
+- v0.34 · 2026-12-26 · A place may be a `bay`; "See it now" reads the heatwave share as well.
 - v0.33 · 2026-12-26 · The Globe is built: §components/globe-engine names the engine's version and how it is used,
   §components/day-file-reader is new, §contracts/route-table routes 25 to 27 are called, §stack and
   §constraints/performance-gate carry the pin and the measured size.

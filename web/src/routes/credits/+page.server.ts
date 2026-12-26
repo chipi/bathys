@@ -69,7 +69,8 @@ function item(shown: Shown): Item {
 	const record = shown.record as Recorded;
 	return {
 		...base,
-		title: record.title,
+		// A record keeps the file's name where its provider gave no other title.
+		title: record.title.replace(/^File:/, '').replace(/\.(jpe?g|png|tiff?|gif|svg|webp)$/i, ''),
 		author: record.author_or_credit,
 		licence: licenceOf(record),
 		licenceUrl: record.licence_url || undefined,

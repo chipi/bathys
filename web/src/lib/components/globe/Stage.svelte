@@ -475,6 +475,16 @@
 			position: absolute;
 			inset-inline: 0;
 			inset-block-end: 0;
+			line-height: 2.4;
+		}
+		/* Drawn small (UXS-004); a finger gets the line's height and a little over. */
+		.globe-credit a {
+			position: relative;
+		}
+		.globe-credit a::after {
+			content: '';
+			position: absolute;
+			inset: -7px -4px;
 		}
 		/* Without a globe the page is an ordinary one: everything in its turn. */
 		.globe-body.flat .globe-flat {

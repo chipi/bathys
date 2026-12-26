@@ -1928,7 +1928,7 @@
 .cat-org,
 .cat-status,
 .cat-kind {
-	font: 600 0.66rem var(--mono-font);
+	font: 600 0.6875rem var(--mono-font);
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 	padding: 3px 7px;
@@ -1969,7 +1969,7 @@
 	overflow-wrap: anywhere;
 }
 .cat-figs i {
-	font: normal 0.62rem var(--mono-font);
+	font: normal 0.6875rem var(--mono-font);
 	color: var(--muted);
 	text-transform: uppercase;
 	letter-spacing: 0.06em;
@@ -2065,14 +2065,14 @@
 	font-weight: 400;
 	font-size: 2rem;
 	margin: 0;
-	padding-right: 40px;
+	padding-right: 52px;
 }
 .cp-close {
 	position: absolute;
 	top: 0;
 	right: 0;
-	width: 36px;
-	height: 36px;
+	width: 44px;
+	height: 44px;
 	border-radius: 10px;
 	border: 1px solid var(--rule);
 	background: transparent;
@@ -2169,7 +2169,7 @@
 	min-width: 0;
 }
 .cp-specs dt {
-	font: 0.62rem var(--mono-font);
+	font: 0.6875rem var(--mono-font);
 	color: var(--muted);
 	text-transform: uppercase;
 	letter-spacing: 0.06em;
@@ -2281,6 +2281,10 @@ body.cat-open {
 }
 
 /* Credits, Colophon, Library (RFC-007). */
+/* The head stands off the bar as the heads of the other pages do. */
+.pv > .cat-head {
+	padding-top: 34px;
+}
 .pv-sum {
 	max-width: 70ch;
 	color: #cfe3ea;

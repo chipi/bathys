@@ -999,7 +999,6 @@ main {
 .s-line svg {
 	display: block;
 	width: 100%;
-	height: auto;
 	margin: 10px 0 6px;
 }
 .s-line .s-path {
@@ -1017,7 +1016,7 @@ main {
 	stroke-dasharray: 4 4;
 }
 .s-line .s-tick {
-	font: 11px var(--mono-font);
+	font: 12px var(--mono-font);
 	fill: var(--muted);
 }
 .s-values {

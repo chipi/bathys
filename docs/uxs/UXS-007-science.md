@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.8 · 2026-12-26  
+> **Status** · Draft v0.9 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/science.html`, `science-section.html`,
 > `science-article.html`, `science.js`, `science-data.js`, `science-article-data.js`, the glossary in `mockup.js`,
 > `base.css`, `flavors.css`, all read as code)  
@@ -259,13 +259,14 @@ The pages Part 1 builds differ from this contract as listed. The list is what th
 of 2026-12-25) and the code shows; the document has not been verified against the built pages.
 
 - A science article's title still to be written is named without a link; a release names none (ADR-019).
-- "See it now" fills its two sea surface temperature rows from route 1 in the browser; every other row is marked
-  unavailable. No sample figure is shown.
+- "See it now" fills its two sea surface temperature rows and its heatwave share row from route 1 in the browser;
+  every other row is marked unavailable. No sample figure is shown.
 - The light, pressure and echo instruments are built on the section pages.
 - No picture zoom.
 
 ## Changelog
 
+- v0.9 · 2026-12-26 · "As built": "See it now" also fills the share of the ocean in a marine heatwave.
 - v0.8 · 2026-12-26 · Eleven science sections: Coral reefs added, "Life: journeys and reefs" renamed "Life: journeys
   and dives", and more science articles than D61's 30 to 50 (D173, D177). The list is `content/order.json`; the
   mock-up draws ten.

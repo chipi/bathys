@@ -25,6 +25,8 @@ export function termAddress(id: string): string {
 
 export function viewAddress(id: string): string | undefined {
 	if (id === 'pulse') return '/pulse';
+	// The Globe has no heatwave layer; the strong areas are listed on Pulse.
+	if (id === 'pulse-heatwaves') return '/pulse#ev-h';
 	if (id === 'sources') return '/data';
 	// The Globe's layers have no address yet.
 	if (id.startsWith('globe-')) return '/globe';

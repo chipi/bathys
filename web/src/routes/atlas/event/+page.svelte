@@ -73,6 +73,7 @@
 
 <style>
 	main {
+		padding-block: 34px 72px;
 		padding-inline: var(--gutter, 16px);
 		max-inline-size: 1240px;
 		margin-inline: auto;

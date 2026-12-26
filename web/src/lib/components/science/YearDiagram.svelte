@@ -48,6 +48,14 @@
 		min-width: 0;
 	}
 
+	/* The fade at the right edge says that there is more, as on a table. */
+	@media (max-width: 799px) {
+		.scroll {
+			-webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+			mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+		}
+	}
+
 	svg {
 		min-width: 760px;
 	}

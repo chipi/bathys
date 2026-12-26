@@ -323,9 +323,10 @@
 	}
 
 	/* One box around the word and its number: an outline on wrapped text breaks in two. */
+	/* A term wider than its column wraps inside the box and never widens the page. */
 	:global(.lens-mark) {
 		display: inline-block;
-		white-space: nowrap;
+		max-width: 100%;
 	}
 
 	:global(button.lens-badge) {

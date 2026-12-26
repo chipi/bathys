@@ -10,7 +10,9 @@
 	// reworded goes back to unavailable instead of taking a figure it may no longer mean.
 	const FIGURE_OF: Record<string, FigureKey> = {
 		'Sea surface temperature, average of the ocean from 60°S to 60°N': 'sst',
-		'Its anomaly, the same area, against 1971–2000': 'sst_anomaly'
+		'Its anomaly, the same area, against 1971–2000': 'sst_anomaly',
+		'Ocean area in a marine heatwave a week ago, 60°S to 60°N, against 1982–2011':
+			'heatwave_area_share'
 	};
 
 	let { live, initial = { phase: 'before' } }: { live: Live; initial?: Asked<Today> } = $props();

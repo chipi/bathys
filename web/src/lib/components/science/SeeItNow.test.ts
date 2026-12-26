@@ -78,8 +78,26 @@ describe('See it now', () => {
 		expect(departure).toContain('+0.6 °C');
 	});
 
+	it('gives the two articles that name it the share of the ocean in a heatwave', () => {
+		const share = {
+			...anomaly,
+			key: 'heatwave_area_share' as const,
+			value: 48.1,
+			unit: 'percent',
+			baseline: '1982-2011',
+			delta: null
+		};
+		const answer = answered({ ...today, figures: [...today.figures, share] });
+
+		for (const id of ['heatwaves', 'baselines']) {
+			const [first] = values(box(id, answer));
+			expect(first, id).toContain('48.1%');
+			expect(first, id).toContain('against 1982–2011');
+		}
+	});
+
 	it('leaves every row no route serves as it was', () => {
-		for (const id of ['heatwaves', 'argo', 'upwelling']) {
+		for (const id of ['argo', 'upwelling']) {
 			for (const value of values(box(id, answered(today)))) {
 				expect(value, id).toBe('unavailable');
 			}
