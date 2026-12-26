@@ -1,0 +1,79 @@
+{
+  "id": "komodo",
+  "name": "Komodo",
+  "kind": "reef",
+  "where": "Between Sumbawa and Flores, Indonesia",
+  "position": {
+    "lon": 119.51337,
+    "lat": -8.46754,
+    "precision": "A gazetteer point for Gililawa Bay at the north end of Komodo Island, one bay of a large national park",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "Komodo is famous for its dragons, but the sea around them holds 385 species of hard coral.",
+  "lede": "Coral reefs fringe the dry, volcanic islands where Komodo dragons live. Strong currents run through the sea here, and turtles, whales, dolphins and dugongs are drawn to them.",
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "fringing reefs",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "protected",
+      "label": "World Heritage",
+      "value": "1991",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "area",
+      "label": "World Heritage area, land and sea",
+      "value": "2,193 sq km",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "coral_species",
+      "label": "Hard coral species",
+      "value": "385",
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "card": [
+    "protected",
+    "coral_species"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "GeoNames gazetteer, record 1900650: Teluk Gililawa",
+      "url": "https://www.geonames.org/1900650",
+      "kind": "programme"
+    },
+    {
+      "id": "s2",
+      "label": "UNESCO World Heritage List dataset, record 609",
+      "url": "https://data.unesco.org/explore/dataset/whc001/",
+      "kind": "agency"
+    },
+    {
+      "id": "s3",
+      "label": "IUCN World Heritage Outlook: Komodo National Park, read 26 December 2026",
+      "url": "https://worldheritageoutlook.iucn.org/node/1051",
+      "kind": "programme"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

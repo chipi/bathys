@@ -1,0 +1,103 @@
+{
+  "id": "jardines-de-la-reina",
+  "name": "Jardines de la Reina",
+  "kind": "reef",
+  "where": "Off southern Cuba, Caribbean Sea",
+  "position": {
+    "lon": -78.97259,
+    "lat": 20.86778,
+    "precision": "One gazetteer point for a long chain of cays",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "The name means Gardens of the Queen, and the park takes in 661 small islands, called cays.",
+  "lede": "A chain of small, low islands and reefs off the south coast of Cuba. Its national park is a marine protected area with many sharks and large fish.",
+  "aliases": [
+    "Gardens of the Queen"
+  ],
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "reefs along a chain of cays",
+      "sources": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "key": "protected",
+      "label": "National park",
+      "value": "2010",
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "key": "area",
+      "label": "National park area",
+      "value": "2,170 sq km",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "key": "cays",
+      "label": "Cays",
+      "value": "661",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "key": "coral_species",
+      "label": "Stony coral species",
+      "value": "35 counted in surveys of 2001, 2012 and 2017",
+      "sources": [
+        "s4"
+      ]
+    }
+  ],
+  "card": [
+    "protected",
+    "area"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "GeoNames gazetteer, record 3556370: Jardines de la Reina",
+      "url": "https://www.geonames.org/3556370",
+      "kind": "programme"
+    },
+    {
+      "id": "s2",
+      "label": "Hernández-Fernández et al. 2019, Frontiers in Marine Science 6: 747",
+      "url": "https://frontiersin.org/articles/10.3389/fmars.2019.00747/pdf",
+      "kind": "paper"
+    },
+    {
+      "id": "s3",
+      "label": "Wildlife Conservation Society: Blue Park awards for marine protected areas in Kenya and Cuba, 10 December 2021",
+      "url": "https://newsroom.wcs.org/News-Releases/articleType/ArticleView/articleId/17007/WCS-Supported-Marine-Protected-Areas-in-Kenya-and-Cuba-Awarded-Blue-Park-Status.aspx",
+      "kind": "institute"
+    },
+    {
+      "id": "s4",
+      "label": "Hernández-Fernández et al. 2021, Revista Marina y Costera 13(2): stony corals of Jardines de la Reina National Park",
+      "url": "https://dialnet.unirioja.es/descarga/articulo/8184570.pdf",
+      "kind": "paper"
+    },
+    {
+      "id": "s5",
+      "label": "Intropica 16(1): coral health scale for the reefs of Jardines de la Reina National Park",
+      "url": "https://dialnet.unirioja.es/descarga/articulo/8054898.pdf",
+      "kind": "paper"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

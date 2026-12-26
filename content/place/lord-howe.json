@@ -1,0 +1,79 @@
+{
+  "id": "lord-howe",
+  "name": "Lord Howe Island reef",
+  "kind": "reef",
+  "where": "Tasman Sea, Australia",
+  "position": {
+    "lon": 159.06667,
+    "lat": -31.55,
+    "precision": "A gazetteer point for Erscotts Passage, an opening into the lagoon on the west side of the island",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "This is the most southerly true coral reef in the world.",
+  "lede": "A coral reef and lagoon beside a small volcanic island, about 570 km east of the Australian coast. Warm and cool currents meet here, so tropical and cooler-water sea life share the reef.",
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "fringing reef with a lagoon",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "key": "protected",
+      "label": "World Heritage",
+      "value": "1982",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "area",
+      "label": "World Heritage area, land and sea",
+      "value": "1,463 sq km",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "coral_species",
+      "label": "Coral species",
+      "value": "over 90",
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "card": [
+    "protected",
+    "coral_species"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "GeoNames gazetteer, record 2167241: Erscotts Passage",
+      "url": "https://www.geonames.org/2167241",
+      "kind": "programme"
+    },
+    {
+      "id": "s2",
+      "label": "UNESCO World Heritage List dataset, record 186",
+      "url": "https://data.unesco.org/explore/dataset/whc001/",
+      "kind": "agency"
+    },
+    {
+      "id": "s3",
+      "label": "Lord Howe Island Board: Lord Howe Island Marine Park",
+      "url": "https://www.lhib.nsw.gov.au/node/516",
+      "kind": "agency"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

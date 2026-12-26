@@ -1,0 +1,88 @@
+{
+  "id": "sir-bu-nair",
+  "name": "Sir Bu Nair Island",
+  "kind": "reef",
+  "where": "Southern Persian (Arabian) Gulf, United Arab Emirates",
+  "position": {
+    "lon": 54.2181,
+    "lat": 25.23305,
+    "precision": "A gazetteer point for the island; the reefs lie in the shallow water around it",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "A study published in 2022 found here the last large stands of Acropora in the southern Gulf. Acropora is a group of branching and table corals.",
+  "lede": "A small island about 100 km off Sharjah, ringed by coral reefs. In summer, cooler water wells up around it, so it can stay less hot than the coast.",
+  "aliases": [
+    "Sir Bu Nu’ayr"
+  ],
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "reefs around an offshore island",
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "key": "protected",
+      "label": "Protected area",
+      "value": "2000",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "key": "area",
+      "label": "Protected area size",
+      "value": "about 50 sq km, mostly sea",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "key": "coral_cover",
+      "label": "Coral cover",
+      "value": "27% on average (study published 2022)",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "card": [
+    "protected",
+    "coral_cover"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "GeoNames gazetteer, record 290741: Şīr Bū Nu‘ayr",
+      "url": "https://www.geonames.org/290741",
+      "kind": "programme"
+    },
+    {
+      "id": "s2",
+      "label": "Bejarano et al. 2022, Marine Pollution Bulletin 178: coral reefs at Sir Bu Nair Island (abstract, FAO AGRIS record)",
+      "url": "https://agris.fao.org/search/en/records/65dfc8b24c5aef494fe54ecf",
+      "kind": "paper"
+    },
+    {
+      "id": "s3",
+      "label": "IUCN Green List: Sir Bu Nair Island Protected Area",
+      "url": "https://iucngreenlist.org/sites/sir-bu-nair-island-protected-area/",
+      "kind": "programme"
+    },
+    {
+      "id": "s4",
+      "label": "Important Shark and Ray Area factsheet: Sir Bu Nair",
+      "url": "https://sharkrayareas.org/wp-content/uploads/isra-factsheets/07WestIndianOcean/Sir-Bu-Nair-07WestIndianOcean.pdf",
+      "kind": "programme"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

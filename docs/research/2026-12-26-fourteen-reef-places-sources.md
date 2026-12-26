@@ -1,7 +1,8 @@
 # Fourteen more reef places: sources
 
 > Source record for fourteen reef places added on the owner's request to fill the gaps in the world's reef regions,
-> gathered on 26 December 2026. The entries await an independent review.
+> gathered on 26 December 2026. An independent reviewer checked the entries the same day and its changes are
+> applied.
 
 ## Method
 
@@ -31,13 +32,15 @@ The choices where the request left one open:
 | position | 23.75638, -166.21145 | s1 <https://www.geonames.org/5855163> | s1: "Coordinates 23.75638, -166.21145" | 2026-12-26 | derived |
 | reef_type | atolls, reefs and lagoons | s2 <https://data.unesco.org/explore/dataset/whc001/> | s2: "extensive coral reefs, lagoons" | 2026-12-26 | derived |
 | protected | 2010 | s2 <https://data.unesco.org/explore/dataset/whc001/> | s2: "date_inscribed: 2010" | 2026-12-26 | stated |
-| monument | 2006 | s4 <https://www.papahanaumokuakea.gov/about/> | s4: "was established by Presidential Proclamation 8031 on June 15, 2006" | 2026-12-26 | stated |
-| area | about 362,000 sq km | s4 <https://www.papahanaumokuakea.gov/about/> | s4: "It encompasses 139,797 square miles of the Pacific Ocean (362,073 square kilometers)" | 2026-12-26 | derived |
-| stony_corals | 41 species | s3 <https://www.papahanaumokuakea.gov/visit/ffs.html> | s3: "supports the greatest variety of coral species in the NWHI with forty one species of stony corals documented" | 2026-12-26 | stated |
-| curio | the curio sentence | s3 <https://www.papahanaumokuakea.gov/visit/ffs.html> | s3: "French Frigate Shoals is an open atoll consisting of a large, crescent-shaped reef surrounding numerous small, sandy islets."<br>s3: "While the land area is only 1⁄4 square kilometer" | 2026-12-26 | composite |
+| monument | 2006 | s4 <https://www.papahanaumokuakea.gov/about/> (archived <http://web.archive.org/web/20261203160143/https://www.papahanaumokuakea.gov/about/>) | s4: "was established by Presidential Proclamation 8031 on June 15, 2006" | 2026-12-26 | stated |
+| area | about 362,000 sq km | s2 <https://data.unesco.org/explore/dataset/whc001/> | s2: "area_hectares: 36207499.0"<br>s2: "With a total area of around 362,075 km2" | 2026-12-26 | derived |
+| stony_corals | 41 species | s3 <https://www.papahanaumokuakea.gov/visit/ffs.html> (archived <http://web.archive.org/web/20261203160201/https://www.papahanaumokuakea.gov/visit/ffs.html>) | s3: "supports the greatest variety of coral species in the NWHI with forty one species of stony corals documented" | 2026-12-26 | stated |
+| curio | the curio sentence | s3 <https://www.papahanaumokuakea.gov/visit/ffs.html> (archived <http://web.archive.org/web/20261203160201/https://www.papahanaumokuakea.gov/visit/ffs.html>) | s3: "French Frigate Shoals is an open atoll consisting of a large, crescent-shaped reef surrounding numerous small, sandy islets."<br>s3: "While the land area is only 1⁄4 square kilometer" | 2026-12-26 | composite |
 | lede | the lede | s2 <https://data.unesco.org/explore/dataset/whc001/> | s2: "a vast and isolated linear cluster of small, low lying islands and atolls"<br>s2: "Much of the property is made up of pelagic and deepwater habitats" | 2026-12-26 | composite |
 
 Position: The GeoNames point for French Frigate Shoals, record 5855163. The World Heritage point of record 1326 is not used: it stands for a property of more than 360,000 sq km, mostly sea.
+
+The two monument pages (s3, s4) carry a notice that the site is retired on 31 December 2026. Both archive addresses were opened on 2026-12-26 and carry the sentences quoted from them.
 
 ## Moorea (`moorea`)
 
@@ -77,7 +80,7 @@ Position: The GeoNames point for the Chelbacheb Islands, record 1559887.
 | reef_type | barrier reef | s2 <https://wwfasia.awsassets.panda.org/downloads/wwf_fiji___reportrevised7__1_.pdf> | s2: "a near-continuous barrier reef" | 2026-12-26 | stated |
 | length | over 250 km | s2 <https://wwfasia.awsassets.panda.org/downloads/wwf_fiji___reportrevised7__1_.pdf> | s2: "running westward to Udu Point – over 250 km long" | 2026-12-26 | stated |
 | coral_species | 74% of those known in Fiji (2004 survey of the northern part) | s2 <https://wwfasia.awsassets.panda.org/downloads/wwf_fiji___reportrevised7__1_.pdf> | s2: "restricted to the northern section of the reef"<br>s2: "74% of known scleractinian coral species" | 2026-12-26 | composite |
-| protected | 2018, at Qoliqoli Cokovata | s2 <https://wwfasia.awsassets.panda.org/downloads/wwf_fiji___reportrevised7__1_.pdf> | s2: "Qoliqoli Cokovata was declared Fiji's second Ramsar site in 2018" | 2026-12-26 | stated |
+| protected | 2018, for one fishing ground, Qoliqoli Cokovata | s2 <https://wwfasia.awsassets.panda.org/downloads/wwf_fiji___reportrevised7__1_.pdf> | s2: "Qoliqoli Cokovata was declared Fiji's second Ramsar site in 2018" | 2026-12-26 | stated |
 | curio | the curio sentence | s2 <https://wwfasia.awsassets.panda.org/downloads/wwf_fiji___reportrevised7__1_.pdf> | s2: "This barrier reef—known locally as Cakaulevu"<br>s2: "Qoliqoli span from the coastline to the edges of nearby reefs, and are managed by indigenous communities" | 2026-12-26 | composite |
 | lede | the lede | s3 <https://earthobservatory.nasa.gov/images/51731/cakaulevu-reef-fiji><br>s2 <https://wwfasia.awsassets.panda.org/downloads/wwf_fiji___reportrevised7__1_.pdf> | s3: "the Cakaulevu Reef that shelters the island's northern shore"<br>s3: "Fiji's second-largest island, Vanua Levu"<br>s2: "The interlinked coral reefs, mangrove forests, and seagrass beds" | 2026-12-26 | composite |
 
@@ -91,7 +94,7 @@ Position: The GeoNames point for the Great Sea Reef, record 2205204, a reef feat
 | reef_type | barrier reef with a lagoon | s4 <https://www.env.go.jp/nature/biodic/coralreefs/reference/contents/060107.pdf> | s4: "Sekisei Lagoon, the only"<br>s4: "barrier reef in Japan lies between the southwestern coast of Ishigaki Island" | 2026-12-26 | derived |
 | size | about 20 km east to west, 15 km north to south | s2 <https://www.env.go.jp/nature/biodic/coralreefs/reference/contents/0502.pdf> | s2: "The reef measures approximately 20 km east-west and 15 km north-south" | 2026-12-26 | stated |
 | coral_species | more than 350 | s2 <https://www.env.go.jp/nature/biodic/coralreefs/reference/contents/0502.pdf> | s2: "more than 350 coral species have been recognized in this area" | 2026-12-26 | stated |
-| protected | 1972 | s3 <https://www.env.go.jp/content/900453086.pdf> | s3: "was designated as the Iriomote National Park in 1972" | 2026-12-26 | stated |
+| protected | 1972, as Iriomote National Park | s3 <https://www.env.go.jp/content/900453086.pdf> | s3: "was designated as the Iriomote National Park in 1972" | 2026-12-26 | stated |
 | curio | the curio sentence | s2 <https://www.env.go.jp/nature/biodic/coralreefs/reference/contents/0502.pdf> | s2: "Sekisei Lagoon in Okinawa Prefecture, which is the largest coral reef in Japan" | 2026-12-26 | composite |
 | lede | the lede | s4 <https://www.env.go.jp/nature/biodic/coralreefs/reference/contents/060107.pdf><br>s2 <https://www.env.go.jp/nature/biodic/coralreefs/reference/contents/0502.pdf><br>s3 <https://www.env.go.jp/content/900453086.pdf> | s4: "Sekisei Lagoon, the only"<br>s4: "barrier reef in Japan lies between the southwestern coast of Ishigaki Island"<br>s2: "Sekisei Lagoon lies between Ishigaki Island and Iriomote Island"<br>s3: "manufactured settlement devices are used" | 2026-12-26 | composite |
 
@@ -136,7 +139,7 @@ Position: The GeoNames point for Erscotts Passage, record 2167241. The point of 
 | protected | 2010 | s3 <https://pmc.ncbi.nlm.nih.gov/articles/PMC5774777><br>s2 <https://www.livingoceansfoundation.org/wp-content/uploads/2024/06/Chagos-Archipelago-Final-Report.pdf> | s3: "was declared a no-take marine protected area (MPA) in 2010 by the UK Government"<br>s2: "in 2010 as they designated the region a Marine Protected Area" | 2026-12-26 | stated |
 | area | 640,000 sq km | s2 <https://www.livingoceansfoundation.org/wp-content/uploads/2024/06/Chagos-Archipelago-Final-Report.pdf> | s2: "protecting all 640,000 km2" | 2026-12-26 | stated |
 | curio | the curio sentence | s2 <https://www.livingoceansfoundation.org/wp-content/uploads/2024/06/Chagos-Archipelago-Final-Report.pdf> | s2: "Great Chagos Bank, which is the largest atoll in the world" | 2026-12-26 | composite |
-| lede | the lede | s2 <https://www.livingoceansfoundation.org/wp-content/uploads/2024/06/Chagos-Archipelago-Final-Report.pdf><br>s3 <https://pmc.ncbi.nlm.nih.gov/articles/PMC5774777> | s2: "five main atolls and numerous submerged coral banks"<br>s3: "with the exception of Diego Garcia where a recreational fishery is permitted, was declared a no-take marine protected area (MPA) in 2010 by the UK Government" | 2026-12-26 | composite |
+| lede | the lede | s2 <https://www.livingoceansfoundation.org/wp-content/uploads/2024/06/Chagos-Archipelago-Final-Report.pdf><br>s3 <https://pmc.ncbi.nlm.nih.gov/articles/PMC5774777><br>s4 <https://www.aljazeera.com/news/2026/10/2/uk-mauritius-chagos-sovereignty-deal-stalls-amid-fears-of-further-delays> | s2: "five main atolls and numerous submerged coral banks"<br>s3: "with the exception of Diego Garcia where a recreational fishery is permitted, was declared a no-take marine protected area (MPA) in 2010 by the UK Government"<br>s4: "Signed on May 22, 2025, the treaty provides for Mauritius to exercise sovereignty over the Chagos archipelago"<br>s4: "The treaty has not yet entered into force" | 2026-12-26 | composite |
 
 Position: The GeoNames point for the Salomon Islands atoll, record 1282520. The point for the Great Chagos Bank is not used: it is in the middle of a very large, sunken atoll.
 
@@ -159,7 +162,7 @@ Position: The GeoNames point for Chole Bay, record 160385.
 | Fact key | Value in the file | Source | Sentence or cell quoted | Date read | Verdict |
 |---|---|---|---|---|---|
 | position | -11.02924, 40.66684 | s1 <https://www.geonames.org/1024821> | s1: "Coordinates -11.02924, 40.66684" | 2026-12-26 | derived |
-| reef_type | reef complexes along a chain of islands | s2 <https://biblioteca.biofund.org.mz/wp-content/uploads/2019/01/1548974385-F1196.Coral%20and%20Reef%20Fish%20in%20the%20Northern%20Quirimbas%20Archipelago,%20Mozambique.pdf> | s2: "a continuous chain of 32 islands and several reef complexes" | 2026-12-26 | derived |
+| reef_type | groups of reefs along a chain of islands | s2 <https://biblioteca.biofund.org.mz/wp-content/uploads/2019/01/1548974385-F1196.Coral%20and%20Reef%20Fish%20in%20the%20Northern%20Quirimbas%20Archipelago,%20Mozambique.pdf> | s2: "a continuous chain of 32 islands and several reef complexes" | 2026-12-26 | derived |
 | length | about 200 km | s2 <https://biblioteca.biofund.org.mz/wp-content/uploads/2019/01/1548974385-F1196.Coral%20and%20Reef%20Fish%20in%20the%20Northern%20Quirimbas%20Archipelago,%20Mozambique.pdf> | s2: "stretching for approximately 200km up the coast" | 2026-12-26 | stated |
 | coral_species | 183 | s2 <https://biblioteca.biofund.org.mz/wp-content/uploads/2019/01/1548974385-F1196.Coral%20and%20Reef%20Fish%20in%20the%20Northern%20Quirimbas%20Archipelago,%20Mozambique.pdf> | s2: "One hundred and eighty three scleractinian coral species" | 2026-12-26 | stated |
 | park | 2002 | s4 <https://space-science.wwf.de/quirimbas/WWF_Quirimbas_Report_web.pdf> | s4: "QNP was established in 2002" | 2026-12-26 | stated |
@@ -178,7 +181,7 @@ Position: The GeoNames point for Ilha Vamizi, record 1024821, the island of the 
 | protected | 2000 | s3 <https://iucngreenlist.org/sites/sir-bu-nair-island-protected-area/> | s3: "Year Established 2000" | 2026-12-26 | stated |
 | area | about 50 sq km, mostly sea | s3 <https://iucngreenlist.org/sites/sir-bu-nair-island-protected-area/> | s3: "Estimated total area of 49.6 km2, includes 13.3 km2 of terrestrial area and 36.3 km2marine area" | 2026-12-26 | derived |
 | coral_cover | 27% on average (study published 2022) | s2 <https://agris.fao.org/search/en/records/65dfc8b24c5aef494fe54ecf> | s2: "Mean coral cover was 27%" | 2026-12-26 | stated |
-| curio | the curio sentence | s2 <https://agris.fao.org/search/en/records/65dfc8b24c5aef494fe54ecf> | s2: "contains the last remaining large stands of Acropora in the southern Gulf" | 2026-12-26 | composite |
+| curio | the curio sentence | s2 <https://agris.fao.org/search/en/records/65dfc8b24c5aef494fe54ecf> | s2: "which contains the last remaining large stands of Acropora in the southern Gulf"<br>s2: "formerly Acropora table corals" | 2026-12-26 | composite |
 | lede | the lede | s3 <https://iucngreenlist.org/sites/sir-bu-nair-island-protected-area/><br>s4 <https://sharkrayareas.org/wp-content/uploads/isra-factsheets/07WestIndianOcean/Sir-Bu-Nair-07WestIndianOcean.pdf> | s3: "located 103 km from Sharjah mainland"<br>s4: "local small-scale upwelling events in summer, which can keep temperatures lower than what is observed in the coastal waters" | 2026-12-26 | composite |
 
 Position: The GeoNames point for the island, record 290741. The island is about 4 km across and its cell of the sea temperature grid is sea.
@@ -190,7 +193,7 @@ Position: The GeoNames point for the island, record 290741. The island is about 
 | position | -18.01667, -38.66667 | s1 <https://www.geonames.org/3473227> | s1: "Coordinates -18.01667, -38.66667" | 2026-12-26 | derived |
 | reef_type | mushroom-shaped reef pinnacles (chapeirões) | s2 <https://repository.library.noaa.gov/view/noaa/516/noaa_516_DS1.pdf> | s2: "consists of mushroom-shaped pinnacles" | 2026-12-26 | stated |
 | protected | 1983 | s2 <https://repository.library.noaa.gov/view/noaa/516/noaa_516_DS1.pdf> | s2: "The Abrolhos Marine National Park (AMNP) was created in 1983" | 2026-12-26 | stated |
-| area | 882 sq km | s2 <https://repository.library.noaa.gov/view/noaa/516/noaa_516_DS1.pdf> | s2: "covering 88,240 ha" | 2026-12-26 | derived |
+| area | about 880 sq km | s2 <https://repository.library.noaa.gov/view/noaa/516/noaa_516_DS1.pdf> | s2: "covering 88,240 ha" | 2026-12-26 | derived |
 | curio | the curio sentence | s2 <https://repository.library.noaa.gov/view/noaa/516/noaa_516_DS1.pdf> | s2: "locally known as "chapeirão", consists of mushroom-shaped pinnacles" | 2026-12-26 | composite |
 | lede | the lede | s2 <https://repository.library.noaa.gov/view/noaa/516/noaa_516_DS1.pdf> | s2: "the largest reefs of the Brazilian coast"<br>s2: "built predominantly by Brazilian-endemic species" | 2026-12-26 | composite |
 
@@ -207,7 +210,7 @@ Position: The GeoNames point for the Parcel dos Abrolhos, record 3473227.
 | cays | 661 | s3 <https://newsroom.wcs.org/News-Releases/articleType/ArticleView/articleId/17007/WCS-Supported-Marine-Protected-Areas-in-Kenya-and-Cuba-Awarded-Blue-Park-Status.aspx> | s3: "an archipelago of 661 cays" | 2026-12-26 | stated |
 | coral_species | 35 counted in surveys of 2001, 2012 and 2017 | s4 <https://dialnet.unirioja.es/descarga/articulo/8184570.pdf> | s4: "6,501) colonies were counted and 35 species were identified"<br>s4: "In 2001, the AGRRA methodology was used; in 2012 and 2017" | 2026-12-26 | composite |
 | curio | the curio sentence | s3 <https://newsroom.wcs.org/News-Releases/articleType/ArticleView/articleId/17007/WCS-Supported-Marine-Protected-Areas-in-Kenya-and-Cuba-Awarded-Blue-Park-Status.aspx> | s3: "Parque Nacional Jardines de la Reina (Gardens of the Queen)"<br>s3: "an archipelago of 661 cays" | 2026-12-26 | composite |
-| lede | the lede | s3 <https://newsroom.wcs.org/News-Releases/articleType/ArticleView/articleId/17007/WCS-Supported-Marine-Protected-Areas-in-Kenya-and-Cuba-Awarded-Blue-Park-Status.aspx><br>s2 <https://frontiersin.org/articles/10.3389/fmars.2019.00747/pdf> | s3: "off the southwest coast of Cuba"<br>s2: "contains the largest marine protected area (MPA) in the Caribbean Sea"<br>s2: "large and relatively undisturbed populations of large vertebrates" | 2026-12-26 | composite |
+| lede | the lede | s3 <https://newsroom.wcs.org/News-Releases/articleType/ArticleView/articleId/17007/WCS-Supported-Marine-Protected-Areas-in-Kenya-and-Cuba-Awarded-Blue-Park-Status.aspx><br>s2 <https://frontiersin.org/articles/10.3389/fmars.2019.00747/pdf> | s3: "off the southwest coast of Cuba"<br>s2: "large and relatively undisturbed populations of large vertebrates" | 2026-12-26 | composite |
 
 Position: The GeoNames point for the island group, record 3556370.
 
@@ -220,7 +223,7 @@ Position: The GeoNames point for the island group, record 3556370.
 | patch_reefs | over 34,000 | s2 <https://repository.library.noaa.gov/view/noaa/515/noaa_515_DS1.pdf> | s2: "Over 34,000 separate reefs were mapped across the extent of the lagoon" | 2026-12-26 | stated |
 | platform | reaches 15 km north-west of the island | s2 <https://repository.library.noaa.gov/view/noaa/515/noaa_515_DS1.pdf> | s2: "The reef platform extends 15 km to the northwest of the island" | 2026-12-26 | stated |
 | protected | 1966 | s2 <https://repository.library.noaa.gov/view/noaa/515/noaa_515_DS1.pdf> | s2: "collection of all benthic organisms including corals has be restricted since 1966" | 2026-12-26 | derived |
-| curio | the curio sentence | s3 <https://bios.asu.edu/island-of-coral-resilience-shows-hope-and-limits-for-reefs-future><br>s2 <https://repository.library.noaa.gov/view/noaa/515/noaa_515_DS1.pdf> | s3: "the northernmost reef in the Atlantic Ocean"<br>s2: "acroporid corals are currently prevented from establishment on Bermuda reefs by cold winter temperatures" | 2026-12-26 | composite |
+| curio | the curio sentence | s3 <https://bios.asu.edu/island-of-coral-resilience-shows-hope-and-limits-for-reefs-future><br>s2 <https://repository.library.noaa.gov/view/noaa/515/noaa_515_DS1.pdf><br>s4 <https://environment.bm/habitats> | s4: "extensive coral reefs formed by tropical or subtropical corals"<br>s4: "being the northern-most in the Atlantic Ocean"<br>s3: "the northernmost reef in the Atlantic Ocean"<br>s2: "acroporid corals are currently prevented from establishment on Bermuda reefs by cold winter temperatures" | 2026-12-26 | composite |
 | lede | the lede | s2 <https://repository.library.noaa.gov/view/noaa/515/noaa_515_DS1.pdf> | s2: "encircled by a well-developed rim reef"<br>s2: "tens of thousands of patch and pinnacle reefs"<br>s2: "clustered in a fishhook-like shape on the southeast side of the atoll"<br>s2: "The fore reef surrounds the island and platform" | 2026-12-26 | composite |
 
 Position: The GeoNames point for North Rock, record 11820564.
@@ -230,13 +233,17 @@ Position: The GeoNames point for North Rock, record 11820564.
 - No entry says anything about bleaching.
 - Papahānaumokuākea: no share of endemic corals; the record's "coral species endemism is over 40%" does not say
   where else those species are absent. The sanctuary designation of 2025 is not a fact in the entry.
+  The area is that of the World Heritage property, not of the monument, which was enlarged in 2016 (NOAA,
+  <https://sanctuaries.noaa.gov/papahanaumokuakea-expansion>, read 2026-12-26: "expanding the marine protected area
+  in the Northwestern Hawaiian Islands from 139,818 square miles to 582,578 square miles").
 - Moorea: no protection fact and no coral species count; neither is read from a source.
 - Komodo: WWF's page, seen only in a search result, gives more than 260 reef-building coral species, a narrower group
   than the 385 hard corals of the IUCN page. The 385 is used.
 - Great Sea Reef: no rank among barrier reefs. NASA puts it third behind the Great Barrier Reef and the Mesoamerica
   Reef; a search result of the Ramsar sheet names New Caledonia second. The Ramsar pages refuse the fetch.
-- Chagos: no area for the Great Chagos Bank; sources seen give about 18,000 and about 12,600 sq km. Nothing on who
-  governs the archipelago: the government and parliament pages refuse the fetch.
+- Chagos: no area for the Great Chagos Bank; sources seen give about 18,000 and about 12,600 sq km. Of who governs
+  the archipelago, the lede says only that Britain runs the islands and that the 2025 treaty with Mauritius is not in
+  force as of 2 October 2026 (s4).
 - Quirimbas: the UNESCO reserve page gives 52 coral species for the reserve, while the 2009 survey lists 183 hard
   coral species around one island. The 52 is not used. No reserve area: it takes in mostly land.
 - Sir Bu Nair: no species count. The IUCN page says about 45; a search result of the Ramsar record says 40.
@@ -252,3 +259,15 @@ Position: The GeoNames point for North Rock, record 11820564.
 - Long reports are not read from end to end.
 - No point is checked against a chart or a reef map; the test is only that the temperature grid's cell is sea.
 - Whether a protection has changed after the date of the page read is not checked beyond that page.
+
+## After the review
+
+Three changes were made after the reviewer's own, by the coordinating session, on 26 December 2026.
+
+- Jardines de la Reina, lede: "Its national park is a marine protected area with many sharks and large fish." The
+  superlative stays out; the phrase "marine protected area" is the source's own for the park.
+- Chagos, lede: "In 2025 it signed a treaty to hand them to Mauritius; the treaty is not yet in force." The wording is
+  made unambiguous; the source is unchanged.
+- Papahānaumokuākea: the entry's two monument pages are cited at their archived copies, since the site is announced as
+  retiring on 31 December 2026.
+

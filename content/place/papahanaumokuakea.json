@@ -1,0 +1,96 @@
+{
+  "id": "papahanaumokuakea",
+  "name": "Papahānaumokuākea",
+  "kind": "reef",
+  "where": "North-western Hawaiian Islands, Pacific Ocean",
+  "position": {
+    "lon": -166.21145,
+    "lat": 23.75638,
+    "precision": "A gazetteer point for French Frigate Shoals, one atoll in a chain of islands and reefs almost 2,000 km long",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "At French Frigate Shoals, a huge crescent of reef surrounds small sandy islets with only a quarter of a square kilometre of land.",
+  "lede": "A long line of small, low islands and atolls north-west of the main Hawaiian Islands, with coral reefs and lagoons. Much of this protected area is deep open sea.",
+  "aliases": [
+    "Northwestern Hawaiian Islands"
+  ],
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "atolls, reefs and lagoons",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "protected",
+      "label": "World Heritage",
+      "value": "2010",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "monument",
+      "label": "Marine national monument",
+      "value": "2006",
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "key": "area",
+      "label": "World Heritage area",
+      "value": "about 362,000 sq km",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "stony_corals",
+      "label": "Stony corals at French Frigate Shoals",
+      "value": "41 species",
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "card": [
+    "protected",
+    "area"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "GeoNames gazetteer, record 5855163: French Frigate Shoals",
+      "url": "https://www.geonames.org/5855163",
+      "kind": "programme"
+    },
+    {
+      "id": "s2",
+      "label": "UNESCO World Heritage List dataset, record 1326",
+      "url": "https://data.unesco.org/explore/dataset/whc001/",
+      "kind": "agency"
+    },
+    {
+      "id": "s3",
+      "label": "Papahānaumokuākea Marine National Monument: French Frigate Shoals",
+      "url": "https://web.archive.org/web/20261203160201/https://www.papahanaumokuakea.gov/visit/ffs.html",
+      "kind": "agency"
+    },
+    {
+      "id": "s4",
+      "label": "Papahānaumokuākea Marine National Monument: About the monument",
+      "url": "https://web.archive.org/web/20261203160143/https://www.papahanaumokuakea.gov/about/",
+      "kind": "agency"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

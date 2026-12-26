@@ -1,0 +1,96 @@
+{
+  "id": "quirimbas",
+  "name": "Quirimbas Islands",
+  "kind": "reef",
+  "where": "Northern Mozambique, western Indian Ocean",
+  "position": {
+    "lon": 40.66684,
+    "lat": -11.02924,
+    "precision": "A gazetteer point for Vamizi, one island near the north end of a chain about 200 km long",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "Around just one of these islands, Vamizi, scientists have identified 183 species of hard coral.",
+  "lede": "A chain of islands and coral reefs off the north coast of Mozambique, with mangrove forests and seagrass meadows. Fishing is one of the main ways people here make a living.",
+  "aliases": [
+    "Quirimbas Archipelago"
+  ],
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "groups of reefs along a chain of islands",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "length",
+      "label": "Length of the chain",
+      "value": "about 200 km",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "coral_species",
+      "label": "Hard coral species at Vamizi Island",
+      "value": "183",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "park",
+      "label": "National park",
+      "value": "2002",
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "key": "protected",
+      "label": "UNESCO biosphere reserve",
+      "value": "2018",
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "card": [
+    "length",
+    "protected"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "GeoNames gazetteer, record 1024821: Ilha Vamizi",
+      "url": "https://www.geonames.org/1024821",
+      "kind": "programme"
+    },
+    {
+      "id": "s2",
+      "label": "Hill et al. 2009, Western Indian Ocean Journal of Marine Science 8(1): coral and reef fish in the northern Quirimbas",
+      "url": "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/01/1548974385-F1196.Coral%20and%20Reef%20Fish%20in%20the%20Northern%20Quirimbas%20Archipelago,%20Mozambique.pdf",
+      "kind": "paper"
+    },
+    {
+      "id": "s3",
+      "label": "UNESCO Man and the Biosphere: Quirimbas",
+      "url": "https://www.unesco.org/en/mab/quirimbas",
+      "kind": "agency"
+    },
+    {
+      "id": "s4",
+      "label": "WWF: mapping and monitoring the Quirimbas National Park seascape",
+      "url": "https://space-science.wwf.de/quirimbas/WWF_Quirimbas_Report_web.pdf",
+      "kind": "report"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "chagos",
+  "name": "Chagos Archipelago",
+  "kind": "reef",
+  "where": "Central Indian Ocean",
+  "position": {
+    "lon": 72.24461,
+    "lat": -5.32889,
+    "precision": "A gazetteer point for the Salomon Islands, one small atoll of the archipelago",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "The Great Chagos Bank, part of this group, is the largest atoll in the world.",
+  "lede": "Atolls and sunken coral banks far out in the Indian Ocean. Britain declared a marine protected area here in 2010: no fishing is allowed, except for sport around the island of Diego Garcia. Britain still runs the islands. In 2025 it signed a treaty to hand them to Mauritius; the treaty is not yet in force.",
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "atolls and submerged coral banks",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "atolls",
+      "label": "Main atolls",
+      "value": "five",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "coral_species",
+      "label": "Reef-building coral species",
+      "value": "300",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "protected",
+      "label": "Marine protected area",
+      "value": "2010",
+      "sources": [
+        "s3",
+        "s2"
+      ]
+    },
+    {
+      "key": "area",
+      "label": "Protected area",
+      "value": "640,000 sq km",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "card": [
+    "protected",
+    "coral_species"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "GeoNames gazetteer, record 1282520: Salomon Islands",
+      "url": "https://www.geonames.org/1282520",
+      "kind": "programme"
+    },
+    {
+      "id": "s2",
+      "label": "Carlton et al. 2021, Global Reef Expedition: Chagos Archipelago, final report (Khaled bin Sultan Living Oceans Foundation)",
+      "url": "https://www.livingoceansfoundation.org/wp-content/uploads/2024/06/Chagos-Archipelago-Final-Report.pdf",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "Samoilys et al. 2018, PLoS ONE 13(1): reef fish assemblages in the Chagos Archipelago",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5774777",
+      "kind": "paper"
+    },
+    {
+      "id": "s4",
+      "label": "Al Jazeera, 2 October 2026: UK-Mauritius Chagos deal stalls",
+      "url": "https://www.aljazeera.com/news/2026/10/2/uk-mauritius-chagos-sovereignty-deal-stalls-amid-fears-of-further-delays",
+      "kind": "press"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

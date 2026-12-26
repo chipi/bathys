@@ -1,0 +1,82 @@
+{
+  "id": "great-sea-reef",
+  "name": "Great Sea Reef",
+  "kind": "reef",
+  "where": "Northern Fiji, South Pacific",
+  "position": {
+    "lon": 179.0,
+    "lat": -16.25,
+    "precision": "One gazetteer point on a reef system that stretches over hundreds of kilometres",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "Fijians call the northern barrier Cakaulevu, and village communities manage the fishing grounds along this coast.",
+  "lede": "A long barrier reef that shelters the northern shore of Vanua Levu, Fiji’s second-largest island. Fringing reefs, mangrove forests and seagrass beds belong to the same system.",
+  "aliases": [
+    "Cakaulevu"
+  ],
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "barrier reef",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "length",
+      "label": "Length of the barrier",
+      "value": "over 250 km",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "coral_species",
+      "label": "Hard coral species",
+      "value": "74% of those known in Fiji (2004 survey of the northern part)",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "protected",
+      "label": "Ramsar wetland",
+      "value": "2018, for one fishing ground, Qoliqoli Cokovata",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "card": [
+    "length",
+    "coral_species"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "GeoNames gazetteer, record 2205204: Great Sea Reef",
+      "url": "https://www.geonames.org/2205204",
+      "kind": "programme"
+    },
+    {
+      "id": "s2",
+      "label": "Andradi-Brown et al. 2022, WWF: status and trends of coral reefs in Fiji’s Great Sea Reef",
+      "url": "https://wwfasia.awsassets.panda.org/downloads/wwf_fiji___reportrevised7__1_.pdf",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "NASA Earth Observatory: Cakaulevu Reef, Fiji, 13 August 2011",
+      "url": "https://earthobservatory.nasa.gov/images/51731/cakaulevu-reef-fiji",
+      "kind": "agency"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

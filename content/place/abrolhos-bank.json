@@ -1,0 +1,65 @@
+{
+  "id": "abrolhos-bank",
+  "name": "Abrolhos Bank",
+  "kind": "reef",
+  "where": "Off Bahia, Brazil, South Atlantic",
+  "position": {
+    "lon": -38.66667,
+    "lat": -18.01667,
+    "precision": "A gazetteer point for the Parcel dos Abrolhos, one reef ground on the Abrolhos Bank",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "Many reefs here grow as mushroom-shaped pillars, which local people call chapeirões.",
+  "lede": "A bank off Bahia that holds the largest reefs on the coast of Brazil. Their pillars are built mostly by species found only in Brazil.",
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "mushroom-shaped reef pinnacles (chapeirões)",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "protected",
+      "label": "Marine national park",
+      "value": "1983",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "area",
+      "label": "National park area",
+      "value": "about 880 sq km",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "card": [
+    "protected",
+    "area"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "GeoNames gazetteer, record 3473227: Parcel dos Abrolhos",
+      "url": "https://www.geonames.org/3473227",
+      "kind": "programme"
+    },
+    {
+      "id": "s2",
+      "label": "Moura, Cota and Dutra 2008, Conservation International: marine protected areas of the Abrolhos Bank, final report to NOAA",
+      "url": "https://repository.library.noaa.gov/view/noaa/516/noaa_516_DS1.pdf",
+      "kind": "report"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

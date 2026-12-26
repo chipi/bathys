@@ -1,0 +1,88 @@
+{
+  "id": "moorea",
+  "name": "Moorea",
+  "kind": "reef",
+  "where": "Society Islands, French Polynesia, South Pacific",
+  "position": {
+    "lon": -149.81667,
+    "lat": -17.46667,
+    "precision": "A gazetteer point for Avaroa Pass, one opening through the barrier reef on the north side of the island",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "Scientists have been studying the reefs of this small island as one long-term research site since 2004.",
+  "lede": "A barrier reef circles the volcanic island of Moorea, 20 km from Tahiti, with a shallow, narrow lagoon inside it. Fringing reefs, patch reefs and the outer reef are all close by.",
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "barrier reef, with fringing and patch reefs",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "length",
+      "label": "Around the island",
+      "value": "about 60 km",
+      "sources": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "key": "lagoon_width",
+      "label": "Lagoon width",
+      "value": "about 0.8–1.5 km",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "lagoon_depth",
+      "label": "Lagoon depth",
+      "value": "about 5–7 m on average",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "research",
+      "label": "Long-term research",
+      "value": "since 2004",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "card": [
+    "length",
+    "research"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "GeoNames gazetteer, record 4034592: Passe Avaroa",
+      "url": "https://www.geonames.org/4034592",
+      "kind": "programme"
+    },
+    {
+      "id": "s2",
+      "label": "LTER Network: Moorea Coral Reef LTER",
+      "url": "https://lternet.edu/site/moorea-coral-reef-lter/",
+      "kind": "institute"
+    },
+    {
+      "id": "s3",
+      "label": "Moorea Coral Reef Long-Term Ecological Research: Overview",
+      "url": "https://mcr.lternet.edu/about",
+      "kind": "institute"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

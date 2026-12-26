@@ -1,0 +1,79 @@
+{
+  "id": "mafia-island",
+  "name": "Mafia Island",
+  "kind": "reef",
+  "where": "Southern Tanzania, western Indian Ocean",
+  "position": {
+    "lon": 39.77553,
+    "lat": -7.93939,
+    "precision": "A gazetteer point for Chole Bay, one reef-rich bay inside the marine park",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "A survey here listed 273 species of hard coral, then the most recorded for any single area in the region.",
+  "lede": "Coral reefs form a narrow band around Mafia Island and its small neighbours. A marine park takes in the reefs, mangrove forests and seagrass beds.",
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "fringing and patch reefs",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "protected",
+      "label": "Marine park",
+      "value": "1995, Tanzania’s first",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "key": "area",
+      "label": "Marine park area",
+      "value": "822 sq km",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "key": "coral_species",
+      "label": "Hard coral species",
+      "value": "273 (2004 survey)",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "card": [
+    "protected",
+    "coral_species"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "GeoNames gazetteer, record 160385: Chole Bay",
+      "url": "https://www.geonames.org/160385",
+      "kind": "programme"
+    },
+    {
+      "id": "s2",
+      "label": "Obura 2004, CORDIO East Africa: hard coral surveys in the Mafia Island Marine Park",
+      "url": "https://www.cbd.int/doc/meetings/mar/ebsa-sio-01/other/ebsa-sio-01-urtanzania-01-en.pdf",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "WCPA-Marine and WWF: management effectiveness case study, Mafia Island Marine Park",
+      "url": "https://repository.library.noaa.gov/view/noaa/431/noaa_431_DS1.pdf",
+      "kind": "report"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

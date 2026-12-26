@@ -1,0 +1,85 @@
+{
+  "id": "bermuda-reefs",
+  "name": "Bermuda reefs",
+  "kind": "reef",
+  "where": "Bermuda, North Atlantic",
+  "position": {
+    "lon": -64.76906,
+    "lat": 32.47551,
+    "precision": "A gazetteer point for North Rock, one rock on the reef platform north of the islands",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "These are the most northerly warm-water coral reefs in the Atlantic, and cold winters keep out staghorn corals and their close relatives.",
+  "lede": "A ring of reef surrounds a broad lagoon scattered with thousands of small patch reefs, with the islands on its south-east side. Outside the ring, the reef slopes down into deep ocean.",
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "rim reef around a lagoon with patch reefs",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "patch_reefs",
+      "label": "Reefs mapped in the lagoon",
+      "value": "over 34,000",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "platform",
+      "label": "Reef platform",
+      "value": "reaches 15 km north-west of the island",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "protected",
+      "label": "Coral reef preserves",
+      "value": "1966",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "card": [
+    "protected",
+    "patch_reefs"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "GeoNames gazetteer, record 11820564: North Rock",
+      "url": "https://www.geonames.org/11820564",
+      "kind": "programme"
+    },
+    {
+      "id": "s2",
+      "label": "Murdoch et al. 2008: assessment of the benthic communities of Bermuda’s shallow water platform",
+      "url": "https://repository.library.noaa.gov/view/noaa/515/noaa_515_DS1.pdf",
+      "kind": "report"
+    },
+    {
+      "id": "s3",
+      "label": "Bermuda Institute of Ocean Sciences: island of coral resilience",
+      "url": "https://bios.asu.edu/island-of-coral-resilience-shows-hope-and-limits-for-reefs-future",
+      "kind": "institute"
+    },
+    {
+      "id": "s4",
+      "label": "Government of Bermuda, Department of Environment and Natural Resources: habitats",
+      "url": "https://environment.bm/habitats",
+      "kind": "agency"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "rock-islands",
+  "name": "Rock Islands Southern Lagoon",
+  "kind": "reef",
+  "where": "Palau, western Pacific",
+  "position": {
+    "lon": 134.31,
+    "lat": 7.23,
+    "precision": "A gazetteer point for the Chelbacheb (Rock) Islands, inside a lagoon of many islands",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "This lagoon holds 52 marine lakes: pools of seawater cut off from the ocean by land.",
+  "lede": "Forested limestone islands, many shaped like mushrooms, stand in a turquoise lagoon inside a barrier reef. Nobody lives on them today, and Palauans still use the area.",
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "barrier and fringing reefs",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "protected",
+      "label": "World Heritage",
+      "value": "2012",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "area",
+      "label": "World Heritage area",
+      "value": "1,002 sq km",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "islands",
+      "label": "Limestone islands",
+      "value": "445",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "coral_species",
+      "label": "Coral species",
+      "value": "over 385",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "card": [
+    "protected",
+    "coral_species"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "GeoNames gazetteer, record 1559887: Chelbacheb Islands",
+      "url": "https://www.geonames.org/1559887",
+      "kind": "programme"
+    },
+    {
+      "id": "s2",
+      "label": "UNESCO World Heritage List dataset, record 1386",
+      "url": "https://data.unesco.org/explore/dataset/whc001/",
+      "kind": "agency"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

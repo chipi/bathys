@@ -1,0 +1,86 @@
+{
+  "id": "sekisei-lagoon",
+  "name": "Sekisei Lagoon",
+  "kind": "reef",
+  "where": "Yaeyama Islands, south-western Japan",
+  "position": {
+    "lon": 124.00955,
+    "lat": 24.23867,
+    "precision": "A gazetteer point for Kuroshima, a small island inside the lagoon",
+    "sources": [
+      "s1",
+      "s4"
+    ]
+  },
+  "curio": "This wide reef between two islands is the largest coral reef in Japan.",
+  "lede": "A shallow barrier reef and lagoon between the islands of Ishigaki and Iriomote. To help damaged corals return, Japan has set out small devices where young corals can settle.",
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "barrier reef with a lagoon",
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "key": "size",
+      "label": "Size",
+      "value": "about 20 km east to west, 15 km north to south",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "coral_species",
+      "label": "Coral species",
+      "value": "more than 350",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "protected",
+      "label": "National park",
+      "value": "1972, as Iriomote National Park",
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "card": [
+    "size",
+    "coral_species"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "GeoNames gazetteer, record 1858129: Kuro-shima",
+      "url": "https://www.geonames.org/1858129",
+      "kind": "programme"
+    },
+    {
+      "id": "s2",
+      "label": "Takahashi: approaches for restoring coral reef ecosystems, in Coral Reefs of Japan (Ministry of the Environment)",
+      "url": "https://www.env.go.jp/nature/biodic/coralreefs/reference/contents/0502.pdf",
+      "kind": "agency"
+    },
+    {
+      "id": "s3",
+      "label": "Ministry of the Environment, Japan: coral community restoration in Sekisei Lagoon",
+      "url": "https://www.env.go.jp/content/900453086.pdf",
+      "kind": "agency"
+    },
+    {
+      "id": "s4",
+      "label": "Coral Reefs of Japan, 6-1-7 Yaeyama Archipelago (Ministry of the Environment)",
+      "url": "https://www.env.go.jp/nature/biodic/coralreefs/reference/contents/060107.pdf",
+      "kind": "agency"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}
