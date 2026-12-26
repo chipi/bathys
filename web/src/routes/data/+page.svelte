@@ -4,7 +4,7 @@
 	import { shortDay } from '#lib/components/ui/format.ts';
 	import StateMark from '#lib/components/ui/StateMark.svelte';
 	import { data as words, live as liveWords } from '#lib/strings/index.ts';
-	import type { ShownDataset } from './snapshot.ts';
+	import { sourcesLine, type ShownDataset } from './snapshot.ts';
 
 	const text = words.sources;
 
@@ -15,7 +15,7 @@
 
 	// Only the snapshot knows a licence, a cadence and a provider's page.
 	const whole = $derived(data.snapshot.length > 0);
-	const line = $derived(whole ? text.line : text.bareLine);
+	const line = $derived(sourcesLine(data.snapshot));
 	const columns = $derived(whole ? text.columns : text.bareColumns);
 
 	let answered = $state<Asked<Datasets> | null>(null);
