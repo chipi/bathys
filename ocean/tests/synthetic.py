@@ -18,7 +18,7 @@ import numpy as np
 from sqlalchemy import select
 from sqlalchemy.engine import Connection
 
-from bathys_ocean import dayfile, oisst
+from bathys_ocean import climatology, dayfile, oisst
 from bathys_ocean.tables import (
     ocean_dataset,
     ocean_event,
@@ -139,6 +139,25 @@ def raw_days(root: Path, days: Sequence[date], stack: np.ndarray, state: str = "
         with manifest.open("a", encoding="utf-8") as out:
             out.write(json.dumps(line) + "\n")
     return manifest
+
+
+def threshold_set(root: Path, baseline: str, mean: np.ndarray, p90: np.ndarray) -> Path:
+    """A made-up threshold set in the build's layout: ``mean`` and ``p90`` for the 366 days of
+    year, first axis, or one grid for all of them. Returns the set's folder."""
+    folder = climatology.method_dir(root, baseline)
+    target = folder / "sets" / "test-set"
+    (target / "clim").mkdir(parents=True, exist_ok=True)
+    shape = (366, *np.shape(p90)[-2:])
+    means, p90s = (np.broadcast_to(values, shape).astype(np.float32) for values in (mean, p90))
+    files = {}
+    for doy in range(1, 367):
+        name = f"clim/{doy:03d}.npz"
+        np.savez_compressed(target / name, mean=means[doy - 1], p90=p90s[doy - 1])
+        files[name] = hashlib.sha256((target / name).read_bytes()).hexdigest()
+    document = json.dumps({"set": target.name, "climatology": baseline, "files": files})
+    for manifest in (target / "manifest.json", folder / "manifest.json"):
+        manifest.write_text(document)
+    return target
 
 
 def argo_line(
