@@ -241,6 +241,23 @@ ocean_event_place = Table(
     Column("last_day", Date, nullable=False),
 )
 
+# Each place's own cell, whatever area it is in. No row: the place has no sea cell near it.
+ocean_place_heatwave = Table(
+    "ocean_place_heatwave",
+    metadata,
+    Column("place_id", Text, primary_key=True),
+    Column("baseline", Text, primary_key=True),
+    Column("method_version", Text, primary_key=True),
+    Column("as_of", Date, nullable=False),
+    # Null when the place is not in a heatwave on ``as_of``.
+    Column("started_on", Date),
+    Column("days", Integer, nullable=False),
+    Column("category", SmallInteger),
+    Column("highest_category", SmallInteger),
+    Column("offset_km", Float, nullable=False),
+    Column("evidence_id", Integer, ForeignKey("ocean_evidence.id"), nullable=False),
+)
+
 # The latest profile of each float in the newest index loaded; no history.
 ocean_float = Table(
     "ocean_float",

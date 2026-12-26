@@ -23,20 +23,24 @@ class Params:
     share_south: float | None
     share_north: float | None
     final_lag_days: int
+    #: Events are built from the cells of this category and up.
+    event_min_category: int = 2
+    #: The side of the square of the morphological opening before labelling; None for none.
+    event_opening: int | None = 3
 
 
 CURRENT = Params(
     method_version=climatology.METHOD_VERSION,
-    detect_from=None,
+    detect_from=date(2016, 1, 1),
     show_from=date(2020, 1, 1),
     smooth_width=climatology.SMOOTH_WIDTH,
-    connectivity=None,
-    min_overlap=None,
-    min_peak_area_km2=None,
-    lead_in_days=None,
-    area_category=None,
-    min_gap_degc=None,
-    share_south=None,
-    share_north=None,
+    connectivity=8,
+    min_overlap=0.0,
+    min_peak_area_km2=100_000.0,
+    lead_in_days=30,
+    area_category="median",
+    min_gap_degc=0.1,
+    share_south=-60.0,
+    share_north=60.0,
     final_lag_days=7,
 )

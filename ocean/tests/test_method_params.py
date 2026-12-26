@@ -8,21 +8,23 @@ import pytest
 from bathys_ocean import climatology, method_params
 
 
-def test_only_what_the_owner_has_decided_is_set() -> None:
+def test_the_parameters_are_the_ones_the_owner_decided() -> None:
     assert dataclasses.asdict(method_params.CURRENT) == {
         "method_version": climatology.METHOD_VERSION,
-        "detect_from": None,
+        "detect_from": date(2016, 1, 1),
         "show_from": date(2020, 1, 1),
         "smooth_width": 31,
-        "connectivity": None,
-        "min_overlap": None,
-        "min_peak_area_km2": None,
-        "lead_in_days": None,
-        "area_category": None,
-        "min_gap_degc": None,
-        "share_south": None,
-        "share_north": None,
+        "connectivity": 8,
+        "min_overlap": 0.0,
+        "min_peak_area_km2": 100_000.0,
+        "lead_in_days": 30,
+        "area_category": "median",
+        "min_gap_degc": 0.1,
+        "share_south": -60.0,
+        "share_north": 60.0,
         "final_lag_days": 7,
+        "event_min_category": 2,
+        "event_opening": 3,
     }
 
 

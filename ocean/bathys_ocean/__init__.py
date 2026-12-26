@@ -38,6 +38,7 @@ def _cli() -> dict:
         curated,
         datasets,
         dayfile,
+        detect,
         jobs,
         load,
         measure,
@@ -56,6 +57,7 @@ def _cli() -> dict:
         "days-load": CliCommand(parse=load.parse, run=load.run_cli),
         "heatwave-climatology": CliCommand(parse=climatology.parse, run=climatology.run_cli),
         "series-build": CliCommand(parse=series.parse, run=series.run_cli),
+        "heatwave-detect": CliCommand(parse=detect.parse, run=detect.run_cli),
         "heatwave-measure": CliCommand(parse=measure.parse, run=measure.run_cli),
         "datasets-export": CliCommand(parse=datasets.parse_export, run=datasets.run_export_cli),
     }
