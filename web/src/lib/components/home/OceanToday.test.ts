@@ -1,0 +1,74 @@
+import { render } from 'svelte/server';
+import { describe, expect, it, vi } from 'vitest';
+import type { Asked } from '#lib/components/ui/ask.ts';
+import type { Today } from '#lib/api.ts';
+import { anomaly, today, todayWith, unheld } from '../../../../tests/fixtures/ocean.ts';
+import OceanToday from './OceanToday.svelte';
+
+const answered = (answer: Today): Asked<Today> => ({ phase: 'answered', answer });
+
+const block = (initial?: Asked<Today>) => render(OceanToday, { props: { initial } }).body;
+// The drawer is closed until asked for, so it is no part of what the block shows.
+const text = (body: string) =>
+	body
+		.replace(/<div[^>]*popover="auto".*?<\/ol>/gs, ' ')
+		.replace(/<[^>]*>/g, ' ')
+		.replace(/\s+/g, ' ');
+const order = (body: string) => [...body.matchAll(/data-figure="([^"]+)"/g)].map((m) => m[1]);
+
+describe('the ocean today', () => {
+	it('is prerendered as unavailable, with no number of a route and no request', () => {
+		const fetch = vi.fn();
+		vi.stubGlobal('fetch', fetch);
+
+		const shown = text(block());
+		vi.unstubAllGlobals();
+
+		expect(shown).toContain('unavailable OISST v2.1');
+		expect(shown).toContain('No figure is loaded yet.');
+		expect(shown).not.toMatch(/°C|\d{4} ·|as of/);
+		expect(fetch).not.toHaveBeenCalled();
+	});
+
+	it('shows the anomaly first, then the temperature, each with day, state and source', () => {
+		const body = block(answered(today));
+		const shown = text(body);
+
+		expect(order(body)).toEqual(['sst_anomaly', 'sst']);
+		expect(shown).toContain('+0.6 °C');
+		expect(shown).toContain('18.5 °C');
+		expect(shown.match(/current as of 10 Mar 1999 · noaa-oisst/g)).toHaveLength(2);
+		expect(shown).toContain('+0.21 °C on a week earlier');
+		expect(shown).not.toContain('No figure is loaded yet.');
+	});
+
+	it('marks a late figure and keeps its day', () => {
+		const shown = text(block(answered(todayWith({ state: 'late' }))));
+
+		expect(shown.match(/late as of 10 Mar 1999/g)).toHaveLength(2);
+	});
+
+	it('shows no number where no value is held', () => {
+		const shown = text(block(answered(unheld)));
+
+		expect(shown.match(/No value is held\./g)).toHaveLength(2);
+		expect(shown).not.toContain('°C');
+	});
+
+	it('offers one retry after a failed request', () => {
+		const body = block({ phase: 'failed' });
+
+		expect(text(body).match(/Data unavailable/g)).toHaveLength(2);
+		expect(body.match(/Try again/g)).toHaveLength(1);
+	});
+
+	it('leaves out a figure the route omits', () => {
+		const body = block(answered({ ...today, figures: [anomaly] }));
+		const none = block(answered({ ...today, figures: [] }));
+
+		expect(order(body)).toEqual(['sst_anomaly']);
+		expect(text(body)).not.toContain('Sea surface temperature');
+		expect(order(none)).toEqual([]);
+		expect(text(none)).toContain('No figure is loaded yet.');
+	});
+});
