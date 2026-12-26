@@ -24,13 +24,18 @@
 		handle = null,
 		face,
 		width = 0,
-		open = null
+		open = null,
+		onpanel,
+		covered = false
 	}: {
 		points?: PlacePoint[];
 		handle?: GlobeHandle | null;
 		face?: (view: ViewId) => void;
 		width?: number;
 		open?: string | null;
+		onpanel?: (id: string) => void;
+		// The panel lies over the Globe: the card waits under it, and no press or key is ours.
+		covered?: boolean;
 	} = $props();
 
 	let measured = $state(untrack(() => width));
@@ -215,7 +220,7 @@
 	}
 
 	function click(e: MouseEvent) {
-		if (!chosen || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) return;
+		if (covered || !chosen || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) return;
 		const on = e.target as Element;
 		if (!on.isConnected || on.closest('.globe-card, .point')) return;
 		// A control that was pressed keeps the focus it took.
@@ -224,7 +229,7 @@
 	}
 
 	function keydown(e: KeyboardEvent) {
-		if (chosen && e.key === 'Escape') {
+		if (!covered && chosen && e.key === 'Escape') {
 			e.preventDefault();
 			close();
 		}
@@ -265,7 +270,8 @@
 	{#key current.id}
 		<Card
 			point={current}
-			at={handle ? corner : null}
+			at={handle && !covered ? corner : null}
+			onopen={onpanel}
 			bind:width={cardWidth}
 			bind:height={cardHeight}
 			onclose={() => close()}

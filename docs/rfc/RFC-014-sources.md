@@ -1,6 +1,6 @@
 # RFC-014 — Sources: each dataset, what is fetched, how often, into which table
 
-> **Status** · Draft v0.13  
+> **Status** · Draft v0.14  
 > **TA anchor** · TA §components/ocean-extension · TA §components/raw-store · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/dataset-snapshot · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-011](RFC-011-tiles.md), [RFC-017](RFC-017-the-spike.md), [ADR-011](../adr/ADR-011-v1-scope.md)  
 > **Closes into** · ADR (pending)  
@@ -383,9 +383,14 @@ gives the same result.
   is given to an area of many cells is open.
 
 **Share of the ocean** (route 1). The area of all cells in heatwave on the
-day, small areas included, divided by the ocean area, written to
-`ocean_region_value`, once for each baseline. Proposed over 60°S to 60°N, the band of the global
-series; the figure names its band.
+day, small areas and moderate heatwaves included, divided by the ocean area, over 60°S to 60°N, the band of the
+global series; the figure names its band. It is written to `ocean_detection_day`, once for each baseline, and
+shown for the day a week back (D163).
+
+**What V1 shows** (D175). Three layers, each named for what it is: that share; the strong heatwave areas, the
+connected areas of category II and above of at least 100,000 km², listed while they are alive on the shown day,
+with a line that moderate heatwaves are not listed; and at each place the state of its own cell on the newest
+detected day. The method version stays `hobday2016-v1-draft`.
 
 **Name and region.** An event is named for the region of TA
 §contracts/curated-import's region list that holds the largest share of its
@@ -555,6 +560,8 @@ events a day at several minimum areas and the measured size of the grids.
 
 ## Changelog
 
+- v0.14 · 2026-12-26 · V1's three heatwave layers (D175): the share with every heatwave, a week back and in
+  `ocean_detection_day` (D163); the strong areas; each place's own cell. "Open" is alive on the shown day.
 - v0.13 · 2026-12-26 · The Argo credit: the programme's sentence and the DOI, CC BY 4.0 (D130, and the owner's
   choice of the programme's wording).
 - v0.12 · 2026-12-26 · The measured time and size of the thresholds in place of the trial's projection; the

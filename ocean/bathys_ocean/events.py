@@ -177,6 +177,12 @@ def _days(conn: Connection, event_id: str, used: dict[int, Evidence]) -> list[Da
     return days
 
 
+def _day_count(since: date, until: date | None, days: list[Day]) -> int | None:
+    """The true days of a closed event; of an open one, those to its last day in the event."""
+    last = until or max((day.day for day in days if day.in_event), default=None)
+    return None if last is None else (last - since).days + 1
+
+
 def _thresholds(
     conn: Connection, baseline: str, method_version: str, used: dict[int, Evidence]
 ) -> int | None:
@@ -225,7 +231,7 @@ def _find(conn: Connection, event_id: str) -> Event | None:
         since=since,
         until=until,
         as_of=days[-1].day if days else None,
-        day_count=None if until is None else (until - since).days + 1,
+        day_count=_day_count(since, until, days),
         severity_level=row["severity_level"],
         status=row["status"],
         evidence_id=row["evidence_id"],

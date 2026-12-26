@@ -17,6 +17,7 @@ import {
 	SingleTileImageryProvider,
 	UrlTemplateImageryProvider
 } from 'cesium';
+import { version } from 'cesium/package.json';
 import 'cesium/Build/Cesium/Widgets/CesiumWidget/CesiumWidget.css';
 import type { BaseLayer, BaseMap } from './base.ts';
 import {
@@ -54,6 +55,16 @@ export interface Point {
 	picture?: { src: string; alt: string };
 }
 
+// What the page is told of the device taking the graphics away, or of drawing failing.
+export interface Troubles {
+	lost(): void;
+	restored(): void;
+	failed(error?: unknown): void;
+}
+
+// The engine keeps this many tiles of the globe in graphics memory (its own default).
+const TILES_KEPT = 100;
+
 // The disc's share of the square canvas at the home height, as the mock-up's render has it.
 const DISC_RADIUS = 0.888;
 
@@ -71,8 +82,13 @@ function imagery({ url, maximumLevel, box }: BaseLayer): ImageryLayer {
 	return new ImageryLayer(provider);
 }
 
-export function createGlobe(container: HTMLElement, base: BaseMap | null): GlobeHandle {
-	(window as Window & { CESIUM_BASE_URL?: string }).CESIUM_BASE_URL = '/cesium/';
+export function createGlobe(
+	container: HTMLElement,
+	base: BaseMap | null,
+	troubles?: Troubles
+): GlobeHandle {
+	// Where scripts/cesium-assets.mjs puts them.
+	(window as Window & { CESIUM_BASE_URL?: string }).CESIUM_BASE_URL = `/cesium/${version}/`;
 	Ion.defaultAccessToken = '';
 
 	const widget = new CesiumWidget(container, {
@@ -95,6 +111,7 @@ export function createGlobe(container: HTMLElement, base: BaseMap | null): Globe
 	scene.globe.baseColor = Color.fromCssColorString(base ? '#0a2a4a' : '#12405c');
 	scene.globe.showGroundAtmosphere = false;
 	scene.fog.enabled = false;
+	scene.globe.tileCacheSize = TILES_KEPT;
 	scene.screenSpaceCameraController.minimumZoomDistance = MIN_ALTITUDE_KM * 1000;
 	scene.screenSpaceCameraController.maximumZoomDistance = MAX_ALTITUDE_KM * 1000;
 	for (const layer of base?.layers ?? []) widget.imageryLayers.add(imagery(layer));
@@ -125,6 +142,22 @@ export function createGlobe(container: HTMLElement, base: BaseMap | null): Globe
 
 	const altitudeKm = () => camera.positionCartographic.height / 1000;
 	let day: ImageryLayer | null = null;
+
+	// Nothing is drawn for a page nobody sees, nor onto a context that is gone.
+	let lost = false;
+	const run = () => {
+		widget.useDefaultRenderLoop = !lost && !document.hidden;
+	};
+	document.addEventListener('visibilitychange', run);
+	widget.canvas.addEventListener('webglcontextlost', (e) => {
+		// Without this the browser never offers the context again.
+		e.preventDefault();
+		lost = true;
+		run();
+		troubles?.lost();
+	});
+	widget.canvas.addEventListener('webglcontextrestored', () => troubles?.restored());
+	scene.renderError.addEventListener((_: unknown, error: unknown) => troubles?.failed(error));
 
 	return {
 		flyTo,
@@ -174,6 +207,7 @@ export function createGlobe(container: HTMLElement, base: BaseMap | null): Globe
 		},
 		destroy() {
 			listeners.clear();
+			document.removeEventListener('visibilitychange', run);
 			widget.destroy();
 		}
 	};

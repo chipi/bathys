@@ -6,7 +6,11 @@
 	import type { DayLayer } from '#lib/globe/daylayer.ts';
 	import { globe, live } from '#lib/strings/index.ts';
 
-	let { layer, at }: { layer: DayLayer; at: { lat: number; lon: number } | null } = $props();
+	let {
+		layer,
+		at,
+		past = false
+	}: { layer: DayLayer; at: { lat: number; lon: number } | null; past?: boolean } = $props();
 
 	const words = globe.readout;
 	const cell = $derived(layer.phase === 'shown' && at ? cellAt(layer.day, at.lat, at.lon) : null);
@@ -32,7 +36,7 @@
 				</dl>
 				{#if cell.ice}<p class="stamp">{words.ice(cell.ice)}</p>{/if}
 				<p class="stamp">
-					<StateMark state={layer.state} />
+					{#if !past}<StateMark state={layer.state} />{/if}
 					{live.asOf(shortDay(layer.day.day))} · {layer.record.dataset_id} · {layer.record
 						.credit_text}
 				</p>

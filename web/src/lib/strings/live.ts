@@ -21,6 +21,11 @@ export const live = {
 		`Provider’s error estimate: ±${value}. It is the mean of the estimates for the cells of the area: an upper bound, not the error of this mean.`,
 	preliminary: 'preliminary',
 	final: 'final',
+	points: (change: string) => `${change} points on a week earlier`,
+	shareArea: 'Share of the area of the ocean from 60°S to 60°N.',
+	shareBand: 'Ocean area, 60°S\u00a0to\u00a060°N',
+	shareMade: (period: string) =>
+		`Worked out by Bathys from the provider’s daily sea surface temperature, by the 2016 definition, against ${period}. It can change once, when the provider’s final file replaces a preliminary one.`,
 	licence: (licence: string) => `Licence: ${licence}`,
 	provider: 'The source file'
 } as const;

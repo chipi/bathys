@@ -18,4 +18,24 @@ export function degrees(value: number, digits: number, signed: boolean): string 
 	return `${text.replace('-', '−')} °C`;
 }
 
+export function percent(value: number, digits = 1): string {
+	const text = new Intl.NumberFormat('en-GB', {
+		minimumFractionDigits: digits,
+		maximumFractionDigits: digits,
+		signDisplay: 'negative'
+	}).format(value);
+	return `${text.replace('-', '−')}%`;
+}
+
+export function squareKm(value: number): string {
+	const whole = new Intl.NumberFormat('en-GB', { maximumSignificantDigits: 4 }).format(value);
+	return `${whole} km²`;
+}
+
+export function position(lat: number, lon: number): string {
+	const one = (value: number, plus: string, minus: string) =>
+		`${Math.abs(value).toFixed(1)}° ${value < 0 ? minus : plus}`;
+	return `${one(lat, 'N', 'S')}, ${one(lon, 'E', 'W')}`;
+}
+
 export const years = (period: string) => period.replace('-', '–');

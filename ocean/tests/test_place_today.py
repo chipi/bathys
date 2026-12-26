@@ -8,19 +8,23 @@ from typing import Any, Iterator
 
 import numpy as np
 import pytest
+import synthetic
 from fastapi.testclient import TestClient
 from synthetic import band_grid, daily_evidence, day_file
 
-from bathys_ocean import oisst, place_today
+from bathys_ocean import events, method_params, oisst, place_today
 from bathys_ocean.tables import (
     ocean_curated_record,
     ocean_dataset,
+    ocean_detection_day,
     ocean_evidence,
     ocean_import,
+    ocean_place_heatwave,
     ocean_run,
 )
 
 DAY = date(1999, 3, 10)
+VERSION = method_params.CURRENT.method_version
 # The centre of this cell is 10.125 N, 20.125 E.
 HERE = (400, 80)
 
@@ -212,3 +216,135 @@ def test_an_unknown_place_is_404(conn: Any, http: TestClient) -> None:
 
     assert (answered.status_code, answered.headers["cache-control"]) == (404, "no-store")
     assert answered.json() == {"detail": "no place nowhere"}
+
+
+@pytest.fixture
+def detected(conn: Any, monkeypatch: pytest.MonkeyPatch) -> Iterator[Any]:
+    def wipe() -> None:
+        conn.execute(ocean_place_heatwave.delete())
+        conn.execute(ocean_detection_day.delete())
+
+    wipe()
+    monkeypatch.setattr(events, "_today", lambda: DAY + timedelta(days=1))
+    yield conn
+    wipe()
+
+
+def heatwave(conn: Any, place_id: str = "p", baseline: str = "1982-2011", **values: Any) -> int:
+    evidence_id = synthetic.insert_detection_day(
+        conn, DAY, baseline=baseline, method_version=VERSION, product_state="preliminary"
+    )
+    conn.execute(
+        ocean_place_heatwave.insert().values(
+            **{
+                "place_id": place_id,
+                "baseline": baseline,
+                "method_version": VERSION,
+                "as_of": DAY,
+                "started_on": DAY - timedelta(days=42),
+                "days": 43,
+                "category": 2,
+                "highest_category": 3,
+                "offset_km": 0.0,
+                "evidence_id": evidence_id,
+                **values,
+            }
+        )
+    )
+    return evidence_id
+
+
+def detection_ran(conn: Any) -> None:
+    at = datetime(DAY.year, DAY.month, DAY.day, 12, tzinfo=timezone.utc)
+    conn.execute(
+        ocean_run.insert().values(
+            job="heatwave.detect",
+            scheduled_for=at,
+            attempt=1,
+            started_at=at,
+            finished_at=at,
+            status="succeeded",
+            source_period=DAY.isoformat(),
+        )
+    )
+
+
+def test_a_place_in_a_heatwave_says_since_when_and_how_strong(
+    detected: Any, http: TestClient, data_root: Path
+) -> None:
+    place(detected, "p", 20.2, 10.2)
+    surface = held(detected, data_root, {HERE: 27.0})
+    evidence_id = heatwave(detected)
+    detection_ran(detected)
+
+    body = ask(http)
+
+    assert body["heatwave"] == {
+        "state": "current",
+        "baseline": "1982-2011",
+        "as_of": "1999-03-10",
+        "in_heatwave": True,
+        "since": "1999-01-27",
+        "days": 43,
+        "category": 2,
+        "highest_category": 3,
+        "offset_km": None,
+        "evidence_id": evidence_id,
+        "reason": None,
+    }
+    assert [e["id"] for e in body["evidence"]] == [surface, evidence_id]
+
+
+def test_a_place_not_in_a_heatwave_and_the_other_baseline(
+    detected: Any, http: TestClient, data_root: Path
+) -> None:
+    place(detected, "p", 20.125, 10.125)
+    held(detected, data_root, {HERE: 27.0})
+    heatwave(detected)
+    quiet = {"started_on": None, "days": 0, "category": None, "highest_category": None}
+    heatwave(detected, baseline="1991-2020", offset_km=12.34, **quiet)
+    detection_ran(detected)
+
+    other = http.get("/api/app/ocean/places/p/today?baseline=1991-2020").json()["heatwave"]
+
+    assert (other["baseline"], other["in_heatwave"], other["since"]) == ("1991-2020", False, None)
+    assert (other["days"], other["category"], other["offset_km"]) == (0, None, 12.3)
+
+
+@pytest.mark.parametrize("land, reason", [(True, "no_sea_cell"), (False, "not_computed")])
+def test_a_place_with_no_row_says_so(
+    detected: Any, http: TestClient, data_root: Path, land: bool, reason: str
+) -> None:
+    place(detected, "p", 100.0 if land else 20.125, 10.125)
+    held(detected, data_root, {HERE: 27.0})
+    heatwave(detected, place_id="another")
+
+    group = ask(http)["heatwave"]
+
+    assert (group["state"], group["in_heatwave"], group["evidence_id"]) == (
+        "unavailable",
+        None,
+        None,
+    )
+    assert group["reason"] == reason
+
+
+def test_with_no_detected_day_there_is_no_heatwave_group(
+    detected: Any, http: TestClient, data_root: Path
+) -> None:
+    place(detected, "p", 20.125, 10.125)
+    held(detected, data_root, {HERE: 27.0})
+
+    assert "heatwave" not in ask(http)
+
+
+def test_an_old_detection_is_late(
+    detected: Any, http: TestClient, data_root: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    place(detected, "p", 20.125, 10.125)
+    held(detected, data_root, {HERE: 27.0})
+    heatwave(detected)
+    detection_ran(detected)
+    monkeypatch.setattr(events, "_today", lambda: DAY + timedelta(days=4))
+
+    assert ask(http)["heatwave"]["state"] == "late"

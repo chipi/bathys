@@ -737,8 +737,12 @@
 		max-width: 34ch;
 	}
 	.h-today .figures {
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 10px;
+	}
+	/* A dataset's name or a link must not push the page sideways from a third of a phone. */
+	.h-today .figures li {
+		overflow-wrap: anywhere;
 	}
 	.h-today .figures .label {
 		font-size: 11px;

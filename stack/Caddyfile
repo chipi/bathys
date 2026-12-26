@@ -44,10 +44,10 @@
 	handle {
 		root * /srv
 		# The name changes with the content: the build's files and the search index's parts.
-		@hashed path /_app/immutable/* /search/words/* /search/passages/*
+		@hashed path /_app/immutable/* /search/words/* /search/passages/* /cesium/*
 		header @hashed Cache-Control "public, max-age=31536000, immutable"
 		# Fixed names whose content a deploy may change, and which can be an hour old without harm.
-		@media path /media/* /fonts/* /cesium/*
+		@media path /media/* /fonts/*
 		header @media Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
 		# Pages, their data and every index: asked about each time, answered 304 while unchanged.
 		@rest not path /_app/immutable/* /search/words/* /search/passages/* /media/* /fonts/* /cesium/*

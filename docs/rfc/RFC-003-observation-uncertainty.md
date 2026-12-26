@@ -1,6 +1,6 @@
 # RFC-003 — Observation uncertainty: stored and shown
 
-> **Status** · Draft v0.6  
+> **Status** · Draft v0.7  
 > **TA anchor** · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/evidence-record · TA §constraints/every-number-has-evidence · TA §constraints/raw-files-immutable  
 > **Related** · [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-017](RFC-017-the-spike.md), RFC-014 (sources), PRD-002 (Pulse), UXS-005 (Pulse and an event's page)  
 > **Closes into** · ADR (pending), the observation ADR  
@@ -229,6 +229,9 @@ without an error, checked against the stored row by a test.
 
 ## Changelog
 
+- v0.7 · 2026-12-26 · How a detected heatwave is stated in V1 (D163, D175; section 4): the share of the ocean is
+  dated a week back and its evidence says it can change once; the strong areas say that moderate heatwaves are not
+  listed; a place's line comes from its own cell on the newest day, preliminary where the data is.
 - v0.6 · 2026-12-26 · §4 gives the measured time and size of the baseline download in place of arithmetic.
 - v0.5 · 2026-12-25 · The owner confirmed the reading of D94 (the baseline years read once); whether the raw files are
   discarded stays open (O104). The day file is built and carries the error estimate (D96).

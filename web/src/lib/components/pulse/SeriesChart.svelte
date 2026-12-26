@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Series, SeriesPoint } from '#lib/api.ts';
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
-	import { degrees, shortDay, years } from '#lib/components/ui/format.ts';
+	import { degrees, percent, shortDay, years } from '#lib/components/ui/format.ts';
 	import StateMark from '#lib/components/ui/StateMark.svelte';
 	import { live, pulse as words } from '#lib/strings/index.ts';
 	import { draw, HEIGHT, isPartial, WIDTH } from './chart.ts';
@@ -12,14 +12,14 @@
 		KINDS,
 		loadSeries,
 		SERIES_ID,
-		type Kind,
+		type Charted,
 		type Range
 	} from './view.ts';
 
 	interface Props {
 		// Null until the browser has read the address: a prerendered page asks nothing.
 		range: Range | null;
-		kind: Kind;
+		kind: Charted;
 		initial?: Asked<Series>;
 	}
 
@@ -69,7 +69,10 @@
 		const unfinished = isPartial(last, answer.step) ? last : null;
 		const named = (point: SeriesPoint) =>
 			point === unfinished ? words.soFar(when(point)) : when(point);
-		const value = (point: SeriesPoint) => degrees(point.value, 2, answer.climatology !== null);
+		const share = kind === 'share';
+		const written = (number: number, digits: number) =>
+			share ? percent(number, digits) : degrees(number, digits, answer.climatology !== null);
+		const value = (point: SeriesPoint) => written(point.value, share ? 1 : 2);
 		const drawn = draw(points, answer.step);
 		const used = points.map((point) => records.get(point.evidence_id)!);
 		return {
@@ -90,14 +93,19 @@
 			),
 			ticks: drawn.ticks.map((tick) => ({
 				y: (tick.y / HEIGHT) * 100,
-				text: degrees(tick.value, tick.digits, answer.climatology !== null)
+				text: written(tick.value, tick.digits)
 			})),
 			dates: drawn.dated.map((i) => ({
 				x: (drawn.at[i].x / WIDTH) * 100,
 				text: when(points[i]),
 				edge: i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle'
 			})),
-			unit: answer.climatology ? words.against(years(answer.climatology)) : words.celsius,
+			unit: share
+				? words.shareUnit(years(answer.climatology ?? ''))
+				: answer.climatology
+					? words.against(years(answer.climatology))
+					: words.celsius,
+			area: share ? live.shareArea : words.area,
 			asOf: live.asOf(when(last)),
 			sources: [...new Set(used.map((r) => `${r.dataset_id} · ${r.credit_text}`))],
 			early: points.some((point) => point.product_state === 'preliminary'),
@@ -108,7 +116,7 @@
 
 	const title = $derived(shown?.title ?? (all ? words.monthly : words.charts)[kind]);
 	const switches = $derived(
-		KINDS.map((other) => ({
+		(kind === 'share' ? [] : KINDS).map((other) => ({
 			href: addressOf(range ?? '1y', other),
 			label: words.series[other],
 			chosen: other === kind
@@ -119,7 +127,7 @@
 <figure class="series">
 	<div class="head">
 		<h3>{title}</h3>
-		<Choices name={words.seriesName} choices={switches} />
+		{#if switches.length}<Choices name={words.seriesName} choices={switches} />{/if}
 	</div>
 
 	{#if asked.phase === 'before'}
@@ -185,7 +193,7 @@
 		<figcaption>
 			<span class="stamp">
 				{shown.unit}
-				{words.area}
+				{shown.area}
 				{#if shown.monthly}{words.months}{/if}
 				{#if shown.early}{words.preliminary}{/if}
 				{#if shown.partial}{shown.partial}{/if}

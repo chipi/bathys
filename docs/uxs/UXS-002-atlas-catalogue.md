@@ -1,6 +1,6 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.5 · 2026-12-25  
+> **Status** · Draft v0.6 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `vessels.html`, `missions.html`,
 > `organizations.html`, `places.html`, `species.html`, with `catalog.js`, `atlas-places-data.js`, `assets-data.js`,
 > `orgs-data.js`, `base.css` and `flavors.css` in `web/mockup/`)  
@@ -115,7 +115,7 @@ counts and every reference line in the mono family, upper case where they are la
 | Panel picture | One picture at 16:10 (16:9 below 560px), radius 12px, with its credit line under it in the reference style. A picture or video under a non-commercial or no-derivatives licence is shown like any other, its licence named on that line (D48). |
 | Tabs | One row, never wrapping: Overview, Story, Missions, Timeline, Pictures, Data, Sources. Story, Missions and Timeline exist only when the entry has one; Missions and Pictures carry a count. The chosen tab is in the accent with a 2px underline. Below 560px the labels tighten, each at least 44px high, and the row scrolls sideways and fades at its right edge when they do not fit. |
 | Overview | One row of exactly three tiles (for an asset: depth, built, in service), then the overview paragraphs, then "Here today" where the entry has one, then a "Read" block with tinted links when a feature article exists, then the linked assets as photo cards at least 140px wide, under their own heading. |
-| Here today | A heading in the panel's small capitals (mono 0.7rem weight 600 `--muted`), then one ruled box, 10px corners and a hairline border. A row is two columns, 0.8 to 1.2, 12px apart, padding 10px by 12px, a hairline between rows: the label in mono capitals 0.66rem `--muted`, and the value in mono 0.95rem with its stamp under it at 0.68rem: the state mark of UXS-003 (D35), then "as of date · source". The last row counts the records nearby and carries no mark; with none it reads "none yet" and says why. A value whose source's terms are not read has no row (D19). |
+| Here today | A heading in the panel's small capitals (mono 0.7rem weight 600 `--muted`), then one ruled box, 10px corners and a hairline border. A row is two columns, 0.8 to 1.2, 12px apart, padding 10px by 12px, a hairline between rows: the label in mono capitals 0.66rem `--muted`, and the value in mono 0.95rem with its stamp under it at 0.68rem: the state mark of UXS-003 (D35), then "as of date · source". The last row counts the records nearby and carries no mark; with none it reads "none yet" and says why. A value whose source's terms are not read has no row (D19). The marine heatwave line stands in a second box of the same make, 8px under the first (D175). |
 | Story | For an expedition or a dive: one drawing in a story style with its caption, then six to eight dated beats, each a date in mono, a short title and two or three sentences. |
 | Missions | One row per mission, when an entry has any. |
 | Pictures | Thumbnails only: the entry's own, then those of what it links to, then videos marked with a play sign. Five items at most. |
@@ -180,6 +180,10 @@ verify" and
 
 ## Changelog
 
+- v0.6 · 2026-12-26 · "Here today" has a marine heatwave line, in its own ruled box under the temperature rows: "In a
+  marine heatwave since" the date, the days and the category, or "Not in a marine heatwave", or why there is no
+  state; under it the state mark, date, baseline, dataset and credit, the distance of the cell where it is not the
+  place's own, and the source (D175).
 - v0.5 · 2026-12-25 · A missing source fails the release build and not every build (D99).
 - v0.4 · 2026-12-25 · A timeline shows missions and assets at year precision (D91). Open: O107.
 - v0.3 · 2026-12-25 · The state mark on "Here today" (D35); the checked date and no list of corrections (D42); every

@@ -3,9 +3,10 @@
 	import { pageHref } from '#lib/components/shell/links.ts';
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
 	import LiveFigure from '#lib/components/ui/LiveFigure.svelte';
-	import { home as words, live } from '#lib/strings/index.ts';
+	import { articleAddress } from '#lib/address.ts';
+	import { heatwave, home as words, live } from '#lib/strings/index.ts';
 
-	const ORDER: FigureKey[] = ['sst_anomaly', 'sst'];
+	const ORDER: FigureKey[] = ['sst_anomaly', 'sst', 'heatwave_area_share'];
 
 	let { initial = { phase: 'before' } }: { initial?: Asked<Today> } = $props();
 
@@ -53,9 +54,13 @@
 					{figure}
 					evidence={asked.phase === 'answered' ? asked.answer.evidence : []}
 					source={words.figureSource}
-					band={live.band}
+					baseline={key === 'heatwave_area_share'}
+					band={key === 'heatwave_area_share' ? live.shareBand : live.band}
 					onretry={at === 0 ? () => attempt++ : undefined}
 				/>
+				{#if key === 'heatwave_area_share'}
+					<a class="stamp" href={articleAddress('temperature', 'baselines')}>{heatwave.counted}</a>
+				{/if}
 			</li>
 		{/each}
 	</ul>

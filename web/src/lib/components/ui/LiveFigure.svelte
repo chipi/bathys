@@ -2,7 +2,7 @@
 	import type { EvidenceRecord, TodayFigure } from '#lib/api.ts';
 	import { live as words } from '#lib/strings/index.ts';
 	import type { Asked } from './ask.ts';
-	import { degrees, shortDay, years } from './format.ts';
+	import { degrees, percent, shortDay, years } from './format.ts';
 	import StateMark from './StateMark.svelte';
 
 	interface Props {
@@ -40,16 +40,23 @@
 		);
 		// A value without its evidence record is not shown (TA §contracts/evidence-record).
 		if (records[0]?.id !== figure.evidence_id[0]) return null;
-		const anomaly = figure.baseline !== null;
+		const share = figure.key === 'heatwave_area_share';
+		const anomaly = !share && figure.baseline !== null;
 		// The records are the value's day and, where there is a change, the day a week before.
 		const days = [0, 7].map((back) =>
 			shortDay(new Date(Date.parse(`${figure.as_of}T00:00:00Z`) - back * 86_400_000).toISOString())
 		);
 		return {
 			state: figure.state,
-			value: degrees(figure.value, 1, anomaly),
+			share,
+			value: share ? percent(figure.value) : degrees(figure.value, 1, anomaly),
 			day: days[0],
-			delta: figure.delta === null ? null : words.week(degrees(figure.delta, 2, true)),
+			delta:
+				figure.delta === null
+					? null
+					: share
+						? words.points(percent(figure.delta).replace('%', ''))
+						: words.week(degrees(figure.delta, 2, true)),
 			error: figure.err === null ? null : words.error(degrees(figure.err, 2, false)),
 			against: figure.baseline === null ? null : words.against(years(figure.baseline)),
 			source: records[0],
@@ -101,7 +108,12 @@
 			<ol class="chain">
 				<li>
 					<span class="chain-k">{words.claim}</span>
-					<span class="chain-v">{label}: {shown.value}. {words.area}</span>
+					<span class="chain-v"
+						>{label}: {shown.value}. {shown.share ? words.shareArea : words.area}</span
+					>
+					{#if shown.share}
+						<span class="chain-v">{words.shareMade(years(figure!.baseline ?? ''))}</span>
+					{/if}
 				</li>
 				<li>
 					<span class="chain-k">{words.observed}</span>

@@ -3,6 +3,8 @@
 	import Choices from '#lib/components/pulse/Choices.svelte';
 	import Figures from '#lib/components/pulse/Figures.svelte';
 	import SeriesChart from '#lib/components/pulse/SeriesChart.svelte';
+	import ShareNow from '#lib/components/pulse/ShareNow.svelte';
+	import StrongAreas from '#lib/components/pulse/StrongAreas.svelte';
 	import {
 		addressOf,
 		RANGES,
@@ -10,7 +12,6 @@
 		type Kind,
 		type Range
 	} from '#lib/components/pulse/view.ts';
-	import StateMark from '#lib/components/ui/StateMark.svelte';
 	import { pulse as words, shell } from '#lib/strings/index.ts';
 
 	let range = $state<Range | null>(null);
@@ -50,9 +51,16 @@
 		</div>
 	</section>
 
+	<section class="pl-share" aria-labelledby="hw-h">
+		<div class="sec-head"><h2 id="hw-h">{words.heatwaves}</h2></div>
+		<div class="stage">
+			<div class="chart"><SeriesChart {range} kind="share" /></div>
+			<ShareNow />
+		</div>
+	</section>
+
 	<section class="pl-events" aria-labelledby="ev-h">
-		<div class="sec-head"><h2 id="ev-h">{words.events}</h2></div>
-		<p class="stamp"><StateMark state="unavailable" /> {words.noEvents}</p>
+		<StrongAreas id="ev-h" />
 	</section>
 </main>
 

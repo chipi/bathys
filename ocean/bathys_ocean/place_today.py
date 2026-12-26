@@ -2,6 +2,10 @@
 
 The value is one cell's, read from that day's day file, so that the panel and the cursor agree. A
 place whose own cell is land takes the nearest sea cell within ``REACH_KM``.
+
+The place's marine heatwave state is that of the newest detected day, as the detection wrote it for
+the place's own cell (``ocean_place_heatwave``); it is absent while the baseline has no detected day
+or the dataset may not be shown.
 """
 
 from __future__ import annotations
@@ -17,10 +21,16 @@ from pydantic import BaseModel, model_serializer
 from sqlalchemy import select
 from sqlalchemy.engine import Connection
 
-from . import dayfile, days, oisst, patches, series
+from . import dayfile, days, method_params, oisst, patches, series
 from .common import answer, as_evidence, Evidence, NO_STORE, read
+from .events import cleared_evidence, detected_state, newest_detected
 from .state import state_for
-from .tables import ocean_curated_record as record, ocean_dataset as dataset
+from .tables import (
+    ocean_curated_record as record,
+    ocean_dataset as dataset,
+    ocean_evidence as evidence,
+    ocean_place_heatwave as place_state,
+)
 
 REACH_KM = 30.0
 
@@ -30,6 +40,22 @@ router = APIRouter()
 class Cell(BaseModel):
     lon: float
     lat: float
+
+
+class Heatwave(BaseModel):
+    state: Literal["current", "late", "unavailable"]
+    baseline: str
+    as_of: date | None
+    in_heatwave: bool | None
+    since: date | None
+    days: int | None
+    category: int | None
+    highest_category: int | None
+    # Null for the place's own cell, as ``surface_offset_km``.
+    offset_km: float | None
+    evidence_id: int | None
+    # Why there is no state: no sea cell within reach, or none worked out for the place yet.
+    reason: Literal["no_sea_cell", "not_computed"] | None
 
 
 class PlaceToday(BaseModel):
@@ -48,6 +74,7 @@ class PlaceToday(BaseModel):
     surface_cell: Cell | None = None
     surface_offset_km: float | None = None
     surface_reason: Literal["inland"] | None = None
+    heatwave: Heatwave | None = None
     evidence: list[Evidence]
 
     @model_serializer(mode="wrap")
@@ -147,7 +174,64 @@ def _surface(conn: Connection, root: Path, lon: float, lat: float) -> dict[str, 
     return group
 
 
-@router.get("/places/{place_id}/today", response_model=PlaceToday)
+def _heatwave(
+    conn: Connection, place_id: str, baseline: str, inland: bool
+) -> tuple[Heatwave, Evidence | None] | None:
+    detected, newest = newest_detected(conn, baseline)
+    # ``newest`` is None where the dataset may not be shown.
+    if not detected or newest is None:
+        return None
+    stmt = (
+        cleared_evidence()
+        .add_columns(
+            place_state.c.as_of,
+            place_state.c.started_on,
+            place_state.c.days,
+            place_state.c.category,
+            place_state.c.highest_category,
+            place_state.c.offset_km,
+        )
+        .join(place_state, place_state.c.evidence_id == evidence.c.id)
+        .where(
+            place_state.c.place_id == place_id,
+            place_state.c.baseline == baseline,
+            place_state.c.method_version == method_params.CURRENT.method_version,
+        )
+    )
+    row = conn.execute(stmt).mappings().first()
+    if row is None:
+        nothing = dict.fromkeys(Heatwave.model_fields)
+        reason = "no_sea_cell" if inland else "not_computed"
+        nothing.update(state="unavailable", baseline=baseline, reason=reason)
+        return Heatwave(**nothing), None
+    offset = row["offset_km"]
+    return (
+        Heatwave(
+            state=detected_state(conn, baseline),
+            baseline=baseline,
+            as_of=row["as_of"],
+            in_heatwave=row["started_on"] is not None,
+            since=row["started_on"],
+            days=row["days"],
+            category=row["category"],
+            highest_category=row["highest_category"],
+            offset_km=round(offset, 1) if offset else None,
+            evidence_id=row["id"],
+            reason=None,
+        ),
+        as_evidence(row),
+    )
+
+
+@router.get(
+    "/places/{place_id}/today",
+    response_model=PlaceToday,
+    description=(
+        "The sea surface at a place on the newest day held, and whether its cell is in a marine "
+        "heatwave on the newest detected day, against the baseline asked for (1982-2011 without "
+        "one)."
+    ),
+)
 def place_today(
     request: Request,
     place_id: str,
@@ -170,6 +254,11 @@ def place_today(
         )
         if place.lon is not None and place.lat is not None and conn.execute(cleared).first():
             group = _surface(conn, root, place.lon, place.lat)
+            inland = group["surface_reason"] == "inland"
+            if heatwave := _heatwave(conn, place_id, baseline, inland):
+                group["heatwave"] = heatwave[0]
+                if heatwave[1] is not None:
+                    group["evidence"] = [*group.get("evidence", []), heatwave[1]]
         return PlaceToday(baseline=baseline, **{"evidence": [], **group})
 
     body = read(query)

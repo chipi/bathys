@@ -1,6 +1,13 @@
 // The answers the route tests of ocean/ expect (test_series_routes.py, test_datasets.py), on
 // their made-up rows: no number here is an observation.
-import type { Datasets, EvidenceRecord, Series, Today, TodayFigure } from '../../src/lib/api.ts';
+import type {
+	Datasets,
+	EvidenceRecord,
+	OceanEvents,
+	Series,
+	Today,
+	TodayFigure
+} from '../../src/lib/api.ts';
 
 export function record(id: number, day: string, state = 'final'): EvidenceRecord {
 	const file = `test-source-${day}${state === 'final' ? '' : '-preliminary'}.nc`;
@@ -129,3 +136,75 @@ export const anomalyMonths: Series = {
 };
 
 export const noPoints: Series = { ...anomalyDays, state: 'unavailable', points: [], evidence: [] };
+
+export const share: TodayFigure = {
+	key: 'heatwave_area_share',
+	value: 48.06,
+	unit: '%',
+	baseline: '1982-2011',
+	delta: -0.18,
+	delta_basis: 'week',
+	err: null,
+	as_of: '1999-03-03',
+	state: 'current',
+	dataset_id: 'noaa-oisst-v2.1-avhrr',
+	evidence_id: [4, 3]
+};
+
+export const todayWithShare: Today = {
+	...today,
+	figures: [...today.figures, share],
+	evidence: [...today.evidence, record(4, '1999-03-03', 'preliminary'), record(3, '1999-02-24')]
+};
+
+export const shareDays: Series = {
+	series_id: 'heatwave_area_share',
+	variable: 'heatwave_area_share',
+	unit: '%',
+	climatology: '1982-2011',
+	step: 'day',
+	state: 'current',
+	points: [
+		{ day: '1999-03-01', value: 40, err: null, product_state: 'final', evidence_id: 1 },
+		{ day: '1999-03-02', value: 44, err: null, product_state: 'final', evidence_id: 1 },
+		{ day: '1999-03-03', value: 48.06, err: null, product_state: 'preliminary', evidence_id: 2 }
+	],
+	evidence: [record(1, '1999-03-02'), record(2, '1999-03-03', 'preliminary')]
+};
+
+export const strongAreas: OceanEvents = {
+	baseline: '1982-2011',
+	state: 'current',
+	count: 2,
+	truncated: false,
+	open_on: '1999-03-03',
+	events: [
+		{
+			id: 'mhw-1982-19990101-01',
+			kind: 'marine_heatwave',
+			place_id: null,
+			lon: -106.875,
+			lat: -11.625,
+			since: '1999-01-01',
+			until: null,
+			day_count: 69,
+			area_km2: 1234567.8,
+			severity_level: 3,
+			evidence_id: 5
+		},
+		{
+			id: 'mhw-1982-19990201-01',
+			kind: 'marine_heatwave',
+			place_id: null,
+			lon: 20,
+			lat: 40.5,
+			since: '1999-02-01',
+			until: null,
+			day_count: 38,
+			area_km2: 150000,
+			severity_level: 2,
+			evidence_id: 6
+		}
+	],
+	evidence: [record(5, '1999-03-10', 'preliminary'), record(6, '1999-03-10', 'preliminary')]
+};

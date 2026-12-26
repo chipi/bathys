@@ -445,3 +445,21 @@ def test_the_index_says_503_when_the_day_files_cannot_be_listed(
     response = http.get(INDEX)
 
     assert (response.status_code, response.headers["cache-control"]) == (503, "no-store")
+
+
+@pytest.mark.parametrize("back, reads", [(0, 8), (7, 8), (8, 374), (300, 374), (380, 400)])
+def test_the_newest_day_is_found_without_reading_a_whole_window(
+    conn: Any, root: Path, monkeypatch: pytest.MonkeyPatch, back: int, reads: int
+) -> None:
+    all_days = [before(n) for n in range(399, -1, -1)]
+    for day in all_days:
+        folder(root, day).mkdir(parents=True)
+    held(conn, root, before(back))
+    held(conn, root, before(399))
+    read: list[date] = []
+    pointer = days._pointer
+    monkeypatch.setattr(days, "_pointer", lambda r, d: read.append(d) or pointer(r, d))
+
+    found = days._newest(conn, dayfile.maps_dir(), all_days)
+
+    assert (found, len(read)) == (before(back), reads)

@@ -1,7 +1,9 @@
 """Route 1 (today's figures) and route 2 (a series) of TA §contracts/route-table.
 
-The series and the temperature figures are those of the global band (``series.py``). The share of
-the ocean in a marine heatwave is read from the detected days.
+The temperature series and figures are those of the global band (``series.py``). The share of the
+ocean in a marine heatwave, a figure and a series, is read from the detected days: it ends on the
+shown day, a week before the newest one. A mean of it, of a month or a year, carries the evidence
+of the last day it is the mean of.
 """
 
 from __future__ import annotations
@@ -84,6 +86,17 @@ class Point(BaseModel):
         return values
 
 
+class Year(BaseModel):
+    """A calendar year's mean daily share, to the newest detected day."""
+
+    year: int
+    value: float
+    days: int
+    last_day: date
+    product_state: str | None
+    evidence_id: int
+
+
 class Series(BaseModel):
     series_id: str
     variable: str
@@ -92,7 +105,16 @@ class Series(BaseModel):
     step: Literal["day", "month"]
     state: Literal["current", "late", "unavailable"]
     points: list[Point]
+    # The share's alone.
+    years: list[Year] | None = None
     evidence: list[Evidence]
+
+    @model_serializer(mode="wrap")
+    def _without_empty_years(self, handler: Any) -> dict[str, Any]:
+        values: dict[str, Any] = handler(self)
+        if values.get("years") is None:
+            values.pop("years", None)
+        return values
 
 
 def _today() -> date:
@@ -164,18 +186,14 @@ def _figure(
     )
 
 
-def _share(
-    conn: Connection, baseline: str, used: dict[int, Evidence]
-) -> tuple[Figure, int | None] | None:
-    """The share of the newest day that further days can no longer change, and the events open on
-    it; ``None`` when the baseline has no detected day."""
-    newest = newest_detected(conn, baseline)[1]
-    if newest is None:
-        return None
-    rows = (
+def _detected(baseline: str) -> Select:
+    return (
         cleared_evidence()
         .add_columns(
-            detection.c.day.label("value_day"), detection.c.share_percent, detection.c.events_open
+            detection.c.day.label("value_day"),
+            detection.c.share_percent,
+            detection.c.events_open,
+            detection.c.product_state.label("value_state"),
         )
         .join(detection, detection.c.evidence_id == evidence.c.id)
         .where(
@@ -184,6 +202,80 @@ def _share(
             detection.c.day >= method_params.CURRENT.show_from,
         )
     )
+
+
+def _mean(rows: list) -> dict[str, Any]:
+    """The mean share of detected days, sorted, with the evidence of the last."""
+    return {
+        "value": sum(row["share_percent"] for row in rows) / len(rows),
+        "days": len(rows),
+        "product_state": (
+            "final" if all(row["value_state"] == "final" for row in rows) else "preliminary"
+        ),
+        "evidence_id": rows[-1]["id"],
+    }
+
+
+def _share_series(conn: Connection, baseline: str, first: date | None, last: date | None) -> Series:
+    newest = newest_detected(conn, baseline)[1]
+    held = []
+    if newest is not None:
+        stmt = _detected(baseline).where(detection.c.day <= newest).order_by(detection.c.day)
+        held = conn.execute(stmt).mappings().all()
+    shown = None
+    if newest is not None:
+        shown = newest - timedelta(days=method_params.CURRENT.final_lag_days)
+    end = min(last or shown or _today(), shown or _today())
+    start = first or _back(end, DEFAULT_DAYS - 1)
+    step = "day" if (end - start).days < DAILY_DAYS else "month"
+    low = start if step == "day" else start.replace(day=1)
+    buckets: dict[date, list] = {}
+    for row in held:
+        day = row["value_day"] if step == "day" else row["value_day"].replace(day=1)
+        if low <= day <= end and row["value_day"] <= shown:
+            buckets.setdefault(day, []).append(row)
+    points = []
+    for day, rows in buckets.items():
+        mean = _mean(rows)
+        if step == "day":
+            mean.update(days=None, product_state=rows[0]["value_state"])
+        points.append(Point(day=day, err=None, **mean))
+    by_year: dict[int, list] = {}
+    for row in held:
+        by_year.setdefault(row["value_day"].year, []).append(row)
+    years = [
+        Year(year=year, last_day=rows[-1]["value_day"], **_mean(rows))
+        for year, rows in by_year.items()
+    ]
+    wanted = {item.evidence_id for item in [*points, *years]}
+    if not points:
+        state = "unavailable"
+    elif end >= shown:
+        state = state_for(conn, DETECTION_JOB, newest, today=_today())
+    else:
+        state = "current"
+    return Series(
+        series_id=SHARE_KEY,
+        variable=SHARE_KEY,
+        unit="%",
+        climatology=baseline,
+        step=step,
+        state=state,
+        points=points,
+        years=years,
+        evidence=[as_evidence(row) for row in held if row["id"] in wanted],
+    )
+
+
+def _share(
+    conn: Connection, baseline: str, used: dict[int, Evidence]
+) -> tuple[Figure, int | None] | None:
+    """The share of the newest day that further days can no longer change, and the events open on
+    it; ``None`` when the baseline has no detected day."""
+    newest = newest_detected(conn, baseline)[1]
+    if newest is None:
+        return None
+    rows = _detected(baseline)
     final = newest - timedelta(days=method_params.CURRENT.final_lag_days)
     latest = rows.where(detection.c.day <= final).order_by(detection.c.day.desc()).limit(1)
     now = conn.execute(latest).mappings().first()
@@ -239,19 +331,30 @@ def _back(day: date, days: int) -> date:
     return day - timedelta(days=days) if (day - date.min).days >= days else date.min
 
 
-@router.get("/series/{series_id}", response_model=Series)
+@router.get(
+    "/series/{series_id}",
+    response_model=Series,
+    description=(
+        "sst_global, sst_anomaly_global or heatwave_area_share. The share is against the baseline "
+        "asked for (1982-2011 without one), ends a week before the newest detected day, and "
+        "carries years: each calendar year's mean daily share to the newest detected day."
+    ),
+)
 def one_series(
     request: Request,
     series_id: str,
     first: date | None = Query(None, alias="from"),
     last: date | None = Query(None, alias="to"),
+    baseline: Literal["1982-2011", "1991-2020"] = "1982-2011",
 ) -> Response:
     known = {sid: (variable, clim) for _, sid, variable, clim in FIGURES}
     unknown = HTTPException(404, f"no series {series_id}", NO_STORE)
-    if series_id not in known:
+    if series_id not in known and series_id != SHARE_KEY:
         raise unknown
     if first and last and last < first:
         raise HTTPException(422, "to is before from", NO_STORE)
+    if series_id == SHARE_KEY:
+        return answer(request, read(lambda conn: _share_series(conn, baseline, first, last)))
     variable, climatology = known[series_id]
 
     def query(conn: Connection) -> Series | None:

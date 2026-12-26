@@ -40,11 +40,13 @@ export interface OceanEvent {
 	counterpart_id: string | null;
 	peak_anomaly: number | null;
 	peak_day: string | null;
+	// The newest day the event has a row for.
+	as_of: string | null;
 	area_km2: number | null;
 	method_version: string;
 	merged_into: string | null;
 	split_from: string | null;
-	evidence: Evidence[];
+	evidence: EvidenceRecord[];
 }
 
 function call(path: string, leave: AbortSignal): Promise<Response> {
@@ -92,7 +94,7 @@ export interface EvidenceRecord extends Evidence {
 
 export type ValueState = 'current' | 'late' | 'unavailable';
 
-export type FigureKey = 'sst' | 'sst_anomaly';
+export type FigureKey = 'sst' | 'sst_anomaly' | 'heatwave_area_share';
 
 export interface TodayFigure {
 	key: FigureKey;
@@ -146,8 +148,23 @@ export interface Datasets {
 	datasets: HeldDataset[];
 }
 
+export interface PlaceHeatwave {
+	state: ValueState;
+	baseline: string;
+	as_of: string | null;
+	in_heatwave: boolean | null;
+	since: string | null;
+	days: number | null;
+	category: number | null;
+	highest_category: number | null;
+	offset_km: number | null;
+	evidence_id: number | null;
+	reason: 'no_sea_cell' | 'not_computed' | null;
+}
+
 export interface PlaceToday {
 	baseline: string;
+	heatwave?: PlaceHeatwave;
 	as_of?: string | null;
 	surface_temperature?: number | null;
 	surface_anomaly?: number | null;
@@ -252,6 +269,41 @@ const placeTodayShape = shape({
 	surface_evidence_id: optional(orNull(number)),
 	surface_offset_km: optional(orNull(number)),
 	surface_reason: optional(orNull(oneOf('inland'))),
+	heatwave: optional(
+		shape({
+			state,
+			baseline: text,
+			as_of: orNull(day),
+			in_heatwave: orNull((value) => typeof value === 'boolean'),
+			since: orNull(day),
+			days: orNull(number),
+			category: orNull(number),
+			highest_category: orNull(number),
+			offset_km: orNull(number),
+			evidence_id: orNull(number),
+			reason: orNull(oneOf('no_sea_cell', 'not_computed'))
+		})
+	),
+	evidence: listOf(record)
+});
+
+const eventsShape = shape({
+	baseline: text,
+	state,
+	count: number,
+	open_on: (value) => value === undefined || day(value),
+	events: listOf(
+		shape({
+			id: text,
+			lon: orNull(number),
+			lat: orNull(number),
+			since: day,
+			day_count: orNull(number),
+			area_km2: orNull(number),
+			severity_level: orNull(number),
+			evidence_id: number
+		})
+	),
 	evidence: listOf(record)
 });
 
@@ -277,8 +329,42 @@ export function oceanToday(leave: AbortSignal): Promise<Today> {
 	return getShaped('/today', todayShape, leave);
 }
 
+export interface ListedEvent {
+	id: string;
+	kind: string;
+	place_id: string | null;
+	lon: number | null;
+	lat: number | null;
+	since: string;
+	until: string | null;
+	day_count: number | null;
+	area_km2: number | null;
+	severity_level: number | null;
+	evidence_id: number;
+}
+
+export interface OceanEvents {
+	baseline: string;
+	state: ValueState;
+	count: number;
+	truncated: boolean;
+	// Absent where nothing is detected.
+	open_on?: string;
+	events: ListedEvent[];
+	evidence: EvidenceRecord[];
+}
+
+// The heatwave areas alive on the shown day, the largest first.
+export function strongAreas(leave: AbortSignal): Promise<OceanEvents> {
+	return getShaped(
+		'/events?status=open&kind=marine_heatwave&baseline=1982-2011',
+		eventsShape,
+		leave
+	);
+}
+
 export function oceanSeries(
-	id: 'sst_global' | 'sst_anomaly_global',
+	id: 'sst_global' | 'sst_anomaly_global' | 'heatwave_area_share',
 	window: { from?: string; to?: string },
 	leave: AbortSignal
 ): Promise<Series> {

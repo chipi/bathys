@@ -13,7 +13,8 @@ export const home = {
 	openPulse: 'Open Pulse',
 	figures: {
 		sst_anomaly: 'Sea surface, against 1971–2000',
-		sst: 'Sea surface temperature'
+		sst: 'Sea surface temperature',
+		heatwave_area_share: 'Share of the ocean in a marine heatwave'
 	},
 	figureSource: 'OISST v2.1',
 	todayMissing: 'No figure is loaded yet.',

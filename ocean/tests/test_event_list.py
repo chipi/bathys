@@ -88,7 +88,7 @@ def ids(http: TestClient, query: str = "") -> list[str]:
 def test_an_open_event_with_its_evidence(conn: Connection, http: TestClient) -> None:
     detected_day(conn)
     ran(conn, NEWEST)
-    evidence_id = event(conn, "mhw-a")
+    evidence_id = event(conn, "mhw-a", days=[START, NEWEST])
 
     answer = http.get(EVENTS)
     body = answer.json()
@@ -98,6 +98,7 @@ def test_an_open_event_with_its_evidence(conn: Connection, http: TestClient) -> 
         "state": "current",
         "count": 1,
         "truncated": False,
+        "open_on": "2021-03-13",
     }
     assert body["events"] == [
         {
@@ -113,6 +114,7 @@ def test_an_open_event_with_its_evidence(conn: Connection, http: TestClient) -> 
             "until": None,
             "day_count": 20,
             "severity_level": 1,
+            "area_km2": 1000.0,
             "status": "detected",
             "evidence_id": evidence_id,
         }
@@ -254,3 +256,30 @@ def test_an_unreachable_database(http: TestClient, monkeypatch: pytest.MonkeyPat
     answer = http.get(EVENTS)
 
     assert (answer.status_code, answer.headers["cache-control"]) == (503, "no-store")
+
+
+def test_open_means_alive_on_the_shown_day_a_week_back(conn: Connection, http: TestClient) -> None:
+    shown = NEWEST - timedelta(days=7)
+    detected_day(conn)
+    event(conn, "mhw-still", area_km2=4.0, days=[START, NEWEST])
+    event(conn, "mhw-ended-since", area_km2=3.0, days=[START, shown], ended_on=shown)
+    event(conn, "mhw-ended-before", area_km2=2.0, ended_on=shown - timedelta(days=1))
+    event(conn, "mhw-born-since", area_km2=1.0, days=[shown + timedelta(days=1), NEWEST])
+
+    body = http.get(EVENTS).json()
+
+    assert [e["id"] for e in body["events"]] == ["mhw-still", "mhw-ended-since"]
+    assert (body["count"], body["open_on"]) == (2, shown.isoformat())
+    assert ids(http, f"?day={NEWEST}") == ["mhw-still", "mhw-born-since"]
+    assert "open_on" not in http.get(EVENTS + "?status=all").json()
+
+
+def test_an_area_not_seen_to_the_newest_day_is_counted_to_its_last_day_row(
+    conn: Connection, http: TestClient
+) -> None:
+    detected_day(conn)
+    event(conn, "mhw-vanished", days=[START, NEWEST - timedelta(days=3)])
+
+    (listed,) = http.get(EVENTS).json()["events"]
+
+    assert (listed["until"], listed["day_count"]) == (None, 17)

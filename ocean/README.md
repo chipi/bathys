@@ -114,14 +114,20 @@ export PODCAST_DATABASE_PIPELINE_RW_URL=$PODCAST_DATABASE_URL    # the platform'
   --basis "BA-03 §1.3"                                                                 # 3 once
 .venv/bin/python -m podcast_scraper.cli series-build                                   # 4 the global band
 .venv/bin/python -m podcast_scraper.cli heatwave-climatology                           # needs 1982-2020 on disk
+.venv/bin/python -m podcast_scraper.cli heatwave-detect --baseline 1982-2011           # each day, after days-load
+.venv/bin/python -m podcast_scraper.cli heatwave-detect --baseline 1991-2020           # and the other baseline
 .venv/bin/python -m podcast_scraper.cli datasets-export --out datasets.json            # before a site build
 ```
+
+The daily routine, which `make refresh` runs, is `days-load`, `series-build`, `heatwave-detect` for both baselines
+and `argo-index`. `heatwave-detect` needs the thresholds that `heatwave-climatology` builds once.
 
 | Command | Does |
 |---|---|
 | `days-load [--from DAY] [--to DAY]` | Loads the days that are missing, preliminary or unfinished: raw file, rows, evidence, day file. Without dates, from 2020-01-01 to yesterday |
 | `series-build [--from DAY] [--to DAY]` | From the day files, the global band (60° S to 60° N) by day and month. Without dates, every day held |
 | `heatwave-climatology [--baseline B] [--check]` | Builds the heatwave thresholds of the baselines from the raw files of their years; `--check` checks what is built |
+| `heatwave-detect --baseline B [--check]` | Detects the heatwaves of one baseline through the newest listed day and publishes them: the daily share, the strong areas and each place's state; `--check` checks what is published |
 | `oisst-fetch --date DAY`, `day-file --day DAY` | One day's rows, and one day's map file |
 
 Each command but `curated-import`, `dataset-show` and `datasets-export` writes a row of `ocean_run` for each period it
@@ -230,7 +236,8 @@ The public server only reads `maps/`; a deployment mounts it read-only there.
 ## Routes
 
 All are `GET` under `/api/app/ocean` (TA §contracts/route-table): `/today` (route 1, the global band's
-temperature and anomaly), `/series/{sst_global|sst_anomaly_global}?from=&to=` (route 2),
+temperature and anomaly), `/series/{sst_global|sst_anomaly_global|heatwave_area_share}?from=&to=&baseline=` (route 2; `baseline` is the
+share's), `/events?status=&baseline=` (route 4, the strong heatwave areas), `/places/{place_id}/today` (route 7),
 `/places/{place_id}/timeline` (route 8),
 `/events/{event_id}` (route 5, without the lists whose tables do not exist),
 `/release` (route 17), `/protected-areas/at?lat=&lon=` (route 14), the datasets and their freshness (`/datasets`,

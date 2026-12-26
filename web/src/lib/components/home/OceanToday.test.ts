@@ -2,7 +2,13 @@ import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
 import type { Asked } from '#lib/components/ui/ask.ts';
 import type { Today } from '#lib/api.ts';
-import { anomaly, today, todayWith, unheld } from '../../../../tests/fixtures/ocean.ts';
+import {
+	anomaly,
+	today,
+	todayWith,
+	todayWithShare,
+	unheld
+} from '../../../../tests/fixtures/ocean.ts';
 import OceanToday from './OceanToday.svelte';
 
 const answered = (answer: Today): Asked<Today> => ({ phase: 'answered', answer });
@@ -58,7 +64,7 @@ describe('the ocean today', () => {
 	it('offers one retry after a failed request', () => {
 		const body = block({ phase: 'failed' });
 
-		expect(text(body).match(/Data unavailable/g)).toHaveLength(2);
+		expect(text(body).match(/Data unavailable/g)).toHaveLength(3);
 		expect(body.match(/Try again/g)).toHaveLength(1);
 	});
 
@@ -70,6 +76,19 @@ describe('the ocean today', () => {
 		expect(text(body)).not.toContain('Sea surface temperature');
 		expect(order(none)).toEqual([]);
 		expect(text(none)).toContain('No figure is loaded yet.');
+	});
+
+	it('shows the share of the ocean in a heatwave last, with its day, baseline and evidence', () => {
+		const body = block(answered(todayWithShare));
+		const shown = text(body);
+
+		expect(order(body)).toEqual(['sst_anomaly', 'sst', 'heatwave_area_share']);
+		expect(shown).toContain('Share of the ocean in a marine heatwave');
+		expect(shown).toContain('48.1%');
+		expect(shown).toContain('−0.2 points on a week earlier');
+		expect(shown).toContain('current as of 3 Mar 1999 · against 1982–2011 · noaa-oisst');
+		expect(body).toContain('href="/science/temperature/baselines"');
+		expect(body).toContain('It can change once');
 	});
 
 	it('names the band each mean is over', () => {

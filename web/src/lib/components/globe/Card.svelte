@@ -1,16 +1,20 @@
 <script lang="ts">
+	import { imageAttrs } from '#lib/pictures.ts';
 	import { KIND_COLOURS, type Corner, type PlacePoint } from '#lib/globe/labels.ts';
 	import { globe } from '#lib/strings/index.ts';
 
 	let {
 		point,
 		onclose,
+		onopen,
 		at = null,
 		width = $bindable(0),
 		height = $bindable(0)
 	}: {
 		point: PlacePoint;
 		onclose: () => void;
+		// Opens the entry's panel here; without it the link goes to the entry's page.
+		onopen?: (id: string) => void;
 		at?: Corner | null;
 		width?: number;
 		height?: number;
@@ -20,6 +24,13 @@
 	let close = $state<HTMLButtonElement>();
 	let focused = false;
 
+	function open(e: MouseEvent) {
+		// A press meant for a new tab or window stays a link.
+		if (!onopen || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+		e.preventDefault();
+		onopen(point.id);
+	}
+
 	// The top layer: its corner is then the viewport's, whatever holds the globe.
 	$effect(() => card?.showPopover());
 
@@ -27,7 +38,10 @@
 		if (!at || focused) return;
 		focused = true;
 		// After the styles that make it visible: a hidden button takes no focus.
-		requestAnimationFrame(() => close?.focus());
+		requestAnimationFrame(() => {
+			// A panel that just closed over this card gave the focus to its button: leave it there.
+			if (!card?.contains(document.activeElement)) close?.focus();
+		});
 	});
 </script>
 
@@ -52,13 +66,17 @@
 		onclick={onclose}>×</button
 	>
 	{#if point.picture}
-		<img src={point.picture.src} alt={point.picture.alt} />
+		<img
+			{...imageAttrs(point.picture.src, '(max-width: 699px) 100vw, 360px')}
+			src={point.picture.src}
+			alt={point.picture.alt}
+		/>
 	{/if}
 	<div class={['words', !point.picture && 'bare']}>
 		<p class="kind mono"><i aria-hidden="true"></i>{point.kindName}</p>
 		<h2 id="globe-card-name">{point.name}</h2>
 		<p class="line">{point.line}</p>
-		<a class="btn primary" href={point.href}>{globe.card.open}</a>
+		<a class="btn primary" href={point.href} onclickcapture={open}>{globe.card.open}</a>
 	</div>
 </div>
 

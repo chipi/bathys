@@ -1,6 +1,6 @@
 # UXS-010 — Home and the Atlas index
 
-> **Status** · Draft v0.7 · 2026-12-26  
+> **Status** · Draft v0.8 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/index.html`, `atlas.html`, `mockup.js`,
 > `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/home · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
@@ -181,13 +181,17 @@ The pages Part 1 builds differ from this contract as listed. The list is what th
 of 2026-12-25) and the code shows; the document has not been verified against the built pages.
 
 - Home has no globe picture, since none has a record, and no sample figure: "The ocean today" reads the
-  temperature and its anomaly from route 1 in the browser. The heatwave share is absent until detection exists (D138).
+  temperature, its anomaly and the share of the ocean in a marine heatwave from route 1 in the browser. The share's
+  row is last: its label, the share with one decimal and a per cent sign, the change on a week earlier in points, the
+  stamp ending "against 1982–2011", the band "Ocean area, 60°S to 60°N" and the link "How it is counted: Baselines".
+  Its evidence panel names the definition and baseline and says that the figure can change once (D163).
 - Home features a piece of each kind by a stated rule, the most linked entry, and shows real counts.
 - The Atlas index has no ocean or depth filter; "Here today", record counts, the full-screen gallery and videos are
   not built on the entry pages.
 
 ## Changelog
 
+- v0.8 · 2026-12-26 · "As built": the heatwave share is back in "The ocean today" (D163, D175).
 - v0.7 · 2026-12-26 · "As built": Home shows no heatwave share until detection exists (D138).
 - v0.6 · 2026-12-26 · "As built": "The ocean today" reads route 1; the heatwave share stays unavailable.
 - v0.5 · 2026-12-26 · "As built": where Part 1's pages differ. The contract is unchanged.

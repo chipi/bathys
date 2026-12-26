@@ -32,4 +32,5 @@ realigned when the mock-up arrives.
 | [UXS-009](UXS-009-sources-credits-colophon-library.md) | data: Sources, Credits, Colophon, Library | Verified against prototype |
 | [UXS-010](UXS-010-home-and-atlas-index.md) | home and the Atlas index | Verified against prototype |
 
-Every surface has its contract. Each was read from the mock-up's code; none was checked in a browser by its writer.
+Every surface has its contract. Each was read from the mock-up's code and none was checked in a browser by its writer,
+except UXS-004, which is rewritten from the built page.

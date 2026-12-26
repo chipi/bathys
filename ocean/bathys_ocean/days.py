@@ -24,6 +24,8 @@ from .tables import ocean_dataset as dataset, ocean_evidence as evidence
 
 # The longest window of the index, and the one it answers without ``from`` and ``to``.
 WINDOW = 366
+# The newest day held is almost always among the last few folders.
+FIRST_PROBE = 8
 _REV = re.compile(r"[0-9a-f]{16}")
 # ``days-load`` records its runs under the fetch's job, ``day-file`` under its own.
 _WRITERS = (jobs.JOB_KIND, dayfile.JOB)
@@ -121,10 +123,14 @@ def _held(conn: Connection, root: Path, days: Iterable[date]) -> list[date]:
 
 
 def _newest(conn: Connection, root: Path, days: list[date]) -> date | None:
-    """The newest day held of ``days``, which are sorted: read from the end, a window at a time."""
-    for end in range(len(days), 0, -WINDOW):
-        if found := _held(conn, root, days[max(end - WINDOW, 0) : end]):
+    """The newest day held of ``days``, which are sorted: read from the end, the last few first
+    and then a window at a time."""
+    end, size = len(days), FIRST_PROBE
+    while end > 0:
+        start = max(end - size, 0)
+        if found := _held(conn, root, days[start:end]):
             return found[-1]
+        end, size = start, WINDOW
     return None
 
 

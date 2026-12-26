@@ -4,7 +4,8 @@ export const pulse = {
 	orbitSst: 'Sea surface temperature',
 	figures: {
 		sst_anomaly: 'Global mean anomaly',
-		sst: 'Global mean sea surface temperature'
+		sst: 'Global mean sea surface temperature',
+		heatwave_area_share: 'Share of the ocean in a marine heatwave'
 	},
 	source: 'OISST v2.1',
 	rangeName: 'Range',
@@ -13,11 +14,13 @@ export const pulse = {
 	series: { anomaly: 'Anomaly', sst: 'Temperature' },
 	charts: {
 		anomaly: 'Global mean anomaly, day by day, 60°S\u00a0to\u00a060°N',
-		sst: 'Global mean sea surface temperature, day by day, 60°S\u00a0to\u00a060°N'
+		sst: 'Global mean sea surface temperature, day by day, 60°S\u00a0to\u00a060°N',
+		share: 'Ocean area in a marine heatwave, day by day, 60°S\u00a0to\u00a060°N'
 	},
 	monthly: {
 		anomaly: 'Global mean anomaly, month by month, 60°S\u00a0to\u00a060°N',
-		sst: 'Global mean sea surface temperature, month by month, 60°S\u00a0to\u00a060°N'
+		sst: 'Global mean sea surface temperature, month by month, 60°S\u00a0to\u00a060°N',
+		share: 'Ocean area in a marine heatwave, month by month, 60°S\u00a0to\u00a060°N'
 	},
 	noPoints: 'No values are held for this range.',
 	area: 'Mean of the ocean from 60°S to 60°N, weighted by area.',
@@ -35,6 +38,6 @@ export const pulse = {
 	table: 'First, last, lowest and highest point',
 	columns: { point: 'Point', when: 'Date', value: 'Value' },
 	points: { first: 'First', last: 'Last', lowest: 'Lowest', highest: 'Highest' },
-	events: 'Events',
-	noEvents: 'Marine heatwaves are not listed yet.'
+	heatwaves: 'Marine heatwaves',
+	shareUnit: (period: string) => `Percent of the area, against the ${period} average.`
 } as const;

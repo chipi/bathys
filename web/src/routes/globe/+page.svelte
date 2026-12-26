@@ -1,9 +1,11 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
+	import { goto, preloadData } from '$app/navigation';
 	import { page } from '$app/state';
+	import Fallback from '#lib/components/globe/Fallback.svelte';
 	import LayerPanel from '#lib/components/globe/LayerPanel.svelte';
 	import Legend from '#lib/components/globe/Legend.svelte';
 	import Readout from '#lib/components/globe/Readout.svelte';
+	import Panel from '#lib/components/globe/Panel.svelte';
 	import Points from '#lib/components/globe/Points.svelte';
 	import Stage from '#lib/components/globe/Stage.svelte';
 	import TimeBar from '#lib/components/globe/TimeBar.svelte';
@@ -12,8 +14,10 @@
 	import { createDayLayer, type DayLayer } from '#lib/globe/daylayer.ts';
 	import { addressFor, createHeld, dateFrom, layerFrom, type Held } from '#lib/globe/days.ts';
 	import type { GlobeHandle } from '#lib/globe/engine.ts';
+	import { createPanel, focusPanel, panelFrom, type PanelState } from '#lib/globe/panel.ts';
+	import type { Problem } from '#lib/globe/start.ts';
 	import { shell } from '#lib/strings/index.ts';
-	import { onMount } from 'svelte';
+	import { onMount, tick, type ComponentProps } from 'svelte';
 	import type { PageData } from './$types';
 
 	// The places, prerendered by +page.server.ts.
@@ -40,8 +44,7 @@
 	}
 
 	function address() {
-		const newest = held.phase === 'held' ? held.days.at(-1)! : null;
-		const url = addressFor(new URL(location.href), date, chosen, newest);
+		const url = addressFor(new URL(location.href), date, chosen, newest ?? null);
 		if (url.href !== location.href) goto(url, { replace: true, shallow: true, state: page.state });
 	}
 
@@ -58,8 +61,40 @@
 		address();
 	}
 
-	// A link to a day draws it: the temperature, unless the link names the other layer.
+	let problem = $state<Problem | null>(null);
+	const newest = $derived(held.phase === 'held' ? held.days.at(-1) : undefined);
+	// Known as soon as a day is asked for, so that an old day is never marked current meanwhile.
+	const past = $derived(date !== null && date !== newest);
+
+	// The history's state is the browser's: a prerendered page has no panel.
+	let mounted = $state(false);
+	const panel = $derived(mounted ? (page.state as { panel?: PanelState }).panel : undefined);
+	const panels = createPanel({
+		preload: (href) => preloadData(href),
+		go: (url, state, replace) =>
+			goto(url, { replace, shallow: true, state: { ...page.state, panel: state } }),
+		back: () => history.back(),
+		leave: (href) => location.assign(href),
+		here: () => new URL(location.href)
+	});
+
+	let had = false;
+	$effect(() => {
+		const open = !!panel;
+		document.body.classList.toggle('cat-open', open);
+		if (open === had) return;
+		had = open;
+		// After the globe is no longer inert, and the card shows again.
+		tick().then(() => requestAnimationFrame(() => focusPanel(document, open)));
+	});
+	$effect(() => () => document.body.classList.remove('cat-open'));
+
+	// A link to a day draws it: the temperature, unless the link names the other layer. A link to a
+	// panel opens it.
 	onMount(() => {
+		mounted = true;
+		const linked = panelFrom(location.search);
+		if (linked) panels.open(linked, { linked: true });
 		date = dateFrom(location.search);
 		if (!date) return;
 		chosen = layerFrom(location.search) ?? 'sst';
@@ -83,14 +118,14 @@
 	<title>{shell.nav.globe} · Bathys</title>
 </svelte:head>
 
-<main class="globe-app">
+<main class="globe-app" inert={!!panel}>
 	<h1 class="vh">{shell.nav.globe}</h1>
-	<Stage bind:handle bind:mapped ontap={(x, y) => (spot = handle?.pick(x, y) ?? null)}>
+	<Stage bind:handle bind:mapped bind:problem ontap={(x, y) => (spot = handle?.pick(x, y) ?? null)}>
 		{#snippet layers()}<LayerPanel {chosen} onchoose={choose} />{/snippet}
 		{#snippet legend()}
 			<!-- The tapped value first: it is what the reader asked for, and must not be scrolled to. -->
-			<Readout {layer} at={spot} />
-			<Legend {layer} onretry={() => choose(chosen)} />
+			<Readout {layer} at={spot} {past} />
+			<Legend {layer} {past} onretry={() => choose(chosen)} />
 		{/snippet}
 		{#snippet time()}
 			<TimeBar
@@ -100,9 +135,35 @@
 				onretry={() => list.load()}
 			/>
 		{/snippet}
-		{#snippet children(face)}<Points points={data?.points} {handle} {face} />{/snippet}
+		{#snippet children(face)}
+			{#if !problem}
+				<Points
+					points={data?.points}
+					{handle}
+					{face}
+					covered={!!panel}
+					onpanel={(id) => panels.open(id)}
+				/>
+			{/if}
+		{/snippet}
+		{#snippet fallback(retry)}
+			<Fallback
+				problem={problem!}
+				points={data?.points}
+				{layer}
+				onretry={retry}
+				ontap={(at) => (spot = at)}
+			/>
+		{/snippet}
 	</Stage>
 </main>
+
+{#if panel}
+	<Panel
+		data={panel.data as unknown as ComponentProps<typeof Panel>['data']}
+		onclose={() => panels.close(panel)}
+	/>
+{/if}
 
 <style>
 	.globe-app {

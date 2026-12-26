@@ -5,6 +5,7 @@ export { data } from './data.ts';
 export { feature } from './feature.ts';
 export { globe } from './globe.ts';
 export { here } from './here.ts';
+export { heatwave } from './heatwave.ts';
 export { home } from './home.ts';
 export { lens } from './lens.ts';
 export { search } from './search.ts';

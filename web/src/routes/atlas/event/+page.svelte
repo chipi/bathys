@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { oceanEvent, type OceanEvent } from '#lib/api.ts';
+	import EventView from '#lib/components/atlas/EventView.svelte';
+
+	let { data } = $props();
 
 	let id = '';
 	let event = $state<OceanEvent | null>(null);
@@ -43,60 +46,37 @@
 		load();
 		return () => leave.abort();
 	});
-
-	const values = $derived.by(() => {
-		if (!event) return [];
-		const rows: [string, string | number | null][] = [
-			['Kind', event.kind],
-			['Status', event.status],
-			['Region', event.region_id],
-			['Since', event.since],
-			['Until', event.until],
-			['Days', event.day_count],
-			['Severity level', event.severity_level],
-			['Peak anomaly', event.peak_anomaly],
-			['Peak day', event.peak_day],
-			['Area (km²)', event.area_km2],
-			['Latitude', event.lat],
-			['Longitude', event.lon],
-			['Baseline', event.baseline],
-			['Method version', event.method_version]
-		];
-		return rows.filter(([, value]) => value !== null);
-	});
-	const credit = $derived(event?.evidence.find((item) => item.id === event?.evidence_id));
 </script>
 
 <svelte:head>
 	<title>Ocean event · Bathys</title>
 </svelte:head>
 
-<main>
+<main data-reg="1">
 	<article>
-		<h1>Ocean event</h1>
 		<noscript><p>This page needs JavaScript to show an event.</p></noscript>
-		{#if status === 'failed'}
-			<p>Data unavailable</p>
-			<button type="button" onclick={load}>Try again</button>
-		{:else if status === 'missing'}
-			<p>No such event.</p>
-		{:else if status === 'shown' && event}
-			<p data-event={event.id}>{event.id}</p>
-			<dl>
-				{#each values as [label, value] (label)}
-					<dt>{label}</dt>
-					<dd>{value}</dd>
-				{/each}
-			</dl>
-			{#if credit}<p><small>{credit.credit_text} ({credit.licence})</small></p>{/if}
-			<p><small>Data: {event.state}</small></p>
+		{#if status === 'shown' && event}
+			<EventView {event} placeName={event.place_id ? data.places[event.place_id] : undefined} />
 		{:else}
-			<p aria-busy="true"></p>
+			<h1>Ocean event</h1>
+			{#if status === 'failed'}
+				<p>Data unavailable</p>
+				<button type="button" onclick={load}>Try again</button>
+			{:else if status === 'missing'}
+				<p>No such event.</p>
+			{:else}
+				<p aria-busy="true"></p>
+			{/if}
 		{/if}
 	</article>
 </main>
 
 <style>
+	main {
+		padding-inline: var(--gutter, 16px);
+		max-inline-size: 1240px;
+		margin-inline: auto;
+	}
 	p[aria-busy] {
 		min-block-size: 3rem;
 	}

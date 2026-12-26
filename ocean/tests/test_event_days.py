@@ -188,3 +188,14 @@ def test_a_timeline_lists_an_event_found_at_the_place(conn: Connection, http: Te
 
 
 START_DAY = date(2021, 3, 1)
+
+
+def test_an_open_event_is_counted_to_its_last_day_in_the_event(
+    conn: Connection, http: TestClient
+) -> None:
+    detected_day(conn)
+    event(conn, "mhw-a", days=[date(2021, 3, 1), date(2021, 3, 9)])
+
+    body = http.get(EVENT).json()
+
+    assert (body["until"], body["day_count"], body["as_of"]) == (None, 9, "2021-03-09")

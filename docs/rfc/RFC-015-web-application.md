@@ -1,6 +1,6 @@
 # RFC-015 — The web application: prerendering, routing, the shell, the globe's loading
 
-> **Status** · Draft v0.11  
+> **Status** · Draft v0.12  
 > **TA anchor** · TA §components/web-app · TA §components/science-lens · TA §constraints/hermetic-build · TA §components/globe-engine · TA §components/search-index · TA §contracts/curated-files · TA §contracts/route-table · TA §constraints/no-browser-storage · TA §constraints/performance-gate · TA §stack  
 > **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [RFC-002](RFC-002-pages-api-conventions.md), RFC-004 (content model), [RFC-011](RFC-011-tiles.md), [RFC-012](RFC-012-search.md), [RFC-017](RFC-017-the-spike.md)  
 > **Closes into** · ADR (pending)  
@@ -160,8 +160,8 @@ would grow with the square of a kind's size.
 A feature article is a page of its own outside the panel layout.
 
 On the Globe, a press opens a small card whose button opens the same panel,
-over the Globe; there is no separate side panel (D17). What the address
-holds while that panel is open is not decided.
+over the Globe; there is no separate side panel (D17). Its address is the
+Globe's with `hero={id}&panel=on`, and Back closes it.
 
 ### 3. Events
 
@@ -201,8 +201,9 @@ Lens. It also carries the reader's choice of heatwave baseline (D59; TA
 `tour`, `ep` and `t` belong to the tour player, and V1 has none
 (D18). Science uses paths for a science section and a science article, and fragments
 only for the landing's zones and glossary terms. Parameters are read once the
-page is in the browser, since a prerendered file is the same for every query. Filters, view, layers, zoom
-and time are not in the address and reset on reload, as IA has it. The
+page is in the browser, since a prerendered file is the same for every query. Filters, view and zoom are not
+in the address and reset on reload, as IA has it. The Globe's past day is, with its layer, and so is its
+open panel. The
 quality tier is detected on each visit. A value read from the address that
 matches nothing is ignored. None of this is built: the pages of the spike read
 no query, and every route call sends `baseline=1982-2011`.
@@ -434,7 +435,7 @@ State on 2026-12-26:
 |---|---|
 | Panel and page from one component on every kind | Built: every entry page renders the entry panel, and `web/src/routes/atlas/atlas.test.ts` checks that a page is generated for every file and for no other id |
 | `lens=on` kept across followed links | In part: `web/src/routes/lens/list.test.ts` checks every address the top bar, the phone bar and the footer write; links inside a page are kept by the root layout, with no test of it |
-| No page but `/globe` carrying the engine, by a check on the output | Not yet: no engine is in the app and no check exists |
+| No page but `/globe` carrying the engine, by a check on the output | Not yet: the engine is imported by one module, dynamically, which `web/src/routes/globe/globe.test.ts` holds; nothing checks the built output |
 | A build from a clean checkout with no network call, holding its pictures, the same output twice | Not yet: picture files are not tracked, no fetch command exists, and two builds are not compared |
 
 The RFC stays open.
@@ -453,6 +454,11 @@ The RFC stays open.
 
 ## Changelog
 
+- v0.12 · 2026-12-26 · The Globe is built. The panel over it is the entry panel with the data of the entry's page,
+  loaded by the router and held in history state, at `/globe?hero={id}&panel=on` (question 8). The Globe's query
+  also holds `date` and `layer` (IA §url-structure), against §4's "layers and time are not in the address". The
+  engine is in a lazy chunk of `/globe` only; a test holds that one module imports it, and none checks the built
+  output. Not closed.
 - v0.11 · 2026-12-26 · What Part 1 built is cited from TA, the Lens among it; the state of each piece of
   closing evidence. Not closed.
 - v0.10 · 2026-12-25 · The build tools' major versions and what they change (D89, closes O101).

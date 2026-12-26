@@ -1,7 +1,8 @@
 <script lang="ts">
-	import { onMount, type Snippet } from 'svelte';
+	import { onMount, tick, type Snippet } from 'svelte';
 	import { loadBase, type Credit } from '#lib/globe/base.ts';
 	import type { GlobeHandle } from '#lib/globe/engine.ts';
+	import { startGlobe, type Problem } from '#lib/globe/start.ts';
 	import {
 		HOME_ALTITUDE_KM,
 		HOME_VIEW,
@@ -15,7 +16,9 @@
 	let {
 		handle = $bindable(null),
 		mapped = $bindable(false),
+		problem = $bindable(null),
 		ontap,
+		fallback,
 		legend,
 		children,
 		layers,
@@ -24,6 +27,10 @@
 		handle?: GlobeHandle | null;
 		// Whether base tiles are held; false until they are read.
 		mapped?: boolean;
+		// Why there is no globe, when there is none.
+		problem?: Problem | null;
+		// What stands in its place then, given a way to try again.
+		fallback?: Snippet<[() => void]>;
 		// A tap or click on the globe that was no drag, in the canvas's own pixels.
 		ontap?: (x: number, y: number) => void;
 		legend?: Snippet;
@@ -34,38 +41,66 @@
 	} = $props();
 
 	let box = $state<HTMLDivElement>();
-	let problem = $state<'noWebgl' | 'failed' | null>(null);
 	let view = $state<ViewId>(HOME_VIEW);
 	let altitude = $state(HOME_ALTITUDE_KM);
 	let credits = $state.raw<Credit[]>([]);
 
-	onMount(() => {
-		if (!document.createElement('canvas').getContext('webgl2')) {
-			problem = 'noWebgl';
-			return;
-		}
-		let gone = false;
-		let made: GlobeHandle | null = null;
-		(async () => {
+	// The globe as drawn now, kept aside while its context is lost.
+	let made: GlobeHandle | null = null;
+	let attempt = 0;
+	let drawing = $state(0);
+
+	const lose = (why: Problem) => {
+		problem = why;
+		handle = null;
+	};
+
+	function end() {
+		attempt++;
+		handle = null;
+		made?.destroy();
+		made = null;
+		// The next one draws in a box of its own.
+		drawing++;
+	}
+
+	async function start() {
+		end();
+		const mine = attempt;
+		const webgl = () => !!document.createElement('canvas').getContext('webgl2');
+		const found = await startGlobe(webgl, async () => {
 			const [{ createGlobe }, base] = await Promise.all([
 				import('#lib/globe/engine.ts'),
 				loadBase()
 			]);
-			if (gone) return;
-			made = createGlobe(box!, base);
-			made.onChange(() => (altitude = made!.altitudeKm()));
-			credits = base?.credits ?? [];
-			mapped = !!base;
-			handle = made;
-		})().catch((error) => {
-			problem = 'failed';
-			console.error(error);
+			if (mine !== attempt) return null;
+			problem = null;
+			// The box must have its size before the engine measures it.
+			await tick();
+			const globe = createGlobe(box!, base, {
+				lost: () => lose('lost'),
+				restored: () => start(),
+				failed: (error) => {
+					console.warn(error);
+					lose('failed');
+				}
+			});
+			return { globe, base };
 		});
-		return () => {
-			gone = true;
-			handle = null;
-			made?.destroy();
-		};
+		if (mine !== attempt) return;
+		if ('problem' in found) return lose(found.problem);
+		const { globe: drawn, base } = found.made!;
+		made = drawn;
+		drawn.onChange(() => (altitude = drawn.altitudeKm()));
+		credits = base?.credits ?? [];
+		mapped = !!base;
+		if (view !== HOME_VIEW) drawn.flyTo(view);
+		handle = drawn;
+	}
+
+	onMount(() => {
+		start();
+		return end;
 	});
 
 	function face(id: ViewId) {
@@ -112,46 +147,44 @@
 	>
 {/snippet}
 
-{#if problem}
-	<p class="globe-problem">{globe[problem]}</p>
-{:else}
-	<div class="globe-toolbar">
-		<div class="globe-layers" data-place="layers">{@render layers?.()}</div>
-		<!-- One row on the screen, two groups to a screen reader: the layers, then the view. -->
-		<div class="globe-viewing" role="group" aria-label={globe.toolbar}>
-			<span class="hud-alt mono" aria-live="polite"
-				>{altitudeText(altitude)} <span class="globe-long">· {globe.altitude}</span></span
-			>
-			<div class="seg globe-views" role="group" aria-label={globe.sides}>
-				{#each VIEWS as { id } (id)}
-					<button type="button" aria-pressed={view === id} onclick={() => face(id)}
-						>{globe.views[id]}</button
-					>
-				{/each}
-			</div>
-			<div class="globe-controls" role="group" aria-label={globe.viewControls}>
-				{@render control(globe.controls.zoomIn, 'M12 6v12M6 12h12', () => handle?.zoom(2))}
-				{@render control(globe.controls.zoomOut, 'M6 12h12', () => handle?.zoom(0.5))}
-				{@render control(globe.controls.reset, 'M5 12a7 7 0 1 0 2-5M5 4v4h4', reset)}
-				{@render control(globe.controls.northUp, 'M12 3l3 9-3-2-3 2 3-9Zm0 18v-6', () =>
-					handle?.northUp()
-				)}
-			</div>
+<div class="globe-toolbar">
+	<div class="globe-layers" data-place="layers">{@render layers?.()}</div>
+	<!-- One row on the screen, two groups to a screen reader: the layers, then the view. -->
+	<div class={['globe-viewing', problem && 'gone']} role="group" aria-label={globe.toolbar}>
+		<span class="hud-alt mono" aria-live="polite"
+			>{altitudeText(altitude)} <span class="globe-long">· {globe.altitude}</span></span
+		>
+		<div class="seg globe-views" role="group" aria-label={globe.sides}>
+			{#each VIEWS as { id } (id)}
+				<button type="button" aria-pressed={view === id} onclick={() => face(id)}
+					>{globe.views[id]}</button
+				>
+			{/each}
+		</div>
+		<div class="globe-controls" role="group" aria-label={globe.viewControls}>
+			{@render control(globe.controls.zoomIn, 'M12 6v12M6 12h12', () => handle?.zoom(2))}
+			{@render control(globe.controls.zoomOut, 'M6 12h12', () => handle?.zoom(0.5))}
+			{@render control(globe.controls.reset, 'M5 12a7 7 0 1 0 2-5M5 4v4h4', reset)}
+			{@render control(globe.controls.northUp, 'M12 3l3 9-3-2-3 2 3-9Zm0 18v-6', () =>
+				handle?.northUp()
+			)}
 		</div>
 	</div>
+</div>
 
-	<div class="globe-body">
-		<div class="globe-area">
-			<div class="globe-frame">
-				<!-- An application takes keys itself, which the two rules below do not allow for. -->
-				<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
-				<div
-					class="g-wrap"
-					role="application"
-					aria-label={globe.stage}
-					tabindex="0"
-					onkeydown={keys}
-				>
+<div class={['globe-body', problem && 'flat']}>
+	<div class={['globe-area', problem && 'gone']}>
+		<div class="globe-frame">
+			<!-- An application takes keys itself, which the two rules below do not allow for. -->
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
+			<div
+				class="g-wrap"
+				role="application"
+				aria-label={globe.stage}
+				tabindex={problem ? undefined : 0}
+				onkeydown={keys}
+			>
+				{#key drawing}
 					<div
 						class="canvas"
 						role="presentation"
@@ -160,25 +193,33 @@
 						onpointerup={lift}
 						onpointercancel={() => (down = null)}
 					></div>
-					{@render children?.(face)}
-				</div>
+				{/key}
+				{@render children?.(face)}
 			</div>
 		</div>
-		<div class="globe-time" data-place="time">{@render time?.()}</div>
-		<div class="globe-legend" data-place="legend">{@render legend?.()}</div>
 	</div>
-	{#if handle && !mapped}<p class="vh">{globe.plain}</p>{/if}
+	{#if problem}
+		<div class="globe-flat">{@render fallback?.(start)}</div>
+	{/if}
+	<div class="globe-time" data-place="time">{@render time?.()}</div>
+	<div class="globe-legend" data-place="legend">{@render legend?.()}</div>
+</div>
+{#if handle && !mapped}<p class="vh">{globe.plain}</p>{/if}
 
-	<!-- One line of names along the foot; each leads to its provider's full wording. -->
-	<p class="globe-credit">
+<!-- One line of names along the foot; each leads to its provider's full wording. -->
+<p class={['globe-credit', problem && 'flat']}>
+	{#if !problem}
 		{#each credits as { text, href } (text)}
 			<span
 				><a {href} rel={href.startsWith('http') ? 'noopener external' : undefined}>{text}</a></span
 			>
 		{/each}
 		<span><a href="/data#map-cesium">{globe.credits.names.cesium}</a></span>
-	</p>
-{/if}
+	{/if}
+	<!-- The Globe has no footer: these are its way to the two. -->
+	<span><a href="/about">{globe.links.about}</a></span>
+	<span><a href="/privacy">{globe.links.privacy}</a></span>
+</p>
 
 <style>
 	.globe-toolbar {
@@ -286,11 +327,14 @@
 		clip-path: circle(44.4% at 50% 50%);
 		touch-action: none;
 	}
-	.globe-problem {
-		max-width: 36ch;
-		margin: auto;
-		padding: 0 var(--gutter);
-		text-align: center;
+	.gone {
+		display: none !important;
+	}
+	/* In the globe's place, and scrolling there: the screen keeps its one height. */
+	.globe-flat {
+		grid-area: 1 / 2;
+		min-height: 0;
+		overflow-y: auto;
 	}
 	.globe-credit {
 		margin: 0;
@@ -431,6 +475,16 @@
 			position: absolute;
 			inset-inline: 0;
 			inset-block-end: 0;
+		}
+		/* Without a globe the page is an ordinary one: everything in its turn. */
+		.globe-body.flat .globe-flat {
+			overflow: visible;
+		}
+		.globe-body.flat .globe-legend {
+			position: static;
+		}
+		.globe-credit.flat {
+			position: static;
 		}
 	}
 </style>

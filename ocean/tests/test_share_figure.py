@@ -170,3 +170,77 @@ def test_a_detection_run_records_its_newest_day(conn: Connection, http: TestClie
     detected_day(conn, NEWEST, baseline="1991-2020")
 
     assert newest_day() == NEWEST
+
+
+SHARES = "/api/app/ocean/series/heatwave_area_share"
+
+
+def test_the_share_series_ends_on_the_shown_day_and_names_its_baseline(
+    conn: Connection, http: TestClient
+) -> None:
+    older = detected_day(conn, SHOWN - timedelta(days=1), share_percent=10.0)
+    shown = detected_day(conn, SHOWN, share_percent=12.0)
+    detected_day(conn, NEWEST, share_percent=99.0)
+    detected_day(conn, SHOWN, baseline="1991-2020", share_percent=8.0)
+    detected_day(conn, NEWEST, baseline="1991-2020", share_percent=8.0)
+    ran(conn, NEWEST)
+
+    body = http.get(SHARES).json()
+    other = http.get(SHARES + "?baseline=1991-2020").json()
+
+    assert (body["unit"], body["climatology"], body["step"], body["state"]) == (
+        "%",
+        "1982-2011",
+        "day",
+        "current",
+    )
+    assert [(p["day"], p["value"], p["evidence_id"]) for p in body["points"]] == [
+        ((SHOWN - timedelta(days=1)).isoformat(), 10.0, older),
+        (SHOWN.isoformat(), 12.0, shown),
+    ]
+    assert (other["climatology"], [p["value"] for p in other["points"]]) == ("1991-2020", [8.0])
+    assert {older, shown} <= {e["id"] for e in body["evidence"]}
+
+
+def test_a_long_window_is_monthly_and_each_year_has_its_mean_to_the_newest_day(
+    conn: Connection, http: TestClient
+) -> None:
+    detected_day(conn, date(2020, 12, 30), share_percent=10.0)
+    december = detected_day(conn, date(2020, 12, 31), share_percent=20.0)
+    detected_day(conn, date(2021, 3, 1), share_percent=30.0)
+    newest = detected_day(conn, NEWEST, share_percent=50.0, product_state="preliminary")
+
+    body = http.get(SHARES + "?from=2020-01-01").json()
+
+    assert body["step"] == "month"
+    assert [(p["day"], p["value"], p["days"]) for p in body["points"]] == [
+        ("2020-12-01", 15.0, 2),
+        ("2021-03-01", 30.0, 1),
+    ]
+    assert body["years"] == [
+        {
+            "year": 2020,
+            "value": 15.0,
+            "days": 2,
+            "last_day": "2020-12-31",
+            "product_state": "final",
+            "evidence_id": december,
+        },
+        {
+            "year": 2021,
+            "value": 40.0,
+            "days": 2,
+            "last_day": NEWEST.isoformat(),
+            "product_state": "preliminary",
+            "evidence_id": newest,
+        },
+    ]
+    assert {december, newest} <= {e["id"] for e in body["evidence"]}
+
+
+def test_the_share_series_with_nothing_detected_is_unavailable(
+    conn: Connection, http: TestClient
+) -> None:
+    body = http.get(SHARES).json()
+
+    assert (body["state"], body["points"], body["years"]) == ("unavailable", [], [])

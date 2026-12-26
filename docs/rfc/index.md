@@ -28,12 +28,12 @@ RFC-005 is not used.
 | [RFC-007](RFC-007-provenance-manifests-and-credits.md) | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.12 |
 | [RFC-008](RFC-008-guided-tours-and-narration.md) | Guided tours and narration | Draft v0.6 |
 | [RFC-009](RFC-009-usage-analytics.md) | Usage analytics | Draft v0.5 |
-| [RFC-010](RFC-010-map-places-of-interest.md) | Places of interest on the Globe | Draft v0.9 |
-| [RFC-011](RFC-011-tiles.md) | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.9 |
+| [RFC-010](RFC-010-map-places-of-interest.md) | Places of interest on the Globe | Draft v0.10 |
+| [RFC-011](RFC-011-tiles.md) | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.10 |
 | [RFC-012](RFC-012-search.md) | Search: the static index, the platform's search, and what each covers | Draft v0.9 |
 | [RFC-013](RFC-013-translation-at-build-time.md) | Translation at build time | Draft v0.5 |
 | [RFC-014](RFC-014-sources.md) | Sources: each dataset, what is fetched, how often, into which table | Draft v0.13 |
-| [RFC-015](RFC-015-web-application.md) | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.11 |
+| [RFC-015](RFC-015-web-application.md) | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.12 |
 | [RFC-016](RFC-016-development-and-operations.md) | Development and operations | Draft v0.11 |
 | [RFC-017](RFC-017-the-spike.md) | The spike: one kind end to end, with an exit test of measured results | Closed v0.8, into ADR-015 |
 | [RFC-018](RFC-018-lab-engines.md) | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.5 |

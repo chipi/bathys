@@ -4,10 +4,18 @@ import { createGlobe } from './engine.ts';
 const made = vi.hoisted(() => ({
 	layers: [] as { provider: Record<string, unknown> }[],
 	hit: undefined as unknown,
-	renders: 0
+	renders: 0,
+	flights: [] as number[],
+	widget: null as unknown as {
+		useDefaultRenderLoop: boolean;
+		canvas: EventTarget;
+		scene: { globe: { tileCacheSize?: number }; renderError: { raise: () => void } };
+		destroy(): void;
+	}
 }));
 
 vi.mock('cesium/Build/Cesium/Widgets/CesiumWidget/CesiumWidget.css', () => ({}));
+vi.mock('cesium/package.json', () => ({ version: '9.8.7' }));
 vi.mock('cesium', () => {
 	class Provider {
 		options: Record<string, unknown>;
@@ -18,8 +26,22 @@ vi.mock('cesium', () => {
 	}
 	const event = { addEventListener() {} };
 	class CesiumWidget {
+		useDefaultRenderLoop = true;
+		canvas = new EventTarget();
+		constructor() {
+			made.widget = this as unknown as typeof made.widget;
+		}
 		scene = {
 			globe: {},
+			renderError: {
+				listeners: [] as (() => void)[],
+				addEventListener(cb: () => void) {
+					this.listeners.push(cb);
+				},
+				raise() {
+					this.listeners.forEach((cb) => cb());
+				}
+			},
 			fog: {},
 			screenSpaceCameraController: {},
 			requestRender: () => made.renders++
@@ -29,6 +51,7 @@ vi.mock('cesium', () => {
 			changed: event,
 			moveEnd: event,
 			setView() {},
+			flyTo: ({ duration }: { duration: number }) => made.flights.push(duration),
 			pickEllipsoid: () => made.hit
 		};
 		imageryLayers = {
@@ -67,8 +90,12 @@ const canvas = (url: string) =>
 beforeEach(() => {
 	made.layers.length = 0;
 	made.hit = undefined;
+	made.flights.length = 0;
 	vi.stubGlobal('window', { devicePixelRatio: 1, matchMedia: () => ({ matches: true }) });
-	vi.stubGlobal('document', { createElement: () => ({}) });
+	vi.stubGlobal(
+		'document',
+		Object.assign(new EventTarget(), { createElement: () => ({}), hidden: false })
+	);
 });
 afterEach(() => vi.unstubAllGlobals());
 
@@ -110,5 +137,63 @@ describe('pick', () => {
 		made.hit = {};
 
 		expect(globe().pick(10, 20)).toEqual({ lon: 90, lat: -45 });
+	});
+});
+
+describe('the engine on a real device', () => {
+	const on = () => ({ lost: vi.fn(), restored: vi.fn(), failed: vi.fn() });
+
+	it('asks for its files under its own version', () => {
+		globe();
+
+		expect((window as unknown as { CESIUM_BASE_URL: string }).CESIUM_BASE_URL).toBe(
+			'/cesium/9.8.7/'
+		);
+	});
+
+	it('cuts between views where the reader asked for less motion', () => {
+		globe().flyTo('africa');
+
+		expect(made.flights).toEqual([0]);
+	});
+
+	it('keeps the lost context for restoring, stops drawing, and says both', () => {
+		const told = on();
+		createGlobe({} as HTMLElement, null, told);
+		const lost = new Event('webglcontextlost', { cancelable: true });
+
+		made.widget.canvas.dispatchEvent(lost);
+
+		expect(lost.defaultPrevented).toBe(true);
+		expect(made.widget.useDefaultRenderLoop).toBe(false);
+		expect(told.lost).toHaveBeenCalledOnce();
+		made.widget.canvas.dispatchEvent(new Event('webglcontextrestored'));
+		expect(told.restored).toHaveBeenCalledOnce();
+	});
+
+	it('says that drawing failed', () => {
+		const told = on();
+		createGlobe({} as HTMLElement, null, told);
+
+		made.widget.scene.renderError.raise();
+
+		expect(told.failed).toHaveBeenCalledOnce();
+	});
+
+	it('does not draw a hidden page, and holds a bounded store of tiles', () => {
+		const handle = globe();
+		const hide = (hidden: boolean) => {
+			Object.assign(document, { hidden });
+			document.dispatchEvent(new Event('visibilitychange'));
+		};
+
+		hide(true);
+		expect(made.widget.useDefaultRenderLoop).toBe(false);
+		hide(false);
+		expect(made.widget.useDefaultRenderLoop).toBe(true);
+		expect(made.widget.scene.globe.tileCacheSize).toBe(100);
+		handle.destroy();
+		hide(true);
+		expect(made.widget.useDefaultRenderLoop).toBe(true);
 	});
 });

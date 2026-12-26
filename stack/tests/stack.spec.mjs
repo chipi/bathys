@@ -5,6 +5,8 @@ const alvin = JSON.parse(
   readFileSync(new URL('../../content/asset/alvin.json', import.meta.url), 'utf8')
 );
 
+const engineFile = '/cesium/1.148.1/Assets/approximateTerrainHeights.json';
+
 test('an Atlas entry page renders its summary', async ({ page }) => {
   await page.goto('/atlas/asset/alvin');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(alvin.name);
@@ -31,14 +33,14 @@ test('each kind of file says how long it may be kept', async ({ request }) => {
   const names = await (await request.get('/search/names.json')).json();
   const atlas = await (await request.get('/atlas')).text();
 
-  for (const path of [chunk, `/search/words/${names.words[0]}`]) {
+  // The engine's files sit under their version, so a path never changes what it serves.
+  for (const path of [chunk, `/search/words/${names.words[0]}`, engineFile]) {
     expect(await header(path), path).toBe(forever);
   }
   // A checkout that has not made its pictures has none to ask for.
   for (const path of [
     ...(atlas.match(/\/media\/[^" ]+\.(?:jpg|png|webp)/) ?? []),
-    '/fonts/figtree-var.woff2',
-    '/cesium/Assets/approximateTerrainHeights.json'
+    '/fonts/figtree-var.woff2'
   ]) {
     expect(await header(path), path).toBe(short);
   }
@@ -80,7 +82,7 @@ test('text files are served as the build compressed them', async ({ request }) =
       'content-encoding'
     ];
 
-  for (const path of ['/', chunk, '/cesium/Assets/approximateTerrainHeights.json']) {
+  for (const path of ['/', chunk, engineFile]) {
     expect(await encoding(path, 'gzip, br, zstd'), path).toBe('br');
     expect(await encoding(path, 'gzip'), path).toBe('gzip');
   }

@@ -2,17 +2,23 @@
 
 from __future__ import annotations
 
-from datetime import date
-from typing import Literal
+from datetime import date, timedelta
+from typing import Any, Literal
 
 from fastapi import APIRouter, Query, Request, Response
-from pydantic import BaseModel
+from pydantic import BaseModel, model_serializer
 from sqlalchemy import and_, func, or_, select
 from sqlalchemy.engine import Connection
 
+from . import method_params
 from .common import answer, as_evidence, Evidence, read
 from .events import detected_state, newest_detected, place_of, State
-from .tables import ocean_dataset as dataset, ocean_event as event, ocean_evidence as evidence
+from .tables import (
+    ocean_dataset as dataset,
+    ocean_event as event,
+    ocean_event_day as event_day,
+    ocean_evidence as evidence,
+)
 
 # No route returns everything (D13): the largest areas are kept.
 MAX_EVENTS = 200
@@ -33,6 +39,8 @@ class Listed(BaseModel):
     until: date | None
     day_count: int | None
     severity_level: int | None
+    # The largest the area has been.
+    area_km2: float | None
     status: str
     evidence_id: int
 
@@ -42,8 +50,27 @@ class Events(BaseModel):
     state: State
     count: int
     truncated: bool
+    # The day the open events were alive on; not sent where the list is not of open events.
+    open_on: date | None = None
     events: list[Listed]
     evidence: list[Evidence]
+
+    @model_serializer(mode="wrap")
+    def _without_empty_day(self, handler: Any) -> dict[str, Any]:
+        values: dict[str, Any] = handler(self)
+        if values.get("open_on") is None:
+            values.pop("open_on", None)
+        return values
+
+
+def _last_days(conn: Connection, event_ids: list[str]) -> dict[str, date]:
+    """Each event's last day row on which it was in the event."""
+    stmt = (
+        select(event_day.c.event_id, func.max(event_day.c.day))
+        .where(event_day.c.event_id.in_(event_ids), event_day.c.in_event)
+        .group_by(event_day.c.event_id)
+    )
+    return dict(conn.execute(stmt).all())
 
 
 def _list(
@@ -52,8 +79,23 @@ def _list(
     cleared = and_(dataset.c.dataset_id == evidence.c.dataset_id, dataset.c.show == "yes")
     of_baseline = event.c.baseline.in_((baseline, ""))
     wanted = [of_baseline, event.c.status != "retracted"]
+    newest = newest_detected(conn, baseline)[1]
+    open_on = None
     if status == "open":
-        wanted.append(event.c.ended_on.is_(None))
+        # A heatwave is open when it is alive on the shown day, a week before the newest one
+        # detected: the day of route 1's share and count. Nothing else is detected, so any other
+        # kind, and a list with no detected day, is open while it has no end.
+        no_end = event.c.ended_on.is_(None)
+        if newest is None:
+            wanted.append(no_end)
+        else:
+            open_on = day or newest - timedelta(days=method_params.CURRENT.final_lag_days)
+            alive = and_(
+                event.c.started_on <= open_on,
+                or_(no_end, event.c.ended_on >= open_on),
+            )
+            heatwave = event.c.kind == "marine_heatwave"
+            wanted.append(or_(and_(heatwave, alive), and_(~heatwave, no_end)))
     if kind is not None:
         wanted.append(event.c.kind == kind)
     if day is not None:
@@ -70,6 +112,7 @@ def _list(
             event.c.started_on,
             event.c.ended_on,
             event.c.severity_level,
+            event.c.area_km2,
             event.c.status,
             evidence,
             dataset.c.credit_text,
@@ -83,12 +126,13 @@ def _list(
         .limit(MAX_EVENTS)
     )
     rows = conn.execute(stmt).mappings().all()
-    newest = newest_detected(conn, baseline)[1]
+    last_days = _last_days(conn, [row["event_id"] for row in rows]) if newest else {}
     listed, used = [], {}
     for row in rows:
         since, until = row["started_on"], row["ended_on"]
-        # An open event is counted to the newest detected day; only a heatwave is detected.
-        last = until or (newest if row["event_kind"] == "marine_heatwave" else None)
+        # An open event is counted to its own last day row: it may not reach the newest day.
+        heatwave = row["event_kind"] == "marine_heatwave"
+        last = until or (last_days.get(row["event_id"]) if heatwave else None)
         used[row["id"]] = as_evidence(row)
         listed.append(
             Listed(
@@ -105,6 +149,7 @@ def _list(
                 until=until,
                 day_count=None if last is None else (last - since).days + 1,
                 severity_level=row["severity_level"],
+                area_km2=row["area_km2"],
                 status=row["status"],
                 evidence_id=row["id"],
             )
@@ -119,12 +164,21 @@ def _list(
         state="unavailable" if hidden else detected_state(conn, baseline),
         count=count,
         truncated=count > len(listed),
+        open_on=open_on,
         events=listed,
         evidence=list(used.values()),
     )
 
 
-@router.get("/events", response_model=Events)
+@router.get(
+    "/events",
+    response_model=Events,
+    description=(
+        "Events under a baseline, the largest peak area first. With status=open (the default) a "
+        "marine heatwave is listed when it is alive on the shown day, a week before the newest "
+        "detected day, or on the day asked for; open_on names that day."
+    ),
+)
 def event_list(
     request: Request,
     status: Literal["open", "all"] = "open",

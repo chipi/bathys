@@ -1,13 +1,16 @@
 import { render } from 'svelte/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Series, SeriesPoint, Today } from '#lib/api.ts';
+import type { OceanEvents, Series, SeriesPoint, Today } from '#lib/api.ts';
 import type { Asked } from '#lib/components/ui/ask.ts';
 import {
 	anomaly,
 	anomalyDays,
 	anomalyMonths,
 	noPoints,
+	shareDays,
+	strongAreas,
 	today,
+	todayWithShare,
 	todayWith,
 	unheld
 } from '../../../../tests/fixtures/ocean.ts';
@@ -15,6 +18,8 @@ import Page from '../../../routes/pulse/+page.svelte';
 import { draw } from './chart.ts';
 import Figures from './Figures.svelte';
 import SeriesChart from './SeriesChart.svelte';
+import ShareNow from './ShareNow.svelte';
+import StrongAreas from './StrongAreas.svelte';
 import { inRange, loadSeries, readAddress, type Range } from './view.ts';
 
 // The evidence drawer is closed until asked for, so it is no part of what a page shows.
@@ -215,7 +220,7 @@ describe('the prerendered page', () => {
 		const shown = text(body);
 
 		expect(shown).toContain('The ocean now, set in its record since 2020.');
-		expect(shown.match(/unavailable OISST v2\.1/g)).toHaveLength(3);
+		expect(shown.match(/unavailable OISST v2\.1/g)).toHaveLength(6);
 		expect(shown).not.toMatch(/°C|as of|\d\.\d\d/);
 		expect(body).not.toMatch(/https?:\/\/(?!www\.w3\.org)/);
 		expect(fetch).not.toHaveBeenCalled();
@@ -232,12 +237,69 @@ describe('the prerendered page', () => {
 		expect(body).not.toContain('1981');
 	});
 
-	it('says once that heatwaves are not listed, with no count and no event', () => {
+	it('says what is not listed, with no count and no area until asked', () => {
 		const body = render(Page).body;
 
-		expect(body.match(/heatwave/gi)).toHaveLength(1);
-		expect(text(body)).toContain('unavailable Marine heatwaves are not listed yet.');
+		expect(text(body)).toContain('Strong heatwave areas');
+		expect(text(body)).toContain('Moderate heatwaves are not listed');
 		expect(body).not.toContain('/atlas/event');
+	});
+});
+
+describe('the share of the ocean in a heatwave', () => {
+	const now = (initial?: Asked<Today>) => text(render(ShareNow, { props: { initial } }).body);
+
+	it('is the figure of a week back, with its baseline', () => {
+		const shown = now(answered(todayWithShare));
+
+		expect(shown).toContain('48.1%');
+		expect(shown).toContain('as of 3 Mar 1999 · against 1982–2011');
+	});
+
+	it('says so where none is served', () => {
+		expect(now(answered(today))).toContain('No value is served.');
+	});
+
+	it('is drawn over time in percent, with no switch of series', () => {
+		const body = render(SeriesChart, {
+			props: { range: '1y', kind: 'share', initial: answered(shareDays) }
+		}).body;
+		const shown = text(body);
+
+		expect(shown).toContain('Ocean area in a marine heatwave, day by day');
+		expect(shown).toContain('48.1%');
+		expect(shown).toContain('against the 1982–2011 average');
+		expect(shown).not.toContain('°C');
+		expect(body).not.toContain('series=sst');
+	});
+});
+
+describe('the list of strong heatwave areas', () => {
+	const list = (initial?: Asked<OceanEvents>) => render(StrongAreas, { props: { initial } }).body;
+
+	it('names each area by its centre and leads to its page', () => {
+		const body = list(answered(strongAreas));
+		const shown = text(body);
+
+		expect(shown).toContain('2 areas on 3 Mar 1999');
+		expect(shown).toContain('11.6° S, 106.9° W');
+		expect(shown).toContain('Since 1 Jan 1999 · 69 days · peak 1,235,000 km² · severe');
+		expect(shown).toContain('current as of 3 Mar 1999 · against 1982–2011');
+		expect(body).toContain('href="/atlas/event/mhw-1982-19990101-01"');
+		expect(body).toContain('data-sveltekit-reload');
+	});
+
+	it('has its own words for none, late, unavailable and failed', () => {
+		const none = { ...strongAreas, count: 0, events: [], evidence: [] };
+
+		expect(text(list(answered(none)))).toContain('No strong heatwave area on 3 Mar 1999.');
+		expect(text(list(answered({ ...strongAreas, state: 'late' })))).toContain(
+			'Newer days are not in yet.'
+		);
+		expect(text(list(answered({ ...none, state: 'unavailable', open_on: undefined })))).toContain(
+			'The list of strong areas is not available right now.'
+		);
+		expect(text(list({ phase: 'failed' }))).toContain('Data unavailable');
 	});
 });
 

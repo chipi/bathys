@@ -49,6 +49,11 @@ export const globe = {
 		latest: 'Latest day',
 		latestMark: 'Latest'
 	},
+	fullPage: 'Open the full page',
+	links: { about: 'About', privacy: 'Privacy' },
+	flat: 'a flat map of the world, north up',
+	retry: 'Try again',
+	lost: 'The drawing of the globe stopped: the device took its graphics back.',
 	noWebgl:
 		'This browser cannot draw the globe, which needs WebGL 2. Every other page works without it.',
 	failed: 'The globe could not be drawn. Reload the page to try again.',

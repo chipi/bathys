@@ -1,6 +1,6 @@
 import { render } from 'svelte/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { placeToday, type PlaceToday } from '#lib/api.ts';
+import { placeToday, type PlaceHeatwave, type PlaceToday } from '#lib/api.ts';
 import type { Asked } from '#lib/components/ui/ask.ts';
 import { record } from '../../../../tests/fixtures/ocean.ts';
 import HereToday from './HereToday.svelte';
@@ -155,5 +155,68 @@ describe('placeToday', () => {
 	it('rejects an answer of another shape', async () => {
 		serve({ ...held, surface_temperature: 'warm' });
 		await expect(placeToday('p', stay)).rejects.toThrow('another shape');
+	});
+});
+
+describe('the heatwave line of here today', () => {
+	const hot: PlaceHeatwave = {
+		state: 'current',
+		baseline: '1982-2011',
+		as_of: '1999-03-10',
+		in_heatwave: true,
+		since: '1999-01-27',
+		days: 43,
+		category: 2,
+		highest_category: 3,
+		offset_km: null,
+		evidence_id: 3,
+		reason: null
+	};
+	const line = (change: Partial<PlaceHeatwave> = {}) =>
+		text(
+			block(
+				answered({
+					heatwave: { ...hot, ...change },
+					evidence: [record(2, '1999-03-10'), record(3, '1999-03-10', 'preliminary')]
+				})
+			)
+		);
+
+	it('says since when, for how long and how strong, against which years', () => {
+		const shown = line();
+
+		expect(shown).toContain('In a marine heatwave since 27 Jan 1999: 43 days, strong');
+		expect(shown).toContain('current as of 10 Mar 1999 · against 1982–2011');
+		expect(shown).toContain('preliminary');
+		expect(shown).not.toContain('from this place');
+	});
+
+	it('gives the highest category where today has none', () => {
+		expect(line({ category: null })).toContain('43 days, severe at its highest');
+	});
+
+	it('says that a place is not in a heatwave, and how far its cell is', () => {
+		const shown = line({
+			in_heatwave: false,
+			since: null,
+			days: 0,
+			category: null,
+			highest_category: null,
+			offset_km: 12.3
+		});
+
+		expect(shown).toContain('Not in a marine heatwave');
+		expect(shown).toContain('Sea square 12 km from this place.');
+	});
+
+	it('says why a place has no state', () => {
+		const none = { state: 'unavailable' as const, evidence_id: null, in_heatwave: null };
+
+		expect(line({ ...none, reason: 'no_sea_cell' })).toContain('No sea square within 30 km');
+		expect(line({ ...none, reason: 'not_computed' })).toContain('not been worked out');
+	});
+
+	it('shows no state without its evidence record', () => {
+		expect(line({ evidence_id: 99 })).not.toContain('since 27 Jan');
 	});
 });

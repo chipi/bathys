@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.31 · 2026-12-26  
+> **Status** · v0.33 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -73,7 +73,7 @@ a layer (BA-04 §1.1, §13.2).
 | Tables | §contracts/data-dictionary, all prefixed `ocean_`, with their own migration history of eleven revisions | `DbModule` (`extensions.py:153`, field `:234`), on the `player` plane only | Thirteen built |
 | Routes | §contracts/route-table, on the app plane | `RouterMount`, `plane="app"` (`extensions.py:83`, prefix `:49`) | Eleven served |
 | Jobs | Fetch, aggregate, write the day's map file (D95), compute the climatology and detect, per source. `oisst.daily` is the one job registered with the platform; `day-file` records its run as `dayfile.write`, `series-build` as `oisst.aggregate` and `heatwave-climatology` as `heatwave.climatology` and `argo-index` as `argo.index`, and no scheduled job writes day files; the others are named by RFC-014 | `job_kinds` (`extensions.py:219`); `data_jobs` once the platform has it (D77) | One registered; nothing is scheduled (D80) |
-| Commands | `curated-import`, `oisst-fetch`, `days-load` (a range of days: rows, evidence and day files), `day-file` (§contracts/daily-map-files), `series-build` (the global band's days and months), `heatwave-climatology` (the thresholds of the baselines), `dataset-show`, `datasets-export` (§contracts/dataset-snapshot), `argo-index` (the Argo floats' latest positions), and `jobs-run`, the trigger on hold | `cli_commands` (`extensions.py:220`) | Built |
+| Commands | `curated-import`, `oisst-fetch`, `days-load` (a range of days: rows, evidence and day files), `day-file` (§contracts/daily-map-files), `series-build` (the global band's days and months), `heatwave-climatology` (the thresholds of the baselines), `heatwave-detect` (the heatwaves of one baseline: the daily share, the strong areas and each place's state), `dataset-show`, `datasets-export` (§contracts/dataset-snapshot), `argo-index` (the Argo floats' latest positions), and `jobs-run`, the trigger on hold | `cli_commands` (`extensions.py:220`) | Built |
 | Credits export | Writes `datasets.json` for the site build (§contracts/dataset-snapshot); the Sources page reads it when a build has one, and none is committed | `cli_commands` | Built |
 
 The jobs are the platform's own job definitions and write its run records
@@ -117,8 +117,8 @@ serves, every page prerendered:
 | Address | What it is |
 |---|---|
 | `/` | Home: the lead story, featured pieces chosen by the most linked entry of a kind, real counts, and "The ocean today", read from route 1 in the browser. No globe picture: it has no record |
-| `/globe` | A page that says the surface comes in a later part |
-| `/pulse` | The first half of Pulse: two figures from route 1, one series chart from route 2 with its range and series choices, and a line saying marine heatwaves are not listed yet |
+| `/globe` | The Globe (UXS-004): prerendered toolbar and places; the engine, the day layers and the entry panel over it are the browser's |
+| `/pulse` | Two figures from route 1 and one series chart from route 2 with its range and series choices; under them the share of the ocean in a marine heatwave (route 1's figure and route 2's `heatwave_area_share`) and the list of strong heatwave areas (route 4). The baseline is 1982-2011, with no switch yet |
 | `/atlas`, `/atlas/{kind}` | The index and the five catalogues. An entry reached directly fetches its catalogue's cards from `/index/{kind}.json` |
 | `/atlas/{kind}/{id}` | One page per catalogue file, shown as the panel: facts, relations, pictures, sources; a place page also calls route 8, and route 7 where the place has a position |
 | `/atlas/place/{id}/story` | A feature article: plate, sketch, scale figure, month strip and route map on a plain ground |
@@ -142,10 +142,13 @@ None of these calls sends a baseline.
 
 | Where | Reads | Shows | Not there |
 |---|---|---|---|
-| A place's panel, "Here today" (`atlas/HereToday.svelte`) | Route 7 | The sea surface temperature and the difference from 1971-2000, each with its state, day, dataset and credit; how far the square is when it is not the place's own; a link to the source file; a line for a place inland of the grid. No block for a place with no position or for a dataset not cleared | Record count, protection, bottom temperature and heatwave; the evidence drawer |
-| Home, "The ocean today" (`home/OceanToday.svelte`) | Route 1 | The anomaly and the temperature, and a link to Pulse | The heatwave area share is always marked unavailable; no chart of the record |
+| A place's panel, "Here today" (`atlas/HereToday.svelte`) | Route 7 | The sea surface temperature and the difference from 1971-2000, each with its state, day, dataset and credit; how far the square is when it is not the place's own; a link to the source file; a line for a place inland of the grid. The marine heatwave line: in one or not, since when, for how many days and how strong, against 1982-2011, or why there is no state. No block for a place with no position or for a dataset not cleared | Record count, protection and bottom temperature; the evidence drawer |
+| Home, "The ocean today" (`home/OceanToday.svelte`) | Route 1 | The anomaly, the temperature and the share of the ocean in a marine heatwave, with its baseline and a link to the baselines article; a link to Pulse | No chart of the record |
 | Pulse, figures (`pulse/Figures.svelte`) | Route 1 | The same two figures, each with its baseline where it has one | Any third or fourth figure |
-| Pulse, chart (`pulse/SeriesChart.svelte`) | Route 2, `sst_anomaly_global` or `sst_global` | 30 days, 1 year (the default) or since 2020, of the anomaly (the default) or the temperature, chosen by `range` and `series` in the address. Since 2020 asks from 2020-01-01; the others ask for no window, and 30 days is cut in the browser. Preliminary data and an unfinished month are drawn lighter | The globe picture, whose place the chart takes; the events table and its baseline switch; "This month in the ocean"; the method block |
+| Pulse, chart (`pulse/SeriesChart.svelte`) | Route 2, `sst_anomaly_global` or `sst_global` | 30 days, 1 year (the default) or since 2020, of the anomaly (the default) or the temperature, chosen by `range` and `series` in the address. Since 2020 asks from 2020-01-01; the others ask for no window, and 30 days is cut in the browser. Preliminary data and an unfinished month are drawn lighter | The globe picture, whose place the chart takes; the baseline switch; "This month in the ocean"; the method block |
+| Pulse, heatwaves (`pulse/ShareNow.svelte`, `pulse/SeriesChart.svelte`) | Route 1; route 2, `heatwave_area_share` | The share a week back with its baseline, and its days over the chart's range | The yearly means are served and not drawn |
+| Pulse, strong areas (`pulse/StrongAreas.svelte`) | Route 4, open marine heatwaves | The areas alive on the shown day, largest first: centre, since when, days, peak area and category, each leading to its event page; a line that moderate heatwaves are not listed | The baseline switch |
+| An event's page (`atlas/EventView.svelte`) | Route 5 | Centre, place, since, last day or still going, days, peak area, category, peak warmth, baseline, method version, state and source | The day-by-day chart, verification and corrections |
 | "See it now" of a science article (`science/SeeItNow.svelte`) | Route 1, only for a row whose label is exactly one of two: the temperature and the anomaly, 60°S to 60°N | Those two figures | Every other row is marked unavailable, with no value |
 
 The two figures of a block are one `ui/LiveFigure.svelte` each, and they and the
@@ -236,6 +239,25 @@ to mark stays as a safety net.
 CesiumJS renders the globe and the seafloor and water explorer, with no
 Cesium ion: terrain and imagery are self-hosted. Locked, ADR-001. The
 terrain tile format is open (RFC-011).
+
+In place: `cesium` 1.148.1 (Apache-2.0), pinned exactly. One module,
+`web/src/lib/globe/engine.ts`, imports it, and only dynamically, so no other
+page carries it. It sets no ion token. The engine's workers and data files are
+copied into `static/cesium/{version}/` by `web/scripts/cesium-assets.mjs` and
+loaded from there. The base map is the tiles held on the machine, read through
+`/tiles/manifest.json`; without one the globe is a plain sphere and the day's
+own land mask draws the coasts. It draws on request only, not at all while the
+page is hidden, at a device pixel ratio of at most 2. A browser without
+WebGL 2, a lost context or an engine that fails gives the globe's place to a
+list of the places and a flat map of the day.
+
+### day-file-reader
+
+The browser's reader of §contracts/daily-map-files, `web/src/lib/dayfile/`:
+it decompresses with the platform's `DecompressionStream`, reads the planes,
+looks up a cell and paints the whole world with the colour scales it holds as
+data. It uses no library and no map engine, and at most three decoded days are
+kept. A test holds it to bytes the extension's encoder writes.
 
 ### tile-set
 
@@ -500,8 +522,7 @@ entries, species cards, stories, organizations, the Lab, Credits, Colophon
 and Library. One block of a science article is the exception: the figures of
 "See it now" are filled at run time (D63). The first one the mock-up shows, the
 share of ocean area in a marine heatwave, is route 1's figure
-`heatwave_area_share` (Proposed, and not served: nothing detects a heatwave
-yet).
+`heatwave_area_share`; the article's block does not read it yet.
 
 Rules for every route:
 
@@ -551,11 +572,11 @@ Cache column: how often the answer can change. Headers are RFC-002's.
 | # | Path | Called by | Reads | Changes | State |
 |---|---|---|---|---|---|
 | 1 | `/today` | Pulse headline figures; home, "The ocean today" | `ocean_region_value`, `ocean_dataset`, `ocean_evidence`, `ocean_run`; proposed also `ocean_event` | daily | Built in part |
-| 2 | `/series/{series_id}` | Home record since 2020 (D93); Pulse, the range control of the map section | `ocean_region_value`, `ocean_dataset`, `ocean_evidence`, `ocean_run` | daily | Built |
-| 4 | `/events` | Pulse events table; Globe events, heatwave and bleaching layers; home pin | `ocean_event`, `ocean_region`, `ocean_curated_relation` | daily | Proposed |
+| 2 | `/series/{series_id}` | Home record since 2020 (D93); Pulse, the range control of the map section | `ocean_region_value`, `ocean_detection_day` (the share), `ocean_dataset`, `ocean_evidence`, `ocean_run` | daily | Built |
+| 4 | `/events` | Pulse, strong heatwave areas; Globe events, heatwave and bleaching layers; home pin | `ocean_event`, `ocean_event_day`, `ocean_detection_day`, `ocean_event_place`, `ocean_curated_relation` | daily | Built in part |
 | 5 | `/events/{event_id}` | Event page | `ocean_event`, `ocean_curated_relation`; proposed also `ocean_event_day`, `ocean_event_status`, `ocean_correction`, `ocean_region`, `ocean_climatology` | daily | Run in part, step 13 |
 | 6 | `/changes` | Home, "Changed in the data" | `ocean_run`, `ocean_event`, `ocean_region`, `ocean_event_status`, `ocean_correction` | daily | Proposed |
-| 7 | `/places/{place_id}/today` | The entry panel, Overview tab: today's values | `ocean_curated_record`, the day's file and `current.json`, `ocean_evidence`, `ocean_dataset`, `ocean_run`; proposed also `ocean_protected_area`, `ocean_event` | daily | Built in part |
+| 7 | `/places/{place_id}/today` | The entry panel, Overview tab: today's values | `ocean_curated_record`, the day's file and `current.json`, `ocean_evidence`, `ocean_dataset`, `ocean_run`, `ocean_place_heatwave`, `ocean_detection_day`; proposed also `ocean_protected_area` | daily | Built in part |
 | 8 | `/places/{place_id}/timeline` | The entry panel, "Timeline" tab | `ocean_event`, `ocean_curated_record`, `ocean_curated_relation` | daily | Run, step 6 |
 | 9 | `/places/records` | The entry panel, Overview tab: the record count; Atlas index, "Records" column | `ocean_place_record` | weekly | Proposed |
 | 10 | `/layers/floats` | Globe Argo floats layer, off when the Globe opens (D105; no page calls it yet) | `ocean_float`, `ocean_evidence`, `ocean_dataset`, `ocean_run` | daily | Built |
@@ -566,9 +587,9 @@ Cache column: how often the answer can change. Headers are RFC-002's.
 | 22 | `/maps/{variable}/{day}/{rev}/globe.png` | Pulse's globe picture | rendered files | never under one `rev` | Proposed |
 | 23 | `/month` | Pulse, "This month in the ocean": the strip of six sources (D34) | `ocean_month_item`, `ocean_event`, `ocean_run` | daily | Proposed |
 | 24 | `/events/{event_id}/card.png` | A link preview: the event's share picture (D79) | `ocean_event`, `ocean_evidence`, `ocean_dataset` | when the event changes | Proposed |
-| 25 | `/day-files/{day}` | The Globe's daily layers and the value under the cursor (no page of the app calls it yet) | the day's files, `ocean_evidence`, `ocean_dataset` | when a day is written again | Run (D95) |
-| 26 | `/days` | The day controls of the Globe's daily layers and of Pulse's map (no page of the app calls it yet) | the days' files, `ocean_evidence`, `ocean_dataset`, `ocean_run` | daily | Built |
-| 27 | `/days/{day}` | The evidence and state of a day's file, asked before route 25 (no page of the app calls it yet) | the day's `current.json`, `ocean_evidence`, `ocean_dataset`, `ocean_run` | daily | Built |
+| 25 | `/day-files/{day}` | The Globe's daily layers and the value under the pointer | the day's files, `ocean_evidence`, `ocean_dataset` | when a day is written again | Run (D95) |
+| 26 | `/days` | The day controls of the Globe's daily layers and of Pulse's map | the days' files, `ocean_evidence`, `ocean_dataset`, `ocean_run` | daily | Built |
+| 27 | `/days/{day}` | The evidence and state of a day's file, asked before route 25 | the day's `current.json`, `ocean_evidence`, `ocean_dataset`, `ocean_run` | daily | Built |
 
 What the served routes share (run, steps 6 and 9; route 25 as the code has it):
 
@@ -587,12 +608,12 @@ What the served routes share (run, steps 6 and 9; route 25 as the code has it):
 
 | # | Parameters | Response fields |
 |---|---|---|
-| 1 | `baseline`? | Served: `baseline` string; `figures[]`: `key` (`sst`, `sst_anomaly`) string, `value` number?, `unit` string, `baseline` string? (the period the value is measured against, `1971-2000` for the anomaly, null for the temperature), `delta` number?, `delta_basis` (`week`)?, `err` number?, `as_of` date?, `state` string, `dataset_id` string, `evidence_id` int[] (the value's record, then that of the day seven days earlier when there is a `delta`); `evidence[]`. A figure with no cleared source is left out (D19). Proposed, not served: the keys `heatwave_area_share`, `bleaching_alerts` and `arctic_ice_extent`, `delta_basis` `climatology`, and `events_open` int, counted under `baseline` |
-| 2 | path `series_id` (`sst_global`, `sst_anomaly_global`); `from` date?, `to` date? | `series_id` string, `variable` (`sst`, `anom`) string, `unit` string, `climatology` string? (null for the temperature), `step` (`day` or `month`), `state` string, `points[]`: `day` date, `value` number, `err` number?, `product_state` string?, `evidence_id` int, `days` int (a month's point only: the days its value is the mean of); `evidence[]`. Without `to`, the window ends at the newest day held; without `from`, it is the 365 days that end at `to`. A window of at most 366 days has one value a day, a longer one a stored value for each calendar month it touches, dated its first day and covering the whole month held |
-| 4 | `status` (`open` or `all`)?, `kind`?, `day` date?, `baseline`? | `baseline` string, `state` string, `count` int, `truncated` bool, `events[]`: `id` string, `baseline` string? (null for an event that no heatwave baseline applies to), `kind` (`marine_heatwave`, `bleaching_alert`, `tropical_cyclone`), `region_id` string?, `region_name` string?, `place_id` string?, `lon` number, `lat` number, `since` date, `until` date?, `day_count` int, `severity_level` int?, `status` (`detected`, `confirmed`, `retracted`), `evidence_id` int |
-| 5 | path `event_id`; `baseline`? | Served: `id` string, `baseline` string?, `kind` string, `region_id` string?, `place_id` string?, `lon` number?, `lat` number?, `since` date, `until` date?, `day_count` int? (null while the event is open), `severity_level` int?, `status` string, `evidence_id` int, `state` string, `counterpart_id` string? (the event under the other baseline; RFC-014), `peak_anomaly` number?, `peak_day` date?, `area_km2` number?, `method_version` string, `merged_into` string?, `split_from` string?, `evidence[]`. Proposed, not served, as their tables do not exist: `region_name` string?, `as_of` date, `climatology_evidence_id` int?; `days[]`, from the lead-in before `since` to `as_of`: `day` date, `anomaly` number, `threshold` number, `err` number?, `in_event` bool, `evidence_id` int; `verification[]`: `at` date, `status` string, `source` string?; `corrections[]`: `at` date, `field` string, `old` string, `new` string, `reason` string |
+| 1 | `baseline`? | Served: `baseline` string; `figures[]`: `key` (`sst`, `sst_anomaly`, `heatwave_area_share`) string, `value` number?, `unit` string, `baseline` string? (the period the value is measured against, `1971-2000` for the anomaly, null for the temperature), `delta` number?, `delta_basis` (`week`)?, `err` number?, `as_of` date?, `state` string, `dataset_id` string, `evidence_id` int[] (the value's record, then that of the day seven days earlier when there is a `delta`); `evidence[]`. A figure with no cleared source is left out (D19). `heatwave_area_share` is the share of the area from 60° S to 60° N in a marine heatwave under `baseline`, in `%`, on the day a week before the newest detected one; `events_open` int? counts the strong areas alive on that day. Proposed, not served: the keys `bleaching_alerts` and `arctic_ice_extent`, `delta_basis` `climatology` |
+| 2 | path `series_id` (`sst_global`, `sst_anomaly_global`, `heatwave_area_share`); `from` date?, `to` date?; `baseline`? (the share's) | `series_id` string, `variable` (`sst`, `anom`) string, `unit` string, `climatology` string? (null for the temperature), `step` (`day` or `month`), `state` string, `points[]`: `day` date, `value` number, `err` number?, `product_state` string?, `evidence_id` int, `days` int (a month's point only: the days its value is the mean of); `evidence[]`. Without `to`, the window ends at the newest day held; without `from`, it is the 365 days that end at `to`. A window of at most 366 days has one value a day, a longer one a stored value for each calendar month it touches, dated its first day and covering the whole month held. `heatwave_area_share` has `unit` `%` and `climatology` the baseline; it ends on the day a week before the newest detected one; a month is the mean of its days; it alone has `years[]`: `year` int, `value` number (the mean daily share of the year's detected days, to the newest), `days` int, `last_day` date, `product_state` string, `evidence_id` int. A mean carries the evidence of its last day |
+| 4 | `status` (`open` or `all`)?, `kind`?, `day` date?, `baseline`? | `baseline` string, `state` string, `count` int, `truncated` bool, `open_on` date? (with `status` `open` once a day is detected), `events[]`: `id` string, `baseline` string? (null for an event that no heatwave baseline applies to), `kind` (`marine_heatwave`, `bleaching_alert`, `tropical_cyclone`), `region_id` string?, `region_name` string?, `place_id` string?, `lon` number, `lat` number, `since` date, `until` date?, `day_count` int? (of an open heatwave, to its last day in the event), `area_km2` number? (the largest it has been), `severity_level` int?, `status` (`detected`, `confirmed`, `retracted`), `evidence_id` int. A marine heatwave is open when it is alive on the shown day: `day`, else the day a week before the newest detected one; any other kind is open while it has no `until`. The largest `area_km2` first |
+| 5 | path `event_id`; `baseline`? | Served: `id` string, `baseline` string?, `kind` string, `region_id` string?, `place_id` string?, `lon` number?, `lat` number?, `since` date, `until` date?, `day_count` int? (of an open event, to its last day in the event), `severity_level` int?, `status` string, `evidence_id` int, `state` string, `counterpart_id` string? (the event under the other baseline; RFC-014), `peak_anomaly` number?, `peak_day` date?, `area_km2` number?, `method_version` string, `merged_into` string?, `split_from` string?, `evidence[]`. Also served: `region_name` string? (null: no region is named), `as_of` date?, `climatology_evidence_id` int?, and `days[]` from 2020, the lead-in first: `day` date, `anomaly` number, `threshold` number, `err` number?, `in_event` bool, `evidence_id` int. Proposed, not served, as their tables do not exist: `verification[]`: `at` date, `status` string, `source` string?; `corrections[]`: `at` date, `field` string, `old` string, `new` string, `reason` string |
 | 6 | `limit` int?; `baseline`? | `baseline` string, `state` string; `changes[]`: `baseline` string?, `at` datetime, `kind` (`ingest`, `event_detected`, `correction`), `dataset_id` string?, `source_period` string?, `count` int?, `event_id` string?, `region_name` string?, `day_count` int?, `status` string? |
-| 7 | path `place_id`; `baseline`? | Served: `baseline` string, `as_of` date?, `surface_temperature` number?, `surface_anomaly` number? (the day file's cell at the place's position, so the panel and the cursor agree), `surface_climatology` string?, `surface_err` number?, `surface_state` string, `surface_dataset_id` string, `surface_evidence_id` int?, `surface_cell` (`lon`, `lat`: the centre of the cell read)?, `surface_offset_km` number? (null for the place's own cell), `surface_reason` (`inland`)?, `evidence[]`. Proposed, not served: `bottom_temperature` number?, `bottom_state` string?, `bottom_evidence_id` int?, `protected` bool?, `protected_state` string?, `protected_evidence_id` int?, `event_ids` string[], and an optional group `heatwave` for the heatwave state at the place. A block with no source or unread terms has none of its fields (D19) |
+| 7 | path `place_id`; `baseline`? | Served: `baseline` string, `as_of` date?, `surface_temperature` number?, `surface_anomaly` number? (the day file's cell at the place's position, so the panel and the cursor agree), `surface_climatology` string?, `surface_err` number?, `surface_state` string, `surface_dataset_id` string, `surface_evidence_id` int?, `surface_cell` (`lon`, `lat`: the centre of the cell read)?, `surface_offset_km` number? (null for the place's own cell), `surface_reason` (`inland`)?, `evidence[]`. `heatwave`? (absent while nothing is detected under `baseline`): `state`, `baseline`, `as_of` date? (the newest detected day), `in_heatwave` bool?, `since` date?, `days` int?, `category` int? (on `as_of`), `highest_category` int?, `offset_km` number? (null for the place's own cell), `evidence_id` int? (its record is in `evidence[]`), `reason` (`no_sea_cell`, `not_computed`)?. Proposed, not served: `bottom_temperature` number?, `bottom_state` string?, `bottom_evidence_id` int?, `protected` bool?, `protected_state` string?, `protected_evidence_id` int?, `event_ids` string[]. A block with no source or unread terms has none of its fields (D19) |
 | 8 | path `place_id`; `baseline`? | `baseline` string, `state` string; `entries[]`: `day` date, `kind` string (`event`, or the kind of the curated record, as `mission` or `asset`), `ref_id` string, `evidence_id` int? (null for a curated entry), `precision` (`year`, the only value; the field is absent when `day` is a day); `evidence[]` |
 | 9 | `place_id` string[]? (capped) | `places[]`: `place_id` string, `records` int, `as_of` date, `state` string, `evidence_id` int[] |
 | 10 | `bbox` string? | `state` string; `floats[]`: `platform_id` string, `profiled_at` datetime, `lon` number, `lat` number, `evidence_id` int; `truncated` bool; `evidence[]`. Proposed, not served: `zoom` int? and `cells[]`, as no zoom below which floats are grouped and no cell size is fixed; `max_depth_m` number?, as the profile index carries no depth |
@@ -614,9 +635,9 @@ As the code serves them. A 404 body is `{"detail": ...}`.
 | # | Behaviour |
 |---|---|
 | 1 | The newest day held of the band `global-60`. `delta` is that value less the value seven days earlier, null when that day is not held. `baseline` is checked (another value is 422) and echoed, and chooses nothing. With the dataset not cleared, `figures` is empty; cleared and with no day held, each figure has a null `value` and `state` `unavailable`. `state` is RFC-001's rule for daily sources, asking the runs of `oisst.aggregate` (`series-build`), the job that writes the series |
-| 2 | An unknown `series_id`, or the dataset not cleared, is 404; `to` before `from` is 422. No point gives `state` `unavailable`. A window that holds the newest day has the state of that day, `current` or `late`; a window wholly before it is `current`. A day's answer carries one evidence record for each point, about 650 bytes a day |
+| 2 | An unknown `series_id`, or the dataset not cleared, is 404; `to` before `from` is 422. No point gives `state` `unavailable`. A window that holds the newest day has the state of that day, `current` or `late`; a window wholly before it is `current`. A day's answer carries one evidence record for each point, about 650 bytes a day. `heatwave_area_share` with nothing detected is answered with no points, `unavailable` |
 | 5 | `baseline` is checked (another value is 422) and chooses nothing: an event's id carries its baseline, so a shared link works without it. A retracted event is answered, `status` `retracted`. An id that is unknown, or whose dataset is not cleared, is 404. `state` is always `current`: `late` waits for a run record (RFC-001). `place_id` is the first place by id that has a relation to the event's region, which differs from §contracts/curated-import; see there |
-| 7 | The surface group of the newest day held, read from that day's file. A place on a sea cell of the grid reads its own cell. One on a land cell reads the sea cell whose centre is nearest its position, within 30 km, and says how far in `surface_offset_km`; with none within 30 km `surface_state` is `unavailable`, `surface_reason` `inland` and every value null. No day held is `unavailable` with a null `surface_reason`. A place with no position, or the dataset not cleared, is answered with `baseline` and an empty `evidence[]` and no other field. An unknown id is 404. `state` is RFC-001's rule for daily sources, asking the runs of the jobs that write day files, as routes 26 and 27 do. `baseline` is checked and echoed, and chooses nothing. Daily class, `ETag` and 304; 503 when the database or the day file cannot be read |
+| 7 | The surface group of the newest day held, read from that day's file. A place on a sea cell of the grid reads its own cell. One on a land cell reads the sea cell whose centre is nearest its position, within 30 km, and says how far in `surface_offset_km`; with none within 30 km `surface_state` is `unavailable`, `surface_reason` `inland` and every value null. No day held is `unavailable` with a null `surface_reason`. A place with no position, or the dataset not cleared, is answered with `baseline` and an empty `evidence[]` and no other field. An unknown id is 404. `state` is RFC-001's rule for daily sources, asking the runs of the jobs that write day files, as routes 26 and 27 do. `baseline` is echoed and chooses the `heatwave` group, read from the place's row of `ocean_place_heatwave`; `state` there is RFC-001's rule on the newest detected day, asking the runs of `heatwave.detect`. Daily class, `ETag` and 304; 503 when the database or the day file cannot be read |
 | 8 | A curated entry is every record with a relation to the place. Its day is the relation's `on`, else the record's `date_start`, which is 1 January of its `start_year`; an entry dated from a year carries `precision: "year"`, and no other entry has the field (D91). With neither it is not listed. Every mission and asset file carries a `start_year` (§contracts/curated-files). An event is one whose `region_id` is a region the place has a relation to, of the chosen baseline or none, not retracted, of a cleared dataset; `other_region_ids` and `merged_into` are not read, and the vocabulary has no relation from a place to a region, so no real event is listed either. At most 200 entries, the newest kept, with no `truncated` field. 404 for an id with no place record; 503 when the database is unreachable. `state` is always `current` |
 | 10 | Each float held, at the position of its latest profile: the newest in the index last loaded, within the 30 days that end at that index's newest profile. Without `bbox`, the whole world. A `bbox` that is not four numbers in range, with `south` below `north` and `west` other than `east`, is a 422 with `no-store`. At most 6,000 floats, newest profile first, with `truncated`; the fleet is about 4,000 (BA-03 §1.5). `evidence[]` is the one record of the index file, and empty where the box holds no float. With the dataset not cleared, or no float held, `floats` is empty and `state` `unavailable`. Otherwise `state` is RFC-001's rule for daily sources on the newest profile held, wherever the box is, asking the runs of `argo.index` (`argo-index`). Daily class, `ETag` and 304; 503 as route 26 |
 | 14 | §contracts/point-lookup. At most 50 areas, lowest id first, with no `truncated` mark. `state` is `unavailable` when no area of a cleared dataset is held at all, else `current`, so an empty list means no area here only where there are areas to look in. `public, max-age=3600, s-maxage=86400` |
@@ -741,9 +762,11 @@ one Bathys deployment nothing.
 | `ocean_region` | Named seas, reef regions, global and Arctic areas. Built with one row, the global band `global-60` (all sea cells from 60° S to 60° N) | the migration writes `global-60`; `regions.load`, proposed, the others | 4, 5 | Built |
 | `ocean_region_value` | Daily and monthly values per region | `oisst.aggregate` (`series-build`); proposed also `heatwave.detect`, `crw.daily`, `seaice.daily` | 1, 2 | Built |
 | `ocean_event` | Heatwaves, under each baseline; bleaching alerts, storms | `heatwave.detect`, `crw.daily`, `ibtracs.update`; today only test data | 1, 4, 5, 7, 8, 23, 24 | Built |
-| `ocean_event_day` | An event day by day, with its lead-in | `heatwave.detect` | 5 | Proposed |
+| `ocean_event_day` | An event day by day, with its lead-in | `heatwave.detect` | 4, 5 | Built |
 | `ocean_climatology` | The mean and threshold grids of each baseline, one row per day of year (RFC-014), computed from the baseline years read once (D94; RFC-003 §4; O104) | `heatwave.climatology` (`heatwave-climatology`) | 5 | Built |
-| `ocean_detection_day` | The state and label grids of one detected day under one baseline (RFC-014) | `heatwave.detect` | the next day's detection | Proposed |
+| `ocean_detection_day` | One detected day under one baseline: the share of the ocean in a heatwave, its area and the count of strong areas alive; the state and label grids are files (RFC-014) | `heatwave.detect` | 1, 2, 4, 5, 7, 8, and the next day's detection | Built |
+| `ocean_event_place` | The places a detected heatwave was found at | `heatwave.detect` | 4, 5, 8 | Built |
+| `ocean_place_heatwave` | Each place's own cell on the newest detected day, under each baseline | `heatwave.detect` | 7 | Built |
 | `ocean_event_status` | Verification history | jobs, operator | 5, 6 | Proposed |
 | `ocean_correction` | Corrections shown on a record | operator | 5, 6 | Proposed |
 | `ocean_curated_record` | Keys of curated records | `curated-import` | 8; 7 and the record-count step | Built |
@@ -772,7 +795,9 @@ and every other column is not null. A proposed table's row is a proposal.
 | `ocean_event` | **`baseline`** (text; empty where no heatwave baseline applies, D37), **`event_id`** (text, unique across baselines), `kind` (text), `region_id` (text?), `other_region_ids` (json?), `started_on` (date), `ended_on` (date?), `severity_level` (smallint?), `status` (text), `peak_anomaly` (float?), `peak_on` (date?), `area_km2`, `lon`, `lat`, `min_lon`, `min_lat`, `max_lon`, `max_lat` (float?), `merged_into`, `split_from`, `counterpart_id` (text?), `method_version` (text), `evidence_id` (int). Proposed (RFC-014): the region is a name, not part of the key, `counterpart_id` is the event under the other baseline, and ids are assigned once, in lower-case letters, digits and hyphens; no job assigns any yet |
 | `ocean_event_day` | **`event_id`**, **`day`**, `anomaly`, `threshold` (float), `in_event` (bool; false in the lead-in), `area_km2` (float?), `err_mean` (float?, D36), `evidence_id` |
 | `ocean_climatology` | **`method_version`**, **`baseline`** (text, D37), **`doy`** (smallint, 1 to 366 in a leap year's numbering, so 29 February is 60), `percentile` (smallint), `file_name`, `sha256` (text; the smoothed grids that detection reads), `unsmoothed_file_name`, `unsmoothed_sha256` (text?; the grids before smoothing, null for day 60, which has none), `built_at` (timestamptz), `evidence_id` (int). One row holds both stages, so the key stays one day of one baseline and another smoothing width rewrites only the smoothed pair |
-| `ocean_detection_day` | **`method_version`**, **`baseline`** (text, D37), **`day`** (date), `product_state` (text?), `file_name`, `sha256`, `evidence_id`. Proposed (RFC-014) |
+| `ocean_detection_day` | **`method_version`**, **`baseline`** (text, D37), **`day`** (date), `product_state` (text?), `file_name`, `sha256`, `area_km2`, `share_percent` (float, over 60° S to 60° N), `events_open` (int), `evidence_id` |
+| `ocean_event_place` | **`event_id`**, **`place_id`**, `first_day`, `last_day` (date) |
+| `ocean_place_heatwave` | **`place_id`**, **`baseline`**, **`method_version`**, `as_of` (date), `started_on` (date?; null when not in a heatwave), `days` (int), `category`, `highest_category` (smallint?), `offset_km` (float), `evidence_id` |
 | `ocean_event_status` | **`id`**, `event_id`, `at` (timestamptz), `status`, `source` (text?), `evidence_id` (int?) |
 | `ocean_correction` | **`id`**, `subject_kind`, `subject_id` (text), `at` (timestamptz), `field`, `old`, `new`, `reason` (text) |
 | `ocean_curated_record` | **`kind`** (the folder), **`id`** (the file's slug), `subkind` (text, the file's `kind`), `lon`, `lat` (float?), `geometry` (json?), `min_lon`, `min_lat`, `max_lon`, `max_lat`, `depth_m` (float?), `position_precision` (text?), `date_start`, `date_end` (date?), `record_hash` (text), `import_id` (int, the run that last wrote the row), `external_id` (text?, to match a provider's record). The platform's id, a second key (D41; `platform_id` in the file), gets a column when a query reads it, and none does yet (RFC-004). `date_start` and `date_end` are 1 January of the file's `start_year` and 31 December of its `end_year`; `date_end` is null where the entry is running or states `end_year_unknown`. Every mission and asset file carries a `start_year`; no import of those files has been run since they were added (not verified on any database). A place with `position` gets `lon` and `lat`. `depth_m` holds an asset's `depth`, what it is rated for, where it is meant as how deep a place lies |
@@ -785,7 +810,7 @@ and every other column is not null. A proposed table's row is a proposal.
 | `ocean_month_item` | **`source`**, **`id`** (the provider's record id), `kind`, `on` (date), `label` (text), `old`, `new` (text?), `lon`, `lat` (float?), `url`, `atlas_kind`, `atlas_id` (text?), `evidence_id`. Proposed, and provisional until each provider's record is read |
 | `ocean_run` | **`id`** (int), `job` (text), `dataset_id` (text?), `scheduled_for` (timestamptz), `attempt` (int), `started_at` (timestamptz), `finished_at` (timestamptz?), `status` (text, `running`, `succeeded`, `failed` or `stale`, checked by the table), `source_period` (text), `records_written` (int, default 0), `error` (text?), `newest_value_day` (date?, the newest day of the job's own data held when the run ended, null for a job with no dated values; for the `state` of D35), `platform_run_id` (text?). Unique on `job`, `scheduled_for`, `attempt`, `source_period`. Which columns stay when the job moves to the platform's worker is decided then: what its record does not carry (§contracts/scheduled-jobs) |
 
-Listed here and backed by no table: `ocean_event_day`, `ocean_detection_day`, `ocean_event_status`,
+Listed here and backed by no table: `ocean_event_status`,
 `ocean_correction`, `ocean_sighting`, `ocean_place_record` and
 `ocean_month_item`.
 
@@ -1360,10 +1385,11 @@ which means nothing for Bathys. With it, `/api/health` logs two warnings while
 - answers every address under `/atlas/event/` with the one event shell, until
   the tags of §contracts/event-share-picture change that rule;
 - says how long each static file may be kept: a year and `immutable` for the
-  files whose name changes with their content (`/_app/immutable/`,
-  `/search/words/`, `/search/passages/`); an hour, and a day more while it asks
-  again (`stale-while-revalidate`), for `/media/`, `/fonts/`, `/cesium/` and the
-  base map's tiles; `no-cache` for everything else. The API's own cache headers
+  files whose address changes with their content (`/_app/immutable/`,
+  `/search/words/`, `/search/passages/`, and the Globe engine's files under
+  `/cesium/{version}/`); an hour, and a day more while it asks again
+  (`stale-while-revalidate`), for `/media/`, `/fonts/` and the base map's
+  tiles; `no-cache` for everything else. The API's own cache headers
   pass through unchanged;
 - serves the `.br` and `.gz` copies the build writes beside each text file;
 - answers an unknown address with status 404 and the site's `404.html`.
@@ -1600,7 +1626,9 @@ without WebGL. (BA-04 §10.1.)
 
 The mobile Lighthouse score is the gating performance metric. The
 gating device is a mid-range Android phone in Chrome. The globe module
-is lazy-loaded and capped at 1.5 MB gzipped. (BA-04 §10.2; ADR-001.)
+is lazy-loaded and capped at 1.5 MB gzipped. (BA-04 §10.2; ADR-001.) On
+2026-12-26 the built engine chunk is 1.03 MB gzipped, and 1.31 MB with the
+workers and data files a first visit loads; no check holds the cap.
 
 ### decompression-tests
 
@@ -1623,7 +1651,7 @@ BA-04 §2.
 
 | Area | Choice | Status | Record |
 |---|---|---|---|
-| Globe and explorer engine | CesiumJS, no Cesium ion | Locked | ADR-001 |
+| Globe and explorer engine | CesiumJS, no Cesium ion: `cesium` 1.148.1, Apache-2.0, pinned exactly (`web/package.json`) | Locked; in place | ADR-001 |
 | Web framework | SvelteKit 3.7 with its static adapter 4.0, Svelte 5.63, its Vite plugin 7.4, Vite 8.4, TypeScript 6.0: the stack of the sister project Orrery, no longer at its major versions (`web/package.json`, which asks for Node 22.17 or later of the 22 line, 24, or 26 and later; CI runs Node 24). The spike ran on SvelteKit 2.70 and Vite 5.4 | Locked (framework); in place | BA-04 §2.1; D23, D89; RFC-017 steps 3 and 4 |
 | Client state | Svelte runes; display modes as an attribute on the root element | Locked | BA-04 §2.4 |
 | Page rendering | Prerendered from authored files; panels call own-origin routes | Locked | ADR-013 |
@@ -1688,12 +1716,12 @@ used.
 | RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.12 | ADRs (pending) | Part 1, the static site | none |
 | RFC-008 | Guided tours and narration | Draft v0.6 | ADRs (pending) | After V1 | none |
 | RFC-009 | Usage analytics | Draft v0.5 | ADR (pending) | Part 1, the static site | none |
-| RFC-010 | Places of interest on the Globe | Draft v0.9 | ADRs (pending) | Part 3, the Globe | none |
-| RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.9 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
+| RFC-010 | Places of interest on the Globe | Draft v0.10 | ADRs (pending) | Part 3, the Globe | none |
+| RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.10 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
 | RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.9 | ADR (pending) | Part 1, the static site | none |
 | RFC-013 | Translation at build time | Draft v0.5 | ADR (pending) | After V1 | none |
 | RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.13 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
-| RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.11 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
+| RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.12 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-016 | Development and operations | Draft v0.11 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.8 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.5 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
@@ -1755,6 +1783,13 @@ RFC row here.
 
 ## Changelog
 
+- v0.33 · 2026-12-26 · The Globe is built: §components/globe-engine names the engine's version and how it is used,
+  §components/day-file-reader is new, §contracts/route-table routes 25 to 27 are called, §stack and
+  §constraints/performance-gate carry the pin and the measured size.
+- v0.32 · 2026-12-26 · Marine heatwaves as three layers (D163, D175): the command `heatwave-detect`; the table
+  `ocean_place_heatwave`, with `ocean_detection_day`, `ocean_event_day` and `ocean_event_place` marked built;
+  `heatwave_area_share` on routes 1 and 2, `open_on` and `area_km2` on route 4, the day count of an open event on
+  routes 4 and 5, the `heatwave` group on route 7; what Home, Pulse, an event's page and "Here today" show.
 - v0.31 · 2026-12-26 · §components/picture-ladder: smaller WebP copies of the served pictures and the manifest of
   their sizes.
 - v0.30 · 2026-12-26 · §contracts/public-posture: cache lifetimes, the build's compressed copies and the

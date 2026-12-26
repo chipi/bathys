@@ -1,6 +1,6 @@
 # UXS-005 — Pulse and an event's page
 
-> **Status** · Draft v0.4 · 2026-12-25  
+> **Status** · Draft v0.5 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/pulse.html`, `event.html`, `mockup.js`,
 > `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/pulse · IA §url-structure · IA §shell-regions · IA §state-persistence ·
@@ -185,8 +185,28 @@ Static appearance per state. No timing and no transitions.
 - [ ] No console errors, and no horizontal scroll at 390px.
 - [ ] Each of the eight states above that is drawn matches the mock-up.
 
+## As built
+
+Marine heatwaves are shown in two sections under the figures and the chart (D175), in place of the events table. No
+part of this has been verified against the mock-up, which draws neither.
+
+- "Marine heatwaves": the share of the ocean a week back as one figure with its baseline and the link to the
+  baselines article, beside the same chart as the temperature's, in per cent, over the range chosen above, with no
+  switch of series. From 900px the figure stands left of the chart; below, the chart comes first.
+- "Strong heatwave areas": a line saying that moderate heatwaves are not listed and why; a stamp with the state mark,
+  the day, the baseline, dataset and credit; the count; then one row for each area, the largest first: its centre in
+  degrees in mono 0.95rem, and under it in the stamp style "Since date · days · peak area · category". A row is one
+  link of at least 44px to the event's page. Ten rows show; the rest open from a summary.
+- Its states: loading; none ("No strong heatwave area on" the day); late (the mark, and "Newer days are not in
+  yet."); unavailable; failed, with "Try again".
+- An event's page names the area by its centre, then the place it was found at, then one ruled row each for status,
+  since, last day or "Still going", days, peak area, category, peak warmth, peak day, centre, baseline and method,
+  and the stamp and source. No chart, verification, corrections or related box.
+- No baseline switch: both pages show 1982–2011.
+
 ## Changelog
 
+- v0.5 · 2026-12-26 · "As built": the share, the list of strong heatwave areas and the event page (D175).
 - v0.4 · 2026-12-25 · The title line and the range reach back to 2020, not 1981 (D93). Open: O110. An event already
   running when the days held begin is not drawn (D94).
 - v0.3 · 2026-12-25 · The state mark on dated values (D35); the baseline switch on both pages, 1982–2011 by default

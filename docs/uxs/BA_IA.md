@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.17 · 2026-12-26  
+> **Status** · v0.18 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -78,26 +78,21 @@ waits for a position source (D19). Its visual contract is UXS-010.
 
 ### globe
 
-A full-viewport globe under the top bar. A press on something on the
-globe opens a small card: a picture where there is one, its kind, its name and one line. The
-card's button opens the entry's Atlas panel over the Globe, the same
-panel the catalogue uses; there is no separate side panel (D17). The
-card of an event leads to the event's page instead. A second link, "Show
-all", turns on the card's layer and shows only where that layer is live in
-V1 (D57). "Go below the surface" takes the view under the sea surface to the
-seafloor. A layer panel, view controls (zoom, reset, north up, relief), six
-buttons for the sides of the planet and a time scrubber from 2020 to today
-stand around it (D32). On a phone the source under each layer switch stays
-visible. The layers are grouped as Highlights, Now, Life,
-Seafloor and places, and Vessels and instruments; the single list of
-layers is BA-04 §3.1. A layer with no source is absent (D19); a switch
-with nothing to draw at the current height or depth says so. V1 shows the
-wrecks, reefs and vents that have Atlas entries; the bulk layers and
-walk-around 3D models come after V1 (D29). Surface currents and chlorophyll
-are global daily layers, once their terms are read; the water column comes
-after V1 (D30). The time control covers the days from 2020, loaded before
-release; the long record is V2 (D93). There is no guided tour (D18). The Globe has no
-footer.
+A full-viewport globe under the top bar. A press on a place's point opens a small card: a picture where
+there is one, its kind, its name and one line. The card's button opens the entry's Atlas panel over the
+Globe, the same panel the catalogue uses; there is no separate side panel (D17).
+
+As built: the places that have a position, as points; two day layers, sea surface temperature and the
+difference from 1971-2000, one at a time and both off at start, with a legend and a read-out of a tapped
+sea square; a time bar over the days held from 2020 (D93) while a layer is on; six buttons for the sides
+of the planet (D32), zoom, reset and north up. Where the globe cannot be drawn, the same page lists the
+places and draws the day as a flat map. There is no guided tour (D18) and no footer; the credit line
+ends with About and Privacy.
+
+For later in V1 or after it: highlights with "Show all" where the layer is live (D57), the descent below
+the surface and the relief factor, and further layers. A layer with no source is absent (D19). V1 shows
+the wrecks, reefs and vents that have Atlas entries; bulk layers and walk-around 3D models come after V1
+(D29), as does the water column (D30). The long record is V2 (D93).
 
 ### pulse
 
@@ -291,7 +286,10 @@ State carried in a query on those addresses:
 | Query | Meaning | Where |
 |---|---|---|
 | `img={n}` | The gallery is open at picture n | A catalogue or entry address (RFC-007) |
-| `hero={id}` | A highlight's card is open | The Globe |
+| `hero={id}` | A place's card is open | The Globe |
+| `panel=on` | With `hero`: the place's Atlas panel is open over the Globe | The Globe |
+| `date=YYYY-MM-DD` | The day shown, where it is not the newest held | The Globe |
+| `layer=anom` | With `date`: the difference layer; absent means temperature | The Globe |
 | `lens=on` | The Science Lens is on; links keep it | Any address |
 | `baseline=1991-2020` | The reader's heatwave baseline; absent means 1982-2011 (D59; the name is TA's proposal) | Pulse, an event's page, the Globe |
 
@@ -302,9 +300,9 @@ address of `vessels.html?id=alvin` is `/atlas/asset/alvin`, and of
 An address into the former single Science page, `/science#{id}` for a science section or science article, goes to
 that page (the mock-up does this in `science.js`; RFC-015). The zone and glossary fragments stay on the landing.
 
-The panel opened over the Globe (D17) has no address of its own yet:
-open, and not in the register. No tour state is in any address in V1
-(D18).
+A Globe address with `date` draws that day; with no `date` the Globe opens with no layer on.
+Opening the panel adds a step to history, so that Back closes it; a shared panel address adds none.
+The view and the zoom are not in the address. No tour state is in any address in V1 (D18).
 
 ## shell-regions
 
@@ -315,16 +313,17 @@ The persistent regions of the shell, and where each sits.
 | Global bar | Top | Every page |
 | Phone bar | Fixed to the bottom, below 900px | Five items |
 | More sheet | Just above the phone bar | Science, Sources and credits, About this project, Privacy (D10, D44) |
-| Footer | End of the page | One line on Bathys, the licences, then two rows of links: Sources and credits, Credits, Colophon, Library; About this project, Privacy, Source code. No report link (D9). Not on the Globe |
+| Footer | End of the page | One line on Bathys, the licences, then two rows of links: Sources and credits, Credits, Colophon, Library; About this project, Privacy, Source code. No report link (D9). Not on the Globe, whose credit line ends with About and Privacy |
 | Search dialog | Over the page | §navigation |
 | Language menu | Under the language button | After V1 (D26). The fourteen languages, each in its own name |
 | Lens note | Bottom right, 360px, from 900px up; across the screen above the phone bar below | Only while the Lens is on: the count of notes, the term, two sentences from the glossary, one link to the science article or term, Previous and Next, a close button (UXS-003) |
 | Evidence drawer | From the right, 420px wide, from 900px up; from the bottom below | Claim, observation, source |
 | Entry panel | Right edge, 520px; the whole screen below 600px | Atlas catalogues (UXS-002), and over the Globe behind a scrim (D17) |
-| Globe card | Bottom left of the globe, 360px; across the screen below 700px | A picture, kind, name, one line, one button into the entry's panel or the event's page, and, where the layer is live in V1, a "Show all" link that turns it on (D17, D57; UXS-004) |
-| Layer panel | Left, 270px; in the page flow below 900px | Globe only |
-| View controls | Top of the Globe | Altitude, go below the surface, zoom, reset, north up, relief |
-| Time scrubber | Bottom edge of the Globe; in the page flow below 900px | 2020 to today (D93), with 1 y, 10 y and All ranges as the mock-up draws them; which ranges hold on so short a record is open (O110) |
+| Globe card | A corner of the globe's stage that misses its point, 360px; across the screen below 700px | A picture, kind, name, one line and one button into the entry's panel (D17; UXS-004) |
+| Layer switches | At the start of the Globe's toolbar; a row of their own below 1280px | Globe only |
+| Legend column | Left of the globe; after the first screen below 900px | The read-out and the legend of the drawn day |
+| View controls | The Globe's toolbar | Height, the six views, zoom, reset, north up |
+| Time bar | Under the globe while a layer is on | The held days from 2020 (D93), by step, month, date picker and slider; no play button and no ranges (O110) |
 | Gallery | Over the page | Opens a picture large, with its credit |
 
 The mock-up has no depth indicator on the right edge, which BA-05 §6.1
@@ -343,13 +342,14 @@ What state is shared across surfaces and what survives a visit.
   position in sessionStorage until the tab closes (D141).
   State that must survive a reload or a share lives in the address
   (§url-structure).
-- The open Atlas entry, the open gallery picture, a Globe highlight and
-  whether the Science Lens is on are in the address. The address is
-  replaced, not added to history, as each changes.
+- The open Atlas entry, the open gallery picture, the Globe's open card,
+  panel and past day, and whether the Science Lens is on are in the address.
+  The address is replaced, not added to history, as each changes; opening
+  the panel over the Globe is the one step it adds.
 - `lens=on` follows the links a reader takes, so the Lens stays on from
   page to page until it is turned off.
-- Catalogue filter, view and panel tab, Globe layers, zoom and time are
-  not in the address and reset on reload.
+- Catalogue filter, view and panel tab, the Globe's view, zoom and its
+  layer on the newest day are not in the address and reset on reload.
 - The depth register follows the page; it is not user state.
 - The time cursor is one state, shared by the Globe and data stories.
 - The instruments on Science save nothing.
@@ -366,7 +366,7 @@ How a visitor arrives.
 | Entry | Lands on | Typical next step |
 |---|---|---|
 | The site root or the wordmark | Home | Search, the Globe, the ocean today |
-| A shared Globe address | The Globe, with the highlight's card where one was open | The entry's panel, a layer, the descent |
+| A shared Globe address | The Globe, with the card, panel or day it names | The entry's panel, a layer |
 | A shared Atlas address | The entry's own page, shown as the panel | Linked entries, its feature article |
 | A shared picture address | The entry with the picture open | The rest of the gallery, the entry |
 | An address with `lens=on` | That page with the Lens on | A note, its science article |
@@ -517,6 +517,9 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.18 · 2026-12-26 · §surfaces/globe: the Globe as built and what is left for later. §url-structure: `panel`,
+  `date` and `layer`; the panel over the Globe has an address. §shell-regions: the Globe's card, switches, legend
+  column, view controls and time bar. §state-persistence and §entry-points follow.
 - v0.17 · 2026-12-26 · About this project (`/about`) and Privacy (`/privacy`): §surfaces, §url-structure,
   §shell-regions (two rows of links in the footer, four in the "More" sheet) and §surface-map.
 - v0.16 · 2026-12-26 · §surfaces/stories: a fourth collection, "Life in the sea" (D185).
