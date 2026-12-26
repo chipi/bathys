@@ -1,6 +1,6 @@
 # RFC-014 — Sources: each dataset, what is fetched, how often, into which table
 
-> **Status** · Draft v0.12  
+> **Status** · Draft v0.13  
 > **TA anchor** · TA §components/ocean-extension · TA §components/raw-store · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/dataset-snapshot · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-011](RFC-011-tiles.md), [RFC-017](RFC-017-the-spike.md), [ADR-011](../adr/ADR-011-v1-scope.md)  
 > **Closes into** · ADR (pending)  
@@ -84,7 +84,7 @@ prototype 02. "Table" names are those of TA §contracts/data-dictionary and
 | Tropical cyclones, NOAA IBTrACS | NCEI files; access to verify | To verify; the mock-up says weekly | `ibtracs.update` | `ocean_event` | 4, 5 | To verify (terms unclear) | Absent until the terms are read (D19) |
 | Arctic sea ice extent, NSIDC Sea Ice Index | To verify | Daily | `seaice.daily` | `ocean_region_value` | 1 | To verify | Absent until the terms are read (D19) |
 | Named seas, Marine Regions IHO sea areas | One load of the provider's file | Rarely | `regions.load` | `ocean_region` | 4, 5, 6 (names) | Derived values with credit; the shapes are not offered | Yes |
-| Argo float positions | Global profile index, Ifremer GDAC | Daily | `argo.index` | `ocean_float` | 10 | Show: yes, with the acknowledgement and DOI | Yes; on the Globe a layer off by default (D105) |
+| Argo float positions | Global profile index, Ifremer GDAC | Daily | `argo.index` | `ocean_float` | 10 | Show: yes, CC BY 4.0, with the programme's sentence and the DOI (below) | Yes; on the Globe a layer off by default (D105) |
 | Species occurrences, OBIS | OBIS API v3 | Weekly in the mock-up; "on demand" in BA-03 | `obis.occurrences` | `ocean_sighting`, `ocean_place_record` | 9, 11 | Conditional, per dataset. Non-commercial records are shown with the licence named (D16; BA-04 OQ-47) | Yes, licence stored per dataset |
 | Species names, WoRMS | WoRMS REST, when a card is written | On edit | None in V1 | None; names live in the species files | None | Names: yes with credit. Images: non-commercial, share-alike | Yes, as a cited source |
 | Protected areas, WDPA | Monthly bulk download | Monthly | `wdpa.monthly` | `ocean_protected_area`, then tiles | 7, 14; tiles (RFC-011) | Shown on the globe only, never redistributed; no commercial use without written permission | Absent until the provider's current terms are read in full and the reading is written down (D51) |
@@ -101,6 +101,20 @@ prototype 02. "Table" names are those of TA §contracts/data-dictionary and
 | Wreck records | Not chosen | On refresh | None until a record is read | None yet | 12 (waiting) | None read | After V1 (D29) |
 | Vent records | Not chosen; the InterRidge database is a candidate ([backlog](../wip/2026-12-24-build-backlog.md) §7) | On refresh | None until a record is read | None yet | 13 (waiting) | Licence to read | After V1 (D29) |
 | Bottom-water temperature | Not chosen | Unknown | None | None | 7 (the field is left out) | None read | Absent until a source (D19) |
+
+### The Argo credit
+
+The credit is the programme's own sentence, followed by the DOI, as its page
+"Acknowledging Argo" asks (read 2026-12-26; D130): "These data were collected
+and made freely available by the International Argo Program and the national
+programs that contribute to it. (<https://argo.ucsd.edu>,
+<https://www.ocean-ops.org>). The Argo Program is part of the Global Ocean
+Observing System." The DOI is 10.17882/42182, and its landing page at SEANOE
+states the licence, CC BY 4.0. SEANOE's own page words the sentence
+"international Argo project"; the programme's page is the one used. The
+positions come from the live index, which carries no snapshot key, so the bare
+DOI is given with the index's date. The pages as read are in
+[the terms note](../research/2026-12-26-argo-and-oisst-terms.md).
 
 ### How the Argo positions are read
 
@@ -541,6 +555,8 @@ events a day at several minimum areas and the measured size of the grids.
 
 ## Changelog
 
+- v0.13 · 2026-12-26 · The Argo credit: the programme's sentence and the DOI, CC BY 4.0 (D130, and the owner's
+  choice of the programme's wording).
 - v0.12 · 2026-12-26 · The measured time and size of the thresholds in place of the trial's projection; the
   Freshness column as the Sources page draws it.
 - v0.11 · 2026-12-26 · How the Argo positions are read: the profile index alone, the latest placed profile of each
