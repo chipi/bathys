@@ -280,3 +280,51 @@ def test_a_reason_names_only_listed_sources(content: Path) -> None:
     edit(content, "asset/test-sub.json", name_one)
     done = run(content, "--no-source-check")
     assert done.returncode == 1 and "end_year_unknown names source 's99'" in done.stdout
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {"licence": "CC BY 4.0", "licence_id": "CC-BY-4.0"},
+        {"licence": "All rights reserved", "licence_id": "CC0-1.0"},
+    ],
+    ids=["open-licence", "open-id"],
+)
+def test_our_own_photograph_under_an_open_licence_fails(content: Path, fields: dict) -> None:
+    edit(
+        content,
+        "pictures.json",
+        lambda d: d["reef-photo"].update(own=True, author_or_credit="Photo © A. Diver", **fields),
+    )
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1
+    assert "our own photograph is all rights reserved" in done.stdout
+
+
+def test_our_own_photograph_with_all_rights_reserved_passes(content: Path) -> None:
+    def ours(document: dict) -> None:
+        record = document["reef-photo"]
+        del record["licence_url"]
+        record.update(
+            own=True,
+            author_or_credit="Photo © A. Diver",
+            licence="All rights reserved",
+            licence_id="all-rights-reserved",
+        )
+
+    edit(content, "pictures.json", ours)
+    done = run(content, "--no-source-check")
+    assert done.returncode == 0, done.stdout + done.stderr
+
+
+def test_a_picture_by_others_with_all_rights_reserved_fails(content: Path) -> None:
+    edit(
+        content,
+        "pictures.json",
+        lambda d: d["reef-photo"].update(
+            licence="All rights reserved", licence_id="all-rights-reserved"
+        ),
+    )
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1
+    assert "only our own photograph is shown with all rights reserved" in done.stdout

@@ -11,6 +11,7 @@ from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
 SINGLE_FILES = ("glossary", "pictures", "graphics", "order", "lens", "data-views")
+RESERVED = "all-rights-reserved"
 INLINE_LINK = re.compile(r"\[[^\]]+\]\(([^)]*)\)")
 MARKER = re.compile(r"\{ev:([^}]*)\}")
 SOURCED_VALUES = ("start_year", "end_year", "position", "scientific_name")
@@ -126,6 +127,18 @@ def piece_faults(kind, document):
     # A feature article has no list of its own: its sources are its place's.
     if kind != "feature-article" and not document.get("sources"):
         yield "piece", "no source is listed"
+
+
+# Checked always, not only for a release: a wrong licence in a public file is wrong at once.
+def terms_faults(ident, record):
+    photograph = record.get("own") and record["author_or_credit"].startswith("Photo ©")
+    reserved = record["licence_id"] == RESERVED
+    if photograph and not (
+        reserved and record["licence"] == "All rights reserved" and "licence_url" not in record
+    ):
+        yield "licence", f"{ident}: our own photograph is all rights reserved ({RESERVED})"
+    if reserved and not photograph:
+        yield "licence", f"{ident}: only our own photograph is shown with all rights reserved"
 
 
 def picture_faults(ident, record):
@@ -379,6 +392,8 @@ class Check:
 
     def pictures(self, where, document):
         for ident, record in document.items():
+            for group, message in terms_faults(ident, record):
+                self.fault(where, message, group)
             self.release(where, picture_faults(ident, record))
 
     def graphics(self, where, document):
