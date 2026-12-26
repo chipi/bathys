@@ -1,6 +1,6 @@
 # PRD-007 — Sources and credits
 
-> **Status** · Draft v0.5 · 2026-12-26  
+> **Status** · Draft v0.6 · 2026-12-26  
 > **Sources** · BA-02 §2, §9; BA-06; the mock-up (`web/mockup/sources.html`, `credits.html`, `colophon.html`,
 > `library.html`); the owner's decisions D9, D11, D12, D13, D16, D19, D42, D47 to D51; RFC-007; ADR-002, ADR-008  
 > **Audiences** · developer-data-user, student-researcher, curious-non-specialist, diver (PA §audiences)  
@@ -51,9 +51,12 @@ under each, profiles and charts, diagrams, illustrations, writing, fonts and cod
 that the illustrations are generated from written briefs and checked against references, said once for that section
 and without naming a product (ADR-008). No brief is printed, and the record the site serves for a drawing does not
 name the image model either. It is
-also where drafted and translated text is disclosed (ADR-002), and where the site says what it measures about
-its visitors: counts, with no cookies and no personal data. The words a visitor types into search are never sent
-anywhere.
+also where drafted and translated text is disclosed (ADR-002).
+
+**About this project and Privacy.** Two pages beside these in the footer. About says what Bathys is, who makes it
+and under which licences. Privacy says what a visit leaves behind, as the site is built: it is where the site says
+what it measures about its visitors, and any counting comes with no cookies and no personal data. The words a
+visitor types into search are never sent anywhere.
 
 **Library.** Every source Bathys sends a reader to, grouped by kind, so that a reader can look for reports, or
 databases, or operators' own pages. Each comes with its language, the pages it stands on and the date it was last
@@ -123,6 +126,8 @@ so.
 
 ## Changelog
 
+- v0.6 · 2026-12-26 · About this project and Privacy stand in the footer; what the site measures about visitors is
+  said on Privacy, not on the Colophon.
 - v0.5 · 2026-12-26 · "Never redistributes" corrected to what D95 and ADR-016 allow.
 - v0.4 · 2026-12-25 · The chart of the opening scene starts in 2020, as V1's record does (D93).
 - v0.3 · 2026-12-25 · The Library groups sources by kind and Credits lists pictures and datasets (D47); videos and

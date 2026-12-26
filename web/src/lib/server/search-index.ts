@@ -13,6 +13,7 @@ import {
 import { catalogueAddress, KINDS, type CatalogueKind } from '#lib/components/atlas/kinds.ts';
 import { tokens } from '#lib/search/text.ts';
 import type { Group, NamesFile, SearchRecord, WordsFile } from '#lib/search/types.ts';
+import { about, privacy } from '#lib/strings/about.ts';
 import { atlas } from '#lib/strings/atlas.ts';
 import { data } from '#lib/strings/data.ts';
 import { globe } from '#lib/strings/globe.ts';
@@ -242,6 +243,9 @@ function termDocuments(): Document[] {
 	});
 }
 
+const written = (sections: readonly { name: string; paragraphs: readonly string[] }[]) =>
+	sections.flatMap((section) => [section.name, ...section.paragraphs]);
+
 // The pages that are no record's. An event's page is one shell for addresses that no record names.
 function pageDocuments(): Document[] {
 	const colophon = data.colophon;
@@ -268,7 +272,9 @@ function pageDocuments(): Document[] {
 		['/data', data.pages.sources, [sourcesLine(sources().snapshot)]],
 		['/credits', data.pages.credits, [data.credits.line, data.credits.endorsement]],
 		['/colophon', data.pages.colophon, [colophon.line, colophon.summary, ...made]],
-		['/library', data.pages.library, [data.library.line, data.library.original]]
+		['/library', data.pages.library, [data.library.line, data.library.original]],
+		['/about', data.pages.about, [about.line, ...written(about.sections), about.open.licences]],
+		['/privacy', data.pages.privacy, [privacy.line, ...written(privacy.sections), privacy.later]]
 	];
 	return pages.map(([h, t, parts]) => ({
 		g: 'page',

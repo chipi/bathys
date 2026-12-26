@@ -8,7 +8,9 @@ export const data = {
 		sources: 'Sources and credits',
 		credits: 'Credits',
 		colophon: 'Colophon',
-		library: 'Library'
+		library: 'Library',
+		about: 'About this project',
+		privacy: 'Privacy'
 	},
 	sources: {
 		title: 'Sources and credits · Bathys',

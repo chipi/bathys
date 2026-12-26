@@ -3,10 +3,12 @@
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
 	import { shortDay } from '#lib/components/ui/format.ts';
 	import StateMark from '#lib/components/ui/StateMark.svelte';
-	import { data as words, live as liveWords } from '#lib/strings/index.ts';
+	import { data as words, globe, live as liveWords } from '#lib/strings/index.ts';
 	import { sourcesLine, type ShownDataset } from './snapshot.ts';
 
 	const text = words.sources;
+	const maps = globe.credits;
+	const CC_BY = 'https://creativecommons.org/licenses/by/4.0/';
 
 	// `initial` is what a test renders in place of an answer: no request runs on the server.
 	let {
@@ -132,9 +134,34 @@
 	{#if asked.phase === 'failed'}
 		<p><button type="button" class="retry" onclick={() => attempt++}>{liveWords.retry}</button></p>
 	{/if}
+
+	<!-- Every provider's wording in full; the Globe names each and links here. -->
+	<section class="basemap" aria-labelledby="basemap-h">
+		<h2 id="basemap-h">{maps.heading}</h2>
+		<p id="map-gebco">{maps.gebco}</p>
+		<p id="map-nasa">{maps.nasa}</p>
+		<p id="map-eox">{maps.eox} <a href={CC_BY} rel="noopener external">{maps.licence}</a></p>
+		<p id="map-emodnet">
+			{maps.emodnet} <a href={CC_BY} rel="noopener external">{maps.licence}</a>
+		</p>
+		<p id="map-osm">
+			{maps.osm}
+			<a href="https://www.openstreetmap.org/copyright" rel="noopener external">{maps.copyright}</a>
+		</p>
+		<p id="map-cesium">{maps.render}</p>
+	</section>
 </main>
 
 <style>
+	.basemap {
+		margin-block-start: 32px;
+		overflow-wrap: anywhere;
+		font-size: 0.85rem;
+	}
+	.basemap h2 {
+		font-size: 1.3rem;
+		margin-block-end: 8px;
+	}
 	.retry {
 		min-block-size: 44px;
 		padding: 0 14px;

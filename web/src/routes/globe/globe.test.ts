@@ -36,7 +36,8 @@ describe('the Globe page as prerendered', () => {
 
 	it('says how high the reader is, and whose render it is', () => {
 		expect(html).toContain('11,800 km');
-		expect(html).toContain(globe.credits.render);
+		expect(html).toContain('href="/data#map-cesium"');
+		expect(html).toContain(globe.credits.names.cesium);
 	});
 
 	it('names no provider before the manifest is read', () => {

@@ -38,10 +38,12 @@
 	]);
 	const rows = [
 		{ href: '/science', name: shell.bottom.scienceRow, what: shell.bottom.scienceWhat },
-		{ href: '/data', name: shell.bottom.sourcesRow, what: shell.bottom.sourcesWhat }
+		{ href: '/data', name: shell.bottom.sourcesRow, what: shell.bottom.sourcesWhat },
+		{ href: '/about', name: shell.bottom.aboutRow, what: shell.bottom.aboutWhat },
+		{ href: '/privacy', name: shell.bottom.privacyRow, what: shell.bottom.privacyWhat }
 	];
 	const moreHere = $derived(
-		under(path, ['/science', '/data', '/credits', '/colophon', '/library'])
+		under(path, ['/science', '/data', '/credits', '/colophon', '/library', '/about', '/privacy'])
 	);
 
 	afterNavigate(() => {

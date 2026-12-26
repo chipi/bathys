@@ -21,12 +21,40 @@ export const globe = {
 		indopacific: 'Indo-Pacific',
 		africa: 'Africa'
 	},
+	pointName: (name: string, kind: string) => `${name}, ${kind}`,
+	card: { open: 'Open in the Atlas', close: 'Close' },
+	layers: {
+		heading: 'Layers',
+		sst: 'Sea temperature',
+		anom: 'Difference from normal',
+		anomYears: '(1971 to 2000)',
+		source: 'OISST v2.1'
+	},
+	readout: {
+		tap: 'Tap the sea to read a value.',
+		land: 'Land: this map holds values of the sea only.',
+		sst: 'Sea surface temperature',
+		anom: 'Difference from normal (1971–2000)',
+		ice: (percent: number) => `Ice cover ${percent}%`,
+		square: 'For the sea surface over a square about 25 km across.'
+	},
 	noWebgl:
 		'This browser cannot draw the globe, which needs WebGL 2. Every other page works without it.',
 	failed: 'The globe could not be drawn. Reload the page to try again.',
 	credits: {
+		// The line on the Globe names each maker; the wordings below it are on the sources page.
+		names: {
+			gebco: 'GEBCO',
+			nasa: 'NASA Earth Observatory',
+			eox: 'EOxCloudless',
+			emodnet: 'EMODnet',
+			osm: '© OpenStreetMap contributors',
+			cesium: 'CesiumJS'
+		},
+		heading: 'The base map of the Globe',
+		licence: 'CC BY 4.0',
+		copyright: 'OpenStreetMap copyright page',
 		render: 'Our render, drawn with CesiumJS.',
-		sources: 'Sources',
 		gebco:
 			'GEBCO Compilation Group (2026) GEBCO 2026 Grid (doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa). Not for navigation.',
 		nasa: 'Land: NASA Earth Observatory, Blue Marble: Next Generation (July 2004).',

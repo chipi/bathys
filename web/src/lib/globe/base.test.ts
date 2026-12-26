@@ -21,19 +21,14 @@ describe('the base map of the kept tiles', () => {
 		]);
 	});
 
-	it('credits the makers in their own words', () => {
-		const credits = text(readManifest(manifest)!);
-
-		for (const wording of [
-			'GEBCO Compilation Group (2026) GEBCO 2026 Grid',
-			'NASA Earth Observatory',
-			'EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)',
-			'This data product was created by EMODnet',
-			'© OpenStreetMap contributors',
-			'ODbL'
-		]) {
-			expect(credits).toContain(wording);
-		}
+	it('names each maker in a word or two, linked to its full wording', () => {
+		expect(readManifest(manifest)?.credits).toEqual([
+			{ text: 'GEBCO', href: '/data#map-gebco' },
+			{ text: 'NASA Earth Observatory', href: '/data#map-nasa' },
+			{ text: 'EOxCloudless', href: '/data#map-eox' },
+			{ text: 'EMODnet', href: '/data#map-emodnet' },
+			{ text: '© OpenStreetMap contributors', href: 'https://www.openstreetmap.org/copyright' }
+		]);
 	});
 
 	it('names EOX only where a region holds its imagery', () => {

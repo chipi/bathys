@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.16 · 2026-12-26  
+> **Status** · v0.17 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -21,7 +21,8 @@ Science, and Sources and credits (labelled "Data" in the bar, at
 `/data`). A seventh, the Lab, has no item in V1 and returns with the
 decompression simulator (D44). In front of them stands Home, the platform's
 front screen, reached by the wordmark and not one of them. Three footer pages,
-Credits, Colophon and Library, belong to Sources and credits.
+Credits, Colophon and Library, belong to Sources and credits; two more, About this project and Privacy, belong
+to no surface.
 
 The Atlas is where an object's facts live once. The Globe, Pulse,
 Stories and search all open Atlas entries.
@@ -181,6 +182,13 @@ and carry none of the link audit's codes; Credits lists pictures and
 datasets with licence and credit (D47). The mock-up's Library groups by
 source and its Credits lists images and text.
 
+### about and privacy
+
+Two pages of the footer that belong to no surface. **About this project** says what Bathys is, why it exists,
+where its numbers come from, where it stands, who makes it and under which licences, and links the source
+code. **Privacy** says what a visit leaves behind, only of the site as it is built. Neither is in the
+mock-up.
+
 ## topbar-patterns
 
 ### global-bar
@@ -198,8 +206,8 @@ shift register with the content and it scrolls away with the page. Below
 
 Below 900px a fixed bar of five, each an icon over its label: Globe,
 Pulse, Stories, Atlas, More. More opens a short sheet above the bar with
-two rows, Science, and Sources and credits, each with a line on what it
-holds (D10, D44). More is marked current on those pages and on
+four rows, Science, Sources and credits, About this project and Privacy,
+each with a line on what it holds (D10, D44). More is marked current on those pages and on
 Credits, Colophon and Library.
 
 ### globe-chrome
@@ -268,6 +276,7 @@ design flavours and is not part of the product.
 | Lab | `/lab` | `lab.html` | After V1 (D44) |
 | Sources and credits | `/data` | `sources.html` | Locked |
 | Credits, Colophon, Library | `/credits`, `/colophon`, `/library` | `credits.html`, `colophon.html`, `library.html` | Proposed (RFC-007) |
+| About this project, Privacy | `/about`, `/privacy` | not in the mock-up | Built |
 | Research ships | open | `ships.html#falkor` | Open |
 
 Atlas kinds: place, species, asset, mission, organization, person,
@@ -305,8 +314,8 @@ The persistent regions of the shell, and where each sits.
 |---|---|---|
 | Global bar | Top | Every page |
 | Phone bar | Fixed to the bottom, below 900px | Five items |
-| More sheet | Just above the phone bar | Science, Sources and credits (D10, D44) |
-| Footer | End of the page | One line on Bathys, the licences, Sources and credits, Credits, Colophon, Library. No report link (D9). Not on the Globe |
+| More sheet | Just above the phone bar | Science, Sources and credits, About this project, Privacy (D10, D44) |
+| Footer | End of the page | One line on Bathys, the licences, then two rows of links: Sources and credits, Credits, Colophon, Library; About this project, Privacy, Source code. No report link (D9). Not on the Globe |
 | Search dialog | Over the page | §navigation |
 | Language menu | Under the language button | After V1 (D26). The fourteen languages, each in its own name |
 | Lens note | Bottom right, 360px, from 900px up; across the screen above the phone bar below | Only while the Lens is on: the count of notes, the term, two sentences from the glossary, one link to the science article or term, Previous and Next, a close button (UXS-003) |
@@ -380,6 +389,7 @@ every row.
 | atlas | globe, pulse, atlas (linked entries, articles) | every surface, and search | PRD-004 | UXS-001, UXS-002, UXS-010 |
 | science | atlas, globe, pulse | the bar (More on a phone), home, data views, atlas entries, the Lens on any page | PRD-005 | UXS-007 |
 | lab (after V1) | none | none in V1; its instruments are inside science | PRD-006 | UXS-008 |
+| about and privacy | the source code, credits, colophon | the footer, More on a phone, search | none | UXS-003 |
 | data | providers | the bar (More on a phone), the footer, home | PRD-007 | UXS-009 |
 
 Home's visual contract is UXS-010, which also draws the Atlas index.
@@ -507,6 +517,8 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.17 · 2026-12-26 · About this project (`/about`) and Privacy (`/privacy`): §surfaces, §url-structure,
+  §shell-regions (two rows of links in the footer, four in the "More" sheet) and §surface-map.
 - v0.16 · 2026-12-26 · §surfaces/stories: a fourth collection, "Life in the sea" (D185).
 - v0.15 · 2026-12-26 · §surfaces/science: eleven science sections, Coral reefs added, and some sixty science articles
   (D173, D177).

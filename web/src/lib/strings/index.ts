@@ -1,4 +1,5 @@
 export { shell } from './shell.ts';
+export { about, privacy, SOURCE_URL } from './about.ts';
 export { atlas } from './atlas.ts';
 export { data } from './data.ts';
 export { feature } from './feature.ts';

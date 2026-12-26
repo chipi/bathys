@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.27 · 2026-12-26  
+> **Status** · v0.29 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -83,6 +83,13 @@ The jobs are the platform's own job definitions and write its run records
 closes that gap (D77). Until it lands, Bathys schedules nothing (D80;
 §contracts/scheduled-jobs).
 
+The server and the commands report through the platform's own logging, events,
+error tracking, tracing and metrics, and nothing is sent until a setting names a
+destination (`ocean/README.md`, "What it reports"). Every command emits the
+platform pipeline's run events under the service name `bathys-pipeline`, with a
+stage event for each period of a job; the server takes `bathys-api`. Where the
+signals go is deployment configuration, outside this repository.
+
 ### web-app
 
 The SvelteKit app in `web/`: the surfaces of IA, prerendered from
@@ -120,6 +127,7 @@ serves, every page prerendered:
 | `/stories`, `/stories/{id}` | The index and the written stories: verdicts, charts as SVG, a scorecard built from the verdicts, an evidence note behind each marked claim |
 | `/data` | The Sources page: a table of datasets filled from route 21 in the browser, with licence, cadence and the provider's page from a dataset snapshot when the build has one (§contracts/dataset-snapshot). It is prerendered with the headings and a line saying the list is not available yet |
 | `/credits`, `/colophon`, `/library` | Generated from the content at build (`web/src/lib/server/manifests.ts`): every picture and drawing a page shows, what Bathys makes itself, and every cited source once |
+| `/about`, `/privacy` | Fixed text (`web/src/lib/strings/about.ts`): what Bathys is, and what a visit leaves behind |
 | `/search/...` | The search index (§components/search-index) |
 | `/lens/terms.json` | The Lens's terms and notes, fetched when the Lens is on (§components/science-lens) |
 | `/release.json` | The commit the site was built from, to compare with route 17 |
@@ -1545,7 +1553,8 @@ writes sessionStorage. The quality tier is detected again on each visit.
 Locked (owner, 2026-12-23; BA-04 §4.1, §20). One exception is accepted
 (owner, 2026-12-26; D141): the framework's client router writes three keys
 to `sessionStorage` that hold the scroll position of the open tab. They
-say nothing about the person and are gone when the tab closes.
+say nothing about the person and are gone when the tab closes. The build's tests fail when a built file
+holds `document.cookie` or `localStorage`.
 
 ### rights-never-inferred
 
@@ -1605,6 +1614,7 @@ BA-04 §2.
 | Daily maps | One data file per day, coloured in the browser; no picture tiles per day | Locked | ADR-016; D95, D96 |
 | Protected areas | Static tiles; the shapes never reach the browser | Locked | ADR-016; D15 |
 | Scheduling | The platform's job definitions and run records, no Prefect; until its data jobs land, nothing is scheduled and jobs run by hand | Locked | ADR-014; D54, D77, D80 |
+| Server observability | The platform's error tracking (`sentry` extra) and tracing (`otel` extra), with the OpenTelemetry instrumentations of FastAPI, SQLAlchemy and psycopg; the pipeline's run event names | In place; off until a destination is set | D186 to D188; `ocean/pyproject.toml` |
 | Raw data layout | Raw provider files, region aggregates in Postgres | Locked (raw, Postgres); Proposed (grids) | BA-04 §14.3 |
 | Web server, local | Caddy (the image `caddy:2.11.9`, `stack/compose.yml`) in `stack/`: the built site, the forwarded routes, compression | In place | D78; RFC-017 step 8 |
 | Web server, deployment | nginx serving the static build and the tiles; whatever serves must do what §contracts/public-posture lists | Proposed | BA-04 §8 |
@@ -1723,6 +1733,10 @@ RFC row here.
 
 ## Changelog
 
+- v0.29 · 2026-12-26 · §components/web-app lists `/about` and `/privacy`; §constraints/no-browser-storage names
+  the test that holds it.
+- v0.28 · 2026-12-26 · §components/ocean-extension and §stack: the server and the data commands report through the
+  platform (D186 to D188).
 - v0.27 · 2026-12-26 · Built in part: route 7 and "Here today" on a place's panel. The route serves the surface group,
   adds `surface_temperature`, `surface_dataset_id`, `surface_cell`, `surface_offset_km` and `surface_reason`, and reads
   the nearest sea cell within 30 km for a place on a land cell.

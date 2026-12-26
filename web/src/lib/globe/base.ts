@@ -11,7 +11,7 @@ export interface BaseLayer {
 
 export interface Credit {
 	text: string;
-	href?: string;
+	href: string;
 }
 
 export interface BaseMap {
@@ -47,13 +47,15 @@ export function readManifest(value: unknown): BaseMap | null {
 		}
 	}
 
-	const { gebco, nasa, eox, emodnet, osm } = globe.credits;
+	// Short names on the Globe; the full wordings are on the sources page. OpenStreetMap asks for
+	// its credit to link to its copyright page.
+	const { gebco, nasa, eox, emodnet, osm } = globe.credits.names;
 	const credits: Credit[] = [
-		{ text: gebco },
-		{ text: nasa },
-		...(regions.some((r) => r.s2) ? [{ text: eox, href: 'https://cloudless.eox.at' }] : []),
+		{ text: gebco, href: '/data#map-gebco' },
+		{ text: nasa, href: '/data#map-nasa' },
+		...(regions.some((r) => r.s2) ? [{ text: eox, href: '/data#map-eox' }] : []),
 		// The manifest does not say which regions used EMODnet, so it is named whenever regions are.
-		...(regions.length ? [{ text: emodnet, href: 'https://emodnet.ec.europa.eu/en/' }] : []),
+		...(regions.length ? [{ text: emodnet, href: '/data#map-emodnet' }] : []),
 		{ text: osm, href: 'https://www.openstreetmap.org/copyright' }
 	];
 	return { layers, credits };

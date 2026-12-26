@@ -30,16 +30,23 @@ export const shell = {
 		scienceRow: 'Science',
 		scienceWhat: 'Science sections, science articles, the glossary',
 		sourcesRow: 'Sources and credits',
-		sourcesWhat: 'Where every number and picture comes from'
+		sourcesWhat: 'Where every number and picture comes from',
+		aboutRow: 'About this project',
+		aboutWhat: 'What Bathys is, and who makes it',
+		privacyRow: 'Privacy',
+		privacyWhat: 'What your visit leaves behind'
 	},
 	footer: {
 		line: 'Bathys follows the ocean from the surface to the seabed, with the source of every number.',
 		licences:
-			'Text and illustrations CC BY 4.0 · code MIT · provider data stays with its providers:',
-		sources: 'sources and credits',
+			'Text and illustrations CC BY 4.0 · code MIT · provider data stays with its providers.',
+		sources: 'Sources and credits',
 		credits: 'Credits',
 		colophon: 'Colophon',
-		library: 'Library'
+		library: 'Library',
+		about: 'About this project',
+		privacy: 'Privacy',
+		source: 'Source code'
 	},
 	state: {
 		current: 'current',

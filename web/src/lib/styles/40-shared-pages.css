@@ -2360,9 +2360,6 @@ body.cat-open {
 	display: grid;
 	gap: 2px;
 }
-.footer-prov a {
-	margin: 0 2px;
-}
 
 /* Gallery (RFC-007 §8). */
 .gal {

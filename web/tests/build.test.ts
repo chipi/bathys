@@ -88,6 +88,9 @@ describe('production build', () => {
 			for (const field of ['credit', 'basis', 'decided', 'retrieved']) {
 				expect(holding(`${field}-zzcleared`)).toEqual([]);
 			}
+			// What /privacy says of the browser, held against every built file.
+			expect(holding('document.cookie')).toEqual([]);
+			expect(holding('localStorage')).toEqual([]);
 			const page = readFileSync(join('build', 'data.html'), 'utf8');
 			expect(page).toContain('title-zzcleared');
 			expect(page).toContain('licence-zzcleared');

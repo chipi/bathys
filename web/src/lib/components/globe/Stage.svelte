@@ -11,15 +11,24 @@
 	} from '#lib/globe/views.ts';
 	import { globe } from '#lib/strings/index.ts';
 
-	// `layers` and `time` are the places of later slices; `children` lies over the globe.
+	// `layers`, `legend` and `time` are places off the globe; `children` lies over it.
 	let {
 		handle = $bindable(null),
+		mapped = $bindable(false),
+		ontap,
+		legend,
 		children,
 		layers,
 		time
 	}: {
 		handle?: GlobeHandle | null;
-		children?: Snippet;
+		// Whether base tiles are held; false until they are read.
+		mapped?: boolean;
+		// A tap or click on the globe that was no drag, in the canvas's own pixels.
+		ontap?: (x: number, y: number) => void;
+		legend?: Snippet;
+		// Given `face`, so that turning to a place presses its view's chip.
+		children?: Snippet<[(view: ViewId) => void]>;
 		layers?: Snippet;
 		time?: Snippet;
 	} = $props();
@@ -29,7 +38,6 @@
 	let view = $state<ViewId>(HOME_VIEW);
 	let altitude = $state(HOME_ALTITUDE_KM);
 	let credits = $state.raw<Credit[]>([]);
-	let mapped = $state(false);
 
 	onMount(() => {
 		if (!document.createElement('canvas').getContext('webgl2')) {
@@ -70,6 +78,21 @@
 		handle?.reset();
 	}
 
+	let down: { id: number; x: number; y: number } | null = null;
+
+	function press(e: PointerEvent) {
+		// A second finger makes it a pinch, not a tap.
+		down = e.isPrimary && e.button === 0 ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null;
+	}
+
+	function lift(e: PointerEvent) {
+		const from = down;
+		down = null;
+		if (from?.id !== e.pointerId || Math.hypot(e.clientX - from.x, e.clientY - from.y) > 6) return;
+		const rect = box!.getBoundingClientRect();
+		ontap?.(e.clientX - rect.left, e.clientY - rect.top);
+	}
+
 	function keys(e: KeyboardEvent) {
 		if (e.ctrlKey || e.metaKey || e.altKey) return;
 		if (e.key === '+' || e.key === '=') handle?.zoom(2);
@@ -78,12 +101,6 @@
 		e.preventDefault();
 	}
 </script>
-
-{#snippet wordings()}
-	{#each credits as { text, href } (text)}
-		{#if href}<a {href} rel="noopener external">{text}</a>{:else}<span>{text}</span>{/if}
-	{/each}
-{/snippet}
 
 {#snippet icon(path: string)}
 	<svg viewBox="0 0 24 24" aria-hidden="true"><path d={path} /></svg>
@@ -98,53 +115,70 @@
 {#if problem}
 	<p class="globe-problem">{globe[problem]}</p>
 {:else}
-	<div class="globe-toolbar" role="group" aria-label={globe.toolbar}>
+	<div class="globe-toolbar">
 		<div class="globe-layers" data-place="layers">{@render layers?.()}</div>
-		<span class="hud-alt mono" aria-live="polite"
-			>{altitudeText(altitude)} <span class="globe-long">· {globe.altitude}</span></span
-		>
-		<div class="seg globe-views" role="group" aria-label={globe.sides}>
-			{#each VIEWS as { id } (id)}
-				<button type="button" aria-pressed={view === id} onclick={() => face(id)}
-					>{globe.views[id]}</button
-				>
-			{/each}
-		</div>
-		<div class="globe-controls" role="group" aria-label={globe.viewControls}>
-			{@render control(globe.controls.zoomIn, 'M12 6v12M6 12h12', () => handle?.zoom(2))}
-			{@render control(globe.controls.zoomOut, 'M6 12h12', () => handle?.zoom(0.5))}
-			{@render control(globe.controls.reset, 'M5 12a7 7 0 1 0 2-5M5 4v4h4', reset)}
-			{@render control(globe.controls.northUp, 'M12 3l3 9-3-2-3 2 3-9Zm0 18v-6', () =>
-				handle?.northUp()
-			)}
+		<!-- One row on the screen, two groups to a screen reader: the layers, then the view. -->
+		<div class="globe-viewing" role="group" aria-label={globe.toolbar}>
+			<span class="hud-alt mono" aria-live="polite"
+				>{altitudeText(altitude)} <span class="globe-long">· {globe.altitude}</span></span
+			>
+			<div class="seg globe-views" role="group" aria-label={globe.sides}>
+				{#each VIEWS as { id } (id)}
+					<button type="button" aria-pressed={view === id} onclick={() => face(id)}
+						>{globe.views[id]}</button
+					>
+				{/each}
+			</div>
+			<div class="globe-controls" role="group" aria-label={globe.viewControls}>
+				{@render control(globe.controls.zoomIn, 'M12 6v12M6 12h12', () => handle?.zoom(2))}
+				{@render control(globe.controls.zoomOut, 'M6 12h12', () => handle?.zoom(0.5))}
+				{@render control(globe.controls.reset, 'M5 12a7 7 0 1 0 2-5M5 4v4h4', reset)}
+				{@render control(globe.controls.northUp, 'M12 3l3 9-3-2-3 2 3-9Zm0 18v-6', () =>
+					handle?.northUp()
+				)}
+			</div>
 		</div>
 	</div>
 
-	<div class="globe-area">
-		<div class="globe-frame">
-			<!-- An application takes keys itself, which the two rules below do not allow for. -->
-			<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
-			<div class="g-wrap" role="application" aria-label={globe.stage} tabindex="0" onkeydown={keys}>
-				<div class="canvas" bind:this={box}></div>
-				{@render children?.()}
+	<div class="globe-body">
+		<div class="globe-area">
+			<div class="globe-frame">
+				<!-- An application takes keys itself, which the two rules below do not allow for. -->
+				<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
+				<div
+					class="g-wrap"
+					role="application"
+					aria-label={globe.stage}
+					tabindex="0"
+					onkeydown={keys}
+				>
+					<div
+						class="canvas"
+						role="presentation"
+						bind:this={box}
+						onpointerdown={press}
+						onpointerup={lift}
+						onpointercancel={() => (down = null)}
+					></div>
+					{@render children?.(face)}
+				</div>
 			</div>
 		</div>
+		<div class="globe-legend" data-place="legend">{@render legend?.()}</div>
 	</div>
 	{#if handle && !mapped}<p class="vh">{globe.plain}</p>{/if}
 
 	<div class="globe-time" data-place="time">{@render time?.()}</div>
 
-	<!-- Every wording shows where there is room; on a narrow screen they fold open in place. -->
-	<p class={['globe-credit', { foldable: credits.length }]}>
-		{globe.credits.render}
-		{@render wordings()}
+	<!-- One line of names along the foot; each leads to its provider's full wording. -->
+	<p class="globe-credit">
+		{#each credits as { text, href } (text)}
+			<span
+				><a {href} rel={href.startsWith('http') ? 'noopener external' : undefined}>{text}</a></span
+			>
+		{/each}
+		<span><a href="/data#map-cesium">{globe.credits.names.cesium}</a></span>
 	</p>
-	{#if credits.length}
-		<details class="globe-credit globe-fold">
-			<summary>{globe.credits.render} {globe.credits.sources}</summary>
-			<p>{@render wordings()}</p>
-		</details>
-	{/if}
 {/if}
 
 <style>
@@ -156,6 +190,9 @@
 		align-items: center;
 		gap: 16px;
 		padding: 10px 16px;
+	}
+	.globe-viewing {
+		display: contents;
 	}
 	.globe-layers:empty,
 	.globe-time:empty {
@@ -199,19 +236,34 @@
 		fill: none;
 		stroke-width: 1.6;
 	}
+	.globe-body {
+		flex: 1;
+		min-height: 0;
+		display: flex;
+	}
 	.globe-area {
 		flex: 1;
+		min-width: 0;
 		min-height: 0;
 		container-type: size;
 	}
-	/* The globe takes the height of its area. It stands in the middle, and moves aside only as far as
-	   the credits in the corner need. */
+	/* The legend's column is kept while empty, so that the globe does not move when a layer is
+	   switched on. */
+	.globe-legend {
+		order: -1;
+		flex: none;
+		width: var(--legend-w);
+		overflow-y: auto;
+		padding: 4px 16px 12px;
+	}
+	/* The globe takes the height of its area and stands in the middle of the screen: the room the
+	   legend's column takes on one side is left on the other, as far as there is room. */
 	.globe-frame {
 		height: 100%;
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		padding-inline: clamp(0px, 100cqw - var(--credit-w) - 100cqh, var(--credit-w)) var(--credit-w);
+		padding-inline: 0 clamp(0px, 100cqw - 100cqh, var(--legend-w));
 	}
 	.g-wrap {
 		width: min(100%, 100cqh);
@@ -231,21 +283,13 @@
 		padding: 0 var(--gutter);
 		text-align: center;
 	}
-	.globe-time {
-		margin-inline-end: var(--credit-w);
-	}
 	.globe-credit {
-		position: absolute;
-		z-index: 2;
-		inset-block-end: 8px;
-		inset-inline-end: 12px;
-		max-width: calc(var(--credit-w) - 20px);
 		margin: 0;
-		font-size: 0.65rem;
-		line-height: 1.35;
-		text-align: end;
+		padding: 2px 12px 6px;
+		font-size: 0.6rem;
+		line-height: 1.5;
+		text-align: center;
 		color: var(--muted);
-		overflow-wrap: anywhere;
 	}
 	.globe-credit a {
 		color: inherit;
@@ -253,11 +297,37 @@
 	.globe-credit a:hover {
 		color: var(--accent);
 	}
-	.globe-credit > * {
-		margin-inline-start: 0.4em;
+	/* A box each, so that the line may break between two names and never inside one. */
+	.globe-credit span {
+		display: inline-block;
+		white-space: nowrap;
 	}
-	.globe-fold {
-		display: none;
+	.globe-credit span + span::before {
+		content: '·';
+		margin-inline: 0.5em;
+	}
+	/* The layer switches join the one row only where all of it fits. */
+	@media (max-width: 1439px) {
+		.globe-long {
+			display: none;
+		}
+		.hud-alt {
+			min-width: 9ch;
+		}
+	}
+	@media (max-width: 1279px) {
+		.globe-toolbar {
+			flex-wrap: wrap;
+			row-gap: 4px;
+		}
+		.globe-layers {
+			flex-basis: 100%;
+			display: flex;
+			justify-content: center;
+		}
+		.globe-layers:empty {
+			display: none;
+		}
 	}
 	@media (max-width: 1099px) {
 		.globe-long {
@@ -291,41 +361,58 @@
 			width: 44px;
 			height: 44px;
 		}
+		/* The globe's box, smaller where the screen is low. */
+		.globe-body {
+			--globe: min(94vw, 560px, max(280px, 100dvh - 370px));
+		}
+		/* As much above the globe's space as below it, where the names lie, so that the globe is in
+		   the middle of what is between the toolbar and the foot. */
+		.globe-body {
+			flex: 1 0 auto;
+			flex-direction: column;
+			margin-block: var(--foot);
+		}
+		/* Below the globe, and no room at all while no layer is on. */
+		.globe-legend {
+			order: 0;
+			width: auto;
+			max-width: 30rem;
+			margin-inline: auto;
+		}
+		.globe-legend:not(:has(*)) {
+			display: none;
+		}
+		.globe-layers {
+			flex-basis: 100%;
+		}
 		.globe-area {
 			/* The halo reaches past the disc's box and would widen the page. */
 			overflow-x: clip;
-			flex: none;
-			height: min(94vw, 560px);
-			margin-block: 12px;
+			flex: 1 0 auto;
+			min-height: var(--globe);
+			/* The frame stretches: a share of a height that flexing sets is not a height to it. */
+			display: flex;
+			flex-direction: column;
 		}
 		.globe-frame {
+			flex: 1;
+			height: auto;
+			flex-direction: column;
 			padding-inline: 0;
 		}
+		/* By the width, which is what limits it here; the area is never lower than this. */
+		.g-wrap {
+			width: var(--globe);
+		}
 		.globe-time {
-			margin-inline-end: 0;
+			position: absolute;
+			inset-inline: 0;
+			inset-block-end: var(--foot);
 		}
 		.globe-credit {
-			position: static;
-			max-width: none;
-			padding: 0 16px 8px;
-			text-align: center;
-		}
-		.globe-credit.foldable {
-			display: none;
-		}
-		.globe-fold {
-			display: block;
-		}
-		.globe-fold summary {
-			min-height: 44px;
-			align-content: center;
-			cursor: pointer;
-		}
-		.globe-fold p {
-			margin: 0;
-		}
-		.globe-fold p > * {
-			margin-inline-end: 0.4em;
+			position: absolute;
+			inset-inline: 0;
+			inset-block-end: 0;
 		}
 	}
 </style>

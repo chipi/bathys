@@ -113,7 +113,9 @@ const ROUTES: Route[] = [
 	{ page: 'data/+page.svelte', address: () => '/data' },
 	{ page: 'credits/+page.svelte', load: 'credits/+page.server.ts', address: () => '/credits' },
 	{ page: 'colophon/+page.svelte', load: 'colophon/+page.server.ts', address: () => '/colophon' },
-	{ page: 'library/+page.svelte', load: 'library/+page.server.ts', address: () => '/library' }
+	{ page: 'library/+page.svelte', load: 'library/+page.server.ts', address: () => '/library' },
+	{ page: 'about/+page.svelte', address: () => '/about' },
+	{ page: 'privacy/+page.svelte', address: () => '/privacy' }
 ];
 
 // The catalogue and the panel over it are drawn by a layout and two pages, so they are put
@@ -167,8 +169,8 @@ const UNCOVERED = [
 	'/atlas/species',
 	'/atlas/species/humpback-whale',
 	'/colophon',
-	'/data',
-	'/globe'
+	'/globe',
+	'/privacy'
 ];
 
 // Entries whose panel holds no term: their only marks stand on the catalogue behind it, where the

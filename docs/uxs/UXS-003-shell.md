@@ -1,6 +1,6 @@
 # UXS-003 — The shell and the Science Lens
 
-> **Status** · Draft v0.7 · 2026-12-26  
+> **Status** · Draft v0.8 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/mockup.js`, `base.css`, `flavors.css`,
 > read on the pages of `web/mockup/`)  
 > **IA anchor** · IA §topbar-patterns/global-bar · IA §topbar-patterns/mobile-bottom-bar · IA §shell-regions ·
@@ -95,6 +95,8 @@ Below 900px
 │ page                         │      │ page                         │
 │ ┌──── note panel ──────────┐ │      │ ┌ Science ─────────────────┐ │
 │ └──────────────────────────┘ │      │ │ Sources and credits      │ │
+│                              │      │ │ About this project       │ │
+│                              │      │ │ Privacy                  │ │
 ├──────────────────────────────┤      │ └──────────────────────────┘ │
 │ Globe Pulse Stories Atlas More│      │ Globe Pulse Stories Atlas More│
 └──────────────────────────────┘      └──────────────────────────────┘
@@ -109,12 +111,12 @@ Below 900px
 | Language button | After V1 (D26). A pill with the current language's short code in the mono family, 0.78rem, `--ink`, hairline border. |
 | Language menu | After V1 (D26). 250px wide, under the button's right edge, radius 14px, `--drawer-bg`, a shadow. Fourteen languages, each in its own name, two to a row; the current one in `--accent`. |
 | Bottom bar | Below 900px only, fixed to the bottom above the device's safe area, five equal columns, `--bar-bg` with the bar blur and a top hairline. Each item is at least 56px high: a 22px line icon over its name (Globe, Pulse, Stories, Atlas, More), 0.72rem, weight 600, `--muted`. The page leaves 64px below itself for it. |
-| "More" sheet | Fixed just above the bottom bar, 8px from each side, radius 14px, sheet ground, hairline border, a shadow upward, no scrim. Two rows at least 56px high (D10, D44), a name in bold `--ink` over a line in `--muted` 0.82rem: Science, "Chapters, instruments and the glossary"; Sources and credits, "Where every number and picture comes from". |
+| "More" sheet | Fixed just above the bottom bar, 8px from each side, radius 14px, sheet ground, hairline border, a shadow upward, no scrim. Four rows at least 56px high (D10, D44), a name in bold `--ink` over a line in `--muted` 0.82rem: Science, "Chapters, instruments and the glossary"; Sources and credits, "Where every number and picture comes from"; About this project, "What Bathys is, and who makes it"; Privacy, "What your visit leaves behind". |
 | Search dialog | Centred, `min(680px, viewport - 32px)` wide and at most `min(78vh, 720px)` high, radius 16px, `--drawer-bg`, hairline border, over the search scrim. Top: a borderless field at 1.1rem with a small "Esc" key sign, over a hairline. Middle: the results, scrolling. Bottom: a line of help over a hairline. |
 | Search results | Grouped by kind. A group's name in capitals, 0.72rem, letter-spaced 0.08em, `--muted`. Search is full text (D27). A result is two lines, name over a `--muted` 0.82rem description, radius 10px, and no line of the text around the found words; a name of an Atlas kind carries its kind dot. Group order in the mock-up: Places, Migration, Species, Research assets, Missions and events, Organizations, Science, Data sources, Glossary, Pages. |
 | Evidence marker | A 24px circle with an `--accent` border and an "i", beside the value it explains. |
 | Evidence drawer | From 900px the right edge, 420px wide, full height; below, the bottom edge, at most 70% of the screen high. `--drawer-bg`, one hairline on its open side, a shadow, no scrim, a 44px close button. Title "Evidence", then Claim, Observation (mono 0.82rem) and Source as three steps on a vertical hairline, each with an amber dot. The provider's error estimate is shown here and nowhere else (D36); its row is not drawn. |
-| Footer | On every page but the Globe. A top hairline, padding 48px by `--gutter`, `--muted` 0.86rem. First a line in the display family, `--ink`, 1.2rem, at most 42 characters wide: "Bathys follows the ocean from the surface to the seabed, with the source of every number." Then "Text and illustrations CC BY 4.0 · code MIT · provider data stays with its providers: sources and credits", then "Credits · Colophon · Library". Lines at most 72 characters wide. |
+| Footer | On every page but the Globe. A top hairline, padding 48px by `--gutter`, `--muted` 0.86rem. First a line in the display family, `--ink`, 1.2rem, at most 42 characters wide: "Bathys follows the ocean from the surface to the seabed, with the source of every number." Then "Text and illustrations CC BY 4.0 · code MIT · provider data stays with its providers." Then two rows of links, each wrapping where the screen is narrow, 22px apart: "Sources and credits", "Credits", "Colophon", "Library"; and "About this project", "Privacy", "Source code ↗", the last a link that leaves Bathys, spoken as one. Below 900px each link is at least 44px to touch. One footer on every device. Lines at most 72 characters wide. |
 
 The footer carries no "Spot an error?" link: the report link is not in V1 (D9). The mock-up's closing
 sentence about sample figures is not part of the product.
@@ -161,7 +163,7 @@ Static appearance per state. No timing and no transitions.
 
 | State | Appearance |
 |-------|------------|
-| Default | The bar with no label current on Home, Credits, Colophon and Library, the current surface's label in `--ink` with an `--accent` underline elsewhere. The bottom bar's current item in `--accent`; "More" is current on Science, Sources and credits, Credits, Colophon and Library. Sheet, dialog, menu, drawer closed. Lens off. |
+| Default | The bar with no label current on Home, Credits, Colophon, Library, About and Privacy, the current surface's label in `--ink` with an `--accent` underline elsewhere. The bottom bar's current item in `--accent`; "More" is current on Science, Sources and credits, Credits, Colophon, Library, About and Privacy. Sheet, dialog, menu, drawer closed. Lens off. |
 | Hover | A surface label turns `--ink`. The search button's text and border turn `--ink`. A search result and a language take the pick light. A link turns `--accent`. The evidence marker fills with `--accent`. The Lens button does not change. |
 | Active | The current label and item as above. "More" is `--accent` while its sheet is open, and the current page's name in the sheet is `--accent`. The Lens button is filled. The current mark has a solid outline. The selected search result has the pick light. |
 | Focus | A 2px `--accent` outline, offset 3px, on every link, button and mark number of the shell. The search field shows its caret and no outline. A language under the keyboard also takes the pick light. |
@@ -199,6 +201,9 @@ Static appearance per state. No timing and no transitions.
 - [ ] A V1 page shows no language button (D26).
 - [ ] After V1, the language button and menu look as specified.
 - [ ] The footer is on every page but the Globe, with no report link and no sample sentence.
+- [ ] The footer holds two rows of links: Sources and credits, Credits, Colophon, Library; About this project,
+  Privacy, Source code.
+- [ ] On a phone, About this project and Privacy are each two presses away: "More", then its row.
 - [ ] With the Lens on, every mark has a number and the note names the same number.
 - [ ] With an entry's panel open, its marks and their note can be seen and used.
 - [ ] Every page of V1 has at least one note; a page with nothing to mark says so in the note (D43).
@@ -226,6 +231,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.8 · 2026-12-26 · The footer has two rows of links, with About this project, Privacy and Source code; the
+  "More" sheet gains About this project and Privacy.
 - v0.7 · 2026-12-26 · "As built": Pulse is built in part and no longer a placeholder. The contract is unchanged.
 - v0.6 · 2026-12-26 · "As built": where Part 1's pages differ. The contract is unchanged.
 - v0.5 · 2026-12-25 · Consolidation (D60): the Lens note leads to a science

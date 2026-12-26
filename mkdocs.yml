@@ -162,6 +162,7 @@ nav:
       - "The real load, measured": wip/findings/2026-12-26-real-load.md
       - "Heatwave detection measured, 1982-2011": wip/findings/2026-12-26-heatwave-measurement-1982-2011.md
       - "Heatwave detection measured, 1991-2020": wip/findings/2026-12-26-heatwave-measurement-1991-2020.md
+      - "Web performance, measured": wip/findings/2026-12-26-web-performance.md
       - "Build backlog": wip/2026-12-24-build-backlog.md
       - "Mockup completion plan": wip/2026-12-24-mockup-completion-plan.md
       - "Next phase plan": wip/2026-12-23-next-phase-plan.md
@@ -288,6 +289,11 @@ nav:
       - "Science article: what a coral is, review": research/2026-12-26-science-article-what-is-a-coral-review.md
       - "Story: the Coral Triangle, review": research/2026-12-26-story-coral-triangle-review.md
       - "Story: the Galápagos penguin, review": research/2026-12-26-story-galapagos-penguin-review.md
+      - "Story: the Los Islotes sea lions, review": research/2026-12-26-story-los-islotes-review.md
+      - "Feature article: Magdalena Bay, review": research/2026-12-26-magdalena-bay-review.md
+      - "Feature article: the devil rays of La Ventana, review": research/2026-12-26-mobulas-la-ventana-review.md
+      - "Feature article: Princess Alice Bank, review": research/2026-12-26-princess-alice-bank-review.md
+      - "Feature article: the Dominica sperm whales, review": research/2026-12-26-dominica-sperm-whales-review.md
       - "CesiumJS best practices": research/2026-12-23-cesium-best-practices.md
       - "Rights check": research/2026-12-23-rights-check.md
       - "RFC-141 review": research/2026-12-23-rfc-141-review.md
