@@ -1,4 +1,4 @@
-"""The measurement by which the owner chooses the parameters of heatwave detection: tables A to G,
+"""The measurement by which the owner chooses the parameters of heatwave detection: tables A to J,
 from the raw daily files and one baseline's thresholds. No database.
 
 Under ``$OCEAN_DATA_DIR/measure/{stamp}/``: ``table.json``, ``table.md`` and ``units/``, one file
@@ -25,9 +25,22 @@ from typing import Any
 import numpy as np
 from scipy import ndimage
 
-from . import cells, climatology, heatwave_method as hm, method_params, oisst, patches, tracking
+from . import (
+    cells,
+    climatology,
+    heatwave_method as hm,
+    measure_events as events,
+    method_params,
+    oisst,
+    patches,
+    tracking,
+)
+from .measure_events import markdown_table as _table, number as _f
 
+#: The tables a run makes when none is named.
 LETTERS = "ABCDEFG"
+#: Asked for by name: events from the stronger cells, our places, published figures.
+EVENT_LETTERS = "HIJ"
 #: ``(name, connectivity, smallest overlap, opened before labelling)``; the first is the one the
 #: other tables are computed with.
 VARIANTS = (
@@ -187,6 +200,7 @@ def track_run(
     detail: bool,
     places: dict,
     name: str,
+    level: int = 1,
 ) -> dict:
     """One pass of state, areas and tracks over a flag cube. With ``detail``, the temperatures are
     read too, for each event's category, and each event's first cells are kept."""
@@ -219,11 +233,16 @@ def track_run(
     boxes: dict[int, tuple] = {}
     firsts: list[np.ndarray] = []
     merges = splits = lost = 0
+    lat = -90 + (np.arange(shape[0]) + 0.5) * 180 / shape[0]
+    band_rows = np.abs(lat) < events.BAND_LAT
+    band_km2 = row_area[sea // shape[1]][band_rows[sea // shape[1]]].sum()
+    areas_by_day: list[int] = []
+    band_percent: list[float] = []
     alive_before = np.empty(0, dtype=np.int64)
     grid = np.zeros(sea_grid.size, dtype=bool)
 
     for i, day in enumerate(days):
-        grid[sea] = flag[i]
+        grid[sea] = flag[i] >= level
         mask = grid.reshape(shape)
         if opening:
             mask = opened(mask) & sea_grid
@@ -246,6 +265,9 @@ def track_run(
                 merges += 1
                 lost += bool(held.area_before[no - 1] > held.area_before[winner - 1])
         if shown:
+            areas_by_day.append(uniq.size)
+            in_band = band_rows[idx // shape[1]]
+            band_percent.append(_percent(weight[in_band].sum(), band_km2))
             splits += sum(
                 tracker.tracks[no].split_from is not None
                 for no in range(born_after + 1, len(tracker.tracks) + 1)
@@ -302,6 +324,8 @@ def track_run(
         "merges": merges,
         "splits": splits,
         "lost_to_smaller": lost,
+        "areas_by_day": np.array(areas_by_day, dtype=np.int32),
+        "band_percent": np.array(band_percent),
         "ocean_km2": float(row_area[sea // shape[1]].sum()),
         "places_on_land": sum(not sea_grid.ravel()[cell] for cell in place_at.values()),
     }
@@ -626,16 +650,6 @@ def table_g(runs: dict, options: Options) -> list[dict]:
     return rows
 
 
-def _table(head: list, rows: list) -> str:
-    lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
-    lines += ["| " + " | ".join(str(v) for v in row) + " |" for row in rows]
-    return "\n".join(lines) + "\n"
-
-
-def _f(value, digits: int = 1) -> str:
-    return f"{value:,.{digits}f}"
-
-
 def _floor(value) -> str:
     return f"{value:,.0f}"
 
@@ -825,6 +839,7 @@ def markdown(result: dict) -> str:
                 ],
             )
         )  # fmt: skip
+    out += events.markdown(tables, args)
     return "\n".join(out)
 
 
@@ -833,9 +848,22 @@ def _plain(value) -> Any:
 
 
 def measure(
-    source, out: Path, letters: str, options: Options, places: dict, *, baseline: str = "test"
+    source,
+    out: Path,
+    letters: str,
+    options: Options,
+    places: dict,
+    *,
+    baseline: str = "test",
+    published: list | None = None,
+    beside: Path | None = None,
 ) -> dict:
-    """Compute what ``letters`` ask for and write ``table.json`` and ``table.md`` in ``out``."""
+    """Compute what ``letters`` ask for and write ``table.json`` and ``table.md`` in ``out``.
+
+    ``published`` is the figures of table J; ``beside`` the folder of a finished run against
+    another baseline, whose shares table J sets next to these."""
+    if "J" in letters and published is None:
+        raise ValueError("table J needs the published figures")
     out.mkdir(parents=True, exist_ok=True)
     arguments = _plain({k: v for k, v in asdict(options).items() if k != "workers"})
     record = {"baseline": baseline, "arguments": arguments, "places": places}
@@ -856,41 +884,58 @@ def measure(
     missing = {name: what for name, what in wanted.items() if not _held(out, name)}
     by_cell = bool(set(letters) & set("EF")) and not _held(out, "cells")
 
+    by_level = [
+        (f"h-{k}", what)
+        for k, what in enumerate(events.LEVELS)
+        if "H" in letters and not _held(out, f"h-{k}")
+    ]
+    by_series = bool(set(letters) & set(EVENT_LETTERS)) and not _held(out, "series")
+
     starts = {start for start, _, _ in missing.values()}
-    if by_cell or (set(letters) & set("AB") and not _held(out, "held-days")):
+    if by_cell or by_level or by_series:
+        starts.add(options.first)
+    if set(letters) & set("AB") and not _held(out, "held-days"):
         starts.add(options.first)
     for start in sorted(starts, reverse=True):
         _make_flags(source, out, start, options.through)
+    cube = events.categories_path(out, options.first)
+    if by_level or by_series:
+        flags_path = _flags_path(out, options.first)
+        events.make_categories(source, flags_path, cube, options.first, options.through, say)
 
     jobs = {
-        name: (source, _flags_path(out, start), start, options, variant, detail, places, name)
+        name: (track_run, source, _flags_path(out, start), start, options, variant, detail,
+               places, name)
         for name, (start, variant, detail) in missing.items()
-    }
-    if options.workers > 1 and len(jobs) + by_cell > 1:
+    }  # fmt: skip
+    for name, (rule, level, opening) in by_level:
+        variant = (rule, 8, 0.0, opening)
+        jobs[name] = (track_run, source, cube, options.first, options, variant, False, {}, name,
+                      level)  # fmt: skip
+    if by_cell:
+        jobs["cells"] = (cell_run, source, _flags_path(out, options.first), options)
+    if by_series:
+        jobs["series"] = (events.series_run, source, cube, options, places)
+    if options.workers > 1 and len(jobs) > 1:
         context = multiprocessing.get_context("spawn")
         with ProcessPoolExecutor(max_workers=options.workers, mp_context=context) as pool:
-            waiting = {pool.submit(track_run, *job): name for name, job in jobs.items()}
-            if by_cell:
-                flags_path = _flags_path(out, options.first)
-                waiting[pool.submit(cell_run, source, flags_path, options)] = "cells"
+            waiting = {pool.submit(*job): name for name, job in jobs.items()}
             for done in as_completed(waiting):
                 _save(out / "units" / f"{waiting[done]}.pkl", done.result())
                 say(f"{waiting[done]}: held")
     else:
-        for name, job in jobs.items():
-            _save(out / "units" / f"{name}.pkl", track_run(*job))
-        if by_cell:
-            done = cell_run(source, _flags_path(out, options.first), options)
-            _save(out / "units" / "cells.pkl", done)
+        for name, (work, *given) in jobs.items():
+            _save(out / "units" / f"{name}.pkl", work(*given))
 
     if "C" in letters and not _held(out, "lead"):
         _save(out / "units" / "lead.pkl", lead_run(source, _load(out, "base"), options))
 
     tables = _tables(source, out, letters, options)
+    tables |= _event_tables(out, letters, options, baseline, published, beside)
     result = {"baseline": baseline, "arguments": arguments, "tables": _plain(tables)}
     (out / "table.json").write_text(json.dumps(result, indent=1))
     (out / "table.md").write_text(markdown(result))
-    for path in out.glob("flags-*.npy"):
+    for path in [*out.glob("flags-*.npy"), *out.glob("cats-*.npy")]:
         path.unlink()
     say(f"written: {out / 'table.md'}")
     return result
@@ -938,6 +983,36 @@ def _tables(source, out: Path, letters: str, options: Options) -> dict:
     return tables
 
 
+def _event_tables(
+    out: Path,
+    letters: str,
+    options: Options,
+    baseline: str,
+    published: list | None,
+    beside: Path | None,
+) -> dict:
+    if not set(letters) & set(EVENT_LETTERS):
+        return {}
+    series = _load(out, "series")
+    tables: dict[str, Any] = {}
+    if "H" in letters:
+        rows = []
+        for k, (rule, _, _) in enumerate(events.LEVELS):
+            run = _load(out, f"h-{k}")
+            row = table_b(rule, run, options, series["held_days"])
+            rows.append(events.h_row(row, run, series, options))
+        tables["H"] = {"rows": rows}
+    if "I" in letters:
+        tables["I"] = events.table_i(series, options)
+    if "J" in letters:
+        runs = {baseline: series}
+        if beside is not None:
+            record = json.loads((beside / "run.json").read_text())
+            runs[record["baseline"]] = _load(beside, "series")
+        tables["J"] = events.table_j(published, runs, options)
+    return tables
+
+
 def _held_days(source, out: Path, options: Options) -> int:
     """All heatwave cell-days from ``show_from``, those an opening removes among them."""
     if not _held(out, "held-days"):
@@ -960,8 +1035,8 @@ def places_of(folder: Path) -> dict:
 
 def _letters(text: str) -> str:
     asked = set(text.upper()) - {",", " "}
-    if not asked or asked - set(LETTERS):
-        raise argparse.ArgumentTypeError(f"tables are letters of {LETTERS}")
+    if not asked or asked - set(LETTERS + EVENT_LETTERS):
+        raise argparse.ArgumentTypeError(f"tables are letters of {LETTERS + EVENT_LETTERS}")
     return "".join(sorted(asked))
 
 
@@ -973,6 +1048,8 @@ def parse(argv) -> argparse.Namespace:
     p.add_argument("--tables", type=_letters, default=LETTERS, help="for example A,B,G")
     p.add_argument("--workers", type=int, default=Options.workers)
     p.add_argument("--stamp", help="the folder of an earlier run, to go on with it")
+    p.add_argument("--published", type=Path, help="the published figures of table J, a JSON list")
+    p.add_argument("--beside", help="the stamp of a run against another baseline, for table J")
     p.add_argument(
         "--places",
         type=Path,
@@ -1004,6 +1081,8 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
             options,
             places_of(args.places),
             baseline=args.baseline,
+            published=json.loads(args.published.read_text()) if args.published else None,
+            beside=root / "measure" / args.beside if args.beside else None,
         )
     except (RuntimeError, ValueError) as exc:
         log.error("%s", exc)
