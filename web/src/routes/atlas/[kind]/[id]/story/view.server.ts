@@ -2,7 +2,6 @@ import { entryAddress, featureAddress } from '#lib/address.ts';
 import { served } from '#lib/components/atlas/routes.ts';
 import type {
 	ArticleView,
-	Credit,
 	FeatureBlock,
 	Photo,
 	Plate,
@@ -18,7 +17,7 @@ import {
 	type Block,
 	type FeatureArticle
 } from '#lib/server/editorial.ts';
-import { graphic, picture } from '#lib/server/media.ts';
+import { creditOf, graphic, picture } from '#lib/server/media.ts';
 import { release } from '#lib/server/release.ts';
 // The dots' places on the base map stayed with the mock-up when the places moved to content/.
 import routeMaps from '#lib/components/feature/route-maps.json';
@@ -33,23 +32,10 @@ export type FeaturePlace = Entry &
 
 const day = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 
-function from(url: string): string {
-	return /wikimedia\.org/.test(url)
-		? 'Wikimedia Commons'
-		: url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
-}
-
 function photo(id: string, alt?: string): Photo | null {
 	const found = picture(id);
 	if (found?.src) {
-		const credit: Credit | null = found.author_or_credit
-			? {
-					author: found.author_or_credit,
-					licence: found.licence,
-					href: found.source_page_url,
-					from: from(found.source_page_url)
-				}
-			: null;
+		const credit = creditOf(found);
 		const { src, focal } = found;
 		return { src, alt: alt ?? found.caption ?? found.title, credit, ...(focal && { focal }) };
 	}

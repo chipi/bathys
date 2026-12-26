@@ -1,4 +1,13 @@
+import type { Credit } from '../feature/types.ts';
+
 export type Tool = 'light' | 'pressure' | 'sound';
+
+// A picture as a science page shows it: a photograph carries a credit, a drawing none.
+export interface Shot {
+	src: string | null;
+	credit?: Credit;
+	focal?: [number, number];
+}
 
 export interface Address {
 	href: string;
@@ -24,6 +33,7 @@ export interface Row {
 	// Null for a planned science article, which has no page.
 	href: string | null;
 	thumb: string | null;
+	focal?: [number, number];
 }
 
 export interface SectionView {
@@ -42,14 +52,13 @@ export interface SectionView {
 
 export type Figure =
 	| { type: 'year' | 'below'; alt: string; caption: string }
-	| {
+	| (Shot & {
 			type: 'explainer';
-			src: string | null;
 			alt: string;
 			marks: [number, number][];
 			keys: [string, string][];
 			caption: string;
-	  };
+	  });
 
 export interface PartView {
 	h: string;
@@ -73,7 +82,7 @@ export interface ArticleView {
 	title: string;
 	line: string;
 	section: Address;
-	hero: { src: string; alt: string; caption: string } | null;
+	hero: (Shot & { src: string; alt: string; caption: string }) | null;
 	short: string[];
 	parts: PartView[];
 	live: Live | null;

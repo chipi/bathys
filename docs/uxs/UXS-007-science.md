@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.10 · 2026-12-26  
+> **Status** · Draft v0.11 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/science.html`, `science-section.html`,
 > `science-article.html`, `science.js`, `science-data.js`, `science-article-data.js`, the glossary in `mockup.js`,
 > `base.css`, `flavors.css`, all read as code)  
@@ -165,7 +165,7 @@ mock-up's `science-data.js` draws ten, without Coral reefs. The final list of se
 | Crumb | "Science / Section / Title"; the first two are links. |
 | Kicker | "Science article · Section" in mono capitals 0.72rem, letter-spaced 0.1em, `--accent`. |
 | Title and line | The page title; one sentence at 1.25rem in lead text, at most 56 characters wide. |
-| Opening picture | Full width at 21:9, radius 16px, cropped to cover, luminous on a navy ground (D65). The caption, as a stamp, says what the picture shows and what it simplifies, and ends "Bathys illustration." Its text alternative says what is in the picture. |
+| Opening picture | A good photograph, the owner's own first, or else our drawing (D200). Full width at 21:9, radius 16px, cropped to cover; a photograph's focal point stays in view. The caption, as a stamp, says what the picture shows. A drawing's caption also says what it simplifies and ends "Bathys illustration."; a drawing of ours is luminous on a navy ground where its subject is dark (D65, D67). A photograph's caption ends with its credit line: author, licence and a link to the source. A photograph is never called an illustration. The text alternative says what is in the picture. |
 | Columns | From 1000px the text and a 300px side column, 40px apart, the side column staying 16px from the top as the page scrolls. Below, one column with the side column after the text. |
 | Text | 1.08rem at line height 1.65; parts 34px apart; paragraphs at most 68 characters wide, 12px apart. |
 | "The short version" | Three sentences a child can follow, as one paragraph at 1.18rem, in a block with a 3px `--accent` left edge, the short-version ground and rounded right corners, under a small mono heading in `--accent`. |
@@ -184,12 +184,14 @@ mock-up's `science-data.js` draws ten, without Coral reefs. The final list of se
 
 | Kind | Rule |
 |---|---|
+| Photograph | A figure may be a photograph, where the thing itself can be photographed. It takes the figure's place at its own proportions, uncropped. Its caption stamp says what it shows and ends with its credit line, as the opening picture's does. |
 | Generated explainer | An encyclopedia cutaway on flat cream paper, with no text in the picture (D65). The page sets numbered marks on it, 24px discs, and a numbered key under it, two columns from 700px. A caption stamp says what it shows and ends "Bathys illustration; not to scale." At most two in a science article (D66). |
 | Diagram drawn by code | Lines on the diagram ground with a hairline border and 12px corners, labels in the page's type, months and values on its axes. Its caption says where it comes from and, when it is a formula, that it is not a measurement. |
 | Instrument | One card with one control, one answer and the rule it rests on (UXS-008). |
 
-A science article has one opening picture, up to two explainers, a live figure where Bathys measures the subject, one
-instrument where one fits, and a photograph when there is one; at most three generated pictures (D66).
+A science article has one opening picture, up to two explainers, a live figure where Bathys measures the subject and one
+instrument where one fits. The opening picture and each figure are a photograph or a drawing; at most three pictures are
+generated (D66).
 
 ### Arriving from somewhere else
 
@@ -214,7 +216,7 @@ Static appearance per state. No timing and no transitions.
 | Focus | A 2px `--accent` outline, offset 3px, on zones, links, pills and the sliders; a card and a row also take the `--accent` border. |
 | Disabled | No control is drawn disabled. |
 | Loading | A row's thumbnail and the explainer load as they come near; no placeholder is drawn for them. The opening picture loads with the page. The instruments wait for no data. The loading of "See it now" is not drawn (RFC-015). |
-| Empty | What is not written or not drawn is a TODO note (UXS-003): a planned science article in its section's list and under "Go on in Science", a science section with no 101, a science article with no opening picture, an explainer with no drawing, a draft nobody has reviewed. A release build lists no planned title and prints no note. |
+| Empty | What is not written or not drawn is a TODO note (UXS-003): a planned science article in its section's list and under "Go on in Science", a science section with no 101, a science article with no opening picture, an explainer with no drawing, a draft nobody has reviewed. A release build lists no planned title and prints no note, and a science section with no 101 has no 101 box and no heading for it. |
 | Error | Not drawn: a failed picture, an address that names no science section or science article, a failed "See it now". |
 
 ## Accessibility
@@ -259,6 +261,8 @@ The pages Part 1 builds differ from this contract as listed. The list is what th
 of 2026-12-25) and the code shows; the document has not been verified against the built pages.
 
 - A science article's title still to be written is named without a link; a release names none (ADR-019).
+- A row's thumbnail of a photograph keeps its focal point in view; the thumbnail carries no credit, and the Credits page lists
+  the photograph.
 - "See it now" fills its two sea surface temperature rows and its heatwave share row from route 1 in the browser;
   every other row is marked unavailable. No sample figure is shown.
 - The light, pressure and echo instruments are built on the section pages.
@@ -266,6 +270,9 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.11 · 2026-12-26 · A science article opens as every page does (D200): a photograph or a drawing, for the opening
+  picture and for a figure, each photograph with its credit line and never called an illustration. A release omits the
+  101 box of a science section with no 101.
 - v0.10 · 2026-12-26 · Every note of something unfinished is a TODO note (D213); a "See it now" row with nothing measured
   carries one (D209).
 - v0.9 · 2026-12-26 · "As built": "See it now" also fills the share of the ocean in a marine heatwave.

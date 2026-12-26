@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { imageAttrs } from '#lib/pictures.ts';
+	import { imageAttrs, position } from '#lib/pictures.ts';
+	import CreditLine from '#lib/components/feature/CreditLine.svelte';
 	import Todo from '#lib/components/ui/Todo.svelte';
 	import { science as words } from '#lib/strings/index.ts';
 	import Neighbours from './Neighbours.svelte';
@@ -27,8 +28,16 @@
 				{...imageAttrs(article.hero.src, '(min-width: 1200px) 1160px, 100vw', true)}
 				src={article.hero.src}
 				alt={article.hero.alt}
+				style:object-position={position(article.hero.focal)}
 			/>
-			<figcaption class="stamp">{article.hero.caption} {words.illustration}</figcaption>
+			<figcaption class="stamp">
+				{article.hero.caption}
+				{#if article.hero.credit}
+					<CreditLine credit={article.hero.credit} />
+				{:else}
+					{words.illustration}
+				{/if}
+			</figcaption>
 		</figure>
 	{:else}
 		<p><Todo note="articleOpening" /></p>

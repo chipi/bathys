@@ -32,6 +32,10 @@ export function imageAttrs(src: string, slot: string, priority = false): HTMLImg
 	};
 }
 
+// Where a cropped picture keeps its focal point in view, as `object-position` takes it.
+export const position = (focal?: [number, number]): string | undefined =>
+	focal && `${focal[0] * 100}% ${focal[1] * 100}%`;
+
 // One copy, for a picture in a drawing, which takes no `srcset`: the narrowest that fills `width`.
 export function rung(src: string, width: number): string {
 	const widths = Object.hasOwn(sizes, src) ? sizes[src][2] : [];

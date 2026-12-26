@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { imageAttrs } from '#lib/pictures.ts';
+	import { imageAttrs, position } from '#lib/pictures.ts';
 	import Todo from '#lib/components/ui/Todo.svelte';
+	import { released } from '#lib/components/ui/release.ts';
 	import { science as words } from '#lib/strings/index.ts';
 	import EchoTimer from './EchoTimer.svelte';
 	import LightAtDepth from './LightAtDepth.svelte';
@@ -22,32 +23,35 @@
 	<p class="ai-sub">{section.line}</p>
 </header>
 
-<section class="sci-101" aria-labelledby="o-h">
-	<div class="sc-text">
-		<h2 id="o-h">
-			<span class="sci-badge">{words.badge}</span>
-			{words.firstLesson(section.subject)}
-		</h2>
-		{#if section.opener}
-			{#each section.opener as paragraph (paragraph)}
-				<p>{paragraph}</p>
-			{/each}
-		{:else}
-			<p><Todo note="sectionOpener" /></p>
-		{/if}
-	</div>
-	{#if section.tool}
-		<div class="sci-tool">
-			{#if section.tool === 'light'}
-				<LightAtDepth />
-			{:else if section.tool === 'pressure'}
-				<PressureAtDepth />
+<!-- A release prints no note, so without its 101 the box would be a heading over nothing. -->
+{#if section.opener || !released()}
+	<section class="sci-101" aria-labelledby="o-h">
+		<div class="sc-text">
+			<h2 id="o-h">
+				<span class="sci-badge">{words.badge}</span>
+				{words.firstLesson(section.subject)}
+			</h2>
+			{#if section.opener}
+				{#each section.opener as paragraph (paragraph)}
+					<p>{paragraph}</p>
+				{/each}
 			{:else}
-				<EchoTimer />
+				<p><Todo note="sectionOpener" /></p>
 			{/if}
 		</div>
-	{/if}
-</section>
+		{#if section.tool}
+			<div class="sci-tool">
+				{#if section.tool === 'light'}
+					<LightAtDepth />
+				{:else if section.tool === 'pressure'}
+					<PressureAtDepth />
+				{:else}
+					<EchoTimer />
+				{/if}
+			</div>
+		{/if}
+	</section>
+{/if}
 
 <section aria-labelledby="a-h">
 	<h2 id="a-h" class="sci-h">{words.articles}</h2>
@@ -62,6 +66,7 @@
 							{...imageAttrs(row.thumb, '(max-width: 520px) 64px, 96px')}
 							src={row.thumb}
 							alt=""
+							style:object-position={position(row.focal)}
 						/>
 					{:else}
 						<span class="sci-ph" aria-hidden="true"></span>

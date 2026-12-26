@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { imageAttrs } from '#lib/pictures.ts';
+	import CreditLine from '#lib/components/feature/CreditLine.svelte';
 	import Todo from '#lib/components/ui/Todo.svelte';
 	import { science as words } from '#lib/strings/index.ts';
 	import type { Figure } from './types.ts';
@@ -7,8 +8,10 @@
 	let { figure }: { figure: Extract<Figure, { type: 'explainer' }> } = $props();
 
 	// Some records end their caption with the credit themselves.
-	const credit = $derived(
-		figure.src && !figure.caption.includes('Bathys illustration') ? words.notToScale : ''
+	const house = $derived(
+		figure.src && !figure.credit && !figure.caption.includes('Bathys illustration')
+			? words.notToScale
+			: ''
 	);
 </script>
 
@@ -34,5 +37,8 @@
 			{/each}
 		</ol>
 	{/if}
-	<figcaption class="stamp">{figure.caption} {credit}</figcaption>
+	<figcaption class="stamp">
+		{figure.caption}
+		{#if figure.src && figure.credit}<CreditLine credit={figure.credit} />{:else}{house}{/if}
+	</figcaption>
 </figure>

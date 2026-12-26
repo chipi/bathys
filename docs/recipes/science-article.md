@@ -17,7 +17,7 @@ article: "Blue whale" is the Atlas, "How whales dive deep" is Science.
 | 1. Place it | Its science section, its id, its title | `content/science-section/<section>.json` |
 | 2. Source pack | Facts with a source and a read-mark each | `docs/research/YYYY-MM-DD-science-article-<id>.md` |
 | 3. Write | The article in the one shape | `content/science-article/<id>.json` |
-| 4. Pictures | One opening picture; up to two explainers; a diagram by code | `web/static/media/`, the two graphics records |
+| 4. Pictures | One opening picture; up to two figures; a diagram by code | `web/static/media/`, `content/pictures.json` or the two graphics records |
 | 5. Links both ways | "See it now", the Atlas, the words, the way on | The article's `live`, `relations`, `terms` and `more` |
 | 6. Scientific review | A review file, every mark resolved | `docs/research/…-review.md` |
 | 7. Checks | No page error, no overflow, the content, web and docs checks | See Verification |
@@ -108,6 +108,11 @@ shape is `content/_schema/science-article.schema.json`, and its section lists it
 read it that day. No page shows the date. A source nobody opened that day gets none, and `make todo` counts the
 sources without one.
 
+`picture`, in `hero` and in a figure, is the id of a photograph in `content/pictures.json` or of a drawing in
+`content/graphics.json`. The page looks at which file holds it: a photograph gets its credit line, a drawing
+"Bathys illustration". One id is in one of the two files, never both; the build stops on an id in both. A figure
+that is a photograph may have empty `marks` and `keys`.
+
 `marks` are percentages of the picture's width and height. A diagram drawn by code has its entry in `figs` too,
 with its alt text and caption, empty `marks` and `keys`, and no `picture`. A `planned` article holds only `id`,
 `section`, `title`, `state` and perhaps `line`.
@@ -146,10 +151,18 @@ What the reviews of the first articles found again and again. Check each before 
 
 The kit (owner, D66). At most three generated pictures an article.
 
+**Photograph or drawing.** A science article opens by the same order as every page: a good photograph, the owner's own
+first, then another good photograph, then our drawing
+([What a page opens with](picking-pictures.md#what-a-page-opens-with), D200). A photograph is right where the article
+is about a thing one can photograph: a coral, a reef, a school. An explainer of an idea stays a drawing: pressure,
+a heatwave's threshold, how sound bends. The same choice holds for each figure. A photograph's `alt` and `caption`
+say what is in it and where and when it was taken, as far as its record says; the page adds the credit, so the caption
+does not repeat it.
+
 | Picture | Made by | Style | Rule |
 |---|---|---|---|
-| Opening picture, one | The image model | Luminous cross-section on a deep navy ground where the subject is itself dark (the deep, night, light in water); a daylit scene in the same hand where it is of the surface, the air or the day; 21:9 | Shows the idea. Its caption says what is true and what the picture simplifies |
-| Explainer, up to two | The image model | Encyclopedia cutaway on flat cream paper (`#f4efe4`); 16:9 | No text in the picture. The page sets numbered marks and a key |
+| Opening picture, drawn | The image model | Luminous cross-section on a deep navy ground where the subject is itself dark (the deep, night, light in water); a daylit scene in the same hand where it is of the surface, the air or the day; 21:9 | Shows the idea. Its caption says what is true and what the picture simplifies |
+| Explainer, up to two figures | The image model | Encyclopedia cutaway on flat cream paper (`#f4efe4`); 16:9 | No text in the picture. The page sets numbered marks and a key |
 | Diagram | Code, in the page | Lines on the dark ground | Drawn from a formula or from Bathys's data. A schematic says it is not a measurement |
 | Live figure | Code, from a route | The "See it now" box | Its state, date, source and baseline. A sample value is marked as one and carries no "current" mark |
 | Instrument | Code | The instrument card | Where a reader can change one thing and see what follows |

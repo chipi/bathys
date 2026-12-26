@@ -7,7 +7,8 @@ import type {
 	GlossaryLetter,
 	Row,
 	SectionCard,
-	SectionView
+	SectionView,
+	Shot
 } from '#lib/components/science/types.ts';
 import {
 	scienceArticle,
@@ -18,7 +19,7 @@ import {
 } from '#lib/server/editorial.ts';
 import { files } from '#lib/server/files.ts';
 import { glossary } from '#lib/server/glossary.ts';
-import { graphic, picture } from '#lib/server/media.ts';
+import { creditOf, graphic, picture } from '#lib/server/media.ts';
 import { release } from '#lib/server/release.ts';
 import { resolveRef } from '#lib/server/refs.ts';
 import { science as words } from '#lib/strings/science.ts';
@@ -93,18 +94,26 @@ export function formerAnchors(): Record<string, string> {
 	]);
 }
 
-function frame(id: string) {
-	const found = graphic(id) ?? picture(id);
-	if (!found) throw new Error(`no picture record ${id}`);
-	return found;
+// A drawing or a photograph, by the list that holds the id. Only a photograph carries a credit line.
+function frame(id: string): Shot {
+	const drawn = graphic(id);
+	const taken = picture(id);
+	if (drawn && taken) throw new Error(`${id} is in graphics.json and in pictures.json`);
+	if (drawn) return { src: drawn.src };
+	if (!taken) throw new Error(`no picture record ${id}`);
+	const { src, focal } = taken;
+	const credit = creditOf(taken);
+	return { src, ...(credit && { credit }), ...(focal && { focal }) };
 }
 
 function row(article: ScienceArticle): Row {
+	const shot = article.hero && frame(article.hero.picture);
 	return {
 		title: article.title,
 		line: article.line,
 		href: article.state === 'full' ? articleAddress(article.section, article.id) : null,
-		thumb: article.hero ? frame(article.hero.picture).src : null
+		thumb: shot?.src ?? null,
+		...(shot?.focal && { focal: shot.focal })
 	};
 }
 
@@ -143,8 +152,8 @@ function figureOf(article: ScienceArticle, key: string | undefined): Figure | nu
 	if (!found) return null;
 	const { alt, caption, marks, keys } = found;
 	if (key === 'year' || key === 'below') return { type: key, alt, caption };
-	const src = found.picture ? frame(found.picture).src : null;
-	return { type: 'explainer', src, alt, marks, keys, caption };
+	const shot = found.picture ? frame(found.picture) : { src: null };
+	return { type: 'explainer', ...shot, alt, marks, keys, caption };
 }
 
 function partOf(article: ScienceArticle, part: Part) {
@@ -180,13 +189,15 @@ export function articleView(sectionId: string, id: string): ArticleView | undefi
 		return found ? { href: articleAddress(found.section, found.id), label: found.title } : null;
 	};
 
-	const hero = article.hero && { ...article.hero, src: frame(article.hero.picture).src };
+	const shot = article.hero && frame(article.hero.picture);
 
 	return {
 		title: article.title,
 		line: article.line ?? '',
 		section: { href: sectionAddress(section.id), label: section.name },
-		hero: hero?.src ? { src: hero.src, alt: hero.alt, caption: hero.caption } : null,
+		hero: shot?.src
+			? { ...shot, src: shot.src, alt: article.hero!.alt, caption: article.hero!.caption }
+			: null,
 		short: article.short ?? [],
 		parts: (article.parts ?? []).map((part) => partOf(article, part)),
 		live: article.live

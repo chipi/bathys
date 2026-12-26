@@ -2,7 +2,7 @@
 
 ## BA-00 · Introduction
 
-> v0.14 · Draft · December 2026
+> v0.15 · Draft · December 2026
 > Written last, read first. Entry point to the Bathys concept
 > package. Seven documents total.
 > What changed in v0.4: scope is narrowed to the ocean. News,
@@ -144,7 +144,7 @@ ADR are marked 🔶 PROPOSED. Every open question is in one list, BA-04
 
 | Document | Version | Status |
 |----------|---------|--------|
-| BA-00 Introduction | v0.14 | Glossary: Science (surface) counts eleven sections, with the coral reef section |
+| BA-00 Introduction | v0.15 | Glossary: opening picture, a photograph or a drawing (D200) |
 | BA-01 Vision | v0.6 | News, incidents and corpus removed; MCP deferred |
 | BA-02 Project Concept | v0.13 | Science holds eleven sections, the coral reef section among them |
 | BA-03 Data Catalog | v0.8 | Six ocean-specific sources added; text sources removed |
@@ -364,6 +364,12 @@ decision. Append-only. ADR-001 (CesiumJS) is the first; ADR-002 to
 ADR-012 record the decisions of 2026-12-24, and more come with the
 RFCs (`docs/adr/`).
 
+**Algae**
+Living things that make their food from light as plants do, but
+have no roots, stems, leaves or flowers. Some are single cells
+too small to see, and others are large seaweeds. The so-called
+blue-green algae are bacteria.
+
 **Alvin**
 The primary US deep-sea research submersible. Operated by WHOI
 since 1964. Discovered hydrothermal vents in 1977. Dived to
@@ -422,6 +428,10 @@ entry is a page of its own, shown as the catalogue panel; its feature
 article, where it has one, is at `/atlas/{kind}/{id}/story` (D3). An
 event has a page and no panel (D6). See BA-02 §6, UXS-002, UXS-001.
 
+**Atoll**
+A coral reef in the shape of a ring or a horseshoe around a
+lagoon. Small islands often sit on the ring.
+
 **Audio tour**
 See: guided tour.
 
@@ -451,6 +461,11 @@ at 100m in 2019. Six-time Wildlife Photographer of the Year,
 only person to win the Grand Title twice (2021 and 2023). The
 direct cultural heir to the Cousteau tradition. Atlas (people) and
 Stories (Cousteau collection).
+
+**Barrier reef**
+A long, narrow coral reef that runs roughly alongside a shore,
+some way out. A lagoon, which can be wide and deep, lies between
+it and the land.
 
 **Baseline**
 The reference a value is compared with, always named where it is
@@ -486,6 +501,10 @@ Leaping out of the water. Some whales do it, and so do devil rays.
 The v0.3 decision record, `docs/wip/2026-12-22-refocus-brief.md`.
 BA-02 to BA-06 cite it as "the brief"; scope v0.4 amends it.
 
+**Brooding coral**
+A coral that keeps its young inside its polyps while they grow.
+They develop there into larvae, young that can swim.
+
 **By-product mutualism**
 When living things gain from each other only as a side effect of
 what each does for itself. When striped marlin hunt together, one
@@ -519,10 +538,12 @@ visual language of deep registers incorporates bioluminescent
 accent colours.
 
 **Bleaching alert**
-A NOAA Coral Reef Watch alert level for a reef, set from current
-heat stress and degree heating weeks. Shown as the Bleaching
-Alerts layer with CRW's baseline and wording, apart from heatwaves
-(BA-03 §1.11).
+A warning level from NOAA Coral Reef Watch, worked out from the
+HotSpot and the degree heating weeks of a reef: Watch, Warning,
+then Alert Levels 1 to 5. It tells the risk from heat, not what
+anyone has seen on the reef. Shown as the Bleaching Alerts layer
+with CRW's baseline and wording, apart from heatwaves (BA-03
+§1.11).
 
 **Blue Parks**
 Science-based certification for marine protected areas meeting
@@ -532,6 +553,10 @@ as of 2024.
 ---
 
 ### C
+
+**Calcium carbonate**
+The material that hard corals use to build their skeletons. Many
+shellfish use it to make their shells.
 
 **Calypso**
 Cousteau's research vessel 1950–1996. A converted British Royal
@@ -553,6 +578,11 @@ exception (owner, 2026-12-24; UXS-002).
 **Catalogue entry**
 One object's record in a catalogue, shown as its card and panel. The
 entry's address is its Atlas address.
+
+**Cay**
+A small, low island of sand, coral or rock in warm seas. One
+kind is a mound of sand and broken coral that has built up on a
+reef.
 
 **CCR (Closed-Circuit Rebreather)**
 Recirculates exhaled gas, removing CO₂ and adding oxygen.
@@ -604,6 +634,12 @@ report or a curated record. Claims are written by people or
 computed from data, never extracted from text by a model. See
 BA-06.
 
+**Cleaner fish**
+A small fish that picks parasites off the bodies of larger
+animals, mostly other fish, which let it do so. It is a
+partnership: the cleaner gets a meal, and the other fish can
+lose its pests.
+
 **Climatology**
 The usual conditions for a place and time of year, worked out by
 averaging many years of measurements, often 30. Those years are
@@ -625,6 +661,11 @@ Seafloor environment where hydrocarbon-rich fluid seeps through
 sediment, supporting chemosynthetic communities. Parallel
 ecosystem to hydrothermal vents.
 
+**Cold-water coral**
+A coral that lives in cold, usually deep water and catches its
+food, without the partner algae of most warm-water reef corals.
+Many live alone, and a few kinds grow into reefs and mounds.
+
 **Collection (story collection)**
 A set of stories whose objects are Atlas pages: Cousteau,
 Underwater Habitats, Expeditions (BA-02 §5).
@@ -645,15 +686,29 @@ collection.
 **Content type**
 A kind of item the platform knows how to store and process. A type names its transports, its stages and its own fields (platform ADR-177, ADR-181). Bathys uses extension tables and platform content types, each where it fits (owner, 2026-12-24). By two readings of the platform's code, not verified by a run, a new content type needs a platform change, and extension tables work today.
 
+**Coral bleaching**
+What happens when a stressed coral loses the tiny algae that
+live inside it and turns pale or white. A bleached coral is not
+dead: it may recover, but if the stress goes on it can die.
+
 **Coral colony**
 A group of coral polyps that grew from a first one, each new one
 budding from another, and stayed together. In most hard coral
 colonies, living tissue joins them.
 
+**Coral cover**
+The share of the floor of a reef that living coral covers. Many
+counts, such as the worldwide ones, take only hard corals.
+
 **Coral reef**
-A structure built up over a very long time from the limestone
-skeletons of hard corals. Most corals are made of many tiny, soft-
-bodied animals called polyps.
+A structure built up over a very long time from limestone left
+by hard corals, seaweeds and other small builders, and bound
+into rock. Most corals are made of many tiny, soft-bodied
+animals called polyps.
+
+**Coral restoration**
+Work by people to help a damaged coral reef recover. One way is
+to put young corals or pieces of coral back on the reef.
 
 **Coral Triangle**
 A region of tropical seas around Indonesia, Malaysia, the
@@ -661,6 +716,11 @@ Philippines, Papua New Guinea, Timor-Leste and Solomon Islands.
 About three quarters of the world's kinds of reef-building coral
 live there, with more than 3,000 kinds of reef fish. Its shallow
 seas hold more kinds of life than any others.
+
+**Coralline algae**
+Red seaweeds made hard with calcium carbonate, many of them
+growing as pink or purple crusts over rock. Crusts like these
+help to bind coral reefs together.
 
 **Correction history**
 The visible list of corrections and retractions that every record
@@ -670,6 +730,12 @@ type carries (BA-06 §3.11).
 The page on the Data surface that lists pictures and datasets with
 their licence and credit (D47), rendered from provenance records
 (BA-06 §9).
+
+**Crown-of-thorns starfish**
+Any of a few closely related large starfish of the Indian and
+Pacific Oceans, covered in spines that carry venom, which eat
+living coral. When their numbers explode, they can badly damage
+a reef.
 
 **Curated content**
 Entries authored as files in the web repository and reviewed by
@@ -757,8 +823,15 @@ A fish with a flat body, related to sharks, that filters its food
 from the water. Devil rays are close relatives of the manta rays.
 
 **DHW (degree heating weeks)**
-Coral Reef Watch's accumulated heat-stress measure for a reef.
-Alert Level 2 starts at 8 (BA-02 §5).
+A running sum of recent heat at a reef. Coral Reef Watch counts
+every HotSpot of 1 °C or more over the last 12 weeks, each day
+as a seventh of a week. One week at 1 °C above the hottest usual
+month makes 1 degree heating week. Alert Level 2 starts at 8
+(BA-02 §5).
+
+**Drag**
+The force that works against something moving through water or
+air. It acts the opposite way to the movement.
 
 ---
 
@@ -881,9 +954,17 @@ people tell one whale from another.
 The point recorded with a picture that stays in view when a frame crops
 it.
 
+**Fossil reef**
+A reef of the distant past, kept as rock, sometimes now on dry
+land. Its builders may be quite unlike the corals of today.
+
 **Freshness stamp**
 The "as of" date, product and version shown on every live number
 and chart. A number without one is a bug (BA-05 §8).
+
+**Fringing reef**
+A coral reef that grows close along a shore. Some grow around
+islands far out in the ocean.
 
 ---
 
@@ -920,6 +1001,10 @@ a time scrubber, and the way down into the explorer (BA-02 §3).
 Expedition series led by Laurent Ballesta, each focused on
 solving a scientific mystery through extreme diving. Named for
 the local name of the coelacanth.
+
+**Grazer**
+An animal that feeds on plants or algae. On coral reefs,
+parrotfish, surgeonfish and sea urchins are important grazers.
 
 **Grounded**
 A claim is grounded when it has at least one supporting evidence
@@ -993,6 +1078,12 @@ real photograph at 3 stays, and our own drawing takes its place only at
 **Home**
 The front page at `/`, with the ocean today first (D2). The Globe is at
 `/globe`.
+
+**HotSpot (reef heat)**
+On the reef maps of Coral Reef Watch, how far the sea surface is
+above the usual temperature of the hottest month at that place.
+When it is 1 °C or more, it is added into the degree heating
+weeks.
 
 **House graphics**
 Illustrations Bathys makes itself with an image model from a written
@@ -1102,6 +1193,10 @@ simulator, the freediving model, physics explorers (BA-02 §8). It comes
 after V1, with the simulator; in V1 the two instruments, light at depth
 and pressure at depth, sit inside Science (D4, D44).
 
+**Lagoon**
+A stretch of sea water partly cut off from the open sea by a
+reef or a bar of sand. An atoll has one in its middle.
+
 **Larva (plural larvae)**
 A young animal in an early form, often looking quite unlike the
 adult it will become. Many sea animals, such as corals and fish,
@@ -1156,6 +1251,11 @@ No page offers the reader that choice yet (D37).
 The continuous shower of mostly organic material falling from
 upper ocean to deep seafloor. Primary food source for deep-sea
 benthic communities. A major vector of the biological pump.
+
+**Maximum monthly mean**
+The usual sea temperature of the warmest month of the year at
+one place. Coral Reef Watch works out the usual temperature for
+each of the twelve months and takes the highest.
 
 **MBARI (Monterey Bay Aquarium Research Institute)**
 US ocean research institution, Pacific Grove, California.
@@ -1274,6 +1374,12 @@ version, variable, time and area. Held in the `ocean` extension's own
 tables, shaped to the platform's RFC-141, which is accepted and not
 built (owner, 2026-12-24).
 
+**Ocean acidification**
+A slow change over many years that makes sea water more acid,
+caused mainly by the ocean taking in carbon dioxide from the
+air. The sea has not turned acid: it is still alkaline, the
+opposite of acid, but less so than before.
+
 **Ocean front**
 A boundary in the sea where two different kinds of water meet,
 such as warmer and colder water. Fronts can draw fish and other
@@ -1289,8 +1395,9 @@ NOAA's Optimum Interpolation Sea Surface Temperature: daily,
 global, 0.25° resolution, since September 1981.
 
 **Opening picture**
-The first picture of a science article: a luminous cross-section that shows
-the idea, with a caption saying what it simplifies (D65, D66).
+The first picture of a science article: a good photograph, or else our
+drawing, a luminous cross-section that shows the idea, with a caption
+saying what it simplifies (D65, D66, D200).
 
 **Organization**
 An Atlas kind: an agency, institute, university, foundation,
@@ -1326,6 +1433,11 @@ TypeScript-first, type-safe translation functions. Used with
 SvelteKit, as in the orrery. Translation files
 in `messages/` as JSON, one file per locale. See BA-04 §12.
 
+**Parasite**
+A living thing that lives in or on another living thing, its
+host, and gives it nothing good back. It often harms the host,
+and can even kill it.
+
 **Parts of the build**
 The three parts V1 is built in, after the spike (D20): the static site
 built from files; the data side (jobs, tables, routes, Pulse and events);
@@ -1337,6 +1449,13 @@ V1 is one release. An RFC closes at its part
 Of or relating to the open ocean water column. The pelagic
 zones — epipelagic through hadal — are the primary depth
 classification system used in Bathys.
+
+**pH**
+A number that says how acid water is, usually on a scale from 0
+to 14, where a lower number means more acid. At 7 water is
+neither acid nor alkaline, and above 7 it is alkaline, the
+opposite of acid. A step of one on the scale is a change of ten
+times.
 
 **Phase 1, Phase 2**
 Phase 1 is the concept package (this folder). Phase 2 is the
@@ -1645,6 +1764,10 @@ exploration. Built by OFRS in France, operated by Cousteau
 from 1959. Diameter 2.85m, depth rating 350m, crew of two.
 Over 1,500 dives. Featured in the Cousteau story collection.
 
+**Spawning**
+The release of eggs, or of eggs and sperm, into the water by
+animals that live there, such as fish and corals.
+
 **Spawning aggregation**
 A crowd of one kind of fish, packed closer than at other times,
 that has gathered to breed. It usually forms at the same places
@@ -1809,6 +1932,10 @@ The routes that have a number and no shape, table or job, because nobody
 has read the records they would serve (TA §contracts/route-table,
 "Waiting for a source"). Their layer or block is absent from V1 (D19).
 
+**Wake**
+The stirred water or air left behind something that moves
+through it, such as a boat or a swimming fish.
+
 **WDPA (World Database on Protected Areas)**
 Authoritative global database of marine and terrestrial
 protected areas. Joint UNEP-WCMC and IUCN project. Updated
@@ -1847,10 +1974,23 @@ See Bühlmann ZHL-16C.
 The animals among the plankton. Some drift all their lives, and
 others, such as many fish, only while they are young.
 
+**Zooxanthellae**
+Tiny single-celled algae that live inside many corals and some
+other animals. In corals they make food from sunlight that the
+coral uses, and they give many corals their colour.
+
 ---
 
 ## Changelog
 
+- v0.15 · 2026-12-26 · Glossary, batch 4, as `content/glossary.json`, after its review
+  (`docs/research/2026-12-26-glossary-review-4.md`): added Atoll, Barrier reef, Fringing reef,
+  Lagoon, Cay, Coral bleaching, HotSpot (reef heat), Maximum monthly mean, Algae, Zooxanthellae,
+  Calcium carbonate, Coralline algae, Cold-water coral, Spawning, Brooding coral, Grazer,
+  Parasite, Cleaner fish, Crown-of-thorns starfish, Coral cover, Coral restoration, Ocean
+  acidification, pH, Drag, Wake, Fossil reef; reworded Coral reef, DHW (degree heating weeks)
+  and Bleaching alert.
+- v0.15 · 2026-12-26 · Glossary: opening picture, a photograph or a drawing (D200).
 - v0.14 · 2026-12-26 · The owner's own photographs are all rights reserved, not CC BY (D202; §4).
 - v0.13 · 2026-12-26 · Glossary, after the third review of 26 December
   (`docs/research/2026-12-26-glossary-review-3.md`): reworded School (of fish), Lateral line,
@@ -1888,5 +2028,5 @@ others, such as many fish, only while they are young.
 
 ---
 
-*Bathys — BA-00 Introduction · v0.14 · December 2026*
+*Bathys — BA-00 Introduction · v0.15 · December 2026*
 *Concept Package · Seven documents · December 2026*

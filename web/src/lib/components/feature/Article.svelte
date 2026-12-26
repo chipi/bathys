@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { imageAttrs } from '#lib/pictures.ts';
+	import { imageAttrs, position } from '#lib/pictures.ts';
 	import Todo from '#lib/components/ui/Todo.svelte';
 	import { feature } from '#lib/strings/index.ts';
 	import Blocks from './Blocks.svelte';
@@ -15,7 +15,6 @@
 		const credits = shown.flatMap((p) => (p?.credit ? [p.credit] : []));
 		return [...new Set(credits.map((c) => `${c.author} (${c.licence})`))].join('; ');
 	});
-	const at = (focal?: [number, number]) => focal && `${focal[0] * 100}% ${focal[1] * 100}%`;
 	const drawn = $derived(view.blocks.some((b) => b.type === 'sketch'));
 </script>
 
@@ -26,7 +25,7 @@
 				{...imageAttrs(view.hero.src, '(orientation: portrait) 130vh, 100vw', true)}
 				src={view.hero.src}
 				alt={view.hero.alt}
-				style:object-position={at(view.hero.focal)}
+				style:object-position={position(view.hero.focal)}
 			/>
 		{/if}
 		<div class="ft-open-t">
@@ -113,7 +112,7 @@
 									{...imageAttrs(other.src, '(max-width: 499px) 100vw, 260px')}
 									src={other.src}
 									alt=""
-									style:object-position={at(other.focal)}
+									style:object-position={position(other.focal)}
 								/>
 							{/if}
 							<span>{other.kicker}</span>

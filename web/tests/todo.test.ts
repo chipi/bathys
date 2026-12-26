@@ -76,6 +76,25 @@ describe('a note that something is not finished', () => {
 	});
 });
 
+describe('a science section with no 101', () => {
+	it('keeps the heading and its note while the content is being written', () => {
+		const body = section();
+
+		expect(body).toContain('sci-101');
+		expect(text(body)).toContain('Coral reefs, the first lesson');
+		expect(text(body)).toContain('TODO · text: write the 101 of this section');
+	});
+
+	it('has no box and no heading in a release', () => {
+		vi.stubGlobal('__BATHYS_RELEASE__', true);
+		const body = section();
+
+		expect(body).not.toContain('sci-101');
+		expect(body).not.toContain('the first lesson');
+		expect(body).toContain('Coral reefs');
+	});
+});
+
 describe('a live figure', () => {
 	const body = () =>
 		render(LiveFigure, {

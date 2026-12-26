@@ -32,8 +32,9 @@ A page and its card open on a good photograph: the owner's own first; if there i
 only where no good photograph is found, our drawing (D200). Good is a final score of 4 or 5, or a 3 of the real
 thing (step 5). The owner's own photograph at that bar leads, ahead of a higher score by others. In a gallery the
 first id is the opening picture. A species' plate that no longer opens its page stays in the gallery and in its
-feature article. A science article is the exception: it opens on a house drawing
-([Science article](science-article.md)). The other recipes point here and do not restate the order.
+feature article. A science article opens by the same order; where it explains an idea that no photograph shows, that
+order ends at our drawing, and an explainer of an idea stays a drawing ([Science article](science-article.md)). The
+other recipes point here and do not restate the order.
 
 ## Quick reference
 

@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import type { Credit } from '#lib/components/feature/types.ts';
 import { data as words } from '#lib/strings/data.ts';
 import { single } from './files';
 
@@ -52,4 +53,16 @@ export function picture(id: string): (Picture & { src: string | null }) | undefi
 
 export function graphic(id: string): (Graphic & { src: string | null }) | undefined {
 	return found<Graphic>('graphics', id);
+}
+
+function from(url: string): string {
+	return /wikimedia\.org/.test(url)
+		? 'Wikimedia Commons'
+		: url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+}
+
+// The credit line under a picture of `pictures.json`, as `CreditLine.svelte` prints it.
+export function creditOf(record: Picture): Credit | null {
+	const { author_or_credit: author, licence, source_page_url: href } = record;
+	return author ? { author, licence, href, from: from(href) } : null;
 }
