@@ -128,6 +128,7 @@ describe('story pages', () => {
 			'coral-triangle': 10,
 			'galapagos-penguin': 7,
 			'los-islotes': 6,
+			'line-that-hurts': 7,
 			murres: 7,
 			'reef-2016': 5,
 			sealab: 5,
