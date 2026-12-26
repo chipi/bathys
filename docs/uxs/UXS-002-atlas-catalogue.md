@@ -1,6 +1,6 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.6 · 2026-12-26  
+> **Status** · Draft v0.7 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `vessels.html`, `missions.html`,
 > `organizations.html`, `places.html`, `species.html`, with `catalog.js`, `atlas-places-data.js`, `assets-data.js`,
 > `orgs-data.js`, `base.css` and `flavors.css` in `web/mockup/`)  
@@ -19,8 +19,8 @@ ship, a mission, an institute, a reef and a whale recognisably the same object.
 ## Principles
 
 - One entry is one screen. The panel is sized so that on a phone it is the screen.
-- The picture is the entry. A card and a panel both open on a picture of the thing itself, or on a drawing that says
-  it is a drawing.
+- The picture is the entry. A card and a panel both open on the picture that the picking-pictures recipe puts first
+  ([What a page opens with](../recipes/picking-pictures.md#what-a-page-opens-with)); a drawing says it is a drawing.
 - A card answers "what is it" in a glance: a name, a kind, two figures, one curious sentence.
 - Nothing is said twice. The operator is a chip, not a section; a figure is a tile or a table row, not both.
 - Entries are a network. A panel links to the entries it belongs with, by name.
@@ -180,6 +180,8 @@ verify" and
 
 ## Changelog
 
+- v0.7 · 2026-12-26 · A card and a panel open in the order of the picking-pictures recipe, "What a page opens with"
+  (D200). The mock-up's species cards still open on the plate.
 - v0.6 · 2026-12-26 · "Here today" has a marine heatwave line, in its own ruled box under the temperature rows: "In a
   marine heatwave since" the date, the days and the category, or "Not in a marine heatwave", or why there is no
   state; under it the state mark, date, baseline, dataset and credit, the distance of the cell where it is not the

@@ -185,15 +185,14 @@ follows the files.
 ### 4. The pictures
 
 Follow [Picking pictures](picking-pictures.md): ask the owner first, collect several candidates, score each with
-the local vision model, pick the hero from those at 4 or 5, on its scale of 1 to 5, that show the thing itself, and fill a gallery of
-two to five items, one of which may be a video. A picture licensed for non-commercial use is shown, marked on its
+the local vision model, pick the opening picture in the order of
+[What a page opens with](picking-pictures.md#what-a-page-opens-with), and fill a gallery of two to five items, one of
+which may be a video. A picture licensed for non-commercial use is shown, marked on its
 credit line and recorded (D16). Each picture in use has a record in `content/pictures.json`, keyed by its id (`file`,
 `title`, `author_or_credit`, `licence`, `licence_id`, `source_page_url`, `licence_url` where the licence asks
 attribution, `sha256` for a picture by others, `own: true` for ours, and the score fields that recipe names). An
-entry names it in `pic` (missions, organizations, places) or `gallery` (assets, species). With nothing at the bar, a
-photograph at 3 of the real
-thing stays; at 2 or below, the entry shows our own drawing of the thing or the drawing of its kind (that recipe's
-rule, confirmed by D28). An organization does not borrow the hero of something it runs.
+entry names it in `pic` (missions, organizations, places) or `gallery` (assets, species), where the first id opens the page. An organization does not borrow the hero of something
+it runs.
 
 ### 5. Check it
 

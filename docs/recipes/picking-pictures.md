@@ -15,6 +15,15 @@ all can be removed in one pass if Bathys ever takes money (D16, "Shown, marked, 
 whose licence also forbids cropping is shown, and whether non-commercial videos are, is open (O70). D-numbers and
 O-numbers are rows of the [owner's decisions](../wip/2026-12-24-owner-decisions.md).
 
+## What a page opens with
+
+A page and its card open on a good photograph: the owner's own first; if there is none, another good photograph;
+only where no good photograph is found, our drawing (D200). Good is a final score of 4 or 5, or a 3 of the real
+thing (step 5). The owner's own photograph at that bar leads, ahead of a higher score by others. In a gallery the
+first id is the opening picture. A species' plate that no longer opens its page stays in the gallery and in its
+feature article. A science article is the exception: it opens on a house drawing
+([Science article](science-article.md)). The other recipes point here and do not restate the order.
+
 ## Quick reference
 
 | Rule | Value |
@@ -23,7 +32,7 @@ O-numbers are rows of the [owner's decisions](../wip/2026-12-24-owner-decisions.
 | Candidates per entry | six or more where they exist, from more than one source |
 | Scale | 1 to 5, each level with a description and examples |
 | Bar for a hero | a final score of 4 or 5; a photograph at 3 of the real thing stays (step 5) |
-| Hero | the highest score among pictures that show the thing itself |
+| Hero | the owner's own at the bar; else the highest score among pictures that show the thing itself |
 | Gallery | two or three items at least, five at most, the hero included; one may be a video |
 | Nothing reaches the bar | a photograph at 3 of the real thing stays; at 2 or below, our drawing of the thing or of its kind |
 | Scoring | a local vision model; no paid service |
@@ -110,8 +119,8 @@ The scale was worked out on the fifty hero pictures the catalogue had on 24 Dece
 
 ### 3. Pick the hero
 
-The hero is the highest final score, at 4 or 5, among pictures that show the thing itself: the ship, the vehicle, the
-habitat, the place of the expedition. It is not a press event, a building, a model in a museum or a portrait of
+The order is [What a page opens with](#what-a-page-opens-with). Among pictures by others the hero is the highest final
+score, at 4 or 5, that shows the thing itself: the ship, the vehicle, the habitat, the place of the expedition. It is not a press event, a building, a model in a museum or a portrait of
 a person. For a mission, the hero shows the mission's own moment or its main machine at that time. For an
 organization, the hero is its own: its building, its fleet together, its people at work. An organization never
 borrows the hero of one thing it runs, because two cards then look the same.
@@ -119,6 +128,12 @@ borrows the hero of one thing it runs, because two cards then look the same.
 A drawing, an engraving or a render scores 3 at most, below the bar on purpose. It is the hero only when the
 thing no longer exists, was never photographed under a free licence or is not built yet, or when every photograph
 found is at 2 or below (step 5); the caption says which, and the record says no photograph reached the bar.
+
+**A mark baked into the picture** (a name, a caption, a logo in a corner) is cropped off where the licence allows a
+changed copy and the crop keeps the whole subject. The licences with `ND` in their id forbid changes, so such a
+picture is not a hero and another is chosen. A cropped picture keeps the author's name from the mark on its credit
+line, says `cropped` after the licence name in `licence`, and takes the `sha256` of the cropped file; `why` says what
+was cut. The original stays on its source page.
 
 ### 4. Fill the gallery
 

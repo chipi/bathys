@@ -21,7 +21,8 @@ What goes wrong most:
   error-report link.
 - An entry a Globe highlight opens needs its lines in `HEROES` and `ENTRY` in `web/mockup/heroes.js` and a pin in
   `web/mockup/data/heroes-views.json`.
-- Ask the owner for a photo before looking elsewhere.
+- Ask the owner for a photo before looking elsewhere. What the entry opens with is stated in
+  `docs/recipes/picking-pictures.md`, "What a page opens with".
 
 Finish by opening the entry at `?id=<id>` at 1440px and 390px (the panel covers the phone screen) and by reporting
 the output of `make mockup-shots`.

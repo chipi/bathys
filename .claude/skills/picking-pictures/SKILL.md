@@ -16,10 +16,10 @@ The order that matters:
    `python3 scripts/score_images.py --subject "<name>" --kind "<kind>" --out scores.json <files>`.
    It needs `BATHYS_VISION_URL` (the owner's local model). Never send pictures to a paid service for scoring.
 4. Read the result: the final score from 1 to 5, the model's sentence, and any limit that applied.
-5. Look at the top three yourself. The hero is the highest final score at 4 or 5 that shows the thing itself.
+5. Look at the top three yourself. The opening picture follows "What a page opens with" in the recipe; a mark
+   baked into a picture is dealt with as its step 3 says.
 6. Gallery: two to five items, the hero included, at most one video, each adding something different.
-7. Nothing at the bar: a photograph at 3 of the real thing stays (ADR-007); at 2 or below, or with none, our own
-   drawing or the kind's drawing.
+7. Nothing at the bar: step 5 of the recipe (ADR-007).
 8. Record score, the model's mark, its sentence, the focal point and your reason in `credits.json`; list the
    rejected ones with reasons.
 

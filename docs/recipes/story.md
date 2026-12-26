@@ -16,7 +16,7 @@ work that fills it. Both reviews are in `docs/research/`.
 | 1. The gate | A question, and three to five named ideas about its answer | The top of the source pack |
 | 2. Source pack | A numbers ledger, the tests of each idea, exhibits specified from published data | `docs/research/YYYY-MM-DD-story-<id>.md` |
 | 3. Write | The story in the one shape | `content/story/<id>.json` |
-| 4. Opening picture | One wide picture, in a house style its neighbours do not use | `web/static/media/`, the two graphics records |
+| 4. Opening picture | One wide picture: a photograph, or a drawing where no good one is found | `web/static/media/`, the two graphics records |
 | 5. Review | Science statement by statement, and the form | `docs/research/…-review.md` |
 | 6. The index | The story's id in its collection; the card and its counts are built | `content/order.json` |
 | 7. Checks | No page error, no overflow, the content, web and docs checks | See Verification |
@@ -181,6 +181,9 @@ in its caption that the arrangement is ours.
 
 No sample data in a story: a chart Bathys cannot yet draw from its own record is left out and named under "In the
 data". The caption says what the chart is not (not a count of deaths, not all of a region).
+
+What the story opens with follows [What a page opens with](picking-pictures.md#what-a-page-opens-with). A drawing is
+in a house style its neighbours do not use.
 
 The opening picture is wide, and shows the subject as it is in the story: the season, the place, the state. A
 photograph whose place or date is not known says so in its caption. The
