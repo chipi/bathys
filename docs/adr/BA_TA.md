@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.23 · 2026-12-26  
+> **Status** · v0.24 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -1382,9 +1382,9 @@ of the owner's decisions; the others are not in that register.
 | A heatwave, a float and an institute as places | O50 |
 | What sources a science section's 101 needs; D83 does not name it, and a release asks a list of a section that has a 101. The glossary is sourced as one file (D101) | not listed |
 | The review of catalogue entries' drafted prose: no field records it (ADR-018) | not listed |
-| No workflow runs the release check or the release build (D99; ADR-019) | not listed |
-| 32 pages have no Lens note and 21 have one only behind the panel (§components/science-lens) | D43 |
-| The folder the site reads pictures from, `web/static/media/`, is ignored and holds no tracked file, our own drawings among them, and no fetch command exists, so a build from a clean checkout shows no picture (§constraints/hermetic-build; D24, D56) | not listed |
+| No workflow runs the release build; the release check runs in `make ci` and the Content workflow (D99, D142; ADR-019) | not listed |
+| 14 pages have no Lens note and one has a note only behind the panel, accepted for V1 (§components/science-lens; D139) | D43 |
+| The folder the site reads pictures from, `web/static/media/`, is ignored and filled by hand with `web/scripts/pictures.mjs` from the mock-up's folders. Our own drawings are tracked there (CC BY 4.0, D143, D160); pictures by others are not, and no fetch command exists, so a build from a clean checkout shows our drawings only (§constraints/hermetic-build; D24, D56) | not listed |
 | The line of the Sources page says Bathys "never redistributes" (`web/src/lib/strings/data.ts`), though values are passed on where a dataset's terms allow it (D95) | not listed |
 | Which of the two sea imagery sets ships, after a side-by-side comparison (D55) | O95 |
 | The operator key with no organization entry, `uaf`, and whether `cameron` is the person or his partnership. The two missions of the former key `intl` name no operator (D82) | O98 |
@@ -1721,6 +1721,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.24 · 2026-12-26 · §contracts/open-points: the release check runs in CI (D142), the Lens gap is 14 pages and one
+  panel (D139), our own drawings are tracked (D143, D160).
 - v0.23 · 2026-12-26 · §constraints/no-browser-storage accepts the router's scroll position in `sessionStorage`
   (D141); the open point leaves §contracts/open-points.
 - v0.22 · 2026-12-26 · §components/web-app follows the pages that read live routes: Home's "The ocean today", the

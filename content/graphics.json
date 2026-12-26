@@ -4,6 +4,7 @@
     "aspect": 2.871,
     "style": "flat silhouette",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "Megaptera novaeangliae NOAA.jpg",
@@ -16,6 +17,7 @@
     "aspect": 5.24,
     "style": "flat silhouette",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "Balaenoptera musculus NOAA.jpg",
@@ -28,6 +30,7 @@
     "aspect": 3.692,
     "style": "flat silhouette",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "Eschrichtius robustus NOAA.jpg",
@@ -40,6 +43,7 @@
     "aspect": 1.88,
     "style": "flat silhouette",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-26",
     "reference": {
       "file": "Orcinus orca NOAA 2.jpg",
@@ -55,6 +59,7 @@
     "aspect": 2.575,
     "style": "flat silhouette",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "Scalloped hammerhead (Duane Raver).png",
@@ -67,6 +72,7 @@
     "aspect": 3.217,
     "style": "flat silhouette",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "Pacific sardine (Sardinops sagax) 01.jpg",
@@ -82,6 +88,7 @@
     "sci": "Megaptera novaeangliae",
     "look": "Pectoral fins up to about 30 percent of the body's length, knobs on the head, a small dorsal fin on a hump.",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "Megaptera novaeangliae NOAA.jpg",
@@ -97,6 +104,7 @@
     "sci": "Balaenoptera musculus",
     "look": "A long, slender, mottled body with a tiny dorsal fin far back near the tail.",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "Balaenoptera musculus NOAA.jpg",
@@ -112,6 +120,7 @@
     "sci": "Eschrichtius robustus",
     "look": "No dorsal fin: a low hump and a row of knuckles, and skin crusted with barnacles.",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-26",
     "reference": {
       "file": "Eschrichtius robustus NOAA.jpg",
@@ -130,6 +139,7 @@
     "sci": "Orcinus orca",
     "look": "A white eye patch and a grey saddle behind the dorsal fin. The shape of the saddle and the nicks in the fin are how each whale is told apart.",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-26",
     "reference": {
       "file": "Orcinus orca NOAA 2.jpg",
@@ -148,6 +158,7 @@
     "sci": "Sphyrna lewini",
     "look": "A wide, flat head with a scalloped front edge and an eye at each tip.",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "Scalloped hammerhead (Duane Raver).png",
@@ -166,6 +177,7 @@
     "sci": "Sardinops sagax",
     "look": "A slender silver fish with a row of dark spots along its side.",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "Pacific sardine (Sardinops sagax) 01.jpg",
@@ -181,6 +193,7 @@
     "aspect": 2.431,
     "style": "ink and wash diagram",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "labels": [
       [
@@ -208,6 +221,7 @@
     "aspect": 2.431,
     "style": "ink and wash diagram",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "labels": [
       [
@@ -235,6 +249,7 @@
     "aspect": 2.431,
     "style": "ink and wash diagram",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "labels": [
       [
@@ -262,6 +277,7 @@
     "aspect": 2.326,
     "style": "ink and wash diagram",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-26",
     "labels": [
       [
@@ -292,6 +308,7 @@
     "aspect": 2.326,
     "style": "ink and wash diagram",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-26",
     "labels": [
       [
@@ -317,6 +334,7 @@
     "length_m": 2.2,
     "style": "flat silhouette",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "none",
@@ -329,6 +347,7 @@
     "aspect": 1.778,
     "style": "blueprint",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "the vessel description in the expedition research note",
@@ -341,6 +360,7 @@
     "aspect": 1.778,
     "style": "logbook",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "the vessel description in the expedition research note",
@@ -353,6 +373,7 @@
     "aspect": 1.778,
     "style": "blueprint",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "the vessel description in the expedition research note",
@@ -365,6 +386,7 @@
     "aspect": 1.778,
     "style": "blueprint",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "the vessel descriptions in the expedition research note",
@@ -377,6 +399,7 @@
     "aspect": 1.778,
     "style": "blueprint",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "the vessel descriptions in the expedition research note",
@@ -389,6 +412,7 @@
     "aspect": 1.778,
     "style": "blueprint",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "the vessel descriptions in the expedition research note",
@@ -401,6 +425,7 @@
     "aspect": 1.778,
     "style": "blueprint",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "none: a kind, not a particular thing"
@@ -411,6 +436,7 @@
     "aspect": 1.778,
     "style": "blueprint",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "none: a kind, not a particular thing"
@@ -421,6 +447,7 @@
     "aspect": 1.778,
     "style": "blueprint",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "none: a kind, not a particular thing"
@@ -431,6 +458,7 @@
     "aspect": 1.778,
     "style": "blueprint",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "none: a kind, not a particular thing"
@@ -441,6 +469,7 @@
     "aspect": 1.778,
     "style": "blueprint",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "none: a kind, not a particular thing"
@@ -451,6 +480,7 @@
     "aspect": 1.778,
     "style": "blueprint",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "none: a kind, not a particular thing"
@@ -461,6 +491,7 @@
     "aspect": 1.778,
     "style": "blueprint",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "none: a kind, not a particular thing"
@@ -471,6 +502,7 @@
     "aspect": 1.778,
     "style": "blueprint",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "none: a kind, not a particular thing"
@@ -481,6 +513,7 @@
     "aspect": 1.778,
     "style": "blueprint",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "none: a kind, not a particular thing"
@@ -491,6 +524,7 @@
     "aspect": 1.778,
     "style": "blueprint",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "the visual descriptions in the habitats research note",
@@ -503,6 +537,7 @@
     "aspect": 1.778,
     "style": "blueprint",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "the visual descriptions in the habitats research note",
@@ -515,6 +550,7 @@
     "aspect": 1.778,
     "style": "blueprint",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "Alvin (DSV-2) aboard support ship Lulu 1971, NOAA, and WHOI's description of Lulu",
@@ -530,6 +566,7 @@
     "sci": "Amblyrhynchus cristatus",
     "look": "A blunt, armoured head, a crest of spines and a long tail flattened from side to side.",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)",
@@ -542,6 +579,7 @@
     "aspect": 4.396,
     "style": "flat silhouette",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-24",
     "reference": {
       "file": "Marine Iguana head; male, Fernandina Island; male, Genovesa Island (Wikimedia Commons)",
@@ -554,6 +592,7 @@
     "aspect": 1.777,
     "style": "ink and wash diagram",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-26",
     "labels": [
       [
@@ -590,6 +629,7 @@
     "aspect": 2.333,
     "style": "luminous cross-section",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-25",
     "note": "The upper corals bleach in the warm layer while those below keep their colour. A picture of the idea, not of one reef.",
     "reference": {
@@ -603,6 +643,7 @@
     "aspect": 2.333,
     "style": "luminous cross-section",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-25",
     "labels": [],
     "note": "Animals that make light, gathered into one view. Not to scale; in the sea they live at different depths.",
@@ -617,6 +658,7 @@
     "aspect": 1.5,
     "style": "ink and wash",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-25",
     "labels": [],
     "note": "Common murres on a colony ledge. A picture of the species at a colony, not of one place.",
@@ -631,6 +673,7 @@
     "aspect": 1.5,
     "style": "luminous cross-section",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-25",
     "labels": [],
     "note": "Winter, off the Weddell Sea side of Antarctica: cold, fresher water lies over warmer, saltier water. Not the sea of the story's opening, where the heat did not rise. Bathys illustration, not to scale",
@@ -645,6 +688,7 @@
     "aspect": 1.5,
     "style": "encyclopedia cutaway",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-25",
     "labels": [],
     "note": "A summer sea in light wind: the sun's heat stays in a thin layer on top. A picture of the idea in the North Atlantic; depths are not to scale. Bathys illustration",
@@ -659,6 +703,7 @@
     "aspect": 1.5,
     "style": "luminous cross-section",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-25",
     "labels": [],
     "note": "Bare lava and the first settlers at a deep vent, lit by a lamp. Bathys illustration, not a view of one place",
@@ -673,6 +718,7 @@
     "aspect": 1.5,
     "style": "logbook",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-25",
     "labels": [],
     "note": "Bleached northern reef from the air, March 2016. Bathys illustration, not a record of particular reefs",
@@ -687,6 +733,7 @@
     "aspect": 1.5,
     "style": "luminous cross-section",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-25",
     "labels": [],
     "note": "Sealab II on the seabed, with the hull cut open. The inside, the divers' breathing sets and the place of the cage are simplified: the cage hung under the hull, and the sets had breathing bags, not the cylinders drawn. Bathys illustration",
@@ -701,6 +748,7 @@
     "aspect": 2.333,
     "style": "luminous cross-section",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-25",
     "note": "The sea's surface is warm in the tropics and close to freezing near the poles. A picture of the idea; in the ocean these places are thousands of kilometres apart, and the warm layer is far thinner than it looks.",
     "reference": {
@@ -714,6 +762,7 @@
     "aspect": 2.333,
     "style": "luminous cross-section",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-25",
     "note": "Sunlight stops near the top; sound goes on. The arcs show the idea: real sound bends and weakens, and the whale and ship are not to scale.",
     "reference": {
@@ -727,6 +776,7 @@
     "aspect": 2.333,
     "style": "luminous cross-section",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-25",
     "note": "One float's cycle gathered into one view. Real floats are about 1.3 metres long, hundreds of kilometres apart and far smaller against the depth. The glowing line is drawn to show its path; a float gives no light.",
     "reference": {
@@ -740,6 +790,7 @@
     "aspect": 2.333,
     "style": "luminous cross-section",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-25",
     "note": "Daylight fading through the open ocean. The depths are squeezed together, the living things are drawn far too large, and the zones have no edges. The light really falls much faster near the top.",
     "reference": {
@@ -753,6 +804,7 @@
     "aspect": 2.333,
     "style": "luminous cross-section",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-25",
     "note": "Cool water rising beside a desert coast in an ordinary year, and the life it feeds. The water really rises a few metres a day or less, far too slowly to see; depths are exaggerated.",
     "reference": {
@@ -766,6 +818,7 @@
     "aspect": 2.333,
     "style": "luminous cross-section",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-25",
     "note": "Rivers and seafloor vents are two ways dissolved substances reach the sea; much of its chloride came long ago as volcanic gas, which is not shown. Some leaves again into the seafloor, and vents take some substances out as well as adding others. The specks stand for dissolved ions, which cannot be seen. Distances are squeezed together.",
     "reference": {
@@ -779,6 +832,7 @@
     "aspect": 1.778,
     "style": "encyclopedia cutaway",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-25",
     "note": "One way a marine heatwave starts. Not to scale.",
     "reference": {
@@ -792,6 +846,7 @@
     "aspect": 1.778,
     "style": "encyclopedia cutaway",
     "tool": "image model",
+    "licence": "CC BY 4.0",
     "date": "2026-12-25",
     "note": "Two ways light may protect its maker. Not to scale.",
     "reference": {
