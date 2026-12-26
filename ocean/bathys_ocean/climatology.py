@@ -9,7 +9,7 @@ Under ``$OCEAN_DATA_DIR/heatwave/{method_version}/{baseline}/``, on the grid of 
   ``clim/{doy:03d}.npz`` holds the same two values after ``heatwave_method.fill_feb29`` and
   ``smooth``, all 366; ``unsmoothed/`` the stage 1 files it is made of, as hard links;
   ``manifest.json`` the method's numbers, every file's SHA-256 and every input's name, URL, size,
-  SHA-256, product state and retrieval time, from the fetch's own manifest.
+  SHA-256, product state and retrieval time, from the manifest line that lists it.
 - ``manifest.json``: a copy of the current set's.
 
 A stopped stage 1 passes over the files already written under the same key. Stage 2 reads no raw
@@ -23,8 +23,9 @@ The rows are what a reader of the database follows; file names in them are relat
 ``$OCEAN_DATA_DIR``. No set and no raw file is deleted or rewritten; a set's damaged file is
 written again.
 
-A day's inputs are one line of the fetch's manifest, the same for both stages: a final file's
-before a preliminary one's, and of those the last appended.
+A day's inputs are one line of the manifests of the baseline's fetch and of ``days-load``, the
+same for both stages: a final file's before a preliminary one's, and of those the newest
+retrieval, of equal times the last appended. No older line stands in for a bad one.
 """
 
 from __future__ import annotations
@@ -62,7 +63,7 @@ _INPUT_FIELDS = ("day", "file", "url", "bytes", "sha256", "state", "retrieved_at
 
 
 class InputError(RuntimeError):
-    """Inputs that are not as the fetch's manifest records them. ``days`` names them all."""
+    """Inputs that are not as the manifests record them. ``days`` names them all."""
 
     def __init__(self, problems: dict[str, list[date]]) -> None:
         self.days = sorted(day for days in problems.values() for day in days)
@@ -85,29 +86,28 @@ def method_dir(root: Path, baseline: str) -> Path:
     return root / "heatwave" / METHOD_VERSION / baseline
 
 
-def _manifest(root: Path) -> dict[date, dict]:
-    """The one line of each day that both stages use: a final file's before a preliminary one's,
-    and of those the last appended."""
+def _manifest(root: Path, days: Sequence[date]) -> dict[date, dict]:
+    """The one line of each listed day that both stages use, from the manifests of the baseline's
+    fetch and of ``days-load``: a final file's before a preliminary one's, and of those the newest
+    retrieval, as the load picks it."""
     out: dict[date, dict] = {}
-    text = (root / "raw" / "oisst" / "baseline-manifest.jsonl").read_text(encoding="utf-8")
-    for row in text.splitlines():
-        try:
-            line = json.loads(row)
-            day = date.fromisoformat(line["day"])
-            final = line["state"] == "final"
-        except (ValueError, KeyError, TypeError):
-            continue  # a line cut short lists no day, so its day is refused as not listed
-        if final or out.get(day, {}).get("state") != "final":
-            out[day] = line
+    for day in days:
+        for state in ("final", "preliminary"):
+            lines = oisst.manifest_lines(root, day, state)
+            if lines:
+                out[day] = lines[0]
+                break
     return out
 
 
-def _raw_path(root: Path, day: date, name: str) -> Path:
-    return root / "raw" / "oisst" / f"{day:%Y%m}" / name
+def _raw_path(root: Path, day: date, line: dict) -> Path:
+    """Where the line's file is: beside another of its name, or under its own."""
+    folder = root / "raw" / "oisst" / f"{day:%Y%m}"
+    own, beside = oisst.places(folder, line["file"], line["sha256"])
+    return beside if beside.is_file() else own
 
 
-class Unfit(ValueError):
-    """A readable file that is not the daily file of the day it is taken for."""
+Unfit = oisst.Unfit
 
 
 def read_sst(source: Path, day: date, content: bytes | None = None) -> np.ndarray:
@@ -141,7 +141,7 @@ def verify_inputs(root: Path, days: Sequence[date]) -> list[dict]:
     """The manifest lines of ``days``, after checking that each file is there with that size and
     SHA-256, is of its day and grid, and has the same ocean mask as the others. Raises
     ``InputError``, naming every day that does not; a missing day is never skipped."""
-    listed = _manifest(root)
+    listed = _manifest(root, days)
     found: list[dict] = []
     problems: dict[str, list[date]] = {}
     sea: np.ndarray | None = None
@@ -156,7 +156,7 @@ def verify_inputs(root: Path, days: Sequence[date]) -> list[dict]:
             refuse("not listed in the manifest")
             continue
         line = listed[day]
-        path = _raw_path(root, day, line["file"])
+        path = _raw_path(root, day, line)
         if not path.is_file():
             refuse("missing file")
             continue
@@ -186,7 +186,7 @@ def verify_inputs(root: Path, days: Sequence[date]) -> list[dict]:
 
 def _listed(root: Path, days: Sequence[date]) -> list[dict]:
     """The lines of ``days`` without their files, for the stage that reads no raw file."""
-    listed = _manifest(root)
+    listed = _manifest(root, days)
     unlisted = [day for day in days if day not in listed]
     if unlisted:
         raise InputError({"not listed in the manifest": unlisted})
@@ -262,7 +262,7 @@ def build_unsmoothed(
     sha = {day: line["sha256"] for day, line in lines.items()}
 
     def read(day: date) -> np.ndarray:
-        return read_sst(_raw_path(root, day, lines[day]["file"]), day)
+        return read_sst(_raw_path(root, day, lines[day]), day)
 
     first = read(days[0])
     shape, cells = first.shape, np.flatnonzero(first != -999)
@@ -521,7 +521,7 @@ def check(root: Path, baseline: str) -> dict:
     of_doy: dict[int, list[date]] = {}
     for day in days:
         of_doy.setdefault(hm.day_of_year(day), []).append(day)
-    first = read_sst(_raw_path(root, days[0], lines[days[0]]["file"]), days[0])
+    first = read_sst(_raw_path(root, days[0], lines[days[0]]), days[0])
     cells = np.flatnonzero(first != -999)
     above = np.zeros(cells.size, dtype=np.int32)
     counted = missing = below = 0
@@ -551,7 +551,7 @@ def check(root: Path, baseline: str) -> dict:
             if stage != "unsmoothed":
                 continue
             for day in of_doy.get(doy, []):
-                sst = read_sst(_raw_path(root, day, lines[day]["file"]), day).ravel()[cells]
+                sst = read_sst(_raw_path(root, day, lines[day]), day).ravel()[cells]
                 above += hm.exceeds(sst / 100.0, p90)
                 counted += 1
     exceedance = None

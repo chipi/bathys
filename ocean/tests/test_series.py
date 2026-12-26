@@ -295,3 +295,26 @@ def test_the_global_band_is_the_one_region_of_a_new_database(database: None) -> 
     )
 
     assert rows == [("global-60", -60.0, 60.0)]
+
+
+@pytest.mark.parametrize(
+    "name,value", [("METHOD_VERSION", "region-mean-v2"), ("SEA_CELLS", 4), ("NORTH", 59.0)]
+)
+def test_another_definition_of_the_band_redoes_the_days_of_its_months(
+    root: Path,
+    capsys: pytest.CaptureFixture,
+    monkeypatch: pytest.MonkeyPatch,
+    name: str,
+    value: object,
+) -> None:
+    put(root, DAY, "final", 10)
+    put(root, NEXT, "final", 20)
+    build(capsys)
+    monkeypatch.setattr(series, name, value)
+
+    code, said = build(capsys, "--from", NEXT.isoformat(), "--to", NEXT.isoformat())
+
+    # Both days of the month, not the one asked for: a month is never made of two definitions.
+    assert (code, said["days_written"], said["months_written"]) == (0, 2, 1)
+    assert {r.coverage for r in held("day")} == {2 / series.SEA_CELLS}
+    assert build(capsys)[1]["records"] == 0

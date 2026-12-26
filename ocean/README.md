@@ -62,6 +62,8 @@ No provider data is committed: downloads go to `.data/`, which is ignored.
 
 ## Jobs
 
+**Never start `days-load` while the baseline fetch (`scripts/baseline_fetch.py`) is running.**
+
 Nothing is scheduled. Until the platform's own data jobs exist, every run is made by hand with the one-shot
 commands, after an initial load (owner, 2026-12-25). The trigger module `worker.py` (`jobs-run`) and its
 wrapper `runs.py` are on hold: do not schedule `jobs-run`.
@@ -90,6 +92,20 @@ export PODCAST_DATABASE_PIPELINE_RW_URL=$PODCAST_DATABASE_URL    # the platform'
 Each command but `curated-import`, `dataset-show` and `datasets-export` writes a row of `ocean_run` for each
 period it works on and, with the pipeline URL set, one of the platform's `ingestion_runs`. `days-load`,
 `series-build` and `heatwave-climatology` print one JSON line and, run again with nothing new, write nothing.
+
+`days-load` pauses 0.3 s after each request. It keeps and lists no download that is not the day's own file
+(it opens as a daily file, is of that day, has sea and can make a day file): the day fails and the range stops
+there. A file on disk that is not stays as it is and is fetched again beside it. Days the provider has no file
+for are counted in the JSON line (`unpublished`, `first_unpublished`, `last_unpublished`); five in a row, all
+over three days old, stop the range with exit 1, because the provider's address or service has then changed.
+
+A preliminary file that the provider republishes with other bytes is not taken: only the final file replaces a
+preliminary day. A day held without its error estimate that no file of the provider may replace keeps its rows,
+is listed under `stuck` and is noted in `$OCEAN_DATA_DIR/days-stuck.jsonl`; delete its line to have it tried
+again.
+
+`heatwave-climatology` takes a day listed by the baseline fetch or by `days-load`. `series-build` redoes a
+whole month when its method version, the band's limits or its count of sea cells change.
 
 A hand run is a command that a person starts: it goes through `runs.py`, so it takes the job's lock and
 leaves its run rows. A run of one period (`runs.run`) stops at the first period that writes. A run over a

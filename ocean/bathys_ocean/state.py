@@ -1,8 +1,9 @@
 """Whether a served value is current, late or unavailable (D35; RFC-001 §6).
 
-No served route reads this yet: ``events.py`` and ``timeline.py`` still answer ``current``. It is
-for routes 1, 2, 26 and 27, and replaces those two constants when their tests move to it.
-``areas.py`` serves monthly data, which this rule does not cover.
+Routes 1 and 2 (``series_routes.py``), 21 (``datasets_routes.py``), 26 and 27 (``days.py``) read
+this rule. ``events.py`` and ``timeline.py`` still answer ``current``: the rule replaces those two
+constants when their tests move to it. ``areas.py`` serves monthly data, which this rule does not
+cover.
 """
 
 from __future__ import annotations

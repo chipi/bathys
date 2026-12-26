@@ -285,3 +285,24 @@ def test_the_routes_say_503_when_the_database_is_unreachable(
     response = http.get(url)
 
     assert (response.status_code, response.headers["cache-control"]) == (503, "no-store")
+
+
+def test_a_monthly_series_is_late_only_when_it_holds_the_newest_month(
+    conn: Any, http: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    held(conn, NEWEST, 18.5, 0.6)
+    ran(conn, NEWEST)
+    month = daily_evidence(conn, date(1997, 2, 1), mark="month")
+    row(conn, date(1997, 3, 1), month, "sst", 17.0, step="month", days=31)
+    row(conn, date(1999, 3, 1), month, "sst", 18.0, step="month", days=10)
+    newest = {"from": "1998-01-01", "to": "1999-03-10"}
+    past = {"from": "1997-01-01", "to": "1999-02-28"}
+
+    def state(params: dict) -> tuple[str, str]:
+        body = http.get(SST, params=params).json()
+        return body["step"], body["state"]
+
+    assert state(newest) == ("month", "current")
+    monkeypatch.setattr(series_routes, "_today", lambda: NEWEST + timedelta(days=30))
+    assert state(newest) == ("month", "late")
+    assert state(past) == ("month", "current")

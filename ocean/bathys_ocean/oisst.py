@@ -3,13 +3,16 @@ store the cells with their evidence in the extension's tables."""
 
 from __future__ import annotations
 
+import functools
 import hashlib
+import json
 import os
 import tempfile
 import time
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from pathlib import Path
+from typing import Callable
 
 import httpx
 import numpy as np
@@ -24,10 +27,18 @@ VERSION = "v02r01"
 #: What an evidence record says was read from its file.
 VARIABLES = "sst,anom,err"
 USER_AGENT = "bathys-prototype-02 (research prototype)"
+#: Lines of the files the baseline's fetch keeps, and of those ``days-load`` keeps: two files,
+#: because the first may be being appended to while a load runs.
+BASELINE_MANIFEST = "baseline-manifest.jsonl"
+DAYS_MANIFEST = "days-manifest.jsonl"
 
 
 class DayNotAvailable(RuntimeError):
     """NCEI has neither a final nor a preliminary file for the date."""
+
+
+class Unfit(ValueError):
+    """Bytes that are not the daily file of the day they are taken for."""
 
 
 @dataclass(frozen=True)
@@ -78,7 +89,45 @@ def places(folder: Path, name: str, sha256: str) -> tuple[Path, Path]:
     return folder / name, folder / f"{name[:-3]}.{sha256[:12]}.nc"
 
 
-def _keep(folder: Path, name: str, body: bytes, digest: str) -> Path:
+@functools.lru_cache(maxsize=2)
+def _lines(path: Path, _mtime_ns: int, _size: int) -> dict[tuple[str, str], list[dict]]:
+    """A manifest's lines by day and product state; a line cut short is not one."""
+    found: dict[tuple[str, str], list[dict]] = {}
+    with path.open(encoding="utf-8", errors="replace") as lines:
+        for text in lines:
+            try:
+                line = json.loads(text)
+                found.setdefault((line["day"], line["state"]), []).append(line)
+            except (ValueError, TypeError, KeyError):
+                continue
+    return found
+
+
+def manifest_lines(root: Path, day: date, state: str) -> list[dict]:
+    """What both manifests record of the day's file of one product state: the newest retrieval
+    first, of equal times the last appended."""
+    found: list[dict] = []
+    for manifest in (BASELINE_MANIFEST, DAYS_MANIFEST):
+        path = root / "raw" / "oisst" / manifest
+        if path.exists():
+            stat = path.stat()
+            found += _lines(path, stat.st_mtime_ns, stat.st_size).get((day.isoformat(), state), [])
+    name = file_name(day, state)
+    usable = [
+        line
+        for line in found
+        if line.get("file") == name and {"url", "sha256", "bytes", "retrieved_at"} <= set(line)
+    ]
+    return sorted(reversed(usable), key=lambda line: str(line["retrieved_at"]), reverse=True)
+
+
+def _keep(
+    folder: Path,
+    name: str,
+    body: bytes,
+    digest: str,
+    check: Callable[[Path], None] | None = None,
+) -> Path:
     """Write to a temporary name and link it into place: a file appears whole or not at all, and a
     link, unlike a rename, never takes the place of a file another writer made."""
     handle, temp = tempfile.mkstemp(prefix=".tmp-", dir=folder)
@@ -86,6 +135,8 @@ def _keep(folder: Path, name: str, body: bytes, digest: str) -> Path:
         with os.fdopen(handle, "wb") as out:
             out.write(body)
         os.chmod(temp, 0o644)
+        if check is not None:
+            check(Path(temp))
         for target in places(folder, name, digest):
             try:
                 os.link(temp, target)
@@ -98,9 +149,18 @@ def _keep(folder: Path, name: str, body: bytes, digest: str) -> Path:
         os.unlink(temp)
 
 
-def fetch(day: date, state: str, root: Path, http: httpx.Client) -> RawFile | None:
+def fetch(
+    day: date,
+    state: str,
+    root: Path,
+    http: httpx.Client,
+    check: Callable[[Path], None] | None = None,
+) -> RawFile | None:
     """The day's file of one product state, kept unchanged under ``root/raw/oisst/YYYYMM/``; a
-    same-named file with different bytes is kept beside it. ``None`` when NCEI has none."""
+    same-named file with different bytes is kept beside it. ``None`` when NCEI has none.
+
+    ``check`` sees the bytes before they are under a raw file's name and raises ``Unfit`` to
+    refuse them; refused bytes are not kept, so nothing can take them for a raw file."""
     name = file_name(day, state)
     url = f"{BASE_URL}/{day.strftime('%Y%m')}/{name}"
     resp = _get(http, url)
@@ -112,8 +172,15 @@ def fetch(day: date, state: str, root: Path, http: httpx.Client) -> RawFile | No
     digest = hashlib.sha256(body).hexdigest()
     folder = root / "raw" / "oisst" / day.strftime("%Y%m")
     folder.mkdir(parents=True, exist_ok=True)
+    try:
+        path = _keep(folder, name, body, digest, check)
+    except Unfit as why:
+        raise Unfit(
+            f"the provider's {name} for {day} is not usable: {why} "
+            f"({len(body)} bytes, sha256 {digest[:12]}); nothing was kept"
+        ) from why
     return RawFile(
-        path=_keep(folder, name, body, digest),
+        path=path,
         file_name=name,
         source_url=url,
         product_state=state,
@@ -124,13 +191,18 @@ def fetch(day: date, state: str, root: Path, http: httpx.Client) -> RawFile | No
     )
 
 
-def download(day: date, root: Path, client: httpx.Client | None = None) -> RawFile:
+def download(
+    day: date,
+    root: Path,
+    client: httpx.Client | None = None,
+    check: Callable[[Path], None] | None = None,
+) -> RawFile:
     """Final file if NCEI has it, else the preliminary one."""
     own = client is None
     http = client or httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=120)
     try:
         for _name, state in _names(day):
-            raw = fetch(day, state, root, http)
+            raw = fetch(day, state, root, http, check)
             if raw is not None:
                 return raw
     finally:
@@ -143,12 +215,17 @@ def cell_id(lat0: int, lon0: int) -> str:
     return f"{lat0:+03d}{lon0:+04d}"
 
 
-def aggregate_cells(nc_path: Path) -> list[dict]:
+def aggregate_cells(nc_path: Path, day: date | None = None) -> list[dict]:
     """Mean ``sst``, ``anom`` and ``err`` per 5 degree cell (south-west corner id). A cell with no
-    valid ocean point (land) is left out. Returns plain dicts."""
+    valid ocean point (land) is left out. Returns plain dicts. With ``day``, a file whose own date
+    is another is ``Unfit``."""
     import xarray as xr
 
     with xr.open_dataset(nc_path) as ds:
+        if day is not None:
+            stamps = np.asarray(ds["time"].values).astype("datetime64[D]")
+            if stamps.tolist() != [day]:
+                raise Unfit("file of another day")
         sst = np.asarray(ds["sst"].isel(time=0, zlev=0).values, dtype="float64")
         anom = np.asarray(ds["anom"].isel(time=0, zlev=0).values, dtype="float64")
         err = (
@@ -197,6 +274,21 @@ def aggregate_cells(nc_path: Path) -> list[dict]:
                 }
             )
     return out
+
+
+def day_cells(nc_path: Path, day: date) -> list[dict]:
+    """``aggregate_cells`` of a file that is the day's own daily file, with sea on it; ``Unfit``
+    for any other bytes."""
+    try:
+        cells = aggregate_cells(nc_path, day)
+    except Unfit:
+        raise
+    except (OSError, RuntimeError, ValueError, KeyError, IndexError) as exc:
+        # Not the library's message: it carries the local path.
+        raise Unfit(f"it cannot be read ({type(exc).__name__})") from exc
+    if not cells:
+        raise Unfit("no cell of sea")
+    return cells
 
 
 def store(day: date, raw: RawFile, cells: list[dict]) -> dict:
@@ -271,5 +363,10 @@ def store(day: date, raw: RawFile, cells: list[dict]) -> dict:
 
 
 def fetch_and_store(day: date, root: Path, client: httpx.Client | None = None) -> dict:
-    raw = download(day, root, client)
-    return store(day, raw, aggregate_cells(raw.path))
+    cells: list[dict] = []
+
+    def check(path: Path) -> None:
+        cells[:] = day_cells(path, day)
+
+    raw = download(day, root, client, check)
+    return store(day, raw, cells)
