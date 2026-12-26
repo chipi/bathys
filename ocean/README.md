@@ -10,6 +10,10 @@ The platform commit it is developed against is the one line in `PLATFORM_REF` at
 
 Needs Docker, `uv` and a checkout of the platform at the pinned commit (`PLATFORM` below is its path).
 
+Once `.venv` is made (the `uv` lines below), `make serve` at the repository root does the rest and
+serves the site too; `make serve-stop` stops it and `make refresh` runs the daily load (the root `README.md`,
+"Run it on your machine"). The commands below are the same steps by hand.
+
 ```bash
 cd ocean
 uv venv --python 3.12 .venv

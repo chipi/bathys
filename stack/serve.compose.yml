@@ -1,0 +1,15 @@
+# The web server of `make serve`: the edge of the stack test (the same Caddyfile) on a port of its own.
+# It serves the copy of the built site that scripts/serve_local.sh keeps. Nothing here is deployment.
+name: bathys-serve
+
+services:
+  web:
+    image: caddy:2.11.9
+    container_name: bathys-serve-web
+    ports:
+      - "127.0.0.1:8480:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../.build/serve/site:/srv:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

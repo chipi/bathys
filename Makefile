@@ -23,8 +23,13 @@ OCEAN_TEST_ENV := env -u PODCAST_DATABASE_PIPELINE_RW_URL -u PODCAST_SERVE_APP_O
 .PHONY: ci ci-fast secret-scan format format-check lint
 .PHONY: web-install web-check content-check ocean-venv test-db-up test-db-down ocean-check stack-test
 .PHONY: release-check release-build
+.PHONY: serve serve-stop refresh
 
 ROUND ?= $(shell date +%Y-%m-%d)
+
+# 1 makes `serve` and `refresh` build the release site.
+RELEASE ?=
+SERVE = DOCKER="$(DOCKER)" RELEASE="$(RELEASE)" bash scripts/serve_local.sh
 
 help:
 	@echo "make docs-install   Create $(DOCS_VENV) and install the docs toolchain"
@@ -47,6 +52,9 @@ help:
 	@echo "make test-db-up     Start the throwaway Postgres of the tests (port 55434); test-db-down removes it"
 	@echo "make ocean-check    format-check, lint, then extension tests and migration check on a throwaway Postgres"
 	@echo "make stack-test     Build the site, run the local stack and check it in a browser"
+	@echo "make serve          Bathys on this machine at http://127.0.0.1:8480/ (RELEASE=1: the release build)"
+	@echo "make serve-stop     Stop the API and web servers that serve started; the database stays up"
+	@echo "make refresh        Load the newest data by hand, once a day, and rebuild the site"
 	@echo "make ci-fast        No container: secret-scan, content-check, format-check, lint, docs-check, web-check"
 	@echo "make ci             ci-fast, then release-check, stack-test and ocean-check (-k runs past a failure)"
 
@@ -134,6 +142,30 @@ stack-test: ocean-venv $(WEB_DEPS)
 	@test -d node_modules/@playwright/test || { echo "Playwright is missing: make mockup-install"; exit 1; }
 	cd web && env -u NODE_OPTIONS npm run build
 	DOCKER="$(DOCKER)" bash scripts/stack_test.sh
+
+# Loads no data: `refresh` does, when a person runs it.
+serve: ocean-venv $(WEB_DEPS)
+	@$(SERVE) ports
+	@$(SERVE) database
+	@$(SERVE) tables
+	@$(SERVE) snapshot
+	@$(SERVE) pictures
+	@$(SERVE) site
+	@$(SERVE) start
+	@$(SERVE) check
+
+serve-stop:
+	@$(SERVE) stop
+
+refresh: ocean-venv $(WEB_DEPS)
+	@$(SERVE) database
+	@$(SERVE) days
+	@$(SERVE) series
+	@$(SERVE) heatwaves
+	@$(SERVE) argo
+	@$(SERVE) snapshot
+	@$(SERVE) pictures
+	@$(SERVE) site again
 
 # Quickest first, so that a failure shows early. ci-fast needs no container.
 ci-fast: secret-scan content-check format-check lint docs-check web-check

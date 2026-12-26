@@ -22,6 +22,41 @@ through to pages and routes, with the results in
 shell for events (`web/`), data files (`content/`), a local stack (`stack/`)
 and a toolchain with CI. The site itself is not built.
 
+## Run it on your machine
+
+It needs Docker, Node (the versions in `web/package.json`), `curl`, `rsync`, and `ocean/.venv` made as
+[`ocean/README.md`](ocean/README.md) says, which needs `uv` and a checkout of the platform. Then, from the
+repository root:
+
+```bash
+make serve          # then open http://127.0.0.1:8480/
+```
+
+It starts the local database (port 55433), brings its tables up to date, imports `content/`, builds the site and
+starts the API server (port 18770) and a web server (port 8480, container `bathys-serve-web`). What you see is
+the site with everything in it, sourced or not; `make serve RELEASE=1` builds the release site instead, and
+fails while `make release-check` fails. Run it again to rebuild the site. The API server keeps the code it
+started with, so after changing or pulling server code run `make serve-stop` first.
+
+`make serve` loads no data, and a fresh clone holds none: the last step then fails and says so, with the
+servers left up. The first load is made by hand, once ([`ocean/README.md`](ocean/README.md), "Jobs" and "Argo
+floats"). After that, once a day:
+
+```bash
+make refresh
+```
+
+It runs `days-load`, `series-build`, `heatwave-detect` (skipped, and said so, in a checkout without that
+command) and `argo-index`, stops at the first that fails, and rebuilds the site.
+
+```bash
+make serve-stop     # stops the API and web servers
+```
+
+The database stays up. To stop it and keep its data: `docker compose -f ocean/compose.yml down`. `make
+stack-test` uses port 18770 too, so stop before you run it. Where `docker` is not the command to use, pass
+`DOCKER="..."` to each target.
+
 ## The documentation tree
 
 Everything lives under `docs/`. The concept package is the founding

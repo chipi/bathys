@@ -191,6 +191,7 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D181 | Where does the MVP run first? | "First we run all locally with make serve command" (owner, 2026-12-26): one make target brings up the whole of Bathys on the laptop, the site with its live data; deployment comes after | `Makefile`; `ocean/README.md` |
 | D182 | Is the Globe in the MVP? | "It should include globe from start" (owner, 2026-12-26). The coordinating session had proposed to ship without it | RFC-010; UXS-004; the build plan |
 | D183 | Is the Argo dataset cleared for showing? | "I am clearing Argo set for showing, as once we agreed on how to put credits for it" (owner, 2026-12-26): cleared, with the credit of D130 and D159. The coordinating session runs `dataset-show` on this word | RFC-014; the development database |
+| D184 | May CesiumJS 1.148.1 (Apache-2.0), the engine of ADR-001 and of prototype 01, be added to the web app as a dependency? | "Yes" (owner, 2026-12-26). The MVP Globe is a stated subset of UXS-004: the relief globe from the prototype's kept tiles, sea temperature and its difference from normal from the day file, the places as points that open the Atlas panel, and a time slider; highlights, descent, floats and heatwave areas follow | `web/package.json`; UXS-004; RFC-011; TA §stack |
 
 ## Already said by the owner, found when the writers asked
 
