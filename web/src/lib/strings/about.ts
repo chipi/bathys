@@ -1,3 +1,5 @@
+import { data } from './data.ts';
+
 export const SOURCE_URL = 'https://github.com/chipi/bathys';
 
 export const about = {
@@ -43,7 +45,9 @@ export const about = {
 		id: 'open',
 		name: 'Open',
 		licences:
-			'The code is under the MIT licence. The text and illustrations Bathys makes are under CC BY 4.0. Data keeps its providers’ licences.',
+			'The code is under the MIT licence. The text and illustrations Bathys makes are under CC BY 4.0. Data keeps its providers’ licences. Each picture by others keeps its own licence.',
+		photographsName: 'The photographer’s own photographs:',
+		photographs: data.ownPhotographs,
 		source: 'Source code'
 	}
 } as const;

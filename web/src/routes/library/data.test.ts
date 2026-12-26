@@ -156,4 +156,32 @@ describe('the pages for sources and credits', () => {
 			rmSync(root, { recursive: true, force: true });
 		}
 	}, 120_000);
+
+	it('show our own photographs as all rights reserved, apart from the openly licensed', () => {
+		const terms = 'All rights reserved, shown with the photographer’s permission';
+		const own = Object.entries(
+			JSON.parse(readFileSync('../content/pictures.json', 'utf8')) as Record<
+				string,
+				{ own?: boolean; author_or_credit: string }
+			>
+		)
+			.filter(([, record]) => record.own && record.author_or_credit.startsWith('Photo ©'))
+			.map(([id]) => `pictures-${id}`);
+		const { sections } = credits();
+		const section = sections.find((found) => found.id === 'our-photographs')!;
+		const elsewhere = sections.filter((found) => found !== section).flatMap((found) => found.items);
+
+		expect(section.items.length).toBeGreaterThan(0);
+		for (const item of section.items) {
+			expect(own).toContain(item.key);
+			expect(item.licence).toBe(terms);
+			expect(item.licenceUrl).toBeUndefined();
+		}
+		for (const item of elsewhere) expect(own).not.toContain(item.key);
+		expect(section.licences).toBe(words.credits.perFile(terms));
+
+		const { html } = four();
+		expect(html.credits).toContain(words.ownPhotographs);
+		expect(html.colophon).toContain(words.ownPhotographs);
+	});
 });

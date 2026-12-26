@@ -25,6 +25,7 @@
 			<h2 id="{text.open.id}-h">{text.open.name}</h2>
 		</header>
 		<p class="pv-sum">{text.open.licences}</p>
+		<p class="pv-sum">{text.open.photographsName} {text.open.photographs}</p>
 		<ul class="footer-links" role="list">
 			<li>
 				<a

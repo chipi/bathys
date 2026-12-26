@@ -133,7 +133,11 @@ how to fetch and build them.
 
 The code is under the MIT licence; see `LICENSE`. Bathys's own text,
 stories and illustrations, including these documents, are under CC BY
-4.0; see [`CONTENT-LICENSE.md`](CONTENT-LICENSE.md). Data from providers
+4.0; see [`CONTENT-LICENSE.md`](CONTENT-LICENSE.md). The owner's own
+photographs are not covered by the licences of the code, the text or the
+drawings. All rights are reserved by the photographer. Bathys shows these
+photographs with the photographer's permission, which is for Bathys only:
+ask the photographer before you reuse one. Data from providers
 keeps its own licence and credit, recorded in the [data
 catalog](docs/concept/BA-03-data-catalog.md). No provider data is stored
 in this repository.

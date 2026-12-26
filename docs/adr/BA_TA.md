@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.34 · 2026-12-26  
+> **Status** · v0.35 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -1685,7 +1685,7 @@ BA-04 §2.
 | Charts | D3 or Observable Plot | Open | BA-04 §2.2 |
 | Image delivery | Build-time image pipeline, sized WebP and AVIF, served through Cloudflare | Proposed (CDN chosen by the owner, 2026-12-23) | BA-04 §4.3 |
 | Analytics | Self-hosted Umami on Bathys's own origin | Proposed | RFC-009 |
-| Licences | Code MIT; Bathys's own text, stories and illustrations CC BY 4.0 | Proposed (content licence chosen by the owner, 2026-12-23) | BA-04 §10.3, `CONTENT-LICENSE.md` |
+| Licences | Code MIT; Bathys's own text, stories and illustrations CC BY 4.0; the owner's photographs all rights reserved, shown with the photographer's permission (D202) | Proposed (content licence chosen by the owner, 2026-12-23) | BA-04 §10.3, `CONTENT-LICENSE.md` |
 | Documentation | MkDocs Material, strict build, GitHub Pages | In place | `docs/requirements.txt` |
 
 ## map
@@ -1713,7 +1713,7 @@ used.
 | RFC-003 | Observation uncertainty: stored and shown | Draft v0.6 | ADR (pending) | Part 2, the data side | OQ-40 |
 | RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.11 | ADRs (pending); ADR-019 settles layout and release | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
 | RFC-006 | MCP: explain, not export (deferred) | Draft v0.2 | ADRs (pending) | After V1 | OQ-16, OQ-17 |
-| RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.12 | ADRs (pending) | Part 1, the static site | none |
+| RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.13 | ADRs (pending) | Part 1, the static site | none |
 | RFC-008 | Guided tours and narration | Draft v0.6 | ADRs (pending) | After V1 | none |
 | RFC-009 | Usage analytics | Draft v0.5 | ADR (pending) | Part 1, the static site | none |
 | RFC-010 | Places of interest on the Globe | Draft v0.10 | ADRs (pending) | Part 3, the Globe | none |
@@ -1783,6 +1783,7 @@ RFC row here.
 
 ## Changelog
 
+- v0.35 · 2026-12-26 · The owner's photographs are all rights reserved (D202): the licence row of §stack, and RFC-007 v0.13.
 - v0.34 · 2026-12-26 · A place may be a `bay`; "See it now" reads the heatwave share as well.
 - v0.33 · 2026-12-26 · The Globe is built: §components/globe-engine names the engine's version and how it is used,
   §components/day-file-reader is new, §contracts/route-table routes 25 to 27 are called, §stack and

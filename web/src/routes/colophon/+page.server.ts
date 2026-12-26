@@ -55,6 +55,15 @@ function illustrations(): Item[] {
 	return [item({ name: name(count), what, made }, [...on.values()])];
 }
 
+function photographs(): Item[] {
+	const shown = manifests().shown.filter(
+		({ record }) => 'licence_id' in record && record.licence_id === 'all-rights-reserved'
+	);
+	if (!shown.length) return [];
+	const on = new Map(shown.flatMap((one) => one.usedOn.map((page) => [page.href, page])));
+	return [item({ ...text.photographs, made: words.ownPhotographs }, [...on.values()])];
+}
+
 // The faces the site serves, read from the stylesheet that declares them.
 function typefaces(): string[] {
 	const css = readFileSync('src/lib/styles/00-fonts.css', 'utf8');
@@ -90,6 +99,7 @@ export const load: PageServerLoad = () => {
 			name: text.sections.illustrations,
 			items: illustrations()
 		},
+		{ id: 'photographs', name: text.sections.photographs, items: photographs() },
 		{ id: 'writing', name: text.sections.writing, items: [item(text.writing)] },
 		{
 			id: 'fonts',

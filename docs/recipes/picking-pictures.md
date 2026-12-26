@@ -15,6 +15,17 @@ all can be removed in one pass if Bathys ever takes money (D16, "Shown, marked, 
 whose licence also forbids cropping is shown, and whether non-commercial videos are, is open (O70). D-numbers and
 O-numbers are rows of the [owner's decisions](../wip/2026-12-24-owner-decisions.md).
 
+## The owner's own photographs
+
+All rights are reserved by the photographer. Bathys shows these photographs with the photographer's permission,
+which is for Bathys only: ask the photographer before you reuse one (D202). No open licence covers them, neither
+Bathys's for its text nor the one for its drawings.
+
+A record of one carries `own: true`, a credit that opens with `Photo ©`, `licence: "All rights reserved"`,
+`licence_id: "all-rights-reserved"` and no `licence_url`. `make content-check` fails on any other licence for such
+a record, and on these two values for a picture by others. The pages add "shown with the photographer's
+permission" to every credit line; the record does not repeat it. A photograph file is not committed.
+
 ## What a page opens with
 
 A page and its card open on a good photograph: the owner's own first; if there is none, another good photograph;
@@ -192,6 +203,6 @@ The focal point sets the crop: the page positions the picture so that point stay
   it is a candidate for, with that entry's name and kind.
 - **The model misnames the subject.** It judges the picture, not the identity: a ship is a ship. Identity comes
   from the source page, never from the model.
-- **The best picture is all rights reserved.** It is not a candidate. Note it for the owner's permission round.
+- **The best picture by others is all rights reserved.** It is not a candidate. Note it for the owner's permission round.
 - **`BATHYS_VISION_URL is not set`.** The local model's address is not in the environment. Without the model,
   mark by eye against the scale above and record `model_score` as empty.

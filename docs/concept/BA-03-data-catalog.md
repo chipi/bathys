@@ -2,7 +2,9 @@
 
 ## BA-03 · Data / Content Catalog
 
-> v0.7 · Draft · December 2026
+> v0.8 · Draft · December 2026
+> What changed in v0.8 (2026-12-26): the owner's photographs are all rights reserved (D202).
+>
 > What changed in v0.7 (2026-12-26): what Bathys passes on (D95).
 >
 > What changed in v0.6 (2026-12-25): the consolidation; "science articles" replaces "Science
@@ -906,10 +908,10 @@ Image handling is unchanged from v0.2; provenance is BA-06. Bathys shows an imag
 |-------|--------|
 | **What it provides** | Original underwater photography by the project owner, a working underwater photographer |
 | **Access** | Direct: owner's archive |
-| **License** | The owner holds the copyright and licenses the photographs CC BY 4.0 with the rest of Bathys's content (owner, 2026-12-23). A credit line in the caption and the image metadata on every image; no watermark. |
+| **License** | All rights reserved by the photographer, who is the owner; no open licence (D202). Bathys shows them with the photographer's permission, which is for Bathys only. A credit line in the caption and the image metadata on every image; no watermark. |
 | **Pipeline note** | Image pipeline required, same approach as orrery: optimisation, resizing, served through Cloudflare (BA-04 §4.3). |
 | **Ingest mode** | Build-time |
-| **Redistribution** | Show: yes, under CC BY 4.0 (owner, 2026-12-23), with the credit line |
+| **Redistribution** | Show: yes, by Bathys only, with the credit line (D202). Reuse by anyone else: no, unless the photographer allows it. |
 | **Bathys surfaces** | Atlas (site galleries, species images), all surface headers |
 
 ### 7.2 Creative Commons and open-licence photography
@@ -1082,6 +1084,8 @@ context and decider. One line each, with where it lives:
 
 ## Changelog
 
+- v0.8 · 2026-12-26 · The owner's photographs are all rights reserved, shown with the photographer's permission
+  (D202; §7.1).
 - v0.7 · 2026-12-26 · "Redistributes no provider data" corrected to what D95 and ADR-016 allow (header and §0.1).
 
-*Bathys — BA-03 Data / Content Catalog · v0.7 · December 2026*
+*Bathys — BA-03 Data / Content Catalog · v0.8 · December 2026*

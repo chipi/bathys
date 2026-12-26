@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { data as words } from '#lib/strings/data.ts';
 import { single } from './files';
 
 export interface Picture {
@@ -41,8 +42,12 @@ function found<T extends { file: string }>(
 	return { ...record, src: existsSync(join(folder, record.file)) ? `/media/${record.file}` : null };
 }
 
+// The one place a picture's terms are worded, so that every credit line says both halves of them.
 export function picture(id: string): (Picture & { src: string | null }) | undefined {
-	return found<Picture>('pictures', id);
+	const record = found<Picture>('pictures', id);
+	return record?.licence_id === 'all-rights-reserved'
+		? { ...record, licence: words.withPermission(record.licence) }
+		: record;
 }
 
 export function graphic(id: string): (Graphic & { src: string | null }) | undefined {

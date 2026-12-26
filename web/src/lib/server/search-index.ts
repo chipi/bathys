@@ -273,7 +273,11 @@ function pageDocuments(): Document[] {
 		['/credits', data.pages.credits, [data.credits.line, data.credits.endorsement]],
 		['/colophon', data.pages.colophon, [colophon.line, colophon.summary, ...made]],
 		['/library', data.pages.library, [data.library.line, data.library.original]],
-		['/about', data.pages.about, [about.line, ...written(about.sections), about.open.licences]],
+		[
+			'/about',
+			data.pages.about,
+			[about.line, ...written(about.sections), about.open.licences, about.open.photographs]
+		],
 		['/privacy', data.pages.privacy, [privacy.line, ...written(privacy.sections), privacy.later]]
 	];
 	return pages.map(([h, t, parts]) => ({

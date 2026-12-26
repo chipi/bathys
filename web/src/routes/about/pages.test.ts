@@ -65,6 +65,23 @@ describe('the footer', () => {
 	});
 });
 
+describe('what is said about photographs', () => {
+	const own = (strings as unknown as { data: { ownPhotographs: string } }).data.ownPhotographs;
+
+	it('About says they are all rights reserved, with the permission for Bathys only', async () => {
+		const page = words(await drawn('./+page.svelte'));
+
+		expect(own).toMatch(/^All rights reserved by the photographer\..*for Bathys only/);
+		expect(page).toContain(own);
+	});
+
+	it('the footer does not put them under the licence of text and illustrations', () => {
+		const html = words(render(SiteFooter, { props: { lensOn: false } }).body);
+
+		expect(html).toContain('Text and illustrations CC BY 4.0 · photographs as credited');
+	});
+});
+
 describe('the phone’s More sheet', () => {
 	it('lists About and Privacy after Science and Sources and credits', () => {
 		const html = render(BottomBar, { props: { path: '/about', lensOn: false } }).body;

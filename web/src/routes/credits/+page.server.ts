@@ -108,6 +108,7 @@ export const load: PageServerLoad = () => {
 			id,
 			name,
 			items,
+			...(id === 'our-photographs' && { note: words.ownPhotographs }),
 			licences: text.perFile([...licences].sort((a, b) => a.localeCompare(b, 'en')).join(', ')),
 			host: host && { name: host, url: `https://${host}` }
 		}));

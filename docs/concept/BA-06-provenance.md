@@ -2,7 +2,9 @@
 
 ## BA-06 · Provenance & Content Pipeline
 
-> v0.4 · Draft · December 2026
+> v0.5 · Draft · December 2026
+> What changed in v0.5 (2026-12-26): the owner's photographs are all rights reserved (D202).
+>
 > The audit process for every asset, dataset, observation and event that
 > enters Bathys. Nothing is shown without a complete provenance record.
 > Binding input: scope v0.4 (`docs/wip/2026-12-22-scope-v0.4.md`).
@@ -500,7 +502,7 @@ the strictest input's conditions, or is not shown (§4.2).
 
 | License | Attribution | Commercial use | Modifications | Share-alike | Bathys verdict |
 |---------|------------|----------------|---------------|-------------|----------------|
-| **Owner** | Yes — credit line in caption and metadata; no watermark. CC BY 4.0 (owner, 2026-12-23) | Yes | Yes | No | ✅ Admitted |
+| **Owner** | Yes — credit line in caption and metadata; no watermark. All rights reserved by the photographer, shown with the photographer's permission, for Bathys only (D202) | Yes | Yes | No | ✅ Admitted |
 | **CC0** | No (recommended) | Yes | Yes | No | ✅ Admitted freely |
 | **Public domain** | No (recommended) | Yes | Yes | No | ✅ Admitted freely |
 | **CC-BY** | Yes | Yes | Yes | No | ✅ Admitted |
@@ -876,4 +878,4 @@ context, priority and decider. One line each:
 
 ---
 
-*Bathys — BA-06 Provenance & Content Pipeline · v0.4 · December 2026*
+*Bathys — BA-06 Provenance & Content Pipeline · v0.5 · December 2026*

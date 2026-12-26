@@ -1,6 +1,6 @@
 # RFC-007 — Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages
 
-> **Status** · Draft v0.12
+> **Status** · Draft v0.13
 > **TA anchor** · TA §contracts/curated-files · TA §contracts/curated-json · TA §contracts/dataset-snapshot · TA §components/rendered-assets · TA §constraints/every-fact-has-a-source · TA §constraints/rights-never-inferred · TA §constraints/no-provider-data-in-repo · TA §constraints/no-machine-made-text
 > **Related** · BA-06 (the provenance principle and record shapes), BA-04 §10.3, ADR-004, ADR-007, ADR-008, PRD-007, RFC-004 (verification status), the mock-up's Credits, Colophon and Library pages
 > **Closes into** · ADR-NNN (pending): provenance manifests and the build gate; ADR-NNN (pending): the Credits and Colophon pages
@@ -107,7 +107,8 @@ recorded". A release build lists no source of a piece it gives no page.
   provenance** (TA §contracts/curated-json, BA-06 §2); dataset,
   observation and event provenance live in the platform.
 - **Owner photography**: credit line in caption and metadata, no
-  watermark, CC BY 4.0 with the rest of the content (BA-06 §4.1, OQ-54).
+  watermark, all rights reserved by the photographer and shown with the
+  photographer's permission, for Bathys only (BA-06 §4.1, D202).
 - **CC BY-SA photographs are shown unmodified** (OQ-53).
 
 ## Proposed approach
@@ -181,8 +182,9 @@ licence URL, a rationale, `attribution_required`, `share_alike`, and
 `scope`: `reuse` or `display`.
 
 - **Reuse**: public domain (US government works, PD-old, CC0), CC BY 1.0
-  to 4.0, CC BY-SA 1.0 to 4.0 (shown unmodified), the owner's CC BY 4.0.
-- **Display**: licences for non-commercial use only, for pictures, videos,
+  to 4.0, CC BY-SA 1.0 to 4.0 (shown unmodified).
+- **Display**: the owner's photographs, all rights reserved (D202);
+  licences for non-commercial use only, for pictures, videos,
   models and records (D16, D48); licences that forbid derivatives, for
   pictures and videos (D48); NOAA Ocean Exploration's published
   photogrammetry models, which state no licence, on the owner's decision
@@ -476,6 +478,7 @@ visual reference, not the evidence.
 
 ## Changelog
 
+- v0.13 · 2026-12-26 · The owner's photographs are all rights reserved: display only, not reuse (D202).
 - v0.12 · 2026-12-26 · A twelfth kind, `press`, for a news agency's report (first used by the Raja Ampat entry).
 - v0.11 · 2026-12-26 · Every cited source has a kind, so none is unsorted; §9 names the content's eleven kinds; the
   Sources page shows no date of the snapshot in place of route 21.

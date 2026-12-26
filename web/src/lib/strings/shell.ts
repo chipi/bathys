@@ -39,7 +39,7 @@ export const shell = {
 	footer: {
 		line: 'Bathys follows the ocean from the surface to the seabed, with the source of every number.',
 		licences:
-			'Text and illustrations CC BY 4.0 · code MIT · provider data stays with its providers.',
+			'Text and illustrations CC BY 4.0 · photographs as credited · code MIT · provider data stays with its providers.',
 		sources: 'Sources and credits',
 		credits: 'Credits',
 		colophon: 'Colophon',

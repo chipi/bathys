@@ -2,7 +2,7 @@
 
 ## BA-00 · Introduction
 
-> v0.13 · Draft · December 2026
+> v0.14 · Draft · December 2026
 > Written last, read first. Entry point to the Bathys concept
 > package. Seven documents total.
 > What changed in v0.4: scope is narrowed to the ocean. News,
@@ -144,13 +144,13 @@ ADR are marked 🔶 PROPOSED. Every open question is in one list, BA-04
 
 | Document | Version | Status |
 |----------|---------|--------|
-| BA-00 Introduction | v0.13 | Glossary: Science (surface) counts eleven sections, with the coral reef section |
+| BA-00 Introduction | v0.14 | Glossary: Science (surface) counts eleven sections, with the coral reef section |
 | BA-01 Vision | v0.6 | News, incidents and corpus removed; MCP deferred |
 | BA-02 Project Concept | v0.13 | Science holds eleven sections, the coral reef section among them |
-| BA-03 Data Catalog | v0.7 | Six ocean-specific sources added; text sources removed |
-| BA-04 Technical Architecture | v0.6 | Routes for the Globe's layers, static search, no error report, the parts of the build |
-| BA-05 Design System | v0.4 | Machine-generated label and news items removed; evidence drawer limited to data and curated evidence |
-| BA-06 Provenance & Content Pipeline | v0.4 | Provenance for data, curated content and stories; no extracted claims |
+| BA-03 Data Catalog | v0.8 | Six ocean-specific sources added; text sources removed |
+| BA-04 Technical Architecture | v0.14 | Routes for the Globe's layers, static search, no error report, the parts of the build |
+| BA-05 Design System | v0.5 | Machine-generated label and news items removed; evidence drawer limited to data and curated evidence |
+| BA-06 Provenance & Content Pipeline | v0.5 | Provenance for data, curated content and stories; no extracted claims |
 
 The Step 0 prototypes 01 (the 3D explorer) and 02 (platform data)
 have run, and the documents were reviewed again on 2026-12-23
@@ -202,7 +202,9 @@ The owner went through the 57 open questions of BA-04 §21 on
 
 Three decisions touch earlier text and are worth knowing: the web app
 uses no browser storage at all (OQ-18); Bathys's own text, stories and
-illustrations are CC BY 4.0 while code stays MIT (OQ-19); and sea ice
+illustrations are CC BY 4.0 while code stays MIT (OQ-19), and the owner's
+own photographs are all rights reserved, shown with the photographer's
+permission (D202); and sea ice
 and sea level become Globe layers (OQ-62), so the layer list holds
 sixteen.
 
@@ -1849,6 +1851,7 @@ others, such as many fish, only while they are young.
 
 ## Changelog
 
+- v0.14 · 2026-12-26 · The owner's own photographs are all rights reserved, not CC BY (D202; §4).
 - v0.13 · 2026-12-26 · Glossary, after the third review of 26 December
   (`docs/research/2026-12-26-glossary-review-3.md`): reworded School (of fish), Lateral line,
   Longline, Pilot fish, CITES, Phytoplankton, La Niña, Trade winds and Island mass effect; in Baseline
@@ -1885,5 +1888,5 @@ others, such as many fish, only while they are young.
 
 ---
 
-*Bathys — BA-00 Introduction · v0.13 · December 2026*
+*Bathys — BA-00 Introduction · v0.14 · December 2026*
 *Concept Package · Seven documents · December 2026*

@@ -1,8 +1,8 @@
 # PRD-007 — Sources and credits
 
-> **Status** · Draft v0.6 · 2026-12-26  
+> **Status** · Draft v0.7 · 2026-12-26  
 > **Sources** · BA-02 §2, §9; BA-06; the mock-up (`web/mockup/sources.html`, `credits.html`, `colophon.html`,
-> `library.html`); the owner's decisions D9, D11, D12, D13, D16, D19, D42, D47 to D51; RFC-007; ADR-002, ADR-008  
+> `library.html`); the owner's decisions D9, D11, D12, D13, D16, D19, D42, D47 to D51, D202; RFC-007; ADR-002, ADR-008  
 > **Audiences** · developer-data-user, student-researcher, curious-non-specialist, diver (PA §audiences)  
 > **Promises** · evidence-on-every-claim, open-data-with-terms, science-you-can-check, drafting-is-disclosed
 > (PA §promises)  
@@ -45,6 +45,9 @@ finds their work and each use of it. One line states that using an agency's or i
 imply its endorsement. A picture, video, model or set of records licensed for non-commercial use is shown with that
 licence on its credit line, and each is listed, so that they can all leave together if Bathys ever takes money. A
 picture whose licence forbids derivatives is shown like any other; trimming it to fit a card counts as showing it.
+The photographer's own photographs carry no open licence: all rights are reserved by the photographer, and Bathys
+shows them with the photographer's permission, which is for Bathys only. They stand apart from what is openly
+licensed, and every credit line says so.
 
 **Colophon.** What Bathys makes itself, section by section: the renders of globe and seafloor with the data
 under each, profiles and charts, diagrams, illustrations, writing, fonts and code. This is where a reader learns
@@ -126,6 +129,8 @@ so.
 
 ## Changelog
 
+- v0.7 · 2026-12-26 · The photographer's own photographs are all rights reserved, shown with the photographer's
+  permission (D202).
 - v0.6 · 2026-12-26 · About this project and Privacy stand in the footer; what the site measures about visitors is
   said on Privacy, not on the Colophon.
 - v0.5 · 2026-12-26 · "Never redistributes" corrected to what D95 and ADR-016 allow.

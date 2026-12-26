@@ -28,9 +28,12 @@ export const data = {
 		getIt: 'provider',
 		getFrom: (source: string) => `${source} from its provider`
 	},
+	ownPhotographs:
+		'All rights reserved by the photographer. Bathys shows these photographs with the photographer’s permission, which is for Bathys only: ask the photographer before you reuse one.',
+	withPermission: (licence: string) => `${licence}, shown with the photographer’s permission`,
 	credits: {
 		title: 'Credits · Bathys',
-		line: 'Every picture and drawing Bathys shows, with its author, its licence and where it is used.',
+		line: 'Every picture and drawing Bathys shows, with its author, its licence or terms and where it is used.',
 		images: (n: number) => (n === 1 ? 'image' : 'images'),
 		sources: (n: number) => (n === 1 ? 'source' : 'sources'),
 		from: 'from',
@@ -104,6 +107,7 @@ export const data = {
 			diagrams: 'Diagrams',
 			illustrations: 'Generated illustrations',
 			writing: 'Writing',
+			photographs: 'Photographs',
 			fonts: 'Fonts',
 			code: 'Code'
 		},
@@ -126,6 +130,10 @@ export const data = {
 			name: (n: number) => count(n, 'illustration', 'illustrations'),
 			what: 'Species plates, diagrams, scale silhouettes, story drawings and the stand-in for each kind of entry',
 			made: 'Generated with an image model from written briefs and checked against reference photographs or descriptions'
+		},
+		photographs: {
+			name: 'Our own photographs',
+			what: 'Photographs taken by the person who makes Bathys'
 		},
 		writing: {
 			name: "The pages' text",

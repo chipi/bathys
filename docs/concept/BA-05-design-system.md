@@ -2,7 +2,9 @@
 
 ## BA-05 · Design System
 
-> v0.4 · Draft · December 2026
+> v0.5 · Draft · December 2026
+> Updated in v0.5: the owner's photographs are all rights reserved (D202).
+>
 > Updated in v0.4: the machine-generated label and its
 > `--color-machine` token are removed (no model-extracted text);
 > the evidence drawer shows data and curated evidence only; the
@@ -453,8 +455,9 @@ has its reuse kit (§8). Tables are real tables; data, not decoration.
 **Owner photography:** Full quality, subtle depth-register colour
 harmony, a visible credit line linking to the photography website, in
 the caption and the image metadata. No watermark (owner, 2026-12-23).
-Colour grading permitted. The photographs are CC BY 4.0 with the rest
-of Bathys's content (`CONTENT-LICENSE.md`).
+Colour grading permitted. All rights are reserved by the photographer,
+and Bathys shows the photographs with the photographer's permission
+(D202, `CONTENT-LICENSE.md`).
 
 **Institutional / CC photography:** Caption always present
 (photographer / institution / license). No meaning-changing
@@ -646,4 +649,4 @@ and Cousteau red must be specifically tested.
 
 ---
 
-*Bathys — BA-05 Design System · v0.4 · December 2026*
+*Bathys — BA-05 Design System · v0.5 · December 2026*

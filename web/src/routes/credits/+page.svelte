@@ -38,6 +38,9 @@
 						{/if}
 					</p>
 				</header>
+				{#if section.note}
+					<p class="pv-sum">{section.note}</p>
+				{/if}
 				<ul class="pv-list">
 					{#each section.items as item (item.key)}
 						<li class="pv-img" id={item.key}>

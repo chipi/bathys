@@ -1,7 +1,7 @@
 # Content license
 
-Bathys has three kinds of material, and each has its own licence. This
-page says which is which.
+Bathys's material stands under different terms. This page says which is
+which.
 
 ## Bathys's own content: CC BY 4.0
 
@@ -9,13 +9,21 @@ The text, stories and illustrations that Bathys writes and draws are
 licensed under the [Creative Commons Attribution 4.0 International
 licence](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). This
 covers the documentation under `docs/` and the content the site
-publishes. The photographs the owner took are licensed the same way,
-each with a credit line in its caption and its metadata. There is no
-watermark.
+publishes. It does not cover the owner's own photographs (below).
 
 You may share and adapt this material for any purpose, including
 commercially, if you give credit, link to the licence and say what you
 changed.
+
+## The owner's own photographs: all rights reserved
+
+All rights are reserved by the photographer. Bathys shows these photographs with the photographer's
+permission, which is for Bathys only: ask the photographer before you reuse one.
+
+These are the photographs the owner took. No licence of the code, the
+text or the drawings covers them, wherever a copy or a record of one
+stands in this repository. Each carries a credit line and no watermark;
+its record in `content/pictures.json` says `All rights reserved`.
 
 ## Code: MIT
 

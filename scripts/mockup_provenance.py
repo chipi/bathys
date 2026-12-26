@@ -37,7 +37,8 @@ SOURCES = {
         name="Marko Dragoljevic",
         kind="photographer",
         url="https://markodragoljevic.com",
-        licence="CC BY 4.0, credit by name, no watermark (BA-06 §4.1)",
+        licence="All rights reserved by the photographer; shown with the photographer's "
+        "permission, which is for Bathys only",
     ),
     "commons": dict(
         name="Wikimedia Commons",
@@ -193,8 +194,8 @@ def images():
                 title=f.name,
                 author="Marko Dragoljevic",
                 source_url="https://markodragoljevic.com",
-                licence="CC BY 4.0",
-                licence_url="https://creativecommons.org/licenses/by/4.0/",
+                licence="All rights reserved, shown with the photographer's permission",
+                licence_url="",
                 modifications=["resized for the web"],
                 used_on=u,
             )

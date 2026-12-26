@@ -2,7 +2,10 @@
 
 ## BA-04 · Technical Architecture
 
-> v0.13 · Draft · December 2026
+> v0.14 · Draft · December 2026
+> What changed in v0.14 (2026-12-26): the owner's photographs are all
+> rights reserved (D202; §10.3, §21).
+>
 > What changed in v0.13 (2026-12-25): ADR-016 in place of ADR-010,
 > and D94's reading is confirmed. See the Changelog.
 > What changed in v0.12 (2026-12-25): V1 loads data from 2020, a
@@ -775,10 +778,13 @@ Codebase: **MIT License**. Covers the code and tooling: `ocean/`, `web/`, `stack
 
 Content: Bathys's own text, stories and illustrations, including the
 documentation under `docs/`, are **CC BY 4.0** (owner, 2026-12-23,
-OQ-19). The owner's own photographs are licensed
-the same way (OQ-54), each with its credit line.
+OQ-19).
 
-Neither licence covers: institutional photography (per institution terms), CC-licensed photography from others (per image terms; CC-BY-SA images keep their licence and are shown unmodified), scientific data (per dataset terms).
+The owner's own photographs are under no open licence (D202). All rights are
+reserved by the photographer; Bathys shows them with the photographer's
+permission, which is for Bathys only. Each has its credit line.
+
+Neither licence covers: the owner's own photographs, institutional photography (per institution terms), CC-licensed photography from others (per image terms; CC-BY-SA images keep their licence and are shown unmodified), scientific data (per dataset terms).
 
 `LICENSE` at repo root for code. [`CONTENT-LICENSE.md`](https://github.com/chipi/bathys/blob/main/CONTENT-LICENSE.md) at repo root explains the content licensing separately and points to the Credits page for per-asset detail. Full provenance system in BA-06.
 
@@ -1527,7 +1533,7 @@ an ADR) before it is locked again:
 | §6.1 table | Surface-to-register mapping for Globe, Science and Lab | Reason; the register system itself is 🔶 PROPOSED (§6.1) |
 | §7.3 Performance strategy | The mitigation table | Alternatives; the table already carries a 🔶 PROPOSED row |
 | §10.1 Browser support | The version floors | The exact numbers. The direction is decided (owner, 2026-12-23, OQ-35): raise the floors to about the last three years of browsers and give older ones the static fallback, with no transpiling. The numbers are checked against Cesium's build |
-| §10.3 Project license | MIT for code; CC BY 4.0 for Bathys's own content (owner, 2026-12-23, OQ-19) | Rationale and alternatives for MIT. The `LICENSE` file and `CONTENT-LICENSE.md` exist; the recorded reason for the code licence and the content-licence alternatives are missing |
+| §10.3 Project license | MIT for code; CC BY 4.0 for Bathys's own content (owner, 2026-12-23, OQ-19); the owner's photographs all rights reserved (D202) | Rationale and alternatives for MIT. The `LICENSE` file and `CONTENT-LICENSE.md` exist; the recorded reason for the code licence and the content-licence alternatives are missing |
 | §12.2 i18n framework | Paraglide-js | Alternatives |
 | §12.3 Translation file structure | The `messages/` layout | Alternatives |
 | §12.5 Scientific content translation | What is and is not translated | Rationale and alternatives |
@@ -1666,7 +1672,7 @@ session only, found no record of them there (owner, 2026-12-24).
 | OQ-46 | Closed for V1 (owner, 2026-12-24; ADR-011): species are curated cards only, a card for each species that an article, place or story names, with no on-demand long tail and no bulk cards. §4.2, BA-02 §6 |
 | OQ-51 | Decided (owner, 2026-12-23): `datasets.json` is generated from the platform's dataset records. §4.1, §9, BA-06 §2 |
 | OQ-53 | Decided (owner, 2026-12-23): CC-BY-SA photos are shown unmodified, never colour-graded; the depth tint applies only to Bathys's own and public-domain images. BA-05 §7, BA-06 §4.1 |
-| OQ-54 | Decided (owner, 2026-12-23): no watermark on the owner's photos; a credit line in the caption and the metadata; they are CC BY 4.0 with the rest of the content. §4.3, BA-05 §7, BA-06 §4.1 |
+| OQ-54 | Decided (owner, 2026-12-23): no watermark on the owner's photos; a credit line in the caption and the metadata; they are all rights reserved, not CC BY (D202, 2026-12-26, which replaces that part of the decision of 2026-12-23). §4.3, BA-05 §7, BA-06 §4.1 |
 | OQ-55 | Decided (owner, 2026-12-23): NASA ocean colour for surface chlorophyll on the Globe; Copernicus biogeochemistry for chlorophyll at depth in the explorer, labelled as a model. §3.1, BA-03 §1.2, §1.4 |
 | OQ-56 | Decided (owner, 2026-12-23): a paid device-cloud session at the first real app build covers an older iPhone and a mid-range Android; throttled desktop Chrome until then; the owner's iPhone 15 Pro is the real device. §10.2 |
 | OQ-62 | Decided (owner, 2026-12-23): sea-ice extent (NSIDC) and sea-level anomaly (Copernicus) are Globe layers with the time scrubber. §3.1, BA-02 §3 |
@@ -1681,6 +1687,8 @@ public platform first, and Bathys uses them only after that (§16.2).
 
 ## Changelog
 
+- v0.14 · 2026-12-26 · The owner's own photographs are all rights reserved, shown with the photographer's permission
+  (D202; §10.3, OQ-54).
 - v0.13 · 2026-12-25 · A day's map is a data file and the ground tiles are ADR-016's (D95, D96; §3, §14.3); the owner
   confirmed the reading of D94 (§14.3).
 - v0.12 · 2026-12-25 · The web build tools' versions (D89); V1 loads from 2020 (D93) with the baseline years once
@@ -1709,4 +1717,4 @@ public platform first, and Bathys uses them only after that (§16.2).
 
 ---
 
-*Bathys — BA-04 Technical Architecture · v0.8 · December 2026*
+*Bathys — BA-04 Technical Architecture · v0.14 · December 2026*

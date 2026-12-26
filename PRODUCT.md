@@ -63,7 +63,8 @@ site is stable.
   self-hosted, with the credit each provider requires.
 - No provider data is redistributed: no public data API, no downloads.
 - Structured ocean sources only; no news, no papers corpus, no text enrichment.
-- Bathys's own text, stories and illustrations are CC BY 4.0; the code is MIT.
+- Bathys's own text, stories and illustrations are CC BY 4.0; the code is MIT. The owner's own photographs
+  are all rights reserved: Bathys shows them with the photographer's permission, which is for Bathys only (D202).
 
 ## Brand Commitments
 
