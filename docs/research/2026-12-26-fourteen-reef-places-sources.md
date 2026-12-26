@@ -270,4 +270,3 @@ Three changes were made after the reviewer's own, by the coordinating session, o
   made unambiguous; the source is unchanged.
 - Papahānaumokuākea: the entry's two monument pages are cited at their archived copies, since the site is announced as
   retiring on 31 December 2026.
-
