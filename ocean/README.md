@@ -89,9 +89,10 @@ export PODCAST_DATABASE_PIPELINE_RW_URL=$PODCAST_DATABASE_URL    # the platform'
 | `heatwave-climatology [--baseline B] [--check]` | Builds the heatwave thresholds of the baselines from the raw files of their years; `--check` checks what is built |
 | `oisst-fetch --date DAY`, `day-file --day DAY` | One day's rows, and one day's map file |
 
-Each command but `curated-import`, `dataset-show` and `datasets-export` writes a row of `ocean_run` for each
-period it works on and, with the pipeline URL set, one of the platform's `ingestion_runs`. `days-load`,
-`series-build` and `heatwave-climatology` print one JSON line and, run again with nothing new, write nothing.
+Each command but `curated-import`, `dataset-show` and `datasets-export` writes a row of `ocean_run` for each period it
+works on and, with the pipeline URL set, one of the platform's `ingestion_runs`. `days-load`, `series-build` and
+`heatwave-climatology` print one JSON line (`--check` one per baseline) and, run again with nothing new, write
+nothing.
 
 `days-load` pauses 0.3 s after each request. It keeps and lists no download that is not the day's own file
 (it opens as a daily file, is of that day, has sea and can make a day file): the day fails and the range stops
@@ -201,11 +202,12 @@ temperature and anomaly), `/series/{sst_global|sst_anomaly_global}?from=&to=` (r
 route 21), the day file (`/day-files/{day}?rev=`), the days held (`/days?from=&to=`, route 26), one day's revision
 and evidence (`/days/{day}`, route 27) and the Argo floats in a box
 (`/layers/floats?bbox=west,south,east,north`, route 10).
-A value's `state` is `late` when its day is more than 3 days old, or when the job that writes what is served has
-not succeeded for more than 2 days (RFC-001 §6): `series-build` (`oisst.aggregate`) for `/today` and `/series`;
+A value's `state` is `late` when its day is more than 3 days old, or when the job that writes what is served has not
+succeeded for more than 2 days (RFC-001 §6): `series-build` (`oisst.aggregate`) for `/today` and `/series`;
 `days-load` (`oisst.daily`) or `day-file` (`dayfile.write`) for `/days`; `argo-index` (`argo.index`) for
-`/layers/floats`; the fetch (`oisst.daily`) for
-`/datasets`. `series-build` with nothing to build writes no run row, so it does not count as a success.
+`/layers/floats`. On `/datasets`, OISST asks the fetch (`oisst.daily`) and the Argo index asks `argo-index`
+(`argo.index`); any other dataset there is `current` while it is held. `series-build` with nothing to build writes no
+run row, so it does not count as a success.
 
 The server refuses to open a database that is behind the newest migration, so run `db upgrade` after pulling.
 

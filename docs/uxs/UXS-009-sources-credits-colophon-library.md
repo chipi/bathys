@@ -1,6 +1,6 @@
 # UXS-009 — Sources and credits, Credits, Colophon and Library
 
-> **Status** · Draft v0.5 · 2026-12-26  
+> **Status** · Draft v0.6 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/sources.html`, `credits.html`,
 > `colophon.html`, `library.html`, `prov.js`, `mockup.js`, `base.css`, `flavors.css`, and the records in `data/`)  
 > **IA anchor** · IA §surfaces/data · IA §url-structure · IA §shell-regions · IA §shared-tokens  
@@ -102,8 +102,8 @@ All four pages are centred, up to 1240px, with `--gutter` at each side and 72px 
 | Region | Rule |
 |---|---|
 | Head | 34px above, 24px below, at most 70 characters wide. Title in the display family, `clamp(2.3rem, 5vw, 3.6rem)`, 12px under it; the sentence in `--muted`. |
-| Source table | Six columns: Source, Provider, Licence, Cadence, Freshness, Get it. Headings in capitals 0.7rem weight 600 `--muted`, letter-spaced 0.1em, on one line each, over the table head rule. Cells 0.9rem, 11px above and below, aligned to the top, over the table hairline. The source name is weight 600 and does not wrap. Cadence and freshness are mono. "Get it" is a link to the provider. |
-| Table on a narrow screen | The table keeps its six columns and scrolls sideways inside itself. Below 700px its right edge fades over 36px. |
+| Source table | Six columns with a dataset snapshot: Source, Provider, Licence, Cadence, Freshness, Get it. Three without one: Source, Provider, Freshness. Headings in capitals 0.7rem weight 600 `--muted`, letter-spaced 0.1em, on one line each, over the table head rule. Cells 0.9rem, 11px above and below, aligned to the top, over the table hairline. The source name is weight 600 and does not wrap. Cadence and freshness are mono. "Get it" is a link to the provider. |
+| Table on a narrow screen | The table keeps its columns and scrolls sideways inside itself. Below 700px its right edge fades over 36px. |
 | Table stamp | One line in the stamp style under the table, saying when the licences were read. No "sample" mark. |
 | Reuse a chart | 56px below the table, on the panel light. Heading 1.5rem, one sentence in `--muted` at most 64 characters wide, then 18px and the kit. |
 | Kit | Two equal columns from 900px, one below; 28px apart. Left, the chart 120px high (line in `--chart`, fill in `--chart-fill`, a dashed zero line in `--muted`, a dot on the last day) with its caption in the stamp style. Right, three fact rows. |
@@ -177,9 +177,9 @@ Static appearance per state. No timing and no transitions.
 | Active | No control holds a chosen state. A contents pill jumps to its section and keeps its appearance. |
 | Focus | A 2px outline in `--accent`, offset 3px, on every link and pill. |
 | Disabled | No control is drawn disabled. |
-| Loading | On Credits, Colophon and Library the head stands alone and the space under it is empty until the records arrive. Sources and credits has no loading look. |
+| Loading | On Credits, Colophon and Library the head stands alone and the space under it is empty until the records arrive. On Sources and credits a table with no row yet has a stamp under it saying it is loading. |
 | Empty | A section exists only when it has an item. An item with no page lists none; a licence with no address is plain text; an unchecked link reads "not checked yet". A page with no records at all is not drawn. |
-| Error | Credits, Colophon and Library keep the head and replace the rest with one line in body text: "The records could not be read:" and the reason. A thumbnail that fails leaves its text. |
+| Error | Credits, Colophon and Library keep the head and replace the rest with one line in body text: "The records could not be read:" and the reason. A thumbnail that fails leaves its text. Where route 21 fails, Sources and credits offers "Try again" under the table. |
 
 ## Accessibility
 
@@ -196,8 +196,8 @@ Static appearance per state. No timing and no transitions.
 
 ## Acceptance criteria
 
-- [ ] Every dataset in the table has a provider, a licence, a cadence, a freshness date and a link that leaves for the
-      provider.
+- [ ] With a dataset snapshot, every dataset in the table has a provider, a licence, a cadence, a freshness date and a
+  link that leaves for the provider.
 - [ ] No row carries "to verify", "terms unclear" or a "sample" mark.
 - [ ] No page offers data to download, API documentation, or an error-report link or form.
 - [ ] Every image on Credits has a title, an author, a licence, what was changed and every page it is used on.
@@ -218,14 +218,21 @@ Static appearance per state. No timing and no transitions.
 The pages Part 1 builds differ from this contract as listed. The list is what the builders reported (commit messages
 of 2026-12-25) and the code shows; the document has not been verified against the built pages.
 
-- The Sources page (`/data`) has the table's headings and a line saying the list of datasets is not available yet.
+- The Sources page (`/data`) fills its table from route 21 in the browser. Without a dataset snapshot, and none is
+  committed, it has three columns and a shorter opening line. Freshness is the state mark with "to" and the end of the
+  period held, or "retrieved" and a date. With no row it says the list of datasets is not available yet.
+- The Sources page has no table stamp and no "Reuse a chart".
+- Credits lists no dataset.
 - Credits, Colophon and Library are generated from the content.
 - The Colophon says only what holds today.
-- The Library has a group "Unsorted" for sources with no kind, the last, and each link says no check date is recorded.
+- The Library's groups are the sources' kinds, by name. A source with no kind would stand under "Unsorted", last, and
+  no source in the content is without one. Each link says no check date is recorded.
 - Our drawings are shown on Credits as CC BY 4.0, from the footer's statement; their records hold no licence.
 
 ## Changelog
 
+- v0.6 · 2026-12-26 · The source table has six columns with a dataset snapshot and three without; the Sources page's
+  loading and retry looks; "As built" brought to the pages as they are.
 - v0.5 · 2026-12-26 · "As built": where Part 1's pages differ. The contract is unchanged.
 - v0.4 · 2026-12-25 · The Writing section names the independent review, not the owner's (D102, ADR-018).
 - v0.3 · 2026-12-25 · The Library by kind of source without audit codes, and datasets on Credits, specified where drawn

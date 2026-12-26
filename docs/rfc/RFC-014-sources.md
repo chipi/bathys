@@ -1,6 +1,6 @@
 # RFC-014 — Sources: each dataset, what is fetched, how often, into which table
 
-> **Status** · Draft v0.11  
+> **Status** · Draft v0.12  
 > **TA anchor** · TA §components/ocean-extension · TA §components/raw-store · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/dataset-snapshot · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-011](RFC-011-tiles.md), [RFC-017](RFC-017-the-spike.md), [ADR-011](../adr/ADR-011-v1-scope.md)  
 > **Closes into** · ADR (pending)  
@@ -177,9 +177,10 @@ with stored monthly values (TA §contracts/route-table; RFC-002). The share of o
 is the detection job's figure, written to the same table (see the method
 below).
 
-The "Freshness" column of the Sources page is, per dataset, the newest
-retrieval time among its evidence records, served by route 21. A source that
-no job fetches shows the date its card or file records.
+The "Freshness" column of the Sources page is, per dataset, the state and the
+end of the period held, or the newest retrieval time where the evidence names no
+period, all served by route 21. A source that no job fetches shows the date its
+card or file records.
 
 ### The heatwave baseline
 
@@ -314,10 +315,10 @@ of the computation. A change to any of them computes it again. Stage 2 writes it
 old ones, reads them back against their checksums and only then points the rows and the baseline's manifest to
 them, so an interrupted run leaves the earlier set whole. No set is removed.
 
-Both stages store float32, not 16-bit hundredths: a rounded threshold moves the days that tie with it. On three
-days of the year of a trial baseline one file is about 3.5 MB, which by arithmetic is about 5 GB for both stages of
-both baselines. Each baseline has one evidence record, whose file lists every input with its size, checksum and
-retrieval time.
+Both stages store float32, not 16-bit hundredths: a rounded threshold moves the days that tie with it. Measured on 26
+December 2026 on the development machine, building the thresholds of both baselines took 48 minutes and their files
+hold 5.6 GB ([findings](../wip/findings/2026-12-26-real-load.md)). Each baseline has one evidence record, whose file
+lists every input with its size, checksum and retrieval time.
 
 **The method version** is `hobday2016-v1-draft` until the method's ADR is accepted. A draft may be rebuilt in
 place, and nothing under it is a published figure. The ADR issues `hobday2016-v1`; after that a change of a number,
@@ -540,6 +541,8 @@ events a day at several minimum areas and the measured size of the grids.
 
 ## Changelog
 
+- v0.12 · 2026-12-26 · The measured time and size of the thresholds in place of the trial's projection; the
+  Freshness column as the Sources page draws it.
 - v0.11 · 2026-12-26 · How the Argo positions are read: the profile index alone, the latest placed profile of each
   float within 30 days of the index's newest, and nothing from the profile or trajectory files.
 - v0.10 · 2026-12-26 · After an independent review of the threshold build: the 2016 paper's bootstrapping

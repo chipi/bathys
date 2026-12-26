@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.20 · 2026-12-26  
+> **Status** · v0.21 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -70,11 +70,11 @@ a layer (BA-04 §1.1, §13.2).
 
 | Part | What it is | Platform seam | State |
 |---|---|---|---|
-| Tables | §contracts/data-dictionary, all prefixed `ocean_`, with their own migration history of ten revisions | `DbModule` (`extensions.py:153`, field `:234`), on the `player` plane only | Twelve built |
-| Routes | §contracts/route-table, on the app plane | `RouterMount`, `plane="app"` (`extensions.py:83`, prefix `:49`) | Eight served |
+| Tables | §contracts/data-dictionary, all prefixed `ocean_`, with their own migration history of eleven revisions | `DbModule` (`extensions.py:153`, field `:234`), on the `player` plane only | Thirteen built |
+| Routes | §contracts/route-table, on the app plane | `RouterMount`, `plane="app"` (`extensions.py:83`, prefix `:49`) | Eleven served |
 | Jobs | Fetch, aggregate, write the day's map file (D95), compute the climatology and detect, per source. `oisst.daily` is the one job registered with the platform; `day-file` records its run as `dayfile.write`, `series-build` as `oisst.aggregate` and `heatwave-climatology` as `heatwave.climatology` and `argo-index` as `argo.index`, and no scheduled job writes day files; the others are named by RFC-014 | `job_kinds` (`extensions.py:219`); `data_jobs` once the platform has it (D77) | One registered; nothing is scheduled (D80) |
-| Commands | `curated-import`, `oisst-fetch`, `days-load` (a range of days: rows, evidence and day files), `day-file` (§contracts/daily-map-files), `series-build` (the global band's days and months), `heatwave-climatology` (the thresholds of the baselines), `dataset-show`, `datasets-export` (§contracts/dataset-snapshot), and `jobs-run`, the trigger on hold | `cli_commands` (`extensions.py:220`) | Built |
-| Credits export | Writes `datasets.json` for the site build (§contracts/dataset-snapshot); the site does not read it yet | `cli_commands` | Built |
+| Commands | `curated-import`, `oisst-fetch`, `days-load` (a range of days: rows, evidence and day files), `day-file` (§contracts/daily-map-files), `series-build` (the global band's days and months), `heatwave-climatology` (the thresholds of the baselines), `dataset-show`, `datasets-export` (§contracts/dataset-snapshot), `argo-index` (the Argo floats' latest positions), and `jobs-run`, the trigger on hold | `cli_commands` (`extensions.py:220`) | Built |
+| Credits export | Writes `datasets.json` for the site build (§contracts/dataset-snapshot); the Sources page reads it when a build has one, and none is committed | `cli_commands` | Built |
 
 The jobs are the platform's own job definitions and write its run records
 (D54). The platform's scheduler is built only when the jobs API is on
@@ -117,7 +117,7 @@ serves, every page prerendered:
 | `/atlas/event/` | One shell for every event, which reads the id from the address and calls route 5 |
 | `/science`, `/science/{section}`, `/science/{section}/{article}` | The landing with the glossary, ten section pages with the light, pressure and echo instruments, and each full science article. A title still to be written is named without a link |
 | `/stories`, `/stories/{id}` | The index and the written stories: verdicts, charts as SVG, a scorecard built from the verdicts, an evidence note behind each marked claim |
-| `/data` | The Sources page: the table's headings and a line saying the list of datasets is not available yet |
+| `/data` | The Sources page: a table of datasets filled from route 21 in the browser, with licence, cadence and the provider's page from a dataset snapshot when the build has one (§contracts/dataset-snapshot). It is prerendered with the headings and a line saying the list is not available yet |
 | `/credits`, `/colophon`, `/library` | Generated from the content at build (`web/src/lib/server/manifests.ts`): every picture and drawing a page shows, what Bathys makes itself, and every cited source once |
 | `/search/...` | The search index (§components/search-index) |
 | `/lens/terms.json` | The Lens's terms and notes, fetched when the Lens is on (§components/science-lens) |
@@ -251,9 +251,9 @@ full grid out of it); §contracts/data-dictionary registers them (RFC-014).
 
 ### search-index
 
-A static full-text index of the curated content, built with the site and
-matched in the browser. It needs no route. Locked: V1 search is a static index
-(D7) and it is full text (D27). As built (`web/src/lib/server/search-index.ts`,
+A static full-text index of the curated content, built with the site and matched
+in the browser. It needs no route. Locked: V1 search is a static index (D7) and
+it is full text (D27). As built (`web/src/lib/server/search-index.ts`,
 `web/src/lib/search/`; RFC-012 stays open): one record per Atlas entry, feature
 article, story, science section, full science article, glossary term and page,
 with its name, aliases, one line, address and group; `/search/names.json`, eight
@@ -261,10 +261,13 @@ word files `/search/words/{n}-{hash}.json` chosen by a hash of the whole word,
 and one passage file per record, `/search/passages/{hash}.json`. Opening the
 dialog fetches the names and then every word file; a passage file is fetched for
 a result shown. No request carries the query and nothing is stored. No record is
-made for a data source, since no dataset list exists yet, and the index has no
-locale. A build of commit `42c6b58` gives names of 33 KB (12 KB gzipped), words
-of 346 KB in 8 files (116 KB) and passages of 328 KB in 181 files (155 KB). No
-real phone has been tried.
+made for a data source, and the index has no locale. `/data` has a page record
+whose text is the page's opening line alone: no name, provider or licence in its
+table is searchable. The line indexed (`data.sources.line`) is the one the page
+shows with a dataset snapshot; a build without one shows a shorter line. A build
+of commit `42c6b58` gives names of 33 KB (12 KB gzipped), words of 346 KB in 8
+files (116 KB) and passages of 328 KB in 181 files (155 KB). No real phone has
+been tried.
 
 Platform search over places and events that come from data follows when
 the platform can index an extension's content. By a reading of the
@@ -435,8 +438,8 @@ in V1.
 ### route-table
 
 Every route of the `ocean` extension that a page calls. Routes 5, 8, 14, 17
-and 25 are served (run), routes 1, 2, 21, 26 and 27 are served (built, not run
-by the spike); the others are Proposed: their paths and
+and 25 are served (run), routes 1, 2, 10, 21, 26 and 27 are served (built,
+not run by the spike); the others are Proposed: their paths and
 shapes follow the mock-up and RFC-002 may rename them. All are
 `GET`, under `/api/app/ocean`, and called at run time from the browser.
 No page needs a route at build time (§constraints/hermetic-build). The
@@ -569,12 +572,12 @@ As the code serves them. A 404 body is `{"detail": ...}`.
 | 2 | An unknown `series_id`, or the dataset not cleared, is 404; `to` before `from` is 422. No point gives `state` `unavailable`. A window that holds the newest day has the state of that day, `current` or `late`; a window wholly before it is `current`. A day's answer carries one evidence record for each point, about 650 bytes a day |
 | 5 | `baseline` is checked (another value is 422) and chooses nothing: an event's id carries its baseline, so a shared link works without it. A retracted event is answered, `status` `retracted`. An id that is unknown, or whose dataset is not cleared, is 404. `state` is always `current`: `late` waits for a run record (RFC-001). `place_id` is the first place by id that has a relation to the event's region, which differs from §contracts/curated-import; see there |
 | 8 | A curated entry is every record with a relation to the place. Its day is the relation's `on`, else the record's `date_start`, which is 1 January of its `start_year`; an entry dated from a year carries `precision: "year"`, and no other entry has the field (D91). With neither it is not listed. Every mission and asset file carries a `start_year` (§contracts/curated-files). An event is one whose `region_id` is a region the place has a relation to, of the chosen baseline or none, not retracted, of a cleared dataset; `other_region_ids` and `merged_into` are not read, and the vocabulary has no relation from a place to a region, so no real event is listed either. At most 200 entries, the newest kept, with no `truncated` field. 404 for an id with no place record; 503 when the database is unreachable. `state` is always `current` |
-| 10 | Each float held, at the position of its latest profile: the newest in the index last loaded, within the 30 days that end at that index's newest profile. Without `bbox`, the whole world. A `bbox` that is not four numbers in range, with `south` below `north` and `west` other than `east`, is a 422 with `no-store`. At most 6,000 floats, newest profile first, with `truncated`; the fleet is about 4,000 (BA-03 §1.5). `evidence[]` is the one record of the index file. With the dataset not cleared, or no float held, `floats` is empty and `state` `unavailable`. Otherwise `state` is RFC-001's rule for daily sources on the newest profile held, wherever the box is, asking the runs of `argo.index` (`argo-index`). Daily class, `ETag` and 304; 503 as route 26 |
+| 10 | Each float held, at the position of its latest profile: the newest in the index last loaded, within the 30 days that end at that index's newest profile. Without `bbox`, the whole world. A `bbox` that is not four numbers in range, with `south` below `north` and `west` other than `east`, is a 422 with `no-store`. At most 6,000 floats, newest profile first, with `truncated`; the fleet is about 4,000 (BA-03 §1.5). `evidence[]` is the one record of the index file, and empty where the box holds no float. With the dataset not cleared, or no float held, `floats` is empty and `state` `unavailable`. Otherwise `state` is RFC-001's rule for daily sources on the newest profile held, wherever the box is, asking the runs of `argo.index` (`argo-index`). Daily class, `ETag` and 304; 503 as route 26 |
 | 14 | §contracts/point-lookup. At most 50 areas, lowest id first, with no `truncated` mark. `state` is `unavailable` when no area of a cleared dataset is held at all, else `current`, so an empty list means no area here only where there are areas to look in. `public, max-age=3600, s-maxage=86400` |
 | 17 | The newest import run that `succeeded`; a failed run also leaves a row and is skipped. 404 when none has succeeded. `no-store` |
-| 21 | One entry per dataset row whose `show` is `yes` and that has evidence, ordered by `provider` and `dataset_id`; any other dataset is absent. `retrieved_at` is the newest of its evidence, `period_end` the latest `period_end`, or `obs_date` where a record has none. `state` of OISST is RFC-001's rule for daily sources, asking the runs of `oisst.daily`. No rule is written here for any other source, so it is `current` while it is held. Daily class, `ETag` and 304; 503 with `no-store` when the database is unreachable |
+| 21 | One entry per dataset row whose `show` is `yes` and that has evidence, ordered by `provider` and `dataset_id`; any other dataset is absent. `retrieved_at` is the newest of its evidence, `period_end` the latest `period_end`, or `obs_date` where a record has none. `state` is RFC-001's rule for daily sources for the two datasets that have a daily job here, each on its `period_end`: OISST asks the runs of `oisst.daily`, the Argo profile index (`argo-gdac-profile-index`) those of `argo.index` (`argo-index`). No job is named for any other dataset, so it is `current` while it is held. Daily class, `ETag` and 304; 503 with `no-store` when the database is unreachable |
 | 25 | The day's newest file (`ETag` the revision, daily class); with `rev`, that file (`public, max-age=31536000, immutable`). 304 to `If-None-Match`. 404 with `no-store` for a day not written, a `rev` that is not 16 hex digits or not on disk, a dataset whose `show` is not `yes`, or a day whose evidence record is gone; 503 when the file cannot be read |
-| 26 | A day is held when its `current.json` names a revision that is on disk and the evidence of that day, of a dataset whose `show` is `yes`; any other day is not held, and a `current.json` that is absent or malformed is no error; one that exists and cannot be read is 503 with no caching. With no day held in the window, `state` is `unavailable`, the days are null and `missing` is empty. A window that ends at the newest day held has the state of that day under RFC-001's rule for daily sources, asking the runs of both jobs that write day files, `oisst.daily` (`days-load`) and `dayfile.write` (`day-file`), and taking the newest success of either; an earlier window is `current`. Daily class, `ETag` and 304; 503 when the database is unreachable or the folder of day files cannot be listed |
+| 26 | A day is held when its `current.json` names a revision that is on disk and the evidence of that day, of a dataset whose `show` is `yes`; any other day is not held, and a `current.json` that is absent or malformed is no error; one that exists and cannot be read is 503 with no caching. With no day held in the window, `state` is `unavailable`, the days are null and `missing` is empty. A window whose last held day is the newest day held has the state of that day under RFC-001's rule for daily sources, asking the runs of both jobs that write day files, `oisst.daily` (`days-load`) and `dayfile.write` (`day-file`), and taking the newest success of either; an earlier window is `current`. Daily class, `ETag` and 304; 503 when the database is unreachable or the folder of day files cannot be listed |
 | 27 | Held as for route 26, else 404 with `no-store`. `rev` and `evidence_id` are what one read of `current.json` names, and `product_state` is that record's, so a later record of the day in the database changes nothing until its file is written. A past day is `current`; the newest day held is `current` or `late`. Daily class and never immutable, as a final file replaces a preliminary one; `ETag` and 304; 503 as route 26 |
 
 For routes 10 and 11, proposed (RFC-002) and built for neither: below a zoom that
@@ -666,14 +669,14 @@ values, with the row `global-60`) and `ocean_0011_floats`. The others are Propos
 Of the downgrades only those of the last three have been run, on a test
 database. Tables are named with the module prefix and no schema, and are reached
 through SQLAlchemy Core only (`extensions.py:153-170`). Columns follow the
-platform's RFC-141 shapes where it has one, so rows can move without
-changing ids (ADR-014). `oisst.daily`, `dayfile.write`, `oisst.aggregate` and
-`heatwave.climatology` are the job names the code writes; the others are
-proposed (RFC-014). Every attempt of a job writes a
-run record of the platform (D54); `ocean_run` holds beside it what Bathys's
-routes read (RFC-001). `curated-import` and `dataset-show` write no `ocean_run`
-row (`curated-import` records itself in `ocean_import`); whether they are jobs
-is open (§contracts/open-points).
+platform's RFC-141 shapes where it has one, so rows can move without changing
+ids (ADR-014). `oisst.daily`, `dayfile.write`, `oisst.aggregate`,
+`heatwave.climatology` and `argo.index` are the job names the code writes; the
+others are proposed (RFC-014). Every attempt of a job writes a run record of the
+platform (D54); `ocean_run` holds beside it what Bathys's routes read (RFC-001).
+`curated-import` and `dataset-show` write no `ocean_run` row (`curated-import`
+records itself in `ocean_import`); whether they are jobs is open
+(§contracts/open-points).
 
 The plane is `player`, one only (run, step 12). The module names it
 (`planes=("player",)`), where the platform's default is both
@@ -705,7 +708,7 @@ one Bathys deployment nothing.
 | `ocean_place_record` | Record count per curated place | `obis.occurrences` | 9 | Proposed |
 | `ocean_protected_area` | Protected-area outlines | `wdpa.monthly`; today no job, only test data | 7, 14, and the job that draws the tiles | Built |
 | `ocean_month_item` | The strip's items: structured records and their short text (§constraints/structured-records-no-text-stages) | `expeditions.update`, `vessels.update`, `worms.new`, `redlist.changes`, `wdpa.monthly` | 23 | Proposed |
-| `ocean_run` | What a run did for one source period, beside the platform's run record | every job | 6, and every route that says a `state`; read by 1, 2, 21, 26 and 27 | Built |
+| `ocean_run` | What a run did for one source period, beside the platform's run record | every job | 6, and every route that says a `state`; read by 1, 2, 10, 21, 26 and 27 | Built |
 
 #### Columns
 
@@ -1205,8 +1208,10 @@ generated, not edited (owner, 2026-12-23, OQ-51; BA-04 §4.1, §9). The
 platform has no dataset records yet, so it is exported from
 `ocean_dataset`. Proposed (RFC-016): the export is committed to the
 repository. A committed date is as old as the export, so the Sources page
-takes freshness from route 21 and shows the file's `retrieved_at` when the
-route does not answer (Proposed, RFC-014). The page reads neither yet.
+takes freshness from route 21 (`web/src/routes/data/`). It reads the snapshot
+when a build has one, keeps the entries whose `show` is `yes` and of each the
+fields its table shows. It shows no date of the file: a dataset the route does
+not answer for reads unavailable.
 
 ### texture-route
 
@@ -1619,19 +1624,19 @@ used.
 
 | RFC | Title | Status | Closes into | Closing slice | Questions |
 |---|---|---|---|---|---|
-| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.12 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
+| RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.13 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
 | RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.10 | ADR (pending) | Part 2, the data side | OQ-39 |
-| RFC-003 | Observation uncertainty: stored and shown | Draft v0.5 | ADR (pending) | Part 2, the data side | OQ-40 |
+| RFC-003 | Observation uncertainty: stored and shown | Draft v0.6 | ADR (pending) | Part 2, the data side | OQ-40 |
 | RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.11 | ADRs (pending); ADR-019 settles layout and release | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
 | RFC-006 | MCP: explain, not export (deferred) | Draft v0.2 | ADRs (pending) | After V1 | OQ-16, OQ-17 |
-| RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.10 | ADRs (pending) | Part 1, the static site | none |
+| RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.11 | ADRs (pending) | Part 1, the static site | none |
 | RFC-008 | Guided tours and narration | Draft v0.6 | ADRs (pending) | After V1 | none |
 | RFC-009 | Usage analytics | Draft v0.5 | ADR (pending) | Part 1, the static site | none |
 | RFC-010 | Places of interest on the Globe | Draft v0.9 | ADRs (pending) | Part 3, the Globe | none |
-| RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.8 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
-| RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.8 | ADR (pending) | Part 1, the static site | none |
+| RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.9 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
+| RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.9 | ADR (pending) | Part 1, the static site | none |
 | RFC-013 | Translation at build time | Draft v0.5 | ADR (pending) | After V1 | none |
-| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.11 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
+| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.12 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
 | RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.11 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-016 | Development and operations | Draft v0.11 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.8 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
@@ -1694,6 +1699,10 @@ RFC row here.
 
 ## Changelog
 
+- v0.21 · 2026-12-26 · Brought to the code: route 21 names the job of each of its two daily datasets; route 10 is
+  in the served list and reads `ocean_run`; the counts of tables, revisions and routes; `argo-index` in the
+  commands and `argo.index` in the job names; how the Sources page reads route 21 and the snapshot; what search
+  holds of `/data`.
 - v0.20 · 2026-12-26 · Built: the table `ocean_float`, the command `argo-index` and route 10, which no page calls
   yet. The route serves no `max_depth_m`, `zoom` or `cells[]`.
 - v0.20 · 2026-12-26 · §contracts/dataset-snapshot: an entry whose `show` is not `yes` carries only its

@@ -1,6 +1,6 @@
 # RFC-001 — Scheduled jobs of the extension and their run record
 
-> **Status** · Draft v0.12  
+> **Status** · Draft v0.13  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/data-dictionary · TA §constraints/idempotent-jobs · TA §constraints/raw-files-immutable  
 > **Related** · [RFC-017](RFC-017-the-spike.md) (the spike), [RFC-002](RFC-002-pages-api-conventions.md) (the pages' API), RFC-014 (sources), ADR-014  
 > **Closes into** · ADR (pending)  
@@ -238,23 +238,29 @@ writes its day file; `series-build` then makes the global band's values, and
   2020 (D93), in date order under each baseline, since an event's identity
   follows from the day before. A day's map file needs only that day.
 
-Step 9 measured 30 days on a busy laptop, and
-[RFC-011](RFC-011-tiles.md) §4 multiplies them out to the days from 2020:
-about 1.7 hours to fetch and store. The baseline fetch is about 9.5 hours
-(RFC-003 §4). To be measured on a batch before the load is started: time per
-day to fetch, store, aggregate, write the map file and detect; the provider's
-rate limit, if it has one; and rows and database size.
+The load was run by hand on the development machine and measured on
+26 December 2026 ([findings](../wip/findings/2026-12-26-real-load.md)):
+
+| Step | Time | Size |
+|---|---|---|
+| Baseline download, 1982 to 2020, 14,245 files | about 3.5 hours | 23.9 GB |
+| Thresholds of both baselines | 48 minutes | 5.6 GB |
+| The 2,550 days from 2020-01-01 to 2026-12-24, the first 366 read from the baseline's files | 73 minutes | 2.4 GB of day files, 5.1 million rows |
+| Series of the band, 2,550 days and 84 months | 75 seconds | 5,268 rows |
+
+Not measured: detection, which is not written; the provider's rate limit, if it
+has one; and the database's size on disk.
 
 The other sources are loaded from 2020 too (D93); where a provider's history
 starts later, from there. Records that carry their own dates are open (O109).
 
 ### 6. When a value is current, late or unavailable
 
-Every block of data shows one of three states (D35). A route computes it when
-it answers, from the value's date and the run records, and returns it as
-`state` (TA §contracts/route-table). The rule is proposed. Its thresholds for
-OISST are built, and routes 1, 2, 21, 26 and 27 answer by it; routes 5, 8 and 14
-do not yet.
+Every block of data shows one of three states (D35). A route computes it when it
+answers, from the value's date and the run records, and returns it as `state`
+(TA §contracts/route-table). The rule is proposed. Its thresholds for daily
+sources are built for OISST and the Argo index, and routes 1, 2, 10, 21, 26 and
+27 answer by it; routes 5, 8 and 14 do not yet.
 
 | State | When |
 |---|---|
@@ -399,6 +405,8 @@ the same commit.
 
 ## Changelog
 
+- v0.13 · 2026-12-26 · §5 gives the measured times and sizes of the load in place of projections; §6's rule is read
+  by route 10 too, and by route 21 for the Argo index.
 - v0.12 · 2026-12-26 · §5 states an open point: the lock's hand-over between the batches of a load does not let a
   daily run in.
 - v0.11 · 2026-12-26 · §6's rule is read by routes 26 and 27 too, and route 26 reports the newest day held of the maps.
