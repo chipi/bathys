@@ -6,6 +6,7 @@ RFC-017 with what they stand on, and made-up daily files and stacks on a tiny gr
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import sys
@@ -138,6 +139,34 @@ def raw_days(root: Path, days: Sequence[date], stack: np.ndarray, state: str = "
         with manifest.open("a", encoding="utf-8") as out:
             out.write(json.dumps(line) + "\n")
     return manifest
+
+
+def argo_line(
+    platform: int,
+    when: datetime | str,
+    lat: float | str,
+    lon: float | str,
+    cycle: int = 1,
+) -> str:
+    """One made-up line of the Argo profile index, in the columns the user's manual gives."""
+    stamp = when if isinstance(when, str) else f"{when:%Y%m%d%H%M%S}"
+    path = f"test/{platform}/profiles/R{platform}_{cycle:03d}.nc"
+    return f"{path},{stamp},{lat},{lon},A,000,ZZ,20000101000000"
+
+
+def argo_index(
+    path: Path, lines: Sequence[str], *, updated: datetime, compress: bool = False
+) -> Path:
+    """A made-up profile index: the documented header, the column line and ``lines``."""
+    header = [
+        "# Title : TEST DATA, no part of the Argo index",
+        "# Format version : 2.0",
+        f"# Date of update : {updated:%Y%m%d%H%M%S}",
+        "file,date,latitude,longitude,ocean,profiler_type,institution,date_update",
+    ]
+    body = "".join(f"{line}\n" for line in [*header, *lines]).encode()
+    path.write_bytes(gzip.compress(body, mtime=0) if compress else body)
+    return path
 
 
 def band_grid(cells: dict[tuple[int, int], float]) -> np.ndarray:

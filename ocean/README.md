@@ -149,6 +149,24 @@ To withdraw:
    `$OCEAN_DATA_DIR/maps/day/{day}/` until then. Remove each day's folder whole, `current.json` with it, and
    never while `days-load` or `day-file` runs.
 
+## Argo floats
+
+`argo-index` stores the latest position of each Argo float from the global profile index, one file of about 60 MB
+compressed (300 MB unpacked). It downloads it to `$OCEAN_DATA_DIR/raw/argo/`; `--file` reads a copy downloaded by
+hand, plain or `.gz`, and keeps it there too, with the file's modification time as its retrieval time. Each kept
+index stays, so remove old ones by hand if the space is needed.
+
+```bash
+.venv/bin/python -m podcast_scraper.cli argo-index
+.venv/bin/python -m podcast_scraper.cli argo-index --file /path/to/ar_index_global_prof.txt.gz
+.venv/bin/python -m podcast_scraper.cli dataset-show --dataset argo-gdac-profile-index --show yes --basis "why"
+```
+
+A float is held when its newest profile is within the 30 days that end at the newest profile in the index; a load
+replaces all of them. It prints one JSON line and exits 0 when done, 1 on a failure or a held lock and 2 on bad
+arguments. The stored credit is RFC-014's words for the terms and not the acknowledgement itself: settle it before
+clearing the dataset.
+
 ## Day files
 
 A day's map is one file of values, coloured in the browser; no pictures are drawn. `day-file` writes one stored
@@ -180,11 +198,13 @@ temperature and anomaly), `/series/{sst_global|sst_anomaly_global}?from=&to=` (r
 `/places/{place_id}/timeline` (route 8),
 `/events/{event_id}` (route 5, without the lists whose tables do not exist),
 `/release` (route 17), `/protected-areas/at?lat=&lon=` (route 14), the datasets and their freshness (`/datasets`,
-route 21), the day file (`/day-files/{day}?rev=`), the days held (`/days?from=&to=`, route 26) and one day's revision
-and evidence (`/days/{day}`, route 27).
+route 21), the day file (`/day-files/{day}?rev=`), the days held (`/days?from=&to=`, route 26), one day's revision
+and evidence (`/days/{day}`, route 27) and the Argo floats in a box
+(`/layers/floats?bbox=west,south,east,north`, route 10).
 A value's `state` is `late` when its day is more than 3 days old, or when the job that writes what is served has
 not succeeded for more than 2 days (RFC-001 §6): `series-build` (`oisst.aggregate`) for `/today` and `/series`;
-`days-load` (`oisst.daily`) or `day-file` (`dayfile.write`) for `/days`; the fetch (`oisst.daily`) for
+`days-load` (`oisst.daily`) or `day-file` (`dayfile.write`) for `/days`; `argo-index` (`argo.index`) for
+`/layers/floats`; the fetch (`oisst.daily`) for
 `/datasets`. `series-build` with nothing to build writes no run row, so it does not count as a success.
 
 The server refuses to open a database that is behind the newest migration, so run `db upgrade` after pulling.

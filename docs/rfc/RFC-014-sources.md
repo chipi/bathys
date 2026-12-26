@@ -1,6 +1,6 @@
 # RFC-014 — Sources: each dataset, what is fetched, how often, into which table
 
-> **Status** · Draft v0.10  
+> **Status** · Draft v0.11  
 > **TA anchor** · TA §components/ocean-extension · TA §components/raw-store · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/dataset-snapshot · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-011](RFC-011-tiles.md), [RFC-017](RFC-017-the-spike.md), [ADR-011](../adr/ADR-011-v1-scope.md)  
 > **Closes into** · ADR (pending)  
@@ -101,6 +101,29 @@ prototype 02. "Table" names are those of TA §contracts/data-dictionary and
 | Wreck records | Not chosen | On refresh | None until a record is read | None yet | 12 (waiting) | None read | After V1 (D29) |
 | Vent records | Not chosen; the InterRidge database is a candidate ([backlog](../wip/2026-12-24-build-backlog.md) §7) | On refresh | None until a record is read | None yet | 13 (waiting) | Licence to read | After V1 (D29) |
 | Bottom-water temperature | Not chosen | Unknown | None | None | 7 (the field is left out) | None read | Absent until a source (D19) |
+
+### How the Argo positions are read
+
+The one file read is the profile index of the Global Data Assembly Centres,
+`ar_index_global_prof.txt.gz` at the Ifremer centre: a header and one comma
+separated line per profile (Argo user's manual, "Index of profiles"). No
+profile file and no trajectory is read, so no depth, temperature, salinity or
+track is held. `argo-index`, run by hand, downloads it, or reads a copy given
+with `--file`; either way the file is kept unchanged with a manifest line. From
+each line come the float's number, in the file path, and the profile's time and
+position. A line without a position (blank, or the fill value 99999) places no
+float; a line with an impossible date or position is counted and skipped, and
+so is a date after the one the index says it was written.
+
+Each float keeps its newest placed profile, if that is within the 30 days that
+end at the newest profile in the index. The window is anchored on the data and
+not on today, so that one file gives the same rows whenever it is loaded; the
+age of the rows is the route's `state`. A load replaces the floats held, so
+nothing is a record from 2020: that is the default until O109 is decided.
+
+The index's terms are recorded above. The wording of the acknowledgement is not
+recorded in this RFC, so the stored credit is the table's words until it is;
+[BA-03](../concept/BA-03-data-catalog.md) §1.5 quotes its opening.
 
 ### "This month in the ocean": the six sources
 
@@ -517,6 +540,8 @@ events a day at several minimum areas and the measured size of the grids.
 
 ## Changelog
 
+- v0.11 · 2026-12-26 · How the Argo positions are read: the profile index alone, the latest placed profile of each
+  float within 30 days of the index's newest, and nothing from the profile or trajectory files.
 - v0.10 · 2026-12-26 · After an independent review of the threshold build: the 2016 paper's bootstrapping
   procedure for the baseline's ends is named as not used, and no reason is given for the code's 31 days. An exact
   multiple takes the higher category despite float32 rounding. The stage 1 files are computed again when anything

@@ -32,9 +32,10 @@ def _job_kinds() -> dict:
 
 
 def _cli() -> dict:
-    from . import climatology, curated, datasets, dayfile, jobs, load, series, worker
+    from . import argo, climatology, curated, datasets, dayfile, jobs, load, series, worker
 
     return {
+        "argo-index": CliCommand(parse=argo.parse, run=argo.run_cli),
         "day-file": CliCommand(parse=dayfile.parse, run=dayfile.run_cli),
         "dataset-show": CliCommand(parse=datasets.parse, run=datasets.run_cli),
         "oisst-fetch": CliCommand(parse=jobs.parse, run=jobs.run_cli),
