@@ -1,0 +1,81 @@
+{
+  "id": "tubbataha",
+  "name": "Tubbataha Reefs",
+  "kind": "reef",
+  "where": "Sulu Sea, Philippines",
+  "position": {
+    "lon": 119.8675,
+    "lat": 8.9533,
+    "precision": "The one World Heritage point for the whole park",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "Far out in the Sulu Sea, the walls of these reefs drop more than 100 m.",
+  "lede": "Atoll reefs in the middle of the Sulu Sea, with shallow reef flats, lagoons and steep walls. The park is closed to all fishing and taking.",
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "atoll reefs",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "key": "protected",
+      "label": "World Heritage",
+      "value": "1993",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "key": "area",
+      "label": "World Heritage area",
+      "value": "96,828 ha",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "key": "walls",
+      "label": "Reef walls",
+      "value": "over 100 m deep",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "key": "coral_species",
+      "label": "Coral species",
+      "value": "over 360",
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "card": [
+    "protected",
+    "coral_species"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "UNESCO World Heritage List dataset, record 653",
+      "url": "https://data.unesco.org/explore/dataset/whc001/",
+      "kind": "agency"
+    },
+    {
+      "id": "s2",
+      "label": "Tubbataha Reefs Natural Park: About Tubbataha",
+      "url": "https://tubbatahareefs.org/about-tubbataha",
+      "kind": "operator"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

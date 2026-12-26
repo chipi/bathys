@@ -1,0 +1,87 @@
+{
+  "id": "phoenix-islands",
+  "name": "Phoenix Islands",
+  "kind": "reef",
+  "where": "Kiribati, central Pacific",
+  "position": {
+    "lon": -171.6756,
+    "lat": -2.8106,
+    "precision": "A gazetteer point for Kanton (Canton Island), one of the atolls; the protected area is over 400,000 sq km",
+    "sources": [
+      "s3"
+    ]
+  },
+  "curio": "Coral reefs cap eight volcanoes that rise from a seafloor more than 4,500 m deep on average.",
+  "lede": "Atolls and reef islands far out in the Pacific, part of Kiribati. Commercial fishing, banned across the whole protected area in 2015, is allowed again in most of it.",
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "atolls and reef islands on volcanoes",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "key": "protected",
+      "label": "World Heritage",
+      "value": "2010",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "key": "area",
+      "label": "World Heritage area",
+      "value": "408,250 sq km",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "key": "coral_species",
+      "label": "Coral species",
+      "value": "about 200",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "key": "fishing",
+      "label": "Commercial fishing",
+      "value": "open since 2022, except within 12 nautical miles of the islands",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "card": [
+    "protected",
+    "fishing"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "UNESCO World Heritage List dataset, record 1325",
+      "url": "https://data.unesco.org/explore/dataset/whc001/",
+      "kind": "agency"
+    },
+    {
+      "id": "s2",
+      "label": "IUCN World Heritage Outlook: Phoenix Islands Protected Area, 2025 assessment, read 26 December 2026",
+      "url": "https://worldheritageoutlook.iucn.org/node/1160",
+      "kind": "programme"
+    },
+    {
+      "id": "s3",
+      "label": "Marine Regions gazetteer, record 18905: Canton Island",
+      "url": "https://www.marineregions.org/gazetteer.php?p=details&id=18905",
+      "kind": "programme"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

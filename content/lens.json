@@ -216,7 +216,10 @@
     "match": [
       "coral reefs?(?! (?:watch|studies|alert))",
       "(?<!soft |deep-sea |cold-water )corals?(?! (?:reef|triangle|restoration|and sponges))",
-      "reef system"
+      "reef system",
+      "atolls?",
+      "barrier reefs?",
+      "fringing reefs?"
     ],
     "target": {
       "kind": "science-section",

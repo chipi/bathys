@@ -1,0 +1,74 @@
+{
+  "id": "aldabra",
+  "name": "Aldabra Atoll",
+  "kind": "reef",
+  "where": "Seychelles, western Indian Ocean",
+  "position": {
+    "lon": 46.4167,
+    "lat": -9.4167,
+    "precision": "One World Heritage point for an atoll 35 km long, around a lagoon",
+    "sources": [
+      "s1",
+      "s2"
+    ]
+  },
+  "curio": "Most of the land here is old coral reef, lifted above the sea, and giant tortoises graze on it.",
+  "lede": "A raised coral atoll of four large islands around a shallow lagoon, ringed by an outer fringing reef. It lies over 1,000 km from Mahé, the main island of the Seychelles.",
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "raised coral atoll",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "key": "size",
+      "label": "Size",
+      "value": "35 km by 15 km",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "protected",
+      "label": "World Heritage",
+      "value": "1982",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "key": "area",
+      "label": "World Heritage area",
+      "value": "35,000 ha",
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "card": [
+    "size",
+    "protected"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "UNESCO World Heritage List dataset, record 185",
+      "url": "https://data.unesco.org/explore/dataset/whc001/",
+      "kind": "agency"
+    },
+    {
+      "id": "s2",
+      "label": "Seychelles Islands Foundation: Welcome to Aldabra",
+      "url": "https://sif.sc/aldabra/",
+      "kind": "operator"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

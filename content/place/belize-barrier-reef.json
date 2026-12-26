@@ -1,0 +1,67 @@
+{
+  "id": "belize-barrier-reef",
+  "name": "Belize Barrier Reef",
+  "kind": "reef",
+  "where": "Off the coast of Belize, Caribbean Sea",
+  "position": {
+    "lon": -88.1932,
+    "lat": 16.6671,
+    "precision": "One of the seven World Heritage areas, South Water Caye Marine Reserve; one point for a long reef system",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "Beyond this barrier reef lie three atolls, and about 450 small islands of sand and mangrove dot the reefs.",
+  "lede": "A barrier reef off the coast of Belize, with atolls, small islands called cayes, mangroves and lagoons around it. Seven protected areas together make up the World Heritage site.",
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "barrier reef, with three atolls",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "key": "protected",
+      "label": "World Heritage",
+      "value": "1996",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "key": "area",
+      "label": "World Heritage area",
+      "value": "96,300 ha in seven parts",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "key": "cayes",
+      "label": "Cayes",
+      "value": "about 450",
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "card": [
+    "reef_type",
+    "protected"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "UNESCO World Heritage List dataset, record 764",
+      "url": "https://data.unesco.org/explore/dataset/whc001/",
+      "kind": "agency"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

@@ -1,6 +1,6 @@
 # RFC-007 — Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages
 
-> **Status** · Draft v0.11
+> **Status** · Draft v0.12
 > **TA anchor** · TA §contracts/curated-files · TA §contracts/curated-json · TA §contracts/dataset-snapshot · TA §components/rendered-assets · TA §constraints/every-fact-has-a-source · TA §constraints/rights-never-inferred · TA §constraints/no-provider-data-in-repo · TA §constraints/no-machine-made-text
 > **Related** · BA-06 (the provenance principle and record shapes), BA-04 §10.3, ADR-004, ADR-007, ADR-008, PRD-007, RFC-004 (verification status), the mock-up's Credits, Colophon and Library pages
 > **Closes into** · ADR-NNN (pending): provenance manifests and the build gate; ADR-NNN (pending): the Credits and Colophon pages
@@ -363,7 +363,7 @@ Under a source the newest checked comes first. A link entry
 carries `id`, `entry` (the Atlas id or page it appears on), `url`,
 `label`, `source` (a masthead in `sources.json`), `kind` (as the content files have it:
 `agency`, `institute`, `interview`, `museum`, `operator`, `paper`, `participant`, `partner`, `pointer`,
-`programme` or `report`),
+`press`, `programme` or `report`),
 `tier` (intro, core, deep), `language` and `last_checked`. The tier and the
 checker's answer are the audit's codes: they stay in the file and its report
 and are not printed on the page (D47).
@@ -476,6 +476,7 @@ visual reference, not the evidence.
 
 ## Changelog
 
+- v0.12 · 2026-12-26 · A twelfth kind, `press`, for a news agency's report (first used by the Raja Ampat entry).
 - v0.11 · 2026-12-26 · Every cited source has a kind, so none is unsorted; §9 names the content's eleven kinds; the
   Sources page shows no date of the snapshot in place of route 21.
 - v0.10 · 2026-12-26 · What Part 1 builds of the three pages and what of the machinery does not exist; 572 of 841

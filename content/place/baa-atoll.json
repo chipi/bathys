@@ -1,0 +1,81 @@
+{
+  "id": "baa-atoll",
+  "name": "Baa Atoll",
+  "kind": "reef",
+  "where": "Maldives, Indian Ocean",
+  "position": {
+    "lon": 73.0,
+    "lat": 5.11,
+    "precision": "The one point UNESCO lists for the biosphere reserve, given to two decimals at most",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "Inside this atoll the lagoons hold smaller reefs of their own, some of them little rings.",
+  "lede": "An atoll in the central Maldives, where lagoons 30 to 80 m deep are scattered with reefs. Its people live by tourism and fishing.",
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "atoll",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "key": "protected",
+      "label": "Biosphere reserve",
+      "value": "UNESCO, 2011",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "key": "area",
+      "label": "Reserve area",
+      "value": "144,024 ha",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "key": "lagoon_depth",
+      "label": "Lagoon depth",
+      "value": "30–80 m",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "key": "coral_species",
+      "label": "Coral species",
+      "value": "about 250",
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "card": [
+    "protected",
+    "lagoon_depth"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "UNESCO Man and the Biosphere Programme: Baa Atoll",
+      "url": "https://www.unesco.org/en/mab/baa-atoll",
+      "kind": "agency"
+    },
+    {
+      "id": "s2",
+      "label": "NASA Earth Observatory: Amazing atolls of the Maldives",
+      "url": "https://science.nasa.gov/earth/earth-observatory/amazing-atolls-of-the-maldives",
+      "kind": "agency"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

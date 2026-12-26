@@ -1,0 +1,82 @@
+{
+  "id": "florida-reef",
+  "name": "Florida Reef",
+  "kind": "reef",
+  "where": "Southern Florida, Atlantic Ocean",
+  "position": {
+    "lon": -80.6667,
+    "lat": 24.8333,
+    "precision": "One gazetteer point for a reef hundreds of nautical miles long",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "This reef runs for about 650 km, from the Dry Tortugas to St. Lucie Inlet.",
+  "lede": "A coral reef along the southern end of Florida. Its part around the Florida Keys lies in a national marine sanctuary, among seagrass beds and mangrove islands.",
+  "aliases": [
+    "Florida's Coral Reef",
+    "Florida Reef Tract"
+  ],
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "barrier reef",
+      "sources": [
+        "s2",
+        "s4"
+      ]
+    },
+    {
+      "key": "length",
+      "label": "Length",
+      "value": "over 350 nautical miles (about 650 km)",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "key": "protected",
+      "label": "Marine sanctuary",
+      "value": "1990, around the Florida Keys",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "card": [
+    "length",
+    "protected"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Marine Regions gazetteer, record 24629: Florida Reefs",
+      "url": "https://www.marineregions.org/gazetteer.php?p=details&id=24629",
+      "kind": "programme"
+    },
+    {
+      "id": "s2",
+      "label": "NOAA Florida Keys National Marine Sanctuary: The Sanctuary",
+      "url": "https://floridakeys.noaa.gov/about/sanctuary.html",
+      "kind": "agency"
+    },
+    {
+      "id": "s3",
+      "label": "Florida Department of Environmental Protection: Coral Reef Conservation Program",
+      "url": "https://floridadep.gov/rcp/coral",
+      "kind": "agency"
+    },
+    {
+      "id": "s4",
+      "label": "NOAA Fisheries: Habitat matters, coral and coral reefs",
+      "url": "https://www.fisheries.noaa.gov/feature-story/habitat-matters-coral-and-coral-reefs",
+      "kind": "agency"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

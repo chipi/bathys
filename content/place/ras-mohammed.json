@@ -1,0 +1,71 @@
+{
+  "id": "ras-mohammed",
+  "name": "The reefs of Ras Mohammed",
+  "kind": "reef",
+  "where": "Southern tip of Sinai, Egypt, Red Sea",
+  "position": {
+    "lon": 34.2581,
+    "lat": 27.7278,
+    "precision": "A gazetteer point for the headland of Ras Mohammed, at the tip of Sinai; not the centre of the park or a point on a particular reef",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "Coral reefs fringe the desert headland where the Sinai Peninsula ends.",
+  "lede": "Fringing reefs along the shores of Egypt's first national park, with patch reefs offshore. Below the edge of the reef flat the slope drops steeply.",
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "fringing reefs",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "protected",
+      "label": "National park",
+      "value": "1983",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "fringing_length",
+      "label": "Fringing reef",
+      "value": "60 km inside the park itself",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "card": [
+    "protected",
+    "fringing_length"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "GeoNames, record 352016: Ra’s Muḩammad",
+      "url": "https://www.geonames.org/352016",
+      "kind": "programme"
+    },
+    {
+      "id": "s2",
+      "label": "Paleczny, Harhash and Talaat 2007, The State of Ras Mohammed National Park (Egyptian Environmental Affairs Agency)",
+      "url": "https://www.cbd.int/doc/pa/tools/The%20State%20of%20Ras%20Mohammed%20National%20Park.pdf",
+      "kind": "agency"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "see_also",
+      "to_kind": "place",
+      "to_id": "thistlegorm"
+    }
+  ],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

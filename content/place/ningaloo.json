@@ -1,0 +1,82 @@
+{
+  "id": "ningaloo",
+  "name": "Ningaloo Reef",
+  "kind": "reef",
+  "where": "Western Australia, Indian Ocean",
+  "position": {
+    "lon": 113.84,
+    "lat": -22.23,
+    "precision": "One study site in Sandy Bay lagoon, near the northern end of a reef about 300 km long",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "Every year whale sharks gather off this reef on a dry coast, by the hundred.",
+  "lede": "A fringing reef that runs close along the dry coast of Western Australia. Behind it lie shallow lagoons, and beyond it the water soon turns deep.",
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "fringing reef",
+      "sources": [
+        "s2",
+        "s3",
+        "s1"
+      ]
+    },
+    {
+      "key": "length",
+      "label": "Length",
+      "value": "about 300 km",
+      "sources": [
+        "s3",
+        "s1"
+      ]
+    },
+    {
+      "key": "protected",
+      "label": "World Heritage",
+      "value": "2011, as part of the Ningaloo Coast",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "coral_species",
+      "label": "Coral species",
+      "value": "more than 300",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "card": [
+    "length",
+    "protected"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Hinrichs et al. 2013, PLoS ONE 8(4): coral health at Ningaloo Reef",
+      "url": "https://doi.org/10.1371/journal.pone.0060830",
+      "kind": "paper"
+    },
+    {
+      "id": "s2",
+      "label": "UNESCO World Heritage List dataset, record 1369",
+      "url": "https://data.unesco.org/explore/dataset/whc001/",
+      "kind": "agency"
+    },
+    {
+      "id": "s3",
+      "label": "Ningaloo Coast World Heritage Area visitor guide, October 2019 (Western Australia, DBCA)",
+      "url": "https://library.dbca.wa.gov.au/FullTextFiles/PAM04443.pdf",
+      "kind": "agency"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

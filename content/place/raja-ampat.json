@@ -1,0 +1,66 @@
+{
+  "id": "raja-ampat",
+  "name": "Raja Ampat",
+  "kind": "reef",
+  "where": "Southwest Papua, Indonesia, in the Coral Triangle",
+  "position": {
+    "lon": 130.4486,
+    "lat": -0.8363,
+    "precision": "The one point UNESCO lists for a biosphere reserve of many islands and seas; not a point on a particular reef",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "The reefs among these islands hold about three quarters of all known kinds of hard coral.",
+  "lede": "About 610 islands, atolls and shallow reefs at the western end of Indonesian Papua, in the Coral Triangle. Local communities there keep an old custom, sasi, that sets rules for fishing and guards sacred reefs.",
+  "facts": [
+    {
+      "key": "protected",
+      "label": "Biosphere reserve",
+      "value": "UNESCO, 2025",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "key": "coral_species",
+      "label": "Hard coral species",
+      "value": "about 75% of all known",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "key": "fish_species",
+      "label": "Reef fish species",
+      "value": "more than 1,320",
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "card": [
+    "protected",
+    "coral_species"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "UNESCO Man and the Biosphere Programme: Raja Ampat",
+      "url": "https://www.unesco.org/en/mab/raja-ampat",
+      "kind": "agency"
+    },
+    {
+      "id": "s2",
+      "label": "Associated Press, April 2026: ocean protections and mining in Raja Ampat (WTOP)",
+      "url": "https://wtop.com/animals-pets/2026/04/ocean-protections-clash-with-mining-pressure-in-indonesias-most-diverse-marine-ecosystem/",
+      "kind": "press"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

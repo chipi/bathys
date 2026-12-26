@@ -1,0 +1,59 @@
+{
+  "id": "new-caledonia-barrier-reef",
+  "name": "New Caledonia Barrier Reef",
+  "kind": "reef",
+  "where": "New Caledonia, South Pacific",
+  "position": {
+    "lon": 166.9597,
+    "lat": -22.5125,
+    "precision": "One of the six World Heritage clusters, the Grand Lagon Sud; one point for reefs that surround a whole island",
+    "sources": [
+      "s1"
+    ]
+  },
+  "curio": "These reefs stand free in the ocean and ring the island of New Caledonia, in places as a double barrier.",
+  "lede": "Barrier reefs, atolls and fringing reefs around a French island group in the Pacific. Their lagoons have mangrove forests and seagrass meadows, and dugongs live there.",
+  "facts": [
+    {
+      "key": "reef_type",
+      "label": "Reef type",
+      "value": "barrier reefs, fringing reefs and atolls",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "key": "protected",
+      "label": "World Heritage",
+      "value": "2008",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "key": "area",
+      "label": "World Heritage area",
+      "value": "1,574,300 ha in six parts",
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "card": [
+    "protected",
+    "area"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "label": "UNESCO World Heritage List dataset, record 1115",
+      "url": "https://data.unesco.org/explore/dataset/whc001/",
+      "kind": "agency"
+    }
+  ],
+  "relations": [],
+  "checked": {
+    "on": "2026-12-26",
+    "by": "Claude"
+  }
+}

@@ -83,6 +83,7 @@ export const data = {
 			participant: "Participants' pages",
 			partner: "Partners' pages",
 			pointer: 'Encyclopedias',
+			press: 'News agencies',
 			programme: 'Programmes',
 			report: 'Reports'
 		} as Record<string, string>
