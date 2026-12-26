@@ -93,6 +93,9 @@ these notes hold the evidence behind them. The decision record is
 | [2026-12-26-story-galapagos-endemics.md](2026-12-26-story-galapagos-endemics.md) | Source pack for a story from the Galápagos endemic species: the gate passes on what decides how far the Galápagos penguin climbs back after an El Niño. | The Galápagos penguin story |
 | [2026-12-26-mobula-sea-of-cortez.md](2026-12-26-mobula-sea-of-cortez.md) | Source pack on Munk's devil rays in the Sea of Cortez: the gate fails, so a feature article; what is counted and what is only suggested about the gatherings and the leaping. | A feature article on the devil rays |
 | [2026-12-26-marlin-magdalena-bay.md](2026-12-26-marlin-magdalena-bay.md) | Source pack on striped marlin hunting sardine schools off Magdalena Bay: a narrow pass at the gate on what decides whose turn it is. | The Magdalena Bay piece |
+| [2026-12-26-sea-lions-la-paz.md](2026-12-26-sea-lions-la-paz.md) | Source pack on the California sea lions of Los Islotes off La Paz: the gate passes on why this colony grew while most in the Gulf of California shrank; five ideas, an ending of "nobody knows". | The Los Islotes story |
+| [2026-12-26-princess-alice-bank.md](2026-12-26-princess-alice-bank.md) | Source pack on the sicklefin devil rays of Princess Alice Bank in the Azores: the gate fails; what is observed, the one weak test, and the magnetic idea as untested. | A feature article on the bank |
+| [2026-12-26-sperm-whales-dominica.md](2026-12-26-sperm-whales-dominica.md) | Source pack on the sperm whale families of Dominica: the gate fails off Dominica; the decline, the clans' codas and the reserve, with what is in force left unconfirmed. | A feature article on the families |
 
 Repo analyses were made by subagents reading code and docs; none of the
 repos was built or run. Their reports are kept as written, so they

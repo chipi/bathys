@@ -2,9 +2,9 @@
 
 ## Why this exists
 
-Science is an encyclopedia for anyone from 7 to 77: ten science sections, each opened by its 101, each holding
-science articles (owner, 2026-12-25). Every science article has one shape, so that thirty to fifty of them read as
-one work and a writer who has never seen the others can add one. This recipe is the order of work that fills the
+Science is an encyclopedia for anyone from 7 to 77: eleven science sections, each opened by its 101, each holding
+science articles (owner, 2026-12-25 and 2026-12-26, D177). Every science article has one shape, so that some sixty of
+them read as one work and a writer who has never seen the others can add one. This recipe is the order of work that fills the
 shape. It was written from the first one, "Marine heatwaves", and from what its scientific review found.
 
 A science article explains how something works. A particular animal, place or ship is an Atlas entry, not a science

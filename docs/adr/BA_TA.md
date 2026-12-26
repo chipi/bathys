@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.24 · 2026-12-26  
+> **Status** · v0.25 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -116,7 +116,7 @@ serves, every page prerendered:
 | `/atlas/{kind}/{id}` | One page per catalogue file, shown as the panel: facts, relations, pictures, sources; a place page also calls route 8 |
 | `/atlas/place/{id}/story` | A feature article: plate, sketch, scale figure, month strip and route map on a plain ground |
 | `/atlas/event/` | One shell for every event, which reads the id from the address and calls route 5 |
-| `/science`, `/science/{section}`, `/science/{section}/{article}` | The landing with the glossary, ten section pages with the light, pressure and echo instruments, and each full science article. A title still to be written is named without a link |
+| `/science`, `/science/{section}`, `/science/{section}/{article}` | The landing with the glossary, eleven section pages with the light, pressure and echo instruments, and each full science article. A title still to be written is named without a link |
 | `/stories`, `/stories/{id}` | The index and the written stories: verdicts, charts as SVG, a scorecard built from the verdicts, an evidence note behind each marked claim |
 | `/data` | The Sources page: a table of datasets filled from route 21 in the browser, with licence, cadence and the provider's page from a dataset snapshot when the build has one (§contracts/dataset-snapshot). It is prerendered with the headings and a line saying the list is not available yet |
 | `/credits`, `/colophon`, `/library` | Generated from the content at build (`web/src/lib/server/manifests.ts`): every picture and drawing a page shows, what Bathys makes itself, and every cited source once |
@@ -905,8 +905,8 @@ read those that exist.
 | Picture records | `pictures.json` | 60 records | the credit and licence |
 | Graphics records | `graphics.json` | 55 records | what the drawing shows, checked against `reference` |
 | Glossary | `glossary.json` | 40 terms, reviewed | the definition; the file has one source list |
-| Science section | `science-section/{id}.json` | 10 files; 7 have a 101, each reviewed | the piece: one source list; the review record is the proof (D83) |
-| Science article | `science-article/{id}.json` | 48 files: 8 full and reviewed, 40 titles to write | as a section |
+| Science section | `science-section/{id}.json` | 11 files; 7 have a 101, each reviewed | the piece: one source list; the review record is the proof (D83) |
+| Science article | `science-article/{id}.json` | 60 files: 8 full and reviewed, 52 titles to write | as a section |
 | Story | `story/{id}.json` | 6 files, reviewed | as a section |
 | Feature article | `feature-article/{id}.json` | 8 files; 1 records its review | the piece; its sources are its place's |
 | Reading order, Lens words, data views | `order.json`, `lens.json`, `data-views.json` | In place | none |
@@ -1721,6 +1721,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.25 · 2026-12-26 · §contracts and §contracts/curated-files: eleven science sections and 60 science article files,
+  with the coral reef section (D173, D177).
 - v0.24 · 2026-12-26 · §contracts/open-points: the release check runs in CI (D142), the Lens gap is 14 pages and one
   panel (D139), our own drawings are tracked (D143, D160).
 - v0.23 · 2026-12-26 · §constraints/no-browser-storage accepts the router's scroll position in `sessionStorage`
