@@ -240,3 +240,76 @@ describe('the prerendered page', () => {
 		expect(body).not.toContain('/atlas/event');
 	});
 });
+
+describe('the band of the means', () => {
+	it('is named under each figure and in the heading of the chart', () => {
+		expect(text(figures(answered(today))).match(/Mean, 60°S to 60°N/g)).toHaveLength(2);
+		expect(text(chart(answered(anomalyDays)))).toContain(
+			'Global mean anomaly, day by day, 60°S to 60°N'
+		);
+		expect(text(chart(answered(anomalyMonths), 'all'))).toContain(
+			'Global mean anomaly, month by month, 60°S to 60°N'
+		);
+	});
+});
+
+describe('a month that is not over', () => {
+	const month = (day: string, value: number, days: number): SeriesPoint => ({
+		...point(day, value),
+		days
+	});
+	const partial: Series = {
+		...anomalyMonths,
+		points: [
+			month('1998-12-01', 0.3, 31),
+			month('1999-01-01', 0.4, 31),
+			month('1999-02-01', 0.2, 28),
+			month('1999-03-01', 0.9, 10)
+		]
+	};
+
+	it('is drawn as the preliminary tail is', () => {
+		const drawn = draw(partial.points, 'month');
+
+		expect(drawn.line.match(/L/g)).toHaveLength(2);
+		expect(drawn.preliminary.match(/L/g)).toHaveLength(1);
+	});
+
+	it('is named as so far, and is neither the highest nor the lowest', () => {
+		const body = chart(answered(partial), 'all');
+		const shown = text(body);
+
+		expect(shown).toContain('Last Mar 1999 so far +0.90 °C');
+		expect(shown).toContain('Highest Jan 1999 +0.40 °C');
+		expect(shown).toContain('Lowest Feb 1999 +0.20 °C');
+		expect(body).toContain('and ends at +0.90 °C (Mar 1999 so far).');
+		expect(shown).toContain('Mar 1999 so far: the lighter end of the line, the mean of 10 days.');
+		expect(shown).toContain('Highest and lowest are of whole months.');
+		expect(shown).not.toContain('preliminary');
+	});
+
+	it('is left out of the extremes where it is the lowest too', () => {
+		const low = {
+			...partial,
+			points: [...partial.points.slice(0, 3), month('1999-03-01', -0.9, 1)]
+		};
+		const shown = text(chart(answered(low), 'all'));
+
+		expect(shown).toContain('Lowest Feb 1999 +0.20 °C');
+		expect(shown).toContain('the mean of 1 day.');
+	});
+
+	it('has no extremes where no month is whole', () => {
+		const only = { ...partial, points: partial.points.slice(3) };
+		const shown = text(chart(answered(only), 'all'));
+
+		expect(shown).toContain('First Mar 1999 so far');
+		expect(shown).not.toMatch(/Highest Mar|Lowest Mar/);
+	});
+
+	it('says nothing of the kind of whole months', () => {
+		const shown = text(chart(answered(anomalyMonths), 'all'));
+
+		expect(shown).not.toMatch(/so far:|whole months/);
+	});
+});

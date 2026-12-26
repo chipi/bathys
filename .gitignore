@@ -48,3 +48,4 @@ web/build/
 web/.svelte-kit/
 # Copies of the mock-up pictures that web/scripts/pictures.mjs brings for a build
 web/static/media/
+web/src/lib/data/datasets.json

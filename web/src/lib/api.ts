@@ -146,8 +146,101 @@ export interface Datasets {
 	datasets: HeldDataset[];
 }
 
+// A 200 of another shape is a failed request: a page that trusted it would throw while it draws.
+type Check = (value: unknown) => boolean;
+
+const text: Check = (value) => typeof value === 'string';
+const number: Check = (value) => Number.isFinite(value);
+const day: Check = (value) => typeof value === 'string' && !Number.isNaN(Date.parse(value));
+const orNull =
+	(check: Check): Check =>
+	(value) =>
+		value === null || check(value);
+const oneOf =
+	(...allowed: string[]): Check =>
+	(value) =>
+		allowed.includes(value as string);
+const listOf =
+	(check: Check): Check =>
+	(value) =>
+		Array.isArray(value) && value.every(check);
+const shape =
+	(fields: Record<string, Check>): Check =>
+	(value) =>
+		typeof value === 'object' &&
+		value !== null &&
+		Object.entries(fields).every(([name, check]) =>
+			check((value as Record<string, unknown>)[name])
+		);
+
+const state = oneOf('current', 'late', 'unavailable');
+
+// Only the fields the pages read.
+const record = shape({
+	id: number,
+	credit_text: text,
+	licence: text,
+	source_url: text,
+	dataset_id: text,
+	dataset_version: text,
+	variables: listOf(text),
+	file_name: text,
+	product_state: orNull(text)
+});
+
+const todayShape = shape({
+	figures: listOf(
+		shape({
+			key: text,
+			value: orNull(number),
+			baseline: orNull(text),
+			delta: orNull(number),
+			err: orNull(number),
+			as_of: orNull(day),
+			state,
+			evidence_id: listOf(number)
+		})
+	),
+	evidence: listOf(record)
+});
+
+const seriesShape = shape({
+	series_id: text,
+	climatology: orNull(text),
+	step: oneOf('day', 'month'),
+	state,
+	points: listOf(
+		shape({
+			day,
+			value: number,
+			product_state: orNull(text),
+			evidence_id: number,
+			days: (value) => value === undefined || number(value)
+		})
+	),
+	evidence: listOf(record)
+});
+
+const datasetsShape = shape({
+	datasets: listOf(
+		shape({
+			provider: text,
+			dataset_id: text,
+			retrieved_at: day,
+			period_end: orNull(day),
+			state
+		})
+	)
+});
+
+async function getShaped<T>(path: string, check: Check, leave: AbortSignal): Promise<T> {
+	const answer = await get<T>(path, leave);
+	if (!check(answer)) throw new Error(`${path}: an answer of another shape`);
+	return answer;
+}
+
 export function oceanToday(leave: AbortSignal): Promise<Today> {
-	return get('/today', leave);
+	return getShaped('/today', todayShape, leave);
 }
 
 export function oceanSeries(
@@ -156,9 +249,9 @@ export function oceanSeries(
 	leave: AbortSignal
 ): Promise<Series> {
 	const query = new URLSearchParams(window).toString();
-	return get(`/series/${id}${query && `?${query}`}`, leave);
+	return getShaped(`/series/${id}${query && `?${query}`}`, seriesShape, leave);
 }
 
 export function heldDatasets(leave: AbortSignal): Promise<Datasets> {
-	return get('/datasets', leave);
+	return getShaped('/datasets', datasetsShape, leave);
 }

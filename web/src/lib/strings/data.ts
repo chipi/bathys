@@ -13,8 +13,14 @@ export const data = {
 	sources: {
 		title: 'Sources and credits · Bathys',
 		line: "Every dataset Bathys shows, who made it, under which licence, and where to get it from its provider. Bathys shows and credits. A day's values reach your browser only where a dataset's terms allow it, and Bathys offers no downloads.",
+		// Without a snapshot the table has no licence and no link to promise.
+		bareLine:
+			"Every dataset Bathys shows, who made it and how fresh it is. Bathys shows and credits. A day's values reach your browser only where a dataset's terms allow it, and Bathys offers no downloads.",
 		table: 'Datasets',
 		columns: ['Source', 'Provider', 'Licence', 'Cadence', 'Freshness', 'Get it'],
+		bareColumns: ['Source', 'Provider', 'Freshness'],
+		upTo: 'to',
+		retrieved: 'retrieved',
 		empty: 'The list of datasets is not available yet.',
 		notListed: 'not listed',
 		getIt: 'provider',

@@ -4,7 +4,7 @@
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
 	import LiveFigure from '#lib/components/ui/LiveFigure.svelte';
 	import StateMark from '#lib/components/ui/StateMark.svelte';
-	import { home as words } from '#lib/strings/index.ts';
+	import { home as words, live } from '#lib/strings/index.ts';
 
 	const ORDER: FigureKey[] = ['sst_anomaly', 'sst'];
 
@@ -54,6 +54,7 @@
 					{figure}
 					evidence={asked.phase === 'answered' ? asked.answer.evidence : []}
 					source={words.figureSource}
+					band={live.band}
 					onretry={at === 0 ? () => attempt++ : undefined}
 				/>
 			</li>

@@ -41,7 +41,7 @@
 
 	<section class="pl-orbit" aria-labelledby="map-h">
 		<div class="sec-head">
-			<h2 id="map-h">{words.orbit}</h2>
+			<h2 id="map-h">{kind === 'sst' ? words.orbitSst : words.orbit}</h2>
 			<Choices name={words.rangeName} choices={ranges} />
 		</div>
 		<div class="stage">
