@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.13 · 2026-12-25  
+> **Status** · v0.14 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -329,7 +329,9 @@ to fill; the "nothing here yet" message stays as a safety net (D43).
 What state is shared across surfaces and what survives a visit.
 
 - Nothing is stored in the browser: no cookies, no localStorage, no
-  sessionStorage (TA §constraints/no-browser-storage; owner, 2026-12-23).
+  sessionStorage of the app's own (TA §constraints/no-browser-storage;
+  owner, 2026-12-23). The framework's router keeps the open tab's scroll
+  position in sessionStorage until the tab closes (D141).
   State that must survive a reload or a share lives in the address
   (§url-structure).
 - The open Atlas entry, the open gallery picture, a Globe highlight and
@@ -505,6 +507,8 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.14 · 2026-12-26 · §state-persistence names the one accepted use of sessionStorage, the router's scroll
+  position (D141).
 - v0.13 · 2026-12-25 · The time control and the range reach back to 2020 (D93); three story collections and no
   Cousteau stories, twelve stories in V1 (D90). Open: O105, O110.
 - v0.12 · 2026-12-25 · The event row says who makes the share picture (D79).
