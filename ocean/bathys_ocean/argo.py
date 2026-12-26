@@ -49,9 +49,15 @@ PROVIDER = "Argo"
 TITLE = "Argo global profile index (Ifremer GDAC)"
 DOI = "10.17882/42182"
 LANDING_URL = "https://argo.ucsd.edu/data/data-from-gdacs/"
-TERMS_URL = "https://argo.ucsd.edu/data/acknowledging-argo/"
-# RFC-014's words for the terms. It gives no acknowledgement wording, so none is written here.
-LICENCE = CREDIT = "Show: yes, with the acknowledgement and DOI"
+LICENCE = "CC BY 4.0"
+LICENCE_URL = "https://creativecommons.org/licenses/by/4.0/"
+# The programme's own sentence, then the DOI, as its page asks (RFC-014, "The Argo credit").
+CREDIT = (
+    "These data were collected and made freely available by the International Argo Program and "
+    "the national programs that contribute to it. (https://argo.ucsd.edu, "
+    "https://www.ocean-ops.org). The Argo Program is part of the Global Ocean Observing System. "
+    f"https://doi.org/{DOI}"
+)
 JOB = "argo.index"
 WINDOW_DAYS = 30
 MANIFEST = "index-manifest.jsonl"
@@ -270,7 +276,7 @@ def _store(index: Index, line: dict) -> int:
         "doi": DOI,
         "landing_url": LANDING_URL,
         "licence": LICENCE,
-        "licence_url": TERMS_URL,
+        "licence_url": LICENCE_URL,
         "credit_text": CREDIT,
         "cadence": "daily",
     }

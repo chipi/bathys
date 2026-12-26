@@ -165,6 +165,9 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D155 | F: the load test's moved start date | "Confirm" (owner, 2026-12-26) | `ocean/tests/` |
 | D156 | F: the downgrade test measured from below the floats migration | "Confirm" (owner, 2026-12-26) | `ocean/tests/` |
 | D157 | F: the scalloped hammerhead plate's head | "One correction, with the other two drawings" (owner, 2026-12-26) | house-graphics records |
+| D158 | May the old unnamed volume of the development database be deleted, the data being verified on the named one and backed up? | "Yes" (owner, 2026-12-26). Deleted; the observation table reads the same 5,171,400 rows after it | `ocean/compose.yml` |
+| D159 | Which of the two official wordings of the Argo acknowledgement? | "On Argo go with suggestion" (owner, 2026-12-26): the programme's own page, "International Argo Program", with the DOI after it | RFC-014, "The Argo credit"; `ocean/bathys_ocean/argo.py` |
+| D160 | What settles the licence of Bathys's drawings (D143)? | "let's make sure our drawings are not full copies of some photos and we are good" (owner, 2026-12-26): each drawing is compared with the photographs it was checked against; one that does not copy a photograph is recorded as CC BY 4.0 and committed. The coordinating session's reading: a drawing that does copy one, or was made from one as input, is redrawn or relicensed, and is put to the owner | `content/graphics.json`; house-graphics recipe |
 
 ## Already said by the owner, found when the writers asked
 
@@ -232,6 +235,7 @@ same thing. Grouped by what they hold up; asked in this order.
 
 ## Changelog
 
+- 2026-12-26 · D158 to D160: the old database volume, the Argo wording, and what settles the drawings' licence.
 - 2026-12-26 · D119 to D157: the owner answered the morning list of 26 December as ten surveys. O104, O108, O109 and O110 are decided by D119, D127, D129 and D128 and leave the open list.
 - 2026-12-25 · D89 to D95 written into the documents. Closed: O100 (D91), O101 (D89), O103 (D94). O96 and O97 answered
   for V1 (D93). Opened: O104 to O111.
