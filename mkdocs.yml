@@ -158,6 +158,8 @@ nav:
       - "Findings: the spike, step 9": wip/findings/spike-step-9.md
       - "Findings: the spike, steps 11 and 12": wip/findings/spike-step-11-12.md
       - "The real load, measured": wip/findings/2026-12-26-real-load.md
+      - "Heatwave detection measured, 1982-2011": wip/findings/2026-12-26-heatwave-measurement-1982-2011.md
+      - "Heatwave detection measured, 1991-2020": wip/findings/2026-12-26-heatwave-measurement-1991-2020.md
       - "Build backlog": wip/2026-12-24-build-backlog.md
       - "Mockup completion plan": wip/2026-12-24-mockup-completion-plan.md
       - "Next phase plan": wip/2026-12-23-next-phase-plan.md
@@ -269,6 +271,9 @@ nav:
       - "The drawings against their reference pictures": research/2026-12-26-drawings-against-their-references.md
       - "Reef inventories: a second read": research/2026-12-26-reef-inventories-second-read.md
       - "Ten reef places: sources": research/2026-12-26-ten-reef-places-sources.md
+      - "Story source pack: why the Coral Triangle holds so much": research/2026-12-26-story-coral-triangle.md
+      - "Fourteen more reef places: sources": research/2026-12-26-fourteen-reef-places-sources.md
+      - "Story: has the line that hurts moved, source pack": research/2026-12-26-story-heatwave-baseline.md
       - "CesiumJS best practices": research/2026-12-23-cesium-best-practices.md
       - "Rights check": research/2026-12-23-rights-check.md
       - "RFC-141 review": research/2026-12-23-rfc-141-review.md
