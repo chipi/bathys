@@ -88,3 +88,48 @@ def test_the_newest_migrations_downgrade_and_upgrade_again(database: None) -> No
             assert compare_metadata(context, metadata) == []
     finally:
         engine.dispose()
+
+
+def test_the_short_name_fills_the_rows_already_there_and_comes_off_again(database: None) -> None:
+    from alembic import command
+    from podcast_scraper.db import migrate
+    from sqlalchemy import inspect, text
+
+    from bathys_ocean import argo, dayfile, oisst
+
+    history = migrate.module_history(EXTENSION.database)
+    url = make_url(os.environ["PODCAST_DATABASE_URL"]).set(drivername="postgresql+psycopg")
+    engine = create_engine(url, connect_args={"options": "-csearch_path=player"})
+
+    def move(step, revision: str) -> None:
+        with engine.begin() as conn:
+            step(migrate._config("player", conn, history), revision)
+
+    def nullable() -> dict[str, bool]:
+        found = inspect(engine).get_columns("ocean_dataset", "player")
+        return {c["name"]: c["nullable"] for c in found}
+
+    insert = text(
+        "INSERT INTO ocean_dataset (provider, dataset_id, licence, credit_text) "
+        "VALUES ('A', :id, 'l', 'c')"
+    )
+    try:
+        move(command.downgrade, "ocean_0013_place_heatwave")
+        assert "short_name" not in nullable()
+        with engine.begin() as conn:
+            for dataset_id in (oisst.DATASET_ID, argo.DATASET_ID, "another"):
+                conn.execute(insert, {"id": dataset_id})
+        move(command.upgrade, "head")
+        assert nullable()["short_name"] is False
+        with engine.connect() as conn:
+            rows = conn.execute(text("SELECT dataset_id, short_name FROM ocean_dataset")).all()
+        assert dict(rows) == {
+            oisst.DATASET_ID: dayfile.SHORT_NAME,
+            argo.DATASET_ID: argo.SHORT_NAME,
+            "another": "another",
+        }
+        move(command.downgrade, "ocean_0013_place_heatwave")
+        assert "short_name" not in nullable()
+        move(command.upgrade, "head")
+    finally:
+        engine.dispose()

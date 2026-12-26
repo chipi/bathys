@@ -120,6 +120,7 @@ def test_an_open_event_with_its_evidence(conn: Connection, http: TestClient) -> 
         }
     ]
     assert [e["id"] for e in body["evidence"]] == [evidence_id]
+    assert [e["short_name"] for e in body["evidence"]] == ["TEST DATA"] * 1
     assert answer.headers["cache-control"] == common.DAILY
     again = http.get(EVENTS, headers={"If-None-Match": answer.headers["etag"]})
     assert (again.status_code, again.content) == (304, b"")

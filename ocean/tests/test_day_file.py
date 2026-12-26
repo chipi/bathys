@@ -229,3 +229,19 @@ def test_a_day_removed_from_the_record_is_not_served(stored, http: TestClient) -
         c.execute(ocean_observation.delete())
         c.execute(ocean_evidence.delete())
     assert http.get(URL, params={"rev": rev}).status_code == 404
+
+
+@needs_db
+def test_the_datasets_row_takes_the_declared_short_name(stored) -> None:
+    from podcast_scraper.db.engines import rw_engine
+    from sqlalchemy import select
+
+    from bathys_ocean.tables import ocean_dataset
+
+    stored()
+    with rw_engine().begin() as c:
+        c.execute(ocean_dataset.update().values(short_name="stale"))
+    stored(offset=1.0)
+    with rw_engine().connect() as c:
+        held = c.execute(select(ocean_dataset.c.short_name)).scalar_one()
+    assert held == dayfile.SHORT_NAME

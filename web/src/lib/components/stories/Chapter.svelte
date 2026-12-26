@@ -42,7 +42,7 @@
 	{#if chapter.verdicts.length}
 		<p class="s-verdict">
 			<span class="label">{stories.verdict}</span>
-			{#each chapter.verdicts as verdict, k (verdict.idea)}{#if k}{` ${verdict.word}. ${verdict.scope}`}{:else}<b
+			{#each chapter.verdicts as verdict, k (k)}{#if k}{` ${verdict.word}. ${verdict.scope}`}{:else}<b
 						>{verdict.word}.</b
 					>{` ${verdict.scope}`}{/if}{/each}
 		</p>

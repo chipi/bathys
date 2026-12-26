@@ -216,6 +216,7 @@ def daily_evidence(
             ocean_dataset.insert().values(
                 provider=PROVIDER,
                 dataset_id=oisst.DATASET_ID,
+                short_name="TEST DATA",
                 licence="none: test data",
                 credit_text="TEST DATA: made up for a test, not an observation",
                 show=show,
@@ -271,6 +272,7 @@ def _record_evidence(conn: Connection, name: str, show: str) -> int:
                 provider=PROVIDER,
                 dataset_id=DATASET,
                 title="TEST DATA of the spike",
+                short_name="TEST DATA",
                 licence="none: test data",
                 credit_text="TEST DATA: made up for a test, not an observation",
                 show=show,
@@ -353,6 +355,7 @@ def _detection_evidence(
             ocean_dataset.insert().values(
                 provider=PROVIDER,
                 dataset_id=oisst.DATASET_ID,
+                short_name="TEST DATA",
                 licence="none: test data",
                 credit_text="TEST DATA: made up for a test, not an observation",
                 show=show,

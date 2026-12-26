@@ -12,7 +12,7 @@ from typing import Any, Iterator
 import pytest
 from fastapi.testclient import TestClient
 
-from bathys_ocean import argo, datasets_routes, oisst
+from bathys_ocean import argo, datasets_routes, dayfile, oisst
 from bathys_ocean.tables import (
     ocean_climatology,
     ocean_dataset,
@@ -57,7 +57,7 @@ def dataset(
             licence="test licence",
             credit_text="TEST DATA",
             show=show,
-            **more,
+            **{"short_name": "TEST DATA", **more},
         )
     )
 
@@ -131,7 +131,15 @@ def test_the_newest_retrieval_and_the_end_of_the_period_held(conn: Any, http: Te
         ("C", "a", "1998-12-31"),
     ]
     assert datetime.fromisoformat(listed[0]["retrieved_at"]) == at(9)
-    assert set(listed[0]) == {"provider", "dataset_id", "retrieved_at", "period_end", "state"}
+    assert set(listed[0]) == {
+        "provider",
+        "dataset_id",
+        "short_name",
+        "retrieved_at",
+        "period_end",
+        "state",
+    }
+    assert [d["short_name"] for d in listed] == ["TEST DATA", "TEST DATA"]
 
 
 @pytest.mark.parametrize("days_on, state", [(0, "current"), (2, "current"), (3, "late")])
@@ -243,6 +251,7 @@ def test_the_snapshot_lists_every_dataset_with_its_rights(conn: Any, tmp_path: P
             "provider": "A",
             "dataset_id": "unread",
             "title": None,
+            "short_name": None,
             "licence": None,
             "licence_url": None,
             "credit_text": None,
@@ -257,6 +266,7 @@ def test_the_snapshot_lists_every_dataset_with_its_rights(conn: Any, tmp_path: P
             "provider": "B",
             "dataset_id": "sea",
             "title": "Sea",
+            "short_name": "TEST DATA",
             "licence": "test licence",
             "licence_url": "https://example.org/licence",
             "credit_text": "TEST DATA",
@@ -298,7 +308,7 @@ def test_the_snapshot_says_only_what_an_uncleared_dataset_is(
         "title": "Held back",
         "show": show,
     }
-    assert len(entry) == 12
+    assert len(entry) == 13
 
 
 def test_the_same_rows_give_the_same_bytes(conn: Any, tmp_path: Path) -> None:
@@ -336,3 +346,8 @@ def test_the_command_exits_1_when_it_cannot_write_and_2_on_bad_arguments(
     assert (missing.returncode, missing.stdout) == (1, "")
     assert bad.returncode == 2
     assert list(tmp_path.iterdir()) == []
+
+
+@pytest.mark.parametrize("name", [dayfile.SHORT_NAME, argo.SHORT_NAME])
+def test_every_declared_dataset_has_a_short_name(name: str) -> None:
+    assert name.strip() == name and 0 < len(name) <= 24

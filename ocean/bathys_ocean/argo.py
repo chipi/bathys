@@ -47,6 +47,8 @@ NO_POSITION = 99999.0
 DATASET_ID = "argo-gdac-profile-index"
 PROVIDER = "Argo"
 TITLE = "Argo global profile index (Ifremer GDAC)"
+#: The name a page prints under a value: the DOI record's own, "(Argo GDAC)".
+SHORT_NAME = "Argo GDAC"
 DOI = "10.17882/42182"
 LANDING_URL = "https://argo.ucsd.edu/data/data-from-gdacs/"
 LICENCE = "CC BY 4.0"
@@ -273,6 +275,7 @@ def _store(index: Index, line: dict) -> int:
     name = line["provider_file"]
     described = {
         "title": TITLE,
+        "short_name": SHORT_NAME,
         "doi": DOI,
         "landing_url": LANDING_URL,
         "licence": LICENCE,

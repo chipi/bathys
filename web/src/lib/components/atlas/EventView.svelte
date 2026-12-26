@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { entryAddress } from '#lib/address.ts';
-	import type { OceanEvent } from '#lib/api.ts';
+	import { datasetName, type OceanEvent } from '#lib/api.ts';
 	import { degrees, position, shortDay, squareKm, years } from '#lib/components/ui/format.ts';
 	import Citation from '#lib/components/ui/Citation.svelte';
 	import StateMark from '#lib/components/ui/StateMark.svelte';
@@ -57,7 +57,7 @@
 	<p>{words.place}: <a href={entryAddress('place', event.place_id)}>{placeName}</a></p>
 {/if}
 <dl>
-	{#each rows as [label, value] (label)}
+	{#each rows as [label, value], k (k)}
 		<div>
 			<dt>{label}</dt>
 			<dd>{value}</dd>
@@ -68,7 +68,7 @@
 	<p class="stamp">
 		<StateMark state={event.state} />
 		{#if event.as_of}{live.asOf(shortDay(event.as_of))} ·{/if}
-		{record.dataset_id}
+		{datasetName(record)}
 		{#if record.product_state === 'preliminary'}· {live.preliminary}{/if}
 	</p>
 	<Citation records={[record]} named />

@@ -32,7 +32,7 @@
 					<h2 id="{section.id}-h">{section.name}</h2>
 				</header>
 				<ul class="pv-list">
-					{#each section.items as item (item.url)}
+					{#each section.items as item, k (k)}
 						<li>
 							<div>
 								<Out href={item.url} text={item.label} class="pv-out" />

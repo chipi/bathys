@@ -69,6 +69,7 @@ def test_one_event_with_its_evidence(clean: None, http: TestClient) -> None:
     assert body["evidence_id"] == evidence_id
     [record] = body["evidence"]
     assert record["id"] == evidence_id and record["credit_text"].startswith("TEST DATA")
+    assert record["short_name"] == "TEST DATA"
     assert answer.headers["cache-control"] == "public, max-age=300, s-maxage=900"
     again = http.get(EVENT, headers={"If-None-Match": answer.headers["etag"]})
     assert again.status_code == 304

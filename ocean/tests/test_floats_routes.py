@@ -95,6 +95,7 @@ def test_a_float_carries_its_position_time_and_evidence(
     ]
     assert (body["state"], body["truncated"]) == ("current", False)
     assert (record["kind"], record["dataset_doi"]) == ("record", "10.17882/42182")
+    assert record["short_name"] == argo.SHORT_NAME
     assert record["credit_text"] == (
         "These data were collected and made freely available by the International Argo Program and "
         "the national programs that contribute to it. (https://argo.ucsd.edu, "

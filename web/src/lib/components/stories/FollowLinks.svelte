@@ -13,7 +13,7 @@
 			<section>
 				<h3 class="label">{stories.follow[group]}</h3>
 				<ul>
-					{#each follow[group] as link (link.label)}
+					{#each follow[group] as link, k (k)}
 						<li>
 							{#if link.href}<a href={link.href}>{link.label}</a>{:else}{link.label}{/if}
 						</li>

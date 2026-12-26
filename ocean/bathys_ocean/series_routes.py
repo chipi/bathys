@@ -138,6 +138,7 @@ def _rows(step: str, variable: str) -> Select:
             value.c.product_state.label("value_state"),
             value.c.days,
             evidence,
+            dataset.c.short_name,
             dataset.c.credit_text,
             dataset.c.licence,
         )

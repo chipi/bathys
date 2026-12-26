@@ -63,6 +63,7 @@ def test_a_point_inside_gets_name_and_category_and_no_geometry(
         }
     ]
     assert [e["id"] for e in body["evidence"]] == [evidence_id]
+    assert [e["short_name"] for e in body["evidence"]] == ["TEST DATA"] * 1
     assert "coordinates" not in answer.text
     assert answer.headers["cache-control"] == areas.MONTHLY
     again = http.get(AT, params=INSIDE, headers={"If-None-Match": answer.headers["etag"]})

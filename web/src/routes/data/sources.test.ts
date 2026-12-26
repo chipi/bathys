@@ -67,7 +67,7 @@ describe('the table of datasets', () => {
 	it('shows what the route answers where there is no snapshot', () => {
 		const body = page(answered(datasets));
 
-		expect(cells(body)).toEqual(['sea', 'B', 'current to 4 Mar 1999']);
+		expect(cells(body)).toEqual(['TEST SEA', 'B', 'current to 4 Mar 1999']);
 		expect(body).not.toContain(EMPTY);
 	});
 

@@ -1,6 +1,6 @@
 # UXS-003 — The shell and the Science Lens
 
-> **Status** · Draft v0.9 · 2026-12-26  
+> **Status** · Draft v0.10 · 2026-12-26  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/mockup.js`, `base.css`, `flavors.css`,
 > read on the pages of `web/mockup/`)  
 > **IA anchor** · IA §topbar-patterns/global-bar · IA §topbar-patterns/mobile-bottom-bar · IA §shell-regions ·
@@ -187,7 +187,7 @@ A TODO note is no error: it takes none of the state colours, and the Science Len
 ### A live value's source
 
 A live value shows the short name of its dataset and its date, never the citation (D206). The short name is the
-dataset's identifier as its record holds it. The citation and the licence are one press away.
+one the dataset's record holds, in the provider's usage; where a server sends none, it is the dataset's identifier. The citation and the licence are one press away.
 
 | Where | Rule |
 |---|---|
@@ -268,6 +268,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.10 · 2026-12-26 · A live value's source is the short name the dataset's record holds (D206).
 - v0.9 · 2026-12-26 · The TODO note (D213), the source of a live value (D206) and the Lens switch in an entry panel's head
   (D208). Checked on the built pages.
 - v0.8 · 2026-12-26 · The footer has two rows of links, with About this project, Privacy and Source code; the

@@ -110,6 +110,7 @@ def _events(conn: Connection, place_id: str, baseline: str) -> tuple[list[Entry]
             event.c.event_id,
             event.c.started_on,
             evidence,
+            dataset.c.short_name,
             dataset.c.credit_text,
             dataset.c.licence,
         )

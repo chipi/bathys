@@ -91,7 +91,7 @@ def _today() -> date:
 def cleared_evidence() -> Select:
     """Evidence with its credit. A dataset with no row, or one not cleared, is never returned
     (rights-never-inferred)."""
-    return select(evidence, dataset.c.credit_text, dataset.c.licence).join(
+    return select(evidence, dataset.c.short_name, dataset.c.credit_text, dataset.c.licence).join(
         dataset, and_(dataset.c.dataset_id == evidence.c.dataset_id, dataset.c.show == "yes")
     )
 

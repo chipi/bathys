@@ -32,7 +32,7 @@
 				{words.firstLesson(section.subject)}
 			</h2>
 			{#if section.opener}
-				{#each section.opener as paragraph (paragraph)}
+				{#each section.opener as paragraph, k (k)}
 					<p>{paragraph}</p>
 				{/each}
 			{:else}
@@ -57,7 +57,7 @@
 	<h2 id="a-h" class="sci-h">{words.articles}</h2>
 	<p class="stamp">{section.count}</p>
 	<ul class="sci-list" role="list">
-		{#each section.rows as row (row.title)}
+		{#each section.rows as row, k (k)}
 			<li class="sci-row is-{row.href ? 'full' : 'planned'}">
 				<!-- A planned title is an anchor with no address: it takes the row's look and is no link. -->
 				<a href={row.href}>

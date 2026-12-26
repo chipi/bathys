@@ -53,6 +53,7 @@ def areas_at(conn: Connection, lat: float, lon: float) -> AreasAt:
             area.c.iucn_category,
             area.c.geometry,
             evidence,
+            dataset.c.short_name,
             dataset.c.credit_text,
             dataset.c.licence,
         )

@@ -32,7 +32,7 @@
 	{/if}
 	{#if figure.keys.length}
 		<ol class="sa-keys">
-			{#each figure.keys as [name, text] (name)}
+			{#each figure.keys as [name, text], k (k)}
 				<li><b>{name}</b> {text}</li>
 			{/each}
 		</ol>

@@ -43,7 +43,7 @@ describe('the ocean today', () => {
 		expect(order(body)).toEqual(['sst_anomaly', 'sst']);
 		expect(shown).toContain('+0.6 °C');
 		expect(shown).toContain('18.5 °C');
-		expect(shown.match(/current as of 10 Mar 1999 · noaa-oisst/g)).toHaveLength(2);
+		expect(shown.match(/current as of 10 Mar 1999 · NOAA OISST/g)).toHaveLength(2);
 		expect(shown).toContain('+0.21 °C on a week earlier');
 		expect(shown).not.toContain('No figure is loaded yet.');
 	});
@@ -86,7 +86,7 @@ describe('the ocean today', () => {
 		expect(shown).toContain('Share of the ocean in a marine heatwave');
 		expect(shown).toContain('48.1%');
 		expect(shown).toContain('−0.2 points on a week earlier');
-		expect(shown).toContain('current as of 3 Mar 1999 · against 1982–2011 · noaa-oisst');
+		expect(shown).toContain('current as of 3 Mar 1999 · against 1982–2011 · NOAA OISST');
 		expect(body).toContain('href="/science/temperature/baselines"');
 		expect(body).toContain('It can change once');
 	});

@@ -165,6 +165,7 @@ ocean_dataset = Table(
     Column("provider", Text, primary_key=True),
     Column("dataset_id", Text, primary_key=True),
     Column("title", Text),
+    Column("short_name", Text, nullable=False),
     Column("doi", Text),
     Column("landing_url", Text),
     Column("licence", Text, nullable=False),

@@ -25,6 +25,7 @@ DAILY_JOBS = {oisst.DATASET_ID: jobs.JOB_KIND, argo.DATASET_ID: argo.JOB}
 class Held(BaseModel):
     provider: str
     dataset_id: str
+    short_name: str
     retrieved_at: datetime
     period_end: date | None
     state: Literal["current", "late", "unavailable"]
@@ -43,6 +44,7 @@ def _datasets(conn: Connection) -> Datasets:
         select(
             dataset.c.provider,
             dataset.c.dataset_id,
+            dataset.c.short_name,
             func.max(evidence.c.retrieved_at).label("retrieved_at"),
             func.max(func.coalesce(evidence.c.period_end, evidence.c.obs_date)).label("period_end"),
         )
@@ -50,7 +52,7 @@ def _datasets(conn: Connection) -> Datasets:
             evidence,
             and_(evidence.c.dataset_id == dataset.c.dataset_id, dataset.c.show == "yes"),
         )
-        .group_by(dataset.c.provider, dataset.c.dataset_id)
+        .group_by(dataset.c.provider, dataset.c.dataset_id, dataset.c.short_name)
     )
     today = _today()
     held = []

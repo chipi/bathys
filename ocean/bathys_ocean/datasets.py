@@ -49,17 +49,19 @@ _ALWAYS = ("provider", "dataset_id", "title", "show")
 
 def snapshot(conn: Connection) -> list[dict]:
     """One entry per dataset, ordered by ``provider`` and ``dataset_id``: ``provider``,
-    ``dataset_id``, ``title``, ``licence``, ``licence_url``, ``credit_text``, ``landing_url``,
-    ``cadence``, ``show``, ``show_basis``, ``show_decided_on`` and ``retrieved_at``, the UTC day of
-    the newest retrieval among its evidence or ``None``. Every dataset is listed with its ``show``:
-    the export carries no value. One whose ``show`` is not ``yes`` has only ``provider``,
-    ``dataset_id``, ``title`` and ``show``; its other fields are null."""
+    ``dataset_id``, ``title``, ``short_name``, ``licence``, ``licence_url``, ``credit_text``,
+    ``landing_url``, ``cadence``, ``show``, ``show_basis``, ``show_decided_on`` and
+    ``retrieved_at``, the UTC day of the newest retrieval among its evidence or ``None``. Every
+    dataset is listed with its ``show``: the export carries no value. One whose ``show`` is not
+    ``yes`` has only ``provider``, ``dataset_id``, ``title`` and ``show``; its other fields are
+    null."""
     from .tables import ocean_dataset as dataset, ocean_evidence as evidence
 
     fields = (
         dataset.c.provider,
         dataset.c.dataset_id,
         dataset.c.title,
+        dataset.c.short_name,
         dataset.c.licence,
         dataset.c.licence_url,
         dataset.c.credit_text,

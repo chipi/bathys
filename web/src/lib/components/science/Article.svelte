@@ -49,7 +49,7 @@
 				<h2>{words.short}</h2>
 				<p>{article.short.join(' ')}</p>
 			</aside>
-			{#each article.parts as part (part.h)}
+			{#each article.parts as part, k (k)}
 				<Part {part} />
 			{/each}
 		</div>
@@ -79,7 +79,7 @@
 				<section>
 					<h2>{words.goOn}</h2>
 					<ul class="sa-links">
-						{#each article.more as other (other.label)}
+						{#each article.more as other, k (k)}
 							<li>
 								{#if other.href}
 									<a href={other.href}>{other.label}</a>

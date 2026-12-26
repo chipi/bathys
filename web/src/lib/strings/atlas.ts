@@ -165,6 +165,7 @@ export const atlas = {
 		linked: 'Linked',
 		original_sources: 'Go to the original',
 		checked: (date: string) => `Last checked ${date}`,
+		fromEntries: 'Lines on missions and research assets come from their Atlas entries.',
 		links: 'Every link we point to',
 		credits: 'Credits'
 	}

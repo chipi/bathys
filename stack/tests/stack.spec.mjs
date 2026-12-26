@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 
 const alvin = JSON.parse(
@@ -174,4 +175,35 @@ test('Pulse holds the room of its figures and chart while it asks', async ({ pag
 
   await expect.poll(() => height('.series')).toBeGreaterThanOrEqual(500);
   await expect.poll(() => height('.pulse-figs')).toBeGreaterThanOrEqual(390);
+});
+
+// Every page the build wrote, as the address a visitor types.
+function builtPages() {
+  const root = fileURLToPath(new URL('../../web/build/', import.meta.url));
+  return readdirSync(root, { recursive: true })
+    .map(String)
+    .filter((file) => file.endsWith('.html'))
+    .map((file) => '/' + file.replace(/\\/g, '/').replace(/(^|\/)index\.html$|\.html$/, ''))
+    .filter((path) => !/^\/(globe|404|200)(\/|$)/.test(path))
+    .sort();
+}
+
+test('every built page still stands after its scripts have run', async ({ page }) => {
+  test.setTimeout(300_000);
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(`${page.url()}: ${error.message}`));
+  // SvelteKit catches a script's failure, logs it and swaps in the failure page.
+  page.on('console', (message) => {
+    if (message.type() === 'error' && message.text().includes('svelte.dev/e/')) {
+      errors.push(`${page.url()}: ${message.text().split('\n')[0]}`);
+    }
+  });
+  const pages = builtPages();
+  expect(pages.length).toBeGreaterThan(150);
+
+  for (const path of pages) {
+    await page.goto(path, { waitUntil: 'load' });
+    await expect(page, path).not.toHaveTitle(/^Something went wrong/);
+  }
+  expect(errors).toEqual([]);
 });

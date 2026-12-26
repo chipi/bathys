@@ -15,7 +15,7 @@
 			<header>
 				<h2 id="{section.id}-h">{section.name}</h2>
 			</header>
-			{#each section.paragraphs as paragraph (paragraph)}
+			{#each section.paragraphs as paragraph, k (k)}
 				<p class="pv-sum">{paragraph}</p>
 			{/each}
 		</section>

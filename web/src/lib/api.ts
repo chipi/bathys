@@ -19,7 +19,7 @@ export interface Timeline {
 		evidence_id: number | null;
 		precision?: 'year';
 	}[];
-	evidence: Evidence[];
+	evidence: EvidenceRecord[];
 }
 
 export interface OceanEvent {
@@ -78,6 +78,8 @@ export async function oceanEvent(id: string, leave: AbortSignal): Promise<OceanE
 export interface EvidenceRecord extends Evidence {
 	kind: 'observation' | 'record';
 	dataset_id: string;
+	// Absent from an older server's answer.
+	short_name?: string;
 	dataset_version: string;
 	dataset_doi: string | null;
 	variables: string[];
@@ -139,6 +141,7 @@ export interface Series {
 export interface HeldDataset {
 	provider: string;
 	dataset_id: string;
+	short_name?: string;
 	retrieved_at: string;
 	period_end: string | null;
 	state: ValueState;
@@ -179,6 +182,10 @@ export interface PlaceToday {
 	evidence: EvidenceRecord[];
 }
 
+// The name a page prints under a value; the id where the server sends none.
+export const datasetName = (of: { dataset_id: string; short_name?: string }): string =>
+	of.short_name || of.dataset_id;
+
 // A 200 of another shape is a failed request: a page that trusted it would throw while it draws.
 type Check = (value: unknown) => boolean;
 
@@ -208,6 +215,11 @@ const shape =
 
 const state = oneOf('current', 'late', 'unavailable');
 
+const optional =
+	(check: Check): Check =>
+	(value) =>
+		value === undefined || check(value);
+
 // Only the fields the pages read.
 const record = shape({
 	id: number,
@@ -215,6 +227,7 @@ const record = shape({
 	licence: text,
 	source_url: text,
 	dataset_id: text,
+	short_name: optional(text),
 	dataset_version: text,
 	variables: listOf(text),
 	file_name: text,
@@ -253,11 +266,6 @@ const seriesShape = shape({
 	),
 	evidence: listOf(record)
 });
-
-const optional =
-	(check: Check): Check =>
-	(value) =>
-		value === undefined || check(value);
 
 // A place with no position, or a dataset not cleared, has no surface group at all.
 const placeTodayShape = shape({
@@ -312,6 +320,7 @@ const datasetsShape = shape({
 		shape({
 			provider: text,
 			dataset_id: text,
+			short_name: optional(text),
 			retrieved_at: day,
 			period_end: orNull(day),
 			state

@@ -11,7 +11,7 @@
 	<p class="label">{exhibit.title}</p>
 	<p class="stamp">{exhibit.unit}</p>
 	<ul>
-		{#each exhibit.rows as [label, value, extra] (label)}
+		{#each exhibit.rows as [label, value, extra], k (k)}
 			<li>
 				<span>{label}</span>
 				<i>

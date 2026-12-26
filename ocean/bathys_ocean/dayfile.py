@@ -47,6 +47,8 @@ LAND = 255
 # BA-03 §1.3, read and cleared there; only the operator command sets ``show`` (RFC-014).
 PROVIDER = "NOAA NCEI"
 TITLE = "NOAA 1/4 Degree Daily Optimum Interpolation Sea Surface Temperature (OISST) v2.1"
+#: The name a page prints under a value; NCEI titles the set "NOAA ... (OISST)", "OISST v2.1".
+SHORT_NAME = "NOAA OISST v2.1"
 LICENCE = "NOAA CDR Program Use Agreement"
 CREDIT = (
     "The OISST CDR used in this study was acquired from NOAA's National Climatic Data Center. "
@@ -236,12 +238,15 @@ def write_day(day: date, root: Path) -> Written:
                 provider=PROVIDER,
                 dataset_id=oisst.DATASET_ID,
                 title=TITLE,
+                short_name=SHORT_NAME,
                 doi=oisst.DATASET_DOI,
                 licence=LICENCE,
                 credit_text=CREDIT,
                 cadence="daily",
             )
-            .on_conflict_do_nothing()
+            .on_conflict_do_update(
+                index_elements=["provider", "dataset_id"], set_={"short_name": SHORT_NAME}
+            )
         )
     return done
 

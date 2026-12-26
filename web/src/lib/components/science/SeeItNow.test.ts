@@ -49,7 +49,7 @@ describe('See it now', () => {
 		expect(temperature).toContain('current as of 10 Mar 1999');
 		expect(temperature).not.toContain('against');
 		expect(departure).toContain('+0.6 °C');
-		expect(departure).toContain('10 Mar 1999 · against 1971–2000 · noaa-oisst');
+		expect(departure).toContain('10 Mar 1999 · against 1971–2000 · NOAA OISST');
 		expect(body).not.toContain('Live values are not available yet.');
 	});
 

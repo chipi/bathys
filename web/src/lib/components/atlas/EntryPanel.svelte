@@ -281,7 +281,7 @@
 						>
 					</a>
 				{/each}
-				{#each entry.looseMissions as name (name)}
+				{#each entry.looseMissions as name, k (k)}
 					<div class="cp-mrow cp-mrow-plain">
 						<span><b>{name}</b><Todo note="missionEntry" /></span>
 					</div>
@@ -311,7 +311,7 @@
 	>
 		{#if pictures.length}
 			<div class="cp-gal">
-				{#each pictures as picture, index (picture.src)}
+				{#each pictures as picture, index (index)}
 					<button
 						type="button"
 						aria-current={(chosen ?? 0) === index}

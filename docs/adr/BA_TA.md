@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.36 · 2026-12-26  
+> **Status** · v0.38 · 2026-12-26  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -173,10 +173,10 @@ the media folder renders nothing. The route maps' dot positions are not in
 reads no file of the mock-up.
 
 **What a live figure shows.** The value, its date, its state and the short name
-of its dataset, which is `dataset_id` of the evidence record. `credit_text` and
+of its dataset: `short_name` of the evidence record, or `dataset_id` where a
+server sends none. `credit_text` and
 `licence` are never printed beside a value; they are one press away, in the
-evidence drawer or, where a block has none, in a disclosure (D206). No field of
-the dataset's record holds a shorter readable name.
+evidence drawer or, where a block has none, in a disclosure (D206).
 
 **The TODO notes.** What is not finished is printed as "TODO · category: action"
 (UXS-003). The words are `web/src/lib/strings/todo.json`; the "See it now" rows
@@ -453,8 +453,8 @@ both. The rule is locked; the shapes are proposed (BA-04 §13.5, BA-06
 
 A route returns the evidence inline, once per response, and each value
 points to it by `evidence_id`. There is no separate evidence route. Run, steps
-6, 9, 11 and 13, with the fields of the table below. `credit_text` and
-`licence` come from `ocean_dataset`, joined on `dataset_id` alone, since
+6, 9, 11 and 13, with the fields of the table below. `short_name`,
+`credit_text` and `licence` come from `ocean_dataset`, joined on `dataset_id` alone, since
 evidence names no provider: two providers with one `dataset_id` would double a
 record (§contracts/open-points).
 Proposed (RFC-002): one evidence record may serve every record taken from
@@ -468,6 +468,7 @@ names it at the provider.
 | `id` | int |
 | `kind` | `observation` or `record` |
 | `dataset_id`, `dataset_version` | string |
+| `short_name` | string |
 | `dataset_doi` | string, nullable |
 | `credit_text`, `licence` | string |
 | `variables` | string[] , empty for a record |
@@ -636,7 +637,7 @@ What the served routes share (run, steps 6 and 9; route 25 as the code has it):
 | 11 | `bbox` string?, `zoom` int?, `species_id` string? | `state` string; `sightings[]`: `id` string, `species_id` string?, `scientific_name` string, `lon` number, `lat` number, `depth_m` number?, `observed_on` date?, `evidence_id` int; `truncated` bool; `cells[]` |
 | 14 | `lat` number, `lon` number (both required, in range) | `state` string; `areas[]`: `id` string, `name` string, `iucn_category` string?, `evidence_id` int; `evidence[]`. No geometry |
 | 17 | none | `commit` string? (null for content outside a git checkout), `imported_at` datetime, `counts[]`: `kind` string, `records` int |
-| 21 | none | `datasets[]`: `provider` string, `dataset_id` string, `retrieved_at` datetime, `period_end` date?, `state` string. Only datasets whose `show` is `yes` and that hold evidence |
+| 21 | none | `datasets[]`: `provider` string, `dataset_id` string, `short_name` string, `retrieved_at` datetime, `period_end` date?, `state` string. Only datasets whose `show` is `yes` and that hold evidence |
 | 22 | path `variable`, `day`, `rev` | `image/png`; 404 for an unknown `rev`. Proposed here |
 | 23 | none | `items[]`: `source` string, `kind` (`expedition_dive`, `new_species`, `red_list_change`, `protected_area_change`, `vessel_position`), `on` date, `label` string, `old` string?, `new` string?, `lon` number?, `lat` number?, `url` string, `atlas_kind` string?, `atlas_id` string?, `evidence_id` int; `sources[]`: `source` string, `state` string, `as_of` date?; `truncated` bool. The sixth source, Coral Reef Watch, has no item here: its alerts are events of route 4. Only a source that is in V1 is listed in `sources[]` or has items; the others are absent and have no card (D19). Proposed, and provisional until each provider's record is read (RFC-014) |
 | 24 | path `event_id` | `image/png`, naming the baseline of any figure it prints (D37). Proposed (D79; §contracts/event-share-picture) |
@@ -804,7 +805,7 @@ and every other column is not null. A proposed table's row is a proposal.
 | Table | Columns: name (type, meaning) |
 |---|---|
 | `ocean_evidence` | **`id`** (int). `dataset_id`, `dataset_version` (text), `dataset_doi` (text?), `variables` (text?, comma list), `obs_date` (date?), `file_name`, `source_url` (text), `product_state` (text?), `retrieved_at` (timestamptz), `size_bytes` (bigint), `sha256` (text), `kind` (text, `observation` or `record`, default `observation`), `provider_record_id` (text?), `period_start`, `period_end` (date?), `bbox` (text?), `method_version`, `climatology` (text?), `supersedes_id` (int?). Unique on `file_name`, `sha256`. The four columns that record evidence has no value for (`dataset_doi`, `variables`, `obs_date`, `product_state`) are nullable since `ocean_0003_events`; its downgrade deletes record evidence |
-| `ocean_dataset` | **`provider`, `dataset_id`** (text), `title`, `doi`, `landing_url`, `licence_url`, `show_basis`, `cadence` (text?), `licence`, `credit_text` (text), `show` (text, `yes`, `conditional`, `no` or `to_verify`, default `to_verify`) |
+| `ocean_dataset` | **`provider`, `dataset_id`** (text), `title`, `doi`, `landing_url`, `licence_url`, `show_basis`, `cadence` (text?), `licence`, `credit_text`, `short_name` (text), `show` (text, `yes`, `conditional`, `no` or `to_verify`, default `to_verify`) |
 | `ocean_observation` | **`obs_date`** (date), **`cell_id`** (text, south-west corner, `+10-030`), `lat0`, `lon0` (smallint), `sst_mean` (float), `anom_mean` (float?), `n_valid` (int), `coverage` (float), `evidence_id` (int). A day's rows are replaced in one transaction, so every row of a day names one file, and a final day is never replaced by a preliminary file. `err_mean` (float?; D36; the name is RFC-003's) is the mean of the source's error estimate over the cell's points, null where none is held. Proposed and not built: the minimum, maximum and maximum anomaly that BA-04 §14.3.1 lists |
 | `ocean_region` | **`region_id`** (text), `scheme`, `code`, `name` (text; a provider's name, or Bathys's own for `scheme` `bathys`), `geometry` (json, GeoJSON), `min_lon`, `min_lat`, `max_lon`, `max_lat` (float), `evidence_id` (int?; null for a region Bathys defines itself) |
 | `ocean_region_value` | **`region_id`**, **`day`** (date; the first of the month for a month), **`step`** (`day` or `month`), **`variable`** (text, `sst` or `anom`; `heatwave_area_share` proposed), **`baseline`** (text; the heatwave baseline of a value that depends on one, D37; empty otherwise), `mean`, `min`, `max` (float?), `coverage` (float?), `err_mean` (float?, D36), `product_state` (text?), `days` (smallint, the days the row is made from, 1 for a day), `evidence_id` (int). The evidence is no part of the key: a day's row names its day file's record, a month's the record of its manifest (§contracts/evidence-record), and a rebuild replaces the row and keeps the older record. Over the band, the mean and `err_mean` weigh each cell by the cosine of its latitude; `err_mean` is the mean of the cells' estimates, an upper bound and not the error of the mean (RFC-003 §2), and the anomaly's is the temperature's. `coverage` is the share of the band's 508,178 sea cells that hold a value. A month is the mean of its daily values and the least and greatest of its daily ones. The anomaly is the provider's own (1971-2000). No `is_current` column: nothing keeps a superseded row |
@@ -1112,8 +1113,8 @@ two rows: open.
 
 `scripts/content_check.py` checks every file against its schema and every link
 by id against its record, in the files and in a text's `[words](kind:id)`
-links. With `--no-source-check`, as `make content-check` and the Content
-workflow run it, that is all. Without it, the **release check** also refuses
+links. With `--no-source-check`, as `make content-check` runs it, that is all.
+Without it, as `make release-check` runs it, the **release check** also refuses
 (D83, D98, D99):
 
 - a fact, an entry or a value (`start_year`, `end_year`, `position`,
@@ -1131,13 +1132,18 @@ workflow run it, that is all. Without it, the **release check** also refuses
 - a graphic's label with no position.
 
 A planned science article and a science section with no 101 are not asked for a
-review. `make release-check` runs it and `make release-build` runs it before a
-web build with `BATHYS_RELEASE=1` (ADR-019). No workflow runs either, and CI
-runs `make content-check`, with the source check off, because a release is
-expected to fail while anything is unreviewed. On 2026-12-26 the release check
-reports 7 faults over 173 files and 317 facts, each a feature article with no
-recorded review; no fact, value, position, year or picture licence field is
-missing.
+review.
+
+The Content workflow (`.github/workflows/content.yml`) runs both: `make
+content-check`, with the source check off, and then `make release-check`, with
+it on (D142). It runs on a push or a pull request to `main` that touches
+`content/`, the script, its tests, the web test fixtures, the `Makefile` or the
+workflow itself, and when started by hand. An unsourced fact or an unreviewed
+piece in such a change turns CI red. `make ci` runs both too. `make
+release-build` runs the release check before a web build with
+`BATHYS_RELEASE=1` (ADR-019), and no workflow runs that target. The number of
+faults is not written here: the script prints it, with the files and facts it
+read, as the last line of each run.
 
 **What a fact has a source means in practice** (D83). In the catalogue, each
 fact, and each `start_year`, `end_year`, `position` and `scientific_name`,
@@ -1280,7 +1286,7 @@ RFC-007 proposes manifest files (`images`, `links`, `sources`,
 by it (§constraints/hermetic-build), so CI needs no running platform.
 `datasets-export --out FILE` writes it: a list with one entry for each data
 product and record set, whatever its `show` says, ordered by `provider` and
-`dataset_id`, with `provider`, `dataset_id`, `title`, `licence`,
+`dataset_id`, with `provider`, `dataset_id`, `title`, `short_name`, `licence`,
 `licence_url`, `credit_text`, `landing_url`, `cadence`, `show`,
 `show_basis`, `show_decided_on` and `retrieved_at`, the UTC day of the
 newest retrieval. Where `show` is not `yes`, only `provider`, `dataset_id`,
@@ -1531,10 +1537,10 @@ with the review record as the proof (D83). A place states a position or why it
 has none (D98, D108). A layer or figure with no source, or with unread
 terms, is absent from V1 and never shown with sample data; it stays in the
 plan. (Owner, 2026-12-24, D11 and D19; ADR-011, ADR-019.) The gate is the
-release check, `make release-check`, which `make release-build` runs first;
-`make content-check` and the Content workflow run the same script with the
-source check off, so that an unreviewed piece does not turn CI red, and the web
-build checks schemas and not sources.
+release check, `make release-check`, which `make release-build` runs first and
+the Content workflow runs after `make content-check` (D142). `make
+content-check` runs the same script with the source check off, and the web build
+checks schemas and not sources.
 
 ### hermetic-build
 
@@ -1769,7 +1775,7 @@ those that wait on the platform. An ADR then records the result.
 | ADR-005 | Data lives in tables the `ocean` extension owns, shaped to the platform's accepted design for non-text content | Superseded by ADR-014 |
 | ADR-006 | One card-and-panel pattern for every Atlas kind; the feature article is the only exception | Accepted |
 | ADR-007 | A picture is chosen from scored candidates: a hero aims at 4 of 5, and a real photograph at 3 stays | Accepted |
-| ADR-008 | Bathys draws in fixed house styles, and says "generated" once, on the Colophon | Accepted |
+| ADR-008 | Bathys draws in fixed house styles, and says "generated" once, on the Colophon | Accepted; D200 lets a science article open on a photograph, the drawn styles unchanged |
 | ADR-009 | A feature article runs about 2,000 words and passes an independent scientific review before it is published | Accepted |
 | ADR-010 | Tiles are static files beside the site, on the same origin, behind a delivery network | Superseded by ADR-016 |
 | ADR-011 | V1 is everything the mock-up shows, built in one pass, and shows only sourced entries | Accepted; the number of stories superseded by ADR-017, the build's source rule by ADR-019 |
@@ -1780,7 +1786,7 @@ those that wait on the platform. An ADR then records the result.
 | ADR-016 | A day's map is one data file coloured in the browser; the ground stays static tiles on our origin | Accepted |
 | ADR-017 | V1 needs twelve stories, and Cousteau's material is told as feature articles | Accepted |
 | ADR-018 | The independent scientific review is the release gate for machine-drafted text | Accepted |
-| ADR-019 | Content is files in two families, and a release is a stricter build of the same files | Accepted |
+| ADR-019 | Content is files in two families, and a release is a stricter build of the same files | Accepted; its consequence that no workflow runs the release check overtaken by D142 |
 
 ### External dependencies
 
@@ -1799,6 +1805,11 @@ RFC row here.
 
 ## Changelog
 
+- v0.38 · 2026-12-26 · A dataset holds a short name (`short_name`, migration `ocean_0014`): the evidence record, route
+  21, the dataset snapshot and the `ocean_dataset` table carry it, and a live figure prints it (D206).
+- v0.37 · 2026-12-26 · §contracts/curated-files and §constraints/every-fact-has-a-source: the Content workflow runs the
+  content check and then the release check (D142); the dated fault count is gone. §map: notes on ADR-008 (D200) and
+  ADR-019 (D142).
 - v0.36 · 2026-12-26 · §components/web-app: what a live figure shows (D206), the TODO notes and the generated TODO
   list (D213, D209). §contracts/curated-files: a source records the day it was checked (D211).
 - v0.35 · 2026-12-26 · The owner's photographs are all rights reserved (D202): the licence row of §stack, and RFC-007 v0.13.

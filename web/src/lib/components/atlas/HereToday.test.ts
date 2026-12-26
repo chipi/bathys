@@ -77,7 +77,7 @@ describe('here today', () => {
 
 		expect(shown).toContain('27.3 °C');
 		expect(shown).toContain('0.8 °C above the 1971–2000 average for this day');
-		expect(shown.match(/current as of 10 Mar 1999 · noaa-oisst-v2\.1-avhrr/g)).toHaveLength(2);
+		expect(shown.match(/current as of 10 Mar 1999 · NOAA OISST v2\.1/g)).toHaveLength(2);
 		expect(shown).toContain('TEST DATA: made up for a test');
 		expect(shown).toContain('a square about 25 km across');
 		expect(shown).not.toContain('nearest sea square');

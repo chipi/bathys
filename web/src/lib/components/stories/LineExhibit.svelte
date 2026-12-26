@@ -70,7 +70,7 @@
 				<circle class="dot" cx={run[0].split(',')[0]} cy={run[0].split(',')[1]} r="2" />
 			{/if}
 		{/each}
-		{#each exhibit.rows as [label], k (label)}
+		{#each exhibit.rows as [label], k (k)}
 			{#if labelled(k)}
 				<text class="s-tick" x={k === last ? W - 1 : x(k)} y={H - 8} text-anchor={anchor(k)}
 					>{label}</text

@@ -15,6 +15,7 @@ export function record(id: number, day: string, state = 'final'): EvidenceRecord
 		id,
 		kind: 'observation',
 		dataset_id: 'noaa-oisst-v2.1-avhrr',
+		short_name: 'NOAA OISST v2.1',
 		dataset_version: 'test',
 		dataset_doi: null,
 		credit_text: 'TEST DATA: made up for a test, not an observation',
@@ -96,6 +97,7 @@ export const datasets: Datasets = {
 		{
 			provider: 'B',
 			dataset_id: 'sea',
+			short_name: 'TEST SEA',
 			retrieved_at: '1999-03-05T01:30:00Z',
 			period_end: '1999-03-04',
 			state: 'current'

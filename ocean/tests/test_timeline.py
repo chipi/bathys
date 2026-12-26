@@ -126,6 +126,7 @@ def test_timeline_joins_curated_links_and_events(content: Path, http: TestClient
     [record] = body["evidence"]
     assert (record["id"], record["kind"], record["variables"]) == (evidence_id, "record", [])
     assert record["credit_text"].startswith("TEST DATA")
+    assert record["short_name"] == "TEST DATA"
     assert record["product_state"] is None
     assert answer.headers["cache-control"] == timeline.DAILY
     again = http.get(TIMELINE, headers={"If-None-Match": answer.headers["etag"]})

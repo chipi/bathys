@@ -93,7 +93,7 @@ describe('the chart of a series', () => {
 
 		expect(shown).toContain('Global mean anomaly, day by day');
 		expect(shown).toContain('°C against the 1971–2000 average.');
-		expect(shown).toContain('current as of 10 Mar 1999 · noaa-oisst-v2.1-avhrr');
+		expect(shown).toContain('current as of 10 Mar 1999 · NOAA OISST v2.1');
 		expect(shown).toContain('The lighter line is preliminary data.');
 		expect(shown).toContain('First 8 Mar 1999 +0.40 °C');
 		expect(shown).toContain('Last 10 Mar 1999 +0.60 °C');
@@ -188,7 +188,7 @@ describe('the figures of Pulse', () => {
 
 		expect(shown).toContain('Global mean anomaly +0.6 °C');
 		expect(shown).toContain('+0.21 °C on a week earlier');
-		expect(shown).toContain('current as of 10 Mar 1999 · against 1971–2000 · noaa-oisst');
+		expect(shown).toContain('current as of 10 Mar 1999 · against 1971–2000 · NOAA OISST');
 		expect(shown).toContain('Global mean sea surface temperature 18.5 °C');
 	});
 

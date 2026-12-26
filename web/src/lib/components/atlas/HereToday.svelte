@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { placeToday, type PlaceToday } from '#lib/api.ts';
+	import { datasetName, placeToday, type PlaceToday } from '#lib/api.ts';
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
 	import { degrees, shortDay, years } from '#lib/components/ui/format.ts';
 	import Citation from '#lib/components/ui/Citation.svelte';
@@ -106,14 +106,14 @@
 			</dl>
 		{:else if shown}
 			<dl class="cp-today">
-				{#each shown.rows as [label, value] (label)}
+				{#each shown.rows as [label, value], k (k)}
 					<div>
 						<dt>{label}</dt>
 						<dd>
 							{value}
 							<span class="stamp">
 								<StateMark state={shown.state} />
-								{live.asOf(shown.day)} · {shown.record.dataset_id}
+								{live.asOf(shown.day)} · {datasetName(shown.record)}
 								{#if shown.record.product_state === 'preliminary'}
 									· {live.preliminary}
 								{/if}
@@ -150,7 +150,7 @@
 						<span class="stamp">
 							<StateMark state={heat.state} />
 							{#if heat.seen}
-								{live.asOf(heat.seen.day)} · {heat.seen.against} · {heat.seen.record.dataset_id}
+								{live.asOf(heat.seen.day)} · {heat.seen.against} · {datasetName(heat.seen.record)}
 								{#if heat.seen.record.product_state === 'preliminary'}
 									· {live.preliminary}
 								{/if}

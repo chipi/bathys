@@ -36,7 +36,7 @@ describe('a figure that arrives at run time', () => {
 
 		expect(shown).toContain('18.5 °C');
 		expect(shown).toContain('current as of 10 Mar 1999');
-		expect(shown).toContain('as of 10 Mar 1999 · noaa-oisst-v2.1-avhrr');
+		expect(shown).toContain('as of 10 Mar 1999 · NOAA OISST v2.1');
 		expect(shown).toContain('+0.50 °C on a week earlier');
 	});
 

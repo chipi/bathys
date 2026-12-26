@@ -62,6 +62,7 @@ def test_the_share_is_a_week_back_with_the_change_on_a_week(
     }
     assert body["events_open"] == 7
     assert [e["id"] for e in body["evidence"]] == [shown, week_ago]
+    assert [e["short_name"] for e in body["evidence"]] == ["TEST DATA"] * 2
 
 
 def test_without_a_newer_row_the_newest_old_enough_is_shown(

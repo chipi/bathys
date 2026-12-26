@@ -17,13 +17,13 @@
 
 <section class="sa-part">
 	<h2>{part.h}</h2>
-	{#each part.ps as paragraph, k (paragraph)}
+	{#each part.ps as paragraph, k (k)}
 		<p>{paragraph}</p>
 		{#if part.quote && k === part.quoteAfter}{@render quotation(part.quote)}{/if}
 	{/each}
 	{#if part.list}
 		<ul>
-			{#each part.list as item (item)}
+			{#each part.list as item, k (k)}
 				<li>{item}</li>
 			{/each}
 		</ul>
@@ -35,14 +35,14 @@
 				{#if part.table.head.length}
 					<thead>
 						<tr>
-							{#each part.table.head as name (name)}
+							{#each part.table.head as name, k (k)}
 								<th>{name}</th>
 							{/each}
 						</tr>
 					</thead>
 				{/if}
 				<tbody>
-					{#each part.table.rows as cells (cells[0])}
+					{#each part.table.rows as cells, r (r)}
 						<tr>
 							{#each cells as cell, k (k)}
 								{#if k === 0}<th scope="row">{cell}</th>{:else}<td>{cell}</td>{/if}

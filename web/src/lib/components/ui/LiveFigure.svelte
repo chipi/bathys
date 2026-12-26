@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { EvidenceRecord, TodayFigure } from '#lib/api.ts';
+	import { datasetName, type EvidenceRecord, type TodayFigure } from '#lib/api.ts';
 	import { live as words } from '#lib/strings/index.ts';
 	import type { Asked } from './ask.ts';
 	import { degrees, percent, shortDay, years } from './format.ts';
@@ -91,7 +91,9 @@
 		<StateMark state={shown.state} />
 		{words.asOf(shown.day)}{baseline && shown.against ? ` · ${shown.against}` : ''}
 		·
-		<button type="button" class="src" popovertarget={id}>{shown.source.dataset_id}</button>
+		<button type="button" class="src" popovertarget={id} data-dataset={shown.source.dataset_id}
+			>{datasetName(shown.source)}</button
+		>
 	</span>
 	{#if band}<span class="stamp">{band}</span>{/if}
 	<div class="drawer open" popover="auto" {id} role="dialog" aria-label={words.drawer}>

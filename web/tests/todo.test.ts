@@ -109,9 +109,9 @@ describe('a live figure', () => {
 	it('shows the short name of its dataset and its day, with the citation in the drawer', () => {
 		const [main, drawer] = body().split(/<div[^>]*popover="auto"/);
 
-		expect(text(main)).toContain('10 Mar 1999 · noaa-oisst-v2.1-avhrr');
+		expect(text(main)).toContain('10 Mar 1999 · NOAA OISST v2.1');
 		expect(text(main)).not.toContain('TEST DATA');
-		expect(main).toMatch(/<button[^>]*popovertarget[^>]*>noaa-oisst-v2\.1-avhrr<\/button>/);
+		expect(main).toMatch(/<button[^>]*popovertarget[^>]*>NOAA OISST v2\.1<\/button>/);
 		expect(text(drawer)).toContain('TEST DATA: made up for a test');
 		expect(text(drawer)).toContain('Licence: none: test data');
 	});

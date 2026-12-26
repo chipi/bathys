@@ -21,6 +21,7 @@ class Evidence(BaseModel):
     id: int
     kind: Literal["observation", "record"]
     dataset_id: str
+    short_name: str
     dataset_version: str
     dataset_doi: str | None
     credit_text: str
@@ -52,7 +53,7 @@ def read(query: Callable[[Connection], T]) -> T:
 
 
 def as_evidence(row: RowMapping) -> Evidence:
-    """A row of ``ocean_evidence`` joined to its dataset's credit and licence."""
+    """A row of ``ocean_evidence`` joined to its dataset's name, credit and licence."""
     values = {name: row[name] for name in Evidence.model_fields}
     values["variables"] = row["variables"].split(",") if row["variables"] else []
     return Evidence(**values)

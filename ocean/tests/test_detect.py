@@ -181,6 +181,7 @@ def cleared(conn: Connection) -> None:
         ocean_dataset.insert().values(
             provider=synthetic.PROVIDER,
             dataset_id=oisst.DATASET_ID,
+            short_name="TEST DATA",
             licence="none: test data",
             credit_text="TEST DATA: made up for a test, not an observation",
             show="yes",

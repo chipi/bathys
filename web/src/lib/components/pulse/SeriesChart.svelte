@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Series, SeriesPoint } from '#lib/api.ts';
+	import { datasetName, type Series, type SeriesPoint } from '#lib/api.ts';
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
 	import { degrees, percent, shortDay, years } from '#lib/components/ui/format.ts';
 	import Citation from '#lib/components/ui/Citation.svelte';
@@ -109,7 +109,7 @@
 			area: share ? live.shareArea : words.area,
 			asOf: live.asOf(when(last)),
 			records: used,
-			sources: [...new Set(used.map((r) => r.dataset_id))],
+			sources: [...new Set(used.map(datasetName))],
 			early: points.some((point) => point.product_state === 'preliminary'),
 			partial: unfinished && words.partial(named(unfinished), unfinished.days!),
 			wholeOnly: points.some((point) => isPartial(point, answer.step))

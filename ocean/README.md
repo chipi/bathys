@@ -166,8 +166,8 @@ A dataset's row starts with `show` at `to_verify`. Two commands act on it:
 ```
 
 `dataset-show` is the only thing that changes `show`. `datasets-export` reads the database and writes the
-one file named: every dataset with its `show`, and for one whose `show` is `yes` its licence, credit, basis and
-newest retrieval day; of any other only the provider, id and title. The same rows give the same bytes
+one file named: every dataset with its `show`, and for one whose `show` is `yes` its short name, licence, credit,
+basis and newest retrieval day; of any other only the provider, id and title. The same rows give the same bytes
 (TA §contracts/dataset-snapshot). It exits 1 when it cannot write and 2 on bad arguments. No exported file is
 committed.
 

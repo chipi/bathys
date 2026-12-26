@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { strongAreas, type ListedEvent, type OceanEvents } from '#lib/api.ts';
+	import { datasetName, strongAreas, type ListedEvent, type OceanEvents } from '#lib/api.ts';
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
 	import { position, shortDay, squareKm, years } from '#lib/components/ui/format.ts';
 	import Citation from '#lib/components/ui/Citation.svelte';
@@ -36,7 +36,7 @@
 			day: shortDay(answer.open_on),
 			against: live.against(years(answer.baseline)),
 			records: used,
-			sources: [...new Set(used.map((r) => r.dataset_id))],
+			sources: [...new Set(used.map(datasetName))],
 			early: used.some((record) => record.product_state === 'preliminary')
 		};
 	});

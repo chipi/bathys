@@ -312,6 +312,7 @@ def test_one_day_gives_the_revision_the_file_route_serves_and_its_evidence(
     (record,) = body["evidence"]
     assert (record["id"], record["dataset_id"]) == (evidence_id, oisst.DATASET_ID)
     assert record["credit_text"] == "TEST DATA: made up for a test, not an observation"
+    assert record["short_name"] == "TEST DATA"
     assert response.headers["cache-control"] == DAILY
     file = http.get(f"/api/app/ocean/day-files/{NEWEST}", params={"rev": body["rev"]})
     assert (file.status_code, file.content[:4]) == (200, b"BSST")

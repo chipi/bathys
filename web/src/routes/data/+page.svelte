@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { heldDatasets, type Datasets } from '#lib/api.ts';
+	import { datasetName, heldDatasets, type Datasets } from '#lib/api.ts';
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
 	import { shortDay } from '#lib/components/ui/format.ts';
 	import StateMark from '#lib/components/ui/StateMark.svelte';
@@ -42,7 +42,7 @@
 			const { provider, dataset_id } = (entry ?? held)!;
 			return {
 				key: key({ provider, dataset_id }),
-				source: entry?.title ?? dataset_id,
+				source: entry?.title ?? datasetName({ dataset_id, short_name: held?.short_name }),
 				provider,
 				entry,
 				held

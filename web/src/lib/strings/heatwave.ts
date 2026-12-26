@@ -27,6 +27,11 @@ export const heatwave = {
 	offset: (km: number) => `Sea square ${km} km from this place.`,
 	noSea: 'No sea square within 30 km, so there is no heatwave state.',
 	notComputed: 'A heatwave state has not been worked out for this place yet.',
+	// A line of a place's timeline: route 8 gives the day an event began and nothing of its course.
+	began: 'A marine heatwave began here.',
+	eventBegan: 'An ocean event began here.',
+	timelineMade: (period: string) =>
+		`Heatwaves are worked out by Bathys from daily sea surface temperature, counted against the ${period} average.`,
 	// An event's page.
 	event: 'Ocean event',
 	crumb: 'Pulse',

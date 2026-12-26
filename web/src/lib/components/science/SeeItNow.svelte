@@ -66,7 +66,7 @@
 		<p class="stamp">{words.liveMissing}</p>
 	{/if}
 	<ul class="sa-links">
-		{#each live.links as link (link.label)}
+		{#each live.links as link, k (k)}
 			<li>
 				{#if link.href}<a href={link.href}>{link.label} →</a>{:else}{link.label}{/if}
 			</li>

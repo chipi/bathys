@@ -102,6 +102,7 @@ def test_today_is_the_newest_day_with_the_change_on_a_week(conn: Any, http: Test
     assert (anom["key"], anom["value"], anom["baseline"]) == ("sst_anomaly", 0.61, "1971-2000")
     assert anom["delta"] == pytest.approx(0.21)
     records = {e["id"]: e["product_state"] for e in body["evidence"]}
+    assert {e["short_name"] for e in body["evidence"]} == {"TEST DATA"}
     assert records == {newest: "preliminary", week_ago: "final"}
 
 
@@ -232,6 +233,7 @@ def test_a_series_has_a_point_a_day(conn: Any, http: TestClient) -> None:
         },
     ]
     assert sorted(e["id"] for e in body["evidence"]) == [first, second]
+    assert {e["short_name"] for e in body["evidence"]} == {"TEST DATA"}
     assert http.get(SST).json()["climatology"] is None
 
 

@@ -30,7 +30,7 @@
 				<h2 id="{section.id}-h">{section.name}</h2>
 			</header>
 			<ul class="pv-list">
-				{#each section.items as item (item.name)}
+				{#each section.items as item, k (k)}
 					<li>
 						<div>
 							<b>{item.name}</b>

@@ -293,6 +293,7 @@ def test_a_place_in_a_heatwave_says_since_when_and_how_strong(
         "reason": None,
     }
     assert [e["id"] for e in body["evidence"]] == [surface, evidence_id]
+    assert [e["short_name"] for e in body["evidence"]] == ["TEST DATA"] * 2
 
 
 def test_a_place_not_in_a_heatwave_and_the_other_baseline(

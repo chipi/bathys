@@ -115,6 +115,7 @@ def _list(
             event.c.area_km2,
             event.c.status,
             evidence,
+            dataset.c.short_name,
             dataset.c.credit_text,
             dataset.c.licence,
             func.count().over().label("matching"),
