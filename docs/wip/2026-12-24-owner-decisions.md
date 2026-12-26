@@ -206,6 +206,8 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D196 | 2026-12-26 | The Globe's base-map tiles (5.2 GB, the only copy) are backed up to the X3 under `backups/bathys-tiles` in the owner's home | outside this repository |
 | D197 | 2026-12-26 | After V1: an iPhone app that wraps the site's phone view, then an Android app. It follows the mobile runbook of the sister products; it is scheduled after V1 is finished and nothing of it is built before | the plan after V1; a PRD and an RFC when the work starts |
 | D198 | 2026-12-26 | The first outcome of the mobile work: Bathys runs on the owner's laptop through `make serve`, and a development build of the app on the owner's phone connects to it | `make serve`; the mobile plan after V1 |
+| D199 | 2026-12-26 | Five ray photographs in the mock-up folder are the owner's own: two of sicklefin devil rays taken at Princess Alice Bank in the Azores, two in Raja Ampat, one off Bali, on the Lombok side. The photographs of the owner's own galleries may all be used where they fit; they are fetched from the owner's site | `content/pictures.json`; the picking-pictures recipe |
+| D200 | 2026-12-26 | What a page opens with: a good photograph. The owner's own first; if there is none, another good photograph; if no good photograph is found, our drawing. The line on the Species index ("Each picture at the top is our drawing") is reworded to say this | the catalogue-entry and picking-pictures recipes; `web/src/lib/strings`; UXS-002 |
 
 ## Already said by the owner, found when the writers asked
 

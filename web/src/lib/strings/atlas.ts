@@ -70,8 +70,7 @@ export const atlas = {
 			name: 'Species',
 			one: 'Species',
 			noun: 'species',
-			intro:
-				'The animals the feature articles follow. Each picture at the top is our drawing; the photographs are in its entry.',
+			intro: 'The animals the feature articles follow, in photographs and in our own drawings.',
 			subkinds: {
 				fish: ['Fish', 'fish'],
 				shark: ['Sharks', 'shark'],

@@ -86,7 +86,7 @@ describe('feature articles', () => {
 
 	it('draws the length each place records on one ruler with the diver', () => {
 		const sized = files.map((f) => place(f.id)).filter((p) => p.size);
-		expect(sized).toHaveLength(7);
+		expect(sized).toHaveLength(8);
 		for (const found of sized) {
 			const root = media(`sil-${found.route}`, 'diver');
 			const [length] = found.size!;
