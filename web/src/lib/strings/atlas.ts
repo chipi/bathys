@@ -75,7 +75,10 @@ export const atlas = {
 			subkinds: {
 				fish: ['Fish', 'fish'],
 				shark: ['Sharks', 'shark'],
+				ray: ['Rays', 'ray'],
 				whale: ['Whales', 'whale'],
+				seal: ['Seals and sea lions', 'seal or sea lion'],
+				bird: ['Seabirds', 'seabird'],
 				reptile: ['Reptiles', 'reptile']
 			}
 		},

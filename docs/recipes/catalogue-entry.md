@@ -18,7 +18,7 @@ An entry is a file in `content/`, one folder per kind, named by its id. The file
 | Missions | `content/mission/` | exp, cruise, prog | `mission.schema.json` |
 | Organizations | `content/organization/` | igo, gov, inst, found, net, co | `organization.schema.json` |
 | Places | `content/place/` | wreck, reef, seamount, migration, range, vent, deep, water, now, instrument, ashore, ridge, sea | `place.schema.json` |
-| Species | `content/species/` | fish, shark, whale, reptile | `species.schema.json` |
+| Species | `content/species/` | fish, shark, ray, whale, seal, bird, reptile | `species.schema.json` |
 
 Every one also follows `entry.schema.json`. The shapes are written once, in TA §contracts/curated-files. The mock-up
 in `web/mockup/` draws the screens from its own script files and does not read `content/`: an edit to a file does
