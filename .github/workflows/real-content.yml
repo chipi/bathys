@@ -1,0 +1,45 @@
+name: Real content
+
+# The checks on the real content (RFC-019). The content is not in this
+# repository: this job brings it with read-only keys and checks it. Its log is
+# public, so every step that could print content runs under silent_run.py and
+# shows only pass or fail. It stores no artifact and no cache, and it never
+# runs for a pull request.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: real-content
+  cancel-in-progress: false
+
+jobs:
+  real-content:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: pip install jsonschema==4.26.0 referencing==0.37.0 pytest==9.2.0
+      - name: Bring the content and the pictures
+        env:
+          STORE_CONTENT_KEY: ${{ secrets.STORE_CONTENT_KEY }}
+          STORE_PICTURES_KEY: ${{ secrets.STORE_PICTURES_KEY }}
+          STORE_CONTENT_PATH: ${{ secrets.STORE_CONTENT_PATH }}
+          STORE_PICTURES_PATH: ${{ secrets.STORE_PICTURES_PATH }}
+        run: python3 scripts/silent_run.py --label "bring the content and the pictures" -- python3 scripts/ci_bring_content.py
+      - run: python3 scripts/silent_run.py --label "content check" -- make content-check
+      - run: python3 scripts/silent_run.py --label "release check" -- make release-check
+      - run: python3 scripts/silent_run.py --label "pictures" -- node web/scripts/pictures.mjs
+      - run: python3 scripts/silent_run.py --label "web check and build" -- make web-check
