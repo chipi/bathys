@@ -27,7 +27,8 @@ describe('the page looker', () => {
 		expect(() => outFolder(undefined)).toThrow(/LOOK_OUT/);
 		expect(() => outFolder('/tmp')).toThrow(/tmp/);
 		expect(() => outFolder('/tmp/shots')).toThrow(/tmp/);
-		expect(() => outFolder('/private/tmp/../tmp/shots')).toThrow(/tmp/);
+		// A path that only reaches /tmp once it is resolved; true on every system, unlike /private/tmp.
+		expect(() => outFolder('/tmp/a/../shots')).toThrow(/tmp/);
 		const own = join(import.meta.dirname, 'shots');
 		expect(outFolder(own)).toBe(own);
 	});
