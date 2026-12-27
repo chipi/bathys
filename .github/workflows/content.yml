@@ -8,6 +8,7 @@ on:
     paths:
       - 'content/**'
       - 'schema/**'
+      - 'sample/**'
       - 'scripts/roots.py'
       - 'ocean/bathys_ocean/roots.py'
       - 'scripts/content_check.py'
@@ -20,6 +21,7 @@ on:
     paths:
       - 'content/**'
       - 'schema/**'
+      - 'sample/**'
       - 'scripts/roots.py'
       - 'ocean/bathys_ocean/roots.py'
       - 'scripts/content_check.py'
@@ -47,3 +49,4 @@ jobs:
       - run: pip install jsonschema==4.26.0 referencing==0.37.0 pytest==9.2.0
       - run: make content-check
       - run: make release-check
+      - run: make content-check-sample

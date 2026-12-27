@@ -9,6 +9,7 @@ on:
       - 'ocean/**'
       - 'content/**'
       - 'schema/**'
+      - 'sample/**'
       - 'scripts/*.py'
       - 'pyproject.toml'
       - '.flake8'
@@ -21,6 +22,7 @@ on:
       - 'ocean/**'
       - 'content/**'
       - 'schema/**'
+      - 'sample/**'
       - 'scripts/*.py'
       - 'pyproject.toml'
       - '.flake8'
@@ -55,3 +57,4 @@ jobs:
           ocean/.venv/bin/pip install -r ocean/requirements-lint.txt
           ocean/.venv/bin/pip install -e ocean
       - run: make ocean-check
+      - run: make ocean-check-sample

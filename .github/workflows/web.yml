@@ -10,6 +10,7 @@ on:
       - '!web/mockup/**'
       - 'content/**'
       - 'schema/**'
+      - 'sample/**'
       - 'Makefile'
       - '.github/workflows/web.yml'
   pull_request:
@@ -19,6 +20,7 @@ on:
       - '!web/mockup/**'
       - 'content/**'
       - 'schema/**'
+      - 'sample/**'
       - 'Makefile'
       - '.github/workflows/web.yml'
   workflow_dispatch:
@@ -39,3 +41,4 @@ jobs:
         with:
           node-version: '24'
       - run: make web-check
+      - run: make web-check-sample

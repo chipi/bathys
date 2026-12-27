@@ -232,6 +232,7 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D222 | 2026-12-26 | The Content, Web, Stack and Ocean workflows also watch the schema folder, now that the schemas sit outside the content folder; the Content workflow also watches the two helpers that find the folders | `.github/workflows/`; RFC-019 slice 2 |
 | D223 | 2026-12-26 | The independent check on real content is a silent job in the public repository, which the host does not meter: it brings the private content with a read-only credential and shows only pass or fail. The private repositories run nothing | RFC-019 |
 | D224 | 2026-12-26 | The design of RFC-019 draft v0.6 is accepted for building, on Bathys first | RFC-019 |
+| D225 | 2026-12-27 | The Content, Web, Stack and Ocean workflows watch the sample folder and each runs its checks on the sample as well as on the content | `.github/workflows/`; RFC-019 slice 5 |
 
 ## Already said by the owner, found when the writers asked
 
