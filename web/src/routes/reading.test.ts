@@ -64,7 +64,7 @@ afterEach(() => {
 });
 
 function changed(file: string, change: (document: never) => void, read: () => void) {
-	const root = mkdtempSync(join(tmpdir(), 'bathys-content-'));
+	const root = mkdtempSync(join(tmpdir(), 'bathys-reading-'));
 	cpSync(CONTENT, root, { recursive: true });
 	const document = JSON.parse(readFileSync(join(root, file), 'utf8'));
 	change(document as never);

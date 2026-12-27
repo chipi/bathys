@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.51 · 2026-12-27  
+> **Status** · v0.53 · 2026-12-27  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -26,9 +26,10 @@ Status words:
 
 Claims about the platform's code cite a file and line of the public
 platform repository at commit `d518d9317` unless another commit is named, or
-say "not verified". Bathys builds on commit `096aa54ef223`, the tip of the
-platform's `batch-4/public` branch on 2026-12-25 (D72; `PLATFORM_REF`); the
-lines read at `d518d9317` are not all re-read there. What the spike ran and
+say "not verified". Bathys builds on commit `6963412a0a0a` of the platform's
+`main` branch, read on 2026-12-27 (`PLATFORM_REF`); the spike ran at
+`096aa54ef223`, an ancestor of it (D72), and the lines read at `d518d9317`
+are not all re-read at either. What the spike ran and
 what it found is in the results table of RFC-017 and in the findings notes it
 links. V1 is everything the mock-up
 shows: one V1 and one release, built in three parts after the spike (D20;
@@ -54,9 +55,10 @@ platform's owners when they take it, as they did with data jobs (D77).
 
 The platform has accepted a design for items with no text body, its
 RFC-141 (`docs/rfc/RFC-141-non-text-content-types.md:3`). It is not
-built: datasets, dataset evidence, artefacts and data jobs do not exist
-at the pinned commit. Its data jobs (§7, phase 1a) are being built in the
-platform's batch 4 (D77; §contracts/scheduled-jobs).
+built in full: datasets, dataset evidence and artefacts were not found at
+the pinned commit. Its data jobs (§7, phase 1a) are in the platform at the
+pinned commit (issue 2836; D77); Bathys does not use them yet
+(§contracts/scheduled-jobs).
 
 ### ocean-extension
 
@@ -1841,7 +1843,7 @@ BA-04 §2.
 | Content source | Files in the web repository, reviewed by commit | Locked | ADR-004 |
 | Data store | Tables the `ocean` extension owns, in the platform's Postgres; platform content types where each fits, once they exist | Locked | ADR-014 |
 | Platform language | Python extension on the platform (Python 3.12) | Locked | BA-04 §13.2 |
-| Platform pin | Commit `096aa54ef223` of the platform's `batch-4/public` branch, in `PLATFORM_REF` | Locked (branch); run | D72 |
+| Platform pin | Commit `6963412a0a0a` of the platform's `main` branch, in `PLATFORM_REF` | Locked (branch); run | D72 |
 | Image library | Pillow, approved; no package declares it. It makes the stored sizes of the pictures and, in a build with the site's address set, the share cards | Locked (approval) | D78, D96 |
 | Ground and protected-area tiles | Static files on the site's origin behind a delivery network | Locked | ADR-016 |
 | Daily maps | One data file per day, coloured in the browser; no picture tiles per day | Locked | ADR-016; D95, D96 |
@@ -1961,7 +1963,7 @@ RFC row here.
 | Dependency | State | Needed by | Questions |
 |---|---|---|---|
 | Platform RFC-141, non-text content types: datasets, evidence, artefacts, items, places and events | Accepted 2026-12-23, not built. Extension tables are the bridge (ADR-014). Requirements: `docs/research/findings/2026-12-23-platform-data-types-requirements.md` | Moving `ocean` tables onto the platform | OQ-48, OQ-49 |
-| Platform RFC-141 phase 1a: data jobs, the worker process and run records | Being built in the platform's batch 4, issue 2836 (D77); not at the pinned commit | Any schedule at all (D80); the run records (D54; RFC-001) | OQ-07 |
+| Platform RFC-141 phase 1a: data jobs, the worker process and run records | Built in the platform (issue 2836; D77) and present at the pinned commit; not yet used by Bathys | Any schedule at all (D80); the run records (D54; RFC-001) | OQ-07 |
 | Card kinds contributed by an extension | Not there (run, step 14) | Nothing in V1: a later convenience (D79) | none |
 | An extension's routes outside the files guard | Not there; one setting answers it (§contracts/public-posture); no issue opened | Nothing while the setting is used | none |
 | Platform search over an extension's own records | Not available: the platform indexes podcast items, news items and storylines (`search/two_tier_rows.py:254-262`, `:661-665`, `:433`); an extension's route can call search (`search/capability.py:34`). Read, not run (RFC-012) | Search after V1 | none |
@@ -1970,6 +1972,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.53 · 2026-12-27 · The platform pin moves to `6963412a0a0a` on the platform's `main`: the opening note,
+  §stack and the open-question row on data jobs, which the platform now has and Bathys does not yet use.
 - v0.52 · 2026-12-27 · RFC-020 v0.2: §contracts/page-head, the share picture is a card with its credit;
   §components/web-app, the cards in the build and the share control; §stack, Pillow's use.
 - v0.51 · 2026-12-27 · RFC-020, sharing and search: §contracts/page-head; §components/web-app names the head,
