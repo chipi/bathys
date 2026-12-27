@@ -5,7 +5,7 @@
 > content. The technical reference and RFC-004 were revised separately.
 
 The ADRs were corrected in place because D21 says "The append-only rule applies from the sign-off of the set", and no
-row of the [register](../2026-12-24-owner-decisions.md) records a sign-off.
+row of the register records a sign-off.
 
 ## A. The three ADRs
 

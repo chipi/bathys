@@ -233,6 +233,9 @@ until then it is `false`.
 - The article's `state` is `full` and it has a `line`, so its row in the section shows one.
 - Only a diagram drawn by code needs code, under the name a part gives in `fig`; an explainer needs only its entry
   in `figs`.
+  The names the code draws are `DRAWN` in `web/src/lib/components/science/types.ts`. `layers` and `columns` draw
+  the table of the part that names them: `Place`, `Month` and a column for each depth, or `Depth` and a column for
+  each place, with each temperature written as `−1.5 °C`.
 - The pack and the review are in `{research}/`, committed in the content repository.
 
 ## Verification

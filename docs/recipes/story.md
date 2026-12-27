@@ -100,7 +100,7 @@ every paper a verdict rests on; an abstract may carry a printed claim only when 
 
 One file, `{content}/story/<id>.json`, its id added to its collection in `{content}/order.json`. A rewrite keeps the
 story's id and address. `collection` is one of three ids: `living-under-the-sea`, `the-deep`, `data-stories`. No story is filed under Cousteau: that material is told as feature articles
-(D90, a row of the [owner's decisions](../wip/2026-12-24-owner-decisions.md)), and whether the index keeps a
+(D90), and whether the index keeps a
 Cousteau row that leads to them is open (O105). V1 needs twelve stories
 ([ADR-017](../adr/ADR-017-twelve-stories-cousteau-as-feature-articles.md)). A story that fits no collection is
 reported, not given a new one. Every address linked is opened first, to see that it shows the entry meant.

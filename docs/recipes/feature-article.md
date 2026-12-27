@@ -46,8 +46,8 @@ navigation lists it. Ask for the same fields every time:
 - Corrections to the brief. The premise is often partly wrong; say what is right.
 
 One source of any kind is enough for a fact, a primary source preferred, and an article with a fact that has no
-source is not finished (D11; D-numbers are rows of the
-[owner's decisions](../wip/2026-12-24-owner-decisions.md)). Mark every fact: read (the page was opened), snippet (a
+source is not finished (D11; D-numbers label the
+owner's decisions). Mark every fact: read (the page was opened), snippet (a
 search result only), single (one source). A fact measured on
 another population or place is labelled as such. A 2,000-word article needs a deep note; the first six needed a
 second research pass.

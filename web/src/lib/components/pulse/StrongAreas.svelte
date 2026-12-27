@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { eventAddress } from '#lib/address.ts';
 	import {
 		datasetName,
 		strongAreas,
@@ -55,6 +56,7 @@
 			count: answer.truncated ? answer.count : events.length,
 			state: answer.state,
 			day: shortDay(answer.open_on),
+			baseline: answer.baseline,
 			against: live.against(years(answer.baseline)),
 			records: used,
 			sources: [...new Set(used.map(datasetName))],
@@ -88,7 +90,7 @@
 		{#each events as event (event.id)}
 			<li>
 				<!-- An event's page is one shell the web server answers, so the browser loads it. -->
-				<a href="/atlas/event/{event.id}" data-sveltekit-reload>
+				<a href={eventAddress(event.id, shown?.baseline)} data-sveltekit-reload>
 					<span class="where">{named(event)}</span>
 					<span class="stamp">{facts(event)}</span>
 				</a>

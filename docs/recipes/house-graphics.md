@@ -107,8 +107,8 @@ The served file names no model, tool product or job, and carries no brief and no
 records. The served shape is `schema/graphics.schema.json`, which takes no brief and no check note. A label
 is `[title, text]`; a position `[x, y, …]` in percent is allowed and no release asks for one, since the page shows a
 label as a titled line above the drawing (D113). The mock-up's `{mockup}/data/graphics.json` is not the record any
-more. D-numbers are rows of the
-[owner's decisions](../wip/2026-12-24-owner-decisions.md).
+more. D-numbers label the
+owner's decisions.
 
 What the reader sees (owner, 2026-12-24;
 [ADR-008](../adr/ADR-008-house-illustration-styles.md)): a page never says an illustration is generated and never

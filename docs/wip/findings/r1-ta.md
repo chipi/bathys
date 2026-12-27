@@ -1,7 +1,7 @@
 # Findings, revision 1: the technical reference
 
 > Working note · 2026-12-24 · Reviser of `docs/adr/BA_TA.md` (v0.5 to v0.6). "TA" is that file. D-numbers and
-> O-numbers are rows of the [owner's decisions](../2026-12-24-owner-decisions.md). Nothing was run except the lint,
+> O-numbers are rows of the owner's decisions. Nothing was run except the lint,
 > the document checklist and the strict site build.
 
 ## What was done with each proposal

@@ -1,7 +1,7 @@
 # Findings, revision 2: the ADRs of the pass and nine RFCs
 
 > Working note · 2026-12-24 · Reviser of ADR-003 to ADR-012 and RFC-003, 004, 006, 008, 009, 010, 012, 016 and 018.
-> D-numbers and O-numbers are rows of the [owner's decisions](../2026-12-24-owner-decisions.md). "TA" is
+> D-numbers and O-numbers are rows of the owner's decisions. "TA" is
 > `docs/adr/BA_TA.md`, which another reviser was changing to v0.7 at the same time, as were the mock-up and other
 > documents.
 
@@ -52,7 +52,7 @@ Every ADR gained a Changelog section (D21). Every RFC went up by 0.1.
 | `docs/wip/findings/w2-rfc-a.md` | proposal 5 | Proposes `places[]` (a working note; nothing to change) |
 | `docs/uxs/UXS-004-globe.md` | Layout, Acceptance | "Side panel", "Where the side panel leads", a highlight card with two facts (another reviser may be on it) |
 | `docs/recipes/house-graphics.md` | step 4 | "One record per image, in the image's credit record (RFC-007): the tool, the model": does not say that the served record omits them (D12) or name `house-graphics-records.json` |
-| `docs/wip/2026-12-24-owner-decisions.md` | D17, D18 | "Not yet drawn in the mock-up" and "the mock-up (not yet)": commit `96ba009` has both changes |
+| the decision register | D17, D18 | "Not yet drawn in the mock-up" and "the mock-up (not yet)": commit `96ba009` has both changes |
 
 ## Not read or checked
 

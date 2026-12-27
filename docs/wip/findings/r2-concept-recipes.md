@@ -1,7 +1,7 @@
 # Second revision: the concept documents and the recipes
 
 > Working note · 2026-12-25 · Reviser of BA-00, BA-02, BA-04, the four recipes and three of the skills that mirror
-> them. D and O numbers are rows of the [owner's decisions](../2026-12-24-owner-decisions.md).
+> them. D and O numbers are rows of the owner's decisions.
 
 ## Changed
 

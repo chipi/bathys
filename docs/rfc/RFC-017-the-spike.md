@@ -19,8 +19,8 @@ matter into facts. It goes from a curated file to a page that calls a
 route. It also goes down the riskiest path of V1: a job, derived rows,
 tiles written to a shared directory, routes that serve them and a page
 that is a shell. It answers what RFC-001, RFC-002, RFC-004, RFC-011 and
-RFC-015 cannot answer on paper. D-numbers and O-numbers below are rows of
-the [owner's decisions](../wip/2026-12-24-owner-decisions.md).
+RFC-015 cannot answer on paper. Below, D-numbers
+label the owner's decisions and O-numbers the open questions.
 
 The spike's code is the start of the real app (D23). It is written where the
 web app and the extension live, on the stack of the sister project Orrery

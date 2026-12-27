@@ -11,7 +11,7 @@
 
 [ADR-011](ADR-011-v1-scope.md) sets V1's scope, and states of stories that all eighteen are the goal, with six stories
 and six feature articles first (D38, D39). On 2026-12-25 the owner decided: "Twelve, and Cousteau's shelf becomes
-feature articles" (D90, a row of the [owner's decisions](../wip/2026-12-24-owner-decisions.md)).
+feature articles" (D90, a row of the owner's decisions).
 
 ## Decision
 

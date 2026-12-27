@@ -21,9 +21,8 @@ job runner is handed no run record. The spike ran this and confirmed it
 ([RFC-017](RFC-017-the-spike.md), step 7).
 
 The owner decided that the jobs are the platform's own job definitions and
-write its run records (D54, in the
-[owner's decisions](../wip/2026-12-24-owner-decisions.md), whose numbers are
-cited here). The platform is building its accepted design for data jobs on
+write its run records (D54; D-numbers label the
+owner's decisions). The platform is building its accepted design for data jobs on
 the branch Bathys is pinned to (D77), and until it lands Bathys schedules
 nothing (D80). The question left is what the extension keeps once the
 platform schedules and records its jobs, how a run is repeated safely, how

@@ -13,7 +13,7 @@
 model, and states that drafted prose is "reviewed by the owner before they ship". No shape in `content/` records a
 review by the owner: a written piece records the independent scientific review. Asked whether a release needs the
 owner's mark on each piece, the owner answered: "The independent review is enough" (D102, a row of the
-[owner's decisions](../wip/2026-12-24-owner-decisions.md)).
+owner's decisions).
 
 ## Decision
 

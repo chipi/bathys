@@ -1,6 +1,6 @@
 # RFC-019 — The content store: where content, media and masters live, and how a build gets them
 
-> **Status** · Closed v0.8 into [ADR-020](../adr/ADR-020-content-lives-in-private-repositories.md)  
+> **Status** · Closed v0.9 into [ADR-020](../adr/ADR-020-content-lives-in-private-repositories.md)  
 > **TA anchor** · TA §constraints/hermetic-build · TA §constraints/no-provider-data-in-repo · TA §contracts/curated-files · TA §components/picture-ladder  
 > **Related** · [ADR-004](../adr/ADR-004-curated-content-as-files.md), [ADR-007](../adr/ADR-007-how-a-picture-is-chosen.md), [ADR-019](../adr/ADR-019-content-is-files-in-two-families.md), RFC-016 (development and operations)  
 > **Closes into** · [ADR-020](../adr/ADR-020-content-lives-in-private-repositories.md)  
@@ -347,7 +347,7 @@ What moves, as paths of today:
 | Content | `content/` except the schemas; the source packs and reviews under `docs/research/`; `web/mockup/` except its images; the drawings' generation records; the generated TODO list |
 | Pictures | `web/mockup/img/` and the ignored picture folder |
 | Masters | the masters, at the paths of their served files |
-| Stays public | the schemas, moved to a folder of their own; the engineering research; recipes; the decisions register; interface strings |
+| Stays public | the schemas, moved to a folder of their own; the engineering research; recipes; interface strings |
 
 Slices, each ended by its gate; the public repository stays the only place
 content is written until slice 7:
@@ -389,6 +389,10 @@ kept in two places.
 
 ## Changelog
 
+- v0.9 · 2026-12-27 · The decisions register leaves the public repository for the private content, by
+  the owner's decision after the close (D239): the public documents state what is decided. The table of
+  what stays public no longer lists it, and the open point on the register quoting titles is settled by the
+  move.
 - v0.8 · 2026-12-27 · Closed into ADR-020 at its gates: the drills ran, the public history was rewritten, and
   every workflow is green on the rewritten head.
 

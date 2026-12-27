@@ -1,3 +1,5 @@
+const MADE_UP = 'A made-up reef, not a measurement';
+
 export const science = {
 	name: 'Science',
 	title: 'Science · Bathys',
@@ -108,7 +110,7 @@ export const science = {
 		lit: 'lights on: the shadow fades'
 	},
 	weeks: {
-		made: 'A made-up reef, not a measurement',
+		made: MADE_UP,
 		hotspot: 'HotSpot',
 		starts: (above: number) => `Adding starts, ${above} °C above`,
 		month: (at: number) => `Hottest usual month, ${at} °C`,
@@ -124,13 +126,90 @@ export const science = {
 			holds: number;
 			fall: number[];
 			marks: number[];
+		}) => {
+			const settled = n.temperatures.length;
+			return [
+				`${MADE_UP}.`,
+				`The hottest usual month is ${n.month} °C, and heat adds up from ${n.starts} °C.`,
+				`Sea temperature of weeks 1 to ${settled}: ${n.temperatures.join(', ')} °C` +
+					(settled < n.weeks ? `, then ${n.temperatures.at(-1)} °C to week ${n.weeks}.` : '.'),
+				n.peak
+					? `Degree heating weeks at the end of weeks 1 to ${n.rise.length}: ${n.rise.join(', ')}.`
+					: `Degree heating weeks stay at 0 to the end of week ${n.weeks}.`,
+				n.peak && n.holds > n.rise.length
+					? `They stay at ${n.peak} to the end of week ${n.holds}.`
+					: '',
+				n.fall.length
+					? `At the end of weeks ${n.holds + 1} to ${n.weeks}: ${n.fall.join(', ')}.`
+					: '',
+				n.marks.length ? `Lines mark ${n.marks.join(' and ')} degree heating weeks.` : ''
+			]
+				.filter(Boolean)
+				.join(' ');
+		}
+	},
+	window: {
+		sky: 'sky',
+		mirror: 'mirror',
+		window: (width: number) => `Snell’s window, about ${width} degrees`,
+		floor: 'sea floor',
+		summary: (n: {
+			index: number;
+			width: number;
+			times: string;
+			heights: number[];
+			under: number[];
 		}) =>
-			`The hottest usual month is ${n.month} °C, and heat adds up from ${n.starts} °C. ` +
-			`Sea temperature of weeks 1 to ${n.temperatures.length}: ${n.temperatures.join(', ')} °C, ` +
-			`then ${n.temperatures.at(-1)} °C to week ${n.weeks}. ` +
-			`Degree heating weeks at the end of weeks 1 to ${n.rise.length}: ${n.rise.join(', ')}. ` +
-			`They stay at ${n.peak} to the end of week ${n.holds}. ` +
-			`At the end of weeks ${n.holds + 1} to ${n.weeks}: ${n.fall.join(', ')}. ` +
-			`Lines mark ${n.marks.join(' and ')} degree heating weeks.`
+			`Worked out by the rule of refraction for flat water with a refractive index of ${n.index}. ` +
+			`The window is about ${n.width} degrees across, and its circle on the surface is ` +
+			`${n.times} times as wide as the eye is deep. ` +
+			`Light from a sun ${n.heights.join(', ')} degrees above the horizon travels in the water ` +
+			`at ${n.under.join(', ')} degrees from the vertical. ` +
+			`A line of sight outside the window reflects off the surface and ends on the sea floor.`
+	},
+	curves: {
+		only: (nm: number) => `Blue light only (${nm} nm)`,
+		water: (coastal: boolean, type: string) => `${coastal ? 'Coastal' : 'Open ocean'} type ${type}`,
+		key: (name: string, end: number) => `${name}: 1% at ${end} m`,
+		share: 'Share left',
+		depth: 'Depth, m',
+		summary: (n: {
+			wavelength: number;
+			at: number;
+			waters: { name: string; end: number; share: number }[];
+		}) =>
+			`Calculated for blue light only, at ${n.wavelength} nm, not all of the sun’s energy, ` +
+			`from the values that define each water type. ` +
+			n.waters
+				.map((w) => `${w.name}: ${w.share}% is left at ${n.at} m and 1% at ${w.end} m. `)
+				.join('') +
+			`The water is taken to be the same all the way down.`
+	},
+	lamps: {
+		beside: 'Lamp by the lens',
+		aside: 'Lamp to the side',
+		camera: 'camera',
+		lamp: 'lamp',
+		subject: 'subject',
+		both: 'lit and seen: specks can shine',
+		summary:
+			'Two views from above, drawn from the shapes of a beam and a view, not measured and not to ' +
+			'scale. With the lamp beside the lens, the two overlap from just in front of the lens. With ' +
+			'the lamp to the side they first overlap farther out, and the specks close to the lens stay ' +
+			'unlit.'
+	},
+	profile: {
+		temperature: 'Temperature, °C',
+		depth: 'Depth, m',
+		summary: (all: { name: string; readings: [string | null, string][] }[]) =>
+			'Drawn from the table of temperatures, with its points joined by straight lines. ' +
+			all
+				.map(
+					(s) =>
+						`${s.name}: ` +
+						s.readings.map(([d, t]) => `${d ? `${d} m` : 'surface'} ${t}`).join(', ') +
+						'.'
+				)
+				.join(' ')
 	}
 } as const;

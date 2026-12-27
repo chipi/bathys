@@ -4,8 +4,8 @@
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
-> A line that says "open", "proposed" or "not in the mock-up" is not verified. D-numbers are answered rows of the
-> [owner's decisions](../wip/2026-12-24-owner-decisions.md); O-numbers are its open rows.
+> A line that says "open", "proposed" or "not in the mock-up" is not verified. D-numbers label the owner's answered
+> decisions, O-numbers the open questions.
 
 IA holds what is true about the shape of Bathys across every UXS: which
 surfaces exist, how they connect, where persistent chrome lives, and the

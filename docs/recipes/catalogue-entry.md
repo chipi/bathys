@@ -42,8 +42,8 @@ is the most prominent of its kind first (the curated-not-bulk rule in the build 
 
 Every fact in an entry has a source. One source of any kind is enough, a primary source preferred (D11, "One of any
 kind. Primary preferred. Don't drop anything we added to mockup"). An entry with a fact that has no source is not
-finished: a release build fails on it (D99; TA §constraints/every-fact-has-a-source). D-numbers and O-numbers are rows
-of the [owner's decisions](../wip/2026-12-24-owner-decisions.md).
+finished: a release build fails on it (D99; TA §constraints/every-fact-has-a-source). D-numbers label
+the owner's decisions, O-numbers the open questions.
 
 ### 2. Write the file
 

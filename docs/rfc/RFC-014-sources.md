@@ -16,8 +16,8 @@ and whether its terms let Bathys show it. [BA-03](../concept/BA-03-data-catalog.
 holds the catalogue and the rights; TA §contracts holds the tables and the
 routes. This RFC joins them for V1 and sets out what is missing.
 
-D-numbers and O-numbers are rows of the
-[owner's decisions](../wip/2026-12-24-owner-decisions.md).
+D-numbers label the owner's decisions,
+O-numbers the open questions.
 
 The mock-up's values are samples. "Real data in V1" means a source is
 chosen, its terms allow showing it, and a table and a way to the page

@@ -14,7 +14,8 @@
 			"h": "Part 1",
 			"ps": [
 				"A made-up paragraph, number 1."
-			]
+			],
+			"fig": "window"
 		},
 		{
 			"h": "Part 2",
@@ -26,7 +27,36 @@
 			"h": "Part 3",
 			"ps": [
 				"A made-up paragraph, number 3."
-			]
+			],
+			"head": [
+				"Depth",
+				"Made-up warm water (1°N, 1°E)",
+				"Made-up cold water (2°S, 2°E)"
+			],
+			"cases": [
+				[
+					"Surface",
+					"22.0 °C",
+					"−1.0 °C"
+				],
+				[
+					"200 m",
+					"11.0 °C",
+					"1.0 °C"
+				],
+				[
+					"1,000 m",
+					"6.0 °C",
+					"0.5 °C"
+				],
+				[
+					"4,000 m",
+					"2.0 °C",
+					"−0.5 °C"
+				]
+			],
+			"note": "Made-up temperatures.",
+			"fig": "columns"
 		},
 		{
 			"h": "Part 4",
@@ -67,5 +97,19 @@
 		"picture": "reef-photo",
 		"alt": "A reef",
 		"caption": "A draft's caption"
+	},
+	"figs": {
+		"columns": {
+			"alt": "A made-up description of the made-up figure columns.",
+			"marks": [],
+			"keys": [],
+			"caption": "A made-up caption under the made-up figure columns."
+		},
+		"window": {
+			"alt": "A made-up description of the made-up figure window.",
+			"marks": [],
+			"keys": [],
+			"caption": "A made-up caption under the made-up figure window."
+		}
 	}
 }

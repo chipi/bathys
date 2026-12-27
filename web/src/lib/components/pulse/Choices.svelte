@@ -2,9 +2,11 @@
 	interface Props {
 		name: string;
 		choices: { href: string; label: string; chosen: boolean }[];
+		// For a page the router cannot draw by itself, which the browser then loads.
+		reload?: boolean;
 	}
 
-	let { name, choices }: Props = $props();
+	let { name, choices, reload = false }: Props = $props();
 </script>
 
 <div class="choices" role="group" aria-label={name}>
@@ -12,6 +14,7 @@
 		<a
 			href={choice.href}
 			aria-current={choice.chosen ? 'true' : undefined}
+			data-sveltekit-reload={reload ? '' : undefined}
 			data-sveltekit-replacestate
 			data-sveltekit-reset="false">{choice.label}</a
 		>

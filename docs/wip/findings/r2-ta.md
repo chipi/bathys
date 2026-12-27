@@ -2,7 +2,7 @@
 
 > Working note · 2026-12-25 · Reviser of `docs/adr/BA_TA.md` (v0.6 to v0.7, "TA") and
 > `docs/rfc/RFC-014-sources.md` (v0.1 to v0.2). D-numbers and O-numbers are rows of the
-> [owner's decisions](../2026-12-24-owner-decisions.md). "Review" is the
+> owner's decisions. "Review" is the
 > [independent review](../../research/2026-12-24-advisor-review-definition-set.md). Other revisers were working while
 > this was written, so a row under "Now disagrees elsewhere" may already be repaired.
 

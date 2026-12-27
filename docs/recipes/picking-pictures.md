@@ -19,8 +19,8 @@ and write down why. It applies to every catalogue entry and to the photographs i
 Rights come first and are a separate question: a picture that fails the licence check is never a candidate. A
 picture licensed for non-commercial use is a candidate: it is shown, marked on its credit line and recorded, so that
 all can be removed in one pass if Bathys ever takes money (D16, "Shown, marked, each recorded"). Whether a picture
-whose licence also forbids cropping is shown, and whether non-commercial videos are, is open (O70). D-numbers and
-O-numbers are rows of the [owner's decisions](../wip/2026-12-24-owner-decisions.md).
+whose licence also forbids cropping is shown, and whether non-commercial videos are, is open (O70). D-numbers label
+the owner's decisions, O-numbers the open questions.
 
 ## The owner's own photographs
 

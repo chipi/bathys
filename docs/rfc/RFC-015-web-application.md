@@ -22,8 +22,8 @@ Atlas entry a page of its own shown as the panel on its catalogue, its
 feature article at `/atlas/{kind}/{id}/story` (D3). V1 is in English (D1).
 It has no `/lab`: the two instruments sit inside Science (D44). Science is an
 encyclopedia of science sections and science articles (D60).
-D-numbers and O-numbers are rows of the
-[owner's decisions](../wip/2026-12-24-owner-decisions.md).
+D-numbers label the owner's decisions,
+O-numbers the open questions.
 
 Open: how files become pages, how one entry is both, what the address
 holds when the browser stores nothing, how a panel behaves before its

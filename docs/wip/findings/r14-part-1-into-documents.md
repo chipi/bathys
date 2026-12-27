@@ -1,7 +1,7 @@
 # Revision 14: Part 1 as built, and D106 to D118, into the documents
 
 **Date:** 2026-12-26. The documents brought to Part 1 as built at commit `102ef95` and to the
-[register](../2026-12-24-owner-decisions.md) up to D118. Order of authority: a D row, then the code and what ran, then
+register up to D118. Order of authority: a D row, then the code and what ran, then
 [TA](../../adr/BA_TA.md). Only `docs/` and `mkdocs.yml` were changed by this pass. The Science Lens was committed
 (`102ef95`) while the pass ran; the documents say it is built, and not that Part 1 is done.
 

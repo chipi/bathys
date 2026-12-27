@@ -1,7 +1,7 @@
 # Revision 8: the spike's findings folded into six RFCs
 
 **Date:** 2026-12-25. Sources: TA v0.12, the eight spike notes, [the list left by revision 7](r7-spike-into-ta.md), the
-[register](../2026-12-24-owner-decisions.md) to D81 and the code in `ocean/`, `web/src/` and `stack/`. No code was
+register to D81 and the code in `ocean/`, `web/src/` and `stack/`. No code was
 run or changed.
 
 ## What changed

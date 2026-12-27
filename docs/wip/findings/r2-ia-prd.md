@@ -2,7 +2,7 @@
 
 > Working note · 2026-12-25 · Reviser of `docs/uxs/BA_IA.md` (v0.7 to v0.8), `docs/prd/BA_PA.md` (v0.3 to v0.4) and
 > `docs/prd/PRD-001` to `PRD-007` (each v0.1 to v0.2). D-numbers and O-numbers are rows of the
-> [owner's decisions](../2026-12-24-owner-decisions.md). "The review" is the
+> owner's decisions. "The review" is the
 > [independent review](../../research/2026-12-24-advisor-review-definition-set.md). Run: the lint, the document
 > checklist and the strict site build. No page was opened in a browser.
 

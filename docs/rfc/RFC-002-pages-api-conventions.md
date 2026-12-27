@@ -20,8 +20,8 @@ from a route (D8). A day's map comes as one data file per day, coloured in the
 browser, which also gives the value under the cursor (D95, replacing D14 for
 data that may be passed on in raw form). Protected-area outlines are the
 one exception: they are static tiles (D15). That makes payload size and
-caching part of the contract, not a later tuning. D-numbers are rows of the
-[owner's decisions](../wip/2026-12-24-owner-decisions.md).
+caching part of the contract, not a later tuning. D-numbers label the
+owner's decisions.
 
 Paths to platform code below are relative to `src/podcast_scraper/` in
 the platform repository at commit `d518d9317`. They are readings, not

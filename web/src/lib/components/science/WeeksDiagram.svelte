@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { science } from '#lib/strings/index.ts';
-	import { ALERTS, COUNTS_FROM, days, EXAMPLE, stress, weekEnds } from './weeks.ts';
+	import { COUNTS_FROM, course, days, EXAMPLE, stress } from './weeks.ts';
 
 	let { alt, caption }: { alt: string; caption: string } = $props();
 
@@ -8,32 +8,19 @@
 	const { month, weeks } = EXAMPLE;
 	const starts = month + COUNTS_FROM;
 	const all = stress(days(weeks), month);
-	const ends = weekEnds(all).map((end) => end.dhw);
-	const peak = Math.max(...ends);
-	const marks = ALERTS.map(([from]) => from)
-		.filter((from) => from <= peak)
-		.sort((a, b) => a - b);
-
-	// The last week before the temperature holds one value to the end.
-	const settled = weeks.findLastIndex((t) => t !== weeks.at(-1)) + 1;
-	const stated = words.summary({
-		month,
-		starts,
-		temperatures: weeks.slice(0, settled + 1),
-		weeks: weeks.length,
-		rise: ends.slice(0, ends.indexOf(peak) + 1),
-		peak,
-		holds: ends.lastIndexOf(peak) + 1,
-		fall: ends.slice(ends.lastIndexOf(peak) + 1),
-		marks
-	});
+	const told = course(weeks, month);
+	const { marks } = told;
+	const stated = words.summary({ ...told, month, starts });
 
 	// Drawn 360 units wide, a phone's column, so that its labels need no scrolling there.
 	const W = 360;
 	const L = 34;
 	const R = 8;
 	const x = (day: number) => L + ((W - L - R) * day) / all.length;
-	const sea = (t: number) => 42 + ((30.5 - t) / 3.5) * 168;
+	const warmest = Math.max(...weeks);
+	const top = Math.max(warmest, starts) + 0.5;
+	const bottom = Math.floor(Math.min(month, ...weeks));
+	const sea = (t: number) => 42 + ((top - t) / (top - bottom)) * 168;
 	const sum = (dhw: number) => 252 + ((10 - dhw) / 10) * 150;
 
 	const steps = weeks
@@ -41,7 +28,7 @@
 		.join('');
 	// What stands above the hottest usual month, as one block a week.
 	const hot = weeks.flatMap((t, k) =>
-		t > month ? [{ k, t, counts: t - month >= COUNTS_FROM }] : []
+		t > month ? [{ k, t, counts: all[k * 7].hotspot >= COUNTS_FROM }] : []
 	);
 	const curve = `M${x(0)} ${sum(0)}${all.map((d, k) => `L${x(k + 1)} ${sum(d.dhw)}`).join('')}`;
 	const labelled = [1, 4, 8, 12, 16, 20];
@@ -59,13 +46,14 @@
 				class={['wf-hot', counts && 'counts']}
 			/>
 		{/each}
-		{#each [month, starts, 30] as t (t)}
+		{#each [...new Set([month, starts, warmest])] as t (t)}
 			<text x={L - 5} y={sea(t) + 4} text-anchor="end" class="wf-ax">{t}°</text>
 		{/each}
 		<line x1={L} x2={W - R} y1={sea(month)} y2={sea(month)} class="wf-month" />
 		<line x1={L} x2={W - R} y1={sea(starts)} y2={sea(starts)} class="wf-starts" />
 		<path d={steps} class="wf-sea" />
-		<text x={x(31)} y={sea(30) - 9} text-anchor="middle" class="wf-l wf-l-hot">{words.hotspot}</text
+		<text x={x(31)} y={sea(warmest) - 9} text-anchor="middle" class="wf-l wf-l-hot"
+			>{words.hotspot}</text
 		>
 		<text x={W - R} y={sea(starts) - 7} text-anchor="end" class="wf-l wf-l-starts">
 			{words.starts(COUNTS_FROM)}
@@ -82,10 +70,10 @@
 		<path d={curve} class="wf-curve" />
 
 		{#each weeks.keys() as k (k)}
-			<line x1={x(k * 7 + 3.5)} x2={x(k * 7 + 3.5)} y1={sum(0)} y2={sum(0) + 4} class="wf-base" />
+			<line x1={x(k * 7 + 7)} x2={x(k * 7 + 7)} y1={sum(0)} y2={sum(0) + 4} class="wf-base" />
 		{/each}
 		{#each labelled as week (week)}
-			<text x={x(week * 7 - 3.5)} y={sum(0) + 19} text-anchor="middle" class="wf-ax">{week}</text>
+			<text x={x(week * 7)} y={sum(0) + 19} text-anchor="middle" class="wf-ax">{week}</text>
 		{/each}
 		<text x={x(all.length / 2)} y={sum(0) + 37} text-anchor="middle" class="wf-ax"
 			>{words.week}</text
@@ -108,6 +96,13 @@
 		font: 13px var(--mono-font);
 		fill: var(--muted);
 	}
+	/* On the narrowest phones the drawing shrinks to 0.8 of its units. */
+	@media (max-width: 400px) {
+		.wf-l,
+		.wf-ax {
+			font-size: 15px;
+		}
+	}
 	.wf-l-hot {
 		fill: #ffb09a;
 	}
@@ -121,7 +116,7 @@
 		fill: rgba(255, 122, 89, 0.22);
 	}
 	.wf-hot.counts {
-		fill: rgba(255, 122, 89, 0.55);
+		fill: rgba(255, 122, 89, 0.6);
 	}
 	.wf-month {
 		stroke: #9db3bf;
@@ -138,11 +133,11 @@
 		stroke-width: 1.6;
 	}
 	.wf-mark {
-		stroke: rgba(255, 255, 255, 0.28);
+		stroke: rgba(255, 255, 255, 0.36);
 		stroke-dasharray: 3 3;
 	}
 	.wf-base {
-		stroke: rgba(255, 255, 255, 0.3);
+		stroke: rgba(255, 255, 255, 0.36);
 	}
 	.wf-curve {
 		fill: none;

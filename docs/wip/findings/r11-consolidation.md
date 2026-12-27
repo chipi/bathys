@@ -1,7 +1,7 @@
 # Revision 11: the consolidation
 
 **Date:** 2026-12-25. One pass over the technical set, on the owner's instruction to consolidate the documents and
-eliminate contradictions. Order of authority: a D row of the [register](../2026-12-24-owner-decisions.md), then the
+eliminate contradictions. Order of authority: a D row of the register, then the
 code and what ran, then TA, then accepted ADRs, then RFCs, then notes. No code, schema, workflow or mock-up file was
 changed. Nothing is committed.
 

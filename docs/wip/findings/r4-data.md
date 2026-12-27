@@ -1,6 +1,6 @@
 # Fourth revision, the data side: D29 to D57
 
-**Date:** 2026-12-25. The [owner's answers](../2026-12-24-owner-decisions.md) D29 to D57 where they touch the
+**Date:** 2026-12-25. The owner's answers D29 to D57 where they touch the
 technical reference and RFC-001, RFC-002, RFC-003, RFC-011 and RFC-014.
 
 ## Changes

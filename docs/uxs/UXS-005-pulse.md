@@ -1,6 +1,6 @@
 # UXS-005 — Pulse and an event's page
 
-> **Status** · Draft v0.7 · 2026-12-27  
+> **Status** · Draft v0.8 · 2026-12-27  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/pulse.html`, `event.html`, `mockup.js`,
 > `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/pulse · IA §url-structure · IA §shell-regions · IA §state-persistence ·
@@ -212,10 +212,21 @@ part of this has been verified against the mock-up, which draws neither.
   axis; dates under both (the first and the last alone below 600px); a line saying what the two are; then the state
   mark, the last drawn day and the dataset's short name. An event still on is drawn to the day a week back, and says
   so. A day not held is a gap. Then the stamp and source of the page. No verification, corrections or related box.
-- No baseline switch on an event's page: the page shows the baseline its event was detected against.
+- An event's page has the switch "Measured against" under "Day by day", or under the rows where no day is drawn,
+  above the stamp: the same two pills as Pulse's, the chosen one pressed, 36px high and 44px on a phone, with no
+  sentence under it. The chosen baseline is the one `baseline` names in the address, else the event's own. Every row,
+  sentence, chart and the area's name are those of one event: the other pill leads to the counterpart under that
+  baseline, a page of its own, and an address that names the other baseline goes there.
+- With no counterpart, the other baseline's page is the breadcrumb, "Ocean event", one sentence ("No strong heatwave
+  area in the" ocean region "matches this one against the" years "average.") and the switch: no figure, chart or
+  stamp.
+- A strong area's link on Pulse and the breadcrumb back keep the chosen baseline in the address; the default adds
+  nothing to it.
 
 ## Changelog
 
+- v0.8 · 2026-12-27 · "As built": the baseline switch on an event's page, the sentence where the other baseline has no
+  counterpart, and the baseline kept in the links to and from it (D37, D59).
 - v0.7 · 2026-12-27 · "As built": Pulse's baseline switch and its sentence, strong areas named by ocean region, and
   the day chart of an event.
 - v0.6 · 2026-12-26 · A figure, a chart and the list of strong areas name the dataset by its short name; the citation and

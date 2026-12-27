@@ -15,6 +15,12 @@ export function storyAddress(id: string): string {
 	return `/stories/${id}`;
 }
 
+// The reader's heatwave baseline travels in the address; absent means 1982-2011.
+export function eventAddress(id: string, baseline?: string): string {
+	const against = baseline && baseline !== '1982-2011' ? `?baseline=${baseline}` : '';
+	return `/atlas/event/${id}${against}`;
+}
+
 export function featureAddress(placeId: string): string {
 	return `${entryAddress('place', placeId)}/story`;
 }

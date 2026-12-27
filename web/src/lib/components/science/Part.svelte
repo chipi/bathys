@@ -1,12 +1,34 @@
 <script lang="ts">
+	import type { Component } from 'svelte';
 	import { science as words } from '#lib/strings/index.ts';
 	import BelowDiagram from './BelowDiagram.svelte';
+	import ColumnsDiagram from './ColumnsDiagram.svelte';
+	import CurvesDiagram from './CurvesDiagram.svelte';
 	import Explainer from './Explainer.svelte';
-	import type { PartView } from './types.ts';
+	import LampsDiagram from './LampsDiagram.svelte';
+	import LayersDiagram from './LayersDiagram.svelte';
+	import type { Drawn, PartView } from './types.ts';
 	import WeeksDiagram from './WeeksDiagram.svelte';
+	import WindowDiagram from './WindowDiagram.svelte';
 	import YearDiagram from './YearDiagram.svelte';
 
 	let { part }: { part: PartView } = $props();
+
+	// A diagram may draw from the part's own table.
+	type Diagram = Component<{ alt: string; caption: string; table: PartView['table'] }>;
+	const DIAGRAMS: Record<Drawn, Diagram> = {
+		year: YearDiagram,
+		below: BelowDiagram,
+		weeks: WeeksDiagram,
+		window: WindowDiagram,
+		curves: CurvesDiagram,
+		lamps: LampsDiagram,
+		layers: LayersDiagram,
+		columns: ColumnsDiagram
+	};
+	const Coded = $derived(
+		part.figure && part.figure.type !== 'explainer' ? DIAGRAMS[part.figure.type] : null
+	);
 </script>
 
 {#snippet quotation([text, who]: [string, string])}
@@ -56,13 +78,9 @@
 		{#if part.table.note}<p class="stamp">{part.table.note}</p>{/if}
 	{/if}
 	{#if part.quote && part.quoteAfter === null}{@render quotation(part.quote)}{/if}
-	{#if part.figure?.type === 'year'}
-		<YearDiagram alt={part.figure.alt} caption={part.figure.caption} />
-	{:else if part.figure?.type === 'below'}
-		<BelowDiagram alt={part.figure.alt} caption={part.figure.caption} />
-	{:else if part.figure?.type === 'weeks'}
-		<WeeksDiagram alt={part.figure.alt} caption={part.figure.caption} />
-	{:else if part.figure?.type === 'explainer'}
+	{#if part.figure?.type === 'explainer'}
 		<Explainer figure={part.figure} />
+	{:else if part.figure && Coded}
+		<Coded alt={part.figure.alt} caption={part.figure.caption} table={part.table} />
 	{/if}
 </section>

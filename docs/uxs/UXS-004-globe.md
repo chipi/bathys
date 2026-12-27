@@ -1,6 +1,6 @@
 # UXS-004 — Globe
 
-> **Status** · Draft v0.9 · 2026-12-27  
+> **Status** · Draft v0.10 · 2026-12-27  
 > **Visual fidelity** · Verified against prototype: here the built page at `/globe`, in headless Chromium with software
 > rendering at 320, 390, 900, 1280 and 1600 px. Not checked on a phone or in another browser. The mock-up's Globe
 > draws more than this and differs.  
@@ -98,7 +98,7 @@ below 900px: one column
 | Card | 360px wide on the card ground, hairline border, 14px corners, placed in a corner of the stage above the time bar that leaves its point uncovered, the bottom of the start side first, or of the end side where the legend column holds the start side. In order: one picture across the width at 16:9, cropped to fill; the kind in mono capitals in its colour with a 10px dot; the name in the display family at 1.5rem; one line in the card line colour; the primary button "Open in the Atlas". A 34px square close button lies over the top right. A place with no picture starts at its kind. |
 | Card below 700px | Across the screen less 8px each side, under half the screen high, picture at 21:9, close button 44px; at the foot or the top, whichever misses its point. |
 | Panel over the Globe | The entry's panel of UXS-002 as it is, at the right edge, full height, 520px wide (the whole screen below 600px), over the panel scrim. In its overview, above "Here today", a link "Open the full page". The card waits under it. |
-| Credit line | Names at the foot in 0.6rem `--muted`, each linked to its full wording on Sources and credits or to its provider: the base map's makers where one is held, CesiumJS, then About and Privacy. From 900px EOX's credit stands in full on the map, as EOX asks: “EOxCloudless <https://cloudless.eox.at> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)”. At 899px and under, the one-column layout, it is the short name "EOxCloudless": EOX exempts compact mobile layouts, the full words would take a third row under the time bar, and they stay on Sources and credits (D234). The line breaks between two names and never inside one. |
+| Credit line | Names at the foot in 0.6rem `--muted`, each linked to its full wording on Sources and credits or to its provider: the base map's makers where one is held, CesiumJS, then About and Privacy. From 900px EOX's credit stands in full on the map, as EOX asks: “EOxCloudless <https://cloudless.eox.at> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)”. At 899px and under, the one-column layout, it is the short name "EOxCloudless": EOX exempts compact mobile layouts, the full words would take a third row under the time bar, and they stay on Sources and credits (D234). The line breaks between two names and never inside one. Below 900px it has at most two rows, each 2.4 times the type size high, at the foot of the page's first block; while a layer is on, the time bar ends where the first row begins, and the room for that comes from above the globe, which stands 16px higher and keeps its size. |
 | In the globe's place | Where the globe cannot be drawn: a sentence saying why, "Try again" where that can help, the day as a flat map (equirectangular, land in plain grey) while a layer is on, then the places listed by side of the globe, each a link with its kind in words. The switches, legend, read-out and time bar stay; the view controls and base-map credits are absent. It scrolls in the stage from 900px, with the page below. |
 
 ## Component states
@@ -129,7 +129,8 @@ The state mark (current, late) stands on the newest day held only: an older day 
 - With reduced motion the views cut instead of flying.
 - A sea square can be read by pointer only.
 - On a phone the controls are at least 44px; the names in the credit line and the link to the source file are smaller.
-  A name in the credit line has its line, 2.4 times its type size, and a few pixels more to touch.
+  A name in the credit line has its line, 2.4 times its type size, and a few pixels more to touch, and nothing lies
+  over it: the whole height of the name takes the touch.
 - No horizontal page scroll from 320px.
 
 ## Acceptance criteria
@@ -143,6 +144,8 @@ The state mark (current, late) stands on the newest day held only: an older day 
 - [ ] The base map's credit names are on screen wherever the base map is.
 - [ ] From 900px EOX's credit on the map is its full wording; at 899px and under it is the short name (D234).
 - [ ] The credit line is at most two rows at every width.
+- [ ] From 320 to 430px, with a layer on and off, a touch at the top, middle or bottom of any name in the credit line
+  reaches that name.
 - [ ] A card shows at most one picture, the kind, the name, one line and one button.
 - [ ] "Open in the Atlas" shows the panel of UXS-002 over the Globe and leaves the view, day, layer and card as they
   were.
@@ -151,6 +154,8 @@ The state mark (current, late) stands on the newest day held only: an older day 
 
 ## Changelog
 
+- v0.10 · 2026-12-27 · Below 900px the time bar no longer lies over the first row of the credit line, where it took
+  the touches on the upper part of each name; the globe stands 16px higher while a layer is on.
 - v0.9 · 2026-12-27 · The credit line holds EOX's full wording from 900px and its short name at 899px and under, where
   v0.8 held the short name at every width (D234).
 - v0.8 · 2026-12-26 · The legend and the read-out name the dataset by its short name; the citation and licence are in a

@@ -1,7 +1,7 @@
 # Findings: wave 2, PRD-001 to PRD-004
 
 **Date:** 2026-12-24. G is a gap, D is drift between two named sources, C is a challenge. "Register" is
-[the owner's decisions](../2026-12-24-owner-decisions.md). Mock-up paths are under `web/mockup/`. Everything here is
+the owner's decisions. Mock-up paths are under `web/mockup/`. Everything here is
 from reading the files; no page was opened in a browser.
 
 ## PRD-001 Globe

@@ -17,9 +17,8 @@ Each item below is a heading. Its name is the last part of its anchor.
 The first release is V1: what the mock-up shows, one release built in
 three parts (owner, 2026-12-24; D20). It goes public in English (D1),
 without guided tours (D18). Where this document names something the
-mock-up does not show, it says so. D-numbers are answered rows of the
-[owner's decisions](../wip/2026-12-24-owner-decisions.md); O-numbers are
-its open rows.
+mock-up does not show, it says so. D-numbers label the owner's answered
+decisions, O-numbers the open questions.
 
 ## audiences
 

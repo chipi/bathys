@@ -1,7 +1,7 @@
 # r4: the product documents brought to D23 to D57
 
 2026-12-25. Files: IA, PA, PRD-001 to PRD-007, ADR-003 to ADR-012, BA-00, BA-02. Source: the "Answered" table of the
-[owner's decisions](../2026-12-24-owner-decisions.md).
+owner's decisions.
 
 ## Changed
 

@@ -1,6 +1,6 @@
 # Fourth revision, RFCs and recipes: D29 to D57 written in
 
-**Date:** 2026-12-25. From the [owner's decisions](../2026-12-24-owner-decisions.md). Cross-checked against TA v0.9
+**Date:** 2026-12-25. From the owner's decisions. Cross-checked against TA v0.9
 as it stood at the end of this pass.
 
 ## Changes

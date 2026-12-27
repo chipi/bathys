@@ -16,7 +16,7 @@ source yet. The owner has settled each: the files are the only home of what has 
 the catalogue and per piece in writing (D83); while building, pages show unsourced entries and a release refuses them
 (D99); the shared shape splits into two families (D100, D101); an entry may say that an end year or a position is not
 known, and why (D107, D108); and a drawing's labels need no position (D113). D-numbers are rows of the
-[owner's decisions](../wip/2026-12-24-owner-decisions.md).
+owner's decisions.
 
 ## Decision
 

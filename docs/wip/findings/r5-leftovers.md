@@ -1,6 +1,6 @@
 # Fifth revision: the corrections left over from the fourth
 
-**Date:** 2026-12-25. From the [owner's decisions](../2026-12-24-owner-decisions.md), D1 to D59.
+**Date:** 2026-12-25. From the owner's decisions, D1 to D59.
 
 ## Changes
 
@@ -33,7 +33,7 @@
 | `docs/uxs/BA_IA.md` | url-structure, "State carried in a query" | lists `img`, `hero` and `lens`; no baseline (D59) |
 | `docs/rfc/index.md` | version cells | RFC-002 v0.3, RFC-007 v0.7, RFC-014 v0.3, RFC-015 v0.4; now v0.4, v0.8, v0.4, v0.5 |
 | `docs/rfc/RFC-001-scheduled-jobs-and-run-record.md` | §5, last paragraph | "How far back the other sources are loaded is not decided": true, without O96 |
-| `docs/wip/2026-12-24-owner-decisions.md` | Open | has no row for O96 or O97 yet |
+| the decision register | Open | has no row for O96 or O97 yet |
 
 ## Not read or checked
 

@@ -1,7 +1,7 @@
 # Prose alignment: independent review of the proposal
 
 > Review of [the proposal](2026-12-25-prose-alignment-proposal.md) against the uncommitted diff, the cited pages and
-> rows D106 to D112 of the [owner's decisions](../wip/2026-12-24-owner-decisions.md). 25 December 2026. Pages are read
+> rows D106 to D112 of the owner's decisions. 25 December 2026. Pages are read
 > live that day unless a row says otherwise. Verdict: not ready to commit until the required changes are made.
 
 Verdicts: SUPPORTED, OVERSTATES, WRONG, UNSUPPORTED, STYLE. A row is one change or one group of identical changes.

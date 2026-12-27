@@ -15,6 +15,12 @@
 			"marks": [],
 			"keys": [],
 			"caption": "A made-up caption under the made-up weeks."
+		},
+		"layers": {
+			"alt": "A made-up description of the made-up figure layers.",
+			"marks": [],
+			"keys": [],
+			"caption": "A made-up caption under the made-up figure layers."
 		}
 	},
 	"parts": [
@@ -35,7 +41,35 @@
 			"h": "Part 3",
 			"ps": [
 				"A made-up paragraph, number 3."
-			]
+			],
+			"head": [
+				"Place",
+				"Month",
+				"At the surface",
+				"At 50 m",
+				"At 100 m",
+				"At 200 m"
+			],
+			"cases": [
+				[
+					"Made-up north water (0°N, 0°E)",
+					"March",
+					"21.0 °C",
+					"20.0 °C",
+					"17.0 °C",
+					"9.0 °C"
+				],
+				[
+					"The same place",
+					"September",
+					"24.0 °C",
+					"18.0 °C",
+					"15.0 °C",
+					"9.0 °C"
+				]
+			],
+			"note": "Made-up temperatures.",
+			"fig": "layers"
 		},
 		{
 			"h": "Part 4",

@@ -167,10 +167,8 @@ reference for every screen.
 On 2026-12-24 the owner amended D2: V1 is everything the mock-up shows,
 not thin slices (ADR-011). It is one V1 and one release, built in three
 parts (D20): the static site, then the data side, then the Globe. Where this
-package names slice 1 or slice 2, read the part of V1 it describes. The
-owner's answers, D1 to D118, are recorded in
-`docs/wip/2026-12-24-owner-decisions.md`, and this package cites them by
-number.
+package names slice 1 or slice 2, read the part of V1 it describes. This
+package cites the owner's answers, D1 to D118, by number.
 
 ### Phase 1 completion
 

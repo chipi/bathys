@@ -14,6 +14,10 @@ not yet decided live in
 [BA-04 §21](../concept/BA-04-technical-architecture.md). This index
 mirrors the ADR table in the `map` section of BA_TA.
 
+Decisions are numbered D1 onward in the project's register, which is kept
+with the private content; a public document states what is decided in its
+own words and cites the number only as a label.
+
 | ADR | Decision | Status |
 |---|---|---|
 | [ADR-001](ADR-001-globe-engine-cesiumjs.md) | CesiumJS renders the globe and the seafloor and water explorer | Accepted, 2026-12-23 |

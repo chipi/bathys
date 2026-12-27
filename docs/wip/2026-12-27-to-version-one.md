@@ -1,8 +1,8 @@
 # To version 1: two streams, one meeting point
 
 > The plan as of 27 December 2026, after the content moved out of this repository (ADR-020). It replaces
-> [After the pilot](2026-12-25-after-the-pilot.md), which is kept as it was written. Each choice it rests on is in
-> the [register](2026-12-24-owner-decisions.md).
+> [After the pilot](2026-12-25-after-the-pilot.md), which is kept as it was written. Each choice it rests on is a
+> numbered decision.
 
 ## Where we are
 

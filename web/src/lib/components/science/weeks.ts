@@ -30,16 +30,16 @@ export interface Day {
 	level: Level;
 }
 
-// `temperatures` is one a day, `month` the maximum monthly mean. The sum is held in tenths of a
+// `temperatures` is one a day, `month` the maximum monthly mean. The sum is held in millionths of a
 // degree, so that no rounding error moves a day across a threshold.
 export function stress(temperatures: number[], month: number): Day[] {
-	const tenths = temperatures.map((t) => Math.max(0, Math.round((t - month) * 10)));
-	const counted = tenths.map((t) => (t >= COUNTS_FROM * 10 ? t : 0));
+	const above = temperatures.map((t) => Math.max(0, Math.round((t - month) * 1e6)));
+	const counted = above.map((t) => (t >= COUNTS_FROM * 1e6 ? t : 0));
 	let sum = 0;
 	return temperatures.map((temperature, k) => {
 		sum += counted[k] - (counted[k - WINDOW] ?? 0);
-		const hotspot = tenths[k] / 10;
-		const dhw = sum / 70;
+		const hotspot = above[k] / 1e6;
+		const dhw = sum / 7e6;
 		return { temperature, hotspot, dhw, level: alertLevel(hotspot, dhw) };
 	});
 }
@@ -48,6 +48,29 @@ export const days = (weeks: number[]): number[] => weeks.flatMap((t) => Array<nu
 
 // The last day of each week.
 export const weekEnds = (all: Day[]): Day[] => all.filter((_, k) => k % 7 === 6);
+
+// What a series of weekly temperatures does, for the words that state it.
+export function course(temperatures: number[], month: number) {
+	const ends = weekEnds(stress(days(temperatures), month)).map((end) => end.dhw);
+	const peak = Math.max(...ends);
+	const first = ends.indexOf(peak);
+	const last = ends.lastIndexOf(peak);
+	// The last week before the temperature holds one value to the end.
+	const settled = temperatures.findLastIndex((t) => t !== temperatures.at(-1)) + 1;
+	return {
+		temperatures: temperatures.slice(0, settled + 1),
+		weeks: temperatures.length,
+		peak,
+		// Empty where no heat is ever added.
+		rise: peak > 0 ? ends.slice(0, first + 1) : [],
+		// The last week at the highest sum.
+		holds: last + 1,
+		fall: peak > 0 ? ends.slice(last + 1) : [],
+		marks: ALERTS.map(([from]) => from)
+			.filter((from) => from <= peak)
+			.sort((a, b) => a - b)
+	};
+}
 
 // Not measured anywhere: a made-up reef, one temperature a week.
 export const EXAMPLE = {

@@ -26,8 +26,8 @@ on it, so the build, the tests and CI never need a checkout of it. Of its
 toolchain, "Copy what is generic" (D25): a file with nothing product-specific,
 such as lint and format configuration or a generic CI skeleton, is copied;
 anything that names the player's services or infrastructure is rewritten.
-D-numbers and O-numbers are rows of the
-[owner's decisions](../wip/2026-12-24-owner-decisions.md).
+D-numbers label the owner's decisions,
+O-numbers the open questions.
 
 Claims about the platform below are readings, not runs, at its commit
 `d518d9317`, unless a step of the spike

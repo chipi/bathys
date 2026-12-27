@@ -2,9 +2,9 @@
 
 The owner left on 25 December with the instruction to keep going and to leave the questions for the morning (D118).
 This is that list. Each question says what it blocks, the options, and the coordinating session's recommendation.
-The owner answered every question on 26 December as ten surveys; the answers are D119 to D157 in the
-[decisions register](2026-12-24-owner-decisions.md), which is where they are read from. Where an answer differs from
-the recommendation below, the register stands: A3 (detect from late 2019), B5 (another reef atlas, researched first),
+The owner answered every question on 26 December as ten surveys; the answers are D119 to D157.
+Where an answer differs from the recommendation below, the answer stands:
+A3 (detect from late 2019), B5 (another reef atlas, researched first),
 C1 (keep "Global mean"), D3 (enlarge both) and the Grand Congloué quotations (three allowed there).
 
 ## A. The heatwave method (blocks detection, the event list and the event pages)

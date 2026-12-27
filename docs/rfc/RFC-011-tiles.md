@@ -23,8 +23,8 @@ wreck, reef and vent layers, each when its source and licence are read (D29):
 V1 shows the wrecks, reefs and vents that have entries, from files, and this
 RFC gives them no tiles.
 
-D-numbers and O-numbers are rows of the
-[owner's decisions](../wip/2026-12-24-owner-decisions.md); route numbers
+D-numbers label the owner's decisions,
+O-numbers the open questions; route numbers
 are those of TA §contracts/route-table. The daily path of sea surface
 temperature was run once as picture tiles, on a laptop
 ([RFC-017](RFC-017-the-spike.md), step 9;

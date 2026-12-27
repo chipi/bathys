@@ -20,8 +20,7 @@ The question has two halves. What the tables keep decides what can ever be
 said. What a page says decides whether a reader takes a figure for more
 certain than it is, or drowns in a number they cannot read.
 
-The display is decided (D36, in the
-[owner's decisions](../wip/2026-12-24-owner-decisions.md)): the provider's
+The display is decided (D36): the provider's
 error estimate is stored from the first day and shown in the evidence panel
 only; the main figure stays clean. What is left is how the field is read,
 aggregated and worded.

@@ -14,8 +14,8 @@ translation service, with the glossary as fixed terms and no new spending
 ([ADR-012](../adr/ADR-012-fourteen-languages.md), ADR-002). V1 goes public in
 English; the other thirteen follow once it is stable (D1). "Stable" means one
 month public with no change beyond corrections (D52). This RFC is
-therefore after V1. D-numbers and O-numbers are rows of the
-[owner's decisions](../wip/2026-12-24-owner-decisions.md).
+therefore after V1. D-numbers label the owner's decisions,
+O-numbers the open questions.
 
 The text is not one thing. Interface labels, catalogue entries, long articles,
 glossary definitions, captions, labels drawn over pictures and words composed

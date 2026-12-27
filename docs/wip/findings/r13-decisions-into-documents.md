@@ -1,6 +1,6 @@
 # Revision 13: D94 to D105 into the documents
 
-**Date:** 2026-12-25. The documents brought to D94 to D105 of the [register](../2026-12-24-owner-decisions.md) and to
+**Date:** 2026-12-25. The documents brought to D94 to D105 of the register and to
 the code of the day. Order of authority: a D row, then the code and what ran, then
 [TA](../../adr/BA_TA.md). No file outside `docs/` and `mkdocs.yml` was changed. Nothing is committed.
 

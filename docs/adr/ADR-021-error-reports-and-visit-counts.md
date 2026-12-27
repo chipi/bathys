@@ -5,7 +5,7 @@
 > **Decider** · the owner (2026-12-26)  
 > **TA anchor** · TA §constraints/no-browser-storage · TA §constraints/own-origin-only · TA §components/stack-folder  
 > **Related RFC** · [RFC-009](../rfc/RFC-009-usage-analytics.md) (usage analytics), which stays open  
-> **Records** · D189, D190 and D192 of the [owner's decisions](../wip/2026-12-24-owner-decisions.md)
+> **Records** · D189, D190 and D192 of the owner's decisions
 
 ## Context
 

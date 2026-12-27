@@ -51,7 +51,16 @@ export interface SectionView {
 }
 
 // The diagrams the page draws by code; scripts/todo_list.py names the same keys.
-export const DRAWN = ['year', 'below', 'weeks'] as const;
+export const DRAWN = [
+	'year',
+	'below',
+	'weeks',
+	'window',
+	'curves',
+	'lamps',
+	'layers',
+	'columns'
+] as const;
 export type Drawn = (typeof DRAWN)[number];
 
 export const isDrawn = (key: string | undefined): key is Drawn =>

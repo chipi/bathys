@@ -1,11 +1,13 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { oceanEvent, type OceanEvent } from '#lib/api.ts';
+	import { oceanEvent, type Baseline, type OceanEvent } from '#lib/api.ts';
+	import { counterpartAddress, namedBaseline } from '#lib/components/atlas/event-baseline.ts';
 	import EventView from '#lib/components/atlas/EventView.svelte';
 
 	let { data } = $props();
 
 	let id = '';
+	let chosen = $state<Baseline | null>(null);
 	let event = $state<OceanEvent | null>(null);
 	let status = $state<'loading' | 'shown' | 'missing' | 'failed'>('loading');
 	let leave = new AbortController();
@@ -22,6 +24,8 @@
 		oceanEvent(id, signal).then(
 			(answer) => {
 				if (signal.aborted) return;
+				const to = answer && counterpartAddress(answer, chosen);
+				if (to) return location.replace(to);
 				event = answer;
 				status = !answer ? 'missing' : answer.state === 'unavailable' ? 'failed' : 'shown';
 			},
@@ -43,6 +47,7 @@
 
 	onMount(() => {
 		id = idInAddress();
+		chosen = namedBaseline(location.search);
 		load();
 		return () => leave.abort();
 	});
@@ -56,7 +61,11 @@
 	<article>
 		<noscript><p>This page needs JavaScript to show an event.</p></noscript>
 		{#if status === 'shown' && event}
-			<EventView {event} placeName={event.place_id ? data.places[event.place_id] : undefined} />
+			<EventView
+				{event}
+				{chosen}
+				placeName={event.place_id ? data.places[event.place_id] : undefined}
+			/>
 		{:else}
 			<h1>Ocean event</h1>
 			{#if status === 'failed'}

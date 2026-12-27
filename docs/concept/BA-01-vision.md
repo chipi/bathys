@@ -41,7 +41,7 @@ Bathys is the orrery of the ocean, and it is an ocean data platform. Neither hal
 
 It has two halves. Underneath is a platform that collects the ocean's measured record every day — temperature since 1981, floats, species sightings, protected areas, storm tracks, live expeditions, research vessel positions — and keeps every number tied to its source. On top is an interface that tells stories with that record: guided tours, timelines, essays, a globe you can scrub through forty years of ocean, a page for every place, species, vessel and person.
 
-The forty years are where Bathys is going. V1 is an MVP on real data from 2020 only, and the long record is V2 (D93 of the [owner's decisions](../wip/2026-12-24-owner-decisions.md)).
+The forty years are where Bathys is going. V1 is an MVP on real data from 2020 only, and the long record is V2 (D93).
 
 It is built around nine ideas:
 

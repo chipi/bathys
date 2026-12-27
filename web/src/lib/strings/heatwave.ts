@@ -79,5 +79,8 @@ export const heatwave = {
 	centre: 'Centre',
 	place: 'Place',
 	baseline: 'Measured against',
+	// No event under the other baseline shares a sea square and a day with this one.
+	absent: (region: string | null | undefined, period: string) =>
+		`No strong heatwave area${region ? ` in the ${region}` : ''} matches this one against the ${period} average.`,
 	method: 'Method version'
 } as const;

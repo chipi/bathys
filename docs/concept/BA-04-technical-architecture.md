@@ -1543,8 +1543,8 @@ an ADR) before it is locked again:
 ## 21. Open Questions for Phase 2
 
 Status as of 2026-12-25: the owner's walk-through of 2026-12-23 (BA-00
-§4) and the answers D1 to D88 of the
-[owner's decisions](../wip/2026-12-24-owner-decisions.md), as far as they close
+§4) and the owner's answers D1 to D88,
+as far as they close
 or change a row. A row that one of
 those answers closed says so, with its D number. Two points it leaves open are
 not in the tables below: how far back currents, chlorophyll and the other

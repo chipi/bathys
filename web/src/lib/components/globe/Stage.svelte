@@ -490,8 +490,14 @@
 		.globe-time {
 			min-height: 0;
 			padding-inline: 8px;
-			/* The credit's two lines stand a little higher than the room kept for them. */
-			margin-block-end: 4px;
+			/* The credit's two rows of 2.4 lines and its padding are higher than --foot, and the
+			   bar would otherwise lie over the first row and take its taps. */
+			margin-block-end: calc(2 * 2.4 * 0.6rem + 8px - var(--foot));
+		}
+		/* That room comes from above the globe, so that the names stay where they were on the
+		   first screen. */
+		.globe-body:has(.globe-time > :global(*)) {
+			margin-block-start: calc(2 * var(--foot) + 4px - 2 * 2.4 * 0.6rem - 8px);
 		}
 		.globe-credit {
 			position: absolute;

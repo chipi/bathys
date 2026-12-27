@@ -13,7 +13,7 @@
 picture tiles from a route for the daily maps, with a second call for the value under the cursor (D14). That rested on
 a day being about 90 MB of data. On 2026-12-25 the owner decided "One small data file per day, coloured in the
 browser" (D95) and, shown the measured size, "remove it, we said no daily tile maps, right?" (D96). D-numbers are rows
-of the [owner's decisions](../wip/2026-12-24-owner-decisions.md).
+of the owner's decisions.
 
 ## Decision
 

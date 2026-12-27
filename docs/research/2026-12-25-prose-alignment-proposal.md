@@ -1,7 +1,7 @@
 # Prose alignment: the proposal
 
 > Every changed sentence, old and new, for the owner to see before anything is committed (rows D109 to D111 of the
-> [owner's decisions](../wip/2026-12-24-owner-decisions.md)). 25 December 2026. The edits are in the working tree and
+> owner's decisions). 25 December 2026. The edits are in the working tree and
 > are not committed. An independent reviewer checks each one.
 
 ## Look at first

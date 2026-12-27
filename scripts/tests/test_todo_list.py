@@ -143,3 +143,23 @@ def test_the_list_is_written_beside_the_content_it_reads_and_into_build_on_the_s
 
     monkeypatch.setenv("BATHYS_CONTENT_DIR", "sample/content")
     assert todo_list.default_out() == repo / ".build" / "todo.md"
+
+
+@pytest.mark.parametrize("fig", ["window", "curves", "lamps", "layers", "columns"])
+def test_a_diagram_drawn_by_code_needs_no_picture(tmp_path: Path, fig: str) -> None:
+    put(
+        tmp_path,
+        "content/science-article/coded.json",
+        {
+            "section": "s",
+            "title": "Coded",
+            "state": "full",
+            "reviewed": {"on": "2026-12-27", "file": "r.md"},
+            "figs": {fig: {}},
+            "parts": [{"h": "One", "fig": fig}],
+        },
+    )
+
+    run(tmp_path, tmp_path / "todo.md")
+
+    assert "draw the figure" not in (tmp_path / "todo.md").read_text("utf-8")

@@ -1,10 +1,10 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.49 · 2026-12-27  
+> **Status** · v0.50 · 2026-12-27  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
-> [owner's decisions](../wip/2026-12-24-owner-decisions.md), ADR-001 to
+> owner's decisions, ADR-001 to
 > ADR-019, the draft RFCs, the mock-up (kept with the content), prototype 02
 
 TA holds what is true about the architecture: the components, the data
@@ -35,7 +35,7 @@ links. V1 is everything the mock-up
 shows: one V1 and one release, built in three parts after the spike (D20;
 §map). V1 is an MVP on real data from 2020 only; the long record is V2
 (D93). D1 to D118 are the answered rows of the
-[owner's decisions](../wip/2026-12-24-owner-decisions.md). Its open rows are
+owner's decisions. Its open rows are
 O42, O50, O95 to O99 and O104 to O110.
 
 ## components
@@ -138,7 +138,9 @@ locator globe beside a route map. A destination no route serves is shown
 without a link, since a dead link fails the prerender.
 
 **Figures read at run time.** The files named are in `web/src/lib/components/`.
-Only Pulse's heatwave calls take the reader's baseline, and name it for 1991-2020.
+Only Pulse's heatwave calls send the reader's baseline, and name it for 1991-2020.
+An event's page follows the reader's baseline by the event it asks for, not by
+the query: an id is of one baseline, and `counterpart_id` leads to the other's.
 
 | Where | Reads | Shows | Not there |
 |---|---|---|---|
@@ -148,7 +150,7 @@ Only Pulse's heatwave calls take the reader's baseline, and name it for 1991-202
 | Pulse, chart (`pulse/SeriesChart.svelte`) | Route 2, `sst_anomaly_global` or `sst_global` | 30 days, 1 year (the default) or since 2020, of the anomaly (the default) or the temperature, chosen by `range` and `series` in the address. Since 2020 asks from 2020-01-01; the others ask for no window, and 30 days is cut in the browser. Preliminary data and an unfinished month are drawn lighter | The globe picture, whose place the chart takes; the baseline switch; "This month in the ocean"; the method block |
 | Pulse, heatwaves (`pulse/ShareNow.svelte`, `pulse/SeriesChart.svelte`) | Route 1; route 2, `heatwave_area_share` | The share a week back with its baseline, and its days over the chart's range | The yearly means are served and not drawn |
 | Pulse, strong areas (`pulse/StrongAreas.svelte`) | Route 4, open marine heatwaves | The areas alive on the shown day, largest first: the ocean region of its centre, the centre, since when, days, peak area and category, each leading to its event page; a line that moderate heatwaves are not listed | A map of the areas |
-| An event's page (`atlas/EventView.svelte`, `atlas/EventDays.svelte`) | Route 5 | The ocean region of its centre, place, since, last day or still going, days, peak area, category, peak warmth, centre, baseline, method version, state and source; day by day, the area and the strongest category of its squares, an open event drawn to the shown day | The baseline switch, verification and corrections |
+| An event's page (`atlas/EventView.svelte`, `atlas/EventDays.svelte`) | Route 5 | The ocean region of its centre, place, since, last day or still going, days, peak area, category, peak warmth, centre, baseline, method version, state and source; day by day, the area and the strongest category of its squares, an open event drawn to the shown day; the baseline switch, which leads to the counterpart or says that there is none | Verification and corrections |
 | "See it now" of a science article (`science/SeeItNow.svelte`) | Route 1, only for a row whose label is exactly one of three: the temperature, the anomaly and the share of the ocean in a marine heatwave, 60°S to 60°N | Those three figures | Every other row is marked unavailable, with no value, and is a TODO of category data |
 
 The two figures of a block are one `ui/LiveFigure.svelte` each, and they and the
@@ -195,8 +197,9 @@ no recorded review no page, link or search record.
 
 One module calls routes (`web/src/lib/api.ts`), always on the page's own origin,
 with an 8 s limit, and a failed call offers a "Try again" button. The calls for a
-place's timeline and for an event send `baseline=1982-2011`: reading the
-reader's choice from the address is not built.
+place's timeline and for an event send `baseline=1982-2011`, which route 5
+checks and does not use. A place's timeline does not read the reader's choice
+from the address: that is not built.
 
 A file that breaks its schema, or a folder with no schema, fails the web build
 (tests in `web/tests/build.test.ts` and
@@ -1882,7 +1885,7 @@ used.
 | RFC-016 | Development and operations | Draft v0.12 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.8 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
-| RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.8 | ADR-020 | Part 1, the static site | none |
+| RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
 
 ### Questions closed by a part of the build or a test
 
@@ -1943,6 +1946,7 @@ RFC row here.
 
 ## Changelog
 
+- v0.50 · 2026-12-27 · §components/web-app: the baseline switch on an event's page, by `counterpart_id`.
 - v0.49 · 2026-12-27 · §open-points: the two DOIs for OISST are closed. The stored credit cites version 2.1,
   `10.25921/RE9P-PT57`, the DOI that `dataset_doi` and the file's metadata give. §components/web-app and
   §contracts/dataset-snapshot: the Sources page prints each cleared dataset's citation (D236).

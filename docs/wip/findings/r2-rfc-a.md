@@ -1,7 +1,7 @@
 # Findings, revision 2: RFC-001, 002, 007, 011, 013, 015 and 017
 
 > Working note · 2026-12-24 · Reviser of seven RFCs. "TA" is `docs/adr/BA_TA.md` v0.7, read after its reviser wrote it.
-> D-numbers and O-numbers are rows of the [owner's decisions](../2026-12-24-owner-decisions.md). Nothing was run except
+> D-numbers and O-numbers are rows of the owner's decisions. Nothing was run except
 > the lint, the document checklist and the strict site build.
 
 ## What changed

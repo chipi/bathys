@@ -14,13 +14,15 @@
 			"h": "Part 1",
 			"ps": [
 				"A made-up paragraph, number 1."
-			]
+			],
+			"fig": "curves"
 		},
 		{
 			"h": "Part 2",
 			"ps": [
 				"A made-up paragraph, number 2."
-			]
+			],
+			"fig": "lamps"
 		},
 		{
 			"h": "Part 3",
@@ -68,5 +70,19 @@
 			}
 		],
 		"links": []
+	},
+	"figs": {
+		"curves": {
+			"alt": "A made-up description of the made-up figure curves.",
+			"marks": [],
+			"keys": [],
+			"caption": "A made-up caption under the made-up figure curves."
+		},
+		"lamps": {
+			"alt": "A made-up description of the made-up figure lamps.",
+			"marks": [],
+			"keys": [],
+			"caption": "A made-up caption under the made-up figure lamps."
+		}
 	}
 }

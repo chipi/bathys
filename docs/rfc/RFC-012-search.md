@@ -13,8 +13,8 @@ Search is one dialog over everything, opened from the bar (IA §navigation).
 The owner decided how V1 finds things: "Static index in V1, platform search
 after" (D7). The index is built with the site and needs no route. It is full
 text: every word of every article and entry is searchable, not only names and
-one line (D27). D-numbers are rows of the
-[owner's decisions](../wip/2026-12-24-owner-decisions.md).
+one line (D27). D-numbers label the
+owner's decisions.
 Platform search over places and events that come from data is after V1, when
 the platform can index an extension's content.
 
@@ -364,7 +364,7 @@ index an extension's records and one place or event is found by a run.
 
 - [TA §components/search-index](../adr/BA_TA.md)
 - [Path to the build §3.4 and §7.2](../wip/2026-12-24-path-to-build.md)
-- [Owner decisions, D7, D27 and D50](../wip/2026-12-24-owner-decisions.md)
+- Owner decisions, D7, D27 and D50
 
 ## Changelog
 

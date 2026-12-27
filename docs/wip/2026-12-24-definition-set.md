@@ -173,5 +173,5 @@ produces its evidence. The assignment of each RFC to a part is the coordinating 
 - 2026-12-25 · Consolidation: Stories in part 1, since D84 has part 1 build
   their pages; the Lab's instruments (D44) and "science article" (D60).
 - 2026-12-24 · The parts of the build added, from the owner's order after the independent review.
-- 2026-12-24 · The three waves are written: 46 per-item documents (7 PRDs, 17 RFCs, 12 ADRs, 10 visual contracts) and the three references, by 16 writers; TA revised to v0.6 from 75 proposed changes. The owner answered 19 questions on the way; 35 are open in the [register](2026-12-24-owner-decisions.md).
+- 2026-12-24 · The three waves are written: 46 per-item documents (7 PRDs, 17 RFCs, 12 ADRs, 10 visual contracts) and the three references, by 16 writers; TA revised to v0.6 from 75 proposed changes. The owner answered 19 questions on the way; 35 are open in the register.
 - 2026-12-24 · Created on the owner's instruction, after asking a sister project how it wrote its set.

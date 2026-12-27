@@ -30,8 +30,8 @@ licensed for non-commercial use (D16), which Orrery
 refuses, and Bathys renders much of its
 imagery itself from provider data it may not redistribute.
 
-D-numbers and O-numbers below are rows of the
-[owner's decisions](../wip/2026-12-24-owner-decisions.md).
+Below, D-numbers label the owner's decisions and O-numbers the open
+questions.
 
 The question is how Bathys produces, checks and publishes provenance,
 in terms the real build can implement in whatever language it uses.

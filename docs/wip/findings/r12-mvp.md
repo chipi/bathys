@@ -1,6 +1,6 @@
 # Revision 12: the MVP decisions
 
-**Date:** 2026-12-25. The documents brought to D89 to D95 of the [register](../2026-12-24-owner-decisions.md).
+**Date:** 2026-12-25. The documents brought to D89 to D95 of the register.
 Order of authority: a D row, then the code and what ran, then [TA](../../adr/BA_TA.md). No code, schema, workflow or
 mock-up file was changed. Nothing is committed.
 

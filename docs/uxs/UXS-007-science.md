@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.12 · 2026-12-27  
+> **Status** · Draft v0.13 · 2026-12-27  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/science.html`, `science-section.html`,
 > `science-article.html`, `science.js`, `science-data.js`, `science-article-data.js`, the glossary in `mockup.js`,
 > `base.css`, `flavors.css`, all read as code)  
@@ -187,8 +187,18 @@ mock-up's `science-data.js` draws ten, without Coral reefs. The final list of se
 | Photograph | A figure may be a photograph, where the thing itself can be photographed. It takes the figure's place at its own proportions, uncropped. Its caption stamp says what it shows and ends with its credit line, as the opening picture's does. |
 | Generated explainer | An encyclopedia cutaway on flat cream paper, with no text in the picture (D65). The page sets numbered marks on it, 24px discs, and a numbered key under it, two columns from 700px. A caption stamp says what it shows and ends "Bathys illustration; not to scale." At most two in a science article (D66). |
 | Diagram drawn by code | Lines on the diagram ground with a hairline border and 12px corners, labels in the page's type, months and values on its axes. Its caption says where it comes from and, when it is a formula, that it is not a measurement. |
-| Week-by-week diagram | A diagram drawn by code, at most 480px wide and readable at 390px with no sideways scroll, on the diagram ground: over 20 weeks of a made-up reef, the sea temperature as steps with a dashed line at the hottest usual month, a solid line 1 °C above it where adding starts, and the HotSpot shaded, stronger in the weeks that count; under it the degree heating weeks, with lines at 4 and 8. It says on itself that the reef is made up and not a measurement, its numbers are worked out by the code from the programme's rule, its text alternative states them, and nothing in it moves. |
+| Week-by-week diagram | Over 20 weeks of a made-up reef: the sea temperature as steps, with a dashed line at the hottest usual month, a solid line 1 °C above it where adding starts, and the HotSpot shaded, stronger in the weeks that count; under it the degree heating weeks, with a line at each alert level the series reaches. Week numbers stand where the weeks end. It says on itself that the reef is made up and not a measurement, and its numbers are worked out by the code from the programme's rule. Text alternative: that the reef is made up, then the hottest usual month, where adding starts, the temperature of each week, the degree heating weeks at each week's end and the levels marked. |
+| Snell's window | A flat surface, an eye under it, and rays from a sun 0, 30, 60 and 90 degrees high bending into the cone the eye sees, its arc marked. One dashed line of sight outside the cone turns back off the surface to the sea floor. Labels: "sky", "mirror", "Snell's window, about 97 degrees", "sea floor". Every angle is worked out from a refractive index of 1.34. Text alternative: the index, the width of the window, how many times the eye's depth its circle is, each sun height with the angle under water, and where the outside line ends. |
+| Blue light with depth | The share of blue light (475 nm) left against depth, 0 to 250 m, on a logarithmic axis from 100 to 1%: three straight lines, open ocean types I and III and coastal type 1, each ending in a ring at its 1% depth, with a key that names the type and that depth. It says on itself that it is blue light only. Text alternative: the wavelength, that the lines are calculated, each type's share at 10 m and its 1% depth. |
+| Lamp and lens | Two views from above, side by side, of a camera, its view, a lamp, its beam and a subject: the lamp beside the lens, and the lamp held to the side. Where beam and view overlap is shaded, and only the specks there are bright; one key names the shading. No distance and no angle is printed. Text alternative: that the views are not measured or to scale, and where each overlap begins. |
+| Temperature diagrams | Temperature across the top, depth down, linear; the points of the part's own table joined by straight lines, a ring at each figure, one colour for a place and a dashed line for its second month, and a key above. The layers diagram starts at 0 °C and ends at the deepest depth of its table; the columns diagram starts at −2 °C, so that water below nothing stays inside, and reaches 4,000 m with the real table. Grid lines at 0, 10, 20 and 30 °C. No layer is ruled or bracketed. A part with no table that the code can read stops the build. Text alternative: that it is drawn from the table, and every place, month, depth and temperature in the table's own figures. |
 | Instrument | One card with one control, one answer and the rule it rests on (UXS-008). |
+
+The week-by-week diagram and those below it in the table share one frame: the diagram ground with a hairline border, at
+most 480px wide and centred, drawn 360 units wide so that it never scrolls sideways, and a caption stamp under it that
+says what it is drawn from. Each has one static state, and nothing in it moves. Their colours are those of the diagram
+token, with `--accent`, `--muted`, the lead text and white at 0.36 for rules and 0.6 of the event colour for a shading
+that has to be read.
 
 A science article has one opening picture, up to two explainers, a live figure where Bathys measures the subject and one
 instrument where one fits. The opening picture and each figure are a photograph or a drawing; at most three pictures are
@@ -216,6 +226,7 @@ Static appearance per state. No timing and no transitions.
 | Active | A term that is the target of the address is outlined. A slider being dragged and a colour that is gone look as in UXS-008. |
 | Focus | A 2px `--accent` outline, offset 3px, on zones, links, pills and the sliders; a card and a row also take the `--accent` border. |
 | Disabled | No control is drawn disabled. |
+| Diagram drawn by code | One static state: no hover, focus, loading or empty appearance. |
 | Loading | A row's thumbnail and the explainer load as they come near; no placeholder is drawn for them. The opening picture loads with the page. The instruments wait for no data. The loading of "See it now" is not drawn (RFC-015). |
 | Empty | What is not written or not drawn is a TODO note (UXS-003): a planned science article in its section's list and under "Go on in Science", a science section with no 101, a science article with no opening picture, an explainer with no drawing, a draft nobody has reviewed. A release build lists no planned title and prints no note, and a science section with no 101 has no 101 box and no heading for it. |
 | Error | Not drawn: a failed picture, an address that names no science section or science article, a failed "See it now". |
@@ -226,13 +237,18 @@ Static appearance per state. No timing and no transitions.
   on each of the five colours.
 - The ocean in section has a heading that is not shown and is read as a list of four links. The rail and the
   neighbours are named for what they hold.
-- Every picture has a text alternative. The diagram's states what happens over the year in words; the light picture's
-  states its numbers and names each colour.
+- Every picture has a text alternative. A diagram drawn by code states its numbers, and what they are worked out or
+  read from, as **Figures** gives for each (the diagram of a year in words); the light picture's states its numbers and
+  names each colour.
+- In the diagrams of the shared frame a line, a ring, a rule or a shading that carries meaning is at least 3:1 against
+  the ground, and text at least 4.5:1. Colour is never the only difference where two lines could be confused: the key,
+  a dash or the position tells them apart. The lighter shading of the week-by-week diagram, for weeks that do not count,
+  carries nothing its temperature line does not.
 - A numbered mark is read with its key: the key stands in the same order as the marks.
 - Headings step down without a gap: page title, then section and part headings, then the instrument's.
 - Each slider is named for its instrument, not "Depth" alone, and the answer it changes is announced (UXS-008).
 - Pills, cards, rows and side links are at least 44px to touch on a phone; the mock-up draws the pills at 36px.
-- Text inside a diagram is at least 12px at 390px and at 1240px. The mock-up's diagram is drawn 760 units wide and
+- Text inside a diagram is at least 12px at 390px and at 1240px, and in the diagrams of the shared frame at 320px too. The mock-up's diagram is drawn 760 units wide and
   does not meet this at 390px (computed from the stylesheet, not rendered).
 - No horizontal page scroll at 390px.
 
@@ -245,6 +261,8 @@ Static appearance per state. No timing and no transitions.
 - [ ] Every science article has its parts in the order of this contract: kicker, title, line, opening picture,
   short version, parts, side column, sources, neighbours.
 - [ ] Every picture says what it is and every diagram drawn by code says whether it is a measurement.
+- [ ] Each diagram of the shared frame has a text alternative with all its numbers, marks at 3:1 or more, labels at
+  12px or more at 320px, and no sideways scroll.
 - [ ] A science article has at most three generated pictures, at most two of them explainers (D66).
 - [ ] A science article on a subject Bathys measures leads to where it can be seen (D63).
 - [ ] Every science article names its sources and says when it was checked.
@@ -271,6 +289,10 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.13 · 2026-12-27 · Five more diagrams drawn by code: Snell's window, blue light with depth, lamp and lens, and two
+  of temperature with depth, drawn from the article's own table. The week-by-week diagram: stronger rules and shading,
+  week numbers at the weeks' ends, "made up" in the text alternative, 12px labels at 320px; the contract states its one
+  state, its contrast and its text alternative.
 - v0.12 · 2026-12-27 · The week-by-week diagram of heat stress on a reef, the third diagram drawn by code. Its labels
   are at least 12px on a phone by being drawn narrow, not by scrolling.
 - v0.11 · 2026-12-26 · A science article opens as every page does (D200): a photograph or a drawing, for the opening

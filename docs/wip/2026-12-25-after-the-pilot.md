@@ -4,7 +4,7 @@ Replaced on 27 December 2026 by [To version 1](2026-12-27-to-version-one.md). Ke
 
 > A plan for the owner to correct, 25 December 2026. It says what follows the spike (RFC-017), in what order, and
 > where the two streams of work, the pilot and the content, become one. It decides nothing by itself: each choice
-> it rests on is in the [register](2026-12-24-owner-decisions.md) or is listed at the end as open.
+> it rests on is a numbered decision or is listed at the end as open.
 
 ## Where the pilot leaves us
 

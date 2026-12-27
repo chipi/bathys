@@ -25,7 +25,7 @@ WORDS = json.loads((REPO / "web/src/lib/strings/todo.json").read_text("utf-8"))
 MEASURED = json.loads((REPO / "web/src/lib/components/science/measured.json").read_text("utf-8"))
 ENTRY_KINDS = ("asset", "mission", "organization", "place", "species")
 # The figures the page draws by code.
-DRAWN = ("year", "below", "weeks")
+DRAWN = ("year", "below", "weeks", "window", "curves", "lamps", "layers", "columns")
 OUT = "docs/wip/todo.md"
 
 SOURCE_TREES = (

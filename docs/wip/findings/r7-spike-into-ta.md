@@ -4,7 +4,7 @@
 [RFC-017](../../rfc/RFC-017-the-spike.md) and the code the spike left. Versions:
 [TA](../../adr/BA_TA.md) v0.12, [RFC-004](../../rfc/RFC-004-content-model.md)
 v0.5, and D79, D80, O99 to O101 in the
-[register](../2026-12-24-owner-decisions.md). No code was run or changed.
+register. No code was run or changed.
 "Left out" means not written into any of the three.
 
 ## Step 2: the files

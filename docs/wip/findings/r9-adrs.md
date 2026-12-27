@@ -1,6 +1,6 @@
 # Revision 9: the superseding ADRs, the spike closed, and the toolchain as built
 
-**Date:** 2026-12-25. Sources: the [register](../2026-12-24-owner-decisions.md) to D81, the
+**Date:** 2026-12-25. Sources: the register to D81, the
 [toolchain note](toolchain.md), revisions [7](r7-spike-into-ta.md) and [8](r8-spike-into-rfcs.md), and the code at
 commit `73d79aa`. No code was changed.
 

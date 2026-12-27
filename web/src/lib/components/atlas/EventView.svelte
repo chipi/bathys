@@ -1,13 +1,37 @@
 <script lang="ts">
-	import { entryAddress } from '#lib/address.ts';
-	import { datasetName, type OceanEvent } from '#lib/api.ts';
+	import { entryAddress, eventAddress } from '#lib/address.ts';
+	import { datasetName, type Baseline, type OceanEvent } from '#lib/api.ts';
+	import Choices from '#lib/components/pulse/Choices.svelte';
+	import { BASELINES } from '#lib/components/pulse/view.ts';
 	import { degrees, position, shortDay, squareKm, years } from '#lib/components/ui/format.ts';
 	import Citation from '#lib/components/ui/Citation.svelte';
 	import StateMark from '#lib/components/ui/StateMark.svelte';
 	import { heatwave as words, live } from '#lib/strings/index.ts';
 	import EventDays from './EventDays.svelte';
 
-	let { event, placeName }: { event: OceanEvent; placeName?: string } = $props();
+	// `chosen` is the baseline the address names, if it names one.
+	let {
+		event,
+		placeName,
+		chosen = null
+	}: { event: OceanEvent; placeName?: string; chosen?: Baseline | null } = $props();
+
+	const against = $derived(chosen ?? event.baseline);
+	// The other baseline was asked for and holds no event to go to.
+	const absent = $derived(!!event.baseline && against !== event.baseline && !event.counterpart_id);
+	const choices = $derived(
+		BASELINES.map((other) => ({
+			href:
+				other === event.baseline
+					? eventAddress(event.id, other)
+					: event.counterpart_id
+						? eventAddress(event.counterpart_id, other)
+						: // Named even when it is the default: the id alone would show its own.
+							`${eventAddress(event.id)}?baseline=${other}`,
+			label: years(other),
+			chosen: other === against
+		}))
+	);
 
 	const record = $derived(event.evidence.find((item) => item.id === event.evidence_id));
 	const where = $derived(
@@ -53,31 +77,47 @@
 	});
 </script>
 
-<p class="stamp"><a href="/pulse">{words.crumb}</a></p>
-<h1>{title}</h1>
-<p class="stamp" data-event={event.id}>{event.id}</p>
-{#if event.place_id && placeName}
-	<p>{words.place}: <a href={entryAddress('place', event.place_id)}>{placeName}</a></p>
-{/if}
-<dl>
-	{#each rows as [label, value], k (k)}
-		<div>
-			<dt>{label}</dt>
-			<dd>{value}</dd>
-		</div>
-	{/each}
-</dl>
-{#if record}<EventDays {event} {record} />{/if}
-{#if record}
-	<p class="stamp">
-		<StateMark state={event.state} />
-		{#if event.as_of}{live.asOf(shortDay(event.as_of))} ·{/if}
-		{datasetName(record)}
-		{#if record.product_state === 'preliminary'}· {live.preliminary}{/if}
-	</p>
-	<Citation records={[record]} named />
+{#snippet baselines()}
+	<div class="against">
+		<span class="label" aria-hidden="true">{words.baseline}</span>
+		<Choices name={words.baseline} {choices} reload />
+	</div>
+{/snippet}
+
+<p class="stamp">
+	<a href={against === '1991-2020' ? `/pulse?baseline=${against}` : '/pulse'}>{words.crumb}</a>
+</p>
+{#if absent}
+	<h1>{words.event}</h1>
+	<p>{words.absent(event.region_name, years(against!))}</p>
+	{@render baselines()}
 {:else}
-	<p class="stamp"><StateMark state="unavailable" /> {live.failed}</p>
+	<h1>{title}</h1>
+	<p class="stamp" data-event={event.id}>{event.id}</p>
+	{#if event.place_id && placeName}
+		<p>{words.place}: <a href={entryAddress('place', event.place_id)}>{placeName}</a></p>
+	{/if}
+	<dl>
+		{#each rows as [label, value], k (k)}
+			<div>
+				<dt>{label}</dt>
+				<dd>{value}</dd>
+			</div>
+		{/each}
+	</dl>
+	{#if record}<EventDays {event} {record} />{/if}
+	{#if event.baseline}{@render baselines()}{/if}
+	{#if record}
+		<p class="stamp">
+			<StateMark state={event.state} />
+			{#if event.as_of}{live.asOf(shortDay(event.as_of))} ·{/if}
+			{datasetName(record)}
+			{#if record.product_state === 'preliminary'}· {live.preliminary}{/if}
+		</p>
+		<Citation records={[record]} named />
+	{:else}
+		<p class="stamp"><StateMark state="unavailable" /> {live.failed}</p>
+	{/if}
 {/if}
 
 <style>
@@ -87,6 +127,13 @@
 	}
 	p {
 		overflow-wrap: anywhere;
+	}
+	.against {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 10px;
+		margin-block: 14px;
 	}
 	dl {
 		margin: 0;

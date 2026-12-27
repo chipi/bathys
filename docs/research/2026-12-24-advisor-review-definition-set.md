@@ -13,7 +13,7 @@ I do not repeat the rows of `docs/wip/findings/r1-ta.md`; where I build on one I
 
 ### 1.1 D17 is recorded as written, and it is written nowhere, including the mock-up (verified)
 
-- `docs/wip/2026-12-24-owner-decisions.md` row D17: "Written into: UXS-004, RFC-010, the mock-up".
+- the decision register row D17: "Written into: UXS-004, RFC-010, the mock-up".
 - `web/mockup/explore.html`: the `aside.g-panel` side panel for Lucky Strike is still there, ending in
   "Open the Atlas page". `web/mockup/heroes.js` (`openHero`): the card is kind, name, two facts, a stamp, two
   buttons. No picture, and no button that opens an Atlas panel.
@@ -370,7 +370,7 @@ built before it is read.
 ### 4.7 Decisions held only in a working note (verified)
 
 D2, D3, D7, D8, D13, D14, D15, D16, D17 are cited as "Locked" in TA with the record being a row of
-`docs/wip/2026-12-24-owner-decisions.md`. ADR-003, 006, 010 and 011 carry "Not decided here" lists that these
+the decision register. ADR-003, 006, 010 and 011 carry "Not decided here" lists that these
 rows have since decided, and ADRs are append-only. The durable record of nine decisions is a WIP file. Short
 ADRs for D3 with D2, D7, D8 with D14 and D15, D13, D16 and D17 before code cites them.
 

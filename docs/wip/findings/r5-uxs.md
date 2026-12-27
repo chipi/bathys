@@ -1,7 +1,7 @@
 # Findings, revision 5: the visual contracts
 
 > Working note · 2026-12-25 · Reviser of UXS-002 to UXS-010. D-numbers and O-numbers are rows of the
-> [owner's decisions](../2026-12-24-owner-decisions.md). The mock-up was read as code and not opened in a browser.
+> owner's decisions. The mock-up was read as code and not opened in a browser.
 
 ## What changed
 
