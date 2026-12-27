@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import OceanToday from '#lib/components/home/OceanToday.svelte';
 	import Onward from '#lib/components/home/Onward.svelte';
 	import Opening from '#lib/components/home/Opening.svelte';
@@ -9,10 +10,7 @@
 	let { data }: { data: PageData } = $props();
 </script>
 
-<svelte:head>
-	<title>{words.title}</title>
-	<meta name="description" content={words.line} />
-</svelte:head>
+<PageHead title={words.title} description={words.line} />
 
 <div class="p-home">
 	<main class="home">

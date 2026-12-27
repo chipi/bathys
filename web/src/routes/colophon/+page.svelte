@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import Contents from '#lib/components/data/Contents.svelte';
 	import Head from '#lib/components/data/Head.svelte';
 	import Pages from '#lib/components/data/Pages.svelte';
@@ -11,10 +12,7 @@
 	const SHOWN = 8;
 </script>
 
-<svelte:head>
-	<title>{text.title}</title>
-	<meta name="description" content={text.line} />
-</svelte:head>
+<PageHead title={text.title} description={text.line} />
 
 <main class="vessels pv">
 	<Head title={words.pages.colophon} line={text.line} />

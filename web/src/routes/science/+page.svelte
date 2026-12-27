@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import Landing from '#lib/components/science/Landing.svelte';
@@ -13,10 +14,7 @@
 	});
 </script>
 
-<svelte:head>
-	<title>{science.title}</title>
-	<meta name="description" content={science.line} />
-</svelte:head>
+<PageHead title={science.title} description={science.line} />
 
 <main class="atlas sci" data-reg="2">
 	<Landing sections={data.sections} glossary={data.glossary} />

@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.50 · 2026-12-27  
+> **Status** · v0.51 · 2026-12-27  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -98,6 +98,11 @@ to the platform over HTTP and imports neither the platform nor the
 extension. The clickable mock-up, `web/mockup/` of the content repository, is the
 reference for each screen; its code is not carried into the build. Locked (BA-04 §2,
 §7; ADR-013).
+
+Every page's head is written by one component from §contracts/page-head (RFC-020). After a build,
+`web/scripts/postbuild.mjs` draws the site's share card into the build, checks the head of every built page and
+fails the build on a fault, and, where the site's address is set, writes `sitemap.xml` and `robots.txt` from the
+pages.
 
 The build tools are at their current major versions (D89; §stack). The
 framework's settings are in `web/vite.config.ts` and there is no
@@ -467,6 +472,20 @@ check of the Python code and no `lighthouse` target (§stack; RFC-016).
 
 The data shapes that cross a component boundary. A change to one is an
 RFC or an ADR.
+
+### page-head
+
+What a search engine and a link preview read of a page, and the one setting it needs (RFC-020; proposed).
+
+`PUBLIC_BATHYS_SITE_URL` (`web/.env.example`) is the site's origin, empty by default. Every page has one title,
+one description of 20 to 300 characters from the record's own line, else the site's, `og:type`, and the words
+for a preview. With the origin set, an indexable page also has its canonical address, with no query, and a
+share picture; the build writes `sitemap.xml`, which lists the built pages that are not `noindex`, and
+`robots.txt`. The not-found page and the shell of every event are `noindex`.
+
+A share picture is one of the piece's own whose terms allow another service to show it without a credit:
+public domain, CC0, or Bathys's own drawing or CC BY picture with no transparent ground. Otherwise it is the
+site's card, `/share/default.png`, 1200 by 630, drawn by the build.
 
 ### extension-entry-point
 
@@ -1884,6 +1903,7 @@ used.
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.8 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
+| RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.1 | ADR-022 (pending) | Part 1, the static site | none |
 
 ### Questions closed by a part of the build or a test
 
@@ -1944,6 +1964,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.51 · 2026-12-27 · RFC-020, sharing and search: §contracts/page-head; §components/web-app names the head,
+  the site's card, the sitemap and the check of the built pages; §map.
 - v0.50 · 2026-12-27 · §components/web-app: the baseline switch on an event's page, by `counterpart_id`.
 - v0.49 · 2026-12-27 · §open-points: the two DOIs for OISST are closed. The stored credit cites version 2.1,
   `10.25921/RE9P-PT57`, the DOI that `dataset_doi` and the file's metadata give. §components/web-app and

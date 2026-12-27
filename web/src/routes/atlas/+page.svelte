@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import Shot from '#lib/components/atlas/Shot.svelte';
 	import { catalogueAddress } from '#lib/components/atlas/kinds.ts';
 	import { atlas } from '#lib/strings/index.ts';
@@ -16,10 +17,7 @@
 	};
 </script>
 
-<svelte:head>
-	<title>{atlas.title}</title>
-	<meta name="description" content={atlas.line} />
-</svelte:head>
+<PageHead title={atlas.title} description={atlas.line} />
 
 <div class="p-atlasindex">
 	<main class="atlas" data-reg="1">

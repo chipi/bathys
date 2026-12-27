@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import { goto } from '$app/navigation';
 	import EntryPanel from '#lib/components/atlas/EntryPanel.svelte';
 	import HereToday from '#lib/components/atlas/HereToday.svelte';
@@ -15,10 +16,12 @@
 	}
 </script>
 
-<svelte:head>
-	<title>{data.entry.name} · Bathys</title>
-	<meta name="description" content={data.summary} />
-</svelte:head>
+<PageHead
+	title={`${data.entry.name} · Bathys`}
+	description={data.summary}
+	type="article"
+	image={data.share}
+/>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div class="cat-scrim" onclick={close}></div>

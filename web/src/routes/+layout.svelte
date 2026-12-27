@@ -2,8 +2,10 @@
 	import { afterNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { setContext } from 'svelte';
+	import { privacy } from '#lib/strings/about.ts';
 	import { LENS, type LensSwitch } from '#lib/components/shell/lens.ts';
 	import BottomBar from '#lib/components/shell/BottomBar.svelte';
+	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import ScienceLens from '#lib/components/shell/ScienceLens.svelte';
 	import SearchDialog from '#lib/components/shell/SearchDialog.svelte';
 	import SiteFooter from '#lib/components/shell/SiteFooter.svelte';
@@ -55,6 +57,11 @@
 </script>
 
 <svelte:document onclickcapture={keepLens} onauxclickcapture={keepLens} />
+
+<!-- The Privacy page writes its own title and description; the rest of its head comes from here. -->
+{#if path === '/privacy'}
+	<PageHead tagsOnly title={privacy.title} description={privacy.line} />
+{/if}
 
 <SiteHeader {path} {lensOn} onLens={() => setLens(!lensOn)} onSearch={() => (searching = true)} />
 {@render children()}

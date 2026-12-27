@@ -36,6 +36,9 @@ export interface Graphic {
 	length_m?: number;
 }
 
+export const mediaFile = (file: string): string =>
+	join(process.env.BATHYS_MEDIA_DIR || 'static/media', file);
+
 function found<T extends { file: string }>(
 	name: 'pictures' | 'graphics',
 	id: string
@@ -44,8 +47,7 @@ function found<T extends { file: string }>(
 	if (!Object.hasOwn(records, id)) return undefined;
 	const record = records[id];
 	// Most pictures are not in the repository, so a record can stand without its file.
-	const folder = process.env.BATHYS_MEDIA_DIR || 'static/media';
-	return { ...record, src: existsSync(join(folder, record.file)) ? `/media/${record.file}` : null };
+	return { ...record, src: existsSync(mediaFile(record.file)) ? `/media/${record.file}` : null };
 }
 
 // The one place a picture's terms are worded, so that every credit line says both halves of them.

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import { afterNavigate } from '$app/navigation';
 	import Choices from '#lib/components/pulse/Choices.svelte';
 	import Figures from '#lib/components/pulse/Figures.svelte';
@@ -44,10 +45,7 @@
 	);
 </script>
 
-<svelte:head>
-	<title>{shell.nav.pulse} · Bathys</title>
-	<meta name="description" content={words.line} />
-</svelte:head>
+<PageHead title={`${shell.nav.pulse} · Bathys`} description={words.line} />
 
 <main class="pulse" data-reg="1">
 	<header class="pl-head">

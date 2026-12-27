@@ -1,14 +1,17 @@
 <script lang="ts">
+	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import Article from '#lib/components/science/Article.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
 </script>
 
-<svelte:head>
-	<title>{data.article.title} · Bathys</title>
-	<meta name="description" content={data.article.line} />
-</svelte:head>
+<PageHead
+	title={`${data.article.title} · Bathys`}
+	description={data.article.line}
+	type="article"
+	image={data.share}
+/>
 
 <main class="atlas sci" data-reg="2">
 	{#key data.article.title}

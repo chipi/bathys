@@ -2,7 +2,8 @@ import { error } from '@sveltejs/kit';
 import { entryAddress } from '#lib/address.ts';
 import { KINDS, kindOf } from '#lib/components/atlas/kinds.ts';
 import { content } from '#lib/server/content.ts';
-import { entryView } from '../../views.server.ts';
+import { shareImage } from '#lib/server/share.ts';
+import { entryView, pictureId, type FullEntry } from '../../views.server.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 export const prerender = true;
@@ -50,6 +51,11 @@ export const load: PageServerLoad = ({ params }) => {
 		// A place with no position has nothing measured at it.
 		measured: params.kind === 'place' && 'position' in entry,
 		authored,
+		share: shareImage(
+			entry.name,
+			pictureId(kind.folder, entry as FullEntry),
+			...(entry.gallery ?? [])
+		),
 		summary: entry.curio || firstSentence(entry.lede),
 		...entryView(kind.url, entry.id)
 	};

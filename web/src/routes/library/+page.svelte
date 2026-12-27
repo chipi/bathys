@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import Contents from '#lib/components/data/Contents.svelte';
 	import Head from '#lib/components/data/Head.svelte';
 	import Out from '#lib/components/data/Out.svelte';
@@ -11,10 +12,7 @@
 	const text = words.library;
 </script>
 
-<svelte:head>
-	<title>{text.title}</title>
-	<meta name="description" content={text.line} />
-</svelte:head>
+<PageHead title={text.title} description={text.line} />
 
 <main class="vessels pv">
 	<Head title={words.pages.library} line={text.line} />

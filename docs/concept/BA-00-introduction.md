@@ -470,6 +470,11 @@ A tight crowd of small fish that have packed together to protect
 themselves. Hunters such as dolphins, sharks, tuna and seabirds
 come to feed on it.
 
+**Baleen**
+Plates that hang in a row down each side of the upper jaw of some
+whales, and strain food out of the water. Whales with baleen, such
+as blue whales and gray whales, are called baleen whales.
+
 **Ballesta, Laurent**
 French marine biologist, extreme diver, underwater photographer.
 Born 1974. Leads the Gombessa Expeditions. First to photograph
@@ -562,8 +567,9 @@ See also: decompression, M-value, tissue compartment.
 
 **Biological pump**
 The process by which carbon transfers from the ocean surface to the
-deep ocean via sinking organic matter. It helps regulate the amount
-of carbon dioxide in the atmosphere.
+deep ocean via sinking organic matter and in the bodies of animals
+that swim down. It helps regulate the amount of carbon dioxide in
+the atmosphere.
 
 **Bioluminescence**
 Light made by living things through a chemical reaction. Off
@@ -768,6 +774,11 @@ Red seaweeds made hard with calcium carbonate, many of them
 growing as pink or purple crusts over rock. Crusts like these
 help to bind coral reefs together.
 
+**Core**
+A long, thin sample taken out of the sea floor, a rock or a coral by
+drilling or pushing a tube into it. Scientists study what is in it
+to learn about the past.
+
 **Cornea**
 The clear, dome-shaped front layer of the eye, which bends light
 to help the eye focus. In a person’s eye in air it does about two
@@ -827,6 +838,12 @@ Illness caused by bubbles of gas that form in the body after the
 pressure on it falls. The bubbles come from gas that dissolved
 while the pressure was high, and the illness is also called the
 bends. It can cause joint pain, paralysis or death.
+
+**Decibel**
+A unit for comparing how strong sounds are, in which 10 more means
+ten times the power. Under water the counting starts from a
+different point than in air, and water is much denser, so a number
+of decibels under water cannot be set straight beside one in air.
 
 **Decompression model**
 Mathematical model calculating safe ascent rate from depth,
@@ -1072,6 +1089,11 @@ One of the rows of small leaf-like lobes on the gills of mantas and
 devil rays, which keeps food back as water passes. People also sell
 the plates dried, which is one reason these rays are fished.
 
+**Glider**
+An underwater robot with fins like wings and no propeller, which
+moves forward by slowly sinking and rising. It travels on its own
+and can gather readings for weeks or months.
+
 **Globe**
 The Bathys surface at `/globe` (D2): a 3D globe with data layers and
 a time scrubber, and the way down into the explorer (BA-02 §3).
@@ -1111,7 +1133,7 @@ one in the Indian Ocean.
 ### H
 
 **Hadal zone**
-The ocean depth zone below 6,000m. Found only in ocean trenches.
+The ocean depth zone below 6,000m. Found mostly in ocean trenches.
 Extreme pressure, cold, total darkness. Amphipods, snailfish,
 foraminifera, xenophyophores. Named after Hades, the Greek god of
 the underworld.
@@ -1351,6 +1373,10 @@ A large flat fish, related to sharks, with wide fins shaped like
 wings, that sieves small animals from the sea. Mantas and devil
 rays belong to one genus, a group of close relatives, called Mobula.
 
+**Mantle**
+The thick layer of hot rock inside the Earth, below the crust, which
+is the thin outer layer. The mantle is about 2,900 kilometres thick.
+
 **Marine heatwave**
 A period when ocean temperature stays unusually warm for its
 place and season for several days or more. Bathys states the
@@ -1444,8 +1470,9 @@ WDPA; a count of areas is shown with that file's as-of date.
 Quality layer: MPA Atlas.
 
 **Multibeam sonar**
-A sonar that sends a fan of beams across a ship's track and measures
-the depth of each, mapping a swath of seafloor as the ship sails.
+A sonar that sends out many beams of sound at once, spread like a
+fan. It measures the depth below and out to each side, and so maps a
+whole strip of sea floor at a time.
 
 **M-value**
 In decompression theory, the maximum allowable supersaturation
@@ -1506,6 +1533,11 @@ opposite of acid, but less so than before.
 A boundary in the sea where two different kinds of water meet,
 such as warmer and colder water. Fronts can draw fish and other
 sea animals.
+
+**Ocean trench**
+A long, narrow and very deep valley in the sea floor, where one
+great slab of the Earth’s outer shell dives beneath another. The
+deepest parts of the ocean floor are trenches.
 
 **OceanCanvas**
 An earlier project of the same author: a daily pipeline that
@@ -1703,6 +1735,12 @@ evidence and a verification status.
 
 ### R
 
+**Radiocarbon**
+A rare kind of carbon that is radioactive, which means that it
+slowly breaks down, at a known rate. By measuring how much of it is
+left, scientists can work out ages, both of things that were once
+alive and of deep water.
+
 **Raja Ampat**
 Approximately 1,500 islands in West Papua, Indonesia. Over
 550 coral species (75% of all known), 1,800+ reef fish species.
@@ -1878,6 +1916,11 @@ seen.
 JAMSTEC's primary manned deep-sea submersible. Depth rating
 6,500m. Operational since 1989. Over 1,500 dives.
 
+**Shipworm**
+A kind of clam, not a worm, that bores into wood in the sea. It can
+do great damage to wooden structures, and it puts old wooden wrecks
+at risk.
+
 **Shirshov Institute of Oceanology**
 Russia's primary ocean research institution, Moscow. Home of
 the Mir submersible program.
@@ -1982,6 +2025,11 @@ One of the seven top-level areas of Bathys: Globe, Pulse, Stories,
 Atlas, Science, Lab, Data (BA-02 §2). V1 has six; the Lab comes after it
 (D44).
 
+**Swell**
+Regular, evenly spaced waves that have travelled away from the wind
+that made them. They can cross great distances and reach a shore
+where there is no wind at all.
+
 **Swim bladder**
 A bag of gas inside many fishes that have bony skeletons. It helps
 the fish to control whether it tends to float or sink.
@@ -1989,6 +2037,17 @@ the fish to control whether it tends to float or sink.
 ---
 
 ### T
+
+**Tectonic plate**
+One of the great slabs of solid rock that make up the outer shell of
+the Earth. The plates move very slowly, pulling apart in some
+places, and pushing together or sliding past each other in others.
+
+**Tether**
+A line or a bundle of cables that ties something under water, such
+as a robot or a diving suit, to a ship, a submersible or the
+surface. Through a robot’s tether, signals pass between the robot
+and the people working it.
 
 **Text stages**
 The platform's processing steps for text: enrichment, entity
@@ -2006,9 +2065,12 @@ mixed water and cold deep water. It bends sound and slows mixing.
 Science.
 
 **Thermohaline circulation**
-The slow global circulation linked to differences of temperature
-and salt, often drawn as a conveyor belt. Its Atlantic part is the
-AMOC. It moves heat and carbon around the planet.
+Differences of temperature and saltiness help to drive a slow
+movement of water round the world’s ocean, often drawn as a conveyor
+belt. Its Atlantic part, the Atlantic meridional overturning
+circulation or AMOC, carries warm water north near the surface and
+cold water south in the depths. It moves heat and carbon around the
+planet.
 
 **Tile**
 A piece of terrain, imagery or map cut by the pipeline and loaded by
@@ -2140,6 +2202,11 @@ changes monthly; Bathys shows it with its as-of date). Data
 source for the MPA overlay; new or changed protected areas are a
 structured source (BA-03). Licence: see BA-03.
 
+**Westerlies**
+Winds that blow mostly from the west, farther from the equator than
+the trade winds. They blow in both the northern and the southern
+halves of the world.
+
 **WHOI (Woods Hole Oceanographic Institution)**
 Primary US private ocean research institution, Woods Hole,
 Massachusetts. Operates Alvin, Jason ROV, RV Atlantis.
@@ -2179,6 +2246,10 @@ coral uses, and they give many corals their colour.
 
 ## Changelog
 
+- v0.15 · 2026-12-27 · Glossary, batch 8, as `content/glossary.json`, after its review
+  (`docs/research/2026-12-27-glossary-review-8.md`): added Baleen, Core, Decibel, Glider, Mantle,
+  Ocean trench, Radiocarbon, Shipworm, Swell, Tectonic plate, Tether and Westerlies; reworded
+  Multibeam sonar, Hadal zone, Biological pump and Thermohaline circulation.
 - v0.15 · 2026-12-27 · Glossary, batch 7, as `content/glossary.json`, after its review
   (`docs/research/2026-12-27-glossary-review-7.md`): added Reflection, Refraction, Snell’s
   window, Secchi depth, Jerlov water type, Absorption, Scattering, Backscatter, Cornea,

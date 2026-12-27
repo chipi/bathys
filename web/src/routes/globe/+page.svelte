@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import { goto, preloadData } from '$app/navigation';
 	import { page } from '$app/state';
 	import Fallback from '#lib/components/globe/Fallback.svelte';
@@ -114,9 +115,7 @@
 	});
 </script>
 
-<svelte:head>
-	<title>{shell.nav.globe} · Bathys</title>
-</svelte:head>
+<PageHead title={`${shell.nav.globe} · Bathys`} />
 
 <main class="globe-app" inert={!!panel}>
 	<h1 class="vh">{shell.nav.globe}</h1>

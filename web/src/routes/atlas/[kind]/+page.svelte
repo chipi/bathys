@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import { atlas } from '#lib/strings/index.ts';
 	import type { PageData } from './$types';
 
@@ -7,7 +8,4 @@
 </script>
 
 <!-- The catalogue is drawn by the layout, so that it stays in place while an entry is open over it. -->
-<svelte:head>
-	<title>{words.name} · Bathys</title>
-	<meta name="description" content={words.intro} />
-</svelte:head>
+<PageHead title={`${words.name} · Bathys`} description={words.intro} />

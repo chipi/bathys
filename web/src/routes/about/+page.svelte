@@ -1,12 +1,10 @@
 <script lang="ts">
+	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import Head from '#lib/components/data/Head.svelte';
 	import { about as text, data as words, SOURCE_URL } from '#lib/strings/index.ts';
 </script>
 
-<svelte:head>
-	<title>{text.title}</title>
-	<meta name="description" content={text.line} />
-</svelte:head>
+<PageHead title={text.title} description={text.line} />
 
 <main class="vessels pv">
 	<Head title={words.pages.about} line={text.line} />

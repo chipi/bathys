@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import { datasetName, heldDatasets, type Datasets } from '#lib/api.ts';
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
 	import { shortDay } from '#lib/components/ui/format.ts';
@@ -51,10 +52,7 @@
 	});
 </script>
 
-<svelte:head>
-	<title>{text.title}</title>
-	<meta name="description" content={line} />
-</svelte:head>
+<PageHead title={text.title} description={line} />
 
 <main class="sources" data-reg="3">
 	<header class="src-head">

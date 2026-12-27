@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.20 · 2026-12-27  
+> **Status** · v0.21 · 2026-12-27  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -272,6 +272,8 @@ design flavours and is not part of the product.
 | Sources and credits | `/data` | `sources.html` | Locked |
 | Credits, Colophon, Library | `/credits`, `/colophon`, `/library` | `credits.html`, `colophon.html`, `library.html` | Proposed (RFC-007) |
 | About this project, Privacy | `/about`, `/privacy` | not in the mock-up | Built |
+| Sitemap and robots file | `/sitemap.xml`, `/robots.txt` | not in the mock-up | Built; only where the site's address is set (RFC-020) |
+| The site's share card | `/share/default.png` | not in the mock-up | Built (RFC-020) |
 | Research ships | open | `ships.html#falkor` | Open |
 
 Atlas kinds: place, species, asset, mission, organization, person,
@@ -280,6 +282,9 @@ event (BA-00 §7; owner, 2026-12-24). A journey is a place entry, not a kind.
 The other thirteen languages, after V1, have addresses of the form
 `/{locale}/...`; English has no prefix (D52). They follow once V1 is stable,
 which is one month public with no change beyond corrections.
+
+A page's canonical address is its path with no query (RFC-020). A link with a query, or with `#` for a term,
+previews as the page under it. An event's page is one shell for every event and is kept out of search engines.
 
 State carried in a query on those addresses:
 
@@ -373,6 +378,8 @@ How a visitor arrives.
 | A shared picture address | The entry with the picture open | The rest of the gallery, the entry |
 | An address with `lens=on` | That page with the Lens on | A note, its science article |
 | A search result | An entry, article, science article, source or term | The same |
+| A search engine's result | The page at its canonical address | Linked pages |
+| A link preview in a message or a feed | The page it names, with its name, its line and its picture or the site's card (RFC-020) | The page |
 | A shared science article address | The science article | See it now, an Atlas entry, another science article |
 | A Pulse event | The event's page | The evidence drawer, the place, the Globe |
 | The Sources and credits page | `/data` | A source and its provider |
@@ -525,6 +532,8 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.21 · 2026-12-27 · §url-structure: canonical addresses, the sitemap, the robots file and the share card;
+  §entry-points: a search engine's result and a link preview (RFC-020).
 - v0.20 · 2026-12-27 · §state-persistence: the opt-out flag of the visit counter (ADR-021).
 - v0.19 · 2026-12-26 · §shared-tokens: `--hl-ink`, the highlight colour for text on cream (D212).
 - v0.18 · 2026-12-26 · §surfaces/globe: the Globe as built and what is left for later. §url-structure: `panel`,

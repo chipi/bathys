@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import { imageAttrs } from '#lib/pictures.ts';
 	import Contents from '#lib/components/data/Contents.svelte';
 	import Head from '#lib/components/data/Head.svelte';
@@ -12,10 +13,7 @@
 	const text = words.credits;
 </script>
 
-<svelte:head>
-	<title>{text.title}</title>
-	<meta name="description" content={text.line} />
-</svelte:head>
+<PageHead title={text.title} description={text.line} />
 
 <main class="vessels pv">
 	<Head title={words.pages.credits} line={text.line} />

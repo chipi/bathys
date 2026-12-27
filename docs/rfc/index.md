@@ -37,6 +37,7 @@ RFC-005 is not used.
 | [RFC-017](RFC-017-the-spike.md) | The spike: one kind end to end, with an exit test of measured results | Closed v0.8, into ADR-015 |
 | [RFC-018](RFC-018-lab-engines.md) | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 |
 | [RFC-019](RFC-019-the-content-store.md) | The content store: where content, media and masters live, and how a build gets them | Closed v0.9, into ADR-020 |
+| [RFC-020](RFC-020-sharing-and-search.md) | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.1 |
 
 The platform's own RFC on non-text content types is written in the
 platform repository; it is listed as an external dependency in the

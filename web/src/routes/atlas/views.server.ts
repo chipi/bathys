@@ -101,7 +101,7 @@ function credit(found: Recorded): { credit: string; source?: string } {
 
 // An asset's own picture is recorded under its id and named by no field; its gallery adds to it. A
 // species has no other field for its plate than the gallery's first.
-function pictureId(kind: CatalogueKind, entry: FullEntry): string | undefined {
+export function pictureId(kind: CatalogueKind, entry: FullEntry): string | undefined {
 	return entry.pic ?? (kind === 'asset' ? entry.id : entry.gallery?.[0]);
 }
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import { onMount } from 'svelte';
 	import { oceanEvent, type Baseline, type OceanEvent } from '#lib/api.ts';
 	import { counterpartAddress, namedBaseline } from '#lib/components/atlas/event-baseline.ts';
@@ -53,9 +54,7 @@
 	});
 </script>
 
-<svelte:head>
-	<title>Ocean event · Bathys</title>
-</svelte:head>
+<PageHead title="Ocean event · Bathys" index={false} />
 
 <main data-reg="1">
 	<article>

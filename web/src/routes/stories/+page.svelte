@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import { imageAttrs } from '#lib/pictures.ts';
 	import { stories as words } from '#lib/strings/index.ts';
 	import type { PageData } from './$types';
@@ -11,10 +12,7 @@
 		`${card.collection} · ${words.chapters(card.chapters)} · ${words.sourceCount(card.sources)}`;
 </script>
 
-<svelte:head>
-	<title>{words.title}</title>
-	<meta name="description" content={words.line} />
-</svelte:head>
+<PageHead title={words.title} description={words.line} />
 
 {#snippet shot(card: Card, priority = false)}
 	{#if card.picture?.src}

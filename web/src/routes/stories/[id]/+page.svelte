@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import { imageAttrs } from '#lib/pictures.ts';
 	import { tick } from 'svelte';
 	import Chapter from '#lib/components/stories/Chapter.svelte';
@@ -28,10 +29,13 @@
 	}
 </script>
 
-<svelte:head>
-	<title>{story.title} · Bathys</title>
-	<meta name="description" content={story.dek} />
-</svelte:head>
+<PageHead
+	title={`${story.title} · Bathys`}
+	description={story.dek}
+	type="article"
+	image={data.share}
+	published={data.published}
+/>
 
 <main class="story" data-reg="2">
 	<header class="s-open">
