@@ -1,6 +1,6 @@
 # RFC-020 — Sharing and search: the head of a page, share pictures, the sitemap
 
-> **Status** · Draft v0.1  
+> **Status** · Draft v0.2  
 > **TA anchor** · TA §components/web-app · TA §contracts/page-head · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-015](RFC-015-web-application.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-012](RFC-012-search.md), [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md)  
 > **Closes into** · ADR-022 (pending)  
@@ -15,8 +15,8 @@ the page's head, read by a program that runs no script. A search engine finds th
 faster from a list the site hands it.
 
 Three things are open. A preview is fetched by another service, kept there and shown again, cut to that
-service's shape and without the caption under the picture on our page: which of our pictures may travel like
-that. A card is wide and most pictures are not: what cuts them, when, and where the result is kept. And some
+service's shape and without the caption under the picture on our page: how a picture's credit travels with
+it. A card is wide and most pictures are not: what shapes them, when, and where the result is kept. And some
 addresses are not pages of their own: a glossary term, an event, a gallery picture, a day on the Globe.
 
 ## Use cases
@@ -30,7 +30,8 @@ addresses are not pages of their own: a glossary term, an event, a gallery pictu
 
 - One head for every page, from one place in the code.
 - A unique, lasting address for each thing that has a page.
-- No picture offered for re-use beyond what its terms allow.
+- No picture shown elsewhere without its credit.
+- A reader can pass a page on from the page itself.
 - Nothing from a third party in the pages, and no new dependency.
 
 ## Constraints
@@ -46,7 +47,7 @@ shows no unreviewed piece.
 
 One build setting, `PUBLIC_BATHYS_SITE_URL`, an origin with no path, from the environment or `web/.env`.
 Empty by default. Set, every indexable page names its canonical address and `og:url`, its share picture is an
-absolute address, and the build writes `sitemap.xml` and `robots.txt`. Empty, the build writes none of these,
+absolute address, and the build makes the cards of the pictures and writes `sitemap.xml` and `robots.txt`. Empty, the build writes none of these,
 says so in one line, and the words of the head stay. A value that is not an origin fails the build. It is read
 at build time, so a release is built with it set; `make release-build` passes the environment through.
 
@@ -61,39 +62,48 @@ at build time, so a release is built with it set; `make release-build` passes th
 | Canonical | The origin and the page's path, with no query |
 | `og:type` | `article` for an Atlas entry, a story, a science article and a feature article; `website` otherwise |
 | `article:published_time` | A story's `published`; no other record holds such a day |
-| Share picture | Below. `summary_large_image` for a wide one, `summary` for one narrower than 1.2 to 1 |
+| Share picture | Below: a card of 1200 by 630, shown as `summary_large_image` |
 | Robots | `noindex` on the not-found page and on the one shell of every event |
 
 The Privacy page writes its own title and description; the layout adds the rest of its head.
 
-### Which pictures may be offered
+### Which pictures are offered
 
-| The picture's terms | Offered | Why |
-|---|---|---|
-| Public domain, CC0 | Yes | Nothing is asked of who shows it again |
-| Our own drawings, and our own pictures under CC BY 4.0 | Yes | Bathys is the licensor; a drawing with a transparent ground is left out, since a service lays it on a colour of its own |
-| CC BY, others' | No | The credit must go with it, and a preview shows none |
-| CC BY-SA | No | As CC BY; a cut picture is also an adapted one, and Bathys shows these unmodified |
-| Non-commercial (CC BY-NC, BY-NC-SA) | No | The services that show previews are commercial, and these pictures stay ones that can be removed in one pass; a copy kept elsewhere cannot |
-| The owner's photographs, all rights reserved | No, until the owner says otherwise | The permission is for Bathys only, and a preview is shown by another service |
-| Renders of providers' data | No | A picture that travels needs the providers' credit inside it ([the terms as read](../research/2026-12-27-globe-still-and-providers-terms.md)) |
+Every picture a piece shows may be its share picture, whatever its licence: the owner's decision, which covers
+the owner's own photographs and pictures by others. A piece offers the first of its own pictures whose file is
+there: an entry's picture, then its gallery; an article's, a story's or a feature article's opening picture.
+With none, the page has the site's card. A drawing on a transparent ground is passed over, since its ink is
+lost on the card's dark ground. Listing pages, Home and the Globe offer no picture of their own.
 
-A piece offers the first of its own pictures that may be offered: an entry's picture, then its gallery; an
-article's, a story's or a feature article's opening picture. With none, the page has the site's card. The
-table is a rule about what a preview is, read conservatively; it is not legal advice.
+A preview shows no caption, so the credit is inside the picture. This records what Bathys does; it is not legal
+advice, and it gives no one a licence: the photographs stay under the terms of
+[the content's licences](https://github.com/chipi/bathys/blob/main/CONTENT-LICENSE.md).
 
-### The picture's shape and file
+### The card
 
-A picture is offered as it is stored: its own file where that is a JPEG or PNG of at most 1 MB, which every
-service reads, else its stored WebP copy up to 1200 pixels wide. The service cuts it to its shape.
+A card is a JPEG of 1200 by 630 at `/share/p/{id}.jpg`, `{id}` the picture's record. The picture stands whole
+above a band of the card's own ground: scaled to fit, never cut, never drawn over, so that a licence which
+allows no changed picture is kept. The band holds the credit and the name "bathys":
 
-The later slice makes a card of 1200 by 630 for each offerable picture in the picture pipeline
-(`scripts/picture_ladder.py`, Pillow), cut round the picture's focal point, kept beside the other sizes and
-copied by the build. It changes the stored sizes of every offerable picture at once, so it is run over the
-pictures repository in the same session that lands it, or the content gates fail on stale sizes.
+| Record | Credit on the card |
+|---|---|
+| A picture | `author_or_credit`, a middle dot, `licence`, as the record gives them |
+| A drawing, whose record names no author | "Bathys illustration" and the licence, the line its pages print |
+| A render of others' data under `providers-terms` | The author line alone, which names the providers; its terms are a sentence |
+
+The letters are 30 pixels high, down to 24 before a third line; a long credit takes more lines and the picture
+less height. A credit is never cut short. A letter the font does not hold fails the build.
+
+### Where the card is made
+
+After the build, `web/scripts/postbuild.mjs` reads which cards the built pages name, takes each credit from the
+content's records, and `scripts/share_cards.py` draws them with Pillow, from the pictures the build holds. A
+card is made from the record as it stands, so none is stale and none is committed. With no site address no page
+names a card, so the checks in public CI need no Pillow; with one set, a machine without Pillow fails the
+build.
 
 The site's card is drawn into the build by `share-card.mjs`: the name on a ground that darkens with depth,
-three depth lines under it. No picture is committed.
+three depth lines under it.
 
 ### Addresses
 
@@ -117,11 +127,25 @@ The same step checks every built page and fails the build on a fault: one title,
 characters, its own canonical address and no other, a share picture that is in the build at the size the head
 says; with no address set, none of the three.
 
+### The share control
+
+One component, `ShareButton.svelte`, in the top bar of every page and, since an entry's panel covers the bar, in
+the panel's head (UXS-003). What it offers is the address the browser shows, with its query, and the page's
+title.
+
+- Where the browser has a share sheet, a press opens it. A reader who closes the sheet has answered: nothing
+  else happens.
+- Where it has none, or the sheet fails, the press copies the address and "Link copied" stands for four seconds.
+- Where neither can be had, as on a page read over plain HTTP from another machine, the note says so and shows
+  the address to select. Escape or another page removes it.
+
+The note is a live region that stands empty in the page, so that a screen reader announces what appears in it.
+While the sheet is open the button takes no second press.
+
 ### What stays out
 
-No tracking parameter, no third party's share button or script, no browser storage. No share control in
-version 1: every browser and phone shares or copies the address it shows, and each thing with a page has one.
-No `llms.txt` and no feed. Structured data is the later slice.
+No tracking parameter, no third party's share button or script, no browser storage. No `llms.txt` and no feed.
+Structured data is the later slice.
 
 ### Structured data, the later slice
 
@@ -141,35 +165,47 @@ neither and shows a provider's values only where its terms allow.
   second time, and can name a page the build did not make. The built pages are the list.
 - **Tags added to the built HTML by a script.** Set aside: the pages would differ from what the code renders,
   and a change of page in the browser would leave the old tags.
-- **Cards drawn in a browser** from a template, as Orrery does, with title and credit on the card. It would
-  let CC BY pictures travel with their credit. Set aside for now: the web build has no browser, and hundreds of
-  card files would be made again with every change of the template.
-- **An image library for the web build** (`sharp`). Set aside: a new dependency, where the pipeline that makes
-  the sizes has one.
+- **Cards drawn in a browser** from a template, as Orrery does, with the title on the card. Set aside: the web
+  build has no browser.
+- **An image library for the web build** (`sharp`). Set aside: a new dependency, where Pillow is approved and
+  draws the letters too.
+- **Cards made once in the picture pipeline** and kept beside the stored sizes. Set aside: a credit corrected
+  in a record would leave the old one on the card until the pipeline ran again, and hundreds of files would
+  stand in the pictures repository.
+- **A picture cut to fill the card** round its focal point. Set aside: some licences allow no changed picture,
+  and Bathys shows the photographs under them unmodified.
+- **Only the pictures whose terms ask for no credit**, the rule of the first draft. Set aside by the owner's
+  decision: most pages had the site's card.
 - **Every picture with its credit in `og:image:alt`.** Set aside: no service is bound to show that text.
+- **No share control**, since every browser shares or copies the address it shows. Set aside by the owner's
+  decision.
 
 ## Trade-offs
 
-Many pages share the site's card: most pictures of Bathys are under terms that ask for a credit, or are the
-owner's. Until the cut cards exist a service cuts a picture where it likes. The build now fails on a head that
-is wrong, which a writer can cause with a record whose picture is missing from the build.
+A picture that is not wide stands between two bands of dark ground. A service keeps a card after Bathys has
+removed the picture, the credit with it. The build of a release needs Python with Pillow, and public CI, which
+sets no address, draws no card: the drawing is tested where Pillow is, and the choice of cards everywhere. The
+build fails on a head that is wrong, which a writer can cause with a record whose picture is missing from the
+build.
 
 ## Open questions
 
-- May the owner's photographs be share pictures?
-- Should CC BY pictures travel on a card with the credit drawn into it?
-- Should events be indexed, and should a glossary term get a page of its own?
+- Should a drawing on a transparent ground be laid on a ground of its own and offered?
+- Should Home and the listing pages offer a picture?
+- Should a glossary term get a page of its own?
 - Which day is a page's `lastmod`, if a record is to hold one?
+
+Events stay out of search engines, as the not-found page does.
 
 ## Closing evidence
 
 A release build with the address set passes the check of the built pages; a link to an entry, a story and a
-science article, pasted into two services, shows the name, the line and the picture; a search engine accepts
+science article, pasted into two services, shows the name, the line and the card with its credit legible; a search engine accepts
 the sitemap. The gate of Part 1.
 
 ## How this closes
 
-ADR-022 locks the address setting, the rule of which pictures may be offered, and the sitemap built from the
+ADR-022 locks the address setting, the card with its credit, the share control, and the sitemap built from the
 pages.
 
 ## Links
@@ -180,5 +216,7 @@ pages.
 
 ## Changelog
 
+- v0.2 · 2026-12-27 · By the owner's decisions: every picture may be a share picture, on a card made at build
+  time with its credit drawn into it, and every page has a share control. The rule by licence is gone.
 - v0.1 · 2026-12-27 · Draft, with the first slice built: the head, the share pictures as stored, the site's
   card, the sitemap, the robots file and the check of the built pages.

@@ -1,0 +1,138 @@
+"""The share cards of pictures: each picture whole, its credit and the site's name under it.
+
+    node web/scripts/postbuild.mjs runs it, the jobs as JSON on standard input:
+    [{"source": <picture>, "to": <card>, "credit": <line>}, ...]
+
+A link preview shows the card and not the caption of our page, so the credit is drawn into it. The
+picture is scaled to fit and never cut or drawn over: some licences allow no changed picture
+(RFC-020).
+"""
+
+import io
+import json
+import sys
+from pathlib import Path
+
+try:
+    from PIL import Image, ImageCms, ImageDraw, ImageFont, ImageOps
+except ImportError:  # pragma: no cover - a build with no site address needs no Pillow
+    Image = None
+
+WIDTH, HEIGHT = 1200, 630
+GROUND = (11, 20, 32)
+INK = (230, 244, 247)
+NAME = "bathys"
+FONT = Path(__file__).resolve().parent.parent / "web" / "static" / "fonts" / "figtree-var.woff2"
+# A preview is shown at about 500 pixels: 30 here is read at 12 there, 24 is the least.
+SIZES = (30, 28, 26, 24)
+EDGE, GAP = 32, 40
+
+
+def face(size, weight="Medium"):
+    font = ImageFont.truetype(str(FONT), size)
+    font.set_variation_by_name(weight)
+    return font
+
+
+def holds(font, letter):
+    """Whether the font has a shape for a letter, and not the box it draws for a missing one."""
+
+    def shape(text):
+        mask = font.getmask(text)
+        return mask.size, bytes(mask)
+
+    return letter.isspace() or shape(letter) != shape("\uffff")
+
+
+def wrap(text, font, width):
+    lines = []
+    for word in text.split():
+        joined = f"{lines[-1]} {word}" if lines else word
+        if lines and font.getlength(joined) <= width:
+            lines[-1] = joined
+            continue
+        # A word longer than a line, such as an address, is broken where it must be.
+        while font.getlength(word) > width:
+            cut = len(word) - 1
+            while font.getlength(word[:cut]) > width:
+                cut -= 1
+            lines.append(word[:cut])
+            word = word[cut:]
+        lines.append(word)
+    return lines
+
+
+def fit(credit):
+    """The font and the lines of a credit: smaller before a third line, and never cut short."""
+    across = WIDTH - 2 * EDGE - GAP - face(40).getlength(NAME)
+    for size in SIZES:
+        font = face(size)
+        lines = wrap(credit, font, across)
+        if len(lines) <= 2:
+            break
+    return font, lines
+
+
+def leading(font):
+    return round(font.size * 1.3)
+
+
+def picture_height(credit):
+    font, lines = fit(credit)
+    return HEIGHT - max(len(lines) * leading(font) + 44, 88)
+
+
+def in_srgb(picture):
+    """A wide-gamut picture keeps its colours on a card that carries no profile."""
+    profile = picture.info.get("icc_profile")
+    if not profile or picture.mode not in ("RGB", "CMYK"):
+        return picture.convert("RGB")
+    try:
+        return ImageCms.profileToProfile(
+            picture,
+            ImageCms.ImageCmsProfile(io.BytesIO(profile)),
+            ImageCms.createProfile("sRGB"),
+            outputMode="RGB",
+        )
+    except ImageCms.PyCMSError:
+        return picture.convert("RGB")
+
+
+def card(source, credit, to):
+    font, lines = fit(credit)
+    missing = sorted({letter for letter in credit if not holds(font, letter)})
+    if missing:
+        raise ValueError(f"the card's font holds no letter for {''.join(missing)}")
+    top = picture_height(credit)
+    drawn = Image.new("RGB", (WIDTH, HEIGHT), GROUND)
+    with Image.open(source) as original:
+        picture = ImageOps.contain(
+            in_srgb(ImageOps.exif_transpose(original)),
+            (WIDTH, top),
+            Image.Resampling.LANCZOS,
+        )
+    drawn.paste(picture, ((WIDTH - picture.width) // 2, (top - picture.height) // 2))
+    draw = ImageDraw.Draw(drawn)
+    middle = (top + HEIGHT) / 2
+    line = leading(font)
+    for k, text in enumerate(lines):
+        at = middle + (k - (len(lines) - 1) / 2) * line
+        draw.text((EDGE, at), text, font=font, fill=INK, anchor="lm")
+    draw.text((WIDTH - EDGE, middle), NAME, font=face(40, "Light"), fill=INK, anchor="rm")
+    Path(to).parent.mkdir(parents=True, exist_ok=True)
+    drawn.save(to, "JPEG", quality=85, optimize=True, progressive=True)
+
+
+def main():
+    if Image is None:
+        print("share: no Pillow here, and the share cards need it", file=sys.stderr)
+        return 1
+    jobs = json.load(sys.stdin)
+    for job in jobs:
+        card(job["source"], job["credit"], job["to"])
+    print(f"share: {len(jobs)} cards of pictures, each with its credit")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -164,6 +164,11 @@ p {
 @media (min-width: 900px) {
 	.search {
 		margin-left: 0;
+	}
+}
+/* Narrower than this the whole bar does not fit with a wide search button. */
+@media (min-width: 1024px) {
+	.search {
 		min-width: 200px;
 	}
 }

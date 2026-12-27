@@ -1,7 +1,10 @@
 <script lang="ts">
 	import { imageAttrs } from '#lib/pictures.ts';
 	import { getContext, onMount, type Snippet } from 'svelte';
+	import { entryAddress } from '#lib/address.ts';
+	import Cite from '#lib/components/ui/Cite.svelte';
 	import LensButton from '#lib/components/shell/LensButton.svelte';
+	import ShareButton from '#lib/components/shell/ShareButton.svelte';
 	import { LENS, type LensSwitch } from '#lib/components/shell/lens.ts';
 	import { pageHref } from '#lib/components/shell/links.ts';
 	import Todo from '#lib/components/ui/Todo.svelte';
@@ -144,9 +147,10 @@
 			{/if}
 			{#if entry.type}<span class="cat-kind">{entry.type}</span>{/if}
 		</span>
-		{#if lens}
-			<span class="cp-lens"><LensButton lensOn={lens.on} onLens={lens.toggle} /></span>
-		{/if}
+		<span class="cp-tools">
+			<ShareButton />
+			{#if lens}<LensButton lensOn={lens.on} onLens={lens.toggle} />{/if}
+		</span>
 		<a class="cp-close" href={closeHref} aria-label={words.close}>×</a>
 		<svelte:element this={headingLevel === 1 ? 'h1' : 'h2'} class="name"
 			>{entry.name}</svelte:element
@@ -379,6 +383,9 @@
 			<a href={pageHref('/credits', false)}>{words.credits}</a>
 		</p>
 	</section>
+	<div class="cp-cite">
+		<Cite title={entry.name} path={entryAddress(entry.kind, entry.id)} date={entry.checked} />
+	</div>
 </aside>
 
 <style>

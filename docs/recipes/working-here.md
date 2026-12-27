@@ -95,7 +95,8 @@ land the code unchanged, then push the content.
 
 `make release-build` builds only from a content clone that is committed and pushed, and writes the pair into
 `release.json`. It refuses the sample, a folder inside this repository, and a clone with uncommitted or unpushed
-work. The message says which.
+work. The message says which. With the site's address set (`PUBLIC_BATHYS_SITE_URL`), the build also draws the
+share cards and needs Pillow, in `ocean/.venv` or the system's Python.
 
 ## Verification
 

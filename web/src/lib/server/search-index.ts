@@ -272,6 +272,7 @@ function pageDocuments(): Document[] {
 			[atlas.kinds[url].intro]
 		]),
 		['/science', science.name, [science.line, science.sectionsLine, science.glossaryLine]],
+		['/science/articles', science.index.title, [science.index.line]],
 		['/data', data.pages.sources, [sourcesLine(sources().snapshot)]],
 		['/credits', data.pages.credits, [data.credits.line, data.credits.endorsement]],
 		['/colophon', data.pages.colophon, [colophon.line, colophon.summary, ...made]],

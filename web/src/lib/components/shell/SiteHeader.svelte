@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { shell } from '#lib/strings/index.ts';
 	import LensButton from './LensButton.svelte';
+	import ShareButton from './ShareButton.svelte';
 	import { pageHref, under } from './links.ts';
 
 	interface Props {
@@ -43,4 +44,5 @@
 		</svg>
 		<span class="search-hint">{shell.search.button}</span>
 	</button>
+	<ShareButton />
 </header>

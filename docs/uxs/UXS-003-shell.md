@@ -1,13 +1,13 @@
 # UXS-003 — The shell and the Science Lens
 
-> **Status** · Draft v0.12 · 2026-12-27  
+> **Status** · Draft v0.14 · 2026-12-27  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/mockup.js`, `base.css`, `flavors.css`,
 > read on the pages of `web/mockup/`)  
 > **IA anchor** · IA §topbar-patterns/global-bar · IA §topbar-patterns/mobile-bottom-bar · IA §shell-regions ·
 > IA §navigation · IA §state-persistence · IA §shared-tokens  
 > **Related PRD** · PRD-005 (the Science Lens), PRD-007 (the footer's pages)  
 > **Related ADRs** · ADR-002, ADR-011, ADR-012  
-> **Related RFC** · RFC-012 (search), RFC-013 (language), RFC-015 (the web application)
+> **Related RFC** · RFC-012 (search), RFC-013 (language), RFC-015 (the web application), RFC-020 (sharing)
 
 ## Why this UXS exists
 
@@ -24,8 +24,8 @@ into the science.
 
 ## Scope
 
-In scope · the top bar (wordmark, six surface labels, Lens button, search button, and after V1 the language
-button), the phone's bottom bar and its "More" sheet, the search dialog, the language menu (after V1), the evidence
+In scope · the top bar (wordmark, six surface labels, Lens button, search button, share button, and after V1 the
+language button), the phone's bottom bar and its "More" sheet, the search dialog, the language menu (after V1), the evidence
 drawer and its marker, the footer, the state mark for dated values that every surface uses,
 and the Science Lens: its button, its marks and its note panel; the TODO note and the citation
 of a live value, which every surface uses.  
@@ -34,6 +34,7 @@ how Science looks when a reader arrives from a Lens note (UXS-007). The strip at
 lists pages and design flavours (classes `mk-`) is a review aid and is not part of the product.  
 Boundary note · Behaviour rules belong in an RFC, not here. What search holds, how it matches and ranks, what it does
 while loading and its keys belong to RFC-012; what the language button does and where the language lives, to RFC-013;
+what the share button does, to RFC-020;
 how the shell is built, to RFC-015. Which things on a page the Lens marks, and in what order, has no RFC yet.
 
 Not drawn, so not specified: a skip link; a loading or failed search; search on the full screen of a phone; an
@@ -105,10 +106,12 @@ Below 900px
 
 | Region | Rule |
 |---|---|
-| Top bar | At least 60px high, padding 10px by `--gutter`, 24px between parts, `--bar-bg` over a bottom hairline. It scrolls away with the page. Order from the left: wordmark, labels, Lens, search, and after V1 language (D26). |
+| Top bar | At least 60px high, padding 10px by `--gutter`, 24px between parts, `--bar-bg` over a bottom hairline. It scrolls away with the page. Order from the left: wordmark, labels, Lens, search, share, and after V1 language (D26). |
 | Surface labels | From 900px only. GLOBE, PULSE, STORIES, ATLAS, SCIENCE, DATA (D44) in the label family, upper case, 0.76rem, weight 600, letter-spaced 0.12em, `--muted`, 22px apart, each with a 2px underline that is transparent until current. |
 | Lens button | A pill at least 44px high and wide: a target sign (two circles and four ticks, 18px) and the word "Lens", 0.85rem `--muted`, hairline border. Below 900px the sign alone, without border. |
-| Search button | A pill at least 44px high: a magnifier and "Search", `--muted`, hairline border, at least 200px wide from 900px. Below 900px the magnifier alone, without border. |
+| Search button | A pill at least 44px high: a magnifier and "Search", `--muted`, hairline border, at least 200px wide from 1024px. Below 900px the magnifier alone, without border. |
+| Share button | A pill at least 44px high and wide: an arrow rising out of a tray (18px), no word, `--muted`, hairline border, 12px after the search button. Below 900px without border. Also in the head of an entry's panel, left of the Lens switch. Its spoken name and its tooltip are "Share this page". Not in the mock-up. |
+| Share note | Under the button's right edge, 8px off it, at most 240px wide, `--drawer-bg`, hairline border, radius 10px, padding 8px 12px, `--ink` 0.85rem. "Link copied"; or "The link could not be copied. The address of this page:" over the address in mono 0.75rem, selected whole by one press. |
 | Language button | After V1 (D26). A pill with the current language's short code in the mono family, 0.78rem, `--ink`, hairline border. |
 | Language menu | After V1 (D26). 250px wide, under the button's right edge, radius 14px, `--drawer-bg`, a shadow. Fourteen languages, each in its own name, two to a row; the current one in `--accent`. |
 | Bottom bar | Below 900px only, fixed to the bottom above the device's safe area, five equal columns, `--bar-bg` with the bar blur and a top hairline. Each item is at least 56px high: a 22px line icon over its name (Globe, Pulse, Stories, Atlas, More), 0.72rem, weight 600, `--muted`. The page leaves 64px below itself for it. |
@@ -122,6 +125,13 @@ Below 900px
 
 The footer carries no "Spot an error?" link: the report link is not in V1 (D9). The mock-up's closing
 sentence about sample figures is not part of the product.
+
+### Not found, and a printed page
+
+| Region | Rule |
+|---|---|
+| Not found | In a readable column: the title "Not found", one line, a primary button "Search Bathys" that opens the search dialog, then links to the six surfaces and to "Every science article", each at least 44px high, then "Go to Home". |
+| On paper | Black on white. The bars, the footer, the scrim, the tabs of a panel and the chapter and section rails are left out, the columns of a science article become one, every section of an entry's panel stands, and a drawing made by the page keeps its own dark ground. |
 
 ### The Science Lens
 
@@ -210,6 +220,19 @@ Static appearance per state. No timing and no transitions.
 | Empty | Search with no query shows one line in `--muted` suggesting things to try; with no match, one line saying that nothing matches the query, quoted. A page with nothing to mark shows the note of "Nothing to mark". |
 | Error | Not drawn. |
 
+### The share button
+
+| State | Appearance |
+|---|---|
+| Default | As in Layout; no note. |
+| Hover | Text and border `--ink`. |
+| Active | Pressed: sign and border `--accent`. |
+| Focus | A 2px `--accent` outline, offset 3px. |
+| Disabled | While the share sheet is open: 35% opacity, the ordinary pointer. |
+| Loading | The same as Disabled, spoken as busy. |
+| Empty | None: every page has an address. The note is empty and unseen. |
+| Error | The note with the address, where it can be neither shared nor copied. |
+
 ## Accessibility
 
 - `--ink` and `--muted` are above 8:1 on the bar and the sheet; on accent is above 10:1 on `--accent`.
@@ -219,6 +242,8 @@ Static appearance per state. No timing and no transitions.
   reader as well as by colour and underline.
 - The labels, the bottom bar, the sheet and the dialog are reached by keyboard. The sheet, menu, dialog and drawer
   close on Escape and give focus back to what opened them.
+- The share button is reached by keyboard and has a spoken name; what happened is announced by a live region.
+  Escape removes the note with the address.
 - "More" and the language button say whether they are open; the Lens button says whether it is pressed.
 - The search dialog is modal and labelled; its results are a list with one selected option.
 - The bottom bar's items, the sheet's rows, the Lens button and the search button are at least 44px to touch. Every
@@ -237,6 +262,8 @@ Static appearance per state. No timing and no transitions.
 - [ ] On a phone, Science, and Sources and credits, are each two presses away: "More", then its row (D10, D44).
 - [ ] Every dated value on every page carries one of the three state words (D35).
 - [ ] A V1 page shows no language button (D26).
+- [ ] Every page has a share button, in the top bar and in the head of an entry's panel, and a press is answered
+  by the share sheet or by a note.
 - [ ] After V1, the language button and menu look as specified.
 - [ ] The footer is on every page but the Globe, with no report link and no sample sentence.
 - [ ] The footer holds two rows of links: Sources and credits, Credits, Colophon, Library; About this project,
@@ -269,6 +296,10 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.14 · 2026-12-27 · The not-found page offers the search, the surfaces and the list of science articles; what a printed page leaves out and keeps.
+- v0.13 · 2026-12-27 · The share button and its note, in the top bar and in an entry panel's head (RFC-020).
+  The search button's 200px starts at 1024px, to make room. Checked on built pages at 1440, 900 and 390px, not
+  against the mock-up, which has none.
 - v0.12 · 2026-12-27 · The footer's licence line says maps and data stay under their providers' terms, after the
   providers' terms were read for renders of the Globe.
 - v0.11 · 2026-12-27 · The Privacy page's choice not to be counted (ADR-021). Checked on a built page with counting on, not

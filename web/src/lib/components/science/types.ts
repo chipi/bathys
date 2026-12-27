@@ -24,7 +24,17 @@ export interface SectionCard {
 
 export interface GlossaryLetter {
 	letter: string;
-	terms: { id: string; t: string; d: string; see: string }[];
+	terms: {
+		id: string;
+		t: string;
+		d: string;
+		// The names of the terms it points to, and their ids in the same order.
+		see: string[];
+		seeIds: string[];
+		sources: { label: string; url: string }[];
+		// The science article or section that explains the term, where one is written.
+		article: Address | null;
+	}[];
 }
 
 export interface Row {
@@ -95,6 +105,7 @@ export interface Live {
 }
 
 export interface ArticleView {
+	address: string;
 	title: string;
 	line: string;
 	section: Address;

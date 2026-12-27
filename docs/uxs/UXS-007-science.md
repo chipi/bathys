@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.13 · 2026-12-27  
+> **Status** · Draft v0.14 · 2026-12-27  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/science.html`, `science-section.html`,
 > `science-article.html`, `science.js`, `science-data.js`, `science-article-data.js`, the glossary in `mockup.js`,
 > `base.css`, `flavors.css`, all read as code)  
@@ -139,7 +139,7 @@ A SCIENCE ARTICLE, 1000px and up
 | "Science sections" | Heading 1.6rem, 56px above; one line in `--muted`. |
 | Section cards | A grid of cards at least 230px wide, 14px apart. Each card: its number, 01 to 11, in mono `--accent`; the name at 1.3rem; its line in second text; a stamp "N science articles", with "· M written" where not all are. Padding 18px, radius 14px, card ground, hairline border. The whole card is the link. |
 | Glossary | Heading 1.8rem, one line in `--muted`, 72px above it. A letter index in mono, wrapping. Each letter a heading in `--accent`, display family 1.3rem. |
-| Term | From 700px a 240px column for the term, weight 600, and the definition at most 66 characters wide, 22px apart; below, one above the other. Terms 14px apart. "See also" ends a definition in `--muted`, as words. |
+| Term | From 700px a 240px column for the term, weight 600, and the definition at most 66 characters wide, 22px apart; below, one above the other. Terms 14px apart. "See also" ends a definition in `--muted`, each term named a link to it. Under the definition, where a science article or section explains the term, a line that links to it; then, where the record names sources for the term, a stamp "Source:" with each as a link that opens in a new tab. |
 
 The eleven science sections are Light, Pressure, Temperature, Currents, Chemistry, Sound, The seafloor, Life: how it
 works, Coral reefs, Life: journeys and dives, and How we know (D177). The list is `content/order.json` (ADR-019); the
@@ -178,7 +178,12 @@ mock-up's `science-data.js` draws ten, without Coral reefs. The final list of se
 | "Words used here" | Pills, one per glossary term, each leading to the term on the landing. |
 | "Go on in Science" | Links to other science articles. |
 | Sources | A hairline, 40px above, heading 1.2rem, a numbered list of titles that open the source in a new tab, marked with an arrow. Then the checked line, a stamp: "Checked <date>. Drafted with a language model from these sources and reviewed by an independent scientific reviewer (ADR-002)." An unreviewed draft says "a draft, not yet reviewed" instead. |
+| Cite this page | Under the checked line: a small heading, then in mono `--muted` the title, "Bathys", the page's address and "Checked <date>.", as one line of text that a press selects whole. No button. |
 | Neighbours | As on a science section: the science article before and after it in the same science section, by title. |
+
+### Every science article
+
+One page at `/science/articles`: a crumb, the title "Every science article" and one line, then each science section's name as a heading that links to it, over a list of its science articles, each the title as a link and its one line, 68 characters at most, with a hairline between. A planned title is in `--muted` with its TODO note and no link; a release names none.
 
 ### Figures
 
@@ -289,6 +294,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.14 · 2026-12-27 · A glossary term shows its sources where its record names them, links to what explains it, and its "see also" terms are links. A science article offers its citation. One page lists every science article. Not drawn in the mock-up.
 - v0.13 · 2026-12-27 · Five more diagrams drawn by code: Snell's window, blue light with depth, lamp and lens, and two
   of temperature with depth, drawn from the article's own table. The week-by-week diagram: stronger rules and shading,
   week numbers at the weeks' ends, "made up" in the text alternative, 12px labels at 320px; the contract states its one

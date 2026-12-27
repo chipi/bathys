@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { imageAttrs, position } from '#lib/pictures.ts';
+	import { featureAddress } from '#lib/address.ts';
+	import Cite from '#lib/components/ui/Cite.svelte';
 	import Todo from '#lib/components/ui/Todo.svelte';
 	import { feature } from '#lib/strings/index.ts';
 	import Blocks from './Blocks.svelte';
@@ -100,6 +102,7 @@
 				{feature.drafted}
 				{#if view.creditsHref}<a href={view.creditsHref}>{feature.credits}</a>{/if}
 			</p>
+			<Cite title={view.title} path={featureAddress(view.id)} date={view.reviewed} />
 		</section>
 		{#if view.more.length}
 			<section class="ft-more">

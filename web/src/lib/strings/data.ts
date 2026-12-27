@@ -57,6 +57,15 @@ export const data = {
 		illustrationLicenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
 		checkedAgainst: 'checked against',
 		drawingFor: (title: string) => `Drawing for ${title}`,
+		thanks: {
+			heading: 'Thank you',
+			line: 'Bathys stands on other people’s pictures, data and software. Thank you to them.',
+			pictures: 'For pictures:',
+			data: 'For data and maps:',
+			software: 'The Globe is drawn by CesiumJS, under the',
+			licence: 'Apache License 2.0',
+			licenceUrl: 'https://github.com/CesiumGS/cesium/blob/main/LICENSE.md'
+		},
 		standIn: (kind: string) => `Stand-in drawing: ${kind}`,
 		standKinds: {
 			ship: 'ship',
@@ -81,6 +90,7 @@ export const data = {
 		unsorted: 'Unsorted',
 		names: {
 			agency: 'Agencies',
+			book: 'Books and textbooks',
 			institute: 'Institutes',
 			interview: 'Interviews',
 			museum: 'Museums',
@@ -89,9 +99,12 @@ export const data = {
 			participant: "Participants' pages",
 			partner: "Partners' pages",
 			pointer: 'Encyclopedias',
-			press: 'News agencies',
+			media: 'News and media',
+			news: 'News and media',
+			press: 'News and media',
 			programme: 'Programmes',
-			report: 'Reports'
+			report: 'Reports',
+			textbook: 'Books and textbooks'
 		} as Record<string, string>
 	},
 	colophon: {
@@ -111,7 +124,14 @@ export const data = {
 			writing: 'Writing',
 			photographs: 'Photographs',
 			fonts: 'Fonts',
-			code: 'Code'
+			code: 'Code',
+			contact: 'Contact'
+		},
+		contact: {
+			name: 'Write to Bathys',
+			what: 'To ask about reusing a picture, to say that a right of yours is not respected, or for a lesson',
+			write: 'Write to',
+			coming: 'A contact address is coming.'
 		},
 		charts: {
 			name: 'Charts in the stories',
@@ -145,7 +165,7 @@ export const data = {
 		writing: {
 			name: "The pages' text",
 			what: 'Science articles, stories, feature articles, catalogue entries, captions',
-			made: 'Drafted with a language model. An independent scientific review, by a reviewer who did not write the piece, is the release gate.'
+			made: 'Drafted with a language model. An independent scientific review is the release gate; the reviewer is an AI, not a person, and did not write the piece.'
 		},
 		font: {
 			what: 'Typeface',

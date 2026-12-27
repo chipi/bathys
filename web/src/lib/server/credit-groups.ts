@@ -1,0 +1,22 @@
+// Under which heading a shown picture stands on Credits. The Colophon counts its illustrations by
+// the same rule.
+import { data as words } from '#lib/strings/data.ts';
+import type { Shown } from './manifests';
+import { PROVIDERS_TERMS, type Picture } from './media';
+
+export const ILLUSTRATIONS = 'bathys-illustrations';
+
+const text = words.credits;
+
+// Reused material by where it came from; what is Bathys's own stands apart, last.
+export function sourceOf(shown: Shown): { id: string; name: string; rank: number; host?: string } {
+	const url = shown.from === 'pictures' ? (shown.record as Picture).source_page_url : '';
+	if ((shown.record as Partial<Picture>).licence_id === PROVIDERS_TERMS) {
+		return { id: 'bathys-renders', name: text.renders, rank: 2 };
+	}
+	if (!url) return { id: ILLUSTRATIONS, name: text.illustrations, rank: 2 };
+	const host = new URL(url).host;
+	if (shown.own) return { id: 'our-photographs', name: text.photographs, rank: 1, host };
+	const name = host === 'commons.wikimedia.org' ? text.commons : host.replace(/^www\./, '');
+	return { id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name, rank: 0, host };
+}

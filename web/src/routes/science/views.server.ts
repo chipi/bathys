@@ -19,11 +19,12 @@ import {
 	type ScienceSection
 } from '#lib/server/editorial.ts';
 import { files } from '#lib/server/files.ts';
-import { glossary } from '#lib/server/glossary.ts';
+import { glossary, glossarySources } from '#lib/server/glossary.ts';
 import { creditOf, graphic, picture } from '#lib/server/media.ts';
 import { release } from '#lib/server/release.ts';
 import { resolveRef } from '#lib/server/refs.ts';
 import { science as words } from '#lib/strings/science.ts';
+import { lensNotes } from '../lens/list.server.ts';
 
 // A release shows no title still to be written and no article without a recorded review.
 function shown(article: ScienceArticle): boolean {
@@ -64,6 +65,13 @@ export function glossaryLetters(): GlossaryLetter[] {
 	const terms = glossary();
 	// A term is named as the glossary writes it: a rule that drops the capital cannot tell El Niño from an eddy.
 	const names = new Map(terms.map((t) => [t.id, t.short ?? t.t]));
+	const sources = new Map(glossarySources().map((source) => [source.id, source]));
+	// What the Science Lens leads to for a term, where that is a page of Science.
+	const explained = new Map(
+		lensNotes()
+			.filter(({ href }) => /^\/science\/[^#]+$/.test(href))
+			.map(({ id, href, link }) => [id, { href, label: link }])
+	);
 	const letters = new Map<string, GlossaryLetter['terms']>();
 	for (const term of [...terms].sort((a, b) => a.t.localeCompare(b.t, 'en'))) {
 		const letter = term.t[0].toUpperCase();
@@ -72,12 +80,20 @@ export function glossaryLetters(): GlossaryLetter[] {
 			if (!name) throw new Error(`glossary/${term.id}: no term ${id}`);
 			return name;
 		});
+		const cited = (term.sources ?? []).map((id) => {
+			const source = sources.get(id);
+			if (!source) throw new Error(`glossary/${term.id}: no source ${id}`);
+			return { label: source.label, url: source.url };
+		});
 		if (!letters.has(letter)) letters.set(letter, []);
 		letters.get(letter)!.push({
 			id: term.id,
 			t: term.t,
 			d: term.d,
-			see: see.length ? words.seeAlso(see.join(', ')) : ''
+			see,
+			seeIds: term.see ?? [],
+			sources: cited,
+			article: explained.get(term.id) ?? null
 		});
 	}
 	return [...letters].map(([letter, found]) => ({ letter, terms: found }));
@@ -89,6 +105,19 @@ export function formerAnchors(): Record<string, string> {
 		...scienceSections().map((s) => [s.id, sectionAddress(s.id)]),
 		...fullArticles().map((a) => [a.article, articleAddress(a.section, a.article)])
 	]);
+}
+
+export function articleIndex() {
+	return scienceSections().map((section) => ({
+		name: section.name,
+		href: sectionAddress(section.id),
+		articles: listed(section).map(({ id, state, title, line }) => ({
+			title,
+			line: line ?? '',
+			// Null for a planned science article, which has no page.
+			href: state === 'full' ? articleAddress(section.id, id) : null
+		}))
+	}));
 }
 
 // A drawing or a photograph, by the list that holds the id. Only a photograph carries a credit line.
@@ -189,6 +218,7 @@ export function articleView(sectionId: string, id: string): ArticleView | undefi
 	const shot = article.hero && frame(article.hero.picture);
 
 	return {
+		address: articleAddress(section.id, article.id),
 		title: article.title,
 		line: article.line ?? '',
 		section: { href: sectionAddress(section.id), label: section.name },

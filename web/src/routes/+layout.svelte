@@ -4,6 +4,7 @@
 	import { setContext } from 'svelte';
 	import { privacy } from '#lib/strings/about.ts';
 	import { LENS, type LensSwitch } from '#lib/components/shell/lens.ts';
+	import { SEARCH, type SearchSwitch } from '#lib/components/shell/search.ts';
 	import BottomBar from '#lib/components/shell/BottomBar.svelte';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import ScienceLens from '#lib/components/shell/ScienceLens.svelte';
@@ -45,6 +46,8 @@
 		},
 		toggle: () => setLens(!lensOn)
 	});
+
+	setContext<SearchSwitch>(SEARCH, { open: () => (searching = true) });
 
 	// The Lens stays on across every link a reader takes, including those inside a page.
 	function keepLens(e: MouseEvent) {

@@ -24,6 +24,16 @@
 			{text.from} <b>{data.sections.length}</b>
 			{text.sources(data.sections.length)}. {text.endorsement}
 		</p>
+		<div class="pv-thanks">
+			<h2>{text.thanks.heading}</h2>
+			<p>{text.thanks.line}</p>
+			<p><b>{text.thanks.data}</b> {data.thanks.data.join(' · ')}.</p>
+			<p>
+				{text.thanks.software}
+				<Out href={text.thanks.licenceUrl} text={text.thanks.licence} />.
+			</p>
+			<p><b>{text.thanks.pictures}</b> {data.thanks.pictures.join(' · ')}.</p>
+		</div>
 		<Contents sections={data.sections} />
 		{#each data.sections as section (section.id)}
 			<section class="pv-src" id={section.id} aria-labelledby="{section.id}-h">
@@ -92,3 +102,13 @@
 		{/each}
 	{/if}
 </main>
+
+<style>
+	.pv-thanks {
+		max-width: 70ch;
+		overflow-wrap: anywhere;
+	}
+	.pv-thanks h2 {
+		font-size: 1.4rem;
+	}
+</style>

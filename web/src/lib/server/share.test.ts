@@ -34,29 +34,28 @@ function taken(id: string, licence_id: string, own?: true) {
 	writeFileSync(join(made.folder, `${id}.png`), plain);
 }
 
+const card = (id: string) => ({ path: `/share/p/${id}.jpg`, width: 1200, height: 630 });
+
 describe('which picture is offered to be shown elsewhere', () => {
-	it.each(['PD', 'CC0-1.0'])('offers one under %s', (licence) => {
-		taken(licence, licence);
-		expect(shareImage('A reef', licence)).toEqual({ path: `/media/${licence}.png`, alt: 'A reef' });
-	});
-
-	it('offers our own picture under CC BY, and no other under it', () => {
-		taken('ours', 'CC-BY-4.0', true);
-		taken('theirs', 'CC-BY-4.0');
-		expect(shareImage('x', 'ours')).not.toBeNull();
-		expect(shareImage('x', 'theirs')).toBeNull();
-	});
-
+	// The card carries the credit (RFC-020), so no licence keeps a picture off it.
 	it.each([
-		'all-rights-reserved',
+		'PD',
+		'CC0-1.0',
+		'CC-BY-4.0',
+		'CC-BY-2.0',
+		'CC-BY-SA-4.0',
 		'CC-BY-NC-4.0',
 		'CC-BY-NC-SA-4.0',
-		'CC-BY-SA-4.0',
-		'CC-BY-2.0',
+		'all-rights-reserved',
 		'providers-terms'
-	])('offers none under %s, the photographer’s own included', (licence) => {
-		taken(licence, licence, true);
-		expect(shareImage('x', licence)).toBeNull();
+	])('offers the card of one under %s', (licence) => {
+		taken(licence, licence);
+		expect(shareImage('A reef', licence)).toEqual({ ...card(licence), alt: 'A reef' });
+	});
+
+	it('offers the photographer’s own picture, whatever its terms', () => {
+		taken('mine', 'all-rights-reserved', true);
+		expect(shareImage('x', 'mine')?.path).toBe(card('mine').path);
 	});
 
 	it('offers a drawing of ours, and none with a transparent ground', () => {
@@ -64,14 +63,14 @@ describe('which picture is offered to be shown elsewhere', () => {
 		made.graphics.clear = { file: 'clear.png' };
 		writeFileSync(join(made.folder, 'solid.png'), plain);
 		writeFileSync(join(made.folder, 'clear.png'), clear);
-		expect(shareImage('x', 'solid')?.path).toBe('/media/solid.png');
+		expect(shareImage('x', 'solid')?.path).toBe(card('solid').path);
 		expect(shareImage('x', 'clear')).toBeNull();
 	});
 
-	it('takes the first of a piece’s pictures that may be offered, and none for no picture', () => {
-		taken('closed', 'CC-BY-NC-4.0');
-		taken('free', 'PD');
-		expect(shareImage('x', 'closed', undefined, 'unknown', 'free')?.path).toBe('/media/free.png');
+	it('takes the first of a piece’s pictures whose file is there, and none for no picture', () => {
+		made.pictures.gone = { file: 'gone.png', licence_id: 'PD' };
+		taken('there', 'CC-BY-NC-4.0');
+		expect(shareImage('x', 'gone', undefined, 'unknown', 'there')?.path).toBe(card('there').path);
 		expect(shareImage('x')).toBeNull();
 	});
 });

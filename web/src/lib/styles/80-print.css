@@ -1,0 +1,101 @@
+/* A page on paper: the words, their pictures and their sources, black on white, without the shell. */
+@media print {
+	:root,
+	:root[data-f='lumen'] {
+		--bg: #fff;
+		--ink: #000;
+		--muted: #333;
+		--rule: #bbb;
+		--accent: #5a3f00;
+		--link: #000;
+	}
+
+	.site-header,
+	.site-footer,
+	.bottom-bar,
+	.more-sheet,
+	.cat-scrim,
+	.cp-tabs,
+	.cp-close,
+	.cp-lens,
+	.cp-head button,
+	.s-chapters,
+	.sci-rail {
+		display: none !important;
+	}
+
+	html,
+	body,
+	main,
+	.ft-paper,
+	.cat-panel {
+		background: #fff !important;
+	}
+
+	body::before,
+	body::after,
+	main::before,
+	main::after {
+		display: none !important;
+	}
+
+	main
+		:is(h1, h2, h3, h4, p, li, dt, dd, th, td, a, b, blockquote, figcaption, summary):not(
+			.ft-open *
+		),
+	.cat-panel :is(h1, h2, h3, h4, p, li, dt, dd, th, td, a, b, figcaption, span) {
+		color: #000 !important;
+		text-shadow: none !important;
+	}
+
+	/* A drawing made by the page keeps its own ground, or its pale lines would be lost. */
+	main figure:has(svg) {
+		print-color-adjust: exact;
+		-webkit-print-color-adjust: exact;
+	}
+
+	/* The opening of a feature article is light words on a dark photograph, and stays so. */
+	.ft-open {
+		print-color-adjust: exact;
+		-webkit-print-color-adjust: exact;
+	}
+
+	/* An entry opened by its address stands alone: its catalogue behind the panel is not printed. */
+	body:has(.cat-panel) .p-vessels {
+		display: none !important;
+	}
+
+	h1,
+	h2,
+	h3 {
+		break-after: avoid;
+	}
+
+	figure,
+	li,
+	tr,
+	blockquote,
+	.cite {
+		break-inside: avoid;
+	}
+
+	/* The entry panel is a fixed, scrolling layer on screen: on paper it is the page. */
+	.cat-panel {
+		position: static !important;
+		width: auto !important;
+		max-width: none !important;
+		height: auto !important;
+		overflow: visible !important;
+		box-shadow: none !important;
+		transform: none !important;
+	}
+
+	/* Every section of the panel, whichever tab is chosen. */
+	.cat-panel section[hidden] {
+		display: block !important;
+	}
+
+	.sa-cols {
+		display: block !important;
+	}
+}

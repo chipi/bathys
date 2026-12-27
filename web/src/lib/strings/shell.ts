@@ -23,6 +23,11 @@ export const shell = {
 		escape: 'Esc',
 		close: 'Close search'
 	},
+	share: {
+		name: 'Share this page',
+		copied: 'Link copied',
+		failed: 'The link could not be copied. The address of this page:'
+	},
 	bottom: {
 		label: 'Main, mobile',
 		more: 'More',
@@ -46,6 +51,10 @@ export const shell = {
 		about: 'About this project',
 		privacy: 'Privacy',
 		source: 'Source code'
+	},
+	cite: {
+		name: 'Cite this page',
+		checked: (date: string) => `Checked ${date}.`
 	},
 	state: {
 		current: 'current',

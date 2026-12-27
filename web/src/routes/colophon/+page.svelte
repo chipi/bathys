@@ -33,7 +33,10 @@
 						<div>
 							<b>{item.name}</b>
 							<span>{item.what}</span>
-							<span class="stamp">{item.made}</span>
+							<span class="stamp">
+								{item.made}
+								{#if item.link}<a href={item.link.href}>{item.link.label}</a>{/if}
+							</span>
 							{#if item.on.length}
 								<span class="pv-used">
 									{text.on}

@@ -101,8 +101,10 @@ reference for each screen; its code is not carried into the build. Locked (BA-04
 
 Every page's head is written by one component from §contracts/page-head (RFC-020). After a build,
 `web/scripts/postbuild.mjs` draws the site's share card into the build, checks the head of every built page and
-fails the build on a fault, and, where the site's address is set, writes `sitemap.xml` and `robots.txt` from the
-pages.
+fails the build on a fault, and, where the site's address is set, first makes the card of every picture a page
+names (`scripts/share_cards.py`, Pillow) and then writes `sitemap.xml` and `robots.txt` from the pages. The top
+bar and the head of an entry's panel carry one share control, which opens the browser's share sheet or copies
+the address (UXS-003).
 
 The build tools are at their current major versions (D89; §stack). The
 framework's settings are in `web/vite.config.ts` and there is no
@@ -477,15 +479,19 @@ RFC or an ADR.
 
 What a search engine and a link preview read of a page, and the one setting it needs (RFC-020; proposed).
 
+`PUBLIC_BATHYS_CONTACT` (`web/.env.example`) is the one address a reader writes to, an email address or an https
+address, empty by default: the Colophon then says that one is coming.
+
 `PUBLIC_BATHYS_SITE_URL` (`web/.env.example`) is the site's origin, empty by default. Every page has one title,
 one description of 20 to 300 characters from the record's own line, else the site's, `og:type`, and the words
 for a preview. With the origin set, an indexable page also has its canonical address, with no query, and a
 share picture; the build writes `sitemap.xml`, which lists the built pages that are not `noindex`, and
 `robots.txt`. The not-found page and the shell of every event are `noindex`.
 
-A share picture is one of the piece's own whose terms allow another service to show it without a credit:
-public domain, CC0, or Bathys's own drawing or CC BY picture with no transparent ground. Otherwise it is the
-site's card, `/share/default.png`, 1200 by 630, drawn by the build.
+A share picture is a card of 1200 by 630 with its credit drawn into it: of the piece's own first picture whose
+file is there, whatever its licence, at `/share/p/{id}.jpg`, the picture whole above the credit and the site's
+name. Otherwise, and for a drawing on a transparent ground, it is the site's card, `/share/default.png`. Both
+are drawn by the build; with the origin set, the build needs Pillow (RFC-020).
 
 ### extension-entry-point
 
@@ -1836,7 +1842,7 @@ BA-04 §2.
 | Data store | Tables the `ocean` extension owns, in the platform's Postgres; platform content types where each fits, once they exist | Locked | ADR-014 |
 | Platform language | Python extension on the platform (Python 3.12) | Locked | BA-04 §13.2 |
 | Platform pin | Commit `096aa54ef223` of the platform's `batch-4/public` branch, in `PLATFORM_REF` | Locked (branch); run | D72 |
-| Image library | Pillow, approved; no package declares it since the picture-tile code was removed | Locked (approval) | D78, D96 |
+| Image library | Pillow, approved; no package declares it. It makes the stored sizes of the pictures and, in a build with the site's address set, the share cards | Locked (approval) | D78, D96 |
 | Ground and protected-area tiles | Static files on the site's origin behind a delivery network | Locked | ADR-016 |
 | Daily maps | One data file per day, coloured in the browser; no picture tiles per day | Locked | ADR-016; D95, D96 |
 | Protected areas | Static tiles; the shapes never reach the browser | Locked | ADR-016; D15 |
@@ -1903,7 +1909,7 @@ used.
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.8 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
-| RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.1 | ADR-022 (pending) | Part 1, the static site | none |
+| RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.2 | ADR-022 (pending) | Part 1, the static site | none |
 
 ### Questions closed by a part of the build or a test
 
@@ -1964,6 +1970,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.52 · 2026-12-27 · RFC-020 v0.2: §contracts/page-head, the share picture is a card with its credit;
+  §components/web-app, the cards in the build and the share control; §stack, Pillow's use.
 - v0.51 · 2026-12-27 · RFC-020, sharing and search: §contracts/page-head; §components/web-app names the head,
   the site's card, the sitemap and the check of the built pages; §map.
 - v0.50 · 2026-12-27 · §components/web-app: the baseline switch on an event's page, by `counterpart_id`.

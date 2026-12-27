@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.21 · 2026-12-27  
+> **Status** · v0.22 · 2026-12-27  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -152,7 +152,7 @@ its science articles and the sections before and after. A science article: one p
 "See it now", the Atlas entries, the words used, the way on and its sources (UXS-007). V1 holds eleven science sections,
 Coral reefs among them, and some sixty science articles (D61, D173, D177). It explains how things work, life included; the animals themselves and groups of
 animals are in the Atlas (D62). Science articles and the data views link both ways (D63). The six pillars of BA-02
-come after V1 (D5). A dive profile and the simulator are not on Science.
+come after V1 (D5). One page lists every science article under its section. A dive profile and the simulator are not on Science.
 
 ### lab
 
@@ -171,7 +171,7 @@ no form or link for reporting an error (D9).
 
 The footer pages stand beside it: **Credits** (every reused image and
 text, with author, licence and where it is used), **Colophon** (what
-Bathys makes itself and how, and what it measures) and **Library**
+Bathys makes itself and how, what it measures, and the one way to reach its maker) and **Library**
 (every source, grouped by kind). The Library's sources are sorted before V1
 and carry none of the link audit's codes; Credits lists pictures and
 datasets with licence and credit (D47). The mock-up's Library groups by
@@ -191,11 +191,12 @@ mock-up.
 A dark bar at the top of every page: the wordmark "bathys" at left,
 which opens Home; from 900px up, six upper-case labels (GLOBE, PULSE,
 STORIES, ATLAS, SCIENCE, DATA) with an accent underline on the
-current surface; the Science Lens button; and a search button. V1 has no
+current surface; the Science Lens button; a search button; and a share button, which offers the page's address
+(RFC-020; not in the mock-up). V1 has no
 language button; it appears when the first translated language goes live
 (D26), as a button showing the current language's short code. The bar does not
 shift register with the content and it scrolls away with the page. Below
-900px the labels leave the bar, and the Lens and search are icons.
+900px the labels leave the bar, and the Lens, search and share are icons.
 
 ### mobile-bottom-bar
 
@@ -226,7 +227,8 @@ How surfaces connect.
   A mark's number opens its note, and the note leads to the science article or
   the glossary term; the marked thing keeps its own action.
 - Science runs landing, science section, science article, with the rail of sections on each section and the
-  neighbours at the foot of a section and of an article. A science article links to the Atlas entries that show its
+  neighbours at the foot of a section and of an article. The list of every science article is reached from search and
+  from the not-found page. A glossary term leads to what explains it. A science article links to the Atlas entries that show its
   subject, to glossary terms and to other science articles.
 - Science and the data link both ways (D63): a science article whose subject Bathys measures links to where the
   reader sees it now, and each data view links to the science article that explains it, through the Lens and a plain
@@ -268,12 +270,14 @@ design flavours and is not part of the product.
 | Science | `/science`, with `#` for a zone or term | `science.html#gl-thermocline` | `/science` locked; fragments as built |
 | A science section | `/science/{section}` | `science-section.html?id=temperature` | Proposed (the V1 scope note) |
 | A science article | `/science/{section}/{article}` | `science-article.html?id=heatwaves` | Proposed (the V1 scope note) |
+| Every science article | `/science/articles` | not in the mock-up | Built. No science section takes the id `articles` |
 | Lab | `/lab` | `lab.html` | After V1 (D44) |
 | Sources and credits | `/data` | `sources.html` | Locked |
 | Credits, Colophon, Library | `/credits`, `/colophon`, `/library` | `credits.html`, `colophon.html`, `library.html` | Proposed (RFC-007) |
 | About this project, Privacy | `/about`, `/privacy` | not in the mock-up | Built |
 | Sitemap and robots file | `/sitemap.xml`, `/robots.txt` | not in the mock-up | Built; only where the site's address is set (RFC-020) |
 | The site's share card | `/share/default.png` | not in the mock-up | Built (RFC-020) |
+| The share card of a picture | `/share/p/{id}.jpg` | not in the mock-up | Built (RFC-020), where the site's address is set |
 | Research ships | open | `ships.html#falkor` | Open |
 
 Atlas kinds: place, species, asset, mission, organization, person,
@@ -532,6 +536,9 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.23 · 2026-12-27 · `/science/articles`, a list of every science article; the way to reach the maker stands on the Colophon.
+- v0.22 · 2026-12-27 · §topbar-patterns/global-bar: the share button; §url-structure: the share card of a
+  picture (RFC-020).
 - v0.21 · 2026-12-27 · §url-structure: canonical addresses, the sitemap, the robots file and the share card;
   §entry-points: a search engine's result and a link preview (RFC-020).
 - v0.20 · 2026-12-27 · §state-persistence: the opt-out flag of the visit counter (ADR-021).

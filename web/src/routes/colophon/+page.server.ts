@@ -2,7 +2,9 @@ import { catalogueAddress } from '#lib/components/atlas/kinds.ts';
 import { isDrawn } from '#lib/components/science/types.ts';
 import { served } from '#lib/components/atlas/routes.ts';
 import { articleAddress, storyAddress } from '#lib/address.ts';
+import { contactOf, type Contact } from '#lib/contact.ts';
 import { content } from '#lib/server/content.ts';
+import { ILLUSTRATIONS, sourceOf } from '#lib/server/credit-groups.ts';
 import { single } from '#lib/server/files.ts';
 import { PROVIDERS_TERMS } from '#lib/server/media.ts';
 import { stories } from '#lib/server/editorial.ts';
@@ -20,6 +22,7 @@ interface Item {
 	what: string;
 	made: string;
 	on: Page[];
+	link?: Contact;
 }
 
 const item = (
@@ -45,12 +48,13 @@ function diagrammed(): Page[] {
 function illustrations(): Item[] {
 	const records = single<Record<string, { file: string }>>('graphics') ?? {};
 	const files = new Set(Object.values(records).map((record) => record.file));
-	const drawn = manifests().shown.filter((shown) => files.has(shown.record.file));
+	const drawn = manifests().shown.filter(
+		(shown) => files.has(shown.record.file) && sourceOf(shown).id === ILLUSTRATIONS
+	);
 	if (!drawn.length) return [];
 	const on = new Map(drawn.flatMap((shown) => shown.usedOn.map((page) => [page.href, page])));
 	const { what, made, name } = text.illustrations;
-	const count = new Set(drawn.map((shown) => shown.record.file)).size;
-	return [item({ name: name(count), what, made }, [...on.values()])];
+	return [item({ name: name(drawn.length), what, made }, [...on.values()])];
 }
 
 // The pages that show a picture held under one licence id, or nothing.
@@ -63,10 +67,22 @@ function under(licence: string, about: Parameters<typeof item>[0]): Item[] {
 	return [item(about, [...on.values()])];
 }
 
-// The faces the site serves, read from the stylesheet that declares them.
+// The faces the site serves, read from the stylesheet that declares them. A face with no file of its
+// own is a stand-in cut from a system font, not a typeface of ours.
 function typefaces(): string[] {
 	const css = readFileSync('src/lib/styles/00-fonts.css', 'utf8');
-	return [...new Set([...css.matchAll(/font-family:\s*'([^']+)'/g)].map((found) => found[1]))];
+	const served = [...css.matchAll(/@font-face\s*\{[^}]*\}/g)].filter(([face]) =>
+		face.includes('url(')
+	);
+	return [...new Set(served.map(([face]) => face.match(/font-family:\s*'([^']+)'/)![1]))];
+}
+
+function contactItem(): Item {
+	const { name, what, write, coming } = text.contact;
+	const found = contactOf(__BATHYS_CONTACT__);
+	return found
+		? { ...item({ name, what, made: write }), link: found }
+		: item({ name, what, made: coming });
 }
 
 export const load: PageServerLoad = () => {
@@ -110,7 +126,8 @@ export const load: PageServerLoad = () => {
 			name: text.sections.fonts,
 			items: typefaces().map((name) => item({ name, ...text.font }))
 		},
-		{ id: 'code', name: text.sections.code, items: [item(text.code)] }
+		{ id: 'code', name: text.sections.code, items: [item(text.code)] },
+		{ id: 'contact', name: text.sections.contact, items: [contactItem()] }
 	];
 	return { sections: sections.filter((section) => section.items.length) };
 };

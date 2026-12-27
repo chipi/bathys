@@ -41,7 +41,13 @@ export const science = {
 	glossaryLine:
 		'The words Bathys uses for the ocean, one meaning each. Every term is also in search.',
 	letters: 'Glossary letters',
-	seeAlso: (words: string) => ` See also: ${words}.`,
+	seeAlso: 'See also:',
+	termSource: 'Source:',
+	index: {
+		title: 'Every science article',
+		line: 'All the science articles of Bathys on one page, under their science sections.',
+		link: 'Every science article'
+	},
 	rail: 'Science sections',
 	badge: '101',
 	firstLesson: (subject: string) => `${subject}, the first lesson`,

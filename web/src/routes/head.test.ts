@@ -16,6 +16,7 @@ import * as globeRoute from './globe/+page.server';
 import * as libraryRoute from './library/+page.server';
 import * as pulseRoute from './pulse/+page.server';
 import * as scienceRoute from './science/+page.server';
+import * as indexRoute from './science/articles/+page.server';
 import * as sectionRoute from './science/[section]/+page.server';
 import * as storiesRoute from './stories/+page.server';
 import * as articleRoute from './science/[section]/[article]/+page.server';
@@ -87,6 +88,7 @@ const table: [string, string, 'website' | 'article', (() => unknown)?][] = [
 	['the stories', './stories/+page.svelte', 'website', () => loaded(storiesRoute)],
 	['the Science page', './science/+page.svelte', 'website', () => loaded(scienceRoute)],
 	['a science section', './science/[section]/+page.svelte', 'website', () => loaded(sectionRoute)],
+	['every science article', './science/articles/+page.svelte', 'website', () => loaded(indexRoute)],
 	['Sources and credits', './data/+page.svelte', 'website', () => loaded(dataRoute)],
 	['Library', './library/+page.svelte', 'website', () => loaded(libraryRoute)],
 	['Credits', './credits/+page.svelte', 'website', () => loaded(creditsRoute)],

@@ -18,6 +18,15 @@ export function siteUrl() {
 	return url.origin;
 }
 
+// Where a reader writes to (lib/contact.ts checks it). Empty until the owner gives one.
+function contact() {
+	const name = 'PUBLIC_BATHYS_CONTACT';
+	return process.env.VITEST ? '' : (loadEnv('production', process.cwd(), name)[name]?.trim() ?? '');
+}
+
 export function siteSettings() {
-	return { __BATHYS_SITE_URL__: JSON.stringify(siteUrl()) };
+	return {
+		__BATHYS_SITE_URL__: JSON.stringify(siteUrl()),
+		__BATHYS_CONTACT__: JSON.stringify(contact())
+	};
 }

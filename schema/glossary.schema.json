@@ -20,7 +20,14 @@
           "t": { "$ref": "bathys:common#/$defs/text" },
           "short": { "$ref": "bathys:common#/$defs/text" },
           "d": { "$ref": "bathys:common#/$defs/text" },
-          "see": { "type": "array", "items": {"type": "string", "pattern": "^gl-[a-z0-9]+(-[a-z0-9]+)*$"} }
+          "see": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^gl-[a-z0-9]+(-[a-z0-9]+)*$"
+            }
+          },
+          "sources": { "$ref": "bathys:common#/$defs/sourceIds" }
         }
       }
     }

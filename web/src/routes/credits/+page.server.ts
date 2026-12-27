@@ -1,6 +1,8 @@
+import { sourceOf } from '#lib/server/credit-groups.ts';
 import { manifests, type Shown } from '#lib/server/manifests.ts';
-import { PROVIDERS_TERMS, type Graphic, type Picture } from '#lib/server/media.ts';
-import { data as words } from '#lib/strings/index.ts';
+import type { Graphic, Picture } from '#lib/server/media.ts';
+import { data as words, globe } from '#lib/strings/index.ts';
+import { load as sources } from '../data/+page.server.ts';
 import type { PageServerLoad } from './$types';
 
 export const prerender = true;
@@ -79,17 +81,24 @@ function item(shown: Shown): Item {
 	};
 }
 
-// Reused material by where it came from; what is Bathys's own stands apart, last.
-function sourceOf(shown: Shown): { id: string; name: string; rank: number; host?: string } {
-	const url = shown.from === 'pictures' ? (shown.record as Picture).source_page_url : '';
-	if ((shown.record as Partial<Picture>).licence_id === PROVIDERS_TERMS) {
-		return { id: 'bathys-renders', name: text.renders, rank: 2 };
-	}
-	if (!url) return { id: 'bathys-illustrations', name: text.illustrations, rank: 2 };
-	const host = new URL(url).host;
-	if (shown.own) return { id: 'our-photographs', name: text.photographs, rank: 1, host };
-	const name = host === 'commons.wikimedia.org' ? text.commons : host.replace(/^www\./, '');
-	return { id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name, rank: 0, host };
+// The names alone: a credit's tail after a slash or a dot says where the file was, not who made it.
+function creditedTo(shown: Shown[]): string[] {
+	const names = shown.flatMap((one) => {
+		if (sourceOf(one).rank !== 0) return [];
+		const name = (one.record as Picture).author_or_credit
+			.split(/ \/ | · /)[0]
+			.replace(/^© /, '')
+			.trim();
+		return /^(unknown|unidentified|unlisted)\b/i.test(name) ? [] : [name];
+	});
+	return [...new Set(names)].sort((a, b) => a.localeCompare(b, 'en'));
+}
+
+// The makers of the Globe's base map, and the provider of each dataset the Sources page lists.
+function dataFrom(): string[] {
+	const { gebco, nasa, eox, emodnet, osm } = globe.credits.names;
+	const maps = [gebco, nasa, eox, emodnet, osm.replace(/^© /, '')];
+	return [...new Set([...maps, ...sources().snapshot.map((dataset) => dataset.provider)])];
 }
 
 export const load: PageServerLoad = () => {
@@ -115,5 +124,9 @@ export const load: PageServerLoad = () => {
 			licences: text.perFile([...licences].sort((a, b) => a.localeCompare(b, 'en')).join(', ')),
 			host: host && { name: host, url: `https://${host}` }
 		}));
-	return { sections, count: sections.reduce((n, s) => n + s.items.length, 0) };
+	return {
+		sections,
+		count: sections.reduce((n, s) => n + s.items.length, 0),
+		thanks: { pictures: creditedTo(manifests().shown), data: dataFrom() }
+	};
 };

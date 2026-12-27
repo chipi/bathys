@@ -1552,20 +1552,24 @@ a.ev::after {
 }
 
 /* The Lens's switch in a panel's head, left of the close button (UXS-002, Panel head). */
-.cp-lens {
+.cp-tools {
 	position: absolute;
 	top: 0;
 	right: 52px;
 	display: flex;
+	gap: 4px;
 }
-.cp-head:has(.cp-lens) .cat-chips {
+.cp-head:has(.cp-tools) .cat-chips {
 	min-block-size: 44px;
 	align-items: center;
 	align-content: center;
 	padding-right: 104px;
 }
+.cp-head:has(.cp-tools .lens-btn) .cat-chips {
+	padding-right: 152px;
+}
 @media (min-width: 900px) {
-	.cp-head:has(.cp-lens) .cat-chips {
-		padding-right: 148px;
+	.cp-head:has(.cp-tools .lens-btn) .cat-chips {
+		padding-right: 196px;
 	}
 }

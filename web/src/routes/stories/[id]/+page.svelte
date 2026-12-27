@@ -2,6 +2,8 @@
 	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import { imageAttrs } from '#lib/pictures.ts';
 	import { tick } from 'svelte';
+	import { storyAddress } from '#lib/address.ts';
+	import Cite from '#lib/components/ui/Cite.svelte';
 	import Chapter from '#lib/components/stories/Chapter.svelte';
 	import Evidence from '#lib/components/stories/Evidence.svelte';
 	import FollowLinks from '#lib/components/stories/FollowLinks.svelte';
@@ -99,6 +101,11 @@
 				</ol>
 			</section>
 			<p class="stamp">{words.drafted(story.reviewedOn)}</p>
+			<Cite
+				title={story.title}
+				path={storyAddress(story.id)}
+				date={story.reviewedOn && words.date(story.reviewedOn)}
+			/>
 		</footer>
 	</article>
 </main>

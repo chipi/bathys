@@ -1,6 +1,6 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.9 · 2026-12-27  
+> **Status** · Draft v0.10 · 2026-12-27  
 > **Visual fidelity** · Verified against prototype (the mock-up: `vessels.html`, `missions.html`,
 > `organizations.html`, `places.html`, `species.html`, with `catalog.js`, `atlas-places-data.js`, `assets-data.js`,
 > `orgs-data.js`, `base.css` and `flavors.css` in `web/mockup/`)  
@@ -180,6 +180,7 @@ verify" and
 
 ## Changelog
 
+- v0.10 · 2026-12-27 · At the foot of an entry's panel, "Cite this page": title, Bathys, the entry's own address and, where its record holds one, the day checked, as selectable text (UXS-007). On paper every section of the panel prints.
 - v0.9 · 2026-12-27 · A heatwave's timeline line is a sentence with its strength, length and warmth.
 - v0.8 · 2026-12-26 · The panel head carries the Lens switch (D208). A missing picture, entry or mission is a TODO note (D213).
   "Here today" names the dataset, with the citation and licence one press away (D206).

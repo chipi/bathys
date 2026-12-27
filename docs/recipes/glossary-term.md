@@ -59,8 +59,9 @@ the site needs is in both places.
 ### 2. Source the definition
 
 For each sentence of the definition, open a page and copy the sentence on it that carries the claim, word for word,
-with the date read. A term has no source field of its own: `{content}/glossary.json` keeps one `sources` list for all
-terms. So the pairing of claim and source is written in a research note, and the review file repeats it.
+with the date read. `{content}/glossary.json` keeps one `sources` list for all terms, and a term names its own by id in
+`sources`: the glossary shows those under the definition. The pairing of each sentence with its source is written in a
+research note, and the review file repeats it.
 
 | Term | Sentence of `d` | Source id | The source's words | Read on |
 |---|---|---|---|---|
@@ -81,13 +82,15 @@ sources without one.
   "t": "Name as it heads the entry",
   "short": "The name in running words",
   "see": ["gl-…"],
+  "sources": ["s…"],
   "d": "First sentence, true on its own. Second sentence, true on its own. Anything further."
 }
 ```
 
 The shape is `schema/glossary.schema.json`; `id`, `t` and `d` are required. `short` labels the chip on a
-science article and the "see" line of another term. `see` shows as a line of names without links, on this term only:
-to have two terms name each other, write it in both.
+science article and the "see" line of another term. `see` shows as a line of links, on this term only:
+to have two terms name each other, write it in both. `sources` holds ids of the list; a build fails on one that is not
+there.
 
 The definition:
 

@@ -1,6 +1,6 @@
 # UXS-009 — Sources and credits, Credits, Colophon and Library
 
-> **Status** · Draft v0.10 · 2026-12-27  
+> **Status** · Draft v0.11 · 2026-12-27  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/sources.html`, `credits.html`,
 > `colophon.html`, `library.html`, `prov.js`, `mockup.js`, `base.css`, `flavors.css`, and the records in `data/`)  
 > **IA anchor** · IA §surfaces/data · IA §url-structure · IA §shell-regions · IA §shared-tokens  
@@ -146,6 +146,7 @@ A row stands in the table, and a citation under it, only for a source whose term
 | Region | Rule |
 |---|---|
 | Summary | The number of images and of sources, then: use of an agency's or institution's imagery does not imply its endorsement; trademarks belong to their owners. |
+| Thank you | Between the summary and the contents, at most 70 characters wide: a heading at 1.4rem, one sentence, then "For data and maps:" with the makers of the Globe's base map and the provider of each listed dataset, a line naming CesiumJS as what draws the Globe with its licence as a link, and "For pictures:" with each name a listed picture by others is credited to, once, separated by middle dots. The names are read from the records, and none is typed for the page. It has no contents pill. |
 | Section | One per source. Its stamp: the source's licence terms, then its host as a link marked ↗. |
 | Item | A thumbnail 96 by 64px, cropped to fill, radius 8px, 14px left of the text: the title in bold, the author, a stamp with the licence (a link where it has an address), "original ↗" and "changed:" with what was done, then "Used on" and every page as a link, 0.82rem `--muted`. |
 | Non-commercial, no derivatives | The licence name in the stamp says it. No badge and no other colour; the item looks like any other (D48). |
@@ -157,11 +158,13 @@ A row stands in the table, and a citation under it, only for a source whose term
 | Region | Rule |
 |---|---|
 | Summary | Everything Bathys makes itself, and how, with links to Credits and the Library. |
-| Sections | Renders, Profiles and charts, Diagrams, Generated illustrations, Photographs, Writing, Fonts, Code, in that order, then What we measure. |
+| Sections | Renders, Profiles and charts, Diagrams, Generated illustrations, Photographs, Writing, Fonts, Code, Contact, in that order, then What we measure. |
 | Item | No thumbnail: the name in bold, what it is, how it was made in the stamp style, and "On" with up to eight pages as links, then "and n more pages". |
-| Illustrations | One item for the set, not one per drawing: a name that carries the count ("39 illustrations for the Atlas"), a line saying what they are, and a stamp saying once that they are generated with an image model from written briefs and checked against reference photographs or descriptions, then where they are used. It prints no brief and no check note, and names no tool and no model (D49). The section's contents pill counts its items, not the drawings. |
+| Illustrations | One item for the set, not one per drawing: a name that carries the count ("39 illustrations for the Atlas"), a line saying what they are, and a stamp saying once that they are generated with an image model from written briefs and checked against reference photographs or descriptions, then where they are used. The count is of the drawings Credits lists under "Bathys illustrations", by the same rule. It prints no brief and no check note, and names no tool and no model (D49). The section's contents pill counts its items, not the drawings. |
 | Photographs | One item for the set: what it is, the terms of the photographer's own photographs in the stamp style (all rights reserved, shown with permission for Bathys only), and the pages they stand on. |
-| Writing | Says that text is drafted with a language model and passed by an independent scientific review, and that facts cite their sources (D102). |
+| Writing | Says that text is drafted with a language model and passed by an independent scientific review, and that facts cite their sources (D102). It says plainly that the reviewer is an AI, not a person; no other page says it. |
+| Fonts | One item for each typeface the site serves a file of. A stand-in face cut from a system font is not listed. |
+| Contact | The one way to reach the maker: one item that says what to write about, then the address as a link. With no address set, its stamp says that a contact address is coming. No form (D9). |
 | What we measure | A heading and one paragraph in `--ink`: page views and a few actions, counted without cookies, without storing anything in the browser and without personal data, on Bathys's own address. It has its contents pill like any section. |
 
 ### Library
@@ -169,7 +172,7 @@ A row stands in the table, and a citation under it, only for a source whose term
 | Region | Rule |
 |---|---|
 | Summary | The number of links and of sources, then: links go to the original wherever possible, the operator's own page first. |
-| Section | One per kind of source, every source sorted into one before V1 (D47). Its heading is the kind, with a contents pill like any section. |
+| Section | One per kind of source, every source sorted into one before V1 (D47). Its heading is the kind, with a contents pill like any section. Books and textbooks stand under one heading, and so do news, press and media. |
 | Item | The link's label in weight 600, marked ↗; a stamp with host and language; then "From" and the pages it stands on. No tier, no answer code and no "unclassified" (D47). No thumbnail. |
 
 ## Component states
@@ -237,11 +240,13 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 - Credits, Colophon and Library are generated from the content.
 - The Colophon says only what holds today.
 - The Library's groups are the sources' kinds, by name. A source with no kind would stand under "Unsorted", last, and
-  no source in the content is without one. No link shows a check date (D211).
+  sources in the content are still without one. No link shows a check date (D211).
+- The contact address is a setting of the build, `PUBLIC_BATHYS_CONTACT` (`web/.env.example`), and is not set.
 - Our drawings are shown on Credits as CC BY 4.0, from the footer's statement; their records hold no licence.
 
 ## Changelog
 
+- v0.11 · 2026-12-27 · Thanks on Credits; on the Colophon the reviewer named as an AI, only typefaces that are served, the illustrations counted as Credits lists them, and a Contact section; the Library's headings for books and for news. Not drawn in the mock-up.
 - v0.10 · 2026-12-27 · The Sources page prints each cleared dataset's citation under its table (D236). The section is
   not drawn in the mock-up.
 - v0.9 · 2026-12-26 · The Library shows no check date and no phrase about one (D211).

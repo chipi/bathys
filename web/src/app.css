@@ -5,6 +5,7 @@
 @import './lib/styles/40-shared-pages.css';
 @import './lib/styles/50-shared-pages-after-tour.css';
 @import './lib/styles/70-feature.css';
+@import './lib/styles/80-print.css';
 
 /* Pages not yet drawn from the mock-up carry no class; they keep a readable column until they are. */
 main:not([class]) {

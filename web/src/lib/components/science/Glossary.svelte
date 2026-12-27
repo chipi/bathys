@@ -28,7 +28,25 @@
 				<div id={term.id} class={{ arrived: arrived === term.id }}>
 					<dt>{term.t}</dt>
 					<dd>
-						{term.d}{#if term.see}<span class="gl-see">{term.see}</span>{/if}
+						{term.d}{#if term.see.length}<span class="gl-see"
+								>&#32;{words.seeAlso}
+								{#each term.see as name, i (term.seeIds[i])}{i ? ', ' : ''}<a
+										href="#{term.seeIds[i]}">{name}</a
+									>{/each}.</span
+							>{/if}
+						{#if term.article}
+							<p class="gl-more"><a href={term.article.href}>{term.article.label}</a></p>
+						{/if}
+						{#if term.sources.length}
+							<p class="gl-src stamp">
+								{words.termSource}
+								{#each term.sources as source, i (i)}{i ? ' · ' : ''}<a
+										href={source.url}
+										target="_blank"
+										rel="noopener noreferrer external">{source.label} ↗</a
+									>{/each}
+							</p>
+						{/if}
 					</dd>
 				</div>
 			{/each}
@@ -37,6 +55,23 @@
 </section>
 
 <style>
+	.gl-more,
+	.gl-src {
+		margin: 6px 0 0;
+	}
+	.gl-src {
+		overflow-wrap: anywhere;
+	}
+	a:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
+	}
+	@media (max-width: 699px) {
+		.gl-more a {
+			display: inline-block;
+			padding-block: 11px;
+		}
+	}
 	.arrived {
 		outline: 1px solid var(--accent);
 		outline-offset: 6px;

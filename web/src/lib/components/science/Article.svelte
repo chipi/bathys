@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { imageAttrs, position } from '#lib/pictures.ts';
 	import CreditLine from '#lib/components/feature/CreditLine.svelte';
+	import Cite from '#lib/components/ui/Cite.svelte';
 	import Todo from '#lib/components/ui/Todo.svelte';
 	import { science as words } from '#lib/strings/index.ts';
 	import Neighbours from './Neighbours.svelte';
@@ -109,6 +110,7 @@
 		<p class="stamp">{article.reviewed ? words.reviewed(article.reviewed) : words.unreviewed}</p>
 		{#if !article.reviewed}<Todo note="review" />{/if}
 	</section>
+	<Cite title={article.title} path={article.address} date={article.reviewed} />
 </article>
 <Neighbours
 	label={words.moreIn(article.section.label)}
