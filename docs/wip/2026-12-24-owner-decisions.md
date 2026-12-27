@@ -234,6 +234,8 @@ owner confirms it. Earlier decisions are in the [path to build](2026-12-24-path-
 | D224 | 2026-12-26 | The design of RFC-019 draft v0.6 is accepted for building, on Bathys first | RFC-019 |
 | D225 | 2026-12-27 | The Content, Web, Stack and Ocean workflows watch the sample folder and each runs its checks on the sample as well as on the content | `.github/workflows/`; RFC-019 slice 5 |
 | D226 | 2026-12-27 | The cutover: the content, the source packs and the mock-up leave the public repository's current files; the owner's go | RFC-019 slice 7; TA §contracts/curated-files |
+| D227 | 2026-12-27 | The public history is rewritten by a forced push to the main branch, not by deleting the repository and making it again; old commits stay fetchable on the host by their full id until it collects them | RFC-019; ADR-020 |
+| D228 | 2026-12-27 | The two local branches left on the old history are deleted; the one unmerged trial commit is kept in the private archive | none |
 
 ## Already said by the owner, found when the writers asked
 

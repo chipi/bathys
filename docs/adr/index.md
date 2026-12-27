@@ -19,7 +19,7 @@ mirrors the ADR table in the `map` section of BA_TA.
 | [ADR-001](ADR-001-globe-engine-cesiumjs.md) | CesiumJS renders the globe and the seafloor and water explorer | Accepted, 2026-12-23 |
 | [ADR-002](ADR-002-machine-translation-and-drafted-text.md) | Machine translation and AI-drafted text are allowed and disclosed; claims about the ocean still come from data | Accepted, 2026-12-24; the owner's review superseded by ADR-018 |
 | [ADR-003](ADR-003-prerendered-pages-own-origin-no-accounts.md) | Pages are prerendered from authored files; the browser calls its own origin only; there are no accounts | Superseded by ADR-013, 2026-12-25 |
-| [ADR-004](ADR-004-curated-content-as-files.md) | Curated content is written as files in the web repository and reviewed by commit | Accepted, 2026-12-24 |
+| [ADR-004](ADR-004-curated-content-as-files.md) | Curated content is written as files in the web repository and reviewed by commit | Accepted, 2026-12-24; where the files sit amended by ADR-020 |
 | [ADR-005](ADR-005-extension-owned-tables.md) | Data lives in tables the `ocean` extension owns, shaped to the platform's accepted design for non-text content | Superseded by ADR-014, 2026-12-25 |
 | [ADR-006](ADR-006-one-card-and-panel-pattern.md) | One card-and-panel pattern for every Atlas kind; the feature article is the only exception | Accepted, 2026-12-24 |
 | [ADR-007](ADR-007-how-a-picture-is-chosen.md) | A picture is chosen from scored candidates: a hero aims at 4 of 5, and a real photograph at 3 stays | Accepted, 2026-12-24 |
@@ -34,4 +34,5 @@ mirrors the ADR table in the `map` section of BA_TA.
 | [ADR-016](ADR-016-day-file-and-static-ground-tiles.md) | A day's map is one data file coloured in the browser; the ground stays static tiles on our origin | Accepted, 2026-12-25 |
 | [ADR-017](ADR-017-twelve-stories-cousteau-as-feature-articles.md) | V1 needs twelve stories, and Cousteau's material is told as feature articles | Accepted, 2026-12-25 |
 | [ADR-018](ADR-018-independent-review-is-the-release-gate.md) | The independent scientific review is the release gate for machine-drafted text | Accepted, 2026-12-25 |
-| [ADR-019](ADR-019-content-is-files-in-two-families.md) | Content is files in two families, and a release is a stricter build of the same files | Accepted, 2026-12-26; its consequence that no workflow runs the release check overtaken by D142 |
+| [ADR-019](ADR-019-content-is-files-in-two-families.md) | Content is files in two families, and a release is a stricter build of the same files | Accepted, 2026-12-26; its consequence that no workflow runs the release check overtaken by D142; where the files sit amended by ADR-020 |
+| [ADR-020](ADR-020-content-lives-in-private-repositories.md) | The public repository holds code; content, pictures and masters live in private repositories | Accepted, 2026-12-27 |

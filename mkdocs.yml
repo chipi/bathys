@@ -87,6 +87,7 @@ nav:
       - "ADR-017 Twelve stories": adr/ADR-017-twelve-stories-cousteau-as-feature-articles.md
       - "ADR-018 The review is the release gate": adr/ADR-018-independent-review-is-the-release-gate.md
       - "ADR-019 Content is files; a release is a stricter build": adr/ADR-019-content-is-files-in-two-families.md
+      - "ADR-020 Content lives in private repositories": adr/ADR-020-content-lives-in-private-repositories.md
   - Recipes:
       - recipes/index.md
       - "Feature article": recipes/feature-article.md

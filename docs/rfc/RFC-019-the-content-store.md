@@ -1,9 +1,9 @@
 # RFC-019 — The content store: where content, media and masters live, and how a build gets them
 
-> **Status** · Draft v0.7  
+> **Status** · Closed v0.8 into [ADR-020](../adr/ADR-020-content-lives-in-private-repositories.md)  
 > **TA anchor** · TA §constraints/hermetic-build · TA §constraints/no-provider-data-in-repo · TA §contracts/curated-files · TA §components/picture-ladder  
 > **Related** · [ADR-004](../adr/ADR-004-curated-content-as-files.md), [ADR-007](../adr/ADR-007-how-a-picture-is-chosen.md), [ADR-019](../adr/ADR-019-content-is-files-in-two-families.md), RFC-016 (development and operations)  
-> **Closes into** · ADR (pending)  
+> **Closes into** · [ADR-020](../adr/ADR-020-content-lives-in-private-repositories.md)  
 > **Closing slice** · Part 1, the static site  
 > **Why this is an RFC** · Content can live in several places and reach a build in several ways; each choice trades loss, exposure, cost and effort differently, and the choice binds a second, far larger site.
 
@@ -388,6 +388,9 @@ kept in two places.
   billing for GitHub Actions.
 
 ## Changelog
+
+- v0.8 · 2026-12-27 · Closed into ADR-020 at its gates: the drills ran, the public history was rewritten, and
+  every workflow is green on the rewritten head.
 
 - v0.7 · 2026-12-27 · Slice 7, the cutover, is done (D226): a fresh copy with no store is green on the sample, and
   the real build matches the build before it file for file, `release.json` apart, which now names the pair. The

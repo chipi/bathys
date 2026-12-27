@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.44 · 2026-12-27  
+> **Status** · v0.45 · 2026-12-27  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -1860,7 +1860,7 @@ used.
 | RFC-016 | Development and operations | Draft v0.12 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.8 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.5 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
-| RFC-019 | The content store: where content, media and masters live, and how a build gets them | Draft v0.7 | ADR (pending) | Part 1, the static site | none |
+| RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.8 | ADR-020 | Part 1, the static site | none |
 
 ### Questions closed by a part of the build or a test
 
@@ -1885,7 +1885,7 @@ those that wait on the platform. An ADR then records the result.
 | ADR-001 | CesiumJS renders the globe and the seafloor and water explorer | Accepted |
 | ADR-002 | Machine translation and AI-drafted text are allowed and disclosed; claims about the ocean still come from data | Accepted; the owner's review superseded by ADR-018 |
 | ADR-003 | Pages are prerendered from authored files; the browser calls its own origin only; there are no accounts | Superseded by ADR-013 |
-| ADR-004 | Curated content is written as files in the web repository and reviewed by commit | Accepted |
+| ADR-004 | Curated content is written as files in the web repository and reviewed by commit | Accepted; where the files sit amended by ADR-020 |
 | ADR-005 | Data lives in tables the `ocean` extension owns, shaped to the platform's accepted design for non-text content | Superseded by ADR-014 |
 | ADR-006 | One card-and-panel pattern for every Atlas kind; the feature article is the only exception | Accepted |
 | ADR-007 | A picture is chosen from scored candidates: a hero aims at 4 of 5, and a real photograph at 3 stays | Accepted |
@@ -1900,7 +1900,8 @@ those that wait on the platform. An ADR then records the result.
 | ADR-016 | A day's map is one data file coloured in the browser; the ground stays static tiles on our origin | Accepted |
 | ADR-017 | V1 needs twelve stories, and Cousteau's material is told as feature articles | Accepted; the schemas it names under `content/_schema/` are in `schema/` |
 | ADR-018 | The independent scientific review is the release gate for machine-drafted text | Accepted |
-| ADR-019 | Content is files in two families, and a release is a stricter build of the same files | Accepted; its consequence that no workflow runs the release check overtaken by D142; the schemas it names under `content/_schema/` are in `schema/` |
+| ADR-019 | Content is files in two families, and a release is a stricter build of the same files | Accepted; its consequence that no workflow runs the release check overtaken by D142; the schemas it names under `content/_schema/` are in `schema/`; where the files sit amended by ADR-020 |
+| ADR-020 | The public repository holds code; content, pictures and masters live in private repositories | Accepted |
 
 ### External dependencies
 
@@ -1919,6 +1920,7 @@ RFC row here.
 
 ## Changelog
 
+- v0.45 · 2026-12-27 · §map: RFC-019 closed into ADR-020; notes on ADR-004 and ADR-019.
 - v0.44 · 2026-12-27 · The cutover (RFC-019, slice 7; D226): content, source packs, the mock-up and pictures are
   in private repositories and not in this one. §contracts/curated-files: each folder is its setting's, else the
   sibling clone's, else the sample's. §constraints/hermetic-build names the pull. §web-app: `release.json` names the
