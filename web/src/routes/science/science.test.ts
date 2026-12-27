@@ -113,7 +113,11 @@ describe('section pages', () => {
 describe('article pages', () => {
 	it('exist for every full article and for no planned one', () => {
 		expect([...articlePages.keys()].sort()).toEqual(full.map((a) => a.id).sort());
-		expect(planned.length).toBeGreaterThan(0);
+		// A body may have finished its plan, so its checks.json says how many are left; a body that
+		// does not say still has to have one, as before.
+		const declared = checks().planned_articles;
+		if (declared === undefined) expect(planned.length).toBeGreaterThan(0);
+		else expect(planned.length).toBe(declared);
 		for (const { section, id } of planned) {
 			expect(() =>
 				articleLoad({ params: { section, article: id } } as Parameters<typeof articleLoad>[0])
@@ -257,7 +261,8 @@ describe('links from the Atlas', () => {
 		const section = `/science/${[...sections.keys()][0]}`;
 		expect(served(section)).toBe(section);
 		expect(served(`/science/${a.section}/${a.id}`)).toBe(`/science/${a.section}/${a.id}`);
-		expect(served(`/science/${b.section}/${b.id}`)).toBeNull();
+		// A body may have finished its plan: there is then no planned address to refuse.
+		if (b) expect(served(`/science/${b.section}/${b.id}`)).toBeNull();
 	});
 });
 

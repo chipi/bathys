@@ -15,15 +15,28 @@ const [KEPT, HELD] = all<{ id: string; hero?: string }>('feature-article')
 	.filter((one) => one.hero)
 	.map((one) => one.id);
 const articles = all<{ id: string; section: string; state: string }>('science-article');
-const DRAFT = first(
-	'planned article beside a full one',
-	articles,
-	(one) =>
-		articles.some((other) => other.section === one.section && other.state === 'full') &&
-		one.state === 'planned'
-);
+const besideFull = (one: (typeof articles)[number]) =>
+	articles.some(
+		(other) => other.id !== one.id && other.section === one.section && other.state === 'full'
+	);
+// A body may have finished its plan: the copy then gets a planned article of its own, made from a
+// full one. Not from "baselines", which the code links to by name.
+const MAKE = !articles.some((one) => one.state === 'planned');
+const DRAFT = MAKE
+	? first(
+			'full article beside another, to plan',
+			articles,
+			(one) => besideFull(one) && one.state === 'full' && one.id !== 'baselines'
+		)
+	: first(
+			'planned article beside a full one',
+			articles,
+			(one) => besideFull(one) && one.state === 'planned'
+		);
 const SECTION = DRAFT.section;
-const FULL = articles.find((one) => one.section === SECTION && one.state === 'full')!.id;
+const FULL = articles.find(
+	(one) => one.id !== DRAFT.id && one.section === SECTION && one.state === 'full'
+)!.id;
 
 function change(path: string, changes: object) {
 	const file = join(root, path);
@@ -40,6 +53,12 @@ beforeAll(() => {
 	change(`feature-article/${KEPT}.json`, { reviewed: REVIEW });
 	change(`feature-article/${HELD}.json`, { reviewed: false });
 	change(`science-article/${FULL}.json`, { reviewed: REVIEW });
+	if (MAKE) {
+		// Written whole: a planned article carries none of a full one's parts.
+		const file = join(root, `science-article/${DRAFT.id}.json`);
+		const { id, section, title } = JSON.parse(readFileSync(file, 'utf8'));
+		writeFileSync(file, JSON.stringify({ id, section, title, state: 'planned' }));
+	}
 });
 
 afterAll(() => {

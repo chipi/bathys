@@ -105,7 +105,28 @@ describe('the list of terms', () => {
 	}, 60_000);
 
 	it('offers no term whose article is planned', async () => {
-		const still = first('planned article', articles, (one) => one.state === 'planned');
+		// A body may have finished its plan: the copy then gets a planned article of its own, made from
+		// a full one for this test only. Not from "baselines", which the code links to by name.
+		const drafted = articles.find((one) => one.state === 'planned');
+		const still =
+			drafted ??
+			first(
+				'full article beside another, to plan',
+				articles,
+				(one) =>
+					one.state === 'full' &&
+					![open.id, shut.id, 'baselines'].includes(one.id) &&
+					articles.some(
+						(other) =>
+							other.id !== one.id && other.section === one.section && other.state === 'full'
+					)
+			);
+		const file = join(root, `science-article/${still.id}.json`);
+		const before = readFileSync(file, 'utf8');
+		if (!drafted) {
+			const { id, section, title } = still;
+			writeFileSync(file, JSON.stringify({ id, section, title, state: 'planned' }));
+		}
 		const planned = [
 			{
 				term: open.term,
@@ -116,6 +137,7 @@ describe('the list of terms', () => {
 
 		expect(await served(false, planned)).toEqual([]);
 		writeFileSync(join(root, 'lens.json'), JSON.stringify(lens));
+		writeFileSync(file, before);
 	}, 60_000);
 
 	it('leads to no page a release withholds', async () => {

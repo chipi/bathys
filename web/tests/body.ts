@@ -32,6 +32,7 @@ export function first<T>(part: string, found: T[], plays: (one: T) => unknown = 
 export interface WebChecks {
 	pages_over: number;
 	built_pages_over: number;
+	planned_articles?: number;
 	search_first: [string, string][];
 	search_passage: [string, string][];
 	lens_uncovered: string[];

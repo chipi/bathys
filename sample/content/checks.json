@@ -40,6 +40,7 @@
 	"web": {
 		"pages_over": 50,
 		"built_pages_over": 60,
+		"planned_articles": 3,
 		"search_first": [
 			[
 				"test sub",
