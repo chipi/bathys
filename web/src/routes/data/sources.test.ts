@@ -158,3 +158,38 @@ describe('the table of datasets', () => {
 		expect(body).toContain('under which licence, and where to get it');
 	});
 });
+
+describe('how each dataset is cited', () => {
+	const cited: SnapshotDataset = {
+		...sea,
+		dataset_id: 'Sea_v2.1',
+		credit_text: 'Cite the sea so.'
+	};
+
+	it('gives each shown dataset its citation, under a stable id', () => {
+		const other = { ...sea, dataset_id: 'ice', credit_text: 'Cite the ice so.' };
+		const body = page(undefined, listed({ 'datasets.json': [cited, other] }));
+
+		expect(body).toMatch(/<section[^>]*id="cite"/);
+		expect(text(body)).toContain('How each dataset is cited');
+		expect(body).toMatch(/<p[^>]*id="cite-sea-v2-1"[^>]*>.*?Cite the sea so\./s);
+		expect(body).toMatch(/<p[^>]*id="cite-ice"[^>]*>.*?Cite the ice so\./s);
+	});
+
+	it('has no section without a snapshot', () => {
+		const body = page(answered(datasets));
+
+		expect(body).not.toContain('id="cite');
+		expect(text(body)).not.toContain('How each dataset is cited');
+	});
+
+	it('prints no citation of an entry that may not be shown', () => {
+		for (const show of ['to_verify', 'conditional', 'no'] as const) {
+			const held = { ...unread, show, credit_text: 'Held back.' };
+			const body = page(undefined, listed({ 'datasets.json': [held, cited] }));
+
+			expect(body).not.toContain('Held back.');
+			expect(body).not.toContain('id="cite-unread"');
+		}
+	});
+});

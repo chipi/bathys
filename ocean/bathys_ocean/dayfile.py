@@ -50,9 +50,14 @@ TITLE = "NOAA 1/4 Degree Daily Optimum Interpolation Sea Surface Temperature (OI
 #: The name a page prints under a value; NCEI titles the set "NOAA ... (OISST)", "OISST v2.1".
 SHORT_NAME = "NOAA OISST v2.1"
 LICENCE = "NOAA CDR Program Use Agreement"
+#: NCEI's own citation of version 2.1, the one loaded, and the paper it asks to be cited with it.
 CREDIT = (
-    "The OISST CDR used in this study was acquired from NOAA's National Climatic Data Center. "
-    "Reynolds, Banzon and NOAA CDR Program (2008), doi:10.7289/V5SQ8XB5."
+    "Sea surface temperature: NOAA OISST v2.1, a NOAA Climate Data Record. "
+    "Huang, B., Liu, C., Banzon, V. F., Freeman, E., Graham, G., Hankins, W., Smith, T. M. and "
+    "Zhang, H.-M. (2020): NOAA 0.25-degree Daily Optimum Interpolation Sea Surface Temperature "
+    "(OISST), Version 2.1. NOAA National Centers for Environmental Information. "
+    "doi:10.25921/RE9P-PT57. Method: Huang, B. and others (2021), Journal of Climate 34, "
+    "2923-2939, doi:10.1175/JCLI-D-20-0166.1."
 )
 
 
@@ -245,7 +250,8 @@ def write_day(day: date, root: Path) -> Written:
                 cadence="daily",
             )
             .on_conflict_do_update(
-                index_elements=["provider", "dataset_id"], set_={"short_name": SHORT_NAME}
+                index_elements=["provider", "dataset_id"],
+                set_={"short_name": SHORT_NAME, "credit_text": CREDIT},
             )
         )
     return done

@@ -82,13 +82,33 @@ listening() { curl -s -o /dev/null --max-time 2 "http://127.0.0.1:$1/"; }
 
 web_running() { [ -n "$("${docker_cmd[@]}" ps -q --filter "name=^${web_name}$")" ]; }
 
+# What a step computed again. heatwave-detect says so itself, in the JSON line it ends with; the
+# other steps always work the same way.
+mode_of() {
+  case $1 in
+    days-load) echo "from stored state: only the days missing or not yet final are fetched" ;;
+    series-build) echo "from stored state: only the days whose day file changed, and their months" ;;
+    argo-index) echo "full: the whole index is downloaded and replaces the floats held" ;;
+    *)
+      "$python" -c '
+import json, sys
+lines = [line for line in open(sys.argv[1]) if line.startswith("{")]
+found = json.loads(lines[-1])
+full = found["mode"] == "full"
+what = "full" if full else "from stored state"
+print("{}: {} day(s) computed; {}".format(what, found["computed_days"], found["why"]))
+' "$work/job.log"
+      ;;
+  esac
+}
+
 job() {
   local name=$1 started=$SECONDS
   shift
   say "$name"
-  PODCAST_DATABASE_PIPELINE_RW_URL=$PODCAST_DATABASE_URL ocean "$name" "$@" ||
+  PODCAST_DATABASE_PIPELINE_RW_URL=$PODCAST_DATABASE_URL ocean "$name" "$@" | tee "$work/job.log" ||
     fail "$name failed; nothing after it was run"
-  say "$name took $((SECONDS - started)) s"
+  say "$name took $((SECONDS - started)) s, $(mode_of "$name")"
 }
 
 case "${1:-}" in
@@ -116,14 +136,17 @@ case "${1:-}" in
     say "tables at the newest migration; content imported $(grep '^{' "$work/import.log" | tail -n 1)"
     ;;
   snapshot)
+    started=$SECONDS
     # Kept outside the web tree: a file there fails the format check and a test that expects none.
     logged snapshot ocean datasets-export --out "$work/datasets.json"
-    say "dataset snapshot written for the Sources page"
+    say "dataset snapshot written for the Sources page ($((SECONDS - started)) s, full)"
     ;;
   pictures)
+    started=$SECONDS
     logged pictures observed pictures env -u NODE_OPTIONS node web/scripts/pictures.mjs
     # The script's own last line: the run events around it start with their time.
     say "$(grep -vE '^[0-9]{4}-[0-9]{2}-[0-9]{2} ' "$work/pictures.log" | tail -n 1)"
+    say "pictures took $((SECONDS - started)) s"
     ;;
   site)
     release=${RELEASE:-}
@@ -143,7 +166,7 @@ case "${1:-}" in
     # Copied into a directory that stays: a build replaces web/build, which would leave the
     # container looking at a directory that is gone.
     rsync -a --delete web/build/ "$work/site/"
-    say "site built ($kind, $((SECONDS - started)) s)"
+    say "site built ($kind, $((SECONDS - started)) s, full)"
     ;;
   tiles)
     if [ "$BATHYS_TILES" = "$work/tiles" ]; then

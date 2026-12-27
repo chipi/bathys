@@ -6,12 +6,14 @@ import type { Entry, Relation } from '#lib/server/content.ts';
 import { scienceSections, stories, type ScienceArticle } from '#lib/server/editorial.ts';
 import { files } from '#lib/server/files.ts';
 import { manifests } from '#lib/server/manifests.ts';
+import { picture, STILL } from '#lib/server/media.ts';
 import { release } from '#lib/server/release.ts';
 import { atlas } from '#lib/strings/atlas.ts';
 import { home as words } from '#lib/strings/home.ts';
 import { shell } from '#lib/strings/shell.ts';
 import { stories as storyWords } from '#lib/strings/stories.ts';
 import type { PageServerLoad } from './$types';
+import { load as sourcesPage } from './data/+page.server';
 
 export const prerender = true;
 
@@ -101,7 +103,11 @@ export const load: PageServerLoad = (): HomeView => {
 		path: '/library'
 	});
 
+	const still = picture(STILL);
+
 	return {
+		...(still?.src && { still: { src: still.src, caption: still.caption ?? '' } }),
+		cited: sourcesPage().snapshot.length > 0,
 		suggestions: [
 			...(place
 				? [{ kind: 'place' as const, href: entryAddress('place', place.id), label: place.name }]

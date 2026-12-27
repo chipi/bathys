@@ -1,5 +1,5 @@
 import { manifests, type Shown } from '#lib/server/manifests.ts';
-import type { Graphic, Picture } from '#lib/server/media.ts';
+import { PROVIDERS_TERMS, type Graphic, type Picture } from '#lib/server/media.ts';
 import { data as words } from '#lib/strings/index.ts';
 import type { PageServerLoad } from './$types';
 
@@ -82,6 +82,9 @@ function item(shown: Shown): Item {
 // Reused material by where it came from; what is Bathys's own stands apart, last.
 function sourceOf(shown: Shown): { id: string; name: string; rank: number; host?: string } {
 	const url = shown.from === 'pictures' ? (shown.record as Picture).source_page_url : '';
+	if ((shown.record as Partial<Picture>).licence_id === PROVIDERS_TERMS) {
+		return { id: 'bathys-renders', name: text.renders, rank: 2 };
+	}
 	if (!url) return { id: 'bathys-illustrations', name: text.illustrations, rank: 2 };
 	const host = new URL(url).host;
 	if (shown.own) return { id: 'our-photographs', name: text.photographs, rank: 1, host };

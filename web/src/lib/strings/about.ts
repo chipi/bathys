@@ -45,7 +45,7 @@ export const about = {
 		id: 'open',
 		name: 'Open',
 		licences:
-			'The code is under the MIT licence. The text and illustrations Bathys makes are under CC BY 4.0. Data keeps its providers’ licences. Each picture by others keeps its own licence.',
+			'The code is under the MIT licence. The text and illustrations Bathys makes are under CC BY 4.0. Data, and the maps and renders made from it, such as the Globe and its still picture, keep their providers’ terms. Each picture by others keeps its own licence.',
 		photographsName: 'The photographer’s own photographs:',
 		photographs: data.ownPhotographs,
 		source: 'Source code'

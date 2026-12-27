@@ -163,6 +163,39 @@ describe('the pages for sources and credits', () => {
 		}
 	}, 120_000);
 
+	it('list a render of ours that shows others’ data apart from our drawings', () => {
+		const root = mkdtempSync(join(tmpdir(), 'bathys-content-'));
+		cpSync(CONTENT, root, { recursive: true });
+		const file = join(root, 'pictures.json');
+		const records = JSON.parse(readFileSync(file, 'utf8'));
+		const shown = credits()
+			.sections.flatMap((section) => section.items)
+			.find((found) => found.key.startsWith('pictures-') && !records[found.key.slice(9)].own)!;
+		const picture = records[shown.key.slice(9)];
+		const terms = 'Shown with its providers’ credits';
+		Object.assign(picture, {
+			own: true,
+			licence: terms,
+			licence_id: 'providers-terms',
+			source_page_url: ''
+		});
+		delete picture.licence_url;
+		writeFileSync(file, JSON.stringify(records));
+		vi.stubEnv('BATHYS_CONTENT_DIR', root);
+		env.building = false;
+		try {
+			const group = credits().sections.find((section) => section.id === 'bathys-renders');
+			expect(group?.items.map((item) => [item.key, item.licence])).toContainEqual([
+				shown.key,
+				terms
+			]);
+			const made = colophon().sections.find((section) => section.id === 'renders');
+			expect(made?.items[0].on.length).toBeGreaterThan(0);
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	}, 120_000);
+
 	it('show our own photographs as all rights reserved, apart from the openly licensed', () => {
 		const terms = 'All rights reserved, shown with the photographer’s permission';
 		const own = Object.entries(

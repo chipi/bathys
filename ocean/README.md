@@ -128,13 +128,22 @@ and `argo-index`. `heatwave-detect` needs the thresholds that `heatwave-climatol
 | `days-load [--from DAY] [--to DAY]` | Loads the days that are missing, preliminary or unfinished: raw file, rows, evidence, day file. Without dates, from 2020-01-01 to yesterday |
 | `series-build [--from DAY] [--to DAY]` | From the day files, the global band (60° S to 60° N) by day and month. Without dates, every day held |
 | `heatwave-climatology [--baseline B] [--check]` | Builds the heatwave thresholds of the baselines from the raw files of their years; `--check` checks what is built |
-| `heatwave-detect --baseline B [--check]` | Detects the heatwaves of one baseline through the newest listed day and publishes them: the daily share, the strong areas and each place's state; `--check` checks what is published |
+| `heatwave-detect --baseline B [--full] [--check]` | Detects the heatwaves of one baseline through the newest listed day and publishes them: the daily share, the strong areas and each place's state; goes on from the stored state unless `--full` is given; `--check` checks what is published |
 | `oisst-fetch --date DAY`, `day-file --day DAY` | One day's rows, and one day's map file |
 
 Each command but `curated-import`, `dataset-show` and `datasets-export` writes a row of `ocean_run` for each period it
 works on and, with the pipeline URL set, one of the platform's `ingestion_runs`. `days-load`, `series-build` and
 `heatwave-climatology` print one JSON line (`--check` one per baseline) and, run again with nothing new, write
 nothing.
+
+`heatwave-detect` keeps a state 60 days behind the newest day, in the published run's folder (`resume.npz`), and the
+next run computes only the days after it, with the same files and rows as a run from 2016. Its JSON line says
+`mode` (`incremental` or `full`), `why` and `computed_days`. It computes every day, which took about 8 minutes for one
+baseline on 27 December 2026, when there is no state; when the code of a detection module, the method version, a parameter, the
+thresholds or the places (after `curated-import`) changed; when an input changed less than 7 days after the state's
+day, as a final file that comes very late does; when the state does not fit what is published; and with `--full` or
+`--rebuild`. A full run reads and checks every raw file, another only those it computes from. `make refresh` prints
+each step's time and mode.
 
 `days-load` pauses 0.3 s after each request. It keeps and lists no download that is not the day's own file
 (it opens as a daily file, is of that day, has sea and can make a day file): the day fails and the range stops

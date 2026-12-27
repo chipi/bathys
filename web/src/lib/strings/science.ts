@@ -106,5 +106,31 @@ export const science = {
 	below: {
 		unlit: 'no lights: a clear shadow',
 		lit: 'lights on: the shadow fades'
+	},
+	weeks: {
+		made: 'A made-up reef, not a measurement',
+		hotspot: 'HotSpot',
+		starts: (above: number) => `Adding starts, ${above} °C above`,
+		month: (at: number) => `Hottest usual month, ${at} °C`,
+		sum: 'Degree heating weeks',
+		week: 'Week',
+		summary: (n: {
+			month: number;
+			starts: number;
+			temperatures: number[];
+			weeks: number;
+			rise: number[];
+			peak: number;
+			holds: number;
+			fall: number[];
+			marks: number[];
+		}) =>
+			`The hottest usual month is ${n.month} °C, and heat adds up from ${n.starts} °C. ` +
+			`Sea temperature of weeks 1 to ${n.temperatures.length}: ${n.temperatures.join(', ')} °C, ` +
+			`then ${n.temperatures.at(-1)} °C to week ${n.weeks}. ` +
+			`Degree heating weeks at the end of weeks 1 to ${n.rise.length}: ${n.rise.join(', ')}. ` +
+			`They stay at ${n.peak} to the end of week ${n.holds}. ` +
+			`At the end of weeks ${n.holds + 1} to ${n.weeks}: ${n.fall.join(', ')}. ` +
+			`Lines mark ${n.marks.join(' and ')} degree heating weeks.`
 	}
 } as const;

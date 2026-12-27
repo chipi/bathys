@@ -7,6 +7,8 @@ export const home = {
 	search: 'Search:',
 	searchPlaceholder: 'A place, a species, a vessel, a dataset',
 	openGlobe: 'Open the globe',
+	stillAlt:
+		'Open the globe: the Atlantic side of the Earth, its sea coloured by the temperature of the surface, warmest near the equator and coldest in the north',
 	try: 'Try',
 	todayLead: 'Bathys follows the whole ocean, from the surface to the seabed.',
 	today: 'The ocean today',

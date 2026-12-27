@@ -64,8 +64,12 @@ def planted(root: Path) -> None:
             "title": "Now",
             "state": "full",
             "reviewed": {"on": "2026-12-26", "file": "r.md"},
-            "figs": {"a": {}, "year": {}},
-            "parts": [{"h": "One", "fig": "a"}, {"h": "Two", "fig": "year"}],
+            "figs": {"a": {}, "year": {}, "weeks": {}},
+            "parts": [
+                {"h": "One", "fig": "a"},
+                {"h": "Two", "fig": "year"},
+                {"h": "Three", "fig": "weeks"},
+            ],
             "live": {"rows": [{"label": "Nothing measures | this"}]},
         },
     )

@@ -8,6 +8,20 @@ import { load } from './+page.server';
 vi.mock('$app/env', () => ({ building: true }));
 
 const unbuilt = vi.hoisted(() => new Set<string>());
+// What the list of pictures answers for Home's still; 'content' is what the content itself holds.
+const held = vi.hoisted(() => ({ still: 'content' as 'content' | 'no file' | 'held' }));
+
+vi.mock('#lib/server/media.ts', async (original) => {
+	const real = await original<typeof import('#lib/server/media.ts')>();
+	const made = { file: 'img/globe/globe.webp', caption: 'Sea surface temperature, 2 May 2001' };
+	return {
+		...real,
+		picture: (id: string) => {
+			if (id !== 'globe-still' || held.still === 'content') return real.picture(id);
+			return { ...made, src: held.still === 'held' ? `/media/${made.file}` : null };
+		}
+	};
+});
 
 vi.mock('#lib/components/shell/links.ts', async (original) => {
 	const real = await original<typeof import('#lib/components/shell/links.ts')>();
@@ -94,6 +108,24 @@ describe('home', () => {
 		const { lead_story } = read<{ lead_story: string }>('order');
 
 		expect(data.pieces[0].path).toBe(`/stories/${lead_story}`);
+	});
+
+	it('takes the still picture of the Globe from its record, where the file is there', async () => {
+		const still = async (as: typeof held.still) => {
+			held.still = as;
+			const found = ((await load({} as Parameters<typeof load>[0])) as Data).still;
+			held.still = 'content';
+			return found;
+		};
+
+		expect(await still('held')).toEqual({
+			src: '/media/img/globe/globe.webp',
+			caption: 'Sea surface temperature, 2 May 2001'
+		});
+		expect(await still('no file')).toBeUndefined();
+		// A body with no such record, as the sample is, has no picture.
+		const { 'globe-still': recorded } = read<Record<string, unknown>>('pictures');
+		if (!recorded) expect(await still('content')).toBeUndefined();
 	});
 
 	it('shows the ocean today as unavailable, with no sample number', () => {

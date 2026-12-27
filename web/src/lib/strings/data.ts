@@ -26,7 +26,8 @@ export const data = {
 		empty: 'The list of datasets is not available yet.',
 		notListed: 'not listed',
 		getIt: 'provider',
-		getFrom: (source: string) => `${source} from its provider`
+		getFrom: (source: string) => `${source} from its provider`,
+		cite: 'How each dataset is cited'
 	},
 	ownPhotographs:
 		'All rights reserved by the photographer. Bathys shows these photographs with the photographer’s permission, which is for Bathys only: ask the photographer before you reuse one.',
@@ -42,6 +43,7 @@ export const data = {
 		commons: 'Wikimedia Commons',
 		photographs: 'Our own photographs',
 		illustrations: 'Bathys illustrations',
+		renders: 'Bathys renders from providers’ data',
 		perFile: (licences: string) => `Per file: ${licences}`,
 		original: 'original',
 		originalOf: (title: string) => `original of ${title}`,
@@ -105,6 +107,7 @@ export const data = {
 			charts: 'Profiles and charts',
 			diagrams: 'Diagrams',
 			illustrations: 'Generated illustrations',
+			renders: 'Renders',
 			writing: 'Writing',
 			photographs: 'Photographs',
 			fonts: 'Fonts',
@@ -124,6 +127,11 @@ export const data = {
 			name: 'Depth ladder',
 			what: 'Research assets at their depth',
 			made: 'Drawn by the page from their own data'
+		},
+		renders: {
+			name: 'Still picture of the Globe',
+			what: 'The base map with one day’s measurements drawn over it, shown with its providers’ credits',
+			made: 'Drawn by the Globe’s own engine, CesiumJS, and captured by a script'
 		},
 		illustrations: {
 			name: (n: number) => count(n, 'illustration', 'illustrations'),

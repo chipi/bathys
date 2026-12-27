@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.47 · 2026-12-27  
+> **Status** · v0.49 · 2026-12-27  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > [path to build](../wip/2026-12-24-path-to-build.md), the
@@ -125,7 +125,7 @@ serves, every page prerendered:
 | `/atlas/event/` | One shell for every event, which reads the id from the address and calls route 5 |
 | `/science`, `/science/{section}`, `/science/{section}/{article}` | The landing with the glossary, eleven section pages with the light, pressure and echo instruments, and each full science article. A title still to be written is named without a link |
 | `/stories`, `/stories/{id}` | The index and the written stories: verdicts, charts as SVG, a scorecard built from the verdicts, an evidence note behind each marked claim |
-| `/data` | The Sources page: a table of datasets filled from route 21 in the browser, with licence, cadence and the provider's page from a dataset snapshot when the build has one (§contracts/dataset-snapshot). It is prerendered with the headings and a line saying the list is not available yet |
+| `/data` | The Sources page: a table of datasets filled from route 21 in the browser, with licence, cadence and the provider's page from a dataset snapshot when the build has one, and under it each listed dataset's citation, the snapshot's `credit_text`, at `#cite` (§contracts/dataset-snapshot; D236). It is prerendered with the headings and a line saying the list is not available yet |
 | `/credits`, `/colophon`, `/library` | Generated from the content at build (`web/src/lib/server/manifests.ts`): every picture and drawing a page shows, what Bathys makes itself, and every cited source once |
 | `/about`, `/privacy` | Fixed text (`web/src/lib/strings/about.ts`, and `privacy.ts` for what a build that reports or counts says): what Bathys is, and what a visit leaves behind. With counting on, `/privacy` holds the button that opts this browser out (ADR-021) |
 | `/search/...` | The search index (§components/search-index) |
@@ -318,6 +318,16 @@ made.
 The heatwave job's climatology, threshold and daily state grids are files
 beside the raw store, not public and not in Postgres (BA-04 §14.3.1 keeps the
 full grid out of it); §contracts/data-dictionary registers them (RFC-014).
+
+A detection run goes on from a stored state. Beside the published run, `resume.npz` holds what the days up to 60
+days before the newest one leave behind: the events being followed, the spell each cell is in and the figures
+of the stored days. The next run computes the days after it and publishes the same files and rows as a run that
+computes every day again. A day's values can still change while an input within 6 days of it can (five days above
+the threshold, and a gap of two), so the state is used only when every new or changed input lies more than 6 days
+after it. A full run is made when there is no state, when the code, the method version, a parameter, the
+thresholds or the places differ from those it was made with, when it does not fit the published run, and with
+`--full` or `--rebuild`. A full run reads and checks every input file, another only those it computes from. An
+edit to a detection module is therefore followed by one full run.
 
 ### search-index
 
@@ -1409,7 +1419,7 @@ platform has no dataset records yet, so it is exported from
 repository. A committed date is as old as the export, so the Sources page
 takes freshness from route 21 (`web/src/routes/data/`). It reads the snapshot
 when a build has one, keeps the entries whose `show` is `yes` and of each the
-fields its table shows. It shows no date of the file: a dataset the route does
+fields its table and citations show. It shows no date of the file: a dataset the route does
 not answer for reads unavailable.
 
 ### texture-route
@@ -1582,7 +1592,6 @@ of the owner's decisions; the others are not in that register.
 | Route 5's `place_id` with several places: the code gives the first, the rule gives none | not listed |
 | Whether `curated-import` and `dataset-show` are jobs, which would write a run record (D54) | not listed |
 | `ocean_evidence` has no provider, so the join for credit is on `dataset_id` alone | not listed |
-| Two DOIs for OISST in one answer: the credit cites `10.7289/V5SQ8XB5`, `dataset_doi` and the file's own metadata give `10.25921/RE9P-PT57` | not listed |
 | The error estimate in the rows and in evidence `variables` (D36); the day file carries it for the cursor (D95) | not listed |
 | The removal of old revisions and the colour ramp's clipping (RFC-011) | not listed |
 | Where it is recorded that a dataset's values may be passed on, beside `show` (D95) | not listed |
@@ -1868,11 +1877,11 @@ used.
 | RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.10 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
 | RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.9 | ADR (pending) | Part 1, the static site | none |
 | RFC-013 | Translation at build time | Draft v0.5 | ADR (pending) | After V1 | none |
-| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.13 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
+| RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.15 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
 | RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.12 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-016 | Development and operations | Draft v0.12 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.8 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
-| RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.5 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
+| RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.8 | ADR-020 | Part 1, the static site | none |
 
 ### Questions closed by a part of the build or a test
@@ -1934,6 +1943,11 @@ RFC row here.
 
 ## Changelog
 
+- v0.49 · 2026-12-27 · §open-points: the two DOIs for OISST are closed. The stored credit cites version 2.1,
+  `10.25921/RE9P-PT57`, the DOI that `dataset_doi` and the file's metadata give. §components/web-app and
+  §contracts/dataset-snapshot: the Sources page prints each cleared dataset's citation (D236).
+- v0.48 · 2026-12-27 · §components/ocean-extension: `heatwave-detect` goes on from a stored state and says in its
+  run events whether a run was full or incremental, and why.
 - v0.47 · 2026-12-27 · §components/web-app: Pulse's baseline switch (`?baseline=`), the names of strong areas, the
   day chart of an event and the sentences of a place's timeline. §contracts/route-table: `region_name` is filled on
   routes 4 and 5; route 5 serves `shown_day` and each day's `area_km2` and `category`; route 8 serves a heatwave

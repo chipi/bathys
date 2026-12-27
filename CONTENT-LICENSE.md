@@ -41,6 +41,10 @@ The code is under the MIT licence in [`LICENSE`](LICENSE).
   data API. The sources and their terms are in the [data
   catalog](docs/concept/BA-03-data-catalog.md); "to verify" means the
   terms have not been read yet and the data is not shown.
+- **Maps and renders.** The Globe's base map and the still pictures
+  Bathys renders from it show providers' data. They are not under
+  CC BY 4.0 as a whole: each provider's terms apply, with the credit
+  beside the picture.
 - **Pictures by others.** Each keeps its own licence, recorded per
   picture and shown in its caption and on the Credits page. Photographs under CC BY-SA
   keep that licence, and Bathys shows them unmodified: it does not

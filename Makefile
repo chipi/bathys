@@ -69,7 +69,7 @@ help:
 	@echo "make stack-test     Build the site, run the local stack and check it in a browser"
 	@echo "make serve          Bathys on this machine at http://127.0.0.1:8480/ (RELEASE=1: the release build)"
 	@echo "make serve-stop     Stop the API and web servers that serve started; the database stays up"
-	@echo "make refresh        Load the newest data by hand, once a day, and rebuild the site"
+	@echo "make refresh        Load the newest data by hand, once a day, and rebuild the site (detection goes on from stored state)"
 	@echo "make sample-pictures    Draw the placeholder pictures of the made-up sample into .build/"
 	@echo "make content-check-sample  content-check on the sample instead of the real content"
 	@echo "make web-check-sample   web-check on the sample"

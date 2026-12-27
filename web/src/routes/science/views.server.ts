@@ -1,5 +1,6 @@
 import { articleAddress, sectionAddress } from '#lib/address.ts';
 import { served } from '#lib/components/atlas/routes.ts';
+import { isDrawn } from '#lib/components/science/types.ts';
 import type {
 	Address,
 	ArticleView,
@@ -59,14 +60,10 @@ export function sectionCards(): SectionCard[] {
 	}));
 }
 
-// Terms are named in running words, so a capital goes unless it starts an abbreviation.
-function asWords(name: string): string {
-	return /^[A-Z][a-z]/.test(name) ? name[0].toLowerCase() + name.slice(1) : name;
-}
-
 export function glossaryLetters(): GlossaryLetter[] {
 	const terms = glossary();
-	const names = new Map(terms.map((t) => [t.id, asWords(t.short ?? t.t)]));
+	// A term is named as the glossary writes it: a rule that drops the capital cannot tell El Niño from an eddy.
+	const names = new Map(terms.map((t) => [t.id, t.short ?? t.t]));
 	const letters = new Map<string, GlossaryLetter['terms']>();
 	for (const term of [...terms].sort((a, b) => a.t.localeCompare(b.t, 'en'))) {
 		const letter = term.t[0].toUpperCase();
@@ -151,7 +148,7 @@ function figureOf(article: ScienceArticle, key: string | undefined): Figure | nu
 	const found = key ? article.figs?.[key] : undefined;
 	if (!found) return null;
 	const { alt, caption, marks, keys } = found;
-	if (key === 'year' || key === 'below') return { type: key, alt, caption };
+	if (isDrawn(key)) return { type: key, alt, caption };
 	const shot = found.picture ? frame(found.picture) : { src: null };
 	return { type: 'explainer', ...shot, alt, marks, keys, caption };
 }

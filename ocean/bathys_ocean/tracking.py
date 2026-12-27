@@ -35,6 +35,37 @@ class Tracker:
         self._shape: tuple[int, int] | None = None
         self._area: dict[int, float] = {}
 
+    def snapshot(self) -> dict:
+        """The state after the newest step, without its grid, as JSON can hold it."""
+        return {
+            "day": self._day.isoformat(),
+            "area": list(self._area.items()),
+            "tracks": [
+                [
+                    t.no,
+                    t.started.isoformat(),
+                    t.last.isoformat(),
+                    t.merged_into,
+                    t.split_from,
+                    t.peak_area_km2,
+                ]
+                for t in self.tracks.values()
+            ],
+        }
+
+    def restore(self, snapshot: dict, grid: np.ndarray | None) -> None:
+        """Go on from :meth:`snapshot`; ``grid`` is what that step returned."""
+        self.tracks = {
+            no: Track(
+                no, date.fromisoformat(started), date.fromisoformat(last), merged, split, peak
+            )
+            for no, started, last, merged, split, peak in snapshot["tracks"]
+        }
+        self._area = dict(map(tuple, snapshot["area"]))
+        self._day = date.fromisoformat(snapshot["day"])
+        if grid is not None:
+            self._grid, self._shape = grid.ravel(), grid.shape
+
     def step(self, day: date, areas: np.ndarray) -> np.ndarray:
         """The track number of each cell of ``areas``, a grid that numbers the day's areas from 1
         (``patches.label``); 0 where there is none. The days must follow each other."""

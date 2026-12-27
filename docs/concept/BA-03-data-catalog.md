@@ -2,7 +2,9 @@
 
 ## BA-03 · Data / Content Catalog
 
-> v0.8 · Draft · December 2026
+> v0.9 · Draft · December 2026
+> What changed in v0.9 (2026-12-27): the OISST credit is the citation of version 2.1.
+>
 > What changed in v0.8 (2026-12-26): the owner's photographs are all rights reserved (D202).
 >
 > What changed in v0.7 (2026-12-26): what Bathys passes on (D95).
@@ -114,7 +116,7 @@ v0.2 fields; added fields follow §0.1.
 | **Ingest mode** | Platform job |
 | **Cadence** | Daily. Preliminary file about 2 days after the date, replaced by a final file about 2.5 weeks after (NCEI directory, 2026-12-22) |
 | **Status** | Live in OceanCanvas |
-| **Redistribution** | Show: yes, commercial use too. Credit: the NOAA CDR acknowledgement ("The OISST CDR used in this study was acquired from NOAA's National Climatic Data Center") and the dataset citation, Reynolds, Banzon and NOAA CDR Program (2008), doi:10.7289/V5SQ8XB5, with the access date. |
+| **Redistribution** | Show: yes, commercial use too. Credit: "Sea surface temperature: NOAA OISST v2.1, a NOAA Climate Data Record. Huang, B., Liu, C., Banzon, V. F., Freeman, E., Graham, G., Hankins, W., Smith, T. M. and Zhang, H.-M. (2020): NOAA 0.25-degree Daily Optimum Interpolation Sea Surface Temperature (OISST), Version 2.1. NOAA National Centers for Environmental Information. doi:10.25921/RE9P-PT57. Method: Huang, B. and others (2021), Journal of Climate 34, 2923-2939, doi:10.1175/JCLI-D-20-0166.1." The retrieval date stands with each value's evidence record. The wording is NCEI's citation of version 2.1 and the method paper its product page names, as read in `docs/research/2026-12-27-globe-still-and-providers-terms.md` §2.1; the examples in the CDR Use Agreement are for version 2 (`docs/research/2026-12-26-argo-and-oisst-terms.md`). |
 | **Object types produced** | Observation (region aggregate and anomaly series; the anomaly needs a named climatology, §10 question 10). Anomalies feed Event candidates (marine heatwave). |
 | **Bathys surfaces** | Globe (temperature overlay), Pulse (anomalies), Science (Climate, coral bleaching) |
 
@@ -1084,8 +1086,10 @@ context and decider. One line each, with where it lives:
 
 ## Changelog
 
+- v0.9 · 2026-12-27 · §1.3: the OISST credit is NCEI's citation of version 2.1 and its method paper, where v0.8 held
+  the version 2 acknowledgement and DOI.
 - v0.8 · 2026-12-26 · The owner's photographs are all rights reserved, shown with the photographer's permission
   (D202; §7.1).
 - v0.7 · 2026-12-26 · "Redistributes no provider data" corrected to what D95 and ADR-016 allow (header and §0.1).
 
-*Bathys — BA-03 Data / Content Catalog · v0.8 · December 2026*
+*Bathys — BA-03 Data / Content Catalog · v0.9 · December 2026*

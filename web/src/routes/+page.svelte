@@ -16,7 +16,7 @@
 
 <div class="p-home">
 	<main class="home">
-		<Opening suggestions={data.suggestions} />
+		<Opening suggestions={data.suggestions} still={data.still} cited={data.cited} />
 		<OceanToday />
 		<Zones />
 		<Onward pieces={data.pieces} ways={data.ways} />

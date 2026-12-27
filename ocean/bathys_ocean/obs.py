@@ -37,6 +37,9 @@ class Run:
     failed: int = 0
     not_started: int = 0
     error_class: Optional[str] = None
+    #: For a command that can go on from stored state: ``full`` or ``incremental``, and why.
+    mode: Optional[str] = None
+    why: Optional[str] = None
 
 
 @dataclass
@@ -130,6 +133,7 @@ def _complete(this: Run, raised: Optional[BaseException], duration_s: float) -> 
         not_started=this.not_started,
         duration_s=duration_s,
         error_class=error_class,
+        **({"mode": this.mode, "mode_why": this.why} if this.mode else {}),
     )
     _emit("run_timing", this.run_id, command=this.command, run_duration_sec=duration_s)
 
@@ -188,6 +192,13 @@ def _stage_done(
             this.error_class = error_class
         else:
             this.ok += 1
+
+
+def mode(mode: str, why: str) -> None:
+    """What the run in progress computed again, for its ``pipeline_run.completed``."""
+    this = _current.get()
+    if this:
+        this.mode, this.why = mode, why
 
 
 def not_started(periods: int) -> None:

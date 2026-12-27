@@ -245,3 +245,26 @@ def test_the_datasets_row_takes_the_declared_short_name(stored) -> None:
     with rw_engine().connect() as c:
         held = c.execute(select(ocean_dataset.c.short_name)).scalar_one()
     assert held == dayfile.SHORT_NAME
+
+
+def test_the_credit_cites_the_version_that_is_loaded() -> None:
+    from bathys_ocean import oisst
+
+    assert oisst.DATASET_DOI.lower() in dayfile.CREDIT.lower()
+    assert "V5SQ8XB5" not in dayfile.CREDIT
+
+
+@needs_db
+def test_the_datasets_row_takes_the_declared_credit(stored) -> None:
+    from podcast_scraper.db.engines import rw_engine
+    from sqlalchemy import select
+
+    from bathys_ocean.tables import ocean_dataset
+
+    stored()
+    with rw_engine().begin() as c:
+        c.execute(ocean_dataset.update().values(credit_text="stale"))
+    stored(offset=1.0)
+    with rw_engine().connect() as c:
+        held = c.execute(select(ocean_dataset.c.credit_text)).scalar_one()
+    assert held == dayfile.CREDIT

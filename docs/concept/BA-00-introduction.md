@@ -147,7 +147,7 @@ ADR are marked 🔶 PROPOSED. Every open question is in one list, BA-04
 | BA-00 Introduction | v0.15 | Glossary: opening picture, a photograph or a drawing (D200) |
 | BA-01 Vision | v0.6 | News, incidents and corpus removed; MCP deferred |
 | BA-02 Project Concept | v0.13 | Science holds eleven sections, the coral reef section among them |
-| BA-03 Data Catalog | v0.8 | Six ocean-specific sources added; text sources removed |
+| BA-03 Data Catalog | v0.9 | The OISST credit is the citation of version 2.1 |
 | BA-04 Technical Architecture | v0.14 | Routes for the Globe's layers, static search, no error report, the parts of the build |
 | BA-05 Design System | v0.5 | Machine-generated label and news items removed; evidence drawer limited to data and curated evidence |
 | BA-06 Provenance & Content Pipeline | v0.5 | Provenance for data, curated content and stories; no extracted claims |
@@ -347,6 +347,12 @@ paragraphs that assume nothing (D45, D60).
 
 ### A
 
+**Absorption**
+Light being soaked up, by water or by something in it, so that it
+goes no farther. Water soaks up red light much more than blue, and
+sends more blue than red back to our eyes, so the clear sea looks
+blue.
+
 **Abyssal plain**
 The flat, sediment-covered floor of the deep ocean, mostly 3,500
 to 6,000 m down. With the hills around them, these plains make up
@@ -379,6 +385,16 @@ the Titanic in 1986. Depth rating 6,500m.
 A crustacean order found at all ocean depths including the hadal
 zone. Hadal amphipods thrive under pressures exceeding 1,000
 atmospheres.
+
+**Ampullae of Lorenzini**
+Tiny jelly-filled tubes that open as pores in the skin of sharks and
+rays, mostly around the head. With them a shark can sense the very
+weak electric fields that living animals give off.
+
+**Anglerfish**
+A fish of a large group, most of which draw prey close with a lure
+on a stalk on the head. In most of the deep-sea kinds the female’s
+lure glows, and the male is far smaller than she is.
 
 **Anomaly (temperature)**
 The difference between a measured value and its long-term
@@ -448,6 +464,11 @@ Bremerhaven. Operates RV Polarstern. Home of Antje Boetius.
 
 ### B
 
+**Backscatter**
+Light that the water, and the specks in it, throw back into a
+viewer’s eye or a camera. It lies over the view like a veil and
+makes things harder to make out.
+
 **Bait ball**
 A tight crowd of small fish that have packed together to protect
 themselves. Hunters such as dolphins, sharks, tuna and seabirds
@@ -494,8 +515,27 @@ The long upper jaw of a fish such as a marlin or a swordfish,
 shaped like a spear or a sword. Striped marlin can use it to tap
 the fish they hunt.
 
+**Binocular vision**
+Seeing the same thing with both eyes at once. Where the views of the
+two eyes overlap, an animal can better judge how far away something
+is.
+
+**Black smoker**
+A chimney on the sea floor that pours out very hot, dark water. The
+dark cloud is tiny grains of minerals that contain metals.
+
+**Bottom trawl**
+A heavy net dragged along the sea floor to catch fish and other
+animals that live on or near the bottom. It can break what grows
+there.
+
 **Breaching**
 Leaping out of the water. Some whales do it, and so do devil rays.
+
+**Breath-hold diving**
+Diving on a single breath, also called freediving. It is
+dangerous: a diver can pass out and drown, and the squeeze of the
+water can injure the lungs.
 
 **Brief (refocus brief)**
 The v0.3 decision record, `docs/wip/2026-12-22-refocus-brief.md`.
@@ -594,6 +634,11 @@ In decompression diving, the minimum depth for safe ascent at
 any moment. Calculated from tissue saturation state. Shown
 real-time in the Bathys decompression simulator.
 
+**Cephalofoil**
+The wide, flat head of a hammerhead shark, stretched out to both
+sides. The shark’s eyes sit at its two ends, and its nostrils are
+far apart.
+
 **Challenger expedition**
 A voyage of the British ship HMS Challenger from 1872 to 1876 to
 study the ocean. It is seen as the start of modern ocean science.
@@ -677,6 +722,11 @@ per section, that its illustrations are generated from written briefs
 and checked against references, without naming a product and without
 printing a brief (owner, 2026-12-24; D49).
 
+**Coloured dissolved organic matter (CDOM)**
+Matter dissolved in water, much of it left by decaying plants and
+animals, that soaks up blue light strongly. Where there is a lot
+of it, it can turn water yellow or brown.
+
 **Conshelf**
 Cousteau's Continental Shelf Station program. Three stations:
 Conshelf I (Marseille, 1962), Conshelf II (Sha'ab Rumi, 1963),
@@ -721,6 +771,12 @@ seas hold more kinds of life than any others.
 Red seaweeds made hard with calcium carbonate, many of them
 growing as pink or purple crusts over rock. Crusts like these
 help to bind coral reefs together.
+
+**Cornea**
+The clear, dome-shaped front layer of the eye, which bends light
+to help the eye focus. In a person’s eye in air it does about two
+thirds of the focusing, and under water without a mask that part
+is lost.
 
 **Correction history**
 The visible list of corrections and retractions that every record
@@ -771,9 +827,10 @@ Removed (owner, 2026-12-23). Bathys offers no dataset downloads; it is
 not an API hub (BA-04 §16).
 
 **DCS (Decompression Sickness)**
-Gas bubbles in tissues and blood from ascending too rapidly.
-Ranges from joint pain to paralysis and death. Prevented by
-following a decompression schedule.
+Illness caused by bubbles of gas that form in the body after the
+pressure on it falls. The bubbles come from gas that dissolved
+while the pressure was high, and the illness is also called the
+bends. It can cause joint pain, paralysis or death.
 
 **Decompression model**
 Mathematical model calculating safe ascent rate from depth,
@@ -828,6 +885,21 @@ every HotSpot of 1 °C or more over the last 12 weeks, each day
 as a seventh of a week. One week at 1 °C above the hottest usual
 month makes 1 degree heating week. Alert Level 2 starts at 8
 (BA-02 §5).
+
+**Diel vertical migration**
+A daily journey that many sea animals make, up towards the surface
+to feed at night and down into darker water by day. Staying deep
+in daylight helps them keep away from hunters.
+
+**Diffusion**
+The spreading of molecules from where there are many to where
+there are few, because they move about at random. The bigger the
+difference over the same distance, the faster they spread.
+
+**Diving response**
+The body’s answer to a held breath, made stronger by water on the
+face: the heart slows and some blood vessels narrow. It saves
+oxygen, and seals show it strongly.
 
 **Drag**
 The force that works against something moving through water or
@@ -950,6 +1022,12 @@ in Challenger Deep.
 The two halves of a whale's tail. Their shapes and marks help
 people tell one whale from another.
 
+**Fluorescence**
+Taking in light of one colour and giving it off again as a
+different colour, as some fish and corals do. It is not
+bioluminescence, which is light that a living thing makes by a
+chemical reaction.
+
 **Focal point**
 The point recorded with a picture that stays in view when a frame crops
 it.
@@ -993,6 +1071,11 @@ RV Sonne and RV Meteor.
 A wall of netting that hangs in the water to catch fish. Other
 animals, such as sea turtles, can get caught in it too.
 
+**Gill plate**
+One of the rows of small leaf-like lobes on the gills of mantas and
+devil rays, which keeps food back as water passes. People also sell
+the plates dried, which is one reason these rays are fished.
+
 **Globe**
 The Bathys surface at `/globe` (D2): a 3D globe with data layers and
 a time scrubber, and the way down into the explorer (BA-02 §3).
@@ -1017,6 +1100,11 @@ stages that drive the interface (BA-02 §5, RFC-008). Also written
 "audio tour" in this package, which names the same thing. Not in V1;
 it comes after (D18).
 
+**Guyot**
+A seamount with a fairly smooth, flat top. Some are old volcanic
+islands that waves, wind and rain wore down before they sank below
+the sea.
+
 **Gyre**
 A large system of ocean currents that turn round together. There
 are five major ones: two in the Pacific, two in the Atlantic and
@@ -1037,6 +1125,10 @@ The first quantitative decompression model, published 1908 for
 the Royal Navy. Five tissue compartments, 2:1 supersaturation
 ratio. The origin of all modern decompression theory. Included
 in Bathys as a historical educational comparison.
+
+**Hammerhead shark**
+A shark with a wide, flat head stretched out to both sides, with an
+eye at each end. Scientists call this head a cephalofoil.
 
 **Hass, Hans**
 Austrian marine biologist and diving pioneer. Born 1919, died
@@ -1075,6 +1167,12 @@ picture of the thing itself scored 4 or 5; where none reaches that, a
 real photograph at 3 stays, and our own drawing takes its place only at
 2 or below or where there is none (D28).
 
+**High-pressure nervous syndrome**
+Trembling, feeling sick and clumsiness that can come over divers
+breathing helium mixtures at great pressure. It is worse at
+greater pressure and when the pressure rises fast, and its cause
+is not known.
+
 **Home**
 The front page at `/`, with the ocean today first (D2). The Globe is at
 `/globe`.
@@ -1102,10 +1200,11 @@ A microphone for use under water. It picks up and records sounds
 coming from all directions.
 
 **Hydrothermal vent**
-A seafloor fissure from which geothermally heated water emerges.
-Black smokers (sulfide-rich, up to 400°C) and white smokers. Home
-to ecosystems fed by chemical energy rather than sunlight.
-Discovered 1977, with Alvin. Science, Atlas (places and species).
+A place on the sea floor where water heated inside the rock comes
+out, feeding life that runs on chemical energy instead of sunlight.
+Its black smokers can be about 350 °C, and over 400 °C has been
+measured; discovered in 1977.
+Science, Atlas (places and species).
 
 ---
 
@@ -1164,6 +1263,11 @@ Japan's primary ocean and earth science institution. Operates
 Shinkai 6500, Kaiko ROV (first to full Challenger Deep), RV
 Kairei. World-class deep-sea capability.
 
+**Jerlov water type**
+A class of sea water, sorted by how fast daylight fades as it goes
+down into it. Open-ocean water has the types I to III and coastal
+water the types 1 to 9, and type I is the clearest.
+
 ---
 
 ### K
@@ -1202,6 +1306,12 @@ A young animal in an early form, often looking quite unlike the
 adult it will become. Many sea animals, such as corals and fish,
 drift in the water as larvae.
 
+**Larvacean**
+A small drifting sea animal, shaped like a tadpole, that lives
+inside a house of slime it builds to strain food out of the water.
+Most kinds are under a centimetre long, but giant larvaceans grow
+to between 3 and 10 centimetres.
+
 **Lateral line**
 A system of tiny sense organs on a fish’s head and along both
 sides of its body, which feels movements in the water. It can
@@ -1239,6 +1349,11 @@ whales and dolphins can get caught on it by mistake.
 The sense that lets an animal feel the Earth's magnetic field. Sea
 turtles, salmon and a few other animals use it to find their way
 on long journeys.
+
+**Manta ray**
+A large flat fish, related to sharks, with wide fins shaped like
+wings, that sieves small animals from the sea. Mantas and devil
+rays belong to one genus, a group of close relatives, called Mobula.
 
 **Marine heatwave**
 A period when ocean temperature stays unusually warm for its
@@ -1282,8 +1397,9 @@ Caveats, What it's not, Sources. Its data form is the method
 record (BA-06 §3.10).
 
 **Mid-ocean ridge**
-The chain of underwater mountains where tectonic plates move apart and
-new seafloor forms, running through every ocean.
+The chain of underwater mountains, running through every ocean,
+where the plates of the Earth’s outer shell move apart. New sea
+floor forms there.
 
 **Mir-1 and Mir-2**
 Soviet/Russian manned deep-sea submersibles. Depth rating 6,000m.
@@ -1299,6 +1415,11 @@ it. A dive within a cruise is an event of that mission. An expedition
 or a dive carries a story of dated story beats in its panel; a
 programme does not (owner, 2026-12-24). Missions are chosen, not
 loaded in bulk.
+
+**Mixed layer**
+The top layer of the sea, stirred by wind and waves until its
+temperature and saltiness are nearly the same all through. Its
+thickness changes with the day, the season and the place.
 
 **Mobile-first**
 A design and development approach where the mobile experience
@@ -1342,6 +1463,11 @@ eggs in a pouch, and the young come out looking like small adults.
 ---
 
 ### N
+
+**Nitrogen narcosis**
+A dulling of the mind from breathing nitrogen at high pressure. It
+can spoil judgement and skill, and make a diver feel that all is
+well when it is not.
 
 **Nitrox**
 Breathing gas mixture with more oxygen than air (21%), balance
@@ -1438,6 +1564,11 @@ A living thing that lives in or on another living thing, its
 host, and gives it nothing good back. It often harms the host,
 and can even kill it.
 
+**Partial pressure**
+The share of a gas mixture's pressure that comes from one of its
+gases. Each gas presses as if it were there alone, and the shares
+add up to the whole.
+
 **Parts of the build**
 The three parts V1 is built in, after the spike (D20): the static site
 built from files; the data side (jobs, tables, routes, Pulse and events);
@@ -1466,6 +1597,10 @@ documents PA, IA and TA (`AGENTS.md`).
 Telling animals apart by photographing the natural marks on their
 bodies. No tag or mark has to be put on the animal.
 
+**Photophore**
+A light organ, with which an animal gives off light. Some deep-sea
+shrimps, sharks and other fishes have light organs.
+
 **Phytoplankton**
 Tiny drifting living things in the sunlit sea that make their
 food from light, as plants do, and start many of the sea's food
@@ -1477,6 +1612,11 @@ via NASA satellite chlorophyll.
 The 1 to 5 mark a picture gets when candidates are compared, from a
 local vision model, with a person deciding. A hero aims at 4; a real
 photograph at 3 stays where nothing better exists (D28).
+
+**Pigment**
+A substance that gives something its colour by absorbing some
+colours of light. In our eyes, pigments take in the light, and
+that is where seeing begins.
 
 **Pilot fish**
 A striped fish of the open sea that lives alongside other
@@ -1528,6 +1668,11 @@ A day's value from NCEI's first-posted file, which the final file
 later replaces. Shown as "preliminary" wherever it appears. See:
 product state, final.
 
+**Pressure**
+How hard a gas or a liquid pushes on each bit of a surface. It can
+be counted in bar: the air at sea level presses with about 1 bar,
+and every 10 metres of sea water adds about 1 bar more.
+
 **Pristine Seas**
 National Geographic Society project led by Enric Sala.
 Scientific expeditions to remote ocean areas followed by
@@ -1577,6 +1722,17 @@ yes, conditional, no, or to verify. Bathys offers no download and no
 data API (owner, 2026-12-23), and passes a provider's values to its own
 pages only where that dataset's terms allow it (D95). Never inferred
 (BA-03 §0.2, BA-06 §4.2).
+
+**Reflection**
+Light bouncing off a surface, as in a mirror or in the glint of
+the sun on a lake. Where sunlight meets the sea from above, some
+of it bounces off and the rest goes in.
+
+**Refraction**
+The bending of light as it passes from one material into another,
+such as from air into water, where it travels at a different
+speed. It is why a straight stick dipped into water at a slant
+looks bent.
 
 **Region**
 A named sea area (Marine Regions, IHO) or a cell of the 5° grid,
@@ -1647,6 +1803,16 @@ Park protections. Atlas (people).
 The amount of salt dissolved in water. On average, seawater holds
 about 35 grams of salt in each kilogram.
 
+**Saturation diving**
+Diving in which people stay under pressure long enough for their
+bodies to take up all the gas they can hold at that depth. The way
+back up is then long and slow, but staying longer at the same
+depth does not add to it.
+
+**Scattering**
+Light being knocked off its path into a new direction. Under water
+this is done by the water itself and by the small particles in it.
+
 **School (of fish)**
 To fish biologists, a school is a group of fish that face the
 same way and move in step. The same fish can switch between a
@@ -1701,9 +1867,16 @@ manganese nodules. The nodules form over millions of years on the
 sediment of the abyssal plains.
 
 **Seamount**
-An underwater mountain with steep sides that rises from the sea
-floor. Most seamounts are what is left of old volcanoes that no
-longer erupt.
+A mountain that rises from the sea floor and stays under water; most
+are what is left of old volcanoes. The body that names sea floor
+features counts those more than 1,000 metres high, and many
+scientists count smaller ones too.
+
+**Secchi depth**
+The depth at which a Secchi disc, a round plate lowered on a rope,
+goes out of sight from above. It is a simple measure of how clear
+the water is: the clearer the water, the deeper the disc can be
+seen.
 
 **Shinkai 6500**
 JAMSTEC's primary manned deep-sea submersible. Depth rating
@@ -1731,6 +1904,11 @@ A unit of delivery that ends at a gate of acceptance checks. Decision
 D2 (2026-12-23) named slice 1, the data path, and slice 2, the 3D
 explorer with Copernicus water. The parts of the build replace slices
 (D20). See: parts of the build.
+
+**Snell’s window**
+The bright circle overhead, seen from under water, in which the
+whole sky appears. When the water is flat it is about 97 degrees
+across, and waves can spread it wider.
 
 **Social unit**
 A lasting group of female sperm whales and their young that live
@@ -1799,10 +1977,18 @@ One step of a story. In a tour or an arc a beat drives the interface;
 in a mission's story it is a date, a short title and two or three
 sentences.
 
+**Stratification**
+The layering of water, with lighter water resting on heavier
+water. The stronger it is, the harder it is to mix the layers.
+
 **Surface**
 One of the seven top-level areas of Bathys: Globe, Pulse, Stories,
 Atlas, Science, Lab, Data (BA-02 §2). V1 has six; the Lab comes after it
 (D44).
+
+**Swim bladder**
+A bag of gas inside many fishes that have bony skeletons. It helps
+the fish to control whether it tends to float or sink.
 
 ---
 
@@ -1844,6 +2030,11 @@ gas uptake and release. Bühlmann ZHL-16C uses 16 compartments
 with half-times from 4 to 635 minutes. Shown as vertical bars
 in the Bathys decompression simulator.
 
+**TMAO**
+Trimethylamine oxide, a small molecule that helps proteins keep
+their shape under pressure. In bony fish, the deeper they live,
+the more of it they have been found to hold.
+
 **Tracking tag**
 A device fixed on or in an animal to follow where it goes; many
 tags also record what its surroundings are like. Some send their
@@ -1872,6 +2063,11 @@ decompression simulator.
 ---
 
 ### U
+
+**Ultra-black**
+Skin so black that it throws back less than half of 1 per cent of
+the light that falls on it. Scientists have measured skin this
+black in some deep-sea fishes.
 
 **Underwater habitat**
 A structure under water where people live and work for days at a
@@ -1936,6 +2132,10 @@ has read the records they would serve (TA §contracts/route-table,
 The stirred water or air left behind something that moves
 through it, such as a boat or a swimming fish.
 
+**Wavelength**
+The distance from one wave crest to the next. We see light of
+different wavelengths as different colours.
+
 **WDPA (World Database on Protected Areas)**
 Authoritative global database of marine and terrestrial
 protected areas. Joint UNEP-WCMC and IUCN project. Updated
@@ -1983,6 +2183,20 @@ coral uses, and they give many corals their colour.
 
 ## Changelog
 
+- v0.15 · 2026-12-27 · Glossary, batch 7, as `content/glossary.json`, after its review
+  (`docs/research/2026-12-27-glossary-review-7.md`): added Reflection, Refraction, Snell’s
+  window, Secchi depth, Jerlov water type, Absorption, Scattering, Backscatter, Cornea,
+  Anglerfish, Larvacean, Diel vertical migration and Swim bladder.
+- v0.15 · 2026-12-27 · Glossary, batch 6, as `content/glossary.json`, after its review
+  (`docs/research/2026-12-27-glossary-review-6.md`): added Mixed layer, Stratification,
+  Wavelength, Fluorescence, Coloured dissolved organic matter (CDOM), Photophore, Ultra-black,
+  Pigment, Pressure, Partial pressure, Diffusion, Nitrogen narcosis, Breath-hold diving, Diving
+  response, Saturation diving, High-pressure nervous syndrome and TMAO; reworded DCS
+  (Decompression Sickness).
+- v0.15 · 2026-12-27 · Glossary, batch 5, as `content/glossary.json`, after its review
+  (`docs/research/2026-12-27-glossary-review-5.md`): added Guyot, Bottom trawl, Black smoker,
+  Cephalofoil, Hammerhead shark, Ampullae of Lorenzini, Binocular vision, Gill plate and Manta
+  ray; reworded Seamount, Hydrothermal vent and Mid-ocean ridge.
 - v0.15 · 2026-12-26 · Glossary, batch 4, as `content/glossary.json`, after its review
   (`docs/research/2026-12-26-glossary-review-4.md`): added Atoll, Barrier reef, Fringing reef,
   Lagoon, Cay, Coral bleaching, HotSpot (reef heat), Maximum monthly mean, Algae, Zooxanthellae,

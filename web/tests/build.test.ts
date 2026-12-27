@@ -96,7 +96,8 @@ describe('production build', () => {
 					expect(holding(`${field}-${name}`)).toEqual([]);
 				}
 			}
-			for (const field of ['credit', 'basis', 'decided', 'retrieved']) {
+			// The Sources page prints a cleared dataset's citation; the rest of its record stays out.
+			for (const field of ['basis', 'decided', 'retrieved']) {
 				expect(holding(`${field}-zzcleared`)).toEqual([]);
 			}
 			// What /privacy says of the browser, held against every built file.

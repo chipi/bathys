@@ -1,8 +1,10 @@
 import { catalogueAddress } from '#lib/components/atlas/kinds.ts';
+import { isDrawn } from '#lib/components/science/types.ts';
 import { served } from '#lib/components/atlas/routes.ts';
 import { articleAddress, storyAddress } from '#lib/address.ts';
 import { content } from '#lib/server/content.ts';
 import { single } from '#lib/server/files.ts';
+import { PROVIDERS_TERMS } from '#lib/server/media.ts';
 import { stories } from '#lib/server/editorial.ts';
 import { manifests, publishedArticles, type Page } from '#lib/server/manifests.ts';
 import { atlas, data as words } from '#lib/strings/index.ts';
@@ -35,11 +37,7 @@ function charted(): Page[] {
 
 function diagrammed(): Page[] {
 	return publishedArticles()
-		.filter(
-			(article) =>
-				article.state === 'full' &&
-				article.parts?.some(({ fig }) => fig === 'year' || fig === 'below')
-		)
+		.filter((article) => article.state === 'full' && article.parts?.some(({ fig }) => isDrawn(fig)))
 		.map(({ id, section, title }) => ({ title, href: served(articleAddress(section, id)) }));
 }
 
@@ -55,13 +53,14 @@ function illustrations(): Item[] {
 	return [item({ name: name(count), what, made }, [...on.values()])];
 }
 
-function photographs(): Item[] {
+// The pages that show a picture held under one licence id, or nothing.
+function under(licence: string, about: Parameters<typeof item>[0]): Item[] {
 	const shown = manifests().shown.filter(
-		({ record }) => 'licence_id' in record && record.licence_id === 'all-rights-reserved'
+		({ record }) => 'licence_id' in record && record.licence_id === licence
 	);
 	if (!shown.length) return [];
 	const on = new Map(shown.flatMap((one) => one.usedOn.map((page) => [page.href, page])));
-	return [item({ ...text.photographs, made: words.ownPhotographs }, [...on.values()])];
+	return [item(about, [...on.values()])];
 }
 
 // The faces the site serves, read from the stylesheet that declares them.
@@ -99,7 +98,12 @@ export const load: PageServerLoad = () => {
 			name: text.sections.illustrations,
 			items: illustrations()
 		},
-		{ id: 'photographs', name: text.sections.photographs, items: photographs() },
+		{ id: 'renders', name: text.sections.renders, items: under(PROVIDERS_TERMS, text.renders) },
+		{
+			id: 'photographs',
+			name: text.sections.photographs,
+			items: under('all-rights-reserved', { ...text.photographs, made: words.ownPhotographs })
+		},
 		{ id: 'writing', name: text.sections.writing, items: [item(text.writing)] },
 		{
 			id: 'fonts',

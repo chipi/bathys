@@ -6,10 +6,15 @@ Under ``$OCEAN_DATA_DIR/detection/{method_version}/{baseline}/``:
   6 above the threshold with no category), ``track`` int32 (the strong area's number, 0 none) and
   ``inputs``, the key of the raw files that can change the day.
 - ``runs/{digest}/tracks.json`` (each event's track number) and ``manifest.json``.
+- ``runs/{digest}/resume.npz``: the running state some weeks before the newest day (``resume``).
 - ``events/{event_id}.{digest}.json``: an event's own evidence.
 - ``current.json``: the run that is published.
 
-A run computes everything again from ``detect_from``. Its files are written aside, renamed into
+``../shared.npz`` keeps the cells that the two baselines' day files share.
+
+A run computes from the stored state on, and everything again from ``detect_from`` when there is
+none that fits, or with ``--full`` or ``--rebuild``; both publish the same. Its files are written
+aside, renamed into
 place and named by ``current.json`` before the database changes in one transaction, so a run
 stopped anywhere is completed by the next: the events it had named are read from its own files.
 """
@@ -22,8 +27,9 @@ import io
 import json
 import logging
 import shutil
+import zipfile
 from collections import deque
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Sequence
@@ -36,18 +42,19 @@ from . import (
     heatwave_method as hm,
     measure,
     method_params,
+    obs,
     oisst,
     patches,
     publish,
+    resume,
     runs,
-    tracking,
 )
 
 JOB = "heatwave.detect"
 KIND = "marine_heatwave"
 PLACE_REACH_KM = 30.0
 #: The days on each side of a day whose values can change its flag.
-REACH_DAYS = hm.MIN_DAYS + hm.MAX_GAP - 1
+REACH_DAYS = resume.WINDOW_DAYS
 #: Cells whose spells are computed at once: a memory bound.
 BLOCK = 16384
 _GLOBE = "-180,-90,180,90"
@@ -63,18 +70,6 @@ class Place:
     cell: int
     offset_km: float
     at: int  # among the sea cells
-
-
-@dataclass
-class _Track:
-    """What is kept of a track besides what the tracker keeps."""
-
-    peak_anomaly: float = -np.inf
-    peak_on: date | None = None
-    severity: int | None = None
-    largest: float = 0.0
-    shape: tuple | None = None
-    lead: list = field(default_factory=list)
 
 
 def _sha(content: bytes) -> str:
@@ -198,9 +193,13 @@ class _Published:
         held = json.loads((self.folder / "tracks.json").read_bytes())
         self.tracks = {int(no): event_id for no, event_id in held.items()}
 
-    def grid(self, day: str, name: str) -> np.ndarray:
-        with np.load(self.folder / "days" / f"{day}.npz") as arrays:
+    @staticmethod
+    def grid_in(folder: Path, day: str, name: str) -> np.ndarray:
+        with np.load(folder / "days" / f"{day}.npz") as arrays:
             return arrays[name]
+
+    def grid(self, day: str, name: str) -> np.ndarray:
+        return self.grid_in(self.folder, day, name)
 
     def event_grid(self, day: str, codes: dict[str, int]) -> np.ndarray:
         """Each cell's event as its number in ``codes``, 0 elsewhere."""
@@ -233,8 +232,44 @@ def _new_ids(baseline: str, taken: set[str], wanted: list[tuple[date, int]]) -> 
     return out
 
 
+def _shared_days(
+    root: Path, params: method_params.Params, first: _Published, second: _Published, fresh: bool
+) -> np.ndarray:
+    """``(first's track, second's track, cells)`` rows of every day both runs hold. A day's rows
+    are kept under the checksums of its two files and read again only when neither changed."""
+    path = root / "detection" / params.method_version / "shared.npz"
+    held: dict[str, np.ndarray] = {}
+    if not fresh and path.is_file():
+        with np.load(path) as arrays:
+            held = dict(zip(arrays["keys"].tolist(), np.split(arrays["rows"], arrays["ends"][:-1])))
+    out: dict[str, np.ndarray] = {}
+    for day in sorted(set(first.manifest["days"]) & set(second.manifest["days"])):
+        key = " ".join(run.manifest["days"][day]["sha256"] for run in (first, second))
+        if key not in held:
+            pairs: dict = {}
+            _shared(
+                pairs,
+                first.grid(day, "track").astype(np.int64),
+                second.grid(day, "track").astype(np.int64),
+            )
+            held[key] = np.array(
+                [(a, b, count) for (a, b), count in pairs.items()], dtype=np.int64
+            ).reshape(-1, 3)
+        out[key] = held[key]
+    rows = np.concatenate([np.empty((0, 3), np.int64), *out.values()])
+    content = io.BytesIO()
+    np.savez_compressed(
+        content,
+        keys=np.array(list(out), dtype=str),
+        ends=np.cumsum([len(r) for r in out.values()]),
+        rows=rows,
+    )
+    _write(path, content.getvalue())
+    return rows
+
+
 def _counterparts(
-    root: Path, params: method_params.Params, baseline: str, mine: _Published
+    root: Path, params: method_params.Params, baseline: str, mine: _Published, fresh: bool
 ) -> dict:
     """``event_id -> counterpart_id`` for both baselines' published events: the other's that
     shares the most cell-days, of equal ones the smallest id. Empty until both are published."""
@@ -242,15 +277,17 @@ def _counterparts(
     other = _Published(root / "detection" / params.method_version / other_name)
     if other.folder is None:
         return {}
-    codes: dict[str, int] = {}
+    first, second = (mine, other) if baseline < other_name else (other, mine)
+    rows = _shared_days(root, params, first, second, fresh)
     pairs: dict = {}
-    for day in sorted(set(mine.manifest["days"]) & set(other.manifest["days"])):
-        _shared(pairs, mine.event_grid(day, codes), other.event_grid(day, codes))
-    ids = {code: event_id for event_id, code in codes.items()}
+    for a, b, count in rows.tolist():
+        ids = first.tracks.get(a), second.tracks.get(b)
+        if None not in ids:
+            pairs[ids] = pairs.get(ids, 0) + count
     out = dict.fromkeys([*mine.tracks.values(), *other.tracks.values()])
     best: dict[str, tuple] = {}
     for (a, b), count in pairs.items():
-        for event_id, found in ((ids[a], ids[b]), (ids[b], ids[a])):
+        for event_id, found in ((a, b), (b, a)):
             rank = (-count, found)
             if event_id not in best or rank < best[event_id]:
                 best[event_id] = rank
@@ -281,6 +318,262 @@ def _guard(
         )
 
 
+def _inputs(lines: dict[date, dict], days: Sequence[date]) -> list[dict]:
+    return [{key: lines[d][key] for key in ("day", "file", "sha256", "state")} for d in days]
+
+
+def _stored(
+    previous: _Published,
+    params: method_params.Params,
+    key: dict,
+    days: list[date],
+    lines: dict[date, dict],
+    keep: int,
+) -> tuple[resume.Scan, int] | str:
+    """The stored state and the index of its day, or why it cannot be used: a full run."""
+    if previous.folder is None:
+        return "nothing is published"
+    path = previous.folder / resume.FILE
+    if not path.is_file():
+        return "no stored state"
+    try:
+        content = path.read_bytes()
+        _, meta = resume.load(content, params)
+        for name, why in (
+            ("code", "the code changed"),
+            ("method_version", "the method version changed"),
+            ("params", "a parameter changed"),
+            ("threshold_set", "the thresholds changed"),
+            ("places", "the places changed"),
+        ):
+            if meta[name] != key[name]:
+                return why
+        day = date.fromisoformat(meta["day"])
+        at = (day - days[0]).days
+        if at > keep or at + resume.WINDOW_DAYS >= len(days):
+            return f"the stored state of {day} is too new for a run through {days[-1]}"
+        if len(lines) != len(days):
+            return "a day is not listed in the manifest"
+        before = previous.manifest["inputs"]
+        now = _inputs(lines, days[: len(before)])
+        changed = next((i for i, (a, b) in enumerate(zip(before, now)) if a != b), len(now))
+        if changed <= at + resume.WINDOW_DAYS:
+            return f"the input of {days[changed]} changed, too close to the stored state of {day}"
+        with np.load(previous.folder / "days" / f"{day}.npz") as arrays:
+            grid = arrays["track"]
+        scan, _ = resume.load(content, params, grid)
+        for name, held in scan.days.items():
+            if previous.manifest["days"].get(name, {}).get("state_sha") != held["state_sha"]:
+                return f"the stored state does not fit the published day {name}"
+            if not (previous.folder / "days" / f"{name}.npz").is_file():
+                return f"the day file of {name} is absent"
+        file = previous.folder / "days" / f"{day}.npz"
+        if _sha(file.read_bytes()) != scan.days[day.isoformat()]["sha256"]:
+            return f"the day file of {day} is not its checksum"
+    except (OSError, EOFError, ValueError, KeyError, TypeError, zipfile.BadZipFile) as exc:
+        return f"the stored state cannot be read ({type(exc).__name__})"
+    return scan, at
+
+
+@dataclass
+class _Ocean:
+    """What every day of a run is computed with. Arrays of cells are over the sea cells."""
+
+    sea_grid: np.ndarray
+    sea: np.ndarray
+    places: list[Place]
+    without_state: list[str]
+    thr: _Thresholds
+
+    def __post_init__(self) -> None:
+        shape = self.sea_grid.shape
+        self.row_area = patches.cell_area_km2(shape)
+        self.area = self.row_area[self.sea // shape[1]]
+        self.lat = -90 + (self.sea // shape[1] + 0.5) * 180 / shape[0]
+        #: Which days of year have cells too close to their mean for a category.
+        self.small: dict[int, np.ndarray] = {}
+
+
+def _ocean(thr_set: cells.Thresholds, through: date) -> _Ocean:
+    # The sea mask is the thresholds': every input is checked against it when it is read.
+    sea_grid = np.isfinite(thr_set.day(through)[1])
+    sea = np.flatnonzero(sea_grid)
+    places, without_state = [], []
+    for place_id, (lon, lat) in read_places().items():
+        found = nearest_sea(sea_grid, lon, lat, PLACE_REACH_KM)
+        if found is None:
+            without_state.append(place_id)
+        else:
+            cell, km = found
+            places.append(Place(place_id, cell, round(km, 3), int(np.searchsorted(sea, cell))))
+    return _Ocean(sea_grid, sea, places, without_state, _Thresholds(thr_set, sea))
+
+
+def _scan_day(
+    ocean: _Ocean,
+    params: method_params.Params,
+    scan: resume.Scan,
+    i: int,
+    day: date,
+    flag: np.ndarray,
+    inp: cells.Inputs,
+    recent: deque,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Take ``scan`` over one more day; returns its state on the sea cells and its track numbers
+    on every cell."""
+    sea, shape, width = ocean.sea, ocean.sea_grid.shape, ocean.sea_grid.shape[1]
+    gap = params.min_gap_degc
+    sst = inp.sst(day).ravel()[sea]
+    err = _error(inp, day).ravel()[sea]
+    mean, p90 = ocean.thr.day(day)
+    state = cells.state_grid(flag, sst, mean, p90, np.ones(sea.size, dtype=bool), gap)
+    doy = hm.day_of_year(day)
+    if doy not in ocean.small:
+        ocean.small[doy] = hm.category(p90 + 100, mean, p90, gap) == 0
+    own = np.where((state >= 1) & (state <= 4), state, 0).astype(np.uint8)
+    # A gap day has no category of its own: it keeps the day before's.
+    carried = np.where((state == cells.STATE_GAP_DAY) & ~ocean.small[doy], scan.before, 0)
+    scan.before = np.where(carried > 0, carried, own).astype(np.uint8)
+    scan.high = np.where(flag, np.maximum(scan.high, own), 0).astype(np.uint8)
+    scan.since = np.where(flag, np.where(scan.since < 0, i, scan.since), -1).astype(np.int32)
+
+    mask = np.zeros(ocean.sea_grid.size, dtype=bool)
+    mask[sea] = scan.before >= params.event_min_category
+    mask = mask.reshape(shape)
+    if params.event_opening:
+        mask = measure.opened(mask) & ocean.sea_grid
+    areas = patches.label(mask, params.connectivity)
+    born_after = len(scan.tracker.tracks)
+    numbers = scan.tracker.step(day, areas).ravel()
+
+    idx = np.flatnonzero(numbers)
+    at = np.searchsorted(sea, idx)
+    uniq, of = np.unique(numbers[idx], return_inverse=True)
+    weight = ocean.row_area[idx // width]
+    size = np.bincount(of, weight, uniq.size)
+    anomaly = _means(of, weight, (sst - mean)[at].astype(np.float64), uniq.size)
+    threshold = _means(of, weight, (p90 - mean)[at].astype(np.float64), uniq.size)
+    error = _means(of, weight, err[at].astype(np.float64), uniq.size)
+    counts = np.bincount(of * 8 + state[at], minlength=8 * uniq.size).reshape(uniq.size, 8)
+    up = counts[:, 1:5].cumsum(axis=1)
+    median = np.where(up[:, -1], 1 + np.argmax(up >= ((up[:, -1:] + 1) // 2), axis=1), 0)
+
+    for k, no in enumerate(uniq.tolist()):
+        track = scan.tracks.setdefault(no, resume.Track())
+        if anomaly[k] > track.peak_anomaly:
+            track.peak_anomaly, track.peak_on = float(anomaly[k]), day
+            track.severity = int(median[k]) or None
+        if size[k] >= params.min_peak_area_km2 and size[k] > track.largest:
+            members = idx[of == k]
+            track.largest = float(size[k])
+            track.shape = patches.centre_and_box(*np.divmod(members, width), shape)
+    # ``uniq`` is in order, so the tracks born today are its last.
+    first_new = int(np.searchsorted(uniq, born_after, side="right"))
+    born = of >= first_new
+    _lead_in(
+        [scan.tracks[no] for no in uniq[first_new:].tolist()],
+        of[born] - first_new,
+        at[born],
+        recent,
+        ocean.area,
+        params.show_from,
+    )
+
+    recent.append((day, sst, mean, p90, err))
+    for p in ocean.places:
+        no = int(numbers[p.cell])
+        if no:
+            scan.place_hits.setdefault((no, p.place_id), [day, day])[1] = day
+    if day >= params.show_from:
+        scan.day_rows.append((day, uniq, anomaly, threshold, size, error))
+        for no, count in zip(uniq.tolist(), np.bincount(of, minlength=uniq.size).tolist()):
+            scan.cell_days[no] = scan.cell_days.get(no, 0) + count
+    return state, numbers
+
+
+def _day_file(
+    ocean: _Ocean,
+    params: method_params.Params,
+    flag: np.ndarray,
+    state: np.ndarray,
+    numbers: np.ndarray,
+    near: list[dict],
+) -> tuple[bytes, dict]:
+    """A stored day's file and what is kept of it."""
+    shape = ocean.sea_grid.shape
+    in_band = (ocean.lat > params.share_south) & (ocean.lat < params.share_north)
+    flagged = flag & in_band
+    grid = np.zeros(ocean.sea_grid.size, dtype=np.uint8)
+    grid[ocean.sea] = state
+    out = io.BytesIO()
+    np.savez_compressed(
+        out,
+        state=grid.reshape(shape),
+        track=numbers.reshape(shape).astype(np.int32),
+        inputs=np.array(_sha(_json(near))),
+    )
+    content = out.getvalue()
+    return content, {
+        "sha256": _sha(content),
+        "state_sha": _sha(grid.tobytes()),
+        "size_bytes": len(content),
+        "area_km2": float(ocean.area[flagged].sum()),
+        "share_percent": float(100 * ocean.area[flagged].sum() / ocean.area[in_band].sum()),
+    }
+
+
+class _Building:
+    """The run being written: its day files in ``.building`` and their rows."""
+
+    def __init__(
+        self,
+        folder: Path,
+        previous: _Published,
+        params: method_params.Params,
+        baseline: str,
+        days: list[date],
+        lines: dict[date, dict],
+    ) -> None:
+        self.previous, self.days, self.lines = previous, days, lines
+        self.name = f"heatwave-{params.method_version}-{baseline}"
+        self.inputs = _inputs(lines, days)
+        self.folder = folder / "runs" / ".building"
+        shutil.rmtree(self.folder, ignore_errors=True)
+        (self.folder / "days").mkdir(parents=True)
+        self.states: dict[str, dict] = {}
+        self.rows: list[dict] = []
+
+    def near(self, i: int) -> list[dict]:
+        """The inputs that can change day ``i``."""
+        return self.inputs[max(0, i - REACH_DAYS) : i + REACH_DAYS + 1]
+
+    def add(self, i: int, held: dict, content: bytes | None) -> None:
+        """Put a stored day into the run. ``content`` is None for a file that is the published
+        one."""
+        name = self.days[i].isoformat()
+        near = self.near(i)
+        self.states[name] = {"sha256": held["sha256"], "state_sha": held["state_sha"]}
+        target = self.folder / "days" / f"{name}.npz"
+        if self.previous.manifest["days"].get(name, {}).get("sha256") == held["sha256"]:
+            target.hardlink_to(self.previous.folder / "days" / f"{name}.npz")
+        else:
+            _write(target, content)
+        self.rows.append(
+            {
+                "day": self.days[i],
+                "product_state": _product_state(near),
+                "file_name": f"{self.name}-{name}.npz",
+                "sha256": held["sha256"],
+                "size_bytes": held["size_bytes"],
+                "retrieved_at": _retrieved(
+                    self.lines, [date.fromisoformat(n["day"]) for n in near]
+                ),
+                "area_km2": held["area_km2"],
+                "share_percent": held["share_percent"],
+            }
+        )
+
+
 def detect(
     root: Path,
     baseline: str,
@@ -288,9 +581,12 @@ def detect(
     *,
     through: date | None = None,
     rebuild: bool = False,
+    full: bool = False,
+    lag_days: int = resume.LAG_DAYS,
 ) -> dict:
     """Detect from ``params.detect_from`` through ``through`` and publish. ``written`` in the
-    returned summary is the database rows inserted, changed or deleted."""
+    returned summary is the database rows inserted, changed or deleted, ``mode`` whether the days
+    before the stored state were taken from it or computed again, and ``why``."""
     unset = [
         name for name, value in asdict(params).items() if value is None and name != "event_opening"
     ]
@@ -306,146 +602,81 @@ def detect(
         raise Refused(f"{held} is published, after {through}; --rebuild takes days away")
 
     days = cells.day_list(params.detect_from, through)
-    inp = cells.inputs(root, days)
+    lines = clim._manifest(root, days)
     thr_set = cells.thresholds(root, baseline)
-    flags = cells.flags(inp, thr_set, block=BLOCK)
+    # The index of the day whose state this run keeps for the next; too early a day keeps none.
+    keep = len(days) - 1 - max(lag_days, resume.WINDOW_DAYS)
+    if keep < (params.show_from - params.detect_from).days:
+        keep = -1
+    ocean = _ocean(thr_set, through)
+    key = {
+        "code": resume.code_key(),
+        "method_version": params.method_version,
+        "params": _record(params),
+        "threshold_set": [thr_set.folder.name, _sha(_json(thr_set.files))],
+        "places": resume.places_record(ocean.places, ocean.without_state),
+    }
+    if full or rebuild:
+        found = f"--{'full' if full else 'rebuild'} was given"
+    else:
+        found = _stored(previous, params, key, days, lines, keep)
+    if isinstance(found, str):
+        scan, done, why = resume.Scan.empty(params, ocean.sea.size), -1, found
+        mode, flags_from, read_from = "full", 0, 0
+    else:
+        scan, done = found
+        mode, why = "incremental", f"the stored state of {days[done]} fits"
+        flags_from = max(0, done + 1 - resume.WINDOW_DAYS)
+        read_from = max(0, min(flags_from, done + 1 - params.lead_in_days))
+    measure.say(f"{baseline}: {mode} run, {why}; computing {len(days) - 1 - done} day(s)")
 
-    shape = inp.sea.shape
-    width = shape[1]
-    sea = np.flatnonzero(inp.sea)
-    everywhere = np.ones(sea.size, dtype=bool)
-    thr = _Thresholds(thr_set, sea)
-    row_area = patches.cell_area_km2(shape)
-    area = row_area[sea // width]
-    lat = -90 + (sea // width + 0.5) * 180 / shape[0]
-    in_band = (lat > params.share_south) & (lat < params.share_north)
-    band_km2 = area[in_band].sum()
+    inp = cells.inputs(root, days[read_from:])
+    if not np.array_equal(inp.sea, ocean.sea_grid):
+        raise clim.InputError({"ocean mask differs from the thresholds'": [days[read_from]]})
+    # A run reads and checks only the files it computes from: the others are those of the state.
+    lines = lines | inp.lines
+    window = cells.Inputs(root, days[flags_from:], inp.sea, inp.lines)
+    flags = cells.flags(window, thr_set, block=BLOCK)
 
-    places, no_state = [], []
-    for place_id, (lon, plat) in read_places().items():
-        found = nearest_sea(inp.sea, lon, plat, PLACE_REACH_KM)
-        if found is None:
-            no_state.append(place_id)
-        else:
-            cell, km = found
-            places.append(Place(place_id, cell, round(km, 3), int(np.searchsorted(sea, cell))))
-    place_state = np.zeros((len(days), len(places)), dtype=np.uint8)
-    place_hits: dict[tuple[int, str], list[date]] = {}
-
-    inputs = [{key: inp.lines[d][key] for key in ("day", "file", "sha256", "state")} for d in days]
-    staging = folder / "runs" / ".building"
-    shutil.rmtree(staging, ignore_errors=True)
-    states: dict[str, dict] = {}
-    detection_days: list[dict] = []
-    tracker = tracking.Tracker(params)
-    tracks: dict[int, _Track] = {}
-    recent: deque = deque(maxlen=params.lead_in_days)
-    day_rows: list[tuple] = []
+    building = _Building(folder, previous, params, baseline, days, lines)
+    tracker, tracks = scan.tracker, scan.tracks
     shares_with: dict = {}
     codes: dict[str, int] = {}
-    before = np.zeros(sea.size, dtype=np.uint8)
-    gap = params.min_gap_degc
-    small: dict[int, np.ndarray] = {}
+    for i in range(done + 1):
+        if days[i] >= params.show_from:
+            building.add(i, scan.days[days[i].isoformat()], None)
+    # The numbering up to the stored state is the published run's, so its events share with the
+    # tracks of those days what the tracks themselves hold.
+    for no, event_id in previous.tracks.items() if done >= 0 else ():
+        if scan.cell_days.get(no):
+            shares_with[no, codes.setdefault(event_id, len(codes) + 1)] = scan.cell_days[no]
+    recent: deque = deque(maxlen=params.lead_in_days)
+    for day in days[max(0, done + 1 - params.lead_in_days) : done + 1]:
+        mean, p90 = ocean.thr.day(day)
+        sst = inp.sst(day).ravel()[ocean.sea]
+        recent.append((day, sst, mean, p90, _error(inp, day).ravel()[ocean.sea]))
 
-    for i, day in enumerate(days):
-        sst = inp.sst(day).ravel()[sea]
-        err = _error(inp, day).ravel()[sea]
-        mean, p90 = thr.day(day)
-        state = cells.state_grid(flags[i], sst, mean, p90, everywhere, gap)
-        doy = hm.day_of_year(day)
-        if doy not in small:
-            small[doy] = hm.category(p90 + 100, mean, p90, gap) == 0
-        own = np.where((state >= 1) & (state <= 4), state, 0).astype(np.uint8)
-        # A gap day has no category of its own: it keeps the day before's.
-        carried = np.where((state == cells.STATE_GAP_DAY) & ~small[doy], before, 0)
-        before = np.where(carried > 0, carried, own).astype(np.uint8)
-
-        mask = np.zeros(inp.sea.size, dtype=bool)
-        mask[sea] = before >= params.event_min_category
-        mask = mask.reshape(shape)
-        if params.event_opening:
-            mask = measure.opened(mask) & inp.sea
-        areas = patches.label(mask, params.connectivity)
-        born_after = len(tracker.tracks)
-        numbers = tracker.step(day, areas).ravel()
-
-        idx = np.flatnonzero(numbers)
-        at = np.searchsorted(sea, idx)
-        uniq, of = np.unique(numbers[idx], return_inverse=True)
-        weight = row_area[idx // width]
-        size = np.bincount(of, weight, uniq.size)
-        anomaly = _means(of, weight, (sst - mean)[at].astype(np.float64), uniq.size)
-        threshold = _means(of, weight, (p90 - mean)[at].astype(np.float64), uniq.size)
-        error = _means(of, weight, err[at].astype(np.float64), uniq.size)
-        counts = np.bincount(of * 8 + state[at], minlength=8 * uniq.size).reshape(uniq.size, 8)
-        up = counts[:, 1:5].cumsum(axis=1)
-        median = np.where(up[:, -1], 1 + np.argmax(up >= ((up[:, -1:] + 1) // 2), axis=1), 0)
-
-        for k, no in enumerate(uniq.tolist()):
-            track = tracks.setdefault(no, _Track())
-            if anomaly[k] > track.peak_anomaly:
-                track.peak_anomaly, track.peak_on = float(anomaly[k]), day
-                track.severity = int(median[k]) or None
-            if size[k] >= params.min_peak_area_km2 and size[k] > track.largest:
-                members = idx[of == k]
-                track.largest = float(size[k])
-                track.shape = patches.centre_and_box(*np.divmod(members, width), shape)
-            if no > born_after:
-                _lead_in(track, at[of == k], recent, area, params.show_from)
-
+    kept = None
+    if done >= 0 and keep == done:
+        kept = resume.dump(scan, key | {"day": days[keep].isoformat()}, params.show_from)
+    for i in range(done + 1, len(days)):
+        day, flag = days[i], flags[i - flags_from]
+        state, numbers = _scan_day(ocean, params, scan, i, day, flag, inp, recent)
         if day >= params.show_from:
-            day_rows.append((day, uniq, anomaly, threshold, size, error))
-        recent.append((day, sst, mean, p90, err))
-
-        place_state[i] = state[[p.at for p in places]]
-        for p in places:
-            no = int(numbers[p.cell])
-            if no:
-                hit = place_hits.setdefault((no, p.place_id), [day, day])
-                hit[1] = day
-
-        if day < params.show_from:
-            continue
-        flagged = flags[i] & in_band
-        near = inputs[max(0, i - REACH_DAYS) : i + REACH_DAYS + 1]
-        key = _sha(_json(near))
-        grid = np.zeros(inp.sea.size, dtype=np.uint8)
-        grid[sea] = state
-        out = io.BytesIO()
-        np.savez_compressed(
-            out,
-            state=grid.reshape(shape),
-            track=numbers.reshape(shape).astype(np.int32),
-            inputs=np.array(key),
-        )
-        content = out.getvalue()
-        name = day.isoformat()
-        states[name] = {"sha256": _sha(content), "state_sha": _sha(grid.tobytes())}
-        target = staging / "days" / f"{name}.npz"
-        if previous.manifest["days"].get(name, {}).get("sha256") == states[name]["sha256"]:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.hardlink_to(previous.folder / "days" / f"{name}.npz")
-        else:
-            _write(target, content)
-        detection_days.append(
-            {
-                "day": day,
-                "product_state": _product_state(near),
-                "file_name": f"heatwave-{params.method_version}-{baseline}-{name}.npz",
-                "sha256": states[name]["sha256"],
-                "size_bytes": len(content),
-                "retrieved_at": _retrieved(inp, [date.fromisoformat(n["day"]) for n in near]),
-                "area_km2": float(area[flagged].sum()),
-                "share_percent": float(100 * area[flagged].sum() / band_km2),
-            }
-        )
-        if name in previous.manifest["days"]:
-            _shared(shares_with, numbers.astype(np.int64), previous.event_grid(name, codes))
+            name = day.isoformat()
+            content, scan.days[name] = _day_file(
+                ocean, params, flag, state, numbers, building.near(i)
+            )
+            building.add(i, scan.days[name], content)
+            if name in previous.manifest["days"]:
+                _shared(shares_with, numbers.astype(np.int64), previous.event_grid(name, codes))
+        if i == keep:
+            kept = resume.dump(scan, key | {"day": day.isoformat()}, params.show_from)
         if (i + 1) % 100 == 0 or i + 1 == len(days):
             measure.say(f"{baseline}: day {i + 1}/{len(days)}, {len(tracker.tracks)} tracks")
 
     if not rebuild:
-        _guard(previous, inputs, states, params)
+        _guard(previous, building.inputs, building.states, params)
 
     stored = sorted(
         (tracker.tracks[no].started, no)
@@ -457,9 +688,10 @@ def detect(
     ids |= _new_ids(baseline, taken, [(s, no) for s, no in stored if no not in ids])
 
     events = _events(
-        params, baseline, inp, thr_set, tracker, tracks, ids, stored, day_rows, through, folder
-    )
-    for row in detection_days:
+        params, baseline, lines, thr_set, tracker, tracks, ids, stored, scan.day_rows, through,
+        folder,
+    )  # fmt: skip
+    for row in building.rows:
         row["events_open"] = sum(
             e["started_on"] <= row["day"] <= tracker.tracks[e["no"]].last for e in events
         )
@@ -469,40 +701,34 @@ def detect(
         "params": _record(params),
         "threshold_set": thr_set.folder.name,
         "through": through.isoformat(),
-        "inputs": inputs,
-        "days": states,
-        "places_without_state": no_state,
+        "inputs": building.inputs,
+        "days": building.states,
+        "places_without_state": ocean.without_state,
     }
     documents = {
         "manifest.json": _json(manifest),
         "tracks.json": _json({str(no): ids[no] for _, no in stored}),
     }
-    for name, content in documents.items():
-        _write(staging / name, content)
-    digest = _sha(b"".join(documents.values()))[:12]
-    target = folder / "runs" / digest
-    if target.exists():
-        shutil.rmtree(staging)
-    else:
-        staging.rename(target)
-    _write(folder / "current.json", _json({"run": digest}))
+    _name_run(folder, building.folder, documents, kept)
 
-    newest = {p.place_id: _place_row(p, j, days, flags, place_state) for j, p in enumerate(places)}
+    # A stored state lies at least a window before the newest day, so a day was computed: ``state``
+    # is the newest day's.
+    newest = [_place_row(p, days, scan.since, scan.high, state) for p in ocean.places]
     written = publish.publish(
         publish.Run(
             method_version=params.method_version,
             baseline=baseline,
             through=through,
-            lines={d: inp.lines[d] for d in days if d >= params.show_from},
-            days=detection_days,
+            lines={d: lines[d] for d in days if d >= params.show_from},
+            days=building.rows,
             events=events,
             event_places=[
                 (ids[no], place_id, first, last)
-                for (no, place_id), (first, last) in place_hits.items()
+                for (no, place_id), (first, last) in scan.place_hits.items()
                 if no in ids
             ],
-            places=list(newest.values()),
-            counterparts=_counterparts(root, params, baseline, _Published(folder)),
+            places=newest,
+            counterparts=_counterparts(root, params, baseline, _Published(folder), full or rebuild),
             bbox=f"-180,{params.share_south:g},180,{params.share_north:g}",
         )
     )
@@ -510,48 +736,76 @@ def detect(
     shown = through - timedelta(days=params.final_lag_days)
     return {
         "baseline": baseline,
+        "mode": mode,
+        "why": why,
+        "computed_days": len(days) - 1 - done,
         "through": through.isoformat(),
         "written": written,
-        "days": len(detection_days),
+        "days": len(building.rows),
         "share_percent": next(
-            (r["share_percent"] for r in detection_days if r["day"] == shown), None
+            (r["share_percent"] for r in building.rows if r["day"] == shown), None
         ),
         "share_day": shown.isoformat(),
         "events": len(events),
         "events_open": sum(e["ended_on"] is None for e in events),
-        "places": len(places),
-        "places_in_heatwave": sum(r["started_on"] is not None for r in newest.values()),
-        "places_on_land": {p.place_id: p.offset_km for p in places if p.offset_km},
-        "places_without_state": no_state,
+        "places": len(ocean.places),
+        "places_in_heatwave": sum(r["started_on"] is not None for r in newest),
+        "places_on_land": {p.place_id: p.offset_km for p in ocean.places if p.offset_km},
+        "places_without_state": ocean.without_state,
     }
+
+
+def _name_run(folder: Path, staging: Path, documents: dict[str, bytes], kept: bytes | None) -> None:
+    """Rename the run into place under its checksum and name it in ``current.json``."""
+    for name, content in documents.items():
+        _write(staging / name, content)
+    if kept is not None:
+        _write(staging / resume.FILE, kept)
+    digest = _sha(b"".join(documents.values()))[:12]
+    target = folder / "runs" / digest
+    if target.exists():
+        if kept is not None:
+            _write(target / resume.FILE, kept)
+        shutil.rmtree(staging)
+    else:
+        staging.rename(target)
+    _write(folder / "current.json", _json({"run": digest}))
+    # Only the published run's state is ever read.
+    for other in (folder / "runs").glob(f"*/{resume.FILE}"):
+        if other.parent != target:
+            other.unlink()
 
 
 def _product_state(lines: Sequence[dict]) -> str:
     return "final" if all(line["state"] == "final" for line in lines) else "preliminary"
 
 
-def _retrieved(inp: cells.Inputs, days: Sequence[date]) -> datetime:
+def _retrieved(lines: dict[date, dict], days: Sequence[date]) -> datetime:
     """The newest of the inputs' own times: nothing is retrieved to build a derived file."""
-    return max(datetime.fromisoformat(inp.lines[d]["retrieved_at"]) for d in days)
+    return max(datetime.fromisoformat(lines[d]["retrieved_at"]) for d in days)
 
 
 def _lead_in(
-    track: _Track, at: np.ndarray, recent: deque, area: np.ndarray, show_from: date
+    born: list[resume.Track],
+    of: np.ndarray,
+    at: np.ndarray,
+    recent: deque,
+    area: np.ndarray,
+    show_from: date,
 ) -> None:
-    """The days before a new track, over its first cells, from ``show_from`` on."""
+    """The days before each new track, over its first cells, from ``show_from`` on. ``of`` is the
+    place in ``born`` of the track of each cell of ``at``."""
+    if not born:
+        return
     weight = area[at]
-    of = np.zeros(at.size, dtype=np.int64)
     for day, sst, mean, p90, err in recent:
         if day < show_from:
             continue
-        track.lead.append(
-            (
-                day,
-                float(_means(of, weight, (sst - mean)[at].astype(np.float64), 1)[0]),
-                float(_means(of, weight, (p90 - mean)[at].astype(np.float64), 1)[0]),
-                _optional(_means(of, weight, err[at].astype(np.float64), 1)[0]),
-            )
-        )
+        anomaly = _means(of, weight, (sst - mean)[at].astype(np.float64), len(born))
+        threshold = _means(of, weight, (p90 - mean)[at].astype(np.float64), len(born))
+        error = _means(of, weight, err[at].astype(np.float64), len(born))
+        for k, track in enumerate(born):
+            track.lead.append((day, float(anomaly[k]), float(threshold[k]), _optional(error[k])))
 
 
 def _match(
@@ -576,7 +830,7 @@ def _match(
 
 
 def _events(
-    params, baseline, inp, thr_set, tracker, tracks, ids, stored, day_rows, through, folder
+    params, baseline, lines, thr_set, tracker, tracks, ids, stored, day_rows, through, folder
 ) -> list[dict]:
     """Each stored event's row, day rows and evidence, its evidence file written."""
     own: dict[int, list] = {no: [] for _, no in stored}
@@ -634,7 +888,7 @@ def _events(
             "merged_into": ids.get(track.merged_into),
             "split_from": ids.get(track.split_from),
         }
-        used = [inp.lines[d] for d in cells.day_list(first, track.last)]
+        used = [lines[d] for d in cells.day_list(first, track.last)]
         content = _json(
             row
             | {
@@ -657,7 +911,7 @@ def _events(
             "sha256": _sha(content),
             "size_bytes": len(content),
             "product_state": _product_state(used),
-            "retrieved_at": _retrieved(inp, cells.day_list(first, track.last)),
+            "retrieved_at": _retrieved(lines, cells.day_list(first, track.last)),
             "period_start": first,
             "period_end": track.last,
             "bbox": f"{min_lon:g},{min_lat:g},{max_lon:g},{max_lat:g}",
@@ -666,22 +920,20 @@ def _events(
     return out
 
 
-def _place_row(place: Place, j: int, days: list, flags: np.ndarray, states: np.ndarray) -> dict:
-    """The place's cell on the newest day, and the spell it is in then."""
-    hot = flags[:, place.at]
-    newest = len(days) - 1
-    start = newest + 1
-    while start > 0 and hot[start - 1]:
-        start -= 1
-    own = [int(s) for s in states[start:, j] if 1 <= s <= 4]
-    today = int(states[newest, j]) if hot[newest] else 0
+def _place_row(
+    place: Place, days: list, since: np.ndarray, high: np.ndarray, state: np.ndarray
+) -> dict:
+    """The place's cell on the newest day, and the spell it is in then. ``state`` is that day's on
+    the sea cells."""
+    start = int(since[place.at])
+    today = int(state[place.at]) if start >= 0 else 0
     return {
         "place_id": place.place_id,
-        "as_of": days[newest],
-        "started_on": days[start] if start <= newest else None,
-        "days": newest + 1 - start,
+        "as_of": days[-1],
+        "started_on": days[start] if start >= 0 else None,
+        "days": len(days) - start if start >= 0 else 0,
         "category": today if 1 <= today <= 4 else None,
-        "highest_category": max(own, default=None),
+        "highest_category": int(high[place.at]) or None,
         "offset_km": place.offset_km,
     }
 
@@ -774,6 +1026,7 @@ def parse(argv: Sequence[str]) -> argparse.Namespace:
     p.add_argument("--baseline", required=True, choices=tuple(clim.BASELINES))
     p.add_argument("--through", type=date.fromisoformat, help="the newest listed day when left out")
     p.add_argument("--rebuild", action="store_true", help="publish changes to old days")
+    p.add_argument("--full", action="store_true", help="compute every day, not from stored state")
     p.add_argument("--check", action="store_true", help="check what is published; write nothing")
     ns = p.parse_args(list(argv))
     ns.command = "heatwave-detect"
@@ -786,7 +1039,17 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
     summary: dict = {}
 
     def work(through: date) -> int:
-        summary.update(detect(root, args.baseline, params, through=through, rebuild=args.rebuild))
+        summary.update(
+            detect(
+                root,
+                args.baseline,
+                params,
+                through=through,
+                rebuild=args.rebuild,
+                full=args.full,
+            )
+        )
+        obs.mode(summary["mode"], summary["why"])
         return summary["written"]
 
     try:

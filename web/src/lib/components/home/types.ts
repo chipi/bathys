@@ -23,7 +23,16 @@ export interface Way {
 	count?: string;
 }
 
+// The still picture of our Globe beside the opening words; `caption` says what day it shows.
+export interface Still {
+	src: string;
+	caption: string;
+}
+
 export interface HomeView {
+	still?: Still;
+	// Whether the Sources page has its citations to link to.
+	cited: boolean;
 	suggestions: Suggestion[];
 	pieces: Piece[];
 	ways: Way[];

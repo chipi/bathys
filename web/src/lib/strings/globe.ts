@@ -63,6 +63,9 @@ export const globe = {
 			gebco: 'GEBCO',
 			nasa: 'NASA Earth Observatory',
 			eox: 'EOxCloudless',
+			// EOX asks for these words on the map itself; a compact layout may keep the short name.
+			eoxFull:
+				'EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)',
 			emodnet: 'EMODnet',
 			osm: '© OpenStreetMap contributors',
 			cesium: 'CesiumJS'

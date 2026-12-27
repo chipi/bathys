@@ -9,13 +9,15 @@ import {
 } from '#lib/address.ts';
 import { catalogueAddress, KINDS } from '#lib/components/atlas/kinds.ts';
 import { served } from '#lib/components/atlas/routes.ts';
+import { isDrawn } from '#lib/components/science/types.ts';
 import { atlas } from '#lib/strings/atlas.ts';
+import { shell } from '#lib/strings/shell.ts';
 import { stories as storyWords } from '#lib/strings/stories.ts';
 import { content, type Entry, type EntryKind, type Source } from './content';
 import { featureArticles, scienceSections, type ScienceArticle } from './editorial';
 import { told } from '../../routes/stories/views.server';
 import { files, single } from './files';
-import { graphic, picture, type Graphic, type Picture } from './media';
+import { graphic, picture, STILL, type Graphic, type Picture } from './media';
 import { release } from './release';
 
 export interface Page {
@@ -247,8 +249,8 @@ function scienceUses(u: Uses) {
 			}
 		}
 		for (const { fig } of article.parts ?? []) {
-			// The year and below-the-surface diagrams are drawn by the page and name no picture.
-			if (fig && fig !== 'year' && fig !== 'below') {
+			// A diagram drawn by the page names no picture.
+			if (fig && !isDrawn(fig)) {
 				u.use(article.figs?.[fig]?.picture, on, 'graphics');
 			}
 		}
@@ -315,8 +317,13 @@ function cited(): Cited[] {
 	}));
 }
 
+function homeUses(u: Uses) {
+	u.use(STILL, page(shell.home, '/'));
+}
+
 export function manifests(): Manifests {
 	const u = uses();
+	homeUses(u);
 	atlasUses(u);
 	featureUses(u);
 	scienceUses(u);

@@ -3,6 +3,7 @@
 	import BelowDiagram from './BelowDiagram.svelte';
 	import Explainer from './Explainer.svelte';
 	import type { PartView } from './types.ts';
+	import WeeksDiagram from './WeeksDiagram.svelte';
 	import YearDiagram from './YearDiagram.svelte';
 
 	let { part }: { part: PartView } = $props();
@@ -59,6 +60,8 @@
 		<YearDiagram alt={part.figure.alt} caption={part.figure.caption} />
 	{:else if part.figure?.type === 'below'}
 		<BelowDiagram alt={part.figure.alt} caption={part.figure.caption} />
+	{:else if part.figure?.type === 'weeks'}
+		<WeeksDiagram alt={part.figure.alt} caption={part.figure.caption} />
 	{:else if part.figure?.type === 'explainer'}
 		<Explainer figure={part.figure} />
 	{/if}

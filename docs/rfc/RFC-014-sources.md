@@ -1,6 +1,6 @@
 # RFC-014 — Sources: each dataset, what is fetched, how often, into which table
 
-> **Status** · Draft v0.14  
+> **Status** · Draft v0.15  
 > **TA anchor** · TA §components/ocean-extension · TA §components/raw-store · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/dataset-snapshot · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-011](RFC-011-tiles.md), [RFC-017](RFC-017-the-spike.md), [ADR-011](../adr/ADR-011-v1-scope.md)  
 > **Closes into** · ADR (pending)  
@@ -341,7 +341,12 @@ a convention or an input is a new version.
 **A cell in heatwave.** A cell is in heatwave from its first day above the threshold, once it has stayed above for
 five days. A gap of two days or less, followed by another spell of five days or more, joins the two into one.
 Spells join in a chain, as in Oliver's code. Because a day qualifies only afterwards, and a gap closes only
-afterwards, each run recomputes the last days, so an event starts before the day it is detected.
+afterwards, a new day changes the days before it, and an event starts before the day it is detected.
+
+**What a new day can change.** The flag of a day depends on the days up to 6 away: a gap of two days, then the five
+days above the threshold that make the spell beyond it. A run therefore goes on from a state stored behind the
+newest day, computes the days after it, and publishes what a run over every day publishes (TA
+§components/ocean-extension).
 
 **From cells to an event.** On each day, cells in heatwave that touch by an
 edge or a corner, across the antimeridian too, form one area. An area below a
@@ -560,6 +565,8 @@ events a day at several minimum areas and the measured size of the grids.
 
 ## Changelog
 
+- v0.15 · 2026-12-27 · A run goes on from a stored state: what a new day can change, and that the result is that of
+  a run over every day.
 - v0.14 · 2026-12-26 · V1's three heatwave layers (D175): the share with every heatwave, a week back and in
   `ocean_detection_day` (D163); the strong areas; each place's own cell. "Open" is alive on the shown day.
 - v0.13 · 2026-12-26 · The Argo credit: the programme's sentence and the DOI, CC BY 4.0 (D130, and the owner's

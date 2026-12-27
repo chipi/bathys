@@ -9,6 +9,14 @@
 		"It tests a page.",
 		"It says nothing true."
 	],
+	"figs": {
+		"weeks": {
+			"alt": "A made-up description of the made-up weeks.",
+			"marks": [],
+			"keys": [],
+			"caption": "A made-up caption under the made-up weeks."
+		}
+	},
 	"parts": [
 		{
 			"h": "Part 1",
@@ -20,7 +28,8 @@
 			"h": "Part 2",
 			"ps": [
 				"A made-up paragraph, number 2."
-			]
+			],
+			"fig": "weeks"
 		},
 		{
 			"h": "Part 3",

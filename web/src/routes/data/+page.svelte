@@ -4,7 +4,7 @@
 	import { shortDay } from '#lib/components/ui/format.ts';
 	import StateMark from '#lib/components/ui/StateMark.svelte';
 	import { data as words, globe, live as liveWords } from '#lib/strings/index.ts';
-	import { sourcesLine, type ShownDataset } from './snapshot.ts';
+	import { citeId, sourcesLine, type ShownDataset } from './snapshot.ts';
 
 	const text = words.sources;
 	const maps = globe.credits;
@@ -135,6 +135,15 @@
 		<p><button type="button" class="retry" onclick={() => attempt++}>{liveWords.retry}</button></p>
 	{/if}
 
+	{#if whole}
+		<section class="citations" id="cite" aria-labelledby="cite-h">
+			<h2 id="cite-h">{text.cite}</h2>
+			{#each data.snapshot as entry (JSON.stringify([entry.provider, entry.dataset_id]))}
+				<p id={citeId(entry.dataset_id)}>{entry.credit_text}</p>
+			{/each}
+		</section>
+	{/if}
+
 	<!-- Every provider's wording in full; the Globe names each and links here. -->
 	<section class="basemap" aria-labelledby="basemap-h">
 		<h2 id="basemap-h">{maps.heading}</h2>
@@ -153,11 +162,13 @@
 </main>
 
 <style>
+	.citations,
 	.basemap {
 		margin-block-start: 32px;
 		overflow-wrap: anywhere;
 		font-size: 0.85rem;
 	}
+	.citations h2,
 	.basemap h2 {
 		font-size: 1.3rem;
 		margin-block-end: 8px;

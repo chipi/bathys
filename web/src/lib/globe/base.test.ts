@@ -25,7 +25,10 @@ describe('the base map of the kept tiles', () => {
 		expect(readManifest(manifest)?.credits).toEqual([
 			{ text: 'GEBCO', href: '/data#map-gebco' },
 			{ text: 'NASA Earth Observatory', href: '/data#map-nasa' },
-			{ text: 'EOxCloudless', href: '/data#map-eox' },
+			{
+				text: 'EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)',
+				href: '/data#map-eox'
+			},
 			{ text: 'EMODnet', href: '/data#map-emodnet' },
 			{ text: '© OpenStreetMap contributors', href: 'https://www.openstreetmap.org/copyright' }
 		]);

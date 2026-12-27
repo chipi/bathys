@@ -1,6 +1,6 @@
 # UXS-003 — The shell and the Science Lens
 
-> **Status** · Draft v0.11 · 2026-12-27  
+> **Status** · Draft v0.12 · 2026-12-27  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/mockup.js`, `base.css`, `flavors.css`,
 > read on the pages of `web/mockup/`)  
 > **IA anchor** · IA §topbar-patterns/global-bar · IA §topbar-patterns/mobile-bottom-bar · IA §shell-regions ·
@@ -117,7 +117,7 @@ Below 900px
 | Search results | Grouped by kind. A group's name in capitals, 0.72rem, letter-spaced 0.08em, `--muted`. Search is full text (D27). A result is two lines, name over a `--muted` 0.82rem description, radius 10px, and no line of the text around the found words; a name of an Atlas kind carries its kind dot. Group order in the mock-up: Places, Migration, Species, Research assets, Missions and events, Organizations, Science, Data sources, Glossary, Pages. |
 | Evidence marker | A 24px circle with an `--accent` border and an "i", beside the value it explains. |
 | Evidence drawer | From 900px the right edge, 420px wide, full height; below, the bottom edge, at most 70% of the screen high. `--drawer-bg`, one hairline on its open side, a shadow, no scrim, a 44px close button. Title "Evidence", then Claim, Observation (mono 0.82rem) and Source as three steps on a vertical hairline, each with an amber dot. The provider's error estimate is shown here and nowhere else (D36); its row is not drawn. |
-| Footer | On every page but the Globe. A top hairline, padding 48px by `--gutter`, `--muted` 0.86rem. First a line in the display family, `--ink`, 1.2rem, at most 42 characters wide: "Bathys follows the ocean from the surface to the seabed, with the source of every number." Then "Text and illustrations CC BY 4.0 · code MIT · provider data stays with its providers." Then two rows of links, each wrapping where the screen is narrow, 22px apart: "Sources and credits", "Credits", "Colophon", "Library"; and "About this project", "Privacy", "Source code ↗", the last a link that leaves Bathys, spoken as one. Below 900px each link is at least 44px to touch. One footer on every device. Lines at most 72 characters wide. |
+| Footer | On every page but the Globe. A top hairline, padding 48px by `--gutter`, `--muted` 0.86rem. First a line in the display family, `--ink`, 1.2rem, at most 42 characters wide: "Bathys follows the ocean from the surface to the seabed, with the source of every number." Then "Text and illustrations CC BY 4.0 · code MIT · maps and data stay under their providers’ terms." Then two rows of links, each wrapping where the screen is narrow, 22px apart: "Sources and credits", "Credits", "Colophon", "Library"; and "About this project", "Privacy", "Source code ↗", the last a link that leaves Bathys, spoken as one. Below 900px each link is at least 44px to touch. One footer on every device. Lines at most 72 characters wide. |
 | Privacy choice | On `/privacy`, under "Visits", only where visits are counted: a line saying whether this browser is counted, and a pill button at least 44px high, hairline `--rule` border, "Do not count my visits" or "Count my visits again". Drawn in the browser, not without scripts. Where the browser allows no storage, the line says so and there is no button (ADR-021). |
 
 The footer carries no "Spot an error?" link: the report link is not in V1 (D9). The mock-up's closing
@@ -269,6 +269,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.12 · 2026-12-27 · The footer's licence line says maps and data stay under their providers' terms, after the
+  providers' terms were read for renders of the Globe.
 - v0.11 · 2026-12-27 · The Privacy page's choice not to be counted (ADR-021). Checked on a built page with counting on, not
   against the mock-up, which has none.
 - v0.10 · 2026-12-26 · A live value's source is the short name the dataset's record holds (D206).

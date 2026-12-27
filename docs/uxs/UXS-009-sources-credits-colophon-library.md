@@ -1,6 +1,6 @@
 # UXS-009 — Sources and credits, Credits, Colophon and Library
 
-> **Status** · Draft v0.9 · 2026-12-26  
+> **Status** · Draft v0.10 · 2026-12-27  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/sources.html`, `credits.html`,
 > `colophon.html`, `library.html`, `prov.js`, `mockup.js`, `base.css`, `flavors.css`, and the records in `data/`)  
 > **IA anchor** · IA §surfaces/data · IA §url-structure · IA §shell-regions · IA §shared-tokens  
@@ -93,6 +93,8 @@ All four pages are centred, up to 1240px, with `--gutter` at each side and 72px 
 │ ────────────────────────────────────────────────────────────── │
 │ name     …          …         daily     date        provider   │
 │ licences read on …                                             │
+│ How each dataset is cited                                      │
+│ citation, one paragraph for each dataset                       │
 │ Reuse a chart                                                  │
 │ ┌──── chart ─────────────┐   Citation   …                      │
 │ │ caption                │   Image      PNG · SVG              │
@@ -106,11 +108,12 @@ All four pages are centred, up to 1240px, with `--gutter` at each side and 72px 
 | Source table | Six columns with a dataset snapshot: Source, Provider, Licence, Cadence, Freshness, Get it. Three without one: Source, Provider, Freshness. Headings in capitals 0.7rem weight 600 `--muted`, letter-spaced 0.1em, on one line each, over the table head rule. Cells 0.9rem, 11px above and below, aligned to the top, over the table hairline. The source name is weight 600 and does not wrap from 700px; below it wraps in a column 58% of the screen wide, and every other column is at least 9rem. Cadence and freshness are mono. "Get it" is a link to the provider. |
 | Table on a narrow screen | The table keeps its columns and scrolls sideways inside itself. Below 700px its right edge fades over 36px. |
 | Table stamp | One line in the stamp style under the table, saying when the licences were read. No "sample" mark. |
+| Citations | Under the table and before the base map's wordings, only with a dataset snapshot: the heading "How each dataset is cited" at 1.3rem, then one paragraph for each dataset the table lists from the snapshot, in the table's order, at 0.85rem, 32px below what stands above. Each is the provider's citation in full, as plain text, its DOIs included and not linked. The section's id is `cite`; a paragraph's is `cite-` and the dataset's id in lower case, each run of other characters a hyphen. Nothing of a dataset whose terms are not read is printed (D236). |
 | Reuse a chart | 56px below the table, on the panel light. Heading 1.5rem, one sentence in `--muted` at most 64 characters wide, then 18px and the kit. |
 | Kit | Two equal columns from 900px, one below; 28px apart. Left, the chart 120px high (line in `--chart`, fill in `--chart-fill`, a dashed zero line in `--muted`, a dot on the last day) with its caption in the stamp style. Right, three fact rows. |
 | Fact row | Label in `--muted` 0.86rem in a column of 38% and at least 7rem, value beside it; 9px above and below, a table hairline over each. Citation is mono. Image offers the chart as PNG and SVG. Credit names the chart's licence and the data's provider. No row offers data. |
 
-A row stands in the table only for a source whose terms are read.
+A row stands in the table, and a citation under it, only for a source whose terms are read.
 
 ### Credits, Colophon and Library: the shared frame
 
@@ -201,6 +204,8 @@ Static appearance per state. No timing and no transitions.
 
 - [ ] With a dataset snapshot, every dataset in the table has a provider, a licence, a cadence, a freshness date and a
   link that leaves for the provider.
+- [ ] With a dataset snapshot, every dataset listed from it has its citation in full under the table, and no dataset
+  whose terms are not read has one; without a snapshot the page has no citation section (D236).
 - [ ] No row carries "to verify", "terms unclear" or a "sample" mark.
 - [ ] No page offers data to download, API documentation, or an error-report link or form.
 - [ ] Every image on Credits has a title, an author, a licence, what was changed and every page it is used on.
@@ -225,6 +230,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 - The Sources page (`/data`) fills its table from route 21 in the browser. Without a dataset snapshot, and none is
   committed, it has three columns and a shorter opening line. Freshness is the state mark with "to" and the end of the
   period held, or "retrieved" and a date. With no row it says the list of datasets is not available yet.
+- Without a dataset snapshot the Sources page prints no citation. The made-up sample holds no snapshot, so a sample
+  build shows none. The dataset's name under Home's picture leads to `/data#cite` only where the section is there.
 - The Sources page has no table stamp and no "Reuse a chart".
 - Credits lists no dataset.
 - Credits, Colophon and Library are generated from the content.
@@ -235,6 +242,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.10 · 2026-12-27 · The Sources page prints each cleared dataset's citation under its table (D236). The section is
+  not drawn in the mock-up.
 - v0.9 · 2026-12-26 · The Library shows no check date and no phrase about one (D211).
 - v0.8 · 2026-12-26 · The photographer's own photographs: all rights reserved, a section of Credits with its
   sentence, and a Photographs section on the Colophon (D202). Not verified against a prototype.

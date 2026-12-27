@@ -17,6 +17,11 @@ export interface Picture {
 	own?: true;
 }
 
+// The record of the picture on Home's opening, and the terms under which a render of ours that shows
+// others' data is held.
+export const STILL = 'globe-still';
+export const PROVIDERS_TERMS = 'providers-terms';
+
 export interface Graphic {
 	file: string;
 	aspect: number;

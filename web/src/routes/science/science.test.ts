@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import type { ComponentProps } from 'svelte';
 import { render } from 'svelte/server';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { storyAddress } from '#lib/address.ts';
 import { served } from '#lib/components/atlas/routes.ts';
 import Article from '#lib/components/science/Article.svelte';
 import { echoTime, pressureAt } from '#lib/components/science/instruments.ts';
@@ -181,7 +182,10 @@ describe('article pages', () => {
 			}
 			for (const { to_kind, to_id } of file.relations ?? []) {
 				expect(readdirSync(`${CONTENT}/${to_kind}`)).toContain(`${to_id}.json`);
-				expect(links).toContain(`/atlas/${to_kind}/${to_id}`);
+				// A story has its own address, outside the Atlas's catalogue.
+				expect(links).toContain(
+					to_kind === 'story' ? storyAddress(to_id) : `/atlas/${to_kind}/${to_id}`
+				);
 			}
 		}
 	});
@@ -215,6 +219,19 @@ describe('article pages', () => {
 	});
 });
 
+describe('the week-by-week diagram', () => {
+	it('stands where a part names it, with no key list under it', () => {
+		const named = full.filter((a) =>
+			(a.parts as { h: string; fig?: string }[]).some((part) => part.fig === 'weeks')
+		);
+		for (const { id } of named) {
+			expect(articlePages.get(id), id).toContain('A made-up reef, not a measurement');
+			expect(articlePages.get(id), id).toContain('Degree heating weeks at the end of weeks');
+		}
+		expect(named.length).toBeGreaterThan(0);
+	});
+});
+
 describe('captions', () => {
 	it('name the illustration once', () => {
 		for (const [id, html] of articlePages) {
@@ -241,5 +258,28 @@ describe('links from the Atlas', () => {
 		expect(served(section)).toBe(section);
 		expect(served(`/science/${a.section}/${a.id}`)).toBe(`/science/${a.section}/${a.id}`);
 		expect(served(`/science/${b.section}/${b.id}`)).toBeNull();
+	});
+});
+
+describe('a glossary term’s “see also”', () => {
+	it('names each term as the glossary writes it, capitals and all', async () => {
+		const { glossaryLetters } = await import('./views.server');
+		const { terms } = read<{ terms: { id: string; t: string; short?: string; see?: string[] }[] }>(
+			`${CONTENT}/glossary.json`
+		);
+		const name = new Map(terms.map((t) => [t.id, t.short ?? t.t]));
+		const shown = new Map(
+			glossaryLetters()
+				.flatMap((letter) => letter.terms)
+				.map((t) => [t.id, t.see])
+		);
+		let checked = 0;
+		for (const term of terms) {
+			for (const id of term.see ?? []) {
+				expect(shown.get(term.id), term.id).toContain(name.get(id)!);
+				checked += 1;
+			}
+		}
+		expect(checked).toBeGreaterThan(0);
 	});
 });

@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { contentDir } from '#roots';
 import { KINDS } from '#lib/components/atlas/kinds.ts';
+import { load as home } from '../../routes/+page.server';
 import {
 	articleView as feature,
 	type FeaturePlace
@@ -56,6 +57,7 @@ function pictured(value: unknown, found: string[] = []): string[] {
 // Each page of the site that draws from content/, with what its own view builder puts on it.
 function sitePages(): [string, unknown][] {
 	const pages: [string, unknown][] = [
+		['/', home({} as Parameters<typeof home>[0])],
 		['/atlas', journeys()],
 		['/stories', index()]
 	];

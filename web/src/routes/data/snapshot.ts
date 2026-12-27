@@ -16,10 +16,17 @@ export interface SnapshotDataset {
 	retrieved_at: string | null;
 }
 
-// What the table shows of an entry, and so all that a page may carry of it.
+// What the table and the citations show of an entry, and so all that a page may carry of it.
 export type ShownDataset = Pick<
 	SnapshotDataset,
-	'provider' | 'dataset_id' | 'title' | 'licence' | 'licence_url' | 'cadence' | 'landing_url'
+	| 'provider'
+	| 'dataset_id'
+	| 'title'
+	| 'licence'
+	| 'licence_url'
+	| 'cadence'
+	| 'landing_url'
+	| 'credit_text'
 >;
 
 // A row stands in the table only for a source whose terms are read (UXS-009).
@@ -27,16 +34,23 @@ export function listed(found: Record<string, SnapshotDataset[]>): ShownDataset[]
 	return Object.values(found)
 		.flat()
 		.filter((entry) => entry.show === 'yes')
-		.map(({ provider, dataset_id, title, licence, licence_url, cadence, landing_url }) => ({
-			provider,
-			dataset_id,
-			title,
-			licence,
-			licence_url,
-			cadence,
-			landing_url
+		.map((entry) => ({
+			provider: entry.provider,
+			dataset_id: entry.dataset_id,
+			title: entry.title,
+			licence: entry.licence,
+			licence_url: entry.licence_url,
+			cadence: entry.cadence,
+			landing_url: entry.landing_url,
+			credit_text: entry.credit_text
 		}));
 }
+
+export const citeId = (dataset_id: string) =>
+	`cite-${dataset_id
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-|-$/g, '')}`;
 
 // The page and its record in the search index say the same.
 export const sourcesLine = (snapshot: ShownDataset[]) =>

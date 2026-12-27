@@ -1,6 +1,6 @@
 # RFC-018 — The Lab's engines: the instruments inside Science, and how they are tested
 
-> **Status** · Draft v0.5  
+> **Status** · Draft v0.6  
 > **TA anchor** · TA §components/lab-engines · TA §components/decompression-engine · TA §constraints/decompression-tests · TA §constraints/every-fact-has-a-source  
 > **Related** · [ADR-011](../adr/ADR-011-v1-scope.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [PRD-006](../prd/PRD-006-lab.md), RFC-015 (the web application), UXS-008 (Lab)  
 > **Closes into** · ADR (pending)  
@@ -77,8 +77,8 @@ slider use these depths.
 | Colour | Wavelength | `K` per metre | Computed depth | Shown |
 |---|---|---|---|---|
 | Red | 620 nm | 0.310 | 14.9 m | 15 m |
-| Orange | 600 nm | 0.245 | 18.8 m | 20 m |
-| Yellow | 575 nm (interpolated) | 0.095 | 48 m | 45 m |
+| Orange | 600 nm | 0.245 | 18.8 m | 19 m |
+| Yellow | 575 nm (interpolated) | 0.095 | 48.5 m | 49 m |
 | Green | 550 nm | 0.065 | 71 m | 70 m |
 | Blue | 475 nm | 0.0185 | 249 m | 250 m |
 
@@ -218,6 +218,9 @@ reference engine is validated.
 
 ## Changelog
 
+- v0.6 · 2026-12-27 · The "Shown" column gives what the instrument shows:
+  orange 19 m and yellow 49 m, recomputed from the paper's table by an
+  independent reader. The mock-up's rule above keeps the mock-up's 20 and 45.
 - v0.5 · 2026-12-25 · Consolidation (D60): "science sections" replaces
   "chapters".
 - v0.4 · 2026-12-25 · The light depths are settled: about 1 percent left in the

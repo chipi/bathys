@@ -1,5 +1,6 @@
 export const shell = {
 	wordmark: 'bathys',
+	home: 'Home',
 	nav: {
 		label: 'Main',
 		globe: 'Globe',
@@ -37,7 +38,7 @@ export const shell = {
 	footer: {
 		line: 'Bathys follows the ocean from the surface to the seabed, with the source of every number.',
 		licences:
-			'Text and illustrations CC BY 4.0 · photographs as credited · code MIT · provider data stays with its providers.',
+			'Text and illustrations CC BY 4.0 · photographs as credited · code MIT · maps and data stay under their providers’ terms.',
 		sources: 'Sources and credits',
 		credits: 'Credits',
 		colophon: 'Colophon',

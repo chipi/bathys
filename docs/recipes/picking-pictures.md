@@ -188,6 +188,15 @@ decision and not the licence id, `non_commercial` or `no_derivatives` (TA §cont
 
 The focal point sets the crop: the page positions the picture so that point stays in view at 16:9, 4:3 and 1:1.
 
+**A render of ours that shows others' data** is a picture record, not a drawing record: it is ours in the making
+(`own: true`, an empty `source_page_url`) and not ours to license as a whole. Its `author_or_credit` names every
+provider whose work is in it, `licence_id` is `providers-terms`, `licence` says in words that it is shown with those
+credits and is not under CC BY 4.0 as a whole, and `caption` says the day of the data. `/credits` and the Colophon
+list such records apart from our drawings. Home's picture of the Globe is one; it is made again with
+`node web/scripts/globe-still.mjs --day YYYY-MM-DD --out FILE` against a running site, with the
+record's own file in `{pictures}` (`--view`, `--size` and `--url` are optional), then `make pictures-sizes` and the new `sha256`, `bytes` and day in
+the record.
+
 ## Verification
 
 - Every entry's hero has a final score of 4 or 5, or is a photograph at 3 of the real thing on an entry listed for

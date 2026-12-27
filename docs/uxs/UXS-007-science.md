@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.11 · 2026-12-26  
+> **Status** · Draft v0.12 · 2026-12-27  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/science.html`, `science-section.html`,
 > `science-article.html`, `science.js`, `science-data.js`, `science-article-data.js`, the glossary in `mockup.js`,
 > `base.css`, `flavors.css`, all read as code)  
@@ -187,6 +187,7 @@ mock-up's `science-data.js` draws ten, without Coral reefs. The final list of se
 | Photograph | A figure may be a photograph, where the thing itself can be photographed. It takes the figure's place at its own proportions, uncropped. Its caption stamp says what it shows and ends with its credit line, as the opening picture's does. |
 | Generated explainer | An encyclopedia cutaway on flat cream paper, with no text in the picture (D65). The page sets numbered marks on it, 24px discs, and a numbered key under it, two columns from 700px. A caption stamp says what it shows and ends "Bathys illustration; not to scale." At most two in a science article (D66). |
 | Diagram drawn by code | Lines on the diagram ground with a hairline border and 12px corners, labels in the page's type, months and values on its axes. Its caption says where it comes from and, when it is a formula, that it is not a measurement. |
+| Week-by-week diagram | A diagram drawn by code, at most 480px wide and readable at 390px with no sideways scroll, on the diagram ground: over 20 weeks of a made-up reef, the sea temperature as steps with a dashed line at the hottest usual month, a solid line 1 °C above it where adding starts, and the HotSpot shaded, stronger in the weeks that count; under it the degree heating weeks, with lines at 4 and 8. It says on itself that the reef is made up and not a measurement, its numbers are worked out by the code from the programme's rule, its text alternative states them, and nothing in it moves. |
 | Instrument | One card with one control, one answer and the rule it rests on (UXS-008). |
 
 A science article has one opening picture, up to two explainers, a live figure where Bathys measures the subject and one
@@ -270,6 +271,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.12 · 2026-12-27 · The week-by-week diagram of heat stress on a reef, the third diagram drawn by code. Its labels
+  are at least 12px on a phone by being drawn narrow, not by scrolling.
 - v0.11 · 2026-12-26 · A science article opens as every page does (D200): a photograph or a drawing, for the opening
   picture and for a figure, each photograph with its credit line and never called an illustration. A release omits the
   101 box of a science section with no 101.

@@ -32,6 +32,19 @@ const region = (value: unknown): value is Region => {
 	return !!r && Array.isArray(r.box) && r.box.length === 4 && typeof r.imgMax === 'number';
 };
 
+// Short names on the Globe; the full wordings are on the sources page. EOX asks for its own words on
+// the map, and OpenStreetMap for its credit to link to its copyright page.
+export function baseCredits({ eox = true, emodnet = true } = {}): Credit[] {
+	const { names } = globe.credits;
+	return [
+		{ text: names.gebco, href: '/data#map-gebco' },
+		{ text: names.nasa, href: '/data#map-nasa' },
+		...(eox ? [{ text: names.eoxFull, href: '/data#map-eox' }] : []),
+		...(emodnet ? [{ text: names.emodnet, href: '/data#map-emodnet' }] : []),
+		{ text: names.osm, href: 'https://www.openstreetmap.org/copyright' }
+	];
+}
+
 export function readManifest(value: unknown): BaseMap | null {
 	const manifest = value as { img_global_max?: unknown; regions?: unknown } | null;
 	if (typeof manifest?.img_global_max !== 'number' || !Array.isArray(manifest.regions)) return null;
@@ -47,17 +60,8 @@ export function readManifest(value: unknown): BaseMap | null {
 		}
 	}
 
-	// Short names on the Globe; the full wordings are on the sources page. OpenStreetMap asks for
-	// its credit to link to its copyright page.
-	const { gebco, nasa, eox, emodnet, osm } = globe.credits.names;
-	const credits: Credit[] = [
-		{ text: gebco, href: '/data#map-gebco' },
-		{ text: nasa, href: '/data#map-nasa' },
-		...(regions.some((r) => r.s2) ? [{ text: eox, href: '/data#map-eox' }] : []),
-		// The manifest does not say which regions used EMODnet, so it is named whenever regions are.
-		...(regions.length ? [{ text: emodnet, href: '/data#map-emodnet' }] : []),
-		{ text: osm, href: 'https://www.openstreetmap.org/copyright' }
-	];
+	// The manifest does not say which regions used EMODnet, so it is named whenever regions are.
+	const credits = baseCredits({ eox: regions.some((r) => r.s2), emodnet: regions.length > 0 });
 	return { layers, credits };
 }
 

@@ -211,7 +211,11 @@
 	{#if !problem}
 		{#each credits as { text, href } (text)}
 			<span
-				><a {href} rel={href.startsWith('http') ? 'noopener external' : undefined}>{text}</a></span
+				><a {href} rel={href.startsWith('http') ? 'noopener external' : undefined}
+					>{#if text === globe.credits.names.eoxFull}<b class="wide">{text}</b><b class="narrow"
+							>{globe.credits.names.eox}</b
+						>{:else}{text}{/if}</a
+				></span
 			>
 		{/each}
 		<span><a href="/data#map-cesium">{globe.credits.names.cesium}</a></span>
@@ -358,6 +362,22 @@
 	.globe-credit span + span::before {
 		content: '·';
 		margin-inline: 0.5em;
+	}
+	/* EOX's full credit on the map; its short name only in the compact one-column layout, where the
+	   full words take a third row under the time bar. */
+	.globe-credit b {
+		font-weight: inherit;
+	}
+	.globe-credit .narrow {
+		display: none;
+	}
+	@media (max-width: 899px) {
+		.globe-credit .wide {
+			display: none;
+		}
+		.globe-credit .narrow {
+			display: inline;
+		}
 	}
 	/* The layer switches join the one row only where all of it fits. */
 	@media (max-width: 1439px) {

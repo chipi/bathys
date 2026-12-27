@@ -1,6 +1,6 @@
 # UXS-010 — Home and the Atlas index
 
-> **Status** · Draft v0.9 · 2026-12-26  
+> **Status** · Draft v0.11 · 2026-12-27  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/index.html`, `atlas.html`, `mockup.js`,
 > `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/home · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
@@ -102,8 +102,8 @@ Home, 640px and below          Atlas index
 | Region | Rule |
 |---|---|
 | Blocks | Each the full width, padding `clamp(44px, 7vw, 88px)` by `--gutter`, content centred up to 1240px. |
-| First block | At least `min(86vh, 860px)` high on the hero ground. From 960px two columns, text left and globe right (1 to 1.05); below, one column with the globe above the text. At 640px and below the text comes first, then the globe, and the block is as high as its content. |
-| Globe | Our render clipped to a circle, square, up to 620px, inside the halo; 260px wide at 640px and below. Under it the render's credit, centred, 0.75rem. |
+| First block | At least `min(86vh, 860px)` high on the hero ground. From 960px two columns, text left and globe right (1 to 1.05); below, one column with the text first and the globe under it, so that the reading order is the order on screen. At 640px and below the block is as high as its content. Where no picture of the globe is held, the text stands alone across the block. |
+| Globe | A still picture of our own Globe (D207): the engine's render of the Atlantic side with the sea surface temperature of one stated day, clipped to a circle, square, inside the halo, and the whole of it a link to the Globe. Up to 620px beside the text, 420px under it, 260px wide at 640px and below. Its place is held before it arrives. Under it, centred, 0.75rem: that it is our render, the day it shows, and the names the Globe credits: GEBCO, NASA Earth Observatory, EOX's credit, EMODnet and © OpenStreetMap contributors, each leading to its wording, then the day's dataset, leading to its citation on Sources and credits, or to that page where a build has no citations (UXS-009), and CesiumJS. EOX's credit is its full wording at every width, “EOxCloudless <https://cloudless.eox.at> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)”, and wraps inside the picture's column; the other names do not break (D234). |
 | Pins | Up to three: a place, a vessel, an event; the vessel pin is absent until vessel positions have a source (D19). A glowing dot of 26px, white at the heart and the kind's colour around it, swelling slowly, with its name always shown beside it in the name family, 0.95rem; a pin near the left of the disc carries its name to its left. |
 | Headline | Display family, weight 300, `clamp(2.6rem, 6.4vw, 5rem)`, at most 14 characters wide. |
 | Line | `--muted`, `clamp(1.05rem, 1.6vw, 1.25rem)`, at most 46 characters wide. |
@@ -150,7 +150,8 @@ Static appearance per state. No timing and no transitions.
 - `--ink`, `--muted` and the label text are above 5:1 on every ground of both pages, except `--muted` on the top of the
   first depth band, which is 4.4:1; text there takes `#d3e7ee`.
 - Home has one first-level heading, and at every width the reading order is the order on screen.
-- Each pin is a link whose name says what it is; the globe and the chart have a text alternative.
+- Each pin is a link whose name says what it is; the globe and the chart have a text alternative. The globe's
+  says what is seen and that it opens the Globe.
 - The journey photographs are decoration beside their titles.
 - The filters and the view switch are groups with a pressed state.
 - Pins, pills, the evidence marker and every row are at least 44px to touch on a phone, though the mock-up draws the
@@ -166,6 +167,7 @@ Static appearance per state. No timing and no transitions.
 - [ ] At 390px the three figures and their stamps are read without crowding.
 - [ ] On a phone the ocean today is the first block.
 - [ ] No "sample" mark is on either page, and no figure or chart without a source.
+- [ ] The picture of the Globe leads to the Globe and stands over its credits, at every width.
 - [ ] The Atlas index offers no catalogue of people or of events.
 - [ ] Every kind's pill leads to that kind, and its count is the number of entries behind it.
 - [ ] The stamp under the view by depth is visible.
@@ -180,7 +182,11 @@ Static appearance per state. No timing and no transitions.
 The pages Part 1 builds differ from this contract as listed. The list is what the builders reported (commit messages
 of 2026-12-25) and the code shows; the document has not been verified against the built pages.
 
-- Home has no globe picture, since none has a record, and no sample figure: "The ocean today" reads the
+- Home has the picture of the globe where its record and file are held, with no pins on it; the sample holds none,
+  and its Home has the text alone. The record is `globe-still` of `pictures.json`, made by
+  `web/scripts/globe-still.mjs`; `/credits` lists it apart from our drawings, under its providers' terms, and the
+  Colophon lists it as a render.
+- Home has no sample figure: "The ocean today" reads the
   temperature, its anomaly and the share of the ocean in a marine heatwave from route 1 in the browser. The share's
   row is last: its label, the share with one decimal and a per cent sign, the change on a week earlier in points, the
   stamp ending "against 1982–2011", the band "Ocean area, 60°S to 60°N" and the link "How it is counted: Baselines".
@@ -191,6 +197,11 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.11 · 2026-12-27 · The picture's credit holds EOX's full wording, wrapping inside the picture's column, where v0.10
+  held the short name (D234). The dataset's name leads to its citation where the Sources page has one (D236).
+- v0.10 · 2026-12-27 · The opening holds a still picture of our Globe that leads to it, with the day it shows and the
+  Globe's credits (D207). Below 960px the text comes first at every width, where v0.9 had the globe above it from 641
+  to 959px.
 - v0.9 · 2026-12-26 · "The ocean today" shows the short name of each dataset and no citation (D206), and holds less room for
   the block: 545px under 360px of width, 480px at 390px, 290px from 1200px.
 - v0.8 · 2026-12-26 · "As built": the heatwave share is back in "The ocean today" (D163, D175).
