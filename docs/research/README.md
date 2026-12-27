@@ -3,8 +3,8 @@
 Findings gathered while refocusing the concept package on the platform
 (December 2026). Each note records what was read, how, and what was not
 checked. The concept documents (`docs/concept/`) hold the decisions;
-these notes hold the evidence behind them. The decision record is
-`docs/wip/2026-12-22-refocus-brief.md`. The source packs and reviews of
+these notes hold the evidence behind them. The refocus brief, the v0.3 decision record, is
+a working note kept with the content. The source packs and reviews of
 content pieces are kept with the content, which is not in this repository.
 
 | Note | What it covers | Used in |
@@ -28,12 +28,27 @@ content pieces are kept with the content, which is not in this repository.
 | [2026-12-24-3d-models-of-places.md](2026-12-24-3d-models-of-places.md) | Survey-based 3D models of wrecks, reefs and vents that exist, with licence, format and position for each, and a shortlist of ten | RFC-010 model tier |
 | [2026-12-24-advisor-review-definition-set.md](2026-12-24-advisor-review-definition-set.md) | The independent review of the whole definition set: twelve serious findings, six platform claims checked against code, an order of repair | The revision of the definition set |
 | [2026-12-25-heatwave-baselines.md](2026-12-25-heatwave-baselines.md) | What the marine heatwave definition and ten services use as their baseline, and what the temperature record can support; options, no recommendation | The owner's D37; RFC-014 |
+| [findings/day-file.md](findings/day-file.md) | One file of values a day, coloured in the browser: format, exit test and timings | ADR-016, RFC-002, RFC-011 |
+| [findings/2026-12-26-real-load.md](findings/2026-12-26-real-load.md) | The data side run end to end on real data: time and size of each step | RFC-001, RFC-011, RFC-014 |
+| [findings/2026-12-26-web-performance.md](findings/2026-12-26-web-performance.md) | Weight and speed of the built pages and the server, with budgets | Visual contracts, RFC-015 |
+| [findings/2026-12-26-heatwave-measurement-1982-2011.md](findings/2026-12-26-heatwave-measurement-1982-2011.md) | What each rule of heatwave event detection yields, baseline 1982-2011 | Heatwave events |
+| [findings/2026-12-26-heatwave-measurement-1991-2020.md](findings/2026-12-26-heatwave-measurement-1991-2020.md) | The same, baseline 1991-2020 | Heatwave events |
+| [findings/2026-12-23-platform-data-types-requirements.md](findings/2026-12-23-platform-data-types-requirements.md) | What Bathys needs of the platform for content types that are not text | BA-04, BA-06, TA |
+| [findings/toolchain.md](findings/toolchain.md) | The build's make targets and checks as first run | RFC-016 |
+| [findings/toolchain-2.md](findings/toolchain-2.md) | Python format and lint and the secret scan, added to the toolchain | RFC-016 |
+| [findings/spike-step-2.md](findings/spike-step-2.md) | Spike step 2: the content files and their check | RFC-004, RFC-017 |
+| [findings/spike-step-3-4.md](findings/spike-step-3-4.md) | Spike steps 3 and 4: prerendered pages and build time | RFC-017 |
+| [findings/spike-step-5.md](findings/spike-step-5.md) | Spike step 5: the import | RFC-004, RFC-017 |
+| [findings/spike-step-6.md](findings/spike-step-6.md) | Spike step 6: a route and the page that calls it | RFC-004 |
+| [findings/spike-step-7.md](findings/spike-step-7.md) | Spike step 7: a scheduled job and its run record | RFC-001 |
+| [findings/spike-step-8-13-14.md](findings/spike-step-8-13-14.md) | Spike steps 8, 13 and 14: the public posture, the event page and its share picture | RFC-015, RFC-017 |
+| [findings/spike-step-9.md](findings/spike-step-9.md) | Spike step 9: the data slice and picture tiles | RFC-002, RFC-011 |
+| [findings/spike-step-11-12.md](findings/spike-step-11-12.md) | Spike steps 11 and 12: a point lookup and the database plane | RFC-017 |
 
 Repo analyses were made by subagents reading code and docs; none of the
 repos was built or run. Their reports are kept as written, so they
 predate later decisions; where they and the concept documents differ,
-the concept documents win. All notes dated 2026-12-22 predate scope v0.4
-(`docs/wip/2026-12-22-scope-v0.4.md`): where such a note and scope v0.4
+the concept documents win. All notes dated 2026-12-22 predate scope v0.4: where such a note and scope v0.4
 differ, scope v0.4 wins (no news, no text corpus, no private
 dependencies, one public repo). The CesiumJS note (2026-12-23) was
 written after scope v0.4 and after the engine decision (ADR-001).

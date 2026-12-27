@@ -363,7 +363,7 @@ index an extension's records and one place or event is found by a run.
 ## Links
 
 - [TA §components/search-index](../adr/BA_TA.md)
-- [Path to the build §3.4 and §7.2](../wip/2026-12-24-path-to-build.md)
+
 - Owner decisions, D7, D27 and D50
 
 ## Changelog

@@ -34,7 +34,7 @@ is current, late or unavailable (D35).
 Paths are relative to `src/podcast_scraper/` in the platform repository
 at commit `d518d9317`. These are readings; step 7 ran the behaviour at
 `e7f64d117a61`, and its
-[findings](../wip/findings/spike-step-7.md) give the lines at that commit.
+[findings](../research/findings/spike-step-7.md) give the lines at that commit.
 
 | Fact | Where |
 |---|---|
@@ -238,7 +238,7 @@ writes its day file; `series-build` then makes the global band's values, and
   follows from the day before. A day's map file needs only that day.
 
 The load was run by hand on the development machine and measured on
-26 December 2026 ([findings](../wip/findings/2026-12-26-real-load.md)):
+26 December 2026 ([findings](../research/findings/2026-12-26-real-load.md)):
 
 | Step | Time | Size |
 |---|---|---|
@@ -368,7 +368,7 @@ This RFC has its first evidence from the spike and closes at Part 2.
 
 Produced by the spike ([RFC-017](RFC-017-the-spike.md), step 7), with
 Bathys's own trigger: the results are in its table and its
-[findings](../wip/findings/spike-step-7.md).
+[findings](../research/findings/spike-step-7.md).
 
 Still to produce: **step 7 run again on the platform's worker** (D77, D80),
 with the job declared in `data_jobs`:
@@ -399,7 +399,7 @@ the same commit.
 
 - [TA](../adr/BA_TA.md), [ADR-014](../adr/ADR-014-extension-owned-tables-nothing-scheduled.md)
 - [RFC-017](RFC-017-the-spike.md), [RFC-002](RFC-002-pages-api-conventions.md)
-- [Findings of spike step 7](../wip/findings/spike-step-7.md)
+- [Findings of spike step 7](../research/findings/spike-step-7.md)
 - BA-04 §14.2, §18; OQ-07
 
 ## Changelog

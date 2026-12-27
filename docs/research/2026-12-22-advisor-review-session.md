@@ -10,7 +10,7 @@
 
 ## Review of the Bathys session work (read-only)
 
-Scope read: `git diff 3adb788..HEAD` (BA-00..BA-06, brief), all 10 files in `docs/research/`, `docs/wip/2026-12-22-refocus-brief.md`. Checked locally: OISST arithmetic, Orrery `messages/`, `podcast_scraper` `extensions.py` + `server/scheduler.py` + ADR statuses, OceanCanvas `tasks/fetch.py`, `tasks/obis.py`, `backfill.py`.
+Scope read: `git diff 3adb788..HEAD` (BA-00..BA-06, brief), all 10 files in `docs/research/`, the refocus brief. Checked locally: OISST arithmetic, Orrery `messages/`, `podcast_scraper` `extensions.py` + `server/scheduler.py` + ADR statuses, OceanCanvas `tasks/fetch.py`, `tasks/obis.py`, `backfill.py`.
 
 **First-review fixes:** all 14 landed and I found no regressions except one (item 1). Locale list equals Orrery `messages/` exactly; the 12-layer list is identical in BA-02 §3, BA-04 §3.1, BA-05 §6.2; extension-first Observation/Place/Event is consistent in BA-00/03/04/06; the species diagram now says "platform API". Method block: BA-02 §5, BA-05 §8, BA-06 §3.10, the §6 checklist and the §7.2 gate agree on seven parts, order, field names (`robustness`↔Data robustness, `not_claimed`↔What it's not), ratings and source fields; the CSV rule matches §4.2.
 

@@ -21,7 +21,7 @@ of the owner's decisions.
 no tiles, a route serves the file, the page colours it, and the same file gives the value under the cursor (D95). This
 holds for data whose terms allow passing values on; a dataset whose terms forbid it is not served this way. One file
 stands per day at its measured size: 0.93 MB, the median of 30 days, for temperature, difference from normal, error
-estimate and mask together (D96; [measured](../wip/findings/day-file.md)).
+estimate and mask together (D96; [measured](../research/findings/day-file.md)).
 
 **The picture-tile path is removed** (D96): the code that renders tiles, its command, its table, and its routes, the
 tile route and the value route, together with the "one day's map" and "days held" routes, which read only that table.

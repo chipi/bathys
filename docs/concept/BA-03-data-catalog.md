@@ -15,7 +15,7 @@
 > What changed in v0.5 (2026-12-25): a private repository's name is left
 > out.
 >
-> What changed in v0.4 (scope v0.4, `docs/wip/2026-12-22-scope-v0.4.md`): the text corpus (old §5)
+> What changed in v0.4 (scope v0.4): the text corpus (old §5)
 > and the incident sources (old §4.2) are removed, and `SourceDocument` is no longer an object
 > type. Papers are cited sources only. Six ocean-specific structured sources are added, each with
 > access, licence and redistribution marked "To verify": expeditions and vessel positions (§4.4),
@@ -112,7 +112,7 @@ v0.2 fields; added fields follow §0.1.
 |-------|--------|
 | **What it provides** | Daily global sea surface temperature at 0.25° resolution. Time series back to 1981. The base for temperature anomalies. |
 | **Access** | Bathys: NCEI's daily NetCDF files (`oisst-avhrr-v02r01.YYYYMMDD.nc`, with `_preliminary` files first), about 5× smaller than ERDDAP subsets and carrying `anom` (BA-04 §14.3.1). OceanCanvas reads `sst` only, cropped to a North Atlantic region, from a CoastWatch ERDDAP instance. |
-| **License** | Read 2026-12-23: NOAA CDR Program Use Agreement. "the CDR data sets are non-proprietary, publicly available, and no restrictions are placed upon their use." Slice-1 blocker cleared (`docs/wip/2026-12-22-slice-1-brief.md` §4). |
+| **License** | Read 2026-12-23: NOAA CDR Program Use Agreement. "the CDR data sets are non-proprietary, publicly available, and no restrictions are placed upon their use." Slice-1 blocker cleared. |
 | **Ingest mode** | Platform job |
 | **Cadence** | Daily. Preliminary file about 2 days after the date, replaced by a final file about 2.5 weeks after (NCEI directory, 2026-12-22) |
 | **Status** | Live in OceanCanvas |

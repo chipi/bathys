@@ -101,7 +101,7 @@ Negative:
 
 The mock-up is `web/mockup/`. The long tail is RFC-004's to describe as out
 of V1 (BA-04 OQ-46). The parts are listed in the
-[definition set](../wip/2026-12-24-definition-set.md) §4.
+definition set §4.
 
 ## Changelog
 

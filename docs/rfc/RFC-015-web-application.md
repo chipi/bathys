@@ -178,7 +178,7 @@ without scripts. Step 13 ran this.
 which amends D33), not by the platform's share-card seam. Step 14 failed: the
 platform's card kinds are a fixed set that an extension cannot add to, and it
 adds preview tags only to page paths of its own
-([findings](../wip/findings/spike-step-8-13-14.md)).
+([findings](../research/findings/spike-step-8-13-14.md)).
 
 The application needs two things, neither built:
 

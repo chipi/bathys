@@ -13,7 +13,7 @@ Bathys's 3D is a globe you dive into: GEBCO seafloor, satellite land, and
 Copernicus water layers at depth (BA-04 §19A). Prototype 01
 (`prototypes/01-explorer/`) built the same scene in CesiumJS 1.148.1 and
 MapLibre GL JS 6.23.1. The bake-off design is in
-`docs/wip/2026-12-23-engine-bake-off.md`. The owner decided before the full
+a working note. The owner decided before the full
 phone protocol ran, after using both apps on an iPhone 15 Pro and a laptop.
 
 What the prototype showed (headless Chromium with software GL unless

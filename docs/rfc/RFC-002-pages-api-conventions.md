@@ -189,7 +189,7 @@ ADR-016). The pilot's routes 3, 18, 19 and 20 are removed (D96). Route 26
 answers which days are held and route 27 how a day's evidence reaches the page
 (TA §contracts/route-table). Route 22, Pulse's picture, is open (O108). Sizes
 and timings of the day file are measured on a laptop
-([findings](../wip/findings/day-file.md)); no phone, slow link or shared cache
+([findings](../research/findings/day-file.md)); no phone, slow link or shared cache
 is.
 
 The platform compresses nothing, and the web server does (step 8).
@@ -243,7 +243,7 @@ value without them to hand.
 
 The description is generated from the code, never written by hand. The spike
 generated it once and compared its paths, parameters and field names with TA
-by a script ([findings](../wip/findings/spike-step-9.md)); no committed
+by a script ([findings](../research/findings/spike-step-9.md)); no committed
 description and no contract test exist. The proposal:
 
 - every route declares a response model, which prototype 02's route does

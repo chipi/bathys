@@ -14,8 +14,7 @@ mirrors the RFC table in its `map` section.
 
 ## RFCs
 
-RFC-007 to RFC-010 are written. The rest are being written in one pass,
-in the waves of [the definition set](../wip/2026-12-24-definition-set.md).
+RFC-007 to RFC-010 are written. The rest are being written in one pass.
 RFC-005 is not used.
 
 | RFC | Title | Status |

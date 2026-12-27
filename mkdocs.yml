@@ -7,6 +7,9 @@ edit_uri: edit/main/docs/
 docs_dir: docs
 site_dir: .build/site
 strict: true
+# Working notes are kept with the content; a stray local copy is not part of the site.
+exclude_docs: |
+  wip/
 nav:
   - Home: index.md
   - Concept:
@@ -101,83 +104,6 @@ nav:
       - "Glossary term": recipes/glossary-term.md
       - "Connecting content": recipes/connecting-content.md
   - Prototypes: prototypes.md
-  - Work in progress:
-      - wip/index.md
-      - "Path to the build": wip/2026-12-24-path-to-build.md
-      - "The definition set": wip/2026-12-24-definition-set.md
-      
-      - "V1 scope": wip/2026-12-25-v1-scope.md
-      - "To version 1": wip/2026-12-27-to-version-one.md
-      - "After the pilot": wip/2026-12-25-after-the-pilot.md
-      - "Questions for the owner, 26 December": wip/2026-12-26-questions-for-the-owner.md
-      - "Findings: technical reference": wip/findings/w1-ta.md
-      - "Findings: product and UX references": wip/findings/w1-pa-ia.md
-      - "Findings: ADRs": wip/findings/w1-adr.md
-      - "Findings: concept package": wip/findings/w1-concept.md
-      - "Findings: PRD-001 to 004": wip/findings/w2-prd-a.md
-      - "Findings: PRD-005 to 007": wip/findings/w2-prd-b.md
-      - "Findings: RFC-001, 002, 017": wip/findings/w2-rfc-a.md
-      - "Findings: RFC-004, 012": wip/findings/w2-rfc-b.md
-      - "Findings: RFC-011, 014, 015": wip/findings/w2-rfc-c.md
-      - "Findings: RFC-003, 006, 013, 016, 018": wip/findings/w3-rfc-d.md
-      - "Findings: RFC-007 to 010": wip/findings/w3-rfc-e.md
-      - "Findings: UXS-004 to 006": wip/findings/w3-uxs-a.md
-      - "Findings: UXS-003, 007, 010": wip/findings/w3-uxs-b.md
-      - "Findings: UXS-008, 009": wip/findings/w3-uxs-c.md
-      - "Findings: the revision of TA": wip/findings/r1-ta.md
-      - "Findings: revision 2, TA and RFC-014": wip/findings/r2-ta.md
-      - "Findings: revision 2, IA, PA, PRDs": wip/findings/r2-ia-prd.md
-      - "Findings: revision 2, seven RFCs": wip/findings/r2-rfc-a.md
-      - "Findings: revision 2, ADRs and nine RFCs": wip/findings/r2-adr-rfc-b.md
-      - "Findings: revision 2, visual contracts": wip/findings/r2-uxs.md
-      - "Findings: revision 2, concept and recipes": wip/findings/r2-concept-recipes.md
-      - "Findings: revision 3, D23 to D28": wip/findings/r3-d23-d28.md
-      - "Findings: revision 4, the data side": wip/findings/r4-data.md
-      - "Findings: revision 4, product": wip/findings/r4-product.md
-      - "Findings: revision 4, the other RFCs": wip/findings/r4-rfc.md
-      - "Findings: revision 5, visual contracts": wip/findings/r5-uxs.md
-      - "Findings: revision 5, leftovers": wip/findings/r5-leftovers.md
-      - "Findings: revision 6, Science": wip/findings/r6-science.md
-      - "Findings: revision 7, the spike into the reference": wip/findings/r7-spike-into-ta.md
-      - "Findings: revision 8, the spike into the RFCs": wip/findings/r8-spike-into-rfcs.md
-      - "Findings: revision 9, the ADRs": wip/findings/r9-adrs.md
-      - "Findings: revision 10, the file shapes": wip/findings/r10-ta-shapes.md
-      - "Findings: revision 10, after the independent read": wip/findings/r10-after-the-read.md
-      - "Findings: revision 10, the code": wip/findings/r10-code.md
-      - "Findings: revision 11, the consolidation": wip/findings/r11-consolidation.md
-      - "Findings: revision 12, the MVP decisions": wip/findings/r12-mvp.md
-      - "Findings: revision 13, D94 to D105 into the documents": wip/findings/r13-decisions-into-documents.md
-      - "Findings: revision 14, Part 1 into the documents": wip/findings/r14-part-1-into-documents.md
-      - "Findings: the day file": wip/findings/day-file.md
-      - "Findings: the move of organizations, pictures, graphics and glossary": wip/findings/m1-migration.md
-      - "Findings: the move of places and species": wip/findings/m2-migration.md
-      - "Findings: the move of the science content": wip/findings/m3-migration.md
-      - "Findings: the move of stories and feature articles": wip/findings/m4-migration.md
-      - "Findings: place coordinates": wip/findings/place-coordinates.md
-      - "Findings: the toolchain": wip/findings/toolchain.md
-      - "Findings: the toolchain, completed": wip/findings/toolchain-2.md
-      - "Findings: the spike, step 2": wip/findings/spike-step-2.md
-      - "Findings: the spike, steps 3 and 4": wip/findings/spike-step-3-4.md
-      - "Findings: the spike, step 5": wip/findings/spike-step-5.md
-      - "Findings: the spike, step 6": wip/findings/spike-step-6.md
-      - "Findings: the spike, step 7": wip/findings/spike-step-7.md
-      - "Findings: the spike, steps 8, 13 and 14": wip/findings/spike-step-8-13-14.md
-      - "Findings: the spike, step 9": wip/findings/spike-step-9.md
-      - "Findings: the spike, steps 11 and 12": wip/findings/spike-step-11-12.md
-      - "The real load, measured": wip/findings/2026-12-26-real-load.md
-      - "Heatwave detection measured, 1982-2011": wip/findings/2026-12-26-heatwave-measurement-1982-2011.md
-      - "Heatwave detection measured, 1991-2020": wip/findings/2026-12-26-heatwave-measurement-1991-2020.md
-      - "Web performance, measured": wip/findings/2026-12-26-web-performance.md
-      - "Findings: the page-by-page review": wip/findings/2026-12-26-page-review.md
-      - "Build backlog": wip/2026-12-24-build-backlog.md
-      - "Mockup completion plan": wip/2026-12-24-mockup-completion-plan.md
-      - "Next phase plan": wip/2026-12-23-next-phase-plan.md
-      - "Platform data types: requirements": wip/2026-12-23-platform-data-types-requirements.md
-      - "Engine bake-off": wip/2026-12-23-engine-bake-off.md
-      - "Prototype plan": wip/2026-12-22-prototype-plan.md
-      - "Slice 1 brief": wip/2026-12-22-slice-1-brief.md
-      - "Scope v0.4": wip/2026-12-22-scope-v0.4.md
-      - "Refocus brief (v0.3)": wip/2026-12-22-refocus-brief.md
   - Research:
       - research/README.md
       - "Atlas catalogue registries": research/2026-12-24-atlas-catalogue-registries.md
@@ -193,6 +119,22 @@ nav:
       - "The Library: a kind for every cited source": research/2026-12-26-source-kinds.md
       - "Argo and OISST: the terms of use as read": research/2026-12-26-argo-and-oisst-terms.md
       - "The Globe's still picture and base map: the providers' terms": research/2026-12-27-globe-still-and-providers-terms.md
+      - "The day file": research/findings/day-file.md
+      - "The real load, measured": research/findings/2026-12-26-real-load.md
+      - "Web performance, measured": research/findings/2026-12-26-web-performance.md
+      - "Heatwave detection measured, 1982-2011": research/findings/2026-12-26-heatwave-measurement-1982-2011.md
+      - "Heatwave detection measured, 1991-2020": research/findings/2026-12-26-heatwave-measurement-1991-2020.md
+      - "Platform data types: requirements": research/findings/2026-12-23-platform-data-types-requirements.md
+      - "The toolchain": research/findings/toolchain.md
+      - "The toolchain, completed": research/findings/toolchain-2.md
+      - "The spike, step 2": research/findings/spike-step-2.md
+      - "The spike, steps 3 and 4": research/findings/spike-step-3-4.md
+      - "The spike, step 5": research/findings/spike-step-5.md
+      - "The spike, step 6": research/findings/spike-step-6.md
+      - "The spike, step 7": research/findings/spike-step-7.md
+      - "The spike, steps 8, 13 and 14": research/findings/spike-step-8-13-14.md
+      - "The spike, step 9": research/findings/spike-step-9.md
+      - "The spike, steps 11 and 12": research/findings/spike-step-11-12.md
       - "CesiumJS best practices": research/2026-12-23-cesium-best-practices.md
       - "Rights check": research/2026-12-23-rights-check.md
       - "RFC-141 review": research/2026-12-23-rfc-141-review.md

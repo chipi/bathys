@@ -2,7 +2,7 @@
 
 > **Status** · Draft v0.12  
 > **TA anchor** · TA §components/stack-folder · TA §components/ocean-extension · TA §components/web-app · TA §constraints/public-only · TA §constraints/one-way-dependency · TA §stack  
-> **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-004](RFC-004-content-model.md), [RFC-017](RFC-017-the-spike.md), RFC-015 (the web application), ADR-013, ADR-015, [path to build](../wip/2026-12-24-path-to-build.md) §7.2  
+> **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-004](RFC-004-content-model.md), [RFC-017](RFC-017-the-spike.md), RFC-015 (the web application), ADR-013, ADR-015  
 > **Closes into** · ADR (pending)  
 > **Closing slice** · The spike (RFC-017), then Part 1, the static site  
 > **Why this is an RFC** · The owner has set how the work runs; the layout, the gates, the way the platform is pinned and what counts as done have real alternatives.
@@ -73,8 +73,8 @@ is its practice in general terms, with no file, line or commit.
   `docs-serve`, `mockup-install` and `mockup-shots` beside them.
 - Six workflows on GitHub-hosted runners: Web, Content, Ocean, Stack, Docs and
   Secret scan. All six passed on commit `2aa760c` (2026-12-25). How the
-  toolchain was first run is in the findings, [first](../wip/findings/toolchain.md)
-  and [second](../wip/findings/toolchain-2.md).
+  toolchain was first run is in the findings, [first](../research/findings/toolchain.md)
+  and [second](../research/findings/toolchain-2.md).
 - Format and lint of the Python code with black, isort and flake8 (D88;
   `ocean/requirements-lint.txt`), and a secret scan with gitleaks.
 - `scripts/content_check.py`, `scripts/stack_test.sh`,
@@ -252,8 +252,8 @@ its code is the first commit of part 1 (D23).
 | 2, the data side | Jobs, tables, routes, Pulse and events | Yes |
 | 3, the Globe | The real engine with its layers and its places | Yes, for the layers |
 
-Which RFCs close at which part is proposed in the
-[definition set](../wip/2026-12-24-definition-set.md) §4.
+Which RFCs close at which part is a proposal,
+stated as each RFC's closing slice.
 
 A part of the build is done when:
 

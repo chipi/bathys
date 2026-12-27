@@ -22,7 +22,6 @@ shows can be traced back to its source.
 | See the open technical questions | [RFC index](rfc/index.md); the full list is [BA-04 §21](concept/BA-04-technical-architecture.md) |
 | See the settled architecture | [Technical reference](adr/BA_TA.md) |
 | See what was built and measured so far | [Prototypes](prototypes.md) |
-| See what is being worked on now | [Work in progress](wip/index.md) |
 
 ## Status
 
@@ -32,8 +31,9 @@ reference documents exist, with templates and indexes for PRDs, UXS
 documents, RFCs and ADRs; the candidate PRDs and the initial RFC backlog
 are listed, and none is written yet. The 3D seafloor and water explorer
 has a working prototype in CesiumJS
-([ADR-001](adr/ADR-001-globe-engine-cesiumjs.md)). The next phase is
-planned in the [next phase plan](wip/2026-12-23-next-phase-plan.md).
+([ADR-001](adr/ADR-001-globe-engine-cesiumjs.md)). Version 1 is built in
+two streams, the build and the content, which meet in one pass of testing
+on one machine.
 
 ## Licence
 

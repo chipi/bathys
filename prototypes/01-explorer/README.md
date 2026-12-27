@@ -1,7 +1,7 @@
 # Prototype 01: seafloor and water explorer
 
 Throwaway code, kept as evidence for the engine ADR (BA-04 OQ-11, OQ-33).
-Plan: `docs/wip/2026-12-22-prototype-plan.md` §3.1. Spec: BA-04 §19A.
+Spec: BA-04 §19A.
 
 **Question.** CesiumJS or MapLibre GL JS: can each show GEBCO seafloor on a
 globe, and put the camera under the sea surface, between the surface and
@@ -1000,7 +1000,7 @@ position from NOAA itself; five are withheld to protect the wrecks (docs/researc
 
 ## One day from one file (cesium/day.html)
 
-A proof of the day file (`docs/wip/findings/day-file.md`): one day of sea surface temperature fetched as one file,
+A proof of the day file (`docs/research/findings/day-file.md`): one day of sea surface temperature fetched as one file,
 coloured and read under the cursor in the browser. It needs the extension serving on port 18770 (`ocean/README.md`,
 "Day files"; `OCEAN_SERVER` names another address) and none of the generated tiles.
 

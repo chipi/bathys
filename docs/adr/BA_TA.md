@@ -3,7 +3,6 @@
 > **Status** · v0.50 · 2026-12-27  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
-> [path to build](../wip/2026-12-24-path-to-build.md), the
 > owner's decisions, ADR-001 to
 > ADR-019, the draft RFCs, the mock-up (kept with the content), prototype 02
 
@@ -111,7 +110,7 @@ that cannot reach its route says the data is unavailable (BA-04 §7.3;
 run, steps 6 and 13).
 
 Part 1's surfaces are built, the Science Lens last (commit `102ef95`); Part 1 is
-not done ([its state](../wip/2026-12-25-after-the-pilot.md)). What the app
+not done ([RFC-016](../rfc/RFC-016-development-and-operations.md) §7). What the app
 serves, every page prerendered:
 
 | Address | What it is |
@@ -1437,7 +1436,7 @@ rule (Proposed; O108).
 ### daily-map-files
 
 One file holds one day's map (D95, D96; ADR-016; `ocean/bathys_ocean/dayfile.py`;
-[findings](../wip/findings/day-file.md)). RFC-011 keeps what is not settled.
+[findings](../research/findings/day-file.md)). RFC-011 keeps what is not settled.
 
 | Part | As built |
 |---|---|
@@ -1598,7 +1597,7 @@ of the owner's decisions; the others are not in that register.
 | The error estimate in the rows and in evidence `variables` (D36); the day file carries it for the cursor (D95) | not listed |
 | The removal of old revisions and the colour ramp's clipping (RFC-011) | not listed |
 | Where it is recorded that a dataset's values may be passed on, beside `show` (D95) | not listed |
-| Three vent positions come from a source whose licence, CC BY-NC-SA 4.0, bars commercial use ([findings](../wip/findings/m2-migration.md)) | not listed |
+| Three vent positions come from a source whose licence, CC BY-NC-SA 4.0, bars commercial use | not listed |
 | How Pulse's globe picture is made when the job draws nothing (D95; §components/rendered-assets) | O108 |
 | What becomes of the baseline years' raw files against §constraints/raw-files-immutable, and what a threshold's evidence names (D94) | O104 |
 | Whether floats, sightings and record counts also start at 2020 (D93) | O109 |
@@ -1861,9 +1860,8 @@ them.
 
 V1 is one release, built after the spike in three parts (D20): part 1 the
 static site, part 2 the data side, part 3 the Globe. An RFC's closing slice
-is the part whose gate produces its evidence; the
-[definition set](../wip/2026-12-24-definition-set.md) §4 holds what each part
-contains, and its assignment of RFCs to parts is a proposal. RFC-005 is not
+is the part whose gate produces its evidence; [ADR-011](ADR-011-v1-scope.md)
+says what each part holds, and the assignment of RFCs to parts is a proposal. RFC-005 is not
 used.
 
 | RFC | Title | Status | Closes into | Closing slice | Questions |
@@ -1936,7 +1934,7 @@ RFC row here.
 
 | Dependency | State | Needed by | Questions |
 |---|---|---|---|
-| Platform RFC-141, non-text content types: datasets, evidence, artefacts, items, places and events | Accepted 2026-12-23, not built. Extension tables are the bridge (ADR-014). Requirements: `docs/wip/2026-12-23-platform-data-types-requirements.md` | Moving `ocean` tables onto the platform | OQ-48, OQ-49 |
+| Platform RFC-141, non-text content types: datasets, evidence, artefacts, items, places and events | Accepted 2026-12-23, not built. Extension tables are the bridge (ADR-014). Requirements: `docs/research/findings/2026-12-23-platform-data-types-requirements.md` | Moving `ocean` tables onto the platform | OQ-48, OQ-49 |
 | Platform RFC-141 phase 1a: data jobs, the worker process and run records | Being built in the platform's batch 4, issue 2836 (D77); not at the pinned commit | Any schedule at all (D80); the run records (D54; RFC-001) | OQ-07 |
 | Card kinds contributed by an extension | Not there (run, step 14) | Nothing in V1: a later convenience (D79) | none |
 | An extension's routes outside the files guard | Not there; one setting answers it (§contracts/public-posture); no issue opened | Nothing while the setting is used | none |

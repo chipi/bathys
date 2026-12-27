@@ -6,7 +6,7 @@ superseded by [the toolchain, completed](toolchain-2.md).
 2026-12-25, later still: the web build tools moved to their current major versions (D89, commit `cb2ba98`); the
 versions and the Node range this note names are the earlier ones.
 
-Step 1 of [the plan after the pilot](../2026-12-25-after-the-pilot.md), as
+Step 1 of the plan after the pilot, as
 [RFC-016](../../rfc/RFC-016-development-and-operations.md) sections 2 and 3 specify it. Run on 2026-12-25 on a
 development laptop with Node 25.3.0. **No workflow had run on GitHub when this was written;** later on 2026-12-25 the Docs, Web, Ocean
 and Stack workflows passed on `73d79aa`.

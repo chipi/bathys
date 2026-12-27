@@ -11,5 +11,6 @@ condition = "AND"
 paths = [
     '''^content/asset/(falkor-too|nautilus|oceanxplorer|okeanos-explorer)\.json$''',
     '''^docs/wip/findings/spike-step-2\.md$''',
+    '''^docs/research/findings/spike-step-2\.md$''',
 ]
 regexes = ['''^mission_[a-z0-9_]+$''']

@@ -105,7 +105,7 @@ models.
   Globe colours itself, and the value under the pointer is read from the same
   file. That gives the engine a job the pictures did not: it decodes and colours
   a layer on the phone. A first proof did both on a laptop with software
-  rendering ([findings](../wip/findings/day-file.md)); on a phone it is still to
+  rendering ([findings](../research/findings/day-file.md)); on a phone it is still to
   prove. Argo floats are a layer the reader turns on, off when the Globe opens
   (D105).
   Protected-area outlines are drawn into tiles and the shapes never reach

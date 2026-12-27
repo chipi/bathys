@@ -12,7 +12,7 @@ The prototype's tiles for the globe and 29 regions are 4.9 GB of plain files
 on a geographic grid, rebuilt only when a source changes. Its four tile
 folders hold 945,985 files, 753,911 without the second sea imagery set
 ([RFC-011](../rfc/RFC-011-tiles.md) §9). The options are in
-the [path to build](../wip/2026-12-24-path-to-build.md) §7.1. The owner chose
+the path to build §7.1. The owner chose
 option B on 2026-12-24.
 
 ## Decision

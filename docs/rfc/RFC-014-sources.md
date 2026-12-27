@@ -99,7 +99,7 @@ prototype 02. "Table" names are those of TA §contracts/data-dictionary and
 | Coast, OpenStreetMap land polygons | Provider download | As used | Tile build | None | Static tiles | ODbL; only rasterised tiles are shown | Yes |
 | Research vessel positions and tracks | Not chosen | To verify | None until a record is read; `vessels.update` for the strip | `ocean_month_item` for the strip; none yet for a layer | 23; 15, 16 (waiting) | To verify | Absent until a source (D19) |
 | Wreck records | Not chosen | On refresh | None until a record is read | None yet | 12 (waiting) | None read | After V1 (D29) |
-| Vent records | Not chosen; the InterRidge database is a candidate ([backlog](../wip/2026-12-24-build-backlog.md) §7) | On refresh | None until a record is read | None yet | 13 (waiting) | Licence to read | After V1 (D29) |
+| Vent records | Not chosen; the InterRidge database is a candidate | On refresh | None until a record is read | None yet | 13 (waiting) | Licence to read | After V1 (D29) |
 | Bottom-water temperature | Not chosen | Unknown | None | None | 7 (the field is left out) | None read | Absent until a source (D19) |
 
 ### The Argo credit
@@ -331,7 +331,7 @@ them, so an interrupted run leaves the earlier set whole. No set is removed.
 
 Both stages store float32, not 16-bit hundredths: a rounded threshold moves the days that tie with it. Measured on 26
 December 2026 on the development machine, building the thresholds of both baselines took 48 minutes and their files
-hold 5.6 GB ([findings](../wip/findings/2026-12-26-real-load.md)). Each baseline has one evidence record, whose file
+hold 5.6 GB ([findings](../research/findings/2026-12-26-real-load.md)). Each baseline has one evidence record, whose file
 lists every input with its size, checksum and retrieval time.
 
 **The method version** is `hobday2016-v1-draft` until the method's ADR is accepted. A draft may be rebuilt in

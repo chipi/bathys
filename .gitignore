@@ -59,3 +59,5 @@ web/src/lib/data/datasets.json
 web/mockup/
 # Where the content store is (scripts/content_store.py); the tracked example names the settings
 .content-store.env
+# Working notes are kept with the private content
+docs/wip/

@@ -6,7 +6,7 @@
 > run. The original analysis also covered Close Listening's private
 > repos; their internals, paths and production numbers were removed
 > before publication (operator, 2026-12-22). Predates scope v0.4:
-> where they differ, `docs/wip/2026-12-22-scope-v0.4.md` wins.
+> where they differ, scope v0.4 wins.
 
 ---
 

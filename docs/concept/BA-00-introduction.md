@@ -11,9 +11,8 @@
 > sources are in. Deployment config moves to the private
 > infrastructure repository; everything else is the public
 > `chipi/bathys`.
-> MCP comes last. Binding scope note:
-> `docs/wip/2026-12-22-scope-v0.4.md`. v0.3 refocus decisions:
-> `docs/wip/2026-12-22-refocus-brief.md`.
+> MCP comes last. The package is
+> written to scope v0.4, which amends the v0.3 refocus decisions.
 > Phase 1 close (2026-12-23): the audit of §4 ran, the glossary is
 > complete, open questions are in BA-04 §21. Status: §4.
 > Owner decision, 2026-12-23: Bathys is not an API hub. It offers no
@@ -282,9 +281,8 @@ OQ-62 (decided 2026-12-23: both are Globe layers).
 - BA-05 §10 marks five requirements ✅ LOCKED with a stated reason
   but no alternatives; they are accessibility standards and stay
   locked. They are not in BA-04 §20.
-- The working notes in `docs/wip/` predate the v0.4 scope and still
-  name superseded private repositories. They are not part of the
-  package and are not corrected here.
+- The working notes, kept with the content, are not part of the package
+  and are not corrected here.
 
 **Not checked.** The external figures in BA-01 (traced in BA-03
 Appendix A, not re-verified). Provider terms marked "to verify". The
@@ -323,7 +321,7 @@ repo, and no dependency on any private package.
 
 | Repository | What it holds |
 |-----------|---------------|
-| `chipi/bathys` (public) | This concept package (`docs/concept/`), working notes (`docs/wip/`), research notes (`docs/research/`), ADRs (`docs/adr/`), throwaway prototypes kept as evidence (`prototypes/`), the ocean extension (`ocean/`: ingestion jobs, Bathys's own enrichers such as heatwave detection and region aggregates, API routes), the web app (`web/`) with the clickable mock-up (`web/mockup/`), and `stack/` (lock file pinning the platform commit, the compose stack, stack tests). Today `docs/`, `scripts/`, `prototypes/`, `web/mockup/` and the root README and AGENTS exist; the app itself is not scaffolded, and the folder names `ocean/`, `web/` and `stack/` are 🔶 PROPOSED (BA-04 §13.1) |
+| `chipi/bathys` (public) | This concept package (`docs/concept/`), research notes (`docs/research/`), ADRs (`docs/adr/`), throwaway prototypes kept as evidence (`prototypes/`), the ocean extension (`ocean/`: ingestion jobs, Bathys's own enrichers such as heatwave detection and region aggregates, API routes), the web app (`web/`) with the clickable mock-up (`web/mockup/`), and `stack/` (lock file pinning the platform commit, the compose stack, stack tests). Today `docs/`, `scripts/`, `prototypes/`, `web/mockup/` and the root README and AGENTS exist; the app itself is not scaffolded, and the folder names `ocean/`, `web/` and `stack/` are 🔶 PROPOSED (BA-04 §13.1) |
 | Private infrastructure repository (existing) | Deployment config, as for Close Listening. The only private part |
 | `chipi/podcast_scraper` (platform, public, to be renamed) | The platform Bathys builds on |
 
@@ -536,7 +534,7 @@ dangerous: a diver can pass out and drown, and the squeeze of the
 water can injure the lungs.
 
 **Brief (refocus brief)**
-The v0.3 decision record, `docs/wip/2026-12-22-refocus-brief.md`.
+The v0.3 decision record.
 BA-02 to BA-06 cite it as "the brief"; scope v0.4 amends it.
 
 **Brooding coral**
@@ -1572,7 +1570,7 @@ The three parts V1 is built in, after the spike (D20): the static site
 built from files; the data side (jobs, tables, routes, Pulse and events);
 and the Globe on the real engine with its layers. They are not releases:
 V1 is one release. An RFC closes at its part
-(`docs/wip/2026-12-24-definition-set.md` §4).
+(TA §map).
 
 **Pelagic**
 Of or relating to the open ocean water column. The pelagic

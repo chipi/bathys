@@ -28,9 +28,9 @@ O-numbers the open questions; route numbers
 are those of TA §contracts/route-table. The daily path of sea surface
 temperature was run once as picture tiles, on a laptop
 ([RFC-017](RFC-017-the-spike.md), step 9;
-[findings](../wip/findings/spike-step-9.md)). D95 and D96 replace those tiles
+[findings](../research/findings/spike-step-9.md)). D95 and D96 replace those tiles
 with the day file, which is built
-([findings](../wip/findings/day-file.md); TA §contracts/daily-map-files).
+([findings](../research/findings/day-file.md); TA §contracts/daily-map-files).
 ADR-016 records the delivery of all three kinds; what it leaves open stays in
 this RFC. Nothing of the ground or the protected areas has been run.
 
@@ -105,9 +105,9 @@ failed budget in section 8 is what reopens it (OQ-33).
 The prototype's tile folder also holds a second sea imagery set from the
 map-craft experiment, 956 MB. The two sets are compared side by side, the
 same six views rendered with each, the owner picks and one ships (D55). Until
-that comparison it is open which (O95). The
-[path to build](../wip/2026-12-24-path-to-build.md) §7.1 lists 0.96 GB of
-"finer imagery" in its 4.9 GB, which matches this folder's size.
+that comparison it is open which (O95). An earlier
+estimate of 4.9 GB of tiles counts 0.96 GB of "finer imagery", which
+matches this folder's size.
 
 ### 3. Daily maps
 
@@ -179,11 +179,11 @@ a busy laptop.
 |---|---|---|
 | Fetch and store, one command a day | 2.4 s a day, the median (step 9) | about 1.7 hours |
 | Source files | 44,811,392 bytes for 29 days (step 9) | about 3.9 GB |
-| Day files | 932,290 bytes, the median ([findings](../wip/findings/day-file.md)) | about 2.4 GB |
+| Day files | 932,290 bytes, the median ([findings](../research/findings/day-file.md)) | about 2.4 GB |
 | Writing a day file by the command | 2.82 s, the median, at a load above 200 (the same) | about 2 hours |
 
 The load was run on 26 December 2026 and measured
-([findings](../wip/findings/2026-12-26-real-load.md)): 2,550 days in 73 minutes,
+([findings](../research/findings/2026-12-26-real-load.md)): 2,550 days in 73 minutes,
 fetching, storing and writing day files together, with the first 366 days read
 from disk, and 2.4 GB of day files.
 
@@ -381,7 +381,7 @@ of the daily path, as picture tiles, which D96 removes; it closes nothing about
 the day file.
 
 For the day file, the first evidence is the
-[findings](../wip/findings/day-file.md). From Part 2, which closes the daily
+[findings](../research/findings/day-file.md). From Part 2, which closes the daily
 maps: the bytes and time to write it on a batch of the load from 2020 (D93);
 the file read on the gating phone; a value under the cursor shown with its
 evidence; a page listing the days held; and one day's file replaced by its
@@ -405,7 +405,7 @@ shape.
 ## Links
 
 - [TA](../adr/BA_TA.md), [ADR-016](../adr/ADR-016-day-file-and-static-ground-tiles.md)
-- [Path to build](../wip/2026-12-24-path-to-build.md) §7.1
+
 - BA-03 §1.1, §1.3, §1.12 to §1.14, §2.1; BA-04 §3.5, §10.2, §14.3;
   OQ-05, OQ-33, OQ-61
 - `prototypes/01-explorer/README.md`

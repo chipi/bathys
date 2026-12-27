@@ -7,7 +7,7 @@
 >
 > The audit process for every asset, dataset, observation and event that
 > enters Bathys. Nothing is shown without a complete provenance record.
-> Binding input: scope v0.4 (`docs/wip/2026-12-22-scope-v0.4.md`).
+> Binding input: scope v0.4.
 > What changed in v0.4: the source document record, the claim record and
 > the "grounded" rule for extracted text are removed (§3.6 to §3.8),
 > with the machine-generated label, model and prompt versions, and the
@@ -220,7 +220,7 @@ is generated from it for the Credits page.
 ```
 
 `doi` and `citation_text` let the Credits page and the evidence drawer produce a citation for any value (requirement R4 in
-`docs/wip/2026-12-23-platform-data-types-requirements.md`). `redistribution` is "to-verify" until a person has read the provider's
+`docs/research/findings/2026-12-23-platform-data-types-requirements.md`). `redistribution` is "to-verify" until a person has read the provider's
 terms and recorded the clause in `redistribution_basis`. It is never
 inferred from the licence name. `ingest_mode` and `redistribution` are
 the BA-03 catalogue fields. Since 2026-12-23 `redistribution` records
@@ -454,7 +454,7 @@ the platform if the pattern generalises (BA-04 §13.4).
 An artefact is a file that belongs to an item: a raw provider file
 (NetCDF, GeoTIFF) or a rendered output (a tile or texture). It is not a
 text body. This is requirement R5 in
-`docs/wip/2026-12-23-platform-data-types-requirements.md`.
+`docs/research/findings/2026-12-23-platform-data-types-requirements.md`.
 
 ```json
 {

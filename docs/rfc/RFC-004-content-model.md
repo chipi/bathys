@@ -31,9 +31,9 @@ this model on the mock-up's missions and assets: the files in `content/`, the
 schemas and the relation vocabulary in `schema/`, the check
 `scripts/content_check.py` and the import. Where the build differs from the
 proposal below, the section says so. Its findings are in
-[step 2](../wip/findings/spike-step-2.md),
-[step 5](../wip/findings/spike-step-5.md) and
-[step 6](../wip/findings/spike-step-6.md).
+[step 2](../research/findings/spike-step-2.md),
+[step 5](../research/findings/spike-step-5.md) and
+[step 6](../research/findings/spike-step-6.md).
 
 ## What ADR-019 settles, and what stays open
 
@@ -514,7 +514,7 @@ source for every fact.
 
 - [TA §contracts](../adr/BA_TA.md)
 - [BA-04 §13.4 and §21](../concept/BA-04-technical-architecture.md)
-- [Path to the build §3.3 and §4.2](../wip/2026-12-24-path-to-build.md)
+
 - [Review of the platform's RFC-141](../research/2026-12-23-rfc-141-review.md)
 
 ## Changelog

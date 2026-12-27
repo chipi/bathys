@@ -358,8 +358,7 @@ depth-sensitive surfaces. Monospaced, small, informational only.
 Full-viewport globe, no chrome on initial load (CesiumJS, ADR-001).
 Zooming in past the coast takes the camera below the sea surface into
 the seafloor and water explorer (BA-04 §19A). Pinching through to under water by hand is **to
-verify on device**: the bake-off gate for it has not run on a phone
-(`docs/wip/2026-12-23-engine-bake-off.md`). Under water the water
+verify on device**: the bake-off gate for it has not run on a phone. Under water the water
 layers gain a depth slider. Compact
 layer toggle panel bottom-left listing the globe layers of BA-04
 §3.1 (the single list): Temperature, Anomaly, Heatwaves,

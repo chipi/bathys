@@ -75,9 +75,13 @@ narrative; the definition documents are organised in three planes.
 | `docs/uxs/` | UX plane: the UX reference `BA_IA.md` (surfaces, navigation, URL structure, shell regions, shared tokens), the UXS template and index. One UXS per surface |
 | `docs/rfc/` | Tech plane, moving tier: open technical questions, the RFC template and index |
 | `docs/adr/` | Tech plane, settled tier: locked decisions, the technical reference `BA_TA.md` (components, contracts, constraints, stack, the RFC and ADR state board), the ADR template and index |
-| `docs/wip/` | Working notes: plans and briefs that are still moving |
+
 | `docs/research/` | The evidence behind the decisions |
 | `docs/prototypes.md` | What each prototype asked and found |
+
+Working notes, plans and the decisions register are kept with the content, in
+the content repository's `docs/wip/`. Engineering evidence that a public
+document relies on is written as a research note under `docs/research/`.
 
 `AGENTS.md` states the conventions for writing and changing these
 documents: what gets a PRD, an RFC, an ADR or a UXS, the voice, and how

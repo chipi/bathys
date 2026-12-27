@@ -1105,7 +1105,7 @@ are run by hand, and no process of ours triggers them (D77, D80; ADR-014). The
 owner's direction is the platform's own worker. RFC-001 carries what is left open,
 among it how a run by hand is recorded once Bathys's wrapper is deleted.
 The platform requirement is R7 in
-`docs/wip/2026-12-23-platform-data-types-requirements.md`.
+`docs/research/findings/2026-12-23-platform-data-types-requirements.md`.
 
 ### 14.3 Storage layers ✅ LOCKED (raw files, Postgres), 🔶 PROPOSED (grids)
 
@@ -1386,7 +1386,7 @@ freshness (retrieval time of its newest source).
 > and currents at depth, zoomable from the globe down into the sea.
 > Models of wrecks and chosen sites come later, as enrichment of chosen
 > locations; animal models after those, not in the first mock-up.
-> See `docs/wip/2026-12-22-prototype-plan.md`. §19A covers the
+> §19A covers the
 > explorer; §19.1 to §19.5 cover the models.
 >
 > Owner decision, 2026-12-24: wrecks and reefs appear as 3D models on
@@ -1565,9 +1565,8 @@ and its kind:
   records the result.
 
 Every question still open in §21.1 and §21.3 has a "Closes at" entry:
-the RFC, build step or test that settles it. The RFC numbers are those
-of the definition set (`docs/wip/2026-12-24-definition-set.md` §4), and
-TA §map lists them; RFC-005 is not used. "RFC-141" in this section is
+the RFC, build step or test that settles it. TA §map lists the
+RFC numbers; RFC-005 is not used. "RFC-141" in this section is
 the platform's own RFC. V1 is one release built in
 three parts after the spike (D20; TA §map), so a closing point names a part
 or a test, not a slice. A
@@ -1586,7 +1585,7 @@ closing point marked "mock-up" is the clickable mock-up in
 | OQ-40 | Uncertainty: whether OISST's `err` variable and GHRSST's uncertainty fields are stored and shown, and how (BA-05 §8). Closed for OISST by D36: `err` is stored from the first day and shown in the evidence panel only | An RFC, then the observation ADR | RFC-003 | BA-03 §1 |
 | OQ-43 | A relationship vocabulary for the Atlas "related objects" and the knowledge graph: which relations exist, and their names and directions | The content-model RFC | RFC-004 | BA-02 §6 |
 | OQ-48 | Whether an Observation's evidence (dataset, variable, time, area) carries the licence of its source. The review of RFC-141 records licence, credit and a `show` field on the dataset record that evidence points to; whether the extension tables do the same is open | RFC-007 (provenance) with RFC-014 (sources) | RFC-007, RFC-014 | BA-03 §10 |
-| OQ-49 | The platform's RFC-141 on non-text content types (requirements: `docs/wip/2026-12-23-platform-data-types-requirements.md`): accepted on 2026-12-23, not built. The extension tables are shaped to it meanwhile (owner, 2026-12-24). Its data jobs, phase 1a, are being built (D77). Open: when the other phases are built and Bathys's rows move onto them | The platform maintainers, with the owner. The RFC lives in the platform repo | External: the platform's phases; RFC-004 for Bathys's side | §13.4, §19A, BA-06 §11 |
+| OQ-49 | The platform's RFC-141 on non-text content types (requirements: `docs/research/findings/2026-12-23-platform-data-types-requirements.md`): accepted on 2026-12-23, not built. The extension tables are shaped to it meanwhile (owner, 2026-12-24). Its data jobs, phase 1a, are being built (D77). Open: when the other phases are built and Bathys's rows move onto them | The platform maintainers, with the owner. The RFC lives in the platform repo | External: the platform's phases; RFC-004 for Bathys's side | §13.4, §19A, BA-06 §11 |
 | OQ-50 | Where event verification status and correction history live: extension tables, or a platform change (BA-06 §3.11). For curated entries D42 closes it: a reader sees the checked date only, and the history is in the public repository | An ADR, with OQ-49 | RFC-004 | BA-06 §11 |
 
 ### 21.2 Owner decision

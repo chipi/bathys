@@ -7,7 +7,7 @@ Date: 2026-12-24. Reviewer: the advisor. Repository at 5451bcb. Platform checkou
 `db/corpus_writer.py`, `search/capability.py`, `db/cli_handlers.py` are unchanged between the two; `extensions.py`
 gained 23 lines). Nothing was run. "Verified" below means I read the cited text or code myself. "Inferred" means I
 reason from what I read. Paths are relative to the repository unless absolute.
-I do not repeat the rows of `docs/wip/findings/r1-ta.md`; where I build on one I say so.
+I do not repeat the rows of the findings note r1-ta; where I build on one I say so.
 
 ## Part 1. Build-breaking disagreements
 
@@ -447,7 +447,7 @@ Change it as follows:
 ## Not read or not checked
 
 - `docs/concept/BA-00` to `BA-06`: not opened. Every "BA-04 §…" claim is taken from the documents citing it.
-- `docs/wip/2026-12-24-path-to-build.md`, `2026-12-24-build-backlog.md`, and thirteen of the fourteen findings
+- The path to build, the build backlog, and thirteen of the fourteen findings
   files (only `r1-ta.md` was read): a finding of mine may repeat one of theirs.
 - `docs/prd/BA_PA.md`, PRD-003, PRD-004, PRD-005, PRD-006, PRD-007: searched, not read through. PRD-001 and
   PRD-002 were read.

@@ -152,7 +152,7 @@ What follows from that reading:
 - **The baseline fetch is one large run.** The two baselines together are 1982
   to 2020, 14,245 days. Measured on 26 December 2026 on the development machine,
   the download took about 3.5 hours and holds 23.9 GB
-  ([findings](../wip/findings/2026-12-26-real-load.md)).
+  ([findings](../research/findings/2026-12-26-real-load.md)).
 - **Nothing of the baseline years is kept** but the thresholds. That sits
   against the rule that raw files are kept unchanged
   (TA §constraints/raw-files-immutable) and leaves open what the thresholds'
