@@ -9,7 +9,7 @@ web
 ## Stack
 
 Static HTML/CSS (with a little JavaScript) for the site skeleton and its
-visual proposals, in `web/mockup/`. The real app is SvelteKit with CesiumJS
+visual proposals (the mock-up, kept with the content, not in this repository). The real app is SvelteKit with CesiumJS
 lazy-loaded on the Globe page (`docs/concept/BA-04-technical-architecture.md`,
 ADR-001); it comes with slice 1's web part.
 

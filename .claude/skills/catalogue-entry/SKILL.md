@@ -7,7 +7,8 @@ description: Add or change an entry in a Bathys Atlas catalogue (a research asse
 
 Follow `docs/recipes/catalogue-entry.md`; it holds the record skeleton and the checks.
 
-**Where things live.** In the paths here `{mockup}` is the mock-up (`web/mockup/`, or `BATHYS_MOCKUP_DIR`).
+**Where things live.** In the paths here `{mockup}` is the mock-up (`web/mockup/` of the content repository, or
+`BATHYS_MOCKUP_DIR`).
 
 What goes wrong most:
 

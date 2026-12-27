@@ -4,8 +4,11 @@ This recipe adds or changes a glossary term, and the patterns that let the Scien
 whoever writes a term, a person or an agent. At the end the term is sourced, independently reviewed and marks only
 the words it defines.
 
-**Where things live.** In the paths here `{content}` is the content folder (`content/`, or `BATHYS_CONTENT_DIR`) and
-`{research}` is the source packs and reviews (`docs/research/`, or `BATHYS_RESEARCH_DIR`).
+**Where things live.** In the paths here `{content}` is the content folder (`content/` of the content repository, or
+`BATHYS_CONTENT_DIR`) and `{research}` is the source packs and reviews (`docs/research/` of the content repository, or
+`BATHYS_RESEARCH_DIR`). The content and pictures repositories are private sibling clones beside this one (`make
+content-pull`); without them these folders are the made-up sample's (in `sample/`), which holds no real
+piece, so writing needs the clones. Commit there with git, then run `make content-push` here.
 
 ## Why this exists
 
@@ -13,7 +16,7 @@ One definition is read in four places: the glossary under Science, the "Words us
 search, and the Lens note on every page a pattern matches. A definition that claims too much is wrong in all four. The
 review of 26 December 2026 found definitions that generalised one case to all, patterns that marked words with
 another meaning, and a review record older than definitions it stood for
-([the review](../research/2026-12-26-glossary-review.md)).
+(Scientific review: 23 glossary definitions and the new Lens patterns, 26 December 2026 (kept with the content)).
 
 ## Quick reference
 
@@ -178,7 +181,7 @@ A reviewer who did not write the definition or the pattern opens every source ag
 
 Each definition gets PASS, PASS WITH CHANGE (with the replacement and its source) or FAIL; each pattern KEEP, NARROW
 or DROP. The file is `{research}/YYYY-MM-DD-glossary-review.md` (add a distinguishing ending when the day already
-has one), listed in `{research}/README.md` and, while the source packs are in this repository, in the Research part of `mkdocs.yml`.
+has one). It is kept with the content: no index or navigation lists it.
 
 The reviewer covers every definition that differs from the last reviewed state, not only the ones it is handed. This
 lists them, from the repository root:

@@ -3,6 +3,7 @@ useDefault = true
 
 # Fact keys made from mission titles (mission_<slug>) read as generic API keys. All three must hold:
 # this rule, one of these files and that shape of value.
+# The files under content/asset/ are in this repository's history only, which the scan reads.
 [[allowlists]]
 description = "Mission fact keys in the asset files, and the one findings note that quotes them"
 targetRules = ["generic-api-key"]

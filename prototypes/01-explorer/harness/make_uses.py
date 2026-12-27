@@ -1,10 +1,17 @@
-# Builds web/mockup/uses.html, the map use cases: each a figure with callouts and a data strip. Run after harness/usecases.cjs (renders
-# and callout positions) and data/sections.py (profiles) have written web/mockup/img/uc.
+# Builds uses.html of the mock-up, the map use cases: each a figure with callouts and a data strip. Run after harness/usecases.cjs (renders
+# and callout positions) and data/sections.py (profiles) have written img/uc of the pictures folder. The folders are those of
+# scripts/roots.py (BATHYS_MOCKUP_DIR, BATHYS_PICTURES_DIR).
 #   python3 harness/make_uses.py
 import json
+import sys
 from html import escape as E
 from pathlib import Path
-M = Path(__file__).resolve().parents[3] / "web" / "mockup"; UC = M / "img/uc"
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+import roots  # noqa: E402
+
+M = roots.mockup_dir(); UC = roots.pictures_dir() / "img/uc"
+if not (M / "mockup.js").is_file():
+    sys.exit("make_uses: there is no mock-up: it is kept with the content (BATHYS_MOCKUP_DIR names the folder)")
 pins = lambda n: json.loads((UC / f"{n}.json").read_text()) if (UC / f"{n}.json").exists() else []
 AUD = {"curious": "Curious visitor", "diver": "Diver", "student": "Student and researcher", "dev": "Developer and data user"}
 

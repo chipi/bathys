@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { building } from '$app/env';
 import { schemaDir } from '#roots';
@@ -43,27 +42,14 @@ export interface Entry {
 export interface Content {
 	kinds: Map<string, Map<string, Entry>>;
 	phrases: Map<string, string>;
-	commit: string | null;
 }
 
 let cached: Content | undefined;
 
-// Read the way the import reads it, so that the two can be compared (route 17).
-function commitOf(root: string): string | null {
-	try {
-		return execFileSync('git', ['-C', root, 'rev-parse', 'HEAD'], {
-			encoding: 'utf8',
-			stdio: ['ignore', 'pipe', 'ignore']
-		}).trim();
-	} catch {
-		return null;
-	}
-}
-
 const perFiles = new WeakMap<object, Content>();
 
 function read(): Content {
-	const { root, catalogue, written } = files();
+	const { catalogue, written } = files();
 	const kinds = catalogue as Content['kinds'];
 	// Written pieces have no entry page, so a link to a missing one has to fail here.
 	for (const [kind, entries] of kinds) {
@@ -81,8 +67,7 @@ function read(): Content {
 	);
 	return {
 		kinds,
-		phrases: new Map(vocabulary.map((r) => [r.name, r.phrase])),
-		commit: commitOf(root)
+		phrases: new Map(vocabulary.map((r) => [r.name, r.phrase]))
 	};
 }
 

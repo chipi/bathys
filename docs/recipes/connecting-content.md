@@ -4,7 +4,10 @@ This recipe wires a new piece into the rest of Bathys, so that a reader reaches 
 whoever adds a place, a species, an organization, a science article, a story, a feature article or a glossary term.
 At the end every link a source supports is written once, in the right file, and a command shows it.
 
-**Where things live.** In the paths here `{content}` is the content folder (`content/`, or `BATHYS_CONTENT_DIR`).
+**Where things live.** In the paths here `{content}` is the content folder (`content/` of the content repository, or
+`BATHYS_CONTENT_DIR`). The content and pictures repositories are private sibling clones beside this one (`make
+content-pull`); without them these folders are the made-up sample's (in `sample/`), which holds no real
+piece, so writing needs the clones. Commit there with git, then run `make content-push` here.
 
 ## Why this exists
 

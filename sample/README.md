@@ -13,12 +13,15 @@ It is laid out as a content checkout is, so that the settable folders can point 
 No picture file is committed. `web/scripts/sample-pictures.mjs` draws a plain placeholder for every
 picture a record names, except those whose file name starts `missing-`.
 
+Where there is no clone of the content repository and no setting names a folder, every build and check works
+on the sample (`content: the sample` is its first line), and `make sample-pictures` draws the placeholders.
+Beside a clone, the `-sample` targets choose it:
+
 ```bash
-export BATHYS_CONTENT_DIR=sample/content BATHYS_RESEARCH_DIR=sample/docs/research
-export BATHYS_PICTURES_DIR=.build/sample-pictures
-node web/scripts/sample-pictures.mjs   # the placeholders
-make content-check web-check
+make sample-pictures content-check-sample web-check-sample
 ```
+
+A release build refuses the sample.
 
 ## What binds it to the schemas
 

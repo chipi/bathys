@@ -236,6 +236,14 @@ def render(items: Items) -> str:
     return "\n".join(lines) + "\n"
 
 
+def default_out() -> Path:
+    """Beside the content it lists, in the content repository; on the sample, under .build/."""
+    content = roots.content_dir()
+    if content.is_relative_to(REPO):
+        return REPO / ".build" / "todo.md"
+    return content.parent / OUT
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", type=Path)
@@ -246,7 +254,7 @@ def main(argv=None) -> int:
     # On the error stream: the output is the list itself.
     roots.report(sys.stderr, content=content)
     text = render(collect(root, content.resolve()))
-    out = args.out or root / OUT
+    out = args.out or (root / OUT if args.root else default_out())
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text, encoding="utf-8")
     sys.stdout.write(text)

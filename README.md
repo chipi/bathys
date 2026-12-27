@@ -19,8 +19,12 @@ A pilot has run: it took curated files and one day-by-day ocean dataset
 through to pages and routes, with the results in
 [RFC-017](docs/rfc/RFC-017-the-spike.md). It left an extension of the platform
 (`ocean/`), a web app that prerenders one kind of page, the Atlas entry, with a
-shell for events (`web/`), data files (`content/`, their schemas in `schema/`), a local stack (`stack/`)
-and a toolchain with CI. The site itself is not built.
+shell for events (`web/`), the schemas of the data files (`schema/`), a made-up sample of them (`sample/`), a
+local stack (`stack/`) and a toolchain with CI. The site itself is not built.
+
+This repository holds code (MIT), the documents and the sample. The site's content, its source packs and its
+pictures are not here: they are in private repositories, and without them a build uses the sample. The terms are
+in [`CONTENT-LICENSE.md`](CONTENT-LICENSE.md).
 
 ## Run it on your machine
 
@@ -32,7 +36,7 @@ repository root:
 make serve          # then open http://127.0.0.1:8480/ (or, from a phone on the same network, the address it prints)
 ```
 
-It starts the local database (port 55433), brings its tables up to date, imports `content/`, builds the site and
+It starts the local database (port 55433), brings its tables up to date, imports the content, builds the site and
 starts the API server (port 18770) and a web server (port 8480, container `bathys-serve-web`). What you see is
 the site with everything in it, sourced or not; `make serve RELEASE=1` builds the release site instead, and
 fails while `make release-check` fails. Run it again to rebuild the site. The API server keeps the code it
@@ -98,7 +102,7 @@ Each gate is a make target, and each CI workflow calls one of them.
 
 ```bash
 make web-check      # the web app: format, lint, types, unit tests, build (web/README.md)
-make content-check  # the data files in content/
+make content-check  # the data files: the content repository's clone, else the sample
 make secret-scan    # gitleaks on the history and on changes to tracked files
 make format         # rewrite the Python in ocean/ and scripts/ (black, isort)
 make format-check   # fail if it would change
@@ -114,6 +118,9 @@ CI runs gitleaks 8.30.1 on every pull request and push to `main`.
 `content-check` needs a Python with `jsonschema`, which that environment has. It runs without the source
 check, because the facts in the data files do not yet name their own sources; those files are their only home,
 and the sources are added there.
+
+Each of these says first which content it works on. Where `.content-store.env` names the private repositories
+(`.content-store.env.example`), `make content-pull` clones or updates them beside this one.
 
 ## Prototypes
 

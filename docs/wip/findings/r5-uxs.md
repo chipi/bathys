@@ -26,7 +26,7 @@
 | 3 | UXS-004 Layout: the card stands in front of the layer panel | UXS-004 acceptance: no floating box overlaps another |
 | 4 | `flavors.css`: the phone card is at layer 149 | The Lens note is at 140, so an open card covers the note on a phone |
 | 5 | UXS-002: exactly three tiles | Places named without a record have two or none |
-| 6 | UXS-007 and `science.html`: light colours to 5, 15, 30, 50 and 100 m, "a red mask turns grey" | [The openers' source pack](../../research/2026-12-25-science-openers.md) finds the depths too shallow and "grey" unsupported. The slider also drops blue past 110 m and the picture says "past 100 m" |
+| 6 | UXS-007 and `science.html`: light colours to 5, 15, 30, 50 and 100 m, "a red mask turns grey" | The six Science openers: source pack (kept with the content) finds the depths too shallow and "grey" unsupported. The slider also drops blue past 110 m and the picture says "past 100 m" |
 | 7 | D51: protected areas are absent until the terms are read | `pulse.html` draws a "Protected areas" strip card, `catalog.js` a "Protected" row and `sources.html` a WDPA row. UXS-005 lists the card as drawn |
 | 8 | UXS-009 reads D47's "codes of the link audit" as the tier, the answer code and "unclassified" | The register does not list the codes |
 | 9 | D49: "one statement per section" | The Colophon section holds a second item, "Stand-in pictures", that says "generated" again |

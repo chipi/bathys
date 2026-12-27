@@ -8,9 +8,7 @@ on:
     paths:
       - 'stack/**'
       - 'web/**'
-      - '!web/mockup/**'
       - 'ocean/**'
-      - 'content/**'
       - 'schema/**'
       - 'sample/**'
       - 'PLATFORM_REF'
@@ -24,9 +22,7 @@ on:
     paths:
       - 'stack/**'
       - 'web/**'
-      - '!web/mockup/**'
       - 'ocean/**'
-      - 'content/**'
       - 'schema/**'
       - 'sample/**'
       - 'PLATFORM_REF'
@@ -66,4 +62,3 @@ jobs:
           ocean/.venv/bin/pip install -e ocean
       - run: make mockup-install
       - run: make stack-test STACK_SERVER_HOST=0.0.0.0
-      - run: make stack-test-sample STACK_SERVER_HOST=0.0.0.0

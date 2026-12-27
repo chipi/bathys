@@ -1,4 +1,4 @@
-// Renders the prototype's globe for the static mockup (web/mockup/img/, gitignored): a square picture with the globe as a centred
+// Renders the prototype's globe for the static mockup (img/ of the pictures folder, scripts/roots.py): a square picture with the globe as a centred
 // disc 88.8 % of the width (the mockup clips it with circle(44.4 %)), the prototype's own UI hidden, and the canvas position of
 // each pin, so the mockup's pins sit on their real coordinates.
 //

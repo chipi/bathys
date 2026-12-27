@@ -932,14 +932,15 @@ is scaled by the same factor so it keeps its place against the floor.
 
 ## Map use cases for the mockup (2026-12-24)
 
-The mockup's review page `web/mockup/uses.html` shows fifteen uses of the seafloor and water maps. Its pictures are built
-here and stay out of git (`web/mockup/img/uc/`):
+The mockup's review page `uses.html` shows fifteen uses of the seafloor and water maps. Its pictures are built here into
+`img/uc/` of the pictures folder; neither the mock-up nor the pictures are in this repository (`scripts/roots.py`):
 
 ```bash
 # with the dev server on 127.0.0.1:5173
-node harness/usecases.cjs "http://127.0.0.1:5173/?tier=2" ../../web/mockup/img/uc   # renders, UI hidden, plus callout positions
-data/.venv/bin/python data/sections.py ../../web/mockup/img/uc                      # side-on profiles of salinity and temperature
-python3 harness/make_uses.py                                                         # writes web/mockup/uses.html
+PICTURES=$(python3 ../../scripts/roots.py pictures)
+node harness/usecases.cjs "http://127.0.0.1:5173/?tier=2" "$PICTURES/img/uc"   # renders, UI hidden, plus callout positions
+data/.venv/bin/python data/sections.py "$PICTURES/img/uc"                      # side-on profiles of salinity and temperature
+python3 harness/make_uses.py                                                    # writes uses.html into the mock-up
 ```
 
 The profiles take water values from the Copernicus Marine fields in `data/tiles/water` and cut sea and land by the GEBCO
@@ -983,7 +984,7 @@ All 29 regions were re-rendered on 24 December with the island fixes, D at every
 imagery, in three batches each under two hours (`FORCE=1 bash render_regions.sh …`).
 
 The mockup's Globe page shows, below the surface, the water column under the viewer (owner's choice C12, 2026-12-24):
-`data/water_column.py -29.0 36.3 1800 ../../web/mockup/img/uc/globe-column.svg` draws the model's temperature from the
+`data/water_column.py -29.0 36.3 1800 "$PICTURES/img/uc/globe-column.svg"` draws the model's temperature from the
 surface to the GEBCO seabed at that point.
 
 ### A NOAA wreck model on our seafloor (2026-12-24)

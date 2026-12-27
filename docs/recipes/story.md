@@ -2,11 +2,14 @@
 
 ## Why this exists
 
-**Where things live.** In the paths here `{content}` is the content folder (`content/`, or `BATHYS_CONTENT_DIR`),
-`{research}` is the source packs and reviews (`docs/research/`, or `BATHYS_RESEARCH_DIR`) and `{pictures}` is the
-pictures folder (`web/mockup/`, or `BATHYS_PICTURES_DIR`). A picture or drawing added or changed gets its stored sizes
-with `make pictures-sizes`, and its record the file's `sha256` and `bytes` and a `master` or a `no_master` reason;
-`make content-check` names what is missing.
+**Where things live.** In the paths here `{content}` is the content folder (`content/` of the content repository, or
+`BATHYS_CONTENT_DIR`), `{research}` is the source packs and reviews (`docs/research/` of the content repository, or
+`BATHYS_RESEARCH_DIR`) and `{pictures}` is the pictures folder (the pictures repository, or `BATHYS_PICTURES_DIR`). A
+picture or drawing added or changed gets its stored sizes with `make pictures-sizes`, and its record the file's
+`sha256` and `bytes` and a `master` or a `no_master` reason; `make content-check` names what is missing. The content
+and pictures repositories are private sibling clones beside this one (`make content-pull`); without them these folders
+are the made-up sample's (in `sample/`), which holds no real piece, so writing needs the clones. Commit
+there with git, then run `make content-push` here.
 
 A story follows one question through its evidence. It is the third written form of Bathys, beside the feature
 article (one subject of the Atlas, told as a magazine piece) and the science article (one concept, the same in
@@ -64,8 +67,8 @@ neither does a demonstration its own organisers called a success.
 
 ### 2. The source pack
 
-Written before the story, as `{research}/YYYY-MM-DD-story-<id>.md`, listed in `{research}/README.md` and, while the source packs are in this repository, in
-the Research part of `mkdocs.yml`. It holds, in this order:
+Written before the story, as `{research}/YYYY-MM-DD-story-<id>.md`. It is kept
+with the content: no index or navigation lists it. It holds, in this order:
 
 - The question in one line, and why it is a real question: what else could be the answer.
 - **A numbers ledger.** Every number the story may print, each with what was counted, where, when, by whom, the

@@ -7,7 +7,8 @@ description: Make a Bathys illustration (an animal plate, a scale silhouette, a 
 
 Follow `docs/recipes/house-graphics.md`; it holds the style sentences, the ground sentence and the record to keep.
 
-**Where things live.** In the paths here `{mockup}` is the mock-up (`web/mockup/`, or `BATHYS_MOCKUP_DIR`).
+**Where things live.** In the paths here `{mockup}` is the mock-up (`web/mockup/` of the content repository, or
+`BATHYS_MOCKUP_DIR`).
 
 In short:
 
@@ -18,6 +19,6 @@ In short:
    not retouched. An unchecked image is a placeholder and is marked as one.
 4. Record it twice under one graphic id: date and reference in `{mockup}/data/graphics.json`, which the site
    serves and which holds no brief, check note, model, product or job; `prompt`, `check`, `checked_by`, `model` and `job_id` in
-   `docs/recipes/house-graphics-records.json`. No brief is printed on the site.
+   `docs/recipes/house-graphics-records.json` of the content repository. No brief is printed on the site.
 
 A refusal such as a daily limit is reported with its exact text; it is not retried in a loop.

@@ -7,7 +7,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "scripts"))
+import todo_list  # noqa: E402
 
 
 def put(root: Path, name: str, document) -> None:
@@ -124,3 +128,14 @@ def test_it_finds_one_planted_todo_of_each_kind(tmp_path: Path) -> None:
     # The other place, the figure drawn by the page and the dated source are no gap.
     assert "find a picture of Name of stub" not in text
     assert sum("draw the figure" in r for r in rows) == 1
+
+
+def test_the_list_is_written_beside_the_content_it_reads_and_into_build_on_the_sample(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    repo = todo_list.REPO
+    monkeypatch.setenv("BATHYS_CONTENT_DIR", str(tmp_path / "content"))
+    assert todo_list.default_out() == tmp_path.resolve() / "docs" / "wip" / "todo.md"
+
+    monkeypatch.setenv("BATHYS_CONTENT_DIR", "sample/content")
+    assert todo_list.default_out() == repo / ".build" / "todo.md"

@@ -2,9 +2,12 @@
 
 ## Why this exists
 
-**Where things live.** In the paths here `{content}` is the content folder (`content/`, or `BATHYS_CONTENT_DIR`). A
-picture or drawing added or changed gets its stored sizes with `make pictures-sizes`, and its record the file's
-`sha256` and `bytes` and a `master` or a `no_master` reason; `make content-check` names what is missing.
+**Where things live.** In the paths here `{content}` is the content folder (`content/` of the content repository, or
+`BATHYS_CONTENT_DIR`). A picture or drawing added or changed gets its stored sizes with `make pictures-sizes`, and its
+record the file's `sha256` and `bytes` and a `master` or a `no_master` reason; `make content-check` names what is
+missing. The content and pictures repositories are private sibling clones beside this one (`make content-pull`);
+without them these folders are the made-up sample's (in `sample/`), which holds no real piece, so writing
+needs the clones. Commit there with git, then run `make content-push` here.
 
 A card's main picture is the first thing a reader sees, and the first openly licensed picture found is rarely
 the best one. The first catalogue entries took the first picture and several were weak: a crane filling the frame

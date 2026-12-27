@@ -2,11 +2,14 @@
 
 ## Why this exists
 
-**Where things live.** In the paths here `{content}` is the content folder (`content/`, or `BATHYS_CONTENT_DIR`),
-`{research}` is the source packs and reviews (`docs/research/`, or `BATHYS_RESEARCH_DIR`) and `{mockup}` is the
-mock-up (`web/mockup/`, or `BATHYS_MOCKUP_DIR`). A picture or drawing added or changed gets its stored sizes with
-`make pictures-sizes`, and its record the file's `sha256` and `bytes` and a `master` or a `no_master` reason; `make
-content-check` names what is missing.
+**Where things live.** In the paths here `{content}` is the content folder (`content/` of the content repository, or
+`BATHYS_CONTENT_DIR`), `{research}` is the source packs and reviews (`docs/research/` of the content repository, or
+`BATHYS_RESEARCH_DIR`) and `{mockup}` is the mock-up (`web/mockup/` of the content repository, or
+`BATHYS_MOCKUP_DIR`). A picture or drawing added or changed gets its stored sizes with `make pictures-sizes`, and its
+record the file's `sha256` and `bytes` and a `master` or a `no_master` reason; `make content-check` names what is
+missing. The content and pictures repositories are private sibling clones beside this one (`make content-pull`);
+without them these folders are the made-up sample's (in `sample/`), which holds no real piece, so writing
+needs the clones. Commit there with git, then run `make content-push` here.
 
 Every kind of thing in the Atlas except a feature article uses one pattern (owner, 2026-12-24): a page of cards with
 kind tiles on top, and a side panel that opens on a card and has its own address. On a phone the panel is the whole

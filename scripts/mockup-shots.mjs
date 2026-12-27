@@ -1,4 +1,4 @@
-// Screenshots of every page in web/mockup/ at desktop and phone size, plus a
+// Screenshots of every page of the mock-up (BATHYS_MOCKUP_DIR) at desktop and phone size, plus a
 // list of what broke on each page (console errors, failed requests, images
 // that did not load). Output goes to .build/mockup-shots/<round>/, which git
 // ignores: the pages show the owner's photographs, which are never committed.
@@ -6,15 +6,29 @@
 //   make mockup-shots ROUND=r1          (or: node scripts/mockup-shots.mjs r1)
 
 import { spawn } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "@playwright/test";
-import { mockupDir, reportRoots } from "../web/scripts/roots.mjs";
+import { mockupDir, picturesDir, reportRoots } from "../web/scripts/roots.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 reportRoots();
 const mockup = mockupDir();
+if (!existsSync(join(mockup, "mockup.js"))) {
+  console.error(
+    "mockup-shots: there is no mock-up: it is kept with the content (BATHYS_MOCKUP_DIR names the folder)",
+  );
+  process.exit(2);
+}
+const { chromium } = await import("@playwright/test");
 const round = process.argv[2] || new Date().toISOString().slice(0, 10);
 const flavor = process.env.FLAVOR || "lumen";
 const out = join(root, ".build", "mockup-shots", round);
@@ -23,7 +37,7 @@ const out = join(root, ".build", "mockup-shots", round);
 // a second copy here.
 const source = readFileSync(join(mockup, "mockup.js"), "utf8");
 const block = source.match(/const PAGES = \[([\s\S]*?)\];/);
-if (!block) throw new Error("PAGES not found in web/mockup/mockup.js");
+if (!block) throw new Error(`PAGES not found in mockup.js of the mock-up`);
 const pages = [...block[1].matchAll(/href: "([^"]+)", name: "([^"]+)"/g)].map(
   ([, href, name]) => ({ href, name, slug: href.replace(/\.html$/, "") }),
 );
@@ -33,12 +47,23 @@ const viewports = [
   { id: "phone", width: 390, height: 844, deviceScaleFactor: 2, isMobile: true },
 ];
 
+// The mock-up's pages ask for img/, which is kept with the pictures: one folder of links serves both.
+function staged() {
+  if (existsSync(join(mockup, "img"))) return mockup;
+  const at = join(root, ".build", "mockup-serve");
+  rmSync(at, { recursive: true, force: true });
+  mkdirSync(at, { recursive: true });
+  for (const name of readdirSync(mockup)) symlinkSync(join(mockup, name), join(at, name));
+  symlinkSync(join(picturesDir(), "img"), join(at, "img"));
+  return at;
+}
+
 // Port 0 lets the OS pick a free port, so a preview server already running on
 // 8471 does not collide with this one.
 function serve() {
   return new Promise((resolve, reject) => {
     const server = spawn("python3", ["-u", "-m", "http.server", "0", "--bind", "127.0.0.1"], {
-      cwd: mockup,
+      cwd: staged(),
       stdio: ["ignore", "pipe", "pipe"],
     });
     server.on("error", reject);

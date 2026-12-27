@@ -1,5 +1,5 @@
 # One Argo temperature profile drawn over the Copernicus Marine model's profile at the same place, as an SVG for the mockup's
-# map use cases (web/mockup/img/uc, kept out of git). Pressure in dbar is taken as depth in metres (within about 1 % above 2,000 m).
+# map use cases (img/uc of the pictures folder). Pressure in dbar is taken as depth in metres (within about 1 % above 2,000 m).
 #   .venv/bin/python argo_vs_model.py <argo json from Argovis> <out dir>
 import json
 import sys

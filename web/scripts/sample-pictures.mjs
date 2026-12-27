@@ -6,14 +6,17 @@
 //   BATHYS_CONTENT_DIR=sample/content BATHYS_PICTURES_DIR=.build/sample-pictures \
 //     node web/scripts/sample-pictures.mjs
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join, sep } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, resolve, sep } from 'node:path';
 import { crc32, deflateSync } from 'node:zlib';
-import { contentDir, mockupDir, picturesDir, reportRoots } from './roots.mjs';
+import { contentDir, picturesDir, REPO, reportRoots } from './roots.mjs';
 
 reportRoots();
 const to = picturesDir();
-if (to === mockupDir()) {
+// A store's pictures carry the index of their sizes; without a setting only the sample's own folder
+// is written to.
+const own = to === resolve(REPO, '.build', 'sample-pictures');
+if (existsSync(join(to, 'img', 'ladder.json')) || (!process.env.BATHYS_PICTURES_DIR && !own)) {
 	console.error('sample-pictures: set BATHYS_PICTURES_DIR, so that no real picture is overwritten');
 	process.exit(2);
 }

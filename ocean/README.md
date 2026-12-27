@@ -29,10 +29,11 @@ docker compose -f compose.yml up -d --wait            # project bathys-dev, port
 export PODCAST_DATABASE_URL=postgresql://bathys:local-only@127.0.0.1:55433/bathys_dev
 export PODCAST_DB_PLANE=player OCEAN_DATA_DIR=$PWD/.data APP_DATA_DIR=$PWD/.data/app
 mkdir -p .data/app .data/corpus
+CONTENT=$(python3 ../scripts/roots.py content)     # the content repository's clone, else the sample
 
 .venv/bin/python -m podcast_scraper.cli db upgrade --plane player     # platform and ocean tables
-.venv/bin/python -m podcast_scraper.cli curated-import --content ../content             # keys to rows
-.venv/bin/python -m podcast_scraper.cli curated-import --content ../content --verify    # compare only
+.venv/bin/python -m podcast_scraper.cli curated-import --content "$CONTENT"             # keys to rows
+.venv/bin/python -m podcast_scraper.cli curated-import --content "$CONTENT" --verify    # compare only
 .venv/bin/python -m podcast_scraper.cli serve --output-dir .data/corpus --port 18770 --no-static
 
 docker compose -f compose.yml down                    # your own containers only
@@ -108,7 +109,7 @@ With the environment of "Run it locally":
 ```bash
 export PODCAST_DATABASE_PIPELINE_RW_URL=$PODCAST_DATABASE_URL    # the platform's run record is written here
 
-.venv/bin/python -m podcast_scraper.cli curated-import --content ../content            # 1 content to rows
+.venv/bin/python -m podcast_scraper.cli curated-import --content "$CONTENT"            # 1 content to rows
 .venv/bin/python -m podcast_scraper.cli days-load --from 2026-07-02 --to 2026-07-31    # 2 rows and day files
 .venv/bin/python -m podcast_scraper.cli dataset-show --dataset noaa-oisst-v2.1-avhrr --show yes \
   --basis "BA-03 §1.3"                                                                 # 3 once

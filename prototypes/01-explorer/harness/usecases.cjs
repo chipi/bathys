@@ -1,4 +1,4 @@
-// Clean renders (prototype UI hidden) for the mockup's map use cases, 1600 x 1000, into <out dir> (web/mockup/img/uc, gitignored).
+// Clean renders (prototype UI hidden) for the mockup's map use cases, 1600 x 1000, into <out dir> (img/uc of the pictures folder).
 //   node harness/usecases.cjs <app url> <out dir> [name,name]
 const { chromium } = require("../../../node_modules/@playwright/test");
 const path = require("path");

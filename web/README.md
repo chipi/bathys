@@ -1,7 +1,10 @@
 # web: the Bathys site
 
-SvelteKit with the static adapter: the build prerenders the pages from the data files in `../content`, or in
-`BATHYS_CONTENT_DIR`; `scripts/roots.mjs` holds that setting and those of the schemas and the picture files. `mockup/` is the reference design and is outside the app's build, lint and tests.
+SvelteKit with the static adapter: the build prerenders the pages from the data files of the content folder.
+`scripts/roots.mjs` holds where that, the schemas and the picture files are read from: a setting such as
+`BATHYS_CONTENT_DIR`, else the sibling clone of the content or pictures repository, else the made-up
+[sample](../sample/README.md). The content and the pictures are not in this repository. A build's first line says
+which body it uses, and a release build refuses the sample.
 
 Needs Node 22.17 or later in the 22 line, Node 24, or Node 26 or later; CI uses Node 24. From the repository root:
 
@@ -19,7 +22,7 @@ breaks it. `tests/build.test.ts` proves it with a broken copy. `make content-che
 ## Tests and the content they run on
 
 One suite runs on two bodies of content: the real one, and the made-up sample under
-[`sample/`](../sample/README.md), chosen by `BATHYS_CONTENT_DIR` and the settings beside it. A test
+[`sample/`](../sample/README.md), the one used where there is no clone and no setting. A test
 whose claim holds for any valid content reads the body it runs on, and takes the records it needs by
 what they are (`tests/body.ts`). A fact about one body is in its `checks.json`, never in a test. A
 test of a made-up case (`tests/sample.test.ts`, `tests/todo.test.ts` and those built on

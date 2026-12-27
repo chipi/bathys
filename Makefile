@@ -23,12 +23,18 @@ OCEAN_TEST_ENV := env -u PODCAST_DATABASE_PIPELINE_RW_URL -u PODCAST_SERVE_APP_O
 .PHONY: help docs-install docs-build docs-serve lint-markdown docs-checklist docs-check mockup-install mockup-shots
 .PHONY: ci ci-fast secret-scan format format-check lint
 .PHONY: web-install web-check content-check todo ocean-venv test-db-up test-db-down ocean-check stack-test
-.PHONY: release-check release-build
+.PHONY: release-check release-build release-guard
 .PHONY: serve serve-stop refresh
 .PHONY: pictures-sizes content-pull content-push content-verify pictures-remake
+.PHONY: body
 .PHONY: sample-pictures content-check-sample web-check-sample ocean-check-sample stack-test-sample
 
 ROUND ?= $(shell date +%Y-%m-%d)
+
+# Which body of content the target works on, said first and once: the tools it starts are told.
+export BATHYS_ROOTS_REPORTED := make
+body:
+	@python3 scripts/roots.py
 
 # 1 makes `serve` and `refresh` build the release site.
 RELEASE ?=
@@ -42,22 +48,22 @@ help:
 	@echo "make docs-checklist Run scripts/docs_check.sh (gating sentences, anchors, indexes, voice)"
 	@echo "make docs-check     Lint, checklist and strict build (what CI runs)"
 	@echo "make mockup-install Install the pinned Playwright and its Chromium"
-	@echo "make mockup-shots   Screenshot every mockup page into .build/mockup-shots/\$$ROUND"
+	@echo "make mockup-shots   Screenshot every mockup page into .build/mockup-shots/\$$ROUND (needs a mock-up)"
 	@echo "make secret-scan    gitleaks on the history and on changes to tracked files, as CI does; needs gitleaks"
 	@echo "make format         Rewrite the Python in ocean/ and scripts/ with black and isort"
 	@echo "make format-check   Fail if black or isort would change that Python"
 	@echo "make lint           flake8 on the Python in ocean/ and scripts/ (documents: make lint-markdown)"
 	@echo "make web-install    Install the web app's pinned dependencies (npm ci in web/)"
 	@echo "make web-check      Format check, lint, type check, unit tests and production build of web/"
-	@echo "make content-check  Check content/ (source check off: the mock-up names sources per entry, not per fact)"
-	@echo "make todo           List everything not finished and write docs/wip/todo.md"
+	@echo "make content-check  Check the content (source check off: the mock-up names sources per entry, not per fact)"
+	@echo "make todo           List everything not finished, into the content repository (.build/ on the sample)"
 	@echo "make pictures-sizes Make the stored sizes of new or changed pictures (a build encodes nothing)"
 	@echo "make content-pull   Clone or update the content and pictures repositories, where a store is configured"
 	@echo "make content-push   Push masters, pictures, then content, after the checks on this machine"
 	@echo "make content-verify Prove what the stores hold against the records (STORE_ARGS='--tmp DIR')"
 	@echo "make pictures-remake Replace the pictures repository's history on the remote with its current files"
-	@echo "make release-check  Check content/ with the source check on; fails until every fact has a source"
-	@echo "make release-build  release-check, then the site build with BATHYS_RELEASE=1"
+	@echo "make release-check  Check the content with the source check on; fails until every fact has a source"
+	@echo "make release-build  release-check, then the site build with BATHYS_RELEASE=1; refuses the sample"
 	@echo "make test-db-up     Start the throwaway Postgres of the tests (port 55434); test-db-down removes it"
 	@echo "make ocean-check    format-check, lint, then extension tests and migration check on a throwaway Postgres"
 	@echo "make stack-test     Build the site, run the local stack and check it in a browser"
@@ -90,13 +96,13 @@ lint-markdown:
 docs-checklist:
 	bash scripts/docs_check.sh
 
-docs-check: lint-markdown docs-checklist docs-build
+docs-check: body lint-markdown docs-checklist docs-build
 
 mockup-install:
 	env -u NODE_OPTIONS npm ci
 	env -u NODE_OPTIONS npx playwright install chromium
 
-mockup-shots:
+mockup-shots: body
 	env -u NODE_OPTIONS node scripts/mockup-shots.mjs $(ROUND)
 
 $(WEB_DEPS): web/package.json web/package-lock.json
@@ -104,7 +110,7 @@ $(WEB_DEPS): web/package.json web/package-lock.json
 
 web-install: $(WEB_DEPS)
 
-web-check: $(WEB_DEPS)
+web-check: body $(WEB_DEPS)
 	cd web && env -u NODE_OPTIONS npm run format-check
 	cd web && env -u NODE_OPTIONS npm run lint
 	cd web && env -u NODE_OPTIONS npm run check
@@ -117,25 +123,25 @@ secret-scan:
 	$(GITLEAKS) --pre-commit --staged
 	@! git ls-files | grep -E '(^|/)\.env$$'
 
-format: ocean-venv
+format: body ocean-venv
 	$(OCEAN_PY) -m black $(PY_SOURCES)
 	$(OCEAN_PY) -m isort $(PY_SOURCES)
 
-format-check: ocean-venv
+format-check: body ocean-venv
 	$(OCEAN_PY) -m black --check $(PY_SOURCES)
 	$(OCEAN_PY) -m isort --check-only $(PY_SOURCES)
 
-lint: ocean-venv
+lint: body ocean-venv
 	$(OCEAN_PY) -m flake8 --config .flake8 $(PY_SOURCES) --count --show-source --statistics
 
-content-check:
+content-check: body
 	$(CONTENT_PYTHON) scripts/content_check.py --no-source-check
 	$(CONTENT_PYTHON) -m pytest scripts/tests -q -p no:cacheprovider
 
-todo:
+todo: body
 	@$(CONTENT_PYTHON) scripts/todo_list.py
 
-pictures-sizes:
+pictures-sizes: body
 	$(CONTENT_PYTHON) scripts/picture_ladder.py
 
 # The content store (RFC-019). Settings: .content-store.env (names in .content-store.env.example).
@@ -154,10 +160,14 @@ content-verify:
 pictures-remake:
 	$(STORE) remake $(STORE_ARGS)
 
-release-check:
+release-check: body
 	$(CONTENT_PYTHON) scripts/content_check.py
 
-release-build: release-check $(WEB_DEPS)
+# Refuses the sample and a content clone with work that is not committed and pushed.
+release-guard: body
+	@node web/scripts/release-guard.mjs
+
+release-build: release-guard release-check $(WEB_DEPS)
 	cd web && env -u NODE_OPTIONS BATHYS_RELEASE=1 npm run build
 
 ocean-venv:
@@ -169,18 +179,19 @@ test-db-up:
 test-db-down:
 	$(TEST_DB) down
 
-ocean-check: ocean-venv format-check lint test-db-up
+ocean-check: body ocean-venv format-check lint test-db-up
 	mkdir -p $(CHECK_DIR)/data $(CHECK_DIR)/app
 	$(OCEAN_TEST_ENV) $(OCEAN_PY) -m pytest ocean/tests -q $(PYTEST_ARGS); status=$$?; \
 		$(MAKE) test-db-down; exit $$status
 
-stack-test: ocean-venv $(WEB_DEPS)
+stack-test: body ocean-venv $(WEB_DEPS)
 	@test -d node_modules/@playwright/test || { echo "Playwright is missing: make mockup-install"; exit 1; }
 	cd web && env -u NODE_OPTIONS npm run build
 	DOCKER="$(DOCKER)" bash scripts/stack_test.sh
 
 # The same gates on the made-up sample (sample/README.md); its pictures are drawn first.
-SAMPLE_ENV := BATHYS_CONTENT_DIR=sample/content BATHYS_RESEARCH_DIR=sample/docs/research BATHYS_PICTURES_DIR=.build/sample-pictures
+SAMPLE_ENV := BATHYS_CONTENT_DIR=sample/content BATHYS_RESEARCH_DIR=sample/docs/research BATHYS_PICTURES_DIR=.build/sample-pictures \
+	BATHYS_MOCKUP_DIR=sample/web/mockup
 
 sample-pictures:
 	$(SAMPLE_ENV) node web/scripts/sample-pictures.mjs
@@ -198,7 +209,7 @@ stack-test-sample:
 	$(SAMPLE_ENV) $(MAKE) stack-test
 
 # Loads no data: `refresh` does, when a person runs it.
-serve: ocean-venv $(WEB_DEPS)
+serve: body ocean-venv $(WEB_DEPS)
 	@$(SERVE) ports
 	@$(SERVE) database
 	@$(SERVE) tables
@@ -214,7 +225,7 @@ serve-stop:
 
 # One id for the run events of all the steps of one refresh.
 refresh: export BATHYS_REFRESH_ID := refresh-$(shell date -u +%Y%m%dT%H%M%SZ)
-refresh: ocean-venv $(WEB_DEPS)
+refresh: body ocean-venv $(WEB_DEPS)
 	@$(SERVE) database
 	@$(SERVE) days
 	@$(SERVE) series
@@ -225,6 +236,6 @@ refresh: ocean-venv $(WEB_DEPS)
 	@$(SERVE) site again
 
 # Quickest first, so that a failure shows early. ci-fast needs no container.
-ci-fast: secret-scan content-check format-check lint docs-check web-check
+ci-fast: body secret-scan content-check format-check lint docs-check web-check
 
 ci: ci-fast release-check stack-test ocean-check

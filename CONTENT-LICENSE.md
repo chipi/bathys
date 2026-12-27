@@ -3,13 +3,17 @@
 Bathys's material stands under different terms. This page says which is
 which.
 
+This repository holds code, documents and a made-up sample. The site's content (its texts, records and source
+packs) and its pictures are not in this repository: they are kept in a private repository, apart from the code.
+
 ## Bathys's own content: CC BY 4.0
 
 The text, stories and illustrations that Bathys writes and draws are
 licensed under the [Creative Commons Attribution 4.0 International
 licence](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). This
-covers the documentation under `docs/` and the content the site
-publishes. It does not cover the owner's own photographs (below).
+covers the documentation under `docs/`, the sample under `sample/`, and the
+text and drawings the site publishes, on the terms stated there. It does not
+cover the owner's own photographs (below).
 
 You may share and adapt this material for any purpose, including
 commercially, if you give credit, link to the licence and say what you
@@ -22,8 +26,8 @@ permission, which is for Bathys only: ask the photographer before you reuse one.
 
 These are the photographs the owner took. No licence of the code, the
 text or the drawings covers them, wherever a copy or a record of one
-stands in this repository. Each carries a credit line and no watermark;
-its record in `content/pictures.json` says `All rights reserved`.
+stands, in this repository's history too. Each carries a credit line and no
+watermark; its picture record says `All rights reserved`.
 
 ## Code: MIT
 
@@ -37,8 +41,8 @@ The code is under the MIT licence in [`LICENSE`](LICENSE).
   data API. The sources and their terms are in the [data
   catalog](docs/concept/BA-03-data-catalog.md); "to verify" means the
   terms have not been read yet and the data is not shown.
-- **Photographs from others.** Each image keeps its own licence, shown
-  in its caption and on the Credits page. Photographs under CC BY-SA
+- **Pictures by others.** Each keeps its own licence, recorded per
+  picture and shown in its caption and on the Credits page. Photographs under CC BY-SA
   keep that licence, and Bathys shows them unmodified: it does not
   colour-grade or tint them.
 - **Institutional images and models.** Each follows the terms of the

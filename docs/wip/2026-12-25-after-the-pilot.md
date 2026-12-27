@@ -56,8 +56,8 @@ Part 1's state line by line.
 
 The seven are the feature articles other than Grand Congloué. Their review findings are confirmed in their text (D109);
 each review also asks for a change in a place record, a graphics record, a picture or an interface string
-([the confirmation](../research/2026-12-25-feature-articles-review-confirmation.md)). Five drawings are since corrected
-(D117, commit `6393039`). Their [independent check](../research/2026-12-26-corrected-drawings-check.md) passes three
+(Feature articles: the reviews on file, confirmed (kept with the content)). Five drawings are since corrected
+(D117, commit `6393039`). The five corrected drawings: an independent check (kept with the content) passes three
 with a note and fails two on one feature each: the gray whale plate's flukes and the marine iguana diagram's swimmer.
 The sardine and hammerhead plates' edges and the hammerhead map's line style remain too.
 

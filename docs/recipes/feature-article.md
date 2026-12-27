@@ -2,11 +2,14 @@
 
 ## Why this exists
 
-**Where things live.** In the paths here `{content}` is the content folder (`content/`, or `BATHYS_CONTENT_DIR`),
-`{research}` is the source packs and reviews (`docs/research/`, or `BATHYS_RESEARCH_DIR`) and `{pictures}` is the
-pictures folder (`web/mockup/`, or `BATHYS_PICTURES_DIR`). A picture or drawing added or changed gets its stored sizes
-with `make pictures-sizes`, and its record the file's `sha256` and `bytes` and a `master` or a `no_master` reason;
-`make content-check` names what is missing.
+**Where things live.** In the paths here `{content}` is the content folder (`content/` of the content repository, or
+`BATHYS_CONTENT_DIR`), `{research}` is the source packs and reviews (`docs/research/` of the content repository, or
+`BATHYS_RESEARCH_DIR`) and `{pictures}` is the pictures folder (the pictures repository, or `BATHYS_PICTURES_DIR`). A
+picture or drawing added or changed gets its stored sizes with `make pictures-sizes`, and its record the file's
+`sha256` and `bytes` and a `master` or a `no_master` reason; `make content-check` names what is missing. The content
+and pictures repositories are private sibling clones beside this one (`make content-pull`); without them these folders
+are the made-up sample's (in `sample/`), which holds no real piece, so writing needs the clones. Commit
+there with git, then run `make content-push` here.
 
 An Atlas feature article has a fixed shape (UXS-001). This recipe is the order of work that fills it, so a new
 article matches the eight that exist and every fact in it has a source.
@@ -28,8 +31,8 @@ article matches the eight that exist and every fact in it has a source.
 
 ### 1. Research
 
-Write the note as `{research}/YYYY-MM-DD-<subject>.md`, add it to `{research}/README.md` and, while the source packs are in this repository, to the Research
-section of `mkdocs.yml`. Ask for the same fields every time:
+Write the note as `{research}/YYYY-MM-DD-<subject>.md`; it is kept with the content, and no index or
+navigation lists it. Ask for the same fields every time:
 
 - What happens, with a source for each number.
 - Where the animals or events are, month by month.

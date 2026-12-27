@@ -195,6 +195,11 @@ states its rules directly and never points to private methodology.
   read; it is never inferred.
 - Cite platform and external records by their numbers and public names
   only.
+- The content, its source packs and reviews, the mock-up and the pictures
+  are not in this repository. A writer works in the sibling clones of the
+  content and pictures repositories (`make content-pull`), by the recipes
+  in `docs/recipes/`, commits there and runs `make content-push`. Without
+  the clones, builds and checks use the made-up `sample/`.
 
 ## Building and checking
 

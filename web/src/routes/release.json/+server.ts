@@ -1,8 +1,8 @@
-import { content } from '#lib/server/content.ts';
+import { pair } from '#roots';
 
 export const prerender = true;
 
-// The commit the site was built from, to compare with route 17.
+// The two commits the site was built from; route 17 reports the content's.
 export function GET() {
-	return Response.json({ commit: content().commit });
+	return Response.json(pair());
 }

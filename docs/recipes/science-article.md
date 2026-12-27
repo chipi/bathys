@@ -2,11 +2,14 @@
 
 ## Why this exists
 
-**Where things live.** In the paths here `{content}` is the content folder (`content/`, or `BATHYS_CONTENT_DIR`),
-`{research}` is the source packs and reviews (`docs/research/`, or `BATHYS_RESEARCH_DIR`) and `{pictures}` is the
-pictures folder (`web/mockup/`, or `BATHYS_PICTURES_DIR`). A picture or drawing added or changed gets its stored sizes
-with `make pictures-sizes`, and its record the file's `sha256` and `bytes` and a `master` or a `no_master` reason;
-`make content-check` names what is missing.
+**Where things live.** In the paths here `{content}` is the content folder (`content/` of the content repository, or
+`BATHYS_CONTENT_DIR`), `{research}` is the source packs and reviews (`docs/research/` of the content repository, or
+`BATHYS_RESEARCH_DIR`) and `{pictures}` is the pictures folder (the pictures repository, or `BATHYS_PICTURES_DIR`). A
+picture or drawing added or changed gets its stored sizes with `make pictures-sizes`, and its record the file's
+`sha256` and `bytes` and a `master` or a `no_master` reason; `make content-check` names what is missing. The content
+and pictures repositories are private sibling clones beside this one (`make content-pull`); without them these folders
+are the made-up sample's (in `sample/`), which holds no real piece, so writing needs the clones. Commit
+there with git, then run `make content-push` here.
 
 Science is an encyclopedia for anyone from 7 to 77: eleven science sections, each opened by its 101, each holding
 science articles (owner, 2026-12-25 and 2026-12-26, D177). Every science article has one shape, so that some sixty of
@@ -34,7 +37,7 @@ Who does what when the writing is delegated.
 
 | Who | Does | Files |
 |---|---|---|
-| The writer | Steps 1 to 3 and 7; the article's own links of step 5; the briefs for the pictures, with each explainer's alt text, marks, key and caption filled into `figs` | The pack, `{content}/science-article/<id>.json`, the research README, `mkdocs.yml` |
+| The writer | Steps 1 to 3 and 7; the article's own links of step 5; the briefs for the pictures, with each explainer's alt text, marks, key and caption filled into `figs` | The pack, `{content}/science-article/<id>.json` |
 | The coordinating session | The pictures, because they cost credits; new glossary terms; the links back from data views, Atlas entries and the Science Lens; sending the article to a reviewer | `{pictures}/img/`, the two graphics records, `{content}/lens.json`, `{content}/data-views.json`, BA-00 |
 | The reviewer | Step 6 | The review file |
 
@@ -50,8 +53,8 @@ section. A new title needs the owner's word; a title that names one animal or on
 
 ### 2. The source pack
 
-Write the pack before the article, as `{research}/YYYY-MM-DD-science-article-<id>.md`, and list it in
-`{research}/README.md` and, while the source packs are in this repository, in the Research part of `mkdocs.yml`. Ask for the same parts every time:
+Write the pack before the article, as `{research}/YYYY-MM-DD-science-article-<id>.md`; it is kept
+with the content, and no index or navigation lists it. Ask for the same parts every time:
 
 - In one line, and a version a seven-year-old follows that is still true.
 - What it is, exactly: the definition in its authors' words, with its numbers.
@@ -197,7 +200,8 @@ where nature has none says so in its caption, or is drawn again.
 
 Each generated picture gets two records, as the [house graphics](house-graphics.md) recipe gives them: the served
 one in `{content}/graphics.json` without model, brief or job, and the full one in
-`docs/recipes/house-graphics-records.json`.
+`docs/recipes/house-graphics-records.json` of the content
+repository.
 
 ### 5. Links both ways
 
@@ -229,7 +233,7 @@ until then it is `false`.
 - The article's `state` is `full` and it has a `line`, so its row in the section shows one.
 - Only a diagram drawn by code needs code, under the name a part gives in `fig`; an explainer needs only its entry
   in `figs`.
-- The research README and `mkdocs.yml` list the pack and the review.
+- The pack and the review are in `{research}/`, committed in the content repository.
 
 ## Verification
 

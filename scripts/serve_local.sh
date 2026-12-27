@@ -24,10 +24,6 @@ else
   export BATHYS_TILES=$work/tiles
 fi
 
-# The content the database step imports (scripts/roots.py holds the same setting and default).
-content=${BATHYS_CONTENT_DIR:-$PWD/content}
-[[ $content == /* ]] || content=$PWD/$content
-
 export PODCAST_DATABASE_URL=postgresql://bathys:local-only@127.0.0.1:55433/bathys_dev
 export PODCAST_DB_PLANE=player OCEAN_DATA_DIR=$PWD/ocean/.data APP_DATA_DIR=$PWD/ocean/.data/app
 unset PODCAST_DATABASE_PIPELINE_RW_URL PODCAST_SERVE_APP_ONLY PODCAST_CORPUS_SERVED_FROM_ROWS
@@ -104,6 +100,8 @@ case "${1:-}" in
       fail "something that make serve did not start answers on $address; stop it first"
     fi
     say "ports $api_port and ${address##*:} are free or already ours"
+    # The working copies as they stand: nothing is pulled.
+    say "building $(node web/scripts/release-guard.mjs --pair)"
     ;;
   database)
     # Never recreated and never removed: its volume holds the load.
@@ -112,7 +110,8 @@ case "${1:-}" in
     ;;
   tables)
     logged upgrade ocean db upgrade --plane player
-    [ "$content" = "$PWD/content" ] || say "content read from $content"
+    # The folder the build reads (scripts/roots.py).
+    content=$(python3 scripts/roots.py content)
     logged import ocean curated-import --content "$content"
     say "tables at the newest migration; content imported $(grep '^{' "$work/import.log" | tail -n 1)"
     ;;

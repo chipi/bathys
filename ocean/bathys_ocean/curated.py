@@ -285,9 +285,7 @@ def parse(argv: Sequence[str]) -> argparse.Namespace:
 
 def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
     started = time.perf_counter()
-    moved = roots_line(content=args.content)
-    if moved:
-        log.warning("%s", moved)
+    log.info("%s", roots_line(content=args.content))
     try:
         if args.verify:
             content, found = verify_content(args.content)

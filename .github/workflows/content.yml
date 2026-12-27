@@ -1,12 +1,12 @@
 name: Content
 
-# The data files' gates: `make content-check` and `make release-check`.
+# The data files' gate on the made-up sample: `make content-check`. The release check needs the
+# real content and runs in real-content.yml.
 
 on:
   push:
     branches: [main]
     paths:
-      - 'content/**'
       - 'schema/**'
       - 'sample/**'
       - 'scripts/roots.py'
@@ -19,7 +19,6 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'content/**'
       - 'schema/**'
       - 'sample/**'
       - 'scripts/roots.py'
@@ -48,5 +47,3 @@ jobs:
           python-version: '3.12'
       - run: pip install jsonschema==4.26.0 referencing==0.37.0 pytest==9.2.0
       - run: make content-check
-      - run: make release-check
-      - run: make content-check-sample

@@ -2,10 +2,13 @@
 
 ## Why this exists
 
-**Where things live.** In the paths here `{content}` is the content folder (`content/`, or `BATHYS_CONTENT_DIR`) and
-`{mockup}` is the mock-up (`web/mockup/`, or `BATHYS_MOCKUP_DIR`). A picture or drawing added or changed gets its
-stored sizes with `make pictures-sizes`, and its record the file's `sha256` and `bytes` and a `master` or a
-`no_master` reason; `make content-check` names what is missing.
+**Where things live.** In the paths here `{content}` is the content folder (`content/` of the content repository, or
+`BATHYS_CONTENT_DIR`) and `{mockup}` is the mock-up (`web/mockup/` of the content repository, or `BATHYS_MOCKUP_DIR`).
+A picture or drawing added or changed gets its stored sizes with `make pictures-sizes`, and its record the file's
+`sha256` and `bytes` and a `master` or a `no_master` reason; `make content-check` names what is missing. The content
+and pictures repositories are private sibling clones beside this one (`make content-pull`); without them these folders
+are the made-up sample's (in `sample/`), which holds no real piece, so writing needs the clones. Commit
+there with git, then run `make content-push` here.
 
 Bathys draws its own illustrations: the animals, the scale figures, later the cutaways. They are made with an image
 model (Higgsfield) from a written brief, in a small set of fixed styles, so that a page made next year matches a page
@@ -98,7 +101,7 @@ are in TA §contracts/curated-files and RFC-007):
 | Where | Served to readers | Holds |
 |---|---|---|
 | `{content}/graphics.json` | Yes | `file`, `aspect`, `style`, `tool` (the words "image model"), `date`, `modifications`, `reference` (file, and url and licence where there are any), and where the drawing needs them `name`, `sci`, `look`, `labels`, `note`, `length_m` |
-| `docs/recipes/house-graphics-records.json` | No | `model`, `job_id`, `prompt` (the full brief), `check` (the check note), `checked_by` |
+| `docs/recipes/house-graphics-records.json` of the content repository | No | `model`, `job_id`, `prompt` (the full brief), `check` (the check note), `checked_by` |
 
 The served file names no model, tool product or job, and carries no brief and no check note. A new drawing gets both
 records. The served shape is `schema/graphics.schema.json`, which takes no brief and no check note. A label
@@ -122,7 +125,7 @@ figure with a caption and its record.
 
 - `{content}/graphics.json` has a record with no brief, check note, model, product name or job id, and
   `make content-check` passes.
-- `docs/recipes/house-graphics-records.json` has the model, job id, brief, check note and checker under the same graphic
+- `docs/recipes/house-graphics-records.json` of the content repository has the model, job id, brief, check note and checker under the same graphic
   id.
 - The reference check is written down, with the reference named.
 - The image has the cream ground and no text in it.

@@ -1,6 +1,6 @@
 # RFC-019 — The content store: where content, media and masters live, and how a build gets them
 
-> **Status** · Draft v0.6  
+> **Status** · Draft v0.7  
 > **TA anchor** · TA §constraints/hermetic-build · TA §constraints/no-provider-data-in-repo · TA §contracts/curated-files · TA §components/picture-ladder  
 > **Related** · [ADR-004](../adr/ADR-004-curated-content-as-files.md), [ADR-007](../adr/ADR-007-how-a-picture-is-chosen.md), [ADR-019](../adr/ADR-019-content-is-files-in-two-families.md), RFC-016 (development and operations)  
 > **Closes into** · ADR (pending)  
@@ -389,6 +389,10 @@ kept in two places.
 
 ## Changelog
 
+- v0.7 · 2026-12-27 · Slice 7, the cutover, is done (D226): a fresh copy with no store is green on the sample, and
+  the real build matches the build before it file for file, `release.json` apart, which now names the pair. The
+  old addresses of the source packs on the documentation site are checked after the site is published. The ADR
+  is not written: the RFC closes after the drills.
 - v0.6 · 2026-12-26 · After a third independent review of the identical
   layout at both sites' sizes, and D221. Sibling clones in place of an ignored
   folder; the sizes of a picture made once and stored, on both sites; the

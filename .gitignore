@@ -40,13 +40,11 @@ dist/
 __pycache__/
 .build/
 .venv-docs/
-# Map use-case renders, callout positions and profiles (built by prototypes/01-explorer; hold provider-derived values)
-web/mockup/img/uc/
 .uv-cache/
 *.egg-info/
 web/build/
 web/.svelte-kit/
-# Copies of the mock-up pictures that web/scripts/pictures.mjs brings for a build
+# Copies of the pictures that web/scripts/pictures.mjs brings for a build
 web/static/media/
 # The sizes of those copies and of their smaller versions (scripts/picture_ladder.py)
 web/src/lib/pictures.gen.json
@@ -56,7 +54,8 @@ web/src/lib/data/datasets.json
 # A developer's private settings (push addresses, keys). Only the examples, with no values, are tracked.
 .env*
 !.env*.example
-# The index of the pictures' stored sizes (scripts/picture_ladder.py): kept with the pictures
-web/mockup/img/ladder.json
+# The mock-up and the pictures are not in this repository; a folder left from when they were (renders
+# and values from providers' data among them) is never committed
+web/mockup/
 # Where the content store is (scripts/content_store.py); the tracked example names the settings
 .content-store.env

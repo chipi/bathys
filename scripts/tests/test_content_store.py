@@ -284,6 +284,7 @@ def site(tmp_path: Path) -> Path:
 
 def bring(root: Path) -> str:
     env = {k: v for k, v in os.environ.items() if not k.startswith("BATHYS_")}
+    env |= {"BATHYS_CONTENT_DIR": "content", "BATHYS_PICTURES_DIR": "web/mockup"}
     done = subprocess.run(
         ["node", str(root / "web" / "scripts" / "pictures.mjs")],
         capture_output=True,
@@ -303,7 +304,8 @@ def test_the_build_copies_stored_sizes_and_names_stale_ones_first(site: Path) ->
     assert (media / "b.jpg").read_bytes() == b"second"
     manifest = json.loads((site / "web" / "src" / "lib" / "pictures.gen.json").read_text())
     assert manifest == {"/media/img/a.jpg": [5, 4, [5]]}
-    assert "img/b.jpg" in out.splitlines()[0] and "make pictures-sizes" in out.splitlines()[0]
+    assert out.splitlines()[0] == "content: the folder content"
+    assert "img/b.jpg" in out.splitlines()[1] and "make pictures-sizes" in out.splitlines()[1]
     assert out.splitlines()[-1] == "pictures: 2 brought, 1 missing, 1 without current sizes"
 
 

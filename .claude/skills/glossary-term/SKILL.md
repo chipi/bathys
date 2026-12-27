@@ -7,7 +7,8 @@ description: Write or change a Bathys glossary term and its Science Lens pattern
 
 Follow `docs/recipes/glossary-term.md`; it holds the term's shape, the hit-list script and the checks.
 
-**Where things live.** In the paths here `{content}` is the content folder (`content/`, or `BATHYS_CONTENT_DIR`).
+**Where things live.** In the paths here `{content}` is the content folder (`content/` of the content repository,
+cloned beside this one, or `BATHYS_CONTENT_DIR`).
 
 What goes wrong most:
 

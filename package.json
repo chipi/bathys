@@ -1,7 +1,7 @@
 {
   "name": "bathys",
   "private": true,
-  "description": "Dev tooling only: Playwright for screenshots of the static mockup in web/mockup/.",
+  "description": "Dev tooling only: Playwright for screenshots of the static mockup (BATHYS_MOCKUP_DIR).",
   "license": "MIT",
   "type": "module",
   "scripts": {

@@ -1,4 +1,4 @@
-// Renders the Globe page's zoomed states for the static mockup (web/mockup/img/, gitignored), each from a fresh page with the
+// Renders the Globe page's zoomed states for the static mockup (img/ of the pictures folder, scripts/roots.py), each from a fresh page with the
 // prototype's UI hidden, 1600 x 1000:
 //   globe-azores.png   the Azores from 700 km            globe-pico.png   Pico and Faial from 30 km
 //   globe-under.png    1,800 m under the sea, Azores     globe-temp.png   temperature slice at about 450 m, Azores box (x5 vertical)

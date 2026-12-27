@@ -90,7 +90,9 @@ def tree(tmp_path):
     """The script in a checkout of its own, with a stand-in for the venv, curl and docker."""
     root = tmp_path / "checkout"
     (root / "scripts").mkdir(parents=True)
-    shutil.copy(ROOT / "scripts" / "serve_local.sh", root / "scripts")
+    for name in ("scripts/serve_local.sh", "scripts/roots.py", "ocean/bathys_ocean/roots.py"):
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / name, root / name)
     executable(root / "ocean" / ".venv" / "bin" / "python", FAKE_PYTHON)
     executable(tmp_path / "bin" / "curl", FAKE_CURL)
     executable(tmp_path / "bin" / "docker", "#!/bin/sh\n")

@@ -5,13 +5,13 @@ description: Write or revise a Bathys story, the long read that follows one unse
 
 # story
 
-Follow `docs/recipes/story.md` step by step; it is the whole procedure. The worked example is "The winter the murres
-starved": its pack and review are `{research}/2026-12-25-story-murres*.md` and its text is
-`{mockup}/stories/murres.js`. The story that failed, and why, is in
-`{research}/2026-12-25-story-hammerheads-review.md`.
+Follow `docs/recipes/story.md` step by step; it is the whole procedure. The worked example is the story of the murre
+die-off: its source pack and review are among `{research}/`, and its text is among the mock-up's stories. The review
+of the hammerhead story, also in `{research}/`, says which story failed and why.
 
-**Where things live.** In the paths here `{research}` is the source packs and reviews (`docs/research/`, or
-`BATHYS_RESEARCH_DIR`) and `{mockup}` is the mock-up (`web/mockup/`, or `BATHYS_MOCKUP_DIR`).
+**Where things live.** In the paths here `{research}` is the source packs and reviews (`docs/research/` of the content
+repository, cloned beside this one, or `BATHYS_RESEARCH_DIR`) and `{mockup}` is the mock-up (`web/mockup/` of the
+content repository, or `BATHYS_MOCKUP_DIR`).
 
 Start at the gate. A subject with no unsettled question, or fewer than three ideas somebody could test, is not a
 story: it is a feature article (`feature-article` skill) or a science article (`science-article` skill).

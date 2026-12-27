@@ -5,12 +5,13 @@ description: Write or revise a science article for the Bathys Science encycloped
 
 # science-article
 
-Follow `docs/recipes/science-article.md` step by step; it is the whole procedure. The worked example is "Marine
-heatwaves": its pack and review are in `{research}/2026-12-25-science-article-marine-heatwaves*.md` and its text
-is the entry `heatwaves` in `{mockup}/science-article-data.js`.
+Follow `docs/recipes/science-article.md` step by step; it is the whole procedure. The worked example is the article on
+marine heatwaves: its source pack and review are among `{research}/`, and its text is in the mock-up's science article
+data.
 
-**Where things live.** In the paths here `{research}` is the source packs and reviews (`docs/research/`, or
-`BATHYS_RESEARCH_DIR`) and `{mockup}` is the mock-up (`web/mockup/`, or `BATHYS_MOCKUP_DIR`).
+**Where things live.** In the paths here `{research}` is the source packs and reviews (`docs/research/` of the content
+repository, cloned beside this one, or `BATHYS_RESEARCH_DIR`) and `{mockup}` is the mock-up (`web/mockup/` of the
+content repository, or `BATHYS_MOCKUP_DIR`).
 
 What goes wrong most, from the reviews of the first ones:
 

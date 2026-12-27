@@ -5,7 +5,7 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { createReadStream } from 'node:fs';
 import { join, normalize, resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
-import { contentDir, reportRoots } from './scripts/roots.mjs';
+import { contentDir, releaseRefusal, reportRoots } from './scripts/roots.mjs';
 
 reportRoots();
 
@@ -29,12 +29,23 @@ const devTiles: Plugin = {
 	}
 };
 
+// `make release-build` asks the same before anything runs; this holds for `npm run build` alone.
+const releaseGuard: Plugin = {
+	name: 'bathys-release-guard',
+	apply: 'build',
+	configResolved() {
+		const why = process.env.BATHYS_RELEASE === '1' ? releaseRefusal() : null;
+		if (why) throw new Error(`release: refused: ${why}`);
+	}
+};
+
 export default defineConfig({
 	define: { __BATHYS_RELEASE__: JSON.stringify(process.env.BATHYS_RELEASE === '1') },
 	server: { proxy: { '/api': 'http://127.0.0.1:18770' } },
 	// A pattern of `import.meta.glob` cannot read a setting; an alias can.
 	resolve: { alias: { '@content': contentDir() } },
 	plugins: [
+		releaseGuard,
 		devTiles,
 		sveltekit({
 			preprocess: vitePreprocess(),
