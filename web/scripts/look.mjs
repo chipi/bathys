@@ -143,9 +143,10 @@ async function stop(child) {
 async function main() {
 	const asked = parse(process.argv.slice(2));
 	const out = outFolder(process.env.LOOK_OUT);
-	// The browser is installed at the repository's root: a type check of web/ alone does not find it.
-	// @ts-ignore
-	const { chromium } = await import('@playwright/test');
+	// The browser is installed at the repository's root: a type check of web/ alone does not find it,
+	// so it is loaded by a name the checker does not follow.
+	const browsers = '@playwright/test';
+	const { chromium } = await import(/* @vite-ignore */ browsers);
 	mkdirSync(out, { recursive: true });
 	const port = await freePort();
 	const base = `http://127.0.0.1:${port}`;
