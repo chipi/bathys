@@ -27,6 +27,7 @@ OCEAN_TEST_ENV := env -u PODCAST_DATABASE_PIPELINE_RW_URL -u PODCAST_SERVE_APP_O
 .PHONY: serve serve-stop refresh
 .PHONY: pictures-sizes content-pull content-push content-verify pictures-remake
 .PHONY: body
+.PHONY: gates gates-docs drawing-place look decide
 .PHONY: sample-pictures content-check-sample web-check-sample ocean-check-sample stack-test-sample
 
 ROUND ?= $(shell date +%Y-%m-%d)
@@ -39,6 +40,19 @@ body:
 # 1 makes `serve` and `refresh` build the release site.
 RELEASE ?=
 SERVE = DOCKER="$(DOCKER)" RELEASE="$(RELEASE)" bash scripts/serve_local.sh
+
+# One run of the gates (scripts/gates.py). OCEAN=1 runs ocean-check even when ocean/ is unchanged.
+OCEAN ?=
+GATES_LOG ?= $(CURDIR)/.build/gates
+DRY_RUN ?=
+GATES = python3 scripts/gates.py --docker "$(DOCKER)" --log "$(GATES_LOG)" $(if $(DRY_RUN),--dry-run)
+
+# What `decide` records, taken as written: make does not expand a `$$` in it.
+export DECIDE_TEXT := $(value TEXT)
+export DECIDE_WHERE := $(value WHERE)
+
+PAGES ?= /
+WIDTHS ?= 1440 390
 
 help:
 	@echo "make docs-install   Create $(DOCS_VENV) and install the docs toolchain"
@@ -77,6 +91,11 @@ help:
 	@echo "make stack-test-sample  stack-test on the sample"
 	@echo "make ci-fast        No container: secret-scan, content-check, format-check, lint, docs-check, web-check"
 	@echo "make ci             ci-fast, then release-check, stack-test and ocean-check (-k runs past a failure)"
+	@echo "make gates          Every gate in order with a log each; stops and restarts the local site (DRY_RUN=1: the plan)"
+	@echo "make gates-docs     The gates of a change to documents only: format-check, lint, docs-check"
+	@echo "make drawing-place  Place a drawing and its two records (RAW= ID= TO= FIELDS=; DRY_RUN=1)"
+	@echo "make look           Screenshot pages: LOOK_OUT=<folder> PAGES=\"/ /data\" WIDTHS=\"1440 390\""
+	@echo "make decide         Add a row to the decisions register: TEXT=\"...\" WHERE=\"...\""
 
 $(MKDOCS):
 	python3 -m venv $(DOCS_VENV)
@@ -234,6 +253,24 @@ refresh: body ocean-venv $(WEB_DEPS)
 	@$(SERVE) snapshot
 	@$(SERVE) pictures
 	@$(SERVE) site again
+
+gates:
+	@$(GATES) $(if $(filter 1,$(OCEAN)),--ocean)
+
+gates-docs:
+	@$(GATES) --docs
+
+drawing-place: body
+	@$(CONTENT_PYTHON) scripts/place_drawing.py --raw "$(RAW)" --id "$(ID)" --to "$(TO)" \
+		--fields "$(FIELDS)" $(if $(DRY_RUN),--dry-run)
+
+look: body $(WEB_DEPS)
+	@test -d node_modules/@playwright/test || { echo "Playwright is missing: make mockup-install"; exit 1; }
+	@env -u NODE_OPTIONS node web/scripts/look.mjs $(PAGES) $(foreach w,$(WIDTHS),--width $(w)) \
+		$(if $(SELECTOR),--selector '$(SELECTOR)') $(if $(SCHEME),--scheme $(SCHEME)) $(if $(WAIT),--wait '$(WAIT)')
+
+decide:
+	@python3 scripts/decide.py
 
 # Quickest first, so that a failure shows early. ci-fast needs no container.
 ci-fast: body secret-scan content-check format-check lint docs-check web-check

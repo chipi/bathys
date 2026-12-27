@@ -118,6 +118,21 @@ checked against references (D49), without naming a product. No brief is printed.
 
 ### 5. Place it
 
+A checked drawing is placed by one command, which makes the served file, keeps the raw file as its master, writes
+both records and makes the stored sizes:
+
+```bash
+make drawing-place RAW=<generated file> ID=<id> TO=img/science/<name>.jpg FIELDS=<fields.json> DRY_RUN=1
+```
+
+`DRY_RUN=1` prints what it does and writes nothing; leave it out to place. `FIELDS` is one JSON object, kept
+outside this repository: `prompt`, `model`, `job_id`, `check`, `checked_by`, `modifications`, `style`, `date` and
+`reference` (`file`, `url`, `licence`), with `aspect`, `name`, `sci`, `look`, `note`, `labels` and `length_m` where
+the drawing has them. A served `.jpg` is the raw picture as JPEG at quality 88, not resized; a served `.png` is the
+raw PNG as it is, so a cut-out ground is cut before placing. The command refuses an id or a path that exists, an
+empty reference or check, and the sample. It edits no article and commits nothing: the `hero`, or a figure's
+`picture` and marks, stay an edit by hand.
+
 The page scales a silhouette to its length on the ruler and adds the name and the number. A plate sits in a wide
 figure with a caption and its record.
 

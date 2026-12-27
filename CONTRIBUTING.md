@@ -11,6 +11,7 @@ Everything that concerns code. A clone builds a small sample site and passes eve
 ```bash
 make ci-fast     # secret scan, content check, format, lint, docs, web check: all on the sample
 make serve       # the site on this machine
+make gates-docs  # format, lint and docs: the check of a change to documents only
 ```
 
 Each check prints `content: the sample` as its first line. That is expected.

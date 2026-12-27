@@ -177,31 +177,43 @@ case "${1:-}" in
     fi
     ;;
   start)
-    if pid=$(server_pid); then
-      say "API server already running (process $pid); it keeps the code and settings it started with"
-    else
-      if listening "$api_port"; then fail "something else answers on port $api_port"; fi
-      # Under the tracing launcher only when traces have somewhere to go; it ends as the same command.
-      launch=("$python" -m podcast_scraper.cli)
-      if "$python" -m bathys_ocean.report tracing; then launch=("$python" -m bathys_ocean.report launch); fi
-      OTEL_SERVICE_NAME=$server_service PODCAST_SERVE_APP_ONLY=1 PODCAST_CORPUS_SERVED_FROM_ROWS=1 \
-        nohup "${launch[@]}" serve --output-dir "$corpus" --host "$server_host" --port "$api_port" --no-static \
-        >"$work/server.log" 2>&1 </dev/null &
-      pid=$!
-      echo "$pid" >"$pid_file"
-      for _ in $(seq 90); do
-        if listening "$api_port"; then break; fi
-        kill -0 "$pid" 2>/dev/null || break
-        sleep 1
-      done
-      if ! listening "$api_port"; then
-        cat "$work/server.log" >&2
-        fail "the API server did not start"
+    # Without a part both servers are started; `api` or `web` starts that one alone.
+    if [ "${2:-}" != web ]; then
+      if pid=$(server_pid); then
+        say "API server already running (process $pid); it keeps the code and settings it started with"
+      else
+        if listening "$api_port"; then fail "something else answers on port $api_port"; fi
+        # Under the tracing launcher only when traces have somewhere to go; it ends as the same command.
+        launch=("$python" -m podcast_scraper.cli)
+        if "$python" -m bathys_ocean.report tracing; then launch=("$python" -m bathys_ocean.report launch); fi
+        OTEL_SERVICE_NAME=$server_service PODCAST_SERVE_APP_ONLY=1 PODCAST_CORPUS_SERVED_FROM_ROWS=1 \
+          nohup "${launch[@]}" serve --output-dir "$corpus" --host "$server_host" --port "$api_port" --no-static \
+          >"$work/server.log" 2>&1 </dev/null &
+        pid=$!
+        echo "$pid" >"$pid_file"
+        for _ in $(seq 90); do
+          if listening "$api_port"; then break; fi
+          kill -0 "$pid" 2>/dev/null || break
+          sleep 1
+        done
+        if ! listening "$api_port"; then
+          cat "$work/server.log" >&2
+          fail "the API server did not start"
+        fi
+        say "API server started (process $pid, port $api_port, log $work/server.log)"
       fi
-      say "API server started (process $pid, port $api_port, log $work/server.log)"
     fi
-    logged web "${docker_cmd[@]}" compose -f stack/serve.compose.yml up -d --wait
-    say "web server up ($web_name)"
+    if [ "${2:-}" != api ]; then
+      logged web "${docker_cmd[@]}" compose -f stack/serve.compose.yml up -d --wait
+      say "web server up ($web_name)"
+    fi
+    ;;
+  status)
+    api=stopped web=stopped
+    if server_pid >/dev/null; then api=running; fi
+    ids=$("${docker_cmd[@]}" ps -q --filter "name=^${web_name}$") || fail "the Docker engine does not answer"
+    [ -z "$ids" ] || web=running
+    say "status api=$api web=$web"
     ;;
   check)
     code=
@@ -275,6 +287,6 @@ print("heatwave-detect" in EXTENSION.cli_commands)') || fail "the extension cann
     say "the database is left running"
     ;;
   *)
-    fail "usage: serve_local.sh ports|database|tables|snapshot|pictures|site [again]|tiles|start|check|days|series|heatwaves|argo|stop"
+    fail "usage: serve_local.sh ports|database|tables|snapshot|pictures|site [again]|tiles|start [api|web]|status|check|days|series|heatwaves|argo|stop"
     ;;
 esac

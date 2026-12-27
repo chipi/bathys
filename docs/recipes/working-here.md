@@ -81,6 +81,16 @@ the failing check; the log on the host holds no detail by design.
 A change that needs both sides goes branch first: push the code on a branch, check the content against it here,
 land the code unchanged, then push the content.
 
+## Before you push
+
+- `make gates` runs every gate in order with a log each, stopping and restarting the local site around the stack
+  tests; `DRY_RUN=1` prints the plan.
+- `make gates-docs` runs the gates of a change to documents only.
+- `LOOK_OUT=<folder> make look PAGES="/ /data" WIDTHS="1440 390"` screenshots pages from a dev server of its own.
+- `make decide TEXT="..." WHERE="..."` adds a numbered row to the owner's decisions register, with the content.
+- `make drawing-place RAW=... ID=... TO=... FIELDS=...` places a drawing and its records
+  ([house graphics](house-graphics.md)).
+
 ## A release
 
 `make release-build` builds only from a content clone that is committed and pushed, and writes the pair into

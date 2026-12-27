@@ -20,6 +20,12 @@ SINGLE_FILES = ("glossary", "pictures", "graphics", "order", "lens", "data-views
 RESERVED = "all-rights-reserved"
 INLINE_LINK = re.compile(r"\[[^\]]+\]\(([^)]*)\)")
 MARKER = re.compile(r"\{ev:([^}]*)\}")
+# The set phrases by which a text promises a piece that is not there yet, as the content uses them.
+PROMISES = ("still to come",)
+# The written kinds that a sentence can name by title; a science article may be only planned.
+TITLED = ("science-article", "story", "feature-article")
+SENTENCE_END = re.compile(r"(?<=[.!?])[\"”’')]*\s+")
+QUOTES = ("\"'“‘", "\"'”’")
 SOURCED_VALUES = ("start_year", "end_year", "position", "scientific_name")
 NAMING_SOURCES = (*SOURCED_VALUES, "end_year_unknown")
 GROUPS = (
@@ -38,6 +44,7 @@ GROUPS = (
     ("licence", "missing picture licence fields"),
     ("store", "stored file faults"),
     ("check", "declared facts not held"),
+    ("promise", "promises already kept"),
 )
 # The facts that are true of one body of content and not of every valid one: its checks.json
 # declares them. `web` is read by the web tests.
@@ -98,6 +105,44 @@ def strings(node):
     elif isinstance(node, list):
         for value in node:
             yield from strings(value)
+
+
+def prose(node):
+    """Every string of a document except a source's label, which names a work and says nothing."""
+    if isinstance(node, str):
+        yield node
+    elif isinstance(node, dict):
+        for key, value in node.items():
+            if key == "sources" and isinstance(value, list):
+                value = [
+                    (
+                        {k: v for k, v in item.items() if k != "label"}
+                        if isinstance(item, dict)
+                        else item
+                    )
+                    for item in value
+                ]
+            yield from prose(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from prose(value)
+
+
+def sentences(text):
+    """The sentences of a text; a full stop inside curly quotation marks ends none."""
+    masked = re.sub("\u201c[^\u201d]*\u201d", lambda m: re.sub("[.!?]", "_", m[0]), text)
+    start = 0
+    for end in SENTENCE_END.finditer(masked):
+        yield text[start : end.end()].strip()
+        start = end.end()
+    yield text[start:].strip()
+
+
+def named_in(sentence, title):
+    """Whether the sentence holds the title in quotation marks."""
+    opening, closing = QUOTES
+    found = f"[{opening}]{re.escape(title)}[,.]?[{closing}]"
+    return re.search(found, sentence, re.IGNORECASE) is not None
 
 
 def sources_faults(entry):
@@ -440,6 +485,31 @@ class Check:
     def data_views(self, where, document):
         self.repeated(where, "view id", [view["id"] for view in document])
 
+    def promises(self):
+        """A text that says a piece is still to come, when that piece is there in full."""
+        titles = {
+            document["title"]
+            for kind in TITLED
+            for document in self.records(kind).values()
+            if document.get("state", "full") == "full" and "title" in document
+        }
+        documents = [
+            (f"content/{kind}/{stem}.json", document)
+            for (kind, stem), document in self.entries.items()
+        ] + [(f"content/{name}.json", document) for name, document in self.singles.items()]
+        for where, document in documents:
+            if document is None:
+                continue
+            for text in prose(document):
+                for sentence in sentences(text):
+                    if not any(phrase in sentence.lower() for phrase in PROMISES):
+                        continue
+                    # A title that matches no full piece is no fault here: it may name a piece
+                    # that is planned or not written. The reference rules check ids, not prose.
+                    for title in sorted(titles):
+                        if named_in(sentence, title):
+                            self.fault(where, f"'{title}' is there in full: {sentence}", "promise")
+
     def records(self, kind):
         return {i: d for (k, i), d in self.entries.items() if k == kind and d is not None}
 
@@ -541,6 +611,7 @@ class Check:
         for name, document in self.singles.items():
             if document is not None:
                 getattr(self, name.replace("-", "_"))(f"content/{name}.json", document)
+        self.promises()
         self.declared()
 
     def summary(self):

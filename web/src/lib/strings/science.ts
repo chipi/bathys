@@ -85,7 +85,7 @@ export const science = {
 		title: 'Try it: pressure at depth',
 		slider: 'Depth for the pressure instrument, in metres',
 		stamp:
-			'About 1 bar for every 10 m of seawater, plus 1 bar of air at the surface, and a little more with depth as the water gets denser: about 3 % more at the deepest point.'
+			'About 1 bar for every 10 m of seawater, plus 1 bar of air at the surface, and a little more with depth, since sea water is heavier than the round rule and gets denser as it is squeezed: about 3 % more at the deepest point.'
 	},
 	sound: {
 		title: 'Try it: time an echo',

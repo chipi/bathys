@@ -394,3 +394,63 @@ def test_a_source_may_record_the_day_it_was_checked(content: Path, day: str, fai
     edit(content, f"place/{name}", lambda d: d["sources"][0].update(checked=day))
 
     assert ("checked" in run(content, "--no-source-check").stdout) is fails
+
+
+def title_of(root: Path, name: str) -> str:
+    return json.loads((root / name).read_text("utf-8"))["title"]
+
+
+def says(root: Path, sentence: str) -> subprocess.CompletedProcess:
+    """The content check of the sample with one more paragraph in a science article."""
+    edit(
+        root,
+        "science-article/test-light.json",
+        lambda d: d["parts"][0]["ps"].append(sentence),
+    )
+    return run(root, "--no-source-check")
+
+
+@pytest.mark.parametrize(
+    "piece", ["science-article/test-sst", "story/test-story", "feature-article/test-reef"]
+)
+@pytest.mark.parametrize("quotes", ["\u201c\u201d", "\u2018\u2019", "''", '""'])
+def test_a_promise_of_a_piece_that_is_there_in_full_fails(
+    content: Path, piece: str, quotes: str
+) -> None:
+    title = title_of(content, f"{piece}.json")
+    sentence = f"A piece still to come, {quotes[0]}{title},{quotes[1]} takes this up."
+    done = says(content, f"First. {sentence} Last.")
+    line = f"content/science-article/test-light.json: '{title}' is there in full: {sentence}"
+    assert done.returncode == 1 and line in done.stdout.splitlines(), done.stdout
+    assert "promises already kept 1" in done.stdout
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        "A science article still to come, \u201c{planned}\u201d, takes this up.",
+        "A science article still to come, \u201cA title of nothing\u201d, takes this up.",
+        "The science article \u201c{full}\u201d takes this up.",
+        "More is still to come. The science article \u201c{full}\u201d takes this up.",
+        "{full} is a title without its marks, still to come.",
+    ],
+)
+def test_other_sentences_are_no_fault(content: Path, sentence: str) -> None:
+    text = sentence.format(
+        planned=title_of(content, "science-article/test-planned.json"),
+        full=title_of(content, "science-article/test-sst.json"),
+    )
+    done = says(content, text)
+    assert done.returncode == 0, done.stdout
+    assert "promises already kept 0" in done.stdout
+
+
+def test_a_sources_label_is_no_promise(content: Path) -> None:
+    title = title_of(content, "science-article/test-sst.json")
+    edit(
+        content,
+        "science-article/test-light.json",
+        lambda d: d["sources"][0].update(label=f"\u201c{title}\u201d is still to come"),
+    )
+    done = run(content, "--no-source-check")
+    assert done.returncode == 0, done.stdout

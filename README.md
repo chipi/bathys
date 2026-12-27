@@ -117,6 +117,8 @@ make ocean-check    # format-check, lint, then the extension's tests on a throwa
 make stack-test     # the built site and the server, checked in a browser (stack/README.md)
 make ci-fast        # what needs no container: secret-scan, content-check, format-check, lint, docs-check, web-check
 make ci             # ci-fast, stack-test and ocean-check; make -k ci runs past a failure
+make gates          # every gate with a log each; stops and restarts the local site (DRY_RUN=1: the plan)
+make gates-docs     # format-check, lint and docs-check, for a change to documents only
 ```
 
 They need Node 22.17 or later (`web/package.json` names the supported lines), Python 3.12, Docker, gitleaks, and `ocean/.venv` as `ocean/README.md` makes it.

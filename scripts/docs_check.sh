@@ -179,16 +179,25 @@ out=$(grep -rniE "the user shall" docs README.md 2>/dev/null)
 if [ -n "$out" ]; then fail "\"the user shall\" found"; echo "$out"; else pass; fi
 out=$(grep -rniE "in order to|it is worth noting|at this point in time" docs README.md 2>/dev/null)
 if [ -n "$out" ]; then fail "filler phrase found"; echo "$out"; else pass; fi
-if echo x | LC_ALL=C.UTF-8 grep -qP 'x' 2>/dev/null; then
-  emoji='[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]'
-  out=$(LC_ALL=C.UTF-8 grep -rlP "$emoji" docs/prd docs/uxs docs/rfc docs/adr README.md 2>/dev/null)
-  if [ -n "$out" ]; then fail "emoji in the definition documents or README: $(echo $out)"; else pass; fi
-else skip "grep -P unavailable, emoji check skipped"; fi
-
+# public_check NAME LABEL: one check of scripts/docs_public_check.py. Exit status 3 says that it
+# had nothing to check against.
+public_check() {
+  local out status
+  out=$(python3 scripts/docs_public_check.py "$1")
+  status=$?
+  case $status in
+    0) pass ;;
+    3) skip "$2: $out" ;;
+    *) fail "$2"; echo "$out" ;;
+  esac
+}
+public_check emoji "emoji or symbol in the definition documents or README"
 echo "== Public-safe content"
 if grep -rnE '/home/[a-z]|/Users/[a-z]|\.ts\.net' docs README.md AGENTS.md 2>/dev/null | grep -q .; then
   fail "local path or host name found"; grep -rnE '/home/[a-z]|/Users/[a-z]|\.ts\.net' docs README.md AGENTS.md
 else pass; fi
+public_check paths "local path in a tracked file"
+public_check names "private repository name in a tracked file"
 if command -v git > /dev/null && git rev-parse --git-dir > /dev/null 2>&1; then
   data=$(git ls-files | grep -E '\.(nc|nc4|grib2?|h5|hdf|zarr|tiff?|parquet|csv|pmtiles|mbtiles|glb|gltf|ktx2)$' || true)
   if [ -z "$data" ]; then pass; else fail "provider or derived data tracked in git:"; echo "$data"; fi

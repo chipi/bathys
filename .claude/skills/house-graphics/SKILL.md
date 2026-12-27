@@ -21,4 +21,8 @@ In short:
    serves and which holds no brief, check note, model, product or job; `prompt`, `check`, `checked_by`, `model` and `job_id` in
    `docs/recipes/house-graphics-records.json` of the content repository. No brief is printed on the site.
 
+5. Place a checked drawing with `make drawing-place RAW=… ID=… TO=img/… FIELDS=… DRY_RUN=1`, then without
+   `DRY_RUN` (the recipe's "Place it" names the fields). It writes the served file, the master, both records and the
+   sizes; the article's `hero` or fig is edited by hand, and nothing is committed.
+
 A refusal such as a daily limit is reported with its exact text; it is not retried in a loop.
