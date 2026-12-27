@@ -1,6 +1,13 @@
 import { render } from 'svelte/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { OceanEvents, Series, SeriesPoint, Today } from '#lib/api.ts';
+import {
+	oceanToday,
+	strongAreas as askAreas,
+	type OceanEvents,
+	type Series,
+	type SeriesPoint,
+	type Today
+} from '#lib/api.ts';
 import type { Asked } from '#lib/components/ui/ask.ts';
 import {
 	anomaly,
@@ -20,7 +27,7 @@ import Figures from './Figures.svelte';
 import SeriesChart from './SeriesChart.svelte';
 import ShareNow from './ShareNow.svelte';
 import StrongAreas from './StrongAreas.svelte';
-import { inRange, loadSeries, readAddress, type Range } from './view.ts';
+import { addressOf, inRange, loadSeries, readAddress, type Range } from './view.ts';
 
 // The evidence drawer is closed until asked for, so it is no part of what a page shows.
 const text = (body: string) =>
@@ -154,10 +161,15 @@ describe('the chart of a series', () => {
 
 describe('the range', () => {
 	it('is read from the address, a year without one', () => {
-		expect(readAddress('?range=30d')).toEqual({ range: '30d', kind: 'anomaly' });
-		expect(readAddress('?range=all&series=sst&lens=on')).toEqual({ range: 'all', kind: 'sst' });
-		expect(readAddress('')).toEqual({ range: '1y', kind: 'anomaly' });
-		expect(readAddress('?range=1981')).toEqual({ range: '1y', kind: 'anomaly' });
+		const usual = '1982-2011';
+		expect(readAddress('?range=30d')).toEqual({ range: '30d', kind: 'anomaly', baseline: usual });
+		expect(readAddress('?range=all&series=sst&lens=on')).toEqual({
+			range: 'all',
+			kind: 'sst',
+			baseline: usual
+		});
+		expect(readAddress('')).toEqual({ range: '1y', kind: 'anomaly', baseline: usual });
+		expect(readAddress('?range=1981')).toEqual({ range: '1y', kind: 'anomaly', baseline: usual });
 	});
 
 	it('cuts thirty days back from the newest day held', () => {
@@ -373,5 +385,84 @@ describe('a month that is not over', () => {
 		const shown = text(chart(answered(anomalyMonths), 'all'));
 
 		expect(shown).not.toMatch(/so far:|whole months/);
+	});
+});
+
+describe('the baseline of the heatwaves', () => {
+	const later = '1991-2020';
+
+	it('is read from the address and kept in it, 1982 to 2011 without a word', () => {
+		expect(readAddress(`?baseline=${later}`).baseline).toBe(later);
+		expect(readAddress('?baseline=1971-2000').baseline).toBe('1982-2011');
+		expect(addressOf('1y', 'anomaly', later)).toBe(`/pulse?range=1y&baseline=${later}`);
+		expect(addressOf('30d', 'sst', '1982-2011')).toBe('/pulse?range=30d&series=sst');
+	});
+
+	it('changes the share, its chart and the list of areas together', async () => {
+		const fetch = vi.fn().mockImplementation(async () => Response.json(shareDays));
+		vi.stubGlobal('fetch', fetch);
+		const leave = new AbortController().signal;
+
+		await loadSeries('share', false, leave, later);
+		await loadSeries('anomaly', false, leave, later);
+		await oceanToday(leave, later).catch(() => {});
+		await askAreas(leave, later).catch(() => {});
+
+		expect(fetch.mock.calls.map(([url]) => url)).toEqual([
+			`/api/app/ocean/series/heatwave_area_share?baseline=${later}`,
+			'/api/app/ocean/series/sst_anomaly_global',
+			`/api/app/ocean/today?baseline=${later}`,
+			`/api/app/ocean/events?status=open&kind=marine_heatwave&baseline=${later}`
+		]);
+	});
+
+	it('never shows the other baseline’s answer under the chosen one', () => {
+		const share = render(SeriesChart, {
+			props: { range: '1y', kind: 'share', baseline: later, initial: answered(shareDays) }
+		}).body;
+		const figure = render(ShareNow, {
+			props: { baseline: later, initial: answered(todayWithShare) }
+		}).body;
+		const list = render(StrongAreas, {
+			props: { baseline: later, initial: answered(strongAreas) }
+		}).body;
+
+		for (const body of [share, figure, list]) {
+			expect(text(body)).toContain('Loading');
+			expect(text(body)).not.toMatch(/48\.1|106\.9/);
+		}
+	});
+
+	it('is a named switch of two links, the chosen one pressed, with what it means', () => {
+		vi.stubGlobal('location', { search: '' });
+		const body = render(Page).body;
+
+		expect(body).toContain('aria-label="Heatwaves against"');
+		expect(body).toMatch(/baseline=1991-2020"[^>]*>1991–2020</);
+		expect(body).toMatch(/aria-current="true"[^>]*>1982–2011</);
+		expect(text(body)).toContain('A baseline is the run of years');
+	});
+
+	it('links the article on baselines only where the body has it', () => {
+		const address = '/science/temperature/baselines';
+
+		expect(render(Page, { props: { data: { baselines: address } } }).body).toContain(
+			`href="${address}"`
+		);
+		expect(render(Page, { props: { data: { baselines: null } } }).body).not.toContain('/science/');
+	});
+});
+
+describe('the name of a strong area', () => {
+	it('leads the row, the centre under it', () => {
+		const events = strongAreas.events.map((event) => ({
+			...event,
+			region_name: 'tropical Pacific Ocean, east'
+		}));
+		const shown = text(
+			render(StrongAreas, { props: { initial: answered({ ...strongAreas, events }) } }).body
+		);
+
+		expect(shown).toContain('Tropical Pacific Ocean, east 11.6° S, 106.9° W · Since 1 Jan 1999');
 	});
 });

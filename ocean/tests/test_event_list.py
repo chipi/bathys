@@ -106,7 +106,7 @@ def test_an_open_event_with_its_evidence(conn: Connection, http: TestClient) -> 
             "baseline": "1982-2011",
             "kind": "marine_heatwave",
             "region_id": None,
-            "region_name": None,
+            "region_name": "North Atlantic Ocean, central",
             "place_id": None,
             "lon": -30.0,
             "lat": 40.0,

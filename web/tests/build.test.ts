@@ -14,7 +14,16 @@ import { describe, expect, it } from 'vitest';
 import { all, CONTENT, first } from './body';
 
 function build(contentDir: string, more: NodeJS.ProcessEnv = {}) {
-	const env: NodeJS.ProcessEnv = { ...process.env, BATHYS_CONTENT_DIR: contentDir, ...more };
+	// Fault reports and the visit counter are off unless a test says so, whatever web/.env holds.
+	const off = Object.fromEntries(
+		['ERRORS', 'ENVIRONMENT', 'STATS_SITE', 'STATS_DOMAINS'].map((n) => [`PUBLIC_BATHYS_${n}`, ''])
+	);
+	const env: NodeJS.ProcessEnv = {
+		...process.env,
+		...off,
+		BATHYS_CONTENT_DIR: contentDir,
+		...more
+	};
 	// Vitest's own settings would make this a test build.
 	delete env.NODE_ENV;
 	delete env.VITEST;
@@ -102,4 +111,50 @@ describe('production build', () => {
 			rmSync('build', { recursive: true, force: true });
 		}
 	}, 180_000);
+
+	it('holds the error report and the visit counter only when their settings are set', () => {
+		const holding = (wanted: string) =>
+			(readdirSync('build', { recursive: true }) as string[])
+				.filter((name) => /\.(html|js|json)$/.test(name))
+				.filter((name) => readFileSync(join('build', name), 'utf8').includes(wanted));
+		const marks = [
+			'/s/script.js',
+			'errors.invalid',
+			'sentry.javascript',
+			'localStorage',
+			'bathys-test-site'
+		];
+		try {
+			expect(build(CONTENT).status).toBe(0);
+			for (const mark of marks) expect(holding(mark), mark).toEqual([]);
+
+			const on = build(CONTENT, {
+				PUBLIC_BATHYS_ERRORS: '1',
+				PUBLIC_BATHYS_STATS_SITE: 'bathys-test-site'
+			});
+			expect(on.status, on.stderr).toBe(0);
+			for (const mark of marks) expect(holding(mark), mark).not.toEqual([]);
+			// The tag is added in the browser, and the library is in no page's first chunks.
+			const pages = holding('<html').filter((name) => name.endsWith('.html'));
+			const first = new Set(
+				pages.flatMap((name) =>
+					[
+						...readFileSync(join('build', name), 'utf8').matchAll(/_app\/immutable\/[^"']+\.js/g)
+					].map(([file]) => file)
+				)
+			);
+			expect(first.size).toBeGreaterThan(0);
+			for (const file of holding('errors.invalid')) expect(first).not.toContain(file);
+			expect(holding('<script defer="" src="/s/script.js"')).toEqual([]);
+			// What the report's library would need to keep something in the browser.
+			const library = holding('errors.invalid').map((name) =>
+				readFileSync(join('build', name), 'utf8')
+			);
+			for (const code of library) {
+				expect(code).not.toMatch(/localStorage|sessionStorage|document\.cookie|indexedDB/);
+			}
+		} finally {
+			rmSync('build', { recursive: true, force: true });
+		}
+	}, 600_000);
 });

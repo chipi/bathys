@@ -5,6 +5,7 @@
 	import Citation from '#lib/components/ui/Citation.svelte';
 	import StateMark from '#lib/components/ui/StateMark.svelte';
 	import { heatwave as words, live } from '#lib/strings/index.ts';
+	import EventDays from './EventDays.svelte';
 
 	let { event, placeName }: { event: OceanEvent; placeName?: string } = $props();
 
@@ -15,9 +16,11 @@
 	const title = $derived(
 		event.kind !== 'marine_heatwave'
 			? words.event
-			: where
-				? `${words.area} ${words.centred(where)}`
-				: words.area
+			: event.region_name
+				? words.areaIn(event.region_name)
+				: where
+					? `${words.area} ${words.centred(where)}`
+					: words.area
 	);
 	const period = $derived(event.baseline ? years(event.baseline) : null);
 
@@ -64,6 +67,7 @@
 		</div>
 	{/each}
 </dl>
+{#if record}<EventDays {event} {record} />{/if}
 {#if record}
 	<p class="stamp">
 		<StateMark state={event.state} />

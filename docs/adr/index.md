@@ -36,3 +36,4 @@ mirrors the ADR table in the `map` section of BA_TA.
 | [ADR-018](ADR-018-independent-review-is-the-release-gate.md) | The independent scientific review is the release gate for machine-drafted text | Accepted, 2026-12-25 |
 | [ADR-019](ADR-019-content-is-files-in-two-families.md) | Content is files in two families, and a release is a stricter build of the same files | Accepted, 2026-12-26; its consequence that no workflow runs the release check overtaken by D142; where the files sit amended by ADR-020 |
 | [ADR-020](ADR-020-content-lives-in-private-repositories.md) | The public repository holds code; content, pictures and masters live in private repositories | Accepted, 2026-12-27 |
+| [ADR-021](ADR-021-error-reports-and-visit-counts.md) | Fault reports and visit counts go through the own address; the opt-out flag is the one storage exception | Accepted, 2026-12-27 |

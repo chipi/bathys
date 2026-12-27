@@ -108,3 +108,52 @@ describe('the lines of a place’s timeline', () => {
 		expect(all).toContain('from their Atlas entries');
 	});
 });
+
+describe('the sentence of a heatwave', () => {
+	const told = (change: object) =>
+		draw({ ...events, entries: [{ ...heatwave('2001-03-01', 1), ...change }] }).lines[0].slice(11);
+	const here = { severity_level: 2, day_count: 43, reached_on: '2001-03-01' };
+
+	it('says how strong it was and how long it lasted', () => {
+		expect(told({ ...here, until: '2001-04-12' })).toBe(
+			'A strong marine heatwave began here and lasted 43 days.'
+		);
+		expect(told({ ...here, until: null })).toBe(
+			'A strong marine heatwave began here and is still on, 43 days so far.'
+		);
+		expect(told({ ...here, severity_level: 4, day_count: 1, until: '2001-03-01' })).toBe(
+			'An extreme marine heatwave began here and lasted 1 day.'
+		);
+		expect(told({ ...here, severity_level: null, until: null, day_count: null })).toBe(
+			'A marine heatwave began here and is still on.'
+		);
+	});
+
+	it('claims “here” only for the day the area was here', () => {
+		expect(told({ ...here, reached_on: '2001-03-20', until: '2001-04-12' })).toBe(
+			'A strong marine heatwave began elsewhere and reached here on 20 Mar 2001. It lasted 43 days.'
+		);
+		expect(told({ ...here, reached_on: '2001-03-20', until: null })).toContain(
+			'It is still on, 43 days so far.'
+		);
+		expect(told({ ...here, reached_on: null, until: '2001-04-12' })).toBe(
+			'A strong marine heatwave began in this region and lasted 43 days.'
+		);
+	});
+
+	it('gives the warmest the area was, against the baseline’s years', () => {
+		expect(told({ ...here, until: '2001-04-12', peak_anomaly: 2.31 })).toBe(
+			'A strong marine heatwave began here and lasted 43 days. At its warmest the area was +2.3 °C above the 1982–2011 average.'.replace(
+				'+',
+				''
+			)
+		);
+	});
+
+	it('reads differently for two of one day that differ', () => {
+		const one = { ...heatwave('2001-03-01', 1), ...here, until: '2001-04-12' };
+		const two = { ...heatwave('2001-03-01', 2), ...here, day_count: 2, until: '2001-03-02' };
+
+		expect(new Set(draw({ ...events, entries: [one, two] }).lines).size).toBe(2);
+	});
+});

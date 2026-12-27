@@ -126,6 +126,11 @@ def test_timeline_joins_curated_links_and_events(content: Path, http: TestClient
             "kind": "event",
             "ref_id": synthetic.EVENT_ID,
             "evidence_id": evidence_id,
+            "severity_level": None,
+            "day_count": None,
+            "until": None,
+            "peak_anomaly": None,
+            "reached_on": None,
         },
     ]
     [record] = body["evidence"]

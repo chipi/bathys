@@ -1,5 +1,11 @@
 <script lang="ts">
-	import { datasetName, strongAreas, type ListedEvent, type OceanEvents } from '#lib/api.ts';
+	import {
+		datasetName,
+		strongAreas,
+		type Baseline,
+		type ListedEvent,
+		type OceanEvents
+	} from '#lib/api.ts';
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
 	import { position, shortDay, squareKm, years } from '#lib/components/ui/format.ts';
 	import Citation from '#lib/components/ui/Citation.svelte';
@@ -9,16 +15,31 @@
 	// The rows shown before the rest is asked for.
 	const FIRST = 10;
 
-	let { id, initial = { phase: 'before' } }: { id?: string; initial?: Asked<OceanEvents> } =
-		$props();
+	let {
+		id,
+		// Null until the browser has read the address.
+		baseline = '1982-2011',
+		initial = { phase: 'before' }
+	}: { id?: string; baseline?: Baseline | null; initial?: Asked<OceanEvents> } = $props();
 
 	let answered = $state<Asked<OceanEvents> | null>(null);
 	let attempt = $state(0);
-	const asked = $derived(answered ?? initial);
+	const asked = $derived.by((): Asked<OceanEvents> => {
+		const held = answered ?? initial;
+		// An answer against the other baseline is never shown under the chosen one.
+		return held.phase === 'answered' && baseline && held.answer.baseline !== baseline
+			? { phase: 'asking' }
+			: held;
+	});
 
 	$effect(() => {
 		void attempt;
-		return ask(strongAreas, (next) => (answered = next));
+		const against = baseline;
+		if (!against) return;
+		return ask(
+			(leave) => strongAreas(leave, against),
+			(next) => (answered = next)
+		);
 	});
 
 	const shown = $derived.by(() => {
@@ -41,8 +62,17 @@
 		};
 	});
 
+	const centre = (event: ListedEvent) =>
+		event.lat === null || event.lon === null ? null : position(event.lat, event.lon);
+
+	const named = (event: ListedEvent) =>
+		event.region_name
+			? event.region_name[0].toUpperCase() + event.region_name.slice(1)
+			: (centre(event) ?? event.id);
+
 	function facts(event: ListedEvent): string {
 		return [
+			event.region_name ? centre(event) : null,
 			words.since(shortDay(event.since)),
 			event.day_count === null ? null : words.days(event.day_count),
 			event.area_km2 === null ? null : words.peakArea(squareKm(event.area_km2)),
@@ -59,9 +89,7 @@
 			<li>
 				<!-- An event's page is one shell the web server answers, so the browser loads it. -->
 				<a href="/atlas/event/{event.id}" data-sveltekit-reload>
-					<span class="where">
-						{event.lat === null || event.lon === null ? event.id : position(event.lat, event.lon)}
-					</span>
+					<span class="where">{named(event)}</span>
 					<span class="stamp">{facts(event)}</span>
 				</a>
 			</li>
@@ -69,43 +97,56 @@
 	</ul>
 {/snippet}
 
-<div class="sec-head"><h2 {id}>{words.areas}</h2></div>
-<p class="stamp">{words.unlisted}</p>
+<div class="areas-block">
+	<div class="sec-head"><h2 {id}>{words.areas}</h2></div>
+	<p class="stamp">{words.unlisted}</p>
 
-{#if asked.phase === 'before'}
-	<p class="stamp"><StateMark state="unavailable" /> {pulse.source}</p>
-{:else if asked.phase === 'asking'}
-	<p class="stamp" aria-busy="true">{live.loading}</p>
-{:else if asked.phase === 'failed'}
-	<p class="stamp"><StateMark state="unavailable" /> {live.failed}</p>
-	<button type="button" class="retry" onclick={() => attempt++}>{live.retry}</button>
-{:else if !shown}
-	<p class="stamp"><StateMark state="unavailable" /> {words.unavailable}</p>
-{:else}
-	<p class="stamp">
-		<StateMark state={shown.state} />
-		{live.asOf(shown.day)} · {shown.against}
-		{#if shown.sources.length}· {shown.sources.join(' · ')}{/if}
-		{#if shown.early}· {live.preliminary}{/if}
-		{#if shown.state === 'late'}· {words.late}{/if}
-	</p>
-	{#if shown.records.length}<Citation records={shown.records} named />{/if}
-	{#if !shown.events.length}
-		<p>{words.none(shown.day)}</p>
+	{#if asked.phase === 'before'}
+		<p class="stamp"><StateMark state="unavailable" /> {pulse.source}</p>
+	{:else if asked.phase === 'asking'}
+		<p class="stamp" aria-busy="true">{live.loading}</p>
+	{:else if asked.phase === 'failed'}
+		<p class="stamp"><StateMark state="unavailable" /> {live.failed}</p>
+		<button type="button" class="retry" onclick={() => attempt++}>{live.retry}</button>
+	{:else if !shown}
+		<p class="stamp"><StateMark state="unavailable" /> {words.unavailable}</p>
 	{:else}
-		<p>{words.areasLine(shown.count, shown.day)}</p>
-		{@render rows(shown.events.slice(0, FIRST))}
-		{#if shown.events.length > FIRST}
-			<details>
-				<summary>{words.rest(shown.events.length - FIRST)}</summary>
-				{@render rows(shown.events.slice(FIRST))}
-			</details>
+		<p class="stamp">
+			<StateMark state={shown.state} />
+			{live.asOf(shown.day)} · {shown.against}
+			{#if shown.sources.length}· {shown.sources.join(' · ')}{/if}
+			{#if shown.early}· {live.preliminary}{/if}
+			{#if shown.state === 'late'}· {words.late}{/if}
+		</p>
+		{#if shown.records.length}<Citation records={shown.records} named />{/if}
+		{#if !shown.events.length}
+			<p>{words.none(shown.day)}</p>
+		{:else}
+			<p>{words.areasLine(shown.count, shown.day)}</p>
+			{@render rows(shown.events.slice(0, FIRST))}
+			{#if shown.events.length > FIRST}
+				<details>
+					<summary>{words.rest(shown.events.length - FIRST)}</summary>
+					{@render rows(shown.events.slice(FIRST))}
+				</details>
+			{/if}
+			<p class="stamp">{words.counting}</p>
 		{/if}
-		<p class="stamp">{words.counting}</p>
 	{/if}
-{/if}
+</div>
 
 <style>
+	/* The room of the list's first rows, held while it is asked, so that the page does not move. */
+	@media (scripting: enabled) {
+		.areas-block {
+			min-block-size: 1310px;
+		}
+		@media (min-width: 600px) {
+			.areas-block {
+				min-block-size: 940px;
+			}
+		}
+	}
 	.areas {
 		list-style: none;
 		margin: 0;
@@ -122,7 +163,7 @@
 		overflow-wrap: anywhere;
 	}
 	.where {
-		font: 0.95rem var(--mono-font);
+		font: 0.95rem var(--text-font);
 	}
 	summary {
 		display: flex;

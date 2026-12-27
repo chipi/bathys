@@ -14,6 +14,63 @@
 	@closed path /api /api/* /og /og/*
 	@event path /atlas/event/*
 
+	# Fault reports and visit counts (ADR-021): the only addresses that take a write. Each forwards to the
+	# address its setting names; with none it forwards nothing. No cookie goes in either direction.
+	handle /e/ {
+		@off expression `"{$BATHYS_ERRORS_UPSTREAM}" == ""`
+		respond @off 204
+		@other not method POST
+		respond @other 405
+		request_body {
+			max_size 200KB
+		}
+		# The collector's path and key live here and in no page.
+		rewrite * {$BATHYS_ERRORS_PATH:/}
+		reverse_proxy {$BATHYS_ERRORS_UPSTREAM:127.0.0.1:1} {
+			header_up Host {upstream_hostport}
+			header_up -Cookie
+			header_up -Authorization
+			header_up -Referer
+			# The collector is not told who sent the report.
+			header_up -X-Forwarded-For
+			header_down -Set-Cookie
+			header_down -Access-Control-*
+		}
+	}
+	handle /s/script.js {
+		@off expression `"{$BATHYS_STATS_UPSTREAM}" == ""`
+		respond @off 404
+		@other not method GET HEAD
+		respond @other 405
+		rewrite * /script.js
+		reverse_proxy {$BATHYS_STATS_UPSTREAM:127.0.0.1:1} {
+			header_up Host {upstream_hostport}
+			header_up -Cookie
+			header_up -Authorization
+			header_up -Referer
+			header_down -Set-Cookie
+			header_down -Access-Control-*
+		}
+	}
+	handle /s/api/send {
+		@off expression `"{$BATHYS_STATS_UPSTREAM}" == ""`
+		respond @off 404
+		@other not method POST
+		respond @other 405
+		request_body {
+			max_size 16KB
+		}
+		rewrite * /api/send
+		# The visitor's address goes with it: the counter takes a place from it and does not keep it.
+		reverse_proxy {$BATHYS_STATS_UPSTREAM:127.0.0.1:1} {
+			header_up Host {upstream_hostport}
+			header_up -Cookie
+			header_up -Authorization
+			header_up -Referer
+			header_down -Set-Cookie
+			header_down -Access-Control-*
+		}
+	}
 	handle @ocean {
 		reverse_proxy host.docker.internal:18770 {
 			# The platform allows some local origins; nothing cross-origin leaves the edge.

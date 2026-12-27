@@ -78,7 +78,8 @@
 		max-inline-size: 1240px;
 		margin-inline: auto;
 	}
+	/* The room of a shown event, held while it is asked, so that the footer does not move. */
 	p[aria-busy] {
-		min-block-size: 3rem;
+		min-block-size: 75vh;
 	}
 </style>

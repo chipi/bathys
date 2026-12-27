@@ -10,6 +10,11 @@ services:
       # Reachable from other devices on the same network, so a phone can open it; BATHYS_SERVE_BIND=127.0.0.1
       # keeps it to this machine. No TLS and no limit per address: for a network you trust.
       - "${BATHYS_SERVE_BIND:-0.0.0.0}:8480:80"
+    # Where fault reports and visit counts are forwarded (ADR-021): stack/.env, empty means nowhere.
+    environment:
+      BATHYS_ERRORS_UPSTREAM: ${BATHYS_ERRORS_UPSTREAM:-}
+      BATHYS_ERRORS_PATH: ${BATHYS_ERRORS_PATH:-}
+      BATHYS_STATS_UPSTREAM: ${BATHYS_STATS_UPSTREAM:-}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ../.build/serve/site:/srv:ro

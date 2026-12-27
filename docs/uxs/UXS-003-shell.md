@@ -1,6 +1,6 @@
 # UXS-003 — The shell and the Science Lens
 
-> **Status** · Draft v0.10 · 2026-12-26  
+> **Status** · Draft v0.11 · 2026-12-27  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/mockup.js`, `base.css`, `flavors.css`,
 > read on the pages of `web/mockup/`)  
 > **IA anchor** · IA §topbar-patterns/global-bar · IA §topbar-patterns/mobile-bottom-bar · IA §shell-regions ·
@@ -118,6 +118,7 @@ Below 900px
 | Evidence marker | A 24px circle with an `--accent` border and an "i", beside the value it explains. |
 | Evidence drawer | From 900px the right edge, 420px wide, full height; below, the bottom edge, at most 70% of the screen high. `--drawer-bg`, one hairline on its open side, a shadow, no scrim, a 44px close button. Title "Evidence", then Claim, Observation (mono 0.82rem) and Source as three steps on a vertical hairline, each with an amber dot. The provider's error estimate is shown here and nowhere else (D36); its row is not drawn. |
 | Footer | On every page but the Globe. A top hairline, padding 48px by `--gutter`, `--muted` 0.86rem. First a line in the display family, `--ink`, 1.2rem, at most 42 characters wide: "Bathys follows the ocean from the surface to the seabed, with the source of every number." Then "Text and illustrations CC BY 4.0 · code MIT · provider data stays with its providers." Then two rows of links, each wrapping where the screen is narrow, 22px apart: "Sources and credits", "Credits", "Colophon", "Library"; and "About this project", "Privacy", "Source code ↗", the last a link that leaves Bathys, spoken as one. Below 900px each link is at least 44px to touch. One footer on every device. Lines at most 72 characters wide. |
+| Privacy choice | On `/privacy`, under "Visits", only where visits are counted: a line saying whether this browser is counted, and a pill button at least 44px high, hairline `--rule` border, "Do not count my visits" or "Count my visits again". Drawn in the browser, not without scripts. Where the browser allows no storage, the line says so and there is no button (ADR-021). |
 
 The footer carries no "Spot an error?" link: the report link is not in V1 (D9). The mock-up's closing
 sentence about sample figures is not part of the product.
@@ -268,6 +269,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.11 · 2026-12-27 · The Privacy page's choice not to be counted (ADR-021). Checked on a built page with counting on, not
+  against the mock-up, which has none.
 - v0.10 · 2026-12-26 · A live value's source is the short name the dataset's record holds (D206).
 - v0.9 · 2026-12-26 · The TODO note (D213), the source of a live value (D206) and the Lens switch in an entry panel's head
   (D208). Checked on the built pages.

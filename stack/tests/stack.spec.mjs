@@ -217,3 +217,9 @@ test('every built page still stands after its scripts have run', async ({ page }
   }
   expect(errors).toEqual([]);
 });
+
+test('with no collector named, a fault report goes nowhere and the counter is not there', async ({ request }) => {
+  expect((await request.post('/e/', { data: 'a report' })).status()).toBe(204);
+  expect((await request.get('/s/script.js')).status()).toBe(404);
+  expect((await request.post('/s/api/send', { data: {} })).status()).toBe(404);
+});

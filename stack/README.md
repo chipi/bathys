@@ -6,6 +6,14 @@ cross-origin header leaves, text and JSON are compressed (the build's `.br` and 
 any), every static file says how long it may be kept, an unknown address gets the not-found page, and every
 address under `/atlas/event/` is answered with the one event shell.
 
+## Fault reports and visit counts
+
+Three more addresses take a write or serve the counter (ADR-021): `POST /e/`, `GET /s/script.js` and
+`POST /s/api/send`. Each is forwarded to the address its setting names, without cookies. With no setting,
+`/e/` answers 204 and the other two 404, and nothing leaves. `stack/.env.example` names the settings; copy it
+to `stack/.env`, which git ignores and `serve.compose.yml` reads. The stack test passes none of them on. The
+pages use these addresses only when built with the settings of `web/.env.example`.
+
 ## Check it
 
 ```bash

@@ -1,19 +1,33 @@
 <script lang="ts">
-	import { articleAddress } from '#lib/address.ts';
-	import { oceanToday, type Today } from '#lib/api.ts';
+	import { oceanToday, type Baseline, type Today } from '#lib/api.ts';
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
 	import LiveFigure from '#lib/components/ui/LiveFigure.svelte';
-	import { heatwave, live, pulse as words } from '#lib/strings/index.ts';
+	import { live, pulse as words } from '#lib/strings/index.ts';
 
-	let { initial = { phase: 'before' } }: { initial?: Asked<Today> } = $props();
+	// Null until the browser has read the address.
+	let {
+		baseline = '1982-2011',
+		initial = { phase: 'before' }
+	}: { baseline?: Baseline | null; initial?: Asked<Today> } = $props();
 
 	let answered = $state<Asked<Today> | null>(null);
 	let attempt = $state(0);
-	const asked = $derived(answered ?? initial);
+	const asked = $derived.by((): Asked<Today> => {
+		const held = answered ?? initial;
+		// An answer against the other baseline is never shown under the chosen one.
+		return held.phase === 'answered' && baseline && held.answer.baseline !== baseline
+			? { phase: 'asking' }
+			: held;
+	});
 
 	$effect(() => {
 		void attempt;
-		return ask(oceanToday, (next) => (answered = next));
+		const against = baseline;
+		if (!against) return;
+		return ask(
+			(leave) => oceanToday(leave, against),
+			(next) => (answered = next)
+		);
 	});
 
 	const figure = $derived(
@@ -35,7 +49,6 @@
 		band={live.shareBand}
 		onretry={() => attempt++}
 	/>
-	<a class="stamp" href={articleAddress('temperature', 'baselines')}>{heatwave.counted}</a>
 </div>
 
 <style>

@@ -1,6 +1,8 @@
 <script lang="ts">
-	import Head from '#lib/components/data/Head.svelte';
-	import { data as words, privacy as text } from '#lib/strings/index.ts';
+	import PrivacyPage from '#lib/components/privacy/PrivacyPage.svelte';
+	import VisitChoice from '#lib/components/privacy/VisitChoice.svelte';
+	import { errors, stats } from '#lib/report/built.ts';
+	import { privacy as text } from '#lib/strings/index.ts';
 </script>
 
 <svelte:head>
@@ -8,30 +10,4 @@
 	<meta name="description" content={text.line} />
 </svelte:head>
 
-<main class="vessels pv">
-	<Head title={words.pages.privacy} line={text.line} />
-	{#each text.sections as section (section.id)}
-		<section class="pv-src" id={section.id} aria-labelledby="{section.id}-h">
-			<header>
-				<h2 id="{section.id}-h">{section.name}</h2>
-			</header>
-			{#each section.paragraphs as paragraph, k (k)}
-				<p class="pv-sum">{paragraph}</p>
-			{/each}
-		</section>
-	{/each}
-	<section class="pv-src" id="changes" aria-labelledby="changes-h">
-		<header>
-			<h2 id="changes-h">{text.changes}</h2>
-		</header>
-		<p class="pv-sum">{text.later}</p>
-		<p class="stamp">{text.dated}</p>
-	</section>
-</main>
-
-<style>
-	/* No summary stands between the head and the first section, as it does on the Colophon. */
-	.pv-src:first-of-type {
-		margin-block-start: 28px;
-	}
-</style>
+<PrivacyPage on={{ errors, stats }} Choice={stats ? VisitChoice : undefined} />

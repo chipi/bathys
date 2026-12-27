@@ -13,7 +13,8 @@ import {
 import { catalogueAddress, KINDS, type CatalogueKind } from '#lib/components/atlas/kinds.ts';
 import { tokens } from '#lib/search/text.ts';
 import type { Group, NamesFile, SearchRecord, WordsFile } from '#lib/search/types.ts';
-import { about, privacy } from '#lib/strings/about.ts';
+import { about } from '#lib/strings/about.ts';
+import { privacyFor } from '#lib/strings/privacy.ts';
 import { NO_ENTRY } from '#lib/strings/todo.ts';
 import { atlas } from '#lib/strings/atlas.ts';
 import { data } from '#lib/strings/data.ts';
@@ -258,6 +259,7 @@ function pageDocuments(): Document[] {
 		colophon.code,
 		colophon.writing
 	].flatMap((item) => [item.what, item.made]);
+	const said = privacyFor({ errors: __BATHYS_ERRORS__, stats: !!__BATHYS_STATS_SITE__ });
 	const pages: [string, string, (string | undefined)[]][] = [
 		['/', 'Home', [home.headline, home.line]],
 		['/globe', shell.nav.globe, [globe.about]],
@@ -279,7 +281,11 @@ function pageDocuments(): Document[] {
 			data.pages.about,
 			[about.line, ...written(about.sections), about.open.licences, about.open.photographs]
 		],
-		['/privacy', data.pages.privacy, [privacy.line, ...written(privacy.sections), privacy.later]]
+		[
+			'/privacy',
+			data.pages.privacy,
+			[said.line, ...written(said.sections), said.later ?? undefined]
+		]
 	];
 	return pages.map(([h, t, parts]) => ({
 		g: 'page',

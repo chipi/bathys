@@ -19,7 +19,7 @@ from .common import (  # noqa: F401
     NO_STORE,
     read,
 )
-from .events import detected_state
+from .events import detected_state, last_days_in_event
 from .tables import (
     ocean_curated_record as record,
     ocean_curated_relation as relation,
@@ -43,15 +43,20 @@ class Entry(BaseModel):
     kind: str
     ref_id: str
     evidence_id: int | None
+    # A heatwave's course, as its area's event row has it; no other line has these fields.
+    severity_level: int | None = None
+    day_count: int | None = None
+    # Null while it is still on.
+    until: date | None = None
+    peak_anomaly: float | None = None
+    # The first day the area was over this place; null where only its region ties the two.
+    reached_on: date | None = None
     # Set only when the day stands for a whole year: the record carries years, not days (D91).
     precision: Literal["year"] | None = None
 
     @model_serializer(mode="wrap")
-    def _without_empty_precision(self, handler: Any) -> dict[str, Any]:
-        values: dict[str, Any] = handler(self)
-        if values.get("precision") is None:
-            values.pop("precision", None)
-        return values
+    def _only_what_was_set(self, handler: Any) -> dict[str, Any]:
+        return {k: v for k, v in handler(self).items() if k in self.model_fields_set}
 
 
 class Timeline(BaseModel):
@@ -93,7 +98,7 @@ def _curated_entries(conn: Connection, place_id: str) -> list[Entry]:
             kind=key[1],
             ref_id=key[2],
             evidence_id=None,
-            precision=None if row["on"] else "year",
+            **({} if row["on"] else {"precision": "year"}),
         )
     return list(found.values())
 
@@ -108,13 +113,22 @@ def _events(conn: Connection, place_id: str, baseline: str) -> tuple[list[Entry]
     stmt = (
         select(
             event.c.event_id,
+            event.c.kind.label("event_kind"),
             event.c.started_on,
+            event.c.ended_on,
+            event.c.severity_level,
+            event.c.peak_anomaly,
+            event_place.c.first_day,
             evidence,
             dataset.c.short_name,
             dataset.c.credit_text,
             dataset.c.licence,
         )
         .join(evidence, evidence.c.id == event.c.evidence_id)
+        .outerjoin(
+            event_place,
+            and_(event_place.c.event_id == event.c.event_id, event_place.c.place_id == place_id),
+        )
         # A dataset with no row, or one not cleared, is never returned (rights-never-inferred).
         .join(dataset, and_(dataset.c.dataset_id == evidence.c.dataset_id, dataset.c.show == "yes"))
         .where(
@@ -125,10 +139,27 @@ def _events(conn: Connection, place_id: str, baseline: str) -> tuple[list[Entry]
     )
     entries: list[Entry] = []
     records: dict[int, Evidence] = {}
-    for row in conn.execute(stmt).mappings():
+    rows = conn.execute(stmt).mappings().all()
+    open_ids = [row["event_id"] for row in rows if row["ended_on"] is None]
+    last_days = last_days_in_event(conn, open_ids)
+    for row in rows:
+        course = {}
+        if row["event_kind"] == "marine_heatwave":
+            last = row["ended_on"] or last_days.get(row["event_id"])
+            course = {
+                "severity_level": row["severity_level"],
+                "day_count": None if last is None else (last - row["started_on"]).days + 1,
+                "until": row["ended_on"],
+                "peak_anomaly": row["peak_anomaly"],
+                "reached_on": row["first_day"],
+            }
         entries.append(
             Entry(
-                day=row["started_on"], kind="event", ref_id=row["event_id"], evidence_id=row["id"]
+                day=row["started_on"],
+                kind="event",
+                ref_id=row["event_id"],
+                evidence_id=row["id"],
+                **course,
             )
         )
         records[row["id"]] = as_evidence(row)

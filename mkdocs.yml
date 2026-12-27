@@ -88,6 +88,7 @@ nav:
       - "ADR-018 The review is the release gate": adr/ADR-018-independent-review-is-the-release-gate.md
       - "ADR-019 Content is files; a release is a stricter build": adr/ADR-019-content-is-files-in-two-families.md
       - "ADR-020 Content lives in private repositories": adr/ADR-020-content-lives-in-private-repositories.md
+      - "ADR-021 Fault reports and visit counts": adr/ADR-021-error-reports-and-visit-counts.md
   - Recipes:
       - recipes/index.md
       - "Working here": recipes/working-here.md

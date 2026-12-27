@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Timeline } from '#lib/api.ts';
 	import Citation from '#lib/components/ui/Citation.svelte';
-	import { years } from '#lib/components/ui/format.ts';
+	import { degrees, shortDay, years } from '#lib/components/ui/format.ts';
 	import { atlas, heatwave } from '#lib/strings/index.ts';
 
 	interface Props {
@@ -24,7 +24,23 @@
 	const written = $derived(lines.some((line) => line.kind !== 'event'));
 
 	// Route 8 names no event's kind; a heatwave's id opens with "mhw-".
-	const sentence = (id: string) => (id.startsWith('mhw-') ? heatwave.began : heatwave.eventBegan);
+	function sentence(entry: Timeline['entries'][number]): string {
+		if (!entry.ref_id.startsWith('mhw-')) return heatwave.eventBegan;
+		// An older server's answer says nothing of the course.
+		if (entry.reached_on === undefined) return heatwave.began;
+		const what = heatwave.ofStrength(heatwave.categories[(entry.severity_level ?? 0) - 1]);
+		const days = entry.day_count ?? null;
+		const course = entry.until && days !== null ? heatwave.lasted(days) : heatwave.stillOn(days);
+		const line =
+			entry.reached_on === null
+				? heatwave.beganInRegion(what, course)
+				: entry.reached_on === entry.day
+					? heatwave.beganHere(what, course)
+					: heatwave.reached(what, shortDay(entry.reached_on), course);
+		if (entry.peak_anomaly == null) return line;
+		const warmth = degrees(entry.peak_anomaly, 1, false);
+		return `${line} ${heatwave.warmest(warmth, years(timeline.baseline))}`;
+	}
 
 	const kindName = (kind: string) =>
 		(atlas.kinds as Record<string, { one: string } | undefined>)[kind]?.one ?? kind;
@@ -41,7 +57,7 @@
 				{/if}
 				<span>
 					{#if line.kind === 'event'}
-						{sentence(line.ref_id)}
+						{sentence(line)}
 					{:else}
 						{kindName(line.kind)}:
 						{#if line.known}

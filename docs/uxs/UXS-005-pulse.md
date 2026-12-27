@@ -1,6 +1,6 @@
 # UXS-005 — Pulse and an event's page
 
-> **Status** · Draft v0.6 · 2026-12-26  
+> **Status** · Draft v0.7 · 2026-12-27  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/pulse.html`, `event.html`, `mockup.js`,
 > `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/pulse · IA §url-structure · IA §shell-regions · IA §state-persistence ·
@@ -193,19 +193,31 @@ part of this has been verified against the mock-up, which draws neither.
 - "Marine heatwaves": the share of the ocean a week back as one figure with its baseline and the link to the
   baselines article, beside the same chart as the temperature's, in per cent, over the range chosen above, with no
   switch of series. From 900px the figure stands left of the chart; below, the chart comes first.
+- Above the share: the switch "Heatwaves against", two pills like the range control's, 1982–2011 pressed when a
+  page opens without `baseline` in its address, and under the section head one sentence in the stamp style that says
+  what a baseline is and why the share changes with it, with a link to the article on baselines where that article is
+  written. The switch changes the share, its chart and the list of areas together.
 - "Strong heatwave areas": a line saying that moderate heatwaves are not listed and why; a stamp with the state mark,
-  the day, the baseline and the short name of the dataset, then the citation and licence in a disclosure (UXS-003); the count; then one row for each area, the largest first: its centre in
-  degrees in mono 0.95rem, and under it in the stamp style "Since date · days · peak area · category". A row is one
-  link of at least 44px to the event's page. Ten rows show; the rest open from a summary.
+  the day, the baseline and the short name of the dataset, then the citation and licence in a disclosure (UXS-003);
+  the count; then one row for each area, the largest first: the ocean region its centre lies in, and under it in the
+  stamp style the centre in degrees, "Since date · days · peak area · category". A row is one link of at least 44px
+  to the event's page. Ten rows show; the rest open from a summary.
 - Its states: loading; none ("No strong heatwave area on" the day); late (the mark, and "Newer days are not in
-  yet."); unavailable; failed, with "Try again".
-- An event's page names the area by its centre, then the place it was found at, then one ruled row each for status,
-  since, last day or "Still going", days, peak area, category, peak warmth, peak day, centre, baseline and method,
-  and the stamp and source. No chart, verification, corrections or related box.
-- No baseline switch: both pages show 1982–2011.
+  yet."); unavailable; failed, with "Try again". The room of ten rows is held while it is asked.
+- An event's page names the area by the ocean region of its centre, then the place it was found at, then one ruled
+  row each for status, since, last day or "Still going", days, peak area, category, peak warmth, peak day, centre,
+  baseline and method.
+- Under the rows, "Day by day": the size of the area as a line, in millions of km², and under it the strongest
+  category of any sea square of the area as a bar for each day, taller for a stronger one, its height named on the
+  axis; dates under both (the first and the last alone below 600px); a line saying what the two are; then the state
+  mark, the last drawn day and the dataset's short name. An event still on is drawn to the day a week back, and says
+  so. A day not held is a gap. Then the stamp and source of the page. No verification, corrections or related box.
+- No baseline switch on an event's page: the page shows the baseline its event was detected against.
 
 ## Changelog
 
+- v0.7 · 2026-12-27 · "As built": Pulse's baseline switch and its sentence, strong areas named by ocean region, and
+  the day chart of an event.
 - v0.6 · 2026-12-26 · A figure, a chart and the list of strong areas name the dataset by its short name; the citation and
   licence are one press away (D206).
 - v0.5 · 2026-12-26 · "As built": the share, the list of strong heatwave areas and the event page (D175).

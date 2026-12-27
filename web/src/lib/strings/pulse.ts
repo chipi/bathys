@@ -39,5 +39,9 @@ export const pulse = {
 	columns: { point: 'Point', when: 'Date', value: 'Value' },
 	points: { first: 'First', last: 'Last', lowest: 'Lowest', highest: 'Highest' },
 	heatwaves: 'Marine heatwaves',
+	baselineName: 'Heatwaves against',
+	baselineWhat:
+		'A baseline is the run of years the sea is compared with: the later one, 1991–2020, was warmer, so against it less of the ocean counts as being in a heatwave.',
+	baselineArticle: 'Baselines',
 	shareUnit: (period: string) => `Percent of the area, against the ${period} average.`
 } as const;

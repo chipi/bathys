@@ -2,15 +2,20 @@
 
 from __future__ import annotations
 
-from datetime import date, datetime, timezone
+import json
+from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
+from pathlib import Path
 from typing import Literal
 
+import numpy as np
 from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel
-from sqlalchemy import and_, Select, select
+from sqlalchemy import and_, func, Select, select
 from sqlalchemy.engine import Connection
 
-from . import method_params
+from . import method_params, oisst
+from .basins import region_name
 from .common import answer, as_evidence, Evidence, NO_STORE, read
 from .state import state_for
 from .tables import (
@@ -36,6 +41,10 @@ class Day(BaseModel):
     threshold: float
     err: float | None
     in_event: bool
+    # Null for a lead-in day, which has no area.
+    area_km2: float | None
+    # The highest category any sea square of the area had that day; null where none is held.
+    category: int | None
     evidence_id: int
 
 
@@ -65,6 +74,8 @@ class Event(BaseModel):
     since: date
     until: date | None
     as_of: date | None
+    # The newest day whose values further days can no longer change; null with nothing detected.
+    shown_day: date | None
     day_count: int | None
     severity_level: int | None
     status: str
@@ -122,6 +133,48 @@ def detected_state(conn: Connection, baseline: str) -> State:
     return state_for(conn, JOB, newest, today=_today())
 
 
+@lru_cache(maxsize=64)
+def _strongest(run: Path, event_id: str, days: tuple[date, ...]) -> dict[date, int]:
+    """The highest category among the event's cells on each day, from the day grids of a published
+    run, whose folder is named by its content."""
+    tracks = json.loads((run / "tracks.json").read_bytes())
+    number = next((int(no) for no, held in tracks.items() if held == event_id), None)
+    found: dict[date, int] = {}
+    for day in days:
+        path = run / "days" / f"{day.isoformat()}.npz"
+        if number is None or not path.is_file():
+            continue
+        with np.load(path) as grids:
+            states = grids["state"][grids["track"] == number]
+        # 1 to 4 are the categories; a gap day and a cell with none have other codes.
+        states = states[(states >= 1) & (states <= 4)]
+        if states.size:
+            found[day] = int(states.max())
+    return found
+
+
+def _categories(
+    baseline: str, method_version: str, event_id: str, days: list[date]
+) -> dict[date, int]:
+    """Empty where detection's files are not there or cannot be read: the rows still stand."""
+    folder = oisst.data_dir() / "detection" / method_version / baseline
+    try:
+        run = json.loads((folder / "current.json").read_bytes())["run"]
+        return _strongest(folder / "runs" / run, event_id, tuple(days))
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def last_days_in_event(conn: Connection, event_ids: list[str]) -> dict[str, date]:
+    """Each event's last day row on which it was in the event."""
+    stmt = (
+        select(event_day.c.event_id, func.max(event_day.c.day))
+        .where(event_day.c.event_id.in_(event_ids), event_day.c.in_event)
+        .group_by(event_day.c.event_id)
+    )
+    return dict(conn.execute(stmt).all())
+
+
 def place_of(conn: Connection, event_id: str, region_id: str | None) -> str | None:
     """A place the detection found the event at, else one related to the event's region."""
     found = conn.execute(
@@ -144,7 +197,13 @@ def place_of(conn: Connection, event_id: str, region_id: str | None) -> str | No
     ).scalar()
 
 
-def _days(conn: Connection, event_id: str, used: dict[int, Evidence]) -> list[Day]:
+def _days(
+    conn: Connection,
+    event_id: str,
+    baseline: str,
+    method_version: str,
+    used: dict[int, Evidence],
+) -> list[Day]:
     stmt = (
         cleared_evidence()
         .add_columns(
@@ -153,6 +212,7 @@ def _days(conn: Connection, event_id: str, used: dict[int, Evidence]) -> list[Da
             event_day.c.threshold,
             event_day.c.err_mean,
             event_day.c.in_event,
+            event_day.c.area_km2,
         )
         .join(event_day, event_day.c.evidence_id == evidence.c.id)
         .where(
@@ -161,8 +221,12 @@ def _days(conn: Connection, event_id: str, used: dict[int, Evidence]) -> list[Da
         )
         .order_by(event_day.c.day)
     )
+    rows = conn.execute(stmt).mappings().all()
+    categories = _categories(
+        baseline, method_version, event_id, [row["day"] for row in rows if row["in_event"]]
+    )
     days = []
-    for row in conn.execute(stmt).mappings():
+    for row in rows:
         used.setdefault(row["id"], as_evidence(row))
         days.append(
             Day(
@@ -171,6 +235,8 @@ def _days(conn: Connection, event_id: str, used: dict[int, Evidence]) -> list[Da
                 threshold=row["threshold"],
                 err=row["err_mean"],
                 in_event=row["in_event"],
+                area_km2=row["area_km2"],
+                category=categories.get(row["day"]),
                 evidence_id=row["id"],
             )
         )
@@ -215,7 +281,9 @@ def _find(conn: Connection, event_id: str) -> Event | None:
     if own is None:
         return None
     used = {own["id"]: as_evidence(own)}
-    days = _days(conn, event_id, used)
+    days = _days(conn, event_id, row["baseline"], row["method_version"], used)
+    newest = newest_detected(conn, row["baseline"])[1]
+    lag = timedelta(days=method_params.CURRENT.final_lag_days)
     thresholds = _thresholds(conn, row["baseline"], row["method_version"], used)
     since, until = row["started_on"], row["ended_on"]
     return Event(
@@ -223,14 +291,14 @@ def _find(conn: Connection, event_id: str) -> Event | None:
         baseline=row["baseline"] or None,
         kind=row["kind"],
         region_id=row["region_id"],
-        # No region is loaded that has a name.
-        region_name=None,
+        region_name=region_name(row["lon"], row["lat"]),
         place_id=place_of(conn, event_id, row["region_id"]),
         lon=row["lon"],
         lat=row["lat"],
         since=since,
         until=until,
         as_of=days[-1].day if days else None,
+        shown_day=None if newest is None else newest - lag,
         day_count=_day_count(since, until, days),
         severity_level=row["severity_level"],
         status=row["status"],

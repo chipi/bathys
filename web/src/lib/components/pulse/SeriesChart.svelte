@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { datasetName, type Series, type SeriesPoint } from '#lib/api.ts';
+	import { datasetName, type Baseline, type Series, type SeriesPoint } from '#lib/api.ts';
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
 	import { degrees, percent, shortDay, years } from '#lib/components/ui/format.ts';
 	import Citation from '#lib/components/ui/Citation.svelte';
@@ -21,10 +21,12 @@
 		// Null until the browser has read the address: a prerendered page asks nothing.
 		range: Range | null;
 		kind: Charted;
+		// The share's alone; the other series keep the baseline of the address for their links.
+		baseline?: Baseline;
 		initial?: Asked<Series>;
 	}
 
-	let { range, kind, initial = { phase: 'before' } }: Props = $props();
+	let { range, kind, baseline = '1982-2011', initial = { phase: 'before' } }: Props = $props();
 
 	let answered = $state<Asked<Series> | null>(null);
 	let attempt = $state(0);
@@ -35,9 +37,10 @@
 	$effect(() => {
 		void attempt;
 		if (!ready) return;
-		const [of, whole] = [kind, all];
+		// Only the share is asked again when the baseline changes.
+		const [of, whole, against] = [kind, all, kind === 'share' ? baseline : undefined];
 		return ask(
-			(leave) => loadSeries(of, whole, leave),
+			(leave) => loadSeries(of, whole, leave, against),
 			(next) => (answered = next)
 		);
 	});
@@ -45,7 +48,9 @@
 	const asked = $derived.by((): Asked<Series> => {
 		const held = answered ?? initial;
 		// The other series' answer stays until the next request has begun.
-		return held.phase === 'answered' && held.answer.series_id !== SERIES_ID[kind]
+		return held.phase === 'answered' &&
+			(held.answer.series_id !== SERIES_ID[kind] ||
+				(kind === 'share' && held.answer.climatology !== baseline))
 			? { phase: 'asking' }
 			: held;
 	});
@@ -119,7 +124,7 @@
 	const title = $derived(shown?.title ?? (all ? words.monthly : words.charts)[kind]);
 	const switches = $derived(
 		(kind === 'share' ? [] : KINDS).map((other) => ({
-			href: addressOf(range ?? '1y', other),
+			href: addressOf(range ?? '1y', other, baseline),
 			label: words.series[other],
 			chosen: other === kind
 		}))

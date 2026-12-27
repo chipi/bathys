@@ -18,8 +18,24 @@ export interface Timeline {
 		ref_id: string;
 		evidence_id: number | null;
 		precision?: 'year';
+		// A heatwave's course; absent on every other line, and from an older server.
+		severity_level?: number | null;
+		day_count?: number | null;
+		until?: string | null;
+		peak_anomaly?: number | null;
+		reached_on?: string | null;
 	}[];
 	evidence: EvidenceRecord[];
+}
+
+export type Baseline = '1982-2011' | '1991-2020';
+
+export interface EventDay {
+	day: string;
+	in_event: boolean;
+	area_km2: number | null;
+	category: number | null;
+	evidence_id: number;
 }
 
 export interface OceanEvent {
@@ -47,6 +63,10 @@ export interface OceanEvent {
 	merged_into: string | null;
 	split_from: string | null;
 	evidence: EvidenceRecord[];
+	// Absent from an older server's answer.
+	region_name?: string | null;
+	shown_day?: string | null;
+	days?: EventDay[];
 }
 
 function call(path: string, leave: AbortSignal): Promise<Response> {
@@ -334,13 +354,19 @@ async function getShaped<T>(path: string, check: Check, leave: AbortSignal): Pro
 	return answer;
 }
 
-export function oceanToday(leave: AbortSignal): Promise<Today> {
-	return getShaped('/today', todayShape, leave);
+// The routes answer 1982-2011 without a word, so only the other baseline is named.
+const against = (baseline: Baseline): string =>
+	baseline === '1982-2011' ? '' : `baseline=${baseline}`;
+
+export function oceanToday(leave: AbortSignal, baseline: Baseline = '1982-2011'): Promise<Today> {
+	const query = against(baseline);
+	return getShaped(`/today${query && `?${query}`}`, todayShape, leave);
 }
 
 export interface ListedEvent {
 	id: string;
 	kind: string;
+	region_name?: string | null;
 	place_id: string | null;
 	lon: number | null;
 	lat: number | null;
@@ -364,9 +390,12 @@ export interface OceanEvents {
 }
 
 // The heatwave areas alive on the shown day, the largest first.
-export function strongAreas(leave: AbortSignal): Promise<OceanEvents> {
+export function strongAreas(
+	leave: AbortSignal,
+	baseline: Baseline = '1982-2011'
+): Promise<OceanEvents> {
 	return getShaped(
-		'/events?status=open&kind=marine_heatwave&baseline=1982-2011',
+		`/events?status=open&kind=marine_heatwave&baseline=${baseline}`,
 		eventsShape,
 		leave
 	);
@@ -374,7 +403,7 @@ export function strongAreas(leave: AbortSignal): Promise<OceanEvents> {
 
 export function oceanSeries(
 	id: 'sst_global' | 'sst_anomaly_global' | 'heatwave_area_share',
-	window: { from?: string; to?: string },
+	window: { from?: string; to?: string; baseline?: Baseline },
 	leave: AbortSignal
 ): Promise<Series> {
 	const query = new URLSearchParams(window).toString();

@@ -11,12 +11,12 @@ from sqlalchemy import and_, func, or_, select
 from sqlalchemy.engine import Connection
 
 from . import method_params
+from .basins import region_name
 from .common import answer, as_evidence, Evidence, read
-from .events import detected_state, newest_detected, place_of, State
+from .events import detected_state, last_days_in_event, newest_detected, place_of, State
 from .tables import (
     ocean_dataset as dataset,
     ocean_event as event,
-    ocean_event_day as event_day,
     ocean_evidence as evidence,
 )
 
@@ -61,16 +61,6 @@ class Events(BaseModel):
         if values.get("open_on") is None:
             values.pop("open_on", None)
         return values
-
-
-def _last_days(conn: Connection, event_ids: list[str]) -> dict[str, date]:
-    """Each event's last day row on which it was in the event."""
-    stmt = (
-        select(event_day.c.event_id, func.max(event_day.c.day))
-        .where(event_day.c.event_id.in_(event_ids), event_day.c.in_event)
-        .group_by(event_day.c.event_id)
-    )
-    return dict(conn.execute(stmt).all())
 
 
 def _list(
@@ -127,7 +117,7 @@ def _list(
         .limit(MAX_EVENTS)
     )
     rows = conn.execute(stmt).mappings().all()
-    last_days = _last_days(conn, [row["event_id"] for row in rows]) if newest else {}
+    last_days = last_days_in_event(conn, [row["event_id"] for row in rows]) if newest else {}
     listed, used = [], {}
     for row in rows:
         since, until = row["started_on"], row["ended_on"]
@@ -141,8 +131,7 @@ def _list(
                 baseline=row["event_baseline"] or None,
                 kind=row["event_kind"],
                 region_id=row["region_id"],
-                # No region is loaded that has a name.
-                region_name=None,
+                region_name=region_name(row["lon"], row["lat"]),
                 place_id=place_of(conn, row["event_id"], row["region_id"]),
                 lon=row["lon"],
                 lat=row["lat"],

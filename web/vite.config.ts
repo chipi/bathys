@@ -5,6 +5,7 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { createReadStream } from 'node:fs';
 import { join, normalize, resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
+import { reportSettings } from './scripts/report-settings.mjs';
 import { contentDir, releaseRefusal, reportRoots } from './scripts/roots.mjs';
 
 reportRoots();
@@ -40,7 +41,10 @@ const releaseGuard: Plugin = {
 };
 
 export default defineConfig({
-	define: { __BATHYS_RELEASE__: JSON.stringify(process.env.BATHYS_RELEASE === '1') },
+	define: {
+		__BATHYS_RELEASE__: JSON.stringify(process.env.BATHYS_RELEASE === '1'),
+		...reportSettings()
+	},
 	server: { proxy: { '/api': 'http://127.0.0.1:18770' } },
 	// A pattern of `import.meta.glob` cannot read a setting; an alias can.
 	resolve: { alias: { '@content': contentDir() } },

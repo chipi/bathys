@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.19 · 2026-12-26  
+> **Status** · v0.20 · 2026-12-27  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -336,7 +336,9 @@ to fill; the "nothing here yet" message stays as a safety net (D43).
 
 What state is shared across surfaces and what survives a visit.
 
-- Nothing is stored in the browser: no cookies, no localStorage, no
+- One thing is stored only where the reader asks for it: "Do not count my
+  visits" on `/privacy` keeps `umami.disabled` in localStorage (ADR-021).
+- Nothing else is stored in the browser: no cookies, no localStorage, no
   sessionStorage of the app's own (TA §constraints/no-browser-storage;
   owner, 2026-12-23). The framework's router keeps the open tab's scroll
   position in sessionStorage until the tab closes (D141).
@@ -523,6 +525,7 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.20 · 2026-12-27 · §state-persistence: the opt-out flag of the visit counter (ADR-021).
 - v0.19 · 2026-12-26 · §shared-tokens: `--hl-ink`, the highlight colour for text on cream (D212).
 - v0.18 · 2026-12-26 · §surfaces/globe: the Globe as built and what is left for later. §url-structure: `panel`,
   `date` and `layer`; the panel over the Globe has an address. §shell-regions: the Globe's card, switches, legend

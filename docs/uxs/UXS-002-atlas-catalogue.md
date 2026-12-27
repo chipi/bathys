@@ -1,6 +1,6 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.8 · 2026-12-26  
+> **Status** · Draft v0.9 · 2026-12-27  
 > **Visual fidelity** · Verified against prototype (the mock-up: `vessels.html`, `missions.html`,
 > `organizations.html`, `places.html`, `species.html`, with `catalog.js`, `atlas-places-data.js`, `assets-data.js`,
 > `orgs-data.js`, `base.css` and `flavors.css` in `web/mockup/`)  
@@ -119,7 +119,7 @@ counts and every reference line in the mono family, upper case where they are la
 | Story | For an expedition or a dive: one drawing in a story style with its caption, then six to eight dated beats, each a date in mono, a short title and two or three sentences. |
 | Missions | One row per mission, when an entry has any. A mission with no entry is its name and a TODO note. |
 | Pictures | Thumbnails only: the entry's own, then those of what it links to, then videos marked with a play sign. Five items at most. |
-| Timeline | Dated lines on a 2px rule, each with an amber 10px dot: the date in mono capitals `--muted`, one sentence under it, 2px apart. A line for a mission or an asset shows its year or years and no day (D91); whether it is one line or two is open (O107). A stamp at the foot, in the reference style, says where the lines come from. |
+| Timeline | Dated lines on a 2px rule, each with an amber 10px dot: the date in mono capitals `--muted`, one sentence under it, 2px apart. A line for a mission or an asset shows its year or years and no day (D91); whether it is one line or two is open (O107). A stamp at the foot, in the reference style, says where the lines come from. A heatwave's line is dated by the day its area began, and says how strong it was at its warmest, how long it lasted or that it is still on, and how warm the area was against the baseline's years. It says "began here" only where the area was over the place that day; else that it began elsewhere and when it reached the place, or that it began in the region. |
 | Data | A table of every figure, label left and value right. |
 | Sources | The pages the facts were read on, as links, then a note on how they were read, then links to the Library and Credits. There is no error-report link (D9) and no list of corrections: an entry shows only the date it was last checked (D42), whose place in the panel is not drawn. |
 | Reference style | Every credit, caption source and note on sources is one style wherever it sits: mono, 0.72rem, `--muted`, breaking anywhere. |
@@ -180,6 +180,7 @@ verify" and
 
 ## Changelog
 
+- v0.9 · 2026-12-27 · A heatwave's timeline line is a sentence with its strength, length and warmth.
 - v0.8 · 2026-12-26 · The panel head carries the Lens switch (D208). A missing picture, entry or mission is a TODO note (D213).
   "Here today" names the dataset, with the citation and licence one press away (D206).
 - v0.7 · 2026-12-26 · A card and a panel open in the order of the picking-pictures recipe, "What a page opens with"

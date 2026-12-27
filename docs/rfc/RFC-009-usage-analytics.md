@@ -1,6 +1,6 @@
 # RFC-009 — Usage analytics: cookieless, on our own origin, with a typed event list
 
-> **Status** · Draft v0.5
+> **Status** · Draft v0.6
 > **TA anchor** · TA §components/web-app · TA §components/stack-folder · TA §constraints/own-origin-only · TA §constraints/no-browser-storage · TA §constraints/no-accounts · TA §stack
 > **Related** · ADR-013, RFC-002 (limits and what the edge forwards), RFC-007 (Credits, the gallery), RFC-008 (guided tours, after V1), PRD-007, the mock-up's catalogue and Globe pages
 > **Closes into** · ADR-NNN (pending): the analytics tool, its hosting and the event list
@@ -34,7 +34,7 @@ is the hosting, the event list, and what Bathys never collects.
 
 ## Goals
 
-1. Cookieless, no browser storage, no personal data, no fingerprinting.
+1. Cookieless, no browser storage but the opt-out flag (ADR-021), no personal data, no fingerprinting.
 2. Served from Bathys's own origin.
 3. One typed event list shared by the web app and the mobile app.
 4. Measures discovery (which entry, from where), depth of exploration
@@ -44,10 +44,9 @@ is the hosting, the event list, and what Bathys never collects.
 ## Constraints
 
 - **Own origin only** (TA §constraints/own-origin-only).
-- **No browser storage** (TA §constraints/no-browser-storage). Umami's
-  tracker sets no cookie; Bathys turns off any optional storage it offers.
-  Whether the tracker also reads localStorage, and whether it can be
-  stopped from doing so, is not verified.
+- **No browser storage** (TA §constraints/no-browser-storage), with one
+  exception (ADR-021; D190). The tracker (read at version 3.3.1) sets no cookie,
+  writes nothing, and reads one key of localStorage, `umami.disabled`.
 - **No accounts** (ADR-013): there is no user id and no event ties a
   visit to a person.
 - **Its own line at the edge.** The edge forwards only the `ocean` routes
@@ -62,7 +61,8 @@ is the hosting, the event list, and what Bathys never collects.
 
 Umami, self-hosted by the owner, reached through Bathys's own origin: the
 page loads `/stats/script.js` and sends to `/stats/api/send`, which the
-web server passes to the Umami instance. The website id and the upstream
+web server passes to the Umami instance (built at `/s/script.js` and
+`/s/api/send`, ADR-021). The website id and the upstream
 address live in deployment configuration, outside this repository. The
 script is added only when the page is served from the production
 address; development, previews, tests and forks send nothing.
@@ -116,6 +116,13 @@ stored, no fingerprint, no full URLs with query strings beyond the
 route and an entry id, no free text and no search word (D50). The Colophon
 says what is measured and why, in a short paragraph.
 
+### 4. What is built
+
+ADR-021 settles the tool, the two paths and the storage exception. Page views
+are counted, off until a site id is set. No event of the list in section 2 is
+sent, and no typed list exists. The tracker drops the query and the part after
+`#`; open questions 1, 2 and 4 stand.
+
 ## Alternatives considered
 
 - **Umami's cloud, as in Orrery.** Ruled out by the own-origin constraint.
@@ -167,6 +174,8 @@ owner sees `entry-open` in the dashboard.
 
 ## Changelog
 
+- v0.6 · 2026-12-27 · ADR-021 (D189, D190): the paths, the storage exception and what the tracker reads; page
+  views built, the event list not.
 - v0.5 · 2026-12-25 · References repointed: ADR-013 supersedes ADR-003 (D79).
 - v0.4 · 2026-12-25 · Search words are never sent: the `search` event is
   removed, with a test that says so (D50, closes O72).
