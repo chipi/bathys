@@ -502,7 +502,32 @@ def push(args: argparse.Namespace) -> int:
             else:
                 tree_file.write_bytes(before)
     print(f"push: done; {len(wanted)} masters answer, pictures and content are pushed")
+    start_check()
     return 0
+
+
+CHECK_WORKFLOW = "real-content.yml"
+
+
+def start_check() -> None:
+    """Start the job that checks the real content, so a push is confirmed now and not at night."""
+    if os.environ.get("BATHYS_STORE_NO_CHECK"):
+        return
+    gh = shutil.which("gh")
+    if gh is None:
+        print("push: the check on the host was not started (no gh here); it runs tonight")
+        return
+    done = subprocess.run(
+        [gh, "workflow", "run", CHECK_WORKFLOW],
+        cwd=REPO,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if done.returncode == 0:
+        print("push: the check on the host is started")
+    else:
+        print("push: the check on the host was not started; it runs tonight")
 
 
 def verify(args: argparse.Namespace) -> int:

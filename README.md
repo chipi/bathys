@@ -136,6 +136,11 @@ was measured and the verdict.
 Provider data and generated tiles are never committed. Each README says
 how to fetch and build them.
 
+## Contributing
+
+[CONTRIBUTING.md](CONTRIBUTING.md) says what this repository alone lets you do, and
+[Working here](docs/recipes/working-here.md) is the whole way of working with the content beside it.
+
 ## Licence
 
 The code is under the MIT licence; see `LICENSE`. Bathys's own text,

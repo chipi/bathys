@@ -5,6 +5,10 @@ this repository. They are stated here in full; nothing else is needed to
 follow them. For what Bathys is, read `README.md`; for the checks, run
 `make docs-check`.
 
+The content of the site is not in this repository. Where it lives and how a day
+of work goes is in `docs/recipes/working-here.md`; start there, with
+`make body`.
+
 ## The planes and the folders
 
 Documentation answers different kinds of questions. Each plane has its

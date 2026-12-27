@@ -424,6 +424,8 @@ def machine(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
         if name.startswith("BATHYS_"):
             monkeypatch.delenv(name)
     monkeypatch.setattr(content_store, "SETTINGS_FILE", tmp_path / "settings.env")
+    # A test's push must never start the real check on the host.
+    monkeypatch.setenv("BATHYS_STORE_NO_CHECK", "1")
     return tmp_path
 
 
@@ -906,3 +908,30 @@ def test_masters_pushed_by_lfs_are_found_on_a_local_remote(machine) -> None:
     content_store.lfs_push(folder, "main")
 
     assert content_store.masters_missing(str(remote), [(oid, 8)]) == []
+
+
+def test_a_push_starts_the_check_on_the_host(stores, steps, tmp_path, monkeypatch, capsys) -> None:
+    ready(stores)
+    called = tmp_path / "gh-called"
+    tool = tmp_path / "bin"
+    tool.mkdir()
+    gh = tool / "gh"
+    gh.write_text(f'#!/bin/sh\necho "$@" > "{called}"\n')
+    gh.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{tool}{os.pathsep}{os.environ['PATH']}")
+    monkeypatch.delenv("BATHYS_STORE_NO_CHECK")
+
+    assert run("push") == 0
+
+    assert called.read_text().strip() == "workflow run real-content.yml"
+    assert "push: the check on the host is started" in capsys.readouterr().out
+
+
+def test_a_push_says_so_when_it_cannot_start_the_check(stores, steps, monkeypatch, capsys) -> None:
+    ready(stores)
+    monkeypatch.delenv("BATHYS_STORE_NO_CHECK")
+    monkeypatch.setattr(content_store.shutil, "which", lambda name: None)
+
+    assert run("push") == 0
+
+    assert "the check on the host was not started (no gh here)" in capsys.readouterr().out

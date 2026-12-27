@@ -1,0 +1,113 @@
+# Working here: code in this repository, content beside it
+
+## Why this exists
+
+This repository holds code, schemas, design documents and a made-up sample. The site's content does not live
+here: its texts and records, its pictures and their masters are in three private repositories
+([ADR-020](../adr/ADR-020-content-lives-in-private-repositories.md)). A person or an agent who starts work here
+meets that split in the first minute: the checks say which content they ran on, a folder named in an old note is
+gone, a release build refuses. This page is the whole way of working, for someone with access to the content
+and for someone without.
+
+## Quick reference
+
+| I want to | Command | Where |
+|---|---|---|
+| See which content a build uses | `make body` | here |
+| Get or update the content and pictures | `make content-pull` | here |
+| See the site | `make serve` | here |
+| Check content | `make content-check`, `make release-check` | here |
+| Check code | `make ci-fast` | here |
+| Make the sizes of a new picture | `make pictures-sizes` | here |
+| Send content | `make content-push` | here, after committing in the clones |
+| Prove what the stores hold | `make content-verify` | here |
+| Build a release | `make release-build` | here |
+
+Every build and check prints, as its first line, the content it runs on:
+
+- `content: the content repository at <folder>`: the real content, from the clone beside this repository.
+- `content: the sample`: the made-up content in `sample/`. Nothing real is being checked.
+
+## Without access: the sample
+
+A clone of this repository alone builds and passes every check on the sample. That is the whole experience of an
+outside contributor, and of public CI.
+
+1. `make ci-fast` runs the code checks on the sample.
+2. A change to a schema needs the sample to follow: the coverage test fails when a kind, a property or a listed
+   value is missing from it, or an optional property is never absent. Add the case to `sample/`.
+3. A change that fixes a fault the real content showed adds a made-up case of the same shape to the sample, so the
+   fault stays caught in public.
+4. A release build refuses the sample. That is intended.
+
+Tests hold for any valid content: they pick a record by what it is, never by a real name. A fact about the real
+content (a count, a pinned title) is a rule of the content check, declared in the content's `checks.json`.
+
+## With access: the clones
+
+The store's addresses are in an untracked file, `.content-store.env`; `.content-store.env.example` names the
+settings. The owner gives the values. Then:
+
+1. `make content-pull` clones the content and the pictures repositories beside this one, and checks every served
+   picture against its record. The masters repository is not cloned by this: no build reads it.
+2. `make body` now names the content repository. `make serve` builds from the clones as they stand and prints the
+   pair, the code's commit and the content's. It never pulls.
+
+The session stays in this repository: the recipes, the skills, the checks and the commands are here. The clones
+are ordinary git working copies; write there and commit there.
+
+## Writing or changing a piece
+
+1. Follow the piece's recipe (story, science article, feature article, catalogue entry, glossary term). In a
+   recipe, `{content}`, `{research}`, `{pictures}` and `{mockup}` are folders of the clones.
+2. Text and records go in the content clone. The source pack and the review go in its research folder.
+3. A picture goes in the pictures clone, at the path its record names. Then `make pictures-sizes` makes its
+   smaller sizes, once; a build encodes nothing. Its record gets the file's `sha256` and `bytes`, and a `master`
+   or a `no_master` reason. `make content-check` names what is missing.
+4. A master (the largest file to hand, before any crop) goes in the masters clone, at the served file's path
+   under `masters/`.
+5. `make content-check` and `make release-check` here. Fix until both say `faults: 0`.
+6. Commit in each clone that changed.
+7. `make content-push` here. It runs the checks again, pushes masters first and asks the host that each is
+   present, then pictures, then records the pictures' tree in the content and pushes the content. It refuses on
+   any fault; there is no way round the checks.
+
+## Changing code that reads content
+
+A code change is checked in public on the sample only. After it lands, the Real content job checks it against the
+real content and shows only pass or fail. When that job fails, run the same pair here: `make content-pull`, then
+the failing check; the log on the host holds no detail by design.
+
+A change that needs both sides goes branch first: push the code on a branch, check the content against it here,
+land the code unchanged, then push the content.
+
+## A release
+
+`make release-build` builds only from a content clone that is committed and pushed, and writes the pair into
+`release.json`. It refuses the sample, a folder inside this repository, and a clone with uncommitted or unpushed
+work. The message says which.
+
+## Verification
+
+- `make body` names the content you meant.
+- `make content-verify` passes: a fresh clone of the pictures matches the recorded tree and every record's
+  checksum, and every master a record names is present on the host.
+- After a push of code, the Real content job is green.
+
+## Troubleshooting
+
+| What you see | What it means | What to do |
+|---|---|---|
+| `content: the sample` when you expected real content | no store is configured, or the clones are absent | fill `.content-store.env`, then `make content-pull` |
+| A folder `content/` or `web/mockup/` named in a note is not here | they left this repository on 2026-12-27 | they are in the content clone |
+| `content-pull` refuses | the clone holds uncommitted or unpushed work | commit or push there first |
+| `content-push` refuses a picture | it has no record, or its sizes are missing or stale | add the record; run `make pictures-sizes` |
+| `content-push` stops at the masters | a master a record names is not on the host | push the master; never drop the check |
+| `release-build` refuses | the content is the sample, or the clone has unpushed work | commit, `make content-push`, build again |
+| The Real content job is red and its log says nothing | it is silent on purpose | run the pair locally |
+| A pictures repository grows heavy | every re-made picture stays in its history | `make pictures-remake`, which replaces that history |
+
+## What never goes in this repository
+
+No content file, no picture that is not our own made-up placeholder, no source pack, no name or address of a
+private repository. A secret never goes in any of the four.

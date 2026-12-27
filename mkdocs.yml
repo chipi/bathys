@@ -90,6 +90,7 @@ nav:
       - "ADR-020 Content lives in private repositories": adr/ADR-020-content-lives-in-private-repositories.md
   - Recipes:
       - recipes/index.md
+      - "Working here": recipes/working-here.md
       - "Feature article": recipes/feature-article.md
       - "Science article": recipes/science-article.md
       - "Story": recipes/story.md
