@@ -158,9 +158,15 @@ describe('article pages', () => {
 		}
 	});
 
+	it('lead to the list of every science article', () => {
+		for (const html of [landing, ...sectionPages.values(), ...articlePages.values()])
+			expect(html).toContain('href="/science/articles"');
+	});
+
 	it('link only to pages and anchors that are generated', () => {
 		const pages = new Set([
 			'/science',
+			'/science/articles',
 			...[...sectionPages.keys()].map((id) => `/science/${id}`),
 			...full.map((a) => `/science/${a.section}/${a.id}`)
 		]);

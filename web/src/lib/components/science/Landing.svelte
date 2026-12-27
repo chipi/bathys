@@ -42,10 +42,20 @@
 		</li>
 	{/each}
 </ul>
+<p class="sci-all"><a href="/science/articles">{words.index.link}</a></p>
 
 <Glossary letters={glossary} />
 
 <style>
+	.sci-all {
+		margin-block: 20px;
+	}
+	.sci-all a {
+		display: inline-block;
+		min-height: 44px;
+		line-height: 44px;
+		font-weight: 600;
+	}
 	a:focus-visible {
 		outline: 2px solid var(--accent);
 		outline-offset: 3px;

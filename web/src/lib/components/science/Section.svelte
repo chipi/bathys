@@ -17,6 +17,7 @@
 	{#each section.rail as pill (pill.href)}
 		<a href={pill.href} aria-current={pill.current ? 'page' : undefined}>{pill.label}</a>
 	{/each}
+	<a href="/science/articles">{words.index.link}</a>
 </nav>
 <header class="ai-head">
 	<h1>{section.name}</h1>

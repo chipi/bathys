@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.14 · 2026-12-27  
+> **Status** · Draft v0.15 · 2026-12-27  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/science.html`, `science-section.html`,
 > `science-article.html`, `science.js`, `science-data.js`, `science-article-data.js`, the glossary in `mockup.js`,
 > `base.css`, `flavors.css`, all read as code)  
@@ -185,6 +185,8 @@ mock-up's `science-data.js` draws ten, without Coral reefs. The final list of se
 
 One page at `/science/articles`: a crumb, the title "Every science article" and one line, then each science section's name as a heading that links to it, over a list of its science articles, each the title as a link and its one line, 68 characters at most, with a hairline between. A planned title is in `--muted` with its TODO note and no link; a release names none.
 
+The page is reached by the link "Every science article": under the section cards of the Science front page, as the last item of a section page's rail, and at the foot of every science article after its neighbours. On the front page and the article it is a 44 px line in weight 600.
+
 ### Figures
 
 | Kind | Rule |
@@ -294,6 +296,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.15 · 2026-12-27 · The link to the list of every science article: front page, section rail, article foot.
 - v0.14 · 2026-12-27 · A glossary term shows its sources where its record names them, links to what explains it, and its "see also" terms are links. A science article offers its citation. One page lists every science article. Not drawn in the mock-up.
 - v0.13 · 2026-12-27 · Five more diagrams drawn by code: Snell's window, blue light with depth, lamp and lens, and two
   of temperature with depth, drawn from the article's own table. The week-by-week diagram: stronger rules and shading,
