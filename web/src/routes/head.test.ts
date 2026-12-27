@@ -8,6 +8,8 @@ import * as entryRoute from './atlas/[kind]/[id]/+page.server';
 import * as featureRoute from './atlas/[kind]/[id]/story/+page.server';
 import * as homeRoute from './+page.server';
 import * as atlasRoute from './atlas/+page.server';
+import * as featuresRoute from './atlas/articles/+page.server';
+import * as contentsRoute from './contents/+page.server';
 import * as kindRoute from './atlas/[kind]/+page.server';
 import * as colophonRoute from './colophon/+page.server';
 import * as creditsRoute from './credits/+page.server';
@@ -86,6 +88,13 @@ const table: [string, string, 'website' | 'article', (() => unknown)?][] = [
 		})
 	],
 	['the stories', './stories/+page.svelte', 'website', () => loaded(storiesRoute)],
+	[
+		'every feature article',
+		'./atlas/articles/+page.svelte',
+		'website',
+		() => loaded(featuresRoute)
+	],
+	['the contents', './contents/+page.svelte', 'website', () => loaded(contentsRoute)],
 	['the Science page', './science/+page.svelte', 'website', () => loaded(scienceRoute)],
 	['a science section', './science/[section]/+page.svelte', 'website', () => loaded(sectionRoute)],
 	['every science article', './science/articles/+page.svelte', 'website', () => loaded(indexRoute)],

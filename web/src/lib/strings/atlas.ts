@@ -4,6 +4,11 @@ export const atlas = {
 	line: 'Every place, species, research asset, mission and organization in Bathys.',
 	kindsLabel: 'Kinds',
 	journeys: 'Journeys',
+	articles: {
+		title: 'Every feature article',
+		line: 'The long reads of the Atlas, each about one place: its wrecks, reefs, vent fields and the routes animals travel.',
+		subject: 'About'
+	},
 	migrations: 'Migrations',
 	viewLabel: 'View',
 	byDepth: 'By depth',

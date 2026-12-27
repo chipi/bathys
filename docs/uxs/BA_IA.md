@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.22 · 2026-12-27  
+> **Status** · v0.24 · 2026-12-27  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -126,7 +126,7 @@ other six stories (D38, D39). Whether the rest keep two forms is open (O42).
 
 The Atlas index is the surface's first page, not a surface of its own:
 kind tiles with counts, the journeys (the feature articles about animal
-movements), ocean and depth filters, a view by depth or as a table, and
+movements) with a link to the list of every feature article (`/atlas/articles`), ocean and depth filters, a view by depth or as a table, and
 expeditions over time (absent until it has a source, D19). Under it, one
 catalogue page per kind uses one pattern (owner, 2026-12-24): kind tiles,
 a grid of cards, and a side panel that covers the whole screen on a phone
@@ -228,7 +228,10 @@ How surfaces connect.
   the glossary term; the marked thing keeps its own action.
 - Science runs landing, science section, science article, with the rail of sections on each section and the
   neighbours at the foot of a section and of an article. The list of every science article is reached from search and
-  from the not-found page. A glossary term leads to what explains it. A science article links to the Atlas entries that show its
+  from the not-found page. The list of every feature article is reached from the Atlas index, from the foot of every
+  feature article, from search and from the contents page. The contents page (`/contents`) names every science
+  article, story, feature article, Atlas entry and reference page; it is reached from the not-found page and from
+  search. A glossary term leads to what explains it. A science article links to the Atlas entries that show its
   subject, to glossary terms and to other science articles.
 - Science and the data link both ways (D63): a science article whose subject Bathys measures links to where the
   reader sees it now, and each data view links to the science article that explains it, through the Lens and a plain
@@ -267,6 +270,8 @@ design flavours and is not part of the product.
 | An Atlas entry | `/atlas/{kind}/{id}` | `vessels.html?id=alvin` | D3. Each entry is a page of its own, prerendered, shown as the panel; on its catalogue it opens as the panel, and reached directly it shows the same content. There is no separate full page for a place |
 | An event | `/atlas/event/{id}` | `event.html` | D3, D6, D33. All events share one page filled in the browser, with a share picture per event, which Bathys's own extension makes, not built (D79, ADR-013) |
 | A feature article | `/atlas/{kind}/{id}/story` | `migration.html?id=sardine-run` | D3 |
+| Every feature article | `/atlas/articles` | not in the mock-up | Built. No Atlas kind is `articles` |
+| Contents of the whole site | `/contents` | not in the mock-up | Built |
 | Science | `/science`, with `#` for a zone or term | `science.html#gl-thermocline` | `/science` locked; fragments as built |
 | A science section | `/science/{section}` | `science-section.html?id=temperature` | Proposed (the V1 scope note) |
 | A science article | `/science/{section}/{article}` | `science-article.html?id=heatwaves` | Proposed (the V1 scope note) |
@@ -399,9 +404,10 @@ every row.
 | globe | atlas (the panel over the Globe), pulse (an event's page) | the bar, home, pulse (event page), science | PRD-001 | UXS-004 |
 | pulse | atlas (events, places), globe | the bar, home, science, globe | PRD-002 | UXS-005 |
 | stories | atlas (places, species) | the bar, home | PRD-003 | UXS-006 |
-| atlas | globe, pulse, atlas (linked entries, articles) | every surface, and search | PRD-004 | UXS-001, UXS-002, UXS-010 |
+| atlas | globe, pulse, atlas (linked entries, articles, the list of every feature article) | every surface, and search | PRD-004 | UXS-001, UXS-002, UXS-010 |
 | science | atlas, globe, pulse | the bar (More on a phone), home, data views, atlas entries, the Lens on any page | PRD-005 | UXS-007 |
 | lab (after V1) | none | none in V1; its instruments are inside science | PRD-006 | UXS-008 |
+| contents | every science article, story, feature article, Atlas entry and reference page | the not-found page, search | none | UXS-010 |
 | about and privacy | the source code, credits, colophon | the footer, More on a phone, search | none | UXS-003 |
 | data | providers | the bar (More on a phone), the footer, home | PRD-007 | UXS-009 |
 
@@ -536,6 +542,8 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.24 · 2026-12-27 · `/atlas/articles`, a list of every feature article, and `/contents`, the contents of the whole
+  site: §surfaces/atlas, §navigation, §url-structure and §surface-map.
 - v0.23 · 2026-12-27 · `/science/articles`, a list of every science article; the way to reach the maker stands on the Colophon.
 - v0.22 · 2026-12-27 · §topbar-patterns/global-bar: the share button; §url-structure: the share card of a
   picture (RFC-020).

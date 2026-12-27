@@ -17,6 +17,7 @@ import { about } from '#lib/strings/about.ts';
 import { privacyFor } from '#lib/strings/privacy.ts';
 import { NO_ENTRY } from '#lib/strings/todo.ts';
 import { atlas } from '#lib/strings/atlas.ts';
+import { contents } from '#lib/strings/contents.ts';
 import { data } from '#lib/strings/data.ts';
 import { globe } from '#lib/strings/globe.ts';
 import { home } from '#lib/strings/home.ts';
@@ -266,6 +267,8 @@ function pageDocuments(): Document[] {
 		['/pulse', shell.nav.pulse, [pulse.orbit, pulse.line]],
 		['/stories', storyWords.name, [storyWords.line]],
 		['/atlas', atlas.name, [atlas.line]],
+		['/atlas/articles', atlas.articles.title, [atlas.articles.line]],
+		['/contents', contents.title, [contents.line]],
 		...KINDS.map(({ url }): [string, string, string[]] => [
 			catalogueAddress(url),
 			atlas.kinds[url].name,

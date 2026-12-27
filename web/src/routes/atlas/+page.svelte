@@ -60,6 +60,7 @@
 				</div>
 			</section>
 		{/if}
+		<p class="every"><a href="/atlas/articles">{atlas.articles.title}</a></p>
 
 		{#if data.places.length}
 			<div class="views seg" role="group" aria-label={atlas.viewLabel}>
@@ -115,6 +116,19 @@
 <style>
 	[hidden] {
 		display: none;
+	}
+	.every {
+		margin-block: 20px;
+	}
+	.every a {
+		display: inline-block;
+		min-height: 44px;
+		line-height: 44px;
+		font-weight: 600;
+	}
+	.every a:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
 	}
 	.dz-places .chip {
 		white-space: nowrap;

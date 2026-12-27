@@ -3,7 +3,7 @@
 	import { featureAddress } from '#lib/address.ts';
 	import Cite from '#lib/components/ui/Cite.svelte';
 	import Todo from '#lib/components/ui/Todo.svelte';
-	import { feature } from '#lib/strings/index.ts';
+	import { atlas, feature } from '#lib/strings/index.ts';
 	import Blocks from './Blocks.svelte';
 	import CreditLine from './CreditLine.svelte';
 	import Plate from './Plate.svelte';
@@ -103,6 +103,7 @@
 				{#if view.creditsHref}<a href={view.creditsHref}>{feature.credits}</a>{/if}
 			</p>
 			<Cite title={view.title} path={featureAddress(view.id)} date={view.reviewed} />
+			<p><a href="/atlas/articles">{atlas.articles.title}</a></p>
 		</section>
 		{#if view.more.length}
 			<section class="ft-more">

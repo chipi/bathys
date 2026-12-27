@@ -1,4 +1,4 @@
-import { entryAddress } from '#lib/address.ts';
+import { entryAddress, featureAddress } from '#lib/address.ts';
 import { BAND_HEIGHTS, bandPosition, metresOf, spread } from '#lib/components/atlas/depth.ts';
 import { kindOf, subkind, type CatalogueKind } from '#lib/components/atlas/kinds.ts';
 import { served } from '#lib/components/atlas/routes.ts';
@@ -17,6 +17,7 @@ import { cardsOf, linksOf, listEntries, type Link } from '#lib/server/catalogue.
 import { content, type Content, type Entry } from '#lib/server/content.ts';
 import { featureArticles } from '#lib/server/editorial.ts';
 import { graphic, picture, type Graphic, type Picture } from '#lib/server/media.ts';
+import { release } from '#lib/server/release.ts';
 import { NO_ENTRY } from '#lib/strings/todo.ts';
 import { atlas } from '#lib/strings/index.ts';
 
@@ -480,6 +481,29 @@ function journeysOf(): Journey[] {
 			title,
 			frame: frameOf('place', place)
 		};
+	});
+}
+
+// Every feature article that has a page, under the kind of its place, in the order of the kind tiles.
+export const featureIndex = () => once(featureIndexOf);
+
+function featureIndexOf() {
+	// A release has no page for an article without a recorded review.
+	const found = featureArticles().flatMap((article) => {
+		if (release && !article.reviewed) return [];
+		const place = full('place', article.id);
+		if (!place) throw new Error(`feature-article/${article.id}: no file for place/${article.id}`);
+		return {
+			kind: place.kind,
+			title: article.title,
+			line: article.dek,
+			href: featureAddress(article.id),
+			subject: { name: place.name, href: entryAddress('place', place.id) }
+		};
+	});
+	return Object.keys(atlas.kinds.place.subkinds).flatMap((key) => {
+		const articles = found.filter((article) => article.kind === key);
+		return articles.length ? { name: subkind('place', key).name, articles } : [];
 	});
 }
 

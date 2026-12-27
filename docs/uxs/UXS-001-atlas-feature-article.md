@@ -1,6 +1,6 @@
 # UXS-001 — Atlas feature article
 
-> **Status** · Draft v0.6 · 2026-12-27  
+> **Status** · Draft v0.7 · 2026-12-27  
 > **Visual fidelity** · Verified against prototype (the mock-up, `web/mockup/migration.html`)  
 > **IA anchor** · IA §surfaces/atlas · IA §topbar-patterns/global-bar · IA §shared-tokens  
 > **Related PRD** · PRD-004  
@@ -154,6 +154,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.7 · 2026-12-27 · Under "Cite this page", a link to the list of every feature article (UXS-010).
 - v0.6 · 2026-12-27 · Under the notes, "Cite this page": title, Bathys, address and the day reviewed, as selectable text (UXS-007).
 - v0.5 · 2026-12-26 · Text in the highlight colour on paper is `--hl-ink` (D212). A missing opening picture and an unreviewed
   draft are TODO notes (D213).
