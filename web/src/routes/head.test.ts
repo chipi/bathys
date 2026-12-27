@@ -9,7 +9,6 @@ import * as featureRoute from './atlas/[kind]/[id]/story/+page.server';
 import * as homeRoute from './+page.server';
 import * as atlasRoute from './atlas/+page.server';
 import * as featuresRoute from './atlas/articles/+page.server';
-import * as contentsRoute from './contents/+page.server';
 import * as kindRoute from './atlas/[kind]/+page.server';
 import * as colophonRoute from './colophon/+page.server';
 import * as creditsRoute from './credits/+page.server';
@@ -18,6 +17,7 @@ import * as globeRoute from './globe/+page.server';
 import * as libraryRoute from './library/+page.server';
 import * as pulseRoute from './pulse/+page.server';
 import * as scienceRoute from './science/+page.server';
+import * as glossaryRoute from './science/glossary/+page.server';
 import * as indexRoute from './science/articles/+page.server';
 import * as sectionRoute from './science/[section]/+page.server';
 import * as storiesRoute from './stories/+page.server';
@@ -94,8 +94,8 @@ const table: [string, string, 'website' | 'article', (() => unknown)?][] = [
 		'website',
 		() => loaded(featuresRoute)
 	],
-	['the contents', './contents/+page.svelte', 'website', () => loaded(contentsRoute)],
 	['the Science page', './science/+page.svelte', 'website', () => loaded(scienceRoute)],
+	['the glossary', './science/glossary/+page.svelte', 'website', () => loaded(glossaryRoute)],
 	['a science section', './science/[section]/+page.svelte', 'website', () => loaded(sectionRoute)],
 	['every science article', './science/articles/+page.svelte', 'website', () => loaded(indexRoute)],
 	['Sources and credits', './data/+page.svelte', 'website', () => loaded(dataRoute)],

@@ -22,12 +22,12 @@ realigned when the mock-up arrives.
 | UXS | Surface | Visual fidelity |
 |---|---|---|
 | [UXS-001](UXS-001-atlas-feature-article.md) | atlas: the feature article | Verified against prototype |
-| [UXS-002](UXS-002-atlas-catalogue.md) | atlas: the catalogue card and panel | Verified against prototype |
+| [UXS-002](UXS-002-atlas-catalogue.md) | atlas: the catalogue card and panel | Drafted from textual descriptions |
 | [UXS-003](UXS-003-shell.md) | the shell: bars, search, language, footer, the Science Lens | Verified against prototype |
 | [UXS-004](UXS-004-globe.md) | globe: the Globe and explorer | Verified against prototype |
 | [UXS-005](UXS-005-pulse.md) | pulse: Pulse and an event's page | Verified against prototype |
-| [UXS-006](UXS-006-stories.md) | stories: the index and the written story | Verified against prototype |
-| [UXS-007](UXS-007-science.md) | science: the landing, a science section, a science article and the glossary | Verified against prototype |
+| [UXS-006](UXS-006-stories.md) | stories: the index and the written story | Drafted from textual descriptions |
+| [UXS-007](UXS-007-science.md) | science: the landing, the tree, a science section, a science article and the glossary | Drafted from textual descriptions |
 | [UXS-008](UXS-008-lab.md) | science: the two instruments (the Lab after V1) | Verified against prototype |
 | [UXS-009](UXS-009-sources-credits-colophon-library.md) | data: Sources, Credits, Colophon, Library | Verified against prototype |
 | [UXS-010](UXS-010-home-and-atlas-index.md) | home and the Atlas index | Verified against prototype |

@@ -19,16 +19,18 @@ const copy = (src: string, width: number) => `${encodeURI(src)}.${width}.webp`;
 // one main picture of a page.
 export function imageAttrs(src: string, slot: string, priority = false): HTMLImgAttributes {
 	const found = Object.hasOwn(sizes, src) ? sizes[src] : undefined;
+	// `loading` comes first: attributes are applied in this order, and a script that sets the address of a
+	// picture the browser already knows starts it at once unless it is lazy already.
 	return {
+		...(priority
+			? { fetchpriority: 'high' as const }
+			: { loading: 'lazy' as const, decoding: 'async' as const }),
 		...(found && {
 			sizes: slot,
 			srcset: found[2].map((width) => `${copy(src, width)} ${width}w`).join(', '),
 			width: found[0],
 			height: found[1]
-		}),
-		...(priority
-			? { fetchpriority: 'high' as const }
-			: { loading: 'lazy' as const, decoding: 'async' as const })
+		})
 	};
 }
 

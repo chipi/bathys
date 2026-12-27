@@ -32,9 +32,16 @@ export const science = {
 		}
 	],
 	zonesStamp: 'Zone depths are conventional bands; real boundaries move with light and season.',
-	sections: 'Science sections',
-	sectionsLine:
-		'Ways into how the ocean works. Each opens with a first lesson, its 101, and holds its science articles.',
+	tree: {
+		contents: 'Contents',
+		opener: '101 · The first lesson',
+		overview: 'Overview',
+		position: (section: string, at: number, of: number) => `${section}, ${at} of ${of}`,
+		skipArticle: 'Skip to the article',
+		skipContents: 'Skip the contents'
+	},
+	startLight: 'Start with light',
+	alsoHere: 'Also here',
 	count: (all: number, written: number) =>
 		`${all} science articles` + (written < all ? ` · ${written} written` : ''),
 	glossary: 'Glossary',
@@ -48,7 +55,6 @@ export const science = {
 		line: 'All the science articles of Bathys on one page, under their science sections.',
 		link: 'Every science article'
 	},
-	rail: 'Science sections',
 	badge: '101',
 	firstLesson: (subject: string) => `${subject}, the first lesson`,
 	articles: 'Science articles',

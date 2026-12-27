@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.24 · 2026-12-27  
+> **Status** · v0.28 · 2026-12-27  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -111,9 +111,9 @@ instrument panel.
 
 ### stories
 
-An index with one featured story and a card per collection (Data stories,
-Life in the sea, The deep, Living under the sea), each with its story count and source
-credit. Cousteau's material is told as feature articles in the Atlas (D90);
+An index put together as an issue: a lead story, the other stories as rows led
+by their questions, the newest feature articles as picture tiles with a link to all of them (`/atlas/articles`), and
+the collections (Data stories, Life in the sea, The deep, Living under the sea), each with its story count. Cousteau's material is told as feature articles in the Atlas (D90);
 whether the index keeps a Cousteau row that leads to them is open (O105),
 though the mock-up draws one. A story page is long-form, with chapters, linked
 Atlas objects and charts with citation lines. Stories in V1 are the
@@ -128,9 +128,12 @@ The Atlas index is the surface's first page, not a surface of its own:
 kind tiles with counts, the journeys (the feature articles about animal
 movements) with a link to the list of every feature article (`/atlas/articles`), ocean and depth filters, a view by depth or as a table, and
 expeditions over time (absent until it has a source, D19). Under it, one
-catalogue page per kind uses one pattern (owner, 2026-12-24): kind tiles,
-a grid of cards, and a side panel that covers the whole screen on a phone
-(UXS-002). An object with a story to tell also carries a feature article
+catalogue page per kind uses one frame (owner, 2026-12-24): kind tiles,
+a list, and a side panel that covers the whole screen on a phone. The list
+opens laid out by the fact a reader looks that kind up by (places by side of
+the globe, species as plates, research assets as a sheet by depth, missions
+by decade, organizations as a register), with a grid of cards as a second
+view (UXS-002). An object with a story to tell also carries a feature article
 (UXS-001). Catalogue pages exist for places, species, research assets,
 missions and organizations. People and events have none (D6): events live
 on Pulse and on their own pages, and people are named inside entries and
@@ -145,9 +148,11 @@ page for one event and one on four research ships.
 
 ### science
 
-An encyclopedia of how the ocean works, for readers from 7 to 77 (D60), on three levels. The landing: the ocean
-cross-section with its four depth zones, eleven science section cards and the glossary with its letter index. A science
-section: a rail of the eleven, its 101 (the first lesson, with an instrument on light, pressure and sound), the rows of
+An encyclopedia of how the ocean works, for readers from 7 to 77 (D60), on three levels. The landing: an
+introduction, the ocean cross-section with its four depth zones, and links to the list of every science article, the
+glossary and the three instruments. A tree of the eleven sections and their science articles stands beside the text on
+every level, and on a narrow screen opens from a bar. The glossary has a page of its own with its letter index. A
+science section: its 101 (the first lesson, with an instrument on light, pressure and sound), the rows of
 its science articles and the sections before and after. A science article: one page in one shape, with its pictures,
 "See it now", the Atlas entries, the words used, the way on and its sources (UXS-007). V1 holds eleven science sections,
 Coral reefs among them, and some sixty science articles (D61, D173, D177). It explains how things work, life included; the animals themselves and groups of
@@ -226,12 +231,10 @@ How surfaces connect.
 - The Science Lens marks, on the page being read, what Science explains.
   A mark's number opens its note, and the note leads to the science article or
   the glossary term; the marked thing keeps its own action.
-- Science runs landing, science section, science article, with the rail of sections on each section and the
-  neighbours at the foot of a section and of an article. The list of every science article is reached from search and
-  from the not-found page. The list of every feature article is reached from the Atlas index, from the foot of every
-  feature article, from search and from the contents page. The contents page (`/contents`) names every science
-  article, story, feature article, Atlas entry and reference page; it is reached from the not-found page and from
-  search. A glossary term leads to what explains it. A science article links to the Atlas entries that show its
+- Science runs landing, science section, science article, with the tree of sections and their science articles on
+  each of them and on the glossary, and the neighbours at the foot of a section and of an article. The list of every
+  science article is reached from the foot of the tree, from the landing, from search and from the not-found page. The list of every feature article is reached from the Atlas index, from the foot of every
+  feature article and from search. A glossary term leads to what explains it. A science article links to the Atlas entries that show its
   subject, to glossary terms and to other science articles.
 - Science and the data link both ways (D63): a science article whose subject Bathys measures links to where the
   reader sees it now, and each data view links to the science article that explains it, through the Lens and a plain
@@ -271,8 +274,8 @@ design flavours and is not part of the product.
 | An event | `/atlas/event/{id}` | `event.html` | D3, D6, D33. All events share one page filled in the browser, with a share picture per event, which Bathys's own extension makes, not built (D79, ADR-013) |
 | A feature article | `/atlas/{kind}/{id}/story` | `migration.html?id=sardine-run` | D3 |
 | Every feature article | `/atlas/articles` | not in the mock-up | Built. No Atlas kind is `articles` |
-| Contents of the whole site | `/contents` | not in the mock-up | Built |
-| Science | `/science`, with `#` for a zone or term | `science.html#gl-thermocline` | `/science` locked; fragments as built |
+| Science | `/science`, with `#` for a zone | `science.html#sunlit` | `/science` locked; fragments as built |
+| The glossary | `/science/glossary`, with `#gl-` for a term or letter | `science.html#gl-thermocline` | Built. No science section takes the id `glossary` |
 | A science section | `/science/{section}` | `science-section.html?id=temperature` | Proposed (the V1 scope note) |
 | A science article | `/science/{section}/{article}` | `science-article.html?id=heatwaves` | Proposed (the V1 scope note) |
 | Every science article | `/science/articles` | not in the mock-up | Built. No science section takes the id `articles` |
@@ -312,7 +315,8 @@ address of `vessels.html?id=alvin` is `/atlas/asset/alvin`, and of
 `science-article.html?id=heatwaves` it is `/science/temperature/heatwaves`.
 
 An address into the former single Science page, `/science#{id}` for a science section or science article, goes to
-that page (the mock-up does this in `science.js`; RFC-015). The zone and glossary fragments stay on the landing.
+that page (the mock-up does this in `science.js`; RFC-015), and `/science#gl-{id}` goes to the same fragment of
+`/science/glossary`. The zone fragments stay on the landing.
 
 A Globe address with `date` draws that day; with no `date` the Globe opens with no layer on.
 Opening the panel adds a step to history, so that Back closes it; a shared panel address adds none.
@@ -403,7 +407,7 @@ every row.
 |---|---|---|---|---|
 | globe | atlas (the panel over the Globe), pulse (an event's page) | the bar, home, pulse (event page), science | PRD-001 | UXS-004 |
 | pulse | atlas (events, places), globe | the bar, home, science, globe | PRD-002 | UXS-005 |
-| stories | atlas (places, species) | the bar, home | PRD-003 | UXS-006 |
+| stories | atlas (places, species, feature articles, the list of every feature article) | the bar, home | PRD-003 | UXS-006 |
 | atlas | globe, pulse, atlas (linked entries, articles, the list of every feature article) | every surface, and search | PRD-004 | UXS-001, UXS-002, UXS-010 |
 | science | atlas, globe, pulse | the bar (More on a phone), home, data views, atlas entries, the Lens on any page | PRD-005 | UXS-007 |
 | lab (after V1) | none | none in V1; its instruments are inside science | PRD-006 | UXS-008 |
@@ -542,6 +546,12 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.28 · 2026-12-27 · `/contents` is removed: each section's own way in, search and the sitemap do its job.
+- v0.27 · 2026-12-27 · §surfaces/science: the landing as an introduction, the tree of sections and science articles
+  on every Science page, `/science/glossary`; §navigation, §url-structure (UXS-007).
+- v0.26 · 2026-12-27 · §surfaces/stories: the index as an issue, with feature article tiles (UXS-006); §surface-map.
+- v0.25 · 2026-12-27 · §surfaces/atlas: each catalogue opens laid out for its kind; the card grid is the second view
+  (UXS-002).
 - v0.24 · 2026-12-27 · `/atlas/articles`, a list of every feature article, and `/contents`, the contents of the whole
   site: §surfaces/atlas, §navigation, §url-structure and §surface-map.
 - v0.23 · 2026-12-27 · `/science/articles`, a list of every science article; the way to reach the maker stands on the Colophon.

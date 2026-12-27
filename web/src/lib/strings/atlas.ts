@@ -14,6 +14,20 @@ export const atlas = {
 	byDepth: 'By depth',
 	tableView: 'Table',
 	cards: 'Cards',
+	// The first view of each catalogue, and what its groups are called.
+	first: {
+		place: 'By region',
+		species: 'Plates',
+		asset: 'Sheet',
+		mission: 'Timeline',
+		organization: 'Register'
+	},
+	sidesLabel: 'Sides of the globe',
+	noSinglePoint: 'No single point',
+	decade: (from: number) => `${from}s`,
+	noYear: 'Year not recorded',
+	sheetStamp: 'Bars: depth scale stretched near the surface so shallow depths stay readable',
+	register: { short: 'Short name', type: 'Type', facts: 'Facts' },
 	list: 'List',
 	depthFigure: 'Places placed at their depth, from the surface to the trenches',
 	depthStamp: 'Depth scale stretched near the surface so shallow places stay readable',

@@ -2,10 +2,15 @@
 	import { onMount, tick, untrack, type Snippet } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
+	import AssetSheet from '#lib/components/atlas/AssetSheet.svelte';
 	import CatalogueTable from '#lib/components/atlas/CatalogueTable.svelte';
 	import DepthView from '#lib/components/atlas/DepthView.svelte';
 	import EntryCard from '#lib/components/atlas/EntryCard.svelte';
 	import KindTiles from '#lib/components/atlas/KindTiles.svelte';
+	import MissionTimeline from '#lib/components/atlas/MissionTimeline.svelte';
+	import OrgRegister from '#lib/components/atlas/OrgRegister.svelte';
+	import PlaceRegions from '#lib/components/atlas/PlaceRegions.svelte';
+	import SpeciesPlates from '#lib/components/atlas/SpeciesPlates.svelte';
 	import type { CardData } from '#lib/components/atlas/types.ts';
 	import { atlas } from '#lib/strings/index.ts';
 	import type { LayoutData } from './$types';
@@ -58,12 +63,21 @@
 		}
 	});
 
+	const FIRST = {
+		place: PlaceRegions,
+		species: SpeciesPlates,
+		asset: AssetSheet,
+		mission: MissionTimeline,
+		organization: OrgRegister
+	};
+	const First = $derived(FIRST[kind]);
+
 	let filter = $state('all');
-	let view = $state<'grid' | 'list' | 'depth'>('grid');
+	let view = $state<'first' | 'grid' | 'list' | 'depth'>('first');
 	$effect(() => {
 		void kind;
 		filter = 'all';
-		view = 'grid';
+		view = 'first';
 	});
 
 	const shown = $derived(
@@ -73,6 +87,7 @@
 	const views = $derived(
 		(
 			[
+				['first', atlas.first[kind], true],
 				['grid', atlas.cards, true],
 				['list', atlas.list, kind !== 'place' && kind !== 'species'],
 				['depth', atlas.byDepth, kind === 'asset']
@@ -146,17 +161,21 @@
 			{/if}
 		</div>
 
-		{#if view === 'grid'}
-			<div class="cat-grid">
-				{#each shown as card (card.id)}
-					<EntryCard {card} selected={card.id === open} />
-				{/each}
-			</div>
-		{:else if view === 'list'}
-			<CatalogueTable cards={shown} one={words.one} depth={kind === 'asset'} />
-		{:else}
-			<DepthView cards={shown} />
-		{/if}
+		<div class="cat-view">
+			{#if view === 'first'}
+				<First cards={shown} {open} />
+			{:else if view === 'grid'}
+				<div class="cat-grid">
+					{#each shown as card (card.id)}
+						<EntryCard {card} selected={card.id === open} />
+					{/each}
+				</div>
+			{:else if view === 'list'}
+				<CatalogueTable cards={shown} one={words.one} depth={kind === 'asset'} />
+			{:else}
+				<DepthView cards={shown} />
+			{/if}
+		</div>
 	</main>
 </div>
 
@@ -169,11 +188,11 @@
 	/* With scripts off nothing would release a picture or fill the room. */
 	@media (scripting: enabled) {
 		/* A lazy picture moved out of sight is not asked for; its box stays, so nothing moves. */
-		.cat-hold :global(:is(.cat-tiles, .cat-grid) img) {
+		.cat-hold :global(:is(.cat-tiles, .cat-view) img) {
 			transform: translateY(-100000px);
 		}
 		/* The cards arrive below the screen, not over the footer. */
-		.cat-waiting .cat-grid {
+		.cat-waiting .cat-view {
 			min-block-size: 100vh;
 		}
 	}

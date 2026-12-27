@@ -60,11 +60,11 @@
 			],
 			[
 				"eddy",
-				"/science#gl-eddy"
+				"/science/glossary#gl-eddy"
 			],
 			[
 				"test anchored gauge",
-				"/science#gl-buoy"
+				"/science/glossary#gl-buoy"
 			],
 			[
 				"test heatwaves",
@@ -112,7 +112,6 @@
 			"/globe",
 			"/library",
 			"/privacy",
-			"/stories",
 			"/stories/test-story"
 		],
 		"lens_behind_only": [],

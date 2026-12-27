@@ -1,6 +1,6 @@
 # RFC-012 — Search: a static index in V1, and what platform search needs after it
 
-> **Status** · Draft v0.9  
+> **Status** · Draft v0.10  
 > **TA anchor** · TA §components/search-index · TA §components/web-app · TA §components/translation-step · TA §constraints/own-origin-only · TA §constraints/no-browser-storage  
 > **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), RFC-004 (the content model), RFC-013 (translation), RFC-015 (the web application), BA-04 §7.1  
 > **Closes into** · ADR (pending): the static search index  
@@ -80,7 +80,7 @@ those words.
 | Story | its standfirst | every chapter | `/stories/{id}` |
 | Science section | its line | its 101 | `/science/{section}` (proposed, RFC-015) |
 | Science article | its line | every part | `/science/{section}/{article}` (proposed, RFC-015) |
-| Glossary term | the first sentence of its definition | the definition | `/science#{id}` |
+| Glossary term | the first sentence of its definition | the definition | `/science/glossary#{id}` |
 | Data source | its provider and subject | what `/data` says of it | `/data` |
 | Page | none | its authored prose | its own |
 
@@ -368,6 +368,8 @@ index an extension's records and one place or event is found by a run.
 
 ## Changelog
 
+- v0.10 · 2026-12-27 · A glossary term's result leads to the glossary's own page, `/science/glossary`, which is
+  also in the index as a page.
 - v0.9 · 2026-12-26 · What the index holds of `/data`: its opening line alone, in the wording of a build with a
   dataset snapshot.
 - v0.8 · 2026-12-26 · What the Part 1 build does and where it differs from the proposal, the sizes of one build,

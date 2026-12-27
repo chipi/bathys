@@ -147,7 +147,7 @@ def written_pieces(items: Items) -> None:
         review(items, d, d["title"], page, file)
     glossary = single(content, "glossary")
     if glossary:
-        review(items, glossary, "Glossary", "/science", "content/glossary.json")
+        review(items, glossary, "Glossary", "/science/glossary", "content/glossary.json")
 
 
 def unchecked(value) -> int:

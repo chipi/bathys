@@ -1007,76 +1007,6 @@ html.embed .lens-panel {
 	font-size: 1.6rem;
 	margin: 56px 0 6px;
 }
-.sci-grid {
-	list-style: none;
-	margin: 18px 0 0;
-	padding: 0;
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-	gap: 14px;
-}
-.sci-card {
-	display: grid;
-	gap: 6px;
-	align-content: start;
-	height: 100%;
-	padding: 18px;
-	border: 1px solid var(--rule);
-	border-radius: 14px;
-	background: rgba(10, 24, 38, 0.7);
-	color: var(--ink);
-	text-decoration: none;
-}
-.sci-card:hover,
-.sci-card:focus-visible {
-	border-color: var(--accent);
-}
-.sci-card b {
-	font-family: var(--display-font);
-	font-weight: 500;
-	font-size: 1.3rem;
-	line-height: 1.15;
-}
-.sci-card > span:not(.stamp):not(.sci-n) {
-	color: #cfe3ea;
-	font-size: 0.9rem;
-}
-.sci-n {
-	font-size: 0.72rem;
-	color: var(--accent);
-	letter-spacing: 0.08em;
-}
-.sci-rail {
-	display: flex;
-	gap: 6px;
-	flex-wrap: wrap;
-	margin: 14px 0 0;
-}
-.sci-rail a {
-	min-height: 36px;
-	display: inline-flex;
-	align-items: center;
-	padding: 0 12px;
-	border-radius: 999px;
-	border: 1px solid var(--rule);
-	color: var(--muted);
-	text-decoration: none;
-	font-size: 0.85rem;
-	white-space: nowrap;
-}
-.sci-rail a[aria-current] {
-	color: var(--ink);
-	border-color: var(--accent);
-}
-@media (max-width: 699px) {
-	.sci-rail {
-		flex-wrap: nowrap;
-		overflow-x: auto;
-		scrollbar-width: none;
-		margin-right: calc(-1 * var(--gutter));
-		padding-right: var(--gutter);
-	}
-}
 .sci-101 {
 	display: grid;
 	gap: 28px;
@@ -1086,7 +1016,7 @@ html.embed .lens-panel {
 	border-radius: 18px;
 	background: rgba(10, 24, 38, 0.5);
 }
-@media (min-width: 960px) {
+@media (min-width: 1200px) {
 	.sci-101:has(.sci-tool) {
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		align-items: start;
@@ -1238,9 +1168,9 @@ html.embed .lens-panel {
 	gap: 40px;
 	margin-top: 28px;
 }
-@media (min-width: 1000px) {
+@media (min-width: 1200px) {
 	.sa-cols {
-		grid-template-columns: minmax(0, 1fr) 300px;
+		grid-template-columns: minmax(0, 1fr) 260px;
 		align-items: start;
 	}
 	.sa-side {

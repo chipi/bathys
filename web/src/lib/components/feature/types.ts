@@ -97,3 +97,13 @@ export interface ArticleView {
 		title: string;
 	}[];
 }
+
+export interface Card {
+	href: string;
+	title: string;
+	kicker: string;
+	dek: string;
+	minutes: number;
+	picture?: import('#lib/components/stories/types.ts').Shot;
+	subject?: { name: string; href: string };
+}

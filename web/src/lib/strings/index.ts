@@ -1,7 +1,6 @@
 export { shell } from './shell.ts';
 export { about, privacy, SOURCE_URL } from './about.ts';
 export { atlas } from './atlas.ts';
-export { contents } from './contents.ts';
 export { data } from './data.ts';
 export { feature } from './feature.ts';
 export { globe } from './globe.ts';

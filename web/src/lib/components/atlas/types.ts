@@ -1,3 +1,4 @@
+import type { ViewId } from '#lib/globe/views.ts';
 import type { CatalogueKind } from './kinds.ts';
 
 // A picture that is recorded but whose file is missing is null: nothing stands in its place.
@@ -39,6 +40,17 @@ export interface CardData {
 	depth?: number;
 	depthNote?: string;
 	frame: Frame;
+	// What one kind's first view is laid out by or shows, where the record holds it.
+	side?: ViewId;
+	where?: string;
+	depthText?: string;
+	latin?: string;
+	plate?: Frame;
+	standing?: [string, string];
+	length?: [string, string];
+	startYear?: number;
+	lede?: string;
+	short?: string;
 }
 
 export interface Tile {

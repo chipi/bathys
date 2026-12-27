@@ -1,10 +1,19 @@
 import { storyAddress, viewAddress } from '#lib/address.ts';
 import { served } from '#lib/components/atlas/routes.ts';
 import type { ChapterView, Link, Note, Part } from '#lib/components/stories/types.ts';
-import { ordering, scienceArticle, stories, story, type Story } from '#lib/server/editorial.ts';
-import { graphic, picture } from '#lib/server/media.ts';
+import {
+	ordering,
+	scienceArticle,
+	stories,
+	story,
+	type Story,
+	type Verdict
+} from '#lib/server/editorial.ts';
+import { creditOf, graphic, picture } from '#lib/server/media.ts';
+import { minutes } from '#lib/server/reading.ts';
 import { parseInline, resolveRef, type Ref } from '#lib/server/refs.ts';
 import { release } from '#lib/server/release.ts';
+import { featureCards, newestCards } from '../atlas/articles/cards.server.ts';
 
 // A release tells no story without a recorded review (D99).
 export function told(): Story[] {
@@ -40,8 +49,22 @@ function opening({ hero }: Story) {
 		src: src ?? null,
 		alt: hero.alt,
 		caption: hero.caption,
-		page: taken?.source_page_url || undefined
+		page: taken?.source_page_url || undefined,
+		credit: taken ? creditOf(taken) : null,
+		own: !!drawn,
+		focal: taken?.focal
 	};
+}
+
+const WORDS: Verdict['word'][] = ['Holds', 'Weakened', 'Open', 'Not found', 'Ruled out'];
+
+// How many of a story's verdicts say each word.
+function tally({ chapters }: Story) {
+	const said = chapters.flatMap((chapter) => chapter.verdicts ?? []).map(({ word }) => word);
+	return WORDS.flatMap((word) => {
+		const count = said.filter((other) => other === word).length;
+		return count ? { word, count } : [];
+	});
 }
 
 function collectionOf(id: string): string {
@@ -61,22 +84,32 @@ function card(found: Story) {
 		chapters: found.chapters.length,
 		sources: found.sources?.length ?? 0,
 		published: found.published,
+		minutes: minutes(found.chapters.flatMap(({ h, ps, note }) => [h, ...ps, note ?? ''])),
+		tally: tally(found),
 		picture: opening(found)
 	};
 }
 
-// The lead first, then the collections' stories in the order file's order; one it leaves out comes last.
+// A card shows a picture only where its file is held.
+function shown(found: ReturnType<typeof card>) {
+	const { picture, ...rest } = found;
+	return { ...rest, picture: picture?.src ? { ...picture, src: picture.src } : undefined };
+}
+
+// The lead first, then the newest; stories of one day keep the order file's order.
 export function index() {
 	const order = ordering();
 	const listed = (order?.collections ?? []).flatMap((collection) => collection.stories);
 	const ids = new Set([order?.lead_story ?? '', ...listed, ...told().map((found) => found.id)]);
-	const [lead, ...more] = [...ids].flatMap((id) => {
+	const [lead, ...rest] = [...ids].flatMap((id) => {
 		const found = toldStory(id);
-		return found ? [card(found)] : [];
+		return found ? [shown(card(found))] : [];
 	});
 	return {
 		lead,
-		more,
+		more: rest.sort((a, b) => b.published.localeCompare(a.published)),
+		features: newestCards(),
+		total: featureCards().length,
 		collections: (order?.collections ?? []).map(({ id, title, line, stories: held }) => ({
 			id,
 			title,

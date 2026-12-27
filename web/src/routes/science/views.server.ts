@@ -7,9 +7,9 @@ import type {
 	Figure,
 	GlossaryLetter,
 	Row,
-	SectionCard,
 	SectionView,
-	Shot
+	Shot,
+	TreeSection
 } from '#lib/components/science/types.ts';
 import {
 	scienceArticle,
@@ -51,14 +51,30 @@ function countOf(articles: ScienceArticle[]): string {
 	return words.count(articles.length, articles.filter((a) => a.state === 'full').length);
 }
 
-export function sectionCards(): SectionCard[] {
-	return scienceSections().map((section, k) => ({
-		number: String(k + 1).padStart(2, '0'),
+export function scienceTree(): TreeSection[] {
+	return scienceSections().map((section) => ({
 		name: section.name,
-		line: section.line,
 		href: sectionAddress(section.id),
-		count: countOf(listed(section))
+		opener: !!section.opener,
+		articles: listed(section).map(({ id, state, title }) => ({
+			title,
+			href: state === 'full' ? articleAddress(section.id, id) : null
+		}))
 	}));
+}
+
+// What the landing leads to beside its sections: the first lesson on light, the glossary by its
+// letters, and each instrument. An instrument stands in a 101, which a release omits when unwritten.
+export function landingLinks() {
+	const sections = scienceSections();
+	const light = sections.find((section) => section.tool === 'light');
+	return {
+		start: light ? sectionAddress(light.id) : null,
+		letters: glossaryLetters().map(({ letter }) => letter),
+		instruments: sections.flatMap(({ id, tool, opener }) =>
+			tool && (opener || !release) ? [{ href: sectionAddress(id), label: words[tool].title }] : []
+		)
+	};
 }
 
 export function glossaryLetters(): GlossaryLetter[] {
@@ -161,11 +177,6 @@ export function sectionView(id: string): SectionView | undefined {
 		subject: subject[0].toUpperCase() + subject.slice(1),
 		opener: section.opener ?? null,
 		tool: section.tool,
-		rail: sections.map((s) => ({
-			href: sectionAddress(s.id),
-			label: s.name,
-			current: s.id === id
-		})),
 		count: countOf(articles),
 		rows: articles.map(row),
 		previous: neighbour(sections[k - 1]),

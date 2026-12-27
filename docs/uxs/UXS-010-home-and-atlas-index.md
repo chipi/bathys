@@ -1,8 +1,8 @@
 # UXS-010 — Home and the Atlas index
 
-> **Status** · Draft v0.12 · 2026-12-27  
+> **Status** · Draft v0.14 · 2026-12-27  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/index.html`, `atlas.html`, `mockup.js`,
-> `base.css`, `flavors.css`)  
+> `base.css`, `flavors.css`; `/atlas/articles` is not in it and is drafted from textual descriptions)  
 > **IA anchor** · IA §surfaces/home · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
 > **Related PRD** · PRD-001, PRD-004  
 > **Related ADRs** · ADR-011  
@@ -130,17 +130,15 @@ Home, 640px and below          Atlas index
 | Under both views | A stamp saying what "Records" counts. |
 | Expeditions over time | Heading 1.4rem, a chart 120px high across the page, years in mono 12px. Absent until it has a source (D19). |
 
-### Every feature article, and the contents page
+### Every feature article
 
-Two further pages that send a reader somewhere else. Neither is in the mock-up; both use the head, headings,
-lists over hairlines and links of the pages around them and add no token.
+One further page that sends a reader somewhere else. It is not in the mock-up; it uses the head, headings
+and links of the pages around it and adds no token.
 
 | Page | Rule |
 |---|---|
-| `/atlas/articles` | Under the Atlas index's ground: a breadcrumb to the Atlas, the head with one line, then one part per kind of place, in the order of the kind tiles. Each row holds the title as a link, its one line and, after "About", its subject as a link to the place's entry. |
+| `/atlas/articles` | Under the Atlas index's ground: a breadcrumb to the Atlas, the head with one line, a row of jump links to the parts, then one part per kind of place, in the order of the kind tiles. Each part is a grid of the feature tiles of UXS-006: picture and credit, kicker, title as a link, one line, reading time and, after "About", the subject as a link to the place's entry. One column below 640px, two from 640px, three from 960px. |
 | The link to it | On the Atlas index under the journeys, at least 44px high; at the foot of every feature article, under "Cite this page". |
-| `/contents` | The head with one line, then plain lists of names under five headings: Science (by science section, after links to every science article and the glossary), Stories, Feature articles, Atlas (by kind) and Reference pages. A heading with a page of its own links to it. A planned piece is its title in `--muted` with its TODO note and no link; a release has none. |
-| The way to it | The not-found page's list of ways in, and search. |
 
 ## Component states
 
@@ -182,7 +180,7 @@ Static appearance per state. No timing and no transitions.
 - [ ] The picture of the Globe leads to the Globe and stands over its credits, at every width.
 - [ ] The Atlas index offers no catalogue of people or of events.
 - [ ] Every feature article is on `/atlas/articles`, one click from the Atlas index.
-- [ ] Every piece with a page is on the list of its section, and on `/contents`.
+- [ ] Every piece with a page is on the list of its section.
 - [ ] Every kind's pill leads to that kind, and its count is the number of entries behind it.
 - [ ] The stamp under the view by depth is visible.
 - [ ] Each place in the view by depth has one dot.
@@ -211,6 +209,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.14 · 2026-12-27 · The contents page is removed.
+- v0.13 · 2026-12-27 · `/atlas/articles` is a grid of picture tiles with jump links, where v0.12 had rows of text.
 - v0.12 · 2026-12-27 · The list of every feature article (`/atlas/articles`) with its links, and the contents page
   (`/contents`).
 - v0.11 · 2026-12-27 · The picture's credit holds EOX's full wording, wrapping inside the picture's column, where v0.10

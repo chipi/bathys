@@ -26,7 +26,7 @@ export function featureAddress(placeId: string): string {
 }
 
 export function termAddress(id: string): string {
-	return `/science#${id}`;
+	return `/science/glossary#${id}`;
 }
 
 export function viewAddress(id: string): string | undefined {

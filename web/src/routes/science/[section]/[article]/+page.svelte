@@ -1,6 +1,7 @@
 <script lang="ts">
 	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import Article from '#lib/components/science/Article.svelte';
+	import ScienceFrame from '#lib/components/science/ScienceFrame.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -14,7 +15,11 @@
 />
 
 <main class="atlas sci" data-reg="2">
-	{#key data.article.title}
-		<Article article={data.article} />
-	{/key}
+	<ScienceFrame tree={data.tree} here={data.article.address} article>
+		{#snippet children(contents)}
+			{#key data.article.title}
+				<Article article={data.article} {contents} />
+			{/key}
+		{/snippet}
+	</ScienceFrame>
 </main>

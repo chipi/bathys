@@ -1,6 +1,6 @@
 # RFC-020 — Sharing and search: the head of a page, share pictures, the sitemap
 
-> **Status** · Draft v0.2  
+> **Status** · Draft v0.3  
 > **TA anchor** · TA §components/web-app · TA §contracts/page-head · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-015](RFC-015-web-application.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-012](RFC-012-search.md), [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md)  
 > **Closes into** · ADR-022 (pending)  
@@ -108,7 +108,7 @@ three depth lines under it.
 ### Addresses
 
 Entries, catalogues, sections, science articles, stories and feature articles each have a page and an address
-that stands (IA §url-structure). Nothing moves. A glossary term stays at `/science#{id}`, a gallery picture at
+that stands (IA §url-structure). Nothing moves. A glossary term is at `/science/glossary#{id}`, a gallery picture at
 `?img=`, a place on the Globe at `?hero=`: each is a link a reader can send, and each previews as the page
 under it, since a fragment or a query is not read into a prerendered head. An event's page is one shell, so it
 previews with the site's card and is kept out of search engines; its own tags are the event share picture's
@@ -216,6 +216,7 @@ pages.
 
 ## Changelog
 
+- v0.3 · 2026-12-27 · A glossary term's address is on the glossary's own page.
 - v0.2 · 2026-12-27 · By the owner's decisions: every picture may be a share picture, on a card made at build
   time with its credit drawn into it, and every page has a share control. The rule by licence is gone.
 - v0.1 · 2026-12-27 · Draft, with the first slice built: the head, the share pictures as stored, the site's

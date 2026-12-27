@@ -1,6 +1,6 @@
 # RFC-015 — The web application: prerendering, routing, the shell, the globe's loading
 
-> **Status** · Draft v0.12  
+> **Status** · Draft v0.13  
 > **TA anchor** · TA §components/web-app · TA §components/science-lens · TA §constraints/hermetic-build · TA §components/globe-engine · TA §components/search-index · TA §contracts/curated-files · TA §contracts/route-table · TA §constraints/no-browser-storage · TA §constraints/performance-gate · TA §stack  
 > **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [RFC-002](RFC-002-pages-api-conventions.md), RFC-004 (content model), [RFC-011](RFC-011-tiles.md), [RFC-012](RFC-012-search.md), [RFC-017](RFC-017-the-spike.md)  
 > **Closes into** · ADR (pending)  
@@ -128,8 +128,23 @@ measure has no box.
 `/science#{id}` naming a science section or a science article, goes to that
 page. A fragment never reaches the server, so the landing does it in the
 browser, from a list of ids the build writes into it, replacing the history
-entry. With scripts off the reader is left on the landing. The mock-up does
-this in `science.js`; its zone and glossary fragments stay on the landing.
+entry. A glossary fragment, `/science#gl-…`, goes the same way to the same
+fragment of `/science/glossary`. With scripts off the reader is left on the
+landing, whose "Glossary" link is one press away. The mock-up does this in
+`science.js`; its zone fragments stay on the landing.
+
+**The tree of Science** is a list of native disclosures, one per science
+section, prerendered into every page of the landing, the glossary, the
+sections and the science articles. The section of the current page is open in
+the prerendered file. It needs no script: Tab moves through it, Enter or
+Space opens a section, and the current page is announced. Nothing handles the
+arrow keys, and nothing is stored. A link to the page's own start stands
+before it. From 960 px it stands beside the page, stays 16 px from the top as
+the page scrolls and scrolls inside itself. Below 960 px the same list is
+drawn a second time inside a disclosure in the flow of the page, closed again
+on each page and open on the landing; one of the two is displayed. Open
+questions: whether sections a reader opened stay open between pages, and
+whether the current item is scrolled into view inside the tree.
 
 **Locale prefixes come later** (D52): `/{locale}/...`, with English
 unprefixed. This RFC proposes that V1's routing already allows it: every
@@ -200,7 +215,7 @@ Lens. It also carries the reader's choice of heatwave baseline (D59; TA
 §components/web-app). A prerendered page reads it once it is in the browser.
 `tour`, `ep` and `t` belong to the tour player, and V1 has none
 (D18). Science uses paths for a science section and a science article, and fragments
-only for the landing's zones and glossary terms. Parameters are read once the
+only for the landing's zones and the glossary's terms. Parameters are read once the
 page is in the browser, since a prerendered file is the same for every query. Filters, view and zoom are not
 in the address and reset on reload, as IA has it. The Globe's past day is, with its layer, and so is its
 open panel. The
@@ -454,6 +469,8 @@ The RFC stays open.
 
 ## Changelog
 
+- v0.13 · 2026-12-27 · The tree of Science and how it behaves; the glossary's page, and the redirect of the
+  landing's former glossary fragments.
 - v0.12 · 2026-12-26 · The Globe is built. The panel over it is the entry panel with the data of the entry's page,
   loaded by the router and held in history state, at `/globe?hero={id}&panel=on` (question 8). The Globe's query
   also holds `date` and `layer` (IA §url-structure), against §4's "layers and time are not in the address". The

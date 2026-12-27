@@ -1,31 +1,17 @@
 <script lang="ts">
+	import FeatureCard from '#lib/components/feature/FeatureCard.svelte';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
-	import { imageAttrs } from '#lib/pictures.ts';
+	import ShotCredit from '#lib/components/stories/ShotCredit.svelte';
+	import StoryRow from '#lib/components/stories/StoryRow.svelte';
+	import { imageAttrs, position } from '#lib/pictures.ts';
 	import { stories as words } from '#lib/strings/index.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
-
-	type Card = PageData['more'][number];
-
-	const meta = (card: Card) =>
-		`${card.collection} · ${words.chapters(card.chapters)} · ${words.sourceCount(card.sources)}`;
+	const lead = $derived(data.lead);
 </script>
 
 <PageHead title={words.title} description={words.line} />
-
-{#snippet shot(card: Card, priority = false)}
-	{#if card.picture?.src}
-		<img
-			class="shot"
-			width="900"
-			height="599"
-			{...imageAttrs(card.picture.src, '(min-width: 720px) 220px, 300px', priority)}
-			src={card.picture.src}
-			alt={card.picture.alt}
-		/>
-	{/if}
-{/snippet}
 
 <main class="atlas" data-reg="2">
 	<header class="ai-head">
@@ -33,39 +19,55 @@
 		<p class="ai-sub">{words.line}</p>
 	</header>
 
-	{#if data.lead}
-		<section class="si-lead" aria-labelledby="lead-h">
-			<a class="si-lead-a" href={data.lead.href}>
-				<span class="si-depth" aria-hidden="true"></span>
-				<span class="si-body">
-					<span class="label">{meta(data.lead)}</span>
-					<h2 id="lead-h">{data.lead.title}</h2>
-					<span class="si-q">{data.lead.question}</span>
-					<span class="si-dek">{data.lead.dek}</span>
-					{@render shot(data.lead, true)}
-					<span class="stamp">{words.shortDate(data.lead.published)}</span>
-				</span>
-			</a>
-		</section>
+	{#if lead}
+		<article class="lead" aria-labelledby="lead-h">
+			{#if lead.picture}
+				<figure>
+					<img
+						width="1600"
+						height="900"
+						{...imageAttrs(lead.picture.src, '(min-width: 1240px) 1160px, 100vw', true)}
+						src={lead.picture.src}
+						alt={lead.picture.alt}
+						style:object-position={position(lead.picture.focal)}
+					/>
+					<figcaption><ShotCredit picture={lead.picture} /></figcaption>
+				</figure>
+			{/if}
+			<p class="label">{lead.collection}</p>
+			<h2 id="lead-h">
+				<a href={lead.href}>
+					<span class="q">{lead.question}</span>
+					<span class="t">{lead.title}</span>
+				</a>
+			</h2>
+			<p class="dek">{lead.dek}</p>
+			<p class="stamp">
+				{words.minutes(lead.minutes)} · {words.chapters(lead.chapters)} · {words.sourceCount(
+					lead.sources
+				)}
+			</p>
+		</article>
 	{/if}
 
 	{#if data.more.length}
 		<section class="si-coll" aria-labelledby="more-h">
 			<h2 id="more-h">{words.more}</h2>
-			<ul class="si-list">
-				{#each data.more as card (card.id)}
-					<li>
-						<a href={card.href}>
-							<span class="si-depth" aria-hidden="true"></span>
-							<span class="si-t">{card.title}</span>
-							<span class="si-m">{card.question}</span>
-							<span class="si-sum">{card.dek}</span>
-							<span class="stamp">{meta(card)}</span>
-							{@render shot(card)}
-						</a>
-					</li>
+			{#each data.more as story (story.id)}
+				<StoryRow {story} />
+			{/each}
+		</section>
+	{/if}
+
+	{#if data.features.length}
+		<section class="si-coll" aria-labelledby="features-h">
+			<h2 id="features-h">{words.features}</h2>
+			<ul class="tiles" role="list">
+				{#each data.features as card, i (i)}
+					<li><FeatureCard {card} /></li>
 				{/each}
 			</ul>
+			<p class="all"><a href="/atlas/articles">{words.allFeatures(data.total)}</a></p>
 		</section>
 	{/if}
 
@@ -83,50 +85,83 @@
 </main>
 
 <style>
-	.si-body {
-		display: block;
+	.lead {
+		position: relative;
+		padding-bottom: 26px;
+		border-bottom: 1px solid var(--rule);
 	}
-	.si-q {
-		display: block;
-		max-width: 58ch;
-		margin-bottom: 8px;
-		font-size: 1.1rem;
+	.lead figure {
+		margin: 0 0 18px;
 	}
-	.si-sum {
-		color: var(--muted);
-		font-size: 0.95rem;
-		max-width: 68ch;
-		margin: 6px 0;
-	}
-	.shot {
-		display: block;
+	.lead img {
 		width: 100%;
-		max-width: 300px;
 		height: auto;
-		aspect-ratio: 3 / 2;
+		aspect-ratio: 16 / 9;
 		object-fit: cover;
 		border-radius: var(--radius-img, 0);
-		margin: 14px 0 10px;
 	}
-	.si-list a {
-		grid-template-rows: none;
-		align-content: start;
+	.lead p {
+		margin: 0 0 8px;
 	}
-	.si-list a > * {
-		grid-column: 2;
+	.lead h2 {
+		margin: 0 0 12px;
 	}
-	.si-list a > .si-depth {
-		grid-column: 1;
-		grid-row: 1 / span 5;
+	.lead h2 a {
+		display: block;
+		color: var(--ink);
+		text-decoration: none;
 	}
-	@media (min-width: 720px) {
-		.si-list a {
-			grid-template-columns: 70px 1fr 220px;
+	.lead h2 a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	.q {
+		display: block;
+		max-width: 30ch;
+		font-size: clamp(1.8rem, 4vw, 2.8rem);
+	}
+	.t {
+		display: block;
+		margin-top: 8px;
+		font-family: var(--text-font);
+		font-size: 1.05rem;
+		letter-spacing: 0;
+		color: var(--muted);
+	}
+	.lead h2 a:hover .q {
+		color: var(--accent);
+	}
+	.lead .dek {
+		max-width: 58ch;
+		font-size: 1.1rem;
+		color: var(--muted);
+	}
+	.lead .stamp {
+		font-size: 0.75rem;
+		color: var(--muted);
+	}
+	.tiles {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 32px 24px;
+	}
+	@media (min-width: 640px) {
+		.tiles {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		.si-list .shot {
-			grid-column: 3;
-			grid-row: 1 / span 4;
-			margin: 0;
+	}
+	@media (min-width: 960px) {
+		.tiles {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
+	}
+	.all a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
 	}
 </style>

@@ -1,11 +1,9 @@
-// Every piece is on a list: the front page of its section, or a list one click from it. The contents
-// page names them all. A kind of content that no list here knows fails the first test.
+// Every piece is on a list: the front page of its section, or a list one click from it. A kind of
+// content that no list here knows fails the first test.
 import { readdirSync } from 'node:fs';
 import { createRawSnippet, type Component } from 'svelte';
 import { render } from 'svelte/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import SiteFooter from '#lib/components/shell/SiteFooter.svelte';
-import { atlas, contents as words } from '#lib/strings/index.ts';
 import { all, CONTENT, read } from '../../tests/body';
 
 const state = vi.hoisted(() => ({
@@ -74,7 +72,6 @@ interface Feature extends Record_ {
 }
 
 const KINDS = ['place', 'species', 'asset', 'mission', 'organization'];
-const REFERENCE = ['/data', '/credits', '/colophon', '/library', '/about', '/privacy'];
 const ids = (folder: string) => all<Record_>(folder).map((one) => one.id);
 const written = () => all<Article>('science-article').filter((a) => a.state === 'full');
 
@@ -132,26 +129,12 @@ describe('every piece is on a list', () => {
 		expect(hrefs(await page('science'))).toContain('/science/articles');
 	}, 120_000);
 
-	it('has every glossary term on the Science page', async () => {
-		const html = await page('science');
+	it('has every glossary term on the glossary’s page', async () => {
+		const html = await page('science/glossary');
 		const { terms } = read<{ terms: Record_[] }>('glossary');
 
 		expect(terms.filter((term) => !html.includes(`id="${term.id}"`))).toEqual([]);
 	});
-
-	it('has every page without a record on the contents page or in the bar', async () => {
-		// Home, the two live surfaces, the contents page itself and the one shell of every event.
-		const elsewhere = ['/', '/globe', '/pulse', '/contents', '/atlas/event'];
-		const routes = Object.keys(pages)
-			.filter((file) => /\+page[^/]*$/.test(file) && !file.includes('['))
-			.map((file) => file.slice(1, file.lastIndexOf('/')) || '/');
-		const listed = new Set(hrefs(await page('contents')));
-		// A list page is named by its own link at the head or foot of its part.
-		expect(routes.filter((route) => !elsewhere.includes(route) && !listed.has(route))).toEqual([]);
-		expect(hrefs(render(SiteFooter, { props: { lensOn: false } }).body)).toEqual(
-			expect.arrayContaining(REFERENCE)
-		);
-	}, 120_000);
 });
 
 describe('the list of every feature article', () => {
@@ -178,60 +161,5 @@ describe('the list of every feature article', () => {
 		);
 
 		expect(hrefs(html)).toContain('/atlas/articles');
-	});
-});
-
-describe('the contents page', () => {
-	it('names every piece and every reference page', async () => {
-		const html = await page('contents');
-		const listed = new Set(hrefs(html));
-		const pieces = Object.values(LISTS).flatMap((one) => one.pieces());
-
-		expect([...pieces, ...REFERENCE].filter((address) => !listed.has(address))).toEqual([]);
-		for (const kind of KINDS) expect(listed).toContain(`/atlas/${kind}`);
-		for (const name of Object.values(atlas.kinds).map((kind) => kind.name)) {
-			expect(plain(html)).toContain(name);
-		}
-		expect(plain(html)).toContain(words.title);
-	}, 120_000);
-
-	it('shows a planned article with its note and no link while the content is written', async () => {
-		const html = await page('contents');
-		const planned = all<Article>('science-article').filter((a) => a.state === 'planned');
-
-		for (const { id, section, title } of planned) {
-			expect(plain(html)).toContain(title);
-			expect(hrefs(html)).not.toContain(`/science/${section}/${id}`);
-		}
-		expect((html.match(/class="todo/g) ?? []).length).toBeGreaterThanOrEqual(planned.length);
-	});
-
-	it('is offered by the not-found page', async () => {
-		expect(hrefs(await drawn('./+error.svelte'))).toContain('/contents');
-	});
-
-	// Last: it loads the modules afresh, and nothing renders after it.
-	it('names in a release nothing the release withholds', async () => {
-		vi.stubEnv('BATHYS_RELEASE', '1');
-		vi.resetModules();
-		const route = await import('./contents/+page.server');
-		// The load's own data: a second copy of the modules cannot be rendered here.
-		const data = JSON.stringify((route.load as () => object)());
-		const listed = [...data.matchAll(/"href":"([^"]*)"/g)].map((m) => m[1]);
-		const withheld = [
-			...all<Article>('science-article')
-				.filter((a) => a.state !== 'full' || !a.reviewed)
-				.map((a) => `/science/${a.section}/${a.id}`),
-			...all<Article>('story')
-				.filter((s) => !s.reviewed)
-				.map((s) => `/stories/${s.id}`),
-			...all<Feature>('feature-article')
-				.filter((f) => !f.reviewed)
-				.map((f) => `/atlas/place/${f.id}/story`)
-		];
-
-		expect(listed.length).toBeGreaterThan(0);
-		expect(listed.filter((address) => withheld.includes(address))).toEqual([]);
-		vi.resetModules();
 	});
 });

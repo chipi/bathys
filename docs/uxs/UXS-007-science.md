@@ -1,9 +1,11 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.15 · 2026-12-27  
-> **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/science.html`, `science-section.html`,
-> `science-article.html`, `science.js`, `science-data.js`, `science-article-data.js`, the glossary in `mockup.js`,
-> `base.css`, `flavors.css`, all read as code)  
+> **Status** · Draft v0.16 · 2026-12-27  
+> **Visual fidelity** · Drafted from textual descriptions. The mock-up no longer shows the way in: it draws the
+> landing with section cards and the glossary, and a rail of pills, and the tree of Science is not drawn in it. The
+> science section's 101 and rows and the science article's own parts were verified against the prototype (the mock-up:
+> `web/mockup/science-section.html`, `science-article.html`, `science.js`, `science-data.js`,
+> `science-article-data.js`, `base.css`, `flavors.css`, all read as code).  
 > **IA anchor** · IA §surfaces/science · IA §url-structure · IA §navigation · IA §shared-tokens  
 > **Related PRD** · PRD-005, PRD-006 (the light and pressure instruments)  
 > **Related ADRs** · ADR-002, ADR-008 (the two illustration styles), ADR-011  
@@ -18,7 +20,8 @@ work (D61, D64, D177).
 
 ## Principles
 
-- The landing goes down: the first thing on it is the water, darker with every zone.
+- An encyclopedia: the reader learns it once, then reaches any science article from a tree that stays at their side.
+- The landing is an introduction. The first thing under it is the water, darker with every zone.
 - A science section starts with its 101, the first lesson, and then lists its science articles.
 - Every science article has one shape: the same parts in the same order.
 - A picture says what it is. A diagram drawn by code says it is not a measurement.
@@ -27,15 +30,16 @@ work (D61, D64, D177).
 
 ## Scope
 
-In scope · the landing (head, ocean in section, the eleven science section cards, the glossary); a science section (rail,
-101 with its instrument, rows of science articles, neighbours); a science article in its one shape, with its figures,
-side column and sources; the "short piece" and "planned" states; the glossary and the page as it looks on arrival at a
-term or zone.  
+In scope · the landing (head, ocean in section, "Also here"); the tree of Science; the glossary's page; a science
+section (101 with its instrument, rows of science articles, neighbours); a science article in its one shape, with its
+figures, side column and sources; the "short piece" and "planned" states; the page as it looks on arrival at a term or
+zone.  
 Non-goals · the top bar, bottom bar, footer and the Science Lens (UXS-003); an instrument's own appearance (UXS-008);
 the writing of a 101, a science article or a term; how a picture is made (the
 [science article recipe](../recipes/science-article.md)).  
-Boundary note · Behaviour rules belong in an RFC, not here. How an old address reaches its new page belongs to
-RFC-015, what search finds to RFC-012, and what an instrument computes to RFC-018.
+Boundary note · Behaviour rules belong in an RFC, not here. How the tree opens, sticks and reads from a keyboard, and
+how an old address reaches its new page, belong to RFC-015, what search finds to RFC-012, and what an instrument
+computes to RFC-018.
 
 Not drawn, so not specified:
 
@@ -65,9 +69,8 @@ the upper right and a faint green one at the lower left.
 |---|---|---|
 | zone 1 to 4 grounds | `linear-gradient` from `#0d4a66` to `#0b3550`, `#0b3550` to `#08213a`, `#08213a` to `#040f1f`, `#040f1f` to `#000` | Sunlit, Twilight, Midnight, Abyss and trenches |
 | sunlit text | `#d3e7ee` | Depth and line on zone 1, where `--muted` is too weak |
-| card ground | `rgba(10, 24, 38, 0.7)` | A science section card |
 | lesson ground | `rgba(10, 24, 38, 0.5)` | The box of a 101 |
-| second text | `#cfe3ea` | The one line on a card or a row |
+| second text | `#cfe3ea` | The one line on a row |
 | lead text | `#d7e3ea` | The line under a science article's title |
 | short-version ground | `rgba(242, 184, 75, 0.06)` | "The short version" |
 | placeholder | `rgba(255, 255, 255, 0.04)` | A row with no picture |
@@ -79,80 +82,84 @@ the upper right and a faint green one at the lower left.
 
 ## Layout
 
-The page is at most 1240px wide, with `--gutter` at each side and 72px at its foot.
+A page with the tree is at most 1320px wide, with `--gutter` at each side and 72px at its foot; the list of every
+science article stays at 1240px.
 
 ```text
 THE LANDING, 960px and up
-┌────────────────────────────────────────────────────────────┐
-│ Science                                                    │
-│ An encyclopedia of how the ocean works …                   │
-│ ┌ Sunlit              0–200 m          one line          ┐ │  each band
-│ │ Twilight            200–1,000 m      one line          │ │  taller than
-│ │ Midnight            1,000–4,000 m    one line          │ │  the one above
-│ └ Abyss and trenches  4,000–10,935 m   one line          ┘ │
-│ zone depths are conventional bands …                       │
-│ Science sections                                           │
-│ ┌ 01 Light ───┐ ┌ 02 Pressure ┐ ┌ 03 … ──────┐ ┌ 04 … ──┐ │  eleven cards
-│ │ one line    │ │             │ │            │ │        │ │
-│ │ 4 science … │ │             │ │            │ │        │ │
-│ Glossary · A B C … · term (240px)  definition              │
-└────────────────────────────────────────────────────────────┘
+┌──────────────┬─────────────────────────────────────────────┐
+│ Science      │ Science                                     │
+│ ▸ Light    7 │ one line, or the introduction               │
+│ ▸ Pressure 4 │ Start with light →                          │
+│ ▸ …          │ [ the ocean in section: four bands ]        │
+│              │ Also here                                   │
+│ Every sci…   │ Every science article                       │
+│ Glossary     │ Glossary · A B C …                          │
+│   230px      │ the three instruments                       │
+└──────────────┴─────────────────────────────────────────────┘
 
-A SCIENCE SECTION
-┌────────────────────────────────────────────────────────────┐
-│ Science / Light                                            │
-│ (Light)(Pressure)(Temperature) … the rail of 11 sections   │
-│ Light                                                      │
-│ one line                                                   │
-│ ┌ [101] Light, the first lesson │ light picture          ┐ │
-│ │ two paragraphs                │ TRY IT: light at depth │ │
-│ └───────────────────────────────┴────────────────────────┘ │
-│ Science articles · 4 science articles                      │
-│ [96px] Title               one line            [to write]  │
-│ ← previous section                        next section →   │
-└────────────────────────────────────────────────────────────┘
-
-A SCIENCE ARTICLE, 1000px and up
-┌────────────────────────────────────────────────────────────┐
-│ Science / Temperature / Marine heatwaves                   │
-│ SCIENCE ARTICLE · TEMPERATURE                              │
-│ Marine heatwaves                                           │
-│ one line                                                   │
-│ [ opening picture, 21:9, full width ]                      │
-│ caption                                                    │
-│ │ THE SHORT VERSION              │ ┌ SEE IT NOW ┐ (300px) │
-│ heading, paragraphs, figure      │ └────────────┘         │
-│ heading, paragraphs, quotation   │ IN THE ATLAS           │
-│ heading, table of cases, note    │ WORDS USED HERE        │
-│ heading, list                    │ GO ON IN SCIENCE       │
-│ Sources · numbered list · checked line                     │
-│ ← article before                          article after →  │
-└────────────────────────────────────────────────────────────┘
+A SCIENCE ARTICLE, 1200px and up
+┌──────────────┬─────────────────────────────────────────────┐
+│ Science      │ Science / Temperature / Marine heatwaves    │
+│ ▸ Light    7 │ kicker, title, line, opening picture        │
+│ ▾ Tempera… 7 │ ┌ text, 68 characters ─────┐ ┌ side 260px ┐ │
+│    101 · …   │ │ short version, parts     │ │ See it now │ │
+│  ▌ Marine …  │ └──────────────────────────┘ └────────────┘ │
+│ ▸ Currents 6 │ sources, neighbours                         │
+└──────────────┴─────────────────────────────────────────────┘
 ```
+
+| Width | Landing | Section page and science article |
+|---|---|---|
+| 1200px and up | tree 230px, then the landing | tree 230px, then the text and, on a science article, a 260px side column |
+| 960 to 1199px | tree 230px, then the landing | tree 230px and one column; the side blocks follow the text |
+| Below 960px | one column; under the introduction the tree as "Contents", open, its sections closed | under the breadcrumb, one bar "Contents · Temperature, 3 of 7" that opens the tree in the flow of the page |
+
+The space between the tree and the page is 32px.
+
+### The tree
+
+| Part | Rule |
+|---|---|
+| "Science" | A link to the landing, display family 1.15rem. |
+| Section | A row between hairlines: the marker that says open or closed, the name in `--ink`, the number of its science articles in mono `--muted` at the right. It holds no link. |
+| Items | First "101 · The first lesson", the section's own page, or "Overview" where the section has no 101; then its science articles by title. `--muted`, 0.9rem. |
+| Current | The current section is open and its name is `--accent`. The current page's link has a 3px `--accent` left edge, `--ink`, weight 600. |
+| Planned | The title in `--muted` with its TODO note, not a link. A release leaves it out, and the count follows. |
+| Foot | "Every science article" and "Glossary", weight 600, under a hairline. The current one is marked as an item is. |
+| Skip | "Skip to the article" on a science article and "Skip the contents" elsewhere, shown when it has the focus, above the tree. |
+| Heights | Rows at least 32px from 960px and 44px below. |
 
 ### The landing
 
 | Region | Rule |
 |---|---|
-| Head | "Science" at `clamp(2.3rem, 5vw, 3.6rem)`; one line in `--muted`, at most 60 characters wide. |
+| Head | "Science" at `clamp(2.3rem, 5vw, 3.6rem)`. The introduction, 1.08rem at line height 1.65, 68 characters at most; where none is written, one line in `--muted`. |
+| "Start with light" | A 44px link in weight 600 to the first lesson of Light. |
 | Ocean in section | Four bands in one block with 18px corners, each a link, padding 26px by 24px, at least 110, 140, 170 and 200px high. Zone name in the display family at 1.5rem; depth in mono; one line. From 760px the columns are 16rem, 10rem and the rest; below, name and depth share a row and the line runs under both. A stamp under the block says that the bands are conventional. All four bands lead to the science section on light. |
-| "Science sections" | Heading 1.6rem, 56px above; one line in `--muted`. |
-| Section cards | A grid of cards at least 230px wide, 14px apart. Each card: its number, 01 to 11, in mono `--accent`; the name at 1.3rem; its line in second text; a stamp "N science articles", with "· M written" where not all are. Padding 18px, radius 14px, card ground, hairline border. The whole card is the link. |
-| Glossary | Heading 1.8rem, one line in `--muted`, 72px above it. A letter index in mono, wrapping. Each letter a heading in `--accent`, display family 1.3rem. |
-| Term | From 700px a 240px column for the term, weight 600, and the definition at most 66 characters wide, 22px apart; below, one above the other. Terms 14px apart. "See also" ends a definition in `--muted`, each term named a link to it. Under the definition, where a science article or section explains the term, a line that links to it; then, where the record names sources for the term, a stamp "Source:" with each as a link that opens in a new tab. |
+| "Also here" | Heading 1.6rem, then rows between hairlines, 68 characters at most: "Every science article"; "Glossary" with its letters in mono under it, each at least 44px, wrapping; then each instrument by its own title, leading to the 101 that holds it. A release lists no instrument whose 101 is unwritten. |
 
 The eleven science sections are Light, Pressure, Temperature, Currents, Chemistry, Sound, The seafloor, Life: how it
-works, Coral reefs, Life: journeys and dives, and How we know (D177). The list is `content/order.json` (ADR-019); the
-mock-up's `science-data.js` draws ten, without Coral reefs. The final list of sections and science articles is open.
+works, Coral reefs, Life: journeys and dives, and How we know (D177). The list is `content/order.json` (ADR-019). No
+science section takes the id `glossary` or `articles`.
+
+### The glossary's page
+
+One page at `/science/glossary`, with the tree: a crumb "Science / Glossary", the title "Glossary" and one line in
+`--muted`, a letter index in mono that wraps, then each letter as a heading in `--accent`, display family 1.3rem, over
+its terms.
+
+| Part | Rule |
+|---|---|
+| Term | From 700px a 240px column for the term, weight 600, and the definition at most 66 characters wide, 22px apart; below, one above the other. Terms 14px apart. "See also" ends a definition in `--muted`, each term named a link to it. Under the definition, where a science article or section explains the term, a line that links to it; then, where the record names sources for the term, a stamp "Source:" with each as a link that opens in a new tab. |
 
 ### A science section
 
 | Region | Rule |
 |---|---|
 | Crumb | "Science / Name" at 0.85rem in `--muted`; "Science" is a link. |
-| Rail | Eleven pills naming the science sections, at least 36px high, 6px apart, hairline border, `--muted`; the current one in `--ink` with an `--accent` border. They wrap; below 700px they are one row that scrolls sideways to the screen edge. |
 | Head | The name as the page title and its one line. |
-| 101 | A box with 18px corners, 24px padding, lesson ground. A heading at 1.5rem with the badge "101": the section's name without "Life: " or "The ", then ", the first lesson". Paragraphs at most 60 characters wide. Where the section has an instrument, from 960px two equal columns, 28px apart; below, the instrument under the text. |
+| 101 | A box with 18px corners, 24px padding, lesson ground. A heading at 1.5rem with the badge "101": the section's name without "Life: " or "The ", then ", the first lesson". Paragraphs at most 60 characters wide. Where the section has an instrument, from 1200px two equal columns, 28px apart; below, the instrument under the text. |
 | Instrument column | Light: the light picture, then the instrument "Try it: light at depth". Pressure: "Try it: pressure at depth". Sound: "Try it: time an echo". A small heading in mono capitals 0.72rem weight 600, `--muted`, 10px under it. All three stand in one kind of card, as UXS-008 draws it. |
 | Light picture | Five bars 8px apart, each as long as the depth at which about 1% of its colour is left (15, 20, 45, 70 and 250 m; 5, 7, 15, 23 and 83% of the width, never under 70px), flat colour, rounded at the right end, the colour's name in bar text at 0.85rem. A mono axis, 0, 150 and 300 m, and a stamp with the wavelengths and the source. |
 | Science articles | Heading 1.6rem and a stamp with the count. One row per science article, 10px apart, the whole row a link: a 96px thumbnail at 16:10, radius 8px (a placeholder where there is none); the title at 1.15rem with its one line in second text; a chip at the right, "short piece" or "to write", where it is not full. A planned title is in `--muted`. Below 520px the thumbnail is 64px and the chip stands under the title. |
@@ -166,7 +173,7 @@ mock-up's `science-data.js` draws ten, without Coral reefs. The final list of se
 | Kicker | "Science article · Section" in mono capitals 0.72rem, letter-spaced 0.1em, `--accent`. |
 | Title and line | The page title; one sentence at 1.25rem in lead text, at most 56 characters wide. |
 | Opening picture | A good photograph, the owner's own first, or else our drawing (D200). Full width at 21:9, radius 16px, cropped to cover; a photograph's focal point stays in view. The caption, as a stamp, says what the picture shows. A drawing's caption also says what it simplifies and ends "Bathys illustration."; a drawing of ours is luminous on a navy ground where its subject is dark (D65, D67). A photograph's caption ends with its credit line: author, licence and a link to the source. A photograph is never called an illustration. The text alternative says what is in the picture. |
-| Columns | From 1000px the text and a 300px side column, 40px apart, the side column staying 16px from the top as the page scrolls. Below, one column with the side column after the text. |
+| Columns | From 1200px the text and a 260px side column, 40px apart, the side column staying 16px from the top as the page scrolls. Below, one column with the side column after the text. |
 | Text | 1.08rem at line height 1.65; parts 34px apart; paragraphs at most 68 characters wide, 12px apart. |
 | "The short version" | Three sentences a child can follow, as one paragraph at 1.18rem, in a block with a 3px `--accent` left edge, the short-version ground and rounded right corners, under a small mono heading in `--accent`. |
 | Part | A plain heading at 1.5rem, then paragraphs and, where the part has one, a figure, a quotation, a table or a list. |
@@ -175,7 +182,7 @@ mock-up's `science-data.js` draws ten, without Coral reefs. The final list of se
 | Quotation | Display family at 1.3rem with a hairline left edge, and who said it, where and when as a stamp. It stands after the paragraph it belongs to. |
 | "See it now" | A box with an `--accent` border, radius 14px: a small heading in `--accent`; each row a label in mono capitals, a value at 1.5rem, and a stamp with its date, source and baseline, carrying the state mark "current" when the value is real; a list of links with arrows; a stamp on what the reader should know. A sample value carries a "sample" chip and no state mark. A row Bathys measures nothing for stays, marked unavailable, with a TODO note of category data under the mark, once in each row (D209). |
 | "In the Atlas" | Links to the entries that show the subject. |
-| "Words used here" | Pills, one per glossary term, each leading to the term on the landing. |
+| "Words used here" | Pills, one per glossary term, each leading to the term on the glossary's page. |
 | "Go on in Science" | Links to other science articles. |
 | Sources | A hairline, 40px above, heading 1.2rem, a numbered list of titles that open the source in a new tab, marked with an arrow. Then the checked line, a stamp: "Checked <date>. Drafted with a language model from these sources and reviewed by an independent scientific reviewer (ADR-002)." An unreviewed draft says "a draft, not yet reviewed" instead. |
 | Cite this page | Under the checked line: a small heading, then in mono `--muted` the title, "Bathys", the page's address and "Checked <date>.", as one line of text that a press selects whole. No button. |
@@ -185,7 +192,7 @@ mock-up's `science-data.js` draws ten, without Coral reefs. The final list of se
 
 One page at `/science/articles`: a crumb, the title "Every science article" and one line, then each science section's name as a heading that links to it, over a list of its science articles, each the title as a link and its one line, 68 characters at most, with a hairline between. A planned title is in `--muted` with its TODO note and no link; a release names none.
 
-The page is reached by the link "Every science article": under the section cards of the Science front page, as the last item of a section page's rail, and at the foot of every science article after its neighbours. On the front page and the article it is a 44 px line in weight 600.
+The page is reached by the link "Every science article": at the foot of the tree, under "Also here" on the landing, and at the foot of every science article after its neighbours. On the landing and the article it is a 44px line in weight 600.
 
 ### Figures
 
@@ -215,9 +222,9 @@ generated (D66).
 
 | Arrival | Address | What the reader sees |
 |---|---|---|
-| A science section | `/science/{section}` | The section from its top, its pill current in the rail. |
+| A science section | `/science/{section}` | The section from its top, open in the tree. |
 | A science article | `/science/{section}/{article}` | The science article from its top. |
-| A term | `/science#gl-…` | The term near the top of the screen inside a 1px `--accent` outline, 6px off it, radius 4px. |
+| A term | `/science/glossary#gl-…` | The term near the top of the screen inside a 1px `--accent` outline, 6px off it, radius 4px. |
 | A zone | `/science#sunlit` and the others | The landing scrolled to that band. It looks no different. |
 
 The addresses are the V1 scope note's proposal (IA §url-structure).
@@ -228,10 +235,10 @@ Static appearance per state. No timing and no transitions.
 
 | State | Appearance |
 |-------|------------|
-| Default | As in Layout, from the top. The current section's pill is marked. The light and pressure instruments open at 10 m, all five colours lit and "2 bar"; the echo timer at 1,000 m, "1.3 s". |
-| Hover | A zone's name turns `--accent`. A link turns `--accent`. A card's and a row's border turns `--accent`. A pill in the rail does not change. |
+| Default | As in Layout, from the top. The current page is marked in the tree. The light and pressure instruments open at 10 m, all five colours lit and "2 bar"; the echo timer at 1,000 m, "1.3 s". |
+| Hover | A zone's name turns `--accent`. A link turns `--accent`. A row's border turns `--accent`. A section's name in the tree turns `--accent`. |
 | Active | A term that is the target of the address is outlined. A slider being dragged and a colour that is gone look as in UXS-008. |
-| Focus | A 2px `--accent` outline, offset 3px, on zones, links, pills and the sliders; a card and a row also take the `--accent` border. |
+| Focus | A 2px `--accent` outline, offset 3px, on zones, links and the sliders, and inside the edge of a row of the tree; a row of articles also takes the `--accent` border. |
 | Disabled | No control is drawn disabled. |
 | Diagram drawn by code | One static state: no hover, focus, loading or empty appearance. |
 | Loading | A row's thumbnail and the explainer load as they come near; no placeholder is drawn for them. The opening picture loads with the page. The instruments wait for no data. The loading of "See it now" is not drawn (RFC-015). |
@@ -242,8 +249,9 @@ Static appearance per state. No timing and no transitions.
 
 - `--muted` is above 5.8:1 on zones 2 to 4; on zone 1 the sunlit text is used and is above 7:1. Bar text is above 6:1
   on each of the five colours.
-- The ocean in section has a heading that is not shown and is read as a list of four links. The rail and the
-  neighbours are named for what they hold.
+- The ocean in section has a heading that is not shown and is read as a list of four links. The tree and the
+  neighbours are named for what they hold. The tree is drawn twice, for wide and narrow screens, and one is displayed,
+  so one is read aloud.
 - Every picture has a text alternative. A diagram drawn by code states its numbers, and what they are worked out or
   read from, as **Figures** gives for each (the diagram of a year in words); the light picture's states its numbers and
   names each colour.
@@ -254,15 +262,18 @@ Static appearance per state. No timing and no transitions.
 - A numbered mark is read with its key: the key stands in the same order as the marks.
 - Headings step down without a gap: page title, then section and part headings, then the instrument's.
 - Each slider is named for its instrument, not "Depth" alone, and the answer it changes is announced (UXS-008).
-- Pills, cards, rows and side links are at least 44px to touch on a phone; the mock-up draws the pills at 36px.
+- Rows of the tree, rows of articles and side links are at least 44px to touch on a phone.
 - Text inside a diagram is at least 12px at 390px and at 1240px, and in the diagrams of the shared frame at 320px too. The mock-up's diagram is drawn 760 units wide and
   does not meet this at 390px (computed from the stylesheet, not rendered).
 - No horizontal page scroll at 390px.
 
 ## Acceptance criteria
 
-- [ ] The landing shows the four zones with the names and depths of Home, each band taller than the one above, then
-  eleven science section cards, then the glossary.
+- [ ] The landing shows the four zones with the names and depths of Home, each band taller than the one above, and
+  no glossary term and no section card.
+- [ ] With scripts off, every released science article is a link in the tree on the landing, the glossary, every
+  science section and every science article; one link in it is current, and only the current section is open.
+- [ ] One tree is displayed at any width.
 - [ ] Every science section has its 101 (D60) and lists its science articles.
 - [ ] No V1 page shows a short piece, a planned title, a missing-picture note or a "sample" figure.
 - [ ] Every science article has its parts in the order of this contract: kicker, title, line, opening picture,
@@ -279,7 +290,7 @@ Static appearance per state. No timing and no transitions.
 - [ ] At 390px a science article reads text, then side column, and a table scrolls inside its box.
 - [ ] No strong turquoise is used; pale mint text and dark teal-leaning grounds stay (D46).
 - [ ] No console errors, and no horizontal scroll at 390px.
-- [ ] Each drawn state above matches the mock-up.
+- [ ] Each drawn state of the parts verified against the mock-up matches it.
 
 ## As built
 
@@ -296,6 +307,9 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.16 · 2026-12-27 · The way into Science: a tree of sections and science articles replaces the rail of pills and
+  the section cards; the landing is an introduction with "Also here"; the glossary has a page of its own; the side
+  column is 260px from 1200px. Drafted from textual descriptions: the mock-up does not draw it.
 - v0.15 · 2026-12-27 · The link to the list of every science article: front page, section rail, article foot.
 - v0.14 · 2026-12-27 · A glossary term shows its sources where its record names them, links to what explains it, and its "see also" terms are links. A science article offers its citation. One page lists every science article. Not drawn in the mock-up.
 - v0.13 · 2026-12-27 · Five more diagrams drawn by code: Snell's window, blue light with depth, lamp and lens, and two

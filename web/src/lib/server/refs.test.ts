@@ -11,7 +11,7 @@ describe('refs', () => {
 		['science-article', 'test-light', '/science/light/test-light', 'Light in the test sea'],
 		['story', 'test-story', '/stories/test-story', 'A test story'],
 		['feature-article', 'test-reef', '/atlas/place/test-reef/story', 'The Test Reef'],
-		['term', 'gl-reef', '/science#gl-reef', 'Reef'],
+		['term', 'gl-reef', '/science/glossary#gl-reef', 'Reef'],
 		['view', 'pulse', '/pulse', 'Pulse']
 	])('resolves %s:%s', (kind, id, href, label) => {
 		fixtureContent();

@@ -7,18 +7,14 @@
 	import LightAtDepth from './LightAtDepth.svelte';
 	import Neighbours from './Neighbours.svelte';
 	import PressureAtDepth from './PressureAtDepth.svelte';
+	import type { Snippet } from 'svelte';
 	import type { SectionView } from './types.ts';
 
-	let { section }: { section: SectionView } = $props();
+	let { section, contents }: { section: SectionView; contents?: Snippet } = $props();
 </script>
 
 <p class="crumb"><a href="/science">{words.name}</a> / {section.name}</p>
-<nav class="sci-rail" aria-label={words.rail}>
-	{#each section.rail as pill (pill.href)}
-		<a href={pill.href} aria-current={pill.current ? 'page' : undefined}>{pill.label}</a>
-	{/each}
-	<a href="/science/articles">{words.index.link}</a>
-</nav>
+{@render contents?.()}
 <header class="ai-head">
 	<h1>{section.name}</h1>
 	<p class="ai-sub">{section.line}</p>
@@ -93,12 +89,5 @@
 
 	.sci-row a:not([href]):hover {
 		border-color: var(--rule);
-	}
-
-	@media (max-width: 699px) {
-		.sci-rail a {
-			min-height: 44px;
-			flex: none;
-		}
 	}
 </style>

@@ -457,26 +457,6 @@
 .ev-head .a-keys {
 	margin-top: 16px;
 }
-.si-lead-a {
-	display: grid;
-	grid-template-columns: 70px 1fr;
-	gap: 22px;
-	padding: 26px 0;
-	text-decoration: none;
-	color: var(--ink);
-	border-top: 1px solid var(--rule);
-	border-bottom: 1px solid var(--rule);
-}
-.si-lead-a h2 {
-	font-size: clamp(1.8rem, 4vw, 2.8rem);
-	margin: 6px 0 10px;
-}
-.si-dek {
-	display: block;
-	color: var(--muted);
-	max-width: 58ch;
-	font-size: 1.1rem;
-}
 .si-depth {
 	position: relative;
 	display: block;
@@ -508,28 +488,12 @@
 	margin: 0;
 	padding: 0;
 }
-.si-list a {
-	display: grid;
-	grid-template-columns: 70px 1fr;
-	grid-template-rows: auto auto auto;
-	column-gap: 22px;
-	padding: 18px 0;
-	border-top: 1px solid var(--rule);
-	text-decoration: none;
-	color: var(--ink);
-}
-.si-list .si-depth {
-	grid-row: 1 / 4;
-}
 .si-t {
 	font-family: var(--display-font);
 	font-size: 1.35rem;
 }
 .si-m {
 	color: var(--muted);
-}
-.si-list a:hover .si-t {
-	color: var(--accent);
 }
 .si-colls li {
 	display: grid;
@@ -1288,13 +1252,8 @@
 }
 /* Glossary on Science. */
 .glossary {
-	margin-top: 72px;
 	display: grid;
 	gap: 12px;
-}
-.glossary > h2 {
-	font-size: 1.8rem;
-	margin: 0;
 }
 .gl-index {
 	display: flex;

@@ -4,7 +4,7 @@
 	import { getContext } from 'svelte';
 	import { pageHref } from '#lib/components/shell/links.ts';
 	import { SEARCH, type SearchSwitch } from '#lib/components/shell/search.ts';
-	import { contents, home as words, science, shell } from '#lib/strings/index.ts';
+	import { home as words, science, shell } from '#lib/strings/index.ts';
 
 	const missing = $derived(page.status === 404);
 	// Absent where no layout holds the dialog.
@@ -31,7 +31,6 @@
 				<li><a href={pageHref(path, false)}>{name}</a></li>
 			{/each}
 			<li><a href="/science/articles">{science.index.link}</a></li>
-			<li><a href="/contents">{contents.link}</a></li>
 		</ul>
 	</nav>
 	<p><a href={pageHref('/', false)}>{words.goHome}</a></p>

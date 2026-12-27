@@ -30,6 +30,8 @@ export const feature = {
 	inAtlas: 'In the Atlas',
 	data: 'The data',
 	sources: 'Sources',
+	readingTime: (n: number) => `about ${n} min`,
+	partsNav: 'Kinds of place',
 	notReviewed: 'This article is a draft.',
 	reviewedOn: (date: string) => `Reviewed on ${date}.`,
 	photos: (list: string) => `Photos: ${list}.`,

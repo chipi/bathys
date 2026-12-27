@@ -7,6 +7,7 @@ import {
 	sectionAddress,
 	storyAddress
 } from '#lib/address.ts';
+import { plateId } from '#lib/components/atlas/groups.ts';
 import { catalogueAddress, KINDS } from '#lib/components/atlas/kinds.ts';
 import { served } from '#lib/components/atlas/routes.ts';
 import { isDrawn } from '#lib/components/science/types.ts';
@@ -15,6 +16,7 @@ import { shell } from '#lib/strings/shell.ts';
 import { stories as storyWords } from '#lib/strings/stories.ts';
 import { content, type Entry, type EntryKind, type Source } from './content';
 import { featureArticles, scienceSections, type ScienceArticle } from './editorial';
+import { newestCards } from '../../routes/atlas/articles/cards.server';
 import { told } from '../../routes/stories/views.server';
 import { files, single } from './files';
 import { graphic, picture, STILL, type Graphic, type Picture } from './media';
@@ -164,6 +166,8 @@ function atlasUses(u: Uses) {
 		for (const entry of (kinds.get(folder)?.values() ?? []) as Iterable<Full>) {
 			const own = page(entry.name, entryAddress(url, entry.id));
 			u.use(frameId(u, folder, entry), [own, catalogue]);
+			// The species catalogue opens on the plates.
+			if (folder === 'species') u.use(plateId(entry.gallery), catalogue, 'graphics');
 
 			const art = entry.story?.art?.path;
 			if (art) {
@@ -198,10 +202,16 @@ const features = () => featureArticles().filter((a) => !release || a.reviewed);
 function featureUses(u: Uses) {
 	const articles = features();
 	const places = content().kinds.get('place');
+	const list = page(atlas.articles.title, '/atlas/articles');
+	const onStories = new Set(newestCards().map((card) => card.href));
 	for (const article of articles) {
 		const on = page(article.title, featureAddress(article.id));
 		const place = places?.get(article.id) as Full | undefined;
 		u.use(article.hero, on);
+		u.use(article.hero, list);
+		if (onStories.has(featureAddress(article.id))) {
+			u.use(article.hero, page(PAGE_NAMES.stories, '/stories'));
+		}
 		for (const block of article.body) {
 			if (block.type === 'fig' || block.type === 'afig') u.use(block.picture, on);
 			if (block.type === 'sketch') u.use(`sketch-${article.id}`, on, 'graphics');
@@ -286,7 +296,10 @@ function citing(): { page: Page; sources: Source[] }[] {
 	for (const article of features()) {
 		add(page(article.title, featureAddress(article.id)), article.sources);
 	}
-	add(page(PAGE_NAMES.glossary, '/science'), single<{ sources: Source[] }>('glossary')?.sources);
+	add(
+		page(PAGE_NAMES.glossary, '/science/glossary'),
+		single<{ sources: Source[] }>('glossary')?.sources
+	);
 	return pieces;
 }
 

@@ -86,7 +86,7 @@ describe('the list of terms', () => {
 		});
 		expect(notes.get(alone.term)).toMatchObject({
 			line: sentences(definition(alone.term)),
-			href: `/science#${alone.term}`,
+			href: `/science/glossary#${alone.term}`,
 			link: 'In the glossary'
 		});
 		// Definitions written out: the third sentence is left out, and "2,000 m." ends none.

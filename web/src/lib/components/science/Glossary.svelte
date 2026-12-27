@@ -13,16 +13,19 @@
 
 <svelte:window onhashchange={arrive} />
 
-<section class="glossary" aria-labelledby="gl-h">
-	<h2 id="gl-h">{words.glossary}</h2>
+<header class="ai-head">
+	<h1 id="gl-h">{words.glossary}</h1>
 	<p class="ai-sub">{words.glossaryLine}</p>
+</header>
+
+<section class="glossary" aria-labelledby="gl-h">
 	<nav class="gl-index" aria-label={words.letters}>
 		{#each letters as { letter } (letter)}
 			<a href="#gl-{letter}">{letter}</a>
 		{/each}
 	</nav>
 	{#each letters as { letter, terms } (letter)}
-		<h3 class="gl-letter" id="gl-{letter}">{letter}</h3>
+		<h2 class="gl-letter" id="gl-{letter}">{letter}</h2>
 		<dl class="gl-list">
 			{#each terms as term (term.id)}
 				<div id={term.id} class={{ arrived: arrived === term.id }}>
@@ -70,6 +73,18 @@
 		.gl-more a {
 			display: inline-block;
 			padding-block: 11px;
+		}
+	}
+	/* Below the width of the tree's column every letter is a target of 44 px. */
+	@media (max-width: 959px) {
+		.gl-index {
+			gap: 0;
+		}
+		.gl-index a {
+			display: inline-grid;
+			place-items: center;
+			min-width: 44px;
+			min-height: 44px;
 		}
 	}
 	.arrived {

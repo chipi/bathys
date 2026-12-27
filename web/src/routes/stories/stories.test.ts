@@ -19,6 +19,7 @@ interface File {
 	id: string;
 	title: string;
 	question: string;
+	published: string;
 	evidence: Record<string, unknown>;
 	chapters: {
 		h: string;
@@ -49,9 +50,16 @@ async function open(id: string) {
 const count = (html: string, pattern: RegExp) => [...html.matchAll(pattern)].length;
 
 describe('stories index', () => {
-	it("lists every story once, the lead first, in the order file's order", () => {
+	it('lists every story once, the lead first, then the newest', () => {
+		// Stories published on one day keep the order file's order.
+		const listed = [...new Set(order.collections.flatMap((c) => c.stories))];
+		const at = (id: string) => (listed.indexOf(id) + 1 || listed.length + 1) - 1;
 		const expected = [
-			...new Set([order.lead_story, ...order.collections.flatMap((c) => c.stories)])
+			order.lead_story,
+			...files
+				.filter((file) => file.id !== order.lead_story)
+				.sort((a, b) => b.published.localeCompare(a.published) || at(a.id) - at(b.id))
+				.map((file) => file.id)
 		];
 		const data = index();
 

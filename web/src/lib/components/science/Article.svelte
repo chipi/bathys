@@ -7,15 +7,17 @@
 	import Neighbours from './Neighbours.svelte';
 	import Part from './Part.svelte';
 	import SeeItNow from './SeeItNow.svelte';
+	import type { Snippet } from 'svelte';
 	import type { ArticleView } from './types.ts';
 
-	let { article }: { article: ArticleView } = $props();
+	let { article, contents }: { article: ArticleView; contents?: Snippet } = $props();
 </script>
 
 <p class="crumb">
 	<a href="/science">{words.name}</a> / <a href={article.section.href}>{article.section.label}</a> /
 	{article.title}
 </p>
+{@render contents?.()}
 <article class="sa sa-full">
 	<header class="ai-head">
 		<p class="sci-kick mono">{words.kicker(article.section.label)}</p>
@@ -26,7 +28,11 @@
 	{#if article.hero}
 		<figure class="sa-hero">
 			<img
-				{...imageAttrs(article.hero.src, '(min-width: 1200px) 1160px, 100vw', true)}
+				{...imageAttrs(
+					article.hero.src,
+					'(min-width: 1320px) 980px, (min-width: 960px) 75vw, 100vw',
+					true
+				)}
 				src={article.hero.src}
 				alt={article.hero.alt}
 				style:object-position={position(article.hero.focal)}

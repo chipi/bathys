@@ -14,12 +14,14 @@ export interface Address {
 	label: string;
 }
 
-export interface SectionCard {
-	number: string;
+// A science section with its science articles, as the tree of Science lists them.
+export interface TreeSection {
 	name: string;
-	line: string;
 	href: string;
-	count: string;
+	// Without a 101 the section's own page is called an overview.
+	opener: boolean;
+	// Null for a planned science article, which has no page.
+	articles: { title: string; href: string | null }[];
 }
 
 export interface GlossaryLetter {
@@ -53,7 +55,6 @@ export interface SectionView {
 	subject: string;
 	opener: string[] | null;
 	tool: Tool | null;
-	rail: (Address & { current: boolean })[];
 	count: string;
 	rows: Row[];
 	previous: Address | null;

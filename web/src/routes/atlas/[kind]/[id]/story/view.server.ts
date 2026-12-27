@@ -32,7 +32,7 @@ export type FeaturePlace = Entry &
 
 const day = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 
-function photo(id: string, alt?: string): Photo | null {
+export function photo(id: string, alt?: string): Photo | null {
 	const found = picture(id);
 	if (found?.src) {
 		const credit = creditOf(found);

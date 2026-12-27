@@ -42,10 +42,11 @@
 </figure>
 
 <style>
-	/* Narrower than its own 760 units the labels would be under 12px, so the box scrolls instead. */
+	/* Far narrower than its own 760 units the labels would be under 12px, so the box scrolls instead. */
 	.scroll {
 		overflow-x: auto;
 		min-width: 0;
+		container-type: inline-size;
 	}
 
 	/* The fade at the right edge says that there is more, as on a table. */
@@ -63,5 +64,16 @@
 	.yf-ax,
 	.yf-l {
 		font-size: 12px;
+	}
+
+	/* In a column a little narrower than the drawing it scales down whole: 15 units are still 12px. */
+	@container (min-width: 610px) and (max-width: 759.98px) {
+		svg {
+			min-width: 0;
+		}
+		.yf-ax,
+		.yf-l {
+			font-size: 15px;
+		}
 	}
 </style>

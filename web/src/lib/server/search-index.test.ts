@@ -90,7 +90,7 @@ describe('the index of the content', () => {
 		const { glossary } = await import('./glossary');
 
 		expect(real.records.filter((r) => r.g === 'term').map((r) => r.h)).toEqual(
-			glossary().map((term) => `/science#${term.id}`)
+			glossary().map((term) => `/science/glossary#${term.id}`)
 		);
 	});
 

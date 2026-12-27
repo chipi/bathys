@@ -9,6 +9,7 @@ import {
 	articleView as feature,
 	type FeaturePlace
 } from '../../routes/atlas/[kind]/[id]/story/view.server';
+import { load as featureList } from '../../routes/atlas/articles/+page.server';
 import { catalogueCards, entryView, journeys } from '../../routes/atlas/views.server';
 import { articleView as science, sectionView } from '../../routes/science/views.server';
 import { index, page } from '../../routes/stories/views.server';
@@ -59,6 +60,7 @@ function sitePages(): [string, unknown][] {
 	const pages: [string, unknown][] = [
 		['/', home({} as Parameters<typeof home>[0])],
 		['/atlas', journeys()],
+		['/atlas/articles', featureList({} as Parameters<typeof featureList>[0])],
 		['/stories', index()]
 	];
 	for (const { url, folder } of KINDS) {

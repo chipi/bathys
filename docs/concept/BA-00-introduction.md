@@ -780,8 +780,7 @@ drilling or pushing a tube into it. Scientists study what is in it
 to learn about the past.
 
 **Cornea**
-The clear, dome-shaped front layer of the eye, which bends light
-to help the eye focus. In a person’s eye in air it does about two
+The see-through dome at the front of the eye. Light is bent by its curve as it passes in, which is part of how the eye focuses. In a person’s eye in air it does about two
 thirds of the focusing, and under water without a mask that part
 is lost.
 
@@ -930,8 +929,7 @@ whale sharks, and sea turtles tracked by satellite. Globe, Atlas.
 
 **Echolocation**
 Finding things by sending out sounds and listening for the echoes.
-Some whales and dolphins use it to find objects under water and to
-help find food.
+Certain whales and dolphins rely on it to work out what is in the water around them, and it helps them track down a meal.
 
 **Eddy**
 A current of water that goes round in a circle. In the sea,
@@ -1295,9 +1293,7 @@ One of the tiles at the top of a catalogue page, one per kind that has
 an entry, with a picture, the kind's name and its count.
 
 **Krill**
-Small shrimp-like animals of the open ocean. In the Antarctic,
-most larger animals, from fish to whales, depend on them for food,
-directly or indirectly.
+Small shrimp-like animals of the open ocean. Around Antarctica they are the food that most large animals count on, fish and whales included, whether they eat krill themselves or eat something that did.
 
 ---
 
@@ -1385,8 +1381,7 @@ detects against 1982–2011, the default, and against 1991–2020.
 No page offers the reader that choice yet (D37).
 
 **Marine snow**
-The continuous shower of mostly organic material falling from
-upper ocean to deep seafloor. Primary food source for deep-sea
+A steady fall of flakes, made mostly of matter from living things, that sinks from the upper ocean to the floor far below. Primary food source for deep-sea
 benthic communities. A major vector of the biological pump.
 
 **Maximum monthly mean**
@@ -1663,8 +1658,7 @@ Atlas panel (D17): a wreck, a reef, a vent field, a migration corridor
 (RFC-010, draft).
 
 **Plankton**
-Living things that drift with the water because they cannot swim
-well enough to move against it. Many are too small to see, but
+Living things that go where the water takes them, being too weak as swimmers to hold their own against it. Many are too small to see, but
 jellyfish can be plankton too.
 
 **Plate**

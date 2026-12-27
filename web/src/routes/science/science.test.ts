@@ -5,6 +5,8 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { storyAddress } from '#lib/address.ts';
 import { served } from '#lib/components/atlas/routes.ts';
 import Article from '#lib/components/science/Article.svelte';
+import Glossary from '#lib/components/science/Glossary.svelte';
+import ScienceTree from '#lib/components/science/ScienceTree.svelte';
 import { echoTime, pressureAt } from '#lib/components/science/instruments.ts';
 import Landing from '#lib/components/science/Landing.svelte';
 import Part from '#lib/components/science/Part.svelte';
@@ -46,16 +48,22 @@ const escaped = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<'
 const hrefs = (html: string) => [...html.matchAll(/<a[^>]*?\shref="([^"]*)"/g)].map((m) => m[1]);
 
 let landing: string;
+let tree: string;
+let glossary: string;
 const sectionPages = new Map<string, string>();
 const articlePages = new Map<string, string>();
 
 beforeAll(async () => {
 	const data = (await landingLoad({} as Parameters<typeof landingLoad>[0])) as ComponentProps<
 		typeof Landing
-	>;
+	> &
+		ComponentProps<typeof ScienceTree>;
 	landing = render(Landing, {
 		props: data
 	}).body;
+	tree = render(ScienceTree, { props: { tree: data.tree, here: '/science' } }).body;
+	const { glossaryLetters } = await import('./views.server');
+	glossary = render(Glossary, { props: { letters: glossaryLetters() } }).body;
 	for (const params of await sectionEntries()) {
 		const found = (await sectionLoad({ params } as Parameters<
 			typeof sectionLoad
@@ -71,19 +79,18 @@ beforeAll(async () => {
 }, 120_000);
 
 describe('the landing', () => {
-	it('lists the sections in the order of order.json', () => {
-		const cards = [...landing.matchAll(/class="sci-card[^"]*" href="\/science\/([^"]+)"/g)].map(
+	it('lists the sections of its tree in the order of order.json', () => {
+		const listed = [...tree.matchAll(/<\/summary>[\s\S]*?href="\/science\/([^"/]+)"/g)].map(
 			(m) => m[1]
 		);
 
-		expect(cards).toHaveLength(order.length);
-		expect(cards).toEqual(order);
+		expect(listed).toEqual(order);
 	});
 
-	it('anchors every glossary term', () => {
+	it('has a glossary page that anchors every term', () => {
 		const { terms } = read<{ terms: { id: string }[] }>(`${CONTENT}/glossary.json`);
 
-		for (const { id } of terms) expect(landing).toContain(`id="${id}"`);
+		for (const { id } of terms) expect(glossary).toContain(`id="${id}"`);
 	});
 });
 
@@ -159,7 +166,8 @@ describe('article pages', () => {
 	});
 
 	it('lead to the list of every science article', () => {
-		for (const html of [landing, ...sectionPages.values(), ...articlePages.values()])
+		// A section page has the link in its tree.
+		for (const html of [landing, tree, ...articlePages.values()])
 			expect(html).toContain('href="/science/articles"');
 	});
 
@@ -167,23 +175,26 @@ describe('article pages', () => {
 		const pages = new Set([
 			'/science',
 			'/science/articles',
+			'/science/glossary',
 			...[...sectionPages.keys()].map((id) => `/science/${id}`),
 			...full.map((a) => `/science/${a.section}/${a.id}`)
 		]);
 		let checked = 0;
-		for (const html of [landing, ...sectionPages.values(), ...articlePages.values()]) {
+		const all = [landing, tree, glossary, ...sectionPages.values(), ...articlePages.values()];
+		for (const html of all) {
 			for (const href of hrefs(html)) {
 				if (!href.startsWith('/science')) continue;
 				const [path, anchor] = href.split('#');
 				expect(pages, href).toContain(path);
-				if (anchor) expect(landing, href).toContain(`id="${anchor}"`);
+				const target = path === '/science/glossary' ? glossary : landing;
+				if (anchor) expect(target, href).toContain(`id="${anchor}"`);
 				checked += 1;
 			}
 		}
 		expect(checked).toBeGreaterThan(0);
 		for (const file of full) {
 			const links = hrefs(articlePages.get(file.id)!);
-			for (const term of file.terms ?? []) expect(links).toContain(`/science#${term}`);
+			for (const term of file.terms ?? []) expect(links).toContain(`/science/glossary#${term}`);
 			for (const other of file.more ?? []) {
 				const target = articles.get(other)!;
 				const address = `/science/${target.section}/${other}`;

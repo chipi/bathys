@@ -1,6 +1,6 @@
 # PRD-003 — Stories
 
-> **Status** · Draft v0.6 · 2026-12-25  
+> **Status** · Draft v0.7 · 2026-12-27  
 > **Sources** · BA-02 §5, ADR-002, ADR-011, the owner's decisions D5, D18, D38, D39, D90 and D102, the mock-up
 > (`web/mockup/stories-index.html`, `stories.html`)  
 > **Audiences** · curious-non-specialist, diver, student-researcher (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher)  
@@ -22,13 +22,15 @@ to end has no page that does both.
 
 ## The experience
 
-Stories opens on one featured story, with its opening line, its number of chapters and its number of sources. Under
-it are collections of stories, each with a line on what is inside, how many stories it holds and whom they are
-credited to:
-Living under the sea, on the underwater habitats drawn to one scale; The deep, on vents, trenches and the
-midnight zone; and Data stories, on the measured record, heatwaves and sea ice. A mark beside each shows how deep in
-the ocean it goes. V1 needs twelve stories across them. Cousteau's material is not a shelf of stories: it is told as
-feature articles in the Atlas. Whether a Cousteau row that leads to them stands beside the three is open (O105).
+Stories opens like an issue of a magazine. One story goes first, under its picture: the question it asks, its
+title, its opening line, how long it takes to read, its number of chapters and its number of sources. Under it each
+other story offers itself by its own question, the newest first, with a count of what its chapters found to hold and
+what stays open. Then come feature articles, the long reads about one place or animal, each led by its picture, with a
+way to all of them in the Atlas. Last are the collections, each with a line on what is inside and how many stories it
+holds: Data stories, on the measured record; Life in the sea; The deep, on vents, trenches and the midnight zone; and
+Living under the sea, on the underwater habitats. V1 needs twelve stories across them. Cousteau's material is not a
+shelf of stories: it is told as feature articles in the Atlas. Whether a Cousteau row that leads to them stands beside
+the collections is open (O105).
 
 A story is a long read. It opens on a photograph with its author named, then the title, the standfirst and the date of
 publication. A row of chapter names lets Lea jump; the hammerhead story runs from the school, through the seamount and
@@ -97,6 +99,8 @@ story in V1 has only its telling to do so. The first six of each are written to 
 
 ## Changelog
 
+- v0.7 · 2026-12-27 · Stories opens on a lead story, then the other stories by their questions, then feature articles by
+  their pictures, then the collections.
 - v0.6 · 2026-12-25 · The release gate for drafted prose is the independent scientific review (D102, ADR-018); ADR-017
   records twelve stories.
 - v0.5 · 2026-12-25 · Twelve stories in place of eighteen, and Cousteau's material as feature articles in the Atlas

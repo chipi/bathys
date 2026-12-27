@@ -1,8 +1,8 @@
 # UXS-006 — Stories: the index and the written story
 
-> **Status** · Draft v0.8 · 2026-12-27  
-> **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/stories-index.html`, `stories.html`,
-> `mockup.js`, `base.css`, `flavors.css`)  
+> **Status** · Draft v0.9 · 2026-12-27  
+> **Visual fidelity** · Drafted from textual descriptions (the index: the mock-up does not show this layout; the written
+> story was verified against the mock-up: `web/mockup/stories.html`, `mockup.js`, `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/stories · IA §url-structure · IA §shell-regions · IA §shared-tokens  
 > **Related PRD** · PRD-003  
 > **Related ADRs** · ADR-002, ADR-011, ADR-017, ADR-018  
@@ -11,13 +11,15 @@
 ## Why this UXS exists
 
 Stories is where Bathys is read from start to end. A story needs a page that keeps one column of reading and shows its
-sources while it tells.
+sources while it tells. Its front page is put together as an issue: one story goes first, and each piece offers itself
+by a question or a picture.
 
 ## Principles
 
 - One column of reading. Nothing competes with the text beside it.
 - A claim can be checked where it is made.
 - Depth is literal: a collection's mark says how deep its subject lies.
+- A story and a feature article do not look alike: a story leads with its question, an article with its picture.
 
 ## Scope
 
@@ -29,11 +31,11 @@ Boundary note · Behaviour rules belong in an RFC, not here. How the page moves 
 chapter follows the reader belong to RFC-015.
 
 Not drawn, so not specified: a collection's own page and its list of stories; the end of a story and its list of
-sources; the index while fewer than twelve stories are written; the index with its collections, four since D185.
+sources; a collection's mark on the index, which holds name, line and count only.
 
 V1 needs twelve stories (D90); six are written first (D38). Cousteau's material is told as feature articles in the
 Atlas and holds no story (D90). The mock-up still draws a Cousteau collection row; whether the index keeps it as a row
-that leads to those articles, or drops it, is open (O105), and the index's layout with three rows is not drawn. The
+that leads to those articles, or drops it, is open (O105). The
 first set has two forms, the written story of this
 contract and the feature article of UXS-001 (D39). Open: the form of the rest, decided at the reassessment (O42).
 
@@ -62,26 +64,52 @@ Dark only. Only strong turquoise is ruled out; pale mint text and dark teal-lean
 ## Layout
 
 ```text
-index (up to 1240px)            story, 960px and up
-┌──────────────────────────┐    ┌────────┬───────────────────────────┐
-│ Stories                  │    │ photo  │ Title                     │
-│ one line                 │    │ 300px  │ STORY · chapters · sources│
-│ ├─●  LABEL               │    │ credit │ standfirst · published    │
-│ │    Featured title      │    ├────────┴───────────────────────────┤
-│ │    standfirst · date   │    │ 1 name  2 name  3 name  4 name     │
-│ Collections              │    ├────────────────────────────────────┤
-│ ├─●  name                │    │          text column, 700px        │
-│ │    line · count        │    │          heading, text, note,      │
-│ │    credit              │    │          chart and caption         │
-│ …                        │    │ footer                             │
-└──────────────────────────┘    └────────────────────────────────────┘
+index (up to 1240px), 960px and up          index, below 640px
+┌──────────────────────────────────────┐    ┌──────────────────┐
+│ Stories + one line                   │    │ Stories          │
+│ ┌──────── lead picture 16:9 ───────┐ │    │ [lead picture]   │
+│ collection · question · title        │    │ question, title  │
+│ standfirst · time, chapters, sources │    │ │ [picture]      │
+│ Stories: one question each           │    │ │ question …     │
+│ │ question            [picture 220]  │    │ [tile]           │
+│ │ title, standfirst, tally           │    │ [tile]           │
+│ Feature articles: places and animals │    │ All N …          │
+│ [tile]      [tile]      [tile]       │    │ Collections      │
+│ All N feature articles               │    └──────────────────┘
+│ Collections                          │
+└──────────────────────────────────────┘
+
+story, 960px and up
+┌────────┬───────────────────────────┐
+│ photo  │ Title                     │
+│ 300px  │ STORY · chapters · sources│
+│ credit │ standfirst · published    │
+├────────┴───────────────────────────┤
+│ 1 name  2 name  3 name  4 name     │
+├────────────────────────────────────┤
+│          text column, 700px        │
+│          heading, text, note,      │
+│          chart and caption         │
+│ footer                             │
+└────────────────────────────────────┘
 ```
 
 | Region | Rule |
 |---|---|
 | Index head | Title `clamp(2.3rem, 5vw, 3.6rem)`; one line in `--muted`, at most 60 characters wide. |
-| Featured story | One link between two hairlines: the depth bar in a 70px column, then the label (collection, chapters, sources), the title at `clamp(1.8rem, 4vw, 2.8rem)`, the standfirst in `--muted` 1.1rem at most 58 characters wide, and a date stamp. |
-| Collections | Heading 1.4rem, then one link row per collection over a hairline: depth bar, name at 1.35rem, one line with the story count in `--muted`, a credit stamp. Three story collections: Living under the sea, The deep, Data stories; a Cousteau row is open (O105). Their counts add to twelve (D90); how they split is not set. The mock-up draws four rows and counts that add to eighteen. |
+| Lead | The story the order file names. Its picture at 16:9 across the page with `--radius-img`; under it the collection as a label, the question at `clamp(1.8rem, 4vw, 2.8rem)` at most 30 characters wide, the title in `--muted` 1.05rem, the standfirst in `--muted` 1.1rem at most 58 characters wide, and a stamp: "about N min · N chapters · N sources". A hairline closes it. |
+| Stories | Headed "Stories: one question each": every other story, newest publication first, stories of one day in the order file's order. A row between hairlines with the 10px depth bar at its left: the question in the display family at 1.5rem, the title small under it in `--muted`, the standfirst, the collection as a label, and the tally of the chapters' verdicts in their own words ("Holds 2 · Open 1") where a story has verdicts. The picture, 220px at 3:2, stands at the right from 720px and above the question below it. With no picture the text takes the full width: no box, no icon. |
+| Feature articles | Headed "Feature articles: places and animals": the six most recently reviewed, as feature tiles, one column below 640px, two from 640px, three from 960px; then "All N feature articles", a link to `/atlas/articles`, at least 44px high. |
+| Feature tile | The picture at 4:3 with `--radius-img`, then the kicker in mono capitals 0.7rem `--muted`, the title in the name family at 1.4rem, the standfirst and "about N min". With no picture, a 4:3 block on the ground of register 1 under a hairline, holding the depth bar, the kicker and the title large (`clamp(1.8rem, 3vw, 2.4rem)`); the standfirst stands under the block. |
+| Picture credit | Under every picture of the index, 0.7rem `--muted`: the author, licence and source of a photograph, or "Bathys illustration · CC BY 4.0". |
+| Collections | Heading 1.4rem, then one row per collection over a hairline: name at 1.35rem, one line with the story count in `--muted`. Four story collections: Data stories, Life in the sea, The deep, Living under the sea; a Cousteau row is open (O105). |
+
+Reading time is counted when the site is built, from a story's chapters or an article's text, at 200 words a minute,
+rounded up. It is no field of a record. Each item of the index is one link, on its title or question, that covers the
+whole item; a credit's own link lies above it.
+
+| Region | Rule |
+|---|---|
 | Story opening | Photo at 3:2 with `--radius-img`, its lower third fading into the ground, never wider than 300px, the credit under it in `--muted` 13px. From 960px it stands left of the title, bottom-aligned; below, above it. Title `clamp(2.4rem, 5.6vw, 4.4rem)`; a label line; standfirst 1.2rem `--muted`; a publication stamp. |
 | Chapter row | Between two hairlines, wrapping: numbered names at 0.92rem `--muted`, each at least 36px high, the number in mono 12px; the current one in `--ink`. |
 | Text column | 700px, centred, 1.15rem with a 1.7 line height; chapter headings 1.7rem with 48px above. Names of species and places are italic linked names with a kind dot; a sourced claim ends in a round 24px evidence marker. |
@@ -96,12 +124,12 @@ Static appearance per state. No timing and no transitions.
 | State | Appearance |
 |-------|------------|
 | Default | As in Layout. The first chapter is current. |
-| Hover | The featured story's title and a collection row's name turn `--accent`. A link turns `--accent`. A linked name's underline takes its kind's colour. An evidence marker fills with `--accent`. |
+| Hover | The question of the lead or of a story row, and a feature tile's title, turn `--accent`. A link turns `--accent`. A linked name's underline takes its kind's colour. An evidence marker fills with `--accent`. |
 | Active | The current chapter is in `--ink`. |
 | Focus | A 2px outline in `--accent`, offset 3px, on rows, chapter names, links and markers. |
 | Disabled | No control is drawn disabled. |
-| Loading | Not drawn. The photo's box keeps its 3:2 shape. |
-| Empty | Not drawn: a collection with no story, or no stories at all. |
+| Loading | Not drawn. A picture's box keeps its shape: 16:9, 3:2 or 4:3. |
+| Empty | Not drawn. A group of the index with nothing in it is left out. |
 | Error | Not drawn: a failed photo or chart, an address that names no story. |
 
 ## Accessibility
@@ -115,7 +143,10 @@ Static appearance per state. No timing and no transitions.
 
 ## Acceptance criteria
 
-- [ ] Every collection row shows its name, its line, its count and its credit.
+- [ ] The first story on the index is the lead; the rest descend by publication date.
+- [ ] A release lists no story and no feature article without a recorded review.
+- [ ] Every item of the index has a title link; no picture box is empty and every picture has its credit.
+- [ ] Every collection row shows its name, its line and its count.
 - [ ] A story's photo carries its author; a chart carries region, baseline and product.
 - [ ] Each chapter named in the chapter row exists in the text.
 - [ ] At release the story collections' counts add to twelve, and each count is the number of stories behind it (D90).
@@ -125,7 +156,7 @@ Static appearance per state. No timing and no transitions.
 - [ ] Neither page has a player or a control that starts a tour (D18).
 - [ ] No strong turquoise is used; pale mint text and dark teal-leaning grounds stay (D46).
 - [ ] No console errors, and no horizontal scroll at 390px.
-- [ ] Each of the eight states above that is drawn matches the mock-up.
+- [ ] Each of the eight states above that is drawn on a story's page matches the mock-up.
 
 ## As built
 
@@ -139,6 +170,9 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.9 · 2026-12-27 · The index as an issue: a lead with its picture across the page, question-led rows, the six newest
+  feature articles as picture tiles with a link to all of them, reading time and verdict tallies. The mock-up does not
+  show this layout; Visual fidelity changed for the index.
 - v0.8 · 2026-12-27 · At the end of a story, "Cite this page": title, Bathys, address and the day reviewed, as selectable text (UXS-007).
 - v0.7 · 2026-12-26 · A fourth collection, "Life in the sea" (D185).
 - v0.6 · 2026-12-26 · "As built": where Part 1's pages differ. The contract is unchanged.

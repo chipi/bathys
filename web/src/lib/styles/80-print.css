@@ -20,7 +20,8 @@
 	.cp-lens,
 	.cp-head button,
 	.s-chapters,
-	.sci-rail {
+	.sci-side,
+	.sci-contents {
 		display: none !important;
 	}
 
@@ -95,6 +96,7 @@
 		display: block !important;
 	}
 
+	.sci-frame,
 	.sa-cols {
 		display: block !important;
 	}

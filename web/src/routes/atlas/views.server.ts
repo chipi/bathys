@@ -1,5 +1,6 @@
 import { entryAddress, featureAddress } from '#lib/address.ts';
 import { BAND_HEIGHTS, bandPosition, metresOf, spread } from '#lib/components/atlas/depth.ts';
+import { plateId } from '#lib/components/atlas/groups.ts';
 import { kindOf, subkind, type CatalogueKind } from '#lib/components/atlas/kinds.ts';
 import { served } from '#lib/components/atlas/routes.ts';
 import type {
@@ -16,6 +17,7 @@ import type {
 import { cardsOf, linksOf, listEntries, type Link } from '#lib/server/catalogue.ts';
 import { content, type Content, type Entry } from '#lib/server/content.ts';
 import { featureArticles } from '#lib/server/editorial.ts';
+import { nearestView } from '#lib/globe/labels.ts';
 import { graphic, picture, type Graphic, type Picture } from '#lib/server/media.ts';
 import { release } from '#lib/server/release.ts';
 import { NO_ENTRY } from '#lib/strings/todo.ts';
@@ -39,6 +41,8 @@ export interface FullEntry extends Entry {
 	sensitive?: string;
 	where?: string;
 	scientific_name?: { value: string };
+	position?: { lon: number; lat: number };
+	start_year?: { year: number };
 	story?: {
 		art?: { path: string; alt: string; credit: string };
 		beats?: { when: string; title: string; text: string }[];
@@ -106,8 +110,7 @@ export function pictureId(kind: CatalogueKind, entry: FullEntry): string | undef
 	return entry.pic ?? (kind === 'asset' ? entry.id : entry.gallery?.[0]);
 }
 
-export function frameOf(kind: CatalogueKind, entry: FullEntry): Frame {
-	const id = pictureId(kind, entry);
+export function frameOf(kind: CatalogueKind, entry: FullEntry, id = pictureId(kind, entry)): Frame {
 	const found = id ? record(id) : undefined;
 	if (found) {
 		if (!found.src) return null;
@@ -200,9 +203,44 @@ function catalogueCardsOf(kind: CatalogueKind): CardData[] {
 			colour: operator?.colour ?? NEUTRAL,
 			...(operator && { operator }),
 			...(depth !== undefined && { depth, depthNote: entry.depthNote }),
-			frame: frameOf(kind, entry)
+			frame: frameOf(kind, entry),
+			...firstViewOf(kind, entry, depth)
 		};
 	});
+}
+
+// What a kind's first view adds to its card: only what the record holds.
+function firstViewOf(kind: CatalogueKind, entry: FullEntry, depth?: number): Partial<CardData> {
+	const fact = (key: string) => {
+		const found = entry.facts.find((f) => f.key === key);
+		return found && pair(found);
+	};
+	if (kind === 'place') {
+		const metres = entry.depth_m ?? depth;
+		return {
+			...(entry.position && { side: nearestView(entry.position.lon, entry.position.lat) }),
+			where: entry.where,
+			depthText: fact('depth')?.[1] ?? (metres === undefined ? undefined : atlas.metres(metres))
+		};
+	}
+	if (kind === 'species') {
+		const plate = plateId(entry.gallery);
+		const frame = plate ? frameOf(kind, entry, plate) : null;
+		return {
+			latin: entry.scientific_name?.value,
+			...(frame?.type === 'picture' && { plate: frame }),
+			standing: fact('iucn') ?? fact('status'),
+			// A ray is measured across.
+			length: fact('length') ?? fact('width')
+		};
+	}
+	if (kind === 'mission') {
+		return {
+			startYear: entry.start_year?.year,
+			...(entry.lede !== NO_ENTRY && { lede: entry.lede })
+		};
+	}
+	return kind === 'organization' ? { short: entry.short } : {};
 }
 
 export const tilesOf = (kind: CatalogueKind) => once(() => tilesOfOf(kind));

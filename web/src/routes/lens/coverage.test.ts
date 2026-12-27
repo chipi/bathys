@@ -116,7 +116,6 @@ const ROUTES: Route[] = [
 		load: 'atlas/articles/+page.server.ts',
 		address: () => '/atlas/articles'
 	},
-	{ page: 'contents/+page.svelte', load: 'contents/+page.server.ts', address: () => '/contents' },
 	{ page: 'data/+page.svelte', address: () => '/data' },
 	{ page: 'credits/+page.svelte', load: 'credits/+page.server.ts', address: () => '/credits' },
 	{ page: 'colophon/+page.svelte', load: 'colophon/+page.server.ts', address: () => '/colophon' },

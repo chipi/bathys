@@ -1,3 +1,4 @@
+import type { Credit } from '#lib/components/feature/types.ts';
 import type { Exhibit, Verdict } from '#lib/server/editorial.ts';
 
 export type { Exhibit, Verdict };
@@ -33,4 +34,28 @@ export interface Note {
 	observed: string;
 	sourceText: string;
 	sources: Source[];
+}
+
+export interface Shot {
+	src: string;
+	alt: string;
+	credit: Credit | null;
+	// A drawing of ours carries no author: its credit is ours.
+	own: boolean;
+	focal?: [number, number];
+}
+
+export interface Tally {
+	word: string;
+	count: number;
+}
+
+export interface Row {
+	href: string;
+	title: string;
+	question: string;
+	dek: string;
+	collection: string;
+	tally: Tally[];
+	picture?: Shot;
 }

@@ -1,6 +1,6 @@
 # UXS-003 — The shell and the Science Lens
 
-> **Status** · Draft v0.14 · 2026-12-27  
+> **Status** · Draft v0.15 · 2026-12-27  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/mockup.js`, `base.css`, `flavors.css`,
 > read on the pages of `web/mockup/`)  
 > **IA anchor** · IA §topbar-patterns/global-bar · IA §topbar-patterns/mobile-bottom-bar · IA §shell-regions ·
@@ -131,7 +131,7 @@ sentence about sample figures is not part of the product.
 | Region | Rule |
 |---|---|
 | Not found | In a readable column: the title "Not found", one line, a primary button "Search Bathys" that opens the search dialog, then links to the six surfaces and to "Every science article", each at least 44px high, then "Go to Home". |
-| On paper | Black on white. The bars, the footer, the scrim, the tabs of a panel and the chapter and section rails are left out, the columns of a science article become one, every section of an entry's panel stands, and a drawing made by the page keeps its own dark ground. |
+| On paper | Black on white. The bars, the footer, the scrim, the tabs of a panel and the chapter rails and the tree of Science are left out, the columns of a science article become one, every section of an entry's panel stands, and a drawing made by the page keeps its own dark ground. |
 
 ### The Science Lens
 
@@ -296,6 +296,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.15 · 2026-12-27 · On paper the tree of Science is left out, as the rail of sections was.
 - v0.14 · 2026-12-27 · The not-found page offers the search, the surfaces and the list of science articles; what a printed page leaves out and keeps.
 - v0.13 · 2026-12-27 · The share button and its note, in the top bar and in an entry panel's head (RFC-020).
   The search button's 200px starts at 1024px, to make room. Checked on built pages at 1440, 900 and 390px, not
