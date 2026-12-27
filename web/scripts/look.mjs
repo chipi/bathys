@@ -143,6 +143,8 @@ async function stop(child) {
 async function main() {
 	const asked = parse(process.argv.slice(2));
 	const out = outFolder(process.env.LOOK_OUT);
+	// The browser is installed at the repository's root: a type check of web/ alone does not find it.
+	// @ts-ignore
 	const { chromium } = await import('@playwright/test');
 	mkdirSync(out, { recursive: true });
 	const port = await freePort();
@@ -166,11 +168,12 @@ async function main() {
 				});
 				const page = await context.newPage();
 				/** @type {string[]} */
+				/** @type {string[]} */
 				const errors = [];
-				page.on('console', (message) => {
+				page.on('console', (/** @type {any} */ message) => {
 					if (message.type() === 'error') errors.push(message.text());
 				});
-				page.on('pageerror', (error) => errors.push(error.message));
+				page.on('pageerror', (/** @type {any} */ error) => errors.push(error.message));
 				console.log(`page ${path} at ${width}`);
 				try {
 					const response = await page.goto(base + path, { waitUntil: 'load', timeout: 120_000 });
