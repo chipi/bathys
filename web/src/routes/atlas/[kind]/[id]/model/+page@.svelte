@@ -1,15 +1,40 @@
 <script lang="ts">
 	import ModelAbout from '#lib/components/model/ModelAbout.svelte';
 	import ModelStage from '#lib/components/model/ModelStage.svelte';
+	import PartCard from '#lib/components/model/PartCard.svelte';
 	import PartsList from '#lib/components/model/PartsList.svelte';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import Cite from '#lib/components/ui/Cite.svelte';
-	import { modelAddress } from '#lib/address.ts';
+	import { modelAddress, modelDataAddress } from '#lib/address.ts';
 	import { model as words } from '#lib/strings/model.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
 	const view = $derived(data.view);
+
+	let selected = $state<string | null>(null);
+	let drawn = $state<HTMLElement>();
+	// What had the focus before the card was opened from the list, so that closing gives it back.
+	let from: HTMLElement | null = null;
+	const part = $derived(
+		view.systems.flatMap((system) => system.parts).find((one) => one.id === selected)
+	);
+
+	function show(id: string) {
+		from = document.activeElement as HTMLElement;
+		selected = id;
+		const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		drawn?.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
+	}
+
+	function close() {
+		selected = null;
+		from?.focus();
+		from = null;
+	}
+
+	// The list offers to show a part only once there is a model to show it on.
+	let ready = $state(false);
 </script>
 
 <PageHead
@@ -30,11 +55,27 @@
 		</p>
 	</header>
 
-	{#key view.id}
-		<ModelStage name={view.name} still={view.still} />
-	{/key}
+	<div bind:this={drawn} class="mv-drawn">
+		{#key view.id}
+			<ModelStage
+				name={view.name}
+				line={view.line}
+				still={view.still}
+				dataHref={modelDataAddress(view.id)}
+				presets={view.presets}
+				legend={view.legend}
+				bind:selected
+				bind:ready
+				card={part ? chosen : undefined}
+			/>
+		{/key}
+	</div>
 
-	<PartsList systems={view.systems} />
+	{#snippet chosen()}
+		<PartCard part={part!} onclose={close} />
+	{/snippet}
+
+	<PartsList systems={view.systems} {selected} onshow={ready ? show : undefined} />
 	<ModelAbout
 		title={view.aboutTitle}
 		paragraphs={view.about}
@@ -61,6 +102,9 @@
 	p {
 		margin: 0 0 6px;
 		max-inline-size: 72ch;
+	}
+	.mv-drawn {
+		scroll-margin-block-start: 72px;
 	}
 	.mv-config {
 		color: var(--muted);

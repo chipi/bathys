@@ -30,6 +30,7 @@
     "@sveltejs/kit": "3.7.0",
     "@sveltejs/vite-plugin-svelte": "7.4.0",
     "@types/node": "24.19.5",
+    "@types/three": "0.164.1",
     "ajv": "8.20.0",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
@@ -46,6 +47,7 @@
   },
   "dependencies": {
     "@sentry/browser": "11.29.0",
-    "cesium": "1.148.1"
+    "cesium": "1.148.1",
+    "three": "0.164.1"
   }
 }

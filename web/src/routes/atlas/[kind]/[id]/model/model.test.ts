@@ -64,7 +64,7 @@ describe('the model page', () => {
 	it('holds every part and every source without a script', async () => {
 		for (const model of models) {
 			const data = await loaded(model.id);
-			const html = render(Page, { props: { data: data as never, params: {} as never } }).body;
+			const html = render(Page, { props: { data } as never }).body;
 
 			expect(html).toContain('data-state="still"');
 			for (const part of model.parts) {

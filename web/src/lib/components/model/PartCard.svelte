@@ -1,0 +1,115 @@
+<script lang="ts">
+	import type { PartView } from '#lib/model/types.ts';
+	import { CONFIDENCE_COLOURS } from '#lib/model/confidence.ts';
+	import { model as words } from '#lib/strings/model.ts';
+
+	let { part, onclose }: { part: PartView; onclose: () => void } = $props();
+
+	const card = words.card;
+	const rows = $derived(
+		[
+			[card.size, part.size],
+			part.count > 1 && [card.count, String(part.count)],
+			[card.material, part.material ?? card.noMaterial],
+			part.finish && [card.finish, part.finish],
+			part.partOf && [card.partOf, part.partOf],
+			part.madeWith > 0 && [card.madeWith, card.smaller(part.madeWith)],
+			part.reason && [card.notDrawn, part.reason]
+		].filter((row): row is string[] => !!row)
+	);
+</script>
+
+<aside class="mv-card" aria-label={card.label}>
+	<button type="button" class="mv-close" aria-label={card.close} onclick={onclose}>×</button>
+	<h2>{part.name}</h2>
+	<p>{part.does}</p>
+	{#if part.reading}<p class="mv-basis">{card.reading}</p>{/if}
+	{#if part.mount}<p class="mv-basis">{card.mount}</p>{/if}
+	<dl>
+		<dt>{card.confidence}</dt>
+		<dd>
+			<span class="mv-dot" style:background={CONFIDENCE_COLOURS[part.confidence]}></span>
+			{words.confidence[part.confidence]}
+		</dd>
+		{#each rows as [label, value] (label)}
+			<dt>{label}</dt>
+			<dd>{value}</dd>
+		{/each}
+	</dl>
+	<details open>
+		<summary>{card.accuracyHeading}</summary>
+		<p>{part.doesSources ? card.does(part.doesSources) : card.doesReading}</p>
+		<p>{part.sizeSources ? card.sizeAndPlace(part.sizeSources) : card.noSizeSource}</p>
+		<p>{card.accuracy(part.accuracy)}</p>
+		{#if part.note}<p>{part.note}</p>{/if}
+		{#if part.invented}<p>{card.invented(part.invented)}</p>{/if}
+	</details>
+</aside>
+
+<style>
+	.mv-card {
+		position: relative;
+		overflow-y: auto;
+		background: var(--drawer-bg);
+		border: 1px solid var(--rule);
+		border-radius: var(--radius-img);
+		padding: 16px 18px;
+		font-size: 0.9rem;
+	}
+	h2 {
+		font-size: 1.35rem;
+		margin-block: 0 8px;
+		padding-inline-end: 44px;
+	}
+	.mv-close {
+		position: absolute;
+		inset-block-start: 6px;
+		inset-inline-end: 6px;
+		inline-size: 44px;
+		block-size: 44px;
+		border: 1px solid var(--rule);
+		border-radius: 10px;
+		background: transparent;
+		color: var(--ink);
+		font-size: 1.3rem;
+		cursor: pointer;
+	}
+	p {
+		margin: 0 0 8px;
+	}
+	.mv-basis {
+		color: var(--muted);
+	}
+	dl {
+		display: grid;
+		grid-template-columns: 6.5rem minmax(0, 1fr);
+		margin: 8px 0;
+		border-block-start: 1px solid var(--rule);
+	}
+	dt,
+	dd {
+		margin: 0;
+		padding-block: 6px;
+		border-block-end: 1px solid var(--rule);
+	}
+	dt {
+		color: var(--muted);
+	}
+	.mv-dot {
+		display: inline-block;
+		inline-size: 8px;
+		block-size: 8px;
+		margin-inline-end: 6px;
+		border-radius: 50%;
+	}
+	details {
+		color: var(--muted);
+		font-size: 0.82rem;
+		overflow-wrap: anywhere;
+	}
+	summary {
+		cursor: pointer;
+		color: var(--ink);
+		margin-block-end: 6px;
+	}
+</style>
