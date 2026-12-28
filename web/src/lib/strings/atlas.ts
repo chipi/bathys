@@ -99,7 +99,8 @@ export const atlas = {
 				whale: ['Whales', 'whale'],
 				seal: ['Seals and sea lions', 'seal or sea lion'],
 				bird: ['Seabirds', 'seabird'],
-				reptile: ['Reptiles', 'reptile']
+				reptile: ['Reptiles', 'reptile'],
+				invertebrate: ['Invertebrates', 'invertebrate']
 			}
 		},
 		asset: {

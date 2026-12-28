@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.60 · 2026-12-28  
+> **Status** · v0.61 · 2026-12-28  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -1225,7 +1225,7 @@ page or register row (D263).
 
 As built (`species.schema.json`; 7 files). Curated cards only: one for each
 species an article, place or story names. `kind` is `fish`, `shark`, `ray`,
-`whale`, `seal`, `bird` or `reptile`. `scientific_name` carries its own sources and is shown beside the
+`whale`, `seal`, `bird`, `reptile` or `invertebrate`. `scientific_name` carries its own sources and is shown beside the
 animal's name (D53); each of the seven names a source. A
 species keeps its own copy of the facts it shares with a place, with their
 sources (D101), and states `lives_at` to a place. Its feature articles are
@@ -2025,6 +2025,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.61 · 2026-12-28 · §contracts/data-dictionary: a species may be of kind `invertebrate` (krill, squid, corals),
+  beside the seven kinds it had.
 - v0.60 · 2026-12-28 · §contracts/route-table and §contracts/data-dictionary: route 1 serves the count of Argo
   floats of the last 30 days, from the table `ocean_float_count`; the counts of tables and revisions. The platform's
   data jobs are no longer called unbuilt: §contracts/scheduled-jobs, §components and §stack say that `argo.index`

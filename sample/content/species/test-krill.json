@@ -1,0 +1,36 @@
+{
+	"id": "test-krill",
+	"name": "Test Krill",
+	"kind": "invertebrate",
+	"curio": "A made-up curiosity about Test Krill.",
+	"lede": "A made-up krill.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [],
+	"type": "Krill",
+	"scientific_name": {
+		"value": "Krillus exemplaris",
+		"sources": [
+			"s1"
+		]
+	}
+}
