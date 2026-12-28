@@ -12,6 +12,9 @@ export type Frame =
 			source?: string;
 			// A drawing of its kind stands where the entry has no picture of its own.
 			standIn?: true;
+			// A drawing, and what its record says under it.
+			drawn?: true;
+			note?: string;
 	  }
 	| { type: 'art'; icon: string; alt: string }
 	| null;
@@ -72,6 +75,8 @@ export interface Shot {
 	source?: string;
 	// A drawing's, for the frames that crop it.
 	focal?: [number, number];
+	drawn?: true;
+	note?: string;
 }
 
 export interface LinkItem {

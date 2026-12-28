@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { atlas, globe } from '#lib/strings/index.ts';
+	import DrawnTag from './DrawnTag.svelte';
 	import { bySide } from './groups.ts';
 	import { subkind } from './kinds.ts';
 	import Shot from './Shot.svelte';
@@ -46,6 +47,7 @@
 						<span class="kind">{subkind('place', card.subkind).one}</span>
 						{#if card.where}<span class="where">{card.where}</span>{/if}
 						{#if card.depthText}<span class="depth">{card.depthText}</span>{/if}
+						<DrawnTag frame={card.frame} />
 					</span>
 				</a>
 			{/each}

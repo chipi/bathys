@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.58 · 2026-12-28  
+> **Status** · v0.59 · 2026-12-28  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -159,7 +159,7 @@ the query: an id is of one baseline, and `counterpart_id` leads to the other's.
 | Pulse, heatwaves (`pulse/ShareNow.svelte`, `pulse/SeriesChart.svelte`) | Route 1; route 2, `heatwave_area_share` | The share a week back with its baseline, and its days over the chart's range | The yearly means are served and not drawn |
 | Pulse, strong areas (`pulse/StrongAreas.svelte`) | Route 4, open marine heatwaves | The areas alive on the shown day, largest first: the ocean region of its centre, the centre, since when, days, peak area and category, each leading to its event page; a line that moderate heatwaves are not listed | A map of the areas |
 | An event's page (`atlas/EventView.svelte`, `atlas/EventDays.svelte`) | Route 5 | The ocean region of its centre, place, since, last day or still going, days, peak area, category, peak warmth, centre, baseline, method version, state and source; day by day, the area and the strongest category of its squares, an open event drawn to the shown day; the baseline switch, which leads to the counterpart or says that there is none | Verification and corrections |
-| "See it now" of a science article (`science/SeeItNow.svelte`) | Route 1, only for a row whose label is exactly one of three: the temperature, the anomaly and the share of the ocean in a marine heatwave, 60°S to 60°N | Those three figures | Every other row is marked unavailable, with no value, and is a TODO of category data |
+| "See it now" of a science article (`science/SeeItNow.svelte`) | Route 1, only for a row whose label is exactly one of five: the temperature, the anomaly and the share of the ocean in a marine heatwave, 60°S to 60°N; the temperature off northern California; the anomaly off central Peru | Those five figures; under a coastal one, its area, how the coast is taken and, for Peru, that the box is not NOAA's Niño 1+2 region | Every other row is marked unavailable, with no value, and is a TODO of category data |
 
 The two figures of a block are one `ui/LiveFigure.svelte` each, and they and the
 chart show:
@@ -602,9 +602,9 @@ part of a page that is served from files has no route: articles,
 Science, glossary, Atlas card text, pictures and links between curated
 entries, species cards, stories, organizations, the Lab, Credits, Colophon
 and Library. One block of a science article is the exception: the figures of
-"See it now" are filled at run time (D63). The first one the mock-up shows, the
-share of ocean area in a marine heatwave, is route 1's figure
-`heatwave_area_share`; the article's block does not read it yet.
+"See it now" are filled at run time (D63), all from route 1: the figures of the
+global band, the share of ocean area in a marine heatwave and the two coastal
+figures (§contracts/route-table, "The coastal figures").
 
 Rules for every route:
 
@@ -690,7 +690,7 @@ What the served routes share (run, steps 6 and 9; route 25 as the code has it):
 
 | # | Parameters | Response fields |
 |---|---|---|
-| 1 | `baseline`? | Served: `baseline` string; `figures[]`: `key` (`sst`, `sst_anomaly`, `heatwave_area_share`) string, `value` number?, `unit` string, `baseline` string? (the period the value is measured against, `1971-2000` for the anomaly, null for the temperature), `delta` number?, `delta_basis` (`week`)?, `err` number?, `as_of` date?, `state` string, `dataset_id` string, `evidence_id` int[] (the value's record, then that of the day seven days earlier when there is a `delta`); `evidence[]`. A figure with no cleared source is left out (D19). `heatwave_area_share` is the share of the area from 60° S to 60° N in a marine heatwave under `baseline`, in `%`, on the day a week before the newest detected one; `events_open` int? counts the strong areas alive on that day. Proposed, not served: the keys `bleaching_alerts` and `arctic_ice_extent`, `delta_basis` `climatology` |
+| 1 | `baseline`? | Served: `baseline` string; `figures[]`: `key` (`sst`, `sst_anomaly`, `heatwave_area_share`, `sst_california_coast`, `sst_anomaly_peru_coast`) string, `value` number?, `unit` string, `baseline` string? (the period the value is measured against, `1971-2000` for the anomaly, null for the temperature), `delta` number?, `delta_basis` (`week`)?, `err` number?, `as_of` date?, `state` string, `dataset_id` string, `evidence_id` int[] (the value's record, then that of the day seven days earlier when there is a `delta`); `evidence[]`. A figure with no cleared source is left out (D19). `heatwave_area_share` is the share of the area from 60° S to 60° N in a marine heatwave under `baseline`, in `%`, on the day a week before the newest detected one; `events_open` int? counts the strong areas alive on that day. `sst_california_coast` and `sst_anomaly_peru_coast` are the coastal figures (below), absent when not held. Proposed, not served: the keys `bleaching_alerts` and `arctic_ice_extent`, `delta_basis` `climatology` |
 | 2 | path `series_id` (`sst_global`, `sst_anomaly_global`, `heatwave_area_share`); `from` date?, `to` date?; `baseline`? (the share's) | `series_id` string, `variable` (`sst`, `anom`) string, `unit` string, `climatology` string? (null for the temperature), `step` (`day` or `month`), `state` string, `points[]`: `day` date, `value` number, `err` number?, `product_state` string?, `evidence_id` int, `days` int (a month's point only: the days its value is the mean of); `evidence[]`. Without `to`, the window ends at the newest day held; without `from`, it is the 365 days that end at `to`. A window of at most 366 days has one value a day, a longer one a stored value for each calendar month it touches, dated its first day and covering the whole month held. `heatwave_area_share` has `unit` `%` and `climatology` the baseline; it ends on the day a week before the newest detected one; a month is the mean of its days; it alone has `years[]`: `year` int, `value` number (the mean daily share of the year's detected days, to the newest), `days` int, `last_day` date, `product_state` string, `evidence_id` int. A mean carries the evidence of its last day |
 | 4 | `status` (`open` or `all`)?, `kind`?, `day` date?, `baseline`? | `baseline` string, `state` string, `count` int, `truncated` bool, `open_on` date? (with `status` `open` once a day is detected), `events[]`: `id` string, `baseline` string? (null for an event that no heatwave baseline applies to), `kind` (`marine_heatwave`, `bleaching_alert`, `tropical_cyclone`), `region_id` string?, `region_name` string? (the ocean region the centre lies in: the seas and oceans of IHO S-23 by name, in rectangles of Bathys's own, no file of outlines; null with no position), `place_id` string?, `lon` number, `lat` number, `since` date, `until` date?, `day_count` int? (of an open heatwave, to its last day in the event), `area_km2` number? (the largest it has been), `severity_level` int?, `status` (`detected`, `confirmed`, `retracted`), `evidence_id` int. A marine heatwave is open when it is alive on the shown day: `day`, else the day a week before the newest detected one; any other kind is open while it has no `until`. The largest `area_km2` first |
 | 5 | path `event_id`; `baseline`? | Served: `id` string, `baseline` string?, `kind` string, `region_id` string?, `place_id` string?, `lon` number?, `lat` number?, `since` date, `until` date?, `day_count` int? (of an open event, to its last day in the event), `severity_level` int?, `status` string, `evidence_id` int, `state` string, `counterpart_id` string? (the event under the other baseline; RFC-014), `peak_anomaly` number?, `peak_day` date?, `area_km2` number?, `method_version` string, `merged_into` string?, `split_from` string?, `evidence[]`. Also served: `region_name` string? (the ocean region the centre lies in; null with no position), `shown_day` date? (a week before the newest detected day; null with nothing detected), `as_of` date?, `climatology_evidence_id` int?, and `days[]` from 2020, the lead-in first: `day` date, `anomaly` number, `threshold` number, `err` number?, `in_event` bool, `area_km2` number? (null in the lead-in), `category` int? (1 to 4, the highest of any sea square of the area that day, read from detection's day grids; null where they hold none), `evidence_id` int. Proposed, not served, as their tables do not exist: `verification[]`: `at` date, `status` string, `source` string?; `corrections[]`: `at` date, `field` string, `old` string, `new` string, `reason` string |
@@ -733,6 +733,30 @@ For routes 10 and 11, proposed (RFC-002) and built for neither: below a zoom tha
 measurement sets, `cells[]` is given in place of the records, each
 `lat0` number, `lon0` number, `cell_deg` number, `count` int,
 `evidence_id` int[].
+
+#### The coastal figures
+
+Route 1 works out two figures from the day files when it is asked, as route 7
+reads a place. No table holds them and no job makes them.
+
+| Key | Value | Box, sea cells only | Distance from the coast | Baseline |
+|---|---|---|---|---|
+| `sst_california_coast` | Sea surface temperature | 38° N to 42° N, 130° W to 122.5° W | 100 km | none |
+| `sst_anomaly_peru_coast` | The provider's anomaly, `anom` of the day file | 10° S to 15° S, 85° W to 74° W | 200 km | `1971-2000`, NOAA's climatology |
+
+A cell is in a region when its centre lies in the box and within the distance
+of the centre of a land cell of the day file's own mask. The longitudes hold the
+Pacific side of each coast. The value is the mean over the cells that hold one,
+each weighted by the cosine of its latitude, and `err` is the same mean of the
+cells' error estimates. `as_of` is the newest day file held, held as route 26
+holds a day, and `delta` is against the day file seven days before, absent when
+that one is not held. `evidence_id` names the records of those day files, whose
+`product_state` says whether a day is preliminary. `state` is RFC-001's rule for
+daily sources, asking the runs of the jobs that write day files. A figure is
+absent from `figures[]`, never zero, when no day file with its evidence is held,
+the dataset is not cleared or the region has no value on the day. A day file
+that cannot be read makes the whole route answer 503. The coast rule is not a
+locked decision (RFC-015, open question 9).
 
 #### Waiting for a source
 
@@ -873,7 +897,7 @@ and every other column is not null. A proposed table's row is a proposal.
 | `ocean_dataset` | **`provider`, `dataset_id`** (text), `title`, `doi`, `landing_url`, `licence_url`, `show_basis`, `cadence` (text?), `licence`, `credit_text`, `short_name` (text), `show` (text, `yes`, `conditional`, `no` or `to_verify`, default `to_verify`) |
 | `ocean_observation` | **`obs_date`** (date), **`cell_id`** (text, south-west corner, `+10-030`), `lat0`, `lon0` (smallint), `sst_mean` (float), `anom_mean` (float?), `n_valid` (int), `coverage` (float), `evidence_id` (int). A day's rows are replaced in one transaction, so every row of a day names one file, and a final day is never replaced by a preliminary file. `err_mean` (float?; D36; the name is RFC-003's) is the mean of the source's error estimate over the cell's points, null where none is held. Proposed and not built: the minimum, maximum and maximum anomaly that BA-04 §14.3.1 lists |
 | `ocean_region` | **`region_id`** (text), `scheme`, `code`, `name` (text; a provider's name, or Bathys's own for `scheme` `bathys`), `geometry` (json, GeoJSON), `min_lon`, `min_lat`, `max_lon`, `max_lat` (float), `evidence_id` (int?; null for a region Bathys defines itself) |
-| `ocean_region_value` | **`region_id`**, **`day`** (date; the first of the month for a month), **`step`** (`day` or `month`), **`variable`** (text, `sst` or `anom`; `heatwave_area_share` proposed), **`baseline`** (text; the heatwave baseline of a value that depends on one, D37; empty otherwise), `mean`, `min`, `max` (float?), `coverage` (float?), `err_mean` (float?, D36), `product_state` (text?), `days` (smallint, the days the row is made from, 1 for a day), `evidence_id` (int). The evidence is no part of the key: a day's row names its day file's record, a month's the record of its manifest (§contracts/evidence-record), and a rebuild replaces the row and keeps the older record. Over the band, the mean and `err_mean` weigh each cell by the cosine of its latitude; `err_mean` is the mean of the cells' estimates, an upper bound and not the error of the mean (RFC-003 §2), and the anomaly's is the temperature's. `coverage` is the share of the band's 508,178 sea cells that hold a value. A month is the mean of its daily values and the least and greatest of its daily ones. The anomaly is the provider's own (1971-2000). No `is_current` column: nothing keeps a superseded row |
+| `ocean_region_value` | **`region_id`**, **`day`** (date; the first of the month for a month), **`step`** (`day` or `month`), **`variable`** (text, `sst` or `anom`; `heatwave_area_share` proposed), **`baseline`** (text; the heatwave baseline of a value that depends on one, D37; empty otherwise), `mean`, `min`, `max` (float?), `coverage` (float?), `err_mean` (float?, D36), `product_state` (text?), `days` (smallint, the days the row is made from, 1 for a day), `evidence_id` (int). The evidence is no part of the key: a day's row names its day file's record, a month's the record of its manifest (§contracts/evidence-record), and a rebuild replaces the row and keeps the older record. Over the band, the mean and `err_mean` weigh each cell by the cosine of its latitude; `err_mean` is the mean of the cells' estimates, an upper bound and not the error of the mean (RFC-003 §2), and the anomaly's is the temperature's. `coverage` is the share of the band's 508,178 sea cells that hold a value. A month is the mean of its daily values and the least and greatest of its daily ones. The anomaly is the provider's own (1971-2000). No `is_current` column: nothing keeps a superseded row. The coastal figures of route 1 are rows of no table: their two regions are in `regions.py` and their values are worked out from the day files (§contracts/route-table) |
 | `ocean_event` | **`baseline`** (text; empty where no heatwave baseline applies, D37), **`event_id`** (text, unique across baselines), `kind` (text), `region_id` (text?), `other_region_ids` (json?), `started_on` (date), `ended_on` (date?), `severity_level` (smallint?), `status` (text), `peak_anomaly` (float?), `peak_on` (date?), `area_km2`, `lon`, `lat`, `min_lon`, `min_lat`, `max_lon`, `max_lat` (float?), `merged_into`, `split_from`, `counterpart_id` (text?), `method_version` (text), `evidence_id` (int). Proposed (RFC-014): the region is a name, not part of the key, `counterpart_id` is the event under the other baseline, and ids are assigned once, in lower-case letters, digits and hyphens; no job assigns any yet |
 | `ocean_event_day` | **`event_id`**, **`day`**, `anomaly`, `threshold` (float), `in_event` (bool; false in the lead-in), `area_km2` (float?), `err_mean` (float?, D36), `evidence_id` |
 | `ocean_climatology` | **`method_version`**, **`baseline`** (text, D37), **`doy`** (smallint, 1 to 366 in a leap year's numbering, so 29 February is 60), `percentile` (smallint), `file_name`, `sha256` (text; the smoothed grids that detection reads), `unsmoothed_file_name`, `unsmoothed_sha256` (text?; the grids before smoothing, null for day 60, which has none), `built_at` (timestamptz), `evidence_id` (int). One row holds both stages, so the key stays one day of one baseline and another smoothing width rewrites only the smoothed pair |
@@ -1913,7 +1937,7 @@ used.
 | RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.10 | ADR (pending) | Part 1, the static site | none |
 | RFC-013 | Translation at build time | Draft v0.5 | ADR (pending) | After V1 | none |
 | RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.15 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
-| RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.13 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
+| RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.14 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-016 | Development and operations | Draft v0.12 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.8 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
@@ -1980,6 +2004,9 @@ RFC row here.
 
 ## Changelog
 
+- v0.59 · 2026-12-28 · §contracts/route-table: route 1 serves two coastal figures, the temperature off northern
+  California and the anomaly off central Peru, worked out from the day files; §contracts/data-dictionary says that
+  no table holds them; §components/web-app: "See it now" reads them. `map`: RFC-015 v0.14.
 - v0.58 · 2026-12-28 · §contracts/curated-files: a graphics record may carry `focal`.
 - v0.57 · 2026-12-28 · §contracts/curated-files: a person may be the operator of an asset or a mission
   (`person_operators`, D263). `map`: RFC-004 v0.13.

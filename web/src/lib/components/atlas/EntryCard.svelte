@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { atlas } from '#lib/strings/index.ts';
+	import DrawnTag from './DrawnTag.svelte';
 	import Shot from './Shot.svelte';
 	import type { CardData } from './types.ts';
 
@@ -21,6 +22,7 @@
 		sizes="(max-width: 599px) 92vw, 380px"
 	/>
 	<span class="cat-body">
+		<DrawnTag frame={card.frame} />
 		<span class="cat-title"><b>{card.name}</b><em>{card.years}</em></span>
 		<span class="cat-chips">
 			{#if card.operator}<span class="cat-org">{card.operator.short}</span>{/if}

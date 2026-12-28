@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.23 · 2026-12-28  
+> **Status** · Draft v0.24 · 2026-12-28  
 > **Visual fidelity** · Drafted from textual descriptions. The mock-up no longer shows the way in: it draws the
 > landing with section cards and the glossary, and a rail of pills, and the tree of Science is not drawn in it. The
 > science section's 101 and rows and the science article's own parts were verified against the prototype (the mock-up:
@@ -326,13 +326,16 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 - A science article's title still to be written is named without a link; a release names none (ADR-019).
 - A row's thumbnail of a photograph keeps its focal point in view; the thumbnail carries no credit, and the Credits page lists
   the photograph.
-- "See it now" fills its two sea surface temperature rows and its heatwave share row from route 1 in the browser;
-  every other row is marked unavailable. No sample figure is shown.
+- "See it now" fills its two global sea surface temperature rows, its heatwave share row and its two coastal rows
+  (off northern California and off central Peru) from route 1 in the browser; every other row is marked
+  unavailable. No sample figure is shown. Under a coastal value stand its area and how the coast is taken, and
+  under Peru's that the box is not NOAA's Niño 1+2 region.
 - The light, pressure and echo instruments are built on the section pages.
 - No picture zoom.
 
 ## Changelog
 
+- v0.24 · 2026-12-28 · "As built": the two coastal rows of "See it now" and the words under them.
 - v0.23 · 2026-12-28 · Five more diagrams drawn by code: three ways to choose a baseline, the depths two atoll
   drill holes reached, how far four pitches go, and upwelling at a coast and at the Equator.
 - v0.22 · 2026-12-28 · A release prints a 101 only once its review is recorded, as it does every other piece.

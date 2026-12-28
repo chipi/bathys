@@ -207,7 +207,9 @@ which may be a video. A picture licensed for non-commercial use is shown, marked
 credit line and recorded (D16). Each picture in use has a record in `{content}/pictures.json`, keyed by its id (`file`,
 `title`, `author_or_credit`, `licence`, `licence_id`, `source_page_url`, `licence_url` where the licence asks
 attribution, `sha256` for a picture by others, `own: true` for ours, and the score fields that recipe names). An
-entry names it in `pic` (missions, organizations, places) or `gallery` (assets, species), where the first id opens the page. An organization does not borrow the hero of something
+entry names it in `pic` (missions, organizations, places) or `gallery` (assets, species), where the first id opens the page. The id may also be a
+drawing's in `{content}/graphics.json`, where the order above puts our drawing first; its `note` is then the caption
+in the panel ([house graphics](house-graphics.md)). An organization does not borrow the hero of something
 it runs.
 
 ### 5. Check it

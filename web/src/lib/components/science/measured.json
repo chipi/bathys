@@ -1,5 +1,7 @@
 {
 	"Sea surface temperature, average of the ocean from 60°S to 60°N": "sst",
 	"Its anomaly, the same area, against 1971–2000": "sst_anomaly",
-	"Ocean area in a marine heatwave a week ago, 60°S to 60°N, against 1982–2011": "heatwave_area_share"
+	"Ocean area in a marine heatwave a week ago, 60°S to 60°N, against 1982–2011": "heatwave_area_share",
+	"Sea surface temperature off northern California, 38°N to 42°N, within 100 km of the coast": "sst_california_coast",
+	"Temperature anomaly off central Peru, 10°S to 15°S, within 200 km of the coast, against 1971–2000": "sst_anomaly_peru_coast"
 }

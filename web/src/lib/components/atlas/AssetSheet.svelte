@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { atlas } from '#lib/strings/index.ts';
 	import { bandPosition } from './depth.ts';
+	import DrawnTag from './DrawnTag.svelte';
 	import { byDepth, byKind } from './groups.ts';
 	import Shot from './Shot.svelte';
 	import type { CardData } from './types.ts';
@@ -38,6 +39,7 @@
 							{#if card.status}
 								<span class="cat-status s-{card.status}">{atlas.status[card.status]}</span>
 							{/if}
+							<DrawnTag frame={card.frame} />
 						</span>
 						{#if card.depth !== undefined}
 							<span class="depth">

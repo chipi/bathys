@@ -3,6 +3,7 @@ import { BAND_HEIGHTS, bandPosition, metresOf, spread } from '#lib/components/at
 import { plateId } from '#lib/components/atlas/groups.ts';
 import { kindOf, subkind, type CatalogueKind } from '#lib/components/atlas/kinds.ts';
 import { served } from '#lib/components/atlas/routes.ts';
+import { ownLabel } from '#lib/components/feature/label.ts';
 import type {
 	CardData,
 	EntryView,
@@ -27,7 +28,7 @@ import { nearestView } from '#lib/globe/labels.ts';
 import { graphic, picture, type Graphic, type Picture } from '#lib/server/media.ts';
 import { release } from '#lib/server/release.ts';
 import { NO_ENTRY } from '#lib/strings/todo.ts';
-import { atlas } from '#lib/strings/index.ts';
+import { atlas, data, feature } from '#lib/strings/index.ts';
 
 // The fields a kind's schema adds to what every entry has.
 export interface FullEntry extends Entry {
@@ -102,11 +103,22 @@ function record(id: string): Recorded | undefined {
 	return found;
 }
 
-function credit(found: Recorded): { credit: string; source?: string } {
-	if (!('author_or_credit' in found)) return { credit: words.ownCredit };
+type Credited = { credit: string; source?: string; drawn?: true; note?: string };
+
+function credit(found: Recorded): Credited {
+	if (!('author_or_credit' in found)) {
+		const { note } = found;
+		// A note that names the illustration is followed by the licence alone.
+		const line = note
+			? ownLabel(note, words.ownCredit) || data.credits.illustrationLicence
+			: words.ownCredit;
+		return { credit: line, drawn: true, ...(note && { note }) };
+	}
 	return {
 		credit: `${found.author_or_credit} · ${found.licence}`,
-		...(found.source_page_url && { source: found.source_page_url })
+		...(found.source_page_url && { source: found.source_page_url }),
+		// Some drawings stand in pictures.json, where the author line says so.
+		...(found.author_or_credit.includes(feature.illustration) && { drawn: true })
 	};
 }
 
@@ -147,7 +159,8 @@ export function frameOf(kind: CatalogueKind, entry: FullEntry, id = pictureId(ki
 		src: stand.src,
 		alt: words.standAlt(one, entry.name),
 		credit: words.standCredit(one, entry.name),
-		standIn: true
+		standIn: true,
+		drawn: true
 	};
 }
 

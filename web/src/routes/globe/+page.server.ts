@@ -25,7 +25,11 @@ function placePoints(): PlacePoint[] {
 			line: card.curio ?? '',
 			href: card.href,
 			...(card.frame?.type === 'picture' && {
-				picture: { src: card.frame.src, alt: card.frame.alt }
+				picture: {
+					src: card.frame.src,
+					alt: card.frame.alt,
+					...(card.frame.drawn && { drawn: card.frame.drawn })
+				}
 			})
 		};
 	});

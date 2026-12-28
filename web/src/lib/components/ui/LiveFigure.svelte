@@ -1,5 +1,10 @@
 <script lang="ts">
-	import { datasetName, type EvidenceRecord, type TodayFigure } from '#lib/api.ts';
+	import {
+		datasetName,
+		type CoastFigureKey,
+		type EvidenceRecord,
+		type TodayFigure
+	} from '#lib/api.ts';
 	import { live as words } from '#lib/strings/index.ts';
 	import type { Asked } from './ask.ts';
 	import { degrees, percent, shortDay, years } from './format.ts';
@@ -42,6 +47,7 @@
 		if (records[0]?.id !== figure.evidence_id[0]) return null;
 		const share = figure.key === 'heatwave_area_share';
 		const anomaly = !share && figure.baseline !== null;
+		const coast: readonly string[] | undefined = words.coasts[figure.key as CoastFigureKey];
 		// The records are the value's day and, where there is a change, the day a week before.
 		const days = [0, 7].map((back) =>
 			shortDay(new Date(Date.parse(`${figure.as_of}T00:00:00Z`) - back * 86_400_000).toISOString())
@@ -58,7 +64,12 @@
 						? words.points(percent(figure.delta).replace('%', ''))
 						: words.week(degrees(figure.delta, 2, true)),
 			error: figure.err === null ? null : words.error(degrees(figure.err, 2, false)),
-			against: figure.baseline === null ? null : words.against(years(figure.baseline)),
+			against:
+				figure.baseline === null
+					? null
+					: (coast ? words.againstNoaa : words.against)(years(figure.baseline)),
+			coast,
+			preliminary: coast !== undefined && records[0].product_state === 'preliminary',
 			source: records[0],
 			records: records.map((record, at) => ({ ...record, day: days[at] }))
 		};
@@ -89,13 +100,17 @@
 	{#if shown.delta}<span class="stamp change">{shown.delta}</span>{/if}
 	<span class="stamp">
 		<StateMark state={shown.state} />
-		{words.asOf(shown.day)}{baseline && shown.against ? ` · ${shown.against}` : ''}
+		{words.asOf(shown.day)}{shown.preliminary ? ` · ${words.preliminary}` : ''}{baseline &&
+		shown.against
+			? ` · ${shown.against}`
+			: ''}
 		·
 		<button type="button" class="src" popovertarget={id} data-dataset={shown.source.dataset_id}
 			>{datasetName(shown.source)}</button
 		>
 	</span>
 	{#if band}<span class="stamp">{band}</span>{/if}
+	{#each shown.coast ?? [] as said (said)}<span class="stamp">{said}</span>{/each}
 	<div class="drawer open" popover="auto" {id} role="dialog" aria-label={words.drawer}>
 		<div class="drawer-in">
 			<button
@@ -112,8 +127,18 @@
 				<li>
 					<span class="chain-k">{words.claim}</span>
 					<span class="chain-v"
-						>{label}: {shown.value}. {shown.share ? words.shareArea : words.area}</span
+						>{label}: {shown.value}. {shown.coast
+							? ''
+							: shown.share
+								? words.shareArea
+								: words.area}</span
 					>
+					{#each shown.coast ?? [] as said (said)}
+						<span class="chain-v">{said}</span>
+					{/each}
+					{#if shown.coast && shown.against}
+						<span class="chain-v">{shown.against}</span>
+					{/if}
 					{#if shown.share}
 						<span class="chain-v">{words.shareMade(years(figure!.baseline ?? ''))}</span>
 					{/if}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import DrawnTag from './DrawnTag.svelte';
 	import Shot from './Shot.svelte';
 	import type { LinkGroup } from './types.ts';
 
@@ -17,6 +18,7 @@
 						sizes="(max-width: 599px) 45vw, 160px"
 						silent
 					/>
+					<DrawnTag frame={item.frame ?? null} />
 					<b>{item.name}</b>
 					<span>{item.sub}</span>
 				</a>
@@ -32,3 +34,10 @@
 		</div>
 	{/if}
 {/each}
+
+<style>
+	/* The tile sets its own lines in capitals; the drawing's line reads as it does on a card. */
+	.cp-asset :global(.stamp) {
+		text-transform: none;
+	}
+</style>

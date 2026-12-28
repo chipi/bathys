@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { imageAttrs } from '#lib/pictures.ts';
+	import ShotCredit from '#lib/components/stories/ShotCredit.svelte';
 	import { KIND_COLOURS, type Corner, type PlacePoint } from '#lib/globe/labels.ts';
 	import { globe } from '#lib/strings/index.ts';
 
@@ -73,6 +74,7 @@
 		/>
 	{/if}
 	<div class={['words', !point.picture && 'bare']}>
+		{#if point.picture?.drawn}<ShotCredit picture={{ own: true }} />{/if}
 		<p class="kind mono"><i aria-hidden="true"></i>{point.kindName}</p>
 		<h2 id="globe-card-name">{point.name}</h2>
 		<p class="line">{point.line}</p>

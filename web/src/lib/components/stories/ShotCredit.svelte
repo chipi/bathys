@@ -3,7 +3,7 @@
 	import { atlas } from '#lib/strings/index.ts';
 	import type { Shot } from './types.ts';
 
-	let { picture }: { picture: Shot } = $props();
+	let { picture }: { picture: Partial<Pick<Shot, 'credit' | 'own'>> } = $props();
 </script>
 
 {#if picture.credit || picture.own}

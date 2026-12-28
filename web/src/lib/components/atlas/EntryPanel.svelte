@@ -9,6 +9,7 @@
 	import { pageHref } from '#lib/components/shell/links.ts';
 	import Todo from '#lib/components/ui/Todo.svelte';
 	import { atlas } from '#lib/strings/index.ts';
+	import DrawnTag from './DrawnTag.svelte';
 	import LinkedEntries from './LinkedEntries.svelte';
 	import Shot from './Shot.svelte';
 	import type { EntryView, LinkGroup, Shot as Picture } from './types.ts';
@@ -72,12 +73,13 @@
 		hero
 			? {
 					text: hero.title === entry.name ? hero.credit : `${hero.title} · ${hero.credit}`,
-					source: hero.source
+					source: hero.source,
+					note: hero.note
 				}
 			: entry.frame?.type === 'picture'
-				? { text: entry.frame.credit, source: entry.frame.source }
+				? { text: entry.frame.credit, source: entry.frame.source, note: entry.frame.note }
 				: entry.frame?.type === 'art'
-					? { text: undefined, source: undefined }
+					? { text: undefined, source: undefined, note: undefined }
 					: undefined
 	);
 	// The picture shown is not one of this entry's own, because it has none.
@@ -172,6 +174,7 @@
 				<Shot frame={entry.frame} class="cp-img" colour={entry.colour} sizes={wide} priority />
 			{/if}
 			<figcaption class="stamp">
+				{#if heroCredit.note}<span class="cp-note">{heroCredit.note}</span>{/if}
 				{heroCredit.text}
 				{#if unpictured}<Todo note="entryPicture" values={{ name: entry.name }} />{/if}
 				{#if heroCredit.source}
@@ -287,7 +290,7 @@
 						{/if}
 						<span
 							><b>{mission.name}</b><em>{mission.type} · {mission.years}</em><i>{mission.curio}</i
-							></span
+							><DrawnTag frame={mission.frame} /></span
 						>
 					</a>
 				{/each}
@@ -408,6 +411,9 @@
 		place-items: center;
 		text-decoration: none;
 		color: var(--ink);
+	}
+	.cp-note {
+		display: block;
 	}
 	.cp-tabs button[aria-selected='false'] {
 		color: var(--muted);

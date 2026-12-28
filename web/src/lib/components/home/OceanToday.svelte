@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { oceanToday, type FigureKey, type Today } from '#lib/api.ts';
+	import { oceanToday, type GlobalFigureKey, type Today } from '#lib/api.ts';
 	import { pageHref } from '#lib/components/shell/links.ts';
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
 	import LiveFigure from '#lib/components/ui/LiveFigure.svelte';
 	import { articleAddress } from '#lib/address.ts';
 	import { heatwave, home as words, live } from '#lib/strings/index.ts';
 
-	const ORDER: FigureKey[] = ['sst_anomaly', 'sst', 'heatwave_area_share'];
+	const ORDER: GlobalFigureKey[] = ['sst_anomaly', 'sst', 'heatwave_area_share'];
 
 	let { initial = { phase: 'before' } }: { initial?: Asked<Today> } = $props();
 

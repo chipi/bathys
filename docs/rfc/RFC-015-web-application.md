@@ -1,6 +1,6 @@
 # RFC-015 — The web application: prerendering, routing, the shell, the globe's loading
 
-> **Status** · Draft v0.13  
+> **Status** · Draft v0.14  
 > **TA anchor** · TA §components/web-app · TA §components/science-lens · TA §constraints/hermetic-build · TA §components/globe-engine · TA §components/search-index · TA §contracts/curated-files · TA §contracts/route-table · TA §constraints/no-browser-storage · TA §constraints/performance-gate · TA §stack  
 > **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), [RFC-002](RFC-002-pages-api-conventions.md), RFC-004 (content model), [RFC-011](RFC-011-tiles.md), [RFC-012](RFC-012-search.md), [RFC-017](RFC-017-the-spike.md)  
 > **Closes into** · ADR (pending)  
@@ -119,9 +119,8 @@ the model of the sister project Orrery, and are not decided.
 
 The "See it now" box is the one part of a science article filled at run time.
 It is a data block like any other (§5), with its state, date, source and
-baseline; the text around it is whole without it. Which route gives each
-figure is open: the mock-up's figure, the share of ocean area in a heatwave, has
-no route in TA (question 9). A science article whose subject Bathys does not
+baseline; the text around it is whole without it. Route 1 gives each figure
+that is built (question 9). A science article whose subject Bathys does not
 measure has no box.
 
 **Old addresses redirect.** An address into the former single page,
@@ -418,6 +417,20 @@ position (no browser storage), and its 3D code.
    budget of its own?
 8. What is the address of the Atlas panel opened over the Globe (D17)?
 9. Which route gives each "See it now" figure of a science article (D63)?
+   Built: route 1 gives the global temperature, its anomaly, the share of the
+   ocean in a marine heatwave, the temperature off northern California and the
+   anomaly off central Peru (TA §contracts/route-table). The two coastal ones
+   are worked out from the day files when the route is asked. A row is bound to
+   its figure by the exact words of its label. Open:
+   - the coast rule. As built, the coast is the land mask of the day file's own
+     quarter degree grid, so a distance is good to about one square. The
+     alternative is a real coastline, which is new source data with its own
+     terms;
+   - the history. As built, a coastal figure is the newest value and its change
+     on a week. A stored series needs a table and a job;
+   - a row that no route serves, the count of Argo floats.
+
+   No ADR records any of this: the coast rule is not confirmed by the owner.
 10. Do the addresses `/science/{section}/{article}` stand (the V1 scope note)?
 11. Closed by D89: the build tools moved to their current major versions, and
     `npm audit` reported no findings (commit `cb2ba98`).
@@ -469,6 +482,8 @@ The RFC stays open.
 
 ## Changelog
 
+- v0.14 · 2026-12-28 · Question 9: what is built for "See it now", the two coastal figures among it, and what stays
+  open. Not closed.
 - v0.13 · 2026-12-27 · The tree of Science and how it behaves; the glossary's page, and the redirect of the
   landing's former glossary fragments.
 - v0.12 · 2026-12-26 · The Globe is built. The panel over it is the entry panel with the data of the entry's page,

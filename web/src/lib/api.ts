@@ -116,7 +116,10 @@ export interface EvidenceRecord extends Evidence {
 
 export type ValueState = 'current' | 'late' | 'unavailable';
 
-export type FigureKey = 'sst' | 'sst_anomaly' | 'heatwave_area_share';
+// The figures of the whole ocean, and those of one stretch of coast.
+export type GlobalFigureKey = 'sst' | 'sst_anomaly' | 'heatwave_area_share';
+export type CoastFigureKey = 'sst_california_coast' | 'sst_anomaly_peru_coast';
+export type FigureKey = GlobalFigureKey | CoastFigureKey;
 
 export interface TodayFigure {
 	key: FigureKey;

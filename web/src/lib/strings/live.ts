@@ -1,3 +1,6 @@
+const coast =
+	'The coast is taken as the 0.25° grid draws it, so the distance is good to about one square, roughly 25\u00a0km; satellite analyses are less exact near a coast and smooth the narrow cold strip there.';
+
 // The words of a value that arrives at run time, the same on every surface that shows one.
 export const live = {
 	loading: 'Loading',
@@ -17,6 +20,19 @@ export const live = {
 	// Non-breaking spaces: the band's name wraps whole.
 	band: 'Mean, 60°S\u00a0to\u00a060°N',
 	area: 'Mean of the ocean from 60°S to 60°N, weighted by area.',
+	// What stands under a figure of one stretch of coast, and in its drawer.
+	coasts: {
+		sst_california_coast: [
+			'Sea off northern California, 38°N\u00a0to\u00a042°N, within 100\u00a0km of the coast: the mean, weighted by area.',
+			coast
+		],
+		sst_anomaly_peru_coast: [
+			'Sea off central Peru, 10°S\u00a0to\u00a015°S, within 200\u00a0km of the coast: the mean, weighted by area.',
+			coast,
+			'This box is not NOAA’s Niño 1+2 region.'
+		]
+	},
+	againstNoaa: (period: string) => `against NOAA’s ${period} climatology`,
 	error: (value: string) =>
 		`Provider’s error estimate: ±${value}. It is the mean of the estimates for the cells of the area: an upper bound, not the error of this mean.`,
 	preliminary: 'preliminary',

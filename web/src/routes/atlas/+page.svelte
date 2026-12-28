@@ -1,6 +1,7 @@
 <script lang="ts">
 	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import Shot from '#lib/components/atlas/Shot.svelte';
+	import DrawnTag from '#lib/components/atlas/DrawnTag.svelte';
 	import { catalogueAddress } from '#lib/components/atlas/kinds.ts';
 	import { atlas } from '#lib/strings/index.ts';
 	import type { PageData } from './$types';
@@ -54,6 +55,7 @@
 									sizes="(max-width: 599px) 100vw, 360px"
 									silent
 								/>{/if}
+							<DrawnTag frame={journey.frame} />
 							<span class="mono">{journey.region}</span><b>{journey.title}</b>
 						</a>
 					{/each}

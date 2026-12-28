@@ -52,7 +52,7 @@ export interface Point {
 	lon: number;
 	lat: number;
 	line: string;
-	picture?: { src: string; alt: string };
+	picture?: { src: string; alt: string; drawn?: true };
 }
 
 // What the page is told of the device taking the graphics away, or of drawing failing.

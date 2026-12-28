@@ -246,7 +246,7 @@ The public server only reads `maps/`; a deployment mounts it read-only there.
 ## Routes
 
 All are `GET` under `/api/app/ocean` (TA §contracts/route-table): `/today` (route 1, the global band's
-temperature and anomaly), `/series/{sst_global|sst_anomaly_global|heatwave_area_share}?from=&to=&baseline=` (route 2; `baseline` is the
+temperature and anomaly, the heatwave share and the two coastal figures), `/series/{sst_global|sst_anomaly_global|heatwave_area_share}?from=&to=&baseline=` (route 2; `baseline` is the
 share's), `/events?status=&baseline=` (route 4, the strong heatwave areas), `/places/{place_id}/today` (route 7),
 `/places/{place_id}/timeline` (route 8),
 `/events/{event_id}` (route 5, without the lists whose tables do not exist),

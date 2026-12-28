@@ -121,6 +121,13 @@ picture, and `note` is the caption the reader sees. A science article and a stor
 (`alt`, `caption`). The page adds "Bathys illustration" to a drawing's caption unless the caption names it already, so
 it is never written twice.
 
+A drawing may be an Atlas entry's picture: the entry names its record in `pic`, or a species in `gallery`. A card and
+every list of entries that shows it prints "Bathys illustration · CC BY 4.0" by the picture, so that it is not taken
+for a photograph. The entry's panel prints the record's `note` under the picture as its caption, then the same line, or
+the licence alone where the note already says "Bathys illustration". A drawing with no `note` has only the line. The
+species plates view shows plates without it: a plate on its paper is plainly a drawing. A card crops at 16:10, so look
+at the card before reusing a feature opener, and leave its `focal` as the opener needs it.
+
 A drawing that a page crops (a feature opener on a phone, the 21:9 opener of a science article, a card) may record
 `focal`, `[x, y]` as fractions of its sides, the point that stays in view, as a photograph does. Choose it by looking
 at the picture and at the page at 1440 and 390 wide.

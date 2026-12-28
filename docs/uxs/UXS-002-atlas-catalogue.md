@@ -1,6 +1,6 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.13 · 2026-12-28  
+> **Status** · Draft v0.14 · 2026-12-28  
 > **Visual fidelity** · Drafted from textual descriptions: the first view of each catalogue has no drawing, and the
 > mock-up no longer shows what a catalogue opens with. The card view and the panel were verified against the mock-up
 > (`vessels.html`, `missions.html`, `organizations.html`, `places.html`, `species.html`, with `catalog.js`,
@@ -108,7 +108,7 @@ counts and every reference line in the mono family, upper case where they are la
 | Kind tiles | One row of up to six equal tiles, 108px high at least, each a photo of that kind under a dark gradient with the kind's name and its count. "All" is first and shows four pictures in a square. A tile exists only for a kind that has an entry. Three across below 1000px, two below 600px. |
 | Count | The number in ink at 1.4rem, the noun in mono capitals beside it. |
 | Grid | Cards at least 260px wide filling the row, 16px apart. |
-| Card | A picture at 16:10, cropped on its recorded focal point; then the name with its years at the right, the years on a line of their own where the name needs the width; chips for the operator, where there is one (an organization's short name, or the names of the people who ran it), and the status; a row of figures over a hairline (three for assets, two elsewhere), which takes a second line before it cuts a word; the curio line. Corner radius 14px, one hairline border. |
+| Card | A picture at 16:10, cropped on its recorded focal point; then the name with its years at the right, the years on a line of their own where the name needs the width; chips for the operator, where there is one (an organization's short name, or the names of the people who ran it), and the status; a row of figures over a hairline (three for assets, two elsewhere), which takes a second line before it cuts a word; the curio line. Corner radius 14px, one hairline border. Under a picture that is a drawing, a stand-in included, the line "Bathys illustration · CC BY 4.0" in the reference style, above the name; a photograph has no line. |
 | Assets, by depth | One block with 12px corners on a ground that darkens downwards, in bands from 0 to 200 m, 200 to 1,000 m, 1,000 to 4,000 m and 4,000 to 11,000 m, each named in mono; a band with no asset is left out. In a band, one line per asset, shallowest first: the operator's dot, the name and the depth, in columns at least 260px wide, each line 32px high, 44px below 960px. A stamp says how they are grouped. |
 | View buttons | Small pills, 36px high, 44px below 960px. |
 | Stand-in picture | An entry with no picture at the bar shows the blueprint drawing of its kind, with a caption in the panel saying it is a typical one and not the entry itself. Places and species never show one: a place with no picture shows a line icon on a tint of its colour, with a TODO note under it (UXS-003). A stand-in drawing carries the same note under its caption. |
@@ -116,9 +116,9 @@ counts and every reference line in the mono family, upper case where they are la
 | Panel over the Globe | The same panel, at the same place and size, with the same scrim, over the Globe and its bars (UXS-004). |
 | Lens in the panel | With the Science Lens on, what Science explains is marked inside an open panel, before anything on the page behind it (UXS-003). |
 | Panel head | Chips first: the operator, then the kind and the status. An organization's chip links to its own entry (D40). A person who ran an asset or a mission is named in the chip, with no link and no colour of an organization, and two people share one chip (D263). Then the name, the curio line, a square close button at the top right and, at its left, the Science Lens switch (UXS-003, D208). No copy-link button and no "Run by" section. |
-| Panel picture | One picture at 16:10 (16:9 below 560px), radius 12px, with its credit line under it in the reference style. A picture or video under a non-commercial or no-derivatives licence is shown like any other, its licence named on that line (D48). |
+| Panel picture | One picture at 16:10 (16:9 below 560px), radius 12px, with its credit line under it in the reference style. Under one of our drawings the record's caption stands first, on its own lines, then "Bathys illustration · CC BY 4.0", or the licence alone where the caption already names the illustration. A picture or video under a non-commercial or no-derivatives licence is shown like any other, its licence named on that line (D48). |
 | Tabs | One row, never wrapping: Overview, Story, Missions, Timeline, Pictures, Data, Sources. Story, Missions and Timeline exist only when the entry has one; Missions and Pictures carry a count. The chosen tab is in the accent with a 2px underline. Below 560px the labels tighten, each at least 44px high, and the row scrolls sideways and fades at its right edge when they do not fit. |
-| Overview | One row of exactly three tiles (for an asset: depth, built, in service), then the overview paragraphs, then "Here today" where the entry has one, then a "Read" block with tinted links when a feature article exists, then the linked assets as photo cards at least 140px wide, under their own heading. |
+| Overview | One row of exactly three tiles (for an asset: depth, built, in service), then the overview paragraphs, then "Here today" where the entry has one, then a "Read" block with tinted links when a feature article exists, then the linked assets as photo cards at least 140px wide, under their own heading; a drawn one carries the card's line under its picture. |
 | Here today | A heading in the panel's small capitals (mono 0.7rem weight 600 `--muted`), then one ruled box, 10px corners and a hairline border. A row is two columns, 0.8 to 1.2, 12px apart, padding 10px by 12px, a hairline between rows: the label in mono capitals 0.66rem `--muted`, and the value in mono 0.95rem with its stamp under it at 0.68rem: the state mark of UXS-003 (D35), then "as of date · source", the source the short name of the dataset, with its citation and licence in a disclosure under the box (UXS-003). The last row counts the records nearby and carries no mark; with none it reads "none yet" and says why. A value whose source's terms are not read has no row (D19). The marine heatwave line stands in a second box of the same make, 8px under the first (D175). |
 | Story | For an expedition or a dive: one drawing in a story style with its caption, then six to eight dated beats, each a date in mono, a short title and two or three sentences. |
 | Missions | One row per mission, when an entry has any. A mission with no entry is its name and a TODO note. |
@@ -132,7 +132,7 @@ counts and every reference line in the mono family, upper case where they are la
 
 The first view is the one in the prerendered page. "Cards" is the second view of every catalogue; assets, missions and
 organizations keep "List", and assets keep "By depth". The buttons are "By region", "Plates", "Sheet", "Timeline" and
-"Register". A kind tile narrows the first view as it narrows the cards, and a group with nothing in it is left out.
+"Register". An item that shows a drawing says so with the card's line, by its words; a plate on plate paper does not. A kind tile narrows the first view as it narrows the cards, and a group with nothing in it is left out.
 Each entry appears once, as a link to its own address. Group headings are display type at 1.4rem.
 
 | Kind | Grouped and ordered | Each item | Wide | Below 600px | Without the fact |
@@ -207,6 +207,8 @@ verify" and
 
 ## Changelog
 
+- v0.14 · 2026-12-28 · A drawing says it is one wherever it is an entry's picture: the line on a card, a place or sheet
+  item and a linked entry, and the record's caption above it in the panel. A photograph is unchanged.
 - v0.13 · 2026-12-28 · A person may be the operator of an asset or a mission (D263): the chip is the name, with no
   link.
 - v0.12 · 2026-12-28 · The assets by depth are listed in bands of depth, where names placed on one scale covered each

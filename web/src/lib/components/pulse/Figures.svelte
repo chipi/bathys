@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { oceanToday, type FigureKey, type Today } from '#lib/api.ts';
+	import { oceanToday, type GlobalFigureKey, type Today } from '#lib/api.ts';
 	import { ask, type Asked } from '#lib/components/ui/ask.ts';
 	import LiveFigure from '#lib/components/ui/LiveFigure.svelte';
 	import { live, pulse as words } from '#lib/strings/index.ts';
 
-	const ORDER: FigureKey[] = ['sst_anomaly', 'sst'];
+	const ORDER: GlobalFigureKey[] = ['sst_anomaly', 'sst'];
 
 	let { initial = { phase: 'before' } }: { initial?: Asked<Today> } = $props();
 

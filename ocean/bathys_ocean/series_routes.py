@@ -1,6 +1,8 @@
 """Route 1 (today's figures) and route 2 (a series) of TA §contracts/route-table.
 
-The temperature series and figures are those of the global band (``series.py``). The share of the
+The temperature series and the global figures are those of the global band (``series.py``). Route 1
+also gives a figure for each coastal region of ``regions.py``, worked out here from the newest day
+file and the one seven days before, as route 7 reads a place; none is stored. The share of the
 ocean in a marine heatwave, a figure and a series, is read from the detected days: it ends on the
 shown day, a week before the newest one. A mean of it, of a month or a year, carries the evidence
 of the last day it is the mean of.
@@ -9,6 +11,8 @@ of the last day it is the mean of.
 from __future__ import annotations
 
 from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
+from pathlib import Path
 from typing import Any, Literal
 
 from fastapi import APIRouter, HTTPException, Query, Request, Response
@@ -16,7 +20,7 @@ from pydantic import BaseModel, model_serializer
 from sqlalchemy import and_, func, Select, select
 from sqlalchemy.engine import Connection
 
-from . import method_params, oisst, series
+from . import dayfile, days, method_params, oisst, regions, series
 from .common import answer, as_evidence, Evidence, NO_STORE, read
 from .events import cleared_evidence, JOB as DETECTION_JOB, newest_detected
 from .state import state_for
@@ -37,12 +41,23 @@ FIGURES = (
     ("sst", "sst_global", "sst", None),
     ("sst_anomaly", "sst_anomaly_global", "anom", series.CLIMATOLOGY),
 )
+# The figure's key, the day file's plane, the region and the period it is measured against.
+COASTS = (
+    ("sst_california_coast", "sst", regions.NORTHERN_CALIFORNIA, None),
+    ("sst_anomaly_peru_coast", "anom", regions.CENTRAL_PERU, series.CLIMATOLOGY),
+)
 
 router = APIRouter()
 
 
 class Figure(BaseModel):
-    key: Literal["sst", "sst_anomaly", "heatwave_area_share"]
+    key: Literal[
+        "sst",
+        "sst_anomaly",
+        "heatwave_area_share",
+        "sst_california_coast",
+        "sst_anomaly_peru_coast",
+    ]
     value: float | None
     unit: str
     baseline: str | None
@@ -187,6 +202,72 @@ def _figure(
     )
 
 
+# A revision's name is the hash of its content, so a path never changes what it holds.
+@lru_cache(maxsize=8)
+def _coast_means(path: Path) -> dict[str, tuple[float, float | None]]:
+    """Each coastal figure's mean and mean error estimate in one day file; a region with no value
+    there is left out."""
+    held = dayfile.decode(path.read_bytes())
+    land = held.mask == dayfile.LAND
+    means = {}
+    for key, variable, region, _ in COASTS:
+        found = regions.cells(region, land)
+        mean = regions.area_mean(getattr(held, variable), found)
+        if mean is not None:
+            means[key] = (mean, regions.area_mean(held.err, found))
+    return means
+
+
+def _coasts(conn: Connection, used: dict[int, Evidence]) -> list[Figure]:
+    """The coastal figures of the newest day file held; one with no value there is absent."""
+    root = dayfile.maps_dir()
+    newest = days._newest(conn, root, days._folders(root))
+    if newest is None:
+        return []
+    held = {}
+    for day in (newest, newest - timedelta(days=7)):
+        # One read of ``current.json``, so that the file and its evidence cannot disagree.
+        pointer = days._pointer(root, day)
+        row = None if pointer is None else days._records(conn, {day: pointer}).get(day)
+        if row is None:
+            continue
+        try:
+            means = _coast_means(dayfile.day_dir(root, day) / f"{pointer.rev}.bin.gz")
+        except (OSError, ValueError) as exc:
+            raise HTTPException(503, "the day files cannot be read", NO_STORE) from exc
+        held[day] = row, means
+    if newest not in held:
+        return []
+    row, means = held[newest]
+    prior_row, prior_means = held.get(newest - timedelta(days=7), (None, {}))
+    state = state_for(conn, days._WRITERS, newest, today=_today())
+    figures = []
+    for key, _, _, climatology in COASTS:
+        if key not in means:
+            continue
+        mean, err = means[key]
+        rows = [row]
+        if key in prior_means:
+            rows.append(prior_row)
+        used.update((one["id"], as_evidence(one)) for one in rows)
+        figures.append(
+            Figure(
+                key=key,
+                value=mean,
+                unit=UNIT,
+                baseline=climatology,
+                delta=mean - prior_means[key][0] if key in prior_means else None,
+                delta_basis="week" if key in prior_means else None,
+                err=err,
+                as_of=newest,
+                state=state,
+                dataset_id=oisst.DATASET_ID,
+                evidence_id=[one["id"] for one in rows],
+            )
+        )
+    return figures
+
+
 def _detected(baseline: str) -> Select:
     return (
         cleared_evidence()
@@ -318,6 +399,8 @@ def today(request: Request, baseline: Literal["1982-2011", "1991-2020"] = "1982-
         if share:
             figures.append(share[0])
             events_open = share[1]
+        if _cleared(conn):
+            figures.extend(_coasts(conn, used))
         return Today(
             baseline=baseline,
             figures=figures,
