@@ -95,10 +95,11 @@ function creditedTo(shown: Shown[]): string[] {
 	return [...new Set(names)].sort((a, b) => a.localeCompare(b, 'en'));
 }
 
-// The makers of the Globe's base map, and the provider of each dataset the Sources page lists.
+// The makers of the Globe's base map and of the coastline of the pages' own maps, and the provider of
+// each dataset the Sources page lists.
 function dataFrom(): string[] {
 	const { gebco, nasa, eox, emodnet, osm } = globe.credits.names;
-	const maps = [gebco, nasa, eox, emodnet, osm.replace(/^© /, '')];
+	const maps = [gebco, nasa, eox, emodnet, osm.replace(/^© /, ''), 'Natural Earth'];
 	return [...new Set([...maps, ...sources().snapshot.map((dataset) => dataset.provider)])];
 }
 

@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.24 · 2026-12-28  
+> **Status** · Draft v0.25 · 2026-12-28  
 > **Visual fidelity** · Drafted from textual descriptions. The mock-up no longer shows the way in: it draws the
 > landing with section cards and the glossary, and a rail of pills, and the tree of Science is not drawn in it. The
 > science section's 101 and rows and the science article's own parts were verified against the prototype (the mock-up:
@@ -232,6 +232,7 @@ The page is reached by the link "Every science article": at the foot of the tree
 | Reach of four pitches | Four bars on a logarithmic distance axis, where absorption alone has halved a sound's energy; a "less than" figure as a dashed outline. Text alternative: the water, the four pitches and distances, and that the scale is logarithmic. |
 | Upwelling at a coast | A section across a west coast with the wind shown by a circle and dot, surface water leaving the shore and colder water rising. Used by two science articles. Text alternative: the case drawn and each movement. |
 | Upwelling at the Equator | A section looking west: the trade winds as circles and crosses, surface water parting and colder water rising between. Text alternative: each movement. |
+| The reef belt | A world map in the Equal Earth projection centred on 155° E, with lines at about 35 degrees north and south and a dashed one at the Equator, each labelled in open water, and no shading of the belt. It stands on the map tokens below; the page ends its caption with the projection, what is left out and "Base map: Natural Earth". Text alternative: what the lines cross, in words. |
 | Instrument | One card with one control, one answer and the rule it rests on (UXS-008). |
 
 The week-by-week diagram and those below it in the table share one frame: the diagram ground with a hairline border, at
@@ -239,6 +240,12 @@ most 480px wide and centred, drawn 360 units wide so that it never scrolls sidew
 says what it is drawn from. Each has one static state, and nothing in it moves. Their colours are those of the diagram
 token, with `--accent`, `--muted`, the lead text and white at 0.36 for rules and 0.6 of the event colour for a shading
 that has to be read.
+
+A map drawn by code ([the maps recipe](../recipes/maps.md)) stands in the same frame with tokens of its own, since the
+water carries the information: water `#0a2233`; land `#5f7480`, 3.3:1 against the water; a line that carries the
+subject `--accent` over a 4.5-unit casing of water; a reference line `--ink`, dashed; a label in water, with a casing
+of water round its letters. On paper a map is light, unlike the other diagrams: white water, `#8a8a8a` land, black
+words and `#5a3f00` for the subject's line.
 
 A science article has one opening picture, up to two explainers, a live figure where Bathys measures the subject and one
 instrument where one fits. The opening picture and each figure are a photograph or a drawing; at most three pictures are
@@ -335,6 +342,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.25 · 2026-12-28 · The first map drawn by code, the reef belt on a world map, and the map tokens.
 - v0.24 · 2026-12-28 · "As built": the two coastal rows of "See it now" and the words under them.
 - v0.23 · 2026-12-28 · Five more diagrams drawn by code: three ways to choose a baseline, the depths two atoll
   drill holes reached, how far four pitches go, and upwelling at a coast and at the Equator.

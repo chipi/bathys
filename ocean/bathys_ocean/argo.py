@@ -1,5 +1,5 @@
-"""The latest position of each Argo float, from the global profile index, and the command
-``argo-index``.
+"""The latest position of each Argo float and how many floats sent a profile of late, from the
+global profile index, and the command ``argo-index``.
 
 The index is the one comma separated file of the Global Data Assembly Centres that has a line for
 every profile (Argo user's manual, "Index of profiles"). That file alone is read: no profile and
@@ -8,8 +8,10 @@ position; the ocean, profiler type, institution and update time are not stored.
 
 The window is the ``WINDOW_DAYS`` days that end at the newest profile the index itself holds, not at
 today: the same file then gives the same rows whenever it is loaded. How old those rows are is the
-route's ``state``. A profile dated after the index says it was written is rejected, so that one
-wrong date cannot move the window and empty the layer.
+route's ``state``. The count is of every float with a dated profile in the 30 calendar days that
+end on the day of the newest one, placed or not; one row is kept per index file. A profile dated
+after the index says it was written is rejected, so that one wrong date cannot move the window and
+empty the layer.
 
 The file is kept unchanged under ``raw/argo/`` of the data directory with a manifest line. With
 ``--file``, a copy downloaded by hand, the address is the one the command would have asked and the
@@ -27,7 +29,7 @@ import logging
 import os
 import tempfile
 import zlib
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import BinaryIO, Iterable, Iterator, NamedTuple, Sequence
@@ -36,7 +38,7 @@ import httpx
 from sqlalchemy import func, select
 
 from . import oisst, runs
-from .tables import ocean_dataset, ocean_evidence, ocean_float
+from .tables import ocean_dataset, ocean_evidence, ocean_float, ocean_float_count
 
 INDEX = "ar_index_global_prof.txt"
 URL = f"https://data-argo.ifremer.fr/{INDEX}"
@@ -75,6 +77,17 @@ class Position(NamedTuple):
     lon: float
 
 
+@dataclass(frozen=True)
+class Count:
+    """The floats with a dated profile from ``first`` to ``last``, and those of them with no
+    position on any profile of those days."""
+
+    first: date
+    last: date
+    floats: int
+    without_position: int
+
+
 @dataclass
 class Index:
     updated: datetime
@@ -82,6 +95,9 @@ class Index:
     lines: int = 0
     rejected: int = 0
     no_position: int = 0
+    #: Each float's newest dated profile, placed or not.
+    latest: dict[str, datetime] = field(default_factory=dict)
+    count: Count | None = None
 
     @property
     def newest(self) -> datetime:
@@ -129,6 +145,17 @@ def _header(lines: Iterator[str]) -> datetime:
     raise Unfit("no column line")
 
 
+def _dated(index: Index, platform: str, when: datetime) -> None:
+    held = index.latest.get(platform)
+    if held is None or when > held:
+        index.latest[platform] = when
+
+
+def _unplaced(index: Index, platform: str, when: datetime) -> None:
+    index.no_position += 1
+    _dated(index, platform, when)
+
+
 def _read_line(index: Index, text: str) -> None:
     fields = text.rstrip("\r\n").split(",")
     folders = fields[0].split("/")
@@ -141,7 +168,7 @@ def _read_line(index: Index, text: str) -> None:
         index.rejected += 1
         return
     if not fields[2].strip() or not fields[3].strip():
-        index.no_position += 1
+        _unplaced(index, folders[1], when)
         return
     try:
         lat, lon = float(fields[2]), float(fields[3])
@@ -149,14 +176,24 @@ def _read_line(index: Index, text: str) -> None:
         index.rejected += 1
         return
     if NO_POSITION in (lat, lon):
-        index.no_position += 1
+        _unplaced(index, folders[1], when)
         return
     if not (-90 <= lat <= 90 and -180 <= lon <= 180):
         index.rejected += 1
         return
+    _dated(index, folders[1], when)
     held = index.floats.get(folders[1])
     if held is None or when > held.profiled_at:
         index.floats[folders[1]] = Position(when, lat, -180.0 if lon == 180 else lon)
+
+
+def _count(index: Index) -> Count:
+    """Read before ``floats`` is cut to its own window, which ends on the newest placed profile."""
+    last = max(index.latest.values()).date()
+    first = last - timedelta(days=WINDOW_DAYS - 1)
+    seen = {k for k, when in index.latest.items() if when.date() >= first}
+    placed = {k for k, p in index.floats.items() if p.profiled_at.date() >= first}
+    return Count(first, last, len(seen), len(seen - placed))
 
 
 def read_index(path: Path) -> Index:
@@ -174,6 +211,7 @@ def read_index(path: Path) -> Index:
         raise Unfit(f"it cannot be unpacked ({type(exc).__name__})") from exc
     if not index.floats:
         raise Unfit("no usable profile")
+    index.count = _count(index)
     since = index.newest - timedelta(days=WINDOW_DAYS)
     index.floats = {k: p for k, p in index.floats.items() if p.profiled_at >= since}
     return index
@@ -266,8 +304,8 @@ def _keep(root: Path, file: Path | None, client: httpx.Client | None) -> tuple[I
 
 
 def _store(index: Index, line: dict) -> int:
-    """One transaction: the dataset's row, the file's evidence and the floats in place of those
-    held. Returns the floats written, 0 when the table already holds exactly these."""
+    """One transaction: the dataset's row, the file's evidence, its count and the floats in place
+    of those held. Returns the floats written, 0 when the table already holds exactly these."""
     from podcast_scraper.db.engines import rw_engine
     from sqlalchemy.dialects.postgresql import insert
 
@@ -313,6 +351,18 @@ def _store(index: Index, line: dict) -> int:
                 evidence.c.file_name == name, evidence.c.sha256 == line["sha256"]
             )
         ).scalar_one()
+        counted = index.count
+        conn.execute(
+            insert(ocean_float_count)
+            .values(
+                evidence_id=evidence_id,
+                window_first=counted.first,
+                window_last=counted.last,
+                floats=counted.floats,
+                without_position=counted.without_position,
+            )
+            .on_conflict_do_nothing(index_elements=["evidence_id"])
+        )
         rows = {
             platform: (p.profiled_at, p.lon, p.lat, evidence_id)
             for platform, p in index.floats.items()
@@ -351,6 +401,7 @@ def load(root: Path, file: Path | None = None, client: httpx.Client | None = Non
         "newest": index.newest.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "index_updated": index.updated.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "sha256": line["sha256"],
+        "count": {k: str(v) if isinstance(v, date) else v for k, v in asdict(index.count).items()},
     }
 
 
@@ -373,11 +424,20 @@ def parse(argv: Sequence[str]) -> argparse.Namespace:
     return ns
 
 
-def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
+class Attempt(NamedTuple):
+    #: What ``load`` returned; empty when it did not finish.
+    done: dict
+    error: str | None
+    #: Another process held the job's lock.
+    held: bool
+
+
+def attempt(file: Path | None = None) -> Attempt:
+    """One run of the job, with its lock and its rows: the command's and the data job's."""
     done: dict = {}
 
     def work(_: date) -> int:
-        done.update(load(oisst.data_dir(), args.file))
+        done.update(load(oisst.data_dir(), file))
         return done["written"]
 
     error, held = None, False
@@ -386,6 +446,11 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
         held = runs.run(job, [datetime.now(timezone.utc).date()]) is None
     except Exception as exc:
         error = runs._short(exc)
+    return Attempt(done, error, held)
+
+
+def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
+    done, error, held = attempt(args.file)
     print(json.dumps({**done, "error": error, "held": held}))
     if held:
         log.error("%s is held by another process", JOB)

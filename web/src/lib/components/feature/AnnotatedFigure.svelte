@@ -3,12 +3,13 @@
 	import { feature } from '#lib/strings/index.ts';
 	import CreditLine from './CreditLine.svelte';
 	import { ownLabel } from './label.ts';
-	import type { Photo } from './types.ts';
+	import Prose from './Prose.svelte';
+	import type { Photo, Prose as ProseText } from './types.ts';
 
 	interface Props {
 		photo: Photo;
-		caption: string;
-		labels: [number, number, string, string, 'l' | 'r'][];
+		caption: ProseText;
+		labels: [number, number, string, ProseText, 'l' | 'r'][];
 	}
 
 	let { photo, caption, labels }: Props = $props();
@@ -46,12 +47,12 @@
 		</svg>
 		{#each ends as label, i (i)}
 			<div class="an an-{label.side}" style="--to: {label.to}%; top: {label.y - 8}%">
-				<b>{label.title}</b>{label.text}
+				<b>{label.title}</b><Prose of={label.text} />
 			</div>
 		{/each}
 	</div>
 	<figcaption>
-		{caption}
+		<Prose of={caption} />
 		{#if photo.credit}<span class="stamp"><CreditLine credit={photo.credit} /></span>{/if}
 		{#if photo.own}<span class="stamp">{ownLabel(caption, feature.illustration)}</span>{/if}
 	</figcaption>

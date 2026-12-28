@@ -119,7 +119,9 @@ export type ValueState = 'current' | 'late' | 'unavailable';
 // The figures of the whole ocean, and those of one stretch of coast.
 export type GlobalFigureKey = 'sst' | 'sst_anomaly' | 'heatwave_area_share';
 export type CoastFigureKey = 'sst_california_coast' | 'sst_anomaly_peru_coast';
-export type FigureKey = GlobalFigureKey | CoastFigureKey;
+// A count of floats over a window of days.
+export type CountFigure = 'argo_floats_30_days';
+export type FigureKey = GlobalFigureKey | CoastFigureKey | CountFigure;
 
 export interface TodayFigure {
 	key: FigureKey;
@@ -130,6 +132,8 @@ export interface TodayFigure {
 	delta_basis: 'week' | null;
 	err: number | null;
 	as_of: string | null;
+	// A count's alone.
+	window?: { first: string; last: string };
 	state: ValueState;
 	dataset_id: string;
 	evidence_id: number[];

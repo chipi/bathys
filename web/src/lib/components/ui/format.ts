@@ -27,6 +27,10 @@ export function percent(value: number, digits = 1): string {
 	return `${text.replace('-', '−')}%`;
 }
 
+export function wholeNumber(value: number): string {
+	return new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 }).format(value);
+}
+
 export function squareKm(value: number): string {
 	const whole = new Intl.NumberFormat('en-GB', { maximumSignificantDigits: 4 }).format(value);
 	return `${whole} km²`;

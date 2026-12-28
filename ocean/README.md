@@ -100,9 +100,24 @@ script report as runs named `pictures` and `site`.
 
 **Never start `days-load` while the baseline fetch (`scripts/baseline_fetch.py`) is running.**
 
-Nothing is scheduled. Until the platform's own data jobs exist, every run is made by hand with the one-shot
-commands, after an initial load (owner, 2026-12-25). The trigger module `worker.py` (`jobs-run`) and its
-wrapper `runs.py` are on hold: do not schedule `jobs-run`.
+Nothing is scheduled: every run is made by hand with the one-shot commands, after an initial load (owner,
+2026-12-25). The trigger module `worker.py` (`jobs-run`) is on hold: do not schedule it. `runs.py`, which locks,
+records and retries, stays.
+
+One job is also a data job of the platform's (RFC-001): `argo.index`, which runs what `argo-index` runs, with 2
+attempts 600 s apart. The platform's worker starts it from a schedule file of its own, which is not in this
+repository:
+
+```yaml
+data_jobs:
+  - name: argo-daily
+    cron: "0 7 * * *"   # an example
+    kind: argo.index
+```
+
+`podcast_scraper jobs run --schedule FILE --corpus-root DIR` needs the settings of "Run it locally",
+`PODCAST_DATABASE_PIPELINE_RW_URL` and `OCEAN_DATA_DIR`; without the directory the job fails and downloads nothing.
+Set `PODCAST_RUN_TRIGGER=nightly` there, or its runs report `manual`.
 
 With the environment of "Run it locally":
 
@@ -246,7 +261,8 @@ The public server only reads `maps/`; a deployment mounts it read-only there.
 ## Routes
 
 All are `GET` under `/api/app/ocean` (TA §contracts/route-table): `/today` (route 1, the global band's
-temperature and anomaly, the heatwave share and the two coastal figures), `/series/{sst_global|sst_anomaly_global|heatwave_area_share}?from=&to=&baseline=` (route 2; `baseline` is the
+temperature and anomaly, the heatwave share, the two coastal figures and the count of Argo floats of the last 30
+days), `/series/{sst_global|sst_anomaly_global|heatwave_area_share}?from=&to=&baseline=` (route 2; `baseline` is the
 share's), `/events?status=&baseline=` (route 4, the strong heatwave areas), `/places/{place_id}/today` (route 7),
 `/places/{place_id}/timeline` (route 8),
 `/events/{event_id}` (route 5, without the lists whose tables do not exist),
@@ -257,7 +273,7 @@ and evidence (`/days/{day}`, route 27) and the Argo floats in a box
 A value's `state` is `late` when its day is more than 3 days old, or when the job that writes what is served has not
 succeeded for more than 2 days (RFC-001 §6): `series-build` (`oisst.aggregate`) for `/today` and `/series`;
 `days-load` (`oisst.daily`) or `day-file` (`dayfile.write`) for `/days`; `argo-index` (`argo.index`) for
-`/layers/floats`. On `/datasets`, OISST asks the fetch (`oisst.daily`) and the Argo index asks `argo-index`
+`/layers/floats` and the count of floats. On `/datasets`, OISST asks the fetch (`oisst.daily`) and the Argo index asks `argo-index`
 (`argo.index`); any other dataset there is `current` while it is held. `series-build` with nothing to build writes no
 run row, so it does not count as a success.
 

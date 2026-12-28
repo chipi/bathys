@@ -59,16 +59,19 @@ export interface Route {
 	mapLabels: [number, number, string, string][];
 }
 
+// Text of an article, cut at its links. A link with no page yet is read as its words.
+export type Prose = string | { type: 'text' | 'link'; text: string; href?: string }[];
+
 export type FeatureBlock =
-	| { type: 'p'; text: string; first: boolean }
+	| { type: 'p'; text: Prose; first: boolean }
 	| { type: 'h'; text: string }
-	| { type: 'quote'; text: string; who: string }
-	| { type: 'fig'; photo: Photo; caption: string }
+	| { type: 'quote'; text: Prose; who: string }
+	| { type: 'fig'; photo: Photo; caption: Prose }
 	| {
 			type: 'afig';
 			photo: Photo;
-			caption: string;
-			labels: [number, number, string, string, 'l' | 'r'][];
+			caption: Prose;
+			labels: [number, number, string, Prose, 'l' | 'r'][];
 	  }
 	| { type: 'sketch'; sketch: Sketch }
 	| { type: 'scale'; scale: Scale }

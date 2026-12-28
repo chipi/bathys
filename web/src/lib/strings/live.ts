@@ -32,6 +32,11 @@ export const live = {
 			'This box is not NOAA’s Niño 1+2 region.'
 		]
 	},
+	// What stands under the count of Argo floats, and in its drawer.
+	floats: (day: string) => [
+		`Argo floats that sent at least one profile in the 30 days to ${day}, of every kind, worldwide, with or without a position.`,
+		'Profiles that arrive late raise the count for past days.'
+	],
 	againstNoaa: (period: string) => `against NOAA’s ${period} climatology`,
 	error: (value: string) =>
 		`Provider’s error estimate: ±${value}. It is the mean of the estimates for the cells of the area: an upper bound, not the error of this mean.`,

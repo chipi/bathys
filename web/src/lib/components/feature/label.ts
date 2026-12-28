@@ -1,9 +1,12 @@
 import { feature } from '#lib/strings/index.ts';
-import type { Credit } from './types.ts';
+import type { Credit, Prose } from './types.ts';
 
 // A caption that names our illustration itself is not labelled a second time.
-export const ownLabel = (caption: string, label: string): string =>
-	caption.includes(feature.illustration) ? '' : label;
+export const wordsOf = (of: Prose): string =>
+	typeof of === 'string' ? of : of.map((part) => part.text).join('');
+
+export const ownLabel = (caption: Prose, label: string): string =>
+	wordsOf(caption).includes(feature.illustration) ? '' : label;
 
 // A caption that already gives a photograph's author and licence is not followed by them again.
 export function credited(caption: string, { author, licence }: Credit): boolean {

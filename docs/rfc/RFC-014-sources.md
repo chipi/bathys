@@ -1,6 +1,6 @@
 # RFC-014 — Sources: each dataset, what is fetched, how often, into which table
 
-> **Status** · Draft v0.15  
+> **Status** · Draft v0.16  
 > **TA anchor** · TA §components/ocean-extension · TA §components/raw-store · TA §contracts/data-dictionary · TA §contracts/route-table · TA §contracts/dataset-snapshot · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-002](RFC-002-pages-api-conventions.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-011](RFC-011-tiles.md), [RFC-017](RFC-017-the-spike.md), [ADR-011](../adr/ADR-011-v1-scope.md)  
 > **Closes into** · ADR (pending)  
@@ -97,6 +97,7 @@ prototype 02. "Table" names are those of TA §contracts/data-dictionary and
 | Land colour, NASA Blue Marble | Provider files, once | Static | Tile build | None | Static tiles | Show: yes, "NASA Earth Observatory" | Yes |
 | Land colour, EOX Sentinel-2 cloudless 2016 | EOX tile service, once | Static | Tile build | None | Static tiles | Composites only, CC BY 4.0; BA-03 says ask EOX before production use | Yes, with OQ-61 open |
 | Coast, OpenStreetMap land polygons | Provider download | As used | Tile build | None | Static tiles | ODbL; only rasterised tiles are shown | Yes |
+| Coast of the pages' maps, Natural Earth 1:110m land | The provider's official repository, tag v5.1.2 | Once | None; `scripts/maps_base.mjs`, run by hand | None | None; the derived files are in the repository | Show: yes, public domain (BA-03 §1.15) | Yes |
 | Research vessel positions and tracks | Not chosen | To verify | None until a record is read; `vessels.update` for the strip | `ocean_month_item` for the strip; none yet for a layer | 23; 15, 16 (waiting) | To verify | Absent until a source (D19) |
 | Wreck records | Not chosen | On refresh | None until a record is read | None yet | 12 (waiting) | None read | After V1 (D29) |
 | Vent records | Not chosen; the InterRidge database is a candidate | On refresh | None until a record is read | None yet | 13 (waiting) | Licence to read | After V1 (D29) |
@@ -565,6 +566,7 @@ events a day at several minimum areas and the measured size of the grids.
 
 ## Changelog
 
+- v0.16 · 2026-12-28 · The sources table: the Natural Earth coastline of the maps drawn by code.
 - v0.15 · 2026-12-27 · A run goes on from a stored state: what a new day can change, and that the result is that of
   a run over every day.
 - v0.14 · 2026-12-26 · V1's three heatwave layers (D175): the share with every heatwave, a week back and in

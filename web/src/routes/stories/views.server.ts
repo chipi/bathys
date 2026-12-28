@@ -1,17 +1,10 @@
-import { storyAddress, viewAddress } from '#lib/address.ts';
-import { served } from '#lib/components/atlas/routes.ts';
-import type { ChapterView, Link, Note, Part } from '#lib/components/stories/types.ts';
-import {
-	ordering,
-	scienceArticle,
-	stories,
-	story,
-	type Story,
-	type Verdict
-} from '#lib/server/editorial.ts';
+import { storyAddress } from '#lib/address.ts';
+import type { ChapterView, Note, Part } from '#lib/components/stories/types.ts';
+import { ordering, stories, story, type Story, type Verdict } from '#lib/server/editorial.ts';
+import { inlineLink } from '#lib/server/inline-link.ts';
 import { creditOf, graphic, picture } from '#lib/server/media.ts';
 import { minutes } from '#lib/server/reading.ts';
-import { parseInline, resolveRef, type Ref } from '#lib/server/refs.ts';
+import { parseInline } from '#lib/server/refs.ts';
 import { release } from '#lib/server/release.ts';
 import { featureCards, newestCards } from '../atlas/articles/cards.server.ts';
 
@@ -23,21 +16,6 @@ export function told(): Story[] {
 export function toldStory(id: string): Story | undefined {
 	const found = story(id);
 	return found && (!release || found.reviewed) ? found : undefined;
-}
-
-// A planned article has no page. A view's address comes from its id: `sources` has no record.
-function link(ref: Ref): Link & { kind: string } {
-	const { kind, id, text } = ref;
-	if (kind === 'view') {
-		return {
-			kind,
-			label: text ?? resolveRef(ref).label,
-			href: served(viewAddress(id) ?? null) ?? undefined
-		};
-	}
-	const found = resolveRef(ref);
-	const planned = kind === 'science-article' && scienceArticle(id)?.state === 'planned';
-	return { kind, label: found.label, href: (planned ? null : served(found.href)) ?? undefined };
 }
 
 function opening({ hero }: Story) {
@@ -129,7 +107,7 @@ export function page(found: Story) {
 			if (segment.type === 'text') {
 				out.push(segment);
 			} else if (segment.type === 'link') {
-				const { kind, href } = link(segment.ref);
+				const { kind, href } = inlineLink(segment.ref);
 				out.push({ type: 'link', text: segment.text, kind, href });
 			} else {
 				const { key } = segment;
@@ -178,9 +156,9 @@ export function page(found: Story) {
 		verdicts: chapters.flatMap((chapter) => chapter.verdicts),
 		notes,
 		follow: {
-			atlas: found.follow.atlas.map(link),
-			science: found.follow.science.map(link),
-			data: found.follow.data.map(link)
+			atlas: found.follow.atlas.map(inlineLink),
+			science: found.follow.science.map(inlineLink),
+			data: found.follow.data.map(inlineLink)
 		},
 		sources: sources.map(({ id, label, url }) => ({ id, label, url }))
 	};

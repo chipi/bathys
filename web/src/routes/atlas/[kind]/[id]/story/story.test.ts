@@ -86,7 +86,8 @@ describe('feature articles', () => {
 			expect(page).toContain(escaped(file.title));
 			let at = 0;
 			for (const block of file.body.filter((b) => b.type === 'p' || b.type === 'quote')) {
-				const next = page.indexOf(escaped(block.text!), at);
+				const words = block.text!.replace(/\[([^\]]+)\]\([a-z-]+:[a-z0-9-]+\)/g, '$1');
+				const next = page.replace(/<[^>]*>/g, '').indexOf(escaped(words), at);
 				expect(next, `${file.id}: ${block.text!.slice(0, 40)}`).toBeGreaterThan(-1);
 				at = next + 1;
 			}

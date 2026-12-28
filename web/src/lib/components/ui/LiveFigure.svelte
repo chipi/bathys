@@ -7,7 +7,7 @@
 	} from '#lib/api.ts';
 	import { live as words } from '#lib/strings/index.ts';
 	import type { Asked } from './ask.ts';
-	import { degrees, percent, shortDay, years } from './format.ts';
+	import { degrees, percent, shortDay, wholeNumber, years } from './format.ts';
 	import StateMark from './StateMark.svelte';
 
 	interface Props {
@@ -52,10 +52,15 @@
 		const days = [0, 7].map((back) =>
 			shortDay(new Date(Date.parse(`${figure.as_of}T00:00:00Z`) - back * 86_400_000).toISOString())
 		);
+		const count = figure.unit === 'floats';
 		return {
 			state: figure.state,
 			share,
-			value: share ? percent(figure.value) : degrees(figure.value, 1, anomaly),
+			value: count
+				? wholeNumber(figure.value)
+				: share
+					? percent(figure.value)
+					: degrees(figure.value, 1, anomaly),
 			day: days[0],
 			delta:
 				figure.delta === null
@@ -69,6 +74,8 @@
 					? null
 					: (coast ? words.againstNoaa : words.against)(years(figure.baseline)),
 			coast,
+			// What is said of the value itself, in place of the global band's words.
+			said: coast ?? (count ? words.floats(days[0]) : undefined),
 			preliminary: coast !== undefined && records[0].product_state === 'preliminary',
 			source: records[0],
 			records: records.map((record, at) => ({ ...record, day: days[at] }))
@@ -110,7 +117,7 @@
 		>
 	</span>
 	{#if band}<span class="stamp">{band}</span>{/if}
-	{#each shown.coast ?? [] as said (said)}<span class="stamp">{said}</span>{/each}
+	{#each shown.said ?? [] as said (said)}<span class="stamp">{said}</span>{/each}
 	<div class="drawer open" popover="auto" {id} role="dialog" aria-label={words.drawer}>
 		<div class="drawer-in">
 			<button
@@ -127,13 +134,13 @@
 				<li>
 					<span class="chain-k">{words.claim}</span>
 					<span class="chain-v"
-						>{label}: {shown.value}. {shown.coast
+						>{label}: {shown.value}. {shown.said
 							? ''
 							: shown.share
 								? words.shareArea
 								: words.area}</span
 					>
-					{#each shown.coast ?? [] as said (said)}
+					{#each shown.said ?? [] as said (said)}
 						<span class="chain-v">{said}</span>
 					{/each}
 					{#if shown.coast && shown.against}

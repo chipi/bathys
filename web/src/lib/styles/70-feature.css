@@ -911,6 +911,10 @@
 	transform: translate(-100%, -100%);
 	text-align: right;
 }
+.an a {
+	color: inherit;
+	text-decoration: underline;
+}
 .an b {
 	display: block;
 	font: 700 0.7rem var(--mono-font);

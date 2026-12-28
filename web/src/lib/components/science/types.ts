@@ -98,7 +98,8 @@ export const DRAWN = [
 	'core',
 	'reach',
 	'coast',
-	'equator'
+	'equator',
+	'reefbelt'
 ] as const;
 export type Drawn = (typeof DRAWN)[number];
 

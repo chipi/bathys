@@ -61,7 +61,7 @@ def test_the_newest_migrations_downgrade_and_upgrade_again(database: None) -> No
         held = move(command.upgrade, "head")
         assert head <= held
         below_0013 = move(command.downgrade, "ocean_0012_detection")
-        assert held - below_0013 == {"ocean_place_heatwave"}
+        assert held - below_0013 == {"ocean_place_heatwave", "ocean_float_count"}
         below_0012 = move(command.downgrade, "ocean_0011_floats")
         assert below_0013 - below_0012 == {
             "ocean_detection_day",

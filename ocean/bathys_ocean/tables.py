@@ -270,6 +270,23 @@ ocean_float = Table(
     Column("evidence_id", Integer, ForeignKey("ocean_evidence.id"), nullable=False),
 )
 
+# One row per index file read: the floats with a dated profile in the 30 days to its newest one.
+ocean_float_count = Table(
+    "ocean_float_count",
+    metadata,
+    Column(
+        "evidence_id",
+        Integer,
+        ForeignKey("ocean_evidence.id", ondelete="CASCADE"),
+        primary_key=True,
+        autoincrement=False,
+    ),
+    Column("window_first", Date, nullable=False),
+    Column("window_last", Date, nullable=False),
+    Column("floats", Integer, nullable=False),
+    Column("without_position", Integer, nullable=False),
+)
+
 ocean_protected_area = Table(
     "ocean_protected_area",
     metadata,

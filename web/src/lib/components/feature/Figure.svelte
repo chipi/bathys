@@ -3,9 +3,10 @@
 	import { feature } from '#lib/strings/index.ts';
 	import CreditLine from './CreditLine.svelte';
 	import { ownLabel } from './label.ts';
-	import type { Photo } from './types.ts';
+	import Prose from './Prose.svelte';
+	import type { Photo, Prose as ProseText } from './types.ts';
 
-	let { photo, caption }: { photo: Photo; caption: string } = $props();
+	let { photo, caption }: { photo: Photo; caption: ProseText } = $props();
 </script>
 
 <figure class="ft-fig">
@@ -15,7 +16,7 @@
 		alt={photo.alt}
 	/>
 	<figcaption>
-		{caption}
+		<Prose of={caption} />
 		{#if photo.credit}<span class="stamp"><CreditLine credit={photo.credit} /></span>{/if}
 		{#if photo.own}<span class="stamp">{ownLabel(caption, feature.illustration)}</span>{/if}
 	</figcaption>

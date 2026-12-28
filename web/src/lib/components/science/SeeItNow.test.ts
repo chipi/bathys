@@ -108,7 +108,11 @@ describe('See it now', () => {
 	});
 
 	it('leaves every row no route serves as it was', () => {
-		expect(UNSERVED.length).toBeGreaterThan(0);
+		const made = 'A made-up row no route serves';
+		const live = { h: 'See it now', rows: [made], links: [] };
+		const body = render(SeeItNow, { props: { live, initial: answered(today) } }).body;
+		expect(FIGURE_OF[made]).toBeUndefined();
+		expect(values(body)).toEqual(['unavailable TODO · data: measure this and show it here']);
 		for (const { id, live } of UNSERVED) {
 			const shown = values(box(id, answered(today)));
 			figures(live!).forEach((figure, k) => {

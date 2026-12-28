@@ -35,6 +35,9 @@ class Fire:
 
 current_fire: ContextVar[Optional[Fire]] = ContextVar("ocean_fire", default=None)
 
+#: The id of the platform's row while its jobs worker runs one of the data jobs.
+worker_run: ContextVar[Optional[str]] = ContextVar("ocean_worker_run", default=None)
+
 
 @dataclass(frozen=True)
 class Job:
@@ -214,7 +217,8 @@ def _open(job: Job, fire: Fire, period: date, attempt: int) -> tuple[int, Option
     from .tables import ocean_run
 
     slot = fire.scheduled_for.astimezone(timezone.utc)
-    run_key = f"ocean:{job.name}:{fire.name}:{slot:%Y%m%dT%H%M%S.%fZ}:{period}:{attempt}"
+    worker = worker_run.get()
+    run_key = worker or f"ocean:{job.name}:{fire.name}:{slot:%Y%m%dT%H%M%S.%fZ}:{period}:{attempt}"
     with rw_engine().begin() as conn:
         row_id = conn.execute(
             ocean_run.insert()
@@ -230,6 +234,9 @@ def _open(job: Job, fire: Fire, period: date, attempt: int) -> tuple[int, Option
             )
             .returning(ocean_run.c.id)
         ).scalar_one()
+    if worker:
+        # The worker writes and closes that row itself.
+        return row_id, None
     if _record(run_key, "running"):
         return row_id, run_key
     with rw_engine().begin() as conn:

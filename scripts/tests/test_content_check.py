@@ -192,6 +192,14 @@ def test_our_own_picture_needs_no_fields_of_others(content: Path) -> None:
     assert run(content).returncode == 0
 
 
+def test_an_entry_may_use_a_drawing_as_its_picture(content: Path) -> None:
+    drawings = json.loads((content / "graphics.json").read_text("utf-8"))
+    assert "feature-test-open" in drawings
+    edit(content, "place/test-reef.json", lambda d: d.update(pic="feature-test-open"))
+    done = run(content, "--no-source-check")
+    assert done.returncode == 0, done.stdout
+
+
 REFERENCE_FAULTS = [
     ("science-article/test-light.json", lambda d: d["terms"].append("gl-none"), "term/gl-none"),
     (

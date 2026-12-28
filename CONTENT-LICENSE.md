@@ -45,6 +45,9 @@ The code is under the MIT licence in [`LICENSE`](LICENSE).
   Bathys renders from it show providers' data. They are not under
   CC BY 4.0 as a whole: each provider's terms apply, with the credit
   beside the picture.
+- **The coastline of the maps drawn by code.** Natural Earth's 1:110m
+  land, in the public domain (`web/src/lib/maps/`). Bathys names it under
+  each map and claims no right in it.
 - **Pictures by others.** Each keeps its own licence, recorded per
   picture and shown in its caption and on the Credits page. Photographs under CC BY-SA
   keep that licence, and Bathys shows them unmodified: it does not

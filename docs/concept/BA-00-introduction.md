@@ -146,7 +146,7 @@ ADR are marked 🔶 PROPOSED. Every open question is in one list, BA-04
 | BA-00 Introduction | v0.15 | Glossary: opening picture, a photograph or a drawing (D200) |
 | BA-01 Vision | v0.6 | News, incidents and corpus removed; MCP deferred |
 | BA-02 Project Concept | v0.13 | Science holds eleven sections, the coral reef section among them |
-| BA-03 Data Catalog | v0.9 | The OISST credit is the citation of version 2.1 |
+| BA-03 Data Catalog | v0.10 | The Natural Earth coastline of the maps drawn by code |
 | BA-04 Technical Architecture | v0.14 | Routes for the Globe's layers, static search, no error report, the parts of the build |
 | BA-05 Design System | v0.5 | Machine-generated label and news items removed; evidence drawer limited to data and curated evidence |
 | BA-06 Provenance & Content Pipeline | v0.5 | Provenance for data, curated content and stories; no extracted claims |

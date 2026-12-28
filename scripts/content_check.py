@@ -371,7 +371,7 @@ class Check:
         self.relations(where, kind, entry)
         # A choice of picture is a link by id to a credit record, not a relation (RFC-004 §4).
         if "pic" in entry:
-            self.picture(where, entry["pic"], drawings=False)
+            self.picture(where, entry["pic"], drawings=True)
         for picture in entry.get("gallery", []):
             self.picture(where, picture, drawings=kind == "species")
         if self.strict:

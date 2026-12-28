@@ -1,11 +1,11 @@
 # RFC-001 — Scheduled jobs of the extension and their run record
 
-> **Status** · Draft v0.13  
+> **Status** · Draft v0.14  
 > **TA anchor** · TA §components/ocean-extension · TA §contracts/scheduled-jobs · TA §contracts/data-dictionary · TA §constraints/idempotent-jobs · TA §constraints/raw-files-immutable  
 > **Related** · [RFC-017](RFC-017-the-spike.md) (the spike), [RFC-002](RFC-002-pages-api-conventions.md) (the pages' API), RFC-014 (sources), ADR-014  
 > **Closes into** · ADR (pending)  
 > **Closing slice** · The spike (RFC-017), then Part 2, the data side  
-> **Why this is an RFC** · The platform does not yet run a scheduled extension job in a public deployment, and what Bathys records beside the platform's run record, how it repeats a run safely and when a value counts as late each have more than one honest answer.
+> **Why this is an RFC** · The platform's data jobs are present at the pinned commit and Bathys has moved one job onto them; how the temperature chain is cut into jobs, what Bathys records beside the platform's run record, how a run is repeated safely and when a value counts as late each have more than one honest answer.
 
 ## The question
 
@@ -13,21 +13,18 @@ Pulse, the events, a place's "today" and the Globe's layers read rows
 that something writes on a schedule. The `ocean` extension has one job,
 `oisst.daily`; RFC-014 names the others.
 
-The platform has three of the four parts needed. An extension declares a
-job kind, the scheduler fires it on a cron expression, and the platform's
-corpus has a run table. The part that joins them is missing at the pinned
-commit: the scheduler runs only where the privileged jobs API runs, and a
-job runner is handed no run record. The spike ran this and confirmed it
-([RFC-017](RFC-017-the-spike.md), step 7).
+The platform's data jobs are present at the commit Bathys is pinned to: an
+extension declares them, a worker of its own runs them on a schedule, and
+each attempt has a row in the platform's run table. The step 7 readings below
+are from before that, when nothing joined the three parts for an extension.
 
 The owner decided that the jobs are the platform's own job definitions and
-write its run records (D54; D-numbers label the
-owner's decisions). The platform is building its accepted design for data jobs on
-the branch Bathys is pinned to (D77), and until it lands Bathys schedules
-nothing (D80). The question left is what the extension keeps once the
-platform schedules and records its jobs, how a run is repeated safely, how
-the days from 2020 are loaded before release (D93), and when a value on a page
-is current, late or unavailable (D35).
+write its run records (D54; D-numbers label the owner's decisions), and that
+Bathys schedules nothing until the platform's data jobs land (D80; the
+platform took them on, D77). The questions left are how the jobs are cut,
+what the extension keeps beside the platform's record, how a run is repeated
+safely, how the days from 2020 are loaded before release (D93), and when a
+value on a page is current, late or unavailable (D35).
 
 ## What the platform does today
 
@@ -51,7 +48,29 @@ at commit `d518d9317`. These are readings; step 7 ran the behaviour at
 | An extension adds CLI subcommands, dispatched by name | `extensions.py:195`, `:220`; `cli.py:3297` |
 | The database engines open from the environment on first use | `db/engines.py:380-383` |
 | The run table `ingestion_runs` is in the `corpus` schema, with status `running`, `succeeded`, `failed` or `stale` | `db/schema.py:360-379` |
-| The accepted design for data jobs, run records and a worker (RFC-141 §7) is not built at this commit | `docs/rfc/RFC-141-non-text-content-types.md:438` |
+
+The data jobs are read at the pinned commit, `6963412a0`, and Bathys's own
+tests run them by calling the worker's method for one attempt:
+
+| Fact | Where |
+|---|---|
+| An extension declares data jobs, `Extension.data_jobs`, a map from kind to a `DataJob`: what to run, how many attempts and how long to wait between them | `extensions.py:96`, `:261` |
+| A job is handed its attempt: entry name, kind, corpus root, slot, attempt number, the run's id and the first attempt's, and a function that records counts | `extensions.py:76` |
+| A kind declared both as a data job and as a job kind stops the worker | `extensions.py:402` |
+| The worker is `jobs run`, with a schedule file of its own, no port, a heartbeat file and a clean stop | `jobs_worker.py` |
+| Each attempt is a row of `ingestion_runs` with `job_kind` set, claimed before the job runs; a row left `running` turns `stale` when a worker starts | `jobs_worker.py`, `db/job_runs.py` |
+| A failed attempt's exception text is stored in its row as it is, cut to a length (platform issue 2842) | `jobs_worker.py` |
+
+The platform's maintainers confirmed on 28 December 2026:
+
+- the supported deployment is one jobs worker for each schedule for each
+  database;
+- `job_kinds` keeps working beside `data_jobs`;
+- the rows of job runs may be read by SQL;
+- a restart loses the interrupted slot and any retry still waiting until the
+  next slot of the cron, so a job must be gap-based or idempotent;
+- once platform issue 2845 lands, the worker opens and checks the plane
+  engines at start, and a job that opens one lazily is not a supported path.
 
 The sister product's player also runs its scheduled work from a process
 of its own. The practice Bathys takes from it: one registry serves every
@@ -69,8 +88,8 @@ The two facts that shape this RFC:
 
 The trigger of the spike worked, and it stands on platform internals that are
 public nowhere: the scheduler class and the run-record function. The platform
-promises to keep neither, and its accepted design changes the first and
-replaces the direct use of the second.
+promises to keep neither, and its data jobs replace Bathys's use of the first
+and, for a run of the worker, of the second.
 
 ## Use cases
 
@@ -111,27 +130,39 @@ replaces the direct use of the second.
 
 ## Proposed approach
 
-### 1. The platform's data jobs, and nothing scheduled until they land
+### 1. The platform's data jobs, and Bathys's two
 
-**Until the platform's data jobs land, nothing is scheduled** (D80). After
-an initial load, the jobs are run by hand with the one-shot commands when
-needed (TA §contracts/scheduled-jobs). The same holds for the release: no timer
-or scheduler of Bathys's own is written, the release does not wait for the
-platform's, and a block reads `late` when a run is missed, which is accepted
-(D92).
+**Nothing of Bathys runs on a schedule yet.** The extension declares data
+jobs; a schedule exists only where a deployment gives a worker a schedule
+file, and none is in this repository. Until then the jobs are run by hand with
+the one-shot commands (TA §contracts/scheduled-jobs), and a block reads `late`
+when a run is missed, which is accepted (D92).
 
-**What the platform builds** (D77; platform issue 2836) is the first phase of
-its accepted design for data jobs, RFC-141 §7; TA §contracts/scheduled-jobs
-holds its shape and what it leaves out.
+The proposed shape is two data jobs:
 
-**What Bathys does when it lands:** the job moves from `job_kinds` to
-`data_jobs`, the trigger and the wrapper are deleted, and step 7 of the spike
-is run again against the platform's worker.
+| Job | What one attempt does | State |
+|---|---|---|
+| The OISST chain | The days, then the series, then the heatwave detection of each baseline, as one ordered chain in one job | Proposed; `oisst.daily` stays in `job_kinds` until it is built |
+| `argo.index` | What the command `argo-index` does | Built: 2 attempts, 600 s apart |
+
+`argo.index` runs the code path of its command, so its run events, its lock and
+its `ocean_run` row are the command's. It refuses to run when `OCEAN_DATA_DIR`
+is not set, so that a worker in the wrong place never downloads the raw data
+again into a directory of its own. It records its counts on the platform's row.
+A failure carries a fixed text with no address, because the platform stores
+exception text unredacted (issue 2842). A run by hand is told apart from the
+worker's by `PODCAST_RUN_TRIGGER`: a worker's environment sets it, or its run
+events say `manual`.
+
+The job reads and writes the player plane through the platform's ordinary
+engine accessor, which opens the engine on first use. Once the platform opens
+the plane engines at its worker's start (issue 2845), the engine is already
+open when the job asks, and the job needs no change.
 
 **What is on hold:** `worker.py`, a trigger that builds the platform's
-scheduler in a process of Bathys's own, and `runs.py`, the wrapper that locks,
-retries and records. Both stay in the tree as step 7 ran them, take no further
-work and are deleted when the platform's worker exists.
+scheduler in a process of Bathys's own. It takes no further work and is deleted
+with the last job's move. `runs.py`, the wrapper that locks, retries and
+records, stays.
 
 The daily temperature job also writes the day's map file to a directory that
 the public server reads ([RFC-011](RFC-011-tiles.md) §3; D95). As built, the
@@ -140,15 +171,15 @@ does.
 
 ### 2. One registry, and a job defined by the gap
 
-Every job is registered once, with the platform: in `Extension.job_kinds`
-today, in `data_jobs` when the platform has it. The worker and a one-shot
-command (`run this job for this period`, for a re-run or a backfill) both go
-through that registry.
+Every scheduled job is registered once, with the platform: in
+`Extension.data_jobs`, or in `Extension.job_kinds` until it moves; never both,
+which stops the worker. The worker and a one-shot command (`run this job for
+this period`, for a re-run or a backfill) run the same code.
 
 A job does not fetch "today's file". It works out which periods in its
 window are missing or not yet final, and fills those. A missed slot, a
-late publication and a failed attempt are then the same case, and the
-next run mends it. For the daily temperature the window includes the
+slot lost to a restart, a late publication and a failed attempt are then the
+same case, and the next run mends it. For the daily temperature the window includes the
 re-check for final files over the last 30 days (BA-04 §14.3.1). The job takes
 one day. The command `days-load` works out the gap: it asks for every day of its
 range that is missing or unfinished, and every day still held as preliminary,
@@ -164,14 +195,22 @@ chlorophyll add `currents.daily` and `colour.daily` on the same condition
 
 ### 3. The run record
 
-Every attempt writes the platform's run record (D54). With data jobs the
-platform writes it, and retries and stale marking are the platform's too.
+Every attempt writes the platform's run record (D54). For a data job the
+worker writes it, and the retries and the marking of rows left open are the
+worker's too.
 
-Beside it the extension keeps `ocean_run` for what Bathys's routes read and
-the platform's record does not carry; its columns and status words are TA
-§contracts/data-dictionary. Which columns stay is decided when the platform's
-record exists to compare with.
+Beside it the extension keeps `ocean_run`, which its routes read: the
+platform's rows are in the `corpus` schema, on which the plane roles have no
+privilege. Its columns and status words are TA §contracts/data-dictionary.
 
+- Under the worker, `platform_run_id` is the id of the attempt's row,
+  `job:{entry}:{slot}:{attempt}`, and the wrapper writes no second record.
+- `scheduled_for` is when the run started, not the slot. The platform's row
+  holds the slot, and `ocean_run` is unique on job, `scheduled_for`, attempt
+  and period, while a retry of the platform's starts the wrapper's own count at
+  1 again.
+- A run by hand keeps the older record: the wrapper writes both rows, the
+  platform's under an `ocean:` key.
 - A period the provider has not published yet is a success that wrote no
   records, not a failure.
 - A failed job leaves its failure: the record is written apart from the job's
@@ -181,10 +220,6 @@ record exists to compare with.
 
 Which files and versions a run read is not repeated here: each value's
 evidence names the file, its checksum and its version.
-
-Until the data jobs land, a hand run of `oisst-fetch` goes through the wrapper
-and writes both records. How a hand run is recorded once the wrapper is gone
-is open (question 2).
 
 ### 4. Running a job again
 
@@ -200,9 +235,9 @@ is open (question 2).
 - Correction history and superseded evidence stay. What a superseded
   daily value keeps is an open question below.
 - A one-shot run and the worker can meet on the same job. The wrapper takes a
-  database advisory lock per job. The platform's claim protects one attempt
-  of one slot and not a run by hand, so the lock is kept or replaced when the
-  wrapper goes.
+  database advisory lock per job, and it stays: the platform's claim protects
+  one attempt of one slot and not a run by hand. A data job that finds the lock
+  held fails its attempt.
 
 Step 7 ran the same day twice by the one-shot command and no cell, evidence or
 raw file count changed.
@@ -308,6 +343,19 @@ reaches readers; the alert is what keeps that.
 
 ## Alternatives considered
 
+- **One data job for each step, on staggered crons.** Each step keeps its own
+  retries and rows. Set aside: nothing enforces the order, so a late or failed
+  step lets the next one run on the day before.
+- **One data job for everything, Argo included.** One entry to schedule. Set
+  aside: a failure of the Argo index would block the temperature chain, which
+  does not read it.
+- **Dropping `ocean_run` for the platform's rows.** One record of each attempt.
+  Set aside: the routes read `ocean_run` for a value's state, and the plane
+  roles have no privilege on `corpus`.
+- **The slot in `ocean_run.scheduled_for`, with the unique constraint widened
+  to carry it.** Bathys's row would name its slot. Set aside: it needs a
+  migration, and the platform's row, which `platform_run_id` names, holds the
+  slot already.
 - **Keep Bathys's own trigger running until the platform's lands.** Step 7
   showed that it works. Set aside by D80: it rests on internals that are
   public nowhere, and it is deleted as soon as the platform's worker exists.
@@ -321,7 +369,7 @@ reaches readers; the alert is what keeps that.
 - **A plain interval loop calling the job functions.** The smallest thing
   that works, with no dependency on the scheduler class. Set aside: Bathys's
   jobs have different cadences, which cron expresses and an interval loop
-  rebuilds by hand, and the platform's worker is being built.
+  rebuilds by hand, and the platform has a worker.
 - **The host's cron calling the one-shot command.** No new long-running
   process. Set aside: the schedule then lives in deployment
   configuration, outside this repository and outside its tests.
@@ -336,30 +384,25 @@ reaches readers; the alert is what keeps that.
 
 ## Trade-offs
 
-- Until the platform's data jobs land, values are as new as the last hand
-  run, and someone has to make it.
-- The timing of that landing is the platform's.
+- Until a worker is scheduled, values are as new as the last hand run, and
+  someone has to make it.
 - Two run records for one attempt: the platform's and Bathys's detail.
-- Code that step 7 proved is deleted, with its lock, its retries and its
-  stale marking.
+- One chain means a failure in a late step repeats the earlier ones, which
+  then find nothing to do.
+- A restart of the worker loses the interrupted slot and any waiting retry
+  until the next slot.
 - The job also writes files the public server reads, the day's map files
   (D95; TA §components/rendered-assets), so the two share a
   directory ([RFC-011](RFC-011-tiles.md) §3).
 
 ## Open questions
 
-1. What does the platform's record of a job run carry, so that `ocean_run`
-   keeps only the rest? Read when phase 1a is on the pinned branch.
-2. How is a run by hand recorded once the wrapper is deleted? D54 asks for the
-   platform's record of every attempt.
-3. The daily chain (fetch, region aggregates, detection) has an order. Is
-   it one job with steps, or separate jobs that each read what is stored?
-4. `ocean_observation` has one row per day and cell, so a final file
+1. `ocean_observation` has one row per day and cell, so a final file
    overwrites preliminary values. The evidence row stays; are the
    superseded values needed too?
-5. The thresholds of section 6, once each source's publication lag is
+2. The thresholds of section 6, once each source's publication lag is
    measured.
-6. How long are run records kept? A state needs at least the last
+3. How long are run records kept? A state needs at least the last
    successful run of each job.
 
 ## Closing evidence
@@ -370,17 +413,23 @@ Produced by the spike ([RFC-017](RFC-017-the-spike.md), step 7), with
 Bathys's own trigger: the results are in its table and its
 [findings](../research/findings/spike-step-7.md).
 
-Still to produce: **step 7 run again on the platform's worker** (D77, D80),
-with the job declared in `data_jobs`:
+Produced for `argo.index`, by the extension's tests
+(`ocean/tests/test_data_jobs.py`), which call the worker's method for one
+attempt on a made-up index: a `succeeded` row of the platform's and an
+`ocean_run` row that names it; a forced failure that leaves a `failed` row and
+a `succeeded` attempt 2; a held lock and a missing data directory that fail
+with their fixed texts; a second run that changes no count.
 
-- in the public posture, the worker fires `oisst.daily` on its cron and the
+Still to produce, **on a running worker** (D77, D80), for both jobs:
+
+- in the public posture, the worker fires the job on its cron and the
   platform's own code leaves a `succeeded` row;
-- a forced failure leaves a `failed` row and a `succeeded` retry with the
-  next attempt number;
+- a failed attempt is retried by the worker's own timer;
 - a killed worker's row becomes `stale` at the next start;
 - a second run of the same period leaves every row count unchanged;
 - a stopped worker's missed slot, and what the platform does with it,
-  recorded.
+  recorded;
+- the OISST chain, in its order, stopped part way and mended by the next run.
 
 Produced by Part 2: the other jobs of [RFC-014](RFC-014-sources.md) run by the
 same worker, each leaving a run record and changing nothing on a second run
@@ -404,6 +453,10 @@ the same commit.
 
 ## Changelog
 
+- v0.14 · 2026-12-28 · The platform's data jobs are present at the pinned commit. Proposed: one chained OISST job and a
+  separate Argo job; `ocean_run` and the advisory lock are kept. Built: `argo.index` as a data job. Records what the
+  platform's maintainers confirmed. The open questions on the platform's record, on runs by hand and on the chain are
+  answered above and leave the list.
 - v0.13 · 2026-12-26 · §5 gives the measured times and sizes of the load in place of projections; §6's rule is read
   by route 10 too, and by route 21 for the Argo index.
 - v0.12 · 2026-12-26 · §5 states an open point: the lock's hand-over between the batches of a load does not let a

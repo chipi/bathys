@@ -1,6 +1,6 @@
 # UXS-009 — Sources and credits, Credits, Colophon and Library
 
-> **Status** · Draft v0.12 · 2026-12-28  
+> **Status** · Draft v0.13 · 2026-12-28  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/sources.html`, `credits.html`,
 > `colophon.html`, `library.html`, `prov.js`, `mockup.js`, `base.css`, `flavors.css`, and the records in `data/`)  
 > **IA anchor** · IA §surfaces/data · IA §url-structure · IA §shell-regions · IA §shared-tokens  
@@ -146,7 +146,7 @@ A row stands in the table, and a citation under it, only for a source whose term
 | Region | Rule |
 |---|---|
 | Summary | The number of images and of sources, then: use of an agency's or institution's imagery does not imply its endorsement; trademarks belong to their owners. |
-| Thank you | Between the summary and the contents, at most 70 characters wide: a heading at 1.4rem, one sentence, then "For data and maps:" with the makers of the Globe's base map and the provider of each listed dataset, a line naming CesiumJS as what draws the Globe with its licence as a link, and "For pictures:" with each name a listed picture by others is credited to, once, separated by middle dots. The names are read from the records, and none is typed for the page. It has no contents pill. |
+| Thank you | Between the summary and the contents, at most 70 characters wide: a heading at 1.4rem, one sentence, then "For data and maps:" with the makers of the Globe's base map, Natural Earth, whose coastline the maps drawn by code stand on, and the provider of each listed dataset, a line naming CesiumJS as what draws the Globe with its licence as a link, and "For pictures:" with each name a listed picture by others is credited to, once, separated by middle dots. The names are read from the records, and none is typed for the page. It has no contents pill. |
 | Words and sources | Under Thank you and before the contents, in the same column and heading size: one paragraph saying that the texts are compared with the sentences the research notes record from their sources, that a passage too close to a source's wording is reworded and the change independently reviewed, and that the check covers the recorded sentences and not every page of every source. It has no contents pill. |
 | Section | One per source. Its stamp: the source's licence terms, then its host as a link marked ↗. |
 | Item | A thumbnail 96 by 64px, cropped to fill, radius 8px, 14px left of the text: the title in bold, the author, a stamp with the licence (a link where it has an address), "original ↗" and "changed:" with what was done, then "Used on" and every page as a link, 0.82rem `--muted`. |
@@ -247,6 +247,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.13 · 2026-12-28 · §Credits: Natural Earth is thanked among the data and maps.
 - v0.12 · 2026-12-28 · §Credits: how the texts are checked against their sources. Not drawn in the mock-up.
 - v0.11 · 2026-12-27 · Thanks on Credits; on the Colophon the reviewer named as an AI, only typefaces that are served, the illustrations counted as Credits lists them, and a Contact section; the Library's headings for books and for news. Not drawn in the mock-up.
 - v0.10 · 2026-12-27 · The Sources page prints each cleared dataset's citation under its table (D236). The section is

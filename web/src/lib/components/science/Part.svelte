@@ -27,6 +27,7 @@
 	import PartialsDiagram from './PartialsDiagram.svelte';
 	import RaysDiagram from './RaysDiagram.svelte';
 	import ReachDiagram from './ReachDiagram.svelte';
+	import ReefbeltDiagram from './ReefbeltDiagram.svelte';
 	import SinkingDiagram from './SinkingDiagram.svelte';
 	import SquaresDiagram from './SquaresDiagram.svelte';
 	import SqueezeDiagram from './SqueezeDiagram.svelte';
@@ -76,7 +77,8 @@
 		core: CoreDiagram,
 		reach: ReachDiagram,
 		coast: CoastDiagram,
-		equator: EquatorDiagram
+		equator: EquatorDiagram,
+		reefbelt: ReefbeltDiagram
 	};
 	const Coded = $derived(
 		part.figure && part.figure.type !== 'explainer' ? DIAGRAMS[part.figure.type] : null

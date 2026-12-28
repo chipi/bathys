@@ -552,6 +552,21 @@ export const science = {
 			'is turned northwards and just south of it southwards; the two streams part and water rises between ' +
 			'them.'
 	},
+	map: {
+		base:
+			'Equal Earth projection, centred on 155° E; coastlines simplified, small islands left out. ' +
+			'Base map: Natural Earth.'
+	},
+	reefbelt: {
+		north: 'about 35° N',
+		equator: 'Equator',
+		south: 'about 35° S',
+		summary:
+			'A world map with the Pacific in the middle. A line at about 35 degrees north crosses the ' +
+			'Mediterranean, Japan and the southern United States, and one at about 35 degrees south ' +
+			'passes by the tip of Africa, southern Australia, the north of New Zealand and the middle ' +
+			'of Chile. The Equator runs midway between them.'
+	},
 	profile: {
 		temperature: 'Temperature, °C',
 		depth: 'Depth, m',

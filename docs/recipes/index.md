@@ -15,6 +15,7 @@ page; the skills in `.claude/skills/` are thin pointers to these recipes.
 | [Glossary term](glossary-term.md) | Writing a glossary term and its Lens patterns: the source for each sentence, the hit list of a pattern, the independent review and its record |
 | [Connecting content](connecting-content.md) | Wiring a new piece into the rest: the link fields, what each kind of piece has before it is done, and the script that shows a record's links |
 | [House graphics](house-graphics.md) | Making an illustration in the house style with an image model, and recording how it was made |
+| [Maps](maps.md) | Drawing a map in code: the projection for each job, water as the figure, coastline, labels, lines and areas, what may never be mapped, and how a map is checked |
 | [Picking pictures](picking-pictures.md) | Choosing a hero picture and a gallery: candidates, scores from a local vision model, the bar, the record |
 
 Still to write, each when the job is first done in the mock-up: adding images in bulk, adding a

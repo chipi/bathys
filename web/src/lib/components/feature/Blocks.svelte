@@ -1,6 +1,7 @@
 <script lang="ts">
 	import AnnotatedFigure from './AnnotatedFigure.svelte';
 	import Figure from './Figure.svelte';
+	import Prose from './Prose.svelte';
 	import Quote from './Quote.svelte';
 	import ScaleFigure from './ScaleFigure.svelte';
 	import SeasonStrip from './SeasonStrip.svelte';
@@ -12,7 +13,7 @@
 
 {#each view.blocks as block, i (i)}
 	{#if block.type === 'p'}
-		<p class={[block.first && 'ft-first']}>{block.text}</p>
+		<p class={[block.first && 'ft-first']}><Prose of={block.text} /></p>
 	{:else if block.type === 'h'}
 		<h2><span class="ft-label">{view.place.name}</span>{block.text}</h2>
 	{:else if block.type === 'quote'}

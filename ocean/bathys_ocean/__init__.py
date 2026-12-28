@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Sequence
 
-from podcast_scraper.extensions import CliCommand, DbModule, Extension, RouterMount
+from podcast_scraper.extensions import CliCommand, DataJob, DbModule, Extension, RouterMount
 
 
 def _routers() -> Sequence[RouterMount]:
@@ -29,6 +29,12 @@ def _job_kinds() -> dict:
     from . import jobs
 
     return {jobs.JOB_KIND: jobs.run_daily}
+
+
+def _data_jobs() -> dict[str, DataJob]:
+    from . import data_jobs
+
+    return data_jobs.DATA_JOBS
 
 
 def _cli() -> dict:
@@ -69,5 +75,6 @@ EXTENSION = Extension(
     routers=_routers,
     database=_database(),
     job_kinds=_job_kinds(),
+    data_jobs=_data_jobs(),
     cli_commands=_cli(),
 )

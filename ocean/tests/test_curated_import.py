@@ -14,6 +14,7 @@ from body import CONTENT, DIVER, OTHER, related, RUN, SHIP
 from sqlalchemy import select
 
 from bathys_ocean import curated
+from bathys_ocean.roots import schema_dir
 from bathys_ocean.tables import ocean_curated_record, ocean_curated_relation, ocean_import
 
 pytestmark = pytest.mark.skipif(
@@ -57,7 +58,13 @@ def rows(table) -> list[dict]:
 
 
 def relations_of(files: tuple[str, ...]) -> int:
-    return sum(len(json.loads((CONTENT / f).read_text())["relations"]) for f in files)
+    vocabulary = json.loads((schema_dir() / "relations.json").read_text())
+    imported = {r["name"] for r in vocabulary if r["imported"]}
+    return sum(
+        relation["relation"] in imported
+        for f in files
+        for relation in json.loads((CONTENT / f).read_text())["relations"]
+    )
 
 
 def run(root: Path, *extra: str) -> int:

@@ -2,7 +2,8 @@
 
 The temperature series and the global figures are those of the global band (``series.py``). Route 1
 also gives a figure for each coastal region of ``regions.py``, worked out here from the newest day
-file and the one seven days before, as route 7 reads a place; none is stored. The share of the
+file and the one seven days before, as route 7 reads a place; none is stored. It gives the count of
+Argo floats that sent a profile in the last 30 days, stored when the index is read. The share of the
 ocean in a marine heatwave, a figure and a series, is read from the detected days: it ends on the
 shown day, a week before the newest one. A mean of it, of a month or a year, carries the evidence
 of the last day it is the mean of.
@@ -20,7 +21,7 @@ from pydantic import BaseModel, model_serializer
 from sqlalchemy import and_, func, Select, select
 from sqlalchemy.engine import Connection
 
-from . import dayfile, days, method_params, oisst, regions, series
+from . import argo, dayfile, days, method_params, oisst, regions, series
 from .common import answer, as_evidence, Evidence, NO_STORE, read
 from .events import cleared_evidence, JOB as DETECTION_JOB, newest_detected
 from .state import state_for
@@ -28,11 +29,13 @@ from .tables import (
     ocean_dataset as dataset,
     ocean_detection_day as detection,
     ocean_evidence as evidence,
+    ocean_float_count as counts,
     ocean_region_value as value,
 )
 
 UNIT = "degC"
 SHARE_KEY = "heatwave_area_share"
+FLOATS_FIGURE = "argo_floats_30_days"
 # RFC-002: the window without ``from``, and the longest one answered day by day.
 DEFAULT_DAYS = 365
 DAILY_DAYS = 366
@@ -50,6 +53,13 @@ COASTS = (
 router = APIRouter()
 
 
+class Window(BaseModel):
+    """The first and last day a count is over."""
+
+    first: date
+    last: date
+
+
 class Figure(BaseModel):
     key: Literal[
         "sst",
@@ -57,17 +67,27 @@ class Figure(BaseModel):
         "heatwave_area_share",
         "sst_california_coast",
         "sst_anomaly_peru_coast",
+        "argo_floats_30_days",
     ]
-    value: float | None
+    value: int | float | None
     unit: str
     baseline: str | None
     delta: float | None
     delta_basis: Literal["week"] | None
     err: float | None
     as_of: date | None
+    # A count's alone.
+    window: Window | None = None
     state: Literal["current", "late", "unavailable"]
     dataset_id: str
     evidence_id: list[int]
+
+    @model_serializer(mode="wrap")
+    def _without_empty_window(self, handler: Any) -> dict[str, Any]:
+        values: dict[str, Any] = handler(self)
+        if values.get("window") is None:
+            values.pop("window", None)
+        return values
 
 
 class Today(BaseModel):
@@ -268,6 +288,46 @@ def _coasts(conn: Connection, used: dict[int, Evidence]) -> list[Figure]:
     return figures
 
 
+def _floats(conn: Connection, used: dict[int, Evidence]) -> Figure | None:
+    """The count of the newest index read; ``None``, and no figure, when none may be shown."""
+    stmt = (
+        select(
+            counts.c.window_first,
+            counts.c.window_last,
+            counts.c.floats,
+            evidence,
+            dataset.c.short_name,
+            dataset.c.credit_text,
+            dataset.c.licence,
+        )
+        .select_from(counts)
+        .join(evidence, evidence.c.id == counts.c.evidence_id)
+        .join(dataset, and_(dataset.c.dataset_id == evidence.c.dataset_id, dataset.c.show == "yes"))
+        # Of two files that end on the same day, the later one holds the profiles that came late.
+        .order_by(counts.c.window_last.desc(), evidence.c.retrieved_at.desc(), evidence.c.id.desc())
+        .limit(1)
+    )
+    row = conn.execute(stmt).mappings().first()
+    if row is None:
+        return None
+    used[row["id"]] = as_evidence(row)
+    last = row["window_last"]
+    return Figure(
+        key=FLOATS_FIGURE,
+        value=row["floats"],
+        unit="floats",
+        baseline=None,
+        delta=None,
+        delta_basis=None,
+        err=None,
+        as_of=last,
+        window=Window(first=row["window_first"], last=last),
+        state=state_for(conn, argo.JOB, last, today=_today()),
+        dataset_id=argo.DATASET_ID,
+        evidence_id=[row["id"]],
+    )
+
+
 def _detected(baseline: str) -> Select:
     return (
         cleared_evidence()
@@ -401,6 +461,9 @@ def today(request: Request, baseline: Literal["1982-2011", "1991-2020"] = "1982-
             events_open = share[1]
         if _cleared(conn):
             figures.extend(_coasts(conn, used))
+        floats = _floats(conn, used)
+        if floats:
+            figures.append(floats)
         return Today(
             baseline=baseline,
             figures=figures,

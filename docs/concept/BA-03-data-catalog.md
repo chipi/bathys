@@ -2,7 +2,9 @@
 
 ## BA-03 · Data / Content Catalog
 
-> v0.9 · Draft · December 2026
+> v0.10 · Draft · December 2026
+> What changed in v0.10 (2026-12-28): the Natural Earth coastline of the pages' maps (§1.15).
+>
 > What changed in v0.9 (2026-12-27): the OISST credit is the citation of version 2.1.
 >
 > What changed in v0.8 (2026-12-26): the owner's photographs are all rights reserved (D202).
@@ -341,6 +343,22 @@ osmdata.openstreetmap.de licence page.
 | **Redistribution** | Show: only the rasterized tiles, which carry the credit. The polygons and any vector derivative are **not** published. Publishing the polygons, or vector tiles from them, would need the ODbL share-alike terms and the same credit; that has not been done. |
 | **Object types produced** | None |
 | **Bathys surfaces** | Globe (seafloor and water explorer) |
+
+### 1.15 Natural Earth land (1:110m)
+
+Terms read 2026-12-28 on the provider's terms of use page.
+
+| Field | Detail |
+|-------|--------|
+| **What it provides** | A generalised world coastline: the base of the maps the pages draw by code. |
+| **Access** | `ne_110m_land.geojson` from the provider's official repository, tag v5.1.2 (127 polygons; fetched 2026-12-28). |
+| **License** | Public domain: "All versions of Natural Earth raster + vector map data found on this website are in the public domain", and "No permission is needed to use Natural Earth. Crediting the authors is unnecessary." |
+| **Ingest mode** | Once; the derived file is committed |
+| **Cadence** | Static |
+| **Status** | New |
+| **Redistribution** | Yes, in any form. Bathys keeps a rounded copy and a projected one in its public repository and names the source under each map. |
+| **Object types produced** | None |
+| **Bathys surfaces** | Maps drawn by code (science articles) |
 
 ---
 
@@ -1086,10 +1104,11 @@ context and decider. One line each, with where it lives:
 
 ## Changelog
 
+- v0.10 · 2026-12-28 · §1.15: Natural Earth's 1:110m land, the base of the maps drawn by code.
 - v0.9 · 2026-12-27 · §1.3: the OISST credit is NCEI's citation of version 2.1 and its method paper, where v0.8 held
   the version 2 acknowledgement and DOI.
 - v0.8 · 2026-12-26 · The owner's photographs are all rights reserved, shown with the photographer's permission
   (D202; §7.1).
 - v0.7 · 2026-12-26 · "Redistributes no provider data" corrected to what D95 and ADR-016 allow (header and §0.1).
 
-*Bathys — BA-03 Data / Content Catalog · v0.9 · December 2026*
+*Bathys — BA-03 Data / Content Catalog · v0.10 · December 2026*

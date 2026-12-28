@@ -1,10 +1,12 @@
 import { entryAddress, featureAddress } from '#lib/address.ts';
 import { served } from '#lib/components/atlas/routes.ts';
+import { wordsOf } from '#lib/components/feature/label.ts';
 import type {
 	ArticleView,
 	FeatureBlock,
 	Photo,
 	Plate,
+	Prose,
 	Route,
 	Scale,
 	Sketch
@@ -17,7 +19,9 @@ import {
 	type Block,
 	type FeatureArticle
 } from '#lib/server/editorial.ts';
+import { inlineLink } from '#lib/server/inline-link.ts';
 import { creditOf, graphic, picture } from '#lib/server/media.ts';
+import { parseInline } from '#lib/server/refs.ts';
 import { release } from '#lib/server/release.ts';
 // The dots' places on the base map stayed with the mock-up when the places moved to content/.
 import routeMaps from '#lib/components/feature/route-maps.json';
@@ -58,6 +62,8 @@ export function photo(id: string, alt?: string): Photo | null {
 		...(drawn.no_free_area && { noFreeArea: true as const })
 	};
 }
+
+type Label = Extract<FeatureBlock, { type: 'afig' }>['labels'][number];
 
 const stem = (file: string) => file.replace(/\.[a-z]+$/i, '');
 
@@ -115,26 +121,42 @@ function route(place: FeaturePlace): Route | null {
 	};
 }
 
+function prose(article: string, text: string): Exclude<Prose, string> {
+	return parseInline(text).map((segment) => {
+		if (segment.type === 'text') return segment;
+		if (segment.type === 'evidence') {
+			throw new Error(`feature-article/${article}: no evidence notes for '{ev:${segment.key}}'`);
+		}
+		const { href } = inlineLink(segment.ref);
+		return { type: 'link', text: segment.text, href };
+	});
+}
+
 function blocks(article: FeatureArticle, place: FeaturePlace, mapped: boolean): FeatureBlock[] {
 	let first = true;
+	const cut = (text: string) => prose(article.id, text);
 	return article.body.flatMap((block: Block): FeatureBlock | [] => {
 		switch (block.type) {
 			case 'p': {
-				const made: FeatureBlock = { type: 'p', text: block.text, first };
+				const made: FeatureBlock = { type: 'p', text: cut(block.text), first };
 				first = false;
 				return made;
 			}
 			case 'h':
 				return { type: 'h', text: block.text };
 			case 'quote':
-				return { type: 'quote', text: block.text, who: block.who };
+				return { type: 'quote', text: cut(block.text), who: block.who };
 			case 'fig': {
-				const found = photo(block.picture, block.caption);
-				return found ? { type: 'fig', photo: found, caption: block.caption } : [];
+				const caption = cut(block.caption);
+				const found = photo(block.picture, wordsOf(caption));
+				return found ? { type: 'fig', photo: found, caption } : [];
 			}
 			case 'afig': {
-				const found = photo(block.picture, block.caption);
-				const { caption, labels } = block;
+				const caption = cut(block.caption);
+				const found = photo(block.picture, wordsOf(caption));
+				const labels = block.labels.map(([x, y, title, text, side]): Label => {
+					return [x, y, title, cut(text), side];
+				});
 				return found ? { type: 'afig', photo: found, caption, labels } : [];
 			}
 			case 'sketch': {
