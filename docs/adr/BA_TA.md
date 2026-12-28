@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.55 · 2026-12-28  
+> **Status** · v0.58 · 2026-12-28  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -1119,8 +1119,8 @@ rejects a field it does not list.
 
 | Kind | Required besides | Optional besides |
 |---|---|---|
-| Mission | `type`, `status` (`historic`, `complete`, `running`), `years`; a `run_by` relation or `no_operator` (why there is none), never both and never neither (D82, D85) | `pic`, `story` `{art {path, alt, credit}, beats [{when, title, text}], note}`, `start_year`, `end_year`, `end_year_unknown` |
-| Asset | `type`, `status` (`active`, `retired`, `historic`, `commissioning`), `years`, `depth` (number or null), an `operated_by` relation | `about`, `depthNote`, `dived`, `service`, `serviceLabel`, `track`, `gallery`, `videos`, `external_id`, `start_year`, `end_year`, `end_year_unknown` |
+| Mission | `type`, `status` (`historic`, `complete`, `running`), `years`; one of a `run_by` relation, `person_operators` or `no_operator` (why there is none) (D82, D85, D263) | `pic`, `story` `{art {path, alt, credit}, beats [{when, title, text}], note}`, `start_year`, `end_year`, `end_year_unknown` |
+| Asset | `type`, `status` (`active`, `retired`, `historic`, `commissioning`), `years`, `depth` (number or null), one of an `operated_by` relation or `person_operators` (D263) | `about`, `depthNote`, `dived`, `service`, `serviceLabel`, `track`, `gallery`, `videos`, `external_id`, `start_year`, `end_year`, `end_year_unknown` |
 | Organization | `type`, `status` (`active`, `historic`), `years`, `colour` | `short`, `about`, `pic`, `position` |
 | Species | `type` | `scientific_name` `{value, sources}`, `about`, `gallery`, `external_id` |
 | Place | none | see "Place" |
@@ -1171,13 +1171,16 @@ The mock-up's "Tier now" fact is not carried (D104).
 
 #### Organization
 
-As built (`organization.schema.json`; 24 files). Every operator has a file, a
-person and a partnership included (D40); one operator key, `uaf`, has none
+As built (`organization.schema.json`; 24 files). Every organization that
+operates has a file, a partnership included (D40); one operator key, `uaf`, has none
 (O98). A mission run jointly by many countries names no operator and says why
 (D82, D85). The mock-up's repeated "Kind" fact is not carried (D104). `kind` is
 `igo`, `gov`, `inst`, `found`, `net` or `co`; a value for a person is not
 decided (RFC-004). Assets state `operated_by` and missions `run_by` or
-`no_operator`; the organization's side is derived.
+`no_operator`; the organization's side is derived. A person who ran an asset or a
+mission is named on the entry instead, in `person_operators`: one or more of
+`{person, sources}`, each with at least one source id of the entry, with no file,
+page or register row (D263).
 
 #### Species
 
@@ -1279,8 +1282,9 @@ translatable text and which the import reads. None is written. One vocabulary
 file, `schema/relations.json` (built), names each relation, the kinds it
 joins, its two phrases and whether it is imported: `operated_by`, `run_by`,
 `used`, `carried_by`, `dived_at`, `visited`, `lives_at` (imported), `about`,
-`explains`, `see_also` (not). Every operator is an organization entry,
-a person and a partnership included (D40). Open: whether a heatwave, a float
+`explains`, `see_also` (not). Every organization that operates is an
+organization entry, a partnership included (D40); a person who operated is no
+relation (`person_operators`, D263). Open: whether a heatwave, a float
 and an institute are places (O50, set aside by the owner); whether a mission
 names its places by a relation or by a `places[]` field
 (§contracts/open-points).
@@ -1348,7 +1352,7 @@ The file shapes of guided tours belong to RFC-008, after V1.
 | Picture record (`content/pictures.json`), keyed by picture id | `file`, `title`, `author_or_credit`, `licence`, `licence_id` (normalised), `source_page_url`; for a release, `licence_url` where the licence asks attribution and `sha256` of the fetched file for a picture by others (D24) | `own`, `licence_url` otherwise, `non_commercial` and `no_derivatives` (each set by hand where the basis is a decision; else derived from `licence_id`), `image_url`, `caption`, `description`, `subject`, `focal` [x, y], `score`, `model_score`, `picked`, `why`, `reason`, `rejected` [page, score, reason] (ADR-007) |
 | Video, on an entry | `title`, `credit`, `licence`, `licence_id`, `source`, `embed`, `poster` | `non_commercial`, `no_derivatives` |
 | 3D model (after V1, D29; no file in the mock-up) | `id`, `file`, `title`, `author_or_credit`, `licence`, `licence_id`, `licence_basis`, `source_page_url` | `licence_url`, `non_commercial`, `no_derivatives` |
-| Graphics, served (`content/graphics.json`; see "Graphics record"), keyed by graphic id | `file`, `aspect`, `style`, `date`, `tool`, `reference` | `name`, `sci`, `look`, `labels`, `note`, `length_m`, `modifications` (ADR-008) |
+| Graphics, served (`content/graphics.json`; see "Graphics record"), keyed by graphic id | `file`, `aspect`, `style`, `date`, `tool`, `reference` | `name`, `sci`, `look`, `labels`, `note`, `length_m`, `focal`, `modifications` (ADR-008) |
 | Graphics, not served (`docs/recipes/house-graphics-records.json`, beside the recipe), keyed by graphic id | `prompt` (the brief), `check` (the check note), `checked_by` (the checker), `model`, `job_id` (the job), `modifications`, `reference` | none |
 
 #### Stored files
@@ -1392,6 +1396,7 @@ page reads it.
 | `tool` | yes | string, the generic words `image model`, naming no product |
 | `reference` | yes | `{file, url?, licence?}`, strings: what it was checked against, its source |
 | `name`, `sci`, `look`, `note` | no | string |
+| `focal` | no | `[x, y]` as fractions of the sides: the point a crop keeps in view, as on a picture record |
 | `labels` | no | list of `[x, y, title, text]`, x and y in percent, or of `[title, text]`. A label needs no position: the page shows it as a titled line above the drawing (D113) |
 | `length_m` | no | number |
 | `sha256`, `bytes`, `master`, `no_master` | no | See "Stored files" |
@@ -1668,7 +1673,7 @@ health, version or schema address (RFC-002; run, step 8;
 extension adds the tags there, and on a line of its own the analytics
 collector, which accepts writes and is limited per address and request size
 (RFC-009). Three lines of their own forward fault reports and visit counts
-(`/e/`, `/s/script.js`, `/s/api/send`; ADR-021).
+(`/e/`, `/s/script.js`, `/s/api/send`; ADR-023).
 
 ### every-fact-has-a-source
 
@@ -1771,7 +1776,7 @@ address its setting names (`BATHYS_ERRORS_UPSTREAM` with
 `BATHYS_ERRORS_PATH`, `BATHYS_STATS_UPSTREAM`; `stack/.env.example`), with no
 cookie either way, and forwards nothing where none is set. The pages hold
 neither unless built with `PUBLIC_BATHYS_ERRORS=1` or
-`PUBLIC_BATHYS_STATS_SITE` (`web/.env.example`; ADR-021). (BA-04 §4.1; ADR-013, ADR-016.) One exception: a video in a
+`PUBLIC_BATHYS_STATS_SITE` (`web/.env.example`; ADR-023). (BA-04 §4.1; ADR-013, ADR-016.) One exception: a video in a
 gallery plays in an embedded player, which loads when the reader chooses
 it (owner, 2026-12-24).
 
@@ -1784,11 +1789,12 @@ Locked (owner, 2026-12-23; BA-04 §4.1, §20). One exception is accepted
 to `sessionStorage` that hold the scroll position of the open tab. They
 say nothing about the person and are gone when the tab closes. The build's tests fail when a built file
 holds `document.cookie` or `localStorage`. A second exception is accepted
-(owner, 2026-12-26; D190, ADR-021): where visits are counted, the key
+(owner, 2026-12-26 and 2026-12-27; D190, D238, ADR-023): the key
 `umami.disabled` in `localStorage`, written only by the visitor's "Do not
-count my visits" on `/privacy` and read by that page and the tracker. The
-build tests hold for a build with counting off; the error report's library is
-held to no storage in a build with it on.
+count my visits" on `/privacy` and read by that page, the tracker and the
+fault report; while it is there, the browser sends neither a visit nor a fault
+report. The build tests hold for a build with counting and fault reports off;
+the error report's library is held to no storage in a build with it on.
 
 ### rights-never-inferred
 
@@ -1870,8 +1876,8 @@ BA-04 §2.
 | 2D analytical maps | CesiumJS 2D, MapLibre with deck.gl, or none | Open | OQ-34 |
 | Charts | D3 or Observable Plot | Open | BA-04 §2.2 |
 | Image delivery | Build-time image pipeline, sized WebP and AVIF, served through Cloudflare | Proposed (CDN chosen by the owner, 2026-12-23) | BA-04 §4.3 |
-| Analytics | Self-hosted Umami on Bathys's own origin: its tracker script, page views only; off until set. The event list of RFC-009 is not built | Locked (tool, storage exception); in place | ADR-021; D190; RFC-009 |
-| Browser error reports | `@sentry/browser` 11.29.0, MIT, pinned exactly; errors only, fetched at the first fault, sent to the own origin; off until set | Locked; in place | ADR-021; D189, D192 |
+| Analytics | Self-hosted Umami on Bathys's own origin: its tracker script, page views only; off until set. The event list of RFC-009 is not built | Locked (tool, storage exception); in place | ADR-023; D190; RFC-009 |
+| Browser error reports | `@sentry/browser` 11.29.0, MIT, pinned exactly; errors only, fetched at the first fault, sent to the own origin; off until set | Locked; in place | ADR-023; D189, D192 |
 | Licences | Code MIT; Bathys's own text, stories and illustrations CC BY 4.0; the owner's photographs all rights reserved, shown with the photographer's permission (D202) | Proposed (content licence chosen by the owner, 2026-12-23) | BA-04 §10.3, `CONTENT-LICENSE.md` |
 | Documentation | MkDocs Material, strict build, GitHub Pages | In place | `docs/requirements.txt` |
 
@@ -1897,11 +1903,11 @@ used.
 | RFC-001 | Scheduled jobs of the extension and their run record | Draft v0.13 | ADR (pending) | Part 2, the data side; first evidence at the spike | OQ-07 |
 | RFC-002 | The pages' API: conventions, errors, paging, caching, versioning | Draft v0.10 | ADR (pending) | Part 2, the data side | OQ-39 |
 | RFC-003 | Observation uncertainty: stored and shown | Draft v0.6 | ADR (pending) | Part 2, the data side | OQ-40 |
-| RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.12 | ADRs (pending); ADR-019 settles layout and release | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
+| RFC-004 | The content model: kinds, relations, file schemas, the import and its rules, how a new kind is added | Draft v0.13 | ADRs (pending); ADR-019 settles layout and release | Part 1, the static site; first evidence at the spike | OQ-14, OQ-43, OQ-50 |
 | RFC-006 | MCP: explain, not export (deferred) | Draft v0.2 | ADRs (pending) | After V1 | OQ-16, OQ-17 |
 | RFC-007 | Provenance manifests, the licence allowlist, and the Credits, Colophon and Library pages | Draft v0.13 | ADRs (pending) | Part 1, the static site | none |
 | RFC-008 | Guided tours and narration | Draft v0.6 | ADRs (pending) | After V1 | none |
-| RFC-009 | Usage analytics | Draft v0.6 | ADR (pending) | Part 1, the static site | none |
+| RFC-009 | Usage analytics | Draft v0.7 | ADR (pending) | Part 1, the static site | none |
 | RFC-010 | Places of interest on the Globe | Draft v0.10 | ADRs (pending) | Part 3, the Globe | none |
 | RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.10 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
 | RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.10 | ADR (pending) | Part 1, the static site | none |
@@ -1912,7 +1918,7 @@ used.
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.8 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
-| RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.3 | ADR-022 (pending) | Part 1, the static site | none |
+| RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
 
 ### Questions closed by a part of the build or a test
 
@@ -1954,7 +1960,8 @@ those that wait on the platform. An ADR then records the result.
 | ADR-018 | The independent scientific review is the release gate for machine-drafted text | Accepted |
 | ADR-019 | Content is files in two families, and a release is a stricter build of the same files | Accepted; its consequence that no workflow runs the release check overtaken by D142; the schemas it names under `content/_schema/` are in `schema/`; where the files sit amended by ADR-020 |
 | ADR-020 | The public repository holds code; content, pictures and masters live in private repositories | Accepted |
-| ADR-021 | Fault reports and visit counts go through the own address; the opt-out flag is the one storage exception | Accepted |
+| ADR-021 | Fault reports and visit counts go through the own address; the opt-out flag is the one storage exception | Superseded by ADR-023 |
+| ADR-023 | Fault reports and visit counts go through the own address, and one choice stops both | Accepted |
 
 ### External dependencies
 
@@ -1973,6 +1980,11 @@ RFC row here.
 
 ## Changelog
 
+- v0.58 · 2026-12-28 · §contracts/curated-files: a graphics record may carry `focal`.
+- v0.57 · 2026-12-28 · §contracts/curated-files: a person may be the operator of an asset or a mission
+  (`person_operators`, D263). `map`: RFC-004 v0.13.
+- v0.56 · 2026-12-28 · ADR-023 supersedes ADR-021: the reader's one choice stops fault reports too.
+  §constraints/no-browser-storage, §stack and §map follow. `map`: RFC-009 v0.7 and RFC-020 v0.4.
 - v0.55 · 2026-12-28 · §contracts: a seventh single file, `science.json`, the introduction on the Science landing.
 - v0.54 · 2026-12-27 · `map`: RFC-012 v0.10, RFC-015 v0.13 and RFC-020 v0.3, the glossary's own page and the tree
   of Science.

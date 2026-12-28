@@ -36,6 +36,8 @@ export interface Entry {
 	pic?: string;
 	gallery?: string[];
 	relations: Relation[];
+	// A person who ran an asset or a mission: a name with its sources, and no entry of its own.
+	person_operators?: { person: string; sources: string[] }[];
 	sources: Source[];
 }
 

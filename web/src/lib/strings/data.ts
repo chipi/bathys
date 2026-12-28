@@ -66,6 +66,10 @@ export const data = {
 			licence: 'Apache License 2.0',
 			licenceUrl: 'https://github.com/CesiumGS/cesium/blob/main/LICENSE.md'
 		},
+		wording: {
+			heading: 'Words and sources',
+			line: 'The texts of Bathys are compared with the sentences that the research notes record from their sources. Where a passage follows a source’s wording too closely, it is reworded, and the change is independently reviewed. The check covers the source sentences that were recorded, not every page of every source.'
+		},
 		standIn: (kind: string) => `Stand-in drawing: ${kind}`,
 		standKinds: {
 			ship: 'ship',

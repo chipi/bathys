@@ -18,13 +18,15 @@ export interface Settings {
 	release: string;
 	page?: () => string;
 	agent?: () => string;
+	allowed?: () => boolean;
 }
 
 export function start({
 	environment,
 	release,
 	page = () => location.href,
-	agent = () => navigator.userAgent
+	agent = () => navigator.userAgent,
+	allowed = () => true
 }: Settings): (error: unknown) => void {
 	const client = new BrowserClient({
 		// Names no collector and holds no key: the web server adds both (stack/Caddyfile).
@@ -51,18 +53,20 @@ export function start({
 		denyUrls: [/^(chrome|moz|safari|safari-web)-extension:/],
 		// Only what is listed here leaves, whatever the library has added.
 		beforeSend: (event) =>
-			scrubbed({
-				type: undefined,
-				event_id: event.event_id,
-				timestamp: event.timestamp,
-				platform: event.platform,
-				level: event.level,
-				environment: event.environment,
-				release: event.release,
-				sdk: event.sdk,
-				exception: event.exception,
-				request: { url: page(), headers: { 'User-Agent': agent() } }
-			})
+			allowed()
+				? scrubbed({
+						type: undefined,
+						event_id: event.event_id,
+						timestamp: event.timestamp,
+						platform: event.platform,
+						level: event.level,
+						environment: event.environment,
+						release: event.release,
+						sdk: event.sdk,
+						exception: event.exception,
+						request: { url: page(), headers: { 'User-Agent': agent() } }
+					})
+				: null
 	});
 	getCurrentScope().setClient(client);
 	client.init();

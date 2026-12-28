@@ -1,4 +1,4 @@
-// The web side's settings for fault reports and the visit counter (ADR-021), from the environment or
+// The web side's settings for fault reports and the visit counter (ADR-023), from the environment or
 // from web/.env, which git ignores; web/.env.example names them. Public: they end up in the pages.
 
 import { loadEnv } from 'vite';

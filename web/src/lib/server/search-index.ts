@@ -29,7 +29,7 @@ import { fullArticles, sectionView } from '../../routes/science/views.server';
 import { load as sources } from '../../routes/data/+page.server';
 import { sourcesLine } from '../../routes/data/snapshot.ts';
 import { told } from '../../routes/stories/views.server';
-import { listEntries } from './catalogue';
+import { listEntries, personOperators } from './catalogue';
 import type { Entry } from './content';
 import { featureArticle, scienceArticle, scienceSections, type Exhibit } from './editorial';
 import { files } from './files';
@@ -105,6 +105,7 @@ function entry(kind: CatalogueKind, found: Full): Document {
 			found.lede === NO_ENTRY ? undefined : found.lede,
 			...prose,
 			found.no_operator,
+			personOperators(found),
 			found.end_year_unknown?.reason,
 			found.no_position,
 			[found.type, found.years].filter(Boolean).join(', '),

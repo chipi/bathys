@@ -1,14 +1,22 @@
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import BalloonDiagram from './BalloonDiagram.svelte';
+import BulgesDiagram from './BulgesDiagram.svelte';
+import BumpDiagram from './BumpDiagram.svelte';
 import ColourDepthDiagram from './ColourDepthDiagram.svelte';
 import DepthRecordsDiagram from './DepthRecordsDiagram.svelte';
 import DepthsDiagram from './DepthsDiagram.svelte';
+import DivesDiagram from './DivesDiagram.svelte';
 import HeadsDiagram from './HeadsDiagram.svelte';
+import OrbitsDiagram from './OrbitsDiagram.svelte';
 import OverlapDiagram from './OverlapDiagram.svelte';
 import Part from './Part.svelte';
 import PartialsDiagram from './PartialsDiagram.svelte';
+import RaysDiagram from './RaysDiagram.svelte';
 import SquaresDiagram from './SquaresDiagram.svelte';
+import SqueezeDiagram from './SqueezeDiagram.svelte';
+import VerticalDiagram from './VerticalDiagram.svelte';
+import WallsDiagram from './WallsDiagram.svelte';
 import type { PartView } from './types.ts';
 
 const props = { alt: 'What it is.', caption: 'A caption.' };
@@ -126,6 +134,118 @@ describe('the overlap of two eyes', () => {
 	});
 });
 
+describe('the walls of four crew spheres', () => {
+	it('draws each sphere and its wall to one scale', () => {
+		const html = render(WallsDiagram, { props }).body;
+		const rings = [
+			...html.matchAll(/data-wall="[\d.]+"[^>]*r="([\d.]+)" stroke-width="([\d.]+)"/g)
+		];
+		const inside = rings.map(([, r, w]) => 2 * (+r - +w / 2));
+
+		expect(marks(html, 'wall')).toEqual(['13', '6.4', '9', '7.6']);
+		expect(inside[1] / inside[0]).toBeCloseTo(1.09 / 1.9, 2);
+		expect(inside[3] / inside[0]).toBeCloseTo(2.1 / 1.9, 2);
+		expect(label(html)).toContain('Trieste, inside about 1.9 m, wall about 13–18 cm');
+		expect(label(html)).toContain('Alvin, present sphere, inside about 2.1 m, wall about 7.6 cm');
+		expect(label(html)).toContain('our subtraction');
+		expect(html).toContain('A caption.');
+	});
+});
+
+describe('air and sea water squeezed', () => {
+	it('draws each cube’s edge by the cube root of its litres', () => {
+		const html = render(SqueezeDiagram, { props }).body;
+		const edges = [...html.matchAll(/data-cube="\d+" d="M\d+ \d+h([\d.]+)/g)].map((m) => +m[1]);
+
+		expect(marks(html, 'cube')).toEqual(['500', '956']);
+		expect((edges[0] / 100) ** 3).toBeCloseTo(0.5, 3);
+		expect((edges[1] / 100) ** 3).toBeCloseTo(0.956, 3);
+		expect(label(html)).toContain('would fill only about 956 litres at about 10,935 m');
+		expect(html).toContain('A caption.');
+	});
+});
+
+describe('the pulls that raise two tides', () => {
+	it('draws the near pull longest and two arrows apart without the centre’s', () => {
+		const html = render(BulgesDiagram, { props }).body;
+
+		expect(marks(html, 'pull')).toEqual(['24', '38', '52']);
+		expect(marks(html, 'tide')).toEqual(['near', 'far']);
+		expect(label(html)).toContain('the far side is left behind');
+		expect(html).toContain('A caption.');
+	});
+});
+
+describe('the water under a wave', () => {
+	it('draws circles as wide as the wave is high that shrink with depth', () => {
+		const html = render(OrbitsDiagram, { props }).body;
+		const radii = [...html.matchAll(/data-orbit="[\d.]+"[^>]*r="([\d.]+)"/g)].map((m) => +m[1]);
+		const column = radii.slice(0, 4);
+
+		expect(column[0]).toBe(12);
+		expect(column).toEqual([...column].sort((a, b) => b - a));
+		expect(column[3] / column[0]).toBeLessThan(0.05);
+		expect(label(html)).toContain('hardly any motion');
+		expect(html).toContain('A caption.');
+	});
+});
+
+describe('sound in the slow layer', () => {
+	it('draws a path that sets out up and one that sets out down', () => {
+		const html = render(RaysDiagram, { props }).body;
+
+		expect(marks(html, 'ray')).toEqual(['up', 'down']);
+		expect(label(html)).toContain('turned back down');
+		expect(label(html)).toContain('turned back up');
+		expect(html).toContain('A caption.');
+	});
+});
+
+describe('a day of one layer of animals', () => {
+	it('sinks and rises at the stated speeds around sunrise and sunset', () => {
+		const html = render(VerticalDiagram, { props }).body;
+		const points = marks(html, 'layer')[0]
+			.split(' ')
+			.map((p) => p.split(':').map(Number));
+		const speed = ([a, from]: number[], [b, to]: number[]) => Math.abs(to - from) / (b - a) / 3600;
+
+		expect(points[1][0]).toBeCloseTo(6 - 20 / 60, 2);
+		expect(points[4][0]).toBeCloseTo(18 + 20 / 60, 2);
+		expect(speed(points[1], points[2])).toBeCloseTo(0.076, 3);
+		expect(speed(points[3], points[4])).toBeCloseTo(0.065, 3);
+		expect(marks(html, 'day')).toEqual(['350-590']);
+		expect(label(html)).toContain('about 7.6 cm a second');
+		expect(label(html)).toContain('rises at about 6.5.');
+		expect(html).toContain('A caption.');
+	});
+});
+
+describe('the deepest dives of two rays', () => {
+	it('draws each study’s deepest dive as a bar', () => {
+		const html = render(DivesDiagram, { props }).body;
+		const drawn = widths(html);
+
+		expect(marks(html, 'bar')).toEqual(['1246', '1896']);
+		expect(drawn[0] / drawn[1]).toBeCloseTo(1246 / 1896, 3);
+		expect(label(html)).toContain('Oceanic manta, one study, 1,246 m');
+		expect(label(html)).toContain('Sicklefin devil ray, one study, 1,896 m');
+		expect(html).toContain('A caption.');
+	});
+});
+
+describe('a bump over a sea mountain', () => {
+	it('draws the surface and the mountain and gives only the article’s sizes', () => {
+		const html = render(BumpDiagram, { props }).body;
+
+		expect(html).toContain('data-surface');
+		expect(html).toContain('data-mountain');
+		expect(label(html)).toContain(
+			'a mountain a few kilometres high makes a bump only a few metres high'
+		);
+		expect(html).toContain('A caption.');
+	});
+});
+
 describe('a part with one of the charts', () => {
 	it.each([
 		'colourdepth',
@@ -135,7 +255,15 @@ describe('a part with one of the charts', () => {
 		'depths',
 		'depthrecords',
 		'heads',
-		'overlap'
+		'overlap',
+		'walls',
+		'squeeze',
+		'bulges',
+		'orbits',
+		'rays',
+		'vertical',
+		'dives',
+		'bump'
 	] as const)('is %s where that is named', (type) => {
 		const part: PartView = {
 			h: 'A part',

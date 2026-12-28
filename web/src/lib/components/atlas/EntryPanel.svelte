@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { imageAttrs } from '#lib/pictures.ts';
+	import { imageAttrs, position } from '#lib/pictures.ts';
 	import { getContext, onMount, type Snippet } from 'svelte';
 	import { entryAddress } from '#lib/address.ts';
 	import Cite from '#lib/components/ui/Cite.svelte';
@@ -134,7 +134,7 @@
 	<div class="cp-head" style:--org={entry.colour}>
 		<span class="cat-chips">
 			{#if entry.operator}
-				{#if entry.operator.id === entry.id && entry.kind === 'organization'}
+				{#if !entry.operator.href || (entry.operator.id === entry.id && entry.kind === 'organization')}
 					<span class="cat-org">{entry.operator.short}</span>
 				{:else}
 					<a class="cat-org cp-orglink" href={entry.operator.href} title={entry.operator.name}>
@@ -161,7 +161,13 @@
 	{#if heroCredit}
 		<figure class="cp-fig">
 			{#if hero}
-				<img class="cp-img" {...imageAttrs(hero.src, wide, true)} src={hero.src} alt={hero.alt} />
+				<img
+					class="cp-img"
+					{...imageAttrs(hero.src, wide, true)}
+					src={hero.src}
+					alt={hero.alt}
+					style:object-position={position(hero.focal)}
+				/>
 			{:else}
 				<Shot frame={entry.frame} class="cp-img" colour={entry.colour} sizes={wide} priority />
 			{/if}
@@ -326,6 +332,7 @@
 							{...imageAttrs(picture.src, '(max-width: 599px) 45vw, 160px')}
 							src={picture.src}
 							alt=""
+							style:object-position={position(picture.focal)}
 						/>
 					</button>
 				{/each}

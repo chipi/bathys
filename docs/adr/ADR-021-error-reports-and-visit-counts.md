@@ -1,6 +1,6 @@
 # ADR-021 — Fault reports and visit counts go through our own address; the opt-out flag is the one storage exception
 
-> **Status** · Accepted  
+> **Status** · Superseded by [ADR-023](ADR-023-one-choice-stops-visit-counts-and-fault-reports.md)  
 > **Date** · 2026-12-27  
 > **Decider** · the owner (2026-12-26)  
 > **TA anchor** · TA §constraints/no-browser-storage · TA §constraints/own-origin-only · TA §components/stack-folder  

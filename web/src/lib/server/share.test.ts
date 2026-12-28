@@ -58,13 +58,13 @@ describe('which picture is offered to be shown elsewhere', () => {
 		expect(shareImage('x', 'mine')?.path).toBe(card('mine').path);
 	});
 
-	it('offers a drawing of ours, and none with a transparent ground', () => {
+	it('offers a drawing of ours, on a transparent ground too', () => {
 		made.graphics.solid = { file: 'solid.png' };
 		made.graphics.clear = { file: 'clear.png' };
 		writeFileSync(join(made.folder, 'solid.png'), plain);
 		writeFileSync(join(made.folder, 'clear.png'), clear);
 		expect(shareImage('x', 'solid')?.path).toBe(card('solid').path);
-		expect(shareImage('x', 'clear')).toBeNull();
+		expect(shareImage('x', 'clear')?.path).toBe(card('clear').path);
 	});
 
 	it('takes the first of a piece’s pictures whose file is there, and none for no picture', () => {

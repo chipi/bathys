@@ -17,6 +17,7 @@
     "status": { "enum": ["historic", "complete", "running"] },
     "pic": { "$ref": "bathys:common#/$defs/slug" },
     "no_operator": { "type": "string", "minLength": 10 },
+    "person_operators": { "$ref": "bathys:common#/$defs/personOperators" },
     "story": {
       "type": "object",
       "additionalProperties": false,
@@ -64,7 +65,7 @@
         }
       },
       "required": ["relations"],
-      "not": { "required": ["no_operator"] }
+      "not": { "anyOf": [{ "required": ["no_operator"] }, { "required": ["person_operators"] }] }
     },
     {
       "properties": {
@@ -78,7 +79,23 @@
           }
         }
       },
-      "required": ["no_operator"]
+      "required": ["no_operator"],
+      "not": { "required": ["person_operators"] }
+    },
+    {
+      "properties": {
+        "relations": {
+          "not": {
+            "contains": {
+              "type": "object",
+              "properties": { "relation": {"const": "run_by"} },
+              "required": ["relation"]
+            }
+          }
+        }
+      },
+      "required": ["person_operators"],
+      "not": { "required": ["no_operator"] }
     }
   ],
   "unevaluatedProperties": false

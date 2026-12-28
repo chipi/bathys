@@ -363,6 +363,9 @@ class Check:
         for field in NAMING_SOURCES:
             if entry.get(field):
                 self.listed_sources(where, field, entry[field]["sources"], listed)
+        for operator in entry.get("person_operators", []):
+            what = f"operator '{operator['person']}'"
+            self.listed_sources(where, what, operator["sources"], listed)
         if "pts" in entry and len(entry.get("labels", [])) != len(entry["pts"]):
             self.fault(where, "labels and pts differ in number", "relation")
         self.relations(where, kind, entry)

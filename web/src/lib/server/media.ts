@@ -32,6 +32,7 @@ export interface Graphic {
 	name?: string;
 	sci?: string;
 	note?: string;
+	focal?: [number, number];
 	labels?: ([number, number, string, string] | [string, string])[];
 	length_m?: number;
 }

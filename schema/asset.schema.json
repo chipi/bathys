@@ -7,6 +7,33 @@
     {
       "if": { "required": ["end_year"], "properties": {"end_year": {"type": "null"}} },
       "then": { "properties": {"status": {"enum": ["active", "commissioning"]}} }
+    },
+    {
+      "if": { "required": ["person_operators"] },
+      "then": {
+        "properties": {
+          "relations": {
+            "not": {
+              "contains": {
+                "type": "object",
+                "properties": { "relation": {"const": "operated_by"} },
+                "required": ["relation"]
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "relations": {
+            "contains": {
+              "type": "object",
+              "properties": { "relation": {"const": "operated_by"} },
+              "required": ["relation"]
+            }
+          }
+        }
+      }
     }
   ],
   "required": ["type", "status", "years", "depth"],
@@ -44,13 +71,7 @@
       }
     },
     "external_id": { "type": "string" },
-    "relations": {
-      "contains": {
-        "type": "object",
-        "properties": { "relation": {"const": "operated_by"} },
-        "required": ["relation"]
-      }
-    },
+    "person_operators": { "$ref": "bathys:common#/$defs/personOperators" },
     "start_year": { "$ref": "bathys:common#/$defs/year" },
     "end_year": { "anyOf": [{"type": "null"}, {"$ref": "bathys:common#/$defs/year"}] },
     "end_year_unknown": { "$ref": "bathys:common#/$defs/unknownYear" }

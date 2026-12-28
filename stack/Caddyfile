@@ -14,7 +14,7 @@
 	@closed path /api /api/* /og /og/*
 	@event path /atlas/event/*
 
-	# Fault reports and visit counts (ADR-021): the only addresses that take a write. Each forwards to the
+	# Fault reports and visit counts (ADR-023): the only addresses that take a write. Each forwards to the
 	# address its setting names; with none it forwards nothing. No cookie goes in either direction.
 	handle /e/ {
 		@off expression `"{$BATHYS_ERRORS_UPSTREAM}" == ""`

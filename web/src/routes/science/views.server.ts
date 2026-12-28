@@ -141,7 +141,7 @@ function frame(id: string): Shot {
 	const drawn = graphic(id);
 	const taken = picture(id);
 	if (drawn && taken) throw new Error(`${id} is in graphics.json and in pictures.json`);
-	if (drawn) return { src: drawn.src };
+	if (drawn) return { src: drawn.src, ...(drawn.focal && { focal: drawn.focal }) };
 	if (!taken) throw new Error(`no picture record ${id}`);
 	const { src, focal } = taken;
 	const credit = creditOf(taken);

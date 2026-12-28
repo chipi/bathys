@@ -1,6 +1,6 @@
 # RFC-020 — Sharing and search: the head of a page, share pictures, the sitemap
 
-> **Status** · Draft v0.3  
+> **Status** · Draft v0.4  
 > **TA anchor** · TA §components/web-app · TA §contracts/page-head · TA §constraints/rights-never-inferred  
 > **Related** · [RFC-015](RFC-015-web-application.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-012](RFC-012-search.md), [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md)  
 > **Closes into** · ADR-022 (pending)  
@@ -72,8 +72,8 @@ The Privacy page writes its own title and description; the layout adds the rest 
 Every picture a piece shows may be its share picture, whatever its licence: the owner's decision, which covers
 the owner's own photographs and pictures by others. A piece offers the first of its own pictures whose file is
 there: an entry's picture, then its gallery; an article's, a story's or a feature article's opening picture.
-With none, the page has the site's card. A drawing on a transparent ground is passed over, since its ink is
-lost on the card's dark ground. Listing pages, Home and the Globe offer no picture of their own.
+With none, the page has the site's card. A drawing on a transparent ground is offered like any other, laid on its
+pages' ground. Listing pages, Home and the Globe offer no picture of their own.
 
 A preview shows no caption, so the credit is inside the picture. This records what Bathys does; it is not legal
 advice, and it gives no one a licence: the photographs stay under the terms of
@@ -90,6 +90,10 @@ allows no changed picture is kept. The band holds the credit and the name "bathy
 | A picture | `author_or_credit`, a middle dot, `licence`, as the record gives them |
 | A drawing, whose record names no author | "Bathys illustration" and the licence, the line its pages print |
 | A render of others' data under `providers-terms` | The author line alone, which names the providers; its terms are a sentence |
+
+A picture with a transparent ground is laid on the ground its pages show it on: a drawing on the paper's cream,
+since its ink is dark, and any other picture on the card's dark ground. The page offers no card for a PNG
+that holds transparency, as "Which pictures are offered" says.
 
 The letters are 30 pixels high, down to 24 before a third line; a long credit takes more lines and the picture
 less height. A credit is never cut short. A letter the font does not hold fails the build.
@@ -190,7 +194,6 @@ build.
 
 ## Open questions
 
-- Should a drawing on a transparent ground be laid on a ground of its own and offered?
 - Should Home and the listing pages offer a picture?
 - Should a glossary term get a page of its own?
 - Which day is a page's `lastmod`, if a record is to hold one?
@@ -216,6 +219,8 @@ pages.
 
 ## Changelog
 
+- v0.4 · 2026-12-28 · §the card: a transparent picture is laid on its pages' ground, not on whatever stands under
+  its transparency.
 - v0.3 · 2026-12-27 · A glossary term's address is on the glossary's own page.
 - v0.2 · 2026-12-27 · By the owner's decisions: every picture may be a share picture, on a card made at build
   time with its credit drawn into it, and every page has a share control. The rule by licence is gone.

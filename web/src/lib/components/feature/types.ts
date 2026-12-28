@@ -9,6 +9,9 @@ export interface Photo {
 	src: string;
 	alt: string;
 	credit: Credit | null;
+	// A drawing of ours, and what its record says under it.
+	own?: true;
+	caption?: string;
 	// The point that stays in view when a frame crops the picture, as fractions of its sides.
 	focal?: [number, number];
 }

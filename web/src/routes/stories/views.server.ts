@@ -52,7 +52,7 @@ function opening({ hero }: Story) {
 		page: taken?.source_page_url || undefined,
 		credit: taken ? creditOf(taken) : null,
 		own: !!drawn,
-		focal: taken?.focal
+		focal: (drawn ?? taken)?.focal
 	};
 }
 

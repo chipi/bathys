@@ -78,7 +78,15 @@ export const DRAWN = [
 	'depths',
 	'depthrecords',
 	'heads',
-	'overlap'
+	'overlap',
+	'walls',
+	'squeeze',
+	'bulges',
+	'orbits',
+	'rays',
+	'vertical',
+	'dives',
+	'bump'
 ] as const;
 export type Drawn = (typeof DRAWN)[number];
 

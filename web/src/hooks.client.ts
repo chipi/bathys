@@ -1,14 +1,24 @@
-// Fault reports and the visit counter (ADR-021). Each is off, and not in the build, unless its
+// Fault reports and the visit counter (ADR-023). Each is off, and not in the build, unless its
 // setting held a value when the site was built (web/.env.example).
 import type { HandleClientError } from '@sveltejs/kit/hooks';
-import { reporter } from '#lib/report/early.ts';
-import { countVisits } from '#lib/report/visits.ts';
+import { onFirstSend, reporter } from '#lib/report/early.ts';
+import { countVisits, reportsAllowed } from '#lib/report/visits.ts';
 
 const caught = __BATHYS_ERRORS__
-	? reporter(window, async () => {
-			const { start } = await import('#lib/report/send.ts');
-			return start({ environment: __BATHYS_ENVIRONMENT__, release: __BATHYS_RELEASE_ID__ });
-		})
+	? reporter(
+			window,
+			async () => {
+				const { start } = await import('#lib/report/send.ts');
+				return onFirstSend(() =>
+					start({
+						environment: __BATHYS_ENVIRONMENT__,
+						release: __BATHYS_RELEASE_ID__,
+						allowed: reportsAllowed
+					})
+				);
+			},
+			reportsAllowed
+		)
 	: undefined;
 
 if (__BATHYS_STATS_SITE__) {

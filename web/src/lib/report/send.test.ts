@@ -105,4 +105,14 @@ describe('the error report', () => {
 			expect(await sentFor(noise)).toEqual([]);
 		}
 	});
+
+	// Last: it puts a new client in the place of the one above.
+	it('sends nothing while the reader is opted out, though the client stands', async () => {
+		let allowed = true;
+		send = start({ environment: 'test', release: 'r', page: () => '', allowed: () => allowed });
+
+		expect(await sentFor(new Error('four'))).toHaveLength(1);
+		allowed = false;
+		expect(await sentFor(new Error('five'))).toEqual([]);
+	});
 });

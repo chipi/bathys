@@ -156,7 +156,8 @@ is absent, and said to be absent in the research note, when no source does.
 | What it operates or runs, written on the asset or mission | `in operated_by asset/…`, `in run_by mission/…` |
 | For a body that operates nothing, another tie a source states | `in see_also …` or `in explains …` |
 
-An asset has `out operated_by`, and a mission `out run_by` or a `no_operator` sentence; the schema asks for both.
+An asset has `out operated_by`, and a mission `out run_by` or a `no_operator` sentence; the schema asks for one. A
+person who operated is no relation, so the script shows none: the entry names them in `person_operators` (D263).
 
 ### Science article
 

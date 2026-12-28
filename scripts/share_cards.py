@@ -20,6 +20,8 @@ except ImportError:  # pragma: no cover - a build with no site address needs no 
 
 WIDTH, HEIGHT = 1200, 630
 GROUND = (11, 20, 32)
+# The cream of the pages (--paper, web/src/lib/styles): a drawing's ink is made for it.
+PAPER = (244, 239, 228)
 INK = (230, 244, 247)
 NAME = "bathys"
 FONT = Path(__file__).resolve().parent.parent / "web" / "static" / "fonts" / "figtree-var.woff2"
@@ -98,6 +100,18 @@ def in_srgb(picture):
         return picture.convert("RGB")
 
 
+def opened(source):
+    """The picture upright and in sRGB, with its transparency where it has any."""
+    with Image.open(source) as original:
+        upright = ImageOps.exif_transpose(original)
+        if "A" not in upright.getbands() and "transparency" not in upright.info:
+            return in_srgb(upright)
+        clear = upright.convert("RGBA")
+    colour = in_srgb(clear.convert("RGB"))
+    colour.putalpha(clear.getchannel("A"))
+    return colour
+
+
 def card(source, credit, to):
     font, lines = fit(credit)
     missing = sorted({letter for letter in credit if not holds(font, letter)})
@@ -105,13 +119,13 @@ def card(source, credit, to):
         raise ValueError(f"the card's font holds no letter for {''.join(missing)}")
     top = picture_height(credit)
     drawn = Image.new("RGB", (WIDTH, HEIGHT), GROUND)
-    with Image.open(source) as original:
-        picture = ImageOps.contain(
-            in_srgb(ImageOps.exif_transpose(original)),
-            (WIDTH, top),
-            Image.Resampling.LANCZOS,
-        )
-    drawn.paste(picture, ((WIDTH - picture.width) // 2, (top - picture.height) // 2))
+    picture = ImageOps.contain(opened(source), (WIDTH, top), Image.Resampling.LANCZOS)
+    at = ((WIDTH - picture.width) // 2, (top - picture.height) // 2)
+    mask = picture if picture.mode == "RGBA" else None
+    # The pages show a drawing on paper and everything else on their dark ground.
+    if mask and Path(source).parent.name == "graphics":
+        drawn.paste(PAPER, (0, 0, WIDTH, top))
+    drawn.paste(picture, at, mask)
     draw = ImageDraw.Draw(drawn)
     middle = (top + HEIGHT) / 2
     line = leading(font)

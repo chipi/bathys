@@ -25,13 +25,21 @@
 			"kind": "report"
 		}
 	],
-	"relations": [
+	"person_operators": [
 		{
-			"relation": "run_by",
-			"to_kind": "organization",
-			"to_id": "test-agency"
+			"person": "Tessa Example",
+			"sources": [
+				"s1"
+			]
+		},
+		{
+			"person": "Otto Example",
+			"sources": [
+				"s1"
+			]
 		}
 	],
+	"relations": [],
 	"type": "Programme",
 	"status": "complete",
 	"years": "from 1980",

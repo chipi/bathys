@@ -1,7 +1,7 @@
-// The visit counter: the collector's own tracker script, served from our own address (ADR-021).
+// The visit counter: the collector's own tracker script, served from our own address (ADR-023).
 import { cut } from './scrub.ts';
 
-/** The one thing Bathys reads from storage. The tracker reads it before it sends anything. */
+/** The one thing Bathys reads from storage. The tracker and the fault report read it first. */
 export const OPT_OUT_KEY = 'umami.disabled';
 
 interface Payload {
@@ -37,6 +37,11 @@ export function visitsCounted(): boolean | null {
 	} catch {
 		return null;
 	}
+}
+
+/** The one choice covers fault reports too. A browser with no storage can have made none. */
+export function reportsAllowed(): boolean {
+	return visitsCounted() !== false;
 }
 
 export function setVisitsCounted(counted: boolean): boolean {

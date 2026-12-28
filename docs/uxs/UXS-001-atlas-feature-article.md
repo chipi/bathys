@@ -1,6 +1,6 @@
 # UXS-001 — Atlas feature article
 
-> **Status** · Draft v0.8 · 2026-12-28  
+> **Status** · Draft v0.9 · 2026-12-28  
 > **Visual fidelity** · Verified against prototype (the mock-up, `web/mockup/migration.html`)  
 > **IA anchor** · IA §surfaces/atlas · IA §topbar-patterns/global-bar · IA §shared-tokens  
 > **Related PRD** · PRD-004  
@@ -103,6 +103,7 @@ in the mono family, upper case, letter-spaced 0.1em to 0.22em; map place names i
 | Diagram | An ink and wash picture with no text in it; the page sets a mono label and one italic line above each scene, and a caption under it says what is not to scale. |
 | Annotated photo | Labels in mono capitals with one line of text, a thin white leader and a yellow dot on the subject. |
 | Below 1000px | One column: the margin's items in their order, then the text. |
+| Opening, when it is a drawing | The record's caption (`note`), in the photo credit's type and colour, on its own line under the standfirst at every width. The page adds "Bathys illustration" unless the caption names it already. A drawing with no caption carries the two words alone. The same label follows the caption of a drawing among the figures. A crop keeps the drawing's focal point in view, as a photo's. |
 
 ## Component states
 
@@ -154,6 +155,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.9 · 2026-12-28 · A drawn opening and a drawn figure are captioned and called a Bathys illustration, once. A
+  drawing may record a focal point.
 - v0.8 · 2026-12-28 · Below 600px the intro line wraps, so that the subject's name is read whole.
 - v0.7 · 2026-12-27 · Under "Cite this page", a link to the list of every feature article (UXS-010).
 - v0.6 · 2026-12-27 · Under the notes, "Cite this page": title, Bathys, address and the day reviewed, as selectable text (UXS-007).

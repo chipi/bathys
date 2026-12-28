@@ -132,6 +132,14 @@ describe('the pages for sources and credits', () => {
 		expect(html.credits).not.toContain('image model');
 	});
 
+	it('say on Credits how far the texts are checked against their sources, and no further', () => {
+		const { html } = four();
+		expect(html.credits).toContain(words.credits.wording.heading);
+		expect(words.credits.wording.line).toContain('not every page of every source');
+		expect(words.credits.wording.line).not.toMatch(/plagiari|\bclean\b|\boriginal\b|\d/i);
+		expect(html.credits).toContain('not every page of every source');
+	});
+
 	it('count on the Colophon the illustrations Credits lists', () => {
 		const listed = credits().sections.find((section) => section.id === 'bathys-illustrations');
 		const [set] = colophon().sections.find((s) => s.id === 'generated-illustrations')!.items;

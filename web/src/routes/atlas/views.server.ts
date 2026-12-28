@@ -14,7 +14,13 @@ import type {
 	Shot,
 	Tile
 } from '#lib/components/atlas/types.ts';
-import { cardsOf, linksOf, listEntries, type Link } from '#lib/server/catalogue.ts';
+import {
+	cardsOf,
+	linksOf,
+	listEntries,
+	personOperators,
+	type Link
+} from '#lib/server/catalogue.ts';
 import { content, type Content, type Entry } from '#lib/server/content.ts';
 import { featureArticles } from '#lib/server/editorial.ts';
 import { nearestView } from '#lib/globe/labels.ts';
@@ -160,6 +166,8 @@ function organization(id: string): Operator | undefined {
 
 function operators(kind: CatalogueKind, entry: FullEntry): Operator[] {
 	if (kind === 'organization') return [organization(entry.id)!];
+	const people = personOperators(entry);
+	if (people) return [{ name: people, short: people, colour: NEUTRAL }];
 	return entry.relations
 		.filter((r) => r.relation === 'operated_by' || r.relation === 'run_by')
 		.flatMap((r) => organization(r.to_id) ?? []);
@@ -372,7 +380,14 @@ function shotsOf(kind: CatalogueKind, entry: FullEntry, groups: LinkGroup[]) {
 		if (!found.src || shots.some((shot) => shot.src === found.src)) return;
 		const caption = 'caption' in found ? found.caption : undefined;
 		const title = caption ?? (note ? `${name} (${note})` : name);
-		shots.push({ src: found.src, alt: caption ?? name, title, ...credit(found) });
+		const focal = 'aspect' in found ? found.focal : undefined;
+		shots.push({
+			src: found.src,
+			alt: caption ?? name,
+			title,
+			...(focal && { focal }),
+			...credit(found)
+		});
 	};
 	add(pictureId(kind, entry), entry.name);
 	for (const id of entry.gallery ?? []) add(id, entry.name);

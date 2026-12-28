@@ -1,6 +1,7 @@
 <script lang="ts">
 	import PageHead from '#lib/components/shell/PageHead.svelte';
-	import { imageAttrs } from '#lib/pictures.ts';
+	import { ownLabel } from '#lib/components/feature/label.ts';
+	import { imageAttrs, position } from '#lib/pictures.ts';
 	import { tick } from 'svelte';
 	import { storyAddress } from '#lib/address.ts';
 	import Cite from '#lib/components/ui/Cite.svelte';
@@ -8,7 +9,7 @@
 	import Evidence from '#lib/components/stories/Evidence.svelte';
 	import FollowLinks from '#lib/components/stories/FollowLinks.svelte';
 	import Todo from '#lib/components/ui/Todo.svelte';
-	import { stories as words } from '#lib/strings/index.ts';
+	import { feature, stories as words } from '#lib/strings/index.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -53,9 +54,13 @@
 					)}
 					src={story.picture.src}
 					alt={story.picture.alt}
+					style:object-position={position(story.picture.focal)}
 				/>
 				<figcaption>
-					{story.picture.caption + ' '}{#if story.picture.page}· <a href={story.picture.page}
+					{story.picture.caption + ' '}{#if story.picture.own}{ownLabel(
+							story.picture.caption,
+							feature.illustration
+						)}{/if}{#if story.picture.page}· <a href={story.picture.page}
 							>{story.picture.page.replace(/^https?:\/\//, '')}</a
 						>{/if}
 				</figcaption>

@@ -1,8 +1,8 @@
 # PRD-004 — Atlas
 
-> **Status** · Draft v0.4 · 2026-12-25  
+> **Status** · Draft v0.5 · 2026-12-28  
 > **Sources** · BA-02 §6, ADR-006, ADR-009, ADR-011, UXS-001, UXS-002, the owner's decisions D3, D5, D6, D11, D16,
-> D17, D19, D38 to D42, D48, D62, the mock-up (`web/mockup/atlas.html`, the five catalogues, `migration.html`, `place.html`)  
+> D17, D19, D38 to D42, D48, D62, D263, the mock-up (`web/mockup/atlas.html`, the five catalogues, `migration.html`, `place.html`)  
 > **Audiences** · curious-non-specialist, diver, student-researcher (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher)  
 > **Promises** · only-sourced-entries, evidence-on-every-claim, exploration-has-people (PA §promises/only-sourced-entries, PA §promises/evidence-on-every-claim, PA §promises/exploration-has-people)  
 > **Principles** · curated-not-bulk, rights-are-never-assumed, science-is-primary (PA §principles/curated-not-bulk, PA §principles/rights-are-never-assumed, PA §principles/science-is-primary)  
@@ -50,7 +50,8 @@ content. An entry is in the Atlas only when every fact in it has a source, so a 
 source is enough, of any kind, and a primary one is preferred where it exists. Where Bathys has no licensed
 photograph of a machine, it shows its own drawing of that kind and says it is not the thing itself.
 
-Every operator has an entry of its own to lead to, a single person and a partnership as much as an institute. An entry
+Every organization that operates has an entry of its own to lead to, a partnership as much as an institute. A person
+who ran a vehicle or a mission is named on it where a source says so, and has no page. An entry
 says when it was last checked. It keeps no list of its corrections on the page; the history is in Bathys's public
 repository. An address does not change: the one Amir sends today still opens the Trieste later.
 
@@ -125,6 +126,7 @@ entries it has.
 
 ## Changelog
 
+- v0.5 · 2026-12-28 · A person may be named as the operator, with no entry of their own (D263).
 - v0.4 · 2026-12-25 · The animals and groups of animals live in the Atlas, with a short illustrated introduction per
   group tile (a proposal of the scope note); entries and science articles link to each other (D62).
 - v0.3 · 2026-12-25 · Six feature articles first, beside six stories (D38, D39); every operator an entry (D40); the

@@ -1,17 +1,15 @@
 <script lang="ts">
 	import { imageAttrs } from '#lib/pictures.ts';
 	import CreditLine from '#lib/components/feature/CreditLine.svelte';
+	import { ownLabel } from '#lib/components/feature/label.ts';
 	import Todo from '#lib/components/ui/Todo.svelte';
 	import { science as words } from '#lib/strings/index.ts';
 	import type { Figure } from './types.ts';
 
 	let { figure }: { figure: Extract<Figure, { type: 'explainer' }> } = $props();
 
-	// Some records end their caption with the credit themselves.
 	const house = $derived(
-		figure.src && !figure.credit && !figure.caption.includes('Bathys illustration')
-			? words.notToScale
-			: ''
+		figure.src && !figure.credit ? ownLabel(figure.caption, words.notToScale) : ''
 	);
 </script>
 

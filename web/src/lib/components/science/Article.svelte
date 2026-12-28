@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { imageAttrs, position } from '#lib/pictures.ts';
 	import CreditLine from '#lib/components/feature/CreditLine.svelte';
+	import { ownLabel } from '#lib/components/feature/label.ts';
 	import Cite from '#lib/components/ui/Cite.svelte';
 	import Todo from '#lib/components/ui/Todo.svelte';
 	import { science as words } from '#lib/strings/index.ts';
@@ -42,7 +43,7 @@
 				{#if article.hero.credit}
 					<CreditLine credit={article.hero.credit} />
 				{:else}
-					{words.illustration}
+					{ownLabel(article.hero.caption ?? '', words.illustration)}
 				{/if}
 			</figcaption>
 		</figure>

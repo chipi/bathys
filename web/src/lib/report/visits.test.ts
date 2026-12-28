@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { countVisits, OPT_OUT_KEY, setVisitsCounted, visitsCounted } from './visits.ts';
+import {
+	countVisits,
+	OPT_OUT_KEY,
+	reportsAllowed,
+	setVisitsCounted,
+	visitsCounted
+} from './visits.ts';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -82,5 +88,23 @@ describe('the choice not to be counted', () => {
 
 		expect(visitsCounted()).toBeNull();
 		expect(setVisitsCounted(false)).toBe(false);
+	});
+});
+
+describe('the same choice and the fault reports', () => {
+	it('stops them while the key is there', () => {
+		store();
+
+		expect(reportsAllowed()).toBe(true);
+		setVisitsCounted(false);
+		expect(reportsAllowed()).toBe(false);
+		setVisitsCounted(true);
+		expect(reportsAllowed()).toBe(true);
+	});
+
+	it('leaves them where the browser allows no storage, since nothing can have been chosen', () => {
+		vi.stubGlobal('localStorage', undefined);
+
+		expect(reportsAllowed()).toBe(true);
 	});
 });

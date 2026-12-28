@@ -1,4 +1,4 @@
-// An address inside any text: what follows "?" or "#" never leaves the page (ADR-021, D50).
+// An address inside any text: what follows "?" or "#" never leaves the page (ADR-023, D50).
 const ADDRESS = /((?:\b[a-z][a-z0-9+.-]*:\/\/|(?<![\w.])\/)[^\s"'()<>?#]*)[?#][^\s"'()<>]*/gi;
 
 export const cut = (text: string): string => text.replace(ADDRESS, '$1');

@@ -37,11 +37,23 @@ except ImportError:  # pragma: no cover
     Image = None
 
 QUALITY = 88
-SERVED = ("file", "sha256", "bytes", "master", "aspect", "style", "name", "sci", "look", "tool")
+SERVED = (
+    "file",
+    "sha256",
+    "bytes",
+    "master",
+    "aspect",
+    "focal",
+    "style",
+    "name",
+    "sci",
+    "look",
+    "tool",
+)
 SERVED += ("licence", "date", "labels", "note", "length_m", "reference", "modifications")
 MAKING = ("model", "job_id", "prompt", "check", "checked_by", "modifications", "reference")
 FIELDS = ("prompt", "model", "job_id", "date", "reference", "check", "checked_by", "style")
-OPTIONAL = ("modifications", "aspect", "name", "sci", "look", "note", "labels", "length_m")
+OPTIONAL = ("modifications", "aspect", "focal", "name", "sci", "look", "note", "labels", "length_m")
 # Inside the content repository.
 RECORDS = Path("docs") / "recipes" / "house-graphics-records.json"
 SUFFIXES = {"PNG": ".png", "JPEG": ".jpg", "WEBP": ".webp"}

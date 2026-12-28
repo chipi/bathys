@@ -42,6 +42,14 @@ DRAWN = (
     "depthrecords",
     "heads",
     "overlap",
+    "walls",
+    "squeeze",
+    "bulges",
+    "orbits",
+    "rays",
+    "vertical",
+    "dives",
+    "bump",
 )
 OUT = "docs/wip/todo.md"
 

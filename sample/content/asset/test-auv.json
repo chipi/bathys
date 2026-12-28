@@ -25,12 +25,15 @@
 			"kind": "report"
 		}
 	],
-	"relations": [
+	"person_operators": [
 		{
-			"relation": "operated_by",
-			"to_kind": "organization",
-			"to_id": "test-institute"
-		},
+			"person": "Tessa Example",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"relations": [
 		{
 			"relation": "carried_by",
 			"to_kind": "asset",

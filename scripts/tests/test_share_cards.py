@@ -82,3 +82,50 @@ def test_the_jobs_are_read_from_standard_input(tmp_path, monkeypatch, capsys):
     assert share_cards.main() == 0
     assert (tmp_path / "a.jpg").is_file()
     assert "1 cards" in capsys.readouterr().out
+
+
+PAPER = (244, 239, 228)
+
+
+def near(pixel, colour):
+    return all(abs(a - b) <= 6 for a, b in zip(pixel[:3], colour))
+
+
+def clear_card(tmp_path, folder, name="reef.png", mode="RGBA"):
+    """A red square in the middle of a ground that is transparent and black underneath."""
+    picture = Image.new("RGBA", (400, 200), (0, 0, 0, 0))
+    picture.paste((*RED, 255), (150, 50, 250, 150))
+    source = tmp_path / folder / name
+    source.parent.mkdir(parents=True)
+    if mode == "P":
+        picture.convert("P").save(source, transparency=picture.convert("P").getpixel((0, 0)))
+    else:
+        picture.save(source, lossless=True)
+    to = tmp_path / "card.jpg"
+    share_cards.card(source, "A. Diver · CC BY 4.0", to)
+    return Image.open(to).convert("RGB")
+
+
+@pytest.mark.parametrize(
+    "name,mode", [("reef.png", "RGBA"), ("reef.webp", "RGBA"), ("reef.png", "P")]
+)
+def test_a_transparent_drawing_is_laid_on_the_paper_of_its_pages(tmp_path, name, mode):
+    image = clear_card(tmp_path, "graphics", name, mode)
+    top = share_cards.picture_height("A. Diver · CC BY 4.0")
+    for at in [(2, 2), (300, top // 2), (600, 20), (1197, top - 3)]:
+        assert near(image.getpixel(at), PAPER), at
+    assert is_red(image.getpixel((600, top // 2)))
+    assert near(image.getpixel((2, 627)), share_cards.GROUND)
+
+
+def test_another_transparent_picture_is_laid_on_the_cards_own_ground(tmp_path):
+    image = clear_card(tmp_path, "globe", "still.webp")
+    top = share_cards.picture_height("A. Diver · CC BY 4.0")
+    for at in [(2, 2), (300, top // 2), (600, 20)]:
+        assert near(image.getpixel(at), share_cards.GROUND), at
+    assert is_red(image.getpixel((600, top // 2)))
+
+
+def test_the_paper_is_the_one_the_pages_use():
+    styles = Path(__file__).resolve().parents[2] / "web" / "src" / "lib" / "styles"
+    assert "--paper: #%02x%02x%02x;" % share_cards.PAPER in (styles / "70-feature.css").read_text()

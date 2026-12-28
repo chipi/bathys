@@ -469,3 +469,32 @@ def test_a_release_refuses_an_introduction_with_no_review(content: Path) -> None
     done = run(content)
     assert done.returncode == 1
     assert "content/science.json: no review is recorded" in done.stdout, done.stdout
+
+
+def person(source: str = "s1") -> list[dict]:
+    return [{"person": "Tessa Example", "sources": [source]}]
+
+
+def test_a_person_operator_names_a_source_of_the_entry(content: Path) -> None:
+    edit(content, "asset/test-auv.json", lambda d: d.update(person_operators=person("s9")))
+    done = run(content, "--no-source-check")
+    message = "operator 'Tessa Example' names source 's9', which the file does not list"
+    assert done.returncode == 1 and message in done.stdout, done.stdout
+
+
+@pytest.mark.parametrize(
+    "name,change",
+    [
+        ("asset/test-auv.json", lambda d: d["person_operators"][0].update(sources=[])),
+        ("asset/test-auv.json", lambda d: d.update(person_operators=[])),
+        ("asset/test-auv.json", lambda d: d.pop("person_operators")),
+        ("asset/test-sub.json", lambda d: d.update(person_operators=person())),
+        ("mission/test-cruise.json", lambda d: d.update(person_operators=person())),
+        ("mission/test-expedition.json", lambda d: d.update(person_operators=person())),
+        ("mission/test-survey.json", lambda d: d.pop("person_operators")),
+    ],
+)
+def test_an_entry_has_one_kind_of_operator(content: Path, name: str, change) -> None:
+    edit(content, name, change)
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1 and f"{name}: schema:" in done.stdout, done.stdout

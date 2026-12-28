@@ -100,7 +100,7 @@ are in TA §contracts/curated-files and RFC-007):
 
 | Where | Served to readers | Holds |
 |---|---|---|
-| `{content}/graphics.json` | Yes | `file`, `aspect`, `style`, `tool` (the words "image model"), `date`, `modifications`, `reference` (file, and url and licence where there are any), and where the drawing needs them `name`, `sci`, `look`, `labels`, `note`, `length_m` |
+| `{content}/graphics.json` | Yes | `file`, `aspect`, `style`, `tool` (the words "image model"), `date`, `modifications`, `reference` (file, and url and licence where there are any), and where the drawing needs them `name`, `sci`, `look`, `labels`, `note`, `length_m`, `focal` |
 | `docs/recipes/house-graphics-records.json` of the content repository | No | `model`, `job_id`, `prompt` (the full brief), `check` (the check note), `checked_by` |
 
 The served file names no model, tool product or job, and carries no brief and no check note. A new drawing gets both
@@ -116,6 +116,15 @@ names the tool. A caption says "Bathys illustration" and what it was checked aga
 Colophon, the page for our own work, once per section: that the illustrations are generated from written briefs and
 checked against references (D49), without naming a product. No brief is printed.
 
+Where a drawing opens a feature article, its record carries both texts: `name` is the text alternative, what is in the
+picture, and `note` is the caption the reader sees. A science article and a story keep both in the article's `hero`
+(`alt`, `caption`). The page adds "Bathys illustration" to a drawing's caption unless the caption names it already, so
+it is never written twice.
+
+A drawing that a page crops (a feature opener on a phone, the 21:9 opener of a science article, a card) may record
+`focal`, `[x, y]` as fractions of its sides, the point that stays in view, as a photograph does. Choose it by looking
+at the picture and at the page at 1440 and 390 wide.
+
 ### 5. Place it
 
 A checked drawing is placed by one command, which makes the served file, keeps the raw file as its master, writes
@@ -128,7 +137,7 @@ make drawing-place RAW=<generated file> ID=<id> TO=img/science/<name>.jpg FIELDS
 `DRY_RUN=1` prints what it does and writes nothing; leave it out to place. `FIELDS` is one JSON object, kept
 outside this repository: `prompt`, `model`, `job_id`, `check`, `checked_by`, `modifications`, `style`, `date` and
 `reference` (`file`, `url`, `licence`), with `aspect`, `name`, `sci`, `look`, `note`, `labels` and `length_m` where
-the drawing has them. A served `.jpg` is the raw picture as JPEG at quality 88, not resized; a served `.png` is the
+the drawing has them, and `focal`. A served `.jpg` is the raw picture as JPEG at quality 88, not resized; a served `.png` is the
 raw PNG as it is, so a cut-out ground is cut before placing. The command refuses an id or a path that exists, an
 empty reference or check, and the sample. It edits no article and commits nothing: the `hero`, or a figure's
 `picture` and marks, stay an edit by hand.

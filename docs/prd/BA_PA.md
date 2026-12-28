@@ -1,6 +1,6 @@
 # BA_PA — Product reference
 
-> **Status** · v0.9 · 2026-12-27  
+> **Status** · v0.10 · 2026-12-28  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-01 Vision, BA-02 Project Concept, the owner's decisions of 2026-12-23 to 2026-12-25, ADR-002,
 > the mock-up (`web/mockup/`)
@@ -146,7 +146,8 @@ in your browser.** There are no sign-ins, no paid tiers, no private
 workspaces, no cookies and no notifications. The words a visitor types into
 search are never sent anywhere (D50). The one thing the browser keeps is how far
 the open tab is scrolled, and it forgets that when the tab closes (D141). A reader who asks not to be counted has
-that one choice kept too, until they take it back (D190; ADR-021). (BA-02 §1, §11; owner,
+that one choice kept too, until they take it back, and while it is kept no fault report is sent either (D190, D238;
+ADR-023). (BA-02 §1, §11; owner,
 2026-12-23, 2026-12-24 and 2026-12-26; TA §constraints/no-browser-storage.)
 
 ### drafting-is-disclosed
@@ -248,6 +249,7 @@ no source at all is absent (D19), and neither shows a stand-in. (BA-02 §11; BA-
 
 ## Changelog
 
+- v0.10 · 2026-12-28 · §promises/open-to-everyone: the one choice stops fault reports too (D238; ADR-023).
 - v0.9 · 2026-12-27 · §promises/open-to-everyone: the opt-out flag of the visit counter (D190; ADR-021).
 - v0.8 · 2026-12-26 · §promises/open-to-everyone says what the one stored thing is: the open tab's scroll position
   (D141).

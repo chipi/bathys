@@ -40,7 +40,16 @@ export function photo(id: string, alt?: string): Photo | null {
 		return { src, alt: alt ?? found.caption ?? found.title, credit, ...(focal && { focal }) };
 	}
 	const drawn = graphic(id);
-	return drawn?.src ? { src: drawn.src, alt: alt ?? drawn.name ?? '', credit: null } : null;
+	if (!drawn?.src) return null;
+	const { src, name, note, focal } = drawn;
+	return {
+		src,
+		alt: alt ?? name ?? '',
+		credit: null,
+		own: true,
+		...(note && { caption: note }),
+		...(focal && { focal })
+	};
 }
 
 const stem = (file: string) => file.replace(/\.[a-z]+$/i, '');

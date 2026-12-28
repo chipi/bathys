@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.18 · 2026-12-28  
+> **Status** · Draft v0.20 · 2026-12-28  
 > **Visual fidelity** · Drafted from textual descriptions. The mock-up no longer shows the way in: it draws the
 > landing with section cards and the glossary, and a rail of pills, and the tree of Science is not drawn in it. The
 > science section's 101 and rows and the science article's own parts were verified against the prototype (the mock-up:
@@ -172,7 +172,7 @@ its terms.
 | Crumb | "Science / Section / Title"; the first two are links. |
 | Kicker | "Science article · Section" in mono capitals 0.72rem, letter-spaced 0.1em, `--accent`. |
 | Title and line | The page title; one sentence at 1.25rem in lead text, at most 56 characters wide. |
-| Opening picture | A good photograph, the owner's own first, or else our drawing (D200). Full width at 21:9, radius 16px, cropped to cover; a photograph's focal point stays in view. The caption, as a stamp, says what the picture shows. A drawing's caption also says what it simplifies and ends "Bathys illustration."; a drawing of ours is luminous on a navy ground where its subject is dark (D65, D67). A photograph's caption ends with its credit line: author, licence and a link to the source. A photograph is never called an illustration. The text alternative says what is in the picture. |
+| Opening picture | A good photograph, the owner's own first, or else our drawing (D200). Full width at 21:9, radius 16px, cropped to cover; the focal point of a photograph or a drawing stays in view. The caption, as a stamp, says what the picture shows. A drawing's caption also says what it simplifies; the page ends it "Bathys illustration." unless it names that already; a drawing of ours is luminous on a navy ground where its subject is dark (D65, D67). A photograph's caption ends with its credit line: author, licence and a link to the source. A photograph is never called an illustration. The text alternative says what is in the picture. |
 | Columns | From 1200px the text and a 260px side column, 40px apart, the side column staying 16px from the top as the page scrolls. Below, one column with the side column after the text. |
 | Text | 1.08rem at line height 1.65; parts 34px apart; paragraphs at most 68 characters wide, 12px apart. |
 | "The short version" | Three sentences a child can follow, as one paragraph at 1.18rem, in a block with a 3px `--accent` left edge, the short-version ground and rounded right corners, under a small mono heading in `--accent`. |
@@ -206,6 +206,22 @@ The page is reached by the link "Every science article": at the foot of the tree
 | Blue light with depth | The share of blue light (475 nm) left against depth, 0 to 250 m, on a logarithmic axis from 100 to 1%: three straight lines, open ocean types I and III and coastal type 1, each ending in a ring at its 1% depth, with a key that names the type and that depth. It says on itself that it is blue light only. Text alternative: the wavelength, that the lines are calculated, each type's share at 10 m and its 1% depth. |
 | Lamp and lens | Two views from above, side by side, of a camera, its view, a lamp, its beam and a subject: the lamp beside the lens, and the lamp held to the side. Where beam and view overlap is shaded, and only the specks there are bright; one key names the shading. No distance and no angle is printed. Text alternative: that the views are not measured or to scale, and where each overlap begins. |
 | Temperature diagrams | Temperature across the top, depth down, linear; the points of the part's own table joined by straight lines, a ring at each figure, one colour for a place and a dashed line for its second month, and a key above. The layers diagram starts at 0 °C and ends at the deepest depth of its table; the columns diagram starts at −2 °C, so that water below nothing stays inside, and reaches 4,000 m with the real table. Grid lines at 0, 10, 20 and 30 °C. No layer is ruled or bracketed. A part with no table that the code can read stops the build. Text alternative: that it is drawn from the table, and every place, month, depth and temperature in the table's own figures. |
+| Colours at depth | Five bands of coloured light, one a colour, each going down to where about 1 part in 100 is left, on a depth axis in metres; the part of blue past 200 m is faded. Text alternative: what the bands show, each colour's depth, and that blue could end nearer 200 m. |
+| Balloon at depth | One balloon at 0, 10, 30 and 40 m, the depths to scale, each circle's width set so that the round balloon it stands for holds the air's volume there. Text alternative: the litres at each depth. |
+| Shares of a gas | Two bars for dry air at 1 bar and at 4 bar, each split into nitrogen, oxygen and the rest, with a dashed line at 1 bar. Text alternative: that it is worked out for dry air, and nitrogen's and oxygen's pressure in each bar. |
+| A hundred squares | A hundred squares in four groups, 55, 27, 7 and 11, with a key that names each. Text alternative: the parts of the extra heat of 1971 to 2020 in each group. |
+| Deepest places | Six depths as bars from nothing, to one scale with the height of Everest, which is drawn as an outline. Text alternative: each place and its depth, and Everest's height. |
+| Deepest recorded dives | Four records as bars to one scale, and where a sea lion's lungs collapsed as a mark of another shape. Text alternative: each animal and its depth, which figure is one study's, and that the mark is not a record. |
+| Two hammerhead heads | Two sharks from above at one length, their outlines schematic, with a measure of each head's width above it, the range dashed. Text alternative: each head's width in per cent of the shark's length. |
+| Two eyes' overlap | Two sharks from above, each with the wedge both eyes see at its own angle, starting ahead of the snout, and a key. Text alternative: the two angles, and which of the two ordinary sharks is drawn. |
+| Crew spheres | Four spheres cut through to one scale, each wall as a ring, the Trieste's range faded, equal arrows pointing inward, and under each its width inside and wall. Text alternative: each craft's width inside and wall, and which width is a subtraction. |
+| Air and water squeezed | Two cubes whose volumes are what is left of 1,000 litres of air at 10 m and of cold sea water at about 10,935 m, each inside a dashed outline of the 1,000. Text alternative: both volumes and depths, and that the water's is a calculation. |
+| Pulls that raise tides | Above, the Moon's pull on the far side, the centre and the near side as arrows of rising length; below, what is left with the centre's taken away, and two heaps of water. Text alternative: the order of the pulls and the two heaps on a smooth Earth covered in deep water. |
+| Water under a wave | A wave no more than an eighth as high as it is long, and under two crests and a trough circles that shrink with depth to about half a wavelength. Text alternative: the circle at the surface, the way the water goes and that the circles shrink. |
+| Sound paths | A curve of sound speed against depth with no scale, and two paths that weave about the slowest layer from one source. Text alternative: where sound is faster and which way each path is turned back. |
+| A day of one layer | Depth against the hour, with lines at sunrise and sunset, one layer's way down and up, the day depths shaded between them, and the speeds under the axis. Text alternative: the hours assumed, the minutes from sunrise and sunset, both speeds and the day depths. |
+| Deepest dives of two rays | Two bars to one scale, each named as one study. Text alternative: each ray's deepest recorded dive. |
+| Bump over a mountain | A mountain on the floor, a broad bump in the surface above it, arrows of water drawn towards it and a satellite measuring down. Text alternative: the sizes as "a few" kilometres and metres, and how the height is measured. |
 | Instrument | One card with one control, one answer and the rule it rests on (UXS-008). |
 
 The week-by-week diagram and those below it in the table share one frame: the diagram ground with a hairline border, at
@@ -307,6 +323,13 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.20 · 2026-12-28 · The page labels a drawing only where its caption does not name the illustration already. A
+  drawing may record a focal point.
+- v0.19 · 2026-12-28 · Eight more diagrams drawn by code: the walls of four crew spheres, air and sea water
+  squeezed, the pulls that raise two tides, the water under a wave, sound paths in the slowest layer, a day of one
+  scattering layer, the deepest dives of two rays and the bump in the sea over a mountain. A schematic says on itself
+  that it is not to scale or not a measurement. **Figures** gains a row for each of the sixteen diagrams of this and
+  the last version.
 - v0.18 · 2026-12-28 · Eight more diagrams drawn by code, all 360 units wide: the depth each colour reaches, a
   balloon at four depths, the share of each gas in air, the deepest places beside Everest, a hundred squares of extra
   heat, the deepest recorded dives, two hammerhead heads and the overlap of a shark's two eyes.

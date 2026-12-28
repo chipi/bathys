@@ -34,6 +34,10 @@
 			</p>
 			<p><b>{text.thanks.pictures}</b> {data.thanks.pictures.join(' · ')}.</p>
 		</div>
+		<div class="pv-thanks">
+			<h2>{text.wording.heading}</h2>
+			<p>{text.wording.line}</p>
+		</div>
 		<Contents sections={data.sections} />
 		{#each data.sections as section (section.id)}
 			<section class="pv-src" id={section.id} aria-labelledby="{section.id}-h">

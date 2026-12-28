@@ -65,7 +65,8 @@ function item(shown: Shown): Item {
 					url: reference.url
 				}
 			}),
-			modifications: record.modifications?.join(', ')
+			modifications: record.modifications?.join(', '),
+			focal: record.focal
 		};
 	}
 	const record = shown.record as Recorded;

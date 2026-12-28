@@ -6,6 +6,7 @@
 	import { atlas, feature } from '#lib/strings/index.ts';
 	import Blocks from './Blocks.svelte';
 	import CreditLine from './CreditLine.svelte';
+	import { ownLabel } from './label.ts';
 	import Plate from './Plate.svelte';
 	import RouteMap from './RouteMap.svelte';
 	import type { ArticleView } from './types.ts';
@@ -36,7 +37,12 @@
 			<p class="ft-dek">{view.dek}</p>
 			{#if !view.hero}<span><Todo note="featureOpening" /></span>{/if}
 		</div>
-		{#if view.hero?.credit}
+		{#if view.hero?.own}
+			<p class="ft-credit ft-drawn stamp">
+				{view.hero.caption}
+				{ownLabel(view.hero.caption ?? '', feature.illustration)}
+			</p>
+		{:else if view.hero?.credit}
 			<p class="ft-credit stamp"><CreditLine credit={view.hero.credit} /></p>
 		{/if}
 	</header>

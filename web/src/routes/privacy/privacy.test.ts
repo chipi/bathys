@@ -35,3 +35,18 @@ describe('what Privacy says, by what the build does', () => {
 		expect(words(false, true)).not.toContain('When something on a page breaks, your browser sends');
 	});
 });
+
+describe('what Privacy says of the choice and the fault reports', () => {
+	it('says that the button stops them too, where it is offered and they are collected', () => {
+		const page = words(true, true);
+
+		expect(page).toContain('The same entry stops the report sent when something breaks');
+		expect(page).toContain('your browser sends none');
+		expect(page).toContain('asks not to be tracked does not stop these reports by asking');
+	});
+
+	it('says nothing of a button where there is none, or of reports where none are made', () => {
+		expect(words(true, false)).not.toMatch(/your browser sends none|The same entry stops/);
+		expect(words(false, true)).not.toMatch(/The same entry stops|these reports/);
+	});
+});

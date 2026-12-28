@@ -34,6 +34,23 @@
 			"file": "a research note"
 		}
 	},
+	"feature-test-open": {
+		"file": "img/sample/feature-test-open.png",
+		"aspect": 1.778,
+		"focal": [
+			0.7,
+			0.3
+		],
+		"style": "ink and wash",
+		"date": "2026-01-01",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"reference": {
+			"file": "a research note"
+		},
+		"name": "A made-up drawing of a made-up range.",
+		"note": "Bathys illustration of a made-up range. Drawn from nothing."
+	},
 	"story-test-open": {
 		"file": "img/sample/story-test-open.png",
 		"aspect": 1.5,

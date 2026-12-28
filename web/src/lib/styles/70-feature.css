@@ -83,6 +83,21 @@
 .ft-credit a {
 	color: inherit;
 }
+/* A drawing's caption is a sentence or two: at every width it takes its own line under the standfirst. */
+.ft-open:has(.ft-drawn) {
+	align-content: end;
+}
+.ft-open-t:has(+ .ft-drawn) {
+	padding-bottom: 14px;
+}
+.ft-credit.ft-drawn {
+	position: relative;
+	right: auto;
+	bottom: auto;
+	max-width: 900px;
+	margin: 0;
+	padding: 0 var(--gutter) 16px;
+}
 /* A long credit takes its own line under the standfirst, so it can never print over text. */
 @media (max-width: 899px) {
 	.ft-open {

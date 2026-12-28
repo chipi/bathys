@@ -313,6 +313,104 @@ export const science = {
 			`hammerhead, against ${ordinary[0]} and ${ordinary[1]} degrees in two ordinary sharks, ` +
 			'of which the narrower is drawn.'
 	},
+	walls: {
+		craft: [
+			{ name: ['Trieste'], width: 'inside about 1.9 m', thick: 'wall about 13–18 cm' },
+			{ name: ['DEEPSEA', 'CHALLENGER'], width: 'inside 1.09 m', thick: 'wall 6.4 cm' },
+			{ name: ['Limiting Factor'], width: 'inside 1.5 m', thick: 'wall 9 cm' },
+			{
+				name: ['Alvin, present', 'sphere'],
+				width: 'inside about 2.1 m',
+				thick: 'wall about 7.6 cm'
+			}
+		],
+		summary: (all: { name: readonly string[]; width: string; thick: string }[]) =>
+			'Crew spheres cut through, to one scale: ' +
+			all.map((c) => `${c.name.join(' ')}, ${c.width}, ${c.thick}`).join('; ') +
+			'. The width inside the Trieste’s is our subtraction from its outer width and wall.'
+	},
+	squeeze: {
+		air: { name: 'air', litres: '500 litres', depth: 'at 10 m' },
+		water: { name: 'cold sea water', litres: 'about 956 litres', depth: 'at about 10,935 m' },
+		before: 'dashed: 1,000 litres before',
+		summary: (full: number, air: number, water: number) =>
+			`A balloon of air taken 10 m down holds half as much room: ${full.toLocaleString('en-GB')} ` +
+			`litres would fill ${air}. By our calculation, ${full.toLocaleString('en-GB')} litres of ` +
+			`cold sea water from the surface would fill only about ${water} litres at about 10,935 m.`
+	},
+	bulges: {
+		pull: 'The Moon’s pull',
+		left: ['Compared with the pull', 'on the centre'],
+		far: 'far',
+		centre: 'centre',
+		near: 'near',
+		moon: 'Moon',
+		toMoon: 'to Moon',
+		none: 'none',
+		heaps: 'two heaps of water',
+		summary:
+			'Above, the Moon pulls hardest on the side of the Earth facing it, less on the centre and ' +
+			'least on the far side. Below, with the pull on the centre taken away, the near side is ' +
+			'pulled towards the Moon and the far side is left behind: on a smooth Earth covered all ' +
+			'over in deep water, there would be two heaps.'
+	},
+	orbits: {
+		travels: 'the wave travels',
+		wavelength: 'wavelength',
+		half: 'about half a wavelength down',
+		summary:
+			'Near the surface the water moves in a circle about as wide as the wave is high, forward ' +
+			'under each crest and back in each trough. Deeper down the circles shrink; by about half ' +
+			'the wavelength there is hardly any motion.'
+	},
+	rays: {
+		speed: 'sound speed',
+		paths: 'sound paths',
+		depth: 'depth',
+		source: 'source',
+		slowest: 'slowest layer',
+		summary:
+			'On the left, sound is faster above and below a slowest layer. On the right, a low sound ' +
+			'that sets out gently upwards from that layer is turned back down, and one that sets out ' +
+			'downwards is turned back up.'
+	},
+	vertical: {
+		metres: (depth: number) => `${depth} m`,
+		sunrise: 'sunrise',
+		sunset: 'sunset',
+		hour: 'hour of the day',
+		sinks: (speed: number) => `sinks about ${(speed * 100).toFixed(1)} cm a second`,
+		rises: (speed: number) => `rises about ${(speed * 100).toFixed(1)} cm a second`,
+		band: (day: readonly [number, number]) => `by day: about ${day[0]} to ${day[1]} m,`,
+		voyage: 'averages on one voyage',
+		summary: (rise: number, sink: number, day: readonly [number, number]) =>
+			'One layer of animals over a day, with sunrise taken at 06 h and sunset at 18 h. On ' +
+			'average it leaves the surface about 20 minutes before sunrise and is back about 20 ' +
+			`minutes after sunset; it sinks at about ${(sink * 100).toFixed(1)} cm a second and rises ` +
+			`at about ${(rise * 100).toFixed(1)}. On one voyage the average depth of the twilight ` +
+			'layers by day lay ' +
+			`between about ${day[0]} and ${day[1]} m.`
+	},
+	dives: {
+		animals: ['Oceanic manta, one study', 'Sicklefin devil ray, one study'],
+		metres: (value: number) => `${value.toLocaleString('en-GB')} m`,
+		summary: (all: { name: string; stated: string }[]) =>
+			'Deepest dive recorded by the tags: ' +
+			all.map((r) => `${r.name}, ${r.stated}`).join('; ') +
+			'.'
+	},
+	bump: {
+		satellite: 'satellite',
+		radar: 'radar height',
+		bump: ['bump a few', 'metres high'],
+		drawn: 'water is drawn in',
+		mountain: 'mountain a few km high',
+		summary:
+			'A mountain on the sea floor pulls water towards it and raises a broad bump in the sea ' +
+			'surface: a mountain a few kilometres high makes a bump only a few metres high. A ' +
+			'satellite measures the height of the sea with radar, after allowing for effects such as ' +
+			'waves and tides.'
+	},
 	profile: {
 		temperature: 'Temperature, °C',
 		depth: 'Depth, m',

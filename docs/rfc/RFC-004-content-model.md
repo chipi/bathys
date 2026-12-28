@@ -1,6 +1,6 @@
 # RFC-004 — The content model: kinds, relations, file schemas, the import, and how a kind is added
 
-> **Status** · Draft v0.12  
+> **Status** · Draft v0.13  
 > **TA anchor** · TA §components/ocean-extension · TA §components/web-app · TA §contracts/curated-files · TA §contracts/curated-import · TA §contracts/data-dictionary · TA §contracts/atlas-id · TA §constraints/every-fact-has-a-source  
 > **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-004](../adr/ADR-004-curated-content-as-files.md), [ADR-014](../adr/ADR-014-extension-owned-tables-nothing-scheduled.md), [ADR-006](../adr/ADR-006-one-card-and-panel-pattern.md), [ADR-011](../adr/ADR-011-v1-scope.md), [RFC-007](RFC-007-provenance-manifests-and-credits.md), [RFC-010](RFC-010-map-places-of-interest.md), RFC-014 (sources), RFC-017 (the spike), [the catalogue runbook](../recipes/catalogue-entry.md)  
 > **Closes into** · ADR (pending): kinds, relations and file schemas; ADR (pending): the import of keys. [ADR-019](../adr/ADR-019-content-is-files-in-two-families.md) settles the layout, the two families and the release  
@@ -99,16 +99,23 @@ across kinds: the mock-up uses `whoi` for an organization and a place, and
 `argo` for a mission and a place. A record is therefore always named by
 `(kind, id)`.
 
-**Every operator is an organization entry** (D40: "Every operator gets an
+**Every operating organization has an entry** (D40: "Every operator gets an
 entry"), a person and the partnerships included. Of the seven keys that had
 none, five have one; `uaf` has none yet (O98), and the catch-all `intl` is
 gone: its two missions name no operator and say why (D82, D85; TA
 §contracts/curated-files). The kind `organization`
 therefore means who operates something, not only a legal body. Its page keeps
-the name Organizations. A person who operates has an organization entry and no
-`person` entry, which stays reserved (D6). So an operator chip never leads
-nowhere: it is drawn from a relation to a file, and the check of §3 fails on a
-relation to none.
+the name Organizations. An organization's chip never leads nowhere: it is
+drawn from a relation to a file, and the check of §3 fails on a relation to
+none.
+
+**A person may be the operator** of an asset or a mission, where the sources
+name that person as the one who ran it (D263). The entry's `person_operators`
+lists each as `{ "person": "<name>", "sources": [...] }`, in place of the
+`operated_by` or `run_by` relation and of `no_operator`: an entry states one of
+them. Each names at least one source id of the entry. A person has no file, no
+page and no row in the Organizations register; the chip is the name with no
+link. `person` as a kind stays reserved (D6).
 
 For the schema, an operator's entry is an ordinary organization file, with the
 same required fields and a source for every fact (D11); `position` stays
@@ -227,7 +234,7 @@ The mock-up's faults, and what rules each out:
 
 | Fault in the mock-up | What rules it out |
 |---|---|
-| Two lists of organizations: `ORGS` in `assets-data.js` holds keys and colours, `ORG_ITEMS` in `orgs-data.js` the entries, and a key can lack an entry (`uaf`, O98) | One organization file holds its colour, short name and facts, and every operator gets one (D40). An operator is a relation to that file; a relation to a missing file fails |
+| Two lists of organizations: `ORGS` in `assets-data.js` holds keys and colours, `ORG_ITEMS` in `orgs-data.js` the entries, and a key can lack an entry (`uaf`, O98) | One organization file holds its colour, short name and facts, and every operator gets one (D40). An organization that operates is a relation to that file; a relation to a missing file fails. A person who operated is named on the entry, with sources (D263) |
 | Two record sets for places: `places-data.js` and the list `atlas-places-data.js` builds from it, plus five places named there with no record | One file per place. The catalogue is read from the files. A place with no file does not exist |
 | A species card reads a place's figure by its label and drops the row without an error when the label is renamed | Facts have keys. A species owns its figures or references `(place, key)`, and a missing key fails |
 | An operator given as a key into a second list | As the first row |
@@ -519,6 +526,8 @@ source for every fact.
 
 ## Changelog
 
+- v0.13 · 2026-12-28 · A person may be the operator of an asset or a mission: `person_operators`, with sources, no
+  file and no page (D263).
 - v0.12 · 2026-12-26 · The schemas and the vocabulary move from `content/_schema/` to `schema/` (RFC-019,
   slice 2).
 - v0.11 · 2026-12-26 · ADR-019 records the layout, the two families and the release; the rest stays open. Every

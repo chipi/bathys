@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.29 · 2026-12-28  
+> **Status** · v0.30 · 2026-12-28  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -355,7 +355,8 @@ to fill; the "nothing here yet" message stays as a safety net (D43).
 What state is shared across surfaces and what survives a visit.
 
 - One thing is stored only where the reader asks for it: "Do not count my
-  visits" on `/privacy` keeps `umami.disabled` in localStorage (ADR-021).
+  visits" on `/privacy` keeps `umami.disabled` in localStorage, and while it is
+  there neither a visit nor a fault report is sent (ADR-023).
 - Nothing else is stored in the browser: no cookies, no localStorage, no
   sessionStorage of the app's own (TA §constraints/no-browser-storage;
   owner, 2026-12-23). The framework's router keeps the open tab's scroll
@@ -546,6 +547,7 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.30 · 2026-12-28 · §state-persistence: the one choice stops fault reports too (ADR-023).
 - v0.29 · 2026-12-28 · §surfaces/science: the landing's introduction is a reviewed record of the content (UXS-007).
 - v0.28 · 2026-12-27 · `/contents` is removed: each section's own way in, search and the sitemap do its job.
 - v0.27 · 2026-12-27 · §surfaces/science: the landing as an introduction, the tree of sections and science articles

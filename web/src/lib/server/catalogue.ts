@@ -86,7 +86,13 @@ export function linksOf(kind: string, id: string): { out: Link[]; in: Link[] } {
 	return { out, in: inward };
 }
 
+export function personOperators(entry: Entry): string | undefined {
+	return entry.person_operators?.map((operator) => operator.person).join(', ');
+}
+
 function operatorOf(entry: Entry): string | undefined {
+	const people = personOperators(entry);
+	if (people) return people;
 	const relation = entry.relations.find((r) => ['operated_by', 'run_by'].includes(r.relation));
 	if (!relation) return undefined;
 	return getEntry(relation.to_kind, relation.to_id)?.name ?? relation.to_id;

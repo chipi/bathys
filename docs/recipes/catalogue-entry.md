@@ -75,11 +75,14 @@ a file".
 - **Every fact names its own source** (D11, D83): an id of the file's `sources`. One source of any kind is enough, a
   primary source preferred. While the site is built, pages show unsourced entries; a release build fails on any
   unsourced fact (D99). Nothing from the mock-up is dropped to get there, so a fact with no source is given one.
-- **A mission names its operator or says why it has none** (D82, D85): a `run_by` relation or `no_operator`, never
-  both and never neither. An asset has an `operated_by` relation.
-- **Every operator has a file** (D40), a person and a partnership included. A relation to a missing file fails the
-  check. `uaf` has none yet (open: O98). A partnership is kind `net` (proposed, RFC-004); the kind of a person is
-  not settled, so ask before writing one.
+- **A mission names its operator or says why it has none** (D82, D85): one of a `run_by` relation,
+  `person_operators` or `no_operator`. An asset has one of an `operated_by` relation or `person_operators`.
+- **A person may be the operator** (D263), only where a source names that person as the one who ran the vehicle or
+  the expedition. Being aboard, designing or building it is not running it. Where an organization ran it, name the
+  organization. Write `"person_operators": [{ "person": "<name>", "sources": ["s1"] }]`, one object for each person,
+  each with a source id of the entry. A person has no organization file.
+- **Every organization that operates has a file** (D40), a partnership included. A relation to a missing file fails
+  the check. `uaf` has none yet (open: O98). A partnership is kind `net` (proposed, RFC-004).
 - **Years** (D91). A mission or an asset carries `start_year` and `end_year`, each `{ "year": 1964, "sources":
   ["s1"] }`, and the timeline shows them at year precision. An entry still running has `"end_year": null`, allowed
   only with the status `running` (mission) or `active` or `commissioning` (asset) (D101). `years`, free text, is

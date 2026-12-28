@@ -17,11 +17,12 @@ export type Frame =
 	| null;
 
 export interface Operator {
-	id: string;
+	// A person has no entry, so neither an id nor an address.
+	id?: string;
 	name: string;
 	short: string;
 	colour: string;
-	href: string;
+	href?: string;
 }
 
 export interface CardData {
@@ -69,6 +70,8 @@ export interface Shot {
 	title: string;
 	credit: string;
 	source?: string;
+	// A drawing's, for the frames that crop it.
+	focal?: [number, number];
 }
 
 export interface LinkItem {

@@ -3,18 +3,26 @@
 	import { science as words } from '#lib/strings/index.ts';
 	import BalloonDiagram from './BalloonDiagram.svelte';
 	import BelowDiagram from './BelowDiagram.svelte';
+	import BulgesDiagram from './BulgesDiagram.svelte';
+	import BumpDiagram from './BumpDiagram.svelte';
 	import ColourDepthDiagram from './ColourDepthDiagram.svelte';
 	import ColumnsDiagram from './ColumnsDiagram.svelte';
 	import CurvesDiagram from './CurvesDiagram.svelte';
 	import DepthRecordsDiagram from './DepthRecordsDiagram.svelte';
 	import DepthsDiagram from './DepthsDiagram.svelte';
+	import DivesDiagram from './DivesDiagram.svelte';
 	import Explainer from './Explainer.svelte';
 	import HeadsDiagram from './HeadsDiagram.svelte';
 	import LampsDiagram from './LampsDiagram.svelte';
 	import LayersDiagram from './LayersDiagram.svelte';
+	import OrbitsDiagram from './OrbitsDiagram.svelte';
 	import OverlapDiagram from './OverlapDiagram.svelte';
 	import PartialsDiagram from './PartialsDiagram.svelte';
+	import RaysDiagram from './RaysDiagram.svelte';
 	import SquaresDiagram from './SquaresDiagram.svelte';
+	import SqueezeDiagram from './SqueezeDiagram.svelte';
+	import VerticalDiagram from './VerticalDiagram.svelte';
+	import WallsDiagram from './WallsDiagram.svelte';
 	import WeeksDiagram from './WeeksDiagram.svelte';
 	import WindowDiagram from './WindowDiagram.svelte';
 	import YearDiagram from './YearDiagram.svelte';
@@ -40,7 +48,15 @@
 		depths: DepthsDiagram,
 		depthrecords: DepthRecordsDiagram,
 		heads: HeadsDiagram,
-		overlap: OverlapDiagram
+		overlap: OverlapDiagram,
+		walls: WallsDiagram,
+		squeeze: SqueezeDiagram,
+		bulges: BulgesDiagram,
+		orbits: OrbitsDiagram,
+		rays: RaysDiagram,
+		vertical: VerticalDiagram,
+		dives: DivesDiagram,
+		bump: BumpDiagram
 	};
 	const Coded = $derived(
 		part.figure && part.figure.type !== 'explainer' ? DIAGRAMS[part.figure.type] : null

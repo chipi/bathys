@@ -1,4 +1,4 @@
-// What Privacy says where a build counts visits or collects faults (ADR-021). A module of its own, so
+// What Privacy says where a build counts visits or collects faults (ADR-023). A module of its own, so
 // that no other page carries these words.
 import { privacy } from './about.ts';
 
@@ -12,8 +12,8 @@ export const visitChoice = {
 	counted: 'Visits from this browser are counted.',
 	notCounted: 'Visits from this browser are not counted.',
 	cannot: 'This browser lets the page keep nothing, so the choice cannot be saved here.',
-	stop: 'Do not count my visits',
-	resume: 'Count my visits again'
+	stop: 'Do not count my visits or send fault reports',
+	resume: 'Count my visits and send fault reports again'
 } as const;
 
 const visits = {
@@ -33,6 +33,13 @@ const faults = {
 		'When something on a page breaks, your browser sends a report: the kind of fault and its message, the files and lines of code it went through, the address of the page without anything after a “?” or “#”, what your browser says about itself, the time, and which version of Bathys you were reading.',
 		'The report holds no name and no identifier for you, and no record of what you typed or clicked. It is sent without cookies, nothing about it is kept on your device, and your internet address is not passed on to the collector.'
 	]
+};
+
+// Said only where both are collected: the button stands under Visits.
+const oneChoice = {
+	visits: 'The same entry stops the report sent when something breaks.',
+	faults:
+		'The button under “Visits” stops these reports too: while the entry it keeps is there, your browser sends none. A browser that asks not to be tracked does not stop these reports by asking.'
 };
 
 export function privacyFor({ errors, stats }: Collected) {
@@ -55,8 +62,8 @@ export function privacyFor({ errors, stats }: Collected) {
 					`${sends}. What is sent goes to Bathys’s own address, and from there to a collector that Bathys runs on its own machines.`
 				]
 			},
-			...(stats ? [visits] : []),
-			...(errors ? [faults] : []),
+			...(stats ? [errors ? withParagraph(visits, oneChoice.visits) : visits] : []),
+			...(errors ? [stats ? withParagraph(faults, oneChoice.faults) : faults] : []),
 			stats
 				? {
 						...browser,
@@ -68,8 +75,12 @@ export function privacyFor({ errors, stats }: Collected) {
 				: browser,
 			...rest
 		],
-		dated: 'As of 27 December 2026.'
+		dated: 'As of 28 December 2026.'
 	};
+}
+
+function withParagraph(section: typeof visits, paragraph: string) {
+	return { ...section, paragraphs: [...section.paragraphs, paragraph] };
 }
 
 const LATER = {
