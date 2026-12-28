@@ -90,6 +90,22 @@ const LISTS: Record<string, { list: () => Promise<string>; pieces: () => string[
 		list: () => page('atlas/articles'),
 		pieces: () => ids('feature-article').map((id) => `/atlas/place/${id}/story`)
 	},
+	// A craft model is reached from the panel of its asset; a body of content may hold none.
+	...(ids('model').length > 0 && {
+		model: {
+			list: async () => {
+				const panels = ids('model').map(async (id) =>
+					drawn(
+						'./atlas/[kind]/[id]/+page.svelte',
+						await load('./atlas/[kind]/[id]/+page.server.ts', { kind: 'asset', id }),
+						{ kind: 'asset', id }
+					)
+				);
+				return (await Promise.all(panels)).join('');
+			},
+			pieces: () => ids('model').map((id) => `/atlas/asset/${id}/model`)
+		}
+	}),
 	...Object.fromEntries(
 		KINDS.map((kind) => [
 			kind,

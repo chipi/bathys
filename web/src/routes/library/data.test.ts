@@ -7,6 +7,7 @@ import { served } from '#lib/components/atlas/routes.ts';
 import { data as words } from '#lib/strings/index.ts';
 import { entries as entryPages } from '../atlas/[kind]/[id]/+page.server';
 import { entries as featurePages } from '../atlas/[kind]/[id]/story/+page.server';
+import { entries as modelPages } from '../atlas/[kind]/[id]/model/+page.server';
 import * as colophonRoute from '../colophon/+page.server';
 import Colophon from '../colophon/+page.svelte';
 import * as creditsRoute from '../credits/+page.server';
@@ -70,7 +71,8 @@ describe('the pages for sources and credits', () => {
 	it('link a citing page or a picture use only where a page is generated', async () => {
 		const generated = new Set([
 			...(await entryPages()).map(({ kind, id }) => `/atlas/${kind}/${id}`),
-			...(await featurePages()).map(({ kind, id }) => `/atlas/${kind}/${id}/story`)
+			...(await featurePages()).map(({ kind, id }) => `/atlas/${kind}/${id}/story`),
+			...(await modelPages()).map(({ kind, id }) => `/atlas/${kind}/${id}/model`)
 		]);
 		const { html } = four();
 		for (const [name, body] of Object.entries(html)) {

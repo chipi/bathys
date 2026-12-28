@@ -9,6 +9,7 @@ import { single } from '#lib/server/files.ts';
 import { PROVIDERS_TERMS } from '#lib/server/media.ts';
 import { stories } from '#lib/server/editorial.ts';
 import { manifests, publishedArticles, type Page } from '#lib/server/manifests.ts';
+import { publishedModels } from '#lib/server/models.ts';
 import { atlas, data as words } from '#lib/strings/index.ts';
 import { readFileSync } from 'node:fs';
 import type { PageServerLoad } from './$types';
@@ -75,6 +76,15 @@ function maps(): Item[] {
 	return [item(text.maps, [...on.values()])];
 }
 
+// The stills of the craft models, on the pages that show them.
+function modelRenders(): Item[] {
+	const stills = new Set(publishedModels().map((model) => model.still));
+	const shown = manifests().shown.filter((one) => stills.has(one.id));
+	if (!shown.length) return [];
+	const on = new Map(shown.flatMap((one) => one.usedOn.map((page) => [page.href, page])));
+	return [item(text.modelRenders, [...on.values()])];
+}
+
 // The faces the site serves, read from the stylesheet that declares them. A face with no file of its
 // own is a stand-in cut from a system font, not a typeface of ours.
 function typefaces(): string[] {
@@ -123,7 +133,11 @@ export const load: PageServerLoad = () => {
 			name: text.sections.illustrations,
 			items: illustrations()
 		},
-		{ id: 'renders', name: text.sections.renders, items: under(PROVIDERS_TERMS, text.renders) },
+		{
+			id: 'renders',
+			name: text.sections.renders,
+			items: [...under(PROVIDERS_TERMS, text.renders), ...modelRenders()]
+		},
 		{
 			id: 'photographs',
 			name: text.sections.photographs,

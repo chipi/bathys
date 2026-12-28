@@ -45,6 +45,7 @@ export const data = {
 		maps: 'Bathys maps',
 		illustrations: 'Bathys illustrations',
 		renders: 'Bathys renders from providers’ data',
+		modelRenders: 'Bathys renders of its craft models',
 		perFile: (licences: string) => `Per file: ${licences}`,
 		original: 'original',
 		originalOf: (title: string) => `original of ${title}`,
@@ -160,6 +161,11 @@ export const data = {
 			name: 'Bathys maps',
 			what: 'Locator cards, place plates and sections',
 			made: 'Drawn by code from NOAA ETOPO1 relief and depths and from Natural Earth coasts and names.'
+		},
+		modelRenders: {
+			name: 'Still pictures of the craft models',
+			what: 'A machine of the Atlas rebuilt from its sources, part by part',
+			made: 'Drawn in code by the Model view, with Three.js, and captured'
 		},
 		renders: {
 			name: 'Still picture of the Globe',

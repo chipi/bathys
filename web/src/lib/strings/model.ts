@@ -4,6 +4,7 @@ export const model = {
 	pageTitle: (name: string) => `${name}, the model · Bathys`,
 	back: (name: string) => `${name} in the Atlas`,
 	trail: 'Model',
+	listName: (name: string) => `${name}, the model`,
 	stageLabel: (name: string) => `The model of ${name}. Drag to turn it.`,
 	loading: 'Building the model from its parts list.',
 	failed: 'The model could not be drawn here. The picture and the parts list stand.',

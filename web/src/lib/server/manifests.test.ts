@@ -1,4 +1,5 @@
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { modelView, publishedModels } from './models';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -63,6 +64,9 @@ function sitePages(): [string, unknown][] {
 		['/atlas/articles', featureList({} as Parameters<typeof featureList>[0])],
 		['/stories', index()]
 	];
+	for (const model of publishedModels()) {
+		pages.push([`/atlas/asset/${model.id}/model`, modelView(model)]);
+	}
 	for (const { url, folder } of KINDS) {
 		pages.push([`/atlas/${url}`, catalogueCards(url)]);
 		for (const { id } of listEntries(folder)) {

@@ -6,6 +6,7 @@ import {
 	articleAddress,
 	entryAddress,
 	featureAddress,
+	modelAddress,
 	sectionAddress,
 	storyAddress,
 	termAddress
@@ -20,6 +21,7 @@ import { atlas } from '#lib/strings/atlas.ts';
 import { data } from '#lib/strings/data.ts';
 import { globe } from '#lib/strings/globe.ts';
 import { home } from '#lib/strings/home.ts';
+import { model } from '#lib/strings/model.ts';
 import { pulse } from '#lib/strings/pulse.ts';
 import { science } from '#lib/strings/science.ts';
 import { shell } from '#lib/strings/shell.ts';
@@ -40,6 +42,7 @@ import {
 } from './editorial';
 import { files } from './files';
 import { glossary } from './glossary';
+import { publishedModels } from './models';
 import { parseInline } from './refs';
 
 export const WORD_FILES = 8;
@@ -255,6 +258,16 @@ function termDocuments(): Document[] {
 const written = (sections: readonly { name: string; paragraphs: readonly string[] }[]) =>
 	sections.flatMap((section) => [section.name, ...section.paragraphs]);
 
+function modelDocuments(): Document[] {
+	return publishedModels().map((found) => ({
+		g: 'page',
+		t: model.listName(found.full_name),
+		l: model.trail,
+		h: modelAddress(found.id),
+		passages: text(found.line, found.disclosure.note, found.configuration)
+	}));
+}
+
 // The pages that are no record's. An event's page is one shell for addresses that no record names.
 function pageDocuments(): Document[] {
 	const colophon = data.colophon;
@@ -310,6 +323,7 @@ export function documents(): Document[] {
 	return [
 		...entryDocuments(),
 		...featureDocuments(),
+		...modelDocuments(),
 		...storyDocuments(),
 		...sectionDocuments(),
 		...articleDocuments(),
