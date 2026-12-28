@@ -25,6 +25,7 @@
       "no_derivatives": { "type": "boolean" },
       "caption": { "$ref": "bathys:common#/$defs/text" },
       "image_url": { "$ref": "bathys:common#/$defs/text" },
+      "no_free_area": { "type": "boolean" },
       "focal": {
         "type": "array",
         "prefixItems": [{"type": "number"}, {"type": "number"}],

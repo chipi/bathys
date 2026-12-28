@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { imageAttrs } from '#lib/pictures.ts';
+	import { imageAttrs, position } from '#lib/pictures.ts';
 	import Shot from './Shot.svelte';
 	import type { Tile } from './types.ts';
 
@@ -23,10 +23,11 @@
 		>
 			{#if tile.mosaic?.length}
 				<span class="ct-img ct-mosaic">
-					{#each tile.mosaic as src (src)}<img
+					{#each tile.mosaic as { src, focal } (src)}<img
 							{...imageAttrs(src, '(max-width: 599px) 25vw, 100px')}
 							{src}
 							alt=""
+							style:object-position={position(focal)}
 						/>{/each}
 				</span>
 			{:else if tile.frame}

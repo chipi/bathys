@@ -42,7 +42,7 @@
 				{article.hero.caption}
 				{#if article.hero.credit}
 					<CreditLine credit={article.hero.credit} />
-				{:else}
+				{:else if article.hero.own}
 					{ownLabel(article.hero.caption ?? '', words.illustration)}
 				{/if}
 			</figcaption>

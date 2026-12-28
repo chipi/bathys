@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.20 · 2026-12-28  
+> **Status** · Draft v0.21 · 2026-12-28  
 > **Visual fidelity** · Drafted from textual descriptions. The mock-up no longer shows the way in: it draws the
 > landing with section cards and the glossary, and a rail of pills, and the tree of Science is not drawn in it. The
 > science section's 101 and rows and the science article's own parts were verified against the prototype (the mock-up:
@@ -222,6 +222,11 @@ The page is reached by the link "Every science article": at the foot of the tree
 | A day of one layer | Depth against the hour, with lines at sunrise and sunset, one layer's way down and up, the day depths shaded between them, and the speeds under the axis. Text alternative: the hours assumed, the minutes from sunrise and sunset, both speeds and the day depths. |
 | Deepest dives of two rays | Two bars to one scale, each named as one study. Text alternative: each ray's deepest recorded dive. |
 | Bump over a mountain | A mountain on the floor, a broad bump in the surface above it, arrows of water drawn towards it and a satellite measuring down. Text alternative: the sizes as "a few" kilometres and metres, and how the height is measured. |
+| Two deep waters | A schematic section from Antarctica to the Labrador Sea and the Nordic seas: surface water flowing in, one deep water sinking in the north, flowing south and rising short of Antarctica, another sliding underneath it from Antarctica's edge. Arrows only, no shaded layer. Text alternative: where each water forms and goes. |
+| A gyre's crowded side | Two square model oceans side by side, loops turning clockwise: even in one, bunched against the west in the other. Sketched, not computed. Text alternative: what differs between the two and what each gives. |
+| Sinking sea floor | The four depths the science article gives, each against its age, to one scale from the sea surface, with no line between them. Text alternative: each depth and age, and that they are computed averages. |
+| Light bounced off | The six shares of the article's table as bars to one scale, three sun heights, flat calm filled and high wind outlined. Text alternative: every height and share, and whose calculation. |
+| Magnetic stripes | A plan view of a ridge with bands of two tones in mirror image and an arrow to the older floor on each side. Widths and number made up. Text alternative: that the bands alternate, roughly match and grow older away from the crest, and that their widths and number are made up. |
 | Instrument | One card with one control, one answer and the rule it rests on (UXS-008). |
 
 The week-by-week diagram and those below it in the table share one frame: the diagram ground with a hairline border, at
@@ -323,6 +328,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.21 · 2026-12-28 · Five more diagrams drawn by code: the two deep waters of the Atlantic, a gyre's crowded western
+  side, the sinking of the sea floor, the light a flat and a rough sea bounce off, and magnetic stripes beside a ridge.
 - v0.20 · 2026-12-28 · The page labels a drawing only where its caption does not name the illustration already. A
   drawing may record a focal point.
 - v0.19 · 2026-12-28 · Eight more diagrams drawn by code: the walls of four crew spheres, air and sea water

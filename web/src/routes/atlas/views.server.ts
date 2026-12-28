@@ -255,7 +255,10 @@ export const tilesOf = (kind: CatalogueKind) => once(() => tilesOfOf(kind));
 
 function tilesOfOf(kind: CatalogueKind): Tile[] {
 	const cards = catalogueCards(kind);
-	const src = (card: CardData) => (card.frame?.type === 'picture' ? card.frame.src : undefined);
+	const shot = ({ frame }: CardData) =>
+		frame?.type === 'picture'
+			? { src: frame.src, ...(frame.focal && { focal: frame.focal }) }
+			: undefined;
 	const own = (card: CardData) => {
 		const id = pictureId(kind, full(kind, card.id)!);
 		return !!id && !!record(id)?.src;
@@ -264,7 +267,8 @@ function tilesOfOf(kind: CatalogueKind): Tile[] {
 		.map((key) => ({ key, items: cards.filter((card) => card.subkind === key) }))
 		.filter(({ items }) => items.length);
 	const pictured = [...groups.flatMap(({ items }) => items.find(own) ?? []), ...cards.filter(own)];
-	const mosaic = [...new Set(pictured.flatMap((card) => src(card) ?? []))].slice(0, 4);
+	const shots = new Map(pictured.flatMap((card) => shot(card) ?? []).map((one) => [one.src, one]));
+	const mosaic = [...shots.values()].slice(0, 4);
 	return [
 		{ key: 'all', name: atlas.all, count: cards.length, mosaic },
 		...groups.map(({ key, items }) => ({
@@ -380,7 +384,7 @@ function shotsOf(kind: CatalogueKind, entry: FullEntry, groups: LinkGroup[]) {
 		if (!found.src || shots.some((shot) => shot.src === found.src)) return;
 		const caption = 'caption' in found ? found.caption : undefined;
 		const title = caption ?? (note ? `${name} (${note})` : name);
-		const focal = 'aspect' in found ? found.focal : undefined;
+		const { focal } = found;
 		shots.push({
 			src: found.src,
 			alt: caption ?? name,

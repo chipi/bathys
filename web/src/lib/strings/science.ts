@@ -411,6 +411,76 @@ export const science = {
 			'satellite measures the height of the sea with radar, after allowing for effects such as ' +
 			'waves and tides.'
 	},
+	atlantic: {
+		south: 'Antarctica',
+		north: 'Labrador Sea and Nordic seas',
+		rises: ['rises at the ring', 'of current'],
+		inflow: 'surface water flows in',
+		northWater: 'North Atlantic Deep Water',
+		bottomWater: 'Antarctic Bottom Water',
+		sides: ['south', 'north'],
+		summary:
+			'In the north, the Labrador Sea and the Nordic seas, water sinks and more surface water ' +
+			'flows in to take its place. North Atlantic Deep Water flows south at depth to the ring of ' +
+			'current round Antarctica, where it rises. Antarctic Bottom Water, denser still, forms ' +
+			'at several places round the edge of Antarctica and slides underneath it.'
+	},
+	crowded: {
+		even: ['nudge the same', 'everywhere'],
+		crowded: ['nudge grows away', 'from the Equator'],
+		west: 'west',
+		east: 'east',
+		equator: 'Equator to the south',
+		summary:
+			'Two model oceans seen from above, drawn for the northern hemisphere, each with loops of ' +
+			'flow turning clockwise. Where ' +
+			'the sideways nudge is the same everywhere, the loops are even. Where it grows with ' +
+			'distance from the Equator, they are squeezed against the western side.'
+	},
+	sinking: {
+		sea: 'sea surface',
+		about: 'about',
+		metres: (depth: number) => `${depth.toLocaleString('en-GB')} m`,
+		crest: 'ridge crest',
+		age: 'age of floor, million years',
+		summary: (all: readonly (readonly [number, number])[]) =>
+			'Computed average depth of the sea floor in the North Pacific and North Atlantic: ' +
+			all
+				.map(
+					([age, depth]) =>
+						`about ${depth.toLocaleString('en-GB')} m ` +
+						(age ? `after ${age} million years` : 'at the ridge crest')
+				)
+				.join(', ') +
+			'. Any one spot can differ.'
+	},
+	bounce: {
+		calm: 'flat calm',
+		wind: 'high wind',
+		height: (degrees: number) => `sun ${degrees} degrees up`,
+		about: (percent: number) => `about ${percent}%`,
+		summary: (all: readonly (readonly [number, number, number])[]) =>
+			'Share of the sun’s direct light reflected, as calculated by Burt in 1954, not measured ' +
+			'at sea. ' +
+			all
+				.map(
+					([height, calm, wind]) =>
+						`Sun ${height} degrees up: about ${calm} per cent on a flat calm, about ${wind} ` +
+						'per cent in a high wind.'
+				)
+				.join(' ')
+	},
+	stripes: {
+		above: 'sea floor from above',
+		ridge: 'ridge',
+		older: 'older',
+		one: 'magnetised one way',
+		other: 'magnetised the other way',
+		summary:
+			'Seen from above, bands of rock magnetised one way alternate with bands magnetised the ' +
+			'other way, roughly matching on both sides of a ridge. The farther from the crest, the ' +
+			'older the floor. The widths and number of bands are made up.'
+	},
 	profile: {
 		temperature: 'Temperature, °C',
 		depth: 'Depth, m',

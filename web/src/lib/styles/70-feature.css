@@ -117,6 +117,81 @@
 	}
 }
 
+/* A picture with a focal point: the title stands away from it and stops at it. */
+@media (min-width: 600px) {
+	.ft-open-t.ft-free,
+	.ft-open-t.ft-free ~ .ft-drawn {
+		box-sizing: border-box;
+		width: min(max(20rem, var(--ft-free)), 40rem);
+	}
+	.ft-open-t.ft-free {
+		container-type: inline-size;
+	}
+	.ft-free h1 {
+		font-size: clamp(2.8rem, 14cqi, 6rem);
+	}
+	.ft-open-t.ft-right,
+	.ft-open-t.ft-right ~ .ft-drawn {
+		justify-self: end;
+	}
+}
+@media (min-width: 900px) {
+	.ft-open-t.ft-right ~ .ft-credit:not(.ft-drawn) {
+		right: auto;
+		left: var(--gutter);
+	}
+}
+
+/* A picture with no free area: whole at every width, the title under it. */
+.ft-open.ft-below {
+	display: block;
+	min-height: 0;
+}
+.ft-open.ft-below::after {
+	content: none;
+}
+.ft-open.ft-below img {
+	position: static;
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: 62vh;
+	margin-inline: auto;
+}
+.ft-open.ft-below .ft-open-t {
+	margin-inline: auto;
+	padding-top: 24px;
+}
+.ft-open.ft-below .ft-credit {
+	position: relative;
+	right: auto;
+	bottom: auto;
+	margin-inline: auto;
+	padding: 0 var(--gutter) 16px;
+}
+
+/* A phone: the picture whole, at its own proportions, and the title under it on the dark ground. */
+@media (max-width: 599px) {
+	.ft-open {
+		display: block;
+		min-height: 0;
+	}
+	.ft-open::after {
+		content: none;
+	}
+	.ft-open img {
+		position: static;
+		display: block;
+		width: 100%;
+		height: auto;
+		max-height: 80vh;
+	}
+	.ft-open-t {
+		padding-top: 20px;
+	}
+}
+
 .ft-paper {
 	/* The page's pale amber link cannot be read on cream; a link here is ink, underlined. */
 	--link: var(--ink-p);
@@ -503,6 +578,11 @@
 		italic 500 1.2rem 'Bodoni Moda',
 		Georgia,
 		serif;
+}
+.ft-more small {
+	font-size: 0.68rem;
+	color: var(--muted-p);
+	margin-top: -4px;
 }
 .ft-more span {
 	font: 0.66rem var(--mono-font);

@@ -1,6 +1,6 @@
 # UXS-001 — Atlas feature article
 
-> **Status** · Draft v0.9 · 2026-12-28  
+> **Status** · Draft v0.10 · 2026-12-28  
 > **Visual fidelity** · Verified against prototype (the mock-up, `web/mockup/migration.html`)  
 > **IA anchor** · IA §surfaces/atlas · IA §topbar-patterns/global-bar · IA §shared-tokens  
 > **Related PRD** · PRD-004  
@@ -67,7 +67,7 @@ in the mono family, upper case, letter-spaced 0.1em to 0.22em; map place names i
 ```text
 ┌──────────────────────────────────────────────────────┐
 │ opening: full-bleed photo, dark gradient             │  up to 86vh
-│ [KICKER]  Title (italic display)                     │
+│ [KICKER]  Title (italic display), in the free corner │
 │ dek, 40 characters wide                  photo credit│
 ├───────────────┬──────────────────────────────────────┤
 │ margin 340px  │ BATHYS ATLAS · SUBJECT   (one line)  │
@@ -103,6 +103,10 @@ in the mono family, upper case, letter-spaced 0.1em to 0.22em; map place names i
 | Diagram | An ink and wash picture with no text in it; the page sets a mono label and one italic line above each scene, and a caption under it says what is not to scale. |
 | Annotated photo | Labels in mono capitals with one line of text, a thin white leader and a yellow dot on the subject. |
 | Below 1000px | One column: the margin's items in their order, then the text. |
+| Opening, from 600px | The picture fills the opening and the title block lies over it, in the lower corner away from the record's focal point: at the left where the point lies at or past the middle, at the right where it lies before. The block is no wider than the distance from its edge to the focal point, between 20 and 40rem, and the title's size follows the block. A photograph's credit stands in the other lower corner from 900px, and under the standfirst below that. A record with no focal point keeps the block at the left at its full width. |
+| Opening, no free area | A record may say that its subject fills the frame (`no_free_area`). The picture is then shown whole, at most 62vh high and centred on the dark ground, and kicker, title, standfirst and caption or credit stand under it. |
+| Opening, below 600px | The picture is shown whole at the screen's width and its own proportions, and kicker, title and standfirst stand under it on the dark ground, the caption or credit after them. No text lies on the picture. A picture higher than 80vh is cropped to that, keeping the focal point in view. |
+| More journeys | A small tile: picture at 4:3, kicker, title. Under a drawing, "Bathys illustration · CC BY 4.0", as the tiles of the Stories index say it. |
 | Opening, when it is a drawing | The record's caption (`note`), in the photo credit's type and colour, on its own line under the standfirst at every width. The page adds "Bathys illustration" unless the caption names it already. A drawing with no caption carries the two words alone. The same label follows the caption of a drawing among the figures. A crop keeps the drawing's focal point in view, as a photo's. |
 
 ## Component states
@@ -137,6 +141,7 @@ Static appearance per state. No timing and no transitions.
 - [ ] Inferred legs are dotted, and the legend says so.
 - [ ] Every photo carries author, licence and a link to its source; every drawing says it is drawn for Bathys and from which study.
 - [ ] The sources block says the text is drafted with AI from the cited sources (ADR-002).
+- [ ] No text lies on the opening picture below 600px, or at any width where the record says it has no free area.
 - [ ] No two figures in the text column are adjacent.
 - [ ] The page has no horizontal scroll at 390px and no console errors.
 - [ ] Each of the eight states above matches the mock-up.
@@ -155,6 +160,10 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.10 · 2026-12-28 · The layout rule of the opening changes, asked for by the owner after the title block was seen over
+  the subject. Below 600px the picture is shown whole and the title stands under it. From 600px the title block takes
+  the lower corner away from the focal point and stops at it. A picture record may say it has no free area
+  (`no_free_area`), and its title stands under it at every width. A drawing among "More journeys" is labelled.
 - v0.9 · 2026-12-28 · A drawn opening and a drawn figure are captioned and called a Bathys illustration, once. A
   drawing may record a focal point.
 - v0.8 · 2026-12-28 · Below 600px the intro line wraps, so that the subject's name is read whole.

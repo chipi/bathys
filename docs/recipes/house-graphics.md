@@ -100,7 +100,7 @@ are in TA §contracts/curated-files and RFC-007):
 
 | Where | Served to readers | Holds |
 |---|---|---|
-| `{content}/graphics.json` | Yes | `file`, `aspect`, `style`, `tool` (the words "image model"), `date`, `modifications`, `reference` (file, and url and licence where there are any), and where the drawing needs them `name`, `sci`, `look`, `labels`, `note`, `length_m`, `focal` |
+| `{content}/graphics.json` | Yes | `file`, `aspect`, `style`, `tool` (the words "image model"), `date`, `modifications`, `reference` (file, and url and licence where there are any), and where the drawing needs them `name`, `sci`, `look`, `labels`, `note`, `length_m`, `focal`, `no_free_area` |
 | `docs/recipes/house-graphics-records.json` of the content repository | No | `model`, `job_id`, `prompt` (the full brief), `check` (the check note), `checked_by` |
 
 The served file names no model, tool product or job, and carries no brief and no check note. A new drawing gets both
@@ -124,6 +124,10 @@ it is never written twice.
 A drawing that a page crops (a feature opener on a phone, the 21:9 opener of a science article, a card) may record
 `focal`, `[x, y]` as fractions of its sides, the point that stays in view, as a photograph does. Choose it by looking
 at the picture and at the page at 1440 and 390 wide.
+
+A feature opener lays its title over the lower corner away from `focal` from 600px up. Where the subject fills the
+frame and no corner is free, set `no_free_area` to `true`: the title then stands under the picture. A photograph's
+record takes the same field.
 
 ### 5. Place it
 

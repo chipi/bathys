@@ -1,9 +1,12 @@
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
+import AtlanticDiagram from './AtlanticDiagram.svelte';
 import BalloonDiagram from './BalloonDiagram.svelte';
+import BounceDiagram from './BounceDiagram.svelte';
 import BulgesDiagram from './BulgesDiagram.svelte';
 import BumpDiagram from './BumpDiagram.svelte';
 import ColourDepthDiagram from './ColourDepthDiagram.svelte';
+import CrowdedDiagram from './CrowdedDiagram.svelte';
 import DepthRecordsDiagram from './DepthRecordsDiagram.svelte';
 import DepthsDiagram from './DepthsDiagram.svelte';
 import DivesDiagram from './DivesDiagram.svelte';
@@ -13,8 +16,10 @@ import OverlapDiagram from './OverlapDiagram.svelte';
 import Part from './Part.svelte';
 import PartialsDiagram from './PartialsDiagram.svelte';
 import RaysDiagram from './RaysDiagram.svelte';
+import SinkingDiagram from './SinkingDiagram.svelte';
 import SquaresDiagram from './SquaresDiagram.svelte';
 import SqueezeDiagram from './SqueezeDiagram.svelte';
+import StripesDiagram from './StripesDiagram.svelte';
 import VerticalDiagram from './VerticalDiagram.svelte';
 import WallsDiagram from './WallsDiagram.svelte';
 import type { PartView } from './types.ts';
@@ -246,6 +251,83 @@ describe('a bump over a sea mountain', () => {
 	});
 });
 
+describe('the deep waters of the Atlantic', () => {
+	it('draws the surface inflow and the two deep waters', () => {
+		const html = render(AtlanticDiagram, { props }).body;
+
+		expect(marks(html, 'water')).toEqual(['surface', 'north', 'antarctic']);
+		expect(label(html)).toContain('where it rises');
+		expect(label(html)).toContain('slides underneath');
+		expect(html).toContain('A caption.');
+	});
+});
+
+describe('the crowded western side of a gyre', () => {
+	it('spaces the loops evenly in one ocean and bunches them in the west of the other', () => {
+		const html = render(CrowdedDiagram, { props }).body;
+		const loops = marks(html, 'loop').map((l) => l.split(' '));
+		const at = (ocean: string, side: 1 | 2) =>
+			loops.filter(([name]) => name === ocean).map((l) => Number(l[side]));
+		const gap = ([a, b]: number[]) => Math.abs(b - a);
+
+		expect(gap(at('even', 1))).toBeCloseTo(gap(at('even', 2)), 0);
+		expect(gap(at('crowded', 1))).toBeLessThan(gap(at('crowded', 2)) / 2);
+		expect(label(html)).toContain('squeezed against the western side');
+		expect(html).toContain('A caption.');
+	});
+});
+
+describe('the sinking of the sea floor', () => {
+	it('draws only the four depths, to one scale, with no line between them', () => {
+		const html = render(SinkingDiagram, { props }).body;
+		const ys = [...html.matchAll(/data-floor="[\d:]+"[^>]*y1="([\d.]+)"/g)].map((m) => +m[1]);
+
+		expect(marks(html, 'floor')).toEqual(['0:2500', '25:4300', '50:5000', '100:5700']);
+		expect((ys[3] - 46) / (ys[0] - 46)).toBeCloseTo(5700 / 2500, 2);
+		expect(html).not.toContain('<path');
+		expect(label(html)).toContain('about 2,500 m at the ridge crest');
+		expect(label(html)).toContain('about 5,700 m after 100 million years');
+		expect(html).toContain('A caption.');
+	});
+});
+
+describe('the light that bounces off', () => {
+	it('draws the table’s six shares as bars to one scale', () => {
+		const html = render(BounceDiagram, { props }).body;
+		const drawn = [...html.matchAll(/<rect data-bar="[\d-]+"[^>]*width="([\d.]+)"/g)].map(
+			(m) => +m[1]
+		);
+
+		expect(marks(html, 'bar')).toEqual([
+			'90-0-2',
+			'90-1-2',
+			'30-0-6',
+			'30-1-7',
+			'10-0-35',
+			'10-1-19'
+		]);
+		// The outlined bar's stroke adds a unit on each side.
+		expect((drawn[5] + 2) / drawn[4]).toBeCloseTo(19 / 35, 3);
+		expect(label(html)).toContain(
+			'Sun 10 degrees up: about 35 per cent on a flat calm, about 19 per cent in a high wind.'
+		);
+		expect(html).toContain('A caption.');
+	});
+});
+
+describe('the stripes beside a ridge', () => {
+	it('draws alternating bands in mirror image', () => {
+		const html = render(StripesDiagram, { props }).body;
+		const bands = marks(html, 'band').map((b) => b.split(' '));
+		const side = (of: string) => bands.filter(([s]) => s === of).map(([, tone, w]) => [tone, w]);
+
+		expect(side('-1')).toEqual(side('1'));
+		expect(side('1').map(([tone]) => tone)).toEqual(['0', '1', '0', '1', '0', '1', '0']);
+		expect(label(html)).toContain('roughly matching on both sides of a ridge');
+		expect(html).toContain('A caption.');
+	});
+});
+
 describe('a part with one of the charts', () => {
 	it.each([
 		'colourdepth',
@@ -278,4 +360,24 @@ describe('a part with one of the charts', () => {
 
 		expect(marks(html, 'diagram')).toEqual([type]);
 	});
+});
+
+describe('a part with one of the later charts', () => {
+	it.each(['atlantic', 'crowded', 'sinking', 'bounce', 'stripes'] as const)(
+		'is %s where that is named',
+		(type) => {
+			const part: PartView = {
+				h: 'A part',
+				ps: [],
+				quote: null,
+				quoteAfter: null,
+				list: null,
+				table: null,
+				figure: { type, ...props }
+			};
+			const html = render(Part, { props: { part } }).body;
+
+			expect(marks(html, 'diagram')).toEqual([type]);
+		}
+	);
 });

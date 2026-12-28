@@ -50,6 +50,11 @@ DRAWN = (
     "vertical",
     "dives",
     "bump",
+    "atlantic",
+    "crowded",
+    "sinking",
+    "bounce",
+    "stripes",
 )
 OUT = "docs/wip/todo.md"
 

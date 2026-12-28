@@ -14,6 +14,8 @@ export interface Photo {
 	caption?: string;
 	// The point that stays in view when a frame crops the picture, as fractions of its sides.
 	focal?: [number, number];
+	// The subject fills the frame: no title is laid over it.
+	noFreeArea?: true;
 }
 
 export interface Drawing {
@@ -96,6 +98,7 @@ export interface ArticleView {
 		href: string;
 		src: string | null;
 		focal?: [number, number];
+		own?: true;
 		kicker: string;
 		title: string;
 	}[];

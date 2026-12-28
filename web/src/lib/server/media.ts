@@ -14,6 +14,7 @@ export interface Picture {
 	licence_url?: string;
 	caption?: string;
 	focal?: [number, number];
+	no_free_area?: boolean;
 	own?: true;
 }
 
@@ -33,6 +34,7 @@ export interface Graphic {
 	sci?: string;
 	note?: string;
 	focal?: [number, number];
+	no_free_area?: boolean;
 	labels?: ([number, number, string, string] | [string, string])[];
 	length_m?: number;
 }

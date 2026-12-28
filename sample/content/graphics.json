@@ -36,6 +36,7 @@
 	},
 	"feature-test-open": {
 		"file": "img/sample/feature-test-open.png",
+		"no_free_area": true,
 		"aspect": 1.778,
 		"focal": [
 			0.7,

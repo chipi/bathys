@@ -37,7 +37,13 @@ export function photo(id: string, alt?: string): Photo | null {
 	if (found?.src) {
 		const credit = creditOf(found);
 		const { src, focal } = found;
-		return { src, alt: alt ?? found.caption ?? found.title, credit, ...(focal && { focal }) };
+		return {
+			src,
+			alt: alt ?? found.caption ?? found.title,
+			credit,
+			...(focal && { focal }),
+			...(found.no_free_area && { noFreeArea: true as const })
+		};
 	}
 	const drawn = graphic(id);
 	if (!drawn?.src) return null;
@@ -48,7 +54,8 @@ export function photo(id: string, alt?: string): Photo | null {
 		credit: null,
 		own: true,
 		...(note && { caption: note }),
-		...(focal && { focal })
+		...(focal && { focal }),
+		...(drawn.no_free_area && { noFreeArea: true as const })
 	};
 }
 
@@ -206,6 +213,7 @@ export function articleView(article: FeatureArticle, place: FeaturePlace): Artic
 				href: featureAddress(other.id),
 				src: photo(other.hero)?.src ?? null,
 				focal: photo(other.hero)?.focal,
+				own: photo(other.hero)?.own,
 				kicker: other.kicker,
 				title: other.title
 			};

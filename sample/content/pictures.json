@@ -17,6 +17,7 @@
 	},
 	"sample-diver-photo": {
 		"file": "img/sample/diver.png",
+		"no_free_area": false,
 		"title": "A made-up picture: diver",
 		"author_or_credit": "Photo © A Sample Diver",
 		"licence": "All rights reserved",

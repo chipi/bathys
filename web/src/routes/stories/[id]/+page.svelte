@@ -1,6 +1,7 @@
 <script lang="ts">
 	import PageHead from '#lib/components/shell/PageHead.svelte';
-	import { ownLabel } from '#lib/components/feature/label.ts';
+	import CreditLine from '#lib/components/feature/CreditLine.svelte';
+	import { credited, ownLabel } from '#lib/components/feature/label.ts';
 	import { imageAttrs, position } from '#lib/pictures.ts';
 	import { tick } from 'svelte';
 	import { storyAddress } from '#lib/address.ts';
@@ -60,7 +61,9 @@
 					{story.picture.caption + ' '}{#if story.picture.own}{ownLabel(
 							story.picture.caption,
 							feature.illustration
-						)}{/if}{#if story.picture.page}· <a href={story.picture.page}
+						)}{/if}{#if story.picture.credit && !credited(story.picture.caption, story.picture.credit)}<CreditLine
+							credit={story.picture.credit}
+						/>{:else if story.picture.page}· <a href={story.picture.page}
 							>{story.picture.page.replace(/^https?:\/\//, '')}</a
 						>{/if}
 				</figcaption>

@@ -1,12 +1,15 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
 	import { science as words } from '#lib/strings/index.ts';
+	import AtlanticDiagram from './AtlanticDiagram.svelte';
 	import BalloonDiagram from './BalloonDiagram.svelte';
 	import BelowDiagram from './BelowDiagram.svelte';
+	import BounceDiagram from './BounceDiagram.svelte';
 	import BulgesDiagram from './BulgesDiagram.svelte';
 	import BumpDiagram from './BumpDiagram.svelte';
 	import ColourDepthDiagram from './ColourDepthDiagram.svelte';
 	import ColumnsDiagram from './ColumnsDiagram.svelte';
+	import CrowdedDiagram from './CrowdedDiagram.svelte';
 	import CurvesDiagram from './CurvesDiagram.svelte';
 	import DepthRecordsDiagram from './DepthRecordsDiagram.svelte';
 	import DepthsDiagram from './DepthsDiagram.svelte';
@@ -19,8 +22,10 @@
 	import OverlapDiagram from './OverlapDiagram.svelte';
 	import PartialsDiagram from './PartialsDiagram.svelte';
 	import RaysDiagram from './RaysDiagram.svelte';
+	import SinkingDiagram from './SinkingDiagram.svelte';
 	import SquaresDiagram from './SquaresDiagram.svelte';
 	import SqueezeDiagram from './SqueezeDiagram.svelte';
+	import StripesDiagram from './StripesDiagram.svelte';
 	import VerticalDiagram from './VerticalDiagram.svelte';
 	import WallsDiagram from './WallsDiagram.svelte';
 	import WeeksDiagram from './WeeksDiagram.svelte';
@@ -56,7 +61,12 @@
 		rays: RaysDiagram,
 		vertical: VerticalDiagram,
 		dives: DivesDiagram,
-		bump: BumpDiagram
+		bump: BumpDiagram,
+		atlantic: AtlanticDiagram,
+		crowded: CrowdedDiagram,
+		sinking: SinkingDiagram,
+		bounce: BounceDiagram,
+		stripes: StripesDiagram
 	};
 	const Coded = $derived(
 		part.figure && part.figure.type !== 'explainer' ? DIAGRAMS[part.figure.type] : null

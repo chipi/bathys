@@ -59,7 +59,7 @@ export interface Tile {
 	name: string;
 	count: number;
 	// Four pictures for "All", one frame for a kind.
-	mosaic?: string[];
+	mosaic?: { src: string; focal?: [number, number] }[];
 	frame?: Frame;
 	dots?: string[];
 }

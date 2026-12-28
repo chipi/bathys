@@ -2,10 +2,12 @@ import type { Credit } from '../feature/types.ts';
 
 export type Tool = 'light' | 'pressure' | 'sound';
 
-// A picture as a science page shows it: a photograph carries a credit, a drawing none.
+// A picture as a science page shows it: a photograph carries a credit, a drawing is marked as ours.
 export interface Shot {
 	src: string | null;
 	credit?: Credit;
+	// A drawing of ours, by its record.
+	own?: true;
 	focal?: [number, number];
 }
 
@@ -86,7 +88,12 @@ export const DRAWN = [
 	'rays',
 	'vertical',
 	'dives',
-	'bump'
+	'bump',
+	'atlantic',
+	'crowded',
+	'sinking',
+	'bounce',
+	'stripes'
 ] as const;
 export type Drawn = (typeof DRAWN)[number];
 

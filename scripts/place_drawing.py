@@ -44,6 +44,7 @@ SERVED = (
     "master",
     "aspect",
     "focal",
+    "no_free_area",
     "style",
     "name",
     "sci",
@@ -53,7 +54,8 @@ SERVED = (
 SERVED += ("licence", "date", "labels", "note", "length_m", "reference", "modifications")
 MAKING = ("model", "job_id", "prompt", "check", "checked_by", "modifications", "reference")
 FIELDS = ("prompt", "model", "job_id", "date", "reference", "check", "checked_by", "style")
-OPTIONAL = ("modifications", "aspect", "focal", "name", "sci", "look", "note", "labels", "length_m")
+OPTIONAL = ("modifications", "aspect", "focal", "no_free_area", "name", "sci", "look", "note")
+OPTIONAL += ("labels", "length_m")
 # Inside the content repository.
 RECORDS = Path("docs") / "recipes" / "house-graphics-records.json"
 SUFFIXES = {"PNG": ".png", "JPEG": ".jpg", "WEBP": ".webp"}

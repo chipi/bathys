@@ -19,19 +19,33 @@
 		return [...new Set(credits.map((c) => `${c.author} (${c.licence})`))].join('; ');
 	});
 	const drawn = $derived(view.blocks.some((b) => b.type === 'sketch'));
+	// The title takes the lower corner away from the subject and stops at the focal point.
+	const free = $derived.by(() => {
+		const x = view.hero?.noFreeArea ? undefined : view.hero?.focal?.[0];
+		return x === undefined
+			? undefined
+			: { right: x < 0.5, width: `${Math.round(Math.max(x, 1 - x) * 100)}%` };
+	});
 </script>
 
 <main class="ft" data-reg="1">
-	<header class="ft-open">
+	<header class={['ft-open', view.hero?.noFreeArea && 'ft-below']}>
 		{#if view.hero}
 			<img
-				{...imageAttrs(view.hero.src, '(orientation: portrait) 130vh, 100vw', true)}
+				{...imageAttrs(
+					view.hero.src,
+					'(max-width: 599px) 100vw, (orientation: portrait) 130vh, 100vw',
+					true
+				)}
 				src={view.hero.src}
 				alt={view.hero.alt}
 				style:object-position={position(view.hero.focal)}
 			/>
 		{/if}
-		<div class="ft-open-t">
+		<div
+			class={['ft-open-t', free && 'ft-free', free?.right && 'ft-right']}
+			style:--ft-free={free?.width}
+		>
 			<span class="ft-kicker">{view.kicker}</span>
 			<h1>{view.title}</h1>
 			<p class="ft-dek">{view.dek}</p>
@@ -125,6 +139,7 @@
 									style:object-position={position(other.focal)}
 								/>
 							{/if}
+							{#if other.own}<small>{atlas.panel.ownCredit}</small>{/if}
 							<span>{other.kicker}</span>
 							<b>{other.title}</b>
 						</a>

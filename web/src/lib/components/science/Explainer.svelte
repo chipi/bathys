@@ -9,7 +9,7 @@
 	let { figure }: { figure: Extract<Figure, { type: 'explainer' }> } = $props();
 
 	const house = $derived(
-		figure.src && !figure.credit ? ownLabel(figure.caption, words.notToScale) : ''
+		figure.src && figure.own ? ownLabel(figure.caption, words.notToScale) : ''
 	);
 </script>
 
