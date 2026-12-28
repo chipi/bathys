@@ -12,6 +12,7 @@ import type {
 	TreeSection
 } from '#lib/components/science/types.ts';
 import {
+	firstLesson,
 	scienceArticle,
 	scienceSections,
 	type Part,
@@ -55,7 +56,7 @@ export function scienceTree(): TreeSection[] {
 	return scienceSections().map((section) => ({
 		name: section.name,
 		href: sectionAddress(section.id),
-		opener: !!section.opener,
+		opener: !!firstLesson(section),
 		articles: listed(section).map(({ id, state, title }) => ({
 			title,
 			href: state === 'full' ? articleAddress(section.id, id) : null
@@ -71,8 +72,10 @@ export function landingLinks() {
 	return {
 		start: light ? sectionAddress(light.id) : null,
 		letters: glossaryLetters().map(({ letter }) => letter),
-		instruments: sections.flatMap(({ id, tool, opener }) =>
-			tool && (opener || !release) ? [{ href: sectionAddress(id), label: words[tool].title }] : []
+		instruments: sections.flatMap((section) =>
+			section.tool && (firstLesson(section) || !release)
+				? [{ href: sectionAddress(section.id), label: words[section.tool].title }]
+				: []
 		)
 	};
 }
@@ -175,7 +178,7 @@ export function sectionView(id: string): SectionView | undefined {
 		name: section.name,
 		line: section.line,
 		subject: subject[0].toUpperCase() + subject.slice(1),
-		opener: section.opener ?? null,
+		opener: firstLesson(section),
 		tool: section.tool,
 		count: countOf(articles),
 		rows: articles.map(row),

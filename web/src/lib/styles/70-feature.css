@@ -192,6 +192,38 @@
 	}
 }
 
+/* A drawing below 1400px: a tall opening crops it until the title stands on its subject, so it is laid out as on a
+   phone. A photograph stays under its title. */
+@media (min-width: 600px) and (max-width: 1399px) {
+	.ft-open:has(.ft-drawn):not(.ft-below) {
+		display: block;
+		min-height: 0;
+	}
+	.ft-open:has(.ft-drawn):not(.ft-below)::after {
+		content: none;
+	}
+	.ft-open:has(.ft-drawn):not(.ft-below) img {
+		position: static;
+		display: block;
+		width: 100%;
+		height: auto;
+		max-height: 80vh;
+	}
+	.ft-open:has(.ft-drawn):not(.ft-below) .ft-open-t {
+		width: auto;
+		justify-self: stretch;
+		container-type: normal;
+		padding-top: 20px;
+	}
+	.ft-open:has(.ft-drawn):not(.ft-below) h1 {
+		font-size: clamp(2.8rem, 8vw, 6rem);
+	}
+	.ft-open:has(.ft-drawn):not(.ft-below) .ft-drawn {
+		width: auto;
+		justify-self: stretch;
+	}
+}
+
 .ft-paper {
 	/* The page's pale amber link cannot be read on cream; a link here is ink, underlined. */
 	--link: var(--ink-p);

@@ -125,7 +125,8 @@ A drawing that a page crops (a feature opener on a phone, the 21:9 opener of a s
 `focal`, `[x, y]` as fractions of its sides, the point that stays in view, as a photograph does. Choose it by looking
 at the picture and at the page at 1440 and 390 wide.
 
-A feature opener lays its title over the lower corner away from `focal` from 600px up. Where the subject fills the
+A feature opener lays a drawing's title over the lower corner away from `focal` from 1400px up, and a photograph's
+from 600px up; below that the title stands under the picture. Where the subject fills the
 frame and no corner is free, set `no_free_area` to `true`: the title then stands under the picture. A photograph's
 record takes the same field.
 

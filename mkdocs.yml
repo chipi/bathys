@@ -97,6 +97,7 @@ nav:
   - Recipes:
       - recipes/index.md
       - "Working here": recipes/working-here.md
+      - "Content pipeline": recipes/content-pipeline.md
       - "Feature article": recipes/feature-article.md
       - "Science article": recipes/science-article.md
       - "Story": recipes/story.md

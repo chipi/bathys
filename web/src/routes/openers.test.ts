@@ -117,6 +117,26 @@ describe('where the title of a feature article stands on its opening picture', (
 		expect(phone).toMatch(/\.ft-open img \{[^}]*position: static;[^}]*height: auto;/);
 		expect(phone).toMatch(/\.ft-open::after \{\s*content: none;/);
 	});
+
+	it('is under a drawing below 1400px, and over a photograph there', async () => {
+		content();
+		const drawn = (await feature()).header;
+		const taken = (await feature('test-range', { hero: 'reef-photo' })).header;
+		const sheet = readFileSync('src/lib/styles/70-feature.css', 'utf8');
+		const tablet = sheet.slice(sheet.indexOf('/* A drawing below 1400px'));
+		const whole = '.ft-open:has(.ft-drawn):not(.ft-below)';
+		const rule = (selector: string) =>
+			tablet.slice(tablet.indexOf(`${whole}${selector} {`)).split('}')[0];
+
+		expect(drawn).toContain('ft-drawn');
+		expect(taken).not.toContain('ft-drawn');
+		expect(tablet).toMatch(/^[^@]*@media \(min-width: 600px\) and \(max-width: 1399px\)/);
+		expect(rule(' img')).toContain('position: static;');
+		expect(rule(' img')).toContain('height: auto;');
+		expect(rule('::after')).toContain('content: none;');
+		expect(rule(' .ft-open-t')).toContain('width: auto;');
+		expect(rule(' .ft-open-t')).toContain('justify-self: stretch;');
+	});
 });
 
 describe('the small tiles at the foot of a feature article', () => {

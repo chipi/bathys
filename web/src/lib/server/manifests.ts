@@ -15,7 +15,7 @@ import { atlas } from '#lib/strings/atlas.ts';
 import { shell } from '#lib/strings/shell.ts';
 import { stories as storyWords } from '#lib/strings/stories.ts';
 import { content, type Entry, type EntryKind, type Source } from './content';
-import { featureArticles, scienceSections, type ScienceArticle } from './editorial';
+import { featureArticles, firstLesson, scienceSections, type ScienceArticle } from './editorial';
 import { newestCards } from '../../routes/atlas/articles/cards.server';
 import { told } from '../../routes/stories/views.server';
 import { files, single } from './files';
@@ -289,6 +289,8 @@ function citing(): { page: Page; sources: Source[] }[] {
 		}
 	}
 	for (const section of scienceSections()) {
+		// A section's sources are its first lesson's: a lesson held back cites nothing.
+		if (section.opener && !firstLesson(section)) continue;
 		add(page(section.name, sectionAddress(section.id)), section.sources);
 	}
 	for (const article of publishedArticles()) add(articlePage(article), article.sources);

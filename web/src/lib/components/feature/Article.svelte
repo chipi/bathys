@@ -34,7 +34,9 @@
 			<img
 				{...imageAttrs(
 					view.hero.src,
-					'(max-width: 599px) 100vw, (orientation: portrait) 130vh, 100vw',
+					view.hero.own
+						? '(max-width: 1399px) 100vw, (orientation: portrait) 130vh, 100vw'
+						: '(max-width: 599px) 100vw, (orientation: portrait) 130vh, 100vw',
 					true
 				)}
 				src={view.hero.src}

@@ -1,5 +1,6 @@
 import type { Relation, Source } from './content';
 import { files, single } from './files';
+import { release } from './release';
 import type { Ref } from './refs';
 
 export type Reviewed = false | { on: string; file: string };
@@ -157,6 +158,11 @@ export function scienceSections(): ScienceSection[] {
 	return [...pieces<ScienceSection>('science-section').values()].sort(
 		(a, b) => place(a.id) - place(b.id)
 	);
+}
+
+// A release prints a first lesson only once a review of it is recorded (ADR-019).
+export function firstLesson(section: ScienceSection): [string, string] | null {
+	return release && !section.reviewed ? null : (section.opener ?? null);
 }
 
 export function scienceArticle(id: string): ScienceArticle | undefined {

@@ -31,7 +31,13 @@ import { sourcesLine } from '../../routes/data/snapshot.ts';
 import { told } from '../../routes/stories/views.server';
 import { listEntries, personOperators } from './catalogue';
 import type { Entry } from './content';
-import { featureArticle, scienceArticle, scienceSections, type Exhibit } from './editorial';
+import {
+	featureArticle,
+	firstLesson,
+	scienceArticle,
+	scienceSections,
+	type Exhibit
+} from './editorial';
 import { files } from './files';
 import { glossary } from './glossary';
 import { parseInline } from './refs';
@@ -188,7 +194,7 @@ function sectionDocuments(): Document[] {
 		// The rows the section page lists, so a release leaves out what that page leaves out.
 		passages: text(
 			section.line,
-			...(section.opener ?? []),
+			...(firstLesson(section) ?? []),
 			...sectionView(section.id)!.rows.map((row) =>
 				[row.title, row.line].filter(Boolean).join('. ')
 			)

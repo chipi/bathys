@@ -72,9 +72,9 @@ with the content, and no index or navigation lists it. Ask for the same parts ev
 
 Every fact carries a mark: `[read]` the page or paper was opened and the words seen (say "full text" or "abstract"
 for a paper), `[abstract]` only a paper's abstract was read, `[searched]` the full text was searched for the passage and not read
-through, `[snippet]` a search result only, `[single]` one source, `[computed]` a number worked out, with how.
-One source of any kind is enough for a fact, a primary source preferred (owner, D11). A `[snippet]` is never printed
-as settled. An `[abstract]` may carry a printed claim only when the abstract states it in so many words; the pack
+through, `[single]` one source, `[computed]` a number worked out, with how.
+One source of any kind is enough for a fact, a primary source preferred (owner, D11). A page that was not opened
+carries no fact, and a search summary is never a source. An `[abstract]` may carry a printed claim only when the abstract states it in so many words; the pack
 lists every such claim for the reviewer. When the standard review of a subject cannot be opened, say so in the pack
 and build on what could be read.
 

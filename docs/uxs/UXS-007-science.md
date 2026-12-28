@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.21 · 2026-12-28  
+> **Status** · Draft v0.22 · 2026-12-28  
 > **Visual fidelity** · Drafted from textual descriptions. The mock-up no longer shows the way in: it draws the
 > landing with section cards and the glossary, and a rail of pills, and the tree of Science is not drawn in it. The
 > science section's 101 and rows and the science article's own parts were verified against the prototype (the mock-up:
@@ -263,7 +263,7 @@ Static appearance per state. No timing and no transitions.
 | Disabled | No control is drawn disabled. |
 | Diagram drawn by code | One static state: no hover, focus, loading or empty appearance. |
 | Loading | A row's thumbnail and the explainer load as they come near; no placeholder is drawn for them. The opening picture loads with the page. The instruments wait for no data. The loading of "See it now" is not drawn (RFC-015). |
-| Empty | What is not written or not drawn is a TODO note (UXS-003): a planned science article in its section's list and under "Go on in Science", a science section with no 101, a science article with no opening picture, an explainer with no drawing, a draft nobody has reviewed. A release build lists no planned title and prints no note, and a science section with no 101 has no 101 box and no heading for it. |
+| Empty | What is not written or not drawn is a TODO note (UXS-003): a planned science article in its section's list and under "Go on in Science", a science section with no 101, a science article with no opening picture, an explainer with no drawing, a draft nobody has reviewed. A release build lists no planned title and prints no note, and a science section with no 101 has no 101 box and no heading for it. A release treats a 101 with no recorded review as no 101: no box and no instrument, "Overview" in the tree, no link under "Also here", nothing in search and no source cited; the section still lists its science articles. |
 | Error | Not drawn: a failed picture, an address that names no science section or science article, a failed "See it now". |
 
 ## Accessibility
@@ -328,6 +328,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.22 · 2026-12-28 · A release prints a 101 only once its review is recorded, as it does every other piece.
 - v0.21 · 2026-12-28 · Five more diagrams drawn by code: the two deep waters of the Atlantic, a gyre's crowded western
   side, the sinking of the sea floor, the light a flat and a rough sea bounce off, and magnetic stripes beside a ridge.
 - v0.20 · 2026-12-28 · The page labels a drawing only where its caption does not name the illustration already. A

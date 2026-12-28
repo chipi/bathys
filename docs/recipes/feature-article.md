@@ -47,8 +47,8 @@ navigation lists it. Ask for the same fields every time:
 
 One source of any kind is enough for a fact, a primary source preferred, and an article with a fact that has no
 source is not finished (D11; D-numbers label the
-owner's decisions). Mark every fact: read (the page was opened), snippet (a
-search result only), single (one source). A fact measured on
+owner's decisions). Mark every fact: read (the page was opened), single (one
+source). A page that was not opened carries no fact, and a search summary is never a source. A fact measured on
 another population or place is labelled as such. A 2,000-word article needs a deep note; the first six needed a
 second research pass.
 

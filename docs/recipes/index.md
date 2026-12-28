@@ -7,6 +7,7 @@ page; the skills in `.claude/skills/` are thin pointers to these recipes.
 | Recipe | For |
 |---|---|
 | [Working here](working-here.md) | Where things live and how a day goes: the sample, the private clones, pull, write, check, push, release |
+| [Content pipeline](content-pipeline.md) | The road every piece takes: source pack, independent review, wiring, pictures, checks, and the order of the pushes |
 | [Feature article](feature-article.md) | Writing an Atlas feature article: research, route, photos, map, drawing, text, checks |
 | [Science article](science-article.md) | Writing a science article for the encyclopedia: source pack, the one shape, the kit of pictures, links to the data, the scientific review |
 | [Story](story.md) | Writing a story: the gate, the source pack with its numbers ledger, one idea to a chapter with a verdict, exhibits from published data, the review of science and form |
