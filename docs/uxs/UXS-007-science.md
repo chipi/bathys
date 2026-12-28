@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.22 · 2026-12-28  
+> **Status** · Draft v0.23 · 2026-12-28  
 > **Visual fidelity** · Drafted from textual descriptions. The mock-up no longer shows the way in: it draws the
 > landing with section cards and the glossary, and a rail of pills, and the tree of Science is not drawn in it. The
 > science section's 101 and rows and the science article's own parts were verified against the prototype (the mock-up:
@@ -227,6 +227,11 @@ The page is reached by the link "Every science article": at the foot of the tree
 | Sinking sea floor | The four depths the science article gives, each against its age, to one scale from the sea surface, with no line between them. Text alternative: each depth and age, and that they are computed averages. |
 | Light bounced off | The six shares of the article's table as bars to one scale, three sun heights, flat calm filled and high wind outlined. Text alternative: every height and share, and whose calculation. |
 | Magnetic stripes | A plan view of a ridge with bands of two tones in mirror image and an arrow to the older floor on each side. Widths and number made up. Text alternative: that the bands alternate, roughly match and grow older away from the crest, and that their widths and number are made up. |
+| Three baselines | Three small graphs of one made-up series, a steady warming with swings of one size, with the chosen years shaded and the values above each line marked: a flat line, a line that steps every ten years, a line that climbs with the warming. No number on an axis. Text alternative: that the numbers are made up, and what each line does. |
+| Two atoll drill holes | Two columns on one depth axis: limestone, that no volcanic rock was found, and basalt fading out; a bracket for the depths where the corals do well. Depths to scale, widths not. Text alternative: how deep each hole went and what it met. |
+| Reach of four pitches | Four bars on a logarithmic distance axis, where absorption alone has halved a sound's energy; a "less than" figure as a dashed outline. Text alternative: the water, the four pitches and distances, and that the scale is logarithmic. |
+| Upwelling at a coast | A section across a west coast with the wind shown by a circle and dot, surface water leaving the shore and colder water rising. Used by two science articles. Text alternative: the case drawn and each movement. |
+| Upwelling at the Equator | A section looking west: the trade winds as circles and crosses, surface water parting and colder water rising between. Text alternative: each movement. |
 | Instrument | One card with one control, one answer and the rule it rests on (UXS-008). |
 
 The week-by-week diagram and those below it in the table share one frame: the diagram ground with a hairline border, at
@@ -328,6 +333,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.23 · 2026-12-28 · Five more diagrams drawn by code: three ways to choose a baseline, the depths two atoll
+  drill holes reached, how far four pitches go, and upwelling at a coast and at the Equator.
 - v0.22 · 2026-12-28 · A release prints a 101 only once its review is recorded, as it does every other piece.
 - v0.21 · 2026-12-28 · Five more diagrams drawn by code: the two deep waters of the Atlantic, a gyre's crowded western
   side, the sinking of the sea floor, the light a flat and a rough sea bounce off, and magnetic stripes beside a ridge.

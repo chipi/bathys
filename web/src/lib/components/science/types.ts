@@ -93,7 +93,12 @@ export const DRAWN = [
 	'crowded',
 	'sinking',
 	'bounce',
-	'stripes'
+	'stripes',
+	'choices',
+	'core',
+	'reach',
+	'coast',
+	'equator'
 ] as const;
 export type Drawn = (typeof DRAWN)[number];
 

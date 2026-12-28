@@ -5,17 +5,22 @@ import BalloonDiagram from './BalloonDiagram.svelte';
 import BounceDiagram from './BounceDiagram.svelte';
 import BulgesDiagram from './BulgesDiagram.svelte';
 import BumpDiagram from './BumpDiagram.svelte';
+import ChoicesDiagram from './ChoicesDiagram.svelte';
+import CoastDiagram from './CoastDiagram.svelte';
 import ColourDepthDiagram from './ColourDepthDiagram.svelte';
+import CoreDiagram from './CoreDiagram.svelte';
 import CrowdedDiagram from './CrowdedDiagram.svelte';
 import DepthRecordsDiagram from './DepthRecordsDiagram.svelte';
 import DepthsDiagram from './DepthsDiagram.svelte';
 import DivesDiagram from './DivesDiagram.svelte';
+import EquatorDiagram from './EquatorDiagram.svelte';
 import HeadsDiagram from './HeadsDiagram.svelte';
 import OrbitsDiagram from './OrbitsDiagram.svelte';
 import OverlapDiagram from './OverlapDiagram.svelte';
 import Part from './Part.svelte';
 import PartialsDiagram from './PartialsDiagram.svelte';
 import RaysDiagram from './RaysDiagram.svelte';
+import ReachDiagram from './ReachDiagram.svelte';
 import SinkingDiagram from './SinkingDiagram.svelte';
 import SquaresDiagram from './SquaresDiagram.svelte';
 import SqueezeDiagram from './SqueezeDiagram.svelte';
@@ -364,6 +369,95 @@ describe('a part with one of the charts', () => {
 
 describe('a part with one of the later charts', () => {
 	it.each(['atlantic', 'crowded', 'sinking', 'bounce', 'stripes'] as const)(
+		'is %s where that is named',
+		(type) => {
+			const part: PartView = {
+				h: 'A part',
+				ps: [],
+				quote: null,
+				quoteAfter: null,
+				list: null,
+				table: null,
+				figure: { type, ...props }
+			};
+			const html = render(Part, { props: { part } }).body;
+
+			expect(marks(html, 'diagram')).toEqual([type]);
+		}
+	);
+});
+
+describe('three ways to choose what is usual', () => {
+	const above = (html: string, panel: number) =>
+		marks(html, 'above')
+			.map((m) => m.split(':').map(Number))
+			.filter(([p]) => p === panel)
+			.map(([, year]) => year);
+
+	it('keeps one in ten above where the article says so, and more where a line lags', () => {
+		const html = render(ChoicesDiagram, { props }).body;
+
+		expect(above(html, 0).filter((year) => year < 30)).toHaveLength(3);
+		expect(above(html, 0).filter((year) => year >= 40).length).toBeGreaterThan(9);
+		expect(above(html, 1).filter((year) => year >= 40).length).toBeGreaterThan(3);
+		expect(above(html, 2)).toHaveLength(7);
+		expect(label(html)).toContain('The numbers are made up');
+		expect(html).toContain('A caption.');
+	});
+});
+
+describe('the holes drilled into two atolls', () => {
+	it('draws both depths to one scale', () => {
+		const html = render(CoreDiagram, { props }).body;
+		const heights = [...html.matchAll(/data-limestone="\d+"[^>]*height="([\d.]+)"/g)].map(
+			(m) => +m[1]
+		);
+
+		expect(marks(html, 'limestone')).toEqual(['340', '1270']);
+		expect(heights[0] / heights[1]).toBeCloseTo(340 / 1270, 3);
+		expect(label(html)).toContain('reached no volcanic rock');
+		expect(label(html)).toContain('about 1,270 m down');
+		expect(html).toContain('A caption.');
+	});
+});
+
+describe('how far sounds of four pitches go', () => {
+	it('draws the four distances on a logarithmic scale', () => {
+		const html = render(ReachDiagram, { props }).body;
+		const drawn = [...html.matchAll(/<rect data-bar="[\d:]+"[^>]*width="([\d.]+)"/g)].map(
+			(m) => +m[1]
+		);
+
+		expect(marks(html, 'bar')).toEqual(['100:3000000', '1000:50000', '10000:3000', '100000:100']);
+		expect(drawn[0] / drawn[3]).toBeCloseTo(Math.log10(300_000), 2);
+		expect(html).toContain('100 hertz: some 3,000 km');
+		expect(html).toContain('100,000 hertz: less than 100 m');
+		expect(label(html)).toContain('The scale is logarithmic.');
+		expect(html).toContain('A caption.');
+	});
+});
+
+describe('upwelling at a coast and at the Equator', () => {
+	it('draws the water moving out and rising at a coast', () => {
+		const html = render(CoastDiagram, { props }).body;
+
+		expect(marks(html, 'flow')).toEqual(['out', 'up']);
+		expect(label(html)).toContain('a west coast in the Northern Hemisphere');
+		expect(html).toContain('A caption.');
+	});
+
+	it('draws the water parting and rising at the Equator', () => {
+		const html = render(EquatorDiagram, { props }).body;
+
+		expect(marks(html, 'flow')).toEqual(['south', 'north', 'up']);
+		expect(marks(html, 'wind')).toEqual(['away', 'away']);
+		expect(label(html)).toContain('the two streams part');
+		expect(html).toContain('A caption.');
+	});
+});
+
+describe('a part with one of the latest charts', () => {
+	it.each(['choices', 'core', 'reach', 'coast', 'equator'] as const)(
 		'is %s where that is named',
 		(type) => {
 			const part: PartView = {

@@ -481,6 +481,77 @@ export const science = {
 			'other way, roughly matching on both sides of a ridge. The farther from the crest, the ' +
 			'older the floor. The widths and number of bands are made up.'
 	},
+	choices: {
+		titles: ['Years that stay put', 'Years that move on', 'Warming taken out'],
+		chosen: 'the chosen years',
+		line: 'unusual above this line',
+		above: 'a value above the line',
+		axes: 'up: temperature; along: year',
+		summary:
+			'The numbers are made up: a steady warming with swings of the same size. In each graph the ' +
+			'chosen 30 years are shaded and the values above the line are marked. With years that stay ' +
+			'put the line is flat. With years that move on it steps up every ten years. With the ' +
+			'warming taken out it climbs with the warming, and about one value in ten stays above.'
+	},
+	core: {
+		funafuti: 'Funafuti',
+		enewetak: 'Enewetak',
+		metres: (depth: number) => `${depth.toLocaleString('en-GB')} m`,
+		about: (depth: number) => `about ${depth.toLocaleString('en-GB')} m`,
+		shallow: ['such corals', 'do well: top', '50 m or so'],
+		unfound: ['no volcanic', 'rock found'],
+		limestone: 'limestone',
+		basalt: 'basalt',
+		corals: [
+			'in the lowest limestone: reef',
+			'corals of kinds that do well',
+			'only in the top 50 m or so'
+		],
+		summary: (funafuti: number, enewetak: number, shallow: number) =>
+			`The hole on Funafuti brought up limestone to about ${funafuti} m and reached no volcanic ` +
+			`rock. One hole on Enewetak met basalt about ${enewetak.toLocaleString('en-GB')} m down. In ` +
+			`the lowest limestone there were reef corals of kinds that do well only in the top ${shallow} ` +
+			'm or so of the sea.'
+	},
+	reach: {
+		title: ['Where absorption alone has', 'halved a sound’s energy'],
+		row: (hertz: number, metres: number) =>
+			`${hertz.toLocaleString('en-GB')} hertz: ` +
+			(metres === 100
+				? 'less than 100 m'
+				: `${metres === 3_000_000 ? 'some' : 'about'} ${(metres / 1000).toLocaleString('en-GB')} km`),
+		tick: (metres: number) =>
+			metres < 1000 ? `${metres} m` : `${(metres / 1000).toLocaleString('en-GB')} km`,
+		scale: 'each step is ten times farther',
+		summary:
+			'Water at 10 °C near the surface. Absorption alone halves the energy of a sound of 100 hertz ' +
+			'after some 3,000 kilometres, of 1,000 hertz after about 50, of 10,000 hertz after about 3, ' +
+			'and of 100,000 hertz in less than 100 metres. The scale is logarithmic.'
+	},
+	coast: {
+		wind: 'wind, towards you',
+		out: ['surface water', 'moves out to sea'],
+		rises: ['colder water', 'rises'],
+		west: 'west',
+		east: 'east',
+		view: 'Northern Hemisphere, looking north',
+		summary:
+			'One case, a west coast in the Northern Hemisphere: the wind blows along the shore towards ' +
+			'you, surface water moves out to sea and colder water rises to the surface next to the land.'
+	},
+	equator: {
+		winds: 'trade winds, into the picture',
+		equator: 'Equator',
+		cold: 'colder water',
+		rises: 'water rises',
+		south: 'south',
+		north: 'north',
+		view: 'eastern Pacific, looking west',
+		summary:
+			'The trade winds blow westwards, away from you. Just north of the Equator the surface water ' +
+			'is turned northwards and just south of it southwards; the two streams part and water rises between ' +
+			'them.'
+	},
 	profile: {
 		temperature: 'Temperature, °C',
 		depth: 'Depth, m',
