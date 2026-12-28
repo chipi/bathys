@@ -48,6 +48,7 @@ export function createViewer(
 	let slow: number[] = [];
 	const cost = { calls: 0, triangles: 0 };
 	let shown = '';
+	let frames = 0;
 
 	function invalidate() {
 		if (!frame && !dead && seen && !document.hidden) frame = requestAnimationFrame(draw);
@@ -69,6 +70,8 @@ export function createViewer(
 		cost.triangles = Math.max(cost.triangles, triangles);
 		container.dataset.calls = String(cost.calls);
 		container.dataset.triangles = String(cost.triangles);
+		// It draws on request, so a craft that stands still is drawn no further.
+		container.dataset.frames = String(++frames);
 	}
 
 	function draw(now: number) {
