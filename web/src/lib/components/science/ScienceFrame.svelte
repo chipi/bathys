@@ -93,7 +93,9 @@ page places in its own flow. One of the two is displayed at a width. -->
 			top: 16px;
 			max-height: calc(100vh - 32px);
 			overflow-y: auto;
-			padding: 18px 4px 4px 0;
+			/* Room for the focus ring, which this scrolling column would cut off. */
+			padding: 18px 5px 4px;
+			margin-left: -5px;
 		}
 		.skip {
 			position: absolute;

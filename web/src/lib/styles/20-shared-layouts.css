@@ -1027,7 +1027,9 @@ main {
 .s-values {
 	margin: 0 0 6px;
 }
+/* 22px of line and 11px above and below: a finger's height. */
 .s-values summary {
+	padding-block: 11px;
 	cursor: pointer;
 }
 .s-bars li:has(small) {

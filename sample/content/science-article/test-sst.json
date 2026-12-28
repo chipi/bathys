@@ -3,6 +3,13 @@
 	"section": "temperature",
 	"title": "Test surface warmth",
 	"state": "full",
+	"relations": [
+		{
+			"relation": "explains",
+			"to_kind": "species",
+			"to_id": "test-fish"
+		}
+	],
 	"line": "A made-up line about test surface warmth.",
 	"short": [
 		"It is made up.",

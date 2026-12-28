@@ -426,6 +426,10 @@ html[data-f='lumen'] {
 	overflow-y: hidden;
 	scrollbar-width: none;
 }
+/* The row clips what leaves it, so the ring is drawn inside the tab. */
+.cp-tabs button:focus-visible {
+	outline-offset: -2px;
+}
 .cp-tabs::-webkit-scrollbar {
 	display: none;
 }

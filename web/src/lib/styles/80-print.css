@@ -55,6 +55,18 @@
 		-webkit-print-color-adjust: exact;
 	}
 
+	/* A science diagram is drawn for the dark ground: it keeps that ground, solid, and its own colours. */
+	main .sa-fig svg {
+		--bg: #050b14;
+		--ink: #e6f4f7;
+		--muted: #9db3bf;
+		--rule: #2a3742;
+		--accent: #f2b84b;
+		background: var(--bg);
+		print-color-adjust: exact;
+		-webkit-print-color-adjust: exact;
+	}
+
 	/* The opening of a feature article is light words on a dark photograph, and stays so. */
 	.ft-open {
 		print-color-adjust: exact;

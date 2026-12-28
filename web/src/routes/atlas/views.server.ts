@@ -335,7 +335,8 @@ const READS: Record<string, (title: string) => string> = {
 
 function groupsOf(kind: CatalogueKind, id: string): { groups: LinkGroup[]; missions: string[] } {
 	const { out, in: inward } = linksOf(kind, id);
-	const read: LinkItem[] = [];
+	// By record: an entry and a piece that name each other list it once.
+	const read = new Map<string, LinkItem>();
 	const assets: LinkItem[] = [];
 	const aboard: LinkItem[] = [];
 	const carries: LinkItem[] = [];
@@ -349,7 +350,7 @@ function groupsOf(kind: CatalogueKind, id: string): { groups: LinkGroup[]; missi
 		const { relation } = link;
 		const title = READS[link.kind];
 		if (title) {
-			read.push(linkItem(link, title(link.name)));
+			read.set(`${link.kind}/${link.id}`, linkItem(link, title(link.name)));
 		} else if (from && (relation === 'operated_by' || relation === 'run_by')) {
 			// Said by the operator's chip.
 			continue;
@@ -373,7 +374,7 @@ function groupsOf(kind: CatalogueKind, id: string): { groups: LinkGroup[]; missi
 		}
 	}
 	const groups: LinkGroup[] = [
-		{ heading: words.read, style: 'links', items: read },
+		{ heading: words.read, style: 'links', items: [...read.values()] },
 		{
 			heading: kind === 'organization' ? words.runs : words.assets,
 			style: 'cards',

@@ -40,7 +40,9 @@
 				text-anchor={n ? 'middle' : 'start'}
 				class="cd-ax">{words.lamp}</text
 			>
-			<text x={panel.camera} y={far - 24} text-anchor="middle" class="cd-ax">{words.subject}</text>
+			<text x={panel.camera} y={far - 24} text-anchor="middle" class="cd-ax ld-on"
+				>{words.subject}</text
+			>
 		</g>
 	{/each}
 	<line x1={WIDTH} x2={WIDTH} y1="30" y2={CAMERA + 32} class="cd-rule" />
@@ -66,5 +68,9 @@
 	}
 	.ld-thing {
 		fill: #9db3bf;
+	}
+	/* It stands on the shaded fill, where the muted tone is too faint to read. */
+	.cd-ax.ld-on {
+		fill: var(--ink);
 	}
 </style>

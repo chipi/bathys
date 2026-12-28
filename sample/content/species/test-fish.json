@@ -26,6 +26,11 @@
 			"relation": "lives_at",
 			"to_kind": "place",
 			"to_id": "test-reef"
+		},
+		{
+			"relation": "see_also",
+			"to_kind": "science-article",
+			"to_id": "test-sst"
 		}
 	],
 	"type": "Fish",

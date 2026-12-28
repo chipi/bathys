@@ -1,6 +1,6 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.14 · 2026-12-28  
+> **Status** · Draft v0.15 · 2026-12-28  
 > **Visual fidelity** · Drafted from textual descriptions: the first view of each catalogue has no drawing, and the
 > mock-up no longer shows what a catalogue opens with. The card view and the panel were verified against the mock-up
 > (`vessels.html`, `missions.html`, `organizations.html`, `places.html`, `species.html`, with `catalog.js`,
@@ -155,7 +155,7 @@ Static appearance per state. No timing and no transitions.
 | Default | As in Layout. "All" is the chosen tile and the kind's first view the chosen view; no panel is open. |
 | Hover | In a first view an item's name takes the accent. A card rises 2px and its border takes `--org`. A tile's picture brightens. Links underline. |
 | Active | The chosen tile has an accent border. In a first view the item whose panel is open has its name in the accent (a place card, the ring below). The card whose panel is open has a border and a 1px ring in `--org`. The chosen tab is in the accent with its underline. The chosen thumbnail is outlined. |
-| Focus | A 2px outline in the accent, offset 3px, on every tile, card, tab, link and the close button. A focused card also takes the hover appearance. |
+| Focus | A 2px outline in the accent, offset 3px, on every tile, card, link and the close button; on the panel's tabs, which stand in a row that scrolls and clips, inside the tab's edge. A focused card also takes the hover appearance. |
 | Disabled | No control is shown disabled: a tile for a kind with no entry, and a Story, Missions or Timeline tab with nothing behind it, are absent. |
 | Loading | A picture holds its 16:10 box on the card ground until it arrives. A video shows its poster until the reader chooses it. In "Here today" each row keeps its label and shows, for its value, a bar 14px high and 60% wide with 4px corners in `rgba(255, 255, 255, 0.08)`; the record row is absent until it arrives. Over the Globe the scrim stands alone until the panel is drawn. |
 | Empty | A filter cannot be empty, because a tile exists only for a kind with entries. An entry with no pictures keeps its Pictures tab, which holds a TODO note to find one. One with no source links shows only the note on how its facts were read. An entry with nothing measured at run time has no "Here today" block; a record count with nothing to count reads "none yet". |
@@ -207,6 +207,7 @@ verify" and
 
 ## Changelog
 
+- v0.15 · 2026-12-28 · The focus ring of a panel tab is drawn inside the tab, where the row of tabs cut it off.
 - v0.14 · 2026-12-28 · A drawing says it is one wherever it is an entry's picture: the line on a card, a place or sheet
   item and a linked entry, and the record's caption above it in the panel. A photograph is unchanged.
 - v0.13 · 2026-12-28 · A person may be the operator of an asset or a mission (D263): the chip is the name, with no

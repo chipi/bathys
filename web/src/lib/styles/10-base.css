@@ -221,6 +221,12 @@ p {
 .bottom-bar a[aria-current] {
 	color: var(--accent);
 }
+/* A page scrolled to a focused control leaves it above the bar, not behind it. */
+@media (max-width: 899px) {
+	html {
+		scroll-padding-bottom: 64px;
+	}
+}
 @media (min-width: 900px) {
 	.bottom-bar {
 		display: none;
@@ -276,6 +282,11 @@ p {
 .ev:focus-visible {
 	background: var(--ev, var(--accent));
 	color: var(--bg);
+}
+/* `all: unset` drops the outline with the rest; a filled marker looks the same focused without it. */
+.ev:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
 }
 .badge {
 	display: inline-flex;
@@ -543,6 +554,10 @@ table.data td {
 	padding: 11px 14px 11px 0;
 	border-bottom: 1px solid var(--rule);
 	vertical-align: top;
+}
+/* A row's heading in a science article is a sentence's worth of words: it wraps. */
+table.data.sa-cases tbody th {
+	white-space: normal;
 }
 .table-scroll {
 	overflow-x: auto;

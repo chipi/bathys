@@ -232,6 +232,10 @@
 	color: var(--ink-p);
 	padding: clamp(32px, 6vw, 72px) var(--gutter) 64px;
 }
+/* The shared muted tone is made for the dark ground and is faint on cream. */
+.ft-paper .cite {
+	--muted: var(--muted-p);
+}
 /* The shared hover is the same pale amber; on paper a link underlines and stays ink. */
 .ft-paper a:hover {
 	color: var(--ink-p);
@@ -883,8 +887,9 @@
 	fill: #f7d154;
 }
 .an {
+	--an-w: min(240px, 30%);
 	position: absolute;
-	width: min(240px, 30%);
+	width: var(--an-w);
 	transform: translateY(-100%);
 	color: #fff;
 	font:
@@ -897,7 +902,12 @@
 	padding-bottom: 4px;
 	border-bottom: 1px solid #fff;
 }
+/* At its end of the leader, and no further out than the picture can hold it. */
+.an.an-r {
+	left: min(var(--to), calc(100% - var(--an-w)));
+}
 .an.an-l {
+	left: max(var(--to), var(--an-w));
 	transform: translate(-100%, -100%);
 	text-align: right;
 }
@@ -918,7 +928,7 @@
 	}
 	.an {
 		font-size: 0.7rem;
-		width: 40%;
+		--an-w: 40%;
 	}
 	.ft-loc {
 		width: 64px;
@@ -1527,7 +1537,7 @@
 	text-overflow: ellipsis;
 	border-bottom: 0;
 	border-top: 4px solid var(--hl);
-	padding: 12px 0 0;
+	padding: 12px 0 5px;
 	color: var(--hl-ink);
 	letter-spacing: 0.18em;
 	font-size: 0.78rem;

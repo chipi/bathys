@@ -45,7 +45,7 @@
 			{/each}
 		</svg>
 		{#each ends as label, i (i)}
-			<div class="an an-{label.side}" style="left:{label.to}%;top:{label.y - 8}%">
+			<div class="an an-{label.side}" style="--to: {label.to}%; top: {label.y - 8}%">
 				<b>{label.title}</b>{label.text}
 			</div>
 		{/each}
