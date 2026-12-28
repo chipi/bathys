@@ -718,3 +718,69 @@ def test_the_schemas_hold_the_limits_of_a_map(content: Path, name: str, change) 
     planted(content)
     edit(content, name, change)
     assert any(line.startswith(f"content/{name}: schema:") for line in faults_of(content))
+
+
+MODEL = "model/test-sub.json"
+
+
+def named(document: dict, part: str) -> dict:
+    return next(found for found in document["parts"] if found["id"] == part)
+
+
+# One planted fault for each rule of a craft model.
+MODEL_FAULTS = [
+    (MODEL, lambda d: named(d, "hull")["citations"].append({"key": "s9"}), "names source 's9'"),
+    (MODEL, lambda d: d["finishes"]["bare-steel"]["citations"][0].update(key="s9"), "source 's9'"),
+    (MODEL, lambda d: named(d, "hull").pop("confidence"), "'confidence' is a required property"),
+    (MODEL, lambda d: named(d, "turret").update(citations=[]), "is not cited"),
+    (MODEL, lambda d: named(d, "hull").pop("does_citations"), "from a source it lacks"),
+    (MODEL, lambda d: named(d, "rail").update(parent="keel"), "names 'keel'"),
+    (MODEL, lambda d: named(d, "rail").update(finish="gold"), "names 'gold'"),
+    (MODEL, lambda d: named(d, "walkway")["finish_zones"][0].update(finish="gold"), "names 'gold'"),
+    (MODEL, lambda d: named(d, "paint").update(paint_targets=["keel"]), "names 'keel'"),
+    (MODEL, lambda d: named(d, "hull-walls").update(hidden_inside="deck"), "names 'deck'"),
+    (MODEL, lambda d: named(d, "rail").update(colour="puce"), "names 'puce'"),
+    (MODEL, lambda d: d["shells"]["hull"].append("keel"), "shell 'hull' names 'keel'"),
+    (MODEL, lambda d: d["halves"]["parts"].append("keel"), "halves names 'keel'"),
+    (MODEL, lambda d: d["presets"][2]["ids"].append("keel"), "preset 'sphere' names 'keel'"),
+    (MODEL, lambda d: d["decals"][0].update(part="keel"), "decal 'name-board' names 'keel'"),
+    (MODEL, lambda d: d["paint_schemes"]["hull"]["parts"].append("keel"), "scheme 'hull' names"),
+    (MODEL, lambda d: d["finishes"]["hull-paint"].update(scheme="stripes"), "names 'stripes'"),
+    (MODEL, lambda d: d["groups"][1].update(parent="keel"), "group 'float' names 'keel'"),
+    (MODEL, lambda d: d["parts"].append(dict(d["parts"][0])), "part id 'hull' repeats"),
+    (MODEL, lambda d: d["groups"].append(dict(d["groups"][0])), "group id 'test-sub' repeats"),
+    (MODEL, lambda d: d["presets"].append(dict(d["presets"][0])), "preset id 'threequarter'"),
+    (MODEL, lambda d: named(d, "hull").update(note="See notes.md"), "names a file of ours"),
+    (MODEL, lambda d: named(d, "hull").update(note="From ./shots/a.png"), "names a file of ours"),
+    (MODEL, lambda d: d["sources"][0].update(label="Dossier L42"), "names a file of ours"),
+    (MODEL, lambda d: d.update(still="no-such-picture"), "has no credit record"),
+    (MODEL, lambda d: d.update(id="test-other"), "differs from the file name"),
+    ("asset/test-sub.json", lambda d: d.update(model="test-tow"), "no such record"),
+    ("asset/test-sub.json", lambda d: d.update(model="test-habitat"), "is not the asset's id"),
+    ("asset/test-sub.json", lambda d: d.pop("model"), "does not name this model"),
+    (MODEL, lambda d: named(d, "spare-line").pop("reason"), "schema"),
+    (MODEL, lambda d: named(d, "hull").pop("params"), "schema"),
+    (MODEL, lambda d: d.update(working_notes="no page shows this"), "schema"),
+]
+
+
+@pytest.mark.parametrize("name,change,message", MODEL_FAULTS)
+def test_a_craft_model_holds_to_its_rules(content: Path, name: str, change, message: str) -> None:
+    edit(content, name, change)
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1 and message in done.stdout, done.stdout
+
+
+def test_a_model_with_no_asset_is_an_orphan(content: Path) -> None:
+    (content / "asset" / "test-habitat.json").unlink()
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1
+    assert "asset/test-habitat: no such record" in done.stdout
+
+
+def test_an_unreviewed_model_is_refused_by_a_release(content: Path) -> None:
+    edit(content, MODEL, lambda d: d.update(reviewed=False))
+    done = run(content)
+    assert done.returncode == 1
+    assert "content/model/test-sub.json: no review is recorded" in done.stdout
+    assert run(content, "--no-source-check").returncode == 0

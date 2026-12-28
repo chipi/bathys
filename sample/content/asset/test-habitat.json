@@ -2,6 +2,7 @@
 	"id": "test-habitat",
 	"name": "Habitat Sample One",
 	"kind": "habitat",
+	"model": "test-habitat",
 	"curio": "A made-up curiosity about Habitat Sample One.",
 	"lede": "A made-up undersea habitat that has never been to sea.",
 	"facts": [

@@ -1,0 +1,331 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bathys:model",
+  "title": "Craft model: one machine reconstructed from its sources, shown on its asset's Model view",
+  "$defs": {
+    "point": { "type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3 },
+    "span": { "type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2 },
+    "colour": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "ids": { "type": "array", "items": {"$ref": "bathys:common#/$defs/slug"}, "uniqueItems": true },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key"],
+        "additionalProperties": false,
+        "properties": {
+          "key": { "$ref": "bathys:common#/$defs/text" },
+          "page": { "$ref": "bathys:common#/$defs/text" },
+          "what": { "$ref": "bathys:common#/$defs/text" }
+        }
+      }
+    }
+  },
+  "type": "object",
+  "required": [
+    "id", "schema_version", "name", "full_name", "as_on", "configuration", "line", "still", "reviewed",
+    "sources", "disclosure", "views", "frame", "units", "overall_box", "floor_y", "contact_shadow", "colours",
+    "presets", "finishes", "groups", "parts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "$ref": "bathys:common#/$defs/slug" },
+    "schema_version": { "const": 1 },
+    "name": { "$ref": "bathys:common#/$defs/text" },
+    "full_name": { "$ref": "bathys:common#/$defs/text" },
+    "as_on": { "$ref": "bathys:common#/$defs/date" },
+    "configuration": { "$ref": "bathys:common#/$defs/text" },
+    "line": { "$ref": "bathys:common#/$defs/text" },
+    "still": { "$ref": "bathys:common#/$defs/slug" },
+    "reviewed": { "$ref": "bathys:common#/$defs/reviewed" },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "short", "label", "url"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "bathys:common#/$defs/text" },
+          "short": { "$ref": "bathys:common#/$defs/text" },
+          "label": { "$ref": "bathys:common#/$defs/text" },
+          "url": { "type": "string", "pattern": "^https?://" },
+          "kind": { "$ref": "bathys:common#/$defs/text" },
+          "checked": { "$ref": "bathys:common#/$defs/date" }
+        }
+      }
+    },
+    "disclosure": {
+      "type": "object",
+      "required": ["note", "about_title", "about"],
+      "additionalProperties": false,
+      "properties": {
+        "note": { "$ref": "bathys:common#/$defs/text" },
+        "about_title": { "$ref": "bathys:common#/$defs/text" },
+        "about": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"}, "minItems": 1 }
+      }
+    },
+    "views": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "line", "invented"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "enum": ["craft"] },
+          "title": { "$ref": "bathys:common#/$defs/text" },
+          "line": { "$ref": "bathys:common#/$defs/text" },
+          "invented": { "$ref": "bathys:common#/$defs/text" }
+        }
+      }
+    },
+    "frame": { "$ref": "bathys:common#/$defs/text" },
+    "units": { "const": "m" },
+    "overall_box": {
+      "type": "object",
+      "required": ["x", "y", "z"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "$ref": "#/$defs/span" },
+        "y": { "$ref": "#/$defs/span" },
+        "z": { "$ref": "#/$defs/span" }
+      }
+    },
+    "floor_y": { "type": "number" },
+    "contact_shadow": { "$ref": "#/$defs/span" },
+    "colours": { "type": "object", "additionalProperties": {"$ref": "#/$defs/colour"} },
+    "presets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "dir"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "bathys:common#/$defs/slug" },
+          "label": { "$ref": "bathys:common#/$defs/text" },
+          "dir": { "$ref": "#/$defs/point" },
+          "margin": { "type": "number", "exclusiveMinimum": 0 },
+          "ids": { "$ref": "#/$defs/ids" },
+          "studio": {
+            "type": "object",
+            "required": ["background"],
+            "additionalProperties": false,
+            "properties": { "background": {"$ref": "#/$defs/colour"} }
+          }
+        }
+      }
+    },
+    "shells": { "type": "object", "additionalProperties": {"$ref": "#/$defs/ids"} },
+    "halves": {
+      "type": "object",
+      "required": ["plane", "parts"],
+      "additionalProperties": false,
+      "properties": { "plane": {"const": "z"}, "parts": {"$ref": "#/$defs/ids"} }
+    },
+    "finishes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "color", "roughness", "metalness", "chalk", "mottle", "streak", "rust", "chip", "under", "bump",
+          "label", "evidence_words"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "color": { "$ref": "#/$defs/colour" },
+          "roughness": { "type": "number" },
+          "metalness": { "type": "number" },
+          "chalk": { "type": "number" },
+          "mottle": { "type": "number" },
+          "streak": { "type": "number" },
+          "rust": { "type": "number" },
+          "chip": { "type": "number" },
+          "under": { "$ref": "#/$defs/colour" },
+          "bump": { "type": "number" },
+          "label": { "$ref": "bathys:common#/$defs/text" },
+          "evidence_words": { "$ref": "bathys:common#/$defs/text" },
+          "citations": { "$ref": "#/$defs/citations" },
+          "scheme": { "$ref": "bathys:common#/$defs/slug" },
+          "inside_colour": { "$ref": "#/$defs/colour" },
+          "list_coloured": { "type": "boolean" },
+          "physical": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "clearcoat": { "type": "number" },
+              "clearcoatRoughness": { "type": "number" },
+              "ior": { "type": "number" },
+              "envMapIntensity": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "paint_schemes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "parts", "radius", "waterline_y", "bands_x", "band_width", "kinked_band", "colours", "rivet_pitch",
+          "stem_rivet_pitch"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "parts": { "$ref": "#/$defs/ids" },
+          "radius": { "type": "number" },
+          "waterline_y": { "type": "number" },
+          "bands_x": { "type": "array", "items": {"type": "number"}, "minItems": 1 },
+          "band_width": { "type": "number" },
+          "kinked_band": {
+            "type": "object",
+            "required": ["starboard_path_y_x", "port_x"],
+            "additionalProperties": false,
+            "properties": {
+              "starboard_path_y_x": { "type": "array", "items": {"$ref": "#/$defs/span"}, "minItems": 2 },
+              "port_x": { "type": "number" }
+            }
+          },
+          "colours": {
+            "type": "object",
+            "required": ["below", "above", "band_below", "band_above"],
+            "additionalProperties": false,
+            "properties": {
+              "below": { "$ref": "#/$defs/colour" },
+              "above": { "$ref": "#/$defs/colour" },
+              "band_below": { "$ref": "#/$defs/colour" },
+              "band_above": { "$ref": "#/$defs/colour" }
+            }
+          },
+          "rivet_pitch": { "type": "number", "exclusiveMinimum": 0 },
+          "stem_rivet_pitch": { "type": "number", "exclusiveMinimum": 0 }
+        }
+      }
+    },
+    "decals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "part", "position", "size", "lines"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "bathys:common#/$defs/slug" },
+          "part": { "$ref": "bathys:common#/$defs/slug" },
+          "position": { "$ref": "#/$defs/point" },
+          "size": { "$ref": "#/$defs/span" },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["text", "y", "height"],
+              "additionalProperties": false,
+              "properties": {
+                "text": { "$ref": "bathys:common#/$defs/text" },
+                "y": { "type": "number" },
+                "height": { "type": "number", "exclusiveMinimum": 0 }
+              }
+            }
+          },
+          "border": { "type": "boolean" },
+          "oval": { "type": "boolean" },
+          "colour": { "$ref": "#/$defs/colour" },
+          "surface": { "type": "boolean" },
+          "normal": { "$ref": "#/$defs/point" }
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "parent"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "bathys:common#/$defs/slug" },
+          "name": { "$ref": "bathys:common#/$defs/text" },
+          "parent": { "anyOf": [{"type": "null"}, {"$ref": "bathys:common#/$defs/slug"}] }
+        }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id", "finish", "name", "system", "parent", "does", "does_basis", "confidence", "uncertainty", "count",
+          "modelled", "citations"
+        ],
+        "additionalProperties": false,
+        "if": { "properties": {"modelled": {"const": true}} },
+        "then": { "required": ["shape", "params", "position"] },
+        "else": { "required": ["reason"] },
+        "properties": {
+          "id": { "$ref": "bathys:common#/$defs/slug" },
+          "finish": { "$ref": "bathys:common#/$defs/slug" },
+          "name": { "$ref": "bathys:common#/$defs/text" },
+          "system": { "$ref": "bathys:common#/$defs/text" },
+          "parent": { "$ref": "bathys:common#/$defs/slug" },
+          "does": { "$ref": "bathys:common#/$defs/text" },
+          "does_basis": { "enum": ["source", "reading"] },
+          "does_citations": { "$ref": "#/$defs/citations" },
+          "citations": { "$ref": "#/$defs/citations" },
+          "confidence": { "enum": ["measured", "maker", "drawn", "seen", "unknown"] },
+          "uncertainty": {
+            "type": "object",
+            "required": ["text"],
+            "additionalProperties": false,
+            "properties": { "text": {"$ref": "bathys:common#/$defs/text"} }
+          },
+          "count": { "type": "integer", "minimum": 1 },
+          "material": { "$ref": "bathys:common#/$defs/text" },
+          "note": { "$ref": "bathys:common#/$defs/text" },
+          "size_text": { "$ref": "bathys:common#/$defs/text" },
+          "invented": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"} },
+          "modelled": { "type": "boolean" },
+          "reason": { "$ref": "bathys:common#/$defs/text" },
+          "shape": {
+            "enum": [
+              "lathe", "dome", "sphere_joint", "grating", "bolts", "cylinder", "cone", "sphere_slice", "sphere_band",
+              "box", "torus", "limb", "compound", "loft", "plate", "tower", "propeller", "tube", "bulkhead",
+              "sphere_strap", "line", "paint"
+            ]
+          },
+          "params": { "type": "object" },
+          "position": { "$ref": "#/$defs/point" },
+          "axis": { "$ref": "#/$defs/point" },
+          "at": {
+            "type": "array",
+            "items": { "type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 6 },
+            "minItems": 1
+          },
+          "mirror": { "type": "boolean" },
+          "colour": { "$ref": "bathys:common#/$defs/text" },
+          "mount": { "$ref": "bathys:common#/$defs/text" },
+          "hidden_inside": { "$ref": "bathys:common#/$defs/slug" },
+          "features": { "type": "object" },
+          "paint_targets": { "$ref": "#/$defs/ids" },
+          "finish_zones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["finish"],
+              "additionalProperties": false,
+              "properties": {
+                "finish": { "$ref": "bathys:common#/$defs/slug" },
+                "x_below": { "type": "number" },
+                "x_above": { "type": "number" }
+              }
+            }
+          },
+          "lamp": {
+            "type": "object",
+            "required": ["facing"],
+            "additionalProperties": false,
+            "properties": { "facing": {"enum": [1, -1]} }
+          }
+        }
+      }
+    }
+  }
+}

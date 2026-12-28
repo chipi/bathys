@@ -163,5 +163,27 @@
 		"region_only": true,
 		"caption": "A cut through a made-up trench. Map by Bathys. Data: made up for the sample.",
 		"alt": "Section through a made-up trench, from north to south, with its floor at a made-up 900 m."
+	},
+	"test-sub-model": {
+		"file": "img/sample/test-sub-model.png",
+		"title": "A made-up picture: the model of Test Sub",
+		"author_or_credit": "Bathys sample",
+		"licence": "CC BY 4.0",
+		"licence_id": "CC-BY-4.0",
+		"licence_url": "https://example.org/licence",
+		"source_page_url": "https://example.org/test-sub-model",
+		"own": true,
+		"caption": "The made-up model of Test Sub."
+	},
+	"test-habitat-model": {
+		"file": "img/sample/test-habitat-model.png",
+		"title": "A made-up picture: the model of Habitat Sample One",
+		"author_or_credit": "Bathys sample",
+		"licence": "CC BY 4.0",
+		"licence_id": "CC-BY-4.0",
+		"licence_url": "https://example.org/licence",
+		"source_page_url": "https://example.org/test-habitat-model",
+		"own": true,
+		"caption": "The made-up model of Habitat Sample One."
 	}
 }

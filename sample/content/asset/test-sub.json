@@ -2,6 +2,7 @@
 	"id": "test-sub",
 	"name": "Test Sub",
 	"kind": "hov",
+	"model": "test-sub",
 	"curio": "A curious sentence.",
 	"lede": "A short description.",
 	"facts": [

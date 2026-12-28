@@ -1,0 +1,1076 @@
+{
+	"id": "test-sub",
+	"schema_version": 1,
+	"name": "Test Sub",
+	"full_name": "The made-up Test Sub",
+	"as_on": "2001-02-03",
+	"configuration": "As she was in a made-up year",
+	"line": "A made-up model of Test Sub, piece by piece.",
+	"still": "test-sub-model",
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	},
+	"disclosure": {
+		"note": "A made-up reconstruction of a machine that never existed.",
+		"about_title": "About this model",
+		"about": [
+			"Of {modelled} modelled parts, {measured} rest on a made-up dimension, {maker} on a made-up maker's figure, {drawn} are taken from a made-up plan, {seen} are sized by eye and {unknown} are not documented."
+		]
+	},
+	"views": [
+		{
+			"id": "craft",
+			"title": "Meet Test Sub.",
+			"line": "Drag to turn it. Press a piece.",
+			"invented": "Invented here: everything."
+		}
+	],
+	"frame": "x along the hull, stern to bow; y up; z to starboard",
+	"units": "m",
+	"overall_box": {
+		"x": [
+			-2.6,
+			2.6
+		],
+		"y": [
+			-1.6,
+			1.8
+		],
+		"z": [
+			-1.1,
+			1.1
+		]
+	},
+	"floor_y": -1.7,
+	"contact_shadow": [
+		8,
+		5
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"short": "Sample report",
+			"label": "A made-up report on Test Sub. Nobody, 2001.",
+			"url": "https://example.org/sub-report",
+			"kind": "report",
+			"checked": "2026-01-02"
+		},
+		{
+			"id": "s2",
+			"short": "Sample plan",
+			"label": "A made-up plan of Test Sub.",
+			"url": "https://example.org/sub-plan"
+		}
+	],
+	"colours": {
+		"white": "#e9e6dd",
+		"red": "#9a3326",
+		"steel": "#c4c1b8",
+		"glass": "#33505c",
+		"dark": "#3b3d40",
+		"orange": "#e66a1c"
+	},
+	"presets": [
+		{
+			"id": "threequarter",
+			"label": "Three-quarter",
+			"dir": [
+				0.7,
+				0.3,
+				0.65
+			]
+		},
+		{
+			"id": "side",
+			"label": "Side",
+			"dir": [
+				0,
+				0.02,
+				1
+			]
+		},
+		{
+			"id": "sphere",
+			"label": "Sphere close",
+			"dir": [
+				0.6,
+				-0.1,
+				0.8
+			],
+			"margin": 1.1,
+			"ids": [
+				"cabin-ring",
+				"window"
+			]
+		},
+		{
+			"id": "studio",
+			"label": "Studio",
+			"dir": [
+				0.5,
+				0.15,
+				0.85
+			],
+			"studio": {
+				"background": "#d3d3d3"
+			}
+		}
+	],
+	"shells": {
+		"hull": [
+			"hull"
+		]
+	},
+	"halves": {
+		"plane": "z",
+		"parts": [
+			"hull"
+		]
+	},
+	"finishes": {
+		"hull-paint": {
+			"color": "#d9d5c8",
+			"roughness": 0.6,
+			"metalness": 0.2,
+			"chalk": 0.3,
+			"mottle": 0.2,
+			"streak": 0.2,
+			"rust": 0.2,
+			"chip": 0.2,
+			"under": "#6f231a",
+			"bump": 0.002,
+			"label": "Hull paint",
+			"evidence_words": "made up: invented values",
+			"scheme": "hull",
+			"inside_colour": "#292b26"
+		},
+		"bare-steel": {
+			"color": "#c4c1b8",
+			"roughness": 0.6,
+			"metalness": 0.2,
+			"chalk": 0.3,
+			"mottle": 0.2,
+			"streak": 0.2,
+			"rust": 0.2,
+			"chip": 0.2,
+			"under": "#6f231a",
+			"bump": 0.002,
+			"label": "Bare steel",
+			"evidence_words": "made up: invented values",
+			"citations": [
+				{
+					"key": "s2",
+					"page": "p.2",
+					"what": "made-up colour"
+				}
+			],
+			"physical": {}
+		},
+		"plexiglas": {
+			"color": "#33505c",
+			"roughness": 0.6,
+			"metalness": 0.2,
+			"chalk": 0.3,
+			"mottle": 0.2,
+			"streak": 0.2,
+			"rust": 0.2,
+			"chip": 0.2,
+			"under": "#6f231a",
+			"bump": 0.002,
+			"label": "Plexiglas",
+			"evidence_words": "made up: invented values",
+			"physical": {
+				"clearcoat": 1,
+				"clearcoatRoughness": 0.05,
+				"ior": 1.49,
+				"envMapIntensity": 2
+			}
+		},
+		"list-paint": {
+			"color": "#888888",
+			"roughness": 0.6,
+			"metalness": 0.2,
+			"chalk": 0.3,
+			"mottle": 0.2,
+			"streak": 0.2,
+			"rust": 0.2,
+			"chip": 0.2,
+			"under": "#6f231a",
+			"bump": 0.002,
+			"label": "Listed paint",
+			"evidence_words": "made up: invented values",
+			"list_coloured": true
+		}
+	},
+	"paint_schemes": {
+		"hull": {
+			"parts": [
+				"hull"
+			],
+			"radius": 0.8,
+			"waterline_y": 0.8,
+			"bands_x": [
+				-1.2,
+				1.2
+			],
+			"band_width": 0.2,
+			"kinked_band": {
+				"starboard_path_y_x": [
+					[
+						1.4,
+						0.2
+					],
+					[
+						0.0,
+						0.1
+					],
+					[
+						-0.4,
+						0.3
+					]
+				],
+				"port_x": 0.2
+			},
+			"colours": {
+				"below": "#5f271f",
+				"above": "#d9d5c8",
+				"band_below": "#d2cec0",
+				"band_above": "#1f1d1c"
+			},
+			"rivet_pitch": 0.085,
+			"stem_rivet_pitch": 0.075
+		}
+	},
+	"decals": [
+		{
+			"id": "name-board",
+			"part": "turret",
+			"position": [
+				-0.1,
+				1.55,
+				0.36
+			],
+			"size": [
+				0.5,
+				0.2
+			],
+			"border": true,
+			"colour": "#1b1c1e",
+			"oval": false,
+			"lines": [
+				{
+					"text": "SAMPLE",
+					"y": 0.5,
+					"height": 0.6
+				}
+			]
+		},
+		{
+			"id": "round-mark",
+			"part": "cabin-ring",
+			"position": [
+				0.4,
+				-0.9,
+				0.62
+			],
+			"size": [
+				0.3,
+				0.2
+			],
+			"surface": true,
+			"normal": [
+				0,
+				0,
+				1
+			],
+			"lines": [
+				{
+					"text": "TS",
+					"y": 0.5,
+					"height": 0.6
+				}
+			]
+		}
+	],
+	"groups": [
+		{
+			"id": "test-sub",
+			"name": "Test Sub",
+			"parent": null
+		},
+		{
+			"id": "float",
+			"name": "Float",
+			"parent": "test-sub"
+		},
+		{
+			"id": "cabin",
+			"name": "Cabin",
+			"parent": "test-sub"
+		}
+	],
+	"parts": [
+		{
+			"id": "hull",
+			"finish": "hull-paint",
+			"name": "Hull",
+			"system": "Float",
+			"parent": "float",
+			"does": "A made-up line about what the hull does.",
+			"does_basis": "source",
+			"confidence": "drawn",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "loft",
+			"params": {
+				"round_half_width": 0.8,
+				"smooth": true,
+				"stations": [
+					{
+						"x": -2.5,
+						"half": 0.08,
+						"top": 0.85,
+						"bottom": 0.55
+					},
+					{
+						"x": -1.6,
+						"half": 0.7,
+						"top": 1.35,
+						"bottom": 0.05
+					},
+					{
+						"x": 1.6,
+						"half": 0.7,
+						"top": 1.35,
+						"bottom": 0.05
+					},
+					{
+						"x": 2.5,
+						"half": 0.08,
+						"top": 0.85,
+						"bottom": 0.55
+					}
+				]
+			},
+			"position": [
+				0,
+				0,
+				0
+			],
+			"colour": "white",
+			"features": {
+				"girth_x": [
+					-1.6,
+					1.6
+				],
+				"seams_y": [
+					0.9
+				],
+				"stem_x": [
+					-2.4
+				],
+				"weeps": {
+					"runs": [
+						[
+							0.4,
+							1.0,
+							1,
+							0.6
+						]
+					]
+				}
+			},
+			"does_citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"material": "made-up steel plate",
+			"note": "A made-up note."
+		},
+		{
+			"id": "hull-walls",
+			"finish": "bare-steel",
+			"name": "Walls inside the hull",
+			"system": "Float",
+			"parent": "hull",
+			"does": "A made-up line about what the walls inside the hull does.",
+			"does_basis": "reading",
+			"confidence": "drawn",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 2,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "bulkhead",
+			"params": {
+				"stations": [
+					-0.8,
+					0.8
+				],
+				"within": [
+					"hull"
+				],
+				"hull_radius": 0.8,
+				"radius": 0.75,
+				"wave": 0.02,
+				"pitch": 0.3
+			},
+			"position": [
+				0,
+				0,
+				0
+			],
+			"hidden_inside": "hull",
+			"colour": "steel"
+		},
+		{
+			"id": "paint",
+			"finish": "hull-paint",
+			"name": "Paint: white with two bands",
+			"system": "Paint",
+			"parent": "float",
+			"does": "A made-up line about what the paint: white with two bands does.",
+			"does_basis": "reading",
+			"confidence": "seen",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "paint",
+			"params": {},
+			"position": [
+				0,
+				0,
+				0
+			],
+			"paint_targets": [
+				"hull"
+			]
+		},
+		{
+			"id": "turret",
+			"finish": "list-paint",
+			"name": "Turret",
+			"system": "Deck",
+			"parent": "float",
+			"does": "A made-up line about what the turret does.",
+			"does_basis": "reading",
+			"confidence": "seen",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "tower",
+			"params": {
+				"length": 0.9,
+				"width": 0.7,
+				"corner_radius": 0.2,
+				"wall": 0.05,
+				"opening_width": 0.3,
+				"opening_height": 0.25,
+				"height": 0.5
+			},
+			"position": [
+				-0.1,
+				1.33,
+				0
+			],
+			"colour": "white",
+			"features": {
+				"paint_band": {
+					"from": 0.25,
+					"to": 0.4,
+					"colour": "#d4601a"
+				}
+			}
+		},
+		{
+			"id": "walkway",
+			"finish": "list-paint",
+			"name": "Walkway",
+			"system": "Deck",
+			"parent": "float",
+			"does": "A made-up line about what the walkway does.",
+			"does_basis": "reading",
+			"confidence": "seen",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "grating",
+			"params": {
+				"length": 1.2,
+				"width": 0.5,
+				"pitch": 0.12,
+				"bar": 0.012,
+				"thick": 0.015
+			},
+			"position": [
+				1.1,
+				1.4,
+				0
+			],
+			"colour": "white",
+			"finish_zones": [
+				{
+					"finish": "bare-steel",
+					"x_below": 0.8
+				},
+				{
+					"finish": "bare-steel",
+					"x_above": 1.4
+				}
+			],
+			"mount": "not documented"
+		},
+		{
+			"id": "rail",
+			"finish": "bare-steel",
+			"name": "Rail",
+			"system": "Deck",
+			"parent": "float",
+			"does": "A made-up line about what the rail does.",
+			"does_basis": "reading",
+			"confidence": "seen",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 2,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "tube",
+			"params": {
+				"diameter": 0.04,
+				"path": [
+					[
+						-1.5,
+						1.38,
+						0.45
+					],
+					[
+						-1.5,
+						1.62,
+						0.45
+					],
+					[
+						-0.7,
+						1.62,
+						0.45
+					]
+				]
+			},
+			"position": [
+				0,
+				0,
+				0
+			],
+			"colour": "steel",
+			"mirror": true
+		},
+		{
+			"id": "aerial",
+			"finish": "bare-steel",
+			"name": "Aerial line",
+			"system": "Deck",
+			"parent": "float",
+			"does": "A made-up line about what the aerial line does.",
+			"does_basis": "reading",
+			"confidence": "unknown",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [],
+			"shape": "line",
+			"params": {
+				"path": [
+					[
+						-0.4,
+						1.83,
+						0
+					],
+					[
+						-2.3,
+						0.9,
+						0
+					]
+				]
+			},
+			"position": [
+				0,
+				0,
+				0
+			],
+			"colour": "dark"
+		},
+		{
+			"id": "screw",
+			"finish": "bare-steel",
+			"name": "Screw",
+			"system": "Propulsion",
+			"parent": "float",
+			"does": "A made-up line about what the screw does.",
+			"does_basis": "reading",
+			"confidence": "maker",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "propeller",
+			"params": {
+				"diameter": 0.6,
+				"blades": 3,
+				"hub_diameter": 0.14,
+				"blade_width": 0.3
+			},
+			"position": [
+				-2.6,
+				0.55,
+				0
+			],
+			"colour": "steel",
+			"axis": [
+				1,
+				0,
+				0
+			]
+		},
+		{
+			"id": "fin",
+			"finish": "bare-steel",
+			"name": "Fin",
+			"system": "Propulsion",
+			"parent": "float",
+			"does": "A made-up line about what the fin does.",
+			"does_basis": "reading",
+			"confidence": "seen",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "plate",
+			"params": {
+				"outline_x_y": [
+					[
+						-2.3,
+						0.6
+					],
+					[
+						-1.7,
+						0.1
+					],
+					[
+						-1.9,
+						0.6
+					]
+				],
+				"thickness": 0.04
+			},
+			"position": [
+				0,
+				0,
+				0
+			],
+			"colour": "red"
+		},
+		{
+			"id": "cabin-ring",
+			"finish": "bare-steel",
+			"name": "Cabin ring",
+			"system": "Cabin",
+			"parent": "cabin",
+			"does": "A made-up line about what the cabin ring does.",
+			"does_basis": "reading",
+			"confidence": "measured",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "sphere_slice",
+			"params": {
+				"outer_diameter": 1.4,
+				"inner_diameter": 1.2,
+				"from": -0.4,
+				"to": 0.4
+			},
+			"position": [
+				0.4,
+				-0.9,
+				0
+			],
+			"axis": [
+				1,
+				0,
+				0
+			],
+			"colour": "white",
+			"size_text": "1.4 m across outside, 1.2 m inside (made up)",
+			"invented": [
+				"its made-up paint"
+			]
+		},
+		{
+			"id": "cabin-band",
+			"finish": "bare-steel",
+			"name": "Band round the cabin",
+			"system": "Cabin",
+			"parent": "cabin",
+			"does": "A made-up line about what the band round the cabin does.",
+			"does_basis": "reading",
+			"confidence": "drawn",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "sphere_band",
+			"params": {
+				"sphere_diameter": 1.4,
+				"offset": 0,
+				"width": 0.1,
+				"thickness": 0.02
+			},
+			"position": [
+				0.4,
+				-0.9,
+				0
+			],
+			"axis": [
+				1,
+				0,
+				0
+			],
+			"colour": "steel"
+		},
+		{
+			"id": "cabin-cap",
+			"finish": "bare-steel",
+			"name": "Cabin cap",
+			"system": "Cabin",
+			"parent": "cabin",
+			"does": "A made-up line about what the cabin cap does.",
+			"does_basis": "reading",
+			"confidence": "measured",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "dome",
+			"params": {
+				"diameter": 1.15,
+				"depth": 0.33,
+				"lip": 0.02
+			},
+			"position": [
+				0.8,
+				-0.9,
+				0
+			],
+			"axis": [
+				1,
+				0,
+				0
+			],
+			"colour": "white"
+		},
+		{
+			"id": "cabin-back",
+			"finish": "bare-steel",
+			"name": "Cabin back",
+			"system": "Cabin",
+			"parent": "cabin",
+			"does": "A made-up line about what the cabin back does.",
+			"does_basis": "reading",
+			"confidence": "measured",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "dome",
+			"params": {
+				"diameter": 1.15,
+				"depth": 0.33
+			},
+			"position": [
+				0.0,
+				-0.9,
+				0
+			],
+			"axis": [
+				-1,
+				0,
+				0
+			],
+			"colour": "white"
+		},
+		{
+			"id": "strap",
+			"finish": "bare-steel",
+			"name": "Strap under the cabin",
+			"system": "Cabin",
+			"parent": "cabin",
+			"does": "A made-up line about what the strap under the cabin does.",
+			"does_basis": "reading",
+			"confidence": "drawn",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "sphere_strap",
+			"params": {
+				"sphere_diameter": 1.42,
+				"thickness": 0.015,
+				"width": 0.08,
+				"azimuth": 25,
+				"reach": 70
+			},
+			"position": [
+				0.4,
+				-0.9,
+				0
+			],
+			"colour": "dark"
+		},
+		{
+			"id": "window",
+			"finish": "plexiglas",
+			"name": "Window",
+			"system": "Cabin",
+			"parent": "cabin",
+			"does": "A made-up line about what the window does.",
+			"does_basis": "reading",
+			"confidence": "measured",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "cone",
+			"params": {
+				"diameter": 0.12,
+				"diameter_end": 0.3,
+				"length": 0.18
+			},
+			"position": [
+				1.15,
+				-0.9,
+				0
+			],
+			"axis": [
+				1,
+				0,
+				0
+			],
+			"colour": "glass"
+		},
+		{
+			"id": "window-ring",
+			"finish": "bare-steel",
+			"name": "Window ring",
+			"system": "Cabin",
+			"parent": "cabin",
+			"does": "A made-up line about what the window ring does.",
+			"does_basis": "reading",
+			"confidence": "seen",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "torus",
+			"params": {
+				"diameter": 0.34,
+				"tube": 0.04
+			},
+			"position": [
+				1.23,
+				-0.9,
+				0
+			],
+			"axis": [
+				1,
+				0,
+				0
+			],
+			"colour": "steel"
+		},
+		{
+			"id": "bolts",
+			"finish": "bare-steel",
+			"name": "Ring of bolts",
+			"system": "Cabin",
+			"parent": "cabin",
+			"does": "A made-up line about what the ring of bolts does.",
+			"does_basis": "reading",
+			"confidence": "seen",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 8,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "bolts",
+			"params": {
+				"diameter": 0.04,
+				"length": 0.03,
+				"circle": {
+					"count": 8,
+					"radius": 0.22
+				}
+			},
+			"position": [
+				1.2,
+				-0.9,
+				0
+			],
+			"axis": [
+				1,
+				0,
+				0
+			],
+			"colour": "steel"
+		},
+		{
+			"id": "neck",
+			"finish": "bare-steel",
+			"name": "Neck to the cabin",
+			"system": "Cabin",
+			"parent": "cabin",
+			"does": "A made-up line about what the neck to the cabin does.",
+			"does_basis": "reading",
+			"confidence": "drawn",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "cylinder",
+			"params": {
+				"diameter": 0.45,
+				"length": 0.4
+			},
+			"position": [
+				0.4,
+				-0.1,
+				0
+			],
+			"colour": "steel"
+		},
+		{
+			"id": "spare-line",
+			"finish": "bare-steel",
+			"name": "Spare line",
+			"system": "Deck",
+			"parent": "float",
+			"does": "A made-up line about what the spare line does.",
+			"does_basis": "reading",
+			"confidence": "unknown",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": false,
+			"citations": [],
+			"reason": "A made-up line nobody drew.",
+			"colour": "dark"
+		}
+	]
+}

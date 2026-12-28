@@ -1,0 +1,419 @@
+{
+	"id": "test-habitat",
+	"schema_version": 1,
+	"name": "Habitat Sample One",
+	"full_name": "The made-up Habitat Sample One",
+	"as_on": "2001-02-03",
+	"configuration": "As she was in a made-up year",
+	"line": "A made-up model of Habitat Sample One, piece by piece.",
+	"still": "test-habitat-model",
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	},
+	"disclosure": {
+		"note": "A made-up reconstruction of a machine that never existed.",
+		"about_title": "About this model",
+		"about": [
+			"Of {modelled} modelled parts, {measured} rest on a made-up dimension, {maker} on a made-up maker's figure, {drawn} are taken from a made-up plan, {seen} are sized by eye and {unknown} are not documented."
+		]
+	},
+	"views": [
+		{
+			"id": "craft",
+			"title": "Meet Habitat Sample One.",
+			"line": "Drag to turn it. Press a piece.",
+			"invented": "Invented here: everything."
+		}
+	],
+	"frame": "x along the hull, stern to bow; y up; z to starboard",
+	"units": "m",
+	"overall_box": {
+		"x": [
+			-2.2,
+			2.2
+		],
+		"y": [
+			-1.5,
+			1.6
+		],
+		"z": [
+			-1.3,
+			1.3
+		]
+	},
+	"floor_y": -1.55,
+	"contact_shadow": [
+		8,
+		5
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"short": "Sample log",
+			"label": "A made-up log. Nobody, 1965.",
+			"url": "https://example.org/habitat-log"
+		}
+	],
+	"colours": {
+		"white": "#e9e6dd",
+		"red": "#9a3326",
+		"steel": "#c4c1b8",
+		"glass": "#33505c",
+		"dark": "#3b3d40",
+		"orange": "#e66a1c"
+	},
+	"presets": [
+		{
+			"id": "threequarter",
+			"label": "Three-quarter",
+			"dir": [
+				0.7,
+				0.3,
+				0.65
+			]
+		}
+	],
+	"finishes": {
+		"bare-steel": {
+			"color": "#c4c1b8",
+			"roughness": 0.6,
+			"metalness": 0.2,
+			"chalk": 0.3,
+			"mottle": 0.2,
+			"streak": 0.2,
+			"rust": 0.2,
+			"chip": 0.2,
+			"under": "#6f231a",
+			"bump": 0.002,
+			"label": "Bare steel",
+			"evidence_words": "made up: invented values"
+		}
+	},
+	"groups": [
+		{
+			"id": "habitat",
+			"name": "Habitat",
+			"parent": null
+		}
+	],
+	"parts": [
+		{
+			"id": "house",
+			"finish": "bare-steel",
+			"name": "House",
+			"system": "House",
+			"parent": "habitat",
+			"does": "A made-up line about what the house does.",
+			"does_basis": "reading",
+			"confidence": "drawn",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "lathe",
+			"params": {
+				"profile": [
+					[
+						0.9,
+						-0.6
+					],
+					[
+						1.1,
+						-0.2
+					],
+					[
+						1.1,
+						0.5
+					],
+					[
+						0.6,
+						0.9
+					]
+				],
+				"capped": true
+			},
+			"position": [
+				0,
+				0,
+				0
+			],
+			"colour": "steel"
+		},
+		{
+			"id": "legs",
+			"finish": "bare-steel",
+			"name": "Legs",
+			"system": "House",
+			"parent": "house",
+			"does": "A made-up line about what the legs does.",
+			"does_basis": "reading",
+			"confidence": "seen",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 4,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "box",
+			"params": {
+				"size": [
+					0.2,
+					0.7,
+					0.2
+				]
+			},
+			"position": [
+				0.7,
+				-1.1,
+				0.6
+			],
+			"at": [
+				[
+					0.7,
+					-1.1,
+					0.6
+				],
+				[
+					-0.7,
+					-1.1,
+					0.6
+				],
+				[
+					0.7,
+					-1.1,
+					-0.6
+				],
+				[
+					-0.7,
+					-1.1,
+					-0.6
+				]
+			],
+			"colour": "dark"
+		},
+		{
+			"id": "hatch-joint",
+			"finish": "bare-steel",
+			"name": "Joint under the hatch",
+			"system": "House",
+			"parent": "house",
+			"does": "A made-up line about what the joint under the hatch does.",
+			"does_basis": "reading",
+			"confidence": "seen",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "sphere_joint",
+			"params": {
+				"diameter": 0.5,
+				"length": 0.4,
+				"collar_length": 0.04
+			},
+			"position": [
+				0,
+				1.15,
+				0
+			],
+			"colour": "orange"
+		},
+		{
+			"id": "hose",
+			"finish": "bare-steel",
+			"name": "Hose",
+			"system": "House",
+			"parent": "house",
+			"does": "A made-up line about what the hose does.",
+			"does_basis": "reading",
+			"confidence": "seen",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "limb",
+			"params": {
+				"diameter": 0.16,
+				"rings": 10,
+				"path": [
+					[
+						1.0,
+						0.3,
+						0
+					],
+					[
+						1.7,
+						0.2,
+						0
+					],
+					[
+						1.9,
+						-0.9,
+						0
+					]
+				]
+			},
+			"position": [
+				0,
+				0,
+				0
+			],
+			"colour": "orange"
+		},
+		{
+			"id": "lamp",
+			"finish": "bare-steel",
+			"name": "Lamp",
+			"system": "House",
+			"parent": "house",
+			"does": "A made-up line about what the lamp does.",
+			"does_basis": "reading",
+			"confidence": "unknown",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [],
+			"shape": "cylinder",
+			"params": {
+				"diameter": 0.2,
+				"length": 0.3
+			},
+			"position": [
+				1.2,
+				0.8,
+				0.3
+			],
+			"axis": [
+				1,
+				0,
+				0
+			],
+			"colour": "steel",
+			"lamp": {
+				"facing": 1
+			}
+		},
+		{
+			"id": "rear-lamp",
+			"finish": "bare-steel",
+			"name": "Rear lamp",
+			"system": "House",
+			"parent": "house",
+			"does": "A made-up line about what the rear lamp does.",
+			"does_basis": "reading",
+			"confidence": "unknown",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [],
+			"shape": "cylinder",
+			"params": {
+				"diameter": 0.2,
+				"length": 0.3
+			},
+			"position": [
+				-1.2,
+				0.8,
+				0.3
+			],
+			"axis": [
+				1,
+				0,
+				0
+			],
+			"colour": "steel",
+			"lamp": {
+				"facing": -1
+			}
+		},
+		{
+			"id": "gear",
+			"finish": "bare-steel",
+			"name": "Gear rack",
+			"system": "House",
+			"parent": "house",
+			"does": "A made-up line about what the gear rack does.",
+			"does_basis": "reading",
+			"confidence": "maker",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "compound",
+			"params": {
+				"elements": [
+					{
+						"shape": "box",
+						"params": {
+							"size": [
+								0.5,
+								0.06,
+								0.3
+							]
+						},
+						"position": [
+							-1.5,
+							-0.3,
+							0
+						]
+					},
+					{
+						"shape": "cylinder",
+						"params": {
+							"diameter": 0.18,
+							"length": 0.5
+						},
+						"position": [
+							-1.5,
+							0,
+							0
+						]
+					}
+				],
+				"overall": [
+					0.5,
+					0.8,
+					0.3
+				]
+			},
+			"position": [
+				0,
+				0,
+				0
+			],
+			"colour": "white"
+		}
+	]
+}

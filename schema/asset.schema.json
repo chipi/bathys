@@ -71,6 +71,7 @@
       }
     },
     "external_id": { "type": "string" },
+    "model": { "$ref": "bathys:common#/$defs/slug" },
     "person_operators": { "$ref": "bathys:common#/$defs/personOperators" },
     "start_year": { "$ref": "bathys:common#/$defs/year" },
     "end_year": { "anyOf": [{"type": "null"}, {"$ref": "bathys:common#/$defs/year"}] },

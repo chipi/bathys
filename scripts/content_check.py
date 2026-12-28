@@ -20,6 +20,8 @@ SINGLE_FILES = ("glossary", "pictures", "graphics", "order", "lens", "data-views
 RESERVED = "all-rights-reserved"
 INLINE_LINK = re.compile(r"\[[^\]]+\]\(([^)]*)\)")
 MARKER = re.compile(r"\{ev:([^}]*)\}")
+# A string of a craft model that names a file of ours: everything in the model reaches the browser.
+OWN_FILE = re.compile(r"\.md\b|refs/|shots/| L\d|(?:^|[\s(])\.{1,2}/|/(?:Users|home)/")
 # The set phrases by which a text promises a piece that is not there yet, as the content uses them.
 PROMISES = ("still to come",)
 # The written kinds that a sentence can name by title; a science article may be only planned.
@@ -430,6 +432,11 @@ class Check:
         if "pts" in entry and len(entry.get("labels", [])) != len(entry["pts"]):
             self.fault(where, "labels and pts differ in number", "relation")
         self.relations(where, kind, entry)
+        if "model" in entry:
+            self.links += 1
+            self.need(where, "model", entry["model"])
+            if entry["model"] != entry["id"]:
+                self.fault(where, f"model '{entry['model']}' is not the asset's id", "relation")
         # A choice of picture is a link by id to a credit record, not a relation (RFC-004 §4).
         if "pic" in entry:
             self.picture(where, entry["pic"], drawings=True)
@@ -514,6 +521,74 @@ class Check:
         for block in article["body"]:
             if "picture" in block:
                 self.picture(where, block["picture"], drawings=True)
+
+    def model(self, where, document, listed):
+        """A craft model and its asset name each other, and every name inside it resolves."""
+        ident = document["id"]
+        self.links += 1
+        self.need(where, "asset", ident)
+        asset = self.entries.get(("asset", ident))
+        if asset and asset.get("model") != ident:
+            self.fault(where, f"asset/{ident} does not name this model", "relation")
+        self.picture(where, document["still"], drawings=False)
+        parts, groups = document["parts"], document["groups"]
+        ids = {part["id"] for part in parts}
+        self.repeated(where, "part id", [part["id"] for part in parts])
+        self.repeated(where, "group id", [group["id"] for group in groups])
+        self.repeated(where, "preset id", [preset["id"] for preset in document["presets"]])
+        schemes = document.get("paint_schemes", {})
+        shells = document.get("shells", {})
+        finishes, colours = document["finishes"], document["colours"]
+
+        def known(what, named, found):
+            for name in named:
+                if name not in found:
+                    self.fault(where, f"{what} names '{name}', which is not there", "relation")
+
+        def cited(what, citations):
+            self.listed_sources(where, what, [c["key"] for c in citations], listed)
+
+        for name, finish in finishes.items():
+            cited(f"finish '{name}'", finish.get("citations", []))
+            if "scheme" in finish:
+                known(f"finish '{name}'", [finish["scheme"]], schemes)
+        for name, scheme in schemes.items():
+            known(f"paint scheme '{name}'", scheme["parts"], ids)
+        for name, members in shells.items():
+            known(f"shell '{name}'", members, ids)
+        known("halves", document.get("halves", {}).get("parts", []), ids)
+        for preset in document["presets"]:
+            known(f"preset '{preset['id']}'", preset.get("ids", []), ids)
+        for decal in document.get("decals", []):
+            known(f"decal '{decal['id']}'", [decal["part"]], ids)
+        above = ids | {group["id"] for group in groups}
+        for group in groups:
+            if group["parent"] is not None:
+                known(f"group '{group['id']}'", [group["parent"]], above)
+        for part in parts:
+            what = f"part '{part['id']}'"
+            cited(what, part["citations"])
+            cited(what, part.get("does_citations", []))
+            if part["confidence"] != "unknown" and not part["citations"]:
+                self.fault(where, f"{what} is not cited, and is not 'unknown'", "fact")
+            if part["does_basis"] == "source" and not part.get("does_citations"):
+                self.fault(where, f"{what} takes what it does from a source it lacks", "fact")
+            known(what, [part["parent"]], above)
+            known(what, [part["finish"]], finishes)
+            known(what, [z["finish"] for z in part.get("finish_zones", [])], finishes)
+            known(what, part.get("paint_targets", []), ids)
+            if "hidden_inside" in part:
+                known(what, [part["hidden_inside"]], shells)
+            if "colour" in part:
+                known(what, [part["colour"]], colours)
+        # A source's address is not ours, and the review's file name reaches no page.
+        for text in strings({k: v for k, v in document.items() if k not in ("sources", "reviewed")}):
+            if OWN_FILE.search(text):
+                self.fault(where, f"a string names a file of ours: {text}", "schema")
+        for source in document["sources"]:
+            for text in (source["short"], source["label"]):
+                if OWN_FILE.search(text):
+                    self.fault(where, f"a string names a file of ours: {text}", "schema")
 
     def glossary(self, where, document):
         ids = [term["id"] for term in document["terms"]]
