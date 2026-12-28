@@ -22,6 +22,71 @@ all can be removed in one pass if Bathys ever takes money (D16, "Shown, marked, 
 whose licence also forbids cropping is shown, and whether non-commercial videos are, is open (O70). D-numbers label
 the owner's decisions, O-numbers the open questions.
 
+Which licences pass, and what each asks, is in [Licences we accept](#licences-we-accept).
+
+## Licences we accept
+
+The open licences below are accepted (D280). The image's own page is read every time: a licence named for a site, a
+collection or an account says nothing certain about one picture. The record keeps the licence line as the page
+states it, the author, the page address and the day it was read.
+
+Every row that asks attribution needs the author or provider and the licence name on the credit line, the licence's
+address in `licence_url`, and a note of any change (`resized`, `cropped`).
+
+| `licence_id` | Display name | The credit line also carries | Conditions |
+|---|---|---|---|
+| `PD` | Public domain | the author or agency | none from copyright; no suggestion of endorsement |
+| `CC0-1.0` | CC0 1.0 | the author | none |
+| `CC-BY-2.0` to `CC-BY-4.0` | CC BY, with its version | attribution | versions before 4.0 also ask the title |
+| `CC-BY-SA-2.0` to `CC-BY-SA-4.0` | CC BY-SA, with its version | attribution | a resized or cropped copy stays under the same licence |
+| `CC-BY-NC-2.0` to `CC-BY-NC-4.0` | CC BY-NC, with its version | attribution | non-commercial use only; marked and recorded (D16) |
+| `CC-BY-NC-SA-2.0` to `CC-BY-NC-SA-4.0` | CC BY-NC-SA, with its version | attribution | both of the two rows above |
+| `CC-BY-ND-4.0`, `CC-BY-NC-ND-4.0` | CC BY-ND, CC BY-NC-ND | attribution | resized only, never cropped or marked up; whether it is shown at all is open (O70) |
+| `CC-BY-3.0-IGO`, `CC-BY-SA-3.0-IGO` | CC BY IGO, CC BY-SA IGO 3.0 | attribution | as CC BY and CC BY-SA |
+| `LO-1.0`, `LO-2.0` | Licence Ouverte 1.0, 2.0 | the provider and the date the picture was last updated | a link to the source may carry the attribution; no official status implied |
+| `OGL-UK-3.0` | Open Government Licence v3.0 | the provider's statement, or "Contains public sector information licensed under the Open Government Licence v3.0." | excludes logos, crests, personal data and third-party rights; Crown copyright outside this licence is not covered |
+| `OGL-CA-2.0` | Open Government Licence – Canada | the provider's statement, or "Contains information licensed under the Open Government Licence – Canada." | excludes logos, official symbols and third-party rights |
+| `DL-DE-BY-2.0` | dl-de/by-2-0 | the provider, `dl-de/by-2-0` and the dataset's address, as far as the provider gives them | changes are marked |
+| `DL-DE-ZERO-2.0` | dl-de/zero-2-0 | the provider | none |
+| `IODL-2.0` | Italian Open Data License 2.0 | the source and the licensor | no official status implied |
+| `NLOD-2.0` | Norwegian Licence for Open Government Data | the licensor's statement, or "Contains data under the Norwegian licence for Open Government data (NLOD) distributed by [licensor]." | changes are marked; excludes personal data and third-party rights |
+| `PDDL-1.0` | ODC Public Domain Dedication and Licence | the source | none; read whether it covers the pictures or only the database |
+| `ODC-BY-1.0` | ODC Attribution License | attribution | covers database rights; each picture's own copyright is read separately |
+| `Copernicus-Sentinel` | Copernicus Sentinel data legal notice | "Copernicus Sentinel data [year]", or "Contains modified Copernicus Sentinel data [year]" | Sentinel data and service information only |
+| `GFDL-1.2`, `GFDL-1.3` | GNU Free Documentation License | attribution | the site serves a copy of the whole licence; until it does, only a file that also offers a CC licence is used, under that one |
+| `FAL-1.3` | Free Art License | the authors and where the original is | the licence is attached or its address given; changes are marked; a changed copy stays under it |
+
+Two statements are not licences and are judged picture by picture. "No known copyright restrictions" (Flickr
+Commons) is an institution's finding, given without warranty. The Public Domain Mark labels a work someone believes
+free of copyright; it grants nothing. A picture that passes on either is recorded as `PD`, with the statement quoted
+in `licence`.
+
+A work of a United States federal employee is public domain. On an agency's own site, a picture credited to a
+partner or a contractor is not public domain by that fact alone; the page's own credit and terms apply. NASA content
+is credited to NASA, without its insignia and without implying endorsement. ESA and EUMETSAT pictures pass only where
+the picture's own page names an open licence.
+
+### Wikimedia Commons
+
+A picture on Commons is accepted under the licence its file page states, with the credit that page gives (D282).
+Bathys does not investigate how the file came to be there. It reads the file page and records the licence line, the
+author, the page address and the day; it honours the licence's conditions; it does not use a file that the page marks
+as nominated for deletion, as lacking permission or source, or as disputed; and it takes the picture down when
+Commons deletes the file. Where a file offers several licences, one is chosen and recorded.
+
+### Not accepted
+
+- "All rights reserved", or terms that allow personal use only, on the site the picture is taken from. This does not
+  apply to a picture taken from Commons.
+- A licence that forbids a change the picture needs: a picture under an `ND` licence that must be cropped or marked up.
+- A page that names no licence and no terms that allow our use.
+
+### Removal pass
+
+The records of pictures taken from Commons are checked against Commons from time to time: the file page still exists
+and its licence is unchanged. A picture whose file is gone is removed. A script can do this from `source_page_url`.
+The non-commercial pictures have their own pass (D16).
+
 ## The owner's own photographs
 
 All rights are reserved by the photographer. Bathys shows these photographs with the photographer's permission,
