@@ -2,7 +2,7 @@
 
 ## BA-00 · Introduction
 
-> v0.15 · Draft · December 2026
+> v0.16 · Draft · December 2026
 > Written last, read first. Entry point to the Bathys concept
 > package. Seven documents total.
 > What changed in v0.4: scope is narrowed to the ocean. News,
@@ -805,6 +805,13 @@ is lost.
 The visible list of corrections and retractions that every record
 type carries (BA-06 §3.11).
 
+**Craft model**
+A three-dimensional reconstruction of one machine that has worked in
+the sea, such as the bathyscaphe Trieste, drawn from its sources as it
+was on a stated day. It is Bathys's own illustration: every part says
+how sure its shape and size are, and every part that a source does not
+give says so.
+
 **Credits**
 The page on the Data surface that lists pictures and datasets with
 their licence and credit (D47), rendered from provenance records
@@ -1553,6 +1560,11 @@ All CSS uses `min-width` breakpoints. All layouts begin as
 single-column. Performance targets use mobile as the primary
 metric. See BA-04 §21.4 (OQ-02), BA-05 §9.
 
+**Model view**
+The view of a research asset's Atlas entry that shows its craft model,
+at the entry's address with `/model` at the end. An entry without a
+craft model has no Model view.
+
 **Mock-up**
 The clickable mock-up of the surfaces in `web/mockup/`, with its
 review rounds on the progress page. It is the reference for every
@@ -1876,6 +1888,10 @@ The most biodiverse marine area on Earth. Globe, Atlas, Stories.
 **Raw store**
 The immutable, checksummed raw files as fetched (NetCDF, JSON,
 HTML). Everything derived can be rebuilt from it (BA-04 §14.3).
+
+**Reconstruction**
+A shape worked out from drawings, photographs and figures, and not
+measured from the thing itself. A craft model is a reconstruction.
 
 **Redistribution**
 What a source's terms let Bathys show, and the credit it must give:
@@ -2444,6 +2460,7 @@ coral uses, and they give many corals their colour.
 
 ## Changelog
 
+- v0.16 · 2026-12-29 · Glossary: added Craft model, Model view and Reconstruction (ADR-024).
 - v0.15 · 2026-12-29 · Glossary, as `content/glossary.json`: added Coral garden, Fjord,
   Freshwater lens, Harmful algal bloom, Kelp forest, Marae, Meltwater plume, Meltwater pulse,
   Monsoon, No-take zone, Pole-and-line fishing, Seagrass meadow, Sponge ground, Subduction zone,

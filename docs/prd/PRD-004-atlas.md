@@ -1,6 +1,6 @@
 # PRD-004 — Atlas
 
-> **Status** · Draft v0.6 · 2026-12-29  
+> **Status** · Draft v0.7 · 2026-12-29  
 > **Sources** · BA-02 §6, ADR-006, ADR-009, ADR-011, UXS-001, UXS-002, the owner's decisions D3, D5, D6, D11, D16,
 > D17, D19, D38 to D42, D48, D62, D263, the mock-up (`web/mockup/atlas.html`, the five catalogues, `migration.html`, `place.html`)  
 > **Audiences** · curious-non-specialist, diver, student-researcher (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher)  
@@ -70,6 +70,12 @@ or reptiles, meets a short illustrated introduction to the group above its cards
 share, and where Science explains how they live. That introduction is a proposal of the V1 scope note, drawn from the
 baseline the owner accepted; the mock-up does not draw it.
 
+Some machines are better turned over than described. The Trieste's entry has one more tab, **Model**, and behind it
+a page where the bathyscaphe stands whole, rebuilt from drawings, photographs and figures. A reader turns her, presses
+the sphere or a ballast hopper, and reads what it is, how large it is and how that is known: a part a source gives is
+told apart from one judged by eye, and one that no source describes says so. It is Bathys's own illustration, and the
+page says that too. The same parts and sources are there to read without the model.
+
 An entry leads to the science articles that explain it: a humpback's entry to why animals migrate, a reef's to coral
 bleaching and marine heatwaves. A science article in turn names, "In the Atlas", the entries that show its subject.
 People appear by name inside entries and articles. With the Science Lens on, words that Science explains are marked, on
@@ -126,6 +132,7 @@ entries it has.
 
 ## Changelog
 
+- v0.7 · 2026-12-29 · A research asset with a craft model has a Model view (ADR-024).
 - v0.6 · 2026-12-29 · A species card may be a plant or a seaweed as well as an animal.
 - v0.5 · 2026-12-28 · A person may be named as the operator, with no entry of their own (D263).
 - v0.4 · 2026-12-25 · The animals and groups of animals live in the Atlas, with a short illustrated introduction per

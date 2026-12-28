@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.64 · 2026-12-29  
+> **Status** · v0.65 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -223,6 +223,7 @@ space.
 | `/atlas/{kind}/{id}/story` | The entry's feature article (D3) |
 | A press on the Globe | Opens a small card (name, one line, one picture) whose button opens the same panel the Atlas uses, over the Globe; an event has a page and no panel (D6), so its button opens the page. There is no separate side panel (D17) |
 | Science Lens | In V1 (D5): §components/science-lens |
+| Craft models | A Model view on an asset's entry, at `/atlas/asset/{id}/model` (ADR-024): §components/craft-model |
 | Heatwave baseline | Pulse, an event's page and the Globe's heatwave layer open on 1982-2011. The reader's choice of 1982-2011 or 1991-2020 is carried in the address as a query, as `lens=on` is, and the Globe follows it (D59). Proposed: the query is `baseline`, and the links on a page keep it |
 
 Each event has a share picture, so that a shared link previews properly
@@ -236,6 +237,15 @@ A block of data shows its state, current, late or unavailable (D35;
 
 Guided tours and their narration are not in V1; they come after it (D18;
 RFC-008).
+
+### craft-model
+
+The Model view of a research asset (ADR-024): a craft reconstructed from its sources, at
+`/atlas/asset/{id}/model`. The page is prerendered with the craft's parts, their confidence, their citations and a
+still; its geometry data is a second prerendered file, `/model/{id}.json`. The viewer, `web/src/lib/model/scene/`,
+draws it with Three.js, is reached by a dynamic import from the stage alone and reads data only: no craft's name or
+part is in the code. Without WebGL 2 or with scripts off the still and the text stand. The content is
+§contracts/curated-files; how it is stored, loaded and drawn is RFC-021, draft.
 
 ### science-lens
 
@@ -778,8 +788,10 @@ read; until then the layer or block is absent from V1 and stays in the plan
 
 Routes 12 and 13 are after V1 (D29): V1 shows the wrecks, reefs and vents
 that have entries, as highlights and Atlas entries from files. The bulk
-record layers, and walk-around 3D models, come after V1, each when its source
-and licence are read.
+record layers, and walk-around 3D models made by others and placed on the Globe,
+come after V1, each when its source and licence are read. Bathys's own craft
+reconstructions on Atlas pages are not these: they are in V1 (ADR-024,
+§components/craft-model).
 
 | # | Path | Called by | Waits for |
 |---|---|---|---|
@@ -1087,7 +1099,7 @@ for a picture, `web/static/media/` unless set.
 | Family | Kinds | Shared schema | Imported into rows |
 |---|---|---|---|
 | Catalogue entries | `mission`, `asset`, `place`, `organization`, `species` | `entry.schema.json` | Yes |
-| Written pieces | `science-section`, `science-article`, `story`, `feature-article` | `written.schema.json` | No |
+| Written pieces | `science-section`, `science-article`, `story`, `feature-article`, `model` | `written.schema.json` | No |
 
 Seven single files stand at the root, each with a schema: `glossary.json`,
 `pictures.json`, `graphics.json`, `order.json`, `lens.json`,
@@ -1111,6 +1123,7 @@ Beside them stand two files of the content store (§components/content-store):
 | Story | `story/{id}.json` | 6 files, reviewed | as a section |
 | Feature article | `feature-article/{id}.json` | 8 files; 1 records its review | the piece; its sources are its place's |
 | Reading order, Lens words, data views | `order.json`, `lens.json`, `data-views.json` | In place | none |
+| Craft model | `model/{id}.json`, `{id}` the asset's | none yet | the piece: one source list, and each part's citations; the review record is the proof (D83) |
 
 The written pieces moved on 2026-12-25 (D84). The statement-by-statement tie of
 a written piece to a source is in the source pack and the review in
@@ -1384,6 +1397,18 @@ whether the index keeps a Cousteau row is open (O105). V1 needs twelve stories
 and sources are the place entry's (D83). A figure and its date in "See it now"
 come from a route, never from the file; which route is open.
 
+#### Craft models
+
+A craft model is `model/{id}.json`, with `{id}` the id of the asset it shows, and the asset names it:
+`"model": "{id}"` (`model.schema.json`). It holds `name`, `full_name`, `as_on`, `configuration`, `line`, `still`
+(a picture id), `reviewed`, `sources` `{id, short, label, url, kind?, checked?}`, the disclosure, the view's words,
+the frame and bounds, the colours, the camera presets, the finishes, the paint schemes, the lettering, the groups and
+the parts. A part carries its confidence word, `measured`, `maker`, `drawn`, `seen` or `unknown`, its citations
+`{key, page?, what?}` against the file's sources, its shape and that shape's parameters. Everything in the file
+reaches the browser, so it holds nothing that no page renders. The content check asks that every citation resolves,
+that a part is cited unless its confidence is `unknown`, that every id and finish named exists, that no string
+names a file, that the still has a record, and that each model and its asset name each other.
+
 #### The glossary
 
 `glossary.json` holds `reviewed`, `sources` and `terms`, each
@@ -1400,7 +1425,7 @@ The file shapes of guided tours belong to RFC-008, after V1.
 |---|---|---|
 | Picture record (`content/pictures.json`), keyed by picture id | `file`, `title`, `author_or_credit`, `licence`, `licence_id` (normalised), `source_page_url`; for a release, `licence_url` where the licence asks attribution and `sha256` of the fetched file for a picture by others (D24) | `own`, `licence_url` otherwise, `non_commercial` and `no_derivatives` (each set by hand where the basis is a decision; else derived from `licence_id`), `image_url`, `caption`, `description`, `subject`, `focal` [x, y], `score`, `model_score`, `picked`, `why`, `reason`, `rejected` [page, score, reason] (ADR-007) |
 | Video, on an entry | `title`, `credit`, `licence`, `licence_id`, `source`, `embed`, `poster` | `non_commercial`, `no_derivatives` |
-| 3D model (after V1, D29; no file in the mock-up) | `id`, `file`, `title`, `author_or_credit`, `licence`, `licence_id`, `licence_basis`, `source_page_url` | `licence_url`, `non_commercial`, `no_derivatives` |
+| 3D model made by others, for the Globe (after V1, D29; no file; a craft model is not one, ADR-024) | `id`, `file`, `title`, `author_or_credit`, `licence`, `licence_id`, `licence_basis`, `source_page_url` | `licence_url`, `non_commercial`, `no_derivatives` |
 | Graphics, served (`content/graphics.json`; see "Graphics record"), keyed by graphic id | `file`, `aspect`, `style`, `date`, `tool`, `reference` | `name`, `sci`, `look`, `labels`, `note`, `length_m`, `focal`, `modifications` (ADR-008) |
 | Graphics, not served (`docs/recipes/house-graphics-records.json`, beside the recipe), keyed by graphic id | `prompt` (the brief), `check` (the check note), `checked_by` (the checker), `model`, `job_id` (the job), `modifications`, `reference` | none |
 
@@ -1877,6 +1902,11 @@ is lazy-loaded and capped at 1.5 MB gzipped. (BA-04 §10.2; ADR-001.) On
 2026-12-26 the built engine chunk is 1.03 MB gzipped, and 1.31 MB with the
 workers and data files a first visit loads; no check holds the cap.
 
+A model page has its own limits, held by the build (`web/scripts/model-chunks.mjs`): the Three.js and viewer code
+at most 250 KB gzipped and fetched by model pages only, one craft's data file at most 100 KB gzipped, at most
+800,000 triangles and 1,000 draw calls. They are loose, and are set again when turning a craft has been measured
+on a mid-range Android phone, at 30 frames a second or better (RFC-021).
+
 ### decompression-tests
 
 Decompression modules have unit tests against published dive profiles;
@@ -1899,6 +1929,7 @@ BA-04 §2.
 | Area | Choice | Status | Record |
 |---|---|---|---|
 | Globe and explorer engine | CesiumJS, no Cesium ion: `cesium` 1.148.1, Apache-2.0, pinned exactly (`web/package.json`) | Locked; in place | ADR-001 |
+| Craft model engine | Three.js: `three` 0.164.1, MIT, pinned exactly, on model pages only; `@types/three` 0.164.1 at build time (`web/package.json`) | Locked; in place | ADR-024 |
 | Web framework | SvelteKit 3.7 with its static adapter 4.0, Svelte 5.63, its Vite plugin 7.4, Vite 8.4, TypeScript 6.0: the stack of the sister project Orrery, no longer at its major versions (`web/package.json`, which asks for Node 22.17 or later of the 22 line, 24, or 26 and later; CI runs Node 24). The spike ran on SvelteKit 2.70 and Vite 5.4 | Locked (framework); in place | BA-04 §2.1; D23, D89; RFC-017 steps 3 and 4 |
 | Client state | Svelte runes; display modes as an attribute on the root element | Locked | BA-04 §2.4 |
 | Page rendering | Prerendered from authored files; panels call own-origin routes | Locked | ADR-013 |
@@ -1974,6 +2005,7 @@ used.
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
+| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.1 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
 
 ### Questions closed by a part of the build or a test
 
@@ -2005,7 +2037,7 @@ those that wait on the platform. An ADR then records the result.
 | ADR-008 | Bathys draws in fixed house styles, and says "generated" once, on the Colophon | Accepted; D200 lets a science article open on a photograph, the drawn styles unchanged |
 | ADR-009 | A feature article runs about 2,000 words and passes an independent scientific review before it is published | Accepted |
 | ADR-010 | Tiles are static files beside the site, on the same origin, behind a delivery network | Superseded by ADR-016 |
-| ADR-011 | V1 is everything the mock-up shows, built in one pass, and shows only sourced entries | Accepted; the number of stories superseded by ADR-017, the build's source rule by ADR-019 |
+| ADR-011 | V1 is everything the mock-up shows, built in one pass, and shows only sourced entries | Accepted; the number of stories superseded by ADR-017, the build's source rule by ADR-019; amended for craft model views by ADR-024 |
 | ADR-012 | Fourteen languages, translated at build time by the owner's own service | Accepted |
 | ADR-013 | Pages are prerendered from authored files, the browser calls its own origin only, there are no accounts, and an event's share picture is the extension's | Accepted |
 | ADR-014 | Data lives in tables the `ocean` extension owns, and nothing is scheduled until the platform's data jobs land | Accepted |
@@ -2017,6 +2049,7 @@ those that wait on the platform. An ADR then records the result.
 | ADR-020 | The public repository holds code; content, pictures and masters live in private repositories | Accepted |
 | ADR-021 | Fault reports and visit counts go through the own address; the opt-out flag is the one storage exception | Superseded by ADR-023 |
 | ADR-023 | Fault reports and visit counts go through the own address, and one choice stops both | Accepted |
+| ADR-024 | Craft models are a view on the Atlas asset, drawn with Three.js, and are part of V1 | Accepted |
 | ADR-026 | A map is its own field of an entry and is shown whole | Accepted |
 
 ### External dependencies
@@ -2036,6 +2069,10 @@ RFC row here.
 
 ## Changelog
 
+- v0.65 · 2026-12-29 · ADR-024: §components/craft-model and its row in §components/web-app; §contracts/curated-files:
+  the craft model file, the asset's `model` field and `model` among the written kinds; §stack: Three.js;
+  §constraints/performance-gate: a model page's limits; the walk-around models that wait for after V1 are those of
+  others on the Globe. `map`: RFC-021, ADR-024, ADR-011 amended.
 - v0.64 · 2026-12-29 · `map`: RFC-012 v0.11, a page that holds the word asked for comes before a name that only
   begins with it.
 - v0.63 · 2026-12-29 · §contracts/data-dictionary: a species may be of kind `plant`, `alga` or `sea-cow`, and an
