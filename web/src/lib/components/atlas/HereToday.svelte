@@ -8,8 +8,16 @@
 	import Todo from '#lib/components/ui/Todo.svelte';
 	import { heatwave as hw, here as words, live } from '#lib/strings/index.ts';
 
-	let { placeId, initial = { phase: 'before' } }: { placeId: string; initial?: Asked<PlaceToday> } =
-		$props();
+	let {
+		placeId,
+		initial = { phase: 'before' },
+		level = 3
+	}: {
+		placeId: string;
+		initial?: Asked<PlaceToday>;
+		// In a panel it follows the entry's own name, so it is a second-level heading there.
+		level?: 2 | 3;
+	} = $props();
 
 	let answered = $state<Asked<PlaceToday> | null>(null);
 	let attempt = $state(0);
@@ -94,7 +102,7 @@
 
 {#if !absent}
 	<section class="here" aria-labelledby={id}>
-		<h3 {id}>{words.title}</h3>
+		<svelte:element this={level === 2 ? 'h2' : 'h3'} {id}>{words.title}</svelte:element>
 		{#if asked.phase === 'asking'}
 			<dl class="cp-today" aria-busy="true">
 				{#each [words.temperature, words.anomaly] as label (label)}

@@ -31,7 +31,7 @@
 {/snippet}
 
 {#snippet here()}
-	{#if data.placeId}<HereToday placeId={data.placeId} />{/if}
+	{#if data.placeId}<HereToday placeId={data.placeId} level={2} />{/if}
 {/snippet}
 
 <!-- The mock-up's rules for a plate and for a place's tiles hang on these classes. -->

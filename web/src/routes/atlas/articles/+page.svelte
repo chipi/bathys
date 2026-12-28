@@ -11,7 +11,9 @@
 <PageHead title={`${words.title} · Bathys`} description={words.line} />
 
 <main class="atlas" data-reg="1">
-	<p class="crumb"><a href="/atlas">{atlas.name}</a> / {words.title}</p>
+	<nav class="crumbs" aria-label={atlas.breadcrumb}>
+		<a href="/atlas">{atlas.name}</a> / <span aria-current="page">{words.title}</span>
+	</nav>
 	<header class="ai-head">
 		<h1>{words.title}</h1>
 		<p class="ai-sub">{words.line}</p>
@@ -52,7 +54,7 @@
 		min-height: 44px;
 	}
 	@media (max-width: 959px) {
-		.crumb a {
+		.crumbs a {
 			display: inline-flex;
 			align-items: center;
 			min-height: 44px;

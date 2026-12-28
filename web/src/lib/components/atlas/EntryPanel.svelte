@@ -365,7 +365,7 @@
 		hidden={hidden('sources')}
 	>
 		{#if entry.sources.length}
-			<h3>{words.original_sources}</h3>
+			<h2>{words.original_sources}</h2>
 			<ul class="cp-out">
 				{#each entry.sources as source (source.id)}
 					<li>

@@ -1,6 +1,6 @@
 # UXS-001 — Atlas feature article
 
-> **Status** · Draft v0.7 · 2026-12-27  
+> **Status** · Draft v0.8 · 2026-12-28  
 > **Visual fidelity** · Verified against prototype (the mock-up, `web/mockup/migration.html`)  
 > **IA anchor** · IA §surfaces/atlas · IA §topbar-patterns/global-bar · IA §shared-tokens  
 > **Related PRD** · PRD-004  
@@ -91,7 +91,7 @@ in the mono family, upper case, letter-spaced 0.1em to 0.22em; map place names i
 |---|---|
 | Page | Paper up to 1340px wide with equal gutters left and right. From 1000px up: a 340px margin column, a 48px gap, and the text column on the rest. Both columns start at the top of the paper under a 4px rule in `--hl`. |
 | Margin column, in order | The plate with its label; six facts in two columns; the link to the globe; the map with its key; the scale figure. Nothing else. |
-| Text column | One intro line in mono capitals, "Bathys Atlas · subject", never wrapping. Body in Source Serif 4 at 1.3rem. The first paragraph opens on a raised italic initial in `--hl-ink`. |
+| Text column | One intro line in mono capitals, "Bathys Atlas · subject", on one line from 600px up and wrapping below it. Body in Source Serif 4 at 1.3rem. The first paragraph opens on a raised italic initial in `--hl-ink`. |
 | Figures in the text column | Each takes the full column width: a diagram, a photo, an annotated photo, a chart, a pull quote. No two sit next to each other; at least three paragraphs separate them. |
 | Plate | One ink and wash illustration of the subject on the paper, with no ground of its own. Under it, centred: the common name in mono capitals, the scientific name in display italic, one line on what to look for, and a stamp reading "Bathys illustration" with what it was checked against. That it is generated is said on the Colophon, not here. |
 | Map | The route's bounding box with margin, between 0.8 and 1.25 wide to high, north up, at the margin's width. |
@@ -154,6 +154,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.8 · 2026-12-28 · Below 600px the intro line wraps, so that the subject's name is read whole.
 - v0.7 · 2026-12-27 · Under "Cite this page", a link to the list of every feature article (UXS-010).
 - v0.6 · 2026-12-27 · Under the notes, "Cite this page": title, Bathys, address and the day reviewed, as selectable text (UXS-007).
 - v0.5 · 2026-12-26 · Text in the highlight colour on paper is `--hl-ink` (D212). A missing opening picture and an unreviewed

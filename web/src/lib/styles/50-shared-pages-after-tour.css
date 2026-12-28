@@ -53,6 +53,7 @@
 }
 .aj-row a {
 	display: grid;
+	align-content: start;
 	gap: 6px;
 	text-decoration: none;
 	color: var(--ink);
@@ -470,11 +471,6 @@ html[data-f='lumen'] {
 .cat-panel .cat-art.cp-img {
 	border-radius: 12px;
 }
-/* Neither has a depth figure, so their two card figures share the whole width. */
-.p-places .cat-figs,
-.p-species .cat-figs {
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-}
 /* Their tiles hold words more often than numbers; on a phone three in a row need smaller type. */
 @media (max-width: 599px) {
 	.p-places .cp-specs dd,
@@ -842,6 +838,8 @@ html.embed .cat-panel {
 }
 .cp-today dd .stamp {
 	font-size: 0.68rem;
+	/* The state chip is taller than the text: the line below keeps clear of it. */
+	line-height: 1.9;
 	color: var(--muted);
 }
 .cp-today .is-loading dd i {
@@ -1241,6 +1239,14 @@ html.embed .lens-panel {
 .yf-l {
 	font: 600 11.5px var(--text-font, sans-serif);
 	fill: #d7e3ea;
+}
+/* A label stays readable where a line runs through it. */
+.yf-ax,
+.yf-l {
+	paint-order: stroke;
+	stroke: #050b14;
+	stroke-width: 4px;
+	stroke-linejoin: round;
 }
 .yf-mean {
 	fill: none;

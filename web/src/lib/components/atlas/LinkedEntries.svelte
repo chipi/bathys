@@ -6,7 +6,7 @@
 </script>
 
 {#each links as group (group.heading)}
-	<h3>{group.heading}</h3>
+	<h2>{group.heading}</h2>
 	{#if group.style === 'cards'}
 		<div class="cp-fleet">
 			{#each group.items as item (item.key)}

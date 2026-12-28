@@ -92,16 +92,48 @@ export function shotName(page, width, scheme) {
 	return `${slug}-${width}${scheme ? `-${scheme}` : ''}.png`;
 }
 
+// The browser's surface has a limit: a page taller than this is pictured in tiles.
+const TILE = 8000;
+
+/** @param {number} total the height of a page @returns {{ y: number, height: number }[]} */
+export function tiles(total) {
+	return Array.from({ length: Math.ceil(total / TILE) }, (_, i) => ({
+		y: i * TILE,
+		height: Math.min(TILE, total - i * TILE)
+	}));
+}
+
+/**
+ * Scrolls through the page, so that every lazy picture is asked for, and waits until each has
+ * arrived or failed.
+ * @param {any} page
+ */
+async function loaded(page) {
+	await page.evaluate(async () => {
+		for (let y = 0; y < document.documentElement.scrollHeight; y += window.innerHeight) {
+			window.scrollTo(0, y);
+			await new Promise((done) => setTimeout(done, 30));
+		}
+		window.scrollTo(0, 0);
+	});
+	await page
+		.waitForFunction(
+			() => [...document.images].every((image) => image.complete || !image.getClientRects().length),
+			null,
+			{ timeout: 30_000 }
+		)
+		.catch(() => console.log('  pictures: not all had arrived after 30 s'));
+}
+
 /** Vite itself, so that the handle held is the server's own process. @param {number} port */
 function startServer(port) {
 	const web = join(REPO, 'web');
 	const env = { ...process.env };
 	delete env.NODE_OPTIONS;
-	execFileSync(process.execPath, ['scripts/cesium-assets.mjs'], {
-		cwd: web,
-		env,
-		stdio: 'inherit'
-	});
+	// Both run to their end before the server starts, which lists the static files as it finds them.
+	for (const script of ['scripts/cesium-assets.mjs', 'scripts/pictures.mjs']) {
+		execFileSync(process.execPath, [script], { cwd: web, env, stdio: 'inherit' });
+	}
 	const vite = join(web, 'node_modules', 'vite', 'bin', 'vite.js');
 	const child = spawn(
 		process.execPath,
@@ -185,14 +217,26 @@ async function main() {
 						() => document.documentElement.scrollWidth > document.documentElement.clientWidth
 					);
 					const file = join(out, shotName(path, width, asked.scheme));
-					if (asked.selector) await page.locator(asked.selector).first().screenshot({ path: file });
-					else await page.screenshot({ path: file, fullPage: true });
+					const files = [];
+					await loaded(page);
+					if (asked.selector) {
+						await page.locator(asked.selector).first().screenshot({ path: file });
+						files.push(file);
+					} else {
+						const parts = tiles(await page.evaluate(() => document.documentElement.scrollHeight));
+						for (const [i, part] of parts.entries()) {
+							const name = parts.length > 1 ? file.replace(/\.png$/, `-${i + 1}.png`) : file;
+							const clip = { x: 0, width, ...part };
+							await page.screenshot({ path: name, fullPage: true, clip });
+							files.push(name);
+						}
+					}
 					const status = response?.status();
 					if (!status || status >= 400) failures++;
 					console.log(`  address: ${page.url()}`);
 					console.log(`  status: ${status ?? 'none'}`);
 					console.log(`  scrolls sideways: ${sideways ? 'yes' : 'no'}`);
-					console.log(`  screenshot: ${file}`);
+					for (const name of files) console.log(`  screenshot: ${name}`);
 				} catch (error) {
 					failures++;
 					console.log(`  failed: ${/** @type {Error} */ (error).message.split('\n')[0]}`);

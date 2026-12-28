@@ -45,7 +45,7 @@
 					</td>
 					<td class="mono">{card.years}</td>
 					{#if depth}
-						<td class="mono">{card.depth === undefined ? '—' : atlas.metres(card.depth)}</td>
+						<td class="mono depth">{card.depth === undefined ? '—' : atlas.metres(card.depth)}</td>
 					{/if}
 					<td>
 						{#if card.status}
@@ -59,6 +59,9 @@
 </div>
 
 <style>
+	.depth {
+		white-space: nowrap;
+	}
 	.s-running {
 		color: #8fd17a;
 	}

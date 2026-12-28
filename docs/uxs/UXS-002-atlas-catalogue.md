@@ -1,6 +1,6 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.11 · 2026-12-27  
+> **Status** · Draft v0.12 · 2026-12-28  
 > **Visual fidelity** · Drafted from textual descriptions: the first view of each catalogue has no drawing, and the
 > mock-up no longer shows what a catalogue opens with. The card view and the panel were verified against the mock-up
 > (`vessels.html`, `missions.html`, `organizations.html`, `places.html`, `species.html`, with `catalog.js`,
@@ -108,7 +108,9 @@ counts and every reference line in the mono family, upper case where they are la
 | Kind tiles | One row of up to six equal tiles, 108px high at least, each a photo of that kind under a dark gradient with the kind's name and its count. "All" is first and shows four pictures in a square. A tile exists only for a kind that has an entry. Three across below 1000px, two below 600px. |
 | Count | The number in ink at 1.4rem, the noun in mono capitals beside it. |
 | Grid | Cards at least 260px wide filling the row, 16px apart. |
-| Card | A picture at 16:10, cropped on its recorded focal point; then the name with its years at the right; chips for the operator, where there is one, and the status; a row of figures over a hairline (three for assets, two elsewhere); the curio line. Corner radius 14px, one hairline border. |
+| Card | A picture at 16:10, cropped on its recorded focal point; then the name with its years at the right, the years on a line of their own where the name needs the width; chips for the operator, where there is one, and the status; a row of figures over a hairline (three for assets, two elsewhere), which takes a second line before it cuts a word; the curio line. Corner radius 14px, one hairline border. |
+| Assets, by depth | One block with 12px corners on a ground that darkens downwards, in bands from 0 to 200 m, 200 to 1,000 m, 1,000 to 4,000 m and 4,000 to 11,000 m, each named in mono; a band with no asset is left out. In a band, one line per asset, shallowest first: the operator's dot, the name and the depth, in columns at least 260px wide, each line 32px high, 44px below 960px. A stamp says how they are grouped. |
+| View buttons | Small pills, 36px high, 44px below 960px. |
 | Stand-in picture | An entry with no picture at the bar shows the blueprint drawing of its kind, with a caption in the panel saying it is a typical one and not the entry itself. Places and species never show one: a place with no picture shows a line icon on a tint of its colour, with a TODO note under it (UXS-003). A stand-in drawing carries the same note under its caption. |
 | Panel | Fixed to the right edge, full height, 520px wide or the viewport if narrower, scrolling inside itself, over a scrim. Below 600px it is the whole screen with no left border. |
 | Panel over the Globe | The same panel, at the same place and size, with the same scrim, over the Globe and its bars (UXS-004). |
@@ -204,6 +206,9 @@ verify" and
 
 ## Changelog
 
+- v0.12 · 2026-12-28 · The assets by depth are listed in bands of depth, where names placed on one scale covered each
+  other; a card's years drop under a long name and its figures never cut a word; the view buttons are 44px high below
+  960px.
 - v0.11 · 2026-12-27 · Each catalogue opens on a view of its own kind (by region, plates, sheet, timeline, register);
   the card grid is the second view. Visual fidelity is now "Drafted from textual descriptions".
 - v0.10 · 2026-12-27 · At the foot of an entry's panel, "Cite this page": title, Bathys, the entry's own address and, where its record holds one, the day checked, as selectable text (UXS-007). On paper every section of the panel prints.

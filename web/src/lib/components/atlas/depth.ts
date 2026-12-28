@@ -37,3 +37,20 @@ export function spread(positions: number[], gap = 4, low = 2, high = 98): number
 	}
 	return placed;
 }
+
+// The bands of the assets' view by depth, each ending where the next begins.
+const ASSET_BANDS = [0, 200, 1000, 4000, 11000];
+
+// Every card with a depth, in its band, shallowest first; a band with none is left out.
+export function depthBands<T extends { depth?: number; name: string }>(cards: T[]) {
+	const found = cards
+		.filter((card) => card.depth !== undefined)
+		.sort((a, b) => a.depth! - b.depth! || a.name.localeCompare(b.name, 'en'));
+	return ASSET_BANDS.slice(1).flatMap((to, i, ends) => {
+		const from = ASSET_BANDS[i];
+		const there = found.filter(
+			(card) => (i === 0 || card.depth! > from) && (i === ends.length - 1 || card.depth! <= to)
+		);
+		return there.length ? { from, to, cards: there } : [];
+	});
+}

@@ -31,8 +31,8 @@
 				<div id={term.id} class={{ arrived: arrived === term.id }}>
 					<dt>{term.t}</dt>
 					<dd>
-						{term.d}{#if term.see.length}<span class="gl-see"
-								>&#32;{words.seeAlso}
+						{term.d + ' '}{#if term.see.length}<span class="gl-see"
+								>{words.seeAlso}
 								{#each term.see as name, i (term.seeIds[i])}{i ? ', ' : ''}<a
 										href="#{term.seeIds[i]}">{name}</a
 									>{/each}.</span

@@ -876,18 +876,19 @@
 }
 @media (max-width: 640px) {
 	.dz-places {
-		left: 30%;
+		left: 36%;
 	}
 	.descent::after {
-		left: calc(30% - 21px);
+		left: calc(36% - 21px);
 	}
 	.dz-bands span {
 		font-size: 11px;
 		left: 10px;
-		max-width: 26%;
+		max-width: calc(36% - 36px);
 	}
+	/* Tall enough that the step between two places holds a name, its depth and a finger. */
 	.descent {
-		height: 640px;
+		height: 1200px;
 	}
 }
 [data-f='lumen'] .kinds a[aria-current] {
@@ -1864,6 +1865,7 @@
 }
 .cat-title {
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: space-between;
 	align-items: baseline;
 	gap: 10px;
@@ -1914,18 +1916,21 @@
 	border: 1px solid var(--rule);
 }
 .cat-figs {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 8px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 14px;
 	border-top: 1px solid var(--rule);
 	padding-top: 10px;
 }
+/* A figure takes the room of its longest word at least, so that no word is cut. */
 .cat-figs span {
+	flex: 1 1 0;
+	min-width: min-content;
 	display: grid;
+	align-content: start;
 	gap: 2px;
 	font: 0.88rem var(--mono-font);
-	min-width: 0;
-	overflow-wrap: anywhere;
+	overflow-wrap: break-word;
 }
 .cat-figs i {
 	font: normal 0.6875rem var(--mono-font);
@@ -1946,48 +1951,59 @@
 	gap: 10px;
 }
 .dl-col {
-	position: relative;
-	height: 620px;
-	margin-left: 74px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
 	border: 1px solid var(--rule);
 	border-radius: 12px;
 	background: linear-gradient(#0e4d6e, #061a2c 55%, #02070d);
 }
+.dl-band {
+	display: grid;
+	gap: 8px;
+	padding: 14px 16px 18px;
+}
+.dl-band + .dl-band {
+	border-top: 1px solid var(--rule);
+}
 .dl-tick {
-	position: absolute;
-	right: calc(100% + 12px);
-	top: calc(16px + (100% - 32px) * var(--y) / 100%);
-	transform: translateY(-50%);
 	font: 0.72rem var(--mono-font);
-	color: var(--muted);
-	white-space: nowrap;
+	color: #d3e7ee;
+}
+.dl-band ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+	gap: 2px 24px;
 }
 .dl-mark {
-	position: absolute;
-	top: calc(16px + (100% - 32px) * var(--y) / 100%);
-	left: 0;
 	display: flex;
 	align-items: center;
 	gap: 8px;
-	padding: 0 0 0 14px;
-	background: none;
-	border: 0;
+	min-height: 32px;
 	color: var(--ink);
 	font: 0.82rem var(--text-font);
-	cursor: pointer;
-	transform: translateY(-50%);
 }
 .dl-mark i {
-	position: absolute;
-	left: -6px;
+	flex: none;
 	width: 11px;
 	height: 11px;
 	border-radius: 50%;
 	background: var(--org);
 	box-shadow: 0 0 0 3px rgba(5, 11, 20, 0.6);
 }
-.dl-mark:nth-of-type(even) {
-	left: 46%;
+.dl-m {
+	margin-left: auto;
+	font-family: var(--mono-font);
+	color: var(--muted);
+	white-space: nowrap;
+}
+@media (max-width: 959px) {
+	.dl-mark {
+		min-height: 44px;
+	}
 }
 .cat-src {
 	margin-top: 22px;
@@ -2104,6 +2120,7 @@
 .cat-panel section[hidden] {
 	display: none;
 }
+.cat-panel h2:not(.name),
 .cat-panel h3 {
 	margin: 6px 0 0;
 	font: 600 0.7rem var(--mono-font);
@@ -2642,5 +2659,27 @@ body.gal-open {
 	.orbit-globe,
 	.pl-orbit .method {
 		overflow: hidden;
+	}
+}
+
+/* Controls a finger presses are 44px high below the width of two columns. */
+@media (max-width: 959px) {
+	.cp-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+	.lab-tool input[type='range'] {
+		min-height: 44px;
+	}
+	.dz-places .chip,
+	.cp-orglink {
+		position: relative;
+	}
+	.dz-places .chip::after,
+	.cp-orglink::after {
+		content: '';
+		position: absolute;
+		inset: -12px 0;
 	}
 }

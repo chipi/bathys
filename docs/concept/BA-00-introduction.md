@@ -711,7 +711,7 @@ ecosystem to hydrothermal vents.
 **Cold-water coral**
 A coral that lives in cold, usually deep water and catches its
 food, without the partner algae of most warm-water reef corals.
-Many live alone, and a few kinds grow into reefs and mounds.
+They can live alone or in colonies, and some kinds build reefs and mounds.
 
 **Collection (story collection)**
 A set of stories whose objects are Atlas pages: Cousteau,
@@ -929,7 +929,7 @@ whale sharks, and sea turtles tracked by satellite. Globe, Atlas.
 
 **Echolocation**
 Finding things by sending out sounds and listening for the echoes.
-Certain whales and dolphins rely on it to work out what is in the water around them, and it helps them track down a meal.
+Certain whales and dolphins use it to work out what is in the water around them, and it helps them track down a meal.
 
 **Eddy**
 A current of water that goes round in a circle. In the sea,
@@ -949,7 +949,6 @@ and warm water moves back east, towards the Americas.
 **Endemic**
 A species found naturally only in one specific location. The
 Galápagos Marine Reserve has 18.2% endemic marine species.
-Shown with a gold badge on Atlas species pages.
 
 **Entanglement**
 Getting caught or wrapped in fishing gear or rubbish in the sea.
@@ -1266,8 +1265,7 @@ coral islands and atolls that have been studied in the Pacific.
 
 **IUCN Red List**
 Global assessment of species conservation status. Categories
-from Least Concern through Extinct. Used in every Bathys
-species card. Status changes for marine species are a structured
+from Least Concern through Extinct. Status changes for marine species are a structured
 source (BA-03).
 
 ---
@@ -1293,7 +1291,7 @@ One of the tiles at the top of a catalogue page, one per kind that has
 an entry, with a picture, the kind's name and its count.
 
 **Krill**
-Small shrimp-like animals of the open ocean. Around Antarctica they are the food that most large animals count on, fish and whales included, whether they eat krill themselves or eat something that did.
+Small shrimp-like animals of the open ocean. Around Antarctica they are the food that most large animals count on, fish and whales included, whether the animal eats krill itself or eats something that did.
 
 ---
 
@@ -1321,8 +1319,7 @@ adult it will become. Many sea animals, such as corals and fish,
 drift in the water as larvae.
 
 **Larvacean**
-A small drifting sea animal, shaped like a tadpole, that lives
-inside a house of slime it builds to strain food out of the water.
+A small drifting sea animal, shaped like a tadpole, that lives inside a house made of slime.
 Most kinds are under a centimetre long, but giant larvaceans grow
 to between 3 and 10 centimetres.
 
@@ -1506,9 +1503,8 @@ is used year after year.
 ### O
 
 **OBIS (Ocean Biodiversity Information System)**
-Primary global database for marine species occurrence records.
-100M+ records, 160,000+ species. Used in Bathys species cards
-for occurrence distribution maps. IOC-UNESCO. Licence: see BA-03.
+A global database of records of where marine species have been found.
+100M+ records, 160,000+ species. IOC-UNESCO. Licence: see BA-03.
 
 **Observation**
 A measured quantity with its unit, place, time and method —

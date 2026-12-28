@@ -47,6 +47,11 @@ main {
 	color: var(--muted);
 	cursor: pointer;
 }
+@media (max-width: 959px) {
+	.seg button {
+		min-height: 44px;
+	}
+}
 .seg button[aria-pressed='true'],
 .scrub-ranges button[aria-pressed='true'] {
 	color: var(--ink);

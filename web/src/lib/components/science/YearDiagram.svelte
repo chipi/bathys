@@ -31,8 +31,9 @@
 			</text>
 			<text x={x(97)} y={y(day[97]) - 10} text-anchor="middle" class="yf-l">{words.short}</text>
 			<text x={x(peak) + 6} y={y(mean(peak) + 1.6)} class="yf-l">{words.peak}</text>
-			<text x={x(170)} y={y(mean(170) + 2 * gap(170)) - 5} class="yf-ax">{words.strong}</text>
-			<text x={x(170)} y={y(mean(170) + 3 * gap(170)) - 5} class="yf-ax">{words.severe}</text>
+			<!-- In January: by midsummer "severe" runs off the top and "strong" meets the heatwave's name. -->
+			<text x={x(8)} y={y(mean(8) + 2 * gap(8)) - 5} class="yf-ax">{words.strong}</text>
+			<text x={x(8)} y={y(mean(8) + 3 * gap(8)) - 5} class="yf-ax">{words.severe}</text>
 			{#each words.months as month, k (month)}
 				<text x={x(k * 61 + 15)} y={H - 10} class="yf-ax">{month}</text>
 			{/each}

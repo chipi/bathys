@@ -55,8 +55,9 @@
 					alt={story.picture.alt}
 				/>
 				<figcaption>
-					{story.picture.caption}{#if story.picture.page}
-						· <a href={story.picture.page}>{story.picture.page.replace(/^https?:\/\//, '')}</a>{/if}
+					{story.picture.caption + ' '}{#if story.picture.page}· <a href={story.picture.page}
+							>{story.picture.page.replace(/^https?:\/\//, '')}</a
+						>{/if}
 				</figcaption>
 			</figure>
 		{:else if !story.picture}

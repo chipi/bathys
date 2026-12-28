@@ -899,18 +899,19 @@
 }
 .sb-row .sb-band {
 	grid-row: 1;
-	height: 24px;
+	min-height: 24px;
 	display: flex;
 	align-items: center;
-	padding: 0 10px;
+	padding: 3px 4px;
 	background: var(--c);
 	color: #fff;
 	font: 700 0.66rem var(--mono-font);
-	letter-spacing: 0.1em;
+	letter-spacing: 0;
+	line-height: 1.25;
 	text-transform: uppercase;
-	white-space: nowrap;
+	/* A name longer than its months takes a second line rather than losing its end. */
+	overflow-wrap: break-word;
 	overflow: hidden;
-	text-overflow: ellipsis;
 	border-radius: 3px;
 	opacity: 0.72;
 	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
@@ -1322,6 +1323,7 @@
 .ft-margin .sb-row .sb-band {
 	font-size: 0;
 	padding: 0;
+	min-height: 0;
 	height: 14px;
 }
 .ft-margin .sb-row {
@@ -1403,6 +1405,13 @@
 	letter-spacing: 0.18em;
 	font-size: 0.78rem;
 	margin-left: 0;
+}
+/* A phone is too narrow for one line: the subject's name is read whole. */
+@media (max-width: 599px) {
+	.ft-byline {
+		white-space: normal;
+		line-height: 1.6;
+	}
 }
 .ft-first::first-letter {
 	font:
@@ -1522,4 +1531,10 @@
 }
 .ft-plate + .ft-glance {
 	border-top: 1px solid var(--rule-p);
+}
+
+@media (max-width: 959px) {
+	.ft-btn {
+		padding-block: 14px;
+	}
 }

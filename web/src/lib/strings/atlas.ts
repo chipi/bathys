@@ -34,7 +34,8 @@ export const atlas = {
 	assetDepthFigure:
 		'Research assets placed at their working depth, from the surface to the deepest trench',
 	assetDepthStamp:
-		'Square-root depth scale, so the shallow end has room. Rated depths, or the depth reached on one famous dive.',
+		'Grouped by depth band, shallowest first. Rated depths, or the depth reached on one famous dive.',
+	depthRange: (from: string, to: string) => `${from} to ${to}`,
 	bands: [
 		'Sunlit · 0–200 m',
 		'Twilight · 200–1,000 m',
