@@ -454,3 +454,18 @@ def test_a_sources_label_is_no_promise(content: Path) -> None:
     )
     done = run(content, "--no-source-check")
     assert done.returncode == 0, done.stdout
+
+
+def test_an_introduction_names_a_review_file_that_is_there(content: Path) -> None:
+    edit(content, "science.json", lambda d: d["reviewed"].update(file="none.md"))
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1
+    assert "content/science.json: review file 'none.md' is not in docs/research" in done.stdout
+
+
+def test_a_release_refuses_an_introduction_with_no_review(content: Path) -> None:
+    edit(content, "science.json", lambda d: d.update(reviewed=False))
+    assert run(content, "--no-source-check").returncode == 0
+    done = run(content)
+    assert done.returncode == 1
+    assert "content/science.json: no review is recorded" in done.stdout, done.stdout

@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.16 · 2026-12-27  
+> **Status** · Draft v0.18 · 2026-12-28  
 > **Visual fidelity** · Drafted from textual descriptions. The mock-up no longer shows the way in: it draws the
 > landing with section cards and the glossary, and a rail of pills, and the tree of Science is not drawn in it. The
 > science section's 101 and rows and the science article's own parts were verified against the prototype (the mock-up:
@@ -134,7 +134,7 @@ The space between the tree and the page is 32px.
 
 | Region | Rule |
 |---|---|
-| Head | "Science" at `clamp(2.3rem, 5vw, 3.6rem)`. The introduction, 1.08rem at line height 1.65, 68 characters at most; where none is written, one line in `--muted`. |
+| Head | "Science" at `clamp(2.3rem, 5vw, 3.6rem)`. The introduction, one paragraph after another from the content's `science.json`, 1.08rem at line height 1.65, 68 characters at most; where there is no record with a review, one line in `--muted`. |
 | "Start with light" | A 44px link in weight 600 to the first lesson of Light. |
 | Ocean in section | Four bands in one block with 18px corners, each a link, padding 26px by 24px, at least 110, 140, 170 and 200px high. Zone name in the display family at 1.5rem; depth in mono; one line. From 760px the columns are 16rem, 10rem and the rest; below, name and depth share a row and the line runs under both. A stamp under the block says that the bands are conventional. All four bands lead to the science section on light. |
 | "Also here" | Heading 1.6rem, then rows between hairlines, 68 characters at most: "Every science article"; "Glossary" with its letters in mono under it, each at least 44px, wrapping; then each instrument by its own title, leading to the 101 that holds it. A release lists no instrument whose 101 is unwritten. |
@@ -307,6 +307,11 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.18 · 2026-12-28 · Eight more diagrams drawn by code, all 360 units wide: the depth each colour reaches, a
+  balloon at four depths, the share of each gas in air, the deepest places beside Everest, a hundred squares of extra
+  heat, the deepest recorded dives, two hammerhead heads and the overlap of a shark's two eyes.
+- v0.17 · 2026-12-28 · The landing's introduction comes from the content's `science.json` and shows once its review is
+  recorded.
 - v0.16 · 2026-12-27 · The way into Science: a tree of sections and science articles replaces the rail of pills and
   the section cards; the landing is an introduction with "Also here"; the glossary has a page of its own; the side
   column is 260px from 1200px. Drafted from textual descriptions: the mock-up does not draw it.

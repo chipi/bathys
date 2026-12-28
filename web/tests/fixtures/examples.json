@@ -699,5 +699,15 @@
 				"id": "globe-floats"
 			}
 		]
+	},
+	{
+		"schema": "science",
+		"example": {
+			"reviewed": { "on": "2026-01-02", "file": "test-review.md" },
+			"intro": ["A made-up paragraph."]
+		},
+		"broken": {
+			"intro": ["A made-up paragraph."]
+		}
 	}
 ]

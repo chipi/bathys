@@ -11,7 +11,8 @@ export const SINGLE_FILES = [
 	'graphics',
 	'order',
 	'lens',
-	'data-views'
+	'data-views',
+	'science'
 ] as const;
 
 export interface Kinds {

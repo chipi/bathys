@@ -210,6 +210,109 @@ export const science = {
 			'the lamp to the side they first overlap farther out, and the specks close to the lens stay ' +
 			'unlit.'
 	},
+	colourdepth: {
+		axis: 'depth, m',
+		doubt: (nearer: number) => `faded: blue may end near ${nearer} m`,
+		summary: (colours: readonly { name: string; gone: number }[], nearer: number) =>
+			'Depth at which about 1 part in 100 of each colour is left, in the clearest open ocean: ' +
+			colours.map((c) => `${c.name} ${c.gone} m`).join(', ') +
+			`. The figure for blue is the least certain and could be nearer ${nearer} m.`
+	},
+	balloon: {
+		litres: (part: number) => (part === 1 ? '1 litre' : `1/${part} litre`),
+		summary: (all: { depth: number; litres: string }[]) =>
+			'The air in one balloon, at one temperature: ' +
+			all.map((b) => `${b.litres} at ${b.depth} m`).join(', ') +
+			'.'
+	},
+	partials: {
+		nitrogen: 'nitrogen',
+		oxygen: 'oxygen',
+		rest: 'everything else',
+		bar: (pressure: string) => `${pressure} bar`,
+		at: (total: number) => `${total} bar`,
+		summary: (all: { total: number; gases: { name: string; pressure: string }[] }[]) =>
+			'Worked out for dry air. ' +
+			all
+				.map(
+					({ total, gases }) =>
+						`At ${total} bar: ` + gases.map((g) => `${g.name} ${g.pressure} bar`).join(', ') + '.'
+				)
+				.join(' ') +
+			' The rest is everything else.'
+	},
+	squares: {
+		upper: 'ocean, upper 700 m',
+		middle: 'ocean, 700 to 2,000 m',
+		deep: 'ocean, below 2,000 m',
+		other: 'land, ice and air',
+		key: (parts: number, name: string) => `${parts} ${name}`,
+		summary: (all: { name: string; parts: number }[]) =>
+			'Of every 100 parts of the extra heat of 1971 to 2020: ' +
+			all.map((s) => `${s.parts} in ${s.name}`).join(', ') +
+			'.'
+	},
+	depths: {
+		places: [
+			'Challenger Deep, Pacific',
+			'Horizon Deep, Pacific',
+			'Brownson Deep, Atlantic',
+			'South Sandwich Trench, Southern',
+			'Java Trench, Indian',
+			'Molloy Hole, Arctic'
+		],
+		everest: 'Mount Everest, height',
+		metres: (value: number) => `${value.toLocaleString('en-GB')} m`,
+		about: (value: number) => `about ${value.toLocaleString('en-GB')} m`,
+		summary: (all: { name: string; stated: string }[]) =>
+			all.map((r) => `${r.name}: ${r.stated}.`).join(' ')
+	},
+	depthrecords: {
+		animals: [
+			'Cuvier’s beaked whale',
+			'Northern bottlenose whale',
+			'Northern elephant seal',
+			'Sperm whale'
+		],
+		collapse: 'Sea lion: lungs collapse',
+		oneStudy: (value: number) => `${value.toLocaleString('en-GB')} m, one study`,
+		metres: (value: number) => `${value.toLocaleString('en-GB')} m`,
+		about: (value: number) => `about ${value.toLocaleString('en-GB')} m`,
+		summary: (all: { name: string; stated: string; mark?: boolean }[]) =>
+			'Deepest recorded: ' +
+			all
+				.filter((r) => !r.mark)
+				.map((r) => `${r.name}, ${r.stated}`)
+				.join('; ') +
+			'. Not a record: ' +
+			all
+				.filter((r) => r.mark)
+				.map((r) => `${r.stated}, where one sea lion’s lungs collapsed`)
+				.join('; ') +
+			'.'
+	},
+	heads: {
+		winghead: 'winghead',
+		bonnethead: 'bonnethead',
+		share: (from: number, to: number) => `${from} to ${to}%`,
+		atMost: (percent: number) => `about ${percent}% or less`,
+		same: 'drawn at the same length',
+		summary: (winghead: readonly [number, number], bonnethead: number) =>
+			'Two sharks from above, drawn at the same length, their outlines schematic. ' +
+			`The head of the winghead shark is ${winghead[0]} to ${winghead[1]} per cent as wide as ` +
+			`the shark is long; that of the bonnethead about ${bonnethead} per cent or less.`
+	},
+	overlap: {
+		scalloped: 'scalloped hammerhead',
+		ordinary: 'ordinary sharks',
+		about: (degrees: number) => `about ${degrees}°`,
+		pair: (one: number, other: number) => `${one}° and ${other}°`,
+		both: 'seen by both eyes',
+		summary: (scalloped: number, ordinary: readonly [number, number]) =>
+			`The views of the two eyes overlap over about ${scalloped} degrees in the scalloped ` +
+			`hammerhead, against ${ordinary[0]} and ${ordinary[1]} degrees in two ordinary sharks, ` +
+			'of which the narrower is drawn.'
+	},
 	profile: {
 		temperature: 'Temperature, °C',
 		depth: 'Depth, m',

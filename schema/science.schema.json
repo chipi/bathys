@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bathys:science",
+  "title": "The introduction on the Science landing",
+  "type": "object",
+  "required": ["intro", "reviewed"],
+  "additionalProperties": false,
+  "properties": {
+    "intro": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"}, "minItems": 1 },
+    "reviewed": { "$ref": "bathys:common#/$defs/reviewed" }
+  }
+}

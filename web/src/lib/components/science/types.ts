@@ -70,7 +70,15 @@ export const DRAWN = [
 	'curves',
 	'lamps',
 	'layers',
-	'columns'
+	'columns',
+	'colourdepth',
+	'balloon',
+	'partials',
+	'squares',
+	'depths',
+	'depthrecords',
+	'heads',
+	'overlap'
 ] as const;
 export type Drawn = (typeof DRAWN)[number];
 

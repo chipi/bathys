@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import content_store  # noqa: E402
 import roots  # noqa: E402
 
-SINGLE_FILES = ("glossary", "pictures", "graphics", "order", "lens", "data-views")
+SINGLE_FILES = ("glossary", "pictures", "graphics", "order", "lens", "data-views", "science")
 RESERVED = "all-rights-reserved"
 INLINE_LINK = re.compile(r"\[[^\]]+\]\(([^)]*)\)")
 MARKER = re.compile(r"\{ev:([^}]*)\}")
@@ -456,6 +456,10 @@ class Check:
         self.release(where, review_faults(document))
         if not document["sources"]:
             self.release(where, [("piece", "no source is listed")])
+
+    def science(self, where, document):
+        self.reviewed_file(where, document)
+        self.release(where, review_faults(document))
 
     def pictures(self, where, document):
         for ident, record in document.items():

@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.54 · 2026-12-27  
+> **Status** · v0.55 · 2026-12-28  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -1050,9 +1050,9 @@ for a picture, `web/static/media/` unless set.
 | Catalogue entries | `mission`, `asset`, `place`, `organization`, `species` | `entry.schema.json` | Yes |
 | Written pieces | `science-section`, `science-article`, `story`, `feature-article` | `written.schema.json` | No |
 
-Six single files stand at the root, each with a schema: `glossary.json`,
-`pictures.json`, `graphics.json`, `order.json`, `lens.json` and
-`data-views.json`. The import reads none of them; the check and the web build
+Seven single files stand at the root, each with a schema: `glossary.json`,
+`pictures.json`, `graphics.json`, `order.json`, `lens.json`,
+`data-views.json` and `science.json`. The import reads none of them; the check and the web build
 read those that exist.
 Beside them stand two files of the content store (§components/content-store):
 `pictures.exempt.json` and, once a push has written it, `pictures.tree`.
@@ -1292,6 +1292,7 @@ names its places by a relation or by a `places[]` field
 | `order.json` | `sections` (science section ids, in order), `lead_story`, `collections` (`{id, title, line, stories[]}`) |
 | `lens.json` (§components/science-lens) | list of `{term, match[], target?}`: a glossary id, the words that mark it, an optional `{kind, id}` |
 | `data-views.json` | list of `{id, name}` |
+| `science.json` | `intro` (paragraphs of the Science landing), `reviewed` (`false`, or `{on, file}` as on a written piece) |
 | Regions (§contracts/curated-import), proposed here, no schema | list of `{region_id, scheme, code, name}` |
 
 #### The Globe's authored fields
@@ -1972,6 +1973,7 @@ RFC row here.
 
 ## Changelog
 
+- v0.55 · 2026-12-28 · §contracts: a seventh single file, `science.json`, the introduction on the Science landing.
 - v0.54 · 2026-12-27 · `map`: RFC-012 v0.10, RFC-015 v0.13 and RFC-020 v0.3, the glossary's own page and the tree
   of Science.
 - v0.53 · 2026-12-27 · The platform pin moves to `6963412a0a0a` on the platform's `main`: the opening note,

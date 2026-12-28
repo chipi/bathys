@@ -144,6 +144,12 @@ export function ordering(): Ordering | undefined {
 	return single<Ordering>('order');
 }
 
+// The landing shows an introduction only once a review of it is recorded.
+export function scienceIntro(): string[] | null {
+	const record = single<{ intro: string[]; reviewed: Piece['reviewed'] }>('science');
+	return record?.reviewed ? record.intro : null;
+}
+
 // Sections that order.json does not name come last, in the order of their file names.
 export function scienceSections(): ScienceSection[] {
 	const order = ordering()?.sections ?? [];

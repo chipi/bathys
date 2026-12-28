@@ -1,16 +1,24 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
 	import { science as words } from '#lib/strings/index.ts';
+	import BalloonDiagram from './BalloonDiagram.svelte';
 	import BelowDiagram from './BelowDiagram.svelte';
+	import ColourDepthDiagram from './ColourDepthDiagram.svelte';
 	import ColumnsDiagram from './ColumnsDiagram.svelte';
 	import CurvesDiagram from './CurvesDiagram.svelte';
+	import DepthRecordsDiagram from './DepthRecordsDiagram.svelte';
+	import DepthsDiagram from './DepthsDiagram.svelte';
 	import Explainer from './Explainer.svelte';
+	import HeadsDiagram from './HeadsDiagram.svelte';
 	import LampsDiagram from './LampsDiagram.svelte';
 	import LayersDiagram from './LayersDiagram.svelte';
-	import type { Drawn, PartView } from './types.ts';
+	import OverlapDiagram from './OverlapDiagram.svelte';
+	import PartialsDiagram from './PartialsDiagram.svelte';
+	import SquaresDiagram from './SquaresDiagram.svelte';
 	import WeeksDiagram from './WeeksDiagram.svelte';
 	import WindowDiagram from './WindowDiagram.svelte';
 	import YearDiagram from './YearDiagram.svelte';
+	import type { Drawn, PartView } from './types.ts';
 
 	let { part }: { part: PartView } = $props();
 
@@ -24,7 +32,15 @@
 		curves: CurvesDiagram,
 		lamps: LampsDiagram,
 		layers: LayersDiagram,
-		columns: ColumnsDiagram
+		columns: ColumnsDiagram,
+		colourdepth: ColourDepthDiagram,
+		balloon: BalloonDiagram,
+		partials: PartialsDiagram,
+		squares: SquaresDiagram,
+		depths: DepthsDiagram,
+		depthrecords: DepthRecordsDiagram,
+		heads: HeadsDiagram,
+		overlap: OverlapDiagram
 	};
 	const Coded = $derived(
 		part.figure && part.figure.type !== 'explainer' ? DIAGRAMS[part.figure.type] : null

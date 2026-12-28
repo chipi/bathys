@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.28 · 2026-12-27  
+> **Status** · v0.29 · 2026-12-28  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -149,9 +149,9 @@ page for one event and one on four research ships.
 ### science
 
 An encyclopedia of how the ocean works, for readers from 7 to 77 (D60), on three levels. The landing: an
-introduction, the ocean cross-section with its four depth zones, and links to the list of every science article, the
-glossary and the three instruments. A tree of the eleven sections and their science articles stands beside the text on
-every level, and on a narrow screen opens from a bar. The glossary has a page of its own with its letter index. A
+introduction from the content, shown once reviewed, the ocean cross-section with its four depth zones, and links to
+the list of every science article, the glossary and the three instruments. A tree of the eleven sections and their
+science articles stands beside the text on every level, and on a narrow screen opens from a bar. The glossary has a page of its own with its letter index. A
 science section: its 101 (the first lesson, with an instrument on light, pressure and sound), the rows of
 its science articles and the sections before and after. A science article: one page in one shape, with its pictures,
 "See it now", the Atlas entries, the words used, the way on and its sources (UXS-007). V1 holds eleven science sections,
@@ -546,6 +546,7 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.29 · 2026-12-28 · §surfaces/science: the landing's introduction is a reviewed record of the content (UXS-007).
 - v0.28 · 2026-12-27 · `/contents` is removed: each section's own way in, search and the sitemap do its job.
 - v0.27 · 2026-12-27 · §surfaces/science: the landing as an introduction, the tree of sections and science articles
   on every Science page, `/science/glossary`; §navigation, §url-structure (UXS-007).
