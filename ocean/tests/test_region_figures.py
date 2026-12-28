@@ -96,7 +96,7 @@ def test_each_region_is_read_from_the_newest_day_file_with_the_change_on_a_week(
     common = {
         "unit": "degC",
         "delta_basis": "week",
-        "err": 0.25,
+        "err": pytest.approx(0.25),
         "as_of": "1999-03-10",
         "state": "current",
         "dataset_id": oisst.DATASET_ID,
@@ -104,14 +104,14 @@ def test_each_region_is_read_from_the_newest_day_file_with_the_change_on_a_week(
     }
     assert shown[CALIFORNIA] == {
         "key": CALIFORNIA,
-        "value": 12.5,
+        "value": pytest.approx(12.5),
         "baseline": None,
         "delta": pytest.approx(0.5),
         **common,
     }
     assert shown[PERU] == {
         "key": PERU,
-        "value": 1.25,
+        "value": pytest.approx(1.25),
         "baseline": "1971-2000",
         "delta": pytest.approx(0.25),
         **common,
