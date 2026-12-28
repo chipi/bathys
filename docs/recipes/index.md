@@ -17,6 +17,7 @@ page; the skills in `.claude/skills/` are thin pointers to these recipes.
 | [House graphics](house-graphics.md) | Making an illustration in the house style with an image model, and recording how it was made |
 | [Maps](maps.md) | Drawing a map in code: the projection for each job, water as the figure, coastline, labels, lines and areas, what may never be mapped, and how a map is checked |
 | [Map plates](map-plates.md) | The atlas-style picture of one place: real sea-floor relief, depth tints, quiet land, placed labels, tapered arrows |
+| [Plate charts](plate-charts.md) | Charts in the plate's language: the time series, the depth diagram and the section |
 | [Picking pictures](picking-pictures.md) | Choosing a hero picture and a gallery: candidates, scores from a local vision model, the bar, the record |
 
 Still to write, each when the job is first done in the mock-up: adding images in bulk, adding a

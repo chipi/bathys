@@ -28,6 +28,19 @@ rendered picture, made once, recorded and shown like any other picture of ours.
 | Coast and names | Natural Earth 1:10m, public domain |
 | Never | An image model drawing a map; a withheld position; a political border; an invented feature |
 
+## Kinds of plate
+
+| Kind | What it is | What differs |
+|---|---|---|
+| Place plate | One archipelago, coast, basin, passage or polar region, about 950 px wide | The full plate as below |
+| Locator card | The small "where is it" map on an Atlas entry, about 440 px wide | A short kicker and the place's name only; one subject; a handful of towns; a small world inset with the area marked in red; no legend and no note |
+| World plate | The whole ocean, centred on the Pacific, as a rectangle from about 68° S to 78° N | Coarser relief; land contours every 1,000 m; no coast rings; ocean names only; one layer of fact (a belt, a field in classes, an area in the subject's red) |
+| Route plate | A migration or a voyage | The route as tapered arrows, one for each direction where both are travelled; the ends marked as subjects; the note says whether the route is a recorded track or schematic |
+| Sheet of small plates | The same area on several dates, two to a row | No labels beyond the first plate; a bold serif date over each; one legend and one note for the sheet; identical classes on every plate |
+
+A world inset on a card or a plate is a rectangle of land and sea with the plate's area as a red box, or a red ring
+when the area is too small to show as a box. Antarctica is left out of it.
+
 ## The plate, layer by layer
 
 Drawn in this order, bottom first.
@@ -115,6 +128,9 @@ lines of sources in small grey sans. A scale bar sits in a corner of the map on 
 - The subject is the only red thing.
 - Every arrow is tapered, in sea ink, fading in from its tail.
 - The note names each data source and says what is schematic.
+- On a sheet of small plates the classes and the frame are the same on every plate.
+- Sea ice and an ice sheet are told apart: sea ice white, the ice sheet a pale blue-grey with contours.
+- A name on a warm data layer carries a warm halo, on bare sea a cool one.
 - No withheld position appears.
 
 ## Troubleshooting

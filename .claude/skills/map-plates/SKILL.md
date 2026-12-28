@@ -31,3 +31,8 @@ Traps:
   before changing the plate.
 - Relief and coast data are fetched for the job and never put in the repository; only the finished picture is kept,
   as our own work, with its sources in its record.
+
+Kinds: a place plate; a locator card (about 440 px, the place's name, one subject, a world inset, no legend); a world
+plate (Pacific-centred rectangle, one layer of fact); a route plate (tapered arrows, one each way); a sheet of small
+plates (same area, several dates, same classes, a date over each). The recipe's "Kinds of plate" table has the
+differences. Charts that are not maps are `docs/recipes/plate-charts.md`.
