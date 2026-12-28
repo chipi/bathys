@@ -4,6 +4,7 @@ import {
 	articleAddress,
 	entryAddress,
 	featureAddress,
+	modelAddress,
 	sectionAddress,
 	storyAddress
 } from '#lib/address.ts';
@@ -19,6 +20,7 @@ import { featureArticles, firstLesson, scienceSections, type ScienceArticle } fr
 import { newestCards } from '../../routes/atlas/articles/cards.server';
 import { told } from '../../routes/stories/views.server';
 import { files, single } from './files';
+import { publishedModels } from './models';
 import { graphic, picture, STILL, type Graphic, type Picture } from './media';
 import { release } from './release';
 
@@ -279,6 +281,16 @@ function storyUses(u: Uses) {
 	}
 }
 
+// A model's still stands on its own page and in its asset's panel.
+function modelUses(u: Uses) {
+	const assets = content().kinds.get('asset');
+	for (const model of publishedModels()) {
+		u.use(model.still, page(model.full_name, modelAddress(model.id)));
+		const asset = assets?.get(model.id);
+		if (asset) u.use(model.still, page(asset.name, entryAddress('asset', asset.id)));
+	}
+}
+
 function citing(): { page: Page; sources: Source[] }[] {
 	const pieces: { page: Page; sources: Source[] }[] = [];
 	const add = (on: Page, sources: Source[] | undefined) => {
@@ -299,6 +311,9 @@ function citing(): { page: Page; sources: Source[] }[] {
 	for (const story of told()) add(page(story.title, storyAddress(story.id)), story.sources);
 	for (const article of features()) {
 		add(page(article.title, featureAddress(article.id)), article.sources);
+	}
+	for (const model of publishedModels()) {
+		add(page(model.full_name, modelAddress(model.id)), model.sources);
 	}
 	add(
 		page(PAGE_NAMES.glossary, '/science/glossary'),
@@ -345,6 +360,7 @@ export function manifests(): Manifests {
 	featureUses(u);
 	scienceUses(u);
 	storyUses(u);
+	modelUses(u);
 	const shown = [...u.found.values()].sort((a, b) => a.id.localeCompare(b.id, 'en'));
 	return { shown, sources: cited(), ownWork: shown.filter((one) => one.own) };
 }

@@ -9,6 +9,7 @@ export { here } from './here.ts';
 export { heatwave } from './heatwave.ts';
 export { home } from './home.ts';
 export { lens } from './lens.ts';
+export { model } from './model.ts';
 export { search } from './search.ts';
 export { science } from './science.ts';
 export { stories } from './stories.ts';

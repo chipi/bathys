@@ -139,6 +139,13 @@ export interface EntryView {
 		beats: { when: string; title: string; text: string }[];
 		note?: string;
 	};
+	// A research asset with a craft model has a Model view.
+	model?: {
+		href: string;
+		still?: { src: string; alt: string; credit: string };
+		line: string;
+		note: string;
+	};
 	missions: MissionRow[];
 	looseMissions: string[];
 	recorded: boolean;

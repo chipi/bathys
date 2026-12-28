@@ -27,6 +27,7 @@ import { content, type Content, type Entry } from '#lib/server/content.ts';
 import { featureArticles } from '#lib/server/editorial.ts';
 import { nearestView } from '#lib/globe/labels.ts';
 import { graphic, picture, type Graphic, type Picture } from '#lib/server/media.ts';
+import { panelModel } from '#lib/server/models.ts';
 import { release } from '#lib/server/release.ts';
 import { NO_ENTRY } from '#lib/strings/todo.ts';
 import { atlas, data, feature } from '#lib/strings/index.ts';
@@ -525,6 +526,7 @@ function viewOf(
 				beats,
 				note: entry.story.note
 			},
+			...(kind === 'asset' && panelModel(id) && { model: panelModel(id) }),
 			missions: rows,
 			looseMissions: [...new Set(loose)],
 			recorded,

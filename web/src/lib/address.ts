@@ -3,6 +3,15 @@ export function entryAddress(kind: string, id: string): string {
 	return `/atlas/${kind}/${id}`;
 }
 
+export function modelAddress(assetId: string): string {
+	return `${entryAddress('asset', assetId)}/model`;
+}
+
+// The geometry of a craft model, fetched by its stage alone.
+export function modelDataAddress(assetId: string): string {
+	return `/model/${assetId}.json`;
+}
+
 export function sectionAddress(id: string): string {
 	return `/science/${id}`;
 }

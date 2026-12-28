@@ -8,7 +8,7 @@
 	import { LENS, type LensSwitch } from '#lib/components/shell/lens.ts';
 	import { pageHref } from '#lib/components/shell/links.ts';
 	import Todo from '#lib/components/ui/Todo.svelte';
-	import { atlas } from '#lib/strings/index.ts';
+	import { atlas, model } from '#lib/strings/index.ts';
 	import DrawnTag from './DrawnTag.svelte';
 	import EntryMaps from './EntryMaps.svelte';
 	import LinkedEntries from './LinkedEntries.svelte';
@@ -49,6 +49,7 @@
 		(
 			[
 				['overview', 0, true],
+				['model', 0, !!entry.model],
 				['story', 0, !!entry.story],
 				['missions', count, count > 0],
 				['timeline', 0, !!timeline],
@@ -244,6 +245,37 @@
 		<LinkedEntries {links} />
 	</section>
 
+	{#if entry.model}
+		<!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
+		<section
+			id="section-model"
+			role="tabpanel"
+			aria-labelledby="tab-model"
+			hidden={hidden('model')}
+		>
+			{#if entry.model.still}
+				<figure class="cp-fig">
+					<a href={entry.model.href} data-sveltekit-replacestate="false" tabindex="-1">
+						<img
+							class="cp-img"
+							{...imageAttrs(entry.model.still.src, wide)}
+							src={entry.model.still.src}
+							alt={entry.model.still.alt}
+						/>
+					</a>
+					<figcaption class="stamp">{entry.model.still.credit}</figcaption>
+				</figure>
+			{/if}
+			<p class="cp-lede">{entry.model.line}</p>
+			<p class="stamp cp-ref">{entry.model.note}</p>
+			<p>
+				<a class="btn primary" href={entry.model.href} data-sveltekit-replacestate="false">
+					{model.open}
+				</a>
+			</p>
+		</section>
+	{/if}
+
 	{#if entry.story}
 		<!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
 		<section
@@ -416,6 +448,14 @@
 	}
 	.cp-note {
 		display: block;
+	}
+	/* Six tabs stand on one line of the 520px panel; on a narrower one the row wraps, none cut off. */
+	.cp-tabs {
+		flex-wrap: wrap;
+		gap: 2px;
+	}
+	.cp-tabs button {
+		padding-inline: 6px;
 	}
 	.cp-tabs button[aria-selected='false'] {
 		color: var(--muted);

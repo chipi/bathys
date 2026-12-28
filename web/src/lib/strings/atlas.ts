@@ -156,6 +156,7 @@ export const atlas = {
 		sectionsLabel: 'Sections of this entry',
 		tabs: {
 			overview: 'Overview',
+			model: 'Model',
 			story: 'Story',
 			missions: 'Missions',
 			timeline: 'Timeline',
