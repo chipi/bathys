@@ -1,0 +1,129 @@
+# Map plates
+
+## Why this exists
+
+A map plate is a finished picture of one place or one fact about a place, in the manner of a printed atlas plate:
+paper ground, the sea floor in relief, quiet land, few and careful labels. It serves an Atlas entry, a mission, a
+science article or a story. The style is fixed here so that every plate looks like a page of the same atlas, whoever
+makes it.
+
+The [maps recipe](maps.md) covers small maps drawn as live figures inside a page. This recipe covers the plate: a
+rendered picture, made once, recorded and shown like any other picture of ours.
+
+## Quick reference
+
+| Question | Answer |
+|---|---|
+| What is it for | One place, coast, basin, passage or polar region, and one point about it |
+| Shape | A straight-edged rectangle. Never a curved map edge |
+| Ground | Warm paper, `#f5f0e4`, with a little grain inside the map only |
+| Sea | Real relief: stepped blue tints by depth, hill shading of the sea floor, a soft line on every depth step |
+| Land | Paper-warm tint that deepens with height, hill shading, brown contour lines |
+| Coast | A dark hairline, with three faint rings in the water beside it |
+| Frame | A plain double line. Degree ticks and labels in the margin. No ruled black-and-white border |
+| Labels | Seas in spaced italic capitals; land in small sans capitals; towns with a dot; every label with a halo |
+| The subject | One red, `#c2452d`: an open ring and a bold serif name, with one small line of fact |
+| Movement | A tapered arrow in sea ink that fades in from its tail |
+| Relief and depths | NOAA ETOPO1, public domain |
+| Coast and names | Natural Earth 1:10m, public domain |
+| Never | An image model drawing a map; a withheld position; a political border; an invented feature |
+
+## The plate, layer by layer
+
+Drawn in this order, bottom first.
+
+1. **Paper.** `#f5f0e4` for the whole picture.
+2. **Sea tints.** Steps at 200, 500 and every 500 m to 6,000 m, then every 1,000 m. Colours run from `#e9f0ee` at the
+   surface through `#cbdde4` (1,000 m), `#adc7d7` (3,000 m), `#8caec6` (5,000 m) to `#385f87` (10,000 m),
+   interpolated between the named steps.
+3. **Sea-floor shading.** Light from the north-west at 45 degrees. It is strong on purpose: this is an ocean atlas,
+   and the structure of the floor is the picture. Darkening is held to about a quarter, lightening to about a
+   twelfth.
+4. **Depth lines.** One on every step, in `#567c98` at about a tenth strength, twice that at each 1,000 m, slightly
+   blurred. They are felt more than read.
+5. **Data, when the plate shows a measurement.** Drawn in classes with a legend, never as a continuous smear: a
+   temperature anomaly in six warm steps from `#f6e3c4` to `#96281f`; sea ice in white. The sea-floor shading stays
+   visible through it.
+6. **Graticule.** Hairlines at about an eighth strength, every 1, 2 or 5 degrees by the size of the area.
+7. **Coast rings.** Three thin rings at about 2.4, 5.2 and 8.6 px from the coast, in `#3f6788` at falling strength,
+   over a faint pale glow.
+8. **Land.** Tint from `#ece3cd` at the shore to `#d6be96` on the heights; hill shading; contour lines in `#80603e`,
+   every fifth one heavier. The interval is chosen so that an island shows its shape: 100 m for a small island,
+   250 m for a coast, 500 m for a mountain chain. An ice sheet is drawn pale with blue contours.
+9. **Coast line.** `#4a5358`, 0.7 px.
+10. **Movement and routes.**
+11. **Labels.**
+12. **Frame, ticks, scale bar, legend.**
+
+## Labels
+
+- Seas, gulfs, straits and oceans: serif italic capitals, letter-spaced by about a fifth of their size, in
+  `#2c4a66`, with a pale blue halo. 15 px for the plate's main sea, 10.5 to 12 px for the others.
+- Countries and islands: sans capitals, medium weight, lightly spaced, in `#4a463b`, with a paper halo.
+- Towns: a 2 px dot and the name in 9.5 px sans. Capes and small islands: 9 px serif italic.
+- The subject: an open red ring, the name in bold serif, and at most one line of fact under it in small sans.
+- Every label has a halo strong enough to read over the relief. A name that cannot be read is moved or left out.
+- Labels are placed where there is room, largest features first, and none touches another, the scale bar or an
+  arrow. Towns, bays and capes come from Natural Earth by rank; a plate carries as many as fit without crowding.
+- Nothing is labelled that the plate's point does not need or a reader would not look for.
+
+## Movement
+
+A flow or a route is a tapered arrow: a thin tail widening a little towards a swept head, following the curve of
+the passage. It is filled with the sea-name ink `#2c4a66`, clear at the tail and full at the head. Its width grows
+with the amount it stands for, gently: the largest is about three times the smallest. Its figure stands beside it
+in the same ink.
+
+An arrow drawn by hand along a passage is schematic, and the note under the plate says so. A solid block arrow, a
+red arrow and a white arrow are all wrong here: the first sits on top of the map, the second shouts, the third
+vanishes.
+
+## What may be drawn
+
+- A position comes from its Atlas entry or a named source, rounded as the entry rounds it. A position the content
+  withholds (a wreck, a grave, a nursery, a nesting or gathering place) is never drawn, and no plate helps to find
+  one.
+- Depths and heights are the data's. The note says that depths are generalised and that the plate is not a chart
+  for navigation.
+- A measurement names its product, its date and its baseline in the note.
+- No political borders. Country names are for orientation only.
+- Nothing is invented: no feature, name, route or number without a source.
+
+## Around the map
+
+Above: a kicker in small red capitals (the section and the region, or "Live sea" and the date), a serif title, and
+two or three lines that say the plate's one point. Below: the depth or data legend at the left, then one or two
+lines of sources in small grey sans. A scale bar sits in a corner of the map on a pale panel.
+
+## Steps
+
+1. Write the plate's point in one sentence, and list what is to be marked with the source of each.
+2. Choose the frame: the smallest rectangle that holds the point with sea around it. A region is plotted with
+   longitude scaled by the cosine of its middle latitude; a polar region is plotted from the pole with distance in
+   step with latitude, and the rectangle is filled to its corners.
+3. Fetch the relief for that rectangle and the coast and names; nothing fetched is put in the repository.
+4. Render the layers; place the subject, then the movement, then the labels.
+5. Look at the picture at full size and at phone width. Fix what collides, what cannot be read and what is empty.
+6. Someone other than the maker checks every position, name and figure against its source.
+7. The finished picture is recorded and stored like any picture of ours, as our own work under CC BY 4.0, with its
+   data sources in the record.
+
+## Verification
+
+- No curved edge, no ruled border, no label unreadable over the relief, no label on another.
+- The sea floor's structure is visible everywhere, including under a data layer.
+- The subject is the only red thing.
+- Every arrow is tapered, in sea ink, fading in from its tail.
+- The note names each data source and says what is schematic.
+- No withheld position appears.
+
+## Troubleshooting
+
+| What is seen | What to do |
+|---|---|
+| Islands look empty | Lower the contour interval until each island shows its shape |
+| The sea looks flat | The relief is too coarse for the area: fetch it at full resolution |
+| Lines in the water feel hard | Lower their strength before removing them; the rings beside the coast go first |
+| A data layer hides the sea floor | Lower its opacity until the shading shows through |
+| Too few names | Allow a lower rank of town and cape; add bays and straits by hand, with a source |
+| Names crowd the subject | Remove the nearest names; the subject wins |
