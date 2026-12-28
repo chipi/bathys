@@ -542,6 +542,12 @@ water can injure the lungs.
 The v0.3 decision record.
 BA-02 to BA-06 cite it as "the brief"; scope v0.4 amends it.
 
+**Brine rejection**
+As sea water freezes, the growing ice pushes most of the salt out
+into the water around it. That water becomes saltier and heavier, and
+can sink. Some salty water is caught in small pockets in the ice and
+drains out later.
+
 **Brooding coral**
 A coral that keeps its young inside its polyps while they grow.
 They develop there into larvae, young that can swim.
@@ -616,6 +622,11 @@ A page of cards under a row of kind tiles, with a panel that opens on a
 card: research assets, missions, organizations, places and species in
 the mock-up. One pattern for every Atlas kind; feature articles are the
 exception (owner, 2026-12-24; UXS-002).
+
+**Calving**
+Calving, for ice, is the breaking off of pieces from the edge of a
+glacier, an ice shelf or an iceberg. The large pieces that float
+away are icebergs.
 
 **Catalogue entry**
 One object's record in a catalogue, shown as its card and panel. The
@@ -809,6 +820,11 @@ may be drafted with a language model and is reviewed before it ships
 one source of any kind is enough and a primary source is preferred
 (D11).
 
+**Cyanobacteria**
+Cyanobacteria are bacteria that make their food from sunlight and
+give off oxygen. Some of the smallest drift in the sea in enormous
+numbers. See also: Great Oxidation Event, stromatolite.
+
 ---
 
 ### D
@@ -837,6 +853,11 @@ Illness caused by bubbles of gas that form in the body after the
 pressure on it falls. The bubbles come from gas that dissolved
 while the pressure was high, and the illness is also called the
 bends. It can cause joint pain, paralysis or death.
+
+**Dead zone**
+A dead zone is water, mostly near the bottom along a coast, with
+so little oxygen that many animals leave it or die. The shortage
+of oxygen is called hypoxia. See also: oxygen minimum zone.
 
 **Decibel**
 A unit for comparing how strong sounds are, in which 10 more means
@@ -967,6 +988,13 @@ called the sunlit zone. Almost all photosynthesis in the sea
 happens here. It is home to shallow coral reefs and to
 phytoplankton, which make about half of the oxygen produced on
 Earth each year. The zone is essential for fisheries.
+
+**Equatorial Undercurrent (Cromwell Current)**
+The Equatorial Undercurrent is a current below the surface of the
+Pacific that flows eastwards along the Equator. Where it meets the
+western Galápagos Islands, some of its cold water is forced up to
+the surface. It is also called the Cromwell Current, and in strong
+El Niño years it weakens greatly or even disappears.
 
 **Essay**
 A story form: a long illustrated piece read in sequence, linking
@@ -1104,6 +1132,12 @@ the local name of the coelacanth.
 An animal that feeds on plants or algae. On coral reefs,
 parrotfish, surgeonfish and sea urchins are important grazers.
 
+**Great Oxidation Event**
+The Great Oxidation Event is the first great rise of oxygen in the
+Earth’s air, which began about 2.4 billion years ago. Its exact
+dates, and how long oxygen took to stay, are still being studied.
+See also: cyanobacteria.
+
 **Grounded**
 A claim is grounded when it has at least one supporting evidence
 link (platform ADR-053): an observation or a cited source.
@@ -1114,6 +1148,11 @@ A story form: an ordered list of narrated episodes, each with timed
 stages that drive the interface (BA-02 §5, RFC-008). Also written
 "audio tour" in this package, which names the same thing. Not in V1;
 it comes after (D18).
+
+**Grounding line**
+The grounding line is the place where ice flowing off the land
+begins to float. On the land side the ice rests on rock or mud; on
+the sea side there is water underneath.
 
 **Guyot**
 A seamount with a fairly smooth, flat top. Some are old volcanic
@@ -1233,6 +1272,19 @@ the owner's own service with this glossary as fixed terms (ADR-002;
 BA-04 §12). Implementation uses Paraglide-js (Inlang ecosystem),
 consistent with the orrery.
 
+**Ice shelf**
+An ice shelf is a thick slab of floating ice joined to the coast, in
+most cases land ice that has flowed out over the sea. It is not the
+same as the much thinner sea ice that freezes from the sea each
+winter. Most of the world's ice shelves fringe Antarctica, where they
+are fed mainly by glaciers and snowfall.
+
+**Ice sheet**
+An ice sheet is a mass of glacier ice on land that covers more than
+50,000 square kilometres. Today there are two, on Greenland and
+Antarctica. Ice sheets build up from snow over thousands of years
+and spread slowly outwards under their own weight.
+
 **IDSSE (Institute of Deep-sea Science and Engineering)**
 Chinese Academy of Sciences institute, Sanya. Operates
 Fendouzhe and Deep Sea Warrior. China's primary deep-sea
@@ -1250,9 +1302,15 @@ joins. Its direction is files to rows; its rules are proposed (RFC-004;
 TA §contracts/curated-import).
 
 **Indonesian Throughflow**
-The current system funnelling warm Pacific water through the
-Indonesian Archipelago into the Indian Ocean. Directly
-responsible for the extreme biodiversity of Raja Ampat.
+The movement of water from the Pacific Ocean into the Indian Ocean
+through the seas and straits of Indonesia. It is the only pathway
+between ocean basins in the tropics, and it carries heat and fresh
+water from one ocean to the other.
+
+**Internal tide**
+A wave inside the sea that rises and falls in time with the tide,
+made where tidal currents run over a rough sea floor. As it dies
+away, its energy helps to mix warmer and colder water.
 
 **IOC-UNESCO (Intergovernmental Oceanographic Commission)**
 UN body for international ocean science cooperation. Hosts the
@@ -1369,6 +1427,13 @@ rays belong to one genus, a group of close relatives, called Mobula.
 **Mantle**
 The thick layer of hot rock inside the Earth, below the crust, which
 is the thin outer layer. The mantle is about 2,900 kilometres thick.
+
+**Marine corridor**
+A marine corridor is a stretch of sea that is managed so that
+living things can go on moving between places, often between
+protected areas. One in the eastern Pacific joins waters of
+Ecuador, Costa Rica, Colombia and Panama, whose governments set it
+up together in 2004.
 
 **Marine heatwave**
 A period when ocean temperature stays unusually warm for its
@@ -1555,6 +1620,12 @@ The owner's earlier project: a SvelteKit app that tells the story
 of spaceflight with 3D scenes. Bathys takes its stack, story
 mechanics and conventions from it, and cites its ADRs by number.
 
+**Oxygen minimum zone**
+An oxygen minimum zone is a layer at middle depths in the open
+ocean with far less dissolved oxygen than the water at the
+surface. Large ones lie in the eastern tropical oceans and the
+northern Indian Ocean. See also: dead zone.
+
 ---
 
 ### P
@@ -1671,6 +1742,12 @@ for structured ocean data only. See BA-04.
 A group of whales swimming close together. Among killer whales, a
 pod is usually a lasting family group, related through their
 mothers.
+
+**Polynya**
+A polynya is a lasting patch of open water among sea ice, where ice
+would be expected. Winds that push new ice away, or warmer water
+rising from below, can keep it open. Seals and penguins use polynyas
+to reach the air and the sea.
 
 **Polyp**
 A soft animal shaped like a bag, with one opening ringed by
@@ -1827,6 +1904,12 @@ Park protections. Atlas (people).
 The amount of salt dissolved in water. On average, seawater holds
 about 35 grams of salt in each kilogram.
 
+**Satellite altimetry**
+Satellite altimetry is measuring the height of the sea from space.
+A radar on a satellite times a signal that bounces off the water
+and back, and with the satellite’s own position this gives the
+height of the surface.
+
 **Saturation diving**
 Diving in which people stay under pressure long enough for their
 bodies to take up all the gas they can hold at that depth. The way
@@ -1924,6 +2007,11 @@ school.
 The three sentences near the top of a science article that a child can
 follow and that are still true (D60).
 
+**Sill**
+A low part of a ridge on the sea floor that separates one basin
+from another, or from the floor beside it. Water lying deeper than
+the sill cannot pass from one basin into the other.
+
 **Site story**
 A story form: a short narrated piece attached to one place in the
 Atlas (BA-02 §5).
@@ -2010,10 +2098,21 @@ sentences.
 The layering of water, with lighter water resting on heavier
 water. The stronger it is, the harder it is to mix the layers.
 
+**Stromatolite**
+A layered rock structure, often a dome or a cone, that builds up
+where mats of microbes shape how sediment settles. Some very old ones
+are among the earliest signs of life, although for others it is
+disputed whether living things made them.
+
 **Surface**
 One of the seven top-level areas of Bathys: Globe, Pulse, Stories,
 Atlas, Science, Lab, Data (BA-02 §2). V1 has six; the Lab comes after it
 (D44).
+
+**Sverdrup**
+A sverdrup, written Sv, is a flow of one million cubic metres of
+water every second. Oceanographers use it to say how strong a
+current is.
 
 **Swell**
 Regular, evenly spaced waves that have travelled away from the wind
@@ -2049,6 +2148,12 @@ A rendered global image of one variable for one date, draped on
 the globe. A day's map reaches the browser as one data file from a route and
 is coloured there; no picture tiles are made per day (D95; BA-04 §14.3).
 
+**Thermal expansion**
+Thermal expansion is the swelling of water as it warms, so that the
+same water takes up more room. Together with ice from the land
+reaching the sea, it is one of the two main reasons sea level is
+rising.
+
 **Thermocline**
 A layer where temperature falls quickly with depth, between warm
 mixed water and cold deep water. It bends sound and slows mixing.
@@ -2077,6 +2182,11 @@ A theoretical model of a body tissue with a specific rate of
 gas uptake and release. Bühlmann ZHL-16C uses 16 compartments
 with half-times from 4 to 635 minutes. Shown as vertical bars
 in the Bathys decompression simulator.
+
+**Tidewater glacier**
+A tidewater glacier is a glacier that flows all the way into the
+sea. Its front reaches well below the water, and icebergs break off
+it.
 
 **TMAO**
 Trimethylamine oxide, a small molecule that helps proteins keep
@@ -2236,6 +2346,24 @@ coral uses, and they give many corals their colour.
 
 ## Changelog
 
+- v0.15 · 2026-12-28 · Glossary, as `content/glossary.json`: added Cyanobacteria, Dead zone,
+  Great Oxidation Event, Oxygen minimum zone and Sverdrup, from the sources in
+  `docs/research/2026-12-28-climate-articles-b.md`, reviewed in
+  `docs/research/2026-12-28-climate-articles-b-review.md`.
+- v0.15 · 2026-12-28 · Glossary, as `content/glossary.json`: added Brine rejection, Ice shelf and
+  Polynya, after their review.
+- v0.15 · 2026-12-28 · Glossary, as `content/glossary.json`: added Stromatolite, from the sources
+  in the origins and ice stories pack (`docs/research/2026-12-28-stories-origins-and-ice.md`), not
+  yet reviewed.
+- v0.15 · 2026-12-28 · Glossary, as `content/glossary.json`: added Calving, Grounding line, Ice
+  sheet, Satellite altimetry, Thermal expansion and Tidewater glacier, from the sources in the
+  climate articles pack (`docs/research/2026-12-28-climate-articles-a.md`), not yet reviewed.
+- v0.15 · 2026-12-28 · Glossary, as `content/glossary.json`: added Indonesian Throughflow,
+  Internal tide and Sill, from the sources in the Indonesian seas regions pack
+  (`docs/research/2026-12-28-regions-batch-3-indonesian-seas.md`), not yet reviewed.
+- v0.15 · 2026-12-28 · Glossary, as `content/glossary.json`: added Equatorial Undercurrent
+  (Cromwell Current) and Marine corridor, from the sources in the eastern Pacific regions pack
+  (`docs/research/2026-12-28-regions-batch-1-eastern-pacific.md`), not yet reviewed.
 - v0.15 · 2026-12-27 · Glossary, batch 8, as `content/glossary.json`, after its review
   (`docs/research/2026-12-27-glossary-review-8.md`): added Baleen, Core, Decibel, Glider, Mantle,
   Ocean trench, Radiocarbon, Shipworm, Swell, Tectonic plate, Tether and Westerlies; reworded
