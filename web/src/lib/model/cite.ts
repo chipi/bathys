@@ -1,4 +1,4 @@
-// Citations in words: the source's short name, the page, and what was taken from it.
+// Citations in words: a source's short name and its pages.
 import type { Citation, Source } from './types.ts';
 
 export function citer(sources: Source[]) {
@@ -8,17 +8,19 @@ export function citer(sources: Source[]) {
 		if (!found) throw new Error(`model: no source '${key}'`);
 		return found.short;
 	};
-	const one = ({ key, page, what }: Citation) =>
-		`${short(key)}${page ? `, ${page}` : ''}${what ? ` (${what})` : ''}`;
-	// Several pages of one source read as one entry.
-	const list = (citations: Citation[]) => {
+	// Several pages of one source read as one entry: its short name and the pages, no more.
+	const grouped = (citations: Citation[]) => {
 		const pages = new Map<string, Set<string>>();
 		for (const { key, page } of citations) {
 			const held = pages.get(key) ?? new Set<string>();
 			if (page) held.add(page);
 			pages.set(key, held);
 		}
-		return [...pages].map(([key, held]) => [short(key), ...held].join(', ')).join('; ');
+		return [...pages].map(([id, held]) => ({ id, text: [short(id), ...held].join(', ') }));
 	};
-	return { list, all: (citations: Citation[]) => citations.map(one).join('; ') };
+	const list = (citations: Citation[]) =>
+		grouped(citations)
+			.map(({ text }) => text)
+			.join('; ');
+	return { grouped, list };
 }

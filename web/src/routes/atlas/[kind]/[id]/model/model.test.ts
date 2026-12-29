@@ -11,6 +11,8 @@ import type { ModelFile } from '#lib/model/types.ts';
 import { entryView } from '../../../views.server.ts';
 import { entries, load } from './+page.server';
 import Page from './+page@.svelte';
+import * as sources from './sources/+page.server';
+import Sources from './sources/+page@.svelte';
 
 const SAMPLE = join(REPO, 'sample', 'content');
 const models: ModelFile[] = readdirSync(join(SAMPLE, 'model')).map((file) =>
@@ -61,7 +63,7 @@ describe('the model page', () => {
 		await expect(loaded(models[0].id, 'place')).rejects.toMatchObject({ status: 404 });
 	});
 
-	it('holds the still, the disclosure, the main parts and every source without a script, and no parts list', async () => {
+	it('holds the still, the disclosure, the main parts and a line to the sources without a script, and no list of either', async () => {
 		for (const model of models) {
 			const data = await loaded(model.id);
 			const html = render(Page, { props: { data } as never }).body;
@@ -69,7 +71,11 @@ describe('the model page', () => {
 			expect(html).toContain('data-state="still"');
 			expect(html).toContain(text(model.disclosure.note));
 			expect(html).toContain(text(model.disclosure.about_title));
-			for (const source of model.sources) expect(html).toContain(`href="${source.url}"`);
+			// One quiet line where the list was.
+			const to = `/atlas/asset/${model.id}/model/sources`;
+			expect(html).toContain(`href="${to}"`);
+			expect(html).toContain(`Sources (${model.sources.length})`);
+			for (const source of model.sources) expect(html).not.toContain(`href="${source.url}"`);
 			expect(html).not.toMatch(/\{(modelled|measured|seen|drawn|unknown|maker)\}/);
 			expect(html).not.toContain('mv-parts');
 			expect(html).not.toContain('id="part-');
@@ -82,6 +88,32 @@ describe('the model page', () => {
 				if (main) expect(html).toContain(text(part.does));
 			}
 		}
+	});
+});
+
+describe('the sources page', () => {
+	it('lists every source under its own anchor, leads back to the model and is made for no other', async () => {
+		expect((await sources.entries()).map(({ id }) => id).sort()).toEqual(
+			models.map((m) => m.id).sort()
+		);
+		for (const model of models) {
+			const data = await sources.load({
+				params: { kind: 'asset', id: model.id }
+			} as Parameters<typeof sources.load>[0]);
+			const html = render(Sources, { props: { data } as never }).body;
+
+			expect(html).toContain(`href="/atlas/asset/${model.id}/model"`);
+			for (const source of model.sources) {
+				expect(html).toContain(`id="src-${source.id}"`);
+				expect(html).toContain(`href="${source.url}"`);
+				expect(html).toContain(text(source.label));
+			}
+		}
+		expect(() =>
+			sources.load({ params: { kind: 'asset', id: 'no-such' } } as Parameters<
+				typeof sources.load
+			>[0])
+		).toThrowError(expect.objectContaining({ status: 404 }));
 	});
 });
 
@@ -124,11 +156,13 @@ describe('a release', () => {
 		const route = await import('./+page.server');
 		const data = await import('../../../../model/[id].json/+server');
 		const server = await import('#lib/server/models.ts');
+		const listed = await import('./sources/+page.server');
 		const { manifests } = await import('#lib/server/manifests.ts');
 		const ids = others.map((model) => model.id);
 
 		expect((await route.entries()).map(({ id }) => id)).toEqual(ids);
 		expect((await data.entries()).map(({ id }) => id)).toEqual(ids);
+		expect((await listed.entries()).map(({ id }) => id)).toEqual(ids);
 		expect(server.panelModel(held.id)).toBeUndefined();
 		expect(() =>
 			route.load({ params: { kind: 'asset', id: held.id } } as Parameters<typeof load>[0])

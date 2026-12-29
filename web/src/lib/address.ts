@@ -7,6 +7,15 @@ export function modelAddress(assetId: string): string {
 	return `${entryAddress('asset', assetId)}/model`;
 }
 
+export function modelSourcesAddress(assetId: string): string {
+	return `${modelAddress(assetId)}/sources`;
+}
+
+// The id of one source's entry on that page.
+export function sourceAnchor(sourceId: string): string {
+	return `src-${sourceId}`;
+}
+
 // The geometry of a craft model, fetched by its stage alone.
 export function modelDataAddress(assetId: string): string {
 	return `/model/${assetId}.json`;

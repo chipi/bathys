@@ -7,7 +7,7 @@
 	import PartsList from '#lib/components/model/PartsList.svelte';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import Cite from '#lib/components/ui/Cite.svelte';
-	import { modelAddress, modelDataAddress } from '#lib/address.ts';
+	import { modelAddress, modelDataAddress, modelSourcesAddress } from '#lib/address.ts';
 	import { model as words } from '#lib/strings/model.ts';
 	import type { PageData } from './$types';
 
@@ -97,7 +97,7 @@
 	</div>
 
 	{#snippet chosen()}
-		<PartCard part={part!} onclose={close} />
+		<PartCard modelId={view.id} part={part!} onclose={close} />
 	{/snippet}
 
 	<!-- With no model drawn there is no part to choose: the main ones are named in words. -->
@@ -121,7 +121,8 @@
 		paragraphs={view.about}
 		invented={view.invented}
 		finishes={view.finishes}
-		sources={view.sources}
+		sources={view.sources.length}
+		sourcesHref={modelSourcesAddress(view.id)}
 	/>
 	<Cite title={view.fullName} path={modelAddress(view.id)} date={view.reviewed} />
 </main>

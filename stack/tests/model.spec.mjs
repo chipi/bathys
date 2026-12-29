@@ -276,7 +276,12 @@ for (const model of models) {
     if (await still.count()) await expect(still).toBeVisible();
     await expect(page.getByRole('heading', { name: model.disclosure.about_title })).toBeVisible();
     await expect(page.getByText(model.disclosure.note)).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Sources' })).toBeVisible();
+    // The list is a link away, and the link needs no script and no 3D.
+    await expect(page.getByRole('heading', { name: 'Sources' })).toHaveCount(0);
+    await page.getByRole('link', { name: `Sources (${model.sources.length})` }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Sources' })).toBeVisible();
+    await expect(page.locator('li[id^="src-"]')).toHaveCount(model.sources.length);
+    await page.goBack();
     await expect(page.locator('.mv-parts')).toHaveCount(0);
     // The main parts in words, at most a dozen.
     const terms = page.locator('.mv-summary dt');
@@ -287,6 +292,35 @@ for (const model of models) {
     await expect(page.locator('.mv-state')).toContainText('WebGL 2');
     expect(seen.engine).toEqual([]);
     expect(seen.addresses.filter((url) => url.endsWith(`/model/${model.id}.json`))).toEqual([]);
+  });
+
+  test(`${model.id}: a part's source opens by keyboard at its entry, and the model keeps its state`, async ({ page, context }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(address(model));
+    await ready(page);
+    const order = ordered(model);
+    const at = order.findIndex((part) => part.citations.length);
+    await stage(page).focus();
+    await page.keyboard.press('Home');
+    for (let i = 0; i < at; i++) await page.keyboard.press('ArrowRight');
+    await page.getByRole('button', { name: 'Colour by confidence' }).click();
+    await frames(page);
+    const camera = await page.locator('.mv-host').getAttribute('data-camera');
+
+    const source = model.sources.find((one) => one.id === order[at].citations[0].key);
+    const link = card(page).getByRole('link', { name: new RegExp(source.short.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) }).first();
+    await link.focus();
+    const opened = context.waitForEvent('page');
+    await page.keyboard.press('Enter');
+    const sources = await opened;
+    await sources.waitForLoadState();
+
+    expect(new URL(sources.url()).pathname).toBe(`${address(model)}/sources`);
+    await expect(sources.locator(`[id="src-${source.id}"]:target`)).toContainText(source.short);
+    await sources.close();
+    await expect(card(page).getByRole('heading')).toHaveText(order[at].name);
+    await expect(page.getByRole('button', { name: 'Colour by confidence' })).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.locator('.mv-host').getAttribute('data-camera')).toBe(camera);
   });
 
   test(`${model.id}: a reader is shown no parts list`, async ({ page }) => {

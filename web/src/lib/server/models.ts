@@ -146,8 +146,8 @@ function partViews(model: ModelFile): { system: string; view: PartView }[] {
 			partOf: names.get(part.parent),
 			madeWith: model.parts.filter((other) => other.parent === part.id).length,
 			reason: part.modelled ? undefined : part.reason,
-			doesSources: part.does_citations?.length ? cite.all(part.does_citations) : undefined,
-			sizeSources: part.citations.length ? cite.all(part.citations) : undefined,
+			doesSources: part.does_citations?.length ? cite.grouped(part.does_citations) : undefined,
+			sizeSources: part.citations.length ? cite.grouped(part.citations) : undefined,
 			listSources: part.citations.length
 				? cite.list([...part.citations, ...(part.does_citations ?? [])])
 				: undefined,

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import type { Source } from '#lib/model/types.ts';
 	import { model as words } from '#lib/strings/model.ts';
 
 	interface Props {
@@ -7,10 +6,12 @@
 		paragraphs: string[];
 		invented: string;
 		finishes: { evidence: string; names: string[] }[];
-		sources: Source[];
+		// How many sources there are, and the page that lists them.
+		sources: number;
+		sourcesHref: string;
 	}
 
-	let { title, paragraphs, invented, finishes, sources }: Props = $props();
+	let { title, paragraphs, invented, finishes, sources, sourcesHref }: Props = $props();
 </script>
 
 <section aria-labelledby="about-heading">
@@ -25,23 +26,7 @@
 	</ul>
 </section>
 
-<section aria-labelledby="sources-heading">
-	<h2 id="sources-heading">{words.sources}</h2>
-	<ol>
-		{#each sources as source (source.id)}
-			<li>
-				<strong>{source.short}.</strong>
-				{source.label}
-				<a
-					href={source.url}
-					target="_blank"
-					rel="noopener noreferrer external"
-					aria-label={words.open_source(source.short)}>↗</a
-				>
-			</li>
-		{/each}
-	</ol>
-</section>
+<p class="stamp mv-sources-link"><a href={sourcesHref}>{words.sourcesCount(sources)}</a></p>
 
 <style>
 	section {
@@ -55,8 +40,11 @@
 		margin-block: 16px 8px;
 		font-size: 1.05rem;
 	}
-	ul,
-	ol {
+	.mv-sources-link {
+		color: var(--muted);
+		font-size: 0.75rem;
+	}
+	ul {
 		padding-inline-start: 1.4em;
 		margin: 0;
 	}

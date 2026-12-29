@@ -256,6 +256,12 @@ export interface ModelFile extends SceneData {
 	principal: string[];
 }
 
+/** One source as a part's card names it. */
+export interface Cited {
+	id: string;
+	text: string;
+}
+
 export interface PartView {
 	id: string;
 	name: string;
@@ -271,8 +277,8 @@ export interface PartView {
 	partOf?: string;
 	madeWith: number;
 	reason?: string;
-	doesSources?: string;
-	sizeSources?: string;
+	doesSources?: Cited[];
+	sizeSources?: Cited[];
 	// The same citations, one entry to a source, as the list shows them.
 	listSources?: string;
 	accuracy: string;

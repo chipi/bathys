@@ -1,9 +1,16 @@
 <script lang="ts">
-	import type { PartView } from '#lib/model/types.ts';
+	import { modelSourcesAddress, sourceAnchor } from '#lib/address.ts';
+	import type { Cited, PartView } from '#lib/model/types.ts';
 	import { CONFIDENCE_COLOURS } from '#lib/model/confidence.ts';
 	import { model as words } from '#lib/strings/model.ts';
 
-	let { part, onclose }: { part: PartView; onclose: () => void } = $props();
+	interface Props {
+		modelId: string;
+		part: PartView;
+		onclose: () => void;
+	}
+
+	let { modelId, part, onclose }: Props = $props();
 
 	const card = words.card;
 	const rows = $derived(
@@ -18,6 +25,19 @@
 		].filter((row): row is string[] => !!row)
 	);
 </script>
+
+<!-- A source opens in a tab of its own: the model keeps its camera, its tint and the chosen part,
+     which a move to another page in this one would lose. -->
+{#snippet cited(sources: Cited[])}
+	{#each sources as source, index (source.id)}
+		{#if index};{/if}<a
+			href={`${modelSourcesAddress(modelId)}#${sourceAnchor(source.id)}`}
+			target="_blank"
+			rel="noopener"
+			aria-label={card.sourceLink(source.text)}>{source.text}</a
+		>
+	{/each}
+{/snippet}
 
 <aside class="mv-card" aria-label={card.label}>
 	<button type="button" class="mv-close" aria-label={card.close} onclick={onclose}>×</button>
@@ -38,8 +58,16 @@
 	</dl>
 	<details open>
 		<summary>{card.accuracyHeading}</summary>
-		<p>{part.doesSources ? card.does(part.doesSources) : card.doesReading}</p>
-		<p>{part.sizeSources ? card.sizeAndPlace(part.sizeSources) : card.noSizeSource}</p>
+		{#if part.doesSources}
+			<p>{card.does} {@render cited(part.doesSources)}</p>
+		{:else}
+			<p>{card.doesReading}</p>
+		{/if}
+		{#if part.sizeSources}
+			<p>{card.sizeAndPlace} {@render cited(part.sizeSources)}</p>
+		{:else}
+			<p>{card.noSizeSource}</p>
+		{/if}
 		<p>{card.accuracy(part.accuracy)}</p>
 		{#if part.note}<p>{part.note}</p>{/if}
 		{#if part.invented}<p>{card.invented(part.invented)}</p>{/if}

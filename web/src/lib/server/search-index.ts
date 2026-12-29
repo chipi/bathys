@@ -7,6 +7,7 @@ import {
 	entryAddress,
 	featureAddress,
 	modelAddress,
+	modelSourcesAddress,
 	sectionAddress,
 	storyAddress,
 	termAddress
@@ -268,6 +269,17 @@ function modelDocuments(): Document[] {
 	}));
 }
 
+// Every page a reader can reach is in the search, so a model's sources are too, by their title.
+function modelSourceDocuments(): Document[] {
+	return publishedModels().map((found) => ({
+		g: 'page',
+		t: model.sourcesPage.listName(found.full_name),
+		l: model.sources,
+		h: modelSourcesAddress(found.id),
+		passages: []
+	}));
+}
+
 // The pages that are no record's. An event's page is one shell for addresses that no record names.
 function pageDocuments(): Document[] {
 	const colophon = data.colophon;
@@ -324,6 +336,7 @@ export function documents(): Document[] {
 		...entryDocuments(),
 		...featureDocuments(),
 		...modelDocuments(),
+		...modelSourceDocuments(),
 		...storyDocuments(),
 		...sectionDocuments(),
 		...articleDocuments(),

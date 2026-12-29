@@ -61,9 +61,10 @@ export const model = {
 		reading: 'Our reading of the photographs.',
 		mount: 'Placed; mount not documented.',
 		accuracyHeading: 'Sources and accuracy',
-		does: (sources: string) => `What it does: ${sources}.`,
+		does: 'What it does:',
 		doesReading: 'What it does: our reading of the photographs.',
-		sizeAndPlace: (sources: string) => `Size and place: ${sources}.`,
+		sizeAndPlace: 'Size and place:',
+		sourceLink: (cited: string) => `${cited}, in the sources, opens in a new tab`,
 		noSizeSource: 'Size and place: no source gives them.',
 		accuracy: (text: string) => `Accuracy: ${text}.`,
 		invented: (list: string) => `Invented here: ${list}.`
@@ -72,6 +73,13 @@ export const model = {
 	finishes: 'Colours and finishes',
 	finishGroup: (evidence: string, names: string) => `${names}: ${evidence}.`,
 	sources: 'Sources',
+	sourcesCount: (count: number) => `Sources (${count})`,
+	sourcesPage: {
+		pageTitle: (name: string) => `${name}, sources of the model · Bathys`,
+		listName: (name: string) => `${name}, sources of the model`,
+		line: (name: string) => `What the model of ${name} was built from.`,
+		back: 'Back to the model'
+	},
 	open_source: (short: string) => `Open ${short}`,
 	size: {
 		notModelled: 'Not modelled',
