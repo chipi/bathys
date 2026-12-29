@@ -763,6 +763,12 @@ colonies, living tissue joins them.
 The share of the floor of a reef that living coral covers. Many
 counts, such as the worldwide ones, take only hard corals.
 
+**Coral garden**
+A coral garden is a place on the sea floor where corals of one or more
+kinds stand relatively close together. The corals can be sea fans,
+black corals or others, and the bottom can be hard rock or soft
+sediment.
+
 **Coral reef**
 A structure built up over a very long time from limestone left
 by hard corals, seaweeds and other small builders, and bound
@@ -1056,6 +1062,12 @@ deepest point in each of the world's five oceans. Used the
 Limiting Factor. Set the deepest manned dive record at 10,928m
 in Challenger Deep.
 
+**Fjord**
+A fjord is an arm of the sea, usually long and narrow, with steep
+sides, in a valley that a glacier dug and the sea later flooded. It
+often has a shallow lip of the sea floor, called a sill, near its
+mouth.
+
 **Flukes**
 The two halves of a whale's tail. Their shapes and marks help
 people tell one whale from another.
@@ -1077,6 +1089,11 @@ land. Its builders may be quite unlike the corals of today.
 **Freshness stamp**
 The "as of" date, product and version shown on every live number
 and chart. A number without one is a bug (BA-05 §8).
+
+**Freshwater lens**
+A layer of fresh water in the ground of a small island, floating on
+the salt water beneath. Rain fills it, and sea water washing over the
+island can spoil it.
 
 **Fringing reef**
 A coral reef that grows close along a shore. Some grow around
@@ -1183,6 +1200,11 @@ in Bathys as a historical educational comparison.
 **Hammerhead shark**
 A shark with a wide, flat head stretched out to both sides, with an
 eye at each end. Scientists call this head a cephalofoil.
+
+**Harmful algal bloom**
+A harmful algal bloom is a runaway growth of algae that has toxic or
+harmful effects. It can harm people, fish, shellfish, sea mammals and
+birds.
 
 **Hass, Hans**
 Austrian marine biologist and diving pioneer. Born 1919, died
@@ -1344,6 +1366,11 @@ water the types 1 to 9, and type I is the clearest.
 
 ### K
 
+**Kelp forest**
+A kelp forest is a dense stand of kelp, large brown algae that grow in
+cool coastal water. Kelp is not a plant: it holds on to rock with a
+root-like holdfast and reaches up towards the light.
+
 **Kind tile**
 One of the tiles at the top of a catalogue page, one per kind that has
 an entry, with a picture, the kind's name and its count.
@@ -1428,6 +1455,12 @@ rays belong to one genus, a group of close relatives, called Mobula.
 The thick layer of hot rock inside the Earth, below the crust, which
 is the thin outer layer. The mantle is about 2,900 kilometres thick.
 
+**Marae**
+A marae is a sacred ceremonial and social space found throughout
+Polynesia. In the Society Islands marae have developed into paved
+courtyards with a rectangular platform, called an ahu, at one end. The
+ancient ones there were most often built of volcanic stone or coral.
+
 **Marine corridor**
 A marine corridor is a stretch of sea that is managed so that
 living things can go on moving between places, often between
@@ -1463,6 +1496,18 @@ platform runs an MCP server; Bathys adds ocean tools to it only
 after that server and its tools move to the public platform. MCP
 comes last and the mock-up does not show it. Bathys's MCP explains, with
 citations and links; it does not export data (owner, 2026-12-23).
+
+**Meltwater plume**
+A meltwater plume is a rising stream of water that forms where
+meltwater from a glacier comes out into the sea below the surface. It
+drags some of the deeper sea water up with it.
+
+**Meltwater pulse**
+A meltwater pulse is a sudden, fast rise of the sea, caused by large
+amounts of water from melting ice sheets reaching the ocean. A study
+of corals drilled off Tahiti dated one such pulse to between about
+14,650 and 14,310 years ago. A later study of the same cores argues
+that it may have begun some 300 years earlier.
 
 **Mesopelagic zone**
 The ocean depth zone 200m–1,000m. The twilight zone. Home of the
@@ -1515,6 +1560,11 @@ screen, and V1 is everything it shows (owner, 2026-12-24), apart from
 what a later answer moves out or holds back (see: V1). The
 visual contracts are verified against it; BA-05 is not yet.
 
+**Monsoon**
+A wind that turns round with the seasons, blowing from one side for
+part of the year and from another for the rest. Over South Asia it
+brings heavy rain in summer.
+
 **Moodboard**
 The set of visual-direction picks that comes before the design
 tokens (BA-05 §3). The tokens wait on it.
@@ -1553,6 +1603,10 @@ well when it is not.
 Breathing gas mixture with more oxygen than air (21%), balance
 nitrogen. Common mixes: 32% and 36% O₂. Extends no-decompression
 limits at moderate depths. Supported in the Bathys simulator.
+
+**No-take zone**
+A part of the sea where nothing may be taken out, so fishing is banned
+there.
 
 **NOC (National Oceanography Centre)**
 UK's primary ocean research institution, Southampton. Operates
@@ -1611,7 +1665,8 @@ saying what it simplifies (D65, D66, D200).
 
 **Organization**
 An Atlas kind: an agency, institute, university, foundation,
-company or network that runs research assets or missions. A fleet
+company or network that runs research assets or missions, or a
+community body, one that represents a people or a community. A fleet
 is the list of assets on its organization's page, not a kind of its
 own.
 
@@ -1742,6 +1797,11 @@ for structured ocean data only. See BA-04.
 A group of whales swimming close together. Among killer whales, a
 pod is usually a lasting family group, related through their
 mothers.
+
+**Pole-and-line fishing**
+A way of catching tuna one at a time, with a pole and a line. In the
+Maldives the hook has no barb, and fishers throw small live fish into
+the sea to draw the tuna close to the boat.
 
 **Polynya**
 A polynya is a lasting patch of open water among sea ice, where ice
@@ -1973,6 +2033,11 @@ Metal-rich deposits on the deep seafloor, such as the lumps called
 manganese nodules. The nodules form over millions of years on the
 sediment of the abyssal plains.
 
+**Seagrass meadow**
+A wide stand of seagrasses, which are flowering plants that live in
+shallow sea water. Seagrass meadows grow on the coasts of every
+continent except Antarctica.
+
 **Seamount**
 A mountain that rises from the sea floor and stays under water; most
 are what is left of old volcanoes. The body that names sea floor
@@ -2073,6 +2138,13 @@ A build that carries one kind end to end to turn readings of the
 platform into measured facts (RFC-017). Its code is not thrown away: it is
 the first commit of the real app (D23).
 
+**Sponge ground**
+A sponge ground is a place on the sea floor where many sponges grow
+close together. Deep-sea sponge aggregations, which the OSPAR
+Commission lists as a threatened or declining habitat of the
+north-east Atlantic, are made mainly of two groups, glass sponges and
+demosponges.
+
 **Stand-in**
 Something shown in place of the real thing and labelled as such: the
 drawing of a kind on an entry with no photograph of the thing above 2,
@@ -2104,10 +2176,23 @@ where mats of microbes shape how sediment settles. Some very old ones
 are among the earliest signs of life, although for others it is
 disputed whether living things made them.
 
+**Subduction zone**
+A subduction zone is a boundary between two of the Earth’s plates
+where one goes down beneath the other. Where the plates are stuck and
+then move suddenly, there is an earthquake, and a big one under or
+near the sea can set off a tsunami.
+
 **Surface**
 One of the seven top-level areas of Bathys: Globe, Pulse, Stories,
 Atlas, Science, Lab, Data (BA-02 §2). V1 has six; the Lab comes after it
 (D44).
+
+**Surtseyan eruption**
+A Surtseyan eruption is a volcanic eruption through shallow water,
+where water gets into the crater and meets the rising magma. The
+volcano off Iceland that rose above the sea to become the island of
+Surtsey in the 1960s is an example. Jets of ash thrown up by such an
+eruption can look like cypress trees.
 
 **Sverdrup**
 A sverdrup, written Sv, is a flow of one million cubic metres of
@@ -2218,6 +2303,13 @@ deep technical diving to reduce nitrogen narcosis while
 controlling oxygen partial pressure. Supported in the Bathys
 decompression simulator.
 
+**Tsunami**
+A tsunami is a series of very long waves set off when a great mass of
+water is suddenly shifted, most often by an earthquake below or near
+the sea floor. It is hard to notice in deep water and grows higher as
+the water gets shallow. It is sometimes called a tidal wave, but it
+has nothing to do with the tides.
+
 ---
 
 ### U
@@ -2294,6 +2386,12 @@ through it, such as a boat or a swimming fish.
 The distance from one wave crest to the next. We see light of
 different wavelengths as different colours.
 
+**Wayfinding**
+Wayfinding is finding the way at sea without instruments, by watching
+the stars, the sun, the ocean swells and other signs of nature.
+Pacific Islanders crossed the open ocean this way, and a revival of
+the art is under way.
+
 **WDPA (World Database on Protected Areas)**
 Authoritative global database of marine and terrestrial
 protected areas. Joint UNEP-WCMC and IUCN project. Updated
@@ -2346,6 +2444,10 @@ coral uses, and they give many corals their colour.
 
 ## Changelog
 
+- v0.15 · 2026-12-29 · Glossary, as `content/glossary.json`: added Coral garden, Fjord,
+  Freshwater lens, Harmful algal bloom, Kelp forest, Marae, Meltwater plume, Meltwater pulse,
+  Monsoon, No-take zone, Pole-and-line fishing, Seagrass meadow, Sponge ground, Subduction zone,
+  Surtseyan eruption, Tsunami and Wayfinding. Organization names the community body.
 - v0.15 · 2026-12-28 · Glossary, as `content/glossary.json`: added Cyanobacteria, Dead zone,
   Great Oxidation Event, Oxygen minimum zone and Sverdrup, from the sources in
   `docs/research/2026-12-28-climate-articles-b.md`, reviewed in
