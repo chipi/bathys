@@ -44,27 +44,37 @@ export interface Graphic {
 export const mediaFile = (file: string): string =>
 	join(process.env.BATHYS_MEDIA_DIR || 'static/media', file);
 
-function found<T extends { file: string }>(
-	name: 'pictures' | 'graphics',
-	id: string
-): (T & { src: string | null }) | undefined {
-	const records = single<Record<string, T>>(name) ?? {};
-	if (!Object.hasOwn(records, id)) return undefined;
-	const record = records[id];
-	// Most pictures are not in the repository, so a record can stand without its file.
-	return { ...record, src: existsSync(mediaFile(record.file)) ? `/media/${record.file}` : null };
-}
+// Most pictures are not in the repository, so a record can stand without its file.
+const withSource = <T extends { file: string }>(record: T): T & { src: string | null } => ({
+	...record,
+	src: existsSync(mediaFile(record.file)) ? `/media/${record.file}` : null
+});
 
 // The one place a picture's terms are worded, so that every credit line says both halves of them.
+export function pictureOf(record: Picture): Picture & { src: string | null } {
+	const shown = withSource(record);
+	return record.licence_id === 'all-rights-reserved'
+		? { ...shown, licence: words.withPermission(shown.licence) }
+		: shown;
+}
+
+export const graphicOf = (record: Graphic) => withSource(record);
+
+// For many records at once, take the list and call the two above: outside a build every look at
+// the list reads the content folder through, to see whether a file was edited.
+function found<T extends { file: string }>(name: 'pictures' | 'graphics', id: string) {
+	const records = single<Record<string, T>>(name) ?? {};
+	return Object.hasOwn(records, id) ? records[id] : undefined;
+}
+
 export function picture(id: string): (Picture & { src: string | null }) | undefined {
 	const record = found<Picture>('pictures', id);
-	return record?.licence_id === 'all-rights-reserved'
-		? { ...record, licence: words.withPermission(record.licence) }
-		: record;
+	return record && pictureOf(record);
 }
 
 export function graphic(id: string): (Graphic & { src: string | null }) | undefined {
-	return found<Graphic>('graphics', id);
+	const record = found<Graphic>('graphics', id);
+	return record && graphicOf(record);
 }
 
 function from(url: string): string {

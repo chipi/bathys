@@ -21,7 +21,7 @@ import { newestCards } from '../../routes/atlas/articles/cards.server';
 import { told } from '../../routes/stories/views.server';
 import { files, single } from './files';
 import { publishedModels } from './models';
-import { graphic, picture, STILL, type Graphic, type Picture } from './media';
+import { graphicOf, pictureOf, STILL, type Graphic, type Picture } from './media';
 import { release } from './release';
 
 export interface Page {
@@ -105,7 +105,8 @@ function uses() {
 		let shown = found.get(at);
 		if (!shown) {
 			const from = at.split(':')[0] as Lookup;
-			const { src, ...record } = (from === 'pictures' ? picture(id!) : graphic(id!))!;
+			const { src, ...record } =
+				from === 'pictures' ? pictureOf(lists.pictures[id!]) : graphicOf(lists.graphics[id!]);
 			const own = from === 'graphics' || (record as Picture).own === true;
 			found.set(at, (shown = { id: id!, from, own, record, src, usedOn: [] }));
 		}
