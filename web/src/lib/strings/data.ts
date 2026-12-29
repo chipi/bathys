@@ -63,6 +63,8 @@ export const data = {
 			line: 'Bathys stands on other people’s pictures, data and software. Thank you to them.',
 			pictures: 'For pictures:',
 			data: 'For data and maps:',
+			relief: 'NOAA ETOPO1',
+			coast: 'Natural Earth',
 			software: 'The Globe is drawn by CesiumJS, under the',
 			licence: 'Apache License 2.0',
 			licenceUrl: 'https://github.com/CesiumGS/cesium/blob/main/LICENSE.md'
@@ -124,6 +126,7 @@ export const data = {
 		sections: {
 			charts: 'Profiles and charts',
 			diagrams: 'Diagrams',
+			maps: 'Maps',
 			illustrations: 'Generated illustrations',
 			renders: 'Renders',
 			writing: 'Writing',
@@ -152,6 +155,11 @@ export const data = {
 			name: 'Depth ladder',
 			what: 'Research assets at their depth',
 			made: 'Drawn by the page from their own data'
+		},
+		maps: {
+			name: 'Bathys maps',
+			what: 'Locator cards, place plates and sections',
+			made: 'Drawn by code from NOAA ETOPO1 relief and depths and from Natural Earth coasts and names.'
 		},
 		renders: {
 			name: 'Still picture of the Globe',

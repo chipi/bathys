@@ -146,9 +146,9 @@ function frame(id: string): Shot {
 	if (drawn && taken) throw new Error(`${id} is in graphics.json and in pictures.json`);
 	if (drawn) return { src: drawn.src, own: true, ...(drawn.focal && { focal: drawn.focal }) };
 	if (!taken) throw new Error(`no picture record ${id}`);
-	const { src, focal } = taken;
+	const { src, focal, map } = taken;
 	const credit = creditOf(taken);
-	return { src, ...(credit && { credit }), ...(focal && { focal }) };
+	return { src, ...(credit && { credit }), ...(focal && { focal }), ...(map && { map }) };
 }
 
 function row(article: ScienceArticle): Row {

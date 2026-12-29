@@ -99,7 +99,11 @@ function creditedTo(shown: Shown[]): string[] {
 // each dataset the Sources page lists.
 function dataFrom(): string[] {
 	const { gebco, nasa, eox, emodnet, osm } = globe.credits.names;
-	const maps = [gebco, nasa, eox, emodnet, osm.replace(/^© /, ''), 'Natural Earth'];
+	// The relief is named where a map drawn from it is shown.
+	const relief = manifests().shown.some(({ record }) => 'map' in record)
+		? [text.thanks.relief]
+		: [];
+	const maps = [gebco, nasa, eox, emodnet, osm.replace(/^© /, ''), text.thanks.coast, ...relief];
 	return [...new Set([...maps, ...sources().snapshot.map((dataset) => dataset.provider)])];
 }
 

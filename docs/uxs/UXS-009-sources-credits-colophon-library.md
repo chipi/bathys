@@ -146,7 +146,7 @@ A row stands in the table, and a citation under it, only for a source whose term
 | Region | Rule |
 |---|---|
 | Summary | The number of images and of sources, then: use of an agency's or institution's imagery does not imply its endorsement; trademarks belong to their owners. |
-| Thank you | Between the summary and the contents, at most 70 characters wide: a heading at 1.4rem, one sentence, then "For data and maps:" with the makers of the Globe's base map, Natural Earth, whose coastline the maps drawn by code stand on, and the provider of each listed dataset, a line naming CesiumJS as what draws the Globe with its licence as a link, and "For pictures:" with each name a listed picture by others is credited to, once, separated by middle dots. The names are read from the records, and none is typed for the page. It has no contents pill. |
+| Thank you | Between the summary and the contents, at most 70 characters wide: a heading at 1.4rem, one sentence, then "For data and maps:" with the makers of the Globe's base map, Natural Earth, whose coastline the maps drawn by code stand on, NOAA ETOPO1, whose relief the Bathys maps are drawn from, where a page shows one, and the provider of each listed dataset, a line naming CesiumJS as what draws the Globe with its licence as a link, and "For pictures:" with each name a listed picture by others is credited to, once, separated by middle dots. The names are read from the records, and none is typed for the page. It has no contents pill. |
 | Words and sources | Under Thank you and before the contents, in the same column and heading size: one paragraph saying that the texts are compared with the sentences the research notes record from their sources, that a passage too close to a source's wording is reworded and the change independently reviewed, and that the check covers the recorded sentences and not every page of every source. It has no contents pill. |
 | Section | One per source. Its stamp: the source's licence terms, then its host as a link marked ↗. |
 | Item | A thumbnail 96 by 64px, cropped to fill, radius 8px, 14px left of the text: the title in bold, the author, a stamp with the licence (a link where it has an address), "original ↗" and "changed:" with what was done, then "Used on" and every page as a link, 0.82rem `--muted`. |
@@ -159,8 +159,9 @@ A row stands in the table, and a citation under it, only for a source whose term
 | Region | Rule |
 |---|---|
 | Summary | Everything Bathys makes itself, and how, with links to Credits and the Library. |
-| Sections | Renders, Profiles and charts, Diagrams, Generated illustrations, Photographs, Writing, Fonts, Code, Contact, in that order, then What we measure. |
+| Sections | Renders, Profiles and charts, Diagrams, Maps, Generated illustrations, Photographs, Writing, Fonts, Code, Contact, in that order, then What we measure. |
 | Item | No thumbnail: the name in bold, what it is, how it was made in the stamp style, and "On" with up to eight pages as links, then "and n more pages". |
+| Maps | Where a page shows one, one item for the set: "Bathys maps", what they are, and a stamp saying they are drawn by code from NOAA ETOPO1 and Natural Earth, then the pages they stand on. |
 | Illustrations | One item for the set, not one per drawing: a name that carries the count ("39 illustrations for the Atlas"), a line saying what they are, and a stamp saying once that they are generated with an image model from written briefs and checked against reference photographs or descriptions, then where they are used. The count is of the drawings Credits lists under "Bathys illustrations", by the same rule. It prints no brief and no check note, and names no tool and no model (D49). The section's contents pill counts its items, not the drawings. |
 | Photographs | One item for the set: what it is, the terms of the photographer's own photographs in the stamp style (all rights reserved, shown with permission for Bathys only), and the pages they stand on. |
 | Writing | Says that text is drafted with a language model and passed by an independent scientific review, and that facts cite their sources (D102). It says plainly that the reviewer is an AI, not a person; no other page says it. |
@@ -248,7 +249,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 ## Changelog
 
 - v0.14 · 2026-12-29 · §Credits: the maps and sections Bathys draws from data stand under "Bathys maps", apart from
-  the illustrations (ADR-026). Not drawn in the mock-up.
+  the illustrations; NOAA ETOPO1 is thanked among the data and maps, and the Colophon says how the maps are drawn
+  (ADR-026). Not drawn in the mock-up.
 - v0.13 · 2026-12-28 · §Credits: Natural Earth is thanked among the data and maps.
 - v0.12 · 2026-12-28 · §Credits: how the texts are checked against their sources. Not drawn in the mock-up.
 - v0.11 · 2026-12-27 · Thanks on Credits; on the Colophon the reviewer named as an AI, only typefaces that are served, the illustrations counted as Credits lists them, and a Contact section; the Library's headings for books and for news. Not drawn in the mock-up.

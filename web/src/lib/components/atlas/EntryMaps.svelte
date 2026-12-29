@@ -10,15 +10,24 @@
 	let { maps }: Props = $props();
 
 	const words = atlas.panel;
+	const uid = $props.id();
 	// By address, so that a panel reused for another entry does not carry a failure over.
 	let failed = $state<Record<string, true>>({});
 </script>
 
-{#each maps as map, index (index)}
+{#each maps as map, index (`${map.src}|${map.alt}`)}
 	<figure class="cp-map">
 		{#if map.src && !failed[map.src]}
-			<a href={map.src} target="_blank" rel="noopener external">
+			<!-- Named by its own words and described by the alt, which runs to several sentences. -->
+			<a
+				href={map.src}
+				target="_blank"
+				rel="noopener external"
+				aria-label={words.mapFull}
+				aria-describedby="{uid}-{index}"
+			>
 				<img
+					id="{uid}-{index}"
 					{...imageAttrs(map.src, '(max-width: 599px) 100vw, 480px')}
 					src={map.src}
 					alt={map.alt}

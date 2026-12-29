@@ -67,6 +67,14 @@ function under(licence: string, about: Parameters<typeof item>[0]): Item[] {
 	return [item(about, [...on.values()])];
 }
 
+// The maps drawn from data, which are no generated illustrations.
+function maps(): Item[] {
+	const shown = manifests().shown.filter(({ record }) => 'map' in record);
+	if (!shown.length) return [];
+	const on = new Map(shown.flatMap((one) => one.usedOn.map((page) => [page.href, page])));
+	return [item(text.maps, [...on.values()])];
+}
+
 // The faces the site serves, read from the stylesheet that declares them. A face with no file of its
 // own is a stand-in cut from a system font, not a typeface of ours.
 function typefaces(): string[] {
@@ -109,6 +117,7 @@ export const load: PageServerLoad = () => {
 					: [])
 			]
 		},
+		{ id: 'maps', name: text.sections.maps, items: maps() },
 		{
 			id: 'generated-illustrations',
 			name: text.sections.illustrations,

@@ -54,6 +54,10 @@ describe('the map of an entry', () => {
 		expect(map).toContain(
 			`<a href="/media/${record.file}" target="_blank" rel="noopener external"`
 		);
+		// The link is named by its words and described by the picture's text.
+		expect(map).toContain(`aria-label="${words.mapFull}"`);
+		const described = map!.match(/aria-describedby="([^"]+)"/)![1];
+		expect(map).toContain(`<img id="${described}"`);
 		expect(map).toContain(`alt="${record.alt}"`);
 		expect(map).toContain(words.mapFull);
 		expect(map).toContain(record.caption);

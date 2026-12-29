@@ -8,6 +8,8 @@ export interface Shot {
 	credit?: Credit;
 	// A drawing of ours, by its record.
 	own?: true;
+	// A map of ours: its labels need the full size to be read.
+	map?: true;
 	focal?: [number, number];
 }
 
