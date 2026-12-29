@@ -2103,8 +2103,9 @@ manganese nodules. The nodules form over millions of years on the
 sediment of the abyssal plains.
 
 **Seafloor**
-The seafloor is the ground at the bottom of the sea. It has steep
-slopes, very flat plains, underwater mountains and deep trenches.
+The seafloor is the ground at the bottom of the sea. It has long
+slopes down from the continents, very flat plains, underwater
+mountains and deep trenches.
 
 **Seagrass meadow**
 A wide stand of seagrasses, which are flowering plants that live in
