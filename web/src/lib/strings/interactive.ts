@@ -80,18 +80,20 @@ export const interactive = {
 		pause: 'Pause',
 		replay: 'Play the weeks again',
 		line: 'the Peru coast, week by week',
+		highest: (value: string, date: string) => `Highest sampled week: ${value}, ${date}`,
 		coast: (value: string) => `Peru coast ${value}`,
 		degrees: (value: number) =>
 			`${value > 0 ? '+' : value < 0 ? '−' : ''}${Math.abs(value).toFixed(1)} °C`,
 		preliminary: '(preliminary)',
 		legend: 'Degrees cooler or warmer than usual',
-		cooler: 'Cooler, °C',
+		cooler: 'Cooler',
 		warmer: 'Warmer, °C',
 		usual: 'Uncoloured sea: within 1 °C of usual',
 		boxed: 'The dashed box is the stretch of coast whose figure is given',
 		equator: 'The dashed line is the Equator',
 		failed: 'The weekly maps could not be loaded. The picture and the sentences stand.',
-		evidence: (credit: string, last: string) => `${credit}. Days held to ${last}.`,
+		evidence: (credit: string, last: string) =>
+			`${credit}. Days held to ${last}. The edges of the colours are smoothed from a quarter-degree grid.`,
 		source: 'The dataset'
 	},
 	column: {

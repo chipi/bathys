@@ -11,9 +11,10 @@ vi.mock('$app/state', () => ({ page: { url: new URL('http://localhost/'), params
 interface Figure {
 	id: string;
 	title: string;
-	type: 'column' | 'section' | 'years';
+	type: 'column' | 'section' | 'years' | 'map';
 	to?: string;
 	seas?: { heading: string; says: { text: string }[] }[];
+	editions?: { heading: string; says: { text: string }[] }[];
 	stops?: { title: string; text: string; quote?: { text: string } }[];
 	items: { name: string; line: string; 'depth-m': number; 'on-floor'?: true }[];
 }
@@ -93,6 +94,16 @@ describe.skipIf(!figures.length)(`a figure's page on ${CONTENT}`, () => {
 		}
 	});
 
+	it('holds every sentence of a map’s editions without scripts, under the still', async () => {
+		for (const figure of figures.filter((f) => f.type === 'map')) {
+			const said = plain(await page(figure.id));
+			for (const edition of figure.editions!) {
+				expect(said).toContain(edition.heading);
+				for (const one of edition.says) expect(said).toContain(dated(one.text, figure.to!));
+			}
+		}
+	});
+
 	it.runIf(figures.some((figure) => figure.id === 'test-dive'))(
 		'tells a depth in metres first, with the account’s feet in brackets',
 		async () => {
@@ -154,7 +165,7 @@ describe('a release and a figure with no recorded review', () => {
 		'shows it while it is being written',
 		async () => {
 			const found = await as(false);
-			expect(found).toMatchObject({ pages: 4, card: 1, landing: 4, search: 4 });
+			expect(found).toMatchObject({ pages: 5, card: 1, landing: 5, search: 5 });
 			expect(found.cited).toBeGreaterThan(0);
 			expect(found.link).toBe('/science/figures/test-column');
 		},

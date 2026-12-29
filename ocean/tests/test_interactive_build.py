@@ -78,8 +78,9 @@ def test_a_frame_is_classed_and_drawn_from_the_north() -> None:
     assert box is not None
     frame = built.classes(day, box)
 
-    assert frame.shape == (136, 288)
-    assert (frame[0, 100], frame[-1, 100], frame[60, 100]) == (6, 2, 0)
+    # Two cells of a frame across each cell of the source.
+    assert frame.shape == (272, 576)
+    assert (frame[0, 200], frame[-1, 200], frame[120, 200]) == (6, 2, 0)
 
 
 def test_a_bundle_holds_the_series_the_frames_and_the_evidence_of_its_inputs(

@@ -7,6 +7,7 @@ without them, and without scripts, the still and the sentences stand. -->
 	import { imageAttrs } from '#lib/pictures.ts';
 	import { interactive } from '#lib/strings/index.ts';
 	import Controls from '../player/Player.svelte';
+	import CoastLine from './CoastLine.svelte';
 	import { player, type Player } from './play.ts';
 	import { across, COLOURS, down, pixels } from './timemap.ts';
 	import type { MapView } from './types.ts';
@@ -43,7 +44,6 @@ without them, and without scripts, the still and the sentences stand. -->
 	});
 	const index = $derived(Math.min(picked ?? weeks.length - 1, weeks.length - 1));
 	const week = $derived(weeks[index]);
-	const highest = $derived(Math.max(0, ...weeks.map((one) => one.value)));
 	const years = $derived(
 		weeks.flatMap((one, k) =>
 			k && one.date.slice(0, 4) === weeks[k - 1].date.slice(0, 4) ? [] : [k]
@@ -172,34 +172,37 @@ without them, and without scripts, the still and the sentences stand. -->
 	</div>
 	<div id="map-panel" role="tabpanel" aria-labelledby="edition-{shown.id}">
 		<div class="map-box" role="img" aria-label={figure.alt}>
-			{#if frame && grid}
-				{#if figure.under}<img src={figure.under} alt="" />{/if}
-				<canvas bind:this={canvas} width="1152" height="544"></canvas>
-				{#if figure.over}<img src={figure.over} alt="" />{/if}
-				<svg aria-hidden="true">
-					<line class="equator" x1="0" x2="100%" y1="{down(grid, 0)}%" y2="{down(grid, 0)}%" />
-					<rect
-						class="boxed"
-						x="{across(grid, figure.boxed.west)}%"
-						y="{down(grid, figure.boxed.north)}%"
-						width="{across(grid, figure.boxed.east) - across(grid, figure.boxed.west)}%"
-						height="{down(grid, figure.boxed.south) - down(grid, figure.boxed.north)}%"
+			<!-- The whole box on a wide screen; on a narrow one its eastern part, where the story is. -->
+			<div class="map-layers">
+				{#if frame && grid}
+					{#if figure.under}<img src={figure.under} alt="" />{/if}
+					<canvas bind:this={canvas} width="1152" height="544"></canvas>
+					{#if figure.over}<img src={figure.over} alt="" />{/if}
+					<svg aria-hidden="true">
+						<line class="equator" x1="0" x2="100%" y1="{down(grid, 0)}%" y2="{down(grid, 0)}%" />
+						<rect
+							class="boxed"
+							x="{across(grid, figure.boxed.west)}%"
+							y="{down(grid, figure.boxed.north)}%"
+							width="{across(grid, figure.boxed.east) - across(grid, figure.boxed.west)}%"
+							height="{down(grid, figure.boxed.south) - down(grid, figure.boxed.north)}%"
+						/>
+						{#each figure.names as name (name.text)}
+							<text class={name.kind} x="{across(grid, name.lon)}%" y="{down(grid, name.lat)}%">
+								{name.text}
+							</text>
+						{/each}
+					</svg>
+				{:else if figure.still.src}
+					<img
+						class="map-still"
+						{...imageAttrs(figure.still.src, '(min-width: 960px) 960px, 100vw')}
+						src={figure.still.src}
+						alt=""
+						loading="lazy"
 					/>
-					{#each figure.names as name (name.text)}
-						<text class={name.kind} x="{across(grid, name.lon)}%" y="{down(grid, name.lat)}%">
-							{name.text}
-						</text>
-					{/each}
-				</svg>
-			{:else if figure.still.src}
-				<img
-					class="map-still"
-					{...imageAttrs(figure.still.src, '(min-width: 960px) 960px, 100vw')}
-					src={figure.still.src}
-					alt=""
-					loading="lazy"
-				/>
-			{/if}
+				{/if}
+			</div>
 		</div>
 		<p class="map-state" role="status">{failed ? words.failed : ''}</p>
 
@@ -226,32 +229,33 @@ without them, and without scripts, the still and the sentences stand. -->
 
 		<div class={['map-controls', { waiting: !held }]}>
 			<p class="map-label">{words.line}</p>
-			<div class="map-player">
-				<Controls
-					skin="plate"
-					time={index}
-					length={Math.max(1, weeks.length - 1)}
-					stops={years}
-					stopNames={years.map((k) => weeks[k].date.slice(0, 4))}
-					profile={weeks.map((one, k) => [k, highest - one.value])}
-					clock={week?.date.slice(0, 4) ?? ''}
-					note={week ? words.degrees(week.value) : ''}
-					playing={still ? null : playing}
-					live={!!held}
-					names={{
-						time: words.week,
-						valueText: week ? `${day(week.date)}, ${words.coast(words.degrees(week.value))}` : '',
-						previous: words.previous,
-						next: words.next,
-						play: words.play,
-						pause: words.pause,
-						replay: words.replay
-					}}
-					onstep={(by) => seek(index + by)}
-					onseek={seek}
-					ontoggle={toggle}
-				/>
-			</div>
+			<CoastLine
+				{weeks}
+				{index}
+				live={!!held}
+				valueText={week ? `${day(week.date)}, ${words.coast(words.degrees(week.value))}` : ''}
+				onseek={seek}
+			/>
+			<Controls
+				skin="plate"
+				line={false}
+				time={index}
+				length={Math.max(1, weeks.length - 1)}
+				stops={years}
+				playing={still ? null : playing}
+				live={!!held}
+				names={{
+					time: words.editions,
+					valueText: '',
+					previous: words.previous,
+					next: words.next,
+					play: words.play,
+					pause: words.pause,
+					replay: words.replay
+				}}
+				onstep={(by) => seek(index + by)}
+				ontoggle={toggle}
+			/>
 		</div>
 	</div>
 
@@ -317,7 +321,12 @@ without them, and without scripts, the still and the sentences stand. -->
 		background: #e9f0ee;
 		overflow: hidden;
 	}
-	.map-box > * {
+	.map-layers {
+		position: absolute;
+		inset: 0 0 0 auto;
+		width: 100%;
+	}
+	.map-layers > * {
 		position: absolute;
 		inset: 0;
 		width: 100%;
@@ -419,9 +428,6 @@ without them, and without scripts, the still and the sentences stand. -->
 		text-align: right;
 		font: italic 400 0.8rem var(--serif);
 	}
-	.map-player {
-		min-height: 64px;
-	}
 	h2 {
 		font: 600 1.3rem/1.2 var(--serif);
 		margin: 14px 0 6px;
@@ -436,9 +442,16 @@ without them, and without scripts, the still and the sentences stand. -->
 		margin: 12px 0 0;
 		font-size: 0.8rem;
 	}
+	.map-legend > span {
+		white-space: nowrap;
+	}
+	/* The box from 116 degrees west to the coast: 48 of its 72 degrees. */
 	@media (max-width: 640px) {
-		.map-player {
-			min-height: 150px;
+		.map-box {
+			aspect-ratio: 48 / 34;
+		}
+		.map-layers {
+			width: 150%;
 		}
 		svg {
 			font-size: 8px;

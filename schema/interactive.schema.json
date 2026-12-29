@@ -1219,6 +1219,9 @@
                 },
                 "claim": {
                   "$ref": "bathys:interactive#/$defs/claim"
+                },
+                "source": {
+                  "$ref": "bathys:common#/$defs/text"
                 }
               }
             }

@@ -33,7 +33,7 @@ from . import climatology, dayfile, oisst, runs
 from .tables import ocean_evidence
 
 JOB = "oisst.interactive"
-METHOD_VERSION = "interactive-v2"
+METHOD_VERSION = "interactive-v3"
 #: The first day of the record; these figures alone read back to it.
 FIRST_DAY = date(1982, 1, 1)
 #: The rows and columns of a daily file: cell centres from 89.875 S and 0.125 E.
@@ -43,7 +43,10 @@ LON = 0.125 + 0.25 * np.arange(1440)
 #: usual, 1 to 3 cooler (1 the coolest), 4 to 9 warmer.
 COOL_EDGES = (-1.0, -2.0, -3.0)
 WARM_EDGES = (1.0, 2.0, 3.0, 4.0, 5.0, 6.0)
-#: The smoothing of a frame, in cells.
+#: How many cells of a frame stand across one cell of a source file, so that the edges of the
+#: classes run smooth; the values between cell centres are drawn straight from one to the next.
+FINE = 2
+#: The smoothing of a frame, in cells of the source.
 SMOOTHING = 1.1
 #: How far, in cells, the sea's values are carried under the land, so that no seam shows at a coast.
 UNDER_LAND = 5
@@ -132,7 +135,8 @@ def classes(field: np.ndarray, box: Map) -> np.ndarray:
     if empty.any() and not empty.all():
         away, (i, j) = ndimage.distance_transform_edt(empty, return_indices=True)
         part = np.where(empty & (away < UNDER_LAND), part[i, j], part)
-    smooth = ndimage.gaussian_filter(np.nan_to_num(part), SMOOTHING)
+    finer = ndimage.zoom(np.nan_to_num(part), FINE, order=1, grid_mode=True, mode="nearest")
+    smooth = ndimage.gaussian_filter(finer, SMOOTHING * FINE)
     out = np.zeros(smooth.shape, np.uint8)
     for k, edge in enumerate(COOL_EDGES):
         out[smooth <= edge] = len(COOL_EDGES) - k
@@ -277,6 +281,7 @@ def build(
     }
     if figure.map:
         method["smoothing-cells"] = SMOOTHING
+        method["cells-per-source-cell"] = FINE
         method["cool-edges"] = list(COOL_EDGES)
         method["warm-edges"] = list(WARM_EDGES)
     listed = [

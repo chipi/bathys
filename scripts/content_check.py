@@ -923,6 +923,8 @@ class Check:
             if edition["first"] > edition["last"]:
                 self.fault(where, f"{what}: its years are the wrong way round", "figure")
             for said in edition["says"]:
+                if "source" in said:
+                    self.listed_sources(where, what, [said["source"]], listed)
                 held = {said.get("claim", {}).get("value")}
                 for value in sorted(figures(DATED.sub(" ", said["text"])) - held):
                     self.fault(where, f"{what}: {value:g} is said and no claim holds it", "figure")

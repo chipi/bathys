@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.38 · 2026-12-29  
+> **Status** · v0.39 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -56,7 +56,7 @@ is the one the mock-up's page carries.
 | pulse | `/pulse` | 1 | PRD-002 | UXS-005 |
 | stories | `/stories` | 2 | PRD-003 | UXS-006 |
 | atlas | `/atlas` and below | 1 | PRD-004 | UXS-001, UXS-002, UXS-010, UXS-011, UXS-016 |
-| science | `/science` | 2 | PRD-005, PRD-008 | UXS-007, UXS-012, UXS-013, UXS-014, UXS-015 |
+| science | `/science` | 2 | PRD-005, PRD-008 | UXS-007, UXS-012, UXS-013, UXS-014, UXS-015, UXS-017 |
 | lab (after V1) | `/lab` | 1 | PRD-006 | UXS-008 |
 | data | `/data` | 3 | PRD-007 | UXS-009 |
 
@@ -560,6 +560,7 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.39 · 2026-12-29 · The map played week by week: §surface-map (UXS-017).
 - v0.38 · 2026-12-29 · The craft side by side (`/atlas/models`): §url-structure, §surface-map (UXS-016).
 - v0.37 · 2026-12-29 · The year chart's contract: §surface-map.
 - v0.36 · 2026-12-29 · A mission and a story may show a figure's card: §surfaces/science, §surface-map.

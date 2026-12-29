@@ -28,7 +28,8 @@
 			"h": "Part 1",
 			"ps": [
 				"A made-up paragraph, number 1."
-			]
+			],
+			"interactive": "test-map"
 		},
 		{
 			"h": "Part 2",
