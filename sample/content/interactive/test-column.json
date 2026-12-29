@@ -192,14 +192,14 @@
 			]
 		},
 		{
-			"depth-m": 4000,
+			"depth-m": 30,
 			"text": "Nothing made up lives here.",
 			"ref": {
-				"kind": "place",
-				"id": "test-reef"
+				"kind": "asset",
+				"id": "test-habitat"
 			},
 			"quoted": [
-				"A short description."
+				"30 m"
 			]
 		}
 	],

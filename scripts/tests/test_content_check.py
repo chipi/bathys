@@ -835,9 +835,9 @@ FIGURE_FAULTS = [
     (FIGURE, lambda d: d["items"].append(dict(d["items"][0])), "item name 'Test Fish' repeats"),
     (FIGURE, lambda d: d.update(still="no-such-picture"), "has no credit record"),
     (FIGURE, lambda d: d.update(id="test-other"), "differs from the file name"),
-    (FIGURE, lambda d: fish(d).update({"depth_m": 20}), "schema"),
-    (FIGURE, lambda d: d.pop("sources"), "schema"),
-    (FIGURE, lambda d: fish(d).pop("quoted"), "schema"),
+    (FIGURE, lambda d: fish(d).update({"depth_m": 20}), "test-column.json: schema: items/0"),
+    (FIGURE, lambda d: d.pop("sources"), "schema: (root): 'sources'"),
+    (FIGURE, lambda d: fish(d).pop("quoted"), "test-column.json: schema: items/0: 'quoted'"),
     ("place/test-reef.json", lambda d: d["facts"][0].update(value="35 m"), "does not hold '20 m'"),
     ("species/test-fish.json", lambda d: d["scientific_name"].update(value="Alius"), "not Alius"),
     (
@@ -886,3 +886,86 @@ def test_a_release_refuses_a_figure_that_quotes_a_withheld_piece(content: Path) 
     done = run(content)
     assert "quotes science-article/test-light, which a release withholds" in done.stdout
     assert "withholds" not in run(content, "--no-source-check").stdout
+
+
+def said_only_as(document: dict, value: str) -> None:
+    """Makes the reef say its depth one way only."""
+    document["facts"][0].update(value=value)
+
+
+def test_a_quote_is_not_the_tail_of_a_longer_figure(content: Path) -> None:
+    edit(content, "place/test-reef.json", lambda d: said_only_as(d, "2,320 m"))
+    done = run(content, "--no-source-check")
+    assert "item 'Test Reef': place/test-reef does not hold '20 m'" in done.stdout
+
+
+def test_a_quote_is_not_found_in_an_address(content: Path) -> None:
+    edit(
+        content,
+        "place/test-reef.json",
+        lambda d: d["sources"][0].update(url="https://example.org/77m"),
+    )
+    edit(content, FIGURE, lambda d: fish(d).update(ref=REEF, quoted=["77m"], line="x"))
+    done = run(content, "--no-source-check")
+    assert "place/test-reef does not hold '77m'" in done.stdout
+
+
+REEF = {"kind": "place", "id": "test-reef"}
+
+
+def test_a_figure_said_in_another_unit_is_not_quoted(content: Path) -> None:
+    edit(content, FIGURE, lambda d: fish(d).update(line="seen at 20 km"))
+    done = run(content, "--no-source-check")
+    assert "20 km is said and not quoted" in done.stdout
+
+
+@pytest.mark.parametrize(
+    "ref", [{"kind": "term", "id": "gl-reef"}, {"kind": "view", "id": "pulse"}]
+)
+def test_a_term_or_a_view_holds_no_words_to_quote(content: Path, ref: dict) -> None:
+    edit(
+        content, FIGURE, lambda d: fish(d).update({"ref": ref, "depth-m": 999, "quoted": ["999 m"]})
+    )
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1 and "is no piece whose words can be quoted" in done.stdout
+
+
+def test_a_fact_stands_at_a_depth_its_words_give(content: Path) -> None:
+    edit(content, FIGURE, lambda d: d["facts"][0].update({"depth-m": 50}))
+    done = run(content, "--no-source-check")
+    assert "the fact at 50 m: 50 m is not what its words say" in done.stdout
+
+
+def test_a_fact_may_stand_inside_a_span_its_words_give() -> None:
+    import content_check
+
+    assert content_check.within(4500, ["between 4,000 and 4,800 metres"])
+    assert not content_check.within(5000, ["between 4,000 and 4,800 metres"])
+
+
+def test_a_zone_begins_at_a_depth_its_words_give(content: Path) -> None:
+    edit(content, FIGURE, lambda d: d["zones"][1].update({"from-m": 900}))
+    done = run(content, "--no-source-check")
+    assert "the zone from 900 m: 900 m is not what its words say" in done.stdout
+
+
+def test_a_drawing_of_one_letter_names_nothing(content: Path) -> None:
+    edit(content, FIGURE, lambda d: fish(d)["drawing"].update(subject="a"))
+    done = run(content, "--no-source-check")
+    assert "does not name its subject" in done.stdout
+
+
+def test_a_still_is_no_map(content: Path) -> None:
+    edit(content, FIGURE, lambda d: d.update(still="test-locator-map"))
+    done = run(content, "--no-source-check")
+    assert "test-column.json: still names the map" in done.stdout
+
+
+def test_the_drawing_of_a_fact_is_held_like_any_other(content: Path) -> None:
+    edit(
+        content,
+        "interactive/test-column-short.json",
+        lambda d: d["facts"][0]["drawing"].update(subject="eel"),
+    )
+    done = run(content, "--no-source-check")
+    assert "the fact at 20 m: the record of plate-fish does not name its subject" in done.stdout

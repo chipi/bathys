@@ -38,6 +38,7 @@ DEPTH = re.compile(
     rf"(?:\s*(?:to more than|to about|to|and|–|-)\s*({NUMBER}))?"
     r"\s*(km|kilometres|metres|m)\b"
 )
+LENGTH = re.compile(rf"({NUMBER})\s*(km|kilometres|metres|m)\b")
 SENTENCE_END = re.compile(r"(?<=[.!?])[\"”’')]*\s+")
 QUOTES = ("\"'“‘", "\"'”’")
 SOURCED_VALUES = ("start_year", "end_year", "position", "scientific_name")
@@ -188,6 +189,78 @@ def placed_as_said(depth, placed, quoted):
     else:
         found = [end for span in spans for end in span]
     return any(abs(depth - value) < 1e-6 for value in found)
+
+
+# The fields of a piece whose words a page shows. A figure is quoted from these and from nothing else:
+# an address, an id or a source's label says nothing about the sea.
+TEXT_FIELDS = frozenset(
+    "about caption cases curio dek depthNote h head kicker label lede line list name note ps q "
+    "quote sensitive short text title value when where why years".split()
+)
+
+
+def shown_text(node, key=None):
+    if isinstance(node, str):
+        if key in TEXT_FIELDS:
+            yield node
+    elif isinstance(node, dict):
+        for name, value in node.items():
+            if name != "sources":
+                yield from shown_text(value, name)
+    elif isinstance(node, list):
+        for value in node:
+            yield from shown_text(value, key)
+
+
+def holds(text, words):
+    """Whether the words stand whole in the text: not the tail of a longer figure or word."""
+    before = r"(?<![^\W_])(?<!\d[.,])" if words[:1].isalnum() else ""
+    after = r"(?![^\W_])(?![.,]\d)" if words[-1:].isalnum() else ""
+    return re.search(before + re.escape(words) + after, text) is not None
+
+
+def measured(text):
+    """Where each figure of length starts in the text, with its value in metres and its unit."""
+    found = {}
+    for pattern in (DEPTH, LENGTH):
+        for match in pattern.finditer(text):
+            unit = match.group(match.lastindex)
+            scale = 1000 if unit.startswith("k") else 1
+            for group in range(1, match.lastindex):
+                if match.group(group):
+                    value = float(match.group(group).replace(",", "")) * scale
+                    found[match.start(group)] = value, "km" if scale > 1 else "m"
+    return found
+
+
+def lengths(quoted):
+    return {value for text in quoted for value, _ in measured(text).values()}
+
+
+def unquoted(said, quoted):
+    """The figures said that the quoted words do not give; a length is compared with its unit."""
+    held, long = figures(" ".join(quoted)), lengths(quoted)
+    for text in said:
+        units = measured(text)
+        for match in re.finditer(NUMBER, text):
+            value = float(match[0].replace(",", ""))
+            if match.start() in units:
+                metres, unit = units[match.start()]
+                if metres not in long:
+                    yield f"{value:g} {unit}" if value in held else f"{value:g}"
+            elif value not in held:
+                yield f"{value:g}"
+
+
+def within(depth, quoted):
+    """Whether a depth is a length the words give, or lies inside a span they give."""
+    return depth in lengths(quoted) or any(low <= depth <= high for low, high in depths(quoted))
+
+
+def names(text, subject):
+    """Whether the text names the subject as whole words, in one or many."""
+    found = rf"(?<![^\W_]){re.escape(folded(subject))}(?:e?s)?(?![^\W_])"
+    return len(subject) > 2 and re.search(found, folded(text)) is not None
 
 
 def sources_faults(entry):
@@ -676,9 +749,14 @@ class Check:
         for zone in document["zones"]:
             what = f"the zone from {zone['from-m']} m"
             self.quoted(where, what, zone, [zone["text"], zone.get("note", "")])
+            # The column begins at the surface, which no piece has to say.
+            if zone["from-m"] and zone["from-m"] not in lengths(zone["quoted"]):
+                self.depth_fault(where, what, zone["from-m"])
         for fact in document["facts"]:
             what = f"the fact at {fact['depth-m']} m"
             self.quoted(where, what, fact, [fact["text"]])
+            if not within(fact["depth-m"], fact["quoted"]):
+                self.depth_fault(where, what, fact["depth-m"])
             self.drawing(where, what, fact, fact["text"])
         floor = document["floor"]
         self.quoted(where, "the floor", floor, floor["text"])
@@ -694,27 +772,30 @@ class Check:
         """The words quoted are in the piece referred to, and every figure said is in them."""
         ref = part["ref"]
         self.ref(where, ref)
+        if ref["kind"] not in self.catalogue + self.written:
+            message = f"{what}: {ref['kind']}/{ref['id']} is no piece whose words can be quoted"
+            self.fault(where, message, "figure")
         found = self.entries.get((ref["kind"], ref["id"]))
         if found is None:
             return
-        text = list(prose(found))
+        text = list(shown_text(found))
         for words in part["quoted"]:
-            if not any(words in one for one in text):
+            if not any(holds(one, words) for one in text):
                 message = f"{what}: {ref['kind']}/{ref['id']} does not hold '{words}'"
                 self.fault(where, message, "figure")
-        if said:
-            held = figures(" ".join(part["quoted"]))
-            for value in sorted(figures(" ".join(said)) - held):
-                self.fault(where, f"{what}: {value:g} is said and not quoted", "figure")
+        for value in sorted(set(unquoted(said, part["quoted"]))):
+            self.fault(where, f"{what}: {value} is said and not quoted", "figure")
         withheld = not found.get("reviewed") or found.get("state") == "planned"
         if ref["kind"] in self.written and withheld:
             message = f"{what} quotes {ref['kind']}/{ref['id']}, which a release withholds"
             self.release(where, [("figure", message)])
 
+    def depth_fault(self, where, what, depth, how=""):
+        self.fault(where, f"{what}: {depth:g} m{how} is not what its words say", "figure")
+
     def depth(self, where, what, depth, placed, quoted):
         if not placed_as_said(depth, placed, quoted):
-            how = f", placed at the {placed}," if placed else ""
-            self.fault(where, f"{what}: {depth:g} m{how} is not what its words say", "figure")
+            self.depth_fault(where, what, depth, f", placed at the {placed}," if placed else "")
 
     def drawing(self, where, what, part, name):
         """A drawing is of the thing it stands beside: its record and the piece both name it."""
@@ -727,12 +808,12 @@ class Check:
         found = self.entries.get((part["ref"]["kind"], part["ref"]["id"]))
         if record is None or found is None:
             return
-        subject = folded(drawing["subject"])
+        subject = drawing["subject"]
         kept = " ".join(record.get(key, "") for key in ("name", "sci", "note", "look"))
-        if subject not in folded(kept):
+        if not names(kept, subject):
             message = f"{what}: the record of {drawing['graphic']} does not name its subject"
             self.fault(where, message, "figure")
-        if subject not in folded(" ".join([name, *prose(found)])):
+        if not names(" ".join([name, *prose(found)]), subject):
             message = f"{what}: the piece does not name the drawing's subject"
             self.fault(where, message, "figure")
         scientific = (found.get("scientific_name") or {}).get("value")
