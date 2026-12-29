@@ -3,7 +3,6 @@
 import { data as words } from '#lib/strings/data.ts';
 import type { Shown } from './manifests';
 import { PROVIDERS_TERMS, type Picture } from './media';
-import { publishedModels } from './models';
 
 export const ILLUSTRATIONS = 'bathys-illustrations';
 
@@ -19,7 +18,7 @@ export function sourceOf(shown: Shown): { id: string; name: string; rank: number
 	if ((shown.record as Partial<Picture>).map)
 		return { id: 'bathys-maps', name: text.maps, rank: 2 };
 	// A craft model's still is a render, not a generated illustration.
-	if (publishedModels().some((model) => model.still === shown.id)) {
+	if (shown.still) {
 		return { id: 'bathys-model-renders', name: text.modelRenders, rank: 2 };
 	}
 	if (!url) return { id: ILLUSTRATIONS, name: text.illustrations, rank: 2 };

@@ -9,7 +9,6 @@ import { single } from '#lib/server/files.ts';
 import { PROVIDERS_TERMS } from '#lib/server/media.ts';
 import { stories } from '#lib/server/editorial.ts';
 import { manifests, publishedArticles, type Page } from '#lib/server/manifests.ts';
-import { publishedModels } from '#lib/server/models.ts';
 import { atlas, data as words } from '#lib/strings/index.ts';
 import { readFileSync } from 'node:fs';
 import type { PageServerLoad } from './$types';
@@ -78,8 +77,7 @@ function maps(): Item[] {
 
 // The stills of the craft models, on the pages that show them.
 function modelRenders(): Item[] {
-	const stills = new Set(publishedModels().map((model) => model.still));
-	const shown = manifests().shown.filter((one) => stills.has(one.id));
+	const shown = manifests().shown.filter((one) => one.still);
 	if (!shown.length) return [];
 	const on = new Map(shown.flatMap((one) => one.usedOn.map((page) => [page.href, page])));
 	return [item(text.modelRenders, [...on.values()])];
