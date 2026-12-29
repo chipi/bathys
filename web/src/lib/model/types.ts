@@ -379,6 +379,7 @@ export interface ModelFile extends Omit<SceneData, 'apart' | 'how'> {
 	how?: HowPlan;
 	apart?: ApartPlan;
 	size?: Size;
+	lineup?: Lineup;
 	id: string;
 	name: string;
 	full_name: string;
@@ -386,6 +387,8 @@ export interface ModelFile extends Omit<SceneData, 'apart' | 'how'> {
 	configuration: string;
 	line: string;
 	still: string;
+	// The craft seen from its right, cut to its outline: what an outline turns into side by side.
+	side?: string;
 	reviewed: false | { on: string; file: string };
 	sources: Source[];
 	// `counts` asks the build for the number of parts known in each way; `about` holds no number of its own.
@@ -424,4 +427,15 @@ export interface PartView {
 	accuracy: string;
 	note?: string;
 	invented?: string;
+}
+
+/** What stands under a craft on the page that shows the craft side by side. */
+export interface Lineup {
+	length_m: number;
+	// "long" or "tall".
+	measure: string;
+	year: number;
+	depth_m: number;
+	depth_note: string;
+	citations: Citation[];
 }

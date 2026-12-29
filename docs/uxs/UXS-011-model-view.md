@@ -1,6 +1,6 @@
 # UXS-011 — The Model view
 
-> **Status** · Draft v0.9 · 2026-12-29  
+> **Status** · Draft v0.10 · 2026-12-29  
 > **Visual fidelity** · Verified against prototype (the built page, screenshots at 1440 and 390 wide, drawn by a
 > software renderer; no phone)  
 > **IA anchor** · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
@@ -181,6 +181,7 @@ not drawn says so and why. The close button is 44px square at the top corner.
 
 ## Changelog
 
+- v0.10 · 2026-12-29 · Under the views of a craft, a link to the craft side by side (UXS-016).
 - v0.9 · 2026-12-29 · The view of how a craft works, on a page of its own.
 - v0.8 · 2026-12-29 · The view of how big a craft is, on a page of its own.
 - v0.7 · 2026-12-29 · The view that takes the craft apart, on a page of its own.

@@ -1,5 +1,6 @@
 <!-- The views of one craft, as a row of words with a line under the one that is open. -->
 <script lang="ts">
+	import { lineUpAddress } from '#lib/address.ts';
 	import { model as words } from '#lib/strings/model.ts';
 
 	let { links }: { links: { label: string; href: string; open: boolean }[] } = $props();
@@ -14,6 +15,7 @@
 		{/each}
 	</nav>
 {/if}
+<p class="mv-all"><a href={lineUpAddress}>{words.lineUp.title}</a></p>
 
 <style>
 	.mv-views {
@@ -24,5 +26,14 @@
 	}
 	span {
 		border-block-end: 2px solid var(--accent);
+	}
+	.mv-all {
+		margin: 0 0 8px;
+		font-size: 0.85rem;
+	}
+	.mv-all a {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
 	}
 </style>

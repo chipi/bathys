@@ -29,6 +29,9 @@ export function sourceAnchor(sourceId: string): string {
 }
 
 // The geometry of a craft model, fetched by its stage alone.
+// Every craft that has a model, side by side at one scale.
+export const lineUpAddress = '/atlas/models';
+
 export function modelDataAddress(assetId: string): string {
 	return `/model/${assetId}.json`;
 }

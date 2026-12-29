@@ -11,6 +11,7 @@ import {
 	modelHowAddress,
 	modelSizeAddress,
 	modelSourcesAddress,
+	lineUpAddress,
 	figureAddress,
 	sectionAddress,
 	storyAddress,
@@ -367,6 +368,9 @@ function pageDocuments(): Document[] {
 		['/stories', storyWords.name, [storyWords.line]],
 		['/atlas', atlas.name, [atlas.line]],
 		['/atlas/articles', atlas.articles.title, [atlas.articles.line]],
+		...(publishedModels().length
+			? [[lineUpAddress, model.lineUp.title, [model.lineUp.line]] as [string, string, string[]]]
+			: []),
 		...KINDS.map(({ url }): [string, string, string[]] => [
 			catalogueAddress(url),
 			atlas.kinds[url].name,

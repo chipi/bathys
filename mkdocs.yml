@@ -52,6 +52,7 @@ nav:
       - "UXS-013 The depth column": uxs/UXS-013-the-depth-column.md
       - "UXS-014 The dive on a section": uxs/UXS-014-the-dive-on-a-section.md
       - "UXS-015 The sea year by year": uxs/UXS-015-the-sea-year-by-year.md
+      - "UXS-016 The craft side by side": uxs/UXS-016-the-craft-side-by-side.md
   - Open questions (RFCs):
       - rfc/index.md
       - "RFC-007 Provenance and credits": rfc/RFC-007-provenance-manifests-and-credits.md

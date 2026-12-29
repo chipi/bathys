@@ -1,5 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { kindOf } from '#lib/components/atlas/kinds.ts';
+import { publishedModels } from '#lib/server/models.ts';
 import { tilesOf } from '../views.server.ts';
 import type { LayoutServerLoad } from './$types';
 
@@ -9,5 +10,7 @@ export const prerender = true;
 export const load: LayoutServerLoad = ({ params }) => {
 	const kind = kindOf(params.kind);
 	if (!kind) error(404, 'No such catalogue');
-	return { kind: kind.url, tiles: tilesOf(kind.url) };
+	// The research assets lead to the page that stands the craft side by side.
+	const lineUp = kind.url === 'asset' && publishedModels().length > 0;
+	return { kind: kind.url, tiles: tilesOf(kind.url), lineUp };
 };

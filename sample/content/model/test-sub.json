@@ -7,6 +7,7 @@
 	"configuration": "As she was in a made-up year",
 	"line": "A made-up model of Test Sub, piece by piece.",
 	"still": "test-sub-model",
+	"side": "test-sub-model",
 	"reviewed": {
 		"on": "2026-01-02",
 		"file": "test-review.md"
@@ -1255,6 +1256,18 @@
 		],
 		"inner": [
 			"Cabin"
+		]
+	},
+	"lineup": {
+		"length_m": 3,
+		"measure": "long",
+		"year": 2001,
+		"depth_m": 1000,
+		"depth_note": "A made-up dive",
+		"citations": [
+			{
+				"key": "s1"
+			}
 		]
 	},
 	"size": {

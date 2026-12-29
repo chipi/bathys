@@ -106,6 +106,23 @@ export const model = {
 		surface: 'surface',
 		about: (metres: string, feet: string) => `about ${metres} m (${feet} ft)`
 	},
+	lineUp: {
+		title: 'The craft, side by side',
+		line: 'The machines Bathys has rebuilt part by part, seen from their right, all at one scale.',
+		note: 'Each is drawn from its own model. A craft is the way to its page.',
+		list: 'The craft, largest first',
+		model: 'See the model',
+		scale: 'Scale',
+		stacked: 'One under another',
+		diver: 'A diver with fins',
+		diverNote: 'For scale: a drawing, taken as 1.8 m tall.',
+		outline: (name: string) => `Outline of ${name}, seen from its right`,
+		// A figure and its unit are one word to the eye: no line breaks inside them.
+		metres: (m: number) =>
+			`${m.toLocaleString('en-GB', { maximumFractionDigits: m < 10 ? 2 : m < 100 ? 1 : 0 })}\u00a0m\u00a0(${Math.round(m * 3.28084).toLocaleString('en-GB')}\u00a0ft)`,
+		year: 'Year',
+		reached: 'Reached'
+	},
 	views: {
 		label: 'Views of the model',
 		craft: 'The craft',

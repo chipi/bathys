@@ -142,6 +142,11 @@ const ROUTES: Route[] = [
 	},
 	{ page: 'atlas/event/+page.svelte', address: () => '/atlas/event' },
 	{
+		page: 'atlas/models/+page.svelte',
+		load: 'atlas/models/+page.server.ts',
+		address: () => '/atlas/models'
+	},
+	{
 		page: 'atlas/articles/+page.svelte',
 		load: 'atlas/articles/+page.server.ts',
 		address: () => '/atlas/articles'

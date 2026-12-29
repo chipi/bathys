@@ -29,9 +29,9 @@ export function publishedModels(): ModelFile[] {
 export const modelOf = (assetId: string): ModelFile | undefined =>
 	publishedModels().find((found) => found.id === assetId);
 
-/** The model's picture, where its file is there. */
-export function stillOf(model: ModelFile) {
-	const found = picture(model.still);
+/** The model's picture, or the one `id` names, where its file is there. */
+export function stillOf(model: ModelFile, id: string = model.still) {
+	const found = picture(id);
 	if (!found?.src) return undefined;
 	return {
 		src: found.src,

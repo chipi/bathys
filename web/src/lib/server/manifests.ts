@@ -5,6 +5,7 @@ import {
 	entryAddress,
 	featureAddress,
 	modelAddress,
+	lineUpAddress,
 	figureAddress,
 	sectionAddress,
 	storyAddress
@@ -17,6 +18,7 @@ import { atlas } from '#lib/strings/atlas.ts';
 import { shell } from '#lib/strings/shell.ts';
 import { science } from '#lib/strings/science.ts';
 import { stories as storyWords } from '#lib/strings/stories.ts';
+import { model as modelWords } from '#lib/strings/model.ts';
 import { content, type Entry, type EntryKind, type Source } from './content';
 import { featureArticles, firstLesson, scienceSections, type ScienceArticle } from './editorial';
 import { newestCards } from '../../routes/atlas/articles/cards.server';
@@ -317,6 +319,7 @@ function modelUses(u: Uses) {
 	const assets = content().kinds.get('asset');
 	for (const model of publishedModels()) {
 		u.use(model.still, page(model.full_name, modelAddress(model.id)));
+		if (model.side) u.use(model.side, page(modelWords.lineUp.title, lineUpAddress));
 		const at = u.key(model.still);
 		const shown = at && u.found.get(at);
 		if (shown) shown.still = true;

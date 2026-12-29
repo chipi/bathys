@@ -762,7 +762,10 @@ class Check:
         if asset and asset.get("model") != ident:
             self.fault(where, f"asset/{ident} does not name this model", "relation")
         self.picture(where, document["still"], drawings=False)
+        if "side" in document:
+            self.picture(where, document["side"], drawings=False)
         parts, groups = document["parts"], document["groups"]
+        lineup = document.get("lineup")
         ids = {part["id"] for part in parts}
         self.repeated(where, "part id", [part["id"] for part in parts])
         self.repeated(where, "group id", [group["id"] for group in groups])
@@ -779,6 +782,8 @@ class Check:
         def cited(what, citations):
             self.listed_sources(where, what, [c["key"] for c in citations], listed)
 
+        if lineup:
+            cited("lineup", lineup["citations"])
         for name, finish in finishes.items():
             cited(f"finish '{name}'", finish.get("citations", []))
             if "scheme" in finish:
