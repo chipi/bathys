@@ -55,7 +55,7 @@ is the one the mock-up's page carries.
 | globe | `/globe` | 1 | PRD-001 | UXS-004 |
 | pulse | `/pulse` | 1 | PRD-002 | UXS-005 |
 | stories | `/stories` | 2 | PRD-003 | UXS-006 |
-| atlas | `/atlas` and below | 1 | PRD-004 | UXS-001, UXS-002, UXS-010 |
+| atlas | `/atlas` and below | 1 | PRD-004 | UXS-001, UXS-002, UXS-010, UXS-011 |
 | science | `/science` | 2 | PRD-005 | UXS-007 |
 | lab (after V1) | `/lab` | 1 | PRD-006 | UXS-008 |
 | data | `/data` | 3 | PRD-007 | UXS-009 |
@@ -274,7 +274,7 @@ design flavours and is not part of the product.
 | An Atlas entry | `/atlas/{kind}/{id}` | `vessels.html?id=alvin` | D3. Each entry is a page of its own, prerendered, shown as the panel; on its catalogue it opens as the panel, and reached directly it shows the same content. There is no separate full page for a place |
 | An event | `/atlas/event/{id}` | `event.html` | D3, D6, D33. All events share one page filled in the browser, with a share picture per event, which Bathys's own extension makes, not built (D79, ADR-013) |
 | A feature article | `/atlas/{kind}/{id}/story` | `migration.html?id=sardine-run` | D3 |
-| The Model view of a research asset | `/atlas/asset/{id}/model`, with `?view=` for a view | not in the mock-up | Built; only for an asset with a craft model (ADR-024) |
+| The Model view of a research asset | `/atlas/asset/{id}/model` | not in the mock-up | Built; only for an asset with a craft model (ADR-024) |
 | A craft model's data | `/model/{id}.json` | not in the mock-up | Built; fetched by the Model view alone |
 | Every feature article | `/atlas/articles` | not in the mock-up | Built. No Atlas kind is `articles` |
 | Science | `/science`, with `#` for a zone | `science.html#sunlit` | `/science` locked; fragments as built |

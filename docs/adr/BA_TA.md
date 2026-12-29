@@ -245,7 +245,7 @@ The Model view of a research asset (ADR-024): a craft reconstructed from its sou
 still; its geometry data is a second prerendered file, `/model/{id}.json`. The viewer, `web/src/lib/model/scene/`,
 draws it with Three.js, is reached by a dynamic import from the stage alone and reads data only: no craft's name or
 part is in the code. Without WebGL 2 or with scripts off the still and the text stand. The content is
-§contracts/curated-files; how it is stored, loaded and drawn is RFC-021, draft.
+§contracts/curated-files; how it is stored, loaded and drawn is RFC-021, draft; how it looks is UXS-011.
 
 ### science-lens
 

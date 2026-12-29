@@ -1,6 +1,6 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.16 · 2026-12-29  
+> **Status** · Draft v0.17 · 2026-12-29  
 > **Visual fidelity** · Drafted from textual descriptions: the first view of each catalogue has no drawing, and the
 > mock-up no longer shows what a catalogue opens with. The card view and the panel were verified against the mock-up
 > (`vessels.html`, `missions.html`, `organizations.html`, `places.html`, `species.html`, with `catalog.js`,
@@ -228,6 +228,9 @@ verify" and
 
 ## Changelog
 
+- v0.17 · 2026-12-29 · An asset with a craft model has a Model tab, second after Overview: the model's still with its
+  credit, its one line, its disclosure and a primary button to the Model view (UXS-011, ADR-024). The row of tabs
+  has 2px between them and 6px inside each, and wraps where it does not fit, so that no tab is cut off.
 - v0.16 · 2026-12-29 · A place or a mission shows its maps in Overview, whole, each with a link to the full size, its
   caption and its credit, and its states (ADR-026).
 - v0.15 · 2026-12-28 · The focus ring of a panel tab is drawn inside the tab, where the row of tabs cut it off.

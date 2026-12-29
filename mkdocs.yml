@@ -46,6 +46,7 @@ nav:
       - "UXS-008 The two instruments": uxs/UXS-008-lab.md
       - "UXS-009 Sources, Credits, Colophon, Library": uxs/UXS-009-sources-credits-colophon-library.md
       - "UXS-010 Home and the Atlas index": uxs/UXS-010-home-and-atlas-index.md
+      - "UXS-011 The Model view": uxs/UXS-011-model-view.md
   - Open questions (RFCs):
       - rfc/index.md
       - "RFC-007 Provenance and credits": rfc/RFC-007-provenance-manifests-and-credits.md
