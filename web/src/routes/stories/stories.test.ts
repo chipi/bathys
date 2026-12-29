@@ -201,6 +201,11 @@ describe('story pages', () => {
 			const { html } = await open(file.id);
 			const inside = [...html.matchAll(/href="(\/[^"#?]*)/g)].map((found) => found[1]);
 			for (const address of inside) {
+				// A chart's full-size link opens a picture the page shows, which is no page.
+				if (address.startsWith('/media/')) {
+					expect(html, file.id).toContain(`src="${address}"`);
+					continue;
+				}
 				expect(served(address), `${file.id}: ${address}`).toBe(address);
 				expect(planned, file.id).not.toContain(address);
 				if (/^\/(stories|atlas)\/.+/.test(address)) expect(generated).toContain(address);

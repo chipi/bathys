@@ -4,9 +4,11 @@ import { render } from 'svelte/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import Explainer from '#lib/components/science/Explainer.svelte';
 import Chapter from '#lib/components/stories/Chapter.svelte';
+import { served } from '#lib/components/atlas/routes.ts';
 import { atlas } from '#lib/strings/atlas.ts';
 import { data as words } from '#lib/strings/data.ts';
 import { fixtureContent, removeCopies } from '../../tests/fixtures/content-copy';
+import StoryPage from './stories/[id]/+page.svelte';
 
 vi.mock('$app/env', () => ({ building: false }));
 afterEach(() => {
@@ -49,6 +51,21 @@ describe('a chart drawn as a picture', () => {
 		opensAtFullSize(html, records['test-chart'].file);
 		expect(html).toContain('Chart by Bathys.');
 		expect(last.figure).toBeUndefined();
+	});
+
+	// The pages' own tests run with no picture files, so only here does a story page link to one.
+	it('adds to a story page no link but to a page or to a picture the page shows', async () => {
+		const records = site();
+		const { load } = await import('./stories/[id]/+page.server');
+		const data = await load({ params: { id: 'test-story' } } as Parameters<typeof load>[0]);
+		const html = render(StoryPage, { props: { data: data as never } }).body;
+
+		const inside = [...html.matchAll(/href="(\/[^"#?]*)/g)].map((found) => found[1]);
+		expect(inside).toContain(`/media/${records['test-chart'].file}`);
+		for (const address of inside) {
+			if (address.startsWith('/media/')) expect(html).toContain(`src="${address}"`);
+			else expect(served(address), address).toBe(address);
+		}
 	});
 
 	it('opens at full size as the third figure of a science article', async () => {
