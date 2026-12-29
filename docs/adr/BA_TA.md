@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.78 · 2026-12-29  
+> **Status** · v0.79 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -1240,7 +1240,8 @@ it and a depth in feet are in the words unless marked as `worked` out; a depth a
 depth and every figure in a level or a note is in its words or is one the profile gives; the profile runs from zero
 past the landing and agrees with the two depths recorded from the grid. Each stop's `bar` is the figure's one rule of pressure at its depth on the timeline, so that any view reads it and
 none works out its own: 1 bar at the surface and 1 for every `metres-per-bar`, with the denser deep water where
-`pressure.deepest` gives it in quoted words; both figures use this rule. The `plate-note` is held as a level is. A Celsius figure beside its quoted
+`pressure.deepest` gives it in quoted words; both figures use this rule. The `plate-note` is held as a level is. A metric figure followed in brackets by the account's own, in feet, inches or `a foot`, is taken as quoted when the
+bracketed figure is in the words and the conversion holds to within 4 per cent. A Celsius figure beside its quoted
 Fahrenheit is taken as quoted, and a note's `worked` times are its own reckoning. No rule reads whether the words support the
 sentence.
 
@@ -2137,6 +2138,7 @@ RFC row here.
 
 ## Changelog
 
+- v0.79 · 2026-12-29 · §contracts/curated-files: a dive's metres beside the account's feet.
 - v0.78 · 2026-12-29 · The year chart: §contracts/curated-files the `years` figure.
 - v0.77 · 2026-12-29 · Routes 28 and 29, the data of the figures drawn from daily temperature (RFC-022).
 - v0.76 · 2026-12-29 · §contracts/curated-files: a science article holds at most three figures, two of them
