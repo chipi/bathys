@@ -100,6 +100,19 @@
 		<PartCard part={part!} onclose={close} />
 	{/snippet}
 
+	<!-- With no model drawn there is no part to choose: the main ones are named in words. -->
+	{#if !ready}
+		<section class="mv-summary" aria-labelledby="principal-heading">
+			<h2 id="principal-heading">{words.principal}</h2>
+			<dl>
+				{#each view.principal as one (one.id)}
+					<dt>{one.name}</dt>
+					<dd>{one.does}</dd>
+				{/each}
+			</dl>
+		</section>
+	{/if}
+
 	{#if __BATHYS_MODEL_PARTS__}
 		<PartsList systems={view.systems} {selected} onshow={ready ? show : undefined} />
 	{/if}
@@ -129,6 +142,21 @@
 	p {
 		margin: 0 0 6px;
 		max-inline-size: 72ch;
+	}
+	.mv-summary {
+		max-inline-size: 72ch;
+	}
+	.mv-summary h2 {
+		margin-block-end: 8px;
+	}
+	dl {
+		margin: 0;
+	}
+	dt {
+		font-weight: 600;
+	}
+	dd {
+		margin: 0 0 8px;
 	}
 	.mv-drawn {
 		scroll-margin-block-start: 72px;

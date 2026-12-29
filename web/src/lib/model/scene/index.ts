@@ -50,6 +50,8 @@ export function createViewer(
 	let dead = false;
 	let slow: number[] = [];
 	let shown = '';
+	// True once the reader has turned or zoomed: a resize then leaves the camera where it is.
+	let moved = false;
 	let frames = 0;
 	// The version of the craft whose cast shadow is drawn.
 	let shadowed = -1;
@@ -81,6 +83,11 @@ export function createViewer(
 			shade.lay();
 			// It draws on request, so a craft that stands still is drawn no further.
 			container.dataset.frames = String(++frames);
+			// Where the camera stands, to the centimetre, for the test of a resize.
+			container.dataset.camera = camera.position
+				.toArray()
+				.map((v) => v.toFixed(2))
+				.join(' ');
 			if (frames === 1) options.onReady();
 		}
 	};
@@ -122,17 +129,19 @@ export function createViewer(
 
 	function resize() {
 		aim();
-		// A flight under way is not cut by the card leaving.
-		if (!selected && !stage.moving) frameCraft(0);
+		// Untouched, the craft is fitted again from where it is seen; a flight under way is not cut.
+		if (!moved && !selected && !stage.moving) {
+			frameCraft(0, camera.position.clone().sub(controls.target).toArray());
+		}
 		invalidate();
 	}
 
-	function frameCraft(seconds: number) {
+	function frameCraft(seconds: number, dir: number[] = preset.dir) {
 		const chosen = preset.ids?.flatMap((id) => craft.meshesOf(id));
 		let box = craft.box(chosen);
 		// A preset that names nothing drawn shows the whole craft.
 		if (box.isEmpty()) box = craft.box();
-		stage.fly(stage.fit(box, preset.dir, preset.margin ?? 1.05), seconds);
+		stage.fly(stage.fit(box, dir, preset.margin ?? 1.05), seconds);
 	}
 
 	function focusOn(id: string) {
@@ -209,7 +218,11 @@ export function createViewer(
 	canvas.addEventListener('pointerup', up);
 	canvas.addEventListener('webglcontextlost', lost);
 	controls.addEventListener('change', invalidate);
-	controls.addEventListener('start', invalidate);
+	const touched = () => {
+		moved = true;
+		invalidate();
+	};
+	controls.addEventListener('start', touched);
 	document.addEventListener('visibilitychange', invalidate);
 	const sized = new ResizeObserver(resize);
 	const watched = new IntersectionObserver(([entry]) => {
@@ -240,6 +253,7 @@ export function createViewer(
 			controls.autoRotate = false;
 			stage.setPale(found.studio?.background);
 			before = null;
+			moved = false;
 			frameCraft(1);
 			invalidate();
 		},

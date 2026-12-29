@@ -768,6 +768,7 @@ MODEL_FAULTS = [
     (MODEL, lambda d: d["presets"][2].update(ids=["spare-line"]), "names no drawn part"),
     (MODEL, lambda d: d["presets"][2].update(ids=["walkway"]), "names no drawn part"),
     (MODEL, lambda d: named(d, "hull")["features"].update(seam_y=[1]), "schema"),
+    (MODEL, lambda d: d["principal"].append("keel"), "the principal parts names 'keel'"),
 ]
 
 

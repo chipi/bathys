@@ -252,6 +252,8 @@ export interface ModelFile extends SceneData {
 	views: { id: 'craft'; title: string; line: string; invented: string }[];
 	groups: { id: string; name: string; parent: string | null }[];
 	parts: Part[];
+	// The parts named where no model is drawn.
+	principal: string[];
 }
 
 export interface PartView {

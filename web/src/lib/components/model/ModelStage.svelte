@@ -228,8 +228,10 @@
 		inline-size: 100%;
 		block-size: 100%;
 	}
+	/* The still is the first view with no ground of its own, square: fitted whole, the craft stands
+	   where the model then draws it, on a stage of any shape. */
 	.mv-still {
-		object-fit: cover;
+		object-fit: contain;
 	}
 	.mv-host :global(canvas) {
 		display: block;
@@ -304,13 +306,6 @@
 	@media (max-width: 899px) {
 		.mv-view {
 			block-size: 56vh;
-		}
-		/* The still is wide: on a narrow screen it keeps a wide frame, so the craft is not cut. */
-		.mv-view:has(.mv-stage:not([data-state='ready'])) {
-			block-size: auto;
-		}
-		.mv-stage:not([data-state='ready']) {
-			aspect-ratio: 4 / 3;
 		}
 		/* The card is a sheet above the bottom bar. */
 		.mv-view :global(.mv-card) {

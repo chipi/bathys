@@ -25,7 +25,7 @@
   "required": [
     "id", "schema_version", "name", "full_name", "as_on", "configuration", "line", "still", "reviewed",
     "sources", "disclosure", "views", "frame", "units", "overall_box", "floor_y", "contact_shadow", "colours",
-    "presets", "finishes", "groups", "parts"
+    "presets", "finishes", "groups", "parts", "principal"
   ],
   "additionalProperties": false,
   "properties": {
@@ -246,6 +246,13 @@
           "parent": { "anyOf": [{"type": "null"}, {"$ref": "bathys:common#/$defs/slug"}] }
         }
       }
+    },
+    "principal": {
+      "type": "array",
+      "items": { "$ref": "bathys:common#/$defs/slug" },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 12
     },
     "parts": {
       "type": "array",

@@ -113,6 +113,8 @@ export interface ModelView {
 	systems: { name: string; parts: PartView[] }[];
 	finishes: { evidence: string; names: string[] }[];
 	sources: Source[];
+	// For a reader with no model drawn.
+	principal: { id: string; name: string; does: string }[];
 }
 
 const CONFIDENCE: Confidence[] = ['measured', 'maker', 'drawn', 'seen', 'unknown'];
@@ -197,6 +199,10 @@ export function modelView(model: ModelFile): ModelView {
 			parts: parts.filter((part) => part.system === name).map((part) => part.view)
 		})),
 		finishes: [...evidence].map(([said, names]) => ({ evidence: said, names })),
-		sources: model.sources
+		sources: model.sources,
+		principal: model.principal.map((id) => {
+			const { name, does } = model.parts.find((part) => part.id === id)!;
+			return { id, name, does };
+		})
 	};
 }

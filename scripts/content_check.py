@@ -560,6 +560,7 @@ class Check:
         for name, members in shells.items():
             known(f"shell '{name}'", members, ids)
         known("halves", document.get("halves", {}).get("parts", []), ids)
+        known("the principal parts", document["principal"], ids)
         for text in document["disclosure"]["about"]:
             for name in PLACEHOLDER.findall(text):
                 if name not in COUNTED:

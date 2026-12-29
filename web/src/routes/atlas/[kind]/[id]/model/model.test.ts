@@ -61,7 +61,7 @@ describe('the model page', () => {
 		await expect(loaded(models[0].id, 'place')).rejects.toMatchObject({ status: 404 });
 	});
 
-	it('holds the still, the disclosure and every source without a script, and no parts list', async () => {
+	it('holds the still, the disclosure, the main parts and every source without a script, and no parts list', async () => {
 		for (const model of models) {
 			const data = await loaded(model.id);
 			const html = render(Page, { props: { data } as never }).body;
@@ -74,7 +74,13 @@ describe('the model page', () => {
 			expect(html).not.toContain('mv-parts');
 			expect(html).not.toContain('id="part-');
 			expect(html).not.toContain('Show on the model');
-			for (const part of model.parts) expect(html, part.id).not.toContain(text(part.does));
+			// The main parts are named in words, and no other.
+			for (const part of model.parts) {
+				const main = model.principal.includes(part.id);
+				const term = new RegExp(`<dt[^>]*>${text(part.name)}</dt>`);
+				expect(term.test(html), part.id).toBe(main);
+				if (main) expect(html).toContain(text(part.does));
+			}
 		}
 	});
 });

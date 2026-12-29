@@ -68,6 +68,7 @@ export const model = {
 		accuracy: (text: string) => `Accuracy: ${text}.`,
 		invented: (list: string) => `Invented here: ${list}.`
 	},
+	principal: 'The main parts',
 	finishes: 'Colours and finishes',
 	finishGroup: (evidence: string, names: string) => `${names}: ${evidence}.`,
 	sources: 'Sources',

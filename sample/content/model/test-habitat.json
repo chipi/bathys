@@ -420,5 +420,11 @@
 			],
 			"colour": "white"
 		}
+	],
+	"principal": [
+		"house",
+		"legs",
+		"hose",
+		"gear"
 	]
 }

@@ -129,6 +129,27 @@ for (const model of models) {
     expect(await pictured(page), 'a chosen part').toBe(true);
   });
 
+  test(`${model.id}: a resized window keeps the camera where the reader put it`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(address(model));
+    await ready(page);
+    await frames(page);
+    const host = page.locator('.mv-host');
+    const box = await stage(page).boundingBox();
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 220, y + 60, { steps: 8 });
+    await page.mouse.up();
+    await frames(page);
+    const turned = await host.getAttribute('data-camera');
+
+    await page.setViewportSize({ width: 1000, height: 700 });
+    await frames(page);
+    expect(await host.getAttribute('data-camera')).toBe(turned);
+    expect(turned).toBeTruthy();
+  });
+
   test(`${model.id} draws, from the own origin, with no error`, async ({ page, baseURL }) => {
     const seen = watch(page);
     await page.goto(address(model));
@@ -252,6 +273,12 @@ for (const model of models) {
     await expect(page.getByText(model.disclosure.note)).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Sources' })).toBeVisible();
     await expect(page.locator('.mv-parts')).toHaveCount(0);
+    // The main parts in words, at most a dozen.
+    const terms = page.locator('.mv-summary dt');
+    await expect(terms).toHaveCount(model.principal.length);
+    for (const [at, id] of model.principal.entries()) {
+      await expect(terms.nth(at)).toHaveText(model.parts.find((part) => part.id === id).name);
+    }
     await expect(page.locator('.mv-state')).toContainText('WebGL 2');
     expect(seen.engine).toEqual([]);
     expect(seen.addresses.filter((url) => url.endsWith(`/model/${model.id}.json`))).toEqual([]);
@@ -261,6 +288,7 @@ for (const model of models) {
     await page.goto(address(model));
     await ready(page);
     await expect(page.locator('.mv-parts')).toHaveCount(0);
+    await expect(page.locator('.mv-summary')).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Parts', exact: true })).toHaveCount(0);
     await expect(page.getByRole('button', { name: /Show on the model/ })).toHaveCount(0);
   });

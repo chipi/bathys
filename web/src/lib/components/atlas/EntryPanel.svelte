@@ -257,7 +257,7 @@
 				<figure class="cp-fig">
 					<a href={entry.model.href} data-sveltekit-replacestate="false" tabindex="-1">
 						<img
-							class="cp-img"
+							class="cp-img cp-model"
 							{...imageAttrs(entry.model.still.src, wide)}
 							src={entry.model.still.src}
 							alt={entry.model.still.alt}
@@ -462,6 +462,11 @@
 	}
 	section[hidden] {
 		display: none;
+	}
+	/* The model's still has no ground of its own: it stands whole on the stage's. */
+	.cp-model {
+		object-fit: contain;
+		background: radial-gradient(120% 90% at 50% 38%, #2b2f35 0%, #17191e 55%, #0c0d10 100%);
 	}
 	.s-running {
 		color: #8fd17a;
