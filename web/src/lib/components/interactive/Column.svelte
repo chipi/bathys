@@ -81,6 +81,16 @@ the play and the steps. -->
 
 	let run: Player | undefined;
 	let play: HTMLElement;
+	let rail: HTMLInputElement;
+
+	// To a control that can be pressed: under reduced motion the step up is off at the surface, and a
+	// column that fits the screen has no step to take at all.
+	function skip() {
+		const control = play.querySelector<HTMLButtonElement>('button:not(:disabled)') ?? rail;
+		// The controls are on the screen already: a scroll to them would move the figure, and with it
+		// which step is off.
+		control.focus({ preventScroll: true });
+	}
 
 	// Reads the real height of every label and band, and places the column again if one is taller
 	// than the room it was given.
@@ -288,7 +298,7 @@ the play and the steps. -->
 	<p class="vh">{column.alt}</p>
 	{#if live}
 		<!-- The controls stand after sixty links; this is the short way to them. -->
-		<button type="button" class="skip" onclick={() => play.querySelector('button')?.focus()}>
+		<button type="button" class="skip" onclick={skip}>
 			{words.skip}
 		</button>
 	{/if}
@@ -376,6 +386,7 @@ the play and the steps. -->
 		<div class="rail">
 			<div class="rail-hold">
 				<input
+					bind:this={rail}
 					type="range"
 					min="0"
 					max={floorY}

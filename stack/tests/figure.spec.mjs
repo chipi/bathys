@@ -181,6 +181,24 @@ for (const figure of columns) {
       await expect(page.getByRole('button', { name: 'Go down' })).toBeFocused();
     });
 
+    test('the short way leads to a control that can be pressed under reduced motion', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(address(figure));
+      await live(page);
+      await page.getByRole('button', { name: 'Skip to the depth controls' }).focus();
+      await page.keyboard.press('Enter');
+      // A button that is off takes no focus: the next one does, or else the rail.
+      await expect
+        .poll(() =>
+          page.evaluate(() =>
+            document.activeElement.matches(
+              '.ifig-column .buttons button:not(:disabled), .ifig-column input'
+            )
+          )
+        )
+        .toBe(true);
+    });
+
     test('plays when asked, and only then', async ({ page }) => {
       await page.goto(address(figure));
       await live(page);
