@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.67 · 2026-12-29  
+> **Status** · v0.68 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -1405,13 +1405,16 @@ come from a route, never from the file; which route is open.
 
 A craft model is `model/{id}.json`, with `{id}` the id of the asset it shows, and the asset names it:
 `"model": "{id}"` (`model.schema.json`). It holds `name`, `full_name`, `as_on`, `configuration`, `line`, `still`
-(a picture id), `reviewed`, `sources` `{id, short, label, url, kind?, checked?}`, the disclosure, the view's words,
+(a picture id), `reviewed`, `sources` `{id, short, label, url, kind?, checked?}`, the disclosure
+`{note, about_title, counts, about}`, the view's words,
 the frame and bounds, the colours, the camera presets, the finishes, the paint schemes, the lettering, the groups and
 the parts, and `principal`, the ids of the parts named where no model is drawn. A part carries its confidence word, `measured`, `maker`, `drawn`, `seen` or `unknown`, its citations
-`{key, page?, what?}` against the file's sources, its shape and that shape's parameters. Everything in the file
+`{key, page?, what?}` against the file's sources, its shape and that shape's parameters; the pages its material
+comes from are citations of their own, `material_citations`. Everything in the file
 reaches the browser, so it holds nothing that no page renders. The content check asks that every citation resolves,
 that a part is cited unless its confidence is `unknown`, that every id and finish named exists, that no string
-names a file, that the still has a record, and that each model and its asset name each other.
+names a file, that the account holds no count and a material no page, that the still has a record, and that each
+model and its asset name each other.
 
 #### The glossary
 
@@ -2011,7 +2014,7 @@ used.
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
-| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.5 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
+| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.6 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
 
 ### Questions closed by a part of the build or a test
 
@@ -2075,6 +2078,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.68 · 2026-12-29 · §contracts/curated-files: a craft model's `counts` and `material_citations`. `map`:
+  RFC-021 v0.6.
 - v0.67 · 2026-12-29 · §components/web-app: the missions and research assets catalogues are searched and filtered in
   the browser, with the choices in the address.
 - v0.66 · 2026-12-29 · §components/craft-model: a model's sources are a page of their own. `map`: RFC-021 v0.5.

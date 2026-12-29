@@ -1,6 +1,6 @@
 # RFC-021 — Craft models: how they are stored, loaded and drawn
 
-> **Status** · Draft v0.5  
+> **Status** · Draft v0.6  
 > **TA anchor** · TA §components/craft-model · TA §contracts/curated-files · TA §constraints/performance-gate ·
 > TA §constraints/webgl2-with-fallback  
 > **Related** · [ADR-024](../adr/ADR-024-craft-models-are-a-view-on-the-atlas-asset.md),
@@ -45,8 +45,9 @@ their shapes and positions, its finishes and its colours. The shapes are paramet
 (turned profiles, lofted hulls, boxes, tubes, rings), so no mesh file is stored or fetched.
 
 **The page.** `/atlas/asset/{id}/model` is prerendered with the title, the disclosure, a still of the model, the
-account of the model with its counts by confidence, the finishes and one line to the sources, which are listed on a
-prerendered page of their own, `/atlas/asset/{id}/model/sources`, under the same release rule. It lists no parts: a reader meets
+short account of the model and one line to the sources. They are listed, with the counts of parts by confidence and
+the colours and finishes, on a prerendered page of their own, `/atlas/asset/{id}/model/sources`, under the same
+release rule. It lists no parts: a reader meets
 a part by choosing it on the craft. The stage takes the keyboard, the arrow keys step through the parts in the order
 of their systems, and each part's card is read out. The geometry data is a second prerendered file,
 `/model/{id}.json`, fetched only when the scene starts; the viewer is reached by a dynamic import from the stage

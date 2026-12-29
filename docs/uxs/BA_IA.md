@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.33 · 2026-12-29  
+> **Status** · v0.34 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -276,7 +276,7 @@ design flavours and is not part of the product.
 | An event | `/atlas/event/{id}` | `event.html` | D3, D6, D33. All events share one page filled in the browser, with a share picture per event, which Bathys's own extension makes, not built (D79, ADR-013) |
 | A feature article | `/atlas/{kind}/{id}/story` | `migration.html?id=sardine-run` | D3 |
 | The Model view of a research asset | `/atlas/asset/{id}/model` | not in the mock-up | Built; only for an asset with a craft model (ADR-024) |
-| The sources of a craft model | `/atlas/asset/{id}/model/sources`, with `#src-{source}` for one | not in the mock-up | Built; linked from the Model view |
+| The sources of a craft model | `/atlas/asset/{id}/model/sources`, with `#src-{source}` for one | not in the mock-up | Built; linked from the Model view; holds the counts of parts and the finishes too |
 | A craft model's data | `/model/{id}.json` | not in the mock-up | Built; fetched by the Model view alone |
 | Every feature article | `/atlas/articles` | not in the mock-up | Built. No Atlas kind is `articles` |
 | Science | `/science`, with `#` for a zone | `science.html#sunlit` | `/science` locked; fragments as built |
@@ -556,6 +556,7 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.34 · 2026-12-29 · A craft model's sources page holds its counts and finishes too: §url-structure.
 - v0.33 · 2026-12-29 · Missions and research assets open on cards with a search and filter section (owner):
   §surfaces/atlas, §url-structure and §state-persistence.
 - v0.32 · 2026-12-29 · A craft model's sources on a page of their own: §url-structure and §surface-map.
