@@ -31,6 +31,13 @@ OWN_FILE = re.compile(r"\.md\b|refs/|shots/| L\d|(?:^|[\s(])\.{1,2}/|/(?:Users|h
 PROMISES = ("still to come",)
 # The written kinds that a sentence can name by title; a science article may be only planned.
 TITLED = ("science-article", "story", "feature-article")
+# A figure written in digits, and a depth or a span of depths written with its unit.
+NUMBER = r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?"
+DEPTH = re.compile(
+    rf"({NUMBER})(?:\s*±\s*(?:{NUMBER}))?"
+    rf"(?:\s*(?:to more than|to about|to|and|–|-)\s*({NUMBER}))?"
+    r"\s*(km|kilometres|metres|m)\b"
+)
 SENTENCE_END = re.compile(r"(?<=[.!?])[\"”’')]*\s+")
 QUOTES = ("\"'“‘", "\"'”’")
 SOURCED_VALUES = ("start_year", "end_year", "position", "scientific_name")
@@ -52,6 +59,7 @@ GROUPS = (
     ("store", "stored file faults"),
     ("check", "declared facts not held"),
     ("promise", "promises already kept"),
+    ("figure", "figures that do not hold"),
 )
 # The facts that are true of one body of content and not of every valid one: its checks.json
 # declares them. `web` is read by the web tests.
@@ -150,6 +158,31 @@ def named_in(sentence, title):
     opening, closing = QUOTES
     found = f"[{opening}]{re.escape(title)}[,.]?[{closing}]"
     return re.search(found, sentence, re.IGNORECASE) is not None
+
+
+def figures(text):
+    return {float(found.replace(",", "")) for found in re.findall(NUMBER, text)}
+
+
+def depths(quoted):
+    """The depths in metres that the words give, each as one end or both ends of a span."""
+    for text in quoted:
+        for first, second, unit in DEPTH.findall(text):
+            scale = 1000 if unit.startswith("k") else 1
+            low = float(first.replace(",", "")) * scale
+            yield low, float(second.replace(",", "")) * scale if second else low
+
+
+def placed_as_said(depth, placed, quoted):
+    """Whether a depth on a figure is one the quoted words give, placed as the file says."""
+    spans = list(depths(quoted))
+    if placed == "deeper":
+        found = [high for low, high in spans if high > low]
+    elif placed == "middle":
+        found = [(low + high) / 2 for low, high in spans if high > low]
+    else:
+        found = [end for span in spans for end in span]
+    return any(abs(depth - value) < 1e-6 for value in found)
 
 
 def sources_faults(entry):
@@ -472,6 +505,8 @@ class Check:
         self.release(where, piece_faults(kind, document))
 
     def science_section(self, where, section, listed):
+        if section["id"] == "figures":
+            self.fault(where, "'figures' is the address of the interactive figures", "relation")
         for article in section["articles"]:
             self.links += 1
             self.need(where, "science-article", article)
@@ -491,6 +526,10 @@ class Check:
         for other in article.get("more", []):
             self.links += 1
             self.need(where, "science-article", other, "more")
+        for part in article.get("parts", []):
+            if "interactive" in part:
+                self.links += 1
+                self.need(where, "interactive", part["interactive"])
         for figure in article.get("figs", {}).values():
             if "picture" in figure:
                 self.picture(where, figure["picture"], drawings=True)
@@ -620,6 +659,82 @@ class Check:
             for text in (source["short"], source["label"]):
                 if OWN_FILE.search(text):
                     self.fault(where, f"a string names a file of ours: {text}", "schema")
+
+    def interactive(self, where, document, listed):
+        """Every figure on an interactive figure stands in the piece it links to."""
+        self.picture(where, document["still"], drawings=True)
+        self.not_a_map(where, document["still"], "still")
+        rule = document["pressure"]
+        self.quoted(where, "the pressure rule", rule)
+        if float(rule["metres-per-bar"]) not in figures(" ".join(rule["quoted"])):
+            self.fault(where, "the pressure rule's metres-per-bar is not in its words", "figure")
+        for zone in document["zones"]:
+            what = f"the zone from {zone['from-m']} m"
+            self.quoted(where, what, zone, [zone["text"], zone.get("note", "")])
+        for fact in document["facts"]:
+            what = f"the fact at {fact['depth-m']} m"
+            self.quoted(where, what, fact, [fact["text"]])
+            self.drawing(where, what, fact, fact["text"])
+        floor = document["floor"]
+        self.quoted(where, "the floor", floor, floor["text"])
+        self.depth(where, "the floor", floor["depth-m"], None, floor["quoted"])
+        self.repeated(where, "item name", [item["name"] for item in document["items"]])
+        for item in document["items"]:
+            what = f"item '{item['name']}'"
+            self.quoted(where, what, item, [item["line"]])
+            self.depth(where, what, item["depth-m"], item.get("placed"), item["quoted"])
+            self.drawing(where, what, item, item["name"])
+
+    def quoted(self, where, what, part, said=()):
+        """The words quoted are in the piece referred to, and every figure said is in them."""
+        ref = part["ref"]
+        self.ref(where, ref)
+        found = self.entries.get((ref["kind"], ref["id"]))
+        if found is None:
+            return
+        text = list(prose(found))
+        for words in part["quoted"]:
+            if not any(words in one for one in text):
+                message = f"{what}: {ref['kind']}/{ref['id']} does not hold '{words}'"
+                self.fault(where, message, "figure")
+        if said:
+            held = figures(" ".join(part["quoted"]))
+            for value in sorted(figures(" ".join(said)) - held):
+                self.fault(where, f"{what}: {value:g} is said and not quoted", "figure")
+        withheld = not found.get("reviewed") or found.get("state") == "planned"
+        if ref["kind"] in self.written and withheld:
+            message = f"{what} quotes {ref['kind']}/{ref['id']}, which a release withholds"
+            self.release(where, [("figure", message)])
+
+    def depth(self, where, what, depth, placed, quoted):
+        if not placed_as_said(depth, placed, quoted):
+            how = f", placed at the {placed}," if placed else ""
+            self.fault(where, f"{what}: {depth:g} m{how} is not what its words say", "figure")
+
+    def drawing(self, where, what, part, name):
+        """A drawing is of the thing it stands beside: its record and the piece both name it."""
+        drawing = part.get("drawing")
+        if not drawing:
+            return
+        self.links += 1
+        self.need(where, "graphic", drawing["graphic"], f"{what}: drawing")
+        record = (self.singles.get("graphics") or {}).get(drawing["graphic"])
+        found = self.entries.get((part["ref"]["kind"], part["ref"]["id"]))
+        if record is None or found is None:
+            return
+        subject = drawing["subject"].casefold()
+        kept = " ".join(record.get(key, "") for key in ("name", "sci", "note", "look"))
+        if subject not in kept.casefold():
+            message = f"{what}: the record of {drawing['graphic']} does not name its subject"
+            self.fault(where, message, "figure")
+        if subject not in " ".join([name, *prose(found)]).casefold():
+            message = f"{what}: the piece does not name the drawing's subject"
+            self.fault(where, message, "figure")
+        scientific = (found.get("scientific_name") or {}).get("value")
+        if part["ref"]["kind"] == "species" and scientific and "sci" in record:
+            if not scientific.startswith(record["sci"]):
+                message = f"{what}: {drawing['graphic']} draws {record['sci']}, not {scientific}"
+                self.fault(where, message, "figure")
 
     def glossary(self, where, document):
         ids = [term["id"] for term in document["terms"]]

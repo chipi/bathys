@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bathys:interactive",
+  "title": "Interactive figure",
+  "allOf": [{"$ref": "bathys:written"}],
+  "required": [
+    "type", "title", "line", "intro", "still", "alt", "pressure", "zones", "items", "facts", "floor",
+    "notes", "sources", "reviewed"
+  ],
+  "properties": {
+    "type": { "const": "column" },
+    "title": { "$ref": "bathys:common#/$defs/text" },
+    "line": { "$ref": "bathys:common#/$defs/text" },
+    "intro": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"}, "minItems": 1 },
+    "still": { "$ref": "bathys:common#/$defs/slug" },
+    "alt": { "$ref": "bathys:common#/$defs/text" },
+    "pressure": {
+      "type": "object",
+      "required": ["metres-per-bar", "ref", "quoted"],
+      "additionalProperties": false,
+      "properties": {
+        "metres-per-bar": { "type": "number", "exclusiveMinimum": 0 },
+        "ref": { "$ref": "bathys:common#/$defs/ref" },
+        "quoted": { "$ref": "bathys:interactive#/$defs/quoted" }
+      }
+    },
+    "zones": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["from-m", "text", "ref", "quoted"],
+        "additionalProperties": false,
+        "properties": {
+          "from-m": { "type": "number", "minimum": 0 },
+          "text": { "$ref": "bathys:common#/$defs/text" },
+          "note": { "$ref": "bathys:common#/$defs/text" },
+          "ref": { "$ref": "bathys:common#/$defs/ref" },
+          "quoted": { "$ref": "bathys:interactive#/$defs/quoted" }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["ref", "name", "group", "depth-m", "line", "quoted"],
+        "additionalProperties": false,
+        "properties": {
+          "ref": { "$ref": "bathys:common#/$defs/ref" },
+          "name": { "$ref": "bathys:common#/$defs/text" },
+          "group": { "enum": ["animal", "craft", "place"] },
+          "depth-m": { "type": "number", "exclusiveMinimum": 0 },
+          "placed": { "enum": ["deeper", "middle"] },
+          "line": { "$ref": "bathys:common#/$defs/text" },
+          "quoted": { "$ref": "bathys:interactive#/$defs/quoted" },
+          "on-floor": { "const": true },
+          "drawing": { "$ref": "bathys:interactive#/$defs/drawing" }
+        }
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["depth-m", "text", "ref", "quoted"],
+        "additionalProperties": false,
+        "properties": {
+          "depth-m": { "type": "number", "exclusiveMinimum": 0 },
+          "text": { "$ref": "bathys:common#/$defs/text" },
+          "ref": { "$ref": "bathys:common#/$defs/ref" },
+          "quoted": { "$ref": "bathys:interactive#/$defs/quoted" },
+          "drawing": { "$ref": "bathys:interactive#/$defs/drawing" }
+        }
+      }
+    },
+    "floor": {
+      "type": "object",
+      "required": ["name", "depth-m", "text", "ref", "quoted"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "$ref": "bathys:common#/$defs/text" },
+        "depth-m": { "type": "number", "exclusiveMinimum": 0 },
+        "text": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"}, "minItems": 1 },
+        "note": { "$ref": "bathys:common#/$defs/text" },
+        "ref": { "$ref": "bathys:common#/$defs/ref" },
+        "quoted": { "$ref": "bathys:interactive#/$defs/quoted" }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["h", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "h": { "$ref": "bathys:common#/$defs/text" },
+          "text": { "$ref": "bathys:common#/$defs/text" }
+        }
+      }
+    },
+    "sources": { "minItems": 1 }
+  },
+  "$defs": {
+    "quoted": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"}, "minItems": 1 },
+    "drawing": {
+      "type": "object",
+      "required": ["graphic", "subject", "width"],
+      "additionalProperties": false,
+      "properties": {
+        "graphic": { "$ref": "bathys:common#/$defs/slug" },
+        "subject": { "$ref": "bathys:common#/$defs/text" },
+        "width": { "type": "integer", "minimum": 16, "maximum": 160 },
+        "note": { "$ref": "bathys:common#/$defs/text" }
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}

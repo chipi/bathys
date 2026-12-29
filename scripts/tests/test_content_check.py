@@ -798,3 +798,90 @@ def test_an_unreviewed_model_is_refused_by_a_release(content: Path) -> None:
     assert done.returncode == 1
     assert "content/model/test-sub.json: no review is recorded" in done.stdout
     assert run(content, "--no-source-check").returncode == 0
+
+
+FIGURE = "interactive/test-column.json"
+
+
+def item(document: dict, name: str) -> dict:
+    return next(found for found in document["items"] if found["name"] == name)
+
+
+def fish(document: dict) -> dict:
+    return item(document, "Test Fish")
+
+
+# One planted fault for each rule of an interactive figure.
+FIGURE_FAULTS = [
+    (FIGURE, lambda d: fish(d).update(quoted=["7 m"]), "does not hold '7 m'"),
+    (FIGURE, lambda d: fish(d).update(line="seen at 21 m"), "21 is said and not quoted"),
+    (FIGURE, lambda d: fish(d).update({"depth-m": 25}), "25 m is not what its words say"),
+    (FIGURE, lambda d: fish(d).update(placed="middle"), "placed at the middle, is not"),
+    (FIGURE, lambda d: fish(d).update(placed="deeper"), "placed at the deeper, is not"),
+    (FIGURE, lambda d: fish(d)["ref"].update(id="test-eel"), "no such record"),
+    (
+        FIGURE,
+        lambda d: fish(d)["drawing"].update(graphic="plate-eel"),
+        "drawing -> graphic/plate-eel",
+    ),
+    (FIGURE, lambda d: fish(d)["drawing"].update(subject="eel"), "does not name its subject"),
+    (FIGURE, lambda d: fish(d)["drawing"].update(subject="Invented"), "the piece does not name"),
+    (FIGURE, lambda d: d["zones"][0].update(text="The first 201 metres."), "201 is said"),
+    (FIGURE, lambda d: d["facts"][0].update(quoted=["9 km"]), "does not hold '9 km'"),
+    (FIGURE, lambda d: d["pressure"].update({"metres-per-bar": 12}), "metres-per-bar is not in"),
+    (FIGURE, lambda d: d["floor"].update({"depth-m": 8000}), "the floor: 8000 m is not"),
+    (FIGURE, lambda d: d["floor"].update(text=["It is 7 m."]), "the floor: 7 is said"),
+    (FIGURE, lambda d: d["items"].append(dict(d["items"][0])), "item name 'Test Fish' repeats"),
+    (FIGURE, lambda d: d.update(still="no-such-picture"), "has no credit record"),
+    (FIGURE, lambda d: d.update(id="test-other"), "differs from the file name"),
+    (FIGURE, lambda d: fish(d).update({"depth_m": 20}), "schema"),
+    (FIGURE, lambda d: d.pop("sources"), "schema"),
+    (FIGURE, lambda d: fish(d).pop("quoted"), "schema"),
+    ("place/test-reef.json", lambda d: d["facts"][0].update(value="35 m"), "does not hold '20 m'"),
+    ("species/test-fish.json", lambda d: d["scientific_name"].update(value="Alius"), "not Alius"),
+    (
+        "science-article/test-light.json",
+        lambda d: d["parts"][1].update(interactive="test-ladder"),
+        "no such record",
+    ),
+]
+
+
+@pytest.mark.parametrize("name,change,message", FIGURE_FAULTS)
+def test_an_interactive_figure_holds_to_its_rules(
+    content: Path, name: str, change, message: str
+) -> None:
+    edit(content, name, change)
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1 and message in done.stdout, done.stdout
+
+
+def test_no_science_section_takes_the_address_of_the_figures(content: Path) -> None:
+    edit(content, "science-section/light.json", lambda d: d.update(id="figures"))
+    done = run(content, "--no-source-check")
+    assert "is the address of the interactive figures" in done.stdout
+
+
+def test_a_figure_keeps_its_depth_in_kilometres_and_ranges() -> None:
+    import content_check
+
+    assert content_check.placed_as_said(7200, None, ["7.2 km deep"])
+    assert content_check.placed_as_said(5551, None, ["5,551 ± 14 m"])
+    assert content_check.placed_as_said(800, "deeper", ["about 54 to more than 800 m"])
+    assert content_check.placed_as_said(117.5, "middle", ["about 105 to 130 m"])
+    assert not content_check.placed_as_said(1962, None, ["in 1962, 10 m down"])
+
+
+def test_a_release_refuses_a_figure_with_no_review(content: Path) -> None:
+    edit(content, FIGURE, lambda d: d.update(reviewed=False))
+    done = run(content)
+    assert done.returncode == 1
+    assert "content/interactive/test-column.json: no review is recorded" in done.stdout
+    assert run(content, "--no-source-check").returncode == 0
+
+
+def test_a_release_refuses_a_figure_that_quotes_a_withheld_piece(content: Path) -> None:
+    edit(content, "science-article/test-light.json", lambda d: d.update(reviewed=False))
+    done = run(content)
+    assert "quotes science-article/test-light, which a release withholds" in done.stdout
+    assert "withholds" not in run(content, "--no-source-check").stdout

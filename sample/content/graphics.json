@@ -286,5 +286,21 @@
 				"A tail."
 			]
 		]
+	},
+	"draw-test-sub": {
+		"file": "img/sample/draw-test-sub.png",
+		"aspect": 1.5,
+		"style": "ink and wash",
+		"name": "A made-up yellow submersible.",
+		"note": "Test Sub. Bathys illustration of a made-up craft.",
+		"date": "2026-01-02",
+		"tool": "image model",
+		"licence": "CC BY 4.0",
+		"sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+		"bytes": 1024,
+		"no_master": "a placeholder drawn for the sample",
+		"reference": {
+			"file": "made up"
+		}
 	}
 }

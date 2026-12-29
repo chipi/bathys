@@ -63,6 +63,7 @@
           "ps": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"} },
           "list": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"} },
           "fig": { "$ref": "bathys:common#/$defs/slug" },
+          "interactive": { "$ref": "bathys:common#/$defs/slug" },
           "quote": {
             "type": "array",
             "prefixItems": [{"$ref": "bathys:common#/$defs/text"}, {"$ref": "bathys:common#/$defs/text"}],

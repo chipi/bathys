@@ -1,0 +1,242 @@
+{
+	"id": "test-column",
+	"type": "column",
+	"title": "How deep the test things go",
+	"line": "A made-up column of water, from its top to the deepest made-up spot.",
+	"still": "draw-test-sub",
+	"alt": "A column of made-up water with made-up things, each at its depth.",
+	"intro": [
+		"One column of made-up water, with the things of the sample at their depths.",
+		"Scroll to go down."
+	],
+	"pressure": {
+		"metres-per-bar": 10,
+		"ref": {
+			"kind": "science-article",
+			"id": "test-light"
+		},
+		"quoted": [
+			"1 bar for every 10 metres"
+		]
+	},
+	"zones": [
+		{
+			"from-m": 0,
+			"text": "The first 200 metres are the lit ones.",
+			"ref": {
+				"kind": "science-article",
+				"id": "test-light"
+			},
+			"quoted": [
+				"Its first 200 metres are the lit ones"
+			]
+		},
+		{
+			"from-m": 200,
+			"text": "Below that the made-up sea is dim.",
+			"note": "The light does not stop at a line.",
+			"ref": {
+				"kind": "science-article",
+				"id": "test-light"
+			},
+			"quoted": [
+				"Its first 200 metres are the lit ones"
+			]
+		}
+	],
+	"items": [
+		{
+			"ref": {
+				"kind": "species",
+				"id": "test-fish"
+			},
+			"name": "Test Fish",
+			"group": "animal",
+			"depth-m": 20,
+			"line": "seen at 20 m",
+			"quoted": [
+				"20 m"
+			],
+			"drawing": {
+				"graphic": "plate-fish",
+				"subject": "Test Fish",
+				"width": 100,
+				"note": "a made-up fish"
+			}
+		},
+		{
+			"ref": {
+				"kind": "asset",
+				"id": "test-sub"
+			},
+			"name": "Test Sub",
+			"group": "craft",
+			"depth-m": 20,
+			"line": "rated to 20 m",
+			"quoted": [
+				"20 m"
+			],
+			"drawing": {
+				"graphic": "draw-test-sub",
+				"subject": "Test Sub",
+				"width": 96
+			}
+		},
+		{
+			"ref": {
+				"kind": "place",
+				"id": "test-reef"
+			},
+			"name": "Test Reef",
+			"group": "place",
+			"depth-m": 20,
+			"line": "a reef at 20 m",
+			"quoted": [
+				"20 m"
+			]
+		},
+		{
+			"ref": {
+				"kind": "place",
+				"id": "test-wreck"
+			},
+			"name": "Test Wreck Marigold",
+			"group": "place",
+			"depth-m": 24,
+			"placed": "deeper",
+			"line": "a freighter in 18 to 24 m",
+			"quoted": [
+				"18 to 24 m"
+			]
+		},
+		{
+			"ref": {
+				"kind": "place",
+				"id": "test-wreck"
+			},
+			"name": "Test Wreck’s hold",
+			"group": "place",
+			"depth-m": 21,
+			"placed": "middle",
+			"line": "a hold between 18 and 24 m",
+			"quoted": [
+				"18 to 24 m"
+			]
+		},
+		{
+			"ref": {
+				"kind": "asset",
+				"id": "test-habitat"
+			},
+			"name": "Habitat Sample One",
+			"group": "craft",
+			"depth-m": 30,
+			"line": "stands 30 m down",
+			"quoted": [
+				"30 m"
+			]
+		},
+		{
+			"ref": {
+				"kind": "species",
+				"id": "test-whale"
+			},
+			"name": "Test Whale",
+			"group": "animal",
+			"depth-m": 24,
+			"line": "dives to 24 m",
+			"quoted": [
+				"24 m"
+			]
+		},
+		{
+			"ref": {
+				"kind": "place",
+				"id": "test-vent"
+			},
+			"name": "Test Vent Field",
+			"group": "place",
+			"depth-m": 2300,
+			"line": "vents 2,300 m down",
+			"quoted": [
+				"2,300 m"
+			]
+		},
+		{
+			"ref": {
+				"kind": "place",
+				"id": "sample-deep"
+			},
+			"name": "Sample Deep lander",
+			"group": "craft",
+			"depth-m": 9000,
+			"line": "left on the floor at 9,000 m",
+			"quoted": [
+				"9,000 m"
+			],
+			"on-floor": true
+		}
+	],
+	"facts": [
+		{
+			"depth-m": 2300,
+			"text": "The made-up vents are 2,300 m down.",
+			"ref": {
+				"kind": "place",
+				"id": "test-vent"
+			},
+			"quoted": [
+				"2,300 m"
+			]
+		},
+		{
+			"depth-m": 4000,
+			"text": "Nothing made up lives here.",
+			"ref": {
+				"kind": "place",
+				"id": "test-reef"
+			},
+			"quoted": [
+				"A short description."
+			]
+		}
+	],
+	"floor": {
+		"name": "Sample Deep",
+		"depth-m": 9000,
+		"text": [
+			"The deepest made-up spot, at 9,000 m.",
+			"No line goes deeper."
+		],
+		"note": "The flat floor marks a depth only.",
+		"ref": {
+			"kind": "place",
+			"id": "sample-deep"
+		},
+		"quoted": [
+			"9,000 m"
+		]
+	},
+	"notes": [
+		{
+			"h": "Depths",
+			"text": "Each depth is the one the sample gives."
+		}
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/",
+			"kind": "report"
+		}
+	],
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	},
+	"checked": {
+		"on": "2026-01-02",
+		"by": "the sample’s reader"
+	}
+}

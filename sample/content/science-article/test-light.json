@@ -42,8 +42,10 @@
 		{
 			"h": "Part 2",
 			"ps": [
-				"A paragraph."
-			]
+				"A paragraph.",
+				"In the made-up sea the pressure grows by 1 bar for every 10 metres. Its first 200 metres are the lit ones."
+			],
+			"interactive": "test-column"
 		},
 		{
 			"h": "Part 3",

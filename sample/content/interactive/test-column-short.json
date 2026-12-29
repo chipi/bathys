@@ -1,0 +1,94 @@
+{
+	"id": "test-column-short",
+	"type": "column",
+	"title": "A short test column",
+	"line": "Two made-up things and a made-up floor.",
+	"still": "test-figure",
+	"alt": "A short column of made-up water.",
+	"intro": [
+		"A short column."
+	],
+	"pressure": {
+		"metres-per-bar": 10,
+		"ref": {
+			"kind": "science-article",
+			"id": "test-light"
+		},
+		"quoted": [
+			"1 bar for every 10 metres"
+		]
+	},
+	"zones": [
+		{
+			"from-m": 0,
+			"text": "Made-up water.",
+			"ref": {
+				"kind": "place",
+				"id": "test-reef"
+			},
+			"quoted": [
+				"A short description."
+			]
+		}
+	],
+	"items": [
+		{
+			"ref": {
+				"kind": "species",
+				"id": "test-shark"
+			},
+			"name": "Test Shark",
+			"group": "animal",
+			"depth-m": 30,
+			"line": "down to 30 m",
+			"quoted": [
+				"30 m"
+			]
+		}
+	],
+	"facts": [
+		{
+			"depth-m": 20,
+			"text": "Here the made-up fish was seen, at 20 m.",
+			"ref": {
+				"kind": "species",
+				"id": "test-fish"
+			},
+			"quoted": [
+				"20 m"
+			],
+			"drawing": {
+				"graphic": "plate-fish",
+				"subject": "Test Fish",
+				"width": 80
+			}
+		}
+	],
+	"floor": {
+		"name": "Test floor",
+		"depth-m": 30,
+		"text": [
+			"The floor of the short column."
+		],
+		"ref": {
+			"kind": "species",
+			"id": "test-shark"
+		},
+		"quoted": [
+			"30 m"
+		]
+	},
+	"notes": [],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/",
+			"kind": "report"
+		}
+	],
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	}
+}
