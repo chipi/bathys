@@ -1,0 +1,165 @@
+name: Checks
+
+# Every check of the code on the made-up sample, on every push of every branch (AGENTS.md, "Checks").
+# No path is filtered out, so no job is skipped; `all checks` fails if any job did not succeed.
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  lint:
+    name: python format and lint
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/ocean-venv
+      - run: make format-check lint
+
+  ocean:
+    name: extension tests
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/ocean-venv
+      - run: make ocean-test OCEAN_SHARD=${{ matrix.shard }}/3 PYTEST_ARGS=--durations=15
+
+  content:
+    name: content check
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install jsonschema==4.26.0 referencing==0.37.0 pytest==9.2.0
+      - run: make content-check
+
+  web-static:
+    name: web format, lint and types
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: make web-static
+
+  web-test:
+    name: web tests
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: make web-test VITEST_ARGS=--shard=${{ matrix.shard }}/3
+
+  # The site is built once, with its budgets and share cards, and handed to the browser checks.
+  build:
+    name: site build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            package-lock.json
+      - run: make web-build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: web/build
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+      - name: The browser parts together hold every browser test once
+        run: |
+          env -u NODE_OPTIONS npm ci
+          node scripts/stack_parts.mjs check
+
+  stack:
+    name: browser and stack
+    needs: build
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [pages, models, sub-frames, sub-rest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            package-lock.json
+      - uses: ./.github/actions/ocean-venv
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: make mockup-install
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: web/build
+      - run: make stack-test STACK_SERVER_HOST=0.0.0.0 STACK_PREBUILT=1 STACK_PART=${{ matrix.part }}
+
+  docs:
+    name: documents
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: docs/requirements.txt
+      - run: pip install -r docs/requirements.txt
+      - run: |
+          npm install -g markdownlint-cli@0.50.0
+          markdownlint --config .markdownlint.json 'docs/**/*.md' README.md AGENTS.md
+      - run: bash scripts/docs_check.sh
+      - run: mkdocs build --strict --clean
+        env:
+          NO_MKDOCS_2_WARNING: '1'
+
+  all-checks:
+    name: all checks
+    if: always()
+    needs: [lint, ocean, content, web-static, web-test, build, stack, docs]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Every job succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for result in $RESULTS; do [ "$result" = success ] || exit 1; done

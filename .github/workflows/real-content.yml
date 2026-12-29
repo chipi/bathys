@@ -1,14 +1,19 @@
 name: Real content
 
 # The checks on the real content (RFC-019). The content is not in this
-# repository: this job brings it with read-only keys and checks it. Its log is
+# repository: these jobs bring it with read-only keys and check it. Their log is
 # public, so every step that could print content runs under silent_run.py and
-# shows only pass or fail. It stores no artifact and no cache, and it never
-# runs for a pull request.
+# shows only pass or fail. They store no artifact and no cache, so each job
+# brings the content itself, and they never run for a pull request. The keys
+# reach only pushes to branches of this repository, never a fork.
+#
+# A newer run of a branch cancels the one under way. Where code and content need
+# each other, `make content-push` starts a run after the content is up, and that
+# run is the one that counts.
 
 on:
   push:
-    branches: [main]
+    branches: ['**']
   schedule:
     - cron: '17 3 * * *'
   workflow_dispatch:
@@ -17,12 +22,18 @@ permissions:
   contents: read
 
 concurrency:
-  group: real-content
-  cancel-in-progress: false
+  group: real-content-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  real-content:
+  part:
+    name: ${{ matrix.part }}
+    if: github.repository == 'chipi/bathys'
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [data, build, tests-1, tests-2, tests-3]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -33,6 +44,7 @@ jobs:
           node-version: '24'
       - run: pip install jsonschema==4.26.0 referencing==0.37.0 pytest==9.2.0
       - name: Make ocean/.venv with the platform at PLATFORM_REF
+        if: matrix.part == 'data'
         run: |
           python -m venv ocean/.venv
           ocean/.venv/bin/pip install \
@@ -48,8 +60,33 @@ jobs:
           STORE_CONTENT_PATH: ${{ secrets.STORE_CONTENT_PATH }}
           STORE_PICTURES_PATH: ${{ secrets.STORE_PICTURES_PATH }}
         run: python3 scripts/silent_run.py --label "bring the content and the pictures" -- python3 scripts/ci_bring_content.py
-      - run: python3 scripts/silent_run.py --label "content check" -- make content-check
-      - run: python3 scripts/silent_run.py --label "release check" -- make release-check
-      - run: python3 scripts/silent_run.py --label "curated import reads it" -- ocean/.venv/bin/python scripts/ci_parse_content.py
-      - run: python3 scripts/silent_run.py --label "pictures" -- node web/scripts/pictures.mjs
-      - run: python3 scripts/silent_run.py --label "web check and build" -- make web-check
+      - if: matrix.part == 'data'
+        run: python3 scripts/silent_run.py --label "content check" -- make content-check
+      - if: matrix.part == 'data'
+        run: python3 scripts/silent_run.py --label "release check" -- make release-check
+      - if: matrix.part == 'data'
+        run: python3 scripts/silent_run.py --label "curated import reads it" -- ocean/.venv/bin/python scripts/ci_parse_content.py
+      - if: matrix.part != 'data'
+        run: python3 scripts/silent_run.py --label "pictures" -- node web/scripts/pictures.mjs
+      - if: matrix.part == 'build'
+        run: python3 scripts/silent_run.py --label "web format, lint and types" -- make web-static
+      - if: matrix.part == 'build'
+        run: python3 scripts/silent_run.py --label "site build" -- make web-build
+      - if: matrix.part == 'tests-1'
+        run: python3 scripts/silent_run.py --label "web tests 1 of 3" -- make web-test VITEST_ARGS=--shard=1/3
+      - if: matrix.part == 'tests-2'
+        run: python3 scripts/silent_run.py --label "web tests 2 of 3" -- make web-test VITEST_ARGS=--shard=2/3
+      - if: matrix.part == 'tests-3'
+        run: python3 scripts/silent_run.py --label "web tests 3 of 3" -- make web-test VITEST_ARGS=--shard=3/3
+
+  real-content:
+    name: real-content
+    if: always() && github.repository == 'chipi/bathys'
+    needs: part
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Every part succeeded
+        env:
+          RESULT: ${{ needs.part.result }}
+        run: python3 scripts/silent_run.py --label "every part succeeded" -- test "$RESULT" = success

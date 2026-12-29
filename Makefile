@@ -22,7 +22,7 @@ OCEAN_TEST_ENV := env -u PODCAST_DATABASE_PIPELINE_RW_URL -u PODCAST_SERVE_APP_O
 
 .PHONY: help docs-install docs-build docs-serve lint-markdown docs-checklist docs-check mockup-install mockup-shots
 .PHONY: ci ci-fast secret-scan format format-check lint
-.PHONY: web-install web-check content-check todo ocean-venv test-db-up test-db-down ocean-check stack-test
+.PHONY: web-install web-check web-static web-test web-build ocean-test check-touched content-check todo ocean-venv test-db-up test-db-down ocean-check stack-test
 .PHONY: release-check release-build release-guard
 .PHONY: serve serve-stop refresh
 .PHONY: pictures-sizes content-pull content-push content-verify pictures-remake
@@ -69,6 +69,7 @@ help:
 	@echo "make lint           flake8 on the Python in ocean/ and scripts/ (documents: make lint-markdown)"
 	@echo "make web-install    Install the web app's pinned dependencies (npm ci in web/)"
 	@echo "make web-check      Format check, lint, type check, unit tests and production build of web/"
+	@echo "make check-touched  Check what this branch changed; the host runs everything"
 	@echo "make content-check  Check the content (source check off: the mock-up names sources per entry, not per fact)"
 	@echo "make todo           List everything not finished, into the content repository (.build/ on the sample)"
 	@echo "make pictures-sizes Make the stored sizes of new or changed pictures (a build encodes nothing)"
@@ -129,12 +130,25 @@ $(WEB_DEPS): web/package.json web/package-lock.json
 
 web-install: $(WEB_DEPS)
 
-web-check: body $(WEB_DEPS)
+# The three parts of web-check, which the host runs side by side.
+VITEST_ARGS ?=
+
+web-static: body $(WEB_DEPS)
 	cd web && env -u NODE_OPTIONS npm run format-check
 	cd web && env -u NODE_OPTIONS npm run lint
 	cd web && env -u NODE_OPTIONS npm run check
-	cd web && env -u NODE_OPTIONS npm test
+
+web-test: body $(WEB_DEPS)
+	cd web && env -u NODE_OPTIONS npm test -- $(VITEST_ARGS)
+
+web-build: body $(WEB_DEPS)
 	cd web && env -u NODE_OPTIONS npm run build
+
+web-check: web-static web-test web-build
+
+# What this branch touched, checked here; the host runs everything (AGENTS.md, "Checks").
+check-touched:
+	@python3 scripts/check_touched.py
 
 secret-scan:
 	$(GITLEAKS)
@@ -198,15 +212,26 @@ test-db-up:
 test-db-down:
 	$(TEST_DB) down
 
-ocean-check: body ocean-venv format-check lint test-db-up
+ocean-check: body ocean-venv format-check lint ocean-test
+
+# OCEAN_SHARD=1/3 runs one third of the test files, OCEAN_ONLY the files it names; else every test.
+OCEAN_SHARD ?=
+OCEAN_ONLY ?=
+OCEAN_LEFT_OUT = $(if $(OCEAN_SHARD)$(OCEAN_ONLY),$(shell python3 scripts/shard_tests.py $(OCEAN_SHARD) $(OCEAN_ONLY)))
+
+ocean-test: body ocean-venv test-db-up
 	mkdir -p $(CHECK_DIR)/data $(CHECK_DIR)/app
-	$(OCEAN_TEST_ENV) $(OCEAN_PY) -m pytest ocean/tests -q $(PYTEST_ARGS); status=$$?; \
+	$(OCEAN_TEST_ENV) $(OCEAN_PY) -m pytest ocean/tests -q $(OCEAN_LEFT_OUT) $(PYTEST_ARGS); status=$$?; \
 		$(MAKE) test-db-down; exit $$status
+
+# STACK_PREBUILT=1 takes web/build as it is; STACK_PART runs one part of the tests (scripts/stack_parts.mjs).
+STACK_PREBUILT ?=
+STACK_PART ?=
 
 stack-test: body ocean-venv $(WEB_DEPS)
 	@test -d node_modules/@playwright/test || { echo "Playwright is missing: make mockup-install"; exit 1; }
-	cd web && env -u NODE_OPTIONS npm run build
-	DOCKER="$(DOCKER)" bash scripts/stack_test.sh
+	$(if $(STACK_PREBUILT),test -f web/build/index.html,cd web && env -u NODE_OPTIONS npm run build)
+	DOCKER="$(DOCKER)" STACK_PART="$(STACK_PART)" bash scripts/stack_test.sh
 
 # The same gates on the made-up sample (sample/README.md); its pictures are drawn first.
 SAMPLE_ENV := BATHYS_CONTENT_DIR=sample/content BATHYS_RESEARCH_DIR=sample/docs/research BATHYS_PICTURES_DIR=.build/sample-pictures \

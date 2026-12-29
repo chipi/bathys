@@ -74,4 +74,4 @@ if [ -z "$ready" ]; then
   exit 1
 fi
 
-env -u NODE_OPTIONS npx playwright test -c stack/playwright.config.mjs
+env -u NODE_OPTIONS node scripts/stack_parts.mjs run "${STACK_PART:-all}"
