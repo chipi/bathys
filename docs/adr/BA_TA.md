@@ -2009,7 +2009,7 @@ used.
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
-| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.1 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
+| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.2 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
 
 ### Questions closed by a part of the build or a test
 
