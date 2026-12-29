@@ -18,6 +18,7 @@
 			"sources": ["s1"]
 		}
 	},
+	"interactive": "test-dive",
 	"chapters": [
 		{
 			"id": "first",

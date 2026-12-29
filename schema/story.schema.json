@@ -19,6 +19,7 @@
     "title": { "$ref": "bathys:common#/$defs/text" },
     "question": { "$ref": "bathys:common#/$defs/text" },
     "dek": { "$ref": "bathys:common#/$defs/text" },
+    "interactive": { "$ref": "bathys:common#/$defs/slug" },
     "collection": { "$ref": "bathys:common#/$defs/slug" },
     "published": { "$ref": "bathys:common#/$defs/date" },
     "hero": {

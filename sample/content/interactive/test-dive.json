@@ -1,0 +1,366 @@
+{
+	"id": "test-dive",
+	"type": "section",
+	"title": "A test dive",
+	"line": "Two test hours, down to a test floor and back.",
+	"intro": [
+		"A made-up trench, cut from one side to the other."
+	],
+	"still": "draw-test-sub",
+	"alt": "A cut through a made-up trench with a made-up craft on the line of its dive.",
+	"source-pack": "test-dive-sources.json",
+	"start": "08:00",
+	"stops": [
+		{
+			"id": "leave",
+			"minute": 0,
+			"title": "Under way",
+			"text": "The made-up hatch closes.",
+			"clock": "08:00",
+			"feet": 0,
+			"lamps": "off",
+			"quote": {
+				"text": "we began at 8:00 a.m.",
+				"by": "A made-up pilot, 1900",
+				"source": "s1"
+			},
+			"held": [
+				{
+					"source": "s1",
+					"quoted": [
+						"The made-up hatch closed and we began at 8:00 a.m."
+					]
+				}
+			]
+		},
+		{
+			"id": "dark",
+			"minute": 30,
+			"title": "Dark water",
+			"text": "The made-up water is dark here.",
+			"clock": "08:30",
+			"feet": 9800,
+			"lamps": "blink",
+			"quote": {
+				"text": "the made-up water was dark at 9,800 feet",
+				"by": "A made-up pilot, 1900",
+				"source": "s1"
+			},
+			"held": [
+				{
+					"source": "s1",
+					"quoted": [
+						"At 8:30 a.m. the made-up water was dark at 9,800 feet."
+					]
+				}
+			]
+		},
+		{
+			"id": "lamps",
+			"minute": 40,
+			"title": "The lamps tried",
+			"text": "A made-up test of the lamps.",
+			"lamps": "blink",
+			"held": [
+				{
+					"source": "s1",
+					"quoted": [
+						"three lamps lit"
+					]
+				}
+			]
+		},
+		{
+			"id": "floor",
+			"minute": 60,
+			"title": "The floor",
+			"text": "They settle on the made-up floor.",
+			"clock": "09:00",
+			"feet": 29528,
+			"signs": [
+				"silt"
+			],
+			"lamps": "on",
+			"quote": {
+				"text": "we settled on the made-up floor",
+				"by": "A made-up pilot, 1900",
+				"source": "s1"
+			},
+			"held": [
+				{
+					"source": "s1",
+					"quoted": [
+						"At 9:00 a.m. we settled on the made-up floor at 29,528 feet."
+					]
+				},
+				{
+					"ref": {
+						"kind": "place",
+						"id": "sample-deep"
+					},
+					"quoted": [
+						"9,000 m"
+					]
+				}
+			]
+		},
+		{
+			"id": "leaving",
+			"minute": 80,
+			"title": "Leaving",
+			"text": "The made-up ballast falls away.",
+			"signs": [
+				"shot",
+				"silt"
+			],
+			"lamps": "on",
+			"held": [
+				{
+					"source": "s1",
+					"quoted": [
+						"The made-up log gives three lamps lit."
+					]
+				}
+			],
+			"clock": "09:20",
+			"worked": [
+				"clock"
+			]
+		},
+		{
+			"id": "surface",
+			"minute": 120,
+			"title": "Up again",
+			"text": "Back on top of the made-up sea.",
+			"clock": "10:00",
+			"feet": 0,
+			"worked": [
+				"depth"
+			],
+			"lamps": "off",
+			"held": [
+				{
+					"source": "s1",
+					"quoted": [
+						"At 10:00 a.m. we were up again."
+					]
+				}
+			]
+		}
+	],
+	"timeline": [
+		[
+			0,
+			0
+		],
+		[
+			30,
+			9800
+		],
+		[
+			60,
+			29528
+		],
+		[
+			80,
+			29528
+		],
+		[
+			120,
+			0
+		]
+	],
+	"pressure": {
+		"metres-per-bar": 10,
+		"ref": {
+			"kind": "science-article",
+			"id": "test-light"
+		},
+		"quoted": [
+			"1 bar for every 10 metres"
+		]
+	},
+	"levels": [
+		{
+			"name": "gauge",
+			"value-m": 9000,
+			"text": "the made-up floor, 9,000 m",
+			"held": [
+				{
+					"ref": {
+						"kind": "place",
+						"id": "sample-deep"
+					},
+					"quoted": [
+						"9,000 m"
+					]
+				}
+			]
+		},
+		{
+			"name": "today",
+			"value-m": 9000,
+			"text": "the deepest made-up spot, 9,000 m",
+			"held": [
+				{
+					"ref": {
+						"kind": "place",
+						"id": "sample-deep"
+					},
+					"quoted": [
+						"9,000 m"
+					]
+				}
+			]
+		},
+		{
+			"name": "everest",
+			"value-m": 9000,
+			"text": "a test hill of 9,000 m",
+			"held": [
+				{
+					"ref": {
+						"kind": "place",
+						"id": "sample-deep"
+					},
+					"quoted": [
+						"9,000 m"
+					]
+				}
+			]
+		},
+		{
+			"name": "daylight",
+			"value-m": 200,
+			"text": "lit above 200 m",
+			"held": [
+				{
+					"ref": {
+						"kind": "science-article",
+						"id": "test-light"
+					},
+					"quoted": [
+						"Its first 200 metres are the lit ones"
+					]
+				}
+			]
+		}
+	],
+	"profile": {
+		"km": 100,
+		"landing-km": 50,
+		"points": [
+			[
+				0,
+				3000
+			],
+			[
+				30,
+				6000
+			],
+			[
+				50,
+				8500
+			],
+			[
+				70,
+				6000
+			],
+			[
+				100,
+				4000
+			]
+		],
+		"grid-landing-m": 8500,
+		"grid-deepest-m": 8500,
+		"today-apart-km": 5
+	},
+	"names": [
+		{
+			"text": "West side",
+			"km": 15,
+			"depth-m": 7000
+		},
+		{
+			"text": "East side",
+			"km": 85,
+			"depth-m": 7000,
+			"beside": true
+		}
+	],
+	"plan": {
+		"picture": "test-region-map",
+		"w": 196,
+		"h": 100,
+		"a": [
+			0.5,
+			0.05
+		],
+		"b": [
+			0.5,
+			0.95
+		],
+		"land": [
+			0.5,
+			0.5
+		],
+		"today": [
+			0.6,
+			0.5
+		]
+	},
+	"craft": {
+		"graphic": "draw-test-sub",
+		"sphere": [
+			0.5,
+			0.7
+		],
+		"length-held": [
+			{
+				"ref": {
+					"kind": "asset",
+					"id": "test-sub"
+				},
+				"quoted": [
+					"A short description."
+				]
+			}
+		]
+	},
+	"source-names": {
+		"s1": "A made-up log"
+	},
+	"notes": [
+		{
+			"h": "The cut",
+			"text": "A made-up grid puts the floor at about 8,500 m there.",
+			"held": [
+				{
+					"ref": {
+						"kind": "place",
+						"id": "sample-deep"
+					},
+					"quoted": [
+						"The deepest made-up spot"
+					]
+				}
+			]
+		},
+		{
+			"h": "What is drawn",
+			"text": "The lamp, the shot and the silt are signs, not pictures of what was seen."
+		}
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/",
+			"kind": "report"
+		}
+	],
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	}
+}
