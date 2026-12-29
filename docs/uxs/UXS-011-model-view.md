@@ -1,6 +1,6 @@
 # UXS-011 — The Model view
 
-> **Status** · Draft v0.10 · 2026-12-29  
+> **Status** · Draft v0.11 · 2026-12-29  
 > **Visual fidelity** · Verified against prototype (the built page, screenshots at 1440 and 390 wide, drawn by a
 > software renderer; no phone)  
 > **IA anchor** · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
@@ -29,7 +29,7 @@ screen as the picture, that the picture is a reconstruction and how sure each pa
 
 In scope · the model page at `/atlas/asset/{id}/model`: head, stage, camera row, part card,
 a short account and the line to the sources; the sources page at `/atlas/asset/{id}/model/sources`; the Model tab of the
-entry panel (with UXS-002); the craft taken apart at `/atlas/asset/{id}/model/apart`; its size at `/atlas/asset/{id}/model/size`; how it works at `/atlas/asset/{id}/model/how`.  
+entry panel (with UXS-002); the craft taken apart at `/atlas/asset/{id}/model/apart`; its size at `/atlas/asset/{id}/model/size`; how it works at `/atlas/asset/{id}/model/how`; its drawing at `/atlas/asset/{id}/model/blueprint`.  
 Non-goals · the craft itself, which is content.  
 Boundary note · What the camera does, when the viewer is fetched and what it costs belong in RFC-021.
 
@@ -130,6 +130,20 @@ is beside the stage with its sources folded; the drawing is called a diagram whe
 | Moving | levels, shot and bubbles move while the view is on screen; with reduced motion each step stands at its end |
 | With no model drawn | every step in words, one under another |
 
+## Blueprint
+
+A drawing on dark paper: the side, the front and the top without perspective, sharp edges bright, hidden edges faint,
+fittings whose mount is not documented dashed. Dimensions and leaders stand over it, each with the number of its
+sources, and only where a source gives the figure. "Cutaway" opens the side on the centre plane, the cut walls hatched.
+
+| Region | Rule |
+|---|---|
+| Views | a row of words over the drawing, "Sheet" first, and "Cutaway" at the far end; underlined when chosen; no boxed buttons |
+| Picture | as tall as the chosen views need, at most 80% of the screen; three views one under another under 700px |
+| One view | the wheel looks closer once it has been pressed, and a drag moves it |
+| A part | a press marks it in the accent and opens its card |
+| Under the drawing | the craft's name block; the figures in words and the sources of the numbers, both folded |
+
 ## Component states
 
 | State | Appearance |
@@ -181,6 +195,7 @@ not drawn says so and why. The close button is 44px square at the top corner.
 
 ## Changelog
 
+- v0.11 · 2026-12-29 · The drawing, on a page of its own.
 - v0.10 · 2026-12-29 · Under the views of a craft, a link to the craft side by side (UXS-016).
 - v0.9 · 2026-12-29 · The view of how a craft works, on a page of its own.
 - v0.8 · 2026-12-29 · The view of how big a craft is, on a page of its own.

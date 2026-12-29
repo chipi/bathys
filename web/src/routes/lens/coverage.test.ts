@@ -135,6 +135,12 @@ const ROUTES: Route[] = [
 		address: (p) => `/atlas/${p.kind}/${p.id}/model/how`
 	},
 	{
+		page: 'atlas/[kind]/[id]/model/blueprint/+page@.svelte',
+		load: 'atlas/[kind]/[id]/model/blueprint/+page.server.ts',
+		entries: 'atlas/[kind]/[id]/model/blueprint/+page.server.ts',
+		address: (p) => `/atlas/${p.kind}/${p.id}/model/blueprint`
+	},
+	{
 		page: 'atlas/[kind]/[id]/model/sources/+page@.svelte',
 		load: 'atlas/[kind]/[id]/model/sources/+page.server.ts',
 		entries: 'atlas/[kind]/[id]/model/sources/+page.server.ts',

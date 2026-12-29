@@ -8,6 +8,7 @@ import {
 	featureAddress,
 	modelAddress,
 	modelApartAddress,
+	modelBlueprintAddress,
 	modelHowAddress,
 	modelSizeAddress,
 	modelSourcesAddress,
@@ -48,7 +49,7 @@ import {
 } from './editorial';
 import { files } from './files';
 import { glossary } from './glossary';
-import { apartModels, howModels, publishedModels, sizeModels } from './models';
+import { apartModels, blueprintModels, howModels, publishedModels, sizeModels } from './models';
 import { publishedFigures, type FigureFile } from './interactive';
 import { dated } from '#lib/components/interactive/years.ts';
 import { parseInline } from './refs';
@@ -328,6 +329,16 @@ function modelHowDocuments(): Document[] {
 	}));
 }
 
+function modelBlueprintDocuments(): Document[] {
+	return blueprintModels().map((found) => ({
+		g: 'page',
+		t: model.blueprintView.listName(found.full_name),
+		l: found.blueprint!.line,
+		h: modelBlueprintAddress(found.id),
+		passages: text(found.blueprint!.note)
+	}));
+}
+
 function modelSizeDocuments(): Document[] {
 	return sizeModels().map((found) => ({
 		g: 'page',
@@ -410,6 +421,7 @@ export function documents(): Document[] {
 		...modelDocuments(),
 		...modelApartDocuments(),
 		...modelSizeDocuments(),
+		...modelBlueprintDocuments(),
 		...modelHowDocuments(),
 		...modelSourceDocuments(),
 		...storyDocuments(),

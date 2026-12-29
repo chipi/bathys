@@ -317,6 +317,64 @@ export interface Told {
 	citations: Citation[];
 }
 
+export type ViewKey = 'side' | 'front' | 'top';
+
+/** One view of the drawing: where it looks from, and the metres it holds across and up. */
+export interface SheetView {
+	title: string;
+	dir: Point;
+	up: Point;
+	u: Span;
+	v: Span;
+}
+
+export interface Dimension {
+	view: ViewKey;
+	a: Point;
+	b: Point;
+	from: Point;
+	to: Point;
+	text: string;
+	drop_when_small?: boolean;
+}
+
+export interface Leader {
+	view: ViewKey;
+	from: Point;
+	to: Point;
+	text: string;
+	cut_only?: boolean;
+}
+
+/** The drawing as the file says it. */
+export interface BlueprintPlan {
+	title: string;
+	line: string;
+	note: string;
+	name_block: { name: string; subtitle: string; note: string };
+	// The view a narrow screen opens on.
+	phone_view: ViewKey | 'sheet';
+	views: Record<ViewKey, SheetView>;
+	dimensions: (Dimension & { citations: Citation[] })[];
+	notes: (Leader & { citations: Citation[] })[];
+	cut: Record<string, { normal: Point; at: number }>;
+	sections: Section[];
+	// The systems whose hidden lines are drawn only in the cut view, and the parts that have none.
+	inner: string[];
+	unhidden: string[];
+}
+
+/** The same for the drawing: each figure with the number of its sources, and the parts by id. */
+export interface BlueprintScene extends Pick<
+	BlueprintPlan,
+	'phone_view' | 'views' | 'cut' | 'sections'
+> {
+	dimensions: (Dimension & { ref: number })[];
+	notes: (Leader & { ref: number })[];
+	inner: string[];
+	unhidden: string[];
+}
+
 /** How the craft works, as the file says it. */
 export interface HowPlan {
 	title: string;
@@ -373,9 +431,11 @@ export interface SceneData {
 	parts: ScenePart[];
 	apart?: Apart;
 	how?: { steps: HowStep[]; diagram: Diagram; full_depth_ft: number };
+	blueprint?: BlueprintScene;
 }
 
-export interface ModelFile extends Omit<SceneData, 'apart' | 'how'> {
+export interface ModelFile extends Omit<SceneData, 'apart' | 'how' | 'blueprint'> {
+	blueprint?: BlueprintPlan;
 	how?: HowPlan;
 	apart?: ApartPlan;
 	size?: Size;

@@ -1569,5 +1569,223 @@
 				"source_line": "A made-up line about the figures."
 			}
 		]
+	},
+	"blueprint": {
+		"title": "Read the drawing.",
+		"line": "Three made-up views.",
+		"note": "Line work comes from made-up shapes.",
+		"name_block": {
+			"name": "TEST SUB",
+			"subtitle": "A made-up craft",
+			"note": "Not a plan of anything."
+		},
+		"phone_view": "side",
+		"views": {
+			"side": {
+				"title": "Side",
+				"dir": [
+					0,
+					0,
+					1
+				],
+				"up": [
+					0,
+					1,
+					0
+				],
+				"u": [
+					-4,
+					4
+				],
+				"v": [
+					-3,
+					3
+				]
+			},
+			"front": {
+				"title": "From ahead",
+				"dir": [
+					1,
+					0,
+					0
+				],
+				"up": [
+					0,
+					1,
+					0
+				],
+				"u": [
+					-2,
+					2
+				],
+				"v": [
+					-3,
+					3
+				]
+			},
+			"top": {
+				"title": "From above",
+				"dir": [
+					0,
+					1,
+					0
+				],
+				"up": [
+					0,
+					0,
+					-1
+				],
+				"u": [
+					-4,
+					4
+				],
+				"v": [
+					-2,
+					2
+				]
+			}
+		},
+		"dimensions": [
+			{
+				"view": "side",
+				"a": [
+					-2.5,
+					-2,
+					0
+				],
+				"b": [
+					2.5,
+					-2,
+					0
+				],
+				"from": [
+					-2.5,
+					0,
+					0
+				],
+				"to": [
+					2.5,
+					0,
+					0
+				],
+				"text": "5 m",
+				"citations": [
+					{
+						"key": "s1"
+					}
+				]
+			},
+			{
+				"view": "front",
+				"a": [
+					0,
+					-0.8,
+					1.4
+				],
+				"b": [
+					0,
+					0.8,
+					1.4
+				],
+				"from": [
+					0,
+					-0.8,
+					0
+				],
+				"to": [
+					0,
+					0.8,
+					0
+				],
+				"text": "1.6 m",
+				"citations": [
+					{
+						"key": "s1"
+					}
+				],
+				"drop_when_small": true
+			}
+		],
+		"notes": [
+			{
+				"view": "side",
+				"from": [
+					1.2,
+					-0.9,
+					0
+				],
+				"to": [
+					3,
+					-2.2,
+					0
+				],
+				"text": "a made-up window",
+				"citations": [
+					{
+						"key": "s1"
+					}
+				]
+			},
+			{
+				"view": "side",
+				"from": [
+					0,
+					0.8,
+					0
+				],
+				"to": [
+					1.5,
+					2.2,
+					0
+				],
+				"text": "a made-up wall",
+				"citations": [
+					{
+						"key": "s1"
+					}
+				],
+				"cut_only": true
+			}
+		],
+		"cut": {
+			"shell": {
+				"normal": [
+					0,
+					0,
+					-1
+				],
+				"at": 0
+			}
+		},
+		"sections": [
+			{
+				"type": "shell_slices",
+				"parts": [
+					"cabin-ring"
+				]
+			},
+			{
+				"type": "walls",
+				"parts": [
+					"neck"
+				],
+				"wall": 0.05
+			},
+			{
+				"type": "hull",
+				"body": "neck",
+				"ends": [
+					"hull",
+					"hull"
+				],
+				"wall": 0.05
+			}
+		],
+		"inner": [
+			"Cabin"
+		],
+		"unhidden": [
+			"hull-walls"
+		]
 	}
 }

@@ -122,10 +122,23 @@ export const model = {
 		year: 'Year',
 		reached: 'Reached'
 	},
+	blueprintView: {
+		pageTitle: (name: string) => `${name}, the drawing · Bathys`,
+		listName: (name: string) => `${name}, the drawing`,
+		stageLabel: (name: string) => `The drawing of ${name}. Press a part to mark it.`,
+		loading: 'Drawing.',
+		views: 'Views on the drawing',
+		sheet: 'Sheet',
+		cut: 'Cutaway',
+		figures: 'The figures on the drawing',
+		sources: 'Sources of the numbers',
+		metres: (value: number) => `${value} m`
+	},
 	views: {
 		label: 'Views of the model',
 		craft: 'The craft',
 		apart: 'Take it apart',
+		blueprint: 'Blueprint',
 		how: 'How it works',
 		size: 'Size'
 	},
