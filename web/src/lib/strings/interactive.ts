@@ -22,6 +22,8 @@ export const interactive = {
 		play: 'Play the day',
 		pause: 'Pause',
 		replay: 'Play the day again',
+		wayDown: (minutes: number) =>
+			`The way down took ${Math.floor(minutes / 60)} h ${minutes % 60} min.`,
 		stop: (n: number, of: number) => `Stop ${number.format(n)} of ${number.format(of)}`,
 		stops: (n: number) => `All ${number.format(n)} stops, as a list`,
 		about: (value: number) => `about ${metres(value)}`,

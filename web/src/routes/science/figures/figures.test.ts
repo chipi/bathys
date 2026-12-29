@@ -70,6 +70,13 @@ describe.skipIf(!figures.length)(`a figure's page on ${CONTENT}`, () => {
 		}
 	});
 
+	it.runIf(figures.some((figure) => figure.id === 'test-dive'))(
+		'says how long the way down took, from the two clocks',
+		async () => {
+			expect(plain(await page('test-dive'))).toContain('The way down took 1 h 0 min.');
+		}
+	);
+
 	it('gives every drawing its size and a text alternative, and loads none ahead', async () => {
 		for (const figure of figures) {
 			const images = (await page(figure.id)).match(/<img\b[^>]*>/g) ?? [];

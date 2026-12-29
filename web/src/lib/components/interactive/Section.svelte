@@ -98,6 +98,10 @@
 {#snippet told(one: Stop)}
 	<p class="when">{when(one)} · {deep(one)}</p>
 	<p>{one.text}</p>
+	{#if one.minute === section.rest}
+		<!-- Worked out from the two clocks, so that it cannot part from them. -->
+		<p>{words.wayDown(section.rest)}</p>
+	{/if}
 	{#if one.quote}
 		<blockquote>
 			<p>“{one.quote.text}”</p>
