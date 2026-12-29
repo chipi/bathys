@@ -1,11 +1,13 @@
 <!-- The controls of a line of time, drawn as the line itself: a step to the stop before and after, play,
 and a range lying on the depth of the dive. One component for a scene over the sea and for a figure on
-its plate (`skin`). Presentation only: it holds no time and moves nothing itself. -->
+its plate (`skin`). A figure with a scale of its own takes the buttons alone (`line={false}`). Presentation only: it holds no time and moves nothing itself. -->
 <script lang="ts">
 	import { downAt, fraction, nearest, path, type Profile } from './line.ts';
 
 	interface Props {
 		skin: 'sea' | 'plate';
+		// False for the buttons alone: no line, no time and no stop's name.
+		line?: boolean;
 		time: number;
 		length: number;
 		stops: number[];
@@ -33,12 +35,14 @@ its plate (`skin`). Presentation only: it holds no time and moves nothing itself
 			replay?: string;
 		};
 		onstep: (by: -1 | 1) => void;
-		onseek: (time: number) => void;
+		// Asked only of a player with a line.
+		onseek?: (time: number) => void;
 		ontoggle: () => void;
 	}
 
 	let {
 		skin,
+		line = true,
 		time,
 		length,
 		stops,
@@ -95,7 +99,7 @@ its plate (`skin`). Presentation only: it holds no time and moves nothing itself
 <svelte:window onpointermove={stir} ontouchstart={stir} onkeydown={stir} />
 
 <div
-	class={['dl-player', `dl-${skin}`, { 'dl-live': live, 'dl-quiet': quiet }]}
+	class={['dl-player', `dl-${skin}`, { 'dl-live': live, 'dl-quiet': quiet, 'dl-bare': !line }]}
 	role="group"
 	aria-label={names.time}
 	onfocusin={stir}
@@ -146,49 +150,51 @@ its plate (`skin`). Presentation only: it holds no time and moves nothing itself
 		</button>
 	</div>
 
-	{#if clock}
+	{#if line && clock}
 		<p class="dl-clock">
 			<span class="dl-time">{clock}</span>
 			{#if note}<span class="dl-note">{note}</span>{/if}
 		</p>
 	{/if}
 
-	<!-- svelte-ignore a11y_no_static_element_interactions -->
-	<div class="dl-line" onpointermove={hover} onpointerleave={() => (over = null)}>
-		{#if title}
-			<p class="dl-title" style:--at={fraction(time, length)} aria-hidden="true">
-				{title}
-			</p>
-		{/if}
-		<svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
-			<path class="dl-whole" d={path(profile, length, length)} />
-			<path class="dl-passed" d={path(profile, length, time)} />
-		</svg>
-		{#each stops as stop, index (index)}
-			<i
-				class={['dl-stop', { 'dl-passed': stop <= time }]}
-				style:left={across(stop)}
-				style:top={down(stop)}
-			></i>
-		{/each}
-		<input
-			type="range"
-			min="0"
-			max={length}
-			step="1"
-			value={Math.round(time)}
-			aria-label={names.time}
-			aria-valuetext={names.valueText}
-			oninput={(event) => onseek(Number(event.currentTarget.value))}
-			onkeydown={key}
-		/>
-		<i class="dl-thumb" style:left={across(time)} style:top={down(time)}></i>
-		{#if over !== null && stopNames?.[over]}
-			<span class="dl-tip dl-stop-tip" style:left={across(stops[over])} aria-hidden="true"
-				>{stopNames[over]}</span
-			>
-		{/if}
-	</div>
+	{#if line}
+		<!-- svelte-ignore a11y_no_static_element_interactions -->
+		<div class="dl-line" onpointermove={hover} onpointerleave={() => (over = null)}>
+			{#if title}
+				<p class="dl-title" style:--at={fraction(time, length)} aria-hidden="true">
+					{title}
+				</p>
+			{/if}
+			<svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+				<path class="dl-whole" d={path(profile, length, length)} />
+				<path class="dl-passed" d={path(profile, length, time)} />
+			</svg>
+			{#each stops as stop, index (index)}
+				<i
+					class={['dl-stop', { 'dl-passed': stop <= time }]}
+					style:left={across(stop)}
+					style:top={down(stop)}
+				></i>
+			{/each}
+			<input
+				type="range"
+				min="0"
+				max={length}
+				step="1"
+				value={Math.round(time)}
+				aria-label={names.time}
+				aria-valuetext={names.valueText}
+				oninput={(event) => onseek?.(Number(event.currentTarget.value))}
+				onkeydown={key}
+			/>
+			<i class="dl-thumb" style:left={across(time)} style:top={down(time)}></i>
+			{#if over !== null && stopNames?.[over]}
+				<span class="dl-tip dl-stop-tip" style:left={across(stops[over])} aria-hidden="true"
+					>{stopNames[over]}</span
+				>
+			{/if}
+		</div>
+	{/if}
 </div>
 
 <style>
@@ -423,6 +429,11 @@ its plate (`skin`). Presentation only: it holds no time and moves nothing itself
 		.dl-quiet .dl-stop {
 			opacity: 1;
 		}
+	}
+	/* The buttons alone take their own width. */
+	.dl-bare {
+		display: inline-flex;
+		container-type: normal;
 	}
 	/* A phone: over the sea one row, the time said by the title; on the plate the time above, the line,
 	   then the buttons. */

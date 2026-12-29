@@ -57,6 +57,21 @@ describe('the player', () => {
 		);
 	});
 
+	it('is the buttons alone where a figure has a scale of its own, in either skin', () => {
+		for (const skin of ['sea', 'plate']) {
+			const html = drawn({ skin, line: false, clock: '08:33', title: 'Cold water' });
+
+			for (const name of [names.previous, names.play, names.next]) {
+				expect(html).toContain(`aria-label="${name}"`);
+			}
+			expect(html).toContain('dl-bare');
+			expect(html).not.toContain('type="range"');
+			expect(html).not.toContain('dl-stop');
+			expect(html).not.toContain('08:33');
+			expect(html).not.toContain('Cold water');
+		}
+	});
+
 	it('takes either skin, and says the time, its note and the stop where given', () => {
 		const html = drawn({ skin: 'plate', clock: '08:33', note: 'about 91 m', title: 'Cold water' });
 
