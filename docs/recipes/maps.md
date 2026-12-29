@@ -7,6 +7,19 @@ own, in code, to the standard of a locator or thematic map in a National Geograp
 subject, an honest projection, quiet land, few labels, each in its place. This page says how, so that a map made next
 month by another hand reads like one made today. An image model is never asked for a map: it misplaces continents.
 
+## Which recipe
+
+| What is wanted | Recipe | Drawn |
+|---|---|---|
+| A small map or thematic figure inside a page | this one | live, by the page's code |
+| A locator card, or a picture of one place, a region, the world or a route | [Map plates](map-plates.md) | once, from a spec, by a tool outside this repository |
+| A time series, a depth diagram or a section through the sea floor | [Plate charts](plate-charts.md) | once, the same way |
+
+The rules below on borders, names and what may never be mapped hold for every map. A plate has its own projection,
+colours, labels and coastline, in its recipe.
+
+## Where it began
+
 The first map made by it is the reef belt in "Where reefs can grow". The route maps of Atlas feature articles
 ([UXS-001](../uxs/UXS-001-atlas-feature-article.md)) are older than this page and do not yet follow all of it.
 

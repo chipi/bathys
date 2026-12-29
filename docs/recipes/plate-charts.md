@@ -7,6 +7,8 @@ a trench looks like in a cut. These are drawn as charts in the same language as 
 that a chart and a map can sit on one page and look like work of one hand. This recipe fixes the three kinds in use:
 the time series, the depth diagram and the section.
 
+Like a map plate, each is drawn from a spec by a tool that is kept outside this repository.
+
 ## Quick reference
 
 | Question | Answer |
@@ -79,15 +81,24 @@ Rules:
 - The vertical stretch is always stated, and the true-scale strip is never left out.
 - Names of plates, platforms and zones are used only as the Atlas or a science article uses them.
 
-## Steps
+## Make a chart or a section
 
-1. Write the chart's point in one sentence.
-2. Gather the figures, each with its source; for a series, work it out and keep the script and its output.
-3. Draw it in the plate's language. Place the subject first, then labels.
-4. Look at the picture at full size and at phone width.
-5. Someone other than the maker checks every figure, name and sentence against its source, and re-computes a series.
-6. The finished picture is recorded and stored like any picture of ours, with its data sources in the record. A
-   section of a mission or a place is named on the entry as a map is ([put it on an entry](map-plates.md#put-it-on-an-entry)).
+1. **Gather what the writer supplies:** the chart's point in one sentence; every figure with its source; the title,
+   the lines above, the note below, the caption and the text alternative (`alt`). For a series, the values and the
+   script that worked them out, kept together with its output. For a section, the line of the cut, and as for a map
+   the places it marks and the places withheld.
+2. **Write them into the spec.** The spec and its values are content, so they are never put in this repository.
+3. **Draw it.** The tool gives back the picture, served and lossless, and its record, with `alt` and `caption`. A
+   section is a map as well: its record has `map`, `marks` and, where it marks no point, `region_only`. A time series
+   or a depth diagram is no map and has none of the three. A refusal or a failed check is put right in the spec.
+4. **Look at it** at full size and at 390 px wide, and draw again until nothing collides or is cut off.
+5. **Have it read** by someone who did not make it: every figure, name and sentence against its source, a series
+   computed again, and on a section [what only a person can see](map-plates.md#what-only-a-person-can-see). The reader
+   writes `{research}/YYYY-MM-DD-plates-<id>-review.md` and edits nothing.
+6. **Place it.** Store and record it as a plate is ([put it on an entry](map-plates.md#put-it-on-an-entry)), then
+   `make pictures-sizes`, `make content-check`, commit in each clone and `make content-push`. A section of a mission
+   or a place is named on the entry as a map is. A time series or a depth diagram is named in no entry's `maps`; a
+   science article shows it as a figure.
 
 ## Verification
 

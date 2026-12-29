@@ -7,8 +7,12 @@ paper ground, the sea floor in relief, quiet land, few and careful labels. It se
 science article or a story. The style is fixed here so that every plate looks like a page of the same atlas, whoever
 makes it.
 
-The [maps recipe](maps.md) covers small maps drawn as live figures inside a page. This recipe covers the plate: a
-rendered picture, made once, recorded and shown like any other picture of ours.
+The [maps recipe](maps.md) is where to start: it says whether a live figure, a plate or a chart is wanted. This
+recipe covers the plate: a rendered picture, made once, recorded and shown like any other picture of ours.
+
+A plate is drawn from a spec, a file of data that says what the picture holds, by a tool that is kept outside this
+repository. The writer supplies the facts and looks at what comes back; how the tool is run is documented with the
+tool. A writer without it can still prepare and check everything below except the drawing itself.
 
 ## Quick reference
 
@@ -26,6 +30,7 @@ rendered picture, made once, recorded and shown like any other picture of ours.
 | Movement | A tapered arrow in sea ink that fades in from its tail |
 | Relief and depths | NOAA ETOPO1, public domain |
 | Coast and names | Natural Earth 1:10m, public domain |
+| Drawn by | A tool outside this repository, from one spec for each picture |
 | Never | An image model drawing a map; a withheld position; a political border; an invented feature |
 
 ## Kinds of plate
@@ -108,18 +113,48 @@ Above: a kicker in small red capitals (the section and the region, or "Live sea"
 two or three lines that say the plate's one point. Below: the depth or data legend at the left, then one or two
 lines of sources in small grey sans. A scale bar sits in a corner of the map on a pale panel.
 
-## Steps
+## Make a plate
 
-1. Write the plate's point in one sentence, and list what is to be marked with the source of each.
-2. Choose the frame: the smallest rectangle that holds the point with sea around it. A region is plotted with
-   longitude scaled by the cosine of its middle latitude; a polar region is plotted from the pole with distance in
-   step with latitude, and the rectangle is filled to its corners.
-3. Fetch the relief for that rectangle and the coast and names; nothing fetched is put in the repository.
-4. Render the layers; place the subject, then the movement, then the labels.
-5. Look at the picture at full size and at phone width. Fix what collides, what cannot be read and what is empty.
-6. Someone other than the maker checks every position, name and figure against its source.
-7. The finished picture is recorded and stored like any picture of ours, as our own work under CC BY 4.0, with its
-   data sources in the record.
+1. **Gather what the writer supplies**, before anything is drawn:
+
+   | What | What it holds |
+   |---|---|
+   | The point | One sentence that says what the picture shows |
+   | The facts | Every position, name and figure to be on it |
+   | The sources | Beside each fact, its Atlas entry or named source; a position is rounded as the source rounds it |
+   | The marks | Every Atlas place the picture marks or outlines as a spot: a ring, an area, a leader, an end of a cut |
+   | The places withheld | Every place in view whose position the content withholds, whether or not it is the subject |
+   | The words | The title, the lines above and the note below the map, the caption and the text alternative (`alt`) |
+
+2. **Write them into the spec** and frame the smallest straight-edged rectangle that holds the point with sea around
+   it. The spec holds content, so it is never put in this repository.
+3. **Draw it.** The tool gives back the picture, served and lossless, and the picture's record. What the record says
+   of a map is `map`, `marks`, `region_only` (only where no point is marked), `alt` and `caption`; the caption names
+   the data. A refusal or a failed check from the tool is put right in the spec, not worked around.
+4. **Look at it** at full size and at 390 px wide. Fix what collides, what cannot be read, what is empty and any name
+   that was left out for want of room but is needed, and draw again.
+5. **Have it read** by someone who did not make it. The reader opens the sources and checks every position, every
+   name and its spelling, every figure and sentence, the `marks` list against what the picture shows, and the two
+   things under [what only a person can see](#what-only-a-person-can-see). The reader writes
+   `{research}/YYYY-MM-DD-plates-<id>-review.md` and edits nothing. The maker applies it, draws again, and a changed
+   picture is looked at again by the reader.
+6. **Place it** as [below](#put-it-on-an-entry), run `make pictures-sizes` and `make content-check`, commit in each
+   clone, and `make content-push` ([working here](working-here.md)).
+
+A stored, checked picture stays until a new drawing of it has been looked at and checked again.
+
+### What only a person can see
+
+A tool that draws and a check that reads records see what the spec and the record say, not what the picture gives
+away.
+
+- **A mission related to a withheld place.** A spec names places, not the missions that will show its picture.
+  Before a map goes on a mission, read the mission's relations, from both sides. Where any related place has
+  `no_position`, the map marks no point and is `region_only`. The content check refuses one that is not so recorded;
+  that the picture really marks no point is the reader's look.
+- **Whether a shape gives a place away.** A ring centred on the position, a frame centred on it or drawn tight round
+  it, an inset, the end of a line or a label set beside it can each say where the place is, with no point drawn. A
+  region is drawn wide enough, and off centre enough, that the position cannot be read from it.
 
 ## Put it on an entry
 
@@ -215,3 +250,5 @@ the new review.
 | A data layer hides the sea floor | Lower its opacity until the shading shows through |
 | Too few names | Allow a lower rank of town and cape; add bays and straits by hand, with a source |
 | Names crowd the subject | Remove the nearest names; the subject wins |
+| The tool refuses a point | The place's position is withheld: show its region, and leave it out of `marks` |
+| A source file the tool needs cannot be had | Stop and try later; do not take the data from another place |

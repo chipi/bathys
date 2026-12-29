@@ -5,6 +5,10 @@ description: Make or redo a Bathys map (a world map, a locator, a route, a thema
 
 # maps
 
+For maps drawn live by a page's code. A rendered picture (a locator card, a plate, a section, a chart) is made from a
+spec by a tool outside this repository: follow the `map-plates` or `plate-charts` skill for it. The table "Which
+recipe" in `docs/recipes/maps.md` chooses.
+
 Follow `docs/recipes/maps.md`; it chooses the projection and fixes the colours, the labels and the checks. The worked
 example is the reef belt: `web/src/lib/components/science/ReefbeltDiagram.svelte`, on the frame `WorldMap.svelte`,
 with its test `reefbelt.test.ts`.

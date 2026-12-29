@@ -10,6 +10,9 @@ its paper, type, frame, tints and its one red.
 
 In short:
 
+The drawing is done by a tool outside this repository, from a spec; the recipe's "Make a chart or a section" has the
+steps. A section is recorded as a map (`map`, `marks`, `region_only`); a time series or a depth diagram is not.
+
 1. Write the chart's one point; gather every figure with its source. A series worked out here keeps its script and
    output, and its note says product, days, area and weighting.
 2. Time series, year by year: decades as bands with a middle line, the few years that matter as single lines, the
@@ -19,7 +22,8 @@ In short:
    ring for people and craft, diamond for a place; two columns at two scales when the shallows crowd.
 4. Section: banded water, shaded and engraved rock, A and B at the ends, a small plan plate showing the cut with A
    and B wholly inside it, and a true-scale strip under it with the stretch stated.
-5. Look at full size and at phone width; then someone else checks every figure and re-computes a series.
+5. Look at full size and at 390 px; then someone else checks every figure and re-computes a series.
+6. Store and record the picture, then `make pictures-sizes`, `make content-check`, `make content-push`.
 
 Traps:
 
