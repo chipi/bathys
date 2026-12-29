@@ -1,6 +1,6 @@
 <script lang="ts">
 	import PageHead from '#lib/components/shell/PageHead.svelte';
-	import { goto } from '$app/navigation';
+	import { afterNavigate, goto } from '$app/navigation';
 	import EntryPanel from '#lib/components/atlas/EntryPanel.svelte';
 	import HereToday from '#lib/components/atlas/HereToday.svelte';
 	import { catalogueAddress } from '#lib/components/atlas/kinds.ts';
@@ -10,6 +10,12 @@
 	let { data }: { data: PageData } = $props();
 
 	const back = $derived(catalogueAddress(data.entry.kind));
+
+	// What the list behind was left with, for the close link to carry. Read in the browser only.
+	let query = $state('');
+	afterNavigate(() => {
+		query = location.search;
+	});
 
 	function close() {
 		goto(back + location.search, { replace: true, reset: false });
@@ -43,7 +49,7 @@
 			entry={data.entry}
 			links={data.links}
 			pictures={data.pictures}
-			closeHref={back}
+			closeHref={back + query}
 			onclose={close}
 			timeline={data.placeId ? lines : undefined}
 			today={data.measured ? here : undefined}

@@ -24,6 +24,14 @@ test('an Atlas entry page renders its summary', async ({ page }) => {
   await expect(page.getByText(asset.curio, { exact: true })).toBeVisible();
 });
 
+test('closing a panel by its button leaves the list as it was', async ({ page }) => {
+  await page.goto('/atlas/mission?view=timeline', { waitUntil: 'networkidle' });
+  await page.locator('.cat-view a[data-id]').first().click();
+  await page.locator('.cp-close').click();
+  await expect(page).toHaveURL(/\/atlas\/mission\?view=timeline$/);
+  await expect(page.getByRole('button', { name: 'Timeline' })).toHaveAttribute('aria-pressed', 'true');
+});
+
 test('the event shell says an unknown id is no event', async ({ page }) => {
   await page.goto('/atlas/event/no-such-event');
   await expect(page.getByText('No such event.')).toBeVisible();
