@@ -224,6 +224,7 @@
           "oval": { "type": "boolean" },
           "pill": { "type": "boolean" },
           "slant": { "type": "boolean" },
+          "turn": { "type": "number", "minimum": -180, "maximum": 180 },
           "colour": { "$ref": "#/$defs/colour" },
           "surface": { "type": "boolean" },
           "normal": { "$ref": "#/$defs/point" }

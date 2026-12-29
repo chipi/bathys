@@ -210,9 +210,11 @@ export interface Decal {
 	lines: { text: string; y: number; height: number }[];
 	border?: boolean;
 	oval?: boolean;
-	// A frame with rounded ends, ruled twice.
+	// A frame with rounded ends.
 	pill?: boolean;
 	slant?: boolean;
+	// Degrees anticlockwise, as seen by a reader facing the surface.
+	turn?: number;
 	colour?: string;
 	surface?: boolean;
 	normal?: Point;

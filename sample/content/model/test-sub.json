@@ -248,6 +248,7 @@
 			"oval": false,
 			"pill": true,
 			"slant": true,
+			"turn": 30,
 			"lines": [
 				{
 					"text": "SAMPLE",

@@ -33,15 +33,10 @@ export function lettering({ size, lines, border, colour, oval, pill, slant }: De
 		g.stroke();
 	}
 	if (pill) {
-		for (const [inset, width] of [
-			[6, 8],
-			[22, 3]
-		]) {
-			g.lineWidth = width;
-			g.beginPath();
-			g.roundRect(inset, inset, c.width - 2 * inset, c.height - 2 * inset, c.height / 2 - inset);
-			g.stroke();
-		}
+		g.lineWidth = 8;
+		g.beginPath();
+		g.roundRect(6, 6, c.width - 12, c.height - 12, c.height / 2 - 6);
+		g.stroke();
 	}
 	// The room for a line: rounded ends take more of it than square ones.
 	const room = c.width - (pill ? c.height * 0.8 : 48);
@@ -79,11 +74,16 @@ function bakeCoordinates(geometry: THREE.BufferGeometry, [x0, x1]: number[], sid
 
 // A sheet bent to a surface: each point of a grid is dropped along the normal on to the mesh and
 // lifted a hair.
-function laid({ position, normal, size }: Decal, target: THREE.Mesh) {
+export function laid({ position, normal, size, turn }: Decal, target: THREE.Mesh) {
 	const n = vec(normal ?? [0, 0, 1]).normalize();
 	const up = Math.abs(n.y) > 0.9 ? new THREE.Vector3(-1, 0, 0) : new THREE.Vector3(0, 1, 0);
 	const y = up.addScaledVector(n, -up.dot(n)).normalize();
 	const x = new THREE.Vector3().crossVectors(y, n);
+	if (turn) {
+		const angle = THREE.MathUtils.degToRad(turn);
+		x.applyAxisAngle(n, angle);
+		y.applyAxisAngle(n, angle);
+	}
 	const g = new THREE.PlaneGeometry(size[0], size[1], 16, 16);
 	const P = g.attributes.position;
 	const ray = new THREE.Raycaster();
@@ -182,6 +182,7 @@ export function buildCraft(
 			for (const decal of decals.filter((d) => d.part === part.id && !d.surface)) {
 				const plate = face(new THREE.PlaneGeometry(...decal.size), decal, 0.6);
 				plate.position.copy(vec(decal.position)).sub(home);
+				if (decal.turn) plate.rotateZ(THREE.MathUtils.degToRad(decal.turn));
 				mesh.add(plate);
 			}
 			if (part.lamp) {
