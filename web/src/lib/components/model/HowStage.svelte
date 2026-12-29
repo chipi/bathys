@@ -15,6 +15,7 @@ shared player's line. With no model drawn the page holds every step in words. --
 		sourceLine?: string;
 		label?: string;
 		note?: string;
+		figure?: { view_box: string; svg: string; aria: string; caption: string };
 		sources: Cited[];
 	}
 
@@ -22,7 +23,8 @@ shared player's line. With no model drawn the page holds every step in words. --
 		modelId: string;
 		name: string;
 		steps: Step[];
-		full: number;
+		// The full depth in feet, where the steps go down with the craft.
+		full?: number;
 		still?: { src: string; alt: string };
 		dataHref: string;
 	}
@@ -39,8 +41,8 @@ shared player's line. With no model drawn the page holds every step in words. --
 	let viewer = $state.raw<How>();
 
 	// A figure is shown only where the sources give one for that moment.
-	const feet = $derived(Math.round((share * full) / 10) * 10);
-	const depth = $derived(share > 0.999 ? full : feet);
+	const feet = $derived(Math.round((share * (full ?? 0)) / 10) * 10);
+	const depth = $derived(share > 0.999 ? (full ?? 0) : feet);
 	const where = $derived(
 		steps[at].label ??
 			(share < 0.001
@@ -104,7 +106,7 @@ shared player's line. With no model drawn the page holds every step in words. --
 		<div class="mv-stage" data-state={phase} role="group" aria-label={how.stageLabel(name)}>
 			{#if still && phase !== 'ready'}<img class="mv-still" src={still.src} alt={still.alt} />{/if}
 			<div class="mv-host" bind:this={host}></div>
-			{#if phase === 'ready'}
+			{#if phase === 'ready' && full}
 				<div class="hw-depth">
 					<p>{how.depth}</p>
 					<div class="hw-rule"><i style:top="{share * 100}%"></i></div>
@@ -146,6 +148,17 @@ shared player's line. With no model drawn the page holds every step in words. --
 			<section hidden={phase === 'ready' && index !== at}>
 				<p class="stamp">{how.step(index + 1, steps.length)}</p>
 				<h2>{step.title}</h2>
+				{#if step.figure}
+					<figure>
+						<img
+							src="data:image/svg+xml,{encodeURIComponent(
+								`<svg xmlns='http://www.w3.org/2000/svg' viewBox='${step.figure.view_box}'>${step.figure.svg}</svg>`
+							)}"
+							alt={step.figure.aria}
+						/>
+						<figcaption class="hw-fine">{step.figure.caption}</figcaption>
+					</figure>
+				{/if}
 				{#each step.text as text (text)}<p>{text}</p>{/each}
 				{#if step.times}
 					<table>
@@ -255,6 +268,14 @@ shared player's line. With no model drawn the page holds every step in words. --
 	section {
 		max-inline-size: 60ch;
 		margin-block-end: 24px;
+	}
+	figure {
+		margin: 0 0 12px;
+	}
+	img {
+		inline-size: 100%;
+		block-size: auto;
+		border-radius: 6px;
 	}
 	table {
 		border-collapse: collapse;

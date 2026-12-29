@@ -345,8 +345,10 @@ export interface Diagram {
 export interface HowStep {
 	view: { dir: Point; only?: string[]; expand?: number };
 	show: string[];
-	depth_ft: number;
+	depth_ft?: number;
 	highlight?: string;
+	// The parts seen through, where the step is not a diagram's.
+	ghost?: string[];
 }
 
 export interface Told {
@@ -432,6 +434,23 @@ export interface HowPlan {
 	})[];
 }
 
+/** How the craft works, told on the model itself: no liquids, no depth. */
+export interface ExplainPlan {
+	title: string;
+	line: string;
+	note: string;
+	steps: {
+		title: string;
+		text: Told[];
+		view: HowStep['view'];
+		ghost: string[];
+		highlight?: string;
+		figure?: { view_box: string; svg: string; aria: string; caption: string };
+		note?: string;
+		note_citations?: Citation[];
+	}[];
+}
+
 /** How the craft comes apart, as the file says it. */
 export interface ApartPlan {
 	title: string;
@@ -467,13 +486,14 @@ export interface SceneData {
 	decals?: Decal[];
 	parts: ScenePart[];
 	apart?: Apart;
-	how?: { steps: HowStep[]; diagram: Diagram; full_depth_ft: number };
+	how?: { steps: HowStep[]; diagram?: Diagram; full_depth_ft?: number };
 	blueprint?: BlueprintScene;
 }
 
 export interface ModelFile extends Omit<SceneData, 'apart' | 'how' | 'blueprint'> {
 	blueprint?: BlueprintPlan;
 	how?: HowPlan;
+	explain?: ExplainPlan;
 	apart?: ApartPlan;
 	size?: Size;
 	lineup?: Lineup;

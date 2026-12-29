@@ -315,8 +315,9 @@
 	.ac-line {
 		flex: 1 1 18rem;
 		min-inline-size: 0;
-		/* The line's ends stand clear of the column. */
+		/* The line's ends stand clear of the column, and the stage's name has a line of its own over it. */
 		padding-inline: 2px;
+		padding-block-start: 22px;
 	}
 	/* The laid-out parts run down the page, as tall as they are. */
 	.mv-laid {
@@ -370,7 +371,7 @@
 	}
 	@media (max-width: 899px) {
 		.mv-view {
-			block-size: 48vh;
+			block-size: 42vh;
 		}
 		.mv-view.mv-laid {
 			block-size: auto;

@@ -884,5 +884,73 @@
 		"legs",
 		"hose",
 		"gear"
-	]
+	],
+	"explain": {
+		"title": "How the Test Habitat works.",
+		"line": "Two made-up ideas.",
+		"note": "The schematic is made up.",
+		"steps": [
+			{
+				"title": "Seen through",
+				"text": [
+					{
+						"text": "A made-up first idea.",
+						"citations": [
+							{
+								"key": "s1"
+							}
+						]
+					}
+				],
+				"view": {
+					"dir": [
+						1,
+						0.2,
+						1
+					]
+				},
+				"ghost": [
+					"house"
+				],
+				"figure": {
+					"view_box": "0 0 10 10",
+					"svg": "<circle cx='5' cy='5' r='4' fill='#8d99a1'/>",
+					"aria": "A made-up ball.",
+					"caption": "A made-up schematic."
+				}
+			},
+			{
+				"title": "One part",
+				"text": [
+					{
+						"text": "A made-up second idea.",
+						"citations": [
+							{
+								"key": "s1"
+							}
+						]
+					}
+				],
+				"view": {
+					"dir": [
+						0,
+						0.2,
+						1
+					],
+					"only": [
+						"spy-pane"
+					],
+					"expand": 0.2
+				},
+				"ghost": [],
+				"highlight": "spy-pane",
+				"note": "A made-up note.",
+				"note_citations": [
+					{
+						"key": "s1"
+					}
+				]
+			}
+		]
+	}
 }

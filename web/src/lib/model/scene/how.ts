@@ -1,8 +1,9 @@
 // How a craft works, shown on the model: at each step the shells thin or open, the liquids move to their
 // levels, and the shot and the bubbles fall and rise. All of it is the model's `how` block.
 import * as THREE from 'three';
-import type { SceneData } from '../types.ts';
+import type { Diagram, SceneData } from '../types.ts';
 import { buildCraft } from './craft.ts';
+import { createExplain } from './explain.ts';
 import { corners, tight } from './frame.ts';
 import { createMaterials } from './materials.ts';
 import { sectionFaces } from './section.ts';
@@ -26,7 +27,10 @@ export interface How {
 const EASE = 5;
 
 export function createHow(container: HTMLElement, data: SceneData, options: HowOptions): How {
-	const { steps, diagram: D, full_depth_ft: FULL } = data.how!;
+	const { steps, diagram, full_depth_ft: FULL = 1 } = data.how!;
+	// A craft with no diagram is shown on the model itself.
+	if (!diagram) return createExplain(container, data, options);
+	const D: Diagram = diagram;
 	const stage = createStage(data, options);
 	const { renderer, scene, camera, controls } = stage;
 	renderer.localClippingEnabled = true;
@@ -262,7 +266,7 @@ export function createHow(container: HTMLElement, data: SceneData, options: HowO
 		});
 		aim(ready && !options.reducedMotion ? 1 : 0);
 		if (options.reducedMotion) {
-			depth = now.depth_ft / FULL;
+			depth = (now.depth_ft ?? 0) / FULL;
 			options.onDepth(depth);
 			levels(1, 0);
 			scatter(0.4);
@@ -291,7 +295,7 @@ export function createHow(container: HTMLElement, data: SceneData, options: HowO
 		sync();
 		if (!options.reducedMotion) {
 			clock += dt;
-			const goal = steps[index].depth_ft / FULL;
+			const goal = (steps[index].depth_ft ?? 0) / FULL;
 			depth =
 				Math.abs(goal - depth) < 0.0005 ? goal : depth + (goal - depth) * (1 - Math.exp(-dt * 1.3));
 			options.onDepth(depth);
