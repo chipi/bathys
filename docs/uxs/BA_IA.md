@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.32 · 2026-12-29  
+> **Status** · v0.33 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -129,11 +129,12 @@ kind tiles with counts, the journeys (the feature articles about animal
 movements) with a link to the list of every feature article (`/atlas/articles`), ocean and depth filters, a view by depth or as a table, and
 expeditions over time (absent until it has a source, D19). Under it, one
 catalogue page per kind uses one frame (owner, 2026-12-24): kind tiles,
-a list, and a side panel that covers the whole screen on a phone. The list
-opens laid out by the fact a reader looks that kind up by (places by side of
-the globe, species as plates, research assets as a sheet by depth, missions
-by decade, organizations as a register), with a grid of cards as a second
-view (UXS-002). An object with a story to tell also carries a feature article
+a list, and a side panel that covers the whole screen on a phone. Missions
+and research assets open on a grid of picture cards under one search and
+filter section, with the timeline and the sheet by depth as second views
+(owner, 2026-12-29). The other three open laid out by the fact a reader
+looks that kind up by (places by side of the globe, species as plates,
+organizations as a register), with cards as a second view (UXS-002). An object with a story to tell also carries a feature article
 (UXS-001). Catalogue pages exist for places, species, research assets,
 missions and organizations. A research asset with a craft model also has a Model view, a page of its own reached
 from a tab of its panel (ADR-024). People and events have none (D6): events live
@@ -312,6 +313,7 @@ State carried in a query on those addresses:
 | `date=YYYY-MM-DD` | The day shown, where it is not the newest held | The Globe |
 | `layer=anom` | With `date`: the difference layer; absent means temperature | The Globe |
 | `lens=on` | The Science Lens is on; links keep it | Any address |
+| `q`, `kind`, `by`, `status`, `decade`, `depth` | The search and filters of a catalogue; each absent where not set | `/atlas/mission` and `/atlas/asset`, and their entries |
 | `baseline=1991-2020` | The reader's heatwave baseline; absent means 1982-2011 (D59; the name is TA's proposal) | Pulse, an event's page, the Globe |
 
 The mock-up's `?id=` stands for the path segment `{id}`: the product
@@ -373,8 +375,11 @@ What state is shared across surfaces and what survives a visit.
   the panel over the Globe is the one step it adds.
 - `lens=on` follows the links a reader takes, so the Lens stays on from
   page to page until it is turned off.
-- Catalogue filter, view and panel tab, the Globe's view, zoom and its
-  layer on the newest day are not in the address and reset on reload.
+- The search and filters of the missions and research assets catalogues are
+  in the address, and the links of their cards carry them.
+- Catalogue view and panel tab, the kind chosen in the other catalogues, the
+  Globe's view, zoom and its layer on the newest day are not in the address
+  and reset on reload.
 - The depth register follows the page; it is not user state.
 - The time cursor is one state, shared by the Globe and data stories.
 - The instruments on Science save nothing.
@@ -551,6 +556,8 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.33 · 2026-12-29 · Missions and research assets open on cards with a search and filter section (owner):
+  §surfaces/atlas, §url-structure and §state-persistence.
 - v0.32 · 2026-12-29 · A craft model's sources on a page of their own: §url-structure and §surface-map.
 - v0.31 · 2026-12-29 · The Model view of a research asset (ADR-024): §surfaces/atlas, §url-structure and §surface-map.
 - v0.30 · 2026-12-28 · §state-persistence: the one choice stops fault reports too (ADR-023).

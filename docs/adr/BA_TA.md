@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.66 · 2026-12-29  
+> **Status** · v0.67 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -127,7 +127,7 @@ serves, every page prerendered:
 | `/` | Home: the lead story, featured pieces chosen by the most linked entry of a kind, real counts, and "The ocean today", read from route 1 in the browser. No globe picture: it has no record |
 | `/globe` | The Globe (UXS-004): prerendered toolbar and places; the engine, the day layers and the entry panel over it are the browser's |
 | `/pulse` | Two figures from route 1 and one series chart from route 2 with its range and series choices; under them the share of the ocean in a marine heatwave (route 1's figure and route 2's `heatwave_area_share`) and the list of strong heatwave areas (route 4). A switch chooses the heatwave baseline, 1982-2011 or 1991-2020, for the share, its chart and the list together, kept in the address as `baseline` |
-| `/atlas`, `/atlas/{kind}` | The index and the five catalogues. An entry reached directly fetches its catalogue's cards from `/index/{kind}.json` |
+| `/atlas`, `/atlas/{kind}` | The index and the five catalogues. An entry reached directly fetches its catalogue's cards from `/index/{kind}.json`. Missions and research assets are searched and filtered in the browser, over those cards; the choices are in the address (IA §url-structure) |
 | `/atlas/{kind}/{id}` | One page per catalogue file, shown as the panel: facts, relations, pictures, sources; a place page also calls route 8, and route 7 where the place has a position |
 | `/atlas/place/{id}/story` | A feature article: plate, sketch, scale figure, month strip and route map on a plain ground |
 | `/atlas/event/` | One shell for every event, which reads the id from the address and calls route 5 |
@@ -2075,6 +2075,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.67 · 2026-12-29 · §components/web-app: the missions and research assets catalogues are searched and filtered in
+  the browser, with the choices in the address.
 - v0.66 · 2026-12-29 · §components/craft-model: a model's sources are a page of their own. `map`: RFC-021 v0.5.
 - v0.65 · 2026-12-29 · ADR-024: §components/craft-model and its row in §components/web-app; §contracts/curated-files:
   the craft model file, the asset's `model` field and `model` among the written kinds; §stack: Three.js;

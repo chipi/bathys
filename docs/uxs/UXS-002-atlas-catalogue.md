@@ -1,8 +1,8 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.17 · 2026-12-29  
-> **Visual fidelity** · Drafted from textual descriptions: the first view of each catalogue has no drawing, and the
-> mock-up no longer shows what a catalogue opens with. The card view and the panel were verified against the mock-up
+> **Status** · Draft v0.18 · 2026-12-29  
+> **Visual fidelity** · Drafted from textual descriptions: the search and filter section, and the first views of
+> places, species and organizations, have no drawing. The card view and the panel were verified against the mock-up
 > (`vessels.html`, `missions.html`, `organizations.html`, `places.html`, `species.html`, with `catalog.js`,
 > `atlas-places-data.js`, `assets-data.js`, `orgs-data.js`, `base.css` and `flavors.css` in `web/mockup/`)  
 > **IA anchor** · IA §surfaces/atlas · IA §url-structure · IA §topbar-patterns/global-bar · IA §shared-tokens  
@@ -13,8 +13,9 @@
 
 ## Why this UXS exists
 
-Every catalogue of the Atlas has the same head, kind tiles and entry panel, and lays its list out by the fact a
-reader looks that kind up by: a field guide, not one grid five times. One contract keeps a ship, a mission, an
+Every catalogue of the Atlas has the same head, kind tiles and entry panel. Places, species and organizations lay
+their lists out by the fact a reader looks that kind up by; missions and research assets open on picture cards that
+can be searched and filtered (owner, 2026-12-29). One contract keeps a ship, a mission, an
 institute, a reef and a whale recognisably the same object.
 
 ## Principles
@@ -23,14 +24,14 @@ institute, a reef and a whale recognisably the same object.
 - The picture is the entry. A card and a panel both open on the picture that the picking-pictures recipe puts first
   ([What a page opens with](../recipes/picking-pictures.md#what-a-page-opens-with)); a drawing says it is a drawing.
 - A card answers "what is it" in a glance: a name, a kind, two figures, one curious sentence.
-- Each kind opens laid out by what a reader would look it up by, and shows only what its record holds.
+- Each kind opens on the list a reader finds it in, and shows only what its record holds.
 - Nothing is said twice. The operator is a chip, not a section; a figure is a tile or a table row, not both.
 - Entries are a network. A panel links to the entries it belongs with, by name.
 - Every picture and every fact says where it comes from.
 
 ## Scope
 
-In scope · the catalogue page (head, kind tiles, count, the first view of each kind, the card view) and the entry panel (head, picture, tabs and
+In scope · the catalogue page (head, search and filters, kind tiles, count, the first view of each kind, the card view) and the entry panel (head, picture, tabs and
 their contents, the blocks that arrive at run time), on desktop and phone, for research assets, missions,
 organizations, places and species. The same panel opens over the Globe (D17).  
 Non-goals · the feature article (UXS-001); the Atlas index page (UXS-010); the Globe and its card (UXS-004); the
@@ -105,6 +106,8 @@ counts and every reference line in the mono family, upper case where they are la
 
 | Region | Rule |
 |---|---|
+| Search and filters | On missions and research assets only, above the list: a search field that takes the room left in its row, and one menu each for operator, status, and decade (missions) or working depth (assets), all 44px high with 10px corners; then the kind tiles; then the choices made, as removable pills with an accent border, and "Clear all". A menu is offered only where it would narrow the list, a choice or a tile only where it would leave a card. From 1000px the tiles of this section stand in one row where they fit. Below 600px the field and one "Filters" button, which counts the choices made, stand alone; the menus, two across, and the tiles are behind it. With scripts off the section is absent. |
+| Empty list | Where nothing matches: one line, "No missions match." or "No research assets match.", and a "Clear all" button. |
 | Kind tiles | One row of up to six equal tiles, 108px high at least, each a photo of that kind under a dark gradient with the kind's name and its count. "All" is first and shows four pictures in a square. A tile exists only for a kind that has an entry. Three across below 1000px, two below 600px. |
 | Count | The number in ink at 1.4rem, the noun in mono capitals beside it. |
 | Grid | Cards at least 260px wide filling the row, 16px apart. |
@@ -131,17 +134,17 @@ counts and every reference line in the mono family, upper case where they are la
 
 ### The first view of each catalogue
 
-The first view is the one in the prerendered page. "Cards" is the second view of every catalogue; assets, missions and
-organizations keep "List", and assets keep "By depth". The buttons are "By region", "Plates", "Sheet", "Timeline" and
-"Register". An item that shows a drawing says so with the card's line, by its words; a plate on plate paper does not. A kind tile narrows the first view as it narrows the cards, and a group with nothing in it is left out.
+The first view is the one in the prerendered page. Missions and research assets open on "Cards"; the timeline and the sheet are
+their second views. "Cards" is the second view of the other three. Assets, missions and organizations keep "List",
+and assets keep "By depth". The buttons are "By region", "Plates", "Sheet", "Timeline" and "Register". An item that shows a drawing says so with the card's line, by its words; a plate on plate paper does not. A kind tile narrows the first view as it narrows the cards, and a group with nothing in it is left out.
 Each entry appears once, as a link to its own address. Group headings are display type at 1.4rem.
 
-| Kind | Grouped and ordered | Each item | Wide | Below 600px | Without the fact |
+| Kind and view | Grouped and ordered | Each item | Wide | Below 600px | Without the fact |
 |---|---|---|---|---|---|
 | Places, by region | The side of the globe its position faces, by the Globe's six names; A to Z | Picture or the kind's line icon, name, kind, `where`, depth | Jump links, then compact cards four across (two from 600 to 959px) | Jump links wrap; one row per place with a 96px picture | A place with no position stands under "No single point", last. No coordinate is shown |
 | Species, plates | Kind; A to Z | Plate on plate paper, shown whole, common name, scientific name in italic in the name face, status, length, or the width where the record has no length, under the record's own label | Four across (three from 600 to 959px) | Two across | A species with no plate shows its photograph in the plate's box; a status or a size the record lacks is left out |
-| Research assets, sheet | Kind; deepest first | Picture (the asset's drawing where that is its picture), name, years, status, depth in mono 1.5rem with its note, a bar on the stretched depth scale, two facts | One row per asset, columns aligned | Picture and name, then depth, bar and facts (the same below 960px) | An asset with no depth figure, such as a surface ship with no vehicle's depth recorded, has no figure, no bar and no empty column (its facts take the place), and stands after the rest of its kind, by name |
-| Missions, timeline | Decade of the start year, newest first | `years` as written, name, type, status, the summary line | A rail 160px wide with the decade, entries two across (one below 960px) | The decade is a heading over its entries | A mission with no year stands under "Year not recorded", last |
+| Research assets, sheet (second view) | Kind; deepest first | Picture (the asset's drawing where that is its picture), name, years, status, depth in mono 1.5rem with its note, a bar on the stretched depth scale, two facts | One row per asset, columns aligned | Picture and name, then depth, bar and facts (the same below 960px) | An asset with no depth figure, such as a surface ship with no vehicle's depth recorded, has no figure, no bar and no empty column (its facts take the place), and stands after the rest of its kind, by name |
+| Missions, timeline (second view) | Decade of the start year, newest first | `years` as written, name, type, status, the summary line | A rail 160px wide with the decade, entries two across (one below 960px) | The decade is a heading over its entries | A mission with no year stands under "Year not recorded", last |
 | Organizations, register | Kind; A to Z. No pictures | Colour dot, name, short name, type, years, the card's facts | One table per kind, columns aligned | The name, then the facts under it (the same below 960px) | A short name or years the record lacks leave an empty cell |
 
 A status "Critically Endangered" is in `--iucn-cr`, in its words. "Running" is in status active. A stamp under the
@@ -153,13 +156,13 @@ Static appearance per state. No timing and no transitions.
 
 | State | Appearance |
 |-------|------------|
-| Default | As in Layout. "All" is the chosen tile and the kind's first view the chosen view; no panel is open. |
+| Default | As in Layout. "All" is the chosen tile and the kind's first view the chosen view; no search or filter is set and no panel is open. |
 | Hover | In a first view an item's name takes the accent. A card rises 2px and its border takes `--org`. A tile's picture brightens. Links underline. |
 | Active | The chosen tile has an accent border. In a first view the item whose panel is open has its name in the accent (a place card, the ring below). The card whose panel is open has a border and a 1px ring in `--org`. The chosen tab is in the accent with its underline. The chosen thumbnail is outlined. |
 | Focus | A 2px outline in the accent, offset 3px, on every tile, card, link and the close button; on the panel's tabs, which stand in a row that scrolls and clips, inside the tab's edge. A focused card also takes the hover appearance. |
 | Disabled | No control is shown disabled: a tile for a kind with no entry, and a Story, Missions or Timeline tab with nothing behind it, are absent. |
 | Loading | A picture holds its 16:10 box on the card ground until it arrives. A video shows its poster until the reader chooses it. In "Here today" each row keeps its label and shows, for its value, a bar 14px high and 60% wide with 4px corners in `rgba(255, 255, 255, 0.08)`; the record row is absent until it arrives. Over the Globe the scrim stands alone until the panel is drawn. |
-| Empty | A filter cannot be empty, because a tile exists only for a kind with entries. An entry with no pictures keeps its Pictures tab, which holds a TODO note to find one. One with no source links shows only the note on how its facts were read. An entry with nothing measured at run time has no "Here today" block; a record count with nothing to count reads "none yet". |
+| Empty | A tile or a menu choice cannot be empty, because only one that would leave a card is offered; a search can, and says so (Layout, Empty list). An entry with no pictures keeps its Pictures tab, which holds a TODO note to find one. One with no source links shows only the note on how its facts were read. An entry with nothing measured at run time has no "Here today" block; a record count with nothing to count reads "none yet". |
 | Error | A picture that fails leaves its box and its credit line. An address that names no entry shows the catalogue with no panel. When the run-time values cannot be had, "Here today" keeps its heading over one box with a dashed hairline, 10px corners, padding 12px, in `--muted` 0.9rem: the "unavailable" state mark, then "Today's values are not available right now. The rest of this entry does not depend on them." The record row is absent. |
 
 Which map an entry may show is the content check's to hold (ADR-026): none that marks a withheld position, none but a
@@ -200,6 +203,12 @@ verify" and
 
 - [ ] The page ground is dark to the bottom edge at every width.
 - [ ] With scripts off every entry of a kind is on its catalogue page once, as a link, in that kind's first view.
+- [ ] Missions and research assets open on cards; the search ignores case and accents and finds a card by name,
+  operator, place, kind, year and curio line.
+- [ ] No tile and no menu choice leaves an empty list; the count is announced when it changes.
+- [ ] The search and the filters are in the address, and are still there after a panel is opened and closed.
+- [ ] At 390px the first card starts on the first screen while the filters are folded.
+- [ ] Every card has a picture: the entry's own, or the stand-in drawing of its kind.
 - [ ] Species carry the scientific name in italic; assets descend in depth inside a kind; decades descend; the register
   holds no picture.
 - [ ] Items of a first view are at least 44px high below 960px.
@@ -228,6 +237,9 @@ verify" and
 
 ## Changelog
 
+- v0.18 · 2026-12-29 · Missions and research assets open on their cards again (owner), with one section that
+  searches and filters them; the timeline and the sheet are their second views. Places, species and organizations
+  are unchanged.
 - v0.17 · 2026-12-29 · An asset with a craft model has a Model tab, second after Overview: the model's still, whole on the model stage's ground, with its
   credit, its one line, its disclosure and a primary button to the Model view (UXS-011, ADR-024). The row of tabs
   has 2px between them and 6px inside each, and wraps where it does not fit, so that no tab is cut off.

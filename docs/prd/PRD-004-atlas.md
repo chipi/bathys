@@ -1,6 +1,6 @@
 # PRD-004 — Atlas
 
-> **Status** · Draft v0.7 · 2026-12-29  
+> **Status** · Draft v0.8 · 2026-12-29  
 > **Sources** · BA-02 §6, ADR-006, ADR-009, ADR-011, UXS-001, UXS-002, the owner's decisions D3, D5, D6, D11, D16,
 > D17, D19, D38 to D42, D48, D62, D263, the mock-up (`web/mockup/atlas.html`, the five catalogues, `migration.html`, `place.html`)  
 > **Audiences** · curious-non-specialist, diver, student-researcher (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher)  
@@ -28,8 +28,9 @@ A chart of expeditions over time takes its place beneath them once it has a sour
 
 Under it are five catalogues: research assets, missions, organizations, places and species. They work the same way. A
 row of picture tiles narrows the list by kind. Each card shows a picture, a name, what it is, two or three figures and
-one curious sentence. Research assets, missions and organizations can also be read as a list, and research assets down
-a depth scale.
+one curious sentence. Missions and research assets open on those cards, under a search and a few filters:
+Amir types an operator, a place or a year, and only what matches stays. Research assets, missions and organizations
+can also be read as a list, and research assets down a depth scale.
 
 Pressing a card opens its panel beside the list, or over the whole screen on a phone: one entry, one screen. The panel
 starts with the name and the picture, then tabs. **Overview** gives three figures, a few paragraphs and links to what
@@ -134,6 +135,7 @@ entries it has.
 
 ## Changelog
 
+- v0.8 · 2026-12-29 · Missions and research assets open on their cards, with a search and filters (owner).
 - v0.7 · 2026-12-29 · A research asset with a craft model has a Model view (ADR-024); three have one in the first
   release.
 - v0.6 · 2026-12-29 · A species card may be a plant or a seaweed as well as an animal.
