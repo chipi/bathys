@@ -344,6 +344,11 @@ function figureUses(u: Uses) {
 				.map((entry) => page(entry.name, entryAddress('mission', entry.id)))
 		];
 		u.use(figure.still, [landing, ...cards], 'graphics');
+		// A chart of the years shows its still on its own page too, until the values are in.
+		if (figure.type === 'years') {
+			u.use(figure.still, on, 'graphics');
+			continue;
+		}
 		if (figure.type === 'section') {
 			u.use(figure.craft.graphic, on, 'graphics');
 			u.use(figure.plan.picture, on);

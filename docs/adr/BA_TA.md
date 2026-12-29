@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.77 · 2026-12-29  
+> **Status** · v0.78 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -1202,7 +1202,7 @@ A map's record may hold `narrow` (ADR-028), a second file of the same map for a 
 The record of a stored chart, which is no map, has `chart: true` and `own: true`; the pages link it at full size as
 they do a map, and Credits lists it under Bathys charts.
 
-**Interactive figures** (ADR-027). A figure is written content: `type` (`column` or `section`), `title`,
+**Interactive figures** (ADR-027). A figure is written content: `type` (`column`, `section` or `years`), `title`,
 `line`, `still` (a picture or graphic id), `alt` and perhaps `still-alt` for the still alone, its words, `sources`
 and `reviewed`. A part of a science article, a mission or a story may name one in `interactive`, and then shows its
 still, its line and a link. A depth column lists `items`, each with the piece it links to (`ref`), its `depth-m`, its `line`, the words it
@@ -1222,6 +1222,12 @@ way. The content check holds, in every build:
 A release also refuses a figure with no review and one that quotes a piece it withholds. No rule reads the `title`,
 `line` of the figure, `intro`, `alt`, `still-alt`, `notes`, `floor.note` or an item's `name`: the independent review
 does (ADR-018). Nor does a rule read whether the quoted words support the sentence. Keys use hyphens.
+
+**The sea year by year** (`years`) lists its `seas`, each with its axis and its `says`: every sentence with the
+`claim` that `interactive-build` proves from the series. The content check holds that a claim is of its own sea and
+that a sentence says no figure but a year or a date. A sentence writes `{to}` where it runs to the last day held,
+which the page fills from the values, and from the file's `to`, the day of the still, without them. The values come from route 28 when the page is open; the page
+without them shows the still and the sentences. The web build's data limit does not count them.
 
 **A dive on a section** lists its `stops` once, in order, each with its `minute` from `start`, a `title`, a `text`,
 perhaps a `clock`, a depth in `feet` and one `quote`, and what it is `held` to; with the `timeline` of depth over
@@ -2131,6 +2137,7 @@ RFC row here.
 
 ## Changelog
 
+- v0.78 · 2026-12-29 · The year chart: §contracts/curated-files the `years` figure.
 - v0.77 · 2026-12-29 · Routes 28 and 29, the data of the figures drawn from daily temperature (RFC-022).
 - v0.76 · 2026-12-29 · §contracts/curated-files: a science article holds at most three figures, two of them
   generated explainers at most; a story chapter may hold a `figure`; a stored chart's record has `chart: true`.

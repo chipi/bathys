@@ -510,3 +510,29 @@ export async function dayFile(
 	}
 	return body;
 }
+
+// Route 28: the series of an interactive figure, with the evidence of the bundle they come from.
+export interface FigureSeries {
+	rev: string;
+	data: {
+		first: string;
+		last: string;
+		dates: string[];
+		series: Record<string, (number | null)[]>;
+		preliminary: string[];
+	};
+	evidence: EvidenceRecord[];
+}
+
+export async function figureSeries(id: string, leave: AbortSignal): Promise<FigureSeries> {
+	const path = `/interactive/${encodeURIComponent(id)}`;
+	const answer = await get<FigureSeries>(path, leave);
+	const data = answer?.data;
+	const aligned =
+		Array.isArray(data?.dates) &&
+		Object.values(data.series ?? {}).every((values) => values.length === data.dates.length);
+	if (!aligned || !answer.evidence?.[0]?.credit_text) {
+		throw new Error(`${path}: an answer of another shape`);
+	}
+	return answer;
+}

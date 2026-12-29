@@ -1092,3 +1092,31 @@ def test_a_science_article_takes_no_third_generated_explainer(content: Path) -> 
         lambda d: d.update(figs={f"made-{n}": figure for n in range(3)}),
     )
     assert any("generated explainers" in line for line in faults_of(content))
+
+
+YEARS = "interactive/test-years.json"
+
+
+def first_sea(document: dict) -> dict:
+    return document["seas"][0]
+
+
+# One planted fault for each rule of a chart of the years.
+YEARS_FAULTS = [
+    (lambda d: first_sea(d)["says"][0]["claim"].update(series="med"), "a claim is of another"),
+    (lambda d: first_sea(d)["says"][0].update(text="It is 3 degrees warmer."), "3 is said and no"),
+    (lambda d: first_sea(d).update(ticks=[10, 40]), "a tick is off its axis"),
+    (lambda d: first_sea(d).update(low=40), "a tick is off its axis"),
+    (lambda d: d["seas"].append(dict(d["seas"][0])), "sea 'ocean' repeats"),
+    (lambda d: first_sea(d)["says"][0].pop("claim"), "schema: seas/0/says/0"),
+    (lambda d: d.update(pressure={}), "test-years.json: schema"),
+    (lambda d: d.pop("seas"), "schema: (root): 'seas'"),
+    (lambda d: d.pop("to"), "schema: (root): 'to'"),
+]
+
+
+@pytest.mark.parametrize("change,message", YEARS_FAULTS)
+def test_a_chart_of_the_years_holds_to_its_rules(content: Path, change, message: str) -> None:
+    edit(content, YEARS, change)
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1 and message in done.stdout, done.stdout

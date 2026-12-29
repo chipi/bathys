@@ -49,6 +49,7 @@ import { files } from './files';
 import { glossary } from './glossary';
 import { apartModels, howModels, publishedModels, sizeModels } from './models';
 import { publishedFigures, type FigureFile } from './interactive';
+import { dated } from '#lib/components/interactive/years.ts';
 import { parseInline } from './refs';
 
 export const WORD_FILES = 8;
@@ -242,6 +243,12 @@ function articleDocuments(): Document[] {
 
 // What a figure says, in the order it says it.
 function figureText(figure: FigureFile): (string | undefined)[] {
+	if (figure.type === 'years') {
+		return figure.seas.flatMap((sea) => [
+			`${sea.heading}.`,
+			...sea.says.map((said) => dated(said.text, figure.to))
+		]);
+	}
 	if (figure.type === 'section') {
 		return figure.stops.flatMap((stop) => [`${stop.title}.`, stop.text, stop.quote?.text]);
 	}

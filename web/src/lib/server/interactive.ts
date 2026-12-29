@@ -10,6 +10,7 @@ import type {
 	FigureView,
 	Group,
 	SectionView,
+	YearsView,
 	Thing
 } from '#lib/components/interactive/types.ts';
 import { interactive as words } from '#lib/strings/interactive.ts';
@@ -122,7 +123,23 @@ export interface SectionFile {
 	reviewed: false | { on: string; file: string };
 }
 
-export type FigureFile = ColumnFile | SectionFile;
+export interface YearsFile {
+	id: string;
+	type: 'years';
+	title: string;
+	line: string;
+	intro: string[];
+	still: string;
+	alt: string;
+	'still-alt'?: string;
+	to: string;
+	seas: (Omit<YearsView['seas'][number], 'says'> & { says: { text: string }[] })[];
+	notes: { h: string; text: string }[];
+	sources: Source[];
+	reviewed: false | { on: string; file: string };
+}
+
+export type FigureFile = ColumnFile | SectionFile | YearsFile;
 
 /** A release has no page, card, link, search record or credit for a figure with no review. */
 export function publishedFigures(): FigureFile[] {
@@ -346,6 +363,19 @@ export function figureView(id: string): FigureView | undefined {
 		sources: figure.sources.map(({ label, url }) => ({ label, url })),
 		reviewed: figure.reviewed ? day.format(new Date(`${figure.reviewed.on}T00:00:00Z`)) : null
 	};
+	if (figure.type === 'years') {
+		const { src, alt } = stillOf(figure);
+		return {
+			...shared,
+			notes: figure.notes,
+			years: {
+				alt: figure.alt,
+				to: figure.to,
+				still: { src, alt },
+				seas: figure.seas.map((sea) => ({ ...sea, says: sea.says.map((said) => said.text) }))
+			}
+		};
+	}
 	if (figure.type === 'section') {
 		const notes = figure.notes.map(({ h, text }) => ({ h, text }));
 		return { ...shared, notes, section: sectionView(figure) };

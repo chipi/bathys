@@ -39,6 +39,11 @@ DEPTH = re.compile(
     r"\s*(km|kilometres|metres|m)\b"
 )
 LENGTH = re.compile(rf"({NUMBER})\s*(km|kilometres|metres|m|feet|foot|ft)\b")
+# A year, or a day of a month, in a sentence about the years.
+DATED = re.compile(
+    r"\b(?:19|20)\d\ds?\b|\b\d{1,2}(?= (?:January|February|March|April|May|June|July|"
+    r"August|September|October|November|December)\b)"
+)
 # A time of day as the figure and its sources write it: 13:06, 1:10 p.m. or "1306 hours".
 CLOCK = re.compile(
     r"\b(?:([0-2]?\d):([0-5]\d)(?:\s*([ap])\.m\.)?|([0-2]\d)([0-5]\d)(?=\s+hours))(?!\d)"
@@ -863,6 +868,24 @@ class Check:
             self.quoted(where, what, item, [item["line"]])
             self.depth(where, what, item["depth-m"], item.get("placed"), item["quoted"])
             self.drawing(where, what, item, item["name"])
+
+    def figure_years(self, where, document, listed):
+        """A chart of the sea's years: every sentence on it is a claim the bundle's build proves,
+        and it says no figure but a year or a date."""
+        seas = document["seas"]
+        self.repeated(where, "sea", [sea["id"] for sea in seas])
+        for sea in seas:
+            what = f"the sea '{sea['id']}'"
+            if sea["low"] >= sea["high"] or any(
+                not sea["low"] <= tick <= sea["high"] for tick in sea["ticks"]
+            ):
+                self.fault(where, f"{what}: a tick is off its axis", "figure")
+            for said in sea["says"]:
+                if said["claim"]["series"] != sea["id"]:
+                    message = f"{what}: a claim is of another series"
+                    self.fault(where, message, "figure")
+                for value in sorted(figures(DATED.sub(" ", said["text"]))):
+                    self.fault(where, f"{what}: {value:g} is said and no claim holds it", "figure")
 
     def figure_section(self, where, document, listed):
         """A dive on a section: each stop, level and note is held to a piece or a source."""

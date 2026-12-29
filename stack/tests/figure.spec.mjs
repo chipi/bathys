@@ -16,6 +16,7 @@ const all = (folder) =>
 const figures = all('interactive');
 const columns = figures.filter((figure) => figure.type === 'column');
 const sections = figures.filter((figure) => figure.type === 'section');
+const charts = figures.filter((figure) => figure.type === 'years');
 const metres = (depth) => `${new Intl.NumberFormat('en-GB').format(depth)} m`;
 
 test.skip(!figures.length, 'the content holds no interactive figure');
@@ -380,6 +381,135 @@ for (const figure of sections) {
         }
         await expect(page.getByRole('slider')).toHaveCount(0);
         await expect(page.getByRole('button', { name: 'Next stop' })).toHaveCount(0);
+        expect(await sideways(page)).toBe(false);
+      });
+    });
+  });
+}
+
+// Two made-up years of every sea, as route 28 answers.
+function madeUp() {
+  const dates = [];
+  for (let at = Date.UTC(1982, 0, 1); at <= Date.UTC(1983, 11, 31); at += 86_400_000) {
+    dates.push(new Date(at).toISOString().slice(0, 10));
+  }
+  const values = dates.map((date, k) => 15 + Math.sin(k / 58) * 3 + (date < '1983' ? 0 : 1));
+  return {
+    rev: '0123456789abcdef',
+    data: {
+      first: dates[0],
+      last: dates.at(-1),
+      dates,
+      series: { ocean: values, med: values, coral: values },
+      preliminary: []
+    },
+    evidence: [
+      { id: 1, credit_text: 'Made-up data for a test', licence: 'none', source_url: 'https://example.org/' }
+    ]
+  };
+}
+
+for (const figure of charts) {
+  // A sentence as the page shows it before the values are in, and after them in this test.
+  const said = (one, to) =>
+    one.text.replace(
+      '{to}',
+      new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(to))
+    );
+  const route = `**/api/app/ocean/interactive/${figure.id}`;
+  const open = async (page) => {
+    await page.route(route, (request) => request.fulfill({ json: madeUp() }));
+    await page.goto(address(figure));
+    await expect(page.locator('.ifig-years svg').first()).toBeVisible();
+  };
+  const reader = (page) => page.getByRole('slider', { name: 'Day read from the chart' });
+  const year = (page) => page.getByRole('slider', { name: 'Year', exact: true });
+
+  test.describe(figure.id, () => {
+    for (const [width, height] of [
+      [1440, 900],
+      [760, 900],
+      [390, 844],
+      [320, 700]
+    ]) {
+      test(`stands whole and unmoving at ${width}`, async ({ page }) => {
+        await page.setViewportSize({ width, height });
+        await page.addInitScript(() => {
+          window.__shift = 0;
+          new PerformanceObserver((list) => {
+            for (const entry of list.getEntries())
+              if (!entry.hadRecentInput) window.__shift += entry.value;
+          }).observe({ type: 'layout-shift', buffered: true });
+        });
+        const errors = watch(page);
+        await open(page);
+        await page.waitForLoadState('networkidle');
+        expect(await sideways(page)).toBe(false);
+        expect(await page.evaluate(() => window.__shift)).toBeLessThan(0.02);
+        expect(errors).toEqual([]);
+      });
+    }
+
+    test('puts the chart before the sentences', async ({ page }) => {
+      await open(page);
+      const chart = await reader(page).boundingBox();
+      const below = await page
+        .getByText(said(figure.seas[0].says[0], '1983-12-31'))
+        .first()
+        .boundingBox();
+      expect(chart.y).toBeLessThan(below.y);
+    });
+
+    test('is read day by day and sea by sea by the keyboard', async ({ page }) => {
+      await open(page);
+      await reader(page).focus();
+      await page.keyboard.press('Home');
+      await expect(reader(page)).toHaveAttribute('aria-valuetext', /^1 January 1983/);
+      await page.keyboard.press('ArrowRight');
+      await expect(reader(page)).toHaveAttribute('aria-valuetext', /^2 January 1983/);
+      const tabs = page.getByRole('tab');
+      await tabs.first().focus();
+      await page.keyboard.press('ArrowRight');
+      await expect(tabs.nth(1)).toBeFocused();
+      await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+      await year(page).focus();
+      await page.keyboard.press('Home');
+      await expect(reader(page)).toHaveAttribute('aria-valuetext', /1982/);
+    });
+
+    test('plays the years when asked, and not under reduced motion', async ({ page }) => {
+      await open(page);
+      await page.getByRole('button', { name: 'Year before' }).click();
+      await expect(reader(page)).toHaveAttribute('aria-valuetext', /1982/);
+      await page.getByRole('button', { name: 'Play the years' }).click();
+      await expect(reader(page)).toHaveAttribute('aria-valuetext', /1983/);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await expect(page.getByRole('button', { name: /Play the years/ })).toHaveCount(0);
+    });
+
+    test('says so and keeps its shape when the values cannot be had', async ({ page }) => {
+      await page.route(route, (request) => request.fulfill({ status: 503, body: '' }));
+      await page.goto(address(figure));
+      await expect(page.locator('.ifig-years [role="status"]')).toContainText('could not be loaded');
+      // A build without pictures has no still to show; the chart's room is held either way.
+      const room = await page.locator('.ifig-years .chart').boundingBox();
+      expect(room.height).toBeGreaterThan(300);
+      await expect(page.getByText(said(figure.seas[0].says[0], figure.to)).first()).toBeVisible();
+      await expect(page.getByRole('slider')).toHaveCount(0);
+    });
+
+    test.describe('without scripts', () => {
+      test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+
+      test('holds the still and the sentences, and no control', async ({ page }) => {
+        await page.goto(address(figure));
+        for (const sea of figure.seas) {
+          for (const one of sea.says) {
+            await expect(page.getByText(said(one, figure.to)).first()).toBeVisible();
+          }
+        }
+        await expect(page.getByRole('tab')).toHaveCount(0);
+        await expect(page.getByRole('slider')).toHaveCount(0);
         expect(await sideways(page)).toBe(false);
       });
     });

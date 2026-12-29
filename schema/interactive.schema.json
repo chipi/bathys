@@ -5,6 +5,260 @@
   "allOf": [
     {
       "$ref": "bathys:written"
+    },
+    {
+      "if": {
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "const": "column"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "zones",
+          "items",
+          "facts",
+          "floor",
+          "pressure"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "source-pack"
+              ]
+            },
+            {
+              "required": [
+                "source-names"
+              ]
+            },
+            {
+              "required": [
+                "start"
+              ]
+            },
+            {
+              "required": [
+                "stops"
+              ]
+            },
+            {
+              "required": [
+                "timeline"
+              ]
+            },
+            {
+              "required": [
+                "levels"
+              ]
+            },
+            {
+              "required": [
+                "profile"
+              ]
+            },
+            {
+              "required": [
+                "names"
+              ]
+            },
+            {
+              "required": [
+                "plan"
+              ]
+            },
+            {
+              "required": [
+                "craft"
+              ]
+            },
+            {
+              "required": [
+                "plate-note"
+              ]
+            },
+            {
+              "required": [
+                "seas"
+              ]
+            },
+            {
+              "required": [
+                "to"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "const": "section"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "source-pack",
+          "source-names",
+          "start",
+          "stops",
+          "timeline",
+          "levels",
+          "profile",
+          "names",
+          "plan",
+          "craft",
+          "plate-note",
+          "pressure"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "zones"
+              ]
+            },
+            {
+              "required": [
+                "items"
+              ]
+            },
+            {
+              "required": [
+                "facts"
+              ]
+            },
+            {
+              "required": [
+                "floor"
+              ]
+            },
+            {
+              "required": [
+                "seas"
+              ]
+            },
+            {
+              "required": [
+                "to"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "const": "years"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "seas",
+          "to"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "zones"
+              ]
+            },
+            {
+              "required": [
+                "items"
+              ]
+            },
+            {
+              "required": [
+                "facts"
+              ]
+            },
+            {
+              "required": [
+                "floor"
+              ]
+            },
+            {
+              "required": [
+                "source-pack"
+              ]
+            },
+            {
+              "required": [
+                "source-names"
+              ]
+            },
+            {
+              "required": [
+                "start"
+              ]
+            },
+            {
+              "required": [
+                "stops"
+              ]
+            },
+            {
+              "required": [
+                "timeline"
+              ]
+            },
+            {
+              "required": [
+                "levels"
+              ]
+            },
+            {
+              "required": [
+                "profile"
+              ]
+            },
+            {
+              "required": [
+                "names"
+              ]
+            },
+            {
+              "required": [
+                "plan"
+              ]
+            },
+            {
+              "required": [
+                "craft"
+              ]
+            },
+            {
+              "required": [
+                "plate-note"
+              ]
+            },
+            {
+              "required": [
+                "pressure"
+              ]
+            }
+          ]
+        }
+      }
     }
   ],
   "required": [
@@ -14,7 +268,6 @@
     "intro",
     "still",
     "alt",
-    "pressure",
     "notes",
     "sources",
     "reviewed"
@@ -23,7 +276,8 @@
     "type": {
       "enum": [
         "column",
-        "section"
+        "section",
+        "years"
       ]
     },
     "title": {
@@ -654,6 +908,126 @@
           "minItems": 1
         }
       }
+    },
+    "seas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "tab",
+          "heading",
+          "decimals",
+          "low",
+          "high",
+          "ticks",
+          "area",
+          "says"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "ocean",
+              "med",
+              "coral"
+            ]
+          },
+          "tab": {
+            "$ref": "bathys:common#/$defs/text"
+          },
+          "heading": {
+            "$ref": "bathys:common#/$defs/text"
+          },
+          "decimals": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          },
+          "low": {
+            "type": "number"
+          },
+          "high": {
+            "type": "number"
+          },
+          "ticks": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2
+          },
+          "area": {
+            "$ref": "bathys:common#/$defs/text"
+          },
+          "says": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "text",
+                "claim"
+              ],
+              "properties": {
+                "text": {
+                  "$ref": "bathys:common#/$defs/text"
+                },
+                "claim": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kind",
+                    "series"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "warmest-years-are-last",
+                        "warmest-two-level",
+                        "latest-mostly-above",
+                        "highest-to-date"
+                      ]
+                    },
+                    "series": {
+                      "$ref": "bathys:common#/$defs/text"
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "within": {
+                      "type": "number"
+                    },
+                    "date": {
+                      "$ref": "bathys:common#/$defs/date"
+                    },
+                    "years": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      },
+                      "minItems": 2
+                    },
+                    "base": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      },
+                      "minItems": 2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "to": {
+      "$ref": "bathys:common#/$defs/date"
     }
   },
   "$defs": {
@@ -720,121 +1094,5 @@
       ]
     }
   },
-  "unevaluatedProperties": false,
-  "if": {
-    "required": [
-      "type"
-    ],
-    "properties": {
-      "type": {
-        "const": "column"
-      }
-    }
-  },
-  "then": {
-    "required": [
-      "zones",
-      "items",
-      "facts",
-      "floor"
-    ],
-    "not": {
-      "anyOf": [
-        {
-          "required": [
-            "source-pack"
-          ]
-        },
-        {
-          "required": [
-            "start"
-          ]
-        },
-        {
-          "required": [
-            "stops"
-          ]
-        },
-        {
-          "required": [
-            "timeline"
-          ]
-        },
-        {
-          "required": [
-            "levels"
-          ]
-        },
-        {
-          "required": [
-            "profile"
-          ]
-        },
-        {
-          "required": [
-            "names"
-          ]
-        },
-        {
-          "required": [
-            "plan"
-          ]
-        },
-        {
-          "required": [
-            "craft"
-          ]
-        },
-        {
-          "required": [
-            "source-names"
-          ]
-        },
-        {
-          "required": [
-            "plate-note"
-          ]
-        }
-      ]
-    }
-  },
-  "else": {
-    "required": [
-      "source-pack",
-      "source-names",
-      "start",
-      "stops",
-      "timeline",
-      "levels",
-      "profile",
-      "names",
-      "plan",
-      "craft",
-      "plate-note"
-    ],
-    "not": {
-      "anyOf": [
-        {
-          "required": [
-            "zones"
-          ]
-        },
-        {
-          "required": [
-            "items"
-          ]
-        },
-        {
-          "required": [
-            "facts"
-          ]
-        },
-        {
-          "required": [
-            "floor"
-          ]
-        }
-      ]
-    }
-  }
+  "unevaluatedProperties": false
 }
