@@ -8,7 +8,13 @@ const BANDS = [
 	[10935, 100]
 ];
 
-export const BAND_HEIGHTS = [12, 18, 32, 16, 22];
+// The first depth that an entry's words give, in metres, or null where they give none. A range or two
+// sources may cross a band's limit; the place stands by the first.
+export function firstDepth(value: string): number | null {
+	if (value === 'surface') return 0;
+	const found = value.match(/(\d[\d,]*)(?:(?:–| to | ± )[\d,]+)? m\b/);
+	return found ? Number(found[1].replaceAll(',', '')) : null;
+}
 
 // The middle of the depth as an entry words it ("surface", "0–100 m", "about 1,700 m", "32 to 45 m"),
 // or null for other words.
