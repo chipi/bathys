@@ -1,13 +1,13 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.15 · 2026-12-28  
+> **Status** · Draft v0.17 · 2026-12-29  
 > **Visual fidelity** · Drafted from textual descriptions: the first view of each catalogue has no drawing, and the
 > mock-up no longer shows what a catalogue opens with. The card view and the panel were verified against the mock-up
 > (`vessels.html`, `missions.html`, `organizations.html`, `places.html`, `species.html`, with `catalog.js`,
 > `atlas-places-data.js`, `assets-data.js`, `orgs-data.js`, `base.css` and `flavors.css` in `web/mockup/`)  
 > **IA anchor** · IA §surfaces/atlas · IA §url-structure · IA §topbar-patterns/global-bar · IA §shared-tokens  
 > **Related PRD** · PRD-004  
-> **Related ADRs** · ADR-002  
+> **Related ADRs** · ADR-002, ADR-026  
 > **Related RFC** · RFC-007 (credits and image variants), RFC-010 (places of interest and tracks), RFC-015 (the web
 > application)
 
@@ -118,7 +118,8 @@ counts and every reference line in the mono family, upper case where they are la
 | Panel head | Chips first: the operator, then the kind and the status. An organization's chip links to its own entry (D40). A person who ran an asset or a mission is named in the chip, with no link and no colour of an organization, and two people share one chip (D263). Then the name, the curio line, a square close button at the top right and, at its left, the Science Lens switch (UXS-003, D208). No copy-link button and no "Run by" section. |
 | Panel picture | One picture at 16:10 (16:9 below 560px), radius 12px, with its credit line under it in the reference style. Under one of our drawings the record's caption stands first, on its own lines, then "Bathys illustration · CC BY 4.0", or the licence alone where the caption already names the illustration. A picture or video under a non-commercial or no-derivatives licence is shown like any other, its licence named on that line (D48). |
 | Tabs | One row, never wrapping: Overview, Story, Missions, Timeline, Pictures, Data, Sources. Story, Missions and Timeline exist only when the entry has one; Missions and Pictures carry a count. The chosen tab is in the accent with a 2px underline. Below 560px the labels tighten, each at least 44px high, and the row scrolls sideways and fades at its right edge when they do not fit. |
-| Overview | One row of exactly three tiles (for an asset: depth, built, in service), then the overview paragraphs, then "Here today" where the entry has one, then a "Read" block with tinted links when a feature article exists, then the linked assets as photo cards at least 140px wide, under their own heading; a drawn one carries the card's line under its picture. |
+| Overview | One row of exactly three tiles (for an asset: depth, built, in service), then the overview paragraphs, then the entry's maps, then "Here today" where the entry has one, then a "Read" block with tinted links when a feature article exists, then the linked assets as photo cards at least 140px wide, under their own heading; a drawn one carries the card's line under its picture. |
+| Maps | A place or a mission with a map shows each, at most two, under its paragraphs, 16px apart: the whole picture at the width of the panel and at its own shape, never cropped and with no rounded corner; the words "Open at full size" under it in mono 0.72rem, the picture and the words one link to the stored file, which opens beside the entry; then, in the reference style, the record's caption, which names the map's data, and on a line of its own its credit, "Bathys · CC BY 4.0". An entry with no map has no region, no heading and no note. |
 | Here today | A heading in the panel's small capitals (mono 0.7rem weight 600 `--muted`), then one ruled box, 10px corners and a hairline border. A row is two columns, 0.8 to 1.2, 12px apart, padding 10px by 12px, a hairline between rows: the label in mono capitals 0.66rem `--muted`, and the value in mono 0.95rem with its stamp under it at 0.68rem: the state mark of UXS-003 (D35), then "as of date · source", the source the short name of the dataset, with its citation and licence in a disclosure under the box (UXS-003). The last row counts the records nearby and carries no mark; with none it reads "none yet" and says why. A value whose source's terms are not read has no row (D19). The marine heatwave line stands in a second box of the same make, 8px under the first (D175). |
 | Story | For an expedition or a dive: one drawing in a story style with its caption, then six to eight dated beats, each a date in mono, a short title and two or three sentences. |
 | Missions | One row per mission, when an entry has any. A mission with no entry is its name and a TODO note. |
@@ -161,6 +162,19 @@ Static appearance per state. No timing and no transitions.
 | Empty | A filter cannot be empty, because a tile exists only for a kind with entries. An entry with no pictures keeps its Pictures tab, which holds a TODO note to find one. One with no source links shows only the note on how its facts were read. An entry with nothing measured at run time has no "Here today" block; a record count with nothing to count reads "none yet". |
 | Error | A picture that fails leaves its box and its credit line. An address that names no entry shows the catalogue with no panel. When the run-time values cannot be had, "Here today" keeps its heading over one box with a dashed hairline, 10px corners, padding 12px, in `--muted` 0.9rem: the "unavailable" state mark, then "Today's values are not available right now. The rest of this entry does not depend on them." The record row is absent. |
 
+The maps of an entry, state by state:
+
+| State | A map |
+|---|---|
+| Default | The whole picture, "Open at full size", caption, credit |
+| Hover | The words underline |
+| Active | As hover |
+| Focus | The 2px accent outline, offset 3px, round the picture and the words together |
+| Disabled | None: a map is shown or it is not |
+| Loading | A box of the picture's own shape on the card ground, where the shape is known, and 240px of it where not |
+| Empty | No map: the region is absent |
+| Error | A file that is missing or fails: a box with a dashed hairline, 10px corners, padding 12px, reading "This map cannot be shown. In words:" and the text alternative; no link; the caption and the credit stay |
+
 A status says what is true today and takes one of four colours. Every fact shown has a source: one of any kind is
 enough, nothing in the mock-up is dropped, and a missing source fails the release build (D11, D99). The mock-up's "to
 verify" and
@@ -172,6 +186,8 @@ verify" and
 - The tab row is a tab list; each panel section is labelled by its tab.
 - The open panel holds focus, closes on Escape and returns focus to its card. The page behind does not scroll.
 - Every picture has a text alternative that names the thing; a stand-in drawing says it is a drawing of a typical one.
+- A map's text alternative says what the picture shows and marks, because its own words are part of the picture. The
+  link to the full size is reached by the keyboard, and its name is the text alternative and "Open at full size".
 - Status is given in words on the chip; colour only repeats it.
 - Touch targets in the tab row are at least 44px high on a phone.
 - No horizontal page scroll at 390px, in the page or in the open panel.
@@ -187,6 +203,7 @@ verify" and
 - [ ] "Here today" shows a state mark, a date and a source under every dated value (D35), and has its loading and
   unavailable states.
 - [ ] An entry shows the date it was last checked, and no list of corrections (D42).
+- [ ] A map is shown whole at every width, and can be opened at full size by a tap, a click or the keyboard.
 - [ ] Every organization's operator chip leads to an entry (D40); a person's chip is a name with no link, and no person
   is in the Organizations register (D263).
 - [ ] No row and no dated line reads "sample" or "to verify".
@@ -207,6 +224,8 @@ verify" and
 
 ## Changelog
 
+- v0.17 · 2026-12-29 · A place or a mission shows its maps in Overview, whole, each with a link to the full size, its
+  caption and its credit, and its states (ADR-026).
 - v0.15 · 2026-12-28 · The focus ring of a panel tab is drawn inside the tab, where the row of tabs cut it off.
 - v0.14 · 2026-12-28 · A drawing says it is one wherever it is an entry's picture: the line on a card, a place or sheet
   item and a linked entry, and the record's caption above it in the panel. A photograph is unchanged.

@@ -86,7 +86,8 @@ Rules:
 3. Draw it in the plate's language. Place the subject first, then labels.
 4. Look at the picture at full size and at phone width.
 5. Someone other than the maker checks every figure, name and sentence against its source, and re-computes a series.
-6. The finished picture is recorded and stored like any picture of ours, with its data sources in the record.
+6. The finished picture is recorded and stored like any picture of ours, with its data sources in the record. A
+   section of a mission or a place is named on the entry as a map is ([put it on an entry](map-plates.md#put-it-on-an-entry)).
 
 ## Verification
 

@@ -121,6 +121,44 @@ lines of sources in small grey sans. A scale bar sits in a corner of the map on 
 7. The finished picture is recorded and stored like any picture of ours, as our own work under CC BY 4.0, with its
    data sources in the record.
 
+## Put it on an entry
+
+A plate or a card is shown on a place or a mission by the entry's `maps` field (ADR-026). A science article shows a
+plate as one of its figures (`figs`).
+
+1. **Name it.** The id is `map-card-<entry id>` for a locator card, `map-<name>` for a plate and `section-<name>` for
+   a section.
+2. **Store it.** The served file is `{pictures}/img/maps/<id>.jpg`, the full plate as rendered and never cropped. Its
+   master, the lossless render, goes in the masters clone at `masters/img/maps/<id>.png`. Then
+   `make pictures-sizes`.
+3. **Record it** in `{content}/pictures.json`:
+
+   ```json
+   "map-card-example": {
+     "file": "img/maps/map-card-example.jpg",
+     "title": "Locator card: Example Reef",
+     "author_or_credit": "Bathys",
+     "licence": "CC BY 4.0",
+     "licence_id": "CC-BY-4.0",
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+     "source_page_url": "",
+     "own": true,
+     "caption": "Where it is: Example Reef. Map by Bathys. Data: NOAA ETOPO1 and Natural Earth, public domain.",
+     "alt": "Locator map of an example sea. A red ring marks Example Reef, north of two named islands.",
+     "sha256": "…",
+     "bytes": 1,
+     "master": { "sha256": "…", "bytes": 1, "kind": "generated" }
+   }
+   ```
+
+   `alt` says what the picture shows and marks: its words are pixels, so a reader who cannot see them has only
+   this. `caption` names the data. `region_only: true` says the map shows a region and marks no point.
+4. **Name it on the entry:** `"maps": ["map-card-example"]`, at most two, the locator card first.
+5. **A withheld position.** An entry with `no_position` names only a map with `region_only`. Set it only after looking
+   at the picture: no mark, ring, frame or inset may give the place away. The content check reads the record, not
+   the picture.
+6. `make content-check`, then look at the entry at 1440 and 390 px and open the map at full size.
+
 ## Verification
 
 - No curved edge, no ruled border, no label unreadable over the relief, no label on another.

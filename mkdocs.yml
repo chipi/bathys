@@ -94,6 +94,7 @@ nav:
       - "ADR-020 Content lives in private repositories": adr/ADR-020-content-lives-in-private-repositories.md
       - "ADR-021 Fault reports and visit counts": adr/ADR-021-error-reports-and-visit-counts.md
       - "ADR-023 One choice stops visit counts and fault reports": adr/ADR-023-one-choice-stops-visit-counts-and-fault-reports.md
+      - "ADR-026 A map is its own field and is shown whole": adr/ADR-026-a-map-is-its-own-field-and-is-shown-whole.md
   - Recipes:
       - recipes/index.md
       - "Working here": recipes/working-here.md

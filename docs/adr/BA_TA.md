@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.61 · 2026-12-28  
+> **Status** · v0.63 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -1158,11 +1158,17 @@ rejects a field it does not list.
 
 | Kind | Required besides | Optional besides |
 |---|---|---|
-| Mission | `type`, `status` (`historic`, `complete`, `running`), `years`; one of a `run_by` relation, `person_operators` or `no_operator` (why there is none) (D82, D85, D263) | `pic`, `story` `{art {path, alt, credit}, beats [{when, title, text}], note}`, `start_year`, `end_year`, `end_year_unknown` |
+| Mission | `type`, `status` (`historic`, `complete`, `running`), `years`; one of a `run_by` relation, `person_operators` or `no_operator` (why there is none) (D82, D85, D263) | `pic`, `maps`, `story` `{art {path, alt, credit}, beats [{when, title, text}], note}`, `start_year`, `end_year`, `end_year_unknown` |
 | Asset | `type`, `status` (`active`, `retired`, `historic`, `commissioning`), `years`, `depth` (number or null), one of an `operated_by` relation or `person_operators` (D263) | `about`, `depthNote`, `dived`, `service`, `serviceLabel`, `track`, `gallery`, `videos`, `external_id`, `start_year`, `end_year`, `end_year_unknown` |
 | Organization | `type`, `status` (`active`, `historic`), `years`, `colour` | `short`, `about`, `pic`, `position` |
 | Species | `type` | `scientific_name` `{value, sources}`, `about`, `gallery`, `external_id` |
 | Place | none | see "Place" |
+
+**Maps** (ADR-026). A place and a mission may carry `maps`, a list of one or two different ids of
+`pictures.json`, in the order the panel shows them. The record of a map says `own: true`, and has `alt`, its text
+alternative, and `caption`, which names the data it was drawn from. A place with `no_position` names only a map
+whose record has `region_only: true`: it shows a region and marks no point. The content check holds all of this,
+in every build. A map is not the entry's `pic`, is in no gallery and is credited as every picture is.
 
 **The split of the shared entry** is built: `entry.schema.json` asks none of
 `type`, `status` and `years`, and each kind's schema asks what it needs.
@@ -2007,6 +2013,7 @@ those that wait on the platform. An ADR then records the result.
 | ADR-020 | The public repository holds code; content, pictures and masters live in private repositories | Accepted |
 | ADR-021 | Fault reports and visit counts go through the own address; the opt-out flag is the one storage exception | Superseded by ADR-023 |
 | ADR-023 | Fault reports and visit counts go through the own address, and one choice stops both | Accepted |
+| ADR-026 | A map is its own field of an entry and is shown whole | Accepted |
 
 ### External dependencies
 
@@ -2025,6 +2032,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.63 · 2026-12-29 · ADR-026: §contracts/curated-files gains the `maps` field of a place and a mission, and `alt`
+  and `region_only` of a picture record. `map`: ADR-026.
 - v0.61 · 2026-12-28 · §contracts/data-dictionary: a species may be of kind `invertebrate` (krill, squid, corals),
   beside the seven kinds it had.
 - v0.60 · 2026-12-28 · §contracts/route-table and §contracts/data-dictionary: route 1 serves the count of Argo

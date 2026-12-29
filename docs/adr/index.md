@@ -42,3 +42,4 @@ own words and cites the number only as a label.
 | [ADR-020](ADR-020-content-lives-in-private-repositories.md) | The public repository holds code; content, pictures and masters live in private repositories | Accepted, 2026-12-27 |
 | [ADR-021](ADR-021-error-reports-and-visit-counts.md) | Fault reports and visit counts go through the own address; the opt-out flag is the one storage exception | Superseded by ADR-023, 2026-12-28 |
 | [ADR-023](ADR-023-one-choice-stops-visit-counts-and-fault-reports.md) | Fault reports and visit counts go through the own address, and one choice stops both | Accepted, 2026-12-28 |
+| [ADR-026](ADR-026-a-map-is-its-own-field-and-is-shown-whole.md) | A map is its own field of an entry and is shown whole | Accepted, 2026-12-29 |
