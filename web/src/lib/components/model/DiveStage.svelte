@@ -422,7 +422,8 @@ lightly over its foot. It holds the day's time; the scene and the player only dr
 		display: inline-flex;
 		border: 1px solid rgb(230 244 247 / 0.26);
 		border-radius: 999px;
-		background: rgb(2 6 12 / 0.45);
+		/* Solid enough that nothing of the cabin behind it reads through a button. */
+		background: rgb(2 6 12 / 0.92);
 		overflow: hidden;
 	}
 	.mv-from button {
