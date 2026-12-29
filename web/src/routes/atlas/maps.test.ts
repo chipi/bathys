@@ -18,10 +18,13 @@ const words = strings.panel;
 async function site() {
 	const root = fixtureContent();
 	const media = join(root, '_media');
-	const records: Record<string, { file: string; alt?: string; caption?: string }> = JSON.parse(
-		readFileSync(join(root, 'pictures.json'), 'utf8')
-	);
-	for (const { file } of Object.values(records)) {
+	const records: Record<
+		string,
+		{ file: string; alt?: string; caption?: string; narrow?: { file: string } }
+	> = JSON.parse(readFileSync(join(root, 'pictures.json'), 'utf8'));
+	for (const { file } of Object.values(records).flatMap((one) =>
+		one.narrow ? [one, one.narrow] : [one]
+	)) {
 		if (file.includes('missing-')) continue;
 		mkdirSync(dirname(join(media, file)), { recursive: true });
 		writeFileSync(join(media, file), '');
@@ -69,6 +72,26 @@ describe('the map of an entry', () => {
 			html.indexOf('id="section-pictures"')
 		);
 		expect(overview).toContain(map);
+	});
+
+	it('has its narrow file offered to a phone, and the wide one linked', async () => {
+		const { records, figures } = await panel('place', 'test-seamount');
+		const record = records['test-locator-map'];
+		const [map] = figures;
+
+		expect(map).toMatch(
+			new RegExp(`<source media="\\(max-width: 599px\\)" srcset="/media/${record.narrow!.file}"`)
+		);
+		expect(map).toContain(`<a href="/media/${record.file}"`);
+		// Rendered for a wide screen: the record's own text.
+		expect(map).toContain(`alt="${record.alt}"`);
+	});
+
+	it('offers a phone nothing of its own where the record has no narrow file', async () => {
+		const { figures } = await panel('mission', 'test-expedition');
+
+		expect(figures[0]).toContain('<img');
+		expect(figures[0]).not.toContain('<source');
 	});
 
 	it('is not the entry’s picture and is in no gallery', async () => {

@@ -128,6 +128,8 @@ export interface MapPlate {
 	alt: string;
 	caption: string;
 	credit: string;
+	// The same map drawn for a phone, with a text of its own where it names less.
+	narrow?: { src: string; alt?: string };
 }
 
 export interface EntryView {

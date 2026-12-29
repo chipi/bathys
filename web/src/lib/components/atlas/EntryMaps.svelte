@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { MediaQuery } from 'svelte/reactivity';
 	import { imageAttrs } from '#lib/pictures.ts';
 	import { atlas } from '#lib/strings/index.ts';
 	import type { MapPlate } from './types.ts';
@@ -13,6 +14,17 @@
 	const uid = $props.id();
 	// By address, so that a panel reused for another entry does not carry a failure over.
 	let failed = $state<Record<string, true>>({});
+
+	// The width under which the panel is as wide as the screen.
+	const PHONE = '(max-width: 599px)';
+	// A source cannot carry a text of its own, so the image's is changed with it.
+	const phone = new MediaQuery(PHONE);
+
+	// What a <source> takes of what an <img> says about its file.
+	function source(src: string) {
+		const { srcset = encodeURI(src), sizes, width, height } = imageAttrs(src, '100vw');
+		return { srcset, sizes, width, height };
+	}
 </script>
 
 {#each maps as map, index (`${map.src}|${map.alt}`)}
@@ -26,13 +38,18 @@
 				aria-label={words.mapFull}
 				aria-describedby="{uid}-{index}"
 			>
-				<img
-					id="{uid}-{index}"
-					{...imageAttrs(map.src, '(max-width: 599px) 100vw, 480px')}
-					src={map.src}
-					alt={map.alt}
-					onerror={() => (failed[map.src!] = true)}
-				/>
+				<picture>
+					{#if map.narrow}
+						<source media={PHONE} {...source(map.narrow.src)} />
+					{/if}
+					<img
+						id="{uid}-{index}"
+						{...imageAttrs(map.src, '(max-width: 599px) 100vw, 480px')}
+						src={map.src}
+						alt={(phone.current && map.narrow?.alt) || map.alt}
+						onerror={() => (failed[map.src!] = true)}
+					/>
+				</picture>
 				<span class="cp-map-full">{words.mapFull}</span>
 			</a>
 		{:else}

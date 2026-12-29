@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.73 · 2026-12-29  
+> **Status** · v0.74 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -1191,6 +1191,8 @@ build: an id in `maps` has such a record; `marks` is listed, is empty only with 
 none with `no_position`, whoever names the map; a place with `no_position`, and a mission related to one by a
 relation on either side, names only `region_only` maps; no `pic`, gallery or `hero` names a map, and no map is
 recorded under an asset's id. What `marks` leaves out no check finds. A map is credited as every picture is.
+A map's record may hold `narrow` (ADR-028), a second file of the same map for a narrow screen, with `file`, `sha256`,
+`bytes`, `master` and perhaps `alt`; it is stored, sized and checked as any picture.
 
 **Interactive figures** (ADR-027). A figure is written content: `type` (`column` or `section`), `title`,
 `line`, `still` (a picture or graphic id), `alt` and perhaps `still-alt` for the still alone, its words, `sources`
@@ -2101,6 +2103,7 @@ those that wait on the platform. An ADR then records the result.
 | ADR-024 | Craft models are a view on the Atlas asset, drawn with Three.js, and are part of V1 | Accepted |
 | ADR-026 | A map is its own field of an entry and is shown whole | Accepted |
 | ADR-027 | V1 holds the map plates, four interactive figures and three craft models | Accepted |
+| ADR-028 | A map may hold a narrow file for phones | Accepted |
 
 ### External dependencies
 
@@ -2119,6 +2122,7 @@ RFC row here.
 
 ## Changelog
 
+- v0.74 · 2026-12-29 · ADR-028: §contracts/curated-files gains `narrow` of a map's record; `map` ADR-028.
 - v0.73 · 2026-12-29 · The dive on a section: §components/web-app; §contracts/curated-files the `section` figure and the
   cards on missions and stories.
 - v0.72 · 2026-12-29 · §components/craft-model: the colouring by confidence is a writer's tool. `map`: RFC-021

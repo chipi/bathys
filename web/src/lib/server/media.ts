@@ -15,6 +15,8 @@ export interface Picture {
 	caption?: string;
 	alt?: string;
 	map?: true;
+	// A map drawn again for a phone: a second file of the same picture.
+	narrow?: { file: string; alt?: string };
 	focal?: [number, number];
 	no_free_area?: boolean;
 	own?: true;
@@ -45,9 +47,13 @@ export const mediaFile = (file: string): string =>
 	join(process.env.BATHYS_MEDIA_DIR || 'static/media', file);
 
 // Most pictures are not in the repository, so a record can stand without its file.
+// Null where the file is not there.
+export const sourceOf = (file: string): string | null =>
+	existsSync(mediaFile(file)) ? `/media/${file}` : null;
+
 const withSource = <T extends { file: string }>(record: T): T & { src: string | null } => ({
 	...record,
-	src: existsSync(mediaFile(record.file)) ? `/media/${record.file}` : null
+	src: sourceOf(record.file)
 });
 
 // The one place a picture's terms are worded, so that every credit line says both halves of them.

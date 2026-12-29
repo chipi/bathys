@@ -28,8 +28,8 @@ const plain = (width, height, colour) =>
 
 const files = new Set(
 	['pictures', 'graphics'].flatMap((name) =>
-		Object.values(JSON.parse(readFileSync(join(contentDir(), `${name}.json`), 'utf8'))).map(
-			(record) => record.file
+		Object.values(JSON.parse(readFileSync(join(contentDir(), `${name}.json`), 'utf8'))).flatMap(
+			(record) => (record.narrow ? [record.file, record.narrow.file] : [record.file])
 		)
 	)
 );

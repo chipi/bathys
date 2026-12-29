@@ -116,7 +116,18 @@
 			"test-seamount"
 		],
 		"caption": "Where it is: the made-up seamount. Map by Bathys. Data: made up for the sample.",
-		"alt": "Locator map of a made-up sea. A red ring marks the made-up seamount, west of Sample Point."
+		"alt": "Locator map of a made-up sea. A red ring marks the made-up seamount, west of Sample Point.",
+		"narrow": {
+			"file": "img/sample/map-locator-narrow.png",
+			"sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+			"bytes": 1,
+			"master": {
+				"sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+				"bytes": 1,
+				"kind": "generated"
+			},
+			"alt": "Locator map of a made-up sea. A red ring marks the made-up seamount."
+		}
 	},
 	"test-region-map": {
 		"file": "img/sample/map-region.png",
@@ -131,7 +142,17 @@
 		"marks": [],
 		"caption": "The region of a made-up ridge. No point is marked. Map by Bathys. Data: made up for the sample.",
 		"alt": "Map of a made-up stretch of sea floor. No point is marked.",
-		"region_only": true
+		"region_only": true,
+		"narrow": {
+			"file": "img/sample/map-region-narrow.png",
+			"sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+			"bytes": 1,
+			"master": {
+				"sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+				"bytes": 1,
+				"kind": "generated"
+			}
+		}
 	},
 	"test-track-map": {
 		"file": "img/sample/map-track.png",

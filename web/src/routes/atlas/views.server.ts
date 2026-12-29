@@ -29,7 +29,7 @@ import { content, type Content, type Entry } from '#lib/server/content.ts';
 import { featureArticles } from '#lib/server/editorial.ts';
 import { nearestView } from '#lib/globe/labels.ts';
 import { figureCard } from '#lib/server/interactive.ts';
-import { graphic, picture, type Graphic, type Picture } from '#lib/server/media.ts';
+import { graphic, picture, sourceOf, type Graphic, type Picture } from '#lib/server/media.ts';
 import { panelModel } from '#lib/server/models.ts';
 import { release } from '#lib/server/release.ts';
 import { NO_ENTRY } from '#lib/strings/todo.ts';
@@ -185,8 +185,15 @@ function mapsOf(entry: FullEntry): MapPlate[] {
 	return (entry.maps ?? []).flatMap((id) => {
 		const found = record(id) as (Picture & { src: string | null }) | undefined;
 		if (!found) return [];
-		const { src, alt = '', caption = '' } = found;
-		return { src, alt, caption, credit: credit(found).credit };
+		const { src, alt = '', caption = '', narrow } = found;
+		const small = narrow && sourceOf(narrow.file);
+		return {
+			src,
+			alt,
+			caption,
+			credit: credit(found).credit,
+			...(small && { narrow: { src: small, ...(narrow.alt && { alt: narrow.alt }) } })
+		};
 	});
 }
 

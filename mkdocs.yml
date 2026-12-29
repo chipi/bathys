@@ -104,6 +104,7 @@ nav:
       - "ADR-024 Craft models on the Atlas asset": adr/ADR-024-craft-models-are-a-view-on-the-atlas-asset.md
       - "ADR-026 A map is its own field and is shown whole": adr/ADR-026-a-map-is-its-own-field-and-is-shown-whole.md
       - "ADR-027 V1 scope: plates, figures, models": adr/ADR-027-v1-holds-map-plates-interactive-figures-and-craft-models.md
+      - "ADR-028 A narrow file for phones": adr/ADR-028-a-map-may-hold-a-narrow-file-for-phones.md
   - Recipes:
       - recipes/index.md
       - "Working here": recipes/working-here.md

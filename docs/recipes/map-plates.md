@@ -199,17 +199,33 @@ one of its figures.
    - `region_only: true` says the map shows a region and marks no point. Only such a map has an empty `marks`.
    - `alt` says what the picture shows and marks: its words are pixels, so a reader who cannot see them has only
      this. `caption` names the data.
-4. **Make its sizes:** `make pictures-sizes`, which sizes the files that a record names.
-5. **Name it on the entry:** `"maps": ["map-card-example"]`, at most two, the locator card first. Never as `pic`, in a
+4. **Add its narrow file, where it has one** (ADR-028). A locator card's words are small on a phone, so it may be
+   drawn a second time for one: larger words, the same places marked, and no name the wide map lacks. The served file is
+   `{pictures}/img/maps/<id>-narrow.jpg`, about 1,080 px wide, its master `masters/img/maps/<id>-narrow.png`, and the
+   record holds it:
+
+   ```json
+   "narrow": {
+     "file": "img/maps/map-card-example-narrow.jpg",
+     "sha256": "…",
+     "bytes": 1,
+     "master": { "sha256": "…", "bytes": 1, "kind": "generated" }
+   }
+   ```
+
+   Write the record's `alt` so that it is true of both files, naming only what both show. Only where no one text is,
+   give `narrow` an `alt` of its own.
+5. **Make its sizes:** `make pictures-sizes`, which sizes the files that a record names.
+6. **Name it on the entry:** `"maps": ["map-card-example"]`, at most two, the locator card first. Never as `pic`, in a
    gallery or as a `hero`, which crop it.
-6. **A withheld position.** No map marks a place with `no_position`, on any page. Such a place, and a mission related
+7. **A withheld position.** No map marks a place with `no_position`, on any page. Such a place, and a mission related
    to one, names only a map with `region_only`. Set it only after looking at the picture: no mark, ring, frame or
    inset may give the place away.
-7. `make content-check`, then look at the entry at 1440 and 390 px and open the map at full size.
+8. `make content-check`, then look at the entry at 1440 and 390 px and open the map at full size.
 
 ### On a science article
 
-A science article shows a map as a figure. Record it as above, without step 5, then write in the article:
+A science article shows a map as a figure. Record it as above, without steps 4 and 6, then write in the article:
 
 ```json
 "figs": {

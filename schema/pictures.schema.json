@@ -6,6 +6,7 @@
   "propertyNames": { "$ref": "bathys:common#/$defs/slug" },
   "additionalProperties": {
     "type": "object",
+    "dependentRequired": { "narrow": ["map"] },
     "required": ["file", "title", "author_or_credit", "licence", "licence_id", "source_page_url"],
     "additionalProperties": false,
     "properties": {
@@ -26,6 +27,18 @@
       "caption": { "$ref": "bathys:common#/$defs/text" },
       "alt": { "$ref": "bathys:common#/$defs/text" },
       "map": { "const": true },
+      "narrow": {
+        "type": "object",
+        "required": ["file", "sha256", "bytes", "master"],
+        "additionalProperties": false,
+        "properties": {
+          "file": { "$ref": "bathys:common#/$defs/text" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "bytes": { "$ref": "bathys:common#/$defs/bytes" },
+          "master": { "$ref": "bathys:common#/$defs/master" },
+          "alt": { "$ref": "bathys:common#/$defs/text" }
+        }
+      },
       "region_only": { "const": true },
       "marks": {
         "type": "array",
