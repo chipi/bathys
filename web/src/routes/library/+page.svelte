@@ -44,3 +44,14 @@
 		{/each}
 	{/if}
 </main>
+
+<style>
+	/* The pages that cite a link are a list of places to go, not running text: each takes a finger. */
+	@media (max-width: 959px) {
+		.pv-used :global(a) {
+			display: inline-block;
+			min-width: 44px;
+			padding-block: 12px;
+		}
+	}
+</style>

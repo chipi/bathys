@@ -1,5 +1,6 @@
 <!-- A craft taken apart: the stage, the card of a pressed piece, and under them one line of controls. -->
 <script lang="ts">
+	import { imageAttrs, STILL_SIZES } from '#lib/pictures.ts';
 	import { onMount } from 'svelte';
 	import LaidOut from '#lib/components/model/LaidOut.svelte';
 	import PartCard from '#lib/components/model/PartCard.svelte';
@@ -191,7 +192,12 @@
 		aria-describedby={phase === 'ready' ? 'mv-keys' : undefined}
 		onkeydown={onkeys}
 	>
-		{#if still && phase !== 'ready'}<img class="mv-still" src={still.src} alt={still.alt} />{/if}
+		{#if still && phase !== 'ready'}<img
+				class="mv-still"
+				{...imageAttrs(still.src, STILL_SIZES, true)}
+				src={still.src}
+				alt={still.alt}
+			/>{/if}
 		<div class="mv-host" bind:this={host}></div>
 		{#if phase === 'ready'}<p class="mv-keys" id="mv-keys">{words.keys}</p>{/if}
 	</div>

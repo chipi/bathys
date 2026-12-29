@@ -1,6 +1,7 @@
 <!-- How a craft works: the model on its stage, the words of one step beside it, and the steps as the
 shared player's line. With no model drawn the page holds every step in words. -->
 <script lang="ts">
+	import { imageAttrs, STILL_SIZES } from '#lib/pictures.ts';
 	import { onMount } from 'svelte';
 	import Player from '#lib/components/player/Player.svelte';
 	import { modelSourcesAddress, sourceAnchor } from '#lib/address.ts';
@@ -104,7 +105,12 @@ shared player's line. With no model drawn the page holds every step in words. --
 <div class={['hw', phase === 'ready' && 'hw-ready']}>
 	<div class="hw-picture">
 		<div class="mv-stage" data-state={phase} role="group" aria-label={how.stageLabel(name)}>
-			{#if still && phase !== 'ready'}<img class="mv-still" src={still.src} alt={still.alt} />{/if}
+			{#if still && phase !== 'ready'}<img
+					class="mv-still"
+					{...imageAttrs(still.src, STILL_SIZES, true)}
+					src={still.src}
+					alt={still.alt}
+				/>{/if}
 			<div class="mv-host" bind:this={host}></div>
 			{#if phase === 'ready' && full}
 				<div class="hw-depth">
