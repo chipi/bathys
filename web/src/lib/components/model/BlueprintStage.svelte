@@ -39,6 +39,21 @@
 		return { metres, pixels: metres * metre };
 	});
 
+	// The rectangle before a text takes its size, and again when the words change.
+	const ground = (words: string) => (node: SVGTextElement) => {
+		if (!words) return;
+		const { x, y, width: w, height: h } = node.getBBox();
+		const rect = node.previousElementSibling!;
+		for (const [key, value] of Object.entries({
+			x: x - 3,
+			y: y - 3,
+			width: w + 6,
+			height: h + 5
+		})) {
+			rect.setAttribute(key, String(value));
+		}
+	};
+
 	function fail() {
 		viewer?.destroy();
 		viewer = undefined;
@@ -153,11 +168,13 @@
 				<text class="bp-title" x={title.x} y={title.y}>{title.text}</text>
 			{/each}
 			{#each drawn.marks.words as word, index (index)}
-				<text
-					text-anchor="middle"
-					transform="translate({word.x} {word.y}) rotate({word.turned ? -90 : 0})"
-					>{word.text}<tspan class="bp-ref" dy="-4"> {word.ref}</tspan></text
-				>
+				<g transform="translate({word.x} {word.y}) rotate({word.turned ? -90 : 0})">
+					<!-- A ground of the paper's colour, so that no line of the craft runs through the words. -->
+					<rect />
+					<text {@attach ground(word.text)} text-anchor="middle"
+						>{word.text}<tspan class="bp-ref" dy="-4"> {word.ref}</tspan></text
+					>
+				</g>
 			{/each}
 		</svg>
 	{/if}
@@ -252,6 +269,9 @@
 		paint-order: stroke;
 		stroke: #06121b;
 		stroke-width: 3px;
+	}
+	rect {
+		fill: #06121b;
 	}
 	.bp-title {
 		fill: #9cc3d2;
