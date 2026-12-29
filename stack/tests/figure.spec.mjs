@@ -1,0 +1,171 @@
+// The interactive figures in a browser, on the built site, for every figure of the content the site
+// was built from. A body of content with no figure skips it.
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { expect, test } from '@playwright/test';
+import { contentDir } from '../../web/scripts/roots.mjs';
+
+const all = (folder) =>
+  existsSync(join(contentDir(), folder))
+    ? readdirSync(join(contentDir(), folder))
+        .filter((file) => file.endsWith('.json'))
+        .sort()
+        .map((file) => JSON.parse(readFileSync(join(contentDir(), folder, file), 'utf8')))
+    : [];
+
+const columns = all('interactive').filter((figure) => figure.type === 'column');
+const metres = (depth) => `${new Intl.NumberFormat('en-GB').format(depth)} m`;
+
+test.skip(!columns.length, 'the content holds no interactive figure');
+
+function watch(page) {
+  const errors = [];
+  page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+  page.on('pageerror', (error) => errors.push(error.message));
+  return errors;
+}
+
+const address = (figure) => `/science/figures/${figure.id}`;
+const sideways = (page) =>
+  page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+const scrolled = (page) => page.evaluate(() => window.scrollY);
+const live = (page) => expect(page.locator('.ifig-column')).toHaveClass(/live/);
+
+// Every label's box, and every pair that lies over another.
+const overlaps = (page) =>
+  page.evaluate(() => {
+    const boxes = [...document.querySelectorAll('.ifig-column li.thing, .ifig-column li.band')].map(
+      (node) => ({ text: node.textContent.trim().slice(0, 30), ...node.getBoundingClientRect().toJSON() })
+    );
+    const found = [];
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) {
+        const [a, b] = [boxes[i], boxes[j]];
+        const across = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        const down = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (across > 1 && down > 1) found.push(`${a.text} | ${b.text}`);
+      }
+    }
+    // A mark or a drawing that leaves the water.
+    const water = document.querySelector('.ifig-column .col').getBoundingClientRect();
+    for (const box of boxes) {
+      if (box.left < water.left - 1 || box.right > water.right + 1 || box.bottom > water.bottom + 1) {
+        found.push(`${box.text} leaves the water`);
+      }
+    }
+    return found;
+  });
+
+for (const figure of columns) {
+  const floor = figure.floor['depth-m'];
+
+  test.describe(figure.id, () => {
+    for (const [width, height] of [
+      [1440, 900],
+      [760, 900],
+      [390, 844],
+      [320, 700]
+    ]) {
+      test(`stands whole and unmoving at ${width}`, async ({ page }) => {
+        await page.setViewportSize({ width, height });
+        await page.addInitScript(() => {
+          window.__shift = 0;
+          new PerformanceObserver((list) => {
+            for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__shift += entry.value;
+          }).observe({ type: 'layout-shift', buffered: true });
+        });
+        const errors = watch(page);
+        await page.goto(address(figure));
+        await live(page);
+        for (let y = 0; y < 30; y++) await page.mouse.wheel(0, height);
+        await page.waitForLoadState('networkidle');
+        expect(await sideways(page)).toBe(false);
+        expect(await overlaps(page)).toEqual([]);
+        expect(await page.evaluate(() => window.__shift)).toBeLessThan(0.02);
+        expect(errors).toEqual([]);
+      });
+    }
+
+    test('is read down and up by the keyboard', async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(address(figure));
+      await live(page);
+      const rail = page.getByRole('slider', { name: 'Depth' });
+      const readout = page.locator('.ifig-column .readout strong');
+
+      await rail.focus();
+      await page.keyboard.press('End');
+      await expect(readout).toHaveText(metres(floor));
+      await expect(rail).toHaveAttribute('aria-valuetext', new RegExp(`^${metres(floor).slice(0, -2)} metres`));
+      await page.keyboard.press('Home');
+      await expect(readout).toHaveText('0 m');
+      const top = await scrolled(page);
+      await page.keyboard.press('ArrowDown');
+      await expect.poll(() => scrolled(page)).toBeGreaterThan(top);
+      await page.keyboard.press('PageDown');
+      await expect(readout).not.toHaveText('0 m');
+
+      // Tab goes from one name to the next, down the column.
+      const names = page.locator('.ifig-column li.thing a');
+      await names.first().focus();
+      if ((await names.count()) > 1) {
+        await page.keyboard.press('Tab');
+        await expect(names.nth(1)).toBeFocused();
+      }
+    });
+
+    test('plays when asked, and only then', async ({ page }) => {
+      await page.goto(address(figure));
+      await live(page);
+      const before = await scrolled(page);
+      await page.waitForTimeout(500);
+      expect(await scrolled(page)).toBe(before);
+
+      await page.getByRole('button', { name: 'Go down' }).click();
+      await page.waitForTimeout(1500);
+      await page.getByRole('button', { name: 'Stop' }).click();
+      const after = await scrolled(page);
+      expect(after).toBeGreaterThan(before);
+      await page.waitForTimeout(500);
+      expect(await scrolled(page)).toBe(after);
+    });
+
+    test('steps and does not play under reduced motion', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(address(figure));
+      await live(page);
+      await expect(page.getByRole('button', { name: 'Go down' })).toHaveCount(0);
+      const before = await scrolled(page);
+      await page.getByRole('button', { name: 'Next deeper' }).click();
+      await expect.poll(() => scrolled(page)).toBeGreaterThan(before);
+      await page.getByRole('button', { name: 'Next shallower' }).click();
+    });
+
+    test.describe('without scripts', () => {
+      test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+
+      test('holds the whole list, and no control that would do nothing', async ({ page }) => {
+        await page.goto(address(figure));
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(figure.title);
+        for (const item of figure.items) {
+          await expect(page.getByRole('link', { name: item.name, exact: true })).toHaveCount(1);
+        }
+        await expect(page.getByRole('slider')).toHaveCount(0);
+        await expect(page.getByRole('button', { name: 'Go down' })).toHaveCount(0);
+        expect(await sideways(page)).toBe(false);
+        expect(await overlaps(page)).toEqual([]);
+      });
+    });
+  });
+}
+
+test('no other page fetches the code of a figure', async ({ page }) => {
+  const scripts = [];
+  page.on('response', async (response) => {
+    if (response.url().endsWith('.js')) scripts.push(await response.text().catch(() => ''));
+  });
+  await page.goto('/science');
+  await page.waitForLoadState('networkidle');
+  expect(scripts.length).toBeGreaterThan(0);
+  expect(scripts.filter((body) => body.includes('ifig-frame'))).toEqual([]);
+});
