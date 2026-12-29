@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { carried, matching, options, readPicked, writePicked } from './filter.ts';
+import { carried, matching, options, readPicked, readView, writeAddress } from './filter.ts';
+import { newestFirst } from './groups.ts';
 import type { CardData } from './types.ts';
 
 const card = (id: string, more: Partial<CardData> = {}): CardData => ({
@@ -87,11 +88,44 @@ describe('the search of a catalogue', () => {
 
 	it('is read from the address and written back, leaving what else it holds', () => {
 		const picked = { q: 'deep sea', by: 'navy', decade: '1960' };
-		const address = writePicked('https://x.test/atlas/mission?lens=on&status=running', picked);
+		const address = writeAddress(
+			'https://x.test/atlas/mission?lens=on&status=running&view=list',
+			'mission',
+			picked
+		);
 
 		expect(address).toBe('/atlas/mission?lens=on&q=deep+sea&by=navy&decade=1960');
 		expect(readPicked(address.slice(address.indexOf('?')))).toEqual(picked);
-		expect(carried(picked)).toBe('?q=deep+sea&by=navy&decade=1960');
-		expect(carried({})).toBe('');
+		expect(carried('mission', picked)).toBe('?q=deep+sea&by=navy&decade=1960');
+		expect(carried('mission', {})).toBe('');
+	});
+
+	it.each([
+		['mission', 'first', 'timeline'],
+		['mission', 'list', 'list'],
+		['asset', 'first', 'sheet'],
+		['asset', 'depth', 'depth']
+	] as const)('names the %s view %s "%s" in the address', (kind, view, name) => {
+		expect(carried(kind, {}, view)).toBe(`?view=${name}`);
+		expect(readView(kind, `?view=${name}`)).toBe(view);
+	});
+
+	it('names no view for the cards, and reads none it does not have', () => {
+		expect(carried('asset', {}, 'grid')).toBe('');
+		expect(readView('mission', '?view=depth')).toBeUndefined();
+		expect(readView('asset', '?view=timeline')).toBeUndefined();
+	});
+});
+
+describe('the order of mission cards', () => {
+	it('is by start year, newest first, then by name, with no year last', () => {
+		const dated = [
+			card('Old', { startYear: 1960 }),
+			card('Unknown'),
+			card('Zed', { startYear: 2004 }),
+			card('Ant', { startYear: 2004 })
+		];
+
+		expect(ids(newestFirst(dated))).toEqual(['Ant', 'Zed', 'Old', 'Unknown']);
 	});
 });

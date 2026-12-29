@@ -1,5 +1,6 @@
 import { entryAddress, featureAddress } from '#lib/address.ts';
 import { BAND_HEIGHTS, bandPosition, metresOf, spread } from '#lib/components/atlas/depth.ts';
+import { filtered } from '#lib/components/atlas/filter.ts';
 import { plateId } from '#lib/components/atlas/groups.ts';
 import { kindOf, subkind, type CatalogueKind } from '#lib/components/atlas/kinds.ts';
 import { served } from '#lib/components/atlas/routes.ts';
@@ -206,6 +207,28 @@ const pair = ({ label, value }: { label: string; value: string }): [string, stri
 ];
 const depthOf = (entry: FullEntry) => (typeof entry.depth === 'number' ? entry.depth : undefined);
 
+// A fact that gives the depth again, under its own name or with the same number.
+function repeatsDepth(fact: { label: string; value: string }, depth: number): boolean {
+	const said = depth.toLocaleString('en-US').replace(/,/g, ',?');
+	return (
+		fact.label === atlas.columns.depth ||
+		new RegExp(`(?<![\\d,.])${said}(\\.\\d+)? m\\b`).test(fact.value)
+	);
+}
+
+// The depth first, then two facts. Where one of those two says the depth again, it says at least
+// as much, so it stands first in the depth's place and the next fact follows.
+export function assetFigures(entry: FullEntry, depth?: number): [string, string][] {
+	const own = facts(entry);
+	if (depth === undefined) return own.slice(0, 2).map(pair);
+	const again = own.slice(0, 2).find((fact) => repeatsDepth(fact, depth));
+	if (!again) {
+		return [[atlas.columns.depth, atlas.metres(depth)], ...own.slice(0, 2).map(pair)];
+	}
+	const rest = own.filter((fact) => !repeatsDepth(fact, depth));
+	return [pair(again), ...rest.slice(0, 2).map(pair)];
+}
+
 export const catalogueCards = (kind: CatalogueKind) => once(() => catalogueCardsOf(kind));
 
 function catalogueCardsOf(kind: CatalogueKind): CardData[] {
@@ -216,14 +239,7 @@ function catalogueCardsOf(kind: CatalogueKind): CardData[] {
 		const depth = depthOf(entry);
 		// An asset's card shows its depth and two facts; the `card` keys of its file name fewer.
 		const figures: [string, string][] =
-			kind === 'asset'
-				? [
-						...(depth === undefined
-							? []
-							: [[atlas.columns.depth, atlas.metres(depth)] as [string, string]]),
-						...facts(entry).slice(0, 2).map(pair)
-					]
-				: card.figures.slice(0, 2).map(pair);
+			kind === 'asset' ? assetFigures(entry, depth) : card.figures.slice(0, 2).map(pair);
 		return {
 			kind,
 			id: card.id,
@@ -296,10 +312,18 @@ function tilesOfOf(kind: CatalogueKind): Tile[] {
 		const id = pictureId(kind, full(kind, card.id)!);
 		return !!id && !!record(id)?.src;
 	};
+	// A searched catalogue's tile shows a photograph where one of its entries has one.
+	const photo = (card: CardData) =>
+		filtered(kind) && card.frame?.type === 'picture' && !card.frame.drawn && own(card);
+	const lead = (items: CardData[]) => items.find(photo) ?? items.find(own);
 	const groups = Object.keys(atlas.kinds[kind].subkinds)
 		.map((key) => ({ key, items: cards.filter((card) => card.subkind === key) }))
 		.filter(({ items }) => items.length);
-	const pictured = [...groups.flatMap(({ items }) => items.find(own) ?? []), ...cards.filter(own)];
+	const pictured = [
+		...groups.flatMap(({ items }) => lead(items) ?? []),
+		...cards.filter(photo),
+		...cards.filter(own)
+	];
 	const shots = new Map(pictured.flatMap((card) => shot(card) ?? []).map((one) => [one.src, one]));
 	const mosaic = [...shots.values()].slice(0, 4);
 	return [
@@ -308,7 +332,7 @@ function tilesOfOf(kind: CatalogueKind): Tile[] {
 			key,
 			name: subkind(kind, key).name,
 			count: items.length,
-			frame: (items.find(own) ?? items[0]).frame,
+			frame: (lead(items) ?? items[0]).frame,
 			dots: items.map((card) => card.colour)
 		}))
 	];

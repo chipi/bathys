@@ -7,14 +7,17 @@
 	import CatalogueTable from '#lib/components/atlas/CatalogueTable.svelte';
 	import DepthView from '#lib/components/atlas/DepthView.svelte';
 	import EntryCard from '#lib/components/atlas/EntryCard.svelte';
+	import { byTitle, newestFirst } from '#lib/components/atlas/groups.ts';
 	import {
 		carried as carriedBy,
 		filtered,
 		matching,
 		open as openTo,
 		readPicked,
-		writePicked,
-		type Picked
+		readView,
+		writeAddress,
+		type Picked,
+		type View
 	} from '#lib/components/atlas/filter.ts';
 	import KindTiles from '#lib/components/atlas/KindTiles.svelte';
 	import MissionTimeline from '#lib/components/atlas/MissionTimeline.svelte';
@@ -88,20 +91,29 @@
 	let picked = $state.raw<Picked>({});
 	afterNavigate(() => {
 		picked = readPicked(location.search);
+		if (searched) view = readView(kind, location.search);
 	});
 
 	// Written once the typing pauses: a browser refuses an address that changes too often.
 	let writing: ReturnType<typeof setTimeout> | undefined;
-	function pick(next: Picked) {
-		picked = next;
+	function write() {
 		clearTimeout(writing);
 		writing = setTimeout(() => {
-			goto(writePicked(location.href, next), { replace: true, shallow: true, state: page.state });
+			const address = writeAddress(location.href, kind, picked, view);
+			goto(address, { replace: true, shallow: true, state: page.state });
 		}, 250);
+	}
+	function pick(next: Picked) {
+		picked = next;
+		write();
+	}
+	function look(next: View) {
+		view = next === 'grid' && searched ? undefined : next;
+		if (searched) write();
 	}
 
 	let filter = $state('all');
-	let view = $state<'first' | 'grid' | 'list' | 'depth'>();
+	let view = $state<View>();
 	$effect(() => {
 		void kind;
 		filter = 'all';
@@ -121,9 +133,17 @@
 				: cards.filter((card) => card.subkind === filter)
 	);
 	// The link of a card carries the choices to the entry's address, and closing its panel brings them back.
-	const suffix = $derived(searched ? carriedBy(picked) : '');
+	const suffix = $derived(searched ? carriedBy(kind, picked, view) : '');
+	// Missions run newest first on their cards, as on the timeline; assets by name.
+	const sorted = $derived(
+		!searched || showing !== 'grid'
+			? shown
+			: kind === 'mission'
+				? newestFirst(shown)
+				: byTitle(shown)
+	);
 	const listed = $derived(
-		suffix ? shown.map((card) => ({ ...card, href: card.href + suffix })) : shown
+		suffix ? sorted.map((card) => ({ ...card, href: card.href + suffix })) : sorted
 	);
 
 	// A tile offers its kind only while the rest of the choices leave a card of it.
@@ -229,7 +249,7 @@
 			{#if views.length > 1}
 				<div class="seg" role="group" aria-label={atlas.viewLabel}>
 					{#each views as [key, name] (key)}
-						<button type="button" aria-pressed={showing === key} onclick={() => (view = key)}>
+						<button type="button" aria-pressed={showing === key} onclick={() => look(key)}>
 							{name}
 						</button>
 					{/each}

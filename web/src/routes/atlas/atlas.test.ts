@@ -8,7 +8,7 @@ import EntryPanel from '#lib/components/atlas/EntryPanel.svelte';
 import { KINDS } from '#lib/components/atlas/kinds.ts';
 import { served } from '#lib/components/atlas/routes.ts';
 import { entries, load } from './[kind]/[id]/+page.server';
-import { catalogueCards, tilesOf } from './views.server';
+import { assetFigures, catalogueCards, tilesOf, type FullEntry } from './views.server';
 import { all, CONTENT, first, read } from '../../../tests/body';
 
 // Read the files once, as a build does; unbuilt, every loader call reads them all again.
@@ -66,6 +66,45 @@ describe('catalogues', () => {
 		const [all, ...kinds] = tilesOf(url);
 		expect(all.count).toBe(inFolder.length);
 		expect(kinds.reduce((sum, tile) => sum + tile.count, 0)).toBe(inFolder.length);
+	});
+});
+
+describe('the figures of an asset card', () => {
+	const of = (depth: number | undefined, ...facts: [string, string][]) =>
+		assetFigures(
+			{ facts: facts.map(([label, value]) => ({ key: label, label, value })) } as FullEntry,
+			depth
+		);
+
+	it('give a depth once, in the words that say more, and then the next fact', () => {
+		expect(of(19, ['Depth', '19 m'], ['In water', '1987'], ['Run by', 'FIU'])).toEqual([
+			['Depth', '19 m'],
+			['In water', '1987'],
+			['Run by', 'FIU']
+		]);
+		expect(of(6500, ['Crew', '3'], ['Rated', '6,500 m'], ['In service', '1964'])).toEqual([
+			['Rated', '6,500 m'],
+			['Crew', '3'],
+			['In service', '1964']
+		]);
+		expect(of(10911, ['Deepest', '10,911.4 m, 1995'], ['Dives', '296'])).toEqual([
+			['Deepest', '10,911.4 m, 1995'],
+			['Dives', '296']
+		]);
+		// A range under the same name is the same figure, told more fully.
+		expect(of(27, ['Depth', '25–30 m'], ['Crew', '2'])).toEqual([
+			['Depth', '25–30 m'],
+			['Crew', '2']
+		]);
+	});
+
+	it('keep the depth and two facts where neither says it', () => {
+		expect(of(1000, ['Rated', '11,000 m'], ['Crew', '3'], ['Built', '1990'])).toEqual([
+			['Depth', '1,000 m'],
+			['Rated', '11,000 m'],
+			['Crew', '3']
+		]);
+		expect(of(undefined, ['Length', '84 m'])).toEqual([['Length', '84 m']]);
 	});
 });
 

@@ -111,11 +111,31 @@ export function readPicked(search: string): Picked {
 	return picked;
 }
 
-// The address with these choices in it; what else it holds, the Lens among it, stays.
-export function writePicked(address: string, picked: Picked): string {
+// The views a searched catalogue can be read in, as its address names them. The cards are the
+// default and are not named.
+export type View = 'first' | 'grid' | 'list' | 'depth';
+
+function named(kind: CatalogueKind): Partial<Record<View, string>> {
+	const own = kind === 'mission' ? 'timeline' : 'sheet';
+	return { first: own, list: 'list', ...(kind === 'asset' && { depth: 'depth' }) };
+}
+
+export function readView(kind: CatalogueKind, search: string): View | undefined {
+	const asked = new URLSearchParams(search).get('view');
+	return (Object.entries(named(kind)) as [View, string][]).find(([, name]) => name === asked)?.[0];
+}
+
+// The address with these choices and this view in it; what else it holds, the Lens among it, stays.
+export function writeAddress(
+	address: string,
+	kind: CatalogueKind,
+	picked: Picked,
+	view?: View
+): string {
 	const url = new URL(address);
-	for (const field of ['q', ...FIELDS] as const) {
-		const value = picked[field];
+	const values = { ...picked, view: view && named(kind)[view] };
+	for (const field of ['q', ...FIELDS, 'view'] as const) {
+		const value = values[field];
 		if (value) url.searchParams.set(field, value);
 		else url.searchParams.delete(field);
 	}
@@ -123,7 +143,5 @@ export function writePicked(address: string, picked: Picked): string {
 }
 
 // What a card's link carries, so that the list behind the panel stays as it was left.
-export function carried(picked: Picked): string {
-	const address = writePicked('http://x/', picked);
-	return address.slice(1);
-}
+export const carried = (kind: CatalogueKind, picked: Picked, view?: View) =>
+	writeAddress('http://x/', kind, picked, view).slice(1);

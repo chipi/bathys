@@ -27,12 +27,18 @@ export function byKind(kind: CatalogueKind, cards: CardData[]) {
 export const byDepth = (cards: CardData[]) =>
 	[...cards].sort((a, b) => (b.depth ?? -1) - (a.depth ?? -1));
 
+// The order of missions, on their cards and on the timeline: by start year, no year last.
+export const newestFirst = (cards: CardData[]) =>
+	[...cards].sort(
+		(a, b) => (b.startYear ?? -Infinity) - (a.startYear ?? -Infinity) || byName(a, b)
+	);
+
+export const byTitle = (cards: CardData[]) => [...cards].sort(byName);
+
 export function byDecade(cards: CardData[]): { decade?: number; cards: CardData[] }[] {
 	const decadeOf = (card: CardData) =>
 		card.startYear === undefined ? undefined : Math.floor(card.startYear / 10) * 10;
-	const newest = [...cards].sort(
-		(a, b) => (b.startYear ?? -Infinity) - (a.startYear ?? -Infinity) || byName(a, b)
-	);
+	const newest = newestFirst(cards);
 	return [...new Set(newest.map(decadeOf))].map((decade) => ({
 		decade,
 		cards: newest.filter((card) => decadeOf(card) === decade)

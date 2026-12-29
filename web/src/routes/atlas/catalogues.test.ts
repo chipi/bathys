@@ -109,6 +109,48 @@ describe('the first view of a catalogue', () => {
 	});
 });
 
+describe('the cards of a searched catalogue', () => {
+	const shown = (kind: CatalogueKind) => linked(catalogue(kind));
+
+	it('run newest first for missions, as the timeline does', () => {
+		expect(shown('mission')).toEqual(linked(html('mission')));
+	});
+
+	it.each(['mission', 'asset'] as const)(
+		'show a %s tile a photograph where there is one',
+		(kind) => {
+			const cards = catalogueCards(kind);
+			const photo = (card: CardData) => card.frame?.type === 'picture' && !card.frame.drawn;
+			for (const tile of tilesOf(kind).slice(1)) {
+				const there = cards.filter((card) => card.subkind === tile.key);
+				if (there.some(photo)) {
+					expect(tile.frame?.type === 'picture' && !tile.frame.drawn, tile.key).toBe(true);
+				}
+			}
+		}
+	);
+
+	it('run by name for research assets', () => {
+		const names = new Map(all<File>('asset').map((file) => [file.id, file.name]));
+		const found = shown('asset').map((id) => names.get(id)!);
+
+		expect(found).toEqual([...found].sort((a, b) => a.localeCompare(b, 'en')));
+	});
+
+	it('never print the depth of an asset twice', () => {
+		for (const card of catalogueCards('asset')) {
+			if (card.depth === undefined) continue;
+			const metres = atlas.metres(card.depth);
+			const said = card.figures.filter(([, value]) => value.includes(metres));
+
+			expect(said.length, card.id).toBeLessThanOrEqual(1);
+			expect(card.figures.filter(([label]) => label === atlas.columns.depth).length).toBeLessThan(
+				2
+			);
+		}
+	});
+});
+
 describe.each(['asset', 'mission'] as const)('the %s views behind the cards', (kind) => {
 	it('link every entry once', () => {
 		const ids = all<File>(kind).map((one) => one.id);
