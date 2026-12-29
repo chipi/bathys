@@ -114,11 +114,11 @@ export const model = {
 		model: 'See the model',
 		scale: 'Scale',
 		diver: 'A diver with fins',
-		diverNote: 'For scale: a drawing, taken as 1.8 m tall.',
+		diverNote: 'For scale: a drawing, taken as 1.8\u00a0m\u00a0(5.9\u00a0ft) tall.',
 		outline: (name: string) => `Outline of ${name}, seen from its right`,
 		// A figure and its unit are one word to the eye: no line breaks inside them.
 		metres: (m: number) =>
-			`${m.toLocaleString('en-GB', { maximumFractionDigits: m < 10 ? 2 : m < 100 ? 1 : 0 })}\u00a0m\u00a0(${Math.round(m * 3.28084).toLocaleString('en-GB')}\u00a0ft)`,
+			`${m.toLocaleString('en-GB', { maximumFractionDigits: m < 10 ? 2 : m < 100 ? 1 : 0 })}\u00a0m\u00a0(${(m * 3.28084).toLocaleString('en-GB', { maximumFractionDigits: m < 30 ? 1 : 0 })}\u00a0ft)`,
 		year: 'Year',
 		reached: 'Reached'
 	},

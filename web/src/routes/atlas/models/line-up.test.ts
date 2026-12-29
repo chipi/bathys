@@ -46,6 +46,6 @@ describe('the craft side by side', () => {
 
 	it('says metres first and feet in brackets', () => {
 		expect(words.lineUp.metres(10911)).toBe('10,911\u00a0m\u00a0(35,797\u00a0ft)');
-		expect(words.lineUp.metres(1.98)).toBe('1.98\u00a0m\u00a0(6\u00a0ft)');
+		expect(words.lineUp.metres(1.98)).toBe('1.98\u00a0m\u00a0(6.5\u00a0ft)');
 	});
 });
