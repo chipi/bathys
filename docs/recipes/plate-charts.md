@@ -86,8 +86,10 @@ Rules:
 1. **Gather what the writer supplies:** the chart's point in one sentence; every figure with its source; the title,
    the lines above, the note below, the caption and the text alternative (`alt`). For a series, the values and the
    script that worked them out, kept together with its output. For a section, the line of the cut, and as for a map
-   the places it marks and the places withheld.
-2. **Write them into the spec.** The spec and its values are content, so they are never put in this repository.
+   the places it marks and every place withheld, each named, with a section that marks no point asked for it
+   (`region_only`).
+2. **Write them into the spec.** Specs, their values and scripts are kept with the tool's working files, outside this
+   repository and outside the content folder.
 3. **Draw it.** The tool gives back the picture, served and lossless, and its record, with `alt` and `caption`. A
    section is a map as well: its record has `map`, `marks` and, where it marks no point, `region_only`. A time series
    or a depth diagram is no map and has none of the three. A refusal or a failed check is put right in the spec.

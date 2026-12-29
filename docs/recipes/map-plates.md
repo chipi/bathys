@@ -123,11 +123,16 @@ lines of sources in small grey sans. A scale bar sits in a corner of the map on 
    | The facts | Every position, name and figure to be on it |
    | The sources | Beside each fact, its Atlas entry or named source; a position is rounded as the source rounds it |
    | The marks | Every Atlas place the picture marks or outlines as a spot: a ring, an area, a leader, an end of a cut |
-   | The places withheld | Every place in view whose position the content withholds, whether or not it is the subject |
+   | The places withheld | Every place in view whose position the content withholds, whether or not it is the subject. Each is named, and for each the writer asks for a region map: the region drawn, no point marked, `region_only` |
    | The words | The title, the lines above and the note below the map, the caption and the text alternative (`alt`) |
 
+   While gathering, note two things that no tool and no check can see, for the reader to judge: whether a mission the
+   picture will be shown on is related to a withheld place, and whether a ring or a frame gives a place away
+   ([what only a person can see](#what-only-a-person-can-see)).
+
 2. **Write them into the spec** and frame the smallest straight-edged rectangle that holds the point with sea around
-   it. The spec holds content, so it is never put in this repository.
+   it. Specs are kept with the tool's working files, outside this repository and outside the content folder, whose check
+   refuses a folder it does not know.
 3. **Draw it.** The tool gives back the picture, served and lossless, and the picture's record. What the record says
    of a map is `map`, `marks`, `region_only` (only where no point is marked), `alt` and `caption`; the caption names
    the data. A refusal or a failed check from the tool is put right in the spec, not worked around.
@@ -154,7 +159,8 @@ away.
   that the picture really marks no point is the reader's look.
 - **Whether a shape gives a place away.** A ring centred on the position, a frame centred on it or drawn tight round
   it, an inset, the end of a line or a label set beside it can each say where the place is, with no point drawn. A
-  region is drawn wide enough, and off centre enough, that the position cannot be read from it.
+  region is drawn wide enough, and off centre enough, that the position cannot be read from it. A town dot, a leader
+  line or a very small region can mark a point as surely as a ring.
 
 ## Put it on an entry
 

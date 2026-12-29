@@ -1,6 +1,7 @@
 ---
 name: working-here
-description: 'How to work in the Bathys repository now that it holds code and a made-up sample only, with the content, pictures and masters in private sibling clones. Use when starting work in this repository, when a check or a build prints "content: the sample", when asked to write, change or push content or add a picture, when a folder such as `content/` or `web/mockup/` "is missing", before a release build, or when the Real content job fails.'
+description: >-
+  How to work in the Bathys repository now that it holds code and a made-up sample only, with the content, pictures and masters in private sibling clones. Use when starting work in this repository, when a check or a build prints "content: the sample", when asked to write, change or push content or add a picture, when a folder such as `content/` or `web/mockup/` "is missing", before a release build, or when the Real content job fails.
 ---
 
 # working-here

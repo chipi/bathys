@@ -14,7 +14,7 @@ The drawing is done by a tool outside this repository, from a spec. The recipe's
 facts to a pushed picture.
 
 1. Write the plate's one point in a sentence, and beside each thing to be marked its Atlas entry or named source.
-   List the places marked and the places whose position is withheld.
+   List the places marked, and name every place whose position is withheld and ask for a region map there.
 2. Frame the smallest straight-edged rectangle that holds the point with sea around it. Never a curved edge, never a
    ruled black-and-white border.
 3. Layers, bottom first: paper; stepped sea tints with strong sea-floor shading and soft depth lines; a data layer in
@@ -37,7 +37,8 @@ Traps:
 - The owner looks at pictures in the chat, not at pages: send the rendered plate itself.
 - When a choice of form is open (an arrow, a colour), show several numbered options side by side on the same crop
   before changing the plate.
-- Specs, relief and coast data are never put in this repository; only the finished picture is kept, as our own work,
+- Specs are kept with the tool's working files, outside this repository and the content folder, and relief and
+  coast data never come into either; only the finished picture is kept, as our own work,
   with its sources in its record.
 
 Kinds: a place plate; a locator card (about 440 px, the place's name, one subject, a world inset, no legend); a world
