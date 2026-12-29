@@ -54,6 +54,7 @@ home of the areas, the classes of a frame and the claims a figure may make.
 - The year chart takes every day held; the time map one day in seven, as its prototype does.
 - A bundle's evidence is its manifest, every input file with its SHA-256, recorded as a monthly region value's is.
 - The revision is the manifest's digest.
+- `make refresh` runs the builder after the days are loaded, with the claims of each figure's content file.
 - A claim of a figure's words is named to the command with `--claims`, recomputed, and a claim that does not hold stops
   the build.
 
@@ -80,10 +81,9 @@ server the two pages show a dated still and their sentences.
 
 1. How a reader sees that the data is older than usual: the date alone, or the state mark of the pages' blocks.
 2. Where the time map's relief pictures, drawn once, live, and who redraws them.
-3. Whether `make refresh` runs the builder, or it stays its own command.
-4. How preliminary days are drawn.
-5. Whether the 1982 to 2019 record is used for these figures alone, or changes what other pages may say.
-6. Whether a page loads the latest year of frames first and older ones on demand, or all at once.
+3. How preliminary days are drawn.
+4. Whether the 1982 to 2019 record is used for these figures alone, or changes what other pages may say.
+5. Whether a page loads the latest year of frames first and older ones on demand, or all at once.
 
 ## Closing evidence
 

@@ -363,6 +363,13 @@ def point(out: Path, bundle: Bundle, evidence_id: int) -> None:
     dayfile._publish(out / bundle.id, "current.json", json.dumps(pointer).encode("utf-8"))
 
 
+def claims_of(document: list | dict) -> list:
+    """The claims of a list, or of a figure's content file, where each sentence carries its own."""
+    if isinstance(document, list):
+        return document
+    return [said["claim"] for sea in document.get("seas", []) for said in sea["says"]]
+
+
 def bundles_dir(root: Path | None = None) -> Path:
     return (root or oisst.data_dir()) / "interactive"
 
@@ -380,7 +387,7 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
     from podcast_scraper.db.engines import rw_engine
 
     root = oisst.data_dir()
-    claims = json.loads(args.claims.read_text("utf-8")) if args.claims else []
+    claims = claims_of(json.loads(args.claims.read_text("utf-8"))) if args.claims else []
     today = datetime.now(timezone.utc).date()
 
     def work(day: date) -> int:

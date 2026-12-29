@@ -131,6 +131,14 @@ def test_a_claim_that_the_series_do_not_bear_out_is_refused() -> None:
         built.check_claims([warmest], dates, {"ocean": [2.0] * 40 + [1.0] * 40})
 
 
+def test_claims_are_read_from_a_list_or_from_a_figures_content_file() -> None:
+    claim = {"kind": "warmest-years-are-last", "series": "ocean", "count": 4}
+
+    assert built.claims_of([claim]) == [claim]
+    assert built.claims_of({"seas": [{"says": [{"text": "x", "claim": claim}]}]}) == [claim]
+    assert built.claims_of({"type": "map"}) == []
+
+
 def test_no_bundle_is_made_of_nothing(tmp_path: Path) -> None:
     with pytest.raises(LookupError):
         built.build("sea-surface-years", [], tmp_path)
