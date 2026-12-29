@@ -1,6 +1,6 @@
 # UXS-006 — Stories: the index and the written story
 
-> **Status** · Draft v0.10 · 2026-12-28  
+> **Status** · Draft v0.11 · 2026-12-29  
 > **Visual fidelity** · Drafted from textual descriptions (the index: the mock-up does not show this layout; the written
 > story was verified against the mock-up: `web/mockup/stories.html`, `mockup.js`, `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/stories · IA §url-structure · IA §shell-regions · IA §shared-tokens  
@@ -163,6 +163,8 @@ Static appearance per state. No timing and no transitions.
 The pages Part 1 builds differ from this contract as listed. The list is what the builders reported (commit messages
 of 2026-12-25) and the code shows; the document has not been verified against the built pages.
 
+- A chapter may hold one stored chart or map of ours, at the column's width, with its caption, linked at its full
+  size.
 - Charts are plain SVG, the scorecard is built from the chapters' verdicts, and each marked claim has an evidence
   note; the pages read with scripts off.
 - The index shows the collections of `content/order.json` and no Cousteau row (open: O105).
@@ -170,6 +172,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.11 · 2026-12-29 · A chapter may hold one stored chart or map of ours, at the column's width, with its caption and
+  credit, linked at its full size.
 - v0.10 · 2026-12-28 · A drawn story opening is called a Bathys illustration, once, and keeps its focal point in view.
 - v0.9 · 2026-12-27 · The index as an issue: a lead with its picture across the page, question-led rows, the six newest
   feature articles as picture tiles with a link to all of them, reading time and verdict tallies. The mock-up does not

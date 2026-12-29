@@ -8,7 +8,6 @@ import type {
 	GlossaryLetter,
 	Row,
 	SectionView,
-	Shot,
 	TreeSection
 } from '#lib/components/science/types.ts';
 import {
@@ -22,7 +21,7 @@ import {
 import { files, inOneRead } from '#lib/server/files.ts';
 import { figureCard, figureCards } from '#lib/server/interactive.ts';
 import { glossary, glossarySources } from '#lib/server/glossary.ts';
-import { creditOf, graphic, picture } from '#lib/server/media.ts';
+import { shotOf } from '#lib/server/media.ts';
 import { release } from '#lib/server/release.ts';
 import { resolveRef } from '#lib/server/refs.ts';
 import { science as words } from '#lib/strings/science.ts';
@@ -143,20 +142,8 @@ export function articleIndex() {
 	}));
 }
 
-// A drawing or a photograph, by the list that holds the id. Only a photograph carries a credit line.
-function frame(id: string): Shot {
-	const drawn = graphic(id);
-	const taken = picture(id);
-	if (drawn && taken) throw new Error(`${id} is in graphics.json and in pictures.json`);
-	if (drawn) return { src: drawn.src, own: true, ...(drawn.focal && { focal: drawn.focal }) };
-	if (!taken) throw new Error(`no picture record ${id}`);
-	const { src, focal, map } = taken;
-	const credit = creditOf(taken);
-	return { src, ...(credit && { credit }), ...(focal && { focal }), ...(map && { map }) };
-}
-
 function row(article: ScienceArticle): Row {
-	const shot = article.hero && frame(article.hero.picture);
+	const shot = article.hero && shotOf(article.hero.picture);
 	return {
 		title: article.title,
 		line: article.line,
@@ -196,7 +183,7 @@ function figureOf(article: ScienceArticle, key: string | undefined): Figure | nu
 	if (!found) return null;
 	const { alt, caption, marks, keys } = found;
 	if (isDrawn(key)) return { type: key, alt, caption };
-	const shot = found.picture ? frame(found.picture) : { src: null };
+	const shot = found.picture ? shotOf(found.picture) : { src: null };
 	return { type: 'explainer', ...shot, alt, marks, keys, caption };
 }
 
@@ -234,7 +221,7 @@ export function articleView(sectionId: string, id: string): ArticleView | undefi
 		return found ? { href: articleAddress(found.section, found.id), label: found.title } : null;
 	};
 
-	const shot = article.hero && frame(article.hero.picture);
+	const shot = article.hero && shotOf(article.hero.picture);
 
 	return {
 		address: articleAddress(section.id, article.id),

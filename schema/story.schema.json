@@ -70,6 +70,16 @@
               }
             }
           },
+          "figure": {
+            "type": "object",
+            "required": ["picture", "alt", "caption"],
+            "additionalProperties": false,
+            "properties": {
+              "picture": { "$ref": "bathys:common#/$defs/slug" },
+              "alt": { "$ref": "bathys:common#/$defs/text" },
+              "caption": { "$ref": "bathys:common#/$defs/text" }
+            }
+          },
           "exhibit": {
             "type": "object",
             "required": ["type"],

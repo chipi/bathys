@@ -40,6 +40,7 @@
 		},
 		{
 			"h": "A list",
+			"fig": "charted",
 			"list": [
 				"The same line.",
 				"The same line."
@@ -105,6 +106,13 @@
 		"file": "test-review.md"
 	},
 	"figs": {
+		"charted": {
+			"picture": "test-chart",
+			"alt": "Line chart of a made-up measure rising over five years.",
+			"marks": [],
+			"keys": [],
+			"caption": "A made-up measure. Chart by Bathys. Data: made up for the sample."
+		},
 		"drawn": {
 			"picture": "test-figure",
 			"alt": "A made-up diagram",

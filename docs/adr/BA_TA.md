@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.75 · 2026-12-29  
+> **Status** · v0.76 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -1193,6 +1193,8 @@ relation on either side, names only `region_only` maps; no `pic`, gallery or `he
 recorded under an asset's id. What `marks` leaves out no check finds. A map is credited as every picture is.
 A map's record may hold `narrow` (ADR-028), a second file of the same map for a narrow screen, with `file`, `sha256`,
 `bytes`, `master` and perhaps `alt`; it is stored, sized and checked as any picture.
+The record of a stored chart, which is no map, has `chart: true` and `own: true`; the pages link it at full size as
+they do a map, and Credits lists it under Bathys charts.
 
 **Interactive figures** (ADR-027). A figure is written content: `type` (`column` or `section`), `title`,
 `line`, `still` (a picture or graphic id), `alt` and perhaps `still-alt` for the still alone, its words, `sources`
@@ -1423,13 +1425,14 @@ address, fails on a name that does not resolve, and derives the other direction
 | Piece | Required | Optional |
 |---|---|---|
 | Science section | `name`, `line`, `tool` (`light`, `pressure`, `sound` or null), `articles` (ids, in reading order) | `opener`, its 101, two paragraphs |
-| Science article | `section`, `title`, `state` (`full` or `planned`); a full one also `line`, `short` (3), `parts` (5 to 7), `terms`, `more` (2 to 4), `sources`, `reviewed` | `hero` `{picture, alt, caption}`, `figs` (at most 2), `live` `{h, rows, links, note?}`, `relations` |
+| Science article | `section`, `title`, `state` (`full` or `planned`); a full one also `line`, `short` (3), `parts` (5 to 7), `terms`, `more` (2 to 4), `sources`, `reviewed` | `hero` `{picture, alt, caption}`, `figs` (at most 3, at most 2 of them generated explainers), `live` `{h, rows, links, note?}`, `relations` |
 | Story | `title`, `question`, `dek`, `collection` (an id of `order.json`), `published`, `evidence` (key to `{claim, observed, source_text, sources}`), `chapters`, `follow` `{atlas, science, data}`, `sources`, `reviewed` | `hero` |
 | Feature article | `kicker`, `title`, `dek`, `body` (blocks, at most two quotes), `relations` (`about` its place), `reviewed`; its `id` is the place's | `hero` |
 
 A `planned` article holds `id`, `section`, `title`, `state` and perhaps `line`;
 it is hidden in a release, and the mock-up's short texts are not carried (D101).
-A story chapter is `{id, h, ps, note?, verdicts?, exhibit?}`, a verdict
+A story chapter is `{id, h, ps, note?, verdicts?, figure?, exhibit?}`, `figure`
+being `{picture, alt, caption}`, a stored chart or map; a verdict
 `{idea, word, scope}` with `word` one of `Holds`, `Weakened`, `Open`,
 `Not found` or `Ruled out`; an exhibit is `bars`, `line`, `table` or
 `scorecard`. In a paragraph `{ev:key}` places an evidence marker. A chart or
@@ -2122,6 +2125,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.76 · 2026-12-29 · §contracts/curated-files: a science article holds at most three figures, two of them
+  generated explainers at most; a story chapter may hold a `figure`; a stored chart's record has `chart: true`.
 - v0.75 · 2026-12-29 · §contracts/curated-files: a mission may carry a video, as an asset does.
 - v0.74 · 2026-12-29 · ADR-028: §contracts/curated-files gains `narrow` of a map's record; `map` ADR-028.
 - v0.73 · 2026-12-29 · The dive on a section: §components/web-app; §contracts/curated-files the `section` figure and the

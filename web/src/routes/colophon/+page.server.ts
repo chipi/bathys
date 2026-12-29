@@ -75,6 +75,14 @@ function maps(): Item[] {
 	return [item(text.maps, [...on.values()])];
 }
 
+// The charts drawn from measured records, stored as pictures.
+function dataCharts(): Item[] {
+	const shown = manifests().shown.filter(({ record }) => 'chart' in record);
+	if (!shown.length) return [];
+	const on = new Map(shown.flatMap((one) => one.usedOn.map((page) => [page.href, page])));
+	return [item(text.dataCharts, [...on.values()])];
+}
+
 // The stills of the craft models, on the pages that show them.
 function modelRenders(): Item[] {
 	const shown = manifests().shown.filter((one) => one.still);
@@ -103,13 +111,14 @@ function contactItem(): Item {
 
 const page = () => {
 	const charts = charted();
+	const drawnCharts = dataCharts();
 	const diagrams = diagrammed();
 	const assets = content().kinds.get('asset')?.size;
 	const sections = [
 		{
 			id: 'profiles-and-charts',
 			name: text.sections.charts,
-			items: charts.length ? [item(text.charts, charts)] : []
+			items: [...(charts.length ? [item(text.charts, charts)] : []), ...drawnCharts]
 		},
 		{
 			id: 'diagrams',

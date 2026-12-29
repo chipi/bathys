@@ -99,8 +99,9 @@ Rules:
    writes `{research}/YYYY-MM-DD-plates-<id>-review.md` and edits nothing.
 6. **Place it.** Store and record it as a plate is ([put it on an entry](map-plates.md#put-it-on-an-entry)), then
    `make pictures-sizes`, `make content-check`, commit in each clone and `make content-push`. A section of a mission
-   or a place is named on the entry as a map is. A time series or a depth diagram is named in no entry's `maps`; a
-   science article shows it as a figure.
+   or a place is named on the entry as a map is. A time series or a depth diagram is named in no entry's `maps`. Its record has
+   `chart: true`, so that the page links it at full size and Credits lists it under Bathys charts. A science article
+   shows it as a figure; a story as a chapter's `figure` (`picture`, `alt`, `caption`).
 
 ## Verification
 

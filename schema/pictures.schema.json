@@ -39,6 +39,7 @@
           "alt": { "$ref": "bathys:common#/$defs/text" }
         }
       },
+      "chart": { "const": true },
       "region_only": { "const": true },
       "marks": {
         "type": "array",

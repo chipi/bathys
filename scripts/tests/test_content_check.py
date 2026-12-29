@@ -1057,3 +1057,38 @@ def test_a_piece_names_only_a_figure_there_is(content: Path, name: str) -> None:
     edit(content, name, lambda d: d.update(interactive="test-ladder"))
     done = run(content, "--no-source-check")
     assert done.returncode == 1 and "no such record" in done.stdout, done.stdout
+
+
+def test_a_story_figure_names_a_picture_that_is_there(content: Path) -> None:
+    edit(
+        content,
+        "story/test-story.json",
+        lambda d: d["chapters"][0]["figure"].update(picture="no-such-picture"),
+    )
+    assert any("no-such-picture" in line for line in faults_of(content))
+
+
+@pytest.mark.parametrize("count, faulted", [(3, False), (4, True)])
+def test_a_science_article_holds_three_figures_and_no_fourth(
+    content: Path, count: int, faulted: bool
+) -> None:
+    figure = {"alt": "A figure.", "marks": [], "keys": [], "caption": "A figure."}
+    edit(
+        content,
+        "science-article/test-sst.json",
+        lambda d: d.update(figs={f"made-{n}": figure for n in range(count)}),
+    )
+    found = faults_of(content)
+    assert any("science-article/test-sst" in line and "figs" in line for line in found) is faulted
+
+
+def test_a_science_article_takes_no_third_generated_explainer(content: Path) -> None:
+    drawings = json.loads((content / "graphics.json").read_text("utf-8"))
+    ident = next(k for k, v in drawings.items() if v.get("tool") != "drawn-by-code")
+    figure = {"picture": ident, "alt": "A.", "marks": [], "keys": [], "caption": "A."}
+    edit(
+        content,
+        "science-article/test-sst.json",
+        lambda d: d.update(figs={f"made-{n}": figure for n in range(3)}),
+    )
+    assert any("generated explainers" in line for line in faults_of(content))

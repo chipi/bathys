@@ -239,7 +239,7 @@ A science article shows a map as a figure. Record it as above, without steps 4 a
 }
 ```
 
-and `"fig": "passages"` on the part that shows it. An article has at most two figures and a part one. The key is a
+and `"fig": "passages"` on the part that shows it. An article has at most three figures, at most two of them generated explainers, and a part one. The key is a
 name of your own, not that of a diagram drawn by code (`DRAWN` in `web/src/lib/components/science/types.ts`). `alt`
 and `caption` are the article's own words: the record's are not read there. The figure's `marks` are numbered discs
 on the picture, not the record's `marks`. The page links a figure whose record says `map: true` to the stored file.

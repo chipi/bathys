@@ -22,7 +22,7 @@
     },
     "figs": {
       "type": "object",
-      "maxProperties": 2,
+      "maxProperties": 3,
       "additionalProperties": {
         "type": "object",
         "required": ["alt", "marks", "keys", "caption"],

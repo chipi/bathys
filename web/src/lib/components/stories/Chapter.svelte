@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Explainer from '#lib/components/science/Explainer.svelte';
 	import { stories } from '#lib/strings/index.ts';
 	import BarsExhibit from './BarsExhibit.svelte';
 	import LineExhibit from './LineExhibit.svelte';
@@ -46,6 +47,9 @@
 						>{verdict.word}.</b
 					>{` ${verdict.scope}`}{/if}{/each}
 		</p>
+	{/if}
+	{#if chapter.figure}
+		<Explainer figure={chapter.figure} />
 	{/if}
 	{#if chapter.exhibit?.type === 'bars'}
 		<BarsExhibit exhibit={chapter.exhibit} />

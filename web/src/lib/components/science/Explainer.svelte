@@ -24,7 +24,7 @@
 {/snippet}
 
 <figure class="sa-fig sa-explainer">
-	{#if figure.src && figure.map}
+	{#if figure.src && (figure.map || figure.chart)}
 		<a
 			class="sa-full-map"
 			href={figure.src}

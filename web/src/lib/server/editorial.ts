@@ -93,6 +93,7 @@ export interface Chapter {
 	ps: string[];
 	note?: string;
 	verdicts?: Verdict[];
+	figure?: { picture: string; alt: string; caption: string };
 	exhibit?: Exhibit;
 }
 

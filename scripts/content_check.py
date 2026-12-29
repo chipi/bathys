@@ -676,9 +676,15 @@ class Check:
             if "interactive" in part:
                 self.links += 1
                 self.need(where, "interactive", part["interactive"])
+        explainers = 0
         for figure in article.get("figs", {}).values():
             if "picture" in figure:
                 self.picture(where, figure["picture"], drawings=True)
+                drawing = (self.singles.get("graphics") or {}).get(figure["picture"])
+                explainers += bool(drawing) and drawing.get("tool") != "drawn-by-code"
+        # the third figure is for a chart or a map: a generated explainer is one of two (ADR-008)
+        if explainers > 2:
+            self.fault(where, f"{explainers} generated explainers, at most 2", "relation")
         for ref in article.get("live", {}).get("links", []):
             self.ref(where, ref)
 
@@ -695,6 +701,9 @@ class Check:
                 where, f"collection '{story['collection']}' is not in order.json", "relation"
             )
         self.repeated(where, "chapter id", [c["id"] for c in story["chapters"]])
+        for chapter in story["chapters"]:
+            if "figure" in chapter:
+                self.picture(where, chapter["figure"]["picture"], drawings=True)
         for key, evidence in story["evidence"].items():
             self.listed_sources(where, f"evidence '{key}'", evidence["sources"], listed)
         marked = {key for text in strings(story["chapters"]) for key in MARKER.findall(text)}

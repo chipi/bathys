@@ -182,7 +182,8 @@ function storyDocuments(): Document[] {
 				...chapter.ps,
 				chapter.note,
 				...(chapter.verdicts ?? []).map((v) => `${v.idea} ${v.word}. ${v.scope}`),
-				...exhibitText(chapter.exhibit)
+				...exhibitText(chapter.exhibit),
+				chapter.figure?.caption
 			]),
 			...Object.values(story.evidence).map(
 				(note) => `${note.claim} ${note.observed}. ${note.source_text}.`

@@ -17,6 +17,10 @@ export function sourceOf(shown: Shown): { id: string; name: string; rank: number
 	// A map is drawn by code from data: it is no generated illustration, which the Colophon counts.
 	if ((shown.record as Partial<Picture>).map)
 		return { id: 'bathys-maps', name: text.maps, rank: 2 };
+	// So is a chart of a measured record.
+	if ((shown.record as Partial<Picture>).chart) {
+		return { id: 'bathys-charts', name: text.charts, rank: 2 };
+	}
 	// A craft model's still is a render, not a generated illustration.
 	if (shown.still) {
 		return { id: 'bathys-model-renders', name: text.modelRenders, rank: 2 };

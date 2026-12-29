@@ -24,6 +24,11 @@
 			"id": "first",
 			"h": "The first chapter",
 			"ps": ["They met at the [reef](place:test-reef) and counted.{ev:count}"],
+			"figure": {
+				"picture": "test-chart",
+				"alt": "Line chart of a made-up measure rising over five years.",
+				"caption": "A made-up measure. Chart by Bathys. Data: made up for the sample."
+			},
 			"verdicts": [
 				{
 					"idea": "Fish live there",

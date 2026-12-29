@@ -206,5 +206,18 @@
 		"source_page_url": "https://example.org/test-habitat-model",
 		"own": true,
 		"caption": "The made-up model of Habitat Sample One."
+	},
+	"test-chart": {
+		"file": "img/sample/chart.png",
+		"title": "A made-up record",
+		"author_or_credit": "Bathys",
+		"licence": "CC BY 4.0",
+		"licence_id": "CC-BY-4.0",
+		"source_page_url": "",
+		"licence_url": "https://example.org/licence",
+		"own": true,
+		"chart": true,
+		"caption": "A made-up measure over made-up years. Chart by Bathys. Data: made up for the sample.",
+		"alt": "Line chart of a made-up measure rising over five years."
 	}
 }

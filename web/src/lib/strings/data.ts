@@ -44,6 +44,7 @@ export const data = {
 		photographs: 'Our own photographs',
 		maps: 'Bathys maps',
 		videos: 'Videos, linked at their own sites',
+		charts: 'Bathys charts',
 		illustrations: 'Bathys illustrations',
 		renders: 'Bathys renders from providers’ data',
 		modelRenders: 'Bathys renders of its craft models',
@@ -166,6 +167,11 @@ export const data = {
 			name: 'Bathys maps',
 			what: 'Locator cards, place plates and sections',
 			made: 'Drawn by code from NOAA ETOPO1 relief and depths and from Natural Earth coasts and names.'
+		},
+		dataCharts: {
+			name: 'Bathys charts',
+			what: 'Charts of measured records, shown as pictures',
+			made: 'Drawn by code from the data each chart names.'
 		},
 		modelRenders: {
 			name: 'Still pictures of the craft models',

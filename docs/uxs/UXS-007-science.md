@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.27 · 2026-12-29  
+> **Status** · Draft v0.28 · 2026-12-29  
 > **Visual fidelity** · Drafted from textual descriptions. The mock-up no longer shows the way in: it draws the
 > landing with section cards and the glossary, and a rail of pills, and the tree of Science is not drawn in it. The
 > science section's 101 and rows and the science article's own parts were verified against the prototype (the mock-up:
@@ -250,7 +250,8 @@ of water round its letters. On paper a map is light, unlike the other diagrams: 
 words and `#5a3f00` for the subject's line.
 
 A science article has one opening picture, up to two explainers, a live figure where Bathys measures the subject and one
-instrument where one fits. The opening picture and each figure are a photograph or a drawing; at most three pictures are
+instrument where one fits. It may also show a chart or a map of ours, stored as a picture and linked at its full size;
+there are at most three figures in all. The opening picture and each figure are a photograph or a drawing; at most three pictures are
 generated (D66).
 
 ### Arriving from somewhere else
@@ -344,6 +345,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.28 · 2026-12-29 · A third figure: a chart or a map of ours, linked at full size; at most two generated
+  explainers.
 - v0.27 · 2026-12-29 · §Figures: the card of an interactive figure; the landing lists the figures (ADR-027).
 - v0.26 · 2026-12-29 · §Figures: a map figure links to its full size (ADR-026).
 - v0.25 · 2026-12-28 · The first map drawn by code, the reef belt on a world map, and the map tokens.

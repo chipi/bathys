@@ -306,6 +306,9 @@ function storyUses(u: Uses) {
 			[page(story.title, storyAddress(story.id)), page(PAGE_NAMES.stories, '/stories')],
 			'graphics'
 		);
+		for (const { figure } of story.chapters) {
+			u.use(figure?.picture, page(story.title, storyAddress(story.id)), 'graphics');
+		}
 	}
 }
 
