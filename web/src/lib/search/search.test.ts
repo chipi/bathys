@@ -108,6 +108,60 @@ describe('ranking', () => {
 		expect(found.hits.map((hit) => hit.record.t)).toEqual(['c whale', 'd whale', 'b', 'a']);
 	});
 
+	it('puts a page that holds the word before a name that only begins with it', () => {
+		const records = [record('Fishermoon'), record('The seabirds', { g: 'story', h: '/story' })];
+		const files: WordsFile[] = [{ fisher: [[1, 0]], fishermoon: [[0, 0]] }];
+		const [first, second] = grouped(match(prepare(records), vocabulary(files), 'fisher'));
+
+		expect(first.hits[0].record.t).toBe('The seabirds');
+		expect(second.hits[0].record.t).toBe('Fishermoon');
+		// Until the text has arrived, the names stand as they are.
+		expect(match(prepare(records), undefined, 'fisher').map((hit) => hit.tier)).toEqual([0]);
+	});
+
+	const found = (records: SearchRecord[], query: string, files: WordsFile[]) =>
+		grouped(match(prepare(records), vocabulary(files), query)).flatMap((group) =>
+			group.hits.map((hit) => hit.record.t)
+		);
+
+	it('leaves a name first while the word asked may still be growing', () => {
+		const records = [record('Capstan'), record('Headland')];
+
+		expect(found(records, 'cap', [{ cap: [[1, 0]] }])).toEqual(['Capstan', 'Headland']);
+	});
+
+	it('leaves a name first where no page holds the word whole', () => {
+		const records = [record('Fishermoon'), record('Other')];
+
+		expect(found(records, 'fishe', [{ fisher: [[1, 0]] }])).toEqual(['Fishermoon', 'Other']);
+	});
+
+	it('leaves a page its place where it holds the word itself, or its plural', () => {
+		const records = [record('Fishermoon'), record('Fishers'), record('Other')];
+		const files: WordsFile[] = [
+			{
+				fisher: [
+					[0, 0],
+					[2, 0]
+				]
+			}
+		];
+
+		expect(found(records, 'fisher', files)).toEqual(['Fishermoon', 'Fishers', 'Other']);
+	});
+
+	it('asks every long word of a query to be held, whichever page matched by name', () => {
+		const records = [record('Cold waterfall'), record('Other')];
+		const files: WordsFile[] = [
+			{
+				cold: [[1, 0]],
+				water: [[1, 0]]
+			}
+		];
+
+		expect(found(records, 'cold water', files)).toEqual(['Other', 'Cold waterfall']);
+	});
+
 	it('orders the groups by their best result', () => {
 		const records = [
 			record('old reef wreck'),

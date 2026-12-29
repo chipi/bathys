@@ -53,6 +53,8 @@ export interface Hit {
 	record: SearchRecord;
 	// 1 to 8 as in RFC-012 §3; 7 and 8 were found in the text.
 	rank: number;
+	// Set only where a name merely begins a word: such a hit follows those that hold the word.
+	tier: number;
 	count: number;
 	// The passage a snippet is taken from.
 	passage?: number;
@@ -72,15 +74,30 @@ function nameRank(made: Prepared, whole: string, query: string[]): number | unde
 	return undefined;
 }
 
+// A shorter word is more often the start of the one still being typed than a word of its own: "cap",
+// "man", "sea".
+const FINISHED = 5;
+
+function holds(made: Prepared, id: number, all: Vocabulary, word: string): boolean {
+	if (word.length < FINISHED) return true;
+	const forms = [word, `${word}s`, `${word}es`];
+	const fields = [made.name, ...made.aliases, made.line].flatMap((field) => field.split(' '));
+	return forms.some(
+		(form) => fields.includes(form) || !!all.found.get(form)?.some(([record]) => record === id)
+	);
+}
+
 export function match(made: Prepared[], all: Vocabulary | undefined, query: string): Hit[] {
 	const asked = words(query);
 	if (!asked.length) return [];
 	const whole = asked.join(' ');
 	const text = all && asked.map((word) => starting(all, word));
-	return made.flatMap((one, id): Hit | [] => {
+	const complete = (one: Prepared, id: number) =>
+		!all || asked.every((word) => holds(one, id, all, word));
+	const hits = made.flatMap((one, id): Hit | [] => {
 		const { record } = one;
 		const rank = nameRank(one, whole, asked);
-		if (rank) return { id, record, rank, count: 0 };
+		if (rank) return { id, record, rank, tier: complete(one, id) ? 0 : 2, count: 0 };
 		if (!text) return [];
 		const held = text.map((found) => found.get(id));
 		const elsewhere = (word: string) =>
@@ -101,16 +118,20 @@ export function match(made: Prepared[], all: Vocabulary | undefined, query: stri
 			id,
 			record,
 			rank: best?.[1] === asked.length ? 7 : 8,
+			tier: complete(one, id) ? 1 : 3,
 			count,
 			...(best && { passage: best[0] })
 		};
 	});
+	// With no such name, the order of the ranks stands as it is.
+	return hits.some((hit) => hit.tier === 2) ? hits : hits.map((hit) => ({ ...hit, tier: 0 }));
 }
 
 const byText = (a: string, b: string) => a.localeCompare(b, 'en');
 
 export function compare(a: Hit, b: Hit): number {
 	return (
+		a.tier - b.tier ||
 		a.rank - b.rank ||
 		(a.rank > 6 ? b.count - a.count : 0) ||
 		byText(a.record.t, b.record.t) ||
