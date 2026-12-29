@@ -1,80 +1,35 @@
-<!-- A figure's one line of time or depth: a range with its stops, the steps from one to the next and,
-where the reader has not asked for less motion, play (UXS-012). -->
+<!-- The controls of a line of time: the range with its stops, a step to the one before and after, and
+play (UXS-012). Presentation only, so that another look can take its place: it holds no time and moves
+nothing itself. -->
 <script lang="ts">
-	import { onMount } from 'svelte';
-	import { player, type Player } from './play.ts';
-
 	interface Props {
-		value: number;
-		max: number;
+		time: number;
+		length: number;
 		stops: number[];
-		label: string;
-		valueText: string;
-		// How long the whole line takes to play.
-		seconds: number;
-		words: { previous: string; next: string; play: string; pause: string };
-		onchange: (value: number) => void;
+		// Null where no play is offered, as under reduced motion.
+		playing: boolean | null;
+		// Draws nothing that would do nothing: false until scripts run.
+		live: boolean;
+		names: {
+			time: string;
+			valueText: string;
+			previous: string;
+			next: string;
+			play: string;
+			pause: string;
+		};
+		onstep: (by: -1 | 1) => void;
+		onseek: (time: number) => void;
+		ontoggle: () => void;
 	}
 
-	let { value, max, stops, label, valueText, seconds, words, onchange }: Props = $props();
-
-	let live = $state(false);
-	let still = $state(false);
-	let playing = $state(false);
-	let run: Player | undefined;
-	let at = 0;
-
-	const previous = $derived(stops.findLast((stop) => stop < value - 0.5));
-	const next = $derived(stops.find((stop) => stop > value + 0.5));
-
-	function go(to: number) {
-		run?.stop();
-		onchange(Math.max(0, Math.min(max, to)));
-	}
-
-	function press() {
-		if (!run) return;
-		if (run.playing) {
-			run.stop();
-			return;
-		}
-		at = value >= max ? 0 : value;
-		onchange(at);
-		run.start();
-	}
+	let { time, length, stops, playing, live, names, onstep, onseek, ontoggle }: Props = $props();
 
 	function key(event: KeyboardEvent) {
 		if (event.key !== 'PageUp' && event.key !== 'PageDown') return;
 		event.preventDefault();
-		go((event.key === 'PageDown' ? next : previous) ?? (event.key === 'PageDown' ? max : 0));
+		onstep(event.key === 'PageDown' ? 1 : -1);
 	}
-
-	onMount(() => {
-		const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-		const moved = () => {
-			still = motion.matches;
-			if (still) run?.stop();
-		};
-		run = player(
-			(passed) => {
-				at = Math.min(max, at + (passed * max) / seconds);
-				onchange(at);
-				return at < max;
-			},
-			(now) => (playing = now),
-			{
-				request: (tick) => requestAnimationFrame(tick),
-				cancel: (handle) => cancelAnimationFrame(handle)
-			}
-		);
-		motion.addEventListener('change', moved);
-		moved();
-		live = true;
-		return () => {
-			run?.stop();
-			motion.removeEventListener('change', moved);
-		};
-	});
 </script>
 
 <div class={['scrubber', { live }]}>
@@ -82,31 +37,31 @@ where the reader has not asked for less motion, play (UXS-012). -->
 		<input
 			type="range"
 			min="0"
-			{max}
+			max={length}
 			step="1"
-			value={Math.round(value)}
-			aria-label={label}
-			aria-valuetext={valueText}
-			oninput={(event) => go(Number(event.currentTarget.value))}
+			value={Math.round(time)}
+			aria-label={names.time}
+			aria-valuetext={names.valueText}
+			oninput={(event) => onseek(Number(event.currentTarget.value))}
 			onkeydown={key}
 		/>
 		<div class="ticks" aria-hidden="true">
 			{#each stops as stop (stop)}
-				<i style:left="calc(14px + (100% - 28px) * {stop / max})"></i>
+				<i style:left="calc(14px + (100% - 28px) * {stop / length})"></i>
 			{/each}
 		</div>
 	</div>
 	<div class="buttons">
-		<button type="button" onclick={() => go(previous ?? 0)} disabled={value <= 0}>
-			{words.previous}
+		<button type="button" onclick={() => onstep(-1)} disabled={time <= 0}>
+			{names.previous}
 		</button>
-		{#if !still}
-			<button type="button" class="play" aria-pressed={playing} onclick={press}>
-				{playing ? words.pause : words.play}
+		{#if playing !== null}
+			<button type="button" class="play" aria-pressed={playing} onclick={ontoggle}>
+				{playing ? names.pause : names.play}
 			</button>
 		{/if}
-		<button type="button" onclick={() => go(next ?? max)} disabled={value >= max}>
-			{words.next}
+		<button type="button" onclick={() => onstep(1)} disabled={time >= length}>
+			{names.next}
 		</button>
 	</div>
 </div>

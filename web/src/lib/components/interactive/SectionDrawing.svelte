@@ -24,7 +24,8 @@
 	// Marks along the cut, a round number of kilometres apart.
 	const along = $derived.by(() => {
 		const step = [10, 20, 50, 100, 200, 500].find((s) => km / s <= 4) ?? 1000;
-		return Array.from({ length: Math.floor(km / step) + 1 }, (_, k) => k * step);
+		// None so near the end that its words would leave the plate.
+		return Array.from({ length: Math.floor((km * 0.95) / step) + 1 }, (_, k) => k * step);
 	});
 	// The depths that are told under the name beside her landing.
 	const beside = $derived(section.levels.filter((l) => l.name === 'gauge' || l.name === 'today'));
@@ -132,7 +133,11 @@
 				{level.text}
 			</text>
 		{:else if level.name === 'daylight'}
-			<text x={frame.width - frame.right - 6} y={y(level.depth) + 12} class="italic halo end">
+			<text
+				x={frame.width - frame.right - 6}
+				y={Math.max(y(level.depth) + 12, frame.top + 40)}
+				class="italic halo end"
+			>
 				{level.text}
 			</text>
 		{/if}

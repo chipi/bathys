@@ -943,7 +943,7 @@ class Check:
             self.fault(where, "the grid's deepest is not the profile's", "figure")
 
     def backed(self, where, what, held, pack, listed):
-        """The words each entry quotes are in the piece or in the source's passages; gives them all."""
+        """Each entry's quoted words are in its piece or its source's passages; gives them all."""
         words = []
         for part in held:
             if "ref" in part:

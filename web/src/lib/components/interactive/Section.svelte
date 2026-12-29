@@ -2,9 +2,11 @@
 (UXS-014). The page is built at the moment the craft reached the floor, and stands without scripts. -->
 <script lang="ts">
 	import { imageAttrs } from '#lib/pictures.ts';
+	import { onMount } from 'svelte';
 	import { interactive } from '#lib/strings/index.ts';
 	import Alternative from './Alternative.svelte';
 	import Curve from './Curve.svelte';
+	import { player, type Player } from './play.ts';
 	import Scrubber from './Scrubber.svelte';
 	import { clockOf, metresOf, stopAt, valueAt } from './section.ts';
 	import SectionDrawing from './SectionDrawing.svelte';
@@ -28,6 +30,63 @@
 	const recorded = $derived(
 		Math.abs(minute - stop.minute) < 0.5 && !stop.workedClock && !stop.workedDepth
 	);
+
+	// How long the whole day takes to play.
+	const seconds = 40;
+	let live = $state(false);
+	let still = $state(false);
+	let playing = $state(false);
+	let run: Player | undefined;
+
+	// A hand on the controls stops the play.
+	function seek(to: number) {
+		run?.stop();
+		picked = Math.max(0, Math.min(section.length, to));
+	}
+
+	function step(by: -1 | 1) {
+		const to =
+			by < 0
+				? (minutes.findLast((m) => m < minute - 0.5) ?? 0)
+				: (minutes.find((m) => m > minute + 0.5) ?? section.length);
+		seek(to);
+	}
+
+	function toggle() {
+		if (!run) return;
+		if (run.playing) {
+			run.stop();
+			return;
+		}
+		picked = minute >= section.length ? 0 : minute;
+		run.start();
+	}
+
+	onMount(() => {
+		const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+		const moved = () => {
+			still = motion.matches;
+			if (still) run?.stop();
+		};
+		run = player(
+			(passed) => {
+				picked = Math.min(section.length, minute + (passed * section.length) / seconds);
+				return picked < section.length;
+			},
+			(now) => (playing = now),
+			{
+				request: (tick) => requestAnimationFrame(tick),
+				cancel: (handle) => cancelAnimationFrame(handle)
+			}
+		);
+		motion.addEventListener('change', moved);
+		moved();
+		live = true;
+		return () => {
+			run?.stop();
+			motion.removeEventListener('change', moved);
+		};
+	});
 
 	const when = (one: Stop) => (one.workedClock ? words.workedClock(one.clock) : one.clock);
 	const deep = (one: Stop) => {
@@ -67,46 +126,59 @@
 			<div class="wide">
 				<SectionDrawing {section} layout="wide" {minute} label={words.cut} />
 			</div>
-			<p class="unseen">{words.unseen(section.profile.km)}</p>
 			<div class="controls">
 				<p class="readout" aria-hidden="true">
 					<strong>{clock}</strong>
 					<span>{depthText(feet)} · {pressure}</span>
-					<b>{stop.title}</b>
 				</p>
 				<Scrubber
-					value={minute}
-					max={section.length}
+					time={minute}
+					length={section.length}
 					stops={minutes}
-					label={words.time}
-					valueText={words.valueText(clock, depthText(feet), stop.title)}
-					seconds={40}
-					{words}
-					onchange={(value) => (picked = value)}
+					playing={still ? null : playing}
+					{live}
+					names={{
+						time: words.time,
+						valueText: words.valueText(clock, depthText(feet), stop.title),
+						previous: words.previous,
+						next: words.next,
+						play: words.play,
+						pause: words.pause
+					}}
+					onstep={step}
+					onseek={seek}
+					ontoggle={toggle}
 				/>
 			</div>
 		</div>
 
 		<div class="panel">
-			<p class="now">
-				<strong>{clock}</strong>
-				<span>{depthText(feet)}</span>
-				<span>{pressure}</span>
-				<em>{recorded ? words.recorded : words.worked}</em>
-			</p>
-			{#if section.craft.src}
-				<img
-					{...imageAttrs(section.craft.src, '320px')}
-					src={section.craft.src}
-					alt={section.craft.alt}
-					loading="lazy"
-				/>
-			{/if}
-			<p class="count">{words.stop(index + 1, section.stops.length)}</p>
-			<h2>{stop.title}</h2>
-			{@render told(stop)}
+			<!-- First in the page, so that a phone has the stop's words right under the line of time. -->
+			<div class="words">
+				<p class="count">{words.stop(index + 1, section.stops.length)}</p>
+				<h2>{stop.title}</h2>
+				{@render told(stop)}
+			</div>
+			<div class="moment">
+				<p class="now">
+					<strong>{clock}</strong>
+					<span>{depthText(feet)}</span>
+					<span>{pressure}</span>
+					<em>{recorded ? words.recorded : words.worked}</em>
+				</p>
+				{#if section.craft.src}
+					<img
+						{...imageAttrs(section.craft.src, '320px')}
+						src={section.craft.src}
+						alt={section.craft.alt}
+						loading="lazy"
+					/>
+				{/if}
+			</div>
 		</div>
 	</div>
+
+	<p class="unseen">{words.unseen(section.profile.km)}</p>
 
 	<Curve {section} {minute} label={words.curve} />
 
@@ -161,18 +233,14 @@
 	.readout span {
 		font-size: 0.85rem;
 	}
-	/* Beside the panel the title is in view already. */
-	.readout b {
-		flex-basis: 100%;
-		font: 600 1rem/1.25 var(--serif);
-		min-height: 1.25em;
-	}
 	.panel {
 		border: 1px solid #23272b;
 		outline: 1px solid rgb(35 39 43 / 0.35);
 		outline-offset: 3px;
 		margin: 4px;
 		padding: 12px 14px;
+		display: flex;
+		flex-direction: column;
 		align-self: start;
 		overflow-wrap: break-word;
 	}
@@ -195,7 +263,7 @@
 		font-style: normal;
 		opacity: 0.8;
 	}
-	.panel img {
+	.moment img {
 		width: 100%;
 		max-width: 320px;
 		height: auto;
@@ -245,8 +313,9 @@
 		.wide {
 			display: block;
 		}
-		.readout b {
-			display: none;
+		/* Beside the plate the moment reads first, as the eye meets it. */
+		.moment {
+			order: -1;
 		}
 	}
 </style>
