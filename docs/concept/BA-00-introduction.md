@@ -521,6 +521,17 @@ Seeing the same thing with both eyes at once. Where the views of the
 two eyes overlap, an animal can better judge how far away something
 is.
 
+**Biodiversity**
+Biodiversity is the variety of living things on land, in the sea and
+in other waters. It counts differences within a species, between
+species and between ecosystems. An ecosystem is a community of
+living things and their surroundings, working together.
+
+**Black coral**
+A black coral is a coral that builds no hard skeleton of calcium
+carbonate. Its skeleton is black, but the living polyps around it
+are often colourful, so it rarely looks black.
+
 **Black smoker**
 A chimney on the sea floor that pours out very hot, dark water. The
 dark cloud is tiny grains of minerals that contain metals.
@@ -541,6 +552,11 @@ water can injure the lungs.
 **Brief (refocus brief)**
 The v0.3 decision record.
 BA-02 to BA-06 cite it as "the brief"; scope v0.4 amends it.
+
+**Brine pool**
+A brine pool is a pool of very salty water lying on the sea floor.
+Brine is heavier than the seawater around it, so it sinks, and it
+can collect in large pools.
 
 **Brine rejection**
 As sea water freezes, the growing ice pushes most of the salt out
@@ -605,6 +621,12 @@ as of 2024.
 **Calcium carbonate**
 The material that hard corals use to build their skeletons. Many
 shellfish use it to make their shells.
+
+**Caldera**
+A caldera is a large volcanic hollow shaped like a basin. Many form
+when a great deal of melted rock leaves a store underground and the
+ground above collapses. A crater is smaller, and is made mainly by
+eruptions blasting rock out.
 
 **Calypso**
 Cousteau's research vessel 1950–1996. A converted British Royal
@@ -714,6 +736,13 @@ A short pattern of clicks made by sperm whales. Scientists sort
 codas into types by the number of clicks and the gaps between
 them.
 
+**Coelacanth**
+A coelacanth is a fish with fleshy fins that look like limbs. It
+belongs to the lobe-finned fishes, which are closer relatives of
+four-legged animals than most fish are. Coelacanths were thought to
+have died out 70 million years ago, until one was found alive in
+1938.
+
 **Cold seep**
 Seafloor environment where hydrocarbon-rich fluid seeps through
 sediment, supporting chemosynthetic communities. Parallel
@@ -785,6 +814,12 @@ Philippines, Papua New Guinea, Timor-Leste and Solomon Islands.
 About three quarters of the world's kinds of reef-building coral
 live there, with more than 3,000 kinds of reef fish. Its shallow
 seas hold more kinds of life than any others.
+
+**Coralligenous**
+Coralligenous is the name for limy build-ups made by seaweeds and
+animals in the Mediterranean Sea. Their building, and the wearing
+away of what they build, leave a very complex shape with many small
+places to live.
 
 **Coralline algae**
 Red seaweeds made hard with calcium carbonate, many of them
@@ -2045,6 +2080,11 @@ not write it: each claim marked supported, unsupported, overstated or
 wrong against its source. Every mark other than supported is resolved
 before the piece is finished.
 
+**Sea ice**
+Sea ice is frozen seawater that floats on the surface of the ocean.
+It grows and shrinks with the seasons near the North and South
+Poles.
+
 **Sea surface temperature**
 The temperature of the water at or near the top of the ocean. Maps
 of it are built from readings by satellites, ships, buoys and
@@ -2160,6 +2200,12 @@ A build that carries one kind end to end to turn readings of the
 platform into measured facts (RFC-017). Its code is not thrown away: it is
 the first commit of the real app (D23).
 
+**Sponge**
+A sponge is a very simple water animal with a skeleton full of pores
+and no tissues. Water filtering through it brings food and oxygen
+and carries waste away. Most sponges live in the sea, and they are
+often mistaken for plants.
+
 **Sponge ground**
 A sponge ground is a place on the sea floor where many sponges grow
 close together. Deep-sea sponge aggregations, which the OSPAR
@@ -2203,6 +2249,11 @@ A subduction zone is a boundary between two of the Earth’s plates
 where one goes down beneath the other. Where the plates are stuck and
 then move suddenly, there is an earthquake, and a big one under or
 near the sea can set off a tsunami.
+
+**Submarine canyon**
+A submarine canyon is a channel cut into the sea floor. Some are
+narrow and straight, and others wind like river valleys. Most are
+found along the edges of the continents.
 
 **Surface**
 One of the seven top-level areas of Bathys: Globe, Pulse, Stories,
@@ -2466,6 +2517,9 @@ coral uses, and they give many corals their colour.
 
 ## Changelog
 
+- v0.18 · 2026-12-29 · Glossary: added Biodiversity, Sea ice, Sponge, Submarine canyon, Caldera,
+  Black coral, Coralligenous, Brine pool and Coelacanth, as `content/glossary.json`; awaiting
+  independent review.
 - v0.17 · 2026-12-29 · Glossary: added Interactive figure.
 - v0.16 · 2026-12-29 · Glossary: added Craft model, Model view and Reconstruction (ADR-024).
 - v0.15 · 2026-12-29 · Glossary, as `content/glossary.json`: added Coral garden, Fjord,
