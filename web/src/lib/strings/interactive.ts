@@ -37,7 +37,7 @@ export const interactive = {
 		pressureHead: 'Pressure',
 		pressureNote: (metresPerBar: number) =>
 			`Worked out by Bathys for the depth at the middle of the screen: 1 bar of air at the surface and 1 bar for every ${metres(metresPerBar)} of sea water.`,
-		onFloor: 'At this depth, too close to part at this scale:',
+		onFloor: 'Just above this depth, too close to part at this scale:',
 		back: 'Back to the surface',
 		controls: 'Move through the depths',
 		rail: 'Depth',

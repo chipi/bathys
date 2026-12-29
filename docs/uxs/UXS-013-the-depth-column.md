@@ -52,7 +52,7 @@ The stage is light water going dark; the page around it is the dark of Science (
 |---|---|
 | Surface | A firm line and two faint swell lines; the first zone of light in words |
 | Column | A centre axis; things on alternate sides with a mark on the axis at their depth and a leader to their label |
-| Bands | The names of the zones of light across the column, where the scale pauses |
+| Bands | The names of the zones of light across the column, where the scale pauses; a change of scale no zone marks has a line of its own |
 | Facts | Short sentences from science articles, centred, at their depths |
 | Floor | Sand, the floor's name and depth, the things that reached it |
 | Rail | A vertical range at the right edge, with ticks |

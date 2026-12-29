@@ -1193,7 +1193,7 @@ relation on either side, names only `region_only` maps; no `pic`, gallery or `he
 recorded under an asset's id. What `marks` leaves out no check finds. A map is credited as every picture is.
 
 **Interactive figures** (ADR-027). A figure is written content: `type` (`column` is the one built), `title`,
-`line`, `still` (a picture or graphic id), `alt`, its words, `sources` and `reviewed`. A part of a science article may
+`line`, `still` (a picture or graphic id), `alt` and perhaps `still-alt` for the still alone, its words, `sources` and `reviewed`. A part of a science article may
 name one in `interactive`, and then shows its still, its line and a link. A depth column lists `items`, each with the
 piece it links to (`ref`), its `depth-m`, its `line`, the words it `quoted` and perhaps a `drawing` of
 `graphics.json`; its zones, facts, pressure rule and floor quote in the same way. The content check holds, in every

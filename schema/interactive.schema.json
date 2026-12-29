@@ -14,6 +14,7 @@
     "intro": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"}, "minItems": 1 },
     "still": { "$ref": "bathys:common#/$defs/slug" },
     "alt": { "$ref": "bathys:common#/$defs/text" },
+    "still-alt": { "$ref": "bathys:common#/$defs/text" },
     "pressure": {
       "type": "object",
       "required": ["metres-per-bar", "ref", "quoted"],

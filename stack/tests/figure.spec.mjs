@@ -46,6 +46,16 @@ const overlaps = (page) =>
         if (across > 1 && down > 1) found.push(`${a.text} | ${b.text}`);
       }
     }
+    // A band that lies over a mark on the axis.
+    const marks = [...document.querySelectorAll('.ifig-column .marks circle, .ifig-column .marks rect')]
+      .map((mark) => mark.getBoundingClientRect())
+      .filter((box) => box.width);
+    for (const band of document.querySelectorAll('.ifig-column li.zone, .ifig-column li.scale')) {
+      const box = band.getBoundingClientRect();
+      if (marks.some((m) => m.top + m.height / 2 > box.top && m.top + m.height / 2 < box.bottom)) {
+        found.push(`${band.textContent.trim().slice(0, 30)} covers a mark`);
+      }
+    }
     // A mark or a drawing that leaves the water.
     const water = document.querySelector('.ifig-column .col').getBoundingClientRect();
     for (const box of boxes) {

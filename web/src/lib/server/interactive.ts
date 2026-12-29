@@ -32,6 +32,8 @@ export interface ColumnFile {
 	intro: string[];
 	still: string;
 	alt: string;
+	// The still shows a part of the figure only, and may need words of its own.
+	'still-alt'?: string;
 	pressure: { 'metres-per-bar': number; ref: Ref; quoted: string[]; note?: string };
 	zones: { 'from-m': number; text: string; note?: string; ref: Ref; quoted: string[] }[];
 	items: {
@@ -63,12 +65,13 @@ export const figureOf = (id: string): ColumnFile | undefined =>
 
 // A still is a drawing of ours or a picture by others, which then carries its credit.
 function stillOf(figure: ColumnFile): FigureCard['still'] {
+	const alt = figure['still-alt'] ?? figure.alt;
 	const drawn = graphic(figure.still);
-	if (drawn) return { src: drawn.src, alt: figure.alt, own: true };
+	if (drawn) return { src: drawn.src, alt, own: true };
 	const taken = picture(figure.still);
 	if (!taken) throw new Error(`interactive/${figure.id}: no picture record ${figure.still}`);
 	const credit = creditOf(taken);
-	return { src: taken.src, alt: figure.alt, ...(credit && { credit }) };
+	return { src: taken.src, alt, ...(credit && { credit }) };
 }
 
 export function figureCard(id: string): FigureCard | undefined {
@@ -118,7 +121,10 @@ function columnView(figure: ColumnFile): ColumnView {
 		.filter((thing) => !thing.onFloor)
 		.sort((a, b) => a.depth - b.depth || a.name.localeCompare(b.name, 'en'));
 	const zones = figure.zones.filter((zone) => zone['from-m'] > 0);
-	const scaleChange = 8300;
+	// The changes of scale that no zone marks are said where they happen.
+	const unmarked = SCALE.flatMap(([to]) =>
+		to !== null && to < floorDepth && !zones.some((zone) => zone['from-m'] === to) ? [to] : []
+	);
 	const bands: (BandInput & { drawing?: Drawing })[] = [
 		...zones.map((zone) => ({
 			type: 'zone' as const,
@@ -133,10 +139,11 @@ function columnView(figure: ColumnFile): ColumnView {
 			text: fact.text,
 			...(fact.drawing && { drawing: drawingOf(fact.drawing) })
 		})),
-		// The one change of scale no zone marks that far down is said where it happens.
-		...(floorDepth > scaleChange
-			? [{ type: 'scale' as const, depth: scaleChange, text: words.column.tighter(scaleChange) }]
-			: [])
+		...unmarked.map((depth) => ({
+			type: 'scale' as const,
+			depth,
+			text: words.column.tighter(depth)
+		}))
 	];
 	const labels = inColumn.map((thing) => ({
 		name: thing.name,

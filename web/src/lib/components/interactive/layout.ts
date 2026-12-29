@@ -194,8 +194,9 @@ export function place(
 	layout: Layout
 ): Laid {
 	const heights = bands.map((band) => bandHeight(band, layout));
+	// Where a zone begins or the scale tightens, the scale pauses, so that the words cover no water.
 	const pauses: [number, number][] = bands.flatMap((band, k) =>
-		band.type === 'zone' ? [[band.depth, heights[k] + 26] as [number, number]] : []
+		band.type === 'fact' ? [] : [[band.depth, heights[k] + 26] as [number, number]]
 	);
 
 	const elements: Element[] = [
@@ -248,6 +249,21 @@ export function place(
 			last = one.top;
 			lowest = Math.max(lowest, one.top + one.height);
 		}
+		// Where the labels above pushed a band down over the mark of something deeper, the pause grows.
+		let grew = false;
+		for (const one of elements) {
+			if (one.band === undefined || bands[one.band].type === 'fact') continue;
+			const band = bands[one.band];
+			const next = Math.min(...items.map((i) => i.depth).filter((d) => d > band.depth));
+			if (!Number.isFinite(next)) continue;
+			const over = one.top + one.height + 6 - scaleY(next, factor, pauses);
+			if (over > 0) {
+				pauses.find(([at]) => at === band.depth)![1] += Math.ceil(over);
+				grew = true;
+				break;
+			}
+		}
+		if (grew) continue;
 		height = Math.ceil(scaleY(floor, factor, pauses));
 		if (lowest + 14 <= height) break;
 		if (floor <= (SCALE.at(-2)![0] as number) || factor > 40) {

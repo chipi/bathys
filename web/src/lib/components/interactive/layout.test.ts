@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+	bandHeight,
 	depthAt,
 	isPale,
 	labelHeight,
@@ -50,6 +51,16 @@ describe.each(LAYOUTS)('the %s column', (layout) => {
 			expect(box.bottom).toBeLessThanOrEqual(laid.stage.height);
 		}
 		for (const band of laid.bands) expect(band.top).toBeLessThan(laid.stage.height);
+	});
+
+	it('lays no band of a zone or a change of scale over a deeper mark', () => {
+		bands.forEach((band, k) => {
+			if (band.type === 'fact') return;
+			const foot = laid.bands[k].top + bandHeight(band, layout);
+			things.forEach((thing, i) => {
+				if (thing.depth > band.depth) expect(laid.items[i].y).toBeGreaterThan(foot);
+			});
+		});
 	});
 
 	it('marks a deeper thing no higher, and the floor at the foot', () => {
