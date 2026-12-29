@@ -106,6 +106,13 @@ const LISTS: Record<string, { list: () => Promise<string>; pieces: () => string[
 			pieces: () => ids('model').map((id) => `/atlas/asset/${id}/model`)
 		}
 	}),
+	// A figure is listed on the landing of Science; a body of content may hold none.
+	...(ids('interactive').length > 0 && {
+		interactive: {
+			list: () => page('science'),
+			pieces: () => ids('interactive').map((id) => `/science/figures/${id}`)
+		}
+	}),
 	...Object.fromEntries(
 		KINDS.map((kind) => [
 			kind,

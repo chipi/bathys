@@ -19,6 +19,7 @@
 	import DivesDiagram from './DivesDiagram.svelte';
 	import EquatorDiagram from './EquatorDiagram.svelte';
 	import Explainer from './Explainer.svelte';
+	import FigureCard from '../interactive/FigureCard.svelte';
 	import HeadsDiagram from './HeadsDiagram.svelte';
 	import LampsDiagram from './LampsDiagram.svelte';
 	import LayersDiagram from './LayersDiagram.svelte';
@@ -137,4 +138,5 @@
 	{:else if part.figure && Coded}
 		<Coded alt={part.figure.alt} caption={part.figure.caption} table={part.table} />
 	{/if}
+	{#if part.interactive}<FigureCard card={part.interactive} />{/if}
 </section>

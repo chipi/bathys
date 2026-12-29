@@ -25,6 +25,7 @@ export interface Part {
 	ps?: string[];
 	list?: string[];
 	fig?: string;
+	interactive?: string;
 	quote?: [string, string];
 	quoteAfter?: number;
 	head?: string[];

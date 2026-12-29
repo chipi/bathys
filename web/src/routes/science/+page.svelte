@@ -32,6 +32,7 @@
 				start={data.start}
 				letters={data.letters}
 				instruments={data.instruments}
+				figures={data.figures}
 				{contents}
 			/>
 		{/snippet}

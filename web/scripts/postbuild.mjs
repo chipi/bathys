@@ -6,6 +6,7 @@ import { rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkModels } from './model-chunks.mjs';
+import { checkFigures } from './figure-budget.mjs';
 import { headFaults, readPages, robots, sitemap } from './pages.mjs';
 import { contentDir } from './roots.mjs';
 import { cardJobs, makeCards, readRecords } from './share-cards.mjs';
@@ -16,6 +17,7 @@ import { siteUrl } from './site-settings.mjs';
 const build = fileURLToPath(new URL('../build', import.meta.url));
 const site = siteUrl();
 checkModels();
+checkFigures();
 writeShareCard(join(build, CARD.path));
 const pages = readPages(build);
 // With no address set no page names a card, and the build needs no Python.

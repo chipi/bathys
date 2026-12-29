@@ -1,4 +1,5 @@
 import type { Credit } from '../feature/types.ts';
+import type { FigureCard } from '../interactive/types.ts';
 
 export type Tool = 'light' | 'pressure' | 'sound';
 
@@ -127,6 +128,8 @@ export interface PartView {
 	list: string[] | null;
 	table: { head: string[]; rows: string[][]; note?: string } | null;
 	figure: Figure | null;
+	// An interactive figure the part points to; null where there is none or it is not published.
+	interactive?: FigureCard | null;
 }
 
 export interface Live {

@@ -1,4 +1,5 @@
 import { featureArticle } from '#lib/server/editorial.ts';
+import { figureOf } from '#lib/server/interactive.ts';
 import { release } from '#lib/server/release.ts';
 
 // An address gets a link only where a route serves it, so that a link to a page not built yet cannot
@@ -23,6 +24,9 @@ const written = new Set(
 export function served(address: string | null): string | null {
 	if (!address) return null;
 	const path = address.split(/[?#]/)[0];
+	const figure = path.match(/^\/science\/figures\/([^/]+)$/);
+	// A release has no page for a figure with no recorded review.
+	if (figure) return figureOf(figure[1]) ? address : null;
 	if (/^\/science\/[^/]+\/[^/]+$/.test(path) && !written.has(path)) return null;
 	// In a release a feature article with no recorded review has no page.
 	const feature = release && path.match(/^\/atlas\/place\/([^/]+)\/story\/?$/);

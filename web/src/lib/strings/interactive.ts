@@ -1,0 +1,54 @@
+// The words of the interactive figures. What a figure says about the sea is in its content file.
+
+const number = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 1 });
+const metres = (depth: number) => `${number.format(depth)} m`;
+
+export const interactive = {
+	figures: 'Figures you can move',
+	open: (title: string) => `Open ${title}`,
+	illustration: 'Bathys illustration',
+	notes: 'About this figure',
+	sources: 'Sources',
+	reviewed: (day: string) => `Checked by an independent review on ${day}.`,
+	unreviewed: 'No review of this figure is recorded.',
+	loading: 'Loading the figure.',
+	failed: 'The figure could not load. Its words are below.',
+	number: (value: number) => number.format(value),
+	metres,
+	column: {
+		kinds: { animal: 'Animal', craft: 'People and craft', place: 'Place' },
+		legend: {
+			animal: 'an animal',
+			craft: 'people and their craft',
+			place: 'a place in the sea'
+		},
+		key: 'Key to the marks',
+		things: 'Things by depth, shallowest first',
+		placed: { deeper: 'drawn at the deeper end', middle: 'drawn at the middle' },
+		tighter: (depth: number) => `From ${metres(depth)} down, the scale is tighter.`,
+		scaleHead: 'Scale',
+		scale: (parts: { pxPerMetre: number; to: number | null }[]) =>
+			`To scale within each stretch, and tighter as you go down: ${parts
+				.map(
+					({ pxPerMetre, to }) =>
+						`${number.format(pxPerMetre)} points of screen to a metre ${to === null ? 'below' : `to ${metres(to)}`}`
+				)
+				.join(', ')}. Where a label had no room, a bent line joins it to its true depth.`,
+		pressureHead: 'Pressure',
+		pressureNote: (metresPerBar: number) =>
+			`Worked out by Bathys for the depth at the middle of the screen: 1 bar of air at the surface and 1 bar for every ${metres(metresPerBar)} of sea water.`,
+		onFloor: 'At this depth, too close to part at this scale:',
+		back: 'Back to the surface',
+		controls: 'Move through the depths',
+		rail: 'Depth',
+		readout: (depth: number) => metres(depth),
+		pressure: (bar: number) => `about ${number.format(bar)} bar of pressure`,
+		valueText: (depth: number, bar: number) =>
+			`${number.format(depth)} metres, about ${number.format(bar)} bar`,
+		floorTick: 'floor',
+		play: 'Go down',
+		pause: 'Stop',
+		deeper: 'Next deeper',
+		shallower: 'Next shallower'
+	}
+};

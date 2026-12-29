@@ -8,6 +8,7 @@ import {
 	featureAddress,
 	modelAddress,
 	modelSourcesAddress,
+	figureAddress,
 	sectionAddress,
 	storyAddress,
 	termAddress
@@ -44,6 +45,7 @@ import {
 import { files } from './files';
 import { glossary } from './glossary';
 import { publishedModels } from './models';
+import { publishedFigures } from './interactive';
 import { parseInline } from './refs';
 
 export const WORD_FILES = 8;
@@ -234,6 +236,23 @@ function articleDocuments(): Document[] {
 	});
 }
 
+function figureDocuments(): Document[] {
+	return publishedFigures().map((figure) => ({
+		g: 'science',
+		t: figure.title,
+		l: figure.line,
+		h: figureAddress(figure.id),
+		passages: text(
+			figure.line,
+			...figure.intro,
+			...figure.zones.flatMap((zone) => [zone.text, zone.note]),
+			...figure.items.map((item) => `${item.name}: ${item.line}.`),
+			...figure.facts.map((fact) => fact.text),
+			...figure.floor.text
+		)
+	}));
+}
+
 // "AUV (Autonomous Underwater Vehicle)" is asked for by either half; a one-word bracket only
 // says which sense is meant.
 function termAliases(name: string, short?: string): string[] {
@@ -340,6 +359,7 @@ export function documents(): Document[] {
 		...storyDocuments(),
 		...sectionDocuments(),
 		...articleDocuments(),
+		...figureDocuments(),
 		...termDocuments(),
 		...pageDocuments()
 	];

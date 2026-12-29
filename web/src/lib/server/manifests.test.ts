@@ -1,3 +1,4 @@
+import { figureCards, figureView, publishedFigures } from './interactive';
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { modelView, publishedModels } from './models';
 import { tmpdir } from 'node:os';
@@ -62,11 +63,13 @@ function sitePages(): [string, unknown][] {
 		['/', home({} as Parameters<typeof home>[0])],
 		['/atlas', journeys()],
 		['/atlas/articles', featureList({} as Parameters<typeof featureList>[0])],
-		['/stories', index()]
+		['/stories', index()],
+		['/science', figureCards()]
 	];
 	for (const model of publishedModels()) {
 		pages.push([`/atlas/asset/${model.id}/model`, modelView(model)]);
 	}
+	for (const { id } of publishedFigures()) pages.push([`/science/figures/${id}`, figureView(id)]);
 	for (const { url, folder } of KINDS) {
 		pages.push([`/atlas/${url}`, catalogueCards(url)]);
 		for (const { id } of listEntries(folder)) {

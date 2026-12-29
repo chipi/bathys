@@ -1,0 +1,218 @@
+// The interactive figures of the content, and what their pages and cards take from them.
+import { figureAddress } from '#lib/address.ts';
+import { place, SCALE, type BandInput } from '#lib/components/interactive/layout.ts';
+import type {
+	Band,
+	ColumnView,
+	Drawing,
+	FigureCard,
+	FigureView,
+	Group,
+	Thing
+} from '#lib/components/interactive/types.ts';
+import { interactive as words } from '#lib/strings/interactive.ts';
+import type { Source } from './content';
+import { files } from './files';
+import { creditOf, graphic, picture } from './media';
+import { resolveRef, type Ref } from './refs';
+import { release } from './release';
+
+export interface DrawingFile {
+	graphic: string;
+	subject: string;
+	width: number;
+	note?: string;
+}
+
+export interface ColumnFile {
+	id: string;
+	type: 'column';
+	title: string;
+	line: string;
+	intro: string[];
+	still: string;
+	alt: string;
+	pressure: { 'metres-per-bar': number; ref: Ref; quoted: string[] };
+	zones: { 'from-m': number; text: string; note?: string; ref: Ref; quoted: string[] }[];
+	items: {
+		ref: Ref;
+		name: string;
+		group: Group;
+		'depth-m': number;
+		placed?: 'deeper' | 'middle';
+		line: string;
+		quoted: string[];
+		'on-floor'?: true;
+		drawing?: DrawingFile;
+	}[];
+	facts: { 'depth-m': number; text: string; ref: Ref; quoted: string[]; drawing?: DrawingFile }[];
+	floor: { name: string; 'depth-m': number; text: string[]; note?: string };
+	notes: { h: string; text: string }[];
+	sources: Source[];
+	reviewed: false | { on: string; file: string };
+}
+
+/** A release has no page, card, link, search record or credit for a figure with no review. */
+export function publishedFigures(): ColumnFile[] {
+	const all = [...((files().written.get('interactive')?.values() ?? []) as Iterable<ColumnFile>)];
+	return all.filter((found) => !release || found.reviewed);
+}
+
+export const figureOf = (id: string): ColumnFile | undefined =>
+	publishedFigures().find((found) => found.id === id);
+
+// A still is a drawing of ours or a picture by others, which then carries its credit.
+function stillOf(figure: ColumnFile): FigureCard['still'] {
+	const drawn = graphic(figure.still);
+	if (drawn) return { src: drawn.src, alt: figure.alt, own: true };
+	const taken = picture(figure.still);
+	if (!taken) throw new Error(`interactive/${figure.id}: no picture record ${figure.still}`);
+	const credit = creditOf(taken);
+	return { src: taken.src, alt: figure.alt, ...(credit && { credit }) };
+}
+
+export function figureCard(id: string): FigureCard | undefined {
+	const found = figureOf(id);
+	if (!found) return undefined;
+	const { title, line } = found;
+	return { href: figureAddress(id), title, line, still: stillOf(found) };
+}
+
+export const figureCards = (): FigureCard[] => publishedFigures().map((f) => figureCard(f.id)!);
+
+function drawingOf(drawing: DrawingFile | undefined): Drawing | undefined {
+	if (!drawing) return undefined;
+	const record = graphic(drawing.graphic);
+	if (!record) throw new Error(`no graphic record ${drawing.graphic}`);
+	const look = (record as { look?: string }).look;
+	const name = record.name ?? drawing.subject;
+	return {
+		src: record.src,
+		alt: look ? `${name}: ${look}` : name,
+		width: drawing.width,
+		aspect: record.aspect,
+		...(drawing.note && { note: drawing.note })
+	};
+}
+
+// What the page takes of a thing: not where the file says it belongs.
+function shown<T extends { onFloor?: true }>(thing: T): Omit<T, 'onFloor'> {
+	const rest = { ...thing };
+	delete rest.onFloor;
+	return rest;
+}
+
+function columnView(figure: ColumnFile): ColumnView {
+	const floorDepth = figure.floor['depth-m'];
+	const things = figure.items.map((item) => ({
+		name: item.name,
+		href: resolveRef(item.ref).href,
+		group: item.group,
+		depth: item['depth-m'],
+		line: item.line,
+		...(item.placed && { placed: item.placed }),
+		...(item.drawing && { drawing: drawingOf(item.drawing) }),
+		onFloor: item['on-floor']
+	}));
+	const inColumn = things
+		.filter((thing) => !thing.onFloor)
+		.sort((a, b) => a.depth - b.depth || a.name.localeCompare(b.name, 'en'));
+	const zones = figure.zones.filter((zone) => zone['from-m'] > 0);
+	const scaleChange = 8300;
+	const bands: (BandInput & { drawing?: Drawing })[] = [
+		...zones.map((zone) => ({
+			type: 'zone' as const,
+			depth: zone['from-m'],
+			text: zone.text,
+			...(zone.note && { note: zone.note }),
+			tighter: words.column.tighter(zone['from-m'])
+		})),
+		...figure.facts.map((fact) => ({
+			type: 'fact' as const,
+			depth: fact['depth-m'],
+			text: fact.text,
+			...(fact.drawing && { drawing: drawingOf(fact.drawing) })
+		})),
+		// The one change of scale no zone marks that far down is said where it happens.
+		...(floorDepth > scaleChange
+			? [{ type: 'scale' as const, depth: scaleChange, text: words.column.tighter(scaleChange) }]
+			: [])
+	];
+	const labels = inColumn.map((thing) => ({
+		name: thing.name,
+		line: thing.line,
+		depth: thing.depth,
+		...(thing.placed && { placed: words.column.placed[thing.placed] }),
+		...(thing.drawing && { drawing: thing.drawing })
+	}));
+	const narrow = place(labels, bands, floorDepth, 'narrow');
+	const wide = place(labels, bands, floorDepth, 'wide');
+
+	const placedThings: Thing[] = inColumn.map((thing, k) => ({
+		...shown(thing),
+		narrow: narrow.items[k],
+		wide: wide.items[k]
+	}));
+	const placedBands: Band[] = bands
+		.map(({ tighter, ...band }, k) => ({
+			...band,
+			...(tighter && { tighter: true }),
+			narrow: narrow.bands[k],
+			wide: wide.bands[k]
+		}))
+		.sort((a, b) => a.depth - b.depth);
+	return {
+		alt: figure.alt,
+		firstZone: figure.zones.find((zone) => zone['from-m'] === 0)?.text ?? '',
+		metresPerBar: figure.pressure['metres-per-bar'],
+		floorDepth,
+		floor: {
+			name: figure.floor.name,
+			text: figure.floor.text,
+			...(figure.floor.note && { note: figure.floor.note }),
+			things: things
+				.filter((thing) => thing.onFloor)
+				.sort((a, b) => a.depth - b.depth)
+				.map(shown)
+		},
+		things: placedThings,
+		bands: placedBands,
+		narrow: narrow.stage,
+		wide: wide.stage
+	};
+}
+
+const day = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+
+export function figureView(id: string): FigureView | undefined {
+	const figure = figureOf(id);
+	if (!figure) return undefined;
+	const floor = figure.floor['depth-m'];
+	return {
+		id,
+		address: figureAddress(id),
+		title: figure.title,
+		line: figure.line,
+		intro: figure.intro,
+		notes: [
+			...figure.notes,
+			{ h: words.column.scaleHead, text: words.column.scale(scaleUsed(floor)) },
+			{
+				h: words.column.pressureHead,
+				text: words.column.pressureNote(figure.pressure['metres-per-bar'])
+			}
+		],
+		sources: figure.sources.map(({ label, url }) => ({ label, url })),
+		reviewed: figure.reviewed ? day.format(new Date(`${figure.reviewed.on}T00:00:00Z`)) : null,
+		column: columnView(figure)
+	};
+}
+
+function scaleUsed(floor: number): { pxPerMetre: number; to: number | null }[] {
+	const used = [];
+	for (const [to, pxPerMetre] of SCALE) {
+		used.push({ pxPerMetre, to: to === null || to >= floor ? null : to });
+		if (to === null || to >= floor) break;
+	}
+	return used;
+}

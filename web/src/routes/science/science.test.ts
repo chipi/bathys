@@ -14,9 +14,11 @@ import Section from '#lib/components/science/Section.svelte';
 import { entries as articleEntries, load as articleLoad } from './[section]/[article]/+page.server';
 import { entries as sectionEntries, load as sectionLoad } from './[section]/+page.server';
 import { load as landingLoad } from './+page.server';
+import { entries as figurePages } from './figures/[id]/+page.server';
 import { checks, CONTENT } from '../../../tests/body';
-
 vi.mock('$app/env', () => ({ building: true }));
+
+const figureAddresses = (await figurePages()).map(({ id }) => `/science/figures/${id}`);
 
 interface ArticleFile {
 	id: string;
@@ -177,7 +179,8 @@ describe('article pages', () => {
 			'/science/articles',
 			'/science/glossary',
 			...[...sectionPages.keys()].map((id) => `/science/${id}`),
-			...full.map((a) => `/science/${a.section}/${a.id}`)
+			...full.map((a) => `/science/${a.section}/${a.id}`),
+			...figureAddresses
 		]);
 		let checked = 0;
 		const all = [landing, tree, glossary, ...sectionPages.values(), ...articlePages.values()];

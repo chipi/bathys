@@ -8,6 +8,7 @@ export { head } from './head.ts';
 export { here } from './here.ts';
 export { heatwave } from './heatwave.ts';
 export { home } from './home.ts';
+export { interactive } from './interactive.ts';
 export { lens } from './lens.ts';
 export { model } from './model.ts';
 export { search } from './search.ts';

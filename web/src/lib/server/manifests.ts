@@ -5,6 +5,7 @@ import {
 	entryAddress,
 	featureAddress,
 	modelAddress,
+	figureAddress,
 	sectionAddress,
 	storyAddress
 } from '#lib/address.ts';
@@ -14,6 +15,7 @@ import { served } from '#lib/components/atlas/routes.ts';
 import { isDrawn } from '#lib/components/science/types.ts';
 import { atlas } from '#lib/strings/atlas.ts';
 import { shell } from '#lib/strings/shell.ts';
+import { science } from '#lib/strings/science.ts';
 import { stories as storyWords } from '#lib/strings/stories.ts';
 import { content, type Entry, type EntryKind, type Source } from './content';
 import { featureArticles, firstLesson, scienceSections, type ScienceArticle } from './editorial';
@@ -21,6 +23,7 @@ import { newestCards } from '../../routes/atlas/articles/cards.server';
 import { told } from '../../routes/stories/views.server';
 import { files, single } from './files';
 import { publishedModels } from './models';
+import { publishedFigures } from './interactive';
 import { graphicOf, pictureOf, STILL, type Graphic, type Picture } from './media';
 import { release } from './release';
 
@@ -297,6 +300,23 @@ function modelUses(u: Uses) {
 	}
 }
 
+// A figure's still stands on the landing of Science and on each article that shows its card; its
+// drawings on its own page.
+function figureUses(u: Uses) {
+	const landing = page(science.name, '/science');
+	const articles = publishedArticles().filter((a) => a.state === 'full');
+	for (const figure of publishedFigures()) {
+		const on = page(figure.title, figureAddress(figure.id));
+		const cards = articles
+			.filter((a) => a.parts?.some((part) => part.interactive === figure.id))
+			.map(articlePage);
+		u.use(figure.still, [landing, ...cards], 'graphics');
+		for (const { drawing } of [...figure.items, ...figure.facts]) {
+			u.use(drawing?.graphic, on, 'graphics');
+		}
+	}
+}
+
 function citing(): { page: Page; sources: Source[] }[] {
 	const pieces: { page: Page; sources: Source[] }[] = [];
 	const add = (on: Page, sources: Source[] | undefined) => {
@@ -315,6 +335,9 @@ function citing(): { page: Page; sources: Source[] }[] {
 	}
 	for (const article of publishedArticles()) add(articlePage(article), article.sources);
 	for (const story of told()) add(page(story.title, storyAddress(story.id)), story.sources);
+	for (const figure of publishedFigures()) {
+		add(page(figure.title, figureAddress(figure.id)), figure.sources);
+	}
 	for (const article of features()) {
 		add(page(article.title, featureAddress(article.id)), article.sources);
 	}
@@ -367,6 +390,7 @@ export function manifests(): Manifests {
 	scienceUses(u);
 	storyUses(u);
 	modelUses(u);
+	figureUses(u);
 	const shown = [...u.found.values()].sort((a, b) => a.id.localeCompare(b.id, 'en'));
 	return { shown, sources: cited(), ownWork: shown.filter((one) => one.own) };
 }

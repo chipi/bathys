@@ -29,6 +29,10 @@ export function articleAddress(section: string, id: string): string {
 	return `/science/${section}/${id}`;
 }
 
+export function figureAddress(id: string): string {
+	return `/science/figures/${id}`;
+}
+
 export function storyAddress(id: string): string {
 	return `/stories/${id}`;
 }

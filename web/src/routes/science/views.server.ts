@@ -20,6 +20,7 @@ import {
 	type ScienceSection
 } from '#lib/server/editorial.ts';
 import { files } from '#lib/server/files.ts';
+import { figureCard, figureCards } from '#lib/server/interactive.ts';
 import { glossary, glossarySources } from '#lib/server/glossary.ts';
 import { creditOf, graphic, picture } from '#lib/server/media.ts';
 import { release } from '#lib/server/release.ts';
@@ -70,6 +71,7 @@ export function landingLinks() {
 	const sections = scienceSections();
 	const light = sections.find((section) => section.tool === 'light');
 	return {
+		figures: figureCards(),
 		start: light ? sectionAddress(light.id) : null,
 		letters: glossaryLetters().map(({ letter }) => letter),
 		instruments: sections.flatMap((section) =>
@@ -204,7 +206,8 @@ function partOf(article: ScienceArticle, part: Part) {
 		quoteAfter: part.quoteAfter ?? null,
 		list: part.list ?? null,
 		table: part.cases ? { head: part.head ?? [], rows: part.cases, note: part.note } : null,
-		figure: figureOf(article, part.fig)
+		figure: figureOf(article, part.fig),
+		interactive: (part.interactive && figureCard(part.interactive)) || null
 	};
 }
 

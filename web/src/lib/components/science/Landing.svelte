@@ -1,7 +1,9 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { sectionAddress, termAddress } from '#lib/address.ts';
-	import { science as words } from '#lib/strings/index.ts';
+	import FigureCard from '#lib/components/interactive/FigureCard.svelte';
+	import type { FigureCard as Card } from '#lib/components/interactive/types.ts';
+	import { interactive, science as words } from '#lib/strings/index.ts';
 	import type { Address } from './types.ts';
 
 	interface Props {
@@ -9,10 +11,11 @@
 		start: string | null;
 		letters: string[];
 		instruments: Address[];
+		figures?: Card[];
 		contents?: Snippet;
 	}
 
-	let { intro, start, letters, instruments, contents }: Props = $props();
+	let { intro, start, letters, instruments, figures = [], contents }: Props = $props();
 </script>
 
 <header class="ai-head">
@@ -47,6 +50,15 @@
 	</div>
 	<p class="stamp">{words.zonesStamp}</p>
 </section>
+
+{#if figures.length}
+	<section aria-labelledby="figures-h">
+		<h2 id="figures-h" class="sci-h">{interactive.figures}</h2>
+		{#each figures as card (card.href)}
+			<FigureCard {card} />
+		{/each}
+	</section>
+{/if}
 
 <section class="also" aria-labelledby="also-h">
 	<h2 id="also-h" class="sci-h">{words.alsoHere}</h2>
