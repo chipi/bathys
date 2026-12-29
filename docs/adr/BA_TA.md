@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.63 · 2026-12-29  
+> **Status** · v0.64 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -1965,7 +1965,7 @@ used.
 | RFC-009 | Usage analytics | Draft v0.7 | ADR (pending) | Part 1, the static site | none |
 | RFC-010 | Places of interest on the Globe | Draft v0.10 | ADRs (pending) | Part 3, the Globe | none |
 | RFC-011 | Tiles: format, pipeline, versioned paths, cache rules | Draft v0.10 | ADR (pending) | Part 2 (daily maps) and Part 3 (ground and protected-area tiles) | OQ-33 |
-| RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.10 | ADR (pending) | Part 1, the static site | none |
+| RFC-012 | Search: the static index, the platform's search, and what each covers | Draft v0.11 | ADR (pending) | Part 1, the static site | none |
 | RFC-013 | Translation at build time | Draft v0.5 | ADR (pending) | After V1 | none |
 | RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.16 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
 | RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.14 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
@@ -2036,6 +2036,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.64 · 2026-12-29 · `map`: RFC-012 v0.11, a page that holds the word asked for comes before a name that only
+  begins with it.
 - v0.63 · 2026-12-29 · §contracts/data-dictionary: a species may be of kind `plant`, `alga` or `sea-cow`, and an
   organization of kind `community`.
 - v0.62 · 2026-12-29 · ADR-026: §contracts/curated-files gains the `maps` field of a place and a mission, and `alt`,

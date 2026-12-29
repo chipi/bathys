@@ -1,6 +1,6 @@
 # RFC-012 — Search: a static index in V1, and what platform search needs after it
 
-> **Status** · Draft v0.10  
+> **Status** · Draft v0.11  
 > **TA anchor** · TA §components/search-index · TA §components/web-app · TA §components/translation-step · TA §constraints/own-origin-only · TA §constraints/no-browser-storage  
 > **Related** · [ADR-013](../adr/ADR-013-prerendered-pages-own-origin-and-event-share-picture.md), [ADR-012](../adr/ADR-012-fourteen-languages.md), RFC-004 (the content model), RFC-013 (translation), RFC-015 (the web application), BA-04 §7.1  
 > **Closes into** · ADR (pending): the static search index  
@@ -145,7 +145,21 @@ A record ranks by its best match, in this order:
 8. every query word is somewhere in the record.
 
 Ties in ranks 1 to 6 go by name; in ranks 7 and 8, by how often the words
-occur, then by name. Results stay grouped by kind, as the mock-up has them,
+occur, then by name.
+
+One case is set apart (owner, 2026-12-29): a page that holds the word asked for comes before a page whose name
+merely begins with it, so `capelin` leads to the story that tells of the fish before the place `Capelinhos`. A
+record holds a word when its name, an alias, its line or its text has it whole, as typed or with `s` or `es`
+added. Words of fewer than five letters are not asked for: they are too often the start of a word still being
+typed (`cap`, `man`, `sea`). A record found by its name, an alias or its line that lacks one of the words asked for
+follows the records that do and are found in their text, and precedes those found in the text by a
+longer word only. Where no record is in that case, the order of the ranks stands. The rule needs the word files:
+until they arrive the names stand in the order of their ranks, and the first result can then change. The price is
+at both ends. A word of four letters or fewer is not honoured: `cape` still leads to `Capelinhos`. And a finished
+five-letter word on the way to a longer one moves that one down until the next letter: `angel`, before
+`angelshark`.
+
+Results stay grouped by kind, as the mock-up has them,
 and the groups are ordered by their best result. The kind's name is a
 heading, not text to match. A group shows a few results and offers the rest.
 
@@ -368,6 +382,8 @@ index an extension's records and one place or event is found by a run.
 
 ## Changelog
 
+- v0.11 · 2026-12-29 · §3: a page that holds the word asked for comes before one whose name only begins with it,
+  for words of five letters or more (the owner's decision).
 - v0.10 · 2026-12-27 · A glossary term's result leads to the glossary's own page, `/science/glossary`, which is
   also in the index as a page.
 - v0.9 · 2026-12-26 · What the index holds of `/data`: its opening line alone, in the wording of a build with a
