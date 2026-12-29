@@ -1029,6 +1029,12 @@ DIVE_FAULTS = [
     (lambda d: d["craft"].update(graphic="draw-nothing"), "graphic/draw-nothing"),
     (lambda d: d["pressure"].update({"metres-per-bar": 12}), "metres-per-bar is not in"),
     (lambda d: d.pop("profile"), "schema: (root): 'profile'"),
+    (lambda d: halt(d, "floor").update(bar=1), "the pressure there is"),
+    (lambda d: d["pressure"]["deepest"].update(bar=999), "pressure at depth is not in its"),
+    (lambda d: d["plate-note"].update(text="At 7,100 m."), "the note on the plate: 7100"),
+    (lambda d: d["plate-note"].update(short="At 7,100 m."), "the note on the plate: 7100"),
+    (lambda d: halt(d, "dark").update(text="It was 3 °C."), "stop 'dark': 3 is said"),
+    (lambda d: d["notes"][0].pop("worked"), "09:45 is said and not quoted"),
     (lambda d: d.update(zones=[]), "test-dive.json: schema"),
     (lambda d: halt(d, "floor")["quote"].pop("by"), "schema: stops/3/quote"),
 ]

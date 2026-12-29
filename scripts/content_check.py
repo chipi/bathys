@@ -271,6 +271,25 @@ def clocks(text):
     return found
 
 
+def pressure(rule, feet):
+    """The pressure at a depth in bar: 1 at the surface and the round rule below, a little more as
+    deep water grows denser where the rule says how much; rounded to 5 from 100."""
+    metres = feet * 0.3048
+    value = 1 + metres / rule["metres-per-bar"]
+    if "deepest" in rule:
+        straight = rule["deepest"]["m"] / rule["metres-per-bar"]
+        share = (rule["deepest"]["bar"] - 1 - straight) / straight
+        value += metres / rule["metres-per-bar"] * share * metres / rule["deepest"]["m"]
+    return round(value) if value < 100 else 5 * round(value / 5)
+
+
+def converted(text, words):
+    """The text without each Celsius figure that is a Fahrenheit figure of the words, rounded."""
+    found = re.findall(rf"({NUMBER})\s*°F", " ".join([*words, text]))
+    held = {round((float(value) - 32) * 5 / 9) for value in found}
+    return re.sub(rf"({NUMBER})\s*°C", lambda m: " " if float(m[1]) in held else m[0], text)
+
+
 def unclocked(text):
     return CLOCK.sub(" ", text)
 
@@ -852,7 +871,7 @@ class Check:
             what = f"stop '{stop['id']}'"
             words = self.backed(where, what, stop["held"], pack, listed)
             worked = stop.get("worked", [])
-            said = [stop["title"], stop["text"]]
+            said = [stop["title"], converted(stop["text"], words)]
             if any(mark in stop["text"] for mark in '"“”'):
                 self.fault(where, f"{what}: a quotation stands outside its quote", "figure")
             times = set().union(*(clocks(w) for w in words))
@@ -880,6 +899,10 @@ class Check:
                 on = at_minute(document["timeline"], stop["minute"])
                 if on is None or abs(on - feet) > 0.5:
                     self.fault(where, f"{what}: {feet:g} ft is not on the timeline", "figure")
+            on = at_minute(document["timeline"], stop["minute"])
+            if on is not None and stop["bar"] != pressure(document["pressure"], on):
+                expected = pressure(document["pressure"], on)
+                self.fault(where, f"{what}: the pressure there is {expected} bar", "figure")
             if "quote" in stop:
                 quote = stop["quote"]
                 self.listed_sources(where, what, [quote["source"]], listed)
@@ -895,6 +918,22 @@ class Check:
             said = set(unquoted([level["text"]], words)) - self.of_the_cut(document["profile"])
             for value in sorted(said):
                 self.fault(where, f"{what}: {value} is said and not quoted", "figure")
+        deepest = rule.get("deepest")
+        if deepest:
+            said = figures(" ".join(deepest["quoted"]))
+            self.quoted(where, "the pressure at depth", {**rule, "quoted": deepest["quoted"]})
+            if deepest["bar"] not in said:
+                message = "the pressure at depth is not in its words"
+                self.fault(where, message, "figure")
+        note_ = document["plate-note"]
+        words = self.backed(where, "the note on the plate", note_["held"], pack, listed)
+        for value in sorted(
+            set(unquoted([note_["text"], note_["short"]], words))
+            - self.of_the_cut(document["profile"])
+        ):
+            self.fault(where, f"the note on the plate: {value} is said and not quoted", "figure")
+        gauge = next((v["value-m"] for v in document["levels"] if v["name"] == "gauge"), 0)
+        at_floor = {f"{pressure(rule, gauge / 0.3048):g}"}
         for note in document["notes"]:
             what = f"the note '{note['h']}'"
             if "held" not in note:
@@ -902,10 +941,13 @@ class Check:
                     self.fault(where, f"{what} says a figure and holds it to nothing", "figure")
                 continue
             words = self.backed(where, what, note["held"], pack, listed)
-            said = unquoted([unclocked(note["text"])], list(map(unclocked, words)))
-            for value in sorted(set(said) - self.of_the_cut(document["profile"])):
+            plain = converted(note["text"], words)
+            said = unquoted([unclocked(plain)], list(map(unclocked, words)))
+            for value in sorted(set(said) - self.of_the_cut(document["profile"]) - at_floor):
                 self.fault(where, f"{what}: {value} is said and not quoted", "figure")
             times = set().union(*(clocks(w) for w in words))
+            for worked_out in note.get("worked", []):
+                times |= clocks(worked_out)
             for found in sorted(clocks(note["text"]) - times):
                 message = f"{what}: {found // 60:02}:{found % 60:02} is said and not quoted"
                 self.fault(where, message, "figure")

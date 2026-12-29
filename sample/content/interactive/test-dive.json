@@ -14,6 +14,7 @@
 		{
 			"id": "leave",
 			"minute": 0,
+			"bar": 1,
 			"title": "Under way",
 			"text": "The made-up hatch closes.",
 			"clock": "08:00",
@@ -36,6 +37,7 @@
 		{
 			"id": "dark",
 			"minute": 30,
+			"bar": 305,
 			"title": "Dark water",
 			"text": "The made-up water is dark here.",
 			"clock": "08:30",
@@ -58,6 +60,7 @@
 		{
 			"id": "lamps",
 			"minute": 40,
+			"bar": 510,
 			"title": "The lamps tried",
 			"text": "A made-up test of the lamps.",
 			"lamps": "blink",
@@ -73,6 +76,7 @@
 		{
 			"id": "floor",
 			"minute": 60,
+			"bar": 930,
 			"title": "The floor",
 			"text": "They settle on the made-up floor.",
 			"clock": "09:00",
@@ -107,6 +111,7 @@
 		{
 			"id": "leaving",
 			"minute": 80,
+			"bar": 930,
 			"title": "Leaving",
 			"text": "The made-up ballast falls away.",
 			"signs": [
@@ -130,6 +135,7 @@
 		{
 			"id": "surface",
 			"minute": 120,
+			"bar": 1,
 			"title": "Up again",
 			"text": "Back on top of the made-up sea.",
 			"clock": "10:00",
@@ -178,7 +184,14 @@
 		},
 		"quoted": [
 			"1 bar for every 10 metres"
-		]
+		],
+		"deepest": {
+			"m": 9000,
+			"bar": 930,
+			"quoted": [
+				"At the deepest made-up spot, 9,000 m, it is about 930 bar."
+			]
+		}
 	},
 	"levels": [
 		{
@@ -333,7 +346,7 @@
 	"notes": [
 		{
 			"h": "The cut",
-			"text": "A made-up grid puts the floor at about 8,500 m there.",
+			"text": "A made-up grid puts the floor at about 8,500 m there. It was 09:45 and the water 2 °C, or 36 °F.",
 			"held": [
 				{
 					"ref": {
@@ -343,7 +356,16 @@
 					"quoted": [
 						"The deepest made-up spot"
 					]
+				},
+				{
+					"source": "s1",
+					"quoted": [
+						"36 °F"
+					]
 				}
+			],
+			"worked": [
+				"09:45"
 			]
 		},
 		{
@@ -362,5 +384,20 @@
 	"reviewed": {
 		"on": "2026-01-02",
 		"file": "test-review.md"
+	},
+	"plate-note": {
+		"text": "The made-up floor here is 9,000 m.",
+		"short": "Floor 9,000 m.",
+		"held": [
+			{
+				"ref": {
+					"kind": "place",
+					"id": "sample-deep"
+				},
+				"quoted": [
+					"9,000 m"
+				]
+			}
+		]
 	}
 }

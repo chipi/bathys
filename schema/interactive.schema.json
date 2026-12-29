@@ -69,6 +69,26 @@
         },
         "note": {
           "$ref": "bathys:common#/$defs/text"
+        },
+        "deepest": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "m",
+            "bar",
+            "quoted"
+          ],
+          "properties": {
+            "m": {
+              "type": "number"
+            },
+            "bar": {
+              "type": "number"
+            },
+            "quoted": {
+              "$ref": "bathys:interactive#/$defs/quoted"
+            }
+          }
         }
       }
     },
@@ -246,6 +266,13 @@
               "$ref": "bathys:interactive#/$defs/held"
             },
             "minItems": 1
+          },
+          "worked": {
+            "type": "array",
+            "items": {
+              "$ref": "bathys:interactive#/properties/start"
+            },
+            "minItems": 1
           }
         }
       }
@@ -273,7 +300,8 @@
           "title",
           "text",
           "lamps",
-          "held"
+          "held",
+          "bar"
         ],
         "properties": {
           "id": {
@@ -353,6 +381,10 @@
               "$ref": "bathys:interactive#/$defs/held"
             },
             "minItems": 1
+          },
+          "bar": {
+            "type": "number",
+            "minimum": 1
           }
         }
       }
@@ -598,6 +630,30 @@
       "additionalProperties": {
         "$ref": "bathys:common#/$defs/text"
       }
+    },
+    "plate-note": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "short",
+        "held"
+      ],
+      "properties": {
+        "text": {
+          "$ref": "bathys:common#/$defs/text"
+        },
+        "short": {
+          "$ref": "bathys:common#/$defs/text"
+        },
+        "held": {
+          "type": "array",
+          "items": {
+            "$ref": "bathys:interactive#/$defs/held"
+          },
+          "minItems": 1
+        }
+      }
     }
   },
   "$defs": {
@@ -733,6 +789,11 @@
           "required": [
             "source-names"
           ]
+        },
+        {
+          "required": [
+            "plate-note"
+          ]
         }
       ]
     }
@@ -748,7 +809,8 @@
       "profile",
       "names",
       "plan",
-      "craft"
+      "craft",
+      "plate-note"
     ],
     "not": {
       "anyOf": [
