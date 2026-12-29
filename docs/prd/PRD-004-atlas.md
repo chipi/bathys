@@ -70,7 +70,8 @@ or reptiles, meets a short illustrated introduction to the group above its cards
 share, and where Science explains how they live. That introduction is a proposal of the V1 scope note, drawn from the
 baseline the owner accepted; the mock-up does not draw it.
 
-Some machines are better turned over than described. The Trieste's entry has one more tab, **Model**, and behind it
+Some machines are better turned over than described. Three have a model in the first release, the Trieste, the JIM
+suit and DEEPSEA CHALLENGER, and others follow. The Trieste's entry has one more tab, **Model**, and behind it
 a page where the bathyscaphe stands whole, rebuilt from drawings, photographs and figures. A reader turns her, presses
 the sphere or a ballast hopper, and reads what it is, how large it is and how that is known: a part a source gives is
 told apart from one judged by eye, and one that no source describes says so. It is Bathys's own illustration, and the
@@ -133,7 +134,8 @@ entries it has.
 
 ## Changelog
 
-- v0.7 · 2026-12-29 · A research asset with a craft model has a Model view (ADR-024).
+- v0.7 · 2026-12-29 · A research asset with a craft model has a Model view (ADR-024); three have one in the first
+  release.
 - v0.6 · 2026-12-29 · A species card may be a plant or a seaweed as well as an animal.
 - v0.5 · 2026-12-28 · A person may be named as the operator, with no entry of their own (D263).
 - v0.4 · 2026-12-25 · The animals and groups of animals live in the Atlas, with a short illustrated introduction per

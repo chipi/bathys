@@ -242,7 +242,8 @@ RFC-008).
 
 The Model view of a research asset (ADR-024): a craft reconstructed from its sources, at
 `/atlas/asset/{id}/model`. The page is prerendered with a still, the account of the model and its sources; its
-geometry data is a second prerendered file, `/model/{id}.json`. The viewer, `web/src/lib/model/scene/`, draws it
+geometry data is a second prerendered file, `/model/{id}.json`. V1 holds three craft models, the Trieste, the JIM
+suit and DEEPSEA CHALLENGER, each with all six views; others come after V1. The viewer, `web/src/lib/model/scene/`, draws it
 with Three.js, is reached by a dynamic import from the stage alone and reads data only: no craft's name or part is
 in the code. A part is met by choosing it on the craft, by pointer or by the arrow keys on the stage, and its card
 says what it is. Without WebGL 2 or with scripts off the still and the text stand. A list of every part is a
@@ -2009,7 +2010,7 @@ used.
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
-| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.3 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
+| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.4 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
 
 ### Questions closed by a part of the build or a test
 
@@ -2076,7 +2077,7 @@ RFC row here.
 - v0.65 · 2026-12-29 · ADR-024: §components/craft-model and its row in §components/web-app; §contracts/curated-files:
   the craft model file, the asset's `model` field and `model` among the written kinds; §stack: Three.js;
   §constraints/performance-gate: a model page's limits; the walk-around models that wait for after V1 are those of
-  others on the Globe. `map`: RFC-021, ADR-024, ADR-011 amended.
+  others on the Globe. V1 holds three craft models. `map`: RFC-021, ADR-024, ADR-011 amended.
 - v0.64 · 2026-12-29 · `map`: RFC-012 v0.11, a page that holds the word asked for comes before a name that only
   begins with it.
 - v0.63 · 2026-12-29 · §contracts/data-dictionary: a species may be of kind `plant`, `alga` or `sea-cow`, and an

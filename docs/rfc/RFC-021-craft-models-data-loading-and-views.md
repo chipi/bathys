@@ -1,6 +1,6 @@
 # RFC-021 — Craft models: how they are stored, loaded and drawn
 
-> **Status** · Draft v0.3  
+> **Status** · Draft v0.4  
 > **TA anchor** · TA §components/craft-model · TA §contracts/curated-files · TA §constraints/performance-gate ·
 > TA §constraints/webgl2-with-fallback  
 > **Related** · [ADR-024](../adr/ADR-024-craft-models-are-a-view-on-the-atlas-asset.md),
@@ -74,7 +74,8 @@ shade and the picture. One frame draws two of them at most, so the change takes 
 screen. A turning frame draws two. The unit tests bound what a frame can draw from the model itself, and the browser
 spec counts every frame at the graphics context.
 
-**Views, in order.** The craft with its parts first; then taking it apart, size, how it works, a blueprint, and
+**Views, in order.** V1 holds three craft, the Trieste, the JIM suit and DEEPSEA CHALLENGER, each with all six
+views; other craft come after V1 (ADR-024). The craft with its parts first; then taking it apart, size, how it works, a blueprint, and
 the dive or the walk. The schema's list of views grows with each, so a file cannot name a view the site lacks.
 
 ## Alternatives considered

@@ -6,7 +6,7 @@
 > **TA anchor** · TA §components/craft-model · TA §stack  
 > **Related RFC** · [RFC-021](../rfc/RFC-021-craft-models-data-loading-and-views.md) (storage, loading, views and
 > the budget), which stays open  
-> **Records** · D305, D322 and D323 of the owner's decisions
+> **Records** · D305, D322, D323 and D333 of the owner's decisions
 
 ## Context
 
@@ -21,9 +21,11 @@ draws a globe ([ADR-001](ADR-001-globe-engine-cesiumjs.md)), and the V1 scope no
    the entry's panel that leads to it. There is no section of its own, and no address outside the Atlas.
 2. It is drawn with **Three.js**, `three` 0.164.1 pinned exactly, with its type declarations, `@types/three`,
    pinned, at build time only. Both are served from the site's own address, and only a model page fetches them.
-3. The first craft is the bathyscaphe Trieste as she dived on 23 January 1960; the second is the JIM suit.
-4. **Craft models are part of V1, all of them.** V1 is not released until each craft model has passed its review.
-   This amends the scope note.
+3. **V1 holds three craft models:** the bathyscaphe Trieste as she dived on 23 January 1960, the JIM suit and
+   DEEPSEA CHALLENGER, each with all six views: the craft, taking it apart, size, how it works, a blueprint and the
+   dive, for the JIM suit the walk. Other craft models come after V1.
+4. **Craft models are part of V1.** V1 is not released until each of the three, with its views, has passed its
+   review. This amends the scope note.
 5. A craft model is written content: sourced per piece, with a `reviewed` record, and released under
    [ADR-018](ADR-018-independent-review-is-the-release-gate.md). An unreviewed model has no page, tab, data file
    or credit line in a release build.
@@ -62,7 +64,7 @@ Positive:
 Negative:
 
 - A second 3D library stands in the project beside CesiumJS.
-- V1 waits for the review of every craft model.
+- V1 waits for the review of three craft models and their six views each.
 - Whether a mid-range phone keeps up is not measured; RFC-021 holds that open.
 
 ## Implementation notes
