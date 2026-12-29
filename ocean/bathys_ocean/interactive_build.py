@@ -105,9 +105,10 @@ def areas(sea: np.ndarray, names: Sequence[str]) -> dict[str, np.ndarray]:
             # The Bay of Biscay, then the Sea of Marmara and the Black Sea, are no part of it.
             keep &= ~((signed < 0) & (lat > 40))
             keep &= ~((signed > 26.7) & (lat > 40))
-            labels, found = ndimage.label(keep, structure=np.ones((3, 3)))
+            # The files begin at Greenwich, which the sea crosses: turned half round to be joined.
+            labels, found = ndimage.label(np.roll(keep, 720, axis=1), structure=np.ones((3, 3)))
             largest = np.bincount(labels.ravel())[1:].argmax() + 1 if found else -1
-            out[name] = labels == largest
+            out[name] = np.roll(labels == largest, -720, axis=1)
         else:
             raise ValueError(f"no area {name}")
     return out

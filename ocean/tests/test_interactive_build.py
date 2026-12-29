@@ -59,12 +59,15 @@ def test_the_mediterranean_is_one_sea_without_the_black_sea_or_biscay() -> None:
         return np.ix_((LAT > south) & (LAT < north), (signed > west) & (signed < east))
 
     sea = np.zeros((720, 1440), bool)
-    sea[box(33, 38, 0, 30)] = True
+    sea[box(33, 38, -5, 30)] = True
     sea[box(42, 45, 30, 36)] = True
     sea[box(43, 45, -4, -1)] = True
     med = built.areas(sea, ["med"])["med"]
 
-    assert med.sum() == sea[box(33, 38, 0, 30)].size
+    # The Alboran Sea lies west of Greenwich, where the files' columns begin again.
+    alboran = np.argmin(abs(LAT - 36.1)), np.argmin(abs(signed + 4.1))
+    assert med[alboran]
+    assert med.sum() == sea[box(33, 38, -5, 30)].size
 
 
 def test_a_frame_is_classed_and_drawn_from_the_north() -> None:
