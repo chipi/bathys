@@ -1092,3 +1092,36 @@ def test_a_science_article_takes_no_third_generated_explainer(content: Path) -> 
         lambda d: d.update(figs={f"made-{n}": figure for n in range(3)}),
     )
     assert any("generated explainers" in line for line in faults_of(content))
+
+
+# Metres first: a metric figure stands beside the account's own, in brackets.
+METRIC = [
+    ("Dark at about 2,990 m (9,800 ft).", None),
+    ("A hole of 30 cm (a foot), by 97 cm (38 inches).", None),
+    ("Dark at about 2,500 m (9,800 ft).", "stop 'dark': 2500"),
+    ("Dark at about 2,990 m (9,000 ft).", "stop 'dark': 2990"),
+    ("Dark at about 2,990 m.", "stop 'dark': 2990"),
+    ("A hole of 45 cm (a foot).", "stop 'dark': 45"),
+]
+
+
+@pytest.mark.parametrize("text,fault", METRIC)
+def test_a_metric_figure_is_held_by_the_feet_beside_it(
+    content: Path, text: str, fault: str | None
+) -> None:
+    pack = content.parent / "docs" / "research" / "test-dive-sources.json"
+    held = json.loads(pack.read_text("utf-8"))
+    words = "It was a foot wide and 38 inches long."
+    held["s1"]["excerpts"].append(words)
+    pack.write_text(json.dumps(held), "utf-8")
+
+    def plant(document: dict) -> None:
+        halt(document, "dark").update(text=text)
+        halt(document, "dark")["held"].append({"source": "s1", "quoted": [words]})
+
+    edit(content, DIVE, plant)
+    done = run(content, "--no-source-check")
+    if fault is None:
+        assert done.returncode == 0, done.stdout
+    else:
+        assert done.returncode == 1 and fault in done.stdout, done.stdout

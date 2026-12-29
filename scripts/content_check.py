@@ -290,6 +290,27 @@ def converted(text, words):
     return re.sub(rf"({NUMBER})\s*°C", lambda m: " " if float(m[1]) in held else m[0], text)
 
 
+# A metric figure and the figure of the account it was converted from, in brackets after it.
+BRACKETED = re.compile(rf"({NUMBER})\s*(m|cm)\b(?=\s*\(({NUMBER}|a)\s*(ft|feet|foot|inches)\b)")
+
+
+def metric_first(text, words):
+    """The text without each metric figure that is the bracketed figure converted, to within 4 in
+    100, where that figure is one the words give."""
+    given = figures(" ".join(words))
+    if any(re.search(r"\ba foot\b", w) for w in words):
+        given.add(1.0)
+
+    def drop(found):
+        value = float(found[1].replace(",", ""))
+        original = 1.0 if found[3] == "a" else float(found[3].replace(",", ""))
+        metres = value / 100 if found[2] == "cm" else value
+        exact = original * (0.0254 if found[4] == "inches" else 0.3048)
+        return " " if original in given and abs(metres - exact) <= 0.04 * exact else found[0]
+
+    return BRACKETED.sub(drop, text)
+
+
 def unclocked(text):
     return CLOCK.sub(" ", text)
 
@@ -890,7 +911,7 @@ class Check:
             what = f"stop '{stop['id']}'"
             words = self.backed(where, what, stop["held"], pack, listed)
             worked = stop.get("worked", [])
-            said = [stop["title"], converted(stop["text"], words)]
+            said = [stop["title"], metric_first(converted(stop["text"], words), words)]
             words = [re.sub(r"\bmeters\b", "metres", w) for w in words]
             if any(mark in stop["text"] for mark in '"“”'):
                 self.fault(where, f"{what}: a quotation stands outside its quote", "figure")
