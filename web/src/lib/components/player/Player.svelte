@@ -201,7 +201,6 @@ its plate (`skin`). Presentation only: it holds no time and moves nothing itself
 		column-gap: 12px;
 		visibility: hidden;
 		font-variant-numeric: tabular-nums;
-		transition: opacity 0.4s ease-out;
 	}
 	.dl-player.dl-live {
 		visibility: visible;
@@ -409,14 +408,19 @@ its plate (`skin`). Presentation only: it holds no time and moves nothing itself
 	.dl-stop-tip {
 		bottom: 100%;
 	}
-	.dl-quiet {
-		opacity: 0.3;
+	/* The controls stand back; the time and the stop's name stay readable. */
+	.dl-quiet .dl-buttons,
+	.dl-quiet .dl-line > svg,
+	.dl-quiet .dl-stop {
+		opacity: 0.35;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.dl-player {
 			transition: none;
 		}
-		.dl-quiet {
+		.dl-quiet .dl-buttons,
+		.dl-quiet .dl-line > svg,
+		.dl-quiet .dl-stop {
 			opacity: 1;
 		}
 	}
