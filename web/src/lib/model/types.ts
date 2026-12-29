@@ -31,8 +31,16 @@ export interface Params {
 	size?: Point;
 	stretch?: Span;
 	squash?: number;
-	// loft
-	stations?: Station[] | number[];
+	// loft, and the upright hull of `plan_loft`
+	stations?: Station[] | PlanStation[] | number[];
+	// plan loft
+	outline?: Span[];
+	samples?: number;
+	step?: number;
+	facets?: [number, number, number, number][];
+	soften?: number;
+	recesses?: Recess[];
+	skin?: { x?: Span; y?: Span; z?: Span; lift?: number };
 	round_half_width?: number;
 	smooth?: boolean;
 	// sphere slice, band and strap
@@ -70,6 +78,7 @@ export interface Params {
 	bar?: number;
 	thick?: number;
 	sides?: number;
+	sharp?: boolean;
 	points?: [number, number, number, number, number, number][];
 	circle?: { count: number; radius: number; squash?: number };
 	collar_diameter?: number;
@@ -89,6 +98,28 @@ export interface Station {
 	half: number;
 	top: number;
 	bottom: number;
+}
+
+/** One height of a `plan_loft` hull: its after and forward ends and its half width. */
+export interface PlanStation {
+	y: number;
+	aft: number;
+	fore: number;
+	half: number;
+}
+
+/** A place where a `plan_loft` surface is drawn back to a flat floor. */
+export interface Recess {
+	axis?: 'x' | 'z';
+	x?: Span;
+	y?: Span;
+	z?: Span;
+	floor?: number;
+	round?: number;
+	// A hollow: its rim as [z, y] points, the centre and the share of the way that is flat.
+	outline?: Span[];
+	centre?: Span;
+	inner?: number;
 }
 
 export interface Element {
@@ -114,6 +145,7 @@ export type Shape =
 	| 'limb'
 	| 'compound'
 	| 'loft'
+	| 'plan_loft'
 	| 'plate'
 	| 'tower'
 	| 'propeller'
@@ -199,6 +231,9 @@ export interface Finish {
 	inside_colour?: string;
 	list_coloured?: boolean;
 	physical?: Record<string, number>;
+	// A clear cover or a pane: how much of it hides what is behind, and whether it stands in the
+	// way of what is drawn after it.
+	see_through?: { opacity: number; writes_depth: boolean };
 }
 
 export interface PaintScheme {

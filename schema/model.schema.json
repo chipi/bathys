@@ -144,6 +144,15 @@
           "scheme": { "$ref": "bathys:common#/$defs/slug" },
           "inside_colour": { "$ref": "#/$defs/colour" },
           "list_coloured": { "type": "boolean" },
+          "see_through": {
+            "type": "object",
+            "required": ["opacity", "writes_depth"],
+            "additionalProperties": false,
+            "properties": {
+              "opacity": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+              "writes_depth": { "type": "boolean" }
+            }
+          },
           "physical": {
             "type": "object",
             "additionalProperties": false,
@@ -440,7 +449,7 @@
           "shape": {
             "enum": [
               "lathe", "dome", "sphere_joint", "grating", "bolts", "cylinder", "cone", "sphere_slice", "sphere_band",
-              "box", "torus", "limb", "compound", "loft", "plate", "tower", "propeller", "tube", "bulkhead",
+              "box", "torus", "limb", "compound", "loft", "plan_loft", "plate", "tower", "propeller", "tube", "bulkhead",
               "sphere_strap", "line", "paint"
             ]
           },
