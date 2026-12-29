@@ -1,0 +1,36 @@
+{
+	"id": "test-dugong",
+	"name": "Test Sea Cow",
+	"kind": "sea-cow",
+	"curio": "A made-up curiosity about Test Sea Cow.",
+	"lede": "A made-up dugong beside an eddy.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [],
+	"type": "Dugong",
+	"scientific_name": {
+		"value": "Probatusiren placidus",
+		"sources": [
+			"s1"
+		]
+	}
+}

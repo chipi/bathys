@@ -2,6 +2,7 @@ const circle = (x: number, y: number, r: number) =>
 	`M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
 
 const globe = `${circle(24, 24, 16)}M8 24h32M24 8c-7 6-7 26 0 32M24 8c7 6 7 26 0 32`;
+const links = `${circle(12, 14, 4)}${circle(36, 14, 4)}${circle(24, 36, 4)}M15 16l7 16M33 16l-7 16M16 14h16`;
 const pin = `M24 6a12 12 0 0 1 12 12c0 9-12 24-12 24S12 27 12 18A12 12 0 0 1 24 6z${circle(24, 18, 4)}`;
 
 // Line drawings on a 48 by 48 grid, one per kind of thing, for where a list has no picture.
@@ -19,6 +20,7 @@ export const ICONS: Record<string, string> = {
 	gov: 'M6 20l18-10 18 10zM10 20v16M18 20v16M30 20v16M38 20v16M6 38h36',
 	inst: 'M6 20l18-8 18 8-18 8zM14 24v10c6 4 14 4 20 0V24',
 	found: 'M24 40s-14-8-14-19a8 8 0 0 1 14-5 8 8 0 0 1 14 5c0 11-14 19-14 19z',
-	net: `${circle(12, 14, 4)}${circle(36, 14, 4)}${circle(24, 36, 4)}M15 16l7 16M33 16l-7 16M16 14h16`,
+	net: links,
+	community: links,
 	pin
 };

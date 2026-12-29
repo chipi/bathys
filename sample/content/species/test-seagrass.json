@@ -1,0 +1,36 @@
+{
+	"id": "test-seagrass",
+	"name": "Test Seagrass",
+	"kind": "plant",
+	"curio": "A made-up curiosity about Test Seagrass.",
+	"lede": "A made-up seagrass beside an eddy.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [],
+	"type": "Seagrass",
+	"scientific_name": {
+		"value": "Probata marina",
+		"sources": [
+			"s1"
+		]
+	}
+}

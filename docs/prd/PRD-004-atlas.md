@@ -1,6 +1,6 @@
 # PRD-004 — Atlas
 
-> **Status** · Draft v0.5 · 2026-12-28  
+> **Status** · Draft v0.6 · 2026-12-29  
 > **Sources** · BA-02 §6, ADR-006, ADR-009, ADR-011, UXS-001, UXS-002, the owner's decisions D3, D5, D6, D11, D16,
 > D17, D19, D38 to D42, D48, D62, D263, the mock-up (`web/mockup/atlas.html`, the five catalogues, `migration.html`, `place.html`)  
 > **Audiences** · curious-non-specialist, diver, student-researcher (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher)  
@@ -63,7 +63,7 @@ runs about two thousand words with diagrams, quotations and photographs, and end
 The first six of these are written alongside the first six stories and read side by side with them, before anyone
 decides whether the two stay separate forms.
 
-Species are cards for the animals that an article, a place or a story names, written and reviewed one by one. The
+Species are cards for the animals, plants and seaweeds that an article, a place or a story names, written and reviewed one by one. The
 animals themselves, and groups of animals, live in the Atlas; how something works lives in Science. "Blue whale" is
 here, "How whales dive deep" is there. A reader who presses a group tile of the species catalogue, fish, sharks, whales
 or reptiles, meets a short illustrated introduction to the group above its cards: what the group is, what its members
@@ -126,6 +126,7 @@ entries it has.
 
 ## Changelog
 
+- v0.6 · 2026-12-29 · A species card may be a plant or a seaweed as well as an animal.
 - v0.5 · 2026-12-28 · A person may be named as the operator, with no entry of their own (D263).
 - v0.4 · 2026-12-25 · The animals and groups of animals live in the Atlas, with a short illustrated introduction per
   group tile (a proposal of the scope note); entries and science articles link to each other (D62).

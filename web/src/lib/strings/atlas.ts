@@ -91,16 +91,20 @@ export const atlas = {
 			name: 'Species',
 			one: 'Species',
 			noun: 'species',
-			intro: 'The animals the feature articles follow, in photographs and in our own drawings.',
+			intro:
+				'The animals, plants and seaweeds the feature articles follow, in photographs and in our own drawings.',
 			subkinds: {
 				fish: ['Fish', 'fish'],
 				shark: ['Sharks', 'shark'],
 				ray: ['Rays', 'ray'],
 				whale: ['Whales', 'whale'],
 				seal: ['Seals and sea lions', 'seal or sea lion'],
+				'sea-cow': ['Sea cows', 'sea cow'],
 				bird: ['Seabirds', 'seabird'],
 				reptile: ['Reptiles', 'reptile'],
-				invertebrate: ['Invertebrates', 'invertebrate']
+				invertebrate: ['Invertebrates', 'invertebrate'],
+				plant: ['Plants', 'plant'],
+				alga: ['Seaweeds', 'seaweed']
 			}
 		},
 		asset: {
@@ -135,14 +139,15 @@ export const atlas = {
 			one: 'Organization',
 			noun: 'organizations',
 			intro:
-				'Who studies the ocean: the United Nations bodies that coordinate it, the national agencies, the institutes and universities, the foundations, and the networks that join them.',
+				'Who studies the ocean: the United Nations bodies that coordinate it, the national agencies, the institutes and universities, the foundations, the networks that join them, and the bodies that represent peoples and communities.',
 			subkinds: {
 				igo: ['Intergovernmental', 'Intergovernmental body'],
 				gov: ['Government', 'Government agency'],
 				inst: ['Institutes and universities', 'Institute'],
 				found: ['Foundations and non-profits', 'Foundation or non-profit'],
 				net: ['Networks', 'Network'],
-				co: ['Companies', 'Company']
+				co: ['Companies', 'Company'],
+				community: ['Community bodies', 'Community body']
 			}
 		}
 	},

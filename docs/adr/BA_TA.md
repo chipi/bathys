@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.62 · 2026-12-29  
+> **Status** · v0.63 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -1223,7 +1223,8 @@ As built (`organization.schema.json`; 24 files). Every organization that
 operates has a file, a partnership included (D40); one operator key, `uaf`, has none
 (O98). A mission run jointly by many countries names no operator and says why
 (D82, D85). The mock-up's repeated "Kind" fact is not carried (D104). `kind` is
-`igo`, `gov`, `inst`, `found`, `net` or `co`; a value for a person is not
+`igo`, `gov`, `inst`, `found`, `net`, `co` or `community` (a body that
+represents a people or a community); a value for a person is not
 decided (RFC-004). Assets state `operated_by` and missions `run_by` or
 `no_operator`; the organization's side is derived. A person who ran an asset or a
 mission is named on the entry instead, in `person_operators`: one or more of
@@ -1234,8 +1235,8 @@ page or register row (D263).
 
 As built (`species.schema.json`; 7 files). Curated cards only: one for each
 species an article, place or story names. `kind` is `fish`, `shark`, `ray`,
-`whale`, `seal`, `bird`, `reptile` or `invertebrate`. `scientific_name` carries its own sources and is shown beside the
-animal's name (D53); each of the seven names a source. A
+`whale`, `seal`, `sea-cow`, `bird`, `reptile`, `invertebrate`, `plant` or `alga`. `scientific_name` carries its own
+sources and is shown beside the common name (D53); each of the seven names a source. A
 species keeps its own copy of the facts it shares with a place, with their
 sources (D101), and states `lives_at` to a place. Its feature articles are
 derived from the article's `about`.
@@ -2035,6 +2036,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.63 · 2026-12-29 · §contracts/data-dictionary: a species may be of kind `plant`, `alga` or `sea-cow`, and an
+  organization of kind `community`.
 - v0.62 · 2026-12-29 · ADR-026: §contracts/curated-files gains the `maps` field of a place and a mission, and `alt`,
   `map`, `marks` and `region_only` of a picture record (ADR-026).
 - v0.61 · 2026-12-28 · §contracts/data-dictionary: a species may be of kind `invertebrate` (krill, squid, corals),

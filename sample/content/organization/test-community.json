@@ -1,0 +1,34 @@
+{
+	"id": "test-community",
+	"name": "Test Community of the Shore",
+	"kind": "community",
+	"curio": "A made-up curiosity about Test Community of the Shore.",
+	"lede": "A made-up community body that watches an eddy.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [],
+	"type": "Community body",
+	"status": "active",
+	"years": "1950–",
+	"colour": "#6fb7ff",
+	"short": "TCSh"
+}

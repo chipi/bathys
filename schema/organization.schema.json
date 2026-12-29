@@ -5,7 +5,7 @@
   "allOf": [{"$ref": "bathys:entry"}],
   "required": ["type", "status", "years", "colour"],
   "properties": {
-    "kind": { "enum": ["igo", "gov", "inst", "found", "net", "co"] },
+    "kind": { "enum": ["igo", "gov", "inst", "found", "net", "co", "community"] },
     "type": { "$ref": "bathys:common#/$defs/text" },
     "status": { "enum": ["active", "historic"] },
     "years": { "type": "string" },

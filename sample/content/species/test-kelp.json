@@ -1,0 +1,36 @@
+{
+	"id": "test-kelp",
+	"name": "Test Kelp",
+	"kind": "alga",
+	"curio": "A made-up curiosity about Test Kelp.",
+	"lede": "A made-up kelp beside an eddy.",
+	"facts": [
+		{
+			"key": "depth",
+			"label": "Depth",
+			"value": "30 m",
+			"sources": [
+				"s1"
+			]
+		}
+	],
+	"card": [
+		"depth"
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/page",
+			"kind": "report"
+		}
+	],
+	"relations": [],
+	"type": "Kelp",
+	"scientific_name": {
+		"value": "Probalga longa",
+		"sources": [
+			"s1"
+		]
+	}
+}
