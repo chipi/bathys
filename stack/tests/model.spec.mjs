@@ -205,6 +205,9 @@ for (const model of models) {
       const button = page.getByRole('button', { name: preset.label, exact: true });
       await button.focus();
       await page.keyboard.press('Enter');
+      // Drawn in software, the largest craft's first picture can still be on its way after the model
+      // says it is ready, and holds the next frame for some 14 s: nothing that asks the page answers.
+      await frames(page);
       await expect(button).toHaveAttribute('aria-pressed', 'true');
     }
 
