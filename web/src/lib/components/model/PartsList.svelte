@@ -10,15 +10,17 @@
 	}
 
 	let { systems, selected = null, onshow }: Props = $props();
+
+	// Opens the chosen part's system and never closes one the reader opened.
+	const openFor = (holds: boolean) => (node: HTMLDetailsElement) => {
+		if (holds) node.open = true;
+	};
 </script>
 
 <section class="mv-parts" aria-labelledby="parts-heading">
 	<h2 id="parts-heading">{words.parts.heading}</h2>
 	{#each systems as system (system.name)}
-		<details
-			class="mv-system"
-			open={system.parts.some((part) => part.id === selected) || undefined}
-		>
+		<details class="mv-system" {@attach openFor(system.parts.some((part) => part.id === selected))}>
 			<summary>{words.parts.system(system.name, system.parts.length)}</summary>
 			<ul>
 				{#each system.parts as part (part.id)}
@@ -38,7 +40,7 @@
 						{#if onshow && part.modelled}
 							<button
 								type="button"
-								aria-pressed={part.id === selected}
+								aria-current={part.id === selected}
 								aria-label={words.parts.showName(part.name)}
 								onclick={() => onshow(part.id)}
 							>
@@ -137,7 +139,7 @@
 		min-block-size: 36px;
 		cursor: pointer;
 	}
-	button[aria-pressed='true'] {
+	button[aria-current='true'] {
 		border-color: var(--accent);
 		color: var(--accent);
 	}

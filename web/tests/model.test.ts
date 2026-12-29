@@ -1,15 +1,18 @@
-// The craft models of whatever content is there, without a graphics card: every shape builds, the
-// scene keeps to its triangle budget, the code names no craft, and the post-build check sees a fault.
+// The craft models of whatever content is there, without a graphics card: every shape builds, no
+// frame can draw more than its limits, the code names no craft, and the post-build check sees a fault.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { REPO } from '#roots';
 import { buildCopies, halfOf, type ShapedPart } from '#lib/model/scene/geometry.ts';
+import { PASSES_AT_MOST } from '#lib/model/scene/plan.ts';
 import type { ModelFile } from '#lib/model/types.ts';
-import { chunkFaults } from '../scripts/model-chunks.mjs';
+import { chunkFaults, listed } from '../scripts/model-chunks.mjs';
+import { partsListWanted } from '../scripts/model-settings.mjs';
 import { all } from './body';
 
-const TRIANGLES = 800_000;
+// What any one frame may cost, every pass of it (RFC-021).
+const LIMITS = { calls: 1000, triangles: 800_000 };
 // No model at all is a pass: the content may hold none yet.
 const models = all<ModelFile>('model');
 
@@ -18,27 +21,77 @@ const shaped = (
 ): part is ModelFile['parts'][number] & ShapedPart =>
 	part.modelled && !!part.shape && part.shape !== 'paint';
 
+interface Cost {
+	calls: number;
+	triangles: number;
+}
+
+const add = (to: Cost, calls: number, triangles: number) => {
+	to.calls += calls;
+	to.triangles += triangles;
+};
+
+/**
+ * The most one frame can draw, counted from the model: the craft as often as the dearest frame of
+ * the viewer's plan draws it, and everything the viewer hangs on it. Nothing is taken to be out of
+ * view. The browser spec counts the same at the graphics context.
+ */
+function dearestFrame(model: ModelFile): Cost {
+	const scene: Cost = { calls: 0, triangles: 0 };
+	const meshes = new Map<string, Cost>();
+	for (const part of model.parts.filter(shaped)) {
+		const halved = model.halves?.parts.includes(part.id);
+		const copies = buildCopies(part, model.parts).flatMap(({ geometry }) =>
+			halved ? [halfOf(geometry, 1), halfOf(geometry, -1)] : [geometry]
+		);
+		expect(copies.length, `${model.id}/${part.id}`).toBeGreaterThan(0);
+		const own: Cost = { calls: 0, triangles: 0 };
+		for (const geometry of copies) {
+			const { position } = geometry.attributes;
+			expect(position.count, `${model.id}/${part.id}`).toBeGreaterThan(0);
+			expect(Array.from(position.array).every(Number.isFinite), `${model.id}/${part.id}`).toBe(
+				true
+			);
+			add(own, 1, (geometry.index?.count ?? position.count) / 3);
+			// A lamp's lens is a disc of its own on each copy.
+			if (part.lamp) add(own, 1, 32);
+		}
+		meshes.set(part.id, own);
+		add(scene, own.calls, own.triangles);
+	}
+	// Lettering is seen through and two-sided, so it is drawn twice: a flat sheet of two triangles,
+	// or one of 16 by 16 squares bent to a surface.
+	for (const decal of model.decals ?? []) add(scene, 2, 2 * (decal.surface ? 512 : 2));
+	// The floor and the contact shadow's plane.
+	add(scene, 2, 4);
+
+	// A shell drawn through, around a chosen part, is seen through and two-sided: drawn once more.
+	const ghost: Cost = { calls: 0, triangles: 0 };
+	for (const members of Object.values(model.shells ?? {})) {
+		const through: Cost = { calls: 0, triangles: 0 };
+		for (const id of members) {
+			const own = meshes.get(id);
+			if (own) add(through, own.calls, own.triangles);
+		}
+		ghost.calls = Math.max(ghost.calls, through.calls);
+		ghost.triangles = Math.max(ghost.triangles, through.triangles);
+	}
+	// And the flat passes of a frame: the shade, its laying, and the contact shadow's four blurs.
+	return {
+		calls: PASSES_AT_MOST * scene.calls + ghost.calls + 6,
+		triangles: PASSES_AT_MOST * scene.triangles + ghost.triangles + 12
+	};
+}
+
 describe('the geometry of every model', () => {
-	it('builds each drawn part, and keeps the scene to its triangles', () => {
+	it('builds each drawn part, and no frame can pass its limits', () => {
 		for (const model of models) {
-			let triangles = 0;
-			for (const part of model.parts.filter(shaped)) {
-				const halved = model.halves?.parts.includes(part.id);
-				const copies = buildCopies(part, model.parts).flatMap(({ geometry }) =>
-					halved ? [halfOf(geometry, 1), halfOf(geometry, -1)] : [geometry]
-				);
-				expect(copies.length, `${model.id}/${part.id}`).toBeGreaterThan(0);
-				for (const geometry of copies) {
-					const { position } = geometry.attributes;
-					expect(position.count, `${model.id}/${part.id}`).toBeGreaterThan(0);
-					expect(Array.from(position.array).every(Number.isFinite), `${model.id}/${part.id}`).toBe(
-						true
-					);
-					triangles += (geometry.index?.count ?? position.count) / 3;
-				}
-			}
-			console.log(`model ${model.id}: ${triangles} triangles in the scene, limit ${TRIANGLES}`);
-			expect(triangles, model.id).toBeLessThanOrEqual(TRIANGLES);
+			const { calls, triangles } = dearestFrame(model);
+			console.log(
+				`model ${model.id}: a frame draws at most ${calls} calls, ${triangles} triangles`
+			);
+			expect(calls, model.id).toBeLessThanOrEqual(LIMITS.calls);
+			expect(triangles, model.id).toBeLessThanOrEqual(LIMITS.triangles);
 		}
 	}, 120_000);
 });
@@ -122,5 +175,28 @@ describe('the post-build check of a model page', () => {
 
 	it('fails code over its limit', () => {
 		expect(faults(manifest(), 10)).toContain('bytes gzipped');
+	});
+});
+
+describe('the writer’s parts list', () => {
+	it('is built only when asked for, and never into a release', () => {
+		expect(partsListWanted({})).toBe(false);
+		expect(partsListWanted({ BATHYS_RELEASE: '1' })).toBe(false);
+		expect(partsListWanted({ BATHYS_MODEL_PARTS: '1' })).toBe(true);
+		expect(partsListWanted({ BATHYS_MODEL_PARTS: '1', BATHYS_RELEASE: '1' })).toBe(false);
+	});
+
+	it('is found by the post-build check in any file that holds it', () => {
+		const files: Record<string, string> = { 'a.html': '<section class="mv-parts">', 'b.js': 'x' };
+
+		expect(listed(Object.keys(files), (file) => Buffer.from(files[file]))).toEqual(['a.html']);
+	});
+});
+
+describe('Three.js’s notice', () => {
+	it('is served beside the code, word for word', () => {
+		const read = (...path: string[]) => readFileSync(join(REPO, 'web', ...path), 'utf8');
+
+		expect(read('static', 'licences', 'three.txt')).toBe(read('node_modules', 'three', 'LICENSE'));
 	});
 });

@@ -68,7 +68,10 @@ export const data = {
 			coast: 'Natural Earth',
 			software: 'The Globe is drawn by CesiumJS, under the',
 			licence: 'Apache License 2.0',
-			licenceUrl: 'https://github.com/CesiumGS/cesium/blob/main/LICENSE.md'
+			licenceUrl: 'https://github.com/CesiumGS/cesium/blob/main/LICENSE.md',
+			models: 'The craft models are drawn by Three.js, under the',
+			modelsLicence: 'MIT License',
+			modelsLicenceUrl: 'https://github.com/mrdoob/three.js/blob/r164/LICENSE'
 		},
 		wording: {
 			heading: 'Words and sources',

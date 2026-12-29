@@ -6,12 +6,22 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
+import { partsListWanted } from './model-settings.mjs';
 
 export const LIMITS = { code: 250 * 1024, data: 100 * 1024 };
 const VIEWER = 'src/lib/model/scene/index.ts';
 // What Three.js leaves in a built chunk, and what the stage component does.
 const ENGINE = '__THREE__';
 const STAGE = 'mv-stage';
+// The class of the writer's parts list.
+const PARTS_LIST = 'mv-parts';
+
+/**
+ * The files that hold the parts list's markup or styles.
+ * @param {string[]} files
+ * @param {(file: string) => Buffer} read
+ */
+export const listed = (files, read) => files.filter((file) => read(file).includes(PARTS_LIST));
 
 /**
  * @typedef {{ file: string, src?: string, isEntry?: boolean, isDynamicEntry?: boolean,
@@ -74,6 +84,16 @@ export function checkModels() {
 	const data = fileURLToPath(new URL('../build/model', import.meta.url));
 	const manifest = JSON.parse(readFileSync(join(client, '.vite/manifest.json'), 'utf8'));
 	const { faults, code } = chunkFaults(manifest, (file) => readFileSync(join(client, file)));
+	// Unasked, no build holds the writer's parts list: not its code, its styles or a page.
+	if (!partsListWanted(process.env)) {
+		const build = fileURLToPath(new URL('../build', import.meta.url));
+		const made = readdirSync(build, { recursive: true, encoding: 'utf8' }).filter((file) =>
+			/\.(js|css|html)$/.test(file)
+		);
+		for (const file of listed(made, (name) => readFileSync(join(build, name)))) {
+			faults.push(`${file} holds the parts list, which this build was not asked for`);
+		}
+	}
 	const files = existsSync(data) ? readdirSync(data).filter((file) => file.endsWith('.json')) : [];
 	const sizes = files.map((file) => {
 		const size = gzipSync(readFileSync(join(data, file)), { level: 9 }).length;

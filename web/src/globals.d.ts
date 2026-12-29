@@ -1,4 +1,6 @@
 declare const __BATHYS_RELEASE__: boolean;
+// The writer's list of a craft model's parts: scripts/model-settings.mjs.
+declare const __BATHYS_MODEL_PARTS__: boolean;
 // The site's own origin, or empty: scripts/site-settings.mjs.
 declare const __BATHYS_SITE_URL__: string;
 // Where a reader writes to, or empty: lib/contact.ts.

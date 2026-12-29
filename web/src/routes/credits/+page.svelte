@@ -32,6 +32,11 @@
 				{text.thanks.software}
 				<Out href={text.thanks.licenceUrl} text={text.thanks.licence} />.
 			</p>
+			<!-- The notice travels with the code too: static/licences/three.txt is served beside it. -->
+			<p>
+				{text.thanks.models}
+				<Out href={text.thanks.modelsLicenceUrl} text={text.thanks.modelsLicence} />.
+			</p>
 			<p><b>{text.thanks.pictures}</b> {data.thanks.pictures.join(' · ')}.</p>
 		</div>
 		<div class="pv-thanks">

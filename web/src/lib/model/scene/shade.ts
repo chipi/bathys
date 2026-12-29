@@ -148,12 +148,11 @@ export function createShade(stage: Stage) {
 	}
 
 	return {
-		// Call straight after the picture is drawn, with the camera it was drawn with.
-		render(camera: THREE.PerspectiveCamera) {
+		// Works out the shade for this camera, where it is not worked out already: one depth pass.
+		prepare(camera: THREE.PerspectiveCamera) {
 			renderer.getDrawingBufferSize(size);
 			const [w, h] = [Math.ceil(size.x / 2), Math.ceil(size.y / 2)];
 			const key = `${w} ${h} ${stage.version} ${camera.matrixWorld.elements.map((v) => v.toFixed(5))} ${camera.projectionMatrix.elements.map((v) => v.toFixed(5))}`;
-			const auto = renderer.autoClear;
 			if (key !== seen) {
 				seen = key;
 				depth.setSize(w, h);
@@ -173,12 +172,19 @@ export function createShade(stage: Stage) {
 				occlude.material.uniforms.texel.value.set(1 / w, 1 / h);
 				occlude.draw(renderer, shaded);
 				lay.material.uniforms.texel.value.set(1 / w, 1 / h);
+				// The picture is drawn next, to the screen.
+				renderer.setRenderTarget(null);
 			}
+		},
+		// Call straight after the picture is drawn.
+		lay() {
+			const auto = renderer.autoClear;
 			renderer.autoClear = false;
 			lay.draw(renderer, null);
 			renderer.autoClear = auto;
 		},
 		dispose() {
+			QUAD.dispose();
 			depth.depthTexture?.dispose();
 			depth.dispose();
 			shaded.dispose();
@@ -279,8 +285,10 @@ export function createContactShadow(stage: Stage, data: SceneData) {
 
 	return {
 		update() {
-			if (!mesh.visible || seen === stage.version) return;
+			// Whether it is shown or not: it is made in a frame of its own, never beside the others.
+			if (seen === stage.version) return false;
 			seen = stage.version;
+			const shown = mesh.visible;
 			const hidden: THREE.Object3D[] = [];
 			scene.traverseVisible((o) => {
 				if (o === floor || o === mesh || seeThrough(o)) hidden.push(o);
@@ -309,6 +317,11 @@ export function createContactShadow(stage: Stage, data: SceneData) {
 			renderer.setClearColor(colour, alpha);
 			scene.background = background;
 			for (const o of hidden) o.visible = true;
+			mesh.visible = shown;
+			return true;
+		},
+		get stale() {
+			return seen !== stage.version;
 		},
 		dispose() {
 			first.dispose();

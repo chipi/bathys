@@ -17,6 +17,11 @@
 		ready?: boolean;
 		// The card of the chosen part.
 		card?: Snippet;
+		// Every part's id, in the order the keyboard steps through them.
+		order: string[];
+		// What is read out when a part is chosen.
+		announce: string;
+		onclose: () => void;
 	}
 
 	let {
@@ -28,7 +33,10 @@
 		legend,
 		selected = $bindable(),
 		ready = $bindable(false),
-		card
+		card,
+		order,
+		announce,
+		onclose
 	}: Props = $props();
 
 	let phase = $state<'still' | 'loading' | 'ready' | 'failed'>('still');
@@ -36,6 +44,7 @@
 	let tint = $state(false);
 	let preset = $state<string>();
 	let host = $state<HTMLElement>();
+	let stage = $state<HTMLElement>();
 	let viewer = $state.raw<Viewer>();
 
 	function fail() {
@@ -71,10 +80,12 @@
 				reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
 				small: matchMedia('(pointer: coarse), (max-width: 599px), (max-height: 599px)').matches,
 				onSelect: (id) => (selected = id),
-				onFail: fail
+				onFail: fail,
+				onReady: () => {
+					preset = presets[0]?.id;
+					phase = 'ready';
+				}
 			});
-			preset = presets[0]?.id;
-			phase = 'ready';
 		};
 		start().catch((error: unknown) => {
 			if (gone) return;
@@ -97,6 +108,29 @@
 		viewer?.tint(tint);
 	});
 
+	export function focus() {
+		stage?.focus();
+	}
+
+	function onkeys(event: KeyboardEvent) {
+		if (phase !== 'ready' || event.altKey || event.ctrlKey || event.metaKey) return;
+		const at = order.indexOf(selected ?? '');
+		const last = order.length - 1;
+		const next = at >= last ? 0 : at + 1;
+		const previous = at <= 0 ? last : at - 1;
+		const to: Record<string, number> = {
+			ArrowRight: next,
+			ArrowDown: next,
+			ArrowLeft: previous,
+			ArrowUp: previous,
+			Home: 0,
+			End: last
+		};
+		if (!(event.key in to)) return;
+		event.preventDefault();
+		selected = order[to[event.key]];
+	}
+
 	function show(id: string) {
 		preset = id;
 		selected = null;
@@ -106,32 +140,41 @@
 
 <svelte:document
 	onkeydown={(event) => {
-		if (event.key === 'Escape' && selected && !event.defaultPrevented) selected = null;
+		if (event.key !== 'Escape' || !selected || event.defaultPrevented) return;
+		event.preventDefault();
+		onclose();
 	}}
 />
 
 <div class="mv-area">
 	<div class={['mv-view', card && 'mv-with-card']}>
-		<div class="mv-stage" data-state={phase}>
+		<!-- Once drawn, the stage takes the keys that step through its parts. -->
+		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+		<div
+			class="mv-stage"
+			data-state={phase}
+			bind:this={stage}
+			role={phase === 'ready' ? 'application' : 'group'}
+			tabindex={phase === 'ready' ? 0 : undefined}
+			aria-label={words.stageLabel(name)}
+			aria-describedby={phase === 'ready' ? 'mv-keys' : undefined}
+			onkeydown={onkeys}
+		>
 			{#if still}
 				<img class="mv-still" src={still.src} alt={still.alt} />
 			{/if}
-			<div
-				class="mv-host"
-				bind:this={host}
-				role="img"
-				aria-label={words.stageLabel(name)}
-				aria-hidden={phase !== 'ready'}
-			></div>
+			<div class="mv-host" bind:this={host}></div>
 		</div>
 		{@render card?.()}
 	</div>
+	<p class="vh" aria-live="polite" data-announce>{announce}</p>
 
 	<p class="mv-state" role="status">
 		{#if phase === 'loading'}{words.loading}{:else if phase === 'ready'}{line}{:else}{trouble}{/if}
 	</p>
 
 	{#if phase === 'ready'}
+		<p class="mv-keys" id="mv-keys">{words.keys}</p>
 		<div class="mv-bar">
 			<div role="group" aria-label={words.camera}>
 				{#each presets as one (one.id)}
@@ -203,6 +246,10 @@
 	.mv-state {
 		color: var(--muted);
 		min-block-size: 1.55em;
+	}
+	.mv-keys {
+		color: var(--muted);
+		font-size: 0.8rem;
 	}
 	.mv-credit {
 		color: var(--muted);

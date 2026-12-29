@@ -1,4 +1,6 @@
 <script lang="ts">
+	// Replaced when the site is built (src/globals.d.ts).
+	/* global __BATHYS_MODEL_PARTS__ */
 	import ModelAbout from '#lib/components/model/ModelAbout.svelte';
 	import ModelStage from '#lib/components/model/ModelStage.svelte';
 	import PartCard from '#lib/components/model/PartCard.svelte';
@@ -13,12 +15,30 @@
 	const view = $derived(data.view);
 
 	let selected = $state<string | null>(null);
+	let stage = $state<ReturnType<typeof ModelStage>>();
 	let drawn = $state<HTMLElement>();
-	// What had the focus before the card was opened from the list, so that closing gives it back.
+	// Who opened the card from the writer's list, so that closing gives the focus back.
 	let from: HTMLElement | null = null;
-	const part = $derived(
-		view.systems.flatMap((system) => system.parts).find((one) => one.id === selected)
+	const parts = $derived(view.systems.flatMap((system) => system.parts));
+	const part = $derived(parts.find((one) => one.id === selected));
+	const announce = $derived(
+		part
+			? words.announce(
+					part.name,
+					parts.indexOf(part) + 1,
+					parts.length,
+					words.confidence[part.confidence],
+					part.size,
+					part.does
+				)
+			: ''
 	);
+
+	// Another craft's page keeps nothing chosen.
+	$effect(() => {
+		void view.id;
+		selected = null;
+	});
 
 	function show(id: string) {
 		from = document.activeElement as HTMLElement;
@@ -29,11 +49,12 @@
 
 	function close() {
 		selected = null;
-		from?.focus();
+		if (from?.isConnected) from.focus();
+		else stage?.focus();
 		from = null;
 	}
 
-	// The list offers to show a part only once there is a model to show it on.
+	// The writer's list offers to show a part only once there is a model to show it on.
 	let ready = $state(false);
 </script>
 
@@ -58,6 +79,10 @@
 	<div bind:this={drawn} class="mv-drawn">
 		{#key view.id}
 			<ModelStage
+				bind:this={stage}
+				order={parts.map((one) => one.id)}
+				{announce}
+				onclose={close}
 				name={view.name}
 				line={view.line}
 				still={view.still}
@@ -75,7 +100,9 @@
 		<PartCard part={part!} onclose={close} />
 	{/snippet}
 
-	<PartsList systems={view.systems} {selected} onshow={ready ? show : undefined} />
+	{#if __BATHYS_MODEL_PARTS__}
+		<PartsList systems={view.systems} {selected} onshow={ready ? show : undefined} />
+	{/if}
 	<ModelAbout
 		title={view.aboutTitle}
 		paragraphs={view.about}

@@ -6,17 +6,27 @@ export const model = {
 	trail: 'Model',
 	listName: (name: string) => `${name}, the model`,
 	stageLabel: (name: string) => `The model of ${name}. Drag to turn it.`,
-	loading: 'Building the model from its parts list.',
-	failed: 'The model could not be drawn here. The picture and the parts list stand.',
+	loading: 'Building the model.',
+	failed: 'The model could not be drawn here. The picture and the text stand.',
 	noWebgl:
-		'This browser cannot draw the model: WebGL 2 is not there. The picture and the parts list stand.',
+		'This browser cannot draw the model: WebGL 2 is not there. The picture and the text stand.',
+	keys: 'With the model in focus, the arrow keys step through its parts, Home and End go to the first and last, and Escape closes the card.',
+	announce: (
+		name: string,
+		at: number,
+		of: number,
+		confidence: string,
+		size: string,
+		does: string
+	) => `${name}, part ${at} of ${of}. ${confidence}. ${size}. ${does}`,
 	camera: 'Camera',
 	tint: 'Colour by confidence',
 	legend: 'How each part is known',
-	legendCount: (word: string, parts: number) => `${word} (${parts} parts)`,
+	legendCount: (word: string, parts: number) =>
+		`${word} (${parts} ${parts === 1 ? 'part' : 'parts'})`,
 	confidence: {
 		measured: 'measured',
-		maker: 'maker’s figure',
+		maker: 'published figure',
 		drawn: 'drawn from a plan',
 		seen: 'seen in photographs',
 		unknown: 'not documented'
@@ -29,7 +39,7 @@ export const model = {
 		counted: (name: string, count: number) => `${name} (${count})`,
 		notDrawn: 'not drawn',
 		show: 'Show on the model',
-		showName: (name: string) => `Show ${name} on the model`,
+		showName: (name: string) => `Show on the model: ${name}`,
 		size: 'Size',
 		confidence: 'Confidence',
 		sources: 'Sources'

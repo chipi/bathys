@@ -5,6 +5,7 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { createReadStream } from 'node:fs';
 import { join, normalize, resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
+import { partsListWanted } from './scripts/model-settings.mjs';
 import { reportSettings } from './scripts/report-settings.mjs';
 import { contentDir, releaseRefusal, reportRoots } from './scripts/roots.mjs';
 import { siteSettings } from './scripts/site-settings.mjs';
@@ -44,6 +45,7 @@ const releaseGuard: Plugin = {
 export default defineConfig({
 	define: {
 		__BATHYS_RELEASE__: JSON.stringify(process.env.BATHYS_RELEASE === '1'),
+		__BATHYS_MODEL_PARTS__: JSON.stringify(partsListWanted(process.env)),
 		...reportSettings(),
 		...siteSettings()
 	},

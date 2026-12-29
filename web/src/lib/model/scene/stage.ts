@@ -91,9 +91,6 @@ export function createStage(data: SceneData, options: { small: boolean; reducedM
 	renderer.shadowMap.enabled = true;
 	renderer.shadowMap.type = small ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 	renderer.shadowMap.autoUpdate = false;
-	// The frame's draw calls are summed over every pass of it.
-	renderer.info.autoReset = false;
-
 	const scene = new THREE.Scene();
 	const studioRoom = environment(renderer, DARK);
 	let paleRoom: ReturnType<typeof environment> | null = null;
@@ -173,15 +170,19 @@ export function createStage(data: SceneData, options: { small: boolean; reducedM
 		get moving() {
 			return !!tween;
 		},
-		shadows() {
-			renderer.shadowMap.needsUpdate = true;
+		// What stands where has changed: whatever is worked out once from it is stale.
+		changed() {
 			stage.version++;
+		},
+		/** The shape the camera sees, without touching the picture on the screen. */
+		aim(width: number, height: number) {
+			camera.aspect = width / height;
+			camera.updateProjectionMatrix();
 		},
 		resize(width: number, height: number) {
 			size.set(width, height);
 			renderer.setSize(width, height, false);
-			camera.aspect = width / height;
-			camera.updateProjectionMatrix();
+			stage.aim(width, height);
 		},
 		// Gives up pixels, not content, when the machine cannot keep up.
 		lower() {
@@ -285,8 +286,9 @@ export function createStage(data: SceneData, options: { small: boolean; reducedM
 			floor.geometry.dispose();
 			floor.material.dispose();
 			key.shadow.map?.dispose();
+			const lost = renderer.getContext().isContextLost();
 			renderer.dispose();
-			renderer.forceContextLoss();
+			if (!lost) renderer.forceContextLoss();
 		}
 	};
 	controls.addEventListener('start', () => {

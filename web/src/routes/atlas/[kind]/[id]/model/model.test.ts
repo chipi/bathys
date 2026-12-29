@@ -61,18 +61,20 @@ describe('the model page', () => {
 		await expect(loaded(models[0].id, 'place')).rejects.toMatchObject({ status: 404 });
 	});
 
-	it('holds every part and every source without a script', async () => {
+	it('holds the still, the disclosure and every source without a script, and no parts list', async () => {
 		for (const model of models) {
 			const data = await loaded(model.id);
 			const html = render(Page, { props: { data } as never }).body;
 
 			expect(html).toContain('data-state="still"');
-			for (const part of model.parts) {
-				expect(html, part.id).toContain(`id="part-${part.id}"`);
-				expect(html, part.id).toContain(text(part.does));
-			}
+			expect(html).toContain(text(model.disclosure.note));
+			expect(html).toContain(text(model.disclosure.about_title));
 			for (const source of model.sources) expect(html).toContain(`href="${source.url}"`);
 			expect(html).not.toMatch(/\{(modelled|measured|seen|drawn|unknown|maker)\}/);
+			expect(html).not.toContain('mv-parts');
+			expect(html).not.toContain('id="part-');
+			expect(html).not.toContain('Show on the model');
+			for (const part of model.parts) expect(html, part.id).not.toContain(text(part.does));
 		}
 	});
 });

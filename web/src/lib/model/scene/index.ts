@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import type { SceneData } from '../types.ts';
 import { buildCraft, type PartMesh } from './craft.ts';
 import { createMaterials } from './materials.ts';
+import { FRAMES } from './plan.ts';
 import { createContactShadow, createShade } from './shade.ts';
 import { createStage } from './stage.ts';
 
@@ -12,6 +13,8 @@ export interface ViewerOptions {
 	small: boolean;
 	onSelect(id: string | null): void;
 	onFail(): void;
+	/** The first picture is on the screen. */
+	onReady(): void;
 }
 
 export interface Viewer {
@@ -46,44 +49,54 @@ export function createViewer(
 	let seen = true;
 	let dead = false;
 	let slow: number[] = [];
-	const peak = { calls: 0, triangles: 0 };
 	let shown = '';
 	let frames = 0;
+	// The version of the craft whose cast shadow is drawn.
+	let shadowed = -1;
 
 	function invalidate() {
 		if (!frame && !dead && seen && !document.hidden) frame = requestAnimationFrame(draw);
 	}
 
-	function render() {
+	/** Seen from above, the floor's shadow only confuses the plan. */
+	function floor() {
 		const above =
 			camera.position.y - controls.target.y < 0.75 * camera.position.distanceTo(controls.target);
-		// Seen from above, the floor's shadow only confuses the plan.
 		stage.floor.visible = above;
 		if (stage.shadow) stage.shadow.visible = above;
-		renderer.info.reset();
-		contact.update();
-		renderer.render(scene, camera);
-		shade.render(camera);
-		// What the frame cost, every pass of it, and what the dearest has cost: for the budget. A frame
-		// while turning draws the craft and its shade; one after a change also redraws both shadows.
-		const { calls, triangles } = renderer.info.render;
-		container.dataset.calls = String(calls);
-		container.dataset.triangles = String(triangles);
-		peak.calls = Math.max(peak.calls, calls);
-		peak.triangles = Math.max(peak.triangles, triangles);
-		container.dataset.peakCalls = String(peak.calls);
-		container.dataset.peakTriangles = String(peak.triangles);
-		// It draws on request, so a craft that stands still is drawn no further.
-		container.dataset.frames = String(++frames);
 	}
+
+	// One frame of the plan: what is stale is redrawn a frame at a time, then the picture.
+	const passes: Record<keyof typeof FRAMES, () => void> = {
+		contact: () => contact.update(),
+		shadow() {
+			renderer.shadowMap.needsUpdate = true;
+			shade.prepare(camera);
+			shadowed = stage.version;
+		},
+		screen() {
+			sync();
+			shade.prepare(camera);
+			renderer.render(scene, camera);
+			shade.lay();
+			// It draws on request, so a craft that stands still is drawn no further.
+			container.dataset.frames = String(++frames);
+			if (frames === 1) options.onReady();
+		}
+	};
+	const due = (): keyof typeof FRAMES =>
+		contact.stale ? 'contact' : shadowed !== stage.version ? 'shadow' : 'screen';
 
 	function draw(now: number) {
 		frame = 0;
 		const continuing = previous > 0;
 		const dt = continuing ? Math.min(0.1, (now - previous) / 1000) : 1 / 60;
 		const moving = stage.step(dt);
-		render();
-		previous = moving ? now : 0;
+		floor();
+		const next = due();
+		passes[next]();
+		previous = moving || next !== 'screen' ? now : 0;
+		if (next !== 'screen') return invalidate();
 		if (!moving) return void (slow = []);
 		if (continuing) slow.push(dt);
 		if (slow.length === 120) {
@@ -94,25 +107,31 @@ export function createViewer(
 		invalidate();
 	}
 
-	/** Takes the container's size; true where it has changed. */
+	/** Takes the container's size for the picture. Resizing clears it, so only a screen frame does. */
 	function sync() {
 		const { clientWidth: width, clientHeight: height } = container;
-		if (!width || !height || shown === `${width} ${height}`) return false;
+		if (!width || !height || shown === `${width} ${height}`) return;
 		shown = `${width} ${height}`;
 		stage.resize(width, height);
-		return true;
+	}
+
+	function aim() {
+		const { clientWidth: width, clientHeight: height } = container;
+		if (width && height) stage.aim(width, height);
 	}
 
 	function resize() {
-		if (!sync()) return;
-		if (!selected) frameCraft(0);
-		render();
+		aim();
+		// A flight under way is not cut by the card leaving.
+		if (!selected && !stage.moving) frameCraft(0);
 		invalidate();
 	}
 
 	function frameCraft(seconds: number) {
 		const chosen = preset.ids?.flatMap((id) => craft.meshesOf(id));
-		const box = craft.box(chosen);
+		let box = craft.box(chosen);
+		// A preset that names nothing drawn shows the whole craft.
+		if (box.isEmpty()) box = craft.box();
 		stage.fly(stage.fit(box, preset.dir, preset.margin ?? 1.05), seconds);
 	}
 
@@ -137,7 +156,7 @@ export function createViewer(
 		if ((part?.id ?? null) === was) return;
 		selected = part?.id ?? null;
 		// The card may just have narrowed the stage: the camera is placed for the size it has now.
-		sync();
+		aim();
 		controls.autoRotate = false;
 		craft.mounts(selected);
 		// A part inside a shell is shown through it.
@@ -147,7 +166,7 @@ export function createViewer(
 		if (selected && !was) {
 			before = { position: camera.position.clone(), target: controls.target.clone() };
 		}
-		stage.shadows();
+		stage.changed();
 		if (selected) focusOn(selected);
 		else if (was && before) stage.fly(before, 0.8);
 		invalidate();
@@ -202,10 +221,10 @@ export function createViewer(
 	craft.mounts(null);
 	stage.resize(1, 1);
 	sync();
+	aim();
 	stage.setPale(preset.studio?.background);
 	frameCraft(0);
-	stage.shadows();
-	render();
+	stage.changed();
 	controls.autoRotate = !options.reducedMotion;
 	sized.observe(container);
 	watched.observe(container);
@@ -222,12 +241,11 @@ export function createViewer(
 			stage.setPale(found.studio?.background);
 			before = null;
 			frameCraft(1);
-			stage.shadows();
 			invalidate();
 		},
 		tint(on) {
 			craft.paint({ tint: on });
-			stage.shadows();
+			// The shade's depth and the cast shadow are of shapes, which a tint does not move.
 			invalidate();
 		},
 		destroy() {
