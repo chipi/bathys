@@ -208,7 +208,11 @@ for (const figure of columns) {
 
       await page.getByRole('button', { name: 'Go down' }).click();
       await page.waitForTimeout(1500);
-      await page.getByRole('button', { name: 'Stop' }).click();
+      // Pressed where it stands, as a reader presses it. A locator's click would first scroll the
+      // button into view, and that scroll alone can carry a short column past its foot.
+      const box = await page.getByRole('button', { name: 'Stop' }).boundingBox();
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+      await expect(page.getByRole('button', { name: 'Go down' })).toBeVisible();
       const after = await scrolled(page);
       expect(after).toBeGreaterThan(before);
       await page.waitForTimeout(500);
