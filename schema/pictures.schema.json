@@ -25,6 +25,7 @@
       "no_derivatives": { "type": "boolean" },
       "caption": { "$ref": "bathys:common#/$defs/text" },
       "alt": { "$ref": "bathys:common#/$defs/text" },
+      "map": { "const": true },
       "region_only": { "const": true },
       "image_url": { "$ref": "bathys:common#/$defs/text" },
       "no_free_area": { "type": "boolean" },

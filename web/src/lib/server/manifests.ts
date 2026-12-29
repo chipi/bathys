@@ -55,6 +55,7 @@ type Full = Entry & {
 	story?: { art?: { path: string } };
 	route?: string;
 	size?: unknown[];
+	maps?: string[];
 };
 
 // The site's own names for the pages that are no record's.
@@ -166,6 +167,7 @@ function atlasUses(u: Uses) {
 		for (const entry of (kinds.get(folder)?.values() ?? []) as Iterable<Full>) {
 			const own = page(entry.name, entryAddress(url, entry.id));
 			u.use(frameId(u, folder, entry), [own, catalogue]);
+			for (const id of entry.maps ?? []) u.use(id, own);
 			// The species catalogue opens on the plates.
 			if (folder === 'species') u.use(plateId(entry.gallery), catalogue, 'graphics');
 

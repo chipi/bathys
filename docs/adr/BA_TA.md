@@ -1165,8 +1165,8 @@ rejects a field it does not list.
 | Place | none | see "Place" |
 
 **Maps** (ADR-026). A place and a mission may carry `maps`, a list of one or two different ids of
-`pictures.json`, in the order the panel shows them. The record of a map says `own: true`, and has `alt`, its text
-alternative, and `caption`, which names the data it was drawn from. A place with `no_position` names only a map
+`pictures.json`, in the order the panel shows them. The record of a map says `map: true` and `own: true`, and has
+`alt`, its text alternative, and `caption`, which names the data it was drawn from. A place with `no_position` names only a map
 whose record has `region_only: true`: it shows a region and marks no point. The content check holds all of this,
 in every build. A map is not the entry's `pic`, is in no gallery and is credited as every picture is.
 
@@ -2033,7 +2033,7 @@ RFC row here.
 ## Changelog
 
 - v0.63 · 2026-12-29 · ADR-026: §contracts/curated-files gains the `maps` field of a place and a mission, and `alt`
-  and `region_only` of a picture record. `map`: ADR-026.
+  `map` and `region_only` of a picture record. `map`: ADR-026.
 - v0.61 · 2026-12-28 · §contracts/data-dictionary: a species may be of kind `invertebrate` (krill, squid, corals),
   beside the seven kinds it had.
 - v0.60 · 2026-12-28 · §contracts/route-table and §contracts/data-dictionary: route 1 serves the count of Argo

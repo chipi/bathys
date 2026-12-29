@@ -10,6 +10,7 @@ import type {
 	Frame,
 	LinkGroup,
 	LinkItem,
+	MapPlate,
 	MissionRow,
 	Operator,
 	Shot,
@@ -43,6 +44,7 @@ export interface FullEntry extends Entry {
 	no_operator?: string;
 	end_year_unknown?: { reason: string };
 	no_position?: string;
+	maps?: string[];
 	checked?: { on: string; by: string };
 	why?: string;
 	sensitive?: string;
@@ -162,6 +164,16 @@ export function frameOf(kind: CatalogueKind, entry: FullEntry, id = pictureId(ki
 		standIn: true,
 		drawn: true
 	};
+}
+
+// The content check holds a map's record to its words (ADR-026).
+function mapsOf(entry: FullEntry): MapPlate[] {
+	return (entry.maps ?? []).flatMap((id) => {
+		const found = record(id) as (Picture & { src: string | null }) | undefined;
+		if (!found) return [];
+		const { src, alt = '', caption = '' } = found;
+		return { src, alt, caption, credit: credit(found).credit };
+	});
 }
 
 function organization(id: string): Operator | undefined {
@@ -499,6 +511,7 @@ function viewOf(
 			colour: operator?.colour ?? NEUTRAL,
 			operator,
 			frame: frameOf(kind, entry),
+			maps: mapsOf(entry),
 			...tilesAndTable(kind, entry, operator),
 			about,
 			...(about.length < written.length && { noEntry: true as const }),

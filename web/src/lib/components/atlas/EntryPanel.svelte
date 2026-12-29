@@ -10,6 +10,7 @@
 	import Todo from '#lib/components/ui/Todo.svelte';
 	import { atlas } from '#lib/strings/index.ts';
 	import DrawnTag from './DrawnTag.svelte';
+	import EntryMaps from './EntryMaps.svelte';
 	import LinkedEntries from './LinkedEntries.svelte';
 	import Shot from './Shot.svelte';
 	import type { EntryView, LinkGroup, Shot as Picture } from './types.ts';
@@ -238,6 +239,7 @@
 		{/if}
 		{#each entry.about as paragraph, index (index)}<p class="cp-lede">{paragraph}</p>{/each}
 		{#if entry.noEntry}<p><Todo note="placeEntry" /></p>{/if}
+		<EntryMaps maps={entry.maps} />
 		{@render today?.()}
 		<LinkedEntries {links} />
 	</section>

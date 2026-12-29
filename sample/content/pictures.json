@@ -111,6 +111,7 @@
 		"source_page_url": "",
 		"licence_url": "https://example.org/licence",
 		"own": true,
+		"map": true,
 		"caption": "Where it is: the made-up seamount. Map by Bathys. Data: made up for the sample.",
 		"alt": "Locator map of a made-up sea. A red ring marks the made-up seamount, west of Sample Point."
 	},
@@ -123,6 +124,7 @@
 		"source_page_url": "",
 		"licence_url": "https://example.org/licence",
 		"own": true,
+		"map": true,
 		"caption": "The region of a made-up ridge. No point is marked. Map by Bathys. Data: made up for the sample.",
 		"alt": "Map of a made-up stretch of sea floor. No point is marked.",
 		"region_only": true
@@ -136,6 +138,7 @@
 		"source_page_url": "",
 		"licence_url": "https://example.org/licence",
 		"own": true,
+		"map": true,
 		"caption": "The voyage of the made-up expedition. Map by Bathys. Data: made up for the sample.",
 		"alt": "Map of a made-up voyage out from Sample Point and back."
 	},
@@ -148,6 +151,7 @@
 		"source_page_url": "",
 		"licence_url": "https://example.org/licence",
 		"own": true,
+		"map": true,
 		"caption": "A cut through a made-up trench. Map by Bathys. Data: made up for the sample.",
 		"alt": "Section through a made-up trench, from north to south, with its floor at a made-up 900 m."
 	}

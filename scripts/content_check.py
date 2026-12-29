@@ -221,6 +221,8 @@ def picture_faults(ident, record):
 
 def map_faults(entry, record):
     """What a map lacks to be shown on this entry (ADR-026)."""
+    if not record.get("map"):
+        yield "is not recorded as a map (map)"
     if not record.get("own"):
         yield "is not our own work (own)"
     if "alt" not in record:

@@ -16,7 +16,7 @@ the panel shows in the same frame. A plate set in either loses its title or its 
 A place and a mission may carry `maps`, a list of one or two picture ids. The panel shows each in Overview, whole,
 at its own shape, with a link to the stored file. The words that go with a map live in its picture record: `alt`, the
 text alternative, and `caption`, which names the data the map was drawn from. The content check asks that each id has
-a record, that the record says the picture is our own work (`own`) and has both, and that a place with `no_position`
+a record, that the record says it is a map (`map`) of our own work (`own`) and has both, and that a place with `no_position`
 names only a map whose record says it shows a region and marks no point (`region_only`).
 
 ## Rationale
@@ -40,6 +40,7 @@ position that is withheld stays withheld: the default refuses, and a person stat
 Positive:
 
 - A locator card, a place plate and a section are recorded, checked and credited as every picture of ours is.
+- Credits lists them as Bathys maps, apart from the generated illustrations that the Colophon counts.
 
 Negative:
 

@@ -518,6 +518,7 @@ def mapped(root: Path, record: dict, place: str = "test-seamount") -> subprocess
         "licence_id": "CC-BY-4.0",
         "source_page_url": "",
         "own": True,
+        "map": True,
         "caption": "A made-up map.",
         "alt": "A map of nowhere.",
     }
@@ -536,6 +537,7 @@ def test_a_map_of_our_own_with_its_words_passes(content: Path) -> None:
 @pytest.mark.parametrize(
     ("record", "message"),
     [
+        ({"map": None}, "map 'planted-map' is not recorded as a map (map)"),
         ({"own": None}, "map 'planted-map' is not our own work (own)"),
         ({"alt": None}, "map 'planted-map' has no text alternative (alt)"),
         ({"caption": None}, "map 'planted-map' has no caption to name its data"),

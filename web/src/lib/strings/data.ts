@@ -42,6 +42,7 @@ export const data = {
 			"Use of an agency's or institution's imagery does not imply its endorsement; trademarks belong to their owners.",
 		commons: 'Wikimedia Commons',
 		photographs: 'Our own photographs',
+		maps: 'Bathys maps',
 		illustrations: 'Bathys illustrations',
 		renders: 'Bathys renders from providers’ data',
 		perFile: (licences: string) => `Per file: ${licences}`,

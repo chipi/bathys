@@ -13,6 +13,8 @@ export interface Picture {
 	source_page_url: string;
 	licence_url?: string;
 	caption?: string;
+	alt?: string;
+	map?: true;
 	focal?: [number, number];
 	no_free_area?: boolean;
 	own?: true;

@@ -172,6 +172,8 @@ export const atlas = {
 		standCredit: (one: string, name: string) =>
 			`Bathys illustration · a typical ${one}, not ${name}`,
 		original: 'original ↗',
+		mapFull: 'Open at full size',
+		mapGone: 'This map cannot be shown. In words:',
 		showPicture: (title: string) => `Show ${title}`,
 		supportShip: 'its support ship',
 		carriedAboard: 'carried aboard',

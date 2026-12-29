@@ -1,6 +1,6 @@
 # UXS-009 — Sources and credits, Credits, Colophon and Library
 
-> **Status** · Draft v0.13 · 2026-12-28  
+> **Status** · Draft v0.14 · 2026-12-29  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/sources.html`, `credits.html`,
 > `colophon.html`, `library.html`, `prov.js`, `mockup.js`, `base.css`, `flavors.css`, and the records in `data/`)  
 > **IA anchor** · IA §surfaces/data · IA §url-structure · IA §shell-regions · IA §shared-tokens  
@@ -247,6 +247,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.14 · 2026-12-29 · §Credits: the maps and sections Bathys draws from data stand under "Bathys maps", apart from
+  the illustrations (ADR-026). Not drawn in the mock-up.
 - v0.13 · 2026-12-28 · §Credits: Natural Earth is thanked among the data and maps.
 - v0.12 · 2026-12-28 · §Credits: how the texts are checked against their sources. Not drawn in the mock-up.
 - v0.11 · 2026-12-27 · Thanks on Credits; on the Colophon the reviewer named as an AI, only typefaces that are served, the illustrations counted as Credits lists them, and a Contact section; the Library's headings for books and for news. Not drawn in the mock-up.

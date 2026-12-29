@@ -105,6 +105,15 @@ export interface MissionRow {
 	frame: Frame;
 }
 
+// A map of the entry's own, shown whole. Its words are pixels, so `alt` says what it shows.
+export interface MapPlate {
+	// Null where the file of a recorded map is missing: the panel says so, and gives the words.
+	src: string | null;
+	alt: string;
+	caption: string;
+	credit: string;
+}
+
 export interface EntryView {
 	kind: CatalogueKind;
 	id: string;
@@ -116,6 +125,7 @@ export interface EntryView {
 	colour: string;
 	operator?: Operator;
 	frame: Frame;
+	maps: MapPlate[];
 	tiles: [string, string][];
 	about: string[];
 	table: [string, string][];

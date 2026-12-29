@@ -143,6 +143,7 @@ plate as one of its figures (`figs`).
      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
      "source_page_url": "",
      "own": true,
+     "map": true,
      "caption": "Where it is: Example Reef. Map by Bathys. Data: NOAA ETOPO1 and Natural Earth, public domain.",
      "alt": "Locator map of an example sea. A red ring marks Example Reef, north of two named islands.",
      "sha256": "…",
@@ -151,7 +152,8 @@ plate as one of its figures (`figs`).
    }
    ```
 
-   `alt` says what the picture shows and marks: its words are pixels, so a reader who cannot see them has only
+   `map: true` marks every plate, card and section: Credits lists it under Bathys maps, and an entry names no
+   picture without it. `alt` says what the picture shows and marks: its words are pixels, so a reader who cannot see them has only
    this. `caption` names the data. `region_only: true` says the map shows a region and marks no point.
 4. **Name it on the entry:** `"maps": ["map-card-example"]`, at most two, the locator card first.
 5. **A withheld position.** An entry with `no_position` names only a map with `region_only`. Set it only after looking

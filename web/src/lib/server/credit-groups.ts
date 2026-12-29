@@ -14,6 +14,9 @@ export function sourceOf(shown: Shown): { id: string; name: string; rank: number
 	if ((shown.record as Partial<Picture>).licence_id === PROVIDERS_TERMS) {
 		return { id: 'bathys-renders', name: text.renders, rank: 2 };
 	}
+	// A map is drawn by code from data: it is no generated illustration, which the Colophon counts.
+	if ((shown.record as Partial<Picture>).map)
+		return { id: 'bathys-maps', name: text.maps, rank: 2 };
 	if (!url) return { id: ILLUSTRATIONS, name: text.illustrations, rank: 2 };
 	const host = new URL(url).host;
 	if (shown.own) return { id: 'our-photographs', name: text.photographs, rank: 1, host };
