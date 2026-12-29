@@ -1892,7 +1892,7 @@
 	border-radius: 6px;
 }
 .cat-org {
-	color: #050b14;
+	color: var(--org-ink, #050b14);
 	background: var(--org);
 }
 .cat-status {
@@ -2669,11 +2669,13 @@ body.gal-open {
 		min-height: 44px;
 	}
 	.dz-places .chip,
-	.cp-orglink {
+	.cp-orglink,
+	.pv-out {
 		position: relative;
 	}
 	.dz-places .chip::after,
-	.cp-orglink::after {
+	.cp-orglink::after,
+	.pv-out::after {
 		content: '';
 		position: absolute;
 		inset: -12px 0;

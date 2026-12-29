@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { inkOn } from './ink.ts';
 	import { imageAttrs, position } from '#lib/pictures.ts';
 	import { getContext, onMount, type Snippet } from 'svelte';
 	import { entryAddress } from '#lib/address.ts';
@@ -138,7 +139,7 @@
 	data-sveltekit-replacestate
 	data-sveltekit-reset="false"
 >
-	<div class="cp-head" style:--org={entry.colour}>
+	<div class="cp-head" style:--org={entry.colour} style:--org-ink={inkOn(entry.colour)}>
 		<span class="cat-chips">
 			{#if entry.operator}
 				{#if !entry.operator.href || (entry.operator.id === entry.id && entry.kind === 'organization')}
@@ -251,7 +252,7 @@
 		{#each entry.about as paragraph, index (index)}<p class="cp-lede">{paragraph}</p>{/each}
 		{#if entry.noEntry}<p><Todo note="placeEntry" /></p>{/if}
 		<EntryMaps maps={entry.maps} />
-		{#if entry.figure}<FigureCard card={entry.figure} />{/if}
+		{#if entry.figure}<FigureCard card={entry.figure} level={headingLevel + 1} />{/if}
 		{@render today?.()}
 		{#if entry.kind === 'place' && entry.noPosition}
 			<h2>{here.title}</h2>

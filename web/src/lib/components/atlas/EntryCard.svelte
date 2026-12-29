@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { inkOn } from './ink.ts';
 	import { atlas } from '#lib/strings/index.ts';
 	import DrawnTag from './DrawnTag.svelte';
 	import Shot from './Shot.svelte';
@@ -12,6 +13,7 @@
 	href={card.href}
 	data-id={card.id}
 	style:--org={card.colour}
+	style:--org-ink={inkOn(card.colour)}
 	data-sveltekit-replacestate
 	data-sveltekit-reset="false"
 >
