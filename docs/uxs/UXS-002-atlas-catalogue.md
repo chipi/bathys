@@ -1,6 +1,6 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.21 · 2026-12-29  
+> **Status** · Draft v0.22 · 2026-12-29  
 > **Visual fidelity** · Drafted from textual descriptions: the search and filter section, and the first views of
 > places, species and organizations, have no drawing. The card view and the panel were verified against the mock-up
 > (`vessels.html`, `missions.html`, `organizations.html`, `places.html`, `species.html`, with `catalog.js`,
@@ -163,7 +163,7 @@ Static appearance per state. No timing and no transitions.
 | Focus | A 2px outline in the accent, offset 3px, on every tile, card, link and the close button; on the panel's tabs, which stand in a row that scrolls and clips, inside the tab's edge. A focused card also takes the hover appearance. |
 | Disabled | No control is shown disabled: a tile for a kind with no entry, and a Story, Missions or Timeline tab with nothing behind it, are absent. |
 | Loading | A picture holds its 16:10 box on the card ground until it arrives. A video's tile shows its picture of ours as any picture does. In "Here today" each row keeps its label and shows, for its value, a bar 14px high and 60% wide with 4px corners in `rgba(255, 255, 255, 0.08)`; the record row is absent until it arrives. Over the Globe the scrim stands alone until the panel is drawn. |
-| Empty | A tile or a menu choice cannot be empty, because only one that would leave a card is offered; a search can, and says so (Layout, Empty list). An entry with no pictures keeps its Pictures tab, which holds a TODO note to find one. One with no source links shows only the note on how its facts were read. An entry with nothing measured at run time has no "Here today" block; a record count with nothing to count reads "none yet". |
+| Empty | A tile or a menu choice cannot be empty, because only one that would leave a card is offered; a search can, and says so (Layout, Empty list). An entry with no pictures keeps its Pictures tab, which holds a TODO note to find one. One with no source links shows only the note on how its facts were read. An entry with nothing measured at run time has no "Here today" block, save a place with no position, whose "Here today" is one line in the unavailable box's make saying that there is no sea temperature or heatwave state for it; a record count with nothing to count reads "none yet". |
 | Error | A picture that fails leaves its box and its credit line. An address that names no entry shows the catalogue with no panel. When the run-time values cannot be had, "Here today" keeps its heading over one box with a dashed hairline, 10px corners, padding 12px, in `--muted` 0.9rem: the "unavailable" state mark, then "Today's values are not available right now. The rest of this entry does not depend on them." The record row is absent. |
 
 Which map an entry may show is the content check's to hold (ADR-026): none that marks a withheld position, none but a
@@ -242,6 +242,8 @@ verify" and
 
 ## Changelog
 
+- v0.22 · 2026-12-29 · A place with no position says that nothing is measured for it.
+- v0.20 · 2026-12-29 · A picture record's `alt` is read where the picture is looked at.
 - v0.21 · 2026-12-29 · A picture record's `alt` is read where the picture is looked at.
 - v0.20 · 2026-12-29 · Under 600px a map that holds a narrow file shows it; the link to the full size is unchanged
   (ADR-028).

@@ -8,10 +8,11 @@
 	import { LENS, type LensSwitch } from '#lib/components/shell/lens.ts';
 	import { pageHref } from '#lib/components/shell/links.ts';
 	import Todo from '#lib/components/ui/Todo.svelte';
-	import { atlas, model } from '#lib/strings/index.ts';
+	import { atlas, here, model } from '#lib/strings/index.ts';
 	import DrawnTag from './DrawnTag.svelte';
 	import FigureCard from '../interactive/FigureCard.svelte';
 	import EntryMaps from './EntryMaps.svelte';
+	import StateMark from '#lib/components/ui/StateMark.svelte';
 	import LinkedEntries from './LinkedEntries.svelte';
 	import Shot from './Shot.svelte';
 	import VideoTile from './VideoTile.svelte';
@@ -252,6 +253,10 @@
 		<EntryMaps maps={entry.maps} />
 		{#if entry.figure}<FigureCard card={entry.figure} />{/if}
 		{@render today?.()}
+		{#if entry.kind === 'place' && entry.noPosition}
+			<h2>{here.title}</h2>
+			<p class="cp-down"><StateMark state="unavailable" /> {here.noPosition}</p>
+		{/if}
 		<LinkedEntries {links} />
 	</section>
 
