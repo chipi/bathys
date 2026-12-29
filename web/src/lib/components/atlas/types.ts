@@ -164,10 +164,14 @@ export interface EntryView {
 	// A research asset with a craft model has a Model view.
 	model?: {
 		href: string;
+		// The craft's dive, where the model has one.
+		dive?: string;
 		still?: { src: string; alt: string; credit: string };
 		line: string;
 		note: string;
 	};
+	// A mission whose day a craft's dive shows.
+	dive?: string;
 	missions: MissionRow[];
 	looseMissions: string[];
 	video?: VideoLink;

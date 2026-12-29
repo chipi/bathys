@@ -6,6 +6,7 @@ import {
 	featureAddress,
 	modelAddress,
 	lineUpAddress,
+	modelDiveAddress,
 	figureAddress,
 	sectionAddress,
 	storyAddress
@@ -25,7 +26,7 @@ import { newestCards } from '../../routes/atlas/articles/cards.server';
 import { told } from '../../routes/stories/views.server';
 import { files, inOneRead, single } from './files';
 import { publishedModels } from './models';
-import { publishedFigures } from './interactive';
+import { figureOf, publishedFigures } from './interactive';
 import { graphicOf, pictureOf, STILL, type Graphic, type Picture } from './media';
 import { release } from './release';
 
@@ -320,7 +321,14 @@ function modelUses(u: Uses) {
 	for (const model of publishedModels()) {
 		u.use(model.still, page(model.full_name, modelAddress(model.id)));
 		if (model.side) u.use(model.side, page(modelWords.lineUp.title, lineUpAddress));
-		for (const id of [model.still, model.side]) {
+		if (model.scene) {
+			const dive = page(model.full_name, modelDiveAddress(model.id));
+			u.use(model.scene.still, dive);
+			// The side view beside the depth is the figure's drawing of the craft.
+			const figure = figureOf(model.scene.figure);
+			if (figure?.type === 'section') u.use(figure.craft.graphic, dive, 'graphics');
+		}
+		for (const id of [model.still, model.side, model.scene?.still]) {
 			const at = id && u.key(id);
 			const shown = at && u.found.get(at);
 			if (shown) shown.still = true;

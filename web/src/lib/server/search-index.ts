@@ -9,6 +9,7 @@ import {
 	modelAddress,
 	modelApartAddress,
 	modelBlueprintAddress,
+	modelDiveAddress,
 	modelHowAddress,
 	modelSizeAddress,
 	modelSourcesAddress,
@@ -52,6 +53,7 @@ import { glossary } from './glossary';
 import {
 	apartModels,
 	blueprintModels,
+	divingModels,
 	howModels,
 	publishedModels,
 	sizeModels,
@@ -370,6 +372,16 @@ function modelSourceDocuments(): Document[] {
 	}));
 }
 
+function diveDocuments(): Document[] {
+	return divingModels().map(({ model: found }) => ({
+		g: 'page',
+		t: model.dive.listName(found.full_name),
+		l: model.dive.tab,
+		h: modelDiveAddress(found.id),
+		passages: []
+	}));
+}
+
 // The pages that are no record's. An event's page is one shell for addresses that no record names.
 function pageDocuments(): Document[] {
 	const colophon = data.colophon;
@@ -434,6 +446,7 @@ export function documents(): Document[] {
 		...modelBlueprintDocuments(),
 		...modelHowDocuments(),
 		...modelSourceDocuments(),
+		...diveDocuments(),
 		...storyDocuments(),
 		...sectionDocuments(),
 		...articleDocuments(),

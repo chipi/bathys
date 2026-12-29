@@ -23,6 +23,10 @@ export function modelBlueprintAddress(assetId: string): string {
 	return `${modelAddress(assetId)}/blueprint`;
 }
 
+export function modelDiveAddress(assetId: string): string {
+	return `${modelAddress(assetId)}/dive`;
+}
+
 export function modelSourcesAddress(assetId: string): string {
 	return `${modelAddress(assetId)}/sources`;
 }

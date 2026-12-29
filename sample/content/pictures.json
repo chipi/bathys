@@ -101,7 +101,6 @@
 		"licence_url": "https://example.org/licence",
 		"sha256": "0000000000000000000000000000000000000000000000000000000000000000"
 	},
-
 	"test-locator-map": {
 		"file": "img/sample/map-locator.png",
 		"title": "Locator card: a made-up seamount",
@@ -219,5 +218,38 @@
 		"chart": true,
 		"caption": "A made-up measure over made-up years. Chart by Bathys. Data: made up for the sample.",
 		"alt": "Line chart of a made-up measure rising over five years."
+	},
+	"test-habitat-dive": {
+		"file": "img/sample/test-habitat-dive.png",
+		"title": "A made-up picture: the dive of Habitat Sample One",
+		"author_or_credit": "Bathys sample",
+		"licence": "CC BY 4.0",
+		"licence_id": "CC-BY-4.0",
+		"licence_url": "https://example.org/licence",
+		"source_page_url": "https://example.org/habitat-dive",
+		"own": true,
+		"caption": "The made-up dive of Habitat Sample One."
+	},
+	"test-sub-dive": {
+		"file": "img/sample/test-sub-dive.png",
+		"title": "A made-up picture: the dive of Test Sub",
+		"author_or_credit": "Bathys sample",
+		"licence": "CC BY 4.0",
+		"licence_id": "CC-BY-4.0",
+		"licence_url": "https://example.org/licence",
+		"source_page_url": "https://example.org/sub-dive",
+		"own": true,
+		"caption": "The made-up dive of Test Sub."
+	},
+	"test-rov-model": {
+		"file": "img/sample/test-rov-model.png",
+		"title": "A made-up picture: the model of ROV Sample",
+		"author_or_credit": "Bathys sample",
+		"licence": "CC BY 4.0",
+		"licence_id": "CC-BY-4.0",
+		"licence_url": "https://example.org/licence",
+		"source_page_url": "https://example.org/rov-model",
+		"own": true,
+		"caption": "The made-up model of ROV Sample."
 	}
 }

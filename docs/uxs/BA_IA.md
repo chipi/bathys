@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.38 · 2026-12-29  
+> **Status** · v0.39 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -280,6 +280,7 @@ design flavours and is not part of the product.
 | The Model view of a research asset | `/atlas/asset/{id}/model` | not in the mock-up | Built; only for an asset with a craft model (ADR-024) |
 | The sources of a craft model | `/atlas/asset/{id}/model/sources`, with `#src-{source}` for one | not in the mock-up | Built; linked from the Model view; holds the counts of parts and the finishes too |
 | The craft side by side | `/atlas/models` | not in the mock-up | Built; every craft with a model at one scale, reached from the research assets and each model page (UXS-016) |
+| A craft's dive | `/atlas/asset/{id}/model/dive` | not in the mock-up | Built; only for a model with a scene; from the Model view, the Model tab and the mission |
 | A craft model's data | `/model/{id}.json` | not in the mock-up | Built; fetched by the Model view alone |
 | Every feature article | `/atlas/articles` | not in the mock-up | Built. No Atlas kind is `articles` |
 | Science | `/science`, with `#` for a zone | `science.html#sunlit` | `/science` locked; fragments as built |
@@ -560,6 +561,7 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.39 · 2026-12-29 · A craft's dive, a second view of its model: §url-structure.
 - v0.38 · 2026-12-29 · The craft side by side (`/atlas/models`): §url-structure, §surface-map (UXS-016).
 - v0.37 · 2026-12-29 · The year chart's contract: §surface-map.
 - v0.36 · 2026-12-29 · A mission and a story may show a figure's card: §surfaces/science, §surface-map.

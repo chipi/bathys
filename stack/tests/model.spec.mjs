@@ -342,6 +342,115 @@ for (const model of models) {
   });
 }
 
+const figure = (id) => all('interactive').find((one) => one.id === id);
+
+for (const model of models.filter((one) => one.scene)) {
+  const stops = figure(model.scene.figure).stops;
+  const dive = `${address(model)}/dive`;
+  const range = (page) => stage(page).locator('input[type="range"]');
+  const seek = (page, minute) =>
+    range(page).evaluate((element, to) => {
+      element.value = String(to);
+      element.dispatchEvent(new Event('input', { bubbles: true }));
+    }, minute);
+
+  test(`${model.id}: the dive is drawn at every stop, within the limits, still and playing`, async ({ page, baseURL }) => {
+    await page.addInitScript(countFrames);
+    const seen = watch(page);
+    await page.goto(dive);
+    await ready(page);
+    expect(await pictured(page), 'first').toBe(true);
+    dearest(model, 'dive, first frames', await frames(page));
+    for (const stop of stops) {
+      await seek(page, stop.minute);
+      const drawn = await frames(page);
+      if (drawn.length) dearest(model, `dive, ${stop.id}`, drawn);
+      await expect(stage(page).locator('.dl-title')).toHaveText(stop.title);
+    }
+    await seek(page, 0);
+    await page.evaluate(() => window.__frames.splice(0));
+    await stage(page).getByRole('button', { name: 'Play the day' }).click();
+    await expect.poll(() => page.evaluate(() => window.__frames.length), { timeout: 120_000 }).toBeGreaterThan(5);
+    dearest(model, 'dive, playing', await page.evaluate(() => window.__frames.splice(0)));
+    expect(seen.engine.length).toBeGreaterThan(0);
+    expect(seen.addresses.filter((url) => !url.startsWith(baseURL) && !/^(data|blob):/.test(url))).toEqual([]);
+    expect(seen.errors).toEqual([]);
+  });
+
+  if (model.scene.window && model.scene.cabin) {
+    test(`${model.id}: from the sphere there is the window, the cabin and the hatch, within the limits`, async ({ page }) => {
+      await page.addInitScript(countFrames);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      const seen = watch(page);
+      await page.goto(dive);
+      await ready(page);
+      await frames(page);
+      const side = (name) => stage(page).getByRole('button', { name, exact: true });
+      const hatch = Object.entries(model.scene.moments ?? {}).find(([, moment]) => moment.view === 'hatch');
+      const open = stops.find((stop) => stop.id !== hatch?.[0]);
+      await seek(page, open.minute);
+      await side('From the sphere').click();
+      expect(dearest(model, 'dive, window', await frames(page))).toBeGreaterThan(0);
+      await expect(stage(page).locator('.mv-porthole')).toBeVisible();
+      await stage(page).locator('.mv-look').focus();
+      await page.keyboard.press('ArrowLeft');
+      await frames(page);
+      await side('Cabin').click();
+      expect(dearest(model, 'dive, cabin', await frames(page))).toBeGreaterThan(0);
+      expect(await pictured(page), 'cabin').toBe(true);
+      await expect(stage(page).locator('.mv-label').first()).toBeVisible();
+      if (hatch) {
+        await seek(page, stops.find((stop) => stop.id === hatch[0]).minute);
+        await expect(stage(page).locator('.mv-porthole img')).toBeVisible();
+      }
+      await side('From outside').click();
+      await frames(page);
+      await expect(stage(page).locator('.mv-porthole')).toHaveCount(0);
+      expect(await pictured(page), 'outside again').toBe(true);
+      expect(seen.errors).toEqual([]);
+    });
+  }
+
+  test(`${model.id}: the dive is worked by keyboard, and with reduced motion offers steps and no play`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(dive);
+    await ready(page);
+    await expect(stage(page).getByRole('button', { name: 'Play the day' })).toHaveCount(0);
+    await range(page).focus();
+    await page.keyboard.press('Home');
+    await expect(stage(page).locator('.dl-title')).toHaveText(stops[0].title);
+    await page.keyboard.press('PageDown');
+    await expect(stage(page).locator('.dl-title')).toHaveText(stops[1].title);
+    await stage(page).getByRole('button', { name: 'Next stop' }).focus();
+    await page.keyboard.press('Enter');
+    await expect(stage(page).locator('.dl-title')).toHaveText(stops[2].title);
+    await stage(page).getByRole('button', { name: 'Previous stop' }).focus();
+    await page.keyboard.press('Enter');
+    await expect(stage(page).locator('.dl-title')).toHaveText(stops[1].title);
+    await frames(page);
+    const host = page.locator('.mv-host');
+    const drawn = await host.getAttribute('data-frames');
+    await page.waitForTimeout(1500);
+    await expect(host).toHaveAttribute('data-frames', drawn);
+  });
+
+  test(`${model.id}: with no WebGL 2 the day stands in words, and the engine is never asked for`, async ({ page }) => {
+    await page.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (kind, ...rest) {
+        return kind === 'webgl2' ? null : original.call(this, kind, ...rest);
+      };
+    });
+    const seen = watch(page);
+    await page.goto(dive);
+    await page.waitForLoadState('networkidle');
+    await expect(stage(page)).toHaveAttribute('data-state', 'still');
+    for (const stop of stops) await expect(page.getByRole('heading', { name: stop.title, exact: true })).toBeVisible();
+    await expect(stage(page).locator('.mv-state')).toContainText('WebGL 2');
+    expect(seen.engine).toEqual([]);
+  });
+}
+
 test('an asset page fetches no engine, with a model or without', async ({ page }) => {
   const seen = watch(page);
   for (const asset of [plain.id, models[0].id]) {

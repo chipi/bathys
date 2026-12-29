@@ -1,6 +1,6 @@
 # RFC-021 — Craft models: how they are stored, loaded and drawn
 
-> **Status** · Draft v0.7  
+> **Status** · Draft v0.8  
 > **TA anchor** · TA §components/craft-model · TA §contracts/curated-files · TA §constraints/performance-gate ·
 > TA §constraints/webgl2-with-fallback  
 > **Related** · [ADR-024](../adr/ADR-024-craft-models-are-a-view-on-the-atlas-asset.md),
@@ -53,6 +53,15 @@ of their systems, and each part's card is read out. The geometry data is a secon
 `/model/{id}.json`, fetched only when the scene starts; the viewer is reached by a dynamic import from the stage
 component alone. A list of every part under the stage, and the craft coloured by how each
 part is known, are a writer's tools, built only when `BATHYS_MODEL_PARTS=1` is set, and never into a release.
+
+**The dive.** A model may hold a `scene`: the figure of a section whose stops and timeline it follows, so that one
+list serves both, the missions whose day it is, its still, and its water (colours and daylight by depth), floor, silt,
+flakes and camera. A lamp part may say its strength, beam and direction. The page
+`/atlas/asset/{id}/model/dive` is prerendered with the still and every stop in words. The diver is part of the viewer's
+one module, fetched from a model's stage alone; it holds no time, and draws the minute the page gives it. The scene
+reads a stop's recorded pressure and works out none. A scene carries its own review record, apart from its model's, and a
+release draws none without it. It may also describe the views from inside (a window, a cabin, a drawing through a
+hatch) and what each stop shows that its words do not carry (what drifts, living light, the hatch).
 
 **States.** The stage carries `data-state`: `still`, `loading`, `ready` or `failed`. WebGL 2 is tested before the
 viewer is fetched. With reduced motion the scene loads with no turning on its own and no camera flight. A lost

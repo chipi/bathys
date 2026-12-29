@@ -1,0 +1,131 @@
+{
+	"id": "test-rov",
+	"name": "ROV Sample",
+	"full_name": "The made-up ROV Sample",
+	"configuration": "As made up",
+	"line": "A made-up model of one piece.",
+	"still": "test-rov-model",
+	"sources": [
+		{
+			"id": "s1",
+			"short": "Sample report",
+			"label": "A made-up report on Test Sub. Nobody, 2001.",
+			"url": "https://example.org/sub-report",
+			"kind": "report",
+			"checked": "2026-01-02"
+		}
+	],
+	"disclosure": {
+		"note": "A made-up reconstruction of a machine that never existed.",
+		"about_title": "About this model",
+		"counts": "Of {modelled} modelled parts, {unknown} are not documented.",
+		"about": [
+			"Where a part is not documented, its made-up shape is invented."
+		]
+	},
+	"views": [
+		{
+			"id": "craft",
+			"title": "Meet ROV Sample.",
+			"line": "Drag to turn it."
+		}
+	],
+	"colours": {},
+	"presets": [
+		{
+			"id": "threequarter",
+			"label": "Three-quarter",
+			"dir": [
+				0.7,
+				0.3,
+				0.65
+			]
+		}
+	],
+	"finishes": {
+		"bare-steel": {
+			"color": "#c4c1b8",
+			"roughness": 0.6,
+			"metalness": 0.2,
+			"chalk": 0.3,
+			"mottle": 0.2,
+			"streak": 0.2,
+			"rust": 0.2,
+			"chip": 0.2,
+			"under": "#6f231a",
+			"bump": 0.002,
+			"label": "Bare steel",
+			"evidence_words": "made up: invented values",
+			"physical": {}
+		}
+	},
+	"groups": [
+		{
+			"id": "test-rov",
+			"name": "ROV Sample",
+			"parent": null
+		}
+	],
+	"parts": [
+		{
+			"id": "neck",
+			"finish": "bare-steel",
+			"name": "Body",
+			"system": "Body",
+			"parent": "test-rov",
+			"does": "A made-up line about what the neck to the cabin does.",
+			"does_basis": "reading",
+			"confidence": "drawn",
+			"uncertainty": {
+				"text": "made up: about 0.1 m"
+			},
+			"count": 1,
+			"modelled": true,
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"shape": "cylinder",
+			"params": {
+				"diameter": 2.2,
+				"length": 3.2
+			},
+			"position": [
+				0.4,
+				-0.1,
+				0
+			]
+		}
+	],
+	"principal": [
+		"neck"
+	],
+	"schema_version": 1,
+	"as_on": "2001-02-03",
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	},
+	"frame": "x along the hull, stern to bow; y up; z to starboard",
+	"units": "m",
+	"floor_y": -1.7,
+	"contact_shadow": [
+		8,
+		5
+	],
+	"overall_box": {
+		"x": [
+			-2.6,
+			2.6
+		],
+		"y": [
+			-1.6,
+			1.8
+		],
+		"z": [
+			-1.1,
+			1.1
+		]
+	}
+}

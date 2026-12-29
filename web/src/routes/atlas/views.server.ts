@@ -36,7 +36,7 @@ import { featureArticles } from '#lib/server/editorial.ts';
 import { nearestView } from '#lib/globe/labels.ts';
 import { figureCard } from '#lib/server/interactive.ts';
 import { graphic, picture, sourceOf, type Graphic, type Picture } from '#lib/server/media.ts';
-import { panelModel } from '#lib/server/models.ts';
+import { diveOfMission, panelModel } from '#lib/server/models.ts';
 import { release } from '#lib/server/release.ts';
 import { NO_ENTRY } from '#lib/strings/todo.ts';
 import { atlas, data, feature } from '#lib/strings/index.ts';
@@ -604,6 +604,7 @@ function viewOf(
 				note: entry.story.note
 			},
 			...(kind === 'asset' && panelModel(id) && { model: panelModel(id) }),
+			...(kind === 'mission' && diveOfMission(id) && { dive: diveOfMission(id) }),
 			missions: rows,
 			looseMissions: [...new Set(loose)],
 			...(entry.videos?.length && { video: videoOf(entry, shots[0]) }),

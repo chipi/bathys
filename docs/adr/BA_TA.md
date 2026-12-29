@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.79 · 2026-12-29  
+> **Status** · v0.80 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -249,7 +249,9 @@ suit and DEEPSEA CHALLENGER, each with all six views; others come after V1. The 
 with Three.js, is reached by a dynamic import from the stage alone and reads data only: no craft's name or part is
 in the code. A part is met by choosing it on the craft, by pointer or by the arrow keys on the stage, and its card
 says what it is. Without WebGL 2 or with scripts off the still and the text stand. A list of every part and
-the colouring by confidence are a writer's tools, built only with `BATHYS_MODEL_PARTS=1` and never into a release. The content is
+the colouring by confidence are a writer's tools, built only with `BATHYS_MODEL_PARTS=1` and never into a release. A
+model with a `scene` has a second view, its dive (`/atlas/asset/{id}/model/dive`), which follows the stops of the
+figure it names and is played on the shared player (`components/player/`). The content is
 §contracts/curated-files; how it is stored, loaded and drawn is RFC-021, draft; how it looks is UXS-011.
 
 ### science-lens
@@ -1458,6 +1460,11 @@ come from a route, never from the file; which route is open.
 
 #### Craft models
 
+A model's `scene` is `{figure, reviewed, still, missions, note, water, floor, silt, snow, view, moments?, window?,
+cabin?, hatch?}`: `figure` an interactive figure of a section, `water` `[feet, colour, daylight]` from the surface down,
+`moments` by stop id. The content check asks that the figure, the still, each mission, each part and each stop named
+exist and that the water is listed downward; a release asks for the scene's own review.
+
 A craft model is `model/{id}.json`, with `{id}` the id of the asset it shows, and the asset names it:
 `"model": "{id}"` (`model.schema.json`). It holds `name`, `full_name`, `as_on`, `configuration`, `line`, `still`
 (a picture id), `reviewed`, `sources` `{id, short, label, url, kind?, checked?}`, the disclosure
@@ -2071,7 +2078,7 @@ used.
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
-| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.7 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
+| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.8 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
 | RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.2 | ADR (pending) | The time map's gate | none |
 
 ### Questions closed by a part of the build or a test
@@ -2138,6 +2145,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.80 · 2026-12-29 · §components/craft-model and §contracts/curated-files: a model's `scene` and its dive. `map`:
+  RFC-021 v0.8.
 - v0.79 · 2026-12-29 · §contracts/curated-files: a dive's metres beside the account's feet.
 - v0.78 · 2026-12-29 · The year chart: §contracts/curated-files the `years` figure.
 - v0.77 · 2026-12-29 · Routes 28 and 29, the data of the figures drawn from daily temperature (RFC-022).

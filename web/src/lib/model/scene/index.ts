@@ -22,6 +22,9 @@ export interface ViewerOptions {
 	onReady(): void;
 }
 
+// The craft on its dive is a stage of the same viewer: Three.js has one door.
+export { createDiver, type Diver, type Label, type View } from './dive.ts';
+
 export interface Viewer {
 	select(id: string | null): void;
 	preset(id: string): void;

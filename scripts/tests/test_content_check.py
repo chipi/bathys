@@ -744,6 +744,7 @@ def test_the_schemas_hold_the_limits_of_a_map(content: Path, name: str, change) 
 
 
 MODEL = "model/test-sub.json"
+DIVING = "model/test-habitat.json"
 
 
 def named(document: dict, part: str) -> dict:
@@ -797,6 +798,13 @@ MODEL_FAULTS = [
     (MODEL, lambda d: named(d, "hull").update(material_citations=[{"key": "s9"}]), "source 's9'"),
     (MODEL, lambda d: named(d, "hull").update(material="steel (p.11)"), "has a page in its"),
     (MODEL, lambda d: d["views"][0].update(invented="Everything."), "schema"),
+    (DIVING, lambda d: d["scene"].update(figure="test-column"), "no figure of a section"),
+    (DIVING, lambda d: d["scene"].update(missions=["no-mission"]), "no such record"),
+    (DIVING, lambda d: d["scene"].update(still="no-such-picture"), "has no credit record"),
+    (DIVING, lambda d: d["scene"]["water"].reverse(), "from the surface down"),
+    (DIVING, lambda d: d["scene"]["window"].update(part="keel"), "the scene names 'keel'"),
+    (DIVING, lambda d: d["scene"]["cabin"]["parts"].append("keel"), "the scene names 'keel'"),
+    (DIVING, lambda d: d["scene"]["moments"].update(nowhere={}), "no stop of its figure"),
     (MODEL, lambda d: d["presets"][0].update(studio={"background": "#d3d3d3"}), "schema"),
 ]
 
@@ -813,6 +821,14 @@ def test_a_model_with_no_asset_is_an_orphan(content: Path) -> None:
     done = run(content, "--no-source-check")
     assert done.returncode == 1
     assert "asset/test-habitat: no such record" in done.stdout
+
+
+def test_an_unreviewed_scene_is_refused_by_a_release(content: Path) -> None:
+    edit(content, DIVING, lambda d: d["scene"].update(reviewed=False))
+    done = run(content)
+    assert done.returncode == 1
+    assert "content/model/test-habitat.json: no review is recorded" in done.stdout
+    assert run(content, "--no-source-check").returncode == 0
 
 
 def test_an_unreviewed_model_is_refused_by_a_release(content: Path) -> None:
