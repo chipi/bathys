@@ -5,29 +5,56 @@ the play and the steps. -->
 	import { onMount } from 'svelte';
 	import { interactive } from '#lib/strings/index.ts';
 	import Drawn from './Drawn.svelte';
-	import { depthAt, positionOf } from './layout.ts';
+	import { depthAt, place, positionOf, type Laid } from './layout.ts';
 	import Marks from './Marks.svelte';
 	import { player, type Player } from './play.ts';
 	import type { Band, ColumnView, Layout, Thing } from './types.ts';
 
-	let { column }: { column: ColumnView } = $props();
+	let { column: built }: { column: ColumnView } = $props();
 
 	const words = interactive.column;
 	const groups = ['animal', 'craft', 'place'] as const;
 
+	let layout = $state<Layout>('narrow');
+	// Set only where a label or a band stands taller than it was placed for: enlarged or spaced text.
+	let relaid = $state.raw<{ layout: Layout; laid: Laid } | null>(null);
+
+	const column = $derived.by((): ColumnView => {
+		if (!relaid || relaid.layout !== layout) return built;
+		const { laid } = relaid;
+		return {
+			...built,
+			things: built.things.map((thing, k) => ({ ...thing, [layout]: laid.items[k] })),
+			bands: built.bands.map((band, k) => ({ ...band, [layout]: laid.bands[k] })),
+			[layout]: laid.stage
+		};
+	});
+
 	// The things and the bands in one list, by depth, a band ahead of what is at its depth.
 	const rows = $derived(
 		[
-			...column.bands.map((band) => ({ depth: band.depth, rank: 0, band, thing: undefined })),
-			...column.things.map((thing) => ({ depth: thing.depth, rank: 1, thing, band: undefined }))
+			...column.bands.map((band, at) => ({
+				depth: band.depth,
+				rank: 0,
+				at,
+				band,
+				thing: undefined
+			})),
+			...column.things.map((thing, at) => ({
+				depth: thing.depth,
+				rank: 1,
+				at,
+				thing,
+				band: undefined
+			}))
 		].sort((a, b) => a.depth - b.depth || a.rank - b.rank) as {
+			at: number;
 			band?: Band;
 			thing?: Thing;
 		}[]
 	);
 
 	let col: HTMLElement;
-	let layout = $state<Layout>('narrow');
 	let live = $state(false);
 	let still = $state(false);
 	let playing = $state(false);
@@ -53,6 +80,32 @@ the play and the steps. -->
 	);
 
 	let run: Player | undefined;
+	let play: HTMLElement;
+
+	// Reads the real height of every label and band, and places the column again if one is taller
+	// than the room it was given.
+	function fit() {
+		const nodes = [...col.querySelectorAll<HTMLElement>('li[data-row]')];
+		const things = built.things.map((thing) => ({
+			depth: thing.depth,
+			height: thing[layout].height
+		}));
+		const bands = built.bands.map((band) => ({
+			type: band.type,
+			depth: band.depth,
+			height: band[layout].height
+		}));
+		let taller = false;
+		for (const node of nodes) {
+			const [kind, index] = node.dataset.row!.split(' ');
+			const box = (kind === 'thing' ? things : bands)[Number(index)];
+			if (node.offsetHeight <= box.height) continue;
+			box.height = node.offsetHeight;
+			taller = true;
+		}
+		relaid = taller ? { layout, laid: place({ items: things, bands }, built.floorDepth) } : null;
+		measure();
+	}
 
 	const middle = () => window.innerHeight / 2;
 	const columnTop = () => col.getBoundingClientRect().top + window.scrollY;
@@ -114,8 +167,16 @@ the play and the steps. -->
 	onMount(() => {
 		const wide = window.matchMedia('(min-width: 760px)');
 		const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+		let queued = 0;
+		const refit = () => {
+			cancelAnimationFrame(queued);
+			queued = requestAnimationFrame(fit);
+		};
+		const sizes = new ResizeObserver(refit);
+		for (const node of col.querySelectorAll('li[data-row]')) sizes.observe(node);
 		const sized = () => {
 			layout = wide.matches ? 'wide' : 'narrow';
+			refit();
 			measure();
 		};
 		const moved = () => {
@@ -130,7 +191,10 @@ the play and the steps. -->
 				const whole = Math.floor(carried);
 				carried -= whole;
 				if (whole) window.scrollBy({ top: whole, behavior: 'instant' });
-				return col.getBoundingClientRect().bottom > middle();
+				// A very tall window reaches its foot before the column's foot passes the middle.
+				const more =
+					window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 1;
+				return more && col.getBoundingClientRect().bottom > middle();
 			},
 			(now) => (playing = now),
 			{
@@ -153,6 +217,8 @@ the play and the steps. -->
 		live = true;
 		return () => {
 			run?.stop();
+			cancelAnimationFrame(queued);
+			sizes.disconnect();
 			for (const name of hands) window.removeEventListener(name, stop);
 			window.removeEventListener('scroll', measure);
 			window.removeEventListener('resize', sized);
@@ -162,16 +228,19 @@ the play and the steps. -->
 	});
 </script>
 
-{#snippet thing(one: Thing)}
+{#snippet thing(one: Thing, at: number)}
 	<li
 		class={[
 			'thing',
 			{
 				left: one.narrow.side < 0,
 				'pale-narrow': one.narrow.pale,
-				'pale-wide': one.wide.pale
+				'pale-wide': one.wide.pale,
+				'ground-narrow': one.narrow.ground,
+				'ground-wide': one.wide.ground
 			}
 		]}
+		data-row="thing {at}"
 		style:--narrow-top="{one.narrow.top}px"
 		style:--wide-top="{one.wide.top}px"
 		data-depth={one.depth}
@@ -184,14 +253,16 @@ the play and the steps. -->
 	</li>
 {/snippet}
 
-{#snippet band(one: Band)}
+{#snippet band(one: Band, at: number)}
 	<li
 		class={['band', one.type, { 'pale-narrow': one.narrow.pale, 'pale-wide': one.wide.pale }]}
+		data-row="band {at}"
 		style:--narrow-top="{one.narrow.top}px"
 		style:--wide-top="{one.wide.top}px"
 		style:--narrow-band={one.narrow.ground}
 		style:--wide-band={one.wide.ground}
 	>
+		{#if one.type === 'fact'}<span class="vh">{interactive.metres(one.depth)}: </span>{/if}
 		{one.text}
 		{#if one.note}<small>{one.note}</small>{/if}
 		{#if one.tighter}<small>{words.tighter(one.depth)}</small>{/if}
@@ -215,6 +286,12 @@ the play and the steps. -->
 		{/each}
 	</ul>
 	<p class="vh">{column.alt}</p>
+	{#if live}
+		<!-- The controls stand after sixty links; this is the short way to them. -->
+		<button type="button" class="skip" onclick={() => play.querySelector('button')?.focus()}>
+			{words.skip}
+		</button>
+	{/if}
 	<p class="first">{column.firstZone}</p>
 
 	<div class="plate">
@@ -239,12 +316,12 @@ the play and the steps. -->
 						>
 					{/each}
 				{/each}
-				<ol class="things" aria-label={words.things}>
+				<ol class="things" role="list" aria-label={words.things}>
 					{#each rows as row, k (k)}
 						{#if row.thing}
-							{@render thing(row.thing)}
+							{@render thing(row.thing, row.at)}
 						{:else if row.band}
-							{@render band(row.band)}
+							{@render band(row.band, row.at)}
 						{/if}
 					{/each}
 				</ol>
@@ -279,7 +356,7 @@ the play and the steps. -->
 					<strong>{words.readout(depth)}</strong>
 					<span>{words.pressure(bar)}</span>
 				</p>
-				<div class="buttons">
+				<div class="buttons" bind:this={play}>
 					{#if still}
 						<button type="button" onclick={() => go(shallower ?? 0)} disabled={at <= 0}>
 							{words.shallower}
@@ -328,6 +405,26 @@ the play and the steps. -->
 		--serif: 'Source Serif 4', Georgia, serif;
 		--clear: 64px;
 		margin-top: 8px;
+	}
+	.skip {
+		position: absolute;
+		left: -200vw;
+		min-height: 44px;
+		padding-inline: 14px;
+		border: 1px solid var(--rule);
+		border-radius: 8px;
+		background: transparent;
+		color: var(--ink);
+		font: 600 14px var(--text-font);
+	}
+	.skip:focus {
+		position: static;
+		display: block;
+		margin: 0 auto 10px;
+	}
+	/* A focused name is not left under the read-out bar. */
+	:global(html:has(.ifig-column.live)) {
+		scroll-padding-bottom: 150px;
 	}
 	.legend {
 		display: flex;
@@ -418,7 +515,13 @@ the play and the steps. -->
 		left: calc(50% + 22px);
 		width: min(125px, calc(50% - 32px));
 		line-height: 1.3;
-		scroll-margin-block: 90px;
+		overflow-wrap: break-word;
+	}
+	.thing.ground-narrow {
+		background: #2b4a6b;
+		box-shadow: 0 0 0 4px #2b4a6b;
+		border-radius: 2px;
+		text-shadow: none;
 	}
 	.thing.left {
 		left: auto;
@@ -723,6 +826,10 @@ the play and the steps. -->
 		border-radius: 8px;
 		background: #f5f0e4;
 	}
+	.rail input:active::-webkit-slider-thumb {
+		width: 26px;
+		height: 18px;
+	}
 	.rail input::-moz-range-thumb {
 		width: 14px;
 		height: 8px;
@@ -828,6 +935,14 @@ the play and the steps. -->
 		.thing.pale-narrow :global(img),
 		.band.pale-narrow :global(img) {
 			filter: none;
+		}
+		.thing.ground-narrow {
+			background: none;
+			box-shadow: none;
+		}
+		.thing.ground-wide {
+			background: #2b4a6b;
+			box-shadow: 0 0 0 4px #2b4a6b;
 		}
 		.thing.pale-wide,
 		.band.pale-wide {

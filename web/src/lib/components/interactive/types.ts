@@ -24,8 +24,12 @@ export interface Placed {
 	// The mark's true depth, and the label's top, in px from the surface.
 	y: number;
 	top: number;
+	// The height the label was placed with.
+	height: number;
 	side: 1 | -1;
 	pale: boolean;
+	// The water under it suits neither ink.
+	ground?: true;
 }
 
 export interface Thing {
@@ -47,8 +51,8 @@ export interface Band {
 	note?: string;
 	tighter?: boolean;
 	drawing?: Drawing;
-	narrow: { top: number; pale: boolean; ground: string };
-	wide: { top: number; pale: boolean; ground: string };
+	narrow: { top: number; height: number; pale: boolean; ground: string };
+	wide: { top: number; height: number; pale: boolean; ground: string };
 }
 
 export interface Stage {

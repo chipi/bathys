@@ -39,16 +39,19 @@
 		{/each}
 	</section>
 	<section class="sa-src">
-		<h2>{words.sources}</h2>
-		<ol>
-			{#each figure.sources as source (source.url)}
-				<li>
-					<a href={source.url} target="_blank" rel="noopener noreferrer external"
-						>{source.label} ↗</a
-					>
-				</li>
-			{/each}
-		</ol>
+		<!-- Supporting material: there for whoever opens it (UXS-012). -->
+		<details>
+			<summary>{words.sourcesCount(figure.sources.length)}</summary>
+			<ol>
+				{#each figure.sources as source (source.url)}
+					<li>
+						<a href={source.url} target="_blank" rel="noopener noreferrer external"
+							>{source.label} ↗</a
+						>
+					</li>
+				{/each}
+			</ol>
+		</details>
 		<p class="stamp">{figure.reviewed ? words.reviewed(figure.reviewed) : words.unreviewed}</p>
 		{#if !figure.reviewed}<Todo note="review" />{/if}
 	</section>
@@ -88,6 +91,18 @@
 		font-size: 0.9rem;
 		color: var(--muted);
 		max-width: 72ch;
+	}
+	summary {
+		display: flex;
+		align-items: center;
+		min-height: var(--ifig-control);
+		cursor: pointer;
+		color: var(--muted);
+		font-weight: 600;
+	}
+	summary:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
 	}
 	.notes h2 {
 		font-size: 1rem;

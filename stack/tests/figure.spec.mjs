@@ -124,6 +124,63 @@ for (const figure of columns) {
       }
     });
 
+    for (const [setting, css] of [
+      // WCAG 1.4.12, and a reader's smallest letter of 20 px.
+      [
+        'spaced text',
+        '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important }'
+      ],
+      ['large text', '.ifig-column li, .ifig-column li * { font-size: 20px !important }']
+    ]) {
+      for (const width of [320, 390, 1440]) {
+        test(`lays nothing over anything with ${setting} at ${width}`, async ({ page }) => {
+          await page.setViewportSize({ width, height: 844 });
+          await page.goto(address(figure));
+          await live(page);
+          await page.addStyleTag({ content: css });
+          await expect.poll(() => overlaps(page)).toEqual([]);
+          expect(await sideways(page)).toBe(false);
+        });
+      }
+    }
+
+    for (const [width, height] of [
+      [390, 844],
+      [1440, 900],
+      [844, 390]
+    ]) {
+      test(`leaves no focused name under the bar at ${width}`, async ({ page }) => {
+        await page.setViewportSize({ width, height });
+        await page.goto(address(figure));
+        await live(page);
+        const names = page.locator('.ifig-column li.thing a, .ifig-column .floor a');
+        await names.first().focus();
+        const covered = [];
+        for (let i = 1; i < (await names.count()); i++) {
+          await page.keyboard.press('Tab');
+          const hidden = await page.evaluate(() => {
+            const box = document.activeElement.getBoundingClientRect();
+            const bar = document.querySelector('.ifig-column .bar').getBoundingClientRect();
+            const across = box.left < bar.right && box.right > bar.left;
+            return across && box.bottom > bar.top + 1 && box.top < bar.bottom
+              ? document.activeElement.textContent.trim()
+              : null;
+          });
+          if (hidden) covered.push(hidden);
+        }
+        expect(covered).toEqual([]);
+      });
+    }
+
+    test('reaches the controls past the list with one press and another', async ({ page }) => {
+      await page.goto(address(figure));
+      await live(page);
+      const skip = page.getByRole('button', { name: 'Skip to the depth controls' });
+      await skip.focus();
+      await page.keyboard.press('Enter');
+      await expect(page.getByRole('button', { name: 'Go down' })).toBeFocused();
+    });
+
     test('plays when asked, and only then', async ({ page }) => {
       await page.goto(address(figure));
       await live(page);

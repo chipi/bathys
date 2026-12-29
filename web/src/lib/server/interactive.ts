@@ -1,6 +1,6 @@
 // The interactive figures of the content, and what their pages and cards take from them.
 import { figureAddress } from '#lib/address.ts';
-import { place, SCALE, type BandInput } from '#lib/components/interactive/layout.ts';
+import { boxes, place, SCALE, type BandInput } from '#lib/components/interactive/layout.ts';
 import type {
 	Band,
 	ColumnView,
@@ -152,8 +152,8 @@ function columnView(figure: ColumnFile): ColumnView {
 		...(thing.placed && { placed: words.column.placed[thing.placed] }),
 		...(thing.drawing && { drawing: thing.drawing })
 	}));
-	const narrow = place(labels, bands, floorDepth, 'narrow');
-	const wide = place(labels, bands, floorDepth, 'wide');
+	const narrow = place(boxes(labels, bands, 'narrow'), floorDepth);
+	const wide = place(boxes(labels, bands, 'wide'), floorDepth);
 
 	const placedThings: Thing[] = inColumn.map((thing, k) => ({
 		...shown(thing),

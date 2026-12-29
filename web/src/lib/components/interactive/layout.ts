@@ -174,7 +174,7 @@ export interface Laid {
 	stage: Stage;
 	// In the order given.
 	items: Placed[];
-	bands: { top: number; pale: boolean; ground: string }[];
+	bands: { top: number; height: number; pale: boolean; ground: string }[];
 }
 
 interface Element {
@@ -186,14 +186,37 @@ interface Element {
 	top: number;
 }
 
-/** Places the labels and bands of a column whose floor is at `floor` metres. */
-export function place(
+// The luminance the water has at most under pale ink, and at least under dark ink, for 4.5 to 1.
+const UNDER_PALE = 0.17;
+const UNDER_DARK = 0.26;
+
+/** What the column is placed from: a depth and a height for each label and band. */
+export interface Boxes {
+	items: { depth: number; height: number }[];
+	bands: { type: BandInput['type']; depth: number; height: number }[];
+}
+
+export function boxes(
 	items: (Label & { depth: number })[],
 	bands: BandInput[],
-	floor: number,
 	layout: Layout
-): Laid {
-	const heights = bands.map((band) => bandHeight(band, layout));
+): Boxes {
+	return {
+		items: items.map((item) => ({ depth: item.depth, height: labelHeight(item, layout) })),
+		bands: bands.map((band) => ({
+			type: band.type,
+			depth: band.depth,
+			height: bandHeight(band, layout)
+		}))
+	};
+}
+
+/**
+ * Places the labels and bands of a column whose floor is at `floor` metres: at build from estimated
+ * heights, and again in the browser where a reader's settings make a label taller than its estimate.
+ */
+export function place({ items, bands }: Boxes, floor: number): Laid {
+	const heights = bands.map((band) => band.height);
 	// Where a zone begins or the scale tightens, the scale pauses, so that the words cover no water.
 	const pauses: [number, number][] = bands.flatMap((band, k) =>
 		band.type === 'fact' ? [] : [[band.depth, heights[k] + 26] as [number, number]]
@@ -202,7 +225,7 @@ export function place(
 	const elements: Element[] = [
 		...items.map((item, k) => ({
 			depth: item.depth,
-			height: labelHeight(item, layout),
+			height: item.height,
 			item: k,
 			side: 1 as 1 | -1,
 			top: 0
@@ -296,14 +319,26 @@ export function place(
 	for (const one of elements) {
 		const middle = depthAt(one.top + one.height / 2, points);
 		if (one.item !== undefined) {
+			// A label over water that is neither dark nor light enough for its ink gets its own ground.
+			const pale = isPale(middle);
+			const ground = pale
+				? luminance(tintAt(depthAt(one.top, points))) > UNDER_PALE
+				: luminance(tintAt(depthAt(one.top + one.height, points))) < UNDER_DARK;
 			placed[one.item] = {
 				y: y(one.depth),
 				top: Math.round(one.top),
+				height: one.height,
 				side: one.side,
-				pale: isPale(middle)
+				pale: pale || ground,
+				...(ground && { ground })
 			};
 		} else {
-			bandsAt[one.band!] = { top: Math.round(one.top), pale: isPale(middle), ground: rgb(middle) };
+			bandsAt[one.band!] = {
+				top: Math.round(one.top),
+				height: one.height,
+				pale: isPale(middle),
+				ground: rgb(middle)
+			};
 		}
 	}
 

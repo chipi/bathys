@@ -1,9 +1,9 @@
-import { figureCards, figureView, publishedFigures } from './interactive';
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { modelView, publishedModels } from './models';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { figureCards, figureView, publishedFigures } from './interactive';
 import { contentDir } from '#roots';
 import { KINDS } from '#lib/components/atlas/kinds.ts';
 import { load as home } from '../../routes/+page.server';

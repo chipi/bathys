@@ -16,6 +16,7 @@ import { entries as sectionEntries, load as sectionLoad } from './[section]/+pag
 import { load as landingLoad } from './+page.server';
 import { entries as figurePages } from './figures/[id]/+page.server';
 import { checks, CONTENT } from '../../../tests/body';
+
 vi.mock('$app/env', () => ({ building: true }));
 
 const figureAddresses = (await figurePages()).map(({ id }) => `/science/figures/${id}`);

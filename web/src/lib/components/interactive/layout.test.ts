@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
 	bandHeight,
+	boxes,
 	depthAt,
 	isPale,
 	labelHeight,
@@ -32,21 +33,21 @@ const bands: BandInput[] = [
 const LAYOUTS: Layout[] = ['narrow', 'wide'];
 
 describe.each(LAYOUTS)('the %s column', (layout) => {
-	const laid = place(things, bands, 10935, layout);
-	const boxes = laid.items.map((placed, k) => ({
+	const laid = place(boxes(things, bands, layout), 10935);
+	const stood = laid.items.map((placed, k) => ({
 		...placed,
 		bottom: placed.top + labelHeight(things[k], layout)
 	}));
 
 	it('lays no label over another on its side', () => {
 		for (const side of [1, -1]) {
-			const column = boxes.filter((box) => box.side === side).sort((a, b) => a.top - b.top);
+			const column = stood.filter((box) => box.side === side).sort((a, b) => a.top - b.top);
 			column.slice(1).forEach((box, k) => expect(box.top).toBeGreaterThan(column[k].bottom));
 		}
 	});
 
 	it('keeps every label and band inside the water', () => {
-		for (const box of boxes) {
+		for (const box of stood) {
 			expect(box.top).toBeGreaterThanOrEqual(0);
 			expect(box.bottom).toBeLessThanOrEqual(laid.stage.height);
 		}
@@ -74,6 +75,23 @@ describe.each(LAYOUTS)('the %s column', (layout) => {
 			const found = depthAt(positionOf(depth, laid.stage.points), laid.stage.points);
 			expect(Math.abs(found - depth)).toBeLessThan(10);
 		}
+	});
+});
+
+describe('a label taller than its estimate', () => {
+	it('pushes what is under it down, and nothing lies over anything', () => {
+		const made = boxes(things, bands, 'narrow');
+		made.items.forEach((item) => (item.height *= 2));
+		const laid = place(made, 10935);
+		for (const side of [1, -1]) {
+			const column = laid.items.filter((box) => box.side === side).sort((a, b) => a.top - b.top);
+			column
+				.slice(1)
+				.forEach((box, k) => expect(box.top).toBeGreaterThan(column[k].top + column[k].height));
+		}
+		expect(laid.stage.height).toBeGreaterThanOrEqual(
+			Math.max(...laid.items.map((box) => box.top + box.height))
+		);
 	});
 });
 
