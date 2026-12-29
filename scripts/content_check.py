@@ -582,7 +582,9 @@ class Check:
             if "colour" in part:
                 known(what, [part["colour"]], colours)
         # A source's address is not ours, and the review's file name reaches no page.
-        for text in strings({k: v for k, v in document.items() if k not in ("sources", "reviewed")}):
+        for text in strings(
+            {k: v for k, v in document.items() if k not in ("sources", "reviewed")}
+        ):
             if OWN_FILE.search(text):
                 self.fault(where, f"a string names a file of ours: {text}", "schema")
         for source in document["sources"]:
