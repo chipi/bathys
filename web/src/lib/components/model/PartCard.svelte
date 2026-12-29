@@ -30,7 +30,7 @@
      which a move to another page in this one would lose. -->
 {#snippet cited(sources: Cited[])}
 	{#each sources as source, index (source.id)}
-		{#if index};{/if}<a
+		{index ? '; ' : ''}<a
 			href={`${modelSourcesAddress(modelId)}#${sourceAnchor(source.id)}`}
 			target="_blank"
 			rel="noopener"
