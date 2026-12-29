@@ -19,6 +19,7 @@ given time, and what the two people in it saw then.
 - The stretch is stated, and the same cut at true scale stands beside it.
 - The craft is drawn far larger than life, and the page says so.
 - What an account gave and what was worked out from the accounts are told apart at every moment.
+- Where the grid's floor and the craft's gauge part, the plate says so beside the craft.
 - One moment at a time: one title, one telling, at most one quotation.
 
 ## Scope

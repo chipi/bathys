@@ -1222,7 +1222,10 @@ read. The content check holds, in every build: a quotation stands in a passage o
 stop's text; every figure and time of day in a stop's title and text is in the quoted words; a clock is its minute, and
 it and a depth in feet are in the words unless marked as `worked` out; a depth agrees with the timeline; a level's
 depth and every figure in a level or a note is in its words or is one the profile gives; the profile runs from zero
-past the landing and agrees with the two depths recorded from the grid. No rule reads whether the words support the
+past the landing and agrees with the two depths recorded from the grid. Each stop's `bar` is the figure's one rule of pressure at its depth on the timeline, so that any view reads it and
+none works out its own: 1 bar at the surface and 1 for every `metres-per-bar`, with the denser deep water where
+`pressure.deepest` gives it in quoted words. The `plate-note` is held as a level is. A Celsius figure beside its quoted
+Fahrenheit is taken as quoted, and a note's `worked` times are its own reckoning. No rule reads whether the words support the
 sentence.
 
 **The split of the shared entry** is built: `entry.schema.json` asks none of
