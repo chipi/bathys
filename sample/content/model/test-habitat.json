@@ -14,16 +14,16 @@
 	"disclosure": {
 		"note": "A made-up reconstruction of a machine that never existed.",
 		"about_title": "About this model",
+		"counts": "Of {modelled} modelled parts, {measured} rest on a made-up dimension, {maker} on a made-up maker's figure, {drawn} are taken from a made-up plan, {seen} are sized by eye and {unknown} are not documented.",
 		"about": [
-			"Of {modelled} modelled parts, {measured} rest on a made-up dimension, {maker} on a made-up maker's figure, {drawn} are taken from a made-up plan, {seen} are sized by eye and {unknown} are not documented."
+			"Where a part is not documented, its made-up shape is invented."
 		]
 	},
 	"views": [
 		{
 			"id": "craft",
 			"title": "Meet Habitat Sample One.",
-			"line": "Drag to turn it. Press a piece.",
-			"invented": "Invented here: everything."
+			"line": "Drag to turn it. Press a piece."
 		}
 	],
 	"frame": "x along the hull, stern to bow; y up; z to starboard",

@@ -163,6 +163,7 @@ export interface Part extends ScenePart {
 	citations: Citation[];
 	uncertainty: { text: string };
 	material?: string;
+	material_citations?: Citation[];
 	note?: string;
 	size_text?: string;
 	invented?: string[];
@@ -220,7 +221,6 @@ export interface Preset {
 	dir: Point;
 	margin?: number;
 	ids?: string[];
-	studio?: { background: string };
 }
 
 /** What `/model/{id}.json` holds: the geometry and the surfaces, and none of the page's text. */
@@ -248,8 +248,9 @@ export interface ModelFile extends SceneData {
 	still: string;
 	reviewed: false | { on: string; file: string };
 	sources: Source[];
-	disclosure: { note: string; about_title: string; about: string[] };
-	views: { id: 'craft'; title: string; line: string; invented: string }[];
+	// `counts` asks the build for the number of parts known in each way; `about` holds no number of its own.
+	disclosure: { note: string; about_title: string; counts: string; about: string[] };
+	views: { id: 'craft'; title: string; line: string }[];
 	groups: { id: string; name: string; parent: string | null }[];
 	parts: Part[];
 	// The parts named where no model is drawn.
@@ -273,11 +274,10 @@ export interface PartView {
 	reading: boolean;
 	mount: boolean;
 	material?: string;
-	finish?: string;
 	partOf?: string;
-	madeWith: number;
 	reason?: string;
 	doesSources?: Cited[];
+	materialSources?: Cited[];
 	sizeSources?: Cited[];
 	// The same citations, one entry to a source, as the list shows them.
 	listSources?: string;

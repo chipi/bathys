@@ -77,6 +77,9 @@ describe('the model page', () => {
 			expect(html).toContain(`Sources (${model.sources.length})`);
 			for (const source of model.sources) expect(html).not.toContain(`href="${source.url}"`);
 			expect(html).not.toMatch(/\{(modelled|measured|seen|drawn|unknown|maker)\}/);
+			// The working matter stands with the sources, not here.
+			expect(html).not.toContain('Colours and finishes');
+			expect(html).not.toContain('modelled parts');
 			expect(html).not.toContain('mv-parts');
 			expect(html).not.toContain('id="part-');
 			expect(html).not.toContain('Show on the model');
@@ -108,6 +111,11 @@ describe('the sources page', () => {
 				expect(html).toContain(`href="${source.url}"`);
 				expect(html).toContain(text(source.label));
 			}
+			expect(html).toContain('Colours and finishes');
+			for (const finish of Object.values(model.finishes))
+				expect(html).toContain(text(finish.label));
+			expect(html).toContain('modelled parts');
+			expect(html).not.toMatch(/\{(modelled|measured|seen|drawn|unknown|maker)\}/);
 		}
 		expect(() =>
 			sources.load({ params: { kind: 'asset', id: 'no-such' } } as Parameters<

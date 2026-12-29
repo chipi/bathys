@@ -25,12 +25,13 @@
 		</p>
 	</header>
 
+	<p class="mv-counts">{data.counts}</p>
+
 	<ol>
 		{#each data.sources as source (source.id)}
 			<li id={sourceAnchor(source.id)}>
 				<strong>{source.short}.</strong>
-				{source.label}
-				<a
+				{source.label}&nbsp;<a
 					href={source.url}
 					target="_blank"
 					rel="noopener noreferrer external"
@@ -39,6 +40,15 @@
 			</li>
 		{/each}
 	</ol>
+
+	<section aria-labelledby="finishes-heading">
+		<h2 id="finishes-heading">{words.finishes}</h2>
+		<ul>
+			{#each data.finishes as finish (finish.evidence)}
+				<li>{words.finishGroup(finish.evidence, finish.names.join(', '))}</li>
+			{/each}
+		</ul>
+	</section>
 
 	<Cite title={data.fullName} path={modelSourcesAddress(data.id)} date={data.reviewed} />
 </main>
@@ -56,6 +66,21 @@
 	p {
 		margin: 0 0 6px;
 	}
+	.mv-counts {
+		margin-block-start: 16px;
+	}
+	h2 {
+		margin-block: 24px 8px;
+		font-size: 1.2rem;
+	}
+	ul {
+		padding-inline-start: 1.4em;
+		margin: 0 0 24px;
+	}
+	ul li {
+		margin-block-end: 8px;
+		overflow-wrap: anywhere;
+	}
 	.mv-line {
 		color: var(--muted);
 	}
@@ -68,7 +93,7 @@
 		padding-inline-start: 2em;
 		margin-block: 24px;
 	}
-	li {
+	ol li {
 		margin-block-end: 8px;
 		padding: 4px 8px;
 		border-radius: 6px;
@@ -76,7 +101,7 @@
 		/* An entry linked to from a part's card stands below the site's head, and is marked. */
 		scroll-margin-block-start: 88px;
 	}
-	li:target {
+	ol li:target {
 		background: var(--row-on);
 		outline: 1px solid var(--accent);
 	}

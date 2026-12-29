@@ -56,11 +56,12 @@
     },
     "disclosure": {
       "type": "object",
-      "required": ["note", "about_title", "about"],
+      "required": ["note", "about_title", "counts", "about"],
       "additionalProperties": false,
       "properties": {
         "note": { "$ref": "bathys:common#/$defs/text" },
         "about_title": { "$ref": "bathys:common#/$defs/text" },
+        "counts": { "$ref": "bathys:common#/$defs/text" },
         "about": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"}, "minItems": 1 }
       }
     },
@@ -69,13 +70,12 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["id", "title", "line", "invented"],
+        "required": ["id", "title", "line"],
         "additionalProperties": false,
         "properties": {
           "id": { "enum": ["craft"] },
           "title": { "$ref": "bathys:common#/$defs/text" },
-          "line": { "$ref": "bathys:common#/$defs/text" },
-          "invented": { "$ref": "bathys:common#/$defs/text" }
+          "line": { "$ref": "bathys:common#/$defs/text" }
         }
       }
     },
@@ -106,13 +106,7 @@
           "label": { "$ref": "bathys:common#/$defs/text" },
           "dir": { "$ref": "#/$defs/point" },
           "margin": { "type": "number", "exclusiveMinimum": 0 },
-          "ids": { "$ref": "#/$defs/ids" },
-          "studio": {
-            "type": "object",
-            "required": ["background"],
-            "additionalProperties": false,
-            "properties": { "background": {"$ref": "#/$defs/colour"} }
-          }
+          "ids": { "$ref": "#/$defs/ids" }
         }
       }
     },
@@ -286,6 +280,7 @@
           },
           "count": { "type": "integer", "minimum": 1 },
           "material": { "$ref": "bathys:common#/$defs/text" },
+          "material_citations": { "$ref": "#/$defs/citations" },
           "note": { "$ref": "bathys:common#/$defs/text" },
           "size_text": { "$ref": "bathys:common#/$defs/text" },
           "invented": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"} },

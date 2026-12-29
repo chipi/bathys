@@ -3,7 +3,6 @@ import { modelAddress } from '#lib/address.ts';
 import { citer } from '#lib/model/cite.ts';
 import { sizeWords } from '#lib/model/sizes.ts';
 import type { Confidence, ModelFile, PartView, SceneData, Source } from '#lib/model/types.ts';
-import { model as words } from '#lib/strings/model.ts';
 import { files } from './files';
 import { picture } from './media';
 import { release } from './release';
@@ -100,10 +99,11 @@ export interface ModelView {
 	configuration: string;
 	title: string;
 	line: string;
-	invented: string;
 	note: string;
 	aboutTitle: string;
 	about: string[];
+	// The working matter the model page leaves to the sources page.
+	counts: string;
 	still?: { src: string; alt: string; credit: string };
 	stillId: string;
 	reviewed: string | null;
@@ -127,7 +127,6 @@ function partViews(model: ModelFile): { system: string; view: PartView }[] {
 		...model.parts.map((part) => [part.id, part.name] as const)
 	]);
 	return model.parts.map((part) => {
-		const finish = model.finishes[part.finish];
 		const view: PartView = {
 			id: part.id,
 			name: part.name,
@@ -139,17 +138,19 @@ function partViews(model: ModelFile): { system: string; view: PartView }[] {
 			reading: part.does_basis === 'reading',
 			mount: !!part.mount,
 			material: part.material,
-			...(part.modelled &&
-				part.shape !== 'paint' && {
-					finish: words.card.finishValue(finish.label, finish.evidence_words)
-				}),
 			partOf: names.get(part.parent),
-			madeWith: model.parts.filter((other) => other.parent === part.id).length,
 			reason: part.modelled ? undefined : part.reason,
 			doesSources: part.does_citations?.length ? cite.grouped(part.does_citations) : undefined,
+			materialSources: part.material_citations?.length
+				? cite.grouped(part.material_citations)
+				: undefined,
 			sizeSources: part.citations.length ? cite.grouped(part.citations) : undefined,
 			listSources: part.citations.length
-				? cite.list([...part.citations, ...(part.does_citations ?? [])])
+				? cite.list([
+						...part.citations,
+						...(part.does_citations ?? []),
+						...(part.material_citations ?? [])
+					])
 				: undefined,
 			accuracy: part.uncertainty.text,
 			note: part.note,
@@ -180,12 +181,10 @@ export function modelView(model: ModelFile): ModelView {
 		configuration: model.configuration,
 		title: view.title,
 		line: view.line,
-		invented: view.invented,
 		note: model.disclosure.note,
 		aboutTitle: model.disclosure.about_title,
-		about: model.disclosure.about.map((text) =>
-			text.replace(/\{(\w+)\}/g, (_, key: string) => String(counts[key]))
-		),
+		about: model.disclosure.about,
+		counts: model.disclosure.counts.replace(/\{(\w+)\}/g, (_, key: string) => String(counts[key])),
 		still: stillOf(model),
 		stillId: model.still,
 		reviewed: model.reviewed ? day.format(new Date(model.reviewed.on)) : null,

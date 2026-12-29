@@ -119,8 +119,6 @@
 	<ModelAbout
 		title={view.aboutTitle}
 		paragraphs={view.about}
-		invented={view.invented}
-		finishes={view.finishes}
 		sources={view.sources.length}
 		sourcesHref={modelSourcesAddress(view.id)}
 	/>

@@ -1,4 +1,4 @@
-// The sources of a craft model, on a page of their own: supporting matter, a link away from the model.
+// A craft model's sources and its other supporting matter, a link away from the model.
 import { error } from '@sveltejs/kit';
 import { modelAddress } from '#lib/address.ts';
 import { modelOf, modelView, publishedModels } from '#lib/server/models.ts';
@@ -20,6 +20,8 @@ export const load: PageServerLoad = ({ params }) => {
 		fullName: view.fullName,
 		reviewed: view.reviewed,
 		sources: view.sources,
+		counts: view.counts,
+		finishes: view.finishes,
 		model: modelAddress(view.id),
 		share: shareImage(view.fullName, view.stillId)
 	};

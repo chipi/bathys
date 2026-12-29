@@ -18,9 +18,7 @@
 			[card.size, part.size],
 			part.count > 1 && [card.count, String(part.count)],
 			[card.material, part.material ?? card.noMaterial],
-			part.finish && [card.finish, part.finish],
 			part.partOf && [card.partOf, part.partOf],
-			part.madeWith > 0 && [card.madeWith, card.smaller(part.madeWith)],
 			part.reason && [card.notDrawn, part.reason]
 		].filter((row): row is string[] => !!row)
 	);
@@ -56,7 +54,7 @@
 			<dd>{value}</dd>
 		{/each}
 	</dl>
-	<details open>
+	<details>
 		<summary>{card.accuracyHeading}</summary>
 		{#if part.doesSources}
 			<p>{card.does} {@render cited(part.doesSources)}</p>
@@ -67,6 +65,9 @@
 			<p>{card.sizeAndPlace} {@render cited(part.sizeSources)}</p>
 		{:else}
 			<p>{card.noSizeSource}</p>
+		{/if}
+		{#if part.materialSources}
+			<p>{card.materialFrom} {@render cited(part.materialSources)}</p>
 		{/if}
 		<p>{card.accuracy(part.accuracy)}</p>
 		{#if part.note}<p>{part.note}</p>{/if}
@@ -129,6 +130,10 @@
 		block-size: 8px;
 		margin-inline-end: 6px;
 		border-radius: 50%;
+	}
+	/* The ring stands on the link's own box, clear of the words beside it. */
+	details a:focus-visible {
+		outline-offset: 0;
 	}
 	details {
 		color: var(--muted);

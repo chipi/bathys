@@ -215,7 +215,12 @@ for (const model of models) {
 
     await expect(stage(page)).toHaveAttribute('tabindex', '0');
     await expect(stage(page)).toHaveAccessibleDescription(/arrow keys step through its parts/);
+    // The line on the keys is described to every reader and seen only with the keyboard on the model.
+    const keys = page.locator('.mv-keys');
+    await expect.poll(async () => (await keys.boundingBox()).width).toBeLessThanOrEqual(1);
+    await page.keyboard.press('Shift');
     await stage(page).focus();
+    await expect.poll(async () => (await keys.boundingBox()).width).toBeGreaterThan(100);
     const order = ordered(model);
     const said = page.locator('[data-announce]');
     for (const [at, part] of order.entries()) {
@@ -306,6 +311,13 @@ for (const model of models) {
     await page.getByRole('button', { name: 'Colour by confidence' }).click();
     await frames(page);
     const camera = await page.locator('.mv-host').getAttribute('data-camera');
+
+    // The card's sources are folded away until the reader asks for them.
+    const fold = card(page).locator('details');
+    await expect(fold).not.toHaveAttribute('open', /.*/);
+    await fold.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(fold).toHaveAttribute('open', '');
 
     const source = model.sources.find((one) => one.id === order[at].citations[0].key);
     const link = card(page).getByRole('link', { name: new RegExp(source.short.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) }).first();

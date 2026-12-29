@@ -769,6 +769,12 @@ MODEL_FAULTS = [
     (MODEL, lambda d: d["presets"][2].update(ids=["walkway"]), "names no drawn part"),
     (MODEL, lambda d: named(d, "hull")["features"].update(seam_y=[1]), "schema"),
     (MODEL, lambda d: d["principal"].append("keel"), "the principal parts names 'keel'"),
+    (MODEL, lambda d: d["disclosure"].update(counts="{mesured}"), "no count: {mesured}"),
+    (MODEL, lambda d: d["disclosure"].update(about=["{seen} parts"]), "a count belongs in"),
+    (MODEL, lambda d: named(d, "hull").update(material_citations=[{"key": "s9"}]), "source 's9'"),
+    (MODEL, lambda d: named(d, "hull").update(material="steel (p.11)"), "has a page in its"),
+    (MODEL, lambda d: d["views"][0].update(invented="Everything."), "schema"),
+    (MODEL, lambda d: d["presets"][0].update(studio={"background": "#d3d3d3"}), "schema"),
 ]
 
 

@@ -265,7 +265,7 @@ export function createContactShadow(stage: Stage, data: SceneData) {
 						under.matrixWorldInverse
 					)
 				},
-				strength: { value: 0.62 }
+				strength: { value: 0.72 }
 			},
 			vertexShader:
 				'uniform mat4 view; varying vec4 vAt; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vAt = view * w; gl_Position = projectionMatrix * viewMatrix * w; }',
@@ -275,10 +275,6 @@ export function createContactShadow(stage: Stage, data: SceneData) {
 	);
 	mesh.rotation.x = -Math.PI / 2;
 	mesh.position.set(cx, floorY + 0.004, cz);
-	// The page dims the shadow on a pale ground through the material's opacity, as for any other.
-	mesh.onBeforeRender = () => {
-		mesh.material.uniforms.strength.value = 0.72 * mesh.material.opacity;
-	};
 	stage.studio.add(mesh);
 	stage.shadow = mesh;
 	let seen = -1;

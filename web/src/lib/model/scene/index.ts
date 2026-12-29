@@ -242,7 +242,6 @@ export function createViewer(
 	stage.resize(1, 1);
 	sync();
 	aim();
-	stage.setPale(preset.studio?.background);
 	frameCraft(0);
 	stage.changed();
 	controls.autoRotate = !options.reducedMotion;
@@ -258,7 +257,6 @@ export function createViewer(
 			select(null);
 			preset = found;
 			controls.autoRotate = false;
-			stage.setPale(found.studio?.background);
 			before = null;
 			moved = false;
 			frameCraft(1);

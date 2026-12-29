@@ -164,6 +164,8 @@
 				<img class="mv-still" src={still.src} alt={still.alt} />
 			{/if}
 			<div class="mv-host" bind:this={host}></div>
+			<!-- Read out as the stage's description; seen only by a reader who came by keyboard. -->
+			{#if phase === 'ready'}<p class="mv-keys" id="mv-keys">{words.keys}</p>{/if}
 		</div>
 		{@render card?.()}
 	</div>
@@ -174,7 +176,6 @@
 	</p>
 
 	{#if phase === 'ready'}
-		<p class="mv-keys" id="mv-keys">{words.keys}</p>
 		<div class="mv-bar">
 			<div role="group" aria-label={words.camera}>
 				{#each presets as one (one.id)}
@@ -183,7 +184,9 @@
 					</button>
 				{/each}
 			</div>
-			<button type="button" aria-pressed={tint} onclick={() => (tint = !tint)}>{words.tint}</button>
+			<button type="button" class="mv-tint" aria-pressed={tint} onclick={() => (tint = !tint)}>
+				{words.tint}
+			</button>
 		</div>
 		{#if tint}
 			<ul class="mv-legend" aria-label={words.legend}>
@@ -250,8 +253,23 @@
 		min-block-size: 1.55em;
 	}
 	.mv-keys {
-		color: var(--muted);
+		position: absolute;
+		inset-inline: 8px;
+		inset-block-start: 8px;
+		padding: 6px 10px;
+		border-radius: 8px;
+		background: var(--drawer-bg);
+		color: var(--ink);
 		font-size: 0.8rem;
+		pointer-events: none;
+	}
+	.mv-stage:not(:focus-visible) .mv-keys {
+		inline-size: 1px;
+		block-size: 1px;
+		padding: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 	.mv-credit {
 		color: var(--muted);
@@ -281,6 +299,18 @@
 		background: var(--ink);
 		border-color: var(--ink);
 		color: var(--bg);
+	}
+	/* A working view of the model, offered quietly. */
+	.mv-tint {
+		border-color: transparent;
+		color: var(--muted);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.mv-tint[aria-pressed='true'] {
+		background: transparent;
+		border-color: var(--rule);
+		color: var(--ink);
 	}
 	.mv-legend {
 		display: flex;

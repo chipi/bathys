@@ -23,6 +23,8 @@ MARKER = re.compile(r"\{ev:([^}]*)\}")
 # The counts a craft model's disclosure may ask the build to fill in.
 COUNTED = {"modelled", "measured", "maker", "drawn", "seen", "unknown"}
 PLACEHOLDER = re.compile(r"\{([^}]*)\}")
+# A page of a source, which a part's card names among its sources and not in the material.
+PAGE_REFERENCE = re.compile(r"\bpp?\.\s?\d|\bFig\.")
 # A string of a craft model that names a file of ours: everything in the model reaches the browser.
 OWN_FILE = re.compile(r"\.md\b|refs/|shots/| L\d|(?:^|[\s(])\.{1,2}/|/(?:Users|home)/")
 # The set phrases by which a text promises a piece that is not there yet, as the content uses them.
@@ -561,10 +563,15 @@ class Check:
             known(f"shell '{name}'", members, ids)
         known("halves", document.get("halves", {}).get("parts", []), ids)
         known("the principal parts", document["principal"], ids)
-        for text in document["disclosure"]["about"]:
+        disclosure = document["disclosure"]
+        for text in [*disclosure["about"], disclosure["counts"]]:
             for name in PLACEHOLDER.findall(text):
                 if name not in COUNTED:
                     self.fault(where, f"the disclosure asks for no count: {{{name}}}", "schema")
+        # The model page shows `about` and no count; `counts` stands with the sources.
+        for text in disclosure["about"]:
+            if PLACEHOLDER.search(text):
+                self.fault(where, "a count belongs in the disclosure's counts", "schema")
         # What a preset frames has to be on the screen: a paint is, on what it covers, and a
         # fitting whose mount is not documented is not.
         drawn = {
@@ -588,6 +595,9 @@ class Check:
             what = f"part '{part['id']}'"
             cited(what, part["citations"])
             cited(what, part.get("does_citations", []))
+            cited(what, part.get("material_citations", []))
+            if PAGE_REFERENCE.search(part.get("material", "")):
+                self.fault(where, f"{what} has a page in its material: cite it instead", "schema")
             if part["confidence"] != "unknown" and not part["citations"]:
                 self.fault(where, f"{what} is not cited, and is not 'unknown'", "fact")
             if part["does_basis"] == "source" and not part.get("does_citations"):

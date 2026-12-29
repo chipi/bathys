@@ -23,18 +23,6 @@ const DARK: Room = {
 		['#e9ded0', 0.9, [3, -14, 12], [24, 10]]
 	]
 };
-// The pale studio: light from all round and one soft key, on a plain ground.
-const PALE: Room = {
-	top: '#ffffff',
-	horizon: '#c9c9c9',
-	ground: '#8d8b88',
-	boxes: [
-		['#ffffff', 1.4, [-8, 14, 16], [20, 10]],
-		['#ffffff', 0.8, [18, 6, 8], [8, 18]],
-		['#ffffff', 0.7, [-20, 4, -8], [6, 16]]
-	]
-};
-
 function environment(renderer: THREE.WebGLRenderer, { top, horizon, ground, boxes }: Room) {
 	const scene = new THREE.Scene();
 	const room = new THREE.Mesh(
@@ -93,7 +81,6 @@ export function createStage(data: SceneData, options: { small: boolean; reducedM
 	renderer.shadowMap.autoUpdate = false;
 	const scene = new THREE.Scene();
 	const studioRoom = environment(renderer, DARK);
-	let paleRoom: ReturnType<typeof environment> | null = null;
 	scene.environment = studioRoom.texture;
 
 	const extent = Math.max(...Object.values(data.overall_box).map(([a, b]) => b - a));
@@ -131,9 +118,6 @@ export function createStage(data: SceneData, options: { small: boolean; reducedM
 	bounce.position.set(5, -9, 11);
 	studio.add(key, rim, bounce, floor);
 	scene.add(studio);
-
-	const lights = [key, rim, bounce];
-	const usual = lights.map((light) => [light.intensity, light.color.getHex()]);
 
 	const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 600);
 	const controls = new OrbitControls(camera, renderer.domElement);
@@ -190,26 +174,6 @@ export function createStage(data: SceneData, options: { small: boolean; reducedM
 			pixelRatio = Math.max(1, pixelRatio - 0.5);
 			renderer.setPixelRatio(pixelRatio);
 			renderer.setSize(size.x, size.y, false);
-		},
-		setPale(background?: string) {
-			if (background) {
-				paleRoom ??= environment(renderer, PALE);
-				scene.environment = paleRoom.texture;
-				scene.background = new THREE.Color(background);
-				key.intensity = 1.35;
-				rim.intensity = 0.5;
-				bounce.intensity = 0.55;
-				lights.forEach((light) => light.color.set('#ffffff'));
-			} else {
-				scene.environment = studioRoom.texture;
-				scene.background = null;
-				lights.forEach((light, i) => {
-					light.intensity = usual[i][0];
-					light.color.setHex(usual[i][1]);
-				});
-			}
-			floor.material.opacity = background ? 0.09 : 0.34;
-			if (stage.shadow) stage.shadow.material.opacity = background ? 0.45 : 1;
 		},
 		/** The camera position that shows `box` from `dir`. */
 		fit(box: THREE.Box3, dir: number[], margin = 1.08) {
@@ -282,7 +246,6 @@ export function createStage(data: SceneData, options: { small: boolean; reducedM
 		dispose() {
 			controls.dispose();
 			studioRoom.dispose();
-			paleRoom?.dispose();
 			floor.geometry.dispose();
 			floor.material.dispose();
 			key.shadow.map?.dispose();
