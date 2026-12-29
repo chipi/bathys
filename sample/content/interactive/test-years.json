@@ -1,0 +1,116 @@
+{
+	"id": "test-years",
+	"type": "years",
+	"title": "A test of years",
+	"line": "Every test day of a few test years.",
+	"intro": [
+		"Each line is one made-up year."
+	],
+	"still": "science-test-open",
+	"alt": "Lines of made-up temperatures, one for each made-up year.",
+	"seas": [
+		{
+			"id": "ocean",
+			"tab": "The first",
+			"heading": "The test ocean water",
+			"decimals": 1,
+			"low": 0,
+			"high": 30,
+			"ticks": [
+				10,
+				20
+			],
+			"area": "A made-up area.",
+			"says": [
+				{
+					"text": "The two warmest test years are the last two, to {to}.",
+					"claim": {
+						"kind": "warmest-years-are-last",
+						"series": "ocean",
+						"count": 2
+					}
+				}
+			]
+		},
+		{
+			"id": "med",
+			"tab": "The second",
+			"heading": "The test med water",
+			"decimals": 1,
+			"low": 0,
+			"high": 30,
+			"ticks": [
+				10,
+				20
+			],
+			"area": "A made-up area.",
+			"says": [
+				{
+					"text": "In this test box 1983 and 1984 are level.",
+					"claim": {
+						"kind": "warmest-two-level",
+						"series": "med",
+						"years": [
+							1983,
+							1984
+						],
+						"within": 0.05
+					}
+				},
+				{
+					"text": "The 2 January 1984 value is the highest so far.",
+					"claim": {
+						"kind": "highest-to-date",
+						"series": "med",
+						"date": "1984-01-02"
+					}
+				}
+			]
+		},
+		{
+			"id": "coral",
+			"tab": "The third",
+			"heading": "The test coral water",
+			"decimals": 1,
+			"low": 0,
+			"high": 30,
+			"ticks": [
+				10,
+				20
+			],
+			"area": "A made-up area.",
+			"says": [
+				{
+					"text": "On most test days the newest year is above the first.",
+					"claim": {
+						"kind": "latest-mostly-above",
+						"series": "coral",
+						"base": [
+							1982,
+							1982
+						]
+					}
+				}
+			]
+		}
+	],
+	"notes": [
+		{
+			"h": "Every day is counted",
+			"text": "Made-up days, each counted."
+		}
+	],
+	"sources": [
+		{
+			"id": "s1",
+			"label": "Test source",
+			"url": "https://example.org/",
+			"kind": "report"
+		}
+	],
+	"reviewed": {
+		"on": "2026-01-02",
+		"file": "test-review.md"
+	},
+	"to": "1984-01-02"
+}

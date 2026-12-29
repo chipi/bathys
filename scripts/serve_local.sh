@@ -88,6 +88,7 @@ mode_of() {
   case $1 in
     days-load) echo "from stored state: only the days missing or not yet final are fetched" ;;
     series-build) echo "from stored state: only the days whose day file changed, and their months" ;;
+    interactive-build) echo "full: every day held is read again" ;;
     argo-index) echo "full: the whole index is downloaded and replaces the floats held" ;;
     *)
       "$python" -c '
@@ -243,7 +244,7 @@ print("{key} {value} {unit} on {as_of}, state {state}".format(**f))
       [ -z "$lan" ] || echo "From a phone on the same network: http://$lan:${address##*:}/"
     fi
     echo "This loaded no data. To refresh it, once a day: make refresh"
-    echo "(days-load, series-build, heatwave-detect, argo-index, then the site). To stop: make serve-stop"
+    echo "(days-load, series-build, interactive-build, heatwave-detect, argo-index, then the site). To stop: make serve-stop"
     ;;
   days)
     if pgrep -f scripts/baseline_fetch.py >/dev/null; then
@@ -254,6 +255,18 @@ print("{key} {value} {unit} on {as_of}, state {state}".format(**f))
     job days-load
     ;;
   series) job series-build ;;
+  interactive)
+    # The bundles of the figures, with what each figure's words claim proved against them.
+    content=$(python3 scripts/roots.py content)
+    for id in el-nino-peru sea-surface-years; do
+      claims="$content/interactive/$id.json"
+      if [ -f "$claims" ]; then
+        job interactive-build --id "$id" --claims "$claims"
+      else
+        job interactive-build --id "$id"
+      fi
+    done
+    ;;
   heatwaves)
     # An extension that cannot be imported is a failure, not a missing command.
     has=$("$python" -c 'from bathys_ocean import EXTENSION

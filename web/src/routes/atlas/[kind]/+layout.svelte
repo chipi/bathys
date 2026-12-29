@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { lineUpAddress } from '#lib/address.ts';
+	import { model as modelWords } from '#lib/strings/model.ts';
 	import { onMount, tick, untrack, type Snippet } from 'svelte';
 	import { afterNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
@@ -215,6 +217,9 @@
 			<!-- The open entry's name is the page's heading. -->
 			<svelte:element this={open ? 'h2' : 'h1'} class="title">{words.name}</svelte:element>
 			<p>{words.intro}</p>
+			{#if data.lineUp}<p>
+					<a class="cat-lineup" href={lineUpAddress}>{modelWords.lineUp.title}</a>
+				</p>{/if}
 		</header>
 
 		{#snippet kindTiles()}

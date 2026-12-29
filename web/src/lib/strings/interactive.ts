@@ -47,6 +47,30 @@ export const interactive = {
 		unseen: (cut: number) =>
 			`At true scale the craft could not be seen on a cut ${number.format(Math.round(cut))} km long.`
 	},
+	years: {
+		seas: 'Which sea',
+		year: 'Year',
+		previous: 'Year before',
+		next: 'Year after',
+		play: 'Play the years',
+		pause: 'Pause',
+		replay: 'Play the years again',
+		compare: 'Compare with another year',
+		none: 'Compare…',
+		line: 'each year’s average',
+		failed: 'The daily values could not be loaded. The picture and the sentences stand.',
+		chart: (heading: string) => `${heading}: the temperature of each day of each year`,
+		reading: 'Day read from the chart',
+		degrees: (value: number, places: number) => `${value.toFixed(places)} °C`,
+		against: (value: number, places: number) =>
+			`${value > 0 ? '+' : value < 0 ? '−' : ''}${Math.abs(value).toFixed(places)} °C`,
+		base: (year: number) => `${year} against the middle of the 1980s, same day`,
+		mean: (value: string) => `${value} on average`,
+		key: 'Each line is a year; its shade is its decade',
+		evidence: (credit: string, last: string) => `${credit}. Days held to ${last}.`,
+		preliminary: 'The newest days are preliminary.',
+		source: 'The dataset'
+	},
 	column: {
 		kinds: { animal: 'Animal', craft: 'People and craft', place: 'Place' },
 		legend: {

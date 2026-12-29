@@ -10,6 +10,7 @@ import { createStage } from './stage.ts';
 
 // Taking apart is drawn by a viewer of its own, in the same built file as this one.
 export { createPull } from './apart.ts';
+export { createBlueprint } from './blueprint.ts';
 export { createHow } from './how.ts';
 
 export interface ViewerOptions {

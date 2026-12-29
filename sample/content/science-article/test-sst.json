@@ -18,6 +18,7 @@
 	],
 	"parts": [
 		{
+			"interactive": "test-years",
 			"h": "A table",
 			"ps": [
 				"Two rows of it begin with the same words."

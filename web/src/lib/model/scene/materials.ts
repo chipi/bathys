@@ -519,6 +519,10 @@ export function createMaterials(data: SceneData, planes?: Record<string, THREE.P
 			}
 			inject(material, uniforms, !!band);
 		}
+		if (f.see_through) {
+			const { opacity, writes_depth } = f.see_through;
+			Object.assign(material, { transparent: true, opacity, depthWrite: writes_depth });
+		}
 		if (state === 'highlight')
 			Object.assign(material, { emissive: new THREE.Color('#e8a33a'), emissiveIntensity: 0.32 });
 		if (state === 'ghost')

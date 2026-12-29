@@ -2,6 +2,7 @@
 import {
 	modelAddress,
 	modelApartAddress,
+	modelBlueprintAddress,
 	modelHowAddress,
 	modelSizeAddress
 } from '#lib/address.ts';
@@ -10,6 +11,7 @@ import { citer } from '#lib/model/cite.ts';
 import { sizeWords } from '#lib/model/sizes.ts';
 import type {
 	Apart,
+	BlueprintScene,
 	Confidence,
 	ModelFile,
 	PartView,
@@ -29,9 +31,9 @@ export function publishedModels(): ModelFile[] {
 export const modelOf = (assetId: string): ModelFile | undefined =>
 	publishedModels().find((found) => found.id === assetId);
 
-/** The model's picture, where its file is there. */
-export function stillOf(model: ModelFile) {
-	const found = picture(model.still);
+/** The model's picture, or the one `id` names, where its file is there. */
+export function stillOf(model: ModelFile, id: string = model.still) {
+	const found = picture(id);
 	if (!found?.src) return undefined;
 	return {
 		src: found.src,
@@ -102,19 +104,64 @@ function howOf({ how }: ModelFile) {
 
 export const howModels = () => publishedModels().filter((found) => found.how);
 
+/** The sources behind the drawing's figures, one number for each set of them, in the order met. */
+export function footnotes(model: ModelFile) {
+	const cite = citer(model.sources);
+	const all = [...(model.blueprint?.dimensions ?? []), ...(model.blueprint?.notes ?? [])];
+	const found: { key: string; sources: ReturnType<typeof cite.grouped> }[] = [];
+	const refs = all.map(({ citations }) => {
+		const key = cite.list(citations);
+		const at = found.findIndex((one) => one.key === key);
+		if (at >= 0) return at + 1;
+		found.push({ key, sources: cite.grouped(citations) });
+		return found.length;
+	});
+	return { refs, feet: found.map(({ sources }) => sources) };
+}
+
+function blueprintOf(model: ModelFile): BlueprintScene | undefined {
+	const plan = model.blueprint;
+	if (!plan) return undefined;
+	const { refs } = footnotes(model);
+	const { phone_view, views, cut, sections, unhidden } = plan;
+	const dimensions = plan.dimensions.map(({ view, a, b, from, to, text, drop_when_small }, i) => ({
+		view,
+		a,
+		b,
+		from,
+		to,
+		text,
+		drop_when_small,
+		ref: refs[i]
+	}));
+	const notes = plan.notes.map(({ view, from, to, text, cut_only }, i) => ({
+		view,
+		from,
+		to,
+		text,
+		cut_only,
+		ref: refs[dimensions.length + i]
+	}));
+	const inner = model.parts.filter((part) => plan.inner.includes(part.system)).map(({ id }) => id);
+	return { phone_view, views, cut, sections, unhidden, inner, dimensions, notes };
+}
+
+export const blueprintModels = () => publishedModels().filter((found) => found.blueprint);
+
 /** The models that say how they come apart. */
 export const apartModels = () => publishedModels().filter((found) => found.apart);
 
 /** The models with a drawing of how big they are. */
 export const sizeModels = () => publishedModels().filter((found) => found.size);
 
-export type ViewName = 'craft' | 'apart' | 'how' | 'size';
+export type ViewName = 'craft' | 'apart' | 'blueprint' | 'how' | 'size';
 
 /** The line of views under a model's title: none where the craft is all there is. */
 export function viewLinks(found: ModelFile, open: ViewName) {
 	const views: [ViewName, string | false][] = [
 		['craft', modelAddress(found.id)],
 		['apart', !!found.apart && modelApartAddress(found.id)],
+		['blueprint', !!found.blueprint && modelBlueprintAddress(found.id)],
 		['how', !!found.how && modelHowAddress(found.id)],
 		['size', !!found.size && modelSizeAddress(found.id)]
 	];
@@ -153,7 +200,8 @@ export function sceneData(model: ModelFile): SceneData {
 		decals,
 		parts,
 		apart: apartOf(model),
-		how: howOf(model)
+		how: howOf(model),
+		blueprint: blueprintOf(model)
 	};
 }
 

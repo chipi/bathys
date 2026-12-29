@@ -106,10 +106,39 @@ export const model = {
 		surface: 'surface',
 		about: (metres: string, feet: string) => `about ${metres} m (${feet} ft)`
 	},
+	lineUp: {
+		title: 'The craft, side by side',
+		line: 'The machines Bathys has rebuilt part by part, seen from their right, all at one scale.',
+		note: 'Each is drawn from its own model; choose one to see it.',
+		list: 'The craft, largest first',
+		model: 'See the model',
+		scale: 'Scale',
+		diver: 'A diver with fins',
+		diverNote: 'For scale: a drawing, taken as 1.8\u00a0m\u00a0(5.9\u00a0ft) tall.',
+		outline: (name: string) => `Outline of ${name}, seen from its right`,
+		// A figure and its unit are one word to the eye: no line breaks inside them.
+		metres: (m: number) =>
+			`${m.toLocaleString('en-GB', { maximumFractionDigits: m < 10 ? 2 : m < 100 ? 1 : 0 })}\u00a0m\u00a0(${(m * 3.28084).toLocaleString('en-GB', { maximumFractionDigits: m < 30 ? 1 : 0 })}\u00a0ft)`,
+		year: 'Year',
+		reached: 'Reached'
+	},
+	blueprintView: {
+		pageTitle: (name: string) => `${name}, the drawing · Bathys`,
+		listName: (name: string) => `${name}, the drawing`,
+		stageLabel: (name: string) => `The drawing of ${name}. Press a part to mark it.`,
+		loading: 'Drawing.',
+		views: 'Views on the drawing',
+		sheet: 'Sheet',
+		cut: 'Cutaway',
+		figures: 'The figures on the drawing',
+		sources: 'Sources of the numbers',
+		metres: (value: number) => `${value} m`
+	},
 	views: {
 		label: 'Views of the model',
 		craft: 'The craft',
 		apart: 'Take it apart',
+		blueprint: 'Blueprint',
 		how: 'How it works',
 		size: 'Size'
 	},

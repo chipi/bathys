@@ -1,6 +1,7 @@
 // A figure's page as it is built, which is what a reader without scripts has, and what a release does
 // with a figure no reviewer read.
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { dated } from '#lib/components/interactive/years.ts';
 import { all, CONTENT } from '../../../../tests/body';
 import { edit, fixtureContent, removeCopies } from '../../../../tests/fixtures/content-copy';
 
@@ -10,7 +11,9 @@ vi.mock('$app/state', () => ({ page: { url: new URL('http://localhost/'), params
 interface Figure {
 	id: string;
 	title: string;
-	type: 'column' | 'section';
+	type: 'column' | 'section' | 'years';
+	to?: string;
+	seas?: { heading: string; says: { text: string }[] }[];
 	stops?: { title: string; text: string; quote?: { text: string } }[];
 	items: { name: string; line: string; 'depth-m': number; 'on-floor'?: true }[];
 }
@@ -79,6 +82,24 @@ describe.skipIf(!figures.length)(`a figure's page on ${CONTENT}`, () => {
 		}
 	);
 
+	it('holds every sentence of the years without scripts, under the still', async () => {
+		for (const figure of figures.filter((f) => f.type === 'years')) {
+			const html = await page(figure.id);
+			const said = plain(html);
+			for (const sea of figure.seas!) {
+				expect(said).toContain(sea.heading);
+				for (const one of sea.says) expect(said).toContain(dated(one.text, figure.to!));
+			}
+		}
+	});
+
+	it.runIf(figures.some((figure) => figure.id === 'test-dive'))(
+		'tells a depth in metres first, with the account’s feet in brackets',
+		async () => {
+			expect(plain(await page('test-dive'))).toMatch(/about [\d,]+ m \([\d,]+ ft\)/);
+		}
+	);
+
 	it('gives every drawing its size and a text alternative, and loads none ahead', async () => {
 		for (const figure of figures) {
 			const images = (await page(figure.id)).match(/<img\b[^>]*>/g) ?? [];
@@ -133,7 +154,7 @@ describe('a release and a figure with no recorded review', () => {
 		'shows it while it is being written',
 		async () => {
 			const found = await as(false);
-			expect(found).toMatchObject({ pages: 3, card: 1, landing: 3, search: 3 });
+			expect(found).toMatchObject({ pages: 4, card: 1, landing: 4, search: 4 });
 			expect(found.cited).toBeGreaterThan(0);
 			expect(found.link).toBe('/science/figures/test-column');
 		},

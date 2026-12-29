@@ -11,6 +11,7 @@ from . import (
     event_list,
     events,
     floats_routes,
+    interactive_routes,
     maps,
     place_today,
     series_routes,
@@ -28,3 +29,4 @@ router.include_router(series_routes.router)
 router.include_router(days.router)
 router.include_router(place_today.router)
 router.include_router(floats_routes.router)
+router.include_router(interactive_routes.router)

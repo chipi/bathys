@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.36 · 2026-12-29  
+> **Status** · v0.38 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -55,8 +55,8 @@ is the one the mock-up's page carries.
 | globe | `/globe` | 1 | PRD-001 | UXS-004 |
 | pulse | `/pulse` | 1 | PRD-002 | UXS-005 |
 | stories | `/stories` | 2 | PRD-003 | UXS-006 |
-| atlas | `/atlas` and below | 1 | PRD-004 | UXS-001, UXS-002, UXS-010, UXS-011 |
-| science | `/science` | 2 | PRD-005, PRD-008 | UXS-007, UXS-012, UXS-013, UXS-014 |
+| atlas | `/atlas` and below | 1 | PRD-004 | UXS-001, UXS-002, UXS-010, UXS-011, UXS-016 |
+| science | `/science` | 2 | PRD-005, PRD-008 | UXS-007, UXS-012, UXS-013, UXS-014, UXS-015 |
 | lab (after V1) | `/lab` | 1 | PRD-006 | UXS-008 |
 | data | `/data` | 3 | PRD-007 | UXS-009 |
 
@@ -279,6 +279,7 @@ design flavours and is not part of the product.
 | A feature article | `/atlas/{kind}/{id}/story` | `migration.html?id=sardine-run` | D3 |
 | The Model view of a research asset | `/atlas/asset/{id}/model` | not in the mock-up | Built; only for an asset with a craft model (ADR-024) |
 | The sources of a craft model | `/atlas/asset/{id}/model/sources`, with `#src-{source}` for one | not in the mock-up | Built; linked from the Model view; holds the counts of parts and the finishes too |
+| The craft side by side | `/atlas/models` | not in the mock-up | Built; every craft with a model at one scale, reached from the research assets and each model page (UXS-016) |
 | A craft model's data | `/model/{id}.json` | not in the mock-up | Built; fetched by the Model view alone |
 | Every feature article | `/atlas/articles` | not in the mock-up | Built. No Atlas kind is `articles` |
 | Science | `/science`, with `#` for a zone | `science.html#sunlit` | `/science` locked; fragments as built |
@@ -421,7 +422,7 @@ every row.
 | globe | atlas (the panel over the Globe), pulse (an event's page) | the bar, home, pulse (event page), science | PRD-001 | UXS-004 |
 | pulse | atlas (events, places), globe | the bar, home, science, globe | PRD-002 | UXS-005 |
 | stories | atlas (places, species, feature articles, the list of every feature article) | the bar, home | PRD-003 | UXS-006 |
-| atlas | globe, pulse, atlas (linked entries, articles, the list of every feature article, an asset's Model view, and from it the model's sources) | every surface, and search | PRD-004 | UXS-001, UXS-002, UXS-010, UXS-011 |
+| atlas | globe, pulse, atlas (linked entries, articles, the list of every feature article, an asset's Model view, and from it the model's sources; the craft side by side) | every surface, and search | PRD-004 | UXS-001, UXS-002, UXS-010, UXS-011 |
 | science | atlas, globe, pulse, interactive figures | the bar (More on a phone), home, data views, atlas entries, the Lens on any page | PRD-005, PRD-008 | UXS-007, UXS-012, UXS-013 |
 | lab (after V1) | none | none in V1; its instruments are inside science | PRD-006 | UXS-008 |
 | contents | every science article, story, feature article, Atlas entry and reference page | the not-found page, search | none | UXS-010 |
@@ -559,6 +560,8 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.38 · 2026-12-29 · The craft side by side (`/atlas/models`): §url-structure, §surface-map (UXS-016).
+- v0.37 · 2026-12-29 · The year chart's contract: §surface-map.
 - v0.36 · 2026-12-29 · A mission and a story may show a figure's card: §surfaces/science, §surface-map.
 - v0.35 · 2026-12-29 · Interactive figures (PRD-008): §surfaces/science, §url-structure, §surface-map.
 - v0.34 · 2026-12-29 · A craft model's sources page holds its counts and finishes too: §url-structure.

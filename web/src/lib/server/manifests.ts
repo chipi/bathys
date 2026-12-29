@@ -5,6 +5,7 @@ import {
 	entryAddress,
 	featureAddress,
 	modelAddress,
+	lineUpAddress,
 	figureAddress,
 	sectionAddress,
 	storyAddress
@@ -17,6 +18,7 @@ import { atlas } from '#lib/strings/atlas.ts';
 import { shell } from '#lib/strings/shell.ts';
 import { science } from '#lib/strings/science.ts';
 import { stories as storyWords } from '#lib/strings/stories.ts';
+import { model as modelWords } from '#lib/strings/model.ts';
 import { content, type Entry, type EntryKind, type Source } from './content';
 import { featureArticles, firstLesson, scienceSections, type ScienceArticle } from './editorial';
 import { newestCards } from '../../routes/atlas/articles/cards.server';
@@ -39,7 +41,7 @@ export interface Shown {
 	own: boolean;
 	record: Picture | Graphic;
 	src: string | null;
-	// The still of a craft model: a render of ours, credited apart from the generated illustrations.
+	// The still or side view of a craft model: a render of ours, credited apart from the generated illustrations.
 	still?: true;
 	usedOn: Page[];
 }
@@ -317,9 +319,12 @@ function modelUses(u: Uses) {
 	const assets = content().kinds.get('asset');
 	for (const model of publishedModels()) {
 		u.use(model.still, page(model.full_name, modelAddress(model.id)));
-		const at = u.key(model.still);
-		const shown = at && u.found.get(at);
-		if (shown) shown.still = true;
+		if (model.side) u.use(model.side, page(modelWords.lineUp.title, lineUpAddress));
+		for (const id of [model.still, model.side]) {
+			const at = id && u.key(id);
+			const shown = at && u.found.get(at);
+			if (shown) shown.still = true;
+		}
 		const asset = assets?.get(model.id);
 		if (asset) u.use(model.still, page(asset.name, entryAddress('asset', asset.id)));
 	}
@@ -344,6 +349,11 @@ function figureUses(u: Uses) {
 				.map((entry) => page(entry.name, entryAddress('mission', entry.id)))
 		];
 		u.use(figure.still, [landing, ...cards], 'graphics');
+		// A chart of the years shows its still on its own page too, until the values are in.
+		if (figure.type === 'years') {
+			u.use(figure.still, on, 'graphics');
+			continue;
+		}
 		if (figure.type === 'section') {
 			u.use(figure.craft.graphic, on, 'graphics');
 			u.use(figure.plan.picture, on);

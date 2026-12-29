@@ -2,7 +2,17 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
-import type { Element, Params, Point, ScenePart, Shape, Span, Station } from '../types.ts';
+import type {
+	Element,
+	Params,
+	PlanStation,
+	Point,
+	Recess,
+	ScenePart,
+	Shape,
+	Span,
+	Station
+} from '../types.ts';
 
 type Geometry = THREE.BufferGeometry;
 type Strip = [number, number, number, number][];
@@ -194,17 +204,21 @@ function tubePaths(p: Params): Point[][] {
 }
 
 function tubes(p: Params, radius = p.diameter! / 2) {
+	// `sides` draws a thin run coarsely, where twelve sides are more than a reader can see.
+	const around = p.sides ?? 12;
 	const out: Geometry[] = [];
 	for (const path of tubePaths(p)) {
 		for (let i = 0; i < path.length; i++) {
-			out.push(new THREE.SphereGeometry(radius, 12, 8).translate(...path[i]));
+			out.push(
+				new THREE.SphereGeometry(radius, around, Math.ceil((around * 2) / 3)).translate(...path[i])
+			);
 			if (i)
 				out.push(
 					new THREE.TubeGeometry(
 						new THREE.LineCurve3(vec(path[i - 1]), vec(path[i])),
 						1,
 						radius,
-						12
+						around
 					)
 				);
 		}
@@ -665,17 +679,328 @@ function bolts(p: Params) {
 	);
 }
 
+// A lofted hull standing on end. `outline` is half a horizontal section, [u, w] from the middle of the after face to
+// the middle of the forward one: u runs aft to forward and w is a share of the half width. Each station gives a height
+// its after and forward ends (x) and its half width; `from` and `to` take a length of the hull, so that pieces share
+// one set of stations. A recess pulls the surface inside a range of x, y and z back to a flat floor (`axis` 'z' for a
+// flank, 'x' for the forward face); `round` makes its edge a superellipse of that power. A recess with an `outline` of
+// [z, y] points is a hollow in the forward face: flat at `floor` within the share `inner` of the way from its `centre`
+// to that rim, its wall flaring out to meet the skin there. A facet [nx, ny, nz, d] planes the forward face back to
+// n.p = d. With `skin`, only the sheet of surface within the given x and z is made, lifted a little off the hull.
+export function planSections(p: Params) {
+	const stations = p.stations as PlanStation[];
+	const y = stations.map((s) => s.y);
+	const curve = (key: 'aft' | 'fore' | 'half') => {
+		const v = stations.map((s) => s[key]);
+		const m = slopes(y, v);
+		return (at: number) => {
+			let i = 1;
+			while (i < y.length - 1 && at > y[i]) i++;
+			const h = y[i] - y[i - 1];
+			const t = THREE.MathUtils.clamp((at - y[i - 1]) / h, 0, 1);
+			return (
+				(2 * t ** 3 - 3 * t ** 2 + 1) * v[i - 1] +
+				(t ** 3 - 2 * t ** 2 + t) * h * m[i - 1] +
+				(-2 * t ** 3 + 3 * t ** 2) * v[i] +
+				(t ** 3 - t ** 2) * h * m[i]
+			);
+		};
+	};
+	const [aft, fore, half] = [curve('aft'), curve('fore'), curve('half')];
+	return (at: number) => ({ aft: aft(at), fore: fore(at), half: half(at) });
+}
+
+// The lines across a rounded recess: close to its two edges where the wall is steep, few between
+// for a box-like one, evenly spaced for an oval.
+function stops([a, b]: Span, round: number) {
+	const half = (b - a) / 2;
+	if (round < 4) return Array.from({ length: 9 }, (_, i) => a + ((b - a) * i) / 8);
+	return [0.025, 0.055, 0.09, 0.14, 0.24].flatMap((d) => [a + d * half, b - d * half]);
+}
+
+type Hollow = Recess & { outline: Span[]; centre: Span; inner: number };
+const isHollow = (r: Recess): r is Hollow => !!r.outline;
+
+function planLoft(p: Params) {
+	const EDGE = 0.002;
+	const at = planSections(p);
+	const stations = p.stations as PlanStation[];
+	const recesses = p.skin ? [] : (p.recesses ?? []);
+	const spline = new THREE.CatmullRomCurve3(
+		p.outline!.map(([u, w]) => new THREE.Vector3(u, w, 0)),
+		false,
+		'centripetal'
+	);
+	// The curve is held inside the box the points are given in, so that the stations stay the
+	// hull's limits.
+	const fine = spline
+		.getPoints(600)
+		.map((q) => [q.x, q.y].map((v) => THREE.MathUtils.clamp(v, 0, 1)));
+	const point = (t: number) => {
+		const f = t * (fine.length - 1);
+		const i = Math.min(fine.length - 2, Math.floor(f));
+		return [0, 1].map((k) => THREE.MathUtils.lerp(fine[i][k], fine[i + 1][k], f - i));
+	};
+	const widest = fine.reduce((best, q, i) => (q[1] > fine[best][1] ? i : best), 0);
+	const corner = fine.reduce((best, q, i) => (i < widest && q[0] < fine[best][0] ? i : best), 0);
+	// Where along the outline one of the two coordinates takes a value, between two of its points.
+	const find = (k: number, value: number, from: number, to: number) => {
+		for (let i = from; i < to; i++) {
+			const [a, b] = [fine[i][k], fine[i + 1][k]];
+			if ((a - value) * (b - value) <= 0 && a !== b)
+				return (i + (value - a) / (b - a)) / (fine.length - 1);
+		}
+		return null;
+	};
+
+	// A hollow's rim is a closed curve through its points, so that its wall has no flats.
+	const rims = new Map<Recess, Span[]>(
+		recesses.filter(isHollow).map((r) => [
+			r,
+			new THREE.CatmullRomCurve3(
+				r.outline.map(([z, y]) => new THREE.Vector3(z, y, 0)),
+				true,
+				'centripetal'
+			)
+				.getPoints(160)
+				.slice(1)
+				.map((q): Span => [q.x, q.y])
+		])
+	);
+	const [first] = rims.values();
+	const hollow = first
+		? { points: first, reach: Math.max(...first.map((q) => Math.abs(q[0]))) }
+		: null;
+
+	const [from, to] = [p.from ?? stations[0].y, p.to ?? stations.at(-1)!.y];
+	const rows = [from, to];
+	const step = p.step ?? 0.05;
+	for (let v = from + step; v < to - step / 3; v += step) rows.push(v);
+	const cuts: { k: number; at: number; once?: boolean }[] = [];
+	for (const r of p.skin ? [p.skin as Recess] : recesses) {
+		if (r.outline) {
+			// Rows close together where the rim lies nearly level, at its head and foot; its columns
+			// are set per row.
+			const ys = r.outline.map((q) => q[1]);
+			const [low, high] = [Math.min(...ys), Math.max(...ys)];
+			for (let v = low; v <= high; v += 0.022) rows.push(v);
+			for (const d of [-0.002, 0.002, 0.006, 0.012]) rows.push(low + d, high - d);
+			continue;
+		}
+		for (const v of r.y ?? []) rows.push(v - EDGE, v + EDGE);
+		if (r.axis !== 'x') for (const x of r.x ?? []) cuts.push({ k: 0, at: x });
+		if (r.axis !== 'z') for (const z of r.z ?? []) cuts.push({ k: 1, at: Math.abs(z) });
+		if (r.y && r.round) {
+			// Lines only where a soft edge needs them, so that a niche does not cost the whole hull
+			// its triangles.
+			rows.push(...stops(r.y, r.round));
+			if (r.axis === 'x')
+				for (const z of stops(r.z!, r.round)) cuts.push({ k: 1, at: Math.abs(z), once: true });
+			else for (const x of stops(r.x!, r.round)) cuts.push({ k: 0, at: x, once: true });
+		}
+	}
+	rows.sort((a, b) => a - b);
+	const heights = rows.filter(
+		(v, i) => v >= from && v <= to && (i === 0 || v - rows[i - 1] > 1e-6)
+	);
+	const samples = p.samples ?? 72;
+	const base = Array.from({ length: samples + 1 }, (_, i) => i / samples);
+
+	// With a hollow, the forward columns are laid out from the rim at that height: one runs along
+	// the rim itself, so that the edge is a line of the mesh and cannot come out saw-toothed.
+	const rimColumns = (wide: number, y: number) => {
+		let rim = 0;
+		hollow!.points.forEach((a, i) => {
+			const b = hollow!.points[(i + 1) % hollow!.points.length];
+			if ((a[1] - y) * (b[1] - y) <= 0 && a[1] !== b[1])
+				rim = Math.max(rim, Math.abs(a[0] + ((y - a[1]) / (b[1] - a[1])) * (b[0] - a[0])));
+		});
+		rim = Math.min(Math.max(rim, 0.004), wide * 0.9);
+		const join = Math.min(hollow!.reach + 0.05, wide * 0.96);
+		const turn = find(1, join / wide, widest, fine.length - 1) ?? 1;
+		const column = (z: number) => find(1, z / wide, widest, fine.length - 1) ?? 1;
+		const AFT = 30;
+		const OUT = 6;
+		const IN = 16;
+		return [
+			...Array.from({ length: AFT }, (_, i) => (turn * i) / AFT),
+			turn,
+			...Array.from({ length: OUT }, (_, i) => column(join + (rim - join) * ((i + 1) / OUT))),
+			// Close together just inside the rim, where the wall turns fastest.
+			...Array.from({ length: IN }, (_, i) =>
+				i === IN - 1 ? 1 : column(rim * (1 - ((i + 1) / IN) ** 1.5))
+			)
+		];
+	};
+	// One section: the same number of points at every height, gathered at the recess edges.
+	const half = (y: number) => {
+		const { aft, fore, half: wide } = at(y);
+		const extra = cuts.flatMap((c) =>
+			(c.once ? [0] : [-EDGE, EDGE]).map((d) => {
+				const t =
+					c.k === 0
+						? find(0, (c.at + d - aft) / (fore - aft), corner, fine.length - 1)
+						: find(1, (c.at + d) / wide, widest, fine.length - 1);
+				return t ?? (c.k === 0 ? 1 : 0.5);
+			})
+		);
+		return [...(hollow ? rimColumns(wide, y) : base), ...extra]
+			.sort((a, b) => a - b)
+			.map((t): Span => {
+				const [u, w] = point(t);
+				return [aft + u * (fore - aft), w * wide];
+			});
+	};
+	// Starboard from the after face to the nose, then port back again.
+	const section = (y: number) => {
+		const s = half(y);
+		return [
+			...s,
+			...s
+				.slice(0, -1)
+				.reverse()
+				.map(([x, z]): Span => [x, -z])
+		];
+	};
+
+	const inside = (r: Recess, x: number, y: number, z: number) => {
+		const mid = (a: Span) => [(a[0] + a[1]) / 2, (a[1] - a[0]) / 2];
+		const [value, range] = r.axis === 'x' ? [z, r.z!] : [x, r.x!];
+		const [cy, hy] = mid(r.y!);
+		const [ca, ha] = mid(range);
+		if (r.round) {
+			const d =
+				(Math.abs((y - cy) / hy) ** r.round + Math.abs((value - ca) / ha) ** r.round) **
+				(1 / r.round);
+			return THREE.MathUtils.clamp((1 - d) / 0.12, 0, 1);
+		}
+		return Math.abs(y - cy) < hy && Math.abs(value - ca) < ha ? 1 : 0;
+	};
+	// How far out from a hollow's centre to its rim a point is: 0 at the centre, 1 on the rim.
+	const toRim = (r: Hollow, z: number, y: number) => {
+		const outline = rims.get(r)!;
+		const { centre } = r;
+		const d = [z - centre[0], y - centre[1]];
+		let nearest = Infinity;
+		outline.forEach((a, i) => {
+			const b = outline[(i + 1) % outline.length];
+			const e = [b[0] - a[0], b[1] - a[1]];
+			const det = d[1] * e[0] - d[0] * e[1];
+			if (!det) return;
+			const t = ((a[1] - centre[1]) * e[0] - (a[0] - centre[0]) * e[1]) / det;
+			const s = ((a[1] - centre[1]) * d[0] - (a[0] - centre[0]) * d[1]) / det;
+			if (t > 0 && s >= 0 && s <= 1) nearest = Math.min(nearest, t);
+		});
+		return 1 / nearest;
+	};
+	const sink = (x: number, y: number, z: number): Span => {
+		let out: Span = [x, z];
+		// `soften` rounds the ridge between a facet and the skin over that many metres.
+		const soft = p.soften ?? 0;
+		for (const [nx, ny, nz, d] of p.facets ?? []) {
+			const plane = (d - ny * y - nz * out[1]) / nx;
+			const near = soft ? Math.max(0, soft - Math.abs(out[0] - plane)) / soft : 0;
+			out[0] = Math.min(out[0], plane) - (near * near * soft) / 4;
+		}
+		for (const r of recesses) {
+			if (isHollow(r)) {
+				if (!(out[0] > r.floor!)) continue;
+				const rim = toRim(r, out[1], y);
+				// Steepest at the rim, so that the edge is crisp; level where it meets the floor.
+				const s = THREE.MathUtils.clamp((1 - rim) / (1 - r.inner), 0, 1);
+				out = [THREE.MathUtils.lerp(out[0], r.floor!, s * (2 - s)), out[1]];
+				continue;
+			}
+			const flank = r.axis !== 'x';
+			const beyond = flank
+				? out[1] * r.floor! > 0 && Math.abs(out[1]) > Math.abs(r.floor!)
+				: out[0] > r.floor!;
+			if (!beyond) continue;
+			const k = inside(r, out[0], y, out[1]);
+			if (k)
+				out = flank
+					? [out[0], THREE.MathUtils.lerp(out[1], r.floor!, k)]
+					: [THREE.MathUtils.lerp(out[0], r.floor!, k), out[1]];
+		}
+		return out;
+	};
+
+	const sections = heights.map((v) =>
+		section(v).map(([x, z]) => {
+			const [a, b] = sink(x, v, z);
+			return [a, v, b];
+		})
+	);
+	const n = sections[0].length;
+	const position = sections.flat(2);
+	const within = (v: number, range?: Span) =>
+		!range || (v >= range[0] - 1e-4 && v <= range[1] + 1e-4);
+	const index: number[] = [];
+	for (let k = 1; k < heights.length; k++) {
+		for (let i = 0; i < n - 1; i++) {
+			const [a, b] = [(k - 1) * n + i, k * n + i];
+			if (p.skin) {
+				const corners = [a, a + 1, b, b + 1].map((j) => position.slice(j * 3, j * 3 + 3));
+				const { x: xs, y: ys, z: zs } = p.skin;
+				if (!corners.every(([x, v, z]) => within(x, xs) && within(z, zs) && within(v, ys)))
+					continue;
+			}
+			// Each cell is split along its shorter diagonal, so that a recess's slanting edge does not
+			// come out saw-toothed.
+			const far = (i1: number, i2: number) =>
+				Math.hypot(...[0, 1, 2].map((j) => position[i1 * 3 + j] - position[i2 * 3 + j]));
+			if (far(a + 1, b) <= far(a, b + 1)) index.push(a, a + 1, b, a + 1, b + 1, b);
+			else index.push(a, a + 1, b + 1, a, b + 1, b);
+		}
+	}
+	if (!p.skin) {
+		for (const [row, up] of [
+			[0, false],
+			[heights.length - 1, true]
+		] as const) {
+			const ring = sections[row];
+			const centre = position.length / 3;
+			const ends = at(heights[row]);
+			position.push((ends.aft + ends.fore) / 2, heights[row], 0);
+			// The cap has its own rim, so that its edge stays crisp.
+			for (const q of ring) position.push(...q);
+			for (let i = 0; i < n - 1; i++) {
+				if (up) index.push(centre, centre + 1 + i, centre + 2 + i);
+				else index.push(centre, centre + 2 + i, centre + 1 + i);
+			}
+		}
+	}
+	const g = new THREE.BufferGeometry();
+	g.setAttribute('position', new THREE.Float32BufferAttribute(position, 3));
+	g.setIndex(index);
+	const solidly = toCreasedNormals(g, Math.PI / 5);
+	if (p.skin) {
+		const P = solidly.attributes.position;
+		const N = solidly.attributes.normal;
+		const lift = p.skin.lift ?? 0.004;
+		for (let i = 0; i < P.count; i++)
+			P.setXYZ(
+				i,
+				P.getX(i) + N.getX(i) * lift,
+				P.getY(i) + N.getY(i) * lift,
+				P.getZ(i) + N.getZ(i) * lift
+			);
+	}
+	return solidly;
+}
+
 const simple: Partial<Record<Shape, (p: Params) => Geometry>> = {
 	lathe,
 	dome,
 	sphere_joint: sphereJoint,
 	grating,
 	bolts,
-	cylinder: (p) => turned(p.diameter! / 2, (p.diameter_end ?? p.diameter!) / 2, p.length!),
+	cylinder: (p) => turned(p.diameter! / 2, (p.diameter_end ?? p.diameter!) / 2, p.length!, p.sides),
 	cone: (p) => turned(p.diameter! / 2, (p.diameter_end ?? p.diameter!) / 2, p.length!),
 	sphere_slice: sphereSlice,
 	sphere_band: sphereBand,
-	box: (p) => roundedBox(p.size!),
+	// `sharp` leaves a small box, one of many, without its rounded edges.
+	box: (p) => (p.sharp ? new THREE.BoxGeometry(...p.size!) : roundedBox(p.size!)),
 	torus
 };
 
@@ -893,6 +1218,8 @@ function oneSide(part: ShapedPart, parts: ScenePart[]): Copy[] {
 		}
 		case 'loft':
 			return whole(loft(p));
+		case 'plan_loft':
+			return whole(planLoft(p));
 		case 'plate': {
 			// A plate seen from ahead or astern has the outline [across, up]; any other is [along, up].
 			const flat = plate(p);

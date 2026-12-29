@@ -5,7 +5,8 @@
 	import { interactive as words } from '#lib/strings/index.ts';
 	import type { FigureCard } from './types.ts';
 
-	let { card }: { card: FigureCard } = $props();
+	// Under a page's own name, with no heading between, the title is level 2 and looks the same.
+	let { card, level }: { card: FigureCard; level?: number } = $props();
 </script>
 
 <div class="figcard">
@@ -20,7 +21,7 @@
 		{/if}
 	</div>
 	<div class="words">
-		<h3>{card.title}</h3>
+		<h3 aria-level={level}>{card.title}</h3>
 		<p>{card.line}</p>
 		<a href={card.href}>{words.open(card.title)} →</a>
 		{#if card.still.credit}

@@ -45,6 +45,7 @@ def _cli() -> dict:
         datasets,
         dayfile,
         detect,
+        interactive_build,
         jobs,
         load,
         measure,
@@ -65,6 +66,9 @@ def _cli() -> dict:
         "series-build": CliCommand(parse=series.parse, run=series.run_cli),
         "heatwave-detect": CliCommand(parse=detect.parse, run=detect.run_cli),
         "heatwave-measure": CliCommand(parse=measure.parse, run=measure.run_cli),
+        "interactive-build": CliCommand(
+            parse=interactive_build.parse, run=interactive_build.run_cli
+        ),
         "datasets-export": CliCommand(parse=datasets.parse_export, run=datasets.run_export_cli),
     }
     return obs.observed(commands)

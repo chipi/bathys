@@ -31,8 +31,16 @@ export interface Params {
 	size?: Point;
 	stretch?: Span;
 	squash?: number;
-	// loft
-	stations?: Station[] | number[];
+	// loft, and the upright hull of `plan_loft`
+	stations?: Station[] | PlanStation[] | number[];
+	// plan loft
+	outline?: Span[];
+	samples?: number;
+	step?: number;
+	facets?: [number, number, number, number][];
+	soften?: number;
+	recesses?: Recess[];
+	skin?: { x?: Span; y?: Span; z?: Span; lift?: number };
 	round_half_width?: number;
 	smooth?: boolean;
 	// sphere slice, band and strap
@@ -70,6 +78,7 @@ export interface Params {
 	bar?: number;
 	thick?: number;
 	sides?: number;
+	sharp?: boolean;
 	points?: [number, number, number, number, number, number][];
 	circle?: { count: number; radius: number; squash?: number };
 	collar_diameter?: number;
@@ -89,6 +98,28 @@ export interface Station {
 	half: number;
 	top: number;
 	bottom: number;
+}
+
+/** One height of a `plan_loft` hull: its after and forward ends and its half width. */
+export interface PlanStation {
+	y: number;
+	aft: number;
+	fore: number;
+	half: number;
+}
+
+/** A place where a `plan_loft` surface is drawn back to a flat floor. */
+export interface Recess {
+	axis?: 'x' | 'z';
+	x?: Span;
+	y?: Span;
+	z?: Span;
+	floor?: number;
+	round?: number;
+	// A hollow: its rim as [z, y] points, the centre and the share of the way that is flat.
+	outline?: Span[];
+	centre?: Span;
+	inner?: number;
 }
 
 export interface Element {
@@ -114,6 +145,7 @@ export type Shape =
 	| 'limb'
 	| 'compound'
 	| 'loft'
+	| 'plan_loft'
 	| 'plate'
 	| 'tower'
 	| 'propeller'
@@ -199,6 +231,9 @@ export interface Finish {
 	inside_colour?: string;
 	list_coloured?: boolean;
 	physical?: Record<string, number>;
+	// A clear cover or a pane: how much of it hides what is behind, and whether it stands in the
+	// way of what is drawn after it.
+	see_through?: { opacity: number; writes_depth: boolean };
 }
 
 export interface PaintScheme {
@@ -317,6 +352,64 @@ export interface Told {
 	citations: Citation[];
 }
 
+export type ViewKey = 'side' | 'front' | 'top';
+
+/** One view of the drawing: where it looks from, and the metres it holds across and up. */
+export interface SheetView {
+	title: string;
+	dir: Point;
+	up: Point;
+	u: Span;
+	v: Span;
+}
+
+export interface Dimension {
+	view: ViewKey;
+	a: Point;
+	b: Point;
+	from: Point;
+	to: Point;
+	text: string;
+	drop_when_small?: boolean;
+}
+
+export interface Leader {
+	view: ViewKey;
+	from: Point;
+	to: Point;
+	text: string;
+	cut_only?: boolean;
+}
+
+/** The drawing as the file says it. */
+export interface BlueprintPlan {
+	title: string;
+	line: string;
+	note: string;
+	name_block: { name: string; subtitle: string; note: string };
+	// The view a narrow screen opens on.
+	phone_view: ViewKey | 'sheet';
+	views: Record<ViewKey, SheetView>;
+	dimensions: (Dimension & { citations: Citation[] })[];
+	notes: (Leader & { citations: Citation[] })[];
+	cut: Record<string, { normal: Point; at: number }>;
+	sections: Section[];
+	// The systems whose hidden lines are drawn only in the cut view, and the parts that have none.
+	inner: string[];
+	unhidden: string[];
+}
+
+/** The same for the drawing: each figure with the number of its sources, and the parts by id. */
+export interface BlueprintScene extends Pick<
+	BlueprintPlan,
+	'phone_view' | 'views' | 'cut' | 'sections'
+> {
+	dimensions: (Dimension & { ref: number })[];
+	notes: (Leader & { ref: number })[];
+	inner: string[];
+	unhidden: string[];
+}
+
 /** How the craft works, as the file says it. */
 export interface HowPlan {
 	title: string;
@@ -373,12 +466,15 @@ export interface SceneData {
 	parts: ScenePart[];
 	apart?: Apart;
 	how?: { steps: HowStep[]; diagram: Diagram; full_depth_ft: number };
+	blueprint?: BlueprintScene;
 }
 
-export interface ModelFile extends Omit<SceneData, 'apart' | 'how'> {
+export interface ModelFile extends Omit<SceneData, 'apart' | 'how' | 'blueprint'> {
+	blueprint?: BlueprintPlan;
 	how?: HowPlan;
 	apart?: ApartPlan;
 	size?: Size;
+	lineup?: Lineup;
 	id: string;
 	name: string;
 	full_name: string;
@@ -386,6 +482,8 @@ export interface ModelFile extends Omit<SceneData, 'apart' | 'how'> {
 	configuration: string;
 	line: string;
 	still: string;
+	// The craft seen from its right, cut to its outline: what an outline turns into side by side.
+	side?: string;
 	reviewed: false | { on: string; file: string };
 	sources: Source[];
 	// `counts` asks the build for the number of parts known in each way; `about` holds no number of its own.
@@ -424,4 +522,15 @@ export interface PartView {
 	accuracy: string;
 	note?: string;
 	invented?: string;
+}
+
+/** What stands under a craft on the page that shows the craft side by side. */
+export interface Lineup {
+	length_m: number;
+	// "long" or "tall".
+	measure: string;
+	year: number;
+	depth_m: number;
+	depth_note: string;
+	citations: Citation[];
 }

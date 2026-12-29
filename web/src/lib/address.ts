@@ -19,6 +19,10 @@ export function modelHowAddress(assetId: string): string {
 	return `${modelAddress(assetId)}/how`;
 }
 
+export function modelBlueprintAddress(assetId: string): string {
+	return `${modelAddress(assetId)}/blueprint`;
+}
+
 export function modelSourcesAddress(assetId: string): string {
 	return `${modelAddress(assetId)}/sources`;
 }
@@ -29,6 +33,9 @@ export function sourceAnchor(sourceId: string): string {
 }
 
 // The geometry of a craft model, fetched by its stage alone.
+// Every craft that has a model, side by side at one scale.
+export const lineUpAddress = '/atlas/models';
+
 export function modelDataAddress(assetId: string): string {
 	return `/model/${assetId}.json`;
 }

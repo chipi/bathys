@@ -94,6 +94,7 @@ export interface FigureView {
 	// One of the two, by the figure's type.
 	column?: ColumnView;
 	section?: SectionView;
+	years?: YearsView;
 }
 
 export interface Stop {
@@ -141,4 +142,24 @@ export interface SectionView {
 		today: [number, number];
 	};
 	craft: Image & { sphere: [number, number] };
+}
+
+export interface Sea {
+	id: 'ocean' | 'med' | 'coral';
+	tab: string;
+	heading: string;
+	decimals: number;
+	low: number;
+	high: number;
+	ticks: number[];
+	area: string;
+	says: string[];
+}
+
+export interface YearsView {
+	alt: string;
+	// The last day held when the still was taken; a sentence's `{to}` until the values are in.
+	to: string;
+	still: { src: string | null; alt: string };
+	seas: Sea[];
 }

@@ -88,6 +88,42 @@
 			"bump": 0.002,
 			"label": "Bare steel",
 			"evidence_words": "made up: invented values"
+		},
+		"clear-cover": {
+			"color": "#cfe2da",
+			"roughness": 0.6,
+			"metalness": 0.2,
+			"chalk": 0,
+			"mottle": 0.2,
+			"streak": 0,
+			"rust": 0,
+			"chip": 0,
+			"under": "#cfe2da",
+			"bump": 0.002,
+			"label": "Clear cover",
+			"evidence_words": "made up: invented values",
+			"see_through": {
+				"opacity": 0.15,
+				"writes_depth": false
+			}
+		},
+		"pane": {
+			"color": "#cfe2da",
+			"roughness": 0.6,
+			"metalness": 0.2,
+			"chalk": 0,
+			"mottle": 0.2,
+			"streak": 0,
+			"rust": 0,
+			"chip": 0,
+			"under": "#cfe2da",
+			"bump": 0.002,
+			"label": "Pane",
+			"evidence_words": "made up: invented values",
+			"see_through": {
+				"opacity": 0.7,
+				"writes_depth": true
+			}
 		}
 	},
 	"groups": [
@@ -419,6 +455,428 @@
 				0
 			],
 			"colour": "white"
+		},
+		{
+			"system": "House",
+			"parent": "habitat",
+			"does_basis": "reading",
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"id": "locker",
+			"finish": "bare-steel",
+			"name": "Upright locker",
+			"does": "A made-up part of a made-up machine.",
+			"confidence": "drawn",
+			"uncertainty": {
+				"text": "made up"
+			},
+			"count": 1,
+			"modelled": true,
+			"shape": "plan_loft",
+			"params": {
+				"outline": [
+					[
+						0.08,
+						0
+					],
+					[
+						0.02,
+						0.6
+					],
+					[
+						0.1,
+						0.85
+					],
+					[
+						0.5,
+						1
+					],
+					[
+						0.85,
+						0.8
+					],
+					[
+						1,
+						0
+					]
+				],
+				"stations": [
+					{
+						"y": -1.4,
+						"aft": -2.05,
+						"fore": -1.45,
+						"half": 0.26
+					},
+					{
+						"y": -0.8,
+						"aft": -2.1,
+						"fore": -1.35,
+						"half": 0.34
+					},
+					{
+						"y": -0.1,
+						"aft": -2.0,
+						"fore": -1.5,
+						"half": 0.24
+					}
+				],
+				"step": 0.12,
+				"samples": 24,
+				"soften": 0.08,
+				"facets": [
+					[
+						1,
+						0,
+						0,
+						-1.42
+					]
+				],
+				"recesses": [
+					{
+						"outline": [
+							[
+								0,
+								-0.45
+							],
+							[
+								0.12,
+								-0.6
+							],
+							[
+								0.1,
+								-0.85
+							],
+							[
+								0,
+								-0.95
+							],
+							[
+								-0.1,
+								-0.85
+							],
+							[
+								-0.12,
+								-0.6
+							]
+						],
+						"centre": [
+							0,
+							-0.7
+						],
+						"inner": 0.6,
+						"floor": -1.6,
+						"axis": "x"
+					},
+					{
+						"x": [
+							-1.9,
+							-1.6
+						],
+						"y": [
+							-1.25,
+							-0.95
+						],
+						"z": [
+							0.15,
+							0.5
+						],
+						"axis": "z",
+						"floor": 0.2,
+						"round": 8
+					},
+					{
+						"x": [
+							-1.9,
+							-1.6
+						],
+						"y": [
+							-0.55,
+							-0.25
+						],
+						"axis": "z",
+						"floor": -0.2,
+						"round": 2
+					},
+					{
+						"y": [
+							-1.3,
+							-1.1
+						],
+						"z": [
+							-0.12,
+							0.12
+						],
+						"axis": "x",
+						"floor": -1.55
+					}
+				]
+			},
+			"position": [
+				0,
+				0,
+				0
+			]
+		},
+		{
+			"system": "House",
+			"parent": "habitat",
+			"does_basis": "reading",
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"id": "locker-cover",
+			"finish": "clear-cover",
+			"name": "Clear cover of the locker",
+			"does": "A made-up part of a made-up machine.",
+			"confidence": "drawn",
+			"uncertainty": {
+				"text": "made up"
+			},
+			"count": 1,
+			"modelled": true,
+			"shape": "plan_loft",
+			"params": {
+				"outline": [
+					[
+						0.08,
+						0
+					],
+					[
+						0.02,
+						0.6
+					],
+					[
+						0.1,
+						0.85
+					],
+					[
+						0.5,
+						1
+					],
+					[
+						0.85,
+						0.8
+					],
+					[
+						1,
+						0
+					]
+				],
+				"stations": [
+					{
+						"y": -1.4,
+						"aft": -2.05,
+						"fore": -1.45,
+						"half": 0.26
+					},
+					{
+						"y": -0.8,
+						"aft": -2.1,
+						"fore": -1.35,
+						"half": 0.34
+					},
+					{
+						"y": -0.1,
+						"aft": -2.0,
+						"fore": -1.5,
+						"half": 0.24
+					}
+				],
+				"from": -1.0,
+				"to": -0.3,
+				"step": 0.2,
+				"samples": 24,
+				"skin": {
+					"z": [
+						0.1,
+						2
+					],
+					"x": [
+						-1.95,
+						-1.6
+					],
+					"lift": 0.01
+				}
+			},
+			"position": [
+				0,
+				0,
+				0
+			]
+		},
+		{
+			"system": "House",
+			"parent": "habitat",
+			"does_basis": "reading",
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"id": "lamp-box",
+			"finish": "bare-steel",
+			"name": "Box of lamps",
+			"does": "A made-up part of a made-up machine.",
+			"confidence": "drawn",
+			"uncertainty": {
+				"text": "made up"
+			},
+			"count": 1,
+			"modelled": true,
+			"shape": "box",
+			"params": {
+				"size": [
+					0.1,
+					0.16,
+					0.36
+				]
+			},
+			"position": [
+				1.45,
+				0.2,
+				0
+			],
+			"lamp": {
+				"facing": 1
+			}
+		},
+		{
+			"system": "House",
+			"parent": "habitat",
+			"does_basis": "reading",
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"id": "cells",
+			"finish": "bare-steel",
+			"name": "Cells",
+			"does": "A made-up part of a made-up machine.",
+			"confidence": "drawn",
+			"uncertainty": {
+				"text": "made up"
+			},
+			"count": 3,
+			"modelled": true,
+			"shape": "box",
+			"params": {
+				"size": [
+					0.1,
+					0.12,
+					0.08
+				],
+				"sharp": true
+			},
+			"position": [
+				-1.2,
+				-1.3,
+				0.6
+			],
+			"at": [
+				[
+					-1.2,
+					-1.3,
+					0.6
+				],
+				[
+					-1.05,
+					-1.3,
+					0.6
+				],
+				[
+					-0.9,
+					-1.3,
+					0.6
+				]
+			]
+		},
+		{
+			"system": "House",
+			"parent": "habitat",
+			"does_basis": "reading",
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"id": "wire",
+			"finish": "bare-steel",
+			"name": "Thin wire",
+			"does": "A made-up part of a made-up machine.",
+			"confidence": "drawn",
+			"uncertainty": {
+				"text": "made up"
+			},
+			"count": 1,
+			"modelled": true,
+			"shape": "tube",
+			"params": {
+				"diameter": 0.02,
+				"sides": 6,
+				"path": [
+					[
+						-1.3,
+						-1.2,
+						0.6
+					],
+					[
+						-1.1,
+						-0.9,
+						0.7
+					],
+					[
+						-0.8,
+						-1.2,
+						0.6
+					]
+				]
+			},
+			"position": [
+				0,
+				0,
+				0
+			]
+		},
+		{
+			"system": "House",
+			"parent": "habitat",
+			"does_basis": "reading",
+			"citations": [
+				{
+					"key": "s1"
+				}
+			],
+			"id": "spy-pane",
+			"finish": "pane",
+			"name": "Small pane",
+			"does": "A made-up part of a made-up machine.",
+			"confidence": "drawn",
+			"uncertainty": {
+				"text": "made up"
+			},
+			"count": 1,
+			"modelled": true,
+			"shape": "cylinder",
+			"params": {
+				"diameter": 0.3,
+				"length": 0.03
+			},
+			"position": [
+				0,
+				0.2,
+				1.2
+			],
+			"axis": [
+				0,
+				0,
+				1
+			]
 		}
 	],
 	"principal": [

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { inkOn } from './ink.ts';
 	import { atlas } from '#lib/strings/index.ts';
 	import type { CardData } from './types.ts';
 
@@ -40,7 +41,11 @@
 					<td>{card.type}</td>
 					<td>
 						{#if card.operator}
-							<span class="cat-org" style:--org={card.operator.colour}>{card.operator.short}</span>
+							<span
+								class="cat-org"
+								style:--org={card.operator.colour}
+								style:--org-ink={inkOn(card.operator.colour)}>{card.operator.short}</span
+							>
 						{/if}
 					</td>
 					<td class="mono">{card.years}</td>

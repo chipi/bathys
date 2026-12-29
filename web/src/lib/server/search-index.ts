@@ -8,9 +8,11 @@ import {
 	featureAddress,
 	modelAddress,
 	modelApartAddress,
+	modelBlueprintAddress,
 	modelHowAddress,
 	modelSizeAddress,
 	modelSourcesAddress,
+	lineUpAddress,
 	figureAddress,
 	sectionAddress,
 	storyAddress,
@@ -47,8 +49,9 @@ import {
 } from './editorial';
 import { files } from './files';
 import { glossary } from './glossary';
-import { apartModels, howModels, publishedModels, sizeModels } from './models';
+import { apartModels, blueprintModels, howModels, publishedModels, sizeModels } from './models';
 import { publishedFigures, type FigureFile } from './interactive';
+import { dated } from '#lib/components/interactive/years.ts';
 import { parseInline } from './refs';
 
 export const WORD_FILES = 8;
@@ -242,6 +245,12 @@ function articleDocuments(): Document[] {
 
 // What a figure says, in the order it says it.
 function figureText(figure: FigureFile): (string | undefined)[] {
+	if (figure.type === 'years') {
+		return figure.seas.flatMap((sea) => [
+			`${sea.heading}.`,
+			...sea.says.map((said) => dated(said.text, figure.to))
+		]);
+	}
 	if (figure.type === 'section') {
 		return figure.stops.flatMap((stop) => [`${stop.title}.`, stop.text, stop.quote?.text]);
 	}
@@ -320,6 +329,16 @@ function modelHowDocuments(): Document[] {
 	}));
 }
 
+function modelBlueprintDocuments(): Document[] {
+	return blueprintModels().map((found) => ({
+		g: 'page',
+		t: model.blueprintView.listName(found.full_name),
+		l: found.blueprint!.line,
+		h: modelBlueprintAddress(found.id),
+		passages: text(found.blueprint!.note)
+	}));
+}
+
 function modelSizeDocuments(): Document[] {
 	return sizeModels().map((found) => ({
 		g: 'page',
@@ -360,6 +379,9 @@ function pageDocuments(): Document[] {
 		['/stories', storyWords.name, [storyWords.line]],
 		['/atlas', atlas.name, [atlas.line]],
 		['/atlas/articles', atlas.articles.title, [atlas.articles.line]],
+		...(publishedModels().length
+			? [[lineUpAddress, model.lineUp.title, [model.lineUp.line]] as [string, string, string[]]]
+			: []),
 		...KINDS.map(({ url }): [string, string, string[]] => [
 			catalogueAddress(url),
 			atlas.kinds[url].name,
@@ -399,6 +421,7 @@ export function documents(): Document[] {
 		...modelDocuments(),
 		...modelApartDocuments(),
 		...modelSizeDocuments(),
+		...modelBlueprintDocuments(),
 		...modelHowDocuments(),
 		...modelSourceDocuments(),
 		...storyDocuments(),

@@ -50,6 +50,19 @@
 		min-height: 28px;
 		font-weight: 600;
 	}
+	@media (max-width: 959px) {
+		.all li a,
+		.all .sci-h a {
+			position: relative;
+		}
+		/* A finger has 44px to hit, and the row is no taller for it. */
+		.all li a::after,
+		.all .sci-h a::after {
+			content: '';
+			position: absolute;
+			inset: -8px 0;
+		}
+	}
 	.line {
 		display: block;
 		color: var(--muted);

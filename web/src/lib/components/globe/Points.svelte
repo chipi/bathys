@@ -320,6 +320,12 @@
 		border-radius: 50%;
 		z-index: 3;
 	}
+	/* 44px for a finger, around a 7px dot inside its border; the dot is drawn no larger. */
+	@media (pointer: coarse) {
+		.point::before {
+			inset: -19px;
+		}
+	}
 	.point.chosen {
 		width: 16px;
 		height: 16px;

@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.76 · 2026-12-29  
+> **Status** · v0.79 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -72,9 +72,9 @@ a layer (BA-04 §1.1, §13.2).
 | Part | What it is | Platform seam | State |
 |---|---|---|---|
 | Tables | §contracts/data-dictionary, all prefixed `ocean_`, with their own migration history of fifteen revisions | `DbModule` (`extensions.py:153`, field `:234`), on the `player` plane only | Eighteen built |
-| Routes | §contracts/route-table, on the app plane | `RouterMount`, `plane="app"` (`extensions.py:83`, prefix `:49`) | Eleven served |
+| Routes | §contracts/route-table, on the app plane | `RouterMount`, `plane="app"` (`extensions.py:83`, prefix `:49`) | Thirteen served |
 | Jobs | Fetch, aggregate, write the day's map file (D95), compute the climatology and detect, per source. `oisst.daily` is the one job registered as a job kind and `argo.index` the one data job; `day-file` records its run as `dayfile.write`, `series-build` as `oisst.aggregate` and `heatwave-climatology` as `heatwave.climatology` and `argo-index` as `argo.index`, and no scheduled job writes day files; the others are named by RFC-014 | `job_kinds` (`extensions.py:219`), `data_jobs` (`extensions.py:261`) | Two registered; nothing is scheduled (D80) |
-| Commands | `curated-import`, `oisst-fetch`, `days-load` (a range of days: rows, evidence and day files), `day-file` (§contracts/daily-map-files), `series-build` (the global band's days and months), `heatwave-climatology` (the thresholds of the baselines), `heatwave-detect` (the heatwaves of one baseline: the daily share, the strong areas and each place's state), `dataset-show`, `datasets-export` (§contracts/dataset-snapshot), `argo-index` (the Argo floats' latest positions), and `jobs-run`, the trigger on hold | `cli_commands` (`extensions.py:220`) | Built |
+| Commands | `curated-import`, `oisst-fetch`, `days-load` (a range of days: rows, evidence and day files), `day-file` (§contracts/daily-map-files), `series-build` (the global band's days and months), `heatwave-climatology` (the thresholds of the baselines), `heatwave-detect` (the heatwaves of one baseline: the daily share, the strong areas and each place's state), `dataset-show`, `datasets-export` (§contracts/dataset-snapshot), `argo-index` (the Argo floats' latest positions), `interactive-build` (the bundles of the figures drawn from daily temperature, routes 28 and 29, a step of `make refresh`), and `jobs-run`, the trigger on hold | `cli_commands` (`extensions.py:220`) | Built |
 | Credits export | Writes `datasets.json` for the site build (§contracts/dataset-snapshot); the Sources page reads it when a build has one, and none is committed | `cli_commands` | Built |
 
 The jobs are the platform's own job definitions and write its run records
@@ -602,13 +602,13 @@ in V1.
 ### route-table
 
 Every route of the `ocean` extension that a page calls. Routes 5, 8, 14, 17
-and 25 are served (run), routes 1, 2, 10, 21, 26 and 27 are served (built,
+and 25 are served (run), routes 1, 2, 10, 21, 26, 27, 28 and 29 are served (built,
 not run by the spike), route 7 in part; the others are Proposed: their paths and
 shapes follow the mock-up and RFC-002 may rename them. All are
 `GET`, under `/api/app/ocean`, and called at run time from the browser.
 No page needs a route at build time (§constraints/hermetic-build). The
 numbers are stable: 12, 13, 15 and 16 are in the waiting list below, 3, 18, 19
-and 20 are retired (the pilot's picture-tile routes, removed by D96), 27 is
+and 20 are retired (the pilot's picture-tile routes, removed by D96), 29 is
 the newest, and no number is reused. Every Globe data layer comes from a
 route, except that protected-area outlines are static tiles (D8, D15). A
 day's map is a data file from route 25 (D95, D96). Which days are held is
@@ -687,6 +687,8 @@ Cache column: how often the answer can change. Headers are RFC-002's.
 | 25 | `/day-files/{day}` | The Globe's daily layers and the value under the pointer | the day's files, `ocean_evidence`, `ocean_dataset` | when a day is written again | Run (D95) |
 | 26 | `/days` | The day controls of the Globe's daily layers and of Pulse's map | the days' files, `ocean_evidence`, `ocean_dataset`, `ocean_run` | daily | Built |
 | 27 | `/days/{day}` | The evidence and state of a day's file, asked before route 25 | the day's `current.json`, `ocean_evidence`, `ocean_dataset`, `ocean_run` | daily | Built |
+| 28 | `/interactive/{id}` | The series of an interactive figure drawn from daily temperature (RFC-022) | the figure's bundle, `ocean_evidence`, `ocean_dataset` | when the bundle is built again | Built |
+| 29 | `/interactive/{id}/frames/{year}` | A year of that figure's map frames | the bundle | never under one `rev` | Built |
 
 What the served routes share (run, steps 6 and 9; route 25 as the code has it):
 
@@ -724,6 +726,8 @@ What the served routes share (run, steps 6 and 9; route 25 as the code has it):
 | 25 | path `day`; `rev`? | `application/octet-stream`, `Content-Encoding: gzip`: the day file (§contracts/daily-map-files). No JSON and no evidence |
 | 26 | `from` date?, `to` date? | `state` string, `first_day` date?, `last_day` date? (the first and last day held in the window), `missing` date[] (the days between them that are not held). A window is at most 366 days; a longer one, or a `to` before `from`, is a 422. With only one of the two, the window is the 366 days that start at `from` or end at `to`; with neither, the 366 days that end at the newest day held. No evidence: the answer carries no value |
 | 27 | path `day` | `day` date, `rev` string, `evidence_id` int, `product_state` string?, `state` string, `evidence[]` (the one record `evidence_id` names) |
+| 28 | path `id` | `rev` string; `data` object: `id`, `first`, `last`, `one-day-in` int, `dates` date[], `series` (name to number?[]), `preliminary` date[] and, for a figure with a map, `map`; `evidence[]` (the one record, the bundle's manifest) |
+| 29 | path `id`, `year`; `rev` | `application/octet-stream`, `Content-Encoding: gzip`: one byte a cell in classes, the year's frames one after the other, rows from the north. No JSON and no evidence |
 
 #### The served routes
 
@@ -743,6 +747,8 @@ As the code serves them. A 404 body is `{"detail": ...}`.
 | 25 | The day's newest file (`ETag` the revision, daily class); with `rev`, that file (`public, max-age=31536000, immutable`). 304 to `If-None-Match`. 404 with `no-store` for a day not written, a `rev` that is not 16 hex digits or not on disk, a dataset whose `show` is not `yes`, or a day whose evidence record is gone; 503 when the file cannot be read |
 | 26 | A day is held when its `current.json` names a revision that is on disk and the evidence of that day, of a dataset whose `show` is `yes`; any other day is not held, and a `current.json` that is absent or malformed is no error; one that exists and cannot be read is 503 with no caching. With no day held in the window, `state` is `unavailable`, the days are null and `missing` is empty. A window whose last held day is the newest day held has the state of that day under RFC-001's rule for daily sources, asking the runs of both jobs that write day files, `oisst.daily` (`days-load`) and `dayfile.write` (`day-file`), and taking the newest success of either; an earlier window is `current`. Daily class, `ETag` and 304; 503 when the database is unreachable or the folder of day files cannot be listed |
 | 27 | Held as for route 26, else 404 with `no-store`. `rev` and `evidence_id` are what one read of `current.json` names, and `product_state` is that record's, so a later record of the day in the database changes nothing until its file is written. A past day is `current`; the newest day held is `current` or `late`. Daily class and never immutable, as a final file replaces a preliminary one; `ETag` and 304; 503 as route 26 |
+| 28 | 404 with `no-store` for an unknown figure, one with no bundle, or a dataset not cleared to show |
+| 29 | As route 28; 404 also for an unknown `rev` or year. Under its `rev` it is `immutable` |
 
 For routes 10 and 11, proposed (RFC-002) and built for neither: below a zoom that
 measurement sets, `cells[]` is given in place of the records, each
@@ -1196,7 +1202,7 @@ A map's record may hold `narrow` (ADR-028), a second file of the same map for a 
 The record of a stored chart, which is no map, has `chart: true` and `own: true`; the pages link it at full size as
 they do a map, and Credits lists it under Bathys charts.
 
-**Interactive figures** (ADR-027). A figure is written content: `type` (`column` or `section`), `title`,
+**Interactive figures** (ADR-027). A figure is written content: `type` (`column`, `section` or `years`), `title`,
 `line`, `still` (a picture or graphic id), `alt` and perhaps `still-alt` for the still alone, its words, `sources`
 and `reviewed`. A part of a science article, a mission or a story may name one in `interactive`, and then shows its
 still, its line and a link. A depth column lists `items`, each with the piece it links to (`ref`), its `depth-m`, its `line`, the words it
@@ -1217,6 +1223,12 @@ A release also refuses a figure with no review and one that quotes a piece it wi
 `line` of the figure, `intro`, `alt`, `still-alt`, `notes`, `floor.note` or an item's `name`: the independent review
 does (ADR-018). Nor does a rule read whether the quoted words support the sentence. Keys use hyphens.
 
+**The sea year by year** (`years`) lists its `seas`, each with its axis and its `says`: every sentence with the
+`claim` that `interactive-build` proves from the series. The content check holds that a claim is of its own sea and
+that a sentence says no figure but a year or a date. A sentence writes `{to}` where it runs to the last day held,
+which the page fills from the values, and from the file's `to`, the day of the still, without them. The values come from route 28 when the page is open; the page
+without them shows the still and the sentences. The web build's data limit does not count them.
+
 **A dive on a section** lists its `stops` once, in order, each with its `minute` from `start`, a `title`, a `text`,
 perhaps a `clock`, a depth in `feet` and one `quote`, and what it is `held` to; with the `timeline` of depth over
 minutes, the `levels`, the sea floor's `profile`, the `plan` and the `craft`. The stops are the one home of what
@@ -1228,7 +1240,8 @@ it and a depth in feet are in the words unless marked as `worked` out; a depth a
 depth and every figure in a level or a note is in its words or is one the profile gives; the profile runs from zero
 past the landing and agrees with the two depths recorded from the grid. Each stop's `bar` is the figure's one rule of pressure at its depth on the timeline, so that any view reads it and
 none works out its own: 1 bar at the surface and 1 for every `metres-per-bar`, with the denser deep water where
-`pressure.deepest` gives it in quoted words; both figures use this rule. The `plate-note` is held as a level is. A Celsius figure beside its quoted
+`pressure.deepest` gives it in quoted words; both figures use this rule. The `plate-note` is held as a level is. A metric figure followed in brackets by the account's own, in feet, inches or `a foot`, is taken as quoted when the
+bracketed figure is in the words and the conversion holds to within 4 per cent. A Celsius figure beside its quoted
 Fahrenheit is taken as quoted, and a note's `worked` times are its own reckoning. No rule reads whether the words support the
 sentence.
 
@@ -2059,7 +2072,7 @@ used.
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
 | RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.7 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
-| RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.1 | ADR (pending) | The time map's gate | none |
+| RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.2 | ADR (pending) | The time map's gate | none |
 
 ### Questions closed by a part of the build or a test
 
@@ -2125,6 +2138,9 @@ RFC row here.
 
 ## Changelog
 
+- v0.79 · 2026-12-29 · §contracts/curated-files: a dive's metres beside the account's feet.
+- v0.78 · 2026-12-29 · The year chart: §contracts/curated-files the `years` figure.
+- v0.77 · 2026-12-29 · Routes 28 and 29, the data of the figures drawn from daily temperature (RFC-022).
 - v0.76 · 2026-12-29 · §contracts/curated-files: a science article holds at most three figures, two of them
   generated explainers at most; a story chapter may hold a `figure`; a stored chart's record has `chart: true`.
 - v0.75 · 2026-12-29 · §contracts/curated-files: a mission may carry a video, as an asset does.

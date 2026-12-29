@@ -189,16 +189,22 @@ export function buildCraft(
 				const axis = vec(part.axis ?? [1, 0, 0])
 					.normalize()
 					.multiplyScalar(part.lamp.facing);
+				// A turned lamp has a round lens on its end; a box of lamps, its depth along x, has a flat
+				// face of its own colour.
+				const flat = part.params.size;
 				const lens = new THREE.Mesh(
-					new THREE.CircleGeometry(part.params.diameter! * 0.36, 32),
+					flat
+						? new THREE.PlaneGeometry(flat[2] * 0.86, flat[1] * 0.86)
+						: new THREE.CircleGeometry(part.params.diameter! * 0.36, 32),
 					new THREE.MeshStandardMaterial({
-						color: '#9aa6a8',
+						color: flat ? data.finishes[part.finish].color : '#9aa6a8',
 						roughness: 0.15,
 						metalness: 0.4,
 						side: THREE.DoubleSide
 					})
 				);
-				lens.position.copy(axis).multiplyScalar(part.params.length! / 2 + 0.004);
+				const length = flat ? flat[0] : part.params.length!;
+				lens.position.copy(axis).multiplyScalar(length / 2 + 0.004);
 				lens.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), axis);
 				lens.userData.decor = true;
 				mesh.add(lens);

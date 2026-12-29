@@ -1,5 +1,11 @@
 import { entryAddress, featureAddress } from '#lib/address.ts';
-import { BAND_HEIGHTS, bandPosition, metresOf, spread } from '#lib/components/atlas/depth.ts';
+import {
+	BAND_HEIGHTS,
+	bandOf,
+	bandPosition,
+	metresOf,
+	spread
+} from '#lib/components/atlas/depth.ts';
 import { filtered } from '#lib/components/atlas/filter.ts';
 import { plateId } from '#lib/components/atlas/groups.ts';
 import { kindOf, subkind, type CatalogueKind } from '#lib/components/atlas/kinds.ts';
@@ -672,6 +678,7 @@ export interface Placed {
 	type: string;
 	depth: string;
 	at: number;
+	band: number;
 }
 
 export function placesByDepth(): { places: Placed[]; bands: number[] } {
@@ -698,13 +705,14 @@ export function placesByDepth(): { places: Placed[]; bands: number[] } {
 		96
 	);
 	return {
-		places: found.map(({ id, name, href, type, depth }, i) => ({
+		places: found.map(({ id, name, href, type, depth, metres }, i) => ({
 			id,
 			name,
 			href,
 			type,
 			depth,
-			at: at[i]
+			at: at[i],
+			band: bandOf(metres)
 		})),
 		bands: BAND_HEIGHTS
 	};

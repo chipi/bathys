@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { datasets, series, today } from '../../tests/fixtures/ocean.ts';
-import { heldDatasets, oceanSeries, oceanToday } from './api.ts';
+import { figureSeries, heldDatasets, oceanSeries, oceanToday } from './api.ts';
 
 const stay = new AbortController().signal;
 
@@ -93,5 +93,33 @@ describe('an answer with nothing in it', () => {
 		await expect(oceanToday(stay)).resolves.toBeDefined();
 		answer({ datasets: [{ ...held, period_end: null }] });
 		await expect(heldDatasets(stay)).resolves.toBeDefined();
+	});
+});
+
+describe('the series of a figure (route 28)', () => {
+	const right = {
+		rev: '0123456789abcdef',
+		data: {
+			first: '1982-01-01',
+			last: '1982-01-02',
+			dates: ['1982-01-01', '1982-01-02'],
+			series: { ocean: [1, null] },
+			preliminary: []
+		},
+		evidence: today.evidence
+	};
+
+	it('takes the answer of the route and no answer of another shape', async () => {
+		answer(right);
+		expect(await figureSeries('sea-surface-years', stay)).toEqual(right);
+		for (const wrong of [
+			...WRONG,
+			{ ...right, evidence: [] },
+			{ ...right, data: { ...right.data, series: { ocean: [1] } } },
+			{ ...right, data: { ...right.data, dates: undefined } }
+		]) {
+			answer(wrong);
+			await expect(figureSeries('sea-surface-years', stay)).rejects.toThrow();
+		}
 	});
 });

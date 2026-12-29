@@ -273,6 +273,7 @@ refresh: body ocean-venv $(WEB_DEPS)
 	@$(SERVE) database
 	@$(SERVE) days
 	@$(SERVE) series
+	@$(SERVE) interactive
 	@$(SERVE) heatwaves
 	@$(SERVE) argo
 	@$(SERVE) snapshot

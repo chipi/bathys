@@ -134,6 +134,9 @@ renders: the margin shows no plate and no scale figure.
 
 ### 6. The text
 
+Units are metric first, imperial in brackets ([content pipeline](content-pipeline.md), "Rules that hold at every
+step").
+
 One file, `{content}/feature-article/<id>.json`, with the place's id: `id`, `kicker`, `title`, `dek`, `hero` (a
 picture id), `body`, `relations` and `reviewed`. `relations` says the article is `about` the place, and the species
 where its subject is an animal. It has no source list of its own: its sources are the place's. `make content-check`
