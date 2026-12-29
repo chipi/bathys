@@ -21,7 +21,7 @@ import { content, type Entry, type EntryKind, type Source } from './content';
 import { featureArticles, firstLesson, scienceSections, type ScienceArticle } from './editorial';
 import { newestCards } from '../../routes/atlas/articles/cards.server';
 import { told } from '../../routes/stories/views.server';
-import { files, single } from './files';
+import { files, inOneRead, single } from './files';
 import { publishedModels } from './models';
 import { publishedFigures } from './interactive';
 import { graphicOf, pictureOf, STILL, type Graphic, type Picture } from './media';
@@ -382,7 +382,9 @@ function homeUses(u: Uses) {
 	u.use(STILL, page(shell.home, '/'));
 }
 
-export function manifests(): Manifests {
+export const manifests = (): Manifests => inOneRead(gathered);
+
+function gathered(): Manifests {
 	const u = uses();
 	homeUses(u);
 	atlasUses(u);

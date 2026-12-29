@@ -19,7 +19,7 @@ import {
 	type ScienceArticle,
 	type ScienceSection
 } from '#lib/server/editorial.ts';
-import { files } from '#lib/server/files.ts';
+import { files, inOneRead } from '#lib/server/files.ts';
 import { figureCard, figureCards } from '#lib/server/interactive.ts';
 import { glossary, glossarySources } from '#lib/server/glossary.ts';
 import { creditOf, graphic, picture } from '#lib/server/media.ts';
@@ -82,7 +82,9 @@ export function landingLinks() {
 	};
 }
 
-export function glossaryLetters(): GlossaryLetter[] {
+export const glossaryLetters = (): GlossaryLetter[] => inOneRead(lettered);
+
+function lettered(): GlossaryLetter[] {
 	const terms = glossary();
 	// A term is named as the glossary writes it: a rule that drops the capital cannot tell El Niño from an eddy.
 	const names = new Map(terms.map((t) => [t.id, t.short ?? t.t]));

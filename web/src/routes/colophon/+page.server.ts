@@ -5,7 +5,7 @@ import { articleAddress, storyAddress } from '#lib/address.ts';
 import { contactOf, type Contact } from '#lib/contact.ts';
 import { content } from '#lib/server/content.ts';
 import { ILLUSTRATIONS, sourceOf } from '#lib/server/credit-groups.ts';
-import { single } from '#lib/server/files.ts';
+import { inOneRead, single } from '#lib/server/files.ts';
 import { PROVIDERS_TERMS } from '#lib/server/media.ts';
 import { stories } from '#lib/server/editorial.ts';
 import { manifests, publishedArticles, type Page } from '#lib/server/manifests.ts';
@@ -101,7 +101,7 @@ function contactItem(): Item {
 		: item({ name, what, made: coming });
 }
 
-export const load: PageServerLoad = () => {
+const page = () => {
 	const charts = charted();
 	const diagrams = diagrammed();
 	const assets = content().kinds.get('asset')?.size;
@@ -152,3 +152,5 @@ export const load: PageServerLoad = () => {
 	];
 	return { sections: sections.filter((section) => section.items.length) };
 };
+
+export const load: PageServerLoad = () => inOneRead(page);

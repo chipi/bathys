@@ -1,4 +1,5 @@
 import { sourceOf } from '#lib/server/credit-groups.ts';
+import { inOneRead } from '#lib/server/files.ts';
 import { manifests, type Shown } from '#lib/server/manifests.ts';
 import type { Graphic, Picture } from '#lib/server/media.ts';
 import { data as words, globe } from '#lib/strings/index.ts';
@@ -107,7 +108,7 @@ function dataFrom(): string[] {
 	return [...new Set([...maps, ...sources().snapshot.map((dataset) => dataset.provider)])];
 }
 
-export const load: PageServerLoad = () => {
+const page = () => {
 	const groups = new Map<
 		string,
 		{ source: ReturnType<typeof sourceOf>; licences: Set<string>; items: Item[] }
@@ -136,3 +137,5 @@ export const load: PageServerLoad = () => {
 		thanks: { pictures: creditedTo(manifests().shown), data: dataFrom() }
 	};
 };
+
+export const load: PageServerLoad = () => inOneRead(page);

@@ -80,9 +80,24 @@ let seen: { print: string; files: Files } | undefined;
 // its schema on each call is slow, so the result is kept until a file changes.
 export function files(): Files {
 	if (building) return (cached ??= read());
+	if (held) return held;
 	const now = [contentDir(), schemaDir()].map((dir) => `${dir}:${print(dir)}`).join(' ');
 	if (seen?.print !== now) seen = { print: now, files: read() };
 	return seen.files;
+}
+
+let held: Files | undefined;
+
+// Looks at the folders once for work that asks for the files over and over: a page of credits asks
+// hundreds of times. The work does not wait for anything, so no edit can land inside it.
+export function inOneRead<T>(work: () => T): T {
+	if (building || held) return work();
+	held = files();
+	try {
+		return work();
+	} finally {
+		held = undefined;
+	}
 }
 
 export function single<T>(name: (typeof SINGLE_FILES)[number]): T | undefined {
