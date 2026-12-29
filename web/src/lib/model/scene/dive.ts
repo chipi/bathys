@@ -225,8 +225,13 @@ export function createDiver(container: HTMLElement, data: SceneData, options: Di
 		const box = craft.box();
 		if (!narrow) box.expandByPoint(new THREE.Vector3(...world.view.include));
 		const reserved = narrow ? height * 0.34 : height * 0.2;
-		camera.setViewOffset(width, height, 0, reserved / 2, width, height);
-		stage.fly(stage.fit(box, world.view.dir, narrow ? 1.08 : 1.3), 0);
+		// An upright craft fills a phone from top to bottom: it stands lower and to the left, clear of
+		// the depth, which takes the head's right corner.
+		const upright = narrow && box.max.y - box.min.y > 1.5 * (box.max.x - box.min.x);
+		const aside = upright ? width * 0.14 : 0;
+		const lower = upright ? height * 0.1 : 0;
+		camera.setViewOffset(width, height, aside, reserved / 2 - lower, width, height);
+		stage.fly(stage.fit(box, world.view.dir, upright ? 1.4 : narrow ? 1.08 : 1.3), 0);
 	}
 
 	function sync() {
