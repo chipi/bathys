@@ -1,7 +1,7 @@
 """The extension's test files in shards: `python3 scripts/shard_tests.py 2/3` is the second third.
 
 It prints pytest's `--ignore` for every other file, so that whatever is not dealt out still runs.
-Every file is in exactly one shard. The largest are dealt first, each to the lightest shard so far.
+Every file is in exactly one shard. The slowest are dealt first, each to the lightest shard so far.
 Standard library only.
 """
 
@@ -11,15 +11,23 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
+# Seconds a file took on the host, for those its size does not foretell; the rest run at about
+# BYTES_A_SECOND. A stale number unbalances the shards and leaves nothing out.
+SECONDS = {"test_climatology.py": 85, "test_resume.py": 180}
+BYTES_A_SECOND = 1600
 
 
 def shards(files: list[Path], count: int) -> list[list[Path]]:
     held: list[list[Path]] = [[] for _ in range(count)]
-    weights = [0] * count
-    for file in sorted(files, key=lambda f: (-f.stat().st_size, f.name)):
+    weights = [0.0] * count
+
+    def weight(file: Path) -> float:
+        return SECONDS.get(file.name, file.stat().st_size / BYTES_A_SECOND)
+
+    for file in sorted(files, key=lambda f: (-weight(f), f.name)):
         lightest = weights.index(min(weights))
         held[lightest].append(file)
-        weights[lightest] += file.stat().st_size
+        weights[lightest] += weight(file)
     return [sorted(one) for one in held]
 
 
