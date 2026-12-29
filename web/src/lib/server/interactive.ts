@@ -11,6 +11,7 @@ import type {
 	Group,
 	SectionView,
 	YearsView,
+	MapView,
 	Thing
 } from '#lib/components/interactive/types.ts';
 import { interactive as words } from '#lib/strings/interactive.ts';
@@ -139,7 +140,27 @@ export interface YearsFile {
 	reviewed: false | { on: string; file: string };
 }
 
-export type FigureFile = ColumnFile | SectionFile | YearsFile;
+export interface MapFile {
+	id: string;
+	type: 'map';
+	title: string;
+	line: string;
+	intro: string[];
+	still: string;
+	alt: string;
+	'still-alt'?: string;
+	to: string;
+	under: string;
+	over: string;
+	'place-names': MapView['names'];
+	boxed: MapView['boxed'];
+	editions: (Omit<MapView['editions'][number], 'says'> & { says: { text: string }[] })[];
+	notes: { h: string; text: string }[];
+	sources: Source[];
+	reviewed: false | { on: string; file: string };
+}
+
+export type FigureFile = ColumnFile | SectionFile | YearsFile | MapFile;
 
 /** A release has no page, card, link, search record or credit for a figure with no review. */
 export function publishedFigures(): FigureFile[] {
@@ -363,6 +384,27 @@ export function figureView(id: string): FigureView | undefined {
 		sources: figure.sources.map(({ label, url }) => ({ label, url })),
 		reviewed: figure.reviewed ? day.format(new Date(`${figure.reviewed.on}T00:00:00Z`)) : null
 	};
+	if (figure.type === 'map') {
+		const { src, alt } = stillOf(figure);
+		const layer = (ident: string) => graphic(ident)?.src ?? picture(ident)?.src ?? null;
+		return {
+			...shared,
+			notes: figure.notes,
+			map: {
+				alt: figure.alt,
+				to: figure.to,
+				still: { src, alt },
+				under: layer(figure.under),
+				over: layer(figure.over),
+				names: figure['place-names'],
+				boxed: figure.boxed,
+				editions: figure.editions.map((edition) => ({
+					...edition,
+					says: edition.says.map((said) => said.text)
+				}))
+			}
+		};
+	}
 	if (figure.type === 'years') {
 		const { src, alt } = stillOf(figure);
 		return {

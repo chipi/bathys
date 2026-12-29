@@ -252,6 +252,12 @@ function articleDocuments(): Document[] {
 
 // What a figure says, in the order it says it.
 function figureText(figure: FigureFile): (string | undefined)[] {
+	if (figure.type === 'map') {
+		return figure.editions.flatMap((edition) => [
+			`${edition.heading}.`,
+			...edition.says.map((said) => dated(said.text, figure.to))
+		]);
+	}
 	if (figure.type === 'years') {
 		return figure.seas.flatMap((sea) => [
 			`${sea.heading}.`,

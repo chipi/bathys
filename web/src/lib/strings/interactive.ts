@@ -71,6 +71,29 @@ export const interactive = {
 		preliminary: 'The newest days are preliminary.',
 		source: 'The dataset'
 	},
+	map: {
+		editions: 'Which years',
+		week: 'Week shown on the map',
+		previous: 'Week before',
+		next: 'Week after',
+		play: 'Play the weeks',
+		pause: 'Pause',
+		replay: 'Play the weeks again',
+		line: 'the Peru coast, week by week',
+		coast: (value: string) => `Peru coast ${value}`,
+		degrees: (value: number) =>
+			`${value > 0 ? '+' : value < 0 ? '−' : ''}${Math.abs(value).toFixed(1)} °C`,
+		preliminary: '(preliminary)',
+		legend: 'Degrees cooler or warmer than usual',
+		cooler: 'Cooler, °C',
+		warmer: 'Warmer, °C',
+		usual: 'Uncoloured sea: within 1 °C of usual',
+		boxed: 'The dashed box is the stretch of coast whose figure is given',
+		equator: 'The dashed line is the Equator',
+		failed: 'The weekly maps could not be loaded. The picture and the sentences stand.',
+		evidence: (credit: string, last: string) => `${credit}. Days held to ${last}.`,
+		source: 'The dataset'
+	},
 	column: {
 		kinds: { animal: 'Animal', craft: 'People and craft', place: 'Place' },
 		legend: {

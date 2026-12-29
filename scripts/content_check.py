@@ -913,6 +913,22 @@ class Check:
                 for value in sorted(figures(DATED.sub(" ", said["text"]))):
                     self.fault(where, f"{what}: {value:g} is said and no claim holds it", "figure")
 
+    def figure_map(self, where, document, listed):
+        """A map played week by week: a sentence says no figure but a year, a date or the one its
+        claim holds, which the bundle's build proves."""
+        editions = document["editions"]
+        self.repeated(where, "edition", [edition["id"] for edition in editions])
+        for edition in editions:
+            what = f"the edition '{edition['id']}'"
+            if edition["first"] > edition["last"]:
+                self.fault(where, f"{what}: its years are the wrong way round", "figure")
+            for said in edition["says"]:
+                held = {said.get("claim", {}).get("value")}
+                for value in sorted(figures(DATED.sub(" ", said["text"])) - held):
+                    self.fault(where, f"{what}: {value:g} is said and no claim holds it", "figure")
+        for side in ("under", "over"):
+            self.picture(where, document[side], drawings=True)
+
     def figure_section(self, where, document, listed):
         """A dive on a section: each stop, level and note is held to a piece or a source."""
         path = self.research / document["source-pack"]

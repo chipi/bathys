@@ -95,6 +95,7 @@ export interface FigureView {
 	column?: ColumnView;
 	section?: SectionView;
 	years?: YearsView;
+	map?: MapView;
 }
 
 export interface Stop {
@@ -162,4 +163,24 @@ export interface YearsView {
 	to: string;
 	still: { src: string | null; alt: string };
 	seas: Sea[];
+}
+
+export interface MapView {
+	alt: string;
+	// The last day held when the still was taken; a sentence's `{to}` until the values are in.
+	to: string;
+	still: { src: string | null; alt: string };
+	// The sea floor under the classes, and the land and coast over them: pictures without words.
+	under: string | null;
+	over: string | null;
+	names: { text: string; lon: number; lat: number; kind: 'sea' | 'place' | 'land' }[];
+	boxed: { west: number; south: number; east: number; north: number };
+	editions: {
+		id: string;
+		first: number;
+		last: number;
+		tab: string;
+		heading: string;
+		says: string[];
+	}[];
 }

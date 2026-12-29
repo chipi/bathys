@@ -223,6 +223,8 @@ def check_claims(claims: Sequence[dict], dates: Sequence[date], series: dict[str
                 bool(before)
                 and before[-1][0] == at
                 and before[-1][1] > max((v for _, v in before[:-1]), default=-np.inf)
+                # The figure said of that day, to the place it is said to.
+                and ("value" not in claim or round(before[-1][1], 1) == claim["value"])
             )
         else:
             raise ClaimFailed(f"no kind of claim {kind}")
@@ -368,7 +370,8 @@ def claims_of(document: list | dict) -> list:
     """The claims of a list, or of a figure's content file, where each sentence carries its own."""
     if isinstance(document, list):
         return document
-    return [said["claim"] for sea in document.get("seas", []) for said in sea["says"]]
+    parts = document.get("seas", []) + document.get("editions", [])
+    return [said["claim"] for part in parts for said in part["says"] if "claim" in said]
 
 
 def bundles_dir(root: Path | None = None) -> Path:
