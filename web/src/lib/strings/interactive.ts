@@ -22,8 +22,8 @@ export const interactive = {
 		play: 'Play the day',
 		pause: 'Pause',
 		replay: 'Play the day again',
-		wayDown: (minutes: number) =>
-			`The way down took ${Math.floor(minutes / 60)} h ${minutes % 60} min.`,
+		spans: (down: string, up: string) => `By Piccard’s clock: ${down} down, and about ${up} up.`,
+		spent: (minutes: number) => `${Math.floor(minutes / 60)} h ${minutes % 60} min`,
 		stop: (n: number, of: number) => `Stop ${number.format(n)} of ${number.format(of)}`,
 		stops: (n: number) => `All ${number.format(n)} stops, as a list`,
 		about: (value: number) => `about ${metres(value)}`,
@@ -31,7 +31,7 @@ export const interactive = {
 		surface: 'at the surface',
 		noDepth: 'depth not recorded',
 		worked: 'worked out',
-		recorded: 'from the accounts',
+		recorded: 'time and depth from the accounts',
 		workedClock: (clock: string) => `about ${clock}, worked out`,
 		pressure: (bar: number) => `about ${number.format(bar)} bar of pressure, worked out`,
 		valueText: (clock: string, depth: string, title: string) => `${clock}, ${depth}, ${title}`,
@@ -67,8 +67,8 @@ export const interactive = {
 				)
 				.join(', ')}. Where a label had no room, a bent line joins it to its true depth.`,
 		pressureHead: 'Pressure',
-		pressureNote: (metresPerBar: number) =>
-			`Worked out by Bathys for the depth at the middle of the screen: 1 bar of air at the surface and 1 bar for every ${metres(metresPerBar)} of sea water.`,
+		pressureNote: (metresPerBar: number, denser: boolean) =>
+			`Worked out by Bathys for the depth at the middle of the screen: 1 bar of air at the surface and 1 bar for every ${metres(metresPerBar)} of sea water${denser ? ', with deep water a little denser, so that at the deepest point it is about 3 per cent more' : ''}.`,
 		onFloor: 'Just above this depth, too close to part at this scale:',
 		back: 'Back to the surface',
 		controls: 'Move through the depths',

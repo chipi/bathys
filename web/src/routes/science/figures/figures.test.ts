@@ -71,9 +71,11 @@ describe.skipIf(!figures.length)(`a figure's page on ${CONTENT}`, () => {
 	});
 
 	it.runIf(figures.some((figure) => figure.id === 'test-dive'))(
-		'says how long the way down took, from the two clocks',
+		'says how long the way down and up took, from the timeline',
 		async () => {
-			expect(plain(await page('test-dive'))).toContain('The way down took 1 h 0 min.');
+			expect(plain(await page('test-dive'))).toContain(
+				'By Piccard’s clock: 1 h 0 min down, and about 0 h 40 min up.'
+			);
 		}
 	);
 

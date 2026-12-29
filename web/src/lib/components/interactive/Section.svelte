@@ -86,6 +86,13 @@
 		};
 	});
 
+	// The floor is reached at the first moment of the greatest depth and left at the last.
+	const atFloor = $derived(
+		section.timeline.filter(([, feet]) => feet === Math.max(...section.timeline.map((p) => p[1])))
+	);
+	const landed = $derived(atFloor[0][0]);
+	const left = $derived(atFloor[atFloor.length - 1][0]);
+
 	const when = (one: Stop) => (one.workedClock ? words.workedClock(one.clock) : one.clock);
 	const deep = (one: Stop) => {
 		if (one.feet === undefined) return words.noDepth;
@@ -98,10 +105,6 @@
 {#snippet told(one: Stop)}
 	<p class="when">{when(one)} · {deep(one)}</p>
 	<p>{one.text}</p>
-	{#if one.minute === section.rest}
-		<!-- Worked out from the two clocks, so that it cannot part from them. -->
-		<p>{words.wayDown(section.rest)}</p>
-	{/if}
 	{#if one.quote}
 		<blockquote>
 			<p>“{one.quote.text}”</p>
@@ -184,6 +187,7 @@
 	</div>
 
 	<p class="unseen">{words.unseen(section.profile.km)}</p>
+	<p class="unseen">{words.spans(words.spent(landed), words.spent(section.length - left))}</p>
 
 	<Alternative summary={words.stops(section.stops.length)}>
 		<ol>

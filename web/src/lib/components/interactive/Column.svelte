@@ -9,6 +9,7 @@ the play and the steps. -->
 	import { depthAt, place, positionOf, type Laid } from './layout.ts';
 	import Marks from './Marks.svelte';
 	import { player, type Player } from './play.ts';
+	import { barUnder } from './section.ts';
 	import type { Band, ColumnView, Layout, Thing } from './types.ts';
 
 	let { column: built }: { column: ColumnView } = $props();
@@ -69,10 +70,7 @@ the play and the steps. -->
 		const found = at >= floorY ? column.floorDepth : depthAt(at, stage.points);
 		return found < 200 ? Math.round(found) : Math.min(column.floorDepth, Math.round(found / 5) * 5);
 	});
-	const bar = $derived.by(() => {
-		const exact = 1 + depth / column.metresPerBar;
-		return exact < 100 ? Math.round(exact) : Math.round(exact / 5) * 5;
-	});
+	const bar = $derived(barUnder(column.pressure, depth));
 	const ticks = $derived(
 		[0, 200, 1000, 4000, 6000]
 			.filter((d) => d < column.floorDepth)

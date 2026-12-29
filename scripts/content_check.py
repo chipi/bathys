@@ -818,7 +818,17 @@ class Check:
         self.not_a_map(where, document["still"], "still")
         getattr(self, f"figure_{document['type']}")(where, document, listed)
 
+    def pressure_at_depth(self, where, rule):
+        """What the denser deep water adds is told in words the article holds."""
+        deepest = rule.get("deepest")
+        if not deepest:
+            return
+        self.quoted(where, "the pressure at depth", {**rule, "quoted": deepest["quoted"]})
+        if deepest["bar"] not in figures(" ".join(deepest["quoted"])):
+            self.fault(where, "the pressure at depth is not in its words", "figure")
+
     def figure_column(self, where, document, listed):
+        self.pressure_at_depth(where, document["pressure"])
         rule = document["pressure"]
         self.quoted(where, "the pressure rule", rule, [rule.get("note", "")])
         if float(rule["metres-per-bar"]) not in figures(" ".join(rule["quoted"])):
@@ -872,6 +882,7 @@ class Check:
             words = self.backed(where, what, stop["held"], pack, listed)
             worked = stop.get("worked", [])
             said = [stop["title"], converted(stop["text"], words)]
+            words = [re.sub(r"\bmeters\b", "metres", w) for w in words]
             if any(mark in stop["text"] for mark in '"“”'):
                 self.fault(where, f"{what}: a quotation stands outside its quote", "figure")
             times = set().union(*(clocks(w) for w in words))
@@ -918,13 +929,7 @@ class Check:
             said = set(unquoted([level["text"]], words)) - self.of_the_cut(document["profile"])
             for value in sorted(said):
                 self.fault(where, f"{what}: {value} is said and not quoted", "figure")
-        deepest = rule.get("deepest")
-        if deepest:
-            said = figures(" ".join(deepest["quoted"]))
-            self.quoted(where, "the pressure at depth", {**rule, "quoted": deepest["quoted"]})
-            if deepest["bar"] not in said:
-                message = "the pressure at depth is not in its words"
-                self.fault(where, message, "figure")
+        self.pressure_at_depth(where, rule)
         note_ = document["plate-note"]
         words = self.backed(where, "the note on the plate", note_["held"], pack, listed)
         for value in sorted(

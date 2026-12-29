@@ -36,7 +36,13 @@ export interface ColumnFile {
 	alt: string;
 	// The still shows a part of the figure only, and may need words of its own.
 	'still-alt'?: string;
-	pressure: { 'metres-per-bar': number; ref: Ref; quoted: string[]; note?: string };
+	pressure: {
+		'metres-per-bar': number;
+		deepest?: { m: number; bar: number };
+		ref: Ref;
+		quoted: string[];
+		note?: string;
+	};
 	zones: { 'from-m': number; text: string; note?: string; ref: Ref; quoted: string[] }[];
 	items: {
 		ref: Ref;
@@ -235,7 +241,7 @@ function columnView(figure: ColumnFile): ColumnView {
 	return {
 		alt: figure.alt,
 		firstZone: figure.zones.find((zone) => zone['from-m'] === 0)?.text ?? '',
-		metresPerBar: figure.pressure['metres-per-bar'],
+		pressure: pressureRule(figure.pressure),
 		floorDepth,
 		floor: {
 			name: figure.floor.name,
@@ -253,6 +259,11 @@ function columnView(figure: ColumnFile): ColumnView {
 		wide: wide.stage
 	};
 }
+
+const pressureRule = (pressure: ColumnFile['pressure'] | SectionFile['pressure']) => ({
+	metresPerBar: pressure['metres-per-bar'],
+	...(pressure.deepest && { deepest: { m: pressure.deepest.m, bar: pressure.deepest.bar } })
+});
 
 function sectionView(figure: SectionFile): SectionView {
 	const [hours, minutes] = figure.start.split(':').map(Number);
@@ -298,12 +309,7 @@ function sectionView(figure: SectionFile): SectionView {
 		rest: stops.find((stop) => stop.feet === deepest && !stop.workedDepth)?.minute ?? 0,
 		stops,
 		timeline: figure.timeline,
-		pressure: {
-			metresPerBar: figure.pressure['metres-per-bar'],
-			...(figure.pressure.deepest && {
-				deepest: { m: figure.pressure.deepest.m, bar: figure.pressure.deepest.bar }
-			})
-		},
+		pressure: pressureRule(figure.pressure),
 		plateNote: { text: figure['plate-note'].text, short: figure['plate-note'].short },
 		levels: figure.levels.map((level) => ({
 			name: level.name,
@@ -352,7 +358,10 @@ export function figureView(id: string): FigureView | undefined {
 			{ h: words.column.scaleHead, text: words.column.scale(scaleUsed(floor)) },
 			{
 				h: words.column.pressureHead,
-				text: words.column.pressureNote(figure.pressure['metres-per-bar'])
+				text: words.column.pressureNote(
+					figure.pressure['metres-per-bar'],
+					!!figure.pressure.deepest
+				)
 			}
 		],
 		column: columnView(figure)

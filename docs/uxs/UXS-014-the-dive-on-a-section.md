@@ -56,7 +56,7 @@ The stage is a light plate on the dark page of Science (UXS-012).
 | True scale | The same cut as a thin band with the stretch in words; after the stage, a line that the craft would not be seen |
 | Controls | Previous, a round play button and next; the time and depth; one line over the day drawn as the depth of the dive, with a mark at each stop and the stop's name above |
 | Panel | The stop's number, title, text, quotation and sources; the clock, depth and pressure, whether from the accounts or worked out, and the craft |
-| After the stage | A line that the craft would not be seen at true scale; every stop as a list, folded |
+| After the stage | A line that the craft would not be seen at true scale, and one that says how long the way down and up took; every stop as a list, folded |
 
 From 960 px the panel stands beside the plate, the moment above the stop's words. Below that it follows the controls,
 the stop's title and text first and the moment after them, the plate is drawn narrower and taller, and the plate, the

@@ -67,7 +67,7 @@ export interface Stage {
 export interface ColumnView {
 	alt: string;
 	firstZone: string;
-	metresPerBar: number;
+	pressure: import('./section.ts').Pressure;
 	floorDepth: number;
 	floor: {
 		name: string;

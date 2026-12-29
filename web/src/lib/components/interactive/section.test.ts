@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { barAt, clockOf, FRAMES, metresOf, stopAt, stretch, valueAt } from './section';
+import { barAt, barUnder, clockOf, FRAMES, metresOf, stopAt, stretch, valueAt } from './section';
 
 describe('a dive on a section', () => {
 	it('tells the clock from the minute', () => {
@@ -32,5 +32,6 @@ describe('a dive on a section', () => {
 		const rule = { metresPerBar: 10, deepest: { m: 10935, bar: 1128 } };
 		expect([0, 35800].map((feet) => barAt(rule, feet))).toEqual([1, 1125]);
 		expect(barAt({ metresPerBar: 10 }, 35800)).toBe(1090);
+		expect(barUnder(rule, 10935)).toBe(1130);
 	});
 });

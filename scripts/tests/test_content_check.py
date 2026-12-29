@@ -852,6 +852,11 @@ FIGURE_FAULTS = [
     (FIGURE, lambda d: d["zones"][0].update(text="The first 201 metres."), "201 is said"),
     (FIGURE, lambda d: d["facts"][0].update(quoted=["9 km"]), "does not hold '9 km'"),
     (FIGURE, lambda d: d["pressure"].update({"metres-per-bar": 12}), "metres-per-bar is not in"),
+    (
+        FIGURE,
+        lambda d: d["pressure"].update(deepest={"m": 9000, "bar": 999, "quoted": ["930 bar"]}),
+        "pressure at depth is not in its",
+    ),
     (FIGURE, lambda d: d["floor"].update({"depth-m": 8000}), "the floor: 8000 m is not"),
     (FIGURE, lambda d: d["pressure"].update(note="About 901 bar."), "901 is said and not"),
     (FIGURE, lambda d: d["floor"].update(text=["It is 7 m."]), "the floor: 7 is said"),

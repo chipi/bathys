@@ -16,8 +16,10 @@ export interface Pressure {
 }
 
 // The content check holds every stop's `bar` to this same rule (scripts/content_check.py).
-export function barAt(rule: Pressure, feet: number): number {
-	const metres = feet * FOOT;
+export const barAt = (rule: Pressure, feet: number): number => barUnder(rule, feet * FOOT);
+
+/** The pressure under so many metres of sea, rounded to 5 from 100. */
+export function barUnder(rule: Pressure, metres: number): number {
 	let value = 1 + metres / rule.metresPerBar;
 	if (rule.deepest) {
 		const straight = rule.deepest.m / rule.metresPerBar;
