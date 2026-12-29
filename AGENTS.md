@@ -211,6 +211,11 @@ Here runs what a change touches. The host runs everything. A branch is pushed, a
 commit is the verdict. Nothing is dropped: what no longer runs here runs there. A red host is fixed at once, before
 any other work.
 
+`main` is protected. A change reaches it only through a pull request that is up to date with `main` and on which `all
+checks`, `real-content` and `gitleaks` are green. The rule holds for everyone, the owner included; nobody pushes to
+`main`, forces it or deletes it. Work gathers on branches, and one pull request carries a batch: a branch that is not
+ready needs none, as the host runs everything on any pushed branch.
+
 `make check-touched` runs the local part of a branch against `origin/main`: format and lint of the touched files,
 the type check of the web app, the tests beside the touched code, and `make docs-check` when a document changed.
 
