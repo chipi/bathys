@@ -5,6 +5,7 @@
 	import ModelStage from '#lib/components/model/ModelStage.svelte';
 	import PartCard from '#lib/components/model/PartCard.svelte';
 	import PartsList from '#lib/components/model/PartsList.svelte';
+	import ViewLinks from '#lib/components/model/ViewLinks.svelte';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import Cite from '#lib/components/ui/Cite.svelte';
 	import { modelAddress, modelDataAddress, modelSourcesAddress } from '#lib/address.ts';
@@ -69,6 +70,7 @@
 	<header>
 		<p class="stamp mv-back"><a href={data.entry.href}>← {words.back(data.entry.name)}</a></p>
 		<h1>{view.title}</h1>
+		<ViewLinks links={data.views} />
 		<p class="mv-config">{view.fullName}. {view.configuration}.</p>
 		<p class="mv-note">{view.note}</p>
 		<p class="stamp mv-review">

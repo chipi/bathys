@@ -478,7 +478,8 @@ function injectBaked(material: THREE.MeshStandardMaterial, maps: Maps, finish: F
 	};
 }
 
-export function createMaterials(data: SceneData) {
+// `planes` cuts open the parts that name one, in a view that shows a section.
+export function createMaterials(data: SceneData, planes?: Record<string, THREE.Plane>) {
 	const cache = new Map<string, THREE.MeshStandardMaterial>();
 	const maps = new Map<string, Maps>();
 	const release: (() => void)[] = [];
@@ -489,7 +490,8 @@ export function createMaterials(data: SceneData) {
 		const colour = f.list_coloured && part.colour ? data.colours[part.colour] : f.color;
 		const band = part.features?.paint_band;
 		const flakes = part.features?.flakes_below_y;
-		const key = `${name}|${colour}|${state}|${band ? part.id : ''}|${flakes ?? ''}`;
+		const cut = planes && part.cut ? part.cut : '';
+		const key = `${name}|${colour}|${state}|${band ? part.id : ''}|${flakes ?? ''}|${cut}`;
 		const held = cache.get(key);
 		if (held) return held;
 		const tinted =
@@ -521,6 +523,7 @@ export function createMaterials(data: SceneData) {
 			Object.assign(material, { emissive: new THREE.Color('#e8a33a'), emissiveIntensity: 0.32 });
 		if (state === 'ghost')
 			Object.assign(material, { transparent: true, opacity: 0.13, depthWrite: false });
+		if (cut) material.clippingPlanes = [planes![cut]];
 		cache.set(key, material);
 		return material;
 	}

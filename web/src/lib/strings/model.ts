@@ -66,6 +66,53 @@ export const model = {
 		accuracy: (text: string) => `Accuracy: ${text}.`,
 		invented: (list: string) => `Invented here: ${list}.`
 	},
+	apart: {
+		pageTitle: (name: string) => `${name}, taken apart · Bathys`,
+		listName: (name: string) => `${name}, taken apart`,
+		stageLabel: (name: string) => `${name}, taken apart. Drag to turn it, or press a piece.`,
+		loading: 'Building the model.',
+		layout: 'How the parts stand',
+		layouts: { exploded: 'Pulled apart', laid: 'Laid out' },
+		play: 'Take it apart',
+		back: 'Put it back',
+		howFar: 'How far apart',
+		assembled: 'Assembled',
+		full: 'Fully apart',
+		moving: (stage: string) => `Moving: ${stage}`,
+		previous: 'Back a stage',
+		next: 'On a stage',
+		pause: 'Pause',
+		scale: (metres: number) =>
+			metres >= 1 ? `${metres} m` : `${Math.round(metres * 1000) / 10} cm`
+	},
+	sizeView: {
+		pageTitle: (name: string) => `${name}, how big it is · Bathys`,
+		listName: (name: string) => `${name}, size`,
+		list: 'What is drawn, and how long each is',
+		sources: 'Sources of the sizes',
+		metres: (value: number) => `${value} m`
+	},
+	howView: {
+		pageTitle: (name: string) => `${name}, how it works · Bathys`,
+		listName: (name: string) => `${name}, how it works`,
+		stageLabel: (name: string) => `${name} at work, step by step. Drag to turn it.`,
+		loading: 'Building the model.',
+		steps: 'The steps',
+		previous: 'The step before',
+		next: 'The next step',
+		step: (at: number, of: number) => `Step ${at} of ${of}`,
+		sources: 'Sources',
+		depth: 'Depth',
+		surface: 'surface',
+		about: (metres: string, feet: string) => `about ${metres} m (${feet} ft)`
+	},
+	views: {
+		label: 'Views of the model',
+		craft: 'The craft',
+		apart: 'Take it apart',
+		how: 'How it works',
+		size: 'Size'
+	},
 	principal: 'The main parts',
 	finishes: 'Colours and finishes',
 	finishGroup: (evidence: string, names: string) => `${names}: ${evidence}.`,

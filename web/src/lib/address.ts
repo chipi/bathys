@@ -7,6 +7,18 @@ export function modelAddress(assetId: string): string {
 	return `${entryAddress('asset', assetId)}/model`;
 }
 
+export function modelApartAddress(assetId: string): string {
+	return `${modelAddress(assetId)}/apart`;
+}
+
+export function modelSizeAddress(assetId: string): string {
+	return `${modelAddress(assetId)}/size`;
+}
+
+export function modelHowAddress(assetId: string): string {
+	return `${modelAddress(assetId)}/how`;
+}
+
 export function modelSourcesAddress(assetId: string): string {
 	return `${modelAddress(assetId)}/sources`;
 }

@@ -392,7 +392,17 @@
 					"page": "p.3"
 				}
 			],
-			"note": "A made-up note."
+			"note": "A made-up note.",
+			"explode": {
+				"offset": [
+					0,
+					0,
+					2
+				],
+				"order": 2,
+				"mirror_z": true
+			},
+			"cut": "shell"
 		},
 		{
 			"id": "hull-walls",
@@ -433,7 +443,15 @@
 				0
 			],
 			"hidden_inside": "hull",
-			"colour": "steel"
+			"colour": "steel",
+			"explode": {
+				"offset": [
+					0,
+					2,
+					0
+				],
+				"order": 2
+			}
 		},
 		{
 			"id": "paint",
@@ -506,6 +524,14 @@
 					"to": 0.4,
 					"colour": "#d4601a"
 				}
+			},
+			"explode": {
+				"offset": [
+					0,
+					4,
+					0
+				],
+				"order": 1
 			}
 		},
 		{
@@ -551,7 +577,15 @@
 					"x_above": 1.4
 				}
 			],
-			"mount": "not documented"
+			"mount": "not documented",
+			"explode": {
+				"offset": [
+					0,
+					4,
+					0
+				],
+				"order": 1
+			}
 		},
 		{
 			"id": "rail",
@@ -599,7 +633,15 @@
 				0
 			],
 			"colour": "steel",
-			"mirror": true
+			"mirror": true,
+			"explode": {
+				"offset": [
+					0,
+					4,
+					0
+				],
+				"order": 1
+			}
 		},
 		{
 			"id": "aerial",
@@ -636,7 +678,15 @@
 				0,
 				0
 			],
-			"colour": "dark"
+			"colour": "dark",
+			"explode": {
+				"offset": [
+					0,
+					4,
+					0
+				],
+				"order": 1
+			}
 		},
 		{
 			"id": "screw",
@@ -674,7 +724,15 @@
 				1,
 				0,
 				0
-			]
+			],
+			"explode": {
+				"offset": [
+					-3,
+					0,
+					0
+				],
+				"order": 1
+			}
 		},
 		{
 			"id": "fin",
@@ -718,7 +776,15 @@
 				0,
 				0
 			],
-			"colour": "red"
+			"colour": "red",
+			"explode": {
+				"offset": [
+					-3,
+					0,
+					0
+				],
+				"order": 1
+			}
 		},
 		{
 			"id": "cabin-ring",
@@ -766,6 +832,14 @@
 					-1.5,
 					-1.0
 				]
+			},
+			"explode": {
+				"offset": [
+					0,
+					-2,
+					0
+				],
+				"order": 3
 			}
 		},
 		{
@@ -804,7 +878,15 @@
 				0,
 				0
 			],
-			"colour": "steel"
+			"colour": "steel",
+			"explode": {
+				"offset": [
+					0,
+					-2,
+					0
+				],
+				"order": 3
+			}
 		},
 		{
 			"id": "cabin-cap",
@@ -841,7 +923,15 @@
 				0,
 				0
 			],
-			"colour": "white"
+			"colour": "white",
+			"explode": {
+				"offset": [
+					0,
+					-2,
+					0
+				],
+				"order": 3
+			}
 		},
 		{
 			"id": "cabin-back",
@@ -877,7 +967,15 @@
 				0,
 				0
 			],
-			"colour": "white"
+			"colour": "white",
+			"explode": {
+				"offset": [
+					0,
+					-2,
+					0
+				],
+				"order": 3
+			}
 		},
 		{
 			"id": "strap",
@@ -911,7 +1009,15 @@
 				-0.9,
 				0
 			],
-			"colour": "dark"
+			"colour": "dark",
+			"explode": {
+				"offset": [
+					0,
+					-2,
+					0
+				],
+				"order": 3
+			}
 		},
 		{
 			"id": "window",
@@ -948,7 +1054,16 @@
 				0,
 				0
 			],
-			"colour": "glass"
+			"colour": "glass",
+			"explode": {
+				"offset": [
+					1,
+					-2,
+					0
+				],
+				"order": 3,
+				"follows": "cabin"
+			}
 		},
 		{
 			"id": "window-ring",
@@ -984,7 +1099,15 @@
 				0,
 				0
 			],
-			"colour": "steel"
+			"colour": "steel",
+			"explode": {
+				"offset": [
+					0,
+					-2,
+					0
+				],
+				"order": 3
+			}
 		},
 		{
 			"id": "bolts",
@@ -1024,7 +1147,15 @@
 				0,
 				0
 			],
-			"colour": "steel"
+			"colour": "steel",
+			"explode": {
+				"offset": [
+					0,
+					-2,
+					0
+				],
+				"order": 3
+			}
 		},
 		{
 			"id": "neck",
@@ -1055,7 +1186,15 @@
 				-0.1,
 				0
 			],
-			"colour": "steel"
+			"colour": "steel",
+			"explode": {
+				"offset": [
+					0,
+					-2,
+					0
+				],
+				"order": 3
+			}
 		},
 		{
 			"id": "spare-line",
@@ -1083,5 +1222,339 @@
 		"window",
 		"screw",
 		"neck"
-	]
+	],
+	"apart": {
+		"title": "Take the Test Sub apart.",
+		"line": "Slide, or press the button. Press a piece.",
+		"note": "The order and the directions are made up, as the craft is.",
+		"stages": [
+			"Deck",
+			"Hull",
+			"Cabin"
+		],
+		"view": [
+			0.6,
+			0.24,
+			1
+		],
+		"carriers": {
+			"cabin": {
+				"offset": [
+					0,
+					-2,
+					0
+				],
+				"order": 2
+			}
+		},
+		"rows": [
+			"Cabin",
+			"Deck",
+			"Float",
+			"Propulsion"
+		],
+		"inner": [
+			"Cabin"
+		]
+	},
+	"size": {
+		"title": "How big is the Test Sub?",
+		"line": "All to one scale.",
+		"note": "The shapes beside her are made up.",
+		"frame": {
+			"x": [
+				-12,
+				12
+			],
+			"y": [
+				-6,
+				8
+			]
+		},
+		"turn": 0,
+		"leave_out": [
+			"Cabin"
+		],
+		"centre_labels": true,
+		"ground": [
+			{
+				"x": [
+					-11,
+					11
+				],
+				"y": -5
+			}
+		],
+		"shapes": [
+			{
+				"ink": "ink",
+				"z": 0,
+				"path": [
+					[
+						"M",
+						8,
+						-5
+					],
+					[
+						"L",
+						9,
+						-5
+					],
+					[
+						"Q",
+						9,
+						-4,
+						8.5,
+						-3.2
+					],
+					[
+						"C",
+						8.4,
+						-3.5,
+						8.2,
+						-4,
+						8,
+						-5
+					]
+				]
+			},
+			{
+				"ink": "dark",
+				"z": 0.1,
+				"circle": [
+					8.5,
+					-3,
+					0.2
+				]
+			}
+		],
+		"things": [
+			{
+				"label": "Test Sub",
+				"at": [
+					0,
+					6
+				],
+				"length_m": 12,
+				"citations": [
+					{
+						"key": "s1"
+					}
+				]
+			},
+			{
+				"label": "a made-up person",
+				"at": [
+					8.5,
+					-2
+				],
+				"length_m": 1.8,
+				"convention": "A convention for scale."
+			}
+		],
+		"notes": [
+			{
+				"text": "made up",
+				"at": [
+					0,
+					-5.5
+				]
+			}
+		],
+		"inset": {
+			"aria": "A made-up ball.",
+			"view_box": "0 0 10 10",
+			"svg": "<circle cx='5' cy='5' r='4' fill='#8d99a1'/>",
+			"text": [
+				{
+					"text": "A made-up ball, drawn to the same scale.",
+					"citations": [
+						{
+							"key": "s1"
+						}
+					]
+				}
+			]
+		}
+	},
+	"how": {
+		"title": "How the Test Sub works.",
+		"line": "Two made-up steps.",
+		"note": "Liquid levels and colours are made up.",
+		"full_depth_ft": 1000,
+		"liquid_note": "A diagram, not to quantity.",
+		"diagram": {
+			"cut": {
+				"shell": {
+					"normal": [
+						0,
+						0,
+						-1
+					],
+					"at": 0
+				}
+			},
+			"sections": [
+				{
+					"type": "shell_slices",
+					"parts": [
+						"cabin-ring"
+					]
+				},
+				{
+					"type": "walls",
+					"parts": [
+						"neck"
+					],
+					"wall": 0.05
+				},
+				{
+					"type": "hull",
+					"body": "neck",
+					"ends": [
+						"hull",
+						"hull"
+					],
+					"wall": 0.05
+				}
+			],
+			"section_colour": "#c9783a",
+			"tanks": {
+				"from": -3,
+				"to": 3,
+				"walls": "hull-walls",
+				"walls_within": [
+					-2,
+					2
+				]
+			},
+			"gas": {
+				"colour": "#e0a12c",
+				"opacity": 0.44,
+				"radius": 0.8,
+				"rest": 0.8,
+				"released": 0.6
+			},
+			"sea": {
+				"colour": "#2f86b8",
+				"opacity": 0.62,
+				"radius": 0.8,
+				"rest": -0.6,
+				"rising": -0.4
+			},
+			"flood": {
+				"colour": "#2f86b8",
+				"opacity": 0.5,
+				"parts": [],
+				"trunk": "neck",
+				"empty": -1,
+				"full": 1
+			},
+			"shot": {
+				"outlets": [
+					"neck"
+				],
+				"count": 20,
+				"size": 0.03,
+				"fall": 1
+			},
+			"held": {
+				"tubs": [],
+				"radius": 0.3,
+				"height": 0.5
+			},
+			"bubbles": {
+				"from": "neck",
+				"count": 10,
+				"size": 0.05,
+				"rise": 1
+			},
+			"ghost": {
+				"ghost": [
+					"hull"
+				]
+			},
+			"floor_point_y": {
+				"rest": -3,
+				"shot": -3.5
+			}
+		},
+		"steps": [
+			{
+				"title": "At the surface",
+				"text": [
+					{
+						"text": "A made-up first step.",
+						"citations": [
+							{
+								"key": "s1"
+							}
+						]
+					}
+				],
+				"view": {
+					"dir": [
+						0,
+						0.1,
+						1
+					]
+				},
+				"show": [
+					"gas",
+					"sea",
+					"ghost"
+				],
+				"depth_ft": 0
+			},
+			{
+				"title": "At the bottom",
+				"text": [
+					{
+						"text": "A made-up second step.",
+						"citations": [
+							{
+								"key": "s1"
+							}
+						]
+					}
+				],
+				"view": {
+					"dir": [
+						0.3,
+						0,
+						1
+					],
+					"only": [
+						"hull"
+					],
+					"expand": 0.2
+				},
+				"show": [
+					"cut",
+					"shot"
+				],
+				"depth_ft": 1000,
+				"highlight": "hull",
+				"label": "the bottom",
+				"note": "A made-up note.",
+				"note_citations": [
+					{
+						"key": "s1"
+					}
+				],
+				"times": [
+					{
+						"time": "10:00",
+						"what": "Touchdown",
+						"citations": [
+							{
+								"key": "s1"
+							}
+						]
+					}
+				],
+				"source_line": "A made-up line about the figures."
+			}
+		]
+	}
 }
