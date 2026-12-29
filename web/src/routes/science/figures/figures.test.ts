@@ -1,7 +1,5 @@
 // A figure's page as it is built, which is what a reader without scripts has, and what a release does
 // with a figure no reviewer read.
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { all, CONTENT } from '../../../../tests/body';
 import { edit, fixtureContent, removeCopies } from '../../../../tests/fixtures/content-copy';
@@ -132,28 +130,23 @@ describe('a release and a figure with no recorded review', () => {
 	);
 });
 
-describe('the Colophon and a drawing that code drew', () => {
+describe('a drawing that code drew', () => {
 	it.runIf(figures.some((figure) => figure.id === 'test-column'))(
-		'does not count it among the generated illustrations',
+		'is listed apart on Credits, and not counted among the generated illustrations',
 		async () => {
-			const counted = async (tool: string) => {
+			const listed = async (tool: string) => {
 				const root = fixtureContent();
 				edit(root, 'graphics.json', (records) =>
 					Object.assign((records as Record<string, object>)['draw-test-sub'], { tool })
 				);
-				const media = join(root, '_media');
-				mkdirSync(join(media, 'img/sample'), { recursive: true });
-				writeFileSync(join(media, 'img/sample/draw-test-sub.png'), '');
-				vi.stubEnv('BATHYS_MEDIA_DIR', media);
 				vi.resetModules();
-				const { load } = await import('../../colophon/+page.server');
-				type Sections = { sections: { id: string; items: { name: string }[] }[] };
-				const found = (load as () => Sections)().sections.find(
-					(s) => s.id === 'generated-illustrations'
-				);
-				return Number(found!.items[0].name.match(/\d+/)![0]);
+				const { manifests } = await import('#lib/server/manifests.ts');
+				const { sourceOf } = await import('#lib/server/credit-groups.ts');
+				const found = manifests().shown.find((shown) => shown.id === 'draw-test-sub')!;
+				return sourceOf(found).id;
 			};
-			expect((await counted('image model')) - (await counted('code'))).toBe(1);
+			expect(await listed('image model')).toBe('bathys-illustrations');
+			expect(await listed('drawn-by-code')).toBe('bathys-drawn');
 		},
 		60_000
 	);

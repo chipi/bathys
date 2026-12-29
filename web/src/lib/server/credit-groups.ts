@@ -2,7 +2,7 @@
 // the same rule.
 import { data as words } from '#lib/strings/data.ts';
 import type { Shown } from './manifests';
-import { PROVIDERS_TERMS, type Picture } from './media';
+import { PROVIDERS_TERMS, type Graphic, type Picture } from './media';
 
 export const ILLUSTRATIONS = 'bathys-illustrations';
 
@@ -20,6 +20,10 @@ export function sourceOf(shown: Shown): { id: string; name: string; rank: number
 	// A craft model's still is a render, not a generated illustration.
 	if (shown.still) {
 		return { id: 'bathys-model-renders', name: text.modelRenders, rank: 2 };
+	}
+	// What code drew from something of ours is no generated illustration either.
+	if (shown.from === 'graphics' && (shown.record as Graphic).tool === 'drawn-by-code') {
+		return { id: 'bathys-drawn', name: text.drawnByCode, rank: 2 };
 	}
 	if (!url) return { id: ILLUSTRATIONS, name: text.illustrations, rank: 2 };
 	const host = new URL(url).host;

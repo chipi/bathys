@@ -46,6 +46,7 @@ export const data = {
 		illustrations: 'Bathys illustrations',
 		renders: 'Bathys renders from providers’ data',
 		modelRenders: 'Bathys renders of its craft models',
+		drawnByCode: 'Bathys pictures drawn by code',
 		perFile: (licences: string) => `Per file: ${licences}`,
 		original: 'original',
 		originalOf: (title: string) => `original of ${title}`,
