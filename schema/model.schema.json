@@ -289,7 +289,7 @@
                 "properties": {
                   "text": { "$ref": "bathys:common#/$defs/text" },
                   "by": { "$ref": "bathys:common#/$defs/text" },
-                  "source": { "$ref": "bathys:common#/$defs/slug" }
+                  "source": { "type": "string", "minLength": 1 }
                 }
               }
             }
