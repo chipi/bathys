@@ -20,6 +20,9 @@ SINGLE_FILES = ("glossary", "pictures", "graphics", "order", "lens", "data-views
 RESERVED = "all-rights-reserved"
 INLINE_LINK = re.compile(r"\[[^\]]+\]\(([^)]*)\)")
 MARKER = re.compile(r"\{ev:([^}]*)\}")
+# The counts a craft model's disclosure may ask the build to fill in.
+COUNTED = {"modelled", "measured", "maker", "drawn", "seen", "unknown"}
+PLACEHOLDER = re.compile(r"\{([^}]*)\}")
 # A string of a craft model that names a file of ours: everything in the model reaches the browser.
 OWN_FILE = re.compile(r"\.md\b|refs/|shots/| L\d|(?:^|[\s(])\.{1,2}/|/(?:Users|home)/")
 # The set phrases by which a text promises a piece that is not there yet, as the content uses them.
@@ -557,8 +560,23 @@ class Check:
         for name, members in shells.items():
             known(f"shell '{name}'", members, ids)
         known("halves", document.get("halves", {}).get("parts", []), ids)
+        for text in document["disclosure"]["about"]:
+            for name in PLACEHOLDER.findall(text):
+                if name not in COUNTED:
+                    self.fault(where, f"the disclosure asks for no count: {{{name}}}", "schema")
+        # What a preset frames has to be on the screen: a paint is, on what it covers, and a
+        # fitting whose mount is not documented is not.
+        drawn = {
+            part["id"]
+            for part in parts
+            if part["modelled"]
+            and "mount" not in part
+            and (part["shape"] != "paint" or part.get("paint_targets"))
+        }
         for preset in document["presets"]:
             known(f"preset '{preset['id']}'", preset.get("ids", []), ids)
+            if "ids" in preset and not drawn & set(preset["ids"]):
+                self.fault(where, f"preset '{preset['id']}' names no drawn part", "relation")
         for decal in document.get("decals", []):
             known(f"decal '{decal['id']}'", [decal["part"]], ids)
         above = ids | {group["id"] for group in groups}

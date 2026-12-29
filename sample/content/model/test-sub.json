@@ -763,7 +763,13 @@
 			"size_text": "1.4 m across outside, 1.2 m inside (made up)",
 			"invented": [
 				"its made-up paint"
-			]
+			],
+			"features": {
+				"flakes_below_y": [
+					-1.5,
+					-1.0
+				]
+			}
 		},
 		{
 			"id": "cabin-band",

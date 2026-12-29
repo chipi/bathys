@@ -200,7 +200,12 @@
 					-0.6
 				]
 			],
-			"colour": "dark"
+			"colour": "dark",
+			"features": {
+				"weeps": {
+					"length": 0.4
+				}
+			}
 		},
 		{
 			"id": "hatch-joint",

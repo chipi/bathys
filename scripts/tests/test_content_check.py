@@ -761,6 +761,13 @@ MODEL_FAULTS = [
     (MODEL, lambda d: named(d, "spare-line").pop("reason"), "schema"),
     (MODEL, lambda d: named(d, "hull").pop("params"), "schema"),
     (MODEL, lambda d: d.update(working_notes="no page shows this"), "schema"),
+    (MODEL, lambda d: named(d, "hull")["does_citations"][0].update(key="s9"), "source 's9'"),
+    (MODEL, lambda d: d["sources"][0].update(short="notes.md"), "names a file of ours"),
+    (MODEL, lambda d: d["disclosure"].update(about=["{mesured} rest"]), "no count: {mesured}"),
+    (MODEL, lambda d: d["presets"][2].update(ids=[]), "preset 'sphere' names no drawn part"),
+    (MODEL, lambda d: d["presets"][2].update(ids=["spare-line"]), "names no drawn part"),
+    (MODEL, lambda d: d["presets"][2].update(ids=["walkway"]), "names no drawn part"),
+    (MODEL, lambda d: named(d, "hull")["features"].update(seam_y=[1]), "schema"),
 ]
 
 
