@@ -22,7 +22,7 @@ move the next.
 
 ## Scope
 
-In scope · the page of a figure (heading, stage, controls, source notes, sources, review line), the card a piece shows,
+In scope · the page of a figure (heading, stage, controls, source notes, sources folded shut, review line), the card a piece shows,
 and the states.  
 Non-goals · the stage of any one figure, which has its own contract.  
 Boundary note · Behaviour rules belong in an RFC.
@@ -52,23 +52,35 @@ column does.
 | Head | The trail back to Science, the title as the page's one `h1`, one or two paragraphs |
 | Stage | The figure |
 | Controls | The scrubber, play or step buttons, the read-out |
-| After the stage | The source notes, the numbered sources, the review line, Cite |
+| After the stage | The source notes; the numbered sources, folded shut under their count; the review line; Cite |
 
 The card a piece shows: the still on a tinted ground, the title, one line and one link. It is one block, never wider
 than the text column.
+
+## What is shared and what is a figure's own
+
+Shared, for every figure: `Frame.svelte` (head, notes, folded sources, review line, the states), `FigureCard.svelte`
+(the card a piece shows), `play.ts`, the release filter, the address and the budget check.
+
+The depth column's own, to be pulled out or met with a sibling by the next figure: the content schema (its `type` is
+`column` and its fields stand at the top), the content rule, `ColumnView` and the loader that builds it, the search
+and credit records (they read `zones`, `items`, `facts` and `floor`), the page, which always draws the column, and the
+rail, read-out, play and step buttons, which live in `Column.svelte`. A figure that fetches data needs the Loading and
+Error states with its still, its data counted by the budget, and a card that pieces other than a science article can
+name.
 
 ## Component states
 
 | State | Appearance |
 |-------|------------|
 | Default | The stage drawn, controls at rest |
-| Hover | A control's border takes `--accent` |
+| Hover | A button's border on a light stage turns dark red, `#8e2b19` |
 | Active | A pressed control is filled |
-| Focus | A 2 px `--accent` ring outside the control or the label |
+| Focus | A ring outside the control or the label: 3 px `#1b6fd1` on a light stage, 2 px `--accent` on the dark page |
 | Disabled | A step button with nowhere to go is faded and stays in place |
-| Loading | The still with a line saying the figure is loading; no figure built from files has this state |
+| Loading | A line saying the figure is loading; no figure built from files has this state |
 | Empty | A figure has no empty state: with nothing to show it has no page |
-| Error | The still with a line saying the figure could not load, and its text alternative below |
+| Error | A line saying the figure could not load, above what the page holds of it |
 
 A figure's page without scripts is the Default state with no controls.
 

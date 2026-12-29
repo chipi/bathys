@@ -161,7 +161,7 @@ Coral reefs among them, and some sixty science articles (D61, D173, D177). It ex
 animals are in the Atlas (D62). Science articles and the data views link both ways (D63). The six pillars of BA-02
 come after V1 (D5). One page lists every science article under its section.
 An **interactive figure** is a page of its own under Science that a reader moves (PRD-008, UXS-012): the landing
-lists the figures, and a science article that uses one shows a still, a line and a link. A dive profile and the simulator are not on Science.
+lists the figures, and a science article that uses one shows a still, a line and a link. A dive planner and the simulator are not on Science; a dive that happened may be told as an interactive figure (ADR-027).
 
 ### lab
 

@@ -40,7 +40,7 @@ The stage is light water going dark; the page around it is the dark of Science (
 
 | Token | Value | Use |
 |---|---|---|
-| Water tints | `#e9f0ee` at 0 m, `#dbe8ea` at 200 m, `#bcd2de` at 1,000 m, `#9dbbcf` at 1,700 m, `#4a7299` at 2,000 m, `#426b93` at 4,000 m, `#3c6590` at 6,000 m, `#385f87` at the floor | The water, blended between stops |
+| Water tints | `#e9f0ee` at 0 m, `#dbe8ea` at 200 m, `#bcd2de` at 1,000 m, `#9dbbcf` at 1,700 m, `#44709a` at 2,000 m, `#3f678e` at 4,000 m, `#3b6188` at 6,000 m, `#365a81` at the floor | The water, blended between stops |
 | Deep ink | `#fbf8f0` with a dark halo | Text where the water is dark |
 | Shallow ink | `#23272b` with a pale halo | Text where the water is light |
 | Sand | `#e9dcbd` to `#d9c79d` with a speckle | The floor |
@@ -76,14 +76,16 @@ The key stands above the water. The column is narrower below 760 px, with its ow
 
 ## Accessibility
 
-The things are one ordered list in depth order; each begins with its kind in words and its name is a link. The label is
-the link's target. The ink changes where the water turns dark and keeps 4.5:1 against the tints above 1,000 m and below
-2,000 m; between them, where the water passes from light to dark, a halo round the letters carries the contrast. The
-rail's value is read as metres and bar.
+The things are one ordered list in depth order; each begins with its kind in words and its name is a link, and a
+fact says its depth. The label is the link's target. The ink changes where the water turns dark. A label over water
+that suits neither ink, between about 1,700 and 2,000 m, stands on its own dark ground, so that text keeps 4.5:1.
+Where a reader's settings make a label taller than it was placed for, the labels below move down. The rail's value
+is read as metres and bar; a button before the list leads to the controls, which stand after it, and the page scrolls
+a focused name clear of the read-out bar.
 
 ## Acceptance criteria
 
-- [ ] No label overlaps another at 320, 390, 760 and 1440 px.
+- [ ] No label overlaps another at 320, 390, 760 and 1440 px, with text spaced or set to 20 px.
 - [ ] No mark or drawing leaves the column.
 - [ ] The page does not move as pictures arrive: every picture has its width and height.
 - [ ] The read-out says the floor's depth at the floor.

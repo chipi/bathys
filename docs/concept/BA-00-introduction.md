@@ -2,7 +2,7 @@
 
 ## BA-00 · Introduction
 
-> v0.16 · Draft · December 2026
+> v0.17 · Draft · December 2026
 > Written last, read first. Entry point to the Bathys concept
 > package. Seven documents total.
 > What changed in v0.4: scope is narrowed to the ocean. News,
@@ -2466,8 +2466,8 @@ coral uses, and they give many corals their colour.
 
 ## Changelog
 
+- v0.17 · 2026-12-29 · Glossary: added Interactive figure.
 - v0.16 · 2026-12-29 · Glossary: added Craft model, Model view and Reconstruction (ADR-024).
-- v0.16 · 2026-12-29 · Glossary: added Interactive figure.
 - v0.15 · 2026-12-29 · Glossary, as `content/glossary.json`: added Coral garden, Fjord,
   Freshwater lens, Harmful algal bloom, Kelp forest, Marae, Meltwater plume, Meltwater pulse,
   Monsoon, No-take zone, Pole-and-line fishing, Seagrass meadow, Sponge ground, Subduction zone,

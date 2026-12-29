@@ -22,7 +22,7 @@ V1 also holds:
    by week, in the editions of 2023 to 2026 and of 1997 to 1998. Each has a page of its own under Science, and the
    pieces that use one show a still, one line and a link.
 3. **Three craft models**: the bathyscaphe Trieste, the JIM suit and DEEPSEA CHALLENGER, each with all its views.
-   Further craft come after V1. They are recorded in
+   Further craft come after V1. The three are recorded in
    [ADR-024](ADR-024-craft-models-are-a-view-on-the-atlas-asset.md).
 
 The release waits for every one of them to pass its independent review

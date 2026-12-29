@@ -132,7 +132,7 @@ serves, every page prerendered:
 | `/atlas/place/{id}/story` | A feature article: plate, sketch, scale figure, month strip and route map on a plain ground |
 | `/atlas/event/` | One shell for every event, which reads the id from the address and calls route 5 |
 | `/science`, `/science/{section}`, `/science/{section}/{article}` | The landing with the glossary, eleven section pages with the light, pressure and echo instruments, and each full science article. A title still to be written is named without a link |
-| `/science/figures/{id}` | One page per interactive figure (ADR-027, PRD-008, UXS-012): heading, the figure, source notes, sources and the review line, whole without scripts. Built today: the depth column (UXS-013), whose labels are placed at build (`web/src/lib/components/interactive/layout.ts`). A release builds a page, a card, a search record and a credit only for a figure with a recorded review. The figures' own code stays within 120 KB gzipped beyond shared chunks, is fetched only on these pages, and each edition's data within 3 MB; `web/scripts/figure-budget.mjs` holds both after every build |
+| `/science/figures/{id}` | One page per interactive figure (ADR-027, PRD-008, UXS-012): heading, the figure, source notes, sources and the review line, whole without scripts. Built today: the depth column (UXS-013), whose labels are placed at build (`web/src/lib/components/interactive/layout.ts`). A release builds a page, a card, a search record and a credit only for a figure with a recorded review. The figures' own code stays within 120 KB gzipped beyond shared chunks, is fetched only on these pages, and the data of each page, drawings included, within 3 MB (a figure that fetches data counts it per edition, RFC-022); `web/scripts/figure-budget.mjs` holds both after every build |
 | `/stories`, `/stories/{id}` | The index and the written stories: verdicts, charts as SVG, a scorecard built from the verdicts, an evidence note behind each marked claim |
 | `/data` | The Sources page: a table of datasets filled from route 21 in the browser, with licence, cadence and the provider's page from a dataset snapshot when the build has one, and under it each listed dataset's citation, the snapshot's `credit_text`, at `#cite` (§contracts/dataset-snapshot; D236). It is prerendered with the headings and a line saying the list is not available yet |
 | `/credits`, `/colophon`, `/library` | Generated from the content at build (`web/src/lib/server/manifests.ts`): every picture and drawing a page shows, what Bathys makes itself, and every cited source once |
@@ -1193,14 +1193,25 @@ relation on either side, names only `region_only` maps; no `pic`, gallery or `he
 recorded under an asset's id. What `marks` leaves out no check finds. A map is credited as every picture is.
 
 **Interactive figures** (ADR-027). A figure is written content: `type` (`column` is the one built), `title`,
-`line`, `still` (a picture or graphic id), `alt` and perhaps `still-alt` for the still alone, its words, `sources` and `reviewed`. A part of a science article may
-name one in `interactive`, and then shows its still, its line and a link. A depth column lists `items`, each with the
-piece it links to (`ref`), its `depth-m`, its `line`, the words it `quoted` and perhaps a `drawing` of
-`graphics.json`; its zones, facts, pressure rule and floor quote in the same way. The content check holds, in every
-build: every `ref` and still and drawing exists; every `quoted` string is in the piece referred to; every number in a
-line is in those words; `depth-m` is a figure of the words, its deeper end or its middle where `placed` says so; a
-drawing's `subject` is in its own record and in the piece; no science section takes the id `figures`. A release also
-refuses a figure with no review and one that quotes a piece it withholds. Keys use hyphens.
+`line`, `still` (a picture or graphic id), `alt` and perhaps `still-alt` for the still alone, its words, `sources`
+and `reviewed`. A part of a science article may name one in `interactive`, and then shows its still, its line and a
+link. A depth column lists `items`, each with the piece it links to (`ref`), its `depth-m`, its `line`, the words it
+`quoted` and perhaps a `drawing` of `graphics.json`; its zones, facts, pressure rule and floor quote in the same
+way. The content check holds, in every build:
+
+1. Every `ref`, still and drawing exists, and a `ref` is a catalogue entry or a written piece, never a term or a view.
+2. Every `quoted` string stands whole in a field of the piece that a page shows, never as the tail of a longer
+   figure, in an address or in a source.
+3. Every figure written in a line, a zone, a fact, the floor or the pressure note is in the quoted words, a length
+   with its unit.
+4. `depth-m` of an item and of the floor is a length of the words, its deeper end or its middle where `placed` says
+   so; a fact stands at such a length or inside a quoted span; a zone below the surface begins at one.
+5. A drawing's `subject` is named, as whole words, in its own record and in the item or its piece.
+6. No science section takes the id `figures`.
+
+A release also refuses a figure with no review and one that quotes a piece it withholds. No rule reads the `title`,
+`line` of the figure, `intro`, `alt`, `still-alt`, `notes`, `floor.note` or an item's `name`: the independent review
+does (ADR-018). Nor does a rule read whether the quoted words support the sentence. Keys use hyphens.
 
 **The split of the shared entry** is built: `entry.schema.json` asks none of
 `type`, `status` and `years`, and each kind's schema asks what it needs.

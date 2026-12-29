@@ -46,6 +46,12 @@ The `ocean` extension builds a bundle per figure, as it builds day files.
   the bundle recomputes each and fails on a difference.
 - Tests use made-up grids. No raw data reaches CI.
 
+## What the built base holds
+
+The frame, the card, the release filter and the budget check serve any figure; the content schema, the rule, the loader
+and the controls are the depth column's (UXS-012 lists them). A figure with data adds its `type`, its own stage and its
+fetched files, which the budget then counts per edition.
+
 ## Alternatives considered
 
 - A snapshot of each figure in the private content or pictures store: simpler and needing no server, but with no
