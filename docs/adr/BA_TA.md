@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.72 · 2026-12-29  
+> **Status** · v0.73 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -132,7 +132,7 @@ serves, every page prerendered:
 | `/atlas/place/{id}/story` | A feature article: plate, sketch, scale figure, month strip and route map on a plain ground |
 | `/atlas/event/` | One shell for every event, which reads the id from the address and calls route 5 |
 | `/science`, `/science/{section}`, `/science/{section}/{article}` | The landing with the glossary, eleven section pages with the light, pressure and echo instruments, and each full science article. A title still to be written is named without a link |
-| `/science/figures/{id}` | One page per interactive figure (ADR-027, PRD-008, UXS-012): heading, the figure, source notes, sources and the review line, whole without scripts. Built today: the depth column (UXS-013), whose labels are placed at build (`web/src/lib/components/interactive/layout.ts`). A release builds a page, a card, a search record and a credit only for a figure with a recorded review. The figures' own code stays within 120 KB gzipped beyond shared chunks, is fetched only on these pages, and the data of each page, drawings included, within 3 MB (a figure that fetches data counts it per edition, RFC-022); `web/scripts/figure-budget.mjs` holds both after every build |
+| `/science/figures/{id}` | One page per interactive figure (ADR-027, PRD-008, UXS-012): heading, the figure, source notes, sources and the review line, whole without scripts. Built today: the depth column (UXS-013), whose labels are placed at build (`web/src/lib/components/interactive/layout.ts`), and a dive on a section (UXS-014), drawn at build at two widths. A release builds a page, a card, a search record and a credit only for a figure with a recorded review. The figures' own code stays within 120 KB gzipped beyond shared chunks, is fetched only on these pages, and the data of each page, drawings included, within 3 MB (a figure that fetches data counts it per edition, RFC-022); `web/scripts/figure-budget.mjs` holds both after every build |
 | `/stories`, `/stories/{id}` | The index and the written stories: verdicts, charts as SVG, a scorecard built from the verdicts, an evidence note behind each marked claim |
 | `/data` | The Sources page: a table of datasets filled from route 21 in the browser, with licence, cadence and the provider's page from a dataset snapshot when the build has one, and under it each listed dataset's citation, the snapshot's `credit_text`, at `#cite` (§contracts/dataset-snapshot; D236). It is prerendered with the headings and a line saying the list is not available yet |
 | `/credits`, `/colophon`, `/library` | Generated from the content at build (`web/src/lib/server/manifests.ts`): every picture and drawing a page shows, what Bathys makes itself, and every cited source once |
@@ -1192,10 +1192,10 @@ none with `no_position`, whoever names the map; a place with `no_position`, and 
 relation on either side, names only `region_only` maps; no `pic`, gallery or `hero` names a map, and no map is
 recorded under an asset's id. What `marks` leaves out no check finds. A map is credited as every picture is.
 
-**Interactive figures** (ADR-027). A figure is written content: `type` (`column` is the one built), `title`,
+**Interactive figures** (ADR-027). A figure is written content: `type` (`column` or `section`), `title`,
 `line`, `still` (a picture or graphic id), `alt` and perhaps `still-alt` for the still alone, its words, `sources`
-and `reviewed`. A part of a science article may name one in `interactive`, and then shows its still, its line and a
-link. A depth column lists `items`, each with the piece it links to (`ref`), its `depth-m`, its `line`, the words it
+and `reviewed`. A part of a science article, a mission or a story may name one in `interactive`, and then shows its
+still, its line and a link. A depth column lists `items`, each with the piece it links to (`ref`), its `depth-m`, its `line`, the words it
 `quoted` and perhaps a `drawing` of `graphics.json`; its zones, facts, pressure rule and floor quote in the same
 way. The content check holds, in every build:
 
@@ -1212,6 +1212,18 @@ way. The content check holds, in every build:
 A release also refuses a figure with no review and one that quotes a piece it withholds. No rule reads the `title`,
 `line` of the figure, `intro`, `alt`, `still-alt`, `notes`, `floor.note` or an item's `name`: the independent review
 does (ADR-018). Nor does a rule read whether the quoted words support the sentence. Keys use hyphens.
+
+**A dive on a section** lists its `stops` once, in order, each with its `minute` from `start`, a `title`, a `text`,
+perhaps a `clock`, a depth in `feet` and one `quote`, and what it is `held` to; with the `timeline` of depth over
+minutes, the `levels`, the sea floor's `profile`, the `plan` and the `craft`. The stops are the one home of what
+happened when, and any other view of the dive reads them. A stop is held to a piece, or to a source whose passages
+stand word for word in the figure's `source-pack` under `docs/research`, each source with how it was found free to
+read. The content check holds, in every build: a quotation stands in a passage of its source; no quotation stands in a
+stop's text; every figure and time of day in a stop's title and text is in the quoted words; a clock is its minute, and
+it and a depth in feet are in the words unless marked as `worked` out; a depth agrees with the timeline; a level's
+depth and every figure in a level or a note is in its words or is one the profile gives; the profile runs from zero
+past the landing and agrees with the two depths recorded from the grid. No rule reads whether the words support the
+sentence.
 
 **The split of the shared entry** is built: `entry.schema.json` asks none of
 `type`, `status` and `years`, and each kind's schema asks what it needs.
@@ -2104,6 +2116,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.73 · 2026-12-29 · The dive on a section: §components/web-app; §contracts/curated-files the `section` figure and the
+  cards on missions and stories.
 - v0.72 · 2026-12-29 · §components/craft-model: the colouring by confidence is a writer's tool. `map`: RFC-021
   v0.7.
 - v0.71 · 2026-12-29 · §contracts/curated-files: a video's fields, and its tile is a link; §constraints/own-origin-only:

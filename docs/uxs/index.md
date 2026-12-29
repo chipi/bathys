@@ -34,6 +34,7 @@ realigned when the mock-up arrives.
 | [UXS-011](UXS-011-model-view.md) | atlas: the Model view of a research asset | Verified against prototype |
 | [UXS-012](UXS-012-the-figure-frame.md) | science: the frame of an interactive figure and its card | Verified against prototype |
 | [UXS-013](UXS-013-the-depth-column.md) | science: the depth column | Verified against prototype |
+| [UXS-014](UXS-014-the-dive-on-a-section.md) | science: a dive on a section | Verified against prototype |
 
 Every surface has its contract. Each was read from the mock-up's code and none was checked in a browser by its writer,
 except UXS-004, which is rewritten from the built page.

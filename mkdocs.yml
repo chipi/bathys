@@ -50,6 +50,7 @@ nav:
       - "UXS-011 The Model view": uxs/UXS-011-model-view.md
       - "UXS-012 The figure frame": uxs/UXS-012-the-figure-frame.md
       - "UXS-013 The depth column": uxs/UXS-013-the-depth-column.md
+      - "UXS-014 The dive on a section": uxs/UXS-014-the-dive-on-a-section.md
   - Open questions (RFCs):
       - rfc/index.md
       - "RFC-007 Provenance and credits": rfc/RFC-007-provenance-manifests-and-credits.md
