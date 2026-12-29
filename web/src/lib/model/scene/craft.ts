@@ -7,7 +7,7 @@ import type { createMaterials, State } from './materials.ts';
 type Materials = ReturnType<typeof createMaterials>;
 
 export interface PartMesh extends THREE.Mesh<THREE.BufferGeometry, THREE.Material> {
-	userData: { part: ScenePart; side: number; finish: string };
+	userData: { part: ScenePart; side: number; step: number; finish: string };
 }
 
 export const shaped = (part: ScenePart): part is ShapedPart =>
@@ -148,16 +148,14 @@ export function buildCraft(
 
 	for (const part of data.parts) {
 		if (!shaped(part)) continue;
-		let copies: { geometry: THREE.BufferGeometry; side: number; half?: boolean }[] = buildCopies(
-			part,
-			data.parts
-		);
+		let copies: { geometry: THREE.BufferGeometry; side: number; half?: boolean; step?: number }[] =
+			buildCopies(part, data.parts);
 		if (halved.includes(part.id)) {
 			copies = copies.flatMap(({ geometry }) =>
 				[1, -1].map((side) => ({ geometry: halfOf(geometry, side), side, half: true }))
 			);
 		}
-		for (const { geometry: source, side, half } of copies) {
+		for (const { geometry: source, side, half, step } of copies) {
 			const geometry = source.index ? source.toNonIndexed() : source;
 			geometry.computeBoundingBox();
 			const home = geometry.boundingBox!.getCenter(new THREE.Vector3());
@@ -175,7 +173,7 @@ export function buildCraft(
 			mesh.position.copy(home);
 			mesh.castShadow = true;
 			mesh.receiveShadow = true;
-			mesh.userData = { part, side, finish: finishOf(part, home.x) };
+			mesh.userData = { part, side, step: step ?? 0, finish: finishOf(part, home.x) };
 			group.add(mesh);
 			meshes.push(mesh);
 

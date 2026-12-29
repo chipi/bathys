@@ -13,7 +13,7 @@ function built(parts: ScenePart[], sides: number[]) {
 	const group = new THREE.Group();
 	const meshes = parts.map((one, i) => {
 		const mesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1)) as unknown as PartMesh;
-		mesh.userData = { part: one, side: sides[i] ?? 0, finish: 'plain' };
+		mesh.userData = { part: one, side: sides[i] ?? 0, step: 0, finish: 'plain' };
 		group.add(mesh);
 		return mesh;
 	});
@@ -46,6 +46,14 @@ describe('a craft taken apart', () => {
 		expect(at(meshes[1])).toEqual([3, -4, 0]);
 		places.explode(0);
 		expect(at(meshes[1])).toEqual([0, 0, 0]);
+	});
+
+	it('draws the rings of a limb apart along it', () => {
+		const ring = part('rings', { offset: [0, 0, 1], order: 1, spread: [0.5, 0, 0] });
+		const { meshes, places } = built([ring], []);
+		meshes[0].userData.step = 2;
+		places.explode(1);
+		expect(at(meshes[0])).toEqual([1, 0, 1]);
 	});
 
 	it('turns one of each part to be seen alone, with its size', () => {

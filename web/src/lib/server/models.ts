@@ -91,7 +91,16 @@ function apartOf({ apart, parts }: ModelFile): Apart | undefined {
 }
 
 // The drawing takes where each step looks and what it shows; its words stay on the page.
-function howOf({ how }: ModelFile) {
+function howOf({ how, explain }: ModelFile) {
+	if (explain) {
+		const steps = explain.steps.map(({ view, ghost, highlight }) => ({
+			view,
+			show: [],
+			ghost,
+			highlight
+		}));
+		return { steps };
+	}
 	if (!how) return undefined;
 	const steps = how.steps.map(({ view, show, depth_ft, highlight }) => ({
 		view,
@@ -102,7 +111,38 @@ function howOf({ how }: ModelFile) {
 	return { steps, diagram: how.diagram, full_depth_ft: how.full_depth_ft };
 }
 
-export const howModels = () => publishedModels().filter((found) => found.how);
+export const howModels = () => publishedModels().filter((found) => found.how || found.explain);
+
+/** The words of How it works, whichever way the craft is shown. */
+export function toldSteps({ how, explain }: ModelFile) {
+	if (how) {
+		return {
+			title: how.title,
+			line: how.line,
+			note: how.note,
+			full: how.full_depth_ft,
+			steps: how.steps.map((step) => ({
+				...step,
+				// A step that draws the liquids says that the drawing is a diagram.
+				note: step.note ?? (step.show.includes('gas') ? how.liquid_note : undefined),
+				figure: undefined
+			}))
+		};
+	}
+	const { title, line, note } = explain!;
+	return {
+		title,
+		line,
+		note,
+		full: undefined,
+		steps: explain!.steps.map((step) => ({
+			...step,
+			times: undefined,
+			source_line: undefined,
+			label: undefined
+		}))
+	};
+}
 
 /** The sources behind the drawing's figures, one number for each set of them, in the order met. */
 export function footnotes(model: ModelFile) {
@@ -162,7 +202,7 @@ export function viewLinks(found: ModelFile, open: ViewName) {
 		['craft', modelAddress(found.id)],
 		['apart', !!found.apart && modelApartAddress(found.id)],
 		['blueprint', !!found.blueprint && modelBlueprintAddress(found.id)],
-		['how', !!found.how && modelHowAddress(found.id)],
+		['how', !!(found.how || found.explain) && modelHowAddress(found.id)],
 		['size', !!found.size && modelSizeAddress(found.id)]
 	];
 	const links = views.flatMap(([name, href]) =>

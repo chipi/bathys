@@ -130,6 +130,9 @@ is beside the stage with its sources folded; the drawing is called a diagram whe
 | Moving | levels, shot and bubbles move while the view is on screen; with reduced motion each step stands at its end |
 | With no model drawn | every step in words, one under another |
 
+A craft whose working is not a matter of liquids is shown on the model itself: at each step some parts are seen
+through and one is lit, a schematic stands over the words where the idea needs one, and there is no depth line.
+
 ## Blueprint
 
 A drawing on dark paper: the side, the front and the top without perspective, sharp edges bright, hidden edges faint,

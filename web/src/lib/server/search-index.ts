@@ -49,7 +49,14 @@ import {
 } from './editorial';
 import { files } from './files';
 import { glossary } from './glossary';
-import { apartModels, blueprintModels, howModels, publishedModels, sizeModels } from './models';
+import {
+	apartModels,
+	blueprintModels,
+	howModels,
+	publishedModels,
+	sizeModels,
+	toldSteps
+} from './models';
 import { publishedFigures, type FigureFile } from './interactive';
 import { dated } from '#lib/components/interactive/years.ts';
 import { parseInline } from './refs';
@@ -321,10 +328,13 @@ function modelHowDocuments(): Document[] {
 	return howModels().map((found) => ({
 		g: 'page',
 		t: model.howView.listName(found.full_name),
-		l: found.how!.line,
+		l: toldSteps(found).line,
 		h: modelHowAddress(found.id),
 		passages: text(
-			...found.how!.steps.flatMap((step) => [`${step.title}.`, ...step.text.map((t) => t.text)])
+			...toldSteps(found).steps.flatMap((step) => [
+				`${step.title}.`,
+				...step.text.map((t) => t.text)
+			])
 		)
 	}));
 }
