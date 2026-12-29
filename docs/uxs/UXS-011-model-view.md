@@ -1,6 +1,6 @@
 # UXS-011 — The Model view
 
-> **Status** · Draft v0.1 · 2026-12-29  
+> **Status** · Draft v0.2 · 2026-12-29  
 > **Visual fidelity** · Verified against prototype (the built page, screenshots at 1440 and 390 wide, drawn by a
 > software renderer; no phone)  
 > **IA anchor** · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
@@ -16,14 +16,15 @@ screen as the picture, that the picture is a reconstruction and how sure each pa
 ## Principles
 
 - The disclosure stands above the model, not behind a button.
-- Every part a reader can see is also a line of text, with its confidence, size and sources.
-- With no model drawn, the page is whole: a still picture and the text.
+- A part is met on the craft, and its card says what it is, how sure that is and where it comes from. There is no
+  list of parts: the owner keeps it as a tool of the model's writing, not of its reading.
+- With no model drawn, the page still says what the model is: a still picture, its account and its sources.
 - The furniture is quiet: one row of camera buttons under the stage, one card beside it.
 
 ## Scope
 
 In scope · the model page at `/atlas/asset/{id}/model`: head, stage, camera row, confidence legend, part card,
-parts list, about and sources; the Model tab of the entry panel (with UXS-002).  
+about and sources; the Model tab of the entry panel (with UXS-002).  
 Non-goals · the craft itself, which is content; views beyond the craft and its parts.  
 Boundary note · What the camera does, when the viewer is fetched and what it costs belong in RFC-021.
 
@@ -45,7 +46,7 @@ display, text and mono faces.
 |---|---|---|
 | Stage ground | a radial gradient, `#2b2f35` to `#17191e` to `#0c0d10` | behind the still and the model |
 | Confidence, measured | `#2fbf9f` | dot, legend square, tint |
-| Confidence, maker's figure | `#9b7bea` | the same |
+| Confidence, published figure | `#9b7bea` | the same |
 | Confidence, drawn from a plan | `#5b86f5` | the same |
 | Confidence, seen in photographs | `#f2b12e` | the same |
 | Confidence, not documented | `#e2468f` | the same |
@@ -62,10 +63,10 @@ wide (900px and up)                         narrow
 +----------------------+-----------+        +------------------+
 | stage                | part card |        | stage            |
 |                      | (chosen)  |        +------------------+
-+----------------------+-----------+        | line, buttons    |
-| line, camera buttons, tint       |        +------------------+
-| legend (tint on)                 |        | parts, about,    |
-| parts, about, sources            |        | sources          |
++----------------------+-----------+        | line, keys,      |
+| line, keys, camera buttons, tint |        | buttons          |
+| legend (tint on)                 |        +------------------+
+| about, sources                   |        | about, sources   |
 +----------------------------------+        +------------------+
                                              part card: a sheet
                                              above the bottom bar
@@ -75,20 +76,21 @@ wide (900px and up)                         narrow
 |---|---|
 | Column | 1200px at most, `--gutter` at the sides |
 | Stage | wide: the viewport less 22rem, between 24rem and 46rem high; narrow: 56% of the viewport's height, and the still alone keeps a 4:3 frame |
+| Still | the model in its Studio view, on the pale ground |
+| Keys line | under the stage's line, small and muted: how the arrow keys, Home, End and Escape work |
 | Part card | wide: 21rem beside the stage, which narrows for it; narrow: fixed above the bottom bar, at most 40% of the height, scrolling inside |
-| Parts | one disclosure per system with its count; inside, a grid of cards at least 19rem wide |
 | About, sources | a text measure of 72 characters |
 
 ## Component states
 
 | State | Appearance |
 |---|---|
-| Default | The model in its first camera preset, its line under the stage, the camera row with the first preset filled |
-| Hover | A camera button and a part's button keep their outline; the model's cursor is a grab hand |
-| Active | The chosen preset and the pressed tint button: ink fill, ground-coloured words. A chosen part's card and list entry take the accent border |
-| Focus | The site's focus ring: 2px `--accent` |
-| Disabled | None: a control that cannot work is not shown. A part that is not drawn has no show button |
-| Loading | The still with the line "Building the model from its parts list." |
+| Default | The model in its first camera preset, its line and the keys line under the stage, the camera row with the first preset filled |
+| Hover | A camera button keeps its outline; the model's cursor is a grab hand |
+| Active | The chosen preset and the pressed tint button: ink fill, ground-coloured words. The chosen part is lit on the craft, and its card stands |
+| Focus | The site's focus ring: 2px `--accent`, round the stage as round a button |
+| Disabled | None: a control that cannot work is not shown |
+| Loading | The still with the line "Building the model." |
 | Empty | An asset with no craft model has no Model tab and no page |
 | Error | The still with one line that says the model could not be drawn, or that the browser has no WebGL 2 |
 
@@ -97,25 +99,30 @@ With no script the page is the still and the text, with no line and no camera ro
 ## The part card
 
 The part's name, what it does, "our reading of the photographs" where that is so, then a table (confidence, size,
-count, material, finish, what it is part of, what it is made with) and "Sources and accuracy", open. The close
-button is 44px square at the top corner.
+count, material, finish, what it is part of, what it is made with) and "Sources and accuracy", open. A part that is
+not drawn says so and why. The close button is 44px square at the top corner.
 
 ## Accessibility
 
-- The camera buttons, the tint button, every system's disclosure and every part's button are reached by keyboard;
-  Escape closes the card, and closing it gives the focus back.
-- The stage is an image with a label; what it shows is in the text of the page.
+- The stage takes the focus once the model is drawn, and its description says which keys work. The arrow keys, Home
+  and End step through every part, system by system; each part's name, place in the order, confidence, size and
+  what it does are read out. Escape or the close button closes the card and gives the focus back to the stage.
+- The camera buttons and the tint button are reached by keyboard and are 44px high.
 - With reduced motion nothing turns by itself and the camera moves at once.
-- Targets in the camera row are 44px high; a part's button is 36px.
+- Without WebGL 2 the parts are not reached: what the model is and its sources are.
 
 ## Acceptance criteria
 
 - [ ] The disclosure is read before the model on both widths.
 - [ ] No sideways scroll at 390px.
-- [ ] Every part of the model is in the page with scripts off.
+- [ ] A reader's page holds no list of parts.
+- [ ] Every part is reached from the keyboard and read out, and Escape returns to the stage.
 - [ ] Every confidence colour has its word beside it.
-- [ ] A browser without WebGL 2 shows the still, the line and the text.
+- [ ] A browser without WebGL 2 shows the still, the line, the account of the model and the sources.
 
 ## Changelog
 
+- v0.2 · 2026-12-29 · The owner's decision: the page has no list of parts; it is a writer's tool behind a build
+  setting. The keyboard steps through the parts on the stage, which gains a line that says how. The word for a
+  maker's figure is "published figure". The still is the Studio view.
 - v0.1 · 2026-12-29 · Written from the built page.

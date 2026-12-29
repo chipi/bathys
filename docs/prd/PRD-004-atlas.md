@@ -74,7 +74,8 @@ Some machines are better turned over than described. The Trieste's entry has one
 a page where the bathyscaphe stands whole, rebuilt from drawings, photographs and figures. A reader turns her, presses
 the sphere or a ballast hopper, and reads what it is, how large it is and how that is known: a part a source gives is
 told apart from one judged by eye, and one that no source describes says so. It is Bathys's own illustration, and the
-page says that too. The same parts and sources are there to read without the model.
+page says that too. What the model is, what of it is invented and its sources are there to read without it, and a
+reader with a keyboard steps through the parts on the craft itself.
 
 An entry leads to the science articles that explain it: a humpback's entry to why animals migrate, a reef's to coral
 bleaching and marine heatwaves. A science article in turn names, "In the Atlas", the entries that show its subject.

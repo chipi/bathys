@@ -1,6 +1,6 @@
 # RFC-021 — Craft models: how they are stored, loaded and drawn
 
-> **Status** · Draft v0.1  
+> **Status** · Draft v0.2  
 > **TA anchor** · TA §components/craft-model · TA §contracts/curated-files · TA §constraints/performance-gate ·
 > TA §constraints/webgl2-with-fallback  
 > **Related** · [ADR-024](../adr/ADR-024-craft-models-are-a-view-on-the-atlas-asset.md),
@@ -20,13 +20,15 @@ graphics card gets, how large and how fast it may be, and in which order further
 ## Use cases
 
 A reader on a phone opens the Trieste, turns her over, presses a part and reads what it is and how that is known.
-A reader without WebGL 2, or with scripts off, reads the same parts and sources under a still picture. A writer
-adds a craft without changing code.
+A reader with a keyboard or a screen reader steps through the parts on the stage. A reader without WebGL 2, or with
+scripts off, reads what the model is, what of it is invented and its sources under a still picture. A writer adds a
+craft without changing code.
 
 ## Goals
 
 - One file per craft, checked by a schema and by the content check, holding nothing a page does not render.
-- The parts, what they do and their sources are in the prerendered page.
+- The disclosure and the sources are in the prerendered page.
+- Every part is reached without a pointer.
 - No page but a model page fetches the 3D code.
 - A new craft needs no change of code.
 
@@ -42,26 +44,33 @@ no review (ADR-018); right-to-left layout through logical properties.
 their shapes and positions, its finishes and its colours. The shapes are parameters of a small set of solids
 (turned profiles, lofted hulls, boxes, tubes, rings), so no mesh file is stored or fetched.
 
-**The page.** `/atlas/asset/{id}/model` is prerendered with the title, the disclosure, a still of the model, every
-part grouped by system with its confidence word, size words and citations, the finishes and the sources. The
-geometry data is a second prerendered file, `/model/{id}.json`, fetched only when the scene starts. The viewer is
-reached by a dynamic import from the stage component alone.
+**The page.** `/atlas/asset/{id}/model` is prerendered with the title, the disclosure, a still of the model, the
+account of the model with its counts by confidence, the finishes and the sources. It lists no parts: a reader meets
+a part by choosing it on the craft. The stage takes the keyboard, the arrow keys step through the parts in the order
+of their systems, and each part's card is read out. The geometry data is a second prerendered file,
+`/model/{id}.json`, fetched only when the scene starts; the viewer is reached by a dynamic import from the stage
+component alone. A list of every part under the stage is a writer's tool, built only when `BATHYS_MODEL_PARTS=1` is
+set, and never into a release.
 
 **States.** The stage carries `data-state`: `still`, `loading`, `ready` or `failed`. WebGL 2 is tested before the
 viewer is fetched. With reduced motion the scene loads with no turning on its own and no camera flight. A lost
 context or any fault returns to the still, with one line.
 
-**The budget.** The build fails when a size limit is passed, and the tests when the triangles or the draw calls
-are. The first limits are loose and are set again when the view is measured:
+**The budget.** No frame passes a limit. The first limits are loose and are set again when the view is measured:
 
-| Item | Limit until measured |
-|---|---|
-| Three.js and the viewer's code, gzipped, loaded on model pages only | 250 KB |
-| One craft's data file, gzipped | 100 KB |
-| Triangles in the scene | 800,000 |
-| Draw calls of a frame while turning, shade included | 1,000 |
-| Device pixel ratio | at most 1.5 on a small screen, 2 otherwise |
-| Turning the craft on a mid-range Android phone | 30 frames a second, measured by hand |
+| Item | Limit until measured | Held by |
+|---|---|---|
+| Three.js and the viewer's code, gzipped, loaded on model pages only | 250 KB | the build |
+| One craft's data file, gzipped | 100 KB | the build |
+| Triangles of any one frame, every pass | 800,000 | the tests |
+| Draw calls of any one frame, every pass | 1,000 | the tests |
+| Device pixel ratio | at most 1.5 on a small screen, 2 otherwise | the viewer |
+| Turning the craft on a mid-range Android phone | 30 frames a second | by hand |
+
+A change to the craft needs four passes over it: the contact shadow, the light's shadow, the depth of the soft
+shade and the picture. One frame draws two of them at most, so the change takes three frames, two of them off
+screen. A turning frame draws two. The unit tests bound what a frame can draw from the model itself, and the browser
+spec counts every frame at the graphics context.
 
 **Views, in order.** The craft with its parts first; then taking it apart, size, how it works, a blueprint, and
 the dive or the walk. The schema's list of views grows with each, so a file cannot name a view the site lacks.
@@ -74,9 +83,6 @@ the dive or the walk. The schema's list of views grows with each, so a file cann
 - **A static sub-site or an iframe:** its own shell, head and focus order.
 - **One route per view:** nearly identical pages; a view is chosen by a query instead.
 - **The model kept in the public repository:** content is private (ADR-020).
-
-A frame after a change (the first, a new view, a tint, a chosen part) also redraws the cast shadow and the
-contact shadow, and costs about twice a turning frame. Whether the limits hold for it too is open.
 
 ## Trade-offs
 

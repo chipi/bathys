@@ -16,6 +16,8 @@ and for someone without.
 | See which content a build uses | `make body` | here |
 | Get or update the content and pictures | `make content-pull` | here |
 | See the site | `make serve` | here |
+| See every part of a craft model as a list, while writing it | `BATHYS_MODEL_PARTS=1 make serve` (never in a release) | here |
+| Check the Model view in a browser, with no server or container | `make web-check && npx playwright test -c stack/model.config.mjs` | here |
 | Check content | `make content-check`, `make release-check` | here |
 | Check code | `make ci-fast` | here |
 | Make the sizes of a new picture | `make pictures-sizes` | here |

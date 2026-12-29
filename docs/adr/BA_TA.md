@@ -241,10 +241,12 @@ RFC-008).
 ### craft-model
 
 The Model view of a research asset (ADR-024): a craft reconstructed from its sources, at
-`/atlas/asset/{id}/model`. The page is prerendered with the craft's parts, their confidence, their citations and a
-still; its geometry data is a second prerendered file, `/model/{id}.json`. The viewer, `web/src/lib/model/scene/`,
-draws it with Three.js, is reached by a dynamic import from the stage alone and reads data only: no craft's name or
-part is in the code. Without WebGL 2 or with scripts off the still and the text stand. The content is
+`/atlas/asset/{id}/model`. The page is prerendered with a still, the account of the model and its sources; its
+geometry data is a second prerendered file, `/model/{id}.json`. The viewer, `web/src/lib/model/scene/`, draws it
+with Three.js, is reached by a dynamic import from the stage alone and reads data only: no craft's name or part is
+in the code. A part is met by choosing it on the craft, by pointer or by the arrow keys on the stage, and its card
+says what it is. Without WebGL 2 or with scripts off the still and the text stand. A list of every part is a
+writer's tool, built only with `BATHYS_MODEL_PARTS=1` and never into a release. The content is
 §contracts/curated-files; how it is stored, loaded and drawn is RFC-021, draft; how it looks is UXS-011.
 
 ### science-lens
@@ -1902,10 +1904,12 @@ is lazy-loaded and capped at 1.5 MB gzipped. (BA-04 §10.2; ADR-001.) On
 2026-12-26 the built engine chunk is 1.03 MB gzipped, and 1.31 MB with the
 workers and data files a first visit loads; no check holds the cap.
 
-A model page has its own limits, held by the build (`web/scripts/model-chunks.mjs`): the Three.js and viewer code
-at most 250 KB gzipped and fetched by model pages only, one craft's data file at most 100 KB gzipped, at most
-800,000 triangles in the scene and 1,000 draw calls in a frame while turning. They are loose, and are set again when turning a craft has been measured
-on a mid-range Android phone, at 30 frames a second or better (RFC-021).
+A model page has its own limits (RFC-021). The build (`web/scripts/model-chunks.mjs`) holds two: the Three.js and
+viewer code at most 250 KB gzipped and fetched by model pages only, and one craft's data file at most 100 KB
+gzipped. The tests hold the other two, at most 800,000 triangles and 1,000 draw calls in any one frame:
+`web/tests/model.test.ts` bounds them from the model, and `stack/tests/model.spec.mjs` counts each frame in a
+browser. All are loose, and are set again when turning a craft has been measured on a mid-range Android phone, at 30
+frames a second or better.
 
 ### decompression-tests
 

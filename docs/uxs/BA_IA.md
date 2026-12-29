@@ -412,7 +412,7 @@ every row.
 | globe | atlas (the panel over the Globe), pulse (an event's page) | the bar, home, pulse (event page), science | PRD-001 | UXS-004 |
 | pulse | atlas (events, places), globe | the bar, home, science, globe | PRD-002 | UXS-005 |
 | stories | atlas (places, species, feature articles, the list of every feature article) | the bar, home | PRD-003 | UXS-006 |
-| atlas | globe, pulse, atlas (linked entries, articles, the list of every feature article, an asset's Model view) | every surface, and search | PRD-004 | UXS-001, UXS-002, UXS-010 |
+| atlas | globe, pulse, atlas (linked entries, articles, the list of every feature article, an asset's Model view) | every surface, and search | PRD-004 | UXS-001, UXS-002, UXS-010, UXS-011 |
 | science | atlas, globe, pulse | the bar (More on a phone), home, data views, atlas entries, the Lens on any page | PRD-005 | UXS-007 |
 | lab (after V1) | none | none in V1; its instruments are inside science | PRD-006 | UXS-008 |
 | contents | every science article, story, feature article, Atlas entry and reference page | the not-found page, search | none | UXS-010 |
