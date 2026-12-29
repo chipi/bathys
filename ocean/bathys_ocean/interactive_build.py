@@ -33,7 +33,7 @@ from . import climatology, dayfile, oisst, runs
 from .tables import ocean_evidence
 
 JOB = "oisst.interactive"
-METHOD_VERSION = "interactive-v1"
+METHOD_VERSION = "interactive-v2"
 #: The first day of the record; these figures alone read back to it.
 FIRST_DAY = date(1982, 1, 1)
 #: The rows and columns of a daily file: cell centres from 89.875 S and 0.125 E.
