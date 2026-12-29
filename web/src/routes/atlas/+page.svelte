@@ -170,7 +170,7 @@
 			display: grid;
 			grid-template-columns: 84px minmax(0, 1fr);
 			align-content: start;
-			column-gap: 28px;
+			gap: 2px 28px;
 			padding: 12px 10px;
 		}
 		.dz-p:first-child {
@@ -211,6 +211,10 @@
 		}
 		.dz-places .chip {
 			white-space: normal;
+		}
+		/* The dot on the line is the place's one dot. */
+		.dz-places .chip::before {
+			display: none;
 		}
 		.dz-b0 .mono {
 			color: #d3e7ee;
