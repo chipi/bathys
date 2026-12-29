@@ -24,12 +24,14 @@ export const TINTS: [depth: number, colour: string][] = [
 	[10935, '#365a81']
 ];
 
+// `text` is the narrowest a label gets, on a screen 320 px wide, and `art` the widest a drawing gets:
+// each height is taken where it is tallest.
 export const SIZES: Record<
 	Layout,
-	{ side: number; gap: number; scale: number; name: number; line: number }
+	{ text: number; art: number; gap: number; scale: number; name: number; line: number }
 > = {
-	narrow: { side: 125, gap: 22, scale: 1, name: 15, line: 12 },
-	wide: { side: 250, gap: 34, scale: 1.45, name: 17, line: 13 }
+	narrow: { text: 100, art: 125, gap: 22, scale: 1, name: 15, line: 12 },
+	wide: { text: 250, art: 250, gap: 34, scale: 1.45, name: 17, line: 13 }
 };
 
 // The width of an average letter, in ems, of the two faces; generous.
@@ -66,21 +68,22 @@ export interface Label {
 export function drawingHeight(
 	drawing: { width: number; aspect: number; note?: string },
 	layout: Layout,
-	room: number
+	room: number,
+	text = room
 ): number {
 	const { scale } = SIZES[layout];
 	const width = Math.min(room, drawing.width * scale);
-	const note = drawing.note ? lines(drawing.note, 11, room) * 15 : 0;
+	const note = drawing.note ? lines(drawing.note, 11, text) * 15 : 0;
 	return Math.ceil(width / drawing.aspect) + 6 + note;
 }
 
 export function labelHeight(label: Label, layout: Layout): number {
 	const size = SIZES[layout];
 	return (
-		lines(label.name, size.name, size.side) * Math.ceil(size.name * 1.25) +
-		lines(label.line, size.line, size.side) * Math.ceil(size.line * 1.35) +
-		(label.placed ? lines(label.placed, 11, size.side) * 15 : 0) +
-		(label.drawing ? drawingHeight(label.drawing, layout, size.side) : 0) +
+		lines(label.name, size.name, size.text) * Math.ceil(size.name * 1.25) +
+		lines(label.line, size.line, size.text) * Math.ceil(size.line * 1.35) +
+		(label.placed ? lines(label.placed, 11, size.text) * 15 : 0) +
+		(label.drawing ? drawingHeight(label.drawing, layout, size.art, size.text) : 0) +
 		4
 	);
 }

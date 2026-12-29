@@ -252,7 +252,7 @@ the play and the steps. -->
 
 			<div class="floor">
 				<span class="gem" aria-hidden="true"></span>
-				<h2>{column.floor.name}</h2>
+				<h2><a href={column.floor.href}>{column.floor.name}</a></h2>
 				<p class="deep">{interactive.metres(column.floorDepth)}</p>
 				{#each column.floor.text as paragraph, k (k)}
 					<p>{paragraph}</p>
@@ -312,7 +312,7 @@ the play and the steps. -->
 				/>
 				<div class="ticks" aria-hidden="true">
 					{#each ticks as tick (tick.depth)}
-						<span style:top="{(tick.y / floorY) * 100}%">{tick.text}</span>
+						<span style:top="{(tick.y / floorY) * 100}%"><b>{tick.text}</b></span>
 					{/each}
 				</div>
 			</div>
@@ -556,9 +556,19 @@ the play and the steps. -->
 		color: #8e2b19;
 		margin: 0;
 	}
+	.floor h2 a {
+		display: inline-block;
+		min-height: 44px;
+		padding-block: 6px;
+		color: inherit;
+		text-decoration: none;
+	}
+	.floor h2 a:hover {
+		text-decoration: underline;
+	}
 	.floor .deep {
 		font: 600 20px var(--serif);
-		margin: 2px 0 10px;
+		margin: 2px auto 10px;
 	}
 	.floor p {
 		margin-inline: auto;
@@ -574,6 +584,12 @@ the play and the steps. -->
 		margin: 0;
 		padding: 0;
 		font-size: 13px;
+	}
+	/* Room between them, so that a drawing is not taken for the next name's. */
+	.floor-things li + li {
+		margin-top: 28px;
+		padding-top: 8px;
+		border-top: 1px solid rgb(107 79 51 / 0.3);
 	}
 	.floor-things a {
 		display: inline-block;
@@ -602,6 +618,7 @@ the play and the steps. -->
 		text-decoration: none;
 	}
 	.up:focus-visible,
+	.floor h2 a:focus-visible,
 	.floor-things a:focus-visible {
 		outline: 3px solid #1b6fd1;
 	}
@@ -694,6 +711,7 @@ the play and the steps. -->
 		background: linear-gradient(#23272b, #23272b) center / 1px 100% no-repeat;
 		cursor: pointer;
 		z-index: 1;
+		mix-blend-mode: multiply;
 	}
 	.rail input:focus-visible {
 		outline: 3px solid #1b6fd1;
@@ -726,10 +744,17 @@ the play and the steps. -->
 		border-top: 1px solid #23272b;
 		margin-inline: 8px;
 		font-size: 10px;
-		font-weight: 600;
 		line-height: 13px;
 		text-align: center;
 		white-space: nowrap;
+	}
+	/* The words stand on their own patch, so the rail's line does not cross them out. */
+	.ticks b {
+		position: relative;
+		top: 2px;
+		padding-inline: 2px;
+		background: #f5f0e4;
+		font-weight: 600;
 	}
 	.readline {
 		position: fixed;

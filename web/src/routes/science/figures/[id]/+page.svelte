@@ -14,6 +14,18 @@
 	image={data.share}
 />
 
+<!-- The head's words wrap differently in the stand-in face on a narrow screen, and the column below
+would move when the real one arrived. -->
+<svelte:head>
+	<link
+		rel="preload"
+		href="/fonts/figtree-var.woff2"
+		as="font"
+		type="font/woff2"
+		crossorigin="anonymous"
+	/>
+</svelte:head>
+
 <main class="atlas sci" data-reg="2">
 	<Frame figure={data.figure}>
 		{#key data.figure.id}

@@ -77,7 +77,9 @@ The key stands above the water. The column is narrower below 760 px, with its ow
 ## Accessibility
 
 The things are one ordered list in depth order; each begins with its kind in words and its name is a link. The label is
-the link's target. Text on water keeps 4.5:1 against the tint behind it. The rail's value is read as metres and bar.
+the link's target. The ink changes where the water turns dark and keeps 4.5:1 against the tints above 1,000 m and below
+2,000 m; between them, where the water passes from light to dark, a halo round the letters carries the contrast. The
+rail's value is read as metres and bar.
 
 ## Acceptance criteria
 
