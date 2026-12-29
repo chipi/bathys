@@ -84,6 +84,9 @@ examples of different kinds; the table's note then says they are.
 
 ### 3. Write it in the one shape
 
+Units are metric first, imperial in brackets ([content pipeline](content-pipeline.md), "Rules that hold at every
+step").
+
 Each science article is one file, `{content}/science-article/<id>.json`, so several can be written at once. Its
 shape is `schema/science-article.schema.json`, and its section lists its id in `articles`.
 

@@ -98,6 +98,9 @@ every paper a verdict rests on; an abstract may carry a printed claim only when 
 
 ### 3. Write it in the one shape
 
+Units are metric first, imperial in brackets ([content pipeline](content-pipeline.md), "Rules that hold at every
+step").
+
 One file, `{content}/story/<id>.json`, its id added to its collection in `{content}/order.json`. A rewrite keeps the
 story's id and address. `collection` is one of three ids: `living-under-the-sea`, `the-deep`, `data-stories`. No story is filed under Cousteau: that material is told as feature articles
 (D90), and whether the index keeps a

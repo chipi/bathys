@@ -175,6 +175,13 @@ literary.
   exception, and they stay in the concept package.
 - One name per concept. The glossary in `docs/concept/BA-00-introduction.md`
   is canonical; add a term there before using a new one.
+- Metric first. A measure is given in metric units, with the imperial or
+  nautical figure in brackets after it where one is given: "10,900 m
+  (35,800 ft)", and the same for km and miles, kg and pounds, tonnes and
+  tons, bar and psi, °C and °F, cm and inches. No imperial figure stands
+  first or alone. The metric figure is rounded no finer than the source
+  allows. A word-for-word quotation, a name (Fifty Fathoms) and the title of
+  a source keep their own units.
 
 A paragraph that will not sit cleanly in the document you are writing is
 usually at the wrong level: argument for a person is PRD, an open

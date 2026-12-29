@@ -43,6 +43,10 @@ The recipe of each kind of piece holds its shape and its own checks:
 
 - A claim is never stronger than its source. The source's condition stays with the number: what was counted, where,
   when, against what. A causal word the source does not use is not added.
+- Metric first: "10,900 m (35,800 ft)", and the same for km and miles, kg and pounds, tonnes and tons, bar and psi,
+  °C and °F, cm and inches. No imperial figure stands first or alone, in a text, a fact value, a caption or an
+  alternative text. Where the source gives only the imperial figure, the metric one is worked out, rounded no finer
+  than the source allows. Quotations, names and titles of sources keep their own units (`AGENTS.md`, Voice).
 - A hedge stays. "Appears to", "may" and "the authors propose" are part of the claim.
 - One study is told as one study: "in one study", with its place and its sample. One animal, one voyage or one
   reef is not the kind.

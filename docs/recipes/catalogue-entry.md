@@ -50,6 +50,9 @@ the owner's decisions, O-numbers the open questions.
 
 ### 2. Write the file
 
+Units are metric first, imperial in brackets ([content pipeline](content-pipeline.md), "Rules that hold at every
+step").
+
 ```json
 {
   "id": "kebab-case-id",

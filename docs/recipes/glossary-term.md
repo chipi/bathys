@@ -76,6 +76,9 @@ sources without one.
 
 ### 3. Write the term
 
+Units are metric first, imperial in brackets ([content pipeline](content-pipeline.md), "Rules that hold at every
+step").
+
 ```json
 {
   "id": "gl-kebab-case",
