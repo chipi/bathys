@@ -43,7 +43,8 @@ def plan(files: list[str], exists=lambda f: (REPO / f).is_file()) -> list[tuple[
     if code:
         commands.append(("web", ["npx", "--no-install", "eslint", *code]))
         commands.append(("web", ["npm", "run", "check"]))
-        commands.append((".", ["make", "web-test", f"VITEST_ARGS=related --run {' '.join(code)}"]))
+        related = ["npx", "--no-install", "vitest", "related", "--run", "--passWithNoTests"]
+        commands.append(("web", [*related, *code]))
 
     if python:
         for tool in (["black", "--check"], ["isort", "--check-only"], ["flake8"]):

@@ -40,7 +40,9 @@ def test_a_touched_web_file_runs_its_related_tests_and_the_types() -> None:
     found = commands("web/src/lib/a.ts")
 
     assert ["npm", "run", "check"] in found
-    assert ["make", "web-test", "VITEST_ARGS=related --run src/lib/a.ts"] in found
+    # `npm test` is `vitest run`, which reads "related" as part of a file's name.
+    related = ["npx", "--no-install", "vitest", "related", "--run", "--passWithNoTests"]
+    assert [*related, "src/lib/a.ts"] in found
 
 
 def test_a_touched_script_runs_the_test_beside_it_and_a_document_its_check() -> None:
