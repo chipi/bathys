@@ -69,7 +69,7 @@ export const model = {
 		invented: (list: string) => `Invented here: ${list}.`
 	},
 	finishes: 'Colours and finishes',
-	finishGroup: (evidence: string, names: string) => `${names}. ${evidence}.`,
+	finishGroup: (evidence: string, names: string) => `${names}: ${evidence}.`,
 	sources: 'Sources',
 	open_source: (short: string) => `Open ${short}`,
 	size: {
