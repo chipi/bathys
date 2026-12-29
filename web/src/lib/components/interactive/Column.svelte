@@ -708,10 +708,9 @@ the play and the steps. -->
 		writing-mode: vertical-lr;
 		direction: ltr;
 		appearance: none;
-		background: linear-gradient(#23272b, #23272b) center / 1px 100% no-repeat;
+		background: none;
 		cursor: pointer;
 		z-index: 1;
-		mix-blend-mode: multiply;
 	}
 	.rail input:focus-visible {
 		outline: 3px solid #1b6fd1;
@@ -736,6 +735,15 @@ the play and the steps. -->
 		inset: 17px 0;
 		color: #23272b;
 		pointer-events: none;
+	}
+	/* The rail's line lies under the words; the input, and its thumb, above both. */
+	.ticks::before {
+		content: '';
+		position: absolute;
+		top: -7px;
+		bottom: -7px;
+		left: 50%;
+		border-left: 1px solid #23272b;
 	}
 	.ticks span {
 		position: absolute;
