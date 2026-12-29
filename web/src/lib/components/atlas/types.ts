@@ -1,3 +1,4 @@
+import type { FigureCard } from '../interactive/types.ts';
 import type { ViewId } from '#lib/globe/views.ts';
 import type { CatalogueKind } from './kinds.ts';
 
@@ -149,6 +150,8 @@ export interface EntryView {
 	endYearUnknown?: string;
 	noPosition?: string;
 	checked?: string;
+	// The interactive figure the entry points to; absent where it is not published.
+	figure?: FigureCard;
 	story?: {
 		art?: { src: string; alt: string; credit: string };
 		beats: { when: string; title: string; text: string }[];

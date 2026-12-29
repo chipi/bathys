@@ -64,6 +64,7 @@ type Full = Entry & {
 	size?: unknown[];
 	maps?: string[];
 	videos?: { poster?: string }[];
+	interactive?: string;
 };
 
 // The site's own names for the pages that are no record's.
@@ -303,17 +304,30 @@ function modelUses(u: Uses) {
 	}
 }
 
-// A figure's still stands on the landing of Science and on each article that shows its card; its
+// A figure's still stands on the landing of Science and on each piece that shows its card; its
 // drawings on its own page.
 function figureUses(u: Uses) {
 	const landing = page(science.name, '/science');
 	const articles = publishedArticles().filter((a) => a.state === 'full');
 	for (const figure of publishedFigures()) {
 		const on = page(figure.title, figureAddress(figure.id));
-		const cards = articles
-			.filter((a) => a.parts?.some((part) => part.interactive === figure.id))
-			.map(articlePage);
+		const cards = [
+			...articles
+				.filter((a) => a.parts?.some((part) => part.interactive === figure.id))
+				.map(articlePage),
+			...told()
+				.filter((story) => story.interactive === figure.id)
+				.map((story) => page(story.title, storyAddress(story.id))),
+			...([...(content().kinds.get('mission')?.values() ?? [])] as Full[])
+				.filter((entry) => entry.interactive === figure.id)
+				.map((entry) => page(entry.name, entryAddress('mission', entry.id)))
+		];
 		u.use(figure.still, [landing, ...cards], 'graphics');
+		if (figure.type === 'section') {
+			u.use(figure.craft.graphic, on, 'graphics');
+			u.use(figure.plan.picture, on);
+			continue;
+		}
 		for (const { drawing } of [...figure.items, ...figure.facts]) {
 			u.use(drawing?.graphic, on, 'graphics');
 		}

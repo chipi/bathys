@@ -8,6 +8,7 @@
 	import Cite from '#lib/components/ui/Cite.svelte';
 	import Chapter from '#lib/components/stories/Chapter.svelte';
 	import Evidence from '#lib/components/stories/Evidence.svelte';
+	import FigureCard from '#lib/components/interactive/FigureCard.svelte';
 	import FollowLinks from '#lib/components/stories/FollowLinks.svelte';
 	import Todo from '#lib/components/ui/Todo.svelte';
 	import { feature, stories as words } from '#lib/strings/index.ts';
@@ -99,6 +100,7 @@
 				<Chapter {chapter} verdicts={data.verdicts} onEvidence={show} />
 			{/each}
 		{/key}
+		{#if data.figure}<FigureCard card={data.figure} />{/if}
 		<footer class="s-end">
 			<FollowLinks follow={data.follow} />
 			<section>

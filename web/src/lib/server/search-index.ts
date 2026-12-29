@@ -45,7 +45,7 @@ import {
 import { files } from './files';
 import { glossary } from './glossary';
 import { publishedModels } from './models';
-import { publishedFigures } from './interactive';
+import { publishedFigures, type FigureFile } from './interactive';
 import { parseInline } from './refs';
 
 export const WORD_FILES = 8;
@@ -236,20 +236,26 @@ function articleDocuments(): Document[] {
 	});
 }
 
+// What a figure says, in the order it says it.
+function figureText(figure: FigureFile): (string | undefined)[] {
+	if (figure.type === 'section') {
+		return figure.stops.flatMap((stop) => [`${stop.title}.`, stop.text, stop.quote?.text]);
+	}
+	return [
+		...figure.zones.flatMap((zone) => [zone.text, zone.note]),
+		...figure.items.map((item) => `${item.name}: ${item.line}.`),
+		...figure.facts.map((fact) => fact.text),
+		...figure.floor.text
+	];
+}
+
 function figureDocuments(): Document[] {
 	return publishedFigures().map((figure) => ({
 		g: 'science',
 		t: figure.title,
 		l: figure.line,
 		h: figureAddress(figure.id),
-		passages: text(
-			figure.line,
-			...figure.intro,
-			...figure.zones.flatMap((zone) => [zone.text, zone.note]),
-			...figure.items.map((item) => `${item.name}: ${item.line}.`),
-			...figure.facts.map((fact) => fact.text),
-			...figure.floor.text
-		)
+		passages: text(figure.line, ...figure.intro, ...figureText(figure))
 	}));
 }
 

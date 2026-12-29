@@ -1,6 +1,7 @@
 // The interactive figures of the content, and what their pages and cards take from them.
 import { figureAddress } from '#lib/address.ts';
 import { boxes, place, SCALE, type BandInput } from '#lib/components/interactive/layout.ts';
+import { clockOf } from '#lib/components/interactive/section.ts';
 import type {
 	Band,
 	ColumnView,
@@ -8,6 +9,7 @@ import type {
 	FigureCard,
 	FigureView,
 	Group,
+	SectionView,
 	Thing
 } from '#lib/components/interactive/types.ts';
 import { interactive as words } from '#lib/strings/interactive.ts';
@@ -54,17 +56,73 @@ export interface ColumnFile {
 	reviewed: false | { on: string; file: string };
 }
 
+interface Held {
+	ref?: Ref;
+	source?: string;
+	quoted: string[];
+}
+
+export interface SectionFile {
+	id: string;
+	type: 'section';
+	title: string;
+	line: string;
+	intro: string[];
+	still: string;
+	alt: string;
+	'still-alt'?: string;
+	start: string;
+	stops: {
+		id: string;
+		minute: number;
+		title: string;
+		text: string;
+		clock?: string;
+		feet?: number;
+		worked?: ('clock' | 'depth')[];
+		lamps: 'off' | 'blink' | 'on';
+		signs?: ('shot' | 'silt')[];
+		quote?: { text: string; by: string; source: string };
+		held: Held[];
+	}[];
+	timeline: [number, number][];
+	pressure: { 'metres-per-bar': number; ref: Ref; quoted: string[] };
+	levels: {
+		name: SectionView['levels'][number]['name'];
+		'value-m': number;
+		text: string;
+	}[];
+	profile: { km: number; 'landing-km': number; points: [number, number][] };
+	names: { text: string; km: number; 'depth-m': number; beside?: true }[];
+	plan: {
+		picture: string;
+		w: number;
+		h: number;
+		a: [number, number];
+		b: [number, number];
+		land: [number, number];
+		today: [number, number];
+	};
+	craft: { graphic: string; sphere: [number, number] };
+	'source-names': Record<string, string>;
+	notes: { h: string; text: string }[];
+	sources: Source[];
+	reviewed: false | { on: string; file: string };
+}
+
+export type FigureFile = ColumnFile | SectionFile;
+
 /** A release has no page, card, link, search record or credit for a figure with no review. */
-export function publishedFigures(): ColumnFile[] {
-	const all = [...((files().written.get('interactive')?.values() ?? []) as Iterable<ColumnFile>)];
+export function publishedFigures(): FigureFile[] {
+	const all = [...((files().written.get('interactive')?.values() ?? []) as Iterable<FigureFile>)];
 	return all.filter((found) => !release || found.reviewed);
 }
 
-export const figureOf = (id: string): ColumnFile | undefined =>
+export const figureOf = (id: string): FigureFile | undefined =>
 	publishedFigures().find((found) => found.id === id);
 
 // A still is a drawing of ours or a picture by others, which then carries its credit.
-function stillOf(figure: ColumnFile): FigureCard['still'] {
+function stillOf(figure: FigureFile): FigureCard['still'] {
 	const alt = figure['still-alt'] ?? figure.alt;
 	const drawn = graphic(figure.still);
 	if (drawn) return { src: drawn.src, alt, own: true };
@@ -190,18 +248,93 @@ function columnView(figure: ColumnFile): ColumnView {
 	};
 }
 
+function sectionView(figure: SectionFile): SectionView {
+	const [hours, minutes] = figure.start.split(':').map(Number);
+	const start = hours * 60 + minutes;
+	const length = figure.timeline[figure.timeline.length - 1][0];
+	const stops = figure.stops.map((stop) => {
+		const told = new Map<string, { label: string; href?: string }>();
+		for (const held of stop.held) {
+			if (held.source) {
+				const label = figure['source-names'][held.source];
+				if (!label) throw new Error(`interactive/${figure.id}: no name for ${held.source}`);
+				told.set(held.source, { label });
+			} else if (held.ref) {
+				const { href, label } = resolveRef(held.ref);
+				told.set(href, { href, label });
+			}
+		}
+		return {
+			id: stop.id,
+			minute: stop.minute,
+			title: stop.title,
+			text: stop.text,
+			clock: stop.clock ?? clockOf(start, stop.minute),
+			workedClock: !stop.clock || !!stop.worked?.includes('clock'),
+			...(stop.feet !== undefined && { feet: stop.feet }),
+			workedDepth: !!stop.worked?.includes('depth'),
+			lamps: stop.lamps,
+			signs: stop.signs ?? [],
+			...(stop.quote && { quote: { text: stop.quote.text, by: stop.quote.by } }),
+			told: [...told.values()]
+		};
+	});
+	// The page is built at the moment the craft reached the floor: the deepest stop's first.
+	const deepest = Math.max(...stops.map((stop) => stop.feet ?? 0));
+	const craft = drawingOf({ graphic: figure.craft.graphic, subject: '', width: 320 })!;
+	const plan = picture(figure.plan.picture);
+	if (!plan) throw new Error(`interactive/${figure.id}: no picture ${figure.plan.picture}`);
+	const { w, h, a, b, land, today } = figure.plan;
+	return {
+		alt: figure.alt,
+		start,
+		length,
+		rest: stops.find((stop) => stop.feet === deepest && !stop.workedDepth)?.minute ?? 0,
+		stops,
+		timeline: figure.timeline,
+		metresPerBar: figure.pressure['metres-per-bar'],
+		levels: figure.levels.map((level) => ({
+			name: level.name,
+			depth: level['value-m'],
+			text: level.text
+		})),
+		profile: {
+			km: figure.profile.km,
+			landing: figure.profile['landing-km'],
+			points: figure.profile.points
+		},
+		names: figure.names.map((name) => ({
+			text: name.text,
+			km: name.km,
+			depth: name['depth-m'],
+			...(name.beside && { beside: true as const })
+		})),
+		plan: { src: plan.src, alt: plan.alt ?? '', aspect: w / h, w, h, a, b, land, today },
+		craft: { src: craft.src, alt: craft.alt, aspect: craft.aspect, sphere: figure.craft.sphere }
+	};
+}
+
 const day = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 
 export function figureView(id: string): FigureView | undefined {
 	const figure = figureOf(id);
 	if (!figure) return undefined;
-	const floor = figure.floor['depth-m'];
-	return {
+	const shared = {
 		id,
 		address: figureAddress(id),
 		title: figure.title,
 		line: figure.line,
 		intro: figure.intro,
+		sources: figure.sources.map(({ label, url }) => ({ label, url })),
+		reviewed: figure.reviewed ? day.format(new Date(`${figure.reviewed.on}T00:00:00Z`)) : null
+	};
+	if (figure.type === 'section') {
+		const notes = figure.notes.map(({ h, text }) => ({ h, text }));
+		return { ...shared, notes, section: sectionView(figure) };
+	}
+	const floor = figure.floor['depth-m'];
+	return {
+		...shared,
 		notes: [
 			...figure.notes,
 			{ h: words.column.scaleHead, text: words.column.scale(scaleUsed(floor)) },
@@ -210,8 +343,6 @@ export function figureView(id: string): FigureView | undefined {
 				text: words.column.pressureNote(figure.pressure['metres-per-bar'])
 			}
 		],
-		sources: figure.sources.map(({ label, url }) => ({ label, url })),
-		reviewed: figure.reviewed ? day.format(new Date(`${figure.reviewed.on}T00:00:00Z`)) : null,
 		column: columnView(figure)
 	};
 }

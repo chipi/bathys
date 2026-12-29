@@ -1,0 +1,252 @@
+<!-- A dive on a section: the drawing, the line of time, and what happened at the moment shown
+(UXS-014). The page is built at the moment the craft reached the floor, and stands without scripts. -->
+<script lang="ts">
+	import { imageAttrs } from '#lib/pictures.ts';
+	import { interactive } from '#lib/strings/index.ts';
+	import Alternative from './Alternative.svelte';
+	import Curve from './Curve.svelte';
+	import Scrubber from './Scrubber.svelte';
+	import { clockOf, metresOf, stopAt, valueAt } from './section.ts';
+	import SectionDrawing from './SectionDrawing.svelte';
+	import type { SectionView, Stop } from './types.ts';
+
+	let { section }: { section: SectionView } = $props();
+
+	const words = interactive.section;
+	// Where the reader has put the line of time; until then, the moment the page is built at.
+	let picked = $state<number | null>(null);
+	const minute = $derived(picked ?? section.rest);
+
+	const minutes = $derived(section.stops.map((stop) => stop.minute));
+	const index = $derived(stopAt(minutes, minute));
+	const stop = $derived(section.stops[index]);
+	const feet = $derived(valueAt(section.timeline, minute));
+	const bar = (depth: number) => Math.round(1 + depth / section.metresPerBar);
+	const depthText = (value: number) => (value < 1 ? words.surface : words.about(metresOf(value)));
+	const clock = $derived(clockOf(section.start, minute));
+	const pressure = $derived(words.pressure(bar(feet * 0.3048)));
+	const recorded = $derived(
+		Math.abs(minute - stop.minute) < 0.5 && !stop.workedClock && !stop.workedDepth
+	);
+
+	const when = (one: Stop) => (one.workedClock ? words.workedClock(one.clock) : one.clock);
+	const deep = (one: Stop) => {
+		if (one.feet === undefined) return words.noDepth;
+		if (!one.feet) return words.surface;
+		const said = `${words.feet(one.feet)}, ${words.about(metresOf(one.feet))}`;
+		return one.workedDepth ? `${said}, ${words.worked}` : said;
+	};
+</script>
+
+{#snippet told(one: Stop)}
+	<p class="when">{when(one)} · {deep(one)}</p>
+	<p>{one.text}</p>
+	{#if one.quote}
+		<blockquote>
+			<p>“{one.quote.text}”</p>
+			<footer>{one.quote.by}</footer>
+		</blockquote>
+	{/if}
+	<p class="from">
+		{words.told}:
+		{#each one.told as from, k (k)}
+			{#if k};
+			{/if}
+			{#if from.href}<a href={from.href}>{from.label}</a>{:else}{from.label}{/if}
+		{/each}
+	</p>
+{/snippet}
+
+<div class="ifig-section">
+	<p class="vh">{section.alt}</p>
+	<div class="stage">
+		<div class="drawing">
+			<div class="narrow">
+				<SectionDrawing {section} layout="narrow" {minute} label={words.cut} />
+			</div>
+			<div class="wide">
+				<SectionDrawing {section} layout="wide" {minute} label={words.cut} />
+			</div>
+			<p class="unseen">{words.unseen(section.profile.km)}</p>
+			<div class="controls">
+				<p class="readout" aria-hidden="true">
+					<strong>{clock}</strong>
+					<span>{depthText(feet)} · {pressure}</span>
+					<b>{stop.title}</b>
+				</p>
+				<Scrubber
+					value={minute}
+					max={section.length}
+					stops={minutes}
+					label={words.time}
+					valueText={words.valueText(clock, depthText(feet), stop.title)}
+					seconds={40}
+					{words}
+					onchange={(value) => (picked = value)}
+				/>
+			</div>
+		</div>
+
+		<div class="panel">
+			<p class="now">
+				<strong>{clock}</strong>
+				<span>{depthText(feet)}</span>
+				<span>{pressure}</span>
+				<em>{recorded ? words.recorded : words.worked}</em>
+			</p>
+			{#if section.craft.src}
+				<img
+					{...imageAttrs(section.craft.src, '320px')}
+					src={section.craft.src}
+					alt={section.craft.alt}
+					loading="lazy"
+				/>
+			{/if}
+			<p class="count">{words.stop(index + 1, section.stops.length)}</p>
+			<h2>{stop.title}</h2>
+			{@render told(stop)}
+		</div>
+	</div>
+
+	<Curve {section} {minute} label={words.curve} />
+
+	<Alternative summary={words.stops(section.stops.length)}>
+		<ol>
+			{#each section.stops as one (one.id)}
+				<li>
+					<h3>{one.title}</h3>
+					{@render told(one)}
+				</li>
+			{/each}
+		</ol>
+	</Alternative>
+</div>
+
+<style>
+	.ifig-section {
+		--serif: 'Source Serif 4', Georgia, serif;
+		background: #f5f0e4;
+		color: #23272b;
+		border-radius: 10px;
+		padding: 12px;
+	}
+	.ifig-section :global(a) {
+		color: #1f4f80;
+	}
+	.stage {
+		display: grid;
+		gap: 16px;
+	}
+	.drawing {
+		min-width: 0;
+	}
+	.wide {
+		display: none;
+	}
+	.unseen {
+		font: italic 400 0.9rem/1.4 var(--serif);
+		margin: 4px 0 10px;
+	}
+	.readout {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 2px 12px;
+		margin: 0 0 2px;
+		font-variant-numeric: tabular-nums;
+	}
+	.readout strong {
+		font: 600 1.5rem/1.1 var(--serif);
+	}
+	.readout span {
+		font-size: 0.85rem;
+	}
+	/* Beside the panel the title is in view already. */
+	.readout b {
+		flex-basis: 100%;
+		font: 600 1rem/1.25 var(--serif);
+		min-height: 1.25em;
+	}
+	.panel {
+		border: 1px solid #23272b;
+		outline: 1px solid rgb(35 39 43 / 0.35);
+		outline-offset: 3px;
+		margin: 4px;
+		padding: 12px 14px;
+		align-self: start;
+		overflow-wrap: break-word;
+	}
+	.now {
+		margin: 0 0 10px;
+		padding-bottom: 8px;
+		border-bottom: 1px solid rgb(35 39 43 / 0.3);
+		font-variant-numeric: tabular-nums;
+	}
+	.now strong {
+		display: block;
+		font: 600 2rem/1.05 var(--serif);
+	}
+	.now span,
+	.now em {
+		display: block;
+		font-size: 0.85rem;
+	}
+	.now em {
+		font-style: normal;
+		opacity: 0.8;
+	}
+	.panel img {
+		width: 100%;
+		max-width: 320px;
+		height: auto;
+		margin: 0 auto 8px;
+	}
+	.count {
+		margin: 0;
+		font-size: 0.75rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+	h2 {
+		font: 600 1.25rem/1.2 var(--serif);
+		margin: 4px 0;
+	}
+	h3 {
+		font: 600 1.05rem/1.2 var(--serif);
+		margin: 14px 0 2px;
+	}
+	.when,
+	.from {
+		font-size: 0.8rem;
+		margin: 0 0 8px;
+	}
+	blockquote {
+		margin: 0 0 10px;
+	}
+	blockquote p {
+		font: italic 400 1rem/1.45 var(--serif);
+		margin: 0;
+	}
+	blockquote footer {
+		font-size: 0.8rem;
+		font-weight: 600;
+		margin-top: 2px;
+	}
+	p {
+		font-family: var(--text-font);
+	}
+	@media (min-width: 960px) {
+		.stage {
+			grid-template-columns: minmax(0, 1fr) 320px;
+		}
+		.narrow {
+			display: none;
+		}
+		.wide {
+			display: block;
+		}
+		.readout b {
+			display: none;
+		}
+	}
+</style>

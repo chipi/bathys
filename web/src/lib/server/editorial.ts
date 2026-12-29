@@ -102,6 +102,7 @@ export interface Story extends Piece {
 	dek: string;
 	collection: string;
 	published: string;
+	interactive?: string;
 	hero?: { picture: string; alt: string; caption: string };
 	evidence: Record<
 		string,

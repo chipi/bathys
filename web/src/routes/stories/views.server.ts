@@ -1,3 +1,4 @@
+import { figureCard } from '#lib/server/interactive.ts';
 import { storyAddress } from '#lib/address.ts';
 import type { ChapterView, Note, Part } from '#lib/components/stories/types.ts';
 import { ordering, stories, story, type Story, type Verdict } from '#lib/server/editorial.ts';
@@ -148,6 +149,7 @@ export function page(found: Story) {
 	}));
 
 	return {
+		figure: (found.interactive && figureCard(found.interactive)) || null,
 		story: {
 			...card(found),
 			reviewedOn: found.reviewed ? found.reviewed.on : undefined

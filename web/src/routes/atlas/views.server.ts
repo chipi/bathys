@@ -28,6 +28,7 @@ import {
 import { content, type Content, type Entry } from '#lib/server/content.ts';
 import { featureArticles } from '#lib/server/editorial.ts';
 import { nearestView } from '#lib/globe/labels.ts';
+import { figureCard } from '#lib/server/interactive.ts';
 import { graphic, picture, type Graphic, type Picture } from '#lib/server/media.ts';
 import { panelModel } from '#lib/server/models.ts';
 import { release } from '#lib/server/release.ts';
@@ -64,6 +65,7 @@ export interface FullEntry extends Entry {
 	scientific_name?: { value: string };
 	position?: { lon: number; lat: number };
 	start_year?: { year: number };
+	interactive?: string;
 	story?: {
 		art?: { path: string; alt: string; credit: string };
 		beats?: { when: string; title: string; text: string }[];
@@ -573,6 +575,7 @@ function viewOf(
 			operator,
 			frame: frameOf(kind, entry),
 			maps: mapsOf(entry),
+			...(entry.interactive && { figure: figureCard(entry.interactive) }),
 			...tilesAndTable(kind, entry, operator),
 			about,
 			...(about.length < written.length && { noEntry: true as const }),
