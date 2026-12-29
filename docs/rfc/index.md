@@ -39,7 +39,7 @@ RFC-005 is not used.
 | [RFC-019](RFC-019-the-content-store.md) | The content store: where content, media and masters live, and how a build gets them | Closed v0.9, into ADR-020 |
 | [RFC-020](RFC-020-sharing-and-search.md) | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 |
 | [RFC-021](RFC-021-craft-models-data-loading-and-views.md) | Craft models: how they are stored, loaded and drawn | Draft v0.7 |
-| [RFC-022](RFC-022-data-for-interactive-figures.md) | Data for interactive figures: how it is built, served and refreshed | Draft v0.1 |
+| [RFC-022](RFC-022-data-for-interactive-figures.md) | Data for interactive figures: how it is built, served and refreshed | Draft v0.2 |
 
 The platform's own RFC on non-text content types is written in the
 platform repository; it is listed as an external dependency in the

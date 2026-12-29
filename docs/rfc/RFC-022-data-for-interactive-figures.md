@@ -1,6 +1,6 @@
 # RFC-022 — Data for interactive figures
 
-> **Status** · Draft v0.1  
+> **Status** · Draft v0.2  
 > **TA anchor** · TA §contracts/route-table · TA §constraints/every-number-has-evidence ·
 > TA §constraints/no-provider-data-in-repo · TA §constraints/hermetic-build  
 > **Related** · PRD-008, ADR-027, RFC-002, RFC-014  
@@ -46,11 +46,20 @@ The `ocean` extension builds a bundle per figure, as it builds day files.
   the bundle recomputes each and fails on a difference.
 - Tests use made-up grids. No raw data reaches CI.
 
-## What the built base holds
+## What is built
 
-The frame, the card, the release filter and the budget check serve any figure; the content schema, the rule, the loader
-and the controls are the depth column's (UXS-012 lists them). A figure with data adds its `type`, its own stage and its
-fetched files, which the budget then counts per edition.
+The command `interactive-build` and routes 28 and 29 (TA §contracts/route-table), with `interactive_build.py` as the one
+home of the areas, the classes of a frame and the claims a figure may make.
+
+- The year chart takes every day held; the time map one day in seven, as its prototype does.
+- A bundle's evidence is its manifest, every input file with its SHA-256, recorded as a monthly region value's is.
+- The revision is the manifest's digest.
+- A claim of a figure's words is named to the command with `--claims`, recomputed, and a claim that does not hold stops
+  the build.
+
+A first run on the held files, 1982 to 25 December 2026, without the database record: the time map's bundle of 2,348
+days took under half a minute and its six years of frames are 0.43 MB gzipped; the year chart's, of 16,430 days, took a
+little over three minutes and its series are 0.55 MB before compression. Both are within the 3 MB of a figure.
 
 ## Alternatives considered
 
@@ -69,14 +78,12 @@ server the two pages show a dated still and their sentences.
 
 ## Open questions
 
-1. How large is a year of frames as class grids? The prototype's pictures are about a megabyte in all; the grids are not
-   measured.
-2. Does a page load the latest year first and older ones on demand, or all at once within the data limit?
-3. How does a reader see that the data is older than usual: the date alone, or the state mark of the pages' blocks?
-4. Where do the time map's relief pictures, drawn once, live, and who redraws them?
-5. Does `make refresh` run the builder, or is it its own target?
-6. Which days count as preliminary, and how are they drawn?
-7. Is the 1982 to 2019 record used for these figures alone, or does it change what other pages may say?
+1. How a reader sees that the data is older than usual: the date alone, or the state mark of the pages' blocks.
+2. Where the time map's relief pictures, drawn once, live, and who redraws them.
+3. Whether `make refresh` runs the builder, or it stays its own command.
+4. How preliminary days are drawn.
+5. Whether the 1982 to 2019 record is used for these figures alone, or changes what other pages may say.
+6. Whether a page loads the latest year of frames first and older ones on demand, or all at once.
 
 ## Closing evidence
 
