@@ -1,6 +1,6 @@
 # UXS-007 — Science
 
-> **Status** · Draft v0.26 · 2026-12-29  
+> **Status** · Draft v0.27 · 2026-12-29  
 > **Visual fidelity** · Drafted from textual descriptions. The mock-up no longer shows the way in: it draws the
 > landing with section cards and the glossary, and a rail of pills, and the tree of Science is not drawn in it. The
 > science section's 101 and rows and the science article's own parts were verified against the prototype (the mock-up:
@@ -200,6 +200,7 @@ The page is reached by the link "Every science article": at the foot of the tree
 |---|---|
 | Photograph | A figure may be a photograph, where the thing itself can be photographed. It takes the figure's place at its own proportions, uncropped. Its caption stamp says what it shows and ends with its credit line, as the opening picture's does. |
 | Map | A figure whose picture record says it is a map (ADR-026) is whole, as a photograph is, with "Open at full size" under it in mono 0.72rem, the picture and the words one link to the stored file, which opens beside the article; its caption and credit line stay under it. Hover underlines the words; focus is the 2px accent outline round picture and words. |
+| Interactive figure | A part that names one shows the card of UXS-012: the still, the title, one line and a link to the figure's page. The figure is never inside the article. |
 | Generated explainer | An encyclopedia cutaway on flat cream paper, with no text in the picture (D65). The page sets numbered marks on it, 24px discs, and a numbered key under it, two columns from 700px. A caption stamp says what it shows and ends "Bathys illustration; not to scale." At most two in a science article (D66). |
 | Diagram drawn by code | Lines on the diagram ground with a hairline border and 12px corners, labels in the page's type, months and values on its axes. Its caption says where it comes from and, when it is a formula, that it is not a measurement. |
 | Week-by-week diagram | Over 20 weeks of a made-up reef: the sea temperature as steps, with a dashed line at the hottest usual month, a solid line 1 °C above it where adding starts, and the HotSpot shaded, stronger in the weeks that count; under it the degree heating weeks, with a line at each alert level the series reaches. Week numbers stand where the weeks end. It says on itself that the reef is made up and not a measurement, and its numbers are worked out by the code from the programme's rule. Text alternative: that the reef is made up, then the hottest usual month, where adding starts, the temperature of each week, the degree heating weeks at each week's end and the levels marked. |
@@ -343,6 +344,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.27 · 2026-12-29 · §Figures: the card of an interactive figure; the landing lists the figures (ADR-027).
 - v0.26 · 2026-12-29 · §Figures: a map figure links to its full size (ADR-026).
 - v0.25 · 2026-12-28 · The first map drawn by code, the reef belt on a world map, and the map tokens.
 - v0.24 · 2026-12-28 · "As built": the two coastal rows of "See it now" and the words under them.

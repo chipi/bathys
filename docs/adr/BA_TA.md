@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.68 · 2026-12-29  
+> **Status** · v0.69 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -132,6 +132,7 @@ serves, every page prerendered:
 | `/atlas/place/{id}/story` | A feature article: plate, sketch, scale figure, month strip and route map on a plain ground |
 | `/atlas/event/` | One shell for every event, which reads the id from the address and calls route 5 |
 | `/science`, `/science/{section}`, `/science/{section}/{article}` | The landing with the glossary, eleven section pages with the light, pressure and echo instruments, and each full science article. A title still to be written is named without a link |
+| `/science/figures/{id}` | One page per interactive figure (ADR-027, PRD-008, UXS-012): heading, the figure, source notes, sources and the review line, whole without scripts. Built today: the depth column (UXS-013), whose labels are placed at build (`web/src/lib/components/interactive/layout.ts`). A release builds a page, a card, a search record and a credit only for a figure with a recorded review. The figures' own code stays within 120 KB gzipped beyond shared chunks, is fetched only on these pages, and each edition's data within 3 MB; `web/scripts/figure-budget.mjs` holds both after every build |
 | `/stories`, `/stories/{id}` | The index and the written stories: verdicts, charts as SVG, a scorecard built from the verdicts, an evidence note behind each marked claim |
 | `/data` | The Sources page: a table of datasets filled from route 21 in the browser, with licence, cadence and the provider's page from a dataset snapshot when the build has one, and under it each listed dataset's citation, the snapshot's `credit_text`, at `#cite` (§contracts/dataset-snapshot; D236). It is prerendered with the headings and a line saying the list is not available yet |
 | `/credits`, `/colophon`, `/library` | Generated from the content at build (`web/src/lib/server/manifests.ts`): every picture and drawing a page shows, what Bathys makes itself, and every cited source once |
@@ -1103,7 +1104,7 @@ for a picture, `web/static/media/` unless set.
 | Family | Kinds | Shared schema | Imported into rows |
 |---|---|---|---|
 | Catalogue entries | `mission`, `asset`, `place`, `organization`, `species` | `entry.schema.json` | Yes |
-| Written pieces | `science-section`, `science-article`, `story`, `feature-article`, `model` | `written.schema.json` | No |
+| Written pieces | `science-section`, `science-article`, `story`, `feature-article`, `model`, `interactive` | `written.schema.json` | No |
 
 Seven single files stand at the root, each with a schema: `glossary.json`,
 `pictures.json`, `graphics.json`, `order.json`, `lens.json`,
@@ -1126,6 +1127,7 @@ Beside them stand two files of the content store (§components/content-store):
 | Science article | `science-article/{id}.json` | 60 files: 8 full and reviewed, 52 titles to write | as a section |
 | Story | `story/{id}.json` | 6 files, reviewed | as a section |
 | Feature article | `feature-article/{id}.json` | 8 files; 1 records its review | the piece; its sources are its place's |
+| Interactive figure | `interactive/{id}.json` | None until the first is reviewed | the piece; each depth also stands in words in the piece it links to |
 | Reading order, Lens words, data views | `order.json`, `lens.json`, `data-views.json` | In place | none |
 | Craft model | `model/{id}.json`, `{id}` the asset's | none yet | the piece: one source list, and each part's citations; the review record is the proof (D83) |
 
@@ -1189,6 +1191,16 @@ build: an id in `maps` has such a record; `marks` is listed, is empty only with 
 none with `no_position`, whoever names the map; a place with `no_position`, and a mission related to one by a
 relation on either side, names only `region_only` maps; no `pic`, gallery or `hero` names a map, and no map is
 recorded under an asset's id. What `marks` leaves out no check finds. A map is credited as every picture is.
+
+**Interactive figures** (ADR-027). A figure is written content: `type` (`column` is the one built), `title`,
+`line`, `still` (a picture or graphic id), `alt`, its words, `sources` and `reviewed`. A part of a science article may
+name one in `interactive`, and then shows its still, its line and a link. A depth column lists `items`, each with the
+piece it links to (`ref`), its `depth-m`, its `line`, the words it `quoted` and perhaps a `drawing` of
+`graphics.json`; its zones, facts, pressure rule and floor quote in the same way. The content check holds, in every
+build: every `ref` and still and drawing exists; every `quoted` string is in the piece referred to; every number in a
+line is in those words; `depth-m` is a figure of the words, its deeper end or its middle where `placed` says so; a
+drawing's `subject` is in its own record and in the piece; no science section takes the id `figures`. A release also
+refuses a figure with no review and one that quotes a piece it withholds. Keys use hyphens.
 
 **The split of the shared entry** is built: `entry.schema.json` asks none of
 `type`, `status` and `years`, and each kind's schema asks what it needs.
@@ -2015,6 +2027,7 @@ used.
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
 | RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.6 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
+| RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.1 | ADR (pending) | The time map's gate | none |
 
 ### Questions closed by a part of the build or a test
 
@@ -2060,6 +2073,7 @@ those that wait on the platform. An ADR then records the result.
 | ADR-023 | Fault reports and visit counts go through the own address, and one choice stops both | Accepted |
 | ADR-024 | Craft models are a view on the Atlas asset, drawn with Three.js, and are part of V1 | Accepted |
 | ADR-026 | A map is its own field of an entry and is shown whole | Accepted |
+| ADR-027 | V1 holds the map plates, four interactive figures and three craft models | Accepted |
 
 ### External dependencies
 
@@ -2078,6 +2092,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.69 · 2026-12-29 · ADR-027 and interactive figures: §components/web-app gains `/science/figures/{id}`;
+  §contracts/curated-files the `interactive` kind; `map` RFC-022 and ADR-027.
 - v0.68 · 2026-12-29 · §contracts/curated-files: a craft model's `counts` and `material_citations`. `map`:
   RFC-021 v0.6.
 - v0.67 · 2026-12-29 · §components/web-app: the missions and research assets catalogues are searched and filtered in

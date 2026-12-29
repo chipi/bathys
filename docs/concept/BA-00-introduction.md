@@ -1336,6 +1336,12 @@ through the seas and straits of Indonesia. It is the only pathway
 between ocean basins in the tropics, and it carries heat and fresh
 water from one ocean to the other.
 
+**Interactive figure**
+A figure on a page of its own that a reader moves: down a column of
+water, along a dive, through the years or the weeks. A science article
+that uses one shows a still of it and a link (PRD-008; ADR-027). The
+depth column is the first.
+
 **Internal tide**
 A wave inside the sea that rises and falls in time with the tide,
 made where tidal currents run over a rough sea floor. As it dies
@@ -2461,6 +2467,7 @@ coral uses, and they give many corals their colour.
 ## Changelog
 
 - v0.16 · 2026-12-29 · Glossary: added Craft model, Model view and Reconstruction (ADR-024).
+- v0.16 · 2026-12-29 · Glossary: added Interactive figure.
 - v0.15 · 2026-12-29 · Glossary, as `content/glossary.json`: added Coral garden, Fjord,
   Freshwater lens, Harmful algal bloom, Kelp forest, Marae, Meltwater plume, Meltwater pulse,
   Monsoon, No-take zone, Pole-and-line fishing, Seagrass meadow, Sponge ground, Subduction zone,
