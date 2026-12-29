@@ -32,7 +32,7 @@ export interface ColumnFile {
 	intro: string[];
 	still: string;
 	alt: string;
-	pressure: { 'metres-per-bar': number; ref: Ref; quoted: string[] };
+	pressure: { 'metres-per-bar': number; ref: Ref; quoted: string[]; note?: string };
 	zones: { 'from-m': number; text: string; note?: string; ref: Ref; quoted: string[] }[];
 	items: {
 		ref: Ref;
@@ -46,7 +46,7 @@ export interface ColumnFile {
 		drawing?: DrawingFile;
 	}[];
 	facts: { 'depth-m': number; text: string; ref: Ref; quoted: string[]; drawing?: DrawingFile }[];
-	floor: { name: string; 'depth-m': number; text: string[]; note?: string };
+	floor: { name: string; 'depth-m': number; text: string[]; note?: string; ref: Ref };
 	notes: { h: string; text: string }[];
 	sources: Source[];
 	reviewed: false | { on: string; file: string };
@@ -168,7 +168,8 @@ function columnView(figure: ColumnFile): ColumnView {
 		floorDepth,
 		floor: {
 			name: figure.floor.name,
-			text: figure.floor.text,
+			href: resolveRef(figure.floor.ref).href,
+			text: [...figure.floor.text, ...(figure.pressure.note ? [figure.pressure.note] : [])],
 			...(figure.floor.note && { note: figure.floor.note }),
 			things: things
 				.filter((thing) => thing.onFloor)

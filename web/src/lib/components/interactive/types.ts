@@ -67,6 +67,7 @@ export interface ColumnView {
 	floorDepth: number;
 	floor: {
 		name: string;
+		href: string;
 		text: string[];
 		note?: string;
 		things: Omit<Thing, 'narrow' | 'wide'>[];

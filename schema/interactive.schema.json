@@ -21,7 +21,8 @@
       "properties": {
         "metres-per-bar": { "type": "number", "exclusiveMinimum": 0 },
         "ref": { "$ref": "bathys:common#/$defs/ref" },
-        "quoted": { "$ref": "bathys:interactive#/$defs/quoted" }
+        "quoted": { "$ref": "bathys:interactive#/$defs/quoted" },
+        "note": { "$ref": "bathys:common#/$defs/text" }
       }
     },
     "zones": {

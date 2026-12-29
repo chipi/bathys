@@ -160,6 +160,11 @@ def named_in(sentence, title):
     return re.search(found, sentence, re.IGNORECASE) is not None
 
 
+def folded(text):
+    """Text as names are compared: no case, and one apostrophe."""
+    return text.replace("\u2019", "'").casefold()
+
+
 def figures(text):
     return {float(found.replace(",", "")) for found in re.findall(NUMBER, text)}
 
@@ -665,7 +670,7 @@ class Check:
         self.picture(where, document["still"], drawings=True)
         self.not_a_map(where, document["still"], "still")
         rule = document["pressure"]
-        self.quoted(where, "the pressure rule", rule)
+        self.quoted(where, "the pressure rule", rule, [rule.get("note", "")])
         if float(rule["metres-per-bar"]) not in figures(" ".join(rule["quoted"])):
             self.fault(where, "the pressure rule's metres-per-bar is not in its words", "figure")
         for zone in document["zones"]:
@@ -722,12 +727,12 @@ class Check:
         found = self.entries.get((part["ref"]["kind"], part["ref"]["id"]))
         if record is None or found is None:
             return
-        subject = drawing["subject"].casefold()
+        subject = folded(drawing["subject"])
         kept = " ".join(record.get(key, "") for key in ("name", "sci", "note", "look"))
-        if subject not in kept.casefold():
+        if subject not in folded(kept):
             message = f"{what}: the record of {drawing['graphic']} does not name its subject"
             self.fault(where, message, "figure")
-        if subject not in " ".join([name, *prose(found)]).casefold():
+        if subject not in folded(" ".join([name, *prose(found)])):
             message = f"{what}: the piece does not name the drawing's subject"
             self.fault(where, message, "figure")
         scientific = (found.get("scientific_name") or {}).get("value")

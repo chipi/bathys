@@ -830,6 +830,7 @@ FIGURE_FAULTS = [
     (FIGURE, lambda d: d["facts"][0].update(quoted=["9 km"]), "does not hold '9 km'"),
     (FIGURE, lambda d: d["pressure"].update({"metres-per-bar": 12}), "metres-per-bar is not in"),
     (FIGURE, lambda d: d["floor"].update({"depth-m": 8000}), "the floor: 8000 m is not"),
+    (FIGURE, lambda d: d["pressure"].update(note="About 901 bar."), "901 is said and not"),
     (FIGURE, lambda d: d["floor"].update(text=["It is 7 m."]), "the floor: 7 is said"),
     (FIGURE, lambda d: d["items"].append(dict(d["items"][0])), "item name 'Test Fish' repeats"),
     (FIGURE, lambda d: d.update(still="no-such-picture"), "has no credit record"),
