@@ -1,11 +1,21 @@
 <script lang="ts">
 	import { onMount, tick, untrack, type Snippet } from 'svelte';
-	import { afterNavigate } from '$app/navigation';
+	import { afterNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import CatalogueFilter from '#lib/components/atlas/CatalogueFilter.svelte';
 	import AssetSheet from '#lib/components/atlas/AssetSheet.svelte';
 	import CatalogueTable from '#lib/components/atlas/CatalogueTable.svelte';
 	import DepthView from '#lib/components/atlas/DepthView.svelte';
 	import EntryCard from '#lib/components/atlas/EntryCard.svelte';
+	import {
+		carried as carriedBy,
+		filtered,
+		matching,
+		open as openTo,
+		readPicked,
+		writePicked,
+		type Picked
+	} from '#lib/components/atlas/filter.ts';
 	import KindTiles from '#lib/components/atlas/KindTiles.svelte';
 	import MissionTimeline from '#lib/components/atlas/MissionTimeline.svelte';
 	import OrgRegister from '#lib/components/atlas/OrgRegister.svelte';
@@ -72,23 +82,72 @@
 	};
 	const First = $derived(FIRST[kind]);
 
+	// Missions and assets are searched and filtered, and the address holds what is chosen. It is read
+	// in the browser only: a prerendered page has no query.
+	const searched = $derived(filtered(kind));
+	let picked = $state.raw<Picked>({});
+	afterNavigate(() => {
+		picked = readPicked(location.search);
+	});
+
+	// Written once the typing pauses: a browser refuses an address that changes too often.
+	let writing: ReturnType<typeof setTimeout> | undefined;
+	function pick(next: Picked) {
+		picked = next;
+		clearTimeout(writing);
+		writing = setTimeout(() => {
+			goto(writePicked(location.href, next), { replace: true, shallow: true, state: page.state });
+		}, 250);
+	}
+
 	let filter = $state('all');
-	let view = $state<'first' | 'grid' | 'list' | 'depth'>('first');
+	let view = $state<'first' | 'grid' | 'list' | 'depth'>();
 	$effect(() => {
 		void kind;
 		filter = 'all';
-		view = 'first';
+		view = undefined;
+		// A choice not yet written belongs to the catalogue being left.
+		return () => clearTimeout(writing);
 	});
+	// The searched catalogues open on their cards, the others on a view of their own.
+	const showing = $derived(view ?? (searched ? 'grid' : 'first'));
+	const chosen = $derived(searched ? (picked.kind ?? 'all') : filter);
 
 	const shown = $derived(
-		filter === 'all' ? cards : cards.filter((card) => card.subkind === filter)
+		searched
+			? matching(cards, picked)
+			: filter === 'all'
+				? cards
+				: cards.filter((card) => card.subkind === filter)
 	);
-	const tile = $derived(data.tiles.find((t) => t.key === filter) ?? data.tiles[0]);
+	// The link of a card carries the choices to the entry's address, and closing its panel brings them back.
+	const suffix = $derived(searched ? carriedBy(picked) : '');
+	const listed = $derived(
+		suffix ? shown.map((card) => ({ ...card, href: card.href + suffix })) : shown
+	);
+
+	// A tile offers its kind only while the rest of the choices leave a card of it.
+	const tiles = $derived.by(() => {
+		if (!searched || !cards.length) return data.tiles;
+		const among = openTo(cards, picked, 'kind');
+		return data.tiles.flatMap((tile) => {
+			const there = tile.key === 'all' ? among : among.filter((card) => card.subkind === tile.key);
+			if (tile.key !== chosen && !there.length) return [];
+			return {
+				...tile,
+				count: there.length,
+				...(tile.dots && { dots: there.map((card) => card.colour) })
+			};
+		});
+	});
+	const tile = $derived(data.tiles.find((t) => t.key === chosen) ?? data.tiles[0]);
+	const count = $derived(searched && cards.length ? shown.length : tile.count);
 	const views = $derived(
 		(
 			[
+				['grid', atlas.cards, searched],
 				['first', atlas.first[kind], true],
-				['grid', atlas.cards, true],
+				['grid', atlas.cards, !searched],
 				['list', atlas.list, kind !== 'place' && kind !== 'species'],
 				['depth', atlas.byDepth, kind === 'asset']
 			] as const
@@ -138,22 +197,39 @@
 			<p>{words.intro}</p>
 		</header>
 
-		<KindTiles
-			tiles={data.tiles}
-			selected={filter}
-			label={atlas.kindsLabel}
-			onselect={(key) => (filter = key)}
-		/>
+		{#snippet kindTiles()}
+			<KindTiles
+				{tiles}
+				selected={chosen}
+				label={atlas.kindsLabel}
+				onselect={(key) =>
+					searched ? pick({ ...picked, kind: key === 'all' ? undefined : key }) : (filter = key)}
+			/>
+		{/snippet}
+
+		{#if searched}
+			<CatalogueFilter {cards} {picked} noun={words.noun} onpick={pick}>
+				{@render kindTiles()}
+			</CatalogueFilter>
+		{:else}
+			{@render kindTiles()}
+		{/if}
 
 		<div class="cat-bar">
-			<p class="cat-count">
-				<b>{tile.count}</b>
-				<span>{filter === 'all' ? words.noun : tile.name.toLowerCase()}</span>
+			<p class="cat-count" role="status">
+				<b>{count}</b>
+				<span>
+					{chosen !== 'all'
+						? tile.name.toLowerCase()
+						: count === 1
+							? words.one.toLowerCase()
+							: words.noun}
+				</span>
 			</p>
 			{#if views.length > 1}
 				<div class="seg" role="group" aria-label={atlas.viewLabel}>
 					{#each views as [key, name] (key)}
-						<button type="button" aria-pressed={view === key} onclick={() => (view = key)}>
+						<button type="button" aria-pressed={showing === key} onclick={() => (view = key)}>
 							{name}
 						</button>
 					{/each}
@@ -162,18 +238,23 @@
 		</div>
 
 		<div class="cat-view">
-			{#if view === 'first'}
-				<First cards={shown} {open} />
-			{:else if view === 'grid'}
+			{#if searched && cards.length && !shown.length}
+				<div class="cat-none">
+					<p>{atlas.filter.none(words.noun)}</p>
+					<button type="button" onclick={() => pick({})}>{atlas.filter.clear}</button>
+				</div>
+			{:else if showing === 'first'}
+				<First cards={listed} {open} />
+			{:else if showing === 'grid'}
 				<div class="cat-grid">
-					{#each shown as card (card.id)}
+					{#each listed as card (card.id)}
 						<EntryCard {card} selected={card.id === open} />
 					{/each}
 				</div>
-			{:else if view === 'list'}
-				<CatalogueTable cards={shown} one={words.one} depth={kind === 'asset'} />
+			{:else if showing === 'list'}
+				<CatalogueTable cards={listed} one={words.one} depth={kind === 'asset'} />
 			{:else}
-				<DepthView cards={shown} />
+				<DepthView cards={listed} />
 			{/if}
 		</div>
 	</main>
@@ -184,6 +265,22 @@
 <style>
 	.title {
 		font-size: 2em;
+	}
+	.cat-none button {
+		min-height: 44px;
+		padding: 0 16px;
+		border: 1px solid var(--accent);
+		border-radius: 999px;
+		background: transparent;
+		color: var(--ink);
+		font: inherit;
+		cursor: pointer;
+	}
+	/* On a phone the cards come first: the head is short and the line about the list smaller. */
+	@media (max-width: 599px) {
+		.cat-head :global(p) {
+			font-size: 0.9rem;
+		}
 	}
 	/* With scripts off nothing would release a picture or fill the room. */
 	@media (scripting: enabled) {

@@ -41,6 +41,9 @@ export interface CardData {
 	figures: [string, string][];
 	colour: string;
 	operator?: Operator;
+	// Everyone who ran it, and the places it went to or dived at: what its catalogue is searched by.
+	by?: { key: string; name: string; full: string }[];
+	places?: string[];
 	depth?: number;
 	depthNote?: string;
 	frame: Frame;

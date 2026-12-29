@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import type { Component } from 'svelte';
+import { createRawSnippet, type Component } from 'svelte';
 import { render } from 'svelte/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import AssetSheet from '#lib/components/atlas/AssetSheet.svelte';
@@ -14,10 +14,19 @@ import SpeciesPlates from '#lib/components/atlas/SpeciesPlates.svelte';
 import type { CardData } from '#lib/components/atlas/types.ts';
 import { nearestView } from '#lib/globe/labels.ts';
 import { atlas, globe } from '#lib/strings/index.ts';
-import { catalogueCards } from './views.server';
+import { catalogueCards, tilesOf } from './views.server';
+import Catalogue from './[kind]/+layout.svelte';
 import { all, read } from '../../../tests/body';
 
 vi.mock('$app/env', () => ({ building: true }));
+const state = vi.hoisted(() => ({
+	page: { params: {}, data: {} as Record<string, unknown>, state: {} }
+}));
+vi.mock('$app/state', () => state);
+vi.mock('$app/navigation', () => ({
+	afterNavigate: () => {},
+	goto: () => Promise.resolve()
+}));
 
 const VIEW: Record<CatalogueKind, Component<{ cards: CardData[] }>> = {
 	place: PlaceRegions,
@@ -70,13 +79,41 @@ afterAll(() => {
 	rmSync(media, { recursive: true, force: true });
 });
 
+// The catalogue's page as it is prerendered: the list it opens on, under its head.
+function catalogue(kind: CatalogueKind): string {
+	state.page.data = { cards: catalogueCards(kind) };
+	const props = {
+		data: { kind, tiles: tilesOf(kind) },
+		children: createRawSnippet(() => ({ render: () => '<div></div>' }))
+	};
+	return render(Catalogue, { props: props as never }).body.replace(/<!--.*?-->/g, '');
+}
+
 describe('the first view of a catalogue', () => {
 	it.each(KINDS)('$url links every entry once, at its own address', ({ url, folder }) => {
 		const ids = all<File>(folder).map((one) => one.id);
-		const body = html(url);
+		const body = catalogue(url);
 
 		expect(linked(body).sort()).toEqual(ids.sort());
 		for (const id of ids) expect(body).toContain(`href="/atlas/${url}/${id}"`);
+	});
+
+	it.each(KINDS)('$url opens on its own view, missions and assets on cards', ({ url }) => {
+		const searched = url === 'mission' || url === 'asset';
+		const body = catalogue(url);
+
+		expect(body.includes('class="cat-grid"')).toBe(searched);
+		expect(body.includes('<search')).toBe(searched);
+		const pressed = body.match(/aria-pressed="true"[^>]*>\s*([^<]*?)\s*<\/button>/g)!.join();
+		expect(pressed).toContain(searched ? atlas.cards : atlas.first[url]);
+	});
+});
+
+describe.each(['asset', 'mission'] as const)('the %s views behind the cards', (kind) => {
+	it('link every entry once', () => {
+		const ids = all<File>(kind).map((one) => one.id);
+
+		expect(linked(html(kind)).sort()).toEqual(ids.sort());
 	});
 });
 

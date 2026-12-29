@@ -151,6 +151,32 @@ export const atlas = {
 			}
 		}
 	},
+	filter: {
+		label: 'Search and filter',
+		search: (noun: string) => `Search ${noun}`,
+		hint: 'Name, operator, place or year',
+		more: 'Filters',
+		moreWith: (n: number) => `Filters (${n})`,
+		fields: {
+			kind: 'Kind',
+			by: 'Operator',
+			status: 'Status',
+			decade: 'Decade',
+			depth: 'Working depth'
+		},
+		any: {
+			kind: 'All kinds',
+			by: 'All operators',
+			status: 'Any status',
+			decade: 'Any decade',
+			depth: 'Any depth'
+		},
+		chosen: 'Chosen filters',
+		remove: (name: string) => `Remove ${name}`,
+		quoted: (query: string) => `“${query}”`,
+		clear: 'Clear all',
+		none: (noun: string) => `No ${noun} match.`
+	},
 	panel: {
 		close: 'Close',
 		sectionsLabel: 'Sections of this entry',

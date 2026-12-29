@@ -211,7 +211,8 @@ export const catalogueCards = (kind: CatalogueKind) => once(() => catalogueCards
 function catalogueCardsOf(kind: CatalogueKind): CardData[] {
 	return cardsOf(kindOf(kind)!.folder).map((card) => {
 		const entry = full(kind, card.id)!;
-		const operator = operators(kind, entry)[0];
+		const run = operators(kind, entry);
+		const operator = run[0];
 		const depth = depthOf(entry);
 		// An asset's card shows its depth and two facts; the `card` keys of its file name fewer.
 		const figures: [string, string][] =
@@ -236,6 +237,12 @@ function catalogueCardsOf(kind: CatalogueKind): CardData[] {
 			figures,
 			colour: operator?.colour ?? NEUTRAL,
 			...(operator && { operator }),
+			...((kind === 'asset' || kind === 'mission') && {
+				by: run.map(({ id, name, short }) => ({ key: id ?? name, name: short, full: name })),
+				places: entry.relations
+					.filter((r) => r.relation === 'visited' || r.relation === 'dived_at')
+					.flatMap((r) => full('place', r.to_id)?.name ?? [])
+			}),
 			...(depth !== undefined && { depth, depthNote: entry.depthNote }),
 			frame: frameOf(kind, entry),
 			...firstViewOf(kind, entry, depth)
