@@ -474,13 +474,16 @@ export interface Apart extends Omit<ApartPlan, 'rows' | 'inner'> {
 
 /** The water a craft's dive is shown in. The stops and the times are the figure's, named here. */
 export interface SceneWorld extends ShippedScene {
+	// The scene's own day, where no figure tells it. Times are given for every stop or for none.
+	stops?: OwnStop[];
 	// The scene is reviewed apart from its model; a release draws none that is not.
 	reviewed: false | { on: string; file: string };
 }
 
 /** A scene as the data file carries it: everything but its review record. */
 export interface ShippedScene {
-	figure: string;
+	// The figure of a section whose stops the scene follows, unless it carries its own.
+	figure?: string;
 	// The scene's own picture, and the missions whose day it shows.
 	still: string;
 	missions: string[];
@@ -504,6 +507,20 @@ export interface ShippedScene {
 		labels: { part: string; text: string }[];
 	};
 	hatch?: { note: string; view_box: string; svg: string };
+}
+
+export interface OwnStop {
+	id: string;
+	title: string;
+	text: string;
+	feet: number;
+	lamps: 'off' | 'blink' | 'on';
+	citations: Citation[];
+	minute?: number;
+	clock?: string;
+	bar?: number;
+	signs?: ('shot' | 'silt')[];
+	quote?: { text: string; by: string; source: string };
 }
 
 export type Particles = 'none' | 'snow' | 'plankton' | 'mud';

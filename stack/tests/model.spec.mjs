@@ -345,7 +345,9 @@ for (const model of models) {
 const figure = (id) => all('interactive').find((one) => one.id === id);
 
 for (const model of models.filter((one) => one.scene)) {
-  const stops = figure(model.scene.figure).stops;
+  // A scene's own stops with no times stand ten apart on the line, and are not played.
+  const stops = (model.scene.stops ?? figure(model.scene.figure).stops).map((stop, at) => ({ ...stop, minute: stop.minute ?? at * 10 }));
+  const timed = !model.scene.stops || model.scene.stops[0].clock !== undefined;
   const dive = `${address(model)}/dive`;
   const range = (page) => stage(page).locator('input[type="range"]');
   const seek = (page, minute) =>
@@ -367,11 +369,15 @@ for (const model of models.filter((one) => one.scene)) {
       if (drawn.length) dearest(model, `dive, ${stop.id}`, drawn);
       await expect(stage(page).locator('.dl-title')).toHaveText(stop.title);
     }
-    await seek(page, 0);
-    await page.evaluate(() => window.__frames.splice(0));
-    await stage(page).getByRole('button', { name: 'Play the day' }).click();
-    await expect.poll(() => page.evaluate(() => window.__frames.length), { timeout: 120_000 }).toBeGreaterThan(5);
-    dearest(model, 'dive, playing', await page.evaluate(() => window.__frames.splice(0)));
+    if (timed) {
+      await seek(page, 0);
+      await page.evaluate(() => window.__frames.splice(0));
+      await stage(page).getByRole('button', { name: 'Play the day' }).click();
+      await expect.poll(() => page.evaluate(() => window.__frames.length), { timeout: 120_000 }).toBeGreaterThan(5);
+      dearest(model, 'dive, playing', await page.evaluate(() => window.__frames.splice(0)));
+    } else {
+      await expect(stage(page).getByRole('button', { name: 'Play the day' })).toHaveCount(0);
+    }
     expect(seen.engine.length).toBeGreaterThan(0);
     expect(seen.addresses.filter((url) => !url.startsWith(baseURL) && !/^(data|blob):/.test(url))).toEqual([]);
     expect(seen.errors).toEqual([]);

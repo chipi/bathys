@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.80 · 2026-12-29  
+> **Status** · v0.81 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -251,7 +251,7 @@ in the code. A part is met by choosing it on the craft, by pointer or by the arr
 says what it is. Without WebGL 2 or with scripts off the still and the text stand. A list of every part and
 the colouring by confidence are a writer's tools, built only with `BATHYS_MODEL_PARTS=1` and never into a release. A
 model with a `scene` has a second view, its dive (`/atlas/asset/{id}/model/dive`), which follows the stops of the
-figure it names and is played on the shared player (`components/player/`). The content is
+figure it names, or its own, and is stepped through or played on the shared player (`components/player/`). The content is
 §contracts/curated-files; how it is stored, loaded and drawn is RFC-021, draft; how it looks is UXS-011.
 
 ### science-lens
@@ -1460,8 +1460,10 @@ come from a route, never from the file; which route is open.
 
 #### Craft models
 
-A model's `scene` is `{figure, reviewed, still, missions, note, water, floor, silt, snow, view, moments?, window?,
-cabin?, hatch?}`: `figure` an interactive figure of a section, `water` `[feet, colour, daylight]` from the surface down,
+A model's `scene` is `{figure | stops, reviewed, still, missions, note, water, floor, silt, snow, view, moments?, window?,
+cabin?, hatch?}`: `figure` an interactive figure of a section; or `stops`, the scene's own day, each
+`{id, title, text, feet, lamps, citations, minute?, clock?, bar?, signs?, quote?}` with `citations` the model's sources
+and times given for every stop or for none (with none the dive shows no clock and is not played); `water` `[feet, colour, daylight]` from the surface down,
 `moments` by stop id. The content check asks that the figure, the still, each mission, each part and each stop named
 exist and that the water is listed downward; a release asks for the scene's own review.
 
@@ -2145,6 +2147,7 @@ RFC row here.
 
 ## Changelog
 
+- v0.81 · 2026-12-30 · §contracts/curated-files: a scene may carry its own stops.
 - v0.80 · 2026-12-29 · §components/craft-model and §contracts/curated-files: a model's `scene` and its dive. `map`:
   RFC-021 v0.8.
 - v0.79 · 2026-12-29 · §contracts/curated-files: a dive's metres beside the account's feet.

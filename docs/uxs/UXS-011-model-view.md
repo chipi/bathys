@@ -1,6 +1,6 @@
 # UXS-011 — The Model view
 
-> **Status** · Draft v0.12 · 2026-12-29  
+> **Status** · Draft v0.13 · 2026-12-30  
 > **Visual fidelity** · Verified against prototype (the built page, screenshots at 1440 and 390 wide, drawn by a
 > software renderer; no phone)  
 > **IA anchor** · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
@@ -166,7 +166,7 @@ from the line of views under the title, from the asset's Model tab and from its 
 
 While it plays, the buttons and the line stand back after three seconds and return on a movement, a key or a touch;
 the time and the stop's name stay. With reduced motion there is no play and nothing drifts: the steps and the range
-move the day. Without WebGL 2 or with scripts off the still of the scene and the stops in words stand. On a phone the
+move the day. A day that no source gives times to shows no clock and no play, only the steps. Without WebGL 2 or with scripts off the still of the scene and the stops in words stand. On a phone the
 player is one row.
 
 ## Component states
@@ -220,6 +220,7 @@ not drawn says so and why. The close button is 44px square at the top corner.
 
 ## Changelog
 
+- v0.13 · 2026-12-30 · A day with no times: steps alone.
 - v0.12 · 2026-12-29 · The dive: a second view of a craft, its water, player and depth.
 - v0.11 · 2026-12-29 · The drawing, on a page of its own.
 - v0.10 · 2026-12-29 · Under the views of a craft, a link to the craft side by side (UXS-016).

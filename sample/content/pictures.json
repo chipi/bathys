@@ -251,5 +251,27 @@
 		"source_page_url": "https://example.org/rov-model",
 		"own": true,
 		"caption": "The made-up model of ROV Sample."
+	},
+	"test-auv-model": {
+		"file": "img/sample/test-auv-model.png",
+		"title": "A made-up picture: the model of AUV Test Drifter",
+		"author_or_credit": "Bathys sample",
+		"licence": "CC BY 4.0",
+		"licence_id": "CC-BY-4.0",
+		"licence_url": "https://example.org/licence",
+		"source_page_url": "https://example.org/auv-model",
+		"own": true,
+		"caption": "The made-up model of AUV Test Drifter."
+	},
+	"test-auv-dive": {
+		"file": "img/sample/test-auv-dive.png",
+		"title": "A made-up picture: the dive of AUV Test Drifter",
+		"author_or_credit": "Bathys sample",
+		"licence": "CC BY 4.0",
+		"licence_id": "CC-BY-4.0",
+		"licence_url": "https://example.org/licence",
+		"source_page_url": "https://example.org/auv-dive",
+		"own": true,
+		"caption": "The made-up dive of AUV Test Drifter."
 	}
 }

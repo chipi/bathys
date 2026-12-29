@@ -745,6 +745,7 @@ def test_the_schemas_hold_the_limits_of_a_map(content: Path, name: str, change) 
 
 MODEL = "model/test-sub.json"
 DIVING = "model/test-habitat.json"
+OWN_DAY = "model/test-auv.json"
 
 
 def named(document: dict, part: str) -> dict:
@@ -805,6 +806,10 @@ MODEL_FAULTS = [
     (DIVING, lambda d: d["scene"]["window"].update(part="keel"), "the scene names 'keel'"),
     (DIVING, lambda d: d["scene"]["cabin"]["parts"].append("keel"), "the scene names 'keel'"),
     (DIVING, lambda d: d["scene"]["moments"].update(nowhere={}), "no stop of its figure"),
+    (OWN_DAY, lambda d: d["scene"]["stops"][0]["citations"][0].update(key="s9"), "cites no source"),
+    (OWN_DAY, lambda d: d["scene"]["stops"][1].update(id="leave"), "share an id"),
+    (OWN_DAY, lambda d: d["scene"]["stops"][0].update(minute=1), "for some and not all"),
+    (OWN_DAY, lambda d: d["scene"].update(figure="test-dive"), "schema"),
     (MODEL, lambda d: d["presets"][0].update(studio={"background": "#d3d3d3"}), "schema"),
 ]
 
