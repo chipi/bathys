@@ -1,6 +1,6 @@
 # UXS-009 — Sources and credits, Credits, Colophon and Library
 
-> **Status** · Draft v0.14 · 2026-12-29  
+> **Status** · Draft v0.15 · 2026-12-29  
 > **Visual fidelity** · Verified against prototype (the mock-up: `web/mockup/sources.html`, `credits.html`,
 > `colophon.html`, `library.html`, `prov.js`, `mockup.js`, `base.css`, `flavors.css`, and the records in `data/`)  
 > **IA anchor** · IA §surfaces/data · IA §url-structure · IA §shell-regions · IA §shared-tokens  
@@ -50,7 +50,7 @@ Decided, and part of this contract:
   references, with their count, and prints no brief (D49).
 
 Not drawn, so not specified: datasets on Credits (D47); the kinds of source that head the Library, their names and
-order (D47); texts, models and video on Credits; a mark on a source beyond its name; maps as a Colophon section; search or filtering on any of the four pages. No picture in the mock-up's records carries a
+order (D47); texts and models on Credits; a mark on a source beyond its name; maps as a Colophon section; search or filtering on any of the four pages. No picture in the mock-up's records carries a
 non-commercial or no-derivatives licence, so that credit line is not drawn.
 
 ## Theme
@@ -161,6 +161,7 @@ A row stands in the table, and a citation under it, only for a source whose term
 | Summary | Everything Bathys makes itself, and how, with links to Credits and the Library. |
 | Sections | Renders, Profiles and charts, Diagrams, Maps, Generated illustrations, Photographs, Writing, Fonts, Code, Contact, in that order, then What we measure. |
 | Item | No thumbnail: the name in bold, what it is, how it was made in the stamp style, and "On" with up to eight pages as links, then "and n more pages". |
+| Videos | Where an entry links to one, a last section on Credits, "Videos, linked at their own sites", built as a section of pictures with no thumbnail: each item the video's title, its channel, its licence, with "non-commercial" or "no derivatives" where the licence forbids and its name does not say so, the original as the link to its page, and the entry that links to it. It has a contents pill like any section. |
 | Maps | Where a page shows one, one item for the set: "Bathys maps", what they are, and a stamp saying they are drawn by code from NOAA ETOPO1 and Natural Earth, then the pages they stand on. |
 | Illustrations | One item for the set, not one per drawing: a name that carries the count ("39 illustrations for the Atlas"), a line saying what they are, and a stamp saying once that they are generated with an image model from written briefs and checked against reference photographs or descriptions, then where they are used. The count is of the drawings Credits lists under "Bathys illustrations", by the same rule. It prints no brief and no check note, and names no tool and no model (D49). The section's contents pill counts its items, not the drawings. |
 | Photographs | One item for the set: what it is, the terms of the photographer's own photographs in the stamp style (all rights reserved, shown with permission for Bathys only), and the pages they stand on. |
@@ -248,6 +249,7 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
+- v0.15 · 2026-12-29 · §Credits: the videos entries link to have a section of their own (RFC-007).
 - v0.14 · 2026-12-29 · §Credits: the maps and sections Bathys draws from data stand under "Bathys maps", apart from
   the illustrations; NOAA ETOPO1 is thanked among the data and maps, and the Colophon says how the maps are drawn
   (ADR-026). Not drawn in the mock-up.

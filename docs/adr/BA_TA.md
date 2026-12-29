@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.74 · 2026-12-29  
+> **Status** · v0.75 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -1177,7 +1177,7 @@ rejects a field it does not list.
 
 | Kind | Required besides | Optional besides |
 |---|---|---|
-| Mission | `type`, `status` (`historic`, `complete`, `running`), `years`; one of a `run_by` relation, `person_operators` or `no_operator` (why there is none) (D82, D85, D263) | `pic`, `maps`, `story` `{art {path, alt, credit}, beats [{when, title, text}], note}`, `start_year`, `end_year`, `end_year_unknown` |
+| Mission | `type`, `status` (`historic`, `complete`, `running`), `years`; one of a `run_by` relation, `person_operators` or `no_operator` (why there is none) (D82, D85, D263) | `pic`, `maps`, `videos`, `story` `{art {path, alt, credit}, beats [{when, title, text}], note}`, `start_year`, `end_year`, `end_year_unknown` |
 | Asset | `type`, `status` (`active`, `retired`, `historic`, `commissioning`), `years`, `depth` (number or null), one of an `operated_by` relation or `person_operators` (D263) | `about`, `depthNote`, `dived`, `service`, `serviceLabel`, `track`, `gallery`, `videos`, `external_id`, `start_year`, `end_year`, `end_year_unknown` |
 | Organization | `type`, `status` (`active`, `historic`), `years`, `colour` | `short`, `about`, `pic`, `position` |
 | Species | `type` | `scientific_name` `{value, sources}`, `about`, `gallery`, `external_id` |
@@ -1470,7 +1470,7 @@ The file shapes of guided tours belong to RFC-008, after V1.
 | Record (mock-up source) | Required | Optional |
 |---|---|---|
 | Picture record (`content/pictures.json`), keyed by picture id | `file`, `title`, `author_or_credit`, `licence`, `licence_id` (normalised), `source_page_url`; for a release, `licence_url` where the licence asks attribution and `sha256` of the fetched file for a picture by others (D24) | `own`, `licence_url` otherwise, `non_commercial` and `no_derivatives` (each set by hand where the basis is a decision; else derived from `licence_id`), `image_url`, `caption`, `description`, `subject`, `focal` [x, y], `score`, `model_score`, `picked`, `why`, `reason`, `rejected` [page, score, reason] (ADR-007) |
-| Video, on an asset, one at most | `title`, `credit` (the channel), `licence`, `source` (https) | `licence_id`, `date`, `length_s`, `poster` (an id of a picture of ours), `embed`, `non_commercial`, `no_derivatives` |
+| Video, on an asset or a mission, one at most | `title`, `credit` (the channel), `licence`, `source` (https) | `licence_id`, `date`, `length_s`, `poster` (an id of a picture of ours), `embed`, `non_commercial`, `no_derivatives` |
 | 3D model made by others, for the Globe (after V1, D29; no file; a craft model is not one, ADR-024) | `id`, `file`, `title`, `author_or_credit`, `licence`, `licence_id`, `licence_basis`, `source_page_url` | `licence_url`, `non_commercial`, `no_derivatives` |
 | Graphics, served (`content/graphics.json`; see "Graphics record"), keyed by graphic id | `file`, `aspect`, `style`, `date`, `tool`, `reference` | `name`, `sci`, `look`, `labels`, `note`, `length_m`, `focal`, `modifications` (ADR-008) |
 | Graphics, not served (`docs/recipes/house-graphics-records.json`, beside the recipe), keyed by graphic id | `prompt` (the brief), `check` (the check note), `checked_by` (the checker), `model`, `job_id` (the job), `modifications`, `reference` | none |
@@ -2122,6 +2122,7 @@ RFC row here.
 
 ## Changelog
 
+- v0.75 · 2026-12-29 · §contracts/curated-files: a mission may carry a video, as an asset does.
 - v0.74 · 2026-12-29 · ADR-028: §contracts/curated-files gains `narrow` of a map's record; `map` ADR-028.
 - v0.73 · 2026-12-29 · The dive on a section: §components/web-app; §contracts/curated-files the `section` figure and the
   cards on missions and stories.

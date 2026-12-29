@@ -50,29 +50,7 @@
     "serviceLabel": { "type": "string" },
     "track": { "type": "boolean" },
     "gallery": { "type": "array", "items": {"type": "string"} },
-    "videos": {
-      "type": "array",
-      "maxItems": 1,
-      "items": {
-        "type": "object",
-        "required": ["title", "credit", "licence", "source"],
-        "additionalProperties": false,
-        "properties": {
-          "title": { "type": "string" },
-          "credit": { "type": "string" },
-          "licence": { "type": "string" },
-          "licence_id": { "type": "string" },
-          "source": { "type": "string", "pattern": "^https://" },
-          "embed": { "type": "string" },
-          "poster": { "$ref": "bathys:common#/$defs/slug" },
-          "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
-          "length_s": { "type": "integer", "minimum": 1 },
-          "sample": { "type": "boolean" },
-          "non_commercial": { "type": "boolean" },
-          "no_derivatives": { "type": "boolean" }
-        }
-      }
-    },
+    "videos": { "$ref": "bathys:common#/$defs/videos" },
     "external_id": { "type": "string" },
     "model": { "$ref": "bathys:common#/$defs/slug" },
     "person_operators": { "$ref": "bathys:common#/$defs/personOperators" },

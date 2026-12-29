@@ -52,7 +52,21 @@ export interface Cited {
 	citedBy: Page[];
 }
 
+// A video an entry links to: nothing of it is on the site, and it is credited as what is shown is.
+export interface Watched {
+	id: string;
+	title: string;
+	credit: string;
+	licence: string;
+	licence_id?: string;
+	source: string;
+	non_commercial?: boolean;
+	no_derivatives?: boolean;
+	usedOn: Page[];
+}
+
 export interface Manifests {
+	videos: Watched[];
 	shown: Shown[];
 	sources: Cited[];
 	ownWork: Shown[];
@@ -63,7 +77,7 @@ type Full = Entry & {
 	route?: string;
 	size?: unknown[];
 	maps?: string[];
-	videos?: { poster?: string }[];
+	videos?: (Omit<Watched, 'id' | 'usedOn'> & { poster?: string })[];
 	interactive?: string;
 };
 
@@ -117,7 +131,8 @@ function uses() {
 		}
 		for (const one of [on].flat()) addPage(shown.usedOn, one);
 	}
-	return { found, key, use, lists };
+	const videos: Watched[] = [];
+	return { found, key, use, lists, videos };
 }
 
 type Uses = ReturnType<typeof uses>;
@@ -205,7 +220,10 @@ function atlasUses(u: Uses) {
 				seen.add(at);
 				u.use(id, own);
 			}
-			for (const video of entry.videos ?? []) u.use(video.poster, own);
+			for (const video of entry.videos ?? []) {
+				u.use(video.poster, own);
+				u.videos.push({ ...video, id: `${url}-${entry.id}`, usedOn: [own] });
+			}
 		}
 	}
 }
@@ -411,5 +429,6 @@ function gathered(): Manifests {
 	modelUses(u);
 	figureUses(u);
 	const shown = [...u.found.values()].sort((a, b) => a.id.localeCompare(b.id, 'en'));
-	return { shown, sources: cited(), ownWork: shown.filter((one) => one.own) };
+	const videos = [...u.videos].sort((a, b) => a.title.localeCompare(b.title, 'en'));
+	return { shown, videos, sources: cited(), ownWork: shown.filter((one) => one.own) };
 }
