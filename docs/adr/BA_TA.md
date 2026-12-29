@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.70 · 2026-12-29  
+> **Status** · v0.71 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -141,7 +141,7 @@ serves, every page prerendered:
 | `/lens/terms.json` | The Lens's terms and notes, fetched when the Lens is on (§components/science-lens) |
 | `/release.json` | The pair the site was built from: `commit`, this repository's, and `content`, the content repository's, which route 17 reports; `content` is null on the sample |
 
-Not built of Part 1's surfaces: the full-screen gallery, videos,
+Not built of Part 1's surfaces: the full-screen gallery, an embedded video player,
 record counts, the Atlas index's ocean and depth filters, picture zoom, and the
 locator globe beside a route map. A destination no route serves is shown
 without a link, since a dead link fails the prerender.
@@ -1453,7 +1453,7 @@ The file shapes of guided tours belong to RFC-008, after V1.
 | Record (mock-up source) | Required | Optional |
 |---|---|---|
 | Picture record (`content/pictures.json`), keyed by picture id | `file`, `title`, `author_or_credit`, `licence`, `licence_id` (normalised), `source_page_url`; for a release, `licence_url` where the licence asks attribution and `sha256` of the fetched file for a picture by others (D24) | `own`, `licence_url` otherwise, `non_commercial` and `no_derivatives` (each set by hand where the basis is a decision; else derived from `licence_id`), `image_url`, `caption`, `description`, `subject`, `focal` [x, y], `score`, `model_score`, `picked`, `why`, `reason`, `rejected` [page, score, reason] (ADR-007) |
-| Video, on an entry | `title`, `credit`, `licence`, `licence_id`, `source`, `embed`, `poster` | `non_commercial`, `no_derivatives` |
+| Video, on an asset, one at most | `title`, `credit` (the channel), `licence`, `source` (https) | `licence_id`, `date`, `length_s`, `poster` (an id of a picture of ours), `embed`, `non_commercial`, `no_derivatives` |
 | 3D model made by others, for the Globe (after V1, D29; no file; a craft model is not one, ADR-024) | `id`, `file`, `title`, `author_or_credit`, `licence`, `licence_id`, `licence_basis`, `source_page_url` | `licence_url`, `non_commercial`, `no_derivatives` |
 | Graphics, served (`content/graphics.json`; see "Graphics record"), keyed by graphic id | `file`, `aspect`, `style`, `date`, `tool`, `reference` | `name`, `sci`, `look`, `labels`, `note`, `length_m`, `focal`, `modifications` (ADR-008) |
 | Graphics, not served (`docs/recipes/house-graphics-records.json`, beside the recipe), keyed by graphic id | `prompt` (the brief), `check` (the check note), `checked_by` (the checker), `model`, `job_id` (the job), `modifications`, `reference` | none |
@@ -1885,9 +1885,11 @@ address its setting names (`BATHYS_ERRORS_UPSTREAM` with
 `BATHYS_ERRORS_PATH`, `BATHYS_STATS_UPSTREAM`; `stack/.env.example`), with no
 cookie either way, and forwards nothing where none is set. The pages hold
 neither unless built with `PUBLIC_BATHYS_ERRORS=1` or
-`PUBLIC_BATHYS_STATS_SITE` (`web/.env.example`; ADR-023). (BA-04 §4.1; ADR-013, ADR-016.) One exception: a video in a
-gallery plays in an embedded player, which loads when the reader chooses
-it (owner, 2026-12-24).
+`PUBLIC_BATHYS_STATS_SITE` (`web/.env.example`; ADR-023). (BA-04 §4.1; ADR-013, ADR-016.) One exception is allowed: a video
+in a gallery may play in an embedded player, which loads when the reader
+chooses it (owner, 2026-12-24; ADR-013). No player is built: a video's tile
+is a link to its own site (§contracts/curated-files), and nothing is asked
+of that host.
 
 ### no-browser-storage
 
@@ -2102,6 +2104,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.71 · 2026-12-29 · §contracts/curated-files: a video's fields, and its tile is a link; §constraints/own-origin-only:
+  no player is built.
 - v0.70 · 2026-12-29 · §components/gates, §contracts/curated-files and §stack: one Checks workflow on every
   branch in parts side by side; the real content is checked on every branch. `map`: RFC-016 v0.13.
 - v0.69 · 2026-12-29 · ADR-027 and interactive figures: §components/web-app gains `/science/figures/{id}`;

@@ -1,6 +1,6 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.18 · 2026-12-29  
+> **Status** · Draft v0.19 · 2026-12-29  
 > **Visual fidelity** · Drafted from textual descriptions: the search and filter section, and the first views of
 > places, species and organizations, have no drawing. The card view and the panel were verified against the mock-up
 > (`vessels.html`, `missions.html`, `organizations.html`, `places.html`, `species.html`, with `catalog.js`,
@@ -37,8 +37,8 @@ organizations, places and species. The same panel opens over the Globe (D17).
 Non-goals · the feature article (UXS-001); the Atlas index page (UXS-010); the Globe and its card (UXS-004); the
 Lens's button, marks and note (UXS-003); how an entry is researched and its pictures chosen (the catalogue entry and
 picking pictures recipes).  
-Boundary note · Behaviour rules belong in an RFC, not here. What a thumbnail does to the picture and when a video's
-player loads are RFC-007 content; how the panel opens and closes, how the address changes, when the run-time blocks
+Boundary note · Behaviour rules belong in an RFC, not here. What a thumbnail does to the picture is RFC-007
+content; how the panel opens and closes, how the address changes, when the run-time blocks
 are fetched and when they count as unavailable are RFC-015 content; what a place record holds is RFC-010's. The
 routes are in TA §contracts/route-table.
 
@@ -126,7 +126,8 @@ counts and every reference line in the mono family, upper case where they are la
 | Here today | A heading in the panel's small capitals (mono 0.7rem weight 600 `--muted`), then one ruled box, 10px corners and a hairline border. A row is two columns, 0.8 to 1.2, 12px apart, padding 10px by 12px, a hairline between rows: the label in mono capitals 0.66rem `--muted`, and the value in mono 0.95rem with its stamp under it at 0.68rem: the state mark of UXS-003 (D35), then "as of date · source", the source the short name of the dataset, with its citation and licence in a disclosure under the box (UXS-003). The last row counts the records nearby and carries no mark; with none it reads "none yet" and says why. A value whose source's terms are not read has no row (D19). The marine heatwave line stands in a second box of the same make, 8px under the first (D175). |
 | Story | For an expedition or a dive: one drawing in a story style with its caption, then six to eight dated beats, each a date in mono, a short title and two or three sentences. |
 | Missions | One row per mission, when an entry has any. A mission with no entry is its name and a TODO note. |
-| Pictures | Thumbnails only: the entry's own, then those of what it links to, then videos marked with a play sign. Five items at most. |
+| Pictures | Thumbnails only: the entry's own, then those of what it links to, then the entry's video. Five items at most, one of them at most a video. |
+| Video tile | Under the thumbnails, the width of the panel at 16:9, at least 180px high, radius 12px, one hairline border: a picture of ours dimmed (the one the video names, else the entry's own), or the plain card ground where there is none; never a still or thumbnail of the video. The play sign in its round, and at the foot the title, then the channel and the length. Under it, in the reference style: title, channel, date, licence. The tile is a link that opens the video at its own site in a new tab. No player is embedded and nothing is loaded from the video's host, before the press or after it. Its name is "Watch: {title}, {channel}, opens in a new tab". |
 | Timeline | Dated lines on a 2px rule, each with an amber 10px dot: the date in mono capitals `--muted`, one sentence under it, 2px apart. A line for a mission or an asset shows its year or years and no day (D91); whether it is one line or two is open (O107). A stamp at the foot, in the reference style, says where the lines come from. A heatwave's line is dated by the day its area began, and says how strong it was at its warmest, how long it lasted or that it is still on, and how warm the area was against the baseline's years. It says "began here" only where the area was over the place that day; else that it began elsewhere and when it reached the place, or that it began in the region. |
 | Data | A table of every figure, label left and value right. |
 | Sources | The pages the facts were read on, as links, then a note on how they were read, then links to the Library and Credits. There is no error-report link (D9) and no list of corrections: an entry shows only the date it was last checked (D42), whose place in the panel is not drawn. |
@@ -161,7 +162,7 @@ Static appearance per state. No timing and no transitions.
 | Active | The chosen tile has an accent border. In a first view the item whose panel is open has its name in the accent (a place card, the ring below). The card whose panel is open has a border and a 1px ring in `--org`. The chosen tab is in the accent with its underline. The chosen thumbnail is outlined. |
 | Focus | A 2px outline in the accent, offset 3px, on every tile, card, link and the close button; on the panel's tabs, which stand in a row that scrolls and clips, inside the tab's edge. A focused card also takes the hover appearance. |
 | Disabled | No control is shown disabled: a tile for a kind with no entry, and a Story, Missions or Timeline tab with nothing behind it, are absent. |
-| Loading | A picture holds its 16:10 box on the card ground until it arrives. A video shows its poster until the reader chooses it. In "Here today" each row keeps its label and shows, for its value, a bar 14px high and 60% wide with 4px corners in `rgba(255, 255, 255, 0.08)`; the record row is absent until it arrives. Over the Globe the scrim stands alone until the panel is drawn. |
+| Loading | A picture holds its 16:10 box on the card ground until it arrives. A video's tile shows its picture of ours as any picture does. In "Here today" each row keeps its label and shows, for its value, a bar 14px high and 60% wide with 4px corners in `rgba(255, 255, 255, 0.08)`; the record row is absent until it arrives. Over the Globe the scrim stands alone until the panel is drawn. |
 | Empty | A tile or a menu choice cannot be empty, because only one that would leave a card is offered; a search can, and says so (Layout, Empty list). An entry with no pictures keeps its Pictures tab, which holds a TODO note to find one. One with no source links shows only the note on how its facts were read. An entry with nothing measured at run time has no "Here today" block; a record count with nothing to count reads "none yet". |
 | Error | A picture that fails leaves its box and its credit line. An address that names no entry shows the catalogue with no panel. When the run-time values cannot be had, "Here today" keeps its heading over one box with a dashed hairline, 10px corners, padding 12px, in `--muted` 0.9rem: the "unavailable" state mark, then "Today's values are not available right now. The rest of this entry does not depend on them." The record row is absent. |
 
@@ -237,6 +238,8 @@ verify" and
 
 ## Changelog
 
+- v0.19 · 2026-12-29 · A video in a gallery is a tile that links to its own site, with a picture of ours, never a
+  still of the video; no player is embedded (owner).
 - v0.18 · 2026-12-29 · Missions and research assets open on their cards again (owner), with one section that
   searches and filters them; the timeline and the sheet are their second views. Places, species and organizations
   are unchanged. Mission cards run newest first; an asset card prints its depth once; a tile there prefers a

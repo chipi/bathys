@@ -1,6 +1,6 @@
 # PRD-004 — Atlas
 
-> **Status** · Draft v0.8 · 2026-12-29  
+> **Status** · Draft v0.9 · 2026-12-29  
 > **Sources** · BA-02 §6, ADR-006, ADR-009, ADR-011, UXS-001, UXS-002, the owner's decisions D3, D5, D6, D11, D16,
 > D17, D19, D38 to D42, D48, D62, D263, the mock-up (`web/mockup/atlas.html`, the five catalogues, `migration.html`, `place.html`)  
 > **Audiences** · curious-non-specialist, diver, student-researcher (PA §audiences/curious-non-specialist, PA §audiences/diver, PA §audiences/student-researcher)  
@@ -36,8 +36,8 @@ Pressing a card opens its panel beside the list, or over the whole screen on a p
 starts with the name and the picture, then tabs. **Overview** gives three figures, a few paragraphs and links to what
 belongs with it: the ship a submersible rides on, what a ship carries, the machines of a mission, the fleet of an
 institute. **Story**, for an expedition or a dive, tells it in dated beats under one drawing. **Missions** lists where
-it went. **Pictures** holds at most five, each with author and licence, one of which may be a video that loads only
-when chosen. A picture or video licensed for non-commercial use is shown, with that licence on its credit line, and
+it went. **Pictures** holds at most five, each with author and licence, one of which may be a video, a link to
+the place that publishes it. A picture or video licensed for non-commercial use is shown, with that licence on its credit line, and
 a picture whose licence forbids derivatives is shown like any other. **Data** is
 every figure in a table. **Sources** links to the pages the facts were read on.
 
@@ -135,6 +135,7 @@ entries it has.
 
 ## Changelog
 
+- v0.9 · 2026-12-29 · A video in a gallery is a link to its own site (owner).
 - v0.8 · 2026-12-29 · Missions and research assets open on their cards, with a search and filters (owner).
 - v0.7 · 2026-12-29 · A research asset with a craft model has a Model view (ADR-024); three have one in the first
   release.

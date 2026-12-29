@@ -223,8 +223,11 @@ was cut. The original stays on its source page.
 
 Two or three items at least, five at most, the hero included. Each item adds something the others do not: in
 use, a detail, the inside, on its support ship, then and now. Two views of the same angle count as one. At most
-one item is a video, chosen by hand: it has a poster picture, a credit and a licence like any other item, and
-its player loads only when the reader chooses it. An entry with one good picture has a gallery of one; the gap
+one item is a video, chosen by hand, on a research asset: `videos`, with `title` as the channel writes it, `credit`
+(the channel), `licence` as read on its page, `source` (the https address of the page), and `date` and `length_s`
+where the page gives them. Its tile is a link to that page: nothing of the video is copied, and no still or
+thumbnail of it is ever used. The tile shows the entry's own picture, or the picture of ours that `poster` names (a
+drawing, or a photograph of our own). An entry with one good picture has a gallery of one; the gap
 is noted for the owner's photographs, not filled with weak pictures.
 
 ### 5. When nothing reaches the bar
