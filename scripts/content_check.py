@@ -191,8 +191,8 @@ def placed_as_said(depth, placed, quoted):
     return any(abs(depth - value) < 1e-6 for value in found)
 
 
-# The fields of a piece whose words a page shows. A figure is quoted from these and from nothing else:
-# an address, an id or a source's label says nothing about the sea.
+# The fields of a piece whose words a page shows. A figure is quoted from these and from nothing
+# else: an address, an id or a source's label says nothing about the sea.
 TEXT_FIELDS = frozenset(
     "about caption cases curio dek depthNote h head kicker label lede line list name note ps q "
     "quote sensitive short text title value when where why years".split()

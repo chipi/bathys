@@ -180,7 +180,6 @@ export function checkFigures() {
 	const manifest = JSON.parse(readFileSync(join(client, '.vite/manifest.json'), 'utf8'));
 	const { faults, code } = codeFaults(manifest, (file) => readFileSync(join(client, file)));
 	const media = process.env.BATHYS_MEDIA_DIR || join(build, 'media');
-	const brought = existsSync(media);
 	const figures = contentFigures();
 	for (const id of missingPages(figures, ids, process.env.BATHYS_RELEASE === '1')) {
 		faults.push(`${id} is published and the build holds no page for it`);
@@ -199,7 +198,10 @@ export function checkFigures() {
 		const counted = images.filter((found) => existsSync(there(found[1]))).length;
 		const figure = figures.find((one) => one.id === id);
 		const missing = figure ? uncounted(figure, counted) : 0;
-		faults.push(...dataFaults(id, bytes, missing, brought));
+		// A build that brought no drawing at all has no pictures; one that brought some is missing
+		// the rest, and a release has them all.
+		const expected = process.env.BATHYS_RELEASE === '1' || counted > 0;
+		faults.push(...dataFaults(id, bytes, missing, expected));
 		return `${id} ${kb(bytes)}${missing ? ` (${missing} drawings not counted)` : ''}`;
 	});
 	console.log(
