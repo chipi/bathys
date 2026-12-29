@@ -4,7 +4,7 @@ export const here = {
 	// A place with no position has no sea square, so it has nothing measured. Why it has no position
 	// stands above, in the record's own words; nothing of where it is goes into this.
 	noPosition:
-		'This place is given no position here, so there is no sea temperature and no marine heatwave state for it.',
+		'This place is given no position here, so nothing measured at sea is shown for it.',
 	temperature: 'Sea surface temperature',
 	anomaly: 'Difference from normal',
 	above: (value: string, period: string) => `${value} above the ${period} average for this day`,
