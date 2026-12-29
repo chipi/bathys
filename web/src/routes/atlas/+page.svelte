@@ -82,8 +82,9 @@
 
 			<figure class="descent" aria-label={atlas.depthFigure} hidden={view !== 'depth'}>
 				{#each bands as { name, band, places } (band)}
-					<section class="dz-band dz-b{band}">
-						<h2 class="dz-scale">{name}</h2>
+					<section class="dz-band dz-b{band}" aria-labelledby="dz-{band}">
+						<!-- Not a heading: the Lens reads no heading, and a band's name has a note. -->
+						<p class="dz-scale" id="dz-{band}">{name}</p>
 						<ol class="dz-places">
 							{#each places as place (place.id)}
 								<li class="dz-p">

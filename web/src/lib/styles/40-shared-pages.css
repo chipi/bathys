@@ -831,8 +831,6 @@
 	margin: 0;
 	padding: 10px 12px 0 0;
 	font: 12px var(--mono-font);
-	letter-spacing: normal;
-	text-transform: none;
 	color: #d3e7ee;
 }
 .dz-places {

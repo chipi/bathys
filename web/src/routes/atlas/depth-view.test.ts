@@ -32,7 +32,7 @@ describe('the view by depth', () => {
 	it('holds each place inside the section of its own band', () => {
 		expect(bands.length).toBeGreaterThan(0);
 		for (const section of bands) {
-			const name = section.match(/<h2[^>]*>([^<]*)<\/h2>/)![1];
+			const name = section.match(/<p class="dz-scale[^"]*"[^>]*>([^<]*)<\/p>/)![1];
 			const depths = [...section.matchAll(/<span class="mono[^"]*">([^<]*)<\/span>/g)].map(
 				([, words]) => firstDepth(words)!
 			);
