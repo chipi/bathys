@@ -528,9 +528,9 @@ species and between ecosystems. An ecosystem is a community of
 living things and their surroundings, working together.
 
 **Black coral**
-A black coral is a coral that builds no hard skeleton of calcium
-carbonate. Its skeleton is black, but the living polyps around it
-are often colourful, so it rarely looks black.
+A black coral is a coral whose skeleton is black and is not made of
+hard calcium carbonate. The living polyps around it are often
+colourful, so it rarely looks black.
 
 **Black smoker**
 A chimney on the sea floor that pours out very hot, dark water. The
@@ -739,9 +739,9 @@ them.
 **Coelacanth**
 A coelacanth is a fish with fleshy fins that look like limbs. It
 belongs to the lobe-finned fishes, which are closer relatives of
-four-legged animals than most fish are. Coelacanths were thought to
-have died out 70 million years ago, until one was found alive in
-1938.
+four-limbed animals, from frogs to people, than most fish are.
+Coelacanths were thought to have died out 70 million years ago,
+until one was found alive in 1938.
 
 **Cold seep**
 Seafloor environment where hydrocarbon-rich fluid seeps through
@@ -816,10 +816,10 @@ live there, with more than 3,000 kinds of reef fish. Its shallow
 seas hold more kinds of life than any others.
 
 **Coralligenous**
-Coralligenous is the name for limy build-ups made by seaweeds and
-animals in the Mediterranean Sea. Their building, and the wearing
-away of what they build, leave a very complex shape with many small
-places to live.
+Coralligenous is the name for hard build-ups of lime made by
+seaweeds and animals in the Mediterranean Sea. They are built up and
+also worn away, so they end up with a very complicated shape, full
+of small places to live.
 
 **Coralline algae**
 Red seaweeds made hard with calcium carbonate, many of them
@@ -832,9 +832,10 @@ drilling or pushing a tube into it. Scientists study what is in it
 to learn about the past.
 
 **Cornea**
-The see-through dome at the front of the eye. Light is bent by its curve as it passes in, which is part of how the eye focuses. In a person’s eye in air it does about two
-thirds of the focusing, and under water without a mask that part
-is lost.
+The see-through dome at the front of the eye. Light is bent by its
+curve as it passes in, which is part of how the eye focuses. In a
+person’s eye in air it does about two thirds of the focusing, and
+under water without a mask that part is lost.
 
 **Correction history**
 The visible list of corrections and retractions that every record
@@ -1424,7 +1425,10 @@ One of the tiles at the top of a catalogue page, one per kind that has
 an entry, with a picture, the kind's name and its count.
 
 **Krill**
-Small shrimp-like animals of the open ocean. Around Antarctica they are the food that most large animals count on, fish and whales included, whether the animal eats krill itself or eats something that did.
+Small shrimp-like animals of the open ocean. Around Antarctica, one
+kind, Antarctic krill, is the food that most large animals count on,
+fish and whales included, whether the animal eats that krill itself
+or eats something that did.
 
 ---
 
@@ -1524,8 +1528,11 @@ detects against 1982–2011, the default, and against 1991–2020.
 No page offers the reader that choice yet (D37).
 
 **Marine snow**
-A steady fall of flakes, made mostly of matter from living things, that sinks from the upper ocean to the floor far below. Primary food source for deep-sea
-benthic communities. A major vector of the biological pump.
+A steady fall of flakes, made mostly of matter from living things,
+that sinks from the upper ocean to the floor far below. Animals on
+the deep sea floor get most of their food from above, and it usually
+arrives as marine snow. It is also how most of the carbon that
+reaches the deep sea gets there.
 
 **Maximum monthly mean**
 The usual sea temperature of the warmest month of the year at
@@ -2095,6 +2102,10 @@ Metal-rich deposits on the deep seafloor, such as the lumps called
 manganese nodules. The nodules form over millions of years on the
 sediment of the abyssal plains.
 
+**Seafloor**
+The seafloor is the ground at the bottom of the sea. It has steep
+slopes, very flat plains, underwater mountains and deep trenches.
+
 **Seagrass meadow**
 A wide stand of seagrasses, which are flowering plants that live in
 shallow sea water. Seagrass meadows grow on the coasts of every
@@ -2201,10 +2212,10 @@ platform into measured facts (RFC-017). Its code is not thrown away: it is
 the first commit of the real app (D23).
 
 **Sponge**
-A sponge is a very simple water animal with a skeleton full of pores
-and no tissues. Water filtering through it brings food and oxygen
-and carries waste away. Most sponges live in the sea, and they are
-often mistaken for plants.
+A sponge is a very simple water animal with no tissues and a
+skeleton full of pores. Water filtering through it brings food and
+oxygen and carries waste away. Most sponges live in the sea, and
+they are often mistaken for plants.
 
 **Sponge ground**
 A sponge ground is a place on the sea floor where many sponges grow
@@ -2436,6 +2447,13 @@ A set of sperm whale families that use a similar set of codas,
 their patterns of clicks. Off Dominica, families were seen
 together only with families of their own clan.
 
+**Volcano**
+A volcano is most often a hill or mountain built up around an
+opening that leads down to melted rock underground. The word also
+means the opening itself, through which melted rock and gases come
+out. The melted rock is called magma below ground and lava once it
+has erupted.
+
 **VPM-B (Varying Permeability Model with Boyle's Law compensation)**
 Decompression model by David Yount modelling bubble nuclei
 formation rather than dissolved gas alone. Produces deeper
@@ -2518,8 +2536,10 @@ coral uses, and they give many corals their colour.
 ## Changelog
 
 - v0.18 · 2026-12-29 · Glossary: added Biodiversity, Sea ice, Sponge, Submarine canyon, Caldera,
-  Black coral, Coralligenous, Brine pool and Coelacanth, as `content/glossary.json`; awaiting
-  independent review.
+  Black coral, Coralligenous, Brine pool, Coelacanth, Volcano and Seafloor, as
+  `content/glossary.json`; Volcano and Seafloor await independent review.
+  Marine snow, Cornea and Krill reworded, and the new Coralligenous, Sponge, Black coral and
+  Coelacanth, as the review of 2026-12-29 asks.
 - v0.17 · 2026-12-29 · Glossary: added Interactive figure.
 - v0.16 · 2026-12-29 · Glossary: added Craft model, Model view and Reconstruction (ADR-024).
 - v0.15 · 2026-12-29 · Glossary, as `content/glossary.json`: added Coral garden, Fjord,
