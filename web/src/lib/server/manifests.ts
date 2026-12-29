@@ -41,7 +41,7 @@ export interface Shown {
 	own: boolean;
 	record: Picture | Graphic;
 	src: string | null;
-	// The still of a craft model: a render of ours, credited apart from the generated illustrations.
+	// The still or side view of a craft model: a render of ours, credited apart from the generated illustrations.
 	still?: true;
 	usedOn: Page[];
 }
@@ -320,9 +320,11 @@ function modelUses(u: Uses) {
 	for (const model of publishedModels()) {
 		u.use(model.still, page(model.full_name, modelAddress(model.id)));
 		if (model.side) u.use(model.side, page(modelWords.lineUp.title, lineUpAddress));
-		const at = u.key(model.still);
-		const shown = at && u.found.get(at);
-		if (shown) shown.still = true;
+		for (const id of [model.still, model.side]) {
+			const at = id && u.key(id);
+			const shown = at && u.found.get(at);
+			if (shown) shown.still = true;
+		}
 		const asset = assets?.get(model.id);
 		if (asset) u.use(model.still, page(asset.name, entryAddress('asset', asset.id)));
 	}
