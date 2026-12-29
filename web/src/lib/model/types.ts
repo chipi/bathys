@@ -132,7 +132,18 @@ export interface Features {
 	flakes_below_y?: Span;
 }
 
+// Where a part goes when the craft is taken apart, and in which stage it moves.
+export interface Explode {
+	offset: Point;
+	order: number;
+	mirror_z?: boolean;
+	follows?: string;
+}
+
 export interface ScenePart {
+	explode?: Explode;
+	// The plane that opens this part where a view shows a section.
+	cut?: string;
 	id: string;
 	finish: string;
 	name: string;
@@ -228,6 +239,125 @@ export interface Preset {
 	ids?: string[];
 }
 
+/** One flat shape of the Size view, in metres with y upward. */
+export interface SizeShape {
+	ink: 'ink' | 'dark';
+	z: number;
+	path?: (string | number)[][];
+	circle?: [number, number, number];
+}
+
+/** The craft beside things of known size, all to one scale. */
+export interface Size {
+	title: string;
+	line: string;
+	note: string;
+	frame: { x: Span; y: Span };
+	// Degrees about the upright axis, for the side the craft shows.
+	turn: number;
+	// The systems the outline leaves out: what is inside.
+	leave_out: string[];
+	centre_labels: boolean;
+	ground: { x: Span; y: number }[];
+	shapes: SizeShape[];
+	// What stands beside the craft, the craft itself among them, with the size of each.
+	things: {
+		label: string;
+		at: Span;
+		length_m: number;
+		citations?: Citation[];
+		convention?: string;
+	}[];
+	notes: { text: string; at: Span }[];
+	inset: {
+		aria: string;
+		view_box: string;
+		svg: string;
+		text: { text: string; citations: Citation[] }[];
+	};
+}
+
+/** What a section passes through, by the kind of wall. */
+export type Section =
+	| { type: 'shell_slices'; parts: string[] }
+	| { type: 'hull'; body: string; ends: string[]; wall: number }
+	| { type: 'walls'; parts: string[]; wall: number };
+
+interface Liquid {
+	colour: string;
+	opacity: number;
+}
+
+/** What the steps draw on and in the craft. */
+export interface Diagram {
+	cut: Record<string, { normal: Point; at: number }>;
+	sections: Section[];
+	section_colour: string;
+	tanks: { from: number; to: number; walls: string; walls_within: Span };
+	gas: Liquid & { radius: number; rest: number; released: number };
+	sea: Liquid & { radius: number; rest: number; rising: number };
+	flood: Liquid & { parts: string[]; trunk: string; empty: number; full: number };
+	shot: { outlets: string[]; count: number; size: number; fall: number };
+	held: { tubs: string[]; radius: number; height: number };
+	bubbles: { from: string; count: number; size: number; rise: number };
+	// The parts seen through where a step shows each thing.
+	ghost: Record<string, string[]>;
+	floor_point_y: { rest: number; shot: number };
+}
+
+export interface HowStep {
+	view: { dir: Point; only?: string[]; expand?: number };
+	show: string[];
+	depth_ft: number;
+	highlight?: string;
+}
+
+export interface Told {
+	text: string;
+	citations: Citation[];
+}
+
+/** How the craft works, as the file says it. */
+export interface HowPlan {
+	title: string;
+	line: string;
+	note: string;
+	full_depth_ft: number;
+	// Said under a step that draws the liquids and has no note of its own.
+	liquid_note: string;
+	diagram: Diagram;
+	steps: (HowStep & {
+		title: string;
+		text: Told[];
+		label?: string;
+		note?: string;
+		note_citations?: Citation[];
+		times?: { time: string; what: string; citations: Citation[] }[];
+		source_line?: string;
+	})[];
+}
+
+/** How the craft comes apart, as the file says it. */
+export interface ApartPlan {
+	title: string;
+	line: string;
+	note: string;
+	stages: string[];
+	view: Point;
+	// What rides on another: the parts that name it go with it first.
+	carriers: Record<string, { offset: Point; order: number }>;
+	// The order of the systems' rows where the parts are laid out.
+	rows: string[];
+	// The systems whose parts trail no line back to their place.
+	inner: string[];
+}
+
+/** The same for the drawing: each row's parts and the parts without a line, worked out by the build. */
+export interface Apart extends Omit<ApartPlan, 'rows' | 'inner'> {
+	rows: { name: string; ids: string[] }[];
+	unguided: string[];
+}
+
 /** What `/model/{id}.json` holds: the geometry and the surfaces, and none of the page's text. */
 export interface SceneData {
 	overall_box: { x: Span; y: Span; z: Span };
@@ -241,9 +371,14 @@ export interface SceneData {
 	paint_schemes?: Record<string, PaintScheme>;
 	decals?: Decal[];
 	parts: ScenePart[];
+	apart?: Apart;
+	how?: { steps: HowStep[]; diagram: Diagram; full_depth_ft: number };
 }
 
-export interface ModelFile extends SceneData {
+export interface ModelFile extends Omit<SceneData, 'apart' | 'how'> {
+	how?: HowPlan;
+	apart?: ApartPlan;
+	size?: Size;
 	id: string;
 	name: string;
 	full_name: string;

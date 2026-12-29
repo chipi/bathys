@@ -8,6 +8,10 @@ import { FRAMES } from './plan.ts';
 import { createContactShadow, createShade } from './shade.ts';
 import { createStage } from './stage.ts';
 
+// Taking apart is drawn by a viewer of its own, in the same built file as this one.
+export { createPull } from './apart.ts';
+export { createHow } from './how.ts';
+
 export interface ViewerOptions {
 	reducedMotion: boolean;
 	small: boolean;

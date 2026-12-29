@@ -1,6 +1,6 @@
 # UXS-011 — The Model view
 
-> **Status** · Draft v0.6 · 2026-12-29  
+> **Status** · Draft v0.9 · 2026-12-29  
 > **Visual fidelity** · Verified against prototype (the built page, screenshots at 1440 and 390 wide, drawn by a
 > software renderer; no phone)  
 > **IA anchor** · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
@@ -29,8 +29,8 @@ screen as the picture, that the picture is a reconstruction and how sure each pa
 
 In scope · the model page at `/atlas/asset/{id}/model`: head, stage, camera row, part card,
 a short account and the line to the sources; the sources page at `/atlas/asset/{id}/model/sources`; the Model tab of the
-entry panel (with UXS-002).  
-Non-goals · the craft itself, which is content; views beyond the craft and its parts.  
+entry panel (with UXS-002); the craft taken apart at `/atlas/asset/{id}/model/apart`; its size at `/atlas/asset/{id}/model/size`; how it works at `/atlas/asset/{id}/model/how`.  
+Non-goals · the craft itself, which is content.  
 Boundary note · What the camera does, when the viewer is fetched and what it costs belong in RFC-021.
 
 ## Theme
@@ -89,6 +89,47 @@ wide (900px and up)                         narrow
 | Sources page | a 72-character column: the way back to the model, the heading, the craft's name, the review line, the counts of how parts are known, the numbered list with each entry's link to the source itself, colours and finishes, the cite block |
 | Entry linked to | the list entry a card's link names stands below the site's head, on `--row-on` with an `--accent` outline |
 
+## Take it apart
+
+A view of its own, for a craft whose model says how it comes apart. A line of two words under the title, the craft
+and this view, leads from one to the other; the open one is underlined with `--accent`. The head holds the craft's
+name and one line saying that the order and the directions are the drawing's own. The stage is the craft's, with its
+part card beside it or above the bottom bar.
+
+| Region | Rule |
+|---|---|
+| Line of controls | under the stage: the shared player, its line marked where each stage of the pull begins; no play button where motion is reduced |
+| Layouts | two words, "Pulled apart" and "Laid out", the chosen one underlined; no boxed buttons |
+| Frame | the craft fills the stage at every step of the pull; on an upright screen it is turned a little towards an end |
+| Laid out | the page runs down: each system under its name, in groups of like size, each group at a scale of its own with a scale bar; a part's name on hover and focus, its card on a press, over the parts so that none moves |
+| Moving | with motion the pull runs once by itself over 11 seconds; with reduced motion nothing moves until asked, and then at once |
+
+## Size
+
+A drawing on the stage's ground, with no 3D engine and no script needed. The craft is a flat light outline, traced
+by the build from the model's own shapes; beside it stand things of known size in a dimmer ink, all to one scale, each
+under its name. The person for scale is a diver standing with a pair of fins. Under the drawing: what is inside, to
+the same scale, and where each size comes from, folded.
+
+| Width | Rule |
+|---|---|
+| 900px and up | each name stands on the drawing |
+| Narrower | numbers stand on the drawing, and the names are the numbered list under it |
+
+## How it works
+
+The craft at work, step by step, on the stage. At each step its shells thin or open, the liquids stand at their levels,
+iron shot falls and bubbles rise, and the cut wall of the sphere is filled so that its thickness reads. Every sentence
+is beside the stage with its sources folded; the drawing is called a diagram where it draws liquids.
+
+| Region | Rule |
+|---|---|
+| Words | 900px and up: a 22rem column beside the stage, scrolling inside; narrower: under the stage |
+| Line of steps | under the stage: the shared player with a mark for each step and no play button |
+| Depth | a thin upright line at the stage's right edge, with a figure only where the sources give one |
+| Moving | levels, shot and bubbles move while the view is on screen; with reduced motion each step stands at its end |
+| With no model drawn | every step in words, one under another |
+
 ## Component states
 
 | State | Appearance |
@@ -140,6 +181,9 @@ not drawn says so and why. The close button is 44px square at the top corner.
 
 ## Changelog
 
+- v0.9 · 2026-12-29 · The view of how a craft works, on a page of its own.
+- v0.8 · 2026-12-29 · The view of how big a craft is, on a page of its own.
+- v0.7 · 2026-12-29 · The view that takes the craft apart, on a page of its own.
 - v0.6 · 2026-12-29 · The owner's decision: a reader is offered no colouring by confidence; each part's card says
   its confidence. It is a writer's tool, as the parts list is.
 - v0.5 · 2026-12-29 · The owner's decision: the colours and finishes and the counts move to the sources page; the

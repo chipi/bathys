@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { entryAddress } from '#lib/address.ts';
 import { content } from '#lib/server/content.ts';
-import { modelOf, modelView, publishedModels } from '#lib/server/models.ts';
+import { modelOf, modelView, publishedModels, viewLinks } from '#lib/server/models.ts';
 import { shareImage } from '#lib/server/share.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
@@ -19,6 +19,7 @@ export const load: PageServerLoad = ({ params }) => {
 	const view = modelView(found);
 	return {
 		view,
+		views: viewLinks(found, 'craft'),
 		entry: { name: entry.name, href: entryAddress('asset', entry.id) },
 		share: shareImage(view.fullName, view.stillId)
 	};

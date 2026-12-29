@@ -244,6 +244,127 @@
         }
       }
     },
+    "how": {"type": "object", "required": ["title", "line", "note", "full_depth_ft", "liquid_note", "diagram", "steps"], "additionalProperties": false, "properties": {"title": {"$ref": "bathys:common#/$defs/text"}, "line": {"$ref": "bathys:common#/$defs/text"}, "note": {"$ref": "bathys:common#/$defs/text"}, "full_depth_ft": {"type": "number", "exclusiveMinimum": 0}, "liquid_note": {"$ref": "bathys:common#/$defs/text"}, "diagram": {"type": "object", "required": ["cut", "sections", "section_colour", "tanks", "gas", "sea", "flood", "shot", "held", "bubbles", "ghost", "floor_point_y"], "additionalProperties": false, "properties": {"cut": {"type": "object", "additionalProperties": {"type": "object", "required": ["normal", "at"], "additionalProperties": false, "properties": {"normal": {"$ref": "#/$defs/point"}, "at": {"type": "number"}}}}, "sections": {"type": "array", "items": {"oneOf": [{"type": "object", "required": ["type", "parts"], "additionalProperties": false, "properties": {"type": {"const": "shell_slices"}, "parts": {"$ref": "bathys:model#/$defs/ids"}}}, {"type": "object", "required": ["type", "body", "ends", "wall"], "additionalProperties": false, "properties": {"type": {"const": "hull"}, "body": {"$ref": "bathys:common#/$defs/slug"}, "ends": {"type": "array", "items": {"$ref": "bathys:common#/$defs/slug"}, "minItems": 2, "maxItems": 2}, "wall": {"type": "number", "exclusiveMinimum": 0}}}, {"type": "object", "required": ["type", "parts", "wall"], "additionalProperties": false, "properties": {"type": {"const": "walls"}, "parts": {"$ref": "bathys:model#/$defs/ids"}, "wall": {"type": "number", "exclusiveMinimum": 0}}}]}}, "section_colour": {"$ref": "#/$defs/colour"}, "tanks": {"type": "object", "required": ["from", "to", "walls", "walls_within"], "additionalProperties": false, "properties": {"from": {"type": "number"}, "to": {"type": "number"}, "walls": {"$ref": "bathys:common#/$defs/slug"}, "walls_within": {"$ref": "#/$defs/span"}}}, "gas": {"type": "object", "required": ["colour", "opacity", "radius", "rest", "released"], "additionalProperties": false, "properties": {"colour": {"$ref": "#/$defs/colour"}, "opacity": {"type": "number", "exclusiveMinimum": 0}, "radius": {"type": "number", "exclusiveMinimum": 0}, "rest": {"type": "number"}, "released": {"type": "number"}}}, "sea": {"type": "object", "required": ["colour", "opacity", "radius", "rest", "rising"], "additionalProperties": false, "properties": {"colour": {"$ref": "#/$defs/colour"}, "opacity": {"type": "number", "exclusiveMinimum": 0}, "radius": {"type": "number", "exclusiveMinimum": 0}, "rest": {"type": "number"}, "rising": {"type": "number"}}}, "flood": {"type": "object", "required": ["colour", "opacity", "parts", "trunk", "empty", "full"], "additionalProperties": false, "properties": {"colour": {"$ref": "#/$defs/colour"}, "opacity": {"type": "number", "exclusiveMinimum": 0}, "parts": {"$ref": "#/$defs/ids"}, "trunk": {"$ref": "bathys:common#/$defs/slug"}, "empty": {"type": "number"}, "full": {"type": "number"}}}, "shot": {"type": "object", "required": ["outlets", "count", "size", "fall"], "additionalProperties": false, "properties": {"outlets": {"$ref": "#/$defs/ids"}, "count": {"type": "integer", "minimum": 1, "maximum": 2000}, "size": {"type": "number", "exclusiveMinimum": 0}, "fall": {"type": "number", "exclusiveMinimum": 0}}}, "held": {"type": "object", "required": ["tubs", "radius", "height"], "additionalProperties": false, "properties": {"tubs": {"$ref": "#/$defs/ids"}, "radius": {"type": "number", "exclusiveMinimum": 0}, "height": {"type": "number", "exclusiveMinimum": 0}}}, "bubbles": {"type": "object", "required": ["from", "count", "size", "rise"], "additionalProperties": false, "properties": {"from": {"$ref": "bathys:common#/$defs/slug"}, "count": {"type": "integer", "minimum": 1, "maximum": 200}, "size": {"type": "number", "exclusiveMinimum": 0}, "rise": {"type": "number", "exclusiveMinimum": 0}}}, "ghost": {"type": "object", "additionalProperties": {"$ref": "#/$defs/ids"}}, "floor_point_y": {"type": "object", "required": ["rest", "shot"], "additionalProperties": false, "properties": {"rest": {"type": "number"}, "shot": {"type": "number"}}}}}, "steps": {"type": "array", "items": {"type": "object", "required": ["title", "text", "view", "show", "depth_ft"], "additionalProperties": false, "properties": {"title": {"$ref": "bathys:common#/$defs/text"}, "text": {"type": "array", "items": {"type": "object", "required": ["text", "citations"], "additionalProperties": false, "properties": {"text": {"$ref": "bathys:common#/$defs/text"}, "citations": {"$ref": "#/$defs/citations"}}}, "minItems": 1}, "view": {"type": "object", "required": ["dir"], "additionalProperties": false, "properties": {"dir": {"$ref": "#/$defs/point"}, "only": {"$ref": "#/$defs/ids"}, "expand": {"type": "number"}}}, "show": {"type": "array", "items": {"$ref": "bathys:common#/$defs/text"}}, "depth_ft": {"type": "number", "minimum": 0}, "highlight": {"$ref": "bathys:common#/$defs/slug"}, "label": {"$ref": "bathys:common#/$defs/text"}, "note": {"$ref": "bathys:common#/$defs/text"}, "note_citations": {"$ref": "#/$defs/citations"}, "times": {"type": "array", "items": {"type": "object", "required": ["time", "what", "citations"], "additionalProperties": false, "properties": {"time": {"$ref": "bathys:common#/$defs/text"}, "what": {"$ref": "bathys:common#/$defs/text"}, "citations": {"$ref": "#/$defs/citations"}}}}, "source_line": {"$ref": "bathys:common#/$defs/text"}}}, "minItems": 1}}},
+    "size": {
+      "type": "object",
+      "required": ["title", "line", "note", "frame", "turn", "leave_out", "centre_labels", "ground", "shapes",
+        "things", "notes", "inset"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "$ref": "bathys:common#/$defs/text" },
+        "line": { "$ref": "bathys:common#/$defs/text" },
+        "note": { "$ref": "bathys:common#/$defs/text" },
+        "frame": {
+          "type": "object",
+          "required": ["x", "y"],
+          "additionalProperties": false,
+          "properties": { "x": { "$ref": "#/$defs/span" }, "y": { "$ref": "#/$defs/span" } }
+        },
+        "turn": { "type": "number" },
+        "leave_out": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"}, "uniqueItems": true },
+        "centre_labels": { "type": "boolean" },
+        "ground": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["x", "y"],
+            "additionalProperties": false,
+            "properties": { "x": { "$ref": "#/$defs/span" }, "y": { "type": "number" } }
+          }
+        },
+        "shapes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["ink", "z"],
+            "additionalProperties": false,
+            "properties": {
+              "ink": { "enum": ["ink", "dark"] },
+              "z": { "type": "number" },
+              "path": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [{ "enum": ["M", "L", "Q", "C"] }],
+                  "items": { "type": "number" },
+                  "minItems": 3
+                }
+              },
+              "circle": { "$ref": "#/$defs/point" }
+            }
+          }
+        },
+        "things": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "at", "length_m"],
+            "additionalProperties": false,
+            "properties": {
+              "label": { "$ref": "bathys:common#/$defs/text" },
+              "at": { "$ref": "#/$defs/span" },
+              "length_m": { "type": "number", "exclusiveMinimum": 0 },
+              "citations": { "$ref": "#/$defs/citations" },
+              "convention": { "$ref": "bathys:common#/$defs/text" }
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text", "at"],
+            "additionalProperties": false,
+            "properties": { "text": { "$ref": "bathys:common#/$defs/text" }, "at": { "$ref": "#/$defs/span" } }
+          }
+        },
+        "inset": {
+          "type": "object",
+          "required": ["aria", "view_box", "svg", "text"],
+          "additionalProperties": false,
+          "properties": {
+            "aria": { "type": "string" },
+            "view_box": { "type": "string" },
+            "svg": { "type": "string" },
+            "text": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["text", "citations"],
+                "additionalProperties": false,
+                "properties": {
+                  "text": { "$ref": "bathys:common#/$defs/text" },
+                  "citations": { "$ref": "#/$defs/citations" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "apart": {
+      "type": "object",
+      "required": ["title", "line", "note", "stages", "view", "carriers", "rows", "inner"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "$ref": "bathys:common#/$defs/text" },
+        "line": { "$ref": "bathys:common#/$defs/text" },
+        "note": { "$ref": "bathys:common#/$defs/text" },
+        "stages": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"}, "minItems": 1 },
+        "view": { "$ref": "#/$defs/point" },
+        "carriers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["offset", "order"],
+            "additionalProperties": false,
+            "properties": { "offset": { "$ref": "#/$defs/point" }, "order": { "type": "integer", "minimum": 1 } }
+          }
+        },
+        "rows": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"}, "minItems": 1, "uniqueItems": true },
+        "inner": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"}, "uniqueItems": true }
+      }
+    },
     "principal": {
       "type": "array",
       "items": { "$ref": "bathys:common#/$defs/slug" },
@@ -288,6 +409,18 @@
           "size_text": { "$ref": "bathys:common#/$defs/text" },
           "invented": { "type": "array", "items": {"$ref": "bathys:common#/$defs/text"} },
           "modelled": { "type": "boolean" },
+          "cut": { "$ref": "bathys:common#/$defs/text" },
+          "explode": {
+            "type": "object",
+            "required": ["offset", "order"],
+            "additionalProperties": false,
+            "properties": {
+              "offset": { "$ref": "#/$defs/point" },
+              "order": { "type": "integer", "minimum": 1 },
+              "mirror_z": { "type": "boolean" },
+              "follows": { "$ref": "bathys:common#/$defs/text" }
+            }
+          },
           "reason": { "$ref": "bathys:common#/$defs/text" },
           "shape": {
             "enum": [

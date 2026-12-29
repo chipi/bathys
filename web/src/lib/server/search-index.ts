@@ -7,6 +7,9 @@ import {
 	entryAddress,
 	featureAddress,
 	modelAddress,
+	modelApartAddress,
+	modelHowAddress,
+	modelSizeAddress,
 	modelSourcesAddress,
 	figureAddress,
 	sectionAddress,
@@ -44,7 +47,7 @@ import {
 } from './editorial';
 import { files } from './files';
 import { glossary } from './glossary';
-import { publishedModels } from './models';
+import { apartModels, howModels, publishedModels, sizeModels } from './models';
 import { publishedFigures, type FigureFile } from './interactive';
 import { parseInline } from './refs';
 
@@ -295,6 +298,38 @@ function modelDocuments(): Document[] {
 	}));
 }
 
+function modelApartDocuments(): Document[] {
+	return apartModels().map((found) => ({
+		g: 'page',
+		t: model.apart.listName(found.full_name),
+		l: found.apart!.line,
+		h: modelApartAddress(found.id),
+		passages: text(found.apart!.note)
+	}));
+}
+
+function modelHowDocuments(): Document[] {
+	return howModels().map((found) => ({
+		g: 'page',
+		t: model.howView.listName(found.full_name),
+		l: found.how!.line,
+		h: modelHowAddress(found.id),
+		passages: text(
+			...found.how!.steps.flatMap((step) => [`${step.title}.`, ...step.text.map((t) => t.text)])
+		)
+	}));
+}
+
+function modelSizeDocuments(): Document[] {
+	return sizeModels().map((found) => ({
+		g: 'page',
+		t: model.sizeView.listName(found.full_name),
+		l: found.size!.line,
+		h: modelSizeAddress(found.id),
+		passages: text(found.size!.note)
+	}));
+}
+
 // Every page a reader can reach is in the search, so a model's sources are too, by their title.
 function modelSourceDocuments(): Document[] {
 	return publishedModels().map((found) => ({
@@ -362,6 +397,9 @@ export function documents(): Document[] {
 		...entryDocuments(),
 		...featureDocuments(),
 		...modelDocuments(),
+		...modelApartDocuments(),
+		...modelSizeDocuments(),
+		...modelHowDocuments(),
 		...modelSourceDocuments(),
 		...storyDocuments(),
 		...sectionDocuments(),

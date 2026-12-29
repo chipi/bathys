@@ -1,8 +1,21 @@
 // The craft models of the content, and what their pages, panel tabs and data files take from them.
-import { modelAddress } from '#lib/address.ts';
+import {
+	modelAddress,
+	modelApartAddress,
+	modelHowAddress,
+	modelSizeAddress
+} from '#lib/address.ts';
+import { model as words } from '#lib/strings/model.ts';
 import { citer } from '#lib/model/cite.ts';
 import { sizeWords } from '#lib/model/sizes.ts';
-import type { Confidence, ModelFile, PartView, SceneData, Source } from '#lib/model/types.ts';
+import type {
+	Apart,
+	Confidence,
+	ModelFile,
+	PartView,
+	SceneData,
+	Source
+} from '#lib/model/types.ts';
 import { files } from './files';
 import { picture } from './media';
 import { release } from './release';
@@ -58,8 +71,58 @@ const PARTS_OF_A_SCENE = [
 	'paint_targets',
 	'finish_zones',
 	'lamp',
-	'count'
+	'count',
+	'explode',
+	'cut'
 ] as const;
+
+function apartOf({ apart, parts }: ModelFile): Apart | undefined {
+	if (!apart) return undefined;
+	const { rows, inner, ...rest } = apart;
+	const drawn = parts.filter((part) => part.modelled && part.shape !== 'paint');
+	const of = (system: string) => drawn.filter((part) => part.system === system).map(({ id }) => id);
+	return {
+		...rest,
+		rows: rows.map((name) => ({ name, ids: of(name) })),
+		unguided: inner.flatMap(of)
+	};
+}
+
+// The drawing takes where each step looks and what it shows; its words stay on the page.
+function howOf({ how }: ModelFile) {
+	if (!how) return undefined;
+	const steps = how.steps.map(({ view, show, depth_ft, highlight }) => ({
+		view,
+		show,
+		depth_ft,
+		highlight
+	}));
+	return { steps, diagram: how.diagram, full_depth_ft: how.full_depth_ft };
+}
+
+export const howModels = () => publishedModels().filter((found) => found.how);
+
+/** The models that say how they come apart. */
+export const apartModels = () => publishedModels().filter((found) => found.apart);
+
+/** The models with a drawing of how big they are. */
+export const sizeModels = () => publishedModels().filter((found) => found.size);
+
+export type ViewName = 'craft' | 'apart' | 'how' | 'size';
+
+/** The line of views under a model's title: none where the craft is all there is. */
+export function viewLinks(found: ModelFile, open: ViewName) {
+	const views: [ViewName, string | false][] = [
+		['craft', modelAddress(found.id)],
+		['apart', !!found.apart && modelApartAddress(found.id)],
+		['how', !!found.how && modelHowAddress(found.id)],
+		['size', !!found.size && modelSizeAddress(found.id)]
+	];
+	const links = views.flatMap(([name, href]) =>
+		href ? [{ label: words.views[name], href, open: name === open }] : []
+	);
+	return links.length > 1 ? links : [];
+}
 
 export function sceneData(model: ModelFile): SceneData {
 	const { overall_box, floor_y, contact_shadow, colours, presets, shells, halves } = model;
@@ -88,7 +151,9 @@ export function sceneData(model: ModelFile): SceneData {
 		finishes,
 		paint_schemes,
 		decals,
-		parts
+		parts,
+		apart: apartOf(model),
+		how: howOf(model)
 	};
 }
 

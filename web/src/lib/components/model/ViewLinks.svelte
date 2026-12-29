@@ -1,0 +1,28 @@
+<!-- The views of one craft, as a row of words with a line under the one that is open. -->
+<script lang="ts">
+	import { model as words } from '#lib/strings/model.ts';
+
+	let { links }: { links: { label: string; href: string; open: boolean }[] } = $props();
+</script>
+
+{#if links.length}
+	<nav class="mv-views" aria-label={words.views.label}>
+		{#each links as one (one.href)}
+			{#if one.open}<span aria-current="page">{one.label}</span>{:else}<a href={one.href}
+					>{one.label}</a
+				>{/if}
+		{/each}
+	</nav>
+{/if}
+
+<style>
+	.mv-views {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 20px;
+		margin-block: 0 8px;
+	}
+	span {
+		border-block-end: 2px solid var(--accent);
+	}
+</style>
