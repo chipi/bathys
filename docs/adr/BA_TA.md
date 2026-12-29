@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.65 · 2026-12-29  
+> **Status** · v0.66 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -241,7 +241,8 @@ RFC-008).
 ### craft-model
 
 The Model view of a research asset (ADR-024): a craft reconstructed from its sources, at
-`/atlas/asset/{id}/model`. The page is prerendered with a still, the account of the model and its sources; its
+`/atlas/asset/{id}/model`. The page is prerendered with a still and the account of the model; its sources are a prerendered page of their own,
+`/atlas/asset/{id}/model/sources`; its
 geometry data is a second prerendered file, `/model/{id}.json`. V1 holds three craft models, the Trieste, the JIM
 suit and DEEPSEA CHALLENGER, each with all six views; others come after V1. The viewer, `web/src/lib/model/scene/`, draws it
 with Three.js, is reached by a dynamic import from the stage alone and reads data only: no craft's name or part is
@@ -2010,7 +2011,7 @@ used.
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
-| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.4 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
+| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.5 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
 
 ### Questions closed by a part of the build or a test
 
@@ -2074,6 +2075,7 @@ RFC row here.
 
 ## Changelog
 
+- v0.66 · 2026-12-29 · §components/craft-model: a model's sources are a page of their own. `map`: RFC-021 v0.5.
 - v0.65 · 2026-12-29 · ADR-024: §components/craft-model and its row in §components/web-app; §contracts/curated-files:
   the craft model file, the asset's `model` field and `model` among the written kinds; §stack: Three.js;
   §constraints/performance-gate: a model page's limits; the walk-around models that wait for after V1 are those of

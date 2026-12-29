@@ -1,6 +1,6 @@
 # UXS-011 — The Model view
 
-> **Status** · Draft v0.3 · 2026-12-29  
+> **Status** · Draft v0.4 · 2026-12-29  
 > **Visual fidelity** · Verified against prototype (the built page, screenshots at 1440 and 390 wide, drawn by a
 > software renderer; no phone)  
 > **IA anchor** · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
@@ -19,14 +19,17 @@ screen as the picture, that the picture is a reconstruction and how sure each pa
 - A part is met on the craft, and its card says what it is, how sure that is and where it comes from. There is no
   list of parts: the owner keeps it as a tool of the model's writing, not of its reading.
 - With no model drawn, the page still says what the model is: a still picture, the craft's main parts in words,
-  its account and its sources.
+  its account and a line to its sources.
+- Sources are supporting matter: the model page says how many there are, in one quiet line, and lists them on a
+  page of their own.
 - The stage does not change when the model starts: the still is the first view on the same ground.
 - The furniture is quiet: one row of camera buttons under the stage, one card beside it.
 
 ## Scope
 
 In scope · the model page at `/atlas/asset/{id}/model`: head, stage, camera row, confidence legend, part card,
-about and sources; the Model tab of the entry panel (with UXS-002).  
+about and the line to the sources; the sources page at `/atlas/asset/{id}/model/sources`; the Model tab of the
+entry panel (with UXS-002).  
 Non-goals · the craft itself, which is content; views beyond the craft and its parts.  
 Boundary note · What the camera does, when the viewer is fetched and what it costs belong in RFC-021.
 
@@ -68,7 +71,7 @@ wide (900px and up)                         narrow
 +----------------------+-----------+        | line, keys,      |
 | line, keys, camera buttons, tint |        | buttons          |
 | legend (tint on)                 |        +------------------+
-| about, sources                   |        | about, sources   |
+| about, the line to the sources   |        | about, the line  |
 +----------------------------------+        +------------------+
                                              part card: a sheet
                                              above the bottom bar
@@ -82,7 +85,10 @@ wide (900px and up)                         narrow
 | The main parts | under the stage while no model is drawn: a heading, then each part's name over its one line, a dozen at most, in a measure of 72 characters |
 | Keys line | under the stage's line, small and muted: how the arrow keys, Home, End and Escape work |
 | Part card | wide: 21rem beside the stage, which narrows for it; narrow: fixed above the bottom bar, at most 40% of the height, scrolling inside |
-| About, sources | a text measure of 72 characters |
+| About | a text measure of 72 characters |
+| Line to the sources | where the list stood: "Sources (n)" in the stamp face, small and muted, a link; nothing else |
+| Sources page | a 72-character column: the way back to the model, the heading, the craft's name, the review line, the numbered list with each entry's link to the source itself, the cite block |
+| Entry linked to | the list entry a card's link names stands below the site's head, on `--row-on` with an `--accent` outline |
 
 ## Component states
 
@@ -104,7 +110,9 @@ it.
 ## The part card
 
 The part's name, what it does, "our reading of the photographs" where that is so, then a table (confidence, size,
-count, material, finish, what it is part of, what it is made with) and "Sources and accuracy", open. A part that is
+count, material, finish, what it is part of, what it is made with) and "Sources and accuracy", open. A source is
+named by its short name and pages, no more, and each name is a link to its entry on the sources page, in a new tab,
+so that the model keeps its view. A part that is
 not drawn says so and why. The close button is 44px square at the top corner.
 
 ## Accessibility
@@ -124,11 +132,16 @@ not drawn says so and why. The close button is 44px square at the top corner.
 - [ ] A reader's page holds no list of parts.
 - [ ] Every part is reached from the keyboard and read out, and Escape returns to the stage.
 - [ ] Every confidence colour has its word beside it.
-- [ ] A browser without WebGL 2 shows the still, the line, the main parts, the account of the model and the sources.
+- [ ] A browser without WebGL 2 shows the still, the line, the main parts, the account of the model and the line to
+  the sources.
+- [ ] The model page holds no list of sources; the sources page holds every one, with scripts off too.
+- [ ] A source opened from a card leaves the card, the camera and the tint as they were.
 - [ ] The ground and the craft's place do not change when the model starts.
 
 ## Changelog
 
+- v0.4 · 2026-12-29 · The owner's decision: the list of sources leaves the model page for a page of its own. One
+  line links to it; a card's source names link to their entries, in a new tab, and drop the note of what was taken.
 - v0.3 · 2026-12-29 · The still is the first view on the stage's own ground, so that nothing jumps when the model
   starts; the narrow stage keeps one height. With no model drawn, the craft's main parts are named in words.
 - v0.2 · 2026-12-29 · The owner's decision: the page has no list of parts; it is a writer's tool behind a build

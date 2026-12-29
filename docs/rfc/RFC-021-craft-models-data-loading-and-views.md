@@ -1,6 +1,6 @@
 # RFC-021 — Craft models: how they are stored, loaded and drawn
 
-> **Status** · Draft v0.4  
+> **Status** · Draft v0.5  
 > **TA anchor** · TA §components/craft-model · TA §contracts/curated-files · TA §constraints/performance-gate ·
 > TA §constraints/webgl2-with-fallback  
 > **Related** · [ADR-024](../adr/ADR-024-craft-models-are-a-view-on-the-atlas-asset.md),
@@ -21,13 +21,13 @@ graphics card gets, how large and how fast it may be, and in which order further
 
 A reader on a phone opens the Trieste, turns her over, presses a part and reads what it is and how that is known.
 A reader with a keyboard or a screen reader steps through the parts on the stage. A reader without WebGL 2, or with
-scripts off, reads what the model is, what of it is invented and its sources under a still picture. A writer adds a
+scripts off, reads what the model is and what of it is invented under a still picture, a link from its sources. A writer adds a
 craft without changing code.
 
 ## Goals
 
 - One file per craft, checked by a schema and by the content check, holding nothing a page does not render.
-- The disclosure and the sources are in the prerendered page.
+- The disclosure is in the prerendered page, and the sources are prerendered one link from it.
 - Every part is reached without a pointer.
 - No page but a model page fetches the 3D code.
 - A new craft needs no change of code.
@@ -45,7 +45,8 @@ their shapes and positions, its finishes and its colours. The shapes are paramet
 (turned profiles, lofted hulls, boxes, tubes, rings), so no mesh file is stored or fetched.
 
 **The page.** `/atlas/asset/{id}/model` is prerendered with the title, the disclosure, a still of the model, the
-account of the model with its counts by confidence, the finishes and the sources. It lists no parts: a reader meets
+account of the model with its counts by confidence, the finishes and one line to the sources, which are listed on a
+prerendered page of their own, `/atlas/asset/{id}/model/sources`, under the same release rule. It lists no parts: a reader meets
 a part by choosing it on the craft. The stage takes the keyboard, the arrow keys step through the parts in the order
 of their systems, and each part's card is read out. The geometry data is a second prerendered file,
 `/model/{id}.json`, fetched only when the scene starts; the viewer is reached by a dynamic import from the stage

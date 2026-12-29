@@ -1,6 +1,6 @@
 # BA_IA — UX reference
 
-> **Status** · v0.31 · 2026-12-29  
+> **Status** · v0.32 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-02 Project Concept, BA-05 Design System, the owner's decisions, the mock-up (`web/mockup/`)  
 > **Visual fidelity** · Verified against prototype (the mock-up's pages, shell code and stylesheets, read as code).
@@ -275,6 +275,7 @@ design flavours and is not part of the product.
 | An event | `/atlas/event/{id}` | `event.html` | D3, D6, D33. All events share one page filled in the browser, with a share picture per event, which Bathys's own extension makes, not built (D79, ADR-013) |
 | A feature article | `/atlas/{kind}/{id}/story` | `migration.html?id=sardine-run` | D3 |
 | The Model view of a research asset | `/atlas/asset/{id}/model` | not in the mock-up | Built; only for an asset with a craft model (ADR-024) |
+| The sources of a craft model | `/atlas/asset/{id}/model/sources`, with `#src-{source}` for one | not in the mock-up | Built; linked from the Model view |
 | A craft model's data | `/model/{id}.json` | not in the mock-up | Built; fetched by the Model view alone |
 | Every feature article | `/atlas/articles` | not in the mock-up | Built. No Atlas kind is `articles` |
 | Science | `/science`, with `#` for a zone | `science.html#sunlit` | `/science` locked; fragments as built |
@@ -412,7 +413,7 @@ every row.
 | globe | atlas (the panel over the Globe), pulse (an event's page) | the bar, home, pulse (event page), science | PRD-001 | UXS-004 |
 | pulse | atlas (events, places), globe | the bar, home, science, globe | PRD-002 | UXS-005 |
 | stories | atlas (places, species, feature articles, the list of every feature article) | the bar, home | PRD-003 | UXS-006 |
-| atlas | globe, pulse, atlas (linked entries, articles, the list of every feature article, an asset's Model view) | every surface, and search | PRD-004 | UXS-001, UXS-002, UXS-010, UXS-011 |
+| atlas | globe, pulse, atlas (linked entries, articles, the list of every feature article, an asset's Model view, and from it the model's sources) | every surface, and search | PRD-004 | UXS-001, UXS-002, UXS-010, UXS-011 |
 | science | atlas, globe, pulse | the bar (More on a phone), home, data views, atlas entries, the Lens on any page | PRD-005 | UXS-007 |
 | lab (after V1) | none | none in V1; its instruments are inside science | PRD-006 | UXS-008 |
 | contents | every science article, story, feature article, Atlas entry and reference page | the not-found page, search | none | UXS-010 |
@@ -550,6 +551,7 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
+- v0.32 · 2026-12-29 · A craft model's sources on a page of their own: §url-structure and §surface-map.
 - v0.31 · 2026-12-29 · The Model view of a research asset (ADR-024): §surfaces/atlas, §url-structure and §surface-map.
 - v0.30 · 2026-12-28 · §state-persistence: the one choice stops fault reports too (ADR-023).
 - v0.29 · 2026-12-28 · §surfaces/science: the landing's introduction is a reviewed record of the content (UXS-007).
