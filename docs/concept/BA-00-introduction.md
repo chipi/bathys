@@ -1560,17 +1560,17 @@ All CSS uses `min-width` breakpoints. All layouts begin as
 single-column. Performance targets use mobile as the primary
 metric. See BA-04 §21.4 (OQ-02), BA-05 §9.
 
-**Model view**
-The view of a research asset's Atlas entry that shows its craft model,
-at the entry's address with `/model` at the end. An entry without a
-craft model has no Model view.
-
 **Mock-up**
 The clickable mock-up of the surfaces in `web/mockup/`, with its
 review rounds on the progress page. It is the reference for every
 screen, and V1 is everything it shows (owner, 2026-12-24), apart from
 what a later answer moves out or holds back (see: V1). The
 visual contracts are verified against it; BA-05 is not yet.
+
+**Model view**
+The view of a research asset's Atlas entry that shows its craft model,
+at the entry's address with `/model` at the end. An entry without a
+craft model has no Model view.
 
 **Monsoon**
 A wind that turns round with the seasons, blowing from one side for
