@@ -24,79 +24,71 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 </script>
 
 <div class="lu" style="--widest:{widest}; --others:{craft.length}">
-	<label class="lu-switch">
-		<input type="checkbox" />
-		<span>{text.stacked}</span>
-	</label>
-	<!-- The frame scrolls, on a narrow screen with the switch on, and must be reachable by keys. -->
-	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-	<div class="lu-frame" role="region" aria-label={text.list} tabindex="0">
-		<ul role="list">
-			{#each craft as one, k (one.id)}
-				<li style="--w:{one.width}; --h:{one.height}; --small-first:{craft.length - k}">
-					<a class="lu-craft" href={one.href} aria-label="{text.model}: {one.name}">
-						<span class="lu-shape">
-							<svg viewBox={one.viewBox} role="img" aria-label={text.outline(one.name)}>
-								<path d={one.outline} fill-rule="evenodd" />
-							</svg>
-							{#if one.picture}
-								<img
-									{...imageAttrs(one.picture.src, '(min-width: 900px) 700px, 600px')}
-									src={one.picture.src}
-									alt={one.picture.alt}
-									loading="lazy"
-									{@attach arrived}
-								/>
-							{/if}
-						</span>
-					</a>
-					<div class="lu-words">
-						<h2>{one.name}</h2>
-						<dl>
-							{#if one.length}
-								<div>
-									<dt class="vh">{one.length.measure}</dt>
-									<dd>{text.metres(one.length.metres)} {one.length.measure}</dd>
-								</div>
-							{/if}
-							{#if one.year}
-								<div>
-									<dt>{text.year}</dt>
-									<dd>{one.year}</dd>
-								</div>
-							{/if}
-							{#if one.depth}
-								<div>
-									<dt>{text.reached}</dt>
-									<dd>
-										{text.metres(one.depth.metres)}{#if one.depth.note}<span class="lu-note"
-												>{one.depth.note}</span
-											>{/if}
-									</dd>
-								</div>
-							{/if}
-						</dl>
-						<a class="lu-to" href={one.href} tabindex="-1"
-							>{text.model}<span class="vh">: {one.name}</span></a
-						>
-					</div>
-				</li>
-			{/each}
-			<li class="lu-diver" style="--w:{DIVER.width}; --h:{DIVER.height}; --small-first:0">
-				<div class="lu-craft">
+	<ul role="list" aria-label={text.list}>
+		{#each craft as one (one.id)}
+			<li class={[one.width < widest / 4 && 'lu-narrow']} style="--w:{one.width}; --h:{one.height}">
+				<a class="lu-craft" href={one.href} aria-label="{text.model}: {one.name}">
 					<span class="lu-shape">
-						<svg viewBox={DIVER.viewBox} role="img" aria-label={text.diver}>
-							<path d={DIVER.path} />
+						<svg viewBox={one.viewBox} role="img" aria-label={text.outline(one.name)}>
+							<path d={one.outline} fill-rule="evenodd" />
 						</svg>
+						{#if one.picture}
+							<img
+								{...imageAttrs(one.picture.src, '(min-width: 900px) 700px, 600px')}
+								src={one.picture.src}
+								alt={one.picture.alt}
+								loading="lazy"
+								{@attach arrived}
+							/>
+						{/if}
 					</span>
-				</div>
+				</a>
 				<div class="lu-words">
-					<h2>{text.diver}</h2>
-					<p>{text.diverNote}</p>
+					<h2>{one.name}</h2>
+					<dl>
+						{#if one.length}
+							<div>
+								<dt class="vh">{one.length.measure}</dt>
+								<dd>{text.metres(one.length.metres)} {one.length.measure}</dd>
+							</div>
+						{/if}
+						{#if one.year}
+							<div>
+								<dt>{text.year}</dt>
+								<dd>{one.year}</dd>
+							</div>
+						{/if}
+						{#if one.depth}
+							<div>
+								<dt>{text.reached}</dt>
+								<dd>
+									{text.metres(one.depth.metres)}{#if one.depth.note}<span class="lu-note"
+											>{one.depth.note}</span
+										>{/if}
+								</dd>
+							</div>
+						{/if}
+					</dl>
+					<a class="lu-to" href={one.href} tabindex="-1"
+						>{text.model}<span class="vh">: {one.name}</span></a
+					>
 				</div>
 			</li>
-		</ul>
-	</div>
+		{/each}
+		<li class="lu-narrow" style="--w:{DIVER.width}; --h:{DIVER.height}">
+			<div class="lu-craft">
+				<span class="lu-shape">
+					<svg viewBox={DIVER.viewBox} role="img" aria-label={text.diver}>
+						<path d={DIVER.path} />
+					</svg>
+				</span>
+			</div>
+			<div class="lu-words">
+				<h2>{text.diver}</h2>
+				<p>{text.diverNote}</p>
+			</div>
+		</li>
+	</ul>
 	<p class="lu-scale" style="--bar:{bar}">
 		<span class="lu-bar" aria-hidden="true"></span>
 		<span>{text.scale}: {text.metres(bar)}</span>
@@ -189,7 +181,7 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 		}
 	}
 	.lu-words {
-		/* What is hidden from the eye stays inside the frame that scrolls. */
+		/* What is hidden from the eye stays inside its own column. */
 		position: relative;
 		justify-self: center;
 		inline-size: var(--column);
@@ -246,59 +238,47 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 		border: 1px solid currentcolor;
 		border-block-start: 0;
 	}
-	.lu-switch {
-		display: none;
-	}
-	/* Narrow: the row, from the small end, scrolling inside its own frame; or one under another at
-	   one scale. */
+	/* Narrow: one under another at one scale. A slim craft has its words beside it. */
 	@media (max-width: 899px) {
 		ul,
 		.lu-scale {
-			--metre: 30px;
-		}
-		.lu-frame {
-			overflow-x: auto;
-		}
-		ul {
-			justify-content: start;
-			column-gap: 0;
-			inline-size: max-content;
-		}
-		li {
-			order: var(--small-first);
-		}
-		.lu-switch {
-			display: inline-flex;
-			align-items: center;
-			gap: 8px;
-			min-block-size: 44px;
-			font-size: 0.85rem;
-		}
-		.lu:has(.lu-switch input:checked) ul,
-		.lu:has(.lu-switch input:checked) .lu-scale {
 			--metre: calc(100cqw / var(--widest));
 		}
-		.lu:has(.lu-switch input:checked) ul {
+		ul {
 			grid-auto-flow: row;
 			grid-template-rows: none;
 			justify-content: stretch;
 			row-gap: 28px;
-			inline-size: auto;
 		}
-		.lu:has(.lu-switch input:checked) li {
+		li {
 			display: block;
 			grid-row: auto;
-			order: 0;
 			inline-size: auto;
 		}
-		.lu:has(.lu-switch input:checked) .lu-words {
+		.lu-words {
 			justify-self: start;
 			inline-size: auto;
 			text-align: start;
 			padding-inline: 0;
 		}
-		.lu:has(.lu-switch input:checked) .lu-craft {
+		.lu-craft {
 			justify-content: start;
+		}
+		li.lu-narrow {
+			display: flex;
+			align-items: flex-end;
+			gap: 20px;
+			border-block-end: 1px solid rgb(255 255 255 / 0.28);
+			padding-block-end: 0;
+		}
+		.lu-narrow .lu-craft {
+			flex: none;
+			min-inline-size: 3.5rem;
+			justify-content: center;
+			border-block-end: 0;
+		}
+		.lu-narrow .lu-words {
+			padding-block: 0 4px;
 		}
 	}
 </style>

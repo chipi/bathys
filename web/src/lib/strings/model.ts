@@ -109,11 +109,10 @@ export const model = {
 	lineUp: {
 		title: 'The craft, side by side',
 		line: 'The machines Bathys has rebuilt part by part, seen from their right, all at one scale.',
-		note: 'Each is drawn from its own model. A craft is the way to its page.',
+		note: 'Each is drawn from its own model; choose one to see it.',
 		list: 'The craft, largest first',
 		model: 'See the model',
 		scale: 'Scale',
-		stacked: 'One under another',
 		diver: 'A diver with fins',
 		diverNote: 'For scale: a drawing, taken as 1.8 m tall.',
 		outline: (name: string) => `Outline of ${name}, seen from its right`,
