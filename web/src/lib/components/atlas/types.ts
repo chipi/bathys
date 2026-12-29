@@ -8,6 +8,8 @@ export type Frame =
 			type: 'picture';
 			src: string;
 			alt: string;
+			// What the picture shows, in its record's words, for where it is looked at; `alt` names the thing.
+			description?: string;
 			focal?: [number, number];
 			credit: string;
 			source?: string;

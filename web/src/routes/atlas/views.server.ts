@@ -153,6 +153,7 @@ export function frameOf(kind: CatalogueKind, entry: FullEntry, id = pictureId(ki
 			type: 'picture',
 			src: found.src,
 			alt: entry.name,
+			...('alt' in found && found.alt && { description: found.alt }),
 			...(focal && { focal }),
 			...credit(found),
 			// A place's picture is captioned with what it shows.
@@ -464,7 +465,7 @@ function shotsOf(kind: CatalogueKind, entry: FullEntry, groups: LinkGroup[]) {
 		const { focal } = found;
 		shots.push({
 			src: found.src,
-			alt: caption ?? name,
+			alt: ('alt' in found && found.alt) || caption || name,
 			title,
 			...(focal && { focal }),
 			...credit(found)

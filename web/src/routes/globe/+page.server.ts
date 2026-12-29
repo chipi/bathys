@@ -27,7 +27,7 @@ function placePoints(): PlacePoint[] {
 			...(card.frame?.type === 'picture' && {
 				picture: {
 					src: card.frame.src,
-					alt: card.frame.alt,
+					alt: card.frame.description ?? card.frame.alt,
 					...(card.frame.drawn && { drawn: card.frame.drawn })
 				}
 			})

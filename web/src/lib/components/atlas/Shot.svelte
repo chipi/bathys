@@ -12,9 +12,19 @@
 		// The `sizes` of its place.
 		sizes: string;
 		priority?: boolean;
+		// Where the picture is looked at, not passed by in a list: it says what it shows.
+		described?: boolean;
 	}
 
-	let { frame, class: name, colour, silent = false, sizes, priority = false }: Props = $props();
+	let {
+		frame,
+		class: name,
+		colour,
+		silent = false,
+		sizes,
+		priority = false,
+		described = false
+	}: Props = $props();
 </script>
 
 {#if frame?.type === 'picture'}
@@ -22,7 +32,7 @@
 		class={name}
 		{...imageAttrs(frame.src, sizes, priority)}
 		src={frame.src}
-		alt={silent ? '' : frame.alt}
+		alt={silent ? '' : (described && frame.description) || frame.alt}
 		style:object-position={frame.focal &&
 			`${Math.round(frame.focal[0] * 100)}% ${Math.round(frame.focal[1] * 100)}%`}
 	/>

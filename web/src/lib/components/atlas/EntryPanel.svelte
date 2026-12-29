@@ -175,7 +175,14 @@
 					style:object-position={position(hero.focal)}
 				/>
 			{:else}
-				<Shot frame={entry.frame} class="cp-img" colour={entry.colour} sizes={wide} priority />
+				<Shot
+					frame={entry.frame}
+					class="cp-img"
+					colour={entry.colour}
+					sizes={wide}
+					priority
+					described
+				/>
 			{/if}
 			<figcaption class="stamp">
 				{#if heroCredit.note}<span class="cp-note">{heroCredit.note}</span>{/if}
@@ -365,7 +372,7 @@
 					<button
 						type="button"
 						aria-current={(chosen ?? 0) === index}
-						aria-label={words.showPicture(picture.title)}
+						aria-label={words.showPicture(picture.alt)}
 						onclick={() => show(index)}
 					>
 						<img

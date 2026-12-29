@@ -1,6 +1,6 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.19 · 2026-12-29  
+> **Status** · Draft v0.21 · 2026-12-29  
 > **Visual fidelity** · Drafted from textual descriptions: the search and filter section, and the first views of
 > places, species and organizations, have no drawing. The card view and the panel were verified against the mock-up
 > (`vessels.html`, `missions.html`, `organizations.html`, `places.html`, `species.html`, with `catalog.js`,
@@ -193,7 +193,11 @@ verify" and
 - Tiles, cards, tabs and the close button are buttons or links with visible focus; a card is one control with one name.
 - The tab row is a tab list; each panel section is labelled by its tab.
 - The open panel holds focus, closes on Escape and returns focus to its card. The page behind does not scroll.
-- Every picture has a text alternative that names the thing; a stand-in drawing says it is a drawing of a typical one.
+- Where a picture is what the reader looks at (the panel's picture, the gallery, the Globe's card, a feature
+  article, a model's still), its text alternative is what the picture record says it shows (`alt`), else its caption
+  or the thing's name. A catalogue card's picture is named by the thing, so a list of links stays a list of names. A
+  picture beside its own name in a list, a thumbnail or a tile is silent; a thumbnail's button carries the
+  description. A stand-in drawing says it is a drawing of a typical one.
 - A map's text alternative says what the picture shows and marks, because its own words are part of the picture. The
   link to the full size is reached by the keyboard, and its name is the text alternative and "Open at full size".
 - Status is given in words on the chip; colour only repeats it.
@@ -238,6 +242,7 @@ verify" and
 
 ## Changelog
 
+- v0.21 · 2026-12-29 · A picture record's `alt` is read where the picture is looked at.
 - v0.20 · 2026-12-29 · Under 600px a map that holds a narrow file shows it; the link to the full size is unchanged
   (ADR-028).
 - v0.19 · 2026-12-29 · A video in a gallery is a tile that links to its own site, with a picture of ours, never a

@@ -43,7 +43,7 @@ export function photo(id: string, alt?: string): Photo | null {
 		const { src, focal } = found;
 		return {
 			src,
-			alt: alt ?? found.caption ?? found.title,
+			alt: alt ?? found.alt ?? found.caption ?? found.title,
 			credit,
 			...(focal && { focal }),
 			...(found.no_free_area && { noFreeArea: true as const })

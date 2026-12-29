@@ -106,7 +106,9 @@ export const load: PageServerLoad = (): HomeView => {
 	const still = picture(STILL);
 
 	return {
-		...(still?.src && { still: { src: still.src, caption: still.caption ?? '' } }),
+		...(still?.src && {
+			still: { src: still.src, caption: still.caption ?? '', ...(still.alt && { alt: still.alt }) }
+		}),
 		cited: sourcesPage().snapshot.length > 0,
 		suggestions: [
 			...(place
