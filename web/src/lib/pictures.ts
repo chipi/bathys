@@ -34,6 +34,11 @@ export function imageAttrs(src: string, slot: string, priority = false): HTMLImg
 	};
 }
 
+// The `sizes` of a picture that takes half a phone's width: about 480 pixels on the densest screens,
+// where the next copy up is four times the weight and looks the same at that size.
+export const HALF_PHONE =
+	'(max-width: 599px) and (min-resolution: 2.5dppx) 160px, (max-width: 599px) 180px';
+
 // Where a cropped picture keeps its focal point in view, as `object-position` takes it.
 export const position = (focal?: [number, number]): string | undefined =>
 	focal && `${focal[0] * 100}% ${focal[1] * 100}%`;

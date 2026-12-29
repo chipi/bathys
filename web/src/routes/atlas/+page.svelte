@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { HALF_PHONE } from '#lib/pictures.ts';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import Shot from '#lib/components/atlas/Shot.svelte';
 	import DrawnTag from '#lib/components/atlas/DrawnTag.svelte';
@@ -57,7 +58,7 @@
 						<a href={journey.href}>
 							{#if journey.frame?.type === 'picture'}<Shot
 									frame={journey.frame}
-									sizes="(max-width: 599px) 100vw, 360px"
+									sizes="{HALF_PHONE}, 360px"
 									silent
 								/>{/if}
 							<DrawnTag frame={journey.frame} />

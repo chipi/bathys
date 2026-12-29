@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { HALF_PHONE } from '#lib/pictures.ts';
 	import { imageAttrs, position } from '#lib/pictures.ts';
 	import Shot from './Shot.svelte';
 	import type { Tile } from './types.ts';
@@ -35,7 +36,7 @@
 					frame={tile.frame}
 					class="ct-img"
 					colour={tile.dots?.[0]}
-					sizes="(max-width: 599px) 50vw, 200px"
+					sizes="{HALF_PHONE}, 200px"
 					silent
 				/>
 			{/if}
