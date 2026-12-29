@@ -10,6 +10,8 @@ vi.mock('$app/state', () => ({ page: { url: new URL('http://localhost/'), params
 interface Figure {
 	id: string;
 	title: string;
+	type: 'column' | 'section';
+	stops?: { title: string; text: string; quote?: { text: string } }[];
 	items: { name: string; line: string; 'depth-m': number; 'on-floor'?: true }[];
 }
 
@@ -37,7 +39,7 @@ const plain = (html: string) =>
 
 describe.skipIf(!figures.length)(`a figure's page on ${CONTENT}`, () => {
 	it('holds every thing without scripts, in depth order, each a link to its piece', async () => {
-		for (const figure of figures) {
+		for (const figure of figures.filter((f) => f.type === 'column')) {
 			const html = await page(figure.id);
 			const said = plain(html);
 			for (const item of figure.items) {
@@ -49,6 +51,22 @@ describe.skipIf(!figures.length)(`a figure's page on ${CONTENT}`, () => {
 			expect(depths).toHaveLength(figure.items.filter((item) => !item['on-floor']).length);
 			expect(html.match(/<h1/g)).toHaveLength(1);
 			expect(html).toContain('href="/science"');
+		}
+	});
+
+	it('holds every stop of a dive without scripts, in the order of the day', async () => {
+		for (const figure of figures.filter((f) => f.type === 'section')) {
+			const html = await page(figure.id);
+			const list = plain(html.slice(html.indexOf('<details', html.indexOf('ifig-section'))));
+			let from = 0;
+			for (const stop of figure.stops!) {
+				for (const said of [stop.title, stop.text, stop.quote?.text ?? '']) {
+					const at = list.indexOf(said, from);
+					expect(at, said).toBeGreaterThanOrEqual(0);
+					from = at;
+				}
+			}
+			expect(html.match(/<h1/g)).toHaveLength(1);
 		}
 	});
 
@@ -106,7 +124,7 @@ describe('a release and a figure with no recorded review', () => {
 		'shows it while it is being written',
 		async () => {
 			const found = await as(false);
-			expect(found).toMatchObject({ pages: 2, card: 1, landing: 2, search: 2 });
+			expect(found).toMatchObject({ pages: 3, card: 1, landing: 3, search: 3 });
 			expect(found.cited).toBeGreaterThan(0);
 			expect(found.link).toBe('/science/figures/test-column');
 		},
