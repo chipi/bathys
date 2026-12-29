@@ -31,6 +31,7 @@
     "sensitive": { "$ref": "bathys:common#/$defs/text" },
     "data": { "$ref": "bathys:common#/$defs/text" },
     "pic": { "$ref": "bathys:common#/$defs/slug" },
+    "maps": { "$ref": "bathys:common#/$defs/maps" },
     "route": { "$ref": "bathys:common#/$defs/slug" },
     "months": {
       "type": "object",

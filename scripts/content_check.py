@@ -219,6 +219,18 @@ def picture_faults(ident, record):
         yield "licence", f"{ident}: a picture by others has no source_page_url"
 
 
+def map_faults(entry, record):
+    """What a map lacks to be shown on this entry (ADR-026)."""
+    if not record.get("own"):
+        yield "is not our own work (own)"
+    if "alt" not in record:
+        yield "has no text alternative (alt)"
+    if "caption" not in record:
+        yield "has no caption to name its data"
+    if "no_position" in entry and not record.get("region_only"):
+        yield "may mark a point, and the place has no_position (region_only)"
+
+
 class Check:
     def __init__(self, content, strict, research):
         self.content, self.strict, self.research = content, strict, research
@@ -297,6 +309,15 @@ class Check:
             return
         self.fault(where, f"picture '{ident}' has no credit record", "relation")
 
+    def maps(self, where, entry):
+        records = self.singles.get("pictures")
+        for ident in entry.get("maps", []):
+            self.picture(where, ident, drawings=False)
+            # A list that did not load is a fault already.
+            if records and ident in records:
+                for message in map_faults(entry, records[ident]):
+                    self.fault(where, f"map '{ident}' {message}", "relation")
+
     def ref(self, where, ref):
         self.links += 1
         self.need(where, ref["kind"], ref["id"], "reference")
@@ -374,6 +395,7 @@ class Check:
             self.picture(where, entry["pic"], drawings=True)
         for picture in entry.get("gallery", []):
             self.picture(where, picture, drawings=kind == "species")
+        self.maps(where, entry)
         if self.strict:
             self.release(where, sources_faults(entry))
             self.release(where, release_faults(kind, entry))

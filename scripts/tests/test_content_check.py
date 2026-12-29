@@ -506,3 +506,61 @@ def test_an_entry_has_one_kind_of_operator(content: Path, name: str, change) -> 
     edit(content, name, change)
     done = run(content, "--no-source-check")
     assert done.returncode == 1 and f"{name}: schema:" in done.stdout, done.stdout
+
+
+def mapped(root: Path, record: dict, place: str = "test-seamount") -> subprocess.CompletedProcess:
+    """The content with one map record, named by a place."""
+    made = {
+        "file": "img/sample/planted-map.png",
+        "title": "A made-up map",
+        "author_or_credit": "Bathys",
+        "licence": "CC BY 4.0",
+        "licence_id": "CC-BY-4.0",
+        "source_page_url": "",
+        "own": True,
+        "caption": "A made-up map.",
+        "alt": "A map of nowhere.",
+    }
+    made |= record
+    made = {key: value for key, value in made.items() if value is not None}
+    edit(root, "pictures.json", lambda d: d.update({"planted-map": made}))
+    edit(root, f"place/{place}.json", lambda d: d.update(maps=["planted-map"]))
+    return run(root)
+
+
+def test_a_map_of_our_own_with_its_words_passes(content: Path) -> None:
+    done = mapped(content, {})
+    assert done.returncode == 0, done.stdout
+
+
+@pytest.mark.parametrize(
+    ("record", "message"),
+    [
+        ({"own": None}, "map 'planted-map' is not our own work (own)"),
+        ({"alt": None}, "map 'planted-map' has no text alternative (alt)"),
+        ({"caption": None}, "map 'planted-map' has no caption to name its data"),
+    ],
+)
+def test_a_map_that_cannot_be_shown_fails(content: Path, record: dict, message: str) -> None:
+    done = mapped(content, record)
+    assert done.returncode == 1
+    assert f"content/place/test-seamount.json: {message}" in done.stdout
+
+
+def test_a_map_with_no_record_fails(content: Path) -> None:
+    edit(content, "place/test-seamount.json", lambda d: d.update(maps=["no-such-map"]))
+    done = run(content)
+    assert done.returncode == 1
+    assert "picture 'no-such-map' has no credit record" in done.stdout
+
+
+def test_a_place_with_no_position_takes_only_a_map_of_a_region(content: Path) -> None:
+    done = mapped(content, {}, "test-ridge")
+    assert done.returncode == 1
+    assert (
+        "content/place/test-ridge.json: map 'planted-map' may mark a point, "
+        "and the place has no_position (region_only)" in done.stdout
+    )
+
+    done = mapped(content, {"region_only": True}, "test-ridge")
+    assert done.returncode == 0, done.stdout

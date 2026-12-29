@@ -27,5 +27,8 @@
 	],
 	"relations": [],
 	"where": "Right across the test sea",
-	"no_position": "It runs right across the test sea, so it has no single position."
+	"no_position": "It runs right across the test sea, so it has no single position.",
+	"maps": [
+		"test-region-map"
+	]
 }

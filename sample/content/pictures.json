@@ -100,5 +100,55 @@
 		"source_page_url": "https://example.org/missing-agency",
 		"licence_url": "https://example.org/licence",
 		"sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+	},
+
+	"test-locator-map": {
+		"file": "img/sample/map-locator.png",
+		"title": "Locator card: a made-up seamount",
+		"author_or_credit": "Bathys",
+		"licence": "CC BY 4.0",
+		"licence_id": "CC-BY-4.0",
+		"source_page_url": "",
+		"licence_url": "https://example.org/licence",
+		"own": true,
+		"caption": "Where it is: the made-up seamount. Map by Bathys. Data: made up for the sample.",
+		"alt": "Locator map of a made-up sea. A red ring marks the made-up seamount, west of Sample Point."
+	},
+	"test-region-map": {
+		"file": "img/sample/map-region.png",
+		"title": "A made-up region",
+		"author_or_credit": "Bathys",
+		"licence": "CC BY 4.0",
+		"licence_id": "CC-BY-4.0",
+		"source_page_url": "",
+		"licence_url": "https://example.org/licence",
+		"own": true,
+		"caption": "The region of a made-up ridge. No point is marked. Map by Bathys. Data: made up for the sample.",
+		"alt": "Map of a made-up stretch of sea floor. No point is marked.",
+		"region_only": true
+	},
+	"test-track-map": {
+		"file": "img/sample/map-track.png",
+		"title": "A made-up voyage",
+		"author_or_credit": "Bathys",
+		"licence": "CC BY 4.0",
+		"licence_id": "CC-BY-4.0",
+		"source_page_url": "",
+		"licence_url": "https://example.org/licence",
+		"own": true,
+		"caption": "The voyage of the made-up expedition. Map by Bathys. Data: made up for the sample.",
+		"alt": "Map of a made-up voyage out from Sample Point and back."
+	},
+	"test-section-map": {
+		"file": "img/sample/missing-section.png",
+		"title": "A made-up section",
+		"author_or_credit": "Bathys",
+		"licence": "CC BY 4.0",
+		"licence_id": "CC-BY-4.0",
+		"source_page_url": "",
+		"licence_url": "https://example.org/licence",
+		"own": true,
+		"caption": "A cut through a made-up trench. Map by Bathys. Data: made up for the sample.",
+		"alt": "Section through a made-up trench, from north to south, with its floor at a made-up 900 m."
 	}
 }

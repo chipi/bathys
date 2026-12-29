@@ -61,5 +61,8 @@
 	"aliases": [
 		"Тестовая гора",
 		"テスト海山"
+	],
+	"maps": [
+		"test-locator-map"
 	]
 }

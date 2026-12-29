@@ -34,7 +34,8 @@ property at the top of a file there is only one of (`ONCE` in that test).
 It also holds named cases, most of them past faults: two table rows that begin with the same words,
 a story with no picture, a planned article, pieces no reviewer read (a release hides them), a record
 whose picture file is missing, an unknown end year with its reason, the owner's photograph under all
-rights reserved, a place on the antimeridian, text in Cyrillic, Greek and Japanese, and a TODO of
+rights reserved, a place on the antimeridian, a map of a place with no position (of a region only), a mission with two maps, one of
+whose files is missing, text in Cyrillic, Greek and Japanese, and a TODO of
 each category. A fault found in the real content becomes a case here in the same fix.
 
 A release check of the sample fails on purpose: the fields a release asks for are left out in a few

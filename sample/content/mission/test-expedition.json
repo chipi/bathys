@@ -73,5 +73,9 @@
 			}
 		],
 		"note": "Every step of this is invented."
-	}
+	},
+	"maps": [
+		"test-track-map",
+		"test-section-map"
+	]
 }

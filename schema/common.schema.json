@@ -18,6 +18,13 @@
         "kind": { "enum": ["camera-original", "site-largest", "source-download", "generated"] }
       }
     },
+    "maps": {
+      "type": "array",
+      "items": { "$ref": "bathys:common#/$defs/slug" },
+      "minItems": 1,
+      "maxItems": 2,
+      "uniqueItems": true
+    },
     "sourceIds": { "type": "array", "items": {"type": "string"}, "uniqueItems": true },
     "source": {
       "type": "object",
