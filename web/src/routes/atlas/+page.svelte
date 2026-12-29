@@ -81,15 +81,21 @@
 					{/each}
 				</ol>
 				<ol class="dz-places">
-					{#each data.places as place (place.id)}
-						<li class="dz-p" style:--y="{place.at}%">
+					{#each data.places as place, index (place.id)}
+						<li class="dz-p dz-b{place.band}" style:--y="{place.at}%">
+							{#if place.band !== data.places[index - 1]?.band}
+								<span class="dz-scale" aria-hidden="true">{atlas.bands[place.band]}</span>
+							{/if}
 							<a class="chip k-place" href={place.href}>{place.name}</a>
 							<span class="mono">{place.depth}</span>
 						</li>
 					{/each}
 				</ol>
 			</figure>
-			{#if view === 'depth'}<p class="stamp">{atlas.depthStamp}</p>{/if}
+			{#if view === 'depth'}
+				<p class="stamp dz-wide">{atlas.depthStamp}</p>
+				<p class="stamp dz-narrow">{atlas.depthStampOrder}</p>
+			{/if}
 
 			<div class="table-scroll" hidden={view !== 'table'}>
 				<table class="data ai-table">
@@ -135,21 +141,79 @@
 	.dz-places .chip {
 		white-space: nowrap;
 	}
-	/* A long name and its depth take a second line downwards, away from the dot they hang by. */
+	.dz-scale,
+	.dz-narrow {
+		display: none;
+	}
+	/* One column in order of depth, the bands of the scale named at its left. */
 	@media (max-width: 640px) {
+		.descent {
+			height: auto;
+		}
+		.descent::after {
+			left: 108px;
+		}
+		.dz-bands,
+		.dz-wide {
+			display: none;
+		}
+		.dz-narrow {
+			display: block;
+		}
+		.dz-places {
+			position: static;
+		}
 		.dz-p {
-			right: 0;
-			flex-wrap: wrap;
-			row-gap: 0;
-			column-gap: 8px;
-			translate: 0 -11px;
+			position: relative;
+			top: auto;
 			transform: none;
+			display: grid;
+			grid-template-columns: 84px minmax(0, 1fr);
+			align-content: start;
+			column-gap: 28px;
+			padding: 12px 10px;
+		}
+		.dz-p:first-child {
+			border-radius: 18px 18px 0 0;
+		}
+		.dz-p:last-child {
+			border-radius: 0 0 18px 18px;
+		}
+		.dz-b0 {
+			background: #0d4a66;
+		}
+		.dz-b1 {
+			background: #0b3550;
+		}
+		.dz-b2 {
+			background: #08213a;
+		}
+		.dz-b3 {
+			background: #040f1f;
+		}
+		.dz-b4 {
+			background: #020812;
+		}
+		.dz-scale {
+			display: block;
+			grid-area: 1 / 1 / span 2;
+			font: 11px var(--mono-font);
+			color: #d3e7ee;
 		}
 		.dz-p::before {
-			top: 11px;
+			left: 102px;
+			top: 25px;
+		}
+		.dz-places .chip,
+		.dz-p .mono {
+			grid-column: 2;
+			justify-self: start;
 		}
 		.dz-places .chip {
 			white-space: normal;
+		}
+		.dz-b0 .mono {
+			color: #d3e7ee;
 		}
 	}
 </style>

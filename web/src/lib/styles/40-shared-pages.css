@@ -887,23 +887,6 @@
 	width: 1px;
 	background: linear-gradient(rgba(242, 184, 75, 0.6), rgba(242, 184, 75, 0.05));
 }
-@media (max-width: 640px) {
-	.dz-places {
-		left: 36%;
-	}
-	.descent::after {
-		left: calc(36% - 21px);
-	}
-	.dz-bands span {
-		font-size: 11px;
-		left: 10px;
-		max-width: calc(36% - 36px);
-	}
-	/* Tall enough that the step between two places holds a name, its depth and a finger. */
-	.descent {
-		height: 1200px;
-	}
-}
 [data-f='lumen'] .kinds a[aria-current] {
 	background: radial-gradient(
 		120% 140% at 20% 50%,

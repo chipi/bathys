@@ -28,6 +28,12 @@ export function bandPosition(depth: number): number {
 	return top + ((depth - from) / (to - from)) * (bottom - top);
 }
 
+// Which band of the view by depth a depth falls in, the shallowest first.
+export function bandOf(depth: number): number {
+	const next = BANDS.findIndex(([metres]) => depth <= metres);
+	return next < 0 ? BANDS.length - 2 : Math.max(next - 1, 0);
+}
+
 // Keeps names on one line each: a place too close under another moves down, and the last ones move back up.
 export function spread(positions: number[], gap = 4, low = 2, high = 98): number[] {
 	const placed: number[] = [];
