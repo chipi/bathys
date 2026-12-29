@@ -122,9 +122,6 @@ for (const model of models) {
       await frames(page);
       expect(await pictured(page), `preset ${preset.id}`).toBe(true);
     }
-    await page.getByRole('button', { name: 'Colour by confidence' }).click();
-    await frames(page);
-    expect(await pictured(page), 'tint').toBe(true);
     await stage(page).focus();
     await page.keyboard.press('Home');
     await frames(page);
@@ -176,8 +173,6 @@ for (const model of models) {
       await page.getByRole('button', { name: preset.label, exact: true }).click();
       dearest(model, `preset ${preset.id}`, await frames(page));
     }
-    await page.getByRole('button', { name: 'Colour by confidence' }).click();
-    dearest(model, 'tint on', await frames(page));
     // A part inside a shell is the dearest choice: the shell is drawn through.
     const order = ordered(model);
     const inside = order.findIndex((part) => part.hidden_inside && part.modelled);
@@ -308,7 +303,6 @@ for (const model of models) {
     await stage(page).focus();
     await page.keyboard.press('Home');
     for (let i = 0; i < at; i++) await page.keyboard.press('ArrowRight');
-    await page.getByRole('button', { name: 'Colour by confidence' }).click();
     await frames(page);
     const camera = await page.locator('.mv-host').getAttribute('data-camera');
 
@@ -331,17 +325,17 @@ for (const model of models) {
     await expect(sources.locator(`[id="src-${source.id}"]:target`)).toContainText(source.short);
     await sources.close();
     await expect(card(page).getByRole('heading')).toHaveText(order[at].name);
-    await expect(page.getByRole('button', { name: 'Colour by confidence' })).toHaveAttribute('aria-pressed', 'true');
     expect(await page.locator('.mv-host').getAttribute('data-camera')).toBe(camera);
   });
 
-  test(`${model.id}: a reader is shown no parts list`, async ({ page }) => {
+  test(`${model.id}: a reader is shown no parts list and offered no colouring by confidence`, async ({ page }) => {
     await page.goto(address(model));
     await ready(page);
     await expect(page.locator('.mv-parts')).toHaveCount(0);
     await expect(page.locator('.mv-summary')).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Parts', exact: true })).toHaveCount(0);
     await expect(page.getByRole('button', { name: /Show on the model/ })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Colour by confidence' })).toHaveCount(0);
   });
 }
 

@@ -1,6 +1,8 @@
 <script lang="ts">
+	// Replaced when the site is built (src/globals.d.ts).
+	/* global __BATHYS_MODEL_PARTS__ */
 	import { onMount, type Snippet } from 'svelte';
-	import { CONFIDENCE_COLOURS } from '#lib/model/confidence.ts';
+	import TintControl from '#lib/components/model/TintControl.svelte';
 	import type { Viewer } from '#lib/model/scene/index.ts';
 	import type { Confidence, SceneData } from '#lib/model/types.ts';
 	import { model as words } from '#lib/strings/model.ts';
@@ -184,20 +186,8 @@
 					</button>
 				{/each}
 			</div>
-			<button type="button" class="mv-tint" aria-pressed={tint} onclick={() => (tint = !tint)}>
-				{words.tint}
-			</button>
 		</div>
-		{#if tint}
-			<ul class="mv-legend" aria-label={words.legend}>
-				{#each legend as entry (entry.confidence)}
-					<li>
-						<span style:background={CONFIDENCE_COLOURS[entry.confidence]}></span>
-						{words.legendCount(words.confidence[entry.confidence], entry.parts)}
-					</li>
-				{/each}
-			</ul>
-		{/if}
+		{#if __BATHYS_MODEL_PARTS__}<TintControl {legend} bind:tint />{/if}
 	{:else if still}
 		<p class="stamp mv-credit">{still.credit}</p>
 	{/if}
@@ -281,9 +271,6 @@
 		flex-wrap: wrap;
 		gap: 8px;
 	}
-	.mv-bar {
-		justify-content: space-between;
-	}
 	button {
 		font: inherit;
 		font-size: 0.85rem;
@@ -299,33 +286,6 @@
 		background: var(--ink);
 		border-color: var(--ink);
 		color: var(--bg);
-	}
-	/* A working view of the model, offered quietly. */
-	.mv-tint {
-		border-color: transparent;
-		color: var(--muted);
-		text-decoration: underline;
-		text-underline-offset: 3px;
-	}
-	.mv-tint[aria-pressed='true'] {
-		background: transparent;
-		border-color: var(--rule);
-		color: var(--ink);
-	}
-	.mv-legend {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 6px 18px;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-		font-size: 0.85rem;
-	}
-	.mv-legend span {
-		display: inline-block;
-		inline-size: 11px;
-		block-size: 11px;
-		margin-inline-end: 6px;
 	}
 	@media (min-width: 900px) {
 		.mv-with-card {

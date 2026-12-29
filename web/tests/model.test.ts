@@ -191,6 +191,12 @@ describe('the writer’s parts list', () => {
 
 		expect(listed(Object.keys(files), (file) => Buffer.from(files[file]))).toEqual(['a.html']);
 	});
+
+	it('is found by the same check when it is the colouring by confidence', () => {
+		const files: Record<string, string> = { 'a.js': 'class="mv-tint"', 'b.css': '.mv-view{}' };
+
+		expect(listed(Object.keys(files), (file) => Buffer.from(files[file]))).toEqual(['a.js']);
+	});
 });
 
 describe('Three.js’s notice', () => {

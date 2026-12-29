@@ -24,7 +24,7 @@
 	);
 </script>
 
-<!-- A source opens in a tab of its own: the model keeps its camera, its tint and the chosen part,
+<!-- A source opens in a tab of its own: the model keeps its camera and the chosen part,
      which a move to another page in this one would lose. -->
 {#snippet cited(sources: Cited[])}
 	{#each sources as source, index (source.id)}

@@ -1,6 +1,6 @@
 # RFC-021 — Craft models: how they are stored, loaded and drawn
 
-> **Status** · Draft v0.6  
+> **Status** · Draft v0.7  
 > **TA anchor** · TA §components/craft-model · TA §contracts/curated-files · TA §constraints/performance-gate ·
 > TA §constraints/webgl2-with-fallback  
 > **Related** · [ADR-024](../adr/ADR-024-craft-models-are-a-view-on-the-atlas-asset.md),
@@ -51,8 +51,8 @@ release rule. It lists no parts: a reader meets
 a part by choosing it on the craft. The stage takes the keyboard, the arrow keys step through the parts in the order
 of their systems, and each part's card is read out. The geometry data is a second prerendered file,
 `/model/{id}.json`, fetched only when the scene starts; the viewer is reached by a dynamic import from the stage
-component alone. A list of every part under the stage is a writer's tool, built only when `BATHYS_MODEL_PARTS=1` is
-set, and never into a release.
+component alone. A list of every part under the stage, and the craft coloured by how each
+part is known, are a writer's tools, built only when `BATHYS_MODEL_PARTS=1` is set, and never into a release.
 
 **States.** The stage carries `data-state`: `still`, `loading`, `ready` or `failed`. WebGL 2 is tested before the
 viewer is fetched. With reduced motion the scene loads with no turning on its own and no camera flight. A lost

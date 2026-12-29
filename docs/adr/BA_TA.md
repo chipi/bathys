@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.71 · 2026-12-29  
+> **Status** · v0.72 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -248,8 +248,8 @@ geometry data is a second prerendered file, `/model/{id}.json`. V1 holds three c
 suit and DEEPSEA CHALLENGER, each with all six views; others come after V1. The viewer, `web/src/lib/model/scene/`, draws it
 with Three.js, is reached by a dynamic import from the stage alone and reads data only: no craft's name or part is
 in the code. A part is met by choosing it on the craft, by pointer or by the arrow keys on the stage, and its card
-says what it is. Without WebGL 2 or with scripts off the still and the text stand. A list of every part is a
-writer's tool, built only with `BATHYS_MODEL_PARTS=1` and never into a release. The content is
+says what it is. Without WebGL 2 or with scripts off the still and the text stand. A list of every part and
+the colouring by confidence are a writer's tools, built only with `BATHYS_MODEL_PARTS=1` and never into a release. The content is
 §contracts/curated-files; how it is stored, loaded and drawn is RFC-021, draft; how it looks is UXS-011.
 
 ### science-lens
@@ -2038,7 +2038,7 @@ used.
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
-| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.6 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
+| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.7 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
 | RFC-022 | Data for interactive figures: how it is built, served and refreshed | Draft v0.1 | ADR (pending) | The time map's gate | none |
 
 ### Questions closed by a part of the build or a test
@@ -2104,6 +2104,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.72 · 2026-12-29 · §components/craft-model: the colouring by confidence is a writer's tool. `map`: RFC-021
+  v0.7.
 - v0.71 · 2026-12-29 · §contracts/curated-files: a video's fields, and its tile is a link; §constraints/own-origin-only:
   no player is built.
 - v0.70 · 2026-12-29 · §components/gates, §contracts/curated-files and §stack: one Checks workflow on every

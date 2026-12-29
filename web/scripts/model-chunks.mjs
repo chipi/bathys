@@ -14,14 +14,16 @@ const VIEWER = 'src/lib/model/scene/index.ts';
 const ENGINE = '__THREE__';
 const STAGE = 'mv-stage';
 // The class of the writer's parts list.
-const PARTS_LIST = 'mv-parts';
+// What only a writer's build holds: the parts list and the colouring by confidence.
+const WRITERS_TOOLS = ['mv-parts', 'mv-tint'];
 
 /**
  * The files that hold the parts list's markup or styles.
  * @param {string[]} files
  * @param {(file: string) => Buffer} read
  */
-export const listed = (files, read) => files.filter((file) => read(file).includes(PARTS_LIST));
+export const listed = (files, read) =>
+	files.filter((file) => WRITERS_TOOLS.some((mark) => read(file).includes(mark)));
 
 /**
  * @typedef {{ file: string, src?: string, isEntry?: boolean, isDynamicEntry?: boolean,
@@ -84,14 +86,14 @@ export function checkModels() {
 	const data = fileURLToPath(new URL('../build/model', import.meta.url));
 	const manifest = JSON.parse(readFileSync(join(client, '.vite/manifest.json'), 'utf8'));
 	const { faults, code } = chunkFaults(manifest, (file) => readFileSync(join(client, file)));
-	// Unasked, no build holds the writer's parts list: not its code, its styles or a page.
+	// Unasked, no build holds a writer's tool: not its code, its styles or a page.
 	if (!partsListWanted(process.env)) {
 		const build = fileURLToPath(new URL('../build', import.meta.url));
 		const made = readdirSync(build, { recursive: true, encoding: 'utf8' }).filter((file) =>
 			/\.(js|css|html)$/.test(file)
 		);
 		for (const file of listed(made, (name) => readFileSync(join(build, name)))) {
-			faults.push(`${file} holds the parts list, which this build was not asked for`);
+			faults.push(`${file} holds a writer's tool, which this build was not asked for`);
 		}
 	}
 	const files = existsSync(data) ? readdirSync(data).filter((file) => file.endsWith('.json')) : [];
