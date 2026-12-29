@@ -228,7 +228,7 @@ verify" and
 
 ## Changelog
 
-- v0.17 · 2026-12-29 · An asset with a craft model has a Model tab, second after Overview: the model's still with its
+- v0.17 · 2026-12-29 · An asset with a craft model has a Model tab, second after Overview: the model's still, whole on the model stage's ground, with its
   credit, its one line, its disclosure and a primary button to the Model view (UXS-011, ADR-024). The row of tabs
   has 2px between them and 6px inside each, and wraps where it does not fit, so that no tab is cut off.
 - v0.16 · 2026-12-29 · A place or a mission shows its maps in Overview, whole, each with a link to the full size, its

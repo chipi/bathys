@@ -1,6 +1,6 @@
 # UXS-011 — The Model view
 
-> **Status** · Draft v0.2 · 2026-12-29  
+> **Status** · Draft v0.3 · 2026-12-29  
 > **Visual fidelity** · Verified against prototype (the built page, screenshots at 1440 and 390 wide, drawn by a
 > software renderer; no phone)  
 > **IA anchor** · IA §surfaces/atlas · IA §url-structure · IA §shared-tokens  
@@ -18,7 +18,9 @@ screen as the picture, that the picture is a reconstruction and how sure each pa
 - The disclosure stands above the model, not behind a button.
 - A part is met on the craft, and its card says what it is, how sure that is and where it comes from. There is no
   list of parts: the owner keeps it as a tool of the model's writing, not of its reading.
-- With no model drawn, the page still says what the model is: a still picture, its account and its sources.
+- With no model drawn, the page still says what the model is: a still picture, the craft's main parts in words,
+  its account and its sources.
+- The stage does not change when the model starts: the still is the first view on the same ground.
 - The furniture is quiet: one row of camera buttons under the stage, one card beside it.
 
 ## Scope
@@ -75,8 +77,9 @@ wide (900px and up)                         narrow
 | Region | Rule |
 |---|---|
 | Column | 1200px at most, `--gutter` at the sides |
-| Stage | wide: the viewport less 22rem, between 24rem and 46rem high; narrow: 56% of the viewport's height, and the still alone keeps a 4:3 frame |
-| Still | the model in its Studio view, on the pale ground |
+| Stage | wide: the viewport less 22rem, between 24rem and 46rem high; narrow: 56% of the viewport's height, in every state |
+| Still | the first camera preset, square, with no ground of its own, fitted whole on the stage's: the craft stands where the model then draws it |
+| The main parts | under the stage while no model is drawn: a heading, then each part's name over its one line, a dozen at most, in a measure of 72 characters |
 | Keys line | under the stage's line, small and muted: how the arrow keys, Home, End and Escape work |
 | Part card | wide: 21rem beside the stage, which narrows for it; narrow: fixed above the bottom bar, at most 40% of the height, scrolling inside |
 | About, sources | a text measure of 72 characters |
@@ -90,11 +93,13 @@ wide (900px and up)                         narrow
 | Active | The chosen preset and the pressed tint button: ink fill, ground-coloured words. The chosen part is lit on the craft, and its card stands |
 | Focus | The site's focus ring: 2px `--accent`, round the stage as round a button |
 | Disabled | None: a control that cannot work is not shown |
-| Loading | The still with the line "Building the model." |
+| Loading | The still with the line "Building the model."; the main parts stand until the model is drawn |
 | Empty | An asset with no craft model has no Model tab and no page |
-| Error | The still with one line that says the model could not be drawn, or that the browser has no WebGL 2 |
+| Error | The still with one line that says the model could not be drawn, or that the browser has no WebGL 2, and the main parts in words |
 
-With no script the page is the still and the text, with no line and no camera row.
+With no script the page is the still, the main parts and the text, with no line and no camera row. Once the model
+is drawn the main parts go: each is then met on the craft. A resized window keeps the camera where the reader put
+it.
 
 ## The part card
 
@@ -109,7 +114,8 @@ not drawn says so and why. The close button is 44px square at the top corner.
   what it does are read out. Escape or the close button closes the card and gives the focus back to the stage.
 - The camera buttons and the tint button are reached by keyboard and are 44px high.
 - With reduced motion nothing turns by itself and the camera moves at once.
-- Without WebGL 2 the parts are not reached: what the model is and its sources are.
+- Without WebGL 2 the parts are not chosen one by one: the main ones are named in words, with what the model is
+  and its sources.
 
 ## Acceptance criteria
 
@@ -118,10 +124,13 @@ not drawn says so and why. The close button is 44px square at the top corner.
 - [ ] A reader's page holds no list of parts.
 - [ ] Every part is reached from the keyboard and read out, and Escape returns to the stage.
 - [ ] Every confidence colour has its word beside it.
-- [ ] A browser without WebGL 2 shows the still, the line, the account of the model and the sources.
+- [ ] A browser without WebGL 2 shows the still, the line, the main parts, the account of the model and the sources.
+- [ ] The ground and the craft's place do not change when the model starts.
 
 ## Changelog
 
+- v0.3 · 2026-12-29 · The still is the first view on the stage's own ground, so that nothing jumps when the model
+  starts; the narrow stage keeps one height. With no model drawn, the craft's main parts are named in words.
 - v0.2 · 2026-12-29 · The owner's decision: the page has no list of parts; it is a writer's tool behind a build
   setting. The keyboard steps through the parts on the stage, which gains a line that says how. The word for a
   maker's figure is "published figure". The still is the Studio view.

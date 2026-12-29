@@ -1,6 +1,6 @@
 # RFC-021 — Craft models: how they are stored, loaded and drawn
 
-> **Status** · Draft v0.2  
+> **Status** · Draft v0.3  
 > **TA anchor** · TA §components/craft-model · TA §contracts/curated-files · TA §constraints/performance-gate ·
 > TA §constraints/webgl2-with-fallback  
 > **Related** · [ADR-024](../adr/ADR-024-craft-models-are-a-view-on-the-atlas-asset.md),
@@ -54,7 +54,9 @@ set, and never into a release.
 
 **States.** The stage carries `data-state`: `still`, `loading`, `ready` or `failed`. WebGL 2 is tested before the
 viewer is fetched. With reduced motion the scene loads with no turning on its own and no camera flight. A lost
-context or any fault returns to the still, with one line.
+context or any fault returns to the still, with one line. Until a model is drawn the page names the craft's main
+parts in words, a dozen at most, listed by the model file (`principal`). The still is the first view with no ground
+of its own, so that nothing moves when the model starts.
 
 **The budget.** No frame passes a limit. The first limits are loose and are set again when the view is measured:
 

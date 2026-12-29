@@ -1405,7 +1405,7 @@ A craft model is `model/{id}.json`, with `{id}` the id of the asset it shows, an
 `"model": "{id}"` (`model.schema.json`). It holds `name`, `full_name`, `as_on`, `configuration`, `line`, `still`
 (a picture id), `reviewed`, `sources` `{id, short, label, url, kind?, checked?}`, the disclosure, the view's words,
 the frame and bounds, the colours, the camera presets, the finishes, the paint schemes, the lettering, the groups and
-the parts. A part carries its confidence word, `measured`, `maker`, `drawn`, `seen` or `unknown`, its citations
+the parts, and `principal`, the ids of the parts named where no model is drawn. A part carries its confidence word, `measured`, `maker`, `drawn`, `seen` or `unknown`, its citations
 `{key, page?, what?}` against the file's sources, its shape and that shape's parameters. Everything in the file
 reaches the browser, so it holds nothing that no page renders. The content check asks that every citation resolves,
 that a part is cited unless its confidence is `unknown`, that every id and finish named exists, that no string
@@ -2009,7 +2009,7 @@ used.
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
 | RFC-020 | Sharing and search: the head of a page, share pictures, the sitemap | Draft v0.4 | ADR-022 (pending) | Part 1, the static site | none |
-| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.2 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
+| RFC-021 | Craft models: how they are stored, loaded and drawn | Draft v0.3 | ADR-025 (pending) | S2, the review and publication of the first craft | none |
 
 ### Questions closed by a part of the build or a test
 
