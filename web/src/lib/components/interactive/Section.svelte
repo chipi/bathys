@@ -97,7 +97,7 @@
 	const deep = (one: Stop) => {
 		if (one.feet === undefined) return words.noDepth;
 		if (!one.feet) return words.surface;
-		const said = `${words.feet(one.feet)}, ${words.about(metresOf(one.feet))}`;
+		const said = `${words.about(metresOf(one.feet))} (${words.feet(one.feet)})`;
 		return one.workedDepth ? `${said}, ${words.worked}` : said;
 	};
 </script>

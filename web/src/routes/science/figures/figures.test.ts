@@ -79,6 +79,13 @@ describe.skipIf(!figures.length)(`a figure's page on ${CONTENT}`, () => {
 		}
 	);
 
+	it.runIf(figures.some((figure) => figure.id === 'test-dive'))(
+		'tells a depth in metres first, with the account’s feet in brackets',
+		async () => {
+			expect(plain(await page('test-dive'))).toMatch(/about [\d,]+ m \([\d,]+ ft\)/);
+		}
+	);
+
 	it('gives every drawing its size and a text alternative, and loads none ahead', async () => {
 		for (const figure of figures) {
 			const images = (await page(figure.id)).match(/<img\b[^>]*>/g) ?? [];
