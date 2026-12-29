@@ -57,7 +57,9 @@ export function createViewer(
 	let shadowed = -1;
 
 	function invalidate() {
-		if (!frame && !dead && seen && !document.hidden) frame = requestAnimationFrame(draw);
+		if (frame || dead || !seen || document.hidden) return;
+		frame = requestAnimationFrame(draw);
+		container.dataset.rest = 'false';
 	}
 
 	/** Seen from above, the floor's shadow only confuses the plan. */
@@ -104,7 +106,12 @@ export function createViewer(
 		passes[next]();
 		previous = moving || next !== 'screen' ? now : 0;
 		if (next !== 'screen') return invalidate();
-		if (!moving) return void (slow = []);
+		if (!moving) {
+			// At rest, unless the step asked for another frame.
+			container.dataset.rest = String(!frame);
+			slow = [];
+			return;
+		}
 		if (continuing) slow.push(dt);
 		if (slow.length === 120) {
 			// Under 28 frames a second over the last 120: fewer pixels.

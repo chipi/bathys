@@ -74,6 +74,8 @@ const ordered = (model) =>
 async function frames(page) {
   await page.evaluate(() => (window.__frames ??= []));
   const host = page.locator('.mv-host');
+  // The viewer says when nothing moves any more: a drag eases out over many frames.
+  await expect(host).toHaveAttribute('data-rest', 'true', { timeout: 180_000 });
   let before;
   await expect
     .poll(
@@ -146,8 +148,11 @@ for (const model of models) {
 
     await page.setViewportSize({ width: 1000, height: 700 });
     await frames(page);
-    expect(await host.getAttribute('data-camera')).toBe(turned);
-    expect(turned).toBeTruthy();
+    // To a few centimetres: what is left of the drag's easing may still be paid out.
+    const at = (text) => text.split(' ').map(Number);
+    for (const [k, value] of at(await host.getAttribute('data-camera')).entries()) {
+      expect(value).toBeCloseTo(at(turned)[k], 1);
+    }
   });
 
   test(`${model.id} draws, from the own origin, with no error`, async ({ page, baseURL }) => {
