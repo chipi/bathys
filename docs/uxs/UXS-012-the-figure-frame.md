@@ -66,8 +66,8 @@ draws and reports, and the figure holds the time and the play) and
 `Alternative.svelte` (the content as a folded list) are for every figure after the depth column.
 
 A figure's own: its `type` with its fields in the content schema, its content rule, its view and the loader that builds
-it, its search text and the pictures it claims. The depth column keeps its rail, read-out and buttons inside
-`Column.svelte`. A figure that fetches data needs the Loading and Error states with its still, and its data counted by
+it, its search text and the pictures it claims. The depth column keeps its rail and read-out inside
+`Column.svelte` and takes the player's buttons alone. A figure that fetches data needs the Loading and Error states with its still, and its data counted by
 the budget.
 
 ## Component states
