@@ -15,7 +15,8 @@ import type {
 	MissionRow,
 	Operator,
 	Shot,
-	Tile
+	Tile,
+	VideoLink
 } from '#lib/components/atlas/types.ts';
 import {
 	cardsOf,
@@ -47,6 +48,15 @@ export interface FullEntry extends Entry {
 	end_year_unknown?: { reason: string };
 	no_position?: string;
 	maps?: string[];
+	videos?: {
+		title: string;
+		credit: string;
+		licence: string;
+		source: string;
+		poster?: string;
+		date?: string;
+		length_s?: number;
+	}[];
 	checked?: { on: string; by: string };
 	why?: string;
 	sensitive?: string;
@@ -463,7 +473,26 @@ function shotsOf(kind: CatalogueKind, entry: FullEntry, groups: LinkGroup[]) {
 			add(pictureId('asset', asset), asset.name, notes[group.heading]);
 		}
 	}
-	return { shots: shots.slice(0, 5), recorded };
+	// Five items at most in the gallery, the video among them.
+	return { shots: shots.slice(0, entry.videos?.length ? 4 : 5), recorded };
+}
+
+// The tile's picture is ours and never a still of the video: the one the video names, else the
+// entry's own opening picture, else none.
+function videoOf(entry: FullEntry, own?: Shot): VideoLink | undefined {
+	const video = entry.videos?.[0];
+	if (!video) return undefined;
+	const named = video.poster ? record(video.poster) : undefined;
+	const poster = named?.src ? { src: named.src, focal: named.focal } : own;
+	return {
+		href: video.source,
+		title: video.title,
+		channel: video.credit,
+		licence: video.licence,
+		...(video.date && { date: day.format(new Date(video.date)) }),
+		...(video.length_s && { length: words.videoLength(video.length_s) }),
+		...(poster && { poster: { src: poster.src, ...(poster.focal && { focal: poster.focal }) } })
+	};
 }
 
 function tilesAndTable(kind: CatalogueKind, entry: FullEntry, operator?: Operator) {
@@ -560,6 +589,7 @@ function viewOf(
 			...(kind === 'asset' && panelModel(id) && { model: panelModel(id) }),
 			missions: rows,
 			looseMissions: [...new Set(loose)],
+			...(entry.videos?.length && { video: videoOf(entry, shots[0]) }),
 			recorded,
 			sources: entry.sources.map(({ id, label, url, kind }) => ({
 				id,

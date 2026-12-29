@@ -207,6 +207,11 @@ export const atlas = {
 		mapFull: 'Open at full size',
 		mapGone: 'This map cannot be shown. In words:',
 		showPicture: (title: string) => `Show ${title}`,
+		watch: (title: string, channel: string) => `Watch: ${title}, ${channel}, opens in a new tab`,
+		videoLength: (seconds: number) => {
+			const [minutes, rest] = [Math.floor(seconds / 60), seconds % 60];
+			return [minutes && `${minutes} min`, rest && `${rest} s`].filter(Boolean).join(' ');
+		},
 		supportShip: 'its support ship',
 		carriedAboard: 'carried aboard',
 		read: 'Read',

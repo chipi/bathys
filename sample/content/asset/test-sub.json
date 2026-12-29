@@ -50,5 +50,14 @@
 			"s1"
 		]
 	},
-	"end_year": null
+	"end_year": null,
+	"videos": [
+		{
+			"title": "Un essai inventé",
+			"credit": "A test channel",
+			"licence": "Creative Commons Attribution",
+			"source": "https://video.example.org/watch?v=made-up",
+			"poster": "draw-test-sub"
+		}
+	]
 }

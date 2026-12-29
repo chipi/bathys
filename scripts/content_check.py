@@ -462,6 +462,18 @@ class Check:
             message = f"{field} names the map '{ident}'; only maps and a science figure may"
             self.fault(where, message, "relation")
 
+    def posters(self, where, entry):
+        """A video's tile shows a picture of ours, never a still of the video."""
+        others = self.singles.get("pictures") or {}
+        for video in entry.get("videos", []):
+            ident = video.get("poster")
+            if not ident:
+                continue
+            self.picture(where, ident, drawings=True)
+            self.not_a_map(where, ident, "poster")
+            if ident in others and not others[ident].get("own"):
+                self.fault(where, f"video poster '{ident}' is no picture of ours", "relation")
+
     def maps(self, where, kind, entry):
         records = self.singles.get("pictures")
         near = self.withheld_by(entry) if kind == "mission" and "maps" in entry else []
@@ -564,6 +576,7 @@ class Check:
         if kind == "asset":
             self.not_a_map(where, entry["id"], "the asset's id")
         self.maps(where, kind, entry)
+        self.posters(where, entry)
         if self.strict:
             self.release(where, sources_faults(entry))
             self.release(where, release_faults(kind, entry))

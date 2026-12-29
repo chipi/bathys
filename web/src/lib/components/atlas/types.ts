@@ -82,6 +82,18 @@ export interface Shot {
 	note?: string;
 }
 
+// A video is a link to its own site: nothing of it is on this one.
+export interface VideoLink {
+	href: string;
+	title: string;
+	channel: string;
+	licence: string;
+	date?: string;
+	length?: string;
+	// A picture of ours behind the play sign; none leaves the tile plain.
+	poster?: { src: string; focal?: [number, number] };
+}
+
 export interface LinkItem {
 	key: string;
 	name: string;
@@ -151,6 +163,7 @@ export interface EntryView {
 	};
 	missions: MissionRow[];
 	looseMissions: string[];
+	video?: VideoLink;
 	recorded: boolean;
 	// The file holds a placeholder where the entry's text should be.
 	noEntry?: true;

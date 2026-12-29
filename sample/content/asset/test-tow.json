@@ -56,16 +56,11 @@
 			"licence_id": "CC-BY-4.0",
 			"source": "https://example.org/video",
 			"embed": "https://example.org/embed",
-			"poster": "img/sample/poster.png",
 			"sample": false,
 			"non_commercial": false,
-			"no_derivatives": false
-		},
-		{
-			"title": "A second made-up dive",
-			"credit": "A test camera",
-			"licence": "CC0",
-			"source": "https://example.org/video2"
+			"no_derivatives": false,
+			"date": "2021-07-17",
+			"length_s": 165
 		}
 	]
 }

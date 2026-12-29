@@ -13,6 +13,7 @@
 	import EntryMaps from './EntryMaps.svelte';
 	import LinkedEntries from './LinkedEntries.svelte';
 	import Shot from './Shot.svelte';
+	import VideoTile from './VideoTile.svelte';
 	import type { EntryView, LinkGroup, Shot as Picture } from './types.ts';
 
 	interface Props {
@@ -53,7 +54,7 @@
 				['story', 0, !!entry.story],
 				['missions', count, count > 0],
 				['timeline', 0, !!timeline],
-				['pictures', pictures.length, true],
+				['pictures', pictures.length + (entry.video ? 1 : 0), true],
 				['data', 0, true],
 				['sources', 0, true]
 			] as const
@@ -374,9 +375,10 @@
 					</button>
 				{/each}
 			</div>
-		{:else if !entry.recorded}
+		{:else if !entry.recorded && !entry.video}
 			<p class="cp-ref"><Todo note="entryPicture" values={{ name: entry.name }} /></p>
 		{/if}
+		{#if entry.video}<VideoTile video={entry.video} />{/if}
 	</section>
 
 	<!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->

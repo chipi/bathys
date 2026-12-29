@@ -89,6 +89,29 @@ def test_the_sample_as_it_is_fails_a_release_only_where_it_means_to() -> None:
 
 
 @pytest.mark.parametrize(
+    "video, message",
+    [
+        ({"poster": "reef-photo"}, "video poster 'reef-photo' is no picture of ours"),
+        ({"poster": "no-such-picture"}, "no-such-picture"),
+        ({"source": "http://example.org/video"}, "does not match"),
+        ({"length_s": 0}, "less than the minimum"),
+    ],
+)
+def test_a_video_is_held_to_its_rules(content: Path, video: dict, message: str) -> None:
+    held = {"title": "A", "credit": "B", "licence": "CC0", "source": "https://example.org/v"}
+    edit(content, "asset/test-sub.json", lambda d: d.update(videos=[{**held, **video}]))
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1 and message in done.stdout, done.stdout
+
+
+def test_an_entry_has_one_video_at_most(content: Path) -> None:
+    held = {"title": "A", "credit": "B", "licence": "CC0", "source": "https://example.org/v"}
+    edit(content, "asset/test-sub.json", lambda d: d.update(videos=[held, held]))
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1 and "maxItems" in done.stdout, done.stdout
+
+
+@pytest.mark.parametrize(
     "checks, message",
     [
         ({"minimum": {"mission": 99}}, "fewer than 99"),

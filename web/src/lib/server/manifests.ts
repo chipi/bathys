@@ -63,6 +63,7 @@ type Full = Entry & {
 	route?: string;
 	size?: unknown[];
 	maps?: string[];
+	videos?: { poster?: string }[];
 };
 
 // The site's own names for the pages that are no record's.
@@ -198,10 +199,12 @@ function atlasUses(u: Uses) {
 			const seen = new Set<string>();
 			for (const id of shots) {
 				const at = id ? u.key(id) : undefined;
-				if (!at || seen.size === 5) continue;
+				// A video takes one of the five places.
+				if (!at || seen.size === (entry.videos?.length ? 4 : 5)) continue;
 				seen.add(at);
 				u.use(id, own);
 			}
+			for (const video of entry.videos ?? []) u.use(video.poster, own);
 		}
 	}
 }
