@@ -171,6 +171,7 @@ def test_the_routes_serve_a_cleared_revision_and_nothing_else(
 ) -> None:
     from podcast_scraper.db.engines import rw_engine
     from sqlalchemy import update
+    from synthetic import daily_evidence
 
     from bathys_ocean.tables import ocean_dataset
 
@@ -182,6 +183,8 @@ def test_the_routes_serve_a_cleared_revision_and_nothing_else(
     fields = {"20230101": field(0.0, peru=1.0)}
     made = built.build("el-nino-peru", held([date(2023, 1, 1)]), out, read=reader(fields))
     with rw_engine().begin() as conn:
+        # Loading a day makes the dataset's row; its terms are what a route asks about.
+        daily_evidence(conn, date(2023, 1, 1))
         built.point(out, made, built.record(conn, made))
 
     body = http.get(url).json()
