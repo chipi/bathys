@@ -21,6 +21,27 @@
 	const y = $derived((depth: number) => yOf(frame, depth));
 	const line = $derived(x(section.profile.landing));
 	const floor = $derived(frame.top + frame.depth);
+	// The note where the grid's floor and her gauge part, broken into lines that fit beside her.
+	const noteLines = $derived.by(() => {
+		const wide = layout === 'wide';
+		const text = wide ? section.plateNote.text : section.plateNote.short;
+		const lines: string[] = [];
+		for (const word of text.split(' ')) {
+			const held = lines.at(-1);
+			if (held && held.length + word.length < (wide ? 46 : 20))
+				lines[lines.length - 1] += ` ${word}`;
+			else lines.push(word);
+		}
+		return lines;
+	});
+	const noteAt = $derived.by(() => {
+		const named = section.names.find((name) => name.beside);
+		const under = named ? y(named.depth) : y(gauge);
+		return layout === 'wide'
+			? { x: line + craft * 0.62, y: under + 16 + beside.length * 13 }
+			: { x: line + craft * 0.6, y: under + 50 };
+	});
+
 	// Marks along the cut, a round number of kilometres apart.
 	const along = $derived.by(() => {
 		const step = [10, 20, 50, 100, 200, 500].find((s) => km / s <= 4) ?? 1000;
@@ -129,7 +150,11 @@
 				y2={y(level.depth)}
 				class="dotted"
 			/>
-			<text x={frame.width - frame.right - 6} y={y(level.depth) - 5} class="small halo end">
+			<text
+				x={layout === 'wide' ? plan.x + plan.w + 12 : frame.width - frame.right - 6}
+				y={y(level.depth) - 5}
+				class={['small', 'halo', { end: layout === 'narrow' }]}
+			>
 				{level.text}
 			</text>
 		{:else if level.name === 'daylight'}
@@ -146,9 +171,9 @@
 		{#if !name.beside}
 			<text x={x(name.km)} y={y(name.depth)} class="name halo middle">{name.text}</text>
 		{:else if layout === 'wide'}
-			<text x={line + craft * 0.85} y={y(name.depth)} class="name halo">{name.text}</text>
+			<text x={line + craft * 0.62} y={y(name.depth)} class="name halo">{name.text}</text>
 			{#each beside as level, k (level.name)}
-				<text x={line + craft * 0.85} y={y(name.depth) + 14 + k * 13} class="small halo">
+				<text x={line + craft * 0.62} y={y(name.depth) + 14 + k * 13} class="small halo">
 					{level.text}
 				</text>
 			{/each}
@@ -176,6 +201,10 @@
 				class="notch"
 			/>
 		{/if}
+	{/each}
+
+	{#each noteLines as words_, k (k)}
+		<text x={noteAt.x} y={noteAt.y + k * 12} class="note halo">{words_}</text>
 	{/each}
 
 	<!-- The plan: where the cut runs. -->
@@ -359,6 +388,10 @@
 	}
 	.small {
 		font-size: 10px;
+	}
+	.note {
+		font-size: 9.5px;
+		fill: #8e2b19;
 	}
 	.italic {
 		font:

@@ -86,7 +86,13 @@ export interface SectionFile {
 		held: Held[];
 	}[];
 	timeline: [number, number][];
-	pressure: { 'metres-per-bar': number; ref: Ref; quoted: string[] };
+	pressure: {
+		'metres-per-bar': number;
+		deepest?: { m: number; bar: number };
+		ref: Ref;
+		quoted: string[];
+	};
+	'plate-note': { text: string; short: string };
 	levels: {
 		name: SectionView['levels'][number]['name'];
 		'value-m': number;
@@ -292,7 +298,13 @@ function sectionView(figure: SectionFile): SectionView {
 		rest: stops.find((stop) => stop.feet === deepest && !stop.workedDepth)?.minute ?? 0,
 		stops,
 		timeline: figure.timeline,
-		metresPerBar: figure.pressure['metres-per-bar'],
+		pressure: {
+			metresPerBar: figure.pressure['metres-per-bar'],
+			...(figure.pressure.deepest && {
+				deepest: { m: figure.pressure.deepest.m, bar: figure.pressure.deepest.bar }
+			})
+		},
+		plateNote: { text: figure['plate-note'].text, short: figure['plate-note'].short },
 		levels: figure.levels.map((level) => ({
 			name: level.name,
 			depth: level['value-m'],

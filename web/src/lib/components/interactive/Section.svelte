@@ -8,7 +8,7 @@
 	import Curve from './Curve.svelte';
 	import { player, type Player } from './play.ts';
 	import Scrubber from './Scrubber.svelte';
-	import { clockOf, metresOf, stopAt, valueAt } from './section.ts';
+	import { barAt, clockOf, metresOf, stopAt, valueAt } from './section.ts';
 	import SectionDrawing from './SectionDrawing.svelte';
 	import type { SectionView, Stop } from './types.ts';
 
@@ -23,10 +23,9 @@
 	const index = $derived(stopAt(minutes, minute));
 	const stop = $derived(section.stops[index]);
 	const feet = $derived(valueAt(section.timeline, minute));
-	const bar = (depth: number) => Math.round(1 + depth / section.metresPerBar);
 	const depthText = (value: number) => (value < 1 ? words.surface : words.about(metresOf(value)));
 	const clock = $derived(clockOf(section.start, minute));
-	const pressure = $derived(words.pressure(bar(feet * 0.3048)));
+	const pressure = $derived(words.pressure(barAt(section.pressure, feet)));
 	const recorded = $derived(
 		Math.abs(minute - stop.minute) < 0.5 && !stop.workedClock && !stop.workedDepth
 	);

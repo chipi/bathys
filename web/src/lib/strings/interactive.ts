@@ -30,7 +30,7 @@ export const interactive = {
 		worked: 'worked out',
 		recorded: 'from the accounts',
 		workedClock: (clock: string) => `about ${clock}, worked out`,
-		pressure: (bar: number) => `about ${number.format(bar)} bar of pressure`,
+		pressure: (bar: number) => `about ${number.format(bar)} bar of pressure, worked out`,
 		valueText: (clock: string, depth: string, title: string) => `${clock}, ${depth}, ${title}`,
 		told: 'Told from',
 		cut: 'A section through the trench, north on the left and south on the right',
@@ -45,7 +45,7 @@ export const interactive = {
 			`At true scale the craft could not be seen on a cut ${number.format(Math.round(cut))} km long.`,
 		curve: 'Depth through the day',
 		down: (spent: string) => `down, ${spent}`,
-		up: (spent: string) => `up, ${spent}`,
+		up: (spent: string) => `up, about ${spent}`,
 		spent: (minutes: number) => `${Math.floor(minutes / 60)} h ${minutes % 60} min`
 	},
 	column: {

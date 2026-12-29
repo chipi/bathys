@@ -126,7 +126,8 @@ export interface SectionView {
 	rest: number;
 	stops: Stop[];
 	timeline: [number, number][];
-	metresPerBar: number;
+	pressure: import('./section.ts').Pressure;
+	plateNote: { text: string; short: string };
 	levels: { name: 'gauge' | 'today' | 'everest' | 'daylight'; depth: number; text: string }[];
 	profile: { km: number; landing: number; points: [number, number][] };
 	// A name beside the landing carries the depths told there.

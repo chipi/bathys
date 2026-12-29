@@ -9,6 +9,24 @@ export const clockOf = (start: number, minute: number): string => {
 	return `${String(Math.floor(at / 60)).padStart(2, '0')}:${String(at % 60).padStart(2, '0')}`;
 };
 
+export interface Pressure {
+	metresPerBar: number;
+	// How much the deep water's own weight adds, told at one depth.
+	deepest?: { m: number; bar: number };
+}
+
+// The content check holds every stop's `bar` to this same rule (scripts/content_check.py).
+export function barAt(rule: Pressure, feet: number): number {
+	const metres = feet * FOOT;
+	let value = 1 + metres / rule.metresPerBar;
+	if (rule.deepest) {
+		const straight = rule.deepest.m / rule.metresPerBar;
+		const share = (rule.deepest.bar - 1 - straight) / straight;
+		value += ((metres / rule.metresPerBar) * share * metres) / rule.deepest.m;
+	}
+	return value < 100 ? Math.round(value) : 5 * Math.round(value / 5);
+}
+
 /** The value of a line of [minute, value] points at a minute. */
 export function valueAt(points: [number, number][], minute: number): number {
 	for (let k = 1; k < points.length; k++) {
