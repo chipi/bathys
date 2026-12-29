@@ -46,8 +46,10 @@ function diagrammed(): Page[] {
 
 // Some drawings stand in pictures.json too, under the entry's id: the file says it is a drawing.
 function illustrations(): Item[] {
-	const records = single<Record<string, { file: string }>>('graphics') ?? {};
-	const files = new Set(Object.values(records).map((record) => record.file));
+	const records = single<Record<string, { file: string; tool: string }>>('graphics') ?? {};
+	// What code drew from something of ours is Bathys's work and no generated illustration.
+	const generated = Object.values(records).filter((record) => record.tool !== 'code');
+	const files = new Set(generated.map((record) => record.file));
 	const drawn = manifests().shown.filter(
 		(shown) => files.has(shown.record.file) && sourceOf(shown).id === ILLUSTRATIONS
 	);
