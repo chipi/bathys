@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Column from '#lib/components/interactive/Column.svelte';
+	import Section from '#lib/components/interactive/Section.svelte';
 	import Frame from '#lib/components/interactive/Frame.svelte';
 	import PageHead from '#lib/components/shell/PageHead.svelte';
 	import type { PageData } from './$types';
@@ -29,7 +30,11 @@ would move when the real one arrived. -->
 <main class="atlas sci" data-reg="2">
 	<Frame figure={data.figure}>
 		{#key data.figure.id}
-			<Column column={data.figure.column} />
+			{#if data.figure.column}
+				<Column column={data.figure.column} />
+			{:else if data.figure.section}
+				<Section section={data.figure.section} />
+			{/if}
 		{/key}
 	</Frame>
 </main>

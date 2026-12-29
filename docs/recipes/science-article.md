@@ -26,7 +26,7 @@ article: "Blue whale" is the Atlas, "How whales dive deep" is Science.
 | 1. Place it | Its science section, its id, its title | `{content}/science-section/<section>.json` |
 | 2. Source pack | Facts with a source and a read-mark each | `{research}/YYYY-MM-DD-science-article-<id>.md` |
 | 3. Write | The article in the one shape | `{content}/science-article/<id>.json` |
-| 4. Pictures | One opening picture; up to two figures; a diagram by code | `{pictures}/img/`, `{content}/pictures.json` or the two graphics records |
+| 4. Pictures | One opening picture; up to three figures, two of them explainers at most; a diagram by code | `{pictures}/img/`, `{content}/pictures.json` or the two graphics records |
 | 5. Links both ways | "See it now", the Atlas, the words, the way on | The article's `live`, `relations`, `terms` and `more` |
 | 6. Scientific review | A review file, every mark resolved | `{research}/…-review.md` |
 | 7. Checks | No page error, no overflow, the content, web and docs checks | See Verification |
@@ -175,6 +175,7 @@ does not repeat it.
 | Diagram | Code, in the page | Lines on the dark ground | Drawn from a formula or from Bathys's data. A schematic says it is not a measurement |
 | Live figure | Code, from a route | The "See it now" box | Its state, date, source and baseline. A sample value is marked as one and carries no "current" mark |
 | Instrument | Code | The instrument card | Where a reader can change one thing and see what follows |
+| Chart or map | Code, once, outside the page | [Plate charts](plate-charts.md), [map plates](map-plates.md) | A record with `chart: true` or `map: true`; the page links it at full size |
 | Photograph | The owner's, or a licensed one | As it is | By the [picking pictures](picking-pictures.md) recipe |
 
 The two generated styles, as their briefs begin and end. Keep these words; change the middle, and the palette where

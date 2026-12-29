@@ -62,6 +62,16 @@ def test_sizes_and_no_upscaling(media):
         assert image.mode == "RGBA"
 
 
+def test_the_narrow_file_of_a_map_has_its_sizes_too(media):
+    Image.new("RGB", (1080, 1200), "navy").save(media / "img" / "wide-narrow.jpg")
+    document = {"p0": {"file": "img/wide.jpg", "narrow": {"file": "img/wide-narrow.jpg"}}}
+    (media.parent / "content" / "pictures.json").write_text(json.dumps(document))
+
+    index = run(media)
+
+    assert index["img/wide-narrow.jpg"]["widths"] == [320, 480, 960, 1080]
+
+
 def test_second_run_makes_nothing_and_a_changed_picture_is_made_again(media):
     run(media)
     made = media / "img" / "wide.jpg.480.webp"

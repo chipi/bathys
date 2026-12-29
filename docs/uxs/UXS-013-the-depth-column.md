@@ -56,7 +56,7 @@ The stage is light water going dark; the page around it is the dark of Science (
 | Facts | Short sentences from science articles, centred, at their depths |
 | Floor | Sand, the floor's name and depth, the things that reached it |
 | Rail | A vertical range at the right edge, with ticks |
-| Read-out | Depth and pressure, fixed to the bottom of the window while the water is in view |
+| Read-out | Depth and pressure (the dive's rule, UXS-014: the denser deep water counted), fixed to the bottom of the window while the water is in view, with the step to the thing above, a round play button and the step to the thing below (UXS-012); with reduced motion the two steps alone |
 
 A mark is a filled disc for an animal, a ring for people and their craft, a small square on its corner for a place.
 The key stands above the water. The column is narrower below 760 px, with its own placing of labels.

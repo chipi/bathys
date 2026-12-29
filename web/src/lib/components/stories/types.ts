@@ -1,4 +1,5 @@
 import type { Credit } from '#lib/components/feature/types.ts';
+import type { Figure } from '#lib/components/science/types.ts';
 import type { Exhibit, Verdict } from '#lib/server/editorial.ts';
 
 export type { Exhibit, Verdict };
@@ -14,6 +15,7 @@ export interface ChapterView {
 	ps: Part[][];
 	note?: string;
 	verdicts: Verdict[];
+	figure?: Extract<Figure, { type: 'explainer' }>;
 	exhibit?: Exhibit;
 }
 

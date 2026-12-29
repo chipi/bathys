@@ -38,7 +38,11 @@ DEPTH = re.compile(
     rf"(?:\s*(?:to more than|to about|to|and|–|-)\s*({NUMBER}))?"
     r"\s*(km|kilometres|metres|m)\b"
 )
-LENGTH = re.compile(rf"({NUMBER})\s*(km|kilometres|metres|m)\b")
+LENGTH = re.compile(rf"({NUMBER})\s*(km|kilometres|metres|m|feet|foot|ft)\b")
+# A time of day as the figure and its sources write it: 13:06, 1:10 p.m. or "1306 hours".
+CLOCK = re.compile(
+    r"\b(?:([0-2]?\d):([0-5]\d)(?:\s*([ap])\.m\.)?|([0-2]\d)([0-5]\d)(?=\s+hours))(?!\d)"
+)
 SENTENCE_END = re.compile(r"(?<=[.!?])[\"”’')]*\s+")
 QUOTES = ("\"'“‘", "\"'”’")
 SOURCED_VALUES = ("start_year", "end_year", "position", "scientific_name")
@@ -225,11 +229,12 @@ def measured(text):
     for pattern in (DEPTH, LENGTH):
         for match in pattern.finditer(text):
             unit = match.group(match.lastindex)
-            scale = 1000 if unit.startswith("k") else 1
+            name = "km" if unit.startswith("k") else "ft" if unit.startswith("f") else "m"
+            scale = {"km": 1000, "ft": 0.3048, "m": 1}[name]
             for group in range(1, match.lastindex):
                 if match.group(group):
                     value = float(match.group(group).replace(",", "")) * scale
-                    found[match.start(group)] = value, "km" if scale > 1 else "m"
+                    found[match.start(group)] = value, name
     return found
 
 
@@ -244,12 +249,61 @@ def unquoted(said, quoted):
         units = measured(text)
         for match in re.finditer(NUMBER, text):
             value = float(match[0].replace(",", ""))
+            # A digit of a name, as in ETOPO1, is no figure.
+            if text[: match.start()][-1:].isalpha():
+                continue
             if match.start() in units:
                 metres, unit = units[match.start()]
                 if metres not in long:
                     yield f"{value:g} {unit}" if value in held else f"{value:g}"
             elif value not in held:
                 yield f"{value:g}"
+
+
+def clocks(text):
+    """The times of day in the text, in minutes after midnight."""
+    found = set()
+    for hour, minute, half, long_hour, long_minute in CLOCK.findall(text):
+        h = int(hour or long_hour)
+        if half == "p" and h < 12:
+            h += 12
+        found.add(h * 60 + int(minute or long_minute))
+    return found
+
+
+def pressure(rule, feet):
+    """The pressure at a depth in bar: 1 at the surface and the round rule below, a little more as
+    deep water grows denser where the rule says how much; rounded to 5 from 100."""
+    metres = feet * 0.3048
+    value = 1 + metres / rule["metres-per-bar"]
+    if "deepest" in rule:
+        straight = rule["deepest"]["m"] / rule["metres-per-bar"]
+        share = (rule["deepest"]["bar"] - 1 - straight) / straight
+        value += metres / rule["metres-per-bar"] * share * metres / rule["deepest"]["m"]
+    return round(value) if value < 100 else 5 * round(value / 5)
+
+
+def converted(text, words):
+    """The text without each Celsius figure that is a Fahrenheit figure of the words, rounded."""
+    found = re.findall(rf"({NUMBER})\s*°F", " ".join([*words, text]))
+    held = {round((float(value) - 32) * 5 / 9) for value in found}
+    return re.sub(rf"({NUMBER})\s*°C", lambda m: " " if float(m[1]) in held else m[0], text)
+
+
+def unclocked(text):
+    return CLOCK.sub(" ", text)
+
+
+def at_minute(timeline, minute):
+    """The value of a line of [minute, value] points at a minute, straight between two."""
+    for (before, low), (after, high) in zip(timeline, timeline[1:]):
+        if before <= minute <= after:
+            return (
+                low
+                if after == before
+                else low + (high - low) * (minute - before) / (after - before)
+            )
+    return None
 
 
 def within(depth, quoted):
@@ -577,6 +631,7 @@ class Check:
             self.not_a_map(where, entry["id"], "the asset's id")
         self.maps(where, kind, entry)
         self.posters(where, entry)
+        self.names_figure(where, entry)
         if self.strict:
             self.release(where, sources_faults(entry))
             self.release(where, release_faults(kind, entry))
@@ -621,19 +676,34 @@ class Check:
             if "interactive" in part:
                 self.links += 1
                 self.need(where, "interactive", part["interactive"])
+        explainers = 0
         for figure in article.get("figs", {}).values():
             if "picture" in figure:
                 self.picture(where, figure["picture"], drawings=True)
+                drawing = (self.singles.get("graphics") or {}).get(figure["picture"])
+                explainers += bool(drawing) and drawing.get("tool") != "drawn-by-code"
+        # the third figure is for a chart or a map: a generated explainer is one of two (ADR-008)
+        if explainers > 2:
+            self.fault(where, f"{explainers} generated explainers, at most 2", "relation")
         for ref in article.get("live", {}).get("links", []):
             self.ref(where, ref)
 
+    def names_figure(self, where, document):
+        if "interactive" in document:
+            self.links += 1
+            self.need(where, "interactive", document["interactive"])
+
     def story(self, where, story, listed):
+        self.names_figure(where, story)
         order = self.singles.get("order")
         if order is None or story["collection"] not in [c["id"] for c in order["collections"]]:
             self.fault(
                 where, f"collection '{story['collection']}' is not in order.json", "relation"
             )
         self.repeated(where, "chapter id", [c["id"] for c in story["chapters"]])
+        for chapter in story["chapters"]:
+            if "figure" in chapter:
+                self.picture(where, chapter["figure"]["picture"], drawings=True)
         for key, evidence in story["evidence"].items():
             self.listed_sources(where, f"evidence '{key}'", evidence["sources"], listed)
         marked = {key for text in strings(story["chapters"]) for key in MARKER.findall(text)}
@@ -752,9 +822,22 @@ class Check:
                     self.fault(where, f"a string names a file of ours: {text}", "schema")
 
     def interactive(self, where, document, listed):
-        """Every figure on an interactive figure stands in the piece it links to."""
+        """Every figure on an interactive figure stands in the piece or source it comes from."""
         self.picture(where, document["still"], drawings=True)
         self.not_a_map(where, document["still"], "still")
+        getattr(self, f"figure_{document['type']}")(where, document, listed)
+
+    def pressure_at_depth(self, where, rule):
+        """What the denser deep water adds is told in words the article holds."""
+        deepest = rule.get("deepest")
+        if not deepest:
+            return
+        self.quoted(where, "the pressure at depth", {**rule, "quoted": deepest["quoted"]})
+        if deepest["bar"] not in figures(" ".join(deepest["quoted"])):
+            self.fault(where, "the pressure at depth is not in its words", "figure")
+
+    def figure_column(self, where, document, listed):
+        self.pressure_at_depth(where, document["pressure"])
         rule = document["pressure"]
         self.quoted(where, "the pressure rule", rule, [rule.get("note", "")])
         if float(rule["metres-per-bar"]) not in figures(" ".join(rule["quoted"])):
@@ -780,6 +863,157 @@ class Check:
             self.quoted(where, what, item, [item["line"]])
             self.depth(where, what, item["depth-m"], item.get("placed"), item["quoted"])
             self.drawing(where, what, item, item["name"])
+
+    def figure_section(self, where, document, listed):
+        """A dive on a section: each stop, level and note is held to a piece or a source."""
+        path = self.research / document["source-pack"]
+        pack = load(path, self.faults, where) if path.is_file() else None
+        if pack is None:
+            message = f"the source pack '{document['source-pack']}' is not in docs/research"
+            self.fault(where, message, "figure")
+        rule = document["pressure"]
+        self.quoted(where, "the pressure rule", rule)
+        if float(rule["metres-per-bar"]) not in figures(" ".join(rule["quoted"])):
+            self.fault(where, "the pressure rule's metres-per-bar is not in its words", "figure")
+        self.listed_sources(where, "a source's name", document["source-names"], listed)
+        for source in sorted(listed & set(pack or {}) ^ set(pack or {})):
+            self.fault(where, f"the source pack holds '{source}', which is not listed", "figure")
+        stops = document["stops"]
+        self.repeated(where, "stop id", [stop["id"] for stop in stops])
+        minutes = [stop["minute"] for stop in stops]
+        if minutes != sorted(minutes) or [p[0] for p in document["timeline"]] != sorted(
+            p[0] for p in document["timeline"]
+        ):
+            self.fault(where, "the stops or the timeline are out of order", "figure")
+        start = min(clocks(document["start"]))
+        for stop in stops:
+            what = f"stop '{stop['id']}'"
+            words = self.backed(where, what, stop["held"], pack, listed)
+            worked = stop.get("worked", [])
+            said = [stop["title"], converted(stop["text"], words)]
+            words = [re.sub(r"\bmeters\b", "metres", w) for w in words]
+            if any(mark in stop["text"] for mark in '"“”'):
+                self.fault(where, f"{what}: a quotation stands outside its quote", "figure")
+            times = set().union(*(clocks(w) for w in words))
+            for text in said:
+                for found in sorted(clocks(text) - times):
+                    message = f"{what}: {found // 60:02}:{found % 60:02} is said and not quoted"
+                    self.fault(where, message, "figure")
+            for value in sorted(
+                set(unquoted([unclocked(t) for t in said], list(map(unclocked, words))))
+            ):
+                self.fault(where, f"{what}: {value} is said and not quoted", "figure")
+            if "clock" in stop:
+                (clock,) = clocks(stop["clock"])
+                if clock - start != stop["minute"]:
+                    self.fault(where, f"{what}: {stop['clock']} is not its minute", "figure")
+                if "clock" not in worked and clock not in times:
+                    message = f"{what}: {stop['clock']} is not a time its words give"
+                    self.fault(where, message, "figure")
+            if "feet" in stop:
+                feet = stop["feet"]
+                held = {round(v / 0.3048, 3) for v in lengths(words)}
+                if feet and "depth" not in worked and feet not in held:
+                    message = f"{what}: {feet:g} ft is not a depth its words give"
+                    self.fault(where, message, "figure")
+                on = at_minute(document["timeline"], stop["minute"])
+                if on is None or abs(on - feet) > 0.5:
+                    self.fault(where, f"{what}: {feet:g} ft is not on the timeline", "figure")
+            on = at_minute(document["timeline"], stop["minute"])
+            if on is not None and stop["bar"] != pressure(document["pressure"], on):
+                expected = pressure(document["pressure"], on)
+                self.fault(where, f"{what}: the pressure there is {expected} bar", "figure")
+            if "quote" in stop:
+                quote = stop["quote"]
+                self.listed_sources(where, what, [quote["source"]], listed)
+                passages = (pack or {}).get(quote["source"], {}).get("excerpts", [])
+                if not any(quote["text"] in passage for passage in passages):
+                    message = f"{what}: the quotation is not in {quote['source']} word for word"
+                    self.fault(where, message, "figure")
+        for level in document["levels"]:
+            what = f"the level '{level['name']}'"
+            words = self.backed(where, what, level["held"], pack, listed)
+            if level["value-m"] not in lengths(words):
+                self.depth_fault(where, what, level["value-m"])
+            said = set(unquoted([level["text"]], words)) - self.of_the_cut(document["profile"])
+            for value in sorted(said):
+                self.fault(where, f"{what}: {value} is said and not quoted", "figure")
+        self.pressure_at_depth(where, rule)
+        note_ = document["plate-note"]
+        words = self.backed(where, "the note on the plate", note_["held"], pack, listed)
+        for value in sorted(
+            set(unquoted([note_["text"], note_["short"]], words))
+            - self.of_the_cut(document["profile"])
+        ):
+            self.fault(where, f"the note on the plate: {value} is said and not quoted", "figure")
+        gauge = next((v["value-m"] for v in document["levels"] if v["name"] == "gauge"), 0)
+        at_floor = {f"{pressure(rule, gauge / 0.3048):g}"}
+        for note in document["notes"]:
+            what = f"the note '{note['h']}'"
+            if "held" not in note:
+                if figures(note["text"]):
+                    self.fault(where, f"{what} says a figure and holds it to nothing", "figure")
+                continue
+            words = self.backed(where, what, note["held"], pack, listed)
+            plain = converted(note["text"], words)
+            said = unquoted([unclocked(plain)], list(map(unclocked, words)))
+            for value in sorted(set(said) - self.of_the_cut(document["profile"]) - at_floor):
+                self.fault(where, f"{what}: {value} is said and not quoted", "figure")
+            times = set().union(*(clocks(w) for w in words))
+            for worked_out in note.get("worked", []):
+                times |= clocks(worked_out)
+            for found in sorted(clocks(note["text"]) - times):
+                message = f"{what}: {found // 60:02}:{found % 60:02} is said and not quoted"
+                self.fault(where, message, "figure")
+        self.profile(where, document["profile"])
+        craft, plan = document["craft"], document["plan"]
+        self.links += 1
+        self.need(where, "graphic", craft["graphic"], "the craft")
+        self.backed(where, "the craft's length", craft["length-held"], pack, listed)
+        self.picture(where, plan["picture"], drawings=False)
+        record = (self.singles.get("pictures") or {}).get(plan["picture"], {})
+        if record and not record.get("map"):
+            self.fault(where, f"the plan '{plan['picture']}' is not recorded as a map", "figure")
+
+    def of_the_cut(self, profile):
+        """The figures the cut itself gives, as a text may round them."""
+        found = {profile["grid-landing-m"], profile["grid-deepest-m"], profile["km"]}
+        found |= {profile["today-apart-km"]}
+        rounded = {round(v, -2) for v in found if v > 1000} | {round(v) for v in found}
+        return (
+            {f"{v:g}" for v in found | rounded}
+            | {f"{v:g} m" for v in rounded}
+            | {f"{v:g} km" for v in rounded}
+        )
+
+    def profile(self, where, profile):
+        points = profile["points"]
+        along = [p[0] for p in points]
+        if along != sorted(along) or not along[0] == 0 <= profile["landing-km"] <= along[-1]:
+            self.fault(where, "the profile does not run from 0 past the landing", "figure")
+            return
+        at_landing = at_minute(points, profile["landing-km"])
+        if abs(at_landing - profile["grid-landing-m"]) > 60:
+            self.fault(where, "the grid's depth at the landing is not the profile's", "figure")
+        if abs(max(p[1] for p in points) - profile["grid-deepest-m"]) > 1:
+            self.fault(where, "the grid's deepest is not the profile's", "figure")
+
+    def backed(self, where, what, held, pack, listed):
+        """Each entry's quoted words are in its piece or its source's passages; gives them all."""
+        words = []
+        for part in held:
+            if "ref" in part:
+                self.quoted(where, what, part)
+            else:
+                source = part["source"]
+                self.listed_sources(where, what, [source], listed)
+                passages = (pack or {}).get(source, {}).get("excerpts", [])
+                for text in part["quoted"]:
+                    if not any(holds(passage, text) for passage in passages):
+                        message = f"{what}: {source} does not hold '{text}'"
+                        self.fault(where, message, "figure")
+            words += part["quoted"]
+        return words
 
     def quoted(self, where, what, part, said=()):
         """The words quoted are in the piece referred to, and every figure said is in them."""

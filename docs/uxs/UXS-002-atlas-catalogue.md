@@ -1,6 +1,6 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.19 · 2026-12-29  
+> **Status** · Draft v0.22 · 2026-12-29  
 > **Visual fidelity** · Drafted from textual descriptions: the search and filter section, and the first views of
 > places, species and organizations, have no drawing. The card view and the panel were verified against the mock-up
 > (`vessels.html`, `missions.html`, `organizations.html`, `places.html`, `species.html`, with `catalog.js`,
@@ -122,7 +122,7 @@ counts and every reference line in the mono family, upper case where they are la
 | Panel picture | One picture at 16:10 (16:9 below 560px), radius 12px, with its credit line under it in the reference style. Under one of our drawings the record's caption stands first, on its own lines, then "Bathys illustration · CC BY 4.0", or the licence alone where the caption already names the illustration. A picture or video under a non-commercial or no-derivatives licence is shown like any other, its licence named on that line (D48). |
 | Tabs | One row, never wrapping: Overview, Story, Missions, Timeline, Pictures, Data, Sources. Story, Missions and Timeline exist only when the entry has one; Missions and Pictures carry a count. The chosen tab is in the accent with a 2px underline. Below 560px the labels tighten, each at least 44px high, and the row scrolls sideways and fades at its right edge when they do not fit. |
 | Overview | One row of exactly three tiles (for an asset: depth, built, in service), then the overview paragraphs, then the entry's maps, then "Here today" where the entry has one, then a "Read" block with tinted links when a feature article exists, then the linked assets as photo cards at least 140px wide, under their own heading; a drawn one carries the card's line under its picture. |
-| Maps | A place or a mission with a map shows each, at most two, under its paragraphs, 16px apart: the whole picture at the width of the panel and at its own shape, never cropped and with no rounded corner; the words "Open at full size" under it in mono 0.72rem, the picture and the words one link to the stored file, which opens beside the entry; then, in the reference style, the record's caption, which names the map's data, and on a line of its own its credit, "Bathys · CC BY 4.0". An entry with no map has no region, no heading and no note. |
+| Maps | A place or a mission with a map shows each, at most two, under its paragraphs, 16px apart: the whole picture at the width of the panel and at its own shape, never cropped and with no rounded corner; the words "Open at full size" under it in mono 0.72rem, the picture and the words one link to the stored file, which opens beside the entry; then, in the reference style, the record's caption, which names the map's data, and on a line of its own its credit, "Bathys · CC BY 4.0". Under 600px a map that holds a narrow file (ADR-028) shows it in its place, at its own shape; the link opens the wide one. An entry with no map has no region, no heading and no note. |
 | Here today | A heading in the panel's small capitals (mono 0.7rem weight 600 `--muted`), then one ruled box, 10px corners and a hairline border. A row is two columns, 0.8 to 1.2, 12px apart, padding 10px by 12px, a hairline between rows: the label in mono capitals 0.66rem `--muted`, and the value in mono 0.95rem with its stamp under it at 0.68rem: the state mark of UXS-003 (D35), then "as of date · source", the source the short name of the dataset, with its citation and licence in a disclosure under the box (UXS-003). The last row counts the records nearby and carries no mark; with none it reads "none yet" and says why. A value whose source's terms are not read has no row (D19). The marine heatwave line stands in a second box of the same make, 8px under the first (D175). |
 | Story | For an expedition or a dive: one drawing in a story style with its caption, then six to eight dated beats, each a date in mono, a short title and two or three sentences. |
 | Missions | One row per mission, when an entry has any. A mission with no entry is its name and a TODO note. |
@@ -163,7 +163,7 @@ Static appearance per state. No timing and no transitions.
 | Focus | A 2px outline in the accent, offset 3px, on every tile, card, link and the close button; on the panel's tabs, which stand in a row that scrolls and clips, inside the tab's edge. A focused card also takes the hover appearance. |
 | Disabled | No control is shown disabled: a tile for a kind with no entry, and a Story, Missions or Timeline tab with nothing behind it, are absent. |
 | Loading | A picture holds its 16:10 box on the card ground until it arrives. A video's tile shows its picture of ours as any picture does. In "Here today" each row keeps its label and shows, for its value, a bar 14px high and 60% wide with 4px corners in `rgba(255, 255, 255, 0.08)`; the record row is absent until it arrives. Over the Globe the scrim stands alone until the panel is drawn. |
-| Empty | A tile or a menu choice cannot be empty, because only one that would leave a card is offered; a search can, and says so (Layout, Empty list). An entry with no pictures keeps its Pictures tab, which holds a TODO note to find one. One with no source links shows only the note on how its facts were read. An entry with nothing measured at run time has no "Here today" block; a record count with nothing to count reads "none yet". |
+| Empty | A tile or a menu choice cannot be empty, because only one that would leave a card is offered; a search can, and says so (Layout, Empty list). An entry with no pictures keeps its Pictures tab, which holds a TODO note to find one. One with no source links shows only the note on how its facts were read. An entry with nothing measured at run time has no "Here today" block, save a place with no position, whose "Here today" is one line in the unavailable box's make saying that nothing measured at sea is shown for it, in words that carry no Lens note; a record count with nothing to count reads "none yet". |
 | Error | A picture that fails leaves its box and its credit line. An address that names no entry shows the catalogue with no panel. When the run-time values cannot be had, "Here today" keeps its heading over one box with a dashed hairline, 10px corners, padding 12px, in `--muted` 0.9rem: the "unavailable" state mark, then "Today's values are not available right now. The rest of this entry does not depend on them." The record row is absent. |
 
 Which map an entry may show is the content check's to hold (ADR-026): none that marks a withheld position, none but a
@@ -193,7 +193,11 @@ verify" and
 - Tiles, cards, tabs and the close button are buttons or links with visible focus; a card is one control with one name.
 - The tab row is a tab list; each panel section is labelled by its tab.
 - The open panel holds focus, closes on Escape and returns focus to its card. The page behind does not scroll.
-- Every picture has a text alternative that names the thing; a stand-in drawing says it is a drawing of a typical one.
+- Where a picture is what the reader looks at (the panel's picture, the gallery, the Globe's card, a feature
+  article, a model's still), its text alternative is what the picture record says it shows (`alt`), else its caption
+  or the thing's name. A catalogue card's picture is named by the thing, so a list of links stays a list of names. A
+  picture beside its own name in a list, a thumbnail or a tile is silent; a thumbnail's button carries the
+  description. A stand-in drawing says it is a drawing of a typical one.
 - A map's text alternative says what the picture shows and marks, because its own words are part of the picture. The
   link to the full size is reached by the keyboard, and its name is the text alternative and "Open at full size".
 - Status is given in words on the chip; colour only repeats it.
@@ -238,6 +242,11 @@ verify" and
 
 ## Changelog
 
+- v0.22 · 2026-12-29 · A place with no position says that nothing is measured for it.
+- v0.20 · 2026-12-29 · A picture record's `alt` is read where the picture is looked at.
+- v0.21 · 2026-12-29 · A picture record's `alt` is read where the picture is looked at.
+- v0.20 · 2026-12-29 · Under 600px a map that holds a narrow file shows it; the link to the full size is unchanged
+  (ADR-028).
 - v0.19 · 2026-12-29 · A video in a gallery is a tile that links to its own site, with a picture of ours, never a
   still of the video; no player is embedded (owner).
 - v0.18 · 2026-12-29 · Missions and research assets open on their cards again (owner), with one section that

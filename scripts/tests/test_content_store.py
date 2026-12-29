@@ -144,6 +144,28 @@ def test_a_master_in_place_of_the_reason_passes(store) -> None:
     assert check(*store).returncode == 0
 
 
+def test_the_narrow_file_of_a_map_is_held_as_any_picture(store) -> None:
+    content, pictures = store
+    master = {"sha256": "1" * 64, "bytes": 3, "kind": "generated"}
+    narrow = {"file": "img/reef-narrow.jpg", "sha256": "0" * 64, "bytes": 1, "master": master}
+    record(content, lambda reef: reef.update(map=True, narrow=narrow))
+
+    faults = content_store.store_faults(content, pictures)
+
+    assert (
+        "content/pictures.json",
+        "reef-photo (narrow): img/reef-narrow.jpg is not among the pictures",
+    ) in faults
+    assert ("1" * 64, 3) in content_store.masters_of(content)
+
+
+def test_only_a_map_has_a_narrow_file(store) -> None:
+    master = {"sha256": "1" * 64, "bytes": 3, "kind": "generated"}
+    narrow = {"file": "img/reef-narrow.jpg", "sha256": "0" * 64, "bytes": 1, "master": master}
+    record(store[0], lambda reef: reef.update(narrow=narrow))
+    fails(*store, "'map' is a dependency of 'narrow'")
+
+
 def test_a_record_whose_file_is_gone_fails(store) -> None:
     (store[1] / "img" / "reef.jpg").unlink()
     fails(*store, "img/reef.jpg is not among the pictures")

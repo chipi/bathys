@@ -27,6 +27,7 @@ export interface Way {
 export interface Still {
 	src: string;
 	caption: string;
+	alt?: string;
 }
 
 export interface HomeView {

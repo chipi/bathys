@@ -11,6 +11,8 @@ export interface Shot {
 	own?: true;
 	// A map of ours: its labels need the full size to be read.
 	map?: true;
+	// A chart of ours, drawn as a picture: its words too need the full size.
+	chart?: true;
 	focal?: [number, number];
 }
 

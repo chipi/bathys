@@ -15,6 +15,38 @@ export const interactive = {
 	failed: 'The figure could not load. Its words are below.',
 	number: (value: number) => number.format(value),
 	metres,
+	section: {
+		time: 'Time of day',
+		previous: 'Previous stop',
+		next: 'Next stop',
+		play: 'Play the day',
+		pause: 'Pause',
+		replay: 'Play the day again',
+		spans: (down: string, up: string) => `By Piccard’s clock: ${down} down, and about ${up} up.`,
+		spent: (minutes: number) => `${Math.floor(minutes / 60)} h ${minutes % 60} min`,
+		stop: (n: number, of: number) => `Stop ${number.format(n)} of ${number.format(of)}`,
+		stops: (n: number) => `All ${number.format(n)} stops, as a list`,
+		about: (value: number) => `about ${metres(value)}`,
+		feet: (value: number) => `${number.format(value)} ft`,
+		surface: 'at the surface',
+		noDepth: 'depth not recorded',
+		worked: 'worked out',
+		recorded: 'time and depth from the accounts',
+		workedClock: (clock: string) => `about ${clock}, worked out`,
+		pressure: (bar: number) => `about ${number.format(bar)} bar of pressure, worked out`,
+		valueText: (clock: string, depth: string, title: string) => `${clock}, ${depth}, ${title}`,
+		told: 'Told from',
+		cut: 'A section through the trench, north on the left and south on the right',
+		north: 'north',
+		south: 'south',
+		level: 'sea level',
+		km: (value: number) => `${number.format(value)} km`,
+		plan: 'Where the cut runs',
+		trueScale: 'The same cut at true scale',
+		stretched: (times: number) => `above, heights are stretched ${number.format(times)} times`,
+		unseen: (cut: number) =>
+			`At true scale the craft could not be seen on a cut ${number.format(Math.round(cut))} km long.`
+	},
 	column: {
 		kinds: { animal: 'Animal', craft: 'People and craft', place: 'Place' },
 		legend: {
@@ -35,8 +67,8 @@ export const interactive = {
 				)
 				.join(', ')}. Where a label had no room, a bent line joins it to its true depth.`,
 		pressureHead: 'Pressure',
-		pressureNote: (metresPerBar: number) =>
-			`Worked out by Bathys for the depth at the middle of the screen: 1 bar of air at the surface and 1 bar for every ${metres(metresPerBar)} of sea water.`,
+		pressureNote: (metresPerBar: number, denser: boolean) =>
+			`Worked out by Bathys for the depth at the middle of the screen: 1 bar of air at the surface and 1 bar for every ${metres(metresPerBar)} of sea water${denser ? ', with deep water a little denser, so that at the deepest point it is about 3 per cent more' : ''}.`,
 		onFloor: 'Just above this depth, too close to part at this scale:',
 		back: 'Back to the surface',
 		controls: 'Move through the depths',

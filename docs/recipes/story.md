@@ -128,7 +128,11 @@ sources without one.
 
 The shape is checked against `schema/story.schema.json` by `make content-check`. In a paragraph,
 `[words](kind:id)` links to an entry and `{ev:key}` places an evidence marker. A picture is named by its record id.
-`note`, `verdicts` and `exhibit` are left out where a chapter has none.
+`note`, `verdicts`, `exhibit` and `figure` are left out where a chapter has none.
+
+A chapter's `figure` is one stored picture of ours, a [chart](plate-charts.md) or a [map plate](map-plates.md):
+`{ "picture": "<id>", "alt": "…", "caption": "…" }`. A chart or a map opens at full size. It does not count
+toward the exhibits.
 
 The parts, in order. 1,000 to 1,600 words, counting paragraphs only; the total is the limit, and a part may fall
 a little short of its range where the story has five tests.

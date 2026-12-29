@@ -1,8 +1,9 @@
+import { figureCard } from '#lib/server/interactive.ts';
 import { storyAddress } from '#lib/address.ts';
 import type { ChapterView, Note, Part } from '#lib/components/stories/types.ts';
 import { ordering, stories, story, type Story, type Verdict } from '#lib/server/editorial.ts';
 import { inlineLink } from '#lib/server/inline-link.ts';
-import { creditOf, graphic, picture } from '#lib/server/media.ts';
+import { creditOf, graphic, picture, shotOf } from '#lib/server/media.ts';
 import { minutes } from '#lib/server/reading.ts';
 import { parseInline } from '#lib/server/refs.ts';
 import { release } from '#lib/server/release.ts';
@@ -125,12 +126,20 @@ export function page(found: Story) {
 	}
 
 	const chapters: ChapterView[] = found.chapters.map(
-		({ id, h, ps, note, verdicts = [], exhibit }) => ({
+		({ id, h, ps, note, verdicts = [], figure, exhibit }) => ({
 			id,
 			h,
 			ps: ps.map(parts),
 			note,
 			verdicts,
+			figure: figure && {
+				type: 'explainer' as const,
+				...shotOf(figure.picture),
+				alt: figure.alt,
+				marks: [],
+				keys: [],
+				caption: figure.caption
+			},
 			exhibit
 		})
 	);
@@ -148,6 +157,7 @@ export function page(found: Story) {
 	}));
 
 	return {
+		figure: (found.interactive && figureCard(found.interactive)) || null,
 		story: {
 			...card(found),
 			reviewedOn: found.reviewed ? found.reviewed.on : undefined

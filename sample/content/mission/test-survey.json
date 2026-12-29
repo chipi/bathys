@@ -49,5 +49,16 @@
 	"end_year_unknown": {
 		"reason": "No made-up page says when it ended.",
 		"sources": []
-	}
+	},
+	"videos": [
+		{
+			"title": "A made-up survey on film",
+			"credit": "A test channel",
+			"licence": "CC BY-NC 4.0",
+			"licence_id": "CC-BY-NC-4.0",
+			"source": "https://video.example.org/watch?v=survey",
+			"date": "2020-05-04",
+			"length_s": 90
+		}
+	]
 }

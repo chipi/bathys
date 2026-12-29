@@ -52,7 +52,21 @@ export interface Cited {
 	citedBy: Page[];
 }
 
+// A video an entry links to: nothing of it is on the site, and it is credited as what is shown is.
+export interface Watched {
+	id: string;
+	title: string;
+	credit: string;
+	licence: string;
+	licence_id?: string;
+	source: string;
+	non_commercial?: boolean;
+	no_derivatives?: boolean;
+	usedOn: Page[];
+}
+
 export interface Manifests {
+	videos: Watched[];
 	shown: Shown[];
 	sources: Cited[];
 	ownWork: Shown[];
@@ -63,7 +77,8 @@ type Full = Entry & {
 	route?: string;
 	size?: unknown[];
 	maps?: string[];
-	videos?: { poster?: string }[];
+	videos?: (Omit<Watched, 'id' | 'usedOn'> & { poster?: string })[];
+	interactive?: string;
 };
 
 // The site's own names for the pages that are no record's.
@@ -116,7 +131,8 @@ function uses() {
 		}
 		for (const one of [on].flat()) addPage(shown.usedOn, one);
 	}
-	return { found, key, use, lists };
+	const videos: Watched[] = [];
+	return { found, key, use, lists, videos };
 }
 
 type Uses = ReturnType<typeof uses>;
@@ -204,7 +220,10 @@ function atlasUses(u: Uses) {
 				seen.add(at);
 				u.use(id, own);
 			}
-			for (const video of entry.videos ?? []) u.use(video.poster, own);
+			for (const video of entry.videos ?? []) {
+				u.use(video.poster, own);
+				u.videos.push({ ...video, id: `${url}-${entry.id}`, usedOn: [own] });
+			}
 		}
 	}
 }
@@ -287,6 +306,9 @@ function storyUses(u: Uses) {
 			[page(story.title, storyAddress(story.id)), page(PAGE_NAMES.stories, '/stories')],
 			'graphics'
 		);
+		for (const { figure } of story.chapters) {
+			u.use(figure?.picture, page(story.title, storyAddress(story.id)), 'graphics');
+		}
 	}
 }
 
@@ -303,17 +325,30 @@ function modelUses(u: Uses) {
 	}
 }
 
-// A figure's still stands on the landing of Science and on each article that shows its card; its
+// A figure's still stands on the landing of Science and on each piece that shows its card; its
 // drawings on its own page.
 function figureUses(u: Uses) {
 	const landing = page(science.name, '/science');
 	const articles = publishedArticles().filter((a) => a.state === 'full');
 	for (const figure of publishedFigures()) {
 		const on = page(figure.title, figureAddress(figure.id));
-		const cards = articles
-			.filter((a) => a.parts?.some((part) => part.interactive === figure.id))
-			.map(articlePage);
+		const cards = [
+			...articles
+				.filter((a) => a.parts?.some((part) => part.interactive === figure.id))
+				.map(articlePage),
+			...told()
+				.filter((story) => story.interactive === figure.id)
+				.map((story) => page(story.title, storyAddress(story.id))),
+			...([...(content().kinds.get('mission')?.values() ?? [])] as Full[])
+				.filter((entry) => entry.interactive === figure.id)
+				.map((entry) => page(entry.name, entryAddress('mission', entry.id)))
+		];
 		u.use(figure.still, [landing, ...cards], 'graphics');
+		if (figure.type === 'section') {
+			u.use(figure.craft.graphic, on, 'graphics');
+			u.use(figure.plan.picture, on);
+			continue;
+		}
 		for (const { drawing } of [...figure.items, ...figure.facts]) {
 			u.use(drawing?.graphic, on, 'graphics');
 		}
@@ -397,5 +432,6 @@ function gathered(): Manifests {
 	modelUses(u);
 	figureUses(u);
 	const shown = [...u.found.values()].sort((a, b) => a.id.localeCompare(b.id, 'en'));
-	return { shown, sources: cited(), ownWork: shown.filter((one) => one.own) };
+	const videos = [...u.videos].sort((a, b) => a.title.localeCompare(b.title, 'en'));
+	return { shown, videos, sources: cited(), ownWork: shown.filter((one) => one.own) };
 }

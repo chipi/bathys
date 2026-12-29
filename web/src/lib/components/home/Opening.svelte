@@ -56,7 +56,11 @@
 	{#if still && pageHref('/globe', false)}
 		<div class="h-figure">
 			<a class="h-globe" href={pageHref('/globe', false)}>
-				<img src={still.src} alt={words.stillAlt} {...imageAttrs(still.src, slot, true)} />
+				<img
+					src={still.src}
+					alt={still.alt ?? words.stillAlt}
+					{...imageAttrs(still.src, slot, true)}
+				/>
 			</a>
 			<p class="h-credit stamp">
 				{globe.credits.render}

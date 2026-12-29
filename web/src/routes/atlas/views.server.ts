@@ -28,7 +28,8 @@ import {
 import { content, type Content, type Entry } from '#lib/server/content.ts';
 import { featureArticles } from '#lib/server/editorial.ts';
 import { nearestView } from '#lib/globe/labels.ts';
-import { graphic, picture, type Graphic, type Picture } from '#lib/server/media.ts';
+import { figureCard } from '#lib/server/interactive.ts';
+import { graphic, picture, sourceOf, type Graphic, type Picture } from '#lib/server/media.ts';
 import { panelModel } from '#lib/server/models.ts';
 import { release } from '#lib/server/release.ts';
 import { NO_ENTRY } from '#lib/strings/todo.ts';
@@ -64,6 +65,7 @@ export interface FullEntry extends Entry {
 	scientific_name?: { value: string };
 	position?: { lon: number; lat: number };
 	start_year?: { year: number };
+	interactive?: string;
 	story?: {
 		art?: { path: string; alt: string; credit: string };
 		beats?: { when: string; title: string; text: string }[];
@@ -151,6 +153,7 @@ export function frameOf(kind: CatalogueKind, entry: FullEntry, id = pictureId(ki
 			type: 'picture',
 			src: found.src,
 			alt: entry.name,
+			...('alt' in found && found.alt && { description: found.alt }),
 			...(focal && { focal }),
 			...credit(found),
 			// A place's picture is captioned with what it shows.
@@ -183,8 +186,15 @@ function mapsOf(entry: FullEntry): MapPlate[] {
 	return (entry.maps ?? []).flatMap((id) => {
 		const found = record(id) as (Picture & { src: string | null }) | undefined;
 		if (!found) return [];
-		const { src, alt = '', caption = '' } = found;
-		return { src, alt, caption, credit: credit(found).credit };
+		const { src, alt = '', caption = '', narrow } = found;
+		const small = narrow && sourceOf(narrow.file);
+		return {
+			src,
+			alt,
+			caption,
+			credit: credit(found).credit,
+			...(small && { narrow: { src: small, ...(narrow.alt && { alt: narrow.alt }) } })
+		};
 	});
 }
 
@@ -455,7 +465,7 @@ function shotsOf(kind: CatalogueKind, entry: FullEntry, groups: LinkGroup[]) {
 		const { focal } = found;
 		shots.push({
 			src: found.src,
-			alt: caption ?? name,
+			alt: ('alt' in found && found.alt) || caption || name,
 			title,
 			...(focal && { focal }),
 			...credit(found)
@@ -573,6 +583,7 @@ function viewOf(
 			operator,
 			frame: frameOf(kind, entry),
 			maps: mapsOf(entry),
+			...(entry.interactive && { figure: figureCard(entry.interactive) }),
 			...tilesAndTable(kind, entry, operator),
 			about,
 			...(about.length < written.length && { noEntry: true as const }),

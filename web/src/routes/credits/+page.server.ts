@@ -27,12 +27,14 @@ interface Item {
 type Recorded = Picture & { non_commercial?: boolean; no_derivatives?: boolean };
 
 // A licence whose name does not say what it forbids gets the words after it.
-function licenceOf(record: Recorded): string {
+function licenceOf(
+	record: Pick<Recorded, 'licence' | 'licence_id' | 'non_commercial' | 'no_derivatives'>
+): string {
 	const marks = [
-		(record.non_commercial || /-NC(-|$)/.test(record.licence_id)) &&
+		(record.non_commercial || /-NC(-|$)/.test(record.licence_id ?? '')) &&
 			!/\bNC\b|non-?commercial/i.test(record.licence) &&
 			text.nonCommercial,
-		(record.no_derivatives || /-ND(-|$)/.test(record.licence_id)) &&
+		(record.no_derivatives || /-ND(-|$)/.test(record.licence_id ?? '')) &&
 			!/\bND\b|no ?derivatives/i.test(record.licence) &&
 			text.noDerivatives
 	].filter(Boolean);
@@ -83,6 +85,20 @@ function item(shown: Shown): Item {
 	};
 }
 
+// The videos entries link to: listed like a picture, so that all under one licence can be found.
+function videos(): { id: string; name: string; items: Item[] } {
+	const items = manifests().videos.map((video) => ({
+		key: `video-${video.id}`,
+		title: video.title,
+		author: video.credit,
+		licence: licenceOf({ ...video, licence_id: video.licence_id ?? '' }),
+		original: video.source,
+		thumb: null,
+		usedOn: video.usedOn
+	}));
+	return { id: 'videos', name: text.videos, items };
+}
+
 // The names alone: a credit's tail after a slash or a dot says where the file was, not who made it.
 function creditedTo(shown: Shown[]): string[] {
 	const names = shown.flatMap((one) => {
@@ -131,6 +147,15 @@ const page = () => {
 			licences: text.perFile([...licences].sort((a, b) => a.localeCompare(b, 'en')).join(', ')),
 			host: host && { name: host, url: `https://${host}` }
 		}));
+	const linked = videos();
+	if (linked.items.length) {
+		const licences = [...new Set(linked.items.map((item) => item.licence))];
+		sections.push({
+			...linked,
+			licences: text.perFile(licences.sort((a, b) => a.localeCompare(b, 'en')).join(', ')),
+			host: undefined
+		});
+	}
 	return {
 		sections,
 		count: sections.reduce((n, s) => n + s.items.length, 0),

@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Credit } from '#lib/components/feature/types.ts';
+import type { Shot } from '#lib/components/science/types.ts';
 import { data as words } from '#lib/strings/data.ts';
 import { single } from './files';
 
@@ -15,6 +16,9 @@ export interface Picture {
 	caption?: string;
 	alt?: string;
 	map?: true;
+	// A map drawn again for a phone: a second file of the same picture.
+	narrow?: { file: string; alt?: string };
+	chart?: true;
 	focal?: [number, number];
 	no_free_area?: boolean;
 	own?: true;
@@ -45,9 +49,13 @@ export const mediaFile = (file: string): string =>
 	join(process.env.BATHYS_MEDIA_DIR || 'static/media', file);
 
 // Most pictures are not in the repository, so a record can stand without its file.
+// Null where the file is not there.
+export const sourceOf = (file: string): string | null =>
+	existsSync(mediaFile(file)) ? `/media/${file}` : null;
+
 const withSource = <T extends { file: string }>(record: T): T & { src: string | null } => ({
 	...record,
-	src: existsSync(mediaFile(record.file)) ? `/media/${record.file}` : null
+	src: sourceOf(record.file)
 });
 
 // The one place a picture's terms are worded, so that every credit line says both halves of them.
@@ -87,4 +95,23 @@ function from(url: string): string {
 export function creditOf(record: Picture): Credit | null {
 	const { author_or_credit: author, licence, source_page_url: href } = record;
 	return author ? { author, licence, href, from: from(href) } : null;
+}
+
+// A figure's picture: a drawing or a photograph, by the list that holds the id. Only a photograph
+// carries a credit line.
+export function shotOf(id: string): Shot {
+	const drawn = graphic(id);
+	const taken = picture(id);
+	if (drawn && taken) throw new Error(`${id} is in graphics.json and in pictures.json`);
+	if (drawn) return { src: drawn.src, own: true, ...(drawn.focal && { focal: drawn.focal }) };
+	if (!taken) throw new Error(`no picture record ${id}`);
+	const { src, focal, map, chart } = taken;
+	const credit = creditOf(taken);
+	return {
+		src,
+		...(credit && { credit }),
+		...(focal && { focal }),
+		...(map && { map }),
+		...(chart && { chart })
+	};
 }

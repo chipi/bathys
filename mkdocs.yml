@@ -50,6 +50,7 @@ nav:
       - "UXS-011 The Model view": uxs/UXS-011-model-view.md
       - "UXS-012 The figure frame": uxs/UXS-012-the-figure-frame.md
       - "UXS-013 The depth column": uxs/UXS-013-the-depth-column.md
+      - "UXS-014 The dive on a section": uxs/UXS-014-the-dive-on-a-section.md
   - Open questions (RFCs):
       - rfc/index.md
       - "RFC-007 Provenance and credits": rfc/RFC-007-provenance-manifests-and-credits.md
@@ -103,6 +104,7 @@ nav:
       - "ADR-024 Craft models on the Atlas asset": adr/ADR-024-craft-models-are-a-view-on-the-atlas-asset.md
       - "ADR-026 A map is its own field and is shown whole": adr/ADR-026-a-map-is-its-own-field-and-is-shown-whole.md
       - "ADR-027 V1 scope: plates, figures, models": adr/ADR-027-v1-holds-map-plates-interactive-figures-and-craft-models.md
+      - "ADR-028 A narrow file for phones": adr/ADR-028-a-map-may-hold-a-narrow-file-for-phones.md
   - Recipes:
       - recipes/index.md
       - "Working here": recipes/working-here.md

@@ -33,6 +33,12 @@ const without = (root: string) => {
 	for (const file of ['place/test-seamount', 'place/test-ridge', 'mission/test-expedition']) {
 		edit(root, `${file}.json`, (document) => delete (document as Record<string, unknown>).maps);
 	}
+	// A figure's plan is a map too.
+	edit(root, 'interactive/test-dive.json', (document) =>
+		Object.assign((document as unknown as { plan: object }).plan, {
+			picture: 'test-expedition-photo'
+		})
+	);
 };
 
 async function credits() {

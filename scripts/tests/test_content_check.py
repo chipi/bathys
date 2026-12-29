@@ -852,6 +852,11 @@ FIGURE_FAULTS = [
     (FIGURE, lambda d: d["zones"][0].update(text="The first 201 metres."), "201 is said"),
     (FIGURE, lambda d: d["facts"][0].update(quoted=["9 km"]), "does not hold '9 km'"),
     (FIGURE, lambda d: d["pressure"].update({"metres-per-bar": 12}), "metres-per-bar is not in"),
+    (
+        FIGURE,
+        lambda d: d["pressure"].update(deepest={"m": 9000, "bar": 999, "quoted": ["930 bar"]}),
+        "pressure at depth is not in its",
+    ),
     (FIGURE, lambda d: d["floor"].update({"depth-m": 8000}), "the floor: 8000 m is not"),
     (FIGURE, lambda d: d["pressure"].update(note="About 901 bar."), "901 is said and not"),
     (FIGURE, lambda d: d["floor"].update(text=["It is 7 m."]), "the floor: 7 is said"),
@@ -992,3 +997,98 @@ def test_the_drawing_of_a_fact_is_held_like_any_other(content: Path) -> None:
     )
     done = run(content, "--no-source-check")
     assert "the fact at 20 m: the record of plate-fish does not name its subject" in done.stdout
+
+
+DIVE = "interactive/test-dive.json"
+
+
+def halt(document: dict, ident: str) -> dict:
+    return next(found for found in document["stops"] if found["id"] == ident)
+
+
+# One planted fault for each rule of a figure that is a dive on a section.
+DIVE_FAULTS = [
+    (lambda d: halt(d, "floor")["quote"].update(text="we landed"), "not in s1 word for word"),
+    (lambda d: halt(d, "floor")["quote"].update(source="s9"), "s9"),
+    (lambda d: halt(d, "floor")["held"][0].update(quoted=["at 29,000 feet"]), "does not hold"),
+    (lambda d: halt(d, "floor")["held"][1].update(quoted=["7,000 m"]), "does not hold '7,000 m'"),
+    (lambda d: halt(d, "dark").update(text="Dark at 701 m."), "stop 'dark': 701"),
+    (lambda d: halt(d, "dark").update(text="At 07:45 it was dark."), "07:45 is said and not"),
+    (lambda d: halt(d, "dark").update(clock="08:31"), "08:31 is not its minute"),
+    (lambda d: halt(d, "dark").update(minute=31, clock="08:31"), "08:31 is not a time its words"),
+    (lambda d: halt(d, "dark").update(feet=9700), "9700 ft is not a depth its words give"),
+    (lambda d: d["timeline"].__setitem__(1, [30, 9000]), "9800 ft is not on the timeline"),
+    (lambda d: halt(d, "dark").update(text='It was "dark".'), "stands outside its quote"),
+    (lambda d: d["stops"].reverse(), "out of order"),
+    (lambda d: d["stops"].append(dict(d["stops"][-1])), "stop id 'surface' repeats"),
+    (lambda d: d["levels"][0].update({"value-m": 8000}), "the level 'gauge': 8000 m is not"),
+    (lambda d: d["levels"][0].update(text="the floor, 9,100 m"), "the level 'gauge': 9100"),
+    (lambda d: d["notes"][0].update(text="About 7,700 m."), "the note 'The cut': 7700"),
+    (lambda d: d["notes"][1].update(text="Drawn 3 times."), "holds it to nothing"),
+    (lambda d: d["profile"].update({"grid-landing-m": 7000}), "at the landing is not"),
+    (lambda d: d["profile"].update({"grid-deepest-m": 9900}), "grid's deepest is not"),
+    (lambda d: d["profile"].update({"landing-km": 200}), "does not run from 0 past"),
+    (lambda d: d.update({"source-pack": "none.json"}), "is not in docs/research"),
+    (lambda d: d["source-names"].update(s9="A ghost"), "s9"),
+    (lambda d: d["plan"].update(picture="plate-fish"), "plate-fish"),
+    (lambda d: d["craft"].update(graphic="draw-nothing"), "graphic/draw-nothing"),
+    (lambda d: d["pressure"].update({"metres-per-bar": 12}), "metres-per-bar is not in"),
+    (lambda d: d.pop("profile"), "schema: (root): 'profile'"),
+    (lambda d: halt(d, "floor").update(bar=1), "the pressure there is"),
+    (lambda d: d["pressure"]["deepest"].update(bar=999), "pressure at depth is not in its"),
+    (lambda d: d["plate-note"].update(text="At 7,100 m."), "the note on the plate: 7100"),
+    (lambda d: d["plate-note"].update(short="At 7,100 m."), "the note on the plate: 7100"),
+    (lambda d: halt(d, "dark").update(text="It was 3 °C."), "stop 'dark': 3 is said"),
+    (lambda d: d["notes"][0].pop("worked"), "09:45 is said and not quoted"),
+    (lambda d: d.update(zones=[]), "test-dive.json: schema"),
+    (lambda d: halt(d, "floor")["quote"].pop("by"), "schema: stops/3/quote"),
+]
+
+
+@pytest.mark.parametrize("change,message", DIVE_FAULTS)
+def test_a_dive_on_a_section_holds_to_its_rules(content: Path, change, message: str) -> None:
+    edit(content, DIVE, change)
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1 and message in done.stdout, done.stdout
+
+
+@pytest.mark.parametrize("name", ["mission/test-expedition.json", "story/test-story.json"])
+def test_a_piece_names_only_a_figure_there_is(content: Path, name: str) -> None:
+    edit(content, name, lambda d: d.update(interactive="test-ladder"))
+    done = run(content, "--no-source-check")
+    assert done.returncode == 1 and "no such record" in done.stdout, done.stdout
+
+
+def test_a_story_figure_names_a_picture_that_is_there(content: Path) -> None:
+    edit(
+        content,
+        "story/test-story.json",
+        lambda d: d["chapters"][0]["figure"].update(picture="no-such-picture"),
+    )
+    assert any("no-such-picture" in line for line in faults_of(content))
+
+
+@pytest.mark.parametrize("count, faulted", [(3, False), (4, True)])
+def test_a_science_article_holds_three_figures_and_no_fourth(
+    content: Path, count: int, faulted: bool
+) -> None:
+    figure = {"alt": "A figure.", "marks": [], "keys": [], "caption": "A figure."}
+    edit(
+        content,
+        "science-article/test-sst.json",
+        lambda d: d.update(figs={f"made-{n}": figure for n in range(count)}),
+    )
+    found = faults_of(content)
+    assert any("science-article/test-sst" in line and "figs" in line for line in found) is faulted
+
+
+def test_a_science_article_takes_no_third_generated_explainer(content: Path) -> None:
+    drawings = json.loads((content / "graphics.json").read_text("utf-8"))
+    ident = next(k for k, v in drawings.items() if v.get("tool") != "drawn-by-code")
+    figure = {"picture": ident, "alt": "A.", "marks": [], "keys": [], "caption": "A."}
+    edit(
+        content,
+        "science-article/test-sst.json",
+        lambda d: d.update(figs={f"made-{n}": figure for n in range(3)}),
+    )
+    assert any("generated explainers" in line for line in faults_of(content))

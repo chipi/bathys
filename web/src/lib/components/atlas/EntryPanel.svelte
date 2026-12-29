@@ -8,9 +8,11 @@
 	import { LENS, type LensSwitch } from '#lib/components/shell/lens.ts';
 	import { pageHref } from '#lib/components/shell/links.ts';
 	import Todo from '#lib/components/ui/Todo.svelte';
-	import { atlas, model } from '#lib/strings/index.ts';
+	import { atlas, here, model } from '#lib/strings/index.ts';
 	import DrawnTag from './DrawnTag.svelte';
+	import FigureCard from '../interactive/FigureCard.svelte';
 	import EntryMaps from './EntryMaps.svelte';
+	import StateMark from '#lib/components/ui/StateMark.svelte';
 	import LinkedEntries from './LinkedEntries.svelte';
 	import Shot from './Shot.svelte';
 	import VideoTile from './VideoTile.svelte';
@@ -174,7 +176,14 @@
 					style:object-position={position(hero.focal)}
 				/>
 			{:else}
-				<Shot frame={entry.frame} class="cp-img" colour={entry.colour} sizes={wide} priority />
+				<Shot
+					frame={entry.frame}
+					class="cp-img"
+					colour={entry.colour}
+					sizes={wide}
+					priority
+					described
+				/>
 			{/if}
 			<figcaption class="stamp">
 				{#if heroCredit.note}<span class="cp-note">{heroCredit.note}</span>{/if}
@@ -242,7 +251,12 @@
 		{#each entry.about as paragraph, index (index)}<p class="cp-lede">{paragraph}</p>{/each}
 		{#if entry.noEntry}<p><Todo note="placeEntry" /></p>{/if}
 		<EntryMaps maps={entry.maps} />
+		{#if entry.figure}<FigureCard card={entry.figure} />{/if}
 		{@render today?.()}
+		{#if entry.kind === 'place' && entry.noPosition}
+			<h2>{here.title}</h2>
+			<p class="cp-down"><StateMark state="unavailable" /> {here.noPosition}</p>
+		{/if}
 		<LinkedEntries {links} />
 	</section>
 
@@ -363,7 +377,7 @@
 					<button
 						type="button"
 						aria-current={(chosen ?? 0) === index}
-						aria-label={words.showPicture(picture.title)}
+						aria-label={words.showPicture(picture.alt)}
 						onclick={() => show(index)}
 					>
 						<img

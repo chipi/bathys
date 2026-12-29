@@ -93,6 +93,7 @@ export interface Chapter {
 	ps: string[];
 	note?: string;
 	verdicts?: Verdict[];
+	figure?: { picture: string; alt: string; caption: string };
 	exhibit?: Exhibit;
 }
 
@@ -102,6 +103,7 @@ export interface Story extends Piece {
 	dek: string;
 	collection: string;
 	published: string;
+	interactive?: string;
 	hero?: { picture: string; alt: string; caption: string };
 	evidence: Record<
 		string,

@@ -43,7 +43,7 @@
 			"h": "Part 2",
 			"ps": [
 				"A paragraph.",
-				"In the made-up sea the pressure grows by 1 bar for every 10 metres. Its first 200 metres are the lit ones."
+				"In the made-up sea the pressure grows by 1 bar for every 10 metres. Its first 200 metres are the lit ones. At the deepest made-up spot, 9,000 m, it is about 930 bar."
 			],
 			"interactive": "test-column"
 		},

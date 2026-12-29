@@ -13,10 +13,12 @@ const all = (folder) =>
         .map((file) => JSON.parse(readFileSync(join(contentDir(), folder, file), 'utf8')))
     : [];
 
-const columns = all('interactive').filter((figure) => figure.type === 'column');
+const figures = all('interactive');
+const columns = figures.filter((figure) => figure.type === 'column');
+const sections = figures.filter((figure) => figure.type === 'section');
 const metres = (depth) => `${new Intl.NumberFormat('en-GB').format(depth)} m`;
 
-test.skip(!columns.length, 'the content holds no interactive figure');
+test.skip(!figures.length, 'the content holds no interactive figure');
 
 function watch(page) {
   const errors = [];
@@ -243,6 +245,142 @@ for (const figure of columns) {
         await expect(page.getByRole('button', { name: 'Go down' })).toHaveCount(0);
         expect(await sideways(page)).toBe(false);
         expect(await overlaps(page)).toEqual([]);
+      });
+    });
+  });
+}
+
+// Every pair of words in the drawing that is shown that lies over another, or leaves the drawing.
+const crowded = (page) =>
+  page.evaluate(() => {
+    const drawing = [...document.querySelectorAll('.ifig-section svg.section')].find(
+      (svg) => svg.getBoundingClientRect().width
+    );
+    const edge = drawing.getBoundingClientRect();
+    const boxes = [...drawing.querySelectorAll('text')].map((node) => ({
+      text: node.textContent.trim(),
+      ...node.getBoundingClientRect().toJSON()
+    }));
+    const found = [];
+    for (let i = 0; i < boxes.length; i++) {
+      const a = boxes[i];
+      if (a.left < edge.left - 1 || a.right > edge.right + 1)
+        found.push(`${a.text} leaves the drawing`);
+      for (const b of boxes.slice(i + 1)) {
+        const across = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        const down = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (across > 1 && down > 2) found.push(`${a.text} | ${b.text}`);
+      }
+    }
+    return found;
+  });
+
+for (const figure of sections) {
+  const time = (page) => page.getByRole('slider', { name: 'Time of day' });
+  const heading = (page) => page.locator('.ifig-section .panel h2');
+  const last = figure.stops[figure.stops.length - 1];
+  const open = async (page) => {
+    await page.goto(address(figure));
+    await expect(page.locator('.ifig-section .dl-player')).toHaveClass(/dl-live/);
+  };
+
+  test.describe(figure.id, () => {
+    for (const [width, height] of [
+      [1440, 900],
+      [960, 800],
+      [390, 844],
+      [320, 700]
+    ]) {
+      test(`stands whole and unmoving at ${width}`, async ({ page }) => {
+        await page.setViewportSize({ width, height });
+        await page.addInitScript(() => {
+          window.__shift = 0;
+          new PerformanceObserver((list) => {
+            for (const entry of list.getEntries())
+              if (!entry.hadRecentInput) window.__shift += entry.value;
+          }).observe({ type: 'layout-shift', buffered: true });
+        });
+        const errors = watch(page);
+        await open(page);
+        for (let y = 0; y < 6; y++) await page.mouse.wheel(0, height);
+        await page.waitForLoadState('networkidle');
+        expect(await sideways(page)).toBe(false);
+        expect(await crowded(page)).toEqual([]);
+        expect(await page.evaluate(() => window.__shift)).toBeLessThan(0.02);
+        expect(errors).toEqual([]);
+      });
+    }
+
+    test('gives a phone the words of the stop on the screen that holds the controls', async ({
+      page
+    }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await open(page);
+      await page.locator('.ifig-section .stage').evaluate((node) => node.scrollIntoView());
+      const next = await page.getByRole('button', { name: 'Next stop' }).boundingBox();
+      const title = await heading(page).boundingBox();
+      expect(title.y).toBeGreaterThan(next.y + next.height);
+      // Above the bar at the foot of a phone, with the first line of the caption under it.
+      expect(title.y + title.height + 40).toBeLessThan(844 - 60);
+    });
+
+    test('goes from stop to stop by the keyboard', async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await open(page);
+      await time(page).focus();
+      await page.keyboard.press('Home');
+      await expect(heading(page)).toHaveText(figure.stops[0].title);
+      await page.keyboard.press('PageDown');
+      await expect(heading(page)).toHaveText(figure.stops[1].title);
+      await page.keyboard.press('End');
+      await expect(heading(page)).toHaveText(last.title);
+      await expect(time(page)).toHaveAttribute('aria-valuetext', new RegExp(last.title));
+      await page.getByRole('button', { name: 'Previous stop' }).press('Enter');
+      await expect(heading(page)).toHaveText(figure.stops[figure.stops.length - 2].title);
+    });
+
+    test('plays when asked, and only then', async ({ page }) => {
+      await open(page);
+      await time(page).focus();
+      await page.keyboard.press('Home');
+      await page.waitForTimeout(500);
+      await expect(time(page)).toHaveValue('0');
+      await page.getByRole('button', { name: 'Play the day' }).click();
+      await page.waitForTimeout(1500);
+      await page.getByRole('button', { name: 'Pause' }).click();
+      const stood = await time(page).inputValue();
+      expect(Number(stood)).toBeGreaterThan(0);
+      await page.waitForTimeout(500);
+      await expect(time(page)).toHaveValue(stood);
+    });
+
+    test('steps and does not play under reduced motion', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await open(page);
+      await expect(page.getByRole('button', { name: 'Play the day' })).toHaveCount(0);
+      await time(page).focus();
+      await page.keyboard.press('Home');
+      await page.getByRole('button', { name: 'Next stop' }).click();
+      await expect(heading(page)).toHaveText(figure.stops[1].title);
+    });
+
+    test.describe('without scripts', () => {
+      test.use({
+        javaScriptEnabled: false,
+        viewport: { width: 390, height: 844 }
+      });
+
+      test('holds every stop, and no control that would do nothing', async ({ page }) => {
+        await page.goto(address(figure));
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(figure.title);
+        await page.locator('.ifig-section summary').click();
+        await expect(page.locator('.ifig-section details li')).toHaveCount(figure.stops.length);
+        for (const stop of figure.stops) {
+          await expect(page.getByRole('heading', { level: 3, name: stop.title })).toBeVisible();
+        }
+        await expect(page.getByRole('slider')).toHaveCount(0);
+        await expect(page.getByRole('button', { name: 'Next stop' })).toHaveCount(0);
+        expect(await sideways(page)).toBe(false);
       });
     });
   });

@@ -1,6 +1,9 @@
 // The block "Here today" of a place's panel.
 export const here = {
 	title: 'Here today',
+	// A place with no position has no sea square, so it has nothing measured. Why it has no position
+	// stands above, in the record's own words; nothing of where it is goes into this.
+	noPosition: 'This place is given no position here, so nothing measured at sea is shown for it.',
 	temperature: 'Sea surface temperature',
 	anomaly: 'Difference from normal',
 	above: (value: string, period: string) => `${value} above the ${period} average for this day`,

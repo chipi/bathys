@@ -19,6 +19,7 @@
     "title": { "$ref": "bathys:common#/$defs/text" },
     "question": { "$ref": "bathys:common#/$defs/text" },
     "dek": { "$ref": "bathys:common#/$defs/text" },
+    "interactive": { "$ref": "bathys:common#/$defs/slug" },
     "collection": { "$ref": "bathys:common#/$defs/slug" },
     "published": { "$ref": "bathys:common#/$defs/date" },
     "hero": {
@@ -67,6 +68,16 @@
                 "word": { "enum": ["Holds", "Weakened", "Open", "Not found", "Ruled out"] },
                 "scope": { "$ref": "bathys:common#/$defs/text" }
               }
+            }
+          },
+          "figure": {
+            "type": "object",
+            "required": ["picture", "alt", "caption"],
+            "additionalProperties": false,
+            "properties": {
+              "picture": { "$ref": "bathys:common#/$defs/slug" },
+              "alt": { "$ref": "bathys:common#/$defs/text" },
+              "caption": { "$ref": "bathys:common#/$defs/text" }
             }
           },
           "exhibit": {

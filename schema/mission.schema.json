@@ -16,7 +16,9 @@
     "kind": { "enum": ["exp", "cruise", "prog"] },
     "status": { "enum": ["historic", "complete", "running"] },
     "pic": { "$ref": "bathys:common#/$defs/slug" },
+    "interactive": { "$ref": "bathys:common#/$defs/slug" },
     "maps": { "$ref": "bathys:common#/$defs/maps" },
+    "videos": { "$ref": "bathys:common#/$defs/videos" },
     "no_operator": { "type": "string", "minLength": 10 },
     "person_operators": { "$ref": "bathys:common#/$defs/personOperators" },
     "story": {

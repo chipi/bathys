@@ -1,8 +1,8 @@
 # UXS-012 — The figure frame
 
-> **Status** · Draft v0.1 · 2026-12-29  
+> **Status** · Draft v0.2 · 2026-12-29  
 > **Visual fidelity** · Verified against prototype (the four prototype figures, read as code and screenshots); the frame
-> itself is read against the built depth column only  
+> itself is read against the built depth column and dive  
 > **IA anchor** · IA §surfaces/science · IA §url-structure · IA §shared-tokens  
 > **Related PRD** · PRD-008  
 > **Related ADRs** · ADR-027  
@@ -43,7 +43,7 @@ column does.
 | Token | Value | Use |
 |---|---|---|
 | `--ifig-control` | 44px | Smallest side of a control |
-| `--ifig-width` | 720px | Widest stage |
+| `--ifig-width` | 720px, 1100px for a stage with a panel beside it | Widest stage |
 
 ## Layout
 
@@ -60,14 +60,15 @@ than the text column.
 ## What is shared and what is a figure's own
 
 Shared, for every figure: `Frame.svelte` (head, notes, folded sources, review line, the states), `FigureCard.svelte`
-(the card a piece shows), `play.ts`, the release filter, the address and the budget check.
+(the card that a science article, a mission or a story shows), `play.ts`, the release filter, the address and the
+budget check. `Player.svelte` (the line of a figure's time with its depth drawn, its stops, the step before and after and play; it
+draws and reports, and the figure holds the time and the play) and
+`Alternative.svelte` (the content as a folded list) are for every figure after the depth column.
 
-The depth column's own, to be pulled out or met with a sibling by the next figure: the content schema (its `type` is
-`column` and its fields stand at the top), the content rule, `ColumnView` and the loader that builds it, the search
-and credit records (they read `zones`, `items`, `facts` and `floor`), the page, which always draws the column, and the
-rail, read-out, play and step buttons, which live in `Column.svelte`. A figure that fetches data needs the Loading and
-Error states with its still, its data counted by the budget, and a card that pieces other than a science article can
-name.
+A figure's own: its `type` with its fields in the content schema, its content rule, its view and the loader that builds
+it, its search text and the pictures it claims. The depth column keeps its rail and read-out inside
+`Column.svelte` and takes the player's buttons alone. A figure that fetches data needs the Loading and Error states with its still, and its data counted by
+the budget.
 
 ## Component states
 
@@ -100,4 +101,6 @@ buttons stand where play stood. The decorative marks and lines are hidden from a
 
 ## Changelog
 
+- v0.2 · 2026-12-29 · The dive on a section (UXS-014): shared range and folded list, a wider stage, cards on missions and
+  stories.
 - v0.1 · 2026-12-29 · First contract, with the depth column.

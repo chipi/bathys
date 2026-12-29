@@ -81,6 +81,17 @@ Commons deletes the file. Where a file offers several licences, one is chosen an
 - A licence that forbids a change the picture needs: a picture under an `ND` licence that must be cropped or marked up.
 - A page that names no licence and no terms that allow our use.
 
+### Frames an agency has published
+
+Much of the deep sea has no picture but what a vehicle's camera recorded. Such a frame is used when the agency or
+institute that made the dive has itself published it as a picture, on its own site or in its own picture gallery,
+under a licence above, and the file is large enough (step 1). The picture's own page is the source: it shows a still
+picture with its credit and terms. The record names that page like any other.
+
+A frame we would take from a video ourselves is never used: no screenshot of a player, no frame exported from a
+downloaded file or a stream, whatever the video's licence. A video's poster image and a thumbnail of a clip are not
+published pictures either. The owner decided this.
+
 ### Removal pass
 
 The records of pictures taken from Commons are checked against Commons from time to time: the file page still exists
@@ -223,7 +234,7 @@ was cut. The original stays on its source page.
 
 Two or three items at least, five at most, the hero included. Each item adds something the others do not: in
 use, a detail, the inside, on its support ship, then and now. Two views of the same angle count as one. At most
-one item is a video, chosen by hand, on a research asset: `videos`, with `title` as the channel writes it, `credit`
+one item is a video, chosen by hand, on a research asset or a mission: `videos`, with `title` as the channel writes it, `credit`
 (the channel), `licence` as read on its page, `source` (the https address of the page), and `date` and `length_s`
 where the page gives them. Its tile is a link to that page: nothing of the video is copied, and no still or
 thumbnail of it is ever used. The tile shows the entry's own picture, or the picture of ours that `poster` names (a

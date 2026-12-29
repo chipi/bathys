@@ -22,7 +22,7 @@ export function stillOf(model: ModelFile) {
 	if (!found?.src) return undefined;
 	return {
 		src: found.src,
-		alt: found.caption ?? found.title,
+		alt: found.alt ?? found.caption ?? found.title,
 		credit: `${found.author_or_credit} · ${found.licence}`
 	};
 }

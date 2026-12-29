@@ -109,7 +109,10 @@ def named(content):
     for name in ("pictures", "graphics"):
         path = Path(content) / f"{name}.json"
         if path.is_file():
-            files |= {record["file"] for record in json.loads(path.read_text("utf-8")).values()}
+            for record in json.loads(path.read_text("utf-8")).values():
+                files |= {record["file"]}
+                if "narrow" in record:
+                    files.add(record["narrow"]["file"])
     return sorted(file for file in files if sized(file))
 
 

@@ -97,3 +97,41 @@ describe('a video in a gallery', () => {
 		expect(html).toMatch(/id="tab-pictures"[^>]*>\s*Pictures\s*<span class="cp-n">5</);
 	});
 });
+
+describe('a video on the Credits page', () => {
+	it('is listed with its channel, its licence and what it forbids, and the entry that links to it', async () => {
+		fixtureContent();
+		const { load } = await import('../credits/+page.server');
+		type Section = {
+			id: string;
+			items: {
+				title: string;
+				author: string;
+				licence: string;
+				usedOn: { href: string | null }[];
+			}[];
+		};
+		const found = (load as unknown as () => { sections: Section[] })().sections.find(
+			(section) => section.id === 'videos'
+		)!;
+
+		const mission = found.items.find((item) => item.title === 'A made-up survey on film')!;
+		expect(mission.author).toBe('A test channel');
+		expect(mission.licence).toBe('CC BY-NC 4.0');
+		expect(mission.usedOn.map((page) => page.href)).toEqual(['/atlas/mission/test-survey']);
+		expect(found.items.length).toBeGreaterThan(1);
+	});
+});
+
+describe('a mission with a video', () => {
+	it('shows it in its gallery as an asset does', async () => {
+		fixtureContent();
+		const { entryView } = await import('./views.server');
+
+		expect(entryView('mission', 'test-survey').entry.video).toMatchObject({
+			href: 'https://video.example.org/watch?v=survey',
+			channel: 'A test channel',
+			length: '1 min 30 s'
+		});
+	});
+});

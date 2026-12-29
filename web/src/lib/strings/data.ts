@@ -34,7 +34,7 @@ export const data = {
 	withPermission: (licence: string) => `${licence}, shown with the photographer’s permission`,
 	credits: {
 		title: 'Credits · Bathys',
-		line: 'Every picture and drawing Bathys shows, with its author, its licence or terms and where it is used.',
+		line: 'Every picture and drawing Bathys shows and every video it links to, with its author, its licence or terms and where it is used.',
 		images: (n: number) => (n === 1 ? 'image' : 'images'),
 		sources: (n: number) => (n === 1 ? 'source' : 'sources'),
 		from: 'from',
@@ -43,6 +43,8 @@ export const data = {
 		commons: 'Wikimedia Commons',
 		photographs: 'Our own photographs',
 		maps: 'Bathys maps',
+		videos: 'Videos, linked at their own sites',
+		charts: 'Bathys charts',
 		illustrations: 'Bathys illustrations',
 		renders: 'Bathys renders from providers’ data',
 		modelRenders: 'Bathys renders of its craft models',
@@ -165,6 +167,11 @@ export const data = {
 			name: 'Bathys maps',
 			what: 'Locator cards, place plates and sections',
 			made: 'Drawn by code from NOAA ETOPO1 relief and depths and from Natural Earth coasts and names.'
+		},
+		dataCharts: {
+			name: 'Bathys charts',
+			what: 'Charts of measured records, shown as pictures',
+			made: 'Drawn by code from the data each chart names.'
 		},
 		modelRenders: {
 			name: 'Still pictures of the craft models',

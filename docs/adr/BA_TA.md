@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.72 · 2026-12-29  
+> **Status** · v0.76 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -132,7 +132,7 @@ serves, every page prerendered:
 | `/atlas/place/{id}/story` | A feature article: plate, sketch, scale figure, month strip and route map on a plain ground |
 | `/atlas/event/` | One shell for every event, which reads the id from the address and calls route 5 |
 | `/science`, `/science/{section}`, `/science/{section}/{article}` | The landing with the glossary, eleven section pages with the light, pressure and echo instruments, and each full science article. A title still to be written is named without a link |
-| `/science/figures/{id}` | One page per interactive figure (ADR-027, PRD-008, UXS-012): heading, the figure, source notes, sources and the review line, whole without scripts. Built today: the depth column (UXS-013), whose labels are placed at build (`web/src/lib/components/interactive/layout.ts`). A release builds a page, a card, a search record and a credit only for a figure with a recorded review. The figures' own code stays within 120 KB gzipped beyond shared chunks, is fetched only on these pages, and the data of each page, drawings included, within 3 MB (a figure that fetches data counts it per edition, RFC-022); `web/scripts/figure-budget.mjs` holds both after every build |
+| `/science/figures/{id}` | One page per interactive figure (ADR-027, PRD-008, UXS-012): heading, the figure, source notes, sources and the review line, whole without scripts. Built today: the depth column (UXS-013), whose labels are placed at build (`web/src/lib/components/interactive/layout.ts`), and a dive on a section (UXS-014), drawn at build at two widths. A release builds a page, a card, a search record and a credit only for a figure with a recorded review. The figures' own code stays within 120 KB gzipped beyond shared chunks, is fetched only on these pages, and the data of each page, drawings included, within 3 MB (a figure that fetches data counts it per edition, RFC-022); `web/scripts/figure-budget.mjs` holds both after every build |
 | `/stories`, `/stories/{id}` | The index and the written stories: verdicts, charts as SVG, a scorecard built from the verdicts, an evidence note behind each marked claim |
 | `/data` | The Sources page: a table of datasets filled from route 21 in the browser, with licence, cadence and the provider's page from a dataset snapshot when the build has one, and under it each listed dataset's citation, the snapshot's `credit_text`, at `#cite` (§contracts/dataset-snapshot; D236). It is prerendered with the headings and a line saying the list is not available yet |
 | `/credits`, `/colophon`, `/library` | Generated from the content at build (`web/src/lib/server/manifests.ts`): every picture and drawing a page shows, what Bathys makes itself, and every cited source once |
@@ -1177,7 +1177,7 @@ rejects a field it does not list.
 
 | Kind | Required besides | Optional besides |
 |---|---|---|
-| Mission | `type`, `status` (`historic`, `complete`, `running`), `years`; one of a `run_by` relation, `person_operators` or `no_operator` (why there is none) (D82, D85, D263) | `pic`, `maps`, `story` `{art {path, alt, credit}, beats [{when, title, text}], note}`, `start_year`, `end_year`, `end_year_unknown` |
+| Mission | `type`, `status` (`historic`, `complete`, `running`), `years`; one of a `run_by` relation, `person_operators` or `no_operator` (why there is none) (D82, D85, D263) | `pic`, `maps`, `videos`, `story` `{art {path, alt, credit}, beats [{when, title, text}], note}`, `start_year`, `end_year`, `end_year_unknown` |
 | Asset | `type`, `status` (`active`, `retired`, `historic`, `commissioning`), `years`, `depth` (number or null), one of an `operated_by` relation or `person_operators` (D263) | `about`, `depthNote`, `dived`, `service`, `serviceLabel`, `track`, `gallery`, `videos`, `external_id`, `start_year`, `end_year`, `end_year_unknown` |
 | Organization | `type`, `status` (`active`, `historic`), `years`, `colour` | `short`, `about`, `pic`, `position` |
 | Species | `type` | `scientific_name` `{value, sources}`, `about`, `gallery`, `external_id` |
@@ -1191,11 +1191,15 @@ build: an id in `maps` has such a record; `marks` is listed, is empty only with 
 none with `no_position`, whoever names the map; a place with `no_position`, and a mission related to one by a
 relation on either side, names only `region_only` maps; no `pic`, gallery or `hero` names a map, and no map is
 recorded under an asset's id. What `marks` leaves out no check finds. A map is credited as every picture is.
+A map's record may hold `narrow` (ADR-028), a second file of the same map for a narrow screen, with `file`, `sha256`,
+`bytes`, `master` and perhaps `alt`; it is stored, sized and checked as any picture.
+The record of a stored chart, which is no map, has `chart: true` and `own: true`; the pages link it at full size as
+they do a map, and Credits lists it under Bathys charts.
 
-**Interactive figures** (ADR-027). A figure is written content: `type` (`column` is the one built), `title`,
+**Interactive figures** (ADR-027). A figure is written content: `type` (`column` or `section`), `title`,
 `line`, `still` (a picture or graphic id), `alt` and perhaps `still-alt` for the still alone, its words, `sources`
-and `reviewed`. A part of a science article may name one in `interactive`, and then shows its still, its line and a
-link. A depth column lists `items`, each with the piece it links to (`ref`), its `depth-m`, its `line`, the words it
+and `reviewed`. A part of a science article, a mission or a story may name one in `interactive`, and then shows its
+still, its line and a link. A depth column lists `items`, each with the piece it links to (`ref`), its `depth-m`, its `line`, the words it
 `quoted` and perhaps a `drawing` of `graphics.json`; its zones, facts, pressure rule and floor quote in the same
 way. The content check holds, in every build:
 
@@ -1212,6 +1216,21 @@ way. The content check holds, in every build:
 A release also refuses a figure with no review and one that quotes a piece it withholds. No rule reads the `title`,
 `line` of the figure, `intro`, `alt`, `still-alt`, `notes`, `floor.note` or an item's `name`: the independent review
 does (ADR-018). Nor does a rule read whether the quoted words support the sentence. Keys use hyphens.
+
+**A dive on a section** lists its `stops` once, in order, each with its `minute` from `start`, a `title`, a `text`,
+perhaps a `clock`, a depth in `feet` and one `quote`, and what it is `held` to; with the `timeline` of depth over
+minutes, the `levels`, the sea floor's `profile`, the `plan` and the `craft`. The stops are the one home of what
+happened when, and any other view of the dive reads them. A stop is held to a piece, or to a source whose passages
+stand word for word in the figure's `source-pack` under `docs/research`, each source with how it was found free to
+read. The content check holds, in every build: a quotation stands in a passage of its source; no quotation stands in a
+stop's text; every figure and time of day in a stop's title and text is in the quoted words; a clock is its minute, and
+it and a depth in feet are in the words unless marked as `worked` out; a depth agrees with the timeline; a level's
+depth and every figure in a level or a note is in its words or is one the profile gives; the profile runs from zero
+past the landing and agrees with the two depths recorded from the grid. Each stop's `bar` is the figure's one rule of pressure at its depth on the timeline, so that any view reads it and
+none works out its own: 1 bar at the surface and 1 for every `metres-per-bar`, with the denser deep water where
+`pressure.deepest` gives it in quoted words; both figures use this rule. The `plate-note` is held as a level is. A Celsius figure beside its quoted
+Fahrenheit is taken as quoted, and a note's `worked` times are its own reckoning. No rule reads whether the words support the
+sentence.
 
 **The split of the shared entry** is built: `entry.schema.json` asks none of
 `type`, `status` and `years`, and each kind's schema asks what it needs.
@@ -1406,13 +1425,14 @@ address, fails on a name that does not resolve, and derives the other direction
 | Piece | Required | Optional |
 |---|---|---|
 | Science section | `name`, `line`, `tool` (`light`, `pressure`, `sound` or null), `articles` (ids, in reading order) | `opener`, its 101, two paragraphs |
-| Science article | `section`, `title`, `state` (`full` or `planned`); a full one also `line`, `short` (3), `parts` (5 to 7), `terms`, `more` (2 to 4), `sources`, `reviewed` | `hero` `{picture, alt, caption}`, `figs` (at most 2), `live` `{h, rows, links, note?}`, `relations` |
+| Science article | `section`, `title`, `state` (`full` or `planned`); a full one also `line`, `short` (3), `parts` (5 to 7), `terms`, `more` (2 to 4), `sources`, `reviewed` | `hero` `{picture, alt, caption}`, `figs` (at most 3, at most 2 of them generated explainers), `live` `{h, rows, links, note?}`, `relations` |
 | Story | `title`, `question`, `dek`, `collection` (an id of `order.json`), `published`, `evidence` (key to `{claim, observed, source_text, sources}`), `chapters`, `follow` `{atlas, science, data}`, `sources`, `reviewed` | `hero` |
 | Feature article | `kicker`, `title`, `dek`, `body` (blocks, at most two quotes), `relations` (`about` its place), `reviewed`; its `id` is the place's | `hero` |
 
 A `planned` article holds `id`, `section`, `title`, `state` and perhaps `line`;
 it is hidden in a release, and the mock-up's short texts are not carried (D101).
-A story chapter is `{id, h, ps, note?, verdicts?, exhibit?}`, a verdict
+A story chapter is `{id, h, ps, note?, verdicts?, figure?, exhibit?}`, `figure`
+being `{picture, alt, caption}`, a stored chart or map; a verdict
 `{idea, word, scope}` with `word` one of `Holds`, `Weakened`, `Open`,
 `Not found` or `Ruled out`; an exhibit is `bars`, `line`, `table` or
 `scorecard`. In a paragraph `{ev:key}` places an evidence marker. A chart or
@@ -1453,7 +1473,7 @@ The file shapes of guided tours belong to RFC-008, after V1.
 | Record (mock-up source) | Required | Optional |
 |---|---|---|
 | Picture record (`content/pictures.json`), keyed by picture id | `file`, `title`, `author_or_credit`, `licence`, `licence_id` (normalised), `source_page_url`; for a release, `licence_url` where the licence asks attribution and `sha256` of the fetched file for a picture by others (D24) | `own`, `licence_url` otherwise, `non_commercial` and `no_derivatives` (each set by hand where the basis is a decision; else derived from `licence_id`), `image_url`, `caption`, `description`, `subject`, `focal` [x, y], `score`, `model_score`, `picked`, `why`, `reason`, `rejected` [page, score, reason] (ADR-007) |
-| Video, on an asset, one at most | `title`, `credit` (the channel), `licence`, `source` (https) | `licence_id`, `date`, `length_s`, `poster` (an id of a picture of ours), `embed`, `non_commercial`, `no_derivatives` |
+| Video, on an asset or a mission, one at most | `title`, `credit` (the channel), `licence`, `source` (https) | `licence_id`, `date`, `length_s`, `poster` (an id of a picture of ours), `embed`, `non_commercial`, `no_derivatives` |
 | 3D model made by others, for the Globe (after V1, D29; no file; a craft model is not one, ADR-024) | `id`, `file`, `title`, `author_or_credit`, `licence`, `licence_id`, `licence_basis`, `source_page_url` | `licence_url`, `non_commercial`, `no_derivatives` |
 | Graphics, served (`content/graphics.json`; see "Graphics record"), keyed by graphic id | `file`, `aspect`, `style`, `date`, `tool`, `reference` | `name`, `sci`, `look`, `labels`, `note`, `length_m`, `focal`, `modifications` (ADR-008) |
 | Graphics, not served (`docs/recipes/house-graphics-records.json`, beside the recipe), keyed by graphic id | `prompt` (the brief), `check` (the check note), `checked_by` (the checker), `model`, `job_id` (the job), `modifications`, `reference` | none |
@@ -2086,6 +2106,7 @@ those that wait on the platform. An ADR then records the result.
 | ADR-024 | Craft models are a view on the Atlas asset, drawn with Three.js, and are part of V1 | Accepted |
 | ADR-026 | A map is its own field of an entry and is shown whole | Accepted |
 | ADR-027 | V1 holds the map plates, four interactive figures and three craft models | Accepted |
+| ADR-028 | A map may hold a narrow file for phones | Accepted |
 
 ### External dependencies
 
@@ -2104,6 +2125,12 @@ RFC row here.
 
 ## Changelog
 
+- v0.76 · 2026-12-29 · §contracts/curated-files: a science article holds at most three figures, two of them
+  generated explainers at most; a story chapter may hold a `figure`; a stored chart's record has `chart: true`.
+- v0.75 · 2026-12-29 · §contracts/curated-files: a mission may carry a video, as an asset does.
+- v0.74 · 2026-12-29 · ADR-028: §contracts/curated-files gains `narrow` of a map's record; `map` ADR-028.
+- v0.73 · 2026-12-29 · The dive on a section: §components/web-app; §contracts/curated-files the `section` figure and the
+  cards on missions and stories.
 - v0.72 · 2026-12-29 · §components/craft-model: the colouring by confidence is a writer's tool. `map`: RFC-021
   v0.7.
 - v0.71 · 2026-12-29 · §contracts/curated-files: a video's fields, and its tile is a link; §constraints/own-origin-only:

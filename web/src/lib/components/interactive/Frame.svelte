@@ -16,7 +16,7 @@
 	let { figure, state = 'ready', children }: Props = $props();
 </script>
 
-<article class="ifig-frame" data-state={state}>
+<article class={['ifig-frame', { broad: !!figure.section }]} data-state={state}>
 	<header>
 		<p class="crumb"><a href="/science">{science.name}</a> / {figure.title}</p>
 		<h1>{figure.title}</h1>
@@ -64,6 +64,10 @@
 		--ifig-width: 720px;
 		max-width: calc(var(--ifig-width) + var(--ifig-control) + 12px);
 		margin-inline: auto;
+	}
+	/* A section stands beside its panel and wants the room. */
+	.broad {
+		--ifig-width: 1100px;
 	}
 	header {
 		padding-top: 20px;

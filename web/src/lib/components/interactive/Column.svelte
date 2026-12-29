@@ -4,10 +4,12 @@ the play and the steps. -->
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { interactive } from '#lib/strings/index.ts';
+	import Controls from '../player/Player.svelte';
 	import Drawn from './Drawn.svelte';
 	import { depthAt, place, positionOf, type Laid } from './layout.ts';
 	import Marks from './Marks.svelte';
 	import { player, type Player } from './play.ts';
+	import { barUnder } from './section.ts';
 	import type { Band, ColumnView, Layout, Thing } from './types.ts';
 
 	let { column: built }: { column: ColumnView } = $props();
@@ -68,10 +70,7 @@ the play and the steps. -->
 		const found = at >= floorY ? column.floorDepth : depthAt(at, stage.points);
 		return found < 200 ? Math.round(found) : Math.min(column.floorDepth, Math.round(found / 5) * 5);
 	});
-	const bar = $derived.by(() => {
-		const exact = 1 + depth / column.metresPerBar;
-		return exact < 100 ? Math.round(exact) : Math.round(exact / 5) * 5;
-	});
+	const bar = $derived(barUnder(column.pressure, depth));
 	const ticks = $derived(
 		[0, 200, 1000, 4000, 6000]
 			.filter((d) => d < column.floorDepth)
@@ -214,7 +213,7 @@ the play and the steps. -->
 		);
 		// The reader's own hand stops the play.
 		const stop = (event: Event) => {
-			if (!(event.target as Element).closest?.('.ifig-play')) run?.stop();
+			if (!(event.target as Element).closest?.('.dl-play')) run?.stop();
 		};
 		const hands = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
 		for (const name of hands) window.addEventListener(name, stop, { passive: true });
@@ -367,18 +366,25 @@ the play and the steps. -->
 					<span>{words.pressure(bar)}</span>
 				</p>
 				<div class="buttons" bind:this={play}>
-					{#if still}
-						<button type="button" onclick={() => go(shallower ?? 0)} disabled={at <= 0}>
-							{words.shallower}
-						</button>
-						<button type="button" onclick={() => go(deeper ?? floorY)} disabled={at >= floorY}>
-							{words.deeper}
-						</button>
-					{:else}
-						<button type="button" class="ifig-play" aria-pressed={playing} onclick={press}>
-							{playing ? words.pause : words.play}
-						</button>
-					{/if}
+					<Controls
+						skin="plate"
+						line={false}
+						time={at}
+						length={floorY}
+						stops={marks}
+						playing={still ? null : playing}
+						{live}
+						names={{
+							time: words.controls,
+							valueText: words.readout(depth),
+							previous: words.shallower,
+							next: words.deeper,
+							play: words.play,
+							pause: words.pause
+						}}
+						onstep={(by) => go(by < 0 ? (shallower ?? 0) : (deeper ?? floorY))}
+						ontoggle={press}
+					/>
 				</div>
 			</div>
 		</div>
@@ -768,37 +774,9 @@ the play and the steps. -->
 		display: block;
 		font-size: 12px;
 	}
+	/* The player lays its own buttons out, and takes the width it is given. */
 	.buttons {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: flex-end;
-		gap: 6px;
-	}
-	.buttons button {
-		min-height: 44px;
-		min-width: 88px;
-		padding-inline: 12px;
-		border: 1px solid #23272b;
-		border-radius: 8px;
-		background: transparent;
-		color: inherit;
-		font: 600 14px var(--text-font);
-		cursor: pointer;
-	}
-	.buttons button:hover {
-		border-color: #8e2b19;
-	}
-	.buttons button[aria-pressed='true'] {
-		background: #23272b;
-		color: #f5f0e4;
-	}
-	.buttons button:disabled {
-		opacity: 0.45;
-		cursor: default;
-	}
-	.buttons button:focus-visible {
-		outline: 3px solid #1b6fd1;
-		outline-offset: 2px;
+		flex: 0 0 160px;
 	}
 	.rail {
 		position: relative;

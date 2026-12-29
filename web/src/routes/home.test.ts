@@ -92,7 +92,8 @@ describe('home', () => {
 				'science-article',
 				'story',
 				'feature-article',
-				'model'
+				'model',
+				'interactive'
 			]
 				.flatMap((folder) => files<Piece>(folder))
 				.concat(glossary)

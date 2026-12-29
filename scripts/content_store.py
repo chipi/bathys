@@ -49,12 +49,15 @@ class Refused(Exception):
 
 
 def records(content: Path):
-    """(file name, id, record) of every picture and drawing record."""
+    """(file name, id, record) of every picture and drawing record, and of the narrow file a
+    map's record may hold, which is stored, sized and kept with a master as any other."""
     for name in ("pictures", "graphics"):
         path = content / f"{name}.json"
         if path.is_file():
             for ident, record in json.loads(path.read_text(encoding="utf-8")).items():
                 yield f"content/{name}.json", ident, record
+                if "narrow" in record:
+                    yield f"content/{name}.json", f"{ident} (narrow)", record["narrow"]
 
 
 def stored_files(pictures: Path) -> list[str]:

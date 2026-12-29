@@ -54,6 +54,7 @@
 	},
 	"pic": "test-expedition-photo",
 	"no_operator": "A made-up private venture that no organisation ran.",
+	"interactive": "test-dive",
 	"story": {
 		"art": {
 			"path": "img/sample/art-expedition.png",
