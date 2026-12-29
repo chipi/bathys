@@ -45,7 +45,7 @@ The stage is a light plate on the dark page of Science (UXS-012).
 | Plate | `#f5f0e4` | The ground of the stage and its panel |
 | Water tints | `#e9f0ee` at 0 m, `#d5e5e8` at 200 m, `#aec9d8` at 1,000 m, `#8fb0c8` at 2,000 m, `#6a90b0` at 4,000 m, `#4f789c` at 6,000 m, `#3b6188` at 8,000 m, `#24405f` at 11,500 m | The water, blended between stops |
 | Sand | `#e9dcbd` to `#c9b48c` | The floor of the sea |
-| Dive red | `#a5341f` | The line of the dive, the thumb of the range, the ends of the cut |
+| Dive red | `#a5341f` | The line of the dive, the part of the day passed, the ends of the cut |
 | Serif | Source Serif 4 | The clock, titles, names on the plate, quotations |
 
 ## Layout
@@ -54,9 +54,9 @@ The stage is a light plate on the dark page of Science (UXS-012).
 |---|---|
 | Plate | The section from north to south, depths at the left and kilometres below; names of the plates and of the deep, with the two depths told there; dashed line at the depth reached; a plan of where the cut runs |
 | True scale | The same cut as a thin band with the stretch in words; after the stage, a line that the craft would not be seen |
-| Controls | The clock, depth and pressure; the range over the day with a tick at each stop; previous, play, next |
+| Controls | Previous, a round play button and next; the time and depth; one line over the day drawn as the depth of the dive, with a mark at each stop and the stop's name above |
 | Panel | The stop's number, title, text, quotation and sources; the clock, depth and pressure, whether from the accounts or worked out, and the craft |
-| After the stage | Depth against the time of day; every stop as a list, folded |
+| After the stage | A line that the craft would not be seen at true scale; every stop as a list, folded |
 
 From 960 px the panel stands beside the plate, the moment above the stop's words. Below that it follows the controls,
 the stop's title and text first and the moment after them, the plate is drawn narrower and taller, and the plate, the

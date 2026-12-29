@@ -21,6 +21,7 @@ export const interactive = {
 		next: 'Next stop',
 		play: 'Play the day',
 		pause: 'Pause',
+		replay: 'Play the day again',
 		stop: (n: number, of: number) => `Stop ${number.format(n)} of ${number.format(of)}`,
 		stops: (n: number) => `All ${number.format(n)} stops, as a list`,
 		about: (value: number) => `about ${metres(value)}`,
@@ -42,11 +43,7 @@ export const interactive = {
 		trueScale: 'The same cut at true scale',
 		stretched: (times: number) => `above, heights are stretched ${number.format(times)} times`,
 		unseen: (cut: number) =>
-			`At true scale the craft could not be seen on a cut ${number.format(Math.round(cut))} km long.`,
-		curve: 'Depth through the day',
-		down: (spent: string) => `down, ${spent}`,
-		up: (spent: string) => `up, about ${spent}`,
-		spent: (minutes: number) => `${Math.floor(minutes / 60)} h ${minutes % 60} min`
+			`At true scale the craft could not be seen on a cut ${number.format(Math.round(cut))} km long.`
 	},
 	column: {
 		kinds: { animal: 'Animal', craft: 'People and craft', place: 'Place' },

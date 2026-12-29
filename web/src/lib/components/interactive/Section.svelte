@@ -4,10 +4,9 @@
 	import { imageAttrs } from '#lib/pictures.ts';
 	import { onMount } from 'svelte';
 	import { interactive } from '#lib/strings/index.ts';
+	import Controls from '../player/Player.svelte';
 	import Alternative from './Alternative.svelte';
-	import Curve from './Curve.svelte';
 	import { player, type Player } from './play.ts';
-	import Scrubber from './Scrubber.svelte';
 	import { barAt, clockOf, metresOf, stopAt, valueAt } from './section.ts';
 	import SectionDrawing from './SectionDrawing.svelte';
 	import type { SectionView, Stop } from './types.ts';
@@ -126,14 +125,16 @@
 				<SectionDrawing {section} layout="wide" {minute} label={words.cut} />
 			</div>
 			<div class="controls">
-				<p class="readout" aria-hidden="true">
-					<strong>{clock}</strong>
-					<span>{depthText(feet)} · {pressure}</span>
-				</p>
-				<Scrubber
+				<Controls
+					skin="plate"
 					time={minute}
 					length={section.length}
 					stops={minutes}
+					stopNames={section.stops.map((one) => one.title)}
+					profile={section.timeline}
+					{clock}
+					note={depthText(feet)}
+					title={stop.title}
 					playing={still ? null : playing}
 					{live}
 					names={{
@@ -142,7 +143,8 @@
 						previous: words.previous,
 						next: words.next,
 						play: words.play,
-						pause: words.pause
+						pause: words.pause,
+						replay: words.replay
 					}}
 					onstep={step}
 					onseek={seek}
@@ -178,8 +180,6 @@
 	</div>
 
 	<p class="unseen">{words.unseen(section.profile.km)}</p>
-
-	<Curve {section} {minute} label={words.curve} />
 
 	<Alternative summary={words.stops(section.stops.length)}>
 		<ol>
@@ -218,19 +218,9 @@
 		font: italic 400 0.9rem/1.4 var(--serif);
 		margin: 4px 0 10px;
 	}
-	.readout {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: 2px 12px;
-		margin: 0 0 2px;
-		font-variant-numeric: tabular-nums;
-	}
-	.readout strong {
-		font: 600 1.5rem/1.1 var(--serif);
-	}
-	.readout span {
-		font-size: 0.85rem;
+	/* Room above the line for the stop's name. */
+	.controls {
+		padding-top: 24px;
 	}
 	.panel {
 		border: 1px solid #23272b;

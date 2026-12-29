@@ -281,7 +281,7 @@ for (const figure of sections) {
   const last = figure.stops[figure.stops.length - 1];
   const open = async (page) => {
     await page.goto(address(figure));
-    await expect(page.locator('.ifig-section .scrubber')).toHaveClass(/live/);
+    await expect(page.locator('.ifig-section .dl-player')).toHaveClass(/dl-live/);
   };
 
   test.describe(figure.id, () => {

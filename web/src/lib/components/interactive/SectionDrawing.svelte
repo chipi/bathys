@@ -38,7 +38,7 @@
 		const named = section.names.find((name) => name.beside);
 		const under = named ? y(named.depth) : y(gauge);
 		return layout === 'wide'
-			? { x: line + craft * 0.62, y: under + 16 + beside.length * 13 }
+			? { x: line + craft * 0.8, y: under + 16 + beside.length * 13 }
 			: { x: line + craft * 0.6, y: under + 50 };
 	});
 
