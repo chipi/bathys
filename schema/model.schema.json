@@ -222,6 +222,8 @@
           },
           "border": { "type": "boolean" },
           "oval": { "type": "boolean" },
+          "pill": { "type": "boolean" },
+          "slant": { "type": "boolean" },
           "colour": { "$ref": "#/$defs/colour" },
           "surface": { "type": "boolean" },
           "normal": { "$ref": "#/$defs/point" }

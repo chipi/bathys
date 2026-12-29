@@ -14,7 +14,7 @@ export const shaped = (part: ScenePart): part is ShapedPart =>
 	part.modelled && !!part.shape && part.shape !== 'paint';
 
 // Painted lettering: each line's height is a share of the decal's, its y the share of the way down.
-function lettering({ size, lines, border, colour, oval }: Decal) {
+export function lettering({ size, lines, border, colour, oval, pill, slant }: Decal) {
 	const c = document.createElement('canvas');
 	c.width = 640;
 	c.height = Math.round((640 * size[1]) / size[0]);
@@ -32,9 +32,23 @@ function lettering({ size, lines, border, colour, oval }: Decal) {
 		g.ellipse(c.width / 2, c.height / 2, c.width / 2 - 8, c.height / 2 - 8, 0, 0, Math.PI * 2);
 		g.stroke();
 	}
+	if (pill) {
+		for (const [inset, width] of [
+			[6, 8],
+			[22, 3]
+		]) {
+			g.lineWidth = width;
+			g.beginPath();
+			g.roundRect(inset, inset, c.width - 2 * inset, c.height - 2 * inset, c.height / 2 - inset);
+			g.stroke();
+		}
+	}
+	// The room for a line: rounded ends take more of it than square ones.
+	const room = c.width - (pill ? c.height * 0.8 : 48);
+	const lean = slant ? 'italic ' : '';
 	for (const line of lines) {
-		g.font = `700 ${Math.round(c.height * line.height)}px "Helvetica Neue", Arial, sans-serif`;
-		g.fillText(line.text, c.width / 2, c.height * line.y, c.width - 48);
+		g.font = `${lean}700 ${Math.round(c.height * line.height)}px "Helvetica Neue", Arial, sans-serif`;
+		g.fillText(line.text, c.width / 2, c.height * line.y, room);
 	}
 	const texture = new THREE.CanvasTexture(c);
 	texture.colorSpace = THREE.SRGBColorSpace;

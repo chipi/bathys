@@ -210,6 +210,9 @@ export interface Decal {
 	lines: { text: string; y: number; height: number }[];
 	border?: boolean;
 	oval?: boolean;
+	// A frame with rounded ends, ruled twice.
+	pill?: boolean;
+	slant?: boolean;
 	colour?: string;
 	surface?: boolean;
 	normal?: Point;

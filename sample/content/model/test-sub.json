@@ -246,6 +246,8 @@
 			"border": true,
 			"colour": "#1b1c1e",
 			"oval": false,
+			"pill": true,
+			"slant": true,
 			"lines": [
 				{
 					"text": "SAMPLE",
