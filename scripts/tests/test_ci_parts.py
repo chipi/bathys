@@ -50,5 +50,11 @@ def test_a_touched_script_runs_the_test_beside_it_and_a_document_its_check() -> 
     assert found[-1] == ["make", "docs-check"]
 
 
+def test_a_touched_workflow_runs_the_tests_that_read_it() -> None:
+    (command,) = commands(".github/workflows/checks.yml")
+
+    assert command[-len(check_touched.READERS) :] == check_touched.READERS
+
+
 def test_nothing_touched_runs_nothing() -> None:
     assert commands() == []

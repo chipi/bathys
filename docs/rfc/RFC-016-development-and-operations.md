@@ -1,6 +1,6 @@
 # RFC-016 — Development and operations: layout, gates, local environment and the platform pin
 
-> **Status** · Draft v0.12  
+> **Status** · Draft v0.13  
 > **TA anchor** · TA §components/stack-folder · TA §components/ocean-extension · TA §components/web-app · TA §constraints/public-only · TA §constraints/one-way-dependency · TA §stack  
 > **Related** · [RFC-001](RFC-001-scheduled-jobs-and-run-record.md), [RFC-004](RFC-004-content-model.md), [RFC-017](RFC-017-the-spike.md), RFC-015 (the web application), ADR-013, ADR-015  
 > **Closes into** · ADR (pending)  
@@ -163,13 +163,15 @@ workflow calls the make target and nothing else. Tool versions are pinned. A
 secret scan runs on every pull request (the platform has one,
 `.github/workflows/secret-scan.yml`).
 
-As built, the Web and Content workflows call `make web-check` and
-`make content-check`. The Ocean and Stack workflows first make `ocean/.venv`
-from the platform's public address at `PLATFORM_REF`, then call their target;
-the Stack workflow also installs Playwright. The Docs workflow runs the three
-steps of `docs-check` itself and not the target. The secret scan reads the new
-commits of a pull request or a push. The Python packages of the two
-environments are given as ranges, so not every tool version is pinned.
+As built, the Checks workflow (`.github/workflows/checks.yml`) runs on every push of every branch, on a pull
+request to `main` and by hand, with no path filter. Its jobs run side by side: `make format-check lint`;
+`make ocean-test` in three shards; `make content-check`; `make web-static`; `make web-test` in three shards;
+`make web-build`, once, whose site the browser jobs take; `make stack-test` in four parts; and the three steps of
+`docs-check`, not the target. A last job, `all checks`, fails if any of them did not succeed. `ocean/.venv` is made
+from the platform's public address at `PLATFORM_REF` and kept for a week at most, and Playwright's browser is kept
+by the lock file. The Real content workflow runs in parts that share nothing, since it stores no artifact and no
+cache. The Docs workflow publishes the documents from `main`. The secret scan reads the new commits of every
+branch. The Python packages of the two environments are given as ranges, so not every tool version is pinned.
 
 The player's test workflow splits Python tests, browser tests, unit tests,
 Lighthouse, docs and lint into jobs, with a Postgres service. That split
@@ -360,6 +362,8 @@ that need the platform are shown green on real code at part 2.
 
 ## Changelog
 
+- v0.13 · 2026-12-29 · §3: one workflow on every branch, its jobs side by side; this machine runs what a change
+  touches (owner).
 - v0.12 · 2026-12-26 · §1: the schemas move from `content/_schema/` to `schema/` (RFC-019, slice 2).
 - v0.11 · 2026-12-26 · `release-check` and `release-build` exist and no workflow runs them (D99, ADR-019); Part 1
   against the definition of done, line by line. Not closed.

@@ -18,9 +18,9 @@ The short list:
 4. Wire it in: links, Lens, lists, glossary (`connecting-content` skill).
 5. Pictures: checked against a named reference by someone other than the maker, placed with `make drawing-place`
    or recorded with `make pictures-sizes`, a drawing captioned as one.
-6. `make content-check`, `make release-check`, `make web-check`; for code also the sample and stack tests. Look at
-   the page at 1440 and 390.
-7. Commit in the clones, `make content-push`, push the code, watch CI.
+6. `make content-check`, `make release-check`; for code also `make check-touched`. Look at the page at 1440 and
+   390.
+7. Commit in the clones, `make content-push`, push the code. The host runs everything: watch it until green.
 
 The traps:
 

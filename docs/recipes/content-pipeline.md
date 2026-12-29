@@ -149,15 +149,14 @@ sentences). A link is a claim and has a source. The script in that recipe shows 
 
 ### 6. Checks and a look
 
-| What changed | Run |
-|---|---|
-| Content or pictures | `make content-check`, `make release-check`, `make web-check` |
-| Code as well | also `make format-check lint`, `make web-check-sample`, `make stack-test-sample`, `make stack-test` |
-| Documents | `make docs-check` |
+| What changed | Here | On the host |
+|---|---|---|
+| Content or pictures | `make content-check`, `make release-check` | the real-content job |
+| Code as well | also `make check-touched` | everything, on the pushed branch |
+| Documents | `make docs-check` | everything |
 
-`make content-check` and `make release-check` end with `faults: 0`. The stack tests need Docker and the local site
-stopped; `make gates` stops it, runs every gate and starts it again, so it is not for a machine where someone else
-uses the site.
+`make content-check` and `make release-check` end with `faults: 0`. The web app's tests and the browser tests run on
+the host, which is the verdict (`AGENTS.md`, "Checks").
 
 Then look at the page, and at the other end of each new link:
 

@@ -1,6 +1,6 @@
 # BA_TA — Technical reference
 
-> **Status** · v0.69 · 2026-12-29  
+> **Status** · v0.70 · 2026-12-29  
 > **Mode** · Reference. Read by linking into a section, never end to end.  
 > **Sources** · BA-04 Technical Architecture, BA-06 Provenance, the
 > owner's decisions, ADR-001 to
@@ -481,10 +481,10 @@ place.
 
 ### gates
 
-Make targets say whether a change is good: `format-check`, `lint`,
-`secret-scan`, `ci-fast` and `ci` among them. Seven workflows run them on GitHub: for the web app, the content, the
-extension, the stack, the documents and the secret scan, all six of which passed
-on commit `2aa760c`, and for the real content. There is no type
+Make targets say whether a change is good: `format-check`, `lint`, `secret-scan`, `ci-fast` and `ci` among them;
+`check-touched` checks what a branch changed. GitHub runs everything, on every branch: the Checks workflow (Python
+lint, the extension's tests, the content check, the web app's checks, tests and build, the browser and stack tests,
+the documents), the secret scan and the real content; the Docs workflow publishes the documents. There is no type
 check of the Python code and no `lighthouse` target (§stack; RFC-016).
 
 ## contracts
@@ -1340,15 +1340,14 @@ needs by what they are, and what is true of one body only is in its
 sample. The CI workflows of this repository run on the sample. The real content is
 checked by the Real content workflow (`.github/workflows/real-content.yml`,
 RFC-019, D223): it brings the content and the pictures with read-only keys, runs
-the content check, the release check and `make web-check`, and prints only pass
-or fail, since its log is public. It runs on a push to `main`, nightly and by
-hand, never on a pull request.
+the content check, the release check and the web app's checks, tests and build in
+parts side by side, and prints only pass or fail, since its log is public. It runs
+on a push to any branch of this repository, nightly and by hand, never on a pull
+request, and a newer run of a branch cancels the one under way.
 
-The Content workflow (`.github/workflows/content.yml`) runs `make
-content-check`, with the source check off, on the sample. It runs on a push or a
-pull request to `main` that touches `schema/`, `sample/`, the root helpers, the
-script, its tests, the web test fixtures, the `Makefile` or the workflow itself,
-and when started by hand. A release check of the sample fails on purpose, so the
+The Checks workflow (`.github/workflows/checks.yml`) runs `make content-check`,
+with the source check off, on the sample, on every push, on a pull request to
+`main` and when started by hand. A release check of the sample fails on purpose, so the
 release check runs in `real-content.yml`, in `make ci` and in `make
 content-push` (D142). `make release-build` runs it before a web build with
 `BATHYS_RELEASE=1` (ADR-019), and no workflow runs that target. The number of
@@ -1990,7 +1989,7 @@ BA-04 §2.
 | Type check, Python | No tool is installed or approved | Open | RFC-016 |
 | Secret scan | gitleaks 8.30.1, in CI and `make secret-scan` | In place | D88; `.github/workflows/secret-scan.yml` |
 | Performance check | No `lighthouse` target exists | Open | RFC-016 |
-| CI | GitHub Actions, seven workflows: web, content, ocean, stack, docs, secret scan, real content | In place | RFC-016; §components/gates |
+| CI | GitHub Actions, four workflows: checks, docs, secret scan, real content | In place | RFC-016; §components/gates |
 | 2D analytical maps | CesiumJS 2D, MapLibre with deck.gl, or none | Open | OQ-34 |
 | Charts | D3 or Observable Plot | Open | BA-04 §2.2 |
 | Image delivery | Build-time image pipeline, sized WebP and AVIF, served through Cloudflare | Proposed (CDN chosen by the owner, 2026-12-23) | BA-04 §4.3 |
@@ -2032,7 +2031,7 @@ used.
 | RFC-013 | Translation at build time | Draft v0.5 | ADR (pending) | After V1 | none |
 | RFC-014 | Sources: each dataset, what is fetched, how often, into which table | Draft v0.16 | ADR (pending) | Part 2, the data side | OQ-26, OQ-28 to OQ-32, OQ-47 |
 | RFC-015 | The web application: prerendering, routing, the shell, the globe's loading | Draft v0.14 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
-| RFC-016 | Development and operations | Draft v0.12 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
+| RFC-016 | Development and operations | Draft v0.13 | ADR (pending) | Part 1, the static site; first evidence at the spike | none |
 | RFC-017 | The spike: one kind end to end, with an exit test of measured results | Closed v0.8 | ADR-015 | The spike itself: run, step 10 apart; step 2 fails on one line and step 14 fails (D79) | none |
 | RFC-018 | The Lab's engines: the instruments inside Science, and how they are tested | Draft v0.6 | ADR (pending) | Part 1, the static site | OQ-13 (decided) |
 | RFC-019 | The content store: where content, media and masters live, and how a build gets them | Closed v0.9 | ADR-020 | Part 1, the static site | none |
@@ -2103,6 +2102,8 @@ RFC row here.
 
 ## Changelog
 
+- v0.70 · 2026-12-29 · §components/gates, §contracts/curated-files and §stack: one Checks workflow on every
+  branch in parts side by side; the real content is checked on every branch. `map`: RFC-016 v0.13.
 - v0.69 · 2026-12-29 · ADR-027 and interactive figures: §components/web-app gains `/science/figures/{id}`;
   §contracts/curated-files the `interactive` kind; `map` RFC-022 and ADR-027.
 - v0.68 · 2026-12-29 · §contracts/curated-files: a craft model's `counts` and `material_citations`. `map`:

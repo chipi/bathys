@@ -19,7 +19,8 @@ and for someone without.
 | See every part of a craft model as a list, while writing it | `BATHYS_MODEL_PARTS=1 make serve` (never in a release) | here |
 | Check the Model view in a browser, with no server or container | `make web-check && npx playwright test -c stack/model.config.mjs` | here |
 | Check content | `make content-check`, `make release-check` | here |
-| Check code | `make ci-fast` | here |
+| Check what a branch changed | `make check-touched` | here |
+| Check everything | push the branch and read the run | on the host |
 | Make the sizes of a new picture | `make pictures-sizes` | here |
 | Send content | `make content-push` | here, after committing in the clones |
 | Prove what the stores hold | `make content-verify` | here |
@@ -85,9 +86,13 @@ land the code unchanged, then push the content.
 
 ## Before you push
 
-- `make gates` runs every gate in order with a log each, stopping and restarting the local site around the stack
-  tests; `DRY_RUN=1` prints the plan.
-- `make gates-docs` runs the gates of a change to documents only.
+`make check-touched`, and a look at the page; then push the branch. The host runs everything, and its result is
+the verdict (`AGENTS.md`, "Checks"). Where code and content need each other, the real-content run that
+`make content-push` starts is the one that counts; for a branch, start it with
+`gh workflow run real-content.yml --ref <branch>`.
+
+- `make gates` runs every gate here in order with a log each, stopping and restarting the local site around the
+  stack tests; `DRY_RUN=1` prints the plan. It is for work without the host.
 - `LOOK_OUT=<folder> make look PAGES="/ /data" WIDTHS="1440 390"` screenshots pages from a dev server of its own.
 - `make decide TEXT="..." WHERE="..."` adds a numbered row to the owner's decisions register, with the content.
 - `make drawing-place RAW=... ID=... TO=... FIELDS=...` places a drawing and its records

@@ -14,6 +14,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 CODE = (".ts", ".js", ".mjs", ".svelte")
 STYLED = (*CODE, ".css", ".json", ".html")
+# The tests that read the Makefile and the workflows.
+READERS = [f"scripts/tests/test_{name}.py" for name in ("ci_parts", "gates", "obs", "silent_job")]
 DOCUMENTS = ("docs/", "mkdocs.yml", "README.md", "AGENTS.md", ".markdownlint.json")
 
 
@@ -57,6 +59,8 @@ def plan(files: list[str], exists=lambda f: (REPO / f).is_file()) -> list[tuple[
         beside = f"{folder}/{test}"
         if exists(beside) and beside not in found:
             found.append(beside)
+    if any(f == "Makefile" or f.startswith(".github/") for f in files):
+        scripts += [test for test in READERS if test not in scripts and exists(test)]
     if scripts:
         commands.append((".", ["ocean/.venv/bin/python", "-m", "pytest", "-q", *scripts]))
     if ocean:

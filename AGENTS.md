@@ -205,6 +205,27 @@ states its rules directly and never points to private methodology.
   in `docs/recipes/`, commits there and runs `make content-push`. Without
   the clones, builds and checks use the made-up `sample/`.
 
+## Checks
+
+Here runs what a change touches. The host runs everything. A branch is pushed, and the host's result on the pushed
+commit is the verdict. Nothing is dropped: what no longer runs here runs there. A red host is fixed at once, before
+any other work.
+
+`make check-touched` runs the local part of a branch against `origin/main`: format and lint of the touched files,
+the type check of the web app, the tests beside the touched code, and `make docs-check` when a document changed.
+
+| What changed | Here, before the push | On the host |
+|---|---|---|
+| Web app | `make check-touched`, then a look at the page | everything |
+| Scripts or the extension | `make check-touched` (the extension's tests need Docker) | everything |
+| A schema or the sample | `make check-touched`, which adds `make content-check-sample` | everything |
+| Documents | `make docs-check` | everything |
+| Content or pictures | `make content-check`, `make release-check`, the page | the real-content job |
+| A workflow or the Makefile | `make check-touched`: the tests under `scripts/tests` that read them | everything, on the pushed branch |
+
+A full run here (`make gates`, `make ci`) is for a fault that shows on this machine only, or for working without
+the host.
+
 ## Building and checking
 
 ```bash
