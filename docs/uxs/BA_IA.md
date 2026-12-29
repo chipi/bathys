@@ -313,7 +313,7 @@ State carried in a query on those addresses:
 | `date=YYYY-MM-DD` | The day shown, where it is not the newest held | The Globe |
 | `layer=anom` | With `date`: the difference layer; absent means temperature | The Globe |
 | `lens=on` | The Science Lens is on; links keep it | Any address |
-| `q`, `kind`, `by`, `status`, `decade`, `depth` | The search and filters of a catalogue; each absent where not set | `/atlas/mission` and `/atlas/asset`, and their entries |
+| `q`, `kind`, `by`, `status`, `decade`, `depth`, `view` | The search, filters and view of a catalogue; each absent where not set, and `view` for the cards | `/atlas/mission` and `/atlas/asset`, and their entries |
 | `baseline=1991-2020` | The reader's heatwave baseline; absent means 1982-2011 (D59; the name is TA's proposal) | Pulse, an event's page, the Globe |
 
 The mock-up's `?id=` stands for the path segment `{id}`: the product
@@ -375,11 +375,11 @@ What state is shared across surfaces and what survives a visit.
   the panel over the Globe is the one step it adds.
 - `lens=on` follows the links a reader takes, so the Lens stays on from
   page to page until it is turned off.
-- The search and filters of the missions and research assets catalogues are
-  in the address, and the links of their cards carry them.
-- Catalogue view and panel tab, the kind chosen in the other catalogues, the
-  Globe's view, zoom and its layer on the newest day are not in the address
-  and reset on reload.
+- The search, filters and view of the missions and research assets catalogues
+  are in the address, and the links of their cards carry them.
+- The view and kind chosen in the other catalogues, a panel's tab, the Globe's
+  view, zoom and its layer on the newest day are not in the address and reset
+  on reload.
 - The depth register follows the page; it is not user state.
 - The time cursor is one state, shared by the Globe and data stories.
 - The instruments on Science save nothing.
