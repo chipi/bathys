@@ -81,6 +81,17 @@ Commons deletes the file. Where a file offers several licences, one is chosen an
 - A licence that forbids a change the picture needs: a picture under an `ND` licence that must be cropped or marked up.
 - A page that names no licence and no terms that allow our use.
 
+### Frames an agency has published
+
+Much of the deep sea has no picture but what a vehicle's camera recorded. Such a frame is used when the agency or
+institute that made the dive has itself published it as a picture, on its own site or in its own picture gallery,
+under a licence above, and the file is large enough (step 1). The picture's own page is the source: it shows a still
+picture with its credit and terms. The record names that page like any other.
+
+A frame we would take from a video ourselves is never used: no screenshot of a player, no frame exported from a
+downloaded file or a stream, whatever the video's licence. A video's poster image and a thumbnail of a clip are not
+published pictures either. The owner decided this.
+
 ### Removal pass
 
 The records of pictures taken from Commons are checked against Commons from time to time: the file page still exists
