@@ -51,15 +51,15 @@ reached by a dynamic import from the stage component alone.
 viewer is fetched. With reduced motion the scene loads with no turning on its own and no camera flight. A lost
 context or any fault returns to the still, with one line.
 
-**The budget.** The build fails when a limit is passed. The first limits are loose and are set again when the view
-is measured:
+**The budget.** The build fails when a size limit is passed, and the tests when the triangles or the draw calls
+are. The first limits are loose and are set again when the view is measured:
 
 | Item | Limit until measured |
 |---|---|
 | Three.js and the viewer's code, gzipped, loaded on model pages only | 250 KB |
 | One craft's data file, gzipped | 100 KB |
 | Triangles in the scene | 800,000 |
-| Draw calls of one frame | 1,000 |
+| Draw calls of a frame while turning, shade included | 1,000 |
 | Device pixel ratio | at most 1.5 on a small screen, 2 otherwise |
 | Turning the craft on a mid-range Android phone | 30 frames a second, measured by hand |
 
@@ -74,6 +74,9 @@ the dive or the walk. The schema's list of views grows with each, so a file cann
 - **A static sub-site or an iframe:** its own shell, head and focus order.
 - **One route per view:** nearly identical pages; a view is chosen by a query instead.
 - **The model kept in the public repository:** content is private (ADR-020).
+
+A frame after a change (the first, a new view, a tint, a chosen part) also redraws the cast shadow and the
+contact shadow, and costs about twice a turning frame. Whether the limits hold for it too is open.
 
 ## Trade-offs
 

@@ -1904,7 +1904,7 @@ workers and data files a first visit loads; no check holds the cap.
 
 A model page has its own limits, held by the build (`web/scripts/model-chunks.mjs`): the Three.js and viewer code
 at most 250 KB gzipped and fetched by model pages only, one craft's data file at most 100 KB gzipped, at most
-800,000 triangles and 1,000 draw calls. They are loose, and are set again when turning a craft has been measured
+800,000 triangles in the scene and 1,000 draw calls in a frame while turning. They are loose, and are set again when turning a craft has been measured
 on a mid-range Android phone, at 30 frames a second or better (RFC-021).
 
 ### decompression-tests

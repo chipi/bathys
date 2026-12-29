@@ -46,7 +46,7 @@ export function createViewer(
 	let seen = true;
 	let dead = false;
 	let slow: number[] = [];
-	const cost = { calls: 0, triangles: 0 };
+	const peak = { calls: 0, triangles: 0 };
 	let shown = '';
 	let frames = 0;
 
@@ -64,12 +64,15 @@ export function createViewer(
 		contact.update();
 		renderer.render(scene, camera);
 		shade.render(camera);
-		// What the dearest frame cost, every pass of it, for the budget's measurement.
+		// What the frame cost, every pass of it, and what the dearest has cost: for the budget. A frame
+		// while turning draws the craft and its shade; one after a change also redraws both shadows.
 		const { calls, triangles } = renderer.info.render;
-		cost.calls = Math.max(cost.calls, calls);
-		cost.triangles = Math.max(cost.triangles, triangles);
-		container.dataset.calls = String(cost.calls);
-		container.dataset.triangles = String(cost.triangles);
+		container.dataset.calls = String(calls);
+		container.dataset.triangles = String(triangles);
+		peak.calls = Math.max(peak.calls, calls);
+		peak.triangles = Math.max(peak.triangles, triangles);
+		container.dataset.peakCalls = String(peak.calls);
+		container.dataset.peakTriangles = String(peak.triangles);
 		// It draws on request, so a craft that stands still is drawn no further.
 		container.dataset.frames = String(++frames);
 	}

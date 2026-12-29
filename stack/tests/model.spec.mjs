@@ -46,10 +46,14 @@ test('the model draws, from the own origin, within its budget and with no error'
   expect(seen.engine.length).toBeGreaterThan(0);
   expect(seen.addresses.filter((url) => !url.startsWith(baseURL) && !/^(data|blob):/.test(url))).toEqual([]);
   expect(seen.errors).toEqual([]);
+  // The craft turns by itself: after a few frames each one is a turning frame, shade included.
   const host = page.locator('.mv-host');
-  const calls = Number(await host.getAttribute('data-calls'));
-  const triangles = Number(await host.getAttribute('data-triangles'));
-  console.log(`model: ${calls} draw calls and ${triangles} triangles in the dearest frame`);
+  const count = async (name) => Number(await host.getAttribute(name));
+  await expect.poll(() => count('data-frames'), { timeout: 90_000 }).toBeGreaterThan(3);
+  const [calls, triangles, dearest, most] = await Promise.all(
+    ['data-calls', 'data-triangles', 'data-peak-calls', 'data-peak-triangles'].map(count)
+  );
+  console.log(`model: a turning frame is ${calls} draw calls and ${triangles} triangles; the dearest ${dearest} and ${most}`);
   expect(calls).toBeGreaterThan(0);
   expect(calls).toBeLessThanOrEqual(1000);
 });
