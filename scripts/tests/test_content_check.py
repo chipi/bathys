@@ -519,6 +519,7 @@ def mapped(root: Path, record: dict, place: str = "test-seamount") -> subprocess
         "source_page_url": "",
         "own": True,
         "map": True,
+        "marks": ["test-seamount"],
         "caption": "A made-up map.",
         "alt": "A map of nowhere.",
     }
@@ -557,12 +558,163 @@ def test_a_map_with_no_record_fails(content: Path) -> None:
 
 
 def test_a_place_with_no_position_takes_only_a_map_of_a_region(content: Path) -> None:
-    done = mapped(content, {}, "test-ridge")
+    done = mapped(content, {"marks": ["test-wreck"]}, "test-ridge")
     assert done.returncode == 1
     assert (
         "content/place/test-ridge.json: map 'planted-map' may mark a point, "
         "and the place has no_position (region_only)" in done.stdout
     )
 
-    done = mapped(content, {"region_only": True}, "test-ridge")
+    done = mapped(content, {"marks": [], "region_only": True}, "test-ridge")
     assert done.returncode == 0, done.stdout
+
+
+def planted(root: Path, **fields) -> None:
+    """One map record, named by nothing."""
+    made = {
+        "file": "img/sample/planted-map.png",
+        "title": "A made-up map",
+        "author_or_credit": "Bathys",
+        "licence": "CC BY 4.0",
+        "licence_id": "CC-BY-4.0",
+        "source_page_url": "",
+        "own": True,
+        "map": True,
+        "marks": ["test-seamount"],
+        "caption": "A made-up map.",
+        "alt": "A map of nowhere.",
+    } | fields
+    made = {key: value for key, value in made.items() if value is not None}
+    edit(root, "pictures.json", lambda d: d.update({"planted-map": made}))
+
+
+def faults_of(root: Path) -> list[str]:
+    done = run(root)
+    return [line for line in done.stdout.splitlines() if line.startswith("content/")]
+
+
+def withhold(root: Path, place: str) -> None:
+    def change(document: dict) -> None:
+        document.pop("position", None)
+        document.pop("geometry", None)
+        document.pop("maps", None)
+        document["no_position"] = "A made-up reason to withhold it."
+
+    edit(root, f"place/{place}.json", change)
+
+
+@pytest.mark.parametrize(
+    ("fields", "message"),
+    [
+        ({"marks": None}, "map 'planted-map' does not list what it marks (marks)"),
+        ({"marks": []}, "map 'planted-map' marks no place and is not region_only"),
+        ({"marks": ["no-such-place"]}, "map 'planted-map' marks -> place/no-such-place"),
+    ],
+)
+def test_a_map_says_what_it_marks(content: Path, fields: dict, message: str) -> None:
+    planted(content, **fields)
+    assert any(message in line for line in faults_of(content))
+
+
+# Named by nothing, by a place with a position, or by a science figure: the record is at fault.
+@pytest.mark.parametrize("named_by", [None, "place", "science-figure"])
+def test_no_map_marks_a_withheld_place_whoever_names_it(content: Path, named_by) -> None:
+    withhold(content, "test-wreck")
+    planted(content, marks=["test-seamount", "test-wreck"], region_only=True)
+    if named_by == "place":
+        edit(content, "place/test-seamount.json", lambda d: d.update(maps=["planted-map"]))
+    if named_by == "science-figure":
+        edit(
+            content,
+            "science-article/test-sst.json",
+            lambda d: d.update(
+                figs={
+                    "made": {
+                        "picture": "planted-map",
+                        "alt": "A map.",
+                        "marks": [],
+                        "keys": [],
+                        "caption": "A map.",
+                    }
+                }
+            ),
+        )
+    message = "map 'planted-map' marks place/test-wreck, whose position is withheld"
+    assert f"content/pictures.json: {message}" in faults_of(content)
+
+
+@pytest.mark.parametrize("side", ["mission", "place"])
+def test_a_mission_to_a_withheld_place_takes_only_a_map_of_a_region(
+    content: Path, side: str
+) -> None:
+    withhold(content, "test-ridge")
+    planted(content)
+    joined = {"relation": "visited", "to_kind": "place", "to_id": "test-ridge"}
+    back = {"relation": "see_also", "to_kind": "mission", "to_id": "test-cruise"}
+
+    def mission(document: dict) -> None:
+        document["maps"] = ["planted-map"]
+        if side == "mission":
+            document["relations"].append(joined)
+
+    edit(content, "mission/test-cruise.json", mission)
+    if side == "place":
+        edit(content, "place/test-ridge.json", lambda d: d["relations"].append(back))
+    message = (
+        "content/mission/test-cruise.json: map 'planted-map' is not region_only, and the mission "
+        "is related to place/test-ridge, whose position is withheld"
+    )
+    assert message in faults_of(content)
+
+    planted(content, region_only=True)
+    assert message not in faults_of(content)
+
+
+@pytest.mark.parametrize(
+    ("name", "change", "field"),
+    [
+        ("place/test-ridge.json", lambda d: d.update(pic="planted-map"), "pic"),
+        ("asset/test-sub.json", lambda d: d.update(gallery=["planted-map"]), "gallery"),
+        (
+            "story/test-story.json",
+            lambda d: d.update(
+                hero={"picture": "planted-map", "alt": "A map.", "caption": "A map."}
+            ),
+            "hero",
+        ),
+        ("feature-article/test-reef.json", lambda d: d.update(hero="planted-map"), "hero"),
+    ],
+)
+def test_a_map_is_no_picture_of_an_entry_or_a_piece(
+    content: Path, name: str, change, field: str
+) -> None:
+    planted(content)
+    edit(content, name, change)
+    message = (
+        f"content/{name}: {field} names the map 'planted-map'; only maps and a science figure may"
+    )
+    assert message in faults_of(content)
+
+
+def test_a_map_is_not_recorded_under_an_assets_id(content: Path) -> None:
+    planted(content)
+    edit(content, "pictures.json", lambda d: d.update({"test-sub": d["planted-map"]}))
+    assert any("the asset's id names the map 'test-sub'" in line for line in faults_of(content))
+
+
+@pytest.mark.parametrize(
+    ("name", "change"),
+    [
+        ("place/test-seamount.json", lambda d: d.update(maps=[])),
+        ("place/test-seamount.json", lambda d: d.update(maps=["a", "b", "c"])),
+        ("place/test-seamount.json", lambda d: d.update(maps=["a", "a"])),
+        ("asset/test-sub.json", lambda d: d.update(maps=["planted-map"])),
+        ("pictures.json", lambda d: d["planted-map"].update(map=False)),
+        ("pictures.json", lambda d: d["planted-map"].update(region_only=False)),
+        ("pictures.json", lambda d: d["planted-map"].update(marks=["a", "a"])),
+    ],
+)
+def test_the_schemas_hold_the_limits_of_a_map(content: Path, name: str, change) -> None:
+    planted(content)
+    edit(content, name, change)
+    assert any(line.startswith(f"content/{name}: schema:") for line in faults_of(content))

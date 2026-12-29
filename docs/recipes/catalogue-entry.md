@@ -96,8 +96,9 @@ a file".
 - **A place with no position** (D108): write `no_position`, one sentence saying why (withheld to protect a wreck; a
   moving object), and no `position` or `geometry`. The page shows the sentence and the place has no pin.
 - **Maps** (a place or a mission, optional): `maps`, one or two ids of map pictures, shown whole under the overview.
-  A map is not the `pic`. It is made and recorded by the [map plates recipe](map-plates.md#put-it-on-an-entry); a
-  place with `no_position` takes only a map recorded as `region_only`.
+  A map is not the `pic`. It is made and recorded by the [map plates recipe](map-plates.md#put-it-on-an-entry). A
+  place with `no_position`, and a mission related to one, takes only a map recorded as `region_only`, and no map
+  marks such a place.
 - **A species** has a `type` and no operator. `scientific_name` is `{value, sources}`. It keeps its own copy of the
   facts it shares with a place, with their sources (D101), and states `lives_at` to the place.
 - **Say when you checked it** (D42): `checked: { "on": "YYYY-MM-DD", "by": "…" }`, the day you read the sources. The

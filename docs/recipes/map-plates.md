@@ -123,14 +123,13 @@ lines of sources in small grey sans. A scale bar sits in a corner of the map on 
 
 ## Put it on an entry
 
-A plate or a card is shown on a place or a mission by the entry's `maps` field (ADR-026). A science article shows a
-plate as one of its figures (`figs`).
+A plate or a card is shown on a place or a mission by the entry's `maps` field (ADR-026), and on a science article as
+one of its figures.
 
 1. **Name it.** The id is `map-card-<entry id>` for a locator card, `map-<name>` for a plate and `section-<name>` for
-   a section.
+   a section. No entry has that id.
 2. **Store it.** The served file is `{pictures}/img/maps/<id>.jpg`, the full plate as rendered and never cropped. Its
-   master, the lossless render, goes in the masters clone at `masters/img/maps/<id>.png`. Then
-   `make pictures-sizes`.
+   master, the lossless render, goes in the masters clone at `masters/img/maps/<id>.png`.
 3. **Record it** in `{content}/pictures.json`:
 
    ```json
@@ -144,6 +143,7 @@ plate as one of its figures (`figs`).
      "source_page_url": "",
      "own": true,
      "map": true,
+     "marks": ["example-reef"],
      "caption": "Where it is: Example Reef. Map by Bathys. Data: NOAA ETOPO1 and Natural Earth, public domain.",
      "alt": "Locator map of an example sea. A red ring marks Example Reef, north of two named islands.",
      "sha256": "…",
@@ -152,14 +152,46 @@ plate as one of its figures (`figs`).
    }
    ```
 
-   `map: true` marks every plate, card and section: Credits lists it under Bathys maps, and an entry names no
-   picture without it. `alt` says what the picture shows and marks: its words are pixels, so a reader who cannot see them has only
-   this. `caption` names the data. `region_only: true` says the map shows a region and marks no point.
-4. **Name it on the entry:** `"maps": ["map-card-example"]`, at most two, the locator card first.
-5. **A withheld position.** An entry with `no_position` names only a map with `region_only`. Set it only after looking
-   at the picture: no mark, ring, frame or inset may give the place away. The content check reads the record, not
-   the picture.
-6. `make content-check`, then look at the entry at 1440 and 390 px and open the map at full size.
+   - `map: true` marks every plate, card and section: Credits lists it under Bathys maps.
+   - `marks` lists every Atlas place the picture marks or outlines as a spot: a ring, an area, a leader, an end of a
+     cut. A locator card marks its own place. Look at the picture and list them all: what is left out, no check finds.
+   - `region_only: true` says the map shows a region and marks no point. Only such a map has an empty `marks`.
+   - `alt` says what the picture shows and marks: its words are pixels, so a reader who cannot see them has only
+     this. `caption` names the data.
+4. **Make its sizes:** `make pictures-sizes`, which sizes the files that a record names.
+5. **Name it on the entry:** `"maps": ["map-card-example"]`, at most two, the locator card first. Never as `pic`, in a
+   gallery or as a `hero`, which crop it.
+6. **A withheld position.** No map marks a place with `no_position`, on any page. Such a place, and a mission related
+   to one, names only a map with `region_only`. Set it only after looking at the picture: no mark, ring, frame or
+   inset may give the place away.
+7. `make content-check`, then look at the entry at 1440 and 390 px and open the map at full size.
+
+### On a science article
+
+A science article shows a map as a figure. Record it as above, without step 5, then write in the article:
+
+```json
+"figs": {
+  "passages": {
+    "picture": "map-example",
+    "alt": "Map of an example sea. Two arrows show water going south through a named strait.",
+    "marks": [],
+    "keys": [],
+    "caption": "The ways through the example sea. Map by Bathys. Data: NOAA ETOPO1 and Natural Earth, public domain."
+  }
+}
+```
+
+and `"fig": "passages"` on the part that shows it. An article has at most two figures and a part one. The key is a
+name of your own, not that of a diagram drawn by code (`DRAWN` in `web/src/lib/components/science/types.ts`). `alt`
+and `caption` are the article's own words: the record's are not read there. The figure's `marks` are numbered discs
+on the picture, not the record's `marks`. The page links a figure whose record says `map: true` to the stored file.
+
+**A figure added to a reviewed article is reviewed before it lands**, as the
+[content pipeline](content-pipeline.md#3-apply-the-review) says for added passages: the reviewer reads the new `alt`
+and `caption` and what the picture itself says against the article and its sources; the review opens with that scope
+and names and links the earlier full review; the pack gets its "Review applied"; the article's `reviewed` then names
+the new review.
 
 ## Verification
 

@@ -1,6 +1,6 @@
 # UXS-002 — Atlas catalogue: card and panel
 
-> **Status** · Draft v0.17 · 2026-12-29  
+> **Status** · Draft v0.16 · 2026-12-29  
 > **Visual fidelity** · Drafted from textual descriptions: the first view of each catalogue has no drawing, and the
 > mock-up no longer shows what a catalogue opens with. The card view and the panel were verified against the mock-up
 > (`vessels.html`, `missions.html`, `organizations.html`, `places.html`, `species.html`, with `catalog.js`,
@@ -162,6 +162,10 @@ Static appearance per state. No timing and no transitions.
 | Empty | A filter cannot be empty, because a tile exists only for a kind with entries. An entry with no pictures keeps its Pictures tab, which holds a TODO note to find one. One with no source links shows only the note on how its facts were read. An entry with nothing measured at run time has no "Here today" block; a record count with nothing to count reads "none yet". |
 | Error | A picture that fails leaves its box and its credit line. An address that names no entry shows the catalogue with no panel. When the run-time values cannot be had, "Here today" keeps its heading over one box with a dashed hairline, 10px corners, padding 12px, in `--muted` 0.9rem: the "unavailable" state mark, then "Today's values are not available right now. The rest of this entry does not depend on them." The record row is absent. |
 
+Which map an entry may show is the content check's to hold (ADR-026): none that marks a withheld position, none but a
+map of a region on a place with no position or a mission related to one, and a map never as the panel's picture, in
+the gallery or as an opening picture, where a frame would crop it.
+
 The maps of an entry, state by state:
 
 | State | A map |
@@ -224,7 +228,7 @@ verify" and
 
 ## Changelog
 
-- v0.17 · 2026-12-29 · A place or a mission shows its maps in Overview, whole, each with a link to the full size, its
+- v0.16 · 2026-12-29 · A place or a mission shows its maps in Overview, whole, each with a link to the full size, its
   caption and its credit, and its states (ADR-026).
 - v0.15 · 2026-12-28 · The focus ring of a panel tab is drawn inside the tab, where the row of tabs cut it off.
 - v0.14 · 2026-12-28 · A drawing says it is one wherever it is an entry's picture: the line on a card, a place or sheet

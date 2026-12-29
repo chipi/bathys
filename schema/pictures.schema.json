@@ -27,6 +27,11 @@
       "alt": { "$ref": "bathys:common#/$defs/text" },
       "map": { "const": true },
       "region_only": { "const": true },
+      "marks": {
+        "type": "array",
+        "items": { "$ref": "bathys:common#/$defs/slug" },
+        "uniqueItems": true
+      },
       "image_url": { "$ref": "bathys:common#/$defs/text" },
       "no_free_area": { "type": "boolean" },
       "focal": {

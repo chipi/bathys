@@ -311,14 +311,52 @@ class Check:
             return
         self.fault(where, f"picture '{ident}' has no credit record", "relation")
 
-    def maps(self, where, entry):
+    def withheld(self, place):
+        return "no_position" in (self.entries.get(("place", place)) or {})
+
+    def withheld_by(self, mission):
+        """The places with no position that a mission is related to, whichever side says so."""
+        related = {r["to_id"] for r in mission["relations"] if r["to_kind"] == "place"}
+        for ident, place in self.records("place").items():
+            for relation in place["relations"]:
+                if relation["to_kind"] == "mission" and relation["to_id"] == mission["id"]:
+                    related.add(ident)
+        return sorted(place for place in related if self.withheld(place))
+
+    def marks(self, where, ident, record):
+        """What a map record says it marks (ADR-026), whoever names the map."""
+        if "marks" not in record:
+            self.fault(where, f"map '{ident}' does not list what it marks (marks)", "relation")
+            return
+        if not record["marks"] and not record.get("region_only"):
+            self.fault(where, f"map '{ident}' marks no place and is not region_only", "relation")
+        for place in record["marks"]:
+            self.links += 1
+            self.need(where, "place", place, f"map '{ident}' marks")
+            if self.withheld(place):
+                message = f"map '{ident}' marks place/{place}, whose position is withheld"
+                self.fault(where, message, "relation")
+
+    def not_a_map(self, where, ident, field):
+        """A frame that crops, or a share picture, is no place for a map."""
+        record = (self.singles.get("pictures") or {}).get(ident, {})
+        if record.get("map"):
+            message = f"{field} names the map '{ident}'; only maps and a science figure may"
+            self.fault(where, message, "relation")
+
+    def maps(self, where, kind, entry):
         records = self.singles.get("pictures")
+        near = self.withheld_by(entry) if kind == "mission" and "maps" in entry else []
         for ident in entry.get("maps", []):
             self.picture(where, ident, drawings=False)
             # A list that did not load is a fault already.
             if records and ident in records:
                 for message in map_faults(entry, records[ident]):
                     self.fault(where, f"map '{ident}' {message}", "relation")
+                if near and not records[ident].get("region_only"):
+                    message = f"map '{ident}' is not region_only, and the mission is related to "
+                    message += ", ".join(f"place/{place}" for place in near)
+                    self.fault(where, f"{message}, whose position is withheld", "relation")
 
     def ref(self, where, ref):
         self.links += 1
@@ -395,9 +433,14 @@ class Check:
         # A choice of picture is a link by id to a credit record, not a relation (RFC-004 §4).
         if "pic" in entry:
             self.picture(where, entry["pic"], drawings=True)
+            self.not_a_map(where, entry["pic"], "pic")
         for picture in entry.get("gallery", []):
             self.picture(where, picture, drawings=kind == "species")
-        self.maps(where, entry)
+            self.not_a_map(where, picture, "gallery")
+        # An asset's own picture is the record under its id, named by no field.
+        if kind == "asset":
+            self.not_a_map(where, entry["id"], "the asset's id")
+        self.maps(where, kind, entry)
         if self.strict:
             self.release(where, sources_faults(entry))
             self.release(where, release_faults(kind, entry))
@@ -410,7 +453,9 @@ class Check:
         self.inline(where, document)
         hero = document.get("hero")
         if hero:
-            self.picture(where, hero if isinstance(hero, str) else hero["picture"], drawings=True)
+            ident = hero if isinstance(hero, str) else hero["picture"]
+            self.picture(where, ident, drawings=True)
+            self.not_a_map(where, ident, "hero")
         getattr(self, kind.replace("-", "_"))(where, document, set(listed))
         self.release(where, piece_faults(kind, document))
 
@@ -492,6 +537,8 @@ class Check:
         for ident, record in document.items():
             for group, message in terms_faults(ident, record):
                 self.fault(where, message, group)
+            if "map" in record or "marks" in record:
+                self.marks(where, ident, record)
             self.release(where, picture_faults(ident, record))
 
     def graphics(self, where, document):
