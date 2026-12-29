@@ -170,6 +170,8 @@ export interface Explode {
 	order: number;
 	mirror_z?: boolean;
 	follows?: string;
+	// Rings of a limb draw apart along it, this far for each place in the stack.
+	spread?: Point;
 }
 
 export interface ScenePart {

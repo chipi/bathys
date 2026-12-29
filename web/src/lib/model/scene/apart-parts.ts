@@ -68,6 +68,7 @@ export function createPlaces(
 			mesh.scale.setScalar(1);
 			if (!own) continue;
 			const offset = offsetOf(mesh, own.offset);
+			if (own.spread) offset.addScaledVector(vec(own.spread), mesh.userData.step);
 			// What is in or on a carrier first goes with it, then comes apart in its own stage.
 			const carrier = plan.carriers[own.follows ?? ''];
 			if (carrier) {
@@ -93,8 +94,13 @@ export function createPlaces(
 		for (const id of plan.rows.flatMap((row) => row.ids)) {
 			const own = meshes.filter((mesh) => mesh.userData.part.id === id);
 			if (!own.length) continue;
-			// Both halves of an opened shell, or the first of several copies.
-			const chosen = own[0].userData.side ? own.filter((mesh) => mesh.userData.side) : [own[0]];
+			// Both halves of an opened shell, the rings of one limb, or the first of several copies.
+			const { side } = own[0].userData;
+			const chosen = data.halves?.parts.includes(id)
+				? own
+				: parts.get(id)!.shape === 'limb'
+					? own.filter((mesh) => mesh.userData.side === side)
+					: [own[0]];
 			const box = new THREE.Box3();
 			for (const mesh of chosen) {
 				mesh.geometry.computeBoundingBox();

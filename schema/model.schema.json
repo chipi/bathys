@@ -442,7 +442,8 @@
               "offset": { "$ref": "#/$defs/point" },
               "order": { "type": "integer", "minimum": 1 },
               "mirror_z": { "type": "boolean" },
-              "follows": { "$ref": "bathys:common#/$defs/text" }
+              "follows": { "$ref": "bathys:common#/$defs/text" },
+              "spread": { "$ref": "#/$defs/point" }
             }
           },
           "reason": { "$ref": "bathys:common#/$defs/text" },
