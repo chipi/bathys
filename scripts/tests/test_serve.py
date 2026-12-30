@@ -39,6 +39,7 @@ def test_refresh_loads_in_order_and_then_rebuilds():
         "heatwaves",
         "pulse",
         "sea-ice",
+        "sea-under",
         "argo",
         "snapshot",
         "pictures",
