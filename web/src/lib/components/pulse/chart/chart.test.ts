@@ -115,3 +115,38 @@ describe('the fastest ten years', () => {
 		expect(figuresOf(falling)!.fastest!.change).toBeLessThan(0);
 	});
 });
+
+describe('what the chart draws beside its line', () => {
+	const points: Point[] = [
+		[2020, 1],
+		[2021, 2]
+	];
+	const draw = (extra: object) =>
+		render(LineChart, {
+			props: {
+				points,
+				span: [2020, 2021],
+				domain: [0, 4],
+				height: 100,
+				label: 'A made-up series',
+				valuetext: '2',
+				colour: '#abc',
+				onread: () => {},
+				...extra
+			}
+		}).body;
+
+	it('draws further lines, one dashed, and a band closed between its two lines', () => {
+		const body = draw({
+			more: [{ points, colour: '#123', dash: '2 3' }],
+			band: { top: points, foot: points, colour: '#456' }
+		});
+
+		expect(body).toContain('stroke-dasharray="2 3"');
+		expect(body).toMatch(/d="M[^"]+L[^"]+Z" fill="#456"/);
+	});
+
+	it('leaves its own line unstroked where the lines beside it say which days are firm', () => {
+		expect(draw({ stroke: 'none' })).toMatch(/class="line[^"]*" d="M[^"]+" style="stroke: none;/);
+	});
+});

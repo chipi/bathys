@@ -19,6 +19,9 @@ whoever holds it draws the same upright line through every chart of the same yea
 		ticks = [],
 		years = [],
 		marks = [],
+		stroke = colour,
+		more = [],
+		band = null,
 		onread
 	}: {
 		points: Point[];
@@ -41,6 +44,12 @@ whoever holds it draws the same upright line through every chart of the same yea
 		ticks?: { value: number; text: string }[];
 		years?: number[];
 		marks?: { t: number; name: string }[];
+		// The line's own colour, where it is not the fill's; `none` leaves it to the lines of `more`.
+		stroke?: string;
+		// Further lines on the same axes, under the main one: a usual, another year, dotted days.
+		more?: { points: Point[]; colour: string; width?: number; dash?: string }[];
+		// A filled room between two lines, as an error estimate is.
+		band?: { top: Point[]; foot: Point[]; colour: string } | null;
 		onread: (t: number | null) => void;
 	} = $props();
 
@@ -53,8 +62,12 @@ whoever holds it draws the same upright line through every chart of the same yea
 	const y = $derived(
 		(v: number) => 8 + ((domain[1] - v) / (domain[1] - domain[0] || 1)) * (height - 16)
 	);
-	const path = $derived(
-		points.map(([t, v], i) => `${i ? 'L' : 'M'}${x(t).toFixed(1)} ${y(v).toFixed(1)}`).join('')
+	const trace = $derived((line: Point[]) =>
+		line.map(([t, v], i) => `${i ? 'L' : 'M'}${x(t).toFixed(1)} ${y(v).toFixed(1)}`).join('')
+	);
+	const path = $derived(trace(points));
+	const room = $derived(
+		band && band.top.length ? `${trace(band.top)}L${trace([...band.foot].reverse()).slice(1)}Z` : ''
 	);
 	const area = $derived(
 		zero === null || !points.length
@@ -118,13 +131,23 @@ whoever holds it draws the same upright line through every chart of the same yea
 			<path d={area} fill="url(#{uid}-fill)" />
 			<path class="zero" d="M{x(points[0][0])} {y(zero)}H{x(points.at(-1)![0])}" />
 		{/if}
+		{#if room}<path d={room} fill={band!.colour} />{/if}
+		{#each more as other, i (i)}
+			<path
+				class="line"
+				d={trace(other.points)}
+				style:stroke={other.colour}
+				style:stroke-width={other.width ?? 1.2}
+				stroke-dasharray={other.dash}
+			/>
+		{/each}
 		{#if look === 'dots'}
 			{#each points as [t, v], i (i)}<circle class="voyage" cx={x(t)} cy={y(v)} r="2.1" />{/each}
 		{:else if look === 'ends'}
 			<path class="dotted" d="M{points.map(([t, v]) => `${x(t)} ${y(v)}`).join('L')}" />
 			{#each points as [t, v] (t)}<circle class="end" cx={x(t)} cy={y(v)} r="4" />{/each}
 		{:else}
-			<path class="line" d={path} style:stroke={colour} />
+			<path class="line" d={path} style:stroke />
 			{#if points.length}
 				<circle class="end" cx={x(points.at(-1)![0])} cy={y(points.at(-1)![1])} r="4" />
 			{/if}
