@@ -106,7 +106,7 @@ mark a product cannot state yet is absent from its list, and the page leaves its
 
 | Route, under `/api/app/ocean` | Answers |
 |---|---|
-| `GET /watch` | `{"answers": [Today with `drawing`]}`: one for each product that is built and cleared, in the catalogue's order; the overview needs no other request but its maps' grids |
+| `GET /watch` | `{"answers": [Today]}`, each with its `drawing`: one for each product that is built and cleared, in the catalogue's order; the overview needs no other request but its maps' grids |
 | `GET /watch/{id}` | `{"today": Today, "history": History, "map": Map or null, "citation": Citation, "method": Method}`; 404 for a product not built or not cleared |
 | `GET /watch/{id}/map?rev=` | `rev` is `today.revision`. The small map's grid: `application/octet-stream`, gzip, one byte a cell, rows from the north; `immutable` under its `rev` |
 
