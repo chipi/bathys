@@ -75,6 +75,8 @@ class Known:
     series: dict[str, dict[date, float]]
     #: The newest day's mean anomaly by two degrees of latitude, from the south: ``[[lat, mean]]``.
     zonal: list
+    #: ``of_years``; ``None`` where the product was built without the comparison record.
+    years: dict | None = None
     product: str = ID
 
 
@@ -99,6 +101,7 @@ def method() -> dict:
     return {
         "page": 3,
         "zonal": 1,
+        "years": 1,
         "version": series.METHOD_VERSION,
         "sums": built.METHOD_VERSION,
         "areas": named_areas.definitions(sorted({*AREAS, *ANOMALIES})),
@@ -118,6 +121,54 @@ def _values(todo: list[built.Input], read: Read) -> dict[str, dict[date, float]]
     named = {**sst, **{f"{name}-anomaly": values for name, values in anom.items()}}
     named["ocean-error"] = err["ocean"]
     return {name: dict(zip(days, values)) for name, values in named.items()}
+
+
+def stripes(daily: dict[date, float]) -> list:
+    """Each year's mean of the days up to the newest one's day of the year, ``[[year, mean]]``. A
+    new year has none until it holds enough days; until then each is its whole year's."""
+    last = max(daily)
+    years = sorted({d.year for d in daily})
+    young = len(years) > 1 and sum(d.year == last.year for d in daily) < products.ENOUGH_DAYS
+    upto = 366 if young else last.timetuple().tm_yday
+    out = []
+    for year in years:
+        if young and year == last.year:
+            continue
+        early = [
+            daily[d] for d in sorted(daily) if d.year == year and d.timetuple().tm_yday <= upto
+        ]
+        out.append([year, round(float(np.mean(early)), 3)])
+    return out
+
+
+def same_day(daily: dict[date, float]) -> list:
+    """The newest day of the year in each year, the warmest first, ``[[year, value]]``."""
+    last = max(daily)
+    day = (last.month, min(last.day, 28) if last.month == 2 else last.day)
+    found = [[d.year, round(daily[d], 3)] for d in sorted(daily) if (d.month, d.day) == day]
+    return sorted(found, key=lambda pair: -pair[1])
+
+
+def year_means(daily: dict[date, float]) -> list:
+    """The mean of each year's days, ``[[year, mean]]``."""
+    held: dict[int, list[float]] = {}
+    for day in sorted(daily):
+        held.setdefault(day.year, []).append(daily[day])
+    return [[year, round(float(np.mean(values)), 4)] for year, values in sorted(held.items())]
+
+
+def of_years(record: comparison.Record, own: dict[str, dict[date, float]]) -> dict:
+    """What the years say, from the record before ``FIRST`` and the product's days from then."""
+    whole = {
+        name: record.series(name) | {d: round(v, 4) for d, v in own[name].items()}
+        for name in comparison.TEMPERATURES
+    }
+    return {
+        # A year with no day up to the newest one's has no mean; only a gap in the days makes one.
+        "stripes": [[y, v] for y, v in stripes(whole["ocean"]) if np.isfinite(v)],
+        "same-day": same_day(whole["ocean"]),
+        "means": {name: year_means(values) for name, values in whole.items()},
+    }
 
 
 def zonal_of(anomaly: np.ndarray) -> list:
@@ -184,6 +235,8 @@ def build(
     }
     by_name = {name: dict(zip(days, values[name])) for name in RANGES}
     data["watch"] = watch.stored(_page(span, by_name, record))
+    if record is not None:
+        data["years"] = of_years(record, by_name)
     zonal = json.dumps(zonal_of(read(newest.path, "anom"))).encode("utf-8")
     return products.write_days(out, ID, method(), span, data, {ZONAL_FILE: zonal}, extra)
 
@@ -292,7 +345,7 @@ def values(out: Path, held: list[built.Input]) -> Known:
     """The product's values for a reader of ``held``."""
     found = products.of_files(out, ID, method(), held)
     zonal = json.loads((found.folder / ZONAL_FILE).read_bytes())
-    return Known(found.rev, _held_values(found), zonal)
+    return Known(found.rev, _held_values(found), zonal, found.data.get("years"))
 
 
 parse = products.parser(ID)

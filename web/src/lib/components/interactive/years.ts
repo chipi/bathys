@@ -12,7 +12,13 @@ export function dayOfYear(date: string): number {
 	return (at - Date.UTC(Number(date.slice(0, 4)), 0, 1)) / 86_400_000 + 1;
 }
 
-export function yearsOf(dates: string[], values: (number | null)[]): Year[] {
+export function yearsOf(
+	dates: string[],
+	values: (number | null)[],
+	// Each year's mean as the product worked it out; without one, the mean of the days here.
+	means: [number, number][] = []
+): Year[] {
+	const given = new Map(means);
 	const found = new Map<number, [number, number][]>();
 	for (const [k, date] of dates.entries()) {
 		const value = values[k];
@@ -24,7 +30,7 @@ export function yearsOf(dates: string[], values: (number | null)[]): Year[] {
 	return [...found].map(([year, points]) => ({
 		year,
 		points,
-		mean: points.reduce((sum, [, v]) => sum + v, 0) / points.length
+		mean: given.get(year) ?? points.reduce((sum, [, v]) => sum + v, 0) / points.length
 	}));
 }
 

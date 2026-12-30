@@ -60,7 +60,10 @@ def record_of(ocean: float) -> comparison.Record:
     dates = [date(year, LAST.month, LAST.day) for year in (1998, 1999)] + [date(1997, 2, 26)]
     data = {
         "dates": [d.isoformat() for d in dates],
-        "series": {"ocean": [ocean, ocean, ocean], "peru": [0.1, 0.2, 3.2]},
+        "series": {
+            **{name: [ocean, ocean, ocean] for name in comparison.TEMPERATURES},
+            "peru": [0.1, 0.2, 3.2],
+        },
         "share": [1.0, 1.0, 1.0],
     }
     return comparison.Record("made-up", data, Path())

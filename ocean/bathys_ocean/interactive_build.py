@@ -441,6 +441,8 @@ def build(
     }
     if named:
         data["named"] = named
+    if getattr(known, "means", None):
+        data["means"] = {name: known.means[name] for name in figure.series}
     folder = out / figure_id / rev
     folder.mkdir(parents=True, exist_ok=True)
     if figure.map:
@@ -582,6 +584,8 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
         else:
             if args.id == "sea-surface-years":
                 of = temperature.values(out, held)
+                if of.years is None:
+                    raise LookupError(comparison.without("ocean-temperature"))
                 known = comparison.beside(record_of_years, of, FIGURES[args.id].series)
             else:
                 of = el_nino.values(out, root, held)
