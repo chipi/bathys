@@ -21,6 +21,7 @@ from bathys_ocean import (
     places_today as places,
     watch,
 )
+from bathys_ocean.marine_heatwaves import SHOWN_BACK
 
 FIRST, LAST = date(2020, 1, 1), date(2021, 3, 1)
 SEA = ~LAND
@@ -71,10 +72,11 @@ def test_places_counts_each_day_from_the_detections_own_grids(tmp_path: Path) ->
     )
 
     page = page_of(made)
-    assert (page.today.value, page.today.of, page.today.day) == (1, 2, LAST)
-    assert [f.value for f in page.today.facts] == [1]
+    shown = LAST - timedelta(days=SHOWN_BACK)
+    assert (page.today.value, page.today.of, page.today.day) == (1, 2, shown)
+    assert [f.value for f in page.today.facts] == [1, 1]
     counts = page.history.series[0].values
-    assert (counts[0], counts[-1], len(counts)) == (0, 1, (LAST - FIRST).days + 1)
+    assert (counts[0], counts[-1], len(counts)) == (0, 1, (shown - FIRST).days + 1)
     assert [(p.name, p.code) for p in page.map.points] == [("Warm", 1), ("Cool", 2), ("Inland", 0)]
     assert page.drawing.info == page.map
     assert (page.map.columns, page.map.rows) == (1440, 624)
@@ -90,7 +92,7 @@ def test_only_the_days_the_detection_changed_are_counted_again(tmp_path: Path) -
 
     made = places.build(held, tmp_path, OURS, places.Detected("two", days, state), SEA)
 
-    assert set(read) == {date(2020, 3, 5), LAST}
+    assert set(read) == {date(2020, 3, 5), LAST, LAST - timedelta(days=SHOWN_BACK)}
     assert page_of(made).history.series[0].values[(date(2020, 3, 5) - FIRST).days] == 1
     assert made.rev != first.rev
 
@@ -158,3 +160,52 @@ def test_the_newest_days_number_is_the_one_argo_index_stores(tmp_path: Path) -> 
 
     built.point(tmp_path / "out", made, 1)
     assert ocean_floats.build(tmp_path / "out", file, FETCHED, SEA).rev == made.rev
+
+
+def test_places_shows_the_settled_day_and_keeps_the_newest_apart(tmp_path: Path) -> None:
+    held = made_up(FIRST, LAST)
+    shown = LAST - timedelta(days=SHOWN_BACK)
+    newer = {shown + timedelta(days=1), LAST}
+
+    def state(day: date) -> np.ndarray:
+        out = grids()[0](day)
+        if day in newer:
+            out[360, 200] = 1
+        return out
+
+    made = places.build(
+        held,
+        tmp_path,
+        OURS,
+        places.Detected("one", detected().days, state),
+        SEA,
+        written={"warm": True, "cool": True},
+    )
+
+    page = page_of(made)
+    today = page.today
+    assert (today.day, today.newest_input_day, today.lag_days) == (shown, LAST, SHOWN_BACK)
+    assert (today.value, today.of) == (1, 2)
+    assert [(p.name, p.code) for p in page.map.points] == [("Warm", 1), ("Cool", 2), ("Inland", 0)]
+    assert page.map.day == shown
+    series = page.history.series[0]
+    assert series.first + timedelta(days=len(series.values) - 1) == shown
+    assert all(mark.day <= shown for mark in page.history.marks)
+    unsettled = [f for f in today.facts if f.key == "newest-day-unsettled"]
+    assert [(f.value, f.day) for f in unsettled] == [(2, LAST)]
+
+
+def test_floats_says_how_many_dots_are_older_than_the_floats_newest_report(tmp_path: Path) -> None:
+    newest = datetime(2021, 3, 1, 12, tzinfo=timezone.utc)
+    lines = [
+        synthetic.argo_line(1, newest - timedelta(days=5), 10.0, 20.0),
+        synthetic.argo_line(1, newest, "", "", cycle=2),
+        synthetic.argo_line(2, newest, -40.0, -150.0),
+    ]
+    file = synthetic.argo_index(tmp_path / "index.txt.gz", lines, updated=newest, compress=True)
+
+    page = page_of(ocean_floats.build(tmp_path / "out", file, FETCHED, SEA))
+
+    facts = {f.key: f.value for f in page.today.facts}
+    assert facts == {"without-position": 0, "older-position": 1}
+    assert len(page.map.points) == 2

@@ -426,6 +426,8 @@ def build(
     record_of = {"figure": figure_id, "method": method, "inputs": listed}
     if known:
         record_of["products"] = {known.product: known.rev}
+        if getattr(known, "comparison", None):
+            record_of["comparison"] = known.comparison
     manifest = (json.dumps(record_of, indent=1) + "\n").encode("utf-8")
     rev = hashlib.sha256(manifest).hexdigest()[:16]
     data = {
@@ -550,10 +552,12 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
     today = datetime.now(timezone.utc).date()
 
     def work(day: date) -> int:
-        from . import el_nino, marine_heatwaves, seas, temperature
+        from . import comparison, el_nino, marine_heatwaves, seas, temperature
 
         held = inputs(root, day, FIGURES[args.id].step)
         out = bundles_dir(root)
+        # What is before the products' histories is read from the record, never from its files.
+        record_of_years = comparison.load(root)
         if args.id == "pulse":
             from . import pulse_build
 
@@ -573,12 +577,15 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
                 heatwaves=heat,
                 el_nino=nino,
                 seas=sea,
+                record=record_of_years,
             )
         else:
             if args.id == "sea-surface-years":
-                known = temperature.values(out, held)
+                of = temperature.values(out, held)
+                known = comparison.beside(record_of_years, of, FIGURES[args.id].series)
             else:
-                known = el_nino.values(out, root, held)
+                of = el_nino.values(out, root, held)
+                known = comparison.beside(record_of_years, of, FIGURES[args.id].series, True)
             bundle = build(args.id, held, out, claims, stated_to=stated_to, known=known)
         with rw_engine().begin() as conn:
             evidence_id = record(conn, bundle)
@@ -591,7 +598,7 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
     job = runs.Job(name=JOB, dataset_id=oisst.DATASET_ID, work=work, max_attempts=1)
     try:
         ran = runs.run(job, [today])
-    except (LookupError, ClaimFailed, OSError) as exc:
+    except (LookupError, ValueError, OSError) as exc:
         log.error("interactive-build: %s", exc)
         return 1
     if ran is None:

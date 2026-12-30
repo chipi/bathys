@@ -1,6 +1,6 @@
-"""What the data products of Pulse's Slow changes view share (RFC-023): a bundle of ``data.json``
-and layers, named by the digest of its inputs and method, recorded with its evidence, the pointer
-moved last.
+"""What every data product shares (RFC-023): a bundle of ``data.json``, layers and maps, named by
+the digest of a manifest of its inputs and method, recorded with its evidence, the pointer moved
+last, run under its own lock, and read only where it is of the reader's files and method.
 
 A layer is ``layer-{name}.bin.gz``: arrays of bytes one after the other, each row of an array
 written as the steps from the byte before, which packs small. ``data.json`` says the shape of each.
@@ -112,6 +112,112 @@ def current_rev(out: Path, product: str) -> str | None:
         return None
 
 
+@dataclass(frozen=True)
+class Published:
+    rev: str
+    folder: Path
+    manifest: bytes
+    data: dict
+
+    def said(self) -> dict:
+        return json.loads(self.manifest)
+
+
+def current(out: Path, product: str) -> Published | None:
+    """The bundle that ``current.json`` names, or nothing."""
+    rev = current_rev(out, product)
+    if rev is None:
+        return None
+    folder = out / product / rev
+    return Published(
+        rev,
+        folder,
+        (folder / "manifest.json").read_bytes(),
+        json.loads((folder / "data.json").read_bytes()),
+    )
+
+
+def method_of(method: dict) -> dict:
+    """A method record as a manifest holds it."""
+    return json.loads(json.dumps(method))
+
+
+def files_key(held: dict[date, built.Input], days: Sequence[date]) -> str:
+    """The digest of the daily files of ``days``."""
+    lines = "".join(f"{day.isoformat()} {held[day].sha256}\n" for day in days)
+    return hashlib.sha256(lines.encode("utf-8")).hexdigest()
+
+
+def of_files(out: Path, product: str, method: dict, held: Sequence[built.Input]) -> Published:
+    """The current bundle, for a reader of ``held``: of this method and, from its own first day on,
+    of these files."""
+    found = current(out, product)
+    again = f"run {product}"
+    if found is None:
+        raise LookupError(f"no {product} bundle; {again}")
+    said = found.said()
+    if said["method"] != method_of(method):
+        raise LookupError(f"the {product} bundle is of another method; {again}")
+    of = {line["day"]: line["sha256"] for line in said["inputs"]}
+    first = min(of)
+    other = [
+        i.day for i in held if i.day.isoformat() >= first and of.get(i.day.isoformat()) != i.sha256
+    ]
+    if other:
+        raise LookupError(f"the {product} bundle is not of the file of {other[0]}; {again}")
+    return found
+
+
+def manifest_bytes(record_of: dict) -> tuple[bytes, str]:
+    """A manifest and the revision it names."""
+    manifest = (json.dumps(record_of, indent=1) + "\n").encode("utf-8")
+    return manifest, hashlib.sha256(manifest).hexdigest()[:16]
+
+
+def publish_files(
+    out: Path,
+    product: str,
+    manifest: bytes,
+    data: bytes,
+    files: dict[str, bytes] | None = None,
+    held: Sequence[built.Input] = (),
+) -> built.Bundle:
+    """A bundle's files under the revision of its manifest; nothing is named as current here."""
+    rev = hashlib.sha256(manifest).hexdigest()[:16]
+    folder = out / product / rev
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, body in (files or {}).items():
+        dayfile._publish(folder, name, body)
+    dayfile._publish(folder, "data.json", data)
+    dayfile._publish(folder, "manifest.json", manifest)
+    return built.Bundle(product, rev, folder, manifest, list(held))
+
+
+def write_days(
+    out: Path,
+    product: str,
+    method: dict,
+    held: Sequence[built.Input],
+    data: dict,
+    files: dict[str, bytes] | None = None,
+    extra: dict | None = None,
+) -> built.Bundle:
+    """The bundle of a product made from the daily files ``held``. ``extra`` is what the manifest
+    names besides them."""
+    record_of = {
+        "product": product,
+        "method": method,
+        "inputs": [
+            {"day": i.day.isoformat(), "file": i.path.name, "sha256": i.sha256, "state": i.state}
+            for i in held
+        ],
+    } | (extra or {})
+    manifest, _ = manifest_bytes(record_of)
+    said = {"id": product} | data
+    body = json.dumps(said, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    return publish_files(out, product, manifest, body, files, held)
+
+
 def pack_layer(arrays: Sequence[np.ndarray]) -> bytes:
     steps = [np.diff(a.astype("u1"), axis=-1, prepend=np.uint8(0)) for a in arrays]
     return gzip.compress(b"".join(s.tobytes() for s in steps), compresslevel=9, mtime=0)
@@ -128,25 +234,32 @@ def write(
 ) -> built.Bundle:
     """The bundle under its revision. Nothing is named as current here. ``detail`` is what a page
     fetches only when a reader asks to see more: a layer of its own, holding JSON."""
-    manifest, rev = manifest_of(product, method, inputs)
-    folder = out / product / rev
-    folder.mkdir(parents=True, exist_ok=True)
-    shapes = {}
+    manifest, _ = manifest_of(product, method, inputs)
+    files, shapes = {}, {}
     for name, arrays in (layers or {}).items():
         shapes[name] = [{"name": key, "shape": list(a.shape)} for key, a in arrays.items()]
-        dayfile._publish(folder, f"layer-{name}.bin.gz", pack_layer(list(arrays.values())))
+        files[f"layer-{name}.bin.gz"] = pack_layer(list(arrays.values()))
     if detail is not None:
         text = json.dumps(detail, separators=(",", ":"), allow_nan=False).encode("utf-8")
-        packed = gzip.compress(text, compresslevel=9, mtime=0)
-        dayfile._publish(folder, "layer-detail.bin.gz", packed)
+        files["layer-detail.bin.gz"] = gzip.compress(text, compresslevel=9, mtime=0)
     said = {"id": product, **said, **({"layers": shapes} if shapes else {})}
     body = json.dumps(said, separators=(",", ":"), allow_nan=False).encode("utf-8")
-    dayfile._publish(folder, "data.json", body)
-    dayfile._publish(folder, "manifest.json", manifest)
-    return built.Bundle(product, rev, folder, manifest, [])
+    return publish_files(out, product, manifest, body, files)
 
 
-def record(conn, bundle: built.Bundle, dataset: Dataset, start: date, end: date) -> int:
+def record(
+    conn,
+    bundle: built.Bundle,
+    dataset: Dataset,
+    start: date,
+    end: date,
+    *,
+    product_state: str = "final",
+    retrieved_at: datetime | None = None,
+    variables: str | None = None,
+    source_url: str | None = None,
+    climatology: str | None = None,
+) -> int:
     """The dataset's row and the bundle's evidence record, its manifest."""
     from sqlalchemy.dialects.postgresql import insert
 
@@ -177,16 +290,17 @@ def record(conn, bundle: built.Bundle, dataset: Dataset, start: date, end: date)
             dataset_id=dataset.dataset_id,
             dataset_version=dataset.version,
             dataset_doi=dataset.doi,
-            variables=bundle.id,
+            variables=variables or bundle.id,
             file_name=name,
-            source_url=dataset.landing_url,
-            product_state="final",
-            retrieved_at=datetime.now(timezone.utc),
+            source_url=source_url or dataset.landing_url,
+            product_state=product_state,
+            retrieved_at=retrieved_at or datetime.now(timezone.utc),
             size_bytes=len(bundle.manifest),
             sha256=digest,
             period_start=start,
             period_end=end,
             method_version=json.loads(bundle.manifest)["method"]["version"],
+            climatology=climatology,
         )
         .on_conflict_do_nothing(constraint="ocean_evidence_file_sha")
     )
@@ -197,12 +311,14 @@ def record(conn, bundle: built.Bundle, dataset: Dataset, start: date, end: date)
     ).scalar_one()
 
 
-def stand(out: Path, bundle: built.Bundle, dataset: Dataset, start: date, end: date) -> None:
+def stand(
+    out: Path, bundle: built.Bundle, dataset: Dataset, start: date, end: date, **recorded
+) -> None:
     """Records the bundle and names it as current, the pointer last."""
     from podcast_scraper.db.engines import rw_engine
 
     with rw_engine().begin() as conn:
-        evidence_id = record(conn, bundle, dataset, start, end)
+        evidence_id = record(conn, bundle, dataset, start, end, **recorded)
     built.point(out, bundle, evidence_id)
     built.prune(out / bundle.id, bundle.rev)
 
@@ -218,13 +334,27 @@ def parser(command: str) -> Callable:
     return parse
 
 
+def _locked(command: str, dataset_id: str, log: logging.Logger, work, attempts: int) -> bool:
+    """``work`` under the product's lock, with its row and its retries; False where it failed or
+    another process holds it, and the line says which."""
+    job = runs.Job(name=command, dataset_id=dataset_id, work=work, max_attempts=attempts)
+    try:
+        ran = runs.run(job, [datetime.now(timezone.utc).date()])
+    except (LookupError, ValueError, OSError, httpx.HTTPError) as exc:
+        log.error("%s: %s", command, exc)
+        return False
+    if ran is None:
+        log.info("%s: another process is running it", command)
+    return True
+
+
 def run(
     command: str,
     dataset_id: str,
     log: logging.Logger,
     publish: Callable[[Path, httpx.Client], int],
 ) -> int:
-    """One run of a product's job under its lock, with its row and its retries."""
+    """One run of a product that asks its provider."""
     root = oisst.data_dir()
     changed: list[int] = []
 
@@ -233,14 +363,40 @@ def run(
             changed.append(publish(root, http))
         return changed[-1]
 
-    job = runs.Job(name=command, dataset_id=dataset_id, work=work, max_attempts=2)
-    try:
-        ran = runs.run(job, [datetime.now(timezone.utc).date()])
-    except (LookupError, ValueError, OSError, httpx.HTTPError) as exc:
-        log.error("%s: %s", command, exc)
+    if not _locked(command, dataset_id, log, work, 2):
         return 1
-    if ran is None:
-        log.info("%s: another process is running it", command)
-    else:
+    if changed:
         log.info("%s: %s", command, "published" if changed[-1] else "nothing new")
     return 0
+
+
+def run_held(
+    command: str,
+    log: logging.Logger,
+    build: Callable[[Path, date], built.Bundle],
+    *,
+    baseline: str | None = None,
+    record_of: Callable | None = None,
+    dataset_id: str = oisst.DATASET_ID,
+) -> int:
+    """One run of a product made from what is already held: built from the data directory through
+    the day of the run, recorded and named as current. One attempt: a second would fail the same
+    way."""
+    from podcast_scraper.db.engines import rw_engine
+
+    root = oisst.data_dir()
+    out = built.bundles_dir(root)
+
+    def work(day: date) -> int:
+        made = build(root, day)
+        with rw_engine().begin() as conn:
+            if record_of is None:
+                evidence_id = built.record(conn, made, baseline)
+            else:
+                evidence_id = record_of(conn, made)
+        built.point(out, made, evidence_id)
+        built.prune(out / made.id, made.rev)
+        log.info("%s: %s, %d days", command, made.rev, len(made.held))
+        return len(made.held)
+
+    return 0 if _locked(command, dataset_id, log, work, 1) else 1

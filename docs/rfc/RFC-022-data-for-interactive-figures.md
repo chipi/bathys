@@ -51,6 +51,8 @@ The `ocean` extension builds a bundle per figure, as it builds day files.
 The command `interactive-build` and routes 28 and 29 (TA §contracts/route-table), with `interactive_build.py` as the one
 home of the areas, the classes of a frame and the claims a figure may make.
 
+- Before 2020 both figures take their values from the comparison record, and Pulse does
+  ([RFC-023](RFC-023-data-products.md)).
 - The year chart takes every day held, from 2020 as the product `ocean-temperature` holds it
   ([RFC-023](RFC-023-data-products.md)); the time map one day in seven, as its prototype does, and from 2020 as the product
   `el-nino` holds it.

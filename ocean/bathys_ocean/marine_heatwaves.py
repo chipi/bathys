@@ -19,9 +19,9 @@ from typing import Callable
 
 import numpy as np
 
-from . import bundles, cells, climatology, interactive_build as built, named_areas, series, watch
+from . import cells, climatology, interactive_build as built, named_areas, products, series, watch
 from .basins import region_name
-from .bundles import CheckFailed
+from .products import CheckFailed
 
 ID = "marine-heatwaves"
 BASELINE = "1982-2011"
@@ -189,7 +189,7 @@ def small_grid(state: np.ndarray, sea: np.ndarray) -> np.ndarray:
 
 def method(thr: cells.Thresholds, other: cells.Thresholds) -> dict:
     return {
-        "page": 2,
+        "page": 3,
         "thresholds-1991-2020": other.evidence_name,
         "version": climatology.METHOD_VERSION,
         "sums": built.METHOD_VERSION,
@@ -229,13 +229,13 @@ def build(
             "strong-areas": strong_areas,
             "evidence": [{"file": name, "sha256": sha} for name, sha in detection.evidence],
         }
-    before = bundles.current(out, ID)
+    before = products.current(out, ID)
     kept: dict = {}
     if before:
         if before.data["last"] > last.isoformat():
             raise CheckFailed(f"the newest day would go back from {before.data['last']}")
         said = before.said()
-        if said["method"] == bundles.method_of(method(thr, other)):
+        if said["method"] == products.method_of(method(thr, other)):
             kept = before.data
             of = {line["day"]: line["sha256"] for line in said["inputs"]}
             same = of == {i.day.isoformat(): i.sha256 for i in span}
@@ -245,7 +245,7 @@ def build(
     years: dict[str, str] = {}
     of_baseline: dict[str, dict[str, float]] = {BASELINE: {}, OTHER: {}}
     for year in range(FIRST.year, last.year + 1):
-        key = bundles.files_key(by_day, share_days(by_day, year))
+        key = products.files_key(by_day, share_days(by_day, year))
         years[str(year)] = key
         for baseline, thresholds in ((BASELINE, thr), (OTHER, other)):
             if kept.get("years", {}).get(str(year)) == key:
@@ -299,7 +299,7 @@ def build(
         name: gzip.compress(array.tobytes(), compresslevel=9, mtime=0)
         for name, array in packed.items()
     }
-    return bundles.write(out, ID, method(thr, other), span, data, files, extra)
+    return products.write_days(out, ID, method(thr, other), span, data, files, extra)
 
 
 def _page(
@@ -382,6 +382,8 @@ def _page(
             version,
             shown,
             fetched,
+            f"{of_shown['share']['all']:.1f}% of the ocean",
+            source=watch.HEATWAVE_SOURCE,
         ),
         method=watch.method(version, FIRST, (watch.HOBDAY_2016, watch.HOBDAY_2018, watch.NCEI)),
         drawing=watch.MapDrawing(info=of_map),
@@ -391,7 +393,7 @@ def _page(
 def values(out: Path, root: Path, held: list[built.Input]) -> Known:
     """The product's values for a reader of ``held``, whose newest day is the product's."""
     method_now = method(cells.thresholds(root, BASELINE), cells.thresholds(root, OTHER))
-    found = bundles.of_files(out, ID, method_now, held)
+    found = products.of_files(out, ID, method_now, held)
     data = found.data
     if data["last"] != max(i.day for i in held).isoformat():
         raise LookupError(f"the {ID} bundle ends on {data['last']}; run {ID}")
@@ -405,7 +407,7 @@ def values(out: Path, root: Path, held: list[built.Input]) -> Known:
     )
 
 
-parse = bundles.parser(ID)
+parse = products.parser(ID)
 
 
 def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
@@ -424,4 +426,4 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
             strong_areas=len(events),
         )
 
-    return bundles.run(ID, log, made, baseline=BASELINE)
+    return products.run_held(ID, log, made, baseline=BASELINE)

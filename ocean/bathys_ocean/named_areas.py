@@ -65,6 +65,11 @@ CORAL_SEA = Box("The Coral Sea box", south=-24, north=-10, west=142, east=154)
 NINO34 = Box("The Niño 3.4 box", south=-5, north=5, west=190, east=240)
 CARIBBEAN = Box("The Caribbean box", south=9, north=22, west=-88, east=-60)
 EQUATOR_PACIFIC = Box("The Pacific along the Equator", south=-2, north=2, west=120, east=282)
+#: The box of the cut along the Equator through the floats' mapped months ("Under the surface" and
+#: the month below the surface). It is not ``EQUATOR_PACIFIC``, which is the stretch of Pulse's
+#: chart of the surface along the Equator: the two were drawn for two pictures, from two records,
+#: and end a few degrees apart.
+EQUATOR_CUT = Box("The cut along the Equator", south=-2, north=2, west=130, east=281)
 
 MEDITERRANEAN = Basin(
     "The Mediterranean",
@@ -121,6 +126,7 @@ _KEYS = {
     "nino34": "NINO34",
     "carib": "CARIBBEAN",
     "equator-pacific": "EQUATOR_PACIFIC",
+    "equator-cut": "EQUATOR_CUT",
 }
 
 

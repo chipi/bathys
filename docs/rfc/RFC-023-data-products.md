@@ -58,11 +58,11 @@ table says they exist.
 | The seas | How warm is each named sea beside its usual? | OISST | `seas`, after temperature | new | daily | `/data/watch/seas` |
 | Places today | What is the sea doing at our places? | OISST, heatwave state, curated places | `places-today`, after heatwaves | new | daily | `/data/watch/places` |
 | Reef heat | How long have our reefs been too warm? | Coral Reef Watch's daily files, our reef places | `reef-heat`, a head of its own | Coral Reef Watch's measure | daily | `/data/watch/reef-heat` |
-| Sea ice | How much sea ice is there, and where is less than usual? | NSIDC Sea Ice Index: daily and regional extent, daily concentration maps | `sea-ice`, a head of its own | `sea-ice-v1` | daily | `/data/watch/sea-ice` |
-| Sea slices | What is the sea like from the surface to the floor along any line? | World Ocean Atlas 2023; ETOPO1 sea floor | `sea-slices`, a head of its own | `sea-slices-v1` | with a new edition | `/data/watch/sea-slices` |
-| Sea this month | How does the sea below the surface differ from usual? | Argo floats mapped by Roemmich and Gilson | `sea-this-month`, a head of its own | `sea-month-v1` | monthly | `/data/watch/sea-this-month` |
-| Slow records | How have the heat, level and acidity of the sea changed? | NOAA NCEI, University of Colorado, Hawaii Ocean Time-series | `slow-records`, a head of its own | `slow-records-v1` | as each provider adds | `/data/watch/slow-records` |
-| The cut along the Equator | How much warmer or cooler than usual is the water under the Equator? | Argo floats mapped by Roemmich and Gilson | `sea-under`, on `sea_month`'s reading | `sea-under-v2` | monthly | `/data/watch/sea-under` |
+| Sea ice | How much sea ice is there, and where is less than usual? | NSIDC Sea Ice Index: daily and regional extent, daily concentration maps | `sea-ice`, a head of its own | `sea-ice-v1` | daily | on Pulse |
+| Sea slices | What is the sea like from the surface to the floor along any line? | World Ocean Atlas 2023; ETOPO1 sea floor | `sea-slices`, a head of its own | `sea-slices-v1` | with a new edition | on Pulse |
+| Sea this month | How does the sea below the surface differ from usual? | Argo floats mapped by Roemmich and Gilson | `sea-this-month`, a head of its own | `sea-month-v1` | monthly | on Pulse |
+| Slow records | How have the heat, level and acidity of the sea changed? | NOAA NCEI, University of Colorado, Hawaii Ocean Time-series | `slow-records`, a head of its own | `slow-records-v1` | as each provider adds | on Pulse |
+| The cut along the Equator | How much warmer or cooler than usual is the water under the Equator? | Argo floats mapped by Roemmich and Gilson | `sea-under`, on `sea_month`'s reading | `sea-under-v2` | monthly | on Pulse |
 | Ocean floats | Where are the floats that reported lately? | Argo profile index | `argo.index`, a head of its own | new | daily | `/data/watch/ocean-floats` |
 
 | Product | Surfaces | State today | Missing |
@@ -280,8 +280,9 @@ name}]}`. `points` are places drawn on the map, each with its class, 0 for none;
 none. Columns run eastwards from
 `west`; rows from `north` to `south`. A cell is 0 for nothing to colour, a `code` of `classes`, or 255 for land.
 
-**Citation.** `{text, credit_line, provider_url, licence, retrieved_at}`. `text` holds `{address}` where the page
-puts its own address. `credit_line`, for a saved picture, names Bathys, the method's version and the data.
+**Citation.** `{text, credit_line, provider_url, licence, retrieved_at}`. `text` gives the value and its day, and holds
+`{read}` where the page puts the day it is read and `{address}` where it puts its own address. A heatwave number names
+the temperature maps' source and Hobday and others (2016, 2018), the definition and the strengths. `credit_line`, for a saved picture, names Bathys, the method's version and the data.
 
 **Method.** `{version, history_from, sources: [{name, url, says}], changes: [{date, from_version, to_version,
 what}]}`. `sources` are the method's own papers and the provider's description of its data, not the dataset's address alone.
@@ -298,12 +299,12 @@ its `source` says so, and it is absent where the server holds no record it can r
 | `el-nino` | The anomaly off Peru | `equator` (the Niño 3.4 box), `under-way` (1 or 0), `since` (the day it began), `mean-13-weeks`, `first-warm-peru`, `first-warm-nino34` (days), `same-week-1997` (R) | `peru` (`anomaly`), `nino34` (`anomaly`), `peru-1997` (`compare`, 1997 and 1998 day by day) (R) | `highest` |
 | `seas` | The named sea, the Caribbean or the Mediterranean, furthest from its usual | `peru`, `med`, `carib`, `nino34`, `ocean`: each sea's anomaly | The same five keys (`anomaly`) | `highest` of each |
 | `reef-heat` | Reefs at 8 heat weeks or more, `of` all our reefs | `reef-at-eight`, one a reef at 8 or more (`subject` the reef's id), `share-tropics` | By year from 1986: `at-four`, `at-eight` (`all`, counts of reefs) and one a reef (`reef`, keyed by its id, named by its short name, in `weeks`) | none |
-| `places-today` | Places in a marine heatwave, `of` those with a state | `not-worked-out` (places with a position and no state) | `in-heatwave` (`count`, by day) | `highest`, `year-before` |
-| `ocean-floats` | Floats with a profile in the 30 days to `day` | `without-position` | `floats` (`count`, by day) | `highest`, `year-before` |
+| `places-today` | Places in a marine heatwave on the settled day, `of` those with a state | `not-worked-out` (places with a position and no state), `newest-day-unsettled` (the count of the newest day, under its own day) | `in-heatwave` (`count`, by day) | `highest`, `year-before` |
+| `ocean-floats` | Floats with a profile in the 30 days to `day` | `without-position` (no position in the window), `older-position` (drawn at an older position, as the newest report has none) | `floats` (`count`, by day) | `highest`, `year-before` |
 
 The map of the places has a point a place (classes 1 in a heatwave, 2 not; 0 not worked out). The floats' map has a
 point each float with a position, named by its number; in the drawing of the overview the points are left out and the
-grid holds the dots. Reef heat's map has a point a reef; it is built after its branch has joined. A range of usual for the seas is not decided, so `usual` is null there. The `usual` of the temperature is each day's
+grid holds the dots. Reef heat's map has a point a reef. A range of usual for the seas is not decided, so `usual` is null there. The `usual` of the temperature is each day's
 mean less its mean anomaly.
 
 ### The comparison record
@@ -346,7 +347,7 @@ their values out with.
 
 A reader that can do without it asks `comparison.reading`, which answers nothing where the record is not held or not
 one `load` takes. The temperature's rank since 1982 and El Niño's same week of 1997 are read so, and name the
-record's revision among their inputs. The rest of its readers come with step 8.
+record's revision among their inputs. Pulse and the two figures cannot do without it (step 8).
 
 ### What the server holds
 
@@ -519,14 +520,50 @@ The command `places-today` (`places_today.py`) counts, day by day from 2020, the
 day grids of the detection's published run. It refuses a newest day that differs from the states the detection wrote
 for the places.
 
+A heatwave is five days, so the newest days undercount. What the product shows (its number, map and chart) ends seven
+days before the newest detected day, the day the heatwaves' and Pulse's share is of, by the one constant
+`SHOWN_BACK`; the newest day's count stands beside it as `newest-day-unsettled`. A place on the edge of a cell, as
+three of them are, takes the cell the site's one rule gives it, the north-eastern, which the detection writes too.
+
 The command `ocean-floats` (`ocean_floats.py`) counts, day by day from 2020, the floats with a dated profile in the 30
 days to the day, from the newest index `argo-index` kept, with that command's reading and window; the newest day is
 refused where it is not that command's number. A past day's number rises as late profiles arrive. Its map holds the
 counted floats that have a position. Route 10 also serves positions from one day further back, which is why it lists a
 few floats more.
 
-On the files held: 48 of 94 places in a heatwave on 25 December 2026, and 4,410 floats to 27 December, 4,390 of them
+On the files held: 50 of 94 places in a heatwave on 18 December 2026, the settled day of files to the 25th, and 4,410 floats to 27 December, 4,390 of them
 with a position.
+
+#### Reef heat in the answer's form
+
+The `reef-heat` run writes its answer for "What we watch" beside the view's own files, as `watch.json` and a small map,
+from the values and the day's file it already reads: the view's `data.json`, its frames and its revision are as they
+were. A reef's marks on the small map are 4, 8 and 12 heat weeks. Its provider's usual delay is taken as one day, from
+the one run measured; it is not a figure the provider states.
+
+#### Step 8, built for the builders
+
+The Pulse builder, the year chart and the El Niño figure take the days from 2020 from the products and the days before
+from the comparison record. A run of any of them needs the record: `comparison-record` is run once, on a machine that
+holds the files from 1982, before the first of them, or it is refused. With the products and the record the Pulse
+builder opens no daily file and detects nothing, which a test holds, and the mean anomaly by latitude, which it alone
+worked out, is in `ocean-temperature`. On the files held no number of Pulse or of either figure changes.
+
+The `pulse` bundle stays: the Pulse page reads it. Two things are not done. The builder still takes each year's mean
+and orders the same day of past years from the values it reads, and no test looks at what the pages work out.
+
+`named_areas.py` holds the two boxes along the Equator under their own names: Pulse's chart of the surface, 120° E to
+78° W, and the cut through the floats' mapped months, 130° E to 79° W.
+
+#### One module for the products
+
+Every product is written, recorded, named as current, run and read through `products.py`; none keeps a copy of those
+steps. Every product and the comparison record is in the method guard (`test_method_version.py`,
+`test_method_watch.py`, `test_method_products.py`): built from made-up grids or a made-up provider, its bytes are held
+to what was recorded for its method version. The move changed no number: the bytes recorded from the code before it
+hold after it, and on the files held each of the seven products of "What we watch" that is built and the comparison
+record come out as before. Those that fetch from a provider were compared on made-up inputs, reef heat on its held
+files as well.
 
 These need the platform's next release. It has no date; the platform names its tag.
 
@@ -617,6 +654,9 @@ One ADR: what a data product is, its contract, and how the products are chained 
 
 ## Changelog
 
+- v0.5 · 2026-12-30 · Step 8 built for the builders: Pulse and the two figures read the products and the record.
+- v0.5 · 2026-12-30 · Reef heat answers What we watch.
+- v0.5 · 2026-12-30 · One module for every product, all of them in the method guard.
 - v0.5 · 2026-12-30 · Step 7 built: our places today and ocean floats.
 - v0.5 · 2026-12-30 · Steps 5 and 6 built: El Niño watch and the seas; two facts read from the comparison record.
 - v0.5 · 2026-12-30 · The answer's form, changed once for the pages: `drawing`, `provider`, points on a map, the line of 1997, reef
@@ -640,13 +680,13 @@ One ADR: what a data product is, its contract, and how the products are chained 
   | 2026-08-10 | 0.8351 | 0.8348 |
 
   No month's value changes at two decimals.
+- v0.5 · 2026-12-30 · Steps 1, 2, 2a and, but for one home of the global mean, 3 built: one file of named areas,
+  input revisions, the comparison record, ocean temperature. Rule 4: no new revision where no input differs. New:
+  the answer a product publishes; the pages at `/data/watch`.
+- v0.5 · 2026-12-30 · Step 4 built: marine heatwaves, and the routes of the answer.
 - v0.4 · 2026-12-30 · The first products built, sea ice, reef heat, those of the slow changes and the cut along the
   Equator, `sea-under`: the catalogue and a section for each, with the check of the reef thresholds and of a reef's
   value against the provider's pages and station series.
-  Steps 1, 2, 2a and, but for one home of the global mean, 3 built: one file of named areas,
-  input revisions, the comparison record, ocean temperature. Rule 4: no new revision where no input differs. New:
-  the answer a product publishes; the pages at `/data/watch`.
-  Step 4 built: marine heatwaves, and the routes of the answer.
 - v0.3 · 2026-12-30 · Decided: the comparison record is kept, and the server keeps the raw files from 2016.
 - v0.2 · 2026-12-30 · Decided: no downloads; the box off Peru; histories from 2020, with earlier years in a comparison
   record (new section and step 2a); Coral Reef Watch's measure for reef heat. New: what the server holds.

@@ -27,7 +27,7 @@ from typing import Callable, Sequence
 
 import numpy as np
 
-from . import bundles, cells, dayfile, interactive_build as built, named_areas
+from . import cells, dayfile, interactive_build as built, named_areas, products
 from .el_nino import BESIDE, pacific, peru_points, state, thinned as _thinned
 from .marine_heatwaves import (  # noqa: F401 - the page's grid and box are read from here too
     BAND,
@@ -42,7 +42,7 @@ from .marine_heatwaves import (  # noqa: F401 - the page's grid and box are read
     SHOWN_BACK,
     year_shares,
 )
-from .temperature import months_back, sampled_days
+from .temperature import months_back, sampled_days, zonal_of
 
 ID = "pulse"
 BASELINE = "1982-2011"
@@ -118,7 +118,7 @@ def shares(
     newest = max(held)
     for year in range(min(held).year, newest.year + 1):
         days = sorted(d for d in held if d.year == year)
-        key = bundles.files_key(held, reads(year) if reads else days)
+        key = products.files_key(held, reads(year) if reads else days)
         settled = (newest - max(days)).days > 400
         unchanged = found_from.get(str(year)) == key
         if settled and unchanged and all(d.isoformat() in have for d in days):
@@ -220,23 +220,28 @@ def facts(
     year = last.year
 
     newest = by_day[last]
-    anom = read(newest, "anom")
-    # The mask of the temperature, which the thresholds share; the anomaly's differs under ice.
-    sea = np.isfinite(read(newest, "sst"))
-    taken = areas(sea)
+
+    @cache
+    def newest_anom() -> np.ndarray:
+        return read(newest, "anom")
+
+    @cache
+    def sea_cells() -> np.ndarray:
+        # The mask of the temperature, which the thresholds share; the anomaly's differs under ice.
+        return np.isfinite(read(newest, "sst"))
+
+    @cache
+    def taken() -> dict[str, np.ndarray]:
+        return areas(sea_cells())
 
     # The heatwaves of the shown day.
     if "heat" in given:
         heat, grid = given["heat"]
     else:
-        heat, grid, _ = of_day(by_day, shown, last, thr, root, sea, read)
+        heat, grid, _ = of_day(by_day, shown, last, thr, root, sea_cells(), read)
 
     # Two degrees of latitude to a point, from the south.
-    zonal = []
-    for r in range(120, 600, 8):
-        band = np.zeros(sea.shape, bool)
-        band[r : r + 8] = True
-        zonal.append([float(LAT[r] + 0.875), _mean(anom, band)])
+    zonal = given["zonal"] if "zonal" in given else zonal_of(newest_anom())
 
     # The five seas through the twelve months to the newest day, one day in four and the last.
     first_day = months_back(last)
@@ -245,7 +250,7 @@ def facts(
     @cache
     def sea_mean(name: str, day: date) -> float:
         held = given.get("seas", {}).get(name, {})
-        return held[day] if day in held else _mean(read(by_day[day], "anom"), taken[name])
+        return held[day] if day in held else _mean(read(by_day[day], "anom"), taken()[name])
 
     seas: dict[str, list[float]] = {name: [sea_mean(name, d) for d in sea_days] for name in SEAS}
 
@@ -258,7 +263,7 @@ def facts(
     # Off Peru, week by week: the El Niño of 1997 beside this one.
     pairs = []
     for first in (BESIDE, since):
-        points = said_of.get("peru-points") if first == since else None
+        points = said_of.get("peru-points") if first == since else given.get("peru-beside")
         points = points or peru_points(list(by_day), first, lambda d: sea_mean("peru", d))
         if points:
             pairs.append({"first": first, "points": points})
@@ -321,7 +326,11 @@ def facts(
         "pacific": said_of.get("pacific") or pacific(by_day, sea_days, thr, read),
         "today": {
             "sst": round(daily_sst[last.isoformat()], 3),
-            "anom": given.get("today-anom", _mean(anom, taken["ocean"])),
+            "anom": (
+                given["today-anom"]
+                if "today-anom" in given
+                else _mean(newest_anom(), taken()["ocean"])
+            ),
             "same-day": sorted(on_day, key=lambda p: -p[1])[:4],
         },
         "events": [_event(e, first_day) for e in events],
@@ -347,49 +356,60 @@ def build(
     heatwaves=None,
     el_nino=None,
     seas=None,
+    record=None,
 ) -> built.Bundle:
     """The bundle, written under its revision; nothing of it where it would not agree with what is
     published. ``temperature`` is what the product ``ocean-temperature`` holds
     (``temperature.Known``) and ``heatwaves`` what ``marine-heatwaves`` does
     (``marine_heatwaves.Known``), ``el_nino`` and ``seas`` what those products do: the page takes
-    what they hold from them."""
+    what they hold from them. With ``record`` (``comparison.Record``) the years before the
+    products' histories are the record's, and then no daily file is opened and nothing is
+    detected."""
     if not held:
         raise LookupError("no day file is held")
     thr = cells.thresholds(root, BASELINE)
     by_day = {item.day: item for item in held}
     of_heatwaves = {} if heatwaves is None else heatwaves.shares
+    taken = {} if temperature is None else temperature.series["ocean"]
+    of_product = {d.isoformat(): round(v, 4) for d, v in taken.items() if d in by_day}
 
     def share_of_year(year: int) -> dict[str, float]:
         found = {d: v for d, v in of_heatwaves.items() if d.startswith(f"{year}-")}
         return found or year_shares(root, by_day, year, thr)
 
-    daily = (
-        shares(
-            by_day,
-            out / ID / "shares.json",
-            f"{built.METHOD_VERSION} {thr.evidence_name}",
-            share_of_year,
-            lambda year: share_days(by_day, year),
-        )
-        | of_heatwaves
-    )
-    taken = {} if temperature is None else temperature.series["ocean"]
-    of_product = {d.isoformat(): round(v, 4) for d, v in taken.items() if d in by_day}
-
     def sst_of(year: int) -> dict[str, float]:
         found = {d: v for d, v in of_product.items() if d.startswith(f"{year}-")}
         return found or year_sst(by_day, year, read)
 
-    sst = shares(by_day, out / ID / "sst.json", built.METHOD_VERSION, sst_of) | of_product
+    if record is None:
+        cache_of = out / ID
+        stamp = f"{built.METHOD_VERSION} {thr.evidence_name}"
+        daily = shares(
+            by_day,
+            cache_of / "shares.json",
+            stamp,
+            share_of_year,
+            lambda year: share_days(by_day, year),
+        )
+        daily |= of_heatwaves
+        sst = shares(by_day, cache_of / "sst.json", built.METHOD_VERSION, sst_of) | of_product
+    else:
+        # The record before 2020, the products from then: nothing is worked out here.
+        daily = {d.isoformat(): v for d, v in record.series("share").items()} | of_heatwaves
+        sst = {d.isoformat(): v for d, v in record.series("ocean").items()} | of_product
     given = {}
     if temperature is not None:
         given["today-anom"] = temperature.series["ocean-anomaly"][max(by_day)]
+        given["zonal"] = temperature.zonal
     if heatwaves is not None:
         given["heat"] = heatwaves.day
     if el_nino is not None:
         given["el-nino"] = el_nino.data
     if seas is not None:
         given["seas"] = seas.series
+    if record is not None:
+        first_two = [d for d in by_day if BESIDE <= d.year <= BESIDE + 1]
+        given["peru-beside"] = peru_points(first_two, BESIDE, record.series("peru").__getitem__)
     data, grid = facts(held, events, daily, sst, thr, root, read, given)
     check_published(data, published)
     record_of = {
@@ -405,7 +425,6 @@ def build(
             {"day": i.day.isoformat(), "file": i.path.name, "sha256": i.sha256, "state": i.state}
             for i in held
         ],
-        "caches": {"shares.json": _digest(daily), "sst.json": _digest(sst)},
         "detection": {
             "open-on": published.open_on.isoformat(),
             "share-on": published.share_on.isoformat(),
@@ -416,6 +435,10 @@ def build(
     read_of = [p for p in (temperature, heatwaves, el_nino, seas) if p is not None]
     if read_of:
         record_of["products"] = {p.product: p.rev for p in read_of}
+    if record is None:
+        record_of["caches"] = {"shares.json": _digest(daily), "sst.json": _digest(sst)}
+    else:
+        record_of["comparison"] = record.rev
     manifest = (json.dumps(record_of, indent=1) + "\n").encode("utf-8")
     rev = hashlib.sha256(manifest).hexdigest()[:16]
     folder = out / ID / rev

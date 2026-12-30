@@ -10,6 +10,7 @@ theirs out. A run reads only the days whose files are not those of the bundle th
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 from dataclasses import dataclass
 from datetime import date, timedelta
@@ -18,10 +19,12 @@ from typing import Callable, Sequence
 
 import numpy as np
 
-from . import bundles, cells, comparison, interactive_build as built, named_areas, series, watch
-from .bundles import CheckFailed
+from . import cells, comparison, interactive_build as built, named_areas, products, series, watch
+from .products import CheckFailed
 
 ID = "ocean-temperature"
+#: The file of a bundle that holds the newest day by latitude.
+ZONAL_FILE = "zonal.json"
 #: The first day of the product's history.
 FIRST = date(2020, 1, 1)
 AREAS = ("ocean", "med", "coral")
@@ -47,9 +50,9 @@ CHANGES = (
         from_version="region-mean-v1",
         to_version="region-mean-v2",
         what=(
-            "Values outside the range NOAA's file declares valid are left out of every mean, as on "
-            "9 February 2026, when 21 cells off eastern North America held an anomaly of -12 to "
-            "-16 degrees."
+            "Values outside the range NOAA's file declares valid are left out of every mean. On "
+            "9 February 2026, 21 squares off eastern North America read 12 to 16 °C below usual, "
+            "which NOAA's own file marks as impossible."
         ),
     ),
 )
@@ -70,6 +73,8 @@ class Known:
 
     rev: str
     series: dict[str, dict[date, float]]
+    #: The newest day's mean anomaly by two degrees of latitude, from the south: ``[[lat, mean]]``.
+    zonal: list
     product: str = ID
 
 
@@ -92,14 +97,15 @@ def sampled_days(held: Sequence[date], first: date) -> list[date]:
 
 def method() -> dict:
     return {
-        "page": 2,
+        "page": 3,
+        "zonal": 1,
         "version": series.METHOD_VERSION,
         "sums": built.METHOD_VERSION,
         "areas": named_areas.definitions(sorted({*AREAS, *ANOMALIES})),
     }
 
 
-def _held_values(found: bundles.Published) -> dict[str, dict[date, float]]:
+def _held_values(found: products.Published) -> dict[str, dict[date, float]]:
     days = [date.fromisoformat(d) for d in found.data["dates"]]
     return {name: dict(zip(days, values)) for name, values in found.data["series"].items()}
 
@@ -112,6 +118,17 @@ def _values(todo: list[built.Input], read: Read) -> dict[str, dict[date, float]]
     named = {**sst, **{f"{name}-anomaly": values for name, values in anom.items()}}
     named["ocean-error"] = err["ocean"]
     return {name: dict(zip(days, values)) for name, values in named.items()}
+
+
+def zonal_of(anomaly: np.ndarray) -> list:
+    """The mean anomaly of each two degrees of latitude from 60 S to 90 N less, from the south,
+    each with the latitude of its middle."""
+    out = []
+    for row in range(120, 600, 8):
+        band = np.zeros(anomaly.shape, bool)
+        band[row : row + 8] = True
+        out.append([float(built.LAT[row] + 0.875), built.mean_over(anomaly, band)])
+    return out
 
 
 def build(
@@ -127,13 +144,13 @@ def build(
     span = [i for i in held if i.day >= FIRST]
     if not span or [i.day for i in span] != cells.day_list(FIRST, span[-1].day):
         raise CheckFailed(f"the days are not all held from {FIRST}")
-    before = bundles.current(out, ID)
+    before = products.current(out, ID)
     known: dict[str, dict[date, float]] = {}
     of: dict[str, str] = {}
     if before:
         if before.data["last"] > span[-1].day.isoformat():
             raise CheckFailed(f"the newest day would go back from {before.data['last']}")
-        if before.said()["method"] == bundles.method_of(method()):
+        if before.said()["method"] == products.method_of(method()):
             known = _held_values(before)
             of = {line["day"]: line["sha256"] for line in before.said()["inputs"]}
     changed = [i for i in span if of.get(i.day.isoformat()) != i.sha256]
@@ -167,7 +184,8 @@ def build(
     }
     by_name = {name: dict(zip(days, values[name])) for name in RANGES}
     data["watch"] = watch.stored(_page(span, by_name, record))
-    return bundles.write(out, ID, method(), span, data, extra=extra)
+    zonal = json.dumps(zonal_of(read(newest.path, "anom"))).encode("utf-8")
+    return products.write_days(out, ID, method(), span, data, {ZONAL_FILE: zonal}, extra)
 
 
 def _page(
@@ -257,7 +275,9 @@ def _page(
             marks=marks,
         ),
         map=None,
-        citation=watch.citation("Ocean temperature", "60° S to 60° N", version, day, fetched),
+        citation=watch.citation(
+            "Ocean temperature", "60° S to 60° N", version, day, fetched, f"{sst[day]:.2f} °C"
+        ),
         method=watch.method(version, FIRST, (watch.NCEI, watch.ATBD), CHANGES),
         drawing=watch.LineDrawing(
             lines=[
@@ -270,11 +290,12 @@ def _page(
 
 def values(out: Path, held: list[built.Input]) -> Known:
     """The product's values for a reader of ``held``."""
-    found = bundles.of_files(out, ID, method(), held)
-    return Known(found.rev, _held_values(found))
+    found = products.of_files(out, ID, method(), held)
+    zonal = json.loads((found.folder / ZONAL_FILE).read_bytes())
+    return Known(found.rev, _held_values(found), zonal)
 
 
-parse = bundles.parser(ID)
+parse = products.parser(ID)
 
 
 def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
@@ -282,4 +303,4 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
         held = built.inputs(root, day, 1)
         return build(held, built.bundles_dir(root), record=comparison.reading(root))
 
-    return bundles.run(ID, log, made)
+    return products.run_held(ID, log, made)

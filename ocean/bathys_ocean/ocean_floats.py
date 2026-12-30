@@ -19,8 +19,8 @@ from pathlib import Path
 
 import numpy as np
 
-from . import argo, bundles, interactive_build as built, watch
-from .bundles import CheckFailed
+from . import argo, interactive_build as built, products, watch
+from .products import CheckFailed
 
 ID = "ocean-floats"
 METHOD_VERSION = "ocean-floats-v1"
@@ -32,7 +32,7 @@ ARGO = watch.Source(name="The Argo programme", url="https://argo.ucsd.edu", says
 
 
 def method() -> dict:
-    return {"version": METHOD_VERSION, "window-days": argo.WINDOW_DAYS, "page": 1}
+    return {"version": METHOD_VERSION, "window-days": argo.WINDOW_DAYS, "page": 2}
 
 
 def counts(days: dict[str, set[date]], first: date, last: date) -> list[int]:
@@ -64,8 +64,8 @@ def build(
     file, under the small map's dots."""
     with index_file.open("rb") as content:
         sha = hashlib.file_digest(content, "sha256").hexdigest()
-    before = bundles.current(out, ID)
-    if before and before.said()["method"] == bundles.method_of(method()):
+    before = products.current(out, ID)
+    if before and before.said()["method"] == products.method_of(method()):
         if before.said()["index"]["sha256"] == sha:
             return built.Bundle(ID, before.rev, before.folder, before.manifest, [])
     index = argo.read_index(index_file, history=True)
@@ -98,7 +98,7 @@ def build(
     data["watch"] = watch.stored(page)
     files = {watch.MAP_FILE: gzip.compress(grid.tobytes(), compresslevel=9, mtime=0)}
     extra = {"index": {"file": index_file.name, "sha256": sha}}
-    return bundles.write(out, ID, method(), [], data, files, extra)
+    return products.write_days(out, ID, method(), [], data, files, extra)
 
 
 def _page(
@@ -110,6 +110,8 @@ def _page(
 ) -> watch.Stored:
     """What "What we watch" says of the product (``watch``)."""
     day = index.count.last
+    # A dot is the last position known: these floats' newest report gave none.
+    older = sum(index.latest[name] > at.profiled_at for name, at in placed.items())
     sentence = f"Where each float that reported in the 30 days to {watch.long_day(day)} surfaced."
     classes = ("where a float last surfaced",)
     points = [
@@ -139,7 +141,8 @@ def _page(
                     value=index.count.without_position,
                     unit="count",
                     day=day,
-                )
+                ),
+                watch.Fact(key="older-position", value=older, unit="count", day=day),
             ],
             method_version=METHOD_VERSION,
             published_at=watch.now(),
@@ -167,6 +170,7 @@ def _page(
             METHOD_VERSION,
             day,
             retrieved_at,
+            f"{held[day]:,} floats",
             source=argo.CREDIT,
             credited=f"Argo (2000), SEANOE, https://doi.org/{argo.DOI}",
             url=argo.LANDING_URL,
@@ -233,7 +237,7 @@ def record(conn, bundle: built.Bundle) -> int:
     ).scalar_one()
 
 
-parse = bundles.parser(ID)
+parse = products.parser(ID)
 
 
 def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
@@ -241,4 +245,4 @@ def run_cli(args: argparse.Namespace, log: logging.Logger) -> int:
         index_file, retrieved_at = newest_index(root)
         return build(built.bundles_dir(root), index_file, retrieved_at, _sea(root, day))
 
-    return bundles.run(ID, log, made, record=record, dataset_id=argo.DATASET_ID)
+    return products.run_held(ID, log, made, record_of=record, dataset_id=argo.DATASET_ID)

@@ -32,10 +32,13 @@ ORDER = (
     "reef-heat",
     "ocean-floats",
 )
+#: Where a product whose ``data.json`` another page reads keeps what it says to this one.
+PAGE_FILE = "watch.json"
 #: The name of the file of a small map in a bundle.
 MAP_FILE = "watch-map.bin.gz"
 #: What a citation holds where the page puts its own address.
 ADDRESS = "{address}"
+READ = "{read}"
 #: Who measures the sea surface, and how many days their file usually comes after its day.
 PROVIDER, DELAY_DAYS = "NOAA", 2
 
@@ -217,6 +220,12 @@ CREDITED = (
     f"{dayfile.SHORT_NAME}, a NOAA Climate Data Record (Huang and others 2020, "
     "doi:10.25921/RE9P-PT57)."
 )
+#: The temperature maps' own citation, and what is worked from them for the heatwaves.
+MAP_SOURCE = dayfile.CREDIT.removeprefix("Sea surface temperature: ")
+HEATWAVE_SOURCE = (
+    f"Temperature map: {MAP_SOURCE.rstrip('.')}. Heatwaves: Hobday and others (2016), "
+    "doi:10.1016/j.pocean.2015.12.014; (2018), doi:10.5670/oceanog.2018.205."
+)
 NCEI = Source(
     name="NOAA National Centers for Environmental Information, Optimum Interpolation SST",
     url="https://www.ncei.noaa.gov/products/optimum-interpolation-sst",
@@ -263,23 +272,31 @@ def now() -> datetime:
     return datetime.now(timezone.utc).replace(microsecond=0)
 
 
+def beside_usual(value: float) -> str:
+    """An anomaly in the words a citation quotes it in."""
+    side = "from" if round(value, 2) == 0 else "above" if value > 0 else "below"
+    return f"{abs(value):.2f} °C {side} usual"
+
+
 def citation(
     title: str,
     area: str,
     version: str,
     day: date,
     retrieved_at: datetime,
+    said: str,
     *,
-    source: str = dayfile.CREDIT.removeprefix("Sea surface temperature: "),
+    source: str = MAP_SOURCE,
     credited: str = CREDITED,
     url: str = NCEI.url,
     licence: str = dayfile.LICENCE,
 ) -> Citation:
-    """How to quote a product's value; the data is the sea surface's where none other is named."""
+    """How to quote a product's value ``said`` of ``day``; the data is the sea surface's where none
+    other is named. The page fills ``{read}`` with the day it is read and ``{address}``."""
     return Citation(
         text=(
-            f"Bathys. {title}, {area}, method {version}: value for {long_day(day)}. {ADDRESS}. "
-            f"From {source}"
+            f"Bathys. {title}, {area}, method {version}: {said} for {long_day(day)}; "
+            f"read {READ}. {ADDRESS}. {source}"
         ),
         credit_line=f"Bathys, method {version}. {credited}",
         provider_url=url,
@@ -375,12 +392,18 @@ def _current(product: str) -> tuple[Page, LineDrawing | MapDrawing | None, str] 
     folder = built.bundles_dir() / product
     try:
         pointer = json.loads((folder / "current.json").read_bytes())
-        data = json.loads((folder / pointer["rev"] / "data.json").read_bytes())
+        own = folder / pointer["rev"] / PAGE_FILE
+        if own.is_file():
+            said = json.loads(own.read_bytes())
+        else:
+            said = json.loads((folder / pointer["rev"] / "data.json").read_bytes()).get("watch")
     except FileNotFoundError:
         return None
     except (OSError, ValueError) as exc:
         raise HTTPException(503, "the product's data cannot be read", NO_STORE) from exc
-    held = Stored.model_validate(data["watch"])
+    if said is None:
+        return None
+    held = Stored.model_validate(said)
 
     def query(conn):
         stmt = (
