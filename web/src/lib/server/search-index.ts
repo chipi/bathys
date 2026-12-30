@@ -33,6 +33,7 @@ import { model } from '#lib/strings/model.ts';
 import { pulse } from '#lib/strings/pulse.ts';
 import { ice as iceWords } from '#lib/strings/pulse-ice.ts';
 import { reefs as reefWords } from '#lib/strings/pulse-reefs.ts';
+import { slow as slowWords } from '#lib/strings/pulse-slow.ts';
 import { science } from '#lib/strings/science.ts';
 import { shell } from '#lib/strings/shell.ts';
 import { stories as storyWords } from '#lib/strings/stories.ts';
@@ -408,6 +409,7 @@ function pageDocuments(): Document[] {
 		['/pulse', shell.nav.pulse, [pulse.orbit, pulse.line]],
 		['/pulse/ice', iceWords.title, [iceWords.line]],
 		['/pulse/reefs', reefWords.title, [reefWords.line]],
+		['/pulse/slow-changes', slowWords.title, [slowWords.line]],
 		['/stories', storyWords.name, [storyWords.line]],
 		['/atlas', atlas.name, [atlas.line]],
 		['/atlas/articles', atlas.articles.title, [atlas.articles.line]],

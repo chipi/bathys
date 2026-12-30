@@ -2,7 +2,7 @@
 import { dataLate } from './pulse-shared.ts';
 
 export const ice = {
-	switcher: { name: 'What Pulse shows', heat: 'Heat', ice: 'Ice', reefs: 'Reefs' },
+	switcher: { name: 'What Pulse shows', heat: 'Heat', ice: 'Ice', reefs: 'Reefs', slow: 'Slow changes' },
 	title: 'Sea ice',
 	shows: (pole: string, day: string, extent: string, usual: string) =>
 		`${pole}, ${day}: ${extent} million km², against a usual of ${usual}.`,

@@ -87,6 +87,14 @@ it, a sea anemone with a tentacle for each, and a thread for each reef since 198
 heat and not bleaching, and the page says so; what the corals did is seen under water. Each reef's line leads to its
 page.
 
+Some changes are too slow for a day or a year to show. A fourth view cuts the sea open, from the surface to the floor,
+first around the world along the way of the deep water, then through each ocean, along the Equator, or along any line
+a reader draws. The colour is oxygen, temperature, salt, the change since the 1950s, or the newest month against its
+usual. Under it stand the heat in the sea, its level, its acidity and its oxygen over the years, and the map of where
+there is too little to breathe. Every cut has an address. The four records can be explored: a finger reads one moment
+in all of them, the years shown can be narrowed, and each opens to its finest measurements with a few figures and
+what lies behind them.
+
 ## Why now
 
 The promise that the ocean is alive on this site is kept or broken here. A catalogue and a globe are as true next
@@ -130,6 +138,8 @@ the threat that matters most.
 - UXS-018 is the visual contract of the sea ice view. Its source is shown with the citation the
   provider asks (RFC-014).
 - UXS-019 is the visual contract of the reefs view.
+- UXS-020 is the visual contract of the view of slow changes. Three of its records name no licence, so each is shown
+  only once its terms are accepted (RFC-014).
 - UXS-005 is the visual contract of Pulse and the event page; RFC-001 covers the daily jobs and RFC-014 the sources.
 
 ## Links
@@ -140,7 +150,8 @@ the threat that matters most.
 
 ## Changelog
 
-- v0.8 · 2026-12-30 · A second view, sea ice, with a switch and an address of its own.
+- v0.8 · 2026-12-30 · Three views beside the heat, sea ice, reefs and slow changes, with a switch and an address for
+  each.
 - v0.7 · 2026-12-30 · Pulse as redrawn: the map of the day's heatwaves, the display, every year since 1982. Events
   still start in 2020.
 - v0.6 · 2026-12-25 · Pulse looks back to 2020 (D93); heatwaves stay, detected from 2020 against the two baselines, and

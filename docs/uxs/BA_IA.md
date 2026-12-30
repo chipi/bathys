@@ -53,7 +53,7 @@ is the one the mock-up's page carries.
 | Surface | Route | Register | PRD | UXS |
 |---|---|---|---|---|
 | globe | `/globe` | 1 | PRD-001 | UXS-004 |
-| pulse | `/pulse`, `/pulse/ice`, `/pulse/reefs` | 1 | PRD-002 | UXS-005, UXS-018, UXS-019 |
+| pulse | `/pulse`, `/pulse/ice`, `/pulse/reefs`, `/pulse/slow-changes` | 1 | PRD-002 | UXS-005, UXS-018, UXS-019, UXS-020 |
 | stories | `/stories` | 2 | PRD-003 | UXS-006 |
 | atlas | `/atlas` and below | 1 | PRD-004 | UXS-001, UXS-002, UXS-010, UXS-011, UXS-016 |
 | science | `/science` | 2 | PRD-005, PRD-008 | UXS-007, UXS-012, UXS-013, UXS-014, UXS-015, UXS-017 |
@@ -113,6 +113,7 @@ A switch at the top left chooses what Pulse shows. Heat, the page above, is at
 `/pulse`; Ice, the sea ice of both poles, is at `/pulse/ice` (UXS-018). Each view
 has an address of its own, and a view that is not built is not in the switch.
 Reefs, the heat at our coral reefs, is at `/pulse/reefs` (UXS-019).
+Slow changes, the sea cut open and four records over the years, is at `/pulse/slow-changes` (UXS-020).
 
 ### stories
 
@@ -282,6 +283,7 @@ design flavours and is not part of the product.
 | Pulse | `/pulse` | `pulse.html` | Locked |
 | Pulse, sea ice | `/pulse/ice`; `pole=antarctic` shows the Antarctic | none | Built |
 | Pulse, reefs | `/pulse/reefs` | none | Built |
+| Pulse, slow changes | `/pulse/slow-changes`; `cut`, `layer` and `depth` name a view | none | Built |
 | Stories index | `/stories` | `stories-index.html` | Locked |
 | A story | `/stories/{id}` | `stories.html` | Proposed |
 | Atlas index | `/atlas` | `atlas.html` | Proposed |
@@ -435,7 +437,7 @@ every row.
 | Surface | Links out to | Linked from | PRD | UXS |
 |---|---|---|---|---|
 | globe | atlas (the panel over the Globe), pulse (an event's page) | the bar, home, pulse (event page), science | PRD-001 | UXS-004 |
-| pulse | atlas (events, places), globe | the bar, home, science, globe | PRD-002 | UXS-005, UXS-018, UXS-019 |
+| pulse | atlas (events, places), globe | the bar, home, science, globe | PRD-002 | UXS-005, UXS-018, UXS-019, UXS-020 |
 | stories | atlas (places, species, feature articles, the list of every feature article) | the bar, home | PRD-003 | UXS-006 |
 | atlas | globe, pulse, atlas (linked entries, articles, the list of every feature article, an asset's Model view, and from it the model's sources; the craft side by side) | every surface, and search | PRD-004 | UXS-001, UXS-002, UXS-010, UXS-011 |
 | science | atlas, globe, pulse, interactive figures | the bar (More on a phone), home, data views, atlas entries, the Lens on any page | PRD-005, PRD-008 | UXS-007, UXS-012, UXS-013 |
@@ -579,7 +581,8 @@ the Cousteau accents of BA-05 §2.1.
 
 ## Changelog
 
-- v0.44 · 2026-12-30 · Pulse shows two views, Heat and Ice: §surfaces/pulse, §url-structure, §surface-map (UXS-018).
+- v0.44 · 2026-12-30 · Pulse shows four views, Heat, Ice, Reefs and Slow changes: §surfaces/pulse, §url-structure,
+  §surface-map (UXS-018, UXS-019, UXS-020).
 - v0.43 · 2026-12-30 · Data products proposed under `/data` (PRD-009): §surfaces/data, §url-structure, §surface-map.
 - v0.42 · 2026-12-30 · The front of Stories: §surfaces/stories; the collection shown as The sea is changing.
 - v0.41 · 2026-12-30 · Names are upright in the text face and only scientific names italic; the catalogues of missions and

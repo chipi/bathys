@@ -92,6 +92,9 @@ mode_of() {
     argo-index) echo "full: the whole index is downloaded and replaces the floats held" ;;
     sea-ice) echo "the tables and two maps fetched; a day's usual counted once and kept" ;;
     reef-heat) echo "only the days, months and years not yet read at our reefs are fetched" ;;
+    sea-slices) echo "fetched and built once for an edition; nothing to do while its bundle stands" ;;
+    sea-this-month) echo "the newest month fetched; the usual of 2004 to 2018 counted once and kept" ;;
+    slow-records) echo "the three records fetched; a bundle only where one changed" ;;
     *)
       "$python" -c '
 import json, sys
@@ -249,7 +252,7 @@ print("{key} {value} {unit} on {as_of}, state {state}".format(**f))
       [ -z "$lan" ] || echo "From a phone on the same network: http://$lan:${address##*:}/"
     fi
     echo "This loaded no data. To refresh it, once a day: make refresh"
-    echo "(days-load, series-build, interactive-build, heatwave-detect, the Pulse bundle, sea-ice, reef-heat, argo-index, then the site). To stop: make serve-stop"
+    echo "(days-load, series-build, interactive-build, heatwave-detect, the Pulse bundle, sea-ice, reef-heat, sea-slices, sea-this-month, slow-records, argo-index, then the site). To stop: make serve-stop"
     ;;
   days)
     if pgrep -f scripts/baseline_fetch.py >/dev/null; then
@@ -293,6 +296,9 @@ print("heatwave-detect" in EXTENSION.cli_commands)') || fail "the extension cann
   pulse) job interactive-build --id pulse ;;
   sea-ice) job sea-ice ;;
   reefs) job reef-heat ;;
+  sea-slices) job sea-slices ;;
+  sea-this-month) job sea-this-month ;;
+  slow-records) job slow-records ;;
   argo) job argo-index ;;
   stop)
     if pid=$(server_pid); then
@@ -316,6 +322,6 @@ print("heatwave-detect" in EXTENSION.cli_commands)') || fail "the extension cann
     say "the database is left running"
     ;;
   *)
-    fail "usage: serve_local.sh ports|database|tables|snapshot|pictures|site [again]|tiles|start [api|web]|status|check|days|series|heatwaves|pulse|sea-ice|reefs|argo|stop"
+    fail "usage: serve_local.sh ports|database|tables|snapshot|pictures|site [again]|tiles|start [api|web]|status|check|days|series|heatwaves|pulse|sea-ice|reefs|sea-slices|sea-this-month|slow-records|argo|stop"
     ;;
 esac

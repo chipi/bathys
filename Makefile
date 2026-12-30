@@ -279,6 +279,9 @@ refresh: body ocean-venv $(WEB_DEPS)
 	@$(SERVE) pulse
 	@$(SERVE) sea-ice
 	@$(SERVE) reefs
+	@$(SERVE) sea-slices
+	@$(SERVE) sea-this-month
+	@$(SERVE) slow-records
 	@$(SERVE) argo
 	@$(SERVE) snapshot
 	@$(SERVE) pictures

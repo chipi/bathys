@@ -555,6 +555,34 @@ export async function figureFrames(
 	return new Uint8Array(await response.arrayBuffer());
 }
 
+// Route 28 for a data product of the Slow changes view (RFC-023), whose data is its own shape.
+export async function productBundle<T extends { id: string }>(
+	id: string,
+	leave: AbortSignal
+): Promise<{ rev: string; data: T; evidence: EvidenceRecord[] }> {
+	const path = `/interactive/${encodeURIComponent(id)}`;
+	const answer = await get<{ rev: string; data: T; evidence: EvidenceRecord[] }>(path, leave);
+	if (answer?.data?.id !== id || !answer.evidence?.[0]?.credit_text) {
+		throw new Error(`${path}: an answer of another shape`);
+	}
+	return answer;
+}
+
+// A layer of a product's slices or maps under its revision, unpacked by the browser.
+export async function productLayer(
+	id: string,
+	name: string,
+	rev: string,
+	leave: AbortSignal
+): Promise<Uint8Array> {
+	const path = `/interactive/${encodeURIComponent(id)}/layers/${name}?rev=${encodeURIComponent(rev)}`;
+	const response = await fetch(BASE + path, {
+		signal: AbortSignal.any([leave, AbortSignal.timeout(FILE_TIME_LIMIT_MS)])
+	});
+	if (!response.ok) throw new Error(`${path}: ${response.status}`);
+	return new Uint8Array(await response.arrayBuffer());
+}
+
 // Route 28 for the Pulse page's bundle, whose data is its own shape.
 export async function pulseBundle(
 	leave: AbortSignal
