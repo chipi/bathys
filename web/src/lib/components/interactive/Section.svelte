@@ -223,7 +223,7 @@
 		display: none;
 	}
 	.unseen {
-		font: italic 400 0.9rem/1.4 var(--serif);
+		font: 400 0.9rem/1.4 var(--serif);
 		margin: 4px 0 10px;
 	}
 	/* Room above the line for the stop's name. */
@@ -289,7 +289,7 @@
 		margin: 0 0 10px;
 	}
 	blockquote p {
-		font: italic 400 1rem/1.45 var(--serif);
+		font: 400 1rem/1.45 var(--serif);
 		margin: 0;
 	}
 	blockquote footer {

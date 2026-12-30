@@ -2,7 +2,13 @@ import { entryAddress, featureAddress } from '#lib/address.ts';
 import { bandOf, firstDepth } from '#lib/components/atlas/depth.ts';
 import { filtered } from '#lib/components/atlas/filter.ts';
 import { plateId } from '#lib/components/atlas/groups.ts';
-import { kindOf, subkind, type CatalogueKind } from '#lib/components/atlas/kinds.ts';
+import {
+	catalogueAddress,
+	KINDS,
+	kindOf,
+	subkind,
+	type CatalogueKind
+} from '#lib/components/atlas/kinds.ts';
 import { served } from '#lib/components/atlas/routes.ts';
 import { ownLabel } from '#lib/components/feature/label.ts';
 import type {
@@ -26,7 +32,8 @@ import {
 	type Link
 } from '#lib/server/catalogue.ts';
 import { content, type Content, type Entry } from '#lib/server/content.ts';
-import { featureArticles } from '#lib/server/editorial.ts';
+import { featureArticles, ordering } from '#lib/server/editorial.ts';
+import { featureCards } from './articles/cards.server.ts';
 import { nearestView } from '#lib/globe/labels.ts';
 import { figureCard } from '#lib/server/interactive.ts';
 import { graphic, picture, sourceOf, type Graphic, type Picture } from '#lib/server/media.ts';
@@ -616,31 +623,94 @@ function viewOf(
 	};
 }
 
-export interface Journey {
-	id: string;
+export interface FrontRead {
 	href: string;
-	region: string;
+	animal?: string;
+	// The kicker's last part: the sea or land of the article.
+	where: string;
+	kicker: string;
 	title: string;
-	frame: Frame;
+	// The picture the article opens with; `own` marks a drawing of ours.
+	picture?: { src: string; focal?: [number, number]; own?: boolean };
 }
 
-// The feature articles about animal movements.
-export const journeys = () => once(journeysOf);
+export interface FrontDoor {
+	key: CatalogueKind | 'articles';
+	href: string;
+	name: string;
+	line: string;
+	count: number;
+	picture?: { src: string; focal?: [number, number] };
+}
 
-function journeysOf(): Journey[] {
-	return featureArticles().flatMap((article) => {
-		const place = full('place', article.id);
-		if (!place || (place.kind !== 'migration' && place.kind !== 'range')) return [];
-		const { kicker, title } = article as unknown as { kicker: string; title: string };
+export interface AtlasFront {
+	lead?: FrontRead & { line: string };
+	doors: FrontDoor[];
+	follow: FrontRead[];
+	animals: number;
+	dives: FrontRead[];
+}
+
+// The long reads that have a page.
+const published = () => featureArticles().filter((article) => !release || article.reviewed);
+
+function readOf(id: string): FrontRead | undefined {
+	const article = featureArticles().find((one) => one.id === id);
+	const place = full('place', id);
+	if (!article || !place) throw new Error(`order.json: atlas: no feature article ${id}`);
+	if (release && !article.reviewed) return undefined;
+	const { kicker, title, animal } = article;
+	const shown = featureCards().find((card) => card.href === featureAddress(id))?.picture;
+	return {
+		href: served(`${entryAddress('place', id)}/story`) ?? entryAddress('place', id),
+		...(animal && { animal }),
+		where: kicker.split(' · ').at(-1)!,
+		kicker,
+		title,
+		...(shown && { picture: { src: shown.src, focal: shown.focal, own: shown.own } })
+	};
+}
+
+// What the Atlas index opens with: content chooses the reads and each category's picture.
+export const atlasFront = () => once(atlasFrontOf);
+
+function atlasFrontOf(): AtlasFront {
+	const chosen = ordering()?.atlas;
+	const picture = (key: string) => {
+		const id = chosen?.pictures[key];
+		if (!id) return undefined;
+		const found = record(id);
+		if (!found) throw new Error(`order.json: atlas: no picture ${id}`);
+		if (!found.src) return undefined;
+		const focal = 'focal' in found ? found.focal : undefined;
+		return { src: found.src, ...(focal && { focal }) };
+	};
+	const door = (key: FrontDoor['key'], href: string, name: string, count: number): FrontDoor => {
+		const shown = picture(key);
 		return {
-			id: article.id,
-			href:
-				served(`${entryAddress('place', article.id)}/story`) ?? entryAddress('place', article.id),
-			region: kicker.split(' · ').at(-1)!,
-			title,
-			frame: frameOf('place', place)
+			key,
+			href,
+			name,
+			count,
+			line: atlas.front.lines[key],
+			...(shown && { picture: shown })
 		};
-	});
+	};
+	const reads = (ids: string[] = []) => ids.flatMap((id) => readOf(id) ?? []);
+	const lead = chosen && readOf(chosen.lead);
+	const articles = published();
+	return {
+		...(lead && { lead: { ...lead, line: chosen.line } }),
+		doors: [
+			...KINDS.map(({ url, folder }) =>
+				door(url, catalogueAddress(url), atlas.kinds[url].name, listEntries(folder).length)
+			),
+			door('articles', '/atlas/articles', atlas.front.longReads, articles.length)
+		],
+		follow: reads(chosen?.follow),
+		animals: articles.filter((article) => article.animal).length,
+		dives: reads(chosen?.dives)
+	};
 }
 
 // Every feature article that has a page, under the kind of its place, in the order of the kind tiles.
@@ -654,16 +724,19 @@ function featureIndexOf() {
 		if (!place) throw new Error(`feature-article/${article.id}: no file for place/${article.id}`);
 		return {
 			kind: place.kind,
+			animal: article.animal,
 			title: article.title,
 			line: article.dek,
 			href: featureAddress(article.id),
 			subject: { name: place.name, href: entryAddress('place', place.id) }
 		};
 	});
-	return Object.keys(atlas.kinds.place.subkinds).flatMap((key) => {
-		const articles = found.filter((article) => article.kind === key);
+	const animals = found.filter((article) => article.animal);
+	const rest = Object.keys(atlas.kinds.place.subkinds).flatMap((key) => {
+		const articles = found.filter((article) => !article.animal && article.kind === key);
 		return articles.length ? { name: subkind('place', key).name, articles } : [];
 	});
+	return animals.length ? [{ name: atlas.front.follow, articles: animals }, ...rest] : rest;
 }
 
 export interface Placed {

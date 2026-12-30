@@ -35,7 +35,7 @@
 	em {
 		display: block;
 		font:
-			italic 400 11px/1.35 'Source Serif 4',
+			400 11px/1.35 'Source Serif 4',
 			Georgia,
 			serif;
 		margin-top: 2px;

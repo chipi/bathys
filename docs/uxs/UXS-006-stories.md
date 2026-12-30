@@ -1,6 +1,6 @@
 # UXS-006 — Stories: the index and the written story
 
-> **Status** · Draft v0.12 · 2026-12-30  
+> **Status** · Draft v0.13 · 2026-12-30  
 > **Visual fidelity** · Drafted from textual descriptions (the index: the mock-up does not show this layout; the written
 > story was verified against the mock-up: `web/mockup/stories.html`, `mockup.js`, `base.css`, `flavors.css`)  
 > **IA anchor** · IA §surfaces/stories · IA §url-structure · IA §shell-regions · IA §shared-tokens  
@@ -104,7 +104,7 @@ story, 960px and up
 | List row | Two columns from 900px: a picture 120 by 82, the question, the title, then tallies and reading time in one quiet line. |
 | Words on a picture | On their own dark ground, from 0.93 at the foot to 0.8 where the text begins, so that any picture leaves 4.5:1. |
 | Long reads | One link at the foot, "All N long reads", to `/atlas/articles`, at least 44px high, amber, underlined when pointed at. |
-| Picture credit | Under every picture, in the text face at 0.75rem `--muted`: the author and licence, or "© name" where all rights are kept, the whole as the link to the source. No word is cut. The whole credit stands on the story and on Credits. |
+| Picture credit | Under every picture, in the text face at 0.75rem `--muted`: the author and licence, or "© name" where all rights are kept, the arrow after them the link to the source with a 44px ground of its own. No word is cut. The whole credit stands on the story and on Credits. |
 
 Reading time is counted when the site is built, from a story's chapters or an article's text, at 200 words a minute,
 rounded up. It is no field of a record. Each item of the index is one link, on its title or question, that covers the
@@ -114,7 +114,7 @@ whole item; a credit's own link lies above it.
 |---|---|
 | Story opening | Photo at 3:2 with `--radius-img`, its lower third fading into the ground, never wider than 300px, the credit under it in `--muted` 13px. From 960px it stands left of the title, bottom-aligned; below, above it. The caption of a drawing is followed by "Bathys illustration" unless it names that already; a crop keeps the focal point of a photo or a drawing in view. Title `clamp(2.4rem, 5.6vw, 4.4rem)`; a label line; standfirst 1.2rem `--muted`; a publication stamp. |
 | Chapter row | Between two hairlines, wrapping: numbered names at 0.92rem `--muted`, each at least 36px high, the number in mono 12px; the current one in `--ink`. |
-| Text column | 700px, centred, 1.15rem with a 1.7 line height; chapter headings 1.7rem with 48px above. Names of species and places are italic linked names with a kind dot; a sourced claim ends in a round 24px evidence marker. |
+| Text column | 700px, centred, 1.15rem with a 1.7 line height; chapter headings 1.7rem with 48px above. Names of species and places are upright linked names with a kind dot; a sourced claim ends in a round 24px evidence marker. |
 | Note | In the column after its paragraph: the label "Note" and a sentence in `--muted` 0.95rem. |
 | Chart | Full column width, 120px high, axis in mono 12px, then a stamp with region, measure, baseline and product. |
 | Page foot | 120px of clear ground under the text, then the footer. |
@@ -174,7 +174,8 @@ of 2026-12-25) and the code shows; the document has not been verified against th
 
 ## Changelog
 
-- v0.12 · 2026-12-30 · The index as a magazine front: the lead with two beside it, a row per theme with its own shape.
+- v0.13 · 2026-12-30 · The index as a magazine front: the lead with two beside it, a row per theme with its own shape.
+- v0.12 · 2026-12-30 · Linked names are upright.
 - v0.11 · 2026-12-29 · A chapter may hold one stored chart or map of ours, at the column's width, with its caption and
   credit, linked at its full size.
 - v0.10 · 2026-12-28 · A drawn story opening is called a Bathys illustration, once, and keeps its focal point in view.

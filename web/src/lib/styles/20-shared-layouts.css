@@ -676,7 +676,7 @@ main {
 	margin: 8px 0 18px;
 }
 .a-latin i {
-	font-family: var(--name-font, var(--display-font));
+	font-family: var(--display-font);
 }
 .a-auth {
 	color: var(--muted);
