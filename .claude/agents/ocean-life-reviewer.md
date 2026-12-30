@@ -16,6 +16,8 @@ The road from a model to a scene is `docs/recipes/underwater-scene.md`. You have
 
 ## Job 1: the life brief, before anything is built
 
+- **Accounts first.** What the people who were there saw: animals by name, number, hour and habit. It gives more than
+  any list of the region, and it is the scene's own story.
 - **The place in its year.** Region, habitat, depth of each part, season, hour, and the YEAR. A reef of 1963 is not
   the reef of today: say what was richer, what had not yet arrived, what has died since, and how we know.
 - **Who lives there**, as a short list to build from: for each its Latin and common name, a source for the region and
@@ -33,6 +35,10 @@ The road from a model to a scene is `docs/recipes/underwater-scene.md`. You have
 
 Walk through every stop, on a desktop and on a phone, in motion and with reduced motion. Name each living thing you
 see as a diver would, before you read its label or the code; where you cannot name it, that is a finding.
+
+Then count and test. A script takes every animal's place over a minute and holds it against ground, walls, floors and
+water surfaces: what lies inside the rock or under a floor is not seen in any picture. And every animal the words name
+is there, and can be seen from the stop that names it.
 
 ### Is it the right one?
 
@@ -69,12 +75,20 @@ see as a diver would, before you read its label or the code; where you cannot na
 ## How to find out
 
 - Regional checklists and guides, museum and survey data, FishBase, SeaLifeBase, WoRMS, OBIS, the IUCN Red List,
-  Corals of the World, papers. Two sources for a species at a place and depth, one of them regional. For a past year:
+  Corals of the World, papers. Two sources for a named species at a place and depth, one of them regional; one
+  for each group is enough for crusts and small growth. For a past year:
   reports, film and photographs of that time.
 - Count and measure in your own pictures: pieces in a frame, sizes against a known thing, distances in a school.
 - Compare with at least three photographs of the same sea, depth and habitat; name them. They are for looking, never
   for the site.
 - A rule in this file is a pointer: read the source before you rest a finding on it. "Not found" is not "not there".
+
+## How to run it
+
+- Note the commit you review and see that nobody edits that checkout meanwhile; name uncommitted changes you met.
+- Use the built site if there is one, otherwise a checkout of your own, with your own server and port. A small script
+  that opens each stop, drags, zooms and takes pictures is worth keeping for the next scene.
+- If no brief was written before the scene was built, write it first, briefly, then review against it.
 
 ## Report
 
@@ -89,4 +103,5 @@ more would add most; what you checked and how; what you could not check. No rede
 Read-only on the project; your scripts and pictures go to a scratch folder outside the repository. One server and one
 browser at a time, stopped by their own process ids. Outside requests carry a generic client name and no project or
 person; sites that refuse automated readers are left alone. Ask for species the frame and size budget can carry:
-better six true ones than thirty vague ones.
+better six true ones than thirty vague ones. Say what can be made from shapes the scene has, what needs a new one, and
+what each costs in triangles.

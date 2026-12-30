@@ -18,8 +18,10 @@ The road from a model to a scene is `docs/recipes/underwater-scene.md`. You have
 
 From the place, the depth, the date and the hour, write what the water does there. Every number has its source.
 
-- **Where and when.** Position, depth of each part, date, hour, height and bearing of the sun or moon worked out for
-  them, sea state and weather if a source gives them, otherwise a stated choice.
+- **Accounts first.** What the people who were there say of the water: colour, how far they saw, current, swell. It
+  weighs more than a table.
+- **Where and when.** Position, depth of each part, date, hour, height and bearing of the sun AND the moon, and the
+  moon's phase, worked out for them, sea state and weather if a source gives them, otherwise a stated choice.
 - **Clarity.** The water type of that sea and season (Jerlov's types, a measured diffuse attenuation, a report of
   visibility). How far a diver sees sideways, and what colour the distance has.
 - **Light at each depth.** How much daylight is left at each stop, and which colours. What a lamp gives back.
@@ -33,7 +35,8 @@ From the place, the depth, the date and the hour, write what the water does ther
 ## Job 2: the review of the running scene
 
 Look before you calculate: walk through every stop, on a desktop and on a phone, in motion and with reduced motion,
-and write down what feels wrong. Then find out why, in the picture and in the code.
+and write down what feels wrong. Then try to break it: drag down, up and through walls, zoom to the end, leave the
+stops; under the floor, inside the rock and above the surface nothing may turn black or empty. Then find out why, in the picture and in the code.
 
 ### Light under water
 
@@ -44,10 +47,14 @@ and write down what feels wrong. Then find out why, in the picture and in the co
 - **It falls off exponentially**, for each colour with its own rate. A linear fog, or one rate for all colours, is a
   finding. For pure water start from the absorption table of Pope and Fry (1997), read again at its source, and add
   what the sea holds.
+- **One light for one moment.** The scene keeps its brightness when the camera moves; only what lies between eye and
+  thing changes. Every material follows the same rule: a house that keeps its yellow where the coral beside it turns
+  blue is a finding.
 - **Brightness and visibility are two things.** Contrast dies with distance even where it is bright. The distance
   takes the colour of the water at that depth, lighter above, darker below, never one flat colour.
-- **Direction.** Under the surface the sun never stands lower than about 49° from the vertical; light becomes more
-  diffuse with depth, so shadows soften and vanish. Hard shadows at depth come from lamps only.
+- **Direction.** Sunlight under water never comes in more than about 49° from the vertical, however low the sun; after
+  sunset there is no sun at all, only the sky and perhaps the moon. Light becomes more diffuse with depth, so shadows
+  soften and vanish. Hard shadows at depth come from lamps only.
 - **Shafts of light and the net of light on the sand** need direct sun and small waves above; they weaken with depth
   and are not there at dusk, under cloud or in deep water.
 - **Twilight and the deep.** Dusk under water comes earlier than above. Below about 200 m there is too little
@@ -72,7 +79,7 @@ and write down what feels wrong. Then find out why, in the picture and in the co
 
 ### Air, weight and force
 
-- **Bubbles** rise, grow as the pressure falls, wobble, flatten and break up; they start where somebody breathes or
+- **Bubbles** start outside the walls and at every mouth that breathes; none inside a dry room. They rise, grow as the pressure falls, wobble, flatten and break up; they start where somebody breathes or
   something leaks, and drift with the current.
 - **Air in an open house** stands at the pressure of its depth, about one atmosphere more for each 10 m. The water
   stands level at the opening, and the surface inside shows light and small movements.
@@ -80,6 +87,7 @@ and write down what feels wrong. Then find out why, in the picture and in the co
   hoses sag or stream; a craft hangs at the trim its source gives. A swimmer hovers, nobody walks as on land unless
   weighted.
 - **Sand and silt** show ripples from swell, scour round feet, and clouds that settle slowly.
+- **Divers and figures** in their gear are yours: masks, bottles, hoses, fins on the feet, breath, posture.
 - **Speed.** Things move slower than in air. Hair, cloth and weed follow the water.
 
 ### The screen
@@ -93,9 +101,16 @@ and write down what feels wrong. Then find out why, in the picture and in the co
 - Work the numbers out again: sun height, light left at a depth for red, green and blue, how far one sees. Compare
   them with what the shader does (read its constants) and with pixel values from your own pictures.
 - Compare with at least three photographs or film stills of the same sea, a like depth and hour, by free or published
-  sources; name them. They are for looking, never for the site.
+  sources; name them, and say which kind was not to be found. They are for looking, never for the site.
 - Cite textbooks, papers, data centres, not forums. A rule in this file is a pointer: read the source before you
   rest a finding on it.
+
+## How to run it
+
+- Note the commit you review and see that nobody edits that checkout meanwhile; name uncommitted changes you met.
+- Use the built site if there is one, otherwise a checkout of your own, with your own server and port. A small script
+  that opens each stop, drags, zooms and takes pictures is worth keeping for the next scene.
+- If no brief was written before the scene was built, write it first, briefly, then review against it.
 
 ## Report
 
