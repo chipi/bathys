@@ -1,4 +1,6 @@
 // The words of the Ice view of Pulse. Every number, day and year in them comes from the data.
+import { dataLate } from './pulse-shared.ts';
+
 export const ice = {
 	switcher: { name: 'What Pulse shows', heat: 'Heat', ice: 'Ice', reefs: 'Reefs' },
 	title: 'Sea ice',
@@ -140,7 +142,7 @@ export const ice = {
 		usual: 'Usual, million km²',
 		foot: (first: number, last: number) =>
 			`Each sea is drawn to its own largest usual ice, each day the average of the five days to it. NSIDC Sea Ice Index, version 4; the newest days are preliminary. Usual: the average of ${first} to ${last}. Six of the regions NSIDC reports; the Indian Ocean sector of Antarctica is among those not drawn.`,
-		late: (day: string) => `The data is late: it ends on ${day}.`
+		late: dataLate
 	},
 	failed: 'The day’s data could not be loaded.'
 } as const;

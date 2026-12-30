@@ -1,5 +1,7 @@
 // The words of the Reefs view of Pulse. Every number, day, name and year in them comes from the
 // data. What the thresholds mean is NOAA Coral Reef Watch's, as its method page words it.
+import { dataLate } from './pulse-shared.ts';
+
 export const reefs = {
 	title: 'Reefs',
 	line: 'How long our coral reefs have been too warm: the heat at each, day by day, since 1986.',
@@ -150,7 +152,7 @@ export const reefs = {
 		higher: 'What twelve and twenty mean',
 		events: 'The four global bleaching events, as Coral Reef Watch lists them',
 		state: (day: string) => `Heat to ${day}; the newest days are preliminary.`,
-		late: (day: string) => `The data is late: it ends on ${day}.`
+		late: dataLate
 	},
 	failed: 'The day’s data could not be loaded.'
 } as const;
