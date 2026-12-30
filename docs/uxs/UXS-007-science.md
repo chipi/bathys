@@ -203,7 +203,7 @@ introduction.
 **The shelf.** Each section is a shelf: its name and line, then the works standing on a thin line with much air, 200px
 high (160px below 1024px), each with its title before the colon and its first maker under it. Two sections of one or two
 works that follow each other share a line where there is room. A book keeps its own proportions; on the watch list a
-poster stands 2 by 3, a still 16 by 9 and named "Still", a podcast or channel picture square. Where there is no cover, a
+film stands 2 by 3, a still cut to the same form round its subject and named "Still", a podcast, channel or camera picture square. Where there is no cover, a
 plain cloth binding in one of six calm colours carries the title and the maker in our type; two bindings side by side
 never share a colour.
 

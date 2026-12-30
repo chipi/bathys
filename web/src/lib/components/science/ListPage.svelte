@@ -255,9 +255,6 @@ time, under an address of its own. Without script every text is there to read. -
 		scroll-margin-top: 16px;
 		scroll-snap-align: start;
 	}
-	li.still {
-		width: 220px;
-	}
 	li.square {
 		width: 140px;
 	}
@@ -285,13 +282,10 @@ time, under an address of its own. Without script every text is there to read. -
 	img.thing {
 		filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.4));
 	}
-	.poster img.thing {
-		height: var(--high);
-		object-fit: cover;
-		object-position: center;
-	}
+	/* A film stands in one form, poster or still; a still is cut to it. */
+	.poster img.thing,
 	.still img.thing {
-		aspect-ratio: 16 / 9;
+		height: var(--high);
 		object-fit: cover;
 		object-position: center;
 	}
@@ -317,9 +311,6 @@ time, under an address of its own. Without script every text is there to read. -
 		box-shadow:
 			inset 6px 0 0 rgba(0, 0, 0, 0.22),
 			0 8px 16px rgba(0, 0, 0, 0.4);
-	}
-	.still .binding {
-		height: 124px;
 	}
 	.square .binding {
 		height: 140px;
@@ -461,14 +452,8 @@ time, under an address of its own. Without script every text is there to read. -
 			flex: none;
 			width: 116px;
 		}
-		li.still {
-			width: 196px;
-		}
 		li.square {
 			width: 128px;
-		}
-		.still .binding {
-			height: 110px;
 		}
 		.square .binding {
 			height: 128px;
