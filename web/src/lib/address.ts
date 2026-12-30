@@ -45,6 +45,9 @@ export function modelDataAddress(assetId: string): string {
 }
 
 // The place a mission built, walked round, and the geometry its stage fetches.
+/** The site's later time, fetched only when asked for. */
+export const siteTodayAddress = (id: string) => `/site/${id}.today.json`;
+
 export function visitAddress(mission: string): string {
 	return `${entryAddress('mission', mission)}/visit`;
 }

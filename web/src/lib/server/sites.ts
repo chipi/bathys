@@ -42,7 +42,26 @@ export function siteStill(id: string) {
 }
 
 // What the scene draws; the words stay on the page.
-export function siteData(site: SiteFile): SiteData {
+// The site as it is at its later time: what is gone is left out, and what the time says stands instead.
+function asToday(site: SiteFile): SiteFile {
+	const { gone, stops, parts, figures, life, bubbles, lights, reef } = site.today!;
+	const left = new Set(gone);
+	return {
+		...site,
+		stops,
+		parts: [...site.parts.filter((part) => !left.has(part.group)), ...parts],
+		buildings: site.buildings.filter((one) => !left.has(one.group)),
+		ships: left.has('ships') ? [] : site.ships,
+		figures,
+		life,
+		bubbles,
+		lights,
+		reef
+	};
+}
+
+export function siteData(asked: SiteFile, today = false): SiteData {
+	const site = today ? asToday(asked) : asked;
 	const {
 		finishes,
 		glow,
@@ -116,6 +135,18 @@ export function siteView(site: SiteFile) {
 			then && before && after
 				? { ...then, before, after, sources: cite.grouped(then.citations) }
 				: undefined,
-		sources: site.sources
+		sources: site.sources,
+		today: site.today && {
+			label: site.today.label,
+			// The saucer is drawn from its own model; a time without it asks for none.
+			craft: !site.today.gone.includes('saucer'),
+			stops: site.today.stops.map((stop) => ({
+				id: stop.id,
+				title: stop.title,
+				text: stop.text,
+				ours: stop.ours,
+				sources: cite.grouped(stop.citations)
+			}))
+		}
 	};
 }

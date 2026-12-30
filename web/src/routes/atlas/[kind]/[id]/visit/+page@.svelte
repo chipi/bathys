@@ -31,6 +31,7 @@
 			craftHref={data.craftHref}
 			still={data.still}
 			stops={data.stops}
+			today={data.today}
 		/>
 	{/key}
 	{#if data.still}<p class="stamp mv-credit">{data.still.credit}</p>{/if}
@@ -53,6 +54,26 @@
 			{/each}
 		</ol>
 	</section>
+
+	{#if data.today}
+		<section aria-labelledby="today-heading">
+			<h2 id="today-heading">{data.today.label}</h2>
+			<ol>
+				{#each data.today.stops as stop (stop.id)}
+					<li>
+						<h3>{stop.title}</h3>
+						<p>{stop.text}</p>
+						<p class="stamp">
+							{words.told}:
+							{#each stop.sources as source, at (source.id)}
+								{at ? '; ' : ''}<a href="#src-{source.id}">{source.text}</a>
+							{/each}
+						</p>
+					</li>
+				{/each}
+			</ol>
+		</section>
+	{/if}
 
 	{#if data.thenNow}
 		<section class="mv-then" aria-labelledby="then-heading">

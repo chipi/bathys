@@ -1,6 +1,6 @@
 // A visit: the site a mission built, walked round, and the same in words.
 import { error } from '@sveltejs/kit';
-import { entryAddress, modelDataAddress, siteDataAddress } from '#lib/address.ts';
+import { entryAddress, modelDataAddress, siteDataAddress, siteTodayAddress } from '#lib/address.ts';
 import { modelOf } from '#lib/server/models.ts';
 import { shareImage } from '#lib/server/share.ts';
 import { publishedSites, siteView } from '#lib/server/sites.ts';
@@ -22,6 +22,7 @@ export const load: PageServerLoad = ({ params }) => {
 		...view,
 		back: entryAddress('mission', site.mission),
 		dataHref: siteDataAddress(site.id),
+		today: view.today && { ...view.today, dataHref: siteTodayAddress(site.id) },
 		// The craft that stands in the scene comes from its own model; with none, the scene stands without it.
 		craftHref: modelOf(site.saucer.model) ? modelDataAddress(site.saucer.model) : null,
 		assetLinks: Object.fromEntries(site.assets.map((id) => [id, entryAddress('asset', id)])),

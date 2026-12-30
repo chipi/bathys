@@ -159,6 +159,12 @@ export interface SiteFile extends Omit<SiteData, 'stops'> {
 	note: string;
 	about: string[];
 	things: { name: string; asset?: string; stop?: string; how: string; citations: Citation[] }[];
+	// The place at a later time. `gone` names what of 1963 is not there: groups of parts and of
+	// buildings, `saucer` and `ships`.
+	today?: Pick<SiteFile, 'stops' | 'parts' | 'figures' | 'life' | 'bubbles' | 'lights' | 'reef'> & {
+		label: string;
+		gone: string[];
+	};
 	// `ours` is the sentence of a stop's text on what is our own, shown without being asked for.
 	stops: (SiteStop & { title: string; text: string; ours?: string; citations: Citation[] })[];
 	then_now?: {
