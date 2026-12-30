@@ -7,7 +7,8 @@ import type { SiteData, SitePart, SiteStop } from '#lib/site/types.ts';
 import type { SceneData, ScenePart } from '../../types.ts';
 import { buildCraft } from '../craft.ts';
 import { createMaterials } from '../materials.ts';
-import { animals, bubbles, figures } from './life.ts';
+import { animals } from './fauna.ts';
+import { bubbles, figures } from './life.ts';
 import { corals, ground as groundOf, reefMesh } from './reef.ts';
 import { shapesOf } from './shapes.ts';
 import { createWater } from './water.ts';
@@ -87,7 +88,9 @@ function saucer(model: SceneData, leave: string[], renderer: THREE.WebGLRenderer
 	const materials = createMaterials(model);
 	const craft = buildCraft(model, materials, renderer, small);
 	craft.mounts(null);
+	// Its small fittings are kept apart, and drawn only from close by.
 	const by = new Map<THREE.Material, THREE.BufferGeometry[]>();
+	const little = new Map<THREE.Material, THREE.BufferGeometry[]>();
 	const loose: THREE.Object3D[] = [];
 	craft.group.updateMatrixWorld(true);
 	for (const mesh of craft.meshes) {
@@ -97,7 +100,9 @@ function saucer(model: SceneData, leave: string[], renderer: THREE.WebGLRenderer
 			if (!['position', 'normal', 'aCraft'].includes(name)) geometry.deleteAttribute(name);
 		}
 		geometry.clearGroups();
-		by.set(mesh.material, [...(by.get(mesh.material) ?? []), geometry]);
+		geometry.computeBoundingSphere();
+		const into = geometry.boundingSphere!.radius < 0.3 ? little : by;
+		into.set(mesh.material, [...(into.get(mesh.material) ?? []), geometry]);
 		for (const child of mesh.children) {
 			const own = child.clone();
 			child.matrixWorld.decompose(own.position, own.quaternion, own.scale);
@@ -105,13 +110,21 @@ function saucer(model: SceneData, leave: string[], renderer: THREE.WebGLRenderer
 		}
 	}
 	const group = new THREE.Group();
-	for (const [material, geometries] of by) {
-		group.add(new THREE.Mesh(mergeGeometries(geometries), material));
-		for (const one of geometries) one.dispose();
+	const fine = new THREE.Group();
+	for (const [into, held] of [
+		[group, by],
+		[fine, little]
+	] as const) {
+		for (const [material, geometries] of held) {
+			into.add(new THREE.Mesh(mergeGeometries(geometries), material));
+			for (const one of geometries) one.dispose();
+		}
 	}
-	group.add(...loose);
+	if (loose.length) fine.add(...loose);
+	group.add(fine);
 	return {
 		group,
+		fine,
 		dispose() {
 			craft.dispose();
 			materials.dispose();
@@ -321,6 +334,12 @@ export function createVisit(
 		water.time.value = clock;
 		if (air) air.time.value = clock;
 		if (moving) alive?.move(clock);
+		if (craftMade) {
+			// It stands inside the hangar: from far off none of it is seen.
+			const away = camera.position.distanceTo(craftMade.group.position);
+			craftMade.group.visible = away < 13;
+			craftMade.fine.visible = away < 7.5;
+		}
 		const day = water.from(camera.position);
 		above.intensity = 0.65 + 3.2 * day;
 		sun.intensity = 0.25 + 2.8 * day;
@@ -354,10 +373,20 @@ export function createVisit(
 	function populate() {
 		if (dead) return;
 		scene.add(corals(data.reef, data.lights, surface, small, bed.geometry));
-		alive = animals(data.life, small);
+		alive = animals(data.life, small, surface);
 		scene.add(alive.group);
 		air = bubbles(data.bubbles);
 		scene.add(air.points);
+		// Every triangle of the scene, so that no view a reader turns to can pass the limit.
+		let total = 0;
+		scene.traverse((o) => {
+			const drawn = o as THREE.InstancedMesh;
+			const shape = drawn.isMesh ? drawn.geometry : null;
+			if (!shape) return;
+			const count = shape.index ? shape.index.count : shape.attributes.position.count;
+			total += (count / 3) * (drawn.isInstancedMesh ? drawn.count : 1);
+		});
+		container.dataset.total = String(Math.round(total));
 		container.dataset.full = 'true';
 		invalidate();
 	}

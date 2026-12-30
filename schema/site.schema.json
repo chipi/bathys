@@ -318,7 +318,8 @@
         "corals",
         "grottoes",
         "trigger",
-        "close"
+        "close",
+        "placed"
       ],
       "additionalProperties": false,
       "properties": {
@@ -418,6 +419,41 @@
           "items": {
             "$ref": "bathys:model#/$defs/point"
           }
+        },
+        "placed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "at",
+              "size"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "table",
+                  "branching",
+                  "soft",
+                  "brain",
+                  "fan",
+                  "fire",
+                  "black",
+                  "crust",
+                  "sponge",
+                  "whip"
+                ]
+              },
+              "at": {
+                "$ref": "bathys:model#/$defs/point"
+              },
+              "size": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
         }
       }
     },
@@ -430,19 +466,27 @@
           "at",
           "spread",
           "count",
-          "size",
-          "colour"
+          "size"
         ],
         "additionalProperties": false,
         "properties": {
           "kind": {
             "enum": [
-              "school",
+              "fusilier",
+              "goldie",
+              "butterflyfish",
+              "soldierfish",
+              "sardine",
               "sleeper",
               "trigger",
               "barracuda",
               "grouper",
-              "basketstar"
+              "lionfish",
+              "shark",
+              "moray",
+              "basketstar",
+              "parrot",
+              "eggs"
             ]
           },
           "at": {
@@ -459,8 +503,15 @@
             "type": "number",
             "exclusiveMinimum": 0
           },
-          "colour": {
-            "$ref": "bathys:model#/$defs/colour"
+          "size_to": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "heading": {
+            "type": "number"
+          },
+          "tilt": {
+            "type": "number"
           }
         }
       }

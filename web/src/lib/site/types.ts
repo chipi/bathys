@@ -28,6 +28,8 @@ export interface Reef {
 	grottoes: Point[];
 	// Where a stop looks at the reef from close by: its coral there is finer and thicker.
 	close: Point[];
+	// Pieces set where the site says, on the nearest of the reef's surface.
+	placed: { kind: CoralKind; at: Point; size: number }[];
 	trigger: Point;
 }
 
@@ -35,12 +37,31 @@ export type CoralKind =
 	'table' | 'branching' | 'soft' | 'brain' | 'fan' | 'fire' | 'black' | 'crust' | 'sponge' | 'whip';
 
 export interface Life {
-	kind: 'school' | 'sleeper' | 'trigger' | 'barracuda' | 'grouper' | 'basketstar';
+	kind:
+		| 'fusilier'
+		| 'goldie'
+		| 'butterflyfish'
+		| 'soldierfish'
+		| 'sardine'
+		| 'sleeper'
+		| 'trigger'
+		| 'barracuda'
+		| 'grouper'
+		| 'lionfish'
+		| 'shark'
+		| 'moray'
+		| 'basketstar'
+		| 'parrot'
+		| 'eggs';
 	at: Point;
 	spread: Point;
 	count: number;
+	// Metres from nose to tail; with `size_to`, each of a school takes a length between the two.
 	size: number;
-	colour: string;
+	size_to?: number;
+	// The way they head, in radians from +x, and the nose up, in degrees.
+	heading?: number;
+	tilt?: number;
 }
 
 export interface SiteStop {

@@ -30,6 +30,7 @@ const reef: Reef = {
 	},
 	grottoes: [[9, -11, 6]],
 	close: [[-7, -24, 0]],
+	placed: [{ kind: 'brain', at: [-4, -12, 8], size: 1.5 }],
 	trigger: [4, -11, -4]
 };
 

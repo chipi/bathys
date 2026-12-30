@@ -498,6 +498,17 @@
         0
       ]
     ],
+    "placed": [
+      {
+        "kind": "brain",
+        "at": [
+          0,
+          -12,
+          8
+        ],
+        "size": 1
+      }
+    ],
     "trigger": [
       5,
       -11,
@@ -506,7 +517,70 @@
   },
   "life": [
     {
-      "kind": "school",
+      "kind": "fusilier",
+      "at": [
+        -7,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3,
+      "size_to": 0.4,
+      "heading": 1,
+      "tilt": 20
+    },
+    {
+      "kind": "goldie",
+      "at": [
+        -6,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3
+    },
+    {
+      "kind": "butterflyfish",
+      "at": [
+        -5,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3
+    },
+    {
+      "kind": "soldierfish",
+      "at": [
+        -4,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3
+    },
+    {
+      "kind": "sardine",
       "at": [
         -3,
         -9,
@@ -518,8 +592,7 @@
         1
       ],
       "count": 2,
-      "size": 0.3,
-      "colour": "#668899"
+      "size": 0.3
     },
     {
       "kind": "sleeper",
@@ -534,8 +607,7 @@
         1
       ],
       "count": 2,
-      "size": 0.3,
-      "colour": "#668899"
+      "size": 0.3
     },
     {
       "kind": "trigger",
@@ -550,8 +622,7 @@
         1
       ],
       "count": 2,
-      "size": 0.3,
-      "colour": "#668899"
+      "size": 0.3
     },
     {
       "kind": "barracuda",
@@ -566,8 +637,7 @@
         1
       ],
       "count": 2,
-      "size": 0.3,
-      "colour": "#668899"
+      "size": 0.3
     },
     {
       "kind": "grouper",
@@ -582,11 +652,10 @@
         1
       ],
       "count": 2,
-      "size": 0.3,
-      "colour": "#668899"
+      "size": 0.3
     },
     {
-      "kind": "basketstar",
+      "kind": "lionfish",
       "at": [
         2,
         -9,
@@ -598,8 +667,82 @@
         1
       ],
       "count": 2,
-      "size": 0.3,
-      "colour": "#668899"
+      "size": 0.3
+    },
+    {
+      "kind": "shark",
+      "at": [
+        3,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3
+    },
+    {
+      "kind": "moray",
+      "at": [
+        4,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3
+    },
+    {
+      "kind": "basketstar",
+      "at": [
+        5,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3
+    },
+    {
+      "kind": "parrot",
+      "at": [
+        6,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3
+    },
+    {
+      "kind": "eggs",
+      "at": [
+        7,
+        -9,
+        0
+      ],
+      "spread": [
+        1,
+        0.5,
+        1
+      ],
+      "count": 2,
+      "size": 0.3
     }
   ],
   "bubbles": [
