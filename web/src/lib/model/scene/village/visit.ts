@@ -294,8 +294,12 @@ export function createVisit(
 	const saucerWet = { value: 1 };
 	const craftMade =
 		craft &&
-		heldCraft(craft, [...(data.saucer.leave ?? []), ...sealedIn(craft)], renderer, small, (material) =>
-			underwater(material, data.lights, 0, saucerWet)
+		heldCraft(
+			craft,
+			[...(data.saucer.leave ?? []), ...sealedIn(craft)],
+			renderer,
+			small,
+			(material) => underwater(material, data.lights, 0, saucerWet)
 		);
 	if (craftMade) {
 		craftMade.group.position.set(...data.saucer.position);

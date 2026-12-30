@@ -19,7 +19,13 @@ length, the metre as drawn, so the scale holds at any size of window and with no
 
 	const text = words.lineUp;
 	const diver = { drawing: DIVER, name: text.diver, note: text.diverNote, alt: text.diver };
-	let { craft, label, beside, figure = diver as NonNullable<Props['figure']>, close }: Props = $props();
+	let {
+		craft,
+		label,
+		beside,
+		figure = diver as NonNullable<Props['figure']>,
+		close
+	}: Props = $props();
 
 	// The bar is a round length near a quarter of the longest craft.
 	// The room a row asks for: those drawn wider than a column share it; each of the rest, the diver

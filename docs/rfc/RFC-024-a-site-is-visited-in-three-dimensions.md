@@ -30,7 +30,8 @@ without changing code.
 - A craft that stands in a site is drawn from its own model, never a second time.
 - Every stop is in the prerendered page, with its sources.
 - No page but a model's or a visit's fetches Three.js.
-- A frame stays within the limits of RFC-021: 800,000 triangles and 1,000 draw calls.
+- A frame stays within the limits of RFC-021: 800,000 triangles and 1,000 draw calls. They hold for what one frame
+  draws, from any turn of any stop, not for all a site holds.
 
 ## Constraints
 
@@ -80,7 +81,6 @@ each visit. Shapes from parameters are coarser than sculpted ones.
 ## Open questions
 
 - What a visit costs on a mid-range phone.
-- Whether the triangles of a whole site should be counted by what can be seen at once, rather than by all it holds.
 
 ## Closing evidence
 
@@ -95,3 +95,7 @@ Into an ADR: the kind, the loading, the fallback and the measured budget.
 ## Links
 
 [RFC-021](RFC-021-craft-models-data-loading-and-views.md) · [the technical reference](../adr/BA_TA.md)
+
+## Changelog
+
+- 2026-12-31: the frame limits are for what one frame draws.
