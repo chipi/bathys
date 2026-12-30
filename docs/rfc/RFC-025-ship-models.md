@@ -36,8 +36,9 @@ A ship is a model like any other, with the same file, page and limits. Six thing
   outside it the surface mirrors the water. A step may ring a thing afloat.
 - **Views that open** (`open`, `without`): a view takes away the port side of named parts, or whole parts.
 - **A narrow picture** (`tall`): a view names a second direction for a stage taller than it is wide.
-- **Steps that move things** (`show`, `hide`, `shift`): a step adds parts set aside (`aside`), takes parts away and
-  moves a thing, so that a crane is one machine in several poses.
+- **Steps that move things** (`step_parts`, `show`, `hide`, `shift`): a model holds apart the pieces that only a step
+  shows, so that they are neither listed nor counted as parts of the ship. A step adds them, takes parts away and moves
+  a thing, so that a crane is one machine in several poses.
 
 One model's pieces stand in another by a `move` on a compound part: the diving saucer on Calypso's deck is its own
 model's outer parts.
@@ -49,8 +50,13 @@ the craft (`lineup.kind` is `ship`). A ship has no depth reached.
 it was never put together from these pieces, and the view that cuts it open says more. It has no blueprint while its
 upper works are judged by eye, as a drawing with dimension lines reads as a builder's plan.
 
-**Budget.** The limits of RFC-021 hold unchanged. Calypso's data file is about 40 KB gzipped of the 100 KB allowed,
-with 160 or so parts, so nothing is loaded in levels and no interior is fetched apart.
+**Budget.** The limits of RFC-021 hold unchanged. The data file the page fetches for Calypso is 40 KB with
+`gzip -9`, of the 100 KB allowed, for 139 parts and 18 pieces that only steps show (measured on the build of
+2026-12-30). Her first view draws at most 616 calls and 252,292 triangles in a frame. Nothing is loaded in levels and
+no interior is fetched apart. The written model file is larger, 73 KB with `gzip -9`, and no reader fetches it.
+
+**Words.** A part read off a drawing says "Our reading of the drawings", on every craft, and not "of the
+photographs". The first view of a ship is named "The ship".
 
 ## Alternatives considered
 
