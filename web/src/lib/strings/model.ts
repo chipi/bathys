@@ -145,7 +145,7 @@ export const model = {
 		outline: (name: string) => `Outline of ${name}, seen from its right`,
 		// A figure and its unit are one word to the eye: no line breaks inside them.
 		metres: (m: number) =>
-			`${m.toLocaleString('en-GB', { maximumFractionDigits: m < 10 ? 2 : m < 100 ? 1 : 0 })}\u00a0m\u00a0(${(m * 3.28084).toLocaleString('en-GB', { maximumFractionDigits: m < 30 ? 1 : 0 })}\u00a0ft)`,
+			`${m.toLocaleString('en-GB', { maximumFractionDigits: m < 5 ? 2 : m < 100 ? 1 : 0 })}\u00a0m\u00a0(${(m * 3.28084).toLocaleString('en-GB', { maximumFractionDigits: m < 30 ? 1 : 0 })}\u00a0ft)`,
 		year: 'Year',
 		reached: 'Reached'
 	},
