@@ -229,6 +229,7 @@ const MIRROR = `#include <emissivemap_fragment>
 totalEmissiveRadiance = diffuseColor.rgb * uGlow;
 #if defined(USE_FOG) && defined(USE_MAP)
 {
+  totalEmissiveRadiance += diffuseColor.rgb * vec3(1.05, 1.0, 0.95) * uBelly * smoothstep(0.24, 0.38, abs(vMapUv.y - 0.5));
   float silver = sampledDiffuseColor.a * uMirror;
   vec3 eye = normalize(vViewPosition);
   vec3 away = inverseTransformDirection(reflect(-eye, normal), viewMatrix);
@@ -251,7 +252,10 @@ totalEmissiveRadiance = diffuseColor.rgb * uGlow;
     vec3 own = normalize(normal + vec3(tilt * 1.1, 0.0));
     vec3 back = inverseTransformDirection(reflect(-eye, own), viewMatrix);
     float spark = pow(max(dot(back, normalize(vec3(0.15, 1.0, 0.25))), 0.0), 40.0);
-    totalEmissiveRadiance += uGlint * within * smoothstep(0.25, 0.7, sampledDiffuseColor.a) * spark * (fogColor * 3.0 + vec3(0.35, 0.42, 0.45));
+    // They flash in a few patches, which come and go as he turns.
+    float patches = smoothstep(0.15, 0.7, sin(vMapUv.x * 31.0 + away.x * 6.0) * sin(vMapUv.x * 13.0 + 1.7 - away.z * 4.0));
+    float plate = 1.0 - smoothstep(uGlintTo - 0.06, uGlintTo, vMapUv.x);
+    totalEmissiveRadiance += uGlint * patches * plate * within * smoothstep(0.25, 0.7, sampledDiffuseColor.a) * spark * (fogColor * 3.0 + vec3(0.35, 0.42, 0.45));
   }
 }
 #endif`;
@@ -262,6 +266,8 @@ export function hide({
 	mirror = 0,
 	glint = 0,
 	scales = [120, 24],
+	glintTo = 1,
+	belly = 0,
 	rough = 0.55,
 	metal = 0.1,
 	glow = 0.04,
@@ -273,6 +279,10 @@ export function hide({
 	// How brightly single scales flash, and how many there are along u and v.
 	glint?: number;
 	scales?: [number, number];
+	// No flashing scales beyond this u: a head is smooth plate.
+	glintTo?: number;
+	// The lower flank's own white, on a map whose v has the back at 0.5 and the belly at 0 and 1.
+	belly?: number;
 	rough?: number;
 	metal?: number;
 	glow?: number;
@@ -293,7 +303,9 @@ export function hide({
 		uMirror: { value: see ? 0 : mirror },
 		uGlow: { value: glow },
 		uGlint: { value: see ? 0 : glint },
-		uScales: { value: new THREE.Vector2(...scales) }
+		uScales: { value: new THREE.Vector2(...scales) },
+		uGlintTo: { value: glintTo },
+		uBelly: { value: belly }
 	};
 	material.onBeforeCompile = (shader) => {
 		Object.assign(shader.uniforms, moves, own);
@@ -304,7 +316,7 @@ export function hide({
 		shader.fragmentShader = shader.fragmentShader
 			.replace(
 				'#include <common>',
-				'#include <common>\nuniform float uMirror, uGlow, uGlint;\nuniform vec2 uScales;'
+				'#include <common>\nuniform float uMirror, uGlow, uGlint, uGlintTo, uBelly;\nuniform vec2 uScales;'
 			)
 			.replace('#include <emissivemap_fragment>', MIRROR);
 	};
