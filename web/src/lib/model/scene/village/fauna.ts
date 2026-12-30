@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Life } from '#lib/site/types.ts';
+import { jules } from './jules.ts';
 import { nearest, type Ground } from './reef.ts';
 import { noise, seeded } from './noise.ts';
 
@@ -148,88 +149,6 @@ function rings(sections: [number, number, number][], count: number): [number, nu
 		const share = THREE.MathUtils.clamp((x - a[0]) / (b[0] - a[0]), 0, 1);
 		return [x, a[1] + (b[1] - a[1]) * share, a[2] + (b[2] - a[2]) * share];
 	});
-}
-
-// A great barracuda: the long pointed head with the lower jaw jutting, two back fins far apart, a
-// large eye, dark bars aslant on the upper half and a black forked tail with white tips.
-function barracuda() {
-	const around = 14;
-	const body = loft(
-		rings(
-			[
-				[-0.4, 0.022, 0],
-				[-0.3, 0.033, 0],
-				[-0.14, 0.062, 0],
-				[0.04, 0.072, 0],
-				[0.18, 0.068, 0],
-				[0.28, 0.056, 0.002],
-				[0.34, 0.043, 0.005],
-				[0.43, 0.022, 0.006],
-				[0.5, 0.003, 0.006]
-			],
-			48
-		),
-		0.62,
-		around,
-		0.55
-	);
-	const silver = paintFaces(body, (x, y, z, face) => {
-		const column = Math.floor(face / (around * 2));
-		const barred = x > -0.34 && x < 0.2 && y > 0.002 && column % 3 === 0;
-		if (barred) return '#1f2a33';
-		return y > 0.038 ? '#4f6675' : y > 0.008 ? '#8fa2ad' : '#d5dee2';
-	});
-	const jaw = loft(
-		[
-			[0.27, 0.022, -0.04],
-			[0.38, 0.02, -0.028],
-			[0.47, 0.012, -0.018],
-			[0.545, 0.002, -0.008]
-		],
-		0.7,
-		8
-	);
-	const fins = [
-		flat([0.11, 0.062, 0, 0.05, 0.145, 0, 0.01, 0.068, 0]),
-		flat([-0.17, 0.052, 0, -0.23, 0.11, 0, -0.27, 0.036, 0]),
-		flat([-0.19, -0.05, 0, -0.27, -0.034, 0, -0.25, -0.102, 0]),
-		flat([0.21, -0.02, 0.043, 0.13, -0.035, 0.066, 0.15, -0.01, 0.046]),
-		flat([0.21, -0.02, -0.043, 0.15, -0.01, -0.046, 0.13, -0.035, -0.066])
-	];
-	const tail: THREE.BufferGeometry[] = [];
-	for (const s of [1, -1]) {
-		const [a, b, c] = [v(-0.39, 0.022 * s, 0), v(-0.53, 0.135 * s, 0), v(-0.45, 0, 0)];
-		const p = a.clone().lerp(b, 0.68);
-		const q = c.clone().lerp(b, 0.68);
-		const tri = (...list: V[]) => flat(list.flatMap((u) => u.toArray()));
-		tail.push(
-			paint(joined([tri(a, p, q), tri(a, q, c)]), () => '#11161c'),
-			paint(tri(p, b, q), () => '#f2f5f4')
-		);
-	}
-	tail.push(paint(flat([-0.39, 0.022, 0, -0.45, 0, 0, -0.39, -0.022, 0]), () => '#11161c'));
-	const eye = [-1, 1].flatMap((s) => [
-		paint(
-			new THREE.OctahedronGeometry(0.017, 1).translate(0.355, 0.016, 0.02 * s),
-			() => '#e8e2b8'
-		),
-		paint(new THREE.OctahedronGeometry(0.009, 1).translate(0.36, 0.016, 0.034 * s), () => dark)
-	]);
-	// The mouth, a dark line from the jaw's hinge to its tip.
-	const mouth = [-1, 1].map((s) =>
-		paint(
-			flat([0.3, -0.022, 0.03 * s, 0.49, -0.004, 0.006 * s, 0.33, -0.009, 0.029 * s]),
-			() => '#232a30'
-		)
-	);
-	return joined([
-		silver,
-		paint(jaw, (x, y) => (y > -0.016 ? '#6d7f8a' : '#cbd6da')),
-		...fins.map((g) => paint(g, () => '#59707c')),
-		...tail,
-		...eye,
-		...mouth
-	]);
 }
 
 // A camouflage grouper (Epinephelus polyphekadion): a heavy head and wide mouth, a rounded tail, pale
@@ -435,8 +354,11 @@ function eggs(random: () => number) {
 	return joined(out);
 }
 
+// Jules has files of his own; the rest are drawn here.
+type Drawn = Exclude<Life['kind'], 'barracuda'>;
+
 // Each kind's shape and paint, for every one of its school.
-function make(kind: Life['kind'], random: () => number): THREE.BufferGeometry {
+function make(kind: Drawn, random: () => number): THREE.BufferGeometry {
 	const eyed = (
 		body: THREE.BufferGeometry,
 		at: [number, number, number, number],
@@ -499,8 +421,6 @@ function make(kind: Life['kind'], random: () => number): THREE.BufferGeometry {
 					return bar ? '#33493a' : noise(x * 30, y * 30, z * 30) > 0.62 ? '#8a9a5c' : '#5f7750';
 				}
 			);
-		case 'barracuda':
-			return barracuda();
 		case 'grouper':
 			return grouper();
 		// Banded red and white, with long fins spread like a fan: Pterois miles.
@@ -632,7 +552,7 @@ function make(kind: Life['kind'], random: () => number): THREE.BufferGeometry {
 const smoothTip = (x: number) => THREE.MathUtils.smoothstep(x, 0.28, 0.5) * 0.65;
 
 // How a kind moves: `drift` metres the whole school swings, `pace` of that swing, `beat` of the tail.
-const WAYS: Record<Life['kind'], { drift: number; pace: number; beat: number; still?: boolean }> = {
+const WAYS: Record<Drawn, { drift: number; pace: number; beat: number; still?: boolean }> = {
 	fusilier: { drift: 1.6, pace: 0.11, beat: 9 },
 	goldie: { drift: 0.12, pace: 0.4, beat: 11 },
 	butterflyfish: { drift: 0.3, pace: 0.16, beat: 5 },
@@ -640,7 +560,6 @@ const WAYS: Record<Life['kind'], { drift: number; pace: number; beat: number; st
 	sardine: { drift: 0.4, pace: 0.19, beat: 12 },
 	sleeper: { drift: 0, pace: 0, beat: 0, still: true },
 	trigger: { drift: 0.04, pace: 0.5, beat: 6 },
-	barracuda: { drift: 0.7, pace: 0.07, beat: 2.5 },
 	grouper: { drift: 0.15, pace: 0.09, beat: 2 },
 	lionfish: { drift: 0.12, pace: 0.08, beat: 1.5 },
 	shark: { drift: 1.3, pace: 0.16, beat: 3 },
@@ -748,7 +667,17 @@ export function animals(
 	const group = new THREE.Group();
 	const time = { value: 0 };
 	const dummy = new THREE.Object3D();
-	const swimmers = all.map((kind) => {
+	const named: ReturnType<typeof jules>[] = [];
+	const swimmers = all.flatMap((kind) => {
+		if (kind.kind === 'barracuda') {
+			// The numbers he would have drawn, so that the others keep their places.
+			for (let i = 0; i < 5; i++) random();
+			gait();
+			const one = jules(kind, { wetten, small });
+			group.add(one.group);
+			named.push(one);
+			return [];
+		}
 		const way = WAYS[kind.kind];
 		const crowd = kind.count > 8;
 		const count = Math.max(1, Math.round(kind.count * (small && crowd ? 0.6 : 1)));
@@ -797,13 +726,14 @@ export function animals(
 			size: kind.size_to ? kind.size + random() * (kind.size_to - kind.size) : kind.size
 		}));
 		group.add(mesh);
-		return { kind, way, mesh, centre, face, each, loose };
+		return [{ kind, way, mesh, centre, face, each, loose }];
 	});
 	const drifting = specks(lamps, small);
 	swimmers[0]?.mesh.add(drifting.points);
 	function move(clock: number) {
 		time.value = clock;
 		drifting.move(clock);
+		for (const one of named) one.move(clock);
 		for (const { kind, way, mesh, centre, face, each, loose } of swimmers) {
 			// The school swings as one along a long loop, and all of it heads the way it is going.
 			const a = clock * way.pace + kind.at[0];
